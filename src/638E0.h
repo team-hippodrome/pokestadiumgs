@@ -5,14 +5,14 @@
 
 
 /* Function prototypes */
-s32 * func_80062CE0(u8 arg0);
-u8 func_80062D20(u8 arg0);
-u8 func_80062D5C(u8 arg0);
-u8 func_80062D98(u8 arg0);
-u8 func_80062DD4(u8 arg0);
-u8 func_80062E10(u8 arg0);
+s32 * Move_GetName(u8 arg0);
+u8 Move_GetEffect(u8 arg0);
+u8 Move_GetPower(u8 arg0);
+u8 Move_GetType(u8 arg0);
+u8 Move_GetAccuracy(u8 arg0);
+u8 Move_GetBasePp(u8 arg0);
 u8 func_80062E4C(u8 arg0);
-u8 func_80062EB0(u8 arg0, u8 arg1);
+u8 Move_GetMaxPp(u8 arg0, u8 arg1);
 u8 func_80062F2C(u8 arg0);
 u8 func_80062F68(u8 arg0);
 s32 func_80062F98(u8 arg0);

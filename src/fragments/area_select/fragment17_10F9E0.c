@@ -105,7 +105,7 @@ s32 AreaSelect_MaikoFaceAnimNodeCb(s32 arg0, void *arg1) {
     case 1:
         if (func_800506A4(arg1) != 0) {
             s32 idx = guRandom() & 3;
-            func_80050578(arg1, sMaikoBlinkAnimTable[idx]);
+            UiImageNode_PlayAnimation(arg1, sMaikoBlinkAnimTable[idx]);
         }
         break;
     }
@@ -115,13 +115,13 @@ s32 AreaSelect_MaikoFaceAnimNodeCb(s32 arg0, void *arg1) {
 
 /* mkdraft:AreaSelect_InitContext begin */
 extern void _bzero(void *, s32);
-extern s32 func_8004DC6C(s32 arg0);
-extern void func_8004DCFC(u8 *cursor, s32 *flags);
+extern s32 UiScript_Load(s32 arg0);
+extern void UiScript_CheckResources(u8 *cursor, s32 *flags);
 extern void func_8004E308(void *arg0, void *arg1, void *arg2);
 
 // Slide state kept between this fragment's geo callbacks; AreaSelect_Main passes
 // the address of sAreaSelectContext to AreaSelect_InitContext. Fields 0x8-0x18 hold the cursors
-// that func_8004DCFC scans for the condition flags combined at 0x8220025C.
+// that UiScript_CheckResources scans for the condition flags combined at 0x8220025C.
 
 // arg0 is typed s32 * by the file's prototype, which AreaSelect_Main calls with
 // &sAreaSelectContext; the casts below reach the state fields through that prototype.
@@ -139,39 +139,39 @@ void AreaSelect_InitContext(s32 *arg0, s32 arg1) {
 
     _bzero(((AreaSelectContext *)arg0), 0x28);
     ((AreaSelectContext *)arg0)->selectedArea = -1;
-    ((AreaSelectContext *)arg0)->backdrop = func_8004D690(6);
-    ((AreaSelectContext *)arg0)->maikoLayout = (u8 *)func_8004DC6C(0xD);
-    ((AreaSelectContext *)arg0)->gbCheckLayout = (u8 *)func_8004DC6C(0x14);
-    ((AreaSelectContext *)arg0)->mainUiLayout = (u8 *)func_8004DC6C(0x1A);
-    ((AreaSelectContext *)arg0)->messageUiLayout = (u8 *)func_8004DC6C(0xAA);
-    ((AreaSelectContext *)arg0)->subMenuUiLayout = (u8 *)func_8004DC6C(0xBD);
+    ((AreaSelectContext *)arg0)->backdrop = ResourceManager_LoadImage(6);
+    ((AreaSelectContext *)arg0)->maikoLayout = (u8 *)UiScript_Load(0xD);
+    ((AreaSelectContext *)arg0)->gbCheckLayout = (u8 *)UiScript_Load(0x14);
+    ((AreaSelectContext *)arg0)->mainUiLayout = (u8 *)UiScript_Load(0x1A);
+    ((AreaSelectContext *)arg0)->messageUiLayout = (u8 *)UiScript_Load(0xAA);
+    ((AreaSelectContext *)arg0)->subMenuUiLayout = (u8 *)UiScript_Load(0xBD);
     if (((AreaSelectContext *)arg0)->maikoLayout != NULL) {
-        func_8004DCFC(((AreaSelectContext *)arg0)->maikoLayout, &scan_flags_0);
+        UiScript_CheckResources(((AreaSelectContext *)arg0)->maikoLayout, &scan_flags_0);
     }
     if (((AreaSelectContext *)arg0)->gbCheckLayout != NULL) {
-        func_8004DCFC(((AreaSelectContext *)arg0)->gbCheckLayout, &scan_flags_1);
+        UiScript_CheckResources(((AreaSelectContext *)arg0)->gbCheckLayout, &scan_flags_1);
     }
     if (((AreaSelectContext *)arg0)->mainUiLayout != NULL) {
-        func_8004DCFC(((AreaSelectContext *)arg0)->mainUiLayout, &scan_flags_2);
+        UiScript_CheckResources(((AreaSelectContext *)arg0)->mainUiLayout, &scan_flags_2);
     }
     if (((AreaSelectContext *)arg0)->messageUiLayout != NULL) {
-        func_8004DCFC(((AreaSelectContext *)arg0)->messageUiLayout, &scan_flags_3);
+        UiScript_CheckResources(((AreaSelectContext *)arg0)->messageUiLayout, &scan_flags_3);
     }
     if (((AreaSelectContext *)arg0)->subMenuUiLayout != NULL) {
-        func_8004DCFC(((AreaSelectContext *)arg0)->subMenuUiLayout, &scan_flags_4);
+        UiScript_CheckResources(((AreaSelectContext *)arg0)->subMenuUiLayout, &scan_flags_4);
     }
-    func_8004C8C0(0xE);
-    func_80047588(scan_flags_0 | 8 | scan_flags_1 | scan_flags_2 | scan_flags_3 | scan_flags_4, 0);
+    ResourceManager_LoadTextureFile(0xE);
+    Font_Init(scan_flags_0 | 8 | scan_flags_1 | scan_flags_2 | scan_flags_3 | scan_flags_4, 0);
     pool_state = MainPool_AllocState(main_pool_get_available(), 0);
     ((AreaSelectContext *)arg0)->maikoUiTree =
         (void *)func_8004EB58((s32)pool_state, (s32)((AreaSelectContext *)arg0)->maikoLayout);
     MainPool_FinalizeAllocation(pool_state);
-    func_8004E308(func_8005049C(((AreaSelectContext *)arg0)->maikoUiTree, 0x6D61696B), &AreaSelect_MaikoSlideNodeCb, NULL);
-    node = func_8005049C(((AreaSelectContext *)arg0)->maikoUiTree, 0x45594553);
+    func_8004E308(UiTree_FindNode(((AreaSelectContext *)arg0)->maikoUiTree, 0x6D61696B), &AreaSelect_MaikoSlideNodeCb, NULL);
+    node = UiTree_FindNode(((AreaSelectContext *)arg0)->maikoUiTree, 0x45594553);
     func_8004E308(node, AreaSelect_MaikoFaceAnimNodeCb, NULL);
-    func_8005053C(node, &sMaikoEyeAnimCursor);
-    func_80050578(node, sMaikoBlinkAnimTable[0]);
-    func_8004E308(func_8005049C(((AreaSelectContext *)arg0)->maikoUiTree, 0x4D415955), AreaSelect_MaikoFaceAnimNodeCb,
+    UiImageNode_SetAnimationCursor(node, &sMaikoEyeAnimCursor);
+    UiImageNode_PlayAnimation(node, sMaikoBlinkAnimTable[0]);
+    func_8004E308(UiTree_FindNode(((AreaSelectContext *)arg0)->maikoUiTree, 0x4D415955), AreaSelect_MaikoFaceAnimNodeCb,
                   (void *)1);
     ((AreaSelectContext *)arg0)->outputCtx = (void *)arg1;
     _bzero((void *)arg1, 0x28);
@@ -218,8 +218,8 @@ s32 AreaSelect_GetExitCode(void) {
 /* mkdraft:AreaSelect_GetExitCode end */
 
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-extern void func_80055948(s32);
-extern void func_80054E48(s32);
+extern void Save_EnsureBankLoaded(s32);
+extern void Save_FlushBank(s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern void func_80047610(void);
 extern void func_8004C398(void);
@@ -273,11 +273,11 @@ void AreaSelect_Main(u32 arg0, s32 arg1) {
     main_pool_push_state(0x47424348); // "GBCH"
     Gfx_InitDisplayListBuffers(0x20000, 0);
     configuration = func_800082E0(1, 0, 2, 0, 2, 1);
-    func_8004C09C(263);
-    func_80055948(3);
+    ResourceManager_Init(263);
+    Save_EnsureBankLoaded(3);
     AreaSelect_InitContext(&sAreaSelectContext, arg1);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
-    func_80008514(configuration);
+    StageContext_Activate(configuration);
     while (phase >= 0) {
         main_pool_push_state(0x6D707263); // "mprc"
         switch (phase) {
@@ -298,8 +298,8 @@ void AreaSelect_Main(u32 arg0, s32 arg1) {
         }
         main_pool_pop_state(0x6D707263); // "mprc"
     }
-    func_80008574();
-    func_80054E48(3);
+    StageContext_Deactivate();
+    Save_FlushBank(3);
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

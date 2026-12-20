@@ -24,7 +24,7 @@ s32 func_8AF1F130(s32 arg0, Func8AF1F130Arg *arg1) {
             var_v1 = 1;
         }
         if (var_v1 != 0) {
-            func_800504BC(scratch.angles);
+            UiTree_GetDrawOrigin(scratch.angles);
             {
                 s16 x;
                 s16 y;
@@ -53,7 +53,7 @@ s32 func_8AF1F1F0(s32 arg0, u8 *arg1) {
     s16 w;
     ptr = *(s32 **)(arg1 + 0x20);
     if ((arg0 != 0) && (arg0 == 1)) {
-        func_800504BC(scratch.angles);
+        UiTree_GetDrawOrigin(scratch.angles);
         x = *(s16 *)(arg1 + 8) + scratch.angles[0];
         y = *(s16 *)(arg1 + 10) + scratch.angles[1];
         z = *(s16 *)(arg1 + 12);
@@ -87,7 +87,7 @@ s32 func_8AF1F294(s32 arg0, Func8AF1F130Arg *arg1) {
         return 0;
     }
     if ((arg0 != 0) && (arg0 == 1)) {
-        func_800504BC(angles);
+        UiTree_GetDrawOrigin(angles);
         {
             s16 x;
             s16 y;
@@ -97,7 +97,7 @@ s32 func_8AF1F294(s32 arg0, Func8AF1F130Arg *arg1) {
             y = angles[1] + arg1->y;
             z = arg1->z;
             w = arg1->w;
-            func_8004B314(x - 5, y - 5, z + 10, w + 10);
+            Ui_DrawGoldCorners(x - 5, y - 5, z + 10, w + 10);
         }
     }
     return 0;
@@ -597,7 +597,7 @@ void func_8AF1FCA4(void) {
         *(u16 *)(D_8AF39474 + 2) |= 1;
         break;
     }
-    func_8004C54C(0x19, func_8004B7A4(*(s16 *)&D_8AF2D302));
+    func_8004C54C(0x19, SpeciesModel_GetName(*(s16 *)&D_8AF2D302));
     if (D_8AF39430 != 2) {
         u8 *obj;
 

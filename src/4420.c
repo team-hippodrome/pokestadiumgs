@@ -6,7 +6,7 @@ u16 Jpeg_ReadBigEndianU16(const u8 *arg0) {
     return (u16)((arg0[0] << 8) | arg0[1]);
 }
 
-void func_80003838(S1_JpegMarkerState4420 *arg0, u8 *arg1) {
+void Jpeg_ParseStreamMarkers(S1_JpegMarkerState4420 *arg0, u8 *arg1) {
     s32 temp_v0_2;
     s32 var_s2;
     s32 var_v0;
@@ -62,7 +62,7 @@ void func_80003838(S1_JpegMarkerState4420 *arg0, u8 *arg1) {
 }
 
 
-void func_800039C8(S1_UnkStruct80001380 *arg0, void *arg1) {
+void Jpeg_InitializeDspTask(S1_UnkStruct80001380 *arg0, void *arg1) {
     arg0->task.t.type = 4;
     arg0->task.t.flags = 0;
     arg0->task.t.ucode_boot = (u64 *)D_800851A0;
@@ -155,15 +155,15 @@ s32 Jpeg_DecodeImage(u32 addr, s32 arg1, u8 *arg2)
   s32 var_s2 = 0;
   temp_s3 = Util_Malloc(0x110);
   temp_s0 = Util_Malloc(0x210);
-  func_80003838(&sp300, arg2);
-  func_8000B780(sp300.quantization_table, sp200, 2);
-  func_8000BA3C(sp300.huffman_table, spB0, temp_s3, temp_s0, 4);
+  Jpeg_ParseStreamMarkers(&sp300, arg2);
+  JpegUtils_ProcessQuantizationTable(sp300.quantization_table, sp200, 2);
+  JpegUtils_ProcessHuffmanTable(sp300.huffman_table, spB0, temp_s3, temp_s0, 4);
   Util_Free(temp_s0);
   Util_Free(temp_s3);
   func_80003A78(&sp74, &spB0, &sp300);
   Jpeg_BuildDspOutput(&sp90, &sp200, &sp300);
-  func_800039C8(&sp318, &sp90);
-  while (func_8000204C() == 0)
+  Jpeg_InitializeDspTask(&sp318, &sp90);
+  while (Display_IsFrameReady() == 0)
   {
   }
 
@@ -253,12 +253,12 @@ s32 func_80003E84(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 /*
  * Erases flash sector arg0 by calling osFlashSectorErase with arg0 << 7 (sector index times 0x80
  * bytes). Returns the libultra result, which callers compare against -1.
- * Called by func_80054E48 (//@src/517E0.c, two loops that retry while the result is -1).
+ * Called by Save_FlushBank (//@src/517E0.c, two loops that retry while the result is -1).
  */
 s32 Flash_EraseSector(s32 arg0) { return osFlashSectorErase(arg0 << 7); }
 
 extern void Dma_QueueRomRead(s32, u8 *, u8 *, s32, OSMesgQueue *, s32);
-void func_80003F74(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
+void Dma_WriteChunks(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     s32 remaining = arg2 - arg1;
     s32 chunk;
     while (remaining > 0) {
@@ -287,13 +287,13 @@ void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2) {
 
 /*
  * Returns the outputSize field of the PRESJPEG header at arg0 plus 0x100.
- * Called by func_800040D0 (same file).
+ * Called by Jpeg_LoadDecodedImage (same file).
  */
 s32 func_800040C4(u8 *arg0) {
     return ((PresJpegHeader *)arg0)->outputSize + 0x100;
 }
 
-// Header of a "PRESJPEG" file, identified by func_800042C0 and func_80004458.
+// Header of a "PRESJPEG" file, identified by Asset_LoadCompressed and Asset_LoadCompressedToPool.
 
 // Decodes the JPEG data of `file` into a new buffer and returns it, or 0 on failure.
 // With pool == NULL the buffer comes from main_pool_alloc on `side` (0 = low end,
@@ -303,7 +303,7 @@ s32 func_800040C4(u8 *arg0) {
 // reset to just past the decoded bytes, or to its previous value on failure.
 // `src` is freed in every case. Sub-pool functions:
 //@src/3A00.c
-s32 func_800040D0(void *pool, void *src, PresJpegHeader *file, s32 side) {
+s32 Jpeg_LoadDecodedImage(void *pool, void *src, PresJpegHeader *file, s32 side) {
     s32 buffer;
     s32 previous_offset;
     s32 decoded_size;
@@ -337,7 +337,7 @@ s32 func_800040D0(void *pool, void *src, PresJpegHeader *file, s32 side) {
     return buffer;
 }
 
-u8 *func_800041E4(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3) {
+u8 *Yay0_LoadDecompressedAsset(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     u8 *result;
     if (arg0 == 0) {
         result = main_pool_alloc(((S1_PERSSZP *)arg2)->decompressed_size2, arg3);
@@ -351,7 +351,7 @@ u8 *func_800041E4(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     return result;
 }
 
-u8 *func_80004254(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 arg4, s32 arg5) {
+u8 *Asset_CopyUncompressed(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 arg4, s32 arg5) {
     u8 *result;
     if (arg0 == 0) {
         result = main_pool_alloc(arg4, arg5);
@@ -359,12 +359,12 @@ u8 *func_80004254(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 arg4, s32 arg5) {
         result = MainPool_AllocAligned(arg0, arg4, 0x10);
     }
     if (result != NULL) {
-        func_80003F74(result, arg1, arg2, arg3);
+        Dma_WriteChunks(result, arg1, arg2, arg3);
     }
     return result;
 }
 
-u8 *func_800042C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
+u8 *Asset_LoadCompressed(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     PresJpegHeader *header;
     u8 *data;
     u8 *result;
@@ -376,49 +376,49 @@ u8 *func_800042C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     }
     header = main_pool_alloc(0x18, mode);
     if (header != NULL) {
-        func_80003F74((u8 *)header, arg0, arg0 + 0x18, arg3);
+        Dma_WriteChunks((u8 *)header, arg0, arg0 + 0x18, arg3);
         if (header->magic[0] == 0x50455253 && header->magic[1] == 0x2D535A50) {
             data = main_pool_alloc(((arg1 - arg0) + 0xF) & ~0xF, mode);
             if (data != NULL) {
-                func_80003F74(data, arg0, arg1, arg3);
-                result = func_800041E4(0, data, data, arg2);
+                Dma_WriteChunks(data, arg0, arg1, arg3);
+                result = Yay0_LoadDecompressedAsset(0, data, data, arg2);
             }
         } else if (header->magic[0] == 0x50524553 && header->magic[1] == 0x4A504547) {
             data = main_pool_alloc(((arg1 - arg0) + 0xF) & ~0xF, mode);
             if (data != NULL) {
-                func_80003F74(data, arg0, arg1, arg3);
-                result = func_800040D0(0, data, data, arg2);
+                Dma_WriteChunks(data, arg0, arg1, arg3);
+                result = Jpeg_LoadDecodedImage(0, data, data, arg2);
             }
         } else {
-            result = func_80004254(0, arg0, arg1, arg3, ((arg1 - arg0) + 0xF) & ~0xF, arg2);
+            result = Asset_CopyUncompressed(0, arg0, arg1, arg3, ((arg1 - arg0) + 0xF) & ~0xF, arg2);
         }
         main_pool_try_free(header);
     }
     return result;
 }
 
-u8 *func_80004458(s32 arg0, u8 *arg1, u8 *arg2) {
+u8 *Asset_LoadCompressedToPool(s32 arg0, u8 *arg1, u8 *arg2) {
     PresJpegHeader *header;
     u8 *data;
     u8 *result;
     result = NULL;
     header = main_pool_alloc(0x18, 1);
     if (header != NULL) {
-        func_80003F74((u8 *)header, arg1, arg1 + 0x18, 0);
+        Dma_WriteChunks((u8 *)header, arg1, arg1 + 0x18, 0);
         if (header->magic[0] == 0x50455253 && header->magic[1] == 0x2D535A50) {
             data = main_pool_alloc(((arg2 - arg1) + 0xF) & ~0xF, 1);
             if (data != NULL) {
-                func_80003F74(data, arg1, arg2, 0);
-                result = func_800041E4(arg0, data, data, -1);
+                Dma_WriteChunks(data, arg1, arg2, 0);
+                result = Yay0_LoadDecompressedAsset(arg0, data, data, -1);
             }
         } else if (header->magic[0] == 0x50524553 && header->magic[1] == 0x4A504547) {
             data = main_pool_alloc(((arg2 - arg1) + 0xF) & ~0xF, 1);
             if (data != NULL) {
-                func_80003F74(data, arg1, arg2, 0);
-                result = func_800040D0(arg0, data, data, -1);
+                Dma_WriteChunks(data, arg1, arg2, 0);
+                result = Jpeg_LoadDecodedImage(arg0, data, data, -1);
             }
         } else {
-            result = func_80004254(arg0, arg1, arg2, 0, ((arg2 - arg1) + 0xF) & ~0xF, -1);
+            result = Asset_CopyUncompressed(arg0, arg1, arg2, 0, ((arg2 - arg1) + 0xF) & ~0xF, -1);
         }
         main_pool_try_free(header);
     }
@@ -427,7 +427,7 @@ u8 *func_80004458(s32 arg0, u8 *arg1, u8 *arg2) {
 
 extern u32 Memmap_GetSegmentBaseVaddr(u32);
 extern void Memmap_ClearSegmentMemmap(u32);
-void func_800045E0(void *base_addr, u32 addr) {
+void Memmap_ClearSegmentOnBlockFree(void *base_addr, u32 addr) {
     u32 sp1C;
     s32 temp_a0;
     if ((addr & 0xFF000000) == 0x82000000) {
@@ -443,15 +443,15 @@ extern s32 MainPool_GetAllocationSize(u8 *);
 extern void Memmap_SetSegmentMap(s32, u8 *, s32);
 extern void main_pool_set_func(u8 *, s32, void *);
 u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3) {
-    u8 *vaddr = func_800042C0(rom_start, rom_end, arg3, 0);
+    u8 *vaddr = Asset_LoadCompressed(rom_start, rom_end, arg3, 0);
     if (vaddr != NULL && id > 0) {
         Memmap_SetSegmentMap(id, vaddr, MainPool_GetAllocationSize(vaddr));
-        main_pool_set_func(vaddr, id + 0x82000000, (void *)func_800045E0);
+        main_pool_set_func(vaddr, id + 0x82000000, (void *)Memmap_ClearSegmentOnBlockFree);
     }
     return vaddr;
 }
 
-void func_800046C0(u32 base_addr, u32 addr) {
+void Fragment_FreeCallback(u32 base_addr, u32 addr) {
     u32 sp1C;
     u32 temp_a0;
 
@@ -463,12 +463,12 @@ void func_800046C0(u32 base_addr, u32 addr) {
     }
 }
 
-void func_80004718(s32 arg0, u8 *arg1) {
+void Fragment_Register(s32 arg0, u8 *arg1) {
     UNUSED s32 pad;
     s32 allocationSize;
     u32 sizeInRam;
     allocationSize = MainPool_GetAllocationSize(arg1);
-    main_pool_set_func(arg1, arg0 + 0x81000000, (void *)func_800046C0);
+    main_pool_set_func(arg1, arg0 + 0x81000000, (void *)Fragment_FreeCallback);
     sizeInRam = ((S1_Fragment *)arg1)->sizeInRam;
     if ((u32)allocationSize < sizeInRam) {
         main_pool_realloc(arg1, sizeInRam);
@@ -479,17 +479,17 @@ void func_80004718(s32 arg0, u8 *arg1) {
     main_pool_realloc(arg1, ((S1_Fragment *)arg1)->sizeInRam);
 }
 
-void func_800047B0(S1_MainPoolState* arg0, u32 arg1, S1_Fragment* arg2) {
+void Fragment_RelocateAndCommit(S1_MainPoolState* arg0, u32 arg1, S1_Fragment* arg2) {
     Memmap_RelocateFragment(arg1, arg2);
     MainPool_ResetStateToOffset(arg0, ((u32)arg2 + arg2->sizeInRam) - (u32)arg0->listHeadR);
 }
 
 #define RELOCATIONS_SIZE 1
 S1_ret_func_80004454 Fragment_Load(s32 arg0, u8* romStart, u8* romEnd) {
-    void* addr = func_800042C0(romStart, romEnd, 0, 0);
+    void* addr = Asset_LoadCompressed(romStart, romEnd, 0, 0);
 
     if (addr != NULL) {
-        func_80004718(arg0, (S1_Fragment*)addr);
+        Fragment_Register(arg0, (S1_Fragment*)addr);
     }
     return addr;
 }
@@ -515,7 +515,7 @@ S1_BinArchive* BinArchive_Open(u8* romStart, u8* romEnd, s32 arg2, s32 arg3) {
 
     switch (arg2) {
         case 0:
-            newaddr = func_800042C0(romStart, romEnd, 0, 0);
+            newaddr = Asset_LoadCompressed(romStart, romEnd, 0, 0);
             ret = newaddr;
             if (newaddr != NULL) {
                 newaddr[0] |= 1;
@@ -523,12 +523,12 @@ S1_BinArchive* BinArchive_Open(u8* romStart, u8* romEnd, s32 arg2, s32 arg3) {
             break;
 
         case 1:
-            newaddr = func_800042C0(romStart, romStart + 0x20, 0, 0);
+            newaddr = Asset_LoadCompressed(romStart, romStart + 0x20, 0, 0);
             ret = newaddr;
             if (newaddr != NULL) {
                 sp28 = (ret->num_files * 0x10) + 0x10;
                 main_pool_try_free(ret);
-                newaddr = func_800042C0(romStart, romStart + sp28, 0, 0);
+                newaddr = Asset_LoadCompressed(romStart, romStart + sp28, 0, 0);
                 ret = newaddr;
                 if (newaddr != NULL) {
                     *newaddr |= 2;
@@ -540,12 +540,12 @@ S1_BinArchive* BinArchive_Open(u8* romStart, u8* romEnd, s32 arg2, s32 arg3) {
             break;
 
         case 2:
-            newaddr = func_800042C0(romStart, romStart + 0x20, 1, 0);
+            newaddr = Asset_LoadCompressed(romStart, romStart + 0x20, 1, 0);
             ret = newaddr;
             if (newaddr != NULL) {
                 sp28_2 = (ret->num_files * 0x10) + 0x10;
                 main_pool_try_free(ret);
-                newaddr = func_800042C0(romStart, romStart + sp28_2, 1, 0);
+                newaddr = Asset_LoadCompressed(romStart, romStart + sp28_2, 1, 0);
                 ret = newaddr;
                 if ((newaddr != NULL) && (arg3 == 1)) {
                     *newaddr |= 4;
@@ -575,9 +575,9 @@ u8 *func_800049D8(S1_MainPoolState *arg0, struct S1_BinArchive *arg1, struct S1_
     start = (u8 *)(arg1->romStart + arg2->offset);
     end = start + arg2->size;
     if (arg0 == NULL) {
-        result = func_800042C0(start, end, 0, 0);
+        result = Asset_LoadCompressed(start, end, 0, 0);
     } else {
-        result = func_80004458((s32)arg0, start, end);
+        result = Asset_LoadCompressedToPool((s32)arg0, start, end);
     }
     return result;
 }
@@ -603,9 +603,9 @@ s32 file_number;
             if (result != NULL) {
                 if (((S1_Fragment *)result)->magicWords[0] == 0x46524147 && ((S1_Fragment *)result)->magicWords[1] == 0x4D454E54) {
                     if (poolState == NULL) {
-                        func_80004718(archive->fragmentModuleId, result);
+                        Fragment_Register(archive->fragmentModuleId, result);
                     } else {
-                        func_800047B0(poolState, archive->fragmentModuleId, (S1_Fragment *)result);
+                        Fragment_RelocateAndCommit(poolState, archive->fragmentModuleId, (S1_Fragment *)result);
                     }
                 }
                 file->cachedPtr = (u32)result;
@@ -615,13 +615,13 @@ s32 file_number;
     return result;
 }
 
-void *func_80004B4C(s32 arg0, s32 arg1) {
+void *BinArchive_GetFile(s32 arg0, s32 arg1) {
     return func_80004A40(NULL, (S1_BinArchive *)arg0, arg1);
 }
 
 /*
  * Calls func_80004A40 with no arguments (the callee takes two; the mismatch is in the original code).
- * Called by func_8004C8C0 (//@src/4CC20.c).
+ * Called by ResourceManager_LoadTextureFile (//@src/4CC20.c).
  */
 void func_80004B78(void) {
     func_80004A40();

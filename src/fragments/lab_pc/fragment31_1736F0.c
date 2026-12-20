@@ -74,7 +74,7 @@ void func_88200470(s32 arg0, u8 arg1) {
 }
 /* mkdraft:func_88200470 end */
 
-extern s32 func_8005CF20(s32, s32, s32);
+extern s32 GbSave_GetRecordCount(s32, s32, s32);
 
 s32 func_88200598(s32 arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
@@ -86,14 +86,14 @@ s32 func_88200598(s32 arg0, s32 arg1, s32 arg2) {
         case 35:
         case 36:
         case 37:
-            result = func_8005CF20(arg0, arg1, arg2);
+            result = GbSave_GetRecordCount(arg0, arg1, arg2);
             break;
         case 16:
         case 17:
         case 18:
         case 22:
         case 23:
-            result = func_8005370C(arg0, arg2);
+            result = Save_GetRecordEntryCount(arg0, arg2);
             break;
     }
 
@@ -134,7 +134,7 @@ s32 func_882005F8(void) {
                     (*box)->changed = 1;
                     changed = (*box)->changed;
                 } else {
-                    handle = func_8006218C(group->type, group->port, j, 0);
+                    handle = Deck_Open(group->type, group->port, j, 0);
                     if (handle == NULL) {
                         continue;
                     }
@@ -235,7 +235,7 @@ s32 func_882007B0(void) {
 extern s8 D_88006868;
 extern s32 _bcmp(const void *, const void *, s32);
 // Reloads each of the four D_88234630 lists that the deck reports as changed and
-// compares the deck's entries against memory. func_8006218C opens deck type
+// compares the deck's entries against memory. Deck_Open opens deck type
 // D_88233760[i] (lists 0/1 on port D_88006868, lists 2/3 on port 0),
 // Deck_ReadEntries reads list->capacity entries of 0x76 bytes into buf,
 // func_88203670 copies them into the list, and _bcmp reports per-entry edits.
@@ -279,7 +279,7 @@ s32 func_882009D4(void) {
                         port = 0;
                         break;
                 }
-                handle = func_8006218C(D_88233760[i], port, 0, 0);
+                handle = Deck_Open(D_88233760[i], port, 0, 0);
                 _bzero(buf, list->capacity * 0x76);
                 if (handle != NULL) {
                     n = Deck_ReadEntries(buf, list->capacity, handle);
@@ -337,7 +337,7 @@ s32 func_88200BC4(void) {
             if (group == 0) {
                 GbSave_GetBoxName(D_88006868, i, buffer);
             } else if (group == 1) {
-                func_80053524(i, (u8 *)buffer);
+                Save_GetBoxName(i, (u8 *)buffer);
             }
             entry = *items;
             if (HAL_Strcmp(D_88234670[(*(u8 **)entry)[8] - 1][entry[4]], buffer) != 0) {
@@ -387,7 +387,7 @@ s32 func_88200D04(u8 arg0) {
 extern s8 D_88006868;
 
 // Writes each of the four D_88234630 lists whose changed flag is set back to its
-// deck: func_8006218C opens deck type D_88233760[i] (lists 0 and 1 on port
+// deck: Deck_Open opens deck type D_88233760[i] (lists 0 and 1 on port
 // D_88006868, lists 2 and 3 on port 0), Deck_WriteEntries stores `count` entries
 // and func_8006229C commits the deck if it was modified and frees the handle.
 //@src/615D0.c
@@ -413,7 +413,7 @@ void func_88200DCC(void) {
                     break;
             }
 
-            deck = func_8006218C(D_88233760[i], port, 0, 1);
+            deck = Deck_Open(D_88233760[i], port, 0, 1);
             if (deck != NULL) {
                 Deck_WriteEntries(list->entries, list->count, deck);
                 func_8006229C(deck);
@@ -466,18 +466,18 @@ void func_88200EDC(void) {
 
 /* mkdraft:func_88201048 begin */
 extern s8 D_88006868;
-extern s32 func_8005B120(s32);
+extern s32 GbSave_CommitAll(s32);
 extern void func_8005ADD8(s32);
 extern void GbSave_RequirePakPresent(s32);
-extern void func_80054E48(s32);
+extern void Save_FlushBank(s32);
 
 // Runs one flush probe per 2-bit field of the state byte D_882345E0 (bits 0-1
 // func_88A0057C, 2-3 func_88A01990, 4-5 func_88200DCC, 6-7 func_88200EDC) while
 // D_88233750 is zero, re-reading the byte after every probe because the probe can
 // clear its own field. When any field's low bit is set (0x55) it also services the
-// GB Tower port D_88006868 through func_8005B120, GbSave_RequirePakPresent and
+// GB Tower port D_88006868 through GbSave_CommitAll, GbSave_RequirePakPresent and
 // func_8005ADD8, then walks the three mask bytes at D_88233754 and passes slot+1
-// to func_80052ECC and func_80054E48 for each byte with a bit in common with the
+// to Save_CommitAllBankRecords and Save_FlushBank for each byte with a bit in common with the
 // state byte. Returns 1 when D_882345E0 is zero or the port query succeeded; on
 // success the state byte and D_88233750 are cleared, otherwise D_88233750 is set.
 
@@ -515,7 +515,7 @@ s32 func_88201048(void) {
             }
         }
         if (cur & 0x55) {
-            ret = func_8005B120(D_88006868);
+            ret = GbSave_CommitAll(D_88006868);
             if (D_88233750 != 0) {
                 GbSave_RequirePakPresent(D_88006868);
             }
@@ -529,8 +529,8 @@ s32 func_88201048(void) {
             do {
                 var_s0 = i + 1;
                 if ((*var_s2) & D_882345E0) {
-                    func_80052ECC(var_s0);
-                    func_80054E48(var_s0);
+                    Save_CommitAllBankRecords(var_s0);
+                    Save_FlushBank(var_s0);
                 }
                 i++;
                 var_s2++;

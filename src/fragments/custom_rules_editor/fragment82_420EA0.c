@@ -115,8 +115,8 @@ s32 func_82D002CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern u8 * func_8006218C(s32, s32, s32, s32);
-extern void func_80062304(u8 *);
+extern u8 * Deck_Open(s32, s32, s32, s32);
+extern void Deck_Close(u8 *);
 void DeckMenu_LoadEntries_fragment82(void) {
     typedef struct Fragment82WordDeckArchive {
         u32 header;
@@ -125,24 +125,24 @@ void DeckMenu_LoadEntries_fragment82(void) {
     typedef char ArchiveSizeCheck[(sizeof(Fragment82WordDeckArchive) == 548) ? 1 : -1];
     s32 i;
     u8 *handle;
-    handle = func_8006218C(24, 0, 0, 0);
+    handle = Deck_Open(24, 0, 0, 0);
     D_82D23938 = Deck_ReadEntries(D_82D2393C, 8, handle);
     for (i = 0; i < D_82D23938; i++) {
         HAL_Strcpy(D_82D23838 + i * 20, (s8 *)&((Fragment82DeckEntry *)D_82D2393C)[i]);
     }
-    func_80062304(handle);
+    Deck_Close(handle);
     *(Fragment82WordDeckArchive *)D_82D23B60 = *(Fragment82WordDeckArchive *)&D_82D23938;
 }
 
-extern u8 *func_8006218C(s32, s32, s32, s32);
+extern u8 *Deck_Open(s32, s32, s32, s32);
 extern void func_8006249C(void *, s32, u8 *);
-extern void func_80062304(u8 *);
+extern void Deck_Close(u8 *);
 void func_82D00444(void) {
     u8 *sp1C;
 
-    sp1C = func_8006218C(0x18, 0, 0, 1);
+    sp1C = Deck_Open(0x18, 0, 0, 1);
     func_8006249C(D_82D2393C, D_82D23938, sp1C);
-    func_80062304(sp1C);
+    Deck_Close(sp1C);
 }
 void func_82D00444_padding(void) {}
 
@@ -769,7 +769,7 @@ void func_82D019D8(void) {
 /* mkdraft:func_82D01AAC begin */
 extern s8 D_82D238F0[];
 s32 func_8004C594(s32, s32);
-s32 func_8004C8A0(void *, s32, s32, s32);
+s32 Text_FormatString(void *, s32, s32, s32);
 
 
 void func_82D01AAC(void) {
@@ -786,7 +786,7 @@ void func_82D01AAC(void) {
             D_82D23D84 = 2;
             DeckEntry_InitDefaults_fragment82((Fragment82DeckEntry *) D_82D238F0);
             func_8004C594(1, ((Fragment82NameState *) &D_82D23830)->name_index + 1);
-            func_8004C8A0(((Fragment82NameState *) &D_82D23830)->names[((Fragment82NameState *) &D_82D23830)->name_index], 20, 67, 36);
+            Text_FormatString(((Fragment82NameState *) &D_82D23830)->names[((Fragment82NameState *) &D_82D23830)->name_index], 20, 67, 36);
             HAL_Strcpy(D_82D238F0, ((Fragment82NameState *) &D_82D23830)->names[((Fragment82NameState *) &D_82D23830)->name_index]);
             // 0xBC is the byte after Fragment82NameState names[9][20]; that field has no decoded name.
             ((u8 *) &D_82D23830)[0xBC] = func_82D00158(&D_82D23904);
@@ -1097,9 +1097,9 @@ void DeckMenu_DispatchState_fragment82(void) {
 }
 
 
-void func_80064D28(void);
+void Game_ReadInputs(void);
 void func_82D027D4(void) {
-    func_80064D28();
+    Game_ReadInputs();
     if (D_82D06F80 != 0) {
         D_82D23D86 = (*(u16 *)((u8 *)(D_80087200) + (6)));
         D_82D23D88 = (*(u16 *)((u8 *)(D_80087200) + (8)));
@@ -1118,7 +1118,7 @@ void func_82D0284C(void) {
         func_82D068A0();
         BgStage_DrawFrame();
         func_82D05C90();
-        func_80008648();
+        BgStage_AdvanceFrame();
     } while (D_82D23D84 != 0xD);
 }
 
@@ -1146,13 +1146,13 @@ void func_82D028B8(void) {
     D_82D23837 = D_82D23938;
 }
 
-extern void func_80008624(void);
+extern void StageLoader_EmitSegments(void);
 extern s32 _bcmp(const void *, const void *, s32);
 s32 fragment82_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x524C4544);
     func_82D028B8();
     func_82D06D50();
-    func_80008624();
+    StageLoader_EmitSegments();
     func_82D0284C();
     StageLoader_WaitForRetrace();
     main_pool_pop_state(0x524C4544);

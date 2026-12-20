@@ -9,7 +9,7 @@
 extern void _bcopy(u8 *, u8 *, s32);
 s32 func_800356CC(s32 arg0);
 s32 func_8004C4A4(void);
-s32 func_8004B6E0(void) {
+s32 SpeciesModel_LoadTable(void) {
     s32 pad_frame[2];
     s32 sp1C;
     u8 *sp18;
@@ -20,7 +20,7 @@ s32 func_8004B6E0(void) {
     sp18 = temp_v0 + 0xFD0;
     func_8004C4A4();
     main_pool_push_state(0x504D4442);
-    _bcopy(func_800042C0((u8 *) sp1C, sp18, 0, 0), &D_801270B0, 0xFD0);
+    _bcopy(Asset_LoadCompressed((u8 *) sp1C, sp18, 0, 0), &D_801270B0, 0xFD0);
     main_pool_pop_state(0x504D4442);
     return 0;
 }
@@ -39,16 +39,16 @@ s32 SpeciesTable_GetIndex(s32 a) {
     return r;
 }
 
-void *func_8004B7A4(s32 arg0) {
+void *SpeciesModel_GetName(s32 arg0) {
     void *result = NULL;
     s32 value = SpeciesTable_GetIndex(arg0);
     if (value >= 0) {
-        result = func_8004C874(0, value);
+        result = Text_GetString(0, value);
     }
     return result;
 }
 
-s32 func_8004B7E0(s32 arg0, Vec3f *arg1) {
+s32 SpeciesModel_GetRotation(s32 arg0, Vec3f *arg1) {
     s32 result = 0;
     s32 value;
     u32 packed;
@@ -87,7 +87,7 @@ s32 func_8004B8E4(s32 arg0) {
 }
 
 /* Returns one end (arg1 0: low, 1: high) of species arg0's nickname hue range, in degrees (species table 0x08/0x0A).
- * func_8003F5AC and func_8003F6E0 (//@src/3FBE0.c) keep the hue they derive from a nickname inside it.
+ * Model_ComputeNicknameColorVariant and func_8003F6E0 (//@src/3FBE0.c) keep the hue they derive from a nickname inside it.
  * Also called by the mini-game shared library and the debug model viewer. */
 s16 SpeciesTable_GetNicknameHueLimit(s32 arg0, s32 arg1) {
     s16 result = 0;
@@ -106,8 +106,8 @@ s16 SpeciesTable_GetNicknameHueLimit(s32 arg0, s32 arg1) {
 }
 
 /* Returns 2 when species arg0 has a shiny hue shift (species table 0x04 != -1) and 1 when its shiny uses separate
- * textures. func_80041FD0 (//@src/41B60.c) puts it in the model load request of a shiny Pokemon.
- * Also called by func_8004C8C0 and the mini-game shared library. */
+ * textures. PokeIcon_RequestFrameLoadWithVariant (//@src/41B60.c) puts it in the model load request of a shiny Pokemon.
+ * Also called by ResourceManager_LoadTextureFile and the mini-game shared library. */
 s32 SpeciesTable_GetShinyModelVariant(s32 arg0) {
     s32 result = 0;
     s32 value = SpeciesTable_GetIndex(arg0);
@@ -122,8 +122,8 @@ s32 SpeciesTable_GetShinyModelVariant(s32 arg0) {
     return result;
 }
 
-/* Returns species arg0's shiny colour adjustment word (species table 0x04), which func_80041FD0 applies to the model
- * of a shiny Pokemon. Also called by func_8004C8C0, the mini-game shared library and the debug model viewer. */
+/* Returns species arg0's shiny colour adjustment word (species table 0x04), which PokeIcon_RequestFrameLoadWithVariant applies to the model
+ * of a shiny Pokemon. Also called by ResourceManager_LoadTextureFile, the mini-game shared library and the debug model viewer. */
 Result_8004B9E0 SpeciesTable_GetShinyHueShift(s32 arg0) {
     struct {
         s32 unused;
@@ -150,7 +150,7 @@ s32 func_8004BA34(s32 arg0) {
 }
 
 extern u8 D_447D00[];
-u8 *func_8004BA70(s32 arg0) {
+u8 *PokeIcon_LoadPoseTable(s32 arg0) {
     u8 *result;
 
     result = 0;
@@ -165,7 +165,7 @@ u8 *func_8004BA70(s32 arg0) {
     return result;
 }
 
-// The icon pose table (func_8004BA70) is ROM data: 12-byte big-endian rows of
+// The icon pose table (PokeIcon_LoadPoseTable) is ROM data: 12-byte big-endian rows of
 // s16 scale (percent), s16 unk_02, u32 packed 10-bit rotation, u8 frame.
 /* Returns the scale (percent / 100) of species arg1's row in icon pose table arg0, or 1.0 when arg0 is NULL.
  * Called by PokeIcon_SetSlotPose (//@src/44300.c) and the debug icon creator. */

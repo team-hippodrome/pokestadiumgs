@@ -21,7 +21,7 @@ void func_87E00030(void) {
     D_87E1BA20->unk_2E04 = 1;
 }
 
-void func_87E00044(void) { func_8004C8C0(260); func_8004C8C0(424); }
+void func_87E00044(void) { ResourceManager_LoadTextureFile(260); ResourceManager_LoadTextureFile(424); }
 
 
 void func_87E0006C(void) {
@@ -104,21 +104,21 @@ void func_87E002E4(void) {
     func_87E08BEC(((u8 *)D_87E1BA20) + 0x8C4, (((s32)D_87E1BA20->unk_00)));
 }
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 
 void func_87E00320(s32 *arg0) {
     (D_87E1BA20->unk_1C) = 0xFF;
     *arg0 = 2;
     StageFade_StartFromTransparent(0xF);
-    func_800225C4(0xF);
+    Audio_FadeOutMusic(0xF);
 }
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 s32 func_8002806C();
 
 void func_87E00360(void) {
     if (func_8002806C() != 0x48) {
-        func_80021ED8(0x48);
+        Audio_PlayMusic(0x48);
     }
 }
 
@@ -135,8 +135,8 @@ void func_87E00394(void) {
     MainPool_FinalizeAllocation(pool);
     D_87E1BA20->unk_3114 = 0;
     func_87F0E390(((u8 *)D_87E1BA20) + 0x3108, *(s32 *)D_87E1BA20);
-    func_8004C8C0(418);
-    D_87E1BA20->unk_04 = func_8004D690(18);
+    ResourceManager_LoadTextureFile(418);
+    D_87E1BA20->unk_04 = ResourceManager_LoadImage(18);
     D_87E1BA20->unk_08 = D_87E1BA20->unk_04;
     D_87E1BA20->unk_0C = D_87E1BA20->unk_04;
     D_87E1BA20->unk_10 = 0;
@@ -154,7 +154,7 @@ void func_87E00394(void) {
         case 0:
             func_87E0006C();
             func_87E00148();
-            func_80021ED8(72);
+            Audio_PlayMusic(72);
             break;
         case 1:
             D_87E1BA20->unk_10 = 1;
@@ -194,9 +194,9 @@ void func_87E00590(void) {
 void func_87E005C0(void) {
     s32 var_sp24;
 
-    var_sp24 = func_8004C990(418, 0);
-    func_8004D19C(0, 0, var_sp24, 0, 0);
-    func_8004D150(160, 0, var_sp24, 0, 1, 0);
+    var_sp24 = ResourceManager_GetTexture(418, 0);
+    Texture_Draw(0, 0, var_sp24, 0, 0);
+    Texture_DrawFlipped(160, 0, var_sp24, 0, 1, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
@@ -208,7 +208,7 @@ void func_87E00648(s32 arg0) {
             gDPFillRectangle(D_800D0510++, 0, 0, 319, 239);
             break;
         case 0:
-            func_800468A0(((u32 *)D_87E1BA20)[arg0 + 1]);
+            Gfx_DrawScreenBackground(((u32 *)D_87E1BA20)[arg0 + 1]);
             break;
         case 1:
             gSPDisplayList(D_800D0510++, D_80094E38);
@@ -248,7 +248,7 @@ void func_87E0072C(void) {
                         gSPTextureRectangle(D_800D0510++, 0, 0, 320 << 2, 240 << 2, 0, 0, 0, 1024, 1024);
                         break;
                     case 0:
-                        func_80046634(((s32 *)D_87E1BA20)[D_87E1BA20->unk_10 + 1]);
+                        Gfx_DrawTiledBackground(((s32 *)D_87E1BA20)[D_87E1BA20->unk_10 + 1]);
                         break;
                     case 1:
                         func_87E005C0();
@@ -312,7 +312,7 @@ void func_87E00A84(void) {
         func_87E11AB8();
     }
     StageLoader_UpdateSegments();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 void func_87E00BDC(s32 *arg0) {
@@ -382,7 +382,7 @@ void func_87E00D54(void) {
     u8 *state;
     u8 *base;
 
-    buttons = func_8005D8C0();
+    buttons = GbSave_GetPresentPortMask();
     state = ((u8 *)D_87E1BA20->unk_00);
     base = state;
     result = 0;
@@ -604,16 +604,16 @@ s32 func_87E0132C(s32 arg0) {
 
 s32 func_87E0132C(s32);
 u32 func_87F0F468(void);
-void func_80064D28(void);
+void Game_ReadInputs(void);
 void func_87E013AC(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
         if (func_87F0F468() == -1U) {
-            func_80064D28();
+            Game_ReadInputs();
         }
         var_s0 = func_87E0132C(var_s0);
         func_87E00A84();
@@ -630,13 +630,13 @@ s32 func_87E01424(s32 arg0, s32 arg1) {
     u8 *end;
 
     main_pool_push_state(0x4D475345); // 'MGSE'
-    func_80055948(3);
-    func_80027EE0(0xFFF);
-    func_80035700(osGetTime());
+    Save_EnsureBankLoaded(3);
+    Audio_HandleEngineCommand(0xFFF);
+    Math_SeedLcg(osGetTime());
     // FAKE: both pointer assignments share one source line; diff score 30 without it.
     ptr = D_800CE060, end = (u8 *)&D_800CE100;
     do {
-        func_80006148(ptr);
+        Cont_EnableStickAsDpad(ptr);
         ptr += 40;
     } while (ptr != end);
     Gfx_InitDisplayListBuffers(0x20000, 0);
@@ -644,17 +644,17 @@ s32 func_87E01424(s32 arg0, s32 arg1) {
     D_87E1BA20 = D_87E1BA28;
     *(s32 *)D_87E1BA20 = arg1;
     func_87F0DBE0(((u8 *)D_87E1BA20) + 0x30F4, display);
-    func_8004C09C(295);
+    ResourceManager_Init(295);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_87E1144C(((u8 *)D_87E1BA20) + 0x24C8, *(s32 *)D_87E1BA20);
-    func_80047588(D_87E1BA20->unk_2784 | 1, 0);
+    Font_Init(D_87E1BA20->unk_2784 | 1, 0);
     func_87F0EECC();
     func_87E11248(((u8 *)D_87E1BA20) + 0x24C8);
     func_87E00394();
-    func_80008514(display);
+    StageContext_Activate(display);
     func_87E013AC();
-    func_80008574();
-    func_80006158();
+    StageContext_Deactivate();
+    Cont_ResetInputModes();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

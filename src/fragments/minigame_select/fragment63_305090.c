@@ -16,7 +16,7 @@ s32 func_87E01720(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     u32 index;
 
     index = ((u32)arg0 % ((u32)arg1 * (u32)arg2)) / (u32)arg1;
-    return func_8004C990(arg3, ((u8 *)arg4)[index]);
+    return ResourceManager_GetTexture(arg3, ((u8 *)arg4)[index]);
 }
 
 s32 func_87E01798(s32 arg0) {
@@ -130,8 +130,8 @@ void func_87E01B50(void *arg0)
     {
       base = *((u8 **) (node + 0x20));
       ptr = node + 0x24;
-      func_8003F1DC(ptr);
-      func_8003F114(ptr, 0, -1, *((void **) (((u8 *) arg0) + 0x27C)));
+      ModelRenderer_ClearDisplayObject(ptr);
+      Model_InitDisplayObject(ptr, 0, -1, *((void **) (((u8 *) arg0) + 0x27C)));
       *((u8 **) (node + 0x38)) = node;
       *((unk_D_87E1973C *) (node + 0x48)) = *((unk_D_87E1973C *) (&D_87E1973C[(i * 3) + 0]));
       *((f32 *) (node + 0x54)) = 2.0f;
@@ -232,7 +232,7 @@ extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 // and the third float plus 200.0f, priority 10), the angles stay fixed;
 // otherwise the same call runs with the raw floats (second shifted by
 // -360.0f, priority 15) and func_87F0B2F4 randomizes the rotation from
-// three LCG draws at func_8003570C, each scaled from [0,1) over
+// three LCG draws at Math_NextLcg, each scaled from [0,1) over
 // 4294967296.0f to -45..45, -45..45 and -180..180 degrees.
 void func_87E01F44(void *arg0) {
     f32 var_ft1;
@@ -255,9 +255,9 @@ void func_87E01F44(void *arg0) {
             } else {
                 func_87F0B1A4(temp_s1, var_s0 + 0x48, *(f32 *)(var_s0 + 0x48),
                     *(f32 *)(var_s0 + 0x4C) + -360.0f, *(f32 *)(var_s0 + 0x50), 0xF, 0x2000);
-                temp_s2 = func_8003570C();
-                temp_s3 = func_8003570C();
-                temp_v0_2 = func_8003570C();
+                temp_s2 = Math_NextLcg();
+                temp_s3 = Math_NextLcg();
+                temp_v0_2 = Math_NextLcg();
                 var_ft2 = (f32)(u32)temp_s3;
                 var_ft1 = (f32)(u32)temp_v0_2;
                 func_87F0B2F4(temp_s1, var_s0 + 0x42, (((f32)temp_s2 / 4294967296.0f) * 90.0f) - 45.0f,
@@ -372,10 +372,10 @@ s32 func_87E021CC(u32 arg0) {
 /* mkdraft:func_87E021CC end */
 
 void func_87E02438(void) {
-    func_8004C8C0(0x1A4);
-    func_8004C8C0(0x1A5);
-    func_8004C8C0(0x1A6);
-    func_8004C8C0(0x1A7);
+    ResourceManager_LoadTextureFile(0x1A4);
+    ResourceManager_LoadTextureFile(0x1A5);
+    ResourceManager_LoadTextureFile(0x1A6);
+    ResourceManager_LoadTextureFile(0x1A7);
 }
 
 extern s32 func_80040E80(s32, void *);
@@ -426,24 +426,24 @@ void func_87E02538(u8 *arg0) {
             //!bug: a kind outside 0..3 can leave the image words uninitialized.
             switch (*(s32 *)(state + 4)) {
             case 0:
-                texture = func_8004C990(424, 5);
+                texture = ResourceManager_GetTexture(424, 5);
                 frame = func_87E01798(*(s32 *)state);
                 break;
             case 1:
-                texture = func_8004C990(424, 6);
+                texture = ResourceManager_GetTexture(424, 6);
                 frame = func_87E017CC(*(s32 *)state);
                 break;
             case 2:
-                texture = func_8004C990(424, 0);
+                texture = ResourceManager_GetTexture(424, 0);
                 frame = func_87E01800(*(s32 *)state);
                 break;
             case 3:
-                texture = func_8004C990(424, 4);
+                texture = ResourceManager_GetTexture(424, 4);
                 frame = func_87E01834(*(s32 *)state);
                 break;
             }
-            func_8004D19C(0, 0, texture, 0, 0);
-            func_8004D19C(77, 3, frame, 0, 0);
+            Texture_Draw(0, 0, texture, 0, 0);
+            Texture_Draw(77, 3, frame, 0, 0);
             gSPDisplayList(D_800D0510++, D_80094F50);
             node = *(u8 **)(node + 4);
         } while (node != NULL);

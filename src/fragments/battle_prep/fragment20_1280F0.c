@@ -13,7 +13,7 @@ extern void _bzero(void *arg0, s32 arg1);
 
 
 extern s32 BinArchive_Open(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_80054CC4(u8 *arg0, s32 arg1);
+extern void Save_LoadSuspendRecord(u8 *arg0, s32 arg1);
 
 
 void func_82600020(u8 *arg0) {
@@ -28,7 +28,7 @@ void func_82600020(u8 *arg0) {
     {
         s16 n = *(s16 *)((u8 *)D_82615324 + 4);
         if (n >= 0) {
-            *(void **)(arg0 + 0xC) = func_80004B4C(archive, n);
+            *(void **)(arg0 + 0xC) = BinArchive_GetFile(archive, n);
         } else {
             *(u32 *)(arg0 + 0xC) = 0;
         }
@@ -39,7 +39,7 @@ void func_82600020(u8 *arg0) {
         flag = 1;
     }
     if (flag != 0) {
-        *(void **)(arg0 + 0xAC) = func_80004B4C(archive, 5);
+        *(void **)(arg0 + 0xAC) = BinArchive_GetFile(archive, 5);
     }
     *(void **)arg0 = D_82615324;
     *(s16 *)(arg0 + 0x16) = *(s16 *)((u8 *)D_82615324 + 0x88);
@@ -85,7 +85,7 @@ void func_82600020(u8 *arg0) {
         }
         desc += 0x428;
     }
-    func_80054CC4(arg0 + 0x900, 0);
+    Save_LoadSuspendRecord(arg0 + 0x900, 0);
     TrailEffect_Initialize();
 }
 
@@ -133,9 +133,9 @@ extern s32 func_8004C4B0(s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern void func_80051D64(s32, s32);
-extern s32 func_80054E48(s32);
-extern s32 func_80055948(s32);
+extern void Save_CommitTypedRecord(s32, s32);
+extern s32 Save_FlushBank(s32);
+extern s32 Save_EnsureBankLoaded(s32);
 extern void func_826005F0(void *);
 extern void func_826020C0(void *);
 
@@ -157,18 +157,18 @@ s32 func_826003BC(s32 arg0, void *arg1) {
     }
     Gfx_InitDisplayListBuffers(0x10000, 0);
     configuration = func_800082E0(1, 0, 2, 0, 2, 1);
-    func_8004C09C(0x43);
+    ResourceManager_Init(0x43);
     func_8004C4B0(0x29);
     func_8004C4B0(0x48);
     func_8004C4B0(0x2A);
     func_8004C4B0(0x12);
     func_8004C4B0(0x46);
     func_8004C4B0(0x47);
-    func_80047588(0xC, 0);
+    Font_Init(0xC, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     func_82600020(&D_82615A80);
-    func_80008514(configuration);
+    StageContext_Activate(configuration);
     do {
         main_pool_push_state(0x6D707263);
         switch (state) {
@@ -193,9 +193,9 @@ s32 func_826003BC(s32 arg0, void *arg1) {
         main_pool_pop_state(0x6D707263);
     } while (state != 3);
     func_826002BC(&D_82615A80);
-    func_80008574();
-    func_80051D64(0x14, 0);
-    func_80054E48(3);
+    StageContext_Deactivate();
+    Save_CommitTypedRecord(0x14, 0);
+    Save_FlushBank(3);
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

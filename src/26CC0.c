@@ -10,7 +10,7 @@ void func_800260C0(s32 kind, s32 category, s32 request) {
     Color_80026938 *entry;
 
     force = 0;
-    func_8002AAFC(0);
+    Announcer_UpdateBattleState(0);
     D_80090220 = 0;
     D_80090A54 = 0;
     AudioThread_QueueCmdS32(0x83040000, 0);
@@ -60,7 +60,7 @@ void func_800260C0(s32 kind, s32 category, s32 request) {
             } else {
                 D_80090BA0 = D_80090B6C;
             }
-            func_8002A80C(entry->third);
+            Announcer_SetActive(entry->third);
             func_8002A7A8(category, request);
             D_80090B94 = category;
             D_80090B98 = request;
@@ -154,12 +154,12 @@ void Audio_ResetCategoryState(void) {
             AudioThread_QueueCmdS32(0x82010000U, 0);
             AudioThread_QueueCmdF32(0x41010000, 0.63f);
             D_80090B80 = 1;
-            func_80024D44();
+            Audio_ResetVoiceCues();
             AudioThread_QueueCmdS32(0x82032300U, 0);
             D_80090A50 = 35;
             break;
         case 30:
-            func_80024D44();
+            Audio_ResetVoiceCues();
             AudioThread_QueueCmdS32(0x82032300U, 0);
             D_80090A50 = 35;
             break;
@@ -207,7 +207,7 @@ void Audio_ResetCategoryState(void) {
  * default; cases 16 and 17 yield -1 and -2. The second switch on arg1 adds arg1 to the result for
  * arg1 10 (when arg0 is 10-15) and for the default; arg1 11 returns -2 when arg0 is outside 10-15,
  * and arg1 40 returns -3.
- * Called by func_80021ED8 (//@src/229E0.c) and func_8002B1CC (//@src/290C0.c). A negative result
+ * Called by Audio_PlayMusic (//@src/229E0.c) and func_8002B1CC (//@src/290C0.c). A negative result
  * means no sound; both callers clamp it to 0.
  */
 s32 func_800265B0(u32 arg0, s32 arg1) {

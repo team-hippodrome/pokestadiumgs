@@ -189,11 +189,11 @@ void func_83100584(void *arg0) {
     u8 *sp18;
     u8 *temp_v0;
 
-    temp_v0 = func_8006218C(0x18, 0, 0, 0);
+    temp_v0 = Deck_Open(0x18, 0, 0, 0);
     if (temp_v0 != NULL) {
         sp18 = temp_v0;
         ((u8 *)arg0)[0x2EC] = func_80062390((u8 *)arg0 + 0xCC, 8, temp_v0);
-        func_80062304(sp18);
+        Deck_Close(sp18);
         return;
     }
     ((u8 *)arg0)[0x2EC] = 0;
@@ -608,8 +608,8 @@ void Fragment6_DrawAvailableEntryList(void *definition, u8 *state, s16 *origin) 
     WidgetResources_DrawRecords((s32)definition, (s32)state, (s32)origin);
     gSPDisplayList(D_800D0510++, D_80094DB8);
     Gfx_FillRectRgba((s16)(origin[0] + 54), (s16)(origin[1] + 54), 253, 286, 0, 0, 0, (u8)(100.0f * weight));
-    func_800498C4();
-    func_800496A4(8, 1);
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
     func_8004972C(255, 255, 255, (s32)(255.0f * weight));
     for (i = 0; i < 10; i++) {
         scroll = state[67];
@@ -633,9 +633,9 @@ void Fragment6_DrawAvailableEntryList(void *definition, u8 *state, s16 *origin) 
         } else {
             func_8004972C(255, 255, 255, (s32)(255.0f * weight));
         }
-        func_800495BC(origin[0] + 111, origin[1] + row_y + 70, func_8004C874(44, label));
+        Font_Printf(origin[0] + 111, origin[1] + row_y + 70, Text_GetString(44, label));
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     scroll = state[67];
     if (scroll > 0) {
         func_81803964(D_83103208, origin, weight, 0);
@@ -691,19 +691,19 @@ void Fragment6_DrawSavedEntryList(void *definition, u8 *state, s16 *origin) {
     WidgetResources_DrawRecords((s32)definition, (s32)state, (s32)origin);
     WidgetTexture_DrawRecord(D_831034C4, (u8 *)origin, weight, has_entries ? 0 : 2);
     WidgetText_DrawRecordWithSetup(D_83103504, origin, weight, has_entries ? 0 : 2);
-    func_800498C4();
-    func_800496A4(8, 1);
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
     func_8004972C(255, 255, 255, (s32)(255.0f * weight));
     for (i = 0; i < list->count; i++) {
         if (i + 1 == list->selected) {
             func_8004972C(255, 255, 0, (s32)(255.0f * weight));
         }
-        func_800495BC(origin[0] + 59, origin[1] + i * 26 + 39, list->entries[i]);
+        Font_Printf(origin[0] + 59, origin[1] + i * 26 + 39, list->entries[i]);
         if (i + 1 == list->selected) {
             func_8004972C(255, 255, 255, (s32)(255.0f * weight));
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     gSPDisplayList(D_800D0510++, D_80094DB8);
     for (i = 1; i != 8; i++) {
         Gfx_FillRectRgba((s16)(origin[0] + 49), (s16)(origin[1] + i * 26 + 35), 172, 1, 70, 120, 70, (u8)(255.0f * weight));
@@ -795,18 +795,18 @@ void func_83101D74(void *arg0) {
     s32 temp_v1;
 
     main_pool_push_state(0x46425352);
-    func_8004C09C(7);
-    temp_v0 = func_8004D690(0x16);
+    ResourceManager_Init(7);
+    temp_v0 = ResourceManager_LoadImage(0x16);
     *(void **)((u8 *)arg0 + 0x5C) = temp_v0;
-    func_8004C8C0(0x32);
-    func_8004C8C0(0x76);
+    ResourceManager_LoadTextureFile(0x32);
+    ResourceManager_LoadTextureFile(0x76);
     WidgetTree_OpenMessagePanel_fragment4(arg0);
     func_8004C594(1, ((u8 *)arg0)[0x40] + ((u8 *)arg0)[0x43] - 1);
     func_8004C594(2, ((u8 *)arg0)[0xCB]);
     func_817000A4();
-    temp_v1 = (s32)func_8004C874(0x2C, 0x3F);
+    temp_v1 = (s32)Text_GetString(0x2C, 0x3F);
     func_81700974(0, 0, 0x30, 0x10, temp_v1, D_831038C7, D_831038D0, 0);
-    temp_v1 = (s32)func_8004C874(0x2C, 0x40);
+    temp_v1 = (s32)Text_GetString(0x2C, 0x40);
     func_81700974(1, 0x280, 0x30, 8, temp_v1, D_831038C7, D_831038D0, 0);
     if (((u8 *)arg0)[0x1F] != 0) {
         func_81700C70(0);
@@ -821,20 +821,20 @@ extern void func_818017A8(void);
 extern void func_81805308(void *);
 extern void func_8004C398();
 extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
-extern void func_80008624(void);
+extern void StageLoader_EmitSegments(void);
 extern u8 fragment83_ROM_START[];
 extern u8 fragment84_ROM_START[];
 void func_83101EB0(void) {
     BgStage_DrawFrame();
     func_818017A8();
     func_81805308(D_831039B0);
-    func_80008648();
+    BgStage_AdvanceFrame();
     StageLoader_WaitForRetrace();
     func_8004C398();
     main_pool_pop_state(0x46425352);
     Fragment_LoadAndCall((((u32)&D_82C00000 & 0x0FF00000) >> 20) - 0x10, fragment83_ROM_START, fragment84_ROM_START, 0x200, D_83103A18);
     func_83101D74(D_831039B0);
-    func_80008624();
+    StageLoader_EmitSegments();
     D_83103A14 = 0;
 }
 
@@ -845,7 +845,7 @@ s32 func_83101F5C(s32 arg0) {
     s32 var_v1;
 
     var_s1 = 0;
-    func_80064D28();
+    Game_ReadInputs();
     if ((D_831039B0[0x1C] == D_831039B0[0x1D]) && (D_831039B0[0x1E] == D_831039B0[0x1D])) {
         var_s1 = *(s32 *)(D_831039B0 + 0x2F0);
     }
@@ -873,7 +873,7 @@ void func_83101FFC(s32 arg0) {
     func_8004C594(1, D_831039B0[0x40] + D_831039B0[0x43] - 1);
     func_8004C594(2, D_83103A7B);
     func_81805308(D_831039B0);
-    func_80008648();
+    BgStage_AdvanceFrame();
     if (D_83103A14 > 0) {
         func_83101EB0();
     }
@@ -892,7 +892,7 @@ void func_83102080(s32 arg0, s32 arg1) {
     } while (var_s0 != 1);
 }
 
-extern void func_80055948(s32);
+extern void Save_EnsureBankLoaded(s32);
 extern void func_81801794(void);
 extern void func_800355E4(s32);
 extern u8 D_1000000;
@@ -903,17 +903,17 @@ void func_831020D0(s32 arg0, s32 arg1) {
     u8 *sp20;
 
     Asset_LoadToSegment((s32)(((u32)(s32)&D_1000000 & 0x0F000000) >> 24), &D_446E30, D_447D00, 0);
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     sp20 = MainPool_AllocState(main_pool_get_available(), 0);
     D_83103CA4 = func_81600E28(sp20, 1, 0xA);
     MainPool_FinalizeAllocation(sp20);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_80047588(0x1C, 0);
+    Font_Init(0x1C, 0);
     Fragment6_InitializeSelectionState(D_831039B0, D_83103CA4, arg1);
     func_83101D74(D_831039B0);
-    func_80008514(sp24);
-    func_800086A4(2);
+    StageContext_Activate(sp24);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     func_81801794();
     func_800355E4(0x40);
@@ -923,7 +923,7 @@ extern void func_80047610();
 extern void func_8004C398();
 
 void func_831021E8(s32 arg0, s32 arg1) {
-    func_80008574();
+    StageContext_Deactivate();
     func_8004C398();
     func_80047610();
     Gfx_FreeDisplayListBuffers();

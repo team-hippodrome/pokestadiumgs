@@ -108,8 +108,8 @@ s16 SceneInput_SelectScoredDirection(s32 index, s32 rank, f32 threshold) {
         score_cursor++;
     }
     for (i = 0; i < 5; i++) {
-        first = func_8003570C() % 5;
-        second = func_8003570C() % 5;
+        first = Math_NextLcg() % 5;
+        second = Math_NextLcg() % 5;
         func_86206790(&scores[first], &scores[second], (s32 *)&choices[first], (s32 *)&choices[second]);
     }
     for (i = 5 - 1; i != 0; i--) {
@@ -169,30 +169,30 @@ s16 SceneInput_UpdateCpuSelection(s32 index) {
     /* Every difficulty consumes three random draws, including fixed-rank cases. */
     switch (*(s32 *)(state + 12)) {
     case 0:
-        entry_delay = func_8003570C() % 41 + 40;
-        rank = func_8003570C() % 3;
+        entry_delay = Math_NextLcg() % 41 + 40;
+        rank = Math_NextLcg() % 3;
         threshold = 0.0f;
-        release_delay = func_8003570C() % 31;
+        release_delay = Math_NextLcg() % 31;
         break;
     case 1:
-        entry_delay = func_8003570C() % 18 + 17;
-        rank = func_8003570C() & 1;
+        entry_delay = Math_NextLcg() % 18 + 17;
+        rank = Math_NextLcg() & 1;
         threshold = 0.7f;
-        release_delay = func_8003570C() % 13;
+        release_delay = Math_NextLcg() % 13;
         break;
     case 2:
-        entry_delay = (func_8003570C() & 0xF) + 15;
-        func_8003570C();
+        entry_delay = (Math_NextLcg() & 0xF) + 15;
+        Math_NextLcg();
         rank = 0;
         threshold = 0.85f;
-        release_delay = func_8003570C() % 6;
+        release_delay = Math_NextLcg() % 6;
         break;
     case 3:
-        entry_delay = func_8003570C() % 13 + 12;
-        func_8003570C();
+        entry_delay = Math_NextLcg() % 13 + 12;
+        Math_NextLcg();
         rank = 0;
         threshold = 0.9f;
-        release_delay = func_8003570C() & 3;
+        release_delay = Math_NextLcg() & 3;
         break;
     }
     buttons = SceneInput_AdvanceSelectionPhase(index, entry_delay, rank, threshold, release_delay);

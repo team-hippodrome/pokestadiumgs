@@ -5,10 +5,10 @@
 
 
 /* Function prototypes */
-void func_800231A0(u32 arg0, u32 arg1, u32 arg2);
+void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2);
 
 
-void func_800238C4(void);
+void Audio_FadeOutPlayer1Slow(void);
 void func_800239C8(void);
 
 #endif // _23DA0_H_

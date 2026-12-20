@@ -1,7 +1,7 @@
 #include "33A40.h"
 // include/229E0.h declares these four audio register wrappers with s32 formals
 // (a spelling that exists so the `s32 *p = &arg0;` masks in src/340C0.c compile).
-// The retail wrappers take u8: func_800333CC's switch passes a u8 local and the
+// The retail wrappers take u8: GbAudio_WriteChannelRegisters's switch passes a u8 local and the
 // targets mask with `andi a0,a1,0xFF` only under a u8 formal. Renaming the four
 // identifiers during the include keeps the header's s32 declarations out of
 // this TU; nothing else in this file calls them.
@@ -16,7 +16,7 @@
 #undef func_8003386C
 
 
-void func_80032E40(u8 arg0) {
+void GbAudio_ClearChannel(u8 arg0) {
     GbAudioStreamRecord *p = (GbAudioStreamRecord *)&D_800D2B78 + arg0;
     p->unk_00 = 0; p->unk_02 = 0; p->flags_03 = 0; p->flags_04 = 0; p->unk_05 = 0;
     p->unk_08 = NULL; p->unk_0C = NULL; p->unk_10 = 0;
@@ -47,7 +47,7 @@ void GbAudio_ResetState(void) {
     GbAudio_QueueRegisterWrite(0xFF25, 0, 0);
     GbAudio_QueueRegisterWrite(0xFF26, 0x80, 0);
     for (index = 0; index != 8; index++) {
-        func_80032E40(index);
+        GbAudio_ClearChannel(index);
     }
     D_800D2B40 = 0;
     D_800D2B42 = 0;
@@ -105,14 +105,14 @@ void func_80033188(void) {
 
  void func_800331C8(void) { D_800D2B41 = 0; }
 
-/* mkdraft:func_800331D4 begin */
+/* mkdraft:GbAudio_UpdateChannels begin */
 
 // D_800D2B78 holds eight 0x3C-byte GbAudioStreamRecord entries; the record
 // checks below address them through this base.
 #define REC(i) (((GbAudioStreamRecord *)&D_800D2B78)[i])
 
 
-void func_800331D4(void) {
+void GbAudio_UpdateChannels(void) {
     u32 i;
     u8 channel;
 
@@ -140,7 +140,7 @@ void func_800331D4(void) {
                     REC(i).flags_14 |= 0x20;
                 }
                 if (i >= 4 || !(REC(4).flags_03 & 1)) {
-                    func_800333CC(channel);
+                    GbAudio_WriteChannelRegisters(channel);
                     D_800D2B4A |= REC(i).unk_24;
                 }
                 REC(i).flags_14 = 0;
@@ -150,9 +150,9 @@ void func_800331D4(void) {
         func_800319D0(0xFF25, D_800D2B4A, 0);
     }
 }
-/* mkdraft:func_800331D4 end */
+/* mkdraft:GbAudio_UpdateChannels end */
 
-/* mkdraft:func_800333CC begin */
+/* mkdraft:GbAudio_WriteChannelRegisters begin */
 extern void func_80033488(u8 arg0);
 extern void func_800334C0(u8 arg0);
 extern void func_80033670(u8 arg0);
@@ -172,7 +172,7 @@ extern void func_8003386C(u8 arg0);
 // what the top of this file does. No other function in this file calls them.
 
 
-void func_800333CC(u8 arg0) {
+void GbAudio_WriteChannelRegisters(u8 arg0) {
     u8 v;
     v = arg0 & 7;
     switch (v) {
@@ -186,7 +186,7 @@ void func_800333CC(u8 arg0) {
     case 7: func_80033890(v); break;
     }
 }
-/* mkdraft:func_800333CC end */
+/* mkdraft:GbAudio_WriteChannelRegisters end */
 
 void GbAudio_UpdateChannelIfEnabled(u8 channel) {
     if (!(D_800D2B58 & 0x80)) {

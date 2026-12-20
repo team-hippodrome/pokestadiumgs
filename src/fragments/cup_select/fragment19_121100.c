@@ -219,7 +219,7 @@ void func_823003B4(s16 *arg0) {
     u8 alpha;
     f32 alpha_value;
     unk_D_82305E68_entry *entry;
-    func_8004657C();
+    Gfx_ResetScreenScissor();
     width = 640;
     height = 480;
     step = 32;
@@ -266,13 +266,13 @@ s32 func_823008CC(s32 arg0) {
     switch (D_82305E68[0x7C / 2]) {
         case 0:
             if (arg0 == 0) {
-                func_800468A0(D_82305E94);
+                Gfx_DrawScreenBackground(D_82305E94);
             }
             break;
         case 1:
             if (arg0 == 0) {
                 if (D_82305EE8 != 0) {
-                    func_800468A0(D_82305E94);
+                    Gfx_DrawScreenBackground(D_82305E94);
                 }
             } else {
                 func_823003B4(&D_82305EE4);
@@ -283,7 +283,7 @@ s32 func_823008CC(s32 arg0) {
             break;
         case 2:
             if (arg0 != 0) {
-                func_800468A0(D_82305E98);
+                Gfx_DrawScreenBackground(D_82305E98);
             }
             result = 1;
             break;
@@ -567,7 +567,7 @@ void func_8230125C(void) {
 
     gSPDisplayList(D_800D0510++, D_80094E78);
     gDPSetPrimColor(D_800D0510++, 0, 0, 0xFF, 0xFF, 0, 0xFF);
-    func_8004D1FC((u8 *)func_8004C990(147, 0));
+    Texture_LoadBlock((u8 *)ResourceManager_GetTexture(147, 0));
     // Address of the per-frame "disable" flag word. Reached through this pointer so
     // uopt rematerializes it as `lui %hi` plus a folded `lhu %lo` at each of the three
     // reads; reading D_82305E72 directly hoists the address into a ninth saved
@@ -962,7 +962,7 @@ void func_82301DA0(s32 x, s32 y, s32 width, s32 height) {
     s32 h;
     f32 scale;
 
-    tex = (u8 *)func_8004C990(44, 0);
+    tex = (u8 *)ResourceManager_GetTexture(44, 0);
     if (tex == NULL) {
         return;
     }
@@ -970,7 +970,7 @@ void func_82301DA0(s32 x, s32 y, s32 width, s32 height) {
     h = height - 16;
     scale = (f32)w / (f32)(u32)*(u16 *)tex;
     if (scale > 0.0f && w > 0 && h > 0) {
-        func_8004D1FC(tex);
+        Texture_LoadBlock(tex);
         step = 1024.0f / scale;
         // FAKE: the unsigned 16U keeps IDO from reusing w and h across the call.
         GfxRect_DrawTextured(x + 8, y + 8, width - 16U, height - 16U, 0, 0,
@@ -1068,8 +1068,8 @@ void func_82302258(u8 *arg0) {
     }
 }
 
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(u8 *, s32 *);
+extern s32 UiScript_Load(s32);
+extern void UiScript_CheckResources(u8 *, s32 *);
 extern void func_8004E308(void *, void *, void *);
 extern s32 func_8004C4B0(s32);
 extern void *func_80040E80(void *, void *);
@@ -1137,76 +1137,76 @@ void func_82302320(s32 arg0, s32 arg1) {
         (&D_82305EB4)[i + 15] = 0;
     }
     func_82301088();
-    setup->unk_34 = func_8004DC6C(0x72);
+    setup->unk_34 = UiScript_Load(0x72);
     if (setup->unk_34 != 0) {
-        func_8004DCFC((u8 *)setup->unk_34, 0);
+        UiScript_CheckResources((u8 *)setup->unk_34, 0);
     }
-    func_8004C8C0(0x49);
-    func_8004C8C0(0x4D);
-    func_8004C8C0(0x4B);
-    func_8004C8C0(0x2C);
-    func_8004C8C0(0x93);
+    ResourceManager_LoadTextureFile(0x49);
+    ResourceManager_LoadTextureFile(0x4D);
+    ResourceManager_LoadTextureFile(0x4B);
+    ResourceManager_LoadTextureFile(0x2C);
+    ResourceManager_LoadTextureFile(0x93);
     func_8004C4B0(0x2E);
     node = MainPool_AllocState((s32)main_pool_get_available(), 0);
     setup->unk_38 = func_8004EB58((s32)node, setup->unk_34);
     D_82305EAC = (s32)func_80040E80(node, (u8 *)D_82305B34);
     MainPool_FinalizeAllocation(node);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x42414259), func_82301434, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x4E494E54), func_82301434, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x43484C47), func_82301434, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x52545247), func_823015B0, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x52554C45), func_823015B0, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x625F7031), func_823014EC, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x625F7032), func_823014EC, (void *)1);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E5F7031), func_823014EC, (void *)2);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E5F7032), func_823014EC, (void *)3);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x755F7031), func_823014EC, (void *)4);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x755F7032), func_823014EC, (void *)5);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x635F7031), func_823014EC, (void *)6);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x696D6765), func_82301964, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x695F7769), func_82301C80, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x77695F63), func_82301D78, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x735F7769), func_82301EF0, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x736C6966), func_82301638, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D30), func_823016B4, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6C765F30), func_82301814, (void *)1);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D31), func_823016B4, (void *)2);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6C765F31), func_82301814, (void *)3);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D32), func_823016B4, (void *)4);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6C765F32), func_82301814, (void *)5);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D33), func_823016B4, (void *)6);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x42414259), func_82301434, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x4E494E54), func_82301434, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x43484C47), func_82301434, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x52545247), func_823015B0, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x52554C45), func_823015B0, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x625F7031), func_823014EC, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x625F7032), func_823014EC, (void *)1);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6E5F7031), func_823014EC, (void *)2);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6E5F7032), func_823014EC, (void *)3);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x755F7031), func_823014EC, (void *)4);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x755F7032), func_823014EC, (void *)5);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x635F7031), func_823014EC, (void *)6);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x696D6765), func_82301964, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x695F7769), func_82301C80, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x77695F63), func_82301D78, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x735F7769), func_82301EF0, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x736C6966), func_82301638, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6E616D30), func_823016B4, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6C765F30), func_82301814, (void *)1);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6E616D31), func_823016B4, (void *)2);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6C765F31), func_82301814, (void *)3);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6E616D32), func_823016B4, (void *)4);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6C765F32), func_82301814, (void *)5);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6E616D33), func_823016B4, (void *)6);
     for (i = 0; i < 4; i++) {
-        func_8004E308(func_8005049C((void *)setup->unk_38, 0x74655F30 + i), func_823019F4, (void *)i);
+        func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x74655F30 + i), func_823019F4, (void *)i);
     }
     func_823020EC(D_82305E68);
     func_82302258(D_82305E68);
     D_82306850[0] = 0;
     D_82306850[1] = 0;
     D_82306854 = D_82305E8C;
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x625F6370), func_82301B2C, D_82306850);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x625F6370), func_82301B2C, D_82306850);
     for (i = 0; i < 4; i++) {
         D_82306860[i].kind = 1;
         D_82306860[i].index = i;
         D_82306860[i].data = D_82305E8C + 2;
-        func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E695F30 + i), func_82301B2C, &D_82306860[i]);
+        func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6E695F30 + i), func_82301B2C, &D_82306860[i]);
     }
     D_823068A0.kind = 2;
     D_823068A0.index = 0;
     D_823068A4 = D_82305E90;
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x755F6370), func_82301B2C, &D_823068A0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x755F6370), func_82301B2C, &D_823068A0);
     for (i = 0; i != 4; i++) {
         D_823068B0[i].kind = 3;
         D_823068B0[i].index = i;
         D_823068B0[i].data = D_82305E90 + 2;
-        func_8004E308(func_8005049C((void *)setup->unk_38, 0x63685F30 + i), func_82301B2C, &D_823068B0[i]);
+        func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x63685F30 + i), func_82301B2C, &D_823068B0[i]);
     }
     ModelRenderer_InitDisplayRoots();
     func_823053A8();
     func_8230009C();
     func_817000A4();
-    node = func_8005049C((void *)setup->unk_38, 0x62617230);
-    func_81700974(0, 0, ((s16 *)node)[5], 0x10, func_8004C874(0x2E, 0xD), &px, &py, *(s16 *)D_82305A70);
-    node = func_8005049C((void *)setup->unk_38, 0x62617231);
+    node = UiTree_FindNode((void *)setup->unk_38, 0x62617230);
+    func_81700974(0, 0, ((s16 *)node)[5], 0x10, Text_GetString(0x2E, 0xD), &px, &py, *(s16 *)D_82305A70);
+    node = UiTree_FindNode((void *)setup->unk_38, 0x62617231);
     func_81700974(2, 0, ((s16 *)node)[5], 8, 0, &px, &py, 0);
     if (arg1 == 0) {
         func_81700C70(0);
@@ -1215,10 +1215,10 @@ void func_82302320(s32 arg0, s32 arg1) {
 }
 
 void func_82302B44(void) {
-    func_800498C4();
-    func_800496A4(8, 0);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
     func_8004972C(0, 0xFF, 0xFF, 0xFF);
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 void func_82302B8C(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 flip) {
@@ -1227,7 +1227,7 @@ void func_82302B8C(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 f
     s32 s;
     f32 step;
 
-    tex = (u8 *)func_8004C990(77, 0);
+    tex = (u8 *)ResourceManager_GetTexture(77, 0);
     if (tex != NULL) {
         scale = (f32)width / (f32)(u32)*(u16 *)tex;
         if (scale > 0.0f && width > 0 && height > 0) {
@@ -1238,7 +1238,7 @@ void func_82302B8C(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 f
                 s = (*(u16 *)tex - 1) << 5;
                 scale = 0.0f - scale;
             }
-            func_8004D1FC(tex);
+            Texture_LoadBlock(tex);
             step = 1024.0f / scale;
             GfxRect_DrawTextured(x, y, width, height, s, 0, (s32)(((step > 0.0f) ? 0.5f : -0.5f) + step), 1024, 0);
         }
@@ -1246,18 +1246,18 @@ void func_82302B8C(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 f
 }
 
 // Close to func_8260B8CC (fragment20); draws resource 75 instead of 81, returns early when
-// func_8004C990 finds no resource or height is not positive, and passes the resource to
-// func_8004D1FC before drawing. Same body as func_82100214 (fragment25).
+// ResourceManager_GetTexture finds no resource or height is not positive, and passes the resource to
+// Texture_LoadBlock before drawing. Same body as func_82100214 (fragment25).
 void func_82302D2C(s32 x, s32 y, s32 width, s32 height) {
     s32 resource;
     s32 tile_width;
     s32 tile_height;
 
-    resource = func_8004C990(75, 0);
+    resource = ResourceManager_GetTexture(75, 0);
     if (resource != 0 && height > 0) {
         tile_width = ((u16 *)resource)[0] / 4;
         tile_height = ((u16 *)resource)[1];
-        func_8004D1FC((u8 *)resource);
+        Texture_LoadBlock((u8 *)resource);
         GfxRect_DrawTextured(x, y, tile_width, tile_height, 0, 0, 1024, 1024, 0);
         GfxRect_DrawTextured(x + tile_width, y, width - tile_width * 2, tile_height,
                              tile_width << 5, 0, 0, 1024, 0);
@@ -1284,21 +1284,21 @@ extern s32 D_82305EAC;
 void func_82303038(void) {
     BgStage_DrawFrame();
     if (func_823008CC(0) == 0) {
-        func_800503A4(D_82305EA0);
+        UiTree_Draw(D_82305EA0);
         func_81700908();
         func_82302B44();
         func_8230125C();
         Geo_RenderRootNode(D_82305EAC);
     }
     func_823008CC(1);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 s32 func_823030A4(void) {
     return func_823000E8();
 }
 
-extern s32 func_8006A600(s32 arg0, s32 arg1, s32 arg2);
+extern s32 BattleSetup_GetRulesForRoom(s32 arg0, s32 arg1, s32 arg2);
 
 
 // Movement-table walk for one entry of D_82305A74 (0x24 bytes per entry). The four
@@ -1377,7 +1377,7 @@ s32 func_823030C4(void) {
             D_82305E6C = -1;
             func_800226C0(3);
         } else if (buttons_final & 0x10) {
-            call_result = func_8006A600(*(u16 *)entry, 1, (s32) * (s16 *)D_82305A70);
+            call_result = BattleSetup_GetRulesForRoom(*(u16 *)entry, 1, (s32) * (s16 *)D_82305A70);
             result = 1;
             D_82305E6C = -2;
             D_82305EA8 = func_800718B8(call_result);
@@ -1472,8 +1472,8 @@ s32 func_82303308(void)
 
 s32 func_82303488(void) { s32 result = 0; s16 *counter = D_82305E68; if (func_82300AB4()) result = 1; if (func_82300F4C()) result |= 2; if (result == 3) { if (++counter[0] < 2) result = 0; } else result = 0; return result; }
 
-extern void func_80008624(void);
-extern void func_800225C4(s32);
+extern void StageLoader_EmitSegments(void);
+extern void Audio_FadeOutMusic(s32);
 
 s32 func_82303508(void) {
     s32 result;
@@ -1492,16 +1492,16 @@ s32 func_82303508(void) {
         if (++counter[0] >= 2) {
             StageLoader_WaitForRetrace();
             main_pool_pop_state(0x63776C70);
-            D_82305E98 = func_8004D690(*(s16 *)(entry + 8));
+            D_82305E98 = ResourceManager_LoadImage(*(s16 *)(entry + 8));
             main_pool_push_state(0x63776C70);
-            func_80008624();
+            StageLoader_EmitSegments();
             func_82300020(0);
             counter[0] = 0;
         }
     } else if (func_823000F8() != 0) {
         if (++counter[0] >= 2) {
             result = 1;
-            func_800225C4(func_80001FF0());
+            Audio_FadeOutMusic(Display_GetRefreshRate());
         }
     }
     return result;
@@ -1543,7 +1543,7 @@ s32 func_8230362C(s32 arg0, s32 arg1) {
                 entry = &D_82305A74[(timer[2])];
                 if (entry->unk_02 >= 2) {
                     timer[3] = (u16)D_82305E68[(timer[2]) + 14] - 1;
-                    func_81700B8C(2, (const char *)func_8004C874((u16)D_82305E68[(timer[2]) + 6], (u16)D_82305E68[(timer[2]) + 10]));
+                    func_81700B8C(2, (const char *)Text_GetString((u16)D_82305E68[(timer[2]) + 6], (u16)D_82305E68[(timer[2]) + 10]));
                     func_81700C0C(2);
                     result = 3;
                     func_82305988((u16)entry->unk_00, D_82305E84[timer[2]]);
@@ -1635,19 +1635,19 @@ s32 func_82303A04(s32 arg0, s32 arg1) {
     if (D_82305A70[2] != 0) {
         state = 1;
     }
-    func_8004C09C(263);
-    D_82305E94 = func_8004D690(12);
+    ResourceManager_Init(263);
+    D_82305E94 = ResourceManager_LoadImage(12);
     func_82302320(arg0, arg1);
     main_pool_push_state(0x63776C70);
     entry = (u8 *)&D_82305A74[D_82305E6A];
-    D_82305E98 = func_8004D690(*(s16 *)(entry + 8));
-    func_80008624();
+    D_82305E98 = ResourceManager_LoadImage(*(s16 *)(entry + 8));
+    StageLoader_EmitSegments();
     if (StageContext_GetFadeMode() != 0) {
-        func_800086A4(2);
+        StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);
     }
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_82300368();
         func_8170024C();
         func_82300AF8();
@@ -1677,8 +1677,8 @@ s32 func_82303B5C(void) {
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, s32, s32);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern void func_80055948(s32);
-extern void func_80008624(void);
+extern void Save_EnsureBankLoaded(s32);
+extern void StageLoader_EmitSegments(void);
 extern u8 D_1000000;
 extern u8 D_446E30;
 extern u8 D_447D00;
@@ -1698,9 +1698,9 @@ void func_82303B94(s32 arg0, s8 *arg1) {
     var_s3 = 1;
     D_82305A70 = arg1;
     main_pool_push_state(0x4350534C);
-    func_80047588(0x1C, 0);
+    Font_Init(0x1C, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     var_a1 = 0;
     // FAKE: the redundant else arm keeps the two-arm block uopt folds into beqz/b/li (plain ``if (x) var_a1 = 1;'' gives no branch); 300 without
     if (*(s16 *) D_82305A70 != 0) {
@@ -1708,8 +1708,8 @@ void func_82303B94(s32 arg0, s8 *arg1) {
     } else {
         var_a1 = 0;
     }
-    func_80055EF0(D_82305D70, var_a1);
-    func_80008624();
+    Save_GetRoundProgress(D_82305D70, var_a1);
+    StageLoader_EmitSegments();
     do {
         main_pool_push_state(0x6C6F6F70);
         // FAKE: the (s32) dispatch keeps the case constants from being CSE'd with ``var_s0 = 1'' below (uncast switch gives move s0,s4); 200 without

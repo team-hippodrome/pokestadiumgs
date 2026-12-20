@@ -398,19 +398,19 @@ void func_8004EA60(void) {
  * Returns value unchanged when value <= 0; otherwise returns 1 << (value + 31). MIPS variable shifts use
  * only the low 5 bits of the count, so for value 1-32 this is 1 << (value - 1) (inferred from the ISA, not
  * checked against a trace).
- * Called by func_8004C8C0 (//@src/4CC20.c) and func_8004EA60 (same file).
+ * Called by ResourceManager_LoadTextureFile (//@src/4CC20.c) and func_8004EA60 (same file).
  */
 s32 func_8004EB1C(s32 value) { s32 result = value; if (value > 0) result = 1 << (value + 31); return result; }
 
 /*
  * Returns the u16 at arg0.
- * Called by func_8004C8C0 (//@src/4CC20.c).
+ * Called by ResourceManager_LoadTextureFile (//@src/4CC20.c).
  */
 u16 func_8004EB38(u16 *arg0) { return *arg0; }
 
 /*
  * Returns the size field (unk_00) of the table entry D_80097154[*arg0], which is the size of the command at arg0.
- * Called by func_8004C8C0 (//@src/4CC20.c).
+ * Called by ResourceManager_LoadTextureFile (//@src/4CC20.c).
  * PC port (glc_cup_cards.c) walks command lists by adding this size.
  */
 s32 func_8004EB40(u16 *arg0) { u16 index = *arg0; return ((unk_D_80097154 *)D_80097154)[index].unk_00; }

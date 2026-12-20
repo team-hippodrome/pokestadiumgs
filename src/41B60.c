@@ -33,7 +33,7 @@ void Model_AdjustTextureColors(SceneTextureModel *model, S1_arg1_func_80010CA8 a
     }
 }
 
-void *func_80041130(void *arg0, void *arg1, s32 arg2, CandidateJpegHeader *arg3) {
+void *Jpeg_AllocAndDecodeFragment(void *arg0, void *arg1, s32 arg2, CandidateJpegHeader *arg3) {
     void *sp1C;
     s32 sp18;
     s32 result;
@@ -58,7 +58,7 @@ void *func_80041130(void *arg0, void *arg1, s32 arg2, CandidateJpegHeader *arg3)
     return sp1C;
 }
 
-u8 *func_800411F0(void *arg0, u8 *arg1, s32 arg2, u8 *arg3) {
+u8 *Yay0_AllocAndDecompressFragment(void *arg0, u8 *arg1, s32 arg2, u8 *arg3) {
     u8 *var_a1;
     u8 *sp1C;
 
@@ -74,7 +74,7 @@ u8 *func_800411F0(void *arg0, u8 *arg1, s32 arg2, u8 *arg3) {
     return var_a1;
 }
 
-void *func_8004124C(void *arg0, void *arg1, s32 arg2, s32 arg3, u32 arg4) {
+void *Asset_AllocAndCopyFragment(void *arg0, void *arg1, s32 arg2, s32 arg3, u32 arg4) {
     void *var_a0;
     void *sp1C;
 
@@ -96,19 +96,19 @@ s32 Fragment_LoadResourceFromRomRange(s32 pool, s32 destination, s32 start, s32 
     u32 *header;
     if ((u32)capacity >= size) {
         header = (u32 *)buffer;
-        func_80003F74((u8 *)buffer, (u8 *)start, (u8 *)end, 0);
+        Dma_WriteChunks((u8 *)buffer, (u8 *)start, (u8 *)end, 0);
         if (header[0] == 0x50455253 && header[1] == 0x2D535A50) {
-            result = (s32)func_800411F0((void *)pool, (u8 *)destination, buffer, (u8 *)buffer);
+            result = (s32)Yay0_AllocAndDecompressFragment((void *)pool, (u8 *)destination, buffer, (u8 *)buffer);
         } else if (header[0] == 0x50524553 && header[1] == 0x4A504547) {
-            result = (s32)func_80041130((void *)pool, (void *)destination, buffer, (CandidateJpegHeader *)buffer);
+            result = (s32)Jpeg_AllocAndDecodeFragment((void *)pool, (void *)destination, buffer, (CandidateJpegHeader *)buffer);
         } else {
-            result = (s32)func_8004124C((void *)pool, (void *)destination, buffer, 0, size);
+            result = (s32)Asset_AllocAndCopyFragment((void *)pool, (void *)destination, buffer, 0, size);
         }
     }
     return result;
 }
 
-void func_800413A0(S1_MainPoolState* arg0, u32 arg1, S1_Fragment* arg2) {
+void Fragment_RelocateAndCommitResource(S1_MainPoolState* arg0, u32 arg1, S1_Fragment* arg2) {
     Memmap_RelocateFragment(arg1, arg2);
     MainPool_ResetStateToOffset(arg0, ((u32)arg2 + arg2->sizeInRam) - (u32)arg0->listHeadR);
 }
@@ -119,7 +119,7 @@ s32 func_800413E8(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4, s32 arg5) 
     return Fragment_LoadResourceFromRomRange(arg0, arg1, sum1, sum2, arg4, arg5);
 }
 
-s32 func_80041430(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 BinArchive_LoadFileToPool(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     unk_func_80041430 *base = (unk_func_80041430 *)arg2;
     s32 result = 0;
     unk_func_80041430_entry *entry;
@@ -138,7 +138,7 @@ s32 func_80041430(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
             if (result != 0 && arg1 == 0) {
                 if (((unk_func_80041430_frag *)result)->unk_08 == 0x46524147 &&
                     ((unk_func_80041430_frag *)result)->unk_0C == 0x4D454E54) {
-                    func_800413A0((S1_MainPoolState *)arg0, base->unk_02, (S1_Fragment *)result);
+                    Fragment_RelocateAndCommitResource((S1_MainPoolState *)arg0, base->unk_02, (S1_Fragment *)result);
                 }
                 entry->unk_08 = result;
             }
@@ -187,7 +187,7 @@ void Fragment_ProcessGeoLayoutList(S1_MemoryBlock* arg0, S1_arg1_func_80019420* 
     }
 }
 
-void func_800416C8(SceneWorkerMessageLoad *message) {
+void PokeIcon_LoadModelArchive(SceneWorkerMessageLoad *message) {
     s32 fragment;
     s32 buffer;
     S1_MemoryBlock *pool;
@@ -195,7 +195,7 @@ void func_800416C8(SceneWorkerMessageLoad *message) {
 
     buffer = message->buffer;
     pool = (S1_MemoryBlock *)MainPool_InitState(message->destination, message->size);
-    fragment = func_80041430((s32)pool, 0, ((unk_D_80126530 *)&D_80126530)->unk_9E8, message->id,
+    fragment = BinArchive_LoadFileToPool((s32)pool, 0, ((unk_D_80126530 *)&D_80126530)->unk_9E8, message->id,
                              ((unk_D_80126530 *)&D_80126530)->unk_9FC, 0xF000);
     if (fragment != 0) {
         message->data = Fragment_ProcessGeoLayout(pool, fragment, message->adjustment, buffer, message->variant);
@@ -216,7 +216,7 @@ void PokeIcon_LoadResourceList(SceneWorkerMessageLoad *message) {
     pool = (S1_MemoryBlock *)MainPool_InitState(message->destination, message->size);
     ids = (s16 *)message->source;
     while (*ids != -1) {
-        fragment = func_80041430((s32)pool, 0, ((unk_D_80126530 *)&D_80126530)->unk_9F4, *ids,
+        fragment = BinArchive_LoadFileToPool((s32)pool, 0, ((unk_D_80126530 *)&D_80126530)->unk_9F4, *ids,
                                  ((unk_D_80126530 *)&D_80126530)->unk_9FC, 0xF000);
         if (fragment == 0) {
             break;
@@ -230,14 +230,14 @@ void PokeIcon_LoadResourceList(SceneWorkerMessageLoad *message) {
     message->size = pool->size + 0x10;
 }
 
-/* mkdraft:func_8004186C begin */
+/* mkdraft:PokeIcon_LoadAnimation begin */
 
 // Fragment structure reached through the offset in fragment[0]; its words at
 // +0xC..+0x18 are fragment-relative offsets that are converted to addresses
-// after func_80041430 returns the fragment.
+// after BinArchive_LoadFileToPool returns the fragment.
 
 
-void func_8004186C(void *arg0)
+void PokeIcon_LoadAnimation(void *arg0)
 {
     unk_func_80041430 *base;
     unk_func_80041430_entry *table;
@@ -251,7 +251,7 @@ void func_8004186C(void *arg0)
     s32 count;
     s32 size;
     s32 used;
-    // func_80041A78 receives an OSMesg and passes it through this void*
+    // PokeIcon_ThreadMain receives an OSMesg and passes it through this void*
     // parameter; name the SceneWorkerMessageLoad layout for the field accesses.
     SceneWorkerMessageLoad *message = (SceneWorkerMessageLoad *)arg0;
 
@@ -263,17 +263,17 @@ void func_8004186C(void *arg0)
     if (temp != NULL) {
         record = (u8 *)(base->unk_04 + table->unk_00);
         aligned = (unk_func_80041430 *)(((u32)temp + 0xF) & ~0xF);
-        func_80003F74((u8 *)aligned, record, record + 0x20, 0);
+        Dma_WriteChunks((u8 *)aligned, record, record + 0x20, 0);
         count = aligned->unk_0C;
         Util_Free(temp);
         size = count << 4;
         node = (unk_func_80041430 *)MainPool_AllocAligned(pool, size + 0x10, 0x10);
         if (node != NULL) {
-            func_80003F74((u8 *)node, record, record + size + 0x10, 0);
+            Dma_WriteChunks((u8 *)node, record, record + size + 0x10, 0);
             node->unk_04 = (u32)record;
             node->unk_00 |= 2;
             node->unk_00 |= 4;
-            fragment = (s32 *)func_80041430((s32)pool, 0, (s32)node, message->buffer,
+            fragment = (s32 *)BinArchive_LoadFileToPool((s32)pool, 0, (s32)node, message->buffer,
                                             D_80126F2C, 0xF000);
             if (fragment != NULL) {
                 result = (unk_func_8004186C *)((u8 *)fragment + fragment[0]);
@@ -293,12 +293,12 @@ void func_8004186C(void *arg0)
     message->size = (used + 1055) & ~0x3FF;
     MainPool_FinalizeAllocation(pool);
 }
-/* mkdraft:func_8004186C end */
+/* mkdraft:PokeIcon_LoadAnimation end */
 
 void func_80041A18(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_80041430(0, (s32)((SceneWorkerMessageLoad *)arg0)->destination,
+    temp_v0 = BinArchive_LoadFileToPool(0, (s32)((SceneWorkerMessageLoad *)arg0)->destination,
                             ((unk_D_80126530 *)&D_80126530)->unk_9F8,
                             ((SceneWorkerMessageLoad *)arg0)->id,
                             ((unk_D_80126530 *)&D_80126530)->unk_9FC, 0xF000);
@@ -309,7 +309,7 @@ void func_80041A18(void *arg0) {
     ((SceneWorkerMessageLoad *)arg0)->data = NULL;
 }
 
-void func_80041A78(void *arg0) {
+void PokeIcon_ThreadMain(void *arg0) {
     OSMesg msg;
     OSMesgQueue *queue;
     queue = &D_80126F00;
@@ -317,9 +317,9 @@ void func_80041A78(void *arg0) {
     for (;;) {
         osRecvMesg(queue, &msg, 1);
         switch (((SceneWorkerMessageLoad *)msg)->kind) {
-        case 1: func_800416C8(msg); break;
+        case 1: PokeIcon_LoadModelArchive(msg); break;
         case 2: PokeIcon_LoadResourceList(msg); break;
-        case 4: func_8004186C(msg); break;
+        case 4: PokeIcon_LoadAnimation(msg); break;
         case 8: func_80041A18(msg); break;
         }
         if (((SceneWorkerMessageLoad *)msg)->reply != NULL) {
@@ -328,9 +328,9 @@ void func_80041A78(void *arg0) {
     }
 }
 
-void func_80041B84(void) {
+void PokeIcon_StartThread(void) {
     osCreateMesgQueue(&D_80126F00, &D_80126EE0, 8);
-    osCreateThread(&D_80126530, 7, func_80041A78, NULL, &D_80126EE0, 0xA);
+    osCreateThread(&D_80126530, 7, PokeIcon_ThreadMain, NULL, &D_80126EE0, 0xA);
     osStartThread(&D_80126530);
 }
 
@@ -413,7 +413,7 @@ void PokeIcon_InitResourceArchives(void) {
     Fragment_Load(((((u32)D_81000000 & 0x0FF00000) >> 20) - 0x10), fragment26_ROM_START, fragment27_ROM_START);
 }
 
-void func_80041F14(void) {
+void PokeIcon_OpenImageArchive(void) {
     D_80126F28 = BinArchive_Open(func_800356CC(8), 0, 1, 1);
     D_80126F2C = main_pool_alloc(0xF000, 1);
 }
@@ -431,20 +431,20 @@ s32 func_80041F60(s16 *arg0) {
 }
 
 /*
- * Calls func_80041FD0 with arg3 = 0 to queue a resource load for id arg1 in the SceneLoadContext arg0.
+ * Calls PokeIcon_RequestFrameLoadWithVariant with arg3 = 0 to queue a resource load for id arg1 in the SceneLoadContext arg0.
  * Called by func_800429D8 (same file), and by fragments: demo_scenes (func_82900C40, func_8290A358),
  * move_relearner_scene (func_833019CC, func_83301C60), prize_pokemon_award (func_83400B98),
  * battle_engine (func_8410AA18), golbat_game (func_86107A20), minigame_select (func_87E05CE4, func_87E14480),
  * and debug_ogawanoyu (func_8FA00724).
  */
 void func_80041FA0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2) {
-    func_80041FD0(arg0, arg1, arg2, 0);
+    PokeIcon_RequestFrameLoadWithVariant(arg0, arg1, arg2, 0);
 }
 
-/* mkdraft:func_80041FD0 begin */
+/* mkdraft:PokeIcon_RequestFrameLoadWithVariant begin */
 
 
-s32 func_80041FD0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
+s32 PokeIcon_RequestFrameLoadWithVariant(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
     s32 result = 0;
     SceneLoadResult *msg;
     s32 slot;
@@ -500,9 +500,9 @@ s32 func_80041FD0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 
     }
     return result;
 }
-/* mkdraft:func_80041FD0 end */
+/* mkdraft:PokeIcon_RequestFrameLoadWithVariant end */
 
-s32 func_800421E0(SceneLoadContext *arg0, s32 arg1, s32 arg2) {
+s32 PokeIcon_RequestBackgroundLoad(SceneLoadContext *arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
     u8 *msg;
     if ((arg0->flags & 2) != 0) {
@@ -527,7 +527,7 @@ s32 func_800421E0(SceneLoadContext *arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
-s32 func_800422B4(SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3) {
+s32 PokeIcon_RequestAnimationLoad(SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3) {
     s32 result = 0;
     u8 *msg;
     if ((arg0->flags & 1) && !(arg0->pending & 4) && arg1 < 2 && arg0->animationBuffers[arg1]) {
@@ -550,7 +550,7 @@ s32 func_800422B4(SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3) {
     return result;
 }
 
-s32 func_8004239C(SceneLoadContext *arg0, s32 arg1) {
+s32 PokeIcon_RequestImageLoad(SceneLoadContext *arg0, s32 arg1) {
     s32 result = 0;
     u8 *msg;
     s32 index;
@@ -621,7 +621,7 @@ s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *context, SceneLoadResult 
                 u32 address;
                 address = Model_FindLowestTextureAddress(((SceneProcessedModel *)context->loadedModel)->geometry[0]);
                 if (address != 0) {
-                    func_80041430(0, address, ((unk_D_80126530 *)&D_80126530)->unk_9F0, message->id,
+                    BinArchive_LoadFileToPool(0, address, ((unk_D_80126530 *)&D_80126530)->unk_9F0, message->id,
                                   ((unk_D_80126530 *)&D_80126530)->unk_9FC, 0xF000);
                 }
             }
@@ -666,7 +666,7 @@ s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *context, SceneLoadResult 
     return result;
 }
 
-s32 func_800427B8(SceneLoadContext *arg0) {
+s32 PokeIcon_PollFrameLoad(SceneLoadContext *arg0) {
     void *sp1C;
     s32 sp18 = 0;
 
@@ -676,7 +676,7 @@ s32 func_800427B8(SceneLoadContext *arg0) {
     return sp18;
 }
 
-s32 func_80042808(SceneLoadContext *arg0) {
+s32 PokeIcon_PollBackgroundLoad(SceneLoadContext *arg0) {
     void *sp1C;
     s32 sp18 = 0;
 
@@ -706,7 +706,7 @@ s32 func_800428A8(SceneLoadContext *arg0) {
     return sp18;
 }
 
-void func_800428F8(SceneLoadContext *arg0) {
+void PokeIcon_WaitFrameLoad(SceneLoadContext *arg0) {
     void *sp1C;
 
     osRecvMesg(&arg0->queues[0].queue, &sp1C, 1);
@@ -720,7 +720,7 @@ void PokeIcon_WaitBackgroundLoad(SceneLoadContext *arg0) {
     PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
 }
 
-void func_80042968(SceneLoadContext *arg0) {
+void PokeIcon_WaitAnimationLoad(SceneLoadContext *arg0) {
     void *sp1C;
 
     osRecvMesg(&arg0->queues[2].queue, &sp1C, 1);
@@ -736,7 +736,7 @@ void func_800429A0(SceneLoadContext *arg0) {
 
 extern s32 func_80042ADC(u8 *arg0);
 /*
- * Queues resource arg1 for SceneLoadContext arg0 through func_80041FA0, calls func_800428F8 on the
+ * Queues resource arg1 for SceneLoadContext arg0 through func_80041FA0, calls PokeIcon_WaitFrameLoad on the
  * context, and returns the bank pointer computed afterwards.
  * No caller found in code or data statically.
  */
@@ -752,13 +752,13 @@ u8 *func_800429D8(SceneLoadContext *arg0, s32 arg1) {
     state.word = 0;
     if (!arg0) {} // FAKE
     func_80041FA0(resource, id, state);
-    func_800428F8(resource);
+    PokeIcon_WaitFrameLoad(resource);
     bank = (u8 *)resource->loadedModel;
     if (bank != NULL && bank[4] > 0) {
         format = func_80042ADC(bank);
         if (format >= 0) {
-            func_800422B4(resource, format, id, 0);
-            func_80042968(resource);
+            PokeIcon_RequestAnimationLoad(resource, format, id, 0);
+            PokeIcon_WaitAnimationLoad(resource);
         }
     }
     return (u8 *)bank;
@@ -774,7 +774,7 @@ S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32 arg0) {
     S1_arg1_func_80019420 *sp20;
     S1_MemoryBlock *sp1C;
     sp20 = NULL;
-    sp24 = (s32)func_80004B4C(D_80126F24, arg0);
+    sp24 = (s32)BinArchive_GetFile(D_80126F24, arg0);
     if (sp24 != 0) {
         sp1C = MainPool_AllocState(main_pool_get_available(), 0);
         sp20 = (S1_arg1_func_80019420 *)(sp24 + 0x20);

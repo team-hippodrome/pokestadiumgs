@@ -6,7 +6,7 @@
 
 
 extern void *func_80040E80(void *, void *);
-extern s32 func_8004C8C0(u16);
+extern s32 ResourceManager_LoadTextureFile(u16);
 extern void func_87F0252C(void *, void *, u8 *, s32);
 
 void func_87F034F0(void *arg0, u8 *arg1, s32 arg2) {
@@ -19,8 +19,8 @@ void func_87F034F0(void *arg0, u8 *arg1, s32 arg2) {
     *(void **)(arg1 + 28) = func_80040E80(pool, D_87F0F8E8);
     *(void **)(arg1 + 32) = func_80040E80(pool, D_87F0F9C8);
     MainPool_FinalizeAllocation(pool);
-    func_8004C8C0(224);
-    func_8004C8C0(225);
+    ResourceManager_LoadTextureFile(224);
+    ResourceManager_LoadTextureFile(225);
     func_87F0252C(arg0, arg1, *(u8 **)(arg1 + 20), arg2);
     for (i = 0; i < arg2; i++) {
         *(u8 **)(*(u8 **)(arg1 + 24) + i * 32) = arg1;
@@ -77,9 +77,9 @@ s32 func_87F03730(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
 }
 
 extern void *func_87F025B8(void *, void *);
-extern void func_80037E3C(void *, s32 (*)(s32, u8 *), void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(u8 *, s16, s16, void *);
+extern void GeoNode_SetCallback(void *, s32 (*)(s32, u8 *), void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 u8 *func_87F03884(u8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4,
                      f32 arg5, s16 arg6, f32 arg7, s32 arg8) {
     u8 *object;
@@ -87,14 +87,14 @@ u8 *func_87F03884(u8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4,
 
     object = func_87F025B8(arg0, NULL);
     if (object != NULL) {
-        func_80037E3C(object + 36, func_87F03730, object);
-        func_8003F1DC(object + 36);
+        GeoNode_SetCallback(object + 36, func_87F03730, object);
+        ModelRenderer_ClearDisplayObject(object + 36);
         switch (arg1) {
         case 0:
-            func_8003F114(object + 36, 0, -1, *(void **)(arg0 + 28));
+            Model_InitDisplayObject(object + 36, 0, -1, *(void **)(arg0 + 28));
             break;
         case 1:
-            func_8003F114(object + 36, 0, -1, *(void **)(arg0 + 28));
+            Model_InitDisplayObject(object + 36, 0, -1, *(void **)(arg0 + 28));
             break;
         }
         record = *(u8 **)(object + 32);
@@ -125,8 +125,8 @@ u8 *func_87F03884(u8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4,
 
 /* mkdraft:func_87F039F0 begin */
 extern void func_8003CD84(void);
-extern s32 func_8004C990(s32, s32, void *);
-extern s32 func_8004CA60(s32);
+extern s32 ResourceManager_GetTexture(s32, s32, void *);
+extern s32 Texture_GetData(s32);
 // On animation event 5, selects the palette row from the object's entry byte and
 // emits pipe sync, env/prim color, a texture segment and a display list, then
 // calls func_8003CD84.
@@ -159,14 +159,14 @@ void func_87F039F0(s32 arg0, s32 arg1) {
             index = *(u16 *)(entry + 0x1A);
             index %= 16;
             index /= 2;
-            texture = func_8004CA60(func_8004C990(0xE0, D_87F0F660[index], entry));
+            texture = Texture_GetData(ResourceManager_GetTexture(0xE0, D_87F0F660[index], entry));
             list = (u8 *)D_87F0F880;
             break;
         case 1:
             index = *(u16 *)(entry + 0x1A);
             index %= 16;
             index /= 2;
-            texture = func_8004CA60(func_8004C990(0xE1, D_87F0F668[index], entry));
+            texture = Texture_GetData(ResourceManager_GetTexture(0xE1, D_87F0F668[index], entry));
             list = (u8 *)D_87F0F960;
             break;
         }

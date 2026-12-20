@@ -70,8 +70,8 @@ s16 Model_GetVertexClass(s16 *arg0, s32 arg1) {
 extern u8 D_8009E1C4[]; s32 Model_GetVertexThreshold(s16 *arg0,s32 arg1){s16 v=arg0[arg1]; s16 r=*(s16*)(D_8009E1C4+(v<<1)); if(r>0)return r; return 0;}
 
 /**
- * Per-vertex lookup: vertex class table entry -> D_8009DFC0[index]. The result is a joint index that func_8006DEBC compares against, and for vertex class 5 in func_8006ED10 it selects the blend weight D_8009F1E4[...]. Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
- * Called by func_8006DEBC (//@src/6E850.c), func_8006ED10 (//@src/6E850.c), func_8006F23C (//@src/6E850.c). Address taken by func_8006F0A8 (//@src/6E850.c:610).
+ * Per-vertex lookup: vertex class table entry -> D_8009DFC0[index]. The result is a joint index that func_8006DEBC compares against, and for vertex class 5 in Model_InitializeVertexPositionsWeighted it selects the blend weight D_8009F1E4[...]. Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
+ * Called by func_8006DEBC (//@src/6E850.c), Model_InitializeVertexPositionsWeighted (//@src/6E850.c), Model_BuildTransformCommands (//@src/6E850.c). Address taken by func_8006F0A8 (//@src/6E850.c:610).
  */
 s16 Model_GetVertexJoint(s16 *arg0, s32 arg1) {
     s16 *table = D_8009DFC0;
@@ -81,14 +81,14 @@ s16 Model_GetVertexJoint(s16 *arg0, s32 arg1) {
 }
 
 /**
- * Per-vertex lookup: D_8009E3C8[index] - 1, the weight index D_8009F1E4[...] used by vertex class 1 (blend toward the transformed position) in func_8006EB54/func_8006ED10. Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
- * Called by func_8006EB54 (//@src/6E850.c), func_8006ED10 (//@src/6E850.c).
+ * Per-vertex lookup: D_8009E3C8[index] - 1, the weight index D_8009F1E4[...] used by vertex class 1 (blend toward the transformed position) in Model_InitializeVertexPositionsAlt/Model_InitializeVertexPositionsWeighted. Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
+ * Called by Model_InitializeVertexPositionsAlt (//@src/6E850.c), Model_InitializeVertexPositionsWeighted (//@src/6E850.c).
  */
 s16 Model_GetVertexMergeClass(s16 *arg0, s32 arg1) { s16 index = arg0[arg1]; u16 *table = D_8009E3C8 + index; s16 result = (s16)(*table - 1); return result; }
 
 /**
- * Per-vertex lookup: D_8009E7D0[index], the slot in the D_80128C78 position buffer that vertex class 2 copies its transformed position into (func_8006EB54/func_8006ED10). Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
- * Called by func_8006EB54 (//@src/6E850.c), func_8006ED10 (//@src/6E850.c).
+ * Per-vertex lookup: D_8009E7D0[index], the slot in the D_80128C78 position buffer that vertex class 2 copies its transformed position into (Model_InitializeVertexPositionsAlt/Model_InitializeVertexPositionsWeighted). Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
+ * Called by Model_InitializeVertexPositionsAlt (//@src/6E850.c), Model_InitializeVertexPositionsWeighted (//@src/6E850.c).
  */
 s16 Model_GetVertexTargetClass(s16 *arg0, s32 arg1) {
     s16 *table = D_8009E7D0;
@@ -98,8 +98,8 @@ s16 Model_GetVertexTargetClass(s16 *arg0, s32 arg1) {
 }
 
 /**
- * Per-vertex lookup: D_8009E9D4[index], the slot in the D_80128C78 position buffer that vertex class 3 copies its transformed position into (func_8006EB54/func_8006ED10). Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
- * Called by func_8006EB54 (//@src/6E850.c), func_8006ED10 (//@src/6E850.c).
+ * Per-vertex lookup: D_8009E9D4[index], the slot in the D_80128C78 position buffer that vertex class 3 copies its transformed position into (Model_InitializeVertexPositionsAlt/Model_InitializeVertexPositionsWeighted). Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
+ * Called by Model_InitializeVertexPositionsAlt (//@src/6E850.c), Model_InitializeVertexPositionsWeighted (//@src/6E850.c).
  */
 s16 Model_GetVertexSourceClass(s16 *arg0, s32 arg1)
 {
@@ -110,8 +110,8 @@ s16 Model_GetVertexSourceClass(s16 *arg0, s32 arg1)
 }
 
 /**
- * Per-vertex lookup: D_8009EBD8[index], the matrix index (in 4-row units) that vertex class 4 uses to pick its transform in func_8006EA18/func_8006EB54/func_8006ED10. Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
- * Called by func_8006EA18 (//@src/6E850.c), func_8006EB54 (//@src/6E850.c), func_8006ED10 (//@src/6E850.c).
+ * Per-vertex lookup: D_8009EBD8[index], the matrix index (in 4-row units) that vertex class 4 uses to pick its transform in Model_InitializeVertexPositions/Model_InitializeVertexPositionsAlt/Model_InitializeVertexPositionsWeighted. Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
+ * Called by Model_InitializeVertexPositions (//@src/6E850.c), Model_InitializeVertexPositionsAlt (//@src/6E850.c), Model_InitializeVertexPositionsWeighted (//@src/6E850.c).
  */
 s16 Model_GetVertexMatrixClass(s16 *arg0, s32 arg1)
 {
@@ -195,7 +195,7 @@ void func_8006DEBC(u8 *arg0, u8 *arg1, f32 (*arg2)[4]) {
         } while (var_s3 != temp_s4);
         var_s1 = temp_s6;
     }
-    func_8006EA18((u8 *)temp_v0, arg1, (u8 *)temp_s6);
+    Model_InitializeVertexPositions((u8 *)temp_v0, arg1, (u8 *)temp_s6);
     var_s3_2 = 0;
     var_s0 = 0;
     do {
@@ -243,7 +243,7 @@ loop_16:
 
 extern VertexNormalCounter *D_80128C70;
 void func_8006DEBC(u8 *arg0, u8 *arg1, f32 (*arg2)[4]);
-void func_8006E1C8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
+void Model_Initialize(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     f32 scale;
 
     arg0 = (void *)Memmap_GetSegmentVaddr((u32)arg0);
@@ -260,12 +260,12 @@ void func_8006E1C8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     ((Model_8006FF80 *)arg0)->modelSegment = (u32)&((Model_8006FF80 *)arg0)->unk_08;
     guScale(&D_80129038, scale, scale, scale);
     func_8006DEBC(arg0, arg2, arg4);
-    func_8006F23C(arg0);
+    Model_BuildTransformCommands(arg0);
 }
 
 void func_8006E2D0(void *arg0, void *arg1, void *arg2) {
     func_8006DEBC(arg0, arg1, arg2);
-    func_8006F23C(arg0);
+    Model_BuildTransformCommands(arg0);
 }
 
 extern VertexNormalCounter *D_80128C70;
@@ -391,7 +391,7 @@ void func_8006E2F8(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices)
 
 /**
  * Transforms a vertex position blend's source position (unk_00) by the matrix and stores the result in its base position. 
- * Called by func_8006EA18 (//@src/6E850.c), func_8006EB54 (//@src/6E850.c), func_8006ED10 (//@src/6E850.c).
+ * Called by Model_InitializeVertexPositions (//@src/6E850.c), Model_InitializeVertexPositionsAlt (//@src/6E850.c), Model_InitializeVertexPositionsWeighted (//@src/6E850.c).
  */
 void Model_TransformVertexPosition(f32 (*arg0)[4], void *arg1) {
     f32 sp3C;
@@ -409,7 +409,7 @@ void Model_TransformVertexPosition(f32 (*arg0)[4], void *arg1) {
 
 /**
  * Vertex class 1 blend: transforms the source position by the matrix, moves the base position toward it by weight, and adds half of that movement to the offset.
- * Called by func_8006EB54 (//@src/6E850.c), func_8006ED10 (//@src/6E850.c).
+ * Called by Model_InitializeVertexPositionsAlt (//@src/6E850.c), Model_InitializeVertexPositionsWeighted (//@src/6E850.c).
  */
 void Model_BlendVertexPosition(f32 (*mtx)[4], void *arg1, f32 weight) {
     f32 x;
@@ -465,7 +465,7 @@ void Model_AccumulateVertexOffset(f32 (*arg0)[4], void *arg1, BlendWeight1F arg2
 }
 /* mkdraft:Model_AccumulateVertexOffset end */
 
-void func_8006EA18(u8 *model, u8 *transforms, u8 *out) {
+void Model_InitializeVertexPositions(u8 *model, u8 *transforms, u8 *out) {
     u8 *vertices;
     s32 count;
     s32 i;
@@ -507,7 +507,7 @@ void Model_CopyPositionBuffer(void *arg0, void *arg1) {
 void func_8006EB14_padding(void) {}
 
 extern Copy60 D_80128C78[];
-void func_8006EB54(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAnimVertex *out) {
+void Model_InitializeVertexPositionsAlt(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAnimVertex *out) {
     s16 *classes;
     s16 *remap;
     s32 count;
@@ -548,7 +548,7 @@ void func_8006EB54(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAni
 
 extern void func_8006E944_weight(f32 (*)[4], void *, f32);
 
-void func_8006ED10(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAnimVertex *out) {
+void Model_InitializeVertexPositionsWeighted(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAnimVertex *out) {
     s32 i;
     s32 count;
     s16 *classes;
@@ -667,7 +667,7 @@ void func_8006F0A8(f32 *src, f32 *dst, f32 totalTime, f32 elapsed, f32 stiffness
     dst[8] += dz * stiffness;
 }
 
-// Transform command built by func_8006F23C and applied by Model_ApplyTransformCommands and
+// Transform command built by Model_BuildTransformCommands and applied by Model_ApplyTransformCommands and
 // Model_ApplyTransformCommandsWithOffset; a targetIndex of -1 ends the list.
 
 // Per-vertex record of a model, 0x50 bytes each from 0x40 of the model.
@@ -676,7 +676,7 @@ void func_8006F0A8(f32 *src, f32 *dst, f32 totalTime, f32 elapsed, f32 stiffness
 // segment descriptor at 0x4 of the model and the vertex records at 0x40. GS measures
 // the blend distance between the records' positions (0x14) with func_8006EF04
 // instead of reading a vertex segment, and orders joints with Model_GetVertexJoint.
-void func_8006F23C(void *arg0) {
+void Model_BuildTransformCommands(void *arg0) {
     // FAKE: pad1, pad2 and pad3 place i, count, sp64, sp60 and sp44 in the original's
     // stack slots; diff score 282 without them.
     s32 i;
@@ -751,7 +751,7 @@ void func_8006F23C(void *arg0) {
 /**
  * Walks the transform command list stored after the vertex array until a targetIndex of -1; for each command whose vertices are enabled it applies Model_ExtrapolateVertexPosition between the source and target vertex, using the command's blend weight and the distance from func_8006EF04.
  * Same role as Model_ApplyTransformCommands in the Stadium 1 decomp (//@src/33FE0.c).
- * Called by func_8006FBC4 (//@src/6E850.c). Address taken by func_8006F0A8 (//@src/6E850.c:602).
+ * Called by Model_UpdateVertexPositions (//@src/6E850.c). Address taken by func_8006F0A8 (//@src/6E850.c:602).
  */
 void Model_ApplyTransformCommands(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices, void *model, f32 deltaTime) {
     ModelAnimVertex *cur;
@@ -796,7 +796,7 @@ void Model_ApplyTransformCommands(ModelSegmentAnimDesc *segment, ModelAnimVertex
 
 /**
  * Variant of Model_ApplyTransformCommands that applies func_8006F0A8 (moves both base position and offset) instead of Model_ExtrapolateVertexPosition.
- * Called by func_8006FBC4 (//@src/6E850.c). Address taken by func_8006F0A8 (//@src/6E850.c:603).
+ * Called by Model_UpdateVertexPositions (//@src/6E850.c). Address taken by func_8006F0A8 (//@src/6E850.c:603).
  */
 void Model_ApplyTransformCommandsWithOffset(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices, void *model, f32 deltaTime) {
     ModelAnimVertex *cur;
@@ -839,7 +839,7 @@ void Model_ApplyTransformCommandsWithOffset(ModelSegmentAnimDesc *segment, Model
     }
 }
 
-void func_8006F658(u8 *arg0, u8 *arg1, f32 arg2) {
+void Model_OffsetVertexHeights(u8 *arg0, u8 *arg1, f32 arg2) {
     s16 *classes;
     s16 *indices;
     s32 cls;
@@ -894,7 +894,7 @@ void Model_OffsetVertexHeightsByClass(ModelSegmentAnimDesc *segment, ModelAnimVe
     }
 }
 
-void func_8006F83C(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices, f32 arg2, void *arg3) {
+void Model_RaiseTopVerticesFixed(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices, f32 arg2, void *arg3) {
     s16 *indexTable;
     s16 *remap;
     s32 type;
@@ -938,7 +938,7 @@ void func_8006F83C(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices, f32
 // D_800A59B0 is the near-zero cutoff (1e-4f) and D_800A59B4 the per-frame offset decay
 // (0.3f); they are copied to locals in the loop guard because this file's rodata is
 // still in asm/us/data/A6500.rodata.s, so float literals cannot be used yet.
-void func_8006F9B0(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices) {
+void Model_ApplyVertexOffsets(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices) {
     f32 divisor;
     s16 *classes;
     s16 *remap;
@@ -994,7 +994,7 @@ void func_8006F9B0(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices) {
     }
 }
 
-void func_8006FBC4(void *arg0, f32 (*arg1)[4]) {
+void Model_UpdateVertexPositions(void *arg0, f32 (*arg1)[4]) {
     ModelSegmentAnimDesc *segment;
     s32 pad; // FAKE: preserves the original stack layout.
     s32 count;
@@ -1007,67 +1007,67 @@ void func_8006FBC4(void *arg0, f32 (*arg1)[4]) {
     count = (u16)segment->vertexCount;
     switch (*(u16 *)segment) {
     case 3:
-        func_8006EB54(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006F658((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), -10.0f);
+        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_OffsetVertexHeights((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), -10.0f);
         func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006F9B0(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyTransformCommands(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), arg0, 0.7f);
         break;
     case 4:
-        func_8006EB54(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006F658((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), -10.0f);
+        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_OffsetVertexHeights((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), -10.0f);
         func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006F9B0(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         break;
     case 13:
-        func_8006EB54(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         break;
     case 12:
-        func_8006EB54(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006F658((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), -10.0f);
+        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_OffsetVertexHeights((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), -10.0f);
         func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006F9B0(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyTransformCommands(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), arg0, 0.7f);
         break;
     case 14:
-        func_8006ED10(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_InitializeVertexPositionsWeighted(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006F9B0(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyTransformCommands(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), arg0, 0.7f);
         break;
     case 10:
-        func_8006EB54(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_OffsetVertexHeightsByClass(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), 160.0f);
-        func_8006F9B0(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyTransformCommandsWithOffset(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), arg0, 1.0f);
         break;
     case 11:
-        func_8006EB54(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006F83C(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), 160.0f, arg0);
-        func_8006F9B0(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_RaiseTopVerticesFixed(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), 160.0f, arg0);
+        Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyTransformCommandsWithOffset(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), arg0, 1.0f);
         break;
     case 1:
-        func_8006EB54(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006F9B0(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         break;
     case 2:
-        func_8006EB54(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006F658((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), -10.0f);
+        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_OffsetVertexHeights((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), -10.0f);
         func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006F9B0(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         break;
     case 5:
-        func_8006EB54(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006F9B0(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         break;
     case 6:
-        func_8006EB54(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006F9B0(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         break;
     default:
         return;
@@ -1103,7 +1103,7 @@ void func_8006FBC4(void *arg0, f32 (*arg1)[4]) {
 
 // Stadium 1 Model_WriteVtxBuffer. The per-iteration `v` copy (block-scoped) is what lets
 // IDO unroll the loop 4x as retail does; the hoisted count `n` keeps it from being reloaded.
-void func_8006FF80(Model_8006FF80 *model, Vtx *vtxBuf) {
+void Model_WriteVtxBuffer(Model_8006FF80 *model, Vtx *vtxBuf) {
     ModelSegment_8006FF80 *segment;
     ModelVertex_8006FF80 *mvtx;
     Vtx *vtx;
@@ -1139,7 +1139,7 @@ Gfx *Model_Draw(Gfx *arg0, void *arg1, s32 arg2) {
     if (segment->type >= 0xF) {
         return arg0;
     }
-    func_8006FF80(arg1, arg2);
+    Model_WriteVtxBuffer(arg1, arg2);
     gMoveWd(arg0++, G_MW_SEGMENT, 0x38, arg2);
     gSPMatrix(arg0++, &D_80129038, G_MTX_PUSH);
     gSPDisplayList(arg0++, segment->displayList);
@@ -1157,8 +1157,8 @@ s16 ModelRenderer_GetObjectType(void) {
 extern s16 D_80129078;
 /**
  * Resets the model state for node arg0: clears the initialized flag (unk_02) of its three model entries and the state, zeroes D_80129078, then calls the fragment function resolved by func_80003240(func_81003ECC) if one is loaded. Skipped for node type 0xDB.
- * This makes func_8007087C rebuild the entry with func_8006E1C8 on the next draw.
- * Called by func_8003F114 (//@src/3FBE0.c).
+ * This makes ModelRenderer_UpdateModel rebuild the entry with Model_Initialize on the next draw.
+ * Called by Model_InitDisplayObject (//@src/3FBE0.c).
  */
 void ModelRenderer_ResetModelState(void *arg0)
 {
@@ -1188,7 +1188,7 @@ void ModelRenderer_ResetModelState(void *arg0)
 }
 
 extern void func_81003F44(void);
-void func_800707D0(void *arg0) {
+void ModelRenderer_AdvanceFrame(void *arg0) {
     u16 *state = func_8003F54C(arg0);
 
     if ((state != NULL) && (((unk_func_8007074C_arg0 *)arg0)->unk_1A != 0xDB)) {
@@ -1208,7 +1208,7 @@ void func_800707D0(void *arg0) {
 extern s16 D_80129078; void func_80070860(s32 arg0) { D_80129078++; }
 
 void Model_ApplyCameraBillboard(f32 arg0[4][4]);
-void func_8007087C(void) {
+void ModelRenderer_UpdateModel(void) {
     unk_func_8007074C_state *state;
     Model_8006FF80 *entry;
     f32 scaleMtx[4][4];
@@ -1216,21 +1216,21 @@ void func_8007087C(void) {
     state = (unk_func_8007074C_state *)func_8003F54C((void *)D_8009491C);
     if (state != NULL) {
         entry = state->unk_0C[state->unk_00];
-        MtxF_Copy(D_80129120[0], func_8003936C(0));
+        MtxF_Copy(D_80129120[0], GeoRender_GetRelativeMatrix(0));
         Model_StripMatrixRotation(D_80129120);
         Model_ApplyCameraBillboard(D_80129120);
         if ((entry->unk_02 == 0) || (state->unk_06 == 0)) {
             guScaleF(scaleMtx, 1.0f, 1.0f, 1.0f);
-            func_8006E1C8(entry, D_80129080, D_80129120, D_8009F3B0, scaleMtx);
+            Model_Initialize(entry, D_80129080, D_80129120, D_8009F3B0, scaleMtx);
             entry->unk_02 = 1;
         } else {
-            func_8006FBC4(entry, D_80129120);
+            Model_UpdateVertexPositions(entry, D_80129120);
         }
     }
 }
 
 extern Gfx *Gfx_AllocDisplayList(s32);
-Gfx *func_80070974(Gfx *arg0) {
+Gfx *ModelRenderer_Draw(Gfx *arg0) {
     s16 *state;
     void *entry;
     s32 matrix;
@@ -1243,7 +1243,7 @@ Gfx *func_80070974(Gfx *arg0) {
     entry = ((void **)state)[(s16)*state + 3];
     matrix = Gfx_AllocDisplayList(0xA0);
     gSPMatrix(arg0++, D_8009F3D0, G_MTX_LOAD | G_MTX_PUSH);
-    gfx = func_80070A4C(arg0);
+    gfx = ModelRenderer_SetupSlotColors(arg0);
     gfx = Model_Draw(gfx, entry, matrix);
     gSPPopMatrixN(gfx++, G_MTX_MODELVIEW, 1);
     gSPDisplayList(gfx++, D_8009F410);
@@ -1251,7 +1251,7 @@ Gfx *func_80070974(Gfx *arg0) {
     return gfx;
 }
 
-Gfx *func_80070A4C(Gfx *gfx) {
+Gfx *ModelRenderer_SetupSlotColors(Gfx *gfx) {
     u8 material_alpha;
 
     material_alpha = D_8009491C->materialAlpha;
@@ -1282,7 +1282,7 @@ void Vec3f_CrossProductComponents(f32 a0, f32 a1, f32 a2, f32 a3, f32 a4, f32 a5
     *o2 = (a0 * a4) - (a1 * a3);
 }
 
-void func_80070C14(f32 *arg0, f32 *arg1, f32 *arg2) { f32 x = *arg0; f32 y = *arg1; f32 z = *arg2; f32 length = sqrtf(x * x + y * y + z * z); if (length > 0.0f) { x /= length; y /= length; z /= length; } *arg0 = x; *arg1 = y; *arg2 = z; }
+void Math_NormalizeXYZ(f32 *arg0, f32 *arg1, f32 *arg2) { f32 x = *arg0; f32 y = *arg1; f32 z = *arg2; f32 length = sqrtf(x * x + y * y + z * z); if (length > 0.0f) { x /= length; y /= length; z /= length; } *arg0 = x; *arg1 = y; *arg2 = z; }
 
 extern void guTranslate(Mtx *, f32, f32, f32);
 extern void guMtxCatL(Mtx *, Mtx *, Mtx *);
@@ -1292,7 +1292,7 @@ extern void func_8007DCD4(Mtx *, f32, f32, f32, f32);
 // a MathUtil_Atan2s angle with a D_800A59F0/D_800A59F8 (D_800A5A00/D_800A5A08) ratio.
 // Same body as Pokemon Stadium 1 Mtx_BuildTranslatedDirectionRotation (src/gallery.c there);
 // func_8007DCD4 sits where S1 calls guRotate (same arguments).
-void func_80070C68(Mtx *mtx, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
+void Mtx_BuildTranslatedDirectionRotation(Mtx *mtx, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
     f32 sp10C;
     f32 sp108;
     struct { f32 x, y, z; } direction;
@@ -1313,7 +1313,7 @@ void func_80070C68(Mtx *mtx, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
     *mtx = spB8;
 }
 
-void func_80070DEC(f32 *arg0, f32 *arg1) {
+void MtxF_TransposeRotation(f32 *arg0, f32 *arg1) {
     f32 r0;
     f32 r1;
     f32 r2;
@@ -1356,7 +1356,7 @@ void func_80070F30(f32 *arg0, f32 *arg1) {
 
 /**
  * Strips the rotation from a 4x4 matrix in place: measures the scale with func_80070F30, takes the translation by transforming the origin, and rebuilds the matrix as scale * translation.
- * Called by func_8007087C (//@src/6E850.c).
+ * Called by ModelRenderer_UpdateModel (//@src/6E850.c).
  */
 void Model_StripMatrixRotation(f32 arg0[4][4]) {
     u8 pad[12];
@@ -1375,12 +1375,12 @@ void Model_StripMatrixRotation(f32 arg0[4][4]) {
 }
 
 /**
- * Pre-multiplies the matrix by a rotation matrix built by func_80070DEC from the camera node's matrix (D_80094908->unk_60), which transposes the camera's 3x3 block, so the model ends up facing the camera (billboard).
- * Called by func_8007087C (//@src/6E850.c).
+ * Pre-multiplies the matrix by a rotation matrix built by MtxF_TransposeRotation from the camera node's matrix (D_80094908->unk_60), which transposes the camera's 3x3 block, so the model ends up facing the camera (billboard).
+ * Called by ModelRenderer_UpdateModel (//@src/6E850.c).
  */
 void Model_ApplyCameraBillboard(float arg0[4][4]) {
     float temp[18];
-    func_80070DEC((float (*)[4])(temp + 1), D_80094908->unk_60.mtxf.mf[0]);
+    MtxF_TransposeRotation((float (*)[4])(temp + 1), D_80094908->unk_60.mtxf.mf[0]);
     guMtxCatF((float (*)[4])(temp + 1), arg0, arg0);
 }
 

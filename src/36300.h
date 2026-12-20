@@ -4,8 +4,8 @@
 #include "global.h"
 
 
-void func_80035700(u32 seed);
-u32 func_8003570C(void);
+void Math_SeedLcg(u32 seed);
+u32 Math_NextLcg(void);
 Color_RGBA8 * Color_SetRGB(Color_RGBA8 *arg0, u8 r, u8 g, u8 b);
 Vec3f * Vec3f_AddInPlace(Vec3f *arg0, Vec3f *arg1);
 Vec3f * Vec3f_Subtract(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2);

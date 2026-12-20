@@ -278,7 +278,7 @@ s32 Fragment7_ClassifyHeldItem(u8 item) {
     case 106:
         return 0;
     default:
-        effect = func_80063660(item);
+        effect = Item_GetEffect(item);
         if (effect == 0) return 0;
         if (effect >= 50 && effect < 67) return 4;
         if (effect < 17) return 2;
@@ -337,7 +337,7 @@ void Fragment7_RefreshCollectionCompatibility(Fragment7RuleCheckState *state, Fr
 void func_83000E38(void) {
 }
 
-extern u8 *func_8004D878(u8 *, s32, u8 *);
+extern u8 *Icon_LoadForPokemon(u8 *, s32, u8 *);
 void func_83000E40(s32 arg0, s32 arg1)
 {
   struct Record { u8 data[0x3C]; };
@@ -348,7 +348,7 @@ void func_83000E40(s32 arg0, s32 arg1)
   struct Group *a;
   struct State *b;
  a = (struct Group *)(u32)arg0; b = (struct State *)(u32)arg1; arg0 = 0; do { arg1 = 0; do { func_80051830(buffer, &a->records[arg1]);
-      func_8004D878(&b->slots[arg1], 0, buffer);
+      Icon_LoadForPokemon(&b->slots[arg1], 0, buffer);
       arg1++;
     } while (arg1 < 6);
     arg0++;
@@ -366,7 +366,7 @@ void func_83000F04(s32 arg0, s32 arg1, s32 arg2)
     struct State *q;
     q = (struct State *)((u32)arg1); arg2 = 0; p = (struct Source *)((u32)arg0); do {
         if (p->data[0] > 0) {
-            func_8004D878(&q->slots[arg2], 0, p->data);
+            Icon_LoadForPokemon(&q->slots[arg2], 0, p->data);
         }
         arg2++;
         p++;
@@ -384,7 +384,7 @@ void func_83000F98(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern u8 *func_8004E0F0(u8 *, s32, s32);
+extern u8 *ResourceManager_LoadTrainerImage(u8 *, s32, s32);
 void Fragment7_LoadTeamVisualResources(Fragment7TeamVisualState *state) {
     s32 bank;
     s32 row;
@@ -397,7 +397,7 @@ void Fragment7_LoadTeamVisualResources(Fragment7TeamVisualState *state) {
         for (row = 0; row < 6 && row < team->count; row++) {
             parts = team->records[row].parts;
             for (part = 0; part < 2; part++) {
-                func_8004E0F0(state->visuals[bank][row][part].bytes,
+                ResourceManager_LoadTrainerImage(state->visuals[bank][row][part].bytes,
                     parts[part].resource,
                     parts[part].entry);
             }
@@ -406,7 +406,7 @@ void Fragment7_LoadTeamVisualResources(Fragment7TeamVisualState *state) {
 }
 
 extern u8 func_8005D8CC(s32);
-extern void func_8005D9E0(s32, void *);
+extern void GbSave_GetTrainerIdAndName(s32, void *);
 void Fragment7_LoadControllerDeck(Fragment7DeckReadState *state) {
     s32 count;
     s32 loaded;
@@ -420,18 +420,18 @@ void Fragment7_LoadControllerDeck(Fragment7DeckReadState *state) {
     loaded = 0;
     handle = 0;
     if (controller >= 0 && controller < 4 && func_8005D8CC(controller) == 0) {
-        handle = func_8006218C(0x20, state->controller, 0, 0);
+        handle = Deck_Open(0x20, state->controller, 0, 0);
     }
     if (handle != 0) {
         while (count < 6 && Deck_ReadEntries((u8 *)&entry, 1, handle) != 0) {
-            func_80061F44((u8 *)&entry);
+            Pokemon_HealFully((u8 *)&entry);
             if ((entry.flags & 1) == 0 && entry.species > 0 && entry.species < 252) {
                 *(Fragment7DeckEntry *)((s32)state + count * sizeof(Fragment7DeckEntry) + 0x3FB60) = entry;
                 count++;
             }
         }
         loaded = count;
-        func_80062304(handle);
+        Deck_Close(handle);
     }
     for (; count < 6; count++) {
         state->entries[count].species = 0;
@@ -441,13 +441,13 @@ void Fragment7_LoadControllerDeck(Fragment7DeckReadState *state) {
             (u8 *)(loaded * sizeof(Fragment7DeckVisual) + (u32)state + 0x49538);
         visual = state->visuals;
         do {
-            func_8004D878(visual->bytes, 0, record);
+            Icon_LoadForPokemon(visual->bytes, 0, record);
             visual++;
             record += sizeof(Fragment7DeckEntry);
         } while ((u8 *)visual != end);
     }
     if (controller >= 0 && controller < 4) {
-        func_8005D9E0(controller, state->identity);
+        GbSave_GetTrainerIdAndName(controller, state->identity);
     } else {
         _bzero(state->identity, 16);
     }
@@ -594,13 +594,13 @@ void Fragment7_DrawSavedRecordList(u8 *records, s32 x, s32 y, f32 weight) {
     s32 i;
 
     func_818006FC(x + 13, y + 37, 188, weight);
-    func_800498C4();
-    func_800496A4(8, 1);
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
     func_8004972C(255, 255, 255, (s32)(255.0f * weight));
     for (i = 0; i < records[1]; i++) {
-        func_800495BC(x + 23, y + 45 + i * 26, (char *)(records + 4 + i * 68));
+        Font_Printf(x + 23, y + 45 + i * 26, (char *)(records + 4 + i * 68));
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     gSPDisplayList(D_800D0510++, D_80094D90);
     for (i = 0; i < records[0] - 1; i++) {
         Gfx_FillRectRgb((s16)(x + 23), (s16)(y + 67 + i * 26), 172, 1, 70, 120, 70);
@@ -627,7 +627,7 @@ void Fragment7_DrawFirstRecordListPanel(s32 definition, void *memory, Vec2s *ori
     }
     if (weight > 0.99f && rect.width > 0) {
         func_81801854(&rect, &rect, origin);
-        func_8004B2CC(rect.x, rect.y, rect.width, rect.height, 150, 150, 90, 0);
+        Ui_DrawSelectionCorners(rect.x, rect.y, rect.width, rect.height, 150, 150, 90, 0);
     }
     func_8180567C(definition, state, origin);
 }
@@ -652,7 +652,7 @@ void Fragment7_DrawSecondRecordListPanel(s32 definition, void *memory, Vec2s *or
     }
     if (weight > 0.99f && rect.width > 0) {
         func_81801854(&rect, &rect, origin);
-        func_8004B2CC(rect.x, rect.y, rect.width, rect.height, 150, 150, 90, 0);
+        Ui_DrawSelectionCorners(rect.x, rect.y, rect.width, rect.height, 150, 150, 90, 0);
     }
     func_8180567C(definition, state, origin);
 }
@@ -745,20 +745,20 @@ void func_830020CC(void *arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     s32 start = (s32)arg1;
     s32 i;
     u8 *record;
-    func_800498C4();
+    Font_ResetDrawState();
     for (i = start; i < start + 4; i++) {
         if (i >= ((u8 *)arg0)[1]) break;
         record = (u8 *)arg0 + i * 0x490 + 4;
         func_8180351C(D_8300F86C);
-        func_800495F8(arg2 + 0x7E, (s32)((f32)(arg3 + 0x32) + 71.0f * (i - arg1)), D_8300F86C[0], record + 0x468);
+        Font_PrintfAligned(arg2 + 0x7E, (s32)((f32)(arg3 + 0x32) + 71.0f * (i - arg1)), D_8300F86C[0], record + 0x468);
         func_8180351C(D_8300F874);
-        func_800495F8(arg2 + 0x13, (s32)((f32)(arg3 + 0x48) + 71.0f * (i - arg1)), D_8300F874[0], record + 0xD);
+        Font_PrintfAligned(arg2 + 0x13, (s32)((f32)(arg3 + 0x48) + 71.0f * (i - arg1)), D_8300F874[0], record + 0xD);
         func_8180351C(D_8300F87C);
-        func_800495F8(arg2 + 0xE9, (s32)((f32)(arg3 + 0x48) + 71.0f * (i - arg1)), D_8300F87C[0], record + 0x1E9);
+        Font_PrintfAligned(arg2 + 0xE9, (s32)((f32)(arg3 + 0x48) + 71.0f * (i - arg1)), D_8300F87C[0], record + 0x1E9);
         func_8180351C(D_8300F884);
-        func_800495F8(arg2 + 0x7E, (s32)((f32)(arg3 + 0x50) + 71.0f * (i - arg1)), D_8300F884[0], func_81802168(D_8300F88C));
+        Font_PrintfAligned(arg2 + 0x7E, (s32)((f32)(arg3 + 0x50) + 71.0f * (i - arg1)), D_8300F884[0], func_81802168(D_8300F88C));
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 extern f32 func_818006B4(void);
@@ -807,7 +807,7 @@ void func_83002424(s32 arg0, void *arg1, void *arg2) {
     }
     if (alpha > 0.99f && rect.w > 0) {
         func_81801854(&rect, &rect, arg2);
-        func_8004B2CC(rect.x, rect.y, rect.w, rect.h, 0x96, 0x96, 0x5A, 0);
+        Ui_DrawSelectionCorners(rect.x, rect.y, rect.w, rect.h, 0x96, 0x96, 0x5A, 0);
     }
     func_8180567C(arg0, state, arg2);
 }
@@ -856,7 +856,7 @@ void Fragment7_DrawSecondTeamListPanel(s32 definition, void *memory, Vec2s *orig
             rect = *(Fragment7ListRect *)D_8300C2A2;
             rect.y = (s16)((f32)rect.y + 71.0f * (((f32)selected - 1.0f) - position));
             func_81801854(&rect, &rect, origin);
-            func_8004B2CC(rect.x, rect.y, rect.width, rect.height, 0x96, 0x96, 0x5A, 0);
+            Ui_DrawSelectionCorners(rect.x, rect.y, rect.width, rect.height, 0x96, 0x96, 0x5A, 0);
         }
     }
     func_818017A8();
@@ -885,12 +885,12 @@ void Fragment7_DrawRecordSummary(void *definition, u8 *state, Vec2s *origin) {
         entry = state + 0x3D95C;
     }
     if (entry != NULL) {
-        func_800498C4();
+        Font_ResetDrawState();
         func_8180351C(D_8300F890);
         alpha = (s32)(255.0f * weight);
         func_8004972C(255, 255, 255, alpha);
-        func_800495F8(origin->x + 126, origin->y + 50, D_8300F890[0], entry);
-        func_800499EC();
+        Font_PrintfAligned(origin->x + 126, origin->y + 50, D_8300F890[0], entry);
+        Font_DrawQueuedItems();
         position = *origin;
         position.x += 95;
         position.y += 76;
@@ -920,14 +920,14 @@ void func_83002ADC(s32 arg0, void *arg1, Vec2s *arg2) {
         return;
     }
     if (scale > 0.01f) {
-        func_800498C4();
+        Font_ResetDrawState();
         func_8180351C(&D_8300F898);
         func_8004972C(255, 255, 255, (s32)(255.0f * scale));
         for (i = 0; i < state[0x3EA5D]; i++) {
-            func_800495F8(arg2->x + (i % 2) * 122 + 65, arg2->y + (i / 2) * 53 + 50,
+            Font_PrintfAligned(arg2->x + (i % 2) * 122 + 65, arg2->y + (i / 2) * 53 + 50,
                 D_8300F898, state + 0x3EA60 + i * 544);
         }
-        func_800499EC();
+        Font_DrawQueuedItems();
         for (i = 0; i < state[0x3EA5D]; i++) {
             rect2 = *arg2;
             rect2.x += (i % 2) * 122 + 34;
@@ -957,7 +957,7 @@ void func_83002ADC(s32 arg0, void *arg1, Vec2s *arg2) {
     }
     if (scale > 0.99f && rect.w > 0) {
         func_81801854(&rect, &rect, arg2);
-        func_8004B2CC(rect.x, rect.y, rect.w, rect.h, 150, 150, 90, 0);
+        Ui_DrawSelectionCorners(rect.x, rect.y, rect.w, rect.h, 150, 150, 90, 0);
     }
     WidgetResources_DrawSelection(arg0, (s32)state, (s32)arg2);
 }
@@ -1001,8 +1001,8 @@ void Fragment7_DrawRuleSelectionList(s32 definition, void *memory, void *origin_
     WidgetResources_DrawRecords(definition, (s32)state, (s32)origin);
     func_818017A8();
     if (weight > 0.01f) {
-        func_800498C4();
-        func_800496A4(4, 1);
+        Font_ResetDrawState();
+        Font_SetActive(4, 1);
         alpha = 255.0f * weight;
         for (index = 0; index < 4; index++) {
             if (state->fixed_status[index] == 0) {
@@ -1012,8 +1012,8 @@ void Fragment7_DrawRuleSelectionList(s32 definition, void *memory, void *origin_
             } else {
                 func_8004972C(0xFF, 0xFF, 0xFF, alpha);
             }
-            func_800495BC(origin->x + 13, origin->y + index * 21 + 10,
-                          state->fixed[index].resource_id >= 0 ? func_8004C874(15, state->fixed[index].resource_id)
+            Font_Printf(origin->x + 13, origin->y + index * 21 + 10,
+                          state->fixed[index].resource_id >= 0 ? Text_GetString(15, state->fixed[index].resource_id)
                                                                : state->fixed[index].text);
         }
         for (index = 0; index < state->saved_count; index++) {
@@ -1024,9 +1024,9 @@ void Fragment7_DrawRuleSelectionList(s32 definition, void *memory, void *origin_
             } else {
                 func_8004972C(0xFF, 0xFF, 0xFF, alpha);
             }
-            func_800495BC(origin->x + 13, origin->y + index * 21 + 94, state->saved[index].text);
+            Font_Printf(origin->x + 13, origin->y + index * 21 + 94, state->saved[index].text);
         }
-        func_800499EC();
+        Font_DrawQueuedItems();
         gSPDisplayList(D_800D0510++, D_80094D90);
         for (index = 0; index < 11; index++) {
             Gfx_FillRectRgb((s16)(origin->x + 12), (s16)(origin->y + index * 21 + 28), 136, 1, 0x64, 0x64, 0x64);
@@ -1082,7 +1082,7 @@ void func_83003320(void *arg0, void *arg1) {
 extern u8 D_8300BC40[];
 extern void func_818011EC(s16, s16, u16, u16, void *);
 extern f32 func_818014A8(void);
-extern void func_8004D998(s32, s32, u8 *, s32, s32);
+extern void Icon_Draw(s32, s32, u8 *, s32, s32);
 extern u8 D_8300F8A0[], D_8300F8A8[], D_8300CEC0[], D_8300CEE0[], D_8300CF20[], D_8300F82C[];
 extern u8 *WidgetTexture_GetDescriptor(void *);
 #define ENT(o) (record + j * 0x58)[o]
@@ -1096,11 +1096,11 @@ void func_830034C8(u8 *state, u8 *record, Vec2s *origin, f32 weight) {
     if (record[0x10] == 0) {
         return;
     }
-    func_800498C4();
+    Font_ResetDrawState();
     func_8180351C(D_8300F8A0);
     func_8004972C(255, 255, 255, 255.0f * weight);
-    func_800495F8(origin->x + 121, origin->y + 23, 3, record);
-    func_800499EC();
+    Font_PrintfAligned(origin->x + 121, origin->y + 23, 3, record);
+    Font_DrawQueuedItems();
     WidgetTexture_DrawRecord(D_8300CEC0, (u8 *)origin, weight, 0);
     func_81800C18(origin->x + 109, origin->y + 51, 5, *(u16 *)(record + 0xC));
     gSPDisplayList(D_800D0510++, D_80094E38);
@@ -1140,7 +1140,7 @@ void func_830034C8(u8 *state, u8 *record, Vec2s *origin, f32 weight) {
                 f *= func_818014A8();
             }
             gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255.0f * f);
-            func_8004D998(x0, y0, state + 0x3FF38 + j * 0xC80, 0, 1);
+            Icon_Draw(x0, y0, state + 0x3FF38 + j * 0xC80, 0, 1);
             if (flags[7] & (1 << j)) {
                 gDPSetEnvColor(D_800D0510++, 255, 255, 0, func_818014A8() * (255.0f * weight));
             } else {
@@ -1152,7 +1152,7 @@ void func_830034C8(u8 *state, u8 *record, Vec2s *origin, f32 weight) {
     if (*(u8 **)flags == NULL || ((F7TeamFlagsA *)(*(u8 **)flags + 0x40))->flag) {
         F7DescA *desc;
         desc = (F7DescA *)WidgetTexture_GetDescriptor(D_8300F82C);
-        func_8004D1FC((u8 *)desc);
+        Texture_LoadBlock((u8 *)desc);
         for (j = 0; j < 6; j++) {
             s32 x = (j % 2) * 82 + origin->x + 71;
             s32 y = (j / 2) * 59 + origin->y + 91;
@@ -1173,7 +1173,7 @@ void func_830034C8(u8 *state, u8 *record, Vec2s *origin, f32 weight) {
         }
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
+    Font_ResetDrawState();
     func_8004972C(255, 255, 255, 255.0f * weight);
     func_8180351C(D_8300F8A8);
     for (j = 0; j < 6; j++) {
@@ -1185,10 +1185,10 @@ void func_830034C8(u8 *state, u8 *record, Vec2s *origin, f32 weight) {
             } else {
                 func_8004972C(255, 255, 255, 255.0f * weight);
             }
-            func_800495BC(x, y, (char *)(record + 0x44 + j * 0x58));
+            Font_Printf(x, y, (char *)(record + 0x44 + j * 0x58));
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 #undef ENT
 
@@ -1209,11 +1209,11 @@ void Fragment7_DrawProfileRecordRow(Fragment7ProfileRowDefinition *definition, v
     WidgetResources_DrawRecords((s32)definition, (s32)state, (s32)origin);
     if (row <= state->banks[state->bank - 1].count) {
         if (state->mode < 17) {
-            func_800498C4();
+            Font_ResetDrawState();
             func_8180351C(D_8300F8B0);
             func_8004972C(255, 255, 255, (s32)(255.0f * weight));
-            func_800495F8(origin->x + 121, origin->y + 13, 3, record);
-            func_800499EC();
+            Font_PrintfAligned(origin->x + 121, origin->y + 13, 3, record);
+            Font_DrawQueuedItems();
             WidgetTexture_DrawRecord(D_8300CEA0, (u8 *)origin, weight, 0);
             func_81800C18(origin->x + 104, origin->y + 37, 5, record->trainer_id);
             gSPDisplayList(D_800D0510++, D_80094E38);
@@ -1263,7 +1263,7 @@ void func_830042F0(s32 arg0, void *arg1, u8 *arg2) {
 }
 
 /* Text style slot read by func_8180351C (bytes 4-6) and passed by value as its first word. */
-extern void func_8004D998(s32, s32, u8 *, s32, s32);
+extern void Icon_Draw(s32, s32, u8 *, s32, s32);
 extern u8 *WidgetTexture_GetDescriptor(void *);
 extern u8 D_8300BC40[], D_8300BC80[], D_8300BCC0[];
 extern void func_81800C18(s32, s32, s32, s32);
@@ -1278,15 +1278,15 @@ void func_830043F0(void *state, void *team, void *visual, Vec2s *origin, f32 wei
     if (weight < 0.01f) {
         return;
     }
-    func_800498C4();
+    Font_ResetDrawState();
     func_8004972C(255, 255, 255, 255.0f * weight);
     func_8180351C(&D_8300F8D8);
-    func_800495F8(origin->x + 213, origin->y + 11, D_8300F8D8.value, (u8 *)team + 0x468);
+    Font_PrintfAligned(origin->x + 213, origin->y + 11, D_8300F8D8.value, (u8 *)team + 0x468);
     func_8180351C(&D_8300F8E0);
-    func_800495F8(origin->x + 73, origin->y + 35, D_8300F8E0.value, (u8 *)team + 0xD);
+    Font_PrintfAligned(origin->x + 73, origin->y + 35, D_8300F8E0.value, (u8 *)team + 0xD);
     func_8180351C(&D_8300F8E8);
-    func_800495F8(origin->x + 352, origin->y + 35, D_8300F8E8.value, (u8 *)team + 0x1E9);
-    func_800499EC();
+    Font_PrintfAligned(origin->x + 352, origin->y + 35, D_8300F8E8.value, (u8 *)team + 0x1E9);
+    Font_DrawQueuedItems();
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255.0f * weight);
     func_818011EC(origin->x + 11, origin->y + 25, 56, 56, visual);
@@ -1330,7 +1330,7 @@ void func_830043F0(void *state, void *team, void *visual, Vec2s *origin, f32 wei
                 } else if (((F7Slot *)team)[i].mons[j].level < 100) {
                     digits = 2;
                 }
-                func_8004D998(x0, y0, ((T4B00 *)state)[i].b + j * 0xC80 + 0x3FF38, 0, 1);
+                Icon_Draw(x0, y0, ((T4B00 *)state)[i].b + j * 0xC80 + 0x3FF38, 0, 1);
                 func_81800C18(x1, y1, digits, ((F7Slot *)team)[i].mons[j].level);
             }
         }
@@ -1339,7 +1339,7 @@ void func_830043F0(void *state, void *team, void *visual, Vec2s *origin, f32 wei
     if (((F7TeamFlagsA *)((u8 *)team + 0x464))->flag) {
         F7DescA *desc;
         desc = (F7DescA *)WidgetTexture_GetDescriptor(D_8300F82C);
-        func_8004D1FC((u8 *)desc);
+        Texture_LoadBlock((u8 *)desc);
         for (i = 0; i < 2; i++) {
             for (j = 0; j < 6; j++) {
                 s32 x = (j % 2) * 82 + i * 246 + origin->x + 71;
@@ -1358,21 +1358,21 @@ void func_830043F0(void *state, void *team, void *visual, Vec2s *origin, f32 wei
     gSPDisplayList(D_800D0510++, D_80094F50);
     {
     u8 buf[0x80];
-    func_800498C4();
+    Font_ResetDrawState();
     func_8004972C(255, 255, 255, 255.0f * weight);
     func_8180351C(&D_8300F8F0);
     for (i = 0; i < 2; i++) {
         func_80060D1C(buf, (u8 *)&((F7Slot *)team)[i]);
-        func_800495BC(origin->x + i * 246 + 11, origin->y + 87, (char *)buf);
+        Font_Printf(origin->x + i * 246 + 11, origin->y + 87, (char *)buf);
         for (j = 0; j < 6; j++) {
             s32 x = (j % 2) * 82 + i * 246 + origin->x + 11;
             s32 y = (j / 2) * 59 + origin->y + 150;
             func_80060D1C(buf, (u8 *)((F7Slot *)team)[i].mons[j].name);
-            func_800495BC(x, y, (char *)buf);
+            Font_Printf(x, y, (char *)buf);
         }
     }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 void Fragment7_DrawTeamListRows(s32 definition, Fragment7TeamRenderState *state, void *origin_memory) {
@@ -1409,7 +1409,7 @@ void Fragment7_DrawTeamListRows(s32 definition, Fragment7TeamRenderState *state,
 
 extern u8 D_8300BCC0[];
 extern u8 D_8300CEE0[];
-extern void func_8004D998(s32, s32, u8 *, s32, s32);
+extern void Icon_Draw(s32, s32, u8 *, s32, s32);
 extern u8 *WidgetTexture_GetDescriptor(void *);
 #define ENTS ((u8 *)((T1DC *)team + slot))
 #define SL ((F7Slot *)team + slot)
@@ -1469,13 +1469,13 @@ void func_83004FC0(s32 definition, void *memory, Vec2s *origin) {
             } else if (M.level < 100) {
                 digits = 2;
             }
-            func_8004D998(x0, y0, ((T4B00 *)state)[slot].b + i * 0xC80 + 0x3FF38, 0, 1);
+            Icon_Draw(x0, y0, ((T4B00 *)state)[slot].b + i * 0xC80 + 0x3FF38, 0, 1);
             func_81800C18(x, y, digits, M.level);
         }
     }
     if (((F7TeamFlagsA *)(team + 0x464))->flag) {
         desc = (F7DescA *)WidgetTexture_GetDescriptor(D_8300F82C);
-        func_8004D1FC((u8 *)desc);
+        Texture_LoadBlock((u8 *)desc);
         for (i = 0; i < 6; i++) {
             s32 x = (i % 2) * 82 + origin->x + 71;
             s32 y = (i / 2) * 59 + origin->y + 91;
@@ -1491,21 +1491,21 @@ void func_83004FC0(s32 definition, void *memory, Vec2s *origin) {
         gSPDisplayList(D_800D0510++, D_80094F50);
         {
         char buf[132];
-        func_800498C4();
+        Font_ResetDrawState();
         func_8004972C(255, 255, 255, 255.0f * weight);
-        func_80060E48(buf, ENTS);
+        GbText_DecodeName(buf, ENTS);
         func_8180351C(&D_8300F8F8);
-        func_800495F8(origin->x + 121, origin->y + 23, D_8300F8F8.value, buf);
+        Font_PrintfAligned(origin->x + 121, origin->y + 23, D_8300F8F8.value, buf);
         func_8180351C(&D_8300F900);
         for (i = 0; i < 6; i++) {
             s32 x = (i % 2) * 82 + origin->x + 11;
             s32 y = (i / 2) * 59 + origin->y + 124;
-            func_80060E48(buf, M.name);
-            func_800495BC(x, y, buf);
+            GbText_DecodeName(buf, M.name);
+            Font_Printf(x, y, buf);
         }
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 #undef M
 #undef SL
@@ -1575,7 +1575,7 @@ void func_83005740(s32 definition, void *memory, Vec2s *origin) {
                 f *= func_818014A8();
             }
             gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255.0f * f);
-            func_8004D998(x0, y0, state + 0x49538 + i * 0xC80, 0, 1);
+            Icon_Draw(x0, y0, state + 0x49538 + i * 0xC80, 0, 1);
             if (flags[7] & (1 << i)) {
                 gDPSetEnvColor(D_800D0510++, 255, 255, 0, func_818014A8() * 255.0f * weight);
             } else {
@@ -1586,7 +1586,7 @@ void func_83005740(s32 definition, void *memory, Vec2s *origin) {
     }
     if (*(u8 **)flags == NULL || ((F7TeamFlagsA *)(*(u8 **)flags + 0x40))->flag) {
         desc = (F7DescA *)WidgetTexture_GetDescriptor(D_8300F82C);
-        func_8004D1FC((u8 *)desc);
+        Texture_LoadBlock((u8 *)desc);
         for (i = 0; i < 6; i++) {
             f32 f = weight;
             s32 x = (i % 2) * 82 + origin->x + 71;
@@ -1605,10 +1605,10 @@ void func_83005740(s32 definition, void *memory, Vec2s *origin) {
         }
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
+    Font_ResetDrawState();
     func_8004972C(255, 255, 255, 255.0f * weight);
     func_8180351C(&D_8300F908);
-    func_800495F8(origin->x + 121, origin->y + 23, D_8300F908.value, state + 0x3FF0A);
+    Font_PrintfAligned(origin->x + 121, origin->y + 23, D_8300F908.value, state + 0x3FF0A);
     func_8180351C(&D_8300F910);
     if (weight == 0) {} // FAKE
     for (i = 0; i < 6; i++) {
@@ -1620,10 +1620,10 @@ void func_83005740(s32 definition, void *memory, Vec2s *origin) {
             } else {
                 func_8004972C(255, 255, 255, 255.0f * weight);
             }
-            func_800495BC(x, y, (char *)(state + 0x3FB94 + i * 0x58));
+            Font_Printf(x, y, (char *)(state + 0x3FB94 + i * 0x58));
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 #undef ENTRY
 
@@ -2210,8 +2210,8 @@ void Fragment7_HandleTeamActions(Fragment7TeamActionState *state, s32 selection)
     }
 }
 
-extern s32 func_8005DA1C(s32);
-extern s32 func_8005DC48(s32, s32);
+extern s32 GbSave_GetTrainerId(s32);
+extern s32 GbSave_GetPlayerName(s32, s32);
 extern void func_80051864(s32, s32);
 void Fragment7_BuildControllerTeam(Fragment7ExportTeam *destination, Fragment7ExportSource *source, void *unused_rule) {
     s8 name[11];
@@ -2220,8 +2220,8 @@ void Fragment7_BuildControllerTeam(Fragment7ExportTeam *destination, Fragment7Ex
     s32 controller;
     controller = source->controller;
     if (controller >= 0 && controller < 4) {
-        destination->trainer_id = func_8005DA1C(controller);
-        func_80060D70(destination->name, (s8 *)func_8005DC48(source->controller, (s32)name));
+        destination->trainer_id = GbSave_GetTrainerId(controller);
+        func_80060D70(destination->name, (s8 *)GbSave_GetPlayerName(source->controller, (s32)name));
     } else {
         destination->trainer_id = 0;
         func_80060D70(destination->name, D_8300F920);
@@ -2239,7 +2239,7 @@ void Fragment7_BuildControllerTeam(Fragment7ExportTeam *destination, Fragment7Ex
     }
     destination->active = 1;
     destination->flags = 0x40;
-    HAL_Strcpy((s8 *)destination->label, func_8004C874(41, 41));
+    HAL_Strcpy((s8 *)destination->label, Text_GetString(41, 41));
 }
 
 void Fragment7_HandleTeamPartActions(void *memory, s32 selection) {
@@ -2302,12 +2302,12 @@ void func_83007C5C(s32 arg0, void *arg1, void *arg2) {
 
     sp1C = func_818055E0((void *)arg0, (u8 *)arg1);
     func_818057D0(arg0, arg1, arg2);
-    func_800498C4();
-    func_800496A4(8, 1);
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
     func_8004972C(0xFF, 0xFF, 0xFF, (s32) (255.0f * sp1C));
-    func_8004989C(0x1A);
-    func_800495BC((*(s16 *)((u8 *)(arg2) + (0))) + 0x11, (*(s16 *)((u8 *)(arg2) + (2))) + 0xB, (*(s32 **)((u8 *)(arg1) + (0x3FD70))));
-    func_800499EC();
+    Font_SetLineHeight(0x1A);
+    Font_Printf((*(s16 *)((u8 *)(arg2) + (0))) + 0x11, (*(s16 *)((u8 *)(arg2) + (2))) + 0xB, (*(s32 **)((u8 *)(arg1) + (0x3FD70))));
+    Font_DrawQueuedItems();
 }
 
 
@@ -2329,7 +2329,7 @@ void Fragment7_DrawSlidingRecordPanel(s32 definition, void *memory, void *origin
     WidgetResources_DrawRecords(definition, (s32)state, (s32)origin);
     state->panel[5] = (s16)(s32)(114.0f - 311.0f * position);
     if (func_81804A20(state) != 0) {
-        func_800503A4(state->panel);
+        UiTree_Draw(state->panel);
     }
     func_818017A8();
     target = state->target;
@@ -2428,8 +2428,8 @@ void func_83008290(void *arg0v, void *arg1v) {
         deck->rows[i] = state->rows[i];
     }
     if ((selection >= 0) && (selection < 4)) {
-        *(s16 *)((u8 *)arg0v + 0xC) = func_8005DA1C(selection);
-        func_8005DC48(selection, (s32)arg0v);
+        *(s16 *)((u8 *)arg0v + 0xC) = GbSave_GetTrainerId(selection);
+        GbSave_GetPlayerName(selection, (s32)arg0v);
     } else {
         *(s16 *)((u8 *)arg0v + 0xC) = 0;
         // FAKE: a plain u8 assignment loads D_8300F924 through a fresh address
@@ -2778,11 +2778,11 @@ void Fragment7_SelectOtherRecord(void *memory, s32 selected) {
     }
 }
 
-extern s32 func_8005A134(s32);
-extern void func_8005A094(s32);
-extern void func_8005A074(s32);
+extern s32 GbSave_LoadAllBuffers(s32);
+extern void GbSave_LoadRequestedBuffersFlag10(s32);
+extern void GbSave_LoadRequestedBuffersFlag08(s32);
 extern u8 func_8005D92C(s32);
-extern u8 *func_800606D8(u8 *);
+extern u8 *GbSave_GetEmptyText(u8 *);
 extern u8 func_800606F4(s32);
 extern void func_8300AEEC(void *, s32, s32);
 extern void func_8300B284(void *);
@@ -2798,13 +2798,13 @@ void Fragment7_InitializeRecordCollections(Fragment7RecordInitializeState *state
     state->title = D_8300F950;
     state->parent->flag = 0;
     if (controller >= 0 && controller < 4) {
-        func_8005A134(state->controller);
-        func_8005A094(state->controller);
-        func_8005A074(state->controller);
+        GbSave_LoadAllBuffers(state->controller);
+        GbSave_LoadRequestedBuffersFlag10(state->controller);
+        GbSave_LoadRequestedBuffersFlag08(state->controller);
         if (func_8005D92C(controller) == 7 && func_800606F4(controller) > 0) {
             state->parent->flag = 1;
         }
-        first = func_800606D8((u8 *)(u32)controller);
+        first = GbSave_GetEmptyText((u8 *)(u32)controller);
         if (first != NULL) {
             state->title = first;
         } else {
@@ -2829,9 +2829,9 @@ void Fragment7_InitializeRecordCollections(Fragment7RecordInitializeState *state
     Fragment7_LoadControllerDeck((s32)state);
 }
 
-extern s32 func_80057A1C(s32 arg0);
-extern s32 func_80057A80(s32);
-extern s32 func_80057A1C(s32);
+extern s32 GbSave_IsGoldSilver(s32 arg0);
+extern s32 GbSave_IsGen1Cartridge(s32);
+extern s32 GbSave_IsGoldSilver(s32);
 extern void WidgetState_Initialize(void *, s32, s32, void *, s32);
 extern u8 D_8300F6C8[], D_8300F738[];
 
@@ -2841,7 +2841,7 @@ void Fragment7_InitializeRecordPanel(void *memory, s32 parent, void *panel_memor
     state = memory;
     panel = panel_memory;
     _bzero(state, sizeof(*state));
-    if (!(controller >= 0 && controller < 4 && func_80057A80(controller) == 0 && func_80057A1C(controller) == 0)) {
+    if (!(controller >= 0 && controller < 4 && GbSave_IsGen1Cartridge(controller) == 0 && GbSave_IsGoldSilver(controller) == 0)) {
         state->invalid_controller = 1;
         state->controller_mask = 7;
         state->controller_flags = 1;
@@ -2874,31 +2874,31 @@ void Fragment7_InitializeRecordPanel(void *memory, s32 parent, void *panel_memor
 extern s32 func_8004C4B0(s32);
 extern void func_81801F60(u8 *);
 extern void WidgetTree_OpenMessagePanel_fragment4(u8 *);
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(u8 *, s32 *);
+extern s32 UiScript_Load(s32);
+extern void UiScript_CheckResources(u8 *, s32 *);
 void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *state, s32 resource_id) {
     u8 *sync;
 
     main_pool_push_state(0x4D535243);
-    func_8004C09C(0x15F);
+    ResourceManager_Init(0x15F);
     func_8004C4B0(0x3F);
     func_8004C4B0(0x0F);
     func_8004C4B0(0x29);
-    func_8004C8C0(0xF0);
-    func_8004C8C0(0x76);
-    func_8004C8C0(0x33);
-    func_8004C8C0(0xEF);
-    func_8004C8C0(0xFE);
-    func_8004C8C0(0x9A);
-    func_8004C8C0(0xF0);
+    ResourceManager_LoadTextureFile(0xF0);
+    ResourceManager_LoadTextureFile(0x76);
+    ResourceManager_LoadTextureFile(0x33);
+    ResourceManager_LoadTextureFile(0xEF);
+    ResourceManager_LoadTextureFile(0xFE);
+    ResourceManager_LoadTextureFile(0x9A);
+    ResourceManager_LoadTextureFile(0xF0);
     sync = (u8 *)state + 0x4E044;
     fragment3_main(sync);
     func_81A005F0(sync);
     func_81801F60(D_8300F84C);
     WidgetTree_OpenMessagePanel_fragment4(state);
     Fragment7_LoadTeamVisualResources(state);
-    func_8004E0F0((u8 *)state + 0x30120, 0x40, 1 - *(s32 *)(*(u8 **)((u8 *)state + 56) + 20));
-    func_8004E0F0((u8 *)state + 0x32128, 0x40, 1);
+    ResourceManager_LoadTrainerImage((u8 *)state + 0x30120, 0x40, 1 - *(s32 *)(*(u8 **)((u8 *)state + 56) + 20));
+    ResourceManager_LoadTrainerImage((u8 *)state + 0x32128, 0x40, 1);
     switch (state->mode) {
     case 13:
         func_830009D8((s32)state, (s32)((u8 *)state + state->source_bank * 7012 + state->source_row * 1168 + state->record_scroll * 1168 + 0x386C4), 0);
@@ -2916,8 +2916,8 @@ void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *state, s32 resource_id) 
     {
         u8 *allocation;
         s32 data;
-        data = func_8004DC6C((s16)resource_id);
-        func_8004DCFC((u8 *)data, 0);
+        data = UiScript_Load((s16)resource_id);
+        UiScript_CheckResources((u8 *)data, 0);
         allocation = MainPool_AllocState(main_pool_get_available(), 0);
         state->panel = (Fragment7PanelNode *)func_8004EB58((s32)allocation, data);
         state->panel->coord_08 += 86;
@@ -2931,7 +2931,7 @@ void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *state, s32 resource_id) 
 extern void func_8300B1CC(void *);
 extern void func_8300ADA4(void *);
 extern void func_8300B818(void *);
-extern void func_80051D64(s32, s32);
+extern void Save_CommitTypedRecord(s32, s32);
 void func_83009EC4(void *arg0) {
     typedef struct { u32 words[0x1B64 / 4]; } Large;
     typedef struct { u32 words[0x224 / 4]; } Small;
@@ -2951,21 +2951,21 @@ void func_83009EC4(void *arg0) {
         if (_bcmp(a, b, 0x1B64) != 0) {
             func_8300B1CC(a);
             changed = 1;
-            if (i == 1) func_80051D64(0x19, 0);
+            if (i == 1) Save_CommitTypedRecord(0x19, 0);
         }
         if (_bcmp(c, d, 0x224) != 0) {
             func_8300ADA4(c);
             changed = 1;
-            if (i == 1) func_80051D64(0x18, 0);
+            if (i == 1) Save_CommitTypedRecord(0x18, 0);
         }
         if (_bcmp(e, f, 0x1104) != 0) {
             func_8300B818(e);
             changed = 1;
-            if (i == 1) func_80051D64(0x1B, 0);
+            if (i == 1) Save_CommitTypedRecord(0x1B, 0);
         }
         if (changed) {
             if (i == 1) {
-                func_80055028();
+                Save_FlushDirtyBanks();
                 *d = *c;
                 *f = *e;
                 *b = *a;
@@ -2992,13 +2992,13 @@ void func_8300A208(void) {
     extern void func_81805308(s32 *);
     extern void func_8004C398(void);
     extern void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *, s32);
-    extern void func_80008624(void);
+    extern void StageLoader_EmitSegments(void);
     struct State { u8 pad[0xFEC8]; s32 argument; u8 gap[0x64]; s32 clear; };
     struct State *p;
     BgStage_DrawFrame();
     func_818017A8();
     func_81805308((s32 *)&D_8300FD00);
-    func_80008648();
+    BgStage_AdvanceFrame();
     StageLoader_WaitForRetrace();
     func_8004C398();
     main_pool_pop_state(0x4D535243);
@@ -3006,7 +3006,7 @@ void func_8300A208(void) {
     p->clear = 0;
     Fragment_LoadAndCall((((u32)D_82C00000 & 0x0FF00000) >> 20) - 0x10, fragment83_ROM_START, fragment84_ROM_START, p->argument, D_8304FB84);
     Fragment7_OpenRecordPanel(&D_8300FD00, 0xC7);
-    func_80008624();
+    StageLoader_EmitSegments();
     D_8304FBCC = 0;
 }
 
@@ -3031,7 +3031,7 @@ s32 func_8300A2CC(s32 arg0) {
     int var_v1;
     int var_v2;
     if (D_8304FD00.unk_E04C == -1) {
-        func_80064D28();
+        Game_ReadInputs();
     }
     func_816018CC(1);
     var_v1 = ((Fragment7WidgetState *) (&D_8300FD00))->unk_1D;
@@ -3070,7 +3070,7 @@ s32 func_8300A2CC(s32 arg0) {
         if (*(s32 *)(((Fragment7WidgetState *) (&D_8300FD00))->unk_38 + 0x10) != 0) {
             if (func_81801388(0xF, 1) != 0) {
                 arg0 = 1;
-                func_80025CBC(3);
+                Audio_FadeOutAll(3);
             }
         } else {
             arg0 = 1;
@@ -3091,7 +3091,7 @@ void func_8300A45C(s32 arg0) {
     func_818017A8();
     func_81805308(&D_8300FD00);
     func_81A0022C(&D_8305DD44);
-    func_80008648();
+    BgStage_AdvanceFrame();
     if ((s32) D_8304FBCC > 0) {
         func_8300A208();
     }
@@ -3114,9 +3114,9 @@ void func_8300A4BC(s32 arg0, s32 arg1) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern void func_80055948(s32);
+extern void Save_EnsureBankLoaded(s32);
 extern void Fragment7_InitializeRecordPanel(void *, s32, void *, s32);
-extern void func_80008624(void);
+extern void StageLoader_EmitSegments(void);
 extern void func_81801794(void);
 void func_8300A50C(arg0, arg1, arg2)
 s32 arg0;
@@ -3125,11 +3125,11 @@ s32 arg2;
 {
     main_pool_push_state(0x4D535F32);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
-    func_80055948(3);
-    func_80047588(0x1C, 0);
+    Save_EnsureBankLoaded(3);
+    Font_Init(0x1C, 0);
     Fragment7_InitializeRecordPanel(&D_8300FD00, 0, (void *)(u32)arg1, arg2);
     Fragment7_OpenRecordPanel(&D_8300FD00, 0xC7);
-    func_80008624();
+    StageLoader_EmitSegments();
     func_81801794();
 }
 
@@ -3154,13 +3154,13 @@ void func_8300A5B4(s32 arg0, s32 arg1) {
 void func_8300A6B0(s32 arg0, s32 arg1) {
     main_pool_push_state(0x4D535F31);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    func_80008514(StageContext_Allocate(1, 0, 2, 0, 2, 1));
+    StageContext_Activate(StageContext_Allocate(1, 0, 2, 0, 2, 1));
     StageLoader_WaitForRetrace();
 }
 
 
 void func_8300A71C(s32 arg0, s32 arg1) {
-    func_80008574();
+    StageContext_Deactivate();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4D535F31);
 }
@@ -3203,19 +3203,19 @@ void func_8300A81C(s32 arg0, s32 arg1, s32 arg2) {
     func_8300A5B4(arg0, arg1);
 }
 
-extern void func_80057944(s32);
+extern void GbPak_DisablePullShutdown(s32);
 
 void func_8300A858(void) {
     s32 var_s0;
 
     var_s0 = 0;
     do {
-        func_80057944(var_s0 & 0xFF);
+        GbPak_DisablePullShutdown(var_s0 & 0xFF);
         var_s0 += 1;
     } while (var_s0 != 4);
 }
 
-extern void func_80057908(u8);
+extern void GbPak_EnablePullShutdown(u8);
 extern void func_8300A81C(s32, s32, s32);
 s32 Fragment7_RunSelectionMenu(s32 definition, void *memory) {
     u8 *state = memory;
@@ -3243,7 +3243,7 @@ s32 Fragment7_RunSelectionMenu(s32 definition, void *memory) {
         if (selected >= 0) {
             if (selected < 4) {
                 if (func_8005D8CC(selected) == 0) {
-                    func_80057908((u8)selected);
+                    GbPak_EnablePullShutdown((u8)selected);
                 } else {
                     selected = 7;
                 }

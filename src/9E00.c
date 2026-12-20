@@ -22,7 +22,7 @@ void crash_screen_wait_for_button_combo(void) {
     s32 match;
     do {
         Cont_StartReadInputs();
-        func_80005F0C();
+        Cont_ReadInputs();
         input = D_80087200->buttonsPressed;
         if (input != 0) {
             expected = (match = D_80087E00[index]);

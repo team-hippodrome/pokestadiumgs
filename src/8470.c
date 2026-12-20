@@ -110,7 +110,7 @@ void Gfx_SetDefaultGeometryState(void) {
 extern s32 func_8000339C(void);
 extern void Memmap_SetSegmentMap(s32, s32, s32);
 extern void func_80002178(void *);
-void func_80007E18(void) {
+void StageLoader_ResetGraphicsState(void) {
     GfxImage_ResetCurrent();
     Memmap_SetSegmentMap(0, 0x80000000, func_8000339C());
     func_80002178(&D_800D0510);
@@ -135,7 +135,7 @@ void StageLoader_SetupFrame(void) {
     }
     Gfx_SetScissorRect(&D_800D0510, 0, 0, ((StageContextRecord *)(u32)D_800D0554)->width, ((StageContextRecord *)(u32)D_800D0554)->height);
     StageFade_Update();
-    if (D_80087230 != 0) { func_8000B0F0(); }
+    if (D_80087230 != 0) { print_profiler_metrics(); }
     TextRenderer_FlushQueuedStrings(&D_800D0510, StageContext_IsHighResolution());
     if (D_80087230 != 0) { draw_profiler(D_80087230 - 1); }
     if (D_80087230 != 0) { if (D_80087234 != 0) { func_800034E4(&D_800D0510); } }
@@ -144,7 +144,7 @@ void StageLoader_SetupFrame(void) {
     Gfx_AllocDisplayList(0);
 }
 
-void StageLoader_SwapDisplayListAndReset(void) { Gfx_SwapDisplayListBuffer(); func_80007E18(); }
+void StageLoader_SwapDisplayListAndReset(void) { Gfx_SwapDisplayListBuffer(); StageLoader_ResetGraphicsState(); }
 
 void StageLoader_BeginFrame(void) {
     StageContextRecord *context;
@@ -164,7 +164,7 @@ void StageLoader_BeginFrame(void) {
     }
 }
 
-void func_80008188(void) {
+void StageLoader_FillFrame(void) {
     BgStage_DrawFrame();
     gDPPipeSync(D_800D0510++);
     gDPSetCycleType(D_800D0510++, G_CYC_FILL);
@@ -247,7 +247,7 @@ void StageContext_SaveAndSwitch(void *arg0) {
 }
 
 extern void Display_ClearFramebufferLine(u16);
-void func_80008514(s32 arg0) {
+void StageContext_Activate(s32 arg0) {
     D_800D0554 = arg0;
     func_8003539C();
     Display_QueueFramebufferRequest(0);
@@ -257,9 +257,9 @@ void func_80008514(s32 arg0) {
     StageLoader_SwapDisplayListAndReset();
 }
 
-void func_80008574(void) {
+void StageContext_Deactivate(void) {
     if (D_800D0554 != 0) {
-        func_80008188();
+        StageLoader_FillFrame();
         StageLoader_BeginFrame();
         func_8003539C();
         Display_QueueFramebufferRequest((s32)&D_800D0540);
@@ -270,19 +270,19 @@ void func_80008574(void) {
     }
 }
 
-s32 func_8000204C();
+s32 Display_IsFrameReady();
 
 void StageLoader_WaitForRetrace(void) {
-    if (func_8000204C() == 0) {
+    if (Display_IsFrameReady() == 0) {
         do {
 
-        } while (func_8000204C() == 0);
+        } while (Display_IsFrameReady() == 0);
     }
 }
 
-void func_80008624(void) { func_80002178(&D_800D0510); }
+void StageLoader_EmitSegments(void) { func_80002178(&D_800D0510); }
 
-s32 func_80008648(void) {
+s32 BgStage_AdvanceFrame(void) {
     StageLoader_BeginFrame();
     func_8003539C();
     Display_QueueFramebufferRequest((s32)&D_800D0540);
@@ -292,11 +292,11 @@ s32 func_80008648(void) {
     return ((StageContextRecord *)(u32)D_800D0554)->status;
 }
 
-void func_800086A4(s32 frames) {
+void StageLoader_RunFrames(s32 frames) {
     s32 *request;
     while (frames-- > 0) {
         request = &D_800D0540;
-        func_80008188();
+        StageLoader_FillFrame();
         StageLoader_BeginFrame();
         func_8003539C();
         Display_QueueFramebufferRequest((s32)request);
@@ -311,12 +311,12 @@ s32 BgStage_RunUntilCondition(u32 frames, s32 (*callback)(s32)) {
     if (frames == 0) {
         do {
             result = callback(((StageContextRecord *)(u32)D_800D0554)->fadeMode);
-            func_80008648();
+            BgStage_AdvanceFrame();
         } while (result == 0);
     } else {
         while (frames-- > 0) {
             result = callback(((StageContextRecord *)(u32)D_800D0554)->fadeMode);
-            func_80008648();
+            BgStage_AdvanceFrame();
             if (result != 0) break;
         }
     }
@@ -338,7 +338,7 @@ s32 BgStage_WaitForCondition(s32 (*callback)(s32), s32 opaqueFrames, s32 transpa
         } else {
             if (((StageContextRecord *)(u32)D_800D0554)->fadeMode == 1) active = 0;
         }
-        func_80008648();
+        BgStage_AdvanceFrame();
     }
     return result;
 }

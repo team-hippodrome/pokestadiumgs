@@ -38,7 +38,7 @@ void BattleAnim_ModelDispatch_141(u8 *arg0, s32 arg1) {
     ((unk_D_841911E0 *)D_841911E8)->unk_04[D_841911EC].update = (void (*)(u8 *, s32))D_84184148;
 }
 
-extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(void *, void *, f32 *, s16 *, s16 *);
 void BattleAnim_UpdateCameraWave(u8 *arg0, s32 arg1) {
     f32 vertical;
     f32 distance;
@@ -47,7 +47,7 @@ void BattleAnim_UpdateCameraWave(u8 *arg0, s32 arg1) {
     s16 elevation;
     D_841911E8 = func_8410B330(arg0);
     if (D_841911E8 != D_841911E4) {
-        func_80037120(arg0 + 168, arg0 + 180, &distance, &elevation, &angle);
+        Vec3f_CalculateDistanceAngles(arg0 + 168, arg0 + 180, &distance, &elevation, &angle);
         ((unk_D_841911E0 *)D_841911E8)->unk_96 += 14560;
         func_841203B4(D_841911E8 + 140, 0.0f, 0.16f);
         offset = ((unk_D_841911E0 *)D_841911E8)->unk_8C * D_80088E50[*(u16 *)(D_841911E8 + 150) >> 4];

@@ -62,7 +62,7 @@ void func_88229C88(void) {
     func_8821D930((((u8 *)D_882348C0) + 4));
 }
 
-extern s32 func_8004C874(s32, s32);
+extern s32 Text_GetString(s32, s32);
 extern s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern s32 func_8821B924(u8);
@@ -86,7 +86,7 @@ void func_88229CB0(void) {
 
     D_882348C0 = (u32)Util_Malloc(0x68);
     for (i = 0; i < 4U; i++) {
-        ((s32 *)((u8 *)D_882348C0 + 0x54))[i] = func_8004C874(0x25, i + 0x3B);
+        ((s32 *)((u8 *)D_882348C0 + 0x54))[i] = Text_GetString(0x25, i + 0x3B);
     }
     for (i = 0; i < 3; i++) {
         ((u8 *)D_882348C0)[i + 0x64] = func_8821B924((u8)i) ? 1 : 0;
@@ -99,7 +99,7 @@ void func_88229CB0(void) {
     options.count = 1;
     options.data = (u8 *)D_882348C0 + 0x64;
     func_88002AA8((u8 *)D_882348C0 + 0x20, 0, (u8 *)D_882348C0 + 0x54, 4, 8, 1, 6, 0, 0, 0, 0, 0, 0, &options);
-    *(s32 *)((u8 *)D_882348C0 + 0xC) = func_8004C874(0x25, 0x3A);
+    *(s32 *)((u8 *)D_882348C0 + 0xC) = Text_GetString(0x25, 0x3A);
     *(s32 *)((u8 *)D_882348C0 + 8) = 0;
     *(s32 *)((u8 *)D_882348C0 + 0x10) = 4;
     *(s16 *)((u8 *)D_882348C0 + 0x14) = 1;

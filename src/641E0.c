@@ -11,11 +11,11 @@
 const u32 D_800A5150[] = { 0 };
 const u32 D_800A5154[] = { 0, 0, 0 };
 const u32 D_800A5160[] = { 0 };
-s32 *func_800635E0(u8 arg0) {
+s32 *Item_GetName(u8 arg0) {
     s32 *temp_v0;
     s32 *var_v1;
 
-    temp_v0 = (s32 *)func_8004C874(8, arg0 - 1);
+    temp_v0 = (s32 *)Text_GetString(8, arg0 - 1);
     if (temp_v0 != NULL) {
         var_v1 = temp_v0;
     } else {
@@ -28,7 +28,7 @@ s32 *func_80063620(u8 arg0) {
     s32 *temp_v0;
     s32 *var_v1;
 
-    temp_v0 = (s32 *)func_8004C874(0xA, arg0 - 1);
+    temp_v0 = (s32 *)Text_GetString(0xA, arg0 - 1);
     if (temp_v0 != NULL) {
         var_v1 = temp_v0;
     } else {
@@ -37,14 +37,14 @@ s32 *func_80063620(u8 arg0) {
     return var_v1;
 }
 
-u8 func_80063660(u8 arg0) { return arg0 == 0 ? 0 : D_80097FED[arg0 * 3]; }
+u8 Item_GetEffect(u8 arg0) { return arg0 == 0 ? 0 : D_80097FED[arg0 * 3]; }
 
-u8 func_80063690(u8 arg0) { return arg0 == 0 ? 0 : D_80097FEE[arg0 * 3]; }
+u8 Item_GetEffectParam(u8 arg0) { return arg0 == 0 ? 0 : D_80097FEE[arg0 * 3]; }
 
-s32 func_800636C0(u8 arg0, u8 arg1) {
+s32 Item_BoostsType(u8 arg0, u8 arg1) {
     u8 *p = D_800982F0;
     while (*p != 0xFF) {
-        if (p[0] == func_80063660(arg0) && arg1 == p[1]) {
+        if (p[0] == Item_GetEffect(arg0) && arg1 == p[1]) {
             return 1;
         }
         p += 2;
@@ -52,7 +52,7 @@ s32 func_800636C0(u8 arg0, u8 arg1) {
     return 0;
 }
 
-s32 func_80063754(s32 arg0) { s32 *value = &arg0; arg0 &= 0xFF; if (arg0 == 0x9E || (arg0 >= 0xB5 && arg0 < 0xBE)) return 1; return 0; }
+s32 Item_IsMail(s32 arg0) { s32 *value = &arg0; arg0 &= 0xFF; if (arg0 == 0x9E || (arg0 >= 0xB5 && arg0 < 0xBE)) return 1; return 0; }
 
 /**
  * Returns byte 2 of a 3-byte per-species record in D_80097FED (species 0 gives 1). Callers use it as the argument of func_88A00FD4 to choose a table row in //@src/fragments/lab_common_support/fragment39_1DA9F0.c. What the byte encodes is not identified.
@@ -100,13 +100,13 @@ u8 Pokemon_GetBaseStat(u8 species, u8 stat) {
     return 0;
 }
 
-u8 func_8006397C(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_80098311[index * 22]; return 0; }
+u8 Pokemon_GetType1(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_80098311[index * 22]; return 0; }
 
-u8 func_800639C0(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_80098312[index * 22]; return 0; }
+u8 Pokemon_GetType2(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_80098312[index * 22]; return 0; }
 
 /**
- * Returns the growth rate id from the species record (byte 12; 0 = medium fast, 3 = medium slow, ...). func_80061B88 selects its experience curve formula from it.
- * Called by func_80061B88 (//@src/615D0.c).
+ * Returns the growth rate id from the species record (byte 12; 0 = medium fast, 3 = medium slow, ...). Pokemon_ExpForLevel selects its experience curve formula from it.
+ * Called by Pokemon_ExpForLevel (//@src/615D0.c).
  */
 u8 Pokemon_GetGrowthRate(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_80098316[index * 22]; return 0; }
 
@@ -428,13 +428,13 @@ s32 Pokemon_IsMoveLegalAnyVersion(u8 arg0, u8 arg1, u8 arg2) {
 
 s32 func_80064474(arg0, arg1) u8 arg0; u16 arg1; { s32 index = arg0; u8 value; s32 threshold; if ((arg0 > 0) && (arg0 < 0xFC)) { value = D_80098313[index * 22]; if (value == 0xFF) return 0; if (value == 0) return 1; if (value == 0xFE) return 2; threshold = (((arg1 & 0xF000) >> 8) | ((arg1 & 0xF0) >> 4)) & 0xFF; if (value < threshold) return 1; return 2; } return 0; }
 
-u8 func_80064520(u16 arg0) {
+u8 Unown_GetLetter(u16 arg0) {
     u8 value = ((arg0 & 0x6000) >> 7) | ((arg0 & 0x600) >> 5) |
                ((arg0 & 0x60) >> 3) | ((arg0 & 6) >> 1);
     return value / 10 + 1;
 }
 
-s32 func_8006456C(s32 arg0) { s32 *value = &arg0; if (((*value) & 0x2FFF) == 0x2AAA) return 1; return 0; }
+s32 Pokemon_IsShinyDvs(s32 arg0) { s32 *value = &arg0; if (((*value) & 0x2FFF) == 0x2AAA) return 1; return 0; }
 
 /**
  * Classifies an HP bar color from current HP (arg0) and max HP (arg1): scales to a 48-pixel bar; 0 HP gives 3, 24 or more pixels gives 0, 10 or more gives 1, otherwise 2. Matches the Game Boy bar thresholds (green, yellow, red).
@@ -448,10 +448,10 @@ s32 func_80064650(arg0, arg1) u16 arg0; u8 arg1; { s32 value = arg1; if (arg0 ==
 
 s32 func_80064650();
 /**
- * Looks up the status condition text for a Pokemon from its HP and status byte: func_80064650 maps (HP == 0: fainted, bits 0-2 sleep, 3 poison, 4 burn, 5 freeze, else paralysis) to an index into text bank 0xE via func_8004C874. The string is discarded (void return).
+ * Looks up the status condition text for a Pokemon from its HP and status byte: func_80064650 maps (HP == 0: fainted, bits 0-2 sleep, 3 poison, 4 burn, 5 freeze, else paralysis) to an index into text bank 0xE via Text_GetString. The string is discarded (void return).
  * Called by func_88801554 (//@src/fragments/lab_ui_support/fragment37_code.c).
  */
-void Pokemon_GetStatusText(s32 arg0, s32 arg1) { s32 *p0 = &arg0; s32 *p1 = &arg1; func_8004C874(0xE, func_80064650((*p0) & 0xFFFF, (*p1) & 0xFF)); }
+void Pokemon_GetStatusText(s32 arg0, s32 arg1) { s32 *p0 = &arg0; s32 *p1 = &arg1; Text_GetString(0xE, func_80064650((*p0) & 0xFFFF, (*p1) & 0xFF)); }
 
 s32 func_80064700(s32 arg0) {
     s32 *ptr = &arg0;
@@ -464,7 +464,7 @@ s32 func_80064700(s32 arg0) {
     return value & 0xFFFF;
 }
 
-// ModelPreview_RefreshSelection and func_8004D878 use this ID for models and icons.
+// ModelPreview_RefreshSelection and Icon_LoadForPokemon use this ID for models and icons.
 //@src/43700.c
 //@src/4CC20.c
 u16 Pokemon_GetDisplaySpecies(u8 *mon) {
@@ -475,7 +475,7 @@ u16 Pokemon_GetDisplaySpecies(u8 *mon) {
     } else {
         switch (((unk_Pokemon_GetDisplaySpecies *)mon)->unk_00) {
         case 201:
-            result = func_80064700(func_80064520(((unk_Pokemon_GetDisplaySpecies *)mon)->unk_16) & 0xFF);
+            result = func_80064700(Unown_GetLetter(((unk_Pokemon_GetDisplaySpecies *)mon)->unk_16) & 0xFF);
             break;
         case 25:
             if (((unk_Pokemon_GetDisplaySpecies *)mon)->unk_1E & 2) {
@@ -496,7 +496,7 @@ u16 Pokemon_GetDisplaySpecies(u8 *mon) {
 
 s32 func_800647C8(u8 arg0) {
     void *v;
-    v = func_8004B7A4(arg0);
+    v = SpeciesModel_GetName(arg0);
     if (v) {
         return (s32)v;
     }

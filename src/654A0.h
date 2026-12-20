@@ -16,12 +16,12 @@ typedef struct unk_func_80064AC8 {
 s32 func_800648B8(u8 arg0);
 s32 func_80064940(u8 arg0);
 s32 func_80064980(u8 arg0);
-void func_800649E0(void);
-void func_80064A10(u8 arg0, u8 arg1);
+void RoomDecor_ClearPlacedList(void);
+void RoomDecor_AddPlaced(u8 arg0, u8 arg1);
 void func_80064AC8(void);
 void func_80064B84(u8 arg0);
 
 
-u8 func_80064A7C(u8 arg0);
+u8 RoomDecor_FindPlacedValue(u8 arg0);
 
 #endif // _654A0_H_

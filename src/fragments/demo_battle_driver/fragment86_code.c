@@ -31,7 +31,7 @@ u8 ByteList_ChooseRandom_fragment86(u8 *list) {
     f32 fraction;
     u8 index;
 
-    fraction = (f32)((f64)func_8003570C() / 4294967296.0);
+    fraction = (f32)((f64)Math_NextLcg() / 4294967296.0);
     //!bug The count is read before the null-pointer guard.
     count = list[0];
     index = (u32)((f32)count * fraction) + 1;
@@ -50,7 +50,7 @@ u8 func_844001E0(u8 *list) {
     u8 value;
     s32 i;
 
-    fraction = (f32)((f64)func_8003570C() / 4294967296.0);
+    fraction = (f32)((f64)Math_NextLcg() / 4294967296.0);
     // The index uses the list length in place; count is only taken for the guard.
     index = (u32)((f32)(u32)list[0] * fraction) + 1;
     count = list[0];
@@ -140,11 +140,11 @@ void MovePools_ClassifyCandidate_fragment86(u8 move, u8 *mon) {
     u8 effectiveness;
     u8 selected;
 
-    effect = func_80062D20(move);
-    move_type = func_80062D98(move);
-    first_type = func_8006397C(mon[0]);
-    second_type = func_800639C0(mon[0]);
-    effectiveness = func_80063454(move_type, first_type, second_type, 1);
+    effect = Move_GetEffect(move);
+    move_type = Move_GetType(move);
+    first_type = Pokemon_GetType1(mon[0]);
+    second_type = Pokemon_GetType2(mon[0]);
+    effectiveness = Type_GetEffectiveness(move_type, first_type, second_type, 1);
     selected = 0;
     if (((1U << func_84400058(move)) & D_84400F30) == 0 && ByteList_FindIndex_fragment86(D_84401138, move) == 0) {
         switch (effect) {
@@ -316,7 +316,7 @@ void MoveSelection_AssignThree_fragment86(u8 *mon, u8 *other) {
     }
     p = mon;
     for (i = 0; i != 3; i++) {
-        result = func_80062E10(p[2]);
+        result = Move_GetBasePp(p[2]);
         p++;
         p[23] = result;
     }
@@ -325,19 +325,19 @@ void MoveSelection_AssignThree_fragment86(u8 *mon, u8 *other) {
 void Pokemon_GenerateLevel100_fragment86(u8 *mon, u8 group) {
     mon[0] = func_844001E0(D_84400B28[group]);
     mon[29] = 100;
-    *(u32 *)(mon + 8) = func_80061B88(mon[0], mon[29]);
+    *(u32 *)(mon + 8) = Pokemon_ExpForLevel(mon[0], mon[29]);
     *(u16 *)(mon + 12) = 0xFFFF;
     *(u16 *)(mon + 14) = 0;
     *(u16 *)(mon + 16) = 0xFFFF;
     *(u16 *)(mon + 18) = 0;
     *(u16 *)(mon + 20) = 0;
-    *(u16 *)(mon + 22) = func_8003570C() & 0x7FFF;
+    *(u16 *)(mon + 22) = Math_NextLcg() & 0x7FFF;
     mon[28] = 0xFF;
-    HAL_Strcpy((s8 *)(mon + 52), (s8 *)func_8004B7A4(mon[0]));
+    HAL_Strcpy((s8 *)(mon + 52), (s8 *)SpeciesModel_GetName(mon[0]));
     *(Fragment86TrainerPrefix *)(mon + 64) = *(Fragment86TrainerPrefix *)D_84400C40;
-    func_800619E8(mon);
-    func_80061F44(mon);
-    if (mon[0] == 25 && (func_8003570C() & 3) == 0) {
+    Pokemon_RecalcStats(mon);
+    Pokemon_HealFully(mon);
+    if (mon[0] == 25 && (Math_NextLcg() & 3) == 0) {
         mon[30] |= 2;
     }
 }
@@ -350,7 +350,7 @@ void Teams_GenerateLevel100_fragment86(u8 *teams, u32 selector) {
     u8 *team;
     u8 *other;
 
-    func_80035700(osGetCount() ^ guRandom());
+    Math_SeedLcg(osGetCount() ^ guRandom());
     group = func_84400394(selector);
     D_84400F30 = 0;
     func_84400090(D_84401138);

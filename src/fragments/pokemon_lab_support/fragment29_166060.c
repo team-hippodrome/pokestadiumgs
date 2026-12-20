@@ -216,7 +216,7 @@ void func_88000808(u8 type, s16 x, s16 y, s32 arg3, s32 arg4) {
             icon = 2;
             break;
     }
-    func_8004D19C(x, y, func_8004C990(0x38, icon), arg3, arg4);
+    Texture_Draw(x, y, ResourceManager_GetTexture(0x38, icon), arg3, arg4);
 }
 
 void func_880008B0(s16 arg0, s16 arg1, s16 arg2) {
@@ -235,10 +235,10 @@ void func_880008B0(s16 arg0, s16 arg1, s16 arg2) {
 
 void func_880009A8(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
     if (arg0 != 0) {
-        func_8004B314(arg1 - arg5, arg2 - arg6, arg3 + (arg5 * 2), arg4 + (arg6 * 2));
+        Ui_DrawGoldCorners(arg1 - arg5, arg2 - arg6, arg3 + (arg5 * 2), arg4 + (arg6 * 2));
         return;
     }
-    func_8004B2CC(arg1 - arg5, arg2 - arg6, arg3 + (arg5 * 2), arg4 + (arg6 * 2), 0x96, 0x96, 0x5A, 0);
+    Ui_DrawSelectionCorners(arg1 - arg5, arg2 - arg6, arg3 + (arg5 * 2), arg4 + (arg6 * 2), 0x96, 0x96, 0x5A, 0);
 }
 
 
@@ -252,16 +252,16 @@ void func_88000A5C(s16 x, s16 y, u32 kind) {
         GfxRect_DrawTextured(x, y, ((s16 *)D_8800ECFC)[0], ((u16 *)D_8800ECFC)[1], 0, (((u16 *)D_8800ECFC)[1] - 1) << 5, 0x400, -0x400, 0);
         break;
     case 2:
-        func_80044424(x, y, 14, ((s16 *)D_8800ED04)[1], 0, 0, 0x400, 0x400, 0, 1);
+        GfxRect_DrawTexturedTile(x, y, 14, ((s16 *)D_8800ED04)[1], 0, 0, 0x400, 0x400, 0, 1);
         break;
     case 3:
-        func_80044424(x, y, 14, ((s16 *)D_8800ED04)[1], 0x1A0, 0, -0x400, 0x400, 0, 1);
+        GfxRect_DrawTexturedTile(x, y, 14, ((s16 *)D_8800ED04)[1], 0x1A0, 0, -0x400, 0x400, 0, 1);
         break;
     case 4:
-        func_80044424(x, y, 10, D_8800ED00[1], 0, 0, 0x400, 0x400, 0, 2);
+        GfxRect_DrawTexturedTile(x, y, 10, D_8800ED00[1], 0, 0, 0x400, 0x400, 0, 2);
         break;
     case 5:
-        func_80044424(x, y, 10, D_8800ED00[1], 0x120, 0, -0x400, 0x400, 0, 2);
+        GfxRect_DrawTexturedTile(x, y, 10, D_8800ED00[1], 0x120, 0, -0x400, 0x400, 0, 2);
         break;
     }
 }
@@ -593,7 +593,7 @@ u16 func_880014A4(s32 arg0, u16 arg1) {
 }
 
 /* mkdraft:func_880015F4 begin */
-extern void func_800459AC(s32 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(s32 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 
 void func_880015F4(s16 arg0, s16 arg1, u16 arg2, u16 arg3, s16 *arg4, s32 arg5, s32 arg6, s32 arg7)
@@ -653,11 +653,11 @@ void func_880015F4(s16 arg0, s16 arg1, u16 arg2, u16 arg3, s16 *arg4, s32 arg5, 
       }
       if (gap)
       {
-        func_80046204(arg4, arg5, arg6, arg2, column_width, 0, 0, arg2 - 1, column_width - 1, 0, 2, 2, 0, 0, 0, 0);
+        Gfx_LoadTextureTile(arg4, arg5, arg6, arg2, column_width, 0, 0, arg2 - 1, column_width - 1, 0, 2, 2, 0, 0, 0, 0);
       }
       else
       {
-        func_800459AC(arg4, arg5, arg6, arg2, column_width, arg7, 0, 2, 2, 0, 0, 0, 0);
+        Gfx_LoadTextureBlock(arg4, arg5, arg6, arg2, column_width, arg7, 0, 2, 2, 0, 0, 0, 0);
       }
       GfxRect_DrawTextured(arg0, row_y, arg2, column_width, 0, 0, 0x400, 0x400, flags);
       switch (arg6)

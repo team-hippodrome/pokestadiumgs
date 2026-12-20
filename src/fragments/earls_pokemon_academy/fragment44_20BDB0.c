@@ -113,7 +113,7 @@ void func_8AF1DCD4(void) {
     if (D_8AF27934 == 1) {
         func_8AF1DB40();
     }
-    res = func_8004C874(0x3B, D_8AF37798 + 0x12);
+    res = Text_GetString(0x3B, D_8AF37798 + 0x12);
     func_8004C54C(0x3D, res);
     ((Node8AF1DCD4 *)n2)->f32 = 0xC4;
     res = func_8AF01718(*(void **)&D_8AF2BA90, D_8AF37798);
@@ -209,7 +209,7 @@ void func_8AF1E1F4(void) {
     y = *(s16 *)(bytes + 0x36) * *(s32 *)(bytes + 0x50) + *(s32 *)(bytes + 0x60) + *(s32 *)(bytes + 0xC) - 2;
     func_8AC007B8(*(s32 *)(bytes + 8), *(s32 *)(bytes + 0xC), *(s16 *)sub, 260);
     func_8AF02F18(snapshot);
-    func_8004B314(x, y, 88, 68);
+    Ui_DrawGoldCorners(x, y, 88, 68);
     func_8AC00738();
     if (func_8AC0665C((s16 *)&D_8AF37F38, *(s16 *)(sub + 0x10)) != 0) {
         func_8AC05F00(D_8AF37D98);

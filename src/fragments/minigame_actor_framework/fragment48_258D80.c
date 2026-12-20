@@ -14,7 +14,7 @@ s32 func_87C02D80(s32 arg0, void *camera) {
     if (arg0 != 2) {
         return 0;
     }
-    func_80038E14(camera, 0, 7000.0f, 5600.0f, 0.0f, 0.0f, 0.0f, 0);
+    GeoCamera_SetEyeAtUp(camera, 0, 7000.0f, 5600.0f, 0.0f, 0.0f, 0.0f, 0);
     GeoCamera_SetPerspective(camera, 45.0f, 64.0f, 32768.0f);
     return 1;
 }
@@ -35,14 +35,14 @@ void func_87C02E24(u8 *arg0, void *arg1, void *arg2, void *arg3) {
     u8 *target;
 
     scale = *(f32 *)(arg0 + 0x388) / 250.0f;
-    func_8003F03C((s32)arg0, arg2);
-    func_8003F03C((s32)(arg0 + 0x168), arg1);
+    ModelRenderer_AttachDisplayObjectTo((s32)arg0, arg2);
+    ModelRenderer_AttachDisplayObjectTo((s32)(arg0 + 0x168), arg1);
     i = 0;
     model = arg0;
     offset = 0;
     do {
-        func_8003F1DC(model);
-        func_8003F114(model, 0, -1, arg3);
+        ModelRenderer_ClearDisplayObject(model);
+        Model_InitDisplayObject(model, 0, -1, arg3);
         *(f32 *)(model + 0x30) = scale;
         *(f32 *)(model + 0x34) = scale;
         *(f32 *)(model + 0x38) = scale;
@@ -207,7 +207,7 @@ void func_87C03574(u8 *arg0, s32 arg1)
   s32 j;
   s32 k;
   s32 offset;
-  step = ((((f64) ((s32) func_80008970())) * 60.0) / ((f64) ((s32) func_80001FF0()))) / 10.0;
+  step = ((((f64) ((s32) func_80008970())) * 60.0) / ((f64) ((s32) Display_GetRefreshRate()))) / 10.0;
   switch (arg1)
   {
     case 1:

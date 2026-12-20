@@ -73,9 +73,9 @@ void func_87F0D48C(u8 *arg0, void *arg1, void *arg2) {
     *(s32 *)(arg0 + 4) = 0;
     *(void **)(arg0 + 32) = NULL;
     func_87F0D44C(arg0);
-    func_8004C8C0(372);
+    ResourceManager_LoadTextureFile(372);
     if (arg2 != NULL) {
-        *(s32 *)(arg0 + 36) = func_87F08E3C((void *)func_8004C990(372, 0), 0x0F000000);
+        *(s32 *)(arg0 + 36) = func_87F08E3C((void *)ResourceManager_GetTexture(372, 0), 0x0F000000);
         pool = MainPool_AllocState(main_pool_get_available(), 0);
         *(void **)(arg0 + 32) = func_80040E80(pool, D_87F112C0);
         MainPool_FinalizeAllocation(pool);
@@ -127,9 +127,9 @@ void func_87F0D600(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0x00504340, 0);
         sp68 = temp_v0;
-        temp_v0_2 = func_8004C990(0x174, 0);
+        temp_v0_2 = ResourceManager_GetTexture(0x174, 0);
         sp6C = temp_v0_2;
-        func_8004D1FC((u8 *) temp_v0_2);
+        Texture_LoadBlock((u8 *) temp_v0_2);
         gDPSetCombine(D_800D0510++, 0xFF9BFF, 0xFF36FF7F);
         gDPSetColor(D_800D0510++, G_SETENVCOLOR, _SHIFTL(sp68[1], 16, 8) | _SHIFTL(sp68[2], 8, 8) | _SHIFTL(sp68[3], 0, 8) | _SHIFTL(sp68[0], 24, 8));
         temp_fv0 = 6.0f * arg4;
@@ -209,7 +209,7 @@ void func_87F0DA08(s32 arg0, s32 arg1) {
     if (((*(s32 *)(*(u8 **)node->unk_08 + node->unk_00 * 0x18 + 0x21A4) << 18) >> 31) != 0) {
         gDPSetCombine(D_800D0510++, 0xFCFF9BFF, 0xFFFEFE38);
         gDPSetEnvColor(D_800D0510++, state->unk_03C.r, state->unk_03C.g, state->unk_03C.b, state->unk_03C.a);
-        gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)func_8004C990(0x174, 0)));
+        gSPSegment(D_800D0510++, 0xF, Texture_GetData((u8 *)ResourceManager_GetTexture(0x174, 0)));
         gSPDisplayList(D_800D0510++, *(void **)(node->unk_08 + 0x24));
         func_8003CD84();
     }
@@ -217,8 +217,8 @@ void func_87F0DA08(s32 arg0, s32 arg1) {
 /* mkdraft:func_87F0DA08 end */
 
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(u8 *, s16, s16, void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 
 // When arg0 + 0x20 holds model data, takes a free 0x18C-byte object from the pool
 // at arg0 + 0xC with func_87F025B8, initializes the object's model node at +0x24 with
@@ -235,9 +235,9 @@ void func_87F0DB3C(u8 *arg0, s32 arg1, S1_unk_D_86002F58_004_000 *source) {
         object = func_87F025B8(arg0 + 0xC, NULL);
         if (object != NULL) {
             data = *(unk_func_87F0D96C_014 **)(object + 0x38);
-            func_8003F1DC(object + 0x24);
-            func_8003F114(object + 0x24, 0, -1, *(void **)(arg0 + 0x20));
-            func_80037E3C(object + 0x24, func_87F0D96C, data);
+            ModelRenderer_ClearDisplayObject(object + 0x24);
+            Model_InitDisplayObject(object + 0x24, 0, -1, *(void **)(arg0 + 0x20));
+            GeoNode_SetCallback(object + 0x24, func_87F0D96C, data);
             data->unk_00 = arg1;
             data->unk_04 = source;
         }

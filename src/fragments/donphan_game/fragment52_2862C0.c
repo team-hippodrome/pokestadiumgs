@@ -165,8 +165,8 @@ void func_864082A8(void) {
         if (*(s32 *)(state + 8) >= 10) {
             *(s32 *)(state + 0) = *(s32 *)(state + 4);
             *(s32 *)(state + 8) = 0;
-            *(u32 *)(state + 4) = ((func_8003570C() & 0xFF) << 24) | ((func_8003570C() & 0xFF) << 16) |
-                                  ((func_8003570C() & 0xFF) << 8) | 0xFF;
+            *(u32 *)(state + 4) = ((Math_NextLcg() & 0xFF) << 24) | ((Math_NextLcg() & 0xFF) << 16) |
+                                  ((Math_NextLcg() & 0xFF) << 8) | 0xFF;
         }
         f = (f32)*(s32 *)(state + 8) / 10.0f;
         gSPDisplayList(D_800D0510++, D_80094E38);
@@ -180,13 +180,13 @@ void func_864082A8(void) {
                            _SHIFTL((u32)((f32)state[4] * f + (f32)state[0] * (1.0f - f)), 24, 8) |
                            _SHIFTL(0xFF, 0, 8);
         }
-        tex_id = func_8004C990(0x181, 0);
-        func_8004D19C((s32)(*(f32 *)(state + 0x8C) - 6.0f), (s32)(*(f32 *)(state + 0x90) + 10.0f), tex_id, 0, 0);
+        tex_id = ResourceManager_GetTexture(0x181, 0);
+        Texture_Draw((s32)(*(f32 *)(state + 0x8C) - 6.0f), (s32)(*(f32 *)(state + 0x90) + 10.0f), tex_id, 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
     } else {
         gSPDisplayList(D_800D0510++, D_80094E38);
-        tex_id = func_8004C990(0x182, 0);
-        func_8004D19C((s32)*(f32 *)(state + 0x8C), (s32)*(f32 *)(state + 0x90), tex_id, 0, 0);
+        tex_id = ResourceManager_GetTexture(0x182, 0);
+        Texture_Draw((s32)*(f32 *)(state + 0x8C), (s32)*(f32 *)(state + 0x90), tex_id, 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
         func_87F061F0(D_80094F50);
         gDPSetPrimColor(D_800D0510++, 0, 0, 0xE1, 0xF0, 0xFF, 0xFF);
@@ -195,20 +195,20 @@ void func_864082A8(void) {
                       *(s32 *)(MENU_NODE + 0xC));
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
-    tex_id = func_8004C990(0x183, 0);
-    func_8004D19C((s32)*(f32 *)(state + 0xC), (s32)*(f32 *)(state + 0x10), tex_id, 0, 0);
-    tex_id = func_8004C990(0x183, 1);
-    func_8004D19C((s32)*(f32 *)(state + 0x2C), (s32)*(f32 *)(state + 0x30), tex_id, 0, 0);
-    tex_id = func_8004C990(0x183, 2);
-    func_8004D19C((s32)*(f32 *)(state + 0x4C), (s32)*(f32 *)(state + 0x50), tex_id, 0, 0);
-    tex_id = func_8004C990(0x183, 3);
-    func_8004D19C((s32)*(f32 *)(state + 0x6C), (s32)*(f32 *)(state + 0x70), tex_id, 0, 0);
+    tex_id = ResourceManager_GetTexture(0x183, 0);
+    Texture_Draw((s32)*(f32 *)(state + 0xC), (s32)*(f32 *)(state + 0x10), tex_id, 0, 0);
+    tex_id = ResourceManager_GetTexture(0x183, 1);
+    Texture_Draw((s32)*(f32 *)(state + 0x2C), (s32)*(f32 *)(state + 0x30), tex_id, 0, 0);
+    tex_id = ResourceManager_GetTexture(0x183, 2);
+    Texture_Draw((s32)*(f32 *)(state + 0x4C), (s32)*(f32 *)(state + 0x50), tex_id, 0, 0);
+    tex_id = ResourceManager_GetTexture(0x183, 3);
+    Texture_Draw((s32)*(f32 *)(state + 0x6C), (s32)*(f32 *)(state + 0x70), tex_id, 0, 0);
     k = 0.56f;
     sc = 0.56f;
     k = 1024.0f / k;
     for (i = 0; i < 4; i++) {
-        tex = (u16 *)func_8004C990(0x1B2, ((*(u8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + 0x2182) & (1 << i)) ? 6 : 2) + i);
-        func_8004D1FC(tex);
+        tex = (u16 *)ResourceManager_GetTexture(0x1B2, ((*(u8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + 0x2182) & (1 << i)) ? 6 : 2) + i);
+        Texture_LoadBlock(tex);
         GfxRect_DrawTextured((s16)(SLOT_TILE(i)[3] + 18.0f), (s16)SLOT_TILE(i)[4],
                              (s16)((f32)tex[0] * sc + HALF_ROUND((f32)tex[0] * sc)),
                              (s16)((f32)tex[1] * sc + HALF_ROUND((f32)tex[1] * sc)), 0, 0,

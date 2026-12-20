@@ -73,7 +73,7 @@ void func_82A00020(void)
 
 s32 func_82A00178(s32 arg0, u8 *arg1) {
     if ((arg0 != 0) && (arg0 == 1) && (func_800506A4(arg1) != 0)) {
-        func_80050578(arg1, D_82A01898[guRandom() & 3]);
+        UiImageNode_PlayAnimation(arg1, D_82A01898[guRandom() & 3]);
     }
     return 0;
 }
@@ -84,7 +84,7 @@ extern Mtx D_80094890;
 // Draws a textured band from (x0, y0) to (x1, y1) in an orthographic screen projection: a quad
 // whose top edge spans x0 - 3 .. x0 + 4 at row y0 and bottom edge x1 - 3 .. x1 + 4 at row y1
 // (texture s 0..224, t 2048..0), white vertices, decal RGBA combine and translucent surface
-// mode, textured with the image func_8004C990(14, 1) returns. The projection setup and vertex
+// mode, textured with the image ResourceManager_GetTexture(14, 1) returns. The projection setup and vertex
 // order follow func_88100C80's gradient quad.
 //@src/fragments/30/fragment30_16D4F0.c
 // Old-style definition: func_82A005D8 passes y0 as an unconverted int (no sign extension of
@@ -127,7 +127,7 @@ void func_82A001DC(x0, y0, x1, y1)
     gSPPerspNormalize(D_800D0510++, 0xFFFF);
     gSPMatrix(D_800D0510++, (u32)matrix & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
     gSPMatrix(D_800D0510++, (u32)&D_80094890 & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-    func_8004D1FC((u8 *)func_8004C990(14, 1));
+    Texture_LoadBlock((u8 *)ResourceManager_GetTexture(14, 1));
     gSPVertex(D_800D0510++, (u32)vertices & 0x1FFFFFFF, 4, 0);
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
@@ -163,8 +163,8 @@ s32 func_82A005D8(s32 arg0, u8 *arg1) {
                 func_82A001DC(*(s16 *)(arg1 + 8) + offset, *(s16 *)(arg1 + 0xA) + 8,
                               *(s16 *)(D_82A01990 + slot * 4 + 0xC), *(s16 *)(D_82A01990 + slot * 4 + 0xE));
                 if (slot == *(s32 *)D_82A01990) {
-                    widgetImage = (u16 *)func_8004C990(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26));
-                    cursorImage = (u16 *)func_8004C990(0x74, 0);
+                    widgetImage = (u16 *)ResourceManager_GetTexture(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26));
+                    cursorImage = (u16 *)ResourceManager_GetTexture(0x74, 0);
                     D_82A01998 = *(s16 *)(arg1 + 8) + widgetImage[0] / 2 - (cursorImage[0] * 2) / 2;
                     D_82A0199A = *(s16 *)(arg1 + 0xA) + widgetImage[1] / 2 - cursorImage[1] / 2;
                 }
@@ -192,7 +192,7 @@ s32 func_82A007A0(s32 arg0, u8 *arg1) {
         p = D_82A01990;
         if (D_82A01A0A[idx * 4] != 0) {
             entry = p + idx * 4;
-            func_800504BC((s16 *)((u8 *)entry + 0xC));
+            UiTree_GetDrawOrigin((s16 *)((u8 *)entry + 0xC));
             *(s16 *)((u8 *)entry + 0xC) += *(s16 *)(arg1 + 8) + 9;
             *(s16 *)((u8 *)entry + 0xE) += *(s16 *)(arg1 + 0xA) + 14;
         } else {
@@ -223,7 +223,7 @@ s32 func_82A0083C(s32 arg0, void *arg1) {
 }
 
 // Widget callback. Mode 0 saves the position at +0x8 and stores
-// func_800472B8(+0x24) + D_82A018B4 at +0x26. Mode 1 sets flag 2 while
+// Font_GetHeight(+0x24) + D_82A018B4 at +0x26. Mode 1 sets flag 2 while
 // D_82A01994 is positive: it formats the text for +0x30 and D_82A01994 - 1, then
 // restores x and offsets y by half of (+0x26 * text width - D_82A018B4).
 // Otherwise it clears flag 2.
@@ -240,15 +240,15 @@ s32 func_82A0089C(s32 arg0, u8 *arg1) {
         case 0:
             sTextOrigin.x = *(s16 *)(arg1 + 8);
             sTextOrigin.y = *(s16 *)(arg1 + 0xA);
-            *(s8 *)(arg1 + 0x26) = func_800472B8(*(u16 *)(arg1 + 0x24)) + D_82A018B4;
+            *(s8 *)(arg1 + 0x26) = Font_GetHeight(*(u16 *)(arg1 + 0x24)) + D_82A018B4;
             break;
         case 1:
             if (D_82A01994 > 0) {
                 *(u16 *)(arg1 + 2) |= 2;
                 // FAKE: D_82A01994 read through D_82A01990 so IDO reloads its address.
                 *(u16 *)(arg1 + 0x32) = *(s32 *)(D_82A01990 + 4) - 1;
-                func_8004C8A0(buffer, 0x200, *(u16 *)(arg1 + 0x30), *(u16 *)(arg1 + 0x32));
-                width = func_800472E0(buffer);
+                Text_FormatString(buffer, 0x200, *(u16 *)(arg1 + 0x30), *(u16 *)(arg1 + 0x32));
+                width = Text_CountLines(buffer);
                 diff = *(s8 *)(arg1 + 0x26) * width - D_82A018B4;
                 *(s16 *)(arg1 + 8) = sTextOrigin.x;
                 *(s16 *)(arg1 + 0xA) = sTextOrigin.y - diff / 2;
@@ -408,8 +408,8 @@ void func_82A00BF4(void)
   }
   while (var_s0 != 4);
 }
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(s32, s32 *);
+extern s32 UiScript_Load(s32);
+extern void UiScript_CheckResources(s32, s32 *);
 extern void func_8004E308(void *, void *, s32);
 
 // Loads the three scene models and binds their node callbacks. The setup state is a
@@ -427,14 +427,14 @@ void func_82A00C84(s32 arg0, s32 arg1) {
     sState.count = arg1;
     sState.cursorX = -1;
     sState.cursorY = -1;
-    if ((sState.modelA = func_8004DC6C(0x24)) != 0) {
-        func_8004DCFC(sState.modelA, 0);
+    if ((sState.modelA = UiScript_Load(0x24)) != 0) {
+        UiScript_CheckResources(sState.modelA, 0);
     }
-    if ((sState.modelB = func_8004DC6C(0xD)) != 0) {
-        func_8004DCFC(sState.modelB, 0);
+    if ((sState.modelB = UiScript_Load(0xD)) != 0) {
+        UiScript_CheckResources(sState.modelB, 0);
     }
-    if ((sState.modelC = func_8004DC6C(0x14)) != 0) {
-        func_8004DCFC(sState.modelC, 0);
+    if ((sState.modelC = UiScript_Load(0x14)) != 0) {
+        UiScript_CheckResources(sState.modelC, 0);
     }
     size = main_pool_get_available();
     pool = MainPool_AllocState(size, 0);
@@ -442,32 +442,32 @@ void func_82A00C84(s32 arg0, s32 arg1) {
     sState.sceneB = func_8004EB58(pool, sState.modelB);
     sState.sceneC = func_8004EB58(pool, sState.modelC);
     MainPool_FinalizeAllocation(pool);
-    func_8004E308(func_8005049C(sState.sceneA, 0x4D534730), func_82A0089C, 0); // 'MSG0'
-    node = func_8005049C(sState.sceneB, 0x45594553); // 'EYES'
+    func_8004E308(UiTree_FindNode(sState.sceneA, 0x4D534730), func_82A0089C, 0); // 'MSG0'
+    node = UiTree_FindNode(sState.sceneB, 0x45594553); // 'EYES'
     func_8004E308(node, func_82A00178, 0);
-    func_8005053C(node, D_82A01A18);
-    func_80050578((u8 *)node, D_82A01898[0]);
+    UiImageNode_SetAnimationCursor(node, D_82A01A18);
+    UiImageNode_PlayAnimation((u8 *)node, D_82A01898[0]);
     for (i = 0; i < 4; i++) {
-        func_8004E308(func_8005049C(sState.sceneC, 0x504C4731 + i), func_82A007A0, i); // 'PLG1'
-        func_8004E308(func_8005049C(sState.sceneC, 0x434E5431 + i), func_82A005D8, i); // 'CNT1'
-        func_8004E308(func_8005049C(sState.sceneC, 0x53445731 + i), func_82A0083C, i); // 'SDW1'
-        func_8004E308(func_8005049C(sState.sceneC, 0x47425531 + i), func_82A00ABC, i); // 'GBU1'
+        func_8004E308(UiTree_FindNode(sState.sceneC, 0x504C4731 + i), func_82A007A0, i); // 'PLG1'
+        func_8004E308(UiTree_FindNode(sState.sceneC, 0x434E5431 + i), func_82A005D8, i); // 'CNT1'
+        func_8004E308(UiTree_FindNode(sState.sceneC, 0x53445731 + i), func_82A0083C, i); // 'SDW1'
+        func_8004E308(UiTree_FindNode(sState.sceneC, 0x47425531 + i), func_82A00ABC, i); // 'GBU1'
     }
-    func_8004E308(func_8005049C(sState.sceneC, 0x57494E30), func_82A00784, 0); // 'WIN0'
-    func_8004E308(func_8005049C(sState.sceneC, 0x4D534730), func_82A00784, 0); // 'MSG0'
-    func_8004E308(func_8005049C(sState.sceneC, 0x57494E31), func_82A00784, 0); // 'WIN1'
-    func_8004E308(func_8005049C(sState.sceneC, 0x4D534731), func_82A00784, 0); // 'MSG1'
-    func_8004E308(func_8005049C(sState.sceneC, 0x4142544E), func_82A00784, 0); // 'ABTN'
+    func_8004E308(UiTree_FindNode(sState.sceneC, 0x57494E30), func_82A00784, 0); // 'WIN0'
+    func_8004E308(UiTree_FindNode(sState.sceneC, 0x4D534730), func_82A00784, 0); // 'MSG0'
+    func_8004E308(UiTree_FindNode(sState.sceneC, 0x57494E31), func_82A00784, 0); // 'WIN1'
+    func_8004E308(UiTree_FindNode(sState.sceneC, 0x4D534731), func_82A00784, 0); // 'MSG1'
+    func_8004E308(UiTree_FindNode(sState.sceneC, 0x4142544E), func_82A00784, 0); // 'ABTN'
     for (i = 0; i < 4; i++) {
-        func_8004E308(func_8005049C(sState.sceneC, 0x47424431 + i), func_82A00784, 0); // 'GBD1'
-        func_8004E308(func_8005049C(sState.sceneC, 0x4E414D30 + i), func_82A00784, 0); // 'NAM0'
-        func_8004E308(func_8005049C(sState.sceneC, 0x49443030 + i), func_82A00784, 0); // 'ID00'
-        func_8004E308(func_8005049C(sState.sceneC, 0x45525230 + i), func_82A00784, 0); // 'ERR0'
-        func_8004E308(func_8005049C(sState.sceneC, 0x57415030 + i), func_82A00784, 0); // 'WAP0'
+        func_8004E308(UiTree_FindNode(sState.sceneC, 0x47424431 + i), func_82A00784, 0); // 'GBD1'
+        func_8004E308(UiTree_FindNode(sState.sceneC, 0x4E414D30 + i), func_82A00784, 0); // 'NAM0'
+        func_8004E308(UiTree_FindNode(sState.sceneC, 0x49443030 + i), func_82A00784, 0); // 'ID00'
+        func_8004E308(UiTree_FindNode(sState.sceneC, 0x45525230 + i), func_82A00784, 0); // 'ERR0'
+        func_8004E308(UiTree_FindNode(sState.sceneC, 0x57415030 + i), func_82A00784, 0); // 'WAP0'
     }
 }
 
-extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 
 // Same code as fragment24's func_82B07C88 with resource 115 and display list
@@ -480,12 +480,12 @@ void func_82A01098(void) {
     s32 offset;
     s32 row;
 
-    texture = (u8 *)func_8004C990(115, 0);
+    texture = (u8 *)ResourceManager_GetTexture(115, 0);
     gSPDisplayList(D_800D0510++, D_82A018B8);
     row = 0;
     row_y = 0;
     do {
-        func_800459AC((*(u16 *)texture << 5) * row + func_8004CA60(texture), texture[4], texture[5],
+        Gfx_LoadTextureBlock((*(u16 *)texture << 5) * row + Texture_GetData(texture), texture[4], texture[5],
                       *(u16 *)texture, 32, 1, 0, 0, 2, 7, 0, 0, 0);
         offset = 0;
         y = row_y;
@@ -520,11 +520,11 @@ void func_82A011E4(s32 arg0, s16 arg1, s32 arg2) {
     u8 *blue;
     u8 *alpha;
 
-    resource = (u8 *)func_8004C990(0x74, 0);
+    resource = (u8 *)ResourceManager_GetTexture(0x74, 0);
     alpha = (u8 *)&D_82A01900;
     if (resource != NULL) {
         if (arg2 != 0) {
-            func_8004D1FC(resource);
+            Texture_LoadBlock(resource);
             (*(u32 *)alpha)++;
         }
         elapsed = *(u32 *)alpha % 45;
@@ -559,12 +559,12 @@ extern void func_82A011E4(s16, s16, s32, Gfx **);
 void func_82A015C0(void) {
     BgStage_DrawFrame();
     func_82A01098();
-    func_800503A4(D_82A019C0);
-    func_800503A4(D_82A019B8);
-    func_800503A4(D_82A019BC);
+    UiTree_Draw(D_82A019C0);
+    UiTree_Draw(D_82A019B8);
+    UiTree_Draw(D_82A019BC);
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_82A011E4(D_82A01998, D_82A0199A, 1, &D_800D0510);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 s32 func_82A01654(s32 arg0) {
@@ -597,7 +597,7 @@ void func_82A016C4(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
         func_82A00020();
@@ -619,16 +619,16 @@ s32 fragment23_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x4641544C);
     Gfx_InitDisplayListBuffers(0x18000, 0);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_8004C09C(0x103);
-    func_8004C8C0(0x73);
-    func_8004C8C0(0x74);
-    func_8004C8C0(0xE);
-    func_80047588(0x1C, 0);
+    ResourceManager_Init(0x103);
+    ResourceManager_LoadTextureFile(0x73);
+    ResourceManager_LoadTextureFile(0x74);
+    ResourceManager_LoadTextureFile(0xE);
+    Font_Init(0x1C, 0);
     Asset_LoadToSegment((s32) ((u32) ((s32) D_1000000 & 0x0F000000) >> 0x18), &D_446E30, D_447D00, 0);
     func_82A00C84(arg0, arg1);
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_82A016C4();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

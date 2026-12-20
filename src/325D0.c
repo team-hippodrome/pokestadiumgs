@@ -18,14 +18,14 @@ u8 GbAudio_GetRegisterValue(u16 arg0)
   return D_800D2AD8[arg0 & 0xFF];
 }
 
-/* mkdraft:func_80031A6C begin */
+/* mkdraft:GbAudio_InitSynth begin */
 extern GbPulse1State D_800D26B0;
 
 
 extern GbNoiseState D_800D2730;
 
 
-void func_80031A6C(s32 arg0, void *arg1)
+void GbAudio_InitSynth(s32 arg0, void *arg1)
 {
   u32 i;
   if (arg1 == 0)
@@ -93,16 +93,16 @@ void func_80031A6C(s32 arg0, void *arg1)
   D_800D2730.enabled = 0;
   D_800D2730.sampleId = 0xFF;
 }
-/* mkdraft:func_80031A6C end */
+/* mkdraft:GbAudio_InitSynth end */
 
-/* mkdraft:func_80031C84 begin */
+/* mkdraft:GbAudio_RenderBuffer begin */
 
 s16 func_80031F00();                                /* extern */
-s16 func_80032A28();                                /* extern */
+s16 GbAudio_RenderNoise();                                /* extern */
 void func_80031E6C(u16);                            /* extern */
 
 
-s32 func_80031C84(s16 *arg0, s32 arg1) {
+s32 GbAudio_RenderBuffer(s16 *arg0, s32 arg1) {
     s32 pad[3];
     s16 sp4C[4];
     f32 var_fs0;
@@ -136,7 +136,7 @@ s32 func_80031C84(s16 *arg0, s32 arg1) {
                 }
                 sp4C[0] = func_80031F00();
                 sp4C[1] = GbAudio_RenderPulse2();
-                temp_v0 = func_80032A28();
+                temp_v0 = GbAudio_RenderNoise();
                 sp4C[3] = temp_v0;
                 if (D_800D2760.unk2A & 2) {
                     var_a1 = -1;
@@ -168,7 +168,7 @@ s32 func_80031C84(s16 *arg0, s32 arg1) {
     }
     return arg1;
 }
-/* mkdraft:func_80031C84 end */
+/* mkdraft:GbAudio_RenderBuffer end */
 
 void func_80031E6C(u16 arg0) {
     while (sGbRegQueue[D_800D2AE0].limit >= arg0) {
@@ -524,7 +524,7 @@ extern GbNoiseEntry D_80092120[8][16];
 
 // Noise channel (NR41-NR44). Stadium 1's func_8004A89C in gb_audio_render.c is
 // the same routine.
-s16 func_80032A28(void) {
+s16 GbAudio_RenderNoise(void) {
     s32 i;
     s32 changed;
     s32 nr43;

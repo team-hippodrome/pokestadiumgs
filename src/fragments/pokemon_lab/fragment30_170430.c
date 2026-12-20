@@ -16,11 +16,11 @@ extern void _bzero(void *, s32);
 
 extern void func_88A017B4(u8, s16);
 extern void func_88A01990(void);
-extern void func_8005DFD4(s32, s32);
-extern s32 func_8005B120(s32);
+extern void GbSave_SetMysteryGiftItem(s32, s32);
+extern s32 GbSave_CommitAll(s32);
 extern void GbSave_RequirePakPresent(s32);
 extern void GbTower_StartPortSession(s8);
-extern void func_80054E48(s32);
+extern void Save_FlushBank(s32);
 
 s32 func_88102F60(void) {
     s32 result;
@@ -28,9 +28,9 @@ s32 func_88102F60(void) {
     if (D_88104E90->unk_CC != 0) {
         func_88A017B4(D_88104E90->unk_C7, D_88104E90->unk_2C);
         func_88A01990();
-        func_8005DFD4(D_88006868, 0);
+        GbSave_SetMysteryGiftItem(D_88006868, 0);
     }
-    result = func_8005B120(D_88006868);
+    result = GbSave_CommitAll(D_88006868);
     if (D_88104E90->unk_CC == 0) {
         GbSave_RequirePakPresent(D_88006868);
     }
@@ -39,8 +39,8 @@ s32 func_88102F60(void) {
     }
     if ((D_88104E90->unk_CC != 0) &&
         (D_88104E90->unk_2C == 2)) {
-        func_80052ECC(3);
-        func_80054E48(3);
+        Save_CommitAllBankRecords(3);
+        Save_FlushBank(3);
     }
     if (result != 0) {
         func_881000B8();
@@ -163,7 +163,7 @@ void func_881030F4(void) {
 /* mkdraft:func_881030F4 end */
 
 
-extern s32 func_80048E30(s32, s32, s32, void *, s32);
+extern s32 Font_DrawString(s32, s32, s32, void *, s32);
 extern void func_88002820(s32, s32, s32, s32, s32, s32, void *);
 
 void func_881033FC(void) {
@@ -180,30 +180,30 @@ void func_881033FC(void) {
     struct { u8 pad[8]; u8 data[0x100]; } sp38;
     s32 sp34;
 
-    func_800498C4();
-    func_800496A4(8, 1);
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
     if (((State *)D_88104E90)->d0 != 0) {
-        Font_DrawAlignedText(0x13F, 0xCB, 1, (s32)func_8004C874(0x1E, 0x1B));
-        func_800499EC();
+        Font_DrawAlignedText(0x13F, 0xCB, 1, (s32)Text_GetString(0x1E, 0x1B));
+        Font_DrawQueuedItems();
         return;
     }
     if (((State *)D_88104E90)->c8 != 0) {
-        sp34 = (func_800472E0((s32)func_8004C874(0x1E, 0x14)) * 0x1A) - 6;
-        func_8004989C(0x1A);
-        func_8004C54C(0x2A, (s32)func_800635E0(D_88104E90->unk_C7));
+        sp34 = (Text_CountLines((s32)Text_GetString(0x1E, 0x14)) * 0x1A) - 6;
+        Font_SetLineHeight(0x1A);
+        func_8004C54C(0x2A, (s32)Item_GetName(D_88104E90->unk_C7));
         func_8004C54C(0x4A, ((TableState *)D_88104E90)->entries[D_88104E90->unk_2C]);
         Font_DrawAlignedText(0x13F, 0xD5 - (sp34 >> 1), 1,
-                       (s32)func_8004C8A0(sp38.data, 0x100, 0x1E, 0x14));
-        func_800499EC();
+                       (s32)Text_FormatString(sp38.data, 0x100, 0x1E, 0x14));
+        Font_DrawQueuedItems();
         return;
     }
-    func_80048E30(D_8800687C, 0x65, 0x9D, (u8 *)D_88104E90 + 0x38, 1);
+    Font_DrawString(D_8800687C, 0x65, 0x9D, (u8 *)D_88104E90 + 0x38, 1);
     func_88002820(0x8B, 0xC5, 0,
                    D_88104E90->unk_0C,
                    D_88104E90->unk_10,
                    D_88104E90->unk_1A,
                    (u8 *)D_88104E90 + 0x30);
-    func_800499EC();
+    Font_DrawQueuedItems();
     Ui_DrawAnimatedTextureMarker(0x65,
                    (s16)(D_88104E90->unk_2C * 0x1A + 0xC5));
 }
@@ -224,12 +224,12 @@ s32 func_881035C0(u8 arg0) {
 
     D_88104E90 = Util_Malloc(212);
     *((u8 *)D_88104E90 + 199) = arg0;
-    func_8004C54C(42, (s32)func_800635E0(arg0));
-    func_8004C8A0((u8 *)D_88104E90 + 56, 64, 30, 16);
-    D_88104E90->unk_B8 = func_8004C874(30, 17);
+    func_8004C54C(42, (s32)Item_GetName(arg0));
+    Text_FormatString((u8 *)D_88104E90 + 56, 64, 30, 16);
+    D_88104E90->unk_B8 = Text_GetString(30, 17);
     func_8004C54C(21, (s32)D_8800686D);
-    D_88104E90->unk_BC = func_8004C8A0((u8 *)D_88104E90 + 120, 64, 30, 18);
-    D_88104E90->unk_C0 = func_8004C874(30, 19);
+    D_88104E90->unk_BC = Text_FormatString((u8 *)D_88104E90 + 120, 64, 30, 18);
+    D_88104E90->unk_C0 = Text_GetString(30, 19);
     mask.flags = (u8 *)D_88104E90 + 196;
     _bzero(mask.flags, 3);
     for (i = 0; i < 3; i++) {

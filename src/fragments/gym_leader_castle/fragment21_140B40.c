@@ -18,9 +18,9 @@ extern void _bzero(void *, s32);
 /* Declarations carried over from fragment21_13FFA0.c, which this file
  * continued before func_82500780 was given its own file. */
 
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern s32 func_8004D1FC(u8 *);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern s32 Texture_Draw(s32, s32, s32, s32, s32);
+extern s32 Texture_LoadBlock(u8 *);
 s32 func_825001F8(s32 arg0, void *arg1);
 #ifndef ROUND_MAX
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
@@ -79,8 +79,8 @@ s32 func_82500CF0(s32 arg0, void *arg1) { s32 index = *(s32 *)((u8 *)arg1 + 0x20
 // 'r_rg': the frame image, faded with the window.
 s32 func_82500D24(s32 arg0, void *arg1) { s32 index = *(s32 *)((u8 *)arg1 + 0x20); switch (arg0) { case 0: D_82508FAC[index] = arg1; break; case 1: *(u8 *)((u8 *)arg1 + 0x2F) = D_82508F94; break; } return 0; }
 
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D1FC(u8 *);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern s32 Texture_LoadBlock(u8 *);
 // 'clmp': stretches its image left and right of the 'r_rg' frame.
 s32 func_82500D68(s32 arg0, u8 *arg1) {
     s32 pad0; // FAKE
@@ -100,7 +100,7 @@ s32 func_82500D68(s32 arg0, u8 *arg1) {
             *(u16 *)(arg1 + 2) &= 0xFFFD;
             break;
         case 1:
-            tex = (u8 *)func_8004C990(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26));
+            tex = (u8 *)ResourceManager_GetTexture(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26));
             if (tex == NULL) {
                 break;
             }
@@ -108,10 +108,10 @@ s32 func_82500D68(s32 arg0, u8 *arg1) {
             if (rec == NULL) {
                 break;
             }
-            bar = (u8 *)func_8004C990(*(u16 *)(rec + 0x24), *(u16 *)(rec + 0x26));
+            bar = (u8 *)ResourceManager_GetTexture(*(u16 *)(rec + 0x24), *(u16 *)(rec + 0x26));
             gSPDisplayList(D_800D0510++, D_80094E38);
             gDPSetEnvColor(D_800D0510++, 255, 255, 255, D_82508F94);
-            func_8004D1FC(tex);
+            Texture_LoadBlock(tex);
             y = *(s16 *)(rec + 0xA);
             h = *(u16 *)(bar + 2);
             w = *(s16 *)(rec + 8);
@@ -123,7 +123,7 @@ s32 func_82500D68(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+extern s32 Texture_Draw(s32, s32, s32, s32, s32);
 
 void func_82500EF4(s32 x, s32 y, s32 tex, u8 *env, u8 *prim) {
     gSPDisplayList(D_800D0510++, D_80094E78);
@@ -131,11 +131,11 @@ void func_82500EF4(s32 x, s32 y, s32 tex, u8 *env, u8 *prim) {
     gDPSetAlphaCompare(D_800D0510++, G_AC_DITHER);
     gDPSetEnvColor(D_800D0510++, ((Color_RGBA8 *)env)->r, ((Color_RGBA8 *)env)->g, ((Color_RGBA8 *)env)->b, ((Color_RGBA8 *)env)->a);
     gDPSetPrimColor(D_800D0510++, 0, 0, ((Color_RGBA8 *)prim)->r, ((Color_RGBA8 *)prim)->g, ((Color_RGBA8 *)prim)->b, ((Color_RGBA8 *)prim)->a);
-    func_8004D19C(x, y, tex, 0, 0);
+    Texture_Draw(x, y, tex, 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-extern s32 func_8004C990(s32, s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
 void func_82500EF4(s32, s32, s32, u8 *, u8 *);
 
 // 'r_li': drawn in the 'r_cl' colours.
@@ -160,7 +160,7 @@ s32 func_82501034(s32 arg0, u8 *arg1) {
                 *(unk_func_82501034 *)color1 = *(unk_func_82501034 *)(*(u8 **)(entry + 0x1C) + 0x2C);
             }
             arg1[0x2F] = D_82508F92;
-            func_82500EF4(*(s16 *)(arg1 + 8), *(s16 *)(arg1 + 0xA), func_8004C990(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26)), color0, color1);
+            func_82500EF4(*(s16 *)(arg1 + 8), *(s16 *)(arg1 + 0xA), ResourceManager_GetTexture(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26)), color0, color1);
             break;
     }
     return 0;
@@ -208,8 +208,8 @@ s32 func_825010F8(s32 arg0, u8 *arg1) {
 // 'slif': shown once the window has its full size.
 s32 func_82501244(s32 arg0, void *arg1) { s32 index; u8 *entry; index = *(s32 *)((u8 *)arg1 + 0x20); if ((arg0 != 0) && (arg0 == 1)) { entry = (u8 *)&D_82508F88 + index * 2; if ((*(s16 *)(entry + 0x34) == D_82508F96) && (*(s16 *)(entry + 0x38) == D_82508F98)) { *(u16 *)((u8 *)arg1 + 2) |= 2; } else { *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD; } } return 0; }
 
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(u8 *, s32 *);
+extern s32 UiScript_Load(s32);
+extern void UiScript_CheckResources(u8 *, s32 *);
 extern void func_8004E308(void *, void *, s32);
 void func_825012B4(void) {
     u8 *cfg;
@@ -224,9 +224,9 @@ void func_825012B4(void) {
     for (i = 0; i < 2; i++) {
         slot = D_82508F68 + i * 4;
         if (*(s16 *)(cfg + 0x44) >= 0) {
-            resource = func_8004DC6C(*(s16 *)(cfg + 0x44));
+            resource = UiScript_Load(*(s16 *)(cfg + 0x44));
             if (resource != 0) {
-                func_8004DCFC((u8 *)resource, NULL);
+                UiScript_CheckResources((u8 *)resource, NULL);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 *(s32 *)(slot + 0x34) = func_8004EB58((s32)pool, resource);
                 MainPool_FinalizeAllocation(pool);
@@ -235,12 +235,12 @@ void func_825012B4(void) {
             }
             *(s32 *)(slot + 0x3C) = 0;
             if (*(void **)(slot + 0x34) != NULL) {
-                func_8004E308(func_8005049C(*(void **)(slot + 0x34), 0x725F636C /* 'r_cl' */), func_82500CF0, i);
-                func_8004E308(func_8005049C(*(void **)(slot + 0x34), 0x725F7267 /* 'r_rg' */), func_82500D24, i);
-                func_8004E308(func_8005049C(*(void **)(slot + 0x34), 0x636C6D70 /* 'clmp' */), func_82500D68, i);
-                func_8004E308(func_8005049C(*(void **)(slot + 0x34), 0x725F6C69 /* 'r_li' */), func_82501034, i);
-                func_8004E308(func_8005049C(*(void **)(slot + 0x34), 0x77696E64 /* 'wind' */), func_825010F8, i);
-                func_8004E308(func_8005049C(*(void **)(slot + 0x34), 0x736C6966 /* 'slif' */), func_82501244, i);
+                func_8004E308(UiTree_FindNode(*(void **)(slot + 0x34), 0x725F636C /* 'r_cl' */), func_82500CF0, i);
+                func_8004E308(UiTree_FindNode(*(void **)(slot + 0x34), 0x725F7267 /* 'r_rg' */), func_82500D24, i);
+                func_8004E308(UiTree_FindNode(*(void **)(slot + 0x34), 0x636C6D70 /* 'clmp' */), func_82500D68, i);
+                func_8004E308(UiTree_FindNode(*(void **)(slot + 0x34), 0x725F6C69 /* 'r_li' */), func_82501034, i);
+                func_8004E308(UiTree_FindNode(*(void **)(slot + 0x34), 0x77696E64 /* 'wind' */), func_825010F8, i);
+                func_8004E308(UiTree_FindNode(*(void **)(slot + 0x34), 0x736C6966 /* 'slif' */), func_82501244, i);
             }
         }
         cfg += 2;
@@ -435,9 +435,9 @@ void func_82501754(u16 *arg0) {
     if (mask != 0) {
         D_82508FD8[i] |= mask;
         enabled = (*(s16 *)D_82508680 != 0) ? 1 : 0;
-        func_80055F6C(D_82508FCC, enabled);
-        func_80051D64(20, 0);
-        func_80054E48(3);
+        Save_SetRoundProgress(D_82508FCC, enabled);
+        Save_CommitTypedRecord(20, 0);
+        Save_FlushBank(3);
     }
 }
 
@@ -558,7 +558,7 @@ void func_82501CDC(void *arg0) {
     }
 }
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void func_82508620(void);
 
 void func_82501D18(Fragment21Fade *fade) {
@@ -609,7 +609,7 @@ void func_82501D18(Fragment21Fade *fade) {
             fade->alpha = 0;
             func_82508620();
             if (fade->flags & 8) {
-                func_800225C4(func_80001FF0() * 2);
+                Audio_FadeOutMusic(Display_GetRefreshRate() * 2);
             }
         }
         break;
@@ -646,7 +646,7 @@ void func_8250202C(void) {
 }
 
 extern void func_8250850C(void);
-void func_825020A8(void) { u32 index; if (D_82508F8C != 0) { func_8250850C(); if (func_8250865C() != 0) { index = D_82508F88 & 0xFF; func_800503A4(D_82508F9C[index]); } } }
+void func_825020A8(void) { u32 index; if (D_82508F8C != 0) { func_8250850C(); if (func_8250865C() != 0) { index = D_82508F88 & 0xFF; UiTree_Draw(D_82508F9C[index]); } } }
 
 s32 func_82502104(void) {
     return D_82508F8C == 0;
@@ -781,8 +781,8 @@ void func_82502528(void) {
 
 extern s32 func_8006AB68(s32, s32, s32);
 extern void func_8004C4B0();
-extern void *func_8004C874(s32, s32);
-extern s32 func_8004E0F0(s32, s32, s32);
+extern void *Text_GetString(s32, s32);
+extern s32 ResourceManager_LoadTrainerImage(s32, s32, s32);
 
 void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5) {
     s32 pad; // FAKE
@@ -802,9 +802,9 @@ void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5) 
         p0 = D_82508D10 + i * 0x3C;
         rp = arg4 + i * 0x30;
         func_82502404((s16 *)p0, (s16 *)(D_82508D12 + i * 0x3C), arg0, arg1, arg2, i, *(s16 *)(rp + 0x26));
-        *(void **)(p0 + 4) = func_8005049C(arg3, *(s32 *)(rp + 0x18));
-        *(void **)(p0 + 8) = func_8005049C(arg3, *(s32 *)(rp + 0x1C));
-        *(u8 **)(p0 + 0xC) = func_80004B4C(D_82508D08, func_8006AB68(0x300, *(s16 *)(rp + 0x26), *(s16 *)D_82508680));
+        *(void **)(p0 + 4) = UiTree_FindNode(arg3, *(s32 *)(rp + 0x18));
+        *(void **)(p0 + 8) = UiTree_FindNode(arg3, *(s32 *)(rp + 0x1C));
+        *(u8 **)(p0 + 0xC) = BinArchive_GetFile(D_82508D08, func_8006AB68(0x300, *(s16 *)(rp + 0x26), *(s16 *)D_82508680));
         if (*(u8 **)(p0 + 0xC) != NULL) {
             n = **(u8 **)(p0 + 0xC);
             for (j = 0; j < 8; j++) {
@@ -816,13 +816,13 @@ void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5) 
                     b = -1;
                     main_pool_push_state(0x746D7367); // 'tmsg'
                     func_8004C4B0(sub->id + 0x4C);
-                    ret = func_8004C874(sub->id + 0x4C, 0);
+                    ret = Text_GetString(sub->id + 0x4C, 0);
                     if (ret != NULL) {
-                        func_80049C70(&a, &b, ret);
+                        Text_GetFaceTagArgs(&a, &b, ret);
                     }
                     main_pool_pop_state(0x746D7367); // 'tmsg'
                     if (a != -1 && b != -1) {
-                        *(s32 *)(p0 + 0x1C + j * 4) = func_8004E0F0(0, a, b);
+                        *(s32 *)(p0 + 0x1C + j * 4) = ResourceManager_LoadTrainerImage(0, a, b);
                     }
                 }
             }
@@ -843,7 +843,7 @@ void func_82502854(s32 arg0) {
     _bzero(D_82508F68, 0x7C);
     D_82508F72 = -1;
     enabled = (*(s16 *)D_82508680 != 0) ? 1 : 0;
-    func_80055EF0(D_82508FCC, enabled);
+    Save_GetRoundProgress(D_82508FCC, enabled);
 }
 
 s16 func_825028E8(u8 *arg0)
@@ -917,36 +917,36 @@ void func_82502960(void) {
     }
     func_8250684C();
 
-    node = func_8005049C((void *)D_82508D04, 0x4B5F5749);
+    node = UiTree_FindNode((void *)D_82508D04, 0x4B5F5749);
     if (node != NULL) {
         p0.x = *(s16 *)(node + 8);
         p0.y = *(s16 *)(node + 10);
         width = *(s16 *)(node + 12);
         height = *(s16 *)(node + 14);
     }
-    node = func_8005049C((void *)D_82508D04, 0x475F4E4D);
+    node = UiTree_FindNode((void *)D_82508D04, 0x475F4E4D);
     if (node != NULL) {
         p1.x = *(s16 *)(node + 8);
         p1.y = *(s16 *)(node + 10);
     }
-    node = func_8005049C((void *)D_82508D04, 0x545F3031);
+    node = UiTree_FindNode((void *)D_82508D04, 0x545F3031);
     if (node != NULL) {
         p2.x = *(s16 *)(node + 8);
         p2.y = *(s16 *)(node + 10);
     }
-    node = func_8005049C((void *)D_82508D04, 0x4B303030);
+    node = UiTree_FindNode((void *)D_82508D04, 0x4B303030);
     if (node != NULL) {
         p3.x = *(s16 *)(node + 8);
         p3.y = *(s16 *)(node + 10);
     }
-    node = func_8005049C((void *)D_82508D04, 0x6B5F7730);
+    node = UiTree_FindNode((void *)D_82508D04, 0x6B5F7730);
     k_width = node != NULL ? *(s16 *)(node + 12) : width;
 
     Fragment21_SetRecordDefaults(&p0, width, height, k_width, &p1, &p2, &p3, *(s16 *)(menu + 20), *(s16 *)(menu + 22));
 
     extra.x = extra.y = 0;
     if (*(s32 *)(menu + 40) != 0) {
-        node = func_8005049C((void *)D_82508D04, *(s32 *)(menu + 40));
+        node = UiTree_FindNode((void *)D_82508D04, *(s32 *)(menu + 40));
         if (node != NULL) {
             extra.x = *(s16 *)(node + 8);
             extra.y = *(s16 *)(node + 10);
@@ -961,7 +961,7 @@ void func_82502960(void) {
         corners[i] = p4;
     }
     if (*(s32 *)(menu + 44) != 0) {
-        node = func_8005049C((void *)D_82508D04, *(s32 *)(menu + 44));
+        node = UiTree_FindNode((void *)D_82508D04, *(s32 *)(menu + 44));
         if (node != NULL) {
             p4.x = *(s16 *)(node + 8);
             p4.y = *(s16 *)(node + 10);
@@ -970,35 +970,35 @@ void func_82502960(void) {
         }
     }
     if (*(s32 *)(menu + 48) != 0) {
-        node = func_8005049C((void *)D_82508D04, *(s32 *)(menu + 48));
+        node = UiTree_FindNode((void *)D_82508D04, *(s32 *)(menu + 48));
         if (node != NULL) {
             p5.x = *(s16 *)(node + 8);
             p5.y = *(s16 *)(node + 10);
         }
     }
     if (*(s32 *)(menu + 52) != 0) {
-        node = func_8005049C((void *)D_82508D04, *(s32 *)(menu + 52));
+        node = UiTree_FindNode((void *)D_82508D04, *(s32 *)(menu + 52));
         if (node != NULL) {
             corners[0].x = *(s16 *)(node + 8);
             corners[0].y = *(s16 *)(node + 10);
         }
     }
     if (*(s32 *)(menu + 56) != 0) {
-        node = func_8005049C((void *)D_82508D04, *(s32 *)(menu + 56));
+        node = UiTree_FindNode((void *)D_82508D04, *(s32 *)(menu + 56));
         if (node != NULL) {
             corners[1].x = *(s16 *)(node + 8);
             corners[1].y = *(s16 *)(node + 10);
         }
     }
     if (*(s32 *)(menu + 60) != 0) {
-        node = func_8005049C((void *)D_82508D04, *(s32 *)(menu + 60));
+        node = UiTree_FindNode((void *)D_82508D04, *(s32 *)(menu + 60));
         if (node != NULL) {
             corners[2].x = *(s16 *)(node + 8);
             corners[2].y = *(s16 *)(node + 10);
         }
     }
     if (*(s32 *)(menu + 64) != 0) {
-        node = func_8005049C((void *)D_82508D04, *(s32 *)(menu + 64));
+        node = UiTree_FindNode((void *)D_82508D04, *(s32 *)(menu + 64));
         if (node != NULL) {
             corners[3].x = *(s16 *)(node + 8);
             corners[3].y = *(s16 *)(node + 10);
@@ -1070,11 +1070,11 @@ s32 func_82502E60(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4) {
 }
 
 extern void func_82500780();
-extern s32 func_8004D690(s32);
-extern void func_8004C8C0(s32);
+extern s32 ResourceManager_LoadImage(s32);
+extern void ResourceManager_LoadTextureFile(s32);
 extern void func_800355E4(s32);
-extern void func_8004DCFC(u8 *, s32 *);
-extern void *func_8004C874(s32, s32);
+extern void UiScript_CheckResources(u8 *, s32 *);
+extern void *Text_GetString(s32, s32);
 /* Runtime storage between func_82502854's record (0x82508D08) and
  * func_82502EBC's (0x82508F70); other objects live there in retail. */
 static u8 sFragment21RuntimeGap[0x260];
@@ -1105,8 +1105,8 @@ void func_82502EBC(s32 arg0, s32 arg1) {
     *(s16 *)(D_82508F68 + 0x16) = 0;
     switch (arg0) {
     case 2:
-        D_82508D00 = func_8004D690(0x1B);
-        res = func_8004DC6C(0xD1);
+        D_82508D00 = ResourceManager_LoadImage(0x1B);
+        res = UiScript_Load(0xD1);
         cfg = D_825086CC;
         list = *(u8 **)(cfg + 0x1C);
         count = *(s16 *)(cfg + 0x18);
@@ -1118,8 +1118,8 @@ void func_82502EBC(s32 arg0, s32 arg1) {
         *(s16 *)(D_82508F68 + 4) = 0;
         break;
     case 3:
-        D_82508D00 = func_8004D690(0xD);
-        res = func_8004DC6C(0xD4);
+        D_82508D00 = ResourceManager_LoadImage(0xD);
+        res = UiScript_Load(0xD4);
         cfg = D_82508714;
         list = *(u8 **)(cfg + 0x1C);
         count = *(s16 *)(cfg + 0x18);
@@ -1131,8 +1131,8 @@ void func_82502EBC(s32 arg0, s32 arg1) {
         *(s16 *)(D_82508F68 + 4) = 1;
         break;
     default:
-        D_82508D00 = func_8004D690(0x1A);
-        res = func_8004DC6C(0xCB);
+        D_82508D00 = ResourceManager_LoadImage(0x1A);
+        res = UiScript_Load(0xCB);
         cfg = D_82508684;
         list = *(u8 **)(cfg + 0x1C);
         count = *(s16 *)(cfg + 0x18);
@@ -1150,7 +1150,7 @@ void func_82502EBC(s32 arg0, s32 arg1) {
     }
     func_800226C0(a0v);
     if (res != 0) {
-        func_8004DCFC((u8 *)res, 0);
+        UiScript_CheckResources((u8 *)res, 0);
     }
     if (res != 0) {
         pool = MainPool_AllocState(main_pool_get_available(), 0);
@@ -1244,7 +1244,7 @@ void func_82502EBC(s32 arg0, s32 arg1) {
         D_82508F70.unk6 = *(s16 *)(cfg + 0x20);
         ((s16 *)&D_82508F70)[3] = *(s16 *)(cfg + 0x20);
         D_82508F84 = cfg;
-        func_8004C8C0(*(s16 *)(cfg + 0x22));
+        ResourceManager_LoadTextureFile(*(s16 *)(cfg + 0x22));
     }
     if (flag3C != 0) {
         if (func_82501490(arg0, D_82508F6A, list + D_82508F6A * 0x30, D_82508FD8[0], 1) != 0) {
@@ -1254,31 +1254,31 @@ void func_82502EBC(s32 arg0, s32 arg1) {
     if (arg1 == 0 && v4C != -1) {
         func_800355E4(v4C);
     }
-    func_8004E308(func_8005049C((void *)*dlp, 0x725F6274), func_82500020, 0);
-    func_8004E308(func_8005049C((void *)*dlp, 0x72756C65), func_82500020, 0);
-    func_8004E308(func_8005049C((void *)*dlp, 0x62675F63), func_82500064, 0);
-    func_8004E308(func_8005049C((void *)*dlp, 0x79616A69), func_8250008C, 0);
-    func_8004E308(func_8005049C((void *)*dlp, 0x6D646F6C), func_82500120, 0);
-    func_8004E308(func_8005049C((void *)*dlp, 0x635F6274), func_825001B4, 0);
-    func_8004E308(func_8005049C((void *)*dlp, 0x6B616E74), func_825001B4, 1);
+    func_8004E308(UiTree_FindNode((void *)*dlp, 0x725F6274), func_82500020, 0);
+    func_8004E308(UiTree_FindNode((void *)*dlp, 0x72756C65), func_82500020, 0);
+    func_8004E308(UiTree_FindNode((void *)*dlp, 0x62675F63), func_82500064, 0);
+    func_8004E308(UiTree_FindNode((void *)*dlp, 0x79616A69), func_8250008C, 0);
+    func_8004E308(UiTree_FindNode((void *)*dlp, 0x6D646F6C), func_82500120, 0);
+    func_8004E308(UiTree_FindNode((void *)*dlp, 0x635F6274), func_825001B4, 0);
+    func_8004E308(UiTree_FindNode((void *)*dlp, 0x6B616E74), func_825001B4, 1);
     if (list != 0) {
         for (i = 0; i < count; i++) {
             if (*(s32 *)(list + i * 0x30 + 8) != 0) {
-                func_8004E308(func_8005049C((void *)*dlp, *(s32 *)(list + i * 0x30 + 8)), func_825001F8, i);
+                func_8004E308(UiTree_FindNode((void *)*dlp, *(s32 *)(list + i * 0x30 + 8)), func_825001F8, i);
             }
             if (*(s32 *)(list + i * 0x30 + 0x10) != 0) {
-                func_8004E308(func_8005049C((void *)*dlp, *(s32 *)(list + i * 0x30 + 0x10)), func_82500780, i);
+                func_8004E308(UiTree_FindNode((void *)*dlp, *(s32 *)(list + i * 0x30 + 0x10)), func_82500780, i);
             }
             if (*(s32 *)(list + i * 0x30 + 0x14) != 0) {
-                func_8004E308(func_8005049C((void *)*dlp, *(s32 *)(list + i * 0x30 + 0x14)), func_82500780, i | 0x100);
+                func_8004E308(UiTree_FindNode((void *)*dlp, *(s32 *)(list + i * 0x30 + 0x14)), func_82500780, i | 0x100);
             }
             if (*(s32 *)(list + i * 0x30 + 0xC) != 0) {
-                func_8004E308(func_8005049C((void *)*dlp, *(s32 *)(list + i * 0x30 + 0xC)), func_82500BC0, i);
+                func_8004E308(UiTree_FindNode((void *)*dlp, *(s32 *)(list + i * 0x30 + 0xC)), func_82500BC0, i);
             }
         }
     }
     func_817000A4();
-    func_81700974(0, 0, 0x30, 0x10, func_8004C874(0x31, v44), &D_825087E0, &D_825087E4, *(s16 *)D_82508680);
+    func_81700974(0, 0, 0x30, 0x10, Text_GetString(0x31, v44), &D_825087E0, &D_825087E4, *(s16 *)D_82508680);
     if (arg1 != 0) {
         func_81700C70(0);
     }
@@ -1298,7 +1298,7 @@ void func_82503750(void) {
     gSPDisplayList(D_800D0510++, D_82508760);
     gDPSetPrimColor(D_800D0510++, 0, 0xFF, prim.r, prim.g, prim.b, 0xFF);
     gDPSetEnvColor(D_800D0510++, env.r, env.g, env.b, 0xFF);
-    func_80046634(D_82508D00);
+    Gfx_DrawTiledBackground(D_82508D00);
 }
 
 s32 func_8250865C();
@@ -1307,12 +1307,12 @@ void func_82503840(void) {
     BgStage_DrawFrame();
     if (func_8250865C() == 0) {
         func_82503750();
-        func_800503A4(D_82508D04);
+        UiTree_Draw(D_82508D04);
         func_8250771C();
         func_81700908();
     }
     func_825020A8();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern void func_82506BEC(s32, s32, s16, s16, void *);
@@ -1336,7 +1336,7 @@ s32 func_82503954(s32 arg0) {
     return result;
 }
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 s32 func_82503988(void) {
     s32 ret;
     s32 pad; // FAKE
@@ -1455,7 +1455,7 @@ s32 func_82503988(void) {
             func_800226C0(0x10E);
             if (!flag) {
                 func_800226C0(0x12);
-                func_800225C4(func_80001FF0());
+                Audio_FadeOutMusic(Display_GetRefreshRate());
             }
         } else if (*(s16 *)(menu + 0xC) != 0 && (b & 0x10)) {
             func_82507C48();

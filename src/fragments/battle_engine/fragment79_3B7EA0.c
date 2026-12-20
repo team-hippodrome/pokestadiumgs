@@ -247,7 +247,7 @@ s32 func_84148C74(u8 arg0) {
 /* mkdraft:func_84148C74 end */
 
 extern u8 *D_841951F8[];
-extern u8 func_80062CE0(u8);
+extern u8 Move_GetName(u8);
 extern s32 func_84156800(u8 *, s32);
 void func_84148D54(u8 arg0) {
     u8 m;
@@ -284,7 +284,7 @@ void func_84148D54(u8 arg0) {
     sp68[0] = other;
     func_84148A4C(sp68);
     move = sp68[3];
-    func_84156800((u8 *)func_80062CE0(sp68[3]), 0);
+    func_84156800((u8 *)Move_GetName(sp68[3]), 0);
     func_84149D54(&sp70, other, move);
     func_84149D0C(&sp70);
     func_841485A4(&r0, sp70.dmg, *(u16 *)(sp70.unk_14 + 0x2A));
@@ -321,25 +321,25 @@ void func_84148D54(u8 arg0) {
                     score = -200;
                 }
                 if (m != 0 && r0 > 0 && dmg == 0) {
-                    score += func_8003570C() % 41 + 40;
+                    score += Math_NextLcg() % 41 + 40;
                 }
                 if (r3 >= 0xB3 && r1 < 0x80) {
-                    score += func_8003570C() % 41;
+                    score += Math_NextLcg() % 41;
                     score += 10;
                     if (*(u16 *)(opp + 0x42) < ((unk_D_84195200 *)ent)->unk_2E) {
                         score += 20;
                     }
                 }
                 if (r2 >= 0xB3) {
-                    score -= func_8003570C() % 41 + 10;
+                    score -= Math_NextLcg() % 41 + 10;
                 }
                 if (r2 < 0x80 && r0 >= 0xB3) {
-                    score += func_8003570C() % 41 + 10;
+                    score += Math_NextLcg() % 41 + 10;
                 }
                 if (((unk_D_84195200 *)D_84195200[other])->unk_26 < hp) {
                     score -= 0x50;
                 }
-                if (best_score < score || (score == best_score && (best_idx == -1 || (func_8003570C() & 1)))) {
+                if (best_score < score || (score == best_score && (best_idx == -1 || (Math_NextLcg() & 1)))) {
                     best_idx = i;
                     best_score = score;
                 }
@@ -409,7 +409,7 @@ u8 func_841493E8(void) {
 u8 func_841493F4(void) { return D_8419D7B1; }
 
 void func_84149400(void) {
-    D_8419D7B2 = func_8003570C();
+    D_8419D7B2 = Math_NextLcg();
 }
 
 u8 func_84149424(void) { return D_8419D7B2; }
@@ -461,8 +461,8 @@ void MoveDamage_ComputeBase_fragment79(void *arg0) {
             ctx->defense++;
         }
         ctx->damage = (((ctx->level * 2 / 5 + 2) * ctx->power * ctx->attack) / ctx->defense) / 50;
-        if (func_800636C0(ctx->attacker[1], ctx->type)) {
-            ctx->damage *= func_80063690(ctx->attacker[1]) + 100;
+        if (Item_BoostsType(ctx->attacker[1], ctx->type)) {
+            ctx->damage *= Item_GetEffectParam(ctx->attacker[1]) + 100;
             ctx->damage /= 100;
         }
         if (ctx->damage >= 999) {
@@ -486,7 +486,7 @@ void func_841496C0(u8 *arg0) {
     if (ctx->effect == 0x97 && ctx->unk_06 == 1) {
         ctx->damage >>= 1;
     }
-    func_800632CC(&ctx->damage, ctx->type, ctx->defender[2], ctx->defender[3], (ctx->defender[0x15] & 8) != 0);
+    Type_ApplyEffectiveness(&ctx->damage, ctx->type, ctx->defender[2], ctx->defender[3], (ctx->defender[0x15] & 8) != 0);
 }
 
 void func_8414978C(u8 *arg0) {
@@ -495,7 +495,7 @@ void func_8414978C(u8 *arg0) {
         return;
     }
     ptr = arg0;
-    if (func_80063454(ptr[4], (*(u8 **)(ptr + 0x14))[2], (*(u8 **)(ptr + 0x14))[3],
+    if (Type_GetEffectiveness(ptr[4], (*(u8 **)(ptr + 0x14))[2], (*(u8 **)(ptr + 0x14))[3],
                        ((*(u8 **)(ptr + 0x14))[0x15] & 8) != 0) == 0) {
         *(s32 *)(ptr + 0xC) = 0;
     }
@@ -675,9 +675,9 @@ void func_84149D0C(void *arg0) {
 
 /* mkdraft:func_84149D54 begin */
 extern s32 *func_8414A3A0(u8);
-extern s8 func_80062D20(u8);
-extern s8 func_80062D5C(u8);
-extern u8 func_80062D98(u8);
+extern s8 Move_GetEffect(u8);
+extern s8 Move_GetPower(u8);
+extern u8 Move_GetType(u8);
 
 
 void func_84149D54(void *arg0, u8 arg1, u8 arg2) {
@@ -695,9 +695,9 @@ void func_84149D54(void *arg0, u8 arg1, u8 arg2) {
         *(u8 *)((u8 *)arg0 + 0) = (u8)(*(u8 *)((u8 *)arg0 + 0) | 1);
     }
     *(u8 *)((u8 *)arg0 + 1) = arg2;
-    *(s8 *)((u8 *)arg0 + 2) = func_80062D20(arg2);
-    *(s8 *)((u8 *)arg0 + 3) = func_80062D5C(arg2);
-    *(u8 *)((u8 *)arg0 + 4) = func_80062D98(arg2);
+    *(s8 *)((u8 *)arg0 + 2) = Move_GetEffect(arg2);
+    *(s8 *)((u8 *)arg0 + 3) = Move_GetPower(arg2);
+    *(u8 *)((u8 *)arg0 + 4) = Move_GetType(arg2);
     *(u8 *)((u8 *)arg0 + 6) = *(u8 *)(records + 0x198);
     // One 0xCC-byte record per side: the attacker at arg1, the defender at
     // 1 - arg1, i.e. -(arg1 * 0xCC) + 0xCC from the base. The typed index gives
@@ -804,8 +804,8 @@ void func_84149FB8(u8 *arg0) {
         }
     }
     func_84149F74(arg0);
-    if (func_80063660(*(*(u8 **)(arg0 + 8) + 1)) == 0x4D) {
-        temp_v0_2 = func_80063690(*(*(u8 **)(arg0 + 8) + 1));
+    if (Item_GetEffect(*(*(u8 **)(arg0 + 8) + 1)) == 0x4D) {
+        temp_v0_2 = Item_GetEffectParam(*(*(u8 **)(arg0 + 8) + 1));
         temp_v1_2 = arg0[2];
         if ((s32)temp_v1_2 >= temp_v0_2) {
             arg0[2] = (temp_v1_2 - temp_v0_2) & 0xFF;
@@ -816,13 +816,13 @@ void func_84149FB8(u8 *arg0) {
 }
 /* mkdraft:func_84149FB8 end */
 
-extern u8 func_80062D98(u8);
+extern u8 Move_GetType(u8);
 extern s32 func_84155574(u8 *, u8);
 void func_8414A0C8(u8 *arg0) {
     s32 difference;
     s32 result;
     difference = (*(u8 **)(arg0 + 4))[0xC] - (*(u8 **)(arg0 + 8))[0xC];
-    result = func_84155574(*(u8 **)(arg0 + 8), func_80062D98(arg0[0]));
+    result = func_84155574(*(u8 **)(arg0 + 8), Move_GetType(arg0[0]));
     if (result != 0 && difference >= 0) {
         arg0[2] += difference * 2;
     } else {
@@ -838,8 +838,8 @@ void func_8414A144(u8 *arg0) {
 }
 
 /* mkdraft:func_8414A180 begin */
-extern s8 func_80062D20(u8);
-extern s8 func_80062DD4(u8);
+extern s8 Move_GetEffect(u8);
+extern s8 Move_GetAccuracy(u8);
 
 void func_8414A180(void *arg0, unsigned char arg1, u8 arg2)
 {
@@ -850,8 +850,8 @@ void func_8414A180(void *arg0, unsigned char arg1, u8 arg2)
   _bzero(arg0, 0xC);
   *((u8 *) (((u8 *) arg0) + 0)) = arg2;
   new_var = arg1;
-  *((s8 *) (((u8 *) arg0) + 1)) = func_80062D20(arg2);
-  *((s8 *) (((u8 *) arg0) + 2)) = func_80062DD4(arg2);
+  *((s8 *) (((u8 *) arg0) + 1)) = Move_GetEffect(arg2);
+  *((s8 *) (((u8 *) arg0) + 2)) = Move_GetAccuracy(arg2);
   *((u8 *) (((u8 *) arg0) + 3)) = sp24[0x198];
   new_var2 = new_var * 0xCC;
   *((void **) (((u8 *) arg0) + 4)) = (&sp24[new_var2]) + 8;

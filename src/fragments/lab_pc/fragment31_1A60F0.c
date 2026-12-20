@@ -49,7 +49,7 @@ void LabPC_DrawMoveFieldValue(void) {
 
     field = motion->field + 2;
     func_88230D80(&half, &alpha);
-    func_800496A4(4, 0);
+    Font_SetActive(4, 0);
     if (half >= D_8800EF58) {
         alpha = -alpha;
         if (half == D_8800EF58) {

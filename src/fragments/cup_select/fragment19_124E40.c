@@ -215,7 +215,7 @@ s32 func_82304520(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
 }
 
 extern Gfx *Gfx_AllocDisplayList(s32);
-extern void func_800459AC(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 #define gDPPrim2(pkt, m, l, r, g, b, a) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(G_SETPRIMCOLOR, 24, 8) | _SHIFTL(m, 8, 8) | _SHIFTL(l, 0, 8)); _g->words.w1 = (_SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(r, 24, 8) | _SHIFTL(a, 0, 8)); }
 #define gDPEnv2(pkt, r, g, b, a) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(G_SETENVCOLOR, 24, 8); _g->words.w1 = (unsigned int)(_SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(r, 24, 8) | _SHIFTL(a, 0, 8)); }
 
@@ -238,7 +238,7 @@ void func_82304608(s32 x, s32 y, void *texture, u8 *colorTop, u8 *colorBottom, s
     rows_per_chunk = func_80046540(width, 0x1000);
     chunk_count = Math_CeilDivide(remaining_height, rows_per_chunk);
     vertices = Gfx_AllocDisplayList((chunk_count * 4) * (sizeof(Vtx)));
-    base = func_8004CA60(texture);
+    base = Texture_GetData(texture);
     if (vertices != 0) {
         gSPDisplayList(D_800D0510++, D_82305C20);
         gDPPrim2(D_800D0510++, 0, 0, ((u8 *) colorTop)[0], ((u8 *) colorTop)[1], ((u8 *) colorTop)[2], 0xFF);
@@ -256,7 +256,7 @@ void func_82304608(s32 x, s32 y, void *texture, u8 *colorTop, u8 *colorBottom, s
                                     (s16) (chunk_height << 5), 0xFF, 0xFF, 0xFF, 0xFF);
             Gfx_SetVertexAttributes(vertices + 3, (s16) right_edge, (s16) y, 0, (s16) (width << 5), 0, 0xFF, 0xFF,
                                     0xFF, 0xFF);
-            func_800459AC(chunk, ((TextureRenderHeader *) texture)->format, ((TextureRenderHeader *) texture)->size,
+            Gfx_LoadTextureBlock(chunk, ((TextureRenderHeader *) texture)->format, ((TextureRenderHeader *) texture)->size,
                           width, chunk_height, 1, 0, 2, 2, 0, 0, 0, 0);
             gSPVertex(D_800D0510++, vertices, 4, 0);
             gSP2Triangles(D_800D0510++, 0, 1, 2, 0, 0, 2, 3, 0);
@@ -314,7 +314,7 @@ s32 func_823049A8(s32 arg0, s32 arg1) {
         shade[0] = (target_color[3] * blend) / 0xFF;
         shade[1] = (target_color[4] * blend) / 0xFF;
         shade[2] = (target_color[5] * blend) / 0xFF;
-        sprite = func_8004C990(0x49, 2);
+        sprite = ResourceManager_GetTexture(0x49, 2);
         func_82304608(-((s32)*(u16 *)((u8 *)sprite + 0) / 2),
                       (s32)*(u16 *)((u8 *)sprite + 2) / 2,
                       sprite, color, shade,
@@ -381,7 +381,7 @@ s32 func_82304C88(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_82304F5C begin */
 extern Gfx *Gfx_AllocDisplayList(s32);
-extern void func_800459AC(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 // Texture data begins after this eight-byte header; same layout as TextureRenderHeader
 // in src/4CC20.c.
 //@src/4CC20.c
@@ -395,7 +395,7 @@ extern void func_800459AC(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, 
 // Draws a width x height texture at (x, y) as horizontal strips. func_80046540 returns
 // how many even rows of this width fit in one 0x1000-texel TMEM tile, and Math_CeilDivide
 // rounds the height up to that strip size, so a tall texture is drawn as one four-vertex
-// quad per strip with that strip's pixels uploaded by func_800459AC.
+// quad per strip with that strip's pixels uploaded by Gfx_LoadTextureBlock.
 //
 // The parameters are void * to agree with this file's forward declaration of
 // func_82304F5C; the texture header is reached through casts rather than through a
@@ -419,7 +419,7 @@ void func_82304F5C(s32 x, s32 y, void *texture, void *colorTop, void *colorBotto
     rows_per_chunk = func_80046540(width, 0x1000);
     chunk_count = Math_CeilDivide(remaining_height, rows_per_chunk);
     vertices = Gfx_AllocDisplayList((chunk_count * 4) * (sizeof(Vtx)));
-    base = func_8004CA60(texture);
+    base = Texture_GetData(texture);
     if (vertices != 0) {
         gSPDisplayList(D_800D0510++, D_82305C40);
         gDPSetPrimColor2(D_800D0510++, 0, 0, ((u8 *) colorTop)[0], ((u8 *) colorTop)[1], ((u8 *) colorTop)[2], 0xFF);
@@ -439,7 +439,7 @@ void func_82304F5C(s32 x, s32 y, void *texture, void *colorTop, void *colorBotto
                                     (s16) (chunk_height << 5), 0xFF, 0xFF, 0xFF, 0xFF);
             Gfx_SetVertexAttributes(vertices + 3, (s16) right_edge, (s16) y, 0, (s16) (width << 5), 0, 0xFF, 0xFF,
                                     0xFF, 0xFF);
-            func_800459AC(chunk, ((TextureRenderHeader *) texture)->format, ((TextureRenderHeader *) texture)->size,
+            Gfx_LoadTextureBlock(chunk, ((TextureRenderHeader *) texture)->format, ((TextureRenderHeader *) texture)->size,
                           width, chunk_height, 1, 0, 2, 2, 0, 0, 0, 0);
             gSPVertex(D_800D0510++, vertices, 4, 0);
             gSP2Triangles(D_800D0510++, 0, 1, 2, 0, 0, 2, 3, 0);
@@ -471,7 +471,7 @@ s32 func_823052FC(s32 arg0, s32 arg1) {
 }
 
 extern void *func_80040E80(void *, void *);
-extern void func_80037E3C(void *, void *, s32);
+extern void GeoNode_SetCallback(void *, void *, s32);
 extern u8 D_82305C70[];
 extern u8 D_82305CA4[];
 extern u8 D_82305CD8[];
@@ -510,13 +510,13 @@ void func_823053A8(void) {
         f1 = func_82304260;
         f2 = func_823043D8;
         rec = &D_82306B00[i];
-        func_8003F018(rec->obj);
-        func_80037E3C(rec->obj, f1, i);
-        func_8003F114(rec->obj, 0, -1, sp4C);
-        func_8003F018(rec->obj2);
-        func_80037E3C(rec->obj2, f2, i);
-        func_8003F114(rec->obj2, 0, -1, sp48);
-        rec->unk_2D0 = func_8004C990(bb[0], bb[1]);
+        ModelRenderer_AttachDisplayObject(rec->obj);
+        GeoNode_SetCallback(rec->obj, f1, i);
+        Model_InitDisplayObject(rec->obj, 0, -1, sp4C);
+        ModelRenderer_AttachDisplayObject(rec->obj2);
+        GeoNode_SetCallback(rec->obj2, f2, i);
+        Model_InitDisplayObject(rec->obj2, 0, -1, sp48);
+        rec->unk_2D0 = ResourceManager_GetTexture(bb[0], bb[1]);
         rec->unk_2D4 = 0;
         rec->unk_2D8 = 0;
         rec->unk_2DC = i;
@@ -535,10 +535,10 @@ void func_823053A8(void) {
         }
     }
     D_82306AEC = 0;
-    func_8003F018(D_82306980);
-    func_80037E3C(D_82306980, func_82304520, 0);
-    func_8003F114(D_82306980, 0, -1, sp44);
-    D_82306AE8 = func_8004C990(0x49, 0);
+    ModelRenderer_AttachDisplayObject(D_82306980);
+    GeoNode_SetCallback(D_82306980, func_82304520, 0);
+    Model_InitDisplayObject(D_82306980, 0, -1, sp44);
+    D_82306AE8 = ResourceManager_GetTexture(0x49, 0);
 }
 
 /* mkdraft:func_823055DC begin */

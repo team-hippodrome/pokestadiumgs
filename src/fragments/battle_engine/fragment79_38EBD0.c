@@ -40,8 +40,8 @@ void func_8411F400(s32 arg0, u8 *arg1) {
         node = D_84193F8C;
         animation = 2;
     }
-    func_8003F1DC(node);
-    func_8003F114(node, animation, ((unk_D_84191200 *)arg1)->unk_658,
+    ModelRenderer_ClearDisplayObject(node);
+    Model_InitDisplayObject(node, animation, ((unk_D_84191200 *)arg1)->unk_658,
                   **(void ***)(*(u8 **)(*(u8 **)(arg1 + 0x5C0) + 0x38) + 8));
     index = func_8411E1F8(arg1);
     func_8003F9AC(node, ((unk_D_84191200 *)arg1)->unk_000.modelId, ((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04);
@@ -73,11 +73,11 @@ void func_8411F598(void) {
 
 void func_8411F5F4(s32 arg0, s32 arg1) {
     *(s32 *)(D_84193F88 + 0x168) = arg0;
-    func_8003F018(D_84193F88);
+    ModelRenderer_AttachDisplayObject(D_84193F88);
     func_8411F400(arg0, D_84191208);
     func_8411F4F4(arg0, D_84191208);
     *(s32 *)(D_84193F8C + 0x168) = arg1;
-    func_8003F018(D_84193F8C);
+    ModelRenderer_AttachDisplayObject(D_84193F8C);
     func_8411F400(arg1, D_8419120C);
     func_8411F4F4(arg1, D_8419120C);
 }

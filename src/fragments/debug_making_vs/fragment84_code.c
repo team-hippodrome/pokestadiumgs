@@ -24,8 +24,8 @@ void func_8FC00078(u16 arg0, u16 arg1, u16 arg2, u16 arg3) {
         (((arg0 << 8) & 0xF800) | ((arg1 << 3) & 0x7C0) | ((arg2 >> 2) & 0x3E) | (arg3 & 1))));
 }
 
-extern s32 func_8004C990(s32, s32, s32, s32);
-extern void func_8004D1FC(s32);
+extern s32 ResourceManager_GetTexture(s32, s32, s32, s32);
+extern void Texture_LoadBlock(s32);
 void func_8FC000F4(s32 arg0, s32 arg1) {
     s32 temp_a2;
     s32 temp_a3;
@@ -34,7 +34,7 @@ void func_8FC000F4(s32 arg0, s32 arg1) {
     new_var = 0xFFFF;
     temp_a2 = arg0 & new_var;
     temp_a3 = arg1 & new_var;
-    func_8004D1FC(func_8004C990(temp_a2, temp_a3, temp_a2, temp_a3));
+    Texture_LoadBlock(ResourceManager_GetTexture(temp_a2, temp_a3, temp_a2, temp_a3));
 }
 void func_8FC000F4_padding(void) {}
 
@@ -91,7 +91,7 @@ void func_8FC00558(void) {
     func_8FC003F8(0x186, 0xFF, 0x6E, 0x3C, 0, 0xE1, 0x50);
 }
 
-extern void func_8004D998(s32, s32, void *, s32, s32);
+extern void Icon_Draw(s32, s32, void *, s32, s32);
 void func_8FC0069C(void) {
     s32 p;
     s32 j;
@@ -99,7 +99,7 @@ void func_8FC0069C(void) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     for (p = 0; p < 2; p++) {
         for (j = 0; j < 6; j++) {
-            func_8004D998(D_8FC02448[p] + j * 0x26 + 0xF, 0x15E, (u8 *)&D_8FC02830 + p * 0x4D40 + j * 0xC80 + 0x58, 0, 0);
+            Icon_Draw(D_8FC02448[p] + j * 0x26 + 0xF, 0x15E, (u8 *)&D_8FC02830 + p * 0x4D40 + j * 0xC80 + 0x58, 0, 0);
         }
     }
 }
@@ -120,15 +120,15 @@ void func_8FC00774(void) {
     }
 }
 
-s32 func_8004C874(s32, u8);
+s32 Text_GetString(s32, u8);
 extern u8 D_8FC02831;
 void func_8FC007E0(void) {
     if (D_8FC02831 != 0) {
-        Font_DrawAlignedText(0xDC, 0x64, 0, func_8004C874(0x4B, *(&D_8FC0242F + D_8FC02831)));
+        Font_DrawAlignedText(0xDC, 0x64, 0, Text_GetString(0x4B, *(&D_8FC0242F + D_8FC02831)));
     }
 }
 
-extern s32 func_8004C874(s32, u8);
+extern s32 Text_GetString(s32, u8);
 void func_8FC0082C(u8 *item) {
     s8 *str;
 
@@ -137,12 +137,12 @@ void func_8FC0082C(u8 *item) {
     case 1:
     case 2:
     case 3:
-        Font_DrawAlignedText(*(u16 *)(item + 4), *(u16 *)(item + 6), 0, func_8004C874(0x4B, item[1]));
+        Font_DrawAlignedText(*(u16 *)(item + 4), *(u16 *)(item + 6), 0, Text_GetString(0x4B, item[1]));
         break;
     case 4:
         str = *(s8 **)(item + 0xC);
         if (str[0] == 0) {
-            Font_DrawAlignedText(0x140, *(u16 *)(item + 6), 1, func_8004C874(0x4B, item[1]));
+            Font_DrawAlignedText(0x140, *(u16 *)(item + 6), 1, Text_GetString(0x4B, item[1]));
         } else {
             Font_DrawAlignedText(0x140, *(u16 *)(item + 6), 1, (s32)str);
         }
@@ -150,7 +150,7 @@ void func_8FC0082C(u8 *item) {
     case 5:
         str = *(s8 **)(item + 0xC);
         if (str[0] == 0) {
-            Font_DrawAlignedText(*(u16 *)(item + 4), *(u16 *)(item + 6), 0, func_8004C874(0x4B, item[1]));
+            Font_DrawAlignedText(*(u16 *)(item + 4), *(u16 *)(item + 6), 0, Text_GetString(0x4B, item[1]));
         } else {
             Font_DrawAlignedText(*(u16 *)(item + 4), *(u16 *)(item + 6), 0, (s32)str);
         }
@@ -159,7 +159,7 @@ void func_8FC0082C(u8 *item) {
         if ((&D_8FC02830)[0] == 1 && item == &D_8FC0244C + (&D_8FC02830)[2] * 16) {
             func_8004972C(0xFF, 0xFF, 0, 0xFF);
         }
-        func_800495BC(*(u16 *)(item + 4), *(u16 *)(item + 6), "%s %3d", func_8004C874(0x4B, item[1]), **(u8 **)(item + 0xC));
+        Font_Printf(*(u16 *)(item + 4), *(u16 *)(item + 6), "%s %3d", Text_GetString(0x4B, item[1]), **(u8 **)(item + 0xC));
         func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
         break;
     }
@@ -175,7 +175,7 @@ void func_8FC009C4(void) {
     u8 *names;
 
     // FAKE: the preheader assignments and the loop must share one source line; with the loop on separate lines IDO emits the "%d" address addiu last instead of first, moving four prologue addiu instructions (diff score 55)
-    if (D_8FC0C6FB > 0) { records = (u8 *)&D_8FC0C2D8; ids = D_8FC02448; names = D_8FC02859; do { Font_DrawAlignedText(*ids + 0x1E, 0x136, 0, (s32)names); for (j = 0; j < 3; j++) { func_800495BC(*ids + *(u8 *)(records + 0x1D4 + j) * 0x26 + 0x19, 0x17C, "%d", j + 1); } records += 0x1DC; ids++; names += 0x4D40; } while (names != &D_8FC0C2D9); }
+    if (D_8FC0C6FB > 0) { records = (u8 *)&D_8FC0C2D8; ids = D_8FC02448; names = D_8FC02859; do { Font_DrawAlignedText(*ids + 0x1E, 0x136, 0, (s32)names); for (j = 0; j < 3; j++) { Font_Printf(*ids + *(u8 *)(records + 0x1D4 + j) * 0x26 + 0x19, 0x17C, "%d", j + 1); } records += 0x1DC; ids++; names += 0x4D40; } while (names != &D_8FC0C2D9); }
 }
 /* mkdraft:func_8FC009C4 end */
 
@@ -184,16 +184,16 @@ void func_8FC00AC4(void) {
     u8 *var_s0;
     u8 *var_s1;
 
-    func_800498C4();
-    func_800496A4(16, 0);
-    temp_v0 = func_8004C874(75, 0);
+    Font_ResetDrawState();
+    Font_SetActive(16, 0);
+    temp_v0 = Text_GetString(75, 0);
     Font_DrawAlignedText(320, 45, 1, temp_v0);
     func_8FC009C4();
-    func_800496A4(8, -1);
-    func_8004989C(22);
+    Font_SetActive(8, -1);
+    Font_SetLineHeight(22);
     // FAKE: the loops and their do-while(0) wrapper must stay on one source line; split over lines it does not match (diff score 30)
     do { func_8FC007E0(); var_s0 = &D_8FC0244C; var_s1 = D_8FC024DC; do { func_8FC0082C(var_s0); var_s0 += 0x10; } while (var_s0 != var_s1); } while (0);
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 
@@ -226,8 +226,8 @@ void func_8FC00B68(void) {
     }
     func_8FC00138(state->x + count * step, state->y + 20, 20);
     func_8FC00138(state->x + state->column * 20 + (state->column / 5) * 5 - 15, state->y + state->row * 20 + 46, 16);
-    func_800498C4();
-    func_800496A4(8, 0);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
     func_8004972C(255, 255, 255, 255);
     count = 0;
     i = 0;
@@ -250,13 +250,13 @@ void func_8FC00B68(void) {
         }
         count++;
     }
-    func_800496A4(4, 0);
+    Font_SetActive(4, 0);
     for (table = D_8FC025C0[0], table_end = &D_8FC025C0[14][0], row = 0; table != table_end; table += 15, row++) {
         for (column = 0; column < 15; column++) {
             func_80049628(state->x + column * 20 + (column / 5) * 5 - 15, state->y + row * 20 + 30, table[column]);
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 extern void func_8FC003F8(s16, s16, u16, u16, u8, u8, u8);
@@ -272,7 +272,7 @@ void func_8FC00E90(void) {
         func_8FC00774();
         func_8FC00AC4();
     }
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 void func_8FC00F34(u8 *arg0, s32 arg1) {
@@ -304,7 +304,7 @@ void func_8FC00FD0(void) {
     func_80060358(0, &D_8FC0C2D8);
 }
 
-extern void func_80003F74(u8 *, u8 *, u8 *, s32);
+extern void Dma_WriteChunks(u8 *, u8 *, u8 *, s32);
 void _bcopy(s32 *, s32, s32);
 void func_8FC00FF8(void *dst, u8 index) {
     u8 scratch[0x44 + 16];
@@ -313,7 +313,7 @@ void func_8FC00FF8(void *dst, u8 index) {
     if (!index) {
         return;
     }
-    func_80003F74((u8 *)((u32)scratch & ~7U), (end = D_15833A0 + index * 0x44) - 0x44, end, 0);
+    Dma_WriteChunks((u8 *)((u32)scratch & ~7U), (end = D_15833A0 + index * 0x44) - 0x44, end, 0);
     _bcopy((s32 *)((u32)scratch & ~7U), (s32)dst, 0x44);
 }
 
@@ -336,10 +336,10 @@ void _bcopy(s32 *, s32, s32);
 
 M2C_UNK Deck_WriteEntries(u32 *, M2C_UNK, s32);     /* extern */
 M2C_UNK Dma_CopyChunks(u32 *, M2C_UNK, M2C_UNK);    /* extern */
-M2C_UNK func_80054E48(M2C_UNK);                     /* extern */
-M2C_UNK func_80055948(M2C_UNK);                     /* extern */
-s32 func_8006218C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_80062304(s32);                         /* extern */
+M2C_UNK Save_FlushBank(M2C_UNK);                     /* extern */
+M2C_UNK Save_EnsureBankLoaded(M2C_UNK);                     /* extern */
+s32 Deck_Open(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK Deck_Close(s32);                         /* extern */
 extern M2C_UNK D_8FC0C2E5;
 extern M2C_UNK D_8FC0C468;
 extern M2C_UNK D_8FC0C4C1;
@@ -358,12 +358,12 @@ void func_8FC01068(void) {
         func_8FC00FF8(&D_8FC0C644, D_8FC07598);
         func_8FC00F88();
         Dma_CopyChunks(&D_8FC0C2D8, 0x03FEF000, 0x03FEF490);
-        func_80055948(3);
-        temp_v0 = func_8006218C(0x19, 0, 0, 1);
+        Save_EnsureBankLoaded(3);
+        temp_v0 = Deck_Open(0x19, 0, 0, 1);
         sp1C = temp_v0;
         Deck_WriteEntries(&D_8FC0C2D8, 1, temp_v0);
-        func_80062304(sp1C);
-        func_80054E48(3);
+        Deck_Close(sp1C);
+        Save_FlushBank(3);
         func_800226C0(2);
         return;
     }
@@ -371,8 +371,8 @@ void func_8FC01068(void) {
 }
 
 /* mkdraft:func_8FC0117C begin */
-extern u8 *func_8004D878(u8 *, s32, u8 *);
-extern void func_80060E48(void *, void *);
+extern u8 *Icon_LoadForPokemon(u8 *, s32, u8 *);
+extern void GbText_DecodeName(void *, void *);
 
 
 void func_8FC0117C(void) {
@@ -397,7 +397,7 @@ void func_8FC0117C(void) {
     // swaps the addiu pair, var_fp first swaps the lui pair.
     var_s7 = &D_8FC02858, var_fp = (u8 *) &D_8FC0C2D8;
     do {
-        func_80060E48(sp44, var_fp);
+        GbText_DecodeName(sp44, var_fp);
         var_s3 = 0;
         var_s0 = var_s7;
         var_s4 = var_s7 + 0x30;
@@ -409,7 +409,7 @@ loop_2:
         var_s0[0x23] = var_s2[0x4B30];
         temp_v0_2 = Pokemon_GetDisplaySpecies(var_s1);
         var_s0[0x29] = temp_v0_2;
-        func_8004D878(var_s4, temp_v0_2 & 0xFF, NULL);
+        Icon_LoadForPokemon(var_s4, temp_v0_2 & 0xFF, NULL);
         var_s3 += 0xC80;
         var_s0 += 1;
         var_s4 += 0xC80;
@@ -461,7 +461,7 @@ void func_8FC01288(void) {
     *(u8 *)((u8 *)&D_8FC02830 + 1) = 0;
 }
 
-extern u8 D_8FC02831; extern u8 D_8FC0C6FB; extern u8 func_8005D8CC(s32); extern s32 func_8005D92C(s32); extern void func_8FC00FD0(void); extern void func_80057908(u8); extern void func_8FC0117C(void); extern void func_8FC01288(void);
+extern u8 D_8FC02831; extern u8 D_8FC0C6FB; extern u8 func_8005D8CC(s32); extern s32 func_8005D92C(s32); extern void func_8FC00FD0(void); extern void GbPak_EnablePullShutdown(u8); extern void func_8FC0117C(void); extern void func_8FC01288(void);
 void func_8FC0135C(void) {
     s32 result;
     D_8FC02831 = 4;
@@ -470,7 +470,7 @@ void func_8FC0135C(void) {
         if (result == 2) D_8FC02831 = 1;
     } else if (func_8005D92C(0) == 0xD) {
         func_8FC00FD0();
-        func_80057908(0);
+        GbPak_EnablePullShutdown(0);
         if ((s32)D_8FC0C6FB > 0) { func_8FC0117C(); func_8FC01288(); } else D_8FC02831 = 3;
     } else D_8FC02831 = 2;
 }
@@ -478,7 +478,7 @@ void func_8FC0135C(void) {
 extern void func_8FC0117C();
 extern void func_8FC01288();
 void func_8FC01408(void) {
-    func_80003F74((u8 *) &D_8FC0C2D8, (u8 *)0x03FEF000, (u8 *)0x03FEF490, 0);
+    Dma_WriteChunks((u8 *) &D_8FC0C2D8, (u8 *)0x03FEF000, (u8 *)0x03FEF490, 0);
     D_8FC0243C = 0;
     if ((s32) D_8FC0C6FB > 0) {
         func_8FC0117C();
@@ -788,7 +788,7 @@ void func_8FC01FC4(u8 *arg0) {
         func_8FC01408();
         return;
     case 0:
-        func_80060250(0);
+        GbSave_FormatCarrierCartridge(0);
         func_8FC01288();
         func_800226C0(2);
         return;
@@ -866,7 +866,7 @@ void func_8FC02168(void) {
 
 
 void func_8FC021D0(void) {
-    func_80064D28();
+    Game_ReadInputs();
     if (D_8FC02438 != 0) {
         D_8FC0C79C = (*(u16 *)((u8 *)(D_80087200) + (6)));
         D_8FC0C79E = (*(u16 *)((u8 *)(D_80087200) + (8)));
@@ -889,16 +889,16 @@ void func_8FC02248(void) {
     } while (D_8FC02830 != 3);
 }
 
-extern void func_8004C8C0(s32);
+extern void ResourceManager_LoadTextureFile(s32);
 void func_8FC0229C(void) {
-    func_8004C8C0(0x154);
-    func_8004C8C0(0xC1);
-    func_8004C8C0(0x101);
-    func_8004C8C0(0x102);
-    func_8004C8C0(0x79);
-    func_8004C8C0(0x1B);
-    func_8004C8C0(0x1C);
-    func_8004C8C0(0xAF);
+    ResourceManager_LoadTextureFile(0x154);
+    ResourceManager_LoadTextureFile(0xC1);
+    ResourceManager_LoadTextureFile(0x101);
+    ResourceManager_LoadTextureFile(0x102);
+    ResourceManager_LoadTextureFile(0x79);
+    ResourceManager_LoadTextureFile(0x1B);
+    ResourceManager_LoadTextureFile(0x1C);
+    ResourceManager_LoadTextureFile(0xAF);
 }
 
 extern void func_8004C4B0();
@@ -915,7 +915,7 @@ void func_8FC0231C(s32 arg0) {
     func_8FC0135C();
 }
 
-extern void func_8004C09C(s32);
+extern void ResourceManager_Init(s32);
 extern void func_80047610(void);
 s32 fragment84_main(s32 arg0, s32 arg1) {
     s32 sp24;
@@ -923,14 +923,14 @@ s32 fragment84_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x52434544);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    func_80047588(0x1C, 0);
-    func_8004C09C(0xB);
+    Font_Init(0x1C, 0);
+    ResourceManager_Init(0xB);
     func_8FC0231C(0);
-    func_80008514(sp24);
-    func_800086A4(2);
+    StageContext_Activate(sp24);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0xA);
     func_8FC02248();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x52434544);

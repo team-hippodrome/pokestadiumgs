@@ -28,7 +28,7 @@ void func_800609D0(void) {
     }
 }
 
-u16 func_80060A4C(const u8* arg0) {
+u16 GbData_ReadU16BE(const u8* arg0) {
     return (u16)((arg0[0] << 8) | arg0[1]);
 }
 
@@ -105,7 +105,7 @@ s32 GbText_EncodeCharForMode(u8 value, s32 mode) {
 
 /**
  * Decodes a Game Boy string (terminated by 0x50) to the N64 character set through the current language table D_80097680, writing a NUL-terminated string. Returns dest.
- * Called by 8 functions: func_80053440, func_80053524, func_80053A50 (+2 more) in //@src/517E0.c; func_80060D1C, func_80060E48, GbText_DecodeName8 in //@src/615D0.c.
+ * Called by 8 functions: Save_GetEntryTrainerName, Save_GetBoxName, func_80053A50 (+2 more) in //@src/517E0.c; func_80060D1C, GbText_DecodeName, GbText_DecodeName8 in //@src/615D0.c.
  */
 s8 *GbText_DecodeString(s8 *arg0, u8 *arg1) {
     s8 *result;
@@ -133,7 +133,7 @@ s8 *func_80060C50(s8 *arg0, u8 *arg1) {
     return result;
 }
 
-s8 *func_80060C98(s8 *arg0, u8 *arg1, s32 arg2) {
+s8 *GbText_Decode(s8 *arg0, u8 *arg1, s32 arg2) {
     s8 *result;
     result = arg0;
     while (*arg1 != 0x50) {
@@ -145,7 +145,7 @@ s8 *func_80060C98(s8 *arg0, u8 *arg1, s32 arg2) {
 
 s8 *func_80060D1C(s8 *arg0, u8 *arg1) {
     if (arg1[0] == 0x5D) {
-        HAL_Strcpy(arg0, (s8 *)func_8004C874(0x41, 2));
+        HAL_Strcpy(arg0, (s8 *)Text_GetString(0x41, 2));
         return arg0;
     } else {
         return GbText_DecodeString(arg0, arg1);
@@ -162,24 +162,24 @@ u8 *func_80060D70(u8 *arg0, s8 *arg1) {
     return result;
 }
 
-u8 *func_80060DDC(u8 *arg0, s8 *arg1) {
+u8 *GbText_EncodeTrainerName(u8 *arg0, s8 *arg1) {
     u8 *result;
 
-    if (HAL_Strcmp(arg1, (s8 *)func_8004C874(0x41, 2)) == 0) {
+    if (HAL_Strcmp(arg1, (s8 *)Text_GetString(0x41, 2)) == 0) {
         result = arg0;
         *arg0++ = 0x5D;
         *arg0 = 0x50;
         return result;
     } else {
-        return func_80060EC8(arg0, arg1);
+        return GbText_EncodeName(arg0, arg1);
     }
 }
 
 extern void _bcopy(const void *, void *, s32);
 extern void Pokemon_ValidateSpeciesForGbPort(void *, u8);
 extern void Pokemon_ValidateMovesForGbPort(void *, u8);
-extern void func_80062978(void *, s32);
-void func_80060E48(void *arg0, void *arg1) {
+extern void Pokemon_FixLevelAndStats(void *, s32);
+void GbText_DecodeName(void *arg0, void *arg1) {
     u8 sp1C[11];
     _bcopy(arg1, sp1C, 0xA);
     sp1C[0xA] = 0x50;
@@ -187,8 +187,8 @@ void func_80060E48(void *arg0, void *arg1) {
 }
 
 /**
- * Copies a 10-byte Game Boy name field, appends the 0x50 terminator and decodes it with func_80060D1C, which replaces a lone 0x5D byte (the GB <TRAINER> control code) with the text from func_8004C874(0x41, 2).
- * Called by func_8005B314 (//@src/585D0.c), Pokemon_UnpackSaveRecord (//@src/615D0.c).
+ * Copies a 10-byte Game Boy name field, appends the 0x50 terminator and decodes it with func_80060D1C, which replaces a lone 0x5D byte (the GB <TRAINER> control code) with the text from Text_GetString(0x41, 2).
+ * Called by GbSave_ImportName (//@src/585D0.c), Pokemon_UnpackSaveRecord (//@src/615D0.c).
  */
 void GbText_DecodeName10(void *arg0, void *arg1) {
     u8 sp1C[11];
@@ -198,7 +198,7 @@ void GbText_DecodeName10(void *arg0, void *arg1) {
 }
 
 extern char * func_80060F68(char *arg0, char *arg1);
-u8 *func_80060EC8(void *arg0, void *arg1) {
+u8 *GbText_EncodeName(void *arg0, void *arg1) {
     char sp1C[11];
     return func_80060D70(arg0, (s8 *)func_80060F68(sp1C, arg1));
 }
@@ -223,20 +223,20 @@ void func_80060F38(void *arg0, void *arg1) {
 extern s8 *HAL_Strcpy(s8 *, s8 *); char *func_80060F68(char *arg0, char *arg1) { return (char *)HAL_Strcpy((s8 *)arg0, (s8 *)arg1); }
 
 /**
- * Returns 70, the starting friendship func_80060FF8 stores in unk_1C when converting a Game Boy Gen 1 Pokemon (unk_1C is written to offset 0x1B, the friendship byte, by func_800614EC).
- * Called by func_80060FF8 (//@src/615D0.c).
+ * Returns 70, the starting friendship GbMon_UnpackGen1Box stores in unk_1C when converting a Game Boy Gen 1 Pokemon (unk_1C is written to offset 0x1B, the friendship byte, by GbMon_PackGen2Box).
+ * Called by GbMon_UnpackGen1Box (//@src/615D0.c).
  */
 s32 GbData_GetDefaultFriendship(void) { return 0x46; }
 
 /**
- * Returns 0, the Pokerus byte func_80060FF8 stores in unk_20 when converting a Gen 1 Pokemon (unk_20 is written to offset 0x1C, the Pokerus byte, by func_800614EC).
- * Called by func_80060FF8 (//@src/615D0.c).
+ * Returns 0, the Pokerus byte GbMon_UnpackGen1Box stores in unk_20 when converting a Gen 1 Pokemon (unk_20 is written to offset 0x1C, the Pokerus byte, by GbMon_PackGen2Box).
+ * Called by GbMon_UnpackGen1Box (//@src/615D0.c).
  */
 s32 GbData_GetDefaultPokerus(void) { return 0; }
 
 /**
- * Converts the Gen 1 box struct's byte 7 (catch rate) to a held item id by looking it up in the pair table D_80097684 (0 stays 0, unlisted values pass through). Used by func_80060FF8.
- * Called by func_80060FF8 (//@src/615D0.c).
+ * Converts the Gen 1 box struct's byte 7 (catch rate) to a held item id by looking it up in the pair table D_80097684 (0 stays 0, unlisted values pass through). Used by GbMon_UnpackGen1Box.
+ * Called by GbMon_UnpackGen1Box (//@src/615D0.c).
  */
 u8 GbData_ConvertCatchRateToItem(u8 arg0) {
     u8 *entry;
@@ -254,23 +254,23 @@ u8 GbData_ConvertCatchRateToItem(u8 arg0) {
 }
 
 extern s32 Species_FromInternalIndex(s32);
-void func_80060FF8(unk_func_80060FF8 *arg0, u8 *arg1) {
+void GbMon_UnpackGen1Box(unk_func_80060FF8 *arg0, u8 *arg1) {
     s32 i;
     u8 *src;
     u8 *dst;
     u8 value;
     arg0->unk_00 = Species_FromInternalIndex(arg1[0]);
     arg0->unk_01 = GbData_ConvertCatchRateToItem(arg1[7]);
-    arg0->unk_26 = func_80060A4C(arg1 + 1);
+    arg0->unk_26 = GbData_ReadU16BE(arg1 + 1);
     arg0->unk_24 = arg1[4];
-    arg0->unk_06 = func_80060A4C(arg1 + 0xC);
+    arg0->unk_06 = GbData_ReadU16BE(arg1 + 0xC);
     arg0->unk_08 = GbData_ReadU24BE(arg1 + 0xE);
-    arg0->unk_0C = func_80060A4C(arg1 + 0x11);
-    arg0->unk_0E = func_80060A4C(arg1 + 0x13);
-    arg0->unk_10 = func_80060A4C(arg1 + 0x15);
-    arg0->unk_12 = func_80060A4C(arg1 + 0x17);
-    arg0->unk_14 = func_80060A4C(arg1 + 0x19);
-    arg0->unk_16 = func_80060A4C(arg1 + 0x1B);
+    arg0->unk_0C = GbData_ReadU16BE(arg1 + 0x11);
+    arg0->unk_0E = GbData_ReadU16BE(arg1 + 0x13);
+    arg0->unk_10 = GbData_ReadU16BE(arg1 + 0x15);
+    arg0->unk_12 = GbData_ReadU16BE(arg1 + 0x17);
+    arg0->unk_14 = GbData_ReadU16BE(arg1 + 0x19);
+    arg0->unk_16 = GbData_ReadU16BE(arg1 + 0x1B);
     for (i = 0; i < 4; i++) {
         if (arg1[i + 8] == 0) {
             break;
@@ -289,7 +289,7 @@ void func_80060FF8(unk_func_80060FF8 *arg0, u8 *arg1) {
 }
 
 extern s32 GbData_ValidateSpeciesId(s32);
-void func_80061124(unk_func_80060FF8 *arg0, u8 *arg1) {
+void GbMon_UnpackGen2Box(unk_func_80060FF8 *arg0, u8 *arg1) {
     s32 i;
     u8 *src;
     u8 *dst;
@@ -297,14 +297,14 @@ void func_80061124(unk_func_80060FF8 *arg0, u8 *arg1) {
     arg0->unk_00 = GbData_ValidateSpeciesId(arg1[0]);
     arg0->unk_01 = arg1[1];
     arg0->unk_24 = 0;
-    arg0->unk_06 = func_80060A4C(arg1 + 6);
+    arg0->unk_06 = GbData_ReadU16BE(arg1 + 6);
     arg0->unk_08 = GbData_ReadU24BE(arg1 + 8);
-    arg0->unk_0C = func_80060A4C(arg1 + 0xB);
-    arg0->unk_0E = func_80060A4C(arg1 + 0xD);
-    arg0->unk_10 = func_80060A4C(arg1 + 0xF);
-    arg0->unk_12 = func_80060A4C(arg1 + 0x11);
-    arg0->unk_14 = func_80060A4C(arg1 + 0x13);
-    arg0->unk_16 = func_80060A4C(arg1 + 0x15);
+    arg0->unk_0C = GbData_ReadU16BE(arg1 + 0xB);
+    arg0->unk_0E = GbData_ReadU16BE(arg1 + 0xD);
+    arg0->unk_10 = GbData_ReadU16BE(arg1 + 0xF);
+    arg0->unk_12 = GbData_ReadU16BE(arg1 + 0x11);
+    arg0->unk_14 = GbData_ReadU16BE(arg1 + 0x13);
+    arg0->unk_16 = GbData_ReadU16BE(arg1 + 0x15);
     for (i = 0; i < 4; i++) {
         if (arg1[i + 2] == 0) {
             break;
@@ -337,38 +337,38 @@ void Pokemon_UnpackSaveRecord(u8 *arg0, u8 *arg1) {
 }
 
 extern u32 Pokemon_CalculateStat(s32, s32, u16, u16, u16);
-void func_800612B8(unk_func_80060FF8 *arg0, u8 *arg1) {
-    func_80060FF8(arg0, arg1);
+void GbMon_UnpackGen1Party(unk_func_80060FF8 *arg0, u8 *arg1) {
+    GbMon_UnpackGen1Box(arg0, arg1);
     arg0->unk_1D = arg1[0x21];
-    arg0->unk_28 = func_80060A4C(arg1 + 0x22);
-    arg0->unk_26 = func_80060A4C(arg1 + 1);
-    arg0->unk_2A = func_80060A4C(arg1 + 0x24);
-    arg0->unk_2C = func_80060A4C(arg1 + 0x26);
-    arg0->unk_2E = func_80060A4C(arg1 + 0x28);
+    arg0->unk_28 = GbData_ReadU16BE(arg1 + 0x22);
+    arg0->unk_26 = GbData_ReadU16BE(arg1 + 1);
+    arg0->unk_2A = GbData_ReadU16BE(arg1 + 0x24);
+    arg0->unk_2C = GbData_ReadU16BE(arg1 + 0x26);
+    arg0->unk_2E = GbData_ReadU16BE(arg1 + 0x28);
     arg0->unk_30 = Pokemon_CalculateStat(4, arg0->unk_00, arg0->unk_14, arg0->unk_1D, arg0->unk_16);
     arg0->unk_32 = Pokemon_CalculateStat(5, arg0->unk_00, arg0->unk_14, arg0->unk_1D, arg0->unk_16);
 }
 
-void func_8006136C(unk_func_80060FF8 *arg0, u8 *arg1) {
-    func_80061124(arg0, arg1);
+void GbMon_UnpackGen2Party(unk_func_80060FF8 *arg0, u8 *arg1) {
+    GbMon_UnpackGen2Box(arg0, arg1);
     arg0->unk_24 = arg1[0x20];
-    arg0->unk_28 = func_80060A4C(arg1 + 0x24);
-    arg0->unk_26 = func_80060A4C(arg1 + 0x22);
-    arg0->unk_2A = func_80060A4C(arg1 + 0x26);
-    arg0->unk_2C = func_80060A4C(arg1 + 0x28);
-    arg0->unk_2E = func_80060A4C(arg1 + 0x2A);
-    arg0->unk_30 = func_80060A4C(arg1 + 0x2C);
-    arg0->unk_32 = func_80060A4C(arg1 + 0x2E);
+    arg0->unk_28 = GbData_ReadU16BE(arg1 + 0x24);
+    arg0->unk_26 = GbData_ReadU16BE(arg1 + 0x22);
+    arg0->unk_2A = GbData_ReadU16BE(arg1 + 0x26);
+    arg0->unk_2C = GbData_ReadU16BE(arg1 + 0x28);
+    arg0->unk_2E = GbData_ReadU16BE(arg1 + 0x2A);
+    arg0->unk_30 = GbData_ReadU16BE(arg1 + 0x2C);
+    arg0->unk_32 = GbData_ReadU16BE(arg1 + 0x2E);
 }
 
 extern s32 Species_ToInternalIndex(s32);
-void func_800613F8(u8 *arg0, unk_func_80060FF8 *arg1) {
+void GbMon_PackGen1Box(u8 *arg0, unk_func_80060FF8 *arg1) {
     arg0[0] = Species_ToInternalIndex(arg1->unk_00);
     func_80060A84(arg0 + 1, arg1->unk_26);
     arg0[3] = arg1->unk_1D;
     arg0[4] = arg1->unk_24;
-    arg0[5] = func_8006397C(arg1->unk_00);
-    arg0[6] = func_800639C0(arg1->unk_00);
+    arg0[5] = Pokemon_GetType1(arg1->unk_00);
+    arg0[6] = Pokemon_GetType2(arg1->unk_00);
     arg0[7] = arg1->unk_01;
     func_80060A84(arg0 + 0xC, arg1->unk_06);
     GbData_WriteU24BE(arg0 + 0xE, arg1->unk_08);
@@ -382,7 +382,7 @@ void func_800613F8(u8 *arg0, unk_func_80060FF8 *arg1) {
     memcpy(arg0 + 0x1D, arg1->unk_18, 4);
 }
 
-void func_800614EC(u8 *arg0, unk_func_80060FF8 *arg1) {
+void GbMon_PackGen2Box(u8 *arg0, unk_func_80060FF8 *arg1) {
     arg0[0] = arg1->unk_00;
     arg0[1] = arg1->unk_01;
     func_80060A84(arg0 + 6, arg1->unk_06);
@@ -403,17 +403,17 @@ void func_800614EC(u8 *arg0, unk_func_80060FF8 *arg1) {
 }
 
 /**
- * Packs an in-memory Pokemon into a 0x3C-byte save record: copies the first 0x24 bytes and the raw OT name (from +0x4C), and encodes the nickname at +0x34 to Game Boy text with func_80060EC8. Inverse of Pokemon_UnpackSaveRecord.
+ * Packs an in-memory Pokemon into a 0x3C-byte save record: copies the first 0x24 bytes and the raw OT name (from +0x4C), and encodes the nickname at +0x34 to Game Boy text with GbText_EncodeName. Inverse of Pokemon_UnpackSaveRecord.
  * Called by func_80051864 (//@src/517E0.c), whose argument order is swapped.
  */
 void Pokemon_PackSaveRecord(void *arg0, void *arg1) {
     _bcopy(arg1, arg0, 0x24);
     _bcopy((u8 *)arg1 + 0x4C, (u8 *)arg0 + 0x30, 0xB);
-    func_80060EC8((u8 *)arg0 + 0x24, (u8 *)arg1 + 0x34);
+    GbText_EncodeName((u8 *)arg0 + 0x24, (u8 *)arg1 + 0x34);
 }
 
-void func_8006162C(u8 *arg0, unk_func_80060FF8 *arg1) {
-    func_800613F8(arg0, arg1);
+void GbMon_PackGen1Party(u8 *arg0, unk_func_80060FF8 *arg1) {
+    GbMon_PackGen1Box(arg0, arg1);
     arg0[0x21] = arg1->unk_1D;
     func_80060A84(arg0 + 0x22, arg1->unk_28);
     func_80060A84(arg0 + 0x24, arg1->unk_2A);
@@ -423,11 +423,11 @@ void func_8006162C(u8 *arg0, unk_func_80060FF8 *arg1) {
 }
 
 /**
- * Writes an in-memory Pokemon as a Game Boy Gen 2 party struct (0x30 bytes): the 0x20-byte box fields via func_800614EC, status at 0x20, then current HP at 0x22 (0 when unk_1E bit 0 is set) and max HP, Attack, Defense, Speed, Sp. Atk and Sp. Def at 0x24-0x2E. Reverse of func_8006136C.
+ * Writes an in-memory Pokemon as a Game Boy Gen 2 party struct (0x30 bytes): the 0x20-byte box fields via GbMon_PackGen2Box, status at 0x20, then current HP at 0x22 (0 when unk_1E bit 0 is set) and max HP, Attack, Defense, Speed, Sp. Atk and Sp. Def at 0x24-0x2E. Reverse of GbMon_UnpackGen2Party.
  * Called by GbSave_WriteGsPartyPokemon (//@src/585D0.c), GbSave_WriteCrystalPartyPokemon (//@src/585D0.c).
  */
 void GbData_WriteGen2PartyMon(u8 *arg0, unk_func_80060FF8 *arg1) {
-    func_800614EC(arg0, arg1);
+    GbMon_PackGen2Box(arg0, arg1);
     arg0[0x20] = arg1->unk_24;
     if (arg1->unk_1E & 1) {
         arg1->unk_26 = 0;
@@ -509,7 +509,7 @@ u16 Pokemon_ClampCurrentStat(s32 stat, s32 species, u16 stat_exp, u16 level, u16
 }
 
 extern u16 Pokemon_LevelFromExp(s32, s32);
-void func_800619E8(unk_func_80060FF8 *arg0) {
+void Pokemon_RecalcStats(unk_func_80060FF8 *arg0) {
     arg0->unk_1D = Pokemon_LevelFromExp(arg0->unk_00, (s32)arg0->unk_08);
     arg0->unk_28 = Pokemon_CalculateStat(0, (s32)arg0->unk_00, (s32)arg0->unk_0C, arg0->unk_1D, (s32)arg0->unk_16);
     arg0->unk_2A = Pokemon_CalculateStat(1, (s32)arg0->unk_00, (s32)arg0->unk_0E, (s32)arg0->unk_1D, (s32)arg0->unk_16);
@@ -531,7 +531,7 @@ u16 Pokemon_StatExpForTarget(s32 stat, s32 species, u16 target, u16 level, u16 d
     return i;
 }
 
-s32 func_80061B88(s32 arg0, u16 arg1) {
+s32 Pokemon_ExpForLevel(s32 arg0, u16 arg1) {
     s32 sp1C;
     u8 temp_v0;
     temp_v0 = Pokemon_GetGrowthRate(arg0 & 0xFF);
@@ -558,8 +558,8 @@ u32 Pokemon_LevelFromExpWithHint(s32 species, u32 experience, u8 level) {
         level = 100;
     }
     while (1) {
-        current_exp = func_80061B88(species, level);
-        next_exp = func_80061B88(species, level + 1);
+        current_exp = Pokemon_ExpForLevel(species, level);
+        next_exp = Pokemon_ExpForLevel(species, level + 1);
         if (experience < current_exp) {
             upper = level;
             level = (level + lower) / 2;
@@ -590,14 +590,14 @@ u32 Pokemon_LevelFromExpWithHint(s32 species, u32 experience, u8 level) {
 u16 Pokemon_LevelFromExp(s32 species, s32 experience) {
     s32 i;
     for (i = 2; i < 100; i++) {
-        if ((u32)experience < (u32)func_80061B88(species, (u16)(i + 1))) {
+        if ((u32)experience < (u32)Pokemon_ExpForLevel(species, (u16)(i + 1))) {
             break;
         }
     }
     return i;
 }
 
-void func_80061F44(unk_func_80060FF8 *arg0) {
+void Pokemon_HealFully(unk_func_80060FF8 *arg0) {
     s32 i;
     u8 *p;
 
@@ -607,7 +607,7 @@ void func_80061F44(unk_func_80060FF8 *arg0) {
     i = 0;
     do {
         if (p[2] != 0) {
-            p[0x18] = func_80062EB0(p[2], p[0x18]);
+            p[0x18] = Move_GetMaxPp(p[2], p[0x18]);
         }
         i++;
         p++;
@@ -622,17 +622,17 @@ s32 Species_ToInternalIndex(s32 index) { if (index <= 0 || index >= 0x98) return
 
 /**
  * Converts a Gen 1 internal species index (1..0xBE) to the species id through table D_8009776F; anything else gives 0xFC. Inverse of Species_ToInternalIndex.
- * Called by func_8005E350 (//@src/585D0.c), func_80060FF8 (//@src/615D0.c).
+ * Called by GbSave_MarkSpeciesInBitmap (//@src/585D0.c), GbMon_UnpackGen1Box (//@src/615D0.c).
  */
 s32 Species_FromInternalIndex(s32 index) { if (index <= 0 || index >= 0xBF) return 0xFC; return D_8009776F[index]; }
 
 /**
- * Returns the species id unchanged if it is 1..0xFB, otherwise 0xFC (invalid). Used by func_80061124 when reading Gen 2 box structs.
- * Called by func_80061124 (//@src/615D0.c).
+ * Returns the species id unchanged if it is 1..0xFB, otherwise 0xFC (invalid). Used by GbMon_UnpackGen2Box when reading Gen 2 box structs.
+ * Called by GbMon_UnpackGen2Box (//@src/615D0.c).
  */
 s32 GbData_ValidateSpeciesId(s32 value) { if (value > 0 && value < 0xFC) return value; return 0xFC; }
 
-void func_80062054(S1_DeckHandle *arg0) {
+void Deck_InitializeSaveBackend(S1_DeckHandle *arg0) {
     S1_DeckHandle *s0;
     s0 = arg0;
     if (s0->mode == 1) {
@@ -641,7 +641,7 @@ void func_80062054(S1_DeckHandle *arg0) {
     }
     s0->count = Save_GetRecordEntrySize(s0->deckType);
     s0->capacity = Save_GetRecordCapacity(s0->deckType);
-    s0->recordSize = func_8005370C(s0->deckType, s0->slot);
+    s0->recordSize = Save_GetRecordEntryCount(s0->deckType, s0->slot);
     if (s0->mode == 2) {
         s0->cursor = s0->recordSize;
     } else {
@@ -651,19 +651,19 @@ void func_80062054(S1_DeckHandle *arg0) {
 
 extern s32 func_8005CBA0(s32);
 extern s32 func_8005CAA4(s32);
-extern s32 func_8005CF20(s32, s32, s32);
-void func_800620E8(S1_DeckHandle *arg0) {
+extern s32 GbSave_GetRecordCount(s32, s32, s32);
+void Deck_InitializeBoxBackend(S1_DeckHandle *arg0) {
     S1_DeckHandle *s0;
     s0 = arg0;
     if (s0->mode == 1) {
-        func_8005D2BC(s0->deckType, s0->port, s0->slot, 0);
+        GbSave_TruncateRecordCount(s0->deckType, s0->port, s0->slot, 0);
     }
     if (s0->mode != 0) {
         s0->dirty = s0->dirty | 1;
     }
     s0->count = func_8005CBA0(s0->deckType);
     s0->capacity = func_8005CAA4(s0->deckType);
-    s0->recordSize = func_8005CF20(s0->deckType, s0->port, s0->slot);
+    s0->recordSize = GbSave_GetRecordCount(s0->deckType, s0->port, s0->slot);
     if (s0->mode == 2) {
         s0->cursor = s0->recordSize;
     } else {
@@ -672,7 +672,7 @@ void func_800620E8(S1_DeckHandle *arg0) {
 }
 
 extern void *Util_Malloc(s32);
-u8 *func_8006218C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+u8 *Deck_Open(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v1;
     u8 *temp_v0;
     u8 *var_s0;
@@ -689,10 +689,10 @@ u8 *func_8006218C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             temp_v0[4] = 0;
             switch (temp_v1) {
             case 16:
-                func_80062054(var_s0);
+                Deck_InitializeSaveBackend(var_s0);
                 break;
             case 32:
-                func_800620E8(var_s0);
+                Deck_InitializeBoxBackend(var_s0);
                 break;
             }
         }
@@ -705,19 +705,19 @@ S1_DeckHandle* Deck_OpenAndSetName(s32 arg0, s32 arg1, s32 arg2, s32 arg3, char*
     S1_DeckHandle* temp_v0;
     S1_DeckHandle* var_v1;
 
-    sp24 = func_8006218C(arg0, arg1, arg2, 1);
+    sp24 = Deck_Open(arg0, arg1, arg2, 1);
     if ((sp24 != NULL) && (arg0 & 0xF0)) {
-        func_800535D4(arg0, arg2, arg3, arg4, arg5);
+        Save_SetEntryTrainerInfo(arg0, arg2, arg3, arg4, arg5);
     }
     return sp24;
 }
 
-extern void func_80052150(s32, s32); extern void Util_Free(void *);
-s32 func_8006229C(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)) { func_80052150(arg0[1], arg0[3]); result = 1; } Util_Free(arg0); return result; }
+extern void Save_InvalidateTypedRecord(s32, s32); extern void Util_Free(void *);
+s32 func_8006229C(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)) { Save_InvalidateTypedRecord(arg0[1], arg0[3]); result = 1; } Util_Free(arg0); return result; }
 
-extern s32 func_80051D64(s32, s32);
+extern s32 Save_CommitTypedRecord(s32, s32);
 extern void Util_Free(void *);
-s32 func_80062304(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)) { func_80051D64(arg0[1], arg0[3]); result = 1; } Util_Free(arg0); return result; }
+s32 Deck_Close(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)) { Save_CommitTypedRecord(arg0[1], arg0[3]); result = 1; } Util_Free(arg0); return result; }
 
 /**
  * Sets the deck cursor to the given offset if it is within the record size (S1_DeckHandle fields recordSize and cursor); returns 1 on success. Named Deck_SetCursor in the Stadium 1 decomp.
@@ -725,7 +725,7 @@ s32 func_80062304(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] &
  */
 s32 Deck_SetCursor(S1_DeckHandle *arg0, s32 arg1) { s32 result = 0; if (arg0->recordSize >= arg1) { arg0->cursor = arg1; result = 1; } return result; }
 
-extern s32 func_80053B38(s32, s32, s32, u8 *);
+extern s32 Deck_ReadSaveEntry(s32, s32, s32, u8 *);
 extern s32 func_8005D698(s32, s32, s32, s32, u8 *);
 s32 Deck_ReadEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
     s32 cursor;
@@ -735,7 +735,7 @@ s32 Deck_ReadEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
         success = 0;
         switch (handle->deckType & 0xF0) {
         case 0x10:
-            success = func_80053B38(handle->deckType, handle->slot, cursor, buffer);
+            success = Deck_ReadSaveEntry(handle->deckType, handle->slot, cursor, buffer);
             break;
         case 0x20:
             success = func_8005D698(handle->deckType, handle->port, handle->slot, cursor, buffer);
@@ -751,9 +751,9 @@ s32 Deck_ReadEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
     return transferred;
 }
 
-extern s32 func_80053F04(s32, s32, s32, u8 *);
+extern s32 Save_WriteRecordEntry(s32, s32, s32, u8 *);
 extern s32 func_8005D778(s32, s32, s32, s32, u8 *);
-extern s32 func_8005CF20(s32, s32, s32);
+extern s32 GbSave_GetRecordCount(s32, s32, s32);
 s32 Deck_WriteEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
     s32 cursor;
     s32 success;
@@ -762,12 +762,12 @@ s32 Deck_WriteEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
         success = 0;
         switch (handle->deckType & 0xF0) {
         case 0x10:
-            success = func_80053F04(handle->deckType, handle->slot, cursor, buffer);
-            handle->recordSize = func_8005370C(handle->deckType, handle->slot);
+            success = Save_WriteRecordEntry(handle->deckType, handle->slot, cursor, buffer);
+            handle->recordSize = Save_GetRecordEntryCount(handle->deckType, handle->slot);
             break;
         case 0x20:
             success = func_8005D778(handle->deckType, handle->port, handle->slot, cursor, buffer);
-            handle->recordSize = func_8005CF20(handle->deckType, handle->port, handle->slot);
+            handle->recordSize = GbSave_GetRecordCount(handle->deckType, handle->port, handle->slot);
             break;
         }
         if (success == 0) {
@@ -783,7 +783,7 @@ s32 Deck_WriteEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
 
 s32 func_800625E0(s32 arg0, s32 arg1) {
     extern char *func_80060F68(char *, char *);
-    func_80060F68(arg0, func_8004B7A4(arg1));
+    func_80060F68(arg0, SpeciesModel_GetName(arg1));
     return arg0;
 }
 
@@ -811,31 +811,31 @@ void GbMail_ImportRecord(u8 *dest, u8 *src) {
         }
     }
     if (func_80062C24((s32)(dest + 0x44))) {
-        func_80060C98((s8 *)dest, dest + 0x44, language);
+        GbText_Decode((s8 *)dest, dest + 0x44, language);
     } else {
-        HAL_Strcpy((s8 *)dest, (s8 *)func_8004C874(0x41, 5));
+        HAL_Strcpy((s8 *)dest, (s8 *)Text_GetString(0x41, 5));
     }
-    func_80060E48(dest + 0x66, src + 0x21);
-    ((unk_func_8006276C_arg1 *)dest)->unk_72 = func_80060A4C(src + 0x2B);
+    GbText_DecodeName(dest + 0x66, src + 0x21);
+    ((unk_func_8006276C_arg1 *)dest)->unk_72 = GbData_ReadU16BE(src + 0x2B);
     ((unk_func_8006276C_arg1 *)dest)->unk_74 = ((unk_func_8006276C_arg0 *)src)->unk_2D;
     if (((unk_func_8006276C_arg1 *)dest)->unk_74 == 0 || ((unk_func_8006276C_arg1 *)dest)->unk_74 >= 252) {
         ((unk_func_8006276C_arg1 *)dest)->unk_74 = 132;
     }
     ((unk_func_8006276C_arg1 *)dest)->unk_75 = ((unk_func_8006276C_arg0 *)src)->unk_2E;
-    if (!func_80063754(((unk_func_8006276C_arg1 *)dest)->unk_75)) {
+    if (!Item_IsMail(((unk_func_8006276C_arg1 *)dest)->unk_75)) {
         ((unk_func_8006276C_arg1 *)dest)->unk_75 = 186;
     }
 }
 
 /**
  * Writes a mail record (0x2F bytes in the Game Boy save: message 0x21, author name 8 at 0x21, 2-byte nationality code at 0x29, author id at 0x2B, species at 0x2D, mail type at 0x2E) from the in-memory form; inverse of GbMail_ImportRecord.
- * Called by func_8005C880 (//@src/585D0.c), func_8005C988 (//@src/585D0.c).
+ * Called by GbSave_WriteMailboxBackupEntry (//@src/585D0.c), GbSave_WritePartyMailBackupEntry (//@src/585D0.c).
  */
 void GbMail_ExportRecord(s32 arg0, s32 arg1) {
     s32 pad_frame[2];
     s32 sp24;
 
-    func_80060EC8(&sp24, ((unk_func_8006276C_arg1 *)arg1)->unk_66);
+    GbText_EncodeName(&sp24, ((unk_func_8006276C_arg1 *)arg1)->unk_66);
     _bcopy(((unk_func_8006276C_arg1 *)arg1)->unk_44, (void *) arg0, 0x21);
     _bcopy(&sp24, ((unk_func_8006276C_arg0 *)arg0)->unk_21, 8);
     _bcopy(((unk_func_8006276C_arg1 *)arg1)->unk_42, &((unk_func_8006276C_arg0 *)arg0)->unk_29, 2);
@@ -856,13 +856,13 @@ void func_800627F0(s32 arg0, s32 arg1) {}
  */
 void func_800627FC(s32 arg0, s32 arg1) {}
 
-extern s32 func_80057A80(s32);
+extern s32 GbSave_IsGen1Cartridge(s32);
 void Pokemon_ValidateSpeciesForGbPort(void *record, u8 port) {
     u8 *mon = record;
     s32 limit;
     s32 species;
     s32 i;
-    if (func_80057A80(port)) {
+    if (GbSave_IsGen1Cartridge(port)) {
         limit = 151;
     } else {
         limit = 251;
@@ -884,7 +884,7 @@ void Pokemon_ValidateMovesForGbPort(void *record, u8 port) {
     s32 limit;
     u8 old_pp;
     u8 max_pp;
-    if (func_80057A80(port)) {
+    if (GbSave_IsGen1Cartridge(port)) {
         limit = 165;
     } else {
         limit = 251;
@@ -896,7 +896,7 @@ void Pokemon_ValidateMovesForGbPort(void *record, u8 port) {
             break;
         }
         old_pp = p[0x18];
-        max_pp = func_80062EB0(p[2], old_pp);
+        max_pp = Move_GetMaxPp(p[2], old_pp);
         if ((max_pp & 0x3F) < (old_pp & 0x3F)) {
             p[0x18] = max_pp;
         }
@@ -906,11 +906,11 @@ void Pokemon_ValidateMovesForGbPort(void *record, u8 port) {
     }
     if (mon[2] == 0) {
         mon[2] = ((u8 *)func_80064800(mon[0]))[1];
-        mon[0x18] = func_80062E10(mon[2]);
+        mon[0x18] = Move_GetBasePp(mon[2]);
     }
 }
 
-void func_80062978(void *record, s32 mode) {
+void Pokemon_FixLevelAndStats(void *record, s32 mode) {
     unk_func_80060FF8 *mon = record;
     u8 level;
     s32 value;
@@ -920,7 +920,7 @@ void func_80062978(void *record, s32 mode) {
     mon->unk_1D = Pokemon_LevelFromExpWithHint(mon->unk_00, mon->unk_08, level);
     value = mon->unk_1D;
     if (value != level) {
-        mon->unk_08 = func_80061B88(mon->unk_00, value);
+        mon->unk_08 = Pokemon_ExpForLevel(mon->unk_00, value);
         value = mon->unk_1D;
         level = value;
     }
@@ -953,11 +953,11 @@ void func_80062978(void *record, s32 mode) {
     }
 }
 
-extern void func_80062978(void *, s32);
-void func_80062BD4(void *arg0, s32 arg1, s32 arg2) {
+extern void Pokemon_FixLevelAndStats(void *, s32);
+void Pokemon_SanitizeImported(void *arg0, s32 arg1, s32 arg2) {
     Pokemon_ValidateSpeciesForGbPort(arg0, arg1);
     Pokemon_ValidateMovesForGbPort(arg0, arg1);
-    func_80062978(arg0, arg2);
+    Pokemon_FixLevelAndStats(arg0, arg2);
 }
 
 /**

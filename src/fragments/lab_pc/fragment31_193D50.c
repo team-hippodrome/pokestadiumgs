@@ -23,7 +23,7 @@ void func_88220AD0(s16 arg0, s16 arg1) {
     u8 var_v0[512];
 
     func_8004C594(4, func_88203FB4());
-    func_88903C50(func_8004C8A0(var_v0, 512, 31, 19), arg0, arg1, 4,
+    func_88903C50(Text_FormatString(var_v0, 512, 31, 19), arg0, arg1, 4,
                  220, 220, 180, 2, 0, &D_880068B4,&D_880068B8,
                  func_88903B00, D_88000E4C);
     D_88234660 = 0;
@@ -66,7 +66,7 @@ void func_88220BDC(void) {
         break;
     }
 
-    sprite = func_800635E0(*(u8 *)D_88234620);
+    sprite = Item_GetName(*(u8 *)D_88234620);
     func_88221034(width, height, (s32)((u8 *)D_882345F4 + 0x3C), sprite);
 
     HAL_Strcpy((s8 *)((u8 *)D_88234800 + 0x6A), D_8800686D);
@@ -167,7 +167,7 @@ void func_88221034(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
     D_88234810->unk_23E = arg1;
     func_8004C54C(23, arg2);
     func_8004C54C(24, arg3);
-    D_88234810->unk_38 = func_8004C8A0(((u8 *)D_88234810) + 0x3C, 512, 31, 20);
+    D_88234810->unk_38 = Text_FormatString(((u8 *)D_88234810) + 0x3C, 512, 31, 20);
     func_88002AA8(((u8 *)D_88234810) + 4, 0, ((u8 *)D_88234810) + 0x38, 1, 8, 1, 6, 15, 18, 13, 16, 0, 0, D_88006020);
     *(s32 *)D_88234810 = func_88004804(((u8 *)D_88234810) + 4, 0, arg0, arg1, 4, 1, 219, 220, 180, &func_88220FB8,
                                        &func_8822100C, &func_88220F40, &func_88220F4C, 0, 0) * 76 + (u8 *)D_8800ED50;

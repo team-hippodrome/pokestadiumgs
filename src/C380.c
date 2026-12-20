@@ -2,9 +2,9 @@
 #include "C380.h"
 
 
-/* mkdraft:func_8000B780 begin */
+/* mkdraft:JpegUtils_ProcessQuantizationTable begin */
 
-void func_8000B780(u8* dqt, JpegQuantizationTable* qt, u8 num_tables) {
+void JpegUtils_ProcessQuantizationTable(u8* dqt, JpegQuantizationTable* qt, u8 num_tables) {
     u8 i;
 
     for (i = 0; i < num_tables; i++) {
@@ -16,10 +16,10 @@ void func_8000B780(u8* dqt, JpegQuantizationTable* qt, u8 num_tables) {
         }
     }
 }
-/* mkdraft:func_8000B780 end */
+/* mkdraft:JpegUtils_ProcessQuantizationTable end */
 
-/* mkdraft:func_8000B7E8 begin */
-s32 func_8000B7E8(u8* ptr, u8* codesLengths) {
+/* mkdraft:JpegUtils_ParseHuffmanCodesLengths begin */
+s32 JpegUtils_ParseHuffmanCodesLengths(u8* ptr, u8* codesLengths) {
     u8 off = 1;
     s16 count = 0;
     s16 idx = 1;
@@ -36,10 +36,10 @@ s32 func_8000B7E8(u8* ptr, u8* codesLengths) {
     codesLengths[count] = 0;
     return count;
 }
-/* mkdraft:func_8000B7E8 end */
+/* mkdraft:JpegUtils_ParseHuffmanCodesLengths end */
 
-/* mkdraft:func_8000B86C begin */
-s16 func_8000B86C(u8* codesLengths, u16* codes) {
+/* mkdraft:JpegUtils_GetHuffmanCodes begin */
+s16 JpegUtils_GetHuffmanCodes(u8* codesLengths, u16* codes) {
     s16 idx = 0;
     u16 code = 0;
     u8 lastLen = codesLengths[0];
@@ -66,11 +66,11 @@ s16 func_8000B86C(u8* codesLengths, u16* codes) {
 
     return idx;
 }
-/* mkdraft:func_8000B86C end */
+/* mkdraft:JpegUtils_GetHuffmanCodes end */
 
-/* mkdraft:func_8000B8D8 begin */
+/* mkdraft:JpegUtils_SetHuffmanTable begin */
 
-u16 func_8000B8D8(u8* data, JpegHuffmanTable* ht, u16* codes) {
+u16 JpegUtils_SetHuffmanTable(u8* data, JpegHuffmanTable* ht, u16* codes) {
     u8 idx;
     u16 codeOff = 0;
 
@@ -88,40 +88,40 @@ u16 func_8000B8D8(u8* data, JpegHuffmanTable* ht, u16* codes) {
 
     return codeOff;
 }
-/* mkdraft:func_8000B8D8 end */
+/* mkdraft:JpegUtils_SetHuffmanTable end */
 
-/* mkdraft:func_8000B980 begin */
+/* mkdraft:JpegUtils_ProcessHuffmanTableImpl begin */
 
-u32 func_8000B980(u8* data, JpegHuffmanTable* ht, u8* codesLengths, u16* codes, u8 isAc) {
+u32 JpegUtils_ProcessHuffmanTableImpl(u8* data, JpegHuffmanTable* ht, u8* codesLengths, u16* codes, u8 isAc) {
     s16 ret;
-    s32 count = func_8000B7E8(data, codesLengths);
+    s32 count = JpegUtils_ParseHuffmanCodesLengths(data, codesLengths);
     s32 temp;
 
     ret = count;
     if (count == 0 || (isAc && count > 0x100) || (!isAc && count > 0x10)) {
         return 0;
     }
-    if (ret != func_8000B86C(codesLengths, codes)) {
+    if (ret != JpegUtils_GetHuffmanCodes(codesLengths, codes)) {
         return 0;
     }
-    if (temp = func_8000B8D8(data, ht, codes), temp != ret) {
+    if (temp = JpegUtils_SetHuffmanTable(data, ht, codes), temp != ret) {
         return 0;
     }
 
     return ret;
 }
-/* mkdraft:func_8000B980 end */
+/* mkdraft:JpegUtils_ProcessHuffmanTableImpl end */
 
-/* mkdraft:func_8000BA3C begin */
+/* mkdraft:JpegUtils_ProcessHuffmanTable begin */
 
-s32 func_8000BA3C(u8* dht, JpegHuffmanTable* ht, u8* codesLengths, u16* codes, u8 count) {
+s32 JpegUtils_ProcessHuffmanTable(u8* dht, JpegHuffmanTable* ht, u8* codesLengths, u16* codes, u8 count) {
     u8 idx;
     u32 codeCount;
 
     for (idx = 0; idx < count; idx++) {
         u32 ac = (*dht++ >> 4);
 
-        codeCount = func_8000B980(dht, &ht[idx], codesLengths, codes, ac);
+        codeCount = JpegUtils_ProcessHuffmanTableImpl(dht, &ht[idx], codesLengths, codes, ac);
         if (codeCount == 0) {
             return 1;
         }
@@ -132,11 +132,11 @@ s32 func_8000BA3C(u8* dht, JpegHuffmanTable* ht, u8* codesLengths, u16* codes, u
     }
     return 0;
 }
-/* mkdraft:func_8000BA3C end */
+/* mkdraft:JpegUtils_ProcessHuffmanTable end */
 
-/* mkdraft:func_8000BB14 begin */
+/* mkdraft:JpegUtils_SetHuffmanTableOld begin */
 
-void func_8000BB14(u8* data, JpegHuffmanTableOld* ht, u8* codesLengths, u16* codes, s16 count, u8 isAc) {
+void JpegUtils_SetHuffmanTableOld(u8* data, JpegHuffmanTableOld* ht, u8* codesLengths, u16* codes, s16 count, u8 isAc) {
     s16 idx;
     u8 a;
 
@@ -151,27 +151,27 @@ void func_8000BB14(u8* data, JpegHuffmanTableOld* ht, u8* codesLengths, u16* cod
         }
     }
 }
-/* mkdraft:func_8000BB14 end */
+/* mkdraft:JpegUtils_SetHuffmanTableOld end */
 
-/* mkdraft:func_8000BBBC begin */
+/* mkdraft:JpegUtils_ProcessHuffmanTableImplOld begin */
 
-u32 func_8000BBBC(u8* dht, JpegHuffmanTableOld* ht, u8* codesLengths, u16* codes) {
+u32 JpegUtils_ProcessHuffmanTableImplOld(u8* dht, JpegHuffmanTableOld* ht, u8* codesLengths, u16* codes) {
     u8 isAc = *dht++ >> 4;
     s16 count2;
     s32 count;
 
-    count2 = count = func_8000B7E8(dht, codesLengths);
+    count2 = count = JpegUtils_ParseHuffmanCodesLengths(dht, codesLengths);
 
     if (count == 0 || (isAc && count > 0x100) || (!isAc && count > 0x10)) {
         return 1;
     }
 
-    if (func_8000B86C(codesLengths, codes) != count2) {
+    if (JpegUtils_GetHuffmanCodes(codesLengths, codes) != count2) {
         return 1;
     }
 
-    func_8000BB14(dht + 0x10, ht, codesLengths, codes, count2, isAc);
+    JpegUtils_SetHuffmanTableOld(dht + 0x10, ht, codesLengths, codes, count2, isAc);
 
     return 0;
 }
-/* mkdraft:func_8000BBBC end */
+/* mkdraft:JpegUtils_ProcessHuffmanTableImplOld end */

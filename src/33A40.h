@@ -5,6 +5,6 @@
 
 
 /* Function prototypes */
-void func_800333CC(u8 arg0);
+void GbAudio_WriteChannelRegisters(u8 arg0);
 
 #endif // _33A40_H_

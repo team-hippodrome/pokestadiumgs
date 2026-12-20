@@ -88,7 +88,7 @@ void func_87F024F4(F2684State *arg0, u8 *arg1, s32 arg2) {
     func_87F0252C(D_80126420, arg0, arg1, arg2);
 }
 
-extern void func_8003F03C(s32, void *);
+extern void ModelRenderer_AttachDisplayObjectTo(s32, void *);
 void func_87F0252C(void *arg0, F2684State *arg1, u8 *arg2, s32 arg3) {
     s32 i;
 
@@ -101,7 +101,7 @@ void func_87F0252C(void *arg0, F2684State *arg1, u8 *arg2, s32 arg3) {
         *(s32 *)(arg2 + 0xC) = 0;
         *(s32 *)arg2 = 0;
         *(s32 *)(arg2 + 4) = 0;
-        func_8003F03C((s32)(arg2 + 0x24), arg0);
+        ModelRenderer_AttachDisplayObjectTo((s32)(arg2 + 0x24), arg0);
         arg2 += 0x18C;
     }
 }
@@ -157,7 +157,7 @@ void func_87F02684(F2684State *arg0) {
     }
 }
 
-extern void func_8003F1DC(void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
 // Releases an active 0x18C-byte item: clears its active flag (+0xC) and unlinks
 // it from the state's active list (head +0xC, tail +0x10, count +4), the inverse
 // of the append in func_87F025B8. Items link through prev (+0) and next (+4).
@@ -165,7 +165,7 @@ void func_87F026E8(F2684State *state, u8 *item) {
     u8 *neighbor;
 
     if (*(s32 *)(item + 0xC) & 1) {
-        func_8003F1DC(item + 0x24);
+        ModelRenderer_ClearDisplayObject(item + 0x24);
         *(s32 *)(item + 0xC) = 0;
         neighbor = *(u8 **)item;
         if (neighbor != NULL) {
@@ -221,7 +221,7 @@ s32 func_87F02800(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
 extern s32 D_87F0F640[];
 extern s32 D_87F0F650[];
 extern Gfx D_87F0F6C0[];
-extern s32 func_8004C990(s32, s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
 extern void func_8003CD84(void);
 
 
@@ -245,7 +245,7 @@ s32 func_87F02878(s32 arg0, s32 arg1) {
             } else {
                 palette = D_87F0F640[index];
             }
-            texture = func_8004CA60(func_8004C990(0x1B2, palette));
+            texture = Texture_GetData(ResourceManager_GetTexture(0x1B2, palette));
             gDPPipeSync(D_800D0510++);
             { Gfx *segment = D_800D0510++;
             segment->words.w1 = texture;
@@ -266,8 +266,8 @@ void func_87F029B8(s32 arg0, u8 arg1) {
 }
 
 extern void *func_80040E80(void *, void *);
-extern void func_80037E3C(void *, s32 (*)(s32, u8 *), void *);
-extern void func_8003F114(u8 *, s16, s16, void *);
+extern void GeoNode_SetCallback(void *, s32 (*)(s32, u8 *), void *);
+extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 
 void func_87F029EC(void *arg0, u8 *arg1, u8 arg2) {
@@ -282,17 +282,17 @@ void func_87F029EC(void *arg0, u8 *arg1, u8 arg2) {
     *(u8 **)(arg1 + 24) = (u8 *)MainPool_AllocAligned(pool, 96, 4);
     *(void **)(arg1 + 28) = func_80040E80(pool, D_87F0F728);
     MainPool_FinalizeAllocation(pool);
-    func_8004C8C0(434);
+    ResourceManager_LoadTextureFile(434);
     func_87F0252C(arg0, (F2684State *)arg1, *(u8 **)(arg1 + 20), 4);
     for (i = 0; i != 4; i++) {
         object = func_87F025B8(arg1, NULL);
         if (object != NULL) {
             offset = i * 24;
             model = object + 36;
-            func_80037E3C(model, func_87F02800, object);
+            GeoNode_SetCallback(model, func_87F02800, object);
             *(u8 **)(object + 32) = *(u8 **)(arg1 + 24) + offset;
-            func_8003F1DC(model);
-            func_8003F114(model, 0, -1, *(void **)(arg1 + 28));
+            ModelRenderer_ClearDisplayObject(model);
+            Model_InitDisplayObject(model, 0, -1, *(void **)(arg1 + 28));
             object[38] |= 8;
         }
     }

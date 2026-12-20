@@ -27,7 +27,7 @@ void Audio_InitializeTaskState(void) {
     func_80021AC0(0, 0);
     func_80028140();
     func_80035020(2);
-    func_800248A0();
+    Audio_LoadVoiceCueTable();
     AudioThread_QueueCmdS32(0xE40000FF, Audio_RenderNextBuffer);
 }
 
@@ -118,7 +118,7 @@ value_selected:
     if (second_value > 0 && second_value < 3) {
         D_80090A54 = D_80090A54 + 1;
     }
-    func_80027490();
+    Audio_UpdateSoundEvents();
     Audio_UpdateDeferredSounds();
     Audio_UpdateCommandQueue();
     func_800239C8();

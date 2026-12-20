@@ -5,7 +5,7 @@
 #include "BF50.h"
 
 
-extern Vec3f *func_80035A10(Vec3f *);
+extern Vec3f *Vec3f_Normalize(Vec3f *);
 Vec3f *func_84105880(Vec3f *arg0, Vec3f arg1, Vec3f arg2) {
     arg0->x = arg2.x - arg1.x;
     arg0->y = arg2.y - arg1.y;
@@ -15,7 +15,7 @@ Vec3f *func_84105880(Vec3f *arg0, Vec3f arg1, Vec3f arg2) {
         arg0->y = 0.0f;
         arg0->z = 1.0f;
     } else {
-        func_80035A10(arg0);
+        Vec3f_Normalize(arg0);
     }
     return arg0;
 }

@@ -87,10 +87,10 @@ s32 Type_ChartIndexToId(s32 arg0) {
     }
     return 0;
 }
-s32 func_80063270(u8 arg0) {
+s32 Type_GetName(u8 arg0) {
     s32 result;
     if (arg0 < 0x1C) {
-        result = func_8004C874(0xC, D_80097FD8[Type_IdToChartIndex(arg0)]);
+        result = Text_GetString(0xC, D_80097FD8[Type_IdToChartIndex(arg0)]);
         if (result != 0) {
             return result;
         }
@@ -99,7 +99,7 @@ s32 func_80063270(u8 arg0) {
 }
 
 
-u8 func_800632CC(s32 *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
+u8 Type_ApplyEffectiveness(s32 *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     u16 result = 10;
     u8 *entry = D_80097E90;
     s32 hasDamage = 1;
@@ -138,7 +138,7 @@ u8 func_800632CC(s32 *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     return result;
 }
 
-u8 func_80063454(u8 arg0, u8 arg1, u8 arg2, s32 arg3) {
+u8 Type_GetEffectiveness(u8 arg0, u8 arg1, u8 arg2, s32 arg3) {
     u16 result = 10;
     u8 *entry = D_80097E90;
     if (((arg3 == 0) && ((arg0 == 0) || (arg0 == 1))) && ((arg1 == 8) || (arg2 == 8))) {

@@ -44,9 +44,9 @@ char *func_8822AE2C(char *arg0, u8 arg1, u8 arg2) {
     Color_RGB8 *color = &D_88233700[arg1];
 
     if (arg1 == 0) {
-        sprintf(arg0, "<COL1,PUSH,%d,%d,%d,255>%s<COL1,POP>", color->r, color->g, color->b, func_8004C874(37, 9));
+        sprintf(arg0, "<COL1,PUSH,%d,%d,%d,255>%s<COL1,POP>", color->r, color->g, color->b, Text_GetString(37, 9));
     } else {
-        sprintf(arg0, "<COL1,PUSH,%d,%d,%d,255>%s %d<COL1,POP>", color->r, color->g, color->b, func_8004C874(37, arg1 + 9), arg2 + 1);
+        sprintf(arg0, "<COL1,PUSH,%d,%d,%d,255>%s %d<COL1,POP>", color->r, color->g, color->b, Text_GetString(37, arg1 + 9), arg2 + 1);
     }
     return arg0;
 }
@@ -92,8 +92,8 @@ void func_8822AF00(s32 arg0) {
             result = 0x79;
             break;
         case 0x10:
-            func_8004C54C(0x1B, (s32)func_8004B7A4(((u8 *)D_882345F4)[8]));
-            func_8004C54C(0x1C, (s32)func_8004B7A4(D_8823475C));
+            func_8004C54C(0x1B, (s32)SpeciesModel_GetName(((u8 *)D_882345F4)[8]));
+            func_8004C54C(0x1C, (s32)SpeciesModel_GetName(D_8823475C));
             result = 0x7A;
             break;
         case 0x20:
@@ -119,7 +119,7 @@ void func_8822AF00(s32 arg0) {
             result = 0x81;
             break;
         }
-        *(s32 *)(D_882348F0 + 0x38) = (s32)func_8004C8A0((void *)(D_882348F0 + 0x3C), 0x200, 0x25, result);
+        *(s32 *)(D_882348F0 + 0x38) = (s32)Text_FormatString((void *)(D_882348F0 + 0x3C), 0x200, 0x25, result);
         func_88002AA8((void *)(D_882348F0 + 4), 0, (void *)(D_882348F0 + 0x38), 1, 8, 1, 6, 0xF, 0x12, 0xD, 0x10, 0, 0, &D_88006020);
         *((void **)((u8 *)D_882348F0)) = (void *)((func_88004804((s32)(D_882348F0 + 4), 0, 0x17C, 0x11F, 4, 1, 0xFF, 0xAA, 0x8C, &func_8822ADB0, &func_8822AE04, &func_8822AD40, &func_8822AD4C, 0, 0) * 0x4C) + ((u8 *)&D_8800ED50));
         D_880068B4 = 0;
@@ -147,8 +147,8 @@ void func_8822B284(void) {
 
 /* mkdraft:func_8822B2D8 begin */
 
-extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
-extern void func_80049668(s32);
+extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
+extern void Font_SetLetterSpacing(s32);
 extern void func_80047650(s32);
 
 // Storage entry at D_88234900+4: byte 0x66 is the entry's name, halfword 0x72 its
@@ -159,18 +159,18 @@ extern void func_80047650(s32);
 void func_8822B2D8(void) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
     func_880008B0(210, 257, 332);
-    func_800498C4();
-    func_800496A4(4, 1);
-    func_80048E30(D_8800687C, 210, 235, (const char *)(((u8 *)D_88234900) + 8), 1);
+    Font_ResetDrawState();
+    Font_SetActive(4, 1);
+    Font_DrawString(D_8800687C, 210, 235, (const char *)(((u8 *)D_88234900) + 8), 1);
     if (*(s8 *)(((u8 *)D_88234900->unk_04) + 0x66) != 0) {
-        func_80048E30(D_8800687C, 280, 321,
+        Font_DrawString(D_8800687C, 280, 321,
                       (const char *)(((u8 *)D_88234900->unk_04) + 0x66), 1);
-        func_80048E30(D_8800687C, 365, 321, (const char *)func_8004C874(13, 9), 1);
-        func_80049668(0);
-        func_800495F8(400, 321, 0, D_882344F0,
+        Font_DrawString(D_8800687C, 365, 321, (const char *)Text_GetString(13, 9), 1);
+        Font_SetLetterSpacing(0);
+        Font_PrintfAligned(400, 321, 0, D_882344F0,
                       *(u16 *)(((u8 *)D_88234900->unk_04) + 0x72));
-        func_800496A4(8, 1);
-        func_8004989C(26);
+        Font_SetActive(8, 1);
+        Font_SetLineHeight(26);
         Font_SetFlags(1);
         Font_DrawAlignedText(376, 267, 1, (s32)((u8 *)D_88234900->unk_04));
         func_80047650(1);
@@ -179,7 +179,7 @@ void func_8822B2D8(void) {
 /* mkdraft:func_8822B2D8 end */
 
 s32 func_8004C54C(s32, s32);
-s32 func_800635E0(u8);
+s32 Item_GetName(u8);
 s32 func_88004804(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 s32 func_8820137C(s32);
 
@@ -189,8 +189,8 @@ void func_8822B43C(u8 arg0)
 {
   D_88234900 = Util_Malloc(0x48);
   *((s32 *) (((u8 *) D_88234900) + 4)) = func_8820137C(D_882345F4);
-  func_8004C54C(0x18, func_800635E0(arg0));
-  func_8004C8A0(((u8 *)D_88234900) + 8, 0x40, 0x25, 0x75);
+  func_8004C54C(0x18, Item_GetName(arg0));
+  Text_FormatString(((u8 *)D_88234900) + 8, 0x40, 0x25, 0x75);
   D_88234900->unk_00 = (void *) ((func_88004804(0, 3, 0xC7, 0xE0, 0, 1, 0xDC, 0xDC, 0xB4, &func_8822B284, &func_8822B2D8, &func_8822B240, &func_8822B24C, 2, 0) * 0x4C) + ((u8 *)&D_8800ED50));
   *((s16 *) (((u8 *) (D_88234900->unk_00)) + 0x10)) = 0x165;
   *((s16 *) (((u8 *) (D_88234900->unk_00)) + 0x12)) = 0x81;

@@ -61,7 +61,7 @@ void Vi_SelectMode(s8 arg0, s8 arg1) {
 }
 
 
-void func_8000177C(unk_func_80001FA8 *req) {
+void DisplayWorker_SetBufferConfig(unk_func_80001FA8 *req) {
     if (req == NULL) {
         D_800AA9E0.unk_A90.unk_04 = 0;
         D_800AA9E0.unk_A90.unk_08 = 0;
@@ -83,11 +83,11 @@ void func_8000177C(unk_func_80001FA8 *req) {
 
 extern s32 D_800871D0;
 extern void func_80004BEC(void *);
-extern s32 func_80004F34(void *);
+extern s32 Sched_WaitClientQueue(void *);
 extern s32 Sched_TryReceiveClientQueue(void *);
 
 
-s32 func_800017F8(void) {
+s32 DisplayWorker_ProcessFrame(void) {
     s32 index;
     s32 retraceCount;
     s32 pendingStateCopied;
@@ -107,7 +107,7 @@ s32 func_800017F8(void) {
     }
 
     for (index = 1; index < (s32)D_800AA9E0.unk_AB0.unk_00; index++) {
-        if (func_80004F34(&D_800AA9E0) == 0x56545245) {
+        if (Sched_WaitClientQueue(&D_800AA9E0) == 0x56545245) {
             retraceCount++;
         }
     }
@@ -163,7 +163,7 @@ s32 func_800017F8(void) {
 
     profiler_log_worker_time(3);
 
-    if (func_80004F34(&D_800AA9E0) == 0x56545245) {
+    if (Sched_WaitClientQueue(&D_800AA9E0) == 0x56545245) {
         retraceCount++;
     }
 
@@ -172,30 +172,30 @@ s32 func_800017F8(void) {
 
 
 
-extern s32 func_80004F34(void *);
+extern s32 Sched_WaitClientQueue(void *);
 extern s32 Sched_TryReceiveClientQueue(void *);
 
 void DisplayWorker_DrainEvents(void) {
-    func_80004F34(&D_800AA9E0);
+    Sched_WaitClientQueue(&D_800AA9E0);
     if (D_800AA9E0.client.queue.validCount > 0) {
         do {
             Sched_TryReceiveClientQueue(&D_800AA9E0);
         } while (D_800AA9E0.client.queue.validCount > 0);
     }
-    func_80004F34(&D_800AA9E0);
+    Sched_WaitClientQueue(&D_800AA9E0);
 }
 
 extern void Sched_InitClientQueue(void *, s32, s32);
-extern void func_80005568(void *);
+extern void Sched_AddClient(void *);
 
-void func_80001B20(UNUSED void *arg0) {
+void DisplayWorker_ThreadMain(UNUSED void *arg0) {
     OSMesg msg;
 
     __osSetFpcCsr(0x1000C01);
     func_80001FA8(&D_800AA9E0.unk_AB0, 0, 1, 2, 0xFF, 0, 0, 0);
     func_80001FA8(&D_800AA9E0.unk_AA0, 0, 1, 2, 0xFF, 0, 0, 0);
     Sched_InitClientQueue(&D_800AA9E0, 0, 4);
-    func_80005568(&D_800AA9E0);
+    Sched_AddClient(&D_800AA9E0);
     DisplayTask_Initialize(&D_800AA9E0.unk_A20);
 
     while (1) {
@@ -208,8 +208,8 @@ void func_80001B20(UNUSED void *arg0) {
             D_800AA9E0.unk_A8A = 0;
             profiler_log_worker_time(1);
             profiler_log_worker_time(2);
-            func_8000177C(msg);
-            D_800AA9E0.unk_A8B = func_800017F8();
+            DisplayWorker_SetBufferConfig(msg);
+            D_800AA9E0.unk_A8B = DisplayWorker_ProcessFrame();
             osSendMesg(&D_800AA9E0.unk_A04, (OSMesg)0x444F4E45, 0);
         }
     }
@@ -254,7 +254,7 @@ void Thread5_CreateThread(void) {
         osViSetYScale(1.0f);
         while (1) {}
     }
-    osCreateThread(thread, 5, func_80001B20, NULL, &D_800AA9E0.unk_9E0, 0x28);
+    osCreateThread(thread, 5, DisplayWorker_ThreadMain, NULL, &D_800AA9E0.unk_9E0, 0x28);
     osStartThread(thread);
     osCreateMesgQueue(&D_800AA9E0.unk_9EC, &D_800AA9E0.unk_9E4, 1);
     osCreateMesgQueue(&D_800AA9E0.unk_A04, &D_800AA9E0.unk_9E8, 1);
@@ -264,7 +264,7 @@ void Thread5_CreateThread(void) {
     D_800AA9E0.unk_A8C = 1.0f;
     D_800AA9E0.unk_9E0 = (FramebufferInfo *)func_800071A4(0, 2, 0x280, 1, 1);
     Display_ClearFramebufferLine(1);
-    func_80003F74(D_800AB4A0, (u8 *)0xB0000B70, (u8 *)0xB0000C70, 0);
+    Dma_WriteChunks(D_800AB4A0, (u8 *)0xB0000B70, (u8 *)0xB0000C70, 0);
 }
 
 void Display_ClearFramebufferLine(u16 color) { s32 width = 640; u16 *buf = (u16 *)D_800AA9E0.unk_9E0->unk8; while (width-- > 0) { *buf++ = color; } osWritebackDCache(D_800AA9E0.unk_9E0->unk8, 0x500); }
@@ -327,11 +327,11 @@ s32 func_80001FE4(void) {
     return (s32)D_800AA9E0.unk_AB0.unk_0C;
 }
 
-s32 func_80001FF0(void) { extern s32 osTvType; return osTvType == 0 ? 0x32 : 0x3C; }
+s32 Display_GetRefreshRate(void) { extern s32 osTvType; return osTvType == 0 ? 0x32 : 0x3C; }
 
 /*
  * Returns the u8 field D_800AA9E0.unk_A8B.
- * Called by func_80008514, func_80008574, func_80008648 and func_800086A4 (//@src/8470.c) and func_8413CE84
+ * Called by StageContext_Activate, StageContext_Deactivate, BgStage_AdvanceFrame and StageLoader_RunFrames (//@src/8470.c) and func_8413CE84
  * (//@src/fragments/battle_engine/fragment79_3A4030.c).
  * PC port note (xcheck.c): this value is the retrace count of the last game frame, 2 on the port.
  */
@@ -341,7 +341,7 @@ u8 func_80002014(void) {
 
 void Display_ApplyPendingVideoMode(void) { Vi_SelectMode((s8)D_800AA9E0.unk_AB0.unk_01, (s8)D_800AA9E0.unk_AB0.unk_02); }
 
-s32 func_8000204C(void) { s32 ready = 1; if (D_800AA9E0.unk_AA0.unk_04 != 0) ready = D_800AA9E0.unk_A20.queue.validCount > 0; return ready; }
+s32 Display_IsFrameReady(void) { s32 ready = 1; if (D_800AA9E0.unk_AA0.unk_04 != 0) ready = D_800AA9E0.unk_A20.queue.validCount > 0; return ready; }
 
 extern s32 D_800871D0;
 void Display_EnableBlackout(void) {

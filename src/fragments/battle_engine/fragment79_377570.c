@@ -239,7 +239,7 @@ void func_84108358(void) {
     s32 index;
 
     index = func_8411E1F8(D_84190194);
-    if (func_8006456C(((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04) == 1) {
+    if (Pokemon_IsShinyDvs(((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04) == 1) {
         D_8416A210 = 1;
     } else {
         D_8416A210 = 0;

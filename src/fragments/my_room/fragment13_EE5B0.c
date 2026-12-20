@@ -79,8 +79,8 @@ s32 func_824005D8(s32 arg0, void *arg1) {
             result = *(s32 *)((u8 *)state + 0x1F4) + 9;
             break;
     }
-    func_8003F1DC(arg1);
-    func_8003F114(arg1, 0, -1, func_80071ADC(D_82409FC0, D_82408EE0[result]));
+    ModelRenderer_ClearDisplayObject(arg1);
+    Model_InitDisplayObject(arg1, 0, -1, func_80071ADC(D_82409FC0, D_82408EE0[result]));
 }
 /* mkdraft:func_824005D8 end */
 
@@ -102,7 +102,7 @@ void func_82400704(s32 arg0) {
     s32 temp_v0;
     s32 sp20;
     s32 s0;
-    func_8005A134(arg0);
+    GbSave_LoadAllBuffers(arg0);
     s0 = (s32)&D_82409FC0;
     func_80071940(0, s0);
     func_80071A40(s0, &D_82408BE0);
@@ -130,7 +130,7 @@ void func_82400880(void) {
     BgStage_DrawFrame();
     GeoRender_AdvanceFrameCounter();
     Fragment13_DrawGroupScene(D_824090A0, D_8240AA68);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 /* mkdraft:func_824008C4 begin */
@@ -177,12 +177,12 @@ s32 func_824008C4(s32 arg0) {
 void func_824009AC(void) {
     s32 state = 0;
 
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(30);
     do {
         // FAKE: comma expression around -1 swaps the bne operand order; diff score 10 without it.
         if (*(s32 *)(D_824090A0 + 0x254) == (0, -1)) {
-            func_80064D28();
+            Game_ReadInputs();
         }
         func_816018CC(0);
         func_81600954(D_8240AA68);
@@ -209,23 +209,23 @@ s32 func_82400A9C(s32 arg0, s32 arg1) {
     main_pool_push_state(0x6D524F4D);
     Gfx_InitDisplayListBuffers(0x31000, 0);
     sp24 = func_800082E0(0, 0, 3, 1, 2, 1);
-    func_8004C09C(0x23);
+    ResourceManager_Init(0x23);
     _bzero(D_824090A0, 0x268);
     fragment3_main(D_824092EC);
-    func_80047588(0xF, 0);
+    Font_Init(0xF, 0);
     func_82401000();
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, D_446E30, D_447D00, 0);
-    func_80057908((u8)arg0);
+    GbPak_EnablePullShutdown((u8)arg0);
     func_82400704(arg0);
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_824009AC();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x6D524F4D);
-    func_80006158();
-    func_80057944((u8)arg0);
+    Cont_ResetInputModes();
+    GbPak_DisablePullShutdown((u8)arg0);
     return 0;
 }
 /* mkdraft:func_82400A9C end */

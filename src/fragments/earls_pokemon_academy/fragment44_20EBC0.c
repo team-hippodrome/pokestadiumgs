@@ -20,7 +20,7 @@ s32 func_8AF20950(s32 arg0, u8 *arg1) {
 
     ptr = *(s32 **)(arg1 + 0x20);
     if ((arg0 != 0) && (arg0 == 1)) {
-        func_800504BC(scratch.angles);
+        UiTree_GetDrawOrigin(scratch.angles);
         x = *(s16 *)(arg1 + 8) + scratch.angles[0];
         y = *(s16 *)(arg1 + 0xA) + scratch.angles[1];
         z = *(s16 *)(arg1 + 0xC);
@@ -112,7 +112,7 @@ void func_8AF20B7C(void) {
     u8 dead; /* FAKE: unused; packs grp into 0x2A instead of 0x2B (score 2 without) */
     u8 grp;
 
-    func_8004B7A4(D_8AF37798);
+    SpeciesModel_GetName(D_8AF37798);
     func_8AF00504(139);
     page = func_8AF003A8(139);
     func_8AC06E98(page);
@@ -127,7 +127,7 @@ void func_8AF20B7C(void) {
         grp = 0x10;
     }
     func_8AF1E32C(&D_8AF39640, grp);
-    func_8004C54C(68, func_8004C874(59, grp + 235));
+    func_8004C54C(68, Text_GetString(59, grp + 235));
     node = func_8AC06D8C(page, 0x736C6966);
     *(s16 *)((u8 *)node + 48) = 59;
     *(u16 *)((u8 *)node + 2) = *(u16 *)((u8 *)node + 2) & 0xFFFD;
@@ -145,7 +145,7 @@ void func_8AF20B7C(void) {
         *(s16 *)((u8 *)node + 50) = 276;
         break;
     }
-    func_8004C54C(25, func_8004B7A4(D_8AF37798));
+    func_8004C54C(25, SpeciesModel_GetName(D_8AF37798));
     func_8AF02C28(D_8AF279A0, &D_8AF39640, &D_8AF2BE28, 0x494C5331);
     state = (u8 *)D_8AF279A0 + 40;
     *(s16 *)(state + 24) = 1;

@@ -94,7 +94,7 @@ void func_87E028D8(void *arg0) {
 }
 /* mkdraft:func_87E028D8 end */
 
-void func_87E02A28(void) { func_8004C8C0(0x1A8); func_8004C8C0(0x1B2); func_8004C8C0(0x1A3); func_8004C8C0(0x1A5); func_8004C8C0(0x1A6); func_8004C8C0(0x1A7); }
+void func_87E02A28(void) { ResourceManager_LoadTextureFile(0x1A8); ResourceManager_LoadTextureFile(0x1B2); ResourceManager_LoadTextureFile(0x1A3); ResourceManager_LoadTextureFile(0x1A5); ResourceManager_LoadTextureFile(0x1A6); ResourceManager_LoadTextureFile(0x1A7); }
 
 void func_87E02A70(void *arg0) {
     s32 state;
@@ -172,7 +172,7 @@ void func_87E02B60(void) {
     angle = (u16)(u32)(65535.0f * frac) >> 4;
     D_87F119DC->unk_54.x = *(f32 *)(obj + 0x10) * D_80087E50[angle] * 0.05f + 0.62f;
     D_87F119DC->unk_54.y = *(f32 *)(obj + 0x10) * D_80088E50[angle] * 0.025f + 0.62f;
-    *(u8 **)(obj + 8) = func_8004CA60((u8 *)func_8004C990(0x1B2, sel[0]));
+    *(u8 **)(obj + 8) = Texture_GetData((u8 *)ResourceManager_GetTexture(0x1B2, sel[0]));
 }
 
 extern void GeoRender_ApplyMaterialState(void);
@@ -210,7 +210,7 @@ void func_87E03020(void *arg0) {
         }
     }
     if (result != -1) {
-        *(void **)((u8 *)arg0 + 4) = func_8004CA60((u8 *)func_8004C990(0x1A3, result));
+        *(void **)((u8 *)arg0 + 4) = Texture_GetData((u8 *)ResourceManager_GetTexture(0x1A3, result));
     } else {
         *(s32 *)((u8 *)arg0 + 4) = 0;
     }
@@ -240,7 +240,7 @@ void func_87E030F0(s32 arg0, s32 arg1) {
 extern void func_80007328(Gfx **, s32);
 extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
 extern void func_8003C6B8(s32);
-// The frame helpers forward the texture address returned by func_8004C990.
+// The frame helpers forward the texture address returned by ResourceManager_GetTexture.
 //@src/fragments/63/fragment63_305090.c
 // The record pointer arrives in $a0 (retail `lw $s3, 0x14($a0)` at 0x306B5C and
 // `or $s4, $a0, $zero` at 0x306B64), so func_87E031C0 and its func_87E03448 caller below
@@ -265,25 +265,25 @@ void func_87E031C0(void *arg0) {
             switch (*(s32 *)(sub + 4)) {
             case 0:
                 if (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x204) + 0x2180) == 3) {
-                    texture = func_8004C990(424, 8);
+                    texture = ResourceManager_GetTexture(424, 8);
                 } else {
-                    texture = func_8004C990(424, 7);
+                    texture = ResourceManager_GetTexture(424, 7);
                 }
-                func_8004D19C(0, 0, texture, 0, 0);
+                Texture_Draw(0, 0, texture, 0, 0);
                 func_8003C6B8(*(s32 *)((u8 *)arg0 + 0x1F4));
                 break;
             case 1:
                 switch (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x204) + 0x2180)) {
                 case 0:
-                    texture = func_8004C990(424, 2);
+                    texture = ResourceManager_GetTexture(424, 2);
                     frame = func_87E01798(*(s32 *)sub);
                     break;
                 case 1:
-                    texture = func_8004C990(424, 3);
+                    texture = ResourceManager_GetTexture(424, 3);
                     frame = func_87E017CC(*(s32 *)sub);
                     break;
                 case 3:
-                    texture = func_8004C990(424, 1);
+                    texture = ResourceManager_GetTexture(424, 1);
                     frame = func_87E01834(*(s32 *)sub);
                     break;
                 default:
@@ -291,8 +291,8 @@ void func_87E031C0(void *arg0) {
                     frame = 0;
                     break;
                 }
-                func_8004D19C(0, 0, texture, 0, 0);
-                func_8004D19C(102, 3, frame, 0, 0);
+                Texture_Draw(0, 0, texture, 0, 0);
+                Texture_Draw(102, 3, frame, 0, 0);
                 break;
             }
             gSPDisplayList(D_800D0510++, D_80094F50);
@@ -315,11 +315,11 @@ void func_87E03470(void *arg0) {
     unk_func_87E03470 *entry;
 
     entry = (unk_func_87E03470 *)((u8 *)arg0 + 0x160);
-    resource = func_87F08DF8((void *)func_8004C990(434, 1), 0.0f, 10.0f, 0x0F000000);
+    resource = func_87F08DF8((void *)ResourceManager_GetTexture(434, 1), 0.0f, 10.0f, 0x0F000000);
     for (i = 0; i < 4; i++) {
         entry[i].unk_00 = i;
         entry[i].unk_04 = resource;
-        entry[i].unk_08 = func_8004CA60((u8 *)func_8004C990(434, 1));
+        entry[i].unk_08 = Texture_GetData((u8 *)ResourceManager_GetTexture(434, 1));
         entry[i].unk_0C = 0.0f;
         entry[i].unk_10 = 0.0f;
     }
@@ -331,7 +331,7 @@ void func_87E03518(void *arg0) {
     s32 resource;
     s32 i;
 
-    resource = func_87F08E3C((void *)func_8004C990(0x1A3, 0), 0x0F000000);
+    resource = func_87F08E3C((void *)ResourceManager_GetTexture(0x1A3, 0), 0x0F000000);
     entry = (u8 *)arg0 + 0x1C4;
     for (i = 0; i < 4; i++) {
         entry[8] = i;
@@ -436,8 +436,8 @@ void func_87E03850(void *arg0) {
         if (entry != NULL) {
             node = entry + 36;
             child = *(u8 **)(entry + 32);
-            func_8003F1DC(node);
-            func_8003F114(node, 0, -1, *(void **)((u8 *)arg0 + 504));
+            ModelRenderer_ClearDisplayObject(node);
+            Model_InitDisplayObject(node, 0, -1, *(void **)((u8 *)arg0 + 504));
             *(void **)(entry + 56) = entry;
             // Per-entry position and scale triples; each array holds two
             // triples at 0, 68, 0 and 0, 12, 0.
@@ -493,8 +493,8 @@ void func_87E03A08(void *arg0) {
   entry = func_87F025B8(base, func_87E02B60);
   if (entry != NULL) {
    node = entry + 0x24;
-   func_8003F1DC(node);
-   func_8003F114(node, 0, -1, *(s32 *)((u8 *)arg0 + 0x1FC));
+   ModelRenderer_ClearDisplayObject(node);
+   Model_InitDisplayObject(node, 0, -1, *(s32 *)((u8 *)arg0 + 0x1FC));
    *(u32 *)(entry + 0x38) = (u32)entry;
    *(f32 *)(entry + 0x48) = i * spacing + start + offset;
    if ((*(u8 **)((u8 *)arg0 + 0x204))[0x2180] == 3) {
@@ -543,8 +543,8 @@ void func_87E03B70(void *arg0) {
             var_v0 = func_87F025B8((s32)base, &D_87E03018);
             if (var_v0 != NULL) {
                 temp_s1 = var_v0 + 0x24;
-                func_8003F1DC(temp_s1);
-                func_8003F114(temp_s1, 0, -1,
+                ModelRenderer_ClearDisplayObject(temp_s1);
+                Model_InitDisplayObject(temp_s1, 0, -1,
                               *((void **)((u8 *)arg0 + 0x200)));
                 *(u32 *)(var_v0 + 0x38) = (u32)var_v0;
                 *(f32 *)(var_v0 + 0x4C) = var_f0;
@@ -627,7 +627,7 @@ extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 // names a state block at object + 0x10, which func_87F0B1A4 receives with the
 // entry's position floats at offsets 0x48..0x50 (the second shifted by
 // -360.0f, priority 15). func_87F0B2F4 then randomizes the entry's rotation at
-// offset 0x42 from three LCG draws at func_8003570C, each scaled from [0,1)
+// offset 0x42 from three LCG draws at Math_NextLcg, each scaled from [0,1)
 // over 4294967296.0f to -45..45 degrees for the first two and -180..180
 // degrees for the third. func_87E03D80 above is the same walk with the fixed
 // angle table instead of the draws.
@@ -647,9 +647,9 @@ void func_87E03E48(void *arg0) {
             state = object + 0x10;
             func_87F0B1A4(state, node + 0x48, *(f32 *)(node + 0x48),
                 *(f32 *)(node + 0x4C) + -360.0f, *(f32 *)(node + 0x50), 0xF, 0x2000);
-            rand_x = func_8003570C();
-            rand_y = func_8003570C();
-            rand_z = func_8003570C();
+            rand_x = Math_NextLcg();
+            rand_y = Math_NextLcg();
+            rand_z = Math_NextLcg();
             func_87F0B2F4(state, node + 0x42, (((f32)rand_x / 4294967296.0f) * 90.0f) - 45.0f,
                 (((f32)rand_y / 4294967296.0f) * 90.0f) - 45.0f,
                 (((f32)rand_z / 4294967296.0f) * 360.0f) - 180.0f, 0xF, 0);

@@ -22,16 +22,16 @@ typedef struct unk_func_8004BAE8 {
 } unk_func_8004BAE8;
 
 /* Function prototypes */
-s32 func_8004B6E0(void);
-void * func_8004B7A4(s32 arg0);
-s32 func_8004B7E0(s32 arg0, Vec3f *arg1);
+s32 SpeciesModel_LoadTable(void);
+void * SpeciesModel_GetName(s32 arg0);
+s32 SpeciesModel_GetRotation(s32 arg0, Vec3f *arg1);
 f32 func_8004B888(s32 arg0);
 s32 func_8004B8E4(s32 arg0);
 s16 SpeciesTable_GetNicknameHueLimit(s32 arg0, s32 arg1);
 s32 SpeciesTable_GetShinyModelVariant(s32 arg0);
 Result_8004B9E0 SpeciesTable_GetShinyHueShift(s32 arg0);
 s32 func_8004BA34(s32 arg0);
-u8 * func_8004BA70(s32 arg0);
+u8 * PokeIcon_LoadPoseTable(s32 arg0);
 f32 func_8004BAE8(s32 arg0, s32 arg1);
 s16 func_8004BB58(s32 arg0, s32 arg1);
 s32 func_8004BBA8(s32 arg0, s32 arg1, Vec3f *arg2);

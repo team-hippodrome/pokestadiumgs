@@ -77,8 +77,8 @@ typedef struct { u32 raw0; u32 romStart; u32 total_size; u32 num_files; BinFile 
 
 /* Function prototypes */
 u16 Jpeg_ReadBigEndianU16(const u8 *arg0);
-void func_80003838(S1_JpegMarkerState4420 *arg0, u8 *arg1);
-void func_800039C8(S1_UnkStruct80001380 *arg0, void *arg1);
+void Jpeg_ParseStreamMarkers(S1_JpegMarkerState4420 *arg0, u8 *arg1);
+void Jpeg_InitializeDspTask(S1_UnkStruct80001380 *arg0, void *arg1);
 void func_80003A78(u8 *arg0, u8 *arg1, u8 *arg2);
 void Dma_InitializeCompletionQueue(void);
 void Dma_ReadChunks(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -86,21 +86,21 @@ s32 func_80003E84(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 Flash_EraseSector(s32 arg0);
 void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2);
 s32 func_800040C4(u8 *arg0);
-s32 func_800040D0(void *pool, void *src, PresJpegHeader *file, s32 side);
-u8 * func_800041E4(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3);
-u8 * func_80004254(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 arg4, s32 arg5);
-u8 * func_80004458(s32 arg0, u8 *arg1, u8 *arg2);
+s32 Jpeg_LoadDecodedImage(void *pool, void *src, PresJpegHeader *file, s32 side);
+u8 * Yay0_LoadDecompressedAsset(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3);
+u8 * Asset_CopyUncompressed(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 arg4, s32 arg5);
+u8 * Asset_LoadCompressedToPool(s32 arg0, u8 *arg1, u8 *arg2);
 u8 * Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
-void func_800046C0(u32 base_addr, u32 addr);
-void func_80004718(s32 arg0, u8 *arg1);
+void Fragment_FreeCallback(u32 base_addr, u32 addr);
+void Fragment_Register(s32 arg0, u8 *arg1);
 void func_800049B8(void);
 void func_80004B78(void);
 s32 BinArchive_GetCachedFile(BinArchive *archive, s32 file_number);
 
 
-void func_80003F74(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3);
-u8 * func_800042C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3);
-void func_800045E0(void *base_addr, u32 addr);
-void * func_80004B4C(s32 arg0, s32 arg1);
+void Dma_WriteChunks(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3);
+u8 * Asset_LoadCompressed(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3);
+void Memmap_ClearSegmentOnBlockFree(void *base_addr, u32 addr);
+void * BinArchive_GetFile(s32 arg0, s32 arg1);
 
 #endif // _4420_H_

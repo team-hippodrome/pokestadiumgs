@@ -15,8 +15,8 @@ extern s32 ModelAnim_IsFinished(u8 *);
 extern s32 func_8003EC54(u8 *);
 extern void func_87F02684(s32);
 extern s32 func_8620581C(s32, u8 *, u8 *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(u8 *, s16, s16, void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 extern s32 ModelAnim_HasCrossedFrame(u8 *, s16);
 extern void func_800277F0(u16, void *);
 extern u8 *func_87F025B8(u8 *, void (*)(void));
@@ -301,8 +301,8 @@ void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
 
     if (*(u32 *)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 24 + 474044) & 0x80000000) {
         if (D_87F119DC->unk_64 != 3) {
-            func_8003F1DC(((u8 *)D_87F119DC) + 36);
-            func_8003F114(((u8 *)D_87F119DC) + 36, 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
+            ModelRenderer_ClearDisplayObject(((u8 *)D_87F119DC) + 36);
+            Model_InitDisplayObject(((u8 *)D_87F119DC) + 36, 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
             func_8003F210(((u8 *)D_87F119DC) + 36, 3);
             *(s16 *)(((u8 *)D_87F119DC->unk_68) + 6) = 66;
             return;
@@ -329,8 +329,8 @@ void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
             return;
         }
         if (D_87F119DC->unk_64 != 4) {
-            func_8003F1DC(((u8 *)D_87F119DC) + 36);
-            func_8003F114(((u8 *)D_87F119DC) + 36, 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
+            ModelRenderer_ClearDisplayObject(((u8 *)D_87F119DC) + 36);
+            Model_InitDisplayObject(((u8 *)D_87F119DC) + 36, 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
             func_8003F210(((u8 *)D_87F119DC) + 36, 4);
             *(s16 *)(((u8 *)D_87F119DC->unk_68) + 6) = 116;
         }
@@ -384,8 +384,8 @@ void SceneModel_InitPlayers(void) {
         model = func_87F025B8((u8 *)D_8620E198 + 467556, callback);
         if (model != NULL) {
             work = model + 36;
-            func_8003F1DC(work);
-            func_8003F114(work, 0, -1, *(void **)((u8 *)D_8620E198 + player_index * 8 + 332));
+            ModelRenderer_ClearDisplayObject(work);
+            Model_InitDisplayObject(work, 0, -1, *(void **)((u8 *)D_8620E198 + player_index * 8 + 332));
             func_8003F210(work, 0);
             work = *(u8 **)(model + 32);
             scale = D_8620E198->unk_D8 * 0.31f;
@@ -427,7 +427,7 @@ void SceneModel_InitPlayers(void) {
 #include "3280.h"
 #include "4CC20.h"
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
-extern s32 func_8004E018(void *, s32, s32, ColorAdjustment);
+extern s32 ModelLibrary_BuildTintedModel(void *, s32, s32, ColorAdjustment);
 extern s32 func_8004DFEC(void *, s32, ColorAdjustment);
 extern void func_87F024F4(void *, void *, s32);
 
@@ -442,15 +442,15 @@ void func_86206508(void) {
     for (i = 0; i < 4; i++) {
         switch ((*(u8 **)(*(u8 **)(SCENE + 0xF4) + i * 0x6C0 + 0xC))[4]) {
             case 0xA2:
-                func_8004DDF4(0x8E);
+                ModelLibrary_Load(0x8E);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 for (j = 0; j < 2; j++) {
-                    ((s32 (*)[2])(SCENE + 0x14C))[i][j] = func_8004E018(pool, 0x8E, j, func_87F0AD50(*(s32 *)(SCENE + 0xF4), 3, i));
+                    ((s32 (*)[2])(SCENE + 0x14C))[i][j] = ModelLibrary_BuildTintedModel(pool, 0x8E, j, func_87F0AD50(*(s32 *)(SCENE + 0xF4), 3, i));
                 }
                 MainPool_FinalizeAllocation(pool);
                 break;
             case 0xCB:
-                func_8004DDF4(0xDF);
+                ModelLibrary_Load(0xDF);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 ((s32 (*)[2])(SCENE + 0x14C))[i][0] = func_8004DFEC(pool, 0xDF, func_87F0AD50(*(s32 *)(SCENE + 0xF4), 3, i));
                 ((s32 (*)[2])(SCENE + 0x14C))[i][1] = ((s32 (*)[2])(SCENE + 0x14C))[i][0];

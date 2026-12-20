@@ -34,7 +34,7 @@ void func_80042B20(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     if (arg1 != 0) {
         *arg3 = func_80064728(arg2);
         rec->flags |= 1;
-        func_8003F5AC(arg4, arg2);
+        Model_ComputeNicknameColorVariant(arg4, arg2);
     } else {
         *arg3 = arg2;
         rec->flags &= 0xFFFE;
@@ -50,7 +50,7 @@ void func_80042BB0(u16 *arg0) {
 
 extern void GeoCamera_SetViewport(void *, s16, s16, s16, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
-void func_80042BC0(u8 *arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4) {
+void ModelPreview_BuildScene(u8 *arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4) {
     s32 temp;
 
     temp = MainPool_AllocState(main_pool_get_available(), 0);
@@ -80,7 +80,7 @@ ModelPreviewState *ModelPreview_Create(void *resource, s32 width, s32 height) {
         state->image = (GfxImage *)func_800071A4(0, 2, width, height, 0);
         state->depth = func_800071A4(0, 2, width, height, 1);
         GfxImage_AttachDepthBuffer((u8 *)state->image, state->depth);
-        func_80042BC0((u8 *)state, 0, 0, width, height);
+        ModelPreview_BuildScene((u8 *)state, 0, 0, width, height);
         func_80042B14(state->selection);
     }
     return state;
@@ -92,9 +92,9 @@ s32 func_80042D74(u8 *arg0, s32 arg1) { s32 result = 0; if (arg0 != NULL) { ((Mo
 
 extern s32 func_80064728(u8 *);
 extern f32 func_8004B888(s32);
-extern s32 func_8004B7E0(s32, Vec3f *);
-extern void func_8003F1DC(S1_unk_D_86002F58_004_000 *);
-extern void func_8003F114(S1_unk_D_86002F58_004_000 *, s16, s16, void *);
+extern s32 SpeciesModel_GetRotation(s32, Vec3f *);
+extern void ModelRenderer_ClearDisplayObject(S1_unk_D_86002F58_004_000 *);
+extern void Model_InitDisplayObject(S1_unk_D_86002F58_004_000 *, s16, s16, void *);
 extern s32 SceneObject_SetModelVariant(S1_unk_D_86002F58_004_000 *, s32, u16);
 extern s32 ModelAnim_SetResourceAnimation(SceneLoadContext *, S1_unk_D_86002F58_004_000 *, s32);
 // Resolve the pending record/species selection into the preview display object.
@@ -114,10 +114,10 @@ void ModelPreview_RefreshSelection(void *state) {
     ((ModelPreviewState *)state)->rotationStep = 256;
     ((ModelPreviewState *)state)->countdown = 0;
     ((ModelPreviewState *)state)->scale = func_8004B888(species);
-    func_8004B7E0(species, (Vec3f *)((u8 *)((ModelPreviewState *)state)->model + 0x24));
+    SpeciesModel_GetRotation(species, (Vec3f *)((u8 *)((ModelPreviewState *)state)->model + 0x24));
     *(Vec3s *)((u8 *)((ModelPreviewState *)state)->model + 0x1E) = D_800948DC;
-    func_8003F1DC(((ModelPreviewState *)state)->model);
-    func_8003F114((u8 *)((ModelPreviewState *)state)->model, 0, (s16)species, ((PreviewResourceView *)((ModelPreviewState *)state)->resource)->model->models[0]);
+    ModelRenderer_ClearDisplayObject(((ModelPreviewState *)state)->model);
+    Model_InitDisplayObject((u8 *)((ModelPreviewState *)state)->model, 0, (s16)species, ((PreviewResourceView *)((ModelPreviewState *)state)->resource)->model->models[0]);
     SceneObject_SetModelVariant(((ModelPreviewState *)state)->model, species, variant);
     ModelAnim_SetResourceAnimation((SceneLoadContext *)((ModelPreviewState *)state)->resource, ((ModelPreviewState *)state)->model, 1);
     ((u8 *)((ModelPreviewState *)state)->model)[2] &= ~0x40;
@@ -125,8 +125,8 @@ void ModelPreview_RefreshSelection(void *state) {
     func_80042BB0((u16 *)selection);
 }
 
-extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
-extern void func_800428F8(s32);
+extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, Func80041FA0State, s32);
+extern void PokeIcon_WaitFrameLoad(s32);
 s32 ModelPreview_SetSelection(u8 *root, s32 from_record, s32 value, s32 load) {
     s32 result = 0;
     s32 species;
@@ -138,16 +138,16 @@ s32 ModelPreview_SetSelection(u8 *root, s32 from_record, s32 value, s32 load) {
         variant = 0;
         func_80042B20((u8 *)selection, from_record, value, &species, &adjustment.word);
         if (from_record != 0) {
-            variant = func_8006456C(((unk_func_80042D94 *)value)->unk_16);
+            variant = Pokemon_IsShinyDvs(((unk_func_80042D94 *)value)->unk_16);
         }
         if (load != 0) {
-            result = func_80041FD0((s32)((ModelPreviewState *)root)->resource, (u16)species, adjustment, variant);
+            result = PokeIcon_RequestFrameLoadWithVariant((s32)((ModelPreviewState *)root)->resource, (u16)species, adjustment, variant);
         } else {
             result = 1;
         }
         if (((ModelPreviewState *)root)->flags & 0x100) {
             if (load != 0) {
-                func_800428F8((s32)((ModelPreviewState *)root)->resource);
+                PokeIcon_WaitFrameLoad((s32)((ModelPreviewState *)root)->resource);
             }
             ModelPreview_RefreshSelection(root);
         }
@@ -155,13 +155,13 @@ s32 ModelPreview_SetSelection(u8 *root, s32 from_record, s32 value, s32 load) {
     return result;
 }
 
-void func_80042F94(void* arg0, void* arg1) {
+void ModelPreview_SetPokemon(void* arg0, void* arg1) {
     ModelPreview_SetSelection(arg0, 1, arg1, 1);
 }
 
 // Return the model-selection load status consumed by the preview browser.
 //@src/fragments/32/fragment32_1B1330.c
-s32 func_80042FBC(void *state, s32 species) {
+s32 ModelPreview_SetSpecies(void *state, s32 species) {
     return ModelPreview_SetSelection(state, 0, species, 1);
 }
 
@@ -181,10 +181,10 @@ s32 ModelPreview_TryCopySelection(PreviewSelectionView *dest, PreviewSelectionVi
     return result;
 }
 
-extern s32 func_800427B8();
+extern s32 PokeIcon_PollFrameLoad();
 s32 func_80043064(u8 *arg0) {
     s32 result = 0;
-    if (func_800427B8(((ModelPreviewState *)arg0)->resource, arg0) != 0) {
+    if (PokeIcon_PollFrameLoad(((ModelPreviewState *)arg0)->resource, arg0) != 0) {
         result = ((PreviewResourceView *)((ModelPreviewState *)arg0)->resource)->model->unk_00;
         ModelPreview_RefreshSelection((ModelPreviewState *)arg0);
     }
@@ -258,7 +258,7 @@ void ModelPreview_ApplyEditControls(ModelPreviewState *state) {
  * Reads buttonsHeld from D_80087200 and nudges arg1 (Vec3s) by 0x400 per held direction. arg0 == 0
  * selects buttons 0x800 (+x), 0x400 (-x), 0x200 (+y) and 0x100 (-y); any other arg0 selects 8, 4, 2
  * and 1 for the same four directions. Returns 1 if any of the four buttons was held, otherwise 0.
- * Called by func_80043500 (same file).
+ * Called by ModelPreview_Update (same file).
  */
 s32 func_8004335C(s32 arg0, u8 *arg1) {
     s32 var_a0;
@@ -299,7 +299,7 @@ s32 func_8004335C(s32 arg0, u8 *arg1) {
 }
 
 /*
- * Stub that ignores arg0 and returns 0. Called by func_80043500 (same file).
+ * Stub that ignores arg0 and returns 0. Called by ModelPreview_Update (same file).
  */
 s32 func_80043444(u8 *arg0) { return 0; }
 
@@ -326,7 +326,7 @@ void ModelPreview_UpdateAutoRotation(u8 *state) {
 
 extern s32 func_8004335C();
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-void func_80043500(u8 *arg0) {
+void ModelPreview_Update(u8 *arg0) {
     s32 result;
     u16 flags;
     s16 countdown;
@@ -359,7 +359,7 @@ void func_80043500(u8 *arg0) {
 }
 
 extern void GfxImage_ClearDepthRectangle();
-void func_800435D4(u8 *arg0) {
+void ModelPreview_ClearImage(u8 *arg0) {
     ModelPreviewState *state = (ModelPreviewState *)arg0;
     void (*callback)();
     callback = (void (*)())state->callback;
@@ -373,14 +373,14 @@ void func_800435D4(u8 *arg0) {
     }
 }
 
-extern void func_80043500();
-extern void func_800435D4();
-s32 func_80043678(u8 *arg0) {
+extern void ModelPreview_Update();
+extern void ModelPreview_ClearImage();
+s32 ModelPreview_Render(u8 *arg0) {
     ModelPreviewState *state = (ModelPreviewState *)arg0;
 
-    func_80043500(state);
+    ModelPreview_Update(state);
     GfxImage_SetRenderTarget(&D_800D0510, state->image);
-    func_800435D4(state);
+    ModelPreview_ClearImage(state);
     GeoRender_AdvanceFrameCounter();
     Geo_RenderRootNode((u8 *)state->layout);
     return (s32)state->image->img_p;

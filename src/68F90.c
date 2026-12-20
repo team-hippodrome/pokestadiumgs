@@ -56,12 +56,12 @@ void func_80068390(s32 arg0) {
     BattleSetup_SetRoom(var_a2);
 }
 extern s32 BattleSetup_GetModeCode(void);
-extern s32 func_8006A424(void);
-extern void func_80055948(s32);
+extern s32 BattleSetup_GetRoom(void);
+extern void Save_EnsureBankLoaded(s32);
 extern void func_8006249C(void *, s32, u8 *);
 /*
  * If the flag byte at unk_423 of the scene sub-context (SceneContext68F90 unk_20) is nonzero, stores BattleSetup_GetModeCode and
- * func_8006A424 in unk_488 and unk_48A, loads asset 0x1A through func_8006218C, runs func_8006249C and func_80062304, and
+ * BattleSetup_GetRoom in unk_488 and unk_48A, loads asset 0x1A through Deck_Open, runs func_8006249C and Deck_Close, and
  * returns 1. Otherwise returns 0.
  * Called by func_800684F0 (same file).
  */
@@ -75,44 +75,44 @@ s32 func_80068464(u8 *arg0) {
     result = 0;
     if (temp_s0->unk_423 != 0) {
         temp_s0->unk_488 = BattleSetup_GetModeCode();
-        temp_s0->unk_48A = func_8006A424();
-        func_80055948(3);
-        temp_v0 = func_8006218C(0x1A, 0, 0, 1);
+        temp_s0->unk_48A = BattleSetup_GetRoom();
+        Save_EnsureBankLoaded(3);
+        temp_v0 = Deck_Open(0x1A, 0, 0, 1);
         sp24 = temp_v0;
         func_8006249C(temp_s0, 1, temp_v0);
-        func_80062304(sp24);
-        func_80055028();
+        Deck_Close(sp24);
+        Save_FlushDirtyBanks();
         result = 1;
     }
     return result;
 }
 
 extern SceneContext68F90 *BattleScene_ResetParticipantModelFlags(s32);
-extern SceneSub68F90 *func_8006A278(void);
+extern SceneSub68F90 *BattleSetup_CreateEventBattleBlock(void);
 extern void func_8006B790(s32);
-extern void func_8006B428(s32, s32);
+extern void BattleSetup_LoadTeamEntrySides(s32, s32);
 extern s32 BattleSetup_GetModeCode(void);
-extern s32 func_8006A424(void);
+extern s32 BattleSetup_GetRoom(void);
 extern s32 BattleSetup_IsRound2(void);
-extern s32 func_8006A600(s32, s32, s32);
+extern s32 BattleSetup_GetRulesForRoom(s32, s32, s32);
 extern s32 BattleSetup_SetRules(s32);
-extern s32 func_8006A4AC(void *);
+extern s32 BattleSetup_SetCustomRules(void *);
 extern s32 func_8006ABD8(void *);
 extern s32 func_8006AC28(s32);
 extern s32 func_8006A2EC(void);
-extern s32 func_8006A48C(void);
+extern s32 BattleSetup_GetRules(void);
 extern s32 func_8006A51C(s32);
-extern s32 func_8006AEB4(void);
+extern s32 BattleSetup_GetStage(void);
 extern s32 BattleSetup_SetTrainerIndex(s16);
 extern s32 BattleSetup_SetBattleCount(s16);
-extern s32 func_8006AC70(void);
+extern s32 BattleSetup_GetBattleIndex(void);
 extern s32 BattleSetup_GetStageForRoom(s32, s32, s32);
 extern s32 BattleSetup_SetStage(s32);
-extern void *func_8006C9F4(void);
+extern void *BattleSetup_AllocZeroedBlock(void);
 extern s32 func_8006C58C(void);
-extern void *func_8006BAC4(void);
+extern void *BattleSetup_BuildOrderSelectArgs(void);
 extern s32 func_8006C644(void);
-extern void *func_8006C664(void);
+extern void *BattleSetup_BuildBattleArgs(void);
 extern void func_800355E4(s32);
 extern void *Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
@@ -143,7 +143,7 @@ void func_800684F0(void) {
     state = 7;
     main_pool_push_state(0x62747063);
     context = BattleScene_ResetParticipantModelFlags(0);
-    func_8006A278();
+    BattleSetup_CreateEventBattleBlock();
     func_8006B790(1);
     do {
         main_pool_push_state(0x62746C70);
@@ -154,7 +154,7 @@ void func_800684F0(void) {
             if (context->unk_34 != NULL) {
                 fragment_a = (((u32)D_81700000 & 0x0FF00000) >> 20) - 16;
                 fragment_b = (((u32)D_81600000 & 0x0FF00000) >> 20) - 16;
-                ((SceneSub68F90 *)context->unk_34)->unk_00 = (s32)func_8006C9F4();
+                ((SceneSub68F90 *)context->unk_34)->unk_00 = (s32)BattleSetup_AllocZeroedBlock();
                 Fragment_Load(fragment_a, fragment18_ROM_START, fragment19_ROM_START);
                 Fragment_Load(fragment_b, fragment11_ROM_START, fragment12_ROM_START);
                 mode = Fragment_LoadAndCall((((u32)D_82B00000 & 0x0FF00000) >> 20) - 16,
@@ -166,15 +166,15 @@ void func_800684F0(void) {
                     func_80068390(mode);
                     if ((BattleSetup_GetModeCode() & 0xFF) != 0x10) {
                         temp_s1 = BattleSetup_GetModeCode() & 0xFFFF;
-                        temp_s0 = func_8006A424();
-                        BattleSetup_SetRules(func_8006A600(temp_s1 & 0xFFFF, temp_s0, BattleSetup_IsRound2()));
+                        temp_s0 = BattleSetup_GetRoom();
+                        BattleSetup_SetRules(BattleSetup_GetRulesForRoom(temp_s1 & 0xFFFF, temp_s0, BattleSetup_IsRound2()));
                     } else {
-                        func_8006A4AC((u8 *)context->unk_34 + 0xC);
+                        BattleSetup_SetCustomRules((u8 *)context->unk_34 + 0xC);
                     }
                     func_8006ABD8(&config);
                     func_8006AC28(0);
                 }
-                func_8006B428(*(s32 *)context->unk_34, (BattleSetup_GetModeCode() & 0xFF) != 2);
+                BattleSetup_LoadTeamEntrySides(*(s32 *)context->unk_34, (BattleSetup_GetModeCode() & 0xFF) != 2);
                 *(s32 *)context->unk_34 = 0;
             } else {
                 state = 0;
@@ -190,12 +190,12 @@ void func_800684F0(void) {
                 BattleSetup_SetTrainerIndex(context->unk_2C->unk_88);
                 BattleSetup_SetBattleCount(context->unk_2C->unk_8A);
                 temp_s1 = BattleSetup_GetModeCode() & 0xFFFF;
-                temp_s0 = func_8006A424();
-                BattleSetup_SetStage(BattleSetup_GetStageForRoom(temp_s1 & 0xFFFF, temp_s0, func_8006AC70()));
+                temp_s0 = BattleSetup_GetRoom();
+                BattleSetup_SetStage(BattleSetup_GetStageForRoom(temp_s1 & 0xFFFF, temp_s0, BattleSetup_GetBattleIndex()));
             }
             break;
         case 5: {
-            void *selected = func_8006BAC4();
+            void *selected = BattleSetup_BuildOrderSelectArgs();
             if (selected != NULL) {
                 Fragment_Load((((u32)D_84200000 & 0x0FF00000) >> 20) - 16, fragment80_ROM_START, fragment81_ROM_START);
                 fragment_b = (((u32)D_81600000 & 0x0FF00000) >> 20) - 16;
@@ -217,14 +217,14 @@ void func_800684F0(void) {
                 context->unk_1C->unk_9C1 = 0;
             }
             state = 8;
-            func_80026938((u16) func_8006AEB4());
-            Audio_SetModeBlocking(8, func_8006A51C(func_8006A48C()), 0xB);
+            func_80026938((u16) BattleSetup_GetStage());
+            Audio_SetModeBlocking(8, func_8006A51C(BattleSetup_GetRules()), 0xB);
             func_800355E4(0x5A);
             fragment_a = (((u32)D_81100000 & 0x0FF00000) >> 20) - 16;
             Fragment_Load(fragment_a, fragment27_ROM_START, fragment28_ROM_START);
             fragment_b = (((u32)D_84100000 & 0x0FF00000) >> 20) - 16;
-            value = func_8006AEB4();
-            Fragment_LoadAndCall(fragment_b, fragment79_ROM_START, fragment80_ROM_START, value, (u32)func_8006C664());
+            value = BattleSetup_GetStage();
+            Fragment_LoadAndCall(fragment_b, fragment79_ROM_START, fragment80_ROM_START, value, (u32)BattleSetup_BuildBattleArgs());
             func_80068464((u8 *)context);
             break;
         case 8:

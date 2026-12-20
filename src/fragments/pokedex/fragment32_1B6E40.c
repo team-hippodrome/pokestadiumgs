@@ -42,7 +42,7 @@ void func_88305B84(void) {
     unk_func_88305CA8 *node;
     s32 i;
 
-    if (func_80001FF0() == 60) {
+    if (Display_GetRefreshRate() == 60) {
         sAnimState.frames = 8;
     } else {
         sAnimState.frames = 6;
@@ -420,8 +420,8 @@ void func_883067C4(s32 arg0) {
             out = D_88601898;
             for (i = 1; i != 0xFC; i++) {
                 if (func_886000F0(i) >= 2) {
-                    ids[0] = func_8006397C(i);
-                    ids[1] = func_800639C0(i);
+                    ids[0] = Pokemon_GetType1(i);
+                    ids[1] = Pokemon_GetType2(i);
                     if (D_88601895 == 0 || bytes[0] == bytes[1]) {
                         match = (bytes[0] == ids[0]) || (bytes[0] == ids[1]);
                     } else {
@@ -439,8 +439,8 @@ void func_883067C4(s32 arg0) {
         if (sPokedexResultCount != 0) {
             D_8860189C = D_88601890 + 0x248;
             func_88001C6C(D_8860189C, sPokedexResultCount, 7, 0x40, 30, 15,
-                          (s32)(720.0f / func_80001FF0() +
-                                ((720.0f / func_80001FF0() > 0.0f) ? 0.5f : -0.5f)),
+                          (s32)(720.0f / Display_GetRefreshRate() +
+                                ((720.0f / Display_GetRefreshRate() > 0.0f) ? 0.5f : -0.5f)),
                           42, 42, 0xF00, 70);
         }
     }
@@ -464,7 +464,7 @@ void func_88306B24(void) {
 
     D_8860189C = D_88006880;
     func_88001C6C(D_8860189C, sPokedexResultCount, 7, 0x40, 30, 15,
-                  (s32)(720.0f / func_80001FF0() + ((720.0f / func_80001FF0() > 0.0f) ? 0.5f : -0.5f)),
+                  (s32)(720.0f / Display_GetRefreshRate() + ((720.0f / Display_GetRefreshRate() > 0.0f) ? 0.5f : -0.5f)),
                   42, 42, 0xF00, 70);
     D_88601898 = Util_Malloc(0x3EC);
     D_88601894[0] = D_88601894[1] = 0;

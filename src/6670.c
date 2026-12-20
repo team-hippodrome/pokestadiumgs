@@ -13,7 +13,7 @@ ControllerState D_800CE060[4];
 extern u8 D_800CE118;
 
 // Clears the four controller records and, for each port bit set in D_800CE118
-// by func_8000644C, stores the 1-based port number and that port's
+// by Cont_SetupControllers, stores the 1-based port number and that port's
 // OSContStatus/OSContPad slots. IDO unrolls the second loop.
 void func_80005A70(void) {
     ControllerState *controller;
@@ -63,7 +63,7 @@ void func_80005CA4(ControllerState *arg0) {
 extern void Cont_BlockEepromQueue(void);
 void Cont_StartReadInputs(void) { Cont_BlockEepromQueue(); osContStartReadData(&D_800CE100); }
 
-/* mkdraft:func_80005F0C begin */
+/* mkdraft:Cont_ReadInputs begin */
 extern s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 extern s32 func_80077424(OSContPad *);
 
@@ -74,7 +74,7 @@ extern s32 func_80077424(OSContPad *);
 // previous held state before func_80005CA4 handles repeat.
 
 
-void func_80005F0C(void) {
+void Cont_ReadInputs(void) {
     ControllerState *cont = D_800CE060;
     s32 i;
     u16 button;
@@ -121,7 +121,7 @@ void func_80005F0C(void) {
     }
     GbPak_PollConnection();
 }
-/* mkdraft:func_80005F0C end */
+/* mkdraft:Cont_ReadInputs end */
 
 extern u8 D_800CE118; u8 func_800060E8(void) { return D_800CE118; }
 
@@ -129,11 +129,11 @@ void func_800060F4(s16 arg0, s16 arg1) { extern s16 D_80087210; extern s16 D_800
 
 extern s16 D_80087210; extern s16 D_80087214; void func_8000612C(void) { D_80087210 = 10; D_80087214 = 2; }
 
-void func_80006148(ControllerState *arg0) { arg0->flags |= 1; }
+void Cont_EnableStickAsDpad(ControllerState *arg0) { arg0->flags |= 1; }
 
 
-/* mkdraft:func_80006158 begin */
-void func_80006158(void) {
+/* mkdraft:Cont_ResetInputModes begin */
+void Cont_ResetInputModes(void) {
     s32 i;
 
     func_8000612C();
@@ -141,7 +141,7 @@ void func_80006158(void) {
         D_800CE060[i].flags &= ~1;
     }
 }
-/* mkdraft:func_80006158 end */
+/* mkdraft:Cont_ResetInputModes end */
 
 /*
  * Returns 1 when the controller's status type, masked with 0x1F07, equals CONT_TYPE_NORMAL; otherwise 0.
@@ -177,7 +177,7 @@ s32 func_800061EC(void) {
 
 extern u8 D_800CE119; s32 func_80006230(void) { return D_800CE119 != 0; }
 
-s32 func_80006240(u8 *buffer, u32 size, s32 inaddr) {
+s32 Cont_AttemptReadEeprom(u8 *buffer, u32 size, s32 inaddr) {
     s32 result = 1;
     if (D_800CE119) {
         s32 i = 4;
@@ -193,7 +193,7 @@ s32 func_80006240(u8 *buffer, u32 size, s32 inaddr) {
     return result;
 }
 
-s32 func_800062F8(u8 *buffer, u32 size, s32 inaddr) {
+s32 Cont_AttemptWriteEeprom(u8 *buffer, u32 size, s32 inaddr) {
     s32 result = 1;
     if (D_800CE119) {
         s32 i = 4;
@@ -220,7 +220,7 @@ extern void osSetEventMesg(OSEvent, OSMesgQueue *, OSMesg);
 extern s32 osContInit(OSMesgQueue *, u8 *, OSContStatus *);
 extern s32 osEepromProbe(OSMesgQueue *);
 
-u8 func_8000644C(void)
+u8 Cont_SetupControllers(void)
 {
   OSContStatus *new_var2;
   OSContStatus *var_a0;

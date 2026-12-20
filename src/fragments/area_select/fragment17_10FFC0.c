@@ -62,8 +62,8 @@ void AreaSelect_InitGbParticle(AreaSelectGbParticle *arg0, s32 arg1, s32 arg2) {
     arg0->unkA = (s16)(s32)(D_80087E50[index] * radius + (f32)arg2);
 }
 
-extern s32 func_8004C990();
-extern s32 func_8004D1FC(u8 *);
+extern s32 ResourceManager_GetTexture();
+extern s32 Texture_LoadBlock(u8 *);
 /* Increments the age of every active Gen 1 sparkle particle in a port's 30-slot pool and deactivates particles once age reaches 10 frames. */
 void AreaSelect_UpdateGbParticles(u8 *arg0) {
     s32 i;
@@ -93,10 +93,10 @@ void AreaSelect_DrawGbParticles(void *arg0, u16 arg1) {
     s32 i;
     u16 *texture;
     AreaSelectGbParticle *particle;
-    texture = (u16 *)func_8004C990(147, 0);
+    texture = (u16 *)ResourceManager_GetTexture(147, 0);
     AreaSelect_GetGen1GlowColor(color, arg1);
     gSPDisplayList(D_800D0510++, sGbParticleSetupDL);
-    func_8004D1FC((u8 *)texture);
+    Texture_LoadBlock((u8 *)texture);
     cursor = arg0;
     for (i = 0; i < 30; i++) {
         particle = (AreaSelectGbParticle *)((u8 *)arg0 + 36) + i;
@@ -154,12 +154,12 @@ s32 AreaSelect_AreGbParticlesFinished(void) {
 }
 /* mkdraft:AreaSelect_AreGbParticlesFinished end */
 
-extern s32 func_8004C8C0(s32);
+extern s32 ResourceManager_LoadTextureFile(s32);
 /* Zeroes the 4-port Gen 1 glow/particle array (0x630 bytes at sGbGlowEffects) and preloads texture archives 0x95 (149, glow halo) and 0x93 (147, sparkle). */
 void AreaSelect_InitGbGlowSystem(void) {
     _bzero(&sGbGlowEffects, 0x630);
-    func_8004C8C0(0x95);
-    func_8004C8C0(0x93);
+    ResourceManager_LoadTextureFile(0x95);
+    ResourceManager_LoadTextureFile(0x93);
 }
 
 /* Returns 1 if the low byte game ID is 1, 2, 3, or 4 (Pokemon Red, Green, Blue, or Yellow), else 0. */
@@ -245,9 +245,9 @@ s32 AreaSelect_UpdateGbGlow(struct AreaSelectGbGlowRecord *arg0, s32 x, s32 y, u
     return value;
 }
 
-extern s32 func_8004C990();
-extern u8 *func_8004CA60(u8 *);
-extern void func_800459AC(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 ResourceManager_GetTexture();
+extern u8 *Texture_GetData(u8 *);
+extern void Gfx_LoadTextureBlock(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 /* 0x10 and 0x14 are typed f32 because those two words hold float bit
    patterns: AreaSelect_StartGbIdleGlow stores 1.5f at 0x10 through a cast, and AreaSelect_StartGbBurstGlow
@@ -255,7 +255,7 @@ extern void func_800459AC(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32
    word to AreaSelect_DrawGbGlowHalo's f32 parameter without an int-to-float conversion, which
    is the target's plain `lw a2,0x10(s0)`. */
 
-/* Image header returned by func_8004C990 for the 0x95 archive entry. */
+/* Image header returned by ResourceManager_GetTexture for the 0x95 archive entry. */
 
 /* Draws the soft radial glow halo texture (archive 0x95 entry 1) centered behind a Gen 1 cartridge using the Gen 1 RGB tint and current alpha. */
 void AreaSelect_DrawGbGlowHalo(s32 arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4) {
@@ -266,7 +266,7 @@ void AreaSelect_DrawGbGlowHalo(s32 arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4)
     s32 dtdy;
     u8 color[3];
 
-    sprite = (AreaSelectTextureHeaderShort *)func_8004C990(0x95, 1);
+    sprite = (AreaSelectTextureHeaderShort *)ResourceManager_GetTexture(0x95, 1);
     dsdx = (s32)((1024.0f / arg2 > 0.0f ? 0.5f : -0.5f) + 1024.0f / arg2);
     dtdy = dsdx;
     if (AreaSelect_GetGen1GlowColor(color, (u16)arg4) != 0) {
@@ -276,7 +276,7 @@ void AreaSelect_DrawGbGlowHalo(s32 arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4)
         gDPSetColor(D_800D0510++, G_SETENVCOLOR,
                     (_SHIFTL(color[1], 16, 8) | _SHIFTL(color[2], 8, 8) | _SHIFTL(color[0], 24, 8) |
                      _SHIFTL(arg3, 0, 8)));
-        func_800459AC(func_8004CA60((u8 *)sprite), sprite->format, sprite->size, sprite->width,
+        Gfx_LoadTextureBlock(Texture_GetData((u8 *)sprite), sprite->format, sprite->size, sprite->width,
                       sprite->height, 1, 0, 1, 1, 5, 5, 0, 0);
         GfxRect_DrawTextured((s16)(arg0 - width / 2), (s16)(arg1 - height / 2), (s16)width,
                              (s16)height, 0, 0, dsdx, dtdy, 0);
@@ -330,7 +330,7 @@ s32 AreaSelect_IsGbPortVisible(void *arg0) {
 
 // Game Boy save entry per controller port, 0x14 bytes each; AreaSelect_ScanGbPorts fills them.
 extern u8 func_800060E8(void);
-extern void func_8005D9E0(s32, void *);
+extern void GbSave_GetTrainerIdAndName(s32, void *);
 extern u8 func_8005D8CC(s32);
 extern u8 func_8005D92C(s32);
 extern u8 func_8005D948(s32);
@@ -338,7 +338,7 @@ extern s32 func_8005DDD4(s32);
 
 // Same code as Pokemon Stadium's TransferPak_ScanAllPorts
 // (src/fragments/transfer_pak_select/transfer_pak_select.c), refreshing the four
-// entries at sGbPortEntries from func_8005D9E0's buffer and the per-port getters; GS also
+// entries at sGbPortEntries from GbSave_GetTrainerIdAndName's buffer and the per-port getters; GS also
 // stores AreaSelect_GetGbPortStatus's status and returns how many entries AreaSelect_IsGbPortVisible accepts.
 /* Polls all 4 controller ports via func_800060E8 and Transfer Pak getters into sGbPortEntries[4], copies trainer ID and name, classifies status, and returns the count of visible cartridge ports. */
 s32 AreaSelect_ScanGbPorts(void) {
@@ -356,7 +356,7 @@ s32 AreaSelect_ScanGbPorts(void) {
 
     for (i = 0; i < 4; i++) {
         entry = (AreaSelectGbPortEntry *)(sGbPortEntries + i * 0x14);
-        func_8005D9E0(i, &buffer);
+        GbSave_GetTrainerIdAndName(i, &buffer);
         entry->saveState = func_8005D8CC(i);
         entry->gameId = func_8005D92C(i);
         entry->partyCount = func_8005D948(i);
@@ -637,7 +637,7 @@ s32 AreaSelect_UpdateWindowMorph(u8 *arg0) {
     return 1;
 }
 
-s32 func_8004C990();
+s32 ResourceManager_GetTexture();
 /* UI callback for 'N64L' (0) and 'N64R' (1) console sprites. Init saves base positions and hides 'N64R'; update applies the exit Y offset and hides when <= -480. */
 s32 AreaSelect_N64ConsoleNodeCb(s32 arg0, u8 *arg1) {
     s32 sp18;
@@ -650,7 +650,7 @@ s32 AreaSelect_N64ConsoleNodeCb(s32 arg0, u8 *arg1) {
         if (temp_v1 == 0) {
             arg1[1] |= 4;
             sp18 = temp_v1;
-            func_8004C990(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26), arg1);
+            ResourceManager_GetTexture(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26), arg1);
         } else {
             *(u16 *)(arg1 + 2) &= 0xFFFD;
         }
@@ -676,12 +676,12 @@ s32 AreaSelect_N64ConsoleNodeCb(s32 arg0, u8 *arg1) {
 
 extern void *Gfx_AllocDisplayList(s32);
 extern Mtx D_80094890;
-extern s32 func_8004D1FC(u8 *);
+extern s32 Texture_LoadBlock(u8 *);
 
 // Draws a textured band from (x0, y0) to (x1, y1) in an orthographic screen projection: a
 // quad whose top edge spans x0 - 3 .. x0 + 4 at row y0 and bottom edge x1 - 3 .. x1 + 4 at
 // row y1 (texture s 0..224, t 2048..0), white vertices, decal RGBA combine and translucent
-// surface mode, textured with the image func_8004C990(14, 1) returns. The projection setup
+// surface mode, textured with the image ResourceManager_GetTexture(14, 1) returns. The projection setup
 // and vertex order follow func_88100C80's gradient quad.
 //@src/fragments/30/fragment30_16D4F0.c
 
@@ -721,7 +721,7 @@ void AreaSelect_DrawControllerCord(s32 x0, s32 y0, s32 x1, s32 y1) {
     gSPMatrix(D_800D0510++, (u32)matrix & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
     gSPMatrix(D_800D0510++, (u32)&D_80094890 & 0x1FFFFFFF,
               G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-    func_8004D1FC((u8 *)func_8004C990(14, 1));
+    Texture_LoadBlock((u8 *)ResourceManager_GetTexture(14, 1));
     gSPVertex(D_800D0510++, (u32)vertices & 0x1FFFFFFF, 4, 0);
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
@@ -886,7 +886,7 @@ s32 AreaSelect_GetCartSpriteIdx(s32 arg0, s32 arg1) {
     return sp1C;
 }
 
-extern s32 func_8004D150(s32, s32, s32, s32, s32, s32);
+extern s32 Texture_DrawFlipped(s32, s32, s32, s32, s32, s32);
 extern s32 AreaSelect_UpdateGbGlow(AreaSelectGbGlowRecord *, s32, s32, u8, s32);
 
 /* UI callback for 'GBU1..4' (front, i) and 'GBD1..4' (back, i+0x80) cartridge layers. Selects active layer via showFront, updates/draws Gen 1 glow, and draws the cart with white-flash DL sGbCartFlashSetupDL. */
@@ -953,7 +953,7 @@ s32 AreaSelect_GbCartridgeNodeCb(s32 arg0, u8 *arg1)
       if (AreaSelect_IsGbPortVisible(entry) != 0)
       {
         p = ((u8 *) (&sGbPortAnims)) + (index * 0x3C);
-        result = func_8004C990(*((u16 *) (arg1 + 0x24)), *((u16 *) (arg1 + 0x26)), (u8 *) var_a2);
+        result = ResourceManager_GetTexture(*((u16 *) (arg1 + 0x24)), *((u16 *) (arg1 + 0x26)), (u8 *) var_a2);
         *((s16 *) (arg1 + 8)) = (*((s16 *) (p + 0x20))) + (*((s16 *) (p + 0x38)));
         *((s16 *) (arg1 + 0xA)) = (*((s16 *) (p + 0x22))) + (*((s16 *) (p + 0x3A)));
         if (var_a2 != 0)
@@ -997,7 +997,7 @@ s32 AreaSelect_GbCartridgeNodeCb(s32 arg0, u8 *arg1)
             {
               var_t0 = 1;
             }
-            func_8004D150(*((s16 *) (arg1 + 8)), *((s16 *) (arg1 + 0xA)), result, 0, var_t0, 0);
+            Texture_DrawFlipped(*((s16 *) (arg1 + 8)), *((s16 *) (arg1 + 0xA)), result, 0, var_t0, 0);
           }
         }
       }
@@ -1023,7 +1023,7 @@ s32 AreaSelect_ControllerPlugNodeCb(s32 arg0, u8 *arg1) {
                 temp_v0 = (u8 *)&sGbPortAnims + (temp_v1 * 0x3C);
                 sp1C = temp_v0;
                 sp30 = temp_v1;
-                func_800504BC((s16 *)((u8 *)temp_v0 + 0x30));
+                UiTree_GetDrawOrigin((s16 *)((u8 *)temp_v0 + 0x30));
                 *(s16 *)((u8 *)temp_v0 + 0x30) = *(s16 *)((u8 *)arg1 + 8) + *(s16 *)((u8 *)temp_v0 + 0x30) + 9;
                 *(s16 *)((u8 *)temp_v0 + 0x32) = *(s16 *)((u8 *)arg1 + 0xA) + *(s16 *)((u8 *)temp_v0 + 0x32) + 0xE;
                 if (sGbExitMinY < *(s16 *)(sN64ConsoleOffsetY + (sp30 * 4))) {
@@ -1184,7 +1184,7 @@ s32 AreaSelect_MessageTextNodeCb(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern u8 *func_8004C874(s32, s32);
+extern u8 *Text_GetString(s32, s32);
 extern void func_8004C54C(s32, void *);
 /* UI callback for 'NAM0'..'NAM3' trainer name labels. Binds dynamic text slot 0x15 to the port's trainer name (status 0/3) or '???' (status 4/5); visible while sGbCheckUiFlags & 0x8. */
 s32 AreaSelect_TrainerNameNodeCb(s32 arg0, u8 *arg1) {
@@ -1206,7 +1206,7 @@ s32 AreaSelect_TrainerNameNodeCb(s32 arg0, u8 *arg1) {
                     break;
                 case 4:
                 case 5:
-                    data = func_8004C874(0x17, 0x40);
+                    data = Text_GetString(0x17, 0x40);
                     break;
             }
             if (data != NULL) {
@@ -1226,7 +1226,7 @@ s32 AreaSelect_TrainerNameNodeCb(s32 arg0, u8 *arg1) {
 
 int sprintf(char *, const char *, ...);
 extern void func_8004C54C(s32, void *);
-extern u8 * func_8004C874(s32, s32);
+extern u8 * Text_GetString(s32, s32);
 /* UI callback for 'ID00'..'ID03' trainer ID labels. Formats the 16-bit ID with '%05d' into sTrainerIdBuf (status 0/3) or binds '*****' (status 4/5) to dynamic slot 0x16. */
 s32 AreaSelect_TrainerIdNodeCb(s32 arg0, u8 *arg1) {
     s32 index = *(s32 *)(arg1 + 0x20);
@@ -1248,7 +1248,7 @@ s32 AreaSelect_TrainerIdNodeCb(s32 arg0, u8 *arg1) {
                     break;
                 case 4:
                 case 5:
-                    data = func_8004C874(0x17, 0x41);
+                    data = Text_GetString(0x17, 0x41);
                     break;
             }
             if (data != NULL) {
@@ -1367,13 +1367,13 @@ void AreaSelect_InitGbCheckScreen(void *arg0)
   sGbCheckUiFlags |= 1;
   sGbCheckUiFlags |= 2;
   sGbCheckUiFlags |= 8;
-  func_8004E308(func_8005049C(sGbCheckUiTree, 0x4E36344C), AreaSelect_N64ConsoleNodeCb, 0);
-  func_8004E308(func_8005049C(sGbCheckUiTree, 0x4E363452), AreaSelect_N64ConsoleNodeCb, (s32) 1);
-  node = func_8005049C(sGbCheckUiTree, 0x4142544E);
+  func_8004E308(UiTree_FindNode(sGbCheckUiTree, 0x4E36344C), AreaSelect_N64ConsoleNodeCb, 0);
+  func_8004E308(UiTree_FindNode(sGbCheckUiTree, 0x4E363452), AreaSelect_N64ConsoleNodeCb, (s32) 1);
+  node = UiTree_FindNode(sGbCheckUiTree, 0x4142544E);
   func_8004E308((s32) node, AreaSelect_AButtonPromptNodeCb, 0);
- func_8005053C(node, &sAButtonAnimCursor); func_80050578(node, (s32) (&sAButtonAnimData)); index = 0; do { func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x504C4731), AreaSelect_ControllerPlugNodeCb, index); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x47425531), AreaSelect_GbCartridgeNodeCb, index); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x47424431), AreaSelect_GbCartridgeNodeCb, index + 0x80); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x434E5431), AreaSelect_ControllerNodeCb, index); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x53445731), AreaSelect_ControllerShadowNodeCb, index); index++; } while (index < 4); func_8004E308(func_8005049C(sGbCheckUiTree, 0x57494E31), AreaSelect_MessageWindowNodeCb, (s32) 1); func_8004E308(func_8005049C(sGbCheckUiTree, 0x4D534730), AreaSelect_MessageTextNodeCb, 0); func_8004E308(func_8005049C(sGbCheckUiTree, 0x4D534731), AreaSelect_MessageTextNodeCb, (s32) 1); index = 0; do { func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x4E414D30), AreaSelect_TrainerNameNodeCb, index); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x49443030), AreaSelect_TrainerIdNodeCb, index); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x45525230), AreaSelect_PortErrorNodeCb, index); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x57415030), AreaSelect_Gen1WarpLabelNodeCb, index); index++; } while (index != 4); AreaSelect_ResetBgClipRect(); func_8004C8C0(0x142); func_800476A0(&sGbCheckFontGroups, 4);
-  func_800476FC((s32) (&sGbCheckFontGroups), 4);
-  func_80047738(0, func_8004C990(0x142, 1), (s32) AreaSelect_SetFontGroupYellowEnv, 0);
+ UiImageNode_SetAnimationCursor(node, &sAButtonAnimCursor); UiImageNode_PlayAnimation(node, (s32) (&sAButtonAnimData)); index = 0; do { func_8004E308(UiTree_FindNode(sGbCheckUiTree, index + 0x504C4731), AreaSelect_ControllerPlugNodeCb, index); func_8004E308(UiTree_FindNode(sGbCheckUiTree, index + 0x47425531), AreaSelect_GbCartridgeNodeCb, index); func_8004E308(UiTree_FindNode(sGbCheckUiTree, index + 0x47424431), AreaSelect_GbCartridgeNodeCb, index + 0x80); func_8004E308(UiTree_FindNode(sGbCheckUiTree, index + 0x434E5431), AreaSelect_ControllerNodeCb, index); func_8004E308(UiTree_FindNode(sGbCheckUiTree, index + 0x53445731), AreaSelect_ControllerShadowNodeCb, index); index++; } while (index < 4); func_8004E308(UiTree_FindNode(sGbCheckUiTree, 0x57494E31), AreaSelect_MessageWindowNodeCb, (s32) 1); func_8004E308(UiTree_FindNode(sGbCheckUiTree, 0x4D534730), AreaSelect_MessageTextNodeCb, 0); func_8004E308(UiTree_FindNode(sGbCheckUiTree, 0x4D534731), AreaSelect_MessageTextNodeCb, (s32) 1); index = 0; do { func_8004E308(UiTree_FindNode(sGbCheckUiTree, index + 0x4E414D30), AreaSelect_TrainerNameNodeCb, index); func_8004E308(UiTree_FindNode(sGbCheckUiTree, index + 0x49443030), AreaSelect_TrainerIdNodeCb, index); func_8004E308(UiTree_FindNode(sGbCheckUiTree, index + 0x45525230), AreaSelect_PortErrorNodeCb, index); func_8004E308(UiTree_FindNode(sGbCheckUiTree, index + 0x57415030), AreaSelect_Gen1WarpLabelNodeCb, index); index++; } while (index != 4); AreaSelect_ResetBgClipRect(); ResourceManager_LoadTextureFile(0x142); Font_ClearItemGroups(&sGbCheckFontGroups, 4);
+  Font_SetItemGroups((s32) (&sGbCheckFontGroups), 4);
+  Font_SetItemGroupAsset(0, ResourceManager_GetTexture(0x142, 1), (s32) AreaSelect_SetFontGroupYellowEnv, 0);
 }
 
 /* mkdraft:AreaSelect_DrawPortErrorTexts begin */
@@ -1394,7 +1394,7 @@ void AreaSelect_DrawPortErrorTexts(void) {
     if (((*(u16 *)((u8 *)&sGbCheckUiFlags)) & 8) == 0) {
         return;
     }
-    func_800498C4();
+    Font_ResetDrawState();
     record = sGbPortEntries; slot = sPortErrorNodes;
     do {
         text = *slot;
@@ -1405,31 +1405,31 @@ void AreaSelect_DrawPortErrorTexts(void) {
         font_id = 0;
         switch (record[5]) {
         case 0: break;
-        case 4: font_id = (s32)func_8004C874(23, 25); break;
-        case 3: font_id = (s32)func_8004C874(23, 26); break;
-        case 5: font_id = (s32)func_8004C874(23, 27); break;
+        case 4: font_id = (s32)Text_GetString(23, 25); break;
+        case 3: font_id = (s32)Text_GetString(23, 26); break;
+        case 5: font_id = (s32)Text_GetString(23, 27); break;
         }
         if (font_id != 0) {
             Font_EnableTwoCycleTexturing();
-            func_800496A4(*(u16 *)(text + 0x24), 1);
-            func_8004989C(*(s8 *)(text + 0x26));
+            Font_SetActive(*(u16 *)(text + 0x24), 1);
+            Font_SetLineHeight(*(s8 *)(text + 0x26));
             func_8004972C(new_color[0], new_color[1], new_color[2], new_color[3]);
             if (*(u32 *)old_color != *(u32 *)new_color) {
                 dirty = 1;
                 Font_EnableTwoCycleTexturing();
-                func_800497E4(old_color[0], old_color[1], old_color[2], old_color[3]);
+                Font_SetPrimColor(old_color[0], old_color[1], old_color[2], old_color[3]);
             }
             if (font_id != 0) {
-                result = func_80050518(text[0x27]);
+                result = UiText_GetAlignment(text[0x27]);
                 switch (result) {
                 case 2:
-                    func_800495BC(*(s16 *)(text + 8), *(s16 *)(text + 0xA), font_id);
+                    Font_Printf(*(s16 *)(text + 8), *(s16 *)(text + 0xA), font_id);
                     break;
                 case 0:
-                    func_800495F8(*(s16 *)(text + 8), *(s16 *)(text + 0xA), 1, font_id);
+                    Font_PrintfAligned(*(s16 *)(text + 8), *(s16 *)(text + 0xA), 1, font_id);
                     break;
                 case 1:
-                    func_800495F8(*(s16 *)(text + 8), *(s16 *)(text + 0xA), 2, font_id);
+                    Font_PrintfAligned(*(s16 *)(text + 8), *(s16 *)(text + 0xA), 2, font_id);
                     break;
                 }
             }
@@ -1439,7 +1439,7 @@ void AreaSelect_DrawPortErrorTexts(void) {
         }
         record += 0x14;
     } while (++slot != (u8 **)&sGbGlowEffects);
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 /* mkdraft:AreaSelect_DrawPortErrorTexts end */
 
@@ -1453,10 +1453,10 @@ void AreaSelect_DrawGbCheckFrame(void) {
     BgStage_DrawFrame();
     func_81600F0C(((s32 *)sGbCheckContext)[1], *(s16 *)sGbBgClipRect, sGbBgClipRectY, sGbBgClipRectW, sGbBgClipRectH);
     Gfx_SetScissorRect(&D_800D0510, 0, 0, *(s16 *)(image + 4), *(u16 *)(image + 6));
-    func_800503A4(sGbCheckUiTree);
-    func_800503A4(((u8 *)sGbCheckContext->unk_1C));
+    UiTree_Draw(sGbCheckUiTree);
+    UiTree_Draw(((u8 *)sGbCheckContext->unk_1C));
     AreaSelect_DrawPortErrorTexts();
-    func_80008648();
+    BgStage_AdvanceFrame();
     sGbCheckFrameCount += 1;
 }
 
@@ -1640,10 +1640,10 @@ void AreaSelect_RunGbCheckLoop(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         AreaSelect_ScanGbPorts();
         AreaSelect_UpdateAllPortAnims();
         AreaSelect_DrawGbCheckFrame();

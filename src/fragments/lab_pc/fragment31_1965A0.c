@@ -198,7 +198,7 @@ void func_882235CC(void) {
 
 
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
-extern void func_80048E30(void *, s32, s32, s32, s32);
+extern void Font_DrawString(void *, s32, s32, s32, s32);
 #define ST ((u8 *)D_88234850)
 #define F(o, t) (*(t *)(ST + (o)))
 #define SELECTED(i) D_882338E0[F(0xE, s16) + (i)]
@@ -270,7 +270,7 @@ void func_88223850(void) {
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_88002BA0(0xFF, 0xFF, 0xFF);
-    func_8004D1FC(D_8800ECFC);
+    Texture_LoadBlock(D_8800ECFC);
     func_8004D27C(D_8800ED04, 0x20, 1);
     func_8004D27C(D_8800ECC8, 0x100, 2);
     func_88002EC0(0x123, 0xBD, 0x6F, 0xF6, 3);
@@ -289,55 +289,55 @@ void func_88223850(void) {
     g->words.w1 = 0;
     g->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8);
     gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255);
-    func_8004D334(0xEF, 0);
-    func_8004D40C(1);
+    TextureFont_Begin(0xEF, 0);
+    TextureFont_SetSpacing(1);
     y = 0xD5 - F(0x26, s16);
     for (i = 0; i < n; i++, y += 0x17) {
-        func_8004D5B8(0x13C, y, 2, "%d", i - (-1 - F(0xE, s16)));
+        TextureFont_Printf(0x13C, y, 2, "%d", i - (-1 - F(0xE, s16)));
     }
-    func_800498C4();
+    Font_ResetDrawState();
     func_880006BC(&D_88005FA0);
-    func_800496A4(4, 2);
+    Font_SetActive(4, 2);
     y = 0xD4 - F(0x26, s16);
     for (i = 0; i < n; i++, y += 0x17) {
         c = SELECTED(i);
         func_880006E0(func_88000510(buf, c));
-        func_80048E30(D_8800687C, 0x145, y, func_80063270(c), 1);
+        Font_DrawString(D_8800687C, 0x145, y, Type_GetName(c), 1);
     }
     func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
-    func_800496A4(4, 1);
+    Font_SetActive(4, 1);
     func_880006E0(&D_88005FA0);
-    func_80048E30(D_8800687C, 0xB2, 0x9D, func_8004C874(0x25, 0x34), 1);
-    func_800496A4(8, 1);
+    Font_DrawString(D_8800687C, 0xB2, 0x9D, Text_GetString(0x25, 0x34), 1);
+    Font_SetActive(8, 1);
     y = 0xC3;
     for (i = 0; i < 2; i++, y += 0x26) {
         if (((s8 *)(ST + 0x36))[i] == -1) {
             func_880006E0(&D_88005FA0);
-            Font_DrawAlignedText(0xE7, y, 1, func_8004C874(0x25, 0x39));
+            Font_DrawAlignedText(0xE7, y, 1, Text_GetString(0x25, 0x39));
         } else {
             c = ((s8 *)(ST + 0x36))[i];
             func_880006E0(func_88000510(buf, c));
-            Font_DrawAlignedText(0xE7, y, 1, func_80063270(c));
+            Font_DrawAlignedText(0xE7, y, 1, Type_GetName(c));
         }
     }
     func_880006E0(&D_88005FA0);
     for (i = 0, y = 0x110; i < 2; i++, y += 0x24) {
-        Font_DrawAlignedText(0xE7, y, 1, func_8004C874(0x25, i + 0x32));
+        Font_DrawAlignedText(0xE7, y, 1, Text_GetString(0x25, i + 0x32));
         if (func_8821B7C0() == 0) {
             func_8004972C(0xFF, 0xFF, 0xFF, 0x64);
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     if (F(0x30, s32) != 0) {
         s16 v = F(0x34, s16);
         if (v >= 2) {
-            func_8004B314(0xB7, v * 0x24 + 0xBE, 0x61, 0x28);
+            Ui_DrawGoldCorners(0xB7, v * 0x24 + 0xBE, 0x61, 0x28);
         } else {
-            func_8004B314(0xB1, v * 0x26 + 0xB8, 0x6D, 0x2A);
+            Ui_DrawGoldCorners(0xB1, v * 0x26 + 0xB8, 0x6D, 0x2A);
         }
     } else {
-        func_8004B314(0x123, F(0x14, s16) - 3, 0x6F, 0x1C);
-        func_8004B2CC(0xB1, F(0x34, s16) * 0x26 + 0xB8, 0x6D, 0x2A, 0x96, 0x96, 0x5A, 0);
+        Ui_DrawGoldCorners(0x123, F(0x14, s16) - 3, 0x6F, 0x1C);
+        Ui_DrawSelectionCorners(0xB1, F(0x34, s16) * 0x26 + 0xB8, 0x6D, 0x2A, 0x96, 0x96, 0x5A, 0);
     }
 }
 
@@ -364,9 +364,9 @@ void func_882241B8(void) {
     for (index = 0; index < 2; index = (index + 1) & 0xFF) {
         ((s8 *)D_88234850)[index + 0x36] = D_88234758[index + 7];
     }
-    first_refresh_rate = func_80001FF0();
+    first_refresh_rate = Display_GetRefreshRate();
     func_88001C6C((u8 *)D_88234850 + 4, 17, 9, 209, 23, 12,
-                 (s32)(540.0f / (f32)first_refresh_rate + (0.0f < (540.0f / func_80001FF0()) ? 0.5f : -0.5f)),
+                 (s32)(540.0f / (f32)first_refresh_rate + (0.0f < (540.0f / Display_GetRefreshRate()) ? 0.5f : -0.5f)),
                  41, 41, 12, 70);
 }
 /* Retail carries three zero words after the epilogue (882243B4-882243BC);

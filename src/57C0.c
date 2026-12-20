@@ -20,7 +20,7 @@ s32 func_80004BEC(u8 *arg0) {
     return osRecvMesg(&((S1_UnkStruct80001380 *)arg0)->queue, &msg, 1);
 }
 
-s32 func_80004C14(S1_UnkStruct80001380 *arg0) {
+s32 Sched_StartTask(S1_UnkStruct80001380 *arg0) {
     s32 var_v1 = 0;
 
     if (arg0->state == 2) {
@@ -205,7 +205,7 @@ void Sched_InitClientQueue(S1_UnkStruct80083CA0_2* arg0, s32 arg1, s32 arg2) {
     osCreateMesgQueue(&arg0->unk_1C0, &arg0->unk_1B0, arg2);
 }
 
-OSMesg func_80004F34(u8 *arg0) {
+OSMesg Sched_WaitClientQueue(u8 *arg0) {
     OSMesg msg;
     osRecvMesg(&((S1_UnkStruct80083CA0_2 *)arg0)->unk_1C0, &msg, 1);
     return msg;
@@ -234,7 +234,7 @@ void Sched_PromotePendingTasks(void) {
 }
 
 /*
- * Empty function. Called by func_800051B0 (same file).
+ * Empty function. Called by Sched_HandleRetrace (same file).
  */
 void func_80004FF4(void) {
 }
@@ -271,7 +271,7 @@ void Sched_NotifyClients(u32 arg0) {
 }
 
 void *Sched_TryStartTask(void *arg0) {
-    if (arg0 && !func_80004C14(arg0)) {
+    if (arg0 && !Sched_StartTask(arg0)) {
         arg0 = 0;
     }
     return arg0;
@@ -309,7 +309,7 @@ void Sched_HandlePreNMI(void) {
         } while (var_s0 != NULL);
     }
     D_800CDA58 = 1;
-    func_80064DF4();
+    Game_PrepareShutdown();
     Audio_StopProcessing();
 }
 
@@ -321,7 +321,7 @@ void Sched_HandlePreNMI(void) {
 // The SP_STATUS_REG store assembles to the same lui/ori pair as the target, whose relocation
 // names the linker symbol SP_STATUS_REG (linker_scripts/us/hardware_regs.ld) instead.
 extern s32 osAfterPreNMI(void);
-void func_800051B0(void) {
+void Sched_HandleRetrace(void) {
     ((SchedState57C0 *)D_800CD020)->unk_A08 = osGetTime();
     ((SchedState57C0 *)D_800CD020)->unk_A34++;
 
@@ -391,7 +391,7 @@ void Sched_HandleRdpEvent(void) {
     }
 }
 
-void func_800053D4(void *arg0) {
+void Sched_ThreadEntry(void *arg0) {
     s32 sp24;
 
     __osSetFpcCsr(0x01000C01);
@@ -406,7 +406,7 @@ void func_800053D4(void *arg0) {
 
         switch (sp24) {
             case 0x66:
-                func_800051B0();
+                Sched_HandleRetrace();
                 break;
 
             case 0x64:
@@ -437,11 +437,11 @@ void Thread3_CreateThread(void) {
     D_800CD020[0xA24 / 4] = 0;
     D_800CD020[0xA28 / 4] = 0;
     D_800CD020[0xA2C / 4] = 0;
-    osCreateThread((OSThread *)D_800CD020, 3, func_800053D4, NULL, &D_800CD9D0, 0x64);
+    osCreateThread((OSThread *)D_800CD020, 3, Sched_ThreadEntry, NULL, &D_800CD9D0, 0x64);
     osStartThread((OSThread *)D_800CD020);
 }
 
-void func_80005568(S1_unk_D_800AA660 *arg0) {
+void Sched_AddClient(S1_unk_D_800AA660 *arg0) {
     S1_unk_D_800AA660 *var_v1;
     S1_unk_D_800AA660 *var_a1;
     if (((SchedState57C0 *)D_800CD020)->clientList == NULL) {

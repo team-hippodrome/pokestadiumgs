@@ -94,7 +94,7 @@ void func_87E055B0(void) {
     }
 }
 
-extern u8 *func_8004CA60(u8 *);
+extern u8 *Texture_GetData(u8 *);
 extern void GeoRender_ApplyMaterialState();
 void func_87E05874(s32 arg0, s32 arg1) {
     S1_unk_D_86002F58_004_000 *context;
@@ -106,7 +106,7 @@ void func_87E05874(s32 arg0, s32 arg1) {
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
         gSPSegment(D_800D0510++, 0xF,
-                   func_8004CA60(*(u8 **)((u8 *)temp_v0 + 0xC)));
+                   Texture_GetData(*(u8 **)((u8 *)temp_v0 + 0xC)));
         gSPDisplayList(D_800D0510++, *(void **)((u8 *)temp_v0 + 0x10));
         GeoRender_ApplyMaterialState();
     }
@@ -215,14 +215,14 @@ void func_87E05BF0(s32 arg0, s32 arg1) {
 
 extern Func80041FA0State D_87E1A174;
 extern void func_80041FA0(s32, u16, Func80041FA0State);
-extern void func_800428F8(s32);
+extern void PokeIcon_WaitFrameLoad(s32);
 extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
 extern void func_8003F3BC(s32, s32);
 void func_87E05CE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Func80041FA0State temp_a2 = D_87E1A174;
     func_80041FA0(arg0, (u16)arg1, temp_a2);
-    func_800428F8(arg0);
-    func_8003F114((void *)arg2, 0, 0, *(s32 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)arg0 + 0x38) + 8)));
+    PokeIcon_WaitFrameLoad(arg0);
+    Model_InitDisplayObject((void *)arg2, 0, 0, *(s32 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)arg0 + 0x38) + 8)));
     ModelAnim_SetResourceAnimation(arg0, arg2, arg3);
     func_8003F3BC(arg2, arg4);
 }
@@ -245,7 +245,7 @@ void func_87E05D74(void) {
                 if (*(s32 *)((u8 *)D_87E1EB90 + 4) == 2) {
                     func_8003F2C4(*(s32 *)(obj + 0x90), (u8 *)D_87F119DC + 0x24, *(s32 *)(entry + 0x14));
                 } else {
-                    r = func_8003570C() & 3;
+                    r = Math_NextLcg() & 3;
                     func_8003F2C4(*(s32 *)(obj + 0x90), (u8 *)D_87F119DC + 0x24, -1);
                     func_8003F2C4(*(s32 *)(obj + 0x90), (u8 *)D_87F119DC + 0x24, *(s32 *)((u8 *)((s32 *)entry + r) + 4));
                     func_8003F3BC((s32)((u8 *)D_87F119DC + 0x24), -1);
@@ -254,7 +254,7 @@ void func_87E05D74(void) {
             }
             // The redundant second 0x7C test is in the retail branch sequence.
             if ((D_87F119DC->unk_7C == 0) || ((D_87F119DC->unk_7C != 0) && ModelAnim_IsEventTrackDone((u8 *)D_87F119DC + 0x24))) {
-                if ((f32)func_8003570C() / 4294967296.0f < (f64)0.05f) {
+                if ((f32)Math_NextLcg() / 4294967296.0f < (f64)0.05f) {
                     func_8003F3BC((s32)((u8 *)D_87F119DC + 0x24), -1);
                     func_8003F3BC((s32)((u8 *)D_87F119DC + 0x24), *(s32 *)(entry + 0x28));
                 }
@@ -268,7 +268,7 @@ void func_87E05D74(void) {
             entry = NULL;
         }
         if (entry != NULL) {
-            func_8003F1DC((u8 *)D_87F119DC + 0x24);
+            ModelRenderer_ClearDisplayObject((u8 *)D_87F119DC + 0x24);
             func_87E05CE4(*(s32 *)(obj + 0x90), *(s32 *)entry, (s32)((u8 *)D_87F119DC + 0x24), *(s32 *)(entry + 4), *(s32 *)(entry + 0x18));
             *(Vec3f *)((u8 *)D_87F119DC + 0x48) = *(Vec3f *)(entry + 0x38);
             *(Vec3s *)((u8 *)D_87F119DC + 0x42) = *(Vec3s *)(entry + 0x30);
@@ -315,8 +315,8 @@ void func_87E06100(void *arg0) {
         if (temp_v0 != NULL) {
             temp_s1 = temp_v0 + 0x24;
             *(void **)((u8 *)arg0 + 0x54) = temp_v0;
-            func_8003F1DC(temp_s1);
-            func_8003F114(temp_s1, 0, -1, *(s32 *)((u8 *)arg0 + 0x168));
+            ModelRenderer_ClearDisplayObject(temp_s1);
+            Model_InitDisplayObject(temp_s1, 0, -1, *(s32 *)((u8 *)arg0 + 0x168));
             *(u8 **)(temp_v0 + 0x38) = temp_s2;
             *(void **)(temp_s2 + 4) = temp_v0;
             switch (var_s3) {
@@ -337,7 +337,7 @@ void func_87E06100(void *arg0) {
                 } else {
                     var_a1 = 1;
                 }
-                *(s32 *)(temp_s2 + 0xC) = func_8004C990(0x1B2, var_a1);
+                *(s32 *)(temp_s2 + 0xC) = ResourceManager_GetTexture(0x1B2, var_a1);
                 break;
             case 1:
                 *(void **)(temp_s2 + 8) = var_s6;
@@ -372,8 +372,8 @@ void func_87E06290(u8 *arg0) {
         if (NULL != obj) {
             a = arg0 + 0x58;
             node = obj + 0x24;
-            func_8003F1DC(node);
-            func_8003F114(node, 0, -1, *(s32 *)(arg0 + 0x160));
+            ModelRenderer_ClearDisplayObject(node);
+            Model_InitDisplayObject(node, 0, -1, *(s32 *)(arg0 + 0x160));
             *(u8 **)(obj + 0x38) = obj;
             *(u32 *)(obj + 0xC) |= 0x10000000;
             *(u8 **)(obj + 0x20) = a;
@@ -391,8 +391,8 @@ void func_87E06290(u8 *arg0) {
             a = (u8 *)D_87E19FC4[i];
             b = (u8 *)D_87E1A054[i];
             node = obj + 0x24;
-            func_8003F1DC(node);
-            func_8003F114(node, 0, -1, *(s32 *)(arg0 + 0x164));
+            ModelRenderer_ClearDisplayObject(node);
+            Model_InitDisplayObject(node, 0, -1, *(s32 *)(arg0 + 0x164));
             *(u8 **)(obj + 0x38) = obj;
             *(u32 *)(obj + 0xC) |= 0x20000000;
             *(u8 **)(obj + 0x20) = target;
@@ -419,7 +419,7 @@ void func_87E06290(u8 *arg0) {
         if (NULL != obj) {
             *(s32 *)b = *(s32 *)(arg0 + 8);
             node = obj + 0x24;
-            func_8003F1DC(node);
+            ModelRenderer_ClearDisplayObject(node);
             *(u8 **)(obj + 0x20) = *(u8 **)(arg0 + 0x154) + i * 0x94;
             *(u32 *)(obj + 0xC) |= 0x40000000;
             if (NULL != a) {
@@ -466,7 +466,7 @@ void func_87E0664C(arg0) {
     for (i = 0, var_s0 = (u8 *)arg0 + 0xE8; i != 0xC; i++, var_s0 += 8) {
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, 100, 60, 0, *(u8 *)(var_s0 + 4));
-        func_8004D19C(9, 3, *(s32 *)var_s0, 0, 0);
+        Texture_Draw(9, 3, *(s32 *)var_s0, 0, 0);
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
@@ -487,27 +487,27 @@ void func_87E06808(s32 arg0) {
         GfxImage_FillCurrent(&D_800D0510, 0xFFFE);
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0);
-        func_8004D19C(0, 0, func_8004C990(0x172, func_87E067F0(var_s2, *(s32 *)(var_s1 + 0x88))), 0, 0);
+        Texture_Draw(0, 0, ResourceManager_GetTexture(0x172, func_87E067F0(var_s2, *(s32 *)(var_s1 + 0x88))), 0, 0);
     }
 }
 
 void func_87E06908(s32 arg0) {
-    func_8004C8C0(0x18B);
-    func_8004C8C0(0x177);
-    func_8004C8C0(0x176);
-    func_8004C8C0(0x17F);
-    func_8004C8C0(0x184);
-    func_8004C8C0(0x193);
-    func_8004C8C0(0x18C);
-    func_8004C8C0(0x190);
-    func_8004C8C0(0x195);
-    func_8004C8C0(0x198);
-    func_8004C8C0(0x19B);
-    func_8004C8C0(0x1A1);
-    func_8004C8C0(0x172);
-    func_8004C8C0(0x1BF);
-    func_8004C8C0(0x169);
-    func_8004C8C0(0x1B2);
+    ResourceManager_LoadTextureFile(0x18B);
+    ResourceManager_LoadTextureFile(0x177);
+    ResourceManager_LoadTextureFile(0x176);
+    ResourceManager_LoadTextureFile(0x17F);
+    ResourceManager_LoadTextureFile(0x184);
+    ResourceManager_LoadTextureFile(0x193);
+    ResourceManager_LoadTextureFile(0x18C);
+    ResourceManager_LoadTextureFile(0x190);
+    ResourceManager_LoadTextureFile(0x195);
+    ResourceManager_LoadTextureFile(0x198);
+    ResourceManager_LoadTextureFile(0x19B);
+    ResourceManager_LoadTextureFile(0x1A1);
+    ResourceManager_LoadTextureFile(0x172);
+    ResourceManager_LoadTextureFile(0x1BF);
+    ResourceManager_LoadTextureFile(0x169);
+    ResourceManager_LoadTextureFile(0x1B2);
 }
 
 /* mkdraft:func_87E069A4 begin */
@@ -538,18 +538,18 @@ void func_87E069A4(u8 *arg0) {
         var_v0 += 0x20;
         *(u8 *)(var_v0 + 0xCC) = 0;
     } while (var_v1 != 0xC);
-    *(s32 *)((u8 *)arg0 + 0xE8) = func_8004C990(0x18B, 0);
-    *(s32 *)((u8 *)arg0 + 0xF0) = func_8004C990(0x190, 0);
-    *(s32 *)((u8 *)arg0 + 0xF8) = func_8004C990(0x18C, 0);
-    *(s32 *)((u8 *)arg0 + 0x100) = func_8004C990(0x195, 0);
-    *(s32 *)((u8 *)arg0 + 0x108) = func_8004C990(0x176, 0);
-    *(s32 *)((u8 *)arg0 + 0x110) = func_8004C990(0x198, 0);
-    *(s32 *)((u8 *)arg0 + 0x118) = func_8004C990(0x17F, 0);
-    *(s32 *)((u8 *)arg0 + 0x120) = func_8004C990(0x19B, 0);
-    *(s32 *)((u8 *)arg0 + 0x128) = func_8004C990(0x1A1, 0);
-    *(s32 *)((u8 *)arg0 + 0x130) = func_8004C990(0x177, 0);
-    *(s32 *)((u8 *)arg0 + 0x138) = func_8004C990(0x193, 0);
-    *(s32 *)((u8 *)arg0 + 0x140) = func_8004C990(0x184, 0);
+    *(s32 *)((u8 *)arg0 + 0xE8) = ResourceManager_GetTexture(0x18B, 0);
+    *(s32 *)((u8 *)arg0 + 0xF0) = ResourceManager_GetTexture(0x190, 0);
+    *(s32 *)((u8 *)arg0 + 0xF8) = ResourceManager_GetTexture(0x18C, 0);
+    *(s32 *)((u8 *)arg0 + 0x100) = ResourceManager_GetTexture(0x195, 0);
+    *(s32 *)((u8 *)arg0 + 0x108) = ResourceManager_GetTexture(0x176, 0);
+    *(s32 *)((u8 *)arg0 + 0x110) = ResourceManager_GetTexture(0x198, 0);
+    *(s32 *)((u8 *)arg0 + 0x118) = ResourceManager_GetTexture(0x17F, 0);
+    *(s32 *)((u8 *)arg0 + 0x120) = ResourceManager_GetTexture(0x19B, 0);
+    *(s32 *)((u8 *)arg0 + 0x128) = ResourceManager_GetTexture(0x1A1, 0);
+    *(s32 *)((u8 *)arg0 + 0x130) = ResourceManager_GetTexture(0x177, 0);
+    *(s32 *)((u8 *)arg0 + 0x138) = ResourceManager_GetTexture(0x193, 0);
+    *(s32 *)((u8 *)arg0 + 0x140) = ResourceManager_GetTexture(0x184, 0);
 }
 /* mkdraft:func_87E069A4 end */
 
@@ -609,12 +609,12 @@ void func_87E06CB4(void *arg0) {
     state = main_pool_alloc(0x138, 0);
     *(s32 *)((u8 *)arg0 + 0x158) = state;
     *(s32 *)(state + 0) = 0;
-    *(s32 *)(state + 0xC) = func_8004C990(0x1B2, 1);
+    *(s32 *)(state + 0xC) = ResourceManager_GetTexture(0x1B2, 1);
     *(s32 *)(state + 0x10) = func_87F08E3C(*(s32 *)(state + 0xC), 0x0F000000);
     state = *(s32 *)((u8 *)arg0 + 0x158);
     state += 0x9C;
     *(s32 *)(state + 0) = 1;
-    *(s32 *)(state + 0xC) = func_8004C990(0x169, 0);
+    *(s32 *)(state + 0xC) = ResourceManager_GetTexture(0x169, 0);
     *(s32 *)(state + 0x10) = func_87F08DF8(*(s32 *)(state + 0xC), 0x41000000, 0xC1180000, 0x0F000000);
 }
 
@@ -729,9 +729,9 @@ void func_87E07040(s32 arg0, void *arg1, s32 arg2) {
     u32 temp_a0;
     temp_s0 = (u8 *)arg1;
     func_87F0B1A4(arg0, temp_s0 + 0x48, *(f32 *)(temp_s0 + 0x48), *(f32 *)(temp_s0 + 0x4C) + -360.0f, *(f32 *)(temp_s0 + 0x50), arg2, 0x2000);
-    temp_v1 = func_8003570C();
-    temp_v0 = func_8003570C();
-    temp_a0 = func_8003570C();
+    temp_v1 = Math_NextLcg();
+    temp_v0 = Math_NextLcg();
+    temp_a0 = Math_NextLcg();
     func_87F0B2F4(arg0, (void *)(temp_s0 + 0x42), (f32)temp_v1 / 4294967296.0f * 90.0f - 45.0f, (f32)temp_v0 / 4294967296.0f * 90.0f - 45.0f, (f32)temp_a0 / 4294967296.0f * 360.0f - 180.0f, arg2, 0);
 }
 
@@ -820,7 +820,7 @@ void func_87E0736C(void *arg0) {
             if (*(s32 *)((u8 *)arg0 + 0x184) < *(s32 *)((u8 *)arg0 + 0x180)) {
                 mask = 1 << *(s32 *)((u8 *)arg0 + 8);
                 if ((*(u16 *)((u8 *)(*(void **)((u8 *)arg0 + 0x170)) + 0x21F4) & mask) == 0) {
-                    if ((func_8003570C() % (13 - func_87E07278(arg0))) == 0) {
+                    if ((Math_NextLcg() % (13 - func_87E07278(arg0))) == 0) {
                         func_87E072FC(arg0, mask);
                         *(u32 *)((u8 *)arg0 + 0x188) = 1;
                         *(u32 *)((u8 *)arg0 + 0x17C) = 0;
@@ -887,7 +887,7 @@ u16 func_87E074BC(u8 *arg0) {
         smallest = indices[0];
         smallest_index = 0;
         for (i = 1; i != 4; i++) {
-            if ((indices[i] < smallest) || ((smallest == indices[i]) && (func_8003570C() % 100 < 49))) {
+            if ((indices[i] < smallest) || ((smallest == indices[i]) && (Math_NextLcg() % 100 < 49))) {
                 smallest = indices[i];
                 smallest_index = i;
             }
@@ -1030,7 +1030,7 @@ s32 func_87E07A2C(u8 *state) {
     u8 *data;
 
     selection = 0;
-    remaining = func_8003570C() % 145U;
+    remaining = Math_NextLcg() % 145U;
     data = *(u8 **)(state + 0x170);
     if (*(u16 *)(data + 0x21F4) == 0xFFF) {
         *(u16 *)(data + 0x21F4) = 0;
@@ -1054,7 +1054,7 @@ void func_87E07AC4(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x188) = 0;
     *(s32 *)(arg0 + 0x17C) = 0;
     *(s32 *)(arg0 + 0x180) = 0;
-    *(s32 *)(arg0 + 0x184) = (func_8003570C() % 13U) + 6;
+    *(s32 *)(arg0 + 0x184) = (Math_NextLcg() % 13U) + 6;
     *(s32 *)(arg0 + 0x178) = arg1;
     *(s32 *)(arg0 + 0xC) = func_87E07A2C(arg0);
     if (*(u8 *)((u8 *)*(void **)(arg0 + 0x170) + 0x2180) == 0) {

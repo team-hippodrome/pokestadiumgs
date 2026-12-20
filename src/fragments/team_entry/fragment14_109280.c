@@ -14,7 +14,7 @@ extern void func_8004C594(s32, s32);
 
 
 // Binds arg0 to record arg1 and computes the box size from the widest entry string
-// (func_80049148) and the total line count (func_800472E0), then places the box by its
+// (Font_MeasureTextExtent) and the total line count (Text_CountLines), then places the box by its
 // alignment. Returns 0 without changes if arg1 is already bound, otherwise 1.
 //@src/47580.c
 s32 func_813110F0(Frag14State *arg0, Frag14Record *arg1, s32 arg2) {
@@ -35,16 +35,16 @@ s32 func_813110F0(Frag14State *arg0, Frag14Record *arg1, s32 arg2) {
     max_width = 0;
     for (i = 0; i < arg1->entry_count; i++) {
         if (arg0->unk_0C < 0) {
-            str = func_8004C874(arg1->unk_1E, arg0->owner->entries[i].unk_00);
+            str = Text_GetString(arg1->unk_1E, arg0->owner->entries[i].unk_00);
         } else {
             func_8004C594(3, arg0->unk_0C);
-            str = func_8004C8A0(buf, sizeof(buf), arg1->unk_1E, arg0->owner->entries[i].unk_00);
+            str = Text_FormatString(buf, sizeof(buf), arg1->unk_1E, arg0->owner->entries[i].unk_00);
         }
-        width = func_80049148(arg1->font, arg1->unk_17 + 2, str);
+        width = Font_MeasureTextExtent(arg1->font, arg1->unk_17 + 2, str);
         if (max_width < width) {
             max_width = width;
         }
-        line_count += func_800472E0(str);
+        line_count += Text_CountLines(str);
         if (i > 0) {
             if (arg1->entries[i].value != arg1->entries[i - 1].value) {
                 arg0->unk_1C = 1;
@@ -142,7 +142,7 @@ f32 func_81311368(u8 *arg0, s16 *arg1) {
 /* mkdraft:func_813114B8 begin */
 
 // Frag14Entry with offset 0x06 typed as a mode word. The draw path compares it with 0 and
-// passes it to func_800495F8 as its mode argument; func_813110F0 never reads offset 0x06.
+// passes it to Font_PrintfAligned as its mode argument; func_813110F0 never reads offset 0x06.
 
 // Draws one line of the record's text: fetches (or formats into buf) the string for entry
 // arg1, sets the highlight color and font, then emits the line either left-aligned at the box
@@ -162,10 +162,10 @@ void func_813114B8(Frag14State *arg0, s16 arg1) {
     rec = arg0->owner;
     box = &arg0->box_x;
     if (arg0->unk_0C < 0) {
-        str = func_8004C874(rec->unk_1E, arg0->owner->entries[arg1].unk_00);
+        str = Text_GetString(rec->unk_1E, arg0->owner->entries[arg1].unk_00);
     } else {
         func_8004C594(3, arg0->unk_0C);
-        str = func_8004C8A0(buf, 0x100, rec->unk_1E, arg0->owner->entries[arg1].unk_00);
+        str = Text_FormatString(buf, 0x100, rec->unk_1E, arg0->owner->entries[arg1].unk_00);
     }
     // White when the entry is the selected one, opaque black otherwise.
     if (arg0->unk_1C != 0 && arg1 == arg0->index) {
@@ -173,20 +173,20 @@ void func_813114B8(Frag14State *arg0, s16 arg1) {
     } else {
         func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     }
-    func_800496A4(rec->font, rec->unk_17 + 2);
+    Font_SetActive(rec->font, rec->unk_17 + 2);
     if (((Frag14EntryExt *)arg0->owner->entries)[arg1].unk_06 == 0) {
-        func_800495BC(box[0] + rec->unk_12,
+        Font_Printf(box[0] + rec->unk_12,
                       box[1] + rec->unk_10 + rec->line_height * arg1, str);
         return;
     }
-    func_800495F8(box[2] / 2 + box[0],
+    Font_PrintfAligned(box[2] / 2 + box[0],
                   box[1] + rec->unk_10 + rec->line_height * arg1,
                   ((Frag14EntryExt *)arg0->owner->entries)[arg1].unk_06, str);
 }
 /* mkdraft:func_813114B8 end */
 
 extern void Fragment11_DrawThickPanelFrame(s32, s32, s32, s32);
-extern s32 func_8004CA24(void *);
+extern s32 Texture_GetHeight(void *);
 
 // Draws the framed panel and its child object for one fragment record. The 0.1f
 // cutoff is written as a literal: IDO emits it as the function's first .rodata
@@ -218,12 +218,12 @@ void func_81311650(Frag14State *arg0, void *arg1) {
         return;
     }
     func_816073A0(rect);
-    func_800498C4();
-    func_8004989C(record->line_height);
+    Font_ResetDrawState();
+    Font_SetLineHeight(record->line_height);
     for (i = 0; i < record->entry_count; i++) {
         func_813114B8(arg0, i);
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     if (arg0->index >= 0 && arg0->unk_1C != 0) {
         // The position summands are written box_y + unk_10 + product: IDO flattens
         // same-typed additions left to right, and only this order puts the two
@@ -234,10 +234,10 @@ void func_81311650(Frag14State *arg0, void *arg1) {
     }
     if (*(s32 *)((u8 *)record + 4) != 0) {
         void *gfx;
-        gfx = (void *)func_8004C990(0x11B, 0);
+        gfx = (void *)ResourceManager_GetTexture(0x11B, 0);
         gSPDisplayList(D_800D0510++, D_80094E38);
-        func_8004D19C(arg0->box_x + 17,
-                      arg0->box_y + arg0->box_height / 2 - func_8004CA24(gfx),
+        Texture_Draw(arg0->box_x + 17,
+                      arg0->box_y + arg0->box_height / 2 - Texture_GetHeight(gfx),
                       (s32)gfx, 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
     }

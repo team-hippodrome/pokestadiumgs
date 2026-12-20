@@ -2,7 +2,7 @@
 #include "254A0.h"
 
 
-void func_800248A0(void) {
+void Audio_LoadVoiceCueTable(void) {
     func_80035068((u32)D_154F190 + 4, (u8 *)&D_800D1900, 8);
     D_800D1900 += (u32)D_154F190;
 }
@@ -11,7 +11,7 @@ void func_800248A0(void) {
  * Relocates a table whose first byte is an entry count and whose u32 offsets start at +4: each
  * offset is increased by the table base address arg0. Sets byte +1 to 1 afterwards, which marks
  * the table as relocated.
- * Called by func_80024974 (//@src/254A0.c).
+ * Called by Audio_PlayVoiceCue (//@src/254A0.c).
  */
 void func_800248EC(void *arg0) {
     u8 count = *(u8 *)arg0;
@@ -30,7 +30,7 @@ extern u8 D_800D17C0[][0xA0];
 extern u8 D_80091B04;
 typedef struct { u32 rom; u32 size; } AudioLoadInfo;
 extern AudioLoadInfo D_800D1908;
-void func_80024974(u8 arg0, u32 arg1, u32 arg2, s32 arg3, u32 arg4) {
+void Audio_PlayVoiceCue(u8 arg0, u32 arg1, u32 arg2, s32 arg3, u32 arg4) {
     s32 special;
     s32 bank;
     s32 found;
@@ -132,7 +132,7 @@ void func_80024D10(s32 arg0) {
     AudioThread_QueueCmdS32(0x83030000U, arg0 * 3, arg0);
 }
 
-void func_80024D44(void) {
+void Audio_ResetVoiceCues(void) {
     D_80090A50 = 0;
     (*(s8 *)((u8 *)(&D_80090A74) + (0))) = 0;
     (*(s8 *)((u8 *)(&D_80090A74) + (1))) = 0;
@@ -190,7 +190,7 @@ loop_5:
  * Stores arg0 in D_80090A80 and returns early for 0, 1, 11, 12 and any other value. For arg0 2-10
  * it maps to a sound ID in 0x100-0x109 (2->0x100, 3->0x107, 4->0x106, 5->0x102, 6->0x103,
  * 7->0x108, 8->0x105, 9->0x109, 10->0x104) and passes it with 0xA to func_80024480.
- * Called by func_80024974 (//@src/254A0.c) when the special-sound path is taken.
+ * Called by Audio_PlayVoiceCue (//@src/254A0.c) when the special-sound path is taken.
  */
 void func_80024E8C(s32 arg0) {
     D_80090A80 = arg0;

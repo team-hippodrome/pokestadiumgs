@@ -3,7 +3,7 @@
 #include "290C0.h"
 
 
-void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
+void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2) {
     u8 flag;
     u8 v;
     s32 key;
@@ -25,7 +25,7 @@ void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
         return;
     }
     if ((arg2 == 0 || arg2 == 2) && D_80090B60 != 4 && flag == 0) {
-        func_8003121C(D_80091B00, arg0, arg1);
+        Announcer_CommentOnMove(D_80091B00, arg0, arg1);
     }
     if (D_80091B00 == 1) {
         if (arg2 == 0 || arg2 == 2) {
@@ -93,7 +93,7 @@ void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
                     sel = 0;
                     break;
                 case 0x85:
-                    func_80023A3C(0x28, 0, 0);
+                    Audio_PlayJingle(0x28, 0, 0);
                     return;
                 case 0x7A:
                     if (arg1 == 0x2A || arg1 == 0x5A || arg1 == 0x5C || arg1 == 0x5E || arg1 == 0xAD) {
@@ -152,12 +152,12 @@ void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
                 case 0x2B:
                 case 0x86:
                 case 0xB8:
-                    func_8002390C(0x5A);
+                    Audio_FadeOutPlayer1(0x5A);
                     return;
                 case 0x30:
                 case 0x5F:
                 case 0x67:
-                    func_8002390C(0xB4);
+                    Audio_FadeOutPlayer1(0xB4);
                     return;
                 default:
                     func_80023954();
@@ -204,7 +204,7 @@ void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
                     sel = 0;
                     break;
                 case 0x85:
-                    func_80023A3C(0x28, 0, 0);
+                    Audio_PlayJingle(0x28, 0, 0);
                     return;
                 case 0x7A:
                     if (arg1 == 0x2A || arg1 == 0x5A || arg1 == 0x5C || arg1 == 0x5E || arg1 == 0xAD) {
@@ -268,7 +268,7 @@ void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
     AudioThread_QueueCmdS8(((sel & 0xFF) << 8) | 0x06010000, (s8)v);
 }
 
-void func_800238C4(void) {
+void Audio_FadeOutPlayer1Slow(void) {
     if (D_80090B80 == 2) {
         D_80090220 = 0;
         AudioThread_QueueCmdS32(0x83010000U, 0xB4);
@@ -276,7 +276,7 @@ void func_800238C4(void) {
     }
 }
 
-void func_8002390C(s32 arg0) {
+void Audio_FadeOutPlayer1(s32 arg0) {
     if (D_80090B80 == 2) {
         D_80090220 = 0;
         AudioThread_QueueCmdS32(0x83010000U, arg0);
@@ -308,7 +308,7 @@ void func_800239C8(void) {
     if (D_80090224 >= 0) {
         D_80090224--;
         if (D_80090224 < 0) {
-            func_8002390C(D_80090228);
+            Audio_FadeOutPlayer1(D_80090228);
             D_80090228 = 0;
         }
     }

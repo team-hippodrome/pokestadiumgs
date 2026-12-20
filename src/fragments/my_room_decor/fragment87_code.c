@@ -85,10 +85,10 @@ void RoomDecor_SetPoster_fragment87(u8 slot, u8 decoration, s32 update_map) {
     save_index = slot;
     decorations = func_8005FA1C(save_index);
     if (decoration >= 16 && decoration < 20) {
-        func_8005F9CC(save_index, 716);
+        GbSave_SetEventFlag(save_index, 716);
     } else {
         decoration = 0;
-        func_8005F9F4(save_index, 716);
+        GbSave_ClearEventFlag(save_index, 716);
     }
     decorations[3] = decoration;
     if (update_map != 0) {
@@ -120,7 +120,7 @@ void func_81B002EC(u8 arg0, u8 arg1, s32 arg2) {
     }
     if (((s32) arg1 >= 21) && ((s32) arg1 < 25)) {
         sp2C[4] = arg1;
-        func_8005F9F4(temp_s0, 1857);
+        GbSave_ClearEventFlag(temp_s0, 1857);
         if (arg2 != 0) {
             sp28[0] = func_800648A0(arg1);
             func_8005FDB0(temp_s0, sp27, 0);
@@ -128,7 +128,7 @@ void func_81B002EC(u8 arg0, u8 arg1, s32 arg2) {
     } else {
         sp2C[4] = 0;
         if ((!arg1) && (!arg1)) { } // FAKE: redundant empty condition.
-        func_8005F9CC(temp_s0, 1857);
+        GbSave_SetEventFlag(temp_s0, 1857);
         if (arg2 != 0) {
             func_8005FDB0(temp_s0, sp27 & 0xFF, 0xFF);
         }
@@ -151,7 +151,7 @@ void func_81B003EC(u8 arg0, u8 arg1, s32 arg2) {
     }
     if (((s32) arg1 >= 30) && ((s32) arg1 < 53)) {
         sp2C[5] = arg1;
-        func_8005F9F4(temp_s0, 1858);
+        GbSave_ClearEventFlag(temp_s0, 1858);
         if (arg2 != 0) {
             sp28[1] = func_800648A0(arg1);
             func_8005FDB0(temp_s0, sp27, 0);
@@ -159,7 +159,7 @@ void func_81B003EC(u8 arg0, u8 arg1, s32 arg2) {
     } else {
         sp2C[5] = 0;
         if ((!arg1) && (!arg1)) { } // FAKE: redundant empty condition.
-        func_8005F9CC(temp_s0, 1858);
+        GbSave_SetEventFlag(temp_s0, 1858);
         if (arg2 != 0) {
             func_8005FDB0(temp_s0, sp27 & 0xFF, 0xFF);
         }
@@ -182,7 +182,7 @@ void func_81B004EC(u8 arg0, u8 arg1, s32 arg2) {
     }
     if (((s32) arg1 >= 30) && ((s32) arg1 < 53)) {
         sp2C[6] = arg1;
-        func_8005F9F4(temp_s0, 1859);
+        GbSave_ClearEventFlag(temp_s0, 1859);
         if (arg2 != 0) {
             sp28[2] = func_800648A0(arg1);
             func_8005FDB0(temp_s0, sp27, 0);
@@ -190,7 +190,7 @@ void func_81B004EC(u8 arg0, u8 arg1, s32 arg2) {
     } else {
         sp2C[6] = 0;
         if ((!arg1) && (!arg1)) { } // FAKE: redundant empty condition.
-        func_8005F9CC(temp_s0, 1859);
+        GbSave_SetEventFlag(temp_s0, 1859);
         if (arg2 != 0) {
             func_8005FDB0(temp_s0, sp27 & 0xFF, 0xFF);
         }
@@ -213,7 +213,7 @@ void func_81B005EC(u8 arg0, u8 arg1, s32 arg2) {
     }
     if (((s32) arg1 >= 26) && ((s32) arg1 < 29)) {
         sp2C[7] = arg1;
-        func_8005F9F4(temp_s0, 1860);
+        GbSave_ClearEventFlag(temp_s0, 1860);
         if (arg2 != 0) {
             sp28[3] = func_800648A0(arg1);
             func_8005FDB0(temp_s0, sp27, 0);
@@ -221,7 +221,7 @@ void func_81B005EC(u8 arg0, u8 arg1, s32 arg2) {
     } else {
         sp2C[7] = 0;
         if ((!arg1) && (!arg1)) { } // FAKE: redundant empty condition.
-        func_8005F9CC(temp_s0, 1860);
+        GbSave_SetEventFlag(temp_s0, 1860);
         if (arg2 != 0) {
             func_8005FDB0(temp_s0, sp27 & 0xFF, 0xFF);
         }
@@ -282,12 +282,12 @@ void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     actors = func_8005FE58(save_index, 1);
     map_objects = GbSave_GetMapObjectPtr(save_index, map_slot);
     _bzero(actors, 160);
-    func_800649E0();
-    func_80064A10(1, 1);
-    func_80064A10(240, sprites[0]);
-    func_80064A10(241, sprites[1]);
-    func_80064A10(242, sprites[2]);
-    func_80064A10(243, sprites[3]);
+    RoomDecor_ClearPlacedList();
+    RoomDecor_AddPlaced(1, 1);
+    RoomDecor_AddPlaced(240, sprites[0]);
+    RoomDecor_AddPlaced(241, sprites[1]);
+    RoomDecor_AddPlaced(242, sprites[2]);
+    RoomDecor_AddPlaced(243, sprites[3]);
     if (is_crystal) {
         func_80064AC8();
     }
@@ -300,7 +300,7 @@ void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     if (decorations[4] != 0) {
         *(Fragment87ActorTemplate *)actors = D_81B00FF0;
         actors[1] = map_slot;
-        actors[2] = func_80064A7C(240);
+        actors[2] = RoomDecor_FindPlacedValue(240);
         actors[6] = (actors[6] & 0xF8) + func_81B006EC(decorations[4]);
         map_objects[0] = next_object++;
         actors += 40;
@@ -315,7 +315,7 @@ void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     if (decorations[5] != 0) {
         *(Fragment87ActorTemplate *)actors = D_81B01018;
         actors[1] = map_slot;
-        actors[2] = func_80064A7C(241);
+        actors[2] = RoomDecor_FindPlacedValue(241);
         actors[6] = (actors[6] & 0xF8) + func_81B00728(decorations[5]);
         map_objects[0] = next_object++;
         actors += 40;
@@ -330,7 +330,7 @@ void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     if (decorations[6] != 0) {
         *(Fragment87ActorTemplate *)actors = D_81B01040;
         actors[1] = map_slot;
-        actors[2] = func_80064A7C(242);
+        actors[2] = RoomDecor_FindPlacedValue(242);
         actors[6] = (actors[6] & 0xF8) + func_81B00728(decorations[6]);
         map_objects[0] = next_object++;
         actors += 40;
@@ -345,7 +345,7 @@ void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     if (decorations[7] != 0) {
         *(Fragment87ActorTemplate *)actors = D_81B01068;
         actors[1] = map_slot;
-        actors[2] = func_80064A7C(243);
+        actors[2] = RoomDecor_FindPlacedValue(243);
         actors[6] = (actors[6] & 0xF8) + func_81B00764(decorations[7]);
         map_objects[0] = next_object++;
         actors += 40;
@@ -368,7 +368,7 @@ void RoomDecor_RestoreSavedView_fragment87(u8 slot) {
     saved_y = func_8005FB40(save_index);
     player_object = func_8005FE58(save_index, 0);
     if (saved_x != 2 || saved_y != 2) {
-        func_8005FBCC(save_index, 2, 2);
+        GbSave_SetPlayerPosition(save_index, 2, 2);
         for (i = 0; i < 30; i++) {
             func_8005FC7C(save_index, i, D_81B01090[i]);
         }

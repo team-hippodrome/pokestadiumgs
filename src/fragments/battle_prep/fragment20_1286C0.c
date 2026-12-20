@@ -11,7 +11,7 @@ void func_826005F0(s32 arg0) {
     D_82615330 = arg0;
 }
 
-extern s32 func_8004C874(s32, s32);
+extern s32 Text_GetString(s32, s32);
 // IDO copies the two initialized colors from anonymous .data templates (D_82615334, D_82615338).
 void func_826005FC(void) {
     s32 i;
@@ -21,8 +21,8 @@ void func_826005FC(void) {
     s32 highlighted;
 
     Ui_DrawGradientPanel(100, 120, 320, 280, (s32)&top, (s32)&bottom);
-    func_800498C4();
-    func_800496A4(8, 0);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
     func_8004972C(255, 255, 255, 255);
     if (*(u16 *)(*(u8 **)D_82615330 + 8) != 0x500) {
         for (i = 0; i < *(s16 *)((u8 *)D_82615330 + 0x14); i++) {
@@ -36,12 +36,12 @@ void func_826005FC(void) {
             } else {
                 func_8004972C(255, 255, 0, 255);
             }
-            func_800495BC(120, i * 20 + 220, D_826157D0, func_8004C874(0x29, entry[0] - 1), func_8004C874(0x2A, entry[1] - 1));
+            Font_Printf(120, i * 20 + 220, D_826157D0, Text_GetString(0x29, entry[0] - 1), Text_GetString(0x2A, entry[1] - 1));
         }
     } else {
-        func_800495BC(120, 220, D_826157D8, *(s32 *)((u8 *)D_82615330 + 0x98));
+        Font_Printf(120, 220, D_826157D8, *(s32 *)((u8 *)D_82615330 + 0x98));
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 extern void func_82602710(s32);
@@ -54,7 +54,7 @@ void func_826007E4(void) {
     if (D_8261533C != 0) {
         func_826005FC();
     }
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 /* D_82615330 is declared s32 earlier in this file; the (u8 *)D_82615330 casts
@@ -116,10 +116,10 @@ void func_826009A0(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_82604170();
         func_826007E4();
         temp_v0 = func_82600838(var_s0);

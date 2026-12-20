@@ -30,7 +30,7 @@ void func_8600CE2C(s32 arg0) {
     BgStage_DrawFrame();
     GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 0x140, 0xF0);
     func_86006F20(D_8600E110);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern void func_86006D64(void *, s32);
@@ -74,10 +74,10 @@ void func_8600CF80(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0xA);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_8600CE2C(var_s0);
         temp_v0 = func_8600CE80(var_s0);
         var_s0 = temp_v0;
@@ -88,7 +88,7 @@ void func_8600CF80(void) {
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern void func_8004C398(void);
 extern void func_80047610(void);
-extern void func_80027EE0(s32);
+extern void Audio_HandleEngineCommand(s32);
 extern void func_87F0F480(void *);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 
@@ -101,25 +101,25 @@ s32 func_8600CFDC(s32 arg0, void *arg1) {
     s32 sp20;
 
     if ((*(u8 *)((u8 *)arg1 + 0x2180)) == 4) {
-        func_80027EE0(0xFFF);
+        Audio_HandleEngineCommand(0xFFF);
     }
     main_pool_push_state(0x4D474B50);
     Gfx_InitDisplayListBuffers(0x30000, 0);
     sp20 = func_800082E0(0, 1, 3, 1, 2, 1);
-    func_8004C09C(0x123);
-    func_8004C8C0(0x97);
+    ResourceManager_Init(0x123);
+    ResourceManager_LoadTextureFile(0x97);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8600CDD0((s32)arg1);
-    func_80047588(D_8601569C | 0xC, 0);
-    func_80008514(sp20);
+    Font_Init(D_8601569C | 0xC, 0);
+    StageContext_Activate(sp20);
     func_8600CF80();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4D474B50);
     func_87F0F480(arg1);
-    func_80027EE0(0xFFE);
+    Audio_HandleEngineCommand(0xFFE);
     // FAKE (karodo): empty if, emits no instructions. Its branch node rotates uopt's
     // register pool; without it the stage read and the 0x75C0 load swap registers
     // (diff score 35, 7 lines).

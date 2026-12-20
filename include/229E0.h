@@ -5,21 +5,21 @@
 #include "geo.h"
 
 /* Node creators and child-list helpers (//@src/38A00.c) */
-S1_GraphNode *func_800380B8(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2);
-S1_GraphNode *func_8003811C(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2);
+S1_GraphNode *GeoNode_CreateOrtho(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2);
+S1_GraphNode *GeoNode_CreatePerspective(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2);
 void func_80038390(SceneDirectionalLight *arg0, S1_Vec3s *arg1, u8 arg2, u8 arg3, u8 arg4);
-void func_800383DC(SceneDirectionalLight *arg0, s16 arg1, s16 arg2);
-void func_80038E14(S1_unk_D_86002F34_00C *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7);
+void GeoLight_SetDirection(SceneDirectionalLight *arg0, s16 arg1, s16 arg2);
+void GeoCamera_SetEyeAtUp(S1_unk_D_86002F34_00C *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7);
 void func_80038F8C(S1_GraphNode *arg0, S1_GraphNode *arg1);
 void GraphNode_RemoveChild(S1_GraphNode *root, S1_GraphNode *node);
-S1_GraphNode *func_80039018(S1_GraphNode *arg0, s32 arg1);
+S1_GraphNode *GraphNode_GetChildAtIndex(S1_GraphNode *arg0, s32 arg1);
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern u8 D_800D2B58;
 extern void GbAudio_UpdateSquare1Registers(u8);
 /* Stadium 1 transfer helper: allocates a typed block from the supplied pool. */
 extern void *MainPool_AllocAligned(void *, size_t, s32);
-extern Vtx *func_800398F8();
+extern Vtx *GeoOverlay_BuildRotatingQuad();
 
 extern unsigned char D_80090137[0x100];
 extern unsigned char D_800917F8[0x100];
@@ -31,7 +31,7 @@ extern s8 D_800901A0;
 extern s8 D_800901A4;
 extern void AudioThread_QueueCmdS32(u32, ...);
 
-void func_800225C4(s32 arg0) ;
+void Audio_FadeOutMusic(s32 arg0) ;
 
 void func_8002260C(s32 arg0, s32 arg1) ;
 
@@ -40,9 +40,9 @@ s32 func_8002263C(void) ;
 extern s8 D_80090220;
 extern s32 D_8009022C;
 extern s8 D_80090B80;
-void func_800238C4(void) ;
+void Audio_FadeOutPlayer1Slow(void) ;
 
-void func_8002390C(s32 arg0) ;
+void Audio_FadeOutPlayer1(s32 arg0) ;
 
 extern void AudioThread_QueueCmdS8(s32, s8);
 void func_80023954(void) ;
@@ -60,7 +60,7 @@ void func_800239C8(void) ;
 extern s32 D_8009061C[][4];
 s32 func_80023A10(u8 arg0, u8 arg1) ;
 
-void func_80024180(u32 arg0, s32 arg1) ;
+void Audio_EndJingle(u32 arg0, s32 arg1) ;
 
 s32 func_80024864(void) ;
 
@@ -68,7 +68,7 @@ extern u32 D_800D1900;
 extern u8 D_154F190[];
 extern void func_80035068(u32 rom, u8 *destination, u32 remaining);
 
-void func_800248A0(void) ;
+void Audio_LoadVoiceCueTable(void) ;
 
 void func_800248EC(void *arg0) ;
 
@@ -80,7 +80,7 @@ extern s32 D_80090A50;
 extern u8 D_80090A74[2];
 extern s8 D_80090A78;
 
-void func_80024D44(void) ;
+void Audio_ResetVoiceCues(void) ;
 
 extern s32 func_80024E30(u32);
 extern u8 D_80090A7C;
@@ -117,21 +117,21 @@ extern u8 D_80090BA4;
 void Audio_SetPreset(s32 preset) ;
 
 extern s8 D_80090B90;
-void func_80025C50(u32 arg0) ;
+void Audio_SetSoundMode(u32 arg0) ;
 
 extern s32 AudioThread_PreNMIInternal(void);
-s32 func_80025C9C(void) ;
+s32 Audio_PreNMI(void) ;
 
 void Audio_DisableCommandQueue(void);
 extern u8 D_80090B9C;
 void func_8002B1A0(void);
 extern void func_80028140(void);
 
-void func_80025CBC(s32 arg0) ;
+void Audio_FadeOutAll(s32 arg0) ;
 
 extern s32 AudioThread_GetEnabledNotesCount(void);
 
-s32 func_80025D44(void) ;
+s32 Audio_GetPlayingNoteCount(void) ;
 
 void func_80025D64(u8 arg0) ;
 
@@ -144,8 +144,8 @@ extern u8 D_80090B8C;
 extern u32 D_80090AC0;
 extern s16 *D_800D1990[3];
 extern void *D_800D198C;
-extern void func_80031A6C(s32, void *);
-extern s32 func_80031C84(s16 *, s32);
+extern void GbAudio_InitSynth(s32, void *);
+extern s32 GbAudio_RenderBuffer(s16 *, s32);
 s32 Audio_RenderNextBuffer(s32 arg0, s32 samples, s32 initialize, s32 arg3) ;
 
 extern void func_80034DD0(void);
@@ -181,7 +181,7 @@ extern Color_80026938 D_80090AD0[];
 void func_80026938(u16 arg0) ;
 
 extern u16 D_800D19A0[];
-extern f32 func_80026990(u8);
+extern f32 Audio_GetRandomScale(u8);
 void Audio_DebugSampleHistogram(u8 mode) ;
 
 #pragma pack(1)
@@ -202,9 +202,9 @@ typedef struct AudioChannelEvent {
     f32 scale;
     u8 unknown14[4];
 } AudioChannelEvent;
-extern void func_80026ED8(u8);
+extern void Audio_ReleaseEventSlot(u8);
 extern u8 Audio_SetupEventVoice(AudioChannelEvent *, u8);
-extern s32 func_8002738C(u8);
+extern s32 Audio_NextChannelIndex(u8);
 
 extern u8 D_800918E8;
 extern s32 Audio_ConfigureEventChannel(AudioChannelEvent *, u8);
@@ -213,7 +213,7 @@ void Audio_ProcessChannelEvent(AudioChannelEvent *event, s32 arg1) ;
 
 s32 Audio_ConfigureEventChannel(AudioChannelEvent *event, u8 request) ;
 
-void func_80026ED8(u8 arg0) ;
+void Audio_ReleaseEventSlot(u8 arg0) ;
 
 extern s32 Audio_SelectEventChannel(void *, u8);
 extern u8 D_80090BC1[];
@@ -222,7 +222,7 @@ u8 Audio_SetupEventVoice(AudioChannelEvent *arg0, u8 request) ;
 
 typedef struct { u8 unknown00[6]; u16 mask; } AudioChannelMask;
 typedef struct { s32 w0; s32 w4; s32 w8; } Candidate27F7CRecord;
-// 16 sound effect channel records (12 bytes each), indexed by channel; func_80027F7C resets each to D_80090C78.
+// 16 sound effect channel records (12 bytes each), indexed by channel; Audio_ResetSoundSlots resets each to D_80090C78.
 extern Candidate27F7CRecord sSfxChannelRecords[];
 extern Candidate27F7CRecord D_80090C78;
 typedef struct { AudioChannelMask channels; u8 count; } AudioChannelGroup;
@@ -243,7 +243,7 @@ s32 Audio_SelectEventChannel(void *arg0, u8 request) ;
 
 u8 Audio_FindEnabledChannel(AudioChannelMask *state, u8 channel, u8 advance) ;
 
-s32 func_8002738C(u8 channel) ;
+s32 Audio_NextChannelIndex(u8 channel) ;
 
 u8 Audio_FindLowestPriorityChannel(AudioChannelGroup *state, u8 channel) ;
 
@@ -266,7 +266,7 @@ s32 func_800275E8(u8 arg0, Candidate275E8Bits *arg1) ;
 typedef AudioChannelEvent ResourceContext_80027774;
 extern void Audio_BuildAndDispatchSoundEvent(u16, s32, ResourceContext_80027774 *);
 extern u8 D_80090D04[];
-void func_80027774(u16 arg0, u8 arg1) ;
+void Audio_PlaySoundWithKind(u16 arg0, u8 arg1) ;
 
 extern void func_8002781C(u16 resource_id, u8 mode, ...);
 void func_800277C4(u16 resource_id, u8 mode) ;
@@ -280,19 +280,19 @@ extern u8 D_80090D31[];
 // Decode the request, adjust its channel mask, and dispatch nonempty events.
 void Audio_BuildAndDispatchSoundEvent(u16 encoded, s32 offset, ResourceContext_80027774 *event) ;
 
-extern void func_80027E30(void);
+extern void Audio_StartSoundEngine(void);
 extern void func_80027F4C(void);
 
 // credit to https://decomp.me/scratch/eFWz0
-void func_80027EE0(u16 arg0) ;
+void Audio_HandleEngineCommand(u16 arg0) ;
 
-extern void func_80027F7C();
+extern void Audio_ResetSoundSlots();
 extern s8 D_80090BB0;
 
-void func_80027F7C(void) ;
+void Audio_ResetSoundSlots(void) ;
 
 extern u8 D_8011F300;
-extern void func_80027EE0(u16);
+extern void Audio_HandleEngineCommand(u16);
 extern void Audio_PlayDefaultSound(u16);
 
 void func_80028014(void) ;
@@ -335,10 +335,10 @@ u16 Audio_FilterRecentSoundId(u16 arg0) ;
 
 void Audio_RemoveRecentSoundAt(u16 arg0) ;
 
-extern void func_800314D4(s32);
+extern void Audio_QueueCommand(s32);
 // The first halfword's low byte counts the following 16-bit sound IDs.
-//@asm/us/nonmatchings/229E0/func_80028ADC.s
-extern s32 func_80028ADC(const void *sound_candidates);
+//@asm/us/nonmatchings/229E0/Announcer_SelectLineAvoidingRecent.s
+extern s32 Announcer_SelectLineAvoidingRecent(const void *sound_candidates);
 void func_80028CA8(const void *sound_candidates);
 void func_80028CA8_padding(void) ;
 void func_80028CA8_padding2(void) ;
@@ -356,8 +356,8 @@ void func_80028EA8(void) ;
 extern s32 gAudioCommandQueue[10];
 
 // Battle event queue and its response snapshots at 0x800D1AB8, directly after
-// gAudioCommandQueue; func_8002C2A0 appends to event_queue and func_8002C2E0 drains it.
-// The queue is its own symbol: func_8002C2E0 walks it with a pointer that starts at
+// gAudioCommandQueue; func_8002C2A0 appends to event_queue and Announcer_CommentOnTurnResult drains it.
+// The queue is its own symbol: Announcer_CommentOnTurnResult walks it with a pointer that starts at
 // 0x800D1AB8 (displacement 0), which a field at offset 40 of a larger struct does not
 // produce. Legacy address labels refer to the fields through linker_scripts/us/aliases.ld.
 //@src/290C0.c
@@ -384,11 +384,11 @@ void func_8002A7A8(s32 arg0, s32 arg1) ;
 
 extern s8 D_80091A0C;
 
-void func_8002A7E8(s32 arg0) ;
+void Announcer_SetEnabled(s32 arg0) ;
 
 extern s8 D_80091A10;
 
-void func_8002A80C(s32 arg0) ;
+void Announcer_SetActive(s32 arg0) ;
 
 extern s32 D_800D2630;
 
@@ -400,16 +400,16 @@ void func_8002A9CC(s32 arg0) ;
 
 extern u8 *D_800D1B78[];
 extern u8 *D_800D1B80[];
-void func_8002A9D8(void) ;
+void Announcer_DebugPrintParties(void) ;
 
 extern s8 D_80091A18;
 void func_8002AAD0(u8 arg0) ;
 
-extern void func_8002A25C();
-extern void func_80024180();
+extern void Announcer_Reset();
+extern void Audio_EndJingle();
 
-extern void func_80023A3C(s32, s32, s32);
-extern void func_8002AAFC(s32);
+extern void Audio_PlayJingle(s32, s32, s32);
+extern void Announcer_UpdateBattleState(s32);
 
 void func_8002B43C(void) ;
 
@@ -430,7 +430,7 @@ void func_8002C2A0(unsigned short arg0)
 ;
 
 extern s32 D_800D1A90[];
-void func_800314D4(s32 arg0) ;
+void Audio_QueueCommand(s32 arg0) ;
 
 void Audio_QueueDelay(u16 a) ;
 
@@ -508,7 +508,7 @@ void func_80031E6C(u16 arg0) ;
 #define GB_PULSE2_DIRTY(n) (((u8 *)&D_800D2760)[(n) * 2 + 1])
 s16 GbAudio_RenderPulse2(void) ;
 
-void func_80032E40(u8 arg0) ;
+void GbAudio_ClearChannel(u8 arg0) ;
 
 extern u8 D_800D2B40;
 extern u8 D_800D2B46;
@@ -547,7 +547,7 @@ extern u8 D_800D2B70[3];
 extern u8 D_800D2B49;
 extern void func_800331C8(void);
 extern void func_800331B8(void);
-extern void func_80032E40(u8);
+extern void GbAudio_ClearChannel(u8);
 // Reset hardware registers and software channels while frame updates are disabled.
 void GbAudio_ResetState(void) ;
 
@@ -645,16 +645,16 @@ void func_80033C50(s32 arg0) ;
 void func_80033C58(u8 arg0) ;
 
 extern u8 D_800D2C6B;
-extern u8 func_800347E8(u8);
+extern u8 GbAudio_ReadStreamByte(u8);
 extern void func_80033ED8(u8, u8);
 extern void GbAudio_ReadChannelParameters(u8, u8);
 extern void func_80033ED0(void);
-extern void func_800348C4(u8, u8);
-extern s32 func_80034838(u8, u8, u8);
+extern void GbAudio_SetNoteDuration(u8, u8);
+extern s32 GbAudio_GetNoteFrequency(u8, u8, u8);
 extern void func_800339DC(u8);
 void GbAudio_ProcessChannelStream(u8 channel) ;
 
-extern u8 func_800347E8(u8 arg0);
+extern u8 GbAudio_ReadStreamByte(u8 arg0);
 void GbAudio_ReadChannelParameters(u8 channel, u8 value) ;
 
 extern void (*D_800921E4[])(u8, u8);
@@ -752,7 +752,7 @@ void func_800347DC(s32 arg0, s32 arg1) ;
 
 extern u8 GbAudio_LoadStreamByte(const u8 *);
 
-void func_800348C4(u8 arg0, u8 arg1)
+void GbAudio_SetNoteDuration(u8 arg0, u8 arg1)
 ;
 
 void GbAudio_SetGroupTempo(u8 arg0, u16 arg1) ;
@@ -768,7 +768,7 @@ void func_80034A94(u16 arg0) ;
 
 extern const u8 *D_80094454[];
 extern u8 GbAudio_StartSequenceChannel(const u8 *command);
-extern u8 func_80034CF8(const u8 *arg0);
+extern u8 GbAudio_ReadByte(const u8 *arg0);
 void GbAudio_StartSequence(u16 sequence, u16 parameter, u16 volume)
 ;
 
@@ -784,7 +784,7 @@ extern u8 D_80092520; extern u8 D_800925E4[]; extern u8 D_800925E8[]; u8 *func_8
 
 extern void GbAudio_ResetState(void); void func_80034DD0(void) ;
 
-extern void func_800331D4(void); void func_80034DF0(void) ;
+extern void GbAudio_UpdateChannels(void); void func_80034DF0(void) ;
 
 u8 func_80034E10(const u8 *arg0, s32 unused) ;
 
@@ -848,8 +848,8 @@ extern s32 D_80122A40;
 extern s32 D_80122B18;
 extern s32 D_8009486C;
 extern void Sched_InitClientQueue(void *, s32, s32);
-extern void func_80005568(void *);
-extern OSMesg func_80004F34(u8 *);
+extern void Sched_AddClient(void *);
+extern OSMesg Sched_WaitClientQueue(u8 *);
 extern void profiler_log_thread4_time(void);
 extern void Audio_InitializeTaskState(void);
 extern s32 Audio_BuildSchedulerTask(void);
@@ -894,9 +894,9 @@ s32 Audio_RequestIfChanged(s32 requestId) ;
 s32 func_800356CC(s32 arg0) ;
 
 extern u32 D_80124D50;
-void func_80035700(u32 seed) ;
+void Math_SeedLcg(u32 seed) ;
 
-u32 func_8003570C(void) ;
+u32 Math_NextLcg(void) ;
 
 Color_RGBA8 *Color_SetRGB(Color_RGBA8 *arg0, u8 r, u8 g, u8 b) ;
 
@@ -924,7 +924,7 @@ typedef Vec3f Vec3f359A0;
 Vec3f359A0 *Vec3f_CrossProduct(Vec3f359A0 *out, Vec3f359A0 *a, Vec3f359A0 *b) ;
 
 typedef Vec3f Vec3f35A10;
-Vec3f35A10 *func_80035A10(Vec3f35A10 *arg0) ;
+Vec3f35A10 *Vec3f_Normalize(Vec3f35A10 *arg0) ;
 
 void *Vec3s_SetComponents(void *arg0, s16 arg1, s16 arg2, s16 arg3) ;
 
@@ -957,7 +957,7 @@ void MtxF_SetRotationScaleTranslation(MtxF *matrix, S1_Vec3f *position, S1_Vec3s
 
 void MtxF_SetRotationAndScaledTranslation(MtxF *matrix, S1_Vec3f *position, S1_Vec3s *rotation, S1_Vec3f *scale) ;
 
-void func_80036714(void *a0,s32 a1,s32 a2,s32 a3,f32 a4);
+void MtxF_ApplyScaleTransform(void *a0,s32 a1,s32 a2,s32 a3,f32 a4);
 
 void MtxF_SetOrthonormalBasis(f32 matrix[4][4], Vec3f *up_direction, Vec3f *position, s32 rotation_y) ;
 
@@ -974,11 +974,11 @@ void MtxF_TransformVec3s(MtxF* arg0, S1_Vec3s* arg1) ;
 
 void MtxF_ToFixed(void *destination, MtxF *source) ;
 
-extern void func_80036714(void *, s32, s32, s32, f32);
+extern void MtxF_ApplyScaleTransform(void *, s32, s32, s32, f32);
 void MtxF_BuildTransform(MtxF *arg0, S1_Vec3f *arg1, S1_Vec3s *arg2, S1_Vec3f *arg3, MtxF *arg4, MtxF *arg5) ;
 
 extern s16 MathUtil_Atan2s(f32 y, f32 x);
-void func_80037120(S1_Vec3f *arg0, S1_Vec3f *arg1, f32 *arg2, s16 *arg3, s16 *arg4) ;
+void Vec3f_CalculateDistanceAngles(S1_Vec3f *arg0, S1_Vec3f *arg1, f32 *arg2, s16 *arg3, s16 *arg4) ;
 
 void Camera_ComputeEyeFromAngles(S1_Vec3f *from, S1_Vec3f *to, f32 dist, s16 pitch, s16 yaw) ;
 
@@ -988,7 +988,7 @@ s32 Math_StepToS32(s32 current, s32 target, s32 inc, s32 dec) ;
 
 f32 Math_StepToF(f32 current, f32 target, f32 inc, f32 dec) ;
 
-s16 func_80037360(s16* arg0, s32 arg1, s32 arg2) ;
+s16 PackedBits_ReadSigned(s16* arg0, s32 arg1, s32 arg2) ;
 
 void Color_RGBToHSV(f32 arg0, f32 arg1, f32 arg2, S1_Vec3f* arg3) ;
 
@@ -1013,7 +1013,7 @@ u32 Color_AdjustRGBA8(u32 word, S1_arg1_func_80010CA8 adjustment) ;
 
 void GeoNode_Init(S1_GraphNode* arg0, u8 arg1) ;
 
-void func_80037E3C(S1_GraphNode* arg0, S1_func_D_86002F34_000_010 arg1, void* arg2) ;
+void GeoNode_SetCallback(S1_GraphNode* arg0, S1_func_D_86002F34_000_010 arg1, void* arg2) ;
 
 S1_GraphNode* GeoNode_CreateContainer(S1_MainPoolState* arg0, S1_GraphNode* arg1) ;
 
@@ -1030,7 +1030,7 @@ S1_unk_D_86002F34_alt1* GeoNode_CreateType4(S1_MemoryBlock* arg0, S1_unk_D_86002
 
 S1_unk_D_86002F34_alt16* GeoNode_CreateBackground(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt16* arg1, u8 arg2, u8 arg3, u8 arg4) ;
 
-s32 func_8003820C(s32 arg0, s32 arg1) ;
+s32 GeoNode_CreateClearDepth(s32 arg0, s32 arg1) ;
 
 S1_unk_D_8690A610* GeoNode_CreateFog(s32 arg0, S1_unk_D_8690A610* arg1, s16 arg2, s16 arg3, u8 r, u8 g, u8 b, u8 a) ;
 
@@ -1053,9 +1053,9 @@ typedef struct Candidate38390UnsignedVector {
 
 S1_unk_D_86002F34_alt19* GeoNode_CreateAmbientLight(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt19* arg1, u8 r, u8 g, u8 b) ;
 
-s32 func_80038474(s32 arg0, s32 arg1) ;
+s32 GeoNode_CreateUpdateLights(s32 arg0, s32 arg1) ;
 
-S1_GraphNode *func_800384C0(void *arg0, S1_GraphNode *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u16 arg8) ;
+S1_GraphNode *GeoNode_CreateShadowContext(void *arg0, S1_GraphNode *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u16 arg8) ;
 
 S1_unk_D_86002F34_alt12* GeoNode_CreateShadow(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt12* arg1, s16 arg2, s16 arg3, s16 arg4,
                                     s16 arg5) ;
@@ -1075,9 +1075,9 @@ S1_unk_D_86002F34_alt7* GeoNode_CreateDisplayListPart(S1_MainPoolState* arg0, S1
 
 S1_unk_D_86002F58_004_000 *GeoNode_CreateModelPart(S1_MainPoolState *pool, void *storage, s16 model, S1_Vec3f *position, S1_Vec3s *rotation, S1_Vec3f *scale) ;
 
-void *func_8003899C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) ;
+void *GeoNode_CreateDisplayListMatrix(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) ;
 
-extern void *func_8003899C(s32, s32, s32, s32, void *);
+extern void *GeoNode_CreateDisplayListMatrix(s32, s32, s32, s32, void *);
 void *GeoNode_CreateDisplayListMatrixFromTransform(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) ;
 
 S1_unk_D_86002F34_alt9* GeoNode_CreateScale(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt9* arg1, s32 arg2, Gfx* arg3, S1_Vec3f* arg4,
@@ -1101,7 +1101,7 @@ void GeoCamera_SetBackground(S1_unk_D_86002F34_00C* arg0, s16 arg1, s16 arg2, u8
 
 extern Gfx *Gfx_AllocDisplayList(s32);
 extern void MtxF_ToFixed(void *, MtxF *);
-void func_80039070(s32 arg0) ;
+void GeoRender_InitMatrixStack(s32 arg0) ;
 
 void GeoRender_CommitMatrix(Mtx *fixed) ;
 
@@ -1111,14 +1111,14 @@ void GeoRender_PushMultipliedMatrix(MtxF *matrix, Mtx *fixed) ;
 
 Mtx *GeoRender_PushScaledMatrix(S1_Vec3f *scale, Mtx *fixed) ;
 
-void *func_8003936C(s32 arg0) ;
+void *GeoRender_GetRelativeMatrix(s32 arg0) ;
 
 void *GeoRender_GetMatrix(s32 arg0) ;
 
 extern u8 D_800948E4[];
 void GeoRender_ResetTransformStack(void) ;
 
-void func_800393F0(S1_Vec3f *arg0) ;
+void GeoRender_PushScale(S1_Vec3f *arg0) ;
 
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 // Allocate the four projection-plane corners used by GeoOverlay_DrawFadeQuad.
@@ -1129,9 +1129,9 @@ void GeoOverlay_DrawFadeQuad(S1_unk_D_86002F34_00C_0CC* arg0, S1_unk_D_86002F34_
 extern s32 D_80039808_alpha_hint_0;
 #define COSS(x) D_80088E50[(u16)(x) >> 4]
 #define SINS(x) D_80087E50[(u16)(x) >> 4]
-void func_80039808(Vtx* arg0, S1_unk_D_86002F34_00C_0CC* arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7) ;
+void GeoOverlay_SetRotatedVertex(Vtx* arg0, S1_unk_D_86002F34_00C_0CC* arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7) ;
 
-Vtx *func_800398F8(S1_unk_D_86002F34_00C_0CC *arg0) ;
+Vtx *GeoOverlay_BuildRotatingQuad(S1_unk_D_86002F34_00C_0CC *arg0) ;
 
 void GeoOverlay_DrawRotatingQuad(S1_unk_D_86002F34_00C_0CC* arg0, UNUSED S1_unk_D_86002F34_00C_040* arg1) ;
 
@@ -1141,20 +1141,20 @@ extern s32 D_80124D60;
 
 void Geo_ProcessNodeChildren(void *root) ;
 
-extern void func_8003B690(s32);
+extern void Geo_PrepareTranslate(s32);
 extern void Geo_PrepareAnimatedPart(s32);
 void Geo_PrepareShadowChildren(s32 root) ;
 
 extern void Geo_ProcessNodeChildren(void *);
 void Geo_NodeReference(S1_unk_D_86002F34_alt2 *arg0) ;
 
-/* mkdraft:func_8003A4CC begin */
+/* mkdraft:Geo_NodeCamera begin */
 extern void Gfx_ApplyScissorRect(void **);
 extern void func_80077DC0(Mtx *, u16 *, f32, f32, f32, f32, f32);
 extern void func_8003A2C8(void *);
 
-void func_8003A4CC(S1_GraphNode *arg0) ;
-/* mkdraft:func_8003A4CC end */
+void Geo_NodeCamera(S1_GraphNode *arg0) ;
+/* mkdraft:Geo_NodeCamera end */
 
 void Geo_NodeType3Pass(s32 arg0) ;
 
@@ -1209,20 +1209,20 @@ void Geo_NodeCullDistance(S1_GraphNode *root) ;
 void Geo_NodeSwitchCase(S1_GraphNode *root) ;
 
 extern void GeoRender_PushMultipliedMatrix(MtxF *, Mtx *);
-void func_8003B5AC(S1_unk_D_86002F34_alt5 *arg0) ;
+void Geo_NodeTranslateRotate(S1_unk_D_86002F34_alt5 *arg0) ;
 
 extern s32 D_8009499C;
 extern Mtx *GeoRender_PushScaledMatrix(S1_Vec3f *, Mtx *);
-void func_8003B600(S1_unk_D_86002F34_alt22 *arg0) ;
+void Geo_NodeTranslate(S1_unk_D_86002F34_alt22 *arg0) ;
 
 extern void Geo_PrepareShadowChildren(s32);
 
-void func_8003B690(s32 arg0) ;
+void Geo_PrepareTranslate(s32 arg0) ;
 
-extern void func_8003E8C8(S1_Vec3f *, S1_Vec3s *, S1_Vec3f *, s32);
+extern void ModelAnim_EvaluateJointTransform(S1_Vec3f *, S1_Vec3s *, S1_Vec3f *, s32);
 extern void MtxF_SetRotationScaleTranslation(MtxF *, S1_Vec3f *, S1_Vec3s *, S1_Vec3f *);
 extern void MtxF_SetRotationAndScaledTranslation(MtxF *, S1_Vec3f *, S1_Vec3s *, S1_Vec3f *);
-extern void func_800393F0(S1_Vec3f *);
+extern void GeoRender_PushScale(S1_Vec3f *);
 extern s32 D_80124D68[];
 
 void Geo_NodeAnimatedPart(s32 root) ;
@@ -1230,33 +1230,33 @@ void Geo_NodeAnimatedPart(s32 root) ;
 void Geo_PrepareAnimatedPart(s32 root) ;
 
 extern void GeoRender_SubmitMaterial(s16, Mtx *);
-extern void func_8003DA20(s32, s32);
-void func_8003BC48(S1_unk_D_86002F34_alt7 *arg0) ;
+extern void GeoRender_SubmitDisplayList(s32, s32);
+void Geo_NodeDisplayListPart(S1_unk_D_86002F34_alt7 *arg0) ;
 
-extern void func_8003E7B0(S1_unk_D_86002F58_004_000_040_raw *, u16, s32);
+extern void ModelAnim_BeginCurveContext(S1_unk_D_86002F58_004_000_040_raw *, u16, s32);
 extern void ModelAnim_BeginEventContext(S1_unk_D_86002F58_004_000_054 *, u16, s32);
 extern void ModelAnim_EndCurveContext(void);
 extern void ModelAnim_EndEventContext(void);
 extern void GeoRender_SetMaterialParams(S1_Color_RGBA8_u32, u8, u32);
-extern void func_800707D0(void *);
+extern void ModelRenderer_AdvanceFrame(void *);
 extern void func_80070860(s32);
 void Geo_NodeModelPart(void *root) ;
 
-void func_8003BEF0(S1_unk_D_86002F34_alt8 *arg0) ;
+void Geo_NodeDisplayListMatrix(S1_unk_D_86002F34_alt8 *arg0) ;
 
 extern Mtx *GeoRender_SetMatrix(MtxF *, Mtx *);
 
-void func_8003BF9C(S1_unk_D_86002F34_alt9 *arg0) ;
+void Geo_NodeScale(S1_unk_D_86002F34_alt9 *arg0) ;
 
 void Geo_NodeDisplayList(S1_unk_func_80011B94 *arg0) ;
 
-extern void func_8003EE20(s32 *, s32, s32);
+extern void ModelAnim_GetEventAtFrame(s32 *, s32, s32);
 extern void GeoRender_SetMaterialTexture(s32, S1_Color_RGBA8_u32, void *, void *, s32);
 void Geo_NodeShadowTexture(void *root) ;
 
-void func_8003C2D8(s32 id) ;
+void GeoRender_RecordAnchorPosition(s32 id) ;
 
-extern void func_8003C2D8(s32);
+extern void GeoRender_RecordAnchorPosition(s32);
 void Geo_NodeAnchor(S1_unk_D_86002F34_alt23 *arg0) ;
 
 extern void Geo_ProcessNodeChildren(void *); void Geo_NodeGroup(void *arg0) ;
@@ -1299,13 +1299,13 @@ struct S1_arg1_func_81407874_014_000_010 {
       u8 unk_0E;
       u8 unk_0F;
 };
-void func_8003CA30(Gfx* arg0, S1_arg1_func_81407874_014_000_010* arg1) ;
+void GeoRender_SetCombineMode(Gfx* arg0, S1_arg1_func_81407874_014_000_010* arg1) ;
 
 extern S1_arg1_func_81407874_014_000_010 D_80094AAC[];
 void func_8003CB3C(Gfx *arg0, u8 arg1, u8 arg2) ;
 
 extern s32 D_801261A8;
-void func_8003CBD4(void) ;
+void GeoRender_SyncMaterialState(void) ;
 
 typedef struct SceneMaterialState {
     s32 unknown00;
@@ -1328,7 +1328,7 @@ extern s32 D_801261A4;
 extern s32 D_800949A4[][11];
 void GeoRender_SetRenderMode(void) ;
 
-s32 func_8003CD58(s32 arg0) ;
+s32 GeoRender_IsUntexturedMode(s32 arg0) ;
 
 void GeoRender_ApplyMaterialState(void) ;
 
@@ -1359,9 +1359,9 @@ typedef struct {
 void GeoRender_SetPrimitiveColor(ScenePrimitiveColor *node) ;
 
 extern void func_8003D188_batch_decl_marker(void);
-void func_8003D188(u8 *arg0) ;
+void GeoRender_SetCombineTableEntry(u8 *arg0) ;
 
-void func_8003D1F8(s32 arg0) ;
+void GeoRender_DisableTexture(s32 arg0) ;
 
 typedef struct {
     u8 format;
@@ -1389,7 +1389,7 @@ void GeoRender_SelectMaterialSlot(s16 slot) ;
 extern SceneMaterialParameters D_801261B0;
 void func_8003D7B8(s16 arg0) ;
 
-s16 func_8003D808(s16 arg0) ;
+s16 GeoRender_NormalizeTextureFormat(s16 arg0) ;
 
 extern s32 D_800949A0;
 extern void GeoRender_SelectMaterialSlot(s16);
@@ -1398,7 +1398,7 @@ extern void GeoRender_BindTexture(SceneMaterialParameters *);
 void GeoRender_SubmitMaterial(s16 format, Mtx *matrix) ;
 
 extern u32 Memmap_GetFragmentVaddr(Gfx **);
-void func_8003DA20(s32 arg0, s32 arg1) ;
+void GeoRender_SubmitDisplayList(s32 arg0, s32 arg1) ;
 
 void GeoRender_SetMaterialParams(S1_Color_RGBA8_u32 color, u8 level, u32 flags) ;
 
@@ -1426,12 +1426,12 @@ s32 ModelAnim_AdvanceCurveFrame(S1_unk_D_86002F58_004_000_040_raw* arg0, u16 arg
 
 extern s32 D_801263E0; void ModelAnim_ResetCurveContext(void) ;
 
-void func_8003E7B0(S1_unk_D_86002F58_004_000_040_raw *arg0, u16 arg1, s32 arg2) ;
+void ModelAnim_BeginCurveContext(S1_unk_D_86002F58_004_000_040_raw *arg0, u16 arg1, s32 arg2) ;
 
 extern s32 D_801263E0; void ModelAnim_EndCurveContext(void) ;
 
 extern S1_unk_D_800ABCC0 D_801263B0[2];
-void func_8003E8C8(S1_Vec3f *arg0, S1_Vec3s *arg1, S1_Vec3f *arg2, s32 arg3) ;
+void ModelAnim_EvaluateJointTransform(S1_Vec3f *arg0, S1_Vec3s *arg1, S1_Vec3f *arg2, s32 arg3) ;
 
 void ModelAnim_ClearTransformChannel(S1_unk_D_86002F58_004_000 *arg0) ;
 
@@ -1469,7 +1469,7 @@ void ModelAnim_BeginEventContext(S1_unk_D_86002F58_004_000_054 *state, u16 rende
 
 extern s32 D_80126410; void ModelAnim_EndEventContext(void) ;
 
-void func_8003EE20(s32 *arg0, s32 arg1, s32 arg2) ;
+void ModelAnim_GetEventAtFrame(s32 *arg0, s32 arg1, s32 arg2) ;
 
 void ModelAnim_ClearEventTrack(S1_unk_D_86002F58_004_000 *arg0) ;
 
@@ -1479,7 +1479,7 @@ void ModelAnim_SetEventFrame(S1_unk_D_86002F58_004_000 *arg0, s16 value) ;
 
 void func_8003EF60(S1_unk_D_86002F58_004_000 *arg0) ;
 
-void func_8003EF70(S1_unk_D_86002F58_004_000 *arg0) ;
+void ModelAnim_ResumeEventTrack(S1_unk_D_86002F58_004_000 *arg0) ;
 
 s32 ModelAnim_IsEventFrame(S1_unk_D_86002F58_004_000 *arg0, s16 value) ;
 
@@ -1492,21 +1492,21 @@ extern S1_GraphNode* GeoNode_CreateContainer(S1_MainPoolState*, S1_GraphNode*);
 extern u8 D_80126438[];
 void ModelRenderer_InitDisplayRoots(void) ;
 
-extern void func_8003F03C(s32, S1_unk_D_86002F58_004_000 *);
-void func_8003F018(s32 arg0) ;
+extern void ModelRenderer_AttachDisplayObjectTo(s32, S1_unk_D_86002F58_004_000 *);
+void ModelRenderer_AttachDisplayObject(s32 arg0) ;
 
 extern S1_unk_D_86002F58_004_000 *GeoNode_CreateModelPart(S1_MainPoolState *, void *, s16, S1_Vec3f *, S1_Vec3s *, S1_Vec3f *);
-void func_8003F03C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) ;
+void ModelRenderer_AttachDisplayObjectTo(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) ;
 
 void ModelRenderer_AttachSecondaryDisplayObject(void *arg0) ;
 
 extern void ModelRenderer_ResetModelState(void *);
 extern void func_8006D430(s32);
-void func_8003F114(S1_unk_D_86002F58_004_000 *node, s16 animation, s16 model, void *data) ;
+void Model_InitDisplayObject(S1_unk_D_86002F58_004_000 *node, s16 animation, s16 model, void *data) ;
 
 extern void func_8006D438();
 
-void func_8003F1DC(S1_unk_D_86002F58_004_000 *arg0) ;
+void ModelRenderer_ClearDisplayObject(S1_unk_D_86002F58_004_000 *arg0) ;
 
 typedef SceneAnimationBank *(*SceneAnimationBankGetter)(s32, s32);
 typedef struct {
@@ -1582,22 +1582,22 @@ void geo_layout_cmd_open_node(void) ;
 void geo_layout_cmd_close_node(void) ;
 
 extern void *D_80126454;
-void func_8003FD34(void *arg0) ;
+void register_graph_node(void *arg0) ;
 
 extern S1_MainPoolState *D_80126450;
-extern void func_8003FD34(void *);
+extern void register_graph_node(void *);
 void geo_layout_cmd_attach_node(void) ;
 
 void func_8003FDD0(void) ;
 
 extern S1_GraphNode *func_80037E9C(S1_MainPoolState *, S1_GraphNode *);
-void func_8003FE2C(void) ;
+void geo_layout_cmd_create_container(void) ;
 
 void geo_layout_cmd_create_reference(void) ;
 
 extern S1_unk_D_86002F34_00C *GeoNode_CreateCamera(S1_MainPoolState *, S1_unk_D_86002F34_00C *, s16, s16, s16, s16);
 extern void Camera_ComputeEyeFromAngles(S1_Vec3f *, S1_Vec3f *, f32, s16, s16);
-void func_8003FEB8(void) ;
+void geo_layout_cmd_create_camera(void) ;
 
 void geo_layout_cmd_create_type3(void) ;
 
@@ -1609,7 +1609,7 @@ void geo_layout_cmd_create_perspective(void) ;
 
 void geo_layout_cmd_create_background(void) ;
 
-extern s32 func_8003820C(s32, s32);
+extern s32 GeoNode_CreateClearDepth(s32, s32);
 void geo_layout_cmd_create_clear_depth(void) ;
 
 void geo_layout_cmd_noop(void) ;
@@ -1621,7 +1621,7 @@ void geo_layout_cmd_create_light(void) ;
 
 void geo_layout_cmd_28(void) ;
 
-s32 func_80038474(s32, s32);
+s32 GeoNode_CreateUpdateLights(s32, s32);
 
 void geo_layout_cmd_29(void) ;
 
@@ -1695,15 +1695,15 @@ void Model_AdjustTextureColors(SceneTextureModel *model, S1_arg1_func_80010CA8 a
 typedef struct { s32 unused0; s32 unused1; s32 offset; s32 size; } CandidateJpegHeader;
 extern s32 Jpeg_DecodeImage(u32, s32, u8 *);
 extern void MainPool_ResetStateToOffset(void *, s32);
-void *func_80041130(void *arg0, void *arg1, s32 arg2, CandidateJpegHeader *arg3) ;
+void *Jpeg_AllocAndDecodeFragment(void *arg0, void *arg1, s32 arg2, CandidateJpegHeader *arg3) ;
 
 extern void Yay0_DecompressAndRelocate(u8 *, u8 *);
-u8 *func_800411F0(void *arg0, u8 *arg1, s32 arg2, u8 *arg3) ;
+u8 *Yay0_AllocAndDecompressFragment(void *arg0, u8 *arg1, s32 arg2, u8 *arg3) ;
 
 extern void Util_Memcpy(u32 *, const u32 *, s32);
-void *func_8004124C(void *arg0, void *arg1, s32 arg2, s32 arg3, u32 arg4) ;
+void *Asset_AllocAndCopyFragment(void *arg0, void *arg1, s32 arg2, s32 arg3, u32 arg4) ;
 
-extern void func_80003F74(u8 *, u8 *, u8 *, s32);
+extern void Dma_WriteChunks(u8 *, u8 *, u8 *, s32);
 s32 Fragment_LoadResourceFromRomRange(s32 pool, s32 destination, s32 start, s32 end, s32 buffer, s32 capacity) ;
 
 #define RELOCATIONS_SIZE 1
@@ -1717,12 +1717,12 @@ struct S1_Fragment {
       u32 sizeInRam;
       char data[RELOCATIONS_SIZE];
 };
-void func_800413A0(S1_MainPoolState* arg0, u32 arg1, S1_Fragment* arg2) ;
+void Fragment_RelocateAndCommitResource(S1_MainPoolState* arg0, u32 arg1, S1_Fragment* arg2) ;
 
 extern s32 Fragment_LoadResourceFromRomRange(s32, s32, s32, s32, s32, s32);
 s32 func_800413E8(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4, s32 arg5) ;
 
-s32 func_80041430(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) ;
+s32 BinArchive_LoadFileToPool(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) ;
 
 typedef struct SceneProcessedModel SceneProcessedModel;
 typedef SceneProcessedModel *(*SceneModelEntry)(s32, s32);
@@ -1751,14 +1751,14 @@ SceneProcessedModel *Fragment_ProcessGeoLayout();
 
 void Fragment_ProcessGeoLayoutList(S1_MemoryBlock* arg0, S1_arg1_func_80019420* arg1) ;
 
-/* mkdraft:func_800416C8 begin */
+/* mkdraft:PokeIcon_LoadModelArchive begin */
 typedef struct { s16 kind; s16 id; s16 buffer; s8 variant; u8 unknown07; OSMesgQueue *reply; void *data; s32 source; u8 *destination; s32 size; S1_arg1_func_80010CA8 adjustment; } SceneWorkerMessageLoad;
 extern u8 *MainPool_InitState(u8 *, s32);
 extern void MainPool_FinalizeAllocation(S1_MemoryBlock *);
 extern OSThread D_80126530;
 
-void func_800416C8(SceneWorkerMessageLoad *message) ;
-/* mkdraft:func_800416C8 end */
+void PokeIcon_LoadModelArchive(SceneWorkerMessageLoad *message) ;
+/* mkdraft:PokeIcon_LoadModelArchive end */
 
 typedef struct {
     s16 kind;
@@ -1775,19 +1775,19 @@ typedef struct {
 } SceneWorkerMessage;
 void PokeIcon_LoadResourceList(SceneWorkerMessageLoad *message) ;
 
-s32 func_80041430(s32, s32, s32, s32, s32, s32);
+s32 BinArchive_LoadFileToPool(s32, s32, s32, s32, s32, s32);
 void func_80041A18(void *arg0) ;
 
 // Dispatcher passes an OSMesg (void*) that this handler reads as a
-// SceneWorkerMessageLoad (the typedef above func_800416C8's splice).
-extern void func_800416C8(SceneWorkerMessageLoad *);
-extern void func_8004186C(void *);
+// SceneWorkerMessageLoad (the typedef above PokeIcon_LoadModelArchive's splice).
+extern void PokeIcon_LoadModelArchive(SceneWorkerMessageLoad *);
+extern void PokeIcon_LoadAnimation(void *);
 extern OSMesgQueue D_80126F00;
-void func_80041A78(void *arg0) ;
+void PokeIcon_ThreadMain(void *arg0) ;
 
-void func_80041A78(void *);
+void PokeIcon_ThreadMain(void *);
 extern void *D_80126EE0;
-void func_80041B84(void) ;
+void PokeIcon_StartThread(void) ;
 
 void PokeIcon_InitLoadContext(SceneLoadContext *context, s32 flags, s32 modelBufferSize) ;
 
@@ -1806,21 +1806,21 @@ void PokeIcon_InitResourceArchives(void) ;
 
 extern s32 D_80126F28;
 extern s32 D_80126F2C;
-void func_80041F14(void) ;
+void PokeIcon_OpenImageArchive(void) ;
 
 extern s16 D_8009F428[];
 s32 func_80041F60(s16 *arg0) ;
 
 typedef Func80041FA0State Func80041FA0Packed;
-s32 func_80041FD0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) ;
+s32 PokeIcon_RequestFrameLoadWithVariant(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) ;
 void func_80041FA0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2) ;
 
 extern void *Util_Malloc(s32);
-s32 func_800421E0(SceneLoadContext *arg0, s32 arg1, s32 arg2) ;
+s32 PokeIcon_RequestBackgroundLoad(SceneLoadContext *arg0, s32 arg1, s32 arg2) ;
 
-s32 func_800422B4(SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3) ;
+s32 PokeIcon_RequestAnimationLoad(SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3) ;
 
-s32 func_8004239C(SceneLoadContext *arg0, s32 arg1) ;
+s32 PokeIcon_RequestImageLoad(SceneLoadContext *arg0, s32 arg1) ;
 
 u32 Model_FindLowestTextureAddress(SceneTextureModel *model) ;
 
@@ -1842,25 +1842,25 @@ s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *context, SceneLoadResult 
 
 extern s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *, SceneLoadResult *);
 
-s32 func_800427B8(SceneLoadContext *arg0) ;
+s32 PokeIcon_PollFrameLoad(SceneLoadContext *arg0) ;
 
-s32 func_80042808(SceneLoadContext *arg0) ;
+s32 PokeIcon_PollBackgroundLoad(SceneLoadContext *arg0) ;
 
 s32 func_80042858(SceneLoadContext *arg0) ;
 
 s32 func_800428A8(SceneLoadContext *arg0) ;
 
-void func_800428F8(SceneLoadContext *arg0) ;
+void PokeIcon_WaitFrameLoad(SceneLoadContext *arg0) ;
 
 void PokeIcon_WaitBackgroundLoad(SceneLoadContext *arg0) ;
 
-void func_80042968(SceneLoadContext *arg0) ;
+void PokeIcon_WaitAnimationLoad(SceneLoadContext *arg0) ;
 
 void func_800429A0(SceneLoadContext *arg0) ;
 
 s32 func_80042A64(s32 arg0) ;
 
-extern void *func_80004B4C(s32 arg0, s32 arg1);
+extern void *BinArchive_GetFile(s32 arg0, s32 arg1);
 extern S1_MemoryBlock *MainPool_AllocState(s32 arg0, s32 arg1);
 extern s32 main_pool_get_available(void);
 extern void MainPool_FinalizeAllocation(S1_MemoryBlock *arg0);

@@ -58,7 +58,7 @@ void func_8F60009C(s16 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern void func_800459AC(u8*, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8*, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_8F6000EC(s32 x, s32 y, u8* image) {
     u8* pixels;
@@ -68,8 +68,8 @@ void func_8F6000EC(s32 x, s32 y, u8* image) {
 
     if (image != NULL) {
         /* This setup grouping preserves IDO's matched prologue schedule. */
-        currentX = (s16)x; pixels = func_8004CA60(image); for (offset = 0, currentY = y; offset < 128; offset += 64) {
-            func_800459AC(pixels, image[4], image[5], *(u16*)image, 32, 1, 0, 2, 2, 0, 0, 0, 0);
+        currentX = (s16)x; pixels = Texture_GetData(image); for (offset = 0, currentY = y; offset < 128; offset += 64) {
+            Gfx_LoadTextureBlock(pixels, image[4], image[5], *(u16*)image, 32, 1, 0, 2, 2, 0, 0, 0, 0);
             func_80044270((s16)currentX, (s16)currentY, (s16)(*(u16*)image * 2), 64, 0, 0, 512, 512, 0);
             pixels += 0x1000;
             currentY += 64;
@@ -87,7 +87,7 @@ void func_8F6001FC(void) {
         func_8F6000EC(172, 240, D_8F600C08);
     }
     func_8F60009C(coordinates, 340, 240);
-    func_8004D19C(coordinates[0], coordinates[1], (s32)D_8F600C08, 0, 0);
+    Texture_Draw(coordinates[0], coordinates[1], (s32)D_8F600C08, 0, 0);
 }
 
 void func_8F60028C(void) {
@@ -98,18 +98,18 @@ void func_8F60028C(void) {
     s16* mode;
     s32 font;
 
-    func_800498C4();
+    Font_ResetDrawState();
     mode = &D_8F600BFE;
     font = *mode == 1 ? 16 : 2;
-    func_800496A4(font, 0);
+    Font_SetActive(font, 0);
     Font_EnableTwoCycleTexturing();
     func_8004972C(255, 255, 255, 255);
-    func_800497E4(0, 0, 255, 255);
+    Font_SetPrimColor(0, 0, 255, 255);
     func_8F60009C(coordinates, 320, 40);
-    func_800495F8(coordinates[0], coordinates[1], 1, func_8004C874(0x42, 10));
+    Font_PrintfAligned(coordinates[0], coordinates[1], 1, Text_GetString(0x42, 10));
     Font_DisableTwoCycleTexturing();
     font = *mode == 1 ? 8 : 1;
-    func_800496A4(font, 0);
+    Font_SetActive(font, 0);
     for (i = 0, y = 70, label = D_8F600BC0; i < 3; i++, y += 22, label++) {
         if (i != D_8F600BF6) {
             func_8004972C(255, 255, 255, 255);
@@ -117,20 +117,20 @@ void func_8F60028C(void) {
             func_8004972C(255, 255, 0, 255);
         }
         func_8F60009C(coordinates, 320, y);
-        func_800495F8(coordinates[0], coordinates[1], 2, func_8004C874(0x42, *label));
+        Font_PrintfAligned(coordinates[0], coordinates[1], 2, Text_GetString(0x42, *label));
         switch (i) {
         case 0:
-            func_800495F8(coordinates[0], coordinates[1], 0, func_8004C874(0x42, D_8F600BC8[D_8F600BF4]));
+            Font_PrintfAligned(coordinates[0], coordinates[1], 0, Text_GetString(0x42, D_8F600BC8[D_8F600BF4]));
             break;
         case 1:
-            func_800495F8(coordinates[0], coordinates[1], 0, D_8F600BD0, D_8F600BFA, D_8F600C04 - 1);
+            Font_PrintfAligned(coordinates[0], coordinates[1], 0, D_8F600BD0, D_8F600BFA, D_8F600C04 - 1);
             break;
         case 2:
-            func_800495F8(coordinates[0], coordinates[1], 0, D_8F600BDC, D_8F600BFC, D_8F600C06 - 1);
+            Font_PrintfAligned(coordinates[0], coordinates[1], 0, D_8F600BDC, D_8F600BFC, D_8F600C06 - 1);
             break;
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 void func_8F6004D4(void) {
@@ -138,10 +138,10 @@ void func_8F6004D4(void) {
     GfxImage_FillCurrent(&D_800D0510, 0x5295);
     func_8F6001FC();
     func_8F60028C();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
-extern void func_8004E0F0(u8 *, s32, s32);
+extern void ResourceManager_LoadTrainerImage(u8 *, s32, s32);
 
 // Archive header at the input state's +0x28: `data` is the payload base and each 16-byte entry
 // from +0x10 holds that image's offset into it.
@@ -165,12 +165,12 @@ void func_8F60051C(void) {
         if (state->unk_10[0] != state->unk_08[1] || state->unk_10[1] != state->unk_08[2]) {
             entry = &archive->entries[state->unk_08[1]];
             src = archive->data + entry->offset;
-            func_8004E0F0(state->image, state->unk_08[1], state->unk_08[2]);
+            ResourceManager_LoadTrainerImage(state->image, state->unk_08[1], state->unk_08[2]);
             state->unk_10[0] = state->unk_08[1];
             state->unk_10[1] = state->unk_08[2];
             buf = (u8 *)main_pool_alloc(0x10, 1);
             if (buf != NULL) {
-                func_80003F74(buf, src, src + 0x10, 0);
+                Dma_WriteChunks(buf, src, src + 0x10, 0);
                 state->unk_10[3] = *(s32 *)buf;
                 main_pool_try_free((s32)buf);
             }
@@ -307,11 +307,11 @@ void func_8F6009F0(void) {
     mode = &D_8F600BFF;
     do {
         main_pool_push_state(0x64697370);
-        func_80008514(StageContext_Allocate(*mode, 0, 2, 0, 2, 1));
-        func_800086A4(2);
+        StageContext_Activate(StageContext_Allocate(*mode, 0, 2, 0, 2, 1));
+        StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_8F60051C();
             func_8F6004D4();
             state = func_8F600948(state);
@@ -322,7 +322,7 @@ void func_8F6009F0(void) {
             default: running = 1; repeat = 1; break;
             }
         } while (running);
-        func_80008574();
+        StageContext_Deactivate();
         main_pool_pop_state(0x64697370);
     } while (repeat);
 }
@@ -337,9 +337,9 @@ s32 fragment74_main(s32 arg0, s32 arg1) {
     s32 sp1C;
     main_pool_push_state(0x54524E56);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    sp1C = func_8004C09C(0x43);
+    sp1C = ResourceManager_Init(0x43);
     func_8004C4B0(0x42);
-    func_80047588(0x3F, 0);
+    Font_Init(0x3F, 0);
     Asset_LoadToSegment((((u32)&D_1000000) & 0x0F000000) >> 24, &D_446E30, &D_447D00, 0);
     func_8F600020(sp1C);
     func_8F6009F0();

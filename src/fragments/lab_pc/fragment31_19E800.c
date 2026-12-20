@@ -122,7 +122,7 @@ void func_8822B8FC(void) {
 extern u8 func_88903B00[];
 void func_8822B930(s32 arg0) {
     u8 buffer[128];
-    LabPC_OpenMessageDialog(func_8004C8A0(buffer, 128, 37, arg0),
+    LabPC_OpenMessageDialog(Text_FormatString(buffer, 128, 37, arg0),
         380, 287, 4, 219, 220, 180, 2, 0, &D_880068B4, &D_880068B8,
         func_88903B00, func_8822B8FC);
 }
@@ -133,14 +133,14 @@ void func_8822B9C4(void) {
     D_880068B8 = 0;
 }
 
-extern s32 *func_800635E0(u8);
+extern s32 *Item_GetName(u8);
 extern s32 func_8004C54C(s32, s32);
-extern void *func_8004C874(s32, s32);
+extern void *Text_GetString(s32, s32);
 extern void func_88001900(void);
 
 void func_8822B9EC(void) {
     if (D_88234910->unk_190 != 0) {
-        func_8004C54C(24, (s32)func_800635E0(D_88234910->unk_189));
+        func_8004C54C(24, (s32)Item_GetName(D_88234910->unk_189));
         if (D_88234910->unk_194 == 4) {
             if (D_88234910->unk_18C != 0) {
                 func_8822B930(116);
@@ -151,7 +151,7 @@ void func_8822B9EC(void) {
             if (D_88234910->unk_194 == 3) {
                 func_8004C54C(25, ((u8 *)D_88234910) + 329);
             } else {
-                func_8004C54C(25, (s32)func_8004C874(37, D_88234910->unk_194 + 103));
+                func_8004C54C(25, (s32)Text_GetString(37, D_88234910->unk_194 + 103));
             }
             if (D_88234910->unk_18C != 0) {
                 func_8822B930(115);
@@ -167,7 +167,7 @@ void func_8822B9EC(void) {
 }
 
 /* mkdraft:func_8822BAF8 begin */
-extern s32 func_80063754(u8 arg0);
+extern s32 Item_IsMail(u8 arg0);
 extern s32 func_8800005C(void);
 
 
@@ -191,7 +191,7 @@ void func_8822BAF8(void) {
                     func_8822B80C();
                     break;
                 }
-            } else if (func_80063754(D_88234910->unk_189) != 0) {
+            } else if (Item_IsMail(D_88234910->unk_189) != 0) {
                 switch (*(s16 *)(base + 0x28)) {
                 case 0:
                 case 1:
@@ -216,12 +216,12 @@ void func_8822BAF8(void) {
 
 /* mkdraft:func_8822BC58 begin */
 extern void func_88002BA0(u8, u8, u8);
-extern s32 func_8004D334(s32, s32);
-extern void func_8004D40C(s32);
+extern s32 TextureFont_Begin(s32, s32);
+extern void TextureFont_SetSpacing(s32);
 extern s32 func_8800005C(void);
-extern s32 func_80049290(s32, s32, const char *);
-extern s32 func_80063754(u8);
-extern void func_8004D5B8(s32, s32, s32, const char *, ...);
+extern s32 Font_MeasureString(s32, s32, const char *);
+extern s32 Item_IsMail(u8);
+extern void TextureFont_Printf(s32, s32, s32, const char *, ...);
 extern void func_8821D930(s32);
 
 // Storage list header, laid out like fragment31_1A5E10's LabPCStorageList. The
@@ -232,7 +232,7 @@ extern void func_8821D930(s32);
 // label's measured width: list 1 on names[0]'s row, list 3 on names[1]'s row.
 // menu+0/menu+2 is the box origin and menu+8 points at the two label strings.
 // When func_8800005C selects a fragment29 mode, only list 3's counts are
-// printed, on names[0]'s row; otherwise a Pokemon in func_80063754's set
+// printed, on names[0]'s row; otherwise a Pokemon in Item_IsMail's set
 // (species 0x9E or 0xB5-0xBD) also gets list 1's counts above it. The second
 // row's offset is the s16 at menu+0x16 plus 26.
 
@@ -242,19 +242,19 @@ void func_8822BC58(void) {
 
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_88002BA0(255, 255, 255);
-    func_8004D334(239, 0);
-    func_8004D40C(1);
+    TextureFont_Begin(239, 0);
+    TextureFont_SetSpacing(1);
     if (func_8800005C() != 0) {
-        func_8004D5B8(*(s16 *)(menu + 0) + func_80049290(8, 1, *(char **)(*(u8 **)(menu + 8))) + 6,
+        TextureFont_Printf(*(s16 *)(menu + 0) + Font_MeasureString(8, 1, *(char **)(*(u8 **)(menu + 8))) + 6,
                      *(s16 *)(menu + 2) + 6, 0, "%d/%d",
                      ((LabPCStorageList *)D_88234630)[3].count,
                      ((LabPCStorageList *)D_88234630)[3].capacity);
-    } else if (func_80063754(D_88234910->unk_189) != 0) {
-        func_8004D5B8(*(s16 *)(menu + 0) + func_80049290(8, 1, *(char **)(*(u8 **)(menu + 8))) + 6,
+    } else if (Item_IsMail(D_88234910->unk_189) != 0) {
+        TextureFont_Printf(*(s16 *)(menu + 0) + Font_MeasureString(8, 1, *(char **)(*(u8 **)(menu + 8))) + 6,
                      *(s16 *)(menu + 2) + 6, 0, "%d/%d",
                      ((LabPCStorageList *)D_88234630)[1].count,
                      ((LabPCStorageList *)D_88234630)[1].capacity);
-        func_8004D5B8(*(s16 *)(menu + 0) + func_80049290(8, 1, *(char **)(*(u8 **)(menu + 8) + 4)) + 6,
+        TextureFont_Printf(*(s16 *)(menu + 0) + Font_MeasureString(8, 1, *(char **)(*(u8 **)(menu + 8) + 4)) + 6,
                      *(s16 *)(menu + 0x16) + *(s16 *)(menu + 2) + 26, 0, "%d/%d",
                      ((LabPCStorageList *)D_88234630)[3].count,
                      ((LabPCStorageList *)D_88234630)[3].capacity);
@@ -294,7 +294,7 @@ void func_8822BE00(u8 arg0) {
     mask.unk_04 = (u8 *)(((u8 *)D_88234910) + 0xC4);
     _bzero(mask.unk_04, 5);
     if (func_8800005C() != 0) {
-        if (func_80063754(arg0) != 0) {
+        if (Item_IsMail(arg0) != 0) {
             rows.count = 2;
             rows.codes = D_88233910;
         } else {
@@ -303,7 +303,7 @@ void func_8822BE00(u8 arg0) {
                 sel = 1;
             }
         }
-    } else if (func_80063754(arg0) != 0) {
+    } else if (Item_IsMail(arg0) != 0) {
         rows.count = 5;
         rows.codes = D_88233914;
     } else {
@@ -315,9 +315,9 @@ void func_8822BE00(u8 arg0) {
         for (i = 0; i < limit; i++) {
             if (*rows.codes == 3) {
                 func_8004C54C(0x15, (s32)D_8800686D);
-                ((s32 *)(((u8 *)D_88234910) + 0xA8))[i] = (s32)func_8004C8A0((void *)(((u8 *)D_88234910) + 0x149), 0x40, 0x25, 0x6A);
+                ((s32 *)(((u8 *)D_88234910) + 0xA8))[i] = (s32)Text_FormatString((void *)(((u8 *)D_88234910) + 0x149), 0x40, 0x25, 0x6A);
             } else {
-                ((s32 *)(((u8 *)D_88234910) + 0xA8))[i] = (s32)func_8004C874(0x25, *rows.codes + 0x67);
+                ((s32 *)(((u8 *)D_88234910) + 0xA8))[i] = (s32)Text_GetString(0x25, *rows.codes + 0x67);
             }
             if (func_882025B4(*rows.codes, arg0) != 0) {
                 mask.unk_00 = 1;
@@ -330,33 +330,33 @@ void func_8822BE00(u8 arg0) {
         }
     }
     if (sel == limit) {
-        LabPC_OpenMessageDialog((s8 *)func_8004C874(0x25, 0x6E), 0x17C, 0x11F, 4, 0xFF, 0xAA, 0x8C, 2, 0,
+        LabPC_OpenMessageDialog((s8 *)Text_GetString(0x25, 0x6E), 0x17C, 0x11F, 4, 0xFF, 0xAA, 0x8C, 2, 0,
                                 &D_880068B4, &D_880068B8, (s32 *)func_88903B00, (void (*)(void))D_88000E4C);
         Util_Free(D_88234910);
         return;
     }
     if (limit == 1) {
         func_882026A4(D_882345F4, 4);
-        func_8004C54C(0x18, (s32)func_800635E0(arg0));
+        func_8004C54C(0x18, (s32)Item_GetName(arg0));
         func_8822B930(0x6C);
         Util_Free(D_88234910);
         return;
     }
     func_88002AA8((void *)(((u8 *)D_88234910) + 0x24), 0, (void *)(((u8 *)D_88234910) + 0xA8), rows.count, 8, 1, 6, 0, 0, 0, 0, 0,
                   sel, &mask);
-    func_8004C54C(0x18, (s32)func_800635E0(arg0));
-    D_88234910->unk_10 = (s32)func_8004C8A0((void *)(((u8 *)D_88234910) + 0xC9), 0x80, 0x25, 0x6D);
+    func_8004C54C(0x18, (s32)Item_GetName(arg0));
+    D_88234910->unk_10 = (s32)Text_FormatString((void *)(((u8 *)D_88234910) + 0xC9), 0x80, 0x25, 0x6D);
     D_88234910->unk_0C = 0;
     D_88234910->unk_14 = 4;
     D_88234910->unk_18 = 1;
     D_88234910->unk_1A = 4;
-    if (func_80063754(arg0) != 0) {
+    if (Item_IsMail(arg0) != 0) {
         for (i = 0; i < 2; i++) {
-            ((s32 *)(((u8 *)D_88234910) + 0xBC))[i] = (s32)func_8004C874(0x25, i + 0x70);
+            ((s32 *)(((u8 *)D_88234910) + 0xBC))[i] = (s32)Text_GetString(0x25, i + 0x70);
         }
         func_88002AA8((void *)(((u8 *)D_88234910) + 0x74), 0, (void *)(((u8 *)D_88234910) + 0xBC), 2, 8, 1, 6, 0, 0, 0, 0, 0, 0,
                       &D_88006020);
-    D_88234910->unk_60 = (s32)func_8004C874(0x25, 0x6F);
+    D_88234910->unk_60 = (s32)Text_GetString(0x25, 0x6F);
     D_88234910->unk_5C = 0;
     D_88234910->unk_64 = 4;
     D_88234910->unk_68 = 1;

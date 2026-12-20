@@ -15,8 +15,8 @@
 }
 Gfx *DisplayList_BuildAnimatedModelTexture(Gfx *gfx, DisplayListAddresses26 *addresses, s32 index) {
     Func810059D0_LoadTextureBlock(gfx++, addresses->textures[index]);
-    func_8007087C();
-    gfx = func_80070974(gfx);
+    ModelRenderer_UpdateModel();
+    gfx = ModelRenderer_Draw(gfx);
     gSPSetGeometryMode(gfx++, 0x00020000);
     gSPEndDisplayList(gfx++);
     return gfx;

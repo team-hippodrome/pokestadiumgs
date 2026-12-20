@@ -26,7 +26,7 @@ void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16
     }
 }
 
-void func_80044424(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle, s32 tile) {
+void GfxRect_DrawTexturedTile(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle, s32 tile) {
     S1_unk_D_800A7440 rect;
 
     GfxRect_SetBounds(&rect, x, y, x + width - 1, y + height - 1);
@@ -120,7 +120,7 @@ void Gfx_DrawTextureRgba16Ia8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8* arg4, 
     GfxRect_DrawTextured(arg0, arg1, arg2, arg3, 0, 0, 0x400, 0x400, arg7);
 }
 
-void func_800459AC(s32 image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette,
+void Gfx_LoadTextureBlock(s32 image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette,
                    s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt) {
     u32 loadSize;
     u32 increment;
@@ -179,7 +179,7 @@ void func_800459AC(s32 image, s32 format, s32 size, u32 width, u32 height, s32 s
     gDPSetTileSize(D_800D0510++, renderTile, 0, 0, (width - 1) << 2, (height - 1) << 2);
 }
 
-void func_80045DB4(s32 image, s32 tmem, s32 tile, s32 format, s32 size, u32 width, u32 height,
+void Gfx_LoadMultiBlock(s32 image, s32 tmem, s32 tile, s32 format, s32 size, u32 width, u32 height,
                    s32 swapped, s32 palette, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt) {
     u32 loadSize;
     u32 increment;
@@ -238,7 +238,7 @@ void func_80045DB4(s32 image, s32 tmem, s32 tile, s32 format, s32 size, u32 widt
     gDPSetTileSize(D_800D0510++, renderTile, 0, 0, (width - 1) << 2, (height - 1) << 2);
 }
 
-void func_80046204(s32 image, s32 format, s32 size, u32 width, u32 height, u32 uls, u32 ult, u32 lrs,
+void Gfx_LoadTextureTile(s32 image, s32 format, s32 size, u32 width, u32 height, u32 uls, u32 ult, u32 lrs,
                    u32 lrt, s32 palette, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt) {
     Gfx *loadCommand;
     u32 renderLine;
@@ -300,7 +300,7 @@ s32 func_80046540(s32 arg0, s32 arg1) {
     return (arg1 / arg0) & ~1;
 }
 
-void func_8004657C(void) {
+void Gfx_ResetScreenScissor(void) {
     s32 width;
     s32 height;
 
@@ -315,7 +315,7 @@ void func_8004657C(void) {
     gDPSetScissor(D_800D0510++, G_SC_NON_INTERLACE, 0, 0, width, height);
 }
 
-void func_80046634(s32 image) {
+void Gfx_DrawTiledBackground(s32 image) {
     s32 y;
     s32 x;
     s32 width;
@@ -345,7 +345,7 @@ void func_80046634(s32 image) {
     }
 }
 
-void func_800468A0(s32 arg0) { func_8004657C(); func_80046634(arg0); }
+void Gfx_DrawScreenBackground(s32 arg0) { Gfx_ResetScreenScissor(); Gfx_DrawTiledBackground(arg0); }
 
 void Gfx_SetVertexAttributes(Vtx* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9) {
     arg0->v.ob[0] = arg1;

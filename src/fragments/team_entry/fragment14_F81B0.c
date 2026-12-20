@@ -15,13 +15,13 @@ extern s32 func_8131109C(void *);
 extern void func_8130F7B8(s32, s32);
 extern void _bzero(void *, s32);
 
-extern void func_80057908(u8);
-extern s32 func_8005A0B4(s32);
+extern void GbPak_EnablePullShutdown(u8);
+extern s32 GbSave_LoadMainSaveAndBoxSpecies(s32);
 void func_81300020(s32 arg0) {
     main_pool_pop_state(0x50504354);
     main_pool_push_state(0x50504354);
-    func_80057908((u8)arg0);
-    func_8005A0B4(arg0);
+    GbPak_EnablePullShutdown((u8)arg0);
+    GbSave_LoadMainSaveAndBoxSpecies(arg0);
 }
 
 s32 func_81300064(s32 arg0) {
@@ -82,18 +82,18 @@ void Fragment14_UpdateTitleText(void *arg0, s32 arg1) {
     char *text;
 
     if (arg1 != 0) {
-        text = func_8004C874(0xF, 0x5D);
+        text = Text_GetString(0xF, 0x5D);
     } else {
         if ((*(u16 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x950) & 0xFF00) == 0x200) {
             arg1 = *(s16 *)(*(u8 **)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x940) +
                            0x3E);
             if (arg1 >= 0) {
-                text = func_8004C874(0xF, arg1);
+                text = Text_GetString(0xF, arg1);
             } else {
                 text = (char *)(*(u8 **)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x940));
             }
         } else {
-            text = func_8004C874(0xF, 0x2B);
+            text = Text_GetString(0xF, 0x2B);
         }
     }
     if (text != *(char **)(((u8 *)arg0 + 0x18000) + 0x2164)) {
@@ -140,21 +140,21 @@ s32 func_813002D0(void *arg0) {
 // The next slot from arg1 in direction arg2 that takes part (unk_900 >= -1), or one past either end.
 s32 func_81300314(void *arg0, s32 arg1, s32 arg2) { u8 *base = (u8 *)arg0 + 0x18000; do { arg1 += arg2; if (arg1 < 0 || arg1 >= 4) break; if (*(s8 *)(*(u8 **)(base + 0x2148) + arg1 + 0x900) >= -1) break; } while (1); return arg1; }
 
-extern void func_80057944(s32);
+extern void GbPak_DisablePullShutdown(s32);
 
 void func_81300350(void) {
     s32 var_s0;
 
     var_s0 = 0;
     do {
-        func_80057944(var_s0 & 0xFF);
+        GbPak_DisablePullShutdown(var_s0 & 0xFF);
         var_s0 += 1;
     } while (var_s0 != 4);
 }
 
 extern void *func_81609530(s32);
 extern void func_81307DC0(void *, s32, s32, s32, void *);
-extern void func_8005D9E0(s32, void *);
+extern void GbSave_GetTrainerIdAndName(s32, void *);
 extern void func_81302EE4(void *, void *, void *, s32, void *, void *);
 extern s32 func_8130A460(void *, s32, s32, void *);
 extern s32 func_81304178(u8 *, s32, s32, s32);
@@ -177,7 +177,7 @@ void Fragment14_ConfigureControllerSelection(void *arg0, s32 arg1, s32 arg2, s32
     id = 0;
     name[0] = D_81312180;
     if (arg2 < 4 && arg2 >= 0) {
-        func_8005D9E0(arg2, (s32 *)info);
+        GbSave_GetTrainerIdAndName(arg2, (s32 *)info);
         HAL_Strcpy((s8 *)name, (s8 *)info + 2);
         id = *(u16 *)info;
         if (func_81300064(arg2) != 0) {
@@ -220,17 +220,17 @@ void func_81300570(Fragment14SetupState *arg0) {
 
     func_817000A4(arg0);
     if ((*(u16 *)(arg0->data + 0x950) & 0xFF00) == 0x200) {
-        name = func_8004C874(0xF, 0x30);
+        name = Text_GetString(0xF, 0x30);
         if (*(s16 *)(*(u8 **)(arg0->data + 0x940) + 0x3E) >= 0) {
-            text = func_8004C874(0xF, *(s16 *)(*(u8 **)(arg0->data + 0x940) + 0x3E));
+            text = Text_GetString(0xF, *(s16 *)(*(u8 **)(arg0->data + 0x940) + 0x3E));
         } else {
             text = *(u8 **)(arg0->data + 0x940);
         }
         index = 1;
     } else {
-        text = func_8004C874(0xF, 0x2B);
+        text = Text_GetString(0xF, 0x2B);
         if (*(s16 *)(*(u8 **)(arg0->data + 0x940) + 0x3E) >= 0) {
-            name = func_8004C874(0xF, *(s16 *)(*(u8 **)(arg0->data + 0x940) + 0x3E));
+            name = Text_GetString(0xF, *(s16 *)(*(u8 **)(arg0->data + 0x940) + 0x3E));
         } else {
             name = *(u8 **)(arg0->data + 0x940);
         }
@@ -283,10 +283,10 @@ extern u8 D_8009F860[];
 extern void func_80041E2C(void);
 extern s32 func_80041C98(s32);
 extern s32 ModelPreview_Create(s32, s32, s32);
-extern s32 func_8004D878(u8 *, s32, u8 *);
-extern s32 func_80055948(s32);
+extern s32 Icon_LoadForPokemon(u8 *, s32, u8 *);
+extern s32 Save_EnsureBankLoaded(s32);
 extern s32 Save_SelectTeamGroup(s32);
-extern void func_80055BF8(void);
+extern void Deck_CompactRegisteredTeams(void);
 extern u8 func_8005D8CC(s32);
 extern void *func_81609530(s32);
 extern void func_8130E99C(u8 *, s32, s32, u8 *);
@@ -331,15 +331,15 @@ void func_81300830(void *arg0, void *arg1, void *arg2, s32 arg3) {
     func_80041E2C();
     resource = func_80041C98(1);
     model = (void *)ModelPreview_Create(resource, 0x38, 0x38);
-    func_8004D878((u8 *)arg0 + 0x98, 0x84, NULL);
+    Icon_LoadForPokemon((u8 *)arg0 + 0x98, 0x84, NULL);
     ((State *)arg0)->data = (u8 *)arg2;
     *(u8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x955) = 0;
     func_800060F4(8, 2);
     if (*(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x944) >= 0) {
-        func_80055948(0);
-        func_80055948(1);
+        Save_EnsureBankLoaded(0);
+        Save_EnsureBankLoaded(1);
         Save_SelectTeamGroup(*(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x944));
-        func_80055BF8();
+        Deck_CompactRegisteredTeams();
     }
     ((State *)arg0)->unk1A13C = 0;
     ((State *)arg0)->mode = 0;
@@ -453,7 +453,7 @@ void func_81300BE8(void *arg0, void *arg1, s32 arg2) {
         } else {
             data = *(u8 **)((u8 *)arg0 + 0x18000 + 0x2148);
             if (((s8 *)data)[arg2 + 0x900] >= 0 && ((s8 *)data)[arg2 + 0x900] < 4) {
-                HAL_Strcpy((s8 *)(*(u8 **)((u8 *)arg0 + 0x18000 + 0x2148) + arg2 * 12 + 0x904), func_8004C874(15, ((s8 *)data)[arg2 + 0x900] + 98));
+                HAL_Strcpy((s8 *)(*(u8 **)((u8 *)arg0 + 0x18000 + 0x2148) + arg2 * 12 + 0x904), Text_GetString(15, ((s8 *)data)[arg2 + 0x900] + 98));
             }
             *(u16 *)(*(u8 **)((u8 *)arg0 + 0x18000 + 0x2148) + arg2 * 2 + 0x934) = 0;
         }
@@ -563,7 +563,7 @@ void Fragment14_InitSelectedController(void *arg0) {
     func_81300350();
     state->status = 0;
     if (selected >= 0 && selected < 4) {
-        func_80057908(selected);
+        GbPak_EnablePullShutdown(selected);
     }
     Fragment14_ConfigureControllerSelection(arg0, func_813002D0(arg0), selected, 1, 0, 1, 0);
     state->mode = 1;
@@ -815,7 +815,7 @@ void Fragment14_UpdateSelectionCommit(void *arg0, s32 arg1) {
         }
         if (*(s8 *)(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot * 12 + 0x904) == 0) {
             HAL_Strcpy((s8 *)((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot * 12 + 0x904,
-                       func_8004C874(0xF, *(s8 *)(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot + 0x900) + 0x62));
+                       Text_GetString(0xF, *(s8 *)(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot + 0x900) + 0x62));
         }
         ((Fragment14SetupState *)arg0)->data[((Fragment14SetupState *)arg0)->slot + 0x93C] = 4;
         Fragment14_AdvanceSelectionSlot(arg0, 1);
@@ -1033,7 +1033,7 @@ s32 func_813022D8(void *arg0) {
 
 extern void func_8160A270(void *);
 extern void func_8160A384(void *, s32, s32, s32);
-extern void func_80055028(void);
+extern void Save_FlushDirtyBanks(void);
 // Stores the party panel arg1 as a new team in the selected box, if it has room.
 s32 func_813022F4(void *arg0, void *arg1) {
     typedef struct {
@@ -1049,7 +1049,7 @@ s32 func_813022F4(void *arg0, void *arg1) {
             value = *(s8 *)((u8 *)(*(void **)((u8 *)arg0 + 0x1A148)) + 0x944);
             func_8160A384(arg1, value, sp1C, *(s32 *)((u8 *)arg0 + 0x1A168));
             ((State *)arg0)->status = 1;
-            func_80055028();
+            Save_FlushDirtyBanks();
             return 1;
         }
     }

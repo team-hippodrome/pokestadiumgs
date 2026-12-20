@@ -10,8 +10,8 @@
 
 /* mkdraft:func_87E18410 begin */
 extern void func_80007444(Gfx **, s32, s32, s32, s32, u16);
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern s32 Texture_Draw(s32, s32, s32, s32, s32);
 
 // Draws a row's panel: its label picture (texture 426) on a cleared 100x26 image.
 void func_87E18410(u8 *arg0) {
@@ -21,8 +21,8 @@ void func_87E18410(u8 *arg0) {
     func_80007444(&D_800D0510, 0, 0, 100, 26, 0xFFFE);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, G_RM_TEX_EDGE, G_RM_TEX_EDGE2);
-    handle = func_8004C990(426, D_87E1B468[*var_t7]);
-    func_8004D19C(0, 0, handle, 0, 0);
+    handle = ResourceManager_GetTexture(426, D_87E1B468[*var_t7]);
+    Texture_Draw(0, 0, handle, 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 /* mkdraft:func_87E18410 end */
@@ -142,8 +142,8 @@ void func_87E18828(u8 *arg0) {
         *(s32 *)(slots + i * 0x90 + 4) = 0;
         node = func_87F0AEC0(arg0 + 0xC, func_87E18504, 0x0F000000, 0x64, 0x1A, func_87E18410, link + i * 0x90);
         if (node != NULL) {
-            func_8003F1DC(node + 0x24);
-            func_8003F114(node + 0x24, 0, -1, *(void **)(arg0 + 0x24));
+            ModelRenderer_ClearDisplayObject(node + 0x24);
+            Model_InitDisplayObject(node + 0x24, 0, -1, *(void **)(arg0 + 0x24));
             *(f32 *)(node + 0x5C) = 1.0f;
             *(f32 *)(node + 0x58) = 1.0f;
             *(f32 *)(node + 0x54) = 1.0f;
@@ -181,7 +181,7 @@ void func_87E189E8(s32 arg0) {
 s32 MainPool_AllocState(s32, M2C_UNK);              /* extern */
 M2C_UNK MainPool_FinalizeAllocation(s32);           /* extern */
 s32 func_80040E80(s32, M2C_UNK *);                  /* extern */
-M2C_UNK func_8004C8C0(M2C_UNK, s32);                /* extern */
+M2C_UNK ResourceManager_LoadTextureFile(M2C_UNK, s32);                /* extern */
 M2C_UNK func_87E10E64(M2C_UNK);                     /* extern */
 M2C_UNK func_87E10EA8(M2C_UNK);                     /* extern */
 M2C_UNK func_87E10F2C(M2C_UNK);                     /* extern */
@@ -214,7 +214,7 @@ void func_87E18A14(u8 *arg0, s32 arg1, s32 arg2) {
     }
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
-    func_8004C8C0(0x1AA, arg1);
+    ResourceManager_LoadTextureFile(0x1AA, arg1);
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
     sp24 = temp_v0;
     M2C_FIELD(arg0, s32 *, 0x24) = func_80040E80(temp_v0, &D_87E1B410);
@@ -249,12 +249,12 @@ void func_87E18B0C(void *arg0) {
         } else {
             func_87F0B1A4(draw_record, (f32 *)(node + 0x48), *(f32 *)(node + 0x48),
                           *(f32 *)(node + 0x4C) + -360.0f, *(f32 *)(node + 0x50), 0xF, 0x2000);
-            // func_8003570C returns an unsigned 32-bit value; the divide and the -45/-180
+            // Math_NextLcg returns an unsigned 32-bit value; the divide and the -45/-180
             // offsets map it onto the 90/360 degree ranges used by func_87F0B2F4.
             func_87F0B2F4(draw_record, (s16 *)(node + 0x42),
-                          ((f32) func_8003570C() / 4294967296.0f) * 90.0f - 45.0f,
-                          ((f32) func_8003570C() / 4294967296.0f) * 90.0f - 45.0f,
-                          ((f32) func_8003570C() / 4294967296.0f) * 360.0f - 180.0f, 0xF, 0);
+                          ((f32) Math_NextLcg() / 4294967296.0f) * 90.0f - 45.0f,
+                          ((f32) Math_NextLcg() / 4294967296.0f) * 90.0f - 45.0f,
+                          ((f32) Math_NextLcg() / 4294967296.0f) * 360.0f - 180.0f, 0xF, 0);
         }
         node = *(u8 **)(node + 4);
     }
@@ -267,7 +267,7 @@ void func_87E18B0C(void *arg0) {
 // offset 0xC to a state block whose render state begins 8 bytes in; func_87F0B1A4
 // receives it with the node's position floats at 0x48..0x50 (the second shifted by
 // -360.0f) and priority 15, then func_87F0B2F4 randomizes the node's rotation at
-// 0x42 from three LCG draws at func_8003570C, each scaled from [0,1) over
+// 0x42 from three LCG draws at Math_NextLcg, each scaled from [0,1) over
 // 4294967296.0f to -45..45, -45..45 and -180..180 degrees.
 
 
@@ -288,9 +288,9 @@ void func_87E18D20(void *arg0) {
             state = state_block + 8;
             func_87F0B1A4(state, (f32 *)(node + 0x48), *(f32 *)(node + 0x48),
                 *(f32 *)(node + 0x4C) + -360.0f, *(f32 *)(node + 0x50), 0xF, 0x2000);
-            temp_s2 = func_8003570C();
-            temp_s3 = func_8003570C();
-            temp_v0 = func_8003570C();
+            temp_s2 = Math_NextLcg();
+            temp_s3 = Math_NextLcg();
+            temp_v0 = Math_NextLcg();
             var_ft5 = (f32)(u32)temp_s3;
             var_ft4 = (f32)(u32)temp_v0;
             func_87F0B2F4(state, (s16 *)(node + 0x42), (((f32)temp_s2 / 4294967296.0f) * 90.0f) - 45.0f,

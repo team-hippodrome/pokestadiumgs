@@ -51,7 +51,7 @@ void func_800661F0(void) {
                 BattleSetup_SetRules(12);
                 BattleSetup_SetRoom(context->unk_30->unk_00 + 25);
                 fragment_b = BattleSetup_GetModeCode() & 0xFFFF;
-                fragment_a = func_8006A424();
+                fragment_a = BattleSetup_GetRoom();
                 BattleSetup_SetTrainerSet((u16)fragment_b, fragment_a, BattleSetup_IsRound2());
                 BattleSetup_SetTrainerIndex(context->unk_30->unk_01);
                 func_8006ABD8(&config);
@@ -74,11 +74,11 @@ void func_800661F0(void) {
                 Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 16,
                                      fragment20_ROM_START, fragment20_ROM_END, 1, (u32)context->unk_2C);
                 state = 3;
-                func_8006B0B8();
+                BattleSetup_ApplyPrepTeams();
             }
             break;
         case 3: {
-            void *selected = func_8006BAC4();
+            void *selected = BattleSetup_BuildOrderSelectArgs();
             if (selected != NULL) {
                 fragment_a = (((u32)D_84200000 & 0x0FF00000) >> 20) - 16;
                 fragment_b = (((u32)D_81600000 & 0x0FF00000) >> 20) - 16;
@@ -98,13 +98,13 @@ void func_800661F0(void) {
         case 4:
             fragment_a = (((u32)D_81100000 & 0x0FF00000) >> 20) - 16;
             fragment_b = (((u32)D_84100000 & 0x0FF00000) >> 20) - 16;
-            func_80026938((u16)func_8006AEB4());
+            func_80026938((u16)BattleSetup_GetStage());
             state = 5;
             Audio_SetModeBlocking(8, 18, 0);
             func_800355E4(90);
             Fragment_Load(fragment_a, fragment27_ROM_START, fragment27_ROM_END);
-            value = func_8006AEB4();
-            Fragment_LoadAndCall(fragment_b, fragment79_ROM_START, fragment79_ROM_END, value, (u32)func_8006C664());
+            value = BattleSetup_GetStage();
+            Fragment_LoadAndCall(fragment_b, fragment79_ROM_START, fragment79_ROM_END, value, (u32)BattleSetup_BuildBattleArgs());
             break;
         case 5:
             Audio_SetModeBlocking(10, 0, 0);

@@ -42,8 +42,8 @@ void func_8AF24508(s16 arg0) {
 extern u8 func_80054794(void);
 extern s32 func_8AC004E0(s16);
 extern void func_800547F4(s32);
-extern void func_80051D64(s32, s32);
-extern void func_80054E48(s32);
+extern void Save_CommitTypedRecord(s32, s32);
+extern void Save_FlushBank(s32);
 void func_8AF2458C(void) {
     s16 i;
     s32 bit;
@@ -56,8 +56,8 @@ void func_8AF2458C(void) {
         bit = (1 << i) & 0xFF;
         if (!(flags & bit) && (func_8AC004E0(i) != 0)) {
             func_800547F4((flags | bit) & 0xFF);
-            func_80051D64(0x13, 0);
-            func_80054E48(3);
+            Save_CommitTypedRecord(0x13, 0);
+            Save_FlushBank(3);
         }
         i++;
     } while (i < 3);
@@ -82,9 +82,9 @@ extern Flags_8AF24A7C *D_8AF3A62C;
 extern Flags_8AF24A7C *D_8AF3A630;
 extern Flags_8AF24A7C *D_8AF3A634;
 extern Flags_8AF24A7C *D_8AF3A638;
-extern u8 func_8005453C(s32);
+extern u8 Save_GetAcademyClassMedal(s32);
 // Clears bit 0 of every listed entry's flags, then sets it again for each entry whose
-// func_8005453C, func_80054794 bit or func_8AC004E0 check passes. Only the first six of
+// Save_GetAcademyClassMedal, func_80054794 bit or func_8AC004E0 check passes. Only the first six of
 // the nine D_8AF3A63C-D_8AF3A65C words are reset to 0 first.
 void func_8AF24628(void) {
     D_8AF3A464->flags &= ~1;
@@ -113,47 +113,47 @@ void func_8AF24628(void) {
     D_8AF3A64C = 0;
     D_8AF3A650 = 0;
 
-    if (func_8005453C(0) == 1) {
+    if (Save_GetAcademyClassMedal(0) == 1) {
         D_8AF3A61C->flags |= 1;
         D_8AF3A63C = 1;
     }
 
-    if (func_8005453C(1) == 1) {
+    if (Save_GetAcademyClassMedal(1) == 1) {
         D_8AF3A624->flags |= 1;
         D_8AF3A640 = 1;
     }
 
-    if (func_8005453C(2) == 1) {
+    if (Save_GetAcademyClassMedal(2) == 1) {
         D_8AF3A62C->flags |= 1;
         D_8AF3A644 = 1;
     }
 
-    if (func_8005453C(3) == 1) {
+    if (Save_GetAcademyClassMedal(3) == 1) {
         D_8AF3A618->flags |= 1;
         D_8AF3A648 = 1;
     }
 
-    if (func_8005453C(4) == 1) {
+    if (Save_GetAcademyClassMedal(4) == 1) {
         D_8AF3A620->flags |= 1;
         D_8AF3A64C = 1;
     }
 
-    if (func_8005453C(5) == 1) {
+    if (Save_GetAcademyClassMedal(5) == 1) {
         D_8AF3A628->flags |= 1;
         D_8AF3A650 = 1;
     }
 
-    if (func_8005453C(6) == 1) {
+    if (Save_GetAcademyClassMedal(6) == 1) {
         D_8AF3A630->flags |= 1;
         D_8AF3A654 = 1;
     }
 
-    if (func_8005453C(7) == 1) {
+    if (Save_GetAcademyClassMedal(7) == 1) {
         D_8AF3A634->flags |= 1;
         D_8AF3A658 = 1;
     }
 
-    if (func_8005453C(8) == 1) {
+    if (Save_GetAcademyClassMedal(8) == 1) {
         D_8AF3A638->flags |= 1;
         D_8AF3A65C = 1;
     }
@@ -327,10 +327,10 @@ void func_8AF25028(void) {
  void *parent3;
  void *child3;
  void *eye;
- func_8004C8C0(190);func_8004C8C0(187);
- func_800476A0(D_8AF3A3A0,2);func_800476FC(D_8AF3A3A0,2);
- func_80047738(0,func_8004C990(190,0),0,0);
- func_80047738(1,func_8004C990(187,1),0,0);
+ ResourceManager_LoadTextureFile(190);ResourceManager_LoadTextureFile(187);
+ Font_ClearItemGroups(D_8AF3A3A0,2);Font_SetItemGroups(D_8AF3A3A0,2);
+ Font_SetItemGroupAsset(0,ResourceManager_GetTexture(190,0),0,0);
+ Font_SetItemGroupAsset(1,ResourceManager_GetTexture(187,1),0,0);
  func_8AF00504(206);func_8AF00504(155);
  resource=func_8AF003A8(206);
  func_8AC04744(D_8AF3A6E8,resource,0x77696E5F,0x6D73675F);
@@ -621,8 +621,8 @@ void func_8AF25EA0(void) {
     (*(s16 *)((u8 *)(D_8AF3A3C0) + (0x32))) = 0x4B;
     if (D_8AF3A6E6 >= 0x15) {
         func_800547F4(D_8AF3A660);
-        func_80051D64(0x13, 0);
-        func_80054E48(3);
+        Save_CommitTypedRecord(0x13, 0);
+        Save_FlushBank(3);
         func_8AF24628();
         D_8AF3A662 = 3;
         func_8AF25F40(0);
@@ -632,8 +632,8 @@ void func_8AF25EA0(void) {
 }
 /* mkdraft:func_8AF25EA0 end */
 
-extern void func_800225C4(s32);
-extern void func_80021ED8(s32);
+extern void Audio_FadeOutMusic(s32);
+extern void Audio_PlayMusic(s32);
 extern void func_8AF00130(s32);
 
 s32 func_8AF25F40(s16 mode) {
@@ -675,7 +675,7 @@ s32 func_8AF25F40(s16 mode) {
             panel->unk_44 = scale;
             sScaleStep = (1.0f - scale) / 15.0f;
             sFrame = 0;
-            func_800225C4(0xF);
+            Audio_FadeOutMusic(0xF);
             func_8AF00130(0xEC);
             return 0;
         case 1:
@@ -688,7 +688,7 @@ s32 func_8AF25F40(s16 mode) {
                 panel->unk_48 = panel->unk_50;
                 panel->unk_44 = 1.0f;
                 panel->unk_4C = panel->unk_54;
-                func_80021ED8(0x49);
+                Audio_PlayMusic(0x49);
                 func_8AF00130(0xED);
                 return -1;
             }
@@ -707,13 +707,13 @@ void func_8AF2610C(void) {
     }
 }
 
-extern void func_80021ED8(s32);
-s32 func_80025D44();
+extern void Audio_PlayMusic(s32);
+s32 Audio_GetPlayingNoteCount();
 
 void func_8AF26154(void) {
-    if (func_80025D44() == 0) {
+    if (Audio_GetPlayingNoteCount() == 0) {
         (*(u16 *)((u8 *)(D_8AF3A664) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AF3A664) + (2))) | 1);
-        func_80021ED8(7);
+        Audio_PlayMusic(7);
         D_8AF3A662 = 5;
         if (D_8AF3A661 == 2) {
             D_8AF3A662 = 6;

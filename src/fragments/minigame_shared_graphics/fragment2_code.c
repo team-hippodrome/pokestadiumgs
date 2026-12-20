@@ -34,11 +34,11 @@ void func_81900020(s32 arg0) {
     MainPool_FinalizeAllocation(pool);
     st->scale = 0.0f;
     st->unk_014 = 0;
-    func_8004C8C0(0x1B1);
-    D_81900838 = func_87F08E3C(func_8004C990(0x1B1, 0), 0x0F000000);
+    ResourceManager_LoadTextureFile(0x1B1);
+    D_81900838 = func_87F08E3C(ResourceManager_GetTexture(0x1B1, 0), 0x0F000000);
     func_80037E9C(NULL, (void *)&D_81900DE0);
     for (i = 0; i < 4; i++) {
-        func_8003F03C((s32)&st->models[i], &D_81900DE0);
+        ModelRenderer_AttachDisplayObjectTo((s32)&st->models[i], &D_81900DE0);
         st->active[i] = 0;
     }
 }
@@ -54,7 +54,7 @@ void func_81900164(s32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4) {
     D_81900820.active[arg4] = 1;
     D_81900820.unk_014 = 0;
     model = &D_81900820.models[arg4];
-    func_8003F114(model, 0, -1, D_81900820.unk_01C);
+    Model_InitDisplayObject(model, 0, -1, D_81900820.unk_01C);
     D_81900820.models[arg4].unk_038 = 0.0f;
     D_81900820.models[arg4].unk_034 = 0.0f;
     D_81900820.models[arg4].unk_030 = 0.0f;
@@ -107,23 +107,23 @@ void func_8190037C(s32 arg0) {
         }
     }
     if (any) {
-        func_800498C4();
+        Font_ResetDrawState();
         sBlinkTimer++;
         if (sBlinkTimer > 20) {
             sBlinkTimer = 0;
         }
-        func_800496A4(1, 0);
+        Font_SetActive(1, 0);
         func_8004972C(255, 255, 255, 255);
         if (D_81900DF8 != 0 || sBlinkTimer >= 10) {
-            func_800495F8(100, 40, 1, D_81900800, D_81900710);
+            Font_PrintfAligned(100, 40, 1, D_81900800, D_81900710);
         }
         if (D_81900DF8 != 1 || sBlinkTimer >= 10) {
-            func_800495F8(100, 50, 1, D_8190080C, D_81900820.scale);
+            Font_PrintfAligned(100, 50, 1, D_8190080C, D_81900820.scale);
         }
         if (D_81900DF8 != 2 || sBlinkTimer >= 10) {
-            func_800495F8(100, 60, 1, D_81900818, D_81900714);
+            Font_PrintfAligned(100, 60, 1, D_81900818, D_81900714);
         }
-        func_800499EC();
+        Font_DrawQueuedItems();
     }
 }
 
@@ -145,7 +145,7 @@ void func_81900500(s32 arg0, s32 arg1) {
 
     if (arg0 == 5) {
         sceneObject = D_8009491C;
-        asset = func_8004C990(0x1B1, 0);
+        asset = ResourceManager_GetTexture(0x1B1, 0);
         gDPPipeSync(D_800D0510++);
         gDPSetPrimColor(D_800D0510++, 0, 0,
                         D_81900784[sceneObject->colorIndex].primRed,
@@ -158,7 +158,7 @@ void func_81900500(s32 arg0, s32 arg1) {
                        D_81900784[sceneObject->colorIndex].envBlue,
                        D_81900784[sceneObject->colorIndex].primAlpha);
         gDPSetCombine(D_800D0510++, 0x30B3FF, 0x5FFEFE38);
-        gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)asset));
+        gSPSegment(D_800D0510++, 0xF, Texture_GetData((u8 *)asset));
         gSPDisplayList(D_800D0510++, D_81900838);
         func_8003CD84();
     }
@@ -174,7 +174,7 @@ void func_819006A0(void *arg0)
     // scheduling ties by .loc line number; splitting the two initializations
     // and the loop head onto separate lines swaps the lui/addiu order of the
     // s0/s1/s2 address materialization.
-    var_s1 = (u8 *) &D_81900820; var_s0 = (u8 *) &D_81900840; do { func_8003F1DC(var_s0);
+    var_s1 = (u8 *) &D_81900820; var_s0 = (u8 *) &D_81900840; do { ModelRenderer_ClearDisplayObject(var_s0);
         var_s0 += 360;
         var_s1 += 4;
         *((s32 *) (var_s1 - 4)) = 0;

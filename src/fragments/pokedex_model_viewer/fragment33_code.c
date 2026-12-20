@@ -130,7 +130,7 @@ void func_884001CC(u8 *arg0) {
 }
 
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
-extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_88400284(s32 arg0) {
     s16 var_s0;
     s16 var_s1;
@@ -138,14 +138,14 @@ void func_88400284(s32 arg0) {
     u8 *temp_v0;
     u8 *var_s2;
 
-    temp_v0 = func_8004C990(0x3C, 0);
-    var_s2 = func_8004CA60(temp_v0);
+    temp_v0 = ResourceManager_GetTexture(0x3C, 0);
+    var_s2 = Texture_GetData(temp_v0);
     var_s0 = 0;
     var_s1 = 0xD8;
     func_8800528C(arg0);
     var_s3 = 0;
     do {
-        func_800459AC(var_s2, temp_v0[4], temp_v0[5], 0xA0, 0x18, 1, 0, 2, 2, 0, 0, 0, 0);
+        Gfx_LoadTextureBlock(var_s2, temp_v0[4], temp_v0[5], 0xA0, 0x18, 1, 0, 2, 2, 0, 0, 0, 0);
         func_80044270(0, var_s0, 0xA0, 0x18, -0x10, -0x10, 0x400, 0x400, 0);
         func_80044270(0xA0, var_s0, 0xA0, 0x18, 0x13F0, -0x10, -0x400, 0x400, 0);
         func_80044270(0, var_s1, 0xA0, 0x18, -0x10, 0x2F0, 0x400, -0x400, 0);
@@ -171,9 +171,9 @@ void func_8840045C(s16 x, s16 y, s16 width, s16 height) {
 }
 
 extern s32 func_886000F0(s32);
-void func_800498C4(void);
-void func_800499EC(void);
-void func_800496A4(s32, s32);
+void Font_ResetDrawState(void);
+void Font_DrawQueuedItems(void);
+void Font_SetActive(s32, s32);
 void Font_DrawAlignedText(s32, s32, s32, const char *);
 void func_88600170(s32, s32, s8);
 void func_88400610(void) {
@@ -215,15 +215,15 @@ void func_88400610(void) {
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 0, 255, 255, 255);
     gDPSetCombineLERP(D_800D0510++, 0, 0, 0, ENVIRONMENT, TEXEL0, 0, ENVIRONMENT, 0, 0, 0, 0, ENVIRONMENT, TEXEL0, 0, ENVIRONMENT, 0);
-    func_8004D19C(42, 195, func_8004C990(268, 0), 0, 0);
+    Texture_Draw(42, 195, ResourceManager_GetTexture(268, 0), 0, 0);
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 0, 255, 0, 255);
     gDPSetCombineLERP(D_800D0510++, TEXEL0, 0, ENVIRONMENT, 0, TEXEL0, 0, ENVIRONMENT, 0, TEXEL0, 0, ENVIRONMENT, 0, TEXEL0, 0, ENVIRONMENT, 0);
     gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0);
-    func_8004D19C(D_884017E0->unk_46, 201, func_8004C990(270, 0), 0, 0);
+    Texture_Draw(D_884017E0->unk_46, 201, ResourceManager_GetTexture(270, 0), 0, 0);
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 255, 255, 150, 255);
-    func_8004D1FC(func_8004C990(269, 0));
+    Texture_LoadBlock(ResourceManager_GetTexture(269, 0));
     func_8840045C(28, 22, 75, 24);
     func_8840045C(D_884017E0->unk_3E, 194, D_884017E0->unk_40, 24);
     if (func_886000F0(D_884017E0->species) >= 2) {
@@ -236,15 +236,15 @@ void func_88400610(void) {
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 220, 255, 230, 255);
     gDPSetRenderMode(D_800D0510++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
-    func_8004D19C(268, 22, func_8004C990(270, 1), 0, 0);
+    Texture_Draw(268, 22, ResourceManager_GetTexture(270, 1), 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
-    func_800496A4(1, 0);
+    Font_ResetDrawState();
+    Font_SetActive(1, 0);
     species = D_884017E0->species;
     if (species >= 254) name_id = 201; else name_id = species;
-    Font_DrawAlignedText(65, 29, 1, func_8004B7A4(name_id));
-    func_80048E30(D_8800687C, D_884017E0->unk_3C, 201, D_884017E0->unk_38, 1);
-    func_800499EC();
+    Font_DrawAlignedText(65, 29, 1, SpeciesModel_GetName(name_id));
+    Font_DrawString(D_8800687C, D_884017E0->unk_3C, 201, D_884017E0->unk_38, 1);
+    Font_DrawQueuedItems();
     gDPPipeSync(D_800D0510++);
     gDPSetCycleType(D_800D0510++, G_CYC_1CYCLE);
     gDPSetCombineMode(D_800D0510++, G_CC_SHADE, G_CC_SHADE);
@@ -257,19 +257,19 @@ void func_88400610(void) {
     gDPFillRectangle(D_800D0510++, 27, 215, 34, 218);
     gDPFillRectangle(D_800D0510++, 27, 21, 104, 47);
     gDPFillRectangle(D_800D0510++, D_884017E0->unk_3E - 1, 193, D_884017E0->unk_3E + D_884017E0->unk_40 + 1, 219);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 void func_88400F48(void) {
     s32 count;
     s32 i;
 
-    count = (u32) (((f32)func_80001FF0() * D_884017D0) / 2) & 0xFFFF;
-    func_800086A4(2);
+    count = (u32) (((f32)Display_GetRefreshRate() * D_884017D0) / 2) & 0xFFFF;
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(count);
     i = 0;
     if (count != 0) {
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_88400610();
             i += 1;
         } while (i != count);
@@ -299,7 +299,7 @@ void func_8840104C(void) {
     do {
         // Nonzero while a GB audio channel is active; input is ignored until the sound ends.
         channels = func_80026098();
-        func_80064D28();
+        Game_ReadInputs();
         if (D_884017E0->unk_31 != 0 && channels == 0) {
             D_884017E0->unk_30 = 3;
         }
@@ -329,7 +329,7 @@ void func_88401200(void) {
     u16 count;
     s32 i;
 
-    count = (u16)(((f32)func_80001FF0() * D_884017D4) / 2);
+    count = (u16)(((f32)Display_GetRefreshRate() * D_884017D4) / 2);
     *(u16 *)((u8 *)D_884017E0 + 0) = *(u16 *)((u8 *)D_884017E0 + 0) & 0xFFFB;
     *(u16 *)((u8 *)D_884017E0 + 0) = *(u16 *)((u8 *)D_884017E0 + 0) & 0xFFFD;
     *(s32 *)((u8 *)*(u32 *)((u8 *)D_884017E0 + 0x1C) + 0x4C) = 0;
@@ -337,7 +337,7 @@ void func_88401200(void) {
     i = 0;
     if (count != 0) {
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_88400610();
             i += 1;
         } while (i != count);
@@ -351,7 +351,7 @@ void func_88401200(void) {
 }
 
 extern void func_8004C4B0(s32);
-extern s32 func_80049290(s32, s32, s32);
+extern s32 Font_MeasureString(s32, s32, s32);
 extern void GeoCamera_SetViewport(void *, s16, s16, s16, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 // Allocates D_884017E0 for species `arg0`, fills its unk_34..unk_48 fields, and initializes its
@@ -368,11 +368,11 @@ void func_88401364(s32 arg0) {
     u16 species;
 
     func_8004C4B0(40);
-    func_8004C8C0(60);
-    func_8004C8C0(270);
-    func_8004C8C0(269);
-    func_8004C8C0(268);
-    func_8004C8C0(332);
+    ResourceManager_LoadTextureFile(60);
+    ResourceManager_LoadTextureFile(270);
+    ResourceManager_LoadTextureFile(269);
+    ResourceManager_LoadTextureFile(268);
+    ResourceManager_LoadTextureFile(332);
     D_884017E0 = Util_Malloc(sizeof(unk_D_884017E0));
     D_884017E0->species = arg0;
     // Ids above 253 index the species tables as 201 (Unown). func_886000C8 treats ids other
@@ -383,17 +383,17 @@ void func_88401364(s32 arg0) {
         species = 201;
     }
     table_index = species;
-    D_884017E0->unk_34 = func_8006397C(table_index);
-    D_884017E0->unk_35 = func_800639C0(table_index);
-    D_884017E0->unk_38 = func_8004C874(40, 16);
-    temp_v0 = func_80049290(1, 0, D_884017E0->unk_38);
+    D_884017E0->unk_34 = Pokemon_GetType1(table_index);
+    D_884017E0->unk_35 = Pokemon_GetType2(table_index);
+    D_884017E0->unk_38 = Text_GetString(40, 16);
+    temp_v0 = Font_MeasureString(1, 0, D_884017E0->unk_38);
     D_884017E0->unk_3C = 283 - temp_v0;
     D_884017E0->unk_3E = D_884017E0->unk_3C - 23;
     D_884017E0->unk_40 = temp_v0 + 32;
     D_884017E0->unk_42 = D_884017E0->unk_3E + 2;
     D_884017E0->unk_44 = D_884017E0->unk_40 - 4;
     D_884017E0->unk_46 = D_884017E0->unk_3E + 9;
-    D_884017E0->unk_48 = (u32)((func_80001FF0() * 12.0f) / 2);
+    D_884017E0->unk_48 = (u32)((Display_GetRefreshRate() * 12.0f) / 2);
     state = D_884017E0;
     state->flags = 0x106;
     state->clearColor = 1;
@@ -433,15 +433,15 @@ s32 fragment33_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x5A4F4F4D);
     Gfx_InitDisplayListBuffers(0x14000, 0);
     sp24 = StageContext_Allocate(0, 1, 3, 1, 2, 1);
-    func_8004C09C(3);
-    D_8800687C = func_80047588(1, 0);
+    ResourceManager_Init(3);
+    D_8800687C = Font_Init(1, 0);
     Font_EnableLineBreak();
     func_88401364(arg1);
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_88400F48();
     func_8840104C();
     func_88401200();
-    func_80008574();
+    StageContext_Deactivate();
     Util_Free(D_884017E0);
     func_80047610();
     func_8004C398();

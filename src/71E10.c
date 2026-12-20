@@ -136,9 +136,9 @@ s32 func_80071890(void *arg0, s32 arg1) {
 s32 func_800718B8(s32 arg0) { extern s32 D_8009F828[]; if (arg0 < 0 || arg0 >= 0xF) return 0; return D_8009F828[arg0]; }
 
 /*
- * Returns func_8004D690 applied to the unk_3A byte of arg0, or to 8 when arg0 is NULL. No caller found in code or data statically.
+ * Returns ResourceManager_LoadImage applied to the unk_3A byte of arg0, or to 8 when arg0 is NULL. No caller found in code or data statically.
  */
-s32 func_800718E4(u8 *arg0) { return func_8004D690(arg0 != NULL ? ((unk_func_80071210 *)arg0)->unk_3A : 8); }
+s32 func_800718E4(u8 *arg0) { return ResourceManager_LoadImage(arg0 != NULL ? ((unk_func_80071210 *)arg0)->unk_3A : 8); }
 
 /*
  * Returns the s16 unk_3C field of arg0, or -1 when arg0 is NULL.

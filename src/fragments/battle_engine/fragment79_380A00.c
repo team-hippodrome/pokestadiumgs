@@ -12,7 +12,7 @@ extern void func_841112C8(void);
 extern void func_84111248();
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(void *, void *, f32 *, s16 *, s16 *);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
 extern void func_84120BB4(u8 *, s32);
 extern void func_8410B884(u8 *, void *, u8 *, s16);
@@ -110,7 +110,7 @@ void func_841113F8(s32 arg0, s32 arg1) {
 
 extern Vec3f D_841839C0;
 extern Vec3f D_841839CC;
-extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(void *, void *, f32 *, s16 *, s16 *);
 void BattleAnim_UpdateAudioProjections(u8 *arg0, u8 *arg1) {
     Vec3f origin = D_841839C0;
     Vec3f reference = D_841839CC;
@@ -120,30 +120,30 @@ void BattleAnim_UpdateAudioProjections(u8 *arg0, u8 *arg1) {
     f32 reference_distance;
     s16 reference_angle;
     s16 reference_pitch;
-    func_80037120((u8 *)D_84191208 + 36, (arg0 + 168), &distance, &angle, &pitch);
-    func_8002421C(0, (f32)pitch, (s32)distance);
+    Vec3f_CalculateDistanceAngles((u8 *)D_84191208 + 36, (arg0 + 168), &distance, &angle, &pitch);
+    Audio_SetSoundPosition(0, (f32)pitch, (s32)distance);
     if (((unk_D_84193DD0 *)D_84193DD0)->unk_04 == 34 || ((unk_D_84193DD0 *)D_84193DD0)->unk_04 == 101) {
         if (D_841910E1 & 16) {
-            func_80037120((u8 *)D_8419120C + 36, arg1 + 168, &distance, &angle, &pitch);
+            Vec3f_CalculateDistanceAngles((u8 *)D_8419120C + 36, arg1 + 168, &distance, &angle, &pitch);
         } else {
-            func_80037120((u8 *)D_8419120C + 36, (arg0 + 168), &distance, &angle, &pitch);
+            Vec3f_CalculateDistanceAngles((u8 *)D_8419120C + 36, (arg0 + 168), &distance, &angle, &pitch);
         }
     } else {
-        func_80037120((u8 *)D_8419120C + 36, (arg0 + 168), &distance, &angle, &pitch);
+        Vec3f_CalculateDistanceAngles((u8 *)D_8419120C + 36, (arg0 + 168), &distance, &angle, &pitch);
     }
-    func_8002421C(1, (f32)pitch, (s32)distance);
+    Audio_SetSoundPosition(1, (f32)pitch, (s32)distance);
     if (D_841910E1 & 16) {
-        func_80037120(arg1 + 180, (arg1 + 168), &distance, &angle, &pitch);
-        func_80037120(&origin, &reference, &reference_distance, &reference_angle, &reference_pitch);
+        Vec3f_CalculateDistanceAngles(arg1 + 180, (arg1 + 168), &distance, &angle, &pitch);
+        Vec3f_CalculateDistanceAngles(&origin, &reference, &reference_distance, &reference_angle, &reference_pitch);
         pitch = reference_pitch - pitch;
-        func_80037120((arg1 + 168), &reference, &distance, &reference_angle, &reference_pitch);
-        func_8002421C(2, (f32)pitch, (s32)distance);
+        Vec3f_CalculateDistanceAngles((arg1 + 168), &reference, &distance, &reference_angle, &reference_pitch);
+        Audio_SetSoundPosition(2, (f32)pitch, (s32)distance);
     } else {
-        func_80037120(arg0 + 180, (arg0 + 168), &distance, &angle, &pitch);
-        func_80037120(&origin, &reference, &reference_distance, &reference_angle, &reference_pitch);
+        Vec3f_CalculateDistanceAngles(arg0 + 180, (arg0 + 168), &distance, &angle, &pitch);
+        Vec3f_CalculateDistanceAngles(&origin, &reference, &reference_distance, &reference_angle, &reference_pitch);
         pitch = reference_pitch - pitch;
-        func_80037120((arg0 + 168), &reference, &distance, &reference_angle, &reference_pitch);
-        func_8002421C(2, (f32)pitch, (s32)distance);
+        Vec3f_CalculateDistanceAngles((arg0 + 168), &reference, &distance, &reference_angle, &reference_pitch);
+        Audio_SetSoundPosition(2, (f32)pitch, (s32)distance);
     }
 }
 
@@ -197,17 +197,17 @@ void BattleAnim_AllocateSideObjects(void) {
 void BattleAnim_SelectCameraPreset(u8 *arg0, u16 arg1) {
     s32 selector = arg1;
     switch (selector) {
-    case 40: *(u16 *)(arg0 + 152) = D_84183BDC[func_8003570C() % 6]; break;
-    case 41: *(u16 *)(arg0 + 152) = D_84183BE8[func_8003570C() % 4]; break;
-    case 42: *(u16 *)(arg0 + 152) = D_84183BF0[func_8003570C() % 6]; break;
-    case 43: *(u16 *)(arg0 + 152) = D_84183BFC[func_8003570C() % 4]; break;
-    case 44: *(u16 *)(arg0 + 152) = D_84183C04[func_8003570C() % 3]; break;
-    case 45: *(u16 *)(arg0 + 152) = D_84183C0C[func_8003570C() % 3]; break;
-    case 46: *(u16 *)(arg0 + 152) = D_84183C14[func_8003570C() % 3]; break;
-    case 47: *(u16 *)(arg0 + 152) = D_84183C1C[func_8003570C() % 3]; break;
-    case 48: *(u16 *)(arg0 + 152) = D_84183C24[func_8003570C() % 3]; break;
-    case 49: *(u16 *)(arg0 + 152) = D_84183C2C[func_8003570C() % 4]; break;
-    case 50: *(u16 *)(arg0 + 152) = D_84183C34[func_8003570C() % 3]; break;
+    case 40: *(u16 *)(arg0 + 152) = D_84183BDC[Math_NextLcg() % 6]; break;
+    case 41: *(u16 *)(arg0 + 152) = D_84183BE8[Math_NextLcg() % 4]; break;
+    case 42: *(u16 *)(arg0 + 152) = D_84183BF0[Math_NextLcg() % 6]; break;
+    case 43: *(u16 *)(arg0 + 152) = D_84183BFC[Math_NextLcg() % 4]; break;
+    case 44: *(u16 *)(arg0 + 152) = D_84183C04[Math_NextLcg() % 3]; break;
+    case 45: *(u16 *)(arg0 + 152) = D_84183C0C[Math_NextLcg() % 3]; break;
+    case 46: *(u16 *)(arg0 + 152) = D_84183C14[Math_NextLcg() % 3]; break;
+    case 47: *(u16 *)(arg0 + 152) = D_84183C1C[Math_NextLcg() % 3]; break;
+    case 48: *(u16 *)(arg0 + 152) = D_84183C24[Math_NextLcg() % 3]; break;
+    case 49: *(u16 *)(arg0 + 152) = D_84183C2C[Math_NextLcg() % 4]; break;
+    case 50: *(u16 *)(arg0 + 152) = D_84183C34[Math_NextLcg() % 3]; break;
     default: *(u16 *)(arg0 + 152) = selector; break;
     }
 }
@@ -225,10 +225,10 @@ void func_84111C1C(void) {
 }
 void func_84111C1C_padding(void) {}
 
-extern s32 func_800238C4(void);
+extern s32 Audio_FadeOutPlayer1Slow(void);
 void func_84111C44(void) {
     (void)func_841089D8(1);
-    (void)func_800238C4();
+    (void)Audio_FadeOutPlayer1Slow();
 }
 
 void func_84111C6C(void) {
@@ -272,12 +272,12 @@ void func_84111D64(u8 *arg0, s32 arg1) {
     }
 }
 
-extern void func_80024974(s32, s16, s16, s32, s32);
+extern void Audio_PlayVoiceCue(s32, s16, s16, s32, s32);
 void func_84111DB4(u8 *arg0, s32 arg1) {
     if ((*(f32 *)((u8 *)(arg0) + (0x28))) == 0.0f) {
-        func_80024974(func_8411E1F8((s32) arg0) & 0xFF, (*(s16 *)((u8 *)(arg0) + (0x1A))), (*(s16 *)((u8 *)(arg0) + (0x40))), 0, arg1);
+        Audio_PlayVoiceCue(func_8411E1F8((s32) arg0) & 0xFF, (*(s16 *)((u8 *)(arg0) + (0x1A))), (*(s16 *)((u8 *)(arg0) + (0x40))), 0, arg1);
     } else {
-        func_80024974(func_8411E1F8((s32) arg0) & 0xFF, (*(s16 *)((u8 *)(arg0) + (0x1A))), (*(s16 *)((u8 *)(arg0) + (0x40))), 1, arg1);
+        Audio_PlayVoiceCue(func_8411E1F8((s32) arg0) & 0xFF, (*(s16 *)((u8 *)(arg0) + (0x1A))), (*(s16 *)((u8 *)(arg0) + (0x40))), 1, arg1);
     }
     ModelAnim_SetFrame(arg0, (s16) arg1);
 }
@@ -384,7 +384,7 @@ void func_84112218(u8 *arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_84112218 end */
 
 void func_84112290(u8 *arg0) {
-    func_8003EF70(arg0);
+    ModelAnim_ResumeEventTrack(arg0);
     *(u8 *)(arg0 + 2) = *(u8 *)(arg0 + 2) | 0x20;
     ModelAnim_SetEventTrack(arg0, -1);
     ModelAnim_SetEventFrame(arg0, 0);
@@ -546,7 +546,7 @@ void BattleAnim_LoadModelResource(u8 *arg0) {
     entry = ((s32 (*)[4])D_841910DC)[((unk_D_84191200 *)arg0)->unk_658];
     start = (u8 *)(entry[0] + *(s32 *)(D_841910DC + 4));
     end = start + entry[1];
-    func_80003F74(D_84191210 + func_8411E1F8((s32)arg0) * 5600, start, end, 0);
+    Dma_WriteChunks(D_84191210 + func_8411E1F8((s32)arg0) * 5600, start, end, 0);
     ((unk_D_84191200 *)arg0)->unk_2D4 = D_84191210 + func_8411E1F8((s32)arg0) * 5600;
 }
 
@@ -555,9 +555,9 @@ void func_8411281C(u8 *arg0) {
 }
 
 /* mkdraft:func_8411283C begin */
-extern void func_8003F018(void *);
-extern void func_8003F1DC(u8 *);
-extern void func_8003F114(u8 *, s32, s16, s32);
+extern void ModelRenderer_AttachDisplayObject(void *);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
+extern void Model_InitDisplayObject(u8 *, s32, s16, s32);
 extern void func_8003F9AC(u8 *, s16, u16);
 extern void func_8003F2C4(s32, s32, s32);
 
@@ -568,9 +568,9 @@ void func_8411283C(u8 *arg0) {
 
     for (i = 0; i < 2; i++) {
         elem = arg0 + 0x2D8 + i * 0x170;
-        func_8003F018(elem);
-        func_8003F1DC(elem);
-        func_8003F114(elem, 0, ((unk_D_84191200 *)arg0)->unk_658, **(s32 **)(*(s32 *)(((unk_D_84191200 *)arg0)->unk_5C0 + 0x38) + 8));
+        ModelRenderer_AttachDisplayObject(elem);
+        ModelRenderer_ClearDisplayObject(elem);
+        Model_InitDisplayObject(elem, 0, ((unk_D_84191200 *)arg0)->unk_658, **(s32 **)(*(s32 *)(((unk_D_84191200 *)arg0)->unk_5C0 + 0x38) + 8));
         index = func_8411E1F8((s32)arg0);
         func_8003F9AC(arg0, ((unk_D_84191200 *)arg0)->unk_000.modelId, ((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04);
         func_8003F2C4(((unk_D_84191200 *)arg0)->unk_5C0, (s32)elem, 0);
@@ -580,17 +580,17 @@ void func_8411283C(u8 *arg0) {
 }
 /* mkdraft:func_8411283C end */
 
-extern void func_8003F018(void *);
+extern void ModelRenderer_AttachDisplayObject(void *);
 extern s32 func_8003F3BC(void *, s32);
-extern void func_8003F114(u8 *, s32, s16, s32);
-extern void func_8003F1DC(u8 *);
+extern void Model_InitDisplayObject(u8 *, s32, s16, s32);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
 extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
 extern void SceneObject_SetModelVariant(u8 *, s16, u16);
 void func_8411293C(u8 *arg0, u8 *arg1, s16 arg2) {
     s32 index;
-    func_8003F018(arg1);
-    func_8003F1DC(arg1);
-    func_8003F114(arg1, arg2, ((unk_D_84191200 *)arg0)->unk_658, **(s32 **)(*(s32 *)(((unk_D_84191200 *)arg0)->unk_5C0 + 0x38) + 8));
+    ModelRenderer_AttachDisplayObject(arg1);
+    ModelRenderer_ClearDisplayObject(arg1);
+    Model_InitDisplayObject(arg1, arg2, ((unk_D_84191200 *)arg0)->unk_658, **(s32 **)(*(s32 *)(((unk_D_84191200 *)arg0)->unk_5C0 + 0x38) + 8));
     index = func_8411E1F8((s32)arg0);
     SceneObject_SetModelVariant(arg1, *(s16 *)(arg1 + 0x1A), ((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04);
     ModelAnim_SetResourceAnimation(*(void **)(arg0 + 0x5C0), arg1, *(u8 *)(((unk_D_84191200 *)arg0)->unk_2D4 + 0x139C));
@@ -598,19 +598,19 @@ void func_8411293C(u8 *arg0, u8 *arg1, s16 arg2) {
 }
 
 void func_841129E8(u8 *arg0, s16 arg1, s32 arg2) {
-    extern void func_8003F114(u8 *, s32, s16, s32);
+    extern void Model_InitDisplayObject(u8 *, s32, s16, s32);
     extern void SceneObject_SetModelVariant(u8 *, s16, u16);
     s32 index;
 
-    func_8003F114(arg0, 0, arg1, arg2);
+    Model_InitDisplayObject(arg0, 0, arg1, arg2);
     index = func_8411E1F8((s32)arg0);
     SceneObject_SetModelVariant(arg0, arg1,
         ((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04);
 }
 
 /* mkdraft:func_84112A40 begin */
-extern void func_8003F1DC(u8 *);
-extern void func_8003F114(u8 *, s32, s16, s32);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
+extern void Model_InitDisplayObject(u8 *, s32, s16, s32);
 extern void func_8003F9AC(u8 *, s16, u16);
 extern void func_8003F2C4(s32, s32, s32);
 
@@ -621,8 +621,8 @@ void func_84112A40(u8 *arg0) {
 
     for (i = 0; i < 2; i++) {
         elem = arg0 + 0x2D8 + i * 0x170;
-        func_8003F1DC(elem);
-        func_8003F114(elem, 0, ((unk_D_84191200 *)arg0)->unk_658, **(s32 **)(*(s32 *)(((unk_D_84191200 *)arg0)->unk_5C0 + 0x38) + 8));
+        ModelRenderer_ClearDisplayObject(elem);
+        Model_InitDisplayObject(elem, 0, ((unk_D_84191200 *)arg0)->unk_658, **(s32 **)(*(s32 *)(((unk_D_84191200 *)arg0)->unk_5C0 + 0x38) + 8));
         index = func_8411E1F8((s32)arg0);
         func_8003F9AC(elem, ((unk_D_84191200 *)arg0)->unk_000.modelId, ((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04);
         ModelAnim_SetFrame(elem, 0);
@@ -637,7 +637,7 @@ void func_84112B44(u8 *arg0) {
     BattleAnim_LoadModelResource(arg0);
 }
 
-extern void func_8003F1DC(u8 *);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
 extern void func_84108E00(u8 *, s32);
 extern void func_84112158(s32 arg0, s32 arg1);
 void BattleAnim_LoadSpecialModel(u8 *arg0) {
@@ -650,7 +650,7 @@ void BattleAnim_LoadSpecialModel(u8 *arg0) {
         ((unk_D_84191200 *)arg0)->unk_658 = 252;
         func_84112B44(arg0);
         func_84113014(arg0);
-        func_8003F1DC(arg0);
+        ModelRenderer_ClearDisplayObject(arg0);
         func_841129E8(arg0, 252, **(s32 **)(*(u8 **)((u8 *)D_84190518 + 56) + 8));
         func_84112158((s32)arg0, 251);
         func_84112704(arg0);
@@ -666,7 +666,7 @@ void BattleAnim_LoadSpecialModel(u8 *arg0) {
 }
 
 extern void func_84108F88(u8 *, s32);
-extern void func_8003F1DC(u8 *);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
 extern void func_84112158(s32 arg0, s32 arg1);
 extern void func_8411EFE4(s32);
 void BattleAnim_RefreshSpeciesModel(u8 *arg0) {
@@ -674,7 +674,7 @@ void BattleAnim_RefreshSpeciesModel(u8 *arg0) {
     *(s16 *)((u8 *)arg0 + 0x658) = *(s16 *)(arg0 + 1628);
     func_84112B44(arg0);
     func_84113014(arg0);
-    func_8003F1DC(arg0);
+    ModelRenderer_ClearDisplayObject(arg0);
     func_841129E8(arg0, *(s16 *)((u8 *)arg0 + 0x658), **(s32 **)(*(u8 **)(*(u8 **)(arg0 + 1472) + 56) + 8));
     if (*(s16 *)((u8 *)arg0 + 0x658) == 50 || *(s16 *)((u8 *)arg0 + 0x658) == 51) arg0[2] &= ~0x40;
     func_84112158((s32)arg0, 251);
@@ -722,7 +722,7 @@ void func_84112EAC(void *arg0) {
     }
 }
 
-extern void func_8003F1DC(u8 *);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
 extern void func_8411F558(u8 *, s32);
 extern void func_84112158(s32 arg0, s32 arg1);
 extern void func_8411EFE4(s32);
@@ -730,7 +730,7 @@ void func_84112EDC(u8 *arg0) {
     ((unk_D_84191200 *)arg0)->unk_658 = *(s16 *)(arg0 + 0x65C);
     func_84112B44(arg0);
     func_84113014(arg0);
-    func_8003F1DC(arg0);
+    ModelRenderer_ClearDisplayObject(arg0);
     func_841129E8(arg0, ((unk_D_84191200 *)arg0)->unk_658, *(s32 *)(*(s32 *)(*(s32 *)(((unk_D_84191200 *)arg0)->unk_5C0 + 0x38) + 8)));
     if (((unk_D_84191200 *)arg0)->unk_658 == 0x32 || ((unk_D_84191200 *)arg0)->unk_658 == 0x33) {
         *(u8 *)(arg0 + 2) &= 0xFFBF;
@@ -749,9 +749,9 @@ void func_84112EDC(u8 *arg0) {
     *(s16 *)(arg0 + 0x7F4) = 0;
 }
 
-extern s32 func_80041FD0(u8 *, u16, Func80041FA0State, s32);
+extern s32 PokeIcon_RequestFrameLoadWithVariant(u8 *, u16, Func80041FA0State, s32);
 void func_84112FD0(u8 *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
-    func_80041FD0(arg0, arg1, arg2, arg3);
+    PokeIcon_RequestFrameLoadWithVariant(arg0, arg1, arg2, arg3);
 }
 
 void func_84112FFC(u8 *arg0, s32 arg1) {
@@ -795,23 +795,23 @@ void func_84113014(u8 *arg0) {
     size4 = 0x50;
     p4 = (u8 *)((s32)&D_49B780 + (((s32)((((unk_D_84191200 *)arg0)->unk_658 * size4 - size4) + &D_8970)) & 0xFFFFFF));
     if ((s32)arg0 == (s32)D_84191208) {
-        func_80003F74(D_84193ED8 + func_8411E1F8((s32)arg0) * 0x50, p4, p4 + size4, 0);
-        func_80003F74(D_84193DF8 + func_8411E1F8((s32)arg0) * 0x20, p3, p3 + size3, 0);
-        func_80003F74(D_84193E38 + func_8411E1F8((s32)arg0) * 0x30, p1, p1 + size1, 0);
+        Dma_WriteChunks(D_84193ED8 + func_8411E1F8((s32)arg0) * 0x50, p4, p4 + size4, 0);
+        Dma_WriteChunks(D_84193DF8 + func_8411E1F8((s32)arg0) * 0x20, p3, p3 + size3, 0);
+        Dma_WriteChunks(D_84193E38 + func_8411E1F8((s32)arg0) * 0x30, p1, p1 + size1, 0);
         if (((unk_D_84191200 *)arg0)->unk_658 != 0xFC) {
-            func_80003F74(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + size2, 0);
+            Dma_WriteChunks(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + size2, 0);
         }
     } else {
-        func_80003F74(D_84193ED8 + func_8411E1F8((s32)arg0) * 0x50, p4, p4 + size4, 0);
-        func_80003F74(D_84193DF8 + func_8411E1F8((s32)arg0) * 0x20, p3, p3 + size3, 0);
-        func_80003F74(D_84193E38 + func_8411E1F8((s32)arg0) * 0x30, p1, p1 + size1, 0);
+        Dma_WriteChunks(D_84193ED8 + func_8411E1F8((s32)arg0) * 0x50, p4, p4 + size4, 0);
+        Dma_WriteChunks(D_84193DF8 + func_8411E1F8((s32)arg0) * 0x20, p3, p3 + size3, 0);
+        Dma_WriteChunks(D_84193E38 + func_8411E1F8((s32)arg0) * 0x30, p1, p1 + size1, 0);
         if (((unk_D_84191200 *)arg0)->unk_658 != 0xFC) {
-            func_80003F74(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + size2, 0);
+            Dma_WriteChunks(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + size2, 0);
             *(f32 *)(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20 + 8) *= -1.0f;
             *(s16 *)(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20 + 2) *= -1;
             if (*(s16 *)(D_84193EAA + func_8411E1F8((s32)arg0) * 0x20) != 0x200) {
                 p2 = (u8 *)((((s32)((*(s16 *)(D_84193EAA + func_8411E1F8((s32)arg0) * 0x20) * 0x20 - 0x40) + &D_5730)) & 0xFFFFFF) + (s32)&D_49B780);
-                func_80003F74(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + size2, 0);
+                Dma_WriteChunks(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + size2, 0);
             }
         }
     }
@@ -858,8 +858,8 @@ void func_841134A0(u8 *arg0) {
 void func_841134D8(u8 *arg0) {
     func_8411FEE8(0xFFFF);
     if (arg0[0x618] != 0xF8) {
-        if (func_80062D20(D_84193DD0[8]) != 0x4D &&
-            func_80062D20(D_84193DD0[8]) != 0x1D) {
+        if (Move_GetEffect(D_84193DD0[8]) != 0x4D &&
+            Move_GetEffect(D_84193DD0[8]) != 0x1D) {
             return;
         }
     }
@@ -879,7 +879,7 @@ void BattleAnim_LoadCameraTrackResource(u8 arg0) {
     if (D_841910D8 == 25 && arg0 == 3) arg0 = 1;
     D_841911F9 = arg0;
     rom = D_49B780 + (D_84183A90[D_841911F9] & 0xFFFFFF);
-    func_80003F74(D_84190520, rom, rom + D_841851D4[D_841911F9][0], 0);
+    Dma_WriteChunks(D_84190520, rom, rom + D_841851D4[D_841911F9][0], 0);
 }
 
 extern u8 D_49B780[];
@@ -889,7 +889,7 @@ void BattleAnim_LoadSpeciesCameraPreset(u8 *arg0) {
     unk_func_84113658 *destination;
     unk_func_84113658 record;
     rom = D_49B780 + (((u32)D_E0A0 + (*(s16 *)(arg0 + 26) - 1) * 16) & 0xFFFFFF);
-    func_80003F74((u8 *)&record, rom, rom + 16, 0);
+    Dma_WriteChunks((u8 *)&record, rom, rom + 16, 0);
     destination = (unk_func_84113658 *)(D_8418455C + 1092);
     destination->unk_00 = record.unk_00;
     destination->unk_02 = record.unk_02;
@@ -1103,7 +1103,7 @@ void BattleAnim_ConfigureGuardedCategoryCamera(u8 *arg0) {
         break;
     case 105:
         func_8411FEE8(150);
-        func_8002B2FC();
+        Announcer_CommentOnBattleEnd();
         func_84111348((s32)arg0, 4);
         func_841125F4((void *)D_8419120C, 0);
         func_841125F4((void *)D_84191208, 0);
@@ -1132,7 +1132,7 @@ void BattleAnim_ConfigureGuardedCategoryCamera(u8 *arg0) {
         if (func_8411F8C4(func_8411E1F8((s32)arg0)) != 0) blocked = 1;
         if (blocked == 0) {
             func_8411FEE8(45);
-            ((unk_D_841911E0 *)D_841911E0)->unk_98 = D_84183C44[func_8003570C() % 7U];
+            ((unk_D_841911E0 *)D_841911E0)->unk_98 = D_84183C44[Math_NextLcg() % 7U];
             if (((unk_D_841911E0 *)D_841911E0)->unk_98 == 5) {
                 func_841125F4((void *)func_8411E164((s32)arg0), 0);
                 func_84111348((s32)arg0, 12);
@@ -1151,7 +1151,7 @@ void BattleAnim_ConfigureGuardedCategoryCamera(u8 *arg0) {
         if (func_8411F8C4(func_8411E1F8((s32)arg0)) != 0) blocked = 1;
         if (blocked == 0) {
             func_8411FEE8(61);
-            ((unk_D_841911E0 *)D_841911E0)->unk_98 = D_84183C54[func_8003570C() % 6U];
+            ((unk_D_841911E0 *)D_841911E0)->unk_98 = D_84183C54[Math_NextLcg() % 6U];
             func_84111348((s32)arg0, 0);
             func_841125F4(arg0, 0);
         }
@@ -1207,27 +1207,27 @@ void BattleAnim_ConfigureGuardedCategoryCamera(u8 *arg0) {
 
 void func_84114600(void *arg0) {
     extern void func_84108728(u8, void *, s32);
-    extern void func_800231A0(int, s16, s32, ...);
+    extern void Audio_PlayMoveSound(int, s16, s32, ...);
     s32 result;
 
     result = func_8411E164(arg0);
     func_84108728(((unk_D_84191200 *)arg0)->unk_618, arg0, result);
     if ((D_84193DD0[9] & 7) == 1) {
-        func_800231A0(((unk_D_84191200 *)arg0)->unk_618,
+        Audio_PlayMoveSound(((unk_D_84191200 *)arg0)->unk_618,
             ((unk_D_84191200 *)arg0)->unk_658, 2, arg0);
         return;
     }
-    func_800231A0(((unk_D_84191200 *)arg0)->unk_618,
+    Audio_PlayMoveSound(((unk_D_84191200 *)arg0)->unk_618,
         ((unk_D_84191200 *)arg0)->unk_658, 0, arg0);
 }
 
-extern void func_800231A0(int, s16, s32, ...);
+extern void Audio_PlayMoveSound(int, s16, s32, ...);
 void func_84114678(void *arg0) {
     if (((*(u8 *)((u8 *)(D_84193DD0) + (9))) & 7) == 1) {
-        func_800231A0((*(u8 *)((u8 *)(arg0) + (0x618))), (*(s16 *)((u8 *)(arg0) + (0x658))), 2, arg0);
+        Audio_PlayMoveSound((*(u8 *)((u8 *)(arg0) + (0x618))), (*(s16 *)((u8 *)(arg0) + (0x658))), 2, arg0);
         return;
     }
-    func_800231A0((*(u8 *)((u8 *)(arg0) + (0x618))), (*(s16 *)((u8 *)(arg0) + (0x658))), 0, arg0);
+    Audio_PlayMoveSound((*(u8 *)((u8 *)(arg0) + (0x618))), (*(s16 *)((u8 *)(arg0) + (0x658))), 0, arg0);
 }
 
 extern s32 func_8411E164(s32);
@@ -1338,7 +1338,7 @@ void func_84114A04(u8 *a) {
     *(s32 *)(a + D_841911F4 * 4 + 1480) = D_84183D50;
 }
 
-extern void func_80030420(s32, u8, s16, s32);
+extern void Announcer_CallMove(s32, u8, s16, s32);
 extern void func_8003F4E8();
 extern void func_8410890C(s32, s32);
 extern void func_84108A10(u8 *);
@@ -1352,7 +1352,7 @@ extern void func_84123F60(u8 *, s32);
 extern void func_84124104(u8 *, s32);
 void BattleAnim_UpdateMoveTimeline(u8 *arg0) {
     if (*(s16 *)((u8 *)arg0 + 0x7e8) == 0) {
-        func_80030420((u8)func_8411E1F8((s32)arg0), arg0[1560], *(s16 *)((u8 *)arg0 + 0x1a), 0);
+        Announcer_CallMove((u8)func_8411E1F8((s32)arg0), arg0[1560], *(s16 *)((u8 *)arg0 + 0x1a), 0);
         func_84111D64(arg0, *(s8 *)((u8 *)arg0 + 0x616));
         func_84111E50(arg0, *(s8 *)((u8 *)arg0 + 0x617));
         func_84111E80(arg0, arg0[1563]);
@@ -1361,7 +1361,7 @@ void BattleAnim_UpdateMoveTimeline(u8 *arg0) {
         if (arg0[1560] == 173 && (((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_00 & 7) != 0) func_84112324(arg0);
     }
     if (*(s16 *)((u8 *)arg0 + 0x7e8) == arg0[1568] && (D_84193DD0[9] & 8) != 0) {
-        func_80023A3C(15, 0, 0);
+        Audio_PlayJingle(15, 0, 0);
         func_8410890C(252, (s32)arg0);
     }
     if (*(s8 *)((u8 *)arg0 + 0x619) + 1 == *(s16 *)((u8 *)arg0 + 0x7e8) && ((unk_D_841911E0 *)D_841911E0)->unk_98 == 4) ((unk_D_841911E0 *)D_841911E0)->unk_88 = 60.0f;
@@ -1471,7 +1471,7 @@ void BattleAnim_UpdateTimedFinishPhase(s32 object) {
         func_84112580((s32)arg0);
         if (((unk_D_841911E0 *)D_841911E0)->unk_98 == 4) ((unk_D_841911E0 *)D_841911E0)->unk_88 = 60.0f;
         func_84108728(arg0[1560], arg0, func_8411E164((s32)arg0));
-        func_80023A3C(12, *(s16 *)((u8 *)arg0 + 0x1a), 0);
+        Audio_PlayJingle(12, *(s16 *)((u8 *)arg0 + 0x1a), 0);
         func_841122D4(arg0);
         func_8410890C(256, (s32)arg0);
         *(u16 *)((u8 *)arg0 + 0x7f4) |= 0x40;
@@ -1520,7 +1520,7 @@ void func_841155B0(u8 *arg0) {
     }
 }
 
-extern void func_80030420(s32, u8, s16, s32);
+extern void Announcer_CallMove(s32, u8, s16, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_84111D64(u8 *, s32);
 extern void func_8411FEE8(s32);
@@ -1539,7 +1539,7 @@ void BattleAnim_Dispatch_044(u8 *arg0) {
     func_84111D64(arg0, ((unk_D_84191200 *)arg0)->unk_616);
     func_84111E80((void *)arg0, 0);
     func_84111DB4(arg0, 0);
-    func_80030420(func_8411E1F8((s32)arg0) & 0xFF, 0x13, ((unk_D_84191200 *)arg0)->unk_000.modelId, 4);
+    Announcer_CallMove(func_8411E1F8((s32)arg0) & 0xFF, 0x13, ((unk_D_84191200 *)arg0)->unk_000.modelId, 4);
     *(u8 *)(arg0 + 0x7F6) = 0;
     *(s32 *)(arg0 + D_841911F4 * 4 + 0x5C8) = D_84183D50;
 }
@@ -1547,7 +1547,7 @@ void BattleAnim_Dispatch_044(u8 *arg0) {
 extern void func_841088CC();
 extern void func_84123F60(u8 *, s32);
 extern void func_84124104(u8 *, s32);
-extern void func_800231A0(int, s16, s32, ...);
+extern void Audio_PlayMoveSound(int, s16, s32, ...);
 extern void func_84112158(s32 arg0, s32 arg1);
 extern void func_84112564(s32 arg0);
 extern s32 func_8411E164();
@@ -1562,7 +1562,7 @@ void BattleAnim_UpdateAscentPhase(s32 arg0) {
     if (trigger == elapsed) {
         func_84112564(arg0);
         func_841088CC(a[1560], a, func_8411E164(arg0));
-        func_800231A0(D_84193DD0[8], *(s16 *)(a + 1624), 4);
+        Audio_PlayMoveSound(D_84193DD0[8], *(s16 *)(a + 1624), 4);
         func_84123F60(a, a[1567]);
     }
     trigger = a[1561];
@@ -1666,7 +1666,7 @@ void func_84115A24(void *arg0)
   }
 }
 
-extern void func_80030420(s32, u8, s16, s32);
+extern void Announcer_CallMove(s32, u8, s16, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_8411FEE8(s32);
 void BattleAnim_Dispatch_051(u8 *arg0) {
@@ -1682,12 +1682,12 @@ void BattleAnim_Dispatch_051(u8 *arg0) {
         func_84111348((s32)arg0, 0);
     }
     func_84112218(arg0, 0xFB, *(u16 *)(*(s32 *)(arg0 + 0x44) + 0xA) - 0xF);
-    func_80030420(func_8411E1F8((s32)arg0) & 0xFF, 0x5B, ((unk_D_84191200 *)arg0)->unk_000.modelId, 4);
+    Announcer_CallMove(func_8411E1F8((s32)arg0) & 0xFF, 0x5B, ((unk_D_84191200 *)arg0)->unk_000.modelId, 4);
     *(s32 *)(arg0 + D_841911F4 * 4 + 0x5C8) = D_84183D50;
 }
 
 extern s32 func_8411E140(s32);
-extern void func_800231A0(int, s16, s32, ...);
+extern void Audio_PlayMoveSound(int, s16, s32, ...);
 extern void func_841088CC();
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_84111D64(u8 *arg0, s32 arg1);
@@ -1717,7 +1717,7 @@ void BattleAnim_UpdateBurrowTransition(u8 *arg0) {
         func_84111E80(arg0, 0);
         func_84111DB4(arg0, 0);
         func_84112564((s32)arg0);
-        func_800231A0(arg0[1560], ((unk_D_84191200 *)arg0)->unk_658, 4);
+        Audio_PlayMoveSound(arg0[1560], ((unk_D_84191200 *)arg0)->unk_658, 4);
         arg0[2038] = 2;
         ((unk_D_84191200 *)arg0)->unk_7F4 |= 16;
         break;
@@ -1771,7 +1771,7 @@ void func_84115D98(u8 *arg0) {
     }
 }
 
-extern void func_80030420(s32, u8, s16, s32);
+extern void Announcer_CallMove(s32, u8, s16, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_84111D64(u8 *, s32);
 extern void func_8411FEE8(s32);
@@ -1790,12 +1790,12 @@ void BattleAnim_Dispatch_107(u8 *arg0) {
     func_84111D64(arg0, ((unk_D_84191200 *)arg0)->unk_616);
     func_84111DB4(arg0, arg0[0x61B]);
     func_84111E80(arg0, 0);
-    func_80030420(func_8411E1F8((s32)arg0) & 0xFF, 0x5B, ((unk_D_84191200 *)arg0)->unk_000.modelId, 0);
+    Announcer_CallMove(func_8411E1F8((s32)arg0) & 0xFF, 0x5B, ((unk_D_84191200 *)arg0)->unk_000.modelId, 0);
     arg0[0x7F6] = 0;
     *(s32 *)(arg0 + (D_841911F4 * 4) + 0x5C8) = D_84183D50;
 }
 
-extern void func_800231A0(int, s16, s32, ...);
+extern void Audio_PlayMoveSound(int, s16, s32, ...);
 extern void func_84108728(u8, void *, s32);
 void BattleAnim_Dispatch_108(u8 *arg0) {
     s32 result;
@@ -1806,7 +1806,7 @@ void BattleAnim_Dispatch_108(u8 *arg0) {
             result = func_8411E164((s32)arg0);
             func_84108728(((unk_D_84191200 *)arg0)->unk_618, arg0, result);
         }
-        func_800231A0(((unk_D_84191200 *)arg0)->unk_618, ((unk_D_84191200 *)arg0)->unk_658, 0);
+        Audio_PlayMoveSound(((unk_D_84191200 *)arg0)->unk_618, ((unk_D_84191200 *)arg0)->unk_658, 0);
         func_84112564((s32)arg0);
         ((unk_D_84191200 *)arg0)->unk_7F4 &= 0xFFEF;
     }
@@ -1860,7 +1860,7 @@ void func_84116010(u8 *arg0) {
 }
 /* mkdraft:func_84116010 end */
 
-extern void func_80030420(s32, u8, s16, s32);
+extern void Announcer_CallMove(s32, u8, s16, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_84111D64(u8 *, s32);
 extern void func_8411FEE8(s32);
@@ -1881,14 +1881,14 @@ void BattleAnim_Dispatch_058(u8 *arg0) {
         ((unk_D_84191200 *)arg0)->unk_7E8 = ((unk_D_84191200 *)arg0)->unk_61B;
         func_8411FEE8(0x258);
     }
-    func_80030420(func_8411E1F8((s32)arg0) & 0xFF, ((unk_D_84191200 *)arg0)->unk_618, ((unk_D_84191200 *)arg0)->unk_000.modelId, 4);
+    Announcer_CallMove(func_8411E1F8((s32)arg0) & 0xFF, ((unk_D_84191200 *)arg0)->unk_618, ((unk_D_84191200 *)arg0)->unk_000.modelId, 4);
     *(u8 *)(arg0 + 0x7F6) = 0;
     *(s32 *)(arg0 + (D_841911F4 * 4) + 0x5C8) = D_84183D50;
 }
 
 extern void func_841088CC();
 extern void func_8003F4E8();
-extern void func_800231A0(int, s16, s32, ...);
+extern void Audio_PlayMoveSound(int, s16, s32, ...);
 extern void func_8410B578(f32 arg0);
 extern void func_84112158(s32 arg0, s32 arg1);
 extern void func_84112564(s32 arg0);
@@ -1910,7 +1910,7 @@ void func_84116248(s32 arg0) {
         if (D_84193DD0[8] == 0x6A) {
             func_8003F4E8(a, 1);
         }
-        func_800231A0(a[0x618], *(s16 *)(a + 0x658), 4);
+        Audio_PlayMoveSound(a[0x618], *(s16 *)(a + 0x658), 4);
     }
     if (a[0x61A] == 0) {
         if (ModelAnim_IsFinished(a)) {
@@ -1972,7 +1972,7 @@ void func_84116460(u8 *arg0) {
     func_8411FEE8(0x258);
     ((unk_D_84191200 *)arg0)->unk_65C = *(u16 *)(((u8 (*)[0x10])D_84193DD0)[func_8411E1F8(arg0)] + 0xC);
     index = func_8411E1F8(arg0);
-    value = func_8006456C(*(u16 *)(((u8 (*)[0x10])D_84193DD0)[func_8411E1F8(arg0)] + 0x14));
+    value = Pokemon_IsShinyDvs(*(u16 *)(((u8 (*)[0x10])D_84193DD0)[func_8411E1F8(arg0)] + 0x14));
     func_84112FD0(*(u8 **)(arg0 + 0x5C0), ((unk_D_84191200 *)arg0)->unk_65C, *(Func80041FA0State *)(((u8 (*)[0x10])D_84193DD0)[index] + 0x18), value);
     func_84108A10(arg0);
     func_841126C8((s32)arg0);
@@ -1980,11 +1980,11 @@ void func_84116460(u8 *arg0) {
 }
 
 extern void BattleAnim_SelectCameraPreset(u8 *, u16);
-extern s32 func_800427B8(s32);
+extern s32 PokeIcon_PollFrameLoad(s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 void BattleAnim_Dispatch_156(u8 *arg0) {
     func_841139D0(func_8411E164((s32)arg0));
-    if (func_800427B8(((unk_D_84191200 *)arg0)->unk_5C0) != 0) {
+    if (PokeIcon_PollFrameLoad(((unk_D_84191200 *)arg0)->unk_5C0) != 0) {
         func_841126C8((s32)arg0);
         func_84111C44();
         func_84112EAC(arg0);
@@ -1999,7 +1999,7 @@ void BattleAnim_Dispatch_156(u8 *arg0) {
     }
 }
 
-extern void func_80030420(s32, u8, s16, s32);
+extern void Announcer_CallMove(s32, u8, s16, s32);
 extern void func_84111D64(u8 *, s32);
 extern void func_84112564(s32);
 extern void func_8411FEE8(s32);
@@ -2018,11 +2018,11 @@ void func_84116604(u8 *arg0) {
         }
         func_84112564((s32)arg0);
         *(u8 *)(arg0 + 0x7F6) = 3;
-        func_80030420(func_8411E1F8((s32)arg0) & 0xFF, ((unk_D_84191200 *)arg0)->unk_618, ((unk_D_84191200 *)arg0)->unk_000.modelId, 0);
+        Announcer_CallMove(func_8411E1F8((s32)arg0) & 0xFF, ((unk_D_84191200 *)arg0)->unk_618, ((unk_D_84191200 *)arg0)->unk_000.modelId, 0);
     }
 }
 
-extern void func_800231A0(int, s16, s32, ...);
+extern void Audio_PlayMoveSound(int, s16, s32, ...);
 extern void func_84108728(u8, void *, s32);
 extern void func_8410B578(f32 arg0);
 extern void func_84112158(s32 arg0, s32 arg1);
@@ -2034,8 +2034,8 @@ void func_841166C4(u8 *arg0) {
         u8 *state = D_841911E0;
         if (*(s16 *)(state + 0x98) == 4) *(f32 *)(state + 0x88) = 60.0f;
         func_8410B578(0.0f);
-        if ((D_84193DD0[9] & 7) == 1) func_800231A0(arg0[0x618], *(s16 *)((u8 *)arg0 + 0x658), 2);
-        else func_800231A0(arg0[0x618], *(s16 *)((u8 *)arg0 + 0x658), 0);
+        if ((D_84193DD0[9] & 7) == 1) Audio_PlayMoveSound(arg0[0x618], *(s16 *)((u8 *)arg0 + 0x658), 2);
+        else Audio_PlayMoveSound(arg0[0x618], *(s16 *)((u8 *)arg0 + 0x658), 0);
         func_84108728(arg0[0x618], arg0, func_8411E164(arg0));
     }
     if (arg0[0x61A] == 0) {
@@ -2083,7 +2083,7 @@ void func_841168A0(u8 *arg0) {
         sp1C = ((unk_D_84191200 *)arg0)->unk_618 - 1;
         *(u16 *)(D_841911E0 + 0x98) =
             *(u16 *)((u8 *)&D_84183BDC +
-                ((func_8003570C() % 6) * 2));
+                ((Math_NextLcg() % 6) * 2));
         ((unk_D_84191200 *)arg0)->unk_61F = 0xFF;
         BattleAnim_ApplyAnimationRecord(arg0, sp1C);
     }
@@ -2148,7 +2148,7 @@ void func_84116AC4(void *arg0)
     if ((*((u8 *) (((u8 *) arg0) + 0x619))) == (*((s16 *) (((u8 *) arg0) + 0x7E8))))
     {
       func_84108728(*((u8 *) (((u8 *) arg0) - -0x618)), arg0, func_8411E164(arg0));
-      func_800231A0(0x12C, *((s16 *) (((u8 *) arg0) + 0x658)), 0);
+      Audio_PlayMoveSound(0x12C, *((s16 *) (((u8 *) arg0) + 0x658)), 0);
     }
     func_84116A3C(arg0);
   }
@@ -2160,7 +2160,7 @@ extern s32 func_8411E164(s32 arg0);
 extern s32 func_8411E164();
 extern s32 func_8411E164(s32 arg0);
 extern s32 func_8411E164(s32 arg0);
-extern void func_800231A0(int, s16, s32, ...);
+extern void Audio_PlayMoveSound(int, s16, s32, ...);
 extern void func_84108728(u8, void *, s32);
 extern s32 func_8411E164();
 extern void func_84108728(u8, void *, s32);
@@ -2200,7 +2200,7 @@ void BattleAnim_ConfigureAnimationCamera(u8 *arg0) {
     else arg0[1567] = 255;
     switch (((unk_D_84193DD0 *)D_84193DD0)->unk_04) {
     case 16: case 20: case 75: BattleAnim_SelectCameraPreset(D_841911E0, 40); break;
-    case 17: ((unk_D_841911E0 *)D_841911E0)->unk_98 = D_84183BDC[func_8003570C() % 6]; break;
+    case 17: ((unk_D_841911E0 *)D_841911E0)->unk_98 = D_84183BDC[Math_NextLcg() % 6]; break;
     case 13: BattleAnim_SelectCameraPreset(D_841911E0, *(u16 *)(D_841849BA + arg0[1560] * 8)); break;
     case 15: BattleAnim_SelectCameraPreset(D_841911E0, *(u16 *)(D_841849BA + arg0[1560] * 8)); break;
     case 21: ((unk_D_841911E0 *)D_841911E0)->unk_98 = 3; break;
@@ -2258,8 +2258,8 @@ void BattleAnim_BeginMoveAnimation(u8 *arg0) {
 }
 
 extern void func_84116BC0(u8 *);
-extern void func_800231A0(int, s16, s32, ...);
-extern void func_80030420(s32, u8, s16, s32);
+extern void Audio_PlayMoveSound(int, s16, s32, ...);
+extern void Announcer_CallMove(s32, u8, s16, s32);
 extern void func_841087B8(s32 arg0, s32 arg1, s32 arg2);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_84112158(s32 arg0, s32 arg1);
@@ -2280,7 +2280,7 @@ void BattleAnim_InitializeCategoryAction(u8 *arg0) {
         func_841139D0(arg0);
         func_84116B40(arg0, 60);
         func_841087B8(arg0[1560], func_8411E164((s32)arg0), arg0);
-        func_800231A0(arg0[1560], ((unk_D_84191200 *)arg0)->unk_658, 5);
+        Audio_PlayMoveSound(arg0[1560], ((unk_D_84191200 *)arg0)->unk_658, 5);
         break;
     case 13: case 15: case 21:
         func_84112158((s32)arg0, 254);
@@ -2299,7 +2299,7 @@ void BattleAnim_InitializeCategoryAction(u8 *arg0) {
         func_84112464(arg0);
         func_84116B40(arg0, 60);
         func_841087B8(arg0[1560], func_8411E164((s32)arg0), arg0);
-        func_800231A0(arg0[1560], ((unk_D_84191200 *)arg0)->unk_658, 5);
+        Audio_PlayMoveSound(arg0[1560], ((unk_D_84191200 *)arg0)->unk_658, 5);
         break;
     case 12:
         func_84112158((s32)arg0, 254);
@@ -2311,7 +2311,7 @@ void BattleAnim_InitializeCategoryAction(u8 *arg0) {
         func_84112324(arg0);
         func_84116B40(arg0, 60);
         func_841087B8(arg0[1560], func_8411E164((s32)arg0), arg0);
-        func_800231A0(arg0[1560], ((unk_D_84191200 *)arg0)->unk_658, 5);
+        Audio_PlayMoveSound(arg0[1560], ((unk_D_84191200 *)arg0)->unk_658, 5);
         break;
     case 11:
         func_84112158((s32)arg0, 254);
@@ -2336,16 +2336,16 @@ void BattleAnim_InitializeCategoryAction(u8 *arg0) {
     }
     func_841126C8((s32)arg0);
     if (((unk_D_841911E0 *)D_841911E0)->unk_98 != 33) func_84111348((s32)arg0, 1);
-    if (func_80062D20(D_84193DD0[8]) == 77 || func_80062D20(D_84193DD0[8]) == 29 || D_84193DD0[8] == 251 || D_84193DD0[8] == 167) {
+    if (Move_GetEffect(D_84193DD0[8]) == 77 || Move_GetEffect(D_84193DD0[8]) == 29 || D_84193DD0[8] == 251 || D_84193DD0[8] == 167) {
         if (D_84193DD0[11] != D_84193DD0[10]) {
             if (D_84193DD0[11] != D_84193DD0[10]) arg0[1562] = 40;
         }
     }
     if (arg0[1560] == 217 || arg0[1560] == 168) {
-        if ((D_84193DD0[9] & 64) != 0 || (D_84193DD0[9] & 32) != 0) func_80030420((u8)func_8411E1F8((s32)arg0), arg0[1560], ((unk_D_84191200 *)arg0)->unk_000.modelId, 11);
-        else func_80030420((u8)func_8411E1F8((s32)arg0), arg0[1560], ((unk_D_84191200 *)arg0)->unk_000.modelId, 1);
-    } else if ((D_84193DD0[9] & 7) == 1) func_80030420((u8)func_8411E1F8((s32)arg0), arg0[1560], ((unk_D_84191200 *)arg0)->unk_000.modelId, 2);
-    else func_80030420((u8)func_8411E1F8((s32)arg0), arg0[1560], ((unk_D_84191200 *)arg0)->unk_000.modelId, 1);
+        if ((D_84193DD0[9] & 64) != 0 || (D_84193DD0[9] & 32) != 0) Announcer_CallMove((u8)func_8411E1F8((s32)arg0), arg0[1560], ((unk_D_84191200 *)arg0)->unk_000.modelId, 11);
+        else Announcer_CallMove((u8)func_8411E1F8((s32)arg0), arg0[1560], ((unk_D_84191200 *)arg0)->unk_000.modelId, 1);
+    } else if ((D_84193DD0[9] & 7) == 1) Announcer_CallMove((u8)func_8411E1F8((s32)arg0), arg0[1560], ((unk_D_84191200 *)arg0)->unk_000.modelId, 2);
+    else Announcer_CallMove((u8)func_8411E1F8((s32)arg0), arg0[1560], ((unk_D_84191200 *)arg0)->unk_000.modelId, 1);
     *(s32 *)(arg0 + 1480 + D_841911F4 * 4) = D_84183D50;
     func_84113920(arg0);
 }
@@ -2386,7 +2386,7 @@ void func_84117648(u8 *arg0) {
 extern void func_8410890C(s32, s32);
 void func_841176E0(void *arg0) {
     if (((*(s16 *)((u8 *)(arg0) + (0x7E8))) == (*(u8 *)((u8 *)(arg0) + (0x619)))) && ((*(u8 *)((u8 *)(D_84193DD0) + (9))) & 0x10)) {
-        func_80023A3C(0x10, 0, 0);
+        Audio_PlayJingle(0x10, 0, 0);
         func_8410890C(0xFD, (s32) arg0);
     }
 }
@@ -2457,23 +2457,23 @@ void func_84117A24(u8 *arg0) {
     }
 }
 
-extern void func_800231A0(int, s16, s32, ...);
+extern void Audio_PlayMoveSound(int, s16, s32, ...);
 void BattleAnim_DispatchActionFeedback(u8 *arg0) {
     s32 selection;
     selection = arg0[1560];
     if (arg0[1560] == 48) {
         if ((D_84193DD0[9] & 7) != 5) {
-            func_80023A3C(8, 0, 0);
+            Audio_PlayJingle(8, 0, 0);
         }
-        func_800231A0(arg0[1560], ((unk_D_84191200 *)arg0)->unk_658, 1);
+        Audio_PlayMoveSound(arg0[1560], ((unk_D_84191200 *)arg0)->unk_658, 1);
     } else if (selection == 217 || selection == 168) {
         if ((D_84193DD0[9] & 0x40) != 0 || (D_84193DD0[9] & 0x20) != 0) {
-            func_800231A0(arg0[1560], ((unk_D_84191200 *)arg0)->unk_658, 11);
+            Audio_PlayMoveSound(arg0[1560], ((unk_D_84191200 *)arg0)->unk_658, 11);
         } else {
-            func_800231A0(arg0[1560], ((unk_D_84191200 *)arg0)->unk_658, 1);
+            Audio_PlayMoveSound(arg0[1560], ((unk_D_84191200 *)arg0)->unk_658, 1);
         }
     } else {
-        func_800231A0(arg0[1560], ((unk_D_84191200 *)arg0)->unk_658, 1);
+        Audio_PlayMoveSound(arg0[1560], ((unk_D_84191200 *)arg0)->unk_658, 1);
         if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_00 != 32 &&
             (((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_00 & 7) == 0) {
             if ((D_84193DD0[9] & 7) == 3 || (D_84193DD0[9] & 7) == 4) func_80024480(((unk_D_84191200 *)arg0)->unk_000.modelId, 6);
@@ -2604,8 +2604,8 @@ void BattleAnim_UpdateTimedMoveEvents(u8 *arg0) {
         func_841087B8(arg0[1560], func_8411E164((s32)arg0), (s32)arg0);
         func_84123F60(arg0, arg0[1567]);
         switch (((unk_D_84193DD0 *)D_84193DD0)->unk_04) {
-        case 16: func_80023A3C(17, 0, 0); break;
-        case 20: func_80023A3C(18, 0, 0); break;
+        case 16: Audio_PlayJingle(17, 0, 0); break;
+        case 20: Audio_PlayJingle(18, 0, 0); break;
         default: BattleAnim_DispatchActionFeedback(arg0); break;
         }
     }
@@ -2646,7 +2646,7 @@ void func_84118138(u8 *arg0) {
     if (func_84117CAC(arg0) != 0) {
         func_841087B8(arg0[0x618], func_8411E164((s32)arg0), (s32)arg0);
         BattleAnim_DispatchActionFeedback(arg0);
-        func_80023A3C(9, 0, 0);
+        Audio_PlayJingle(9, 0, 0);
         *(u16 *)((u8 *)arg0 + 0x7f4) |= 0x20;
     }
     func_84117880(arg0);
@@ -2678,7 +2678,7 @@ void func_841182E0(u8 *a) {
         func_84112158((s32)a, 0xFE);
     if (func_84117CAC(a)) {
         BattleAnim_DispatchActionFeedback(a);
-        func_80023A3C(9, 0, 0);
+        Audio_PlayJingle(9, 0, 0);
         *(u16 *)(a + 0x7F4) |= 0x20;
     }
     func_84117C18(a);
@@ -2738,7 +2738,7 @@ void func_8411854C(u8 *arg0) {
         func_841087B8(arg0[0x618], func_8411E164((s32)arg0), (s32)arg0);
         BattleAnim_DispatchActionFeedback(arg0);
         *(u16 *)((u8 *)arg0 + 0x7f4) &= 0xFFFD;
-        func_8003EF70(arg0);
+        ModelAnim_ResumeEventTrack(arg0);
         arg0[2] |= 0x20;
         func_84108A10(arg0);
         *(u16 *)((u8 *)arg0 + 0x7f4) &= 0xFFDF;
@@ -2765,7 +2765,7 @@ void func_8411862C(u8 *arg0) {
         func_841087B8(arg0[0x618], func_8411E164((s32)arg0), (s32)arg0);
         func_84112158((s32)arg0, 0x105);
         func_8410890C(0x100, (s32)arg0);
-        func_80023A3C(0xC, *(s16 *)((u8 *)arg0 + 0x1a), 0);
+        Audio_PlayJingle(0xC, *(s16 *)((u8 *)arg0 + 0x1a), 0);
         BattleAnim_DispatchActionFeedback(arg0);
         *(u16 *)((u8 *)arg0 + 0x7f4) |= 0x40;
     }
@@ -2884,7 +2884,7 @@ void BattleAnim_DispatchCategoryRecord(u8 *arg0) {
 }
 
 extern void BattleAnim_SelectCameraPreset(u8 *arg0, u16 arg1);
-extern void func_80030420(s32, u8, s16, s32);
+extern void Announcer_CallMove(s32, u8, s16, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_8411FEE8(s32);
 void BattleAnim_RefreshCategoryCamera(u8 *arg0) {
@@ -2910,7 +2910,7 @@ void BattleAnim_RefreshCategoryCamera(u8 *arg0) {
         func_84113D38(arg0);
         break;
     case 79:
-        if (D_84193DD0[8] == 174) func_80030420((u8)func_8411E1F8((s32)arg0), D_84193DD0[8], ((unk_D_84191200 *)arg0)->unk_000.modelId, 1);
+        if (D_84193DD0[8] == 174) Announcer_CallMove((u8)func_8411E1F8((s32)arg0), D_84193DD0[8], ((unk_D_84191200 *)arg0)->unk_000.modelId, 1);
         /* fall through */
     case 62:
     case 63:
@@ -2971,115 +2971,115 @@ void BattleAnim_UpdateCategoryActionTimeline(u8 *arg0) {
         case 69:
             if ((((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][1] & 4) == 0) {
                 func_8410890C(261, (s32)arg0);
-                func_80023A3C(30, 0, 0);
+                Audio_PlayJingle(30, 0, 0);
                 func_84123F60(arg0, 16);
             }
             break;
         case 72:
             func_8410890C(293, (s32)arg0);
-            func_80023A3C(21, 0, 0);
+            Audio_PlayJingle(21, 0, 0);
             break;
         case 60:
         case 61:
         case 68:
             func_8410890C(257, (s32)arg0);
-            func_80023A3C(11, 0, 0);
+            Audio_PlayJingle(11, 0, 0);
             break;
         case 62:
             func_8410890C(258, (s32)arg0);
-            func_80023A3C(13, 0, 0);
+            Audio_PlayJingle(13, 0, 0);
             break;
         case 63:
             func_8410890C(259, (s32)arg0);
-            func_80023A3C(14, 0, 0);
+            Audio_PlayJingle(14, 0, 0);
             break;
         case 65:
-            func_80023A3C(15, 0, 0);
+            Audio_PlayJingle(15, 0, 0);
             func_8410890C(252, (s32)arg0);
             break;
         case 78:
-            func_80023A3C(31, 0, 0);
+            Audio_PlayJingle(31, 0, 0);
             func_8410890C(272, (s32)arg0);
             break;
         case 66:
-            func_80023A3C(16, 0, 0);
+            Audio_PlayJingle(16, 0, 0);
             func_8410890C(253, (s32)arg0);
             break;
         case 76:
             func_8410890C(255, (s32)arg0);
-            func_80023A3C(34, 0, 0);
+            Audio_PlayJingle(34, 0, 0);
             break;
         case 6:
             func_8410890C(264, (s32)arg0);
-            func_80023A3C(24, 0, 0);
+            Audio_PlayJingle(24, 0, 0);
             break;
         case 70:
             func_8410890C(267, (s32)arg0);
-            func_80023A3C(22, 0, 0);
+            Audio_PlayJingle(22, 0, 0);
             break;
         case 64:
             func_8410890C(266, (s32)arg0);
-            func_80023A3C(20, 0, 0);
+            Audio_PlayJingle(20, 0, 0);
             break;
         case 67:
             func_8410890C(265, (s32)arg0);
-            func_80023A3C(19, 0, 0);
+            Audio_PlayJingle(19, 0, 0);
             break;
         case 73:
-            func_80023A3C(25, 0, 0);
+            Audio_PlayJingle(25, 0, 0);
             func_8410890C(271, (s32)arg0);
             break;
         case 74:
             func_8410890C(269, (s32)arg0);
-            func_80023A3C(29, 0, 0);
+            Audio_PlayJingle(29, 0, 0);
             break;
         case 87:
-            func_80023A3C(46, 0, 0);
+            Audio_PlayJingle(46, 0, 0);
             func_8410890C(296, (s32)arg0);
             break;
         case 77:
             func_8410890C(270, (s32)arg0);
-            func_80023A3C(29, 0, 0);
+            Audio_PlayJingle(29, 0, 0);
             break;
         case 79:
-            func_80023A3C(15, 0, 0);
+            Audio_PlayJingle(15, 0, 0);
             func_8410890C(273, (s32)arg0);
             break;
         case 80:
             func_8410890C(280, (s32)arg0);
-            func_80023A3C(35, 0, 0);
+            Audio_PlayJingle(35, 0, 0);
             break;
         case 81:
             func_8410890C(279, (s32)arg0);
-            func_80023A3C(33, 0, 0);
+            Audio_PlayJingle(33, 0, 0);
             break;
         case 82:
             func_8410890C(277, (s32)arg0);
-            func_80023A3C(33, 0, 0);
+            Audio_PlayJingle(33, 0, 0);
             break;
         case 83:
             func_8410890C(278, (s32)arg0);
-            func_80023A3C(33, 0, 0);
+            Audio_PlayJingle(33, 0, 0);
             break;
         case 84:
             func_8410890C(276, (s32)arg0);
-            func_80023A3C(33, 0, 0);
+            Audio_PlayJingle(33, 0, 0);
             break;
         case 85:
             func_8410890C(291, (s32)arg0);
-            func_80023A3C(37, 0, 0);
+            Audio_PlayJingle(37, 0, 0);
             break;
         case 86:
             func_8410890C(269, (s32)arg0);
-            func_80023A3C(295, 0, 0);
+            Audio_PlayJingle(295, 0, 0);
             break;
         case 88:
             func_8410890C(297, (s32)arg0);
-            func_80023A3C(36, 0, 0);
+            Audio_PlayJingle(36, 0, 0);
             break;
         case 89:
             func_84108728(195, arg0, func_8411E164((s32)arg0));
-            func_80023A3C(47, 0, 0);
+            Audio_PlayJingle(47, 0, 0);
             break;
         }
     }
@@ -3093,8 +3093,8 @@ void BattleAnim_UpdateCategoryActionTimeline(u8 *arg0) {
         func_841206D0(arg0);
         func_8411FEE8(0);
         *(s32 *)(arg0 + 1480 + D_841911F4 * 4) = D_84183D50;
-        if (((unk_D_84193DD0 *)D_84193DD0)->unk_04 == 69) func_80024180(30, 0);
-        if (((unk_D_84193DD0 *)D_84193DD0)->unk_04 == 80) func_80024180(35, 0);
+        if (((unk_D_84193DD0 *)D_84193DD0)->unk_04 == 69) Audio_EndJingle(30, 0);
+        if (((unk_D_84193DD0 *)D_84193DD0)->unk_04 == 80) Audio_EndJingle(35, 0);
     }
 }
 
@@ -3182,30 +3182,30 @@ void func_84119630(u8 *arg0) {
         switch (((unk_D_84193DD0 *)D_84193DD0)->unk_04) {
             case 0x31:
                 func_8410890C(0x106, (s32)arg0);
-                func_80023A3C(0x1A, 0, 0);
+                Audio_PlayJingle(0x1A, 0, 0);
                 break;
             case 0x34:
                 func_8410890C(0x121, (s32)arg0);
-                func_80023A3C(0x1A, 0, 0);
+                Audio_PlayJingle(0x1A, 0, 0);
                 break;
             case 0x32:
                 func_8410890C(0x107, (s32)arg0);
-                func_80023A3C(0x1B, 0, 0);
+                Audio_PlayJingle(0x1B, 0, 0);
                 break;
             case 0x35:
                 func_8410890C(0x11F, (s32)arg0);
-                func_80023A3C(0x29, 0, 0);
+                Audio_PlayJingle(0x29, 0, 0);
                 break;
             case 0x30:
                 func_8410890C(0x113, (s32)arg0);
-                func_80023A3C(0x1C, 0, 0);
+                Audio_PlayJingle(0x1C, 0, 0);
                 break;
             case 0x33:
                 func_8410890C(0x120, (s32)arg0);
-                func_80023A3C(0x2A, 0, 0);
+                Audio_PlayJingle(0x2A, 0, 0);
                 break;
             case 0x36:
-                func_80023A3C(0x17, 0, 0);
+                Audio_PlayJingle(0x17, 0, 0);
                 func_8410890C(0x10C, (s32)arg0);
                 break;
         }
@@ -3238,15 +3238,15 @@ void func_84119630(u8 *arg0) {
         switch (((unk_D_84193DD0 *)D_84193DD0)->unk_04) {
             case 0x31:
             case 0x34:
-                func_80024180(0x1A, 0);
+                Audio_EndJingle(0x1A, 0);
                 break;
             case 0x32:
             case 0x35:
-                func_80024180(0x1B, 0);
+                Audio_EndJingle(0x1B, 0);
                 break;
             case 0x30:
             case 0x33:
-                func_80024180(0x1C, 0);
+                Audio_EndJingle(0x1C, 0);
                 break;
         }
         *(s32 *)(arg0 + 0x5C8 + D_841911F4 * 4) = D_84183D50;
@@ -3285,7 +3285,7 @@ void func_84119908(u8 *arg0) {
         func_84111348((s32)arg0, 0);
         func_84108CE8(arg0);
         ((unk_D_84191200 *)arg0)->unk_7F4 &= ~1;
-        func_8003EF70(arg0);
+        ModelAnim_ResumeEventTrack(arg0);
         ((unk_D_84191200 *)arg0)->unk_7F4 &= ~0x40;
         arg0[0x7F6] = 4;
         func_84112564((s32)arg0);
@@ -3318,7 +3318,7 @@ void BattleAnim_UpdateModelEventSequence(u8 *arg0) {
     case 0:
         if (((unk_D_84191200 *)arg0)->unk_7E8 == 20) {
             ((unk_D_84191200 *)arg0)->unk_7F4 &= ~1;
-            func_8003EF70(arg0);
+            ModelAnim_ResumeEventTrack(arg0);
             ((unk_D_84191200 *)arg0)->unk_7F4 &= ~0x40;
             func_84108CE8(arg0);
             if (func_84111C8C(arg0)) {
@@ -3465,7 +3465,7 @@ void func_84119F24(u8 *arg0) {
                         if (*(s16 *)((u8 *)arg0 + 0x7e8) == 0x23) {
                             arg0[0x7F6] = 1;
                             *(u16 *)((u8 *)arg0 + 0x7f4) &= ~2;
-                            func_8003EF70(arg0);
+                            ModelAnim_ResumeEventTrack(arg0);
                             arg0[2] |= 0x20;
                             func_84108CE8(arg0);
                             *(u16 *)((u8 *)arg0 + 0x7f4) &= ~0x20;
@@ -3543,7 +3543,7 @@ void BattleAnim_Dispatch_143(s32 arg0) {
     if (*(s16 *)((u8 *)(u8 *)arg0 + 0x7E8) == 2) {
         func_84112564(arg0);
         func_8410890C(0x104, arg0);
-        func_80023A3C(8, 0, 0);
+        Audio_PlayJingle(8, 0, 0);
     }
     if (*(s16 *)((u8 *)(u8 *)arg0 + 0x7E8) == 0x1E) {
         *(u16 *)((u8 *)(u8 *)arg0 + 0x7F4) &= 0xFFFE;
@@ -3582,7 +3582,7 @@ void func_8411A3D4(void *arg0) {
     if ((((unk_D_84191200 *)arg0)->unk_7EC & 1) == 0) {
         *(u16 *)(D_841911E0 + 0x98) =
             *(u16 *)((u8 *)&D_84183C74 +
-                ((func_8003570C() % 3) * 2));
+                ((Math_NextLcg() % 3) * 2));
         temp_v1 = *(void **)((u8 *)arg0 + 0x2D4);
         *(u8 *)((u8 *)arg0 + 0x619) = *(u8 *)((u8 *)temp_v1 + 0x13CF);
         ((unk_D_84191200 *)arg0)->unk_61A = *(u8 *)((u8 *)temp_v1 + 0x13CE);
@@ -3668,12 +3668,12 @@ void func_8411A620(u8 *arg0) {
             if (M2C_FIELD(arg0, u8 *, 0x619) == M2C_FIELD(arg0, s16 *, 0x7E8)) {
                 if (func_8411E244(arg0, 0x119) != 0xFF) {
                     func_8410890C(0x119, (s32) arg0);
-                    func_80023A3C(7, (s32) M2C_FIELD(arg0, s16 *, 0x1A), 0);
+                    Audio_PlayJingle(7, (s32) M2C_FIELD(arg0, s16 *, 0x1A), 0);
                 }
                 func_84112580((s32) arg0);
             }
             if (M2C_FIELD(arg0, u8 *, 0x61A) == M2C_FIELD(arg0, s16 *, 0x7E8)) {
-                func_80023A3C(6, 0, 0);
+                Audio_PlayJingle(6, 0, 0);
                 func_8410890C(0x11A, (s32) arg0);
                 func_8411FEE8(0);
                 M2C_FIELD(arg0, s8 *, 0x7F6) = 2;
@@ -3719,7 +3719,7 @@ void BattleAnim_ResetPackedModelState(u8 *arg0) {
     func_8411FEE8(300);
     model.side = func_8411E1F8((s32)arg0);
     model.format_input = ((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][2];
-    variant = func_8006456C(model.format_input);
+    variant = Pokemon_IsShinyDvs(model.format_input);
     func_84112FD0(*(u8 **)(arg0 + 1472), ((unk_D_84191200 *)arg0)->unk_65C,
         *(Func80041FA0State *)(((u8 (*)[16])(D_84193DD0 + 16))[model.side] + 8), variant);
     *(s32 *)(arg0 + D_841911F4 * 4 + 1480) = D_84183D50;
@@ -3727,10 +3727,10 @@ void BattleAnim_ResetPackedModelState(u8 *arg0) {
 
 extern void func_84111348(s32 arg0, s32 arg1);
 void BattleAnim_Dispatch_023(u8 *arg0) {
-    extern s32 func_800427B8(s32);
+    extern s32 PokeIcon_PollFrameLoad(s32);
     extern void func_84112EDC(u8 *);
 
-    if (func_800427B8(((unk_D_84191200 *)arg0)->unk_5C0) != 0) {
+    if (PokeIcon_PollFrameLoad(((unk_D_84191200 *)arg0)->unk_5C0) != 0) {
         func_84112EDC(arg0);
         ((unk_D_84191200 *)arg0)->unk_7E8 = 0;
         *(u8 *)(arg0 + 0x7F6) = 1;
@@ -3764,22 +3764,22 @@ void func_8411A964(u8 *arg0) {
     func_84108A10(arg0);
     saved = (u8)func_8411E1F8((s32)arg0);
     second = func_8411E1F8((s32)arg0);
-    result = func_8006456C(((unk_D_84193DD0 *)D_84193DD0)->unk_10[second].unk_04);
+    result = Pokemon_IsShinyDvs(((unk_D_84193DD0 *)D_84193DD0)->unk_10[second].unk_04);
     func_84112FD0(*(u8 **)(arg0 + 0x5C0), ((unk_D_84191200 *)arg0)->unk_65C, *(Func80041FA0State *)((u8 *)D_84193DD0 + (saved << 4) + 0x18), result);
     func_841126C8((s32)arg0);
     *(s32 *)((u8 *)arg0 + (D_841911F4 * 4) + 0x5C8) = D_84183D50;
 }
 
-extern s32 func_800427B8(s32);
+extern s32 PokeIcon_PollFrameLoad(s32);
 extern void func_8410890C(s32, s32);
 void BattleAnim_Dispatch_163(u8 *arg0) {
-    extern s32 func_800427B8(s32);
+    extern s32 PokeIcon_PollFrameLoad(s32);
     extern void func_84112EDC(u8 *);
     extern void func_8410890C(s32, s32);
     s32 index;
 
     func_841139D0(func_8411E164(arg0));
-    if (func_800427B8(((unk_D_84191200 *)arg0)->unk_5C0) != 0) {
+    if (PokeIcon_PollFrameLoad(((unk_D_84191200 *)arg0)->unk_5C0) != 0) {
         func_84112EDC(arg0);
         ((unk_D_84191200 *)arg0)->unk_7E8 = 0;
         *(u8 *)(arg0 + 0x7F6) = 1;
@@ -3823,9 +3823,9 @@ void func_8411ABAC(u8 *arg0) {
     func_841126C8((s32)arg0);
     ((unk_D_84191200 *)arg0)->unk_7E8 = 0;
     func_8411FEE8(0x258);
-    ((unk_D_841911E0 *)D_841911E0)->unk_98 = *(u16 *)((u8 *)&D_84183C7C + ((func_8003570C() & 3) << 1));
+    ((unk_D_841911E0 *)D_841911E0)->unk_98 = *(u16 *)((u8 *)&D_84183C7C + ((Math_NextLcg() & 3) << 1));
     func_84111348((s32)arg0, 0x1B);
-    func_80023A3C(6, 0, 0);
+    Audio_PlayJingle(6, 0, 0);
     switch (((unk_D_84193DD0 *)D_84193DD0)->unk_04) {
         case 0x20:
             ((unk_D_841911E0 *)D_841911E0)->unk_98 = 0x11;
@@ -3893,21 +3893,21 @@ void BattleAnim_Dispatch_099(u8 *arg0) {
     ((unk_D_84191200 *)arg0)->unk_65C = *(u16 *)((u8 *)D_84193DD0 + (first << 4) + 0xC);
     saved = (u8)func_8411E1F8((s32)arg0);
     second = func_8411E1F8((s32)arg0);
-    result = func_8006456C(((unk_D_84193DD0 *)D_84193DD0)->unk_10[second].unk_04);
+    result = Pokemon_IsShinyDvs(((unk_D_84193DD0 *)D_84193DD0)->unk_10[second].unk_04);
     func_84112FD0(*(u8 **)(arg0 + 0x5C0), ((unk_D_84191200 *)arg0)->unk_65C,
                   *(Func80041FA0State *)((u8 *)D_84193DD0 + (saved << 4) + 0x18), result);
     *(u8 *)(arg0 + 0x7F6) = 3;
 }
 
-extern void func_800231A0(int, s16, s32, ...);
-extern s32 func_800427B8(s32);
+extern void Audio_PlayMoveSound(int, s16, s32, ...);
+extern s32 PokeIcon_PollFrameLoad(s32);
 extern void func_84108728(u8, void *, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern s32 func_8411E164();
 void func_8411AEA8(u8 *arg0) {
     u8 *entry;
-    if (func_800427B8(*(s32 *)((u8 *)arg0 + 0x5c0))) {
-        func_800231A0(arg0[0x618], *(s16 *)((u8 *)arg0 + 0x658), 0);
+    if (PokeIcon_PollFrameLoad(*(s32 *)((u8 *)arg0 + 0x5c0))) {
+        Audio_PlayMoveSound(arg0[0x618], *(s16 *)((u8 *)arg0 + 0x658), 0);
         func_84108728(arg0[0x618], arg0, func_8411E164((s32)arg0));
         func_841126C8((s32)arg0);
         func_84112EDC(arg0);
@@ -4035,7 +4035,7 @@ void BattleAnim_Dispatch_078(u8 *arg0)
 }
 
 extern void BattleAnim_SelectCameraPreset(u8 *, u16);
-extern void func_80030420(s32, u8, s16, s32);
+extern void Announcer_CallMove(s32, u8, s16, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_84112158(s32, s32);
 void BattleAnim_Dispatch_079(u8 *arg0) {
@@ -4049,7 +4049,7 @@ void BattleAnim_Dispatch_079(u8 *arg0) {
         *(u16 *)((u8 *)D_841849B6 + (((unk_D_84191200 *)arg0)->unk_618 << 3)));
     func_84111348((s32)arg0, 0);
     ((unk_D_84191200 *)arg0)->unk_7F6 = 1;
-    func_80030420(func_8411E1F8((s32)arg0) & 0xFF,
+    Announcer_CallMove(func_8411E1F8((s32)arg0) & 0xFF,
         ((unk_D_84191200 *)arg0)->unk_618, ((unk_D_84191200 *)arg0)->unk_000.modelId, 0);
     *(s32 *)((u8 *)arg0 + (D_841911F4 * 4) + 0x5C8) = D_84183D50;
 }
@@ -4125,7 +4125,7 @@ void func_8411B5A8(u8 *arg0) {
         if (((unk_D_84191200 *)arg0)->unk_7E8 == 30) {
             arg0[0x7F6] = 2;
             func_84108728(0x90, arg0, func_8411E164((s32)arg0));
-            func_80023A3C(0x2D, 0, 0);
+            Audio_PlayJingle(0x2D, 0, 0);
         }
         break;
     case 2:
@@ -4171,14 +4171,14 @@ void func_8411B75C(u8 *arg0) {
     func_8411FEE8(0x12C);
     ((unk_D_84191200 *)arg0)->unk_7E8 = 0;
     index = func_8411E1F8((s32)arg0);
-    value = func_8006456C(*(u16 *)(((u8 (*)[0x10])D_84193DD0)[func_8411E1F8((s32)arg0)] + 0x14));
+    value = Pokemon_IsShinyDvs(*(u16 *)(((u8 (*)[0x10])D_84193DD0)[func_8411E1F8((s32)arg0)] + 0x14));
     func_84112FD0(*(u8 **)(arg0 + 0x5C0), ((unk_D_84191200 *)arg0)->unk_65C, *(Func80041FA0State *)(((u8 (*)[0x10])D_84193DD0)[index] + 0x18), value);
     *(s32 *)(arg0 + D_841911F4 * 4 + 0x5C8) = D_84183D50;
 }
 
-s32 func_800427B8(s32);
+s32 PokeIcon_PollFrameLoad(s32);
 void BattleAnim_Dispatch_177(u8 *arg0) {
-    if (func_800427B8((*(s32 *)((u8 *)(arg0) + (0x5C0)))) != 0) {
+    if (PokeIcon_PollFrameLoad((*(s32 *)((u8 *)(arg0) + (0x5C0)))) != 0) {
         func_841126C8((s32) arg0);
         func_841136E8(arg0);
         func_84112EDC(arg0);
@@ -4313,23 +4313,23 @@ void BattleAnim_InitializePackedModelState(u8 *arg0) {
     ((unk_D_84191200 *)arg0)->unk_7E8 = 0;
     if (((unk_D_841911E0 *)D_841911E0)->unk_98 != 33) {
         func_84111248();
-        ((unk_D_841911E0 *)D_841911E0)->unk_98 = *(u16 *)(D_84183AA8 + (func_8003570C() & 1) * 2);
+        ((unk_D_841911E0 *)D_841911E0)->unk_98 = *(u16 *)(D_84183AA8 + (Math_NextLcg() & 1) * 2);
         func_8410C544((s32)*(u8 **)D_841911E0, (s32)arg0, ((unk_D_841911E0 *)D_841911E0)->unk_98);
     }
     model.side = func_8411E1F8((s32)arg0);
     model.format_input = ((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][2];
-    variant = func_8006456C(model.format_input);
+    variant = Pokemon_IsShinyDvs(model.format_input);
     func_84112FD0(*(u8 **)(arg0 + 1472), ((unk_D_84191200 *)arg0)->unk_65C,
         *(Func80041FA0State *)(((u8 (*)[16])(D_84193DD0 + 16))[model.side] + 8), variant);
     *(s32 *)(arg0 + D_841911F4 * 4 + 1480) = D_84183D50;
 }
 
-s32 func_800427B8(s32);
+s32 PokeIcon_PollFrameLoad(s32);
 extern void func_84113560(s32);
 void func_8411EE74(u8 *arg0);
 void BattleAnim_Dispatch_086(u8 *arg0) {
     func_8411EE74(arg0);
-    if (func_800427B8((*(s32 *)((u8 *)(arg0) + (0x5C0)))) != 0) {
+    if (PokeIcon_PollFrameLoad((*(s32 *)((u8 *)(arg0) + (0x5C0)))) != 0) {
         func_841126C8((s32) arg0);
         func_841136E8(arg0);
         func_84112EDC(arg0);
@@ -4365,7 +4365,7 @@ void BattleAnim_UpdateCategoryCameraSequence(u8 *arg0) {
             arg0[29] = 0;
             func_8411EF08(arg0);
             func_8410890C(290, (s32)arg0);
-            func_80023A3C(5, 0, 0);
+            Audio_PlayJingle(5, 0, 0);
             ((unk_D_84191200 *)arg0)->unk_7E8 = 0;
             ((unk_D_84191200 *)arg0)->unk_7F6 = 2;
             ((unk_D_841911E0 *)D_841911E0)->unk_44 = 0.0f;
@@ -4377,7 +4377,7 @@ void BattleAnim_UpdateCategoryCameraSequence(u8 *arg0) {
                 func_84112464(arg0);
                 break;
             case 35: case 42: case 57:
-                func_8003EF70(arg0);
+                ModelAnim_ResumeEventTrack(arg0);
                 func_84112324(arg0);
                 break;
             }
@@ -4392,8 +4392,8 @@ void BattleAnim_UpdateCategoryCameraSequence(u8 *arg0) {
             ((unk_D_841911E0 *)D_841911E0)->unk_3C = 0;
         }
         if (((unk_D_84191200 *)arg0)->unk_7E8 == 49) {
-            if (func_8006456C(((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][2]) == 1) func_80023A3C(61, 0, 0);
-            else func_80023A3C(60, 0, 0);
+            if (Pokemon_IsShinyDvs(((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][2]) == 1) Audio_PlayJingle(61, 0, 0);
+            else Audio_PlayJingle(60, 0, 0);
         }
         if (((unk_D_84191200 *)arg0)->unk_7E8 == 62) ((unk_D_841911E0 *)D_841911E0)->unk_44 = 0.0f;
         if (((unk_D_84191200 *)arg0)->unk_7E8 < 62) func_8410C720(*(u8 **)D_841911E0, arg0, 50.0f, 70.0f, 0.0f, 0);
@@ -4433,7 +4433,7 @@ void BattleAnim_UpdateCategoryCameraSequence(u8 *arg0) {
             }
             break;
         case 35: case 42: case 57:
-            if (func_8006456C(((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][2]) == 1) {
+            if (Pokemon_IsShinyDvs(((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][2]) == 1) {
                 if (((unk_D_84191200 *)arg0)->unk_7E8 == 16) func_8410890C(256, (s32)arg0);
             } else {
                 if (((unk_D_84191200 *)arg0)->unk_7E8 == 6) func_8410890C(256, (s32)arg0);
@@ -4447,7 +4447,7 @@ void BattleAnim_UpdateCategoryCameraSequence(u8 *arg0) {
             }
             break;
         case 36: case 43: case 58:
-            if (func_8006456C(((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][2]) == 1) {
+            if (Pokemon_IsShinyDvs(((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][2]) == 1) {
                 if (((unk_D_84191200 *)arg0)->unk_7E8 == 16) func_8410890C(254, (s32)arg0);
             } else {
                 if (((unk_D_84191200 *)arg0)->unk_7E8 == 6) func_8410890C(254, (s32)arg0);
@@ -4566,8 +4566,8 @@ void BattleAnim_UpdateSideTrackViewportTransition(u8 *arg0) {
         ((unk_D_841911E0 *)D_841911E0)->unk_9E = 320 - ((unk_D_841911E0 *)D_841911E4)->unk_9E;
         if (((unk_D_841911E0 *)D_841911E4)->unk_9E == 30) {
             func_8410890C(292, D_8419120C);
-            if (func_8006456C(*(u16 *)(D_84193DD0 + 36)) == 1) func_80023A3C(61, 0, 0);
-            else func_80023A3C(60, 0, 0);
+            if (Pokemon_IsShinyDvs(*(u16 *)(D_84193DD0 + 36)) == 1) Audio_PlayJingle(61, 0, 0);
+            else Audio_PlayJingle(60, 0, 0);
         }
         if (((unk_D_841911E0 *)D_841911E4)->unk_9E == 320) {
             func_841112C8();
@@ -4683,17 +4683,17 @@ void func_8411C9DC(u8 *arg0) {
                     func_8410B08C();
             }
             if (((unk_D_84191200 *)arg0)->unk_7E8 == 0) {
-                func_80023A3C(4, 0, 0);
-                func_80023A3C(4, 1, 0);
+                Audio_PlayJingle(4, 0, 0);
+                Audio_PlayJingle(4, 1, 0);
             }
             break;
         case 2:
             if (((unk_D_84191200 *)arg0)->unk_7E8 == 0x6B) {
                 s32 i = func_8411E1F8((s32)arg0);
-                if (func_8006456C(((unk_D_84193DD0 *)D_84193DD0)->unk_10[i].unk_04) == 1)
-                    func_80023A3C(0x3D, 0, 0);
+                if (Pokemon_IsShinyDvs(((unk_D_84193DD0 *)D_84193DD0)->unk_10[i].unk_04) == 1)
+                    Audio_PlayJingle(0x3D, 0, 0);
                 else
-                    func_80023A3C(0x3C, 0, 0);
+                    Audio_PlayJingle(0x3C, 0, 0);
             }
             func_8411C7B8(D_84191208, D_841911E0, 0x78);
             func_8411C7B8(D_8419120C, D_841911E4, 0x78);
@@ -4793,7 +4793,7 @@ void BattleAnim_UpdateSideViewportTransition(u8 *arg0) {
             func_8411FEE8(0);
             func_8411C7B8((u8 *)D_8419120C, D_841911E4, 120);
             func_8410890C(299, D_8419120C);
-            func_80023A3C(4, 1, 0);
+            Audio_PlayJingle(4, 1, 0);
         } else {
             func_8410B08C();
         }
@@ -4805,10 +4805,10 @@ void BattleAnim_UpdateSideViewportTransition(u8 *arg0) {
         break;
     case 4:
         if (((unk_D_84191200 *)arg0)->unk_7E8 == 107) {
-            if (func_8006456C(((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8(D_8419120C)][2]) == 1) {
-                func_80023A3C(61, 0, 0);
+            if (Pokemon_IsShinyDvs(((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8(D_8419120C)][2]) == 1) {
+                Audio_PlayJingle(61, 0, 0);
             } else {
-                func_80023A3C(60, 0, 0);
+                Audio_PlayJingle(60, 0, 0);
             }
         }
         func_8411C7B8((u8 *)D_8419120C, D_841911E4, 120);
@@ -4871,16 +4871,16 @@ void BattleAnim_UpdateTimedEffectSequence(u8 *arg0) {
         func_8411C7B8((void *)D_84191208, D_841911E0, 220);
         if (((unk_D_84191200 *)arg0)->unk_7E8 == 100) {
             func_8410890C(298, (s32)arg0);
-            func_80023A3C(4, 0, 0);
+            Audio_PlayJingle(4, 0, 0);
             arg0[2038] = 2;
         }
         break;
     case 2:
         if (((unk_D_84191200 *)arg0)->unk_7E8 == 207) {
-            if (func_8006456C(((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][2]) == 1) {
-                func_80023A3C(61, 0, 0);
+            if (Pokemon_IsShinyDvs(((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][2]) == 1) {
+                Audio_PlayJingle(61, 0, 0);
             } else {
-                func_80023A3C(60, 0, 0);
+                Audio_PlayJingle(60, 0, 0);
             }
         }
         func_8411C7B8((void *)D_84191208, D_841911E0, 220);
@@ -4914,11 +4914,11 @@ void BattleAnim_Dispatch_211(u8 *arg0) {
     func_84108A10(arg0);
     ((unk_D_84191200 *)arg0)->unk_7EA = 0;
     func_84111348((s32)arg0, 0x18);
-    func_8002B2FC();
+    Announcer_CommentOnBattleEnd();
     *(s32 *)(arg0 + D_841911F4 * 4 + 0x5C8) = D_84183D50;
 }
 
-extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(void *, void *, f32 *, s16 *, s16 *);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_8411FEE8(s32);
@@ -4931,7 +4931,7 @@ void func_8411D388(u8 *arg0) {
     switch (((unk_D_84191200 *)arg0)->unk_7F6) {
     case 0:
         Camera_ComputeEyeFromAngles(D_841904DC, (u8 *)position, ((unk_D_841911E0 *)D_841911E0)->unk_40, ((unk_D_841911E0 *)D_841911E0)->unk_3C, ((unk_D_841911E0 *)D_841911E0)->unk_3E);
-        func_80037120((s32)D_841904D0, (s32)position, (s32 *)&distance, &angleY, &angleX);
+        Vec3f_CalculateDistanceAngles((s32)D_841904D0, (s32)position, (s32 *)&distance, &angleY, &angleX);
         if ((distance <= 1.75f) && (((unk_D_84191200 *)arg0)->unk_7E8 >= 6)) {
             ((unk_D_84191200 *)arg0)->unk_7E8 = 0;
             ((unk_D_84191200 *)arg0)->unk_7F6 = 1;
@@ -5008,7 +5008,7 @@ void BattleAnim_Dispatch_247(s32 arg0) {
 #endif
 
 s32 BattleSetup_GetModeCode();                                /* extern */
-s32 func_8006AC70();                                /* extern */
+s32 BattleSetup_GetBattleIndex();                                /* extern */
 void BattleAnim_LoadCameraTrackResource(u8);                         /* extern */
 
 void func_8411D65C(void) {
@@ -5021,21 +5021,21 @@ void func_8411D65C(void) {
             BattleAnim_LoadCameraTrackResource(5);
             return;
         }
-        if (func_8006AC70() == 0) {
+        if (BattleSetup_GetBattleIndex() == 0) {
             BattleAnim_LoadCameraTrackResource(5);
             return;
         }
-        BattleAnim_LoadCameraTrackResource((func_8003570C() % 5U) & 0xFF);
+        BattleAnim_LoadCameraTrackResource((Math_NextLcg() % 5U) & 0xFF);
         return;
     case 0x0:
-        BattleAnim_LoadCameraTrackResource((func_8003570C() % 5U) & 0xFF);
+        BattleAnim_LoadCameraTrackResource((Math_NextLcg() % 5U) & 0xFF);
         return;
     case 0x400:
-        BattleAnim_LoadCameraTrackResource((func_8003570C() % 5U) & 0xFF);
+        BattleAnim_LoadCameraTrackResource((Math_NextLcg() % 5U) & 0xFF);
         return;
     case 0x200:
         if ((D_841910D8 >= 0x17) && (D_841910D8 < 0x1D)) {
-            BattleAnim_LoadCameraTrackResource((func_8003570C() % 5U) & 0xFF);
+            BattleAnim_LoadCameraTrackResource((Math_NextLcg() % 5U) & 0xFF);
             return;
         }
         BattleAnim_LoadCameraTrackResource(5);
@@ -5044,12 +5044,12 @@ void func_8411D65C(void) {
         BattleAnim_LoadCameraTrackResource(5);
         return;
     default:
-        BattleAnim_LoadCameraTrackResource((func_8003570C() % 5U) & 0xFF);
+        BattleAnim_LoadCameraTrackResource((Math_NextLcg() % 5U) & 0xFF);
         return;
     }
 }
 
-extern void func_800428F8(s32);
+extern void PokeIcon_WaitFrameLoad(s32);
 extern void func_8003F818(s32 *, s32);
 extern void func_841125A4(s32 arg0);
 extern void func_8411EFE4(s32);
@@ -5061,9 +5061,9 @@ void BattleAnim_InitializeActorFromSide(u8 *arg0) {
     requested_species = (u16 *)(arg0 + 1628);
     *(s16 *)(arg0 + 1628) = ((unk_D_84191200 *)arg0)->unk_658 = ((s16 (*)[8])D_84193DD0)[func_8411E1F8((s32)arg0)][6];
     side = func_8411E1F8((s32)arg0);
-    variant = func_8006456C(((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][2]);
+    variant = Pokemon_IsShinyDvs(((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][2]);
     func_84112FD0(*(u8 **)(arg0 + 1472), *requested_species, *(Func80041FA0State *)(((u8 (*)[16])(D_84193DD0 + 16))[side] + 8), variant);
-    func_800428F8(((unk_D_84191200 *)arg0)->unk_5C0);
+    PokeIcon_WaitFrameLoad(((unk_D_84191200 *)arg0)->unk_5C0);
     func_8411281C(arg0);
     func_84113014(arg0);
     func_8411293C(arg0, arg0, 0);

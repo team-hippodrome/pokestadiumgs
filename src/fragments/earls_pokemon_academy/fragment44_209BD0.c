@@ -14,7 +14,7 @@ s32 func_8AF1B960(s32 arg0, u8 *arg1) {
         case 0:
             break;
         case 1:
-            func_800504BC(position);
+            UiTree_GetDrawOrigin(position);
             D_8AF37560 = *(s16 *)(arg1 + 8) + position[0];
             D_8AF37562 = *(s16 *)(arg1 + 0xA) + position[1];
             break;
@@ -49,7 +49,7 @@ s32 func_8AF1BA18(s32 arg0, u8 *arg1) {
             break;
         case 1:
             D_8AF3759C = *(s8 *)(arg1 + 0x26);
-            D_8AF37594 = func_800472E0(func_8004C874(*(u16 *)(arg1 + 0x30), *(u16 *)(arg1 + 0x32)));
+            D_8AF37594 = Text_CountLines(Text_GetString(*(u16 *)(arg1 + 0x30), *(u16 *)(arg1 + 0x32)));
             D_8AF37598 = D_8AF37594 * D_8AF3759C;
             D_8AF27494 = *(s16 *)(arg1 + 0xA) + D_8AF37598 - *(s16 *)((u8 *)D_8AF37240 + 0xE) - D_8AF3759C;
             if (D_8AF27494 <= 0) {
@@ -250,10 +250,10 @@ s16 func_8AF1BF38(void) {
 extern void func_8AC05F00(void *);
 
 void func_8AF1C31C(void) {
-    func_800498C4();
-    func_800496A4(16, 0);
+    Font_ResetDrawState();
+    Font_SetActive(16, 0);
     func_8004972C(255, 255, 255, 255);
-    func_800499EC();
+    Font_DrawQueuedItems();
     if (func_8AF1BED8() != 0) {
         func_8AC05F00(D_8AF37278);
     }

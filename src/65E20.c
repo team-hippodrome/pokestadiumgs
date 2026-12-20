@@ -9,7 +9,7 @@
 extern void _bzero(void *, s32);
 
 
-/* mkdraft:func_80065220 begin */
+/* mkdraft:Title_RunSceneCommand begin */
 extern u8 D_82E00000[];
 extern u8 D_83400000[];
 extern u8 fragment27_ROM_START[];
@@ -18,10 +18,10 @@ extern u8 fragment68_ROM_START;
 extern SceneFragmentEntry Fragment_Load(s32, u8 *, u8 *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
 extern void func_800355E4(s32);
-extern u32 func_8006C714(void);
+extern u32 BattleSetup_CreateDemoSceneArgs(void);
 
 
-void func_80065220(u32 arg0, s32 arg1) {
+void Title_RunSceneCommand(u32 arg0, s32 arg1) {
     /* FAKE: single-use pointer copy. It claims a 4-byte home in this frame; without it the
        frame shifts and the diff scores 60. */
     u8 *D_81100000_ptr = D_81100000;
@@ -95,7 +95,7 @@ void func_80065220(u32 arg0, s32 arg1) {
         break;
     case 12:
         Audio_SetModeBlocking(0xA, 0, 0);
-        temp_v0 = func_8006C714();
+        temp_v0 = BattleSetup_CreateDemoSceneArgs();
         if (temp_v0 != 0) {
             Fragment_LoadAndCall(((u32) ((s32) &D_82900000 & 0x0FF00000) >> 20) - 0x10,
                 &fragment67_ROM_START, &fragment68_ROM_START, 1U, temp_v0);
@@ -143,7 +143,7 @@ void func_80065220(u32 arg0, s32 arg1) {
     }
     main_pool_pop_state(0x64627567);
 }
-/* mkdraft:func_80065220 end */
+/* mkdraft:Title_RunSceneCommand end */
 
 extern void func_800354B4(s32, s32, s32);
 extern void func_800355E4(s32);
@@ -158,7 +158,7 @@ s32 func_800657B0(void) {
 
 extern unk_D_8009DEA4 D_8009DEA4;
 
-void func_80065814(u32 arg0) {
+void Title_RunDemoBattle(u32 arg0) {
     u8 *record;
     u8 *buffer;
     s32 selection;
@@ -183,12 +183,12 @@ void func_80065814(u32 arg0) {
         fragment79_ROM_START, fragment80_ROM_START, selection, (u32)record);
 }
 
-void func_80065974(u32 arg0) {
+void Title_RunAttractDemo(u32 arg0) {
     s32 temp_v0;
     temp_v0 = arg0 & 1;
     switch (temp_v0) {
     case 0:
-        func_80065814(arg0 >> 1);
+        Title_RunDemoBattle(arg0 >> 1);
         Audio_ResetRequestId();
         return;
     case 1:
@@ -204,7 +204,7 @@ void func_80065974(u32 arg0) {
 }
 
 
-void func_80065A18(void) {
+void Game_State01_TitleLoop(void) {
     u16 iteration = 0;
     u32 command;
     u32 high_byte;
@@ -220,11 +220,11 @@ void func_80065A18(void) {
         main_pool_push_state('loop');
         switch (low_byte) {
         case 2:
-            func_80065220(middle_byte, high_byte);
+            Title_RunSceneCommand(middle_byte, high_byte);
             Audio_ResetRequestId();
             break;
         case 1:
-            func_80065974(iteration);
+            Title_RunAttractDemo(iteration);
             iteration++;
             break;
         default:

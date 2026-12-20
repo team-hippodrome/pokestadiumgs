@@ -300,7 +300,7 @@ struct S1_unk_D_86002F58_004_000_040 {
 };
 struct S1_unk_D_86002F58_004_000_054 {
     /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02; // bit 0 set/cleared by func_8003EF60/func_8003EF70
+    /* 0x02 */ u16 unk_02; // bit 0 set/cleared by func_8003EF60/ModelAnim_ResumeEventTrack
     /* 0x04 */ S1_unk_D_86002F58_004_000_054_004* unk_04;
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ u16 unk_0A;
@@ -327,7 +327,7 @@ struct S1_unk_D_86002F58_004_000 {
     /* 0x0A4 */ char unk0A4[2];
     /* 0x0A6 */ u8 poolIndex; // stable index into the shared displayObjectPool; GeoRender_RecordAnchorPosition/etc.
     /* 0x0A7 */ u8 anchorCount; // GeoRender_RecordAnchorPosition/FindAnchorPosition; caps at 0xC (12)
-    /* 0x0A8 */ S1_unk_D_86002F58_004_000_0A8 anchors[12]; // filled by func_8003C2D8, count in anchorCount
+    /* 0x0A8 */ S1_unk_D_86002F58_004_000_0A8 anchors[12]; // filled by GeoRender_RecordAnchorPosition, count in anchorCount
 };
 struct S1_unk_D_86002F58_004_000_054_004 {
     /* 0x00 */ s16 unk_00;
@@ -343,8 +343,8 @@ typedef struct S1_unk_D_800ABE00_cmd8 S1_unk_D_800ABE00_cmd8;
 typedef struct S1_unk_D_86002F34_000_014 S1_unk_D_86002F34_000_014;
 struct S1_unk_D_800ABE00_cmd8 {
     /* 0x00 */ u8 cmd;
-    /* 0x04 */ S1_func_D_86002F34_000_010 callback; // func_80037E3C's arg1
-    /* 0x08 */ S1_unk_D_86002F34_000_014* callbackData; // func_80037E3C's arg2
+    /* 0x04 */ S1_func_D_86002F34_000_010 callback; // GeoNode_SetCallback's arg1
+    /* 0x08 */ S1_unk_D_86002F34_000_014* callbackData; // GeoNode_SetCallback's arg2
 };
 struct S1_unk_D_86002F34_000_014 {
     /* 0x00 */ u8* unk_00;
@@ -552,7 +552,7 @@ typedef struct {
     u8 overrideDirection;
 } SceneDirectionalLight;
 
-/* Node type 0x0E (func_800384C0, drawn by func_8003B350); D_80094920 while its children draw. */
+/* Node type 0x0E (GeoNode_CreateShadowContext, drawn by Geo_NodeShadowContext); D_80094920 while its children draw. */
 typedef struct unk_func_800384C0 {
     /* 0x00 */ S1_GraphNode unk_00;
     /* 0x18 */ s32 unk_18;
@@ -562,7 +562,7 @@ typedef struct unk_func_800384C0 {
     /* 0x25 */ u8 unk_25;
     /* 0x26 */ s16 unk_26;
     /* 0x28 */ u16 unk_28;
-    /* 0x2C */ void *(*unk_2C)(s32, s32); // cleared by func_800384C0; fragment 26 callers call it with (0, 0)
+    /* 0x2C */ void *(*unk_2C)(s32, s32); // cleared by GeoNode_CreateShadowContext; fragment 26 callers call it with (0, 0)
 } unk_func_800384C0;
 
 typedef struct {
@@ -579,8 +579,8 @@ typedef struct {
 /*
  * Model, animation and image buffers loaded for a display object by the scene worker
  * (//@src/41B60.c PokeIcon_AllocLoadContext). Each queue receives the worker's reply for one
- * request kind: queues[0] models (func_80041FD0), [1] backgrounds (func_800421E0),
- * [2] animations (func_800422B4), [3] images (func_8004239C).
+ * request kind: queues[0] models (PokeIcon_RequestFrameLoadWithVariant), [1] backgrounds (PokeIcon_RequestBackgroundLoad),
+ * [2] animations (PokeIcon_RequestAnimationLoad), [3] images (PokeIcon_RequestImageLoad).
  */
 typedef struct {
     OSMesgQueue queue;
@@ -605,7 +605,7 @@ typedef struct {
     void *loadedCurve;
     u32 unknown44;
     S1_arg1_func_80010CA8 colorAdjust;
-    s16 unk_4C; // written from SceneLoadResult.variant (PokeIcon_ApplyResourceLoadResult), compared with it in func_80041FD0
+    s16 unk_4C; // written from SceneLoadResult.variant (PokeIcon_ApplyResourceLoadResult), compared with it in PokeIcon_RequestFrameLoadWithVariant
     u16 unknown4E;
     SceneLoadQueue queues[4];
 } SceneLoadContext;
@@ -627,7 +627,7 @@ typedef struct {
     s32 top;
 } SceneTransformPool;
 
-/* Scale vectors accumulated by the graph walk (func_800393F0 pushes the product with the top). */
+/* Scale vectors accumulated by the graph walk (GeoRender_PushScale pushes the product with the top). */
 typedef struct {
     S1_Vec3f vectors[32];
     s32 top;
@@ -639,13 +639,13 @@ typedef struct {
  */
 extern s32 D_80094900;
 extern u16 D_80094904; // frame counter, advanced by GeoRender_AdvanceFrameCounter
-extern S1_unk_D_86002F34_00C *D_80094908; // camera node: func_8003A4CC
+extern S1_unk_D_86002F34_00C *D_80094908; // camera node: Geo_NodeCamera
 extern s32 D_8009490C; // Geo_NodeType3Pass
 extern S1_unk_D_86002F34_alt1 *D_80094910; // Geo_NodeModelRoot
 extern S1_GraphNode *D_80094914; // Geo_NodeModelPartRoot
 extern void *D_80094918;
 extern S1_unk_D_86002F58_004_000 *D_8009491C; // display object: Geo_NodeModelPart
-extern unk_func_800384C0 *D_80094920; // node of type 0x0E: func_8003B350
+extern unk_func_800384C0 *D_80094920; // node of type 0x0E: Geo_NodeShadowContext
 extern void *D_80094924[]; // handler per node type 0x00-0x1D
 extern SceneTransformPool D_80124F68; // its top is also labeled D_80126008
 extern SceneScaleStack D_80126010; // its top is also labeled D_80126190

@@ -35,7 +35,7 @@ s16 ModelAnim_EvaluateRotationChannel(S1_unk_D_800ABCC0* arg0, s32 arg1) {
         } else {
             var_a1 = (temp_v0->rotationBaseIndex + temp_v0->rotationKeyCount) - 1;
         }
-        var_v1 = func_80037360(arg0->rotationValues, var_a1, 0xC) * 0x10;
+        var_v1 = PackedBits_ReadSigned(arg0->rotationValues, var_a1, 0xC) * 0x10;
     }
     return var_v1;
 }
@@ -61,9 +61,9 @@ f32 ModelAnim_EvaluateScaleChannel(S1_unk_D_800ABCC0* arg0, s32 arg1) {
         }
 
         if (arg0->flags & 4) {
-            var_fv1 = func_80037360(arg0->scaleValues, var_a1, 0x10);
+            var_fv1 = PackedBits_ReadSigned(arg0->scaleValues, var_a1, 0x10);
         } else {
-            var_fv1 = func_80037360(arg0->scaleValues, var_a1, 0xC);
+            var_fv1 = PackedBits_ReadSigned(arg0->scaleValues, var_a1, 0xC);
         }
     }
 
@@ -230,7 +230,7 @@ s32 ModelAnim_AdvanceCurveFrame(S1_unk_D_86002F58_004_000_040_raw* arg0, u16 arg
 
  void ModelAnim_ResetCurveContext(void) { D_801263E0 = -1; }
 
-void func_8003E7B0(S1_unk_D_86002F58_004_000_040_raw *arg0, u16 arg1, s32 arg2) {
+void ModelAnim_BeginCurveContext(S1_unk_D_86002F58_004_000_040_raw *arg0, u16 arg1, s32 arg2) {
     extern S1_unk_D_800ABCC0 D_801263B0[2];
     S1_unk_D_800ABCC0 *ctx;
     S1_unk_D_86002F58_004_000_040_004 *data;
@@ -262,7 +262,7 @@ void func_8003E7B0(S1_unk_D_86002F58_004_000_040_raw *arg0, u16 arg1, s32 arg2) 
 
  void ModelAnim_EndCurveContext(void) { if (D_801263E0 >= 0) { D_801263E0--; } }
 
-void func_8003E8C8(S1_Vec3f *arg0, S1_Vec3s *arg1, S1_Vec3f *arg2, s32 arg3) {
+void ModelAnim_EvaluateJointTransform(S1_Vec3f *arg0, S1_Vec3s *arg1, S1_Vec3f *arg2, s32 arg3) {
     if (D_801263E0 >= 0 && D_801263E0 < 2) {
         S1_unk_D_800ABCC0 *ctx = &D_801263B0[D_801263E0];
         if (ctx->isActive == 1 && arg3 >= 0 && arg3 + 2 < ctx->curveData->unk_08) {
@@ -371,7 +371,7 @@ void ModelAnim_BeginEventContext(S1_unk_D_86002F58_004_000_054 *state, u16 rende
 
  void ModelAnim_EndEventContext(void) { if (D_80126410 >= 0) { D_80126410--; } }
 
-void func_8003EE20(s32 *arg0, s32 arg1, s32 arg2) {
+void ModelAnim_GetEventAtFrame(s32 *arg0, s32 arg1, s32 arg2) {
     SceneEventContext *record;
     if (D_80126410 < 0) { return; }
     if (D_80126410 >= 2) { return; }
@@ -406,7 +406,7 @@ void ModelAnim_SetEventFrame(S1_unk_D_86002F58_004_000 *arg0, s16 value) { arg0-
  */
 void func_8003EF60(S1_unk_D_86002F58_004_000 *arg0) { arg0->unk_054.unk_02 |= 1; }
 
-void func_8003EF70(S1_unk_D_86002F58_004_000 *arg0) { arg0->unk_054.unk_02 &= (u16)~1; }
+void ModelAnim_ResumeEventTrack(S1_unk_D_86002F58_004_000 *arg0) { arg0->unk_054.unk_02 &= (u16)~1; }
 
 s32 ModelAnim_IsEventFrame(S1_unk_D_86002F58_004_000 *arg0, s16 value) { return value == arg0->unk_054.unk_08 + 1; }
 

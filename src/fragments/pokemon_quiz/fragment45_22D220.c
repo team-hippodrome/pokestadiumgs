@@ -18,7 +18,7 @@
 extern void func_8AB00B78(s32);
 
 extern s32 TextLabel_DrawCallback(s32, u8 *);
-extern s32 func_8004DCFC(s32, s32);
+extern s32 UiScript_CheckResources(s32, s32);
 extern void func_8004E308(void *, s32 (*)(s32, u8 *), u8 *);
 extern void func_8AB00B98(u8 *, u32);
 extern int func_8AB023EC();
@@ -29,7 +29,7 @@ extern void *func_8AC06D8C(void *, u32, ...);
 const char D_8AB11A00[] = "\n";
 
 extern void _bzero(void *, s32);
-extern s32 func_8004DC6C(s32);
+extern s32 UiScript_Load(s32);
 extern s32 func_80040E80(s32, void *);
 extern void func_8AB01378(void *, u16 *, s16);
 extern s32 func_8AB00548(void);
@@ -47,7 +47,7 @@ void *func_8AB080A0(void) {
     s32 m1 = ~1;
     s32 m2 = ~2;
 
-    func_8004C8C0(0x99);
+    ResourceManager_LoadTextureFile(0x99);
     D_8AB16CBC = 0;
     D_8AB12690 = 0;
     for (i = 0; i < 4; i++) {
@@ -59,8 +59,8 @@ void *func_8AB080A0(void) {
             D_8AB12690 += 1;
         }
     }
-    handle = func_8004DC6C(0xE1);
-    func_8004DCFC(handle, 0);
+    handle = UiScript_Load(0xE1);
+    UiScript_CheckResources(handle, 0);
     i = main_pool_get_available();
     pool = MainPool_AllocState(i, 0);
     D_8AB16A40 = func_8004EB58(pool, handle);
@@ -225,7 +225,7 @@ s32 func_8AB0896C(s32 arg0) {
     return arg0;
 }
 
-extern void func_800503A4(u8 *arg0);
+extern void UiTree_Draw(u8 *arg0);
 extern s32 func_8AB09A28(s32 arg0);
 // Unprototyped on purpose: the file's own matched definition is
 // `s32 func_8AB09FBC(void)` (it returns 0x1C and ignores $a0), but the retail
@@ -262,7 +262,7 @@ void func_8AB08B14(s32 arg0) {
     extern s32 func_8AB0A720(s32);
     extern s32 func_8AB0A8D4(s32);
 
-    func_800503A4((s32)D_8AB16A40);
+    UiTree_Draw((s32)D_8AB16A40);
     switch (arg0) {
         case 19:
             func_8AB08C6C(2);
@@ -329,7 +329,7 @@ s32 func_8AB08C6C(s32 arg0) { s32 result = 0x13; switch (arg0) { case 0: func_8A
 extern s32 func_8AB08D3C(s32);
 s32 func_8AB08CD0(s32 arg0) { s32 result = 0x15; s16 *p; p = &D_8AB16CC8; switch (arg0) { case 0: *p = 0; break; case 1: if (*p >= 0xA) func_8AB08D3C(0); *p += 1; break; } return result; }
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 
 s32 func_8AB08D3C(s32 arg0) {
     s32 sp1C;
@@ -339,7 +339,7 @@ s32 func_8AB08D3C(s32 arg0) {
     case 0:
         StageFade_StartFromTransparent(5);
         if (func_8002806C() != 0x48) {
-            func_800225C4(5);
+            Audio_FadeOutMusic(5);
         }
         break;
     case 1:
@@ -364,9 +364,9 @@ s32 func_8AB08DBC(s32 arg0) {
     result = 0x16;
     switch (arg0) {
     case 0:
-        func_8004C8A0(D_8AB126A8, 0x100, 0x3A, 3);
+        Text_FormatString(D_8AB126A8, 0x100, 0x3A, 3);
         *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16)(*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
-        func_8004C8A0(&D_8AB12BA8, 0x100, 0x39, 8);
+        Text_FormatString(&D_8AB12BA8, 0x100, 0x39, 8);
         D_8AB12688->unk_02 = (u16)(D_8AB12688->unk_02 | 1);
         func_8AB00B98(D_8AB12688, -1U);
         func_8AB04AE4();
@@ -396,8 +396,8 @@ s32 func_8AB08DBC(s32 arg0) {
     return result;
 }
 extern s32 func_8AB090B8(s32);
-extern void func_80021ED8(s32);
-extern void func_800225C4(s32);
+extern void Audio_PlayMusic(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void func_8AB00BA4();
 s32 func_8AB08F58(s32 arg0) {
     s32 result = 0x17;
@@ -405,9 +405,9 @@ s32 func_8AB08F58(s32 arg0) {
     switch (arg0) {
     case 0:
         func_87F005F0((f32)(*(s16 *)(D_8AB16CB0 + 8) - 0x140), (f32)(0xF0 - *(s16 *)(D_8AB16CB0 + 0xA)));
-        func_8004C8A0(D_8AB126A8, 0x100, 0x3A, 0x183);
+        Text_FormatString(D_8AB126A8, 0x100, 0x3A, 0x183);
         D_8AB16C18 = 3;
-        func_800225C4(0x5A);
+        Audio_FadeOutMusic(0x5A);
         break;
     case 1:
         func_87F006BC();
@@ -419,7 +419,7 @@ s32 func_8AB08F58(s32 arg0) {
             break;
         case 2:
             func_8AB00BA4(0x64, D_8AB16C18, 0);
-            func_80021ED8(0x4C);
+            Audio_PlayMusic(0x4C);
             D_8AB16C18 -= 1;
             break;
         case 3:
@@ -453,13 +453,13 @@ s32 func_8AB090B8(s32 mode) {
             *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
             func_8004C594(2, D_8AB12694 + 1);
             if (D_8AB16CB4 != 0) {
-                func_8004C8A0(D_8AB126A8, 256, 58, 398);
+                Text_FormatString(D_8AB126A8, 256, 58, 398);
             } else if (D_8AB11280 != 0) {
-                func_8004C8A0(D_8AB126A8, 256, 58, 397);
+                Text_FormatString(D_8AB126A8, 256, 58, 397);
             } else if (D_8AB16CBC != 0) {
-                func_8004C8A0(D_8AB126A8, 256, 57, 754);
+                Text_FormatString(D_8AB126A8, 256, 57, 754);
             } else {
-                func_8004C8A0(D_8AB126A8, 256, 58, func_8AB023EC(9) + 388);
+                Text_FormatString(D_8AB126A8, 256, 58, func_8AB023EC(9) + 388);
             }
         } else {
             *(u16 *)((u8 *)D_8AB11D00 + 2) &= ~1;
@@ -501,7 +501,7 @@ s32 func_8AB092F4(void) {
     s32 i;
 
     node = D_8AB11D00;
-    func_8004C8A0(D_8AB16A60, 256, node->unk_30, node->unk_32);
+    Text_FormatString(D_8AB16A60, 256, node->unk_30, node->unk_32);
     cursor = D_8AB16A60;
     for (i = 0; i < D_8AB16CCC; i++) {
         last = cursor;
@@ -642,7 +642,7 @@ void func_8AB09428(void) {
             if (*(s32 *)(row_address + 12) == 0 && *(s16 *)(row_address + 2) >= 9) {
                 player_slot = &D_8AB16C20[player];
                 if (D_8AB11280 == 0) {
-                    func_80021ED8(0x68);
+                    Audio_PlayMusic(0x68);
                     D_8AB11280 = 1;
                 }
                 if (*(s32 *)(row_address + 8) == 0) {
@@ -735,7 +735,7 @@ s32 func_8AB09A28(s32 arg0) {
             if (new_var == D_8AB16CD0) {
                 result = func_8AB09E28(0);
                 if (D_8AB16CCE == 0) {
-                    func_8004C8A0(D_8AB16A60, 0x100, *(u16 *)((u8 *)D_8AB11D00 + 0x30), *(u16 *)((u8 *)D_8AB11D00 + 0x32));
+                    Text_FormatString(D_8AB16A60, 0x100, *(u16 *)((u8 *)D_8AB11D00 + 0x30), *(u16 *)((u8 *)D_8AB11D00 + 0x32));
                 }
             }
             result = func_8AB099BC(result);
@@ -762,7 +762,7 @@ s32 func_8AB09BD8(s32 arg0) {
     case 1:
         func_8AB01728();
         func_8AB09428();
-        if (D_8AB16CD4 % (func_80001FF0() / 4) == 0) {
+        if (D_8AB16CD4 % (Display_GetRefreshRate() / 4) == 0) {
             D_8AB1269C--;
             if (D_8AB1269C < 0) {
                 D_8AB1269C = 0;
@@ -772,7 +772,7 @@ s32 func_8AB09BD8(s32 arg0) {
                 D_8AB16CD0 = 1;
             }
         }
-        if (D_8AB16CD4 % ((func_80001FF0() / 4) * 2) == 0) {
+        if (D_8AB16CD4 % ((Display_GetRefreshRate() / 4) * 2) == 0) {
             n = D_8AB1269C / 2 + 1;
             if (D_8AB16CD0 == 0) {
                 func_8AB00BA4(0x65, n, 0);
@@ -847,7 +847,7 @@ s32 func_8AB09E28(s32 phase) {
     case 1:
         *counter += 1;
         TextHighlight_AnimateScales();
-        if (*counter == func_80001FF0() / 4) {
+        if (*counter == Display_GetRefreshRate() / 4) {
             func_8AB00BA4(102, 0, 0);
         }
         if (*counter >= 31) {
@@ -907,11 +907,11 @@ s32 func_8AB0A074(s32 arg0) {
         for (i = 0; i < 4; i++) {
             D_8AB16C20[i][1] &= ~2;
         }
-        func_8004C8A0(D_8AB126A8, 256, 57, 389);
+        Text_FormatString(D_8AB126A8, 256, 57, 389);
         D_8AB16A58->unk_02 &= ~1;
         func_8AB00BA4(102, 0, 0);
         Audio_PlayDefaultSound(52998);
-        func_800225C4(40);
+        Audio_FadeOutMusic(40);
         break;
     case 1:
         *counter += 1;
@@ -1005,7 +1005,7 @@ s32 func_8AB0A2D8(s32 arg0) {
         func_8AB04AE4();
         D_8AB126A0 = 0;
         func_8AB00BA4(0x66, 0, 0);
-        func_80021ED8(0x50);
+        Audio_PlayMusic(0x50);
         D_8AB1269C = 0x14;
         break;
     case 1:                                         /* switch 1 */
@@ -1079,7 +1079,7 @@ s32 func_8AB0A2D8(s32 arg0) {
 /* mkdraft:func_8AB0A2D8 end */
 
 /* mkdraft:func_8AB0A720 begin */
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern s32 func_8AB00618(void);
 extern void func_8AB007E0(void);
 extern s32 func_8AB0A8D4(s32);
@@ -1103,14 +1103,14 @@ s32 func_8AB0A720(s32 arg0) {
         *((u16 *)((u8 *)(*p_ca0) + 2)) = (u16)(*((u16 *)((u8 *)(*p_ca0) + 2)) & 0xFFFD);
         *((u16 *)((u8 *)(*p_ca4) + 2)) = (u16)(*((u16 *)((u8 *)(*p_ca4) + 2)) & 0xFFFD);
         func_8004C54C(0xF, (s32)"");
-        func_8004C8A0(D_8AB126A8, 0x100, 0x39, D_8AB16CAC + 0x224);
+        Text_FormatString(D_8AB126A8, 0x100, 0x39, D_8AB16CAC + 0x224);
         dummy2 = D_8AB11D00; if (dummy2 == 0) {} // FAKE
         *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16)(*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
         D_8AB16CC0 = 1;
-        func_80021ED8(0x37);
+        Audio_PlayMusic(0x37);
         dummy3 = D_8AB16C20[1]; if (dummy3 == 0) {} // FAKE
         dummy2 = D_8AB16C20[1]; if (dummy2 == 0) {} // FAKE
-        func_80027774(0xCA0F, 0x24);
+        Audio_PlaySoundWithKind(0xCA0F, 0x24);
         func_8AB007E0();
         D_8AB126A0 = 0;
         *(u16 *)((u8 *)(*(u16 **)((u8 *)D_8AB16C20 + 0)) + 2) = (u16)(*(u16 *)((u8 *)(*(u16 **)((u8 *)D_8AB16C20 + 0)) + 2) & 0xFFFD);

@@ -24,7 +24,7 @@ extern void func_84136AF8(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 extern void func_84134E00(u8 arg0);
 extern void func_8413523C(u8, u8);
 extern void (*D_84185EB0[])(void);
-extern void *func_8004C874(s32, s32);
+extern void *Text_GetString(s32, s32);
 extern void func_841383B4(u8, u8, u8);
 
 extern void func_841383B4(u8, u8, u8);
@@ -252,7 +252,7 @@ void func_841350AC(u8 arg0, u8 arg1, u8 arg2) {
     }
 }
 #include "color_adjustment.h"
-extern ColorAdjustment func_8003F5AC(u8 *);
+extern ColorAdjustment Model_ComputeNicknameColorVariant(u8 *);
 extern void *D_841951F8[];
 void BattleSnapshot_SetPartyMember(u8 *snapshot, u8 side, u8 index) {
     u8 *party;
@@ -265,7 +265,7 @@ void BattleSnapshot_SetPartyMember(u8 *snapshot, u8 side, u8 index) {
     } else {
         *(u16 *)(dst + 12) = Pokemon_GetDisplaySpecies(party);
         *(u16 *)(dst + 20) = *(u16 *)(party + 22);
-        *(ColorAdjustment *)(dst + 24) = func_8003F5AC(party);
+        *(ColorAdjustment *)(dst + 24) = Model_ComputeNicknameColorVariant(party);
     }
     *(u16 *)(dst + 14) = *(u16 *)(party + 38);
     *(u16 *)(dst + 16) = party[36];
@@ -484,19 +484,19 @@ void func_841359D0(void) {
         return;
     }
 }
-extern s32 func_800472E0(u8 *);
-extern void *func_8004C8A0(void *, s32, s32, s32);
+extern s32 Text_CountLines(u8 *);
+extern void *Text_FormatString(void *, s32, s32, s32);
 void BattleSnapshot_AppendText(u8 *snapshot, u16 text_id) {
     u8 *part;
     s32 lines;
     u8 *text;
     part = snapshot + 0x68;
     if (snapshot[0x1EA] + 1 < 4) {
-        text = func_8004C874(0x10, text_id);
+        text = Text_GetString(0x10, text_id);
 
-        if (part[0x183] + (lines = func_800472E0(text)) < 4) {
+        if (part[0x183] + (lines = Text_CountLines(text)) < 4) {
             *(u16 *)(part + 0x184 + part[0x182] * 2) = text_id;
-            func_8004C8A0(((u8(*)[0x80])part)[part[0x182]], 0x80, 0x10, text_id);
+            Text_FormatString(((u8(*)[0x80])part)[part[0x182]], 0x80, 0x10, text_id);
             part[0x182]++;
             part[0x183] += lines;
             *(s16 *)(part + 0x18C) = 30 + 10 * part[0x183];
@@ -533,8 +533,8 @@ void func_84135BDC(void *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) {
     s32 sp28;
     u8 *s0 = (u8 *)arg0 + 0x1F6;
 
-    func_8004C8A0(s0, 0x80, ((u8 *)D_841951F8[arg1])[0x49B] + 0x4C, arg4);
-    func_80049C70(&sp2C, &sp28, s0);
+    Text_FormatString(s0, 0x80, ((u8 *)D_841951F8[arg1])[0x49B] + 0x4C, arg4);
+    Text_GetFaceTagArgs(&sp2C, &sp28, s0);
     s0[0x80] = arg1;
     s0[0x81] = arg1;
     s0[0x82] = sp2C;
@@ -558,7 +558,7 @@ void func_84135CD4(u8 arg0, s16 arg1, u16 arg2, u16 arg3) {
     func_84135BDC(D_84195280 + (var_v0 * 0x280), arg0, arg1, arg2, (s32)arg3);
 }
 
-extern u32 func_8003570C(void);
+extern u32 Math_NextLcg(void);
 s32 func_84135D3C(u8 *arg0, u8 *arg1) {
     if ((arg0[2] == 0) && (arg1[2] != 0)) {
         return 1;
@@ -572,7 +572,7 @@ s32 func_84135D3C(u8 *arg0, u8 *arg1) {
     if (arg1[1] < arg0[1]) {
         return -1;
     }
-    return 1 - ((func_8003570C() & 1) * 2);
+    return 1 - ((Math_NextLcg() & 1) * 2);
 }
 s32 func_84135DD8(u8 arg0, u8 arg1, u8 arg2) {
     u8 *p = &arg0;
@@ -616,7 +616,7 @@ u8 *func_84135E4C(u8 arg0, u8 arg1, u8 arg2) {
     return best;
 }
 
-extern u32 func_8003570C(void);
+extern u32 Math_NextLcg(void);
 s32 func_84135F94(u8 *arg0) {
     s32 result;
 
@@ -630,7 +630,7 @@ s32 func_84135F94(u8 *arg0) {
         arg0[1] = 0;
         break;
     case 4:
-        result = func_8003570C() & 1;
+        result = Math_NextLcg() & 1;
         break;
     case 3:
         result = 1;
@@ -723,7 +723,7 @@ void func_84136354(u8 arg0) {
     func_841362E4(arg0, 7, 3, 0, 0x12);
 }
 
-extern void func_80049D9C(u8 *, u8 *, u8 *, u8 *);
+extern void Text_GetIconTagArgs(u8 *, u8 *, u8 *, u8 *);
 void BattleText_CollectEntriesForSide(u8 side) {
     s32 text_id;
     u8 code;
@@ -735,7 +735,7 @@ void BattleText_CollectEntriesForSide(u8 side) {
         parameter1 = 0;
         parameter0 = 0;
         code = 0;
-        func_80049D9C(&code, &parameter0, &parameter1, func_8004C874(((u8 *)D_841951F8[side])[1179] + 76, text_id));
+        Text_GetIconTagArgs(&code, &parameter0, &parameter1, Text_GetString(((u8 *)D_841951F8[side])[1179] + 76, text_id));
         if (code > 0) {
             ((BattleTextRecord *)D_8419A020)[side].mask |= 1 << code;
             entry = ((BattleTextRecord *)D_8419A020)[side].entries[((BattleTextRecord *)D_8419A020)[side].count];
@@ -1018,9 +1018,9 @@ void BattleSnapshot_AdvanceSideChanges(void) {
         }
     }
 }
-extern void func_8002B5B0(u8, u32);
+extern void Announcer_CommentOnSendOut(u8, u32);
 extern void func_8002B490(u8);
-extern void func_8002BE44(u8);
+extern void Announcer_CommentOnRemoval(u8);
 extern void func_8002C2A0(u16);
 
 void func_84137404(u8 arg0, u16 arg1) {
@@ -1032,7 +1032,7 @@ void func_84137404(u8 arg0, u16 arg1) {
     case 22:
     case 39:
     case 69:
-        func_8002B5B0(arg0, D_84195208[arg0][0]);
+        Announcer_CommentOnSendOut(arg0, D_84195208[arg0][0]);
         break;
     case 17:
     case 19:
@@ -1041,7 +1041,7 @@ void func_84137404(u8 arg0, u16 arg1) {
         func_8002B490(arg0);
         break;
     case 111:
-        func_8002BE44(arg0);
+        Announcer_CommentOnRemoval(arg0);
         break;
     default:
         func_8002C2A0(arg1);
@@ -1049,14 +1049,14 @@ void func_84137404(u8 arg0, u16 arg1) {
     }
 }
 extern void func_84137404(u8, u16);
-extern void func_8002C2E0(u8);
+extern void Announcer_CommentOnTurnResult(u8);
 void func_841374D0(void *arg0) {
     s32 i;
 
     for (i = 0; i < *(u8 *)((u8 *)arg0 + 0x182); i++) {
         func_84137404(*(u8 *)((u8 *)arg0 + 0x180), *(u16 *)((u8 *)arg0 + 0x184 + i * 2));
     }
-    func_8002C2E0(*(u8 *)((u8 *)arg0 + 0x180));
+    Announcer_CommentOnTurnResult(*(u8 *)((u8 *)arg0 + 0x180));
 }
 void func_8413753C(void *arg0) {
     func_84147228(0x11, 0U, 0, 6, (s32)(*(u8 *)((u8 *)(arg0) + (0x80))));
@@ -1239,7 +1239,7 @@ void func_84137D04(u8 arg0) {
         }
     }
 }
-void func_80023A3C(s32, s32, s32);
+void Audio_PlayJingle(s32, s32, s32);
 extern struct unk_D_84195248 D_84195248[2];
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
@@ -1270,7 +1270,7 @@ void func_84137DB8(void) {
                 func_84147228(0x17, 0U, 0, 0xB, 2);
             }
             func_84147228(0x17, 0U, 0, 4, 4);
-            func_80023A3C(0x27, 0, 0);
+            Audio_PlayJingle(0x27, 0, 0);
         }
         D_84195278 = 2;
         func_84134968();
@@ -1337,8 +1337,8 @@ void func_84138364(u8 arg0) {
 }
 extern s32 D_84186170;
 extern void func_8002B47C(u16, u16);
-extern void func_8002AAFC(s32);
-extern void func_80023A3C(s32, s32, s32);
+extern void Announcer_UpdateBattleState(s32);
+extern void Audio_PlayJingle(s32, s32, s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
 extern struct unk_D_84195248 D_84195248[2];
 void func_841383B4(u8 arg0, u8 arg1, u8 arg2) {
@@ -1351,7 +1351,7 @@ void func_841383B4(u8 arg0, u8 arg1, u8 arg2) {
     D_84195278 = 4;
     func_8002B47C(*(u16 *)((u8 *)&D_8419A008 + 0xE), *(u16 *)((u8 *)&D_8419A008 + 0x10));
     if (D_84186170 != 0)
-        func_8002AAFC(1);
+        Announcer_UpdateBattleState(1);
     i = 0;
     do {
         func_84138364((u8)i);
@@ -1364,7 +1364,7 @@ void func_841383B4(u8 arg0, u8 arg1, u8 arg2) {
             func_84147228(0x17, 0, 0, 7, 0);
         func_84147228(0x17, 0, 0, 10, 0);
         func_84147228(0x17, 0, 0, 4, 4);
-        func_80023A3C(0x26, 0, 0);
+        Audio_PlayJingle(0x26, 0, 0);
     }
     func_84134968();
 }
@@ -2475,7 +2475,7 @@ void func_8413C18C(u8 arg0) {
     switch (ptr[0xD]) {
     case 1:
         if (ptr[0xF] == 0)
-            ptr[0xF] = (func_8003570C() & 0xF) * 3 + 3;
+            ptr[0xF] = (Math_NextLcg() & 0xF) * 3 + 3;
         else if (--ptr[0xF] == 0) {
             if (func_8413860C(arg0) < 4)
                 func_841397FC(arg0, 2);
@@ -2486,7 +2486,7 @@ void func_8413C18C(u8 arg0) {
     case 2:
     case 5:
         if (ptr[0xF] == 0)
-            ptr[0xF] = (func_8003570C() & 0xF) * 3 + 3;
+            ptr[0xF] = (Math_NextLcg() & 0xF) * 3 + 3;
         else if (--ptr[0xF] == 0)
             BattleSelection_ConfirmChoice(arg0, (u8)func_8413860C(arg0));
         break;
@@ -2617,7 +2617,7 @@ void func_8413C7C0(void) {
 }
 extern s32 D_84186150, D_84186154, D_84186158;
 extern void func_84148650(u8);
-extern s32 func_80001FF0(void);
+extern s32 Display_GetRefreshRate(void);
 extern struct unk_D_84195248 D_84195248[2];
 void Battle_UpdatePhase(void) {
     s32 i;
@@ -2652,7 +2652,7 @@ void Battle_UpdatePhase(void) {
             }
             func_84147228(23, 0, 0, 10, 0);
             func_84147228(23, 0, 0, 4, 4);
-            func_80023A3C(38, 0, 0);
+            Audio_PlayJingle(38, 0, 0);
             D_84195278 = 3;
         } else {
             if ((D_8419A008[0].flags & 3) && (D_8419A008[0].flags & 4)) {
@@ -2679,9 +2679,9 @@ void Battle_UpdatePhase(void) {
             func_84147228(23, 0, 0, 4, 4);
         }
         if (D_84186158 != 0) {
-            func_8002AAFC(0);
+            Announcer_UpdateBattleState(0);
             func_8413C500();
-            func_80023A3C(52, 0, 0);
+            Audio_PlayJingle(52, 0, 0);
             func_8413C6AC(D_841951F0->unk_9C6, 104);
         } else {
             if (D_84195248[0].phase == 12 && D_84195248[1].phase == 12) {
@@ -2695,7 +2695,7 @@ void Battle_UpdatePhase(void) {
         if (D_84195248[0].active == 0 || D_84195248[1].active == 0)
             break;
         D_8419A0A1++;
-        func_8002AAFC(0);
+        Announcer_UpdateBattleState(0);
         *(u16 *)(D_84195280 + 19206) = 0;
         D_84195280[19202] = 0;
         if (D_8419A006 < 2)
@@ -2709,7 +2709,7 @@ void Battle_UpdatePhase(void) {
             func_84148650(1);
         if (D_8419A008[0].flags & 2) {
             D_84186154 = 0;
-            D_8419A008[0].fraction = D_8419A008[0].elapsed % func_80001FF0();
+            D_8419A008[0].fraction = D_8419A008[0].elapsed % Display_GetRefreshRate();
             for (i = 0; i != 2; i++) {
                 if (D_84195248[i].phase < 11) {
                     func_84147228(22, (u8)i, 0, 10, 0);
@@ -2721,7 +2721,7 @@ void Battle_UpdatePhase(void) {
             func_84147228(21, 0, 0, 10, 0);
             func_84147228(21, 0, 0, 4, 4);
         }
-        func_80023A3C(39, 0, 0);
+        Audio_PlayJingle(39, 0, 0);
         D_84195278 = 1;
         break;
     case 7:
@@ -2733,7 +2733,7 @@ void Battle_UpdatePhase(void) {
         break;
     }
 }
-extern s32 func_80001FF0(void);
+extern s32 Display_GetRefreshRate(void);
 extern u8 func_80002014(void);
 extern s32 D_84186158;
 
@@ -2752,10 +2752,10 @@ s32 func_8413CE84(void) {
             sp2C = 0;
             D_84186158 = 1;
         }
-        if ((func_80001FF0() * 0xA) < sp28) {
+        if ((Display_GetRefreshRate() * 0xA) < sp28) {
             func_84147228(0x16, 0U, 0, 3, 0);
             func_84147228(0x16, 1U, 0, 3, 0);
-        } else if ((func_80001FF0() * 3) < sp28) {
+        } else if ((Display_GetRefreshRate() * 3) < sp28) {
             func_84147228(0x16, 0U, 0, 3, 1);
             func_84147228(0x16, 1U, 0, 3, 1);
         } else {
@@ -2769,20 +2769,20 @@ s32 func_8413CE84(void) {
         if ((u32)D_8419A00C < (u32)sp28) {
             sp28 = D_8419A00C;
         }
-        sp24 = ((s32)(sp2C * 0x64) / func_80001FF0()) + 0x63;
-        sp20 = ((s32)(sp28 * 0x64) / func_80001FF0()) + 0x63;
+        sp24 = ((s32)(sp2C * 0x64) / Display_GetRefreshRate()) + 0x63;
+        sp20 = ((s32)(sp28 * 0x64) / Display_GetRefreshRate()) + 0x63;
         if (*D_8419A0A0 == 0) {
             if ((func_841484CC(0x15, 0, 0, 1) == 0) && ((sp24 / 100) != (func_84148494(0x15, 0, 0) / 100U))) {
-                func_80023A3C(0x32, 0, 0);
+                Audio_PlayJingle(0x32, 0, 0);
             }
             if (((func_841484CC(0x16, 0, 0, 1) == 0) || (func_841484CC(0x16, 1, 0, 1) == 0)) &&
                 (func_84148494(0x16, 0, 0) != 0)) {
                 if ((sp20 / 100) != (func_84148494(0x16, 0, 0) / 100U)) {
-                    func_80023A3C(0x33, sp20 / 100, 0);
+                    Audio_PlayJingle(0x33, sp20 / 100, 0);
                 }
             }
         }
-        D_8419A016 = (s16)((u32)D_8419A010 / func_80001FF0());
+        D_8419A016 = (s16)((u32)D_8419A010 / Display_GetRefreshRate());
         func_84147228(0x15, 0U, 0, 7, sp24);
         func_84147228(0x16, 0U, 0, 7, sp20);
         func_84147228(0x16, 1U, 0, 7, sp20);
@@ -2823,10 +2823,10 @@ f32 func_8413D358(u8 arg0) { return *(f32 *)(D_8419521C + arg0 * 24); }
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK func_80008648();   /* extern */
+M2C_UNK BgStage_AdvanceFrame();   /* extern */
 M2C_UNK func_800088DC();   /* extern */
 M2C_UNK func_8002B1CC();   /* extern */
-M2C_UNK func_80064D28();   /* extern */
+M2C_UNK Game_ReadInputs();   /* extern */
 M2C_UNK func_8410A608();   /* extern */
 M2C_UNK func_8410A884();   /* extern */
 M2C_UNK func_8410A9B4();   /* extern */
@@ -2861,7 +2861,7 @@ void func_8413D37C(void) {
     func_84147228(1, 0U, 0, 0xF, 0);
     func_84147228(1, 1U, 0, 0xF, 0);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_8413CE84();
         if ((s32)D_8419A0A3 > 0) {
             D_8419A0A3 -= 1;
@@ -2905,7 +2905,7 @@ void func_8413D37C(void) {
             func_8414605C();
             break;
         }
-        func_80008648();
+        BgStage_AdvanceFrame();
         if ((*D_8419A0A0 != 0) && (D_8419A0A3 == 0) && (D_84195278 != 7) &&
             (M2C_FIELD(D_80087200, u16 *, 8) & 0xD000)) {
             func_8413584C(0x14U);
@@ -2920,17 +2920,17 @@ void func_8413D37C(void) {
 }
 extern void _bcopy(void *, void *, s32);
 extern s32 func_80064728(void *);
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
-extern ColorAdjustment func_8003F5AC(u8 *);
+extern u8 Pokemon_GetType1(u8);
+extern u8 Pokemon_GetType2(u8);
+extern ColorAdjustment Model_ComputeNicknameColorVariant(u8 *);
 extern void _bzero(void *, s32);
 void func_8413D6D4(u8 *arg0, u8 *arg1) {
     u8 i;
     _bzero(arg0, 0x54);
     arg0[0] = arg1[0];
     *(u16 *)(arg0 + 0x2C) = func_80064728(arg1);
-    arg0[1] = func_8006397C(arg0[0]);
-    arg0[2] = func_800639C0(arg0[0]);
+    arg0[1] = Pokemon_GetType1(arg0[0]);
+    arg0[2] = Pokemon_GetType2(arg0[0]);
     _bcopy(arg1 + 2, arg0 + 5, 4);
     _bcopy(arg1 + 0x18, arg0 + 9, 4);
     *(u16 *)(arg0 + 0x2E) = *(u16 *)(arg1 + 0x16);
@@ -2938,14 +2938,14 @@ void func_8413D6D4(u8 *arg0, u8 *arg1) {
     _bcopy(arg1 + 0x2A, arg0 + 0x3C, 0xA);
     for (i = 0; i < 7; ++i)
         *(arg0 + i + 0x1E) = 7;
-    *(ColorAdjustment *)(arg0 + 0x50) = func_8003F5AC(arg1);
+    *(ColorAdjustment *)(arg0 + 0x50) = Model_ComputeNicknameColorVariant(arg1);
 }
 
-extern u8 func_80062E10(u8);
-extern s32 func_80061B88(s32, u16);
+extern u8 Move_GetBasePp(u8);
+extern s32 Pokemon_ExpForLevel(s32, u16);
 extern s32 func_800647C8(u8);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
-extern void func_800619E8(u8 *);
+extern void Pokemon_RecalcStats(u8 *);
 void BattleParty_InitializeFallbackTeam(u8 arg0) {
     struct Label7 {
         u8 bytes[7];
@@ -2965,31 +2965,31 @@ void BattleParty_InitializeFallbackTeam(u8 arg0) {
         D_84195200[arg0][0] = arg0 * 3 + i + 6;
         for (j = 0; j < 4; j++) {
             D_84195200[arg0][j + 2] = 251 - arg0 * 24 - i * 4 - j;
-            D_84195200[arg0][j + 24] = func_80062E10(D_84195200[arg0][j + 2]);
+            D_84195200[arg0][j + 24] = Move_GetBasePp(D_84195200[arg0][j + 2]);
         }
         D_84195200[arg0][29] = 100;
-        ((unk_D_84195200 *)D_84195200[arg0])->unk_08 = func_80061B88(D_84195200[arg0][0], D_84195200[arg0][29]);
+        ((unk_D_84195200 *)D_84195200[arg0])->unk_08 = Pokemon_ExpForLevel(D_84195200[arg0][0], D_84195200[arg0][29]);
         ((unk_D_84195200 *)D_84195200[arg0])->unk_0C = 0xFFFF;
         ((unk_D_84195200 *)D_84195200[arg0])->unk_0E = 0xFFFF;
         ((unk_D_84195200 *)D_84195200[arg0])->unk_10 = 0xFFFF;
         ((unk_D_84195200 *)D_84195200[arg0])->unk_12 = 0xFFFF;
         ((unk_D_84195200 *)D_84195200[arg0])->unk_14 = 0xFFFF;
-        ((unk_D_84195200 *)D_84195200[arg0])->unk_16 = func_8003570C() & 0xFFFF;
+        ((unk_D_84195200 *)D_84195200[arg0])->unk_16 = Math_NextLcg() & 0xFFFF;
         D_84195200[arg0][28] = 255;
         data = (u8 *)func_800647C8(D_84195200[arg0][0]);
         HAL_Strcpy((s8 *)(D_84195200[arg0] + 52), (s8 *)data);
         *(struct Label7 *)(D_84195200[arg0] + 64) = *(struct Label7 *)D_8418AF68;
-        func_800619E8(D_84195200[arg0]);
+        Pokemon_RecalcStats(D_84195200[arg0]);
         ((unk_D_84195200 *)D_84195200[arg0])->unk_26 = ((unk_D_84195200 *)D_84195200[arg0])->unk_28;
     }
     data = (u8 *)D_841951F8[arg0];
     D_84195200[arg0] = data + 24;
     D_84195208[arg0] = data + 1080;
 }
-extern void func_8005A014(s32);
-extern u8 *func_8006218C(s32, s32, s32, s32);
+extern void GbSave_LoadMainSaveBuffer(s32);
+extern u8 *Deck_Open(s32, s32, s32, s32);
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern s32 func_80062304(u8 *);
+extern s32 Deck_Close(u8 *);
 extern void BattleParty_InitializeFallbackTeam(u8);
 extern void *D_841951F8[];
 void Battle_LoadPlayerDeck(u8 arg0) {
@@ -3003,8 +3003,8 @@ void Battle_LoadPlayerDeck(u8 arg0) {
     D_841951F8[arg0] = ((struct Team *)D_841951F0)[arg0].bytes;
     D_84195200[arg0] = (u8 *)D_841951F8[arg0] + 24;
     D_84195208[arg0] = (u8 *)D_841951F8[arg0] + 1080;
-    func_8005A014(value);
-    handle = func_8006218C(32, value, 0, 0);
+    GbSave_LoadMainSaveBuffer(value);
+    handle = Deck_Open(32, value, 0, 0);
     ((u8 *)D_841951F8[arg0])[2] = 1;
     value = Deck_ReadEntries((u8 *)D_841951F8[arg0] + 24, 6, handle);
     ((u8 *)D_841951F8[arg0])[7] = value;
@@ -3015,7 +3015,7 @@ void Battle_LoadPlayerDeck(u8 arg0) {
         ((u8 *)D_841951F8[arg0])[9] = ((u8 *)D_841951F8[arg0])[8];
         ((u8 *)D_841951F8[arg0])[3] = ((u8 *)D_841951F8[arg0])[8];
     }
-    func_80062304(handle);
+    Deck_Close(handle);
 }
 void Battle_InitializeSideDisplayStates(void) {
     s32 i;
@@ -3075,12 +3075,12 @@ void BattleSnapshot_InitializeBuffer(void) {
     }
 }
 extern struct unk_D_84195248 D_84195248[2];
-extern s32 func_8005D8C0(void);
+extern s32 GbSave_GetPresentPortMask(void);
 extern void Battle_LoadPlayerDeck(u8);
 extern void BattleParty_InitializeFallbackTeam(u8);
 extern void func_84138530(u8, u8 *);
-extern void func_8002A830(void *);
-extern s32 func_80001FF0(void);
+extern void Announcer_AttachBattleState(void *);
+extern s32 Display_GetRefreshRate(void);
 extern void *D_841951F8[];
 void Battle_InitState(s32 arg0, u8 *arg1) {
     u8 i;
@@ -3114,7 +3114,7 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
             } else {
                 main_pool_push_state(0x504D4C44);
                 for (i = 0; i < 2; i++) {
-                    if (func_8005D8C0() & (1 << i)) {
+                    if (GbSave_GetPresentPortMask() & (1 << i)) {
                         Battle_LoadPlayerDeck(i);
                     } else {
                         BattleParty_InitializeFallbackTeam(i);
@@ -3159,7 +3159,7 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
         Battle_InitializeSideDisplayStates();
         BattleSnapshot_InitializeBuffer();
         func_84138658();
-        func_8002A830(D_841951F0);
+        Announcer_AttachBattleState(D_841951F0);
         D_84195210[0] = 1;
         D_84195210[1] = 1;
         D_8419A005 = 0;
@@ -3175,8 +3175,8 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
             ((u8 *)&D_8419A008)[18] |= 2;
         }
         ((u8 *)&D_8419A008)[18] |= 4;
-        *(s32 *)((u8 *)&D_8419A008 + 0) = D_841951F0->unk_9C0 * func_80001FF0() * 60;
-        *(s32 *)((u8 *)&D_8419A008 + 4) = D_841951F0->unk_9C1 * func_80001FF0();
+        *(s32 *)((u8 *)&D_8419A008 + 0) = D_841951F0->unk_9C0 * Display_GetRefreshRate() * 60;
+        *(s32 *)((u8 *)&D_8419A008 + 4) = D_841951F0->unk_9C1 * Display_GetRefreshRate();
         *(s32 *)((u8 *)&D_8419A008 + 8) = 0;
         *(s16 *)((u8 *)&D_8419A008 + 12) = 0;
         *(s16 *)((u8 *)&D_8419A008 + 16) = D_841951F0->unk_9C0 * 60;
@@ -3210,11 +3210,11 @@ M2C_UNK Gfx_FreeDisplayListBuffers();                            /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK StageFade_StartFromOpaque(M2C_UNK);                      /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80008514(s32);                                      /* extern */
-M2C_UNK func_80008574();                                         /* extern */
+M2C_UNK StageContext_Activate(s32);                                      /* extern */
+M2C_UNK StageContext_Deactivate();                                         /* extern */
 M2C_UNK func_80035424(M2C_UNK);                                  /* extern */
 M2C_UNK func_80047610();                                         /* extern */
-M2C_UNK func_8004C09C(M2C_UNK);                                  /* extern */
+M2C_UNK ResourceManager_Init(M2C_UNK);                                  /* extern */
 M2C_UNK func_8004C398();                                         /* extern */
 M2C_UNK func_8410AA18(s32, s32, u8 *);                           /* extern */
 void Battle_InitState(s32, u8 *);                                /* extern */
@@ -3232,16 +3232,16 @@ u8 func_8413E2EC(s32 arg0, s32 arg1) {
     Gfx_InitDisplayListBuffers(0x20000, 0);
     sp24 = func_800082E0(0, 1, 3, 1, 2, 1);
     Asset_LoadToSegment((u32)((s32)&D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
-    func_8004C09C(0x43);
+    ResourceManager_Init(0x43);
     Battle_InitState(arg0, arg1);
     func_8410AA18(sp24, arg0, D_84199D80);
     func_8414831C(*D_8419A0A0);
     func_84136564();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     StageFade_StartFromOpaque(0xA);
     D_8419A0A3 = 0xA;
     func_8413D37C();
-    func_80008574();
+    StageContext_Deactivate();
     func_80035424(4);
     func_80047610();
     func_8004C398();

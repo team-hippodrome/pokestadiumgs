@@ -48,10 +48,10 @@ void Fragment16_InitGridState(void) {
     state->controls[0] = 0;
     state->controls[1] = 0;
     state->controls[2] = D_82001ED6;
-    state->controls[3] = func_8005633C();
-    state->resources[0] = func_8004D690(0);
-    state->resources[1] = func_8004D690(1);
-    state->resources[2] = func_8004D690(28);
+    state->controls[3] = Save_GetRivalRoundsBeaten();
+    state->resources[0] = ResourceManager_LoadImage(0);
+    state->resources[1] = ResourceManager_LoadImage(1);
+    state->resources[2] = ResourceManager_LoadImage(28);
 }
 
 s32 func_82000098(void) {
@@ -114,7 +114,7 @@ void Fragment16_UpdateGridFill(void) {
             selection = controls[3];
             D_82001ED6 = selection;
             D_82001D5C = selection;
-            func_800548C4((Quad800548C4 *)D_82001ED0);
+            Save_SetOptions((Quad800548C4 *)D_82001ED0);
         }
     }
 }
@@ -132,7 +132,7 @@ void func_820001F0(s16 *arg0) {
     s32 alpha;
     s32 step;
 
-    func_8004657C();
+    Gfx_ResetScreenScissor();
     width = 640;
     height = 480;
     step = 32;
@@ -174,7 +174,7 @@ void func_820001F0(s16 *arg0) {
 void func_820006B8(void) {
     s16 *base = &D_82001D58;
     s32 *table = (s32 *)((u8 *)base + 8);
-    func_800468A0(table[*(s16 *)((u8 *)base + 4)]);
+    Gfx_DrawScreenBackground(table[*(s16 *)((u8 *)base + 4)]);
     if (*base == 1) {
         func_820001F0(base);
     }
@@ -224,7 +224,7 @@ void func_82000794(void) {
     switch (fade->mode) {
         case 1:
             fade->counter++;
-            if (fade->counter < func_80001FF0() * 2 / 5) {
+            if (fade->counter < Display_GetRefreshRate() * 2 / 5) {
                 fade->mode = 2;
                 fade->alpha = 255;
                 fade->flags |= 2;
@@ -247,7 +247,7 @@ void func_82000794(void) {
         case 3:
             fade->counter++;
             if (D_82001D50 != 0) {
-                limit = func_80001FF0() * 3 / 5;
+                limit = Display_GetRefreshRate() * 3 / 5;
             } else {
                 limit = 10;
             }
@@ -269,7 +269,7 @@ void func_82000794(void) {
             }
             break;
         case 4:
-            limit = func_80001FF0() * 2 / 5;
+            limit = Display_GetRefreshRate() * 2 / 5;
             fade->counter++;
             fade->alpha = 255 - fade->counter * 255 / limit;
             if (fade->counter < limit) {
@@ -293,8 +293,8 @@ void Fragment16_DrawFadingOverlay(void) {
     if (D_82001EA0 != 0 && D_82001EA4.alpha > 0) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetEnvColor(D_800D0510++, 255, 255, 255, D_82001EA6);
-        texture = func_8004C990(0x13D, 0);
-        func_8004D19C(D_82001EA8, D_82001EAA, texture, 1, 0);
+        texture = ResourceManager_GetTexture(0x13D, 0);
+        Texture_Draw(D_82001EA8, D_82001EAA, texture, 1, 0);
     }
 }
 

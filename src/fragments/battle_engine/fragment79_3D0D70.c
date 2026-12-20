@@ -90,14 +90,14 @@ void FlatGrid16_RecomputeNormal(s32 row, s32 column) {
         first_x = node->x - center_x;
         first_y = node->y - center_y;
         first_z = node->z - center_z;
-        func_80070C14(&first_x, &first_y, &first_z);
+        Math_NormalizeXYZ(&first_x, &first_y, &first_z);
         node = &D_84187790->nodes[row][column - 1];
         second_x = node->x - center_x;
         second_y = node->y - center_y;
         second_z = node->z - center_z;
-        func_80070C14(&second_x, &second_y, &second_z);
+        Math_NormalizeXYZ(&second_x, &second_y, &second_z);
         Vec3f_CrossProductComponents(first_x, first_y, first_z, second_x, second_y, second_z, &cross_x, &cross_y, &cross_z);
-        func_80070C14(&cross_x, &cross_y, &cross_z);
+        Math_NormalizeXYZ(&cross_x, &cross_y, &cross_z);
         sum_x += cross_x;
         sum_y += cross_y;
         sum_z += cross_z;
@@ -109,14 +109,14 @@ void FlatGrid16_RecomputeNormal(s32 row, s32 column) {
         first_x = node->x - center_x;
         first_y = node->y - center_y;
         first_z = node->z - center_z;
-        func_80070C14(&first_x, &first_y, &first_z);
+        Math_NormalizeXYZ(&first_x, &first_y, &first_z);
         node = &D_84187790->nodes[row][column + 1];
         second_x = node->x - center_x;
         second_y = node->y - center_y;
         second_z = node->z - center_z;
-        func_80070C14(&second_x, &second_y, &second_z);
+        Math_NormalizeXYZ(&second_x, &second_y, &second_z);
         Vec3f_CrossProductComponents(first_x, first_y, first_z, second_x, second_y, second_z, &cross_x, &cross_y, &cross_z);
-        func_80070C14(&cross_x, &cross_y, &cross_z);
+        Math_NormalizeXYZ(&cross_x, &cross_y, &cross_z);
         sum_x += cross_x;
         sum_y += cross_y;
         sum_z += cross_z;
@@ -128,14 +128,14 @@ void FlatGrid16_RecomputeNormal(s32 row, s32 column) {
         first_x = node->x - center_x;
         first_y = node->y - center_y;
         first_z = node->z - center_z;
-        func_80070C14(&first_x, &first_y, &first_z);
+        Math_NormalizeXYZ(&first_x, &first_y, &first_z);
         node = &D_84187790->nodes[row][column - 1];
         second_x = node->x - center_x;
         second_y = node->y - center_y;
         second_z = node->z - center_z;
-        func_80070C14(&second_x, &second_y, &second_z);
+        Math_NormalizeXYZ(&second_x, &second_y, &second_z);
         Vec3f_CrossProductComponents(first_x, first_y, first_z, second_x, second_y, second_z, &cross_x, &cross_y, &cross_z);
-        func_80070C14(&cross_x, &cross_y, &cross_z);
+        Math_NormalizeXYZ(&cross_x, &cross_y, &cross_z);
         sum_x += cross_x;
         sum_y += cross_y;
         sum_z += cross_z;
@@ -147,14 +147,14 @@ void FlatGrid16_RecomputeNormal(s32 row, s32 column) {
         first_x = node->x - center_x;
         first_y = node->y - center_y;
         first_z = node->z - center_z;
-        func_80070C14(&first_x, &first_y, &first_z);
+        Math_NormalizeXYZ(&first_x, &first_y, &first_z);
         node = &D_84187790->nodes[row][column + 1];
         second_x = node->x - center_x;
         second_y = node->y - center_y;
         second_z = node->z - center_z;
-        func_80070C14(&second_x, &second_y, &second_z);
+        Math_NormalizeXYZ(&second_x, &second_y, &second_z);
         Vec3f_CrossProductComponents(first_x, first_y, first_z, second_x, second_y, second_z, &cross_x, &cross_y, &cross_z);
-        func_80070C14(&cross_x, &cross_y, &cross_z);
+        Math_NormalizeXYZ(&cross_x, &cross_y, &cross_z);
         sum_x -= cross_x;
         sum_y -= cross_y;
         sum_z -= cross_z;
@@ -165,7 +165,7 @@ void FlatGrid16_RecomputeNormal(s32 row, s32 column) {
         if ((sum_x == 0.0) && (sum_y == 0.0) && (sum_z == 0.0)) {
             sum_y = 1.0f;
         } else {
-            func_80070C14(&sum_x, &sum_y, &sum_z);
+            Math_NormalizeXYZ(&sum_x, &sum_y, &sum_z);
         }
         node = &D_84187790->nodes[row][column];
         node->nx = sum_x;
@@ -286,7 +286,7 @@ void FlatGrid16_BuildViewMatrix(void) {
     direction_y = at_y - eye_y;
     direction_z = at_z - eye_z;
 
-    func_80070C14(&direction_x, &direction_y, &direction_z);
+    Math_NormalizeXYZ(&direction_x, &direction_y, &direction_z);
 
     perspective_scale = fovy / 30.0f;
     offset_x = (105.0f * direction_x) / perspective_scale;
@@ -301,7 +301,7 @@ void FlatGrid16_BuildViewMatrix(void) {
     eye_y += offset_y;
     eye_z += offset_z;
 
-    func_80070C68(D_84187790->matrix, eye_x, eye_y, eye_z, at_x, at_y, at_z);
+    Mtx_BuildTranslatedDirectionRotation(D_84187790->matrix, eye_x, eye_y, eye_z, at_x, at_y, at_z);
 }
 
 Gfx* FlatGrid16_Draw(Gfx* display_list) {

@@ -57,9 +57,9 @@ s32 func_87F0E6B8(u8 *arg0, s8 arg1, u8 *arg2, s32 arg3, u8 arg4) {
 }
 
 extern s32 func_8005CAA4(s32);
-extern u8 *func_8006218C(s32, s32, s32, s32);
+extern u8 *Deck_Open(s32, s32, s32, s32);
 extern s8 func_80062390(void *, s32, u8 *);
-extern s32 func_80062304(u8 *);
+extern s32 Deck_Close(u8 *);
 extern s32 func_87F0E6B8(u8 *, s8, u8 *, s32, u8);
 s32 func_87F0E790(void *arg0, void *arg1, u8 arg2) {
     void *block;
@@ -70,13 +70,13 @@ s32 func_87F0E790(void *arg0, void *arg1, u8 arg2) {
     result = 0;
     count = func_8005CAA4(0x20);
     block = (void *)main_pool_alloc(count * 0x58, 0);
-    handle = func_8006218C(0x20, (s32)arg0, 0, 0);
+    handle = Deck_Open(0x20, (s32)arg0, 0, 0);
     if (handle != NULL) {
         if (func_87F0E6B8(arg1, -1, block,
                           func_80062390(block, count, handle), arg2) != 0) {
             result = 1;
         }
-        func_80062304(handle);
+        Deck_Close(handle);
     }
     main_pool_try_free((s32)block);
     return result;
@@ -103,7 +103,7 @@ s32 func_87F0E84C(void *arg0, void *arg1, u8 arg2) {
         if (res == 0) {
             cap = GbSave_GetRecordCapacity(0x21);
             block = main_pool_alloc(cap * 0x58, 0);
-            handle = func_8006218C(0x21, (s32) arg0, i, 0);
+            handle = Deck_Open(0x21, (s32) arg0, i, 0);
             if (handle != 0) {
                 read = Deck_ReadEntries((u8 *) block, cap, handle);
                 if (func_87F0E6B8((u8 *) arg1, (s8) i, (u8 *) block, read, arg2) != 0) {
@@ -118,7 +118,7 @@ s32 func_87F0E84C(void *arg0, void *arg1, u8 arg2) {
                         res = 1;
                     } while (0);
                 }
-                func_80062304(handle);
+                Deck_Close(handle);
             }
             main_pool_try_free(block);
         }
@@ -227,7 +227,7 @@ void func_87F0EA40(Elem *arg0, u8 arg1)
 
         if (found)
         {
-          selected = ((((f32) func_8003570C()) / 4294967296.0f) < 0.5f) ? (0) : (1);
+          selected = ((((f32) Math_NextLcg()) / 4294967296.0f) < 0.5f) ? (0) : (1);
         }
         else
         {
@@ -281,18 +281,18 @@ void func_87F0EDDC(void *arg0, u8 arg1) {
     func_87F0E660(arg0);
 }
 
-extern s32 func_8005D8C0(void);
-extern void func_8005D9E0(s32, void *);
+extern s32 GbSave_GetPresentPortMask(void);
+extern void GbSave_GetTrainerIdAndName(s32, void *);
 void func_87F0EE0C(unk_func_87F0EE0C *arg0) {
     s32 mask;
     s32 i;
     u8 *entry;
 
-    mask = func_8005D8C0();
+    mask = GbSave_GetPresentPortMask();
     for (i = 0; i < 4; i++) {
         arg0[i].unk_6B8_7 = ((1 << i) & mask) > 0;
         arg0[i].unk_6B8_6 = 0;
-        func_8005D9E0(i, arg0[i].unk_6A8);
+        GbSave_GetTrainerIdAndName(i, arg0[i].unk_6A8);
     }
     entry = (u8 *)(arg0 + 4);
     for (i = 0; i < 18; i++) {
@@ -313,7 +313,7 @@ void func_87F0EEFC(void *arg0, s32 arg1) {
     *((u8 *)arg0 + (u32)arg1 * 0x6C0 + 0x6B8) &= 0xFF7F; // FAKE: recomputes base; 0xFF7F on a byte clears bit 7
     index = arg1 & -1 & -1 & -1; // FAKE: arithmetic no-op that keeps arg1 in another register
     i = 0x6A8; // FAKE: the offset goes through the loop counter
-    func_8005D9E0(arg1, base + i);
+    GbSave_GetTrainerIdAndName(arg1, base + i);
     base = (u8 *)arg0 + index * 0x6C0;
     ptr = base + 0x30;
     for (i = 0; i < 18; i++) {
@@ -322,7 +322,7 @@ void func_87F0EEFC(void *arg0, s32 arg1) {
     }
 }
 
-extern s32 func_8005A0B4(s32);
+extern s32 GbSave_LoadMainSaveAndBoxSpecies(s32);
 extern s32 func_8005DED8(s32);
 extern void func_87F0E9D8(void *, void *, s32);
 extern void func_87F0EEFC(void *, s32);
@@ -343,7 +343,7 @@ void func_87F0EFA0(unk_func_87F0EFA0 *arg0, u8 arg1, s32 arg2) {
         if (arg2 == 0) {
             // FAKE: empty then-branch. Without it IDO colors arg2/arg0/arg1
             // as s7/s5/s6 and puts the 0x6B8 loads in t5/t7 instead of t8.
-        } else if (((arg1 & (1 << i)) != 0) && func_8005A0B4(i)) {
+        } else if (((arg1 & (1 << i)) != 0) && GbSave_LoadMainSaveAndBoxSpecies(i)) {
             ((unk_func_87F0EFA0 *)port)->unk_6B8_7 = 1;
             ((unk_func_87F0EFA0 *)port)->unk_6B8_6 = 1;
             func_8005DED8(i);
@@ -384,12 +384,12 @@ void func_87F0F158(void *arg0, s32 arg1) {
     }
 }
 
-extern s32 func_8005A0B4(s32);
+extern s32 GbSave_LoadMainSaveAndBoxSpecies(s32);
 extern void func_87F0EEFC(void *, s32);
 void func_87F0F1C0(void *arg0, s32 arg1) {
     func_87F0F3E4(arg0);
     if (((*(u32 *)((u8 *)arg0 + arg1 * 0x6C0 + 0x6B8) >> 31) != 0) &&
-        (func_8005A0B4(arg1) == 0)) {
+        (GbSave_LoadMainSaveAndBoxSpecies(arg1) == 0)) {
         func_87F0EEFC(arg0, arg1);
     }
     func_87F0F390(arg0);
@@ -409,11 +409,11 @@ void func_87F0F234(s32 arg0, s8 *arg1) {
         type = 0x21;
         slot = arg1[1];
     }
-    scratch.handle = func_8006218C(type, arg0, slot, 2);
+    scratch.handle = Deck_Open(type, arg0, slot, 2);
     if (scratch.handle != NULL) {
         Deck_SetCursor(scratch.handle, arg1[0] - 1);
         func_8006249C(arg1 + 4, 1, scratch.handle);
-        func_80062304(scratch.handle);
+        Deck_Close(scratch.handle);
     }
 }
 
@@ -440,13 +440,13 @@ s32 func_87F0F2B8(unk_func_87F0F2B8 *ports, s32 port) {
 }
 
 s8 GbTower_SetPollMask(s32);
-extern void func_80057944(s32);
+extern void GbPak_DisablePullShutdown(s32);
 void func_87F0F390(void *arg0) {
     s32 var_s0;
 
     var_s0 = 0;
     do {
-        func_80057944(var_s0 & 0xFF);
+        GbPak_DisablePullShutdown(var_s0 & 0xFF);
         var_s0 += 1;
     } while (var_s0 != 4);
     (*(s8 *)((u8 *)(arg0) + (0x2178))) = GbTower_SetPollMask(0);

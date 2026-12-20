@@ -26,7 +26,7 @@ static Fragment72State sState;
 
 extern void *ModelPreview_Create();
 extern s32 func_80042D54(u8 *arg0, u16 arg1);
-extern s32 func_80042FBC(void *state, s32 species);
+extern s32 ModelPreview_SetSpecies(void *state, s32 species);
 
 // D_8F4020C0 is the base of an unnamed struct: an s16 at +0x2 and the
 // ModelPreview pointer at +0xC whose u16 flags the three masks below clear.
@@ -81,7 +81,7 @@ void func_8F400020(void) {
     if (*(s16 *)state != 1) {
         *(*(u16 **)(state + 0xC)) &= 0xFFFB;
     }
-    func_80042FBC(*(u16 **)(state + 0xC), *((s16 *)(state + 2)));
+    ModelPreview_SetSpecies(*(u16 **)(state + 0xC), *((s16 *)(state + 2)));
     D_8F4020E8 = 0;
 }
 
@@ -95,8 +95,8 @@ void func_8F400198(void) {
 }
 
 
-extern s32 func_80042FBC(void *, s32);
-extern s32 func_8004B7E0(s32, void *);
+extern s32 ModelPreview_SetSpecies(void *, s32);
+extern s32 SpeciesModel_GetRotation(s32, void *);
 extern f32 func_8004B888(s32);
 extern s32 func_8004BA34(s32);
 extern f32 func_8004BAE8(s32, s32);
@@ -184,7 +184,7 @@ void func_8F4001CC(void)
     }
       if (species != (*ptr))
     {
-      func_80042FBC(D_8F4020CC, *ptr);
+      ModelPreview_SetSpecies(D_8F4020CC, *ptr);
       return;
     }
       break;
@@ -204,7 +204,7 @@ void func_8F4001CC(void)
       func_8004BF3C(D_8F4020E4, D_8F4020C2, vec);
       return;
     }
-      func_8004B7E0(D_8F4020C2, vec);
+      SpeciesModel_GetRotation(D_8F4020C2, vec);
       if ((*((u16 *) (((u8 *) D_80087200) + 6))) & 0x200)
     {
       vec[0] -= 1.0f;
@@ -231,7 +231,7 @@ void func_8F4001CC(void)
       func_8004BF3C(D_8F4020E4, D_8F4020C2, vec);
       return;
     }
-      func_8004B7E0(D_8F4020C2, vec);
+      SpeciesModel_GetRotation(D_8F4020C2, vec);
       if ((*((u16 *) (((u8 *) D_80087200) + 6))) & 0x200)
     {
       vec[1] -= 1.0f;
@@ -258,7 +258,7 @@ void func_8F4001CC(void)
       func_8004BF3C(D_8F4020E4, D_8F4020C2, vec);
       return;
     }
-      func_8004B7E0(D_8F4020C2, vec);
+      SpeciesModel_GetRotation(D_8F4020C2, vec);
       if ((*((u16 *) (((u8 *) D_80087200) + 6))) & 0x200)
     {
       vec[2] -= 1.0f;
@@ -370,7 +370,7 @@ void func_8F4001CC(void)
 
 }
 
-extern void *func_800437B4(void *, s32, s32, s32);
+extern void *PokeIcon_CreateRenderList(void *, s32, s32, s32);
 extern s32 PokeIcon_SetSlotFillColor(void *, s32, u16);
 
 // Sets up the pair values from the mode at 0x3C, then creates the render list and
@@ -390,7 +390,7 @@ void func_8F4009A4(void) {
     }
     sState.pairs[i].unk_02 = -1;
     sState.pairs[j].unk_02 = 0;
-    sState.playback[i].iconList = func_800437B4(sState.unk_08[i], 1, 0xA0, 0xA0);
+    sState.playback[i].iconList = PokeIcon_CreateRenderList(sState.unk_08[i], 1, 0xA0, 0xA0);
     sState.playback[i].image = func_800071A4(0, 2, 0x28, 0x28, 0);
     PokeIcon_SetSlotFillColor(sState.playback[i].iconList, 0, 0x7BDE);
     if (sState.unk_3C[i] == 1) {
@@ -508,7 +508,7 @@ void func_8F400C58(void) {
 
 extern void _bzero(void *, s32);
 extern s32 func_80041C98(s32);
-extern u8 *func_8004BA70(s32);
+extern u8 *PokeIcon_LoadPoseTable(s32);
 extern void func_80041E2C(void);
 
 /* The fragment's 0x48-byte runtime block is sState, which
@@ -526,8 +526,8 @@ void func_8F400DE8(void) {
     block->unk_10 = 0;
     block->unk_14 = 0;
     block->unk_18 = 0;
-    block->unk_1C = (s32)func_8004BA70(0);
-    block->unk_20 = (s32)func_8004BA70(1);
+    block->unk_1C = (s32)PokeIcon_LoadPoseTable(0);
+    block->unk_20 = (s32)PokeIcon_LoadPoseTable(1);
     block->unk_24 = 0;
     func_80041E2C();
 }
@@ -550,61 +550,61 @@ void func_8F400E74(s32 arg0, s32 arg1, s32 arg2) {
 // model is loaded (D_8F4020CC), it lists eight rows, labels 23-31, with their current
 // values. func_8F400E74 brightens the row selected by D_8F4020E8 before each pair.
 void func_8F400EE0(s32 arg0, s32 arg1) {
-    func_800498C4();
+    Font_ResetDrawState();
     Font_EnableTwoCycleTexturing();
     func_8004972C(0, 0, 0xFF, 0xFF);
-    func_800497E4(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800496A4(16, 0);
-    func_800495F8(320, 40, 1, func_8004C874(66, 8));
+    Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetActive(16, 0);
+    Font_PrintfAligned(320, 40, 1, Text_GetString(66, 8));
     if (arg0 != 0) {
         func_8004972C(0, 0, 0xFF, 0xFF);
-        func_800497E4(0, 0xFF, 0xFF, 0xFF);
-        func_800496A4(8, 0);
-        func_800495F8(320, 64, 1, func_8004C874(66, D_8F402030[*(s16 *)&D_8F4020C0]));
+        Font_SetPrimColor(0, 0xFF, 0xFF, 0xFF);
+        Font_SetActive(8, 0);
+        Font_PrintfAligned(320, 64, 1, Text_GetString(66, D_8F402030[*(s16 *)&D_8F4020C0]));
     }
     if (arg1 != 0) {
         func_8004972C(0, 0, 0xFF, 0xFF);
-        func_800497E4(0, 0xFF, 0xFF, 0xFF);
-        func_800496A4(8, 0);
-        func_800495F8(320, 64, 1, "%03d:%s", D_8F402100, func_8004B7A4(D_8F402100));
+        Font_SetPrimColor(0, 0xFF, 0xFF, 0xFF);
+        Font_SetActive(8, 0);
+        Font_PrintfAligned(320, 64, 1, "%03d:%s", D_8F402100, SpeciesModel_GetName(D_8F402100));
     }
     Font_DisableTwoCycleTexturing();
     if (D_8F4020CC != NULL) {
-        func_800496A4(8, 0);
+        Font_SetActive(8, 0);
         func_8F400E74(D_8F4020E8, 0, D_8F4020EC);
-        func_800495F8(400, 100, 2, func_8004C874(66, 23));
-        func_800495F8(400, 120, 2, func_8004C874(66, 24));
+        Font_PrintfAligned(400, 100, 2, Text_GetString(66, 23));
+        Font_PrintfAligned(400, 120, 2, Text_GetString(66, 24));
         func_8F400E74(D_8F4020E8, 1, D_8F4020EE);
-        func_800495F8(400, 140, 2, func_8004C874(66, 25));
+        Font_PrintfAligned(400, 140, 2, Text_GetString(66, 25));
         func_8F400E74(D_8F4020E8, 2, D_8F4020F0);
-        func_800495F8(400, 160, 2, func_8004C874(66, 26));
+        Font_PrintfAligned(400, 160, 2, Text_GetString(66, 26));
         func_8F400E74(D_8F4020E8, 3, D_8F4020F2);
-        func_800495F8(400, 180, 2, func_8004C874(66, 27));
+        Font_PrintfAligned(400, 180, 2, Text_GetString(66, 27));
         func_8F400E74(D_8F4020E8, 4, D_8F4020F4);
-        func_800495F8(400, 200, 2, func_8004C874(66, 28));
+        Font_PrintfAligned(400, 200, 2, Text_GetString(66, 28));
         func_8F400E74(D_8F4020E8, 5, D_8F4020F6);
-        func_800495F8(400, 220, 2, func_8004C874(66, 29));
+        Font_PrintfAligned(400, 220, 2, Text_GetString(66, 29));
         func_8F400E74(D_8F4020E8, 6, D_8F4020F8);
-        func_800495F8(400, 240, 2, func_8004C874(66, 30));
+        Font_PrintfAligned(400, 240, 2, Text_GetString(66, 30));
         func_8F400E74(D_8F4020E8, 7, D_8F4020FA);
-        func_800495F8(400, 260, 1, func_8004C874(66, 31));
+        Font_PrintfAligned(400, 260, 1, Text_GetString(66, 31));
         func_8F400E74(D_8F4020E8, 0, D_8F4020EC);
-        func_800495F8(400, 100, 0, "%03d", D_8F4020C2);
-        func_800495F8(400, 120, 0, "%s", func_8004B7A4(D_8F4020C2));
+        Font_PrintfAligned(400, 100, 0, "%03d", D_8F4020C2);
+        Font_PrintfAligned(400, 120, 0, "%s", SpeciesModel_GetName(D_8F4020C2));
         func_8F400E74(D_8F4020E8, 1, D_8F4020EE);
-        func_800495F8(400, 140, 0, "%4d", (s32)*(f32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x24));
+        Font_PrintfAligned(400, 140, 0, "%4d", (s32)*(f32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x24));
         func_8F400E74(D_8F4020E8, 2, D_8F4020F0);
-        func_800495F8(400, 160, 0, "%4d", (s32)*(f32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x28));
+        Font_PrintfAligned(400, 160, 0, "%4d", (s32)*(f32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x28));
         func_8F400E74(D_8F4020E8, 3, D_8F4020F2);
-        func_800495F8(400, 180, 0, "%4d", (s32)*(f32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x2C));
+        Font_PrintfAligned(400, 180, 0, "%4d", (s32)*(f32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x2C));
         func_8F400E74(D_8F4020E8, 4, D_8F4020F4);
-        func_800495F8(400, 200, 0, "%04X", *(u16 *)(((u8 *)D_8F4020CC->unk_1C) + 0x20));
+        Font_PrintfAligned(400, 200, 0, "%04X", *(u16 *)(((u8 *)D_8F4020CC->unk_1C) + 0x20));
         func_8F400E74(D_8F4020E8, 5, D_8F4020F6);
-        func_800495F8(400, 220, 0, "%5.2f", D_8F4020CC->unk_10);
+        Font_PrintfAligned(400, 220, 0, "%5.2f", D_8F4020CC->unk_10);
         func_8F400E74(D_8F4020E8, 6, D_8F4020F8);
-        func_800495F8(400, 240, 0, "%3d", *(s32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x48) >> 16);
+        Font_PrintfAligned(400, 240, 0, "%3d", *(s32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x48) >> 16);
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 void func_8F401464(void) {
@@ -614,12 +614,12 @@ void func_8F401464(void) {
     s16 *extra; // FAKE: reads D_8F4020FC through a local pointer; diff score 940 without it.
 
     Ui_DrawGradientPanel(120, 120, 400, 180, D_8F402040, D_8F402044);
-    func_800498C4();
-    func_800496A4(8, 0);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
     Font_EnableTwoCycleTexturing();
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800497E4(0, 0xFF, 0xFF, 0xFF);
-    func_800495BC(140, 140, func_8004C874(66, 19));
+    Font_SetPrimColor(0, 0xFF, 0xFF, 0xFF);
+    Font_Printf(140, 140, Text_GetString(66, 19));
     Font_DisableTwoCycleTexturing();
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     selection = (s16 *)&D_8F4020C0;
@@ -630,12 +630,12 @@ void func_8F401464(void) {
         } else {
             func_8004972C(0xFF, 0xFF, 0, 0xFF);
         }
-        func_800495BC(140, y, func_8004C874(66, D_8F402030[i]));
+        Font_Printf(140, y, Text_GetString(66, D_8F402030[i]));
         if (i == 4) {
-            func_800495F8(500, y, 2, func_8004C874(66, *extra + 34));
+            Font_PrintfAligned(500, y, 2, Text_GetString(66, *extra + 34));
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 // Close to fragment20's func_82609938; also skips drawing when arg5 is not positive.
@@ -650,7 +650,7 @@ void func_8F4015FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
             temp_v0 = arg4 - var_s1;
             if (temp_v0 < arg5) var_s0 = temp_v0;
             else var_s0 = arg5;
-            func_80046204((arg3 * var_s1 * 2) + arg2, 0, 2, arg3, var_s0, 0, 0, arg3, var_s0 - 1, 0, 2, 2, 0, 0, 0, 0);
+            Gfx_LoadTextureTile((arg3 * var_s1 * 2) + arg2, 0, 2, arg3, var_s0, 0, 0, arg3, var_s0 - 1, 0, 2, 2, 0, 0, 0, 0);
             GfxRect_DrawTextured((s16)arg0, (s16)(arg1 + var_s1), (s16)arg3, (s16)var_s0, 0, 0, 0x400, 0x400, 0);
         }
     }
@@ -747,7 +747,7 @@ void func_8F401918(s32 arg0) {
             break;
     }
     func_8F400EE0(sp1C, sp18);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 
@@ -887,8 +887,8 @@ s32 func_8F401C30(s32 arg0) {
 
 /* mkdraft:func_8F401D88 begin */
 extern s32 func_80043064();
-extern s32 func_80043678(s32 arg0);
-extern s32 func_8004B7E0(s32, void *);
+extern s32 ModelPreview_Render(s32 arg0);
+extern s32 SpeciesModel_GetRotation(s32, void *);
 extern f32 func_8004B888(s32);
 extern s32 func_8004BA34(s32);
 extern f32 func_8004BAE8(s32, s32);
@@ -906,10 +906,10 @@ void func_8F401D88(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         if (*pcc != 0) {
             if (func_80043064(*pcc) != 0) {
                 *(s16 *)(*(u8 **)(*pcc + 0x1C) + 0x1E) = 0;
@@ -921,12 +921,12 @@ void func_8F401D88(void) {
                 ModelAnim_SetFrame(*(u8 **)(*pcc + 0x1C), (s16)func_8004BC6C(*pe4, *pc2));
             } else {
                 *(f32 *)(*pcc + 0x10) = func_8004B888(*pc2);
-                func_8004B7E0(*pc2, *(u8 **)(*pcc + 0x1C) + 0x24);
+                SpeciesModel_GetRotation(*pc2, *(u8 **)(*pcc + 0x1C) + 0x24);
                 if (*pf8 != 0) {
                     ModelAnim_SetFrame(*(u8 **)(*pcc + 0x1C), (s16)func_8004BA34(*pc2));
                 }
             }
-            *pd8 = func_80043678(*pcc);
+            *pd8 = ModelPreview_Render(*pcc);
         }
         func_8F401918(var_s0);
         var_s0 = func_8F401C30(var_s0);
@@ -950,14 +950,14 @@ s32 fragment72_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x49434D4B);
     Gfx_InitDisplayListBuffers(0x18000, 0);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_8004C09C(3);
+    ResourceManager_Init(3);
     func_8004C4B0(0x42);
-    func_80047588(0x18, 0);
+    Font_Init(0x18, 0);
     Asset_LoadToSegment(((u32)&D_1000000 & 0x0F000000) >> 24, &D_446E30, &D_447D00, 0);
     func_8F400DE8();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_8F401D88();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

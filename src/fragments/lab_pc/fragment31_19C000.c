@@ -56,7 +56,7 @@ void func_88228F08(void) {
     func_8821D930((((u8 *)D_882348A0) + 4));
 }
 
-s32 func_8004C874(s32, s32);
+s32 Text_GetString(s32, s32);
 s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *);
 s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 
@@ -72,12 +72,12 @@ void func_88228F30(s16 arg0, s16 arg1, s32 arg2)
 
   D_882348A0 = Util_Malloc(0x68);
   for (i = 0; i < 3; i++) {
-    ((s32 *) (((u8 *) D_882348A0) + 0x54))[i] = func_8004C874(0x27, i + 4);
+    ((s32 *) (((u8 *) D_882348A0) + 0x54))[i] = Text_GetString(0x27, i + 4);
   }
   options.count = 1;
   options.data = &D_88233900;
   func_88002AA8(((u8 *)D_882348A0) + 0x20, 0, ((u8 *)D_882348A0) + 0x54, 3, 8, 1, 6, 0, 0, 0, 0, 0, 1, &options);
-  D_882348A0->unk_0C = func_8004C874(0x27, 2);
+  D_882348A0->unk_0C = Text_GetString(0x27, 2);
   D_882348A0->unk_08 = 0;
   D_882348A0->unk_10 = 4;
   D_882348A0->unk_14 = 1;

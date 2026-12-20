@@ -41,12 +41,12 @@ void func_8006D2C0(void) {
 s32 func_8006D424(void) { return D_80128C00; }
 
 /*
- * Empty function. Called by func_8003F114 (//@src/3FBE0.c).
+ * Empty function. Called by Model_InitDisplayObject (//@src/3FBE0.c).
  */
 void func_8006D430(s32 arg0) {}
 
 /*
- * Empty function. Called by func_8003F1DC (//@src/3FBE0.c).
+ * Empty function. Called by ModelRenderer_ClearDisplayObject (//@src/3FBE0.c).
  */
 void func_8006D438(s32 arg0) {}
 
@@ -55,7 +55,7 @@ extern u8 D_81600000[]; extern u8 D_81800000[]; extern u8 D_82800000[]; extern u
 extern u8 fragment4_ROM_START[]; extern u8 fragment5_ROM_START[]; extern u8 fragment10_ROM_START[]; extern u8 fragment11_ROM_START[]; extern u8 fragment12_ROM_START[];
 extern u8 fragment29_ROM_START[]; extern u8 fragment30_ROM_START[]; extern u8 fragment40_ROM_START[]; extern u8 fragment41_ROM_START[]; extern u8 fragment88_ROM_START[];
 void main_pool_push_state(s32); void main_pool_pop_state(s32); void Fragment_Load(s32, void *, void *);
-s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *); void func_80064C94(s32); s32 func_80064C88(void);
+s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *); void func_80064C94(s32); s32 GbTower_GetPort(void);
 
 
 extern u8 fragment30_ROM_START[];
@@ -85,10 +85,10 @@ void func_8006D440(void) {
         main_pool_push_state(0x4C414243);
         Fragment_Load((((u32)D_88000000 & 0x0FF00000) >> 20) - 0x10, fragment29_ROM_START, fragment30_ROM_START);
         func_80041E2C();
-        sp.controller = func_80064C88();
+        sp.controller = GbTower_GetPort();
         main_pool_push_state(0x47424D4F);
-        func_80057908(sp.controller);
-        func_8005A0F4(sp.controller);
+        GbPak_EnablePullShutdown(sp.controller);
+        GbSave_LoadAllAndBoxSpecies(sp.controller);
 
         if (D_80128C60 != 8) {
             do {
@@ -159,17 +159,17 @@ void func_8006D440(void) {
                     break;
                 }
                 main_pool_pop_state(0x4C414250);
-                if (func_80064C88() != sp.controller) {
-                    func_80057944(sp.controller);
+                if (GbTower_GetPort() != sp.controller) {
+                    GbPak_DisablePullShutdown(sp.controller);
                     main_pool_pop_state(0x47424D4F);
-                    sp.controller = func_80064C88();
+                    sp.controller = GbTower_GetPort();
                     main_pool_push_state(0x47424D4F);
-                    func_80057908(sp.controller);
-                    func_8005A0F4(sp.controller);
+                    GbPak_EnablePullShutdown(sp.controller);
+                    GbSave_LoadAllAndBoxSpecies(sp.controller);
                 }
             } while (D_80128C60 != 8);
         }
-        func_80057944(sp.controller);
+        GbPak_DisablePullShutdown(sp.controller);
         main_pool_pop_state(0x47424D4F);
         main_pool_pop_state(0x4C414243);
     }
@@ -188,7 +188,7 @@ void Game_State19_Run(void) {
         main_pool_push_state(0x4C414243);
         Fragment_Load((((u32)D_81C00000 & 0x0FF00000) >> 20) - 0x10, fragment88_ROM_START, D_437610);
         Fragment_Load((((u32)D_88000000 & 0x0FF00000) >> 20) - 0x10, fragment29_ROM_START, fragment30_ROM_START);
-        Fragment_LoadAndCall((((u32)D_88B00000 & 0x0FF00000) >> 20) - 0x10, fragment40_ROM_START, fragment41_ROM_START, func_80064C88(), 0);
+        Fragment_LoadAndCall((((u32)D_88B00000 & 0x0FF00000) >> 20) - 0x10, fragment40_ROM_START, fragment41_ROM_START, GbTower_GetPort(), 0);
         main_pool_pop_state(0x4C414243);
     }
 }

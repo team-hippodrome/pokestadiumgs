@@ -97,7 +97,7 @@ void BattleAnim_CalcVectorAtToDm(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32
 
     if (diff_x == 0.0f || diff_y == 0.0f || diff_z == 0.0f) {} // karodo
 
-    func_80070C14(&diff_x, &diff_y, &diff_z);
+    Math_NormalizeXYZ(&diff_x, &diff_y, &diff_z);
 
     *arg0 = anchor_x;
     *arg1 = anchor_y;
@@ -140,7 +140,7 @@ void BattleAnim_CalcVectorAtToDm2(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f3
 
     if (diff_x == 0.0f || diff_y == 0.0f || diff_z == 0.0f) {} // karodo
 
-    func_80070C14(&diff_x, &diff_y, &diff_z);
+    Math_NormalizeXYZ(&diff_x, &diff_y, &diff_z);
 
     *arg0 = anchor_x;
     *arg1 = anchor_y;
@@ -749,7 +749,7 @@ s32 func_841580C8(void) {
         sp4C = (((*(s16 *)&D_841A4D00 % 3) * M_PI_F) / 3.0) + (f64)DEG_TO_RAD(30);
         sp54 = (f64)__sinf(sp4C);
         sp50 = (f64)__cosf(sp4C);
-        func_80070C14(&sp58, &sp54, &sp50);
+        Math_NormalizeXYZ(&sp58, &sp54, &sp50);
         sp54 *= 20.0;
         sp50 *= 20.0;
         sp58 = 10.0f;
@@ -1268,7 +1268,7 @@ void BattleAnim_StartEffect39CombinedTrail_Draw(void) {
 
 extern f32 D_8418C5F0;
 extern f32 D_8418C5F4;
-extern void func_80070C14(f32 *, f32 *, f32 *);
+extern void Math_NormalizeXYZ(f32 *, f32 *, f32 *);
 extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
 extern f32 Math_AbsF32(f32);
 extern f32 __sinf(f32);
@@ -1322,7 +1322,7 @@ void BattleAnim_BuildTerrainCameraBounds(void *output) {
     dx = atX - eyeXOrHalfHeight;
     dy = atY - eyeY;
     dz = atZ - eyeZ;
-    func_80070C14(&dx, &dy, &dz);
+    Math_NormalizeXYZ(&dx, &dy, &dz);
     distance = nearPlane + 20.0f;
     ((f32 *)output)[0] = (distance * dx) + eyeXOrHalfHeight;
     ((f32 *)output)[1] = (distance * dy) + eyeY;
@@ -1342,8 +1342,8 @@ void BattleAnim_BuildTerrainCameraBounds(void *output) {
     halfWidth = aspect * eyeXOrHalfHeight * ratio * D_8418C5F4;
     Vec3f_CrossProductComponents(dx, dy, dz, upX, upY, upZ, &rightX, &rightY, &rightZ);
     Vec3f_CrossProductComponents(dx, dy, dz, rightX, rightY, rightZ, &planeUpX, &planeUpY, &planeUpZ);
-    func_80070C14(&rightX, &rightY, &rightZ);
-    func_80070C14(&planeUpX, &planeUpY, &planeUpZ);
+    Math_NormalizeXYZ(&rightX, &rightY, &rightZ);
+    Math_NormalizeXYZ(&planeUpX, &planeUpY, &planeUpZ);
     ((f32 *)output)[3] = rightX * halfWidth;
     ((f32 *)output)[4] = rightY * halfWidth;
     ((f32 *)output)[5] = rightZ * halfWidth;

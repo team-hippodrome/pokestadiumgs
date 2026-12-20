@@ -20,7 +20,7 @@ void func_80065D9C(void) {
     s32 ret;
 
     for (i = 0; i < 4; i++) {
-        func_80057944(i);
+        GbPak_DisablePullShutdown(i);
     }
 
     main_pool_push_state(0x70736C64);

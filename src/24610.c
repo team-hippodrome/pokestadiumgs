@@ -11,7 +11,7 @@ s32 func_80023A10(u8 arg0, u8 arg1) {
     return D_8009061C[arg0][arg1];
 }
 
-void func_80023A3C(s32 arg0, s32 arg1, s32 arg2) {
+void Audio_PlayJingle(s32 arg0, s32 arg1, s32 arg2) {
     u8 kind;
     u8 idx;
 
@@ -171,7 +171,7 @@ void func_80023A3C(s32 arg0, s32 arg1, s32 arg2) {
         case 19: kind = 1; idx = 0x22; break;
         case 20: kind = 1; idx = 0x23; break;
         case 21:
-            func_800231A0(0xC9, 1, 1);
+            Audio_PlayMoveSound(0xC9, 1, 1);
             return;
         case 22: kind = 1; idx = 0x25; break;
         case 23: kind = 1; idx = 0x26; break;
@@ -237,7 +237,7 @@ void func_80023A3C(s32 arg0, s32 arg1, s32 arg2) {
     AudioThread_QueueCmdS8(((kind & 0xFF) << 8) | 0x06020000, idx);
 }
 
-void func_80024180(u32 arg0, s32 arg1) {
+void Audio_EndJingle(u32 arg0, s32 arg1) {
     switch (arg0) {
     case 0:
     case 26:
@@ -266,7 +266,7 @@ extern struct {
 extern f32 __cosf(f32);
 extern f32 __sinf(f32);
 
-void func_8002421C(s32 arg0, f32 arg1, s32 arg2) {
+void Audio_SetSoundPosition(s32 arg0, f32 arg1, s32 arg2) {
     s32 left;
     s32 right;
     f32 angle;

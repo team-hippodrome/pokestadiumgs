@@ -135,7 +135,7 @@ s32 TrailEffect_Initialize(void) {
 
     func_800226C0(100);
     _bzero(D_826163E0, 16552);
-    if (func_8004C8C0(307) != 0) {
+    if (ResourceManager_LoadTextureFile(307) != 0) {
         ((u16 *)D_826163E0)[0] |= 1;
         ((u16 *)D_826163E0)[1] = 32;
         for (index = 0; index < 8; index++) {
@@ -194,8 +194,8 @@ s32 TrailEffect_DrawAll(void) {
     s32 index;
 
     if ((((u16 *)D_826163E0)[0] & 1) != 0) {
-        texture = (u16 *)func_8004C990(307, 2);
-        if (func_8004D1FC((u8 *)texture) != 0) {
+        texture = (u16 *)ResourceManager_GetTexture(307, 2);
+        if (Texture_LoadBlock((u8 *)texture) != 0) {
             gSPDisplayList(D_800D0510++, D_80094E78);
             for (index = 0; index < 8; index++) {
                 func_82603D70(&D_826163E8[index], texture[0], texture[1]);

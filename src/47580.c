@@ -14,14 +14,14 @@ extern void _bcopy(const void *, void *, s32);
 extern u32 D_437670;
 
 /* Byte-array view of the variable-sized ROM image, including its header. */
-u8 *func_80046980(void) {
+u8 *Font_LoadAnkTables(void) {
     u8 *blob;
     s32 count;
 
     main_pool_push_state(0x414E4B50);
     D_80126F50 = NULL;
     D_80126F58[0] = 0xFF;
-    blob = func_800042C0((u8 *)&D_437670, (u8 *)&D_437750, 0, 0);
+    blob = Asset_LoadCompressed((u8 *)&D_437670, (u8 *)&D_437750, 0, 0);
     if (blob != NULL) {
         *(struct FontTableHeader *)D_80126F58 = *(struct FontTableHeader *)blob;
         if (((struct FontTableHeader *)blob)->tables[0] != 0) {
@@ -49,7 +49,7 @@ u8 *func_80046980(void) {
 
 /**
  * Font state stack: mode 0 overwrites the top font id (fontStack, depth at state+0x7B), mode 1 pushes a new one (max depth 3); any other mode fails and returns 0.
- * Called by 4 functions: Font_SelectLoadedFont, func_80049148, func_80049290 (+1 more) in //@src/47580.c.
+ * Called by 4 functions: Font_SelectLoadedFont, Font_MeasureTextExtent, Font_MeasureString (+1 more) in //@src/47580.c.
  */
 s32 Font_StackSetFont(u8 *arg0, s32 arg1, s32 arg2) {
     s32 result;
@@ -104,8 +104,8 @@ s32 Font_SelectLoadedFont(u8 *state, s32 mode, s32 font) {
 
 /**
  * Environment-color stack: mode 0 overwrites the top RGBA word (unk_54, depth at state+0x7C), mode 1 pushes (max depth 3). Does not emit a display list command.
- * Used by func_80046CA8 (which also emits gDPSetEnvColor) and func_800498C4 (text state reset).
- * Called by func_80046CA8 (//@src/47580.c), func_800498C4 (//@src/47580.c).
+ * Used by Font_PushEnvColor (which also emits gDPSetEnvColor) and Font_ResetDrawState (text state reset).
+ * Called by Font_PushEnvColor (//@src/47580.c), Font_ResetDrawState (//@src/47580.c).
  */
 s32 Font_StackSetEnvColor(u8 *arg0, s32 arg1, u8 *arg2) {
     s32 result;
@@ -129,7 +129,7 @@ s32 Font_StackSetEnvColor(u8 *arg0, s32 arg1, u8 *arg2) {
     return result;
 }
 
-void func_80046C18(u8 *arg0) {
+void Font_PopEnvColor(u8 *arg0) {
     struct { u8 r, g, b, a; } color;
     if (arg0[0x7C] > 0) {
         arg0[0x7C]--;
@@ -139,7 +139,7 @@ void func_80046C18(u8 *arg0) {
     }
 }
 
-s32 func_80046CA8(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a) {
+s32 Font_PushEnvColor(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a) {
     s32 result;
     struct { u8 r, g, b, a; } color;
     result = 0;
@@ -161,8 +161,8 @@ s32 func_80046CA8(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a) {
 
 /**
  * Primitive-color stack: mode 0 overwrites the top RGBA word (unk_64, depth at state+0x7D), mode 1 pushes (max depth 3). Does not emit a display list command.
- * Used by func_80046E64 (which also emits gDPSetPrimColor), func_800498C4 and func_80049BDC.
- * Called by func_80046E64 (//@src/47580.c), func_800498C4 (//@src/47580.c), func_80049BDC (//@src/47580.c).
+ * Used by Font_PushPrimColor (which also emits gDPSetPrimColor), Font_ResetDrawState and Font_ResetPrimColorStack.
+ * Called by Font_PushPrimColor (//@src/47580.c), Font_ResetDrawState (//@src/47580.c), Font_ResetPrimColorStack (//@src/47580.c).
  */
 s32 Font_StackSetPrimColor(u8 *arg0, s32 arg1, u8 *arg2) {
     s32 result;
@@ -186,7 +186,7 @@ s32 Font_StackSetPrimColor(u8 *arg0, s32 arg1, u8 *arg2) {
     return result;
 }
 
-void func_80046DD4(u8 *arg0) {
+void Font_PopPrimColor(u8 *arg0) {
     struct { u8 r, g, b, a; } color;
     if (arg0[0x7D] > 0) {
         arg0[0x7D]--;
@@ -196,7 +196,7 @@ void func_80046DD4(u8 *arg0) {
     }
 }
 
-s32 func_80046E64(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a) {
+s32 Font_PushPrimColor(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a) {
     s32 result;
     struct { u8 r, g, b, a; } color;
     result = 0;
@@ -217,8 +217,8 @@ s32 func_80046E64(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a) {
 }
 
 /**
- * Sets the line advance in pixels (state+0x79) that func_80048E30 adds to y at each newline and Font_DrawFormattedV adds between wrapped lines; reset value is 0x28 in func_800498C4.
- * Called by Font_TagLineHeight (//@src/47580.c), func_8004989C (//@src/47580.c).
+ * Sets the line advance in pixels (state+0x79) that Font_DrawString adds to y at each newline and Font_DrawFormattedV adds between wrapped lines; reset value is 0x28 in Font_ResetDrawState.
+ * Called by Font_TagLineHeight (//@src/47580.c), Font_SetLineHeight (//@src/47580.c).
  */
 void Font_StateSetLineHeight(u8 *arg0, s32 arg1) {
     arg0[0x79] = (u8)arg1;
@@ -260,7 +260,7 @@ done:
 
 /**
  * Maps a character code to its glyph index: two-byte codes through func_80046F34 when the font table mode byte (D_80126F58[0]) is 0, single-byte codes through func_80047058 otherwise.
- * Called by Font_GetGlyphAdvance (//@src/47580.c), func_80048830 (//@src/47580.c), func_81501DCC (//@src/fragments/gb_tower_emulator/gb_tower_emulator_15877C0.c).
+ * Called by Font_GetGlyphAdvance (//@src/47580.c), Font_DrawGlyph (//@src/47580.c), func_81501DCC (//@src/fragments/gb_tower_emulator/gb_tower_emulator_15877C0.c).
  */
 s32 Font_GetGlyphIndex(u16 arg0) {
     s32 result;
@@ -274,7 +274,7 @@ s32 Font_GetGlyphIndex(u16 arg0) {
 
 /**
  * Converts a font id (single-bit values 1, 2, 4, 8, 16, 32) to its slot 0-5 in the font record array; any other value gives slot 0.
- * Called by 8 functions: Font_SelectLoadedFont, Font_GetFontHeight, func_80047398 (+5 more) in //@src/47580.c.
+ * Called by 8 functions: Font_SelectLoadedFont, Font_GetFontHeight, Font_LoadSet (+5 more) in //@src/47580.c.
  */
 s32 Font_IdToSlot(s32 arg0) {
     s32 result = 0;
@@ -336,7 +336,7 @@ extern void *memcpy(void *, const void *, s32); void *func_800471B4(void *dest, 
 
 /**
  * Returns the advance width of a glyph: byte from the font record's width table, or the font height when func_8003514C() is 0 and bit 0 of D_80094FB4 (set by Font_SetFlags) is on.
- * Called by func_80048830 (//@src/47580.c).
+ * Called by Font_DrawGlyph (//@src/47580.c).
  */
 s32 Font_GetGlyphAdvance(u8 *font, s32 unused, u16 glyph) {
     s32 index;
@@ -352,8 +352,8 @@ s32 Font_GetGlyphAdvance(u8 *font, s32 unused, u16 glyph) {
 }
 
 /**
- * Returns the pixel height of a font (font id 0 means the font on top of the stack) or 0 if that font's asset is not loaded. func_800472B8 calls it with the active font state.
- * Called by func_800472B8 (//@src/47580.c).
+ * Returns the pixel height of a font (font id 0 means the font on top of the stack) or 0 if that font's asset is not loaded. Font_GetHeight calls it with the active font state.
+ * Called by Font_GetHeight (//@src/47580.c).
  */
 s32 Font_GetFontHeight(u8 *state, s32 font) {
     s32 index;
@@ -372,11 +372,11 @@ s32 Font_GetFontHeight(u8 *state, s32 font) {
     return result;
 }
 
-s32 func_800472B8(s32 arg0) {
+s32 Font_GetHeight(s32 arg0) {
     return Font_GetFontHeight(D_80126F50, arg0);
 }
 
-s32 func_800472E0(u8 *arg0) {
+s32 Text_CountLines(u8 *arg0) {
     s32 count;
     s32 value;
     u8 *next;
@@ -424,8 +424,8 @@ s32 func_80047318(u8 *arg0)
 }
 
 /**
- * Pool free callback registered with main_pool_alloc_with_func by func_80047588; clears the active font state pointer D_80126F50.
- * Address taken by func_80047588 (//@src/47580.c:441).
+ * Pool free callback registered with main_pool_alloc_with_func by Font_Init; clears the active font state pointer D_80126F50.
+ * Address taken by Font_Init (//@src/47580.c:441).
  */
 void Font_OnStateFreed(s32 arg0, s32 arg1) {
     D_80126F50 = 0;
@@ -438,7 +438,7 @@ void Font_FreeSetAsset(s32 arg0, s32 arg1) {
     }
 }
 
-void func_80047398(s32 font, s32 width, s32 height) {
+void Font_LoadSet(s32 font, s32 width, s32 height) {
     s32 index;
     struct FontHeightRecord *record;
     u8 *data;
@@ -456,53 +456,53 @@ void func_80047398(s32 font, s32 width, s32 height) {
     }
 }
 
-void func_80047444(s32 arg0) {
+void Font_LoadSizes(s32 arg0) {
     if (D_80126F50 != NULL) {
         if (arg0 & 0x20) {
-            func_80047398(0x20, 0x10, 0x10);
+            Font_LoadSet(0x20, 0x10, 0x10);
         }
         if (arg0 & 0x10) {
-            func_80047398(0x10, 0x18, 0x18);
+            Font_LoadSet(0x10, 0x18, 0x18);
         }
         if (arg0 & 8) {
-            func_80047398(8, 0x18, 0x14);
+            Font_LoadSet(8, 0x18, 0x14);
         }
         if (arg0 & 4) {
-            func_80047398(4, 0x10, 0x10);
+            Font_LoadSet(4, 0x10, 0x10);
         }
         if (arg0 & 2) {
-            func_80047398(2, 0x10, 0xC);
+            Font_LoadSet(2, 0x10, 0xC);
         }
         if (arg0 & 1) {
-            func_80047398(1, 0x10, 0xA);
+            Font_LoadSet(1, 0x10, 0xA);
         }
     }
 }
 
 extern u32 D_446E30;
 extern void *BinArchive_Open(void *, void *, s32, s32);
-void *func_80047524(void) {
+void *Font_OpenArchive(void) {
     return BinArchive_Open(&D_437750, &D_446E30, 1, 1);
 }
 
 s32 Font_IdToSlot(s32);
 
 /**
- * Fetches the font bitmap asset for a font id from the font archive (func_80004B4C with the slot from Font_IdToSlot).
- * Called by func_80047398 (//@src/47580.c), func_80050994 (//@src/4F800.c).
+ * Fetches the font bitmap asset for a font id from the font archive (BinArchive_GetFile with the slot from Font_IdToSlot).
+ * Called by Font_LoadSet (//@src/47580.c), GbTower_Start (//@src/4F800.c).
  */
 u8 *Font_GetFontAsset(s32 arg0, s32 arg1) {
-    return func_80004B4C(arg0, Font_IdToSlot(arg1));
+    return BinArchive_GetFile(arg0, Font_IdToSlot(arg1));
 }
 
 extern void _bzero(void *, s32);
-u8 *func_80047588(s32 flags, s32 side) {
+u8 *Font_Init(s32 flags, s32 side) {
     D_80126F50 = (u8 *)main_pool_alloc_with_func(0x80, side, 0x50524E54, (s32)Font_OnStateFreed);
     if (D_80126F50 != NULL) {
         _bzero(D_80126F50, 0x80);
         Font_DisableLineBreak();
-        ((struct FontHeightState *)D_80126F50)->unk_48 = func_80047524();
-        func_80047444(flags);
+        ((struct FontHeightState *)D_80126F50)->unk_48 = Font_OpenArchive();
+        Font_LoadSizes(flags);
         D_80094FB4 = 0;
     }
     return D_80126F50;
@@ -520,8 +520,8 @@ extern u16 D_80094FB4; void func_80047650(u16 arg0) { D_80094FB4 &= ~arg0; }
 
 
 /**
- * Sets bit 0x04 of state+0x7A, which makes func_80048830 draw glyphs with GfxRect_DrawTextured instead of gSPTextureRectangle (Font_EnableLineBreak clears it). Also run by func_80047588 and func_800498C4.
- * Called by func_80047588 (//@src/47580.c), func_800498C4 (//@src/47580.c).
+ * Sets bit 0x04 of state+0x7A, which makes Font_DrawGlyph draw glyphs with GfxRect_DrawTextured instead of gSPTextureRectangle (Font_EnableLineBreak clears it). Also run by Font_Init and Font_ResetDrawState.
+ * Called by Font_Init (//@src/47580.c), Font_ResetDrawState (//@src/47580.c).
  */
 void Font_DisableLineBreak(void) {
     D_80126F50[0x7A] |= 4;
@@ -530,7 +530,7 @@ void Font_DisableLineBreak(void) {
 void Font_EnableLineBreak(void) { D_80126F50[0x7A] = (u8)(D_80126F50[0x7A] & ~4); }
 
 extern void _bzero(void *, s32);
-void func_800476A0(u8 *arg0, s32 arg1) {
+void Font_ClearItemGroups(u8 *arg0, s32 arg1) {
     s32 index;
 
     for (index = 0; index < arg1; index++) {
@@ -538,7 +538,7 @@ void func_800476A0(u8 *arg0, s32 arg1) {
     }
 }
 
-s32 func_800476FC(s32 arg0, s32 arg1) {
+s32 Font_SetItemGroups(s32 arg0, s32 arg1) {
     s32 result = 0;
     if (arg1 > 0 && arg1 < 0x100 && D_80126F50 != NULL) {
         ((struct FontHeightState *)D_80126F50)->unk_50 = (struct FontItemGroup *)arg0;
@@ -548,7 +548,7 @@ s32 func_800476FC(s32 arg0, s32 arg1) {
     return result;
 }
 
-s32 func_80047738(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 Font_SetItemGroupAsset(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     struct FontItemGroup *groups;
     s32 var_v1;
 
@@ -614,7 +614,7 @@ u8 *Font_NextTagToken(u8 *dest, u8 *input) {
     return cursor;
 }
 
-s32 func_80047864(const s8 * arg0) {
+s32 Text_LookupMarkupTag(const s8 * arg0) {
     s32 result = 25;
     if (HAL_Strcmp(arg0, "FONT") == 0) {
         result = 0;
@@ -696,7 +696,7 @@ s32 func_80047864(const s8 * arg0) {
 
 
 
-s32 func_80047B4C(const s8 *arg0) {
+s32 Text_LookupMarkupOperation(const s8 *arg0) {
     s32 result = -1;
     if (HAL_Strcmp(arg0, "LOAD") == 0) {
         result = 0;
@@ -751,7 +751,7 @@ void Font_TagFont(u8 *arg0, u8 *arg1) {
 
     arg1 = Font_NextTagToken(buffer, arg1);
     if (arg0 != 0) {
-        mode = func_80047B4C((const s8 *)buffer);
+        mode = Text_LookupMarkupOperation((const s8 *)buffer);
         switch (mode) {
         case 0:
         case 1:
@@ -770,7 +770,7 @@ void Font_TagFont(u8 *arg0, u8 *arg1) {
 
 
 /**
- * COL1 text tag handler: <COL1 LOAD|PUSH r g b a> sets the environment color (func_80046CA8 path), <COL1 POP> restores the previous one (func_80046C18).
+ * COL1 text tag handler: <COL1 LOAD|PUSH r g b a> sets the environment color (Font_PushEnvColor path), <COL1 POP> restores the previous one (Font_PopEnvColor).
  * Dispatched as tag 1 by func_80048390.
  * Called by func_80048390 (//@src/47580.c).
  */
@@ -782,7 +782,7 @@ void Font_TagEnvColor(u8 *arg0, u8 *arg1) {
     u8 value1;
 
     arg1 = Font_NextTagToken(buffer, arg1);
-    type = func_80047B4C(buffer);
+    type = Text_LookupMarkupOperation(buffer);
 
     switch (type) {
         case 0:
@@ -797,11 +797,11 @@ void Font_TagEnvColor(u8 *arg0, u8 *arg1) {
             value1 = Font_ParseTagInt(buffer);
 
             arg1 = Font_NextTagToken(buffer, arg1);
-            func_80046CA8(arg0, type, value3, value2, value1, Font_ParseTagInt(buffer) & 0xFF);
+            Font_PushEnvColor(arg0, type, value3, value2, value1, Font_ParseTagInt(buffer) & 0xFF);
             break;
 
         case 10:
-            func_80046C18(arg0);
+            Font_PopEnvColor(arg0);
             break;
     }
 }
@@ -817,7 +817,7 @@ void func_80047EC4(u8 *arg0, u8 *arg1) {
     u8 color[4];
 
     arg1 = Font_NextTagToken(buffer, arg1);
-    type = func_80047B4C((s8 *)buffer);
+    type = Text_LookupMarkupOperation((s8 *)buffer);
     switch (type) {
         case 0:
         case 1:
@@ -829,7 +829,7 @@ void func_80047EC4(u8 *arg0, u8 *arg1) {
             blue = Font_ParseTagInt(buffer);
             arg1 = Font_NextTagToken(buffer, arg1);
             alpha = Font_ParseTagInt(buffer);
-            if (func_80046E64(arg0, type, red, green, blue, alpha)) {
+            if (Font_PushPrimColor(arg0, type, red, green, blue, alpha)) {
                 current = ((struct FontHeightState *)arg0)->unk_54[arg0[0x7C]];
                 color[0] = red;
                 color[1] = green;
@@ -845,14 +845,14 @@ void func_80047EC4(u8 *arg0, u8 *arg1) {
             }
             break;
         case 10:
-            func_80046DD4(arg0);
+            Font_PopPrimColor(arg0);
             break;
     }
 }
 
 extern void _bzero(void *, s32);
-extern s32 func_8004CA10(u16 *);
-extern s32 func_8004CA24(u16 *);
+extern s32 Texture_GetWidth(u16 *);
+extern s32 Texture_GetHeight(u16 *);
 void func_8004803C(u8 *state, u8 *input, s32 *x, s32 y, s32 append) {
     u8 buffer[32];
     s32 index;
@@ -875,12 +875,12 @@ void func_8004803C(u8 *state, u8 *input, s32 *x, s32 y, s32 append) {
                 _bzero(node, sizeof(*node));
                 *link = node;
                 node->x = *x;
-                node->y = y - func_8004CA24(asset) / 2;
+                node->y = y - Texture_GetHeight(asset) / 2;
                 node->flags |= 1;
                 node->flags |= 2;
                 node->next = NULL;
             }
-            *x += func_8004CA10(asset) + (s8)state[0x78];
+            *x += Texture_GetWidth(asset) + (s8)state[0x78];
         }
     }
 }
@@ -892,8 +892,8 @@ void func_8004803C(u8 *state, u8 *input, s32 *x, s32 y, s32 append) {
 void Font_TagLineHeight(u8 *arg0, u8 *arg1) { u8 temp[0x20]; Font_NextTagToken(temp, arg1); Font_StateSetLineHeight(arg0, Font_ParseTagInt(temp)); }
 
 /**
- * Stores the extra pixels added after each glyph (state+0x78, added to x in func_80048830) and returns 1; forced to 0 when func_8003514C() is nonzero.
- * Called by Font_TagLetterSpacing (//@src/47580.c), func_80049668 (//@src/47580.c).
+ * Stores the extra pixels added after each glyph (state+0x78, added to x in Font_DrawGlyph) and returns 1; forced to 0 when func_8003514C() is nonzero.
+ * Called by Font_TagLetterSpacing (//@src/47580.c), Font_SetLetterSpacing (//@src/47580.c).
  */
 s32 Font_StateSetLetterSpacing(u8 *arg0, s32 value) { if (func_8003514C() != 0) value = 0; arg0[0x78] = value; return 1; }
 
@@ -939,7 +939,7 @@ void func_800482C0(u8 *text) {
 
 /**
  * Text tag handler for the status-condition tags (DOKU, DOKUDOKU, YAKEDO, KOHRI, MAHI, HIRUMI, SHIBARI, KONRAN, MEROMERO, NOROI, AKUMU, YADORIGI, HARE, AME, SUNA: poison, toxic, burn, freeze, paralysis, flinch, bind, confusion, infatuation, curse, nightmare, leech seed, sun, rain, sandstorm).
- * Stores its one argument in D_80094FAC; func_80048390 sets D_80094FA8 = 6 and D_80094FB0 to the tag's 1-16 index first (measure pass only; read back by func_80049D9C).
+ * Stores its one argument in D_80094FAC; func_80048390 sets D_80094FA8 = 6 and D_80094FB0 to the tag's 1-16 index first (measure pass only; read back by Text_GetIconTagArgs).
  * Called by func_80048390 (//@src/47580.c).
  */
 void Font_TagStatusIcon(u8 *arg0) {
@@ -980,7 +980,7 @@ u8 *func_80048390(u8 *state, u8 *input, s32 *x, s32 y, s32 draw) {
     *output = 0;
     output = Font_NextTagToken(token, buffer);
     if (draw != 0) {
-        switch (func_80047864((const s8 *)token)) {
+        switch (Text_LookupMarkupTag((const s8 *)token)) {
         case 0:
             Font_TagFont(state, output);
             break;
@@ -1001,7 +1001,7 @@ u8 *func_80048390(u8 *state, u8 *input, s32 *x, s32 y, s32 draw) {
             break;
         }
     } else {
-        switch (func_80047864((const s8 *)token)) {
+        switch (Text_LookupMarkupTag((const s8 *)token)) {
         case 0:
             Font_TagFont(state, output);
             break;
@@ -1110,7 +1110,7 @@ u8 *func_80048390(u8 *state, u8 *input, s32 *x, s32 y, s32 draw) {
     return input;
 }
 
-s32 func_80048830(u8 *state, s32 x, s32 y, s32 character, s32 draw) {
+s32 Font_DrawGlyph(u8 *state, s32 x, s32 y, s32 character, s32 draw) {
     s32 index;
     struct FontHeightRecord *record;
     s32 width;
@@ -1189,7 +1189,7 @@ s32 func_80048830(u8 *state, s32 x, s32 y, s32 character, s32 draw) {
     return x;
 }
 
-s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw) {
+s32 Font_DrawString(u8 *state, s32 x, s32 y, const char *text, s32 draw) {
     s32 maximum;
     s32 character;
     struct {
@@ -1199,7 +1199,7 @@ s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw) {
     const u8 *cursor;
 
     maximum = 0;
-    metrics.baseline = func_800472B8(((struct FontHeightState *)state)->fontStack[state[0x7B]]);
+    metrics.baseline = Font_GetHeight(((struct FontHeightState *)state)->fontStack[state[0x7B]]);
     metrics.baseline = y + metrics.baseline;
     x--;
     metrics.start = x;
@@ -1209,17 +1209,17 @@ s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw) {
         case 10:
             x = metrics.start;
             y += (s8)state[0x79];
-            metrics.baseline = func_800472B8(((struct FontHeightState *)state)->fontStack[state[0x7B]]);
+            metrics.baseline = Font_GetHeight(((struct FontHeightState *)state)->fontStack[state[0x7B]]);
             metrics.baseline = y + metrics.baseline;
             break;
         case 60:
-            cursor = func_80048390(state, (u8 *)cursor, &x, metrics.baseline - func_800472B8(((struct FontHeightState *)state)->fontStack[state[0x7B]]) / 2, draw);
+            cursor = func_80048390(state, (u8 *)cursor, &x, metrics.baseline - Font_GetHeight(((struct FontHeightState *)state)->fontStack[state[0x7B]]) / 2, draw);
             break;
         default:
             if (D_80126F58[0] == 0 && character >= 0x80 && *cursor != 0) {
                 character = (character << 8) | *cursor++;
             }
-            x = func_80048830(state, x, metrics.baseline - func_800472B8(((struct FontHeightState *)state)->fontStack[state[0x7B]]), character, draw);
+            x = Font_DrawGlyph(state, x, metrics.baseline - Font_GetHeight(((struct FontHeightState *)state)->fontStack[state[0x7B]]), character, draw);
             if (draw == 0 && *cursor == 0) {
                 x -= (s8)state[0x78];
             }
@@ -1245,32 +1245,32 @@ s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw) {
     return maximum;
 }
 
-extern s32 func_80049290(s32, s32, const char *);
-extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
+extern s32 Font_MeasureString(s32, s32, const char *);
+extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
 /**
- * Draws a text string at (x, y). Mode 0 left-aligns at x; modes 1 and 3 center on x and modes 2 and 4 right-align at x (width measured with func_80049290); then draws via func_80048E30.
+ * Draws a text string at (x, y). Mode 0 left-aligns at x; modes 1 and 3 center on x and modes 2 and 4 right-align at x (width measured with Font_MeasureString); then draws via Font_DrawString.
  * Called by 49 functions across //@src/fragments/minigame_shared_math/, //@src/fragments/battle_rules_viewer/, //@src/fragments/custom_rules_editor/, //@src/fragments/pokemon_lab_support/, //@src/fragments/pokemon_lab/, //@src/fragments/lab_pc/, //@src/fragments/pokedex/, //@src/fragments/pokedex_model_viewer/, //@src/fragments/trade_machine/, //@src/fragments/lab_pc_support/, //@src/fragments/lab_ui_support/, //@src/fragments/lab_widget_tree/, //@src/fragments/debug_menu/, //@src/fragments/debug_making_vs/, //@src/fragments/debug_message_debug/.
  */
 void Font_DrawAlignedText(s32 x, s32 y, s32 mode, const char *text) {
     u8 *state;
     state = D_80126F50;
-    func_800472B8(((struct FontHeightState *)state)->fontStack[state[0x7B]]);
+    Font_GetHeight(((struct FontHeightState *)state)->fontStack[state[0x7B]]);
     switch (mode) {
     case 1:
     case 3:
-        x -= func_80049290(((struct FontHeightState *)state)->fontStack[state[0x7B]], (s8)state[0x78], text) / 2;
+        x -= Font_MeasureString(((struct FontHeightState *)state)->fontStack[state[0x7B]], (s8)state[0x78], text) / 2;
         break;
     case 2:
     case 4:
-        x -= func_80049290(((struct FontHeightState *)state)->fontStack[state[0x7B]], (s8)state[0x78], text);
+        x -= Font_MeasureString(((struct FontHeightState *)state)->fontStack[state[0x7B]], (s8)state[0x78], text);
         break;
     }
-    func_80048E30(state, x, y, text, 1);
+    Font_DrawString(state, x, y, text, 1);
 }
 
 extern s32 _Printf(void *(*)(void *, const void *, s32), void *, const char *, va_list);
-extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
-s32 func_80049148(s32 font, s32 flags, const char *format, ...) {
+extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
+s32 Font_MeasureTextExtent(s32 font, s32 flags, const char *format, ...) {
     const s32 renderFlag = 0;
     struct {
         char text[513];
@@ -1307,15 +1307,15 @@ s32 func_80049148(s32 font, s32 flags, const char *format, ...) {
         va_end(args);
         if (length > 0) {
             text[length] = 0;
-            work.width = func_80048E30(state, 0, 0, text, renderFlag);
+            work.width = Font_DrawString(state, 0, 0, text, renderFlag);
         }
     }
     Util_Free(state);
     return work.width;
 }
 
-extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
-s32 func_80049290(s32 font, s32 flags, const char *text) {
+extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
+s32 Font_MeasureString(s32 font, s32 flags, const char *text) {
     u8 *state;
     s32 result;
     struct FontStateView {
@@ -1341,7 +1341,7 @@ s32 func_80049290(s32 font, s32 flags, const char *text) {
     }
     state[0x78] = (u8)flags;
     if (((struct FontStateView *)state)->fonts[Font_IdToSlot((s32)font)].unk04 != 0) {
-        result = func_80048E30(state, 0, 0, text, 0);
+        result = Font_DrawString(state, 0, 0, text, 0);
     }
     Util_Free(state);
     return result;
@@ -1349,8 +1349,8 @@ s32 func_80049290(s32 font, s32 flags, const char *text) {
 
 /**
  * printf-style text drawer taking a va_list: formats with _Printf, then draws line by line starting at (x, y). Modes 3 and 4 split on wrapped lines advancing y by the line height (state+0x79).
- * Used by func_800495BC and func_800495F8.
- * Called by func_800495BC (//@src/47580.c), func_800495F8 (//@src/47580.c).
+ * Used by Font_Printf and Font_PrintfAligned.
+ * Called by Font_Printf (//@src/47580.c), Font_PrintfAligned (//@src/47580.c).
  */
 void Font_DrawFormattedV(s32 x, s32 y, s32 mode, const char *format, va_list args) {
     s8 formatted[512];
@@ -1404,24 +1404,24 @@ void Font_DrawFormattedV(s32 x, s32 y, s32 mode, const char *format, va_list arg
             case 1:
             case 3:
                 font = state->fontStack[state->attributes[3]];
-                width = func_80049148(font, (s8)state->attributes[0], line);
+                width = Font_MeasureTextExtent(font, (s8)state->attributes[0], line);
                 drawX = x - width / 2;
                 break;
             case 2:
             case 4:
                 font = state->fontStack[state->attributes[3]];
-                width = func_80049148(font, (s8)state->attributes[0], line);
+                width = Font_MeasureTextExtent(font, (s8)state->attributes[0], line);
                 drawX = x - width;
                 break;
             }
             state = (struct FontHeightState *)D_80126F50;
-            func_80048E30((u8 *)state, drawX, drawY, line, renderFlag);
+            Font_DrawString((u8 *)state, drawX, drawY, line, renderFlag);
             drawY += (s8)D_80126F50[0x79];
         } while ((mode == 3 || mode == 4) && offset < length);
     }
 }
 
-void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...) {
+void Font_Printf(s32 arg0, s32 arg1, const char *arg2, ...) {
     void *args;
     if (arg2 != 0) {
         args = (void *)(&arg2 + 1);
@@ -1429,7 +1429,7 @@ void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...) {
     }
 }
 
-void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...) {
+void Font_PrintfAligned(s32 x, s32 y, s32 mode, const char *format, ...) {
     va_list args;
     if (format != 0) {
         va_start(args, format);
@@ -1440,18 +1440,18 @@ void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...) {
 
 
 void func_80049628(s32 arg0, s32 arg1, s32 arg2) {
-    func_80048830(D_80126F50, arg0, arg1, arg2, 1);
+    Font_DrawGlyph(D_80126F50, arg0, arg1, arg2, 1);
 }
 
-s32 func_80049668(s32 value) { s32 result=0; if (D_80126F50 != NULL) result=Font_StateSetLetterSpacing(D_80126F50,value); return result; }
+s32 Font_SetLetterSpacing(s32 value) { s32 result=0; if (D_80126F50 != NULL) result=Font_StateSetLetterSpacing(D_80126F50,value); return result; }
 
-extern s32 func_80049668(s32);
-void func_800496A4(s32 a0, s32 a1) { Font_SelectFont(0, a0); func_80049668(a1); }
+extern s32 Font_SetLetterSpacing(s32);
+void Font_SetActive(s32 a0, s32 a1) { Font_SelectFont(0, a0); Font_SetLetterSpacing(a1); }
 
 
 /**
  * Public wrapper: selects a font on the active font state via Font_SelectLoadedFont (mode 0 replace, 1 push).
- * Called by func_800496A4 (//@src/47580.c).
+ * Called by Font_SetActive (//@src/47580.c).
  */
 void Font_SelectFont(s32 arg0, s32 arg1) {
     Font_SelectLoadedFont(D_80126F50, arg0, arg1);
@@ -1460,37 +1460,37 @@ void Font_SelectFont(s32 arg0, s32 arg1) {
 extern u8 *D_80126F50; void func_80049708(void) { Font_StackPopFont(D_80126F50); }
 
 /**
- * Public wrapper: sets the environment color on the active font state via func_80046CA8 (mode, r, g, b, a). func_8004972C passes mode 0.
+ * Public wrapper: sets the environment color on the active font state via Font_PushEnvColor (mode, r, g, b, a). func_8004972C passes mode 0.
  * Called by func_81802690 (//@src/fragments/menu_ui_support/fragment4_AFAA0.c), func_81802754 (//@src/fragments/menu_ui_support/fragment4_AFAA0.c), func_82E00E5C (//@src/fragments/credits/fragment66_code.c).
  */
 extern void Font_SetEnvColor(s32,s32,s32,s32,s32); void func_8004972C(s32 a0,s32 a1,s32 a2,s32 a3){Font_SetEnvColor(0,a0,a1,a2,a3);}
 
 void Font_SetEnvColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    func_80046CA8(D_80126F50, arg0, arg1, arg2, arg3, arg4);
+    Font_PushEnvColor(D_80126F50, arg0, arg1, arg2, arg3, arg4);
 }
 
-extern u8 *D_80126F50; void func_800497C0(void) { func_80046C18(D_80126F50); }
+extern u8 *D_80126F50; void func_800497C0(void) { Font_PopEnvColor(D_80126F50); }
 
 extern void Font_SetPrimColorMode(s32, s32, s32, s32, s32);
-void func_800497E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void Font_SetPrimColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Font_SetPrimColorMode(0, arg0, arg1, arg2, arg3);
 }
 
 /**
- * Public wrapper: sets the primitive color on the active font state via func_80046E64 (mode, r, g, b, a). func_800497E4 passes mode 0.
- * Called by 4 functions: func_800497E4 in //@src/47580.c; func_81802690, func_81802754 in //@src/fragments/menu_ui_support/; func_82E00E5C in //@src/fragments/credits/.
+ * Public wrapper: sets the primitive color on the active font state via Font_PushPrimColor (mode, r, g, b, a). Font_SetPrimColor passes mode 0.
+ * Called by 4 functions: Font_SetPrimColor in //@src/47580.c; func_81802690, func_81802754 in //@src/fragments/menu_ui_support/; func_82E00E5C in //@src/fragments/credits/.
  */
 void Font_SetPrimColorMode(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    func_80046E64(D_80126F50, arg0, arg1, arg2, arg3, arg4);
+    Font_PushPrimColor(D_80126F50, arg0, arg1, arg2, arg3, arg4);
 }
 
-extern u8 *D_80126F50; void func_80049878(void) { func_80046DD4(D_80126F50); }
+extern u8 *D_80126F50; void func_80049878(void) { Font_PopPrimColor(D_80126F50); }
 
-void func_8004989C(s32 arg0) {
+void Font_SetLineHeight(s32 arg0) {
     Font_StateSetLineHeight(D_80126F50, arg0);
 }
 
-void func_800498C4(void) {
+void Font_ResetDrawState(void) {
     s32 color;
     s32 i;
     u8 flags;
@@ -1518,7 +1518,7 @@ void func_800498C4(void) {
     gSPDisplayList(D_800D0510++, D_80094FB8);
 }
 
-void func_800499EC(void) {
+void Font_DrawQueuedItems(void) {
     s32 i;
     struct FontItemGroup *group;
     struct FontQueuedItem **link;
@@ -1538,7 +1538,7 @@ void func_800499EC(void) {
                         callback(group, node);
                     }
                     if (node->flags & 2) {
-                        func_8004D19C(node->x, node->y, (s32)group->asset, 0, 0);
+                        Texture_Draw(node->x, node->y, (s32)group->asset, 0, 0);
                     }
                 }
                 link = &(*link)->next;
@@ -1558,7 +1558,7 @@ void Font_EnableTwoCycleTexturing(void) {
 
 extern u8 D_80095040[]; void Font_DisableTwoCycleTexturing(void) { D_80126F50[0x7A] &= 0xFFFC; gSPDisplayList(D_800D0510++, D_80095040); }
 
-void func_80049BDC(void) {
+void Font_ResetPrimColorStack(void) {
     s32 color;
 
     D_80126F50[0x7D] = 0;
@@ -1569,7 +1569,7 @@ void func_80049BDC(void) {
 
 void Font_EndTexturedTextRendering(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_80095098; }
 
-void func_80049C70(s32 *first, s32 *second, u8 *text) {
+void Text_GetFaceTagArgs(s32 *first, s32 *second, u8 *text) {
     u8 *cursor;
     s32 character;
 
@@ -1605,7 +1605,7 @@ void func_80049C70(s32 *first, s32 *second, u8 *text) {
     }
 }
 
-void func_80049D9C(u8 *first, u8 *second, u8 *third, u8 *text) {
+void Text_GetIconTagArgs(u8 *first, u8 *second, u8 *third, u8 *text) {
     u8 *cursor;
     s32 character;
 

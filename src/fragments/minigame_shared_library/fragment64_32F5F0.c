@@ -10,13 +10,13 @@ void func_87F0C980(void) {
     *(s32 *)(D_87F15B90 + 4) = 0;
     *(s32 *)(D_87F15B90 + 0x10) = 0;
     *(s32 *)(D_87F15B90 + 0x14) = 0;
-    func_8004C8C0(0x1B9);
+    ResourceManager_LoadTextureFile(0x1B9);
 }
 
 void func_87F0C9D0(s32 arg0) {
     if (*(s32 *)(D_87F15B90 + 0x10) != 0 && arg0 == 0) {
         (*(s32 *)(D_87F15B90 + 0))++;
-        *(s32 *)(D_87F15B90 + 4) = func_8003570C() % 100;
+        *(s32 *)(D_87F15B90 + 4) = Math_NextLcg() % 100;
     }
 }
 
@@ -34,8 +34,8 @@ void func_87F0CA68(s32 arg0, void *arg1, u8 *arg2) {
     if (arg0 >= 100) {
         arg0 %= 100;
     }
-    func_8004D19C(arg1, arg2, func_8004C990(441, D_87F112B0[arg0 / 10]), 0, 0);
-    func_8004D19C((u8 *)arg1 + 10, arg2, func_8004C990(441, D_87F112B0[arg0 % 10]), 0, 0);
+    Texture_Draw(arg1, arg2, ResourceManager_GetTexture(441, D_87F112B0[arg0 / 10]), 0, 0);
+    Texture_Draw((u8 *)arg1 + 10, arg2, ResourceManager_GetTexture(441, D_87F112B0[arg0 % 10]), 0, 0);
 }
 
 void func_87F0CB24(void) {
@@ -63,7 +63,7 @@ void func_87F0CB68(void) {
     s32 y;
     s32 seconds;
     if ((*( s32 *)(D_87F15B90 + 20))) {
-        s32 rate=func_80001FF0();
+        s32 rate=Display_GetRefreshRate();
         f64 maximum=D_87F11730;
         time=((f64)(*( u32 *)(D_87F15B90 + 4)) + (f64)(*( u32 *)(D_87F15B90 + 0))*100.0)/(rate*0.5);
         if (time>maximum) time=maximum;
@@ -98,17 +98,17 @@ void func_87F0CB68(void) {
         else icon_x=(s32)((*( f32 *)(D_87F15B90 + 8))-0.5f);
         if ((*( f32 *)(D_87F15B90 + 12))>=0.0f) icon_y=(s32)((*( f32 *)(D_87F15B90 + 12))+0.5f);
         else icon_y=(s32)((*( f32 *)(D_87F15B90 + 12))-0.5f);
-        func_8004D19C(icon_x+142,icon_y+164,func_8004C990(441,10),0,0);
+        Texture_Draw(icon_x+142,icon_y+164,ResourceManager_GetTexture(441,10),0,0);
         if ((*( f32 *)(D_87F15B90 + 8))>=0.0f) icon_x=(s32)((*( f32 *)(D_87F15B90 + 8))+0.5f);
         else icon_x=(s32)((*( f32 *)(D_87F15B90 + 8))-0.5f);
         if ((*( f32 *)(D_87F15B90 + 12))>=0.0f) icon_y=(s32)((*( f32 *)(D_87F15B90 + 12))+0.5f);
         else icon_y=(s32)((*( f32 *)(D_87F15B90 + 12))-0.5f);
-        func_8004D19C(icon_x+171,icon_y+164,func_8004C990(441,11),0,0);
+        Texture_Draw(icon_x+171,icon_y+164,ResourceManager_GetTexture(441,11),0,0);
         if ((*( f32 *)(D_87F15B90 + 8))>=0.0f) icon_x=(s32)((*( f32 *)(D_87F15B90 + 8))+0.5f);
         else icon_x=(s32)((*( f32 *)(D_87F15B90 + 8))-0.5f);
         if ((*( f32 *)(D_87F15B90 + 12))>=0.0f) icon_y=(s32)((*( f32 *)(D_87F15B90 + 12))+0.5f);
         else icon_y=(s32)((*( f32 *)(D_87F15B90 + 12))-0.5f);
-        func_8004D19C(icon_x+96,icon_y+147,func_8004C990(441,12),0,0);
+        Texture_Draw(icon_x+96,icon_y+147,ResourceManager_GetTexture(441,12),0,0);
         gSPDisplayList(D_800D0510++,D_80094F50);
     }
 }

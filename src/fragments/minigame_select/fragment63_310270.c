@@ -88,11 +88,11 @@ void func_87E0CA2C(void *arg0, s32 arg1) {
 }
 
 void func_87E0CB88(void) {
-    func_8004C8C0(0x1B2);
-    func_8004C8C0(0x160);
-    func_8004C8C0(0x1B4);
-    func_8004C8C0(0x161);
-    func_8004C8C0(0x19F);
+    ResourceManager_LoadTextureFile(0x1B2);
+    ResourceManager_LoadTextureFile(0x160);
+    ResourceManager_LoadTextureFile(0x1B4);
+    ResourceManager_LoadTextureFile(0x161);
+    ResourceManager_LoadTextureFile(0x19F);
 }
 
 void func_87E0CBC8(void *arg0) {
@@ -113,8 +113,8 @@ void func_87E0CC18(void *arg0) {
         node = func_87F0AEC0((u8 *)arg0 + 0x10, func_87E0C93C, (void *)0x0F000000, 320, 36, ListSlots_DrawPanel,
                              (u8 *)arg0 + 0x28 + i * 0xEC);
         if (node != NULL) {
-            func_8003F1DC(node + 0x24);
-            func_8003F114(node + 0x24, 0, -1, *(void **)((u8 *)arg0 + 8));
+            ModelRenderer_ClearDisplayObject(node + 0x24);
+            Model_InitDisplayObject(node + 0x24, 0, -1, *(void **)((u8 *)arg0 + 8));
             *(f32 *)(node + 0x5C) = scale;
             *(f32 *)(node + 0x58) = scale;
             *(f32 *)(node + 0x54) = scale;
@@ -420,7 +420,7 @@ s32 func_87E0D7D8(u8 *arg0) {
     }
     *(s32 *)(arg0 + 0x400) = 0;
     *(s32 *)(arg0 + 0x3FC) = 0;
-    *(s32 *)(arg0 + 0x404) = (func_8003570C() % 9) + 8;
+    *(s32 *)(arg0 + 0x404) = (Math_NextLcg() % 9) + 8;
     return ret;
 }
 
@@ -466,7 +466,7 @@ void func_87E0D8EC(u8 *arg0) {
         *(s32 *)(arg0 + 0x400) = 0;
         *(s32 *)(arg0 + 0x3FC) = 0;
     }
-    *(s32 *)(arg0 + 0x404) = (func_8003570C() % 9) + 4;
+    *(s32 *)(arg0 + 0x404) = (Math_NextLcg() % 9) + 4;
 }
 
 extern void func_87E134C0(void);
@@ -645,13 +645,13 @@ void func_87E0DE34(void *arg0)
     *((f32 *) (obj + 0x58)) = *((f32 *) (obj + 0x58));
     *((f32 *) (obj + 0x5C)) = *((f32 *) (obj + 0x5C));
     func_87F0AFD0((*((u8 **) (obj + 0x38))) + 4, (f32 *) dst, (f32 *) (&dst[1]), (s16 *) (obj + 0x42));
-    if (((((f32) func_80001FF0()) / 60.0f) * 20.0f) >= 0.0f)
+    if (((((f32) Display_GetRefreshRate()) / 60.0f) * 20.0f) >= 0.0f)
     {
-      slot = (s32) (((((f32) func_80001FF0()) / 60.0f) * 20.0f) + 0.5f);
+      slot = (s32) (((((f32) Display_GetRefreshRate()) / 60.0f) * 20.0f) + 0.5f);
     }
     else
     {
-      slot = (s32) (((((f32) func_80001FF0()) / 60.0f) * 20.0f) - 0.5f);
+      slot = (s32) (((((f32) Display_GetRefreshRate()) / 60.0f) * 20.0f) - 0.5f);
     }
     func_87F0B1A4((*((u8 **) (obj + 0x38))) + 4, (f32 *) dst, ((((-160.0f) + ((f32) (((*((s32 *) entry)) * 0x1B) + 0x2B))) + 12.0f) * (*((f32 *) (s2 + 0x54)))) + (*((f32 *) (s2 + 0x48))), *((f32 *) (s2 + 0x4C)), *((f32 *) (s2 + 0x50)), slot, 0);
   }
@@ -666,10 +666,10 @@ s32 func_87E0E110(void *arg0) {
     if ((*(s8 *)(*(u8 **)((u8 *)arg0 + 4) + 0x218D) == *(s32 *)((u8 *)arg0 + 0x3F8)) && (*(s32 *)((u8 *)arg0 + 0x3DC) == 0)) {
         sp24 = 1;
     } else {
-        if ((((f32)func_80001FF0() / 60.0f) * 20.0f) >= 0.0f) {
-            temp = (s32)((((f32)func_80001FF0() / 60.0f) * 20.0f) + 0.5f);
+        if ((((f32)Display_GetRefreshRate() / 60.0f) * 20.0f) >= 0.0f) {
+            temp = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 20.0f) + 0.5f);
         } else {
-            temp = (s32)((((f32)func_80001FF0() / 60.0f) * 20.0f) - 0.5f);
+            temp = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 20.0f) - 0.5f);
         }
 
         if (temp + 1 < *(s32 *)((u8 *)arg0 + 0x3FC)) {
@@ -754,15 +754,15 @@ void func_87E0E3EC(u8 *arg0) {
                     *(f32 *)(node + 0x58) = *(f32 *)(node + 0x58);
                     *(f32 *)(node + 0x5C) = *(f32 *)(node + 0x5C);
                     func_87F0AFD0(*(u8 **)(node + 0x38) + 4, (f32 *)(node + 0x48), (f32 *)(node + 0x54), (s16 *)(node + 0x42));
-                    if ((((f32)func_80001FF0() / 60.0f) * 20.0f) >= 0.0f) {
-                        frame = (s32)((((f32)func_80001FF0() / 60.0f) * 20.0f) + 0.5f);
+                    if ((((f32)Display_GetRefreshRate() / 60.0f) * 20.0f) >= 0.0f) {
+                        frame = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 20.0f) + 0.5f);
                     } else {
-                        frame = (s32)((((f32)func_80001FF0() / 60.0f) * 20.0f) - 0.5f);
+                        frame = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 20.0f) - 0.5f);
                     }
-                    if ((((f32)func_80001FF0() / 60.0f) * (f32)(i * 2)) >= 0.0f) {
-                        offset = (s32)((((f32)func_80001FF0() / 60.0f) * (f32)(i * 2)) + 0.5f);
+                    if ((((f32)Display_GetRefreshRate() / 60.0f) * (f32)(i * 2)) >= 0.0f) {
+                        offset = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * (f32)(i * 2)) + 0.5f);
                     } else {
-                        offset = (s32)((((f32)func_80001FF0() / 60.0f) * (f32)(i * 2)) - 0.5f);
+                        offset = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * (f32)(i * 2)) - 0.5f);
                     }
                     func_87F0B1A4(*(u8 **)(node + 0x38) + 4, (f32 *)(node + 0x48),
                         (((-160.0f + (f32)(record->count * 0x1B + 0x2B)) + 12.0f) * *(f32 *)(entry + 0x54)) + *(f32 *)(entry + 0x48),
@@ -798,10 +798,10 @@ s32 func_87E0E714(u8 *arg0) {
     if ((M2C_FIELD(arg0, s32 *, 0x3F8) == 0) && (M2C_FIELD(arg0, s32 *, 0x3DC) == 0)) {
         sp24 = 1;
     } else {
-        if ((((f32) func_80001FF0() / 60.0f) * 20.0f) >= 0.0f) {
-            var_v1 = (s32) ((((f32) func_80001FF0() / 60.0f) * 20.0f) + 0.5f);
+        if ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) >= 0.0f) {
+            var_v1 = (s32) ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) + 0.5f);
         } else {
-            var_v1 = (s32) ((((f32) func_80001FF0() / 60.0f) * 20.0f) - 0.5f);
+            var_v1 = (s32) ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) - 0.5f);
         }
         if ((var_v1 + 1) < M2C_FIELD(arg0, s32 *, 0x3FC)) {
             temp_v0 = M2C_FIELD(arg0, s32 *, 0x3F8);
@@ -924,19 +924,19 @@ void ListSlots_DrawPanel(void *context) {
     gDPSetRenderMode(D_800D0510++, G_RM_CLD_SURF, G_RM_CLD_SURF2);
     gDPSetCombine(D_800D0510++, 0x377E6E, 0x11FCF279);
     gDPSetPrimColor(D_800D0510++, 0, 0, 0, 0, 0, 0);
-    func_8004D19C(5, 5, func_8004C990(434, entry->resource), 0, 0);
+    Texture_Draw(5, 5, ResourceManager_GetTexture(434, entry->resource), 0, 0);
     func_87F0D600(func_87E0167C(), entry->index, 5, 5, 1.0f, 1.0f);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetTextureFilter(D_800D0510++, G_TF_POINT);
     gDPSetRenderMode(D_800D0510++, G_RM_CLD_SURF, G_RM_CLD_SURF2);
     if ((entry->record->flags << 17) >> 31) {
-        func_8004D19C(13, 0, func_8004C990(436, 0), 0, 0);
+        Texture_Draw(13, 0, ResourceManager_GetTexture(436, 0), 0, 0);
     }
     gDPPipeSync(D_800D0510++);
     slot = entry->slots;
     for (i = 0; i < 9; i++, slot++) {
         if (slot->flags & 8) {
-            func_8004D1FC((u8 *)func_8004C990(352, D_87E1A494[5]));
+            Texture_LoadBlock((u8 *)ResourceManager_GetTexture(352, D_87E1A494[5]));
             gDPSetCombine(D_800D0510++, 0xFFD3FF, 0xFFA6FF7F);
             gDPSetEnvColor(D_800D0510++, 0, 0, 0, 64);
             GfxRect_DrawTextured((s16)(i * 27 + 43), 6, 24, 24, 0, 0, 1024, 1024, 0);
@@ -958,7 +958,7 @@ void ListSlots_DrawPanel(void *context) {
             } else {
                 slot->color.channels.a = 255;
             }
-            func_8004D1FC((u8 *)func_8004C990(352, D_87E1A494[frame]));
+            Texture_LoadBlock((u8 *)ResourceManager_GetTexture(352, D_87E1A494[frame]));
             gDPSetCombine(D_800D0510++, 0x50D2A1, 0xFFA7FFFF);
             gDPSetEnvColor(D_800D0510++, slot->color.channels.r, slot->color.channels.g, slot->color.channels.b, slot->color.channels.a);
             GfxRect_DrawTextured((s16)(i * 27 + 43), 6, 24, 24, 0, 0, 1024, 1024, 0);
@@ -968,10 +968,10 @@ void ListSlots_DrawPanel(void *context) {
     gDPSetRenderMode(D_800D0510++, G_RM_CLD_SURF, G_RM_CLD_SURF2);
     gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFEF379);
     gDPSetEnvColor(D_800D0510++, entry->color.channels.r, entry->color.channels.g, entry->color.channels.b, entry->color.channels.a);
-    func_8004D19C(286, 6, func_8004C990(353, 0), 0, 0);
+    Texture_Draw(286, 6, ResourceManager_GetTexture(353, 0), 0, 0);
     gDPPipeSync(D_800D0510++);
     gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF279);
-    func_8004D19C(294, 10, func_8004C990(415, entry->record->count), 0, 0);
+    Texture_Draw(294, 10, ResourceManager_GetTexture(415, entry->record->count), 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 

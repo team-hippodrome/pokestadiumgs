@@ -12,11 +12,11 @@
 
 
 void func_889033A0(void *arg0) {
-    func_800498C4();
-    func_800496A4((*(s32 *)((u8 *)(arg0) + (0x10))), (*(s16 *)((u8 *)(arg0) + (0x14))));
-    func_8004989C(0x1A);
+    Font_ResetDrawState();
+    Font_SetActive((*(s32 *)((u8 *)(arg0) + (0x10))), (*(s16 *)((u8 *)(arg0) + (0x14))));
+    Font_SetLineHeight(0x1A);
     Font_DrawAlignedText((*(s16 *)((u8 *)(arg0) + (0))), (*(s16 *)((u8 *)(arg0) + (2))), (*(s32 *)((u8 *)(arg0) + (4))), *(*(s32 **)((u8 *)(arg0) + (8))));
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 typedef struct LabPCChoiceDialog {
@@ -32,12 +32,12 @@ extern void Input_SetRepeatController(s32);
 
 
 void LabPC_DrawSelectableTextList(void *parent, LabPCTextList *list) {
-    u8 height = func_800472B8(list->font);
+    u8 height = Font_GetHeight(list->font);
 
-    func_800498C4();
-    func_800496A4(list->font, list->spacing_x);
+    Font_ResetDrawState();
+    Font_SetActive(list->font, list->spacing_x);
     func_88002820(list->x,list->y,list->align,list->strings,list->count,list->spacing_y,&list->mask);
-    func_800499EC();
+    Font_DrawQueuedItems();
     func_880009A8(*(s32 *)((u8 *)parent + 44),
         *(s16 *)((u8 *)parent + 12) + list->left,
         *(s16 *)((u8 *)parent + 14) + list->top + list->selected * (height + list->spacing_y), list->width, height, 8, 6);
@@ -47,7 +47,7 @@ void LabPC_InitTwoChoiceDialog(LabPCChoiceDialog *dialog) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        dialog->strings[i] = func_8004C874(69, i);
+        dialog->strings[i] = Text_GetString(69, i);
     }
     func_88002AA8((u8 *)&dialog->layout,0,dialog->strings,2,8,1,6,15,16,13,16,0,0,D_88006020);
     dialog->result = 0;
@@ -64,8 +64,8 @@ void func_889035A0(void *arg0, u8 *arg1, s16 arg2, s16 arg3) {
 
 
 
-extern s32 func_80048E30(u8 *,s32,s32,const char *,s32);
-extern s32 func_80049290(s32,s32,const char *);
+extern s32 Font_DrawString(u8 *,s32,s32,const char *,s32);
+extern s32 Font_MeasureString(s32,s32,const char *);
 void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
     u32 i;
     const char *header;
@@ -77,50 +77,50 @@ void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
     u8 value;
     u8 move;
 
-    header = func_8004C874(69, 2);
+    header = Text_GetString(69, 2);
     gSPDisplayList(D_800D0510++, D_80094DE0);
     func_880008B0(pane->x + 354, pane->y + 269, 157);
-    func_800498C4();
+    Font_ResetDrawState();
     func_880006BC(&D_88005FA0);
-    func_800496A4(8, 1);
+    Font_SetActive(8, 1);
     y = pane->y + 165;
     for (i = 0; i < pane->count; i++, y += 26) {
         move = pane->pokemon[i + 2];
-        func_880006E0(func_88000510(&color, move == 252 ? 0 : func_80062D98(move)));
-        names[i] = move == 252 ? func_8004C874(69, 19) : (const char *)func_80062CE0(move);
-        func_80048E30(D_8800687C, pane->x + 354, y, names[i], 1);
+        func_880006E0(func_88000510(&color, move == 252 ? 0 : Move_GetType(move)));
+        names[i] = move == 252 ? Text_GetString(69, 19) : (const char *)Move_GetName(move);
+        Font_DrawString(D_8800687C, pane->x + 354, y, names[i], 1);
     }
     func_880006E0(&D_88005FA0);
-    func_800496A4(4, 0);
+    Font_SetActive(4, 0);
     x = pane->x + 354;
     y = pane->y + 277;
-    func_80048E30(D_8800687C, x, y, header, 1);
+    Font_DrawString(D_8800687C, x, y, header, 1);
     move = pane->pokemon[pane->selected + 2];
     if (move != 252) {
-        value = func_80062D5C(move);
+        value = Move_GetPower(move);
         y += 20;
         if (value == 0 || value == 1) {
-            func_800495F8(x, y, 0, D_88904170, func_8004C874(69, 3), func_8004C874(69, 5));
+            Font_PrintfAligned(x, y, 0, D_88904170, Text_GetString(69, 3), Text_GetString(69, 5));
         } else {
-            func_800495F8(x, y, 0, D_88904178, func_8004C874(69, 3), value);
+            Font_PrintfAligned(x, y, 0, D_88904178, Text_GetString(69, 3), value);
         }
         y += 20;
-        func_800495F8(x, y, 0, D_88904180, func_8004C874(69, 4),
-            (s32)((func_80062DD4(move) * 100) / 255.0f +
-                (0.0f < (func_80062DD4(move) * 100) / 255.0f ? 0.5f : -0.5f)));
-        type = func_80062D98(move);
+        Font_PrintfAligned(x, y, 0, D_88904180, Text_GetString(69, 4),
+            (s32)((Move_GetAccuracy(move) * 100) / 255.0f +
+                (0.0f < (Move_GetAccuracy(move) * 100) / 255.0f ? 0.5f : -0.5f)));
+        type = Move_GetType(move);
         func_880006E0(func_88000510(&color, type));
     }
-    func_80048E30(D_8800687C, x + *(s8 *)(D_8800687C + 120) + func_80049290(0, *(s8 *)(D_8800687C + 120), header), pane->y + 277,
-        (const char *)func_80063270(move == 252 ? 19 : type), 1);
+    Font_DrawString(D_8800687C, x + *(s8 *)(D_8800687C + 120) + Font_MeasureString(0, *(s8 *)(D_8800687C + 120), header), pane->y + 277,
+        (const char *)Type_GetName(move == 252 ? 19 : type), 1);
     func_88002BA0(255,255,255);
-    func_8004D334(239,0);
-    func_8004D40C(1);
+    TextureFont_Begin(239,0);
+    TextureFont_SetSpacing(1);
     y = pane->y + 171;
     for (i = 0; i < pane->count; i++, y += 26) {
         if (pane->pokemon[i + 2] != 252) {
-            func_8004D5B8(pane->x + 494, y, 0, D_88904188,
-                func_80062EB0(pane->pokemon[i + 2], pane->pokemon[i + 24]) & 63);
+            TextureFont_Printf(pane->x + 494, y, 0, D_88904188,
+                Move_GetMaxPp(pane->pokemon[i + 2], pane->pokemon[i + 24]) & 63);
         }
     }
     func_880009A8(*(s32 *)(pane->window + 44), pane->x + 354,

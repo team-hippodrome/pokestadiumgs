@@ -38,7 +38,7 @@ void func_88230FF4(void) {
     // Same func_88230D80 outputs as LabPC_DrawMoveFieldValue.
     //@src/fragments/31/fragment31_1A60F0.c
     func_88230D80(&half, &alpha);
-    func_800496A4(4, 1);
+    Font_SetActive(4, 1);
     if (half < D_8800EF58) {
         func_88217DA8(D_882349C0->x, D_882349C0->y, D_882349C0->unk_00[0], D_882349C0->unk_00[1], alpha);
     } else {

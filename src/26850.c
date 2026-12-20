@@ -2,7 +2,7 @@
 #include "26850.h"
 
 
-void func_80025C50(u32 arg0) {
+void Audio_SetSoundMode(u32 arg0) {
     if (arg0 < 5U) {
         if (arg0 == 4) {
             D_80090B90 = 1;
@@ -13,11 +13,11 @@ void func_80025C50(u32 arg0) {
     }
 }
 
-s32 func_80025C9C(void) {
+s32 Audio_PreNMI(void) {
     return AudioThread_PreNMIInternal();
 }
 
-void func_80025CBC(s32 arg0) {
+void Audio_FadeOutAll(s32 arg0) {
     s32 temp_s0;
 
     func_8002B1A0();
@@ -32,7 +32,7 @@ void func_80025CBC(s32 arg0) {
     D_80090B9C = 0;
 }
 
-s32 func_80025D44(void) {
+s32 Audio_GetPlayingNoteCount(void) {
     return AudioThread_GetEnabledNotesCount();
 }
 

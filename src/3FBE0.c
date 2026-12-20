@@ -10,11 +10,11 @@ void ModelRenderer_InitDisplayRoots(void) {
     GeoNode_CreateContainer(0, D_80126438);
 }
 
-void func_8003F018(s32 arg0) {
-    func_8003F03C(arg0, D_80126420);
+void ModelRenderer_AttachDisplayObject(s32 arg0) {
+    ModelRenderer_AttachDisplayObjectTo(arg0, D_80126420);
 }
 
-void func_8003F03C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
+void ModelRenderer_AttachDisplayObjectTo(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)(u32)arg0;
 
     GeoNode_CreateModelPart(NULL, (void *) arg0, -1, &D_800948D0, &D_800948DC, (S1_Vec3f *) D_800948E4);
@@ -30,7 +30,7 @@ void ModelRenderer_AttachSecondaryDisplayObject(void *arg0) {
     obj->unk_000.unk_01 &= ~1;
 }
 
-void func_8003F114(S1_unk_D_86002F58_004_000 *node, s16 animation, s16 model, void *data) {
+void Model_InitDisplayObject(S1_unk_D_86002F58_004_000 *node, s16 animation, s16 model, void *data) {
     func_80038F8C(node, data);
     MtxF_Identity( (f32 *)&node->unk_060);
     node->animType = animation;
@@ -54,7 +54,7 @@ void func_8003F114(S1_unk_D_86002F58_004_000 *node, s16 animation, s16 model, vo
     func_8006D430((s32)node);
 }
 
-void func_8003F1DC(S1_unk_D_86002F58_004_000 *arg0) {
+void ModelRenderer_ClearDisplayObject(S1_unk_D_86002F58_004_000 *arg0) {
     func_8006D438();
     arg0->unk_000.unk_0C = NULL;
     arg0->unk_000.unk_01 = (u8) (arg0->unk_000.unk_01 & 0xFFFE);
@@ -94,8 +94,8 @@ s32 ModelAnim_SetResourceAnimation(SceneLoadContext *resource, S1_unk_D_86002F58
             s32 format;
             format = func_80042ADC((u8 *)bank);
             if (format >= 0) {
-                func_800422B4(resource, format, *(u16 *)bank, ((SceneAnimationTransfer *)bank->transformTracks)[animation].second);
-                func_80042968(resource);
+                PokeIcon_RequestAnimationLoad(resource, format, *(u16 *)bank, ((SceneAnimationTransfer *)bank->transformTracks)[animation].second);
+                PokeIcon_WaitAnimationLoad(resource);
             }
         }
         ModelAnim_BindTransformCurve(object, (s16)animation, resource->loadedCurve, 0x10000);
@@ -148,11 +148,11 @@ void *func_8003F54C(S1_unk_D_86002F58_004_000 *arg0) {
     return result;
 }
 
-/* mkdraft:func_8003F5AC begin */
+/* mkdraft:Model_ComputeNicknameColorVariant begin */
 extern char *func_80060F68(char *arg0, char *arg1);
 
 
-ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *arg1) {
+ColorAdjustment *Model_ComputeNicknameColorVariant(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *arg1) {
     char sp50[0x10];
     char sp40[0x10];
     ColorAdjustment sp3C;
@@ -187,15 +187,15 @@ ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *ar
     *arg0 = sp3C;
     return arg0;
 }
-/* mkdraft:func_8003F5AC end */
+/* mkdraft:Model_ComputeNicknameColorVariant end */
 
 /* mkdraft:func_8003F6E0 begin */
 extern char *func_80060F68(char *arg0, char *arg1);
 
 
-// The same icon tint as func_8003F5AC, with the species given separately: Transform (func_8412B1D4) recolours the
+// The same icon tint as Model_ComputeNicknameColorVariant, with the species given separately: Transform (func_8412B1D4) recolours the
 // user's form with the target's species and the user's own nickname and trainer. Returns the struct by value like
-// func_8003F5AC (IDO passed the result through a hidden pointer in a0; was typed SizeResult).
+// Model_ComputeNicknameColorVariant (IDO passed the result through a hidden pointer in a0; was typed SizeResult).
 SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
 {
     char speciesName[16];
@@ -246,7 +246,7 @@ void func_8003F864(SceneBackgroundRequest *arg0) { arg0->flags = (u8)(arg0->flag
 
 void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
     if (!(request->flags & 0x40) && (request->flags & 0x80)) {
-        func_800421E0(request->context, request->source, request->background);
+        PokeIcon_RequestBackgroundLoad(request->context, request->source, request->background);
         request->flags |= 0x40;
         request->flags &= ~0x10;
         if (request->flags & 0x20) {
@@ -258,14 +258,14 @@ void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
 }
 
 void func_8003F904(SceneBackgroundRequest *arg0) {
-    if (func_80042808(arg0->context)) {
+    if (PokeIcon_PollBackgroundLoad(arg0->context)) {
         arg0->background = (s32)arg0->context->loadedBackground, arg0->flags = (arg0->flags & ~0xE0), arg0->flags |= 0x10;
     }
 }
 
 /*
  * Returns value % 9. Used as a model variant index for entity kind 0xEB by func_8003F970 (same file).
- * Called by func_8003F970 (same file) and func_8004C8C0 (//@src/4CC20.c, through an extern declaration).
+ * Called by func_8003F970 (same file) and ResourceManager_LoadTextureFile (//@src/4CC20.c, through an extern declaration).
  */
 s32 func_8003F954(u16 value) { return value % 9; }
 

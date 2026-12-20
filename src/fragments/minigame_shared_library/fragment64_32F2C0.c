@@ -21,7 +21,7 @@ void func_87F0C650(void *arg0) {
     state->second = 0;
     state->active = 0;
     state->pending = 0;
-    func_8004C8C0(0x139);
+    ResourceManager_LoadTextureFile(0x139);
     func_8004C4B0(0x16);
 }
 
@@ -34,7 +34,7 @@ void func_87F0C694(void *arg0, s32 arg1) {
     };
     struct State *state = arg0;
     state->first = 0;
-    state->second = (func_80001FF0() * arg1) / 2;
+    state->second = (Display_GetRefreshRate() * arg1) / 2;
     state->active = 1;
     state->pending = 0;
 }
@@ -64,22 +64,22 @@ void func_87F0C7B0(FadeTimer* unused) {
     const char* text;
     s32 width;
     if (func_800061EC() == 0) {
-        text = (const char*)func_8004C874(0x16, 0);
-        width = func_80049148(2, 0, text);
+        text = (const char*)Text_GetString(0x16, 0);
+        width = Font_MeasureTextExtent(2, 0, text);
         scrollPosition = scrollPosition - 1;
         if (scrollPosition < -width) scrollPosition = scrollPosition + width + 0x3C;
-        func_800498C4();
-        func_800496A4(2, 0);
+        Font_ResetDrawState();
+        Font_SetActive(2, 0);
         func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_800495BC(scrollPosition, 0xAA, text);
-        func_800495BC(width + scrollPosition + 0x3C, 0xAA, text);
-        func_800499EC();
+        Font_Printf(scrollPosition, 0xAA, text);
+        Font_Printf(width + scrollPosition + 0x3C, 0xAA, text);
+        Font_DrawQueuedItems();
     }
 }
 void func_87F0C88C(FadeTimer* timer) {
     if ((*(u32*)((u8*)timer + 8) >> 31)) {
         gSPDisplayList(D_800D0510++, D_80094E38);
-        func_8004D19C(0xC7, 0xB6, func_8004C990(0x139, 0), 0, 0);
+        Texture_Draw(0xC7, 0xB6, ResourceManager_GetTexture(0x139, 0), 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
         func_87F0C7B0(timer);
     }

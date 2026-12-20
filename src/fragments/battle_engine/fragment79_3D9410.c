@@ -124,7 +124,7 @@ Gfx* AuxiliaryEffect_Draw(s16 slot, Gfx* gfx) {
     }
 
     billboard_matrix = &fixed_matrix;
-    func_80070DEC(float_matrix, D_80094908->unk_60.mtxf.mf);
+    MtxF_TransposeRotation(float_matrix, D_80094908->unk_60.mtxf.mf);
     guMtxF2L(float_matrix, &fixed_matrix);
 
     node = &effect->unk_004[0];

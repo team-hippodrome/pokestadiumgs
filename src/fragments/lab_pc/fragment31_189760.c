@@ -16,7 +16,7 @@
 
 extern void func_8821CE40(s32);
 extern s32 func_8821BA34(u16, void *);
-extern void *func_8004C874(s32, s32);
+extern void *Text_GetString(s32, s32);
 
 void func_882164E0(void) {
     Util_Free(D_88234564);
@@ -38,9 +38,9 @@ extern u8 D_8823474D;
 
 struct MemPool3A00;
 extern s32 func_8004C4B0(s32);
-extern s32 func_8004C8C0(u16);
-extern s32 func_8004C990(s32, s32);
-extern s32 func_80049290(s32, s32, const char *);
+extern s32 ResourceManager_LoadTextureFile(u16);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern s32 Font_MeasureString(s32, s32, const char *);
 extern void func_882011E0(void *);
 extern void StorageList_Initialize(struct MemPool3A00 *);
 extern void func_88A00D0C(void *);
@@ -62,36 +62,36 @@ void func_88216544(void) {
     main_pool_push_state(0x4C495354);
     pool = (struct MemPool3A00 *)(u32)mem_pool_try_init(0x20000, 0);
     D_88234740 = mem_pool_alloc(pool, 0x130);
-    func_8004C8C0(0xC0);
-    func_8004C8C0(0xF3);
-    D_88234740->unk_9C = func_8004C990(0xBF, 1);
-    D_88234740->unk_A0 = func_8004C990(0xC0, 0);
-    D_88234740->unk_A4 = func_8004C990(0xBF, 0);
-    D_88234740->unk_A8 = func_8004C990(0xF3, 0);
-    func_8004C8C0(0x1C);
-    D_882345CC = func_8004C990(0x1C, 1);
-    D_882345D0 = func_8004C990(0x1C, 0);
+    ResourceManager_LoadTextureFile(0xC0);
+    ResourceManager_LoadTextureFile(0xF3);
+    D_88234740->unk_9C = ResourceManager_GetTexture(0xBF, 1);
+    D_88234740->unk_A0 = ResourceManager_GetTexture(0xC0, 0);
+    D_88234740->unk_A4 = ResourceManager_GetTexture(0xBF, 0);
+    D_88234740->unk_A8 = ResourceManager_GetTexture(0xF3, 0);
+    ResourceManager_LoadTextureFile(0x1C);
+    D_882345CC = ResourceManager_GetTexture(0x1C, 1);
+    D_882345D0 = ResourceManager_GetTexture(0x1C, 0);
     func_8004C4B0(0x25);
-    D_88234740->unk_24 = (s32)func_8004C874(0xD, 0x18);
-    D_88234740->unk_28 = (s32)func_8004C874(0xD, 0x19);
-    D_88234740->unk_2C = (s32)func_8004C874(0x25, 4);
-    D_88234740->unk_30 = (s32)func_8004C874(0xD, 0x12);
-    D_88234740->unk_34 = (s32)func_8004C874(0xD, 0x13);
-    D_88234740->unk_40 = (s32)func_8004C874(0xD, 0x1A);
-    D_88234740->unk_44 = (s32)func_8004C874(0xD, 2);
-    D_88234740->unk_48 = (s32)func_8004C874(0xD, 3);
-    D_88234740->unk_4C = (s32)func_8004C874(0xD, 4);
-    D_88234740->unk_50 = (s32)func_8004C874(0xD, 6);
-    D_88234740->unk_54 = (s32)func_8004C874(0xD, 7);
-    D_88234740->unk_58 = (s32)func_8004C874(0xD, 5);
+    D_88234740->unk_24 = (s32)Text_GetString(0xD, 0x18);
+    D_88234740->unk_28 = (s32)Text_GetString(0xD, 0x19);
+    D_88234740->unk_2C = (s32)Text_GetString(0x25, 4);
+    D_88234740->unk_30 = (s32)Text_GetString(0xD, 0x12);
+    D_88234740->unk_34 = (s32)Text_GetString(0xD, 0x13);
+    D_88234740->unk_40 = (s32)Text_GetString(0xD, 0x1A);
+    D_88234740->unk_44 = (s32)Text_GetString(0xD, 2);
+    D_88234740->unk_48 = (s32)Text_GetString(0xD, 3);
+    D_88234740->unk_4C = (s32)Text_GetString(0xD, 4);
+    D_88234740->unk_50 = (s32)Text_GetString(0xD, 6);
+    D_88234740->unk_54 = (s32)Text_GetString(0xD, 7);
+    D_88234740->unk_58 = (s32)Text_GetString(0xD, 5);
     for (i = 0; i != 4; i++) {
-        *(s32 *)((u8 *)D_88234740 + i * 4 + 0x5C) = (s32)func_8004C874(0x25, i + 5);
+        *(s32 *)((u8 *)D_88234740 + i * 4 + 0x5C) = (s32)Text_GetString(0x25, i + 5);
     }
-    D_88234740->unk_78 = (s32)func_8004C874(0xD, 9);
-    D_88234740->unk_7C = (s32)func_8004C874(0xD, 0xA);
-    D_88234740->unk_80 = (s32)func_8004C874(0xD, 0x1B);
-    D_88234740->unk_84 = (s32)func_8004C874(0xD, 8);
-    D_88234740->unk_88 = (s32)func_8004C874(0x25, 0x28);
+    D_88234740->unk_78 = (s32)Text_GetString(0xD, 9);
+    D_88234740->unk_7C = (s32)Text_GetString(0xD, 0xA);
+    D_88234740->unk_80 = (s32)Text_GetString(0xD, 0x1B);
+    D_88234740->unk_84 = (s32)Text_GetString(0xD, 8);
+    D_88234740->unk_88 = (s32)Text_GetString(0x25, 0x28);
     func_8004C4B0(9);
     func_8004C4B0(0xB);
     func_8004C4B0(0x45);
@@ -136,21 +136,21 @@ void func_88216544(void) {
     D_889041B8 = 0;
     D_8823474E = 0;
     D_8823474F = 0;
-    D_88234740->unk_94 = func_80049290(4, 1, "9");
-    D_88234740->unk_95 = func_80049290(4, 1, "99");
-    D_88234740->unk_96 = func_80049290(4, 1, "999");
+    D_88234740->unk_94 = Font_MeasureString(4, 1, "9");
+    D_88234740->unk_95 = Font_MeasureString(4, 1, "99");
+    D_88234740->unk_96 = Font_MeasureString(4, 1, "999");
     *(s8 *)(((u8 *)D_88234740) + 0x12C) = 0;
     func_88001C6C(D_88006880, D_88234744, 0xE, 0x93, 0x14, 0xA,
-                  (s32)(480.0f / (f32)func_80001FF0() + ((480.0f / (f32)func_80001FF0() > 0.0f) ? 0.5f : -0.5f)),
+                  (s32)(480.0f / (f32)Display_GetRefreshRate() + ((480.0f / (f32)Display_GetRefreshRate() > 0.0f) ? 0.5f : -0.5f)),
                   0x38, 0x38, 0xF0C, 0x46);
     func_88000288((u8 *)D_88234740 + 0xAC, 0, 0xFF, 0x64, 0,
-                  (s32)((f32)10 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)10 / 60.0f > 0.0f) ? 0.5f : -0.5f)),
+                  (s32)((f32)10 * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32)10 / 60.0f > 0.0f) ? 0.5f : -0.5f)),
                   0,
-                  (s32)((f32)10 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)10 / 60.0f > 0.0f) ? 0.5f : -0.5f)));
+                  (s32)((f32)10 * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32)10 / 60.0f > 0.0f) ? 0.5f : -0.5f)));
     func_88000288((u8 *)D_88234740 + 0xB8, 0, 0xFF, 0, 0,
-                  (s32)((f32)10 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)10 / 60.0f > 0.0f) ? 0.5f : -0.5f)),
+                  (s32)((f32)10 * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32)10 / 60.0f > 0.0f) ? 0.5f : -0.5f)),
                   0,
-                  (s32)((f32)10 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)10 / 60.0f > 0.0f) ? 0.5f : -0.5f)));
+                  (s32)((f32)10 * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32)10 / 60.0f > 0.0f) ? 0.5f : -0.5f)));
     D_8800EF42 = 0x17C;
     D_8800EF44 = 0x11F;
     func_88005B60(0, D_88000E4C, D_88000E4C, D_88000E4C);
@@ -258,7 +258,7 @@ extern void func_88221F54(s8, s8);
 
 extern void func_8822AA9C(void *);
 
-extern s32 func_80063754(u8);
+extern s32 Item_IsMail(u8);
 
 extern s32 func_8800005C(void);
 
@@ -365,25 +365,25 @@ mode0_done:
             idle=(*(s16 *)D_88006880==0 && *(s32 *)(D_88006880+4)==0 && *(s16 *)(D_88006880+34)==0)?one:0; if(idle && (*(u16 *)((u8 *)D_80087200+8)&0x4000)) {func_800226C0(72);func_8822AA9C(NULL);goto mode1_done;}
             idle=(*(s16 *)D_88006880==0 && *(s32 *)(D_88006880+4)==0 && *(s16 *)(D_88006880+34)==0)?one:0; if(idle && (*(u16 *)((u8 *)D_80087200+8)&0x8000)) {
                 if(D_88234740->unk_98==*(s16 *)(D_88006880+8) || (entry[38]&1)) {func_800226C0(73);goto mode1_done;}
-                first=func_80063754(D_882345F4[9]);
-                second=func_80063754(entry[9]);
+                first=Item_IsMail(D_882345F4[9]);
+                second=Item_IsMail(entry[9]);
                 first_kind=(**(u8 ***)D_882345F4)[8];
                 second_kind=(**(u8 ***)entry)[8];
                 if(func_8800005C()==0 && ((first && second_kind==1) || (second && first_kind==1))) {
                     func_800226C0(71);
-                    LabPC_OpenMessageDialog(func_8004C874(31,15),380,287,4,255,170,140,2,1,&D_880068B4,&D_880068B8,(s32 *)func_88903B00,D_88000E4C);
+                    LabPC_OpenMessageDialog(Text_GetString(31,15),380,287,4,255,170,140,2,1,&D_880068B4,&D_880068B8,(s32 *)func_88903B00,D_88000E4C);
                     goto mode1_done;
                 }
                 if(func_8800005C()!=0 && ((first && second_kind!=2) || (second && first_kind!=2))) {
                     func_800226C0(71);
-                    LabPC_OpenMessageDialog(func_8004C874(31,16),380,287,4,255,170,140,2,1,&D_880068B4,&D_880068B8,(s32 *)func_88903B00,D_88000E4C);
+                    LabPC_OpenMessageDialog(Text_GetString(31,16),380,287,4,255,170,140,2,1,&D_880068B4,&D_880068B8,(s32 *)func_88903B00,D_88000E4C);
                     goto mode1_done;
                 }
                 if(func_8800005C()==0 && func_88203FB4()==0 &&
                     ((first_kind==2 && second_kind!=2 && first==0 && second==1) ||
                      (first_kind!=2 && second_kind==2 && first==1 && second==0))) {
                     func_800226C0(71);
-                    LabPC_OpenMessageDialog(func_8004C874(31,17),380,287,4,255,170,140,2,1,&D_880068B4,&D_880068B8,(s32 *)func_88903B00,D_88000E4C);
+                    LabPC_OpenMessageDialog(Text_GetString(31,17),380,287,4,255,170,140,2,1,&D_880068B4,&D_880068B8,(s32 *)func_88903B00,D_88000E4C);
                     goto mode1_done;
                 }
                 request=Util_Malloc(12);
@@ -445,7 +445,7 @@ void func_88217C90(s8 arg0, s16 arg1, s16 arg2) {
     temp_s1 = func_88216E28(1, arg0), var_s0 = func_88216D98(1, arg0);
     temp_s2 = ((s32) M2C_FIELD(D_88234740, u8 *, 0x96) >> 1) + var_s0 + (temp_s1 >> 1);
     if (arg2 < 0) {
-        func_800495F8(temp_s2, arg1 + 2, 2, func_8004C874(0x25, 0x82));
+        Font_PrintfAligned(temp_s2, arg1 + 2, 2, Text_GetString(0x25, 0x82));
         return;
     }
     func_88000EC0((s8 *) &sp48, arg2, 0);
@@ -461,9 +461,9 @@ void func_88217C90(s8 arg0, s16 arg1, s16 arg2) {
     } while (var_s0 >= 0);
 }
 extern void func_880006E0(Color88217F70 *);
-extern s32 func_80049290(s32, s32, const char *);
-extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
-extern void *func_8004C874(s32, s32);
+extern s32 Font_MeasureString(s32, s32, const char *);
+extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
+extern void *Text_GetString(s32, s32);
 void StorageList_DrawCategoryLabel(s16 x, s16 y, u8 category, u8 ordinal, u8 alpha) {
     const char *text;
     if (alpha == 0) return;
@@ -474,14 +474,14 @@ void StorageList_DrawCategoryLabel(s16 x, s16 y, u8 category, u8 ordinal, u8 alp
                      D_88233700[category].b, alpha);
     }
     if (category == 0) {
-        func_80048E30((u8 *)D_8800687C, x + 11, y + 2, (const char *)func_8004C874(37, 9), 1);
+        Font_DrawString((u8 *)D_8800687C, x + 11, y + 2, (const char *)Text_GetString(37, 9), 1);
     } else {
-        text = (const char *)func_8004C874(37, category + 9);
+        text = (const char *)Text_GetString(37, category + 9);
         x += 11;
         y += 2;
-        func_80048E30((u8 *)D_8800687C, x, y, text, 1);
-        x += func_80049290(4, 1, text);
-        x += func_80049290(4, 1, " ");
+        Font_DrawString((u8 *)D_8800687C, x, y, text, 1);
+        x += Font_MeasureString(4, 1, text);
+        x += Font_MeasureString(4, 1, " ");
         if (ordinal + 1 >= 10) {
             func_80049628(x, y, 49);
             func_80049628(x + ((u8 *)D_88234740)[148], y, ordinal + 39);
@@ -499,13 +499,13 @@ void func_88217F70(s16 x, s16 y, u8 move, u8 alpha) {
     if (alpha == 0 || move == 0) {
         return;
     }
-    func_88000510(&color, move == 252 ? 0 : func_80062D98(move));
+    func_88000510(&color, move == 252 ? 0 : Move_GetType(move));
     if (alpha == 255) {
         func_880006E0(&color);
     } else {
         func_8004972C(color.red, color.green, color.blue, alpha);
     }
-    func_80048E30((u8 *)D_8800687C, x + 5, y + 2, (const char *)(move == 252 ? func_8004C874(0x45, 0x13) : func_80062CE0(move)), 1);
+    Font_DrawString((u8 *)D_8800687C, x + 5, y + 2, (const char *)(move == 252 ? Text_GetString(0x45, 0x13) : Move_GetName(move)), 1);
 }
 
 s32 func_88218064(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
@@ -537,17 +537,17 @@ void func_882180C4(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
 }
 
 s16 Envelope_Advance(void *);
-s32 func_80049668(s32);
-s32 func_8004D19C(s32, s32, s32, s32, s32);
-s32 func_8004D1FC(void *);
+s32 Font_SetLetterSpacing(s32);
+s32 Texture_Draw(s32, s32, s32, s32, s32);
+s32 Texture_LoadBlock(void *);
 s32 func_8004D27C(void *, s32, s32);
-s32 func_8004D334(s32, s32);
-void func_8004D40C(s32);
-void func_8004D5B8(s32, s32, s32, void *, ...);
-void * func_800635E0(u8);
-u8 func_8006397C(u8);
-u8 func_800639C0(u8);
-s32 func_8006456C(s32);
+s32 TextureFont_Begin(s32, s32);
+void TextureFont_SetSpacing(s32);
+void TextureFont_Printf(s32, s32, s32, void *, ...);
+void * Item_GetName(u8);
+u8 Pokemon_GetType1(u8);
+u8 Pokemon_GetType2(u8);
+s32 Pokemon_IsShinyDvs(s32);
 u8 func_8006461C(u8);
 void func_880006BC(void *);
 void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
@@ -579,8 +579,8 @@ extern u16 D_88234758;
 extern u8 D_88233B6C, D_88233B6D, D_88233B6E, D_88233B6F, D_88233B70, D_88233B71, D_88233B72, D_88233B73, D_88233B74, D_88233B75, D_88233B76, D_88233B77;
 #define FILLCOLS(a, b, c) ((((c) >> 2) & 0x3E) | (((a) << 8) & 0xF800) | (((b) << 3) & 0x7C0) | 1)
 #define FILLCOLD(k) (((D_88233B60[(k)] << 8) & 0xF800) | ((D_88233B60[(k) + 1] << 3) & 0x7C0) | ((D_88233B60[(k) + 2] >> 2) & 0x3E) | 1)
-#define RND(W) ((s32)(func_8004CA10(D_8800ECC4) * 1024.0f / (W) + ((func_8004CA10(D_8800ECC4) * 1024.0f / (W)) > 0.0f ? 0.5f : -0.5f)))
-#define RND2(W) ((s32)(1024.0f * func_8004CA10(D_8800ECC4) / (W) + ((func_8004CA10(D_8800ECC4) * 1024.0f / (W)) > 0.0f ? 0.5f : -0.5f)))
+#define RND(W) ((s32)(Texture_GetWidth(D_8800ECC4) * 1024.0f / (W) + ((Texture_GetWidth(D_8800ECC4) * 1024.0f / (W)) > 0.0f ? 0.5f : -0.5f)))
+#define RND2(W) ((s32)(1024.0f * Texture_GetWidth(D_8800ECC4) / (W) + ((Texture_GetWidth(D_8800ECC4) * 1024.0f / (W)) > 0.0f ? 0.5f : -0.5f)))
 #define FILLCOL(c) ((((c)[0] << 8) & 0xF800) | (((c)[1] << 3) & 0x7C0) | (((c)[2] >> 2) & 0x3E) | 1)
 
 #define TRF(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(yh, 0, 12) | (_SHIFTL(G_TEXRECTFLIP, 24, 8) | _SHIFTL(xh, 12, 12))); _g->words.w1 = (_SHIFTL(tile, 24, 3) | _SHIFTL(xl, 12, 12) | _SHIFTL(yl, 0, 12)); gImmp1(pkt, G_RDPHALF_1, (_SHIFTL(s, 16, 16) | _SHIFTL(t, 0, 16))); gImmp1(pkt, G_RDPHALF_2, (_SHIFTL(dsdx, 16, 16) | _SHIFTL(dtdy, 0, 16))); }
@@ -768,7 +768,7 @@ void func_8821811C(void) {
         func_88005C7C();
         if (D_889041B4 != 4) {
             gSPDisplayList(D_800D0510++, D_80094E38);
-            func_8004D1FC(D_8800ECC4);
+            Texture_LoadBlock(D_8800ECC4);
             func_8004D27C(D_8800ECC0, 0x80, 1);
             func_8004D27C(D_8800ECC8, 0x100, 2); func_88002C2C(0xDC, 0xDC, 0xB4); if (D_8823474C != 0 || D_8823474D != 0) {
                 if (D_8823474D != 0) {
@@ -799,13 +799,13 @@ void func_8821811C(void) {
             if (D_8823474C != 0) {
                 s32 w;
 
-                func_8004D19C(0x37, 0x4F, D_8800ECCC, 0, 0);
-                func_8004D1FC((s32)SB->pA4);
-                GfxRect_DrawTextured(0x55, 0x52, SB->pA4[0], SB->pA4[1], -0x10, -0x10, 0x400, 0x400, 0); w = func_80049290(8, 1, func_8004C874(0x25, 1));
+                Texture_Draw(0x37, 0x4F, D_8800ECCC, 0, 0);
+                Texture_LoadBlock((s32)SB->pA4);
+                GfxRect_DrawTextured(0x55, 0x52, SB->pA4[0], SB->pA4[1], -0x10, -0x10, 0x400, 0x400, 0); w = Font_MeasureString(8, 1, Text_GetString(0x25, 1));
                 TRF(D_800D0510++, (w + 0x6A) << 2, 0x56 << 2,
                                         ((u16)SB->pA4[1] + w + 0x6A) << 2,
-                                        ((u16)SB->pA4[0] + 0x56) << 2, 0, 0xFFF0, 0xFFF0, 0x400, 0x400); func_8004D19C((u16)SB->pA4[1] + w + 0x6E, 0x4F, D_8800ECD0, 0, 0);
-            } func_8004D19C(0x37, 0x7F, SB->x9C, 0, 0); func_8004D1FC(D_8800ECFC); func_8004D27C(D_8800ED04, 0x20, 1); func_8004D27C(D_8800ED00, 0x40, 2); func_88000C2C((u16)(((*(s16 *)(D_88006880 + 0xA)) == 0 && (*(s16 *)(D_88006880 + 0x22)) == 0) ? 0 : 1), 0x53, 0x70, 0x63, 0x70, (((*(u16 *)(D_88006880 + 0xC)) - (*(u8 *)(D_88006880 + 0xE))) == (*(s16 *)(D_88006880 + 0xA))) ? 0 : 1, 0x63, 0x1AF, 0x75, 0x1AF); gDPPipeSync(D_800D0510++);
+                                        ((u16)SB->pA4[0] + 0x56) << 2, 0, 0xFFF0, 0xFFF0, 0x400, 0x400); Texture_Draw((u16)SB->pA4[1] + w + 0x6E, 0x4F, D_8800ECD0, 0, 0);
+            } Texture_Draw(0x37, 0x7F, SB->x9C, 0, 0); Texture_LoadBlock(D_8800ECFC); func_8004D27C(D_8800ED04, 0x20, 1); func_8004D27C(D_8800ED00, 0x40, 2); func_88000C2C((u16)(((*(s16 *)(D_88006880 + 0xA)) == 0 && (*(s16 *)(D_88006880 + 0x22)) == 0) ? 0 : 1), 0x53, 0x70, 0x63, 0x70, (((*(u16 *)(D_88006880 + 0xC)) - (*(u8 *)(D_88006880 + 0xE))) == (*(s16 *)(D_88006880 + 0xA))) ? 0 : 1, 0x63, 0x1AF, 0x75, 0x1AF); gDPPipeSync(D_800D0510++);
             switch (D_889041B4) { case 1: case 2:
                 gDPSetEnvColor(D_800D0510++, 100, 100, 100, 255);
                 break;
@@ -821,25 +821,25 @@ void func_8821811C(void) {
                     gDPPipeSync(D_800D0510++);
                     gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255);
                     GW(0xE200001C, 0x504240);
-                    func_8004D19C(0x223, 0x4F, (s32)SB->pA0, 0, 0);
-                    gSPDisplayList(D_800D0510++, D_80094E00); func_8004D19C(0x22B, 0x4F, D_8800ECD8, 0, 0x200000); }
+                    Texture_Draw(0x223, 0x4F, (s32)SB->pA0, 0, 0);
+                    gSPDisplayList(D_800D0510++, D_80094E00); Texture_Draw(0x22B, 0x4F, D_8800ECD8, 0, 0x200000); }
                 if (D_8823474C != 0) {
                     if (D_882347B4 == 0) { gSPDisplayList(D_800D0510++, D_80094E00);
                     }
-                    s0 = func_80049290(8, 1, func_8004C874(0x25, 2)) >> 1;
-                    func_8004D19C(0x172 - s0, 0x4F, D_8800ECE8, 2, 0x200000);
-                    func_8004D19C(s0 + 0x17A, 0x4F, D_8800ECEC, 0, 0x200000);
+                    s0 = Font_MeasureString(8, 1, Text_GetString(0x25, 2)) >> 1;
+                    Texture_Draw(0x172 - s0, 0x4F, D_8800ECE8, 2, 0x200000);
+                    Texture_Draw(s0 + 0x17A, 0x4F, D_8800ECEC, 0, 0x200000);
                 }
             } gSPDisplayList(D_800D0510++, D_80094F50);
         }
-        func_800498C4();
+        Font_ResetDrawState();
         func_880006BC(&D_88005FA0);
         if (D_8823474C != 0) {
-            func_800496A4(8, 1);
-            func_80048E30(D_8800687C, 0x66, 0x51, func_8004C874(0x25, 1), 1); Font_DrawAlignedText(0x176, 0x51, 1, func_8004C874(0x25, 2));
+            Font_SetActive(8, 1);
+            Font_DrawString(D_8800687C, 0x66, 0x51, Text_GetString(0x25, 1), 1); Font_DrawAlignedText(0x176, 0x51, 1, Text_GetString(0x25, 2));
         }
-        func_800496A4(4, 1); if (D_889041B4 != 4) {
-            Font_DrawAlignedText(0x7A, 0x7F, 1, func_8004C874(0x25, 3));
+        Font_SetActive(4, 1); if (D_889041B4 != 4) {
+            Font_DrawAlignedText(0x7A, 0x7F, 1, Text_GetString(0x25, 3));
             s3 = 0xA8; if (D_889041B4 == 3) { func_80006F70(&D_800D0510, 0x30, 0x7D, 0xCD, 0x12E);
             } s4 = SB->widths[D_88234746];
             for (s2 = 0; s2 < D_882338A0[D_88234746]; s2++, s4++) { Font_DrawAlignedText((*s4 >> 1) + s3, 0x7F, 1, SB->vals[D_88234746][s2]);
@@ -869,13 +869,13 @@ void func_8821811C(void) {
                     func_880006E0(&D_88005FA0);
                 } } else {
                 func_880006E0(&D_88005FA0); }
-            func_80049668(1);
-            s6 = y + 2; func_80048E30(D_8800687C, 0x52, s6, func_8004B7A4(s0), 1); switch (D_88234746) { case 0:
+            Font_SetLetterSpacing(1);
+            s6 = y + 2; Font_DrawString(D_8800687C, 0x52, s6, SpeciesModel_GetName(s0), 1); switch (D_88234746) { case 0:
             case 1:
             case 3:
                 func_880006E0(&D_88005FA0);
                 break;
-            case 2: func_80049668(0);
+            case 2: Font_SetLetterSpacing(0);
                 break;
             } s4 = SB->widths[D_88234746];
             for (; s2 < D_882338A0[D_88234746]; s2++, s4++) {
@@ -887,11 +887,11 @@ void func_8821811C(void) {
                     StE4 stE4; s32 z;
 
                     switch (s2) { case 0:
-                        func_80048E30(D_8800687C, s3 + 0xE, s6, s5 + 0x3C, 1);
+                        Font_DrawString(D_8800687C, s3 + 0xE, s6, s5 + 0x3C, 1);
                         break; case 1: if (!(q[0x1E] & 1) && q[0] != 0xFC) {
                             s1 = func_80064474(q[0], *(u16 *)(q + 0x16));
                             if (s1 != 0) {
-                                Font_DrawAlignedText((*s4 >> 1) + s3, s6, 1, func_8004C874(0xD, s1 + 0x1C));
+                                Font_DrawAlignedText((*s4 >> 1) + s3, s6, 1, Text_GetString(0xD, s1 + 0x1C));
                             }
                         } break;
                     case 2: { stE4.x = s3; stE4.y = y;
@@ -904,13 +904,13 @@ void func_8821811C(void) {
                         }
                         if (q[0] == 0xFC) {
                             s1 = 0; } else {
-                            s1 = func_8006397C(q[0]); }
-                        func_880006E0(func_88000510(&col, (s8)s1)); func_80048E30(D_8800687C, s3 + 0x11, s6, (q[0] == 0xFC) ? func_8004C874(0xC, 9) : func_80063270(s1 & 0xFF), 1); break; case 4:
+                            s1 = Pokemon_GetType1(q[0]); }
+                        func_880006E0(func_88000510(&col, (s8)s1)); Font_DrawString(D_8800687C, s3 + 0x11, s6, (q[0] == 0xFC) ? Text_GetString(0xC, 9) : Type_GetName(s1 & 0xFF), 1); break; case 4:
                         if (!(q[0x1E] & 1) && q[0] != 0xFC) {
-                            s1 = func_800639C0(q[0]);
-                            if (s1 != func_8006397C(q[0])) {
+                            s1 = Pokemon_GetType2(q[0]);
+                            if (s1 != Pokemon_GetType1(q[0])) {
                                 func_880006E0(func_88000510(&col, (s8)s1));
-                                func_80048E30(D_8800687C, s3 + 0x11, s6, func_80063270(s1 & 0xFF), 1);
+                                Font_DrawString(D_8800687C, s3 + 0x11, s6, Type_GetName(s1 & 0xFF), 1);
                             } }
                         break;
                     }
@@ -954,23 +954,23 @@ void func_8821811C(void) {
                     break;
                 case 3: switch (s2) {
                     case 1:
-                        { s32 t = (q[0x1E] & 1) ? func_8004C874(0x25, 0x29) : (s32)(q + 0x40); func_80048E30(D_8800687C, s3 + 0xF, s6, t, 1); }
+                        { s32 t = (q[0x1E] & 1) ? Text_GetString(0x25, 0x29) : (s32)(q + 0x40); Font_DrawString(D_8800687C, s3 + 0xF, s6, t, 1); }
                         break; case 2:
                         if (!(q[0x1E] & 1)) { s1 = (u8)(q[0x1C] / 50);
-                            func_880006E0(D_882338A8 + s1 * 3); func_80049668(0); func_80048E30(D_8800687C, s3 + 7, s6, func_8004C874(0x25, s1 + 0x42), 1);
-                            func_80049668(1);
+                            func_880006E0(D_882338A8 + s1 * 3); Font_SetLetterSpacing(0); Font_DrawString(D_8800687C, s3 + 7, s6, Text_GetString(0x25, s1 + 0x42), 1);
+                            Font_SetLetterSpacing(1);
                         }
                         break;
                     case 3:
                         if (!(q[0x1E] & 1) && q[1] != 0 && func_88005CC0(0xE, s5) == 0) {
-                            func_880006E0(&D_88005FA0); func_80048E30(D_8800687C, s3 + 5, s6, func_800635E0(q[1]), 1); }
+                            func_880006E0(&D_88005FA0); Font_DrawString(D_8800687C, s3 + 5, s6, Item_GetName(q[1]), 1); }
                         break;
                     } break;
                 }
                 s3 += *s4;
             }
         }
-        func_88005F08(); func_800499EC();
+        func_88005F08(); Font_DrawQueuedItems();
         gDPPipeSync(D_800D0510++);
         GX(0xE200001C, 0xF0A7008);
         GW(0xE3000C00, 0);
@@ -984,21 +984,21 @@ void func_8821811C(void) {
             Color_SetRGB(&colAC, s0, (s32)(f + (0.0f < f ? 0.5f : -0.5f)) & 0xFF, 0);
             func_8004D27C(D_8800ECF4, 0x40, 1);
             func_8004D27C(D_8800ECF8, 0x80, 2);
-            gDPSetEnvColor(D_800D0510++, s3, s3, 0, 0xFF); y = 0x93 - (*(s16 *)(D_88006880 + 0x22)); for (i = 0, pp = (*(s16 *)(D_88006880 + 0xA)) + (u8 **)D_88234750; i != n; i++, y += 0x14, pp++) { if (!((*pp)[0x26] & 1) && func_8006456C(*(u16 *)(*pp + 0x1E)) != 0) {
-                    func_80044424(0x220, y + 4, *(s16 *)D_8800ECF4, *(s16 *)(D_8800ECF4 + 2), 0, 0, 0x400, 0x400, 0, 1);
+            gDPSetEnvColor(D_800D0510++, s3, s3, 0, 0xFF); y = 0x93 - (*(s16 *)(D_88006880 + 0x22)); for (i = 0, pp = (*(s16 *)(D_88006880 + 0xA)) + (u8 **)D_88234750; i != n; i++, y += 0x14, pp++) { if (!((*pp)[0x26] & 1) && Pokemon_IsShinyDvs(*(u16 *)(*pp + 0x1E)) != 0) {
+                    GfxRect_DrawTexturedTile(0x220, y + 4, *(s16 *)D_8800ECF4, *(s16 *)(D_8800ECF4 + 2), 0, 0, 0x400, 0x400, 0, 1);
                 } } if (D_8800ECF4) { } /* FAKE */ gDPPipeSync(D_800D0510++); GW(0xFC309661, 0x552EFF7F); gDPSetPrimColor(D_800D0510++, 0, 0, 255, 120, 0, 255); y = 0x93 - (*(s16 *)(D_88006880 + 0x22)); for (i = 0, pp = (*(s16 *)(D_88006880 + 0xA)) + (u8 **)D_88234750; i != n; i++, y += 0x14, pp++) { if (!((*pp)[0x26] & 1)) { s32 k = func_8006461C((*pp)[0x28]);
 
                     switch (k) { case 1: case 2: gDPPipeSync(D_800D0510++); if (k == 1) { gDPSetEnvColor(D_800D0510++, colAC.r, colAC.g, colAC.b, 0xFF);
                         } else {
                             gDPSetEnvColor(D_800D0510++, 0, 0, 0, 255);
-                        } func_80044424(0x234, y + 3, *(s16 *)D_8800ECF8, *(s16 *)(D_8800ECF8 + 2), 0, 0, 0x400, 0x400, 0, 2); }
+                        } GfxRect_DrawTexturedTile(0x234, y + 3, *(s16 *)D_8800ECF8, *(s16 *)(D_8800ECF8 + 2), 0, 0, 0x400, 0x400, 0, 2); }
                 } }
             gDPPipeSync(D_800D0510++); GW(0xFC129A25, 0xFF37FFFF);
         }
         gDPPipeSync(D_800D0510++); gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255);
-        func_8004D334(0xEF, 0);
+        TextureFont_Begin(0xEF, 0);
         func_8004D27C((s32)SB->pA8, 0x100, 1);
-        func_8004D40C(1);
+        TextureFont_SetSpacing(1);
         y = 0x93 - (*(s16 *)(D_88006880 + 0x22)); for (i = 0, pp = (*(s16 *)(D_88006880 + 0xA)) + (u8 **)D_88234750; i != n; i++, pp++, y += 0x14) { func_88000EC0(buf1DC, (*(s16 *)(D_88006880 + 0xA)) + i + 1, 1);
             ty = y + 3;
             for (c = 2, s3 = 0x32; c >= 0; c--, s3 += 9) {
@@ -1006,9 +1006,9 @@ void func_8821811C(void) {
             } if (D_88234746 == 3) {
                 if ((*pp)[0x26] & 1) {
                     for (s2 = 0, s3 = 0xAC; s2 != 5; s2++, s3 += 9) {
-                        func_80044424(s3, ty, SB->pA8[0], SB->pA8[1], 0, 0, 0x400, 0x400, 0, 1);
+                        GfxRect_DrawTexturedTile(s3, ty, SB->pA8[0], SB->pA8[1], 0, 0, 0x400, 0x400, 0, 1);
                     }
-                } else { func_8004D5B8(0xAC, y + 3, 0, "%05d", *(u16 *)(*pp + 0xE));
+                } else { TextureFont_Printf(0xAC, y + 3, 0, "%05d", *(u16 *)(*pp + 0xE));
                 }
             }
         }

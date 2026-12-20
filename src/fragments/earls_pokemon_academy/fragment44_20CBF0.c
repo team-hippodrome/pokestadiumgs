@@ -134,7 +134,7 @@ void func_8AF1EAF4(void) {
     *(s16 *)((u8 *)&payload + 0x4A) = 65;
     func_8AF1EA34((u8 *)D_8AF27960, 10, visible, height, 8, 0, 0, 0, 100, 100, 100, 4, 11, &payload);
     if (D_8AF27964 == 1) func_8AF1E980();
-    func_8004C54C(61, func_8004C874(59, D_8AF3779A + 18));
+    func_8004C54C(61, Text_GetString(59, D_8AF3779A + 18));
     *(s16 *)((u8 *)title + 0x32) = 196;
     sel = func_8AF01718(D_8AF2BA90[0], D_8AF3779A);
     flags = D_8AF2BAB0;
@@ -222,7 +222,7 @@ void func_8AF1F038(void) {
     y = *(s16 *)(bytes + 0x36) * *(s32 *)(bytes + 0x50) + *(s32 *)(bytes + 0x60) + *(s32 *)(bytes + 0xC) - 2;
     func_8AC007B8(*(s32 *)(bytes + 8), *(s32 *)(bytes + 0xC), *(s16 *)sub, 260);
     func_8AF02F18(snapshot);
-    func_8004B314(x, y, 88, 68);
+    Ui_DrawGoldCorners(x, y, 88, 68);
     func_8AC00738();
     if (func_8AC0665C((s16 *)&D_8AF39190, *(s16 *)(sub + 0x10)) != 0) {
         func_8AC05F00(D_8AF38DF0);

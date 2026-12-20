@@ -3,7 +3,7 @@
 
 
 /*
- * Empty function. Called by func_80064D28 (//@src/65820.c).
+ * Empty function. Called by Game_ReadInputs (//@src/65820.c).
  */
 void func_80049ED0(void) {
 }

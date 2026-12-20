@@ -157,7 +157,7 @@ void func_8AF1E54C(void) {
         func_8AF1E45C();
     }
     idx = D_8AF27944[D_8AF3779C];
-    func_8004C54C(0x45, func_8004C874(0x3B, idx + 0xEB));
+    func_8004C54C(0x45, Text_GetString(0x3B, idx + 0xEB));
     *(s16 *)((u8 *)title + 0x32) = 0xFD;
     func_8AF1E32C((s16 *)D_8AF38008, idx);
     func_8AF02DA4(D_8AF27940, D_8AF38008);

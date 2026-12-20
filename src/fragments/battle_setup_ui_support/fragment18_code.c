@@ -34,9 +34,9 @@ s32 func_817000A4(void) {
     s32 i;
 
     D_81700DA0 = 0;
-    D_81700DA0 = func_8004C8C0(0x13F);
+    D_81700DA0 = ResourceManager_LoadTextureFile(0x13F);
     if (D_81700DA0 != 0) {
-        func_8004C8C0(0x11C);
+        ResourceManager_LoadTextureFile(0x11C);
         for (i = 0; i < 4; i++) {
             fragment18_main(D_81700DB0 + i * 0x24);
         }
@@ -128,16 +128,16 @@ s32 func_8170031C(u8 *arg0) {
     f32 scale;
 
     innerX = 0;
-    capLeft = func_8004C990(0x13F, 0);
-    capRight = func_8004C990(0x13F, 1);
+    capLeft = ResourceManager_GetTexture(0x13F, 0);
+    capRight = ResourceManager_GetTexture(0x13F, 1);
     mid = NULL;
     if (*(s16 *)(arg0 + 0x10) > 0) {
         switch (*(s16 *)(arg0 + 0x18)) {
         case 1:
-            mid = func_8004C990(0x11C, 0);
+            mid = ResourceManager_GetTexture(0x11C, 0);
             break;
         case 2:
-            mid = func_8004C990(0x11C, 1);
+            mid = ResourceManager_GetTexture(0x11C, 1);
             break;
         }
         scale = (f32)*(s16 *)(arg0 + 0x10) / (f32)(u32)*capLeft;
@@ -167,7 +167,7 @@ s32 func_8170031C(u8 *arg0) {
         }
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetColor(D_800D0510++, G_SETENVCOLOR, _SHIFTL(env[1], 16, 8) | _SHIFTL(env[2], 8, 8) | _SHIFTL(*(s16 *)(arg0 + 0x1A), 0, 8) | _SHIFTL(env[0], 24, 8));
-        func_8004D1FC((u8 *)capLeft);
+        Texture_LoadBlock((u8 *)capLeft);
         GfxRect_DrawTextured(x, *(s16 *)(arg0 + 2), *(s16 *)(arg0 + 0x10), 2, tile, 0, step, 0x400, 0);
         GfxRect_DrawTextured(x, *(s16 *)(arg0 + 2) + 0x10, *(s16 *)(arg0 + 0x10), 2, tile, 0, step, 0x400, 0);
         scale = (f32)*(s16 *)(arg0 + 0x10) / (f32)(u32)*capRight;
@@ -181,25 +181,25 @@ s32 func_8170031C(u8 *arg0) {
         }
         gDPPipeSync(D_800D0510++);
         gDPSetColor(D_800D0510++, G_SETENVCOLOR, _SHIFTL(env[1], 16, 8) | _SHIFTL(env[2], 8, 8) | _SHIFTL(*(s16 *)(arg0 + 0x1A), 0, 8) | _SHIFTL(env[0], 24, 8));
-        func_8004D1FC((u8 *)capRight);
+        Texture_LoadBlock((u8 *)capRight);
         GfxRect_DrawTextured(x, *(s16 *)(arg0 + 2) + 2, *(s16 *)(arg0 + 0x10), 0xE, tile, 0, step, 0x400, 0);
         if (*(s16 *)(arg0 + 0x14) == *(s16 *)(arg0 + 0x10)) {
-            s32 offset = 0xC - func_800472B8(*(s16 *)(arg0 + 6));
+            s32 offset = 0xC - Font_GetHeight(*(s16 *)(arg0 + 6));
 
             if (mid != NULL) {
                 s32 unused1 = 0xE - mid[1];
 
                 gSPDisplayList(D_800D0510++, D_80094E38);
                 gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, *(s16 *)(arg0 + 0x1C));
-                func_8004D19C(innerX, *(s16 *)(arg0 + 2) + unused1, mid, 0, 0);
+                Texture_Draw(innerX, *(s16 *)(arg0 + 2) + unused1, mid, 0, 0);
             }
-            func_800498C4();
-            func_800496A4(*(s16 *)(arg0 + 6), 0);
+            Font_ResetDrawState();
+            Font_SetActive(*(s16 *)(arg0 + 6), 0);
             func_8004972C(0, 0, 0, *(s16 *)(arg0 + 0x1C));
-            func_800495F8(textX + 2, *(s16 *)(arg0 + 2) + offset + 2, alignment, *(s32 *)(arg0 + 8));
+            Font_PrintfAligned(textX + 2, *(s16 *)(arg0 + 2) + offset + 2, alignment, *(s32 *)(arg0 + 8));
             func_8004972C(0xFF, 0xFF, 0xFF, *(s16 *)(arg0 + 0x1C));
-            func_800495F8(textX, *(s16 *)(arg0 + 2) + offset, alignment, *(s32 *)(arg0 + 8));
-            func_800499EC();
+            Font_PrintfAligned(textX, *(s16 *)(arg0 + 2) + offset, alignment, *(s32 *)(arg0 + 8));
+            Font_DrawQueuedItems();
         }
     }
 }
@@ -223,8 +223,8 @@ s32 func_81700908(void)
 // first byte register for the third, which is what the retail code does; six
 // separate u8 stores give the same instructions but a different allocation).
 // The s16 at +0x18 is 0 when arg7 == 0, else 2 for arg3 == 0x10 and 1 otherwise;
-// the two non-zero arms call func_8004C990(0x11C, 1 or 0) and keep its result as a
-// u16 pointer. When arg4 != 0, +0x12 is func_80049148(arg3, 0, arg4) and +0x14 is
+// the two non-zero arms call ResourceManager_GetTexture(0x11C, 1 or 0) and keep its result as a
+// u16 pointer. When arg4 != 0, +0x12 is Font_MeasureTextExtent(arg3, 0, arg4) and +0x14 is
 // that value plus 0x4B, plus *lookup + 2 when lookup is non-NULL; when arg4 == 0,
 // +0x14 is 0. Bit 0 of the u16 at +0x0C is always set, and bit 1 of it as well
 // when arg0 is odd.
@@ -258,16 +258,16 @@ s32 func_81700974(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5,
             if (arg7 != 0) {
                 if (arg3 == 0x10) {
                     *((s16 *) (new_var + 0x18)) = 2;
-                    lookup = (u16 *) func_8004C990(0x11C, 1);
+                    lookup = (u16 *) ResourceManager_GetTexture(0x11C, 1);
                 } else {
                     *((s16 *) (new_var + 0x18)) = 1;
-                    lookup = (u16 *) func_8004C990(0x11C, 0);
+                    lookup = (u16 *) ResourceManager_GetTexture(0x11C, 0);
                 }
             } else {
                 *((s16 *) (entry + 0x18)) = 0;
             }
             if (arg4 != 0) {
-                *((s16 *) (new_var + 0x12)) = func_80049148(arg3, 0, arg4);
+                *((s16 *) (new_var + 0x12)) = Font_MeasureTextExtent(arg3, 0, arg4);
                 *((s16 *) (entry + 0x14)) = (*((s16 *) (entry + 0x12))) + 0x4B;
                 if (lookup != 0) {
                     *((s16 *) (entry + 0x14)) += (*lookup) + 2;
@@ -309,7 +309,7 @@ s32 func_81700B8C(s32 arg0, const char *arg1) {
     if (arg0 < 4 && arg1 != NULL) {
         if (entry->text != arg1) {
             entry->text = arg1;
-            entry->width = func_80049148(entry->font, 0, arg1);
+            entry->width = Font_MeasureTextExtent(entry->font, 0, arg1);
             entry->width_with_margin = entry->width + 75;
             result = 1;
         }

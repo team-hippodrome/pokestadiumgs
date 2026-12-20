@@ -123,7 +123,7 @@ void draw_reference_profiler_bars(void) {
 }
 
 
-void func_8000A730(void) {
+void draw_profiler_mode_1(void) {
     s32 i;
     ProfilerFrameDataAC80 *profiler =
         &((ProfilerStateAC80 *)&D_800D0F90)->data[(((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 == 0) ? 2 : ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 - 1];
@@ -154,7 +154,7 @@ void func_8000A730(void) {
     draw_reference_profiler_bars();
 }
 
-void func_8000AA2C(void) {
+void draw_profiler_mode_0(void) {
     s32 i;
     ProfilerFrameDataAC80 *profiler =
         &((ProfilerStateAC80 *)&D_800D0F90)->data[(((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 == 0) ? 2 : ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 - 1];
@@ -238,9 +238,9 @@ void draw_profiler(s32 profiler_mode) {
     gDPFillRectangle(D_800D0510++, ulx, uly, ulx + ulx_off, uly + uly_off);
 
     if (profiler_mode == 0) {
-        func_8000AA2C();
+        draw_profiler_mode_0();
     } else {
-        func_8000A730();
+        draw_profiler_mode_1();
     }
 }
 
@@ -250,7 +250,7 @@ void draw_profiler(s32 profiler_mode) {
 
 // Same code as Pokemon Stadium's print_profiler_metrics (src/profiler.c); GS first
 // prints the OSTime at D_80087E30 as "MAXA" on the line above.
-void func_8000B0F0(void) {
+void print_profiler_metrics(void) {
     // FAKE: pad and pad2 place the spilled profiler pointer and index like the original;
     // diff score 20 without pad and 18 without pad2.
     s32 pad[2];
@@ -284,7 +284,7 @@ void func_8000B28C(void) {
 
 s16 D_80087E30 = 0;
 s16 D_80087E34 = 0;
-u32 func_8000B2A4(s32 arg0) {
+u32 set_get_time_diff(s32 arg0) {
     u32 ret = 0;
     static OSTime sBackupTime = 0ULL;
 

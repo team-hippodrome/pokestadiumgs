@@ -117,13 +117,13 @@ void SceneMotion_CreateThreeModels(void) {
         result = func_87F025B8((u8 *)D_8620E198 + 466332, 0);
         if (result != 0) {
             model = (u8 *)result + 36;
-            func_8003F1DC(model);
-            func_8003F114(model, 0, -1, *(s32 *)((u8 *)D_8620E198 + 320 + i * 4));
+            ModelRenderer_ClearDisplayObject(model);
+            Model_InitDisplayObject(model, 0, -1, *(s32 *)((u8 *)D_8620E198 + 320 + i * 4));
         }
     }
 }
 
-extern void func_80035A10(f32 *);
+extern void Vec3f_Normalize(f32 *);
 
 void func_862005B4(s32 arg0, s32 arg1, s32 arg2) {
     struct Record {
@@ -142,7 +142,7 @@ void func_862005B4(s32 arg0, s32 arg1, s32 arg2) {
                 (f32 *)(u32)(((u32)(((struct Record *)(u32)arg1)->index1) * 12) + (u32)arg0),
                 (f32 *)(u32)(((u32)(((struct Record *)(u32)arg1)->index2) * 12) + (u32)arg0)
             );
-            func_80035A10(cross);
+            Vec3f_Normalize(cross);
             ((struct Record *)(u32)arg1)->x = cross[0];
             ((struct Record *)(u32)arg1)->y = cross[1];
             ((struct Record *)(u32)arg1)->z = cross[2];
@@ -171,13 +171,13 @@ void func_862006C8(void) {
     }
 }
 
-extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
+extern void GeoCamera_SetEyeAtUp(s32, s32, s32, s32, f32, f32, f32, s32);
 s32 func_86200738(s32 arg0, s32 arg1) {
-    func_80038E14(arg1, (*(s32 *)((u8 *)D_8620E198 + 0x70)), (*(s32 *)((u8 *)D_8620E198 + 0x74)), (*(s32 *)((u8 *)D_8620E198 + 0x78)), (D_8620E198->unk_7C), (*(f32 *)((u8 *)D_8620E198 + 0x80)), (D_8620E198->unk_84), 0);
+    GeoCamera_SetEyeAtUp(arg1, (*(s32 *)((u8 *)D_8620E198 + 0x70)), (*(s32 *)((u8 *)D_8620E198 + 0x74)), (*(s32 *)((u8 *)D_8620E198 + 0x78)), (D_8620E198->unk_7C), (*(f32 *)((u8 *)D_8620E198 + 0x80)), (D_8620E198->unk_84), 0);
     return 1;
 }
 
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
 s32 func_86200794(s32 a, SceneDirectionalLight *p) {
     s16 pad;
     s32 x;
@@ -185,7 +185,7 @@ s32 func_86200794(s32 a, SceneDirectionalLight *p) {
     s16 z;
 
     if (a == 2) {
-        func_80037120(
+        Vec3f_CalculateDistanceAngles(
             &D_80094908->unk_60.at,
             &D_80094908->unk_60.eye,
             &x,
@@ -198,14 +198,14 @@ s32 func_86200794(s32 a, SceneDirectionalLight *p) {
     return 0;
 }
 
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
 s32 func_862007FC(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
         arg1->pitch = (s16)(-DEG_TO_BINANG(45) - sp26);
         arg1->yaw = (s16)(sp24 + DEG_TO_BINANG(135));
     }
@@ -331,7 +331,7 @@ void func_86200C30(s32 baseAddr, void *objv, void *triv, s32 *count, f32 *arg4) 
         d[1] = -tf[1];
         d[2] = -tf[2];
     } else {
-        func_80035A10(d);
+        Vec3f_Normalize(d);
     }
     p[0] = node[0] - KA * d[0];
     p[1] = node[1] - KA * d[1];
@@ -433,7 +433,7 @@ void func_862014B8(s32 arg0, s32 arg1) {
     if (arg0 == 5) {
         gDPPipeSync(D_800D0510++);
         gSPSegment(D_800D0510++, 0xF,
-                   func_8004CA60((u8 *)func_8004C990(0x133, 0)));
+                   Texture_GetData((u8 *)ResourceManager_GetTexture(0x133, 0)));
         gDPSetEnvColor(D_800D0510++, 0, 0, 0, 0x80);
         gSPDisplayList(D_800D0510++, D_86209350);
         GeoRender_ApplyMaterialState();
@@ -446,8 +446,8 @@ s32 func_8620157C(s32 arg0) {
     result = func_87F025B8((u8 *)D_8620E198 + 0xED88, (void *)func_8620148C);
     if (result != NULL) {
         ptr = (u8 *)result + 0x24;
-        func_8003F1DC(ptr);
-        func_8003F114(ptr, 0, -1, *(s32 *)((u8 *)D_8620E198 + 0x13C));
+        ModelRenderer_ClearDisplayObject(ptr);
+        Model_InitDisplayObject(ptr, 0, -1, *(s32 *)((u8 *)D_8620E198 + 0x13C));
         scale = *(f32 *)((u8 *)arg0 + 0x34) * (*(f32 *)((u8 *)D_8620E198 + 0x64) * 0.75f);
         *(f32 *)((u8 *)result + 0x5C) = scale;
         *(f32 *)((u8 *)result + 0x58) = scale;
@@ -490,11 +490,11 @@ void func_8620169C(void) {
     for (i = 0; i < 4; i++) {
         ((unk_func_8620169C *)D_8620E198)->order[i] = i;
     }
-    count = func_8003570C() % 11;
+    count = Math_NextLcg() % 11;
     for (i = 0; i < count; i++) {
-        func_8003570C(); // Draw discarded.
-        first = func_8003570C() & 3;
-        second = func_8003570C() & 3;
+        Math_NextLcg(); // Draw discarded.
+        first = Math_NextLcg() & 3;
+        second = Math_NextLcg() & 3;
         value = ((unk_func_8620169C *)D_8620E198)->order[first];
         ((unk_func_8620169C *)D_8620E198)->order[first] = ((unk_func_8620169C *)D_8620E198)->order[second];
         ((unk_func_8620169C *)D_8620E198)->order[second] = value;
@@ -553,7 +553,7 @@ void func_862017F8(void *arg0) {
             for (i = 0; i != 4; i++) {
                 if (index == *(u8 *)((u8 *)D_8620E198 + i * 0x18 + 0x73BD2)) {
                     entry = (u8 *)D_8620E198 + i * 0x18 + 0x73BC0;
-                    func_80027A28(0xBF02, (u8)i);
+                    Audio_PlayObjectSound(0xBF02, (u8)i);
                 }
             }
             D_87F119DC->unk_0C |= 0x10000000;
@@ -738,8 +738,8 @@ void func_86201E70(s32 arg0) {
             *(s32 *)(child + 0x30) = arg0;
             *(f32 *)(child + 0x48) = 0.0f;
             *(Vec3f *)(child + 0x3C) = *(Vec3f *)((u8 *)data + 0x48);
-            func_8003F1DC((u8 *)data + 0x24);
-            func_8003F114((u8 *)data + 0x24, 0, -1, value);
+            ModelRenderer_ClearDisplayObject((u8 *)data + 0x24);
+            Model_InitDisplayObject((u8 *)data + 0x24, 0, -1, value);
             *(u8 *)((u8 *)data + 0x26) |= 0x10;
         }
     }
@@ -776,9 +776,9 @@ void func_8620218C(void *a0, void *a1) {
                     p.y = *(f32 *)(arg1 + 0x14) - *(f32 *)(arg0 + 0x14);
                     p.z = *(f32 *)(arg1 + 0x18) - *(f32 *)(arg0 + 0x18);
                     if (dist == 0.0f) {
-                        n.x = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
-                        n.y = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
-                        n.z = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
+                        n.x = 2.0f * ((f32)Math_NextLcg() / 4294967296.0f) - 1.0f;
+                        n.y = 2.0f * ((f32)Math_NextLcg() / 4294967296.0f) - 1.0f;
+                        n.z = 2.0f * ((f32)Math_NextLcg() / 4294967296.0f) - 1.0f;
                         if (n.x == 0.0f && n.y == 0.0f && n.z == 0.0f) {
                             n.x = 1.0f;
                         }
@@ -787,7 +787,7 @@ void func_8620218C(void *a0, void *a1) {
                         n.y = dy;
                         n.z = dz;
                     }
-                    func_80035A10((f32 *)&n);
+                    Vec3f_Normalize((f32 *)&n);
                     k = (p.x * n.x + p.y * n.y + p.z * n.z) * 0.1f;
                     a->vel[0] += n.x * k;
                     a->vel[1] += n.y * k;
@@ -856,7 +856,7 @@ void func_862025E0(void) {
 // at +0x2182 of the object at D_8620E198 + 0xF4, and 0x20000000 otherwise; this function
 // counts the four 24-byte records at D_8620E198 + 0x73BBC that carry 0x20000000, selects a
 // 16-byte table from D_862090A8..D_862090B4 by the byte at +0x2181 of the same object,
-// shuffles the table with 256 exchanges indexed by func_8003570C() % count, and then writes
+// shuffles the table with 256 exchanges indexed by Math_NextLcg() % count, and then writes
 // table[count++] to word +0xC of each counted record in slot order.
 //!bug: the switch has no default. A selector outside 0..3 leaves src uninitialized, so the
 // 16-byte copy below reads whatever that frame slot holds.
@@ -903,8 +903,8 @@ void func_862026C8(void) {
 
     if (count > 0) {
         for (i = 0; i != 0x100; i++) {
-            a = func_8003570C() % count;
-            b = func_8003570C() % count;
+            a = Math_NextLcg() % count;
+            b = Math_NextLcg() % count;
             t = table[a];
             table[a] = table[b];
             table[b] = t;
@@ -929,7 +929,7 @@ void func_862026C8(void) {
 // carry the 0x20000000 bit. The signed halfword at slot +0x10 is copied from
 // D_86208F28 + 0x3C, and the byte at slot +0x16 starts as the slot's own index; the first
 // and last of those bytes are then exchanged, and when the byte at +0x60 is nonzero they
-// are exchanged up to 40 more times in pairs picked by func_8003570C.
+// are exchanged up to 40 more times in pairs picked by Math_NextLcg.
 
 void func_862028F0(void) {
     s32 slot;
@@ -953,11 +953,11 @@ void func_862028F0(void) {
     *((u8 *)(((u8 *)D_8620E198) + 0x73BD2)) = 3;
     *((u8 *)(((u8 *)D_8620E198) + 0x73C1A)) = 0;
     if ((*((u8 *)(((u8 *)D_8620E198) + 0x60))) != 0) {
-        swap_count = func_8003570C() % 41;
+        swap_count = Math_NextLcg() % 41;
         for (slot = 0; slot < swap_count; slot++) {
-            func_8003570C();
-            first_slot = func_8003570C() & 3;
-            second_slot = func_8003570C() & 3;
+            Math_NextLcg();
+            first_slot = Math_NextLcg() & 3;
+            second_slot = Math_NextLcg() & 3;
             first_record = ((u8 *)D_8620E198) + (first_slot * 24) + 0x73BBC;
             second_record = ((u8 *)D_8620E198) + (second_slot * 24) + 0x73BBC;
             swap_value = first_record[0x16];
@@ -985,7 +985,7 @@ void func_86202AC4(void) {
     s32 i;
     u8 *ptr;
 
-    func_80035700(osGetTime());
+    Math_SeedLcg(osGetTime());
     ptr = (u8 *)D_8620E198 + 0x188;
     for (i = 0; i < 0x80; i++) {
         func_87F026E8((u8 *)D_8620E198 + 0x174, ptr);
@@ -1002,32 +1002,32 @@ void func_86202AC4(void) {
     *(s32 *)((u8 *)D_8620E198 + 0x48) = 1;
     *(s32 *)((u8 *)D_8620E198 + 0x73BB0) = 0;
     func_8620169C();
-    ((unk_func_86202AC4 *)D_8620E198)->unk73BAC = (func_80001FF0() >> 1) * 60;
+    ((unk_func_86202AC4 *)D_8620E198)->unk73BAC = (Display_GetRefreshRate() >> 1) * 60;
     func_862028F0();
     func_87F0C094((u8 *)D_8620E198 + 0x70, 56.0f, 47.0f, 56.0f, 2708.0f, -0x23E1, 0x2000);
 }
 
 // Initializes the scene parameters at the start of D_8620E198: clears bit 0x80 of the byte at
-// 0xE4, then stores constants. Values divided by func_80001FF0 (refresh rate, 50 PAL / 60
+// 0xE4, then stores constants. Values divided by Display_GetRefreshRate (refresh rate, 50 PAL / 60
 // NTSC; //@src/dp_intro.c) are per-second amounts converted to per-frame. The float at 0x30
 // is 0.97 at 60 Hz and 0.963 otherwise.
 // FAKE: the float fields set to zero are assigned integer 0; with 0.0f IDO keeps the zero in
 // a saved float register and adds a stack frame; diff score 1562 without it.
 void func_86202C14(void) {
     *(u8 *)((u8 *)D_8620E198 + 0xE4) &= ~0x80;
-    *(f32 *)((u8 *)D_8620E198 + 0x0) = -120.0f / func_80001FF0();
-    *(f32 *)((u8 *)D_8620E198 + 0x8) = 0.0f / func_80001FF0();
-    *(f32 *)((u8 *)D_8620E198 + 0x4) = -6000.0f / func_80001FF0();
+    *(f32 *)((u8 *)D_8620E198 + 0x0) = -120.0f / Display_GetRefreshRate();
+    *(f32 *)((u8 *)D_8620E198 + 0x8) = 0.0f / Display_GetRefreshRate();
+    *(f32 *)((u8 *)D_8620E198 + 0x4) = -6000.0f / Display_GetRefreshRate();
     *(f32 *)((u8 *)D_8620E198 + 0xC) = 0.6f;
     *(f32 *)((u8 *)D_8620E198 + 0x14) = 1.0f;
     *(f32 *)((u8 *)D_8620E198 + 0x10) = 0;
-    *(f32 *)((u8 *)D_8620E198 + 0x18) = 660.0f / func_80001FF0();
+    *(f32 *)((u8 *)D_8620E198 + 0x18) = 660.0f / Display_GetRefreshRate();
     *(f32 *)((u8 *)D_8620E198 + 0x20) = 9999.99f;
     *(f32 *)((u8 *)D_8620E198 + 0x1C) = 0;
     *(s32 *)((u8 *)D_8620E198 + 0x48) = 1;
     *(s32 *)((u8 *)D_8620E198 + 0x50) = 128;
     *(s32 *)((u8 *)D_8620E198 + 0x4C) = 0;
-    if (func_80001FF0() == 60) {
+    if (Display_GetRefreshRate() == 60) {
         *(f32 *)((u8 *)D_8620E198 + 0x30) = 0.97f;
     } else {
         *(f32 *)((u8 *)D_8620E198 + 0x30) = 0.963f;
@@ -1037,7 +1037,7 @@ void func_86202C14(void) {
     *(s32 *)((u8 *)D_8620E198 + 0x3C) = 3;
     *(s32 *)((u8 *)D_8620E198 + 0x44) = 10;
     *(s32 *)((u8 *)D_8620E198 + 0x40) = 1;
-    *(f32 *)((u8 *)D_8620E198 + 0x24) = 2700.0f / func_80001FF0();
+    *(f32 *)((u8 *)D_8620E198 + 0x24) = 2700.0f / Display_GetRefreshRate();
     *(f32 *)((u8 *)D_8620E198 + 0x2C) = 1000.0f;
     *(f32 *)((u8 *)D_8620E198 + 0x28) = 0;
     *(s32 *)((u8 *)D_8620E198 + 0x54) = 2;
@@ -1099,19 +1099,19 @@ func_87F01F34(*(void **)(((u8 *)D_8620E198)+244));
 func_87F00030();
 func_87F0455C();
 func_86202C14();
-func_8004DDF4(155);
-func_8004DDF4(153);
+ModelLibrary_Load(155);
+ModelLibrary_Load(153);
 func_87F0C094(((u8 *)D_8620E198)+112,56.0f,47.0f,56.0f,2708.0f,-9185,8192);
 pool=(s32)MainPool_AllocState(main_pool_get_available(),0);
 *(void **)(((u8 *)D_8620E198)+240)=func_80040E80(pool,D_86208038);
-*(void **)(((u8 *)D_8620E198)+300)=func_8004DF38(pool,153,0);
-*(void **)(((u8 *)D_8620E198)+304)=func_8004DF38(pool,153,1);
-*(void **)(((u8 *)D_8620E198)+308)=func_8004DF38(pool,153,2);
-*(void **)(((u8 *)D_8620E198)+312)=func_8004DF38(pool,153,3);
+*(void **)(((u8 *)D_8620E198)+300)=ModelLibrary_BuildModel(pool,153,0);
+*(void **)(((u8 *)D_8620E198)+304)=ModelLibrary_BuildModel(pool,153,1);
+*(void **)(((u8 *)D_8620E198)+308)=ModelLibrary_BuildModel(pool,153,2);
+*(void **)(((u8 *)D_8620E198)+312)=ModelLibrary_BuildModel(pool,153,3);
 *(void **)(((u8 *)D_8620E198)+316)=func_80040E80(pool,D_862093B8);
-*(void **)(((u8 *)D_8620E198)+320)=func_8004DF38(pool,155,0);
-*(void **)(((u8 *)D_8620E198)+324)=func_8004DF38(pool,155,1);
-*(void **)(((u8 *)D_8620E198)+328)=func_8004DF38(pool,155,2);
+*(void **)(((u8 *)D_8620E198)+320)=ModelLibrary_BuildModel(pool,155,0);
+*(void **)(((u8 *)D_8620E198)+324)=ModelLibrary_BuildModel(pool,155,1);
+*(void **)(((u8 *)D_8620E198)+328)=ModelLibrary_BuildModel(pool,155,2);
 for(i=0;i<4;i++) ((unk_func_86202E94 *)D_8620E198)->unk_72254[i]=MainPool_AllocAligned(pool,*(s32 *)(D_8620DF60+i*12+8)*48,8);
 MainPool_FinalizeAllocation(pool);
 ModelRenderer_InitDisplayRoots();
@@ -1168,7 +1168,7 @@ func_87F00688();
 }
 
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void func_87F0C358(void *, s32, f32, f32, f32, f32, f32, f32);
 
 // Entry in the array at D+0x728BC; the flag word sits at +0xC and consecutive
@@ -1202,7 +1202,7 @@ s32 func_8620392C(void) {
             *(s32 *)record &= ~0x40000000;
         }
     }
-    func_800225C4(0x28);
+    Audio_FadeOutMusic(0x28);
     func_87F0C358((u8 *)D_8620E198 + 0x70, 0x3C, -282.8427124f, 0.0f, -282.8427124f,
                   1400.0f, -45.0f,
                   *(s16 *)((u8 *)D_8620E198 + 0x8E) * 0.005493247882f);
@@ -1362,8 +1362,8 @@ void func_862040AC(void) {
     Gfx *g;
     if (*(u8 *)((u8 *)*(void **)((u8 *)D_8620E198 + 0xF4) + 0x2180) != 4) {
     gSPDisplayList(D_800D0510++, D_80094E38);
-        p = (u16 *)func_8004C990(0x1B2, *((u8 *)D_8620E198 + 0x73CB8));
-        func_8004D1FC(p);
+        p = (u16 *)ResourceManager_GetTexture(0x1B2, *((u8 *)D_8620E198 + 0x73CB8));
+        Texture_LoadBlock(p);
         scale = 0.8f;
         xa = (f32)p[0] * scale;
         if (xa > 0.0f) { bx = 0.5f; } else { bx = -0.5f; }
@@ -1371,8 +1371,8 @@ void func_862040AC(void) {
         if (ya > 0.0f) { by = 0.5f; } else { by = -0.5f; }
 
         func_80044270(0x1C, 0x10, (s16)(s32)(bx + xa), (s16)(s32)(by + ya), 0, 0, 0x500, 0x500, 0);
-        p = (u16 *)func_8004C990(0x1B2, *((u8 *)D_8620E198 + 0x73CB9));
-        func_8004D1FC(p);
+        p = (u16 *)ResourceManager_GetTexture(0x1B2, *((u8 *)D_8620E198 + 0x73CB9));
+        Texture_LoadBlock(p);
 
         xa = (f32)p[0] * scale;
         if (xa > 0.0f) { bx = 0.5f; } else { bx = -0.5f; }
@@ -1380,8 +1380,8 @@ void func_862040AC(void) {
         if (ya > 0.0f) { by = 0.5f; } else { by = -0.5f; }
 
         func_80044270(0x61, 0x10, (s16)(s32)(bx + xa), (s16)(s32)(by + ya), 0, 0, 0x500, 0x500, 0);
-        p = (u16 *)func_8004C990(0x1B2, *((u8 *)D_8620E198 + 0x73CBA));
-        func_8004D1FC(p);
+        p = (u16 *)ResourceManager_GetTexture(0x1B2, *((u8 *)D_8620E198 + 0x73CBA));
+        Texture_LoadBlock(p);
 
         xa = (f32)p[0] * scale;
         if (xa > 0.0f) { bx = 0.5f; } else { bx = -0.5f; }
@@ -1389,8 +1389,8 @@ void func_862040AC(void) {
         if (ya > 0.0f) { by = 0.5f; } else { by = -0.5f; }
 
         func_80044270(0xA6, 0x10, (s16)(s32)(bx + xa), (s16)(s32)(by + ya), 0, 0, 0x500, 0x500, 0);
-        p = (u16 *)func_8004C990(0x1B2, *((u8 *)D_8620E198 + 0x73CBB));
-        func_8004D1FC(p);
+        p = (u16 *)ResourceManager_GetTexture(0x1B2, *((u8 *)D_8620E198 + 0x73CBB));
+        Texture_LoadBlock(p);
 
         xa = (f32)p[0] * scale;
         if (xa > 0.0f) { bx = 0.5f; } else { bx = -0.5f; }
@@ -1408,8 +1408,8 @@ void func_862040AC(void) {
     func_86203F50(*(s32 *)((u8 *)D_8620E198 + 0x73BD8), 0x61, 0x10, 0x0, 0x64, 0x0, 0xC8, 0xFF, 0x9B);
     func_86203F50(*(s32 *)((u8 *)D_8620E198 + 0x73BF0), 0xA6, 0x10, 0x78, 0x0, 0x0, 0xFF, 0xA0, 0xBE);
     func_86203F50(*(s32 *)((u8 *)D_8620E198 + 0x73C08), 0xEB, 0x10, 0xD2, 0x5A, 0x0, 0xFF, 0xFF, 0x8C);
-    first = func_80001FF0();
-    second = func_80001FF0();
+    first = Display_GetRefreshRate();
+    second = Display_GetRefreshRate();
     amount = (*(s32 *)((u8 *)D_8620E198 + 0x73BAC) + (first >> 1) - 1) / (second >> 1);
     gDPSetPrimColor(D_800D0510++, 0, 0, 0xC8, 0xFF, 0x73, 0xFF);
     gDPSetEnvColor(D_800D0510++, 0, 0x46, 0, 0xFF);
@@ -1457,11 +1457,11 @@ void func_862048B0(void) {
         func_87F01D44();
     }
     func_87F0C88C((u8 *)D_8620E198 + 0x120);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern s32 func_87F08208(void *);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void Audio_PlayDefaultSound(s32);
 void func_86204A00(void) {
     s32 temp_v0;
@@ -1472,7 +1472,7 @@ void func_86204A00(void) {
         StageContext_SetClearColor(0xFFFF);
         StageFade_StartFromTransparent(0x14);
         *(s32 *)((u8 *)D_8620E198 + 0xE8) = 2;
-        func_800225C4(0x28);
+        Audio_FadeOutMusic(0x28);
         Audio_PlayDefaultSound(0xCF0B);
         break;
     case 2:
@@ -1500,7 +1500,7 @@ void func_86204A9C(void) {
         ((unk_func_86204A9C *)D_8620E198)->unk73BB0 = 0;
         if (*(s32 *)((u8 *)D_8620E198 + 0x178) < *(s32 *)((u8 *)D_8620E198 + 0x48) &&
             ((unk_func_86204A9C *)D_8620E198)->unk73BAC > 0) {
-            value = *(s32 *)((u8 *)D_8620E198 + 0x48) * (func_8003570C() % 34);
+            value = *(s32 *)((u8 *)D_8620E198 + 0x48) * (Math_NextLcg() % 34);
             if (value >= 81) {
                 func_86201E70(5);
             } else if (value >= 61) {
@@ -1513,8 +1513,8 @@ void func_86204A9C(void) {
         }
     }
     if (*(s32 *)((u8 *)D_8620E198 + 0x54) != 3) {
-        first = func_80001FF0();
-        if ((s32)(*(u32 *)((u8 *)D_8620E198 + 0x48) * ((func_80001FF0() >> 1) * 60 / 3)) < (first >> 1) * 60 - ((unk_func_86204A9C *)D_8620E198)->unk73BAC) {
+        first = Display_GetRefreshRate();
+        if ((s32)(*(u32 *)((u8 *)D_8620E198 + 0x48) * ((Display_GetRefreshRate() >> 1) * 60 / 3)) < (first >> 1) * 60 - ((unk_func_86204A9C *)D_8620E198)->unk73BAC) {
             *(u32 *)((u8 *)D_8620E198 + 0x48) = *(u32 *)((u8 *)D_8620E198 + 0x48) + 1;
         }
     }
@@ -1542,12 +1542,12 @@ void func_86204A9C(void) {
             }
         }
     }
-    if (((unk_func_86204A9C *)D_8620E198)->unk73BAC < (func_80001FF0() >> 1) * 30) {
+    if (((unk_func_86204A9C *)D_8620E198)->unk73BAC < (Display_GetRefreshRate() >> 1) * 30) {
         func_80028118(11);
     }
-    first = func_80001FF0();
-    amount = (((unk_func_86204A9C *)D_8620E198)->unk73BAC + (first >> 1) - 1) / (func_80001FF0() >> 1);
-    if (((unk_func_86204A9C *)D_8620E198)->unk73BAC % (func_80001FF0() >> 1) == 0 && amount < 4) {
+    first = Display_GetRefreshRate();
+    amount = (((unk_func_86204A9C *)D_8620E198)->unk73BAC + (first >> 1) - 1) / (Display_GetRefreshRate() >> 1);
+    if (((unk_func_86204A9C *)D_8620E198)->unk73BAC % (Display_GetRefreshRate() >> 1) == 0 && amount < 4) {
         if (amount == 0) {
             func_800279C4(0xCF06);
         } else {
@@ -1573,7 +1573,7 @@ void func_86204EB8(void) {
 extern s32 func_87F01A40(void);
 extern u32 func_87F006AC(void);
 extern void Audio_PlayDefaultSound(s32);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 void func_86204F20(void) {
     s32 state;
 
@@ -1591,7 +1591,7 @@ void func_86204F20(void) {
         if (func_87F006AC() == 2) {
             *(s32 *)((u8 *)D_8620E198 + 0xE8) = 4;
             Audio_PlayDefaultSound(0x2F01);
-            func_80021ED8(0x2F);
+            Audio_PlayMusic(0x2F);
             return;
         }
         return;
@@ -1689,10 +1689,10 @@ void func_86204FEC(void) {
 extern void func_862048B0();
 extern void func_86204FEC();
 void func_862052A0(void) {
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0xA);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_86204FEC();
         func_862048B0();
     } while ((*(s32 *)((u8 *)(D_8620E198) + (0xE8))) != 8);
@@ -1711,35 +1711,35 @@ s32 func_86205308(s32 arg0, s32 arg1) {
     D_8620E198 = D_8620E1A0;
     *(s32 *)((u8 *)D_8620E198 + 0xF4) = arg1;
     if (*(u8 *)((u8 *)*(s32 *)((u8 *)D_8620E198 + 0xF4) + 0x2180) == 4) {
-        func_80027EE0(4095);
+        Audio_HandleEngineCommand(4095);
     }
     Gfx_InitDisplayListBuffers(0x20000, 0);
     var_v0 = func_800082E0(0, 0, 2, 1, 2, 1);
-    func_8004C09C(295);
+    ResourceManager_Init(295);
     func_87F09EBC((u8 *)D_8620E198 + 0x73C54, *(s32 *)((u8 *)D_8620E198 + 0xF4));
-    func_8004C8C0(307);
-    func_8004C8C0(260);
-    func_8004C8C0(434);
+    ResourceManager_LoadTextureFile(307);
+    ResourceManager_LoadTextureFile(260);
+    ResourceManager_LoadTextureFile(434);
     func_87F06EAC(154, (u8 *)D_8620E198 + 0x73C1C, *(s32 *)((u8 *)D_8620E198 + 0xF4));
-    func_80047588(*(s32 *)((u8 *)D_8620E198 + 0x73C24) | 0x28, 0);
+    Font_Init(*(s32 *)((u8 *)D_8620E198 + 0x73C24) | 0x28, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     // FAKE: both assignments must share one source line; split over two lines diff score 30
     ptr = D_800CE060, end = (u8 *)&D_800CE100;
     do {
-        func_80006148(ptr);
+        Cont_EnableStickAsDpad(ptr);
         ptr += 40;
     } while (ptr != end);
     func_87F061D0();
     func_86202E94();
-    func_80008514(var_v0);
+    StageContext_Activate(var_v0);
     func_862052A0();
-    func_80008574();
-    func_80006158();
+    StageContext_Deactivate();
+    Cont_ResetInputModes();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4D59524D); // 'MYRM'
     func_87F0F480(*(s32 *)((u8 *)D_8620E198 + 0xF4));
-    func_80027EE0(4094);
+    Audio_HandleEngineCommand(4094);
     return *(s32 *)((u8 *)D_8620E198 + 0x73CC0);
 }

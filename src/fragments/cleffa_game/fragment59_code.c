@@ -88,38 +88,38 @@ void *D_8690E19C[13] = {
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
-extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
+extern void GeoCamera_SetEyeAtUp(void *, f32, f32, f32, f32, f32, f32, u16);
 
 s32 GeoCallback_InitCamera(s32 arg0, void *arg1) {
     s16 pad;
     GeoCamera_SetPerspective(arg1, D_8690EB48, 100.0f, 12800.0f);
-    func_80038E14(arg1, 0, (__sinf(D_8690EB40) * D_8690EB3C) + 400.0f + D_8690EB44, __cosf(D_8690EB40) * D_8690EB3C, 0.0f, D_8690EB44, 0.0f, 0);
+    GeoCamera_SetEyeAtUp(arg1, 0, (__sinf(D_8690EB40) * D_8690EB3C) + 400.0f + D_8690EB44, __cosf(D_8690EB40) * D_8690EB3C, 0.0f, D_8690EB44, 0.0f, 0);
     return 1;
 }
 /* mkdraft:GeoCallback_InitCamera end */
 
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
 s32 func_869000D0(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 x;
     s16 y;
     s16 z;
     if (arg0 == 2) {
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
         arg1->pitch = (s16)(y + DEG_TO_BINANG(45));
         arg1->yaw = (s16)(z - DEG_TO_BINANG(45));
     }
     return 0;
 }
 
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
 s32 func_86900138(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 x;
     s16 y;
     s16 z;
     if (arg0 == 2) {
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
         arg1->pitch = (s16)(-DEG_TO_BINANG(45) - y);
         arg1->yaw = (s16)(z + DEG_TO_BINANG(135));
     }
@@ -206,7 +206,7 @@ extern void ModelAnim_SetAnimation(void *, s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void StageContext_SetClearColor(s32);
 extern s32 StageFade_StartFromTransparent(s32);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void Audio_PlayDefaultSound(s32);
 extern void func_869015F0(s32);
 extern void func_800226C0(s32);
@@ -227,7 +227,7 @@ void func_869003C8(void) {
         StageContext_SetClearColor(0xFFFF);
         StageFade_StartFromTransparent(0x14);
         *(s32 *)D_8691AD58 = 2;
-        func_800225C4(0x28);
+        Audio_FadeOutMusic(0x28);
         Audio_PlayDefaultSound(0xCF0B);
         D_8690E11C = 0;
         return;
@@ -315,7 +315,7 @@ s32 func_86900698(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
 #include "color_adjustment.h"
 #include "3FBE0.h"
 #include "44E70.h"
-extern s32 func_80001FF0(void);
+extern s32 Display_GetRefreshRate(void);
 extern void func_87F0C650(u8 *);
 extern void func_87F0C694(u8 *, s32);
 extern s32 main_pool_get_available(void);
@@ -325,13 +325,13 @@ extern s32 func_8004EB58(s32, s32);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern s32 func_87F0AD98(s32, s32, s32);
-extern void func_8004DDF4(s32);
+extern void ModelLibrary_Load(s32);
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 extern void *func_8004DFEC(s32, s32, ColorAdjustment);
 extern s32 func_80041E2C();
 extern s32 func_80041C98(s32);
-extern s32 func_800437B4(s32, s32, s32, s32);
-extern s32 func_8004BA70(s32);
+extern s32 PokeIcon_CreateRenderList(s32, s32, s32, s32);
+extern s32 PokeIcon_LoadPoseTable(s32);
 extern void func_87F024CC(void);
 extern void func_87F01870(s32);
 extern void func_87F01F34(s32);
@@ -339,11 +339,11 @@ extern void func_87F00030(void);
 extern void func_80037E9C(s32, void *);
 extern void func_87F0252C(void *, void *, void *, s32);
 extern void *func_87F025B8(void *, void *);
-extern s32 func_8004C8C0(s32);
-extern s32 func_8004C990(s32, s32);
+extern s32 ResourceManager_LoadTextureFile(s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
 extern s32 func_87F08E3C(s32, s32);
 extern s32 func_87F08DF8(s32, f32, f32, s32);
-extern void func_80037E3C(u8 *, void *, s32);
+extern void GeoNode_SetCallback(u8 *, void *, s32);
 extern void func_8003F3BC(u8 *, s32);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
 extern void func_8003EF60(u8 *);
@@ -361,7 +361,7 @@ extern void func_87F0DB3C(u8 *, s32, u8 *);
 extern void StageFade_StartFromOpaque(s32);
 extern void fragment64_main(s32);
 extern void func_87F00688(void);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern s32 func_869004AC(s32, u8 *);
 extern void *D_8690E124[];
 extern void *D_8690E19C[];
@@ -411,7 +411,7 @@ void func_8690073C(void) {
     f32 y;
     f32 z;
 
-    if (func_80001FF0() == 0x3C) {
+    if (Display_GetRefreshRate() == 0x3C) {
         D_8690F998 = 1;
     } else {
         D_8690F998 = 0;
@@ -447,13 +447,13 @@ void func_8690073C(void) {
             D_8691A438[i] = 1;
             s3 = &D_86919030[i];
             if (func_87F0AD98(*(s32 *)(D_8691AD58 + 0xC), 7, i) != 0) {
-                func_8004DDF4(0xBA);
+                ModelLibrary_Load(0xBA);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 tmp = func_87F0AD50(*(s32 *)(D_8691AD58 + 0xC), 7, i);
                 *s3 = (s32)func_8004DFEC(pool, 0xBA, tmp);
                 MainPool_FinalizeAllocation(pool);
             } else {
-                func_8004DDF4(0x72);
+                ModelLibrary_Load(0x72);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 tmp = func_87F0AD50(*(s32 *)(D_8691AD58 + 0xC), 7, i);
                 *s3 = (s32)func_8004DFEC(pool, 0x72, tmp);
@@ -463,13 +463,13 @@ void func_8690073C(void) {
             D_8691A438[i] = 0;
             s3 = &D_86919030[i];
             if (func_87F0AD98(*(s32 *)(D_8691AD58 + 0xC), 7, i) != 0) {
-                func_8004DDF4(0xCD);
+                ModelLibrary_Load(0xCD);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 tmp = func_87F0AD50(*(s32 *)(D_8691AD58 + 0xC), 7, i);
                 *s3 = (s32)func_8004DFEC(pool, 0xCD, tmp);
                 MainPool_FinalizeAllocation(pool);
             } else {
-                func_8004DDF4(0x77);
+                ModelLibrary_Load(0x77);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 tmp = func_87F0AD50(*(s32 *)(D_8691AD58 + 0xC), 7, i);
                 *s3 = (s32)func_8004DFEC(pool, 0x77, tmp);
@@ -479,8 +479,8 @@ void func_8690073C(void) {
     }
 
     func_80041E2C();
-    D_8690F9E0 = func_800437B4(func_80041C98(1), 3, 0x28, 0x28);
-    D_8690F9E4 = func_8004BA70(1);
+    D_8690F9E0 = PokeIcon_CreateRenderList(func_80041C98(1), 3, 0x28, 0x28);
+    D_8690F9E4 = PokeIcon_LoadPoseTable(1);
     ModelRenderer_InitDisplayRoots();
     func_87F024CC();
     func_87F01870(*(s32 *)(D_8691AD58 + 0xC));
@@ -501,8 +501,8 @@ void func_8690073C(void) {
     *(f32 *)(obj + 0x48) = 0.0f;
     *(f32 *)(obj + 0x4C) = 0.0f;
     *(f32 *)(obj + 0x50) = 0.0f;
-    func_8003F1DC(obj + 0x24);
-    func_8003F114(D_8691ADB8 + 0x24, 0, -1, D_8690FC94);
+    ModelRenderer_ClearDisplayObject(obj + 0x24);
+    Model_InitDisplayObject(D_8691ADB8 + 0x24, 0, -1, D_8690FC94);
 
     obj = func_87F025B8(D_8690FC98, 0);
     D_8691ADB8 = obj;
@@ -512,8 +512,8 @@ void func_8690073C(void) {
     *(f32 *)(obj + 0x54) = 0.1f;
     *(f32 *)(obj + 0x58) = 0.1f;
     *(f32 *)(obj + 0x5C) = 0.1f;
-    func_8003F1DC(obj + 0x24);
-    func_8003F114(D_8691ADB8 + 0x24, 0, -1, D_8690FE3C);
+    ModelRenderer_ClearDisplayObject(obj + 0x24);
+    Model_InitDisplayObject(D_8691ADB8 + 0x24, 0, -1, D_8690FE3C);
 
     obj = func_87F025B8(D_8690FE40, 0);
     D_8691ADB8 = obj;
@@ -523,32 +523,32 @@ void func_8690073C(void) {
     *(f32 *)(obj + 0x54) = 0.1f;
     *(f32 *)(obj + 0x58) = 0.1f;
     *(f32 *)(obj + 0x5C) = 0.1f;
-    func_8003F1DC(obj + 0x24);
-    func_8003F114(D_8691ADB8 + 0x24, 0, -1, D_8690FFE4);
+    ModelRenderer_ClearDisplayObject(obj + 0x24);
+    Model_InitDisplayObject(D_8691ADB8 + 0x24, 0, -1, D_8690FFE4);
 
     for (i = 0; i < 17; i++) {
-        func_8004C8C0(D_8690E438[i].id);
-        D_8690E438[i].dlist = func_87F08E3C(func_8004C990(D_8690E438[i].id, *D_8690E438[i].frames), 0x0F000000);
+        ResourceManager_LoadTextureFile(D_8690E438[i].id);
+        D_8690E438[i].dlist = func_87F08E3C(ResourceManager_GetTexture(D_8690E438[i].id, *D_8690E438[i].frames), 0x0F000000);
     }
-    func_8004C8C0(D_8690E548);
-    D_8690E554 = func_87F08DF8(func_8004C990(D_8690E438[17].id, *D_8690E54C), 0.0f, 0.0f, 0x0F000000);
-    func_8004C8C0(0x19D);
-    func_8004C8C0(0x19F);
-    func_8004C8C0(0x1A0);
+    ResourceManager_LoadTextureFile(D_8690E548);
+    D_8690E554 = func_87F08DF8(ResourceManager_GetTexture(D_8690E438[17].id, *D_8690E54C), 0.0f, 0.0f, 0x0F000000);
+    ResourceManager_LoadTextureFile(0x19D);
+    ResourceManager_LoadTextureFile(0x19F);
+    ResourceManager_LoadTextureFile(0x1A0);
     func_80037E9C(0, D_8690F980);
     func_87F0252C(D_8690F980, D_86911448, D_86911460, 0x50);
 
     for (i = 0; i < 4; i++) {
         m =&D_86919D00[i];
-        func_8003F018(m);
-        func_80037E3C(m, func_869004AC, i);
+        ModelRenderer_AttachDisplayObject(m);
+        GeoNode_SetCallback(m, func_869004AC, i);
         *(f32 *)(m + 0x24) = 0.0f;
         *(f32 *)(m + 0x28) = 0.0f;
         *(f32 *)(m + 0x2C) = 0.0f;
         D_86919D00[i].unk_030.x = 0.1f;
         D_86919D00[i].unk_030.y = 0.1f;
         D_86919D00[i].unk_030.z = 0.1f;
-        func_8003F114(m, 0, -1, D_86919CF0[i]);
+        Model_InitDisplayObject(m, 0, -1, D_86919CF0[i]);
         func_8003F3BC(m, 0);
         ModelAnim_SetEventFrame(m, *(s16 *)(D_8690EBA0 + i * 8 + 2));
         func_8003EF60(m);
@@ -567,14 +567,14 @@ void func_8690073C(void) {
     *(f32 *)(m + 0x460) = 10.0f;
     *(f32 *)(m + 0x464) = 0.0f;
 
-    func_8004C8C0(0x19F);
-    D_86911294 = func_87F08DF8(func_8004C990(0x19F, 0), 0.0f, 0.0f, 0x0F000000);
+    ResourceManager_LoadTextureFile(0x19F);
+    D_86911294 = func_87F08DF8(ResourceManager_GetTexture(0x19F, 0), 0.0f, 0.0f, 0x0F000000);
     func_87F024F4(&D_8690FFE8, D_86910000, 0xC);
     for (i = 0; i < 12; i++) {
         func_8690CF8C(i);
     }
-    func_8004C8C0(0x1A0);
-    D_86911440 = (Gfx *)func_87F08DF8(func_8004C990(0x1A0, 0x13), 0.0f, 0.0f, 0x0F000000);
+    ResourceManager_LoadTextureFile(0x1A0);
+    D_86911440 = (Gfx *)func_87F08DF8(ResourceManager_GetTexture(0x1A0, 0x13), 0.0f, 0.0f, 0x0F000000);
     func_80037E9C(0, D_8690F920);
     func_87F0252C(D_8690F920, &D_86911298, D_869112B0, 1);
     func_8690DF18();
@@ -582,19 +582,19 @@ void func_8690073C(void) {
     func_81900020(D_8691A424);
 
     for (i = 0; i < 4; i++) {
-        func_8003F03C((u8 *)D_86919040 + i * 0x168, D_87F15B70);
+        ModelRenderer_AttachDisplayObjectTo((u8 *)D_86919040 + i * 0x168, D_87F15B70);
         func_87F06430(D_86919064 + i * 0x168, i);
         *(f32 *)((u8 *)D_86919040 + i * 0x168 + 0x28) = 50.0f;
         *(f32 *)((u8 *)D_86919040 + i * 0x168 + 0x38) = 0.06666667f;
         *(f32 *)((u8 *)D_86919040 + i * 0x168 + 0x34) = 0.06666667f;
         *(f32 *)((u8 *)D_86919040 + i * 0x168 + 0x30) = 0.06666667f;
-        func_8003F114((u8 *)D_86919040 + i * 0x168, 0, -1, D_86919030[i]);
+        Model_InitDisplayObject((u8 *)D_86919040 + i * 0x168, 0, -1, D_86919030[i]);
         func_8003F210((u8 *)D_86919040 + i * 0x168, 0);
         ModelAnim_SetFrame((u8 *)D_86919040 + i * 0x168, (s16)(guRandom() % 20));
     }
     for (i = 0; i < 4; i++) {
-        func_8003F018((u8 *)D_869195E0 + i * 0x168);
-        func_80037E3C((u8 *)D_869195E0 + i * 0x168, func_86900698, i);
+        ModelRenderer_AttachDisplayObject((u8 *)D_869195E0 + i * 0x168);
+        GeoNode_SetCallback((u8 *)D_869195E0 + i * 0x168, func_86900698, i);
         *(f32 *)((u8 *)D_869195E0 + i * 0x168 + 0x30) = 0.075f;
         *(f32 *)((u8 *)D_869195E0 + i * 0x168 + 0x34) = 0.075f;
         *(f32 *)((u8 *)D_869195E0 + i * 0x168 + 0x38) = 0.075f;
@@ -641,8 +641,8 @@ void func_8690073C(void) {
 
     if (*(u8 *)(*(s32 *)(D_8691AD58 + 0xC) + 0x2180) == 4) {
         for (i = 0; i < 4; i++) {
-            func_8003F1DC((u8 *)D_86919040 + i * 0x168);
-            func_8003F114((u8 *)D_869195E0 + i * 0x168, 0, -1, D_86919030[i]);
+            ModelRenderer_ClearDisplayObject((u8 *)D_86919040 + i * 0x168);
+            Model_InitDisplayObject((u8 *)D_869195E0 + i * 0x168, 0, -1, D_86919030[i]);
             func_8003F210((u8 *)D_869195E0 + i * 0x168, 0);
             ModelAnim_SetFrame((u8 *)D_869195E0 + i * 0x168, (s16)(guRandom() % 20));
             func_8003F3BC((u8 *)D_869195E0 + i * 0x168, 0);
@@ -653,7 +653,7 @@ void func_8690073C(void) {
         func_87F00688();
         *(s32 *)D_8691AD58 = 4;
         func_87F00688();
-        func_800225C4(0x28);
+        Audio_FadeOutMusic(0x28);
     }
 }
 
@@ -670,7 +670,7 @@ extern void func_87F0A5BC(u8 *);
 extern void func_81900214(s32);
 extern void func_87F01D44(void);
 extern void func_87F0C88C(u8 *);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 void func_86901414(void) {
     func_80043E70(D_8690F9E0, 1);
     func_800088DC();
@@ -724,7 +724,7 @@ void func_86901414(void) {
         func_87F01D44();
     }
     func_87F0C88C(D_8691AD58 + 0x14);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern void StageContext_SetClearColor(s32);
@@ -737,7 +737,7 @@ void func_869015F0(s32 arg0) {
     StageFade_StartFromTransparent(0xA);
 }
 
-extern void func_80027A28(s32, u8);
+extern void Audio_PlayObjectSound(s32, u8);
 extern s32 func_800279C4(s32);
 extern void func_87F0277C(u8 *);
 
@@ -780,7 +780,7 @@ void func_86901640(void) {
             ((s32 *)D_8691A2A0)[i] = 0;
             ((s32 *)(D_8691A2A0 + 0x10))[i]++;
             D_869195E0[i].unk_024.y -= 1.5;
-            func_80027A28(0x3F02, i);
+            Audio_PlayObjectSound(0x3F02, i);
         }
     }
     for (i = 0; i < 4; i++) {
@@ -855,7 +855,7 @@ extern void func_87F006BC(void);
 extern s32 func_87F006AC(void);
 extern s32 func_87F01A40(void);
 extern s32 func_87F02104(void);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern s32 StageContext_GetFadeMode(void);
 extern s32 Fragment64_UpdateBounceAndConfirm(u8 *);
 extern void func_87F0D5B8(u8 *);
@@ -873,7 +873,7 @@ void func_86901AA8(void) {
     }
     if (*(s32 *)D_8691AD58 == 4 && SA->f48 == 0 && SA->f18C != 0) {
         if (SA->f188++ == 0x7D) {
-            func_80021ED8(0x1E);
+            Audio_PlayMusic(0x1E);
             SA->f190 = 1;
         }
     }
@@ -897,7 +897,7 @@ void func_86901AA8(void) {
     switch (*(s32 *)D_8691AD58) {
     case 0:
         m = &D_869195E0; do {
-            func_8003F1DC(m);
+            ModelRenderer_ClearDisplayObject(m);
             m += 0x168;
         } while (m != D_86919B80);
         if (StageContext_GetFadeMode() == 0) {
@@ -1019,7 +1019,7 @@ void func_86901AA8(void) {
             p = D_86919030;
             i = 0;
             do {
-                func_8003F114(&D_86919040[i], 0, -1, *p);
+                Model_InitDisplayObject(&D_86919040[i], 0, -1, *p);
                 func_8003F210(&D_86919040[i], 0);
                 ModelAnim_SetFrame(&D_86919040[i], (s16)(guRandom() % 20));
                 p++;
@@ -1051,14 +1051,14 @@ void func_86901AA8(void) {
     }
 }
 
-extern void func_800086A4(s32);
+extern void StageLoader_RunFrames(s32);
 extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
+extern void Game_ReadInputs(void);
 void func_869020CC(void) {
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0xA);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_86901AA8();
         func_86901414();
     } while (*(s32 *)D_8691AD58 != 0xC);
@@ -1073,20 +1073,20 @@ extern u8 D_447D00[];
 
 extern s32 main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
-extern void func_80027EE0(s32);
+extern void Audio_HandleEngineCommand(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-extern void func_8004C09C(s32);
+extern void ResourceManager_Init(s32);
 extern void func_87F06EAC(s32, void *, void *);
 extern void func_87F09EBC(void *, void *);
-extern void func_8004DDF4(s32);
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(s32, s32 *);
-extern void func_80047588(s32, s32);
+extern void ModelLibrary_Load(s32);
+extern s32 UiScript_Load(s32);
+extern void UiScript_CheckResources(s32, s32 *);
+extern void Font_Init(s32, s32);
 extern void Asset_LoadToSegment(s32, void *, void *, s32);
-extern void func_80008514(s32);
-extern void func_80008574(void);
-extern void func_80006158(void);
+extern void StageContext_Activate(s32);
+extern void StageContext_Deactivate(void);
+extern void Cont_ResetInputModes(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 extern void Gfx_FreeDisplayListBuffers(void);
@@ -1106,78 +1106,78 @@ s32 func_86902134(s32 arg0, s32 arg1) {
     D_8691AD58 = D_8691AD60;
     *(void **)(D_8691AD58 + 0xC) = (void *)arg1;
     if (*(u8 *)(*(u8 **)(D_8691AD58 + 0xC) + 0x2180) == 4) {
-        func_80027EE0(0xFFF);
+        Audio_HandleEngineCommand(0xFFF);
     }
     Gfx_InitDisplayListBuffers(0x20000, 0);
     stage = func_800082E0(0, 0, 2, 1, 2, 1);
-    func_8004C09C(303);
+    ResourceManager_Init(303);
     func_87F06EAC(103, &D_8690F9E8, *(void **)(D_8691AD58 + 0xC));
     func_87F09EBC(D_8690FA20, *(void **)(D_8691AD58 + 0xC));
-    func_8004DDF4(117);
-    func_8004DDF4(116);
-    func_8004DDF4(118);
-    func_8004DDF4(80);
-    func_8004DDF4(100);
-    func_8004DDF4(101);
-    func_8004DDF4(102);
-    temp_v0 = func_8004DC6C(126);
+    ModelLibrary_Load(117);
+    ModelLibrary_Load(116);
+    ModelLibrary_Load(118);
+    ModelLibrary_Load(80);
+    ModelLibrary_Load(100);
+    ModelLibrary_Load(101);
+    ModelLibrary_Load(102);
+    temp_v0 = UiScript_Load(126);
     D_8690FAE0[0] = temp_v0;
     if (temp_v0 != 0) {
-        func_8004DCFC(D_8690FAE0[0], &flags);
+        UiScript_CheckResources(D_8690FAE0[0], &flags);
     }
-    temp_v0 = func_8004DC6C(129);
+    temp_v0 = UiScript_Load(129);
     D_8690FAE0[1] = temp_v0;
     if (temp_v0 != 0) {
-        func_8004DCFC(D_8690FAE0[1], &flags);
+        UiScript_CheckResources(D_8690FAE0[1], &flags);
     }
-    temp_v0 = func_8004DC6C(127);
+    temp_v0 = UiScript_Load(127);
     D_8690FAE0[2] = temp_v0;
     if (temp_v0 != 0) {
-        func_8004DCFC(D_8690FAE0[2], &flags);
+        UiScript_CheckResources(D_8690FAE0[2], &flags);
     }
-    temp_v0 = func_8004DC6C(128);
+    temp_v0 = UiScript_Load(128);
     D_8690FAE0[3] = temp_v0;
     if (temp_v0 != 0) {
-        func_8004DCFC(D_8690FAE0[3], &flags);
+        UiScript_CheckResources(D_8690FAE0[3], &flags);
     }
-    temp_v0 = func_8004DC6C(130);
+    temp_v0 = UiScript_Load(130);
     D_8690FAD0[0] = temp_v0;
     if (temp_v0 != 0) {
-        func_8004DCFC(D_8690FAD0[0], &flags);
+        UiScript_CheckResources(D_8690FAD0[0], &flags);
     }
-    temp_v0 = func_8004DC6C(131);
+    temp_v0 = UiScript_Load(131);
     D_8690FAD0[1] = temp_v0;
     if (temp_v0 != 0) {
-        func_8004DCFC(D_8690FAD0[1], &flags);
+        UiScript_CheckResources(D_8690FAD0[1], &flags);
     }
-    temp_v0 = func_8004DC6C(125);
+    temp_v0 = UiScript_Load(125);
     D_8690FAD0[2] = temp_v0;
     if (temp_v0 != 0) {
-        func_8004DCFC(D_8690FAD0[2], &flags);
+        UiScript_CheckResources(D_8690FAD0[2], &flags);
     }
-    temp_v0 = func_8004DC6C(133);
+    temp_v0 = UiScript_Load(133);
     D_8690FAD0[3] = temp_v0;
     if (temp_v0 != 0) {
-        func_8004DCFC(D_8690FAD0[3], &flags);
+        UiScript_CheckResources(D_8690FAD0[3], &flags);
     }
-    func_80047588(D_8690F9F0 | 0x29 | D_8690FA40 | flags, 0);
+    Font_Init(D_8690F9F0 | 0x29 | D_8690FA40 | flags, 0);
     Asset_LoadToSegment((u32)((s32)&D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     var_s0 = D_800CE060;
     do {
-        func_80006148(var_s0);
+        Cont_EnableStickAsDpad(var_s0);
         var_s0 += 0x28;
     } while (var_s0 != (u8 *)&D_800CE100);
     func_8690073C();
-    func_80008514(stage);
+    StageContext_Activate(stage);
     func_869020CC();
-    func_80008574();
-    func_80006158();
+    StageContext_Deactivate();
+    Cont_ResetInputModes();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4B414D45);
     func_87F0F480(*(void **)(D_8691AD58 + 0xC));
-    func_80027EE0(0xFFE);
+    Audio_HandleEngineCommand(0xFFE);
     return *(s32 *)(D_8691AD58 + 0x10);
 }
 /* mkdraft:func_86902134 end */
@@ -2254,8 +2254,8 @@ void func_869054D4(void) {
 
     if (StageContext_GetFadeMode() == 1) {
         for (i = 0; i < 4; i++) {
-            func_8003F1DC(&D_86919040[i]);
-            func_8003F114(&D_869195E0[i], 0, -1, D_86919030[i]);
+            ModelRenderer_ClearDisplayObject(&D_86919040[i]);
+            Model_InitDisplayObject(&D_869195E0[i], 0, -1, D_86919030[i]);
             func_8003F210(&D_869195E0[i], 0);
             frame = guRandom() % 20;
             ModelAnim_SetFrame(&D_869195E0[i], frame);
@@ -2270,7 +2270,7 @@ void func_869054D4(void) {
 
 /* mkdraft:func_86905630 begin */
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 
 void func_86905630(void) {
     s32 frame;
@@ -2290,7 +2290,7 @@ void func_86905630(void) {
     fadeIn = (1.0 - D_80088E50[(step & 0xFFFF) >> 4]) * 0.5;
     fadeOut = 1.0 - fadeIn;
     if (frame == 0x19) {
-        func_80021ED8(0x1D);
+        Audio_PlayMusic(0x1D);
         *(s32 *)(D_8691A2A0 + 0x18C) = 1;
     }
     D_8690EB3C = (D_8690EB4C[4] * fadeIn) + (D_8690EB4C[0] * fadeOut);
@@ -2318,7 +2318,7 @@ void func_8690580C(void) {
     // incremented value.
     counter = (*(s32 *)(D_8691A2A0 + 0x4C))++;
     if ((*(s32 *)(D_8691A2A0 + 0x48) == 0) && (counter == 0) && (*(s32 *)(D_8691A2A0 + 0x190) == 0)) {
-        func_80021ED8(0x1E);
+        Audio_PlayMusic(0x1E);
     }
     if (counter == 0) {
         if (*(s32 *)(D_8691A2A0 + 0x48) != 4) {
@@ -2896,15 +2896,15 @@ extern s32 func_80044144(s32);
 
 extern void func_8690C7F0(s32);
 
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+extern s32 Texture_Draw(s32, s32, s32, s32, s32);
 
-extern void func_800503A4(s32);
+extern void UiTree_Draw(s32);
 
 extern void func_87F0A6C8(s32, s32, s32 *, s32 *);
 
 extern s32 func_87F0A688(s32, s32, s32);
 
-extern s32 func_8004C990(s32, s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
 
 void func_86907614(void) {
     s32 timer = *(s32 *)(D_8691A2A0 + 76);
@@ -3414,11 +3414,11 @@ case 0:
 case 1:
 case 2:
 case 3:
-    func_800503A4(((s32 *)&D_8690FAC0)[index]);
+    UiTree_Draw(((s32 *)&D_8690FAC0)[index]);
     func_8690C7F0(index);
     break;
 case 4:
-    func_800503A4(((s32 *)&D_8690FAC0)[index]);
+    UiTree_Draw(((s32 *)&D_8690FAC0)[index]);
     break;
 }
 if (timer < 84 && timer >= 12) {
@@ -3427,21 +3427,21 @@ gSPDisplayList(D_800D0510++, D_80094E78);
 gDPSetPrimColor(D_800D0510++, 0, 0, 230, 240, 255, 255);
 gDPSetEnvColor(D_800D0510++, 0, 0, 80, 255);
 { Gfx *dl = D_800D0510++; dl->words.w0 = 0xFC30FE61; dl->words.w1 = 0x55FEF379; }
-func_8004D19C((s32)(((timer - 12.0) / 24.0) * 73.0 + 644.0 * (1.0 - ((timer - 12.0) / 24.0))), 76, func_8004C990(416, 18), 0, 0);
+Texture_Draw((s32)(((timer - 12.0) / 24.0) * 73.0 + 644.0 * (1.0 - ((timer - 12.0) / 24.0))), 76, ResourceManager_GetTexture(416, 18), 0, 0);
 gSPDisplayList(D_800D0510++, D_80094F50);
 } else if(timer<60) {
 gSPDisplayList(D_800D0510++, D_80094E78);
 gDPSetPrimColor(D_800D0510++, 0, 0, 230, 240, 255, 255);
 gDPSetEnvColor(D_800D0510++, 0, 0, 80, 255);
 { Gfx *dl = D_800D0510++; dl->words.w0 = 0xFC30FE61; dl->words.w1 = 0x55FEF379; }
-func_8004D19C(73, 76, func_8004C990(416, 18), 0, 0);
+Texture_Draw(73, 76, ResourceManager_GetTexture(416, 18), 0, 0);
 gSPDisplayList(D_800D0510++, D_80094F50);
 } else {
 gSPDisplayList(D_800D0510++, D_80094E78);
 gDPSetPrimColor(D_800D0510++, 0, 0, 230, 240, 255, 255);
 gDPSetEnvColor(D_800D0510++, 0, 0, 80, 255);
 { Gfx *dl = D_800D0510++; dl->words.w0 = 0xFC30FE61; dl->words.w1 = 0x55FEF379; }
-func_8004D19C((s32)(((timer - 60.0) / 24.0) * -500.0 + 73.0 * (1.0 - ((timer - 60.0) / 24.0))), 76, func_8004C990(416, 18), 0, 0);
+Texture_Draw((s32)(((timer - 60.0) / 24.0) * -500.0 + 73.0 * (1.0 - ((timer - 60.0) / 24.0))), 76, ResourceManager_GetTexture(416, 18), 0, 0);
 gSPDisplayList(D_800D0510++, D_80094F50);
 }
 }
@@ -3672,7 +3672,7 @@ void func_8690941C(void) {
 }
 
 extern void func_87F0A6C8(s32, s32, s32 *, s32 *);
-extern void func_800503A4(s32);
+extern void UiTree_Draw(s32);
 void func_86909EAC(void) {
     s32 var_v0;
     s32 color1;
@@ -3688,13 +3688,13 @@ void func_86909EAC(void) {
         color1 = 0xFFB400FF;
         color2 = 0x000096FF;
         func_87F0A6C8(D_8690FABC, 0x50503643, &color1, &color2);
-        func_800503A4(D_8690FABC);
+        UiTree_Draw(D_8690FABC);
     } else if (var_v0 < 90) {
         *(s32 *)(D_8691A2A0 + 0x70) = 1;
         color1 = 0xFFB400FF;
         color2 = 0x000096FF;
         func_87F0A6C8(D_8690FABC, 0x50503643, &color1, &color2);
-        func_800503A4(D_8690FABC);
+        UiTree_Draw(D_8690FABC);
         func_8690CA50();
     } else {
         *(s32 *)(D_8691A2A0 + 0x70) = 0;
@@ -3759,7 +3759,7 @@ void func_86909FAC(void) {
         D_8690EB44 = D_8690EB4C[10] * fa + D_8690EB4C[6] * (f32)(1.0 - fa);
         D_8690EB48 = D_8690EB4C[11] * fa + D_8690EB4C[7] * (f32)(1.0 - fa);
         if (frame == 0) {
-            func_80021ED8(0x1F);
+            Audio_PlayMusic(0x1F);
         }
         if (frame == 0) {
             for (i = 0; i < 4; i++) {
@@ -3794,7 +3794,7 @@ void func_86909FAC(void) {
     } else if (frame < 0xB4) {
     } else if (frame < 0xD2) {
         if (frame == 0xB4) {
-            func_80021ED8(0x20);
+            Audio_PlayMusic(0x20);
         }
     } else if (frame < 0x122) {
         if (frame == 0xD2) {
@@ -3934,17 +3934,17 @@ void func_8690AA64(void) {
         color1 = 0xFFB400FF;
         color2 = 0x000096FF;
         func_87F0A6C8(D_8690FAB8, 0x50503543, &color1, &color2);
-        func_800503A4(D_8690FAB8);
+        UiTree_Draw(D_8690FAB8);
         func_87F0A6C8(D_8690FABC, 0x50503643, &color1, &color2);
-        func_800503A4(D_8690FABC);
+        UiTree_Draw(D_8690FABC);
     } else if (state < 210) {
         *(s32 *)(D_8691A2A0 + 0x70) = 1;
         color1 = 0xFFB400FF;
         color2 = 0x000096FF;
         func_87F0A6C8(D_8690FAB8, 0x50503543, &color1, &color2);
-        func_800503A4(D_8690FAB8);
+        UiTree_Draw(D_8690FAB8);
         func_87F0A6C8(D_8690FABC, 0x50503643, &color1, &color2);
-        func_800503A4(D_8690FABC);
+        UiTree_Draw(D_8690FABC);
         func_8690CA50();
     } else if (state < 290) {
         *(s32 *)(D_8691A2A0 + 0x70) = 0;
@@ -4113,8 +4113,8 @@ void func_8690AD3C(s32 arg0)
     *((f32 *) (obj + 0x58)) = *((f32 *) ((u8 *) (&D_8690E7BC[D_8691A448.entries[arg0].unk_0C])));
     *((f32 *) (obj + 0x5C)) = *((f32 *) ((u8 *) (&D_8690E7BC[D_8691A448.entries[arg0].unk_0C])));
     *((s32 *) (obj + 0x38)) = timer + 0xD48;
-    func_8003F1DC(obj + 0x24);
-    func_8003F114(obj + 0x24, 0, -1, D_86919020);
+    ModelRenderer_ClearDisplayObject(obj + 0x24);
+    Model_InitDisplayObject(obj + 0x24, 0, -1, D_86919020);
   }
   obj = func_87F025B8(D_86911448, func_8690ABCC);
   if (obj != NULL)
@@ -4143,14 +4143,14 @@ void func_8690AD3C(s32 arg0)
     *((f32 *) (obj + 0x5C)) = *((f32 *) ((u8 *) (&D_8690E558[D_8691A448.entries[arg0].unk_0C])));
     *((s32 *) (obj + 0x38)) = (D_8691A448.entries[arg0].unk_0C * 0xC8) + timer;
     *((s32 *) (obj + 0x20)) = D_8691A448.unk_324;
-    func_8003F1DC(obj + 0x24);
-    func_8003F114(obj + 0x24, 0, -1, D_86919020);
+    ModelRenderer_ClearDisplayObject(obj + 0x24);
+    Model_InitDisplayObject(obj + 0x24, 0, -1, D_86919020);
   }
 }
 
 /* mkdraft:func_8690B2A8 begin */
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004CA60(s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern s32 Texture_GetData(s32);
 extern void func_8003CD84(void);
 
 extern UnkE564 D_8690E564[];
@@ -4180,7 +4180,7 @@ void func_8690B2A8(s32 arg0, s32 arg1) {
                     frame = D_8690E2DC[D_8691A2C4 - rem];
                 }
             }
-            handle = func_8004C990(D_8690E438[index].id, D_8690E438[index].frames[frame]);
+            handle = ResourceManager_GetTexture(D_8690E438[index].id, D_8690E438[index].frames[frame]);
         } else {
             switch (index) {
             case 5:
@@ -4189,15 +4189,15 @@ void func_8690B2A8(s32 arg0, s32 arg1) {
             case 15:
             case 16:
                 if (rem % 2) {
-                    handle = func_8004C990(D_8690E438[index].id,
+                    handle = ResourceManager_GetTexture(D_8690E438[index].id,
                         D_8690E438[index].frames[D_8690E438[index].count - (D_8691A2C4 + rem) / 2 % D_8690E438[index].count]);
                 } else {
-                    handle = func_8004C990(D_8690E438[index].id,
+                    handle = ResourceManager_GetTexture(D_8690E438[index].id,
                         D_8690E438[index].frames[(D_8691A2C4 + rem) / 2 % D_8690E438[index].count]);
                 }
                 break;
             default:
-                handle = func_8004C990(D_8690E438[index].id,
+                handle = ResourceManager_GetTexture(D_8690E438[index].id,
                     D_8690E438[index].frames[(D_8691A2C4 + rem) / 2 % D_8690E438[index].count]);
                 break;
             }
@@ -4208,7 +4208,7 @@ void func_8690B2A8(s32 arg0, s32 arg1) {
             gDPSetCombine(D_800D0510++, 0x50FFFF, 0xFFFFF238);
             { Gfx *segment = D_800D0510++;
               segment->words.w0 = 0xDB06003C;
-              segment->words.w1 = (u32)func_8004CA60(handle); }
+              segment->words.w1 = (u32)Texture_GetData(handle); }
             gSPDisplayList(D_800D0510++, D_8690E438[index].dlist);
             func_8003CD84();
             return;
@@ -4217,7 +4217,7 @@ void func_8690B2A8(s32 arg0, s32 arg1) {
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
         { Gfx *segment = D_800D0510++;
           segment->words.w0 = 0xDB06003C;
-          segment->words.w1 = (u32)func_8004CA60(handle); }
+          segment->words.w1 = (u32)Texture_GetData(handle); }
         gSPDisplayList(D_800D0510++, D_8690E438[index].dlist);
         func_8003CD84();
     }
@@ -4658,7 +4658,7 @@ extern s32 func_87F0A688(s32, s32, s32);
 // is under 10, a tens/ones pair of fields (PA1M/PA2M) on D_8690FAB0 + 4
 // otherwise. Both layouts color their fields through func_87F0A6C8 with
 // color words 0xFFB400FF and 0x96FF, store the digits with func_87F0A688,
-// and finish with func_800503A4. PB7M receives 3 when the displayed digit is
+// and finish with UiTree_Draw. PB7M receives 3 when the displayed digit is
 // 0, 1, 6 or 8, 0 for 3, and 1 otherwise. The (u8 *)&D_8690FAB0 casts keep
 // one cached base register for both word loads.
 void func_8690CA50(void) {
@@ -4688,7 +4688,7 @@ void func_8690CA50(void) {
             func_87F0A688((*(s32 *)((u8 *)(&D_8690FAB0) + (0))), 0x5042374D, 1);
             break;
         }
-        func_800503A4((*(s32 *)((u8 *)(&D_8690FAB0) + (0))));
+        UiTree_Draw((*(s32 *)((u8 *)(&D_8690FAB0) + (0))));
         return;
     }
     func_87F0A6C8((*(s32 *)((u8 *)(&D_8690FAB0) + (4))), 0x50503743, &color1, &color2);
@@ -4712,7 +4712,7 @@ void func_8690CA50(void) {
         func_87F0A688((*(s32 *)((u8 *)(&D_8690FAB0) + (4))), 0x5042374D, 1);
         break;
     }
-    func_800503A4((*(s32 *)((u8 *)(&D_8690FAB0) + (4))));
+    UiTree_Draw((*(s32 *)((u8 *)(&D_8690FAB0) + (4))));
 }
 
 // Copies a camera pose from the D_86919D00 table into the object
@@ -4811,8 +4811,8 @@ void func_8690CF8C(s32 arg0) {
         *(f32 *)(v1 + 0x48) = 0.0f;
         *(f32 *)(v1 + 0x4C) = 0.0f;
         *(f32 *)(v1 + 0x50) = 0.0f;
-        func_8003F1DC(v1 + 0x24);
-        func_8003F114(v1 + 0x24, 0, -1, D_86911290);
+        ModelRenderer_ClearDisplayObject(v1 + 0x24);
+        Model_InitDisplayObject(v1 + 0x24, 0, -1, D_86911290);
     }
 }
 
@@ -4835,124 +4835,124 @@ void func_8690D000(s32 arg0, s32 arg1) {
                     if (value == 0) {
                         goto end;
                     }
-                    tex = func_8004C990(415, D_8690EF94[value]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[value]);
                     break;
                 case 1:
                     value = *(s32 *)(D_8691A2A0 + 0x28);
                     if (value / 100 == 0 && value / 10 % 10 == 0) {
                         goto end;
                     }
-                    tex = func_8004C990(415, D_8690EF94[value / 10 % 10]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[value / 10 % 10]);
                     break;
                 case 2:
-                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x28) % 10]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x28) % 10]);
                     break;
                 case 3:
                     value = *(s32 *)(D_8691A2A0 + 0x2C) / 100;
                     if (value == 0) {
                         goto end;
                     }
-                    tex = func_8004C990(415, D_8690EF94[value]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[value]);
                     break;
                 case 4:
                     value = *(s32 *)(D_8691A2A0 + 0x2C);
                     if (value / 100 == 0 && value / 10 % 10 == 0) {
                         goto end;
                     }
-                    tex = func_8004C990(415, D_8690EF94[value / 10 % 10]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[value / 10 % 10]);
                     break;
                 case 5:
-                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x2C) % 10]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x2C) % 10]);
                     break;
                 case 6:
                     value = *(s32 *)(D_8691A2A0 + 0x30) / 100;
                     if (value == 0) {
                         goto end;
                     }
-                    tex = func_8004C990(415, D_8690EF94[value]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[value]);
                     break;
                 case 7:
                     value = *(s32 *)(D_8691A2A0 + 0x30);
                     if (value / 100 == 0 && value / 10 % 10 == 0) {
                         goto end;
                     }
-                    tex = func_8004C990(415, D_8690EF94[value / 10 % 10]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[value / 10 % 10]);
                     break;
                 case 8:
-                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x30) % 10]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x30) % 10]);
                     break;
                 case 9:
                     value = *(s32 *)(D_8691A2A0 + 0x34) / 100;
                     if (value == 0) {
                         goto end;
                     }
-                    tex = func_8004C990(415, D_8690EF94[value]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[value]);
                     break;
                 case 10:
                     value = *(s32 *)(D_8691A2A0 + 0x34);
                     if (value / 100 == 0 && value / 10 % 10 == 0) {
                         goto end;
                     }
-                    tex = func_8004C990(415, D_8690EF94[value / 10 % 10]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[value / 10 % 10]);
                     break;
                 case 11:
-                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x34) % 10]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x34) % 10]);
                     break;
             }
             break;
         case 1:
             switch (index) {
                 case 0:
-                    tex = func_8004C990(415, 10);
+                    tex = ResourceManager_GetTexture(415, 10);
                     break;
                 case 1:
                     value = *(s32 *)(D_8691A2A0 + 0x10) / 10 % 10;
                     if (value == 0) {
                         goto end;
                     }
-                    tex = func_8004C990(415, D_8690EF94[value]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[value]);
                     break;
                 case 2:
-                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x10) % 10]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x10) % 10]);
                     break;
                 case 3:
-                    tex = func_8004C990(415, 10);
+                    tex = ResourceManager_GetTexture(415, 10);
                     break;
                 case 4:
                     value = *(s32 *)(D_8691A2A0 + 0x14) / 10 % 10;
                     if (value == 0) {
                         goto end;
                     }
-                    tex = func_8004C990(415, D_8690EF94[value]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[value]);
                     break;
                 case 5:
-                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x14) % 10]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x14) % 10]);
                     break;
                 case 6:
-                    tex = func_8004C990(415, 10);
+                    tex = ResourceManager_GetTexture(415, 10);
                     break;
                 case 7:
                     value = *(s32 *)(D_8691A2A0 + 0x18) / 10 % 10;
                     if (value == 0) {
                         goto end;
                     }
-                    tex = func_8004C990(415, D_8690EF94[value]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[value]);
                     break;
                 case 8:
-                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x18) % 10]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x18) % 10]);
                     break;
                 case 9:
-                    tex = func_8004C990(415, 10);
+                    tex = ResourceManager_GetTexture(415, 10);
                     break;
                 case 10:
                     value = *(s32 *)(D_8691A2A0 + 0x1C) / 10 % 10;
                     if (value == 0) {
                         goto end;
                     }
-                    tex = func_8004C990(415, D_8690EF94[value]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[value]);
                     break;
                 case 11:
-                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x1C) % 10]);
+                    tex = ResourceManager_GetTexture(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x1C) % 10]);
                     break;
             }
             break;
@@ -4977,7 +4977,7 @@ void func_8690D000(s32 arg0, s32 arg1) {
     {
         Gfx *segment = D_800D0510++;
         segment->words.w0 = 0xDB06003C;
-        segment->words.w1 = (u32)func_8004CA60(tex);
+        segment->words.w1 = (u32)Texture_GetData(tex);
     }
     gSPDisplayList(D_800D0510++, D_86911294);
 end:
@@ -5052,14 +5052,14 @@ void func_8690DF18(void) {
         *(f32 *)(v1 + 0x58) = 0.0f;
         *(f32 *)(v1 + 0x5C) = 0.0f;
         *(f32 *)(v1 + 0x50) = 50.0f;
-        func_8003F1DC(v1 + 0x24);
-        func_8003F114(v1 + 0x24, 0, -1, D_8691143C);
+        ModelRenderer_ClearDisplayObject(v1 + 0x24);
+        Model_InitDisplayObject(v1 + 0x24, 0, -1, D_8691143C);
     }
 }
 
 /* mkdraft:func_8690DF90 begin */
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004CA60(s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern s32 Texture_GetData(s32);
 extern void func_8003CD84(void);
 
 void func_8690DF90(s32 arg0, s32 arg1) {
@@ -5070,10 +5070,10 @@ void func_8690DF90(s32 arg0, s32 arg1) {
         gDPSetPrimColor(D_800D0510++, 0, 0, 0xFF, 0xBE, 0xF0, 0xFF);
         gDPSetEnvColor(D_800D0510++, 0x46, 0x00, 0x28, 0xFF);
         gDPSetCombineLERP(D_800D0510++, PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, 0, 0, 0, TEXEL0, K5, K5, 0, COMBINED, 0, 0, 0, COMBINED);
-        texture = func_8004C990(0x1A0, 0x13);
+        texture = ResourceManager_GetTexture(0x1A0, 0x13);
         { Gfx* segment = D_800D0510++;
         segment->words.w0 = 0xDB06003C;
-        segment->words.w1 = (u32)func_8004CA60(texture); }
+        segment->words.w1 = (u32)Texture_GetData(texture); }
         gSPDisplayList(D_800D0510++, D_86911440);
         func_8003CD84();
     }

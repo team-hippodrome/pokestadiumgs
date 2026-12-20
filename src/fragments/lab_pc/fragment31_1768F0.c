@@ -65,7 +65,7 @@ void func_88203744(void *pool) {
         if (func_8800005C() != 0 && (i == 0 || i == 1)) {
             list->count = 0;
         } else {
-            handle = func_8006218C(D_88233760[i], bank, 0, 0);
+            handle = Deck_Open(D_88233760[i], bank, 0, 0);
             if (handle != NULL) {
                 list->count = Deck_ReadEntries(list->entries, list->capacity, handle);
                 func_88203670(i, list->entries, list->count);
@@ -265,7 +265,7 @@ void func_88204080(void *arg0) {
         do {
             *(void **)((u8 *)D_88234670[1] + (var_s1 * 4)) =
                 mem_pool_alloc(arg0, 18);
-            func_80053524(var_s1, *(void **)((u8 *)D_88234670[1] + (var_s1 * 4)));
+            Save_GetBoxName(var_s1, *(void **)((u8 *)D_88234670[1] + (var_s1 * 4)));
             var_s1++;
         } while (var_s1 != var_s6);
     }

@@ -192,26 +192,26 @@ void LabPC_CreateSortDialog(s32 collection, void *selection, void *label_overrid
     D_88234940->unk_DC = collection;
     D_88234940->unk_E0 = selection;
     for (i = 0; i < 2; i++) {
-        *(void **)(((u8 *)D_88234940) + 0x54 + i * 4) = func_8004C874(33, i + 28);
+        *(void **)(((u8 *)D_88234940) + 0x54 + i * 4) = Text_GetString(33, i + 28);
     }
     func_88002AA8((u8 *)D_88234940 + 0x20, 0, (u8 **)(((u8 *)D_88234940) + 0x54), 2, 8, 1, 6, 0, 0, 0, 0, 0, 0, D_88006020);
     switch (collection) {
     case 0:
         message = func_8800005C() ? 17 : 18;
-        label = func_8004C874(33, message);
+        label = Text_GetString(33, message);
         break;
     case 1:
         label = label_override;
         break;
     case 2:
-        label = func_8004C874(33, 20);
+        label = Text_GetString(33, 20);
         break;
     case 3:
-        label = func_8004C874(33, 21);
+        label = Text_GetString(33, 21);
         break;
     }
     func_8004C54C(74, (s32)label);
-    D_88234940->unk_0C = func_8004C8A0((u8 *)D_88234940 + 0x5C, 128, 33, 27);
+    D_88234940->unk_0C = Text_FormatString((u8 *)D_88234940 + 0x5C, 128, 33, 27);
     D_88234940->unk_08 = 0;
     D_88234940->unk_10 = 4;
     D_88234940->unk_14 = 1;
@@ -330,9 +330,9 @@ void LabPC_DrawListChoiceDialog(void) {
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_88002BA0(255, 255, 255);
-    func_8004D334(239, 0);
-    func_8004D40C(2);
-    func_8004D5B8(D_88234950->unk_2E, *(s16 *)(((u8 *)D_88234950->unk_04) + 14) + 19,
+    TextureFont_Begin(239, 0);
+    TextureFont_SetSpacing(2);
+    TextureFont_Printf(D_88234950->unk_2E, *(s16 *)(((u8 *)D_88234950->unk_04) + 14) + 19,
         0, D_88234540, ((u8 *)D_88A01C34)[21], ((u8 *)D_88A01C34)[20]);
     if (D_88234950->unk_10 == 1 || D_88234950->unk_10 == 2) {
         x = D_88234950->unk_5C + *(s16 *)(((u8 *)D_88234950->unk_08) + 12) + 30;
@@ -344,8 +344,8 @@ void LabPC_DrawListChoiceDialog(void) {
         }
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
-    func_800496A4(4, 1);
+    Font_ResetDrawState();
+    Font_SetActive(4, 1);
     if (D_88234950->unk_10 == 1 || D_88234950->unk_10 == 2) {
         func_88002820(*(s16 *)(((u8 *)D_88234950->unk_08) + 12) + 24,
             *(s16 *)(((u8 *)D_88234950->unk_08) + 14) + 11, 0,
@@ -353,22 +353,22 @@ void LabPC_DrawListChoiceDialog(void) {
     }
     x = *(s16 *)(((u8 *)D_88234950->unk_04) + 12) + 15;
     y = *(s16 *)(((u8 *)D_88234950->unk_04) + 14) + 13;
-    func_800496A4(8, 1);
+    Font_SetActive(8, 1);
     func_88002820(x, y, 0, (u8 **)((u8 *)D_88234950 + 0x20), 3, 6, (F31TextMask *)((u8 *)D_88234950 + 20));
-    func_800499EC();
+    Font_DrawQueuedItems();
     cursor_y = y;
     func_880009A8(D_88234950->unk_0C, x, (cursor_y += 26 * D_88234950->unk_10),
         D_88234950->unk_2C, 20, 5, 5);
     if (D_88234950->unk_0C == 0) {
         row = (D_88234950->unk_10 == 1) ? D_88234950->unk_3A : D_88234950->unk_4A;
-        func_8004B314(*(s16 *)(((u8 *)D_88234950->unk_08) + 12) + 19,
+        Ui_DrawGoldCorners(*(s16 *)(((u8 *)D_88234950->unk_08) + 12) + 19,
             20 * row + *(s16 *)(((u8 *)D_88234950->unk_08) + 14) + 6,
             D_88234950->unk_5E + 10, 26);
     }
 }
 
 
-extern s32 func_80049290(s32, s32, const char *);
+extern s32 Font_MeasureString(s32, s32, const char *);
 void func_8822E290(u8 arg0, LabPCBytePair *arg1, LabPCBytePair *arg2) {
     u32 i;
     u8 mode;
@@ -393,13 +393,13 @@ void func_8822E290(u8 arg0, LabPCBytePair *arg1, LabPCBytePair *arg2) {
         Color_SetRGB((Color_RGBA8 *)rgb, 220, 220, 180);
     } else Color_SetRGB((Color_RGBA8 *)rgb, 150, 150, 130);
     for (i = 0; i < 3; i++) {
-        ((LabPCListChoiceState *)D_88234950)->unk_20[i] = func_8004C874(32, i + 16);
+        ((LabPCListChoiceState *)D_88234950)->unk_20[i] = Text_GetString(32, i + 16);
     }
-    label_width = func_80049290(8, 1, ((LabPCListChoiceState *)D_88234950)->unk_20[0]);
+    label_width = Font_MeasureString(8, 1, ((LabPCListChoiceState *)D_88234950)->unk_20[0]);
     ((LabPCListChoiceState *)D_88234950)->unk_2C = label_width + 34;
     for (i = 0; i < 2; i++) {
-        ((LabPCListChoiceState *)D_88234950)->unk_2C = func_80049290(8, 1, ((LabPCListChoiceState *)D_88234950)->unk_20[i + 1]) < ((LabPCListChoiceState *)D_88234950)->unk_2C ?
-            ((LabPCListChoiceState *)D_88234950)->unk_2C : func_80049290(8, 1, ((LabPCListChoiceState *)D_88234950)->unk_20[i + 1]);
+        ((LabPCListChoiceState *)D_88234950)->unk_2C = Font_MeasureString(8, 1, ((LabPCListChoiceState *)D_88234950)->unk_20[i + 1]) < ((LabPCListChoiceState *)D_88234950)->unk_2C ?
+            ((LabPCListChoiceState *)D_88234950)->unk_2C : Font_MeasureString(8, 1, ((LabPCListChoiceState *)D_88234950)->unk_20[i + 1]);
     }
     ((LabPCListChoiceState *)D_88234950)->unk_04 = (u8 *)D_8800ED50 + func_88004804(0, 3, 0, 0, 0, 1, 220, 220, 180,
         (s32 *)LabPC_UpdateListChoiceDialogInput, (s32 *)LabPC_DrawListChoiceDialog, (s32 *)func_8822DB00, (s32 *)LabPC_DestroyOwnedLists, 0, 0) * 76;
@@ -442,7 +442,7 @@ void func_8822E290(u8 arg0, LabPCBytePair *arg1, LabPCBytePair *arg2) {
             ((LabPCListChoiceState *)D_88234950)->unk_64 = Util_Malloc(list->count * 4);
             for (i = 0; i < list->count; i++) {
                 ((LabPCListChoiceState *)D_88234950)->unk_64[i] = Util_Malloc(18);
-                func_80053524(i, ((LabPCListChoiceState *)D_88234950)->unk_64[i]);
+                Save_GetBoxName(i, ((LabPCListChoiceState *)D_88234950)->unk_64[i]);
             }
             list->items = ((LabPCListChoiceState *)D_88234950)->unk_64;
         }

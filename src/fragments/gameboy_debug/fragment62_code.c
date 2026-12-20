@@ -9,19 +9,19 @@
 void func_86C00020(void) {
     fragment3_main(D_86C00350);
     func_81A005F0(D_86C00350);
-    func_8005A0B4(0);
-    func_8005A0B4(1);
-    func_8005A0B4(2);
-    func_8005A0B4(3);
+    GbSave_LoadMainSaveAndBoxSpecies(0);
+    GbSave_LoadMainSaveAndBoxSpecies(1);
+    GbSave_LoadMainSaveAndBoxSpecies(2);
+    GbSave_LoadMainSaveAndBoxSpecies(3);
 }
 
 extern void BgStage_DrawFrame(void);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 void func_86C00070(void) {
     BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 0x8421);
     func_81A0022C(&D_86C00350);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern u8 StageContext_GetFadeMode(void);
@@ -51,19 +51,19 @@ s32 func_86C000B4(s32 arg0) {
     return var_s0;
 }
 
-extern void func_800086A4(s32);
+extern void StageLoader_RunFrames(s32);
 extern void StageFade_StartFromOpaque(s32);
 void func_86C00148(void) {
     s32 state = 0;
     s32 value;
 
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
         // FAKE: the 64-bit round trip only steers register allocation (t6 instead of v0).
         value = (s64)*(s32 *)(D_86C00350 + 8);
         if (value == -1) {
-            func_80064D28();
+            Game_ReadInputs();
         }
         state = func_86C000B4(state);
         func_86C00070();
@@ -90,11 +90,11 @@ M2C_UNK Asset_LoadToSegment(u32, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80008514(s32);                         /* extern */
-M2C_UNK func_80008574();                            /* extern */
-s32 func_80047588(M2C_UNK, M2C_UNK);                /* extern */
+M2C_UNK StageContext_Activate(s32);                         /* extern */
+M2C_UNK StageContext_Deactivate();                            /* extern */
+s32 Font_Init(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_80047610();                            /* extern */
-M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
+M2C_UNK ResourceManager_Init(M2C_UNK);                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
 M2C_UNK func_8004C4B0(M2C_UNK);                     /* extern */
 M2C_UNK main_pool_pop_state(M2C_UNK);               /* extern */
@@ -109,14 +109,14 @@ s32 func_86C001CC(s32 arg0, M2C_UNK arg1) {
     main_pool_push_state(0x47424552);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     sp24 = func_800082E0(0, 1, 2, 0, 2, 1);
-    func_8004C09C(0x107);
+    ResourceManager_Init(0x107);
     func_8004C4B0(0x35);
-    D_86C0036C = func_80047588(0x3F, 0);
+    D_86C0036C = Font_Init(0x3F, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_86C00020();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_86C00148();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

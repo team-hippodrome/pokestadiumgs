@@ -120,7 +120,7 @@ void func_8AF073B4(void) {
     func_8AC027D0(page, 0x74697431, D_8AF2C5A0, -1);
     func_8AC027D0(page, 0x74697432, D_8AF2C5D0, -1);
     func_8AC02770(page, 0x7469746C, D_8AF2C600, 9);
-    D_8AF2C634 = func_8004C990(0x11E, 3);
+    D_8AF2C634 = ResourceManager_GetTexture(0x11E, 3);
     D_8AF2C64C = (u8 *)func_8AC06D8C(page, 0x7469746C);
     *(s16 *)(D_8AF2C64C + 0x30) = 0x36;
     *(s16 *)(D_8AF2C64C + 0x32) = 0xF;

@@ -1057,13 +1057,13 @@ void func_8130C570(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, void *arg
     func_816073A0(arg0);
     func_816054FC(*(s16 *) ((u8 *) arg0 + 0) + 7, *(s16 *) ((u8 *) arg0 + 2) + 7, *(s16 *) ((u8 *) arg0 + 4) - 0x11, (s32) var_fs0);
     if (var_fs0 > 3.0f) {
-        func_8004C54C(0x14, func_8004C874(0xF, *(s16 *) ((u8 *) arg5 + 0x3E)));
-        func_800498C4();
-        func_800496A4(4, 1);
-        func_800495F8((*(s16 *) ((u8 *) arg0 + 4) + *(s16 *) ((u8 *) arg0 + 0)) - 0x18, (s32) (((f32) (*(s16 *) ((u8 *) arg0 + 2) + 0xE) - 30.0f) + var_fs0), 2, func_8004C8A0(buf, 0x80, 0xF, 0x4D));
+        func_8004C54C(0x14, Text_GetString(0xF, *(s16 *) ((u8 *) arg5 + 0x3E)));
+        Font_ResetDrawState();
+        Font_SetActive(4, 1);
+        Font_PrintfAligned((*(s16 *) ((u8 *) arg0 + 4) + *(s16 *) ((u8 *) arg0 + 0)) - 0x18, (s32) (((f32) (*(s16 *) ((u8 *) arg0 + 2) + 0xE) - 30.0f) + var_fs0), 2, Text_FormatString(buf, 0x80, 0xF, 0x4D));
         func_8004972C(color[0], color[1], color[2], (s32) (255.0f * arg1));
-        func_800495BC(*(s16 *) ((u8 *) arg0 + 0) + 0x14, (s32) (((f32) (*(s16 *) ((u8 *) arg0 + 2) + 0xE) - 30.0f) + var_fs0), func_8004C874(0xF, unk56));
-        func_800499EC();
+        Font_Printf(*(s16 *) ((u8 *) arg0 + 0) + 0x14, (s32) (((f32) (*(s16 *) ((u8 *) arg0 + 2) + 0xE) - 30.0f) + var_fs0), Text_GetString(0xF, unk56));
+        Font_DrawQueuedItems();
     }
     func_81607408();
 }
@@ -1106,9 +1106,9 @@ void func_8130CB5C(u8 *arg0, s32 arg1) {
             func_8130B4E8(arg0, rect3);
             func_81607360(rect3);
             if (func_8130AA18(arg0) != 0) {
-                func_8004B314(0x5F, y, 0x1D6, 0x92);
+                Ui_DrawGoldCorners(0x5F, y, 0x1D6, 0x92);
             } else {
-                func_8004B2CC(0x5F, y, 0x1D6, 0x92, 0x96, 0x96, 0x5A, 0);
+                Ui_DrawSelectionCorners(0x5F, y, 0x1D6, 0x92, 0x96, 0x96, 0x5A, 0);
             }
             func_81607408();
         }

@@ -541,7 +541,7 @@ typedef struct unk_D_8AB11D00 {
     /* 0x32 */ u16 unk_32;
 } unk_D_8AB11D00;
 extern unk_D_8AB11D00 *D_8AB11D00;
-/* RGBA16 preview image handle: set from func_8004D690, passed to func_8AC00F04 (s32). */
+/* RGBA16 preview image handle: set from ResourceManager_LoadImage, passed to func_8AC00F04 (s32). */
 extern u32 D_8AB11D08;
 /* Flag cleared to 0 in three fragment45 files; fragment45_2251A0.c also reads the word at
    + arg0 * 0x94 through a (u8 *) cast. */

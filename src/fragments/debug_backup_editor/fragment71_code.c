@@ -12,21 +12,21 @@
 #include "controller.h"
 
 
-extern void func_8005487C(void *);
+extern void Save_GetOptions(void *);
 void func_8F300020(void) {
     *(s16 *)D_8F300F20 = 0;
     *(s16 *)(D_8F300F20 + 2) = 0;
     *(s32 *)(D_8F300F20 + 4) = 0;
-    func_800476A0(D_8F300F78, 0x10);
-    func_800476FC(D_8F300F78, 0x10);
-    func_80047738(0, func_8004C990(0x33, 5), 0, 0);
+    Font_ClearItemGroups(D_8F300F78, 0x10);
+    Font_SetItemGroups(D_8F300F78, 0x10);
+    Font_SetItemGroupAsset(0, ResourceManager_GetTexture(0x33, 5), 0, 0);
     *(s32 *)D_8F300E10 = 0;
     *(s32 *)D_8F300E14 = 0;
     Save_GetGbTowerSettings(D_8F300F28);
-    func_8005487C(D_8F300F30);
+    Save_GetOptions(D_8F300F30);
     func_8005493C(D_8F300F40);
-    func_80055EF0(D_8F300F48, 0);
-    func_80055EF0(D_8F300F60, 1);
+    Save_GetRoundProgress(D_8F300F48, 0);
+    Save_GetRoundProgress(D_8F300F60, 1);
 }
 void func_8F300020_padding(void) {}
 
@@ -53,17 +53,17 @@ void func_8F3000E8(void) {
     s32 y;
     u8 *record;
 
-    func_800498C4();
+    Font_ResetDrawState();
     Font_EnableTwoCycleTexturing();
     func_8004972C(0, 0, 0xFF, 0xFF);
-    func_800497E4(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800496A4(8, 0);
-    func_800495F8(0x140, 0x28, 1, func_8004C874(0x42, 0x4B));
-    func_800495F8(0x3C, 0x3C, 0, func_8004C874(0x42, 0x5C));
+    Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetActive(8, 0);
+    Font_PrintfAligned(0x140, 0x28, 1, Text_GetString(0x42, 0x4B));
+    Font_PrintfAligned(0x3C, 0x3C, 0, Text_GetString(0x42, 0x5C));
     Font_DisableTwoCycleTexturing();
-    func_800496A4(4, 0);
+    Font_SetActive(4, 0);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495F8(0x140, 0x64, 0, func_8004C874(0x42, D_8F300EAC[*(s32 *)D_8F300E14]));
+    Font_PrintfAligned(0x140, 0x64, 0, Text_GetString(0x42, D_8F300EAC[*(s32 *)D_8F300E14]));
     i = 0;
     do {
         record = D_8F300F48 + *(s32 *)D_8F300E14 * 0x18;
@@ -75,78 +75,78 @@ void func_8F3000E8(void) {
         switch (i) {
         case 0:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x4C));
-            func_800495F8(0x140, y, 0, &D_8F300E3C, D_8F300F28[0]);
+            Font_PrintfAligned(0x140, y, 2, Text_GetString(0x42, 0x4C));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E3C, D_8F300F28[0]);
             break;
         case 1:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x4D));
-            func_800495F8(0x140, y, 0, &D_8F300E44, D_8F300F29);
+            Font_PrintfAligned(0x140, y, 2, Text_GetString(0x42, 0x4D));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E44, D_8F300F29);
             break;
         case 2:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x5B));
-            func_800495F8(0x140, y, 0, &D_8F300E4C, (*(u16 *)D_8F300F40 & 4) != 0);
+            Font_PrintfAligned(0x140, y, 2, Text_GetString(0x42, 0x5B));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E4C, (*(u16 *)D_8F300F40 & 4) != 0);
             break;
         case 3:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x50));
-            func_800495F8(0x140, y, 0, &D_8F300E54, record[0xB]);
+            Font_PrintfAligned(0x140, y, 2, Text_GetString(0x42, 0x50));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E54, record[0xB]);
             break;
         case 4:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x51));
-            func_800495F8(0x140, y, 0, &D_8F300E5C, record[0xA]);
+            Font_PrintfAligned(0x140, y, 2, Text_GetString(0x42, 0x51));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E5C, record[0xA]);
             break;
         case 5:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x52));
-            func_800495F8(0x140, y, 0, &D_8F300E64, record[6]);
+            Font_PrintfAligned(0x140, y, 2, Text_GetString(0x42, 0x52));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E64, record[6]);
             break;
         case 6:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x53));
-            func_800495F8(0x140, y, 0, &D_8F300E6C, record[7]);
+            Font_PrintfAligned(0x140, y, 2, Text_GetString(0x42, 0x53));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E6C, record[7]);
             break;
         case 7:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x54));
-            func_800495F8(0x140, y, 0, &D_8F300E74, record[8]);
+            Font_PrintfAligned(0x140, y, 2, Text_GetString(0x42, 0x54));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E74, record[8]);
             break;
         case 8:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x55));
-            func_800495F8(0x140, y, 0, &D_8F300E7C, record[9]);
+            Font_PrintfAligned(0x140, y, 2, Text_GetString(0x42, 0x55));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E7C, record[9]);
             break;
         case 9:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x56));
-            func_800495F8(0x140, y, 0, &D_8F300E84, *(u16 *)record);
+            Font_PrintfAligned(0x140, y, 2, Text_GetString(0x42, 0x56));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E84, *(u16 *)record);
             break;
         case 10:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x57));
-            func_800495F8(0x140, y, 0, &D_8F300E8C, *(u16 *)(record + 2));
+            Font_PrintfAligned(0x140, y, 2, Text_GetString(0x42, 0x57));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E8C, *(u16 *)(record + 2));
             break;
         case 11:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x58));
-            func_800495F8(0x140, y, 0, &D_8F300E94, *(u16 *)(record + 4));
+            Font_PrintfAligned(0x140, y, 2, Text_GetString(0x42, 0x58));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E94, *(u16 *)(record + 4));
             break;
         case 12:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x59));
-            func_800495F8(0x140, y, 0, &D_8F300E9C, record[0xC]);
+            Font_PrintfAligned(0x140, y, 2, Text_GetString(0x42, 0x59));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E9C, record[0xC]);
             break;
         case 13:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x5A));
-            func_800495F8(0x140, y, 0, &D_8F300EA4, (D_8F300F32 & 4) != 0);
+            Font_PrintfAligned(0x140, y, 2, Text_GetString(0x42, 0x5A));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300EA4, (D_8F300F32 & 4) != 0);
             break;
         }
         i += 1;
     } while (i != 0xE);
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 /* mkdraft:func_8F3000E8 end */
 
@@ -154,16 +154,16 @@ void func_8F300770(void) {
     BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 1);
     func_8F3000E8();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 
-extern void func_80051D64(s32, s32);
+extern void Save_CommitTypedRecord(s32, s32);
 
 // Bits 0x800/0x400 of the halfword at D_80087200 + 0xC move the cursor D_8F300E10
 // over items 0-13; in the halfword at D_80087200 + 8, bit 1 switches between the two
 // 24-byte records at D_8F300F48, 0x8000 toggles the item under the cursor, and 0x4000
-// passes D_8F300F28-D_8F300F60 to Save_SetGbTowerSettings through func_80055F6C and returns 1.
+// passes D_8F300F28-D_8F300F60 to Save_SetGbTowerSettings through Save_SetRoundProgress and returns 1.
 s32 func_8F3007B0(void) {
     s32 result = 0;
     u8 *record;
@@ -279,11 +279,11 @@ s32 func_8F3007B0(void) {
         }
     } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
         Save_SetGbTowerSettings(D_8F300F28);
-        func_800548C4(D_8F300F30);
+        Save_SetOptions(D_8F300F30);
         func_80054974(D_8F300F40);
-        func_80055F6C(D_8F300F48, 0);
-        func_80055F6C(D_8F300F60, 1);
-        func_80051D64(20, 0);
+        Save_SetRoundProgress(D_8F300F48, 0);
+        Save_SetRoundProgress(D_8F300F60, 1);
+        Save_CommitTypedRecord(20, 0);
         result = 1;
     }
     return result;
@@ -405,10 +405,10 @@ void func_8F300CAC(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_8F300770();
         temp_v0 = func_8F300AD0(var_s0);
         var_s0 = temp_v0;
@@ -426,17 +426,17 @@ s32 fragment71_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x424B4544);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_8004C09C(3);
+    ResourceManager_Init(3);
     func_8004C4B0(0x42);
-    func_8004C8C0(0x33);
-    func_80047588(0xD, 0);
+    ResourceManager_LoadTextureFile(0x33);
+    Font_Init(0xD, 0);
     Asset_LoadToSegment(((u32)&D_1000000 & 0x0F000000) >> 24, &D_446E30, D_447D00, 0);
-    func_80055A34();
+    Save_LoadAllBanks();
     func_8F300020();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_8F300CAC();
-    func_80008574();
-    func_80055028();
+    StageContext_Deactivate();
+    Save_FlushDirtyBanks();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

@@ -52,7 +52,7 @@ s32 func_8AB05A6C(s32 arg0, u8 *arg1) {
         break;
     case 1:
         if (D_8AB16958 == 8) {
-            func_800504BC(offset);
+            UiTree_GetDrawOrigin(offset);
             x = *(s16 *)(arg1 + 8) + offset[0];
             y = *(s16 *)(arg1 + 0xA) + offset[1];
             func_8AB00BC4(x, y, D_8AB1269C / 2 + 1, color[0], color[1], color[2]);
@@ -69,8 +69,8 @@ s32 func_8AB05A6C(s32 arg0, u8 *arg1) {
 extern void func_8004E308(void *, s32 (*)(s32, u8 *), u8 *);
 extern void func_8AC05E40(void *, u32, u8 *);
 extern void *func_8AC06D8C(void *, u32, ...);
-extern s32 func_8004DC6C(s32);
-extern s32 func_8004DCFC(s32, s32);
+extern s32 UiScript_Load(s32);
+extern s32 UiScript_CheckResources(s32, s32);
 extern s32 func_80040E80(s32, void *);
 extern s32 TextLabel_DrawCallback(s32, u8 *);
 extern s32 func_8AC00270(s32, u8 *);
@@ -85,8 +85,8 @@ void *func_8AB05B88(void) {
     u8 *p;
 
     _bzero(D_8AB12CB0, 0x250);
-    temp_v0 = func_8004DC6C(0xE0);
-    func_8004DCFC(temp_v0, 0);
+    temp_v0 = UiScript_Load(0xE0);
+    UiScript_CheckResources(temp_v0, 0);
     var_s0 = (void **)MainPool_AllocState(main_pool_get_available(), 0);
     D_8AB167A0 = func_8004EB58((s32)var_s0, temp_v0);
     D_8AB16A14 = func_80040E80((s32)var_s0, &D_8AB1124C);
@@ -239,7 +239,7 @@ case 18: arg0 = func_8AB07F80(1); break;
 void func_8AB064C4(s32 arg0) {
     D_8AB16958 = arg0;
     func_8AC00F04(D_8AB11D08);
-    func_800503A4(D_8AB167A0);
+    UiTree_Draw(D_8AB167A0);
     switch (arg0) {
     case 2:
         func_8AB06650(2);
@@ -310,7 +310,7 @@ s32 func_8AB06718(s32 arg0) {
 
     switch (arg0) {
     case 0:
-        func_8004C8A0(D_8AB126A8, 256, 57, 361);
+        Text_FormatString(D_8AB126A8, 256, 57, 361);
         *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
         func_8AC06400(D_8AB168D8, D_8AB168D0);
         func_8AC06400(D_8AB16980, D_8AB16978);
@@ -336,17 +336,17 @@ s32 func_8AB06718(s32 arg0) {
 extern void func_87F005F0(f32, f32);
 extern void func_87F006BC(void);
 extern u32 func_87F006AC(void);
-extern void func_80021ED8(s32);
-extern void func_800225C4(s32);
+extern void Audio_PlayMusic(s32);
+extern void Audio_FadeOutMusic(s32);
 s32 func_8AB0683C(s32 arg0) {
     s32 result = 5;
     s16 temp_v0;
     switch (arg0) {
     case 0:
         func_87F005F0((f32)(D_8AB16964->unk_08 - 0x140), (f32)(0xF0 - D_8AB16964->unk_0A));
-        func_8004C8A0(D_8AB126A8, 0x100, 0x39, 0x166);
+        Text_FormatString(D_8AB126A8, 0x100, 0x39, 0x166);
         D_8AB16950 = 3;
-        func_800225C4(0x5A);
+        Audio_FadeOutMusic(0x5A);
         break;
     case 1:
         func_87F006BC();
@@ -358,7 +358,7 @@ s32 func_8AB0683C(s32 arg0) {
             break;
         case 2:
             func_8AB00BA4(0x64, D_8AB16950, 0);
-            func_80021ED8(0x14);
+            Audio_PlayMusic(0x14);
             D_8AB16950 -= 1;
             break;
         case 3:
@@ -388,9 +388,9 @@ s32 func_8AB0699C(s32 arg0) {
             *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
             func_8004C594(2, D_8AB12694 + 1);
             if (D_8AB12694 < 9) {
-                func_8004C8A0(D_8AB126A8, 256, 57, func_8AB023EC(9) + 377);
+                Text_FormatString(D_8AB126A8, 256, 57, func_8AB023EC(9) + 377);
             } else {
-                func_8004C8A0(D_8AB126A8, 256, 57, 386);
+                Text_FormatString(D_8AB126A8, 256, 57, 386);
             }
         } else {
             *(u16 *)((u8 *)D_8AB11D00 + 2) &= ~1;
@@ -411,8 +411,8 @@ s32 func_8AB0699C(s32 arg0) {
 extern void func_8004C594(s32, s32);
 
 // The walker's register colour depends on this fragment file's
-// `extern void *func_8004C8A0(void *, s32, s32, s32);` declaration at line 86.
-// With a void return type, func_8004C8A0's result temp does not occupy v0 and
+// `extern void *Text_FormatString(void *, s32, s32, s32);` declaration at line 86.
+// With a void return type, Text_FormatString's result temp does not occupy v0 and
 // the case 1 walker's cursor and byte registers swap (13 rows).
 // The return type is int, not s32, to agree with the implicit int prototype the
 // caller func_8AB0699C uses at line 199 of the fragment file.
@@ -453,7 +453,7 @@ int func_8AB06AE8(s32 arg0) {
         func_8004C594(2, D_8AB12694 + 1);
         break;
     case 1:
-        func_8004C8A0(D_8AB167B0, 256, *(u16 *)((u8 *)D_8AB11D00 + 48), *(u16 *)((u8 *)D_8AB11D00 + 50));
+        Text_FormatString(D_8AB167B0, 256, *(u16 *)((u8 *)D_8AB11D00 + 48), *(u16 *)((u8 *)D_8AB11D00 + 50));
         cursor = D_8AB167B0;
         t = D_8AB16A1E;
         for (i = 0; i < t; i++) {
@@ -572,7 +572,7 @@ s32 func_8AB06D78(s32 arg0) {
         }
         TextHighlight_AnimateScales();
         func_8AB04038();
-        if (((s32) D_8AB16A24 % (s32) (func_80001FF0() / 4)) == 0) {
+        if (((s32) D_8AB16A24 % (s32) (Display_GetRefreshRate() / 4)) == 0) {
             D_8AB1269C -= 1;
             if (D_8AB1269C < 0) {
                 D_8AB1269C = 0;
@@ -593,7 +593,7 @@ s32 func_8AB06D78(s32 arg0) {
                 }
             }
         }
-        if (((s32) D_8AB16A24 % (s32) ((func_80001FF0() / 4) * 2)) == 0) {
+        if (((s32) D_8AB16A24 % (s32) ((Display_GetRefreshRate() / 4) * 2)) == 0) {
             level = D_8AB1269C / 2 + 1;
             if (sp1E_arr[1] == 0) {
                 func_8AB00BA4(0x65, level, 0);
@@ -723,14 +723,14 @@ s32 func_8AB073F4(s32 arg0) {
         *counter = 0;
         *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
         func_8AB04AE4();
-        func_8004C8A0(D_8AB126A8, 256, 57, 389);
+        Text_FormatString(D_8AB126A8, 256, 57, 389);
         D_8AB167AC->unk_02 &= ~1;
         for (i = 0; i < 4; i++) {
             *(u16 *)(D_8AB12678[i] + 2) &= ~1;
         }
         D_8AB16968->unk_02 &= ~2;
         func_8AB00BA4(65550, 0, 0);
-        func_800225C4(40);
+        Audio_FadeOutMusic(40);
         break;
     case 1:
         *counter += 1;
@@ -766,7 +766,7 @@ s32 func_8AB07538(s32 arg0) {
         D_8AB16A2E = 0;
         D_8AB16A30 = 0;
         func_8AB00BA4(0x1000F, 0, 0);
-        func_8004C8A0(D_8AB126A8, 0x100, 0x39, 0x184);
+        Text_FormatString(D_8AB126A8, 0x100, 0x39, 0x184);
         switch (val) {
         case 0:
             D_8AB169A6 = 0;
@@ -828,8 +828,8 @@ s32 func_8AB07538(s32 arg0) {
 
 /* mkdraft:func_8AB07A34 begin */
 extern int func_8AB023EC();
-extern void func_80021ED8(s32);
-extern void func_800545B4(s32, s32);
+extern void Audio_PlayMusic(s32);
+extern void Save_SetAcademyClassMedal(s32, s32);
 
 s32 func_8AB07A34(s32 arg0) {
     static s16 D_8AB16A32;
@@ -843,17 +843,17 @@ s32 func_8AB07A34(s32 arg0) {
 
     switch (arg0) {
     case 0:
-        func_8004C8A0(D_8AB126A8, (*(volatile s16 *)counter = 0) + 0x100, 0x39, 9); // FAKE: volatile store-in-argument reproduces retail's lui a0 / lui at / sh / addiu a0 order
-        func_80021ED8(0x4A);
+        Text_FormatString(D_8AB126A8, (*(volatile s16 *)counter = 0) + 0x100, 0x39, 9); // FAKE: volatile store-in-argument reproduces retail's lui a0 / lui at / sh / addiu a0 order
+        Audio_PlayMusic(0x4A);
         switch (*(u16 *)D_8AB11D0C) {
         case 1:
-            func_800545B4(3, 1);
+            Save_SetAcademyClassMedal(3, 1);
             break;
         case 2:
-            func_800545B4(4, 1);
+            Save_SetAcademyClassMedal(4, 1);
             break;
         case 3:
-            func_800545B4(5, 1);
+            Save_SetAcademyClassMedal(5, 1);
             break;
         }
         break;
@@ -885,10 +885,10 @@ s32 func_8AB07A34(s32 arg0) {
 
 /* mkdraft:func_8AB07C34 begin */
 s32 func_8AB066B4(s32 arg0);
-u8 func_8005453C(s32);
+u8 Save_GetAcademyClassMedal(s32);
 
 extern void func_8AB00B78(s32);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 s32 func_8AB07C34(s32 arg0) {
     static s16 timer;
     s32 result = 0xF;
@@ -899,18 +899,18 @@ s32 func_8AB07C34(s32 arg0) {
     switch (arg0) {
     case 0:
         timer = 0;
-        if (func_8005453C(2) == 1 && func_8005453C(5) == 1) {
+        if (Save_GetAcademyClassMedal(2) == 1 && Save_GetAcademyClassMedal(5) == 1) {
             message = 0xE;
-        } else if (func_8005453C(5) == 1) {
+        } else if (Save_GetAcademyClassMedal(5) == 1) {
             message = 0xD;
-        } else if (func_8005453C(1) == 1 && func_8005453C(4) == 1) {
+        } else if (Save_GetAcademyClassMedal(1) == 1 && Save_GetAcademyClassMedal(4) == 1) {
             message = 0xC;
         } else {
             message = 0xB;
         }
-        func_8004C8A0(D_8AB126A8, 0x100, 0x39, message);
+        Text_FormatString(D_8AB126A8, 0x100, 0x39, message);
         func_8AC06400(D_8AB168D8, D_8AB168D0);
-        func_80021ED8(7);
+        Audio_PlayMusic(7);
         break;
     case 1:
         timer += 1;
@@ -932,7 +932,7 @@ s32 func_8AB07C34(s32 arg0) {
 }
 /* mkdraft:func_8AB07C34 end */
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 s32 func_8AB07DC4(s32 arg0)
 {
     static s16 timer;
@@ -944,12 +944,12 @@ s32 func_8AB07DC4(s32 arg0)
     {
         case 0:
             timer = 0;
-            func_8004C8A0(D_8AB126A8, 0x100, 0x39, 0x183);
-            func_80021ED8(0x4B);
+            Text_FormatString(D_8AB126A8, 0x100, 0x39, 0x183);
+            Audio_PlayMusic(0x4B);
             break;
         case 1:
             timer += new_var;
-            if ((((u32) func_80025D44()) < 2U) && (timer >= 0x3D))
+            if ((((u32) Audio_GetPlayingNoteCount()) < 2U) && (timer >= 0x3D))
             {
                 result = func_8AB07E6C(0);
             }
@@ -961,7 +961,7 @@ s32 func_8AB07DC4(s32 arg0)
 /* mkdraft:func_8AB07E6C begin */
 
 extern void func_8AB00B78(s32);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 
 s32 func_8AB066B4(s32 arg0);
 s32 func_8AB07E6C(s32 arg0) {
@@ -973,9 +973,9 @@ s32 func_8AB07E6C(s32 arg0) {
     switch (arg0) {
     case 0:
         timer = 0;
-        func_8004C8A0(D_8AB126A8, 0x100, 0x39, 6);
+        Text_FormatString(D_8AB126A8, 0x100, 0x39, 6);
         func_8AC06400(D_8AB168D8, D_8AB168D0);
-        func_80021ED8(7);
+        Audio_PlayMusic(7);
         break;
     case 1:
         timer += 1;
@@ -1010,7 +1010,7 @@ s32 func_8AB07F80(s32 arg0) {
         (*D_8AB16A3A_ptr) = 0;
         func_8AB05A00();
         D_8AB167AC->unk_02 &= 0xFFFE;
-        func_8004C8A0(D_8AB126A8, 0x100, 0x3A, 0x24);
+        Text_FormatString(D_8AB126A8, 0x100, 0x3A, 0x24);
         *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
         func_8AB04AE4();
         D_8AB16960->unk_02 |= 2;
@@ -1018,7 +1018,7 @@ s32 func_8AB07F80(s32 arg0) {
         ptr = D_8AB16A10;
         *(u16 *)((u8 *)ptr + 2) |= 2;
         func_8AB00BA4(0x66, 0, 0);
-        func_80021ED8(7);
+        Audio_PlayMusic(7);
         break;
     case 1:
         (*D_8AB16A3A_ptr) += 1;
