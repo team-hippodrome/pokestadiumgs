@@ -78,7 +78,7 @@ void func_80072738_padding(void);
 void Minigame_ProcessInput(u8 *arg0);
 void Minigame_ResetControllerPoll(u8 *arg0);
 void Minigame_ResetRoundPlayers(u8 *arg0);
-void func_800727D4(s32 arg0);
+void Game_State10_MiniGames(s32 arg0);
 
 
 void func_80072264(u8 *arg0, u8 *arg1, s32 arg2);

@@ -1266,7 +1266,7 @@ extern u8 D_1000D08[];
 // Project the model shadow onto y = 0 and fade it with height.
 void Geo_NodeShadow(S1_unk_D_86002F34_alt12 *node) ;
 
-extern void func_8006D2C0(void);
+extern void FrameCounter_Update(void);
 void Geo_RenderRootNode(u8 *node) ;
 
 void Geo_ProcessCallbacks(S1_GraphNode *root, s32 event) ;

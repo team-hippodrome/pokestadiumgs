@@ -167,7 +167,7 @@ void func_8150E04C(s32 double_speed);
 void func_8150FAB0(void);
 void func_8150F93C(u16 address, u8 value, u16 time);
 void func_8150FD60(void);
-void* func_800071A4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void* GfxImage_Allocate(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 main_pool_alloc(s32 arg0, s32 arg1);
 s32 func_81506D9C(s32 arg0);
 
@@ -1751,8 +1751,8 @@ void func_81503F90(s32 tvType, s32 port, OSId thread_id, s32 thread_priority, OS
 
     D_8152FC89 = tvType;
     if (D_8152EA6C == NULL) {
-        D_8152E950 = func_800071A4(0, 2, 320, 288, 1);
-        D_8152E954 = func_800071A4(0, 2, 320, 288, 1);
+        D_8152E950 = GfxImage_Allocate(0, 2, 320, 288, 1);
+        D_8152E954 = GfxImage_Allocate(0, 2, 320, 288, 1);
         D_8152EA60 = 0x180000;
         do {
             D_8152EA6C = (u8*)main_pool_alloc(D_8152EA60 + 0x191AF0, 0);

@@ -25,7 +25,7 @@ extern s32 func_80040E80(s32, void *);
 extern void *func_8AC06D8C();
 extern void func_8AB01378(s32, void *, s16);
 extern s32 func_8AB00548(void);
-extern void func_8004E308(void *, void *, void *);
+extern void UiNode_SetCallback(void *, void *, void *);
 extern void func_8AC05E40(void *, s32, s32);
 extern s32 TextLabel_DrawCallback(s32, void *);
 extern s32 TextNumber_DrawCallback(s32, void *);
@@ -39,7 +39,7 @@ extern s32 func_8AB01C04(s32, void *);
 //    when bit i of D_8AB11D0C[0xE] is set mark the record active (*(s16 *)slot
 //    = 1) and bump D_8AB12690.
 // 3. Allocate the menu object (D_8AB16CF0) from the main pool via
-//    func_8004EB58, stash func_80040E80's result in D_8AB16F78, and mark the
+//    UiScript_Build, stash func_80040E80's result in D_8AB16F78, and mark the
 //    object with bits 0x1/0x2 of its 16-bit header field at +2.
 // 4. Create the four per-player children ("pli1".."pli4",
 //    D_8AB16CF8[0..3]) and for each one clear header bit 0, set it back when
@@ -49,7 +49,7 @@ extern s32 func_8AB01C04(s32, void *);
 //    "qwfi", "efct", "mond", "mess", "rule", "timw", "atim", "qwu1/qws1"
 //    groups, "pic1".."pic4", "fin1".."fin3", "qit1".."qit4", "nok1".."nok4",
 //    "gooo", "abu1"), clear header bit 1 on the display ones and attach their
-//    draw callbacks with func_8004E308.
+//    draw callbacks with UiNode_SetCallback.
 // 6. Reset the frame/pause counters (D_8AB16F70, D_8AB16F74, D_8AB16F68,
 //    D_8AB11D0C[0x10] = 0, D_8AB16F60 = -1) and return the menu object.
 //
@@ -92,7 +92,7 @@ void *func_8AB0A950(void) {
     temp_v0 = UiScript_Load(0xE1);
     UiScript_CheckResources(temp_v0, 0);
     temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
-    D_8AB16CF0 = func_8004EB58(temp_v0_2, temp_v0);
+    D_8AB16CF0 = UiScript_Build(temp_v0_2, temp_v0);
     D_8AB16F78 = func_80040E80(temp_v0_2, &D_8AB112A4);
     MainPool_FinalizeAllocation(temp_v0_2);
     func_8AC06E98(D_8AB16CF0);
@@ -133,19 +133,19 @@ void *func_8AB0A950(void) {
     *(u16 *)((u8 *)D_8AB16EE0 + 2) &= 0xFFFE;
     D_8AB16EE4 = func_8AC06D8C(D_8AB16CF0, 0x65666374, &D_8AB16EE0);
     func_8AB00548();
-    func_8004E308(D_8AB16EE4, func_8AC033B8, &D_8AB16508);
+    UiNode_SetCallback(D_8AB16EE4, func_8AC033B8, &D_8AB16508);
     D_8AB16D08 = func_8AC06D8C(D_8AB16CF0, 0x6D6F6E64);
-    func_8004E308(D_8AB16D08, TextLabel_DrawCallback, D_8AB16D10);
+    UiNode_SetCallback(D_8AB16D08, TextLabel_DrawCallback, D_8AB16D10);
     D_8AB11D00 = func_8AC06D8C(D_8AB16CF0, 0x6D657373);
     *(u16 *)((u8 *)D_8AB11D00 + 2) &= 0xFFFE;
-    func_8004E308(D_8AB11D00, TextLabel_DrawCallback, D_8AB126A8);
+    UiNode_SetCallback(D_8AB11D00, TextLabel_DrawCallback, D_8AB126A8);
     D_8AB12688 = func_8AC06D8C(D_8AB16CF0, 0x72756C65);
     D_8AB12688->unk_02 &= 0xFFFE;
-    func_8004E308(D_8AB12688, TextLabel_DrawCallback, &D_8AB12BA8);
+    UiNode_SetCallback(D_8AB12688, TextLabel_DrawCallback, &D_8AB12BA8);
     D_8AB16F58 = func_8AC06D8C(D_8AB16CF0, 0x74696D77);
     *(u16 *)((u8 *)D_8AB16F58 + 2) |= 1;
     D_8AB16F5C = func_8AC06D8C(D_8AB16CF0, 0x6174696D, &D_8AB16F58);
-    func_8004E308(D_8AB16F5C, TextNumber_DrawCallback, &D_8AB16F6C);
+    UiNode_SetCallback(D_8AB16F5C, TextNumber_DrawCallback, &D_8AB16F6C);
     func_8AC02C80(D_8AB16CF0, 0x71777531, 0x71777532, &D_8AB16EE8);
     func_8AC02C80(D_8AB16CF0, 0x71777331, 0x71777332, &D_8AB16F18);
     D_8AB16E10 = func_8AC06D8C(D_8AB16CF0, 0x70696331);
@@ -155,9 +155,9 @@ void *func_8AB0A950(void) {
     D_8AB16E30 = func_8AC06D8C(D_8AB16CF0, 0x66696E31);
     D_8AB16E34 = func_8AC06D8C(D_8AB16CF0, 0x66696E32);
     D_8AB16E38 = func_8AC06D8C(D_8AB16CF0, 0x66696E33);
-    func_8004E308(D_8AB16E30, func_8AB01C04, NULL);
-    func_8004E308(D_8AB16E34, func_8AB01C04, NULL);
-    func_8004E308(D_8AB16E38, func_8AB01C04, NULL);
+    UiNode_SetCallback(D_8AB16E30, func_8AB01C04, NULL);
+    UiNode_SetCallback(D_8AB16E34, func_8AB01C04, NULL);
+    UiNode_SetCallback(D_8AB16E38, func_8AB01C04, NULL);
     D_8AB16E3C = func_8AC06D8C(D_8AB16CF0, 0x71697431);
     D_8AB16E40 = func_8AC06D8C(D_8AB16CF0, 0x71697432);
     D_8AB16E44 = func_8AC06D8C(D_8AB16CF0, 0x71697433);
@@ -166,10 +166,10 @@ void *func_8AB0A950(void) {
     D_8AB16E24 = func_8AC06D8C(D_8AB16CF0, 0x6E6F6B32);
     D_8AB16E28 = func_8AC06D8C(D_8AB16CF0, 0x6E6F6B33);
     D_8AB16E20[3] = func_8AC06D8C(D_8AB16CF0, 0x6E6F6B34);
-    func_8004E308(D_8AB16E20[0], TextNumber_DrawCallback, &D_8AB12CB2);
-    func_8004E308(D_8AB16E24, TextNumber_DrawCallback, &D_8AB12D46);
-    func_8004E308(D_8AB16E28, TextNumber_DrawCallback, &D_8AB12DDA);
-    func_8004E308(D_8AB16E2C, TextNumber_DrawCallback, &D_8AB12E6E);
+    UiNode_SetCallback(D_8AB16E20[0], TextNumber_DrawCallback, &D_8AB12CB2);
+    UiNode_SetCallback(D_8AB16E24, TextNumber_DrawCallback, &D_8AB12D46);
+    UiNode_SetCallback(D_8AB16E28, TextNumber_DrawCallback, &D_8AB12DDA);
+    UiNode_SetCallback(D_8AB16E2C, TextNumber_DrawCallback, &D_8AB12E6E);
     D_8AB16F64 = func_8AC06D8C(D_8AB16CF0, 0x676F6F6F);
     D_8AB16E4C = func_8AC06D8C(D_8AB16CF0, 0x61627531);
     func_8AC05E40(D_8AB16CF0, 0x61627531, &D_8AB16E50);

@@ -17,10 +17,10 @@ S1_unk_D_800A7440* GfxRect_SetBounds(S1_unk_D_800A7440* arg0, s16 x1, s16 y1, s1
 s32 GfxRect_ClipToScissor(S1_unk_D_800A7440 *arg0);
 void Gfx_SetScissorRect(Gfx **displayList, s16 x, s16 y, s16 width, s16 height);
 void GfxImage_Initialize(GfxImage *arg0, s32 fmt, s32 size, s32 width, s32 height, u32 img_p);
-void * func_800071A4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void * GfxImage_Allocate(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void GfxImage_AttachDepthBuffer(u8 *arg0, u8 *arg1);
 void GfxImage_ResetCurrent(void);
-s32 func_8000731C(void);
+s32 GfxImage_GetCurrent(void);
 void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image);
 void GfxImage_FillCurrent(void *arg0, u16 arg1);
 

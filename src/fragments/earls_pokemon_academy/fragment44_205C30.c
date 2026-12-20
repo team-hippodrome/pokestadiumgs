@@ -243,7 +243,7 @@ void func_8AF18190(void) {
 
 /* mkdraft:func_8AF181F4 begin */
 extern s32 func_8004C4B0(s32 value);
-extern void func_8004E308();
+extern void UiNode_SetCallback();
 extern void func_8AC02C80(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 extern void func_8AC05E40(s32 arg0, s32 arg1, s32 arg2);
 extern s32 func_8AC06D8C(s32 arg0, s32 arg1);
@@ -305,8 +305,8 @@ void func_8AF181F4(void) {
     D_8AF34F64 = &D_8AF34EE0;
     D_8AF34FB0 = func_8AC06D8C((s32) temp_v0, 0x74655F31);
     D_8AF34FB4 = func_8AC06D8C((s32) temp_v0, 0x74655F33);
-    func_8004E308((s32) D_8AF34FB0, func_8AF013D8, NULL);
-    func_8004E308((s32) D_8AF34FB4, func_8AF013D8, NULL);
+    UiNode_SetCallback((s32) D_8AF34FB0, func_8AF013D8, NULL);
+    UiNode_SetCallback((s32) D_8AF34FB4, func_8AF013D8, NULL);
     D_8AF34FB8 = func_8AC06D8C((s32) temp_v0, 0x626F6F6B);
     D_8AF34FBC = func_8AC06D8C((s32) temp_v0, 0x70616765);
     D_8AF34FD0 = func_8AC06D8C((s32) temp_v0, 0x6E5F7769);
@@ -325,8 +325,8 @@ void func_8AF181F4(void) {
     D_8AF3502C = func_8AC06D8C((s32) temp_v0, 0x6B5F6B5F);
     D_8AF35028->unk_02 = (u16) (D_8AF35028->unk_02 & 0xFFFE);
     D_8AF35028->unk_02 = (u16) (D_8AF35028->unk_02 & 0xFFFD);
-    func_8004E308(D_8AF35024, (s32 *) func_8AF179C0, NULL);
-    func_8004E308(D_8AF3502C, (s32 *) func_8AF17A5C, NULL);
+    UiNode_SetCallback(D_8AF35024, (s32 *) func_8AF179C0, NULL);
+    UiNode_SetCallback(D_8AF3502C, (s32 *) func_8AF17A5C, NULL);
     temp_v0_2 = func_8AF003A8(0x35);
     temp_v0_3 = func_8AC06D8C(temp_v0_2, 0x7469746C);
     D_8AF34FF0 = temp_v0_3;

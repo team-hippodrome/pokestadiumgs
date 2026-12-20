@@ -71,7 +71,7 @@ struct TargetGraphNode {
     void* unk_20;
 };
 // Attaches a callback to node and calls it with event 0.
-void func_8004E308(TargetGraphNode* arg0, TargetGraphCallback arg1, void* arg2) {
+void UiNode_SetCallback(TargetGraphNode* arg0, TargetGraphCallback arg1, void* arg2) {
     if (arg1 != NULL) {
         arg1 = func_80003240(arg1);
     }
@@ -401,7 +401,9 @@ u16 func_8004EB38(u16 *arg0) { return *arg0; }
 // The size of the command at arg0.
 s32 func_8004EB40(u16 *arg0) { u16 index = *arg0; return ((unk_D_80097154 *)D_80097154)[index].unk_00; }
 
-s32 func_8004EB58(s32 arg0, s32 arg1) {
+/* Runs a UI layout command stream and builds its tree of UI nodes, returning
+ * the root. */
+s32 UiScript_Build(s32 arg0, s32 arg1) {
     typedef struct CallbackEntry {
         void (*callback)(void);
         s32 unused;

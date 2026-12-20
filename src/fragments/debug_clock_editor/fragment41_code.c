@@ -304,7 +304,7 @@ void func_88C00CE4(f32 arg0, s32 arg1) {
     s32 sp44;
     s16 *dims;
 
-    dims = (s16 *)func_8000731C();
+    dims = (s16 *)GfxImage_GetCurrent();
     sp50 = Gfx_AllocDisplayList(0x40);
     sp4C = Gfx_AllocDisplayList(0x40);
     sp48 = Gfx_AllocDisplayList(0x10);

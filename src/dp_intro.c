@@ -265,7 +265,7 @@ void Thread5_CreateThread(void) {
     D_800AA9E0.unk_A8A = 0;
     D_800AA9E0.unk_A8B = 0;
     D_800AA9E0.unk_A8C = 1.0f;
-    D_800AA9E0.unk_9E0 = (FramebufferInfo *)func_800071A4(0, 2, 0x280, 1, 1);
+    D_800AA9E0.unk_9E0 = (FramebufferInfo *)GfxImage_Allocate(0, 2, 0x280, 1, 1);
     Display_ClearFramebufferLine(1);
     Dma_WriteChunks(D_800AB4A0, (u8 *)0xB0000B70, (u8 *)0xB0000C70, 0);
 }

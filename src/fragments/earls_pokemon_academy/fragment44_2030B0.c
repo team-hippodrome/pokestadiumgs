@@ -321,7 +321,7 @@ void func_8AF15F28(void) {
     // The hex arguments below are four-character ASCII tags: "po_w", "ya_l", "ya_r",
     // "onof", "r_l_" and "r_r_".
     D_8AF337E0 = func_8AC06D8C(temp_v0, 0x706F5F77);
-    func_8004E308(D_8AF337E0, (s32 *)func_8AF15E80, 0);
+    UiNode_SetCallback(D_8AF337E0, (s32 *)func_8AF15E80, 0);
     func_8AC05ED4(temp_v0, 0x79615F6C, &D_8AF33CB8);
     func_8AC05ED4(temp_v0, 0x79615F72, &D_8AF33D30);
     D_8AF337E4 = func_8AC06D8C(temp_v0, 0x6F6E6F66);

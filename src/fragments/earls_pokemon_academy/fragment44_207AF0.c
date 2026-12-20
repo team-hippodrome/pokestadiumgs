@@ -504,7 +504,7 @@ extern void *func_8AF00504(s16);
 extern s32 func_8AF003A8(s16);
 extern void func_8AC06E98(void *);
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(s32, s32 *, s32 *);
+extern void UiNode_SetCallback(s32, s32 *, s32 *);
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern void *D_8AF37030, *D_8AF35188, *D_8AF35174, *D_8AF35178;
 extern void *D_8AF351A4;
@@ -571,8 +571,8 @@ void func_8AF1A764(void) {
     D_8AF3517C->unk_32 = 0xD1;
     D_8AF35174 = (void *)func_8AC06D8C(page, 0x6974656D);
     D_8AF35178 = (void *)func_8AC06D8C(page, 0x62756E5F);
-    func_8004E308((s32)D_8AF35174, (s32 *)func_8AC02898, (s32 *)&D_8AF355A8);
-    func_8004E308((s32)D_8AF35178, (s32 *)func_8AC02898, (s32 *)&D_8AF356A8);
+    UiNode_SetCallback((s32)D_8AF35174, (s32 *)func_8AC02898, (s32 *)&D_8AF355A8);
+    UiNode_SetCallback((s32)D_8AF35178, (s32 *)func_8AC02898, (s32 *)&D_8AF356A8);
     D_8AF3518C = (void *)func_8AC06D8C(page, 0x6F6E6F66);
     D_8AF35190 = (void *)func_8AC06D8C(page, 0x74797065);
     D_8AF35194 = (void *)func_8AC06D8C(page, 0x775F685F);
@@ -589,8 +589,8 @@ void func_8AF1A764(void) {
     D_8AF3519C = (void *)func_8AC06D8C(page, 0x70696330);
     D_8AF351A0 = (void *)func_8AC06D8C(page, 0x70696331);
     D_8AF351A4 = (void *)func_8AC06D8C(page, 0x70696363);
-    func_8004E308((s32)D_8AF3519C, (s32 *)func_8AC03C28, (s32 *)D_8AF351A4);
-    func_8004E308((s32)D_8AF351A0, (s32 *)func_8AC03C28, (s32 *)D_8AF351A4);
+    UiNode_SetCallback((s32)D_8AF3519C, (s32 *)func_8AC03C28, (s32 *)D_8AF351A4);
+    UiNode_SetCallback((s32)D_8AF351A0, (s32 *)func_8AC03C28, (s32 *)D_8AF351A4);
     D_8AF3519C->unk_02 &= 0xFFFE;
     D_8AF351A0->unk_02 &= 0xFFFE;
     D_8AF35180 = (u8 *)func_8AC06D8C(page, 0x69745F77);
@@ -609,10 +609,10 @@ void func_8AF1A764(void) {
     ers1 = func_8AC06D8C(page, 0x65727331);
     ers2 = func_8AC06D8C(page, 0x65727332);
     ers3 = func_8AC06D8C(page, 0x65727333);
-    func_8004E308(ers0, (s32 *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
-    func_8004E308(ers1, (s32 *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
-    func_8004E308(ers2, (s32 *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
-    func_8004E308(ers3, (s32 *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
+    UiNode_SetCallback(ers0, (s32 *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
+    UiNode_SetCallback(ers1, (s32 *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
+    UiNode_SetCallback(ers2, (s32 *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
+    UiNode_SetCallback(ers3, (s32 *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
     D_8AF357B0 = (s32)Text_GetString(0x3B, 0x46);
     // FAKE: the (u32) conversion keeps the row offset as a separate *4 then *12;
     // without it IDO folds the row stride into one *48.
@@ -832,7 +832,7 @@ extern s32 func_8AF003A8(s16);
 extern void func_8AC06E98(void *);
 extern void func_8AC05E40(s32, s32, s32);
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(s32, s32 *, s32 *);
+extern void UiNode_SetCallback(s32, s32 *, s32 *);
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern s32 func_8AF013D8(s32, void *);
 
@@ -845,8 +845,8 @@ void func_8AF1B5E0(void) {
     func_8AC06E98((void *)page);
     D_8AF371F4 = (u8 *)func_8AC06D8C(page, 0x79756231);
     D_8AF371F8 = (u8 *)func_8AC06D8C(page, 0x79756232);
-    func_8004E308((s32)D_8AF371F4, (s32 *)func_8AF013D8, NULL);
-    func_8004E308((s32)D_8AF371F8, (s32 *)func_8AF013D8, NULL);
+    UiNode_SetCallback((s32)D_8AF371F4, (s32 *)func_8AF013D8, NULL);
+    UiNode_SetCallback((s32)D_8AF371F8, (s32 *)func_8AF013D8, NULL);
     D_8AF37204 = (u8 *)func_8AC06D8C(page, 0x6D5F3230);
     D_8AF37208 = (u8 *)func_8AC06D8C(page, 0x635F3230);
     func_8AC05E40(page, 0x736F7531, (s32)D_8AF37100);

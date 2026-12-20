@@ -538,7 +538,7 @@ void func_88B010A0(f32 arg0, s32 arg1) {
     Vp *viewport;
     s32 mode;
 
-    dims = (s16 *)func_8000731C();
+    dims = (s16 *)GfxImage_GetCurrent();
     mtx0 = Gfx_AllocDisplayList(0x40);
     mtx1 = Gfx_AllocDisplayList(0x40);
     viewport = Gfx_AllocDisplayList(0x10);
@@ -599,7 +599,7 @@ void func_88B01438(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5) {
         return;
     }
 
-    dims = (s16 *)func_8000731C();
+    dims = (s16 *)GfxImage_GetCurrent();
     vertices = Gfx_AllocDisplayList(sizeof(Vtx) * 4);
     matrix = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
     viewport = Gfx_AllocDisplayList(sizeof(Vp) * 1);

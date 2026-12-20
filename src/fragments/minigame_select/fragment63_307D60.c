@@ -467,7 +467,7 @@ void func_87E05148(void *arg0) {
     for (i = 0; i != 4; i++, record += 0x94, *(s32 *)(record - 0x90) = temp) {
         *(s32 *)(record + 0) = i;
         *(s32 *)(record + 8) = unk;
-        temp = func_800071A4(0, 2, 100, 26, 0);
+        temp = GfxImage_Allocate(0, 2, 100, 26, 0);
     }
 }
 

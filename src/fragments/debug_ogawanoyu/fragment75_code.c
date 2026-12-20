@@ -324,7 +324,7 @@ void func_8FA00E2C(void) {
                         // gives entry s1 and anim s0 instead of entry s0 and anim s1 (score 70).
     func_800088DC();
     GfxImage_FillCurrent(&D_800D0510, 0x5295);
-    func_8006D2C0();
+    FrameCounter_Update();
     anim = D_8FA01D40; entry = D_8FA01D30; end = &D_8FA01D38; do {
         D_8FA02014 = *entry;
         D_8FA02010 = (s32)anim;

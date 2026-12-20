@@ -45,7 +45,7 @@ typedef struct PokeIconSlot44300 {
     /* 0x07 */ u8 pad_07;
     /* 0x08 */ IconVector44300 unk_08;
     /* 0x14 */ f32 unk_14;
-    /* 0x18 */ GfxImage *image; // color image from func_800071A4
+    /* 0x18 */ GfxImage *image; // color image from GfxImage_Allocate
     /* 0x1C */ s32 unk_1C;
     /* 0x20 */ s32 unk_20;
 } PokeIconSlot44300; // size = 0x24

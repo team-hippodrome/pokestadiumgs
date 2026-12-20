@@ -399,7 +399,7 @@ void func_87E02470(u8 *arg0) {
         *(s32 *)(record + 0) = 0;
         *(s32 *)(record + 4) = i;
         *(s32 *)(record + 8) = unk;
-        temp = func_800071A4(0, 2, 124, 51, 0);
+        temp = GfxImage_Allocate(0, 2, 124, 51, 0);
     }
 }
 

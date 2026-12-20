@@ -125,7 +125,9 @@ extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];
 extern void Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, void *);
-s32 func_80068CBC(void *arg0) {
+/* Runs the Free Battle rules screen (fragment 6) on a 0x5C-byte copy of the
+ * battle setup and returns its result. */
+s32 FreeBattle_RunRules(void *arg0) {
     s32 var_v1;
     s32 sp2C;
     void *temp_v0;
@@ -172,7 +174,9 @@ extern s32 func_8006A328(u16);
 extern s32 func_8006A2F8(u16);
 extern void func_8006A2EC(void);
 
-void func_80068E14(void) {
+/* Game state 16: Free Battle. Runs the rules screen, team entry, battle prep,
+ * battle order select and the battle engine in a loop. */
+void Game_State16_FreeBattle(void) {
     s32 state;
     void *sp90;
     void *sp8C;
@@ -204,7 +208,7 @@ void func_80068E14(void) {
                 _bzero(&sp64, sizeof(Copy9Layout));
             }
             BattleSetup_ResetTeamEntry();
-            if (func_80068CBC(&sp64) != 0) {
+            if (FreeBattle_RunRules(&sp64) != 0) {
                 if ((func_8006A3E0() & 0xFF) != 2U) {
                     state = 3;
                 } else {

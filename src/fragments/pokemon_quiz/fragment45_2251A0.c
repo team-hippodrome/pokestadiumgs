@@ -1654,7 +1654,7 @@ extern void *func_8AB0B52C(void);
 extern void *func_8AB0E1FC(void);
 extern s16 D_8AB1418C, D_8AB1418E, D_8AB12690, D_8AB14668;
 extern void func_8AB03CE8(void);
-extern void func_8004E308(void *, void *, s32);
+extern void UiNode_SetCallback(void *, void *, s32);
 void func_8AB04210(void) {
     void *s2;
     s32 i;
@@ -1722,7 +1722,7 @@ void func_8AB04210(void) {
     D_8AB12670 = func_8AC06D8C(s2, 0x616E7333);
     D_8AB12674 = func_8AC06D8C(s2, 0x616E7334);
     for (i = 0; i < 4; i++) {
-        func_8004E308(((void **)D_8AB12668)[i], (void *)TextLabel_DrawCallback, (s32)(D_8AB127A8 + i * 0x100));
+        UiNode_SetCallback(((void **)D_8AB12668)[i], (void *)TextLabel_DrawCallback, (s32)(D_8AB127A8 + i * 0x100));
         *(s32 *)((u8 *)((void **)D_8AB12668)[i] + 0x28) = -1;
         *(s32 *)((u8 *)((void **)D_8AB12668)[i] + 0x2C) = -1;
     }
@@ -1733,7 +1733,7 @@ void func_8AB04210(void) {
     ((void **)D_8AB12678)[2] = func_8AC06D8C(s2, 0x616E6233);
     ((void **)D_8AB12678)[3] = func_8AC06D8C(s2, 0x616E6234);
     for (i = 0; i < 4; i++) {
-        func_8004E308(((void **)D_8AB12678)[i], func_8AC03AFC, 0);
+        UiNode_SetCallback(((void **)D_8AB12678)[i], func_8AC03AFC, 0);
         *(u16 *)((u8 *)((void **)D_8AB12678)[i] + 2) &= ~1;
     }
     if (D_8AB1269E == 4 || D_8AB1269E == 6 || D_8AB1269E == 8) {
@@ -1763,7 +1763,7 @@ void func_8AB04210(void) {
     D_8AB141D4 = func_8AC06D8C(s2, 0x70696334);
     for (i = 0; i < 4; i++) {
         *(void **)(D_8AB141D8 + i * 0x10) = ((void **)D_8AB12668)[i];
-        func_8004E308(((void **)D_8AB141C8)[i], func_8AB01C88, (s32)(D_8AB141D8 + i * 0x10));
+        UiNode_SetCallback(((void **)D_8AB141C8)[i], func_8AB01C88, (s32)(D_8AB141D8 + i * 0x10));
     }
     switch (D_8AB1269E) {
     case 0: case 1: case 2: case 3:

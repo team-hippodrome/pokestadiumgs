@@ -306,7 +306,7 @@ extern s32 D_8AF2BA88;
 extern u16 *D_8AF2BA84;
 extern void func_8AF013D8();
 extern int sprintf(char *, const char *, ...);
-extern void func_8004E308(s32, void *, s32);
+extern void UiNode_SetCallback(s32, void *, s32);
 void func_8AF0ACDC(void) {
     s32 pad[2]; // FAKE
     u8 *data = D_8AF26944;
@@ -374,12 +374,12 @@ void func_8AF0ACDC(void) {
     D_8AF2D3B8 = (void *)func_8AC06D8C(page, 0x6D747361);
     D_8AF2D3BC = (void *)func_8AC06D8C(page, 0x6D747362);
     D_8AF2D3C0 = (void *)func_8AC06D8C(page, 0x6D747370);
-    func_8004E308((s32)D_8AF2D3AC, func_8AF0A6E4, 0);
-    func_8004E308((s32)D_8AF2D3B0, func_8AF0A6E4, 1);
-    func_8004E308((s32)D_8AF2D3B4, func_8AF0A6E4, 2);
-    func_8004E308((s32)D_8AF2D3B8, func_8AF0A6E4, 3);
-    func_8004E308((s32)D_8AF2D3BC, func_8AF0A6E4, 4);
-    func_8004E308((s32)D_8AF2D3C0, func_8AF0A6E4, 5);
+    UiNode_SetCallback((s32)D_8AF2D3AC, func_8AF0A6E4, 0);
+    UiNode_SetCallback((s32)D_8AF2D3B0, func_8AF0A6E4, 1);
+    UiNode_SetCallback((s32)D_8AF2D3B4, func_8AF0A6E4, 2);
+    UiNode_SetCallback((s32)D_8AF2D3B8, func_8AF0A6E4, 3);
+    UiNode_SetCallback((s32)D_8AF2D3BC, func_8AF0A6E4, 4);
+    UiNode_SetCallback((s32)D_8AF2D3C0, func_8AF0A6E4, 5);
     D_8AF2D3AC[1] &= ~2;
     D_8AF2D3B0[1] &= ~2;
     D_8AF2D3B4[1] &= ~2;
@@ -388,8 +388,8 @@ void func_8AF0ACDC(void) {
     D_8AF2D3C0[1] &= ~2;
     D_8AF2D3C4 = (void *)func_8AC06D8C(page, 0x74655F31);
     D_8AF2D3C8 = (void *)func_8AC06D8C(page, 0x74655F32);
-    func_8004E308((s32)D_8AF2D3C4, func_8AF013D8, 0);
-    func_8004E308((s32)D_8AF2D3C8, func_8AF013D8, 0);
+    UiNode_SetCallback((s32)D_8AF2D3C4, func_8AF013D8, 0);
+    UiNode_SetCallback((s32)D_8AF2D3C8, func_8AF013D8, 0);
     D_8AF2D3D0 = (void *)func_8AC06D8C(page, 0x626F6F6B);
     i = 0;
     do {
@@ -426,7 +426,7 @@ void func_8AF0ACDC(void) {
     D_8AF2D3CC = (void *)func_8AC06D8C(page, 0x706F6B65);
     D_8AF2BA88 = func_80041C98(1);
     D_8AF2BA84 = ModelPreview_Create(D_8AF2BA88, 0x60, 0x70);
-    func_8004E308((s32)D_8AF2D3CC, func_8AF0A850, 0);
+    UiNode_SetCallback((s32)D_8AF2D3CC, func_8AF0A850, 0);
     func_80042D74(D_8AF2BA84, func_8AF0A800);
     ModelPreview_SetSpecies(D_8AF2BA84, id);
     *D_8AF2BA84 |= 0x100;

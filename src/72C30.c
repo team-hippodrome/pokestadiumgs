@@ -320,7 +320,9 @@ extern u8 D_81000000[];
 extern u8 fragment26_ROM_START[];
 extern u8 fragment27_ROM_START[];
 #define G ((unk_D_801291E0 *)&D_801291E0)
-void func_800727D4(s32 arg0) {
+/* Game state 10 (and the attract demo with `arg0` 1): loads the mini-game
+ * libraries and runs the Mini-Game Park in its own 'mini' pool state. */
+void Game_State10_MiniGames(s32 arg0) {
     s32 state;
     main_pool_push_state(0x6D696E69);
     Fragment_Load(SEG(D_81A00000), fragment3_ROM_START, fragment3_ROM_END);

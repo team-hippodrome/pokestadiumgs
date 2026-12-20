@@ -92,7 +92,7 @@ void func_87F0A91C(s32 arg0, u8 *arg1) {
 }
 
 struct TargetGraphNode;
-extern void func_8004E308(struct TargetGraphNode *, s32 (*)(s32, struct TargetGraphNode *), void *);
+extern void UiNode_SetCallback(struct TargetGraphNode *, s32 (*)(s32, struct TargetGraphNode *), void *);
 void func_87F0A714(s32, Fragment64BarNode *);
 void func_87F0A988(TreeNode_80050428 *arg0, s32 arg1, s32 arg2, s32 arg3, u32 *arg4, u32 *arg5) {
     u8 *first;
@@ -110,8 +110,8 @@ void func_87F0A988(TreeNode_80050428 *arg0, s32 arg1, s32 arg2, s32 arg3, u32 *a
     }
     func_87F0A66C(first, arg4, arg5);
     func_87F0A66C(second, arg4, arg5);
-    func_8004E308((struct TargetGraphNode *)first, (s32 (*)(s32, struct TargetGraphNode *))func_87F0A714, (void *)func_87F0A61C());
-    func_8004E308((struct TargetGraphNode *)second, (s32 (*)(s32, struct TargetGraphNode *))func_87F0A91C, (void *)func_87F0A61C());
+    UiNode_SetCallback((struct TargetGraphNode *)first, (s32 (*)(s32, struct TargetGraphNode *))func_87F0A714, (void *)func_87F0A61C());
+    UiNode_SetCallback((struct TargetGraphNode *)second, (s32 (*)(s32, struct TargetGraphNode *))func_87F0A91C, (void *)func_87F0A61C());
     **(s32 **)(first + 0x20) = arg1;
     **(s32 **)(second + 0x20) = arg1;
     *(void **)(*(u8 **)(first + 0x20) + 8) = *(void **)(second + 0x20);
@@ -156,14 +156,14 @@ void func_87F0AA80(TreeNode_80050428 *arg0, s32 arg1, s32 arg2) {
     UiImageNode_PlayAnimation(sp24, arg2);
 }
 /* Warning: struct TreeNode_80050428 is not defined (only forward-declared) */
-extern void func_8004E308(TargetGraphNode *, TargetGraphCallback, void *);
+extern void UiNode_SetCallback(TargetGraphNode *, TargetGraphCallback, void *);
 void *func_87F0AB08(TreeNode_80050428 *arg0, s32 arg1, void (*arg2)(s32, u8 *), void *arg3) {
     void *entry = UiTree_FindNode(arg0, arg1);
 
     if (entry == NULL) {
         func_87F0A5F0(arg1);
     } else {
-        func_8004E308(entry, (TargetGraphCallback)arg2, arg3);
+        UiNode_SetCallback(entry, (TargetGraphCallback)arg2, arg3);
     }
     return entry;
 }

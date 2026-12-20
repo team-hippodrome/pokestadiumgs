@@ -907,7 +907,7 @@ s32 func_8AC02564(s32 arg0, void *arg1) {
 
 extern void _bzero(void *, s32);
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(s32, s32 *, s32 *);
+extern void UiNode_SetCallback(s32, s32 *, s32 *);
 void func_8AC02770(s32 arg0, s32 arg1, void *arg2, s16 arg3) {
     s32 v0;
 
@@ -915,12 +915,12 @@ void func_8AC02770(s32 arg0, s32 arg1, void *arg2, s16 arg3) {
     v0 = func_8AC06D8C(arg0, arg1);
     (*(s32 *)((u8 *)(arg2) + (0))) = v0;
     (*(s16 *)((u8 *)(arg2) + (0x12))) = arg3;
-    func_8004E308(v0, (s32 *) &func_8AC02564, (s32 *) arg2);
+    UiNode_SetCallback(v0, (s32 *) &func_8AC02564, (s32 *) arg2);
 }
 
 extern void _bzero(void *, s32);
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(s32, s32 *, s32 *);
+extern void UiNode_SetCallback(s32, s32 *, s32 *);
 // Also tints the image node: render mode 1, prim color arg3 (0xRRGGBBAA).
 void func_8AC027D0(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
     s32 v0;
@@ -928,7 +928,7 @@ void func_8AC027D0(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
     v0 = func_8AC06D8C(arg0, arg1);
     _bzero(arg2, 0x30);
     (*(s32 *)((u8 *)(arg2) + (0))) = v0;
-    func_8004E308(v0, (s32 *) &func_8AC02564, (s32 *) arg2);
+    UiNode_SetCallback(v0, (s32 *) &func_8AC02564, (s32 *) arg2);
     (*(s32 *)((u8 *)(v0) + (0x2C))) = arg3;
     (*(u8 *)((u8 *)(v0) + (0x28))) = 1;
 }
@@ -940,7 +940,7 @@ void func_8AC02830(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
     v0 = func_8AC06D8C(arg0, arg1);
     _bzero(arg2, 0x30);
     (*(s32 *)((u8 *)(arg2) + (0))) = v0;
-    func_8004E308(v0, (s32 *) &func_8AC02564, (s32 *) arg2);
+    UiNode_SetCallback(v0, (s32 *) &func_8AC02564, (s32 *) arg2);
     (*(s32 *)((u8 *)(v0) + (0x2C))) = arg3;
     (*(s32 *)((u8 *)(v0) + (0x30))) = arg4;
     (*(u8 *)((u8 *)(v0) + (0x28))) = 2;
@@ -1036,7 +1036,7 @@ s32 Fragment43_SecondaryTextureCallback(s32 arg0, void *arg1) {
 
 extern void _bzero(void *, s32);
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(s32, s32 *, s32 *);
+extern void UiNode_SetCallback(s32, s32 *, s32 *);
 extern s32 Fragment43_SecondaryTextureCallback(s32, void *);
 extern s32 Fragment43_DualTextureCallback(s32, void *);
 extern s32 Fragment43_ClippedTextureCallback(s32, void *);
@@ -1051,8 +1051,8 @@ void func_8AC02C80(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     (*(s32 *)((u8 *)(arg3) + (0))) = v0;
     v0 = func_8AC06D8C(arg0, arg2);
     (*(s32 *)((u8 *)(arg3) + (4))) = v0;
-    func_8004E308((*(s32 *)((u8 *)(arg3) + (0))), (s32 *) func_8AC02998, (s32 *) arg3);
-    func_8004E308((*(s32 *)((u8 *)(arg3) + (4))), (s32 *) &Fragment43_SecondaryTextureCallback, (s32 *) arg3);
+    UiNode_SetCallback((*(s32 *)((u8 *)(arg3) + (0))), (s32 *) func_8AC02998, (s32 *) arg3);
+    UiNode_SetCallback((*(s32 *)((u8 *)(arg3) + (4))), (s32 *) &Fragment43_SecondaryTextureCallback, (s32 *) arg3);
 }
 
 s32 func_8AC02D04(s32 arg0, void *arg1) {
@@ -1122,8 +1122,8 @@ void func_8AC02FCC(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     (*(s32 *)((u8 *)(arg3) + (0))) = v0;
     v0 = func_8AC06D8C(arg0, arg2);
     (*(s32 *)((u8 *)(arg3) + (4))) = v0;
-    func_8004E308((*(s32 *)((u8 *)(arg3) + (0))), (s32 *) func_8AC02D04, (s32 *) arg3);
-    func_8004E308((*(s32 *)((u8 *)(arg3) + (4))), (s32 *) &Fragment43_DualTextureCallback, (s32 *) arg3);
+    UiNode_SetCallback((*(s32 *)((u8 *)(arg3) + (0))), (s32 *) func_8AC02D04, (s32 *) arg3);
+    UiNode_SetCallback((*(s32 *)((u8 *)(arg3) + (4))), (s32 *) &Fragment43_DualTextureCallback, (s32 *) arg3);
 }
 
 s32 func_8AC03050(s32 arg0, void *arg1) {
@@ -1194,8 +1194,8 @@ void func_8AC03334(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     (*(s32 *)((u8 *)(arg3) + (0))) = v0;
     v0 = func_8AC06D8C(arg0, arg2);
     (*(s32 *)((u8 *)(arg3) + (4))) = v0;
-    func_8004E308((*(s32 *)((u8 *)(arg3) + (0))), (s32 *) func_8AC03050, (s32 *) arg3);
-    func_8004E308((*(s32 *)((u8 *)(arg3) + (4))), (s32 *) &Fragment43_ClippedTextureCallback, (s32 *) arg3);
+    UiNode_SetCallback((*(s32 *)((u8 *)(arg3) + (0))), (s32 *) func_8AC03050, (s32 *) arg3);
+    UiNode_SetCallback((*(s32 *)((u8 *)(arg3) + (4))), (s32 *) &Fragment43_ClippedTextureCallback, (s32 *) arg3);
 }
 
 extern s32 Texture_GetWidth(u16 *);
@@ -1526,7 +1526,7 @@ s32 func_8AC0456C(s32 arg0, void *arg1) {
 
 s32 func_8AC04604(s32 arg0, void *arg1) { s32 red; s16 index; s16 *entry; char *buffer; f32 value; f32 inverse; index=*(s16 *)((u8 *)arg1+0x22); switch(arg0) { case 0: D_8AC08508[index]=0; break; case 1: entry=&D_8AC08508[index]; value=D_80087E50[(u16)*entry>>4]*0.5f+0.5f; inverse=1.0f-value; buffer=D_8AC08208+(index<<7); red=(s32)(240.0f*value+255.0f*inverse); sprintf(buffer,D_8AC07FBC,red,(s32)(155.0f*value+150.0f*inverse),(s32)(100.0f*value+255.0f*inverse),red,(s32)(155.0f*value+150.0f*inverse),(s32)(100.0f*value+255.0f*inverse)); func_8004C54C(0x47,(s32)buffer); *entry+=0x790; } return 0; }
 
-extern void func_8004E308(s32, s32 *, s32 *);
+extern void UiNode_SetCallback(s32, s32 *, s32 *);
 s32 func_8AC06D8C(s32, s32);
 extern s32 Fragment43_GrowthRectCallback(s32, void *);
 
@@ -1535,7 +1535,7 @@ void func_8AC04744(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     sp1C = func_8AC06D8C(arg1, arg2);
     *arg0 = func_8AC06D8C(arg1, arg3);
-    func_8004E308(sp1C, &Fragment43_GrowthRectCallback, arg0);
+    UiNode_SetCallback(sp1C, &Fragment43_GrowthRectCallback, arg0);
 }
 
 s32 Fragment43_GrowthRectCallback(s32 arg0, void *arg1) {
@@ -1734,11 +1734,11 @@ s32 func_8AC049A8(s32 arg0, void *arg1) {
 }
 
 extern s32 func_8AC049A8(s32, void *);
-extern void func_8004E308(s32, s32 *, s32 *);
+extern void UiNode_SetCallback(s32, s32 *, s32 *);
 extern s32 func_8AC06D8C(s32, s32);
 // Binds a sliced-image sprite to the image node `id` of `page`: state starts as a copy of the node
 // (archive/entry are read back by func_8AC049A8), and the node's callback draws it from state.
-void func_8AC05E40(s32 arg0, s32 arg1, s32 arg2) { typedef struct { s32 w[14]; } CopyBlock; CopyBlock *src; CopyBlock *dst; s32 *result; _bzero((void *)arg2, 0x78); result = func_8AC06D8C(arg0, arg1); src = (void *)result; dst = (void *)arg2; *dst = *src; *(s16 *)((u8 *)arg2 + 0x70) = 0; func_8004E308((s32)result, (s32 *)&func_8AC049A8, (s32 *)arg2); }
+void func_8AC05E40(s32 arg0, s32 arg1, s32 arg2) { typedef struct { s32 w[14]; } CopyBlock; CopyBlock *src; CopyBlock *dst; s32 *result; _bzero((void *)arg2, 0x78); result = func_8AC06D8C(arg0, arg1); src = (void *)result; dst = (void *)arg2; *dst = *src; *(s16 *)((u8 *)arg2 + 0x70) = 0; UiNode_SetCallback((s32)result, (s32 *)&func_8AC049A8, (s32 *)arg2); }
 
 extern void func_8AC05E40(s32, s32, s32);
 // Same, but the callback records its drawing into state->dl for func_8AC05F00 to replay.

@@ -130,7 +130,7 @@ u8 *func_87F0AEC0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     if (entry != NULL) {
         state = *(s32 **)(entry + 0x38);
         state[0] = func_87F08E7C(arg3, arg4, 0, 2, arg2);
-        state[1] = (s32)func_800071A4(0, 2, arg3, arg4, 0);
+        state[1] = (s32)GfxImage_Allocate(0, 2, arg3, arg4, 0);
         state[2] = arg5;
         state[3] = arg6;
     }

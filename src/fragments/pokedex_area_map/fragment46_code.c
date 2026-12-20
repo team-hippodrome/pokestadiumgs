@@ -213,7 +213,7 @@ s32 func_8AE00C1C(s32 arg0) {
     archive = UiScript_Load(arg0);
     UiScript_CheckResources((u8 *)archive, NULL);
     state = MainPool_AllocState(main_pool_get_available(), 0);
-    entry = func_8004EB58(state, archive);
+    entry = UiScript_Build(state, archive);
     MainPool_FinalizeAllocation(state);
     *(u16 *)(entry + 2) |= 1;
     *(u16 *)(entry + 2) |= 2;
@@ -1065,7 +1065,7 @@ s32 func_8AE028F8(s32 arg0, Fragment46Owner028F8 *arg1) {
 
 /* mkdraft:func_8AE029D0 begin */
 extern s32 BinArchive_Open(void *, void *, s32, s32);
-extern void func_8004E308(s32, s32 (*)(s32, void *), s32);
+extern void UiNode_SetCallback(s32, s32 (*)(s32, void *), s32);
 extern void func_8AC027D0(s32, s32, void *, s32);
 extern s32 func_8AC06D8C(s32, s32);
 extern s32 func_8AE00C1C(s32);
@@ -1111,12 +1111,12 @@ void func_8AE029D0(void) {
     D_8AE09B2C = func_8AC06D8C(sUiRoot, 0x68697275);
     D_8AE09B30 = func_8AC06D8C(sUiRoot, 0x62616E5F);
     D_8AE09B34 = func_8AC06D8C(sUiRoot, 0x6469616C);
-    func_8004E308(D_8AE09B10, func_8AE02398, 0);
-    func_8004E308(D_8AE09B14, func_8AE026C8, 0);
-    func_8004E308(D_8AE09B18, func_8AE02470, 0);
-    func_8004E308(D_8AE09B1C, func_8AE02568, 0);
-    func_8004E308(D_8AE09B20, func_8AE02868, 0);
-    func_8004E308(D_8AE09B24, func_8AE028B0, 0);
+    UiNode_SetCallback(D_8AE09B10, func_8AE02398, 0);
+    UiNode_SetCallback(D_8AE09B14, func_8AE026C8, 0);
+    UiNode_SetCallback(D_8AE09B18, func_8AE02470, 0);
+    UiNode_SetCallback(D_8AE09B1C, func_8AE02568, 0);
+    UiNode_SetCallback(D_8AE09B20, func_8AE02868, 0);
+    UiNode_SetCallback(D_8AE09B24, func_8AE028B0, 0);
     func_8AC027D0(sUiRoot, 0x745F6C5F, &D_8AE09E78, 0xC8C8FAC8);
     func_8AC027D0(sUiRoot, 0x745F725F, &D_8AE09EA8, 0xC8C8FAC8);
     func_8AC027D0(sUiRoot, 0x6A6B5F6C, &D_8AE09ED8, 0xC8C8FAC8);
@@ -1129,7 +1129,7 @@ void func_8AE029D0(void) {
     func_8AC027D0(sUiRoot, 0x77696E32, &D_8AE0A028, 0xC8C8FAC8);
     func_8AC027D0(sUiRoot, 0x73616E6B, &D_8AE0A058, 0xFFFF00FF);
     func_8AC027D0(sUiRoot, 0x6D617275, &D_8AE0A088, 0xFFFF00FF);
-    func_8004E308(D_8AE09B34, (s32 (*)(s32, void *))func_8AE028F8, D_8AE09B34);
+    UiNode_SetCallback(D_8AE09B34, (s32 (*)(s32, void *))func_8AE028F8, D_8AE09B34);
     UiImageNode_SetAnimationCursor((void *)D_8AE09B34, &D_8AE09AD8);
     UiImageNode_PlayAnimation((void *)D_8AE09B34, (s32)&D_8AE07ACC);
     func_8AE00380();
@@ -1758,7 +1758,7 @@ void Fragment46_DrawSelectionFrame(void) {
 
     func_800088DC();
     GfxImage_FillCurrent(&D_800D0510, 0x29);
-    func_8006D2C0();
+    FrameCounter_Update();
     GeoRender_AdvanceFrameCounter();
     switch (D_8AE098B0) {
     case 0:

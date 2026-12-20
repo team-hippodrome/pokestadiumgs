@@ -79,8 +79,8 @@ ModelPreviewState *ModelPreview_Create(void *resource, s32 width, s32 height) {
         state->resource = resource;
         state->layout = NULL;
         state->model = NULL;
-        state->image = (GfxImage *)func_800071A4(0, 2, width, height, 0);
-        state->depth = func_800071A4(0, 2, width, height, 1);
+        state->image = (GfxImage *)GfxImage_Allocate(0, 2, width, height, 0);
+        state->depth = GfxImage_Allocate(0, 2, width, height, 1);
         GfxImage_AttachDepthBuffer((u8 *)state->image, state->depth);
         ModelPreview_BuildScene((u8 *)state, 0, 0, width, height);
         func_80042B14(state->selection);

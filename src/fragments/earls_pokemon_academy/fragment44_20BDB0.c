@@ -46,7 +46,7 @@ extern Blob14_8AF1DCD4 D_8AF37F38; extern s32 D_8AF27938; void func_8AF1DCA8(voi
 extern u8 *func_8AF00504(s32);
 extern s32 func_8AF003A8(s32);
 extern u8 *func_8AC06D8C(u8 *, s32);
-extern s32 func_8004E308(u8 *, void *, u8 *);
+extern s32 UiNode_SetCallback(u8 *, void *, u8 *);
 extern void func_8AC03C28(void);
 extern void func_8AC05E40(u8 *, s32, u8 *);
 extern void func_8AC05ED4(u8 *, s32, u8 *);
@@ -76,7 +76,7 @@ void func_8AF1DCD4(void) {
     n0 = func_8AC06D8C(root, 0x70696330);
     n1 = func_8AC06D8C(root, 0x70696363);
     ((Node8AF1DCD4 *)n0)->f02 |= 1;
-    func_8004E308(n0, func_8AC03C28, n1);
+    UiNode_SetCallback(n0, func_8AC03C28, n1);
     n1 = func_8AC06D8C(root, 0x77695F31);
     n2 = func_8AC06D8C(root, 0x7469746C);
     ((Node8AF1DCD4 *)n2)->f30 = 0x3B;

@@ -10,7 +10,7 @@
 // counter D_80094904 (advanced by GeoRender_AdvanceFrameCounter) instead of
 // incrementing its own word, then derives the same masks, shifts and mod/div-3 values.
 //@src/229E0.c
-void func_8006D2C0(void) {
+void FrameCounter_Update(void) {
     D_80128C00 = D_80094904;
     D_80128C04 = D_80128C00 & 0x3F;
     D_80128C08 = D_80128C00 & 0x1F;
@@ -58,7 +58,10 @@ extern void func_80041E2C(void);
 extern s32 func_80041C98(s32);
 extern s32 func_8005D92C(s32);
 
-void func_8006D440(void) {
+/* Game state 5: runs the 'CSEL' hub whose screens load the Pokemon Lab,
+ * Pokedex, trade machine, Earl's Pokemon Academy and related fragments, then
+ * returns to state 3. */
+void Game_State05_Run(void) {
     LocalState sp;
     s32 result;
     u16 var_s3;

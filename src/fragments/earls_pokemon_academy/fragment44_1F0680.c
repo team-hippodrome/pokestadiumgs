@@ -309,7 +309,7 @@ void Fragment44_InitializeScrollList(s32 arg0, s32 arg1, void *job, s32 tag) {
                 *(s16 *)(record + 4) = 0;
                 *(s16 *)(record + 6) = 0;
                 *(s16 *)(record + 8) = 0;
-                *(void **)(record + 0xC) = func_800071A4(0, 2, 0x50, 0x3C, 0);
+                *(void **)(record + 0xC) = GfxImage_Allocate(0, 2, 0x50, 0x3C, 0);
                 record += 0x10;
                 i++;
             } while (i < *(s16 *)(saved_config + 0x2C));

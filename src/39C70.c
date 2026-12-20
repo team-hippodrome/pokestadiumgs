@@ -944,7 +944,7 @@ void Geo_RenderRootNode(u8 *node) {
         gDPSetAlphaCompare(D_800D0510++, G_AC_NONE);
         gDPSetColorDither(D_800D0510++, G_CD_MAGICSQ);
         gDPSetAlphaDither(D_800D0510++, G_AD_PATTERN);
-        func_8006D2C0();
+        FrameCounter_Update();
         D_8009490C = (s32)node;
         Geo_ProcessNodeChildren(node);
         D_8009490C = 0;

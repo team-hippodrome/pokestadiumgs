@@ -1278,7 +1278,7 @@ void func_8850C948(void) {
     func_8850A0EC(0);
     func_88508490();
     func_885093F0();
-    D_8852304C = func_800071A4(0, 2, 0x20, 0x20, 1);
+    D_8852304C = GfxImage_Allocate(0, 2, 0x20, 0x20, 1);
 }
 
 /* mkdraft:func_8850C998 begin */

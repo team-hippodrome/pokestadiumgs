@@ -444,7 +444,7 @@ extern s32 ResourceManager_GetTexture(s32, s32);
 extern s32 Font_SetItemGroupAsset(s32, s32, s32, s32);
 extern s32 main_pool_get_available(void);
 extern void *MainPool_AllocState(s32, s32);
-extern s32 func_8004EB58(s32, s32);
+extern s32 UiScript_Build(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern void *UiTree_FindNode(void *, s32);
 extern s32 func_82100AEC(s32, void *);
@@ -520,7 +520,7 @@ void func_82101094(void *arg0, s32 arg1, s32 arg2) {
                 break;
         }
     }
-    *(s32 *)((u8 *)arg0 + 0x14) = func_8004EB58((s32)state, *(s32 *)((u8 *)arg0 + 0x10));
+    *(s32 *)((u8 *)arg0 + 0x14) = UiScript_Build((s32)state, *(s32 *)((u8 *)arg0 + 0x10));
     *(s32 *)((u8 *)arg0 + 0x1C) =
         func_82101728(state, arg1, entry, *(s32 *)((u8 *)arg0 + 0x14), 0);
     obj = UiTree_FindNode(*(void **)((u8 *)arg0 + 0x14), 0x736C6966);

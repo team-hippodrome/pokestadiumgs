@@ -199,7 +199,7 @@ void Title_RunAttractDemo(u32 arg0) {
         return;
     case 1:
         func_800354B4(6, 0, 0);
-        func_800727D4(1);
+        Game_State10_MiniGames(1);
         Audio_ResetRequestId();
         if (((arg0 >> 1) % 3U) == 2) {
             func_800354B4(0, 0, 0);

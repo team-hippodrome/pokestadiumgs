@@ -117,7 +117,7 @@ s32 AreaSelect_MaikoFaceAnimNodeCb(s32 arg0, void *arg1) {
 extern void _bzero(void *, s32);
 extern s32 UiScript_Load(s32 arg0);
 extern void UiScript_CheckResources(u8 *cursor, s32 *flags);
-extern void func_8004E308(void *arg0, void *arg1, void *arg2);
+extern void UiNode_SetCallback(void *arg0, void *arg1, void *arg2);
 
 // Slide state kept between this fragment's geo callbacks; AreaSelect_Main passes
 // the address of sAreaSelectContext to AreaSelect_InitContext. Fields 0x8-0x18 hold the cursors
@@ -164,14 +164,14 @@ void AreaSelect_InitContext(s32 *arg0, s32 arg1) {
     Font_Init(scan_flags_0 | 8 | scan_flags_1 | scan_flags_2 | scan_flags_3 | scan_flags_4, 0);
     pool_state = MainPool_AllocState(main_pool_get_available(), 0);
     ((AreaSelectContext *)arg0)->maikoUiTree =
-        (void *)func_8004EB58((s32)pool_state, (s32)((AreaSelectContext *)arg0)->maikoLayout);
+        (void *)UiScript_Build((s32)pool_state, (s32)((AreaSelectContext *)arg0)->maikoLayout);
     MainPool_FinalizeAllocation(pool_state);
-    func_8004E308(UiTree_FindNode(((AreaSelectContext *)arg0)->maikoUiTree, 0x6D61696B), &AreaSelect_MaikoSlideNodeCb, NULL);
+    UiNode_SetCallback(UiTree_FindNode(((AreaSelectContext *)arg0)->maikoUiTree, 0x6D61696B), &AreaSelect_MaikoSlideNodeCb, NULL);
     node = UiTree_FindNode(((AreaSelectContext *)arg0)->maikoUiTree, 0x45594553);
-    func_8004E308(node, AreaSelect_MaikoFaceAnimNodeCb, NULL);
+    UiNode_SetCallback(node, AreaSelect_MaikoFaceAnimNodeCb, NULL);
     UiImageNode_SetAnimationCursor(node, &sMaikoEyeAnimCursor);
     UiImageNode_PlayAnimation(node, sMaikoBlinkAnimTable[0]);
-    func_8004E308(UiTree_FindNode(((AreaSelectContext *)arg0)->maikoUiTree, 0x4D415955), AreaSelect_MaikoFaceAnimNodeCb,
+    UiNode_SetCallback(UiTree_FindNode(((AreaSelectContext *)arg0)->maikoUiTree, 0x4D415955), AreaSelect_MaikoFaceAnimNodeCb,
                   (void *)1);
     ((AreaSelectContext *)arg0)->outputCtx = (void *)arg1;
     _bzero((void *)arg1, 0x28);

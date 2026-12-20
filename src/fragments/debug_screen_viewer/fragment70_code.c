@@ -56,7 +56,7 @@ s32 func_8F200020(s32 kind, TargetGraphNode* node) {
 
 extern s32 UiScript_Load(s32);
 extern void UiScript_CheckResources(u8*, s32*);
-extern void func_8004E308(TargetGraphNode*, s32 (*)(s32, TargetGraphNode*), void*);
+extern void UiNode_SetCallback(TargetGraphNode*, s32 (*)(s32, TargetGraphNode*), void*);
 
 void func_8F20015C(void) {
     s32 allocation;
@@ -68,9 +68,9 @@ void func_8F20015C(void) {
         script = UiScript_Load(D_8F200908 = D_8F200904);
         UiScript_CheckResources((u8*)(u32)script, NULL);
         allocation = MainPool_AllocState(main_pool_get_available(), 0);
-        D_8F20090C = func_8004EB58(allocation, script);
+        D_8F20090C = UiScript_Build(allocation, script);
         MainPool_FinalizeAllocation(allocation);
-        func_8004E308((TargetGraphNode*)(u32)D_8F20090C, func_8F200020, NULL);
+        UiNode_SetCallback((TargetGraphNode*)(u32)D_8F20090C, func_8F200020, NULL);
     }
 }
 

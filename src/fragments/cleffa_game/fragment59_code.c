@@ -321,7 +321,7 @@ extern void func_87F0C694(u8 *, s32);
 extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern s32 func_80040E80(s32, void *);
-extern s32 func_8004EB58(s32, s32);
+extern s32 UiScript_Build(s32, s32);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern s32 func_87F0AD98(s32, s32, s32);
@@ -423,10 +423,10 @@ void func_8690073C(void) {
     pool = MainPool_AllocState(main_pool_get_available(), 0);
     *(s32 *)(D_8691AD58 + 8) = func_80040E80(pool, D_8690EBC0);
     for (i = 0; i < 4; i++) {
-        (&D_8690FAB0)[i] = func_8004EB58(pool, D_8690FAD0[i]);
+        (&D_8690FAB0)[i] = UiScript_Build(pool, D_8690FAD0[i]);
     }
     for (i = 0; i < 4; i++) {
-        (&D_8690FAC0)[i] = func_8004EB58(pool, D_8690FAE0[i]);
+        (&D_8690FAC0)[i] = UiScript_Build(pool, D_8690FAE0[i]);
     }
     D_8690FC94 = WidgetTree_RunMessagePanelSilent(pool, 0x75);
     D_8690FE3C = WidgetTree_RunMessagePanelSilent(pool, 0x74);

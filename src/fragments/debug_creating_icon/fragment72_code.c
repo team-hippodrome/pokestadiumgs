@@ -391,7 +391,7 @@ void func_8F4009A4(void) {
     sState.pairs[i].unk_02 = -1;
     sState.pairs[j].unk_02 = 0;
     sState.playback[i].iconList = PokeIcon_CreateRenderList(sState.unk_08[i], 1, 0xA0, 0xA0);
-    sState.playback[i].image = func_800071A4(0, 2, 0x28, 0x28, 0);
+    sState.playback[i].image = GfxImage_Allocate(0, 2, 0x28, 0x28, 0);
     func_80043B8C(sState.playback[i].iconList, 0, 0x7BDE);
     if (sState.unk_3C[i] == 1) {
         *sState.playback[i].iconList |= 0x100;

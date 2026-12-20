@@ -208,11 +208,11 @@ StageContextRecord *StageContext_Allocate(s8 resolution, s8 mode, s8 imageCount,
         if (allocate != 0) {
             index = 0;
             while (index < context->imageCount) {
-                context->images[index] = func_800071A4(0, 2, context->width, context->height, 1);
+                context->images[index] = GfxImage_Allocate(0, 2, context->width, context->height, 1);
                 index++;
             }
             if (context->depthFlag == 1) {
-                depth = func_800071A4(0, 2, context->width, context->height, 0);
+                depth = GfxImage_Allocate(0, 2, context->width, context->height, 0);
                 index = 0;
                 while (index < context->imageCount) {
                     GfxImage_AttachDepthBuffer((u8 *)(u32)context->images[index], (u8 *)(u32)depth);
