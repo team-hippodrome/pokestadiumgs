@@ -199,9 +199,9 @@ void func_8006DCB8(void);
 void func_8006DCB8_padding(void);
 void func_8006DCB8_padding2(void);
 s16 Model_GetVertexClass(s16 *arg0, s32 arg1);
-s16 Model_GetVertexJoint(s16 *arg0, s32 arg1);
-s16 Model_GetVertexMergeClass(s16 *arg0, s32 arg1);
-s16 Model_GetVertexTargetClass(s16 *arg0, s32 arg1);
+s16 func_8006DDE8(s16 *arg0, s32 arg1);
+s16 Model_GetVertexBlendWeightIndex(s16 *arg0, s32 arg1);
+s16 func_8006DE34(s16 *arg0, s32 arg1);
 void func_8006DE94(void);
 void Model_RebuildVertexData(void *arg0, void *arg1, void *arg2);
 void Model_InitializeVertexPositions(u8 *model, u8 *transforms, u8 *out);
@@ -228,9 +228,9 @@ s32 func_800711B0(void);
 void func_800711EC(s32 arg0);
 
 
-s16 Model_GetVertexMatrixClass(s16 *arg0, s32 arg1);
+s16 Model_GetVertexMatrixIndex(s16 *arg0, s32 arg1);
 void Model_Initialize(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4);
-void Model_ExtrapolateVertexPosition(f32 *src, f32 *dst, f32 totalTime, f32 elapsed, f32 stiffness);
+void Model_ApplyLinkSpring(f32 *src, f32 *dst, f32 rest_length, f32 distance, f32 rate);
 void Model_ApplyLinkSpringWithOffset(f32 *src, f32 *dst, f32 totalTime, f32 elapsed, f32 stiffness);
 void Model_UpdateVertexPositions(void *arg0, f32 (*arg1)[4]);
 void Model_WriteVtxBuffer(Model_8006FF80 *model, Vtx *vtxBuf);
