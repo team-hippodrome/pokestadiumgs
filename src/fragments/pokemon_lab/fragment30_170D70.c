@@ -471,7 +471,7 @@ s32 func_88104730(u8 arg0) {
             *(void **)list = *(void **)((u8 *)D_88104EA0 + 0x38);
         } else {
             list = (u8 *)D_88104EA0 + 0x1C;
-            *(u16 *)(list + 4) = func_800532C4(0x11);
+            *(u16 *)(list + 4) = Save_GetRecordListCount(0x11);
             *(void **)((u8 *)D_88104EA0 + 0x3C) = Util_Malloc(*(u16 *)(list + 4) * 4);
             if (*(u16 *)(list + 4) != 0) {
                 off = 0;

@@ -22,8 +22,8 @@ extern F67UiRow D_829172D8[];
 
 
 extern s32 func_80055948(s32 arg0);
-extern void func_80054210(unk_func_8290FDB0* arg0);
-extern void func_80054248(unk_func_8290FDB0* arg0);
+extern void Save_GetGbTowerSettings(unk_func_8290FDB0* arg0);
+extern void Save_SetGbTowerSettings(unk_func_8290FDB0* arg0);
 extern void func_80051D64(s32 arg0, s32 arg1);
 extern s32 func_80055028(void);
 
@@ -31,9 +31,9 @@ void func_8290FDB0(s16 arg0) {
     unk_func_8290FDB0 var_sp18;
 
     func_80055948(3);
-    func_80054210(&var_sp18);
+    Save_GetGbTowerSettings(&var_sp18);
     var_sp18.unk_00 = arg0 + 1;
-    func_80054248(&var_sp18);
+    Save_SetGbTowerSettings(&var_sp18);
     func_80051D64(20, 0);
     func_80055028();
 }

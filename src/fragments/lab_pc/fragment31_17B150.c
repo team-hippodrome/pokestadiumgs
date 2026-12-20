@@ -395,7 +395,7 @@ void func_88209278(void) {
                     switch (cur.a) {
                         case 0:
                             cur.a = 2;
-                            cur.b = func_800532C4(0x11) - 1;
+                            cur.b = Save_GetRecordListCount(0x11) - 1;
                             break;
                         case 1:
                             if (cur.b == 0) {
@@ -428,7 +428,7 @@ void func_88209278(void) {
                             }
                             break;
                         case 2:
-                            if (func_800532C4(0x11) == cur.b + 1) {
+                            if (Save_GetRecordListCount(0x11) == cur.b + 1) {
                                 cur.b = 0;
                                 cur.a = 0;
                             } else {

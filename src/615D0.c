@@ -584,10 +584,10 @@ void func_80062054(S1_DeckHandle *arg0) {
     s0 = arg0;
     if (s0->mode == 1) {
         s0->dirty = s0->dirty | 1;
-        func_80053808(s0->deckType, s0->slot, 0);
+        Save_SetRecordEntryCount(s0->deckType, s0->slot, 0);
     }
-    s0->count = func_800532F0(s0->deckType);
-    s0->capacity = func_80053230(s0->deckType);
+    s0->count = Save_GetRecordEntrySize(s0->deckType);
+    s0->capacity = Save_GetRecordCapacity(s0->deckType);
     s0->recordSize = func_8005370C(s0->deckType, s0->slot);
     if (s0->mode == 2) {
         s0->cursor = s0->recordSize;

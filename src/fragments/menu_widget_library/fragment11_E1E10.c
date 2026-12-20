@@ -43,7 +43,7 @@ void func_8160A384(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *dst;
     u8 *end;
 
-    func_80055A74(arg1);
+    Save_SelectTeamGroup(arg1);
     _bzero(buffer, 0x180);
     src = (u8 *)arg0 + 0x20;
     dst = buffer + 0x10;
@@ -54,7 +54,7 @@ void func_8160A384(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         src += 0xCE8;
     }
     buffer[0x178] = (u8)arg3;
-    func_80055B14(buffer, arg2);
+    Save_WriteTeam(buffer, arg2);
     func_800535D4(0x10, arg2, (u8 *)arg0 + 0x11, (u8 *)arg0 + 0x11,
                   *(u16 *)((u8 *)arg0 + 0x4D90));
     func_80051D64(0x10, arg2);
@@ -72,8 +72,8 @@ s32 func_8160A438(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *zero_dst;
 
     _bzero(buffer, 0x180);
-    func_80055A74(arg1);
-    func_80055A9C(buffer, arg2);
+    Save_SelectTeamGroup(arg1);
+    Save_ReadTeam(buffer, arg2);
     *(u16 *)(arg0 + 0x4D90) = func_800533A4(0x10, arg2);
     func_80053440(0x10, arg2, arg0 + 0x11);
     zero_dst = arg0;
@@ -165,14 +165,14 @@ s32 func_8160A780(s32 arg0, s32 slot) {
 
     removed = 0;
     count = Deck_FindFirstFreeTeamSlot();
-    func_80055A74(arg0);
+    Save_SelectTeamGroup(arg0);
     for (i = slot; i < count; i++) {
         removed = 1;
         _bzero(buffer, sizeof(buffer));
         if (i + 1 < count) {
-            func_80055A9C(buffer, i + 1);
+            Save_ReadTeam(buffer, i + 1);
         }
-        func_80055B14(buffer, i);
+        Save_WriteTeam(buffer, i);
         func_80051D64(0x10, i);
     }
     if (removed) {
@@ -188,8 +188,8 @@ s32 func_8160A844(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *dst;
     u8 *zero_dst;
 
-    func_80055A74(arg2);
-    func_80055A9C(buffer, arg3);
+    Save_SelectTeamGroup(arg2);
+    Save_ReadTeam(buffer, arg3);
     func_80053440(0x10, arg3, arg1);
     src = arg0;
     zero_dst = arg0;

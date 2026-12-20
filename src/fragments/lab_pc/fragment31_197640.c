@@ -1161,7 +1161,7 @@ const char D_882343CC[] = "";
 extern void *func_8004C874(s32, void *);
 extern void func_8004C8C0(s32);
 extern s32 func_8004C990(s32, s32);
-extern u16 func_800532C4(s32);
+extern u16 Save_GetRecordListCount(s32);
 extern void func_80053524(s32, void *);
 extern u16 GbSave_GetRecordListCount(s8, s32);
 extern void GbSave_GetBoxName(s8, u32, void *);
@@ -1191,7 +1191,7 @@ void func_88227224(void) {
     }
     M2C_FIELD(D_88234870, s32 *, 0x10) = 1;
     M2C_FIELD(D_88234870, u16 *, 0x18) = GbSave_GetRecordListCount(D_88006868, 0x21);
-    M2C_FIELD(D_88234870, u16 *, 0x28) = func_800532C4(0x11);
+    M2C_FIELD(D_88234870, u16 *, 0x28) = Save_GetRecordListCount(0x11);
     M2C_FIELD(D_88234870, u8 **, 0x78) = Util_Malloc(M2C_FIELD(D_88234870, u16 *, 0x18) * 4);
     var_s1 = 0;
     M2C_FIELD(D_88234870, u8 **, 0x7C) = Util_Malloc(M2C_FIELD(D_88234870, u16 *, 0x28) * 4);
@@ -1524,7 +1524,7 @@ void func_88228390(void) {
             list->entries = *(void **)((u8 *)D_88234880 + 0x38);
         } else {
             list = (List197640 *)((u8 *)D_88234880 + 0x1C);
-            list->count = func_800532C4(0x11);
+            list->count = Save_GetRecordListCount(0x11);
             *(void **)((u8 *)D_88234880 + 0x3C) = Util_Malloc(list->count * 4);
             for (j = 0; j < list->count; j++) {
                 (*(void ***)((u8 *)D_88234880 + 0x3C))[j] = Util_Malloc(0x12);

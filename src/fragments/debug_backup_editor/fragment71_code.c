@@ -22,7 +22,7 @@ void func_8F300020(void) {
     func_80047738(0, func_8004C990(0x33, 5), 0, 0);
     *(s32 *)D_8F300E10 = 0;
     *(s32 *)D_8F300E14 = 0;
-    func_80054210(D_8F300F28);
+    Save_GetGbTowerSettings(D_8F300F28);
     func_8005487C(D_8F300F30);
     func_8005493C(D_8F300F40);
     func_80055EF0(D_8F300F48, 0);
@@ -163,7 +163,7 @@ extern void func_80051D64(s32, s32);
 // Bits 0x800/0x400 of the halfword at D_80087200 + 0xC move the cursor D_8F300E10
 // over items 0-13; in the halfword at D_80087200 + 8, bit 1 switches between the two
 // 24-byte records at D_8F300F48, 0x8000 toggles the item under the cursor, and 0x4000
-// passes D_8F300F28-D_8F300F60 to func_80054248 through func_80055F6C and returns 1.
+// passes D_8F300F28-D_8F300F60 to Save_SetGbTowerSettings through func_80055F6C and returns 1.
 s32 func_8F3007B0(void) {
     s32 result = 0;
     u8 *record;
@@ -278,7 +278,7 @@ s32 func_8F3007B0(void) {
                 break;
         }
     } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
-        func_80054248(D_8F300F28);
+        Save_SetGbTowerSettings(D_8F300F28);
         func_800548C4(D_8F300F30);
         func_80054974(D_8F300F40);
         func_80055F6C(D_8F300F48, 0);

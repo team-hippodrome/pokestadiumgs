@@ -31,7 +31,7 @@ M2C_UNK MainPool_FinalizeAllocation(s32);           /* extern */
 u8 **Util_Malloc(M2C_UNK);                          /* extern */
 M2C_UNK func_8004C8C0(M2C_UNK);                     /* extern */
 s32 func_8004C990(M2C_UNK, M2C_UNK);                /* extern */
-s8 func_800532C4(M2C_UNK);                          /* extern */
+s8 Save_GetRecordListCount(M2C_UNK);                          /* extern */
 s32 func_8005CAA4(M2C_UNK);                         /* extern */
 s32 main_pool_get_available();                      /* extern */
 M2C_UNK main_pool_push_state(M2C_UNK);              /* extern */
@@ -44,10 +44,10 @@ void func_8822E950(void) {
     main_pool_push_state(0x50495550);
     D_88234970 = Util_Malloc(0x30);
     sp20 = func_8005CAA4(0x21);
-    if (func_800532C4(0x11) < sp20) {
+    if (Save_GetRecordListCount(0x11) < sp20) {
         M2C_FIELD(D_88234970, s8 *, 0x1C) = func_8005CAA4(0x21);
     } else {
-        M2C_FIELD(D_88234970, s8 *, 0x1C) = func_800532C4(0x11);
+        M2C_FIELD(D_88234970, s8 *, 0x1C) = Save_GetRecordListCount(0x11);
     }
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
     sp24 = temp_v0;

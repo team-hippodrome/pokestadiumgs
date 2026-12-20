@@ -357,7 +357,7 @@ extern void _bzero(void *, s32);
 extern s32 func_80055948(s32);
 void func_82801278(u8 *arg0, s32 arg1);
 
-// Mode bits of the word at arg0+0x0: 0x20000 gates the func_80055948/func_80054210
+// Mode bits of the word at arg0+0x0: 0x20000 gates the func_80055948/Save_GetGbTowerSettings
 // setup, 0x20000000 gates the func_828014AC slot scan, and 0x200000 suppresses the
 // func_80057908 branch for the slot named by arg2. func_82800020 passes state+0xC
 // as arg0 and a word read from the sprite parameter block as arg3.
@@ -392,7 +392,7 @@ void func_82801510(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     if (*(s32 *)arg0 & 0x20000) {
         func_80055948(3);
-        func_80054210(arg0 + 0x4C);
+        Save_GetGbTowerSettings(arg0 + 0x4C);
         *(s32 *)(arg0 + 0x84) = (arg0[0x4E] & 1) != 0;
     }
     if (*(s32 *)arg0 & 0x20000000) {
@@ -902,7 +902,7 @@ void func_828027C0(u8 *arg0) {
     } else {
         arg0[0x4E] &= 0xFFFE;
     }
-    func_80054248(arg0 + 0x4C);
+    Save_SetGbTowerSettings(arg0 + 0x4C);
     func_80051D64(0x14, 0);
     func_80054E48(3);
 }

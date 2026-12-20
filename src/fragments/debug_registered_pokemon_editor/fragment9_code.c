@@ -933,8 +933,8 @@ void func_8FB02108(unk_func_8FB02108 *state) {
 
     for (i = 0; i < 10; i++) {
         _bzero(&buffer, sizeof(buffer));
-        func_80055A74(state->index);
-        func_80055A9C(&buffer, i);
+        Save_SelectTeamGroup(state->index);
+        Save_ReadTeam(&buffer, i);
         state->rows[i].unk_0C = func_800533A4(16, i);
         func_80053440(16, i, state->rows[i].info);
         for (j = 0; j < 6; j++) {
@@ -973,7 +973,7 @@ void func_8FB021F8(unk_func_8FB02108 *state) {
     u8 padBot[0x4];
 
     slot = 0;
-    func_80055A74(state->index);
+    Save_SelectTeamGroup(state->index);
     offset = 0;
     base = (u8 *)state;
     name = (u8 *)state + 0x4C;
@@ -1001,7 +1001,7 @@ void func_8FB021F8(unk_func_8FB02108 *state) {
                     continue;
                 }
             }
-            func_80055B14(&buffer, slot);
+            Save_WriteTeam(&buffer, slot);
             func_800535D4(0x10, slot, msg, msg, *(u16 *)(base + 0x58));
             func_80051D64(0x10, slot);
             slot++;
@@ -1009,7 +1009,7 @@ void func_8FB021F8(unk_func_8FB02108 *state) {
     }
     for (; slot < 10; slot++) {
         _bzero(&blank, 0x180);
-        func_80055B14(&blank, slot);
+        Save_WriteTeam(&blank, slot);
         func_80051D64(0x10, slot);
     }
     func_80055028();
@@ -1087,7 +1087,7 @@ void func_8FB02560(unk_D_8FB03DF8 *state) {
     state->mode = 0;
     func_80055948(0);
     func_80055948(1);
-    func_80055A74(state->index);
+    Save_SelectTeamGroup(state->index);
     func_80055BF8();
     Fragment9_UpdateSelectionPointers(state);
     func_8FB02108((unk_func_8FB02108 *)state);

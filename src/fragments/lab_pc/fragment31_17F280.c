@@ -1233,7 +1233,7 @@ void func_8820FC78(u8 slot) {
         limit = func_8005CAA4(0x22);
         break;
     default:
-        limit = func_80053230(0x12);
+        limit = Save_GetRecordCapacity(0x12);
         break;
     }
     func_8004D5B8(x, 341, 2, "%d/%d",

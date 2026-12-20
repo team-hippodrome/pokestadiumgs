@@ -285,7 +285,7 @@ extern s32 func_80041C98(s32);
 extern s32 ModelPreview_Create(s32, s32, s32);
 extern s32 func_8004D878(u8 *, s32, u8 *);
 extern s32 func_80055948(s32);
-extern s32 func_80055A74(s32);
+extern s32 Save_SelectTeamGroup(s32);
 extern void func_80055BF8(void);
 extern u8 func_8005D8CC(s32);
 extern void *func_81609530(s32);
@@ -338,7 +338,7 @@ void func_81300830(void *arg0, void *arg1, void *arg2, s32 arg3) {
     if (*(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x944) >= 0) {
         func_80055948(0);
         func_80055948(1);
-        func_80055A74(*(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x944));
+        Save_SelectTeamGroup(*(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x944));
         func_80055BF8();
     }
     ((State *)arg0)->unk1A13C = 0;
@@ -1014,7 +1014,7 @@ void Fragment14_DrawSelectionState(void *arg0, s32 arg1) {
     }
 }
 
-extern s32 func_80055A74(s32);
+extern s32 Save_SelectTeamGroup(s32);
 extern s32 Deck_FindFirstFreeTeamSlot(void);
 // The number of teams in the selected box (0 when none is selected).
 s32 func_81302290(void *arg0) {
@@ -1022,7 +1022,7 @@ s32 func_81302290(void *arg0) {
     if (value < 0) {
         return 0;
     }
-    func_80055A74(value);
+    Save_SelectTeamGroup(value);
     return Deck_FindFirstFreeTeamSlot();
 }
 

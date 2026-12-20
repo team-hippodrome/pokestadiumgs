@@ -68,7 +68,7 @@ void func_8821DAC0(void *pool, u8 **arg1, u8 **arg2) {
     u8 **p;
     s32 i;
 
-    count = GbSave_GetRecordCapacity(0x22) + func_80053230(0x12) * 2 + 0x72;
+    count = GbSave_GetRecordCapacity(0x22) + Save_GetRecordCapacity(0x12) * 2 + 0x72;
     *arg1 = mem_pool_alloc(pool, count * 4);
     *arg2 = mem_pool_alloc(pool, count * 4);
     p = arg1;
@@ -86,7 +86,7 @@ void func_8821DC48(void *pool, u8 *arg1, u8 *arg2, u8 *arg3) {
     u8 *entries[3];
     s32 i;
 
-    count = GbSave_GetRecordCapacity(0x22) + func_80053230(0x12) * 2 + 0x72;
+    count = GbSave_GetRecordCapacity(0x22) + Save_GetRecordCapacity(0x12) * 2 + 0x72;
     entries[0] = arg1;
     entries[1] = arg2;
     entries[2] = arg3;
