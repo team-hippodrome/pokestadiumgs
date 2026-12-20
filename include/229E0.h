@@ -1238,7 +1238,7 @@ extern void ModelAnim_BeginEventContext(S1_unk_D_86002F58_004_000_054 *, u16, s3
 extern void ModelAnim_EndCurveContext(void);
 extern void ModelAnim_EndEventContext(void);
 extern void GeoRender_SetMaterialParams(S1_Color_RGBA8_u32, u8, u32);
-extern void func_800707D0(void *);
+extern void ModelRenderer_AdvanceFrame(void *);
 extern void func_80070860(s32);
 void Geo_NodeModelPart(void *root) ;
 

@@ -187,7 +187,7 @@ void BattleAnim_SixSlotTrail_ComputeCameraRelativeOffset(s32 arg0, f32* arg1, f3
 
     Vec3f_CrossProductComponents(sp6C, sp68, sp64, sp60, sp5C, sp58, &sp54, &sp50, &sp4C);
 
-    func_80070C14(&sp54, &sp50, &sp4C);
+    Math_NormalizeXYZ(&sp54, &sp50, &sp4C);
 
     switch (arg0) {
         case 0:

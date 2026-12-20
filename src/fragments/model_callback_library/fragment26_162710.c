@@ -274,7 +274,7 @@ Gfx *Particle31_DrawAndUpdateSpeciesEffect(Gfx *gfx, Func81005480Slot *raw_slot,
     slot = (Func81003E60State *)raw_slot;
     resources = raw_resources;
     matrix_out = (Mtx *)Gfx_AllocDisplayList(64);
-    func_80070DEC(view_rotation.mf, D_80094908->unk_60.mtxf.mf);
+    MtxF_TransposeRotation(view_rotation.mf, D_80094908->unk_60.mtxf.mf);
     guMtxF2L(view_rotation.mf, &orientation);
     model = D_8009491C;
     guScale(&scale_matrix, model->unk_030.x * slot->scale.x * 0.1f,

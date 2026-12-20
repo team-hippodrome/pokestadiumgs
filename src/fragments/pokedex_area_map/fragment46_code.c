@@ -175,7 +175,7 @@ void func_8AE004C0(Fragment46LookupEntry *arg0, Mtx *arg1, Mtx *arg2, u8 arg3) {
 #endif
 extern Gfx *Gfx_AllocDisplayList(s32);
 extern void MtxF_SetLookAt(f32 (*)[4], void *, void *, s16);
-extern void func_80070DEC(f32 (*)[4], f32 (*)[4]);
+extern void MtxF_TransposeRotation(f32 (*)[4], f32 (*)[4]);
 extern void func_8AE004C0(Fragment46LookupEntry *, Mtx *, Mtx *, u8);
 extern s16 func_8AE0566C(s16);
 void Fragment46_BuildLookupMatrices(void) {
@@ -191,7 +191,7 @@ void Fragment46_BuildLookupMatrices(void) {
     output = D_8AE084DC = (Mtx *)Gfx_AllocDisplayList(D_8AE0A158 * sizeof(Mtx));
     matrix = (f32 (*)[4])(camera + 4);
     MtxF_SetLookAt(matrix, camera + 72, camera + 84, 0);
-    func_80070DEC(temporary, matrix);
+    MtxF_TransposeRotation(temporary, matrix);
     guMtxF2L(temporary, &fixed);
     entry = D_8AE08508;
     for (index = 0; index < D_8AE0A158; index++, entry++, output++) {

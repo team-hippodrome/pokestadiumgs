@@ -745,7 +745,7 @@ void Geo_NodeModelPart(void *root) {
             D_8009491C = node;
             GeoRender_SetMaterialParams(node->unk_0A0, node->materialAlpha, node->textureMode);
             if (node->modelId >= 0) {
-                func_800707D0(node);
+                ModelRenderer_AdvanceFrame(node);
             }
             Geo_ProcessNodeChildren(root);
             if (node->modelId >= 0) {
