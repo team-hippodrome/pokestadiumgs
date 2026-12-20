@@ -50,7 +50,7 @@ void func_8003F114(S1_unk_D_86002F58_004_000 *node, s16 animation, s16 model, vo
     node->unk_054.unk_00 = -1;
     node->unk_054.unk_04 = NULL;
     node->unk_000.unk_02 &= ~8;
-    if (model >= 0) func_8007074C(node);
+    if (model >= 0) ModelRenderer_ResetModelState(node);
     func_8006D430((s32)node);
 }
 

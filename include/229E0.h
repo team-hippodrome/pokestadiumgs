@@ -343,10 +343,10 @@ void func_80028CA8(const void *sound_candidates);
 void func_80028CA8_padding(void) ;
 void func_80028CA8_padding2(void) ;
 
-s32 func_80028CE8(void *arg0, s32 arg1) ;
+s32 Audio_GetListNode(void *arg0, s32 arg1) ;
 
 extern u8 D_800D2660[];
-s32 func_80028E60(u32 arg0)
+s32 Audio_TestAndSetMoveUsed(u32 arg0)
 ;
 
 void func_80028EA8(void) ;
@@ -432,7 +432,7 @@ void func_8002C2A0(unsigned short arg0)
 extern s32 D_800D1A90[];
 void func_800314D4(s32 arg0) ;
 
-void func_80031530(u16 a) ;
+void Audio_QueueDelay(u16 a) ;
 
 void func_80031530_padding(void) ;
 
@@ -450,7 +450,7 @@ void Audio_UpdateCommandQueue(void) ;
 extern u8 D_800D1B90[];
 void func_80031844(s32 arg0, s32 arg1) ;
 
-void func_80031880(s32 arg0, s32 arg1) ;
+void Audio_QueueSoundVariant(s32 arg0, s32 arg1) ;
 
 s32 func_800318C8(void) ;
 
@@ -631,7 +631,7 @@ void func_800339E4(void) ;
 extern void func_80033B04(u8);
 extern void func_80033A78(u8 arg0);
 extern void func_80033ACC(u8 arg0);
-void func_800339EC(u8 arg0) ;
+void GbAudio_UpdateChannelEffects(u8 arg0) ;
 
 extern void func_80033C40(s32);
 void func_80033BF4(u8 index) ;
@@ -662,7 +662,7 @@ void func_80033ED8(u8 a, u8 b) ;
 
 void func_80033F14(s32 arg0, s32 arg1) ;
 
-void func_80033F20(u8 arg0, u8 arg1) ;
+void GbAudio_CmdReturn(u8 arg0, u8 arg1) ;
 
 void func_80033F5C(s32 arg0, s32 arg1) ;
 
@@ -696,73 +696,73 @@ void AudioSeq_ReadWordParameter(u8 channel, s32 unused) ;
 void func_80034238(unsigned char arg0, s32 arg1)
 ;
 
-void func_8003428C(u8 index, s32 unused) ;
+void GbAudio_CmdDutyCyclePattern(u8 index, s32 unused) ;
 
 void func_800342F4(char arg0, s32 arg1)
 ;
 
-void func_80034348(u8 arg0, s32 arg1) ;
+void GbAudio_CmdToggleSfx(u8 arg0, s32 arg1) ;
 
 void func_80034394(u8 arg0, s32 arg1) ;
 
 void func_800343FC(u8 arg0, s32 arg1) ;
 
-extern void func_8003455C(u8, s32);
+extern void GbAudio_CmdVolumeEnvelope(u8, s32);
 extern u8 D_800D2BAE[];
-void func_80034464(u8 arg0, u8 arg1) ;
+void GbAudio_CmdNoteType(u8 arg0, u8 arg1) ;
 
 void func_800344C4(u8 arg0, s32 arg1) ;
 
 extern u8 D_800D2B8E;
-void func_80034518(u8 arg0, s32 arg1)
+void GbAudio_CmdDutyCycle(u8 arg0, s32 arg1)
 ;
 
 extern u8 D_800D2B8F;
 
-void func_8003455C(u8 arg0, s32 arg1) ;
+void GbAudio_CmdVolumeEnvelope(u8 arg0, s32 arg1) ;
 
-extern void func_8003492C(u8, u16);
-void func_8003459C(u8 arg0, s32 arg1) ;
+extern void GbAudio_SetGroupTempo(u8, u16);
+void GbAudio_CmdTempo(u8 arg0, s32 arg1) ;
 
 extern u8 D_800D2B93[];
-void func_800345E8(s32 arg0, s32 arg1) ;
+void GbAudio_CmdOctave(s32 arg0, s32 arg1) ;
 
 extern u8 D_800D2B94;
 
-void func_80034614(u8 arg0, s32 arg1) ;
+void GbAudio_CmdTranspose(u8 arg0, s32 arg1) ;
 
 extern u8 D_80092520;
-extern void func_800346A4(u8, u8);
-void func_80034654(u8 arg0, u8 arg1) ;
+extern void GbAudio_CmdForceStereoPanning(u8, u8);
+void GbAudio_CmdStereoPanning(u8 arg0, u8 arg1) ;
 
-void func_800346A4(u8 arg0, u8 arg1) ;
+void GbAudio_CmdForceStereoPanning(u8 arg0, u8 arg1) ;
 
 void func_800346F8(u8 arg0, s32 arg1) ;
 
 extern u16 D_800D2B9A;
-void func_80034738(u8 arg0, s32 arg1) ;
+void GbAudio_CmdAddTempoDelta(u8 arg0, s32 arg1) ;
 
-void func_800347A4(s32 arg0, s32 arg1) ;
+void GbAudio_CmdSfxPriorityOn(s32 arg0, s32 arg1) ;
 
-void func_800347BC(s32 arg0, s32 arg1) ;
+void GbAudio_CmdSfxPriorityOff(s32 arg0, s32 arg1) ;
 
 void func_800347D0(s32 arg0, s32 arg1) ;
 
 void func_800347DC(s32 arg0, s32 arg1) ;
 
-extern u8 func_80034D98(const u8 *);
+extern u8 GbAudio_ReadStreamByte(const u8 *);
 
 void func_800348C4(u8 arg0, u8 arg1)
 ;
 
-void func_8003492C(u8 arg0, u16 arg1) ;
+void GbAudio_SetGroupTempo(u8 arg0, u16 arg1) ;
 
-extern void func_80034A50(u8);
+extern void GbAudio_ResetChannelPanning(u8);
 void func_80034A08(u8 arg0) ;
 
 extern u8 D_800D2B9C[];
 extern u8 * func_80034DA0(void);
-void func_80034A50(u8 arg0) ;
+void GbAudio_ResetChannelPanning(u8 arg0) ;
 
 void func_80034A94(u16 arg0) ;
 
@@ -778,7 +778,7 @@ void func_80034C50(s32 arg0) ;
 
 void GbAudio_QueueChannelReset(u16 address) ;
 
-u8 func_80034D98(const u8 *arg0) ;
+u8 GbAudio_ReadStreamByte(const u8 *arg0) ;
 
 extern u8 D_80092520; extern u8 D_800925E4[]; extern u8 D_800925E8[]; u8 *func_80034DA0(void) ;
 
@@ -801,7 +801,7 @@ extern void GbAudio_StartSequence(u16, u16, u16);
 void func_80034E5C(s32 arg0, s32 arg1)
 ;
 
-void func_80034EA4(void) ;
+void GbAudio_SetMasterVolumeMax(void) ;
 
 void func_80034EB4(void) ;
 
@@ -811,7 +811,7 @@ void func_80034ED0(void) ;
 
 void func_80034EE0(void) ;
 
-void func_80034EF0(s32 arg0)
+void GbAudio_RunTicks(s32 arg0)
 ;
 
 u8 GbAudio_GetActiveChannelMask(void) ;
@@ -1500,7 +1500,7 @@ void func_8003F03C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) ;
 
 void ModelRenderer_AttachSecondaryDisplayObject(void *arg0) ;
 
-extern void func_8007074C(void *);
+extern void ModelRenderer_ResetModelState(void *);
 extern void func_8006D430(s32);
 void func_8003F114(S1_unk_D_86002F58_004_000 *node, s16 animation, s16 model, void *data) ;
 

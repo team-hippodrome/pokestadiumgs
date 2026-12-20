@@ -138,7 +138,7 @@ Result_8004B9E0 SpeciesTable_GetShinyHueShift(s32 arg0) {
     return local.result;
 }
 
-/* Returns byte 0x03 of species arg0's species-table row. Called by func_80043950 (//@src/44300.c) and the debug
+/* Returns byte 0x03 of species arg0's species-table row. Called by PokeIcon_SetSlotSubject (//@src/44300.c) and the debug
  * icon creator (//@src/fragments/debug_creating_icon/fragment72_code.c). */
 s32 func_8004BA34(s32 arg0) {
     s16 result = 0;
@@ -168,7 +168,7 @@ u8 *func_8004BA70(s32 arg0) {
 // The icon pose table (func_8004BA70) is ROM data: 12-byte big-endian rows of
 // s16 scale (percent), s16 unk_02, u32 packed 10-bit rotation, u8 frame.
 /* Returns the scale (percent / 100) of species arg1's row in icon pose table arg0, or 1.0 when arg0 is NULL.
- * Called by func_8004418C (//@src/44300.c) and the debug icon creator. */
+ * Called by PokeIcon_SetSlotPose (//@src/44300.c) and the debug icon creator. */
 f32 func_8004BAE8(s32 arg0, s32 arg1) {
     f32 result = 1.0f;
     s32 value = SpeciesTable_GetIndex(arg1);
@@ -178,7 +178,7 @@ f32 func_8004BAE8(s32 arg0, s32 arg1) {
     return result;
 }
 
-/* Returns the s16 at 0x02 of species arg1's row in icon pose table arg0. Called by func_8004418C and the debug icon creator. */
+/* Returns the s16 at 0x02 of species arg1's row in icon pose table arg0. Called by PokeIcon_SetSlotPose and the debug icon creator. */
 s16 func_8004BB58(s32 arg0, s32 arg1) {
     s16 result = 0;
     s32 value = SpeciesTable_GetIndex(arg1);
@@ -206,7 +206,7 @@ s32 func_8004BBA8(s32 arg0, s32 arg1, Vec3f *arg2) {
     return result;
 }
 
-/* Returns the frame byte (0x08) of species arg1's row in icon pose table arg0. Called by func_8004418C and the debug
+/* Returns the frame byte (0x08) of species arg1's row in icon pose table arg0. Called by PokeIcon_SetSlotPose and the debug
  * icon creator. */
 s32 func_8004BC6C(s32 arg0, s32 arg1) {
     s16 result = 0;

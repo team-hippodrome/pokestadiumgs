@@ -193,7 +193,7 @@ extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_800496A4(s32, s32);
 extern s32 func_800647C8(s32);
-extern void func_80049064(s32 arg0, s32 arg1, s32 arg2, s8 *text);
+extern void Font_DrawAlignedText(s32 arg0, s32 arg1, s32 arg2, s8 *text);
 
 // One page of the 6x6 grid drawn by func_82C00F20. Pages follow D_82C05E80 in .bss
 // (0x148 + page * 0x4B28); func_82C00F20 draws six consecutive pages, wrapping after 6.
@@ -294,7 +294,7 @@ void func_82C00F20(void) {
                 if (grid_page->used != 0) {
                     left = *panel_x + col * 0x53 + 0x43;
                     top = *panel_y + row * 0x3D + D_82C05E80.unk_004 + 0x53;
-                    func_80049064(left, top, 1, (s8 *)func_800647C8(grid_page->slot[col]));
+                    Font_DrawAlignedText(left, top, 1, (s8 *)func_800647C8(grid_page->slot[col]));
                 }
             }
             page++;
@@ -445,7 +445,7 @@ void func_82C01FE4(void) {
 
 /* mkdraft:func_82C02078 begin */
 extern s8 * func_8004C874(s32, s32);
-extern void func_80049064(s32 arg0, s32 arg1, s32 arg2, s8 *text);
+extern void Font_DrawAlignedText(s32 arg0, s32 arg1, s32 arg2, s8 *text);
 extern void func_800496A4(s32 arg0, s32 arg1);
 extern void func_8004972C(u8 r, u8 g, u8 b, u8 a);
 extern void func_8004989C(s32 arg0);
@@ -481,8 +481,8 @@ void func_82C02078(void) {
         func_800498C4();
         func_800496A4(8, 1);
         func_8004989C(0x1A);
-        func_80049064(((unk_D_82C04C38 *)&D_82C04C38)->panelRect.x + 0x14, ((unk_D_82C04C38 *)&D_82C04C38)->panelRect.y + 0xE, 0, (s8 *)&D_82C04C54);
-        func_80049064(*panel_x + 0x30, *panel_y + 0x13F, 0, func_8004C874(0x15, 0));
+        Font_DrawAlignedText(((unk_D_82C04C38 *)&D_82C04C38)->panelRect.x + 0x14, ((unk_D_82C04C38 *)&D_82C04C38)->panelRect.y + 0xE, 0, (s8 *)&D_82C04C54);
+        Font_DrawAlignedText(*panel_x + 0x30, *panel_y + 0x13F, 0, func_8004C874(0x15, 0));
         i = 0;
         if (((unk_D_82C04C38 *)&D_82C04C38)->unk_003[0] > 0) {
             do {
@@ -491,7 +491,7 @@ void func_82C02078(void) {
                 } else {
                     func_8004972C(D_82C04924[0], D_82C04924[1], D_82C04924[2], ((unk_D_82C04C38 *)&D_82C04C38)->unk_003[1]);
                 }
-                func_80049064(*panel_x + 0x4E, *panel_y + i * 0x1A + 0x31, 0, &D_82C04C8C + i * 0x1CC);
+                Font_DrawAlignedText(*panel_x + 0x4E, *panel_y + i * 0x1A + 0x31, 0, &D_82C04C8C + i * 0x1CC);
                 i++;
             } while (i < ((unk_D_82C04C38 *)&D_82C04C38)->unk_003[0]);
         }
@@ -508,18 +508,18 @@ void func_82C02078(void) {
         record = 0;
         func_800498C4();
         func_800496A4(4, 1);
-        func_80049064(rect->x + 0x14, rect->y + 0xE, 0, (s8 *)(text + 4));
+        Font_DrawAlignedText(rect->x + 0x14, rect->y + 0xE, 0, (s8 *)(text + 4));
         func_800496A4(8, 0);
         func_8004989C(0x1A);
-        func_80049064(rect->x + 0x14, rect->y + 0x2D, 0, (s8 *)(text + 0x54));
+        Font_DrawAlignedText(rect->x + 0x14, rect->y + 0x2D, 0, (s8 *)(text + 0x54));
         func_800499EC();
         return;
     case 5:
         if (*(s8 *)((u8 *)&D_82C04C38 + 0xA) < 3) {
             func_800498C4();
             func_800496A4(8, 1);
-            func_80049064(*panel_x + 0x14, *panel_y + 0xE, 0, func_8004C874(0x15, 3));
-            func_80049064(*panel_x + 0x1FE, *panel_y + 0xE, 2, (s8 *)&D_82C05E90);
+            Font_DrawAlignedText(*panel_x + 0x14, *panel_y + 0xE, 0, func_8004C874(0x15, 3));
+            Font_DrawAlignedText(*panel_x + 0x1FE, *panel_y + 0xE, 2, (s8 *)&D_82C05E90);
             func_800499EC();
         }
         /* fallthrough */
@@ -701,11 +701,11 @@ void func_82C0273C(void) {
 }
 /* mkdraft:func_82C0273C end */
 
-extern u8 func_80063804(u8);
+extern u8 Pokemon_GetSpeciesByJohtoDexNumber(u8);
 extern u8 func_80073480(u8);
 
 // Fills D_82C05E80.order with slot ids 1..251 (mode 0), or with
-// func_80063804/func_80073480 of each id (modes 1 and 2), calls func_82C0273C,
+// Pokemon_GetSpeciesByJohtoDexNumber/func_80073480 of each id (modes 1 and 2), calls func_82C0273C,
 // then clears unk_006 and sets unk_000.
 // The old-style definition keeps the u8 parameter's home store and mask in the
 // callee while the callers (declared with an empty parameter list) pass an int,
@@ -727,7 +727,7 @@ void func_82C02834(mode)
         case 1:
             i = 1;
             do {
-                D_82C05E80.order[i - 1] = func_80063804(i);
+                D_82C05E80.order[i - 1] = Pokemon_GetSpeciesByJohtoDexNumber(i);
                 i++;
             } while (i < 0xFC);
             break;

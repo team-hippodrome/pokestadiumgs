@@ -476,11 +476,11 @@ void func_88701240(void) {
         mode = 0;
         break;
     }
-    func_80049064(D_88701E00->panel_x + 0xB, D_88701E00->panel_y + 0xB, 0, func_8004C874(0x24, mode));
-    func_80049064(D_88701E00->panel_x + 0x4B, D_88701E00->slide_offset + D_88701E00->panel_y, 1, func_8004C874(0x24, 3));
-    func_80049064(D_88701E00->panel_x + 0xB9, D_88701E00->slide_offset + D_88701E00->panel_y, 1, func_8004C874(0x24, 4));
+    Font_DrawAlignedText(D_88701E00->panel_x + 0xB, D_88701E00->panel_y + 0xB, 0, func_8004C874(0x24, mode));
+    Font_DrawAlignedText(D_88701E00->panel_x + 0x4B, D_88701E00->slide_offset + D_88701E00->panel_y, 1, func_8004C874(0x24, 3));
+    Font_DrawAlignedText(D_88701E00->panel_x + 0xB9, D_88701E00->slide_offset + D_88701E00->panel_y, 1, func_8004C874(0x24, 4));
     func_8004972C(0xFF, 0xFF, 0, 0xFF);
-    func_80049064(D_88701E00->panel_x + 0x166, D_88701E00->slide_offset + D_88701E00->panel_y, 2, func_8004C874(0x24, 5));
+    Font_DrawAlignedText(D_88701E00->panel_x + 0x166, D_88701E00->slide_offset + D_88701E00->panel_y, 2, func_8004C874(0x24, 5));
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     for (row = 0; row < D_88701E00->keyboard_rows; row++) {
         for (i = 0; i < 15; i++) {

@@ -183,7 +183,7 @@ void func_881033FC(void) {
     func_800498C4();
     func_800496A4(8, 1);
     if (((State *)D_88104E90)->d0 != 0) {
-        func_80049064(0x13F, 0xCB, 1, (s32)func_8004C874(0x1E, 0x1B));
+        Font_DrawAlignedText(0x13F, 0xCB, 1, (s32)func_8004C874(0x1E, 0x1B));
         func_800499EC();
         return;
     }
@@ -192,7 +192,7 @@ void func_881033FC(void) {
         func_8004989C(0x1A);
         func_8004C54C(0x2A, (s32)func_800635E0(D_88104E90->unk_C7));
         func_8004C54C(0x4A, ((TableState *)D_88104E90)->entries[D_88104E90->unk_2C]);
-        func_80049064(0x13F, 0xD5 - (sp34 >> 1), 1,
+        Font_DrawAlignedText(0x13F, 0xD5 - (sp34 >> 1), 1,
                        (s32)func_8004C8A0(sp38.data, 0x100, 0x1E, 0x14));
         func_800499EC();
         return;

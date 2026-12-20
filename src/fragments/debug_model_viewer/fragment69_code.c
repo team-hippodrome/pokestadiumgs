@@ -357,7 +357,7 @@ void func_8F100740(Fragment69MenuState *arg0) {
     func_800499EC();
 }
 
-extern s32 func_80073420(s32);
+extern s32 Species_GetByNameRank(s32);
 extern void *func_8004B7A4(s32);
 void func_8F1008EC(Fragment69MenuState *arg0) {
     void *title;
@@ -391,7 +391,7 @@ void func_8F1008EC(Fragment69MenuState *arg0) {
         if (D_8F1DEE18 == 0) {
             species = index;
         } else {
-            species = func_80073420(index & 0xFF);
+            species = Species_GetByNameRank(index & 0xFF);
         }
         name = func_8004B7A4(species);
         if (name == NULL) {
@@ -1272,7 +1272,7 @@ s32 func_8F102BC8(void) {
     return result;
 }
 
-extern s32 func_80073420(s32);
+extern s32 Species_GetByNameRank(s32);
 s32 func_8F102D98(void) {
     s32 old_state;
     s32 state;
@@ -1310,7 +1310,7 @@ s32 func_8F102D98(void) {
         if (D_8F1DEE18 == 0) {
             D_8F1DEE24 = D_8F1DEE1C + D_8F1DEE20;
         } else {
-            D_8F1DEE24 = func_80073420((D_8F1DEE1C + D_8F1DEE20) & 0xFF);
+            D_8F1DEE24 = Species_GetByNameRank((D_8F1DEE1C + D_8F1DEE20) & 0xFF);
         }
         if (D_8F1DEE24 != old_state) {
             D_8F1DEE44 = 0;

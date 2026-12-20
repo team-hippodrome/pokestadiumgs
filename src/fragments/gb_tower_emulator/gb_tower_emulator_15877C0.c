@@ -41,7 +41,7 @@ extern u8* D_8153107C; // glyph widths, 10-pixel font
 extern u8* D_81531080; // glyph widths, other font
 extern u8* D_81531084; // glyph bitmaps, 10-pixel font
 extern u8* D_81531088; // glyph bitmaps, other font
-s32 func_800470B8(s32 c);
+s32 Font_GetGlyphIndex(s32 c);
 void func_81509328(s32 romOffset, void* dst, s32 size);
 void func_8000B6C0(void* src, void* dst);
 void func_815092BC(s32 romAddress, void* dst, s32 size);
@@ -1203,9 +1203,9 @@ loop:
         default:
             dst = row + curX;
             if ((*D_8152EA70 == 1) || (c < 0x80)) {
-                glyph = func_800470B8(*str);
+                glyph = Font_GetGlyphIndex(*str);
             } else {
-                glyph = func_800470B8(((c << 8) | str[1]) & 0xFFFF);
+                glyph = Font_GetGlyphIndex(((c << 8) | str[1]) & 0xFFFF);
                 str++;
             }
             src = glyphs + glyph * fontSize * 16;

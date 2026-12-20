@@ -262,7 +262,7 @@ void func_8F800924(void) {
                     break;
                 case 3: {
                     s32 row = index * 20;
-                    value = func_80073420(*(s16 *)((u8 *)state + 0xA) + index);
+                    value = Species_GetByNameRank(*(s16 *)((u8 *)state + 0xA) + index);
                     if (value >= 0x98 && func_80057A80(D_8F809F98) != 0) {
                         func_8004972C(100, 100, 100, 0xFF);
                     } else {
@@ -279,7 +279,7 @@ void func_8F800924(void) {
                 case 7:
                 case 8: {
                     s32 row = index * 20;
-                    s32 pick = func_80073510(*(s16 *)((u8 *)state + 0xA) + index);
+                    s32 pick = Move_GetByNameRank(*(s16 *)((u8 *)state + 0xA) + index);
                     if (func_80057A80(D_8F809F98) != 0 && pick >= 0xA6) {
                         key = pick;
                         func_8004972C(100, 100, 100, 0xFF);
@@ -302,10 +302,10 @@ void func_8F800924(void) {
                 case 4: {
                     s32 row = index * 20;
                     s32 sel;
-                    value = func_80073570(*(s16 *)((u8 *)state + 0xA) + index);
+                    value = Item_GetByNameRank(*(s16 *)((u8 *)state + 0xA) + index);
                     func_800495F8(state->numeric.geometry[0] + 0x50, state->numeric.geometry[1] + row, 2,
                                   D_8F80394C, value);
-                    sel = func_80073570(*(s16 *)((u8 *)state + 0xA) + index);  /* FAKE: the original passes the call straight into func_800635E0; see below */
+                    sel = Item_GetByNameRank(*(s16 *)((u8 *)state + 0xA) + index);  /* FAKE: the original passes the call straight into func_800635E0; see below */
                     func_80048E30((u8 *)D_8F809FEC, state->numeric.geometry[0] + 0x50, state->numeric.geometry[1] + row,
                                   (const char *)func_800635E0((u8)sel), 1);  /* FAKE: u8 conversion of an s32 temp reproduces the retail argument mask (andi a0,v0,0xFF); func_800635E0's K&R declaration in this file suppresses it. Score without: 330 */
                     break;
@@ -478,7 +478,7 @@ void func_8F8015A8(void) {
     case 3:
         D_8F809FC0.halfwords[6] = 10;
         D_8F809FC0.halfwords[7] = 253;
-        D_8F809FC0.halfwords[4] = func_80073450(D_8F809FB0->unk_00);
+        D_8F809FC0.halfwords[4] = Species_GetNameRank(D_8F809FB0->unk_00);
         step = D_8F809FC0.halfwords[6];
         D_8F809FC0.halfwords[5] = ((s16*)D_8F809FC0.halfwords)[4] - step / 2;
         if (((s16*)D_8F809FC0.halfwords)[5] < 0) {
@@ -491,7 +491,7 @@ void func_8F8015A8(void) {
     case 4:
         D_8F809FC0.halfwords[6] = 10;
         D_8F809FC0.halfwords[7] = 255;
-        D_8F809FC0.halfwords[4] = func_800735A0(D_8F809FB0->unk_01);
+        D_8F809FC0.halfwords[4] = Item_GetNameRank(D_8F809FB0->unk_01);
         step = D_8F809FC0.halfwords[6];
         D_8F809FC0.halfwords[5] = ((s16*)D_8F809FC0.halfwords)[4] - step / 2;
         if (((s16*)D_8F809FC0.halfwords)[5] < 0) {
@@ -507,7 +507,7 @@ void func_8F8015A8(void) {
     case 8:
         D_8F809FC0.halfwords[6] = 10;
         D_8F809FC0.halfwords[7] = 251;
-        D_8F809FC0.halfwords[4] = func_80073540(*(((u8 *)D_8F809FB0) + kind - 3));
+        D_8F809FC0.halfwords[4] = Move_GetNameRank(*(((u8 *)D_8F809FB0) + kind - 3));
         step = D_8F809FC0.halfwords[6];
         D_8F809FC0.halfwords[5] = ((s16*)D_8F809FC0.halfwords)[4] - step / 2;
         if (((s16*)D_8F809FC0.halfwords)[5] < 0) {
@@ -582,7 +582,7 @@ void func_8F801988(void) {
         func_8F8012C0(D_8F809FC9);
         break;
     case 3:
-        value = func_80073420(D_8F809FC9);
+        value = Species_GetByNameRank(D_8F809FC9);
         if (value < 252 && (!func_80057A80(D_8F809F98) || value < 152)) {
             D_8F809FB0->unk_00 = value;
             D_8F809FB0->unk_08 = func_80061B88(D_8F809FB0->unk_00, D_8F809FB0->unk_1D);
@@ -592,16 +592,16 @@ void func_8F801988(void) {
         }
         break;
     case 4:
-        D_8F809FB0->unk_01 = func_80073570(D_8F809FC9);
+        D_8F809FB0->unk_01 = Item_GetByNameRank(D_8F809FC9);
         break;
     case 5:
     case 6:
     case 7:
     case 8:
-        value = func_80073510(D_8F809FC9);
+        value = Move_GetByNameRank(D_8F809FC9);
         if (!func_80057A80(D_8F809F98) || value < 166) {
             *(((u8 *)D_8F809FB0) + D_8F8034CC[D_8F809FB4][0] - 3) = value;
-            *(((u8 *)D_8F809FB0) + D_8F8034CC[D_8F809FB4][0] + 0x13) = func_80062E10(func_80073510(D_8F809FC9));
+            *(((u8 *)D_8F809FB0) + D_8F8034CC[D_8F809FB4][0] + 0x13) = func_80062E10(Move_GetByNameRank(D_8F809FC9));
         }
         break;
     case 9:

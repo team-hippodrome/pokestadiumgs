@@ -1558,7 +1558,7 @@ u8 *GbSave_GetGen2BoxBuffer(s32 index, s32 box) {
 }
 
 extern s32 func_80062C24(void *);
-extern void func_80060E88(void *, void *);
+extern void GbText_DecodeName10(void *, void *);
 void func_8005B314(u8 *arg0, const u8 *arg1, const u8 *arg2)
 {
     u8 buffer[11];
@@ -1566,7 +1566,7 @@ void func_8005B314(u8 *arg0, const u8 *arg1, const u8 *arg2)
     _bcopy(arg1, (s32)buffer, 11);
     buffer[10] = 0x50;
     if (func_80062C24(buffer) != 0) {
-        func_80060E88((void *)arg0, buffer);
+        GbText_DecodeName10((void *)arg0, buffer);
     } else {
         HAL_Strcpy((s8 *)arg0, (s8 *)arg2);
     }
@@ -1669,7 +1669,7 @@ void GbSave_WriteGen1PartyPokemon(u8 *mon, s32 port, s32 slot) {
     party->species[slot] = party->pokemon[slot][0];
 }
 
-extern void func_800616BC(u8 *, u8 *);
+extern void GbData_WriteGen2PartyMon(u8 *, u8 *);
 extern u8 *func_80060EC8(void *, void *);
 /* Writes Stadium-format Pokemon arg0 into Gold/Silver party slot arg2 of the cached save in port arg1: the 48-byte
  * party struct (0x2892), OT name, nickname and the species list entry (0xFD for an Egg).
@@ -1679,7 +1679,7 @@ void GbSave_WriteGsPartyPokemon(u8 *arg0, s32 arg1, s32 arg2) {
     s32 record;
     base = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     record = base + 0x88A;
-    func_800616BC((u8 *)base + arg2 * 48 + 0x892, arg0);
+    GbData_WriteGen2PartyMon((u8 *)base + arg2 * 48 + 0x892, arg0);
     _bcopy(arg0 + 0x4C, (u8 *)record + arg2 * 11 + 0x128, 11);
     func_80060EC8((u8 *)record + arg2 * 11 + 0x16A, arg0 + 0x34);
     if ((arg0[0x1E] & 1) != 0) *(u8 *)(record + arg2 + 1) = 0xFD;
@@ -1687,14 +1687,14 @@ void GbSave_WriteGsPartyPokemon(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 extern u8 *func_80060EC8(void *, void *);
-extern void func_800616BC(u8 *arg0, u8 *arg1);
+extern void GbData_WriteGen2PartyMon(u8 *arg0, u8 *arg1);
 /* Crystal version of GbSave_WriteGsPartyPokemon (party at SRAM 0x2865). Called by func_8005BA00 for version 7. */
 void GbSave_WriteCrystalPartyPokemon(u8 *arg0, s32 arg1, s32 arg2) {
     s32 base;
     s32 record;
     base = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     record = base + 0x865;
-    func_800616BC((u8 *)base + arg2 * 0x30 + 0x86D, arg0);
+    GbData_WriteGen2PartyMon((u8 *)base + arg2 * 0x30 + 0x86D, arg0);
     _bcopy(arg0 + 0x4C, (u8 *)record + arg2 * 0xB + 0x128, 0xB);
     func_80060EC8((u8 *)record + arg2 * 0xB + 0x16A, arg0 + 0x34);
     if ((arg0[0x1E] & 1) != 0) *(u8 *)(record + arg2 + 1) = 0xFD;
@@ -2144,11 +2144,11 @@ void func_8005C7D0(u8 *dest, s32 port, s32 entry) {
     GbMail_ImportRecord(dest, (((u8 (*)[47])mail)[entry]) + 1036);
 }
 
-extern void func_8006276C(s32, s32);
+extern void GbMail_ExportRecord(s32, s32);
 void func_8005C880(s32 arg0, s32 arg1, s32 arg2) {
     s32 offset = arg2 * 47;
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D8)[arg1].unk_00;
-    func_8006276C(v0 + offset + 0x40C, arg0);
+    GbMail_ExportRecord(v0 + offset + 0x40C, arg0);
 }
 
 void func_8005C8D8(u8 *dest, s32 port, s32 entry) {
@@ -2168,7 +2168,7 @@ void func_8005C8D8(u8 *dest, s32 port, s32 entry) {
 void func_8005C988(s32 arg0, s32 arg1, s32 arg2) {
     s32 offset = arg2 * 47;
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D8)[arg1].unk_00;
-    func_8006276C(v0 + offset + 0x11A, arg0);
+    GbMail_ExportRecord(v0 + offset + 0x11A, arg0);
 }
 
 s32 GbSave_IsRecordTypeAvailable(u8 port, u8 selector) {
@@ -3086,7 +3086,7 @@ void func_8005E350(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     s32 index;
 
     while (arg1-- > 0) {
-        index = (arg3 ? *(u8 *)arg2 : func_80062008(*(u8 *)arg2)) - 1;
+        index = (arg3 ? *(u8 *)arg2 : Species_FromInternalIndex(*(u8 *)arg2)) - 1;
         if (index < (arg3 ? 251 : 151)) {
             ((u8 *)arg0)[index / 8] |= 1 << (index % 8);
         }
@@ -3373,7 +3373,7 @@ s32 func_8005EE4C(s32 arg0) {
 }
 
 extern void func_8004C594(s32, s32);
-extern void func_80060EF8(void *, void *);
+extern void GbText_DecodeName8(void *, void *);
 /* Writes the name of PC box arg1 to arg2 and returns arg2 (NULL with no save loaded): Gen 1 builds the box label
  * through the text system, Gen 2 copies the 9-byte name from SRAM 0x2727 (Gold/Silver) or 0x2703 (Crystal).
  * Called by the Lab PC, Pokemon Lab, Trade Machine and debug Pokemon editor fragments. */
@@ -3391,10 +3391,10 @@ void *GbSave_GetBoxName(s32 arg0, s32 arg1, void *arg2) {
             break;
         case 5:
         case 6:
-            func_80060EF8(arg2, ((GbSavePortView *)D_80128570)[arg0].save_data.p + arg1 * 9 + 0x727);
+            GbText_DecodeName8(arg2, ((GbSavePortView *)D_80128570)[arg0].save_data.p + arg1 * 9 + 0x727);
             break;
         case 7:
-            func_80060EF8(arg2, ((GbSavePortView *)D_80128570)[arg0].save_data.p + arg1 * 9 + 0x703);
+            GbText_DecodeName8(arg2, ((GbSavePortView *)D_80128570)[arg0].save_data.p + arg1 * 9 + 0x703);
             break;
     }
     return arg2;

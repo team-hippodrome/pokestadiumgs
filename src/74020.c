@@ -5,14 +5,20 @@ extern void _bzero(void *dst, s32 size);
 
 // Name orders: D_8009F87F holds the Pokemon in name order ([rank] = species, rank 1 first; 253 ranks: the 251
 // Pokemon, "???" (252) last and the Egg (253) where its name falls), D_8009F97F each species' rank. Moves
-// (D_8009FA7F / D_8009FB7B) and items (D_8009FC77 / D_8009FD73) follow; D_8009FE6F / D_8009FF6B is another order of
-// 250 ids that no code reads. Each language's build has its own tables.
+// (D_8009FA7F / D_8009FB7B) and items (D_8009FC77 / D_8009FD73) follow; D_8009FE6F / D_8009FF6B is a second order of
+// 250 ids (rank -> id and id -> rank, Item_GetByAlternateRank / Item_GetAlternateRank) that the Lab PC item sort selects as an alternate key. Each language's build has its own tables.
 
-// The species at name rank arg0
-u8 func_80073420(u8 arg0) { extern u8 D_8009F87F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F87F[arg0]; return 0; }
+/**
+ * Returns the species at name rank arg0 (1..0xFD; the order includes the Egg and the ??? entry), or 0 when out of range. Table D_8009F87F.
+ * Called by 7 functions: func_883064C8 in //@src/fragments/pokedex/; func_8F1008EC, func_8F102D98 in //@src/fragments/debug_model_viewer/; func_8F800924, func_8F801988 in //@src/fragments/debug_pokemon_editor/; func_8FB00E40, func_8FB011DC in //@src/fragments/debug_registered_pokemon_editor/.
+ */
+u8 Species_GetByNameRank(u8 arg0) { extern u8 D_8009F87F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F87F[arg0]; return 0; }
 
-// The name rank of species arg0
-u8 func_80073450(u8 arg0) { extern u8 D_8009F97F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F97F[arg0]; return 0; }
+/**
+ * Returns the name rank of species arg0 (1..0xFD), or 0 when out of range. Table D_8009F97F; inverse of Species_GetByNameRank.
+ * Called by 4 functions: func_8821CA24 in //@src/fragments/lab_pc/; func_88306DAC in //@src/fragments/pokedex/; func_8F8015A8 in //@src/fragments/debug_pokemon_editor/; func_8FB00C1C in //@src/fragments/debug_registered_pokemon_editor/. Address taken by func_8130A88C (//@src/fragments/team_entry/fragment14_1025F0.c:141).
+ */
+u8 Species_GetNameRank(u8 arg0) { extern u8 D_8009F97F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F97F[arg0]; return 0; }
 
 // The species at name rank arg0 in the order without the Egg (the rules panel's and rule editor's species grids);
 // 0x32 is the Egg's rank in the US tables.
@@ -39,20 +45,48 @@ u8 func_800734CC(u8 arg0) {
     return result;
 }
 
-u8 func_80073510(u8 arg0) { extern u8 D_8009FA7F[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009FA7F[arg0]; return 0; }
+/**
+ * Returns the move at name rank arg0 (1..0xFB), or 0 when out of range. Table D_8009FA7F.
+ * Called by 5 functions: func_882254B8 in //@src/fragments/lab_pc/; func_8F800924, func_8F801988 in //@src/fragments/debug_pokemon_editor/; func_8FB00E40, func_8FB011DC in //@src/fragments/debug_registered_pokemon_editor/.
+ */
+u8 Move_GetByNameRank(u8 arg0) { extern u8 D_8009FA7F[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009FA7F[arg0]; return 0; }
 
-u8 func_80073540(u8 arg0) { extern u8 D_8009FB7B[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009FB7B[arg0]; return 0; }
+/**
+ * Returns the name rank of move arg0 (1..0xFB), or 0 when out of range. Table D_8009FB7B; inverse of Move_GetByNameRank.
+ * Called by func_8F8015A8 (//@src/fragments/debug_pokemon_editor/fragment77_code.c), func_8FB00C1C (//@src/fragments/debug_registered_pokemon_editor/fragment9_code.c).
+ */
+u8 Move_GetNameRank(u8 arg0) { extern u8 D_8009FB7B[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009FB7B[arg0]; return 0; }
 
-u8 func_80073570(u8 arg0) { extern u8 D_8009FC77[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FC77[arg0]; return 0; }
+/**
+ * Returns the item at name rank arg0 (1..0xFA), or 0 when out of range. Table D_8009FC77.
+ * Called by 4 functions: func_8F800924, func_8F801988 in //@src/fragments/debug_pokemon_editor/; func_8FB00E40, func_8FB011DC in //@src/fragments/debug_registered_pokemon_editor/.
+ */
+u8 Item_GetByNameRank(u8 arg0) { extern u8 D_8009FC77[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FC77[arg0]; return 0; }
 
-u8 func_800735A0(u8 arg0) { extern u8 D_8009FD73[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FD73[arg0]; return 0; }
+/**
+ * Returns the name rank of item arg0 (1..0xFA), or 0 when out of range. Table D_8009FD73; inverse of Item_GetByNameRank. Also the sort key function the Lab PC installs for item sorting (//@src/fragments/lab_pc/fragment31_1A03C0.c).
+ * Called by func_8821CC0C (//@src/fragments/lab_pc/fragment31_18F6D0.c), func_8F8015A8 (//@src/fragments/debug_pokemon_editor/fragment77_code.c), func_8FB00C1C (//@src/fragments/debug_registered_pokemon_editor/fragment9_code.c). Address taken by LabPC_ApplyBytePairSortOrder (//@src/fragments/lab_pc/fragment31_1A03C0.c:119), func_88220050 (//@src/fragments/lab_pc/fragment31_190BB0.c:824).
+ */
+u8 Item_GetNameRank(u8 arg0) { extern u8 D_8009FD73[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FD73[arg0]; return 0; }
 
-u8 func_800735D0(u8 arg0) { extern u8 D_8009FE6F[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FE6F[arg0]; return 0; }
+/**
+ * Returns the id at rank arg0 (1..0xFA) in the second 250-entry order, table D_8009FE6F; inverse of Item_GetAlternateRank.
+ * No caller in code or data found statically.
+ */
+u8 Item_GetByAlternateRank(u8 arg0) { extern u8 D_8009FE6F[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FE6F[arg0]; return 0; }
 
-u8 func_80073600(u8 arg0) {
+/**
+ * Returns the rank of id arg0 (1..0xFA) in the second 250-entry order, table D_8009FF6B. The Lab PC uses it in place of Item_GetNameRank as the sort key function (//@src/fragments/lab_pc/fragment31_1A03C0.c, func_88220050 in //@src/fragments/lab_pc/fragment31_190BB0.c).
+ * Address taken by LabPC_ApplyBytePairSortOrder (//@src/fragments/lab_pc/fragment31_1A03C0.c:119), func_88220050 (//@src/fragments/lab_pc/fragment31_190BB0.c:822).
+ */
+u8 Item_GetAlternateRank(u8 arg0) {
     if (arg0 > 0 && arg0 < 0xFB) return D_8009FF6B[arg0];
     return 0;
 }
+/**
+ * Empty function that pads the gap after Item_GetAlternateRank; no references.
+ * No caller in code or data found statically.
+ */
 void func_80073600_padding(void) {}
 
 
@@ -140,7 +174,11 @@ s32 func_80073638(u8 *arg0, SortKeyChar *arg1, s32 arg2)
 
 s32 func_80073638(u8 *arg0, SortKeyChar *arg1, s32 arg2);
 
-s32 func_80073828(s8 *str1, s8 *str2) {
+/**
+ * Compares two names for sorting: expands each into per-character sort keys with func_80073638 (letters folded to uppercase, umlauts and ligature characters expanded), then orders by base characters first, then accents, then lowercase flags. Returns 1 if the second name sorts first, -1 if the first does, 0 if equal.
+ * Called by func_8821CAFC (//@src/fragments/lab_pc/fragment31_18F6D0.c), func_8821CB48 (//@src/fragments/lab_pc/fragment31_18F6D0.c). Address taken by func_8821CB48 (//@src/fragments/lab_pc/fragment31_18F6D0.c:262).
+ */
+s32 Text_CompareNamesForSort(s8 *str1, s8 *str2) {
     s32 i;
     SortKeyChar buf1[0x80];
     SortKeyChar buf2[0x80];

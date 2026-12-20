@@ -43,7 +43,7 @@ void func_88220BB8(void) {
 
 
 extern void func_80060D70(void *arg0, void *arg1);
-extern void func_80062C30(void *arg0);
+extern void GbMail_SetNationalityForLanguage(void *arg0);
 extern void _bcopy(void *, void *, s32);
 void Util_Free(s32 arg0);
 
@@ -78,7 +78,7 @@ void func_88220BDC(void) {
     func_80060D70((u8 *)D_88234800 + 0x48, (u8 *)D_88234800 + 4);
 
     if (func_8003514C() != 0) {
-        func_80062C30((u8 *)D_88234800 + 4);
+        GbMail_SetNationalityForLanguage((u8 *)D_88234800 + 4);
     }
 
     func_88202FA0((void *)D_882345F4, D_88234620);

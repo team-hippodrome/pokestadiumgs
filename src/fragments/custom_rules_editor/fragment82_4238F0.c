@@ -236,7 +236,7 @@ void func_82D03BEC(s16 arg0, s16 arg1, u16 arg2) {
     func_80044270(arg0, (s16)(arg1 + arg2 + sp34), 0x20, 0xA, 0, 0x120, 0x400, -0x400, 0);
 }
 
-extern void func_80049064(s32, s32, s32, s32);
+extern void Font_DrawAlignedText(s32, s32, s32, s32);
 extern void func_800496A4(s32, s32);
 extern void func_800498C4(void);
 extern s32 func_8004C874(s32, s32);
@@ -306,7 +306,7 @@ skip:
     case 3:
         func_800496A4(8, 1);
         for (i = 0; i < data[7]; i++) {
-            func_80049064(x + 0xF, y + 0xD + i * 0x1A, 0, (s32)data + 8 + i * 0x14);
+            Font_DrawAlignedText(x + 0xF, y + 0xD + i * 0x1A, 0, (s32)data + 8 + i * 0x14);
         }
         break;
     case 7:
@@ -321,7 +321,7 @@ skip:
             } else {
                 func_8004972C(0xFF, 0xFF, 0xFF, alpha);
             }
-            func_80049064(x + 0x3A, y + 0x20 + i * 0x1E, 0, func_8004C874(0x43, i + 6));
+            Font_DrawAlignedText(x + 0x3A, y + 0x20 + i * 0x1E, 0, func_8004C874(0x43, i + 6));
         }
         for (; i < 6; i++) {
             if (i == (s8)data[1]) {
@@ -331,20 +331,20 @@ skip:
             } else {
                 func_8004972C(0xFF, 0xFF, 0xFF, alpha);
             }
-            func_80049064(x + 0x3A, y + 0x3E + i * 0x1E, 0, func_8004C874(0x43, i + 6));
+            Font_DrawAlignedText(x + 0x3A, y + 0x3E + i * 0x1E, 0, func_8004C874(0x43, i + 6));
         }
         if (i == (s8)data[1]) {
             func_8004972C(0xFF, 0xFF, 0, 0xFF);
         } else {
             func_8004972C(0xFF, 0xFF, 0xFF, alpha);
         }
-        func_80049064(x + 0x3A, y + 0x10A, 0, func_8004C874(0x43, 0xC));
+        Font_DrawAlignedText(x + 0x3A, y + 0x10A, 0, func_8004C874(0x43, 0xC));
         if ((s8)data[1] == 0) {
             func_8004972C(0xFF, 0xFF, 0, 0xFF);
         } else {
             func_8004972C(0xFF, 0xFF, 0xFF, alpha);
         }
-        func_80049064(x + 0x1DA, y + 0x20, 2, (s32)(data - (-8 - data[6] * 0x14)));
+        Font_DrawAlignedText(x + 0x1DA, y + 0x20, 2, (s32)(data - (-8 - data[6] * 0x14)));
         if ((s8)data[1] == 1) {
             func_8004972C(0xFF, 0xFF, 0, 0xFF);
         } else {
@@ -352,7 +352,7 @@ skip:
         }
         func_8004C594(3, data[0xBC]);
         func_8004C8A0(buf, 0x50, 0x43, 0xD);
-        func_80049064(x + 0x1DA, y + 0x3E, 2, (s32)buf);
+        Font_DrawAlignedText(x + 0x1DA, y + 0x3E, 2, (s32)buf);
         if ((s8)data[1] == 2) {
             if (data[0] == 7) {
                 func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -366,7 +366,7 @@ skip:
         func_800495BC(x + 0x18C, y + 0x5C, (s32)D_82D07310, data[0xF6]);
         func_800495BC(x + 0x1BB, y + 0x5C, (s32)D_82D07318, data[0xF7]);
         func_800496A4(4, 1);
-        func_80049064(x + 0x1AE, y + 0x5E, 0, (s32)D_82D07320);
+        Font_DrawAlignedText(x + 0x1AE, y + 0x5E, 0, (s32)D_82D07320);
         func_800496A4(8, 3);
         if ((s8)data[1] == 3) {
             if (data[0] == 8) {
@@ -379,11 +379,11 @@ skip:
         }
         func_800495BC(x + D_82D23D90, y + 0x7A, (s32)D_82D07324, *(u16 *)(data + 0xF8));
         func_800496A4(4, 1);
-        func_80049064(x + D_82D23D92, y + 0x7E, 0, func_8004C874(0x43, 0xF));
-        func_80049064(x + D_82D23D94, y + 0x7E, 0, func_8004C874(0x43, 0x10));
+        Font_DrawAlignedText(x + D_82D23D92, y + 0x7E, 0, func_8004C874(0x43, 0xF));
+        Font_DrawAlignedText(x + D_82D23D94, y + 0x7E, 0, func_8004C874(0x43, 0x10));
         func_800496A4(8, 1);
         if (!(*(u16 *)(data + 0xF8) < data[0xF7] * 3)) {
-            func_80049064(x + 0x1DA, y + 0x98, 2, func_8004C874(0x43, 0xE));
+            Font_DrawAlignedText(x + 0x1DA, y + 0x98, 2, func_8004C874(0x43, 0xE));
         }
         if ((s8)data[1] == 4) {
             func_8004972C(0xFF, 0xFF, 0, 0xFF);
@@ -391,7 +391,7 @@ skip:
             func_8004972C(0xFF, 0xFF, 0xFF, alpha);
         }
         z = ((Fragment82Flags *)(data + 0x100))->bit26 ? 0x11 : 0x12;
-        func_80049064(x + 0x1DA, y + 0xB6, 2, func_8004C874(0x43, z));
+        Font_DrawAlignedText(x + 0x1DA, y + 0xB6, 2, func_8004C874(0x43, z));
         if (((Fragment82Flags *)(data + 0x100))->bit26) {
             if ((s8)data[1] == 5) {
                 func_8004972C(0xFF, 0xFF, 0, 0xFF);
@@ -402,7 +402,7 @@ skip:
             func_8004972C(0xFF, 0xFF, 0xFF, 0x80);
         }
         z = ((Fragment82Flags *)(data + 0x100))->bit29 ? 0x13 : 0x14;
-        func_80049064(x + 0x1DA, y + 0xD4, 2, func_8004C874(0x43, z));
+        Font_DrawAlignedText(x + 0x1DA, y + 0xD4, 2, func_8004C874(0x43, z));
         break;
     case 5:
         break;
@@ -453,7 +453,7 @@ skip:
 
 extern u16 D_82D23D98[2], D_82D23D9A;
 extern void func_8004989C(s32);
-extern void func_80049064(s32, s32, s32, s32);
+extern void Font_DrawAlignedText(s32, s32, s32, s32);
 extern void func_800496A4(s32, s32);
 extern void func_800498C4(void);
 extern s32 func_8004C874(s32, s32);
@@ -469,13 +469,13 @@ void func_82D049A0(void *arg0) {
         func_8004989C(26);
         switch (labels->kind) {
         case 0:
-            func_80049064(row->x + 76, row->y + 8, 0, func_8004C874(0x43, labels->first_text));
+            Font_DrawAlignedText(row->x + 76, row->y + 8, 0, func_8004C874(0x43, labels->first_text));
             break;
         case 1:
-            func_80049064(row->x + 76, row->y + 8, 0, func_8004C874(0x43, labels->first_text));
-            func_80049064(row->x + 76, row->y + 34, 0, func_8004C874(0x43, labels->second_text));
-            func_80049064(D_82D23D98[0] + row->x, row->y + 60, 0, func_8004C874(0x43, 0x20));
-            func_80049064(D_82D23D9A + row->x, row->y + 60, 0, func_8004C874(0x43, 0x21));
+            Font_DrawAlignedText(row->x + 76, row->y + 8, 0, func_8004C874(0x43, labels->first_text));
+            Font_DrawAlignedText(row->x + 76, row->y + 34, 0, func_8004C874(0x43, labels->second_text));
+            Font_DrawAlignedText(D_82D23D98[0] + row->x, row->y + 60, 0, func_8004C874(0x43, 0x20));
+            Font_DrawAlignedText(D_82D23D9A + row->x, row->y + 60, 0, func_8004C874(0x43, 0x21));
             break;
         }
         if (labels->kind == 1) {
@@ -499,7 +499,7 @@ void func_82D04B84(void *arg0) {
         *(u16 *)((u8 *)arg0 + 0x18));
     func_800498C4();
     func_800496A4(0x10, 0);
-    func_80049064(
+    Font_DrawAlignedText(
         *(s16 *)((u8 *)arg0 + 0x14) + 0x40,
         *(s16 *)((u8 *)arg0 + 0x16) + 4,
         0,
@@ -534,7 +534,7 @@ void func_82D04C44(void *arg0) {
     } else {
         func_8004972C(0xFF, 0xFF, 0xFF, *(u8 *)((u8 *)arg0 + 0x27));
     }
-    func_80049064(
+    Font_DrawAlignedText(
         *(s16 *)((u8 *)arg0 + 0x14) + 0x40,
         *(s16 *)((u8 *)arg0 + 0x16) + 4,
         0,
@@ -660,7 +660,7 @@ void func_82D04DC8(Fragment82MenuRow *row) {
             if (grp->active != 0) {
                 ulx = (s16)(row->x + j * 0x53 + 0x43);
                 uly = (s16)(row->y + k * 0x3D + data->scroll + 0x53);
-                func_80049064(ulx, uly, 1, func_800647C8(grp->present[j]));
+                Font_DrawAlignedText(ulx, uly, 1, func_800647C8(grp->present[j]));
             }
         }
         i++;
@@ -685,9 +685,9 @@ void func_82D04DC8(Fragment82MenuRow *row) {
     func_82D02D5C(row->x + 0x131, row->y + 0xB, 0x33, 0);
     func_800498C4();
     func_800496A4(4, 0);
-    func_80049064(row->x + 0x14, row->y + 0xF, 0, func_8004C874(0x43, 0x15));
+    Font_DrawAlignedText(row->x + 0x14, row->y + 0xF, 0, func_8004C874(0x43, 0x15));
     func_800496A4(8, 0);
-    func_80049064(row->x + 0x14D, row->y + 0xD, 0, func_8004C874(0x43, 0x16));
+    Font_DrawAlignedText(row->x + 0x14D, row->y + 0xD, 0, func_8004C874(0x43, 0x16));
     func_800499EC();
     func_82D02B44(D_82D07198.x, D_82D07198.y, D_82D07198.width, D_82D07198.height);
 }
@@ -710,7 +710,7 @@ void func_82D0599C(void *arg0) {
         func_800496A4(8, 1);
         func_8004989C(26);
         func_8004972C(255, 255, 255, 255);
-        func_80049064(row->x + 16, row->y + 56, 0, func_8004C874(0x43, 0x23));
+        Font_DrawAlignedText(row->x + 16, row->y + 56, 0, func_8004C874(0x43, 0x23));
         func_800499EC();
     }
     func_82D02B44(D_82D07198.x, D_82D07198.y, D_82D07198.width, D_82D07198.height);

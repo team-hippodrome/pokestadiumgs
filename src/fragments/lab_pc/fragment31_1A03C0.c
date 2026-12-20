@@ -116,7 +116,7 @@ void LabPC_ApplyBytePairSortOrder(u8 mode) {
             if (mode == 0) {
                 *(u8 (**)(u8))((u8 *)D_88234940 + 0xE4) = alternate ? LabPC_FindAlternateByteOrderIndex : LabPC_FindPrimaryByteOrderIndex;
             } else {
-                *(u8 (**)(u8))((u8 *)D_88234940 + 0xE4) = alternate ? func_80073600 : func_800735A0;
+                *(u8 (**)(u8))((u8 *)D_88234940 + 0xE4) = alternate ? Item_GetAlternateRank : Item_GetNameRank;
             }
             for (j = 0, cursor = work; j < count; j++, cursor++) {
                 *cursor = (LabPCBytePair *)first;

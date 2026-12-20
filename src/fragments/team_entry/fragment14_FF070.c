@@ -344,7 +344,7 @@ s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
                     if (i < record->count) {
                         idx = func_81306EE0(arg0, ST->unk_137F4);
                         buf[count] = record->items[idx][i];
-                        if (func_8006236C(deck, buf[count]) != 0) {
+                        if (Deck_SetCursor(deck, buf[count]) != 0) {
                             count += Deck_ReadEntries(ENTRY(k), 1, deck);
                             if (ST->unk_137F4 == 0) {
                                 func_800619E8(ENTRY(k));

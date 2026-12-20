@@ -36,7 +36,7 @@ void func_88308080(void) {
         D_88601890[628 + i] = func_8005E728(D_88006868, i + 1);
     }
     for (i = 1; i < 252; i++) {
-        if (func_886000F0(func_80063804(i)) != 0) {
+        if (func_886000F0(Pokemon_GetSpeciesByJohtoDexNumber(i)) != 0) {
             D_88601890[905] = i;
         }
         if (func_886000F0(i) != 0) {

@@ -410,7 +410,7 @@ void func_88202FA0(void *a0, u8 *a1) {
 // They are declared s32 here because the target tail-returns their v0, and
 // the second parameter must be u8 for the target's register allocation
 // (declaring it s32 scores 505).
-extern s32 func_80063C90(u8 arg0, u8 arg1);
+extern s32 Pokemon_CanLearnGen2MachineMove(u8 arg0, u8 arg1);
 extern s32 func_80063EE4(u8 arg0, u8 arg1);
 extern s32 func_80063F18(u8 arg0, u8 arg1);
 
@@ -441,7 +441,7 @@ s32 func_88202FD4(u8 *arg0, u8 *arg1) {
         case 4:
             return func_80063F18(p[8], value);
         default:
-            return func_80063C90(p[8], value);
+            return Pokemon_CanLearnGen2MachineMove(p[8], value);
         }
     }
 

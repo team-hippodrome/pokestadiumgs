@@ -109,8 +109,8 @@ extern s32 func_8004C990(s32, s32);
 extern s32 func_8AC00FAC(u8);
 extern s32 func_80041C98(s32);
 extern s32 func_800437B4(void *, s32, s32, s32);
-extern void func_80043A0C(s32, s32, s32);
-extern s32 func_80043BD4(s32, s32, s32 (*)(void *));
+extern void PokeIcon_SetSlotSpecies(s32, s32, s32);
+extern s32 PokeIcon_SetSlotBackdropCallback(s32, s32, s32 (*)(void *));
 extern void func_8AC02770(s32, s32, void *, s16);
 extern void func_8AF0F1A0(s32, void *);
 extern s32 func_8AF0F040(s32, void *);
@@ -204,7 +204,7 @@ void func_8AF0F2EC(void) {
     }
 
     for (i = 0; i < count; i++) {
-        func_80043A0C(D_8AF26A44, i, D_8AF2F9D0[i]);
+        PokeIcon_SetSlotSpecies(D_8AF26A44, i, D_8AF2F9D0[i]);
     }
     e = D_8AF2F9E0[0];
     for (i = 0; i < 6; i++, e += 3) {
@@ -212,7 +212,7 @@ void func_8AF0F2EC(void) {
         if (D_8AF2FA08[i] != NULL) {
             ("pane_win[%d] = 0x%08x\n", i, D_8AF2FA08[i]);
             func_8004E308(D_8AF2FA08[i], func_8AF0F1A0, (void *)i);
-            func_80043BD4(D_8AF26A44, i, func_8AF0EFF0);
+            PokeIcon_SetSlotBackdropCallback(D_8AF26A44, i, func_8AF0EFF0);
         }
     }
     func_8004C54C(0x19, func_8004B7A4(D_8AF2D302));
@@ -509,7 +509,7 @@ void func_8AF102AC(s16 x, s16 y, u8 *image) { \
 }
 
 struct B4410State;
-extern s32 func_8004410C(struct B4410State *, s32);
+extern s32 PokeIcon_GetImage(struct B4410State *, s32);
 
 void func_8AF1043C(void) {
     s32 i;
@@ -524,7 +524,7 @@ void func_8AF1043C(void) {
                     continue;
                 }
 
-                func_8AF102AC(D_8AF2F9E0[i][1], D_8AF2F9E0[i][2], (u8 *)func_8004410C((struct B4410State *)D_8AF26A44, i));
+                func_8AF102AC(D_8AF2F9E0[i][1], D_8AF2F9E0[i][2], (u8 *)PokeIcon_GetImage((struct B4410State *)D_8AF26A44, i));
             }
         }
     }

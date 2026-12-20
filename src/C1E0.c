@@ -76,11 +76,17 @@
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8000D8AC.s")
 
+/**
+ * Empty function (jr ra) in the JP build, which compiles this file; it sits between func_8000D8AC and func_8000D8E8. No caller in the C sources found statically (JP asm not inspected); the symbol is not in the US symbol list.
+ */
 void func_8000D8E0(void) {
 }
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8000D8E8.s")
 
+/**
+ * Empty function (jr ra) in the JP build, which compiles this file; it sits between func_8000D8E8 and func_8000D918. No caller in the C sources found statically (JP asm not inspected); the symbol is not in the US symbol list.
+ */
 void func_8000D910(void) {
 }
 
@@ -110,6 +116,9 @@ void func_8000D910(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8000DD54.s")
 
+/**
+ * Empty function (jr ra) in the JP build, which compiles this file; it sits between func_8000DD54 and func_8000DDC8. No caller in the C sources found statically (JP asm not inspected); the symbol is not in the US symbol list.
+ */
 void func_8000DDC0(void) {
 }
 
@@ -1021,6 +1030,9 @@ void func_8000DDC0(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_800338CC.s")
 
+/**
+ * Empty function (jr ra) in the JP build, which compiles this file; it sits between func_800338CC and func_800338DC. No caller in the C sources found statically (JP asm not inspected); the symbol is not in the US symbol list. The address lies in the JP counterpart of the Game Boy sound driver range (the US empty hooks func_800339CC/func_800339D4 are the same kind of function).
+ */
 void func_800338D4(void) {
 }
 
@@ -1046,6 +1058,9 @@ void func_800338D4(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_80033D24.s")
 
+/**
+ * Empty function (jr ra) in the JP build, which compiles this file; it sits between func_80033D24 and func_80033DC8. No caller in the C sources found statically (JP asm not inspected); the symbol is not in the US symbol list. The address lies in the JP counterpart of the Game Boy sound driver range (the US empty hooks func_800339CC/func_800339D4 are the same kind of function).
+ */
 void func_80033DC0(void) {
 }
 
@@ -1715,6 +1730,9 @@ void func_80033DC0(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8004008C.s")
 
+/**
+ * Empty function (jr ra) in the JP build, which compiles this file; it sits between func_8004008C and func_800400D4. No caller in the C sources found statically (JP asm not inspected); the symbol is not in the US symbol list.
+ */
 void func_800400CC(void) {
 }
 
@@ -2136,6 +2154,9 @@ void func_800400CC(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_80049BF8.s")
 
+/**
+ * Empty function (jr ra) in the JP build, which compiles this file; it sits between func_80049BF8 and func_80049D28. No caller in the C sources found statically (JP asm not inspected); the symbol is not in the US symbol list.
+ */
 void func_80049D20(void) {
 }
 
@@ -2413,6 +2434,9 @@ void func_80049D20(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8004EC9C.s")
 
+/**
+ * Empty function (jr ra) in the JP build, which compiles this file; it sits between func_8004EC9C and func_8004ECEC. No caller in the C sources found statically (JP asm not inspected); the symbol is not in the US symbol list.
+ */
 void func_8004ECE4(void) {
 }
 
@@ -2916,6 +2940,9 @@ void func_8004ECE4(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8005A798.s")
 
+/**
+ * Empty function (jr ra) in the JP build, which compiles this file; it sits between func_8005A798 and func_8005AA78. No caller in the C sources found statically (JP asm not inspected); the symbol is not in the US symbol list.
+ */
 void func_8005AA70(void) {
 }
 
@@ -3559,6 +3586,9 @@ void func_8005AA70(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_800657B8.s")
 
+/**
+ * Empty function (jr ra) in the JP build, which compiles this file; it sits between func_800657B8 and func_8006585C. No caller in the C sources found statically (JP asm not inspected); the symbol is not in the US symbol list.
+ */
 void func_80065854(void) {
 }
 
@@ -3860,6 +3890,9 @@ void func_80065854(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8006F674.s")
 
+/**
+ * Empty function (jr ra) in the JP build, which compiles this file; it sits between func_8006F674 and func_8006F69C. No caller in the C sources found statically (JP asm not inspected); the symbol is not in the US symbol list.
+ */
 void func_8006F694(void) {
 }
 
@@ -3945,6 +3978,9 @@ void func_8006F694(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_800728A8.s")
 
+/**
+ * Empty function (jr ra) in the JP build, which compiles this file; it sits between func_800728A8 and func_800729B0. No caller in the C sources found statically (JP asm not inspected); the symbol is not in the US symbol list.
+ */
 void func_800729A8(void) {
 }
 

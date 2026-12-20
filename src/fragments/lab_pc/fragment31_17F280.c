@@ -1245,9 +1245,9 @@ void func_8820FD58(void) { func_8820FC78(0); func_8820FC78(1); }
 
 void func_8820FD80(void) {
     func_800496A4(4, 2);
-    func_80049064(0x140, 0x1A4, 1, func_8004C874(0x21, 0x1F));
+    Font_DrawAlignedText(0x140, 0x1A4, 1, func_8004C874(0x21, 0x1F));
     func_800496A4(0x10, 2);
-    func_80049064(0x140, 0x183, 1, func_8004C874(0x21, (D_88234710->unk_08)));
+    Font_DrawAlignedText(0x140, 0x183, 1, func_8004C874(0x21, (D_88234710->unk_08)));
 }
 
 
@@ -1347,10 +1347,10 @@ void func_8820FDF8(void) {
         }
         switch (i) {
             case 0:
-                func_80049064(0xA9, 0x53, 1, (s32)str);
+                Font_DrawAlignedText(0xA9, 0x53, 1, (s32)str);
                 break;
             case 1:
-                func_80049064(0x1D5, 0x53, 1, (s32)str);
+                Font_DrawAlignedText(0x1D5, 0x53, 1, (s32)str);
                 break;
         }
         j++;

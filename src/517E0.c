@@ -367,19 +367,19 @@ void Save_ClearRecord(u8 *arg0, s32 arg1, s32 arg2) {
     *temp_v0 |= 2;
 }
 
-extern void func_80061248(u8 *, u8 *);
+extern void Pokemon_UnpackSaveRecord(u8 *, u8 *);
 extern void func_800619E8(void *);
 
-/* Expands the 0x3C-byte stored Pokemon at arg1 into the 0x58-byte in-memory form at arg0 (func_80061248), recalculates
+/* Expands the 0x3C-byte stored Pokemon at arg1 into the 0x58-byte in-memory form at arg0 (Pokemon_UnpackSaveRecord), recalculates
  * its stats (func_800619E8) and sets field 0x26 to field 0x28. Called by func_80053B38 and func_80053A50 when reading
  * team and box entries, and by the team, widget and debug editor fragments. */
 void func_80051830(void *arg0, void *arg1) {
-    func_80061248((u8 *)arg0, (u8 *)arg1);
+    Pokemon_UnpackSaveRecord((u8 *)arg0, (u8 *)arg1);
     func_800619E8(arg0);
     ((unk_func_80051830 *)arg0)->unk_26 = ((unk_func_80051830 *)arg0)->unk_28;
 }
 
-extern void func_800615D0(s32,s32); void func_80051864(s32 a0,s32 a1){func_800615D0(a1,a0);}
+extern void Pokemon_PackSaveRecord(s32,s32); void func_80051864(s32 a0,s32 a1){Pokemon_PackSaveRecord(a1,a0);}
 
 extern void _bcopy(void *, void *, s32);
 extern void _bzero(void *, s32);
@@ -939,7 +939,7 @@ s32 func_800533A4(s32 arg0, s32 arg1) {
     return result;
 }
 
-extern s8 *func_80060C08(s8 *, u8 *);
+extern s8 *GbText_DecodeString(s8 *, u8 *);
 s32 func_80053440(s32 arg0, s32 arg1, u8 *arg2) {
     u32 result = 0;
     u8 *next;
@@ -951,7 +951,7 @@ s32 func_80053440(s32 arg0, s32 arg1, u8 *arg2) {
         case 0x11: next = (u8 *)func_80050F60(0, arg1) + 4; break;
         case 0x12: next = (u8 *)func_80051028(0, arg1) + 4; break;
         }
-        if (next != 0) result = (s32)func_80060C08((s8 *)arg2, next);
+        if (next != 0) result = (s32)GbText_DecodeString((s8 *)arg2, next);
     }
     return result;
 }
@@ -966,7 +966,7 @@ s32 func_80053524(s32 arg0, u8 *arg1) {
         next = func_80050F60(0, arg0);
         if (next != -0x10) {
             next += 0x10;
-            result = (s32)func_80060C08((s8 *)arg1, (u8 *)next);
+            result = (s32)GbText_DecodeString((s8 *)arg1, (u8 *)next);
         }
     }
     return result;
@@ -1171,14 +1171,14 @@ void func_80053A30(void) {
     func_80062614();
 }
 
-/* Unpacks a stored record 0x1B entry (arg1) into arg0: its name (func_80060C08), word 0x0C and six Pokemon expanded
+/* Unpacks a stored record 0x1B entry (arg1) into arg0: its name (GbText_DecodeString), word 0x0C and six Pokemon expanded
  * from 0x3C to 0x58 bytes by func_80051830. Called by func_80053B38. */
 void func_80053A50(u8 *arg0, u8 *arg1) {
     u8 *destination;
     u8 *source;
     s32 offset;
 
-    func_80060C08((s8 *)arg0, arg1);
+    GbText_DecodeString((s8 *)arg0, arg1);
     destination = ((unk_func_80053A50 *)arg0)->unk_10;
     offset = 0;
     ((unk_func_80053A50 *)arg0)->unk_0C = ((unk_func_80053A50 *)arg1)->unk_0C;
@@ -1192,10 +1192,10 @@ void func_80053A50(u8 *arg0, u8 *arg1) {
 }
 
 /* Unpacks a record 0x1C entry: three halfwords and a Game Boy-charset name. Called by func_80053B38. */
-void func_80053AC8(u16 *a0,u16 *a1){a0[0]=a1[0];a0[1]=a1[1];a0[2]=a1[2];func_80060C08((s8 *)(a0+4),(u8 *)(a1+4));}
+void func_80053AC8(u16 *a0,u16 *a1){a0[0]=a1[0];a0[1]=a1[1];a0[2]=a1[2];GbText_DecodeString((s8 *)(a0+4),(u8 *)(a1+4));}
 
 /* Unpacks a record 0x1D entry: two halfwords and a Game Boy-charset name. Called by func_80053B38. */
-void func_80053B04(u16 *a0,u16 *a1){a0[0]=a1[0];a0[1]=a1[1];func_80060C08((s8 *)(a0+2),(u8 *)(a1+2));}
+void func_80053B04(u16 *a0,u16 *a1){a0[0]=a1[0];a0[1]=a1[1];GbText_DecodeString((s8 *)(a0+2),(u8 *)(a1+2));}
 
 extern void _bcopy(void *, void *, s32);
 
@@ -1286,7 +1286,7 @@ s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
   return result;
 }
 
-extern void func_8006276C(s32,s32); void func_80053DDC(s32 a0,s32 a1){func_8006276C(a1,a0);}
+extern void GbMail_ExportRecord(s32,s32); void func_80053DDC(s32 a0,s32 a1){GbMail_ExportRecord(a1,a0);}
 
 /* Packs an in-memory record 0x1B entry (arg0) into its stored layout (arg1); inverse of func_80053A50.
  * Called by func_80053F04. */

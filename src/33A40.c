@@ -132,7 +132,7 @@ void func_800331D4(void) {
                 D_800D2B42 = REC(i).unk_16;
                 D_800D2B43 = REC(i).unk_17;
                 D_800D2B44 = REC(i).unk_18;
-                func_800339EC(channel);
+                GbAudio_UpdateChannelEffects(channel);
                 func_80033C48(channel & 0xFF);
                 if (D_800D2B6A != 0 && i < 4 &&
                         ((REC(4).flags_03 & 1) || (REC(5).flags_03 & 1) ||

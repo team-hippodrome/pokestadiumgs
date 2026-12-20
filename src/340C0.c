@@ -77,6 +77,10 @@ void GbAudio_UpdateSquare2Registers(u8 channel)
   }
 }
 
+/**
+ * Wave-channel register update for GB sound channel 2; forwards to func_80033864, which is empty.
+ * Called by func_800333CC (//@src/33A40.c), case 2 of its channel switch. Kept as func_ because //@src/33A40.c redefines this name around the header include.
+ */
 void func_800337D8(s32 arg0) { s32 *p = &arg0; func_80033864(arg0 & 0xFF); }
 
 void func_800337FC(void) {
@@ -90,6 +94,10 @@ void func_800337FC(void) {
     GbAudio_QueueRegisterWrite(0xFF1C, ((D_800D2B43 & 0xF0) * 2) & 0xFF, 0);
 }
 
+/**
+ * Register update for the SFX-slot wave channel (channel 6); empty body.
+ * Called by func_800333CC (//@src/33A40.c) case 6 and by func_800337D8.
+ */
 void func_80033864(s32 arg0) {}
 
 void func_8003386C(s32 arg0) { s32 *p = &arg0; GbAudio_UpdateNoiseRegisters(arg0 & 0xFF); }
@@ -127,18 +135,32 @@ s32 func_80033950(void) {
     return 0;
 }
 
+/**
+ * Empty function. No caller in code or data found statically.
+ */
 void func_800339CC(void) {
 }
 
+/**
+ * Empty function. No caller in code or data found statically.
+ */
 void func_800339D4(void) {
 }
 
 void func_800339DC(u8 arg0) {}
 
+/**
+ * Empty function. No caller in code or data found statically.
+ */
 void func_800339E4(void) {
 }
 
-void func_800339EC(u8 arg0) { if ((s32)(&D_800D2B78 + arg0 * 0x3C)[4] & 4) { func_80033A78(arg0); } if ((s32)(&D_800D2B78 + arg0 * 0x3C)[4] & 0x10) { func_80033ACC(arg0); } if ((s32)(&D_800D2B78 + arg0 * 0x3C)[4] & 1) { func_80033B04(arg0); } }
+/**
+ * Applies a channel's per-tick effects: duty pattern rotation (flags_04 bit 0x04, func_80033A78),
+ * pitch offset add (bit 0x10, func_80033ACC) and vibrato (bit 0x01, func_80033B04).
+ * Called per channel by func_800331D4 (//@src/33A40.c), the per-tick GB sound driver update.
+ */
+void GbAudio_UpdateChannelEffects(u8 arg0) { if ((s32)(&D_800D2B78 + arg0 * 0x3C)[4] & 4) { func_80033A78(arg0); } if ((s32)(&D_800D2B78 + arg0 * 0x3C)[4] & 0x10) { func_80033ACC(arg0); } if ((s32)(&D_800D2B78 + arg0 * 0x3C)[4] & 1) { func_80033B04(arg0); } }
 
 void func_80033A78(u8 arg0) {
     s32 value;
@@ -212,16 +234,30 @@ void func_80033B04(u8 arg0) {
 }
 /* mkdraft:func_80033B04 end */
 
+/**
+ * If flags_04 bit 0x02 is set, calls func_80033C40 (empty hook; no stream command sets that bit).
+ * Called per channel by func_800331D4 (//@src/33A40.c), the per-tick GB sound driver update.
+ */
 void func_80033BF4(u8 index) {
     if ((&D_800D2B78 + index * 0x3C)[4] & 2) {
         func_80033C40(index);
     }
 }
 
+/**
+ * Empty hook. Called by func_80033BF4.
+ */
 void func_80033C40(s32 arg0) {}
 
+/**
+ * Empty hook run for each active channel after its effects update.
+ * Called per channel by func_800331D4 (//@src/33A40.c), the per-tick GB sound driver update.
+ */
 void func_80033C48(s32 arg0) {}
 
+/**
+ * Empty function. No caller in code or data found statically.
+ */
 void func_80033C50(s32 arg0) {}
 
 void func_80033C58(u8 arg0) {
@@ -303,9 +339,17 @@ void func_80033ED8(u8 a, u8 b) {
     D_800921E4[b](a, b);
 }
 
+/**
+ * Empty handler shared by stream-command slots 0xF1-0xF8 of the table at 0x80092524.
+ * Dispatched by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
 void func_80033F14(s32 arg0, s32 arg1) {}
 
-void func_80033F20(u8 arg0, u8 arg1) {
+/**
+ * Stream command 0xFF (return from call): clears the in-call flag (flags_03 bit 0x02) and restores the read pointer (unk_08) from the saved return pointer (unk_0C).
+ * Dispatched as slot 0xFF of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
+void GbAudio_CmdReturn(u8 arg0, u8 arg1) {
     GbAudioStreamRecord *entry;
 
     entry = (GbAudioStreamRecord *)&D_800D2B78 + arg0;
@@ -313,11 +357,23 @@ void func_80033F20(u8 arg0, u8 arg1) {
     entry->unk_08 = entry->unk_0C;
 }
 
+/**
+ * Stream command 0xFE (call); empty body in this build.
+ * Dispatched as slot 0xFE of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
 void func_80033F5C(s32 arg0, s32 arg1) {}
 
+/**
+ * Stream command 0xFC (jump); empty body in this build.
+ * Dispatched as slot 0xFC of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
 void func_80033F68(s32 arg0, s32 arg1) {}
 
-void func_80033F74(u8 channel, u8 arg1) {
+/**
+ * Stream command 0xFD (loop): reads a repeat count, then on each pass rewinds the read pointer by a byte offset read from the stream until the count (unk_20) runs out.
+ * Dispatched as slot 0xFD of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
+void GbAudio_CmdLoop(u8 channel, u8 arg1) {
     GbAudioStreamRecord *entry;
 
     arg1 = func_800347E8(channel);
@@ -341,18 +397,38 @@ void func_80033F74(u8 channel, u8 arg1) {
     }
 }
 
+/**
+ * Stream command 0xFA (set condition): stores the next stream byte at record offset 0x15 (unk_15).
+ * Dispatched as slot 0xFA of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
 void func_80034058(u8 arg0, s32 arg1) {
     *(&D_800D2B8D + (arg0 * 0x3C)) = func_800347E8(arg0);
 }
 
+/**
+ * Stream command 0xFB (conditional jump); empty body in this build.
+ * Dispatched as slot 0xFB of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
 void func_80034098(s32 arg0, s32 arg1) {}
 
+/**
+ * Stream command 0xEE; empty body in this build.
+ * Dispatched as slot 0xEE of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
 void func_800340A4(s32 arg0, s32 arg1) {}
 
+/**
+ * Stream command 0xF9: sets D_800D2B69 = 1 (cleared by GbAudio_ResetState //@src/33A40.c). Reader of D_800D2B69 not found.
+ * Dispatched as slot 0xF9 of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
 void func_800340B0(s32 arg0, s32 arg1) {
     D_800D2B69 = 1;
 }
 
+/**
+ * Stream command 0xE2: stores the next stream byte at record offset 0x35 and sets flags_04 bit 0x08.
+ * Dispatched as slot 0xE2 of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
 void func_800340C8(u8 arg0, s32 arg1) {
     s32 result;
     u8 *record;
@@ -386,6 +462,10 @@ void GbAudio_ReadPackedChannelParameters(u8 channel, u8 high) {
     }
 }
 
+/**
+ * Stream command 0xE0 (pitch slide); empty body in this build.
+ * Dispatched as slot 0xE0 of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
 void func_800341BC(s32 arg0, s32 arg1) {}
 
 void AudioSeq_ReadWordParameter(u8 channel, s32 unused) {
@@ -397,6 +477,10 @@ void AudioSeq_ReadWordParameter(u8 channel, s32 unused) {
     ((ChannelWordRecord *)(&D_800D2B78 + channel * 0x3C))->value = (high << 8) + low;
 }
 
+/**
+ * Stream command 0xE7: sets flags_04 bit 0x40 and stores the next stream byte at record offset 0x32. No reader of that offset found.
+ * Dispatched as slot 0xE7 of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
 void func_80034238(unsigned char arg0, s32 arg1)
 {
   arg0 &= 0xFF;
@@ -404,7 +488,12 @@ void func_80034238(unsigned char arg0, s32 arg1)
   ((u8 *)&D_800D2B78 + (arg0 * 0x3C))[0x32] = func_800347E8(arg0);
 }
 
-void func_8003428C(u8 index, s32 unused) {
+/**
+ * Stream command 0xDE (duty cycle pattern): sets flags_04 bit 0x04, stores the byte rotated right by 2 at record offset 0x25 and its top two bits as the current duty (unk_16).
+ * The pattern is rotated each note by func_80033A78 via GbAudio_UpdateChannelEffects.
+ * Dispatched as slot 0xDE of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
+void GbAudio_CmdDutyCyclePattern(u8 index, s32 unused) {
     u8 result;
     (&D_800D2B78 + index * 0x3C)[4] |= 4;
     result = func_800347E8(index);
@@ -413,6 +502,10 @@ void func_8003428C(u8 index, s32 unused) {
     (&D_800D2B78 + index * 0x3C)[0x16] = result & 0xC0;
 }
 
+/**
+ * Stream command 0xE8: sets flags_04 bit 0x20 and stores the next stream byte at record offset 0x33. No reader of that offset found.
+ * Dispatched as slot 0xE8 of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
 void func_800342F4(char arg0, s32 arg1)
 {
   arg0 &= 0xFF;
@@ -420,7 +513,11 @@ void func_800342F4(char arg0, s32 arg1)
   ((u8 *)&D_800D2B78 + (arg0 * 0x3C))[0x33] = func_800347E8(arg0);
 }
 
-void func_80034348(u8 arg0, s32 arg1) {
+/**
+ * Stream command 0xDF (toggle SFX): flips flags_03 bit 0x08, which makes GbAudio_ProcessChannelStream read packed note parameters (GbAudio_ReadChannelParameters).
+ * Dispatched as slot 0xDF of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
+void GbAudio_CmdToggleSfx(u8 arg0, s32 arg1) {
     u8 *ptr;
     s32 value;
 
@@ -457,11 +554,15 @@ void func_800343FC(u8 arg0, s32 arg1) {
     }
 }
 
-void func_80034464(u8 arg0, u8 arg1) {
+/**
+ * Stream command 0xD8 (note type): reads the note-length multiplier into record offset 0x36 (unk_36), then for non-noise channels also reads the volume envelope via GbAudio_CmdVolumeEnvelope.
+ * Dispatched as slot 0xD8 of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
+void GbAudio_CmdNoteType(u8 arg0, u8 arg1) {
     s8 result = func_800347E8(arg0);
     D_800D2BAE[arg0 * 0x3C] = result;
     if ((arg0 & 3) != 3) {
-        func_8003455C(arg0, arg1);
+        GbAudio_CmdVolumeEnvelope(arg0, arg1);
     }
 }
 
@@ -473,46 +574,75 @@ void func_800344C4(u8 arg0, s32 arg1) {
     temp_v1->flags_14 = temp_v1->flags_14 | 8;
 }
 
-void func_80034518(u8 arg0, s32 arg1)
+/**
+ * Stream command 0xDB (duty cycle): stores the next byte shifted left by 6 at record offset 0x16 (unk_16, NRx1 duty bits).
+ * Dispatched as slot 0xDB of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
+void GbAudio_CmdDutyCycle(u8 arg0, s32 arg1)
 {
   unsigned char new_var;
   new_var = (s8)func_800347E8(arg0);
   (&D_800D2B8E)[0x3C * arg0] = (new_var << 1) << 5;
 }
 
-void func_8003455C(u8 arg0, s32 arg1) {
+/**
+ * Stream command 0xDC (volume envelope): stores the next stream byte at record offset 0x17 (unk_17, written to NRx2). Also called by GbAudio_CmdNoteType for non-noise channels.
+ * Dispatched as slot 0xDC of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
+void GbAudio_CmdVolumeEnvelope(u8 arg0, s32 arg1) {
     *(&D_800D2B8F + (arg0 * 0x3C)) = func_800347E8(arg0);
 }
 
-void func_8003459C(u8 arg0, s32 arg1) {
+/**
+ * Stream command 0xDA (tempo): reads a big-endian 16-bit tempo and applies it to the channel group via GbAudio_SetGroupTempo.
+ * Dispatched as slot 0xDA of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
+void GbAudio_CmdTempo(u8 arg0, s32 arg1) {
     struct { u8 pad[7]; u8 hi; } temp;
     s32 low;
     temp.hi = func_800347E8(arg0);
     low = func_800347E8(arg0);
-    func_8003492C(arg0, (u16)((temp.hi << 8) + low));
+    GbAudio_SetGroupTempo(arg0, (u16)((temp.hi << 8) + low));
 }
 
-void func_800345E8(s32 arg0, s32 arg1) {
+/**
+ * Stream commands 0xD0-0xD7 (octave): stores the low 3 bits of the command byte as the channel octave (unk_1B).
+ * Dispatched as slot 0xD0-0xD7 of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
+void GbAudio_CmdOctave(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     arg0 = *p0 & 0xFF;
     ((GbAudioStreamRecord *)&D_800D2B78)[arg0].unk_1B = *p1 & 7;
 }
 
-void func_80034614(u8 arg0, s32 arg1) {
+/**
+ * Stream command 0xD9 (transpose): stores the next stream byte at record offset 0x1C (unk_1C); func_80034838 splits it into an octave shift (high nibble) and semitone shift (low nibble) when computing the note period.
+ * Dispatched as slot 0xD9 of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
+void GbAudio_CmdTranspose(u8 arg0, s32 arg1) {
     *(&D_800D2B94 + (arg0 * 0x3C)) = func_800347E8(arg0);
 }
 
-void func_80034654(u8 arg0, u8 arg1) {
+/**
+ * Stream command 0xEF (stereo panning): applies the panning byte via GbAudio_CmdForceStereoPanning only when bit 0x20 of D_80092520 is set; otherwise consumes and discards the byte.
+ * Dispatched as slot 0xEF of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
+void GbAudio_CmdStereoPanning(u8 arg0, u8 arg1) {
     if (D_80092520 & 0x20) {
-        func_800346A4(arg0, arg1);
+        GbAudio_CmdForceStereoPanning(arg0, arg1);
     } else {
         func_800347E8(arg0);
     }
 }
 
-void func_800346A4(u8 arg0, u8 arg1) {
-    func_80034A50(arg0);
+/**
+ * Stream command 0xE4 (force stereo panning): resets the channel's NR51 mask with GbAudio_ResetChannelPanning, then ANDs it with the next stream byte (record offset 0x24).
+ * Also called by GbAudio_CmdStereoPanning.
+ * Dispatched as slot 0xE4 of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
+void GbAudio_CmdForceStereoPanning(u8 arg0, u8 arg1) {
+    GbAudio_ResetChannelPanning(arg0);
     (&D_800D2B78 + arg0 * 0x3C)[0x24] &= func_800347E8(arg0);
 }
 
@@ -521,29 +651,49 @@ void func_800346F8(u8 arg0, s32 arg1) {
     if (D_800D2B59 == 0) D_800D2B49 = result;
 }
 
-void func_80034738(u8 arg0, s32 arg1) {
+/**
+ * Stream command 0xE9: reads a signed byte, adds it to the channel group's current tempo (unk_22) and applies the sum via GbAudio_SetGroupTempo.
+ * Dispatched as slot 0xE9 of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
+void GbAudio_CmdAddTempoDelta(u8 arg0, s32 arg1) {
     s32 result = func_800347E8(arg0);
     u16 value = result;
     if (result >= 0x80) value = result + 0xFF00;
     value += ((GbAudioStreamRecord *)&D_800D2B78)[arg0].unk_22;
-    func_8003492C(arg0, value);
+    GbAudio_SetGroupTempo(arg0, value);
 }
 
-void func_800347A4(s32 arg0, s32 arg1) {
+/**
+ * Stream command 0xEC (SFX priority on): sets D_800D2B6A = 1. While it is set, func_800331D4 mutes music channels 0-3 whenever any SFX channel 4-7 is active.
+ * Dispatched as slot 0xEC of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
+void GbAudio_CmdSfxPriorityOn(s32 arg0, s32 arg1) {
     D_800D2B6A = 1;
 }
 
-void func_800347BC(s32 arg0, s32 arg1) {
+/**
+ * Stream command 0xED (SFX priority off): clears D_800D2B6A.
+ * Dispatched as slot 0xED of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
+void GbAudio_CmdSfxPriorityOff(s32 arg0, s32 arg1) {
     D_800D2B6A = 0;
 }
 
+/**
+ * Stream command 0xEA (restart channel); empty body in this build.
+ * Dispatched as slot 0xEA of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
 void func_800347D0(s32 arg0, s32 arg1) { }
 
+/**
+ * Stream command 0xEB (new song); empty body in this build.
+ * Dispatched as slot 0xEB of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by func_80033ED8 from GbAudio_ProcessChannelStream.
+ */
 void func_800347DC(s32 arg0, s32 arg1) { }
 
 u8 func_800347E8(u8 arg0) {
     GbAudioStreamRecord *entry = (GbAudioStreamRecord *)&D_800D2B78 + arg0;
-    u8 result = func_80034D98(entry->unk_08);
+    u8 result = GbAudio_ReadStreamByte(entry->unk_08);
     entry->unk_08 += 1;
     return result;
 }
@@ -586,7 +736,11 @@ void func_800348C4(u8 arg0, u8 arg1)
   entry->unk_1D = (((unsigned short) value) & 0xFF00) >> 8;
 }
 
-void func_8003492C(u8 arg0, u16 arg1) {
+/**
+ * Sets the tempo (unk_22) of every record in the same group as the channel (0-3 music, 4-7 SFX) and clears each note-timing accumulator (unk_1E).
+ * Called by GbAudio_CmdTempo and GbAudio_CmdAddTempoDelta.
+ */
+void GbAudio_SetGroupTempo(u8 arg0, u16 arg1) {
     u32 first;
     u32 last;
     u32 i;
@@ -609,12 +763,16 @@ void func_8003492C(u8 arg0, u16 arg1) {
 void func_80034A08(u8 arg0) {
     GbAudioStreamRecord *temp_v0;
 
-    func_80034A50(arg0);
+    GbAudio_ResetChannelPanning(arg0);
     temp_v0 = (GbAudioStreamRecord *)&D_800D2B78 + arg0;
     temp_v0->flags_03 = temp_v0->flags_03 | 1;
 }
 
-void func_80034A50(u8 arg0) {
+/**
+ * Sets a channel's NR51 panning mask (record offset 0x24) from the 4-byte table selected by func_80034DA0 (D_800925E4/D_800925E8, 0x11 0x22 0x44 0x88), indexed by channel & 3.
+ * Called by GbAudio_CmdForceStereoPanning and func_80034A08.
+ */
+void GbAudio_ResetChannelPanning(u8 arg0) {
     u8 *table;
     u8 offset;
 
@@ -674,8 +832,14 @@ void GbAudio_StartSequence(u16 sequence, u16 parameter, u16 volume)
   osSetIntMask(saved);
 }
 
+/**
+ * Empty function. No caller in code or data found statically.
+ */
 void func_80034C48(s32 arg0) { }
 
+/**
+ * Empty function. No caller in code or data found statically.
+ */
 void func_80034C50(s32 arg0) { }
 
 u8 GbAudio_StartSequenceChannel(const u8 *command) {
@@ -706,7 +870,10 @@ void GbAudio_QueueChannelReset(u16 address) {
     GbAudio_QueueRegisterWrite(address, 128, 0);
 }
 
-u8 func_80034D98(const u8 *arg0) { return arg0[0]; }
+/**
+ * Returns the byte at the given stream pointer. Called by func_800347E8, the stream byte reader.
+ */
+u8 GbAudio_ReadStreamByte(const u8 *arg0) { return arg0[0]; }
 
  u8 *func_80034DA0(void) { if (D_80092520 & 0x20) return D_800925E8; return D_800925E4; }
 
@@ -714,6 +881,9 @@ u8 func_80034D98(const u8 *arg0) { return arg0[0]; }
 
  void func_80034DF0(void) { func_800331D4(); }
 
+/**
+ * Returns the byte at the given pointer; second argument unused. No caller in code or data found statically.
+ */
 u8 func_80034E10(const u8 *arg0, s32 unused) { return arg0[0]; }
 
 void func_80034E1C(u16 arg0) {
@@ -734,17 +904,32 @@ void func_80034E5C(s32 arg0, s32 arg1)
     GbAudio_StartSequence(record->unk0, record->unk2, record->unk4);
 }
 
-void func_80034EA4(void) { D_800D2B49 = 0x77; }
+/**
+ * Sets D_800D2B49 (NR50 master volume shadow, written to 0xFF24 each tick by func_800331D4) to 0x77, maximum volume on both sides. No caller in code or data found statically.
+ */
+void GbAudio_SetMasterVolumeMax(void) { D_800D2B49 = 0x77; }
 
+/**
+ * Sets D_800D2B49 (NR50 master volume shadow) to 0x33, volume level 3 on both sides. No caller in code or data found statically.
+ */
 void func_80034EB4(void) { D_800D2B49 = 0x33; }
 
  void func_80034EC4(void) { D_800D2B49 = 0; }
 
+/**
+ * Sets D_800D2B59 = 4. While D_800D2B59 is nonzero the volume stream command (func_800346F8) does not change D_800D2B49. No caller in code or data found statically.
+ */
 void func_80034ED0(void) { D_800D2B59 = 4; }
 
+/**
+ * Sets D_800D2B59 = 0x84 (see func_80034ED0). No caller in code or data found statically.
+ */
 void func_80034EE0(void) { D_800D2B59 = 0x84; }
 
-void func_80034EF0(s32 arg0)
+/**
+ * Runs the sound-driver tick (func_80034DF0) the given number of times. No caller in code or data found statically.
+ */
+void GbAudio_RunTicks(s32 arg0)
 {
   s32 var_s0;
   var_s0 = arg0 & 0xFF;

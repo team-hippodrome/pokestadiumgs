@@ -276,7 +276,7 @@ s32 func_8AF141E8(s16 arg0, s16 arg1) {
     }
 
     for (value = one; value < 58; value++) {
-        if (func_80063BF4((u8)arg1, (u8)value) != 0 &&
+        if (Pokemon_CanLearnGen2Machine((u8)arg1, (u8)value) != 0 &&
             D_8AF31E40 == func_80062F68((u8)value)) {
             table[6] = value;
             table[7] = value;
@@ -428,7 +428,7 @@ void func_8AF14648(void) {
         D_8AF33624 += 1;
     } else {
         for (temp_v0_2 = 0; temp_v0_2 != 0xFB; temp_v0_2++) {
-            temp_v0_5 = func_80063804(temp_v0_2 + 1);
+            temp_v0_5 = Pokemon_GetSpeciesByJohtoDexNumber(temp_v0_2 + 1);
             if ((temp_v0_5 != 0xEB) && (func_800643CC(temp_v0_5 & 0xFF, (s32) D_8AF31E40, 0x64) != 0) && (func_8AF141E8(D_8AF33624, temp_v0_5) != 0)) {
                 *var_s2 = temp_v0_5;
                 var_s2++;
