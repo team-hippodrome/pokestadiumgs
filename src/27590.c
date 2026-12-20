@@ -620,7 +620,8 @@ void Audio_UnmuteMusic(void) {
 
 /* Stops the sound effect engine (id 0xFFE) and queues command 0x4B for sequence player 0, which saves its current volume and fades it to 0% over one frame.
  * Audio_ResumeSfxAndMusic restores both. The Eevee minigame pairs the two (//@src/fragments/eevee_game/fragment61_code.c).
- * //@src/libaudio/thread.c */
+ * //@src/libaudio/thread.c
+ * pj64 (Dec 20 hunt on a382167): hit during Eager Eevee rounds, called from func_86B01770+0xC8. */
 void Audio_SuspendSfxAndMusic(void) {
     Audio_HandleEngineCommand(0xFFE);
     AudioThread_QueueCmdS32(0x4B000000U, 1);
@@ -638,7 +639,8 @@ void Audio_ResumeSfxAndMusic(void) {
 /* Sets the pending request D_80090BB4 to `arg0` + 1 for this frame. Audio_UpdateRampRequest consumes it and, while requests keep arriving,
  * raises the music's tempo change (command 0x49 on sequence player 0) by one step every 450 / divisor ticks; the request value picks the divisor
  * (4: 15, 6: 18, 11: 30, others 80). It must be called every frame; a frame without a request resets the ramp.
- * Minigames call it during the last seconds of their timer (e.g. StageCountdown_UpdateAndCheckExit, //@src/fragments/delibird_game/fragment60_code.c). */
+ * Minigames call it during the last seconds of their timer (e.g. StageCountdown_UpdateAndCheckExit, //@src/fragments/delibird_game/fragment60_code.c).
+ * pj64 (Dec 20 hunt on a382167): hit during the Delibird's Delivery final countdown, called from StageCountdown_UpdateAndCheckExit+0x2C. */
 void Audio_RequestTempoRamp(u8 arg0) {
     D_80090BB4 = arg0 + 1;
 }

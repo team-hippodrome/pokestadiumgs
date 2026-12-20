@@ -1369,7 +1369,7 @@ s32 func_83402FE8(s32 arg0) {
 /* mkdraft:func_83402FE8 end */
 
 extern void Save_EnsureBankLoaded(s32);
-extern void func_80054A24(s32, s32);
+extern void Save_SetPrizePokemonFlag(s32, s32);
 extern void StageLoader_RunFrames(s32);
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromOpaque(s32);
@@ -1384,7 +1384,7 @@ void func_834034CC(void) {
     if (D_834047F0 == 0x53) {
         var_s1 = 0;
     }
-    func_80054A24(var_s1, 1);
+    Save_SetPrizePokemonFlag(var_s1, 1);
     StageLoader_RunFrames(2);
     StageContext_SetClearColor(1);
     StageFade_StartFromOpaque(0x14);

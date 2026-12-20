@@ -1728,10 +1728,10 @@ void func_80054974(Pair80054210 *arg0) {
 }
 
 
-/* Returns byte arg0 (0-1) of the pair at 0x54 of the progress record. Called by func_881024F8 in the Pokemon Lab
- * (//@src/fragments/pokemon_lab/fragment30_16D4F0.c).
+/* Returns the pending Prize Pokemon flag for slot arg0 (0 = Farfetch'd 0x53, 1 = Gligar 0xCF) at offset 0x54 of the
+ * progress record. Checked by func_881024F8 in the Pokemon Lab (//@src/fragments/pokemon_lab/fragment30_16D4F0.c).
  * pj64 (Dec 20 hunt on a382167): hit in scene "gen1 red lab inside", called from func_881024F8+0x260. */
-u8 func_800549DC(s32 arg0) {
+u8 Save_GetPrizePokemonFlag(s32 arg0) {
     u8 result = 0;
     unk_func_80051138 *v0;
     if (arg0 >= 0 && arg0 < 2) {
@@ -1741,9 +1741,12 @@ u8 func_800549DC(s32 arg0) {
     return result;
 }
 
-/* Sets byte arg0 (0-1) of the pair at 0x54 of the progress record to arg1 and marks it dirty. Called by the Prize
- * Pokemon award (//@src/fragments/prize_pokemon_award/fragment58_code.c) and the Pokemon Lab. */
-void func_80054A24(s32 arg0, u8 arg1) {
+/* Sets the pending Prize Pokemon flag for slot arg0 (0 = Farfetch'd 0x53, 1 = Gligar 0xCF) at offset 0x54 of the
+ * progress record to arg1 and marks it dirty. Set to 1 by the Prize Pokemon award
+ * (//@src/fragments/prize_pokemon_award/fragment58_code.c) and cleared to 0 when claimed in the Pokemon Lab
+ * (//@src/fragments/pokemon_lab/fragment30_170D70.c).
+ * pj64 (Dec 20 hunt on a382167): hit winning Baton Pass Farfetch'd after VS Rival, called from func_834034CC+0x3C. */
+void Save_SetPrizePokemonFlag(s32 arg0, u8 arg1) {
     unk_func_80051138 *temp_v0;
     u8 current;
     if ((arg0 >= 0) && (arg0 < 2)) {

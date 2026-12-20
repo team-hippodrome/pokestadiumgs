@@ -78,7 +78,7 @@ PokeIconList44300 *PokeIcon_CreateRenderList(void *arg0, s32 arg1, s32 arg2, s32
     return list;
 }
 extern s32 func_80064728();
-extern s32 func_8004BA34(s32);
+extern s32 SpeciesModel_GetFrame(s32);
 extern void SpeciesModel_GetPosition(s32, void *);
 extern f32 SpeciesModel_GetScale(s32);
 // Points slot arg1 at a species (arg2 == 0) or a party record (arg2 != 0, arg3 is
@@ -114,7 +114,7 @@ s32 PokeIcon_SetSlotSubject(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             temp_s0->unk_02 = 0;
             temp_s0->unk_00 |= 1;
             sp24 = var_a0;
-            temp_s0->unk_06 = func_8004BA34(var_a0);
+            temp_s0->unk_06 = SpeciesModel_GetFrame(var_a0);
             SpeciesModel_GetPosition(sp24, &temp_s0->unk_08);
             temp_s0->unk_14 = SpeciesModel_GetScale(sp24);
             var_v1 = 1;
@@ -481,7 +481,7 @@ s32 PokeIcon_IsListIdle(unk_func_80044144_arg0* arg0) {
     return var_v1;
 }
 
-extern s32 func_8004BB58(s32, s32);
+extern s32 IconPose_GetRotationY(s32, s32);
 extern s32 IconPose_GetFrame(s32, s32);
 extern f32 IconPose_GetScale(s32, s32);
 extern void IconPose_GetPosition(s32, s32, void *);
@@ -499,7 +499,7 @@ s32 PokeIcon_SetSlotPose(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 sp28[0xC];
     var_v1 = 0;
     if ((arg0 != 0) && (arg2 != 0)) {
-        PokeIcon_SetSlotRotationY(arg0, arg1, (s16)func_8004BB58(arg2, arg3));
+        PokeIcon_SetSlotRotationY(arg0, arg1, (s16)IconPose_GetRotationY(arg2, arg3));
         PokeIcon_SetSlotAnimFrame(arg0, arg1, (s16)IconPose_GetFrame(arg2, arg3));
         PokeIcon_SetSlotScale(arg0, arg1, IconPose_GetScale(arg2, arg3));
         IconPose_GetPosition(arg2, arg3, sp28);

@@ -98,17 +98,17 @@ void func_8F400198(void) {
 extern s32 ModelPreview_SetSpecies(void *, s32);
 extern s32 SpeciesModel_GetPosition(s32, void *);
 extern f32 SpeciesModel_GetScale(s32);
-extern s32 func_8004BA34(s32);
+extern s32 SpeciesModel_GetFrame(s32);
 extern f32 IconPose_GetScale(s32, s32);
-extern s16 func_8004BB58(s32, s32);
+extern s16 IconPose_GetRotationY(s32, s32);
 extern s32 IconPose_GetPosition(s32, s32, void *);
 extern s32 IconPose_GetFrame(s32, s32);
 extern void SpeciesModel_SetPosition(s32, void *);
-extern void func_8004BD28(s32, f32);
-extern void func_8004BD78(s32, s16);
+extern void SpeciesModel_SetScale(s32, f32);
+extern void SpeciesModel_SetFrame(s32, s16);
 extern void SpeciesModel_WriteTableToRom();
 extern void IconPose_SetScale(s32, s32, f32);
-extern void func_8004BEEC(s32, s32, s16);
+extern void IconPose_SetRotationY(s32, s32, s16);
 extern void IconPose_SetPosition(s32, s32, void *);
 extern void IconPose_SetFrame(s32, s32, s16);
 
@@ -273,7 +273,7 @@ void func_8F4001CC(void)
     case 4:
       if (D_8F4020E4 != 0)
     {
-      value = func_8004BB58(D_8F4020E4, D_8F4020C2);
+      value = IconPose_GetRotationY(D_8F4020E4, D_8F4020C2);
       ;
       if ((*((u16 *) (((u8 *) D_80087200) + 0xC))) & 0x200)
       {
@@ -283,7 +283,7 @@ void func_8F4001CC(void)
       {
         value += 0x40;
       }
-      func_8004BEEC(D_8F4020E4, D_8F4020C2, value);
+      IconPose_SetRotationY(D_8F4020E4, D_8F4020C2, value);
       return;
     }
       break;
@@ -312,7 +312,7 @@ void func_8F4001CC(void)
     {
       fvalue += 1.0f;
     }
-      func_8004BD28(D_8F4020C2, fvalue);
+      SpeciesModel_SetScale(D_8F4020C2, fvalue);
       return;
 
     case 6:
@@ -335,7 +335,7 @@ void func_8F4001CC(void)
       IconPose_SetFrame(D_8F4020E4, D_8F4020C2, value);
       return;
     }
-      value = func_8004BA34(D_8F4020C2);
+      value = SpeciesModel_GetFrame(D_8F4020C2);
       maximum = *((s16 *) (((u8 *) (*((u8 **) (((u8 *) (((u8 *)D_8F4020CC->unk_1C))) + 0x44)))) + 0xA));
       if ((*((u16 *) (((u8 *) D_80087200) + 0xC))) & 0x200)
     {
@@ -348,7 +348,7 @@ void func_8F4001CC(void)
     {
       value += 1;
     }
-      func_8004BD78(D_8F4020C2, value);
+      SpeciesModel_SetFrame(D_8F4020C2, value);
       return;
 
     case 7:
@@ -890,9 +890,9 @@ extern s32 ModelPreview_PollModelLoad();
 extern s32 ModelPreview_Render(s32 arg0);
 extern s32 SpeciesModel_GetPosition(s32, void *);
 extern f32 SpeciesModel_GetScale(s32);
-extern s32 func_8004BA34(s32);
+extern s32 SpeciesModel_GetFrame(s32);
 extern f32 IconPose_GetScale(s32, s32);
-extern s16 func_8004BB58(s32, s32);
+extern s16 IconPose_GetRotationY(s32, s32);
 extern s32 IconPose_GetPosition(s32, s32, void *);
 extern s32 IconPose_GetFrame(s32, s32);
 
@@ -916,14 +916,14 @@ void func_8F401D88(void) {
             }
             if (*pe4 != 0) {
                 *(f32 *)(*pcc + 0x10) = IconPose_GetScale(*pe4, *pc2);
-                *(s16 *)(*(u8 **)(*pcc + 0x1C) + 0x20) = func_8004BB58(*pe4, *pc2);
+                *(s16 *)(*(u8 **)(*pcc + 0x1C) + 0x20) = IconPose_GetRotationY(*pe4, *pc2);
                 IconPose_GetPosition(*pe4, *pc2, *(u8 **)(*pcc + 0x1C) + 0x24);
                 ModelAnim_SetFrame(*(u8 **)(*pcc + 0x1C), (s16)IconPose_GetFrame(*pe4, *pc2));
             } else {
                 *(f32 *)(*pcc + 0x10) = SpeciesModel_GetScale(*pc2);
                 SpeciesModel_GetPosition(*pc2, *(u8 **)(*pcc + 0x1C) + 0x24);
                 if (*pf8 != 0) {
-                    ModelAnim_SetFrame(*(u8 **)(*pcc + 0x1C), (s16)func_8004BA34(*pc2));
+                    ModelAnim_SetFrame(*(u8 **)(*pcc + 0x1C), (s16)SpeciesModel_GetFrame(*pc2));
                 }
             }
             *pd8 = ModelPreview_Render(*pcc);

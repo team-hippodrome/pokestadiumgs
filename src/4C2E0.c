@@ -152,9 +152,9 @@ Result_8004B9E0 SpeciesTable_GetShinyColorAdjustment(s32 arg0) {
     return local.result;
 }
 
-/* Returns byte 0x03 of species arg0's species-table row. Called by PokeIcon_SetSlotSubject (//@src/44300.c) and the debug
- * icon creator (//@src/fragments/debug_creating_icon/fragment72_code.c). */
-s32 func_8004BA34(s32 arg0) {
+/* Returns the default animation frame byte (0x03) of species arg0's species-table row. Called by PokeIcon_SetSlotSubject
+ * (//@src/44300.c) and the debug icon creator (//@src/fragments/debug_creating_icon/fragment72_code.c, passed to ModelAnim_SetFrame). */
+s32 SpeciesModel_GetFrame(s32 arg0) {
     s16 result = 0;
     s32 value = SpeciesTable_GetIndex(arg0);
     if (value >= 0) {
@@ -182,7 +182,7 @@ u8 *PokeIcon_LoadPoseTable(s32 arg0) {
 }
 
 // The icon pose table (PokeIcon_LoadPoseTable) is ROM data: 12-byte big-endian rows of
-// s16 scale (percent), s16 unk_02, u32 packed 10/12/10-bit position (IconPose_GetPosition), u8 frame.
+// s16 scale (percent), s16 rotationY (IconPose_GetRotationY), u32 packed 10/12/10-bit position (IconPose_GetPosition), u8 frame.
 /* Returns the scale (percent / 100) of species arg1's row in icon pose table arg0, or 1.0 when arg0 is NULL.
  * Called by PokeIcon_SetSlotPose (//@src/44300.c) and the debug icon creator. */
 f32 IconPose_GetScale(s32 arg0, s32 arg1) {
@@ -194,8 +194,9 @@ f32 IconPose_GetScale(s32 arg0, s32 arg1) {
     return result;
 }
 
-/* Returns the s16 at 0x02 of species arg1's row in icon pose table arg0. Called by PokeIcon_SetSlotPose and the debug icon creator. */
-s16 func_8004BB58(s32 arg0, s32 arg1) {
+/* Returns the Y rotation (s16 at 0x02) of species arg1's row in icon pose table arg0. Passed to PokeIcon_SetSlotRotationY
+ * by PokeIcon_SetSlotPose (//@src/44300.c) and edited by the debug icon creator. */
+s16 IconPose_GetRotationY(s32 arg0, s32 arg1) {
     s16 result = 0;
     s32 value = SpeciesTable_GetIndex(arg1);
     if ((arg0 != 0) && (value >= 0)) {
@@ -248,18 +249,20 @@ void SpeciesModel_SetPosition(s32 arg0, s32 arg1) {
     }
 }
 
-/* Stores arg1 * 100 as the s16 at 0x00 of species arg0's species-table row. Called by the debug icon creator
- * (//@src/fragments/debug_creating_icon/fragment72_code.c).
+/* Stores arg1 * 100 as the scale (s16 at 0x00, counterpart of SpeciesModel_GetScale) of species arg0's species-table row.
+ * Called by the debug icon creator (//@src/fragments/debug_creating_icon/fragment72_code.c).
  * pj64 (Dec 20 hunt on a382167): hit in Debug Creating Icon, called from func_8F4001CC+0x644. */
-void func_8004BD28(s32 arg0, f32 arg1) {
+void SpeciesModel_SetScale(s32 arg0, f32 arg1) {
     s32 value = SpeciesTable_GetIndex(arg0);
     if (value >= 0) {
         ((unk_D_801270B0 *)&D_801270B0)[value].unk_00 = (s16)(arg1 * 100.0f);
     }
 }
 
-/* Stores arg1 as byte 0x03 of species arg0's species-table row. Called by the debug icon creator. */
-void func_8004BD78(s32 a, s16 b) {
+/* Stores arg1 as the default animation frame byte (0x03, counterpart of SpeciesModel_GetFrame) of species arg0's species-table row.
+ * Called by the debug icon creator (//@src/fragments/debug_creating_icon/fragment72_code.c).
+ * pj64 (Dec 20 hunt on a382167): hit in Debug Creating Icon, called from func_8F4001CC+0x77C. */
+void SpeciesModel_SetFrame(s32 a, s16 b) {
     s32 i = SpeciesTable_GetIndex(a);
     if (i >= 0)
         ((unk_D_801270B0 *)&D_801270B0)[i].unk_03 = (u8)b;
@@ -295,7 +298,8 @@ void SpeciesTable_SetShinyColorAdjustment(s32 a, s32 b) {
 s32 RomTable_GetArchiveAddress(s32);
 
 /* Writes the in-RAM species model table D_801270B0 (0xFD0 bytes) back to the start of ROM archive 10 with Dma_CopyChunks, whose Storage_QueueRomWrite requests are served by Storage_WriteRom as cartridge-domain PI writes (osEPiStartDma direction OS_WRITE). This only has an effect on writable development hardware.
- * Called by the debug model viewer (func_8F102F58) and the debug icon creator, which saves an edited icon pose table to archive 9 the same way (func_8F400198); SpeciesModel_LoadTable is the reader. */
+ * Called by the debug model viewer (func_8F102F58) and the debug icon creator, which saves an edited icon pose table to archive 9 the same way (func_8F400198); SpeciesModel_LoadTable is the reader.
+ * pj64 (Dec 20 hunt on a382167): hit saving species table to ROM in Debug Model Viewer, called from func_8F102F58+0x1C. */
 void SpeciesModel_WriteTableToRom(void) {
     s32 temp_v0;
 
@@ -313,8 +317,10 @@ void IconPose_SetScale(s32 arg0, s32 arg1, f32 arg2) {
 }
 
 s32 SpeciesTable_GetIndex(s32);
-/* Stores arg2 as the s16 at 0x02 of species arg1's row in icon pose table arg0. Called by the debug icon creator. */
-void func_8004BEEC(s32 arg0, s32 arg1, s16 arg2) {
+/* Stores arg2 as the Y rotation (s16 at 0x02, counterpart of IconPose_GetRotationY) of species arg1's row in icon pose table arg0.
+ * Called by the debug icon creator (//@src/fragments/debug_creating_icon/fragment72_code.c).
+ * pj64 (Dec 20 hunt on a382167): hit in Debug Creating Icon, called from func_8F4001CC+0x55C. */
+void IconPose_SetRotationY(s32 arg0, s32 arg1, s16 arg2) {
     s32 temp_v0;
 
     temp_v0 = SpeciesTable_GetIndex(arg1);

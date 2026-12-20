@@ -753,12 +753,12 @@ s32 func_881024F8(s32 arg0) {
         ctx->unk04 = 0;
     }
     ctx->unk05 = ctx->unk06 = 0;
-    if (func_800549DC(0) != 0) {
+    if (Save_GetPrizePokemonFlag(0) != 0) {
         ctx->unk05 = 0x53;
-        if (func_800549DC(1) != 0) {
+        if (Save_GetPrizePokemonFlag(1) != 0) {
             ctx->unk06 = 0xCF;
         }
-    } else if (func_800549DC(1) != 0) {
+    } else if (Save_GetPrizePokemonFlag(1) != 0) {
         ctx->unk05 = 0xCF;
     }
     if (ctx->unk04 != 0 || ctx->unk05 != 0 || ctx->unk06 != 0) {
