@@ -49,16 +49,16 @@ void RecordSelection_ChooseSortedIndices(s32 *output, s32 draw_count, s32 pool_c
     }
 }
 
-extern void func_800619E8(void *);
-s32 func_80061B88(u8, u8, void *);
+extern void Pokemon_RecalcStats(void *);
+s32 Pokemon_ExpForLevel(u8, u8, void *);
 
 void func_82600CF4(void *arg0) {
-    (*(s32 *)((u8 *)(arg0) + (8))) = func_80061B88((*(u8 *)((u8 *)(arg0) + (0))), (*(u8 *)((u8 *)(arg0) + (0x1D))), arg0);
-    func_800619E8(arg0);
+    (*(s32 *)((u8 *)(arg0) + (8))) = Pokemon_ExpForLevel((*(u8 *)((u8 *)(arg0) + (0))), (*(u8 *)((u8 *)(arg0) + (0x1D))), arg0);
+    Pokemon_RecalcStats(arg0);
     (*(u16 *)((u8 *)(arg0) + (0x26))) = (u16) (*(u16 *)((u8 *)(arg0) + (0x28)));
 }
 
-// Working Pokemon fields unpacked by func_80071E48 and recalculated by func_800619E8.
+// Working Pokemon fields unpacked by func_80071E48 and recalculated by Pokemon_RecalcStats.
 //@src/615D0.c
 //@src/728D0.c
 extern void func_80035700(u32);

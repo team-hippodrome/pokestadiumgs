@@ -2942,10 +2942,10 @@ void func_8413D6D4(u8 *arg0, u8 *arg1) {
 }
 
 extern u8 func_80062E10(u8);
-extern s32 func_80061B88(s32, u16);
+extern s32 Pokemon_ExpForLevel(s32, u16);
 extern s32 func_800647C8(u8);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
-extern void func_800619E8(u8 *);
+extern void Pokemon_RecalcStats(u8 *);
 void BattleParty_InitializeFallbackTeam(u8 arg0) {
     struct Label7 {
         u8 bytes[7];
@@ -2968,7 +2968,7 @@ void BattleParty_InitializeFallbackTeam(u8 arg0) {
             D_84195200[arg0][j + 24] = func_80062E10(D_84195200[arg0][j + 2]);
         }
         D_84195200[arg0][29] = 100;
-        ((unk_D_84195200 *)D_84195200[arg0])->unk_08 = func_80061B88(D_84195200[arg0][0], D_84195200[arg0][29]);
+        ((unk_D_84195200 *)D_84195200[arg0])->unk_08 = Pokemon_ExpForLevel(D_84195200[arg0][0], D_84195200[arg0][29]);
         ((unk_D_84195200 *)D_84195200[arg0])->unk_0C = 0xFFFF;
         ((unk_D_84195200 *)D_84195200[arg0])->unk_0E = 0xFFFF;
         ((unk_D_84195200 *)D_84195200[arg0])->unk_10 = 0xFFFF;
@@ -2979,7 +2979,7 @@ void BattleParty_InitializeFallbackTeam(u8 arg0) {
         data = (u8 *)func_800647C8(D_84195200[arg0][0]);
         HAL_Strcpy((s8 *)(D_84195200[arg0] + 52), (s8 *)data);
         *(struct Label7 *)(D_84195200[arg0] + 64) = *(struct Label7 *)D_8418AF68;
-        func_800619E8(D_84195200[arg0]);
+        Pokemon_RecalcStats(D_84195200[arg0]);
         ((unk_D_84195200 *)D_84195200[arg0])->unk_26 = ((unk_D_84195200 *)D_84195200[arg0])->unk_28;
     }
     data = (u8 *)D_841951F8[arg0];
@@ -2987,9 +2987,9 @@ void BattleParty_InitializeFallbackTeam(u8 arg0) {
     D_84195208[arg0] = data + 1080;
 }
 extern void GbSave_LoadMainSaveBuffer(s32);
-extern u8 *func_8006218C(s32, s32, s32, s32);
+extern u8 *Deck_Open(s32, s32, s32, s32);
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern s32 func_80062304(u8 *);
+extern s32 Deck_Close(u8 *);
 extern void BattleParty_InitializeFallbackTeam(u8);
 extern void *D_841951F8[];
 void Battle_LoadPlayerDeck(u8 arg0) {
@@ -3004,7 +3004,7 @@ void Battle_LoadPlayerDeck(u8 arg0) {
     D_84195200[arg0] = (u8 *)D_841951F8[arg0] + 24;
     D_84195208[arg0] = (u8 *)D_841951F8[arg0] + 1080;
     GbSave_LoadMainSaveBuffer(value);
-    handle = func_8006218C(32, value, 0, 0);
+    handle = Deck_Open(32, value, 0, 0);
     ((u8 *)D_841951F8[arg0])[2] = 1;
     value = Deck_ReadEntries((u8 *)D_841951F8[arg0] + 24, 6, handle);
     ((u8 *)D_841951F8[arg0])[7] = value;
@@ -3015,7 +3015,7 @@ void Battle_LoadPlayerDeck(u8 arg0) {
         ((u8 *)D_841951F8[arg0])[9] = ((u8 *)D_841951F8[arg0])[8];
         ((u8 *)D_841951F8[arg0])[3] = ((u8 *)D_841951F8[arg0])[8];
     }
-    func_80062304(handle);
+    Deck_Close(handle);
 }
 void Battle_InitializeSideDisplayStates(void) {
     s32 i;

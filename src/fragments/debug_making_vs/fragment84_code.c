@@ -338,8 +338,8 @@ M2C_UNK Deck_WriteEntries(u32 *, M2C_UNK, s32);     /* extern */
 M2C_UNK Dma_CopyChunks(u32 *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK func_80054E48(M2C_UNK);                     /* extern */
 M2C_UNK func_80055948(M2C_UNK);                     /* extern */
-s32 func_8006218C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_80062304(s32);                         /* extern */
+s32 Deck_Open(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK Deck_Close(s32);                         /* extern */
 extern M2C_UNK D_8FC0C2E5;
 extern M2C_UNK D_8FC0C468;
 extern M2C_UNK D_8FC0C4C1;
@@ -359,10 +359,10 @@ void func_8FC01068(void) {
         func_8FC00F88();
         Dma_CopyChunks(&D_8FC0C2D8, 0x03FEF000, 0x03FEF490);
         func_80055948(3);
-        temp_v0 = func_8006218C(0x19, 0, 0, 1);
+        temp_v0 = Deck_Open(0x19, 0, 0, 1);
         sp1C = temp_v0;
         Deck_WriteEntries(&D_8FC0C2D8, 1, temp_v0);
-        func_80062304(sp1C);
+        Deck_Close(sp1C);
         func_80054E48(3);
         func_800226C0(2);
         return;
@@ -372,7 +372,7 @@ void func_8FC01068(void) {
 
 /* mkdraft:func_8FC0117C begin */
 extern u8 *Icon_LoadForPokemon(u8 *, s32, u8 *);
-extern void func_80060E48(void *, void *);
+extern void GbText_DecodeName(void *, void *);
 
 
 void func_8FC0117C(void) {
@@ -397,7 +397,7 @@ void func_8FC0117C(void) {
     // swaps the addiu pair, var_fp first swaps the lui pair.
     var_s7 = &D_8FC02858, var_fp = (u8 *) &D_8FC0C2D8;
     do {
-        func_80060E48(sp44, var_fp);
+        GbText_DecodeName(sp44, var_fp);
         var_s3 = 0;
         var_s0 = var_s7;
         var_s4 = var_s7 + 0x30;

@@ -12,9 +12,9 @@ extern void _bzero(void *, s32);
 
 
 extern s32 func_886000F0(u16);
-extern u8 *func_8006218C(s32, s32, s32, s32);
+extern u8 *Deck_Open(s32, s32, s32, s32);
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern void func_80062304(u8 *);
+extern void Deck_Close(u8 *);
 // Build species flags and Unown form flags for D_88601890. Saved dex entries
 // mark forms with 2; species-201 records in the selector-32/33 archives mark 3.
 void func_88308080(void) {
@@ -72,17 +72,17 @@ void func_88308080(void) {
         records = mem_pool_alloc(pool, (boxes * box_capacity + first_capacity) * 88);
         for (i = 0, record = records; i < boxes + 1; i++) {
             if (i == 0) {
-                handle = func_8006218C(32, D_88006868, 0, 0);
+                handle = Deck_Open(32, D_88006868, 0, 0);
                 capacity = first_capacity;
             } else {
-                handle = func_8006218C(33, D_88006868, i - 1, 0);
+                handle = Deck_Open(33, D_88006868, i - 1, 0);
                 capacity = box_capacity;
             }
             if (handle != NULL) {
                 count = Deck_ReadEntries(record, capacity, handle);
                 total += count;
                 record += count * 88;
-                func_80062304(handle);
+                Deck_Close(handle);
             }
         }
         for (i = 0, record = records; i != total; i++, record += 88) {

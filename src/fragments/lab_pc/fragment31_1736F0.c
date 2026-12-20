@@ -134,7 +134,7 @@ s32 func_882005F8(void) {
                     (*box)->changed = 1;
                     changed = (*box)->changed;
                 } else {
-                    handle = func_8006218C(group->type, group->port, j, 0);
+                    handle = Deck_Open(group->type, group->port, j, 0);
                     if (handle == NULL) {
                         continue;
                     }
@@ -235,7 +235,7 @@ s32 func_882007B0(void) {
 extern s8 D_88006868;
 extern s32 _bcmp(const void *, const void *, s32);
 // Reloads each of the four D_88234630 lists that the deck reports as changed and
-// compares the deck's entries against memory. func_8006218C opens deck type
+// compares the deck's entries against memory. Deck_Open opens deck type
 // D_88233760[i] (lists 0/1 on port D_88006868, lists 2/3 on port 0),
 // Deck_ReadEntries reads list->capacity entries of 0x76 bytes into buf,
 // func_88203670 copies them into the list, and _bcmp reports per-entry edits.
@@ -279,7 +279,7 @@ s32 func_882009D4(void) {
                         port = 0;
                         break;
                 }
-                handle = func_8006218C(D_88233760[i], port, 0, 0);
+                handle = Deck_Open(D_88233760[i], port, 0, 0);
                 _bzero(buf, list->capacity * 0x76);
                 if (handle != NULL) {
                     n = Deck_ReadEntries(buf, list->capacity, handle);
@@ -387,7 +387,7 @@ s32 func_88200D04(u8 arg0) {
 extern s8 D_88006868;
 
 // Writes each of the four D_88234630 lists whose changed flag is set back to its
-// deck: func_8006218C opens deck type D_88233760[i] (lists 0 and 1 on port
+// deck: Deck_Open opens deck type D_88233760[i] (lists 0 and 1 on port
 // D_88006868, lists 2 and 3 on port 0), Deck_WriteEntries stores `count` entries
 // and func_8006229C commits the deck if it was modified and frees the handle.
 //@src/615D0.c
@@ -413,7 +413,7 @@ void func_88200DCC(void) {
                     break;
             }
 
-            deck = func_8006218C(D_88233760[i], port, 0, 1);
+            deck = Deck_Open(D_88233760[i], port, 0, 1);
             if (deck != NULL) {
                 Deck_WriteEntries(list->entries, list->count, deck);
                 func_8006229C(deck);

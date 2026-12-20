@@ -85,12 +85,12 @@ void func_82B00098(void) {
     for (i = 0; i < 2; i++) {
         entry = &D_82B087C0[i];
         if (entry->status == 0) {
-            handle = func_8006218C(0x20, i, 0, 0);
+            handle = Deck_Open(0x20, i, 0, 0);
             Deck_ReadEntries(entry->unk_1C, entry->unk_02, handle);
             for (j = 0; j < entry->unk_02; j++) {
-                func_80061F44(entry->unk_1C + j * 0x58);
+                Pokemon_HealFully(entry->unk_1C + j * 0x58);
             }
-            func_80062304(handle);
+            Deck_Close(handle);
             for (k = 0; k < entry->unk_02; k++) {
                 Icon_LoadForPokemon(entry->unk_230 + k * 0xC80, 0,
                               entry->unk_1C + k * 0x58);
@@ -141,14 +141,14 @@ void func_82B002B8(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     ResourceManager_LoadTextureFile(338);
     _bzero(D_82B087C0, 40080);
     func_82B00098();
-    handle = func_8006218C(24, 0, 0, 0);
+    handle = Deck_Open(24, 0, 0, 0);
     deck = D_82B12228; end = (u8 *)&D_82B12448;
     do {
         if (Deck_ReadEntries(deck, 1, handle) <= 0) break;
         deck += 68;
         *count = *count + 1;
     } while (deck != end);
-    func_80062304(handle);
+    Deck_Close(handle);
     func_817000A4();
     text = NULL;
     func_81700974(0, 0, 48, 16, Text_GetString(27, 58), D_82B0853C, D_82B08540, 0);

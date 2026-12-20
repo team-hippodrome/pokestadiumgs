@@ -1502,7 +1502,7 @@ s32 GbSave_ScanAllPorts(void) {
     return D_80128748;
 }
 
-extern u16 func_80060A4C(const u8 *);
+extern u16 GbData_ReadU16BE(const u8 *);
 extern s32 GbSave_IsGen1Cartridge(s32 arg0);
 extern void func_80060A84(u8* arg0, s32 arg1);
 void func_8005AFF4(s32 arg0) {
@@ -1510,7 +1510,7 @@ void func_8005AFF4(s32 arg0) {
     u16 value;
     if (GbSave_IsGen1Cartridge(arg0) != 0) {
         record = (s32)((unk_D_801285D0 *)D_801285D0)[arg0].unk_00;
-        value = func_80060A4C((u8 *)(record + 0x2CC));
+        value = GbData_ReadU16BE((u8 *)(record + 0x2CC));
         if ((value & 0x8000) == 0) {
             func_80060A84((u8 *)(record + 0x2CC), value | 0x8000);
         }
@@ -1620,8 +1620,8 @@ void GbSave_ImportName(u8 *arg0, const u8 *arg1, const u8 *arg2)
     }
 }
 
-extern void func_800612B8(u8 *, u8 *);
-extern void func_80062BD4(void *, s32, s32);
+extern void GbMon_UnpackGen1Party(u8 *, u8 *);
+extern void Pokemon_SanitizeImported(void *, s32, s32);
 extern void GbSave_ImportName(u8 *arg0, const u8 *arg1, const u8 *arg2);
 void GbSave_ReadGen1PartyPokemon(u8 *out, s32 port, s32 slot) {
     u8 *save;
@@ -1629,8 +1629,8 @@ void GbSave_ReadGen1PartyPokemon(u8 *out, s32 port, s32 slot) {
     u8 *row;
     save = ((GbSavePortView *)D_80128570)[port].save_data.p;
     party = save + 2476;
-    func_800612B8(out, save + 2484 + slot * 44);
-    func_80062BD4(out, port, 1);
+    GbMon_UnpackGen1Party(out, save + 2484 + slot * 44);
+    Pokemon_SanitizeImported(out, port, 1);
     row = ((GbSaveBoxName *)party)[slot];
     bcopy(row + 272, out + 76, 11);
     row = func_8004B7A4(out[0]);
@@ -1644,15 +1644,15 @@ void GbSave_ReadGen1PartyPokemon(u8 *out, s32 port, s32 slot) {
     }
 }
 
-extern void func_8006136C(u8 *, u8 *);
+extern void GbMon_UnpackGen2Party(u8 *, u8 *);
 void GbSave_ReadGsPartyPokemon(u8 *out, s32 port, s32 slot) {
     u8 *save;
     u8 *party;
     u8 *row;
     save = ((GbSavePortView *)D_80128570)[port].save_data.p;
     party = save + 2186;
-    func_8006136C(out, save + 2194 + slot * 48);
-    func_80062BD4(out, port, 1);
+    GbMon_UnpackGen2Party(out, save + 2194 + slot * 48);
+    Pokemon_SanitizeImported(out, port, 1);
     row = ((GbSaveBoxName *)party)[slot];
     bcopy(row + 296, out + 76, 11);
     row = func_8004B7A4(out[0]);
@@ -1672,8 +1672,8 @@ void GbSave_ReadCrystalPartyPokemon(u8 *out, s32 port, s32 slot) {
     u8 *row;
     save = *(u8 **)(D_80128570 + port * 112 + 96);
     party = save + 2149;
-    func_8006136C(out, save + 2157 + slot * 48);
-    func_80062BD4(out, port, 1);
+    GbMon_UnpackGen2Party(out, save + 2157 + slot * 48);
+    Pokemon_SanitizeImported(out, port, 1);
     row = ((GbSaveBoxName *)party)[slot];
     bcopy(row + 296, out + 76, 11);
     row = func_8004B7A4(out[0]);
@@ -1705,21 +1705,21 @@ void GbSave_ReadPartyPokemon(u8 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern void func_8006162C(u8 *, u8 *);
-extern u8 *func_80060DDC(u8 *, s8 *);
+extern void GbMon_PackGen1Party(u8 *, u8 *);
+extern u8 *GbText_EncodeTrainerName(u8 *, s8 *);
 void GbSave_WriteGen1PartyPokemon(u8 *mon, s32 port, s32 slot) {
     u8 *base = ((GbSavePortView *)D_80128570)[port].save_data.p;
     GbSaveGen1PartyView *party;
 
     party = (GbSaveGen1PartyView *)(base + 2476);
-    func_8006162C(party->pokemon[slot], mon);
+    GbMon_PackGen1Party(party->pokemon[slot], mon);
     bcopy(mon + 76, party->trainer_names[slot], 11);
-    func_80060DDC(party->nicknames[slot], (s8 *)(mon + 52));
+    GbText_EncodeTrainerName(party->nicknames[slot], (s8 *)(mon + 52));
     party->species[slot] = party->pokemon[slot][0];
 }
 
 extern void func_800616BC(u8 *, u8 *);
-extern u8 *func_80060EC8(void *, void *);
+extern u8 *GbText_EncodeName(void *, void *);
 void func_8005B848(u8 *arg0, s32 arg1, s32 arg2) {
     s32 base;
     s32 record;
@@ -1727,12 +1727,12 @@ void func_8005B848(u8 *arg0, s32 arg1, s32 arg2) {
     record = base + 0x88A;
     func_800616BC((u8 *)base + arg2 * 48 + 0x892, arg0);
     _bcopy(arg0 + 0x4C, (u8 *)record + arg2 * 11 + 0x128, 11);
-    func_80060EC8((u8 *)record + arg2 * 11 + 0x16A, arg0 + 0x34);
+    GbText_EncodeName((u8 *)record + arg2 * 11 + 0x16A, arg0 + 0x34);
     if ((arg0[0x1E] & 1) != 0) *(u8 *)(record + arg2 + 1) = 0xFD;
     else *(u8 *)(record + arg2 + 1) = arg0[0];
 }
 
-extern u8 *func_80060EC8(void *, void *);
+extern u8 *GbText_EncodeName(void *, void *);
 extern void func_800616BC(u8 *arg0, u8 *arg1);
 void func_8005B924(u8 *arg0, s32 arg1, s32 arg2) {
     s32 base;
@@ -1741,7 +1741,7 @@ void func_8005B924(u8 *arg0, s32 arg1, s32 arg2) {
     record = base + 0x865;
     func_800616BC((u8 *)base + arg2 * 0x30 + 0x86D, arg0);
     _bcopy(arg0 + 0x4C, (u8 *)record + arg2 * 0xB + 0x128, 0xB);
-    func_80060EC8((u8 *)record + arg2 * 0xB + 0x16A, arg0 + 0x34);
+    GbText_EncodeName((u8 *)record + arg2 * 0xB + 0x16A, arg0 + 0x34);
     if ((arg0[0x1E] & 1) != 0) *(u8 *)(record + arg2 + 1) = 0xFD;
     else *(u8 *)(record + arg2 + 1) = arg0[0];
 }
@@ -1767,15 +1767,15 @@ void GbSave_WritePartyPokemon(u8 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern void func_80060FF8(u8 *, u8 *);
-extern void func_80062BD4(void *, s32, s32);
+extern void GbMon_UnpackGen1Box(u8 *, u8 *);
+extern void Pokemon_SanitizeImported(void *, s32, s32);
 extern void GbSave_ImportName(u8 *arg0, const u8 *arg1, const u8 *arg2);
 void GbSave_ReadGen1BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot) {
     GbSaveGen1BoxView *base = (GbSaveGen1BoxView *)GbSave_GetGen1BoxBuffer(port, box);
 
     if (base != 0) {
-        func_80060FF8(mon, base->pokemon[slot]);
-        func_80062BD4(mon, port, 2);
+        GbMon_UnpackGen1Box(mon, base->pokemon[slot]);
+        Pokemon_SanitizeImported(mon, port, 2);
         bcopy(base->trainer_names[slot], mon + 76, 11);
         GbSave_ImportName(mon + 52, base->nicknames[slot], (u8 *)func_8004B7A4(mon[0]));
         GbSave_ImportName(mon + 64, base->trainer_names[slot], ((GbSavePortView *)D_80128570)[port].trainer_name);
@@ -1788,16 +1788,16 @@ void GbSave_ReadGen1BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot) {
     }
 }
 
-extern void func_80061124(u8 *, u8 *);
-extern void func_80062BD4(void *, s32, s32);
+extern void GbMon_UnpackGen2Box(u8 *, u8 *);
+extern void Pokemon_SanitizeImported(void *, s32, s32);
 extern u8 * GbSave_GetGen2BoxBuffer(s32 index, s32 box);
 extern void GbSave_ImportName(u8 *arg0, const u8 *arg1, const u8 *arg2);
 void GbSave_ReadGen2BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot) {
     GbSaveGen2BoxView *base = (GbSaveGen2BoxView *)GbSave_GetGen2BoxBuffer(port, box);
 
     if (base != 0) {
-        func_80061124(mon, base->pokemon[slot]);
-        func_80062BD4(mon, port, 0);
+        GbMon_UnpackGen2Box(mon, base->pokemon[slot]);
+        Pokemon_SanitizeImported(mon, port, 0);
         bcopy(base->trainer_names[slot], mon + 76, 11);
         GbSave_ImportName(mon + 52, base->nicknames[slot], (u8 *)func_8004B7A4(mon[0]));
         GbSave_ImportName(mon + 64, base->trainer_names[slot], D_80128570 + port * 112 + 0x52);
@@ -1822,30 +1822,30 @@ void GbSave_ReadBoxPokemon(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     GbSave_ReadGen2BoxPokemon(arg0, arg1, arg2, arg3);
 }
 
-extern u8 * func_80060EC8(void *, void *);
-extern void func_800613F8(u8 *, u8 *);
+extern u8 * GbText_EncodeName(void *, void *);
+extern void GbMon_PackGen1Box(u8 *, u8 *);
 void GbSave_WriteGen1BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot) {
     GbSaveGen1BoxView *base = (GbSaveGen1BoxView *)GbSave_GetGen1BoxBuffer(port, box);
 
     if (base != 0) {
-        func_800613F8(base->pokemon[slot], mon);
+        GbMon_PackGen1Box(base->pokemon[slot], mon);
         bcopy(mon + 76, base->trainer_names[slot], 11);
-        func_80060EC8(base->nicknames[slot], mon + 52);
+        GbText_EncodeName(base->nicknames[slot], mon + 52);
         base->species[slot] = base->pokemon[slot][0];
     }
 }
 
-extern void func_800613F8(u8 *, u8 *);
-extern void func_800614EC(u8 *, u8 *);
+extern void GbMon_PackGen1Box(u8 *, u8 *);
+extern void GbMon_PackGen2Box(u8 *, u8 *);
 extern u8 * GbSave_GetGen2BoxBuffer(s32 index, s32 box);
-extern u8 * func_80060EC8(void *, void *);
+extern u8 * GbText_EncodeName(void *, void *);
 void GbSave_WriteGen2BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot) {
     GbSaveGen2BoxView *base;
 
     base = (GbSaveGen2BoxView *)GbSave_GetGen2BoxBuffer(port, box);
     if (base != 0) {
-        func_800614EC(base->pokemon[slot], mon);
-        func_80060EC8(base->nicknames[slot], mon + 52);
+        GbMon_PackGen2Box(base->pokemon[slot], mon);
+        GbText_EncodeName(base->nicknames[slot], mon + 52);
         bcopy(mon + 76, base->trainer_names[slot], 11);
         if (mon[30] & 1) {
             base->species[slot] = 0xFD;
@@ -2182,7 +2182,7 @@ void GbSave_ReadMailboxMail(u8 *dest, s32 port, s32 entry) {
     bcopy((((u8 (*)[47])mail)[entry]) + 1069, name, 8);
     name[7] = 0x50;
     if (func_80062C24(name) == 0) {
-        func_80060EC8(name, ((GbSavePortView *)D_80128570)[port].trainer_name);
+        GbText_EncodeName(name, ((GbSavePortView *)D_80128570)[port].trainer_name);
         bcopy(name, (((u8 (*)[47])mail)[entry]) + 1069, 11);
     }
     GbMail_ImportRecord(dest, (((u8 (*)[47])mail)[entry]) + 1036);
@@ -2207,7 +2207,7 @@ void GbSave_ReadPartyMail(u8 *dest, s32 port, s32 entry) {
     bcopy((((u8 (*)[47])mail)[entry]) + 315, name, 8);
     name[7] = 0x50;
     if (func_80062C24(name) == 0) {
-        func_80060EC8(name, ((GbSavePortView *)D_80128570)[port].trainer_name);
+        GbText_EncodeName(name, ((GbSavePortView *)D_80128570)[port].trainer_name);
         bcopy(name, (((u8 (*)[47])mail)[entry]) + 315, 11);
     }
     GbMail_ImportRecord(dest, (((u8 (*)[47])mail)[entry]) + 282);
@@ -2896,12 +2896,12 @@ s32 GbSave_GetTrainerId(s32 arg0)
         case 2:
         case 3:
         case 4:
-            return func_80060A4C(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x85);
+            return GbData_ReadU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x85);
         case 5:
         case 6:
-            return func_80060A4C(((GbSavePortView *)D_80128570)[arg0].save_data.p + 9);
+            return GbData_ReadU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 9);
         case 7:
-            return func_80060A4C(((GbSavePortView *)D_80128570)[arg0].save_data.p + 9);
+            return GbData_ReadU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 9);
     }
 }
 
@@ -2925,7 +2925,7 @@ void func_8005DAC8(s32 arg0, u16 arg1) {
 }
 
 extern u8 func_8005D92C(s32 index);
-extern u16 func_80060A4C(const u8* arg0);
+extern u16 GbData_ReadU16BE(const u8* arg0);
 
 /* Returns the one-based PC box the save has selected, 0 when a Red/Blue/Yellow save has not yet
  * set the box-in-use bit, or -1 if no main save is loaded. */
@@ -2938,7 +2938,7 @@ s32 GbSave_GetCurrentBoxNumber(s32 port) {
             case 2:
             case 3:
             case 4:
-                result = func_80060A4C(((GbSavePortView *)D_80128570)[port].save_data.p + 0x2CC) >> 8;
+                result = GbData_ReadU16BE(((GbSavePortView *)D_80128570)[port].save_data.p + 0x2CC) >> 8;
                 if (result & 0x80) {
                     result = (result & 0x7F) + 1;
                 } else {
@@ -2958,7 +2958,7 @@ s32 GbSave_GetCurrentBoxNumber(s32 port) {
 }
 
 extern u8 func_8005D92C(s32 index);
-extern void func_80060E48(void *arg0, void *arg1);
+extern void GbText_DecodeName(void *arg0, void *arg1);
 /* Converts the player name from the save on port arg0 into arg1. Returns 0 if no save is loaded.
  * //!bug: returns no value after a successful copy. */
 s32 GbSave_GetPlayerName(s32 arg0, s32 arg1) {
@@ -2967,13 +2967,13 @@ s32 GbSave_GetPlayerName(s32 arg0, s32 arg1) {
     }
     switch (func_8005D92C(arg0)) {
         case 1: case 2: case 3: case 4:
-            func_80060E48((void *)arg1, ((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x18);
+            GbText_DecodeName((void *)arg1, ((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x18);
             break;
         case 5: case 6:
-            func_80060E48((void *)arg1, ((GbSavePortView *)D_80128570)[arg0].save_data.p + 0xB);
+            GbText_DecodeName((void *)arg1, ((GbSavePortView *)D_80128570)[arg0].save_data.p + 0xB);
             break;
         case 7:
-            func_80060E48((void *)arg1, ((GbSavePortView *)D_80128570)[arg0].save_data.p + 0xB);
+            GbText_DecodeName((void *)arg1, ((GbSavePortView *)D_80128570)[arg0].save_data.p + 0xB);
             break;
         default:
             return 0;
@@ -2981,7 +2981,7 @@ s32 GbSave_GetPlayerName(s32 arg0, s32 arg1) {
 }
 
 extern u8 func_8005D92C(s32 index);
-extern u8 *func_80060EC8(void *, void *);
+extern u8 *GbText_EncodeName(void *, void *);
 
 #ifdef CC_CHECK
 #define RETURN_NO_VALUE return 0
@@ -2989,20 +2989,20 @@ extern u8 *func_80060EC8(void *, void *);
 #define RETURN_NO_VALUE return
 #endif
 /* Copies the player name of the loaded save (SRAM 0x2598 in Red/Blue/Yellow, 0x200B + 9 in
- * Gold/Silver/Crystal) to `arg1` with func_80060EC8. */
+ * Gold/Silver/Crystal) to `arg1` with GbText_EncodeName. */
 s32 GbSave_CopyPlayerName(s32 arg0, void *arg1) {
     if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) == 0) {
         return 0;
     }
     switch (func_8005D92C(arg0)) {
         case 1: case 2: case 3: case 4:
-            func_80060EC8(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x18, arg1);
+            GbText_EncodeName(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x18, arg1);
             RETURN_NO_VALUE;
         case 5: case 6:
-            func_80060EC8(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0xB, arg1);
+            GbText_EncodeName(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0xB, arg1);
             RETURN_NO_VALUE;
         case 7:
-            func_80060EC8(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0xB, arg1);
+            GbText_EncodeName(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0xB, arg1);
             RETURN_NO_VALUE;
     }
     return 0;
@@ -3086,7 +3086,7 @@ void GbSave_SetMysteryGiftPartnerId(s32 arg0, u8 arg1, u16 arg2) {
     }
 }
 
-extern u16 func_80060A4C(const u8 *);
+extern u16 GbData_ReadU16BE(const u8 *);
 s32 GbSave_IsGiftTrainerUnrecorded(s32 index, u16 value) {
     GbSavePortView *record = &((GbSavePortView *)D_80128570)[index];
     u8 count;
@@ -3098,7 +3098,7 @@ s32 GbSave_IsGiftTrainerUnrecorded(s32 index, u16 value) {
         if (count != 0xFF) {
             result = 1;
             for (i = 0; i < count; i++) {
-                if (value == func_80060A4C(record->unk_68 + i * 2 + 0x5E6)) {
+                if (value == GbData_ReadU16BE(record->unk_68 + i * 2 + 0x5E6)) {
                     result = 0;
                     break;
                 }
@@ -3987,7 +3987,7 @@ s32 func_80060358(s32 arg0, s32 arg1) {
 }
 
 extern u8 func_8005D92C(s32 index);
-extern u16 func_80060A4C(const u8 *arg0);
+extern u16 GbData_ReadU16BE(const u8 *arg0);
 s32 func_80060368(s32 arg0) {
     u16 result = 0;
     u16 value;
@@ -3996,14 +3996,14 @@ s32 func_80060368(s32 arg0) {
     }
     switch (func_8005D92C(arg0)) {
         case 1: case 2: case 3: case 4:
-            value = func_80060A4C(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x2D0);
+            value = GbData_ReadU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x2D0);
             result = ((value & 0xF000) >> 12) % 10 * 1000 + ((value & 0xF00) >> 8) % 10 * 100 + ((value & 0xF0) >> 4) % 10 * 10 + (value & 0xF) % 10;
             break;
         case 5: case 6:
-            result = func_80060A4C(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x3E2);
+            result = GbData_ReadU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x3E2);
             break;
         case 7:
-            result = func_80060A4C(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x3E3);
+            result = GbData_ReadU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x3E3);
             break;
     }
     return result;
@@ -4064,12 +4064,12 @@ u8 func_800606F4(s32 arg0) {
     return var_v1;
 }
 
-extern void func_8006136C(u8 *, u8 *);
-extern void func_80062BD4(void *, s32, s32);
-extern void func_80060E48(void *, void *);
+extern void GbMon_UnpackGen2Party(u8 *, u8 *);
+extern void Pokemon_SanitizeImported(void *, s32, s32);
+extern void GbText_DecodeName(void *, void *);
 extern s32 GbSave_GetRecordCount(s32, s32, s32);
 extern u8 func_8005D92C(s32 index);
-extern u8 * func_80060EC8(void *, void *);
+extern u8 * GbText_EncodeName(void *, void *);
 s32 GbSave_RepairCrystalEggTrainerNames(s32 port) {
     u8 changed = 0;
     u8 key_count;
@@ -4098,11 +4098,11 @@ s32 GbSave_RepairCrystalEggTrainerNames(s32 port) {
                 do {
                     if (cursor[party_index + 1] == 0xFD) {
                         trainer_name = ((GbSaveBoxName *)cursor)[party_index] + 296;
-                        func_80060E48(decoded_name, trainer_name);
+                        GbText_DecodeName(decoded_name, trainer_name);
                         if (HAL_Strcmp(decoded_name, Text_GetString(65, 4)) == 0) {
                             HAL_Memset(trainer_name, 0x50, 11);
                             changed = 1;
-                            func_80060EC8(trainer_name, Text_GetString(65, 3));
+                            GbText_EncodeName(trainer_name, Text_GetString(65, 3));
                         }
                     }
                     party_index++;

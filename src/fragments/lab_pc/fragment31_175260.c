@@ -517,7 +517,7 @@ void func_882033B0(u8 *arg0, u8 *arg1) {
         }
     } else if (func_88202158(arg1, 8)) {
         arg0[0x25] += 1;
-        *(s32 *)(arg0 + 0x10) = func_80061B88(arg0[8], arg0[0x25]);
+        *(s32 *)(arg0 + 0x10) = Pokemon_ExpForLevel(arg0[8], arg0[0x25]);
         type = 2;
     } else if (func_88202158(arg1, 0x10)) {
         if ((*(u16 *)(arg0 + 0x14) += 0xA00) >= 0x6401) {

@@ -32,7 +32,7 @@ void LabPC_FinishStatChangeAnimation(void) {
     if (motion->kind == 8) {
         data = motion->entry + 8;
         old_hp = *(u16 *)(data + 40);
-        func_800619E8(data);
+        Pokemon_RecalcStats(data);
         *(u16 *)(data + 38) += *(u16 *)(data + 40) - old_hp;
         if (func_88902E8C(data, 0) != 0 || func_88902E4C(&move_cursor, data, D_88006868) != 0) {
             D_8823474E = 3;
@@ -122,7 +122,7 @@ void LabPC_StartStatChangeAnimation(void) {
     }
     func_882033B0(D_882345F4, D_88234620);
     if (motion->kind != 8) {
-        func_800619E8(motion->entry + 8);
+        Pokemon_RecalcStats(motion->entry + 8);
         switch (motion->kind) {
         case 16:
             motion->new_values[0] = *(u16 *)(motion->entry + 48);

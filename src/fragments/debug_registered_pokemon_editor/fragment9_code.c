@@ -446,8 +446,8 @@ s32 func_8FB00E40(u8* arg0, u8* arg1) {
         break;
     case 7:
         **(u8**)(arg1 + 72) = func_80073420(arg0[9]);
-        *(s32*)(*(u8**)(arg1 + 72) + 8) = func_80061B88(**(u8**)(arg1 + 72), (*(u8**)(arg1 + 72))[29]);
-        func_800619E8(*(u8**)(arg1 + 72));
+        *(s32*)(*(u8**)(arg1 + 72) + 8) = Pokemon_ExpForLevel(**(u8**)(arg1 + 72), (*(u8**)(arg1 + 72))[29]);
+        Pokemon_RecalcStats(*(u8**)(arg1 + 72));
         *(u16*)(*(u8**)(arg1 + 72) + 38) = *(u16*)(*(u8**)(arg1 + 72) + 40);
         HAL_Strcpy((s8*)*(u8**)(arg1 + 72) + 52, (s8*)func_800647C8(**(u8**)(arg1 + 72)));
         break;
@@ -642,8 +642,8 @@ s32 func_8FB01634(void *arg0_, void *arg1_) {
         break;
     case 25:
         *(u8 *)(*(u8 **)(arg1 + 0x48) + 0x1D) = *(s32 *)(arg0 + 0x14);
-        *(s32 *)(*(u8 **)(arg1 + 0x48) + 8) = func_80061B88(**(u8 **)(arg1 + 0x48), *(u16 *)(arg0 + 0x16));
-        func_800619E8(*(u8 **)(arg1 + 0x48));
+        *(s32 *)(*(u8 **)(arg1 + 0x48) + 8) = Pokemon_ExpForLevel(**(u8 **)(arg1 + 0x48), *(u16 *)(arg0 + 0x16));
+        Pokemon_RecalcStats(*(u8 **)(arg1 + 0x48));
         rec = *(u8 **)(arg1 + 0x48);
         *(u16 *)(rec + 0x26) = *(u16 *)(rec + 0x28);
         break;
@@ -652,7 +652,7 @@ s32 func_8FB01634(void *arg0_, void *arg1_) {
         break;
     case 20:
         *(u16 *)(*(u8 **)(arg1 + 0x48) + 0x16) = *(s32 *)(arg0 + 0x14);
-        func_800619E8(*(u8 **)(arg1 + 0x48));
+        Pokemon_RecalcStats(*(u8 **)(arg1 + 0x48));
         rec = *(u8 **)(arg1 + 0x48);
         *(u16 *)(rec + 0x26) = *(u16 *)(rec + 0x28);
         break;
@@ -727,7 +727,7 @@ s32 func_8FB01634(void *arg0_, void *arg1_) {
             *(u16 *)(*(u8 **)(arg1 + 0x48) + 0xE) = v;
             *(u16 *)(*(u8 **)(arg1 + 0x48) + 0xC) = v;
         }
-        func_800619E8(*(u8 **)(arg1 + 0x48));
+        Pokemon_RecalcStats(*(u8 **)(arg1 + 0x48));
         return 1;
     default:
         return 0;

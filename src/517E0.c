@@ -361,11 +361,11 @@ void Save_ClearRecord(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 extern void func_80061248(u8 *, u8 *);
-extern void func_800619E8(void *);
+extern void Pokemon_RecalcStats(void *);
 
 void func_80051830(void *arg0, void *arg1) {
     func_80061248((u8 *)arg0, (u8 *)arg1);
-    func_800619E8(arg0);
+    Pokemon_RecalcStats(arg0);
     ((unk_func_80051830 *)arg0)->unk_26 = ((unk_func_80051830 *)arg0)->unk_28;
 }
 

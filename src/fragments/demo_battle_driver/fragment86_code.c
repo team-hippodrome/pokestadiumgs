@@ -325,7 +325,7 @@ void MoveSelection_AssignThree_fragment86(u8 *mon, u8 *other) {
 void Pokemon_GenerateLevel100_fragment86(u8 *mon, u8 group) {
     mon[0] = func_844001E0(D_84400B28[group]);
     mon[29] = 100;
-    *(u32 *)(mon + 8) = func_80061B88(mon[0], mon[29]);
+    *(u32 *)(mon + 8) = Pokemon_ExpForLevel(mon[0], mon[29]);
     *(u16 *)(mon + 12) = 0xFFFF;
     *(u16 *)(mon + 14) = 0;
     *(u16 *)(mon + 16) = 0xFFFF;
@@ -335,8 +335,8 @@ void Pokemon_GenerateLevel100_fragment86(u8 *mon, u8 group) {
     mon[28] = 0xFF;
     HAL_Strcpy((s8 *)(mon + 52), (s8 *)func_8004B7A4(mon[0]));
     *(Fragment86TrainerPrefix *)(mon + 64) = *(Fragment86TrainerPrefix *)D_84400C40;
-    func_800619E8(mon);
-    func_80061F44(mon);
+    Pokemon_RecalcStats(mon);
+    Pokemon_HealFully(mon);
     if (mon[0] == 25 && (func_8003570C() & 3) == 0) {
         mon[30] |= 2;
     }

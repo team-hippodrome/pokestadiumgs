@@ -87,7 +87,7 @@ void func_80071E48(u8 *dst, u8 *src) {
         ((unk_func_80071E48_arg0 *)dst)->unk_02[i] = ((unk_func_80071E48_arg1 *)src)->unk_04[i];
     }
 
-    ((unk_func_80071E48_arg0 *)dst)->unk_08 = func_80061B88(((unk_func_80071E48_arg0 *)dst)->unk_00, ((unk_func_80071E48_arg0 *)dst)->unk_1D);
+    ((unk_func_80071E48_arg0 *)dst)->unk_08 = Pokemon_ExpForLevel(((unk_func_80071E48_arg0 *)dst)->unk_00, ((unk_func_80071E48_arg0 *)dst)->unk_1D);
 
     ((unk_func_80071E48_arg0 *)dst)->unk_0C = ((unk_func_80071E48_arg1 *)src)->unk_0A;
     ((unk_func_80071E48_arg0 *)dst)->unk_0E = ((unk_func_80071E48_arg1 *)src)->unk_0C;

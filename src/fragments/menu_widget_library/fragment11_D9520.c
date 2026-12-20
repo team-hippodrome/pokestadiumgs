@@ -53,7 +53,7 @@ void func_81601B00(s32 arg0, s32 arg1, s32 arg2) {
             deck = (port == 0) ? 0x20 : 0x21;
             slot = (port > 0) ? port - 1 : 0;
             if (arg1 >= 0 && arg1 < 4) {
-                handle = func_8006218C(deck, arg1, slot, 0);
+                handle = Deck_Open(deck, arg1, slot, 0);
                 if (handle != 0) {
                     if (Deck_ReadEntries((u8 *)&box, 1, handle) != 0) {
                         do {
@@ -62,14 +62,14 @@ void func_81601B00(s32 arg0, s32 arg1, s32 arg2) {
                             }
                         } while (Deck_ReadEntries((u8 *)&box, 1, handle) != 0);
                     }
-                    func_80062304(handle);
+                    Deck_Close(handle);
                 }
             }
             port++;
         } while (func_8005CB38(arg1, 0x21) >= port);
     }
     if (arg1 >= 0 && arg1 < 4) {
-        handle2 = func_8006218C(0x23, arg1, 0, 0);
+        handle2 = Deck_Open(0x23, arg1, 0, 0);
         if (handle2 != 0) {
             if (Deck_ReadEntries((u8 *)&party, 1, handle2) != 0) {
                 for (index = 0; index < party.data[0x39]; index++) {
@@ -78,19 +78,19 @@ void func_81601B00(s32 arg0, s32 arg1, s32 arg2) {
                         func_816019C0(arg0, mon[0], arg2);
                     }
                 }
-                func_80062304(handle2);
+                Deck_Close(handle2);
             }
         }
     }
     if (arg1 >= 0 && arg1 < 4) {
-        handle = func_8006218C(0x22, arg1, 0, 0);
+        handle = Deck_Open(0x22, arg1, 0, 0);
         if (handle != 0) {
             if (Deck_ReadEntries((u8 *)&pair, 1, handle) != 0) {
                 if (pair.data[0] > 0 && pair.data[1] > 0) {
                     func_816019C0(arg0, pair.data[0], arg2);
                 }
             }
-            func_80062304(handle);
+            Deck_Close(handle);
         }
     }
 }

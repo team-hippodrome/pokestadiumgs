@@ -105,10 +105,10 @@ s32 func_88506B2C(void) {
             ctx[i] = fragment29_main(
                 D_8850D678[*(s8 *)((u8 *)&D_8850D6D8 + i * 0xA960) * 20 + 1]);
             if (*(s8 *)((u8 *)&D_8850D6D8 + i * 0xA960 + 0xC89) == 0) {
-                handle = func_8006218C(
+                handle = Deck_Open(
                     0x20, *(s8 *)((u8 *)&D_8850D6D8 + i * 0xA960), 0, 1);
             } else {
-                handle = func_8006218C(
+                handle = Deck_Open(
                     0x21, *(s8 *)((u8 *)&D_8850D6D8 + i * 0xA960),
                     *(s8 *)((u8 *)&D_8850D6D8 + i * 0xA960 + 0xC89) - 1, 1);
             }
@@ -127,7 +127,7 @@ s32 func_88506B2C(void) {
                 ((State *)((u8 *)&D_8850D6D8 + i * 0xA960))
                     ->rows[((State *)((u8 *)&D_8850D6D8 + i * 0xA960))->rowIndex].count,
                 handle);
-            func_80062304(handle);
+            Deck_Close(handle);
         }
         if ((ctx[0] == 0 || ctx[1] == 0) &&
             (*(s8 *)((u8 *)&D_8850D6D8 + 0xC89) == 0 || !D_88518CC1) &&
@@ -136,11 +136,11 @@ s32 func_88506B2C(void) {
             for (i = 0; i < 2; i++) {
                 _bzero(&empty[i], 0x76);
                 if (ctx[i] == 0) {
-                    handle = func_8006218C(
+                    handle = Deck_Open(
                         0x25, ((s8 *)&D_8850D6D8)[i * 0xA960], 0, 0);
                     if (handle != 0) {
                         Deck_ReadEntries((u8 *)deckbuf[i], 6, handle);
-                        func_80062304(handle);
+                        Deck_Close(handle);
                     }
                 }
                 if (ctx[i] == 0 &&
@@ -156,11 +156,11 @@ s32 func_88506B2C(void) {
             *selected[1] = tmp;
             for (i = 0; i != 2; i++) {
                 if (ctx[i] == 0) {
-                    handle = func_8006218C(
+                    handle = Deck_Open(
                         0x25, ((s8 *)&D_8850D6D8)[i * 0xA960], 0, 1);
                     if (handle != 0) {
                         Deck_WriteEntries((u8 *)deckbuf[i], 6, handle);
-                        func_80062304(handle);
+                        Deck_Close(handle);
                     }
                 }
             }

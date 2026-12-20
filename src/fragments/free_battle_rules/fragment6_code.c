@@ -189,11 +189,11 @@ void func_83100584(void *arg0) {
     u8 *sp18;
     u8 *temp_v0;
 
-    temp_v0 = func_8006218C(0x18, 0, 0, 0);
+    temp_v0 = Deck_Open(0x18, 0, 0, 0);
     if (temp_v0 != NULL) {
         sp18 = temp_v0;
         ((u8 *)arg0)[0x2EC] = func_80062390((u8 *)arg0 + 0xCC, 8, temp_v0);
-        func_80062304(sp18);
+        Deck_Close(sp18);
         return;
     }
     ((u8 *)arg0)[0x2EC] = 0;

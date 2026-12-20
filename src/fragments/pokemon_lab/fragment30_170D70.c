@@ -83,14 +83,14 @@ void func_881038A0(void) {
     *(u16 *)(mon + 6) = 0x7D0;
     mon[0x1D] = 5;
     mon[0x1C] = 0x46;
-    *(u32 *)(mon + 8) = func_80061B88(mon[0], mon[0x1D]);
+    *(u32 *)(mon + 8) = Pokemon_ExpForLevel(mon[0], mon[0x1D]);
     mon[0x21] = mon[0x1D];
     mon[0x22] = 0x7F;
     HAL_Strcpy((s8 *)(mon + 0x34), func_8004B7A4(mon[0]));
     HAL_Strcpy((s8 *)(mon + 0x40), Text_GetString(0x1E, 0x1A));
     func_80060D70(mon + 0x4C, mon + 0x40);
-    func_800619E8(mon);
-    func_80061F44(mon);
+    Pokemon_RecalcStats(mon);
+    Pokemon_HealFully(mon);
 }
 /* mkdraft:func_881038A0 end */
 

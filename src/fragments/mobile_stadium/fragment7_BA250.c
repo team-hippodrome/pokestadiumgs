@@ -420,18 +420,18 @@ void Fragment7_LoadControllerDeck(Fragment7DeckReadState *state) {
     loaded = 0;
     handle = 0;
     if (controller >= 0 && controller < 4 && func_8005D8CC(controller) == 0) {
-        handle = func_8006218C(0x20, state->controller, 0, 0);
+        handle = Deck_Open(0x20, state->controller, 0, 0);
     }
     if (handle != 0) {
         while (count < 6 && Deck_ReadEntries((u8 *)&entry, 1, handle) != 0) {
-            func_80061F44((u8 *)&entry);
+            Pokemon_HealFully((u8 *)&entry);
             if ((entry.flags & 1) == 0 && entry.species > 0 && entry.species < 252) {
                 *(Fragment7DeckEntry *)((s32)state + count * sizeof(Fragment7DeckEntry) + 0x3FB60) = entry;
                 count++;
             }
         }
         loaded = count;
-        func_80062304(handle);
+        Deck_Close(handle);
     }
     for (; count < 6; count++) {
         state->entries[count].species = 0;
@@ -1493,14 +1493,14 @@ void func_83004FC0(s32 definition, void *memory, Vec2s *origin) {
         char buf[132];
         Font_ResetDrawState();
         func_8004972C(255, 255, 255, 255.0f * weight);
-        func_80060E48(buf, ENTS);
+        GbText_DecodeName(buf, ENTS);
         func_8180351C(&D_8300F8F8);
         Font_PrintfAligned(origin->x + 121, origin->y + 23, D_8300F8F8.value, buf);
         func_8180351C(&D_8300F900);
         for (i = 0; i < 6; i++) {
             s32 x = (i % 2) * 82 + origin->x + 11;
             s32 y = (i / 2) * 59 + origin->y + 124;
-            func_80060E48(buf, M.name);
+            GbText_DecodeName(buf, M.name);
             Font_Printf(x, y, buf);
         }
         }

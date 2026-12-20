@@ -906,10 +906,10 @@ void func_88503830(u8 arg0, s8 arg1) {
     group += 0xC8C;
     for (i = 0; i < D_8850D6D0[0x2E] + 1; i++) {
         if (i == 0) {
-            record = func_8006218C(32, arg1, 0, 0);
+            record = Deck_Open(32, arg1, 0, 0);
             capacity = GbSave_GetRecordCapacity(32);
         } else {
-            record = func_8006218C(33, arg1, i - 1, 0);
+            record = Deck_Open(33, arg1, i - 1, 0);
         }
         if (record != NULL) {
             group[0] = Deck_ReadEntries(group + 4, capacity, record);
@@ -918,7 +918,7 @@ void func_88503830(u8 arg0, s8 arg1) {
                 D_8850D6D0[D_8850D6D0[0x2F] + 0x31] = i;
                 func_8005EE88(arg1, i - 1, group + 0xA54);
             }
-            func_80062304(record);
+            Deck_Close(record);
         }
         if (i == 0) {
             capacity = GbSave_GetRecordCapacity(33);

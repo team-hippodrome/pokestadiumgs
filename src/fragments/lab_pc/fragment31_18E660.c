@@ -96,9 +96,9 @@ void StorageList_Initialize(struct MemPool3A00 *pool) {
     D_882347C4->references[0] = func_800718B8(0);
     D_882347C4->references[1] = func_800718B8(7);
     D_882347C4->references[2] = func_800718B8(12);
-    handle = func_8006218C(24, 0, 0, 0);
+    handle = Deck_Open(24, 0, 0, 0);
     D_882347C4->count = Deck_ReadEntries(D_882347C4->entries[0], 8, handle);
-    func_80062304(handle);
+    Deck_Close(handle);
 }
 
 extern s32 D_88234778; extern s32 D_8823477C; void func_8821B700(s32 arg0, s32 arg1) { D_88234778 = arg0; D_8823477C = arg1; }

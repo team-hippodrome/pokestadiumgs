@@ -823,7 +823,7 @@ void func_84301DEC(void *arg0) {
         *(u16 *)(((u8 *)arg0) + 6) = (u16)(func_8003570C() & 0xFFFF);
         Pokemon_ShuffleMoves_fragment81(((u8 *)arg0));
         func_84301C58(((u8 *)arg0));
-        *(s32 *)(((u8 *)arg0) + 8) = func_80061B88(((u8 *)arg0)[0], ((u8 *)arg0)[0x1D]);
+        *(s32 *)(((u8 *)arg0) + 8) = Pokemon_ExpForLevel(((u8 *)arg0)[0], ((u8 *)arg0)[0x1D]);
         if (D_84302C88.use_rule_table == 0) {
             s32 cut = (s32)((0x2A8 - D_84302CA0.base_stat_total) * 0xFFFF) / 500;
 
@@ -848,7 +848,7 @@ void func_84301DEC(void *arg0) {
         *(u16 *)(((u8 *)arg0) + 0x32) = Pokemon_CalculateStat(5, ((u8 *)arg0)[0], *(u16 *)(((u8 *)arg0) + 0x14), ((u8 *)arg0)[0x1D], *(u16 *)(((u8 *)arg0) + 0x16));
         *(u16 *)(((u8 *)arg0) + 0x28) = *(u16 *)(((u8 *)arg0) + 0x26);
         *(Fragment81PokemonName *)(((u8 *)arg0) + 0x40) = *(Fragment81PokemonName *)D_84302B34;
-        func_80060EC8(((u8 *)arg0) + 0x4C, ((u8 *)arg0) + 0x40);
+        GbText_EncodeName(((u8 *)arg0) + 0x4C, ((u8 *)arg0) + 0x40);
         func_800625E0((s32)(((u8 *)arg0) + 0x34), ((u8 *)arg0)[0]);
         arg0 = ((u8 *)arg0) + 0x58;
         D_84302C88.count = D_84302C88.count + 1;

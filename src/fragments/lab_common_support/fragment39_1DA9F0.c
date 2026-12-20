@@ -211,21 +211,21 @@ void func_88A00D0C(s32 arg0) {
     *(u8 **)((u8 *)D_88A01C64 + 0xF8) = mem_pool_alloc(arg0, temp_a1);
     *(u8 **)((u8 *)D_88A01C60 + 0xAC) = mem_pool_alloc(arg0, temp_s1_2);
     *(u8 **)((u8 *)D_88A01C64 + 0x100) = mem_pool_alloc(arg0, temp_a1);
-    temp_v0 = func_8006218C(0x23, (s32) D_88006868, 0, 0);
+    temp_v0 = Deck_Open(0x23, (s32) D_88006868, 0, 0);
     Deck_ReadEntries(D_88A01C60, 1, temp_v0);
     func_8006229C(temp_v0);
     func_88A00978(D_88A01C60, D_88A01C64);
-    temp_v0_2 = func_8006218C(0x22, (s32) D_88006868, 0, 0);
+    temp_v0_2 = Deck_Open(0x22, (s32) D_88006868, 0, 0);
     *(u8 *)((u8 *)D_88A01C60 + 0x98) = Deck_ReadEntries(*(u8 **)((u8 *)D_88A01C60 + 0x9C), sp38_arr[1], temp_v0_2);
     func_8006229C(temp_v0_2);
     _bcopy(*(u8 **)((u8 *)D_88A01C60 + 0x9C), *(u8 **)((u8 *)D_88A01C64 + 0xF0), *(u8 *)((u8 *)D_88A01C60 + 0x98) * 2);
     *(u8 *)((u8 *)D_88A01C64 + 0xEF) = *(u8 *)((u8 *)D_88A01C60 + 0x98);
-    temp_v0_3 = func_8006218C(0x12, 0, 0, 0);
+    temp_v0_3 = Deck_Open(0x12, 0, 0, 0);
     *(u8 *)((u8 *)D_88A01C60 + 0xA0) = Deck_ReadEntries(*(u8 **)((u8 *)D_88A01C60 + 0xA4), sp38_arr[0], temp_v0_3);
     func_8006229C(temp_v0_3);
     _bcopy(*(u8 **)((u8 *)D_88A01C60 + 0xA4), *(u8 **)((u8 *)D_88A01C64 + 0xF8), *(u8 *)((u8 *)D_88A01C60 + 0xA0) * 2);
     *(u8 *)((u8 *)D_88A01C64 + 0xF4) = *(u8 *)((u8 *)D_88A01C60 + 0xA0);
-    temp_v0_4 = func_8006218C(0x12, 0, 1, 0);
+    temp_v0_4 = Deck_Open(0x12, 0, 1, 0);
     *(u8 *)((u8 *)D_88A01C60 + 0xA8) = Deck_ReadEntries(*(u8 **)((u8 *)D_88A01C60 + 0xAC), sp38_arr[0], temp_v0_4);
     func_8006229C(temp_v0_4);
     _bcopy(*(u8 **)((u8 *)D_88A01C60 + 0xAC), *(u8 **)((u8 *)D_88A01C64 + 0x100), *(u8 *)((u8 *)D_88A01C60 + 0xA8) * 2);
@@ -525,7 +525,7 @@ void func_88A017B4(u8 arg0, s32 arg1) {
 
 
 // For each of the four pending-write flags at D_88A01C64 + 0x104, opens the
-// matching save handle with func_8006218C, writes that table's entries with
+// matching save handle with Deck_Open, writes that table's entries with
 // Deck_WriteEntries, closes the handle and clears the flag.
 void func_88A01990(void) {
     s32 i;
@@ -538,7 +538,7 @@ void func_88A01990(void) {
         if (*(s32 *)(D_88A01C64 + offset + 0x104)) {
             switch ((u32)i) {
                 case 0:
-                    handle = func_8006218C(35, D_88006868, 0, 1);
+                    handle = Deck_Open(35, D_88006868, 0, 1);
                     if (handle != NULL) {
                         func_88A00B44(D_88A01C64, buffer);
                         Deck_WriteEntries(buffer, 1, handle);
@@ -546,21 +546,21 @@ void func_88A01990(void) {
                     }
                     break;
                 case 1:
-                    handle = func_8006218C(34, D_88006868, 0, 1);
+                    handle = Deck_Open(34, D_88006868, 0, 1);
                     if (handle != NULL) {
                         Deck_WriteEntries(*(u8 **)(D_88A01C64 + 0xF0), D_88A01C64[0xEF], handle);
                         func_8006229C(handle);
                     }
                     break;
                 case 2:
-                    handle = func_8006218C(18, 0, 0, 1);
+                    handle = Deck_Open(18, 0, 0, 1);
                     if (handle != NULL) {
                         Deck_WriteEntries(*(u8 **)(D_88A01C64 + 0xF8), D_88A01C64[0xF4], handle);
                         func_8006229C(handle);
                     }
                     break;
                 case 3:
-                    handle = func_8006218C(18, 0, 1, 1);
+                    handle = Deck_Open(18, 0, 1, 1);
                     if (handle != NULL) {
                         Deck_WriteEntries(*(u8 **)(D_88A01C64 + 0x100), D_88A01C64[0xFC], handle);
                         func_8006229C(handle);

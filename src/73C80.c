@@ -18,7 +18,7 @@ void func_800730BC(WholeCopyDestination1128 *arg0, WholeCopySource2200 *arg1) {
     s32 side;
     s32 slot;
     for (side = 0; side != 2; side++) {
-        func_80060EC8(&arg0->sides[side], arg1->names[side]);
+        GbText_EncodeName(&arg0->sides[side], arg1->names[side]);
         for (slot = 0; slot != 6; slot++) {
             func_80051864((s32)&arg1->entries[side][slot], (s32)&arg0->sides[side].entries[slot]);
         }
@@ -62,7 +62,7 @@ void func_80073208(u8 *arg0, u8 *arg1) {
             }
             filled++;
         }
-        func_80060E48(((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_48C, (WholeCopyDestination476 *)(arg1 + side * sizeof(WholeCopyDestination476)));
+        GbText_DecodeName(((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_48C, (WholeCopyDestination476 *)(arg1 + side * sizeof(WholeCopyDestination476)));
     }
 }
 

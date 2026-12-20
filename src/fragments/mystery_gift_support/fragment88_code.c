@@ -184,7 +184,7 @@ void MysteryGift_BuildTeam_fragment88(u8 slot) {
     s32 i;
 
     _bzero(&D_81C00940, sizeof(D_81C00940));
-    func_80060EC8(&D_81C00940, Text_GetString(61, 62));
+    GbText_EncodeName(&D_81C00940, Text_GetString(61, 62));
     switch (func_8005D92C(slot)) {
     case 5:
     case 7:

@@ -33,7 +33,7 @@ u16 func_88A00020(void *arg0, void *arg1, void *arg2, u8 arg3)
     rec = (u8 *)arg2;
     for (; i < arg3; i++, p += 0x14) {
         for (j = 0; j < p[0x10]; j++, q += 0x18) {
-            handle = func_8006218C(*(s32 *)p, *(s32 *)(p + 4), j, 0);
+            handle = Deck_Open(*(s32 *)p, *(s32 *)(p + 4), j, 0);
             if (handle != NULL) {
                 entries = *(u8 ***)(q + 0x10);
                 q[0x15] = 0;
@@ -169,7 +169,7 @@ void func_88A0057C(void) {
         table = (u8 **)*(u32 *)(record + 0xC);
         for (j = 0; j < record[0x10]; j++) {
             if (*(s32 *)((u8 *)table[0] + 0xC) != 0) {
-                handle = func_8006218C(*(s32 *)record, *(s32 *)(record + 4), j, 1);
+                handle = Deck_Open(*(s32 *)record, *(s32 *)(record + 4), j, 1);
                 if (handle != NULL) {
                     subtable = *(u8 ***)((u8 *)table[0] + 0x10);
                     for (k = 0; k < ((u8 *)table[0])[0x15]; k++) {

@@ -65,10 +65,10 @@ s32 func_80068464(u8 *arg0) {
         temp_s0->unk_488 = func_8006A3E0();
         temp_s0->unk_48A = func_8006A424();
         func_80055948(3);
-        temp_v0 = func_8006218C(0x1A, 0, 0, 1);
+        temp_v0 = Deck_Open(0x1A, 0, 0, 1);
         sp24 = temp_v0;
         func_8006249C(temp_s0, 1, temp_v0);
-        func_80062304(sp24);
+        Deck_Close(sp24);
         func_80055028();
         result = 1;
     }

@@ -115,8 +115,8 @@ s32 func_82D002CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern u8 * func_8006218C(s32, s32, s32, s32);
-extern void func_80062304(u8 *);
+extern u8 * Deck_Open(s32, s32, s32, s32);
+extern void Deck_Close(u8 *);
 void DeckMenu_LoadEntries_fragment82(void) {
     typedef struct Fragment82WordDeckArchive {
         u32 header;
@@ -125,24 +125,24 @@ void DeckMenu_LoadEntries_fragment82(void) {
     typedef char ArchiveSizeCheck[(sizeof(Fragment82WordDeckArchive) == 548) ? 1 : -1];
     s32 i;
     u8 *handle;
-    handle = func_8006218C(24, 0, 0, 0);
+    handle = Deck_Open(24, 0, 0, 0);
     D_82D23938 = Deck_ReadEntries(D_82D2393C, 8, handle);
     for (i = 0; i < D_82D23938; i++) {
         HAL_Strcpy(D_82D23838 + i * 20, (s8 *)&((Fragment82DeckEntry *)D_82D2393C)[i]);
     }
-    func_80062304(handle);
+    Deck_Close(handle);
     *(Fragment82WordDeckArchive *)D_82D23B60 = *(Fragment82WordDeckArchive *)&D_82D23938;
 }
 
-extern u8 *func_8006218C(s32, s32, s32, s32);
+extern u8 *Deck_Open(s32, s32, s32, s32);
 extern void func_8006249C(void *, s32, u8 *);
-extern void func_80062304(u8 *);
+extern void Deck_Close(u8 *);
 void func_82D00444(void) {
     u8 *sp1C;
 
-    sp1C = func_8006218C(0x18, 0, 0, 1);
+    sp1C = Deck_Open(0x18, 0, 0, 1);
     func_8006249C(D_82D2393C, D_82D23938, sp1C);
-    func_80062304(sp1C);
+    Deck_Close(sp1C);
 }
 void func_82D00444_padding(void) {}
 

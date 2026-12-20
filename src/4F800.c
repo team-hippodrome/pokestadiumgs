@@ -736,9 +736,9 @@ u8 *GbTower_LoadPartyIcons(void) {
         if (port != -1) {
             main_pool_push_state(0x6769636E);
             if (GbSave_LoadMainSaveBuffer(port) != 0) {
-                handle = func_8006218C(32, port, 0, 0);
+                handle = Deck_Open(32, port, 0, 0);
                 count = Deck_ReadEntries(party[0], 6, handle);
-                func_80062304(handle);
+                Deck_Close(handle);
                 ResourceManager_Init(8);
                 cursor = allocated;
                 for (i = 0; i < count; i++) {

@@ -271,7 +271,7 @@ s32 func_81307600(void *arg0p, s32 arg1)
     }
     if ((((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8 < 4) && (((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8 >= 0) && (func_8005CB38(((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8, 0x21) >= arg1))
     {
-      deck = func_8006218C(mode, ((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8, handle, 0);
+      deck = Deck_Open(mode, ((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8, handle, 0);
       if (deck != 0)
       {
         while (Deck_ReadEntries(buffer, 1, deck) != 0)
@@ -287,7 +287,7 @@ s32 func_81307600(void *arg0p, s32 arg1)
             }
           i++;
         }
-        func_80062304(deck);
+        Deck_Close(deck);
       }
     }
   }
@@ -334,9 +334,9 @@ s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
         record = &((F8130785C_State *)arg0)->records[ST->unk_137F4];
         if (ST->unk_137F8 < 4 && ST->unk_137F8 >= 0 && func_8005CB38(ST->unk_137F8, 0x21) >= ST->unk_137F4) {
             if (ST->unk_137F4 == 0) {
-                deck = func_8006218C(0x20, ST->unk_137F8, 0, 0);
+                deck = Deck_Open(0x20, ST->unk_137F8, 0, 0);
             } else {
-                deck = func_8006218C(0x21, ST->unk_137F8, ST->unk_137F4 - 1, 0);
+                deck = Deck_Open(0x21, ST->unk_137F8, ST->unk_137F4 - 1, 0);
             }
             if (deck != NULL) {
                 i = arg2 * 4;
@@ -347,14 +347,14 @@ s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
                         if (func_8006236C(deck, buf[count]) != 0) {
                             count += Deck_ReadEntries(ENTRY(k), 1, deck);
                             if (ST->unk_137F4 == 0) {
-                                func_800619E8(ENTRY(k));
+                                Pokemon_RecalcStats(ENTRY(k));
                             }
-                            func_80061F44(ENTRY(k));
+                            Pokemon_HealFully(ENTRY(k));
                         }
                         i++;
                     }
                 }
-                func_80062304(deck);
+                Deck_Close(deck);
             }
         }
     } else if (ST->unk_137B0 != NULL) {

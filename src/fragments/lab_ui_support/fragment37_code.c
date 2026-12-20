@@ -1021,7 +1021,7 @@ void func_88802DCC(s32 mode, u8 *pokemon, void (*open)(void), void (*draw)(void)
                 func_8004C594(6, 0);
                 func_8004C594(7, 100);
             } else {
-                func_8004C594(6, func_80061B88(pokemon[0], (u16)(pokemon[0x1D] + 1)) - *(s32 *)(pokemon + 8));
+                func_8004C594(6, Pokemon_ExpForLevel(pokemon[0], (u16)(pokemon[0x1D] + 1)) - *(s32 *)(pokemon + 8));
                 func_8004C594(7, pokemon[0x1D] + 1);
             }
             Text_FormatString(D_88804050 + 0x29D, 64, 38, 17);
