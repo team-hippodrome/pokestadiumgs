@@ -16,7 +16,9 @@ void Minigame_UpdateControllerState(u8 *arg0, u8 arg1) {
 }
 
 
-void func_800720A8(unk_func_800720A8 *arg0) {
+/* Resets the round record arg0 (D_801291E0 + 0x2188): mode 7, counters cleared, and for each of the four
+ * players the score cleared and bit 7 of its flags cleared. Called by Minigame_InitSessionState and after each minigame by func_800723FC. */
+void Minigame_ResetRoundInfo(unk_func_800720A8 *arg0) {
     s32 var_v0;
 
     arg0->unk_00 = 7;
@@ -44,7 +46,9 @@ void Minigame_ResetPlayerSubstate(s32 *arg0) {
     arg0[3] = 1;
 }
 
-void func_80072184(u8 *arg0) {
+/* Initializes the minigame session state arg0 (D_801291E0): +0x2183 = 5, +0x2180 = 0, +0x2181 = 1, controller
+ * mask +0x2182 = player 1, +0x2184 = 0, then resets the round record and the player substate. Called by func_800727D4. */
+void Minigame_InitSessionState(u8 *arg0) {
     unk_D_801291E0 *s = (unk_D_801291E0 *)arg0;
 
     s->unk_2183 = 5;
@@ -54,7 +58,7 @@ void func_80072184(u8 *arg0) {
     // diff score 130 without it.
     *(s8 *)&s->unk_2182 = 1;
     s->unk_2184 = 0;
-    func_800720A8(&s->unk_2188);
+    Minigame_ResetRoundInfo(&s->unk_2188);
     Minigame_ResetPlayerSubstate(s->unk_21F8);
 }
 
@@ -237,17 +241,20 @@ void func_800723FC(s32 arg0, s32 *arg1)
   // before the bnel and the tail shifts.  diff score 27 without it.
   if ((*p364) == ((((unk_D_801291E0 *)(&D_801291E0))->unk_2188.unk_08[1].unk_16.unk_02) * 0))
   {
-    func_800720A8(&D_8012B368);
+    Minigame_ResetRoundInfo(&D_8012B368);
   }
   *arg1 = -1;
 }
 
-/* mkdraft:func_80072650 begin */
+/* mkdraft:Minigame_SetupQuizConfig begin */
 
 extern unk_D_8012B3E8 D_8012B3E8;
 
 
-void func_80072650(u8 *arg0) {
+/* Fills D_8012B3E8 before the Pokemon Quiz (fragment 45) runs: mode 4 with level byte from +0x21F8[3] when
+ * session mode +0x2184 is 4, else mode 6 with +0x21F8[2]; values 0/1/2-3 become 1/2/3. Copies the controller mask
+ * except in modes 3 and 5. */
+void Minigame_SetupQuizConfig(u8 *arg0) {
     s32 var_v0;
     u32 temp_v0;
 
@@ -289,13 +296,13 @@ block_6:
         break;
     }
 }
-/* mkdraft:func_80072650 end */
+/* mkdraft:Minigame_SetupQuizConfig end */
 
 // Isolated `jr ra; nop` at 0x80072738 with no symbol_addrs entry. It restores neither
-// sp nor ra, so it cannot be an epilogue of func_80072650's 0x20-byte frame; IDO emits
+// sp nor ra, so it cannot be an epilogue of Minigame_SetupQuizConfig's 0x20-byte frame; IDO emits
 // exactly this pair for an empty void function, and the next function
 // (Minigame_ProcessInput) starts at 0x80072740.
-//@asm/us/nonmatchings/72C30/func_80072650.s
+//@asm/us/nonmatchings/72C30/Minigame_SetupQuizConfig.s
 void func_80072738_padding(void) {}
 
 s32 (*func_80003240(s32 *))(s32 *);
@@ -327,7 +334,7 @@ void func_800727D4(s32 arg0) {
     Fragment_Load(SEG(D_87F00000), fragment64_ROM_START, fragment64_ROM_END);
     Fragment_Load(SEG(D_81000000), fragment26_ROM_START, fragment26_ROM_END);
     Fragment_Load(SEG(D_81900000), fragment2_ROM_START, fragment2_ROM_END);
-    func_80072184((u8 *)G);
+    Minigame_InitSessionState((u8 *)G);
     Minigame_ProcessInput((u8 *)G);
     Minigame_SetModeDefaults((u8 *)&D_8012B3E8);
     switch (arg0) {
@@ -354,7 +361,7 @@ loop:
     main_pool_push_state(0x7A6D676D);
     switch (state) {
     case 0xFE:
-        func_80072650((u8 *)G);
+        Minigame_SetupQuizConfig((u8 *)G);
         Fragment_Load(SEG(D_8AC00000), fragment43_ROM_START, fragment43_ROM_END);
         Fragment_LoadAndCall(SEG(D_8AB00000), fragment45_ROM_START, fragment45_ROM_END, 0, (u32)&D_8012B3E8);
         if (D_8012B3F8 != 0) {

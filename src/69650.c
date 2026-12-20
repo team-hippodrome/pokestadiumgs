@@ -256,7 +256,7 @@ void func_80068E14(void) {
             }
             break;
         case 6:
-            func_80026938(BattleSetup_GetStage());
+            Audio_SelectStageAudioConfig(BattleSetup_GetStage());
             state = 8;
             Audio_SetModeBlocking(8, func_8006A51C(BattleSetup_GetRules()), 0xA);
             func_800355E4(0x5A);

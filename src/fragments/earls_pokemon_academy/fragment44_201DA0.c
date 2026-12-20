@@ -180,7 +180,7 @@ void func_8AF13B30(void *arg0) {
 
 
 // arg0 selects one 14-byte record in D_8AF31E48; arg1 is an s16 key whose low byte
-// func_80064800 uses as a lookup index. The record is cleared, then filled from the
+// Pokemon_GetLearnset uses as a lookup index. The record is cleared, then filled from the
 // keyed entry list, then from three 58-value scans, and finally validated.
 
 
@@ -199,7 +199,7 @@ s32 func_8AF141E8(s16 arg0, s16 arg1) {
     one = 1;
     table = D_8AF31E48 + arg0 * 14;
     _bzero(table, 14);
-    entry = (u8 *)func_80064800((u8)arg1);
+    entry = (u8 *)Pokemon_GetLearnset((u8)arg1);
     D_8AF32E10->unk_02 &= 0xFFFD;
 
     // The entry list is tested at the top of the loop; with the test folded into
@@ -258,7 +258,7 @@ s32 func_8AF141E8(s16 arg0, s16 arg1) {
     // Each scan takes the first value in 1..57 that two predicates accept and whose
     // type (func_80063014) is D_8AF31E40; the value is stored in slot 4.
     for (value = one; value < 58; value++) {
-        if (func_80063CC4((u8)arg1, (u8)value) != 0 &&
+        if (Pokemon_CheckGen1MachineTable((u8)arg1, (u8)value) != 0 &&
             D_8AF31E40 == func_80063014((u8)value)) {
             table[4] = value;
             result = one;
@@ -429,7 +429,7 @@ void func_8AF14648(void) {
     } else {
         for (temp_v0_2 = 0; temp_v0_2 != 0xFB; temp_v0_2++) {
             temp_v0_5 = func_80063804(temp_v0_2 + 1);
-            if ((temp_v0_5 != 0xEB) && (func_800643CC(temp_v0_5 & 0xFF, (s32) D_8AF31E40, 0x64) != 0) && (func_8AF141E8(D_8AF33624, temp_v0_5) != 0)) {
+            if ((temp_v0_5 != 0xEB) && (Pokemon_IsMoveLegal(temp_v0_5 & 0xFF, (s32) D_8AF31E40, 0x64) != 0) && (func_8AF141E8(D_8AF33624, temp_v0_5) != 0)) {
                 *var_s2 = temp_v0_5;
                 var_s2++;
                 D_8AF33624 += 1;

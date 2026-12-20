@@ -218,10 +218,10 @@ void func_84200970(u8 *arg0) {
     u8 scale;
 
     /* arg0[1] is the action id; 1..0x94 are tabulated, everything else falls
-     * through the default. The scale byte comes from func_80062F2C(arg0[0]),
+     * through the default. The scale byte comes from Move_GetEffectChance(arg0[0]),
      * a D_8009782F[arg0[0] * 6] lookup, and reaches the TypeScore helpers as
      * the arg1 that multiplies their tabulated coefficient. */
-    scale = func_80062F2C(arg0[0]);
+    scale = Move_GetEffectChance(arg0[0]);
     switch (arg0[1]) {
     case 0x1:
         func_84200150(arg0, 0xFFU);

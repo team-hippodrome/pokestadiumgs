@@ -660,7 +660,7 @@ void func_82D04DC8(Fragment82MenuRow *row) {
             if (grp->active != 0) {
                 ulx = (s16)(row->x + j * 0x53 + 0x43);
                 uly = (s16)(row->y + k * 0x3D + data->scroll + 0x53);
-                func_80049064(ulx, uly, 1, func_800647C8(grp->present[j]));
+                func_80049064(ulx, uly, 1, Pokemon_GetSpeciesName(grp->present[j]));
             }
         }
         i++;

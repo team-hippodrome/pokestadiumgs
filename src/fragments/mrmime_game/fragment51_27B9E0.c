@@ -69,13 +69,13 @@ void func_86305D88(u8 *arg0) {
     }
 }
 
-extern void func_800277F0(u16, void *);
+extern void Audio_PlaySoundWithResource(u16, void *);
 void func_86305E20(u8 *arg0) {
     s8 position[2];
 
     if (*(s32 *)D_863075D8 == 4) {
         func_87C03B60(((u8 *)D_863075D8) + 0x8F5C, arg0 + 0x48, position);
-        func_800277F0(0x6F04, position);
+        Audio_PlaySoundWithResource(0x6F04, position);
     }
 }
 
@@ -203,7 +203,7 @@ extern f32 D_86307598;
 extern f32 D_8630759C;
 extern f32 D_863075A0;
 
-extern void func_800277F0(u16, void *);
+extern void Audio_PlaySoundWithResource(u16, void *);
 
 // Per-frame update of the overlay state at D_87F119DC, gated on the mode word
 // *D_863075D8; only mode 4 runs either body.
@@ -239,7 +239,7 @@ void func_863060FC(void **arg0) {
             (*(f32 *)((u8 *)(D_87F119DC) + (0x14))) *= ratio;
             (*(s32 *)((u8 *)(D_87F119DC) + (0xC))) &= ~0x10000000;
             func_87C03B60((u8 *)D_863075D8 + 0x8F5C, (u8 *)(D_87F119DC) + 0x48, position);
-            func_800277F0(0x6F06, position);
+            Audio_PlaySoundWithResource(0x6F06, position);
             return;
         }
         (*(f32 *)((u8 *)(D_87F119DC) + (0x18))) = 0.0f;
@@ -434,8 +434,8 @@ void func_86306710(void **arg0) {
         *(f32 *)((u8 *)arg0 + 0x10) = 0.0f;
         *(f32 *)((u8 *)arg0 + 0x14) = 0.0f;
         func_87C03B60(((u8 *)D_863075D8) + 0x8F5C, (u8 *)D_87F119DC + 0x48, position);
-        func_800277F0(0x6F05, position);
-        func_800277F0(0x6F0B, position);
+        Audio_PlaySoundWithResource(0x6F05, position);
+        Audio_PlaySoundWithResource(0x6F0B, position);
     }
     func_863063C0(arg0);
     if (*(s32 *)D_863075D8 == 5) {
@@ -550,6 +550,6 @@ void func_86306D3C(void) {
         *(s32 *)(obj + 0x1C) = (s32)((((f32)Math_NextLcg() / 4294967296.0f) + 2.0f) * -48.0f);
         func_86304544(obj);
         func_87C03B60(((u8 *)D_863075D8) + 0x8F5C, obj + 0x48, position);
-        func_800277F0(0x6F02, position);
+        Audio_PlaySoundWithResource(0x6F02, position);
     }
 }

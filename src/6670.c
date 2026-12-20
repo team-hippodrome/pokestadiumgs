@@ -6,7 +6,7 @@
 
 
 // Defined in this file so IDO's assembler can give each port's status and pad
-// stores in func_80005A70 one shared lui; with an extern declaration it
+// stores in Cont_InitControllers one shared lui; with an extern declaration it
 // emits a lui per store.
 ControllerState D_800CE060[4];
 
@@ -15,7 +15,9 @@ extern u8 D_800CE118;
 // Clears the four controller records and, for each port bit set in D_800CE118
 // by Cont_SetupControllers, stores the 1-based port number and that port's
 // OSContStatus/OSContPad slots. IDO unrolls the second loop.
-void func_80005A70(void) {
+/* Clears the four ControllerState records D_800CE060 and links each one plugged in (D_800CE118 bit) to its port
+ * number, status and pad entries. Same as Stadium 1's Cont_InitControllers. */
+void Cont_InitControllers(void) {
     ControllerState *controller;
     s32 i;
 
@@ -31,11 +33,15 @@ void func_80005A70(void) {
     }
 }
 
-void func_80005B88(ControllerState *state) { s16 x; s16 y; f32 x_norm; f32 y_norm; f32 magnitude; f32 old_magnitude; f32 scale; x = state->stickX; state->stickXNorm = 0.0f; state->stickYNorm = 0.0f; if (x < -7) { state->stickXNorm = (f32)(x + 6); } if (x >= 8) { state->stickXNorm = (f32)(x - 6); } y = state->stickY; if (y < -7) { state->stickYNorm = (f32)(y + 6); } if (y >= 8) { state->stickYNorm = (f32)(y - 6); } x_norm = state->stickXNorm; y_norm = state->stickYNorm; magnitude = sqrtf((x_norm * x_norm) + (y_norm * y_norm)); state->stickMagnitude = magnitude; if (magnitude > 64.0f) { scale = 64.0f / state->stickMagnitude; state->stickMagnitude = 64.0f; state->stickXNorm = x_norm * scale; state->stickYNorm = y_norm * scale; } if (state->stickMagnitude > 0.0f) { state->stickAngle = MathUtil_Atan2s(-state->stickYNorm, state->stickXNorm); } }
+/* Converts the raw stick position of arg0 into stickXNorm/stickYNorm with a dead zone of 7, clamps the magnitude
+ * to 64 and stores stickAngle. Same as Stadium 1's Cont_AdjustAnalogStick; called by Cont_ReadInputs. */
+void Cont_AdjustAnalogStick(ControllerState *state) { s16 x; s16 y; f32 x_norm; f32 y_norm; f32 magnitude; f32 old_magnitude; f32 scale; x = state->stickX; state->stickXNorm = 0.0f; state->stickYNorm = 0.0f; if (x < -7) { state->stickXNorm = (f32)(x + 6); } if (x >= 8) { state->stickXNorm = (f32)(x - 6); } y = state->stickY; if (y < -7) { state->stickYNorm = (f32)(y + 6); } if (y >= 8) { state->stickYNorm = (f32)(y - 6); } x_norm = state->stickXNorm; y_norm = state->stickYNorm; magnitude = sqrtf((x_norm * x_norm) + (y_norm * y_norm)); state->stickMagnitude = magnitude; if (magnitude > 64.0f) { scale = 64.0f / state->stickMagnitude; state->stickMagnitude = 64.0f; state->stickXNorm = x_norm * scale; state->stickYNorm = y_norm * scale; } if (state->stickMagnitude > 0.0f) { state->stickAngle = MathUtil_Atan2s(-state->stickYNorm, state->stickXNorm); } }
 
 extern s16 D_80087210;
 extern s16 D_80087214;
-void func_80005CA4(ControllerState *arg0) {
+/* Builds buttonsRepeat for the D-pad and C buttons of arg0: a fresh press fires and waits D_80087210 frames,
+ * then held directions fire every D_80087214 frames. Called by Cont_ReadInputs. */
+void Cont_UpdateButtonRepeat(ControllerState *arg0) {
     s32 result = 0;
     if (arg0->buttonsPressed & U_JPAD) { result = U_JPAD; arg0->repeatTimer = D_80087210; }
     if (arg0->buttonsPressed & D_JPAD) { result = (result | D_JPAD) & 0xFFFF; arg0->repeatTimer = D_80087210; }
@@ -68,10 +74,10 @@ extern s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 extern s32 func_80077424(OSContPad *);
 
 // Reads the four controller slots once per call: latches the raw pad buttons,
-// converts the stick through func_80005B88, folds stick directions into the
+// converts the stick through Cont_AdjustAnalogStick, folds stick directions into the
 // d-pad bits (0x100/0x200/0x400/0x800) when the normalized stick passes +/-32,
 // clears an opposed d-pad axis pair, then derives pressed/released from the
-// previous held state before func_80005CA4 handles repeat.
+// previous held state before Cont_UpdateButtonRepeat handles repeat.
 
 
 /* Waits for the controller read, then updates each connected controller's
@@ -90,7 +96,7 @@ void Cont_ReadInputs(void) {
             button = cont->pad->button;
             cont->stickX = cont->pad->stick_x;
             cont->stickY = cont->pad->stick_y;
-            func_80005B88(cont);
+            Cont_AdjustAnalogStick(cont);
             if (cont->flags & 1) {
                 if (cont->stickXNorm <= -32.0f) {
                     button |= 0x200;
@@ -115,7 +121,7 @@ void Cont_ReadInputs(void) {
             cont->buttonsPressed = button & (button ^ cont->buttonsHeld);
             cont->buttonsReleased = cont->buttonsHeld & (button ^ cont->buttonsHeld);
             cont->buttonsHeld = button;
-            func_80005CA4(cont);
+            Cont_UpdateButtonRepeat(cont);
         } else {
             cont->buttonsPressed = 0;
             cont->buttonsReleased = 0;
@@ -128,7 +134,9 @@ void Cont_ReadInputs(void) {
 
 extern u8 D_800CE118; u8 func_800060E8(void) { return D_800CE118; }
 
-void func_800060F4(s16 arg0, s16 arg1) { extern s16 D_80087210; extern s16 D_80087214; if (arg0 > 0) D_80087210 = arg0; if (arg1 > 0) D_80087214 = arg1; }
+/* Sets the button repeat delays used by Cont_UpdateButtonRepeat: first repeat after arg0 frames (D_80087210)
+ * and then every arg1 frames (D_80087214); values <= 0 keep the current one. func_8000612C restores 10 and 2. */
+void Cont_SetRepeatDelays(s16 arg0, s16 arg1) { extern s16 D_80087210; extern s16 D_80087214; if (arg0 > 0) D_80087210 = arg0; if (arg1 > 0) D_80087214 = arg1; }
 
 extern s16 D_80087210; extern s16 D_80087214; void func_8000612C(void) { D_80087210 = 10; D_80087214 = 2; }
 
@@ -249,6 +257,6 @@ u8 Cont_SetupControllers(void)
   }
   while (var_v1 != (new_var3 = 4));
   D_800CE119 = osEepromProbe(&D_800CE100);
-  func_80005A70();
+  Cont_InitControllers();
   return D_800CE118;
 }

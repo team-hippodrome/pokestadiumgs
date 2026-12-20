@@ -490,7 +490,7 @@ const s32 D_813127D0[3] = { 116, 140, 164 };
 const s32 D_813127DC[1] = { 140 };
 
 extern u8 D_813120B4[];
-extern s32 func_80042D54(u8 *, u16);
+extern s32 ModelPreview_SetClearColor(u8 *, u16);
 void func_8130E99C(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     u16 color;
     arg0[0x34] = 0;
@@ -518,7 +518,7 @@ void func_8130E99C(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     color = (((D_813120B4[2] >> 2) & 0x3E) |
              (((D_813120B4[1] * 8) & 0x7C0) |
               ((D_813120B4[0] << 8) & 0xF800)) | 1) & 0xFFFF;
-    func_80042D54(*(u8 **)(arg0 + 0x68), color);
+    ModelPreview_SetClearColor(*(u8 **)(arg0 + 0x68), color);
 }
 
 void func_8130EA8C(u8 *arg0, u8 *arg1) {

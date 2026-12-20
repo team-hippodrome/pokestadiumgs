@@ -8,6 +8,6 @@
 s32 func_800265B0(u32 arg0, s32 arg1);
 
 
-void func_80026938(u16 arg0);
+void Audio_SelectStageAudioConfig(u16 arg0);
 
 #endif // _26CC0_H_

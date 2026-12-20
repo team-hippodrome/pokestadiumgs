@@ -98,7 +98,7 @@ void func_800661F0(void) {
         case 4:
             fragment_a = (((u32)D_81100000 & 0x0FF00000) >> 20) - 16;
             fragment_b = (((u32)D_84100000 & 0x0FF00000) >> 20) - 16;
-            func_80026938((u16)BattleSetup_GetStage());
+            Audio_SelectStageAudioConfig((u16)BattleSetup_GetStage());
             state = 5;
             Audio_SetModeBlocking(8, 18, 0);
             func_800355E4(90);

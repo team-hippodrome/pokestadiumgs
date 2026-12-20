@@ -40,7 +40,9 @@ s32 Storage_ReadSram(void *arg0) {
     return 0;
 }
 
-s32 func_80006664(void *arg0) {
+/* Writes a request's buffer to SRAM through the SRAM PI handle (func_80006540) and waits for the DMA.
+ * Storage request 0xF3 of func_800068C4. Same as Stadium 1's Storage_WriteSram. */
+s32 Storage_WriteSram(void *arg0) {
     struct Func80006664State { u8 pad[0x1C]; s32 unk1C; void *vaddr; s32 size; s32 unk28; };
     OSIoMesg msg;
     OSPiHandle *handle;
@@ -57,7 +59,9 @@ s32 func_80006664(void *arg0) {
     return 0;
 }
 
-s32 func_800066EC(void *arg0, s32 arg1) {
+/* Reads a request's ROM range into its buffer through the cartridge ROM PI handle and waits for the DMA.
+ * Storage request 0xF0 of func_800068C4. Same as Stadium 1's Storage_ReadRom. */
+s32 Storage_ReadRom(void *arg0, s32 arg1) {
     struct Func800066ECState { u8 pad[0x1C]; s32 unk1C; void *vaddr; s32 size; s32 unk28; };
     OSIoMesg msg;
     OSPiHandle *handle;
@@ -74,7 +78,9 @@ s32 func_800066EC(void *arg0, s32 arg1) {
     return 0;
 }
 
-s32 func_80006778(void *arg0) {
+/* Writes a request's buffer to the cartridge ROM domain through the ROM PI handle and waits for the DMA.
+ * Storage request 0xF4 of func_800068C4. Same as Stadium 1's Storage_WriteRom. */
+s32 Storage_WriteRom(void *arg0) {
     struct Func80006778State { u8 pad[0x1C]; s32 unk1C; void *vaddr; s32 size; s32 unk28; };
     OSIoMesg msg;
     OSPiHandle *handle;
@@ -120,16 +126,16 @@ void func_800068C4(void *arg0) {
 
         switch (req->unk0) {
             case 0xF0:
-                result = (OSMesg)func_800066EC(req, 0);
+                result = (OSMesg)Storage_ReadRom(req, 0);
                 break;
             case 0xF2:
                 result = (OSMesg)Storage_ReadSram(req);
                 break;
             case 0xF3:
-                result = (OSMesg)func_80006664(req);
+                result = (OSMesg)Storage_WriteSram(req);
                 break;
             case 0xF4:
-                result = (OSMesg)func_80006778(req);
+                result = (OSMesg)Storage_WriteRom(req);
                 break;
             case 0xF5:
                 result = (OSMesg)Storage_ReadFlashArray((u8 *)req);

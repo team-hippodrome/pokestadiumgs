@@ -234,7 +234,7 @@ void func_80066D24(void) {
             }
             break;
         case 6:
-            func_80026938(BattleSetup_GetStage());
+            Audio_SelectStageAudioConfig(BattleSetup_GetStage());
             state = 8;
             Audio_SetModeBlocking(8, func_8006A51C(BattleSetup_GetRules()), BattleSetup_GetBattleIndex() + 1);
             func_800355E4(0x5A);
@@ -306,6 +306,6 @@ void func_80066D24(void) {
         Game_SetState(1);
     } else {
         Game_SetState(3);
-        func_80065D90(1);
+        StadiumSelect_SetLastDestination(1);
     }
 }

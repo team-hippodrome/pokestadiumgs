@@ -183,7 +183,10 @@ void *GeoNode_CreateLight(S1_MainPoolState *pool, void *storage, s16 pitch, s16 
     return light;
 }
 
-void func_80038390(SceneDirectionalLight *arg0, S1_Vec3s *arg1, u8 arg2, u8 arg3, u8 arg4) {
+/* Turns directional light node arg0 into a point light: sets its position to arg1, the bytes Geo_NodeLight
+ * emits as the point light's attenuation factors to arg2, arg3 and arg4, and sets overrideDirection.
+ * GeoLight_SetDirection switches it back. */
+void GeoLight_SetPointLight(SceneDirectionalLight *arg0, S1_Vec3s *arg1, u8 arg2, u8 arg3, u8 arg4) {
     if (arg0 != NULL) {
         arg0->direction = *arg1;
         arg0->red = arg2;
@@ -560,7 +563,9 @@ void GeoCamera_SetBackground(S1_unk_D_86002F34_00C* arg0, s16 arg1, s16 arg2, u8
     }
 }
 
-void func_80038F8C(S1_GraphNode *arg0, S1_GraphNode *arg1) {
+/* Appends arg1 to the end of arg0's circular child list (unk_0C first child, unk_04 prev and unk_08 next sibling).
+ * Same as Stadium 1's GraphNode_AppendChild. */
+void GraphNode_AppendChild(S1_GraphNode *arg0, S1_GraphNode *arg1) {
     S1_GraphNode *temp_v0;
     S1_GraphNode *temp_v1;
 

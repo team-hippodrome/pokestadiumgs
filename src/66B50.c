@@ -39,7 +39,7 @@ void func_80065F50(void) {
     main_pool_pop_state(0x656D736C);
 
     if (s0 >= 0 && s0 < 4) {
-        func_80064C94(s0);
+        GbTower_SetPort(s0);
         Audio_EnableModeFlag();
         Audio_ResetRequestId();
         main_pool_push_state(0x656D626B);

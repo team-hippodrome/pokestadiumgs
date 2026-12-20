@@ -103,7 +103,7 @@ s32 AreaSelect_MaikoFaceAnimNodeCb(s32 arg0, void *arg1) {
         }
         break;
     case 1:
-        if (func_800506A4(arg1) != 0) {
+        if (UiImageNode_IsAnimationOnLastFrame(arg1) != 0) {
             s32 idx = guRandom() & 3;
             UiImageNode_PlayAnimation(arg1, sMaikoBlinkAnimTable[idx]);
         }

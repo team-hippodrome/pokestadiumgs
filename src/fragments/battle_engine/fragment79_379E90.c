@@ -114,7 +114,7 @@ void MainPool_FinalizeAllocation(s32);
 void ModelRenderer_InitDisplayRoots(void);
 s32 BinArchive_GetFile(s32, s32);
 u32 func_800071A4(s32, s32, s32, s32, s32);
-s32 func_800356CC(s32);
+s32 RomTable_GetArchiveAddress(s32);
 void func_80037F40(s32, u8 *, s32, s32, s32, s32);
 u32 func_80040E80(s32, void *);
 s32 func_80041C98(s32);
@@ -161,7 +161,7 @@ void func_8410AA18(void *arg0, s32 arg1, s32 arg2) {
     D_841910E0[1] = D_841910E0[1] & 0xFFEF;
     ModelRenderer_InitDisplayRoots();
     func_80041E2C();
-    sp24 = BinArchive_GetFile(BinArchive_Open(func_800356CC(0x10), 0, 1, 1), arg1);
+    sp24 = BinArchive_GetFile(BinArchive_Open(RomTable_GetArchiveAddress(0x10), 0, 1, 1), arg1);
     temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
     sp2C = temp_v0_2;
     func_8410A524(arg1, temp_v0_2, sp24);
@@ -180,7 +180,7 @@ void func_8410AA18(void *arg0, s32 arg1, s32 arg2) {
     D_84191208->unk_5BC = 0;
     func_80041FA0(D_84190518, 0xFC, *(Func80041FA0State *)(((u8 *)D_84191208) + 0x5BC));
     PokeIcon_WaitFrameLoad(D_84190518);
-    D_841910DC = BinArchive_Open(func_800356CC(0), 0, 1, 1);
+    D_841910DC = BinArchive_Open(RomTable_GetArchiveAddress(0), 0, 1, 1);
     D_84193DD0 = (u8 *)arg2;
     func_8411DBF4(3);
     func_84111868(3, D_84190428, D_841910E0);

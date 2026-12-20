@@ -898,7 +898,7 @@ void Geo_NodeShadow(S1_unk_D_86002F34_alt12 *node) {
     position.y = 0.0f;
     if (D_8009491C->unk_000.unk_02 & 0x40) {
         Vec3f_SetComponentsDuplicate(&up, 0.0f, 1.0f, 0.0f);
-        func_80036D8C(&current->mf[0][0], &scale.x);
+        MtxF_GetAxisScales(&current->mf[0][0], &scale.x);
         height_scale = 1.0f - ((current->mf[3][1] - position.y) / 1000.0f);
         if (height_scale < 0.5f) {
             height_scale = 0.5f;

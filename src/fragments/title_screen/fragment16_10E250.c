@@ -69,7 +69,7 @@ void func_82000DE8(void) {
         func_8004E308(UiTree_FindNode(D_82001CD0, 0x45585041), (s32 (*)(s32, u8 *)) func_82000D80, 0);
     }
     func_8200070C();
-    D_82001EB4 = (*(s32 *)((u8 *)(BinArchive_Open(func_800356CC(0x10), 0, 1, 1)) + (0xC)));
+    D_82001EB4 = (*(s32 *)((u8 *)(BinArchive_Open(RomTable_GetArchiveAddress(0x10), 0, 1, 1)) + (0xC)));
 }
 
 extern s32 D_82001EB0, D_82001EB4;

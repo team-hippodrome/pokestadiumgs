@@ -892,7 +892,7 @@ s32 func_8130456C(u8 *arg0, u8 *arg1) {
         base = arg0 + i;
         if (base[0x20] != 0) {
             entry = base + 0x20;
-            if (func_80071210(*(s32 *)(*(u8 **)(*(u8 **)(arg0 + 0x4DA0) + 0x1A148) + 0x940)) != 0) {
+            if (Rules_AllowsDuplicateSpecies(*(s32 *)(*(u8 **)(*(u8 **)(arg0 + 0x4DA0) + 0x1A148) + 0x940)) != 0) {
                 if (*(s32 *)(arg1 + 0x58) == *(s32 *)(entry + 0x58)) {
                     return 0;
                 }
@@ -933,7 +933,7 @@ void func_81304788(u8 *arg0, s32 *arg1, s32 arg2) {
     s32 i;
     u8 *record;
     func_81601A38(arg1, 0);
-    if (func_80071230(*(void **)(*(u8 **)((u8 *)(*(s32 *)(arg0 + 0x4DA0) + 0x20000) - 0x5EB8) + 0x940)) != 0) return;
+    if (Rules_AllowsDuplicateItems(*(void **)(*(u8 **)((u8 *)(*(s32 *)(arg0 + 0x4DA0) + 0x20000) - 0x5EB8) + 0x940)) != 0) return;
     if (arg2 >= 0 && arg2 < 6) {
         i = arg2 * 0xCE8;
         record = arg0 + i;
@@ -952,7 +952,7 @@ void func_81304788(u8 *arg0, s32 *arg1, s32 arg2) {
     }
 }
 
-s32 func_81304884(u8 *arg0, s32 arg1) { u8 *record; s32 count; record = arg0 + 0x20; if (func_80071230(*(u8 **)(*(u8 **)((u8 *)(u32)(*(s32 *)(arg0 + 0x4DA0) + 0x20000) - 0x5EB8) + 0x940)) != 0) return 0; count = 6; do { if (record[0] != 0 && record[1] == arg1) return 1; record += 0xCE8; count--; } while (count != 0); return 0; }
+s32 func_81304884(u8 *arg0, s32 arg1) { u8 *record; s32 count; record = arg0 + 0x20; if (Rules_AllowsDuplicateItems(*(u8 **)(*(u8 **)((u8 *)(u32)(*(s32 *)(arg0 + 0x4DA0) + 0x20000) - 0x5EB8) + 0x940)) != 0) return 0; count = 6; do { if (record[0] != 0 && record[1] == arg1) return 1; record += 0xCE8; count--; } while (count != 0); return 0; }
 
 extern void func_8160B5BC(void *arg0, s16 *arg1);
 void func_813049AC(u8 *arg0, s16 *arg1) {

@@ -43,7 +43,7 @@ void func_8300021C(s32 arg0) {
 // level mask. arg1 carries a flags word at +0x40 (bit31 makes the level sum
 // stand in for func_83000058, bit29 enables the same-species scan, bit30 the
 // duplicate scan), the accepted level window at +0x36/+0x37, a u16 level cap at
-// +0x38, and the species bit array at +0x14 read by func_80071CD0. arg2 is the
+// +0x38, and the species bit array at +0x14 read by BitArray_Test. arg2 is the
 // six-record team, stride 0x58: +0 species, +1 item, +0x1D level, +0x1E flags
 // bit0.
 //
@@ -53,7 +53,7 @@ void func_8300021C(s32 arg0) {
 // The flags word is read as a shift followed by a sign test, not as a mask. That
 // is the spelling func_800714E8 in the sibling team-rules file uses for the same
 // word: (flags << 1) >> 31 gates its duplicate scan and (flags << 2) >> 31 its
-// item scan, with func_80071210/func_80071230 as the two accessors. The mask
+// item scan, with Rules_AllowsDuplicateSpecies/Rules_AllowsDuplicateItems as the two accessors. The mask
 // forms ((flags & 0x20000000) == 0, (flags & 0x40000000) == 0) reach the same
 // branch but let IDO reuse a temp, and the t0..t9 round-robin then runs one step
 // behind the retail allocation for every later instruction.
@@ -177,7 +177,7 @@ s32 func_83000274(void *arg0, void *arg1, void *arg2)
 
   for (i = 0; i < n; i++)
   {
-    if (func_80071CD0((s32) (((u8 *) arg1) + 0x14), (*((u8 *) (((u8 *) arg2) + (i * 0x58)))) - 1) == 0)
+    if (BitArray_Test((s32) (((u8 *) arg1) + 0x14), (*((u8 *) (((u8 *) arg2) + (i * 0x58)))) - 1) == 0)
     {
       *((u8 *) (((u8 *) arg0) + 4)) = 4;
       *((u8 *) (((u8 *) arg0) + 5)) |= 1 << i;
@@ -1362,12 +1362,12 @@ void func_830043F0(void *state, void *team, void *visual, Vec2s *origin, f32 wei
     func_8004972C(255, 255, 255, 255.0f * weight);
     func_8180351C(&D_8300F8F0);
     for (i = 0; i < 2; i++) {
-        func_80060D1C(buf, (u8 *)&((F7Slot *)team)[i]);
+        GbText_DecodeTrainerName(buf, (u8 *)&((F7Slot *)team)[i]);
         Font_Printf(origin->x + i * 246 + 11, origin->y + 87, (char *)buf);
         for (j = 0; j < 6; j++) {
             s32 x = (j % 2) * 82 + i * 246 + origin->x + 11;
             s32 y = (j / 2) * 59 + origin->y + 150;
-            func_80060D1C(buf, (u8 *)((F7Slot *)team)[i].mons[j].name);
+            GbText_DecodeTrainerName(buf, (u8 *)((F7Slot *)team)[i].mons[j].name);
             Font_Printf(x, y, (char *)buf);
         }
     }
@@ -2221,10 +2221,10 @@ void Fragment7_BuildControllerTeam(Fragment7ExportTeam *destination, Fragment7Ex
     controller = source->controller;
     if (controller >= 0 && controller < 4) {
         destination->trainer_id = GbSave_GetTrainerId(controller);
-        func_80060D70(destination->name, (s8 *)GbSave_GetPlayerName(source->controller, (s32)name));
+        GbText_EncodeString(destination->name, (s8 *)GbSave_GetPlayerName(source->controller, (s32)name));
     } else {
         destination->trainer_id = 0;
-        func_80060D70(destination->name, D_8300F920);
+        GbText_EncodeString(destination->name, D_8300F920);
     }
     for (count = 0; count < 6; count++) {
         if (source->entries[count].species == 0) {
@@ -2261,7 +2261,7 @@ void Fragment7_HandleTeamPartActions(void *memory, s32 selection) {
         *state->panel->team = *(Fragment7ActionTeam *)team;
         state->panel->changed = 2;
         rule = &team->rule;
-        if (func_80071250((u8 *)rule) != 0) {
+        if (Rules_IsChallengeCup((u8 *)rule) != 0) {
             *(Fragment7SwapPart *)state->panel->team = team->parts[2 - state->side];
         } else {
             Fragment7_BuildControllerTeam(previous, (Fragment7ExportSource *)state, rule);

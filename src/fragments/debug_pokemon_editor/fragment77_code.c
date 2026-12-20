@@ -34,8 +34,8 @@ void func_8F800020(s32 arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_8F8000D0 begin */
 extern s32 Font_DrawString(u8 *state, s32 x, s32 y, const char *text, s32 draw);
 extern s32 *Item_GetName();
-extern s32 func_800643CC(s32 arg0, u8 arg1, s32 arg2);
-extern s32 func_8006461C(s32 arg0);
+extern s32 Pokemon_IsMoveLegal(s32 arg0, u8 arg1, s32 arg2);
+extern s32 Pokemon_GetPokerusState(s32 arg0);
 
 
 void func_8F8000D0(void *arg0, s32 arg1) {
@@ -63,8 +63,8 @@ void func_8F8000D0(void *arg0, s32 arg1) {
                 slot = D_8F809FB0->unk_00;
                 result = (s32)SpeciesModel_GetName(slot);
                 Font_Printf(*(u16 *)((u8 *)arg0 + 2), *(u16 *)((u8 *)arg0 + 4), (const char *)D_8F8038A4, result,
-                              func_8006461C(D_8F809FB0->unk_20) == 1 ? D_8F8038AC :
-                              func_8006461C(D_8F809FB0->unk_20) == 2 ? D_8F8038B0 : D_8F8038B4);
+                              Pokemon_GetPokerusState(D_8F809FB0->unk_20) == 1 ? D_8F8038AC :
+                              Pokemon_GetPokerusState(D_8F809FB0->unk_20) == 2 ? D_8F8038B0 : D_8F8038B4);
             }
             break;
         case 4:
@@ -88,9 +88,9 @@ void func_8F8000D0(void *arg0, s32 arg1) {
                 return;
             }
             value = (u8)(s32)((u8 (*)[1])D_8F809FB0)[0][*(u16 *)((u8 *)arg0) - 3];
-            if (func_800643CC(D_8F809FB0->unk_00, value, D_8F809FB0->unk_1D) != 0) {
+            if (Pokemon_IsMoveLegal(D_8F809FB0->unk_00, value, D_8F809FB0->unk_1D) != 0) {
                 func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-            } else if (func_800643CC(D_8F809FB0->unk_00, value, 0x64) != 0) {
+            } else if (Pokemon_IsMoveLegal(D_8F809FB0->unk_00, value, 0x64) != 0) {
                 func_8004972C(0xFF, 0xFF, 0x64, 0xFF);
             } else {
                 func_8004972C(0xFF, 0x64, 0x64, 0xFF);
@@ -194,7 +194,7 @@ s32 func_8F8006B0(void) {
     Font_SetActive(8, 0);
     x = 0;
     for (i = 0; state->text.buffer[i] != 0; ) {
-        func_80049628(state->numeric.geometry[0] + x, state->numeric.geometry[1],
+        Font_DrawChar(state->numeric.geometry[0] + x, state->numeric.geometry[1],
                       state->text.buffer[i]);
         x += 11;
         i++;
@@ -203,7 +203,7 @@ s32 func_8F8006B0(void) {
     row = D_8F8037DC, end = D_8F803845, y = 0;
     do {
         for (j = 0; j < 15; j++) {
-            func_80049628(state->numeric.geometry[0] + j * 12 + (j / 5) * 5 - 0x1E,
+            Font_DrawChar(state->numeric.geometry[0] + j * 12 + (j / 5) * 5 - 0x1E,
                           state->numeric.geometry[1] + y * 20 + 0x1E, row[j]);
         }
         row += 15;
@@ -224,7 +224,7 @@ extern s32 D_8F809F98, D_8F809FB4, D_8F809FEC;
 extern char D_8F803930[], D_8F803938[], D_8F80393C[], D_8F803944[], D_8F80394C[];
 extern s32 Font_DrawString(u8 *state, s32 x, s32 y, const char *text, s32 draw);
 extern s32 *Item_GetName();
-extern s32 func_800643CC(s32, u8, s32);
+extern s32 Pokemon_IsMoveLegal(s32, u8, s32);
 extern void func_8F800020(s32, s32, s32);
 
 
@@ -285,9 +285,9 @@ void func_8F800924(void) {
                         func_8004972C(100, 100, 100, 0xFF);
                     } else {
                         key = pick;
-                        if (func_800643CC(D_8F809FB0->unk_00, key, D_8F809FB0->unk_1D) != 0) {
+                        if (Pokemon_IsMoveLegal(D_8F809FB0->unk_00, key, D_8F809FB0->unk_1D) != 0) {
                             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-                        } else if (func_800643CC(D_8F809FB0->unk_00, key, 100) != 0) {
+                        } else if (Pokemon_IsMoveLegal(D_8F809FB0->unk_00, key, 100) != 0) {
                             func_8004972C(0xFF, 0xFF, 100, 0xFF);
                         } else {
                             func_8004972C(0xFF, 100, 100, 0xFF);
@@ -332,7 +332,7 @@ void func_8F800E50(void) {
     Font_ResetDrawState();
     Font_SetActive(4, 0);
     for (index = state->numeric.last; index >= 0; index--) {
-        func_80049628(state->numeric.geometry[0] + (state->numeric.last - index) * 20,
+        Font_DrawChar(state->numeric.geometry[0] + (state->numeric.last - index) * 20,
                       state->numeric.geometry[1], state->numeric.digits[index] + 0x30);
     }
     Font_DrawQueuedItems();
@@ -351,10 +351,10 @@ void func_8F800F7C(void) {
     Font_SetActive(4, 0);
     for (index = state->numeric.last; index >= 0; index--) {
         if (state->numeric.digits[index] < 10) {
-            func_80049628(state->numeric.geometry[0] + (state->numeric.last - index) * 20,
+            Font_DrawChar(state->numeric.geometry[0] + (state->numeric.last - index) * 20,
                           state->numeric.geometry[1], state->numeric.digits[index] + 0x30);
         } else {
-            func_80049628(state->numeric.geometry[0] + (state->numeric.last - index) * 20,
+            Font_DrawChar(state->numeric.geometry[0] + (state->numeric.last - index) * 20,
                           state->numeric.geometry[1], state->numeric.digits[index] + 0x37);
         }
     }
@@ -569,7 +569,7 @@ void func_8F8015A8(void) {
 
 extern s32 D_8F809FB4, D_8F809F98, D_8F809FD4;
 extern u16 D_8F8034CC[][17], D_8F809FD6, D_8F809FF0;
-extern s32 func_800647C8(u8);
+extern s32 Pokemon_GetSpeciesName(u8);
 extern u16 func_80061ADC(s32, s32, u16, u16, u16);
 extern s16 func_8006183C(s32, s32, s32, s32, s32);
 extern void func_8F8012C0(u8);
@@ -588,7 +588,7 @@ void func_8F801988(void) {
             D_8F809FB0->unk_08 = Pokemon_ExpForLevel(D_8F809FB0->unk_00, D_8F809FB0->unk_1D);
             Pokemon_RecalcStats(D_8F809FB0);
             D_8F809FB0->unk_26 = D_8F809FB0->unk_28;
-            HAL_Strcpy((s8*)(((u8 *)D_8F809FB0) + 0x34), (s8*)func_800647C8(D_8F809FB0->unk_00));
+            HAL_Strcpy((s8*)(((u8 *)D_8F809FB0) + 0x34), (s8*)Pokemon_GetSpeciesName(D_8F809FB0->unk_00));
         }
         break;
     case 4:
@@ -669,7 +669,7 @@ void func_8F801988(void) {
         if (D_8F809FCE != 0) {
             _bcopy(D_8F809FC0.text.buffer, ((u8 *)D_8F809FB0) + 0x34, 12);
         } else {
-            HAL_Strcpy((s8*)(((u8 *)D_8F809FB0) + 0x34), (s8*)func_800647C8(D_8F809FB0->unk_00));
+            HAL_Strcpy((s8*)(((u8 *)D_8F809FB0) + 0x34), (s8*)Pokemon_GetSpeciesName(D_8F809FB0->unk_00));
         }
         break;
     case 32:

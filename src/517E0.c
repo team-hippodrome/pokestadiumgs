@@ -660,7 +660,7 @@ void Save_RestoreTypedRecord(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:Save_ResetTypedRecord begin */
-extern void func_80060D70(u8 *arg0, u8 *arg1);
+extern void GbText_EncodeString(u8 *arg0, u8 *arg1);
 extern void *Save_GetProgressRecord(s32 arg0);
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 
@@ -700,7 +700,7 @@ void Save_ResetTypedRecord(s32 arg0, s32 arg1) {
         p17 = (u8 *)func_80050F60(0, arg1);
         Save_ClearRecord(p17, func_80050DE4(arg0), func_80050D20(arg0, arg1));
         p17[4] = 0x50;
-        func_80060D70(p17 + 0x10, (arg1 << 5) + D_801281F0);
+        GbText_EncodeString(p17 + 0x10, (arg1 << 5) + D_801281F0);
         p17[0] |= 1;
         return;
     case 18:
@@ -1003,7 +1003,7 @@ s32 Save_GetBoxName(s32 arg0, u8 *arg1) {
     return result;
 }
 
-extern void func_80060D70(u8 *, u8 *);
+extern void GbText_EncodeString(u8 *, u8 *);
 extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 
 void func_80053584(void *arg0, s32 arg1) {
@@ -1012,12 +1012,12 @@ void func_80053584(void *arg0, s32 arg1) {
         return;
     }
     v0 = (u8 *)func_80050F60(0, arg0, arg1);
-    func_80060D70(v0 + 0x10, arg1);
+    GbText_EncodeString(v0 + 0x10, arg1);
     Save_SetTypedRecordFlags(0x11, arg0, 2);
 }
 
 extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
-extern void func_80060D70(u8 *, u8 *);
+extern void GbText_EncodeString(u8 *, u8 *);
 /* Sets the trainer ID (`arg4`) and name (`arg3`, when not NULL) of entry `arg1` of save record type
  * 0x10, 0x11 or 0x12 and marks it present and dirty. */
 s32 Save_SetEntryTrainerInfo(s32 arg0, s32 arg1, void *arg2, u8 *arg3, u16 arg4) {
@@ -1026,19 +1026,19 @@ s32 Save_SetEntryTrainerInfo(s32 arg0, s32 arg1, void *arg2, u8 *arg3, u16 arg4)
     case 16:
         p = (unk_func_800535D4 *)Save_GetTeamRecord(0, D_800972C0, arg1);
         if (arg4 >= 0) p->unk_02 = arg4;
-        if (arg3 != 0) func_80060D70(p->unk_04, arg3);
+        if (arg3 != 0) GbText_EncodeString(p->unk_04, arg3);
         Save_SetTypedRecordFlags(arg0, (void *)arg1, 3);
         break;
     case 17:
         p = (unk_func_800535D4 *)func_80050F60(0, arg1);
         if (arg4 >= 0) p->unk_02 = arg4;
-        if (arg3 != 0) func_80060D70(p->unk_04, arg3);
+        if (arg3 != 0) GbText_EncodeString(p->unk_04, arg3);
         Save_SetTypedRecordFlags(arg0, (void *)arg1, 3);
         break;
     case 18:
         p = (unk_func_800535D4 *)Save_GetRecordType12(0, arg1);
         if (arg4 >= 0) p->unk_02 = arg4;
-        if (arg3 != 0) func_80060D70(p->unk_04, arg3);
+        if (arg3 != 0) GbText_EncodeString(p->unk_04, arg3);
         Save_SetTypedRecordFlags(arg0, (void *)arg1, 3);
         break;
     }
@@ -1317,7 +1317,7 @@ void func_80053E08(u8 *arg0, u8 *arg1) {
     u8 *var_s2;
     s32 var_s1;
     u8 *var_s0;
-    func_80060D70(arg1, arg0);
+    GbText_EncodeString(arg1, arg0);
     var_s0 = ((unk_func_80053A50 *)arg0)->unk_10;
     var_s1 = 0;
     var_s2 = ((unk_func_80053A50 *)arg1)->unk_10;
@@ -1334,13 +1334,13 @@ void func_80053E8C(u8 *arg0, u8 *arg1) {
     ((unk_func_80053E8C *)arg1)->unk_00 = ((unk_func_80053E8C *)arg0)->unk_00;
     ((unk_func_80053E8C *)arg1)->unk_02 = ((unk_func_80053E8C *)arg0)->unk_02;
     ((unk_func_80053E8C *)arg1)->unk_04 = ((unk_func_80053E8C *)arg0)->unk_04;
-    func_80060D70(((unk_func_80053E8C *)arg1)->unk_08, ((unk_func_80053E8C *)arg0)->unk_08);
+    GbText_EncodeString(((unk_func_80053E8C *)arg1)->unk_08, ((unk_func_80053E8C *)arg0)->unk_08);
 }
 
 void func_80053ECC(u8 *arg0, u8 *arg1) {
     ((unk_func_80053ECC *)arg1)->unk_00 = ((unk_func_80053ECC *)arg0)->unk_00;
     ((unk_func_80053ECC *)arg1)->unk_02 = ((unk_func_80053ECC *)arg0)->unk_02;
-    func_80060D70(((unk_func_80053ECC *)arg1)->unk_04, ((unk_func_80053ECC *)arg0)->unk_04);
+    GbText_EncodeString(((unk_func_80053ECC *)arg1)->unk_04, ((unk_func_80053ECC *)arg0)->unk_04);
 }
 
 /* mkdraft:Save_WriteRecordEntry begin */
@@ -1740,7 +1740,7 @@ s32 Save_FlushBank(s32 arg0) {
         }
         count = 0;
         offset = arg0 << 7;
-        while (func_80003E84(entry->unk4, offset, temp, 1) == -1) {
+        while (Flash_TransferPages(entry->unk4, offset, temp, 1) == -1) {
             count++;
             if (count == 4) {
                 return -1;
@@ -1755,7 +1755,7 @@ s32 Save_FlushBank(s32 arg0) {
         }
         count = 0;
         offset += 0x200;
-        while (func_80003E84(entry->unk8, offset, temp, 1) == -1) {
+        while (Flash_TransferPages(entry->unk8, offset, temp, 1) == -1) {
             count++;
             if (count == 4) {
                 return -1;
@@ -1806,8 +1806,8 @@ s32 Save_AllocateBank(s32 arg0) {
             _bzero(data, size * 2);
             ((Func80051780Entry *)((u8 *)&D_801281C0 + arg0 * 0xC))->unk4 = (s32)data;
             ((Func80051780Entry *)((u8 *)&D_801281C0 + arg0 * 0xC))->unk8 = (s32)data + size;
-            func_80003E84((s32)data, arg0 << 7, (u32)size >> 7, 0);
-            func_80003E84(((Func80051780Entry *)((u8 *)&D_801281C0 + arg0 * 0xC))->unk8, (arg0 << 7) + 0x200, (u32)size >> 7, 0);
+            Flash_TransferPages((s32)data, arg0 << 7, (u32)size >> 7, 0);
+            Flash_TransferPages(((Func80051780Entry *)((u8 *)&D_801281C0 + arg0 * 0xC))->unk8, (arg0 << 7) + 0x200, (u32)size >> 7, 0);
             result = 1;
         }
     }

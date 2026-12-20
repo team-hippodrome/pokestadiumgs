@@ -153,7 +153,7 @@ void func_84148A4C(u8 *arg0) {
     i = 1;
     do {
         arg0[1] = (u8)i;
-        if (func_800643CC(value[0], i & 0xFF, value[0xC]) != 0) {
+        if (Pokemon_IsMoveLegal(value[0], i & 0xFF, value[0xC]) != 0) {
             func_841487A8(arg0);
         }
         i += 1;

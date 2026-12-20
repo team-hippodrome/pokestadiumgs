@@ -5,7 +5,9 @@
 #include "65820.h"
 
 
-void func_80065D90(s32 arg0) {
+/* Stores arg0 in D_8009DEC0, the value func_80065D9C passes to the Stadium select menu (fragment 25) and then
+ * replaces with its result. The battle drivers set 1 or 4 before returning to state 3. */
+void StadiumSelect_SetLastDestination(s32 arg0) {
     D_8009DEC0 = arg0;
 }
 

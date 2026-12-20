@@ -9,7 +9,7 @@
 /* mkdraft:func_86406EF0 begin */
 #include "fragment64_shared.h"
 extern void func_8003F210(void *, s32);
-extern void func_8002781C(s32, u8, void *);
+extern void Audio_PlaySoundForPlayer(s32, u8, void *);
 
 
 void func_86406EF0(void) {
@@ -30,7 +30,7 @@ void func_86406EF0(void) {
         D_87F119DC->unk_48.z += D_87F119DC->unk_10.z * *(f32 *)(node + 0x18);
         if (ModelAnim_HasCrossedFrame(((u8 *)D_87F119DC) + 0x24, 1) != 0) {
             func_87C03B60((u8 *)D_86416C00 + 0xCEC8, ((u8 *)D_87F119DC) + 0x48, node + 0x58);
-            func_8002781C(0x5F00, *(u8 *)(node + 3), node + 0x58);
+            Audio_PlaySoundForPlayer(0x5F00, *(u8 *)(node + 3), node + 0x58);
         }
         break;
     }

@@ -260,7 +260,7 @@ void func_82700604(void) {
     PokeIcon_InitResourceArchives();
     D_827031C0 = PokeIcon_AllocLoadContext(1);
     D_827031C4 = ModelPreview_Create(D_827031C0, 128, 128);
-    func_80042D54((u8 *)D_827031C4, 0);
+    ModelPreview_SetClearColor((u8 *)D_827031C4, 0);
     D_827031C4->flags &= ~2;
     D_827031C4->flags &= ~4;
     ModelPreview_SetSpecies(D_827031C4, 178);

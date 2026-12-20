@@ -936,7 +936,7 @@ if (mode >= 4 && mode < 10) ModelAnim_SetSpeed(model, D_86807C5C << 16);
 else if (mode >= 10 && mode < 13) ModelAnim_SetSpeed(model, 0x20000);
 else ModelAnim_SetSpeed(model, 0x10000);
 } } } }
-// The tint func_87F0AD50 returns; a by-value argument of func_8004DFEC.
+// The tint func_87F0AD50 returns; a by-value argument of ModelLibrary_BuildFirstTintedModel.
 
 
 extern void func_87F0C650(void *);
@@ -944,7 +944,7 @@ extern void func_87F0C694(void *, s32);
 extern void *func_80037E9C(void *, void *);
 extern s32 func_80040E80(void *, void *);
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
-extern s32 func_8004DFEC(void *, s32, ColorAdjustment);
+extern s32 ModelLibrary_BuildFirstTintedModel(void *, s32, ColorAdjustment);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_87F0D48C(u8 *, void *, void *);
 extern void func_87F02CB0(void *, s32);
@@ -1016,7 +1016,7 @@ void func_86802740(void) {
         *(s32 *)(GROUP(i) + 0x2C) = 0x90;
         ModelLibrary_Load(0x90);
         pool = MainPool_AllocState(main_pool_get_available(), 0);
-        D_8682CD00[i] = func_8004DFEC(pool, *(s32 *)(GROUP(i) + 0x2C), func_87F0AD50((s32)SAVE, 0xA, i));
+        D_8682CD00[i] = ModelLibrary_BuildFirstTintedModel(pool, *(s32 *)(GROUP(i) + 0x2C), func_87F0AD50((s32)SAVE, 0xA, i));
         MainPool_FinalizeAllocation(pool);
     }
     *(s32 *)(STATE + 0x38) = -1;

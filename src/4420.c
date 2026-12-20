@@ -86,7 +86,9 @@ void Jpeg_InitializeDspTask(S1_UnkStruct80001380 *arg0, void *arg1) {
 
     osCreateMesgQueue(&arg0->queue, &arg0->mesg, 1);
 }
-void func_80003A78(u8 *arg0, u8 *arg1, u8 *arg2) {
+/* Fills the JPEG DSP input `arg0` from parsed markers `arg2` (scan data, subsampling mode, restart
+ * flag) and Huffman tables `arg1` (DC/AC luma 0/2, chroma 1/3). Stadium 1 twin: Jpeg_BuildDspInput. */
+void Jpeg_BuildDspInput(u8 *arg0, u8 *arg1, u8 *arg2) {
     S1_unk_func_80003680_sp27 *dst = (S1_unk_func_80003680_sp27 *)arg0;
     S1_JpegHuffmanTable *tables = (S1_JpegHuffmanTable *)arg1;
     S1_JpegMarkerState4420 *src = (S1_JpegMarkerState4420 *)arg2;
@@ -164,7 +166,7 @@ s32 Jpeg_DecodeImage(u32 addr, s32 arg1, u8 *arg2)
   JpegUtils_ProcessHuffmanTable(sp300.huffman_table, spB0, temp_s3, temp_s0, 4);
   Util_Free(temp_s0);
   Util_Free(temp_s3);
-  func_80003A78(&sp74, &spB0, &sp300);
+  Jpeg_BuildDspInput(&sp74, &spB0, &sp300);
   Jpeg_BuildDspOutput(&sp90, &sp200, &sp300);
   Jpeg_InitializeDspTask(&sp318, &sp90);
   while (Display_IsFrameReady() == 0)
@@ -186,7 +188,7 @@ s32 Jpeg_DecodeImage(u32 addr, s32 arg1, u8 *arg2)
       sp90.unk_00 = addr & 0x1FFFFFFF;
       Sched_SubmitTask(&sp318, 1);
       var_s4 = 1;
-      func_80004BEC(&sp318);
+      Sched_WaitForTaskMessage(&sp318);
       addr += 0x200;
       if (1)
       {
@@ -239,7 +241,10 @@ void Dma_ReadChunks(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern void Storage_QueueFlashTransfer(s32, s32, s16, OSMesgQueue *, s32);
-s32 func_80003E84(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* Transfers `arg2` 0x80-byte flash pages between RAM `arg0` and page `arg1` with
+ * Storage_QueueFlashTransfer; `arg3` 1 writes and programs each page (-1 on failure), 0 reads.
+ * Stadium 1 twin: Flash_ProgramPages. */
+s32 Flash_TransferPages(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     OSMesg message;
     while (arg2 > 0) {
         Storage_QueueFlashTransfer(arg3, arg0, (s16)arg1, &D_800CD000, 0);
@@ -574,13 +579,16 @@ S1_BinArchive* BinArchive_Open(u8* romStart, u8* romEnd, s32 arg2, s32 arg3) {
     return ret;
 }
 
-void func_800049B8(void) {
+/* Frees BinArchive `arg0` with main_pool_try_free. Stadium 1 twin: BinArchive_Free. */
+void BinArchive_Free(void) {
     main_pool_try_free();
 }
 
 struct S1_BinArchive;
 struct S1_BinArchiveFile4420;
-u8 *func_800049D8(S1_MainPoolState *arg0, struct S1_BinArchive *arg1, struct S1_BinArchiveFile4420 *arg2) {
+/* Loads and decompresses archive file `arg2` from archive `arg1`'s ROM range, into the main pool
+ * (`arg0` NULL) or sub-pool `arg0`. Stadium 1 twin: BinArchive_LoadFileFromRom. */
+u8 *BinArchive_LoadFileFromRom(S1_MainPoolState *arg0, struct S1_BinArchive *arg1, struct S1_BinArchiveFile4420 *arg2) {
     UNUSED s32 pad;
     u8 *start;
     u8 *end;
@@ -595,7 +603,7 @@ u8 *func_800049D8(S1_MainPoolState *arg0, struct S1_BinArchive *arg1, struct S1_
     return result;
 }
 
-extern u8 *func_800049D8(S1_MainPoolState *, S1_BinArchive *, S1_BinArchiveFile4420 *);
+extern u8 *BinArchive_LoadFileFromRom(S1_MainPoolState *, S1_BinArchive *, S1_BinArchiveFile4420 *);
 u8 *func_80004A40(poolState, archive, file_number)
 S1_MainPoolState *poolState;
 S1_BinArchive *archive;
@@ -612,7 +620,7 @@ s32 file_number;
         } else if (!(archive->flags & 4) && file->cachedPtr != 0) {
             result = (u8 *)file->cachedPtr;
         } else {
-            result = func_800049D8(poolState, archive, file);
+            result = BinArchive_LoadFileFromRom(poolState, archive, file);
             if (result != NULL) {
                 if (((S1_Fragment *)result)->magicWords[0] == 0x46524147 && ((S1_Fragment *)result)->magicWords[1] == 0x4D454E54) {
                     if (poolState == NULL) {

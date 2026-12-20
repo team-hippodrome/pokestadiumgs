@@ -412,7 +412,7 @@ void func_88202FA0(void *a0, u8 *a1) {
 // (declaring it s32 scores 505).
 extern s32 func_80063C90(u8 arg0, u8 arg1);
 extern s32 func_80063EE4(u8 arg0, u8 arg1);
-extern s32 func_80063F18(u8 arg0, u8 arg1);
+extern s32 Pokemon_CanLearnMoveByGen1Machine(u8 arg0, u8 arg1);
 
 
 s32 func_88202FD4(u8 *arg0, u8 *arg1) {
@@ -439,7 +439,7 @@ s32 func_88202FD4(u8 *arg0, u8 *arg1) {
         case 3:
             return func_80063EE4(p[8], value);
         case 4:
-            return func_80063F18(p[8], value);
+            return Pokemon_CanLearnMoveByGen1Machine(p[8], value);
         default:
             return func_80063C90(p[8], value);
         }

@@ -104,7 +104,7 @@ void func_82400704(s32 arg0) {
     s32 s0;
     GbSave_LoadAllBuffers(arg0);
     s0 = (s32)&D_82409FC0;
-    func_80071940(0, s0);
+    ModelLibrary_InitLoadTable(0, s0);
     func_80071A40(s0, &D_82408BE0);
     func_82400020(&D_82409308);
     D_82407550 = func_80071AA0(s0, 0x36);

@@ -131,7 +131,7 @@ typedef struct unk_D_801281B0 {
 
 /* Function prototypes */
 s32 Ui_IsOnScreen(s16 x, s16 y);
-void func_8004EE30(u8 *arg0, const u8 *arg1);
+void Color_CopyRGB(u8 *arg0, const u8 *arg1);
 void func_8004EE94(void);
 void Ui_DrawMirroredTextureBorder(s32 x, s32 y, s32 width, s32 height, TextureRenderHeader *texture);
 void UiPanelNode_Draw(u8 *node, s32 x, s32 y);
@@ -147,7 +147,7 @@ void UiImageNode_SetAnimationCursor(void *arg0, u8 *arg1);
 void UiImageNode_PlayAnimation(u8 *arg0, s32 arg1);
 s32 UiAnimationCursor_NextFrame(u8 *cursor);
 s32 UiAnimationCursor_Step(u8 *cursor);
-s32 func_800506A4(u8 *arg0);
+s32 UiImageNode_IsAnimationOnLastFrame(u8 *arg0);
 void GbTower_AudioThread(s32 arg0);
 void GbTower_EmuThread(s32 arg0);
 u8 * GbTower_LoadPartyIcons(void);
@@ -156,7 +156,7 @@ void * GbTower_RecvExitMesg(void);
 void GbTower_Stop(void *arg0);
 
 
-void func_8004EC00(s32 arg0, s32 arg1);
+void UiNode_PushDrawOrigin(s32 arg0, s32 arg1);
 void UiNode_DrawChildren(void *arg0, s32 arg1, s32 arg2);
 void func_8004EE04(u8 *arg0, s32 arg1, s32 arg2);
 void UiImageNode_DrawUnscaled(u8 *node, s32 x, s32 y);

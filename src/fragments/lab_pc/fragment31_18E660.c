@@ -53,7 +53,7 @@ void StorageList_BuildPointers(s32 detect_marker) {
     for (index = 0, record = (u8 *)D_88A01C38, destination = (u8 **)D_88234750; index < (u16)D_882345F0; index++, record += 96) {
         if (detect_marker != 0 && D_882347C0 == 0) {
             eligible = mode != 0 ? func_880007B0(record + 8) : 1;
-            if (eligible != 0 && func_8006461C(record[40]) != 0) {
+            if (eligible != 0 && Pokemon_GetPokerusState(record[40]) != 0) {
                 D_882347C0 = 1;
             }
         }
@@ -243,7 +243,7 @@ s32 func_8821BA34(u16 arg0, void *arg1) {
                     state = D_882347C4->entries[*(s32 *)((u8 *)&D_88234758 + 24) - 3];
                     break;
                 }
-                result = func_80071CD0((s32)(state + 20), match - 1);
+                result = BitArray_Test((s32)(state + 20), match - 1);
             }
         }
         break;
@@ -263,8 +263,8 @@ s32 func_8821BA34(u16 arg0, void *arg1) {
     case 256:
         if (!(((u8 *)arg1)[30] & 1)) {
             switch (*(s32 *)((u8 *)&D_88234758 + 16)) {
-            case 1: result = func_8006461C(((u8 *)arg1)[32]) == 1; break;
-            case 2: result = func_8006461C(((u8 *)arg1)[32]) == 2; break;
+            case 1: result = Pokemon_GetPokerusState(((u8 *)arg1)[32]) == 1; break;
+            case 2: result = Pokemon_GetPokerusState(((u8 *)arg1)[32]) == 2; break;
             }
         }
         break;

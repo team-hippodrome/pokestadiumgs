@@ -82,7 +82,9 @@ s16 func_8006DE74(s16 *arg0, s32 arg1)
 void func_8006DE94(void) {
 }
 
-s16 func_8006DE9C(s16 *arg0, s32 arg1)
+/* Returns table D_8009EFE0 at vertex class index `arg0`[`arg1`] (the class 6 table of
+ * Model_GetVertexClass). Model_OffsetVertexHeightsByClass adds the full offset for 1, a quarter for 2. */
+s16 Model_GetVertexHeightMode(s16 *arg0, s32 arg1)
 {
   s16 new_var;
   s16 value = arg0[arg1];
@@ -93,7 +95,10 @@ s16 func_8006DE9C(s16 *arg0, s32 arg1)
 extern void guMtxXFMF(f32 (*arg0)[4], f32, f32, f32, f32 *, f32 *, f32 *);
 
 
-void func_8006DEBC(u8 *arg0, u8 *arg1, f32 (*arg2)[4]) {
+/* Builds the runtime vertices of soft-body model `arg0`: copies each Vtx (position transformed by
+ * `arg2` if given, normal, texcoords, alpha), sets initial positions from transforms `arg1`, and
+ * builds the vertex links and child-index offsets. Stadium 1 twin of the same name. */
+void Model_BuildVertexRuntimeData(u8 *arg0, u8 *arg1, f32 (*arg2)[4]) {
     s16 *temp_s2_2;
     ModelAnimVertex *temp_s6;
     S1_ModelSegment *temp_v0;
@@ -196,7 +201,7 @@ loop_16:
 
 
 extern VertexNormalCounter *D_80128C70;
-void func_8006DEBC(u8 *arg0, u8 *arg1, f32 (*arg2)[4]);
+void Model_BuildVertexRuntimeData(u8 *arg0, u8 *arg1, f32 (*arg2)[4]);
 /* Resolves the segment addresses of model arg0, its vertex normal counters arg1, transforms arg2,
  * segment descriptor arg3 and optional scale arg4, then sets the initial vertex positions and
  * builds the vertex links. */
@@ -216,22 +221,26 @@ void Model_Initialize(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4
     ((Model_8006FF80 *)arg0)->unk_00 = 1;
     ((Model_8006FF80 *)arg0)->modelSegment = (u32)&((Model_8006FF80 *)arg0)->unk_08;
     guScale(&D_80129038, scale, scale, scale);
-    func_8006DEBC(arg0, arg2, arg4);
+    Model_BuildVertexRuntimeData(arg0, arg2, arg4);
     Model_BuildTransformCommands(arg0);
 }
 
-void func_8006E2D0(void *arg0, void *arg1, void *arg2) {
-    func_8006DEBC(arg0, arg1, arg2);
+/* Rebuilds model `arg0`'s runtime vertices (Model_BuildVertexRuntimeData) and transform commands
+ * without the segment resolution done by Model_Initialize. */
+void Model_RebuildVertexData(void *arg0, void *arg1, void *arg2) {
+    Model_BuildVertexRuntimeData(arg0, arg1, arg2);
     Model_BuildTransformCommands(arg0);
 }
 
 extern VertexNormalCounter *D_80128C70;
-/* mkdraft:func_8006E2F8 begin */
+/* mkdraft:Model_ComputeVertexNormals begin */
 // Accumulates face normals over the segment's triangle list (indices mapped
 // through remap) into the per-vertex counters behind D_80128C70, then averages
 // each accumulated normal into the vertex color fields, scaled so a unit
 // normal maps to 120.
-void func_8006E2F8(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices)
+/* Accumulates triangle face normals (indices via the remap table) into the counters at
+ * D_80128C70 and stores each vertex's averaged normal in its color fields. */
+void Model_ComputeVertexNormals(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices)
 {
   s32 i;
   f32 x0;
@@ -344,7 +353,7 @@ void func_8006E2F8(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices)
   }
 
 }
-/* mkdraft:func_8006E2F8 end */
+/* mkdraft:Model_ComputeVertexNormals end */
 
 void func_8006E7DC(f32 (*arg0)[4], void *arg1) {
     f32 sp3C;
@@ -535,7 +544,9 @@ void Model_InitializeVertexPositionsWeighted(ModelSegmentAnimDesc *segment, f32 
     }
 }
 
-f32 func_8006EF04(f32 *arg0, f32 *arg1) {
+/* Returns the distance between the base positions (floats 3-5) of two vertex records, treating
+ * components under 0.0001 as 0. Rest-length input for the link spring updates. */
+f32 Model_GetVertexBaseDistance(f32 *arg0, f32 *arg1) {
     f32 x = arg0[3] - arg1[3];
     f32 y = arg0[4] - arg1[4];
     f32 z = arg0[5] - arg1[5];
@@ -570,7 +581,10 @@ void func_8006EFF0(f32 *src, f32 *dst, f32 totalTime, f32 elapsed, f32 stiffness
     dst[5] += dz * stiffness;
 }
 
-void func_8006F0A8(f32 *src, f32 *dst, f32 totalTime, f32 elapsed, f32 stiffness) {
+/* Spring correction like func_8006EFF0: moves `dst`'s base (floats 3-5) by (dst - src) *
+ * `stiffness` * (rest `totalTime` - distance `elapsed`) / distance, halved when stretched, and
+ * also applies it to the offset (floats 6-8). Used by func_8006F548. */
+void Model_ApplyLinkSpringWithOffset(f32 *src, f32 *dst, f32 totalTime, f32 elapsed, f32 stiffness) {
     f32 dx;
     f32 dy;
     f32 dz;
@@ -614,7 +628,7 @@ void func_8006F0A8(f32 *src, f32 *dst, f32 totalTime, f32 elapsed, f32 stiffness
 
 // Same code as Pokemon Stadium's Model_BuildTransformCommands (src/33FE0.c), with the
 // segment descriptor at 0x4 of the model and the vertex records at 0x40. GS measures
-// the blend distance between the records' positions (0x14) with func_8006EF04
+// the blend distance between the records' positions (0x14) with Model_GetVertexBaseDistance
 // instead of reading a vertex segment, and orders joints with func_8006DDE8.
 void Model_BuildTransformCommands(void *arg0) {
     // FAKE: pad1, pad2 and pad3 place i, count, sp64, sp60 and sp44 in the original's
@@ -671,7 +685,7 @@ void Model_BuildTransformCommands(void *arg0) {
                 temp_s4_2 = Model_GetVertexClass(temp_s3, temp_s0);
                 // FAKE: adding the index before the vertex array orders the addu operands like
                 // the original; diff score 20 without it.
-                weight = func_8006EF04((temp_s2 + vertices)->position, (temp_s0 + vertices)->position);
+                weight = Model_GetVertexBaseDistance((temp_s2 + vertices)->position, (temp_s0 + vertices)->position);
                 cmd = &mvtx->cmd;
                 mvtx++;
                 cmd->targetIndex = temp_s2;
@@ -724,7 +738,7 @@ void func_8006F438(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices, voi
         if ((enableTo != 0) || (enableFrom != 0)) {
             posA = (f32 *)&a->position;
             posB = (f32 *)&b->position;
-            func_8006EFF0(posA, posB, weight, func_8006EF04(posA, posB), deltaTime);
+            func_8006EFF0(posA, posB, weight, Model_GetVertexBaseDistance(posA, posB), deltaTime);
         }
     }
 }
@@ -765,7 +779,7 @@ void func_8006F548(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices, voi
         if ((enableTo != 0) || (enableFrom != 0)) {
             posA = (f32 *)&a->position;
             posB = (f32 *)&b->position;
-            func_8006F0A8(posA, posB, weight, func_8006EF04(posA, posB), deltaTime);
+            Model_ApplyLinkSpringWithOffset(posA, posB, weight, Model_GetVertexBaseDistance(posA, posB), deltaTime);
         }
     }
 }
@@ -810,7 +824,7 @@ void Model_OffsetVertexHeightsByClass(ModelSegmentAnimDesc *segment, ModelAnimVe
     vertex = vertices;
     for (i = 0; i < count; i++) {
         if ((Model_GetVertexClass(indexTable, i) != 0) && (i == *remap)) {
-            type = func_8006DE9C(indexTable, i);
+            type = Model_GetVertexHeightMode(indexTable, i);
             position = &vertex->position;
             switch (type) {
                 case 1:
@@ -845,7 +859,7 @@ void Model_RaiseTopVerticesFixed(ModelSegmentAnimDesc *segment, ModelAnimVertex 
     vertex = vertices;
     for (i = 0; i < count; i++) {
         if ((Model_GetVertexClass(indexTable, i) != 0) && (i == *remap)) {
-            type = func_8006DE9C(indexTable, i);
+            type = Model_GetVertexHeightMode(indexTable, i);
             position = &vertex->position;
             switch (type) {
                 case 1:
@@ -944,30 +958,30 @@ void Model_UpdateVertexPositions(void *arg0, f32 (*arg1)[4]) {
     case 3:
         Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_OffsetVertexHeights((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), -10.0f);
-        func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_ComputeVertexNormals(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         func_8006F438(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), arg0, 0.7f);
         break;
     case 4:
         Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_OffsetVertexHeights((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), -10.0f);
-        func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_ComputeVertexNormals(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         break;
     case 13:
         Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_ComputeVertexNormals(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         break;
     case 12:
         Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_OffsetVertexHeights((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), -10.0f);
-        func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_ComputeVertexNormals(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         func_8006F438(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), arg0, 0.7f);
         break;
     case 14:
         Model_InitializeVertexPositionsWeighted(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_ComputeVertexNormals(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         func_8006F438(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), arg0, 0.7f);
         break;
@@ -985,23 +999,23 @@ void Model_UpdateVertexPositions(void *arg0, f32 (*arg1)[4]) {
         break;
     case 1:
         Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_ComputeVertexNormals(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         break;
     case 2:
         Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_OffsetVertexHeights((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), -10.0f);
-        func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_ComputeVertexNormals(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         break;
     case 5:
         Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_ComputeVertexNormals(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         break;
     case 6:
         Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_ComputeVertexNormals(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         break;
     default:
@@ -1093,7 +1107,7 @@ extern s16 D_80129078;
 void func_8007074C(void *arg0)
 {
   Model_8006FF80 *new_var;
-  unk_func_8007074C_state *state = (unk_func_8007074C_state *)func_8003F54C(arg0);
+  unk_func_8007074C_state *state = (unk_func_8007074C_state *)ModelAnim_GetAnimatedModelState(arg0);
   s16 *result;
   if (state != 0)
   {
@@ -1121,7 +1135,7 @@ extern void func_81003F44(void);
 /* Geo node callback: starts a new animation frame for the animated model texture (counts frames,
  * notes whether the global frame counter moved) and runs the fragment's step function func_81003F44. */
 void ModelRenderer_AdvanceFrame(void *arg0) {
-    u16 *state = func_8003F54C(arg0);
+    u16 *state = ModelAnim_GetAnimatedModelState(arg0);
 
     if ((state != NULL) && (((unk_func_8007074C_arg0 *)arg0)->unk_1A != 0xDB)) {
         state[0] = 0;
@@ -1147,7 +1161,7 @@ void ModelRenderer_UpdateModel(void) {
     Model_8006FF80 *entry;
     f32 scaleMtx[4][4];
 
-    state = (unk_func_8007074C_state *)func_8003F54C((void *)D_8009491C);
+    state = (unk_func_8007074C_state *)ModelAnim_GetAnimatedModelState((void *)D_8009491C);
     if (state != NULL) {
         entry = state->unk_0C[state->unk_00];
         MtxF_Copy(D_80129120[0], GeoRender_GetRelativeMatrix(0));
@@ -1172,7 +1186,7 @@ Gfx *ModelRenderer_Draw(Gfx *arg0) {
     s32 matrix;
     Gfx *gfx;
 
-    state = (s16 *)func_8003F54C((void *)D_8009491C);
+    state = (s16 *)ModelAnim_GetAnimatedModelState((void *)D_8009491C);
     if (state == NULL) {
         return arg0;
     }
@@ -1280,7 +1294,9 @@ void MtxF_TransposeRotation(f32 *arg0, f32 *arg1) {
     arg0[15] = 1.0f;
 }
 
-void func_80070F30(f32 *arg0, f32 *arg1) {
+/* Stores the lengths of the first three rows of 4x4 float matrix `arg0` (its X, Y, Z scale) in
+ * `arg1`[0..2]. Used by func_80070FDC. */
+void MtxF_GetScale(f32 *arg0, f32 *arg1) {
     f32 x0 = arg0[0];
     f32 y0 = arg0[1];
     f32 z0 = arg0[2];
@@ -1304,7 +1320,7 @@ void func_80070FDC(f32 arg0[4][4]) {
     f32 scaleMtx[4][4];
     f32 scale[3];
 
-    func_80070F30((f32 *)arg0, scale);
+    MtxF_GetScale((f32 *)arg0, scale);
     guScaleF(scaleMtx, scale[0], scale[1], scale[2]);
     guMtxXFMF(arg0, 0.0f, 0.0f, 0.0f, &x, &y, &z);
     guTranslateF(translateMtx, x, y, z);
@@ -1324,6 +1340,8 @@ void Gfx_SetCombineMode(Gfx* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
 void func_800711A8(void) {
 }
 
+/* Stub that returns 0. DoubleTextureTrail_DrawAll scrolls the trail textures only while it
+ * returns 0. */
 s32 func_800711B0(void) { return 0; }
 
 void func_800711B8(s32 arg0)

@@ -24,7 +24,7 @@ void func_88700020(s32 x, s32 y, s32 character) {
     text[1] = 0;
     width = Font_MeasureString(4, 0, text);
     x += (16 - width) >> 1;
-    func_80049628(x, y, character);
+    Font_DrawChar(x, y, character);
 }
 
 
@@ -144,7 +144,7 @@ void func_88700364(u32 mode, u8 *output, u32 callback) {
         D_88701E00->invalid_sound = 73;
         D_88701E00->confirm_sound = 98;
     }
-    switch (func_8003514C()) {
+    switch (Game_GetLanguageMode()) {
     case 1:
         D_88701E00->keyboard_y = 127;
         D_88701E00->keyboard_rows = 7;

@@ -26,7 +26,7 @@ u8 *fragment38_main(void) {
 extern s32 func_8004C4B0(s32);
 extern void func_88004FF0(s32);
 extern ModelPreviewState *ModelPreview_Create(void *,s32,s32);
-extern s32 func_80042D74(u8 *,s32);
+extern s32 ModelPreview_SetBackgroundCallback(u8 *,s32);
 extern void func_88005714(void *);
 
 void LabPC_InitEvolutionView(void) {
@@ -43,7 +43,7 @@ void LabPC_InitEvolutionView(void) {
     D_88904190->unk_15A = (s32)((245760.0f / (f32)Display_GetRefreshRate()) + (0.0f < 245760.0f / (f32)Display_GetRefreshRate() ? 0.5f : -0.5f));
     D_88904190->unk_60 = ModelPreview_Create(D_80128C64, 208, 141);
     *(u16 *)D_88904190->unk_60 &= 0xFFFD;
-    func_80042D74(((u8 *)D_88904190->unk_60), (s32)func_88005714);
+    ModelPreview_SetBackgroundCallback(((u8 *)D_88904190->unk_60), (s32)func_88005714);
 }
 
 void func_88900494(void) {
@@ -555,7 +555,7 @@ void func_88901A24(void) {
     func_800088DC();
     GW(0xDE000000, (u32)D_80094E38);
     Texture_LoadBlock(D_8800ECC4);
-    func_8004D27C(D_8800ECC0, 0x80, 1);
+    Texture_LoadMultiBlock(D_8800ECC0, 0x80, 1);
     func_88002C2C(((u8 *)D_88904190)[0x129], ((u8 *)D_88904190)[0x12A], ((u8 *)D_88904190)[0x12B]);
     if (flag != 0) {
         GfxRect_DrawTextured(PX(0xA4), PY(0x97), 0x16B, 0xA7, 0, 0, (s32)((1024.0f * (f32)Texture_GetWidth(D_8800ECC4)) / 363.0f + (0.0f < (((f32)Texture_GetWidth(D_8800ECC4) * 1024.0f) / 363.0f) ? 0.5f : -0.5f)), 0, 0);
@@ -579,7 +579,7 @@ void func_88901A24(void) {
     }
     func_88002CB8(PX(0x9F), PY(0x142), 0x178, 0x7F);
     if (flag != 0) {
-        func_8004D27C(D_8800ECC8, 0x100, 2);
+        Texture_LoadMultiBlock(D_8800ECC8, 0x100, 2);
         GW(0xE7000000, 0);
         GW(0xFB000000, -1);
         func_88002EC0(PX(0xEE), PY(0xA1), 0xD6, 0x93, 3);
@@ -714,7 +714,7 @@ extern void *BinArchive_Open();
 // 2/4/7 through the table lookups func_8890311C and func_889031EC, and
 // 3/5/6 through the fire/water/leaf stone checks. The resulting species is
 // stored at D_88904190->unk_134; when it is nonzero the function pushes the
-// 'EXCL' main-pool state, opens the archive func_800356CC(0) returns, and
+// 'EXCL' main-pool state, opens the archive RomTable_GetArchiveAddress(0) returns, and
 // copies byte 0x13B0 of the entry BinArchive_GetFile selects with species - 1
 // into D_88904190[0x135] before popping the state again.
 void func_88902624(s32 mode, u8 *pokemon, s8 level) {
@@ -749,7 +749,7 @@ void func_88902624(s32 mode, u8 *pokemon, s8 level) {
     }
     if (D_88904190->unk_134 != 0) {
         main_pool_push_state(0x4558434C);
-        record = (ResourceRecord *)func_800356CC(0);
+        record = (ResourceRecord *)RomTable_GetArchiveAddress(0);
         record = (ResourceRecord *)BinArchive_Open(record, 0, 1, 1);
         ((u8 *)D_88904190)[0x135] = ((u8 *)BinArchive_GetFile(record, D_88904190->unk_134 - 1))[0x13B0];
         main_pool_pop_state(0x4558434C);

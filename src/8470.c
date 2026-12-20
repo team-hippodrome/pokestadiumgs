@@ -225,7 +225,9 @@ StageContextRecord *StageContext_Allocate(s8 resolution, s8 mode, s8 imageCount,
 }
 
 
-s32 func_80008494(void) {
+/* Returns the current stage context D_800D0554 (set by StageContext_Activate), 0 when none is active.
+ * UiPanelNode_Draw and func_80035424 read its fields. */
+s32 StageContext_GetCurrent(void) {
     return D_800D0554;
 }
 
@@ -257,7 +259,7 @@ extern void Display_ClearFramebufferLine(u16);
  * Stadium 1's StageContext_Activate. */
 void StageContext_Activate(s32 arg0) {
     D_800D0554 = arg0;
-    func_8003539C();
+    Audio_UpdateFrame();
     Display_QueueFramebufferRequest(0);
     Display_WaitForCompletion();
     ((StageContextRecord *)(u32)D_800D0554)->status = func_80002014();
@@ -271,7 +273,7 @@ void StageContext_Deactivate(void) {
     if (D_800D0554 != 0) {
         StageLoader_FillFrame();
         StageLoader_BeginFrame();
-        func_8003539C();
+        Audio_UpdateFrame();
         Display_QueueFramebufferRequest((s32)&D_800D0540);
         Display_WaitForCompletion();
         ((StageContextRecord *)(u32)D_800D0554)->status = func_80002014();
@@ -298,7 +300,7 @@ void StageLoader_EmitSegments(void) { func_80002178(&D_800D0510); }
  * Returns the stage's display status. Same as Stadium 1's BgStage_AdvanceFrame. */
 s32 BgStage_AdvanceFrame(void) {
     StageLoader_BeginFrame();
-    func_8003539C();
+    Audio_UpdateFrame();
     Display_QueueFramebufferRequest((s32)&D_800D0540);
     Display_WaitForCompletion();
     ((StageContextRecord *)(u32)D_800D0554)->status = func_80002014();
@@ -314,7 +316,7 @@ void StageLoader_RunFrames(s32 frames) {
         request = &D_800D0540;
         StageLoader_FillFrame();
         StageLoader_BeginFrame();
-        func_8003539C();
+        Audio_UpdateFrame();
         Display_QueueFramebufferRequest((s32)request);
         Display_WaitForCompletion();
         ((StageContextRecord *)(u32)D_800D0554)->status = func_80002014();

@@ -332,26 +332,31 @@ void Audio_PlaySoundWithKind(u16 arg0, u8 arg1) {
 }
 
 void func_800277C4(u16 resource_id, u8 mode) {
-    func_8002781C(resource_id, mode);
+    Audio_PlaySoundForPlayer(resource_id, mode);
 }
 
-void func_800277F0(u16 resource_id, void *context) {
-    func_8002781C(resource_id, 0, context);
+/* Plays sound `resource_id` through Audio_PlaySoundForPlayer with channel offset 0 and sound
+ * resource `context` (minigames pass a per-player block, e.g. Furret's metadata + 0x38). */
+void Audio_PlaySoundWithResource(u16 resource_id, void *context) {
+    Audio_PlaySoundForPlayer(resource_id, 0, context);
 }
 
 extern void func_80027BD4(u16, u8, ResourceContext_80027774 *); /* linker alias of Audio_BuildAndDispatchSoundEvent; u8 2nd param = in-place narrowing */
 
-/* include/229E0.h declares func_8002781C variadic so func_800277C4's
+/* include/229E0.h declares Audio_PlaySoundForPlayer variadic so func_800277C4's
  * two-argument call leaves a2 untouched (retail does the same). IDO accepts
  * this fixed three-parameter definition under that variadic prototype; gcc
  * does not, so the host syntax check sees the function under another name.
- * Nothing in this file calls func_8002781C after this definition. */
+ * Nothing in this file calls Audio_PlaySoundForPlayer after this definition. */
 #ifdef CC_CHECK
-#define func_8002781C func_8002781C_cc_check
+#define Audio_PlaySoundForPlayer func_8002781C_cc_check
 #endif
 
 
-void func_8002781C(u16 arg0, u8 arg1, void *arg2) {
+/* Plays sound `arg0` with resource `arg2` and channel offset `arg1` (player index, clamped to 3),
+ * which Audio_BuildAndDispatchSoundEvent uses to shift the sound's channel mask. Engine ids
+ * 0xFFF/0xFFE/0xFFD start/stop/restart the engine like Audio_HandleEngineCommand. */
+void Audio_PlaySoundForPlayer(u16 arg0, u8 arg1, void *arg2) {
     AudioChannelEvent event;
 
     event.resource = arg2;
@@ -361,10 +366,10 @@ void func_8002781C(u16 arg0, u8 arg1, void *arg2) {
             Audio_StartSoundEngine();
             return;
         case 0xFFE:
-            func_80027F4C();
+            Audio_StopSoundEngine();
             return;
         case 0xFFD:
-            func_80027F4C();
+            Audio_StopSoundEngine();
             Audio_StartSoundEngine();
             return;
         default:
@@ -542,10 +547,10 @@ void Audio_HandleEngineCommand(u16 arg0) {
             Audio_StartSoundEngine();
             return;
         case 0xFFE:
-            func_80027F4C();
+            Audio_StopSoundEngine();
             return;
         case 0xFFD:
-            func_80027F4C();
+            Audio_StopSoundEngine();
             Audio_StartSoundEngine();
             return;
         default:
@@ -553,7 +558,10 @@ void Audio_HandleEngineCommand(u16 arg0) {
     }
 }
 
-void func_80027F4C(void) {
+/* Stops the sound effect engine: fades sequence player 2 out over 20 frames (command 0x83),
+ * resets the slots with Audio_ResetSoundSlots and clears the engine-running flag D_80090BB0.
+ * Counterpart of Audio_StartSoundEngine (id 0xFFE in Audio_HandleEngineCommand). */
+void Audio_StopSoundEngine(void) {
     AudioThread_QueueCmdS32(0x83020000U, 0x14);
     Audio_ResetSoundSlots();
     D_80090BB0 = 0;
@@ -572,7 +580,9 @@ void func_80028014(void) {
     AudioThread_QueueCmdS32(0xF1000000U, 0);
 }
 
-s32 func_8002806C(void) {
+/* Returns the sequence id field (unk_04) of sequence player 0 minus 0x27, or 0 when the player
+ * is not enabled. The Pokemon Quiz fragment compares the result with 0x48. */
+s32 Audio_GetCurrentBgmId(void) {
     s32 result;
 
     result = gAudioContext.seqPlayerRecords[0].unk_04 - 0x27;
@@ -582,21 +592,30 @@ s32 func_8002806C(void) {
     return result;
 }
 
-void func_8002809C(void) {
+/* Queues audio command 0xF2 for sequence player 0, clearing its muted flag (the counterpart of
+ * the 0xF1 mute that func_80028014 queues). */
+void Audio_UnmuteMusic(void) {
     AudioThread_QueueCmdS32(0xF2000000, 0);
 }
 
-void func_800280C0(void) {
+/* Stops the sound effect engine (id 0xFFE) and queues command 0x4B to fade sequence player 0
+ * to 0% volume in one frame; the previous volume is kept for Audio_ResumeSfxAndMusic. */
+void Audio_SuspendSfxAndMusic(void) {
     Audio_HandleEngineCommand(0xFFE);
     AudioThread_QueueCmdS32(0x4B000000U, 1);
 }
 
-void func_800280EC(void) {
+/* Restarts the sound effect engine (id 0xFFF) and queues command 0x4C to restore sequence player
+ * 0's volume saved by Audio_SuspendSfxAndMusic (0x4B). */
+void Audio_ResumeSfxAndMusic(void) {
     Audio_HandleEngineCommand(0xFFF);
     AudioThread_QueueCmdS32(0x4C000000U, 1);
 }
 
-void func_80028118(u8 arg0) {
+/* Sets the pending request D_80090BB4 to `arg0` + 1. Audio_UpdateRampRequest consumes it each
+ * frame and steps command 0x49 (sequence tempo) upward; minigame countdowns call this
+ * (StageCountdown_UpdateAndCheckExit). */
+void Audio_RequestTempoRamp(u8 arg0) {
     D_80090BB4 = arg0 + 1;
 }
 

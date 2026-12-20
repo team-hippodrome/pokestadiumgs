@@ -64,7 +64,7 @@ typedef struct unk_D_800CD020 {
 
 
 /* Function prototypes */
-void func_80001684(void *arg0, void *arg1, s32 arg2);
+void DisplayTask_Submit(void *arg0, void *arg1, s32 arg2);
 void Vi_SelectMode(s8 arg0, s8 arg1);
 void DisplayWorker_SetBufferConfig(unk_func_80001FA8 *req);
 s32 DisplayWorker_ProcessFrame(void);
@@ -85,11 +85,11 @@ void Display_ApplyPendingVideoMode(void);
 s32 Display_IsFrameReady(void);
 void Display_EnableBlackout(void);
 void func_80002084(void);
-f32 func_80002090(void);
+f32 Display_GetViYScale(void);
 
 
 void DisplayWorker_ThreadMain(UNUSED void *arg0);
-s32 func_80001CDC(s32 arg0);
-void func_80001FA8(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6, s32 arg7);
+s32 Display_IsTvTypeSupported(s32 arg0);
+void Display_SetBufferConfig(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6, s32 arg7);
 
 #endif // _DP_INTRO_H_

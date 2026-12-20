@@ -20,7 +20,7 @@
 s32 func_8AF244D0();
 
 s32 func_8AF00020(void) {
-    if (func_8003514C() == 0) {
+    if (Game_GetLanguageMode() == 0) {
         return 1;
     }
     if ((D_8AF2BE8A & 0x100) && (func_8AF244D0() != 0)) {

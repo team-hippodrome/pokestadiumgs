@@ -59,8 +59,8 @@ void Audio_PlayObjectSound(u16 arg0, u8 arg1);
 void Audio_PlaySoundWithKind(u16 arg0, u8 arg1);
 void func_800277C4(u16 resource_id, u8 mode);
 void func_80028014(void);
-s32 func_8002806C(void);
-void func_8002809C(void);
-void func_800280C0(void);
+s32 Audio_GetCurrentBgmId(void);
+void Audio_UnmuteMusic(void);
+void Audio_SuspendSfxAndMusic(void);
 
 #endif // _27590_H_

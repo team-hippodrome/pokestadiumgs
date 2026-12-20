@@ -61,7 +61,7 @@ void func_800260C0(s32 kind, s32 category, s32 request) {
                 D_80090BA0 = D_80090B6C;
             }
             Announcer_SetActive(entry->third);
-            func_8002A7A8(category, request);
+            Announcer_SetBattleCategory(category, request);
             D_80090B94 = category;
             D_80090B98 = request;
             break;
@@ -299,7 +299,10 @@ s32 Audio_GetEventConfigIndex(s32 category, u32 request) {
     return -1;
 }
 
-void func_80026938(u16 arg0) {
+/* Looks up stage arg0 (values >= 0x1E use 0xE) in D_80090B3C and stores that D_80090AD0 entry's audio heap group
+ * in D_80090B70 and its second byte in D_80090B6C. func_800260C0 (mode 8, battle) uses them instead of the
+ * rules-based entry. The battle drivers call it with BattleSetup_GetStage() before Audio_SetModeBlocking(8, ...). */
+void Audio_SelectStageAudioConfig(u16 arg0) {
     s32 index;
     Color_80026938 *entry;
 

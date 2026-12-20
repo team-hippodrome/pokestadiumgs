@@ -825,7 +825,7 @@ extern s32 main_pool_get_available(void);
 extern s32 ModelLibrary_Load(s32);
 extern u8 *ModelLibrary_BuildModel(s32, s32, s32);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
-extern void *func_8004DFEC(s32, s32, Fragment51InitTint);
+extern void *ModelLibrary_BuildFirstTintedModel(s32, s32, Fragment51InitTint);
 extern Fragment51InitTint func_87F0AD50(s32, s32, s32);
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
@@ -874,12 +874,12 @@ void Fragment51_InitScene(void) {
         ModelLibrary_Load(218);
         pool = MainPool_AllocState(main_pool_get_available(), 0);
         tint = func_87F0AD50((s32)((Fragment51InitContext *)D_863075D8)->game_context, 4, i);
-        ((Fragment51InitContext *)D_863075D8)->player_resources[i][0] = func_8004DFEC((s32)pool, 218, tint);
+        ((Fragment51InitContext *)D_863075D8)->player_resources[i][0] = ModelLibrary_BuildFirstTintedModel((s32)pool, 218, tint);
         MainPool_FinalizeAllocation(pool);
         ModelLibrary_Load(129);
         pool = MainPool_AllocState(main_pool_get_available(), 0);
         tint = func_87F0AD50((s32)((Fragment51InitContext *)D_863075D8)->game_context, 4, i);
-        ((Fragment51InitContext *)D_863075D8)->player_resources[i][1] = func_8004DFEC((s32)pool, 129, tint);
+        ((Fragment51InitContext *)D_863075D8)->player_resources[i][1] = ModelLibrary_BuildFirstTintedModel((s32)pool, 129, tint);
         MainPool_FinalizeAllocation(pool);
     }
     func_87F01870(((Fragment51InitContext *)D_863075D8)->game_context);
@@ -1251,10 +1251,10 @@ extern void func_86302404();
 extern void Fragment51_UpdateSpawnCount();
 extern void Fragment51_UpdateRoundProgress();
 s32 Display_GetRefreshRate(void);
-void func_80028118(u8 arg0);
+void Audio_RequestTempoRamp(u8 arg0);
 void func_8630352C(void) {
     if ((D_863075D8->unk_8F30) < ((Display_GetRefreshRate() >> 1) * 0x1E)) {
-        func_80028118(6U);
+        Audio_RequestTempoRamp(6U);
     }
     Fragment51_UpdateSpawnCount();
     func_86302404();

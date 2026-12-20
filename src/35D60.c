@@ -41,7 +41,9 @@ void Thread4_CreateThread(void) {
     osStartThread(&D_80122B20);
 }
 
-void func_8003539C(void) {
+/* Runs one audio frame update (func_80021BBC: sound events, deferred sounds, command queue, move-sound fade timer,
+ * then AudioThread_ScheduleProcessCmds). Called by Audio_SetModeBlocking and by every 8470.c frame advance. */
+void Audio_UpdateFrame(void) {
     func_80021BBC();
 }
 
@@ -62,7 +64,7 @@ s32 Audio_WaitForPendingTasks(void) {
 
 void func_80035424(s32 arg0) {
     s32 value = arg0;
-    void *entry = func_80008494();
+    void *entry = StageContext_GetCurrent();
     if (entry != 0) {
         value = arg0;
         value *= ((unk_func_80035424 *)entry)->unk_10;
@@ -95,7 +97,7 @@ s32 Audio_SetModeBlocking(s32 mode, s32 arg1, s32 arg2) {
         changed = 1;
         do {
             tick = *(volatile s32 *)&D_8009486C;
-            func_8003539C();
+            Audio_UpdateFrame();
             while (tick == *(volatile s32 *)&D_8009486C) {
             }
         } while (Audio_GetPlayingNoteCount() != 0);

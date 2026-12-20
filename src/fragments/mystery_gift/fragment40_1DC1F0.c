@@ -630,19 +630,19 @@ void func_88B01438(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5) {
 /* mkdraft:func_88B01824 begin */
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern s32 Texture_LoadBlock(u8 *);
-extern s32 func_8004D27C(u8 *, s32, s32);
+extern s32 Texture_LoadMultiBlock(u8 *, s32, s32);
 
 // Draws a 24-pixel frame around the rectangle at (x, y) with the given width and height:
 // a 24x24 corner from tile 0, then left, top, right and bottom strips from tiles 1-3.
-// func_8004D27C uploads archive 336's entries 0-3 as those tiles; the left strip's t and
+// Texture_LoadMultiBlock uploads archive 336's entries 0-3 as those tiles; the left strip's t and
 // the top and bottom strips' s start at 1536 minus 32 per pixel of height or width.
 
 
 void func_88B01824(s32 x, s32 y, s32 width, s32 height) {
     Texture_LoadBlock(ResourceManager_GetTexture(336, 1));
-    func_8004D27C(ResourceManager_GetTexture(336, 0), 128, 1);
-    func_8004D27C(ResourceManager_GetTexture(336, 3), 256, 2);
-    func_8004D27C(ResourceManager_GetTexture(336, 2), 384, 3);
+    Texture_LoadMultiBlock(ResourceManager_GetTexture(336, 0), 128, 1);
+    Texture_LoadMultiBlock(ResourceManager_GetTexture(336, 3), 256, 2);
+    Texture_LoadMultiBlock(ResourceManager_GetTexture(336, 2), 384, 3);
     GfxRect_DrawTextured((s16)x, (s16)y, 24, 24, 0, 0, 0x400, 0x400, 0);
     GfxRect_DrawTexturedTile(x, (s16)(y + 24), 24, (s16)(height - 24), 0,
                   (-height << 5) + 1536, 0x400, 0x400, 0, 1);
@@ -918,7 +918,7 @@ after_timers:
     gSPDisplayList(D_800D0510++, D_80094E38);
     Texture_Draw(515, 92, ResourceManager_GetTexture(449, 0), 0, 0);
     if (arg0 != 0) {
-        func_8004B35C(*(s16 *)(R2_S + 0xC), *(s16 *)(R2_S + 0xE), *(u16 *)(R2_S + 0x10), *(u16 *)(R2_S + 0x12),
+        Ui_DrawMirroredTextureFrame(*(s16 *)(R2_S + 0xC), *(s16 *)(R2_S + 0xE), *(u16 *)(R2_S + 0x10), *(u16 *)(R2_S + 0x12),
                       ResourceManager_GetTexture(452, 0));
         func_88B01824(*(s16 *)(R2_S + 0x14), *(s16 *)(R2_S + 0x16), *(u16 *)(R2_S + 0x18), *(u16 *)(R2_S + 0x1A));
     }
@@ -1232,7 +1232,7 @@ s32 func_88B041C4(u8 *arg0) {
         value = *(u8 *)(*(s16 *)(arg0 + 0x204) + *(u8 **)arg0);
         *(u8 *)(arg0 + *(s16 *)(arg0 + 0x204) + 4) = value;
         *(s16 *)(arg0 + 0x204) += 1;
-        if (value >= 0x80 && func_8003514C() == 0) {
+        if (value >= 0x80 && Game_GetLanguageMode() == 0) {
             *(s8 *)(arg0 + *(s16 *)(arg0 + 0x204) + 4) = *(s8 *)(*(s16 *)(arg0 + 0x204) + *(u8 **)arg0);
             *(s16 *)(arg0 + 0x204) += 1;
         } else if (value == 0x3C) {

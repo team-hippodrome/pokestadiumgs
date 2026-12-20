@@ -205,7 +205,7 @@ void func_800684F0(void) {
                 context->unk_1C->unk_9C1 = 0;
             }
             state = 8;
-            func_80026938((u16) BattleSetup_GetStage());
+            Audio_SelectStageAudioConfig((u16) BattleSetup_GetStage());
             Audio_SetModeBlocking(8, func_8006A51C(BattleSetup_GetRules()), 0xB);
             func_800355E4(0x5A);
             fragment_a = (((u32)D_81100000 & 0x0FF00000) >> 20) - 16;

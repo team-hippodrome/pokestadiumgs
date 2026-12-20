@@ -52,7 +52,7 @@ typedef struct UnkCAE0 {
 
 /* Function prototypes */
 s32 GymLeaderCastle_RunClearScene(u8 *arg0);
-void func_800675A0(Func800675A0Dest *arg0, Func800675A0Source *arg1);
+void MoveRelearner_BuildSceneArgs(Func800675A0Dest *arg0, Func800675A0Source *arg1);
 void GymLeaderCastle_RunMoveRelearner(void *arg0);
 s32 func_800678CC(s32 arg0);
 void func_80067AE0(s32 arg0, s32 *arg1, s32 *arg2);
