@@ -85,7 +85,7 @@ u8 *func_87F03F38(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
 
     obj = func_87F025B8(arg0, NULL);
     if (obj != NULL) {
-        func_80037E3C(obj + 0x24, func_87F03D9C, obj);
+        GeoNode_SetCallback(obj + 0x24, func_87F03D9C, obj);
         func_8003F1DC(obj + 0x24);
         func_8003F114(obj + 0x24, 0, -1, *(s32 *)(arg0 + 0x1C));
         sub = *(u8 **)(obj + 0x20);

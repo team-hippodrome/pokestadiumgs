@@ -77,7 +77,7 @@ s32 func_87F03730(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
 }
 
 extern void *func_87F025B8(void *, void *);
-extern void func_80037E3C(void *, s32 (*)(s32, u8 *), void *);
+extern void GeoNode_SetCallback(void *, s32 (*)(s32, u8 *), void *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 u8 *func_87F03884(u8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4,
@@ -87,7 +87,7 @@ u8 *func_87F03884(u8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4,
 
     object = func_87F025B8(arg0, NULL);
     if (object != NULL) {
-        func_80037E3C(object + 36, func_87F03730, object);
+        GeoNode_SetCallback(object + 36, func_87F03730, object);
         func_8003F1DC(object + 36);
         switch (arg1) {
         case 0:

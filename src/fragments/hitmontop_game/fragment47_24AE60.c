@@ -29,7 +29,7 @@ s32 func_86004840(s32 arg0, void *arg1) {
     c = __cosf((f32)((D_8600D850 * D_8600DFE0) / D_8600D858));
     k = *(f64 *)(D_8600DE30 + 0x1C0);
     b = *(f64 *)(D_8600DE30 + 0x1B8);
-    func_80038E14(arg1, 0, (f32)(b + (f64)s * k),
+    GeoCamera_SetEyeAtUp(arg1, 0, (f32)(b + (f64)s * k),
                   (f32)((f64)c * k), 0.0f,
                   (f32)b, 0.0f, 0);
     GeoCamera_SetPerspective(arg1, (f32)D_8600DFD8, 64.0f, 32768.0f);

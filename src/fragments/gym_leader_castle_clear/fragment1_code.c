@@ -80,7 +80,7 @@ void func_83500020(s32 arg0, s32 arg1) {
 }
 
 s32 func_83500124(s32 arg0, s32 arg1) {
-    func_80038E14(arg1, 0, 0.0f, D_80088E50[D_83503C20 >> 4] * 1700.0f, 0.0f, 0.0f, 0.0f, 0);
+    GeoCamera_SetEyeAtUp(arg1, 0, 0.0f, D_80088E50[D_83503C20 >> 4] * 1700.0f, 0.0f, 0.0f, 0.0f, 0);
     return 0;
 }
 extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);

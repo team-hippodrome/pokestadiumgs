@@ -88,12 +88,12 @@ void *D_8690E19C[13] = {
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
-extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
+extern void GeoCamera_SetEyeAtUp(void *, f32, f32, f32, f32, f32, f32, u16);
 
 s32 GeoCallback_InitCamera(s32 arg0, void *arg1) {
     s16 pad;
     GeoCamera_SetPerspective(arg1, D_8690EB48, 100.0f, 12800.0f);
-    func_80038E14(arg1, 0, (__sinf(D_8690EB40) * D_8690EB3C) + 400.0f + D_8690EB44, __cosf(D_8690EB40) * D_8690EB3C, 0.0f, D_8690EB44, 0.0f, 0);
+    GeoCamera_SetEyeAtUp(arg1, 0, (__sinf(D_8690EB40) * D_8690EB3C) + 400.0f + D_8690EB44, __cosf(D_8690EB40) * D_8690EB3C, 0.0f, D_8690EB44, 0.0f, 0);
     return 1;
 }
 /* mkdraft:GeoCallback_InitCamera end */
@@ -343,7 +343,7 @@ extern s32 ResourceManager_LoadTextureFile(s32);
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern s32 func_87F08E3C(s32, s32);
 extern s32 func_87F08DF8(s32, f32, f32, s32);
-extern void func_80037E3C(u8 *, void *, s32);
+extern void GeoNode_SetCallback(u8 *, void *, s32);
 extern void func_8003F3BC(u8 *, s32);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
 extern void func_8003EF60(u8 *);
@@ -541,7 +541,7 @@ void func_8690073C(void) {
     for (i = 0; i < 4; i++) {
         m =&D_86919D00[i];
         func_8003F018(m);
-        func_80037E3C(m, func_869004AC, i);
+        GeoNode_SetCallback(m, func_869004AC, i);
         *(f32 *)(m + 0x24) = 0.0f;
         *(f32 *)(m + 0x28) = 0.0f;
         *(f32 *)(m + 0x2C) = 0.0f;
@@ -594,7 +594,7 @@ void func_8690073C(void) {
     }
     for (i = 0; i < 4; i++) {
         func_8003F018((u8 *)D_869195E0 + i * 0x168);
-        func_80037E3C((u8 *)D_869195E0 + i * 0x168, func_86900698, i);
+        GeoNode_SetCallback((u8 *)D_869195E0 + i * 0x168, func_86900698, i);
         *(f32 *)((u8 *)D_869195E0 + i * 0x168 + 0x30) = 0.075f;
         *(f32 *)((u8 *)D_869195E0 + i * 0x168 + 0x34) = 0.075f;
         *(f32 *)((u8 *)D_869195E0 + i * 0x168 + 0x38) = 0.075f;

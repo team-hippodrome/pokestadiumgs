@@ -125,7 +125,7 @@ void func_8003FDD0(void) {
     S1_unk_D_800ABE00_cmd8 *cmd = (S1_unk_D_800ABE00_cmd8 *)(u32)D_80126520;
     S1_GraphNode *node = (S1_GraphNode *)D_80126498[D_80126518];
     if (node != NULL) {
-        func_80037E3C(node, cmd->callback, cmd->callbackData);
+        GeoNode_SetCallback(node, cmd->callback, cmd->callbackData);
     }
     D_80126520 += sizeof(S1_unk_D_800ABE00_cmd8);
 }
@@ -190,7 +190,7 @@ void geo_layout_cmd_create_ortho(void) {
     } *cmd;
 
     cmd = (struct Cmd *)(u32)D_80126520;
-    func_8003FD34(func_800380B8(D_80126450, 0, cmd->value));
+    func_8003FD34(GeoNode_CreateOrtho(D_80126450, 0, cmd->value));
     D_80126520 += 4;
 }
 
@@ -202,7 +202,7 @@ void geo_layout_cmd_create_perspective(void) {
     } *cmd;
 
     cmd = (struct Cmd *)(u32)D_80126520;
-    func_8003FD34(func_8003811C(D_80126450, 0, cmd->value));
+    func_8003FD34(GeoNode_CreatePerspective(D_80126450, 0, cmd->value));
     D_80126520 += 4;
 }
 
@@ -214,7 +214,7 @@ void geo_layout_cmd_create_background(void) {
 }
 
 void geo_layout_cmd_create_clear_depth(void) {
-    func_8003FD34((void *)(S1_uintptr_t)func_8003820C((s32)(S1_uintptr_t)D_80126450, 0));
+    func_8003FD34((void *)(S1_uintptr_t)GeoNode_CreateClearDepth((s32)(S1_uintptr_t)D_80126450, 0));
     D_80126520 += 4;
 }
 
@@ -244,7 +244,7 @@ void geo_layout_cmd_28(void) {
 }
 
 void geo_layout_cmd_29(void) {
-    func_8003FD34((void *)(S1_uintptr_t)func_80038474((s32)(S1_uintptr_t)D_80126450, 0));
+    func_8003FD34((void *)(S1_uintptr_t)GeoNode_CreateUpdateLights((s32)(S1_uintptr_t)D_80126450, 0));
     D_80126520 += 4;
 }
 
@@ -266,7 +266,7 @@ void geo_layout_cmd_17(void) {
     if (((unk_geo_layout_cmd_17 *)D_80126520)->unk_01 & 1) {
         var_v1 = 1;
     }
-    func_8003FD34(func_800384C0(D_80126450, 0, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_02, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_08, (s32)((unk_geo_layout_cmd_17 *)D_80126520)->unk_04, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_0C, (s32)((unk_geo_layout_cmd_17 *)D_80126520)->unk_06, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_10, var_v1));
+    func_8003FD34(GeoNode_CreateShadowContext(D_80126450, 0, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_02, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_08, (s32)((unk_geo_layout_cmd_17 *)D_80126520)->unk_04, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_0C, (s32)((unk_geo_layout_cmd_17 *)D_80126520)->unk_06, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_10, var_v1));
     D_80126520 += 0x14;
 }
 

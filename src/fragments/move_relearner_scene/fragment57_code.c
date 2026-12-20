@@ -333,7 +333,7 @@ void func_8330084C(unk_8330084C *arg0) {
 
 extern void func_83300020(s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
-extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
+extern void GeoCamera_SetEyeAtUp(void *, f32, f32, f32, f32, f32, f32, u16);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 
 extern void func_80037120(S1_Vec3f *, S1_Vec3f *, f32 *, s16 *, s16 *);
@@ -433,13 +433,13 @@ s32 func_83300CB0(s32 arg0, u8 *arg1) {
                 }
             }
         }
-        func_80038E14(arg1, D_8330A2B0.cameraAt[0] + D_8330A2B0.cameraPos[0] + D_8330A2B0.unk_B8, D_8330A2B0.cameraAt[1] + D_8330A2B0.cameraPos[1] + D_8330A2B0.unk_BC,
+        GeoCamera_SetEyeAtUp(arg1, D_8330A2B0.cameraAt[0] + D_8330A2B0.cameraPos[0] + D_8330A2B0.unk_B8, D_8330A2B0.cameraAt[1] + D_8330A2B0.cameraPos[1] + D_8330A2B0.unk_BC,
                       D_8330A2B0.cameraAt[2] + D_8330A2B0.cameraPos[2] + D_8330A2B0.unk_C0, D_8330A2B0.cameraAt[0], D_8330A2B0.cameraAt[1], D_8330A2B0.cameraAt[2], 0);
         /* fallthrough */
     default:
         D_8330A2B0.unk_DC = 100.0f;
         GeoCamera_SetPerspective((void *)arg1, 45.0f, D_8330A2B0.unk_DC, D_8330A2B0.unk_E0);
-        func_80038E14(arg1,
+        GeoCamera_SetEyeAtUp(arg1,
                       D_8330A2B0.cameraAt[0] + ((D_8330ACE0 * D_80088E50[(u16)D_833090D8 >> 4]) * D_80088E50[(u16)D_833090D4 >> 4] + 1.0f) + D_8330A2B0.unk_B8,
                       D_8330A2B0.cameraAt[1] + D_80087E50[(u16)D_833090D8 >> 4] * D_8330ACE0 + D_8330A2B0.unk_BC,
                       D_8330A2B0.cameraAt[2] + (D_8330ACE0 * D_80088E50[(u16)D_833090D8 >> 4]) * D_80087E50[(u16)D_833090D4 >> 4] + D_8330A2B0.unk_C0,
@@ -482,7 +482,7 @@ s32 func_83300CB0(s32 arg0, u8 *arg1) {
         D_8330ACE8 = 0;
     }
     D_8330ACD8 = (D_8330ACEC + D_83308E9C[D_8330ACF0].w[12])[D_8330A2B0.frame * D_8330ACE8];
-    func_80038E14(arg1, D_8330AC5C, D_8330AC60, D_8330ACCC, D_8330ACD0, D_8330ACD4, D_8330ACD8, 0);
+    GeoCamera_SetEyeAtUp(arg1, D_8330AC5C, D_8330AC60, D_8330ACCC, D_8330ACD0, D_8330ACD4, D_8330ACD8, 0);
     return 0;
 }
 

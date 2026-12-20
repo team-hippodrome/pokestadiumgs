@@ -728,7 +728,7 @@ void AreaSelect_InitCursor(s32 arg0, s32 arg1) {
     for (index = 0; index < 2; index++) {
         record = &sCursorModels[index];
         func_8003F018((s32)record->model);
-        func_80037E3C(record->model, AreaSelect_CursorGeoCb, (void *)index);
+        GeoNode_SetCallback(record->model, AreaSelect_CursorGeoCb, (void *)index);
         func_8003F114(record->model, 0, -1, record->layout);
     }
 }

@@ -42,7 +42,7 @@ s32 func_86A00020(s32 arg0, void *camera) {
     u16 roll = 0;
 
     GeoCamera_SetPerspective(camera, D_86A0D4E8, 100.0f, 12800.0f);
-    func_80038E14(camera, 0, (__sinf(D_86A0D4DC) * D_86A0D4D8) + 400.0f + D_86A0D4E0, (__cosf(D_86A0D4DC) * D_86A0D4D8) + D_86A0D4E4, 0.0f, D_86A0D4E0, D_86A0D4E4, roll);
+    GeoCamera_SetEyeAtUp(camera, 0, (__sinf(D_86A0D4DC) * D_86A0D4D8) + 400.0f + D_86A0D4E0, (__cosf(D_86A0D4DC) * D_86A0D4D8) + D_86A0D4E4, 0.0f, D_86A0D4E0, D_86A0D4E4, roll);
     return 1;
 }
 
@@ -217,7 +217,7 @@ extern s32 func_87F08E3C(s32, s32);
 extern void func_87F0AD50(ColorAdjustment *, u8 *, s32, s32);
 extern s32 ModelLibrary_BuildTintedModel(void *, s32, s32, ColorAdjustment);
 extern void func_87F06430(u8 *, s32);
-extern void func_80037E3C(u8 *, void *, s32);
+extern void GeoNode_SetCallback(u8 *, void *, s32);
 extern s32 func_87F08DF8(s32, f32, f32, s32);
 extern void func_87F029B8(void *, s32);
 s32 func_86A01EF0(s32, S1_unk_D_86002F58_004_000 *);
@@ -435,14 +435,14 @@ void func_86A004B4(void) {
     scale = 0.079238094f;
     for (i = 0; i < 4; i++) {
         func_8003F018((u8 *)&MDL2[i]);
-        func_80037E3C((u8 *)&MDL2[i], func_86A01EF0, i);
+        GeoNode_SetCallback((u8 *)&MDL2[i], func_86A01EF0, i);
         *(f32 *)((u8 *)&MDL2[i] + 0x38) = scale;
         *(f32 *)((u8 *)&MDL2[i] + 0x34) = scale;
         *(f32 *)((u8 *)&MDL2[i] + 0x30) = scale;
     }
     for (i = 4; i < 8; i++) {
         func_8003F018((u8 *)&MDL2[i]);
-        func_80037E3C((u8 *)&MDL2[i], func_86A01EF0, i);
+        GeoNode_SetCallback((u8 *)&MDL2[i], func_86A01EF0, i);
         *(f32 *)((u8 *)&MDL2[i] + 0x38) = scale;
         *(f32 *)((u8 *)&MDL2[i] + 0x34) = scale;
         *(f32 *)((u8 *)&MDL2[i] + 0x30) = scale;

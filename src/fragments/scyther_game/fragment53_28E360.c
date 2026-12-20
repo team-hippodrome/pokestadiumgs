@@ -212,12 +212,12 @@ void func_8650515C(s32 arg0, void *arg1) {
 }
 
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
-extern void func_80038E14(s32, s32, f32, s32, f32, f32, f32, s32);
+extern void GeoCamera_SetEyeAtUp(s32, s32, f32, s32, f32, f32, f32, s32);
 extern f32 D_8650D1E0;
 s32 func_86505858(s32 arg0, s32 arg1) {
     extern Ctrl5E0 D_8650C5E0;
     GeoCamera_SetPerspective((void *)(u32)arg1, D_8650D1E0, 100.0f, 12800.0f);
-    func_80038E14(arg1,
+    GeoCamera_SetEyeAtUp(arg1,
         *(s32 *)((u8 *)(&D_8650C5E0) + 0x24),
         D_8650C47C,
         *(s32 *)((u8 *)(&D_8650C5E0) + 0x2C),
@@ -380,7 +380,7 @@ extern void func_87F06430(void *, s32);
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F210(void *, s32);
 extern void func_8003F3BC(void *, s32);
-extern void func_80037E3C(void *, void *, s32);
+extern void GeoNode_SetCallback(void *, void *, s32);
 extern void func_86502958(void);
 extern void func_86503B98(s32, S1_unk_D_86002F58_004_000 *);
 extern void func_8650455C(s32, void *);
@@ -473,13 +473,13 @@ void func_86505EA8(void) {
         OBJ(D_865110F0)[i].sz = 0.6f;
         OBJ(D_865110F0)[i].y = 0.0f;
         OBJ(D_865110F0)[i].z = 100.0f;
-        func_80037E3C(&OBJ(D_8650E120)[i], func_86503B98, i);
-        func_80037E3C(&OBJ(D_8650DB80)[i], func_8650455C, i);
-        func_80037E3C(&OBJ(D_8650F200)[i], func_86504740, i);
-        func_80037E3C(OBJ2(D_865105B0)[i], func_86504EB0, i);
+        GeoNode_SetCallback(&OBJ(D_8650E120)[i], func_86503B98, i);
+        GeoNode_SetCallback(&OBJ(D_8650DB80)[i], func_8650455C, i);
+        GeoNode_SetCallback(&OBJ(D_8650F200)[i], func_86504740, i);
+        GeoNode_SetCallback(OBJ2(D_865105B0)[i], func_86504EB0, i);
         func_8003F114(&OBJ(D_8650DB80)[i], 0, -1, D_8650DB40[i]);
     }
-    func_80037E3C(OBJ(D_865110F0), func_8650515C, 0);
+    GeoNode_SetCallback(OBJ(D_865110F0), func_8650515C, 0);
     func_8003F018(&D_8650FD40);
     D_8650FD40.z = 40.0f;
     D_8650FD40.x = 0.0f;

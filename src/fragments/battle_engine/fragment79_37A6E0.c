@@ -12,11 +12,11 @@ void func_8410AE50(u8 *arg0, s16 a1, s16 a2, s16 a3, s16 a4) {
 }
 extern void GeoCamera_SetViewport(u8 *, s16, s16, s16, s16);
 extern void GeoCamera_SetPerspective(u8 *, s32, f32, f32);
-extern void func_80038E14(u8 *, s32, s32, s32, f32, f32, f32, s32);
+extern void GeoCamera_SetEyeAtUp(u8 *, s32, s32, s32, f32, f32, f32, s32);
 void func_8410AE8C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     GeoCamera_SetViewport(arg0, arg1, arg2, arg3, arg4);
     GeoCamera_SetPerspective(arg0, *(s32 *)(arg0 + 0x2C), 20.0f, 6400.0f);
-    func_80038E14(arg0, *(s32 *)(arg0 + 0xA8), *(s32 *)(arg0 + 0xAC), *(s32 *)(arg0 + 0xB0),
+    GeoCamera_SetEyeAtUp(arg0, *(s32 *)(arg0 + 0xA8), *(s32 *)(arg0 + 0xAC), *(s32 *)(arg0 + 0xB0),
                   ((S1_unk_D_86002F34_00C *)arg0)->unk_60.at.x, ((S1_unk_D_86002F34_00C *)arg0)->unk_60.at.y,
                   ((S1_unk_D_86002F34_00C *)arg0)->unk_60.at.z, 0);
 }

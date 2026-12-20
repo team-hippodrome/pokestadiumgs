@@ -107,7 +107,7 @@ void func_86408F84(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_86408F84 end */
 
-extern s32 func_80037E3C(void *, void *, void *);
+extern s32 GeoNode_SetCallback(void *, void *, void *);
 extern u8 *func_87F025B8(void *, void *);
 void func_8640912C(void *arg0, s32 arg1) {
     u8 *object;
@@ -119,7 +119,7 @@ void func_8640912C(void *arg0, s32 arg1) {
         object = func_87F025B8(arg0, (void *)func_86408D4C);
         if (object != NULL) {
             base = object + 0x24;
-            func_80037E3C(base, (void *)func_86408D00, *(void **)(object + 0x38));
+            GeoNode_SetCallback(base, (void *)func_86408D00, *(void **)(object + 0x38));
             func_8003F1DC(base);
             func_8003F114(base, 0, -1, *(s32 *)((u8 *)arg0 + 0x1364));
             child = *(u8 **)(object + 0x38);

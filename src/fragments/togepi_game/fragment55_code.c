@@ -2265,7 +2265,7 @@ s32 func_8670675C(s32 arg0, s32 arg1) {
     d = D_8670C8A8;
     t = d;
     t *= D_80088E50[(u16)D_8670BE84 >> shift];
-    func_80038E14(arg1,
+    GeoCamera_SetEyeAtUp(arg1,
         D_80088E50[(u16)D_8670BE80 >> 4] * t + 1.0f,
         D_80087E50[(u16)D_8670BE84 >> shift] * d,
         D_80087E50[(u16)D_8670BE80 >> 4] * t,
@@ -2446,7 +2446,7 @@ extern void func_87F0252C(void *, void *, void *, s32);
 extern void func_87F0D48C(void *, void *, void *);
 extern void func_8003F03C(void *, void *);
 extern void func_8003F3BC(void *, s32);
-extern void func_80037E3C(void *, void *, s32);
+extern void GeoNode_SetCallback(void *, void *, s32);
 extern void func_86702B28(void);
 extern void func_867043AC(s32, u8 *);
 extern void func_86706AC8(s32);
@@ -2712,7 +2712,7 @@ M2C_UNK func_86706E34() {
         F32AT(&D_867276F0[i], 0x34) = 0.8f;
         F32AT(&D_867276F0[i], 0x38) = 0.8f;
         func_8003F114((u8 *)&D_867276F0[i], 0, -1, (void *)D_8670FF38[i]);
-        func_80037E3C(&D_86710C20[i], func_867043AC, i);
+        GeoNode_SetCallback(&D_86710C20[i], func_867043AC, i);
     }
     func_86702B28();
 }

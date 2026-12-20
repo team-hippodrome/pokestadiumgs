@@ -101,7 +101,7 @@ void func_82900E98(void) {
 
 extern void GeoCamera_SetViewport(void *, s16, s16, s16, s16);
 extern void GeoCamera_SetPerspective(void *, s32, f32, f32);
-extern void func_80038E14(void *, s32, s32, s32, f32, f32, f32, s32);
+extern void GeoCamera_SetEyeAtUp(void *, s32, s32, s32, f32, f32, f32, s32);
 void func_82900EFC(void) {
     GeoCamera_SetViewport(
         D_829188A0,
@@ -114,7 +114,7 @@ void func_82900EFC(void) {
         D_829188A0->unk_2C,
         20.0f,
         6400.0f);
-    func_80038E14(
+    GeoCamera_SetEyeAtUp(
         D_829188A0,
         D_829188A0->unk_A8,
         D_829188A0->unk_AC,

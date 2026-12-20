@@ -14,7 +14,7 @@ s32 func_87C02D80(s32 arg0, void *camera) {
     if (arg0 != 2) {
         return 0;
     }
-    func_80038E14(camera, 0, 7000.0f, 5600.0f, 0.0f, 0.0f, 0.0f, 0);
+    GeoCamera_SetEyeAtUp(camera, 0, 7000.0f, 5600.0f, 0.0f, 0.0f, 0.0f, 0);
     GeoCamera_SetPerspective(camera, 45.0f, 64.0f, 32768.0f);
     return 1;
 }

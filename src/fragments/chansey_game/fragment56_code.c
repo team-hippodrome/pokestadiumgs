@@ -299,7 +299,7 @@ void Fragment56_AnimatedTextureCallback(s32 event, void *node) {
 s32 func_868003E4(s32 arg0, void *arg1) {
     // The second (f32) parameter is passed the integer constant 0, which IDO
     // loads with li; writing 0.0f moves it from $f0 instead (diff score 474).
-    func_80038E14(arg1, 0, 0.0f, D_86807CB0, 0.0f, 0.0f, 0.0f, 0);
+    GeoCamera_SetEyeAtUp(arg1, 0, 0.0f, D_86807CB0, 0.0f, 0.0f, 0.0f, 0);
     return 0;
 }
 
@@ -958,7 +958,7 @@ extern void func_8003F03C(void *, void *);
 extern void func_87F06430(f32 *, s32);
 extern void func_8003F018(void *);
 extern void ModelAnim_SetFrame(u8 *, s16);
-extern void func_80037E3C(void *, void *, s32);
+extern void GeoNode_SetCallback(void *, void *, s32);
 
 extern s32 D_8682CCF8;
 extern s32 D_868086C4;
@@ -1091,7 +1091,7 @@ void func_86802740(void) {
         D_868086C8[i].unk_024.x = (i * 16 - 24) * D_8682F2FC;
         D_868086C8[i].unk_030.x = D_868086C8[i].unk_030.y =
             D_868086C8[i].unk_030.z = D_86807C50;
-        func_80037E3C(&D_868086C8[i], (void *)func_86801E8C, i);
+        GeoNode_SetCallback(&D_868086C8[i], (void *)func_86801E8C, i);
     }
     for (k = 0; k < 2; k++) {
         func_8003F03C(&D_8681E928[k], D_868084D0);

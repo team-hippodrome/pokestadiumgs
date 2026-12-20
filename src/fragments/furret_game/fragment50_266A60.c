@@ -171,9 +171,9 @@ void func_862006C8(void) {
     }
 }
 
-extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
+extern void GeoCamera_SetEyeAtUp(s32, s32, s32, s32, f32, f32, f32, s32);
 s32 func_86200738(s32 arg0, s32 arg1) {
-    func_80038E14(arg1, (*(s32 *)((u8 *)D_8620E198 + 0x70)), (*(s32 *)((u8 *)D_8620E198 + 0x74)), (*(s32 *)((u8 *)D_8620E198 + 0x78)), (D_8620E198->unk_7C), (*(f32 *)((u8 *)D_8620E198 + 0x80)), (D_8620E198->unk_84), 0);
+    GeoCamera_SetEyeAtUp(arg1, (*(s32 *)((u8 *)D_8620E198 + 0x70)), (*(s32 *)((u8 *)D_8620E198 + 0x74)), (*(s32 *)((u8 *)D_8620E198 + 0x78)), (D_8620E198->unk_7C), (*(f32 *)((u8 *)D_8620E198 + 0x80)), (D_8620E198->unk_84), 0);
     return 1;
 }
 

@@ -266,7 +266,7 @@ void func_87F029B8(s32 arg0, u8 arg1) {
 }
 
 extern void *func_80040E80(void *, void *);
-extern void func_80037E3C(void *, s32 (*)(s32, u8 *), void *);
+extern void GeoNode_SetCallback(void *, s32 (*)(s32, u8 *), void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 
@@ -289,7 +289,7 @@ void func_87F029EC(void *arg0, u8 *arg1, u8 arg2) {
         if (object != NULL) {
             offset = i * 24;
             model = object + 36;
-            func_80037E3C(model, func_87F02800, object);
+            GeoNode_SetCallback(model, func_87F02800, object);
             *(u8 **)(object + 32) = *(u8 **)(arg1 + 24) + offset;
             func_8003F1DC(model);
             func_8003F114(model, 0, -1, *(void **)(arg1 + 28));

@@ -134,7 +134,7 @@ void func_87F00534(f32 arg0, f32 arg1) {
     func_87F026E8((u8 *)D_87F11768 + 0x20, (u8 *)D_87F11768 + 0x34);
     obj = func_87F025B8((u8 *)D_87F11768 + 0x20, func_87F00138);
     if (obj != NULL) {
-        func_80037E3C(obj + 0x24, NULL, obj);
+        GeoNode_SetCallback(obj + 0x24, NULL, obj);
         func_8003F1DC(obj + 0x24);
         func_8003F114(obj + 0x24, 0, -1, *(void **)((u8 *)D_87F11768 + 0x1C0));
         *(f32 *)(obj + 0x48) = arg0;

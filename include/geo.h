@@ -343,8 +343,8 @@ typedef struct S1_unk_D_800ABE00_cmd8 S1_unk_D_800ABE00_cmd8;
 typedef struct S1_unk_D_86002F34_000_014 S1_unk_D_86002F34_000_014;
 struct S1_unk_D_800ABE00_cmd8 {
     /* 0x00 */ u8 cmd;
-    /* 0x04 */ S1_func_D_86002F34_000_010 callback; // func_80037E3C's arg1
-    /* 0x08 */ S1_unk_D_86002F34_000_014* callbackData; // func_80037E3C's arg2
+    /* 0x04 */ S1_func_D_86002F34_000_010 callback; // GeoNode_SetCallback's arg1
+    /* 0x08 */ S1_unk_D_86002F34_000_014* callbackData; // GeoNode_SetCallback's arg2
 };
 struct S1_unk_D_86002F34_000_014 {
     /* 0x00 */ u8* unk_00;
@@ -552,7 +552,7 @@ typedef struct {
     u8 overrideDirection;
 } SceneDirectionalLight;
 
-/* Node type 0x0E (func_800384C0, drawn by Geo_NodeShadowContext); D_80094920 while its children draw. */
+/* Node type 0x0E (GeoNode_CreateShadowContext, drawn by Geo_NodeShadowContext); D_80094920 while its children draw. */
 typedef struct unk_func_800384C0 {
     /* 0x00 */ S1_GraphNode unk_00;
     /* 0x18 */ s32 unk_18;
@@ -562,7 +562,7 @@ typedef struct unk_func_800384C0 {
     /* 0x25 */ u8 unk_25;
     /* 0x26 */ s16 unk_26;
     /* 0x28 */ u16 unk_28;
-    /* 0x2C */ void *(*unk_2C)(s32, s32); // cleared by func_800384C0; fragment 26 callers call it with (0, 0)
+    /* 0x2C */ void *(*unk_2C)(s32, s32); // cleared by GeoNode_CreateShadowContext; fragment 26 callers call it with (0, 0)
 } unk_func_800384C0;
 
 typedef struct {

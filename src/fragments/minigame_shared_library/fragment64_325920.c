@@ -159,7 +159,7 @@ void *func_87F0328C(u8 *arg0, s32 arg1, f32 x, f32 y, f32 z, f32 scale, s32 arg6
     object = func_87F025B8(arg0, NULL);
     if (object != NULL) {
         model = object + 36;
-        func_80037E3C((S1_GraphNode *)model, func_87F02F00, object);
+        GeoNode_SetCallback((S1_GraphNode *)model, func_87F02F00, object);
         func_8003F1DC(model);
         func_8003F114(model, 0, -1, *(void **)(arg0 + 28));
         object[38] |= 0x10;

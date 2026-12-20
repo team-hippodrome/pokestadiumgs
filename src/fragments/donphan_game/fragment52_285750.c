@@ -69,7 +69,7 @@ s32 func_864073B0(s32 arg0, void *arg1) {
             }
             break;
     }
-    func_80038E14(arg1,
+    GeoCamera_SetEyeAtUp(arg1,
         ((unk_func_86407290 *)D_86416C00)->unk_14.unk_00,
         ((unk_func_86407290 *)D_86416C00)->unk_14.unk_04,
         ((unk_func_86407290 *)D_86416C00)->unk_14.unk_08,

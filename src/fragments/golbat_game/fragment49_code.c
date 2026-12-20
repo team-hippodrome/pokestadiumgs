@@ -3398,7 +3398,7 @@ void func_86109EAC(void *arg0, s32 arg1, s32 arg2) {
     entry = (u8 *)arg0 + table_value;
     entry[0x654] = arg1;
     *(s32 *)(entry + 0x64C) = arg2;
-    func_80037E3C(result + 0x24, func_86109AE0, entry + 0x644);
+    GeoNode_SetCallback(result + 0x24, func_86109AE0, entry + 0x644);
     func_8003F1DC(result + 0x24);
     func_8003F114(result + 0x24, 0, -1, *(s32 *)((u8 *)arg0 + 0x694));
     *(f32 *)(result + 0x5C) = 2.25f;

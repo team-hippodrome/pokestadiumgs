@@ -14,7 +14,7 @@
 // Display-list write cursor: commands are emitted as gSPDisplayList(D_800D0510++, ...).
 extern Gfx *D_800D0510;
 
-// 4096-entry trigonometric tables indexed by (u16 angle) >> 4: func_80038E14 builds its up vector as
+// 4096-entry trigonometric tables indexed by (u16 angle) >> 4: GeoCamera_SetEyeAtUp builds its up vector as
 // (D_80087E50[a] * sz, D_80088E50[a], -D_80087E50[a] * sx).
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];

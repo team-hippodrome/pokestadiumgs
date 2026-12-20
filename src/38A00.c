@@ -15,7 +15,9 @@ void GeoNode_Init(S1_GraphNode* arg0, u8 arg1) {
     }
 }
 
-void func_80037E3C(S1_GraphNode* arg0, S1_func_D_86002F34_000_010 arg1, void* arg2) {
+/* Sets a node's callback (relocated to its loaded address) and user data, then
+ * calls the callback with event 0. Same as Stadium 1's GeoNode_SetCallback. */
+void GeoNode_SetCallback(S1_GraphNode* arg0, S1_func_D_86002F34_000_010 arg1, void* arg2) {
     if (arg1 != NULL) {
         arg1 = func_80003240(arg1);
     }
@@ -51,7 +53,7 @@ S1_unk_D_86002F34_00C *GeoNode_CreateCamera(S1_MainPoolState *pool, S1_unk_D_860
     if (node != NULL) {
         GeoCamera_SetViewport(node, x, y, width, height);
         GeoCamera_SetPerspective(node, 30.0f, 100.0f, 12800.0f);
-        func_80038E14(node, 0.0f, 512.0f, 4096.0f, 0.0f, 0.0f, 0.0f, 0);
+        GeoCamera_SetEyeAtUp(node, 0.0f, 512.0f, 4096.0f, 0.0f, 0.0f, 0.0f, 0);
         GeoCamera_SetBackground(node, 2, 0, 0, 0, 0);
         GeoNode_Init((void *)node, 2);
     }
@@ -85,7 +87,9 @@ S1_unk_D_86002F34_alt1* GeoNode_CreateType4(S1_MemoryBlock* arg0, S1_unk_D_86002
     return arg1;
 }
 
-S1_GraphNode *func_800380B8(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2) {
+/* Allocates an orthographic projection node (type 5). Same as Stadium 1's
+ * GeoNode_CreateOrtho. */
+S1_GraphNode *GeoNode_CreateOrtho(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2) {
     if (arg0 != NULL) {
         arg1 = MainPool_AllocAligned(arg0, 0x18, 4);
     }
@@ -96,7 +100,9 @@ S1_GraphNode *func_800380B8(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2
     return arg1;
 }
 
-S1_GraphNode *func_8003811C(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2) {
+/* Allocates a perspective projection node (type 6). Same as Stadium 1's
+ * GeoNode_CreatePerspective. */
+S1_GraphNode *GeoNode_CreatePerspective(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2) {
     if (arg0 != NULL) {
         arg1 = MainPool_AllocAligned(arg0, 0x18, 4);
     }
@@ -122,7 +128,9 @@ S1_unk_D_86002F34_alt16* GeoNode_CreateBackground(S1_MainPoolState* arg0, S1_unk
     return arg1;
 }
 
-s32 func_8003820C(s32 arg0, s32 arg1) {
+/* Allocates a clear-depth node (type 8). Same as Stadium 1's
+ * GeoNode_CreateClearDepth. */
+s32 GeoNode_CreateClearDepth(s32 arg0, s32 arg1) {
     s32 var_a2;
 
     var_a2 = arg1;
@@ -185,7 +193,8 @@ void func_80038390(SceneDirectionalLight *arg0, S1_Vec3s *arg1, u8 arg2, u8 arg3
     }
 }
 
-void func_800383DC(SceneDirectionalLight *arg0, s16 arg1, s16 arg2) {
+/* Sets a directional light's pitch and yaw and clears its direction override. */
+void GeoLight_SetDirection(SceneDirectionalLight *arg0, s16 arg1, s16 arg2) {
     if (arg0 != NULL) {
         arg0->pitch = arg1;
         arg0->yaw = arg2;
@@ -208,7 +217,8 @@ S1_unk_D_86002F34_alt19* GeoNode_CreateAmbientLight(S1_MainPoolState* arg0, S1_u
     return arg1;
 }
 
-s32 func_80038474(s32 arg0, s32 arg1) {
+/* Allocates an update-lights node (type 0x1D, drawn by Geo_NodeUpdateLights). */
+s32 GeoNode_CreateUpdateLights(s32 arg0, s32 arg1) {
     s32 var_a2;
 
     var_a2 = arg1;
@@ -223,7 +233,9 @@ s32 func_80038474(s32 arg0, s32 arg1) {
     return var_a2;
 }
 
-S1_GraphNode *func_800384C0(void *arg0, S1_GraphNode *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u16 arg8) {
+/* Allocates a shadow context node (type 0xE, drawn by Geo_NodeShadowContext)
+ * and its shadow settings. Stadium 1 has the same constructor. */
+S1_GraphNode *GeoNode_CreateShadowContext(void *arg0, S1_GraphNode *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u16 arg8) {
     S1_GraphNode *new_var;
     u8 *new_var2;
     if (arg0 != 0) {
@@ -383,7 +395,10 @@ S1_unk_D_86002F58_004_000 *GeoNode_CreateModelPart(S1_MainPoolState *pool, void 
     return storage;
 }
 
-void *func_8003899C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+/* Allocates a display list node with its own matrix (type 0x17), copying
+ * `matrix` or using the identity when it is NULL. Same as Stadium 1's
+ * GeoNode_CreateDisplayListMatrix. */
+void *GeoNode_CreateDisplayListMatrix(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     if (arg0 != 0) {
         arg1 = (s32) MainPool_AllocAligned((void *) arg0, sizeof(S1_unk_D_86002F34_alt8), 4);
     }
@@ -403,7 +418,7 @@ void *func_8003899C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
 void *GeoNode_CreateDisplayListMatrixFromTransform(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     f32 temp[4][4];
     MtxF_SetRotationTranslationF(temp, (Vec3f *)arg4, (Vec3s *)arg5);
-    func_8003899C(arg0, arg1, arg2, arg3, temp);
+    GeoNode_CreateDisplayListMatrix(arg0, arg1, arg2, arg3, temp);
 }
 
 S1_unk_D_86002F34_alt9* GeoNode_CreateScale(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt9* arg1, s32 arg2, Gfx* arg3, S1_Vec3f* arg4,
@@ -514,7 +529,9 @@ void GeoCamera_SetPerspective(S1_unk_D_86002F34_00C* arg0, f32 arg1, f32 arg2, f
     arg0->unk_24.scale = 1.0f;
 }
 
-void func_80038E14(S1_unk_D_86002F34_00C *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7) {
+/* Sets the camera's eye and look-at points and an up vector rolled by `roll`
+ * around the view direction. Same as Stadium 1's GeoCamera_SetEyeAtUp. */
+void GeoCamera_SetEyeAtUp(S1_unk_D_86002F34_00C *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7) {
     f32 inv = (f32)(-1.0 / sqrtf((arg4 - arg1) * (arg4 - arg1) + (arg6 - arg3) * (arg6 - arg3)));
     f32 sx = (arg4 - arg1) * inv;
     f32 sz = (arg6 - arg3) * inv;
@@ -575,7 +592,9 @@ void GraphNode_RemoveChild(S1_GraphNode *root, S1_GraphNode *node) {
     }
 }
 
-S1_GraphNode *func_80039018(S1_GraphNode *arg0, s32 arg1) {
+/* Returns the child `index` steps after a node's first child. Same as
+ * Stadium 1's GraphNode_GetChildAtIndex. */
+S1_GraphNode *GraphNode_GetChildAtIndex(S1_GraphNode *arg0, s32 arg1) {
     S1_GraphNode *var_v1 = arg0->unk_0C;
     s32 var_v0;
 

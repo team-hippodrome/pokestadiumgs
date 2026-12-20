@@ -1144,7 +1144,7 @@ void func_82405718(void *dst, void *state) {
 /* mkdraft:func_82405718 end */
 
 extern void func_80038390(void *, void *, u8, u8, u8);
-extern void func_800383DC(void *, s16, s16);
+extern void GeoLight_SetDirection(void *, s16, s16);
 void Fragment13_UpdateSceneLightNode(s32 arg0, void *arg1) {
     u8 *data = *(u8 **)((u8 *)arg1 + 0x14);
     s32 kind;
@@ -1163,7 +1163,7 @@ void Fragment13_UpdateSceneLightNode(s32 arg0, void *arg1) {
             func_80038390(arg1, vector, 18, 0, 0);
         } else {
             func_82404FE8(&pitch, &yaw, data + 0x28);
-            func_800383DC(arg1, pitch, yaw);
+            GeoLight_SetDirection(arg1, pitch, yaw);
         }
     }
 }
@@ -1293,7 +1293,7 @@ void Fragment13_InitGroupState(struct Fragment13GroupState *arg0, s32 handle, s3
     }
 }
 
-extern void func_80038E14(void *, s32, s32, s32, f32, f32, f32, s32);
+extern void GeoCamera_SetEyeAtUp(void *, s32, s32, s32, f32, f32, f32, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 s32 func_82405EE0(s32 arg0, S1_GraphNode *arg1) {
     void *record;
@@ -1302,7 +1302,7 @@ s32 func_82405EE0(s32 arg0, S1_GraphNode *arg1) {
     if (arg0 == 0) {
         return 1;
     }
-    func_80038E14(arg1, *(s32 *)((u8 *)record + 0x174), *(s32 *)((u8 *)record + 0x178), *(s32 *)((u8 *)record + 0x17C), *(f32 *)((u8 *)record + 0x180), *(f32 *)((u8 *)record + 0x184), *(f32 *)((u8 *)record + 0x188), 0);
+    GeoCamera_SetEyeAtUp(arg1, *(s32 *)((u8 *)record + 0x174), *(s32 *)((u8 *)record + 0x178), *(s32 *)((u8 *)record + 0x17C), *(f32 *)((u8 *)record + 0x180), *(f32 *)((u8 *)record + 0x184), *(f32 *)((u8 *)record + 0x188), 0);
     GeoCamera_SetPerspective(arg1, 23.1f, 64.0f, 10000.0f);
     if (arg0 == 5) {
         Gfx_SetScissorRect(&D_800D0510, 0xD, 0x27, 0x126, 0xA1);

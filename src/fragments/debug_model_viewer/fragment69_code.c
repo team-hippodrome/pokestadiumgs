@@ -433,7 +433,7 @@ void func_8F100B54(void) {
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void Camera_ComputeEyeFromAngles(f32 *, s32 *, f32, s16, s32);
-extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
+extern void GeoCamera_SetEyeAtUp(s32, s32, s32, s32, f32, f32, f32, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 void func_8F100C64(f32 arg0, void *arg1) {
     f32 position[3];
@@ -441,7 +441,7 @@ void func_8F100C64(f32 arg0, void *arg1) {
 
     Vec3f_SetComponentsDuplicate(position, 0.0f, 250.0f / arg0, 0.0f);
     Camera_ComputeEyeFromAngles(position, output, 1.65e+03f / arg0, *(s16 *)((u8 *)arg1 + 0), *(s16 *)((u8 *)arg1 + 2));
-    func_80038E14(*(s32 *)((u8 *)(u32)D_8F1DECA4 + 0xC), output[0], output[1], output[2], position[0], position[1], position[2], 0);
+    GeoCamera_SetEyeAtUp(*(s32 *)((u8 *)(u32)D_8F1DECA4 + 0xC), output[0], output[1], output[2], position[0], position[1], position[2], 0);
     GeoCamera_SetPerspective((void *)(u32)*(s32 *)((u8 *)(u32)D_8F1DECA4 + 0xC), 30.0f, 100.0f / arg0, 12800.0f / arg0);
 }
 
@@ -475,7 +475,7 @@ void func_8F100DCC(void *arg0, void *arg1) {
 // Four signed bytes passed to PokeIcon_RequestFrameLoadWithVariant as one word.
 
 
-extern void func_80037E3C(void *, void *, void *);
+extern void GeoNode_SetCallback(void *, void *, void *);
 extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, Func80041FA0State, s32);
 extern s32 func_80040E80(void *, void *);
 extern f32 func_8004B888(s32);
@@ -508,7 +508,7 @@ void func_8F100E78(void) {
     ModelRenderer_InitDisplayRoots();
     func_8003F018(&D_8F1DECA8);
     func_8F100D58(D_8F1DEE24, &D_8F1DECCC);
-    func_80037E3C(&D_8F1DECA8, func_8F100020, NULL);
+    GeoNode_SetCallback(&D_8F1DECA8, func_8F100020, NULL);
     D_8F1DECA0 = (Unk8F101318_AnimRec *)func_80041C98(5);
     func_80041E2C();
     D_8F1DEE34 = 0;

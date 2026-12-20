@@ -80,14 +80,14 @@ s32 func_8AE002AC(s32 arg0, SceneDirectionalLight *arg1) { u8 out[12]; if (arg0 
 
 s32 func_8AE00314(s32 arg0, SceneDirectionalLight *arg1) { u8 out[3][4]; if (arg0 == 2) { func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, (s32 *)&out[1][0], (s16 *)&out[0][2], (s16 *)&out[0][0]); arg1->pitch = -DEG_TO_BINANG(45) - *(s16 *)&out[0][2]; arg1->yaw = *(s16 *)&out[0][0] + DEG_TO_BINANG(135); } return 0; }
 
-extern void func_80038E14(void *, s32, s32, s32, f32, f32, f32, s32);
+extern void GeoCamera_SetEyeAtUp(void *, s32, s32, s32, f32, f32, f32, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 void func_8AE00380(void) {
     u8 *temp_v0;
     u8 *temp_v1;
     temp_v0 = (u8 *)D_8AE084BC + 0xB4;
     temp_v1 = (u8 *)D_8AE084BC + 0xA8;
-    func_80038E14(D_8AE084BC,
+    GeoCamera_SetEyeAtUp(D_8AE084BC,
         *(s32 *)(temp_v1 + 0), *(s32 *)(temp_v1 + 4), *(s32 *)(temp_v1 + 8),
         *(f32 *)(temp_v0 + 0), *(f32 *)(temp_v0 + 4), *(f32 *)(temp_v0 + 8), 0);
     GeoCamera_SetPerspective(D_8AE084BC, 30.0f, 100.0f, 12800.0f);

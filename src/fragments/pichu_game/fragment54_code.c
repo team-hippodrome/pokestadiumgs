@@ -1161,10 +1161,10 @@ void func_866023F4(s32 mode, S1_unk_D_86002F58_004_000 *arg1) {
 }
 /* mkdraft:func_866023F4 end */
 
-extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
+extern void GeoCamera_SetEyeAtUp(s32, s32, s32, s32, f32, f32, f32, s32);
 extern u8 D_86606788;
 s32 func_8660265C(s32 arg0, s32 arg1) {
-    func_80038E14(arg1, (*(s32 *)((u8 *)(&D_86606788) + (0x1C))), (*(s32 *)((u8 *)(&D_86606788) + (0x20))), (*(s32 *)((u8 *)(&D_86606788) + (0x24))), (*(f32 *)((u8 *)(&D_86606788) + (0x28))), (*(f32 *)((u8 *)(&D_86606788) + (0x2C))), (*(f32 *)((u8 *)(&D_86606788) + (0x30))), 0);
+    GeoCamera_SetEyeAtUp(arg1, (*(s32 *)((u8 *)(&D_86606788) + (0x1C))), (*(s32 *)((u8 *)(&D_86606788) + (0x20))), (*(s32 *)((u8 *)(&D_86606788) + (0x24))), (*(f32 *)((u8 *)(&D_86606788) + (0x28))), (*(f32 *)((u8 *)(&D_86606788) + (0x2C))), (*(f32 *)((u8 *)(&D_86606788) + (0x30))), 0);
     return 0;
 }
 
@@ -1267,7 +1267,7 @@ extern void func_87F034F0(void *, void *, s32);
 extern void func_87F09EBC(void *, void *);
 extern void func_80041E2C(void);
 extern void func_80037E9C(s32, void *);
-extern void func_80037E3C(void *, void *, s32);
+extern void GeoNode_SetCallback(void *, void *, s32);
 extern void func_87F06430(void *, s32);
 #define F54(p, o) (*(f32 *)((u8 *)(p) + (o)))
 #define S54(o) (*(s32 *)((u8 *)&D_86606788 + (o)))
@@ -1350,7 +1350,7 @@ void func_86602828(void) {
     F54(D_866080B8, 0x24) = 0.0f;
     F54(D_866080B8, 0x28) = 0.0f;
     func_8003F114(D_866080B8, 0, -1, D_866073F8);
-    func_80037E3C(D_866080B8, func_86601910, 0);
+    GeoNode_SetCallback(D_866080B8, func_86601910, 0);
     for (i = 0; i < count; i++) {
         func_8003F03C(((u8 *)D_866079B0) + i * 0x168, D_87F15B70);
         func_8003F114(((u8 *)D_866079B0) + i * 0x168, 0, -1, ((s32 *)D_866073E8)[i]);
@@ -1377,7 +1377,7 @@ void func_86602828(void) {
         F54((u8 *)D_86607410 + i * 0x168, 0x24) = D_86606DD4[i * 2];
         F54((u8 *)D_86607410 + i * 0x168, 0x28) = D_86606DD4[i * 2 + 1];
         func_8003F03C((u8 *)D_8660A3E0 + i * 0x168, D_866071B8);
-        func_80037E3C((u8 *)D_86607410 + i * 0x168, func_86602260, i);
+        GeoNode_SetCallback((u8 *)D_86607410 + i * 0x168, func_86602260, i);
         func_8003F018((u8 *)D_866098A0 + i * 0x168);
         F54((u8 *)D_866098A0 + i * 0x168, 0x38) = 1.0f;
         F54((u8 *)D_866098A0 + i * 0x168, 0x30) = 0.0f;
@@ -1417,7 +1417,7 @@ void func_86602828(void) {
             F54(D_86608220 + i * 0x5A0 + j * 0x168, 0x24) = F54(D_866080B8, 0x24) + *(f32 *)(D_866068CC + i * 0x20 + j * 8);
             F54(D_86608220 + i * 0x5A0 + j * 0x168, 0x28) = F54(D_866080B8, 0x28) + *(f32 *)(D_866068CC + i * 0x20 + j * 8 + 4);
             func_8003F114(D_86608220 + i * 0x5A0 + j * 0x168, 0, -1, D_866073FC);
-            func_80037E3C(D_86608220 + i * 0x5A0 + j * 0x168, func_866023F4, j);
+            GeoNode_SetCallback(D_86608220 + i * 0x5A0 + j * 0x168, func_866023F4, j);
         }
     }
 }

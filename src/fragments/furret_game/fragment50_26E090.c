@@ -65,7 +65,7 @@ void SceneAux_CreateModels(void) {
     for (index = 0; index < 4; index++) {
         item = func_87F025B8(((u8 *)D_8620E198) + 472380, 0);
         if (item != 0) {
-            func_80037E3C((struct S1_GraphNode *)(item + 36), (AuxGraphCallback)SceneAux_UpdatePosition, item);
+            GeoNode_SetCallback((struct S1_GraphNode *)(item + 36), (AuxGraphCallback)SceneAux_UpdatePosition, item);
             func_8003F1DC(item + 36);
             func_8003F114(item + 36, 0, -1, D_8620E198->unk_170);
             *(s32 *)(item + 56) = index;

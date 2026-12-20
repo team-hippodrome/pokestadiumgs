@@ -471,7 +471,7 @@ s32 func_823052FC(s32 arg0, s32 arg1) {
 }
 
 extern void *func_80040E80(void *, void *);
-extern void func_80037E3C(void *, void *, s32);
+extern void GeoNode_SetCallback(void *, void *, s32);
 extern u8 D_82305C70[];
 extern u8 D_82305CA4[];
 extern u8 D_82305CD8[];
@@ -511,10 +511,10 @@ void func_823053A8(void) {
         f2 = func_823043D8;
         rec = &D_82306B00[i];
         func_8003F018(rec->obj);
-        func_80037E3C(rec->obj, f1, i);
+        GeoNode_SetCallback(rec->obj, f1, i);
         func_8003F114(rec->obj, 0, -1, sp4C);
         func_8003F018(rec->obj2);
-        func_80037E3C(rec->obj2, f2, i);
+        GeoNode_SetCallback(rec->obj2, f2, i);
         func_8003F114(rec->obj2, 0, -1, sp48);
         rec->unk_2D0 = ResourceManager_GetTexture(bb[0], bb[1]);
         rec->unk_2D4 = 0;
@@ -536,7 +536,7 @@ void func_823053A8(void) {
     }
     D_82306AEC = 0;
     func_8003F018(D_82306980);
-    func_80037E3C(D_82306980, func_82304520, 0);
+    GeoNode_SetCallback(D_82306980, func_82304520, 0);
     func_8003F114(D_82306980, 0, -1, sp44);
     D_82306AE8 = ResourceManager_GetTexture(0x49, 0);
 }

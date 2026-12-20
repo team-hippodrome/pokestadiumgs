@@ -423,19 +423,19 @@ void AreaSelect_InitMascotSpriteGroups(s32 arg0) {
     for (index = 0; index < 5; index++) {
         record = &sSlowkingPartRecords[index];
         func_8003F018((s32)record->model);
-        func_80037E3C(record->model, AreaSelect_SlowkingPartGeoCb, (void *)index);
+        GeoNode_SetCallback(record->model, AreaSelect_SlowkingPartGeoCb, (void *)index);
         func_8003F114(record->model, 0, -1, record->layout);
     }
     for (index = 0; index < 4; index++) {
         record = &sMarillPartRecords[index];
         func_8003F018((s32)record->model);
-        func_80037E3C(record->model, AreaSelect_MarillPartGeoCb, (void *)index);
+        GeoNode_SetCallback(record->model, AreaSelect_MarillPartGeoCb, (void *)index);
         func_8003F114(record->model, 0, -1, record->layout);
     }
     for (index = 0; index < 4; index++) {
         record = &sSentretPartRecords[index];
         func_8003F018((s32)record->model);
-        func_80037E3C(record->model, AreaSelect_SentretPartGeoCb, (void *)index);
+        GeoNode_SetCallback(record->model, AreaSelect_SentretPartGeoCb, (void *)index);
         func_8003F114(record->model, 0, -1, record->layout);
     }
 }

@@ -732,7 +732,7 @@ struct Fragment51PlayerActor {
     Fragment51PlayerModel model;
 };
 extern void func_863013C8(void);
-extern void func_80037E3C(void *, s32 (*)(s32, void *), void *);
+extern void GeoNode_SetCallback(void *, s32 (*)(s32, void *), void *);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern u32 func_8003570C();
 extern void func_8003F114(u8 *, s16, s16, void *);
@@ -751,7 +751,7 @@ void Fragment51_InitPlayerActor(s32 player_index) {
         func_8003F114((u8 *)&actor->model, 0, -1, ((Fragment51PlayerSetupContext *)D_863075D8)->resources[player_index][D_8630745C]);
         func_8003F210(&actor->model, D_8630745D);
         ModelAnim_SetSpeed((u8 *)&actor->model, 0x20000);
-        func_80037E3C(&actor->model, NULL, actor);
+        GeoNode_SetCallback(&actor->model, NULL, actor);
         actor->model.position.x = -player->spawn_x * 220.0f;
         actor->model.position.y = -player->spawn_y * 220.0f;
         actor->model.position.z = 0.0f;

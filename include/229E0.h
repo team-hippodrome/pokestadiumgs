@@ -5,14 +5,14 @@
 #include "geo.h"
 
 /* Node creators and child-list helpers (//@src/38A00.c) */
-S1_GraphNode *func_800380B8(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2);
-S1_GraphNode *func_8003811C(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2);
+S1_GraphNode *GeoNode_CreateOrtho(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2);
+S1_GraphNode *GeoNode_CreatePerspective(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2);
 void func_80038390(SceneDirectionalLight *arg0, S1_Vec3s *arg1, u8 arg2, u8 arg3, u8 arg4);
-void func_800383DC(SceneDirectionalLight *arg0, s16 arg1, s16 arg2);
-void func_80038E14(S1_unk_D_86002F34_00C *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7);
+void GeoLight_SetDirection(SceneDirectionalLight *arg0, s16 arg1, s16 arg2);
+void GeoCamera_SetEyeAtUp(S1_unk_D_86002F34_00C *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7);
 void func_80038F8C(S1_GraphNode *arg0, S1_GraphNode *arg1);
 void GraphNode_RemoveChild(S1_GraphNode *root, S1_GraphNode *node);
-S1_GraphNode *func_80039018(S1_GraphNode *arg0, s32 arg1);
+S1_GraphNode *GraphNode_GetChildAtIndex(S1_GraphNode *arg0, s32 arg1);
 
 extern void func_80021ED8(s32);
 extern u8 D_800D2B58;
@@ -1013,7 +1013,7 @@ u32 Color_AdjustRGBA8(u32 word, S1_arg1_func_80010CA8 adjustment) ;
 
 void GeoNode_Init(S1_GraphNode* arg0, u8 arg1) ;
 
-void func_80037E3C(S1_GraphNode* arg0, S1_func_D_86002F34_000_010 arg1, void* arg2) ;
+void GeoNode_SetCallback(S1_GraphNode* arg0, S1_func_D_86002F34_000_010 arg1, void* arg2) ;
 
 S1_GraphNode* GeoNode_CreateContainer(S1_MainPoolState* arg0, S1_GraphNode* arg1) ;
 
@@ -1030,7 +1030,7 @@ S1_unk_D_86002F34_alt1* GeoNode_CreateType4(S1_MemoryBlock* arg0, S1_unk_D_86002
 
 S1_unk_D_86002F34_alt16* GeoNode_CreateBackground(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt16* arg1, u8 arg2, u8 arg3, u8 arg4) ;
 
-s32 func_8003820C(s32 arg0, s32 arg1) ;
+s32 GeoNode_CreateClearDepth(s32 arg0, s32 arg1) ;
 
 S1_unk_D_8690A610* GeoNode_CreateFog(s32 arg0, S1_unk_D_8690A610* arg1, s16 arg2, s16 arg3, u8 r, u8 g, u8 b, u8 a) ;
 
@@ -1053,9 +1053,9 @@ typedef struct Candidate38390UnsignedVector {
 
 S1_unk_D_86002F34_alt19* GeoNode_CreateAmbientLight(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt19* arg1, u8 r, u8 g, u8 b) ;
 
-s32 func_80038474(s32 arg0, s32 arg1) ;
+s32 GeoNode_CreateUpdateLights(s32 arg0, s32 arg1) ;
 
-S1_GraphNode *func_800384C0(void *arg0, S1_GraphNode *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u16 arg8) ;
+S1_GraphNode *GeoNode_CreateShadowContext(void *arg0, S1_GraphNode *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u16 arg8) ;
 
 S1_unk_D_86002F34_alt12* GeoNode_CreateShadow(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt12* arg1, s16 arg2, s16 arg3, s16 arg4,
                                     s16 arg5) ;
@@ -1075,9 +1075,9 @@ S1_unk_D_86002F34_alt7* GeoNode_CreateDisplayListPart(S1_MainPoolState* arg0, S1
 
 S1_unk_D_86002F58_004_000 *GeoNode_CreateModelPart(S1_MainPoolState *pool, void *storage, s16 model, S1_Vec3f *position, S1_Vec3s *rotation, S1_Vec3f *scale) ;
 
-void *func_8003899C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) ;
+void *GeoNode_CreateDisplayListMatrix(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) ;
 
-extern void *func_8003899C(s32, s32, s32, s32, void *);
+extern void *GeoNode_CreateDisplayListMatrix(s32, s32, s32, s32, void *);
 void *GeoNode_CreateDisplayListMatrixFromTransform(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) ;
 
 S1_unk_D_86002F34_alt9* GeoNode_CreateScale(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt9* arg1, s32 arg2, Gfx* arg3, S1_Vec3f* arg4,
@@ -1609,7 +1609,7 @@ void geo_layout_cmd_create_perspective(void) ;
 
 void geo_layout_cmd_create_background(void) ;
 
-extern s32 func_8003820C(s32, s32);
+extern s32 GeoNode_CreateClearDepth(s32, s32);
 void geo_layout_cmd_create_clear_depth(void) ;
 
 void geo_layout_cmd_noop(void) ;
@@ -1621,7 +1621,7 @@ void geo_layout_cmd_create_light(void) ;
 
 void geo_layout_cmd_28(void) ;
 
-s32 func_80038474(s32, s32);
+s32 GeoNode_CreateUpdateLights(s32, s32);
 
 void geo_layout_cmd_29(void) ;
 

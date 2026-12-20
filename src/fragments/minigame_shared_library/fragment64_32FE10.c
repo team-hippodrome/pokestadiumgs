@@ -237,7 +237,7 @@ void func_87F0DB3C(u8 *arg0, s32 arg1, S1_unk_D_86002F58_004_000 *source) {
             data = *(unk_func_87F0D96C_014 **)(object + 0x38);
             func_8003F1DC(object + 0x24);
             func_8003F114(object + 0x24, 0, -1, *(void **)(arg0 + 0x20));
-            func_80037E3C(object + 0x24, func_87F0D96C, data);
+            GeoNode_SetCallback(object + 0x24, func_87F0D96C, data);
             data->unk_00 = arg1;
             data->unk_04 = source;
         }

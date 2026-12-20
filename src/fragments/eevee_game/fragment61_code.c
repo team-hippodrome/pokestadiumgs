@@ -10,13 +10,13 @@
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
-extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
+extern void GeoCamera_SetEyeAtUp(void *, f32, f32, f32, f32, f32, f32, u16);
 extern void func_87C037C0(void *, void *);
 s32 func_86B00020(s32 arg0, void *camera) {
     u16 roll = 0;
 
     GeoCamera_SetPerspective(camera, D_86B0D174, 100.0f, 12800.0f);
-    func_80038E14(camera, 0, (__sinf(D_86B0D16C) * D_86B0D168) + 400.0f + D_86B0D170, (__cosf(D_86B0D16C) * D_86B0D168), 0.0f, D_86B0D170, 0.0f, roll);
+    GeoCamera_SetEyeAtUp(camera, 0, (__sinf(D_86B0D16C) * D_86B0D168) + 400.0f + D_86B0D170, (__cosf(D_86B0D16C) * D_86B0D168), 0.0f, D_86B0D170, 0.0f, roll);
     if (D_86B17EAC == 0) {
         func_87C037C0(&D_86B17E2C, camera);
     }
@@ -204,7 +204,7 @@ extern void ModelLibrary_Load(s32);
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 extern s32 ModelLibrary_BuildTintedModel(s32, s32, s32, ColorAdjustment);
 extern void func_8003F018(void *);
-extern void func_80037E3C(u8 *, void *, s32);
+extern void GeoNode_SetCallback(u8 *, void *, s32);
 extern void func_87F03BB0(void *, s32);
 extern void func_87F029B8(void *, s32);
 extern void func_86B0B608(s32);
@@ -362,13 +362,13 @@ void func_86B00A3C(void) {
     }
     for (i = 0; i < 4; i++) {
         func_8003F018(&D_86B16DA0[i]);
-        func_80037E3C(&D_86B16DA0[i], func_86B023FC, i);
+        GeoNode_SetCallback(&D_86B16DA0[i], func_86B023FC, i);
         D_86B16DA0[i].unk_030.z = sixth;
         D_86B16DA0[i].unk_030.y = sixth;
         D_86B16DA0[i].unk_030.x = sixth;
     }
     func_8003F018((u8 *)&D_86B17910);
-    func_80037E3C((u8 *)&D_86B17910, func_86B03228, 0);
+    GeoNode_SetCallback((u8 *)&D_86B17910, func_86B03228, 0);
     *(f32 *)((u8 *)&D_86B17910 + 0x38) = 0.5f;
     *(f32 *)((u8 *)&D_86B17910 + 0x34) = *(f32 *)((u8 *)&D_86B17910 + 0x38);
     *(f32 *)((u8 *)&D_86B17910 + 0x30) = *(f32 *)((u8 *)&D_86B17910 + 0x34);
@@ -3583,7 +3583,7 @@ void func_86B0B500(void) {
 void D_86B0B600(void) {
 }
 
-extern void func_80037E3C(u8 *, void *, s32);
+extern void GeoNode_SetCallback(u8 *, void *, s32);
 extern s32 func_86B0355C(s32, S1_unk_D_86002F58_004_000 *);
 extern void D_86B0B600();
 extern s32 D_86B0E7F0;
@@ -3594,7 +3594,7 @@ void func_86B0B608(s32 arg0) {
     u8 *object;
     object = func_87F025B8(&D_86B0E1A8, D_86B0B600);
     if (object != NULL) {
-        func_80037E3C(object + 0x24, func_86B0355C, arg0);
+        GeoNode_SetCallback(object + 0x24, func_86B0355C, arg0);
         *(f32 *)(object + 0x48) = *(f32 *)(D_86B17A78 + (arg0 << 3) + 0x14);
         *(f32 *)(object + 0x4C) = 0.0f;
         *(f32 *)(object + 0x50) = *(f32 *)(D_86B17A78 + (arg0 << 3) + 0x18);

@@ -16,7 +16,7 @@
 #include "controller.h"
 
 
-extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
+extern void GeoCamera_SetEyeAtUp(s32, s32, s32, s32, f32, f32, f32, s32);
 extern void *func_87F025B8(void *, void *);
 extern void func_87F0455C(void);
 extern void func_87F04314(s32, s32, s32, void *, s32, s32, s32, s32, s32, void *, void *, void *);
@@ -563,7 +563,7 @@ s32 func_87E17484(void *arg0) {
 
 // The die camera, from the scalars at die +0x1158 (unk_func_87F0C358).
 s32 func_87E176A0(s32 arg0, s32 arg1) {
-    func_80038E14(arg1, (*(s32 *)((u8 *)D_87E1EC88 + 0x1158)), (*(s32 *)((u8 *)D_87E1EC88 + 0x115C)), (*(s32 *)((u8 *)D_87E1EC88 + 0x1160)), (*(f32 *)((u8 *)D_87E1EC88 + 0x1164)), (*(f32 *)((u8 *)D_87E1EC88 + 0x1168)), (*(f32 *)((u8 *)D_87E1EC88 + 0x116C)), 0);
+    GeoCamera_SetEyeAtUp(arg1, (*(s32 *)((u8 *)D_87E1EC88 + 0x1158)), (*(s32 *)((u8 *)D_87E1EC88 + 0x115C)), (*(s32 *)((u8 *)D_87E1EC88 + 0x1160)), (*(f32 *)((u8 *)D_87E1EC88 + 0x1164)), (*(f32 *)((u8 *)D_87E1EC88 + 0x1168)), (*(f32 *)((u8 *)D_87E1EC88 + 0x116C)), 0);
     return 1;
 }
 
