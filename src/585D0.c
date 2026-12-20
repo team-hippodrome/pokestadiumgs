@@ -28,9 +28,13 @@ void func_800579E8(u8 *arg0, u16 arg1)
   arg0[1] = (new_var = arg1 >> 8);
 }
 
+/* Empty function; nothing calls or references it. */
 void func_800579FC(void) {}
+/* Empty filler function after func_800579FC; nothing calls or references it. */
 void func_800579FC_padding(void) {}
+/* Empty filler function after func_800579FC; nothing calls or references it. */
 void func_800579FC_padding2(void) {}
+/* Empty filler function after func_800579FC; nothing calls or references it. */
 void func_800579FC_padding3(void) {}
 
 extern u8 D_80128574[];
@@ -93,7 +97,10 @@ loop_1:
     goto loop_1;
 }
 
-s32 func_80057C74(s8 *arg0) {
+/* Returns 1 if the 11-byte Game Boy name at arg0 contains the 0x50 string terminator, else 0.
+ * The save checks use it on the player name (Gen 1 0x2598, Gen 2 0x200B) to reject blank or corrupt saves.
+ * Called by GbSave_IsGen1ChecksumValid, GbSave_IsGsChecksumValid and GbSave_IsCrystalChecksumValid. */
+s32 GbSave_IsNameTerminated(s8 *arg0) {
     s32 i = 0;
     if (*arg0++ == 0x50) return 1;
     i += 1;
@@ -113,7 +120,10 @@ s32 func_80057C74(s8 *arg0) {
 
 // Save-buffer handle passed by value to the format validators.
 
-s32 func_80057D74(s32 arg0, Arg1_80057F58 arg1) {
+/* Validates a cached Red/Blue/Yellow main save (arg1 points at its SRAM 0x2580 copy): the player name must be
+ * terminated and the bytes 0x2598-0x3523 (sMainData plus its complemented checksum) must sum to 0xFF.
+ * Called by func_80057F58 for versions 1-4. */
+s32 GbSave_IsGen1ChecksumValid(s32 arg0, Arg1_80057F58 arg1) {
     s32 result = 0;
     u32 sum = 0;
     u8 *start;
@@ -125,7 +135,7 @@ s32 func_80057D74(s32 arg0, Arg1_80057F58 arg1) {
     last = arg1.p + 0xFA3;
     p = start;
     e = last;
-    if (func_80057C74((s8 *)start) != 0) {
+    if (GbSave_IsNameTerminated((s8 *)start) != 0) {
         if (p <= e) {
             do {
                 sum += *p++;
@@ -136,7 +146,10 @@ s32 func_80057D74(s32 arg0, Arg1_80057F58 arg1) {
     return result;
 }
 
-s32 func_80057E08(s32 arg0, Arg1_80057F58 arg1) {
+/* Validates a cached Gold/Silver main save (arg1 points at its SRAM 0x2000 copy): the player name at 0x200B must be
+ * terminated and the 16-bit sum of 0x2009-0x2D68 must equal the little-endian checksum at 0x2D69.
+ * Called by func_80057F58 for versions 5 and 6. */
+s32 GbSave_IsGsChecksumValid(s32 arg0, Arg1_80057F58 arg1) {
     s32 result = 0;
     u32 sum = 0;
     u8 *start;
@@ -148,7 +161,7 @@ s32 func_80057E08(s32 arg0, Arg1_80057F58 arg1) {
     last = arg1.p + 0xD68;
     p = start;
     e = last;
-    if (func_80057C74((s8 *)(arg1.p + 0xB)) != 0) {
+    if (GbSave_IsNameTerminated((s8 *)(arg1.p + 0xB)) != 0) {
         if (p <= e) {
             do {
                 sum += *p++;
@@ -159,7 +172,10 @@ s32 func_80057E08(s32 arg0, Arg1_80057F58 arg1) {
     return result;
 }
 
-s32 func_80057EB0(s32 arg0, Arg1_80057F58 arg1) {
+/* Validates a cached Crystal main save (arg1 points at its SRAM 0x2000 copy): the player name at 0x200B must be
+ * terminated and the 16-bit sum of 0x2009-0x2B82 must equal the little-endian checksum at 0x2D0D (pokecrystal sChecksum).
+ * Called by func_80057F58 for version 7. */
+s32 GbSave_IsCrystalChecksumValid(s32 arg0, Arg1_80057F58 arg1) {
     s32 result = 0;
     u32 sum = 0;
     u8 *start;
@@ -171,7 +187,7 @@ s32 func_80057EB0(s32 arg0, Arg1_80057F58 arg1) {
     last = arg1.p + 0xB82;
     p = start;
     e = last;
-    if (func_80057C74((s8 *)(arg1.p + 0xB)) != 0) {
+    if (GbSave_IsNameTerminated((s8 *)(arg1.p + 0xB)) != 0) {
         if (p <= e) {
             do {
                 sum += *p++;
@@ -182,9 +198,9 @@ s32 func_80057EB0(s32 arg0, Arg1_80057F58 arg1) {
     return result;
 }
 
-extern s32 func_80057D74(s32, Arg1_80057F58);
-extern s32 func_80057E08(s32, Arg1_80057F58);
-extern s32 func_80057EB0(s32, Arg1_80057F58);
+extern s32 GbSave_IsGen1ChecksumValid(s32, Arg1_80057F58);
+extern s32 GbSave_IsGsChecksumValid(s32, Arg1_80057F58);
+extern s32 GbSave_IsCrystalChecksumValid(s32, Arg1_80057F58);
 s32 func_80057F58(s32 arg0, Arg1_80057F58 arg1) {
     s32 result = 0;
     switch (func_8005D92C(arg0)) {
@@ -192,14 +208,14 @@ s32 func_80057F58(s32 arg0, Arg1_80057F58 arg1) {
     case 2:
     case 3:
     case 4:
-        result = func_80057D74(arg0, arg1);
+        result = GbSave_IsGen1ChecksumValid(arg0, arg1);
         break;
     case 5:
     case 6:
-        result = func_80057E08(arg0, arg1);
+        result = GbSave_IsGsChecksumValid(arg0, arg1);
         break;
     case 7:
-        result = func_80057EB0(arg0, arg1);
+        result = GbSave_IsCrystalChecksumValid(arg0, arg1);
         break;
     }
     return result;
@@ -481,7 +497,9 @@ s32 func_80058D18(s32 arg0)
 s32 func_80058D98(s32 arg0) {
     return func_80057BCC(arg0, (s32)((unk_D_801285D0 *)D_801285D8)[arg0].unk_00, 0x600, 0x640);
 }
+/* Empty filler function after func_80058D98; nothing calls or references it. */
 void func_80058D98_padding(void) {}
+/* Empty filler function after func_80058D98; nothing calls or references it. */
 void func_80058D98_padding2(void) {}
 
 s32 func_80058DE4(s32 arg0)
@@ -521,7 +539,10 @@ s32 func_80058F18(s32 arg0) {
     return result;
 }
 
-s32 func_80058FD0(s32 arg0) {
+/* Recomputes the main-save checksum of the cached save in port arg0 and writes only the checksum block back to the
+ * cartridge (Gen 1: 0x3520; Gen 2: 0x2D00 and its 0x7F00 copy). Returns 1 on success.
+ * Called by func_88506B2C in the Trade Machine (//@src/fragments/trade_machine/fragment34_1C3FA0.c) after a trade. */
+s32 GbSave_RewriteChecksum(s32 arg0) {
     s32 result = 0;
     switch (func_8005D92C(arg0)) {
     case 1:
@@ -542,14 +563,16 @@ s32 func_80058FD0(s32 arg0) {
 }
 
 extern s32 GbPak_ReadCommand(s32, u8 *, s32, s32);
-extern s32 func_800591BC(s32, s32);
+extern s32 GbSave_WriteGen1BoxBank(s32, s32);
 s32 func_80059050(s32 arg0, s32 arg1) {
     s32 base = (s32)((unk_D_801285D0 *)D_801285D4)[arg0].unk_00;
     s32 size = (arg1 == 0) ? 0x4000 : 0x6000;
     return GbPak_ReadCommand(arg0, base + arg1 * 0x1A60, size, 0x1A60) == 0;
 }
 
-s32 func_800590CC(s32 arg0) {
+/* Reads both Red/Blue/Yellow PC box banks (SRAM 0x4000 and 0x6000, 0x1A60 bytes each) into the port's box buffer.
+ * Returns 1 only if both reads succeed. Called by GbSave_ReadBoxBanks. */
+s32 GbSave_ReadGen1BoxBanks(s32 arg0) {
     if (func_80059050(arg0, 0) != 0) {
         return func_80059050(arg0, 1);
     }
@@ -562,7 +585,9 @@ s32 func_8005910C(s32 arg0) {
     return GbPak_ReadCommand(arg0, ((unk_D_801285D0 *)D_801285D4)[arg0].unk_00, 0x4000, 0x3E40) == 0;
 }
 
-s32 func_8005914C(s32 arg0) {
+/* Reads the PC box banks of the cartridge in port arg0, picking the Gen 1 (GbSave_ReadGen1BoxBanks) or Gen 2
+ * (func_8005910C) layout from the detected version. Called by func_80059DD0. */
+s32 GbSave_ReadBoxBanks(s32 arg0) {
     s32 result;
     result = 0x0;
     switch ((u16)func_8005D92C(arg0)) {
@@ -570,7 +595,7 @@ s32 func_8005914C(s32 arg0) {
     case 2:
     case 3:
     case 4:
-        result = func_800590CC(arg0);
+        result = GbSave_ReadGen1BoxBanks(arg0);
         break;
     case 5:
     case 6:
@@ -581,20 +606,26 @@ s32 func_8005914C(s32 arg0) {
     return result;
 }
 
-s32 func_800591BC(s32 arg0, s32 arg1) {
+/* Writes Red/Blue/Yellow box bank arg1 (0: SRAM 0x4000, 1: 0x6000; 0x1A60 bytes) from the port's box buffer to the
+ * cartridge, retrying through func_80057BCC. Called by GbSave_WriteGen1BoxBanks. */
+s32 GbSave_WriteGen1BoxBank(s32 arg0, s32 arg1) {
     s32 base = (s32)((unk_D_801285D0 *)D_801285D4)[arg0].unk_00;
     s32 size = (arg1 == 0) ? 0x4000 : 0x6000;
     return func_80057BCC(arg0, base + arg1 * 0x1A60, size, 0x1A60);
 }
 
-s32 func_80059234(s32 arg0) {
-    if (func_800591BC(arg0, 0) != 0) {
-        return func_800591BC(arg0, 1);
+/* Writes both Red/Blue/Yellow PC box banks back to the cartridge; returns 1 only if both writes succeed.
+ * Called by func_800592B0. */
+s32 GbSave_WriteGen1BoxBanks(s32 arg0) {
+    if (GbSave_WriteGen1BoxBank(arg0, 0) != 0) {
+        return GbSave_WriteGen1BoxBank(arg0, 1);
     }
     return 0;
 }
 
-s32 func_80059274(s32 arg0) {
+/* Writes the Gold/Silver/Crystal PC box buffer (0x3E40 bytes, boxes 1-14) back to SRAM 0x4000 on the cartridge.
+ * Called by func_800592B0. */
+s32 GbSave_WriteGen2BoxBanks(s32 arg0) {
     func_80057BCC(arg0, (s32)((unk_D_801285D0 *)D_801285D4)[arg0].unk_00, 0x4000, 0x3E40);
 }
 
@@ -606,12 +637,12 @@ s32 func_800592B0(s32 arg0) {
     case 2:
     case 3:
     case 4:
-        result = func_80059234(arg0);
+        result = GbSave_WriteGen1BoxBanks(arg0);
         break;
     case 5:
     case 6:
     case 7:
-        result = func_80059274(arg0);
+        result = GbSave_WriteGen2BoxBanks(arg0);
         break;
     }
     return result;
@@ -680,7 +711,9 @@ void func_80059578(s32 arg0)
 
 extern void func_80059488(s32 arg0);
 extern void func_80059578(s32 arg0);
-void func_80059670(s32 arg0) {
+/* Resets the port's cached PC boxes to empty (0xFF fill with each box count set to 0), using the Gen 1
+ * (func_80059488) or Gen 2 (func_80059578) layout. Called by func_80059DD0. */
+void GbSave_ClearBoxBuffers(s32 arg0) {
     switch (func_8005D92C(arg0)) {
         case 1: case 2: case 3: case 4:
             func_80059488(arg0);
@@ -877,13 +910,13 @@ s32 func_80059DD0(s32 arg0)
     if (p->unk_64 != NULL) {
         p->flags |= 4;
         if (func_8005DB84(arg0) > 0) {
-            result = func_8005914C(arg0);
+            result = GbSave_ReadBoxBanks(arg0);
             if (result == 0) {
                 main_pool_try_free(p->unk_64);
             }
         } else {
-            func_8005AFF4(arg0);
-            func_80059670(arg0);
+            GbSave_SetGen1BoxesInitialized(arg0);
+            GbSave_ClearBoxBuffers(arg0);
             result = 1;
         }
     }
@@ -1212,6 +1245,7 @@ void GbSave_CollectGsFeatureFlags(s32 port) {
     }
 }
 
+/* Empty function; nothing calls or references it. */
 void func_8005A8E4(void) {
 }
 
@@ -1433,7 +1467,9 @@ s32 func_8005AEA0(void) {
 extern u16 func_80060A4C(const u8 *);
 extern s32 func_80057A80(s32 arg0);
 extern void func_80060A84(u8* arg0, s32 arg1);
-void func_8005AFF4(s32 arg0) {
+/* For Red/Blue/Yellow saves, sets bit 7 of the current-box byte (SRAM 0x284C, pokered wCurrentBoxNum), the flag those
+ * games set once the PC boxes have been initialized. Called by func_80059DD0 after it resets the box buffers. */
+void GbSave_SetGen1BoxesInitialized(s32 arg0) {
     s32 record;
     u16 value;
     if (func_80057A80(arg0) != 0) {
@@ -1633,7 +1669,10 @@ void GbSave_WriteGen1PartyPokemon(u8 *mon, s32 port, s32 slot) {
 
 extern void func_800616BC(u8 *, u8 *);
 extern u8 *func_80060EC8(void *, void *);
-void func_8005B848(u8 *arg0, s32 arg1, s32 arg2) {
+/* Writes Stadium-format Pokemon arg0 into Gold/Silver party slot arg2 of the cached save in port arg1: the 48-byte
+ * party struct (0x2892), OT name, nickname and the species list entry (0xFD for an Egg).
+ * Called by func_8005BA00 for versions 5 and 6. */
+void GbSave_WriteGsPartyPokemon(u8 *arg0, s32 arg1, s32 arg2) {
     s32 base;
     s32 record;
     base = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
@@ -1647,7 +1686,8 @@ void func_8005B848(u8 *arg0, s32 arg1, s32 arg2) {
 
 extern u8 *func_80060EC8(void *, void *);
 extern void func_800616BC(u8 *arg0, u8 *arg1);
-void func_8005B924(u8 *arg0, s32 arg1, s32 arg2) {
+/* Crystal version of GbSave_WriteGsPartyPokemon (party at SRAM 0x2865). Called by func_8005BA00 for version 7. */
+void GbSave_WriteCrystalPartyPokemon(u8 *arg0, s32 arg1, s32 arg2) {
     s32 base;
     s32 record;
     base = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
@@ -1671,10 +1711,10 @@ void func_8005BA00(u8 *arg0, s32 arg1, s32 arg2) {
             break;
         case 5:
         case 6:
-            func_8005B848(arg0, arg1, arg2);
+            GbSave_WriteGsPartyPokemon(arg0, arg1, arg2);
             break;
         case 7:
-            func_8005B924(arg0, arg1, arg2);
+            GbSave_WriteCrystalPartyPokemon(arg0, arg1, arg2);
             break;
     }
 }
@@ -1850,7 +1890,9 @@ void func_8005C060(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 extern s32 func_8005CF20(s32, s32, s32);
-void func_8005C0B0(s32 arg0, s32 arg1, s32 arg2) {
+/* Copies entry arg2 (item id, quantity) of the Red/Blue/Yellow PC item list (SRAM 0x27E7) into arg0 when the entry is
+ * within the stored count. Called by func_8005C22C. */
+void GbSave_GetGen1ItemPair(s32 arg0, s32 arg1, s32 arg2) {
     typedef struct {u8 first; u8 second;} Pair;
     s32 base = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     if (arg2 >= 0) {
@@ -1861,7 +1903,8 @@ void func_8005C0B0(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 extern s32 func_8005CF20(s32 arg0, s32 arg1, s32 arg2);
-void func_8005C12C(s32 arg0, s32 arg1, s32 arg2) {
+/* Gold/Silver version of GbSave_GetGen1ItemPair (PC item list at SRAM 0x247F). Called by func_8005C22C. */
+void GbSave_GetGsItemPair(s32 arg0, s32 arg1, s32 arg2) {
     s32 base = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     base += 9;
     if (arg2 >= 0) {
@@ -1872,7 +1915,8 @@ void func_8005C12C(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 extern s32 func_8005CF20(s32 arg0, s32 arg1, s32 arg2);
-void func_8005C1AC(s32 arg0, s32 arg1, s32 arg2) {
+/* Crystal version of GbSave_GetGen1ItemPair (PC item list one byte later than Gold/Silver). Called by func_8005C22C. */
+void GbSave_GetCrystalItemPair(s32 arg0, s32 arg1, s32 arg2) {
     s32 base = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     base += 9;
     if (arg2 >= 0) {
@@ -1883,23 +1927,23 @@ void func_8005C1AC(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 extern u8 func_8005D92C(s32 index);
-extern void func_8005C0B0(s32, s32, s32);
-extern void func_8005C12C(s32, s32, s32);
-extern void func_8005C1AC(s32, s32, s32);
+extern void GbSave_GetGen1ItemPair(s32, s32, s32);
+extern void GbSave_GetGsItemPair(s32, s32, s32);
+extern void GbSave_GetCrystalItemPair(s32, s32, s32);
 void func_8005C22C(s32 arg0, s32 arg1, s32 arg2) {
     switch (func_8005D92C(arg1)) {
     case 1:
     case 2:
     case 3:
     case 4:
-        func_8005C0B0(arg0, arg1, arg2);
+        GbSave_GetGen1ItemPair(arg0, arg1, arg2);
         break;
     case 5:
     case 6:
-        func_8005C12C(arg0, arg1, arg2);
+        GbSave_GetGsItemPair(arg0, arg1, arg2);
         break;
     case 7:
-        func_8005C1AC(arg0, arg1, arg2);
+        GbSave_GetCrystalItemPair(arg0, arg1, arg2);
         break;
     }
 }
@@ -1912,7 +1956,9 @@ void GbSave_SetGen1ItemPair(s32 source, s32 port, s32 entry) {
     }
 }
 
-void func_8005C2FC(s32 arg0, s32 arg1, s32 arg2)
+/* Gold/Silver version of GbSave_SetGen1ItemPair: stores pair arg0 as entry arg2 (0-49) of the PC item list.
+ * Called by func_8005C394. */
+void GbSave_SetGsItemPair(s32 arg0, s32 arg1, s32 arg2)
 {
     typedef struct { u8 first; u8 second; } Pair;
     s32 temp_v0;
@@ -1922,7 +1968,8 @@ void func_8005C2FC(s32 arg0, s32 arg1, s32 arg2)
     }
 }
 
-void func_8005C348(s32 arg0, s32 arg1, s32 arg2)
+/* Crystal version of GbSave_SetGen1ItemPair. Called by func_8005C394. */
+void GbSave_SetCrystalItemPair(s32 arg0, s32 arg1, s32 arg2)
 {
     typedef struct { u8 first; u8 second; } Pair;
     s32 temp_v0;
@@ -1933,8 +1980,8 @@ void func_8005C348(s32 arg0, s32 arg1, s32 arg2)
 }
 
 extern void GbSave_SetGen1ItemPair(s32, s32, s32);
-extern void func_8005C2FC(s32, s32, s32);
-extern void func_8005C348(s32, s32, s32);
+extern void GbSave_SetGsItemPair(s32, s32, s32);
+extern void GbSave_SetCrystalItemPair(s32, s32, s32);
 void func_8005C394(s32 arg0, s32 arg1, s32 arg2) {
     switch (func_8005D92C(arg1)) {
         case 1:
@@ -1945,10 +1992,10 @@ void func_8005C394(s32 arg0, s32 arg1, s32 arg2) {
             break;
         case 5:
         case 6:
-            func_8005C2FC(arg0, arg1, arg2);
+            GbSave_SetGsItemPair(arg0, arg1, arg2);
             break;
         case 7:
-            func_8005C348(arg0, arg1, arg2);
+            GbSave_SetCrystalItemPair(arg0, arg1, arg2);
             break;
     }
 }
@@ -2000,18 +2047,23 @@ void GbSave_ClampInventoryPacket(u8 *data) {
 }
 
 extern void _bzero(s32, s32);
-void func_8005C52C(s32 arg0, s32 arg1) {
+/* Fills the 0x98-byte inventory packet arg0 from a Red/Blue/Yellow save: the bag item list (SRAM 0x25C9, 0x2A bytes)
+ * goes to packet offset 0x39 and the Gen 2-only TM/HM, key item and ball areas stay zero. Called by func_8005C614. */
+void GbSave_ReadGen1Inventory(s32 arg0, s32 arg1) {
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     _bzero(arg0, 0x98);
     _bcopy(v0 + 0x49, arg0 + 0x39, 0x2A);
 }
 
-void func_8005C584(s32 arg0, s32 arg1) {
+/* Copies the Gold/Silver bag (TM/HM counts, items, key items, balls; 0x98 bytes from SRAM 0x23E6) into arg0.
+ * Called by func_8005C614. */
+void GbSave_ReadGsInventory(s32 arg0, s32 arg1) {
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     _bcopy(v0 + 0x3E6, arg0, 0x98);
 }
 
-void func_8005C5CC(s32 arg0, s32 arg1) {
+/* Crystal version of GbSave_ReadGsInventory (bag at SRAM 0x23E7). Called by func_8005C614. */
+void GbSave_ReadCrystalInventory(s32 arg0, s32 arg1) {
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     _bcopy(v0 + 0x3E7, arg0, 0x98);
 }
@@ -2022,30 +2074,33 @@ void func_8005C614(s32 arg0, s32 arg1) {
         case 2:
         case 3:
         case 4:
-            func_8005C52C(arg0, arg1);
+            GbSave_ReadGen1Inventory(arg0, arg1);
             break;
         case 5:
         case 6:
-            func_8005C584(arg0, arg1);
+            GbSave_ReadGsInventory(arg0, arg1);
             break;
         case 7:
-            func_8005C5CC(arg0, arg1);
+            GbSave_ReadCrystalInventory(arg0, arg1);
             break;
     }
     GbSave_ClampInventoryPacket((u8 *)arg0);
 }
 
-void func_8005C694(s32 arg0, s32 arg1) {
+/* Writes the item list of inventory packet arg0 back to the Red/Blue/Yellow bag (SRAM 0x25C9). Called by func_8005C750. */
+void GbSave_WriteGen1Inventory(s32 arg0, s32 arg1) {
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     _bcopy(arg0 + 0x39, v0 + 0x49, 0x2A);
 }
 
-void func_8005C6D8(s32 arg0, s32 arg1) {
+/* Writes inventory packet arg0 back to the Gold/Silver bag (SRAM 0x23E6). Called by func_8005C750. */
+void GbSave_WriteGsInventory(s32 arg0, s32 arg1) {
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     _bcopy(arg0, v0 + 0x3E6, 0x98);
 }
 
-void func_8005C714(s32 arg0, s32 arg1) {
+/* Writes inventory packet arg0 back to the Crystal bag (SRAM 0x23E7). Called by func_8005C750. */
+void GbSave_WriteCrystalInventory(s32 arg0, s32 arg1) {
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     _bcopy(arg0, v0 + 0x3E7, 0x98);
 }
@@ -2061,14 +2116,14 @@ void func_8005C750(s32 arg0, s32 arg1) {
     case 2:
     case 3:
     case 4:
-        func_8005C694(arg0, arg1);
+        GbSave_WriteGen1Inventory(arg0, arg1);
         return;
     case 5:
     case 6:
-        func_8005C6D8(arg0, arg1);
+        GbSave_WriteGsInventory(arg0, arg1);
         return;
     case 7:
-        func_8005C714(arg0, arg1);
+        GbSave_WriteCrystalInventory(arg0, arg1);
         return;
     }
 }
@@ -2187,7 +2242,10 @@ s32 GbSave_GetRecordCapacity(s32 selector) {
     return result;
 }
 
-s32 func_8005CB38(s32 arg0, s32 arg1) {
+/* Number of separate lists a Game Boy save record type has: 12 PC boxes (Gen 1) or 14 (Gen 2) for type 0x21,
+ * 1 for the other types 0x20-0x28. Called by the Lab PC, Pokemon Lab, Pokedex, Team Entry and widget fragments
+ * (e.g. func_88204080 //@src/fragments/lab_pc/fragment31_1768F0.c). */
+s32 GbSave_GetRecordListCount(s32 arg0, s32 arg1) {
     s32 result = 0;
     switch ((s32)arg1) {
     case 0x21:
@@ -2416,7 +2474,9 @@ s32 func_8005CF20(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 extern s32 func_8005CF20(s32, s32, s32);
-void func_8005CFE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* Red/Blue/Yellow version of GbSave_TruncateCrystalRecordCount: sets the stored count of record type arg0 to arg3
+ * and writes the 0xFF list terminator (party 0x2F2C, boxes via func_8005C060, PC items 0x27E6). Called by func_8005D2BC. */
+void GbSave_TruncateGen1RecordCount(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *record = ((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     if (arg3 < func_8005CF20(arg0, arg1, arg2)) {
         switch (arg0) {
@@ -2438,7 +2498,9 @@ void func_8005CFE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern s32 func_8005CF20(s32, s32, s32);
-void func_8005D0B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* Gold/Silver version of GbSave_TruncateCrystalRecordCount (party 0x288A, PC items 0x247E, type 0x24 in the
+ * bank-0 buffer). Called by func_8005D2BC. */
+void GbSave_TruncateGsRecordCount(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *base = ((GbSavePortView *)D_80128570)[arg1].save_data.p;
     unk_func_8005DF98_mail *data = (unk_func_8005DF98_mail *)((GbSavePortView *)D_80128570)[arg1].unk_68;
     if (arg3 < func_8005CF20(arg0, arg1, arg2)) {
@@ -2502,8 +2564,8 @@ void GbSave_TruncateCrystalRecordCount(s32 selector, s32 port, s32 box, s32 coun
 
 extern u8 func_8005D92C(s32 index);
 
-extern void func_8005CFE8(s32, s32, s32, s32);
-extern void func_8005D0B0(s32, s32, s32, s32);
+extern void GbSave_TruncateGen1RecordCount(s32, s32, s32, s32);
+extern void GbSave_TruncateGsRecordCount(s32, s32, s32, s32);
 extern void GbSave_TruncateCrystalRecordCount(s32, s32, s32, s32);
 void func_8005D2BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     switch (func_8005D92C(arg1)) {
@@ -2511,11 +2573,11 @@ void func_8005D2BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     case 2:
     case 3:
     case 4:
-        func_8005CFE8(arg0, arg1, arg2, arg3);
+        GbSave_TruncateGen1RecordCount(arg0, arg1, arg2, arg3);
         break;
     case 5:
     case 6:
-        func_8005D0B0(arg0, arg1, arg2, arg3);
+        GbSave_TruncateGsRecordCount(arg0, arg1, arg2, arg3);
         break;
     case 7:
         GbSave_TruncateCrystalRecordCount(arg0, arg1, arg2, arg3);
@@ -2784,7 +2846,9 @@ s32 func_8005DA1C(s32 arg0)
 extern u8 func_8005D92C(s32 index);
 extern void func_80060A84(u8 *arg0, s32 arg1);
 
-void func_8005DAC8(s32 arg0, u16 arg1) {
+/* Writes trainer ID arg1 (big-endian) into the cached save: Gen 1 SRAM 0x2605 (pokered wPlayerID), Gen 2 0x2009
+ * (wPlayerID). Called by func_8F8013FC in the debug Pokemon editor (//@src/fragments/debug_pokemon_editor/fragment77_code.c). */
+void GbSave_SetTrainerId(s32 arg0, u16 arg1) {
     if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) != 0) {
         switch (func_8005D92C(arg0)) {
             case 1: case 2: case 3: case 4:
@@ -2903,6 +2967,8 @@ extern u8 D_80128570[]; s32 func_8005DF48(s32 index) { return (((GbSavePortView 
 
 extern u8 D_80128570[]; s32 func_8005DF70(s32 index) { return (((GbSavePortView *)D_80128570)[index].flags & 0x100000) != 0; }
 
+/* Returns the byte at offset 0x5E4 of the port's SRAM bank-0 buffer (SRAM 0xABE4, pokecrystal sBackupMysteryGiftItem)
+ * when that buffer is loaded, else 0. Called by func_881024F8 in the Pokemon Lab (//@src/fragments/pokemon_lab/fragment30_16D4F0.c). */
 u8 func_8005DF98(s32 i) {
     GbSavePortView *p = &((GbSavePortView *)D_80128570)[i];
     u8 r = 0;
@@ -2982,15 +3048,21 @@ void func_8005E1F0(u8 arg0, void *arg1) {
     *(Copy32 *)((unk_func_8005DF98_mail *)entry->unk_68)->unk_5FE = *(Copy32 *)arg1;
 }
 
-void func_8005E278(u8 arg0, void *arg1) {
+/* Copies 3 bytes from SRAM 0xABFA (pokecrystal sMysteryGiftTimer and the byte after it) of the cartridge in port arg0
+ * into arg1. Called by func_81C007A4 (//@src/fragments/mystery_gift_support/fragment88_code.c). */
+void GbSave_GetMysteryGiftTimer(u8 arg0, void *arg1) {
     s32 idx = arg0;
     _bcopy(((unk_D_801285D0 *)D_801285D8)[idx].unk_00 + 0x5FA, arg1, 3);
 }
 
-void func_8005E2BC(u8 arg0, void *arg1) {
+/* Writes 3 bytes from arg1 back to SRAM 0xABFA (sMysteryGiftTimer) in the port's bank-0 buffer.
+ * Called by func_81C007A4 (//@src/fragments/mystery_gift_support/fragment88_code.c). */
+void GbSave_SetMysteryGiftTimer(u8 arg0, void *arg1) {
     _bcopy(arg1, ((unk_D_801285D0 *)D_801285D8)[arg0].unk_00 + 0x5FA, 3);
 }
 
+/* If the port's main save is loaded, copies its version, cached checksum low byte and trainer ID into arg1 and
+ * returns 1; else returns 0. No caller found in code or data. */
 s32 func_8005E304(s32 arg0, void *arg1) {
     s32 temp_v1;
     GbSavePortView *temp_v0;
@@ -3040,7 +3112,9 @@ void GbSave_BuildGen1SpeciesBitmap(s32 port) {
 }
 
 extern void func_8005E350(s32, s32, s32, s32);
-void func_8005E524(u8 arg0, s32 arg1) {
+/* Adds the species of every Pokemon in the 14 cached Gold/Silver/Crystal PC boxes (7 per bank, 0x450 bytes each)
+ * to species bitmap arg1. Called by GbSave_BuildGsSpeciesBitmap and GbSave_BuildCrystalSpeciesBitmap. */
+void GbSave_AddGen2BoxSpeciesToBitmap(u8 arg0, s32 arg1) {
     u8 *base;
     s32 offset;
     s32 saved_arg1;
@@ -3065,8 +3139,10 @@ void func_8005E524(u8 arg0, s32 arg1) {
 
 extern void _bzero(s32, s32);
 extern void func_8005E350(s32, s32, s32, s32);
-extern void func_8005E524(u8, s32);
-void func_8005E5D8(s32 arg0) {
+extern void GbSave_AddGen2BoxSpeciesToBitmap(u8, s32);
+/* Gold/Silver version of GbSave_BuildGen1SpeciesBitmap: clears the port's 0x20-byte species bitmap and sets a bit
+ * for every species in the party (0x288A) and the PC boxes. Called by func_8005E6B8. */
+void GbSave_BuildGsSpeciesBitmap(s32 arg0) {
     s32 sp1C;
     u8 *sp20;
 
@@ -3074,10 +3150,11 @@ void func_8005E5D8(s32 arg0) {
     sp1C = (s32)((GbSavePortView *)D_80128570)[arg0].unk_08;
     _bzero(sp1C, 0x20);
     func_8005E350(sp1C, sp20[0x88A], (s32)(sp20 + 0x88B), 1);
-    func_8005E524((u8)arg0, sp1C);
+    GbSave_AddGen2BoxSpeciesToBitmap((u8)arg0, sp1C);
 }
 
-void func_8005E648(s32 arg0) {
+/* Crystal version of GbSave_BuildGsSpeciesBitmap (party at 0x2865). Called by func_8005E6B8. */
+void GbSave_BuildCrystalSpeciesBitmap(s32 arg0) {
     s32 sp1C;
     u8 *sp20;
 
@@ -3085,7 +3162,7 @@ void func_8005E648(s32 arg0) {
     sp1C = (s32)((GbSavePortView *)D_80128570)[arg0].unk_08;
     _bzero(sp1C, 0x20);
     func_8005E350(sp1C, sp20[0x865], (s32)(sp20 + 0x866), 1);
-    func_8005E524((u8)arg0, sp1C);
+    GbSave_AddGen2BoxSpeciesToBitmap((u8)arg0, sp1C);
 }
 
 extern u8 func_8005D92C(s32 index);
@@ -3095,10 +3172,10 @@ void func_8005E6B8(s32 arg0) {
             GbSave_BuildGen1SpeciesBitmap(arg0);
             break;
         case 5: case 6:
-            func_8005E5D8(arg0);
+            GbSave_BuildGsSpeciesBitmap(arg0);
             break;
         case 7:
-            func_8005E648(arg0);
+            GbSave_BuildCrystalSpeciesBitmap(arg0);
             break;
     }
 }
@@ -3295,7 +3372,10 @@ s32 func_8005EE4C(s32 arg0) {
 
 extern void func_8004C594(s32, s32);
 extern void func_80060EF8(void *, void *);
-void *func_8005EE88(s32 arg0, s32 arg1, void *arg2) {
+/* Writes the name of PC box arg1 to arg2 and returns arg2 (NULL with no save loaded): Gen 1 builds the box label
+ * through the text system, Gen 2 copies the 9-byte name from SRAM 0x2727 (Gold/Silver) or 0x2703 (Crystal).
+ * Called by the Lab PC, Pokemon Lab, Trade Machine and debug Pokemon editor fragments. */
+void *GbSave_GetBoxName(s32 arg0, s32 arg1, void *arg2) {
     if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) == 0) {
         return 0;
     }
@@ -3510,7 +3590,10 @@ void func_8005F620(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     GbSave_WriteRtcTime(arg0 & 0xFF, arg1 & 0xFFFF, arg2 & 0xFF, arg3 & 0xFF, (s32) arg4, 0);
 }
 
-s32 func_8005F668(s32 arg0, u8 arg1, u8 arg2)
+/* Reads (arg2 0), sets (1) or clears (2) flag arg1 (< 0x50) of the bitfield at SRAM 0xABF0 (pokecrystal
+ * sMysteryGiftDecorationsReceived) in the port's bank-0 buffer. Returns the flag for reads, 1 when done, 0 otherwise.
+ * Called by func_8005F790, func_8005F7B8 and GbSave_ClearGiftDecorationFlag. */
+s32 GbSave_AccessGiftDecorationFlag(s32 arg0, u8 arg1, u8 arg2)
 {
     GbSavePortView *record;
     u8 *ptr;
@@ -3538,18 +3621,20 @@ s32 func_8005F668(s32 arg0, u8 arg1, u8 arg2)
     return result;
 }
 
-extern s32 func_8005F668(s32, u8, u8);
+extern s32 GbSave_AccessGiftDecorationFlag(s32, u8, u8);
 extern s32 GbSave_AccessEventFlag(s32, u16, u8);
 s32 func_8005F790(s32 arg0, u8 arg1) {
-    return func_8005F668(arg0, arg1, 0);
+    return GbSave_AccessGiftDecorationFlag(arg0, arg1, 0);
 }
 
 void func_8005F7B8(s32 arg0, u8 arg1) {
-    func_8005F668(arg0, arg1, 1);
+    GbSave_AccessGiftDecorationFlag(arg0, arg1, 1);
 }
 
-void func_8005F7E0(s32 arg0, u8 arg1) {
-    func_8005F668(arg0, arg1, 2);
+/* Clears flag arg1 of the Mystery Gift decoration bitfield (GbSave_AccessGiftDecorationFlag mode 2).
+ * No caller found in code or data. */
+void GbSave_ClearGiftDecorationFlag(s32 arg0, u8 arg1) {
+    GbSave_AccessGiftDecorationFlag(arg0, arg1, 2);
 }
 
 // Modes 0, 1, and 2 read, set, and clear a saved event flag.
@@ -3755,7 +3840,10 @@ u8 GbSave_GetRoomDecoration(s32 index, u8 category) {
 }
 
 extern u8 func_8005D92C(s32 index);
-s32 func_80060110(s32 arg0) {
+/* Returns the Gold/Silver (SRAM 0x2AA7) or Crystal (0x2A82) first-Unown-seen byte, the byte after the Unown dex and
+ * unlocked-Unown flags (pokecrystal wFirstUnownSeen); 0 for Gen 1. The Pokedex uses it to pick the Unown form shown
+ * for species 201. Called by func_88306B24 (//@src/fragments/pokedex/fragment32_1B6E40.c). */
+s32 GbSave_GetFirstUnownSeen(s32 arg0) {
     if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) == 0) {
         return 0;
     }
@@ -3812,17 +3900,22 @@ s32 func_80060250(s32 port) {
     return ret;
 }
 
+/* Stub that returns 0. No caller found in code or data. */
 s32 func_80060348(s32 arg0, s32 arg1) {
     return 0;
 }
 
+/* Stub that returns 0. Called by func_8FC00FD0 in the debug Making VS fragment (//@src/fragments/debug_making_vs/fragment84_code.c). */
 s32 func_80060358(s32 arg0, s32 arg1) {
     return 0;
 }
 
 extern u8 func_8005D92C(s32 index);
 extern u16 func_80060A4C(const u8 *arg0);
-s32 func_80060368(s32 arg0) {
+/* Returns the Game Corner coin count from the cached save: Gen 1 BCD at SRAM 0x2850 (pokered wPlayerCoins) converted to
+ * binary, Gen 2 big-endian word at 0x23E2 (Gold/Silver) or 0x23E3 (Crystal). Called by func_87E0835C and func_87E1921C
+ * in the mini-game select (//@src/fragments/minigame_select/fragment63_30B540.c). */
+s32 GbSave_GetCoins(s32 arg0) {
     u16 result = 0;
     u16 value;
     if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) == 0) {
@@ -3845,7 +3938,9 @@ s32 func_80060368(s32 arg0) {
 
 extern u8 func_8005D92C(s32 index);
 extern void func_80060A84(u8 *arg0, s32 arg1);
-s32 func_80060538(s32 arg0, u16 arg1) {
+/* Stores coin count arg1 (clamped to 9999) at the GbSave_GetCoins location, as BCD for Gen 1. Returns 0 with no save
+ * loaded. Called by func_87E0835C (//@src/fragments/minigame_select/fragment63_30B540.c). */
+s32 GbSave_SetCoins(s32 arg0, u16 arg1) {
     s32 packed;
     if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) == 0) {
         return 0;
@@ -3878,6 +3973,8 @@ u8 *func_800606D8(u8 *arg0) {
     return (u8 *)"";
 }
 
+/* Stub that returns 0 for port arg0. Called by func_828014AC in the Transfer Pak select screen
+ * (//@src/fragments/transfer_pak_select/fragment10_D5250.c), which therefore never sets that port's bit. */
 s32 func_800606E8(s32 arg0) {
     return 0;
 }

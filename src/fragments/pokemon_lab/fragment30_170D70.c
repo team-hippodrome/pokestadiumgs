@@ -426,8 +426,8 @@ void func_88104214(void)
 /* mkdraft:func_88104214 end */
 
 
-extern s32 func_8005CB38(s32, s32);
-extern s32 func_8005EE88(s32, s32, void *);
+extern s32 GbSave_GetRecordListCount(s32, s32);
+extern s32 GbSave_GetBoxName(s32, s32, void *);
 extern s32 func_88004804(void *, s32, s32, s32, s32, s32, s32, s32, s32, void *, void *, void *, void *, s32, s32);
 
 
@@ -456,13 +456,13 @@ s32 func_88104730(u8 arg0) {
         j = 0;
         if (i == 0) {
             list = (u8 *)D_88104EA0 + 0xC;
-            *(u16 *)(list + 4) = func_8005CB38(D_88006868, 0x21);
+            *(u16 *)(list + 4) = GbSave_GetRecordListCount(D_88006868, 0x21);
             *(void **)((u8 *)D_88104EA0 + 0x38) = Util_Malloc(*(u16 *)(list + 4) * 4);
             if (*(u16 *)(list + 4) != 0) {
                 off = 0;
                 do {
                     *(void **)((u8 *)*(void **)((u8 *)D_88104EA0 + 0x38) + off) = Util_Malloc(9);
-                    func_8005EE88(D_88006868, j, *(void **)((u8 *)*(void **)((u8 *)D_88104EA0 + 0x38) + off));
+                    GbSave_GetBoxName(D_88006868, j, *(void **)((u8 *)*(void **)((u8 *)D_88104EA0 + 0x38) + off));
                     j++;
                     off += 4;
                 } while (j < *(u16 *)(list + 4));

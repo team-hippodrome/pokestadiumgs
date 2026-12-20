@@ -95,7 +95,7 @@ void func_88A00248(void *pool, Unk88A00248Rec **arg1, Unk88A00248Slot **arg2, Un
             counts[i] = func_800532C4(D_88A01B70[i]);
             caps[i] = func_80053230(D_88A01B70[i]);
         } else {
-            counts[i] = func_8005CB38(arg5, D_88A01B70[i]);
+            counts[i] = GbSave_GetRecordListCount(arg5, D_88A01B70[i]);
             caps[i] = GbSave_GetRecordCapacity(D_88A01B70[i]);
         }
     }

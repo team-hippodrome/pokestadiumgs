@@ -85,7 +85,7 @@ s32 func_87F0E790(void *arg0, void *arg1, u8 arg2) {
 /* mkdraft:func_87F0E84C begin */
 extern s32 Deck_ReadEntries(u8 *buffer, s32 remaining, u8 *handle);
 extern s32 GbSave_GetRecordCapacity(s32 selector);
-extern s32 func_8005CB38(s32 arg0, s32 arg1);
+extern s32 GbSave_GetRecordListCount(s32 arg0, s32 arg1);
 
 
 s32 func_87F0E84C(void *arg0, void *arg1, u8 arg2) {
@@ -98,7 +98,7 @@ s32 func_87F0E84C(void *arg0, void *arg1, u8 arg2) {
     u8 *handle;
 
     res = 0;
-    count = func_8005CB38((s32) arg0, 0x21);
+    count = GbSave_GetRecordListCount((s32) arg0, 0x21);
     for (i = 0; i < count; i++) {
         if (res == 0) {
             cap = GbSave_GetRecordCapacity(0x21);

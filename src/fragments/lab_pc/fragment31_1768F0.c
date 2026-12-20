@@ -246,7 +246,7 @@ void func_88204080(void *arg0) {
     s32 var_s0;
     s32 var_s1;
 
-    var_s4 = func_8005CB38(D_88006868, 33);
+    var_s4 = GbSave_GetRecordListCount(D_88006868, 33);
     var_s6 = func_800532C4(17);
     D_88234670[0] = mem_pool_alloc(arg0, var_s4 << 2);
     D_88234670[1] = mem_pool_alloc(arg0, var_s6 << 2);
@@ -255,7 +255,7 @@ void func_88204080(void *arg0) {
         do {
             *(void **)((u8 *)D_88234670[0] + (var_s1 * 4)) =
                 mem_pool_alloc(arg0, 9);
-            func_8005EE88(D_88006868, var_s1,
+            GbSave_GetBoxName(D_88006868, var_s1,
                          *(void **)((u8 *)D_88234670[0] + (var_s1 * 4)));
             var_s1++;
         } while (var_s1 != var_s4);

@@ -407,7 +407,7 @@ void func_88209278(void) {
                         case 2:
                             if (cur.b == 0) {
                                 cur.a = 1;
-                                cur.b = func_8005CB38(D_88006868, 0x21) - 1;
+                                cur.b = GbSave_GetRecordListCount(D_88006868, 0x21) - 1;
                             } else {
                                 cur.b--;
                             }
@@ -420,7 +420,7 @@ void func_88209278(void) {
                             cur.b = 0;
                             break;
                         case 1:
-                            if (func_8005CB38(D_88006868, 0x21) == cur.b + 1) {
+                            if (GbSave_GetRecordListCount(D_88006868, 0x21) == cur.b + 1) {
                                 cur.a = 2;
                                 cur.b = 0;
                             } else {
@@ -1191,7 +1191,7 @@ void func_8820B6C8(void) {
             for(x=174,i=0;i!=4;i+=2,x+=290) {
                 switch(((u8 *)D_88234700 + i)[10]) {
                 case 0:label=func_8004C874(32,0);break;
-                case 1:func_8005EE88(D_88006868,((u8 *)D_88234700 + i)[11],text);label=(s32)text;break;
+                case 1:GbSave_GetBoxName(D_88006868,((u8 *)D_88234700 + i)[11],text);label=(s32)text;break;
                 case 2:func_80053524(((u8 *)D_88234700 + i)[11],text);label=(s32)text;break;
                 }
                 func_80049064(x,83,1,label);

@@ -425,7 +425,7 @@ extern void func_8006249C(void *, s32, u8 *);
 void func_8F8013FC(u8 arg0) {
     u8 *sp1C;
 
-    func_8005DAC8(D_8F809F98, D_8F809FF0);
+    GbSave_SetTrainerId(D_8F809F98, D_8F809FF0);
     if (arg0 == 0) {
         sp1C = func_8006218C(0x20, D_8F809F98, 0, 1);
         func_8006249C(&D_8F803BF4, (s32)D_8F803BF0, sp1C);
@@ -1234,7 +1234,7 @@ void func_8F8031F8(s32 id) {
     D_8F809FE4 = 0;
     func_8F8012C0((u8)D_8F809F9C);
     for (index = 0; index < 14; index++) {
-        func_8005EE88(D_8F809F98, index, D_8F8044EC + index * 0x6F8);
+        GbSave_GetBoxName(D_8F809F98, index, D_8F8044EC + index * 0x6F8);
     }
     D_8F809FF0 = func_8005DA1C(D_8F809F98);
 }

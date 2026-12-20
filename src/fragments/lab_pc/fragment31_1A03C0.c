@@ -429,11 +429,11 @@ void func_8822E290(u8 arg0, LabPCBytePair *arg1, LabPCBytePair *arg2) {
     for (mode = 1; mode < 3; mode++) {
         if (mode == 1) {
             list = &((LabPCListChoiceState *)D_88234950)->list1;
-            list->count = func_8005CB38(D_88006868, 33);
+            list->count = GbSave_GetRecordListCount(D_88006868, 33);
             ((LabPCListChoiceState *)D_88234950)->unk_60 = Util_Malloc(list->count * 4);
             for (i = 0; i < list->count; i++) {
                 ((LabPCListChoiceState *)D_88234950)->unk_60[i] = Util_Malloc(9);
-                func_8005EE88(D_88006868, i, ((LabPCListChoiceState *)D_88234950)->unk_60[i]);
+                GbSave_GetBoxName(D_88006868, i, ((LabPCListChoiceState *)D_88234950)->unk_60[i]);
             }
             list->items = ((LabPCListChoiceState *)D_88234950)->unk_60;
         } else if (mode == 2) {

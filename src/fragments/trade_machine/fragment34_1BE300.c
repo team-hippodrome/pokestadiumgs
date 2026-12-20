@@ -817,7 +817,7 @@ void func_885037EC(void) {
 
 extern s32 GbSave_GetRecordCapacity(s32);
 extern s32 func_8004C8C0(s32);
-extern void func_8005EE88(s32, s32, u8 *);
+extern void GbSave_GetBoxName(s32, s32, u8 *);
 extern void func_880024FC(u8 *, u8 *, u8, s32, s32, s32, s32, s32, s32);
 extern u8 *func_88000578(u8 *, u8);
 extern s32 func_88004804(s32, s32, s16, s32, s32, s32, s32, s32, s32, u8 *, u8 *, u8 *, u8 *, s32, s32);
@@ -916,7 +916,7 @@ void func_88503830(u8 arg0, s8 arg1) {
             if (i != 0 && group[0] != 0) {
                 D_8850D6D0[0x2F]++;
                 D_8850D6D0[D_8850D6D0[0x2F] + 0x31] = i;
-                func_8005EE88(arg1, i - 1, group + 0xA54);
+                GbSave_GetBoxName(arg1, i - 1, group + 0xA54);
             }
             func_80062304(record);
         }

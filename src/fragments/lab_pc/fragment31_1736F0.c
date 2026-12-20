@@ -318,7 +318,7 @@ s32 func_882009D4(void) {
 }
 
 extern s8 D_88006868;
-extern void *func_8005EE88(s32 arg0, s32 arg1, void *arg2);
+extern void *GbSave_GetBoxName(s32 arg0, s32 arg1, void *arg2);
 
 
 s32 func_88200BC4(void) {
@@ -335,7 +335,7 @@ s32 func_88200BC4(void) {
         items = *(u8 ***)((u8 *)D_88A01C30 + group * 0x14 + 0x20);
         for (i = 0; i != count; i++, items++) {
             if (group == 0) {
-                func_8005EE88(D_88006868, i, buffer);
+                GbSave_GetBoxName(D_88006868, i, buffer);
             } else if (group == 1) {
                 func_80053524(i, (u8 *)buffer);
             }

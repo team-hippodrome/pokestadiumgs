@@ -1163,8 +1163,8 @@ extern void func_8004C8C0(s32);
 extern s32 func_8004C990(s32, s32);
 extern u16 func_800532C4(s32);
 extern void func_80053524(s32, void *);
-extern u16 func_8005CB38(s8, s32);
-extern void func_8005EE88(s8, u32, void *);
+extern u16 GbSave_GetRecordListCount(s8, s32);
+extern void GbSave_GetBoxName(s8, u32, void *);
 extern void func_88002AA8(u8 *, s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *);
 extern s32 func_880032C4(void *);
 
@@ -1190,7 +1190,7 @@ void func_88227224(void) {
         M2C_FIELD(D_88234870, u8 *, 0) = 2;
     }
     M2C_FIELD(D_88234870, s32 *, 0x10) = 1;
-    M2C_FIELD(D_88234870, u16 *, 0x18) = func_8005CB38(D_88006868, 0x21);
+    M2C_FIELD(D_88234870, u16 *, 0x18) = GbSave_GetRecordListCount(D_88006868, 0x21);
     M2C_FIELD(D_88234870, u16 *, 0x28) = func_800532C4(0x11);
     M2C_FIELD(D_88234870, u8 **, 0x78) = Util_Malloc(M2C_FIELD(D_88234870, u16 *, 0x18) * 4);
     var_s1 = 0;
@@ -1198,7 +1198,7 @@ void func_88227224(void) {
     var_s0 = 0;
     for (var_s1 = 0; var_s1 < (u16) M2C_FIELD(D_88234870, u16 *, 0x18); var_s1++) {
         *(void **)(*(u8 **)(D_88234870 + 0x78) + var_s1 * 4) = Util_Malloc(9U);
-        func_8005EE88(D_88006868, var_s1, *(void **)(*(u8 **)(D_88234870 + 0x78) + var_s1 * 4));
+        GbSave_GetBoxName(D_88006868, var_s1, *(void **)(*(u8 **)(D_88234870 + 0x78) + var_s1 * 4));
     }
     for (var_s1 = 0; var_s1 < (u16) M2C_FIELD(D_88234870, u16 *, 0x28); var_s1++) {
         *(void **)(*(u8 **)(D_88234870 + 0x7C) + var_s1 * 4) = Util_Malloc(0x12U);
@@ -1515,11 +1515,11 @@ void func_88228390(void) {
     for (i = 0; i < 2; i++) {
         if (i == 0) {
             list = (List197640 *)((u8 *)D_88234880 + 0xC);
-            list->count = func_8005CB38(D_88006868, 0x21);
+            list->count = GbSave_GetRecordListCount(D_88006868, 0x21);
             *(void **)((u8 *)D_88234880 + 0x38) = Util_Malloc(list->count * 4);
             for (j = 0; j < list->count; j++) {
                 (*(void ***)((u8 *)D_88234880 + 0x38))[j] = Util_Malloc(9);
-                func_8005EE88(D_88006868, (s32)j, (*(void ***)((u8 *)D_88234880 + 0x38))[j]);
+                GbSave_GetBoxName(D_88006868, (s32)j, (*(void ***)((u8 *)D_88234880 + 0x38))[j]);
             }
             list->entries = *(void **)((u8 *)D_88234880 + 0x38);
         } else {
