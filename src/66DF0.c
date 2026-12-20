@@ -15,7 +15,9 @@ extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
 extern void *func_8006C58C(void);
 extern void *func_8006C644(void);
 extern u8 fragment27_ROM_START[];
-void func_800661F0(void) {
+/* Game state 6: Earl's Pokemon Academy, with its shared library (fragment 43)
+ * and the academy fragment. */
+void Game_State06_Academy(void) {
     u32 state;
     u32 mode;
     SceneContext661F0 *context;

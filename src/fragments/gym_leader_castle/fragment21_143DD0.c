@@ -110,7 +110,7 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
                         D_82508D0E = -1;
                         StageContext_SetClearColor(0xFFFF);
                         StageFade_StartFromTransparent(5);
-                        func_80035424(0xF);
+                        Audio_FadeOutAllForStage(0xF);
                         goto end;
                     case -2:
                         state = 3;
@@ -131,7 +131,7 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
                         if (*(s16 *)(a2 + 8) == 0 && **(u8 **)(D_82508D10 + arg1 * 0x3C - 0x30) == 1) {
                             state = 7;
                             func_82507BFC();
-                            func_800226C0(0x8D);
+                            Audio_PlayCue(0x8D);
                             Audio_FadeOutMusic(Display_GetRefreshRate());
                             goto end;
                         }
@@ -142,7 +142,7 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
                         } else {
                             func_82507B6C(0x29, func_825028E8(*(u8 **)(a1 + 0xC)));
                         }
-                        func_800226C0(0x8C);
+                        Audio_PlayCue(0x8C);
                         D_82508F6E = 0;
                         break;
                 }
@@ -156,7 +156,7 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
                     if (arg1 == 1) {
                         state = 7;
                         func_82507BFC();
-                        func_800226C0(0x8D);
+                        Audio_PlayCue(0x8D);
                         Audio_FadeOutMusic(Display_GetRefreshRate());
                         goto end;
                     }
@@ -175,7 +175,7 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
                     D_82508D0E = -2;
                     StageContext_SetClearColor(0xFFFF);
                     StageFade_StartFromTransparent(5);
-                    func_80035424(5);
+                    Audio_FadeOutAllForStage(5);
                     goto end;
                 }
                 state = 2;
@@ -253,17 +253,17 @@ s32 func_825043AC(s32 arg0, s32 arg1) {
             break;
     }
     func_8004C398();
-    func_800226C0(0x122);
+    Audio_PlayCue(0x122);
     return result;
 }
 
 extern void Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
-s32 func_800718B8(s32);
+s32 BattleRules_GetPreset(s32);
 extern u8 fragment83_ROM_START;
 extern u8 fragment84_ROM_START;
 
 void func_825044D0(void) {
-    Fragment_LoadAndCall(((u32) ((s32) &D_82C00000 & 0x0FF00000) >> 0x14) - 0x10, &fragment83_ROM_START, &fragment84_ROM_START, 0x300, func_800718B8(6));
+    Fragment_LoadAndCall(((u32) ((s32) &D_82C00000 & 0x0FF00000) >> 0x14) - 0x10, &fragment83_ROM_START, &fragment84_ROM_START, 0x300, BattleRules_GetPreset(6));
 }
 
 void func_82504524(void) {

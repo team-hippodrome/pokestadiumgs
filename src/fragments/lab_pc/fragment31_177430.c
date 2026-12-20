@@ -16,7 +16,7 @@ extern F31Panel D_88234680[];
 
 void func_882041B0(void) {
     (*(s32 *)((u8 *)(&D_88234680) + (0x2C))) = (s32) (*(s32 *)((u8 *)(&D_88234680) + (0x28)));
-    func_800226C0(0x132);
+    Audio_PlayCue(0x132);
 }
 
 void func_882041E0(void) {
@@ -94,7 +94,7 @@ void func_88204400(void) {
     case 0:
         S32(0x2C) = 1;
         S16(0) = S16(0) - S16(0) % S16(2);
-        func_800226C0(0x12F);
+        Audio_PlayCue(0x12F);
         break;
     case 1:
         S16(0) = S16(0) - S16(2);
@@ -102,7 +102,7 @@ void func_88204400(void) {
             S16(0) = 0;
             S32(0x2C) = 2;
             S16(4) = S16(4) - S16(4) % S16(6);
-            func_800226C0(0x130);
+            Audio_PlayCue(0x130);
         }
         break;
     case 2:
@@ -123,7 +123,7 @@ void func_88204400(void) {
     case 3: {
         if (((s32 *)(s32)D_88234564)[7] == 2) {
             if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
-                func_800226C0(0x133);
+                Audio_PlayCue(0x133);
                 switch (*(u16 *)(P + 8)) {
                 case 0:
                     S32(0x24) = 0;
@@ -149,7 +149,7 @@ void func_88204400(void) {
                 S32(0x28) = 6;
                 func_88200134(0, 0);
             } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
-                func_800226C0(0x56);
+                Audio_PlayCue(0x56);
                 S32(0x24) = 6;
                 S32(0x1C) = (s32)D_88000E4C;
                 S32(0x28) = 7;
@@ -188,7 +188,7 @@ void func_88204400(void) {
         if (S16(4) >= 0x138) {
             S16(4) = 0x138;
             S32(0x2C) = 8;
-            func_800226C0(0x131);
+            Audio_PlayCue(0x131);
         }
         break;
     case 8:

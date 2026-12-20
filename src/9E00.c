@@ -269,7 +269,8 @@ forever:
     goto forever;
 }
 
-void func_80009EB4(u16 *frameBuf, u16 width, u16 height) {
+/* Sets the framebuffer (uncached) and size that the crash screen draws to. */
+void crash_screen_set_framebuffer(u16 *frameBuf, u16 width, u16 height) {
     D_800D05B0.frameBuf = (u16 *)((u32)frameBuf | 0xA0000000);
     D_800D05B0.width = width;
     D_800D05B0.height = height;

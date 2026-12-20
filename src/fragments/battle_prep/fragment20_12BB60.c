@@ -133,7 +133,7 @@ extern RecordTrail D_826163E8[8];
 s32 TrailEffect_Initialize(void) {
     s32 index;
 
-    func_800226C0(100);
+    Audio_PlayCue(100);
     _bzero(D_826163E0, 16552);
     if (ResourceManager_LoadTextureFile(307) != 0) {
         ((u16 *)D_826163E0)[0] |= 1;

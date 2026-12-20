@@ -197,12 +197,12 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
     case 67:
     case 68:
     case 69:
-        func_800226C0(163);
+        Audio_PlayCue(163);
         audio_state->unk_00 ^= 1;
         AudioThread_QueueCmdS8(((audio_state->unk_00 & 0xFF) << 8) | 0x06020000U, (s8)arg0);
         break;
     case 88:
-        func_800226C0(3);
+        Audio_PlayCue(3);
         audio_state->unk_00 ^= 1;
         AudioThread_QueueCmdS8(((audio_state->unk_00 & 0xFF) << 8) | 0x06020000U, (s8)arg0);
         break;

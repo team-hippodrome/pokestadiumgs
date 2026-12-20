@@ -145,7 +145,7 @@ s32 DisplayWorker_ProcessFrame(void) {
             osViSetYScale(D_800AA9E0.unk_A8C);
         }
 
-        func_80009EB4(D_800AA9E0.unk_AA0.unk_0C->unk8, D_800AA9E0.unk_AA0.unk_0C->unk4, 0x10);
+        crash_screen_set_framebuffer(D_800AA9E0.unk_AA0.unk_0C->unk8, D_800AA9E0.unk_AA0.unk_0C->unk4, 0x10);
     } else {
         if (((Display_GetFramebufferClearColor() | 1) & 0xFFFF) != 1) {
             osViRepeatLine(1);

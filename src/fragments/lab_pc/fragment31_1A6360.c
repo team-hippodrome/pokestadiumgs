@@ -28,7 +28,7 @@ void LabPC_FinishStatChangeAnimation(void) {
     u16 old_hp;
     u32 move_cursor;
 
-    func_800226C0(96);
+    Audio_PlayCue(96);
     if (motion->kind == 8) {
         data = motion->entry + 8;
         old_hp = *(u16 *)(data + 40);
@@ -142,7 +142,7 @@ void LabPC_StartStatChangeAnimation(void) {
             break;
         }
     }
-    func_800226C0(99);
+    Audio_PlayCue(99);
     func_88005B60(21, LabPC_DrawStatChangeHighlights, LabPC_DrawStatChangeValues, LabPC_FinishStatChangeAnimation);
     D_8800EF54 = motion;
     D_88234746 = 1;

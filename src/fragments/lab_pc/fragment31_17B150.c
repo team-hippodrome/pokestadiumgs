@@ -278,7 +278,7 @@ void func_88208FF0(void) {
     record->delta = D_88234700->records[D_88234700->index].unk_10 - D_88234700->records[D_88234700->index].unk_12;
     record->index = D_88234700->index;
     D_8800EF54 = record;
-    func_800226C0(99);
+    Audio_PlayCue(99);
     func_882322B8();
 }
 
@@ -301,9 +301,9 @@ void func_8820908C(void) {
     s32 obj; // func_88207F18 result; func_882017F8 dereferences it as a pointer
 
     if (*(s16 *)((u8 *)D_88234700 + 8) == 5) {
-        func_800226C0(0x136);
+        Audio_PlayCue(0x136);
     } else {
-        func_800226C0(0x5E);
+        Audio_PlayCue(0x5E);
     }
     func_88001900();
     D_882346F0 = 0;
@@ -381,7 +381,7 @@ void func_88209278(void) {
     if (*(s32 *)((u8 *)D_88234564 + 0xA4) == 2 && D8(0x68) == 0 && D_880068B4 == 1) {
         if ((IDLE_A() ? 1 : 0) != 0 && (IDLE_B() ? 1 : 0) != 0 && D_882346F0 == 0) {
             if ((D8(0) == 0 && (PAD() & 0x10)) || (D8(0) == 1 && (PAD() & 0x20))) {
-                func_800226C0(0x135);
+                Audio_PlayCue(0x135);
                 D8(0) ^= 1;
                 func_88001900();
                 goto end;
@@ -389,7 +389,7 @@ void func_88209278(void) {
         }
         if ((IDLE_A() ? 1 : 0) != 0 && (IDLE_B() ? 1 : 0) != 0 && D_882346F0 == 0 && (PAD() & 3) != 0) {
             cur = *(Pair9278 *)CUR(D8(0));
-            func_800226C0(0x134);
+            Audio_PlayCue(0x134);
             do {
                 if (PAD() & 2) {
                     switch (cur.a) {
@@ -443,7 +443,7 @@ void func_88209278(void) {
         }
         if (D32(4) != 0) {
             if (PAD() & 0x4000) {
-                func_800226C0(0x48);
+                Audio_PlayCue(0x48);
                 D8(0x68) = 2;
                 if (func_88201F0C() != 0) {
                     func_88228F30(0x140, 0xF0, func_88206430);
@@ -454,7 +454,7 @@ void func_88209278(void) {
                 }
                 goto end;
             } else if (PAD() & 0x8000) {
-                func_800226C0(0x5C);
+                Audio_PlayCue(0x5C);
                 if (D16(8) == 0) {
                     D8(0x68) = 2;
                     func_8822E290(D8(0), DP + 0xA, DP + 0xC);
@@ -473,7 +473,7 @@ void func_88209278(void) {
         switch (D_882346F0) {
             case 0:
                 if ((IDLE_A() ? 1 : 0) != 0 && (IDLE_B() ? 1 : 0) != 0 && (PAD() & 0x4000)) {
-                    func_800226C0(0x48);
+                    Audio_PlayCue(0x48);
                     func_882064B4(1, DP + 4, DP + 0x10, DP + 0x3C);
                     Input_SetRepeatController(D_80087200);
                     goto end;
@@ -503,7 +503,7 @@ void func_88209278(void) {
                             D_882345F4 = obj;
                             D8(0x68) = 2;
                             sel = (D16(8) == 1) ? 0 : 4;
-                            func_800226C0(0x47);
+                            Audio_PlayCue(0x47);
                             func_8822E8D8((u8 *)D_882345F4 + 8, sel);
                             goto end;
                         case 2:
@@ -533,7 +533,7 @@ void func_88209278(void) {
                                     func_88206508(Text_GetString(0x1F, 0x11), DP + 0x68);
                                     break;
                                 case 0:
-                                    func_800226C0(0x47);
+                                    Audio_PlayCue(0x47);
                                     D_882346F0 = 1;
                                     D8(0) ^= 1;
                                     func_882089E4(D8(0), 1);
@@ -546,7 +546,7 @@ void func_88209278(void) {
                                 func_88206508(Text_GetString(0x20, 9), DP + 0x68);
                                 goto end;
                             }
-                            func_800226C0(0x47);
+                            Audio_PlayCue(0x47);
                             D_882346F0 = 2;
                             D16(0x74) = *(s16 *)(REC(D8(0)) + 0x18);
                             goto end;
@@ -570,7 +570,7 @@ void func_88209278(void) {
                                     func_88206508(Text_GetString(0x1F, 0x12), DP + 0x68);
                                     break;
                                 case 0:
-                                    func_800226C0(0x47);
+                                    Audio_PlayCue(0x47);
                                     D_882346F0 = 3;
                                     D8(0) ^= 1;
                                     break;
@@ -584,7 +584,7 @@ void func_88209278(void) {
 
             case 1:
                 if ((IDLE_A() ? 1 : 0) != 0 && (IDLE_B() ? 1 : 0) != 0 && (PAD() & 0x4000)) {
-                    func_800226C0(0x48);
+                    Audio_PlayCue(0x48);
                     func_882089E4(D8(0), 0);
                     D8(0) ^= 1;
                     D_882346F0 = 0;
@@ -598,8 +598,8 @@ void func_88209278(void) {
                         p8[4 + i] = *(s16 *)(REC(i) + 0x18) - *(s16 *)(REC(i) + 0x1A);
                     }
                     D_8800EF54 = p8;
-                    func_800226C0(0x5D);
-                    func_800226C0(0x63);
+                    Audio_PlayCue(0x5D);
+                    Audio_PlayCue(0x63);
                     func_882320F0();
                     goto end;
                 }
@@ -608,13 +608,13 @@ void func_88209278(void) {
 
             case 2:
                 if ((IDLE_A() ? 1 : 0) != 0 && (IDLE_B() ? 1 : 0) != 0 && (PAD() & 0x4000)) {
-                    func_800226C0(0x48);
+                    Audio_PlayCue(0x48);
                     D_882346F0 = 0;
                     goto end;
                 }
                 if ((IDLE_A() ? 1 : 0) != 0 && (IDLE_B() ? 1 : 0) != 0 && (PAD() & 0x8000)) {
                     if (D16(0x74) == *(s16 *)(REC(D8(0)) + 0x18)) {
-                        func_800226C0(0x49);
+                        Audio_PlayCue(0x49);
                         goto end;
                     }
                     base = *(s16 *)(REC(D8(0)) + 0x1A);
@@ -630,8 +630,8 @@ void func_88209278(void) {
                     p12[9] = *(s16 *)(REC(D8(0)) + 0x18) - base;
                     p12[0xA] = D8(0);
                     D_8800EF54 = p12;
-                    func_800226C0(0x5D);
-                    func_800226C0(0x63);
+                    Audio_PlayCue(0x5D);
+                    Audio_PlayCue(0x63);
                     func_88231D30();
                     goto end;
                 }
@@ -640,7 +640,7 @@ void func_88209278(void) {
 
             case 3:
                 if ((IDLE_A() ? 1 : 0) != 0 && (IDLE_B() ? 1 : 0) != 0 && (PAD() & 0x4000)) {
-                    func_800226C0(0x48);
+                    Audio_PlayCue(0x48);
                     D8(0) ^= 1;
                     D_882346F0 = 0;
                     goto end;
@@ -669,8 +669,8 @@ void func_88209278(void) {
                                 p12b[8 + i] = *(s16 *)(REC(i) + 0x18) - *(s16 *)(REC(i) + 0x1A);
                             }
                             D_8800EF54 = p12b;
-                            func_800226C0(0x5D);
-                            func_800226C0(0x63);
+                            Audio_PlayCue(0x5D);
+                            Audio_PlayCue(0x63);
                             func_88231F24();
                             break;
                     }

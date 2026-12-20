@@ -123,37 +123,37 @@ s32 Fragment14_UpdatePanelInput(u8 *arg0) {
         switch (arg0[0x18]) {
         case 0:
             if (func_81302290(*(void **)arg0) >= 10) {
-                func_800226C0(5);
+                Audio_PlayCue(5);
                 arg0[0x1A] = 3;
                 break;
             }
             /* fall through */
         case 1:
         case 2:
-            func_800226C0(0xA3);
+            Audio_PlayCue(0xA3);
             arg0[0x1A] = 4;
             func_81304BB0(arg0, 0);
             break;
         case 3:
-            func_800226C0(3);
+            Audio_PlayCue(3);
             arg0[0x1A] = 4;
             func_81304BB0(arg0, 0);
             break;
         }
     } else if (pressed & 0x4000) {
         arg0[0x18] = 3;
-        func_800226C0(3);
+        Audio_PlayCue(3);
         arg0[0x1A] = 4;
         func_81304BB0(arg0, 0);
     } else if (pressed & 0x400) {
         if (arg0[0x18] < 3) {
             arg0[0x18]++;
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
     } else if (pressed & 0x800) {
         if (arg0[0x18] > 0) {
             arg0[0x18]--;
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
     }
     return 1;

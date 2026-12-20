@@ -1525,7 +1525,7 @@ s32 func_84138960(u8 arg0) {
     return 0;
 }
 extern void BattleSelection_ShowChoiceError(u8, u8);
-extern void func_800226C0(s32);
+extern void Audio_PlayCue(s32);
 extern void *D_841951F8[];
 extern struct unk_D_84195248 D_84195248[2];
 void BattleSelection_ShowChoiceError(u8 arg0, u8 arg1) {
@@ -1573,7 +1573,7 @@ void BattleSelection_ShowChoiceError(u8 arg0, u8 arg1) {
     func_84147228(15, arg0, 0, 7, arg1);
     func_84147228(15, arg0, 0, 10, 0);
     func_84147228(15, arg0, 0, 4, 4);
-    func_800226C0(5);
+    Audio_PlayCue(5);
     ((u8 *)D_84195248)[arg0 * 24 + 13] = 9;
 }
 
@@ -1647,7 +1647,7 @@ void BattleSelection_ConfirmChoice(u8 side, u8 selection) {
         func_84147228(22, side, 0, 4, 4);
     }
     if (D_8419A0A0[0] == 0) {
-        func_800226C0(2);
+        Audio_PlayCue(2);
     }
     ((u8 *)D_841951F8[side])[0] = selection;
     D_84195248[side].phase = 11;
@@ -1681,7 +1681,7 @@ void func_841392E0(u8 arg0) {
         }
     }
 }
-extern void func_800226C0(s32);
+extern void Audio_PlayCue(s32);
 
 void func_84139364(u8 arg0) {
     switch (((u8 *)D_84195248)[(u32)arg0 * 24 + 14]) {
@@ -1706,18 +1706,18 @@ void func_84139364(u8 arg0) {
         func_84147228(22, arg0, 0, 4, 4);
     }
     ((u8 *)D_84195248)[(u32)arg0 * 24 + 13] = ((u8 *)D_84195248)[(u32)arg0 * 24 + 14];
-    func_800226C0(3);
+    Audio_PlayCue(3);
 }
 
 extern void BattleSelection_ShowChoiceError(u8, u8);
-extern void func_800226C0(s32);
+extern void Audio_PlayCue(s32);
 extern s32 func_84138960(u8 arg0);
 extern void BattleSelection_ConfirmChoice(u8, u8);
 extern void func_84139244(u8);
 void func_84139528(u8 arg0, u8 arg1) {
     if (func_84138960(arg0) != 0) {
         if (D_84195208[arg0][arg1 + 5] == 0) {
-            func_800226C0(5);
+            Audio_PlayCue(5);
         } else if ((D_84195208[arg0][arg1 + 9] & 0x3F) == 0) {
             BattleSelection_ShowChoiceError(arg0, 0);
         } else if (D_84195208[arg0][arg1 + 5] == D_84195208[arg0][0x25]) {
@@ -1727,7 +1727,7 @@ void func_84139528(u8 arg0, u8 arg1) {
         }
     } else {
         if (D_84195208[arg0][arg1 + 5] == 0) {
-            func_800226C0(5);
+            Audio_PlayCue(5);
         } else {
             func_84139244(arg0);
         }
@@ -1735,7 +1735,7 @@ void func_84139528(u8 arg0, u8 arg1) {
 }
 void BattleSelection_HandlePartyChoice(u8 arg0, u8 arg1) {
     if (arg1 >= ((u8 *)D_841951F8[arg0])[8]) {
-        func_800226C0(5);
+        Audio_PlayCue(5);
         return;
     }
     if (*(u16 *)((u8 *)D_841951F8[arg0] + (u32)arg1 * 88 + 62) == 0) {
@@ -1775,11 +1775,11 @@ void func_84139770(u8 arg0) {
     }
 }
 
-extern void func_800226C0(s32);
+extern void Audio_PlayCue(s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
 void func_841397FC(u8 arg0, u8 arg1) {
     u8 index = arg0;
-    func_800226C0(2);
+    Audio_PlayCue(2);
     D_84195255[index * 24] = arg1;
     func_84147228(4, index, 0, 0xC, 0);
     func_84147228(5, index, 0, 0xC, 0);
@@ -1833,16 +1833,16 @@ void func_84139958(u8 arg0, u8 arg1) {
     func_84147228(4, arg0, 0, 4, 4);
     func_84147228(5, arg0, 0, 4, 4);
     func_84147228(6, arg0, 0, 4, 4);
-    func_800226C0(3);
+    Audio_PlayCue(3);
     ((u8 *)D_84195248)[arg0 * 24 + 13] = arg1;
 }
 
-extern void func_800226C0(s32);
+extern void Audio_PlayCue(s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
 void func_84139C54(u8 arg0) {
     if (*(&D_8419526D + -(arg0 * 24)) != 8) {
         D_84195255[(u32)arg0 * 24] = 8;
-        func_800226C0(2);
+        Audio_PlayCue(2);
         func_84147228(4, arg0, 0, 0xB, 0);
         func_84147228(5, arg0, 0, 0xB, 0);
         func_84147228(6, arg0, 0, 0xB, 0);
@@ -1854,12 +1854,12 @@ void func_84139C54(u8 arg0) {
     }
 }
 
-extern void func_800226C0(s32);
+extern void Audio_PlayCue(s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
 void func_84139D94(u8 arg0) {
     u8 index = arg0;
     D_84195255[index * 24] = 1;
-    func_800226C0(3);
+    Audio_PlayCue(3);
     func_84147228(4, index, 0, 0xA, 0);
     func_84147228(5, index, 0, 0xA, 0);
     func_84147228(6, index, 0, 0xA, 0);
@@ -1886,7 +1886,7 @@ void func_84139EB0(s32 arg0) {
     else if (flags & 0x1000)
         func_84139C54(arg0);
 }
-extern void func_800226C0(s32);
+extern void Audio_PlayCue(s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
 extern struct unk_D_84195248 D_84195248[2];
 void func_84139F44(u8 arg0) {
@@ -1900,7 +1900,7 @@ void func_84139F44(u8 arg0) {
         func_84147228(9, arg0, 0, 5, 6);
         func_84147228(19, arg0, 0, 10, 0);
         func_84147228(19, arg0, 0, 5, 6);
-        func_800226C0(8);
+        Audio_PlayCue(8);
         break;
     case 4:
         func_84147228(10, arg0, 0, 4, 1);
@@ -1925,7 +1925,7 @@ void func_8413A12C(u8 arg0, u8 arg1) {
         func_84147228(8, arg0, 0, 4, 4);
         func_84147228(10, arg0, 0, 10, 0);
         func_84147228(10, arg0, 0, 4, 6);
-        func_800226C0(8);
+        Audio_PlayCue(8);
         break;
     case 3:
         func_84147228(9, arg0, 0, 4, 3);
@@ -1935,7 +1935,7 @@ void func_8413A12C(u8 arg0, u8 arg1) {
         func_84147228(10, arg0, 0, 1, 0);
         func_84147228(10, arg0, 0, 3, 0);
         func_84147228(10, arg0, 0, 5, 3);
-        func_800226C0(8);
+        Audio_PlayCue(8);
         break;
     }
     ((u8 *)D_84195248)[arg0 * 24 + 13] = 4;
@@ -2009,7 +2009,7 @@ void BattleSelection_EnterRosterSelection(u8 side, u8 partition, u8 element) {
         func_84147228(element, side, partition, 5, 6);
         func_84147228(20, side, 0, 10, 0);
         func_84147228(20, side, 0, 5, 6);
-        func_800226C0(8);
+        Audio_PlayCue(8);
         break;
     case 7:
         func_84147228(13, side, partition, 4, 1);
@@ -2035,7 +2035,7 @@ void func_8413A8C4(u8 arg0) {
         func_84147228(11, arg0, 1, 5, 6);
         func_84147228(20, arg0, 0, 10, 0);
         func_84147228(20, arg0, 0, 5, 6);
-        func_800226C0(8);
+        Audio_PlayCue(8);
         break;
     case 7:
         func_84147228(13, arg0, 0, 4, 1);
@@ -2051,7 +2051,7 @@ void func_8413A8C4(u8 arg0) {
     }
     ((u8 *)D_84195248)[(u32)arg0 * 24 + 13] = 6;
 }
-extern void func_800226C0(s32);
+extern void Audio_PlayCue(s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
 extern void *D_841951F8[];
 extern struct unk_D_84195248 D_84195248[2];
@@ -2074,7 +2074,7 @@ void func_8413AB2C(arg0, arg1, arg2, arg3)
             func_84147228(13, arg0, 0, 3, 0);
             func_84147228(13, arg0, 0, 10, 0);
             func_84147228(13, arg0, 0, 4, 6);
-            func_800226C0(8);
+            Audio_PlayCue(8);
             break;
         case 6:
             func_84147228(arg3, arg0, 0, 4, 1);
@@ -2085,14 +2085,14 @@ void func_8413AB2C(arg0, arg1, arg2, arg3)
             func_84147228(13, arg0, 0, 1, 0);
             func_84147228(13, arg0, 0, 3, 0);
             func_84147228(13, arg0, 0, 5, 3);
-            func_800226C0(8);
+            Audio_PlayCue(8);
             break;
         }
         ((u8 *)D_84195248)[arg0 * 24 + 0xD] = 7;
         func_84147228(13, arg0, 0, 7, *(u8 *)&arg2);
     }
 }
-extern void func_800226C0(s32);
+extern void Audio_PlayCue(s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
 extern void *D_841951F8[];
 extern struct unk_D_84195248 D_84195248[2];
@@ -2109,7 +2109,7 @@ void func_8413AD98(u8 arg0, u8 arg1, u8 arg2) {
             func_84147228(13, arg0, 0, 3, 0);
             func_84147228(13, arg0, 0, 10, 0);
             func_84147228(13, arg0, 0, 4, 6);
-            func_800226C0(8);
+            Audio_PlayCue(8);
             break;
         case 6:
             func_84147228(11, arg0, 0, 4, 1);
@@ -2122,7 +2122,7 @@ void func_8413AD98(u8 arg0, u8 arg1, u8 arg2) {
             func_84147228(13, arg0, 0, 1, 0);
             func_84147228(13, arg0, 0, 3, 0);
             func_84147228(13, arg0, 0, 5, 3);
-            func_800226C0(8);
+            Audio_PlayCue(8);
             break;
         case 7:
             func_84147228(13, arg0, 0, 8, arg1);
@@ -2295,7 +2295,7 @@ void BattleSelection_ProcessControllerPartitions(u8 arg0) {
     }
     if ((*(u16 *)(records[0] + 8) | *(u16 *)(records[1] + 8)) & 0x20) {
         if (((struct BattleSelectionInputState *)((u8 *)D_84195248))[arg0].activity < 2) {
-            func_800226C0(3);
+            Audio_PlayCue(3);
             func_84139958(arg0, 1);
         }
     } else if ((*(u16 *)(records[0] + 8) & 0x2) != 0 && counts[0] > 0) {
@@ -2336,7 +2336,7 @@ void Battle_HandleConfirmChoiceInput(u8 arg0) {
     current = func_84148494(14, arg0, 0);
     if (*(u16 *)(controller + 8) & 0x8000) {
         if (current != 0) {
-            func_800226C0(9);
+            Audio_PlayCue(9);
             D_841951F0->unk_9C6 = arg0 + 3;
             if (D_841951F0->unk_9C2 == 1 && D_8419527C < 104) {
                 (*(u8 **)((u8 *)D_841951F0 + 2520))[107] = D_8419527C;
@@ -2346,7 +2346,7 @@ void Battle_HandleConfirmChoiceInput(u8 arg0) {
             func_84139D94(arg0);
         }
     } else if (*(u16 *)(controller + 8) & 0x300) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
         current = (current + 1) & 0x1;
         func_84147228(14, arg0, 0, 7, current);
     }
@@ -3212,7 +3212,7 @@ M2C_UNK StageFade_StartFromOpaque(M2C_UNK);                      /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK StageContext_Activate(s32);                                      /* extern */
 M2C_UNK StageContext_Deactivate();                                         /* extern */
-M2C_UNK func_80035424(M2C_UNK);                                  /* extern */
+M2C_UNK Audio_FadeOutAllForStage(M2C_UNK);                                  /* extern */
 M2C_UNK func_80047610();                                         /* extern */
 M2C_UNK ResourceManager_Init(M2C_UNK);                                  /* extern */
 M2C_UNK func_8004C398();                                         /* extern */
@@ -3242,7 +3242,7 @@ u8 func_8413E2EC(s32 arg0, s32 arg1) {
     D_8419A0A3 = 0xA;
     func_8413D37C();
     StageContext_Deactivate();
-    func_80035424(4);
+    Audio_FadeOutAllForStage(4);
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

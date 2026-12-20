@@ -618,7 +618,7 @@ void func_8130B91C(void *arg0) {
     if ((s32)temp_v0 > 0) {
         ((struct S *)arg0)->value = temp_v0 - 1;
         ((struct S *)arg0)->state = 5;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
 }
 
@@ -628,7 +628,7 @@ void func_8130B95C(void *arg0) {
     if ((s32)temp_v0 < 8) {
         ((struct S *)arg0)->value = temp_v0 + 1;
         ((struct S *)arg0)->state = 5;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
 }
 
@@ -639,7 +639,7 @@ void func_8130B9A0(void *arg0) {
     if ((s32)temp_v0 > 0) {
         ((struct S *)arg0)->value = temp_v0 - 1;
         ((struct S *)arg0)->state = 3;
-        func_800226C0(1);
+        Audio_PlayCue(1);
         return;
     }
     func_8130B91C(arg0);
@@ -652,7 +652,7 @@ void func_8130B9F4(void *arg0) {
     if ((s32)temp_v0 <= 0) {
         ((struct S *)arg0)->value = temp_v0 + 1;
         ((struct S *)arg0)->state = 3;
-        func_800226C0(1);
+        Audio_PlayCue(1);
         return;
     }
     func_8130B95C(arg0);
@@ -665,10 +665,10 @@ void func_8130BA48(void *arg0) {
     u8 *base;
     u8 state;
     if (record[0x20] == 0) {
-        func_800226C0(5);
+        Audio_PlayCue(5);
         return;
     }
-    func_800226C0(0x90);
+    Audio_PlayCue(0x90);
     base = saved + 0x7FFF;
     state = base[0x6914];
     switch (state) {
@@ -707,7 +707,7 @@ s32 func_8130BADC(void *arg0) {
     } else if (flags & 4) {
         func_8130B95C(arg0);
     } else if (flags & 0x4000) {
-        func_800226C0(3);
+        Audio_PlayCue(3);
         ((struct S *)arg0)->word = 1;
         ((struct S *)arg0)->state = 12;
     }
@@ -741,7 +741,7 @@ s32 func_8130BC44(void *arg0) {
         && (*(u16 *)(record + 0xC) & 0x8000) == 0
         && (*(u16 *)(record + 0xC) & 0x4000) != 0
         && *(u8 *)((u8 *)((struct St *)arg0)->ptr + 0x34) < 5) {
-        func_800226C0(3);
+        Audio_PlayCue(3);
         ((struct St *)arg0)->flag = 8;
         return 1;
     }
@@ -789,7 +789,7 @@ s32 func_8130BDB8(unk_func_8130B06C *arg0) {
         if (done) {
             arg0->unk_E904 = 0.0f;
             arg0->unk_E912 = 9;
-            func_800226C0(0xA8);
+            Audio_PlayCue(0xA8);
             func_8160A780(arg0->unk_E8EC->unk_1A148->unk_944, arg0->unk_E911 + arg0->unk_E914);
         }
     } else {
@@ -812,7 +812,7 @@ s32 func_8130BF1C(unk_func_8130B06C *arg0) {
         func_8130AF94(arg0);
         if (func_81302290(arg0->unk_E8EC) > 0) {
             arg0->unk_E912 = 11;
-            func_800226C0(0x11);
+            Audio_PlayCue(0x11);
         } else {
             arg0->unk_E912 = 2;
         }

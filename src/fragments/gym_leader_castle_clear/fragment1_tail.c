@@ -47,7 +47,7 @@ s32 func_83503678(s32 arg0) {
     }
     if ((D_80087200->buttonsPressed & 0x8000) && (D_83503BA8[5] == 1) && (D_83503BA8[12] == 0xFF)) {
         D_83503BA8[11] = -1;
-        func_800226C0(2);
+        Audio_PlayCue(2);
         if (D_83503BA8[1] >= 2) {
             D_83503BA8[1] = 2;
             return 6000;
@@ -69,7 +69,7 @@ s32 func_83503720(s32 arg0) {
                     Audio_PlayMusic(0x5F);
                 }
                 if (D_83503AC0[0] == 0) {
-                    func_800226C0(0xA5);
+                    Audio_PlayCue(0xA5);
                     D_83503AC0[0] = 1;
                 }
             }

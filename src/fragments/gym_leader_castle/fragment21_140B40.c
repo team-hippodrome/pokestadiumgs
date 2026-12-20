@@ -474,7 +474,7 @@ void func_82501814(u16 *arg0_) {
             slot = D_82508D10 + *cnt * 0x3C;
             a[3] = 0;
             a[4] = 1;
-            func_800226C0(0x119);
+            Audio_PlayCue(0x119);
             func_82501754(arg0_);
             func_82502528();
             if (((u16 *)a)[1] & 2) {
@@ -504,7 +504,7 @@ void func_82501814(u16 *arg0_) {
                 a[6] = (s32)(x + ((x > 0.0f) ? 0.5f : -0.5f));
                 a[5] = 0xFF - a[6];
                 if (d == D_825087C8 / 2) {
-                    func_800226C0(0x118);
+                    Audio_PlayCue(0x118);
                 }
             } else {
                 a[3] = 0;
@@ -519,7 +519,7 @@ void func_82501814(u16 *arg0_) {
         a[3] += 1;
         if (a[3] < D_825087CC) {
             if (a[3] == 1) {
-                func_800226C0(0x11A);
+                Audio_PlayCue(0x11A);
             }
             x = ((f32)a[3] * (f32)(*(s16 *)((u8 *)a + 0x34 + idx * 2) - 0x30)) / (f32)D_825087CC;
             a[7] = (s32)(x + ((x > 0.0f) ? 0.5f : -0.5f)) + 0x30;
@@ -580,7 +580,7 @@ void func_82501D18(Fragment21Fade *fade) {
         if (fade->timer < D_825087DC) {
             t = (f32)fade->timer / (f32)D_825087DC;
             if (fade->timer == 1) {
-                func_800226C0(0x11C);
+                Audio_PlayCue(0x11C);
             }
             x = (f32)(0x30 - fade->unk_38[idx]) * t;
             fade->unk_10 = (s32)(x + ((x > 0.0f) ? 0.5f : -0.5f)) + fade->unk_38[idx];
@@ -595,7 +595,7 @@ void func_82501D18(Fragment21Fade *fade) {
             fade->flags &= ~1;
             fade->unk_0E = 0x30;
             fade->unk_10 = 0x30;
-            func_800226C0(*(s32 *)(D_82508F84 + 4));
+            Audio_PlayCue(*(s32 *)(D_82508F84 + 4));
         }
         break;
     case 1:
@@ -1148,7 +1148,7 @@ void func_82502EBC(s32 arg0, s32 arg1) {
         *(s16 *)(D_82508F68 + 4) = (*(u16 *)D_82508FD0 & 2) != 0;
         break;
     }
-    func_800226C0(a0v);
+    Audio_PlayCue(a0v);
     if (res != 0) {
         UiScript_CheckResources((u8 *)res, 0);
     }
@@ -1422,7 +1422,7 @@ s32 func_82503988(void) {
         } else {
             Fragment21_RequestClose();
         }
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     if (res != 0) {
         ret = -4;
@@ -1432,7 +1432,7 @@ s32 func_82503988(void) {
         D_82508F72 = *(s16 *)(rec + 0x20);
         func_82507BFC();
         ((s16 *)D_82508680)[1] = -1;
-        func_800226C0(0x10E);
+        Audio_PlayCue(0x10E);
     } else {
         b = *(u16 *)((u8 *)D_80087200 + 8);
         if (b & 0x8000) {
@@ -1443,25 +1443,25 @@ s32 func_82503988(void) {
                 ret = -3;
                 D_82508F72 = *(s16 *)(menu + 0x26);
                 func_82507BFC();
-                func_800226C0(0x10E);
+                Audio_PlayCue(0x10E);
             } else {
                 ret = -1;
-                func_800226C0(3);
+                Audio_PlayCue(3);
             }
         } else if ((D_82508F6C != 0 && (*(u16 *)(menu + 0x24) & (b + (*(u16 *)(menu + 0x24) - *(u16 *)(menu + 0x24))))) || flag) { // FAKE
             ret = -3;
             D_82508F72 = *(s16 *)(menu + 0x26);
             func_82507BFC();
-            func_800226C0(0x10E);
+            Audio_PlayCue(0x10E);
             if (!flag) {
-                func_800226C0(0x12);
+                Audio_PlayCue(0x12);
                 Audio_FadeOutMusic(Display_GetRefreshRate());
             }
         } else if (*(s16 *)(menu + 0xC) != 0 && (b & 0x10)) {
             func_82507C48();
             ret = -2;
             D_82508F72 = 4;
-            func_800226C0(0xD2);
+            Audio_PlayCue(0xD2);
         }
     }
     return ret;
@@ -1486,7 +1486,7 @@ s32 func_82503DDC(void)
   {
     func_82507BD0();
     sp1C = -1;
-    func_800226C0(3);
+    Audio_PlayCue(3);
   }
   return sp1C;
 }

@@ -111,7 +111,9 @@ extern u8 fragment82_ROM_START[];
 extern u8 fragment82_ROM_START[];
 extern u8 fragment27_ROM_START[];
 
-void func_800684F0(void) {
+/* Game state 13: Event Battle. Runs the event battle menu (fragment 24), team
+ * entry, battle prep, battle order select and the battle engine in a loop. */
+void Game_State13_EventBattle(void) {
     s32 state;
     u32 mode;
     SceneContext68F90 *context;

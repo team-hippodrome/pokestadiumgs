@@ -21,7 +21,9 @@ extern void Save_CommitTypedRecord(s32, s32);
 extern void Save_FlushBank(s32);
 
 
-void func_80065F50(void) {
+/* Game state 4: GB Tower. Runs the Transfer Pak select screen, then starts the
+ * Game Boy emulator for the chosen port and stops it when the player leaves. */
+void Game_State04_GbTower(void) {
     Struct_80065F50_sp40 sp40;
     Struct_80065F50_sp38 sp38;
     Struct_80065F50_sp30 sp30;

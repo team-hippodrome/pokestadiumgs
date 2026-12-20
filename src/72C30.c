@@ -433,7 +433,7 @@ loop:
     main_pool_pop_state(0x7A6D676D);
     if (state != 0xFF) goto loop;
     Minigame_ResetRoundPlayers((u8 *)G);
-    func_80035424(2);
+    Audio_FadeOutAllForStage(2);
     main_pool_pop_state(0x6D696E69);
 }
 

@@ -475,7 +475,7 @@ s32 func_82801774(u8 *arg0) {
         if (*(u16 *)(record + 8) & 0x200) {
             next = func_82801718(arg0, *(s32 *)(arg0 + 0x10), -1);
             if (next < *(s32 *)(arg0 + 0x10)) {
-                func_800226C0(1);
+                Audio_PlayCue(1);
                 *(s32 *)(arg0 + 0x10) = next;
                 return 1;
             }
@@ -483,7 +483,7 @@ s32 func_82801774(u8 *arg0) {
         if (*(u16 *)(record + 8) & 0x100) {
             next = func_82801718(arg0, *(s32 *)(arg0 + 0x10), 1);
             if (*(s32 *)(arg0 + 0x10) < next) {
-                func_800226C0(1);
+                Audio_PlayCue(1);
                 *(s32 *)(arg0 + 0x10) = next;
                 return 1;
             }
@@ -493,7 +493,7 @@ s32 func_82801774(u8 *arg0) {
     // addressing form: it puts the base in the first addu operand, where a pointer sum
     // puts the index there.
     if (*(u16 *)(record + 8) & 0x4000) {
-        func_800226C0(3);
+        Audio_PlayCue(3);
         *(s32 *)(arg0 + 0x10) = -1;
         arg0[0xC] = 3;
     } else if (*(u16 *)(record + 8) & 0x8000) {
@@ -501,25 +501,25 @@ s32 func_82801774(u8 *arg0) {
             // FAKE: the enclosing `else if` already tested this bit; the ROM repeats the
             // test (diff score 380 without the repetition).
             if (*(u16 *)(record + 8) & 0x8000) {
-                func_800226C0(2);
+                Audio_PlayCue(2);
                 arg0[0x90] = 0;
             }
         } else if ((*(u8 (*)[4])(arg0 + 0x18))[*(s32 *)(arg0 + 0x10)] == 0) {
-            func_800226C0(0xF);
+            Audio_PlayCue(0xF);
             index = *(s32 *)(arg0 + 0x10);
             arg0[0xC] = 3;
             if (index >= 0 && index < 4 && *(u8 *)(arg0 + 0x18 + index) == 0) {
                 GbPak_EnablePullShutdown(index);
             }
         } else if (*(s32 *)(arg0 + 0x8C) != 0 && (*(s32 *)(arg0) & 0x20000000)) {
-            func_800226C0(0xF);
+            Audio_PlayCue(0xF);
             arg0[0xC] = 3;
         } else {
-            func_800226C0(5);
+            Audio_PlayCue(5);
         }
     } else if (func_82800B94(arg0) != 0 && (*(u16 *)(record + 8) & 1) && (*(s32 *)(arg0) & 0x20000)) {
         *(s32 *)(arg0 + 0x84) = !*(s32 *)(arg0 + 0x84);
-        func_800226C0(0x12);
+        Audio_PlayCue(0x12);
     }
     return 1;
 }

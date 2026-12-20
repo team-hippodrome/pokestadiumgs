@@ -93,9 +93,9 @@ void StorageList_Initialize(struct MemPool3A00 *pool) {
     D_882347B8[1] = 2;
     D_882347B8[2] = 0;
     D_882347C4 = mem_pool_alloc(pool, sizeof(EntryCache186690));
-    D_882347C4->references[0] = func_800718B8(0);
-    D_882347C4->references[1] = func_800718B8(7);
-    D_882347C4->references[2] = func_800718B8(12);
+    D_882347C4->references[0] = BattleRules_GetPreset(0);
+    D_882347C4->references[1] = BattleRules_GetPreset(7);
+    D_882347C4->references[2] = BattleRules_GetPreset(12);
     handle = Deck_Open(24, 0, 0, 0);
     D_882347C4->count = Deck_ReadEntries(D_882347C4->entries[0], 8, handle);
     Deck_Close(handle);

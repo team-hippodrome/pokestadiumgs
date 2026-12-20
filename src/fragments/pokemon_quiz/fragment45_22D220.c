@@ -1066,7 +1066,7 @@ s32 func_8AB0A2D8(s32 arg0) {
                 var_sp18 = func_8AB08D3C(0);
                 break;
             case 2:                                 /* switch 2 */
-                func_800226C0(3);
+                Audio_PlayCue(3);
                 var_sp18 = func_8AB08D3C(0);
                 break;
             }

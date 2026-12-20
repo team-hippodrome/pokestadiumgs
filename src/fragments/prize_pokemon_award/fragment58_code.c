@@ -1038,7 +1038,7 @@ extern void func_83400038(s32 arg0);
 void func_83402A24(void) {
     if (D_83404188.unk_08 == 2) {
         if ((D_80087200->buttonsPressed & A_BUTTON) && D_834048B8 == 0xFF) {
-            func_800226C0(2);
+            Audio_PlayCue(2);
             func_83400038(3);
             D_83404188.state = 7;
             D_83404188.unk_04 = 8;
@@ -1046,7 +1046,7 @@ void func_83402A24(void) {
             StageFade_StartFromTransparent(20);
         }
     } else if ((D_80087200->buttonsPressed & A_BUTTON) && D_834048B8 == 0xFF) {
-        func_800226C0(2);
+        Audio_PlayCue(2);
         func_83400038(++D_83404188.unk_08);
     }
 }
@@ -1192,7 +1192,7 @@ void func_83402F08(void) {
     if (ModelAnim_IsFinished(&D_83404250) == 1) {
         switch (D_834041B0) {
         case 0:
-            func_80024480(D_834047F0, 4);
+            Audio_PlayCry(D_834047F0, 4);
             ModelAnim_SetResourceAnimation(D_8340424C, &D_83404250, D_8340419C);
             ModelAnim_SetEventTrack(&D_83404250, D_834041A0);
             D_834041B0 = 1;

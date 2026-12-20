@@ -158,7 +158,7 @@ void func_8F4001CC(void)
   }
   if (index != (*((s16 *) state)))
   {
-    func_800226C0(1);
+    Audio_PlayCue(1);
   }
   switch (*ptr)
   {
@@ -770,7 +770,7 @@ s32 func_8F401A08(s16 *arg0) {
         }
     }
     if (previous != *arg0) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     if (*arg0 == 4) {
         if (*(u16 *)((u8 *)D_80087200 + 0xC) & 0x200) {
@@ -788,10 +788,10 @@ s32 func_8F401A08(s16 *arg0) {
     }
     if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
         sp1C = 1;
-        func_800226C0(2);
+        Audio_PlayCue(2);
     } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
         sp1C = -1;
-        func_800226C0(3);
+        Audio_PlayCue(3);
     }
     return sp1C;
 }
@@ -804,7 +804,7 @@ s32 func_8F401B74(s32 arg0) {
     func_8F4001CC();
     if ((*(u16 *)((u8 *)(D_80087200) + (8))) & 0x4000) {
         sp1C = -1;
-        func_800226C0(3);
+        Audio_PlayCue(3);
     }
     return sp1C;
 }
@@ -821,7 +821,7 @@ s32 func_8F401BC4(s32 arg0) {
     if (((*(u16 *)((u8 *)(D_80087200) + 8)) & 0x4000) &&
         (D_8F402102 >= (D_8F402104 - 1))) {
         sp18 = -1;
-        func_800226C0(3);
+        Audio_PlayCue(3);
     }
     return sp18;
 }

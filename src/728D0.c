@@ -75,7 +75,10 @@ void func_80071DD8(s32 arg0) {
 /* mkdraft:func_80071DD8 end */
 
 
-void func_80071E48(u8 *dst, u8 *src) {
+/* Converts one compact Pokemon record (species, level, moves, item, stat
+ * experience, DVs, nickname) into a party record, deriving its experience from
+ * its level. */
+void Party_FromRentalRecord(u8 *dst, u8 *src) {
     char *name;
     s32 shift;
     s32 i;

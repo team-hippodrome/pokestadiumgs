@@ -121,7 +121,7 @@ s32 func_8290E81C(void) {
     if (D_8291BC68.text[D_8291BC68.index] == 0) {
         return 1;
     }
-    func_800226C0(295);
+    Audio_PlayCue(295);
     D_8291BC68.revealed[D_8291BC68.index] = D_8291BC68.text[D_8291BC68.index];
     D_8291BC68.index++;
     return 0;
@@ -134,8 +134,8 @@ void func_8290E8D8(void) {
         case 0:
             if (D_8291BC50.unk_04++ == 20) {
                 D_8291BC50.unk_08 = 1;
-                func_800226C0(166);
-                func_800226C0(165);
+                Audio_PlayCue(166);
+                Audio_PlayCue(165);
             }
             break;
         case 1:
@@ -174,7 +174,7 @@ void func_8290E8D8(void) {
             if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
                 D_8291BC40 = 0;
                 D_8291BC44 = 1;
-                func_800226C0(140);
+                Audio_PlayCue(140);
             }
             break;
     }
@@ -488,7 +488,7 @@ s32 func_8290FB3C(s32 arg0, s32 arg1) {
 
     var_s0 = 1;
     var_s1 = 0;
-    temp_s6 = func_800718B8(0xB);
+    temp_s6 = BattleRules_GetPreset(0xB);
     main_pool_push_state(0x524149);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     temp_s2 = func_800082E0(1, 0, 2, 0, 2, 1);
@@ -514,7 +514,7 @@ s32 func_8290FB3C(s32 arg0, s32 arg1) {
             }
             if ((D_8291BC58 == 4) && (*(u16 *) ((u8 *)D_80087200 + 8) & 0x10)) {
                 var_s0 = 2;
-                func_800226C0(0xD2);
+                Audio_PlayCue(0xD2);
             }
             if (var_s1 < 5) {
                 var_s1 += 1;

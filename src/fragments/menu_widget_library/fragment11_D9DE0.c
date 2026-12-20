@@ -1585,7 +1585,7 @@ void func_81609A90(s16 *arg0, s16 *arg1) {
     }
 }
 
-void func_81609CB8(void) { if ((D_8160BDF4 >> 31) != 0) func_800226C0(0xA5); if (((D_8160BDF4 << 1) >> 31) != 0) func_800226C0(0xA6); if (((D_8160BDF4 << 2) >> 31) != 0) func_800226C0(0xA9); if (((D_8160BDF4 << 3) >> 31) != 0) func_800226C0(0xA7); if (((D_8160BDF4 << 4) >> 31) != 0) func_800226C0(0xA8); if (((D_8160BDF4 << 5) >> 31) != 0) func_800226C0(0xAA); if (((D_8160BDF4 << 6) >> 31) != 0) func_800226C0(0xAC); if (*(u8 *)&D_8160BDF4 & 1) func_800226C0(0xAB); _bzero(&D_8160BDF4, 4); }
+void func_81609CB8(void) { if ((D_8160BDF4 >> 31) != 0) Audio_PlayCue(0xA5); if (((D_8160BDF4 << 1) >> 31) != 0) Audio_PlayCue(0xA6); if (((D_8160BDF4 << 2) >> 31) != 0) Audio_PlayCue(0xA9); if (((D_8160BDF4 << 3) >> 31) != 0) Audio_PlayCue(0xA7); if (((D_8160BDF4 << 4) >> 31) != 0) Audio_PlayCue(0xA8); if (((D_8160BDF4 << 5) >> 31) != 0) Audio_PlayCue(0xAA); if (((D_8160BDF4 << 6) >> 31) != 0) Audio_PlayCue(0xAC); if (*(u8 *)&D_8160BDF4 & 1) Audio_PlayCue(0xAB); _bzero(&D_8160BDF4, 4); }
 
 // Builds a 5x4 grid of textured tiles per column: first fills the vertex buffer through the
 // arg0 position callback, then emits one G_VTX load per column and a texture tile + draw per cell.

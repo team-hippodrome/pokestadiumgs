@@ -5,7 +5,7 @@
 
 
 /* Function prototypes */
-void func_80035620(void);
+void RomTable_Load(void);
 
 
 s32 RomTable_GetArchiveAddress(s32 arg0);

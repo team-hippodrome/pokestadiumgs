@@ -1957,7 +1957,7 @@ void func_8660484C(void) {
         *(s32 *)(&D_86606788 + 0x8C) = 0;
         StageContext_SetClearColor(0xFFFF);
         StageFade_StartFromTransparent(0xA);
-        func_800226C0(3);
+        Audio_PlayCue(3);
         break;
     }
 }

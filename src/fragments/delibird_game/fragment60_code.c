@@ -165,7 +165,7 @@ void func_86A003A8(void) {
             break;
         case 2:
             func_86A01480(0);
-            func_800226C0(3);
+            Audio_PlayCue(3);
             D_86A0D4D0 = 1;
             break;
     }

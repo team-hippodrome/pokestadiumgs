@@ -4,7 +4,9 @@
 #include "25B20.h"
 
 
-void func_800226C0(u32 arg0) {
+/* Plays sound cue `arg0`: maps it to a sound id (some pick one of three at
+ * random) or to a special action such as stopping a cue. */
+void Audio_PlayCue(u32 arg0) {
     s32 cue;
     union { u8 *bank; s32 stop_id; } scratch;
     for (;;) {

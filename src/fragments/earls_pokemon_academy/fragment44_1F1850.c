@@ -203,7 +203,7 @@ void func_8AF03B74(void) {
     Audio_FadeOutPlayer1Slow();
 }
 /* mkdraft:func_8AF03BC4 begin */
-extern void func_800226C0(s32);
+extern void Audio_PlayCue(s32);
 extern s32 UiTree_GetDrawOrigin(s16 *);
 
 // Per-object UI sound trigger. obj+0x22 selects one of 12 slots. Mode 0 clears the
@@ -246,7 +246,7 @@ s32 func_8AF03BC4(s32 mode, void *obj) {
             case 11: value = 231; break;
             default: value = 220; break;
             }
-            func_800226C0(value);
+            Audio_PlayCue(value);
         }
         break;
     }

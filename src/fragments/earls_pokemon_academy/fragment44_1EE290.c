@@ -42,7 +42,7 @@ void func_8AF0007C(s32 arg0) {
 }
 
 void func_8AF00130(s32 code) {
-    func_800226C0(code);
+    Audio_PlayCue(code);
 }
 
 extern u8 D_8AF2BE98[]; extern s32 D_8AF2BF10; void func_8AF00150(void) { _bzero(D_8AF2BE98, 0x78); D_8AF2BF10 = 0; }
@@ -896,7 +896,7 @@ s32 func_8AF01D7C(s32 arg0)
         StageFade_StartFromTransparent(5);
         if (D_8AF2BA68 != 3)
         {
-          func_80035424(5);
+          Audio_FadeOutAllForStage(5);
         }
       }
     }
@@ -912,7 +912,7 @@ s32 func_8AF01D7C(s32 arg0)
       sp1C = 3;
       StageContext_SetClearColor(1);
       StageFade_StartFromTransparent(5);
-      func_80035424(5);
+      Audio_FadeOutAllForStage(5);
     }
       break;
 

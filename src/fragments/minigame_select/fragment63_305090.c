@@ -337,7 +337,7 @@ s32 func_87E021CC(u32 arg0) {
         }
         if ((temp_a1 & 0x4000) && (func_87E13688() != 0)) {
             sp34 = 4;
-            func_800226C0(3);
+            Audio_PlayCue(3);
         }
         break;
     case 2:

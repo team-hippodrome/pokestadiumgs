@@ -265,22 +265,22 @@ void func_81311894(u8 *arg0) {
             s16 idx = ((Frag14State *)arg0)->index;
             ((Frag14State *)arg0)->status = 3;
             if (idx >= 0) {
-                func_800226C0(*(u16 *)((u8 *)((Frag14State *)arg0)->owner->entries + idx * 8 + 2));
+                Audio_PlayCue(*(u16 *)((u8 *)((Frag14State *)arg0)->owner->entries + idx * 8 + 2));
             }
         } else if (*(u16 *)(entry + 0xC) & 0x4000) {
-            func_800226C0(*(u16 *)((u8 *)record + 0x1A));
+            Audio_PlayCue(*(u16 *)((u8 *)record + 0x1A));
             ((Frag14State *)arg0)->index = -1;
             ((Frag14State *)arg0)->status = 3;
         }
         if (((Frag14State *)arg0)->unk_1C != 0) {
             if (flags & 0x800) {
-                func_800226C0(1);
+                Audio_PlayCue(1);
                 ((Frag14State *)arg0)->index = ((Frag14State *)arg0)->index - 1;
                 if (((Frag14State *)arg0)->index < 0) {
                     ((Frag14State *)arg0)->index = count - 1;
                 }
             } else if (flags & 0x400) {
-                func_800226C0(1);
+                Audio_PlayCue(1);
                 ((Frag14State *)arg0)->index = ((Frag14State *)arg0)->index + 1;
                 if (((Frag14State *)arg0)->index >= count) {
                     ((Frag14State *)arg0)->index = 0;

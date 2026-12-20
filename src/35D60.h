@@ -18,7 +18,7 @@ s32 func_80035160(s32 index);
 void Audio_UpdateFrame(void);
 s32 Audio_StopProcessing(void);
 s32 Audio_WaitForPendingTasks(void);
-void func_80035424(s32 arg0);
+void Audio_FadeOutAllForStage(s32 arg0);
 void Audio_SetProcessingEnabled(s32 enabled);
 void Audio_ResetModeSelector(void);
 void Audio_EnableModeFlag(void);

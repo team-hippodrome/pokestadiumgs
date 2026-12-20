@@ -163,12 +163,12 @@ void LabPC_HandleChoiceInput(void) {
         D_88904190->unk_120 = 0;
         D_88904190->unk_13E = D_8800EF18;
         if (special_sound != 0) {
-            func_800226C0(334);
+            Audio_PlayCue(334);
         } else {
-            func_800226C0(D_88904190->unk_148);
+            Audio_PlayCue(D_88904190->unk_148);
         }
     } else if ((D_80087200->buttonsPressed) & 0xC000) {
-        func_800226C0(D_88904190->unk_14C);
+        Audio_PlayCue(D_88904190->unk_14C);
         switch (D_88904190->unk_120) {
         case 9:
             D_88904190->unk_124 = 11;
@@ -252,7 +252,7 @@ void LabPC_HandleMovePaneInput(void) {
     u32 pressed = D_80087200->buttonsPressed;
 
     if (pressed & 0x8000) {
-        func_800226C0(D_88904190->unk_148);
+        Audio_PlayCue(D_88904190->unk_148);
         *(s32 *)(pane->window + 44) = 0;
         D_889041A0 = pane->selected;
         D_88904190->unk_120 = 0;
@@ -260,7 +260,7 @@ void LabPC_HandleMovePaneInput(void) {
         D_88904190->unk_13E = D_8800EF18;
         LabPC_OpenChoiceWindow(1);
     } else if (pressed & 0x4000) {
-        func_800226C0(D_88904190->unk_14C);
+        Audio_PlayCue(D_88904190->unk_14C);
         func_88004990(pane->window[0], 0);
         D_88904190->unk_120 = 0;
         D_88904190->unk_124 = 11;
@@ -302,7 +302,7 @@ void func_88900DB4(void) {
 extern void func_8002602C(void);
 
 void func_88900EE4(void) {
-    func_800226C0(D_88904190->unk_148);
+    Audio_PlayCue(D_88904190->unk_148);
     func_8002602C();
     func_88004990(*(u8 *)(((u8 *)D_88904190->unk_00)), 0);
     *(s32 *)(((u8 *)D_88904190->unk_00) + 0x34) = 1;
@@ -343,7 +343,7 @@ void func_88900F54(void) {
                 *(s16 *)(((u8 *)D_88904190) + 318) = *(s16 *)(((u8 *)D_88904190) + 336);
                 *(s8 *)(((u8 *)D_88904190) + 320) = 1;
                 Audio_PlayMusic(48);
-                func_800226C0(325);
+                Audio_PlayCue(325);
                 break;
             case 6:
                 func_88902BE0(*(u8 * *)(((u8 *)D_88904190) + 104), *(u8 *)(((u8 *)D_88904190) + 316));
@@ -351,7 +351,7 @@ void func_88900F54(void) {
                 break;
             case 5:
                 *(s16 *)(((u8 *)D_88904190) + 318) = (u32)(((f32)Display_GetRefreshRate() * 0.4f) / 2);
-                func_800226C0(148);
+                Audio_PlayCue(148);
                 break;
             }
         }
@@ -413,7 +413,7 @@ void func_88900F54(void) {
             *(s16 *)(((u8 *)D_88904190) + 318) = *(s16 *)(((u8 *)D_88904190) + 336) - *(s16 *)(((u8 *)D_88904190) + 338);
             *(s8 *)(((u8 *)D_88904190) + 320) = -1;
             *(u8 *)(((u8 *)D_88904190) + 296) |= 2;
-            func_800226C0(335);
+            Audio_PlayCue(335);
             Audio_FadeOutMusic(30);
         } else {
             *(s16 *)(((u8 *)D_88904190) + 318) -= *(s8 *)(((u8 *)D_88904190) + 320);
@@ -461,7 +461,7 @@ void func_88900F54(void) {
             if (ready) {
                 if ((*(u8 *)(((u8 *)D_88904190) + 296) & 4) && *(u8 *)(((u8 *)D_88904190) + 316)) {
                     if (D_80087200->buttonsPressed & 0x8000) {
-                        func_800226C0(*(s32 *)(((u8 *)D_88904190) + 328));
+                        Audio_PlayCue(*(s32 *)(((u8 *)D_88904190) + 328));
                         func_88900638();
                         Audio_PlayMusic(8);
                     }
@@ -486,16 +486,16 @@ void func_88900F54(void) {
                 if (func_88902B70(*(u8 * *)(((u8 *)D_88904190) + 104)) != 4 && func_889004C4() == 0) *(s32 *)(((u8 *)D_88904190) + 292) = 6;
                 else *(s32 *)(((u8 *)D_88904190) + 292) = 7;
                 *(s16 *)(((u8 *)D_88904190) + 318) = D_8800EF18;
-                func_800226C0(*(s32 *)(((u8 *)D_88904190) + 328));
+                Audio_PlayCue(*(s32 *)(((u8 *)D_88904190) + 328));
             } else if (*(u8 *)(((u8 *)D_88904190) + 308) != 0) {
-                func_800226C0(*(s32 *)(((u8 *)D_88904190) + 328));
+                Audio_PlayCue(*(s32 *)(((u8 *)D_88904190) + 328));
                 func_8890055C();
             } else func_88900EE4();
         }
         break;
     case 7:
         if (D_80087200->buttonsPressed & 0x8000) {
-            func_800226C0(*(s32 *)(((u8 *)D_88904190) + 328));
+            Audio_PlayCue(*(s32 *)(((u8 *)D_88904190) + 328));
             *(s32 *)(((u8 *)D_88904190) + 288) = 0;
             if (func_88902B70(*(u8 * *)(((u8 *)D_88904190) + 104)) == 4) *(s32 *)(((u8 *)D_88904190) + 292) = 8;
             else {
@@ -507,7 +507,7 @@ void func_88900F54(void) {
         break;
     case 8:
         if (D_80087200->buttonsPressed & 0x8000) {
-            func_800226C0(*(s32 *)(((u8 *)D_88904190) + 328));
+            Audio_PlayCue(*(s32 *)(((u8 *)D_88904190) + 328));
             *(s32 *)(((u8 *)D_88904190) + 288) = 0;
             *(s32 *)(((u8 *)D_88904190) + 292) = 9;
             *(s16 *)(((u8 *)D_88904190) + 318) = D_8800EF18;

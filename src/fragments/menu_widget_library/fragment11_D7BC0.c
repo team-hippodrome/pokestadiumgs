@@ -743,6 +743,6 @@ void func_816018CC(s32 arg0) {
             var_v0 = 1;
         }
         Dma_CopyChunks((s32)(u32)sp18, sp1C, temp_v1 + (var_v0 * 0x25800));
-        func_800226C0(2);
+        Audio_PlayCue(2);
     }
 }

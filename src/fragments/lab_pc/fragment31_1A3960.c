@@ -39,14 +39,14 @@ void func_88230770(void) {
     pressed = D_80087200->buttonsPressed;
     list = (u8 *)D_882349A0 + 0x20;
     if (pressed & B_BUTTON) {
-        func_800226C0(72);
+        Audio_PlayCue(72);
         D_882349A0->unk_E4 = 1;
         func_88004990(**(u8 **)D_882349A0, 0);
         D_880068B8 = 1;
         return;
     }
     if (pressed & A_BUTTON) {
-        func_800226C0(93);
+        Audio_PlayCue(93);
         func_88A017B4(*((u8 *)D_882349A0 + 0xE3), *(s16 *)(list + 0x28));
         if (Item_IsMail(*((u8 *)D_882349A0 + 0xE3)) != 0) {
             func_8004C54C(26, Text_GetString(35, *(s16 *)(list + 0x28) + 18));
@@ -128,7 +128,7 @@ void func_88230A88(void) {
     u32 buttons = D_80087200->buttonsPressed;
 
     if (buttons & 0x4000) {
-        func_800226C0(0x48);
+        Audio_PlayCue(0x48);
         D_882349B0->unk_E8 = 1;
         func_88230A38();
     } else if (buttons & 0x8000) {

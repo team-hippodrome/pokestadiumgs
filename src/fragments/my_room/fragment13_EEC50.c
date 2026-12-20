@@ -724,34 +724,34 @@ s32 func_82404430(u8 *arg0) {
 }
 
 /* Sound requests carry a sound word and, for contextual requests, a context. */
-extern void func_800226C0(s32, ...);
+extern void Audio_PlayCue(s32, ...);
 s32 Fragment13_HandleConfirmationInput(u8 *arg0) {
     s32 buttons;
 
     *(f32 *)(arg0 + 0x1C) = 8.0f;
     buttons = D_80087200->buttonsPressed;
     if ((buttons & 0x100) && *(s8 *)(arg0 + 0x20) <= 0) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
         *(s8 *)(arg0 + 0x20) = 1;
     } else if ((buttons & 0x200) && *(s8 *)(arg0 + 0x20) > 0) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
         *(s8 *)(arg0 + 0x20) = 0;
     } else if (buttons & 0x8000) {
         *(u8 *)(arg0 + 0x21) = 3;
         switch (*(s8 *)(arg0 + 0x20)) {
         case 0:
-            func_800226C0(0x14A);
+            Audio_PlayCue(0x14A);
             break;
         case 1:
-            func_800226C0(0x14);
+            Audio_PlayCue(0x14);
             break;
         }
-        func_800226C0(0xAA);
+        Audio_PlayCue(0xAA);
         return 1;
     } else if (buttons & 0x4000) {
         *(s8 *)(arg0 + 0x20) = 2;
-        func_800226C0(3);
-        func_800226C0(0xAA);
+        Audio_PlayCue(3);
+        Audio_PlayCue(0xAA);
         *(u8 *)(arg0 + 0x21) = 3;
     } else {
         return 0;
@@ -771,7 +771,7 @@ s8 func_82404564(void *arg0) {
         goto block_4;
     }
     (*(u8 *)((u8 *)(arg0) + (0x21))) = 1U;
-    func_800226C0(0xA9, arg0);
+    Audio_PlayCue(0xA9, arg0);
 block_4:
     return -1;
 }
@@ -1379,7 +1379,7 @@ void func_82406060(void *arg0) {
         } else {
             *((s32 *)((u8 *)arg0 + 0x1E4)) = 4;
         }
-        func_800226C0(3);
+        Audio_PlayCue(3);
         result = 1;
     } else if ((*(u16 *)((u8 *)&D_800CE050 + 0x1C)) & 0x8000) {
         position = *((Vec3f *)((u8 *)arg0 + 0x180));
@@ -1389,7 +1389,7 @@ void func_82406060(void *arg0) {
         *((s32 *)((u8 *)arg0 + 0x20C)) = 0;
         *((s32 *)((u8 *)arg0 + 0x1E4)) = 1;
         Cont_EnableStickAsDpad(D_80087200);
-        func_800226C0(2);
+        Audio_PlayCue(2);
         result = 1;
     }
 
@@ -1474,7 +1474,7 @@ void func_8240641C(void *arg0) {
         state->state = 0;
         Cont_ResetInputModes();
         func_82405C0C(arg0);
-        func_800226C0(3);
+        Audio_PlayCue(3);
         updated = 1;
     } else if (*buttons & 0x8000) {
         group = state->group;
@@ -1482,10 +1482,10 @@ void func_8240641C(void *arg0) {
             state->state = 2;
             state->end = state->start = state->current[group];
             state->selected = state->current[group];
-            func_800226C0(2);
+            Audio_PlayCue(2);
             updated = 1;
         } else {
-            func_800226C0(5);
+            Audio_PlayCue(5);
             updated = 1;
         }
     }
@@ -1496,14 +1496,14 @@ void func_8240641C(void *arg0) {
                 group = state->group;
                 if (group < 7) {
                     state->group = group + 1;
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                 }
             }
             if (*buttons & 0x200) {
                 group = state->group;
                 if (group > 0) {
                     state->group = group - 1;
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                 }
             }
         }
@@ -1512,7 +1512,7 @@ void func_8240641C(void *arg0) {
 }
 /* mkdraft:func_8240641C end */
 
-extern void func_800226C0(s32 arg0, ...);
+extern void Audio_PlayCue(s32 arg0, ...);
 extern s32 func_824048A0(void *arg0, s32 arg1);
 
 
@@ -1536,7 +1536,7 @@ void func_82406560(void *arg0)
     *((s32 *) ((state + ((*((s32 *) (state + 0x1DC))) * 4)) + 0x194)) = *((s32 *) (state + 0x1F0));
     *((s32 *) (state + 0x1E4)) = 1;
     Cont_EnableStickAsDpad(D_80087200);
-    func_800226C0(3);
+    Audio_PlayCue(3);
     return;
   }
   if ((*((s32 *) (state + 0x1D4))) != (*((s32 *) (state + 0x1D8))))
@@ -1599,26 +1599,26 @@ void func_82406560(void *arg0)
       *((s32 *) (state + 0x1D8)) = *((s32 *) (state + 0x1D4));
       *((s32 *) (state + 0x1D4)) = current;
       *((f32 *) (state + 0x208)) = 0.0f;
-      func_800226C0(1);
+      Audio_PlayCue(1);
     }
     else
       if (((*(u16 *) (controller + 0xC)) & 0x8000) && (!changed))
     {
       if ((func_824048A0(state, (*((s32 *) (state + 0x1D4)))) != 0) || ((*((s16 *) (((u8 (*)[2]) ((u8 *) state))[*((s32 *) (state + 0x1DC))] + 0x154))) < (*((s32 *) (state + 0x1D4)))))
       {
-        func_800226C0(5);
+        Audio_PlayCue(5);
       }
       else
         if ((*((s32 *) (state + 0x1D4))) == (*((s16 *) (((u8 (*)[2]) ((u8 *) state))[*((s32 *) (state + 0x1DC))] + 0x154))))
       {
-        func_800226C0(0xB5);
+        Audio_PlayCue(0xB5);
         *((s32 *) (state + 0x1E4)) = 1;
         *((s32 *) ((state + ((*((s32 *) (state + 0x1DC))) * 4)) + 0x194)) = -1;
         Cont_EnableStickAsDpad(D_80087200);
       }
       else
       {
-        func_800226C0(0xB4);
+        Audio_PlayCue(0xB4);
         *((s32 *) (state + 0x1E4)) = 1;
         *((s32 *) ((state + ((*((s32 *) (state + 0x1DC))) * 4)) + 0x194)) = *((s32 *) (state + 0x1D4));
         *((s32 *) (state + 0x1F4)) = MathUtil_Random16() % 4;
@@ -1645,9 +1645,9 @@ void Fragment13_UpdateGroupListTransition(void *arg0, void *arg1) {
         if (*(f32 *)((u8 *)arg0 + 0x204) <= 0.0f) {
             *(f32 *)((u8 *)arg0 + 0x204) = 0.0f;
             if (*(s32 *)((u8 *)arg0 + 0x1EC) == 2 && *(s32 *)((u8 *)arg0 + 0x1E4) == 1) {
-                func_800226C0(0xAA);
+                Audio_PlayCue(0xAA);
             } else if (*(s32 *)((u8 *)arg0 + 0x1E4) == 2) {
-                func_800226C0(0xA9);
+                Audio_PlayCue(0xA9);
             }
             *(s32 *)((u8 *)arg0 + 0x1EC) = *(s32 *)((u8 *)arg0 + 0x1E4);
         }
@@ -1699,7 +1699,7 @@ void Fragment13_UpdateGroupScene(u8 *arg0, void *arg1) {
         case 0:
             Fragment13_ApplyGroupSelections((struct Fragment13GroupSelection *)arg0);
             *(u32 *)(arg0 + 0x1E4) = 4;
-            func_800226C0(0x14A);
+            Audio_PlayCue(0x14A);
             break;
         case 1:
             *(s32 *)(arg0 + 0x210) = 0;

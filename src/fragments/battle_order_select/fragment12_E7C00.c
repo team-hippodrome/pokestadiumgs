@@ -657,7 +657,7 @@ s32 func_81404040(void *arg0) {
         switch (*(u8 *)((u8 *)arg0 + 0xE)) {
         case 3:
         case 4:
-            func_800226C0(5);
+            Audio_PlayCue(5);
             break;
         case 0:
         case 1:
@@ -675,8 +675,8 @@ s32 func_81404040(void *arg0) {
 // When that call returns null, the countdown byte at 0x11 drops by
 // func_816092FC() per frame and, at 0, is refilled by func_814028F0() (a random
 // 6..21) while the flags become 0x8000. Bit 0x800 clears the 0x10 latch and bit
-// 0x400 sets it, each calling func_800226C0(1) only when the latch sits on the
-// other side. 0x8000 and 0x4000 store 3 into the 0xC state, call func_800226C0
+// 0x400 sets it, each calling Audio_PlayCue(1) only when the latch sits on the
+// other side. 0x8000 and 0x4000 store 3 into the 0xC state, call Audio_PlayCue
 // with a sub-state-dependent id (0xA1/0xA2 from the 0x10 latch for cases 0-2,
 // else 2) and re-read the 0xE sub-state, which the return value compares to 2.
 
@@ -703,7 +703,7 @@ s32 func_814040D8(void *arg0) {
         var_v0 = var_a2;
         if (var_a2 & 0x800) {
             if (*(s8 *)((u8 *)arg0 + 0x10) > 0) {
-                func_800226C0(1);
+                Audio_PlayCue(1);
                 *(u8 *)((u8 *)arg0 + 0x10) = 0;
                 // FAKE: u8 lvalue for a signed field. With (s8 *) here the reload
                 // is cloned into the 0x8000 arm too, so the compiler emits a
@@ -714,7 +714,7 @@ s32 func_814040D8(void *arg0) {
                 var_v1 = *(u8 *)((u8 *)arg0 + 0xE);
             }
         } else if ((var_v0 & 0x400) && *(s8 *)((u8 *)arg0 + 0x10) <= 0) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
             *(u8 *)((u8 *)arg0 + 0x10) = 1;
             var_v1 = *(s8 *)((u8 *)arg0 + 0xE);
         }
@@ -723,11 +723,11 @@ s32 func_814040D8(void *arg0) {
             case 0:
             case 1:
             case 2:
-                func_800226C0(*(s8 *)((u8 *)arg0 + 0x10) == 0 ? 0xA1 : 0xA2);
+                Audio_PlayCue(*(s8 *)((u8 *)arg0 + 0x10) == 0 ? 0xA1 : 0xA2);
                 break;
             case 3:
             case 4:
-                func_800226C0(2);
+                Audio_PlayCue(2);
                 break;
             }
             *(u8 *)((u8 *)arg0 + 0xC) = 3;
@@ -737,15 +737,15 @@ s32 func_814040D8(void *arg0) {
             switch (var_v1) {
             case 0:
             case 1:
-                func_800226C0(0xA2);
+                Audio_PlayCue(0xA2);
                 *(u8 *)((u8 *)arg0 + 0x10) = 1;
                 break;
             case 2:
-                func_800226C0(0xA2);
+                Audio_PlayCue(0xA2);
                 break;
             case 3:
             case 4:
-                func_800226C0(2);
+                Audio_PlayCue(2);
                 break;
             }
             *(u8 *)((u8 *)arg0 + 0xC) = 3;
@@ -753,7 +753,7 @@ s32 func_814040D8(void *arg0) {
             *(f32 *)((u8 *)arg0 + 4) = 16.0f;
         }
     } else if (var_a2 & 0x4000) {
-        func_800226C0(0xA2);
+        Audio_PlayCue(0xA2);
         *(s8 *)((u8 *)arg0 + 0x10) = -2;
         *(u8 *)((u8 *)arg0 + 0xC) = 3;
         var_v1 = *(s8 *)((u8 *)arg0 + 0xE);
@@ -1164,7 +1164,7 @@ s32 Fragment12_HandleSelectionInput(void *state) {
             if (held >= 0) {
                 if (*((u8 *)state + held * 88 + 0x4B40) == 0) {
                     if (held == pressed) {
-                        func_800226C0(5);
+                        Audio_PlayCue(5);
                     }
                 } else {
                     *(s8 *)((u8 *)state + 0x10) = held;
@@ -1176,9 +1176,9 @@ s32 Fragment12_HandleSelectionInput(void *state) {
             func_81403938(*(s32 *)((u8 *)state + 0x3C));
         } else if (pressed >= 0) {
             if ((func_81404DA0(state, pressed) != 0) || (*((u8 *)state + pressed * 88 + 0x4B40) == 0)) {
-                func_800226C0(5);
+                Audio_PlayCue(5);
             } else {
-                func_800226C0(160);
+                Audio_PlayCue(160);
                 *((s8 *)state + count + 0xA) = pressed;
                 func_81403918(*(s32 *)((u8 *)state + 0x3C), *((u8 *)state + 7), pressed);
             }
@@ -1194,7 +1194,7 @@ s32 Fragment12_HandleSelectionInput(void *state) {
             *(s8 *)((u8 *)state + 0x11) = func_814028F0();
             *((s8 *)state + destination_slot + 0xA) = selected_entry;
             func_81403918(*(s32 *)((u8 *)state + 0x3C), *((u8 *)state + 7), selected_entry);
-            func_800226C0(2);
+            Audio_PlayCue(2);
         }
     }
     if (func_81404D00(state) >= *(s8 *)((u8 *)state + 0x12)) {
@@ -1208,7 +1208,7 @@ s32 Fragment12_HandleSelectionInput(void *state) {
         changed = 1;
     }
     if ((*(s8 *)((u8 *)state + 0x10) >= 0) && (previous_selection != *(s8 *)((u8 *)state + 0x10))) {
-        func_800226C0(8);
+        Audio_PlayCue(8);
     }
     return changed;
 }
@@ -1878,7 +1878,7 @@ void func_81406EA8(void *arg0) {
         if (*(s32 *)((u8 *)arg0 + 0x18F48 + i * 4) != 0)
             func_81404BEC((u8 *)arg0 + i * 0x4D68 + 0x1990);
     }
-    func_800226C0(0xA5);
+    Audio_PlayCue(0xA5);
     func_81403A18(arg0);
     func_81403A18((u8 *)arg0 + 0xCC8);
 }

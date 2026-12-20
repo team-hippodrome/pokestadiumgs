@@ -79,7 +79,7 @@ extern void func_88221A34(s32 (*arg0)());
 
 void func_88221C54(void) {
     if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
-        func_800226C0(0x5C);
+        Audio_PlayCue(0x5C);
         if (D_88234830->unk_12D == 1) {
             switch (*(u16 *)(((u8 *)D_88234830) + 0x2C)) {
             case 0:
@@ -158,7 +158,7 @@ void func_88221C54(void) {
             }
         }
     } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
-        func_800226C0(0x48);
+        Audio_PlayCue(0x48);
         func_88004990(**(u8 **)D_88234830, 0);
         D_880068B8 = 1;
     } else {

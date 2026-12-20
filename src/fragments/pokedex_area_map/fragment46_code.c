@@ -28,7 +28,7 @@ extern u8 D_8AE071E8[], D_8AE07228[];
 extern s32 D_8AE09918, D_8AE09900, D_8AE09908, D_8AE09910, D_8AE09914;
 
 void Fragment46_PlaySound(s32 sound) {
-    func_800226C0(sound);
+    Audio_PlayCue(sound);
 }
 
 extern Triple32 D_8AE078F4;

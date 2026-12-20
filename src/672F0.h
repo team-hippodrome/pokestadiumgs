@@ -5,6 +5,6 @@
 
 
 /* Function prototypes */
-void func_800666F0(void);
+void Game_State07_MyRoom(void);
 
 #endif // _672F0_H_

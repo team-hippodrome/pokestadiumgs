@@ -382,7 +382,7 @@ s16 func_8AF16064(void) {
     func_8AC06328(&D_8AF33D30, D_8AF2BDC6);
 
     // Holding A or B suppresses the C-button picks below. func_8AF00130 asks
-    // func_800226C0 for the sound effects: 1 = cursor move and 3 = cancel, the codes
+    // Audio_PlayCue for the sound effects: 1 = cursor move and 3 = cancel, the codes
     // func_8AF133C0 also uses, with 0xC2 and 0xC3 for the C-button picks.
     if (!(D_8AF263C0->held & (A_BUTTON | B_BUTTON))) {
         // C-up or C-right picks a cell: mode 0 always takes the first pair, mode 3 the

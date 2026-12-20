@@ -1185,7 +1185,7 @@ void func_86303110(void) {
         break;
     case 2:
         func_86300020(0);
-        func_800226C0(3);
+        Audio_PlayCue(3);
         break;
     }
 }

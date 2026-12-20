@@ -90,7 +90,7 @@ void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2) {
                 case 0x2D:
                 case 0x2E:
                     if (arg1 != 0x12C) {
-                        func_80024480(arg1, 0);
+                        Audio_PlayCry(arg1, 0);
                     }
                     v = vol + 1;
                     sel = 0;
@@ -201,7 +201,7 @@ void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2) {
                 case 0x2D:
                 case 0x2E:
                     if (arg1 != 0x12C) {
-                        func_80024480(arg1, 0);
+                        Audio_PlayCry(arg1, 0);
                     }
                     v = vol + 1;
                     sel = 0;

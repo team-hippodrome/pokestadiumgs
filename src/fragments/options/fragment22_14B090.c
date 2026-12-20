@@ -440,7 +440,7 @@ void func_82701978(Fragment22Menu *menu) {
         }
     }
     if (previous != menu->unk_04) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     if (D_80087200->buttonsPressed & 0x8000) {
         entry = func_82700E70(2, menu->unk_04, table, 16);
@@ -452,7 +452,7 @@ void func_82701978(Fragment22Menu *menu) {
         switch ((u16)(menu->unk_04 = func_82700DD0(menu->unk_04))) {
         case 0:
             Audio_SetSoundMode(func_80035160(choice->selection));
-            func_800226C0(21);
+            Audio_PlayCue(21);
             break;
         case 1:
             if (choice->selection == 0) {
@@ -461,7 +461,7 @@ void func_82701978(Fragment22Menu *menu) {
                 enabled = 0;
             }
             Announcer_SetEnabled(enabled);
-            func_800226C0(18);
+            Audio_PlayCue(18);
             break;
         case 3:
             menu->state = 3;
@@ -471,7 +471,7 @@ void func_82701978(Fragment22Menu *menu) {
             menu->unk_10 = 0;
             menu->flags &= ~2;
             func_82701820(2, 4);
-            func_800226C0(16);
+            Audio_PlayCue(16);
             break;
         case 2:
             save_requested = 1;
@@ -489,7 +489,7 @@ void func_82701978(Fragment22Menu *menu) {
                 }
                 i++;
             } while (i != 5);
-            func_800226C0(16);
+            Audio_PlayCue(16);
             break;
         case 4:
             close_requested = 1;
@@ -511,10 +511,10 @@ void func_82701978(Fragment22Menu *menu) {
             menu->flags &= ~2;
             func_82701820(2, 3);
             func_82701820(2, 4);
-            func_800226C0(16);
+            Audio_PlayCue(16);
         } else {
             menu->unk_0a = 4;
-            func_800226C0(3);
+            Audio_PlayCue(3);
         }
     }
 }
@@ -587,19 +587,19 @@ void func_82701DF4(Fragment22Menu *menu) {
         }
     }
     if (previous != menu->selection) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     if (D_80087200->buttonsPressed & 0x8000) {
         confirmed = 1;
         if (menu->selection == 0) {
-            func_800226C0(16);
+            Audio_PlayCue(16);
         } else {
-            func_800226C0(3);
+            Audio_PlayCue(3);
         }
     } else if (D_80087200->buttonsPressed & 0x4000) {
         menu->selection = 1;
         confirmed = 1;
-        func_800226C0(3);
+        Audio_PlayCue(3);
     }
     if (confirmed) {
         if (menu->selection == 0) {
@@ -641,19 +641,19 @@ void func_82701F7C(Fragment22Menu *menu) {
         }
     }
     if (previous != menu->selection) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     if (D_80087200->buttonsPressed & 0x8000) {
         confirmed = 1;
         if (menu->selection == 0) {
-            func_800226C0(67);
+            Audio_PlayCue(67);
         } else {
-            func_800226C0(3);
+            Audio_PlayCue(3);
         }
     } else if (D_80087200->buttonsPressed & 0x4000) {
         menu->selection = 1;
         confirmed = 1;
-        func_800226C0(3);
+        Audio_PlayCue(3);
     }
     if (confirmed) {
         if (menu->selection == 0) {
@@ -785,7 +785,7 @@ void func_82702364(Fragment22Menu *menu) {
         }
     }
     if (previous != menu->unk_08) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     if (D_80087200->buttonsPressed & 0x8000) {
         confirmed = 1;
@@ -801,13 +801,13 @@ void func_82702364(Fragment22Menu *menu) {
             menu->unk_0a = 100;
             Save_SetOptions(menu->settings);
             Save_CommitTypedRecord(20, 0);
-            func_800226C0(17);
+            Audio_PlayCue(17);
             break;
         case 1:
             menu->state = 12;
             menu->row_counter = 0;
             menu->unk_0a = 4;
-            func_800226C0(20);
+            Audio_PlayCue(20);
             func_82701300(menu, (u8 *)&menu->settings_backup, 1);
             break;
         default:
@@ -819,7 +819,7 @@ void func_82702364(Fragment22Menu *menu) {
             }
             func_827015A4(2, 3);
             func_827015A4(2, 4);
-            func_800226C0(3);
+            Audio_PlayCue(3);
             break;
         }
     }

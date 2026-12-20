@@ -40,10 +40,10 @@ s32 func_88C00084(void) {
 
     result = 0;
     if (D_80087200->buttonsPressed & 0x4000) {
-        func_800226C0(3);
+        Audio_PlayCue(3);
         result = 1;
     } else if (D_80087200->buttonsPressed & 0x8000) {
-        func_800226C0(2);
+        Audio_PlayCue(2);
         if (D_88C01A60->unk28 != 1) {
             GbSave_SetRelativeRtcTime(0, D_88C01A60->unk20, D_88C01A60->unk22, D_88C01A60->unk23, D_88C01A60->unk24);
         }
@@ -54,10 +54,10 @@ s32 func_88C00084(void) {
         ((Frag41_Rtc *)D_88C01A60)->unk08 = *(u32 *)((u8 *)&D_800CDA34 + 0x20);
         ((Frag41_Rtc *)D_88C01A60)->unk0C = 0;
     } else if (D_80087200->buttonsPressed & 0x1000) {
-        func_800226C0(2);
+        Audio_PlayCue(2);
         D_88C01A60->unk20 = D_88C01A60->unk2E;
     } else if (D_80087204->buttonsPressed & 0x1000) {
-        func_800226C0(2);
+        Audio_PlayCue(2);
         if (D_88C01A60->unk28 != 1) {
             GbSave_WriteClock(0, 0x1FF, 23, 59, 59);
         }
@@ -74,14 +74,14 @@ s32 func_88C00084(void) {
         input = Input_GetRepeatedDPad();
         switch (input) {
         case 0x800:
-            func_800226C0(1);
+            Audio_PlayCue(1);
             D_88C01A60->unk26 -= 1;
             if (D_88C01A60->unk26 < 0) {
                 D_88C01A60->unk26 = 3;
             }
             break;
         case 0x400:
-            func_800226C0(1);
+            Audio_PlayCue(1);
             D_88C01A60->unk26 += 1;
             if (D_88C01A60->unk26 >= 4) {
                 D_88C01A60->unk26 = 0;
@@ -91,25 +91,25 @@ s32 func_88C00084(void) {
             switch (D_88C01A60->unk26) {
             case 0:
                 if (D_88C01A60->unk20 != ((Frag41_Rtc *)D_88C01A60)->unk2C) {
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                     D_88C01A60->unk20 -= 1;
                 }
                 break;
             case 1:
                 if (D_88C01A60->unk22 != 0) {
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                     D_88C01A60->unk22 -= 1;
                 }
                 break;
             case 2:
                 if (D_88C01A60->unk23 != 0) {
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                     D_88C01A60->unk23 -= 1;
                 }
                 break;
             case 3:
                 if (D_88C01A60->unk24 != 0) {
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                     D_88C01A60->unk24 -= 1;
                 }
                 break;
@@ -119,25 +119,25 @@ s32 func_88C00084(void) {
             switch (D_88C01A60->unk26) {
             case 0:
                 if (D_88C01A60->unk20 != D_88C01A60->unk2E) {
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                     D_88C01A60->unk20 += 1;
                 }
                 break;
             case 1:
                 if (D_88C01A60->unk22 != 23) {
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                     D_88C01A60->unk22 += 1;
                 }
                 break;
             case 2:
                 if (D_88C01A60->unk23 != 59) {
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                     D_88C01A60->unk23 += 1;
                 }
                 break;
             case 3:
                 if (D_88C01A60->unk24 != 59) {
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                     D_88C01A60->unk24 += 1;
                 }
                 break;
@@ -248,7 +248,7 @@ void func_88C00AB0(s32 arg0) {
         return;
     }
     if (arg0 == 1) {
-        func_800226C0(0x155);
+        Audio_PlayCue(0x155);
     }
     clk->unk0C = (u16)(clk->unk0C - Display_GetRefreshRate());
 

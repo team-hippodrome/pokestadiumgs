@@ -4,7 +4,10 @@
 
 extern u16 D_80091B10;
 
-void func_80024480(s32 channel, s32 kind) {
+/* Plays the cry of species `channel` with cry kind `kind`, which sets its
+ * volume and delay (kind 3 also plays a jingle). Unown forms use Unown's cry;
+ * 300 is a special cry. */
+void Audio_PlayCry(s32 channel, s32 kind) {
     u8 volume;
     s32 flag;
     u8 sv;
@@ -175,7 +178,7 @@ void func_80024480(s32 channel, s32 kind) {
 }
 
 /* Returns 1 while layer 0 of channel 0 on sequence player 4 still has samples left to play
- * (AudioThread_GetSamplePosUntilEnd). Audio_QueueDeferredSound plays sound ids below 266 on that channel; func_80024480
+ * (AudioThread_GetSamplePosUntilEnd). Audio_QueueDeferredSound plays sound ids below 266 on that channel; Audio_PlayCry
  * queues Pokemon cries there (species - 1). Announcer_IsSpeaking is the same check for the announcer's channel 1. */
 s32 Audio_IsCryPlaying(void) {
     if (AudioThread_GetSamplePosUntilEnd(4, 0, 0) != 0) {

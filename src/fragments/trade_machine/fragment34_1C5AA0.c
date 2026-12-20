@@ -431,7 +431,7 @@ void func_885095EC(unk_func_88509418 *ball) {
         sp1C = (ball - (unk_func_88509418 *)D_88523050);
         func_88509418(sp1C, 3);
         if (sp1C == 0) {
-            func_800226C0(324);
+            Audio_PlayCue(324);
         }
     }
 }
@@ -682,7 +682,7 @@ void func_8850A0EC(s32 arg0) {
         case 1:
             D_88523030.unk_18 = 30;
             D_88523030.unk_0E |= 0x10;
-            func_800226C0(320);
+            Audio_PlayCue(320);
             break;
         case 2:
         case 4:
@@ -726,11 +726,11 @@ void func_8850A0EC(s32 arg0) {
             break;
         case 19:
             func_885084EC(0, 1);
-            func_800226C0(322);
+            Audio_PlayCue(322);
             break;
         case 20:
             func_885084EC(1, 1);
-            func_800226C0(322);
+            Audio_PlayCue(322);
             break;
         case 21:
             if (1) {} // karodo: removal diff score 1359; Stadium 1's TradeCable_SetSequenceState has empty ifs in this case too.
@@ -836,7 +836,7 @@ void func_8850A8BC(void) {
             D_88523030.unk_0E |= 0x20;
             func_88509418(0, 1);
             func_88509418(1, 1);
-            func_800226C0(0x143);
+            Audio_PlayCue(0x143);
         }
     }
 }
@@ -908,7 +908,7 @@ void func_8850ACD8(void) {
     }
     if (D_88523030.unk_0E & 0x10) {
         D_88523030.unk_0E &= 0xFFEF;
-        func_800226C0(0x141);
+        Audio_PlayCue(0x141);
     }
     D_88523030.unk_18--;
     D_88523030.unk_14 = (s16)((128.0f - (D_88523030.unk_18 * 96) / 30.0f) + ((128.0f > (D_88523030.unk_18 * 96) / 30.0f) ? 0.5f : -0.5f));

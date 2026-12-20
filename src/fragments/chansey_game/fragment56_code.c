@@ -2421,7 +2421,7 @@ void func_868063CC(void) {
         *(s32 *)((u8 *)&D_8682F2A8 + 0x8) = 0;
         StageContext_SetClearColor(0xFFFF);
         StageFade_StartFromTransparent(0xA);
-        func_800226C0(3);
+        Audio_PlayCue(3);
         return;
     }
 }

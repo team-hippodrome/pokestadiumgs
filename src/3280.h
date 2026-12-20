@@ -18,7 +18,7 @@ s32 MainPool_GetAllocationSize(u8 *arg0);
 
 
 s32 main_pool_alloc_from_pool(s32 arg0, s32 arg1);
-s32 func_800027F0(s32 arg0, s32 arg1);
+s32 main_pool_free(s32 arg0, s32 arg1);
 s32 main_pool_alloc(s32 arg0, s32 arg1);
 u8 * main_pool_set_func(u8 *arg0, s32 arg1, s32 arg2);
 

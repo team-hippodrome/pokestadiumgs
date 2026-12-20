@@ -181,7 +181,7 @@ void AreaSelect_StartMobileFlash(void) {
     if (*(s16 *)(sSubMenuIconCursor5 + 12) == 0) {
         state->state = 1;
         state->unk_02 = 0;
-        func_800226C0(62);
+        Audio_PlayCue(62);
     }
 }
 /* mkdraft:AreaSelect_StartMobileFlash end */

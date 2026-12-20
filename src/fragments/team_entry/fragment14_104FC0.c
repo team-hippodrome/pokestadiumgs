@@ -623,24 +623,24 @@ void func_8130EC9C(u8 *arg0) {
                 M2C_FIELD(arg0, s8 *, 0x34) = 4;
                 switch (temp_v0_3) {                /* irregular */
                 case 1:
-                    func_800226C0(0x96);
+                    Audio_PlayCue(0x96);
                     break;
                 case 0:
                 case 2:
-                    func_800226C0(2);
+                    Audio_PlayCue(2);
                     break;
                 }
             } else if (temp_v0_2 == 1) {
-                func_800226C0(3);
+                Audio_PlayCue(3);
                 M2C_FIELD(arg0, s8 *, 0x34) = 3;
                 M2C_FIELD(arg0, f32 *, 0x2C) = 1.0f;
             } else {
-                func_800226C0(M2C_FIELD(arg0, s32 *, 4));
+                Audio_PlayCue(M2C_FIELD(arg0, s32 *, 4));
                 M2C_FIELD(arg0, s8 *, 0x34) = 3;
                 M2C_FIELD(arg0, f32 *, 0x2C) = 1.0f;
             }
         } else if (sp26 & 0x4000) {
-            func_800226C0(3);
+            Audio_PlayCue(3);
             M2C_FIELD(arg0, s8 *, 0x36) = 1;
             M2C_FIELD(arg0, s8 *, 0x34) = 3;
             M2C_FIELD(arg0, f32 *, 0x2C) = 1.0f;
@@ -651,12 +651,12 @@ void func_8130EC9C(u8 *arg0) {
                 var_v0 = 0;
             }
             if (var_v0 < M2C_FIELD(arg0, s8 *, 0x36)) {
-                func_800226C0(1);
+                Audio_PlayCue(1);
                 M2C_FIELD(arg0, s8 *, 0x36) = (s8) (M2C_FIELD(arg0, s8 *, 0x36) - 1);
             }
         } else if (sp26 & 0x400) {
             if (M2C_FIELD(arg0, s8 *, 0x36) < (func_8130CEAC(arg0) - 1)) {
-                func_800226C0(1);
+                Audio_PlayCue(1);
                 M2C_FIELD(arg0, s8 *, 0x36) = (s8) (M2C_FIELD(arg0, s8 *, 0x36) + 1);
             }
         } else {
@@ -681,11 +681,11 @@ void func_8130EC9C(u8 *arg0) {
     }
     if (sp28 >= 0) {
         if ((s32) M2C_FIELD((sp2C + sp28), u8 *, 2) > 0) {
-            func_800226C0(0x91);
+            Audio_PlayCue(0x91);
             M2C_FIELD(arg0, s8 *, 0x38) = (s8) sp28;
             M2C_FIELD(arg0, s8 *, 0x34) = 5;
         } else {
-            func_800226C0(5);
+            Audio_PlayCue(5);
         }
     }
     M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;
@@ -702,7 +702,7 @@ void func_8130EF88(u8 *arg0) {
     *(f32 *)(arg0 + 0x30) = 12.0f;
     cur = *(s8 *)(arg0 + 0x38);
     if ((counts + cur)[2] == 0 || (*(u16 *)(input + 8) & 0xC000)) {
-        func_800226C0(3);
+        Audio_PlayCue(3);
         arg0[0x34] = 7;
         return;
     }
@@ -718,13 +718,13 @@ void func_8130EF88(u8 *arg0) {
     if (dir >= 0) {
         if ((counts + dir)[2] > 0) {
             if (dir == cur) {
-                func_800226C0(5);
+                Audio_PlayCue(5);
             } else {
-                func_800226C0(2);
+                Audio_PlayCue(2);
                 *(s8 *)(arg0 + 0x38) = dir;
             }
         } else {
-            func_800226C0(5);
+            Audio_PlayCue(5);
         }
     }
 }
@@ -755,7 +755,7 @@ void func_8130F0FC(u8 *arg0) {
                 *(s8 *)(arg0 + 0x39) = status;
                 *(u8 *)(arg0 + 0x34) = 3;
                 *(f32 *)(arg0 + 0x2C) = 1.0f;
-                func_800226C0(*(s32 *)(arg0 + 0x04));
+                Audio_PlayCue(*(s32 *)(arg0 + 0x04));
             }
         }
     } else {

@@ -910,7 +910,7 @@ u8 * BattleSetup_BuildTeamEntryArgs(void) {
                 }
             }
             if (((unk_D_8009DF70 *)D_8009DF70)->unk_06 != 0xE) {
-                record->unk_940 = func_800718B8(((unk_D_8009DF70 *)D_8009DF70)->unk_06);
+                record->unk_940 = BattleRules_GetPreset(((unk_D_8009DF70 *)D_8009DF70)->unk_06);
             } else {
                 record->unk_940 = (s32)&((unk_D_8009DF70 *)D_8009DF70)->unk_3C;
             }
@@ -961,7 +961,7 @@ void *BattleSetup_BuildOrderSelectArgs(void) {
             }
             result->unk_840 = (s32)((unk_D_8009DF70 *)D_8009DF70)->unk_1C;
             if (((unk_D_8009DF70 *)D_8009DF70)->unk_06 != 14) {
-                result->unk_844 = func_800718B8(((unk_D_8009DF70 *)D_8009DF70)->unk_06);
+                result->unk_844 = BattleRules_GetPreset(((unk_D_8009DF70 *)D_8009DF70)->unk_06);
             } else {
                 result->unk_844 = (s32)&((unk_D_8009DF70 *)D_8009DF70)->unk_3C;
             }
@@ -1168,7 +1168,7 @@ void *BattleSetup_BuildBattleArgs(void) {
         state = (unk_D_8009DF70 *)*globalp; linked = state->unk_20;
         if (linked != NULL) { result->unk_9D8 = (s32)(linked + 0x3B8); state = (unk_D_8009DF70 *)*globalp; }
         kind = state->unk_06;
-        if (kind != 0xE) result->unk_9D4 = func_800718B8(kind);
+        if (kind != 0xE) result->unk_9D4 = BattleRules_GetPreset(kind);
         else result->unk_9D4 = (s32)&state->unk_3C;
         if (result->unk_9C2 == 2) { func_80073208(result, (s32)((unk_D_8009DF70 *)*globalp)->unk_20); }
     }

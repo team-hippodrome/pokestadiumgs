@@ -305,7 +305,7 @@ void Fragment14_ConfirmGridSelection(u8 *arg0) {
     s32 selected = func_81305634(arg0);
 
     if (selected < 0 || func_81601980((s32 *)(arg0 + 0x54), selected) != 0) {
-        func_800226C0(5);
+        Audio_PlayCue(5);
     } else {
         arg0[0x87] = 5;
         *(s16 *)(arg0 + 0x7E) = selected;
@@ -328,7 +328,7 @@ void func_81306208(u8 *arg0) {
         arg0[0x87] = 2;
         arg0[0x83] = 0;
         arg0[0x85] = 4;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
 }
 
@@ -341,7 +341,7 @@ void func_81306264(u8 *arg0) {
     arg0[0x87] = 2;
     arg0[0x83] = 0;
     arg0[0x85] = 4;
-    func_800226C0(1);
+    Audio_PlayCue(1);
 }
 
 void func_813062C0(u8 *arg0) {
@@ -363,7 +363,7 @@ void func_813062C0(u8 *arg0) {
             distance = -delta;
         }
         arg0[0x86] = (u32)((f32)distance * D_81311F70);
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
 }
 
@@ -388,7 +388,7 @@ void Fragment14_ScrollGridForward(u8 *arg0) {
             distance = -delta;
         }
         arg0[0x86] = (u32)((f32)distance * D_81311F70);
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
 }
 
@@ -402,7 +402,7 @@ void func_813064E8(u8 *arg0) {
         arg0[0x87] = 2;
         arg0[0x83] = 0;
         arg0[0x85] = 1;
-        func_800226C0(1);
+        Audio_PlayCue(1);
         return;
     }
     if (*(s16 *)(arg0 + 0x7C) > 0) {
@@ -417,7 +417,7 @@ void func_813064E8(u8 *arg0) {
             distance = -delta;
         }
         arg0[0x86] = (u32)((f32)distance * D_81311F70);
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
 }
 
@@ -435,7 +435,7 @@ void func_8130662C(u8 *grid) {
         grid[0x87] = 2;
         grid[0x83] = 0;
         grid[0x85] = 1;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     } else {
         scroll_row = *(s16 *)(grid + 0x7C);
         if (scroll_row < grid[0x84] - 4) {
@@ -450,7 +450,7 @@ void func_8130662C(u8 *grid) {
                 distance = -delta;
             }
             grid[0x86] = (u32)((f32)distance * D_81311F70);
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
     }
 }

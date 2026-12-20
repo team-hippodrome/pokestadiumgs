@@ -870,7 +870,7 @@ s32 func_8AB07A34(s32 arg0) {
                 *(Color *)color = *(Color *)(D_8AB1126C + (guRandom() % count) * count);
                 x = func_8AB023EC(0x50) - 0x28;
                 if (func_8AC07AF4(x + 0x122, (s16)(func_8AB023EC(0x3C) - 0x1E) + 0xD2, D_8AB11268, color) != 0) {
-                    func_800226C0(0xCF);
+                    Audio_PlayCue(0xCF);
                 }
             }
         }

@@ -93,10 +93,10 @@ void func_88224554(void) {
     Input_SetRepeatController(D_80087200);
     func_882244F8(1);
     if (value != ((Func88224554StateV2 *)D_88234860)->assigned[((Func88224554StateV2 *)D_88234860)->slot]) {
-        func_800226C0(0x47);
+        Audio_PlayCue(0x47);
         ((Func88224554StateV2 *)D_88234860)->assigned[((Func88224554StateV2 *)D_88234860)->slot] = value;
     } else {
-        func_800226C0(0x48);
+        Audio_PlayCue(0x48);
         ((Func88224554StateV2 *)D_88234860)->assigned[((Func88224554StateV2 *)D_88234860)->slot] = 0;
         cleared = 1;
     }
@@ -160,14 +160,14 @@ void func_882246FC(void) {
     if (D_88234860->unk_30 != NULL) {
         buttons = *(u16 *)((u8 *)D_80087200 + 8);
         if (buttons & 0x4000) {
-            func_800226C0(72);
+            Audio_PlayCue(72);
             func_88224424();
             return;
         }
         if (buttons & 0x8000) {
             switch (D_88234860->unk_34) {
             case 4:
-                func_800226C0(92);
+                Audio_PlayCue(92);
                 func_8821C2F4();
                 func_8821B980(2, func_88224688());
                 func_8821C0B0();
@@ -175,7 +175,7 @@ void func_882246FC(void) {
                 func_88224424();
                 return;
             case 5:
-                func_800226C0(311);
+                Audio_PlayCue(311);
                 func_8821C2F4();
                 for (i = 0; i < 4; i++) {
                     *(u8 *)(D_88234758 + i + 9) = 0;
@@ -186,7 +186,7 @@ void func_882246FC(void) {
                 func_88224424();
                 return;
             default:
-                func_800226C0(71);
+                Audio_PlayCue(71);
                 func_88001900();
                 func_882244F8(0);
                 return;
@@ -213,7 +213,7 @@ void func_882246FC(void) {
         }
         if (state_empty != 0) {
             if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
-                func_800226C0(72);
+                Audio_PlayCue(72);
                 func_882244F8(1);
                 return;
             }
@@ -870,7 +870,7 @@ void func_88226378(void) {
     buttons = *(u16 *)((u8 *)D_80087200 + 8);
     if (buttons & 0x4000) {
         if (func_88225FA8() == 0) {
-            func_800226C0(0x48);
+            Audio_PlayCue(0x48);
             for (i = 0, j = 0; i < F(0, u8); i++, j += 4) {
                 func_88004990(**(u8 **)(S + 4 + j), 0);
             }
@@ -882,12 +882,12 @@ void func_88226378(void) {
                 mode = F(0x84, s16);
                 switch (mode) {
                 case 0:
-                    func_800226C0(0x134);
+                    Audio_PlayCue(0x134);
                     F(0x94, u8) ^= 1;
                     func_88226058(S + 0xA0, F(0x94, u8));
                     break;
                 case 1:
-                    func_800226C0(0x134);
+                    Audio_PlayCue(0x134);
                     if (func_88225EA0() != 0) { val = 0; } else { val = 1; }
                     func_88226058(S + 0xA2, val);
                     for (i = 0, j = 0; i < F(0x18, u16); i++, j += 2) {
@@ -896,7 +896,7 @@ void func_88226378(void) {
                     }
                     break;
                 case 2:
-                    func_800226C0(0x134);
+                    Audio_PlayCue(0x134);
                     if (func_88225EEC() != 0) { val = 0; } else { val = 1; }
                     func_88226058(S + 0xA4, val);
                     for (i = 0, j = 0; i < F(0x28, u16); i++, j += 2) {
@@ -905,7 +905,7 @@ void func_88226378(void) {
                     }
                     break;
                 case 3:
-                    func_800226C0(0x5C);
+                    Audio_PlayCue(0x5C);
                     func_88225D80(1);
                     func_8821C2C8(0);
                     func_8821C0B0();
@@ -918,14 +918,14 @@ void func_88226378(void) {
                 }
             }
         } else if ((F(0x84, s16) == 1 || F(0x84, s16) == 2) && (buttons & 0x100)) {
-            func_800226C0(0x46);
+            Audio_PlayCue(0x46);
             F(0x80, s32) = 0;
         } else {
             func_88002720(S + 0x84, 4, S + 0x88);
         }
     } else if (buttons & 0x8000) {
         if (func_88225FA8() == 0) {
-            func_800226C0(0x134);
+            Audio_PlayCue(0x134);
             switch (F(0x84, s16)) {
             case 1: {
                 s16 idx = F(0x1A, s16);
@@ -942,7 +942,7 @@ void func_88226378(void) {
             }
         }
     } else if (buttons & 0x200) {
-        func_800226C0(0x46);
+        Audio_PlayCue(0x46);
         F(0x80, s32) = 1;
     } else {
         mode = F(0x84, s16);
@@ -1294,8 +1294,8 @@ void func_88227974(void *arg0) {
 extern void func_882017F8(s32, void *, s8);
 
 void func_88227A04(void *arg0) {
-    func_800226C0(0x5D);
-    func_800226C0(0x63);
+    Audio_PlayCue(0x5D);
+    Audio_PlayCue(0x63);
     D_88234746 = 0;
     func_882310A0();
     func_882017F8(D_882345F4, arg0, (*(s8 *)((u8 *)(arg0) + (0x15))));
@@ -1334,23 +1334,23 @@ void func_88227A60(void) {
     if (D_88234880->unk_40 != 0) {
         pressed = *(u16 *)((u8 *)D_80087200 + 8);
         if (pressed & 0x4000) {
-            func_800226C0(0x48);
+            Audio_PlayCue(0x48);
             func_88227924();
         } else if (pressed & 0x8000) {
             result = func_88201F7C((void *)(D_882345F4 + 8));
             unk = *(u8 *)(*(s32 *)(*(s32 *)D_882345F4) + 8);
             if (D_88234880->unk_44 == 0) {
                 if (func_8800005C() != 0 && Item_IsMail(*(u8 *)(D_882345F4 + 9)) != 0) {
-                    func_800226C0(0x47);
+                    Audio_PlayCue(0x47);
                     func_88227974((void *)0x10);
                 } else if (result == 0 && unk == 2) {
-                    func_800226C0(0x47);
+                    Audio_PlayCue(0x47);
                     func_88227974((void *)0x12);
                 } else {
                     func_88227A04(D_88A01C34);
                 }
             } else {
-                func_800226C0(0x47);
+                Audio_PlayCue(0x47);
                 if (func_8800005C() == 0 && Item_IsMail(*(u8 *)(D_882345F4 + 9)) != 0 &&
                     D_88234880->unk_44 == 1) {
                     func_88227974((void *)0xF);
@@ -1374,7 +1374,7 @@ void func_88227A60(void) {
     } else {
         pressed = *(u16 *)((u8 *)D_80087200 + 8);
         if (pressed & 0x4000) {
-            func_800226C0(0x48);
+            Audio_PlayCue(0x48);
             D_88234880->unk_40 = 1;
         } else if (pressed & 0x8000) {
             func_88227A04(target);

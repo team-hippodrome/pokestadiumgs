@@ -364,7 +364,7 @@ s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
             if (i < ST->unk_137B0[0]) {
                 idx = func_81306EE0(arg0, ST->unk_137F4);
                 buf[count] = rec2->items[idx][i];
-                func_80071E48(ENTRY(count), ((u8 (*)[0x18])ST->unk_137B0)[buf[count]] + 4);
+                Party_FromRentalRecord(ENTRY(count), ((u8 (*)[0x18])ST->unk_137B0)[buf[count]] + 4);
                 i++;
                 ENTRY(count)[0x1E] |= 4;
                 count++;
@@ -808,10 +808,10 @@ void func_81308F54(void *arg0) {
             *(u8 **)((u8 *)arg0 + 0x137AC),
             *(u8 *)((u8 *)arg0 + 0x137F7),
             ((u8 (*)[3304])table)[*(s16 *)((u8 *)arg0 + 0x137B4)], 0, flags, rect, position, mode);
-        func_800226C0(144);
+        Audio_PlayCue(144);
         ((struct unk_tail *)arg0)->state = 11;
     } else {
-        func_800226C0(5);
+        Audio_PlayCue(5);
     }
 }
 /* mkdraft:func_81308F54 end */
@@ -830,14 +830,14 @@ void func_8130911C(void *arg0) {
     }
     s->flag = 1;
     s->state = 4;
-    func_800226C0(3);
+    Audio_PlayCue(3);
     goto end;
 neg1:
     s->flag2 = 0;
     s->flag = 1;
     s->fvalue = 16.0f;
     s->state = 6;
-    func_800226C0(3);
+    Audio_PlayCue(3);
 end:
     ;
 }
@@ -850,7 +850,7 @@ void func_813091E0(void *arg0) {
     if (func_813042E4(s->value + 0x15370, s) != 0) {
         s->flag = 1;
         s->state = 4;
-        func_800226C0(2);
+        Audio_PlayCue(2);
     }
 }
 
@@ -892,7 +892,7 @@ void func_8130924C(void *arg0) {
         ((struct S *)arg0)->resource = func_81307204(((struct S *)arg0)->resource, 3);
         ((unk_8130924C_entry *)arg0)[start].data = ((struct S *)arg0)->current;
         ((struct S *)arg0)->current = ((unk_8130924C_entry *)arg0)[index].data;
-        func_800226C0(10);
+        Audio_PlayCue(10);
         func_81307C94(arg0);
         ((struct S *)arg0)->timer = 0;
         ((struct S *)arg0)->state = 0x12;
@@ -941,7 +941,7 @@ void func_81309394(void *arg0) {
 
     if (next != start) {
         ((struct S *)arg0)->index = next;
-        func_800226C0(10);
+        Audio_PlayCue(10);
         ((struct S *)arg0)->resource = func_81307204(((struct S *)arg0)->resource, 3);
         ((unk_8130924C_entry *)arg0)[start].data = ((struct S *)arg0)->current;
         ((struct S *)arg0)->current = ((unk_8130924C_entry *)arg0)[next].data;
@@ -967,7 +967,7 @@ void func_813094E0(void *arg0) {
         s->x = -1;
         s->y = -7;
         s->state = 9;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
 }
 
@@ -983,7 +983,7 @@ void func_81309550(void *arg0) {
         s->x = 1;
         s->y = 7;
         s->state = 9;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
 }
 
@@ -1011,7 +1011,7 @@ void func_813095C4(void *arg0, u16 arg1, s32 arg2) {
 
     if (s->count > 0) {
         if (func_8130785C(arg0, *(void **)(s->data + 0x33A4), s->count - 1)) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
             s->count--;
             s->data = *(void **)(s->data + 0x33A4);
             if (arg2 != 0) {
@@ -1037,7 +1037,7 @@ void func_813096B4(void *arg0) {
         s->x = -1;
         s->y = -2;
         s->state = 10;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     } else {
         func_813095C4(arg0, 8, 0);
     }
@@ -1061,7 +1061,7 @@ void func_81309740(void *arg0, s32 arg1, s32 arg2) {
     } State;
     State *state = (State *)((u8 *)arg0);
     if (func_8130785C(((u8 *)arg0), func_81307204(state->value, 3), (s32)(state->count + 3)) != 0) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
         state->count++;
         state->value = *(void **)((u8 *)state->value + 0x33A0);
         state->timer = (arg2 != 0) ? (state->timer - (u16)arg1) : 0;
@@ -1090,7 +1090,7 @@ void func_81309820(void *arg0) {
         var_a3->unk_137D4 = 1;
         var_a3->unk_137D6 = 2;
         var_a3->unk_137F5 = 10;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     } else {
         func_81309740(arg0, 8, 0);
     }
@@ -1109,7 +1109,7 @@ void func_813098B0(void *arg0) {
         D_8009F860 = 1;
     }
     func_81307C94(arg0);
-    func_800226C0(0x12);
+    Audio_PlayCue(0x12);
 }
 
 

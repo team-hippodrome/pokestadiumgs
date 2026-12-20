@@ -154,13 +154,13 @@ s32 func_824008C4(s32 arg0) {
                 // D_824090A0 address live across the call, which schedules the second
                 // lui a0 after the branch. Diff score 60 without it.
                 if (func_82404DD8(D_824090A0) != *(s32 *)(D_824090A0 + 0x210) * 0) {
-                    func_800226C0(0x11);
+                    Audio_PlayCue(0x11);
                     D_824092B0 = 0;
                 }
             } else {
                 sp1C = 2;
                 StageFade_StartFromTransparent(0xC);
-                func_80035424(0x18);
+                Audio_FadeOutAllForStage(0x18);
             }
         }
         break;

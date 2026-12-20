@@ -595,7 +595,7 @@ void func_82904824(void *arg0) {
     func_82904794();
     if (D_82919A08->unk_28 == 0.0f) {
         *(s16 *)((u8 *)arg0 + 0x1068) = 8;
-        func_800226C0(0x7B);
+        Audio_PlayCue(0x7B);
     }
 }
 
@@ -663,7 +663,7 @@ void func_829048A0(void *arg0) {
             D_82919A88[0x168] |= 1;
         }
         *(s16 *)((u8 *)arg0 + 0x1068) = 9;
-        func_800226C0(0x7C);
+        Audio_PlayCue(0x7C);
     }
 }
 /* mkdraft:func_829048A0 end */

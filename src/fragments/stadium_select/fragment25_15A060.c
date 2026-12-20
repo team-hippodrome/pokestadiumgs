@@ -296,14 +296,14 @@ s32 func_82100CD8(void *arg0) {
 
 extern void func_82101420(s32);
 extern void func_82101094(void *, s32, s32);
-extern void func_800226C0(s32);
+extern void Audio_PlayCue(s32);
 void func_82100D20(void *arg0) {
     *(u8 *)((u8 *)arg0 + 0x3D) += 1;
     if (*(u8 *)((u8 *)arg0 + 0x3D) == 0x50) {
         *(s32 *)((u8 *)arg0 + 0x2C) = 1;
         func_82101420((s32)arg0);
         func_82101094(arg0, 6, 1);
-        func_800226C0(0x2E);
+        Audio_PlayCue(0x2E);
     }
     if (*(u8 *)((u8 *)arg0 + 0x3D) >= 0xA1) {
         *(u8 *)((u8 *)arg0 + 0x3D) = 0;
@@ -341,7 +341,7 @@ s32 func_82100D9C(void *arg0) {
             temp_v0 = *(u16 *)((u8 *)D_80087200 + 8);
             if (temp_v0 & 0x8000) {
                 sp24 = 2;
-                func_800226C0(0x3D);
+                Audio_PlayCue(0x3D);
                 *(s32 *)((u8 *)arg0 + 4) = *(s32 *)((u8 *)(*(void **)((u8 *)(*(void **)((u8 *)(*(void **)((u8 *)arg0 + 0x1C)) + 4)) + 8)) + 8);
                 if (*(s32 *)((u8 *)arg0 + 4) != 8) {
                     Audio_FadeOutMusic(0x10);
@@ -350,7 +350,7 @@ s32 func_82100D9C(void *arg0) {
                 StageFade_StartFromTransparent(8);
             } else if (temp_v0 & 0x4000) {
                 sp24 = 2;
-                func_800226C0(3);
+                Audio_PlayCue(3);
                 *(s32 *)((u8 *)arg0 + 4) = 0;
                 StageContext_SetClearColor(0xFFFF);
                 StageFade_StartFromTransparent(8);
@@ -636,7 +636,7 @@ void func_8210144C(u8 *arg0, s32 arg1) {
     StageFade_StartFromOpaque(8);
     func_82101094(arg0, arg1, 1);
     if (*(s32 *) (arg0 + 0x38) != 0) {
-        func_800226C0(0x2D);
+        Audio_PlayCue(0x2D);
     }
 }
 /* mkdraft:func_8210144C end */
@@ -785,7 +785,7 @@ void *func_82101728(void *arg0, s32 arg1, u8 *arg2, void *arg3, s32 arg4) {
     return result;
 }
 
-extern void func_800226C0(s32);
+extern void Audio_PlayCue(s32);
 // Moves the cursor to the neighbor of the first of D_82104104's buttons pressed.
 void *func_821019AC(void *arg0, void *arg1) {
     void *result;
@@ -801,7 +801,7 @@ void *func_821019AC(void *arg0, void *arg1) {
         next = *(void **)(entry + 0xC);
         if (next != NULL && (D_82104104[index] & buttons) != 0) {
             *(void **)((u8 *)arg0 + 4) = next;
-            func_800226C0(0x3C);
+            Audio_PlayCue(0x3C);
             result = *(void **)((u8 *)arg0 + 4);
             break;
         }

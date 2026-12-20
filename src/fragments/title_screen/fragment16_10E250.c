@@ -236,15 +236,15 @@ s32 Fragment16_HandleSelectionInput(void) {
         }
     }
     if (previousSelection != D_82001EB0) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     if ((D_80087200->buttonsPressed) & 0x8000) {
         result = 1;
-        func_800226C0(2);
+        Audio_PlayCue(2);
     }
     if ((D_80087200->buttonsPressed) & 0x4000) {
         result = -1;
-        func_800226C0(3);
+        Audio_PlayCue(3);
     }
     return result;
 }
@@ -277,12 +277,12 @@ s32 Fragment16_HandleListInput(void) {
                 }
             }
             if (previousSelection != D_82001EAC) {
-                func_800226C0(1);
+                Audio_PlayCue(1);
             }
         }
         if ((D_80087200->buttonsPressed) & 0x9000) {
             result = 1;
-            func_800226C0(0x32);
+            Audio_PlayCue(0x32);
         }
     }
     if (result == 0) {
@@ -357,7 +357,7 @@ s32 func_8200182C(s32 arg0) {
                     var_s0 = 5;
                     StageContext_SetClearColor(1);
                     StageFade_StartFromTransparent(5);
-                    func_80035424(15);
+                    Audio_FadeOutAllForStage(15);
                     break;
             }
             break;
@@ -367,7 +367,7 @@ s32 func_8200182C(s32 arg0) {
                 var_s0 = 5;
                 StageContext_SetClearColor(1);
                 StageFade_StartFromTransparent(5);
-                func_80035424(15);
+                Audio_FadeOutAllForStage(15);
             } else if (temp_v0 == -1) {
                 var_s0 = 2;
                 D_82001EC8 = 0;
@@ -378,7 +378,7 @@ s32 func_8200182C(s32 arg0) {
                 var_s0 = 5;
                 StageContext_SetClearColor(1);
                 StageFade_StartFromTransparent(5);
-                func_80035424(15);
+                Audio_FadeOutAllForStage(15);
             }
             break;
         case 5:
