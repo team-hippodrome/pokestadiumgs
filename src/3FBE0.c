@@ -158,8 +158,8 @@ ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *ar
     UNUSED s32 pad; // FAKE: 4-byte hole between var_a0 and var_v1 keeps the frame at 0x60; without it: 120.
     s8 *var_v1;
 
-    sp3A = func_8004B920(arg1->species, 0);
-    sp38 = func_8004B920(arg1->species, 1);
+    sp3A = SpeciesTable_GetNicknameHueLimit(arg1->species, 0);
+    sp38 = SpeciesTable_GetNicknameHueLimit(arg1->species, 1);
     sp3C.raw = 0;
     func_800625E0((s32)sp50, arg1->species);
     func_80060F68(sp40, (char *)arg1->unk_34);
@@ -202,8 +202,8 @@ SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
     s8 *storedName;
     s8 *p;
     u8 sum;
-    low = func_8004B920(arg2, 0);
-    high = func_8004B920(arg2, 1);
+    low = SpeciesTable_GetNicknameHueLimit(arg2, 0);
+    high = SpeciesTable_GetNicknameHueLimit(arg2, 1);
     result.raw = 0;
     func_800625E0((s32)speciesName, ((unk_func_8003F5AC_arg1 *)arg1)->species);
     storedName = ((unk_func_8003F5AC_arg1 *)arg1)->unk_34;

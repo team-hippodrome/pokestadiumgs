@@ -581,8 +581,8 @@ extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern s32 ModelAnim_AdvanceCurveFrame(void *, u16);
 extern s16 ModelAnim_AdvanceEventFrame(void *, u16);
 extern void *func_8004B7A4(s32);
-extern s16 func_8004B920(s32, s32);
-extern Unk8F101318_Mode func_8004B9E0(s32);
+extern s16 SpeciesTable_GetNicknameHueLimit(s32, s32);
+extern Unk8F101318_Mode SpeciesTable_GetShinyHueShift(s32);
 
 
 void func_8F101318(void) {
@@ -595,11 +595,11 @@ void func_8F101318(void) {
     void *icon;
     Unk8F101318_Mode mode;
 
-    hpCur = func_8004B920(D_8F1DEE24, 0);
-    hpMax = func_8004B920(D_8F1DEE24, 1);
+    hpCur = SpeciesTable_GetNicknameHueLimit(D_8F1DEE24, 0);
+    hpMax = SpeciesTable_GetNicknameHueLimit(D_8F1DEE24, 1);
     object = D_8F1DECB4;
     icon = (*(void *(**)(s32, s32))((u8 *)object + 0x2C))(0, 0);
-    mode = func_8004B9E0(D_8F1DEE24);
+    mode = SpeciesTable_GetShinyHueShift(D_8F1DEE24);
     func_800498C4();
     func_8004989C(0xE);
     func_800496A4(0x20, 0);
@@ -1010,10 +1010,10 @@ void func_8F102394(void) {
 // func_8F101FF4 in src/fragments/69/fragment69_code.c.
 
 extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
-extern void func_8004BDB0(s32 arg0, s32 arg1, s16 arg2);
-// The packed state reaches func_8004BE18 as a 4-byte value; the union parameter
+extern void SpeciesTable_SetNicknameHueLimit(s32 arg0, s32 arg1, s16 arg2);
+// The packed state reaches SpeciesTable_SetShinyHueShift as a 4-byte value; the union parameter
 // makes IDO copy it to the outgoing argument slot as the ROM does.
-extern void func_8004BE18(s32 a, Func80041FA0State b);
+extern void SpeciesTable_SetShinyHueShift(s32 a, Func80041FA0State b);
 
 
 void func_8F102488(void) {
@@ -1031,14 +1031,14 @@ void func_8F102488(void) {
     }
     if (D_8F1DEE24 >= 0x98) {
         if (D_80087200->buttonsPressed & 2) {
-            func_8004BDB0(D_8F1DEE24, 0, *(s16 *)(D_8F1DEE48 + 0) >> 6);
+            SpeciesTable_SetNicknameHueLimit(D_8F1DEE24, 0, *(s16 *)(D_8F1DEE48 + 0) >> 6);
         }
         if (D_80087200->buttonsPressed & 1) {
-            func_8004BDB0(D_8F1DEE24, 1, *(s16 *)(D_8F1DEE48 + 0) >> 6);
+            SpeciesTable_SetNicknameHueLimit(D_8F1DEE24, 1, *(s16 *)(D_8F1DEE48 + 0) >> 6);
         }
     }
     if (D_80087200->buttonsPressed & 0x8000) {
-        func_8004BE18(D_8F1DEE24, *(Func80041FA0State *)D_8F1DEE48);
+        SpeciesTable_SetShinyHueShift(D_8F1DEE24, *(Func80041FA0State *)D_8F1DEE48);
     }
     if (D_8F1DEE44 != ((Func80041FA0State *)D_8F1DEE48)->word) {
         D_8F1DEE5C = 0;

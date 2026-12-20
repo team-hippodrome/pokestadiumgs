@@ -695,13 +695,13 @@ u8* func_8004D878(u8* destination, s32 id, u8* mon) {
                 work.variant = func_8003F954(((unk_func_8004D878 *)mon)->unk_16);
             }
             if (func_8006456C(((unk_func_8004D878 *)mon)->unk_16) != 0) {
-                work.mode = func_8004B98C(id);
+                work.mode = SpeciesTable_GetShinyModelVariant(id);
                 switch (work.mode) {
                 case 1:
                     work.color.tint.raw = 0;
                     break;
                 case 2:
-                    work.color.result = func_8004B9E0(id);
+                    work.color.result = SpeciesTable_GetShinyHueShift(id);
                     break;
                 }
             }

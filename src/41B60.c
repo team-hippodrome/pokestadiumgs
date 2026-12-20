@@ -456,7 +456,7 @@ s32 func_80041FD0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 
             msg->id = ((s32)arg1);
             msg->buffer = slot;
             if (arg3 != 0) {
-                msg->variant = func_8004B98C(((s32)arg1));
+                msg->variant = SpeciesTable_GetShinyModelVariant(((s32)arg1));
             } else {
                 msg->variant = 0;
             }
@@ -470,7 +470,7 @@ s32 func_80041FD0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 
                 msg->adjustment.raw = 0;
                 break;
             case 2:
-                *(Result_8004B9E0 *)&msg->adjustment = func_8004B9E0(((s32)arg1));
+                *(Result_8004B9E0 *)&msg->adjustment = SpeciesTable_GetShinyHueShift(((s32)arg1));
                 break;
             default:
                 *(Func80041FA0State *)&msg->adjustment = arg2;
