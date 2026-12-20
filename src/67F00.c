@@ -178,8 +178,9 @@ loop:
 }
 
 /*
- * Writes two values through arg1 and arg2 selected by a switch on arg0 (arg0 1 writes 0xA and 0).
- * Called by func_80067AE0 (same file).
+ * Looks up a music bank (*arg1) and track (*arg2) for node arg0 with a switch (node 1 gives bank 0xA, track 0).
+ * Called by func_80067AE0 (same file). The PC port calls it for the gym castle music with node = gym - 4
+ * (PC port file src/port/debug_battle.c).
  */
 void func_80067930(s32 arg0, s32 *arg1, s32 *arg2) {
     switch (arg0) {
