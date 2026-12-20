@@ -300,7 +300,7 @@ void func_8FD00CD0(void) {
     func_800498C4();
     func_800496A4(4, 0);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_80049064(0xA0, 0x19, 1, func_8004C874(0x4A, 0));
+    Font_DrawAlignedText(0xA0, 0x19, 1, func_8004C874(0x4A, 0));
     func_800496A4(2, -1);
     func_8004989C((s32) D_8FD020C8);
     switch (M2C_FIELD(&D_8FD02188, u8 *, 0)) {
@@ -309,45 +309,45 @@ void func_8FD00CD0(void) {
         list_index = 0;
         text_y = 0x32;
         do {
-            func_80049064(0x32, text_y, 0, func_8004C874(0x4A, list_index + 1));
+            Font_DrawAlignedText(0x32, text_y, 0, func_8004C874(0x4A, list_index + 1));
             list_index++;
             text_y += 0xE;
         } while (list_index != 5);
         break;
     case 1:
-        func_80049064(0x32, 0x32, 0, func_8004C874(0x4A, 1));
+        Font_DrawAlignedText(0x32, 0x32, 0, func_8004C874(0x4A, 1));
         func_800495BC(0x64, 0x46, "%s:%3d", func_8004C874(0x4A, 8), M2C_FIELD(&D_8FD02188, s16 *, 6) + 2);
-        func_80049064((u16) D_8FD020B0 + D_8FD020C0, (u16) D_8FD020B4 + D_8FD020C4, 0, (s8 *) D_8FD021A8);
+        Font_DrawAlignedText((u16) D_8FD020B0 + D_8FD020C0, (u16) D_8FD020B4 + D_8FD020C4, 0, (s8 *) D_8FD021A8);
         break;
     case 2:
-        func_80049064(0x32, 0x32, 0, func_8004C874(0x4A, 2));
+        Font_DrawAlignedText(0x32, 0x32, 0, func_8004C874(0x4A, 2));
         func_800495BC((s32) M2C_FIELD(&D_8FD02188, u16 *, 0xC), 0x46, "%s:%3d", func_8004C874(0x4A, 7), M2C_FIELD(&D_8FD02188, s16 *, 8) - 0x4C);
         func_800495BC((s32) M2C_FIELD(&D_8FD02188, u16 *, 0xE), 0x46, "%s:%3d", func_8004C874(0x4A, 8), M2C_FIELD(&D_8FD02188, s16 *, 0xA) + 2);
-        func_80049064((u16) D_8FD020B0 + D_8FD020C0, (u16) D_8FD020B4 + D_8FD020C4, 0, (s8 *) D_8FD021A8);
+        Font_DrawAlignedText((u16) D_8FD020B0 + D_8FD020C0, (u16) D_8FD020B4 + D_8FD020C4, 0, (s8 *) D_8FD021A8);
         break;
     case 3:
-        func_80049064(0x32, 0x32, 0, func_8004C874(0x4A, 3));
+        Font_DrawAlignedText(0x32, 0x32, 0, func_8004C874(0x4A, 3));
         func_800495BC(0x64, 0x46, "%s:%2d", func_8004C874(0x4A, 8), M2C_FIELD(&D_8FD02188, s16 *, 6) + 2);
         if (M2C_FIELD(&D_8FD02188, u8 *, 1) == 0) {
-            func_80049064(0x82, 0x5A, 0, func_8004C874(0x4A, 9));
+            Font_DrawAlignedText(0x82, 0x5A, 0, func_8004C874(0x4A, 9));
         } else {
-            func_80049064((u16) D_8FD020B0 + D_8FD020C0, (u16) D_8FD020B4 + D_8FD020C4, 0, (s8 *) D_8FD021A8);
+            Font_DrawAlignedText((u16) D_8FD020B0 + D_8FD020C0, (u16) D_8FD020B4 + D_8FD020C4, 0, (s8 *) D_8FD021A8);
         }
         if (M2C_FIELD(&D_8FD02188, u8 *, 1) == 2) {
-            func_80049064(0x82, 0x5A, 0, func_8004C874(0x4A, 6));
+            Font_DrawAlignedText(0x82, 0x5A, 0, func_8004C874(0x4A, 6));
         }
         break;
     case 4:
-        func_80049064(0x32, 0x32, 0, func_8004C874(0x4A, 4));
+        Font_DrawAlignedText(0x32, 0x32, 0, func_8004C874(0x4A, 4));
         func_800495BC((s32) M2C_FIELD(&D_8FD02188, u16 *, 0xC), 0x46, "%s:%3d", func_8004C874(0x4A, 7), M2C_FIELD(&D_8FD02188, s16 *, 8) - 0x4C);
         func_800495BC((s32) M2C_FIELD(&D_8FD02188, u16 *, 0xE), 0x46, "%s:%2d", func_8004C874(0x4A, 8), M2C_FIELD(&D_8FD02188, s16 *, 0xA) + 2);
         if (M2C_FIELD(&D_8FD02188, u8 *, 1) == 0) {
-            func_80049064(0x82, 0x5A, 0, func_8004C874(0x4A, 9));
+            Font_DrawAlignedText(0x82, 0x5A, 0, func_8004C874(0x4A, 9));
         } else {
-            func_80049064((u16) D_8FD020B0 + D_8FD020C0, (u16) D_8FD020B4 + D_8FD020C4, 0, (s8 *) D_8FD021A8);
+            Font_DrawAlignedText((u16) D_8FD020B0 + D_8FD020C0, (u16) D_8FD020B4 + D_8FD020C4, 0, (s8 *) D_8FD021A8);
         }
         if (M2C_FIELD(&D_8FD02188, u8 *, 1) == 2) {
-            func_80049064(0x82, 0x5A, 0, func_8004C874(0x4A, 6));
+            Font_DrawAlignedText(0x82, 0x5A, 0, func_8004C874(0x4A, 6));
         }
         break;
     }

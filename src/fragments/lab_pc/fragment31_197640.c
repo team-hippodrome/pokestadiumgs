@@ -393,7 +393,7 @@ void func_8822497C(void) {
         if (*((u8 *)D_88234860 + i + 0x36) == 0) {
             func_880006E0(&D_88005FA0);
             SET_COMBINE_DEFAULT();
-            func_80049064(0x104, y, 1, func_8004C874(0x25, 0x38));
+            Font_DrawAlignedText(0x104, y, 1, func_8004C874(0x25, 0x38));
         } else {
             entry = *((u8 *)D_88234860 + i + 0x36);
             func_880006E0(func_88000510(color, func_80062D98(entry)));
@@ -402,14 +402,14 @@ void func_8822497C(void) {
             } else {
                 SET_COMBINE_DEFAULT();
             }
-            func_80049064(0x104, y, 1, func_80062CE0(entry));
+            Font_DrawAlignedText(0x104, y, 1, func_80062CE0(entry));
         }
     }
     gDPPipeSync(D_800D0510++);
     func_880006E0(&D_88005FA0);
     SET_COMBINE_DEFAULT();
     for (i = 0, y = 0x146; i < 2; i++, y += 0x24) {
-        func_80049064(0x103, y, 1, func_8004C874(0x25, i + 0x32));
+        Font_DrawAlignedText(0x103, y, 1, func_8004C874(0x25, i + 0x32));
         if (func_8821B79C() == 0) {
             func_8004972C(0xFF, 0xFF, 0xFF, 0x64);
         }
@@ -1130,7 +1130,7 @@ void func_88226918(s32 arg0) {
         u8 *p = ST + 0x40;
         func_8004989C(0x1A);
         func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_80049064(*(s16 *)p, *(s16 *)(p + 2), *(s32 *)(p + 4), **(s32 **)(p + 8));
+        Font_DrawAlignedText(*(s16 *)p, *(s16 *)(p + 2), *(s32 *)(p + 4), **(s32 **)(p + 8));
     }
     func_800499EC();
     if (F(0x80, s32) != 0) {

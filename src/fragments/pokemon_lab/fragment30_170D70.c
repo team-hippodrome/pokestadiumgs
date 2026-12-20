@@ -350,7 +350,7 @@ void func_88104214(void)
     if (*(u8 *)((u8 *)D_88104EA0 + 0x16C) != 0) {
         func_800498C4();
         func_800496A4(8, 1);
-        func_80049064(0xA9, 0xC1, 1, func_8004C874(0x1E, 0x1B));
+        Font_DrawAlignedText(0xA9, 0xC1, 1, func_8004C874(0x1E, 0x1B));
         func_800499EC();
         return;
     }
@@ -401,7 +401,7 @@ void func_88104214(void)
         func_8004989C(0x1A);
         func_8004C54C(0x19, func_8004B7A4(*(u8 *)((u8 *)D_88104EA0 + 0xA3)));
         func_8004C54C(0x4B, ((s32 *)((u8 *)D_88104EA0 + 0x54))[*(s16 *)((u8 *)D_88104EA0 + 0x44)]);
-        func_80049064(0xA9, 0xCB - (var >> 1), 1, func_8004C8A0(sp48, 0x100, 0x1E, 0x19));
+        Font_DrawAlignedText(0xA9, 0xCB - (var >> 1), 1, func_8004C8A0(sp48, 0x100, 0x1E, 0x19));
     } else {
         func_8004989C(0x1A);
         func_80048E30(D_8800687C, 0x4A, 0x81, (u8 *)D_88104EA0 + 0x62, 1);

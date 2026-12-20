@@ -180,7 +180,7 @@ void func_88222CBC(void) {
         func_80049628(((s16 *)((u8 *)D_88234840 + 0x12))[i], 195, buf[i] + 0x30);
     }
     for (i = 0, n = 195; i < 2; i++, n += 0x24) {
-        func_80049064(379, n, 1, func_8004C874(0x25, i + 0x32));
+        Font_DrawAlignedText(379, n, 1, func_8004C874(0x25, i + 0x32));
         if (func_8821B778() == 0) {
             func_8004972C(0xFF, 0xFF, 0xFF, 100);
         }

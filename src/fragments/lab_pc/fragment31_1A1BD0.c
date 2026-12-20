@@ -309,7 +309,7 @@ void func_8822EDA8(void) {
         }
     }
     func_800496A4(0x10, 1);
-    func_80049064(0x13F, 0x53, 1, D_8823466C[G8(GP(GP(GRID, 8), 0), 8)][G8(GP(GRID, 8), 4)]);
+    Font_DrawAlignedText(0x13F, 0x53, 1, D_8823466C[G8(GP(GP(GRID, 8), 0), 8)][G8(GP(GRID, 8), 4)]);
     func_800499EC();
     func_880009A8(GW(GP(GRID, 0), 0x2C), GH(GRID, 4) * 87 + 0x3B, GH(GRID, 6) * 66 + 0x73, 0x56, 0x41, 0, 0);
 }

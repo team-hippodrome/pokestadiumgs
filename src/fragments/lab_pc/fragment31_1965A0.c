@@ -313,16 +313,16 @@ void func_88223850(void) {
     for (i = 0; i < 2; i++, y += 0x26) {
         if (((s8 *)(ST + 0x36))[i] == -1) {
             func_880006E0(&D_88005FA0);
-            func_80049064(0xE7, y, 1, func_8004C874(0x25, 0x39));
+            Font_DrawAlignedText(0xE7, y, 1, func_8004C874(0x25, 0x39));
         } else {
             c = ((s8 *)(ST + 0x36))[i];
             func_880006E0(func_88000510(buf, c));
-            func_80049064(0xE7, y, 1, func_80063270(c));
+            Font_DrawAlignedText(0xE7, y, 1, func_80063270(c));
         }
     }
     func_880006E0(&D_88005FA0);
     for (i = 0, y = 0x110; i < 2; i++, y += 0x24) {
-        func_80049064(0xE7, y, 1, func_8004C874(0x25, i + 0x32));
+        Font_DrawAlignedText(0xE7, y, 1, func_8004C874(0x25, i + 0x32));
         if (func_8821B7C0() == 0) {
             func_8004972C(0xFF, 0xFF, 0xFF, 0x64);
         }

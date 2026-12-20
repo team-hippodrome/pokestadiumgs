@@ -122,7 +122,7 @@ void func_88307DE8(void) {
         for (j = 0, x = 461; j != count; j++, x += 140) {
             func_88000510(color, func_88307AD0(i, j));
             func_8004972C(color[0], color[1], color[2], 255);
-            func_80049064(x - node->unk_16, y, 1, func_88307BCC(i, j));
+            Font_DrawAlignedText(x - node->unk_16, y, 1, func_88307BCC(i, j));
         }
     }
     func_80006F70(&D_800D0510, 0, 0, 640, 480);

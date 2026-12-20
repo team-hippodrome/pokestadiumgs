@@ -673,7 +673,7 @@ void func_8821F01C(void) {
     case 4:title=func_8004C874(35,31);break;
     case 5:title=func_8004C874(35,29);break;
     }
-    func_80049064(x,y,1,title);
+    Font_DrawAlignedText(x,y,1,title);
     x=D_882347F0->x+26;
     y=D_882347F0->y+267;
     switch(D_882347F0->unk_00) {
@@ -681,7 +681,7 @@ void func_8821F01C(void) {
         if((*(s16 *)(((u8 *)D_882347F0->unk_0C) + 4)))func_882027F0((*(u8 ***)((u8 *)D_882347F0->unk_0C))[(*(s16 *)(((u8 *)D_882347F0->unk_10) + 8))],y,D_882347F0->y+287,x,D_882347F0->x+146,D_882347F0->x+221,D_882347F0->x+161);
         break;
     case 5:
-        if((*(s16 *)(((u8 *)D_882347F0->unk_0C) + 4))) {func_80047634(1);title=func_8820137C((*(u8 ***)((u8 *)D_882347F0->unk_0C))[(*(s16 *)(((u8 *)D_882347F0->unk_10) + 8))]);func_80049064(D_882347F0->x+171,y,1,title);func_80047650(1);}break;
+        if((*(s16 *)(((u8 *)D_882347F0->unk_0C) + 4))) {Font_SetFlags(1);title=func_8820137C((*(u8 ***)((u8 *)D_882347F0->unk_0C))[(*(s16 *)(((u8 *)D_882347F0->unk_10) + 8))]);Font_DrawAlignedText(D_882347F0->x+171,y,1,title);func_80047650(1);}break;
     case 4:
         func_8004C594(4,func_88203FB4());
         title=func_8004C8A0(buffer,256,35,35);

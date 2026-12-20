@@ -706,7 +706,7 @@ void func_88801554(void) {
             do {
                 func_80048E30(D_8800687C, 441, y, func_8004C874(38, idx + 9), 1);
                 if (BU8(0) == 252) {
-                    func_80049064(555, y, 2, str);
+                    Font_DrawAlignedText(555, y, 2, str);
                 } else {
                     switch (idx) {
                         case 0:
@@ -731,7 +731,7 @@ void func_88801554(void) {
                 idx++;
             } while (idx < 5);
         }
-        func_80049064(319, 376, 1, DPTR(0x15D));
+        Font_DrawAlignedText(319, 376, 1, DPTR(0x15D));
     }
     func_800496A4(8, 1);
     if (DU8(0x10) != 0 || DU8(0x11) != 0) {
@@ -748,9 +748,9 @@ void func_88801554(void) {
                 break;
             case 2:
                 if ((s8)DU8(0x26) == -1) {
-                    func_80049064(320, 413, 1, func_8004C874(38, 29));
+                    Font_DrawAlignedText(320, 413, 1, func_8004C874(38, 29));
                 } else if ((s8)DU8(0x27) == -1) {
-                    func_80049064(320, 413, 1, func_8004C874(38, 30));
+                    Font_DrawAlignedText(320, 413, 1, func_8004C874(38, 30));
                 }
                 break;
             case 3:
@@ -765,7 +765,7 @@ void func_88801554(void) {
     func_880006BC(&D_88005FA0);
     if (BU8(0x1E) & 1) {
         func_8004989C(27);
-        func_80049064(201, 0x100, 1, func_8004C874(38, func_8006483C(D_880068B0) + 37));
+        Font_DrawAlignedText(201, 0x100, 1, func_8004C874(38, func_8006483C(D_880068B0) + 37));
     } else {
         idx = 0;
         do {
