@@ -330,7 +330,7 @@ extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 extern void *func_8004DFEC(s32, s32, ColorAdjustment);
 extern s32 func_80041E2C();
 extern s32 func_80041C98(s32);
-extern s32 func_800437B4(s32, s32, s32, s32);
+extern s32 PokeIcon_CreateRenderList(s32, s32, s32, s32);
 extern s32 PokeIcon_LoadPoseTable(s32);
 extern void func_87F024CC(void);
 extern void func_87F01870(s32);
@@ -479,7 +479,7 @@ void func_8690073C(void) {
     }
 
     func_80041E2C();
-    D_8690F9E0 = func_800437B4(func_80041C98(1), 3, 0x28, 0x28);
+    D_8690F9E0 = PokeIcon_CreateRenderList(func_80041C98(1), 3, 0x28, 0x28);
     D_8690F9E4 = PokeIcon_LoadPoseTable(1);
     ModelRenderer_InitDisplayRoots();
     func_87F024CC();

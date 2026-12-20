@@ -14,7 +14,10 @@ extern s32 D_80094CF0; s32 func_80043700(s32 arg0, s32 arg1) { if (!arg0) { D_80
 
 extern void GeoCamera_SetViewport(void *, s16, s16, s16, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
-void func_80043714(void *arg0, s32 arg1, s32 arg2) {
+/* Builds an icon render list's scene from geo layout D_80094CF8 in its own pool
+ * and sets the camera viewport for icons of `arg1` x `arg2` pixels. Same role
+ * as Stadium 1's PokeIcon_InitRenderScene. */
+void PokeIcon_InitRenderScene(void *arg0, s32 arg1, s32 arg2) {
     void *camera;
     s32 state;
     PokeIconList44300 *list = (PokeIconList44300 *)arg0;
@@ -28,18 +31,18 @@ void func_80043714(void *arg0, s32 arg1, s32 arg2) {
     GeoCamera_SetPerspective(camera, 30.0f, 100.0f, 12800.0f);
 }
 
-// Render slot of a func_800437B4 list, 0x24 bytes; func_80043BD4 sets unk_20.
+// Render slot of a PokeIcon_CreateRenderList list, 0x24 bytes; func_80043BD4 sets unk_20.
 
-// Render list made by func_800437B4; func_80043714 sets the geo layout at 0x14 and
+// Render list made by PokeIcon_CreateRenderList; PokeIcon_InitRenderScene sets the geo layout at 0x14 and
 // D_80094CF0 at 0x18.
 
 
 // Same code as Pokemon Stadium's PokeIcon_CreateRenderList (src/poke_icon.c): allocates
 // arg1 slots, each with an arg2 x arg3 16-bit color image cleared to 0 and sharing the
-// depth image, then sets up the scene with func_80043714. GS clears the fields that
+// depth image, then sets up the scene with PokeIcon_InitRenderScene. GS clears the fields that
 // Pokemon Stadium fills with -1 and gSpeciesDisplayTable, and also clears slot words
 // 0x1C and 0x20.
-PokeIconList44300 *func_800437B4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+PokeIconList44300 *PokeIcon_CreateRenderList(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 i;
     PokeIconList44300 *list = main_pool_alloc(sizeof(PokeIconList44300), 0);
 
@@ -70,7 +73,7 @@ PokeIconList44300 *func_800437B4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             }
         }
 
-        func_80043714(list, arg2, arg3);
+        PokeIcon_InitRenderScene(list, arg2, arg3);
     }
     return list;
 }
@@ -204,7 +207,7 @@ s32 func_80043BD4(Func80043BD4State *arg0, s32 arg1, s32 arg2) {
     return var_v1;
 }
 
-/* mkdraft:func_80043C14 begin */
+/* mkdraft:PokeIcon_RenderSlot begin */
 extern s8 D_80094CF4;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void ModelRenderer_ClearDisplayObject(S1_unk_D_86002F58_004_000 *);
@@ -223,7 +226,10 @@ extern void ModelAnim_SetFrame(S1_unk_D_86002F58_004_000 *, s16);
 // render paths per slot.
 
 
-void func_80043C14(PokeIconList44300 *arg0, s32 arg1) {
+/* Renders slot `arg1`'s Pokemon model (species or party record) into the slot's
+ * image over its clear color or background callback. Same as Stadium 1's
+ * PokeIcon_RenderSlot. */
+void PokeIcon_RenderSlot(PokeIconList44300 *arg0, s32 arg1) {
     void *camera;
     PokeIconSlot44300 *slot;
     void *model0;
@@ -280,7 +286,7 @@ void func_80043C14(PokeIconList44300 *arg0, s32 arg1) {
     func_8003C964(1);
     Geo_RenderRootNode((s32)arg0->unk_14);
 }
-/* mkdraft:func_80043C14 end */
+/* mkdraft:PokeIcon_RenderSlot end */
 
 
 extern u16 func_80037B08(u16, Func80041FA0State);
@@ -327,7 +333,7 @@ s32 func_80043E70(u8 *arg0, s32 arg1) {
         if ((arg1 != 0) ? PokeIcon_WaitFrameLoad((s32)((PokeIconList44300 *)arg0)->unk_08)
                         : PokeIcon_PollFrameLoad((s32)((PokeIconList44300 *)arg0)->unk_08)) {
             ((PokeIconList44300 *)arg0)->unk_00 &= ~1;
-            func_80043C14((PokeIconList44300 *)arg0, ((PokeIconList44300 *)arg0)->unk_04);
+            PokeIcon_RenderSlot((PokeIconList44300 *)arg0, ((PokeIconList44300 *)arg0)->unk_04);
             ((PokeIconList44300 *)arg0)->unk_06 = D_80094D80;
         }
     } else {

@@ -508,7 +508,7 @@ void func_80031E6C(u16 arg0) ;
 #define GB_PULSE2_DIRTY(n) (((u8 *)&D_800D2760)[(n) * 2 + 1])
 s16 GbAudio_RenderPulse2(void) ;
 
-void func_80032E40(u8 arg0) ;
+void GbAudio_ClearChannel(u8 arg0) ;
 
 extern u8 D_800D2B40;
 extern u8 D_800D2B46;
@@ -547,7 +547,7 @@ extern u8 D_800D2B70[3];
 extern u8 D_800D2B49;
 extern void func_800331C8(void);
 extern void func_800331B8(void);
-extern void func_80032E40(u8);
+extern void GbAudio_ClearChannel(u8);
 // Reset hardware registers and software channels while frame updates are disabled.
 void GbAudio_ResetState(void) ;
 
@@ -784,7 +784,7 @@ extern u8 D_80092520; extern u8 D_800925E4[]; extern u8 D_800925E8[]; u8 *func_8
 
 extern void GbAudio_ResetState(void); void func_80034DD0(void) ;
 
-extern void func_800331D4(void); void func_80034DF0(void) ;
+extern void GbAudio_UpdateChannels(void); void func_80034DF0(void) ;
 
 u8 func_80034E10(const u8 *arg0, s32 unused) ;
 
@@ -1582,22 +1582,22 @@ void geo_layout_cmd_open_node(void) ;
 void geo_layout_cmd_close_node(void) ;
 
 extern void *D_80126454;
-void func_8003FD34(void *arg0) ;
+void register_graph_node(void *arg0) ;
 
 extern S1_MainPoolState *D_80126450;
-extern void func_8003FD34(void *);
+extern void register_graph_node(void *);
 void geo_layout_cmd_attach_node(void) ;
 
 void func_8003FDD0(void) ;
 
 extern S1_GraphNode *func_80037E9C(S1_MainPoolState *, S1_GraphNode *);
-void func_8003FE2C(void) ;
+void geo_layout_cmd_create_container(void) ;
 
 void geo_layout_cmd_create_reference(void) ;
 
 extern S1_unk_D_86002F34_00C *GeoNode_CreateCamera(S1_MainPoolState *, S1_unk_D_86002F34_00C *, s16, s16, s16, s16);
 extern void Camera_ComputeEyeFromAngles(S1_Vec3f *, S1_Vec3f *, f32, s16, s16);
-void func_8003FEB8(void) ;
+void geo_layout_cmd_create_camera(void) ;
 
 void geo_layout_cmd_create_type3(void) ;
 

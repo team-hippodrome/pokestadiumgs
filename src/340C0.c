@@ -691,7 +691,7 @@ u8 GbAudio_StartSequenceChannel(const u8 *command) {
     channel = value & 7;
     record = (GbAudioStreamRecord *)&D_800D2B78 + channel;
     record->flags_03 &= ~1;
-    func_80032E40(channel);
+    GbAudio_ClearChannel(channel);
     record = (GbAudioStreamRecord *)&D_800D2B78 + channel;
     record->unk_22 = 0x100;
     record->unk_36 = 1;
@@ -718,7 +718,7 @@ u8 func_80034D98(const u8 *arg0) { return arg0[0]; }
 
  void func_80034DD0(void) { GbAudio_ResetState(); }
 
- void func_80034DF0(void) { func_800331D4(); }
+ void func_80034DF0(void) { GbAudio_UpdateChannels(); }
 
 u8 func_80034E10(const u8 *arg0, s32 unused) { return arg0[0]; }
 

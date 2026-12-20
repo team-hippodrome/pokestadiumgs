@@ -108,7 +108,7 @@ extern s32 ResourceManager_LoadTextureFile(s32);
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern s32 func_8AC00FAC(u8);
 extern s32 func_80041C98(s32);
-extern s32 func_800437B4(void *, s32, s32, s32);
+extern s32 PokeIcon_CreateRenderList(void *, s32, s32, s32);
 extern void func_80043A0C(s32, s32, s32);
 extern s32 func_80043BD4(s32, s32, s32 (*)(void *));
 extern void func_8AC02770(s32, s32, void *, s16);
@@ -187,19 +187,19 @@ void func_8AF0F2EC(void) {
     switch (D_8AF2F9CE) {
     case 0:
     case 1:
-        D_8AF26A44 = func_800437B4(D_8AF2BA88, count, 0x80, 0x80);
+        D_8AF26A44 = PokeIcon_CreateRenderList(D_8AF2BA88, count, 0x80, 0x80);
         break;
     case 2:
     case 6:
-        D_8AF26A44 = func_800437B4(D_8AF2BA88, count, 0x54, 0x54);
+        D_8AF26A44 = PokeIcon_CreateRenderList(D_8AF2BA88, count, 0x54, 0x54);
         break;
     case 3:
     case 4:
     case 5:
-        D_8AF26A44 = func_800437B4(D_8AF2BA88, count, 0x40, 0x40);
+        D_8AF26A44 = PokeIcon_CreateRenderList(D_8AF2BA88, count, 0x40, 0x40);
         break;
     default:
-        D_8AF26A44 = func_800437B4(D_8AF2BA88, count, 0x40, 0x20);
+        D_8AF26A44 = PokeIcon_CreateRenderList(D_8AF2BA88, count, 0x40, 0x20);
         break;
     }
 
