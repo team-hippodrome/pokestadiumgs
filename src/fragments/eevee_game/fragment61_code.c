@@ -889,7 +889,7 @@ s32 func_86B021E8(s32 arg0, void *arg1) {
     StageContext_Activate(stage);
     func_86B02180();
     StageContext_Deactivate();
-    func_80006158();
+    Cont_ResetInputModes();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

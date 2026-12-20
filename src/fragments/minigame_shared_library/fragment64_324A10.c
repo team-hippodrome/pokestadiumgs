@@ -145,7 +145,7 @@ s32 func_87F02104(void) {
         p = (u8 *)D_800CE060;
         for (i = 0; i != 8; i += 2) {
             *(u16 *)(((u8 *)D_87F11980) + i + 0x20) = ((ControllerState *)p)->flags;
-            func_80006148((ControllerState *)p);
+            Cont_EnableStickAsDpad((ControllerState *)p);
             p += sizeof(ControllerState);
         }
         if (*(u8 *)(*(u8 **)(((u8 *)D_87F11980) + 0x18) + 0x2182) != 0) {

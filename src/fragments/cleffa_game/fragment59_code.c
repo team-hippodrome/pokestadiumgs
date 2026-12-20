@@ -1086,7 +1086,7 @@ extern void Font_Init(s32, s32);
 extern void Asset_LoadToSegment(s32, void *, void *, s32);
 extern void StageContext_Activate(s32);
 extern void StageContext_Deactivate(void);
-extern void func_80006158(void);
+extern void Cont_ResetInputModes(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 extern void Gfx_FreeDisplayListBuffers(void);
@@ -1164,14 +1164,14 @@ s32 func_86902134(s32 arg0, s32 arg1) {
     Asset_LoadToSegment((u32)((s32)&D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     var_s0 = D_800CE060;
     do {
-        func_80006148(var_s0);
+        Cont_EnableStickAsDpad(var_s0);
         var_s0 += 0x28;
     } while (var_s0 != (u8 *)&D_800CE100);
     func_8690073C();
     StageContext_Activate(stage);
     func_869020CC();
     StageContext_Deactivate();
-    func_80006158();
+    Cont_ResetInputModes();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

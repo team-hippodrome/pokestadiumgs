@@ -1726,7 +1726,7 @@ s32 func_86205308(s32 arg0, s32 arg1) {
     // FAKE: both assignments must share one source line; split over two lines diff score 30
     ptr = D_800CE060, end = (u8 *)&D_800CE100;
     do {
-        func_80006148(ptr);
+        Cont_EnableStickAsDpad(ptr);
         ptr += 40;
     } while (ptr != end);
     func_87F061D0();
@@ -1734,7 +1734,7 @@ s32 func_86205308(s32 arg0, s32 arg1) {
     StageContext_Activate(var_v0);
     func_862052A0();
     StageContext_Deactivate();
-    func_80006158();
+    Cont_ResetInputModes();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

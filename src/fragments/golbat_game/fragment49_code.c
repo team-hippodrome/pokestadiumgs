@@ -3294,7 +3294,7 @@ s32 fragment49_main(s32 arg0, s32 arg1) {
 
     ptr = D_800CE060, end = (u8 *)&D_800CE100;
     do {
-        func_80006148(ptr);
+        Cont_EnableStickAsDpad(ptr);
         ptr += 0x28;
     } while (ptr != end);
 
@@ -3313,7 +3313,7 @@ s32 fragment49_main(s32 arg0, s32 arg1) {
     StageContext_Activate(stage);
     func_86109864();
     StageContext_Deactivate();
-    func_80006158();
+    Cont_ResetInputModes();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

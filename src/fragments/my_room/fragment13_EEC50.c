@@ -1284,7 +1284,7 @@ void Fragment13_InitGroupState(struct Fragment13GroupState *arg0, s32 handle, s3
     for (i = 0; i < 8; i++) {
     }
     Fragment13_LoadGroupSelections((struct Fragment13GroupSelection *)arg0);
-    func_80006158();
+    Cont_ResetInputModes();
     func_8240504C(arg0, handle);
     func_82405718((u8 *)arg0 + 0x24, arg0);
     func_8240429C(arg0->panel);
@@ -1388,7 +1388,7 @@ void func_82406060(void *arg0) {
         *((s32 *)((u8 *)arg0 + 0x1DC)) = result;
         *((s32 *)((u8 *)arg0 + 0x20C)) = 0;
         *((s32 *)((u8 *)arg0 + 0x1E4)) = 1;
-        func_80006148(D_80087200);
+        Cont_EnableStickAsDpad(D_80087200);
         func_800226C0(2);
         result = 1;
     }
@@ -1472,7 +1472,7 @@ void func_8240641C(void *arg0) {
     updated = 0;
     if (*buttons & 0x4000) {
         state->state = 0;
-        func_80006158();
+        Cont_ResetInputModes();
         func_82405C0C(arg0);
         func_800226C0(3);
         updated = 1;
@@ -1535,7 +1535,7 @@ void func_82406560(void *arg0)
   {
     *((s32 *) ((state + ((*((s32 *) (state + 0x1DC))) * 4)) + 0x194)) = *((s32 *) (state + 0x1F0));
     *((s32 *) (state + 0x1E4)) = 1;
-    func_80006148(D_80087200);
+    Cont_EnableStickAsDpad(D_80087200);
     func_800226C0(3);
     return;
   }
@@ -1614,7 +1614,7 @@ void func_82406560(void *arg0)
         func_800226C0(0xB5);
         *((s32 *) (state + 0x1E4)) = 1;
         *((s32 *) ((state + ((*((s32 *) (state + 0x1DC))) * 4)) + 0x194)) = -1;
-        func_80006148(D_80087200);
+        Cont_EnableStickAsDpad(D_80087200);
       }
       else
       {
@@ -1622,7 +1622,7 @@ void func_82406560(void *arg0)
         *((s32 *) (state + 0x1E4)) = 1;
         *((s32 *) ((state + ((*((s32 *) (state + 0x1DC))) * 4)) + 0x194)) = *((s32 *) (state + 0x1D4));
         *((s32 *) (state + 0x1F4)) = MathUtil_Random16() % 4;
-        func_80006148(D_80087200);
+        Cont_EnableStickAsDpad(D_80087200);
       }
     }
   }

@@ -2922,7 +2922,7 @@ s32 func_81506968(GbEmuContext* emu, s32 count) {
 
 
 void Cont_StartReadInputs(void);
-void func_80005F0C(void);
+void Cont_ReadInputs(void);
 void Sched_SubmitTask(void* task, s32 arg1);
 s32 _bcmp(void* a, void* b, s32 size);
 void _bzero(void* dst, s32 size);
@@ -3023,7 +3023,7 @@ s32 func_81506D9C(s32 emu_index) {
                         }
                     }
                 }
-                func_80005F0C();
+                Cont_ReadInputs();
                 emu->unk_53FE = (D_80087200->buttonsHeld & 0xCFFF) | ((D_80087200->buttonsHeld & D_8152FCAA) ? 0x1000 : 0) |
                                 ((D_80087200->buttonsHeld & D_8152FCAC) ? 0x2000 : 0);
                 emu->unk_5402 = D_80087200->buttonsPressed;

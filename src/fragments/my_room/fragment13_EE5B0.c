@@ -224,7 +224,7 @@ s32 func_82400A9C(s32 arg0, s32 arg1) {
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x6D524F4D);
-    func_80006158();
+    Cont_ResetInputModes();
     GbPak_DisablePullShutdown((u8)arg0);
     return 0;
 }

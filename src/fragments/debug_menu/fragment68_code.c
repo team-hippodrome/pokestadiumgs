@@ -225,12 +225,12 @@ s32 fragment68_main(s32 selection, s32 unused) {
     func_8004C4B0(0x42);
     Font_Init(0x1B, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
-    func_80006148(D_80087200);
+    Cont_EnableStickAsDpad(D_80087200);
     func_8F000020(selection);
     StageContext_Activate(configuration);
     func_8F00068C();
     StageContext_Deactivate();
-    func_80006158();
+    Cont_ResetInputModes();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

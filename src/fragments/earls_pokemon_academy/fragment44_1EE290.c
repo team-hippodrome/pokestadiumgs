@@ -1131,7 +1131,7 @@ s32 func_8AF02208(s32 arg0, s32 arg1) {
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
-    func_80006158();
+    Cont_ResetInputModes();
     main_pool_pop_state(0x504D4C43);
     if (D_8AF2BA68 <= 0) {
         D_8AF2BA68 = 1;

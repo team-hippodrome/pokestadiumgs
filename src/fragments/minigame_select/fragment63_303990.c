@@ -636,7 +636,7 @@ s32 func_87E01424(s32 arg0, s32 arg1) {
     // FAKE: both pointer assignments share one source line; diff score 30 without it.
     ptr = D_800CE060, end = (u8 *)&D_800CE100;
     do {
-        func_80006148(ptr);
+        Cont_EnableStickAsDpad(ptr);
         ptr += 40;
     } while (ptr != end);
     Gfx_InitDisplayListBuffers(0x20000, 0);
@@ -654,7 +654,7 @@ s32 func_87E01424(s32 arg0, s32 arg1) {
     StageContext_Activate(display);
     func_87E013AC();
     StageContext_Deactivate();
-    func_80006158();
+    Cont_ResetInputModes();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

@@ -81,7 +81,7 @@ s32 Fragment_LoadAndCall(s32 arg0, u8* romStart, u8* romEnd, u32 arg3, u32 arg4)
     return result;
 }
 
-void func_80064D28(void) { Cont_StartReadInputs(); func_80005F0C(); func_80049ED0(); }
+void func_80064D28(void) { Cont_StartReadInputs(); Cont_ReadInputs(); func_80049ED0(); }
 
 extern void Display_ClearFramebufferLine(s32);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
@@ -127,14 +127,14 @@ void Game_State11_Options(void) {
     Game_SetState(1);
 }
 
-extern void func_8000644C();
+extern void Cont_SetupControllers();
 void func_80035140(s32 value);
 void ResourceManager_LoadBootText(void);
 void PokeIcon_StartThread(void);
 void func_8006D240(void);
 void Game_ThreadInit(void) {
     __osSetFpcCsr(0x01000C01);
-    func_8000644C();
+    Cont_SetupControllers();
     func_80035140(1);
     func_80035620();
     ResourceManager_LoadBootText();

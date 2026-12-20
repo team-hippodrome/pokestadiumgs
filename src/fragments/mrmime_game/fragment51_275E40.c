@@ -1449,14 +1449,14 @@ s32 Fragment51_Run(s32 arg0, void *arg1) {
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     controller = D_800CE060; controllers_end = &D_800CE060[4];
     do {
-        func_80006148(controller);
+        Cont_EnableStickAsDpad(controller);
         controller++;
     } while (controller != controllers_end);
     Fragment51_InitScene();
     StageContext_Activate(display);
     func_86303974();
     StageContext_Deactivate();
-    func_80006158();
+    Cont_ResetInputModes();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

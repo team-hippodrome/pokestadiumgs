@@ -349,7 +349,7 @@ void func_87F01934(void) {
 
     for (offset = 0; offset < 8; offset += 2) {
         *(u16 *)(D_87F0F610 + offset + 0x34) = entry->flags;
-        func_80006148(entry);
+        Cont_EnableStickAsDpad(entry);
         entry++;
     }
 }

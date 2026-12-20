@@ -2660,14 +2660,14 @@ s32 func_86406CF8(s32 arg0, s32 arg1) {
     // without it.
     ptr = D_800CE060, end = (u8 *)&D_800CE100;
     do {
-        func_80006148(ptr);
+        Cont_EnableStickAsDpad(ptr);
         ptr += 40;
     } while (ptr != end);
     func_86405F28();
     StageContext_Activate(var_v0);
     func_86406C6C();
     StageContext_Deactivate();
-    func_80006158();
+    Cont_ResetInputModes();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
