@@ -333,6 +333,7 @@ s32 func_80001FF0(void) { extern s32 osTvType; return osTvType == 0 ? 0x32 : 0x3
  * Returns the u8 field D_800AA9E0.unk_A8B.
  * Called by func_80008514, func_80008574, func_80008648 and func_800086A4 (//@src/8470.c) and func_8413CE84
  * (//@src/fragments/battle_engine/fragment79_3A4030.c).
+ * PC port note (xcheck.c): this value is the retrace count of the last game frame, 2 on the port.
  */
 u8 func_80002014(void) {
     return D_800AA9E0.unk_A8B;
