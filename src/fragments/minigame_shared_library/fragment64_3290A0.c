@@ -327,7 +327,7 @@ void func_87F06D24(s32 kind, u8 *node) {
 
 
 
-extern void func_80055948(s32);
+extern void Save_EnsureBankLoaded(s32);
 
 extern void func_8005493C(u16 *);
 
@@ -360,7 +360,7 @@ u32 color1;
 u32 color2;
 u32 *colors2;
 u32 *colors3;
-func_80055948(3);
+Save_EnsureBankLoaded(3);
 func_8005493C(sp48);
 D_87F15B88 = arg1;
 *(s32 *)(arg1 + 40) = 0;

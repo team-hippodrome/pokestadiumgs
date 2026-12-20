@@ -151,7 +151,7 @@ void func_80064F54(void) {
     if (D_8009DE90 == 0) {
         D_8009DE90 = 1;
         func_8004B6E0();
-        func_80050BE0();
+        Save_InitAtBoot();
         main_pool_push_state(0x4750414B);
         GbSave_ScanAllPorts();
         main_pool_pop_state(0x4750414B);

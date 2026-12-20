@@ -2047,7 +2047,7 @@ void TextInterface_RunMainLoop(void) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern s32 func_80055948(s32);
+extern s32 Save_EnsureBankLoaded(s32);
 extern s32 ResourceManager_Init(s32);
 extern s32 ResourceManager_LoadImage(s32);
 extern void func_8004C398(void);
@@ -2057,8 +2057,8 @@ extern void fragment64_main(s32);
 extern s32 BinArchive_Open(u8 *, u8 *, s32, s32);
 extern void func_80047610(void);
 extern void func_8002602C(void);
-extern void func_80051D64(s32, s32);
-extern s32 func_80054E48(s32);
+extern void Save_CommitTypedRecord(s32, s32);
+extern s32 Save_FlushBank(s32);
 s32 TextInterface_Run(s32 arg0, u8 *configuration) {
     s32 index;
     s32 stage;
@@ -2076,7 +2076,7 @@ s32 TextInterface_Run(s32 arg0, u8 *configuration) {
         D_8AB12CA8 = 1;
     }
     main_pool_push_state(0x504D515A);
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     Gfx_InitDisplayListBuffers(65536, 0);
     stage = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     ResourceManager_Init(271);
@@ -2152,8 +2152,8 @@ s32 TextInterface_Run(s32 arg0, u8 *configuration) {
     if (D_8AB1269E == 8) {
         func_80027EE0(4094);
     }
-    func_80051D64(19, 0);
-    func_80054E48(3);
+    Save_CommitTypedRecord(19, 0);
+    Save_FlushBank(3);
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

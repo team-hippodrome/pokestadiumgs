@@ -436,8 +436,8 @@ void func_82501754(u16 *arg0) {
         D_82508FD8[i] |= mask;
         enabled = (*(s16 *)D_82508680 != 0) ? 1 : 0;
         func_80055F6C(D_82508FCC, enabled);
-        func_80051D64(20, 0);
-        func_80054E48(3);
+        Save_CommitTypedRecord(20, 0);
+        Save_FlushBank(3);
     }
 }
 

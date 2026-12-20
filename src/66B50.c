@@ -12,13 +12,13 @@
 
 extern void Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
-extern void func_80055948(s32);
+extern void Save_EnsureBankLoaded(s32);
 extern void Display_ClearFramebufferLine(s32);
 extern void func_8005777C(void);
 extern void func_8005ADD8(s32);
 extern void func_8005A364(s32);
-extern void func_80051D64(s32, s32);
-extern void func_80054E48(s32);
+extern void Save_CommitTypedRecord(s32, s32);
+extern void Save_FlushBank(s32);
 
 
 void func_80065F50(void) {
@@ -43,7 +43,7 @@ void func_80065F50(void) {
         Audio_EnableModeFlag();
         Audio_ResetRequestId();
         main_pool_push_state(0x656D626B);
-        func_80055948(3);
+        Save_EnsureBankLoaded(3);
         func_80054210(&sp38);
 
         sp40.unk2 = sp38.unk0;
@@ -82,7 +82,7 @@ void func_80065F50(void) {
             }
         }
 
-        func_80055948(3);
+        Save_EnsureBankLoaded(3);
         func_80054210(&sp38);
 
         sp38.unk0 = sp40.unk2;
@@ -90,8 +90,8 @@ void func_80065F50(void) {
         sp38.unk4 = sp40.unk0;
         func_80054248(&sp38);
 
-        func_80051D64(0x14, 0);
-        func_80054E48(3);
+        Save_CommitTypedRecord(0x14, 0);
+        Save_FlushBank(3);
         main_pool_pop_state(0x656D626B);
     }
 

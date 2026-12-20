@@ -16,7 +16,7 @@
 
 
 extern void func_88A01990(void);
-extern void func_80054E48(s32);
+extern void Save_FlushBank(s32);
 s32 func_88D00020(void) {
     s32 ret = 0;
     u8 *dst;
@@ -43,7 +43,7 @@ s32 func_88D00020(void) {
         *(s32 *)(D_88A01C64 + 0x10C) = *(s32 *)(D_88A01C64 + 0x110);
         func_88A01990();
         func_80052ECC(3);
-        func_80054E48(3);
+        Save_FlushBank(3);
     }
     return ret;
 }
@@ -159,7 +159,7 @@ void func_88D004C8(void) {
 /* mkdraft:func_88D004C8 end */
 
 extern u8 func_8005D92C(s32);
-extern s32 func_80055948(s32);
+extern s32 Save_EnsureBankLoaded(s32);
 extern void func_88A00D0C(s32);
 
 
@@ -172,7 +172,7 @@ void func_88D005CC(void) {
     GbSave_GetPlayerName(D_88006868, D_8800686D);
     GbSave_LoadMainSaveBuffer(0);
     GbSave_LoadMailAndGiftBlock(0);
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     func_88A00D0C(pool);
 }
 

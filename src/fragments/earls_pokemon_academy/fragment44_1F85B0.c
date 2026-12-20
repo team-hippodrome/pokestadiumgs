@@ -203,7 +203,7 @@ void func_8AF0A900(s16 arg0) {
     if (func_8003514C() != 0) {
         D_8AF2D394[1] &= ~2;
     }
-    if (byte_offset == 502 && (func_8005431C() & 0x10)) {
+    if (byte_offset == 502 && (Save_GetOptionsField01() & 0x10)) {
         D_8AF2D3A8[1] |= 2;
     }
     if (D_8AF26940 == 0) {

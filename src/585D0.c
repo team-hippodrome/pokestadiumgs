@@ -1186,7 +1186,7 @@ u8 GbSave_FlagEventMailItem(u8 arg0, u8 *arg1) {
 extern s32 GbSave_GetRecordCount(s32, s32, s32);
 extern s32 GbPak_ReadCommand(s32, u8 *, s32, s32);
 extern s32 GbSave_TestEventFlag(s32, u16);
-extern void func_80051D64(s32, s32);
+extern void Save_CommitTypedRecord(s32, s32);
 extern u8 GbSave_FlagEventMailItem(u8, u8 *);
 void GbSave_CollectGsFeatureFlags(s32 port) {
     u8 *save_data;
@@ -1227,7 +1227,7 @@ void GbSave_CollectGsFeatureFlags(s32 port) {
     if (progress & 64) {
         *(u32 *)port_state |= 0x80000;
     }
-    flags = func_8005431C();
+    flags = Save_GetOptionsField01();
     item_count = GbSave_GetRecordCount(44, port, 0);
     item_index = 0;
     if (item_count > 0) {
@@ -1271,9 +1271,9 @@ void GbSave_CollectGsFeatureFlags(s32 port) {
             item_index++;
         } while (item_index < item_count);
     }
-    if (flags != func_8005431C()) {
-        func_8005437C(flags);
-        func_80051D64(19, 0);
+    if (flags != Save_GetOptionsField01()) {
+        Save_SetOptionsField01(flags);
+        Save_CommitTypedRecord(19, 0);
     }
 }
 
@@ -1302,7 +1302,7 @@ void GbSave_ReadAuxiliaryStatus(u8 port) {
     }
 }
 
-extern void func_8005487C(void *);
+extern void Save_GetOptions(void *);
 void GbSave_CollectCrystalFeatureFlags(s32 port) {
     s32 item_count;
     u8 *item_cursor;
@@ -1344,7 +1344,7 @@ void GbSave_CollectCrystalFeatureFlags(s32 port) {
     if (progress_flags & 64) {
         *(u32 *)port_state |= 0x80000;
     }
-    ((u8 *)&item_and_features)[1] = func_8005431C();
+    ((u8 *)&item_and_features)[1] = Save_GetOptionsField01();
     item_count = GbSave_GetRecordCount(44, port, 0);
     item_index = 0;
     if (item_count > 0) {
@@ -1391,19 +1391,19 @@ void GbSave_CollectCrystalFeatureFlags(s32 port) {
             item_index++;
         } while (item_index < item_count);
     }
-    func_8005487C(&persistent_status);
+    Save_GetOptions(&persistent_status);
     if ((persistent_status.flags & 0x100) == 0) {
         persistent_status.flags |= 0x100;
-        func_800548C4(&persistent_status);
-        func_80051D64(20, 0);
+        Save_SetOptions(&persistent_status);
+        Save_CommitTypedRecord(20, 0);
     }
     if (GbSave_TestEventFlag(port, 0x340) != 0) {
         ((u8 *)&item_and_features)[1] |= 0x10;
     }
     GbSave_ReadAuxiliaryStatus((u8)port);
-    if (((u8 *)&item_and_features)[1] != func_8005431C()) {
-        func_8005437C(((u8 *)&item_and_features)[1]);
-        func_80051D64(19, 0);
+    if (((u8 *)&item_and_features)[1] != Save_GetOptionsField01()) {
+        Save_SetOptionsField01(((u8 *)&item_and_features)[1]);
+        Save_CommitTypedRecord(19, 0);
     }
 }
 
@@ -1444,13 +1444,13 @@ void GbSave_LoadPortSave(s32 arg0) {
     }
 }
 
-extern void func_80055948(s32);
+extern void Save_EnsureBankLoaded(s32);
 extern s32 func_80056870(s32, u8 *, void *);
-extern void func_80054E48(s32);
+extern void Save_FlushBank(s32);
 void GbTower_StartPortSession(s32 arg0) {
     u8 flag;
     if (D_80128748 & (1 << arg0)) {
-        func_80055948(3);
+        Save_EnsureBankLoaded(3);
         if (func_80056870(arg0, &flag, (s32 *)(D_80128570 + arg0 * 112) + 10) == 0) {
             Game_ShutdownAndLoadFragment(arg0, 2);
         }
@@ -1459,7 +1459,7 @@ void GbTower_StartPortSession(s32 arg0) {
         if (GbTower_CheckPakRemoved(arg0, flag) == 0) {
             Game_ShutdownAndLoadFragment(arg0, 2);
         }
-        func_80054E48(3);
+        Save_FlushBank(3);
     }
 }
 
@@ -1474,7 +1474,7 @@ s32 GbSave_ScanAllPorts(void) {
     D_8012874D = (temp_v0 >> 16) & 0xFF;
     D_80128748 = 0;
 
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
 
     for (i = 0; i < 4; i++) {
         u8 *entry = D_80128570 + i * 112;
@@ -1493,7 +1493,7 @@ s32 GbSave_ScanAllPorts(void) {
         }
     }
 
-    func_80054E48(3);
+    Save_FlushBank(3);
 
     if (D_8012874C != 0) {
         GbTower_SetPollMask(((unk_D_80128748 *)&D_80128748)->unk_03);

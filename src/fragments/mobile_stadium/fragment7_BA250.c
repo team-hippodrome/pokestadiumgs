@@ -2931,7 +2931,7 @@ void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *state, s32 resource_id) 
 extern void func_8300B1CC(void *);
 extern void func_8300ADA4(void *);
 extern void func_8300B818(void *);
-extern void func_80051D64(s32, s32);
+extern void Save_CommitTypedRecord(s32, s32);
 void func_83009EC4(void *arg0) {
     typedef struct { u32 words[0x1B64 / 4]; } Large;
     typedef struct { u32 words[0x224 / 4]; } Small;
@@ -2951,21 +2951,21 @@ void func_83009EC4(void *arg0) {
         if (_bcmp(a, b, 0x1B64) != 0) {
             func_8300B1CC(a);
             changed = 1;
-            if (i == 1) func_80051D64(0x19, 0);
+            if (i == 1) Save_CommitTypedRecord(0x19, 0);
         }
         if (_bcmp(c, d, 0x224) != 0) {
             func_8300ADA4(c);
             changed = 1;
-            if (i == 1) func_80051D64(0x18, 0);
+            if (i == 1) Save_CommitTypedRecord(0x18, 0);
         }
         if (_bcmp(e, f, 0x1104) != 0) {
             func_8300B818(e);
             changed = 1;
-            if (i == 1) func_80051D64(0x1B, 0);
+            if (i == 1) Save_CommitTypedRecord(0x1B, 0);
         }
         if (changed) {
             if (i == 1) {
-                func_80055028();
+                Save_FlushDirtyBanks();
                 *d = *c;
                 *f = *e;
                 *b = *a;
@@ -3114,7 +3114,7 @@ void func_8300A4BC(s32 arg0, s32 arg1) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern void func_80055948(s32);
+extern void Save_EnsureBankLoaded(s32);
 extern void Fragment7_InitializeRecordPanel(void *, s32, void *, s32);
 extern void func_80008624(void);
 extern void func_81801794(void);
@@ -3125,7 +3125,7 @@ s32 arg2;
 {
     main_pool_push_state(0x4D535F32);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     Font_Init(0x1C, 0);
     Fragment7_InitializeRecordPanel(&D_8300FD00, 0, (void *)(u32)arg1, arg2);
     Fragment7_OpenRecordPanel(&D_8300FD00, 0xC7);

@@ -892,7 +892,7 @@ void func_83102080(s32 arg0, s32 arg1) {
     } while (var_s0 != 1);
 }
 
-extern void func_80055948(s32);
+extern void Save_EnsureBankLoaded(s32);
 extern void func_81801794(void);
 extern void func_800355E4(s32);
 extern u8 D_1000000;
@@ -903,7 +903,7 @@ void func_831020D0(s32 arg0, s32 arg1) {
     u8 *sp20;
 
     Asset_LoadToSegment((s32)(((u32)(s32)&D_1000000 & 0x0F000000) >> 24), &D_446E30, D_447D00, 0);
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     sp20 = MainPool_AllocState(main_pool_get_available(), 0);
     D_83103CA4 = func_81600E28(sp20, 1, 0xA);
     MainPool_FinalizeAllocation(sp20);

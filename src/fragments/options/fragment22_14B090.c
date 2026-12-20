@@ -9,7 +9,7 @@
 #include "26850.h"
 #include "4AC10.h"
 
-extern void func_80051D64(s32, s32);
+extern void Save_CommitTypedRecord(s32, s32);
 extern void func_82701300(void *, u8 *, s32);
 
 extern Fragment22RowOptionCounts D_82703280;
@@ -685,8 +685,8 @@ void func_827020F4(void *arg0)
   if (temp_v0 == 2)
   {
     func_8005314C();
-    func_80055028();
-    func_8005487C(*((s32 *) (((u8 *) arg0) + 0x20)));
+    Save_FlushDirtyBanks();
+    Save_GetOptions(*((s32 *) (((u8 *) arg0) + 0x20)));
     func_82701300(arg0, *((s32 *) (((u8 *) arg0) + 0x20)), 1);
     *((s16 *) (((u8 *) arg0) + 0xA)) = 3;
   }
@@ -799,8 +799,8 @@ void func_82702364(Fragment22Menu *menu) {
             menu->state = 12;
             menu->row_counter = 0;
             menu->unk_0a = 100;
-            func_800548C4(menu->settings);
-            func_80051D64(20, 0);
+            Save_SetOptions(menu->settings);
+            Save_CommitTypedRecord(20, 0);
             func_800226C0(17);
             break;
         case 1:

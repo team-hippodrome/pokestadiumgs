@@ -8,10 +8,13 @@
 
 
 extern void func_8004C594();
-extern void func_8005487C();
+extern void Save_GetOptions();
 extern void func_8002A7E8();
-extern s32 func_80055948(s32 arg0);
-void func_80050BE0(void) {
+extern s32 Save_EnsureBankLoaded(s32 arg0);
+/* Boot-time save setup inside main pool state 'BKUP': formats the 14 default names (text 0x41
+ * entry 1 with numbers 1-14) into D_801281F0, loads save bank 3 and applies the saved sound
+ * output mode and the option bit 0 setting. */
+void Save_InitAtBoot(void) {
     s32 i;
     struct { u8 a; u8 b; u16 pad[7]; } local;
     u8 *ptr;
@@ -22,8 +25,8 @@ void func_80050BE0(void) {
         Text_FormatString(ptr, 0x20, 0x41, 1);
         ptr += 0x20;
     }
-    func_80055948(3);
-    func_8005487C(&local);
+    Save_EnsureBankLoaded(3);
+    Save_GetOptions(&local);
     func_80025C50(func_80035160(local.a));
     if (local.b & 1) {
         func_8002A7E8(1);
@@ -297,7 +300,9 @@ u16 Save_Checksum(u8* arg0, s32 arg1) {
     return var_v1;
 }
 
-void func_80051610(void *arg0, s32 arg1, s32 arg2) {
+/* Writes the footer in the last 6 bytes of an arg1-byte record: "P3" "v0" and the checksum when
+ * arg2 is set, otherwise "XXXX" and the inverted checksum, which marks the record invalid. */
+void Save_WriteFooter(void *arg0, s32 arg1, s32 arg2) {
     u16 *entry;
 
     entry = (u16 *)((u8 *)arg0 + arg1);
@@ -322,13 +327,13 @@ void Save_WriteRecord(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     *temp_v0 |= 2;
 }
 
-extern void func_80051610(void *, s32, s32);
+extern void Save_WriteFooter(void *, s32, s32);
 void Save_CommitRecord(u8 *arg0, s32 arg1, s32 arg2) {
     s32 *temp_v0;
 
     if ((*arg0 & 2) != 0) {
         *arg0 &= 0xFFFD;
-        func_80051610(arg0, arg1, 1);
+        Save_WriteFooter(arg0, arg1, 1);
         temp_v0 = (s32 *)((u8 *)&D_801281C0 + (arg2 * 0xC));
         *temp_v0 |= 2;
     }
@@ -338,7 +343,7 @@ void Save_InvalidateRecord(u8 *arg0, s32 arg1, s32 arg2) {
     s32 *temp_v0;
 
     if ((*arg0 & 2) != 0) {
-        func_80051610(arg0, arg1, 0);
+        Save_WriteFooter(arg0, arg1, 0);
         temp_v0 = (s32 *)((u8 *)&D_801281C0 + (arg2 * 0xC));
         *temp_v0 |= 2;
     }
@@ -413,7 +418,9 @@ void func_800519AC(u8 *arg0, u8 *arg1) {
     _bcopy(src->unk_00, temp_a3->unk_34, 0x14);
 }
 
-s32 func_80051A8C(u32 arg0, s32 arg1, s16 arg2) {
+/* Returns whether the bits arg2 are set in the first byte of entry arg1 of save record type arg0
+ * (0x10-0x1B). */
+s32 Save_IsTypedRecordFlagSet(u32 arg0, s32 arg1, s16 arg2) {
     u8 *entry = NULL;
 
     switch (arg0) {
@@ -436,7 +443,7 @@ s32 func_80051A8C(u32 arg0, s32 arg1, s16 arg2) {
     return (entry != NULL) ? ((*entry & arg2) != 0) : 0;
 }
 
-// Same code as func_80051A8C, but GS sets the arg2 bits in the entry's first byte
+// Same code as Save_IsTypedRecordFlagSet, but GS sets the arg2 bits in the entry's first byte
 // instead of testing them, and returns whether an entry was found.
 s32 func_80051BF0(u32 arg0, void *arg1, s16 arg2) {
     u8 *entry = NULL;
@@ -471,7 +478,8 @@ s32 func_80051BF0(u32 arg0, void *arg1, s16 arg2) {
 // Empty function at 0x80051D5C, inside the asm file of func_80051BF0.
 void func_80051D5C(void) {
 }
-void func_80051D64(s32 arg0, s32 arg1) {
+/* Writes a valid footer into entry arg1 of save record type arg0 so the next bank flush saves it. */
+void Save_CommitTypedRecord(s32 arg0, s32 arg1) {
     switch (arg0) {
         case 16:
             Save_CommitRecord((u8 *)func_80050E88(0, D_800972C0, arg1), func_80050DE4(arg0), func_80050D20(arg0, D_800972C0));
@@ -621,13 +629,15 @@ void func_8005253C(s32 arg0, s32 arg1) {
     }
 }
 
-/* mkdraft:func_80052928 begin */
+/* mkdraft:Save_ResetTypedRecord begin */
 extern void func_80060D70(u8 *arg0, u8 *arg1);
 extern void *func_80051138(s32 arg0);
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 
 
-void func_80052928(s32 arg0, s32 arg1) {
+/* Writes the default contents of save record type arg0 (entry arg1) in the save bank, as on a
+ * blank save; type 20 starts with the six default stages. */
+void Save_ResetTypedRecord(s32 arg0, s32 arg1) {
     u8 *p16;
     u8 *p17;
     u8 *p18;
@@ -778,9 +788,9 @@ void func_80052928(s32 arg0, s32 arg1) {
         return;
     }
 }
-/* mkdraft:func_80052928 end */
+/* mkdraft:Save_ResetTypedRecord end */
 
-extern void func_80051D64(s32,s32);
+extern void Save_CommitTypedRecord(s32,s32);
 void func_80052ECC(s32 arg0) {
     s32 i;
     s32 saved;
@@ -789,32 +799,32 @@ void func_80052ECC(s32 arg0) {
         switch (arg0) {
         case 0:
             for (D_800972C0 = 0; D_800972C0 < 4; D_800972C0++) {
-                for (i = 0; i != 10; i++) func_80051D64(0x10, i);
+                for (i = 0; i != 10; i++) Save_CommitTypedRecord(0x10, i);
             }
             break;
         case 1:
             for (D_800972C0 = 4; D_800972C0 < 6; D_800972C0++) {
-                for (i = 0; i != 10; i++) func_80051D64(0x10, i);
+                for (i = 0; i != 10; i++) Save_CommitTypedRecord(0x10, i);
             }
-            for (i = 0; i != 1; i++) func_80051D64(0x11, i);
-            func_80051D64(0x16, 0);
-            func_80051D64(0x17, 0);
+            for (i = 0; i != 1; i++) Save_CommitTypedRecord(0x11, i);
+            Save_CommitTypedRecord(0x16, 0);
+            Save_CommitTypedRecord(0x17, 0);
             break;
         case 2:
-            for (i = 1; i != 14; i++) func_80051D64(0x11, i);
+            for (i = 1; i != 14; i++) Save_CommitTypedRecord(0x11, i);
             break;
         case 3:
-            func_80051D64(0x14, 0);
-            func_80051D64(0x15, 0);
-            func_80051D64(0x18, 0);
-            func_80051D64(0x19, 0);
-            func_80051D64(0x1A, 0);
-            func_80051D64(0x1B, 0);
-            func_80051D64(0x1C, 0);
-            func_80051D64(0x1D, 0);
-            func_80051D64(0x1E, 0);
-            for (i = 0; i != 2; i++) func_80051D64(0x12, i);
-            func_80051D64(0x13, 0);
+            Save_CommitTypedRecord(0x14, 0);
+            Save_CommitTypedRecord(0x15, 0);
+            Save_CommitTypedRecord(0x18, 0);
+            Save_CommitTypedRecord(0x19, 0);
+            Save_CommitTypedRecord(0x1A, 0);
+            Save_CommitTypedRecord(0x1B, 0);
+            Save_CommitTypedRecord(0x1C, 0);
+            Save_CommitTypedRecord(0x1D, 0);
+            Save_CommitTypedRecord(0x1E, 0);
+            for (i = 0; i != 2; i++) Save_CommitTypedRecord(0x12, i);
+            Save_CommitTypedRecord(0x13, 0);
             break;
         }
         D_800972C0 = saved;
@@ -833,7 +843,7 @@ void func_800530DC(void) {
     } while (var_s0 != 4);
 }
 
-extern void func_80052928(s32,s32); extern void func_80051D64(s32,s32); void Save_ResetAndCommitTypedRecord(s32 a0,s32 a1){func_80052928(a0,a1);func_80051D64(a0,a1);}
+extern void Save_ResetTypedRecord(s32,s32); extern void Save_CommitTypedRecord(s32,s32); void Save_ResetAndCommitTypedRecord(s32 a0,s32 a1){Save_ResetTypedRecord(a0,a1);Save_CommitTypedRecord(a0,a1);}
 
 extern void func_800555B4(s32);
 extern void func_8005565C(s32);
@@ -897,7 +907,7 @@ s32 func_800532F0(s32 arg0) {
     return result;
 }
 
-s32 Deck_IsSaveEntryPresent(void *arg0, void *arg1) { return func_80051A8C(arg0, arg1, 1); }
+s32 Deck_IsSaveEntryPresent(void *arg0, void *arg1) { return Save_IsTypedRecordFlagSet(arg0, arg1, 1); }
 
 s32 func_800533A4(s32 arg0, s32 arg1) {
     s32 result = -1;
@@ -1173,7 +1183,9 @@ extern void _bcopy(void *, void *, s32);
 // byte pair rather than a u16.
 
 
-s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
+/* Copies Pokemon arg2 of entry arg1 of save deck type arg0 into arg3, converting the 0x3C-byte
+ * saved record to the 0x58-byte Pokemon record. Returns 1 if the slot exists. */
+s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
 {
 #ifndef CC_CHECK
   // func_80053A30 is defined above as `void func_80053A30(void)`; cases 22 and 23 pass
@@ -1372,13 +1384,13 @@ void func_80054248(Pair80054210 *arg0) {
     }
 }
 
-s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
+s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
 
 u8 func_800542B0(s32 arg0) {
     u8 sp1F;
 
     sp1F = 0;
-    func_80053B38(0x13, 0, arg0, &sp1F);
+    Deck_ReadSaveEntry(0x13, 0, arg0, &sp1F);
     return sp1F;
 }
 
@@ -1391,7 +1403,8 @@ void func_800542E4(s32 arg0, u8 arg1) {
     func_80053F04(0x13, 0, arg0, &sp1F);
 }
 
-u8 func_8005431C(void) {
+/* Returns byte 1 of save record 0x13, or 0 if the record's bank is not loaded. */
+u8 Save_GetOptionsField01(void) {
     u8 result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[func_80050D20(0x13, -1)].unk0 & 1) != 0) {
         result = ((unk_func_800510CC *)func_800510CC(0))->unk_01;
@@ -1401,7 +1414,8 @@ u8 func_8005431C(void) {
 
 extern s32 func_80051BF0(u32, void *, s16);
 
-s32 func_8005437C(u8 arg0) {
+/* Sets byte 1 of save record 0x13 to arg0 and marks the record dirty. Returns 1 if it changed. */
+s32 Save_SetOptionsField01(u8 arg0) {
     s32 result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[func_80050D20(0x13, -1)].unk0 & 1) != 0) {
         if (arg0 != ((unk_func_800510CC *)func_800510CC(0))->unk_01) {
@@ -1502,7 +1516,8 @@ u8 func_800547F4(u8 arg0) {
 }
 
 
-void func_8005487C(Quad800548C4 *arg0) {
+/* Copies the 16-byte options block (save record 0x14 + 4) into arg0. */
+void Save_GetOptions(Quad800548C4 *arg0) {
     Quad800548C4 *v0 = (Quad800548C4 *)((u8 *)func_80051138(0) + 0x4);
     *arg0 = *v0;
 }
@@ -1512,7 +1527,8 @@ extern void * func_80051138(s32 arg0);
 extern s32 func_80051BF0(u32, void *, s16);
 
 
-void func_800548C4(Quad800548C4 *arg0) {
+/* Writes the 16-byte options block from arg0 into save record 0x14 and marks it dirty if it changed. */
+void Save_SetOptions(Quad800548C4 *arg0) {
     Quad800548C4 *dst;
     if (_bcmp(arg0, (u8 *)func_80051138(0) + 4, 0x10) != 0) {
         dst = (Quad800548C4 *)((u8 *)func_80051138(0) + 4);
@@ -1609,11 +1625,13 @@ void func_80054B7C(u8 *arg0, u8 *arg1, s32 arg2) {
     }
 }
 
-/* mkdraft:func_80054CC4 begin */
+/* mkdraft:Save_LoadSuspendRecord begin */
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 
 
-s32 func_80054CC4(u8 *arg0, u8 *arg1) {
+/* Copies the suspend data header (save record 0x15) into arg0 and its Pokemon, converted to 0x58-byte
+ * records, into arg1 when not NULL. Returns the number of Pokemon, or 0 if the bank is not loaded. */
+s32 Save_LoadSuspendRecord(u8 *arg0, u8 *arg1) {
     unk_func_800511A4 *temp_v0;
     s32 var_s1;
     s16 result = 0;
@@ -1629,9 +1647,10 @@ s32 func_80054CC4(u8 *arg0, u8 *arg1) {
     }
     return result;
 }
-/* mkdraft:func_80054CC4 end */
+/* mkdraft:Save_LoadSuspendRecord end */
 
-s32 func_80054E10(u16 *arg0)
+/* Returns 1 if suspend data header arg0 is in use (first halfword not 0xFFFF). */
+s32 Save_SuspendHeaderIsValid(u16 *arg0)
 {
   int new_var;
   func_80050D20(0x15, -1);
@@ -1639,11 +1658,14 @@ s32 func_80054E10(u16 *arg0)
   return new_var;
 }
 
-/* mkdraft:func_80054E48 begin */
+/* mkdraft:Save_FlushBank begin */
 extern void _bcopy(void *, void *, s32);
 
 
-s32 func_80054E48(s32 arg0) {
+/* If save bank arg0 is loaded and dirty, copies it over its clean copy and writes it to flash twice:
+ * the primary pages and the backup 0x200 pages later, erasing each sector first (4 tries per step).
+ * Returns 1 if written, 0 if not dirty, -1 on a flash error. */
+s32 Save_FlushBank(s32 arg0) {
     Func80051780Entry *entry;
     s32 result;
     s32 temp;
@@ -1689,15 +1711,16 @@ s32 func_80054E48(s32 arg0) {
     }
     return result;
 }
-/* mkdraft:func_80054E48 end */
+/* mkdraft:Save_FlushBank end */
 
-extern s32 func_80054E48(s32);
+extern s32 Save_FlushBank(s32);
 
-s32 func_80055028(void) {
+/* Flushes the four save banks. Returns a bitmask of the banks that were written. */
+s32 Save_FlushDirtyBanks(void) {
     s32 result = 0;
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (func_80054E48(i)) {
+        if (Save_FlushBank(i)) {
             result |= 1 << i;
         }
     }
@@ -1716,7 +1739,9 @@ void Save_ResetBank(s32 arg0, u32 arg1) {
 }
 
 extern void _bzero(void *, s32);
-s32 func_800550E8(s32 arg0) {
+/* Allocates save bank arg0 with its clean copy (main pool tag 'BNK0' + bank) and reads both flash
+ * copies into them. Returns 1 if allocated. */
+s32 Save_AllocateBank(s32 arg0) {
     s32 result = 0;
     s32 size;
     void *data;
@@ -1758,7 +1783,7 @@ s32 func_800551EC(u8 *arg0, s32 arg1) {
 // Reconciles the two copies of save record type arg0 (arg1 selects the entry for
 // types 16-18): func_800551EC checks each copy's footer, a copy with a valid
 // footer is copied over one without, and the record is reset when neither is valid.
-void func_80055260(s32 arg0, s32 arg1) {
+void Save_LoadWithRepair(s32 arg0, s32 arg1) {
     s32 slot;
     s32 size;
     u8 *backup;
@@ -1868,7 +1893,7 @@ void func_80055260(s32 arg0, s32 arg1) {
 }
 
 extern void Save_ResetAndCommitTypedRecord(s32 a0,s32 a1);
-extern void func_80055260(s32, s32);
+extern void Save_LoadWithRepair(s32, s32);
 void func_800555B4(s32 arg0) {
     s32 i;
     s32 saved;
@@ -1877,7 +1902,7 @@ void func_800555B4(s32 arg0) {
     for (D_800972C0 = 0; D_800972C0 < 4; D_800972C0++) {
         for (i = 0; i <= 9; i++) {
             if (arg0 == 0) {
-                func_80055260(0x10, i);
+                Save_LoadWithRepair(0x10, i);
             } else {
                 Save_ResetAndCommitTypedRecord(0x10, i);
             }
@@ -1887,9 +1912,9 @@ void func_800555B4(s32 arg0) {
 }
 
 extern void Save_ResetAndCommitTypedRecord(s32 a0,s32 a1);
-extern void func_80055260(s32, s32);
+extern void Save_LoadWithRepair(s32, s32);
 void func_8005565C(s32 arg0) {
-    extern void func_80055260(s32, s32);
+    extern void Save_LoadWithRepair(s32, s32);
     s32 j;
     s32 old;
     old = D_800972C0;
@@ -1897,7 +1922,7 @@ void func_8005565C(s32 arg0) {
         j = 0;
         do {
             if (arg0 == 0) {
-                func_80055260(0x10, j);
+                Save_LoadWithRepair(0x10, j);
             } else {
                 Save_ResetAndCommitTypedRecord(0x10, j);
             }
@@ -1908,29 +1933,29 @@ void func_8005565C(s32 arg0) {
     j = 0;
     do {
         if (arg0 == 0) {
-            func_80055260(0x11, j);
+            Save_LoadWithRepair(0x11, j);
         } else {
             Save_ResetAndCommitTypedRecord(0x11, j);
         }
         j++;
     } while (j != 1);
     if (arg0 == 0) {
-        func_80055260(0x16, 0);
-        func_80055260(0x17, 0);
+        Save_LoadWithRepair(0x16, 0);
+        Save_LoadWithRepair(0x17, 0);
     } else {
         Save_ResetAndCommitTypedRecord(0x16, 0);
         Save_ResetAndCommitTypedRecord(0x17, 0);
     }
 }
 
-extern void func_80055260(s32, s32);
+extern void Save_LoadWithRepair(s32, s32);
 void func_8005577C(s32 arg0) {
     s32 var_s0;
 
     var_s0 = 1;
     do {
         if (arg0 == 0) {
-            func_80055260(0x11, var_s0);
+            Save_LoadWithRepair(0x11, var_s0);
         } else {
             Save_ResetAndCommitTypedRecord(0x11, var_s0);
         }
@@ -1942,16 +1967,16 @@ void func_800557E4(s32 arg0) {
     s32 var_s0;
 
     if (arg0 == 0) {
-        func_80055260(0x14, 0);
-        func_80055260(0x15, 0);
-        func_80055260(0x13, 0);
-        func_80055260(0x18, 0);
-        func_80055260(0x19, 0);
-        func_80055260(0x1A, 0);
-        func_80055260(0x1B, 0);
-        func_80055260(0x1C, 0);
-        func_80055260(0x1D, 0);
-        func_80055260(0x1E, 0);
+        Save_LoadWithRepair(0x14, 0);
+        Save_LoadWithRepair(0x15, 0);
+        Save_LoadWithRepair(0x13, 0);
+        Save_LoadWithRepair(0x18, 0);
+        Save_LoadWithRepair(0x19, 0);
+        Save_LoadWithRepair(0x1A, 0);
+        Save_LoadWithRepair(0x1B, 0);
+        Save_LoadWithRepair(0x1C, 0);
+        Save_LoadWithRepair(0x1D, 0);
+        Save_LoadWithRepair(0x1E, 0);
     } else {
         Save_ResetAndCommitTypedRecord(0x14, 0);
         Save_ResetAndCommitTypedRecord(0x15, 0);
@@ -1967,7 +1992,7 @@ void func_800557E4(s32 arg0) {
     var_s0 = 0;
     do {
         if (arg0 == 0) {
-            func_80055260(0x12, var_s0);
+            Save_LoadWithRepair(0x12, var_s0);
         } else {
             Save_ResetAndCommitTypedRecord(0x12, var_s0);
         }
@@ -1977,14 +2002,16 @@ void func_800557E4(s32 arg0) {
 
 extern void func_800555B4(s32);
 extern void func_8005565C(s32);
-s32 func_80055948(s32 arg0) {
+/* Allocates and reads save bank arg0 (0-3) if it is not loaded yet, then validates its records.
+ * Returns 1 if the bank was loaded by this call. */
+s32 Save_EnsureBankLoaded(s32 arg0) {
     s32 var_v1 = 0;
     s32 *temp_v0;
     if (arg0 >= 0 && arg0 < 4) {
         temp_v0 = (s32 *)((u8 *)&D_801281C0 + arg0 * 0xC);
         if ((*temp_v0 & 1) == 0) {
             var_v1 = 0;
-            if (func_800550E8(arg0) != 0) {
+            if (Save_AllocateBank(arg0) != 0) {
                 switch (arg0) {
                 case 0: func_800555B4(0); break;
                 case 1: func_8005565C(0); break;
@@ -2001,14 +2028,14 @@ s32 func_80055948(s32 arg0) {
     return var_v1;
 }
 
-extern s32 func_80055948(s32);
+extern s32 Save_EnsureBankLoaded(s32);
 
 void func_80055A34(void) {
     s32 var_s0;
 
     var_s0 = 0;
     do {
-        func_80055948(var_s0);
+        Save_EnsureBankLoaded(var_s0);
         var_s0 += 1;
     } while (var_s0 != 4);
 }
@@ -2052,7 +2079,7 @@ s32 Deck_FindFirstFreeTeamSlot(void) {
 extern s32 func_80055A9C(void *, s32);
 extern s32 func_80055B14(void *, s32);
 extern void Save_ResetAndCommitTypedRecord(s32 a0,s32 a1);
-extern void func_80051D64(s32,s32);
+extern void Save_CommitTypedRecord(s32,s32);
 void func_80055BF8(void) {
 s32 i; s32 j; s32 scan; u8 buf[0x180];
 for (scan = 9; scan >= 0; scan--) { if (Deck_IsSaveEntryPresent((void *)0x10, (void *)scan)) break; }
@@ -2062,14 +2089,14 @@ for (i = j; i < 9; i++) {
 
 func_80055A9C(buf + 12, i + 1);
 func_80055B14(buf + 12, i);
-func_80051D64(0x10, i);
+Save_CommitTypedRecord(0x10, i);
 }
 Save_ResetAndCommitTypedRecord(0x10, 9);
 }
 }
 }
 
-s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
+s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
 u8 func_80055CCC(s32 arg0) {
     u8 result;
     u8 padding[8];
@@ -2077,13 +2104,13 @@ u8 func_80055CCC(s32 arg0) {
     result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[func_80050D20(0x1E, -1)].unk0 & 1) &&
         (arg0 >= 0) && (arg0 < 0x22)) {
-        func_80053B38(0x1E, 0, arg0, &result);
+        Deck_ReadSaveEntry(0x1E, 0, arg0, &result);
     }
     return result;
 }
 
 extern s32 func_80050D20(s32 arg0, s32 arg1);
-s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
+s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
 u8 func_80055D44(s32 arg0)
 {
     u8 result;
@@ -2093,12 +2120,12 @@ u8 func_80055D44(s32 arg0)
     check = arg0 + 0x22;
     idx = func_80050D20(0x1E, -1);
     if ((((Func80051780Entry *)&D_801281C0)[idx].unk0 & 1) && (arg0 + 0x22) >= 0x22 && (arg0 + 0x22) < 0x46) {
-        func_80053B38(0x1E, 0, check, &result);
+        Deck_ReadSaveEntry(0x1E, 0, check, &result);
     }
     return result;
 }
 
-s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
+s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
 extern s32 func_80053F04(s32, s32, s32, u8 *);
 
 
@@ -2106,7 +2133,7 @@ void func_80055DC4(s32 arg0, u8 arg1) {
     Temp80055DC4 temp;
     if ((((Func80051780Entry *)&D_801281C0)[func_80050D20(0x1E, -1)].unk0 & 1) != 0 &&
         arg0 >= 0 && arg0 < 0x22) {
-        func_80053B38(0x1E, 0, arg0, &temp.value);
+        Deck_ReadSaveEntry(0x1E, 0, arg0, &temp.value);
         if (temp.value != arg1) {
             func_80053F04(0x1E, 0, arg0, &arg1);
         }
@@ -2114,7 +2141,7 @@ void func_80055DC4(s32 arg0, u8 arg1) {
 }
 
 extern s32 func_80050D20(s32 arg0, s32 arg1);
-s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
+s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
 extern s32 func_80053F04(s32, s32, s32, u8 *);
 void func_80055E54(s32 arg0, u8 arg1)
 {
@@ -2124,7 +2151,7 @@ void func_80055E54(s32 arg0, u8 arg1)
     check = arg0 + 0x22;
     idx = func_80050D20(0x1E, -1);
     if (((((Func80051780Entry *)&D_801281C0)[idx].unk0 & 1) != 0) && ((arg0 + 0x22) >= 0x22) && ((arg0 + 0x22) < 0x46)) {
-        func_80053B38(0x1E, 0, check, &value);
+        Deck_ReadSaveEntry(0x1E, 0, check, &value);
         if (value != arg1) {
             func_80053F04(0x1E, 0, check, &arg1);
         }

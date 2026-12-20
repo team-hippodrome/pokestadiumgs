@@ -16,33 +16,33 @@ extern void func_87E10F2C(s32);
 extern void func_87E0168C(s32, s32, s32);
 
 
-extern void func_80051D64(s32, s32);
-extern void func_80054E48(s32);
-extern void func_80055948(s32);
+extern void Save_CommitTypedRecord(s32, s32);
+extern void Save_FlushBank(s32);
+extern void Save_EnsureBankLoaded(s32);
 void func_87E07BD0(void) {
     u16 sp18[4];
 
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     func_8005493C(&sp18[0]);
     sp18[0] |= 4;
     func_80054974(&sp18[0]);
-    func_80051D64(0x14, 0);
-    func_80054E48(3);
+    Save_CommitTypedRecord(0x14, 0);
+    Save_FlushBank(3);
 }
 
-extern void func_80055948(s32);
-extern void func_80051D64(s32, s32);
-extern void func_80054E48(s32);
+extern void Save_EnsureBankLoaded(s32);
+extern void Save_CommitTypedRecord(s32, s32);
+extern void Save_FlushBank(s32);
 void func_87E07C20(s32 arg0) {
     u16 sp18[4];
 
     main_pool_push_state(0x4D475346);
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     func_8005493C(&sp18[0]);
     sp18[0] |= arg0;
     func_80054974(&sp18[0]);
-    func_80051D64(0x14, 0);
-    func_80054E48(3);
+    Save_CommitTypedRecord(0x14, 0);
+    Save_FlushBank(3);
     main_pool_pop_state(0x4D475346);
 }
 

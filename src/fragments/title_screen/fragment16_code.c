@@ -114,7 +114,7 @@ void Fragment16_UpdateGridFill(void) {
             selection = controls[3];
             D_82001ED6 = selection;
             D_82001D5C = selection;
-            func_800548C4((Quad800548C4 *)D_82001ED0);
+            Save_SetOptions((Quad800548C4 *)D_82001ED0);
         }
     }
 }

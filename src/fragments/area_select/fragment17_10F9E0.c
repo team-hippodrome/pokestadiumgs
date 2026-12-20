@@ -218,8 +218,8 @@ s32 AreaSelect_GetExitCode(void) {
 /* mkdraft:AreaSelect_GetExitCode end */
 
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-extern void func_80055948(s32);
-extern void func_80054E48(s32);
+extern void Save_EnsureBankLoaded(s32);
+extern void Save_FlushBank(s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern void func_80047610(void);
 extern void func_8004C398(void);
@@ -274,7 +274,7 @@ void AreaSelect_Main(u32 arg0, s32 arg1) {
     Gfx_InitDisplayListBuffers(0x20000, 0);
     configuration = func_800082E0(1, 0, 2, 0, 2, 1);
     ResourceManager_Init(263);
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     AreaSelect_InitContext(&sAreaSelectContext, arg1);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_80008514(configuration);
@@ -299,7 +299,7 @@ void AreaSelect_Main(u32 arg0, s32 arg1) {
         main_pool_pop_state(0x6D707263); // "mprc"
     }
     func_80008574();
-    func_80054E48(3);
+    Save_FlushBank(3);
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

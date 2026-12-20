@@ -431,20 +431,20 @@ s32 func_82001A78(void) {
 
 extern u8 D_1000000[];
 extern u8 D_446E30[], D_447D00[];
-extern s32 func_80055948(s32);
-extern void func_8005487C(void *);
+extern s32 Save_EnsureBankLoaded(s32);
+extern void Save_GetOptions(void *);
 extern void *StageContext_Allocate(s8, s8, s8, s8, s8, s32);
 extern void func_8004C4B0(s32);
 extern void func_80008514(s32);
 extern void func_80008574(void);
 extern void func_80047610(void);
-extern void func_80051D64(s32, s32);
+extern void Save_CommitTypedRecord(s32, s32);
 s32 fragment16_main(s32 arg0, s32 arg1) {
     s32 context;
 
     main_pool_push_state(0x5449544C);
-    func_80055948(3);
-    func_8005487C(D_82001ED0);
+    Save_EnsureBankLoaded(3);
+    Save_GetOptions(D_82001ED0);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     context = (s32)StageContext_Allocate(1, 0, 2, 0, 2, 1);
     ResourceManager_Init(0x107);
@@ -460,8 +460,8 @@ s32 fragment16_main(s32 arg0, s32 arg1) {
     func_80008574();
     func_80047610();
     Gfx_FreeDisplayListBuffers();
-    func_80051D64(0x14, 0);
-    func_80055028();
+    Save_CommitTypedRecord(0x14, 0);
+    Save_FlushDirtyBanks();
     main_pool_pop_state(0x5449544C);
     return func_82001A78();
 }

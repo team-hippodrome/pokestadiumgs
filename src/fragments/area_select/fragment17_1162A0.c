@@ -440,7 +440,7 @@ void AreaSelect_InitMascotSpriteGroups(s32 arg0) {
     }
 }
 
-extern void func_8005487C(u8 *);
+extern void Save_GetOptions(u8 *);
 extern s32 func_800562B8(s32);
 extern void AreaSelect_InitFadeState(void);
 extern s32 func_8005049C(s32, s32);
@@ -475,7 +475,7 @@ void AreaSelect_InitScene(void *arg0, s32 arg1) {
 
     temp_s0 = (*(void **)((u8 *)(arg0) + 0x20));
     sSceneContext = arg0;
-    func_8005487C(sOptionsSaveData);
+    Save_GetOptions(sOptionsSaveData);
     AreaSelect_InitSceneState(arg1, 0, 0);
     sBattleNowMenuState = 0;
     sRound2Unlocked = func_800562B8(0);
@@ -869,7 +869,7 @@ void AreaSelect_TriggerConfirmBurst(s32 arg0) {
 /* Counts frames between the confirm burst and fade-out to white: 15 frames if the suspend prompt is active, else 30 frames. */
 s32 AreaSelect_UpdateExitDelay(void) { s32 result = 0; s32 limit; if (AreaSelect_IsSuspendPromptActive()) limit = 15; else limit = 30; sSceneHeaderAlias[2] = sSceneHeaderAlias[2] + 1; if (sSceneHeaderAlias[2] >= limit) result = 1; return result; }
 
-extern s32 func_80054E10(s32);
+extern s32 Save_SuspendHeaderIsValid(s32);
 extern void func_800225C4(s32);
 extern void StageContext_SetClearColor(u16);
 extern s32 StageFade_StartFromTransparent(s32);
@@ -910,7 +910,7 @@ s32 AreaSelect_StepStateMachine(s32 arg0) {
             break;
         case 1:
             *(s32 *)sSceneContext = v;
-            if (func_80054E10(((s32)sSceneContext->unk_20) + 8) != 0) {
+            if (Save_SuspendHeaderIsValid(((s32)sSceneContext->unk_20) + 8) != 0) {
                 state = 6;
                 AreaSelect_OpenSuspendPrompt();
                 sSceneContext->unk_26 = 1;
@@ -1006,7 +1006,7 @@ s32 AreaSelect_StepStateMachine(s32 arg0) {
     return state;
 }
 
-extern s32 StageContext_GetFadeMode(void); extern void func_800086A4(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void AreaSelect_UpdateLandingEffects(void); extern void AreaSelect_UpdateSuspendPrompt(void); extern void AreaSelect_UpdateMessageWindowAnim(void); extern s32 AreaSelect_StepStateMachine(s32); extern void func_800548C4(void *); extern void func_80051D64(s32, s32); extern s32 sInitialRound2Toggle; extern u8 sOptionsSaveData[];
+extern s32 StageContext_GetFadeMode(void); extern void func_800086A4(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void AreaSelect_UpdateLandingEffects(void); extern void AreaSelect_UpdateSuspendPrompt(void); extern void AreaSelect_UpdateMessageWindowAnim(void); extern s32 AreaSelect_StepStateMachine(s32); extern void Save_SetOptions(void *); extern void Save_CommitTypedRecord(s32, s32); extern s32 sInitialRound2Toggle; extern u8 sOptionsSaveData[];
 /* Runs the Mode Select main loop until state 9. On exit, persists any change to the Round 2 toggle bit back into the options save block (slot 0x14). */
 void AreaSelect_RunMainLoop(void) {
     s32 temp_v0;
@@ -1039,8 +1039,8 @@ void AreaSelect_RunMainLoop(void) {
         } else {
             *((u16 *) (sOptionsSaveData + 2)) |= 1;
         }
-        func_800548C4((void *) sOptionsSaveData);
+        Save_SetOptions((void *) sOptionsSaveData);
     }
-    func_80051D64(0x14, 0);
+    Save_CommitTypedRecord(0x14, 0);
 }
 

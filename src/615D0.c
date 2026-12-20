@@ -689,14 +689,14 @@ S1_DeckHandle* Deck_OpenAndSetName(s32 arg0, s32 arg1, s32 arg2, s32 arg3, char*
 extern void func_80052150(s32, s32); extern void Util_Free(void *);
 s32 func_8006229C(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)) { func_80052150(arg0[1], arg0[3]); result = 1; } Util_Free(arg0); return result; }
 
-extern s32 func_80051D64(s32, s32);
+extern s32 Save_CommitTypedRecord(s32, s32);
 extern void Util_Free(void *);
 /* Commits a dirty Stadium save deck and frees the handle. Returns 1 if it committed. */
-s32 Deck_Close(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)) { func_80051D64(arg0[1], arg0[3]); result = 1; } Util_Free(arg0); return result; }
+s32 Deck_Close(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)) { Save_CommitTypedRecord(arg0[1], arg0[3]); result = 1; } Util_Free(arg0); return result; }
 
 s32 func_8006236C(S1_DeckHandle *arg0, s32 arg1) { s32 result = 0; if (arg0->recordSize >= arg1) { arg0->cursor = arg1; result = 1; } return result; }
 
-extern s32 func_80053B38(s32, s32, s32, u8 *);
+extern s32 Deck_ReadSaveEntry(s32, s32, s32, u8 *);
 extern s32 func_8005D698(s32, s32, s32, s32, u8 *);
 s32 Deck_ReadEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
     s32 cursor;
@@ -706,7 +706,7 @@ s32 Deck_ReadEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
         success = 0;
         switch (handle->deckType & 0xF0) {
         case 0x10:
-            success = func_80053B38(handle->deckType, handle->slot, cursor, buffer);
+            success = Deck_ReadSaveEntry(handle->deckType, handle->slot, cursor, buffer);
             break;
         case 0x20:
             success = func_8005D698(handle->deckType, handle->port, handle->slot, cursor, buffer);

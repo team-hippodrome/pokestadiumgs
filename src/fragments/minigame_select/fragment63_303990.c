@@ -630,7 +630,7 @@ s32 func_87E01424(s32 arg0, s32 arg1) {
     u8 *end;
 
     main_pool_push_state(0x4D475345); // 'MGSE'
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     func_80027EE0(0xFFF);
     func_80035700(osGetTime());
     // FAKE: both pointer assignments share one source line; diff score 30 without it.

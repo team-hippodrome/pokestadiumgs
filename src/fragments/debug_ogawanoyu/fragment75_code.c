@@ -250,7 +250,7 @@ void func_8FA00AC0(void) {
 
 extern s32 func_80054410(s32);
 extern u8 func_8005453C(s32);
-extern u8 func_8005431C(void);
+extern u8 Save_GetOptionsField01(void);
 void func_8FA00AC8(void) {
     s32 pad; // FAKE
     u8 b5C[16];
@@ -276,7 +276,7 @@ void func_8FA00AC8(void) {
             p++;
         }
     }
-    HAL_Printf(D_8FA01988 + 10, D_8FA0198C, "Item flag = 0x%02X", func_8005431C());
+    HAL_Printf(D_8FA01988 + 10, D_8FA0198C, "Item flag = 0x%02X", Save_GetOptionsField01());
     HAL_Printf(D_8FA01988 + 10, D_8FA0198C + 10, "Battle 1 = %02X %02X %02X %02X %02X %02X %02X", b5C[0], b5C[1], b5C[2], b5C[3], b5C[4], b5C[5], b5C[6]);
     HAL_Printf(D_8FA01988 + 10, D_8FA0198C + 20, "Battle 2 = %02X %02X %02X %02X %02X", b5C[7], b5C[8], b5C[9], b5C[10], b5C[11]);
     HAL_Printf(D_8FA01988 + 10, D_8FA0198C + 30, "Battle 3 = %02X %02X %02X %02X", b5C[12], b5C[13], b5C[14], b5C[15]);
@@ -460,8 +460,8 @@ void func_8FA01110(s16 arg0) {
 /* mkdraft:func_8FA01110 end */
 
 /* mkdraft:func_8FA0125C begin */
-extern u8 func_8005431C(void);
-extern s32 func_8005437C(u8 arg0);
+extern u8 Save_GetOptionsField01(void);
+extern s32 Save_SetOptionsField01(u8 arg0);
 extern s32 func_80054488(s32 arg0, u8 arg1);
 extern u8 func_8005453C(s32 arg0);
 extern s32 func_800545B4(s32 arg0, u8 arg1);
@@ -500,10 +500,10 @@ s32 func_8FA0125C(void) {
     if ((*(u16 *)(input + 8) & 0x8000) != 0) {
         switch (D_8FA01984) {
         case 0:
-            if (!func_8005431C()) {
-                func_8005437C(0xFF);
+            if (!Save_GetOptionsField01()) {
+                Save_SetOptionsField01(0xFF);
             } else {
-                func_8005437C(0);
+                Save_SetOptionsField01(0);
             }
             break;
         case 1:
@@ -638,10 +638,10 @@ void func_8FA017B0(void) {
 
 extern void func_8FA00F4C(void);
 extern s32 func_8FA01718(s32);
-extern s32 func_80055948(s32);
-extern s32 func_80054E48(s32);
+extern s32 Save_EnsureBankLoaded(s32);
+extern s32 Save_FlushBank(s32);
 extern u8 D_1000000[],D_446E30[],D_447D00[];
-extern void func_80051D64(s32,s32);
+extern void Save_CommitTypedRecord(s32,s32);
 extern void func_80047610(void);
 void func_8FA017B8(void) {
     s32 state = 0;
@@ -660,7 +660,7 @@ void func_8FA017B8(void) {
 s32 fragment75_main(s32 arg0, s32 arg1) {
     s32 configuration;
     main_pool_push_state(0x4D444C56);
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     configuration = StageContext_Allocate(0, 1, 3, 1, 3, 1);
     ResourceManager_Init(9);
@@ -672,8 +672,8 @@ s32 fragment75_main(s32 arg0, s32 arg1) {
     func_80008514(configuration);
     func_8FA017B8();
     func_80008574();
-    func_80051D64(0x13, 0);
-    func_80054E48(3);
+    Save_CommitTypedRecord(0x13, 0);
+    Save_FlushBank(3);
     func_80047610();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4D444C56);

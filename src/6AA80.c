@@ -32,9 +32,9 @@ extern void main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
 extern void *main_pool_alloc(s32, s32);
 extern void _bzero(void *, s32);
-extern void func_8005487C(void *);
-extern s32 func_80054E48(s32);
-extern void func_80055948(s32);
+extern void Save_GetOptions(void *);
+extern s32 Save_FlushBank(s32);
+extern void Save_EnsureBankLoaded(s32);
 extern void Save_ResetAndCommitTypedRecord(s32, s32);
 extern s16 D_8009DF74;
 extern s32 D_8009DF40;
@@ -53,10 +53,10 @@ s32 arg2;
   if ((arg0 != 0) || (arg1 != 0))
   {
     main_pool_push_state(0x5F62746C);
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     if (arg0 != 0)
     {
-      func_8005487C(local);
+      Save_GetOptions(local);
       if ((*((u16 *) (((u8 *) local) + 2))) & 1)
       {
         flag = 1;
@@ -64,11 +64,11 @@ s32 arg2;
     }
     if (arg1 != 0)
     {
-      func_80054CC4(arg1, arg2);
+      Save_LoadSuspendRecord(arg1, arg2);
       if (D_8009DF74 != 0)
       {
         Save_ResetAndCommitTypedRecord(0x15, 0);
-        func_80054E48(3);
+        Save_FlushBank(3);
       }
     }
     main_pool_pop_state(0x5F62746C);
@@ -1251,7 +1251,7 @@ extern s16 D_8009DF74; void func_8006CBFC(void) { D_8009DF74 = 1; }
 extern s16 D_8009DF74; void func_8006CC0C(void) { D_8009DF74 = 0; }
 
 extern void _bcopy(void *, void *, s32);
-extern void func_80051D64(s32, s32);
+extern void Save_CommitTypedRecord(s32, s32);
 s32 func_8006CC18(s32 arg0, s32 arg1) {
     s32 result;
     u8 pad[8];
@@ -1285,7 +1285,7 @@ s32 func_8006CC18(s32 arg0, s32 arg1) {
             }
         } while (i != 6);
         func_80054B7C(&packet, buffer, count);
-        func_80051D64(0x15, 0);
+        Save_CommitTypedRecord(0x15, 0);
         Util_Free(buffer);
     }
     return result;

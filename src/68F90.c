@@ -51,7 +51,7 @@ void func_80068390(s32 arg0) {
 }
 extern s32 func_8006A3E0(void);
 extern s32 func_8006A424(void);
-extern void func_80055948(s32);
+extern void Save_EnsureBankLoaded(s32);
 extern void func_8006249C(void *, s32, u8 *);
 s32 func_80068464(u8 *arg0) {
     unk_func_80068464_20 *temp_s0;
@@ -64,12 +64,12 @@ s32 func_80068464(u8 *arg0) {
     if (temp_s0->unk_423 != 0) {
         temp_s0->unk_488 = func_8006A3E0();
         temp_s0->unk_48A = func_8006A424();
-        func_80055948(3);
+        Save_EnsureBankLoaded(3);
         temp_v0 = Deck_Open(0x1A, 0, 0, 1);
         sp24 = temp_v0;
         func_8006249C(temp_s0, 1, temp_v0);
         Deck_Close(sp24);
-        func_80055028();
+        Save_FlushDirtyBanks();
         result = 1;
     }
     return result;

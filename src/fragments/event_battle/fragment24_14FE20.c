@@ -494,7 +494,7 @@ extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern void func_80008624(void);
 extern void func_8004C398(void);
 extern void func_80047610(void);
-extern s32 func_80055948(s32);
+extern s32 Save_EnsureBankLoaded(s32);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern u8 fragment83_ROM_START[], fragment84_ROM_START[];
@@ -529,7 +529,7 @@ u32 func_82B00BE0(u32 arg0, s32 arg1) {
     configuration = func_800082E0(1, 0, 2, 0, 2, 1);
     Font_Init(0x1C, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     GbSave_LoadMainSaveBuffer(0);
     GbSave_LoadMainSaveBuffer(1);
     D_82B0852C = -1;

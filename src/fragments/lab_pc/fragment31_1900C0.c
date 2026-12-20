@@ -11,7 +11,7 @@
 #include "fragment30_globals.h"
 
 
-extern s32 func_80055948(s32);
+extern s32 Save_EnsureBankLoaded(s32);
 extern s32 ResourceManager_LoadTextureFile(s32);
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern s32 func_8004C4B0(s32);
@@ -19,7 +19,7 @@ extern s32 Text_GetString(s32, s32);
 extern s32 Font_ClearItemGroups(s32 *, s32);
 extern s32 Font_SetItemGroups(s32 *, s32);
 extern s32 Font_SetItemGroupAsset(s32, s32, s32, s32);
-extern void func_8005487C(Quad8821CE40 *);
+extern void Save_GetOptions(Quad8821CE40 *);
 extern s32 func_80041C98(s32);
 extern void func_88200020(s32);
 extern void func_800371B4(s32, s32, s32, s32, s32);
@@ -47,7 +47,7 @@ void func_8821CE40(s32 arg0) {
         D_88234560 = 5;
         i = 0;
         do {
-            func_80055948(i + 1);
+            Save_EnsureBankLoaded(i + 1);
             i = i + 1;
         } while (i < 3U);
 
@@ -85,7 +85,7 @@ void func_8821CE40(s32 arg0) {
         ResourceManager_LoadTextureFile(0x37);
         Font_ClearItemGroups((s32 *)&D_8800ED08, 2);
         Font_SetItemGroups((s32 *)&D_8800ED08, 2);
-        func_8005487C(&sp3C);
+        Save_GetOptions(&sp3C);
         if (!(sp3C.flags & 0x100)) {
             ResourceManager_LoadTextureFile(0x143);
             Font_SetItemGroupAsset(0, ResourceManager_GetTexture(0x143, 0), 0, 0);

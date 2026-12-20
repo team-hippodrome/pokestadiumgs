@@ -829,7 +829,7 @@ void func_82E028D0(void) {
 }
 
 /* mkdraft:func_82E0292C begin */
-extern s32 func_80055948(s32);
+extern s32 Save_EnsureBankLoaded(s32);
 extern void func_80055EF0(void *, s32);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern s32 func_8004C4B0(s32);
@@ -843,7 +843,7 @@ s32 func_82E0292C(s32 arg0, s16 *arg1) {
     s32 configuration;
     u8 data[0x20];
 
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     func_80055EF0(data, *arg1 ? 1 : 0);
     if (data[0xD] == 0) {
         D_82E07610 = 1;

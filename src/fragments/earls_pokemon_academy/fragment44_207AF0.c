@@ -152,7 +152,7 @@ s32 func_8AF19BA0(s32 arg0) {
 }
 
 s32 func_8AF19BDC(u8 arg0) {
-    u32 flags = func_8005431C();
+    u32 flags = Save_GetOptionsField01();
 
     switch (arg0) {
         case 187: if (!(flags & 1)) return 0; break;

@@ -139,8 +139,8 @@ s32 func_8AC00334(s16 arg0, s16 arg1) {
 
 extern u8 func_8005453C(s32);
 extern s32 func_800545B4(s32, u8);
-extern void func_80051D64(s32, s32);
-extern s32 func_80054E48(s32);
+extern void Save_CommitTypedRecord(s32, s32);
+extern s32 Save_FlushBank(s32);
 s32 Fragment43_TryGrantCompletionReward(s16 arg0) {
     s32 i;
     s16 mode;
@@ -171,8 +171,8 @@ s32 Fragment43_TryGrantCompletionReward(s16 arg0) {
     case 1: func_800545B4(7, 1); break;
     case 2: func_800545B4(8, 1); break;
     }
-    func_80051D64(19, 0);
-    func_80054E48(3);
+    Save_CommitTypedRecord(19, 0);
+    Save_FlushBank(3);
     return 1;
     }
     return 0;

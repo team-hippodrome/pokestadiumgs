@@ -57,7 +57,7 @@ void func_8160A384(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_80055B14(buffer, arg2);
     func_800535D4(0x10, arg2, (u8 *)arg0 + 0x11, (u8 *)arg0 + 0x11,
                   *(u16 *)((u8 *)arg0 + 0x4D90));
-    func_80051D64(0x10, arg2);
+    Save_CommitTypedRecord(0x10, arg2);
 }
 
 /* mkdraft:func_8160A438 begin */
@@ -173,10 +173,10 @@ s32 func_8160A780(s32 arg0, s32 slot) {
             func_80055A9C(buffer, i + 1);
         }
         func_80055B14(buffer, i);
-        func_80051D64(0x10, i);
+        Save_CommitTypedRecord(0x10, i);
     }
     if (removed) {
-        func_80055028();
+        Save_FlushDirtyBanks();
     }
     return removed;
 }

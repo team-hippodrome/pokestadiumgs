@@ -181,8 +181,8 @@ void RecordSelection_LoadLevelMatchedParties(u8 *context) {
 
 // Each side's 1,064-byte descriptor starts with its member count and owner bytes.
 extern void func_80055F6C(void *, s32);
-extern void func_80051D64(s32, s32);
-extern s32 func_80054E48(s32);
+extern void Save_CommitTypedRecord(s32, s32);
+extern s32 Save_FlushBank(s32);
 extern void func_84302148(void *, u8, s32);
 extern void _bzero(void *, s32);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
@@ -224,8 +224,8 @@ void RecordSelection_InitializePartyRecords(u8 *context, s32 enabled, s32 suppre
                         if (D_826163A0[history_index + 16] < 250) {
                             D_826163A0[history_index + 16]++;
                             func_80055F6C(D_826163A0, D_82615344);
-                            func_80051D64(20, 0);
-                            func_80054E48(3);
+                            Save_CommitTypedRecord(20, 0);
+                            Save_FlushBank(3);
                             state = *(u8 **)context;
                         }
                     }

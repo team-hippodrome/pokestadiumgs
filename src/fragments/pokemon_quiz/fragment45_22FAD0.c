@@ -1190,8 +1190,8 @@ s32 func_8AB0D08C(s32 arg0) {
 /* mkdraft:func_8AB0D08C end */
 
 /* mkdraft:func_8AB0D20C begin */
-extern s32 func_80051D64(s32, s32);
-extern s32 func_80054E48(s32);
+extern s32 Save_CommitTypedRecord(s32, s32);
+extern s32 Save_FlushBank(s32);
 extern s32 func_8AB007E0(void);
 extern s32 func_8AB00618(void);
 
@@ -1207,8 +1207,8 @@ s32 func_8AB0D20C(s32 arg0) {
     case 0:
         selection = D_8AB11D0C[2] - 1;
         (*timer) = 0, func_800546E0(selection, D_8AB12CB3[D_8AB13F2C * 0x94]);
-        func_80051D64(0x13, 0);
-        func_80054E48(3);
+        Save_CommitTypedRecord(0x13, 0);
+        Save_FlushBank(3);
         Text_FormatString(D_8AB126A8, 0x100, 0x39, 7);
         *(u16 *)((u8 *)D_8AB11D00 + 2) = *(u16 *)((u8 *)D_8AB11D00 + 2) | 1;
         func_8AB007E0();

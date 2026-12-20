@@ -1024,7 +1024,7 @@ extern s16 D_88B05F6C;
 extern s16 D_88B05F6E;
 extern void GbSave_LoadMainSaveBuffer(s32);
 extern void GbSave_LoadMailAndGiftBlock(s32);
-extern void func_80055948(s32);
+extern void Save_EnsureBankLoaded(s32);
 extern s32 GbSave_GetTrainerId(s32);
 extern s32 func_8005D92C(s32);
 extern void GbSave_GetPlayerName(s32, u8 *);
@@ -1054,7 +1054,7 @@ void func_88B03B78(s32 arg0)
   func_80057908(arg0 & 0xFF);
   GbSave_LoadMainSaveBuffer(arg0);
   GbSave_LoadMailAndGiftBlock(arg0);
-  func_80055948(3);
+  Save_EnsureBankLoaded(3);
   D_88B05F60 = Util_Malloc(0x470);
   D_88006868 = (s8) arg0;
   *((s16 *) (((u8 *) (&D_88006868)) + 2)) = GbSave_GetTrainerId(D_88006868);

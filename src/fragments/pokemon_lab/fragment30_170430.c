@@ -20,7 +20,7 @@ extern void GbSave_SetMysteryGiftItem(s32, s32);
 extern s32 GbSave_CommitAll(s32);
 extern void GbSave_RequirePakPresent(s32);
 extern void GbTower_StartPortSession(s8);
-extern void func_80054E48(s32);
+extern void Save_FlushBank(s32);
 
 s32 func_88102F60(void) {
     s32 result;
@@ -40,7 +40,7 @@ s32 func_88102F60(void) {
     if ((D_88104E90->unk_CC != 0) &&
         (D_88104E90->unk_2C == 2)) {
         func_80052ECC(3);
-        func_80054E48(3);
+        Save_FlushBank(3);
     }
     if (result != 0) {
         func_881000B8();

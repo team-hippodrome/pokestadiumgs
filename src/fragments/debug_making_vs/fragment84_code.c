@@ -336,8 +336,8 @@ void _bcopy(s32 *, s32, s32);
 
 M2C_UNK Deck_WriteEntries(u32 *, M2C_UNK, s32);     /* extern */
 M2C_UNK Dma_CopyChunks(u32 *, M2C_UNK, M2C_UNK);    /* extern */
-M2C_UNK func_80054E48(M2C_UNK);                     /* extern */
-M2C_UNK func_80055948(M2C_UNK);                     /* extern */
+M2C_UNK Save_FlushBank(M2C_UNK);                     /* extern */
+M2C_UNK Save_EnsureBankLoaded(M2C_UNK);                     /* extern */
 s32 Deck_Open(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK Deck_Close(s32);                         /* extern */
 extern M2C_UNK D_8FC0C2E5;
@@ -358,12 +358,12 @@ void func_8FC01068(void) {
         func_8FC00FF8(&D_8FC0C644, D_8FC07598);
         func_8FC00F88();
         Dma_CopyChunks(&D_8FC0C2D8, 0x03FEF000, 0x03FEF490);
-        func_80055948(3);
+        Save_EnsureBankLoaded(3);
         temp_v0 = Deck_Open(0x19, 0, 0, 1);
         sp1C = temp_v0;
         Deck_WriteEntries(&D_8FC0C2D8, 1, temp_v0);
         Deck_Close(sp1C);
-        func_80054E48(3);
+        Save_FlushBank(3);
         func_800226C0(2);
         return;
     }

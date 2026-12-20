@@ -838,8 +838,8 @@ extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80055EF0(void *, s32);
 extern void func_80055F6C(void *, s32);
-extern void func_80051D64(s32, s32);
-extern void func_80055028(void);
+extern void Save_CommitTypedRecord(s32, s32);
+extern void Save_FlushDirtyBanks(void);
 extern void func_80021ED8(s32);
 
 void func_829051AC(void) {
@@ -908,8 +908,8 @@ void func_829051AC(void) {
     } else {
         func_80055F6C(&D_82919C20, 0);
     }
-    func_80051D64(0x14, 0);
-    func_80055028();
+    Save_CommitTypedRecord(0x14, 0);
+    Save_FlushDirtyBanks();
     func_80021ED8(0x46);
 }
 /* mkdraft:func_829051AC end */
@@ -944,7 +944,7 @@ void func_82905488(void) {
 /* mkdraft:func_829054F8 begin */
 extern s32 ModelLibrary_Load(s32);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
-extern s32 func_80055948(s32);
+extern s32 Save_EnsureBankLoaded(s32);
 extern void ModelRenderer_InitDisplayRoots(void);
 
 void func_829054F8(void) {
@@ -994,7 +994,7 @@ void func_829054F8(void) {
     func_82903444();
     ModelRenderer_InitDisplayRoots();
     func_8290379C(&D_82918990);
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
 }
 /* mkdraft:func_829054F8 end */
 

@@ -425,7 +425,7 @@ void AreaSelect_MobileFlashNodeCb(s32 arg0) {
 
 // Clears the scene record, then stores arg0 and arg1/arg2. +0x10 stays zero when
 // both arg1 and arg2 are set.
-/* Clears the 0x18-byte scene header, stores initial area index, Mobile Stadium visibility/flash flags (both 0 in US), and loads the suspended-battle save header via func_80054CC4. */
+/* Clears the 0x18-byte scene header, stores initial area index, Mobile Stadium visibility/flash flags (both 0 in US), and loads the suspended-battle save header via Save_LoadSuspendRecord. */
 void AreaSelect_InitSceneState(s32 arg0, s32 arg1, s32 arg2) {
     /* The 0x18-byte scene record at 0x8220EB80 that this function clears; the other
      * functions reach its fields through sSceneFlags, sPromptTextNode and sMobileStadiumVisible.
@@ -443,7 +443,7 @@ void AreaSelect_InitSceneState(s32 arg0, s32 arg1, s32 arg2) {
     if ((arg1 != 0) && (arg2 != 0)) {
         sMobileUnlockFlags.unk_00 = 0;
     }
-    func_80054CC4((u8 *)sSceneContext->unk_20 + 8, NULL);
+    Save_LoadSuspendRecord((u8 *)sSceneContext->unk_20 + 8, NULL);
 }
 
 

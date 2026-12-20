@@ -310,7 +310,7 @@ extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-extern void func_80055948(s32);
+extern void Save_EnsureBankLoaded(s32);
 extern void func_80047610(void);
 
 extern void func_800355E4(s32);
@@ -329,7 +329,7 @@ void func_82504628(s32 arg0, u8 *arg1) {
     config = func_800082E0(1, 0, 2, 0, 2, 1);
     Font_Init(28, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     func_82502854(state);
     func_80008514(config);
     StageLoader_WaitForRetrace();

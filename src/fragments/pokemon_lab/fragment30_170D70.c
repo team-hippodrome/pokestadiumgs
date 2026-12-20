@@ -96,7 +96,7 @@ void func_881038A0(void) {
 
 /* mkdraft:func_88103A64 begin */
 // Transfer Pak check for the GB Tower screen. While the session flag unk_168 is set it reruns the
-// func_80052ECC/func_80054E48 setup for entry 3, or for entries 1 and 2 when unk_44 selects the
+// func_80052ECC/Save_FlushBank setup for entry 3, or for entries 1 and 2 when unk_44 selects the
 // second list; otherwise it reads the pak status of port D_88006868, requires the pak to stay
 // inserted and calls func_8005ADD8 when the status is nonzero. Returns the status (1 when the
 // unk_44 == 2 path runs); a zero result clears unk_168 so the screen returns to the pak prompt.
@@ -104,7 +104,7 @@ void func_881038A0(void) {
 extern s32 GbSave_CommitAll(s32);
 extern void GbSave_RequirePakPresent(s32);
 extern void func_8005ADD8(s32);
-extern s32 func_80054E48(s32);
+extern s32 Save_FlushBank(s32);
 
 
 s32 func_88103A64(void) {
@@ -117,13 +117,13 @@ s32 func_88103A64(void) {
         func_88A0057C();
         func_80054A24(D_88104EA0->selected, 0);
         func_80052ECC(3);
-        func_80054E48(3);
+        Save_FlushBank(3);
     }
     if (D_88104EA0->unk_44 == 2) {
         if (D_88104EA0->unk_168 != 0) {
             for (i = 0; i < 2; i++) {
                 func_80052ECC(i + 1);
-                func_80054E48(i + 1);
+                Save_FlushBank(i + 1);
             }
         }
     } else {

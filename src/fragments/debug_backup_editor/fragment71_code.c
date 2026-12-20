@@ -12,7 +12,7 @@
 #include "controller.h"
 
 
-extern void func_8005487C(void *);
+extern void Save_GetOptions(void *);
 void func_8F300020(void) {
     *(s16 *)D_8F300F20 = 0;
     *(s16 *)(D_8F300F20 + 2) = 0;
@@ -23,7 +23,7 @@ void func_8F300020(void) {
     *(s32 *)D_8F300E10 = 0;
     *(s32 *)D_8F300E14 = 0;
     func_80054210(D_8F300F28);
-    func_8005487C(D_8F300F30);
+    Save_GetOptions(D_8F300F30);
     func_8005493C(D_8F300F40);
     func_80055EF0(D_8F300F48, 0);
     func_80055EF0(D_8F300F60, 1);
@@ -158,7 +158,7 @@ void func_8F300770(void) {
 }
 
 
-extern void func_80051D64(s32, s32);
+extern void Save_CommitTypedRecord(s32, s32);
 
 // Bits 0x800/0x400 of the halfword at D_80087200 + 0xC move the cursor D_8F300E10
 // over items 0-13; in the halfword at D_80087200 + 8, bit 1 switches between the two
@@ -279,11 +279,11 @@ s32 func_8F3007B0(void) {
         }
     } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
         func_80054248(D_8F300F28);
-        func_800548C4(D_8F300F30);
+        Save_SetOptions(D_8F300F30);
         func_80054974(D_8F300F40);
         func_80055F6C(D_8F300F48, 0);
         func_80055F6C(D_8F300F60, 1);
-        func_80051D64(20, 0);
+        Save_CommitTypedRecord(20, 0);
         result = 1;
     }
     return result;
@@ -436,7 +436,7 @@ s32 fragment71_main(s32 arg0, s32 arg1) {
     func_80008514(sp24);
     func_8F300CAC();
     func_80008574();
-    func_80055028();
+    Save_FlushDirtyBanks();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

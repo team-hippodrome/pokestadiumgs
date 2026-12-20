@@ -1368,7 +1368,7 @@ s32 func_83402FE8(s32 arg0) {
 }
 /* mkdraft:func_83402FE8 end */
 
-extern void func_80055948(s32);
+extern void Save_EnsureBankLoaded(s32);
 extern void func_80054A24(s32, s32);
 extern void func_800086A4(s32);
 extern void StageContext_SetClearColor(s32);
@@ -1380,7 +1380,7 @@ void func_834034CC(void) {
     s32 var_s1;
     var_s0 = 1;
     var_s1 = 1;
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     if (D_834047F0 == 0x53) {
         var_s1 = 0;
     }
@@ -1412,10 +1412,10 @@ s32 func_8004C398(void);                        /* extern */
 s32 func_8004C4B0(s32);                         /* extern */
 s32 ResourceManager_LoadTextureFile(s32);                         /* extern */
 s32 ResourceManager_LoadImage(s32);                         /* extern */
-void func_80051D64(s32, s32);                   /* extern */
-void func_8005487C(void *);                     /* extern */
-void func_800548C4(void *);                     /* extern */
-s32 func_80055028(void);                        /* extern */
+void Save_CommitTypedRecord(s32, s32);                   /* extern */
+void Save_GetOptions(void *);                     /* extern */
+void Save_SetOptions(void *);                     /* extern */
+s32 Save_FlushDirtyBanks(void);                        /* extern */
 void func_80055EF0(void *, s32);                /* extern */
 void func_80055F6C(void *, s32);                /* extern */
 s32 func_87F0DBE0(u8 *, s32);                   /* extern */
@@ -1430,8 +1430,8 @@ s32 func_83403560(s32 arg0, s16 *arg1) {
     s32 sp48;
     u8 sp30[0x18];  /* 0x18-byte per-player record copied from func_80051138(0) + mode*0x18 + 0x1C by
                        func_80055EF0 and written back by func_80055F6C. */
-    u8 sp20[0x10];  /* 0x10-byte quad copied from func_80051138(0) + 4 by func_8005487C and written
-                       back by func_800548C4. */
+    u8 sp20[0x10];  /* 0x10-byte quad copied from func_80051138(0) + 4 by Save_GetOptions and written
+                       back by Save_SetOptions. */
 
     if (func_80001FF0() == 0x3C) {
         D_83403C7C = 0x1E;
@@ -1468,12 +1468,12 @@ s32 func_83403560(s32 arg0, s16 *arg1) {
     sp30[0xD] = 1;
     func_80055F6C(sp30, sp48);
     if (*D_8340416C == 0) {
-        func_8005487C(sp20);
+        Save_GetOptions(sp20);
         *(u16 *)(sp20 + 2) |= 1;
-        func_800548C4(sp20);
+        Save_SetOptions(sp20);
     }
-    func_80051D64(0x14, 0);
-    func_80055028();
+    Save_CommitTypedRecord(0x14, 0);
+    Save_FlushDirtyBanks();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

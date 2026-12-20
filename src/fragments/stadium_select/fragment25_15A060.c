@@ -115,13 +115,13 @@ s32 func_82100514(s32 arg0, s16 *arg1, u8 *arg2) {
     return 0;
 }
 
-extern void func_8005487C(void *);
+extern void Save_GetOptions(void *);
 extern void func_80055EF0(void *, s32);
 extern void func_80054210(void *);
 // Loads the options from the save data.
 void func_82100658(void *arg0) {
     s32 flag;
-    func_8005487C((u8 *)arg0 + 0x20);
+    Save_GetOptions((u8 *)arg0 + 0x20);
     if ((*(u16 *)((u8 *)arg0 + 0x22) & 1) != 0) flag = 1;
     else flag = 0;
     func_80055EF0((u8 *)arg0 + 8, flag);
@@ -218,8 +218,8 @@ void func_82100A40(void *arg0) {
 
         func_80055F6C((u8 *)arg0 + 0x78, flag);
         func_80054248((u8 *)arg0 + 0x70);
-        func_80051D64(20, 0);
-        func_80055028();
+        Save_CommitTypedRecord(20, 0);
+        Save_FlushDirtyBanks();
         *(Block30 *)((u8 *)arg0 + 0x40) = *(Block30 *)((u8 *)arg0 + 0x70);
     }
 }
@@ -591,7 +591,7 @@ extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern void func_80008514(s32 arg0);
 extern void func_800086A4(s32 frames);
 extern u8 *Font_Init(s32 flags, s32 side);
-extern s32 func_80055948(s32 arg0);
+extern s32 Save_EnsureBankLoaded(s32 arg0);
 extern void func_80057944(u8 arg0);
 extern void main_pool_push_state(s32);
 extern s32 func_82101E70(u8 *, s32, s32, s32, f32, f32, f32, f32, f32, f32);
@@ -608,7 +608,7 @@ void func_8210144C(u8 *arg0, s32 arg1) {
 
     _bzero(arg0, 0xA0);
     *(s32 *) (arg0 + 0x24) = 0;
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     func_821008BC(arg0);
     temp_v1 = *(u8 *) (arg0 + 0x3C);
     if ((temp_v1 == 1) || (temp_v1 == 2)) {

@@ -354,10 +354,10 @@ loop:
 
 /* mkdraft:func_82801510 begin */
 extern void _bzero(void *, s32);
-extern s32 func_80055948(s32);
+extern s32 Save_EnsureBankLoaded(s32);
 void func_82801278(u8 *arg0, s32 arg1);
 
-// Mode bits of the word at arg0+0x0: 0x20000 gates the func_80055948/func_80054210
+// Mode bits of the word at arg0+0x0: 0x20000 gates the Save_EnsureBankLoaded/func_80054210
 // setup, 0x20000000 gates the func_828014AC slot scan, and 0x200000 suppresses the
 // func_80057908 branch for the slot named by arg2. func_82800020 passes state+0xC
 // as arg0 and a word read from the sprite parameter block as arg3.
@@ -391,7 +391,7 @@ void func_82801510(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         *(s32 *)(arg0 + 0x10) = arg2;
     }
     if (*(s32 *)arg0 & 0x20000) {
-        func_80055948(3);
+        Save_EnsureBankLoaded(3);
         func_80054210(arg0 + 0x4C);
         *(s32 *)(arg0 + 0x84) = (arg0[0x4E] & 1) != 0;
     }
@@ -891,8 +891,8 @@ s32 func_8280276C(u8 *arg0) {
     return *(s32 *)(arg0 + 0x10);
 }
 
-extern void func_80051D64(s32, s32);
-extern void func_80054E48(s32);
+extern void Save_CommitTypedRecord(s32, s32);
+extern void Save_FlushBank(s32);
 void func_828027C0(u8 *arg0) {
     if ((*(s32 *)arg0 << 14) >= 0) {
         return;
@@ -903,6 +903,6 @@ void func_828027C0(u8 *arg0) {
         arg0[0x4E] &= 0xFFFE;
     }
     func_80054248(arg0 + 0x4C);
-    func_80051D64(0x14, 0);
-    func_80054E48(3);
+    Save_CommitTypedRecord(0x14, 0);
+    Save_FlushBank(3);
 }

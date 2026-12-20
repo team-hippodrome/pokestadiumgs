@@ -1080,15 +1080,15 @@ void func_8AF01FFC(void) {
 /* mkdraft:func_8AF02208 begin */
 extern void func_8AC00FEC(void);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-extern s32 func_80055948(s32);
-extern void func_8005487C();
+extern s32 Save_EnsureBankLoaded(s32);
+extern void Save_GetOptions();
 extern u8 *BinArchive_Open(u8 *, u8 *, s32, s32);
 extern s32 func_8004C4B0(s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern void func_80008514(s32);
 extern void func_80008574(void);
-extern s32 func_80051D64(s32, s32);
-extern s32 func_80054E48(s32);
+extern s32 Save_CommitTypedRecord(s32, s32);
+extern s32 Save_FlushBank(s32);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 
@@ -1106,8 +1106,8 @@ s32 func_8AF02208(s32 arg0, s32 arg1) {
     Gfx_InitDisplayListBuffers(0x14000, 0);
     configuration = func_800082E0(1, 0, 2, 0, 2, 1);
     ResourceManager_Init(0x15F);
-    func_80055948(3);
-    func_8005487C(D_8AF2BE88);
+    Save_EnsureBankLoaded(3);
+    Save_GetOptions(D_8AF2BE88);
     ResourceManager_LoadTextureFile(0x1B);
     ResourceManager_LoadTextureFile(0xA6);
     D_8AF2BF20 = ResourceManager_GetTexture(0xA6, 0);
@@ -1126,8 +1126,8 @@ s32 func_8AF02208(s32 arg0, s32 arg1) {
     func_80008514(configuration);
     func_8AF01EAC();
     func_80008574();
-    func_80051D64(0x13, 0);
-    func_80054E48(3);
+    Save_CommitTypedRecord(0x13, 0);
+    Save_FlushBank(3);
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

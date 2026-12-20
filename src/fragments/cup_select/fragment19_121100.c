@@ -1677,7 +1677,7 @@ s32 func_82303B5C(void) {
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, s32, s32);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern void func_80055948(s32);
+extern void Save_EnsureBankLoaded(s32);
 extern void func_80008624(void);
 extern u8 D_1000000;
 extern u8 D_446E30;
@@ -1700,7 +1700,7 @@ void func_82303B94(s32 arg0, s8 *arg1) {
     main_pool_push_state(0x4350534C);
     Font_Init(0x1C, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     var_a1 = 0;
     // FAKE: the redundant else arm keeps the two-arm block uopt folds into beqz/b/li (plain ``if (x) var_a1 = 1;'' gives no branch); 300 without
     if (*(s16 *) D_82305A70 != 0) {

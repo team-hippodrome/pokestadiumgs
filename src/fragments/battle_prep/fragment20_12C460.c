@@ -5803,7 +5803,7 @@ void func_82612BD0(void *arg0) {
 extern void func_800226C0(s32);
 extern s32 func_82604390(s32);
 extern s32 func_82610D14(void);
-extern s32 func_80054E10(void *);
+extern s32 Save_SuspendHeaderIsValid(void *);
 extern void func_8006CC18(s32, s32);
 
 void func_82612E1C(u8 *arg0) {
@@ -5863,7 +5863,7 @@ void func_82612E1C(u8 *arg0) {
                 *(s16 *)(arg0 + 6) = 0;
                 *(s32 *)(*(u8 **)(arg0 + 0x110) + 0x9C) = func_82604390(*(u16 *)(elem + 6));
                 if (*(s32 *)(*(u8 **)(arg0 + 0x110) + 0x9C) == 7) {
-                    if (func_80054E10(*(u8 **)(arg0 + 0x110) + 0x900) == 0) {
+                    if (Save_SuspendHeaderIsValid(*(u8 **)(arg0 + 0x110) + 0x900) == 0) {
                         if (*(s16 *)(elem + 2) != 0) {
                             if (*(s16 *)(player + 0x8C) > 0) {
                                 (*(s16 *)(player + 0x8C))--;
@@ -5924,7 +5924,7 @@ void func_826131A4(u8 *arg0) {
     }
     if ((*(s16 *)(arg0 + 6) >= D_826157B0) && (done != 0)) {
         if (*(s32 *)(*(u8 **)(arg0 + 0x110) + 0x9C) == 7) {
-            if (func_80054E10(*(u8 **)(arg0 + 0x110) + 0x900) != 0) {
+            if (Save_SuspendHeaderIsValid(*(u8 **)(arg0 + 0x110) + 0x900) != 0) {
                 ready = 1;
             } else {
                 ready = 0;

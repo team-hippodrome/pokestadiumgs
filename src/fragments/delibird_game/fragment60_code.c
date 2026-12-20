@@ -201,7 +201,7 @@ extern u8 *D_86A464B8;
 extern Color_RGBA8_u32 D_86A464C0[6];
 extern s32 main_pool_get_available(void);
 extern s32 func_80001FF0(void);
-extern void func_80055948(s32);
+extern void Save_EnsureBankLoaded(s32);
 extern void func_8005493C(u16 *);
 extern void func_87F0C650(u8 *);
 extern void func_87F0C694(u8 *, s32);
@@ -260,7 +260,7 @@ void func_86A004B4(void) {
         D_86A45AC8 = 20.099998f;
         D_86A45ACC = 11.099999f;
     }
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     func_8005493C(sp68);
     if (sp68[0] & 1) {
         D_86A45AC0 = 1;

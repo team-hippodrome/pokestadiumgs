@@ -708,17 +708,17 @@ s32 func_8AF223C8(void) {
 }
 /* mkdraft:func_8AF223C8 end */
 
-extern void func_80051D64(s32, s32);
+extern void Save_CommitTypedRecord(s32, s32);
 extern void func_800545B4(u8, s32);
-extern void func_80054E48(s32);
+extern void Save_FlushBank(s32);
 s32 func_8AF223C8();
 
 void func_8AF22594(void) {
     if (func_8AF223C8() >= D_8AF3A19C) {
         D_8AF3A144 = func_8005453C(*D_8AF2BDD8);
         func_800545B4(*D_8AF2BDD8, 1);
-        func_80051D64(0x13, 0);
-        func_80054E48(3);
+        Save_CommitTypedRecord(0x13, 0);
+        Save_FlushBank(3);
     }
 }
 
@@ -1078,8 +1078,8 @@ void func_8AF233B4(void) {
                 D_8AF3A14C = slot;
             }
             func_80054488(slot, ((u8 *)&D_8AF3A174)[1]);
-            func_80051D64(19, 0);
-            func_80054E48(3);
+            Save_CommitTypedRecord(19, 0);
+            Save_FlushBank(3);
         }
     } else if (D_8AF2BA6E == 1) {
         // Unreachable: the preceding test already took every D_8AF2BA6E == 1 path.

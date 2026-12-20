@@ -944,7 +944,7 @@ void func_8FB02108(unk_func_8FB02108 *state) {
 }
 
 extern void func_80051864(s32, s32);
-extern void func_80051D64(s32, s32);
+extern void Save_CommitTypedRecord(s32, s32);
 // _bzero comes from global.h (include/229E0.h).
 
 // Shapes this function needs to compile to the retail code:
@@ -1003,16 +1003,16 @@ void func_8FB021F8(unk_func_8FB02108 *state) {
             }
             func_80055B14(&buffer, slot);
             func_800535D4(0x10, slot, msg, msg, *(u16 *)(base + 0x58));
-            func_80051D64(0x10, slot);
+            Save_CommitTypedRecord(0x10, slot);
             slot++;
         }
     }
     for (; slot < 10; slot++) {
         _bzero(&blank, 0x180);
         func_80055B14(&blank, slot);
-        func_80051D64(0x10, slot);
+        Save_CommitTypedRecord(0x10, slot);
     }
-    func_80055028();
+    Save_FlushDirtyBanks();
 }
 
 extern s32 func_8006B7FC(s32);
@@ -1071,7 +1071,7 @@ void Fragment9_UpdateSelectionPointers(void *state) {
 // Font_PrintfAligned; func_8FB029B4 dispatches on mode and func_8FB032C4 runs until mode is 2.
 //@src/fragments/9/fragment9_code.c
 
-extern void func_80055948(s32);
+extern void Save_EnsureBankLoaded(s32);
 // Loads the image of each of the six entries (func_8FB02454) and whether its message
 // state has bit 31 of its flags clear (func_8FB02494), then resets the selection.
 void func_8FB02560(unk_D_8FB03DF8 *state) {
@@ -1085,8 +1085,8 @@ void func_8FB02560(unk_D_8FB03DF8 *state) {
     state->unk_38 = 0;
     state->index = 0;
     state->mode = 0;
-    func_80055948(0);
-    func_80055948(1);
+    Save_EnsureBankLoaded(0);
+    Save_EnsureBankLoaded(1);
     func_80055A74(state->index);
     func_80055BF8();
     Fragment9_UpdateSelectionPointers(state);

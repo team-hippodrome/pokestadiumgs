@@ -219,16 +219,16 @@ void AreaSelect_UpdateSuspendPanelSlideOut(void *arg0) {
 /* mkdraft:AreaSelect_UpdateSuspendPanelSlideOut end */
 
 /* mkdraft:AreaSelect_InitSuspendPrompt begin */
-s32 func_80054E10(void);
+s32 Save_SuspendHeaderIsValid(void);
 
 
-/* Checks if valid suspend data exists via func_80054E10 (relying on $a0 quirk), resets prompt state/result, initializes both panels, and preloads texture banks 82, 81, 285, 121 and message bank 18. */
+/* Checks if valid suspend data exists via Save_SuspendHeaderIsValid (relying on $a0 quirk), resets prompt state/result, initializes both panels, and preloads texture banks 82, 81, 285, 121 and message bank 18. */
 void AreaSelect_InitSuspendPrompt(s32 arg0) {
     u8 *panel;
     AreaSelectSuspendPromptHeader *state = &sSuspendPromptState;
     s32 index;
 
-    if (func_80054E10() != 0) {
+    if (Save_SuspendHeaderIsValid() != 0) {
         sSuspendPrompt = 1;
     } else {
         sSuspendPrompt = 0;

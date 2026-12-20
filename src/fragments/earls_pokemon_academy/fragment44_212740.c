@@ -42,8 +42,8 @@ void func_8AF24508(s16 arg0) {
 extern u8 func_80054794(void);
 extern s32 func_8AC004E0(s16);
 extern void func_800547F4(s32);
-extern void func_80051D64(s32, s32);
-extern void func_80054E48(s32);
+extern void Save_CommitTypedRecord(s32, s32);
+extern void Save_FlushBank(s32);
 void func_8AF2458C(void) {
     s16 i;
     s32 bit;
@@ -56,8 +56,8 @@ void func_8AF2458C(void) {
         bit = (1 << i) & 0xFF;
         if (!(flags & bit) && (func_8AC004E0(i) != 0)) {
             func_800547F4((flags | bit) & 0xFF);
-            func_80051D64(0x13, 0);
-            func_80054E48(3);
+            Save_CommitTypedRecord(0x13, 0);
+            Save_FlushBank(3);
         }
         i++;
     } while (i < 3);
@@ -621,8 +621,8 @@ void func_8AF25EA0(void) {
     (*(s16 *)((u8 *)(D_8AF3A3C0) + (0x32))) = 0x4B;
     if (D_8AF3A6E6 >= 0x15) {
         func_800547F4(D_8AF3A660);
-        func_80051D64(0x13, 0);
-        func_80054E48(3);
+        Save_CommitTypedRecord(0x13, 0);
+        Save_FlushBank(3);
         func_8AF24628();
         D_8AF3A662 = 3;
         func_8AF25F40(0);

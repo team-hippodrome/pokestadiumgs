@@ -477,7 +477,7 @@ extern u32 D_88B05F64;
 extern u16 D_88B05F6C;
 extern u16 D_88B05F6E;
 extern void func_80052ECC(s32 arg0);
-extern void func_80054E48(s32 arg0);
+extern void Save_FlushBank(s32 arg0);
 extern s32 GbSave_CommitAll(s8 arg0);
 extern void GbSave_RequirePakPresent(s8 arg0);
 
@@ -499,7 +499,7 @@ s32 func_88B0552C(u16 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg2 != 0) {
         func_88B04FB0(arg0);
         func_80052ECC(3);
-        func_80054E48(3);
+        Save_FlushBank(3);
     } else {
         if (arg3 != 0) {
             D_88B069F4 = 0;
@@ -512,7 +512,7 @@ s32 func_88B0552C(u16 arg0, s32 arg1, s32 arg2, s32 arg3) {
             func_88B04420(D_88B05F6E);
             func_88B05494(D_88B05F6E);
             func_80052ECC(3);
-            func_80054E48(3);
+            Save_FlushBank(3);
         }
         result = GbSave_CommitAll((s8)*(u8 *)&D_88006868);
         if (arg3 == 0) {

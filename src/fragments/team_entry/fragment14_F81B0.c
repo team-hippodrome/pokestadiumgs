@@ -284,7 +284,7 @@ extern void func_80041E2C(void);
 extern s32 func_80041C98(s32);
 extern s32 ModelPreview_Create(s32, s32, s32);
 extern s32 Icon_LoadForPokemon(u8 *, s32, u8 *);
-extern s32 func_80055948(s32);
+extern s32 Save_EnsureBankLoaded(s32);
 extern s32 func_80055A74(s32);
 extern void func_80055BF8(void);
 extern u8 func_8005D8CC(s32);
@@ -336,8 +336,8 @@ void func_81300830(void *arg0, void *arg1, void *arg2, s32 arg3) {
     *(u8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x955) = 0;
     func_800060F4(8, 2);
     if (*(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x944) >= 0) {
-        func_80055948(0);
-        func_80055948(1);
+        Save_EnsureBankLoaded(0);
+        Save_EnsureBankLoaded(1);
         func_80055A74(*(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x944));
         func_80055BF8();
     }
@@ -1033,7 +1033,7 @@ s32 func_813022D8(void *arg0) {
 
 extern void func_8160A270(void *);
 extern void func_8160A384(void *, s32, s32, s32);
-extern void func_80055028(void);
+extern void Save_FlushDirtyBanks(void);
 // Stores the party panel arg1 as a new team in the selected box, if it has room.
 s32 func_813022F4(void *arg0, void *arg1) {
     typedef struct {
@@ -1049,7 +1049,7 @@ s32 func_813022F4(void *arg0, void *arg1) {
             value = *(s8 *)((u8 *)(*(void **)((u8 *)arg0 + 0x1A148)) + 0x944);
             func_8160A384(arg1, value, sp1C, *(s32 *)((u8 *)arg0 + 0x1A168));
             ((State *)arg0)->status = 1;
-            func_80055028();
+            Save_FlushDirtyBanks();
             return 1;
         }
     }
