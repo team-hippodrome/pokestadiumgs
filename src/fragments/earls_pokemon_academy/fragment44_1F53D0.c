@@ -23,7 +23,7 @@ s32 func_8AF07180(void) {
 void func_8AF071A8(void) {
     Font_ResetDrawState();
     Font_SetActive(0x10, 0);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_Printf(0xFA, 0x32, &D_8AF28ED0);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }

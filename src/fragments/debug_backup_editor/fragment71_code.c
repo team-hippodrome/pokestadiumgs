@@ -55,22 +55,22 @@ void func_8F3000E8(void) {
 
     Font_ResetDrawState();
     Font_EnableTwoCycleTexturing();
-    func_8004972C(0, 0, 0xFF, 0xFF);
+    Font_SetEnvColor(0, 0, 0xFF, 0xFF);
     Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetActive(8, 0);
     Font_PrintfAligned(0x140, 0x28, 1, Text_GetString(0x42, 0x4B));
     Font_PrintfAligned(0x3C, 0x3C, 0, Text_GetString(0x42, 0x5C));
     Font_DisableTwoCycleTexturing();
     Font_SetActive(4, 0);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_PrintfAligned(0x140, 0x64, 0, Text_GetString(0x42, D_8F300EAC[*(s32 *)D_8F300E14]));
     i = 0;
     do {
         record = D_8F300F48 + *(s32 *)D_8F300E14 * 0x18;
         if (i == *(s32 *)D_8F300E10) {
-            func_8004972C(0xFF, 0xFF, 0, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
         } else {
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         }
         switch (i) {
         case 0:
@@ -146,7 +146,7 @@ void func_8F3000E8(void) {
         }
         i += 1;
     } while (i != 0xE);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 /* mkdraft:func_8F3000E8 end */
 

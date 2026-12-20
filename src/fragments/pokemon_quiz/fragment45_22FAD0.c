@@ -20,7 +20,7 @@ extern void _bzero(void *, s32);
 const char D_8AB11A80[] = "\n";
 
 extern s32 UiScript_Load(s32);
-extern void UiScript_CheckResources(s32, s32);
+extern void UiScript_LoadResources(s32, s32);
 extern s32 func_80040E80(s32, void *);
 extern void *func_8AC06D8C();
 extern void func_8AB01378(s32, void *, s16);
@@ -90,7 +90,7 @@ void *func_8AB0A950(void) {
         slot += 0x94;
     }
     temp_v0 = UiScript_Load(0xE1);
-    UiScript_CheckResources(temp_v0, 0);
+    UiScript_LoadResources(temp_v0, 0);
     temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
     D_8AB16CF0 = UiScript_Build(temp_v0_2, temp_v0);
     D_8AB16F78 = func_80040E80(temp_v0_2, &D_8AB112A4);
@@ -1167,7 +1167,7 @@ s32 func_8AB0D08C(s32 arg0) {
         Text_FormatString(D_8AB126A8, 0x100, 0x39, 4);
         *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
         Audio_PlayMusic(0x37);
-        Audio_PlaySoundWithKind(0xCA0F, 0x24);
+        Audio_PlaySoundWithDuration(0xCA0F, 0x24);
         D_8AB126A0 = 0;
         break;
     case 1:
@@ -1213,7 +1213,7 @@ s32 func_8AB0D20C(s32 arg0) {
         *(u16 *)((u8 *)D_8AB11D00 + 2) = *(u16 *)((u8 *)D_8AB11D00 + 2) | 1;
         func_8AB007E0();
         Audio_PlayMusic(0x39);
-        Audio_PlaySoundWithKind(0xCA0F, 0x24);
+        Audio_PlaySoundWithDuration(0xCA0F, 0x24);
         break;
     case 1:
         timer_value = (*timer) + 1;

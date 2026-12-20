@@ -35,7 +35,7 @@ void LabPC_DrawCrossColumnListMoveEntry(void) {
             motion->column ^= 1;
         }
     }
-    func_8004972C(255, 255, 255, alpha);
+    Font_SetEnvColor(255, 255, 255, alpha);
     x = motion->column * 297 + 77, y = motion->rows[motion->column] * 27 + 128;
     func_8820AAD0(x, y, (u8 *)motion->list + 8);
 }

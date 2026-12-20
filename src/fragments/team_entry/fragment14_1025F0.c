@@ -1061,9 +1061,9 @@ void func_8130C570(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, void *arg
         Font_ResetDrawState();
         Font_SetActive(4, 1);
         Font_PrintfAligned((*(s16 *) ((u8 *) arg0 + 4) + *(s16 *) ((u8 *) arg0 + 0)) - 0x18, (s32) (((f32) (*(s16 *) ((u8 *) arg0 + 2) + 0xE) - 30.0f) + var_fs0), 2, Text_FormatString(buf, 0x80, 0xF, 0x4D));
-        func_8004972C(color[0], color[1], color[2], (s32) (255.0f * arg1));
+        Font_SetEnvColor(color[0], color[1], color[2], (s32) (255.0f * arg1));
         Font_Printf(*(s16 *) ((u8 *) arg0 + 0) + 0x14, (s32) (((f32) (*(s16 *) ((u8 *) arg0 + 2) + 0xE) - 30.0f) + var_fs0), Text_GetString(0xF, unk56));
-        Font_DrawQueuedItems();
+        Font_EndDraw();
     }
     func_81607408();
 }

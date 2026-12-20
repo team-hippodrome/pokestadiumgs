@@ -155,6 +155,6 @@ void func_88005740(void) {
     if (D_8800EF40 != 0) {
         Font_DrawAlignedText(D_8800EF42, ys[3], 1, strs[3]);
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 

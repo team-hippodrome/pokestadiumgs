@@ -106,7 +106,7 @@ s32 ModelPreview_SetBackgroundCallback(u8 *arg0, s32 arg1) { s32 result = 0; if 
 
 extern s32 func_80064728(u8 *);
 extern f32 SpeciesModel_GetScale(s32);
-extern s32 SpeciesModel_GetRotation(s32, Vec3f *);
+extern s32 SpeciesModel_GetPosition(s32, Vec3f *);
 extern void ModelRenderer_ClearDisplayObject(S1_unk_D_86002F58_004_000 *);
 extern void Model_InitDisplayObject(S1_unk_D_86002F58_004_000 *, s16, s16, void *);
 extern s32 SceneObject_SetModelVariant(S1_unk_D_86002F58_004_000 *, s32, u16);
@@ -128,7 +128,7 @@ void ModelPreview_RefreshSelection(void *state) {
     ((ModelPreviewState *)state)->rotationStep = 256;
     ((ModelPreviewState *)state)->countdown = 0;
     ((ModelPreviewState *)state)->scale = SpeciesModel_GetScale(species);
-    SpeciesModel_GetRotation(species, (Vec3f *)((u8 *)((ModelPreviewState *)state)->model + 0x24));
+    SpeciesModel_GetPosition(species, (Vec3f *)((u8 *)((ModelPreviewState *)state)->model + 0x24));
     *(Vec3s *)((u8 *)((ModelPreviewState *)state)->model + 0x1E) = D_800948DC;
     ModelRenderer_ClearDisplayObject(((ModelPreviewState *)state)->model);
     Model_InitDisplayObject((u8 *)((ModelPreviewState *)state)->model, 0, (s16)species, ((PreviewResourceView *)((ModelPreviewState *)state)->resource)->model->models[0]);
@@ -139,8 +139,8 @@ void ModelPreview_RefreshSelection(void *state) {
     ModelPreview_ClearSelectionPending((u16 *)selection);
 }
 
-extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, Func80041FA0State, s32);
-extern void PokeIcon_WaitFrameLoad(s32);
+extern s32 SceneLoader_RequestModelLoad(s32, u16, Func80041FA0State, s32);
+extern void SceneLoader_WaitModelLoad(s32);
 s32 ModelPreview_SetSelection(u8 *root, s32 from_record, s32 value, s32 load) {
     s32 result = 0;
     s32 species;
@@ -155,13 +155,13 @@ s32 ModelPreview_SetSelection(u8 *root, s32 from_record, s32 value, s32 load) {
             variant = Pokemon_IsShinyDvs(((unk_func_80042D94 *)value)->unk_16);
         }
         if (load != 0) {
-            result = PokeIcon_RequestFrameLoadWithVariant((s32)((ModelPreviewState *)root)->resource, (u16)species, adjustment, variant);
+            result = SceneLoader_RequestModelLoad((s32)((ModelPreviewState *)root)->resource, (u16)species, adjustment, variant);
         } else {
             result = 1;
         }
         if (((ModelPreviewState *)root)->flags & 0x100) {
             if (load != 0) {
-                PokeIcon_WaitFrameLoad((s32)((ModelPreviewState *)root)->resource);
+                SceneLoader_WaitModelLoad((s32)((ModelPreviewState *)root)->resource);
             }
             ModelPreview_RefreshSelection(root);
         }
@@ -199,12 +199,12 @@ s32 ModelPreview_TryCopySelection(PreviewSelectionView *dest, PreviewSelectionVi
     return result;
 }
 
-extern s32 PokeIcon_PollFrameLoad();
+extern s32 SceneLoader_PollModelLoad();
 /* Polls the preview's frame load; once loaded refreshes the selection and returns the first
  * word of the loaded model, otherwise 0. The Pokedex and debug icon screens poll it each frame. */
 s32 ModelPreview_PollModelLoad(u8 *arg0) {
     s32 result = 0;
-    if (PokeIcon_PollFrameLoad(((ModelPreviewState *)arg0)->resource, arg0) != 0) {
+    if (SceneLoader_PollModelLoad(((ModelPreviewState *)arg0)->resource, arg0) != 0) {
         result = ((PreviewResourceView *)((ModelPreviewState *)arg0)->resource)->model->unk_00;
         ModelPreview_RefreshSelection((ModelPreviewState *)arg0);
     }

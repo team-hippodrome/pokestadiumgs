@@ -166,7 +166,7 @@ void *Save_GetRecordType12(s32 arg0, s32 arg1) {
 extern s32 Save_GetRecordBank(s32, s32);
 
 /* Returns save record type 0x13, the Pokemon Academy progress (per-class medals at +0x3F, see
- * Save_GetAcademyClassMedal), in the working copy (`arg0` 0) or the clean copy of save bank 3. */
+ * Save_GetAcademySectionClearFlag), in the working copy (`arg0` 0) or the clean copy of save bank 3. */
 void *Save_GetAcademyRecord(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x13, -1);
     void *result;
@@ -843,7 +843,7 @@ extern void Save_CommitTypedRecord(s32,s32);
 /* If save bank `arg0` is loaded, rewrites the footer of every record it holds (Save_CommitTypedRecord):
  * bank 0 team groups 0-3; bank 1 groups 4-5, box 0, types 0x16/0x17; bank 2 boxes 1-13; bank 3
  * types 0x12-0x15 and 0x18-0x1E. */
-void Save_CommitAllBankRecords(s32 arg0) {
+void Save_CommitBankRecords(s32 arg0) {
     s32 i;
     s32 saved;
     if ((((Func80051780Entry *)&D_801281C0)[arg0].unk0 & 1) != 0) {
@@ -883,15 +883,15 @@ void Save_CommitAllBankRecords(s32 arg0) {
     }
 }
 
-extern void Save_CommitAllBankRecords(s32);
+extern void Save_CommitBankRecords(s32);
 
-/* Runs Save_CommitAllBankRecords on save banks 0-3. No caller found in code or data. */
+/* Runs Save_CommitBankRecords on save banks 0-3. No caller found in code or data. */
 void func_800530DC(void) {
     s32 var_s0;
 
     var_s0 = 0;
     do {
-        Save_CommitAllBankRecords(var_s0);
+        Save_CommitBankRecords(var_s0);
         var_s0 += 1;
     } while (var_s0 != 4);
 }
@@ -1508,7 +1508,7 @@ void func_800542E4(s32 arg0, u8 arg1) {
 }
 
 /* Returns byte 1 of save record 0x13, or 0 if the record's bank is not loaded. */
-u8 Save_GetOptionsField01(void) {
+u8 Save_GetAcademyItemFlags(void) {
     u8 result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[Save_GetRecordBank(0x13, -1)].unk0 & 1) != 0) {
         result = ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_01;
@@ -1519,7 +1519,7 @@ u8 Save_GetOptionsField01(void) {
 extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 
 /* Sets byte 1 of save record 0x13 to arg0 and marks the record dirty. Returns 1 if it changed. */
-s32 Save_SetOptionsField01(u8 arg0) {
+s32 Save_SetAcademyItemFlags(u8 arg0) {
     s32 result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[Save_GetRecordBank(0x13, -1)].unk0 & 1) != 0) {
         if (arg0 != ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_01) {
@@ -1560,7 +1560,7 @@ s32 func_80054488(s32 arg0, u8 arg1) {
 
 /* Returns the medal saved for Pokemon Academy class `arg0` (0-8; record type 0x13 + 0x3F), or 0 if the
  * record's bank is not loaded. */
-u8 Save_GetAcademyClassMedal(s32 arg0) {
+u8 Save_GetAcademySectionClearFlag(s32 arg0) {
     u8 result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[Save_GetRecordBank(0x13, -1)].unk0 & 1) != 0 && arg0 < 9) {
         result = ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_3F[arg0];
@@ -1572,7 +1572,7 @@ extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 
 /* Sets the medal of Pokemon Academy class `arg0` to `arg1` and marks the record dirty if it changed.
  * Returns 1 if it changed. */
-s32 Save_SetAcademyClassMedal(s32 arg0, u8 arg1) {
+s32 Save_SetAcademySectionClearFlag(s32 arg0, u8 arg1) {
     s32 result = 0;
     Func80051780Entry *record;
     record = &((Func80051780Entry *)&D_801281C0)[Save_GetRecordBank(0x13, -1)];
@@ -1746,7 +1746,7 @@ extern s32 Save_GetRecordBank(s32 arg0, s32 arg1);
 extern void func_80051864(s32 a0,s32 a1);
 /* Fills save record 0x15 (0x1A0 bytes), the suspend data of a cup or castle run: a 0x20-byte header from arg0,
  * Pokemon count arg2 and arg2 Pokemon packed from 0x58 to 0x3C bytes (func_80051864), and sets the record's dirty
- * flag (byte 0 bit 1). Called by BattleSetup_SaveProgressRecord (//@src/6AA80.c); BattleSetup_RestoreSuspendData reads the
+ * flag (byte 0 bit 1). Called by BattleSetup_SaveSuspendData (//@src/6AA80.c); BattleSetup_RestoreSuspendData reads the
  * same layout back. */
 void Save_WriteSuspendData(u8 *arg0, u8 *arg1, s32 arg2) {
     unk_func_800511A4 *temp_v0;
@@ -2377,7 +2377,7 @@ s32 Save_IsRivalUnlocked(s32 arg0) {
 
 /* Returns 1 when round progress block arg0 has Little Cup, all Poke Cup and Challenge Cup divisions and Prime Cup
  * cleared (the cup half of Save_IsRivalUnlocked's test). pj64: called twice (rounds 0 and 1) by
- * Save_GetClearMarkLevel when the Stadium select hub loads. */
+ * Save_GetGbTowerUnlockTier when the Stadium select hub loads. */
 s32 Save_AreAllCupsCleared(void *arg0) {
     s32 var_v1;
 
@@ -2401,7 +2401,7 @@ extern s32 Save_GetRecordBank(s32 arg0, s32 arg1);
 extern void Save_GetRoundProgress(void *arg0, s32 arg1);
 /* Returns the clear marks to show: per round, 1 for all cups cleared and 1 more for Red beaten, plus 2 when the marks
  * come from round 2. Called by func_821008BC (//@src/fragments/stadium_select/fragment25_15A060.c). */
-s32 Save_GetClearMarkLevel(void) {
+s32 Save_GetGbTowerUnlockTier(void) {
     s32 result = 0;
     s32 index;
     s32 slot;

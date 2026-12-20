@@ -47,9 +47,9 @@ void func_8F8000D0(void *arg0, s32 arg1) {
     s32 result;
 
     if (arg1 != 0) {
-        func_8004972C(0xFF, 0xFF, 0, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
     } else {
-        func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     }
     switch (*(u16 *)((u8 *)arg0)) {
         case 0:
@@ -61,7 +61,7 @@ void func_8F8000D0(void *arg0, s32 arg1) {
             Font_PrintfAligned(*(u16 *)((u8 *)arg0 + 2), *(u16 *)((u8 *)arg0 + 4), 2, (const char *)D_8F8038A0, (const char *)((u8 *)arg0 + 0x10));
             if (D_8F809FB0->unk_00 != 0) {
                 slot = D_8F809FB0->unk_00;
-                result = (s32)SpeciesModel_GetName(slot);
+                result = (s32)Species_GetName(slot);
                 Font_Printf(*(u16 *)((u8 *)arg0 + 2), *(u16 *)((u8 *)arg0 + 4), (const char *)D_8F8038A4, result,
                               Pokemon_GetPokerusState(D_8F809FB0->unk_20) == 1 ? D_8F8038AC :
                               Pokemon_GetPokerusState(D_8F809FB0->unk_20) == 2 ? D_8F8038B0 : D_8F8038B4);
@@ -89,14 +89,14 @@ void func_8F8000D0(void *arg0, s32 arg1) {
             }
             value = (u8)(s32)((u8 (*)[1])D_8F809FB0)[0][*(u16 *)((u8 *)arg0) - 3];
             if (Pokemon_IsMoveLegal(D_8F809FB0->unk_00, value, D_8F809FB0->unk_1D) != 0) {
-                func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+                Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
             } else if (Pokemon_IsMoveLegal(D_8F809FB0->unk_00, value, 0x64) != 0) {
-                func_8004972C(0xFF, 0xFF, 0x64, 0xFF);
+                Font_SetEnvColor(0xFF, 0xFF, 0x64, 0xFF);
             } else {
-                func_8004972C(0xFF, 0x64, 0x64, 0xFF);
+                Font_SetEnvColor(0xFF, 0x64, 0x64, 0xFF);
             }
             Font_Printf(*(u16 *)((u8 *)arg0 + 2), *(u16 *)((u8 *)arg0 + 4), (const char *)Move_GetName(value));
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
             break;
         case 9:
             Font_PrintfAligned(*(u16 *)((u8 *)arg0 + 2), *(u16 *)((u8 *)arg0 + 4), 2, (const char *)D_8F8038C0, (const char *)((u8 *)arg0 + 0x10));
@@ -209,7 +209,7 @@ s32 func_8F8006B0(void) {
         row += 15;
         y++;
     } while (row != end);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_8F800020(state->numeric.geometry[0] + D_8F809FCC * 11, state->numeric.geometry[1] + 0x14,
                   0xA);
     func_8F800020(state->numeric.geometry[0] + D_8F809FC8 * 12 + (D_8F809FC8 / 5) * 5 - 0x1E,
@@ -242,7 +242,7 @@ void func_8F800924(void) {
     index = 0;
     if (*(u16 *)&D_8F809FCC > 0) {  /* the file declares this global s16; the ROM reads it unsigned (lhu) */
         do {
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
             if (*(s16 *)((u8 *)state + 0xA) + index == 0) {
                 if (D_8F8034CC[D_8F809FB4][0] == 1) {
                     Font_DrawString((u8 *)D_8F809FEC, state->numeric.geometry[0], state->numeric.geometry[1],
@@ -264,14 +264,14 @@ void func_8F800924(void) {
                     s32 row = index * 20;
                     value = Species_GetByNameRank(*(s16 *)((u8 *)state + 0xA) + index);
                     if (value >= 0x98 && GbSave_IsGen1Cartridge(D_8F809F98) != 0) {
-                        func_8004972C(100, 100, 100, 0xFF);
+                        Font_SetEnvColor(100, 100, 100, 0xFF);
                     } else {
-                        func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+                        Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
                     }
                     Font_PrintfAligned(state->numeric.geometry[0] + 0x50, state->numeric.geometry[1] + row, 2,
                                   D_8F80393C, value);
                     Font_DrawString((u8 *)D_8F809FEC, state->numeric.geometry[0] + 0x50, state->numeric.geometry[1] + row,
-                                  (const char *)SpeciesModel_GetName(value), 1);
+                                  (const char *)Species_GetName(value), 1);
                     break;
                 }
                 case 5:
@@ -282,15 +282,15 @@ void func_8F800924(void) {
                     s32 pick = Move_GetByNameRank(*(s16 *)((u8 *)state + 0xA) + index);
                     if (GbSave_IsGen1Cartridge(D_8F809F98) != 0 && pick >= 0xA6) {
                         key = pick;
-                        func_8004972C(100, 100, 100, 0xFF);
+                        Font_SetEnvColor(100, 100, 100, 0xFF);
                     } else {
                         key = pick;
                         if (Pokemon_IsMoveLegal(D_8F809FB0->unk_00, key, D_8F809FB0->unk_1D) != 0) {
-                            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+                            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
                         } else if (Pokemon_IsMoveLegal(D_8F809FB0->unk_00, key, 100) != 0) {
-                            func_8004972C(0xFF, 0xFF, 100, 0xFF);
+                            Font_SetEnvColor(0xFF, 0xFF, 100, 0xFF);
                         } else {
-                            func_8004972C(0xFF, 100, 100, 0xFF);
+                            Font_SetEnvColor(0xFF, 100, 100, 0xFF);
                         }
                     }
                     Font_PrintfAligned(state->numeric.geometry[0] + 0x50, state->numeric.geometry[1] + row, 2,
@@ -315,7 +315,7 @@ void func_8F800924(void) {
             index++;
         } while (index < state->halfwords[6]);
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_8F800020(state->numeric.geometry[0],
                   (D_8F809FC8 - *(s16 *)((u8 *)state + 0xA)) * 20 + 16 + state->numeric.geometry[1], D_8F809FC4);
 }
@@ -335,7 +335,7 @@ void func_8F800E50(void) {
         Font_DrawChar(state->numeric.geometry[0] + (state->numeric.last - index) * 20,
                       state->numeric.geometry[1], state->numeric.digits[index] + 0x30);
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_8F800020(state->numeric.geometry[0] + (state->numeric.last - state->numeric.selected) * 20,
                   state->numeric.geometry[1] + 18, 20);
 }
@@ -358,7 +358,7 @@ void func_8F800F7C(void) {
                           state->numeric.geometry[1], state->numeric.digits[index] + 0x37);
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_8F800020(state->numeric.geometry[0] + (state->numeric.last - state->numeric.selected) * 20,
                   state->numeric.geometry[1] + 18, 20);
 }
@@ -390,7 +390,7 @@ void func_8F8010E4(void) {
     for (index = 0; index < 23; index++) {
         func_8F8000D0(D_8F8034CC[index], index == D_8F809FB4);
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 extern s32 D_8F809F98, D_8F809F9C, D_8F809FA0, D_8F809FA4;

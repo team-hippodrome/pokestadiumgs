@@ -271,7 +271,7 @@ void func_8821D74C(void) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK Font_EnableLineBreak();                     /* extern */
+M2C_UNK Font_DisableGlyphClipping();                     /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
@@ -294,7 +294,7 @@ s32 func_8821D848(s32 arg0, M2C_UNK arg1) {
     sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
     ResourceManager_Init(0xB);
     D_8800687C = Font_Init(0x1C, 0);
-    Font_EnableLineBreak();
+    Font_DisableGlyphClipping();
     func_8821CE40(6);
     StageContext_Activate(sp24);
     func_8821D550();

@@ -335,7 +335,7 @@ void func_8006CB80(s32);
 void BattleSetup_ResetTeamEntry(void);
 void *BattleSetup_BuildTeamEntryArgs(void);
 s32 func_8006C58C(void);
-void BattleSetup_SetTrainerIndex(s32);
+void BattleSetup_SetBattleIndex(s32);
 void BattleSetup_SetBattleCount(s32);
 s32 BattleSetup_GetBattleIndex(void);
 s32 BattleSetup_GetStageForRoom(u16, s32, s32);
@@ -465,7 +465,7 @@ void Game_State09_GymLeaderCastle(void) {
             state = 5;
             if (func_8006C58C() != 0) {
                 Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 0x10, fragment20_ROM_START, fragment21_ROM_START, 1, context->unk_2C);
-                BattleSetup_SetTrainerIndex(context->unk_2C->unk_88);
+                BattleSetup_SetBattleIndex(context->unk_2C->unk_88);
                 BattleSetup_SetBattleCount(context->unk_2C->unk_8A);
                 BattleSetup_SetStage(BattleSetup_GetStageForRoom(BattleSetup_GetModeCode(), BattleSetup_GetRoom(), BattleSetup_GetBattleIndex()));
             }
@@ -509,17 +509,17 @@ void Game_State09_GymLeaderCastle(void) {
                             state = 0xC;
                         } else {
                             state = 2;
-                            BattleSetup_SetTrainerIndex(0);
+                            BattleSetup_SetBattleIndex(0);
                         }
                     } else {
                         state = 4;
-                        BattleSetup_SetTrainerIndex(BattleSetup_GetBattleIndex() + 1);
+                        BattleSetup_SetBattleIndex(BattleSetup_GetBattleIndex() + 1);
                     }
                     break;
                 case 3:
                 case 4:
                     state = 3;
-                    BattleSetup_SetTrainerIndex(0);
+                    BattleSetup_SetBattleIndex(0);
                     if (BattleSetup_GetRoom() == 0xF) {
                         sp2B0 = 0;
                         func_80067AE0(0xA, &sp2C4, &sp2C0);

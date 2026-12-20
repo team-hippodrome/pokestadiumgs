@@ -46,13 +46,13 @@ void func_81509328(s32 romOffset, void* dst, s32 size);
 void func_8000B6C0(void* src, void* dst);
 void func_815092BC(s32 romAddress, void* dst, s32 size);
 s32 RomTable_GetArchiveAddress(s32 arg0);
-void Dma_WriteChunks(u8* dst, u8* romStart, u8* romEnd, s32 arg3);
+void Dma_ReadRomChunks(u8* dst, u8* romStart, u8* romEnd, s32 arg3);
 extern GfxImage* D_8152E950; // framebuffers
 extern GfxImage* D_8152E954;
 extern u8 D_1600010[];
 extern u8 D_1600630[];
 extern u8 D_16061C0[];
-s32 GbTower_GetPort(void);
+s32 GbSave_GetActivePort(void);
 s32 func_8005DF48(s32 index);
 s32 func_8150FE44(void);
 void func_81502FBC(void);
@@ -2822,7 +2822,7 @@ void func_81506894(u8* arg0) {
 
 void func_8150690C(GbEmuContext* emu) {
     if (emu->unk_5D45 >= 5) {
-        if (func_8005DF48(GbTower_GetPort()) == 0) {
+        if (func_8005DF48(GbSave_GetActivePort()) == 0) {
             D_8152FC5A = 0;
             bzero(D_8152EA50, 0x2800);
             func_81502FBC();
@@ -3730,7 +3730,7 @@ void func_815092BC(s32 romAddress, void* dst, s32 size) {
     } else {
         osWritebackDCacheAll();
     }
-    Dma_WriteChunks(dst, (u8*)romAddress, (u8*)(romAddress + size), 0);
+    Dma_ReadRomChunks(dst, (u8*)romAddress, (u8*)(romAddress + size), 0);
 }
 
 void func_81509328(s32 romOffset, void* dst, s32 size) {
@@ -3739,17 +3739,17 @@ void func_81509328(s32 romOffset, void* dst, s32 size) {
 
 void func_81509368(u8* dst) {
     osWritebackDCacheAll();
-    Dma_WriteChunks(dst, D_1600630, (u8*)(((u32)D_16061C0 + 1) & ~1), 0);
+    Dma_ReadRomChunks(dst, D_1600630, (u8*)(((u32)D_16061C0 + 1) & ~1), 0);
 }
 
 void func_815093B0(u8* dst) {
     osWritebackDCacheAll();
-    Dma_WriteChunks(dst, D_15B9B60, (u8*)(((u32)D_1600010 + 1) & ~1), 0);
+    Dma_ReadRomChunks(dst, D_15B9B60, (u8*)(((u32)D_1600010 + 1) & ~1), 0);
 }
 
 void func_815093F8(u8* dst) {
     osWritebackDCacheAll();
-    Dma_WriteChunks(dst, D_1600010, (u8*)(((u32)D_1600630 + 1) & ~1), 0);
+    Dma_ReadRomChunks(dst, D_1600010, (u8*)(((u32)D_1600630 + 1) & ~1), 0);
 }
 
 void func_81509440(GbEmuClient* client) {
@@ -3808,7 +3808,7 @@ void func_81509440(GbEmuClient* client) {
         D_81531088 = D_81531080 + 0xB0;
     }
     func_81506360();
-    func_81503F90(osTvType, GbTower_GetPort(), 5, 0x50, &D_800CE100, client->partyIcons);
+    func_81503F90(osTvType, GbSave_GetActivePort(), 5, 0x50, &D_800CE100, client->partyIcons);
     D_8152FC7C = 0xFF;
     func_81502FBC();
     func_81502E1C(0, 1);

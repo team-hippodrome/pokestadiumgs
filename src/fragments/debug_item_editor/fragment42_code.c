@@ -42,7 +42,7 @@ s32 func_88D00020(void) {
         *(s32 *)(D_88A01C64 + 0x110) = 1;
         *(s32 *)(D_88A01C64 + 0x10C) = *(s32 *)(D_88A01C64 + 0x110);
         func_88A01990();
-        Save_CommitAllBankRecords(3);
+        Save_CommitBankRecords(3);
         Save_FlushBank(3);
     }
     return ret;
@@ -70,9 +70,9 @@ M2C_UNK BgStage_AdvanceFrame();                            /* extern */
 M2C_UNK func_800088DC();                            /* extern */
 M2C_UNK Font_PrintfAligned(); /* extern */
 M2C_UNK Font_SetActive(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_8004972C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK Font_SetEnvColor(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK Font_ResetDrawState();                            /* extern */
-M2C_UNK Font_DrawQueuedItems();                            /* extern */
+M2C_UNK Font_EndDraw();                            /* extern */
 extern M2C_UNK D_88D00940;
 extern M2C_UNK D_88D0094C;
 extern M2C_UNK D_88D00984;
@@ -91,24 +91,24 @@ void func_88D00178(void) {
     func_80007444(&D_800D0510, 0x32, 0x5A, 0x136, 0x67, 0x7C67);
     Font_ResetDrawState();
     Font_SetActive(0x10, 2);
-    func_8004972C(0x32, 0x80, 0xFF, 0xFF);
+    Font_SetEnvColor(0x32, 0x80, 0xFF, 0xFF);
     Font_PrintfAligned(0x3C, 0x64, 0, &D_88D00940);
-    func_8004972C(0xFF, 0xC8, 0xC8, 0xFF);
+    Font_SetEnvColor(0xFF, 0xC8, 0xC8, 0xFF);
     Font_PrintfAligned(0x32, 0xD2, 0, &D_88D0094C);
     Font_PrintfAligned(0x32, 0xF0, 0, &D_88D00984);
     Font_PrintfAligned(0x32, 0x10E, 0, &D_88D00990);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_PrintfAligned(0x32, 0x136, 0, &D_88D009BC);
-    func_8004972C(0xFF, 0x64, 0x64, 0xFF);
+    Font_SetEnvColor(0xFF, 0x64, 0x64, 0xFF);
     Font_PrintfAligned(0x32, 0x168, 0, &D_88D009EC);
     Font_PrintfAligned(0x32, 0x186, 0, &D_88D00A20);
     Font_SetActive(8, 1);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_PrintfAligned(0x3C, 0x8C, 0, &D_88D00A44);
     Font_PrintfAligned(0x3C, 0xA5, 0, &D_88D00A50);
     Font_PrintfAligned(0x15E, 0x8C, 2, &D_88D00A5C, (s32) M2C_FIELD(D_88A01C64, u8 *, 0xF4));
     Font_PrintfAligned(0x15E, 0xA5, 2, &D_88D00A68, (s32) M2C_FIELD(D_88A01C64, u8 *, 0xFC));
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     BgStage_AdvanceFrame();
 }
 /* mkdraft:func_88D0038C begin */

@@ -367,9 +367,9 @@ void func_88900F54(void) {
         } else if (*(s16 *)(((u8 *)D_88904190) + 318) <= 0) {
 
             old_hp = *(u16 *)((*(u8 **)(((u8 *)D_88904190) + 104)) + 40);
-            func_80060F68(name, SpeciesModel_GetName((*(u8 **)(((u8 *)D_88904190) + 104))[0]));
+            func_80060F68(name, Species_GetName((*(u8 **)(((u8 *)D_88904190) + 104))[0]));
             if (HAL_Strcmp((s8 *)(*(u8 * *)(((u8 *)D_88904190) + 104) + 52), name) == 0) {
-                func_80060F68(name, SpeciesModel_GetName(*(u8 *)(((u8 *)D_88904190) + 308)));
+                func_80060F68(name, Species_GetName(*(u8 *)(((u8 *)D_88904190) + 308)));
                 HAL_Strcpy((s8 *)(*(u8 * *)(((u8 *)D_88904190) + 104) + 52), name);
             }
             (*(u8 **)(((u8 *)D_88904190) + 104))[0] = *(u8 *)(((u8 *)D_88904190) + 308);
@@ -628,7 +628,7 @@ void func_88901A24(void) {
                 if (((u8 *)D_88904190)[0x128] & 2) {
                     strId = 7;
                 } else {
-                    func_8004C54C(0x22, SpeciesModel_GetName(**(u8 **)(((u8 *)D_88904190) + 0x68)));
+                    func_8004C54C(0x22, Species_GetName(**(u8 **)(((u8 *)D_88904190) + 0x68)));
                     strId = 8;
                 }
                 break;
@@ -636,7 +636,7 @@ void func_88901A24(void) {
                 if ((*(u8 **)(((u8 *)D_88904190) + 0x68))[0x1E] & 1) {
                     func_8004C54C(0x20, (*(u8 **)(((u8 *)D_88904190) + 0x68)) + 0x34);
                 } else {
-                    func_8004C54C(0x20, SpeciesModel_GetName((*(u8 **)(((u8 *)D_88904190) + 0x68))[0]));
+                    func_8004C54C(0x20, Species_GetName((*(u8 **)(((u8 *)D_88904190) + 0x68))[0]));
                 }
                 func_8004C54C(0x15, ((u8 *)D_88904190) + 0x8C);
                 strId = 9;
@@ -653,7 +653,7 @@ void func_88901A24(void) {
         }
         Font_DrawString(D_8800687C, *(s8 *)(((u8 *)D_88904190) + 0x12D) + 0xAE, *(s8 *)(((u8 *)D_88904190) + 0x12E) + 0x14F,
                       Text_FormatString(buf, 0x100, 0x45, strId), 1);
-        Font_DrawQueuedItems();
+        Font_EndDraw();
     }
     switch (*(s32 *)(((u8 *)D_88904190) + 0x120)) {
         case 1:

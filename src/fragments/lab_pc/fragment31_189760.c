@@ -470,7 +470,7 @@ void StorageList_DrawCategoryLabel(s16 x, s16 y, u8 category, u8 ordinal, u8 alp
     if (alpha == 255) {
         func_880006E0((Color88217F70 *)&D_88233700[category]);
     } else {
-        func_8004972C(D_88233700[category].r, D_88233700[category].g,
+        Font_SetEnvColor(D_88233700[category].r, D_88233700[category].g,
                      D_88233700[category].b, alpha);
     }
     if (category == 0) {
@@ -503,7 +503,7 @@ void func_88217F70(s16 x, s16 y, u8 move, u8 alpha) {
     if (alpha == 255) {
         func_880006E0(&color);
     } else {
-        func_8004972C(color.red, color.green, color.blue, alpha);
+        Font_SetEnvColor(color.red, color.green, color.blue, alpha);
     }
     Font_DrawString((u8 *)D_8800687C, x + 5, y + 2, (const char *)(move == 252 ? Text_GetString(0x45, 0x13) : Move_GetName(move)), 1);
 }
@@ -870,7 +870,7 @@ void func_8821811C(void) {
                 } } else {
                 func_880006E0(&D_88005FA0); }
             Font_SetLetterSpacing(1);
-            s6 = y + 2; Font_DrawString(D_8800687C, 0x52, s6, SpeciesModel_GetName(s0), 1); switch (D_88234746) { case 0:
+            s6 = y + 2; Font_DrawString(D_8800687C, 0x52, s6, Species_GetName(s0), 1); switch (D_88234746) { case 0:
             case 1:
             case 3:
                 func_880006E0(&D_88005FA0);
@@ -970,7 +970,7 @@ void func_8821811C(void) {
                 s3 += *s4;
             }
         }
-        func_88005F08(); Font_DrawQueuedItems();
+        func_88005F08(); Font_EndDraw();
         gDPPipeSync(D_800D0510++);
         GX(0xE200001C, 0xF0A7008);
         GW(0xE3000C00, 0);

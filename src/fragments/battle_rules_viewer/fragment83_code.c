@@ -190,7 +190,7 @@ void func_82C00C78(void) {
 extern void Icon_LoadForPokemon(void *, s32, s32);
 extern void Icon_Draw(s32, s32, void *, s32, s32);
 extern void Font_ResetDrawState(void);
-extern void Font_DrawQueuedItems(void);
+extern void Font_EndDraw(void);
 extern void Font_SetActive(s32, s32);
 extern s32 Pokemon_GetSpeciesName(s32);
 extern void Font_DrawAlignedText(s32 arg0, s32 arg1, s32 arg2, s8 *text);
@@ -302,7 +302,7 @@ void func_82C00F20(void) {
                 page = 0;
             }
         }
-        Font_DrawQueuedItems();
+        Font_EndDraw();
     }
     if (D_82C04C39 == 5 || D_82C04C39 == 6 || D_82C04C39 == 7) {
         gSPDisplayList(D_800D0510++, D_82C049A0);
@@ -447,10 +447,10 @@ void func_82C01FE4(void) {
 extern s8 * Text_GetString(s32, s32);
 extern void Font_DrawAlignedText(s32 arg0, s32 arg1, s32 arg2, s8 *text);
 extern void Font_SetActive(s32 arg0, s32 arg1);
-extern void func_8004972C(u8 r, u8 g, u8 b, u8 a);
+extern void Font_SetEnvColor(u8 r, u8 g, u8 b, u8 a);
 extern void Font_SetLineHeight(s32 arg0);
 extern void Font_ResetDrawState(void);
-extern void Font_DrawQueuedItems(void);
+extern void Font_EndDraw(void);
 
 // Draws the current page of the menu at D_82C04C38: the panel at
 // D_82C04C44/D_82C04C46 plus one text row per entry. Modes 1, 2 and 4 print the
@@ -487,15 +487,15 @@ void func_82C02078(void) {
         if (((unk_D_82C04C38 *)&D_82C04C38)->unk_003[0] > 0) {
             do {
                 if (i == ((unk_D_82C04C38 *)&D_82C04C38)->row) {
-                    func_8004972C(D_82C04928[0], D_82C04928[1], D_82C04928[2], ((unk_D_82C04C38 *)&D_82C04C38)->unk_003[1]);
+                    Font_SetEnvColor(D_82C04928[0], D_82C04928[1], D_82C04928[2], ((unk_D_82C04C38 *)&D_82C04C38)->unk_003[1]);
                 } else {
-                    func_8004972C(D_82C04924[0], D_82C04924[1], D_82C04924[2], ((unk_D_82C04C38 *)&D_82C04C38)->unk_003[1]);
+                    Font_SetEnvColor(D_82C04924[0], D_82C04924[1], D_82C04924[2], ((unk_D_82C04C38 *)&D_82C04C38)->unk_003[1]);
                 }
                 Font_DrawAlignedText(*panel_x + 0x4E, *panel_y + i * 0x1A + 0x31, 0, &D_82C04C8C + i * 0x1CC);
                 i++;
             } while (i < ((unk_D_82C04C38 *)&D_82C04C38)->unk_003[0]);
         }
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         return;
     case 3:
         // The record base and the string block at 0x50 of it are addressed
@@ -512,7 +512,7 @@ void func_82C02078(void) {
         Font_SetActive(8, 0);
         Font_SetLineHeight(0x1A);
         Font_DrawAlignedText(rect->x + 0x14, rect->y + 0x2D, 0, (s8 *)(text + 0x54));
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         return;
     case 5:
         if (*(s8 *)((u8 *)&D_82C04C38 + 0xA) < 3) {
@@ -520,7 +520,7 @@ void func_82C02078(void) {
             Font_SetActive(8, 1);
             Font_DrawAlignedText(*panel_x + 0x14, *panel_y + 0xE, 0, Text_GetString(0x15, 3));
             Font_DrawAlignedText(*panel_x + 0x1FE, *panel_y + 0xE, 2, (s8 *)&D_82C05E90);
-            Font_DrawQueuedItems();
+            Font_EndDraw();
         }
         /* fallthrough */
     default:

@@ -60,7 +60,7 @@ void Audio_UpdateMoveSfxFadeOutTimer(void) ;
 extern s32 D_8009061C[][4];
 s32 func_80023A10(u8 arg0, u8 arg1) ;
 
-void Audio_EndJingle(u32 arg0, s32 arg1) ;
+void Audio_StopBattleSfx(u32 arg0, s32 arg1) ;
 
 s32 Audio_IsCryPlaying(void) ;
 
@@ -74,7 +74,7 @@ void func_800248EC(void *arg0) ;
 
 extern s8 D_80090A54;
 
-void Audio_FadeOutAnimationCry(s32 arg0) ;
+void Audio_FadeOutVoiceCue(s32 arg0) ;
 
 extern s32 D_80090A50;
 extern u8 D_80090A74[2];
@@ -266,12 +266,12 @@ s32 func_800275E8(u8 arg0, Candidate275E8Bits *arg1) ;
 typedef AudioChannelEvent ResourceContext_80027774;
 extern void Audio_BuildAndDispatchSoundEvent(u16, s32, ResourceContext_80027774 *);
 extern u8 D_80090D04[];
-void Audio_PlaySoundWithKind(u16 arg0, u8 arg1) ;
+void Audio_PlaySoundWithDuration(u16 arg0, u8 arg1) ;
 
 extern void Audio_PlaySoundForPlayer(u16 resource_id, u8 mode, ...);
 void func_800277C4(u16 resource_id, u8 mode) ;
 
-void Audio_PlaySoundWithResource(u16 resource_id, void *context) ;
+void Audio_PlaySoundWithPan(u16 resource_id, void *context) ;
 
 void Audio_PlayDefaultSound(u16 id) ;
 
@@ -406,9 +406,9 @@ extern s8 D_80091A18;
 void Announcer_SetSplitTeamMode(u8 arg0) ;
 
 extern void Announcer_Reset();
-extern void Audio_EndJingle();
+extern void Audio_StopBattleSfx();
 
-extern void Audio_PlayJingle(s32, s32, s32);
+extern void Audio_PlayBattleSfx(s32, s32, s32);
 extern void Announcer_UpdateBattleState(s32);
 
 void Announcer_CommentOnTimeUp(void) ;
@@ -450,7 +450,7 @@ void Audio_UpdateCommandQueue(void) ;
 extern u8 D_800D1B90[];
 void Announcer_SetSelectedMove(s32 arg0, s32 arg1) ;
 
-void Audio_QueueSoundVariant(s32 arg0, s32 arg1) ;
+void Announcer_QueueLineWithBank(s32 arg0, s32 arg1) ;
 
 s32 Announcer_IsSpeaking(void) ;
 
@@ -616,7 +616,7 @@ void GbAudio_UpdateSquare2Registers(u8 channel)
 
 void func_800337D8(s32 arg0) ;
 
-void GbAudio_LoadWaveform(void) ;
+void func_800337FC(void) ;
 
 void func_80033864(s32 arg0) ;
 
@@ -624,7 +624,7 @@ void GbAudio_UpdateChannel4(s32 arg0) ;
 
 void GbAudio_UpdateNoiseRegisters(u8 channel) ;
 
-void GbAudio_LoadNote(u8 arg0) ;
+void func_800339DC(u8 arg0) ;
 
 void func_800339E4(void) ;
 
@@ -648,10 +648,10 @@ extern u8 D_800D2C6B;
 extern u8 GbAudio_ReadStreamByte(u8);
 extern void GbAudio_DispatchCommand(u8, u8);
 extern void GbAudio_ReadChannelParameters(u8, u8);
-extern void GbAudio_GetNoiseSample(void);
+extern void func_80033ED0(void);
 extern void GbAudio_SetNoteDuration(u8, u8);
 extern s32 GbAudio_GetNoteFrequency(u8, u8, u8);
-extern void GbAudio_LoadNote(u8);
+extern void func_800339DC(u8);
 void GbAudio_ProcessChannelStream(u8 channel) ;
 
 extern u8 GbAudio_ReadStreamByte(u8 arg0);
@@ -788,7 +788,7 @@ extern void GbAudio_UpdateChannels(void); void func_80034DF0(void) ;
 
 u8 func_80034E10(const u8 *arg0, s32 unused) ;
 
-void GbAudio_PlayMusic(u16 arg0) ;
+void GbAudio_SetMusicIdOrReset(u16 arg0) ;
 
 typedef struct Func80034E5CRecord {
     u8 unk0;
@@ -864,7 +864,7 @@ extern void Audio_ThreadMain(void *);
 extern s32 D_80124D00[19];
 void Thread4_CreateThread(void) ;
 
-extern void Audio_UpdateMusic(void);
+extern void Audio_Update(void);
 void Audio_UpdateFrame(void) ;
 
 s32 Audio_StopProcessing(void) ;
@@ -1055,7 +1055,7 @@ S1_unk_D_86002F34_alt19* GeoNode_CreateAmbientLight(S1_MainPoolState* arg0, S1_u
 
 s32 GeoNode_CreateUpdateLights(s32 arg0, s32 arg1) ;
 
-S1_GraphNode *GeoNode_CreateShadowContext(void *arg0, S1_GraphNode *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u16 arg8) ;
+S1_GraphNode *GeoNode_CreateModelContext(void *arg0, S1_GraphNode *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u16 arg8) ;
 
 S1_unk_D_86002F34_alt12* GeoNode_CreateShadow(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt12* arg1, s16 arg2, s16 arg3, s16 arg4,
                                     s16 arg5) ;
@@ -1066,7 +1066,7 @@ S1_unk_D_86002F34_alt21* GeoNode_CreateSwitchCase(S1_MainPoolState* arg0, S1_unk
 
 S1_unk_D_86002F34_alt5* GeoNode_CreateTranslateRotate(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt5* arg1, S1_Vec3f* arg2, S1_Vec3s* arg3) ;
 
-S1_unk_D_86002F34_alt22* GeoNode_CreateTranslate(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt22* arg1, S1_Vec3f* arg2) ;
+S1_unk_D_86002F34_alt22* GeoNode_CreateScale(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt22* arg1, S1_Vec3f* arg2) ;
 
 S1_unk_D_86002F34_alt6* GeoNode_CreateAnimatedPart(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt6* arg1, s16 arg2, s16 arg3, s16 arg4,
                                    S1_Vec3s* arg5, S1_Vec3s* arg6, S1_Vec3f* arg7) ;
@@ -1080,7 +1080,7 @@ void *GeoNode_CreateDisplayListMatrix(s32 arg0, s32 arg1, s32 arg2, s32 arg3, vo
 extern void *GeoNode_CreateDisplayListMatrix(s32, s32, s32, s32, void *);
 void *GeoNode_CreateDisplayListMatrixFromTransform(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) ;
 
-S1_unk_D_86002F34_alt9* GeoNode_CreateScale(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt9* arg1, s32 arg2, Gfx* arg3, S1_Vec3f* arg4,
+S1_unk_D_86002F34_alt9* GeoNode_CreateBillboard(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt9* arg1, s32 arg2, Gfx* arg3, S1_Vec3f* arg4,
                                    f32 arg5) ;
 
 S1_unk_func_80011B94* GeoNode_CreateDisplayList(S1_MainPoolState* arg0, S1_unk_func_80011B94* arg1, s32 arg2, Gfx* arg3) ;
@@ -1141,7 +1141,7 @@ extern s32 D_80124D60;
 
 void Geo_ProcessNodeChildren(void *root) ;
 
-extern void Geo_PrepareTranslate(s32);
+extern void Geo_PrepareScale(s32);
 extern void Geo_PrepareAnimatedPart(s32);
 void Geo_PrepareShadowChildren(s32 root) ;
 
@@ -1213,11 +1213,11 @@ void Geo_NodeTranslateRotate(S1_unk_D_86002F34_alt5 *arg0) ;
 
 extern s32 D_8009499C;
 extern Mtx *GeoRender_PushScaledMatrix(S1_Vec3f *, Mtx *);
-void Geo_NodeTranslate(S1_unk_D_86002F34_alt22 *arg0) ;
+void Geo_NodeScale(S1_unk_D_86002F34_alt22 *arg0) ;
 
 extern void Geo_PrepareShadowChildren(s32);
 
-void Geo_PrepareTranslate(s32 arg0) ;
+void Geo_PrepareScale(s32 arg0) ;
 
 extern void ModelAnim_EvaluateJointTransform(S1_Vec3f *, S1_Vec3s *, S1_Vec3f *, s32);
 extern void MtxF_SetRotationScaleTranslation(MtxF *, S1_Vec3f *, S1_Vec3s *, S1_Vec3f *);
@@ -1246,7 +1246,7 @@ void Geo_NodeDisplayListMatrix(S1_unk_D_86002F34_alt8 *arg0) ;
 
 extern Mtx *GeoRender_SetMatrix(MtxF *, Mtx *);
 
-void Geo_NodeScale(S1_unk_D_86002F34_alt9 *arg0) ;
+void Geo_NodeBillboard(S1_unk_D_86002F34_alt9 *arg0) ;
 
 void Geo_NodeDisplayList(S1_unk_func_80011B94 *arg0) ;
 
@@ -1389,7 +1389,7 @@ void GeoRender_SelectMaterialSlot(s16 slot) ;
 extern SceneMaterialParameters D_801261B0;
 void GeoRender_SetTextureMode(s16 arg0) ;
 
-s16 GeoRender_NormalizeTextureFormat(s16 arg0) ;
+s16 GeoRender_ResolveRenderLayer(s16 arg0) ;
 
 extern s32 D_800949A0;
 extern void GeoRender_SelectMaterialSlot(s16);
@@ -1516,7 +1516,7 @@ typedef struct {
 } SceneAnimationAsset;
 s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation) ;
 
-extern s32 PokeIcon_GetAnimationBufferIndex(u8 *);
+extern s32 SceneLoader_GetModelBufferIndex(u8 *);
 typedef struct {
     u16 first;
     u16 second;
@@ -1539,7 +1539,7 @@ s32 ModelAnim_GetAnimationRecord(S1_unk_D_86002F58_004_000 *arg0, s32 arg1) ;
 void *ModelAnim_GetAnimatedModelState(S1_unk_D_86002F58_004_000 *arg0) ;
 
 extern void _bzero(void *arg0, s32 arg1);
-void PokeIcon_InitBackgroundRequest(SceneBackgroundRequest *arg0, SceneLoadContext *arg1) ;
+void SceneLoader_InitResourceListRequest(SceneBackgroundRequest *arg0, SceneLoadContext *arg1) ;
 
 void func_8003F84C(SceneBackgroundRequest *arg0, u32 value1, u32 value2) ;
 
@@ -1547,7 +1547,7 @@ void func_8003F864(SceneBackgroundRequest *arg0) ;
 
 void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) ;
 
-void PokeIcon_PollBackgroundForObject(SceneBackgroundRequest *arg0) ;
+void SceneLoader_PollResourceListRequest(SceneBackgroundRequest *arg0) ;
 
 s32 func_8003F954(u16 value) ;
 
@@ -1640,7 +1640,7 @@ void geo_layout_cmd_create_switch_case(void) ;
 
 void geo_layout_cmd_create_translate_rotate(void) ;
 
-void geo_layout_cmd_create_translate(void) ;
+void geo_layout_cmd_create_scale(void) ;
 
 void geo_layout_cmd_create_animated_part(void) ;
 
@@ -1650,7 +1650,7 @@ void geo_layout_cmd_create_model_part(void) ;
 
 void geo_layout_cmd_create_display_list_matrix(void) ;
 
-void geo_layout_cmd_create_scale(void) ;
+void geo_layout_cmd_create_billboard(void) ;
 
 void geo_layout_cmd_create_display_list(void) ;
 
@@ -1695,7 +1695,7 @@ void Model_AdjustTextureColors(SceneTextureModel *model, S1_arg1_func_80010CA8 a
 typedef struct { s32 unused0; s32 unused1; s32 offset; s32 size; } CandidateJpegHeader;
 extern s32 Jpeg_DecodeImage(u32, s32, u8 *);
 extern void MainPool_ResetStateToOffset(void *, s32);
-void *Jpeg_AllocAndDecodeFragment(void *arg0, void *arg1, s32 arg2, CandidateJpegHeader *arg3) ;
+void *Jpeg_AllocAndDecodeImage(void *arg0, void *arg1, s32 arg2, CandidateJpegHeader *arg3) ;
 
 extern void Yay0_DecompressAndRelocate(u8 *, u8 *);
 u8 *Yay0_AllocAndDecompressFragment(void *arg0, u8 *arg1, s32 arg2, u8 *arg3) ;
@@ -1703,7 +1703,7 @@ u8 *Yay0_AllocAndDecompressFragment(void *arg0, u8 *arg1, s32 arg2, u8 *arg3) ;
 extern void Util_Memcpy(u32 *, const u32 *, s32);
 void *Asset_AllocAndCopyFragment(void *arg0, void *arg1, s32 arg2, s32 arg3, u32 arg4) ;
 
-extern void Dma_WriteChunks(u8 *, u8 *, u8 *, s32);
+extern void Dma_ReadRomChunks(u8 *, u8 *, u8 *, s32);
 s32 Fragment_LoadResourceFromRomRange(s32 pool, s32 destination, s32 start, s32 end, s32 buffer, s32 capacity) ;
 
 #define RELOCATIONS_SIZE 1
@@ -1751,14 +1751,14 @@ SceneProcessedModel *Fragment_ProcessGeoLayout();
 
 void Fragment_ProcessGeoLayoutList(S1_MemoryBlock* arg0, S1_arg1_func_80019420* arg1) ;
 
-/* mkdraft:PokeIcon_LoadModelArchive begin */
+/* mkdraft:SceneLoader_LoadModel begin */
 typedef struct { s16 kind; s16 id; s16 buffer; s8 variant; u8 unknown07; OSMesgQueue *reply; void *data; s32 source; u8 *destination; s32 size; S1_arg1_func_80010CA8 adjustment; } SceneWorkerMessageLoad;
 extern u8 *MainPool_InitState(u8 *, s32);
 extern void MainPool_FinalizeAllocation(S1_MemoryBlock *);
 extern OSThread D_80126530;
 
-void PokeIcon_LoadModelArchive(SceneWorkerMessageLoad *message) ;
-/* mkdraft:PokeIcon_LoadModelArchive end */
+void SceneLoader_LoadModel(SceneWorkerMessageLoad *message) ;
+/* mkdraft:SceneLoader_LoadModel end */
 
 typedef struct {
     s16 kind;
@@ -1776,18 +1776,18 @@ typedef struct {
 void PokeIcon_LoadResourceList(SceneWorkerMessageLoad *message) ;
 
 s32 BinArchive_LoadFileToPool(s32, s32, s32, s32, s32, s32);
-void PokeIcon_LoadImage(void *arg0) ;
+void SceneLoader_LoadImage(void *arg0) ;
 
 // Dispatcher passes an OSMesg (void*) that this handler reads as a
-// SceneWorkerMessageLoad (the typedef above PokeIcon_LoadModelArchive's splice).
-extern void PokeIcon_LoadModelArchive(SceneWorkerMessageLoad *);
-extern void PokeIcon_LoadAnimation(void *);
+// SceneWorkerMessageLoad (the typedef above SceneLoader_LoadModel's splice).
+extern void SceneLoader_LoadModel(SceneWorkerMessageLoad *);
+extern void SceneLoader_LoadAnimation(void *);
 extern OSMesgQueue D_80126F00;
-void PokeIcon_ThreadMain(void *arg0) ;
+void SceneLoader_ThreadMain(void *arg0) ;
 
-void PokeIcon_ThreadMain(void *);
+void SceneLoader_ThreadMain(void *);
 extern void *D_80126EE0;
-void PokeIcon_StartThread(void) ;
+void SceneLoader_StartThread(void) ;
 
 void PokeIcon_InitLoadContext(SceneLoadContext *context, s32 flags, s32 modelBufferSize) ;
 
@@ -1806,21 +1806,21 @@ void PokeIcon_InitResourceArchives(void) ;
 
 extern s32 D_80126F28;
 extern s32 D_80126F2C;
-void PokeIcon_OpenImageArchive(void) ;
+void SceneLoader_OpenImageArchive(void) ;
 
 extern s16 D_8009F428[];
-s32 PokeIcon_IsEffectSpeciesListEntry(s16 *arg0) ;
+s32 SceneLoader_IsEffectSpecies(s16 *arg0) ;
 
 typedef Func80041FA0State Func80041FA0Packed;
-s32 PokeIcon_RequestFrameLoadWithVariant(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) ;
+s32 SceneLoader_RequestModelLoad(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) ;
 void func_80041FA0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2) ;
 
 extern void *Util_Malloc(s32);
-s32 PokeIcon_RequestBackgroundLoad(SceneLoadContext *arg0, s32 arg1, s32 arg2) ;
+s32 SceneLoader_RequestResourceListLoad(SceneLoadContext *arg0, s32 arg1, s32 arg2) ;
 
-s32 PokeIcon_RequestAnimationLoad(SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3) ;
+s32 SceneLoader_RequestAnimationLoad(SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3) ;
 
-s32 PokeIcon_RequestImageLoad(SceneLoadContext *arg0, s32 arg1) ;
+s32 SceneLoader_RequestImageLoad(SceneLoadContext *arg0, s32 arg1) ;
 
 u32 Model_FindLowestTextureAddress(SceneTextureModel *model) ;
 
@@ -1842,21 +1842,21 @@ s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *context, SceneLoadResult 
 
 extern s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *, SceneLoadResult *);
 
-s32 PokeIcon_PollFrameLoad(SceneLoadContext *arg0) ;
+s32 SceneLoader_PollModelLoad(SceneLoadContext *arg0) ;
 
-s32 PokeIcon_PollBackgroundLoad(SceneLoadContext *arg0) ;
+s32 SceneLoader_PollResourceListLoad(SceneLoadContext *arg0) ;
 
-s32 PokeIcon_PollAnimationLoad(SceneLoadContext *arg0) ;
+s32 SceneLoader_PollAnimationLoad(SceneLoadContext *arg0) ;
 
-s32 PokeIcon_PollImageLoad(SceneLoadContext *arg0) ;
+s32 SceneLoader_PollImageLoad(SceneLoadContext *arg0) ;
 
-void PokeIcon_WaitFrameLoad(SceneLoadContext *arg0) ;
+void SceneLoader_WaitModelLoad(SceneLoadContext *arg0) ;
 
 void PokeIcon_WaitBackgroundLoad(SceneLoadContext *arg0) ;
 
-void PokeIcon_WaitAnimationLoad(SceneLoadContext *arg0) ;
+void SceneLoader_WaitAnimationLoad(SceneLoadContext *arg0) ;
 
-void PokeIcon_WaitImageLoad(SceneLoadContext *arg0) ;
+void SceneLoader_WaitImageLoad(SceneLoadContext *arg0) ;
 
 s32 func_80042A64(s32 arg0) ;
 
@@ -1867,7 +1867,7 @@ extern void MainPool_FinalizeAllocation(S1_MemoryBlock *arg0);
 extern s32 D_80126F24;
 S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32 arg0) ;
 
-s32 PokeIcon_GetAnimationBufferIndex(u8 *arg0) ;
+s32 SceneLoader_GetModelBufferIndex(u8 *arg0) ;
 
 typedef struct unk_func_8003A3EC {
     /* 0x00 */ S1_GraphNode unk_00;

@@ -68,8 +68,8 @@ void Font_LoadSizes(s32 arg0);
 void * Font_OpenArchive(void);
 u8 * Font_Init(s32 flags, s32 side);
 void Font_SetFlags(u16 arg0);
-void Font_DisableLineBreak(void);
-void Font_EnableLineBreak(void);
+void Font_EnableGlyphClipping(void);
+void Font_DisableGlyphClipping(void);
 void Font_ClearItemGroups(u8 *arg0, s32 arg1);
 s32 Font_SetItemGroups(s32 arg0, s32 arg1);
 s32 Font_IsTagSeparator(s32 arg0);
@@ -84,30 +84,30 @@ void Text_ApplyTexTag(u8 *state, u8 *input, s32 *x, s32 y, s32 append);
 void Font_TagLineHeight(u8 *arg0, u8 *arg1);
 s32 Font_TagLetterSpacing(u8 *arg0, u8 *arg1);
 void Text_ParseFaceTagArgs(u8 *text);
-void Text_ParseIconTagArgs(u8 *text);
-void Font_TagStatusIcon(u8 *arg0);
+void Text_ParseBattleTriggerTagArgs(u8 *text);
+void Text_ParseStatusTriggerTagArg(u8 *arg0);
 void Font_DrawAlignedText(s32 x, s32 y, s32 mode, const char *text);
 s32 Font_MeasureTextExtent(s32 font, s32 flags, const char *format, ...);
 void Font_Printf(s32 arg0, s32 arg1, const char *arg2, ...);
 void Font_PrintfAligned(s32 x, s32 y, s32 mode, const char *format, ...);
 void Font_DrawChar(s32 arg0, s32 arg1, s32 arg2);
 void Font_SetActive(s32 a0, s32 a1);
-void Font_SetEnvColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void Font_SetEnvColorMode(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void Font_SetPrimColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void Font_SetLineHeight(s32 arg0);
 void Font_ResetDrawState(void);
-void Font_DrawQueuedItems(void);
+void Font_EndDraw(void);
 void Font_EnableTwoCycleTexturing(void);
 void Font_DisableTwoCycleTexturing(void);
 void Font_ResetPrimColorStack(void);
 void Font_EndTexturedTextRendering(void);
 void Text_GetFaceTagArgs(s32 *first, s32 *second, u8 *text);
-void Text_GetIconTagArgs(u8 *first, u8 *second, u8 *third, u8 *text);
+void Text_GetBattleTriggerTagArgs(u8 *first, u8 *second, u8 *third, u8 *text);
 
 
 s32 Font_SelectLoadedFont(u8 *state, s32 mode, s32 font);
-s32 Font_PushEnvColor(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a);
-s32 Font_PushPrimColor(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a);
+s32 Font_StateSetEnvColor(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a);
+s32 Font_StateSetPrimColor(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a);
 void Font_StateSetLineHeight(u8 *arg0, s32 arg1);
 s32 Font_GetAnkGlyphIndex(u16 arg0);
 s32 Font_IdToSlot(s32 arg0);
@@ -121,6 +121,6 @@ u8 * Text_ProcessMarkupTag(u8 *state, u8 *input, s32 *x, s32 y, s32 draw);
 s32 Font_DrawGlyph(u8 *state, s32 x, s32 y, s32 character, s32 draw);
 void Font_SelectFont(s32 arg0, s32 arg1);
 
-void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
+void Font_SetEnvColor(s32 a0, s32 a1, s32 a2, s32 a3);
 
 #endif // _47580_H_

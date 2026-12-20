@@ -296,7 +296,7 @@ void Geo_PrepareShadowChildren(s32 root) {
                     Geo_PrepareShadowChildren((s32)node);
                     break;
                 case 0x13:
-                    Geo_PrepareTranslate((s32)node);
+                    Geo_PrepareScale((s32)node);
                     break;
                 case 0x14:
                     Geo_PrepareAnimatedPart((s32)node);
@@ -538,7 +538,7 @@ void Geo_NodeUpdateLights(S1_GraphNode *root) {
     }
 }
 
-/* mkdraft:Geo_NodeShadowContext begin */
+/* mkdraft:Geo_NodeModelContext begin */
 extern void func_800390D8(Mtx *);
 extern void func_8003D888(s16, Mtx *);
 extern void func_8003A370(s32);
@@ -548,7 +548,7 @@ extern void func_8003A370(s32);
 /* Shadow context node: draws the drop shadow under the current model when its
  * flag 2 is set, makes this node the active shadow context, clears the material
  * table and prepares or processes the children. Stadium 1 has the same node. */
-void Geo_NodeShadowContext(unk_func_800384C0 *arg0) {
+void Geo_NodeModelContext(unk_func_800384C0 *arg0) {
     s32 pad[2];
     MtxF *matrix;
     Vec3f position;
@@ -567,7 +567,7 @@ void Geo_NodeShadowContext(unk_func_800384C0 *arg0) {
         D_80124F68.top--;
     }
     // FAKE: alias write of D_80094920 (the word after D_8009491C); the named form
-    // folds the address into $s0 and costs an instruction. See Geo_NodeShadowContext.report.md.
+    // folds the address into $s0 and costs an instruction. See Geo_NodeModelContext.report.md.
     ((unk_func_800384C0 **)&D_8009491C)[1] = arg0;
     for (index = 0; index < 128; index++) D_80124D68[index] = 0;
     if (arg0->unk_28 & 1) {
@@ -576,7 +576,7 @@ void Geo_NodeShadowContext(unk_func_800384C0 *arg0) {
     func_8003A2C8(arg0);
     D_80094920 = NULL;
 }
-/* mkdraft:Geo_NodeShadowContext end */
+/* mkdraft:Geo_NodeModelContext end */
 
 void Geo_NodeCullDistance(S1_GraphNode *root) {
     S1_unk_D_86002F34_alt3 *range = (S1_unk_D_86002F34_alt3 *)root;
@@ -620,8 +620,8 @@ void Geo_NodeTranslateRotate(S1_unk_D_86002F34_alt5 *arg0) {
 
 /* Pushes a translation matrix and processes the children. While a shadow
  * context with flag 1 is active it reuses the fixed matrix cached by
- * Geo_PrepareTranslate instead of building a new one. Stadium 1 has the same node. */
-void Geo_NodeTranslate(S1_unk_D_86002F34_alt22 *arg0) {
+ * Geo_PrepareScale instead of building a new one. Stadium 1 has the same node. */
+void Geo_NodeScale(S1_unk_D_86002F34_alt22 *arg0) {
     s32 status = 0;
     if (D_80094920 != NULL && (D_80094920->unk_28 & 1) != 0) {
         status = 1;
@@ -635,9 +635,9 @@ void Geo_NodeTranslate(S1_unk_D_86002F34_alt22 *arg0) {
     D_80124F68.top--;
 }
 
-/* Shadow-prepare pass of Geo_NodeTranslate: pushes the translation matrix,
+/* Shadow-prepare pass of Geo_NodeScale: pushes the translation matrix,
  * caches its fixed-point copy for the draw pass and prepares the children. */
-void Geo_PrepareTranslate(s32 arg0) {
+void Geo_PrepareScale(s32 arg0) {
     D_8009499C = (s32)GeoRender_PushScaledMatrix((S1_Vec3f *)(arg0 + 0x18), NULL);
     Geo_PrepareShadowChildren(arg0);
     D_80124F68.top = D_80124F68.top - 1;
@@ -803,8 +803,8 @@ void Geo_NodeDisplayListMatrix(S1_unk_D_86002F34_alt8 *arg0) { s32 *counter = &D
 
 /* Pushes a camera-facing, scaled matrix built from the view matrix, draws the
  * node's display list and processes the children. Same as Stadium 1's
- * Geo_NodeScale. */
-void Geo_NodeScale(S1_unk_D_86002F34_alt9 *arg0) {
+ * Geo_NodeBillboard. */
+void Geo_NodeBillboard(S1_unk_D_86002F34_alt9 *arg0) {
     MtxF sp30;
     MtxF_ApplyScaleTransform(&sp30, (s32)&D_80094908->unk_60.mtxf, (s32)&D_80124F68.matrices[D_80124F68.top], (s32)&arg0->unk_1C, arg0->unk_28);
     D_80124F68.top++;

@@ -18,7 +18,7 @@ extern s32 func_8620581C(s32, u8 *, u8 *);
 extern void ModelRenderer_ClearDisplayObject(void *);
 extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 extern s32 ModelAnim_HasCrossedFrame(u8 *, s16);
-extern void Audio_PlaySoundWithResource(u16, void *);
+extern void Audio_PlaySoundWithPan(u16, void *);
 extern u8 *func_87F025B8(u8 *, void (*)(void));
 
 void SceneModel_InitPlayerAttachment(u8 *source, s32 player_index) {
@@ -312,7 +312,7 @@ void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
             ticks = D_8620E198->unk_3C;
             if ((s32)counter < ticks * 2) {
                 if ((s32)counter % ticks == 0) {
-                    Audio_PlaySoundWithResource(48901, metadata + 24);
+                    Audio_PlaySoundWithPan(48901, metadata + 24);
                 }
                 metadata[26]++;
             }

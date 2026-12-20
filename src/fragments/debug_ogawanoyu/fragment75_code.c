@@ -59,7 +59,7 @@ void func_8FA00020(s16 x, s16 y, s16 w, s16 h) {
 }
 
 /* mkdraft:func_8FA00380 begin */
-u8 Save_GetAcademyClassMedal(s32);
+u8 Save_GetAcademySectionClearFlag(s32);
 u8 func_80054794();
 s32 func_800547F4(u8);
 
@@ -76,15 +76,15 @@ void func_8FA00380(void) {
     u8 sp1F;
     u8 temp_v0;
 
-    sp27 = Save_GetAcademyClassMedal(0);
-    sp26 = Save_GetAcademyClassMedal(1);
-    sp25 = Save_GetAcademyClassMedal(2);
-    sp24 = Save_GetAcademyClassMedal(3);
-    sp23 = Save_GetAcademyClassMedal(4);
-    sp22 = Save_GetAcademyClassMedal(5);
-    sp21 = Save_GetAcademyClassMedal(6);
-    sp20 = Save_GetAcademyClassMedal(7);
-    sp1F = Save_GetAcademyClassMedal(8);
+    sp27 = Save_GetAcademySectionClearFlag(0);
+    sp26 = Save_GetAcademySectionClearFlag(1);
+    sp25 = Save_GetAcademySectionClearFlag(2);
+    sp24 = Save_GetAcademySectionClearFlag(3);
+    sp23 = Save_GetAcademySectionClearFlag(4);
+    sp22 = Save_GetAcademySectionClearFlag(5);
+    sp21 = Save_GetAcademySectionClearFlag(6);
+    sp20 = Save_GetAcademySectionClearFlag(7);
+    sp1F = Save_GetAcademySectionClearFlag(8);
     temp_v0 = func_80054794();
     D_8FA01990 = temp_v0;
     if ((sp24 == 1) && (sp27 == 1) && (sp21 == 1)) {
@@ -170,7 +170,7 @@ extern void func_8FA005A0(f32, void *);
 extern void func_80041E2C(void);
 extern s32 func_80041C98(s32);
 extern void func_80041FA0(s32, u16, F75Arg4);
-extern void PokeIcon_WaitFrameLoad(s32);
+extern void SceneLoader_WaitModelLoad(s32);
 extern void func_8003F2C4(s32, s32, s32);
 extern void func_8003F3BC(s32, s32);
 extern F75Arg4 D_8FA02040;
@@ -229,7 +229,7 @@ void func_8FA00724(void) {
         *(f32 *)(D_8FA02010 + 0x2C) = 0.0f;
         D_8FA02014 = D_8FA01D30[i] = func_80041C98(1);
         func_80041FA0(D_8FA02014, D_8FA02034, D_8FA02040);
-        PokeIcon_WaitFrameLoad(D_8FA02014);
+        SceneLoader_WaitModelLoad(D_8FA02014);
         D_8FA02038 = 0;
         // Reading D_8FA02038 back raises its uopt priority so its address gets s3.
         D_8FA0203C = D_8FA02038;
@@ -249,8 +249,8 @@ void func_8FA00AC0(void) {
 }
 
 extern s32 func_80054410(s32);
-extern u8 Save_GetAcademyClassMedal(s32);
-extern u8 Save_GetOptionsField01(void);
+extern u8 Save_GetAcademySectionClearFlag(s32);
+extern u8 Save_GetAcademyItemFlags(void);
 void func_8FA00AC8(void) {
     s32 pad; // FAKE
     u8 b5C[16];
@@ -260,7 +260,7 @@ void func_8FA00AC8(void) {
     D_8FA02014 = D_8FA01D30[0];
     Font_ResetDrawState();
     Font_SetActive(2, 0);
-    func_8004972C(255, 255, 255, 255);
+    Font_SetEnvColor(255, 255, 255, 255);
     // "モデル %dK" in EUC-JP (asm-processor no longer runs on this file to convert it).
     Font_Printf(30, 190, "\xA5\xE2\xA5\xC7\xA5\xEB %dK", (u32)(*(s32 *)(D_8FA02014 + 0x2C) + 0x3FF) >> 10);
     // "アニメ %dK" in EUC-JP.
@@ -272,11 +272,11 @@ void func_8FA00AC8(void) {
             p++;
         }
         for (i = 0, p = b4C; i < 9; i++) {
-            *p = Save_GetAcademyClassMedal(i);
+            *p = Save_GetAcademySectionClearFlag(i);
             p++;
         }
     }
-    HAL_Printf(D_8FA01988 + 10, D_8FA0198C, "Item flag = 0x%02X", Save_GetOptionsField01());
+    HAL_Printf(D_8FA01988 + 10, D_8FA0198C, "Item flag = 0x%02X", Save_GetAcademyItemFlags());
     HAL_Printf(D_8FA01988 + 10, D_8FA0198C + 10, "Battle 1 = %02X %02X %02X %02X %02X %02X %02X", b5C[0], b5C[1], b5C[2], b5C[3], b5C[4], b5C[5], b5C[6]);
     HAL_Printf(D_8FA01988 + 10, D_8FA0198C + 20, "Battle 2 = %02X %02X %02X %02X %02X", b5C[7], b5C[8], b5C[9], b5C[10], b5C[11]);
     HAL_Printf(D_8FA01988 + 10, D_8FA0198C + 30, "Battle 3 = %02X %02X %02X %02X", b5C[12], b5C[13], b5C[14], b5C[15]);
@@ -285,7 +285,7 @@ void func_8FA00AC8(void) {
     HAL_Printf(D_8FA01988 + 10, D_8FA0198C + 60, "Ohanashi 0x%02X, 0x%02X, 0x%02X", D_8FA02020[0], D_8FA02021[0], D_8FA02022[0]);
     HAL_Printf(D_8FA01988 + 10, D_8FA0198C + 70, "MEDAL 0x%02X", D_8FA01990);
     HAL_Printf(D_8FA01988, D_8FA0198C + D_8FA01984 * 10, ">");
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 // Not referenced by code or data (debug format strings); they follow func_8FA00AC8's strings in .rodata.
@@ -420,7 +420,7 @@ void func_8FA010B0(s16 arg0, s16 arg1, u8 arg2) {
 
 /* mkdraft:func_8FA01110 begin */
 extern u8 Save_GetAcademyEntry(s32);
-extern s32 Save_SetAcademyClassMedal(s32, u8);
+extern s32 Save_SetAcademySectionClearFlag(s32, u8);
 
 // Store 1 in saved-block byte 6 + arg0 when bit arg0 of every progress byte
 // returned by Save_GetAcademyEntry(i) is set, otherwise store 0. Mode 0 covers 20
@@ -445,26 +445,26 @@ void func_8FA01110(s16 arg0) {
     }
     if (all == 1) {
         switch (arg0) {
-        case 0: Save_SetAcademyClassMedal(6, 1); break;
-        case 1: Save_SetAcademyClassMedal(7, 1); break;
-        case 2: Save_SetAcademyClassMedal(8, 1); break;
+        case 0: Save_SetAcademySectionClearFlag(6, 1); break;
+        case 1: Save_SetAcademySectionClearFlag(7, 1); break;
+        case 2: Save_SetAcademySectionClearFlag(8, 1); break;
         }
     } else {
         switch (arg0) {
-        case 0: Save_SetAcademyClassMedal(6, 0); break;
-        case 1: Save_SetAcademyClassMedal(7, 0); break;
-        case 2: Save_SetAcademyClassMedal(8, 0); break;
+        case 0: Save_SetAcademySectionClearFlag(6, 0); break;
+        case 1: Save_SetAcademySectionClearFlag(7, 0); break;
+        case 2: Save_SetAcademySectionClearFlag(8, 0); break;
         }
     }
 }
 /* mkdraft:func_8FA01110 end */
 
 /* mkdraft:func_8FA0125C begin */
-extern u8 Save_GetOptionsField01(void);
-extern s32 Save_SetOptionsField01(u8 arg0);
+extern u8 Save_GetAcademyItemFlags(void);
+extern s32 Save_SetAcademyItemFlags(u8 arg0);
 extern s32 func_80054488(s32 arg0, u8 arg1);
-extern u8 Save_GetAcademyClassMedal(s32 arg0);
-extern s32 Save_SetAcademyClassMedal(s32 arg0, u8 arg1);
+extern u8 Save_GetAcademySectionClearFlag(s32 arg0);
+extern s32 Save_SetAcademySectionClearFlag(s32 arg0, u8 arg1);
 extern void func_8FA01110(s16 arg0);
 
 
@@ -500,10 +500,10 @@ s32 func_8FA0125C(void) {
     if ((*(u16 *)(input + 8) & 0x8000) != 0) {
         switch (D_8FA01984) {
         case 0:
-            if (!Save_GetOptionsField01()) {
-                Save_SetOptionsField01(0xFF);
+            if (!Save_GetAcademyItemFlags()) {
+                Save_SetAcademyItemFlags(0xFF);
             } else {
-                Save_SetOptionsField01(0);
+                Save_SetAcademyItemFlags(0);
             }
             break;
         case 1:
@@ -515,9 +515,9 @@ s32 func_8FA0125C(void) {
                 func_80054488(i, (D_8FA02050[0] >> i) & 1);
             }
             if (D_8FA02050[0] == 0x7F) {
-                Save_SetAcademyClassMedal(0, 1);
+                Save_SetAcademySectionClearFlag(0, 1);
             } else {
-                Save_SetAcademyClassMedal(0, 0);
+                Save_SetAcademySectionClearFlag(0, 0);
             }
             func_8FA00380();
             break;
@@ -530,9 +530,9 @@ s32 func_8FA0125C(void) {
                 func_80054488(i + 7, (D_8FA02050[1] >> i) & 1);
             }
             if (D_8FA02050[1] == 0x1F) {
-                Save_SetAcademyClassMedal(1, 1);
+                Save_SetAcademySectionClearFlag(1, 1);
             } else {
-                Save_SetAcademyClassMedal(1, 0);
+                Save_SetAcademySectionClearFlag(1, 0);
             }
             func_8FA00380();
             break;
@@ -545,18 +545,18 @@ s32 func_8FA0125C(void) {
                 func_80054488(i + 12, (D_8FA02050[2] >> i) & 1);
             }
             if (D_8FA02050[2] == 0xF) {
-                Save_SetAcademyClassMedal(2, 1);
+                Save_SetAcademySectionClearFlag(2, 1);
             } else {
-                Save_SetAcademyClassMedal(2, 0);
+                Save_SetAcademySectionClearFlag(2, 0);
             }
             func_8FA00380();
             break;
         case 4:
             break;
         case 5:
-            flag1 = Save_GetAcademyClassMedal(3);
-            flag2 = Save_GetAcademyClassMedal(4);
-            flag3 = Save_GetAcademyClassMedal(5);
+            flag1 = Save_GetAcademySectionClearFlag(3);
+            flag2 = Save_GetAcademySectionClearFlag(4);
+            flag3 = Save_GetAcademySectionClearFlag(5);
             if (flag1 == 0 && flag2 == 0 && flag3 == 0) {
                 flag1 = 1;
             } else if (flag1 == 1 && flag2 == 0 && flag3 == 0) {
@@ -568,9 +568,9 @@ s32 func_8FA0125C(void) {
                 flag2 = 0;
                 flag3 = 0;
             }
-            Save_SetAcademyClassMedal(3, flag1);
-            Save_SetAcademyClassMedal(4, flag2);
-            Save_SetAcademyClassMedal(5, flag3);
+            Save_SetAcademySectionClearFlag(3, flag1);
+            Save_SetAcademySectionClearFlag(4, flag2);
+            Save_SetAcademySectionClearFlag(5, flag3);
             func_8FA00380();
             break;
         case 6:

@@ -70,10 +70,10 @@ void func_87F0C7B0(FadeTimer* unused) {
         if (scrollPosition < -width) scrollPosition = scrollPosition + width + 0x3C;
         Font_ResetDrawState();
         Font_SetActive(2, 0);
-        func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         Font_Printf(scrollPosition, 0xAA, text);
         Font_Printf(width + scrollPosition + 0x3C, 0xAA, text);
-        Font_DrawQueuedItems();
+        Font_EndDraw();
     }
 }
 void func_87F0C88C(FadeTimer* timer) {

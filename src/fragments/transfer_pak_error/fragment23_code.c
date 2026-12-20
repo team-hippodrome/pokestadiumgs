@@ -409,7 +409,7 @@ void func_82A00BF4(void)
   while (var_s0 != 4);
 }
 extern s32 UiScript_Load(s32);
-extern void UiScript_CheckResources(s32, s32 *);
+extern void UiScript_LoadResources(s32, s32 *);
 extern void UiNode_SetCallback(void *, void *, s32);
 
 // Loads the three scene models and binds their node callbacks. The setup state is a
@@ -428,13 +428,13 @@ void func_82A00C84(s32 arg0, s32 arg1) {
     sState.cursorX = -1;
     sState.cursorY = -1;
     if ((sState.modelA = UiScript_Load(0x24)) != 0) {
-        UiScript_CheckResources(sState.modelA, 0);
+        UiScript_LoadResources(sState.modelA, 0);
     }
     if ((sState.modelB = UiScript_Load(0xD)) != 0) {
-        UiScript_CheckResources(sState.modelB, 0);
+        UiScript_LoadResources(sState.modelB, 0);
     }
     if ((sState.modelC = UiScript_Load(0x14)) != 0) {
-        UiScript_CheckResources(sState.modelC, 0);
+        UiScript_LoadResources(sState.modelC, 0);
     }
     size = main_pool_get_available();
     pool = MainPool_AllocState(size, 0);

@@ -55,7 +55,7 @@ void Game_State06_Academy(void) {
                 fragment_b = BattleSetup_GetModeCode() & 0xFFFF;
                 fragment_a = BattleSetup_GetRoom();
                 BattleSetup_SetTrainerSet((u16)fragment_b, fragment_a, BattleSetup_IsRound2());
-                BattleSetup_SetTrainerIndex(context->unk_30->unk_01);
+                BattleSetup_SetBattleIndex(context->unk_30->unk_01);
                 func_8006ABD8(&config);
                 func_8006AC28(0);
                 BattleSetup_SetStage(27);

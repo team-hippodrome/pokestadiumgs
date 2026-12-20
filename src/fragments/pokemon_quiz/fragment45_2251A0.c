@@ -607,7 +607,7 @@ s32 TextLabel_DrawCallback(s32 phase, void *record) {
         Font_SetActive(*(u16 *)(node + 36), 0);
         Font_SetLetterSpacing(1);
         Font_SetLineHeight(32);
-        func_8004972C(foreground.bytes[0], foreground.bytes[1], foreground.bytes[2], foreground.bytes[3]);
+        Font_SetEnvColor(foreground.bytes[0], foreground.bytes[1], foreground.bytes[2], foreground.bytes[3]);
         Font_SetPrimColor(shadow.bytes[0], shadow.bytes[1], shadow.bytes[2], shadow.bytes[3]);
         switch (node[39] & 0xF) {
         case 2: alignment = 0; break;
@@ -617,7 +617,7 @@ s32 TextLabel_DrawCallback(s32 phase, void *record) {
         }
         Font_PrintfAligned(x, y, alignment, text);
         Font_DisableTwoCycleTexturing();
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         break;
     }
     return 0;

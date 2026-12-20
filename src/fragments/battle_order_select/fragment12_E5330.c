@@ -263,7 +263,7 @@ void func_814005B0(void) {
 void Fragment11_DrawThickPanelFrame(s32, s32, s32, s32);
 void func_80006F70(Gfx **, s16, s16, s16, s16);
 void Font_ResetDrawState(void);
-void Font_DrawQueuedItems(void);
+void Font_EndDraw(void);
 void Font_SetActive(s32, s32);
 void Font_Printf(s32, s32, const char *, ...);
 void Font_PrintfAligned(s32, s32, s32, const char *, ...);
@@ -298,7 +298,7 @@ void Fragment12_DrawChoicePanel(s32 x, s32 y, s32 width, s32 height, f32 transit
         Font_Printf(inner_x, y + 48, label_text);
         Font_Printf(inner_x, y + 78, Text_GetString(17, 6));
         Font_PrintfAligned(x + 129, y + 16, 3, Text_GetString(17, 4));
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         // Reuse Y for the selected row offset before advancing the cursor phase.
         inner_y = selected_row * 30;
         func_81608918(x + 31, y + inner_y + 48, cursor_phase);
@@ -335,7 +335,7 @@ void Fragment12_DrawCompactChoicePanel(s32 x, s32 y, s32 width, s32 height, f32 
         Font_Printf(inner_x, y + 40, label_text);
         Font_Printf(inner_x, y + 66, Text_GetString(17, 6));
         Font_PrintfAligned(x + 14, y + 14, 0, Text_GetString(17, 4));
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         // Reuse Y for the selected row offset before advancing the cursor phase.
         inner_y = selected_row * 26;
         func_81608918(x + 31, y + inner_y + 40, cursor_phase);
@@ -376,7 +376,7 @@ void Fragment12_DrawMessagePanel(s32 x, s32 y, s32 width, s32 height, f32 transi
         Font_SetActive(16, 1);
         Font_SetLineHeight(30);
         Font_PrintfAligned(x + 85, y + line_offset + 16, 3, (const char *)message);
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         func_80006F70(&D_800D0510, 0, 0, 640, 480);
     }
 }
@@ -403,7 +403,7 @@ void Fragment12_DrawValueMessagePanel(s32 x, s32 y, s32 width, s32 height, s32 v
         Font_SetActive(16, 1);
         Font_SetLineHeight(30);
         Font_PrintfAligned(x + 129, y + 16, 3, formatted_text);
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         func_80006F70(&D_800D0510, 0, 0, 640, 480);
     }
 }
@@ -430,7 +430,7 @@ void Fragment12_DrawCompactValueMessagePanel(s32 x, s32 y, s32 width, s32 height
         Font_SetActive(8, 1);
         Font_SetLineHeight(26);
         Font_PrintfAligned((width / 2) + x, y + 14, 3, formatted_text);
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         func_80006F70(&D_800D0510, 0, 0, 640, 480);
     }
 }
@@ -731,7 +731,7 @@ void Fragment12_DrawScrollingFooter(s32 single_copy, s32 include_suffix) {
     } else {
         Font_Printf(261 - scroll_position, 425, D_814078F0, main_text, suffix, main_text, suffix);
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_80006F70(&D_800D0510, 0, 0, 640, 480);
 }
 

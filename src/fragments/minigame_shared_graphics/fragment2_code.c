@@ -113,7 +113,7 @@ void func_8190037C(s32 arg0) {
             sBlinkTimer = 0;
         }
         Font_SetActive(1, 0);
-        func_8004972C(255, 255, 255, 255);
+        Font_SetEnvColor(255, 255, 255, 255);
         if (D_81900DF8 != 0 || sBlinkTimer >= 10) {
             Font_PrintfAligned(100, 40, 1, D_81900800, D_81900710);
         }
@@ -123,7 +123,7 @@ void func_8190037C(s32 arg0) {
         if (D_81900DF8 != 2 || sBlinkTimer >= 10) {
             Font_PrintfAligned(100, 60, 1, D_81900818, D_81900714);
         }
-        Font_DrawQueuedItems();
+        Font_EndDraw();
     }
 }
 

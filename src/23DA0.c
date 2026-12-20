@@ -84,7 +84,7 @@ void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2) {
     switch (arg2) {
         case 0:
             if (Audio_GetSpeciesMaskBit(arg0) == 0) {
-                Audio_FadeOutAnimationCry(0x14);
+                Audio_FadeOutVoiceCue(0x14);
             }
             switch (arg0) {
                 case 0x2D:
@@ -96,7 +96,7 @@ void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2) {
                     sel = 0;
                     break;
                 case 0x85:
-                    Audio_PlayJingle(0x28, 0, 0);
+                    Audio_PlayBattleSfx(0x28, 0, 0);
                     return;
                 case 0x7A:
                     if (arg1 == 0x2A || arg1 == 0x5A || arg1 == 0x5C || arg1 == 0x5E || arg1 == 0xAD) {
@@ -195,7 +195,7 @@ void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2) {
             break;
         case 2:
             if (Audio_GetSpeciesMaskBit(arg0) == 0) {
-                Audio_FadeOutAnimationCry(0x14);
+                Audio_FadeOutVoiceCue(0x14);
             }
             switch (arg0) {
                 case 0x2D:
@@ -207,7 +207,7 @@ void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2) {
                     sel = 0;
                     break;
                 case 0x85:
-                    Audio_PlayJingle(0x28, 0, 0);
+                    Audio_PlayBattleSfx(0x28, 0, 0);
                     return;
                 case 0x7A:
                     if (arg1 == 0x2A || arg1 == 0x5A || arg1 == 0x5C || arg1 == 0x5E || arg1 == 0xAD) {
@@ -228,22 +228,22 @@ void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2) {
             }
             break;
         case 15:
-            Audio_FadeOutAnimationCry(0x14);
+            Audio_FadeOutVoiceCue(0x14);
             v = vol + 6;
             sel = 0;
             break;
         case 16:
-            Audio_FadeOutAnimationCry(0x14);
+            Audio_FadeOutVoiceCue(0x14);
             v = vol + 7;
             sel = 0;
             break;
         case 3:
-            Audio_FadeOutAnimationCry(0x14);
+            Audio_FadeOutVoiceCue(0x14);
             v = vol + 2;
             sel = 0;
             break;
         case 4:
-            Audio_FadeOutAnimationCry(0x14);
+            Audio_FadeOutVoiceCue(0x14);
             v = vol + 3;
             sel = 0;
             break;
@@ -316,7 +316,7 @@ void Audio_ScheduleMoveSfxFadeOut(s32 arg0, s32 arg1) {
 }
 
 /* Per-update countdown of the timer set by Audio_ScheduleMoveSfxFadeOut: when D_80090224 drops below 0,
- * fades sequence player 1 out over D_80090228 frames (Audio_FadeOutPlayer1) and clears D_80090228. Called from Audio_UpdateMusic. */
+ * fades sequence player 1 out over D_80090228 frames (Audio_FadeOutPlayer1) and clears D_80090228. Called from Audio_Update. */
 void Audio_UpdateMoveSfxFadeOutTimer(void) {
     if (D_80090224 >= 0) {
         D_80090224--;

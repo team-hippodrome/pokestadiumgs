@@ -96,7 +96,7 @@ void func_8F400198(void) {
 
 
 extern s32 ModelPreview_SetSpecies(void *, s32);
-extern s32 SpeciesModel_GetRotation(s32, void *);
+extern s32 SpeciesModel_GetPosition(s32, void *);
 extern f32 SpeciesModel_GetScale(s32);
 extern s32 func_8004BA34(s32);
 extern f32 func_8004BAE8(s32, s32);
@@ -204,7 +204,7 @@ void func_8F4001CC(void)
       IconPose_SetPosition(D_8F4020E4, D_8F4020C2, vec);
       return;
     }
-      SpeciesModel_GetRotation(D_8F4020C2, vec);
+      SpeciesModel_GetPosition(D_8F4020C2, vec);
       if ((*((u16 *) (((u8 *) D_80087200) + 6))) & 0x200)
     {
       vec[0] -= 1.0f;
@@ -231,7 +231,7 @@ void func_8F4001CC(void)
       IconPose_SetPosition(D_8F4020E4, D_8F4020C2, vec);
       return;
     }
-      SpeciesModel_GetRotation(D_8F4020C2, vec);
+      SpeciesModel_GetPosition(D_8F4020C2, vec);
       if ((*((u16 *) (((u8 *) D_80087200) + 6))) & 0x200)
     {
       vec[1] -= 1.0f;
@@ -258,7 +258,7 @@ void func_8F4001CC(void)
       IconPose_SetPosition(D_8F4020E4, D_8F4020C2, vec);
       return;
     }
-      SpeciesModel_GetRotation(D_8F4020C2, vec);
+      SpeciesModel_GetPosition(D_8F4020C2, vec);
       if ((*((u16 *) (((u8 *) D_80087200) + 6))) & 0x200)
     {
       vec[2] -= 1.0f;
@@ -534,14 +534,14 @@ void func_8F400DE8(void) {
 
 void func_8F400E74(s32 arg0, s32 arg1, s32 arg2) {
     if (arg0 == arg1) {
-        func_8004972C(0xFF, 0xFF, 0, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
         return;
     }
     if (arg2 == 0) {
-        func_8004972C(0x80, 0x80, 0x80, 0xFF);
+        Font_SetEnvColor(0x80, 0x80, 0x80, 0xFF);
         return;
     }
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
 }
 
 // Text overlay drawn by func_8F401918 after the preview. Always prints message 8 of
@@ -552,21 +552,21 @@ void func_8F400E74(s32 arg0, s32 arg1, s32 arg2) {
 void func_8F400EE0(s32 arg0, s32 arg1) {
     Font_ResetDrawState();
     Font_EnableTwoCycleTexturing();
-    func_8004972C(0, 0, 0xFF, 0xFF);
+    Font_SetEnvColor(0, 0, 0xFF, 0xFF);
     Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetActive(16, 0);
     Font_PrintfAligned(320, 40, 1, Text_GetString(66, 8));
     if (arg0 != 0) {
-        func_8004972C(0, 0, 0xFF, 0xFF);
+        Font_SetEnvColor(0, 0, 0xFF, 0xFF);
         Font_SetPrimColor(0, 0xFF, 0xFF, 0xFF);
         Font_SetActive(8, 0);
         Font_PrintfAligned(320, 64, 1, Text_GetString(66, D_8F402030[*(s16 *)&D_8F4020C0]));
     }
     if (arg1 != 0) {
-        func_8004972C(0, 0, 0xFF, 0xFF);
+        Font_SetEnvColor(0, 0, 0xFF, 0xFF);
         Font_SetPrimColor(0, 0xFF, 0xFF, 0xFF);
         Font_SetActive(8, 0);
-        Font_PrintfAligned(320, 64, 1, "%03d:%s", D_8F402100, SpeciesModel_GetName(D_8F402100));
+        Font_PrintfAligned(320, 64, 1, "%03d:%s", D_8F402100, Species_GetName(D_8F402100));
     }
     Font_DisableTwoCycleTexturing();
     if (D_8F4020CC != NULL) {
@@ -590,7 +590,7 @@ void func_8F400EE0(s32 arg0, s32 arg1) {
         Font_PrintfAligned(400, 260, 1, Text_GetString(66, 31));
         func_8F400E74(D_8F4020E8, 0, D_8F4020EC);
         Font_PrintfAligned(400, 100, 0, "%03d", D_8F4020C2);
-        Font_PrintfAligned(400, 120, 0, "%s", SpeciesModel_GetName(D_8F4020C2));
+        Font_PrintfAligned(400, 120, 0, "%s", Species_GetName(D_8F4020C2));
         func_8F400E74(D_8F4020E8, 1, D_8F4020EE);
         Font_PrintfAligned(400, 140, 0, "%4d", (s32)*(f32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x24));
         func_8F400E74(D_8F4020E8, 2, D_8F4020F0);
@@ -604,7 +604,7 @@ void func_8F400EE0(s32 arg0, s32 arg1) {
         func_8F400E74(D_8F4020E8, 6, D_8F4020F8);
         Font_PrintfAligned(400, 240, 0, "%3d", *(s32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x48) >> 16);
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 void func_8F401464(void) {
@@ -617,25 +617,25 @@ void func_8F401464(void) {
     Font_ResetDrawState();
     Font_SetActive(8, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetPrimColor(0, 0xFF, 0xFF, 0xFF);
     Font_Printf(140, 140, Text_GetString(66, 19));
     Font_DisableTwoCycleTexturing();
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     selection = (s16 *)&D_8F4020C0;
     extra = &D_8F4020FC;
     for (i = 0, y = 180; i < 5; i++, y += 22) {
         if (i != *selection) {
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         } else {
-            func_8004972C(0xFF, 0xFF, 0, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
         }
         Font_Printf(140, y, Text_GetString(66, D_8F402030[i]));
         if (i == 4) {
             Font_PrintfAligned(500, y, 2, Text_GetString(66, *extra + 34));
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 // Close to fragment20's func_82609938; also skips drawing when arg5 is not positive.
@@ -888,7 +888,7 @@ s32 func_8F401C30(s32 arg0) {
 /* mkdraft:func_8F401D88 begin */
 extern s32 ModelPreview_PollModelLoad();
 extern s32 ModelPreview_Render(s32 arg0);
-extern s32 SpeciesModel_GetRotation(s32, void *);
+extern s32 SpeciesModel_GetPosition(s32, void *);
 extern f32 SpeciesModel_GetScale(s32);
 extern s32 func_8004BA34(s32);
 extern f32 func_8004BAE8(s32, s32);
@@ -921,7 +921,7 @@ void func_8F401D88(void) {
                 ModelAnim_SetFrame(*(u8 **)(*pcc + 0x1C), (s16)func_8004BC6C(*pe4, *pc2));
             } else {
                 *(f32 *)(*pcc + 0x10) = SpeciesModel_GetScale(*pc2);
-                SpeciesModel_GetRotation(*pc2, *(u8 **)(*pcc + 0x1C) + 0x24);
+                SpeciesModel_GetPosition(*pc2, *(u8 **)(*pcc + 0x1C) + 0x24);
                 if (*pf8 != 0) {
                     ModelAnim_SetFrame(*(u8 **)(*pcc + 0x1C), (s16)func_8004BA34(*pc2));
                 }

@@ -18,7 +18,7 @@
 extern void func_8AB00B78(s32);
 
 extern s32 TextLabel_DrawCallback(s32, u8 *);
-extern s32 UiScript_CheckResources(s32, s32);
+extern s32 UiScript_LoadResources(s32, s32);
 extern void UiNode_SetCallback(void *, s32 (*)(s32, u8 *), u8 *);
 extern void func_8AB00B98(u8 *, u32);
 extern int func_8AB023EC();
@@ -60,7 +60,7 @@ void *func_8AB080A0(void) {
         }
     }
     handle = UiScript_Load(0xE1);
-    UiScript_CheckResources(handle, 0);
+    UiScript_LoadResources(handle, 0);
     i = main_pool_get_available();
     pool = MainPool_AllocState(i, 0);
     D_8AB16A40 = UiScript_Build(pool, handle);
@@ -1110,7 +1110,7 @@ s32 func_8AB0A720(s32 arg0) {
         Audio_PlayMusic(0x37);
         dummy3 = D_8AB16C20[1]; if (dummy3 == 0) {} // FAKE
         dummy2 = D_8AB16C20[1]; if (dummy2 == 0) {} // FAKE
-        Audio_PlaySoundWithKind(0xCA0F, 0x24);
+        Audio_PlaySoundWithDuration(0xCA0F, 0x24);
         func_8AB007E0();
         D_8AB126A0 = 0;
         *(u16 *)((u8 *)(*(u16 **)((u8 *)D_8AB16C20 + 0)) + 2) = (u16)(*(u16 *)((u8 *)(*(u16 **)((u8 *)D_8AB16C20 + 0)) + 2) & 0xFFFD);

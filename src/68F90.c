@@ -103,7 +103,7 @@ extern s32 func_8006A2EC(void);
 extern s32 BattleSetup_GetRules(void);
 extern s32 func_8006A51C(s32);
 extern s32 BattleSetup_GetStage(void);
-extern s32 BattleSetup_SetTrainerIndex(s16);
+extern s32 BattleSetup_SetBattleIndex(s16);
 extern s32 BattleSetup_SetBattleCount(s16);
 extern s32 BattleSetup_GetBattleIndex(void);
 extern s32 BattleSetup_GetStageForRoom(s32, s32, s32);
@@ -189,7 +189,7 @@ void Game_State13_EventBattle(void) {
                 Fragment_Load((((u32)D_84300000 & 0x0FF00000) >> 20) - 16, fragment81_ROM_START, fragment82_ROM_START);
                 Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 16,
                                      fragment20_ROM_START, fragment21_ROM_START, 1, (u32)context->unk_2C);
-                BattleSetup_SetTrainerIndex(context->unk_2C->unk_88);
+                BattleSetup_SetBattleIndex(context->unk_2C->unk_88);
                 BattleSetup_SetBattleCount(context->unk_2C->unk_8A);
                 temp_s1 = BattleSetup_GetModeCode() & 0xFFFF;
                 temp_s0 = BattleSetup_GetRoom();

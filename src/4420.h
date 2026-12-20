@@ -98,7 +98,7 @@ void func_80004B78(void);
 s32 BinArchive_GetCachedFile(BinArchive *archive, s32 file_number);
 
 
-void Dma_WriteChunks(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3);
+void Dma_ReadRomChunks(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3);
 u8 * Asset_LoadCompressed(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3);
 void Memmap_ClearSegmentOnBlockFree(void *base_addr, u32 addr);
 void * BinArchive_GetFile(s32 arg0, s32 arg1);

@@ -130,7 +130,7 @@ s32 TextMode8_ChooseCpuAnswerMask(TextMode8AnswerRow *row) {
 
 
 extern s32 UiScript_Load(s32);
-extern void UiScript_CheckResources(s32, s32);
+extern void UiScript_LoadResources(s32, s32);
 extern s32 func_80040E80(s32, void *);
 extern void *func_8AC06D8C();
 extern void func_8AB01378(s32, void *, s16);
@@ -180,7 +180,7 @@ void *func_8AB0D5F4(void) {
         }
     }
     temp_v0 = UiScript_Load(0xE1);
-    UiScript_CheckResources(temp_v0, 0);
+    UiScript_LoadResources(temp_v0, 0);
     temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
     D_8AB16FA0 = UiScript_Build(temp_v0_2, temp_v0);
     D_8AB17234 = func_80040E80(temp_v0_2, &D_8AB112C8);
@@ -947,7 +947,7 @@ s32 func_8AB0F5F8(s32 arg0) {
         }
         *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16) (*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
         Audio_PlayMusic(0x37);
-        Audio_PlaySoundWithKind(0xCA0F, 0x24);
+        Audio_PlaySoundWithDuration(0xCA0F, 0x24);
         func_8AB007E0();
         D_8AB126A0 = 0;
         break;

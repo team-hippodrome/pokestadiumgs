@@ -268,7 +268,7 @@ extern void *func_87F0AB08(void *node, s32 id, void (*callback)(s32, void *), vo
 // FAKE: the callee returns void (//@src/4CC20.c) but is declared with an s32
 // result, because the discarded result keeps v0 reserved in uopt's temp
 // coloring. A void declaration scores 20 (the slot pointer lands in $v1).
-extern s32 UiScript_CheckResources(u8 *cursor, s32 *errors);
+extern s32 UiScript_LoadResources(u8 *cursor, s32 *errors);
 // Not declared by the included headers; the prototype is required because an
 // implicit int result also keeps v0 reserved after the call (score 15).
 
@@ -286,7 +286,7 @@ void func_87F014C4(s32 arg0, s32 arg1) {
         *(s32 *)(D_87F0F610 + slot_offset + 0x20) = UiScript_Build((s32)pool_block,
             *(s32 *)(D_87F0F610 + slot_offset + 0x14));
         MainPool_FinalizeAllocation(pool_block);
-        UiScript_CheckResources(*(u8 **)(D_87F0F610 + slot_offset + 0x14), (s32 *)(D_87F0F610 + 0x2C));
+        UiScript_LoadResources(*(u8 **)(D_87F0F610 + slot_offset + 0x14), (s32 *)(D_87F0F610 + 0x2C));
         // 'PNC1'..'PNC3' channel ids and 'PKM1'..'PKM4' sequence ids.
         // func_87F01110 and func_87F012BC are the per-sequence callbacks;
         // func_87F012BC sets or clears bit 1 of the node's flags word.

@@ -213,7 +213,7 @@ void GbText_DecodeName(void *arg0, void *arg1) {
  * Copies a 10-byte Game Boy name field, appends the 0x50 terminator and decodes it with GbText_DecodeTrainerName, which replaces a lone 0x5D byte (the GB <TRAINER> control code) with the text from Text_GetString(0x41, 2).
  * Called by GbSave_ImportName (//@src/585D0.c), Pokemon_UnpackSaveRecord (//@src/615D0.c).
  */
-void GbText_DecodeName10(void *arg0, void *arg1) {
+void GbText_DecodeTrainerName10(void *arg0, void *arg1) {
     u8 sp1C[11];
     _bcopy(arg1, sp1C, 0xA);
     sp1C[0xA] = 0x50;
@@ -372,8 +372,8 @@ void GbMon_UnpackGen2Box(unk_func_80060FF8 *arg0, u8 *arg1) {
 void Pokemon_UnpackSaveRecord(u8 *arg0, u8 *arg1) {
     _bcopy(arg1, arg0, 0x24);
     _bcopy(arg1 + 0x30, arg0 + 0x4C, 0xB);
-    GbText_DecodeName10(arg0 + 0x34, arg1 + 0x24);
-    GbText_DecodeName10(arg0 + 0x40, arg1 + 0x30);
+    GbText_DecodeTrainerName10(arg0 + 0x34, arg1 + 0x24);
+    GbText_DecodeTrainerName10(arg0 + 0x40, arg1 + 0x30);
     arg0[0x24] = 0;
 }
 
@@ -858,15 +858,15 @@ s32 Deck_WriteEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
     return transferred;
 }
 
-/* Copies the name of species `arg1` (SpeciesModel_GetName) into `arg0` and returns `arg0`.
+/* Copies the name of species `arg1` (Species_GetName) into `arg0` and returns `arg0`.
  * Stadium 1 twin: Text_CopySpeciesName. */
 s32 Text_CopySpeciesName(s32 arg0, s32 arg1) {
     extern char *func_80060F68(char *, char *);
-    func_80060F68(arg0, SpeciesModel_GetName(arg1));
+    func_80060F68(arg0, Species_GetName(arg1));
     return arg0;
 }
 
-extern s32 GbMail_IsMessageValid(s32);
+extern s32 GbText_IsValid(s32);
 extern void _bcopy(const void *, void *, s32);
 void GbMail_ImportRecord(u8 *dest, u8 *src) {
     s32 language = 1;
@@ -889,7 +889,7 @@ void GbMail_ImportRecord(u8 *dest, u8 *src) {
             break;
         }
     }
-    if (GbMail_IsMessageValid((s32)(dest + 0x44))) {
+    if (GbText_IsValid((s32)(dest + 0x44))) {
         GbText_Decode((s8 *)dest, dest + 0x44, language);
     } else {
         HAL_Strcpy((s8 *)dest, (s8 *)Text_GetString(0x41, 5));
@@ -910,7 +910,7 @@ void GbMail_ImportRecord(u8 *dest, u8 *src) {
  * Writes a mail record (0x2F bytes in the Game Boy save: message 0x21, author name 8 at 0x21, 2-byte nationality code
  * at 0x29, author id at 0x2B, species at 0x2D, mail type at 0x2E) from the in-memory form; inverse of
  * GbMail_ImportRecord.
- * Called by GbSave_WriteMailboxBackupEntry (//@src/585D0.c), GbSave_WritePartyMailBackupEntry (//@src/585D0.c).
+ * Called by GbSave_WriteMailboxMail (//@src/585D0.c), GbSave_WritePartyMail (//@src/585D0.c).
  * Same layout as pret pokecrystal mailmsg (macros/ram.asm).
  */
 void GbMail_ExportRecord(s32 arg0, s32 arg1) {
@@ -1048,14 +1048,14 @@ void Pokemon_SanitizeImported(void *arg0, s32 arg1, s32 arg2) {
 }
 
 /**
- * Always returns 1 (argument unused). Sibling of GbMail_IsMessageValid, which also returns 1 and is called as a validity check on Game Boy text.
+ * Always returns 1 (argument unused). Sibling of GbText_IsValid, which also returns 1 and is called as a validity check on Game Boy text.
  * No caller in code or data found statically.
  */
 s32 func_80062C18(s32 arg0) { return 1; }
 
 /* Always returns 1. GbMail_ImportRecord decodes the mail message only when this passes, else uses
  * the default text 0x41 entry 5. */
-s32 GbMail_IsMessageValid(s32 arg0) { return 1; }
+s32 GbText_IsValid(s32 arg0) { return 1; }
 
 /**
  * Writes the two-byte mail nationality code at +0x42 for the game's language (Game_GetLanguageMode: 1 = 0x84 0x84, 2 =

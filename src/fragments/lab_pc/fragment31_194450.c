@@ -143,7 +143,7 @@ void func_882215A8(u8 arg0, s16 arg1) {
     if ((D_882345F4[0x26] & 1) != 0) {
         arg0 = 0xFD;
     }
-    func_8004C54C(0x19, SpeciesModel_GetName(arg0));
+    func_8004C54C(0x19, Species_GetName(arg0));
     if (D_882345F4[8] == 0xFC) {
         a3 = 0x19;
     } else {

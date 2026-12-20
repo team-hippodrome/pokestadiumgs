@@ -713,7 +713,7 @@ extern s32 Font_DrawString(s32, s32, s32, s32, s32);
 extern void Font_PrintfAligned(s32, s32, s32, void *, s32);
 extern void Font_SetActive(s32, s32);
 extern void Font_SetLineHeight(s32);
-extern void Font_DrawQueuedItems(void);
+extern void Font_EndDraw(void);
 extern void Font_ResetDrawState(void);
 extern void func_88005740(void);
 extern s32 BgStage_AdvanceFrame(void);
@@ -957,7 +957,7 @@ after_timers:
         Font_SetActive(0x10, 1);
         Font_SetLineHeight(0x20);
         Font_DrawString(D_8800687C, 112, 337, (s32)(R2_S + 0x30), 1);
-        Font_DrawQueuedItems();
+        Font_EndDraw();
     }
     if (D_8800EF40 != -1) {
         func_88005740();

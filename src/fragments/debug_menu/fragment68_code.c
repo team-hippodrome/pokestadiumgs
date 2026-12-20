@@ -54,20 +54,20 @@ void func_8F000098(void) {
     Font_ResetDrawState();
     Font_SetActive(16, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetPrimColor(0, 0, 0xFF, 0xFF);
     Font_PrintfAligned(320, 40, 1, Text_GetString(0x42, 0));
     Font_DisableTwoCycleTexturing();
     for (index = 0, entry_id = &D_8F0008F0; index != 16; index++, entry_id++) {
         text = Text_GetString(0x42, *entry_id);
         if (index == D_8F000920) {
-            func_8004972C(0xFF, 0xFF, 0, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
         } else {
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         }
         Font_DrawAlignedText(((index / 10) * 320) + 160, ((index % 10) * 26) + 70, 1, text);
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 /* mkdraft:func_8F000098 end */
 

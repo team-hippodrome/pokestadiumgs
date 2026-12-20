@@ -33,9 +33,9 @@ void Audio_InitializeTaskState(void) {
     AudioThread_QueueCmdS32(0xE40000FF, Audio_RenderNextBuffer);
 }
 
-/* Starts sequence 0 on sequence player 1 with no fade-in (command 0x82010000), as Audio_UpdateMusic does when
+/* Starts sequence 0 on sequence player 1 with no fade-in (command 0x82010000), as Audio_Update does when
  * D_80090094 is set. Player 1 carries the move sound sequences that Audio_PlayMoveSound starts (seq 10 + (move - 1) / 10). */
-void Audio_PlaySeq0OnMoveSfxPlayer(void) {
+void Audio_PlaySeq0OnPlayer1(void) {
     AudioThread_QueueCmdS32(0x82010000, 0);
 }
 
@@ -58,7 +58,7 @@ extern s8 D_80090B80;
 extern s32 D_80094570;
 /* Per-frame audio update: applies pending music player changes, then updates
  * the sound effect engine, deferred sounds and the audio command queue. */
-void Audio_UpdateMusic(void) {
+void Audio_Update(void) {
     s32 desired;
     s32 first;
     s32 second_value;

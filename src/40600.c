@@ -280,7 +280,7 @@ void geo_layout_cmd_17(void) {
     if (((unk_geo_layout_cmd_17 *)D_80126520)->unk_01 & 1) {
         var_v1 = 1;
     }
-    register_graph_node(GeoNode_CreateShadowContext(D_80126450, 0, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_02, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_08, (s32)((unk_geo_layout_cmd_17 *)D_80126520)->unk_04, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_0C, (s32)((unk_geo_layout_cmd_17 *)D_80126520)->unk_06, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_10, var_v1));
+    register_graph_node(GeoNode_CreateModelContext(D_80126450, 0, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_02, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_08, (s32)((unk_geo_layout_cmd_17 *)D_80126520)->unk_04, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_0C, (s32)((unk_geo_layout_cmd_17 *)D_80126520)->unk_06, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_10, var_v1));
     D_80126520 += 0x14;
 }
 
@@ -321,14 +321,14 @@ void geo_layout_cmd_create_translate_rotate(void) {
     D_80126520 += sizeof(S1_unk_D_800ABE00_cmd1B);
 }
 
-void geo_layout_cmd_create_translate(void) {
+void geo_layout_cmd_create_scale(void) {
     S1_Vec3f sp24;
     S1_unk_D_800ABE00_cmd1C* cmd = (S1_unk_D_800ABE00_cmd1C*)D_80126520;
 
     sp24.x = cmd->translateX / 65536.0f;
     sp24.y = cmd->translateY / 65536.0f;
     sp24.z = cmd->translateZ / 65536.0f;
-    register_graph_node(GeoNode_CreateTranslate(D_80126450, NULL, &sp24));
+    register_graph_node(GeoNode_CreateScale(D_80126450, NULL, &sp24));
 
     D_80126520 += sizeof(S1_unk_D_800ABE00_cmd1C);
 }
@@ -396,13 +396,13 @@ void geo_layout_cmd_create_display_list_matrix(void) {
     D_80126520 += sizeof(S1_unk_D_800ABE00_cmd20);
 }
 
-void geo_layout_cmd_create_scale(void) {
+void geo_layout_cmd_create_billboard(void) {
     S1_Vec3f sp2C;
     S1_unk_D_86002F34_alt9* tmp;
     S1_unk_D_800ABE00_cmd21* cmd = (S1_unk_D_800ABE00_cmd21*)D_80126520;
 
     Vec3f_FromVec3s(&sp2C, &cmd->position);
-    tmp = GeoNode_CreateScale(D_80126450, NULL, cmd->partIndex, cmd->displayList, &sp2C, cmd->scale / 65536.0f);
+    tmp = GeoNode_CreateBillboard(D_80126450, NULL, cmd->partIndex, cmd->displayList, &sp2C, cmd->scale / 65536.0f);
     register_graph_node(tmp);
 
     D_80126520 += sizeof(S1_unk_D_800ABE00_cmd21);

@@ -1139,7 +1139,7 @@ void func_8820B6C8(void) {
             func_88206714(D_882337C0,D_88234700->index);
             Font_ResetDrawState();
             func_8820B020();
-            Font_DrawQueuedItems();
+            Font_EndDraw();
         } else {
             active=func_8820B09C();
             func_88207D14((u8 *)D_88234700+104);
@@ -1206,7 +1206,7 @@ void func_8820B6C8(void) {
             if(*(s32 *)((u8 *)D_88234700+4)) func_8820B020();
             else if(active) func_8820B124();
             func_88005F08();
-            Font_DrawQueuedItems();
+            Font_EndDraw();
             i=func_880032C4()==0;
             func_88207D80(D_88234700->index,*(s32 *)((u8 *)D_88234700+4),*(s16 *)((u8 *)D_88234700+8),(u8 *)D_88234700+16,(u8 *)D_88234700+60,i);
         }

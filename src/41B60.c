@@ -35,7 +35,7 @@ void Model_AdjustTextureColors(SceneTextureModel *model, S1_arg1_func_80010CA8 a
 
 /* Decodes the PRESJPEG file arg3 into arg1, or into a new block from sub-pool arg0 when arg1 is NULL.
  * On failure the pool is reset to its previous size and NULL is returned. */
-void *Jpeg_AllocAndDecodeFragment(void *arg0, void *arg1, s32 arg2, CandidateJpegHeader *arg3) {
+void *Jpeg_AllocAndDecodeImage(void *arg0, void *arg1, s32 arg2, CandidateJpegHeader *arg3) {
     void *sp1C;
     s32 sp18;
     s32 result;
@@ -102,11 +102,11 @@ s32 Fragment_LoadResourceFromRomRange(s32 pool, s32 destination, s32 start, s32 
     u32 *header;
     if ((u32)capacity >= size) {
         header = (u32 *)buffer;
-        Dma_WriteChunks((u8 *)buffer, (u8 *)start, (u8 *)end, 0);
+        Dma_ReadRomChunks((u8 *)buffer, (u8 *)start, (u8 *)end, 0);
         if (header[0] == 0x50455253 && header[1] == 0x2D535A50) {
             result = (s32)Yay0_AllocAndDecompressFragment((void *)pool, (u8 *)destination, buffer, (u8 *)buffer);
         } else if (header[0] == 0x50524553 && header[1] == 0x4A504547) {
-            result = (s32)Jpeg_AllocAndDecodeFragment((void *)pool, (void *)destination, buffer, (CandidateJpegHeader *)buffer);
+            result = (s32)Jpeg_AllocAndDecodeImage((void *)pool, (void *)destination, buffer, (CandidateJpegHeader *)buffer);
         } else {
             result = (s32)Asset_AllocAndCopyFragment((void *)pool, (void *)destination, buffer, 0, size);
         }
@@ -202,7 +202,7 @@ void Fragment_ProcessGeoLayoutList(S1_MemoryBlock* arg0, S1_arg1_func_80019420* 
 
 /* Loader thread request kind 1: loads model file message->id from the model archive into the
  * request's buffer and processes its geo layout. Stores the result in message->data. */
-void PokeIcon_LoadModelArchive(SceneWorkerMessageLoad *message) {
+void SceneLoader_LoadModel(SceneWorkerMessageLoad *message) {
     s32 fragment;
     s32 buffer;
     S1_MemoryBlock *pool;
@@ -245,7 +245,7 @@ void PokeIcon_LoadResourceList(SceneWorkerMessageLoad *message) {
     message->size = pool->size + 0x10;
 }
 
-/* mkdraft:PokeIcon_LoadAnimation begin */
+/* mkdraft:SceneLoader_LoadAnimation begin */
 
 // Fragment structure reached through the offset in fragment[0]; its words at
 // +0xC..+0x18 are fragment-relative offsets that are converted to addresses
@@ -254,7 +254,7 @@ void PokeIcon_LoadResourceList(SceneWorkerMessageLoad *message) {
 
 /* Loader thread request kind 4: DMAs animation record message->id from the animation archive,
  * then loads and decompresses its curves into the request's animation buffer. */
-void PokeIcon_LoadAnimation(void *arg0)
+void SceneLoader_LoadAnimation(void *arg0)
 {
     unk_func_80041430 *base;
     unk_func_80041430_entry *table;
@@ -268,7 +268,7 @@ void PokeIcon_LoadAnimation(void *arg0)
     s32 count;
     s32 size;
     s32 used;
-    // PokeIcon_ThreadMain receives an OSMesg and passes it through this void*
+    // SceneLoader_ThreadMain receives an OSMesg and passes it through this void*
     // parameter; name the SceneWorkerMessageLoad layout for the field accesses.
     SceneWorkerMessageLoad *message = (SceneWorkerMessageLoad *)arg0;
 
@@ -280,13 +280,13 @@ void PokeIcon_LoadAnimation(void *arg0)
     if (temp != NULL) {
         record = (u8 *)(base->unk_04 + table->unk_00);
         aligned = (unk_func_80041430 *)(((u32)temp + 0xF) & ~0xF);
-        Dma_WriteChunks((u8 *)aligned, record, record + 0x20, 0);
+        Dma_ReadRomChunks((u8 *)aligned, record, record + 0x20, 0);
         count = aligned->unk_0C;
         Util_Free(temp);
         size = count << 4;
         node = (unk_func_80041430 *)MainPool_AllocAligned(pool, size + 0x10, 0x10);
         if (node != NULL) {
-            Dma_WriteChunks((u8 *)node, record, record + size + 0x10, 0);
+            Dma_ReadRomChunks((u8 *)node, record, record + size + 0x10, 0);
             node->unk_04 = (u32)record;
             node->unk_00 |= 2;
             node->unk_00 |= 4;
@@ -310,11 +310,11 @@ void PokeIcon_LoadAnimation(void *arg0)
     message->size = (used + 1055) & ~0x3FF;
     MainPool_FinalizeAllocation(pool);
 }
-/* mkdraft:PokeIcon_LoadAnimation end */
+/* mkdraft:SceneLoader_LoadAnimation end */
 
 /* Loader thread request kind 8: loads file `id` of the image archive (D_80126530 +0x9F8, i.e.
  * D_80126F28) through its 0xF000-byte buffer into the request's destination; sets data, or NULL. */
-void PokeIcon_LoadImage(void *arg0) {
+void SceneLoader_LoadImage(void *arg0) {
     s32 temp_v0;
 
     temp_v0 = BinArchive_LoadFileToPool(0, (s32)((SceneWorkerMessageLoad *)arg0)->destination,
@@ -330,7 +330,7 @@ void PokeIcon_LoadImage(void *arg0) {
 
 /* Resource loader thread: receives load requests on D_80126F00, runs the handler for the request
  * kind (1 model, 2 resource list, 4 animation, 8 image) and replies on the request's queue. */
-void PokeIcon_ThreadMain(void *arg0) {
+void SceneLoader_ThreadMain(void *arg0) {
     OSMesg msg;
     OSMesgQueue *queue;
     queue = &D_80126F00;
@@ -338,10 +338,10 @@ void PokeIcon_ThreadMain(void *arg0) {
     for (;;) {
         osRecvMesg(queue, &msg, 1);
         switch (((SceneWorkerMessageLoad *)msg)->kind) {
-        case 1: PokeIcon_LoadModelArchive(msg); break;
+        case 1: SceneLoader_LoadModel(msg); break;
         case 2: PokeIcon_LoadResourceList(msg); break;
-        case 4: PokeIcon_LoadAnimation(msg); break;
-        case 8: PokeIcon_LoadImage(msg); break;
+        case 4: SceneLoader_LoadAnimation(msg); break;
+        case 8: SceneLoader_LoadImage(msg); break;
         }
         if (((SceneWorkerMessageLoad *)msg)->reply != NULL) {
             osSendMesg(((SceneWorkerMessageLoad *)msg)->reply, msg, 1);
@@ -349,10 +349,10 @@ void PokeIcon_ThreadMain(void *arg0) {
     }
 }
 
-/* Creates the resource loader request queue and starts PokeIcon_ThreadMain at priority 10. */
-void PokeIcon_StartThread(void) {
+/* Creates the resource loader request queue and starts SceneLoader_ThreadMain at priority 10. */
+void SceneLoader_StartThread(void) {
     osCreateMesgQueue(&D_80126F00, &D_80126EE0, 8);
-    osCreateThread(&D_80126530, 7, PokeIcon_ThreadMain, NULL, &D_80126EE0, 0xA);
+    osCreateThread(&D_80126530, 7, SceneLoader_ThreadMain, NULL, &D_80126EE0, 0xA);
     osStartThread(&D_80126530);
 }
 
@@ -437,7 +437,7 @@ void PokeIcon_InitResourceArchives(void) {
 
 /* Opens ROM archive 8 as the loader's image archive (used by request kind 8)
  * and allocates its 0xF000-byte file buffer. */
-void PokeIcon_OpenImageArchive(void) {
+void SceneLoader_OpenImageArchive(void) {
     D_80126F28 = BinArchive_Open(RomTable_GetArchiveAddress(8), 0, 1, 1);
     D_80126F2C = main_pool_alloc(0xF000, 1);
 }
@@ -445,7 +445,7 @@ void PokeIcon_OpenImageArchive(void) {
 /* Returns 1 if pointer `arg0` points at an entry of the -1-terminated species list D_8009F428
  * (Charmander line, Magmar, Moltres, Koffing, Weezing, Ponyta, Rapidash, Articuno, Vaporeon, Gastly).
  * Compares addresses, not species values; no callers found. */
-s32 PokeIcon_IsEffectSpeciesListEntry(s16 *arg0) {
+s32 SceneLoader_IsEffectSpecies(s16 *arg0) {
     s16 *ptr = D_8009F428;
     s32 result = 0;
     while (*ptr != -1) {
@@ -458,22 +458,22 @@ s32 PokeIcon_IsEffectSpeciesListEntry(s16 *arg0) {
 }
 
 /*
- * Calls PokeIcon_RequestFrameLoadWithVariant with arg3 = 0 to queue a resource load for id arg1 in the SceneLoadContext arg0.
+ * Calls SceneLoader_RequestModelLoad with arg3 = 0 to queue a resource load for id arg1 in the SceneLoadContext arg0.
  * Called by func_800429D8 (same file), and by fragments: demo_scenes (func_82900C40, func_8290A358),
  * move_relearner_scene (func_833019CC, func_83301C60), prize_pokemon_award (func_83400B98),
  * battle_engine (func_8410AA18), golbat_game (func_86107A20), minigame_select (func_87E05CE4, func_87E14480),
  * and debug_ogawanoyu (func_8FA00724).
  */
 void func_80041FA0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2) {
-    PokeIcon_RequestFrameLoadWithVariant(arg0, arg1, arg2, 0);
+    SceneLoader_RequestModelLoad(arg0, arg1, arg2, 0);
 }
 
-/* mkdraft:PokeIcon_RequestFrameLoadWithVariant begin */
+/* mkdraft:SceneLoader_RequestModelLoad begin */
 
 
 /* Queues a kind 1 request to load model arg1 into the context's free model buffer. With arg3 set
  * the model's color variant (SpeciesTable_GetShinyModelVariant) is applied. Returns 1 if the request was sent. */
-s32 PokeIcon_RequestFrameLoadWithVariant(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
+s32 SceneLoader_RequestModelLoad(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
     s32 result = 0;
     SceneLoadResult *msg;
     s32 slot;
@@ -506,7 +506,7 @@ s32 PokeIcon_RequestFrameLoadWithVariant(SceneLoadContext *arg0, u16 arg1, Func8
                 msg->adjustment.raw = 0;
                 break;
             case 2:
-                *(Result_8004B9E0 *)&msg->adjustment = SpeciesTable_GetShinyHueShift(((s32)arg1));
+                *(Result_8004B9E0 *)&msg->adjustment = SpeciesTable_GetShinyColorAdjustment(((s32)arg1));
                 break;
             default:
                 *(Func80041FA0State *)&msg->adjustment = arg2;
@@ -516,7 +516,7 @@ s32 PokeIcon_RequestFrameLoadWithVariant(SceneLoadContext *arg0, u16 arg1, Func8
                 *(u16 *)arg0->loadedModel == ((s32)arg1) &&
                 arg0->colorAdjust.raw == msg->adjustment.raw &&
                 arg0->unk_4C == msg->variant &&
-                PokeIcon_IsEffectSpeciesListEntry((s16 *)(u32)((s32)arg1)) == 0) {
+                SceneLoader_IsEffectSpecies((s16 *)(u32)((s32)arg1)) == 0) {
                 osSendMesg(msg->reply, (OSMesg)msg, 1);
             } else {
                 arg0->animationBuffers[slot] = NULL;
@@ -529,11 +529,11 @@ s32 PokeIcon_RequestFrameLoadWithVariant(SceneLoadContext *arg0, u16 arg1, Func8
     }
     return result;
 }
-/* mkdraft:PokeIcon_RequestFrameLoadWithVariant end */
+/* mkdraft:SceneLoader_RequestModelLoad end */
 
 /* Queues a kind 2 request to load the resource id list arg1 into the context's background buffer,
  * writing the loaded entries to arg2. Returns 1 if the request was sent. */
-s32 PokeIcon_RequestBackgroundLoad(SceneLoadContext *arg0, s32 arg1, s32 arg2) {
+s32 SceneLoader_RequestResourceListLoad(SceneLoadContext *arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
     u8 *msg;
     if ((arg0->flags & 2) != 0) {
@@ -560,7 +560,7 @@ s32 PokeIcon_RequestBackgroundLoad(SceneLoadContext *arg0, s32 arg1, s32 arg2) {
 
 /* Queues a kind 4 request to load animation arg2 into the context's animation buffer arg1 (0 or 1).
  * Returns 1 if the request was sent. */
-s32 PokeIcon_RequestAnimationLoad(SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3) {
+s32 SceneLoader_RequestAnimationLoad(SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3) {
     s32 result = 0;
     u8 *msg;
     if ((arg0->flags & 1) && !(arg0->pending & 4) && arg1 < 2 && arg0->animationBuffers[arg1]) {
@@ -585,7 +585,7 @@ s32 PokeIcon_RequestAnimationLoad(SceneLoadContext *arg0, s32 arg1, u16 arg2, u1
 
 /* Queues a kind 8 request to load image arg1 from the image archive into the context's free
  * 0x25C00-byte image buffer. Returns 1 if the request was sent. */
-s32 PokeIcon_RequestImageLoad(SceneLoadContext *arg0, s32 arg1) {
+s32 SceneLoader_RequestImageLoad(SceneLoadContext *arg0, s32 arg1) {
     s32 result = 0;
     u8 *msg;
     s32 index;
@@ -702,7 +702,7 @@ s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *context, SceneLoadResult 
 }
 
 /* Applies a finished model load to the context if one has arrived. Returns its result, or 0. */
-s32 PokeIcon_PollFrameLoad(SceneLoadContext *arg0) {
+s32 SceneLoader_PollModelLoad(SceneLoadContext *arg0) {
     void *sp1C;
     s32 sp18 = 0;
 
@@ -713,7 +713,7 @@ s32 PokeIcon_PollFrameLoad(SceneLoadContext *arg0) {
 }
 
 /* Applies a finished resource list load to the context if one has arrived. Returns its result, or 0. */
-s32 PokeIcon_PollBackgroundLoad(SceneLoadContext *arg0) {
+s32 SceneLoader_PollResourceListLoad(SceneLoadContext *arg0) {
     void *sp1C;
     s32 sp18 = 0;
 
@@ -725,7 +725,7 @@ s32 PokeIcon_PollBackgroundLoad(SceneLoadContext *arg0) {
 
 /* Non-blocking check of the context's animation queue (queues[2]); applies the result with
  * PokeIcon_ApplyResourceLoadResult and returns it, or 0 when nothing has arrived. */
-s32 PokeIcon_PollAnimationLoad(SceneLoadContext *arg0) {
+s32 SceneLoader_PollAnimationLoad(SceneLoadContext *arg0) {
     void *sp1C;
     s32 sp18 = 0;
 
@@ -737,7 +737,7 @@ s32 PokeIcon_PollAnimationLoad(SceneLoadContext *arg0) {
 
 /* Non-blocking check of the context's image queue (queues[3]); applies the result with
  * PokeIcon_ApplyResourceLoadResult and returns it, or 0 when nothing has arrived. */
-s32 PokeIcon_PollImageLoad(SceneLoadContext *arg0) {
+s32 SceneLoader_PollImageLoad(SceneLoadContext *arg0) {
     void *sp1C;
     s32 sp18 = 0;
 
@@ -748,7 +748,7 @@ s32 PokeIcon_PollImageLoad(SceneLoadContext *arg0) {
 }
 
 /* Blocks until the pending model load finishes and applies it to the context. */
-void PokeIcon_WaitFrameLoad(SceneLoadContext *arg0) {
+void SceneLoader_WaitModelLoad(SceneLoadContext *arg0) {
     void *sp1C;
 
     osRecvMesg(&arg0->queues[0].queue, &sp1C, 1);
@@ -763,7 +763,7 @@ void PokeIcon_WaitBackgroundLoad(SceneLoadContext *arg0) {
 }
 
 /* Blocks until the pending animation load finishes and applies it to the context. */
-void PokeIcon_WaitAnimationLoad(SceneLoadContext *arg0) {
+void SceneLoader_WaitAnimationLoad(SceneLoadContext *arg0) {
     void *sp1C;
 
     osRecvMesg(&arg0->queues[2].queue, &sp1C, 1);
@@ -772,16 +772,16 @@ void PokeIcon_WaitAnimationLoad(SceneLoadContext *arg0) {
 
 /* Blocks on the context's image queue (queues[3]) and applies the result with
  * PokeIcon_ApplyResourceLoadResult. */
-void PokeIcon_WaitImageLoad(SceneLoadContext *arg0) {
+void SceneLoader_WaitImageLoad(SceneLoadContext *arg0) {
     void *sp1C;
 
     osRecvMesg(&arg0->queues[3].queue, &sp1C, 1);
     PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
 }
 
-extern s32 PokeIcon_GetAnimationBufferIndex(u8 *arg0);
+extern s32 SceneLoader_GetModelBufferIndex(u8 *arg0);
 /*
- * Queues resource arg1 for SceneLoadContext arg0 through func_80041FA0, calls PokeIcon_WaitFrameLoad on the
+ * Queues resource arg1 for SceneLoadContext arg0 through func_80041FA0, calls SceneLoader_WaitModelLoad on the
  * context, and returns the bank pointer computed afterwards.
  * No caller found in code or data statically.
  */
@@ -797,13 +797,13 @@ u8 *func_800429D8(SceneLoadContext *arg0, s32 arg1) {
     state.word = 0;
     if (!arg0) {} // FAKE
     func_80041FA0(resource, id, state);
-    PokeIcon_WaitFrameLoad(resource);
+    SceneLoader_WaitModelLoad(resource);
     bank = (u8 *)resource->loadedModel;
     if (bank != NULL && bank[4] > 0) {
-        format = PokeIcon_GetAnimationBufferIndex(bank);
+        format = SceneLoader_GetModelBufferIndex(bank);
         if (format >= 0) {
-            PokeIcon_RequestAnimationLoad(resource, format, id, 0);
-            PokeIcon_WaitAnimationLoad(resource);
+            SceneLoader_RequestAnimationLoad(resource, format, id, 0);
+            SceneLoader_WaitAnimationLoad(resource);
         }
     }
     return (u8 *)bank;
@@ -830,6 +830,6 @@ S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32 arg0) {
 }
 
 /* Returns the low nibble of byte 2 of model/animation bank `arg0` (-1 for NULL). Callers pass it
- * as the animation buffer index (0 or 1) to PokeIcon_RequestAnimationLoad. */
-s32 PokeIcon_GetAnimationBufferIndex(u8 *arg0) { s32 result = -1; if (arg0 != NULL) result = arg0[2] & 0xF; return result; }
+ * as the animation buffer index (0 or 1) to SceneLoader_RequestAnimationLoad. */
+s32 SceneLoader_GetModelBufferIndex(u8 *arg0) { s32 result = -1; if (arg0 != NULL) result = arg0[2] & 0xF; return result; }
 

@@ -277,7 +277,7 @@ void Thread5_CreateThread(void) {
     D_800AA9E0.unk_A8C = 1.0f;
     D_800AA9E0.unk_9E0 = (FramebufferInfo *)GfxImage_Allocate(0, 2, 0x280, 1, 1);
     Display_ClearFramebufferLine(1);
-    Dma_WriteChunks(D_800AB4A0, (u8 *)0xB0000B70, (u8 *)0xB0000C70, 0);
+    Dma_ReadRomChunks(D_800AB4A0, (u8 *)0xB0000B70, (u8 *)0xB0000C70, 0);
 }
 
 void Display_ClearFramebufferLine(u16 color) { s32 width = 640; u16 *buf = (u16 *)D_800AA9E0.unk_9E0->unk8; while (width-- > 0) { *buf++ = color; } osWritebackDCache(D_800AA9E0.unk_9E0->unk8, 0x500); }

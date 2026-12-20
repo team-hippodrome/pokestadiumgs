@@ -186,7 +186,7 @@ void func_82907274(s16 arg0) {
     if (D_82919D48.state == 0) {
         return;
     }
-    str = SpeciesModel_GetName(arg0);
+    str = Species_GetName(arg0);
     halfW = Font_MeasureTextExtent(0x10, 0, str) / 2;
     Font_ResetDrawState();
     Font_SetActive(0x10, 0);
@@ -196,7 +196,7 @@ void func_82907274(s16 arg0) {
     gDPSetPrimColor(D_800D0510++, 0, 0, (u8)D_82919D48.f44, (u8)D_82919D48.f48, (u8)D_82919D48.f4C, (u8)D_82919D48.f50);
     Font_Printf((0xA0 - halfW) - (s16)(s32)D_82919D48.f08, 0xB4, D_829174E0, str);
     Font_Printf((0xA0 - halfW) + (s16)(s32)D_82919D48.f08, 0xB4, D_829174E4, str);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     Font_ResetDrawState();
     Font_SetActive(0x10, 0);
     gSPDisplayList(D_800D0510++, D_829124D0);
@@ -205,7 +205,7 @@ void func_82907274(s16 arg0) {
     gDPSetPrimColor(D_800D0510++, 0, 0, (u8)D_82919D48.f28, (u8)D_82919D48.f2C, (u8)D_82919D48.f30, (u8)D_82919D48.f34);
     Font_Printf((0xA0 - halfW) - (s16)(s32)D_82919D48.f04, 0xB4, D_829174E8, str);
     Font_Printf((0xA0 - halfW) + (s16)(s32)D_82919D48.f04, 0xB4, D_829174EC, str);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     Font_ResetDrawState();
     Font_SetActive(0x10, 0);
     gSPDisplayList(D_800D0510++, D_829124A0);
@@ -213,13 +213,13 @@ void func_82907274(s16 arg0) {
     gDPSetEnvColor(D_800D0510++, (u8)D_82919D48.f1C, (u8)D_82919D48.f20, (u8)D_82919D48.f24, 255);
     gDPSetPrimColor(D_800D0510++, 0, 0, (u8)D_82919D48.f0C, (u8)D_82919D48.f10, (u8)D_82919D48.f14, (u8)D_82919D48.f18);
     Font_Printf((0xA0 - halfW), 0xB4, D_829174F0, str);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     Font_ResetDrawState();
     Font_SetActive(0x10, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(0, 0x80, 0xFF, (u8)D_82919D48.f6C);
+    Font_SetEnvColor(0, 0x80, 0xFF, (u8)D_82919D48.f6C);
     Font_SetPrimColor(0xFF, 0xFF, 0xFF, (u8)D_82919D48.f6C);
     Font_Printf((0xA0 - halfW), 0xB4, D_829174F4, str);
     Font_DisableTwoCycleTexturing();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }

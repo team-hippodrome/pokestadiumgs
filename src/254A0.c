@@ -135,7 +135,7 @@ play:
 /* Clears the D_80090A54 playing flag and fades sequence player 3 out over arg0 * 3 frames (command 0x83030000).
  * Player 3 plays the per-species cry banks (0x23 + species / 50) that Audio_PlayVoiceCue syncs to model animations;
  * Audio_PlayMoveSound calls this with 0x14 before a move's sound. */
-void Audio_FadeOutAnimationCry(s32 arg0) {
+void Audio_FadeOutVoiceCue(s32 arg0) {
     D_80090A54 = 0;
     AudioThread_QueueCmdS32(0x83030000U, arg0 * 3, arg0);
 }

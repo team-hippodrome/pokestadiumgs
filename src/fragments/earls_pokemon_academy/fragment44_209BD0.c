@@ -252,8 +252,8 @@ extern void func_8AC05F00(void *);
 void func_8AF1C31C(void) {
     Font_ResetDrawState();
     Font_SetActive(16, 0);
-    func_8004972C(255, 255, 255, 255);
-    Font_DrawQueuedItems();
+    Font_SetEnvColor(255, 255, 255, 255);
+    Font_EndDraw();
     if (func_8AF1BED8() != 0) {
         func_8AC05F00(D_8AF37278);
     }

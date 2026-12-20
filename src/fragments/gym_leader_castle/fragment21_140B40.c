@@ -209,7 +209,7 @@ s32 func_825010F8(s32 arg0, u8 *arg1) {
 s32 func_82501244(s32 arg0, void *arg1) { s32 index; u8 *entry; index = *(s32 *)((u8 *)arg1 + 0x20); if ((arg0 != 0) && (arg0 == 1)) { entry = (u8 *)&D_82508F88 + index * 2; if ((*(s16 *)(entry + 0x34) == D_82508F96) && (*(s16 *)(entry + 0x38) == D_82508F98)) { *(u16 *)((u8 *)arg1 + 2) |= 2; } else { *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD; } } return 0; }
 
 extern s32 UiScript_Load(s32);
-extern void UiScript_CheckResources(u8 *, s32 *);
+extern void UiScript_LoadResources(u8 *, s32 *);
 extern void UiNode_SetCallback(void *, void *, s32);
 void func_825012B4(void) {
     u8 *cfg;
@@ -226,7 +226,7 @@ void func_825012B4(void) {
         if (*(s16 *)(cfg + 0x44) >= 0) {
             resource = UiScript_Load(*(s16 *)(cfg + 0x44));
             if (resource != 0) {
-                UiScript_CheckResources((u8 *)resource, NULL);
+                UiScript_LoadResources((u8 *)resource, NULL);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 *(s32 *)(slot + 0x34) = UiScript_Build((s32)pool, resource);
                 MainPool_FinalizeAllocation(pool);
@@ -1073,7 +1073,7 @@ extern void func_82500780();
 extern s32 ResourceManager_LoadImage(s32);
 extern void ResourceManager_LoadTextureFile(s32);
 extern void func_800355E4(s32);
-extern void UiScript_CheckResources(u8 *, s32 *);
+extern void UiScript_LoadResources(u8 *, s32 *);
 extern void *Text_GetString(s32, s32);
 /* Runtime storage between func_82502854's record (0x82508D08) and
  * func_82502EBC's (0x82508F70); other objects live there in retail. */
@@ -1150,7 +1150,7 @@ void func_82502EBC(s32 arg0, s32 arg1) {
     }
     Audio_PlayCue(a0v);
     if (res != 0) {
-        UiScript_CheckResources((u8 *)res, 0);
+        UiScript_LoadResources((u8 *)res, 0);
     }
     if (res != 0) {
         pool = MainPool_AllocState(main_pool_get_available(), 0);

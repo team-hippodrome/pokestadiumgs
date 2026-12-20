@@ -5,7 +5,7 @@
 
 
 /* Function prototypes */
-void Audio_PlaySeq0OnMoveSfxPlayer(void);
+void Audio_PlaySeq0OnPlayer1(void);
 
 
 void Audio_InitPlayers(s32 arg0, s32 arg1);

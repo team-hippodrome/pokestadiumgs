@@ -13,7 +13,7 @@ s32 func_80023A10(u8 arg0, u8 arg1) {
 
 /* Starts song or jingle `arg0` on sequence player 2, choosing the variant
  * through the player's IO port (for example the battle intro). */
-void Audio_PlayJingle(s32 arg0, s32 arg1, s32 arg2) {
+void Audio_PlayBattleSfx(s32 arg0, s32 arg1, s32 arg2) {
     u8 kind;
     u8 idx;
 
@@ -241,7 +241,7 @@ void Audio_PlayJingle(s32 arg0, s32 arg1, s32 arg2) {
 
 /* Signals the jingle `arg0` playing on sequence player 2 to end by setting its
  * channel IO port 5 to 1. */
-void Audio_EndJingle(u32 arg0, s32 arg1) {
+void Audio_StopBattleSfx(u32 arg0, s32 arg1) {
     switch (arg0) {
     case 0:
     case 26:

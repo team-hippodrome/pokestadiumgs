@@ -79,7 +79,7 @@ void Audio_PlayMusic(s32 arg0) {
             D_80090BA4 = 0;
             break;
         case 0x5A:
-            Audio_PlayJingle(3, 0, 0);
+            Audio_PlayBattleSfx(3, 0, 0);
             if (D_80090B94 == 0x13) {
                 arg0 = 0x42;
             } else if (D_80090B98 == 0x28) {

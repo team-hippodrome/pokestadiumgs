@@ -99,7 +99,7 @@ void func_83200484(void *arg0, u8 *arg1, void *arg2) {
     gDPSetPrimColor(D_800D0510++, 0xFF, 0xFF, 0x6E, 0x6E, 0x6E, 0xFF);
     gDPSetEnvColor(D_800D0510++, 0xBE, 0xBE, 0xD2, 0);
     Font_PrintfAligned(*(s16 *)((u8 *)arg2 + 0) + 0x49, *(s16 *)((u8 *)arg2 + 2) + 0x6F, 1, Text_GetString(0x3D, (*(u16 *)(arg1 + 0x40) % 7) + 0xB));
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 /* mkdraft:func_83200484 end */
 

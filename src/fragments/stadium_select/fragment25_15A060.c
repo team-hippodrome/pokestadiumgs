@@ -190,7 +190,7 @@ s32 func_821008BC(unk_func_821008BC *state) {
     }
     state->unk_30 = state->unk_82 != 0;
     state->unk_34 = state->unk_28 || (state->unk_2C && !state->unk_30) || state->unk_38;
-    value = Save_GetClearMarkLevel();
+    value = Save_GetGbTowerUnlockTier();
     first = value >= 3 ? 2 : value;
     second = value < 3 ? 0 : value - 2;
     if (state->unk_70 < first) {
@@ -435,7 +435,7 @@ extern void main_pool_push_state(s32);
 extern s32 ResourceManager_Init(s32);
 extern s32 ResourceManager_LoadImage(s32);
 extern s32 UiScript_Load(s32);
-extern void UiScript_CheckResources(void *, s32 *);
+extern void UiScript_LoadResources(void *, s32 *);
 extern s32 ResourceManager_LoadTextureFile(s32);
 extern s32 func_8004C4B0(s32);
 extern void Font_ClearItemGroups(void *, s32);
@@ -482,7 +482,7 @@ void func_82101094(void *arg0, s32 arg1, s32 arg2) {
         ResourceManager_LoadImage(*(s32 *)((u8 *)arg0 + 0x34) != 0 ? 0x15 : 2);
     *(s32 *)((u8 *)arg0 + 0x10) =
         UiScript_Load(*(s32 *)((u8 *)arg0 + 0x34) != 0 ? 0x98 : 0x12);
-    UiScript_CheckResources(*(u8 **)((u8 *)arg0 + 0x10), 0);
+    UiScript_LoadResources(*(u8 **)((u8 *)arg0 + 0x10), 0);
     ResourceManager_LoadTextureFile(0x126);
     ResourceManager_LoadTextureFile(0x128);
     ResourceManager_LoadTextureFile(0x127);

@@ -47,13 +47,13 @@ s32 Game_CheckRomSignature(s32 arg0) {
 
 /* Returns the controller port that GB Tower runs for (0..3), or -1 when none
  * is set. */
-s32 GbTower_GetPort(void) {
+s32 GbSave_GetActivePort(void) {
     return D_80128BE0;
 }
 
 /* Sets the GB Tower controller port D_80128BE0 to `value` (0-3); returns 0 for an out-of-range
- * port. Counterpart of GbTower_GetPort. */
-s32 GbTower_SetPort(s32 value) { s32 result = 0; if (value >= 0 && value < 4) { D_80128BE0 = value; result = 1; } return result; }
+ * port. Counterpart of GbSave_GetActivePort. */
+s32 GbSave_SetActivePort(s32 value) { s32 result = 0; if (value >= 0 && value < 4) { D_80128BE0 = value; result = 1; } return result; }
 
 
 /* Stores `arg0` in D_80128BE8. Game_State02_Run sets it from the area select result (+0x02);
@@ -110,7 +110,7 @@ void Game_ShutdownAndLoadFragment(s32 arg0, s32 arg1) {
     osViBlack(1U);
     GbTower_PowerOffAllPaks();
     Audio_StopProcessing();
-    Game_PrepareShutdown();
+    func_80064DF4();
     Display_ClearFramebufferLine(1);
     Display_ApplyPendingVideoMode();
     Display_WaitForFrames(0xA);
@@ -121,7 +121,7 @@ void Game_ShutdownAndLoadFragment(s32 arg0, s32 arg1) {
 
 /* Empty hook called before a shutdown (Game_ShutdownAndLoadFragment and the
  * pre-NMI handler). */
-void Game_PrepareShutdown(void) {
+void func_80064DF4(void) {
 }
 
 s32 Game_SetState(s32 value) { s32 result = 0; if (value != D_8009DE94) { D_80128BE4 = D_8009DE94; D_8009DE94 = value; result = 1; } return result; }
@@ -154,7 +154,7 @@ void Game_State11_Options(void) {
 extern void Cont_SetupControllers();
 void func_80035140(s32 value);
 void ResourceManager_LoadBootText(void);
-void PokeIcon_StartThread(void);
+void SceneLoader_StartThread(void);
 void func_8006D240(void);
 void Game_ThreadInit(void) {
     __osSetFpcCsr(0x01000C01);
@@ -163,7 +163,7 @@ void Game_ThreadInit(void) {
     RomTable_Load();
     ResourceManager_LoadBootText();
     Font_LoadAnkTables();
-    PokeIcon_StartThread();
+    SceneLoader_StartThread();
     func_8006D240();
     Game_SetState(0x11);
     D_80128BE0 = -1;

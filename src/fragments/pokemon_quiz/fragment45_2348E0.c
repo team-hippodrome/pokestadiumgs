@@ -52,7 +52,7 @@ extern void *D_8AB17360, *D_8AB17364, *D_8AB17368, *D_8AB1736C, *D_8AB17370, *D_
 extern void *D_8AB17414, *D_8AB1741C, *D_8AB17420, *D_8AB17424, *D_8AB17418;
 extern void *D_8AB17428, *D_8AB1742C, *D_8AB17430, *D_8AB17434;
 extern s32 UiScript_Load(s32);
-extern void UiScript_CheckResources(s32, s32);
+extern void UiScript_LoadResources(s32, s32);
 extern s32 func_80040E80(s32, void *);
 extern void *func_8AC06D8C();
 extern void UiNode_SetCallback(void *, void *, void *);
@@ -70,7 +70,7 @@ void *func_8AB0F87C(void) {
     void **bp = &D_8AB1725C;
 
     temp_v0 = UiScript_Load(0xE0);
-    UiScript_CheckResources(temp_v0, 0);
+    UiScript_LoadResources(temp_v0, 0);
     temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
     D_8AB17250 = UiScript_Build(temp_v0_2, temp_v0);
     D_8AB17438 = (u8 *)func_80040E80(temp_v0_2, &D_8AB112E0);

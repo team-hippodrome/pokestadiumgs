@@ -1442,7 +1442,7 @@ void func_86603108(void) {
     Font_ResetDrawState();
     Font_SetActive(1, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
     D_86606E20 = D_86606E20 + 1;
     if (D_86606E20 >= 0x15) {
@@ -1517,7 +1517,7 @@ void func_86603108(void) {
     }
     func_86600E00();
     Font_DisableTwoCycleTexturing();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 /* mkdraft:func_86603108 end */
 
@@ -1685,7 +1685,7 @@ void func_86603604(void) {
     Font_ResetDrawState();
     Font_SetActive(1, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetPrimColor(0, 0, 0xFF, 0xFF);
     Font_SetActive(4, 0);
@@ -1697,7 +1697,7 @@ void func_86603604(void) {
         }
     }
     Font_DisableTwoCycleTexturing();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 #undef F54REC
 

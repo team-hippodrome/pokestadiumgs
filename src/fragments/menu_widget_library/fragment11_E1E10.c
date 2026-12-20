@@ -347,7 +347,7 @@ void func_8160ABF0(s32 arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
     Font_ResetDrawState();
-    func_8004972C(0xFF, 0xFF, 0xFF, (s32)a);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, (s32)a);
     for (i = 0; i < 6; i++) {
         u8 *rec = (u8 *)arg2 + i * 0xCE8;
         if (*rec != 0) {
@@ -369,7 +369,7 @@ void func_8160ABF0(s32 arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg
             Font_Printf(y + arg0 + 0x29, x + arg1 + 2, D_8160C2F0, (char *)rec + 0x34, func_816087C8(rec));
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_81608A38(arg0, arg1, 7, arg6);
     if (arg7 != 0) {
         func_81607408();
@@ -401,7 +401,7 @@ void func_8160B128(s32 x, s32 y, s32 arg2, s32 arg3, s32 arg4, s8 *arg5, u16 arg
         gSPDisplayList(D_800D0510++, D_80094F50);
     }
     Font_ResetDrawState();
-    func_8004972C(0xFF, 0xFF, 0xFF, (s32)(255.0f * scale));
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, (s32)(255.0f * scale));
     if (arg5[0] != 0) {
         Font_SetActive(8, 1);
         Font_Printf(x + 0x34, y - 0x11, (char *)arg5);
@@ -412,7 +412,7 @@ void func_8160B128(s32 x, s32 y, s32 arg2, s32 arg3, s32 arg4, s8 *arg5, u16 arg
         Font_SetActive(4, 0);
         Font_Printf(x + 0x142, y - 0xF, Text_GetString(0xF, arg7 + 0x3A));
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     if (rect != 0) {
         func_81607408();
     }

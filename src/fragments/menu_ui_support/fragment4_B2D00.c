@@ -539,12 +539,12 @@ void WidgetResources_DrawRecords(s32 arg0, s32 arg1, s32 arg2) {
     }
     if (first != NULL) {
         Font_ResetDrawState();
-        func_8004972C(255, 255, 255, (s32)(255.0f * weight));
+        Font_SetEnvColor(255, 255, 255, (s32)(255.0f * weight));
         while (*(s16 *)first >= 0) {
             func_81803558(first, (u8 *)arg2, weight, 0);
             first += 32;
         }
-        Font_DrawQueuedItems();
+        Font_EndDraw();
     }
     if (second != NULL) {
         while (*(s16 *)second >= 0) {

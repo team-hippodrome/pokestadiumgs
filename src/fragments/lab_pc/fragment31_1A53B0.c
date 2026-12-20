@@ -34,7 +34,7 @@ void LabPC_DrawListFadeEntry(void) {
 
     func_88230D80(&half, &alpha);
     if (half < D_8800EF58) {
-        func_8004972C(255, 255, 255, alpha);
+        Font_SetEnvColor(255, 255, 255, alpha);
         func_8820AAD0((s16)(motion->column * 297 + 77), (s16)(motion->row * 27 + 128), (u8 *)motion->list + 8);
     }
 }
@@ -79,7 +79,7 @@ void LabPC_SetListExchangeAlphaCompare(u8 alpha) {
     } else {
         gDPSetAlphaCompare(D_800D0510++, G_AC_DITHER);
     }
-    func_8004972C(255, 255, 255, alpha);
+    Font_SetEnvColor(255, 255, 255, alpha);
 }
 
 // The list's entry pointer and four metadata bytes are exchanged together.

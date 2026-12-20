@@ -87,7 +87,7 @@ void func_800337D8(s32 arg0) { s32 *p = &arg0; func_80033864(arg0 & 0xFF); }
 
 /* Unused wave-channel load modeled on the Game Boy engine's ReloadWaveform: queues 0 for register
  * low bytes 0x20-0x2F (NR41-NR52 range, not wave RAM 0xFF30) and NR32 = (D_800D2B43 & 0xF0) << 1. */
-void GbAudio_LoadWaveform(void) {
+void func_800337FC(void) {
     s32 var_s0;
 
     var_s0 = 0x20;
@@ -157,7 +157,7 @@ void func_800339D4(void) {
 
 /* Empty. GbAudio_ProcessChannelStream calls it after setting a note's pitch and frequency, where the Game
  * Boy engine runs LoadNote (pitch slide setup). */
-void GbAudio_LoadNote(u8 arg0) {}
+void func_800339DC(u8 arg0) {}
 
 /**
  * Empty function. No caller in code or data found statically.
@@ -321,7 +321,7 @@ void GbAudio_ProcessChannelStream(u8 channel) {
         if ((record->flags_03 & 8) || (record->flags_03 & 0x20)) {
             GbAudio_ReadChannelParameters(channel, command);
         } else if (record->flags_03 & 0x10) {
-            GbAudio_GetNoiseSample();
+            func_80033ED0();
         } else {
             GbAudio_SetNoteDuration(channel, command & 0xF);
             high = (command >> 4) & 0xF;
@@ -331,7 +331,7 @@ void GbAudio_ProcessChannelStream(u8 channel) {
                 record->unk_1A = high;
                 record->unk_18 = GbAudio_GetNoteFrequency(channel, high, record->unk_1B);
                 record->flags_14 |= 0x10;
-                GbAudio_LoadNote(channel);
+                func_800339DC(channel);
             }
         }
         return;
@@ -353,7 +353,7 @@ void GbAudio_ReadChannelParameters(u8 channel, u8 value) {
 
 /* Empty. GbAudio_ProcessChannelStream calls it for note bytes on a channel in noise mode (record byte 3
  * bit 0x10), where the Game Boy engine runs GetNoiseSample. */
-void GbAudio_GetNoiseSample(void) {
+void func_80033ED0(void) {
 }
 
 /* Calls handler D_800921E4[`b`](`a`, `b`) for command byte `b` (0xD0-0xFF, and 0xFF on a channel in a
@@ -962,7 +962,7 @@ u8 func_80034E10(const u8 *arg0, s32 unused) { return arg0[0]; }
 
 /* Calls GbAudio_SetMusicIdAndPause(`arg0`) when its low byte is nonzero, else GbAudio_ResetState.
  * Game Boy engine counterpart: PlayMusic (music 0 = stop and reinitialize). */
-void GbAudio_PlayMusic(u16 arg0) {
+void GbAudio_SetMusicIdOrReset(u16 arg0) {
     if (arg0 & 0xFF) {
         GbAudio_SetMusicIdAndPause(arg0);
     } else {

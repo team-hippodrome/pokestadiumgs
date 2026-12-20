@@ -105,7 +105,7 @@ void func_81305A10(void *arg0, void *arg1, f32 arg2) {
                 *(s16 *)((u8 *)arg1 + 0) + 0xC,
                 *(s16 *)((u8 *)arg1 + 2) + 0xC,
                 color);
-            Font_DrawQueuedItems();
+            Font_EndDraw();
             func_81607408();
         }
     }
@@ -231,17 +231,17 @@ void func_81305C54(void *arg0, void *arg1, f32 arg2) {
                 }
             }
             if (valid != 0) {
-                func_8004972C(0x80, 0x80, 0x80, 0xFF);
+                Font_SetEnvColor(0x80, 0x80, 0x80, 0xFF);
             } else {
                 color = func_81602108(flags);
-                func_8004972C(color[0], color[1], color[2], 0xFF);
+                Font_SetEnvColor(color[0], color[1], color[2], 0xFF);
             }
             Font_Printf(*(s16 *)((u8 *)arg1 + 0) + i * 172 + 0x26,
                           *(s16 *)((u8 *)arg1 + 2) + j * 28 + offsetY + 0x12,
                           text);
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_816073A0(arg1);
     Fragment14_ComputeGridCursorPosition(arg0, cursor);
     Ui_DrawGoldCorners(cursor[0] + *(s16 *)((u8 *)arg1 + 0) - 5,
@@ -273,7 +273,7 @@ void func_81305FB4(void *arg0, void *arg1, f32 arg2) {
                 *(s16 *)((u8 *)arg1 + 0) + 0xE,
                 *(s16 *)((u8 *)arg1 + 2) + 0xE,
                 func_816020BC((u8)result));
-            Font_DrawQueuedItems();
+            Font_EndDraw();
             func_81607408();
         }
     }

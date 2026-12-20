@@ -75,7 +75,7 @@ extern u8 D_8009E1C4[]; s32 Model_GetVertexThreshold(s16 *arg0,s32 arg1){s16 v=a
 /**
  * Returns D_8009DFC0[arg0[arg1]] for the vertex's table entry. Model_BuildVertexRuntimeData groups vertices by this
  * value, Model_BuildTransformCommands orders link pairs by it, and class-5 vertices in
- * Model_InitializeVertexPositionsWeighted use it to index the weight table D_8009F1E4. Stadium 1 calls its twin
+ * Model_UpdateAnchoredVertexPositionsWeighted use it to index the weight table D_8009F1E4. Stadium 1 calls its twin
  * Model_GetVertexJoint, but nothing in Stadium 2 shows that the value is a joint.
  */
 s16 func_8006DDE8(s16 *arg0, s32 arg1) {
@@ -87,13 +87,13 @@ s16 func_8006DDE8(s16 *arg0, s32 arg1) {
 
 /**
  * Returns D_8009E3C8[arg0[arg1]] - 1, the index into the weight table D_8009F1E4 that class-1 vertices pass to
- * Model_BlendVertexPosition (Model_InitializeVertexPositionsAlt and Model_InitializeVertexPositionsWeighted).
+ * Model_BlendVertexPosition (Model_UpdateAnchoredVertexPositions and Model_UpdateAnchoredVertexPositionsWeighted).
  */
 s16 Model_GetVertexBlendWeightIndex(s16 *arg0, s32 arg1) { s16 index = arg0[arg1]; u16 *table = D_8009E3C8 + index; s16 result = (s16)(*table - 1); return result; }
 
 /**
  * Returns D_8009E7D0[arg0[arg1]], the slot of the D_80128C78 position buffer that class-2 vertices copy their
- * transformed position into (Model_InitializeVertexPositionsAlt and Model_InitializeVertexPositionsWeighted). Stadium
+ * transformed position into (Model_UpdateAnchoredVertexPositions and Model_UpdateAnchoredVertexPositionsWeighted). Stadium
  * 1 calls its twin Model_GetVertexTargetClass; what the buffer slots are used for is not identified.
  */
 s16 func_8006DE34(s16 *arg0, s32 arg1) {
@@ -105,7 +105,7 @@ s16 func_8006DE34(s16 *arg0, s32 arg1) {
 
 /**
  * Returns D_8009E9D4[arg0[arg1]], the slot of the D_80128C78 position buffer that class-3 vertices copy their
- * transformed position into (Model_InitializeVertexPositionsAlt and Model_InitializeVertexPositionsWeighted). Stadium
+ * transformed position into (Model_UpdateAnchoredVertexPositions and Model_UpdateAnchoredVertexPositionsWeighted). Stadium
  * 1 calls its twin Model_GetVertexSourceClass; what the buffer slots are used for is not identified.
  */
 s16 func_8006DE54(s16 *arg0, s32 arg1)
@@ -411,8 +411,8 @@ void Model_ComputeVertexNormals(ModelSegmentAnimDesc *segment, ModelAnimVertex *
 /**
  * Transforms a vertex position blend's source position (unk_00) by the matrix and stores the result in its base
  * position.
- * Called by Model_InitializeVertexPositions (//@src/6E850.c), Model_InitializeVertexPositionsAlt (//@src/6E850.c),
- * Model_InitializeVertexPositionsWeighted (//@src/6E850.c).
+ * Called by Model_InitializeVertexPositions (//@src/6E850.c), Model_UpdateAnchoredVertexPositions (//@src/6E850.c),
+ * Model_UpdateAnchoredVertexPositionsWeighted (//@src/6E850.c).
  * The name restates the code: guMtxXFMF of the source position, written to the base position.
  */
 void Model_TransformVertexPosition(f32 (*arg0)[4], void *arg1) {
@@ -432,7 +432,7 @@ void Model_TransformVertexPosition(f32 (*arg0)[4], void *arg1) {
 /**
  * Vertex class 1 blend: transforms the source position by the matrix, moves the base position toward it by weight, and
  * adds half of that movement to the offset.
- * Called by Model_InitializeVertexPositionsAlt (//@src/6E850.c), Model_InitializeVertexPositionsWeighted
+ * Called by Model_UpdateAnchoredVertexPositions (//@src/6E850.c), Model_UpdateAnchoredVertexPositionsWeighted
  * (//@src/6E850.c).
  * The name restates the code: the base position moves toward the transformed source by the weight from D_8009F1E4.
  */
@@ -538,7 +538,7 @@ void func_8006EB14_padding(void) {}
 extern Copy60 D_80128C78[];
 /* Model_InitializeVertexPositions for the remapped vertices of a segment (only the first copy of
  * each shared vertex), adding per-joint rigid vertices (class 4). */
-void Model_InitializeVertexPositionsAlt(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAnimVertex *out) {
+void Model_UpdateAnchoredVertexPositions(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAnimVertex *out) {
     s16 *classes;
     s16 *remap;
     s32 count;
@@ -579,8 +579,8 @@ void Model_InitializeVertexPositionsAlt(ModelSegmentAnimDesc *segment, f32 (*tra
 
 extern void func_8006E944_weight(f32 (*)[4], void *, f32);
 
-/* Model_InitializeVertexPositionsAlt plus weighted joint vertices (class 5, weights in D_8009F1E4). */
-void Model_InitializeVertexPositionsWeighted(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAnimVertex *out) {
+/* Model_UpdateAnchoredVertexPositions plus weighted joint vertices (class 5, weights in D_8009F1E4). */
+void Model_UpdateAnchoredVertexPositionsWeighted(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAnimVertex *out) {
     s32 i;
     s32 count;
     s16 *classes;
@@ -934,7 +934,7 @@ void Model_OffsetVertexHeightsByClass(ModelSegmentAnimDesc *segment, ModelAnimVe
 }
 
 /* Raises the top soft vertices of a segment by a fixed offset arg2, scaled per vertex. */
-void Model_RaiseTopVerticesFixed(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices, f32 arg2, void *arg3) {
+void Model_OffsetVertexHeightsByClassXYZ(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices, f32 arg2, void *arg3) {
     s16 *indexTable;
     s16 *remap;
     s32 type;
@@ -1049,65 +1049,65 @@ void Model_UpdateVertexPositions(void *arg0, f32 (*arg1)[4]) {
     count = (u16)segment->vertexCount;
     switch (*(u16 *)segment) {
     case 3:
-        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_UpdateAnchoredVertexPositions(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_OffsetVertexHeights((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), -10.0f);
         Model_ComputeVertexNormals(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexLinks(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), arg0, 0.7f);
         break;
     case 4:
-        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_UpdateAnchoredVertexPositions(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_OffsetVertexHeights((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), -10.0f);
         Model_ComputeVertexNormals(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         break;
     case 13:
-        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_UpdateAnchoredVertexPositions(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ComputeVertexNormals(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         break;
     case 12:
-        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_UpdateAnchoredVertexPositions(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_OffsetVertexHeights((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), -10.0f);
         Model_ComputeVertexNormals(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexLinks(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), arg0, 0.7f);
         break;
     case 14:
-        Model_InitializeVertexPositionsWeighted(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_UpdateAnchoredVertexPositionsWeighted(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ComputeVertexNormals(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexLinks(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), arg0, 0.7f);
         break;
     case 10:
-        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_UpdateAnchoredVertexPositions(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_OffsetVertexHeightsByClass(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), 160.0f);
         Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexLinksWithOffset(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), arg0, 1.0f);
         break;
     case 11:
-        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        Model_RaiseTopVerticesFixed(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), 160.0f, arg0);
+        Model_UpdateAnchoredVertexPositions(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_OffsetVertexHeightsByClassXYZ(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), 160.0f, arg0);
         Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexLinksWithOffset(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), arg0, 1.0f);
         break;
     case 1:
-        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_UpdateAnchoredVertexPositions(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ComputeVertexNormals(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         break;
     case 2:
-        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_UpdateAnchoredVertexPositions(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_OffsetVertexHeights((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), -10.0f);
         Model_ComputeVertexNormals(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         break;
     case 5:
-        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_UpdateAnchoredVertexPositions(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ComputeVertexNormals(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         break;
     case 6:
-        Model_InitializeVertexPositionsAlt(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
+        Model_UpdateAnchoredVertexPositions(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ComputeVertexNormals(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_ApplyVertexOffsets(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         break;

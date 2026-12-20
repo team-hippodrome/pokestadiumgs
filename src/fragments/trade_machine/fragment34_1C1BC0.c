@@ -204,7 +204,7 @@ void func_88504A54(void) {
     MainPool_FinalizeAllocation(state);
     *(s32 *)((u8 *)&D_885229A8 + 0) = 0;
     *(s16 *)((u8 *)&D_885229A8 + 4) = 0;
-    D_8852300C[0] = GbTower_GetPort();
+    D_8852300C[0] = GbSave_GetActivePort();
     D_8852300C[1] = -1;
     D_88523009 = 0;
     func_88504828();
@@ -631,7 +631,7 @@ void func_885059B8(void) {
         i++;
         value += 0x20;
     } while (i != 2);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_88504D9C();
 }
 
@@ -933,12 +933,12 @@ void func_88506018(void) {
         xs = j * 0x111 + 0x96;
         if (j == 0) {
             if (*(s32 *)((u8 *)D_885229B0 + 8) == 0) {
-                func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+                Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
             } else {
-                func_8004972C(0xFF, 0xFF, 0xFF, 0x80);
+                Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0x80);
             }
         } else {
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         }
         ent = D_8850D678 + D_8852300C[j] * 20;
         Font_SetActive(0x10, 1);
@@ -946,7 +946,7 @@ void func_88506018(void) {
         Font_SetActive(4, 0);
         Font_PrintfAligned(xs, 0x9B, 1, "%s %05d", str, *(u16 *)(ent + 4));
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     GeoRender_AdvanceFrameCounter();
     func_8003C6B8(D_88523000);
     if (MENU_STATE == 1 && MENU_NODE(4) == 2) {

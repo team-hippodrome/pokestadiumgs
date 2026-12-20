@@ -87,7 +87,7 @@ s8 * GbText_DecodeTrainerName(s8 *arg0, u8 *arg1);
 u8 * GbText_EncodeString(u8 *arg0, s8 *arg1);
 u8 * GbText_EncodeTrainerName(u8 *arg0, s8 *arg1);
 void GbText_DecodeName(void *arg0, void *arg1);
-void GbText_DecodeName10(void *arg0, void *arg1);
+void GbText_DecodeTrainerName10(void *arg0, void *arg1);
 u8 * GbText_EncodeName(void *arg0, void *arg1);
 void GbText_DecodeName8(void *arg0, void *arg1);
 void GbText_EncodeBoxName(void *arg0, void *arg1);
@@ -139,6 +139,6 @@ s32 GbData_ValidateSpeciesId(s32 value);
 void Pokemon_ValidateSpeciesForGbPort(void *record, u8 port);
 void Pokemon_ValidateMovesForGbPort(void *record, u8 port);
 void Pokemon_FixLevelAndStats(void *record, s32 mode);
-s32 GbMail_IsMessageValid(s32 arg0);
+s32 GbText_IsValid(s32 arg0);
 
 #endif // _615D0_H_

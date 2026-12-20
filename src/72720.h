@@ -23,7 +23,7 @@ typedef struct {
 /* Function prototypes */
 s32 func_80071B20(s32 arg0, s32 arg1);
 s32 func_80071B58(s32 arg0, s32 arg1, s32 arg2);
-void Party_FromRentalRecords(CopyFillDstRecord *arg0, CopyFillInput *arg1);
+void Party_FromPresetRoster(CopyFillDstRecord *arg0, CopyFillInput *arg1);
 f32 func_80071CA0(f32 arg0, f32 *arg1);
 
 #endif // _72720_H_

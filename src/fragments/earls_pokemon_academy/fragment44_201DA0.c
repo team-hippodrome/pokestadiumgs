@@ -174,7 +174,7 @@ void func_8AF13B30(void *arg0) {
         func_8004C54C(0x19, (s32) D_8AF3361C);
         return;
     }
-    func_8004C54C(0x19, SpeciesModel_GetName((s32) D_8AF31E41));
+    func_8004C54C(0x19, Species_GetName((s32) D_8AF31E41));
 }
 /* mkdraft:func_8AF13B30 end */
 

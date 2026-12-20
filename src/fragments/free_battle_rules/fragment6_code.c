@@ -610,7 +610,7 @@ void Fragment6_DrawAvailableEntryList(void *definition, u8 *state, s16 *origin) 
     Gfx_FillRectRgba((s16)(origin[0] + 54), (s16)(origin[1] + 54), 253, 286, 0, 0, 0, (u8)(100.0f * weight));
     Font_ResetDrawState();
     Font_SetActive(8, 1);
-    func_8004972C(255, 255, 255, (s32)(255.0f * weight));
+    Font_SetEnvColor(255, 255, 255, (s32)(255.0f * weight));
     for (i = 0; i < 10; i++) {
         scroll = state[67];
         label = 31;
@@ -627,15 +627,15 @@ void Fragment6_DrawAvailableEntryList(void *definition, u8 *state, s16 *origin) 
         }
         row_y = i * 26;
         if (i == selected) {
-            func_8004972C(255, 255, 0, (s32)(255.0f * weight));
+            Font_SetEnvColor(255, 255, 0, (s32)(255.0f * weight));
         } else if (label == 62) {
-            func_8004972C(128, 128, 128, (s32)(255.0f * weight));
+            Font_SetEnvColor(128, 128, 128, (s32)(255.0f * weight));
         } else {
-            func_8004972C(255, 255, 255, (s32)(255.0f * weight));
+            Font_SetEnvColor(255, 255, 255, (s32)(255.0f * weight));
         }
         Font_Printf(origin[0] + 111, origin[1] + row_y + 70, Text_GetString(44, label));
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     scroll = state[67];
     if (scroll > 0) {
         func_81803964(D_83103208, origin, weight, 0);
@@ -693,17 +693,17 @@ void Fragment6_DrawSavedEntryList(void *definition, u8 *state, s16 *origin) {
     WidgetText_DrawRecordWithSetup(D_83103504, origin, weight, has_entries ? 0 : 2);
     Font_ResetDrawState();
     Font_SetActive(8, 1);
-    func_8004972C(255, 255, 255, (s32)(255.0f * weight));
+    Font_SetEnvColor(255, 255, 255, (s32)(255.0f * weight));
     for (i = 0; i < list->count; i++) {
         if (i + 1 == list->selected) {
-            func_8004972C(255, 255, 0, (s32)(255.0f * weight));
+            Font_SetEnvColor(255, 255, 0, (s32)(255.0f * weight));
         }
         Font_Printf(origin[0] + 59, origin[1] + i * 26 + 39, list->entries[i]);
         if (i + 1 == list->selected) {
-            func_8004972C(255, 255, 255, (s32)(255.0f * weight));
+            Font_SetEnvColor(255, 255, 255, (s32)(255.0f * weight));
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     gSPDisplayList(D_800D0510++, D_80094DB8);
     for (i = 1; i != 8; i++) {
         Gfx_FillRectRgba((s16)(origin[0] + 49), (s16)(origin[1] + i * 26 + 35), 172, 1, 70, 120, 70, (u8)(255.0f * weight));

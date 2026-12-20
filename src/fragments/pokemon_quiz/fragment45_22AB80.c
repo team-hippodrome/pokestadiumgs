@@ -70,7 +70,7 @@ extern void UiNode_SetCallback(void *, s32 (*)(s32, u8 *), u8 *);
 extern void func_8AC05E40(void *, u32, u8 *);
 extern void *func_8AC06D8C(void *, u32, ...);
 extern s32 UiScript_Load(s32);
-extern s32 UiScript_CheckResources(s32, s32);
+extern s32 UiScript_LoadResources(s32, s32);
 extern s32 func_80040E80(s32, void *);
 extern s32 TextLabel_DrawCallback(s32, u8 *);
 extern s32 func_8AC00270(s32, u8 *);
@@ -86,7 +86,7 @@ void *func_8AB05B88(void) {
 
     _bzero(D_8AB12CB0, 0x250);
     temp_v0 = UiScript_Load(0xE0);
-    UiScript_CheckResources(temp_v0, 0);
+    UiScript_LoadResources(temp_v0, 0);
     var_s0 = (void **)MainPool_AllocState(main_pool_get_available(), 0);
     D_8AB167A0 = UiScript_Build((s32)var_s0, temp_v0);
     D_8AB16A14 = func_80040E80((s32)var_s0, &D_8AB1124C);
@@ -829,7 +829,7 @@ s32 func_8AB07538(s32 arg0) {
 /* mkdraft:func_8AB07A34 begin */
 extern int func_8AB023EC();
 extern void Audio_PlayMusic(s32);
-extern void Save_SetAcademyClassMedal(s32, s32);
+extern void Save_SetAcademySectionClearFlag(s32, s32);
 
 s32 func_8AB07A34(s32 arg0) {
     static s16 D_8AB16A32;
@@ -847,13 +847,13 @@ s32 func_8AB07A34(s32 arg0) {
         Audio_PlayMusic(0x4A);
         switch (*(u16 *)D_8AB11D0C) {
         case 1:
-            Save_SetAcademyClassMedal(3, 1);
+            Save_SetAcademySectionClearFlag(3, 1);
             break;
         case 2:
-            Save_SetAcademyClassMedal(4, 1);
+            Save_SetAcademySectionClearFlag(4, 1);
             break;
         case 3:
-            Save_SetAcademyClassMedal(5, 1);
+            Save_SetAcademySectionClearFlag(5, 1);
             break;
         }
         break;
@@ -885,7 +885,7 @@ s32 func_8AB07A34(s32 arg0) {
 
 /* mkdraft:func_8AB07C34 begin */
 s32 func_8AB066B4(s32 arg0);
-u8 Save_GetAcademyClassMedal(s32);
+u8 Save_GetAcademySectionClearFlag(s32);
 
 extern void func_8AB00B78(s32);
 extern void Audio_PlayMusic(s32);
@@ -899,11 +899,11 @@ s32 func_8AB07C34(s32 arg0) {
     switch (arg0) {
     case 0:
         timer = 0;
-        if (Save_GetAcademyClassMedal(2) == 1 && Save_GetAcademyClassMedal(5) == 1) {
+        if (Save_GetAcademySectionClearFlag(2) == 1 && Save_GetAcademySectionClearFlag(5) == 1) {
             message = 0xE;
-        } else if (Save_GetAcademyClassMedal(5) == 1) {
+        } else if (Save_GetAcademySectionClearFlag(5) == 1) {
             message = 0xD;
-        } else if (Save_GetAcademyClassMedal(1) == 1 && Save_GetAcademyClassMedal(4) == 1) {
+        } else if (Save_GetAcademySectionClearFlag(1) == 1 && Save_GetAcademySectionClearFlag(4) == 1) {
             message = 0xC;
         } else {
             message = 0xB;

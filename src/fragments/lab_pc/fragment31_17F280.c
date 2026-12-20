@@ -1282,7 +1282,7 @@ void func_8820FDF8(void) {
             Font_SetActive(8, 1);
             Font_SetLineHeight(0x1A);
             func_8822C4A0();
-            Font_DrawQueuedItems();
+            Font_EndDraw();
         }
     } else if (*(s32 *)((u8 *)D_88234564 + 0x1C) != 2) {
         func_88206668();
@@ -1290,7 +1290,7 @@ void func_8820FDF8(void) {
         func_88206714(D_882337E0, *(u8 *)D_88234710);
         Font_ResetDrawState();
         func_8820FD80();
-        Font_DrawQueuedItems();
+        Font_EndDraw();
     } else {
         u8 *str;
 
@@ -1373,7 +1373,7 @@ void func_8820FDF8(void) {
         }
     }
     func_88005F08();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_88207D80(*(u8 *)D_88234710, D_88234710->unk_04, D_88234710->unk_08,
                   (u8 *)D_88234710 + 0x14, (u8 *)D_88234710 + 0x40, !func_880032C4() || D_88234718 == 2);
     }

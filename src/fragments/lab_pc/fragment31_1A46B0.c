@@ -44,7 +44,7 @@ void LabPC_DrawInColumnSwapEntries(void) {
             *motion->entries[1] = saved;
         }
     }
-    func_8004972C(255, 255, 255, alpha);
+    Font_SetEnvColor(255, 255, 255, alpha);
     for (i = 0; i != 2; i++) {
         if (motion->rows[i] != -1) {
             x = motion->column * 311 + 58;
@@ -90,7 +90,7 @@ void LabPC_DrawCrossColumnSwapEntries(void) {
             *motion->entries[1] = saved;
         }
     }
-    func_8004972C(255, 255, 255, alpha);
+    Font_SetEnvColor(255, 255, 255, alpha);
     for (i = 0; i != 2; i++) {
         x = i * 311 + 58;
         y = motion->rows[i] * 27 + 128;

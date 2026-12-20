@@ -118,7 +118,7 @@ M2C_UNK func_800088DC();                            /* extern */
 M2C_UNK Font_DrawAlignedText(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK Font_SetActive(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK Font_ResetDrawState();                            /* extern */
-M2C_UNK Font_DrawQueuedItems();                            /* extern */
+M2C_UNK Font_EndDraw();                            /* extern */
 s32 Text_GetString(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_88004180();                            /* extern */
 M2C_UNK func_8850C998();                            /* extern */
@@ -131,7 +131,7 @@ void func_88500494(void) {
             Font_ResetDrawState();
             Font_SetActive(0x10, 2);
             Font_DrawAlignedText(0x140, 0x168, 1, Text_GetString(0x34, 0));
-            Font_DrawQueuedItems();
+            Font_EndDraw();
         }
     }
     func_88004180();
@@ -376,7 +376,7 @@ s32 func_885009D0(void) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK Font_EnableLineBreak();                     /* extern */
+M2C_UNK Font_DisableGlyphClipping();                     /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
@@ -401,7 +401,7 @@ s32 func_88500C10(s32 arg0, M2C_UNK arg1) {
     sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
     ResourceManager_Init(0xB);
     D_8800687C = Font_Init(0x1C, 0);
-    Font_EnableLineBreak();
+    Font_DisableGlyphClipping();
     func_885009D0();
     StageContext_Activate(sp24);
     func_8850089C();

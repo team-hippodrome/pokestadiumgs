@@ -457,7 +457,7 @@ loop:
  * Tests and sets bit (arg0 - 1) of the 256-bit bitmap D_800D2660: returns 1 if the bit was already set, otherwise sets
  * it and returns 0. The battle audio handler passes the move id (arg1) and plays a different sound (case 14 vs 4 or 5)
  * depending on whether the move was used before; Audio_ResetQueueAndBitmap clears the bitmap.
- * Called by Announcer_CommentOnHpChange (//@src/290C0.c).
+ * Called by Announcer_ClassifyMove (//@src/290C0.c).
  * The id is the move: the caller's caller switches on it with 0xAE, 0x2E and 0x12, which are CURSE, ROAR and WHIRLWIND
  * in pret pokecrystal constants/move_constants.asm.
  */
@@ -1220,9 +1220,9 @@ void Announcer_UpdateBattleState(s32 arg0) {
    D_800D26AE[0] = Party_CountLivingGroupMembers(D_800D1B78[0]);
    D_800D26AE[1] = Party_CountLivingGroupMembers(D_800D1B7C);
   }
-  if (((u8 *)D_800D1B70)[0x9C4] == 1) Audio_PlayJingle(27,0,0);
-  else if (((u8 *)D_800D1B70)[0x9C4] == 3) Audio_PlayJingle(28,0,0);
-  else Audio_PlayJingle(0,0,0);
+  if (((u8 *)D_800D1B70)[0x9C4] == 1) Audio_PlayBattleSfx(27,0,0);
+  else if (((u8 *)D_800D1B70)[0x9C4] == 3) Audio_PlayBattleSfx(28,0,0);
+  else Audio_PlayBattleSfx(0,0,0);
   Announcer_CommentOnSituation();
   D_800D2618[0] = D_800D1B88[0]->unk26;
   D_800D2618[1] = D_800D1B88[1]->unk26;
@@ -1262,7 +1262,7 @@ void Announcer_UpdateBattleState(s32 arg0) {
   D_80091AE8 = 0;
   D_80091AF0 = 0;
   D_80091AF4 = 0;
-  Audio_EndJingle(0,0);
+  Audio_StopBattleSfx(0,0);
   Audio_ClearCommandQueue();
   if (D_80091A14 && !AudioThread_GetSamplePosUntilEnd(4,1,0)) {
    if (D_800D1B88[0]->unk26 && D_800D1B88[1]->unk26) {
@@ -1294,10 +1294,10 @@ void Announcer_UpdateBattleState(s32 arg0) {
  }
 }
 /**
- * Resets the battle audio state (Announcer_Reset) and calls Audio_EndJingle(0, 0). Runs first in Audio_FadeOutAll, which then queues audio commands 0x83000000-0x83040000 with arg0 * 3 as their value.
+ * Resets the battle audio state (Announcer_Reset) and calls Audio_StopBattleSfx(0, 0). Runs first in Audio_FadeOutAll, which then queues audio commands 0x83000000-0x83040000 with arg0 * 3 as their value.
  * Called by Audio_FadeOutAll (//@src/26850.c).
  */
-void func_8002B1A0(void) { Announcer_Reset(); Audio_EndJingle(0, 0); }
+void func_8002B1A0(void) { Announcer_Reset(); Audio_StopBattleSfx(0, 0); }
 
 /* mkdraft:Announcer_PlayBattleOpening begin */
 
@@ -1347,9 +1347,9 @@ void Announcer_PlayBattleOpening(void) {
 void Announcer_CommentOnBattleEnd(void) {
     D_80091A18 = 0;
     if (D_80090B94 != 19) {
-        Audio_PlayJingle(70, 0, 0);
+        Audio_PlayBattleSfx(70, 0, 0);
     }
-    Audio_PlayJingle(3, 0, 0);
+    Audio_PlayBattleSfx(3, 0, 0);
     if (D_80090B94 != 19) {
         Audio_PlayMusic(38);
     }
@@ -1387,7 +1387,7 @@ void Announcer_CommentOnBattleEnd(void) {
 void Announcer_CommentOnTimeUp(void) {
     D_80091A18 = 0;
     Announcer_UpdateBattleState(0);
-    Audio_PlayJingle(3, 0, 0);
+    Audio_PlayBattleSfx(3, 0, 0);
     Audio_QueueCommand(0x2226);
 }
 
@@ -1590,7 +1590,7 @@ extern u8 D_800D1ACC[], D_800D1B6A[], D_800D1B6C[], D_800D269A[];
 extern s32 D_800D2618[];
 extern u8 D_80091EA8[], D_80091EB8[], D_80091EC4[], D_80091ECC[], D_80091ED4[], D_80091EDC[], D_80091EE4[];
 /* Battle message 111: marks side arg0's Pokemon as gone and plays the matching line. */
-void Announcer_CommentOnRemoval(u8 arg0) {
+void Announcer_CommentOnFaint(u8 arg0) {
     D_800D1B3B = 1;
     D_800D1B6C[arg0] = 0;
     if (D_80091AD4 != 0) {
@@ -1725,7 +1725,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
         switch (gAudioQueuedState.event_queue[i]) {
         case 30:
             Audio_QueueCommand(8649);
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 31:
             D_800D2610[arg0] = (D_800D1B88[arg0])->unk26;
@@ -1751,7 +1751,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 35:
             Announcer_QueueLineAvoidingRecent(D_80091F80);
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             D_80091A90 = 1;
             break;
         case 36:
@@ -1763,7 +1763,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
                 D_800D1B5E[arg0] = 3;
             }
             D_80091A4C = 1;
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 37:
             seen_event_37 = 1;
@@ -1789,7 +1789,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
                 }
             }
             if (D_800D1B80[arg0][23] == 0) {
-                Audio_PlayJingle(2, 0, 0);
+                Audio_PlayBattleSfx(2, 0, 0);
             }
             break;
         case 41:
@@ -1808,7 +1808,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             Audio_QueueCommand(8661);
             D_800D262E[0] = D_800D1B88[0]->unk00[1];
             D_800D262E[1] = D_800D1B88[1]->unk00[1];
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 46:
             Audio_QueueCommand(8735);
@@ -1824,7 +1824,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 51:
             Announcer_QueueLineAvoidingRecent(D_80091F90);
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 53:
             Announcer_QueueLineAvoidingRecent(D_80092028);
@@ -1844,7 +1844,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 57:
             Audio_QueueCommand(8666);
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 58:
             Audio_QueueCommand(8674);
@@ -1861,15 +1861,15 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 61:
             Audio_QueueCommand(8631);
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 62:
             Announcer_QueueLineAvoidingRecent(D_80091DF4);
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 63:
             Audio_QueueCommand(8684);
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             D_800D1B6C[0] = 1;
             D_800D1B6C[1] = 1;
             break;
@@ -1906,7 +1906,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             continue;
         case 70:
             Audio_QueueCommand(8654);
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             D_800D2610[0] = D_800D1B88[0]->unk26;
             D_800D2610[1] = D_800D1B88[1]->unk26;
             break;
@@ -1982,7 +1982,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             Audio_QueueCommand(8571);
             D_800D26A2[arg0] = 0;
             D_80091AA4 = 0;
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             continue;
         case 78:
         case 79:
@@ -2106,7 +2106,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             D_80091AF0 = 1;
             D_80091ADC = 1;
             D_800D2610[arg0] = (D_800D1B88[arg0])->unk26;
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 93:
             Audio_QueueCommand(8629);
@@ -2165,7 +2165,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 104:
             Audio_QueueCommand(8648);
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             D_800D1B64[1] = D_800D1B64[0] = 0;
             for (j = 0; j < 7; j++) {
                 D_800D2620[0][j] = D_800D1B80[0][j + 30];
@@ -2181,7 +2181,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
                 D_800D1B60[arg0] = 3;
             }
             D_80091A4C = 1;
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 106:
             Announcer_QueueLineAvoidingRecent(D_80091FB8);
@@ -2216,7 +2216,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 113:
             Announcer_QueueLineAvoidingRecent(D_80091F64);
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 114:
             D_80091A8C = 1;
@@ -2253,7 +2253,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             Audio_QueueCommand(8571);
             D_800D26A2[arg0] = 0;
             D_80091AA4 = 0;
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 121:
             Announcer_QueueLineAvoidingRecent(D_80091FF0);
@@ -2268,7 +2268,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
         case 124:
             D_800D1B6E[arg0] = 1;
             Audio_QueueCommand(8632);
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 125:
             if (1) {} // karodo
@@ -2301,7 +2301,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
         case 129:
             if (D_80091AAC == 248) {
                 Audio_QueueCommand(8705);
-                Audio_PlayJingle(2, 0, 0);
+                Audio_PlayBattleSfx(2, 0, 0);
                 D_80091AAC = 0;
             break;
             }
@@ -2311,7 +2311,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 131:
             Audio_QueueCommand(8707);
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             D_80091AD8 = 1;
             break;
         case 132:
@@ -2337,11 +2337,11 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 137:
             Announcer_QueueLineAvoidingRecent(D_80092010);
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 138:
             Audio_QueueCommand(8672);
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             D_80091A90 = 1;
             break;
         case 139:
@@ -2500,7 +2500,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 157:
             Audio_QueueCommand(8712);
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 158:
             Audio_QueueCommand(8640);
@@ -2542,7 +2542,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
                 Audio_QueueCommand(8317);
                 D_80091AA0 = 1;
             }
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             D_800D1B66[arg0] = 1;
             break;
         case 168:
@@ -2569,7 +2569,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             }
             D_800D1B66[arg0] = 0;
             D_800D1B68[arg0] = 3;
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 170:
             Audio_QueueCommand(8640);
@@ -2579,11 +2579,11 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 172:
             Audio_QueueCommand(8716);
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 173:
             Audio_QueueCommand(8717);
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 174:
             Announcer_QueueLineAvoidingRecent(D_80091F98);
@@ -2604,7 +2604,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 178:
             Audio_QueueCommand(8676);
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             D_80091A90 = 1;
             break;
         case 179:
@@ -2626,7 +2626,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 183:
             Audio_QueueCommand(8718);
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             D_80091A8C = 1;
             break;
         case 186:
@@ -2684,7 +2684,7 @@ tail:
             } else {
                 Announcer_QueueLineAvoidingRecent(D_80091DFC);
             }
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
         } else if (seen_event_37 != 0) {
             if (percent < 30) {
                 if (D_800D1B88[arg0]->unk26 != 0) {
@@ -2708,19 +2708,19 @@ tail:
                 Audio_QueueDelay(13);
                 Announcer_QueueLineAvoidingRecent(D_80091E98);
             }
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
         } else {
             if (percent < 31) {
                 if (D_800D1B88[arg0]->unk26 != 0) {
                     Announcer_QueueLineAvoidingRecent(D_80091DD0);
                 } else {
                     Announcer_QueueLineAvoidingRecent(D_80091E04);
-                    Audio_PlayJingle(2, 0, 0);
+                    Audio_PlayBattleSfx(2, 0, 0);
                 }
             } else {
                 Announcer_QueueLineAvoidingRecent(D_80091D88);
                 D_80091AE4 = 1;
-                Audio_PlayJingle(2, 0, 0);
+                Audio_PlayBattleSfx(2, 0, 0);
             }
             D_80091A4C = 1;
             if ((f32)D_800D1B88[arg0]->unk26 / (f32)D_800D1B88[arg0]->unk28 < 0.05f &&
@@ -2752,7 +2752,7 @@ tail:
             Audio_QueueDelay(13);
             Announcer_QueueLineAvoidingRecent(D_80091E98);
         }
-        Audio_PlayJingle(2, 0, 0);
+        Audio_PlayBattleSfx(2, 0, 0);
         D_80091A4C = 1;
     } else if (seen_event_68 != 0) {
         if (percent >= 30) {
@@ -2763,11 +2763,11 @@ tail:
                 } else {
                     Announcer_QueueLineAvoidingRecent(D_80091DFC);
                 }
-                Audio_PlayJingle(2, 0, 0);
+                Audio_PlayBattleSfx(2, 0, 0);
             } else if (percent >= 71) {
                 Announcer_QueueLineAvoidingRecent(D_80091DE4);
                 D_80091AE4 = 1;
-                Audio_PlayJingle(2, 0, 0);
+                Audio_PlayBattleSfx(2, 0, 0);
             } else if (D_800D1B88[arg0]->unk26 != 0) {
                 Announcer_QueueLineAvoidingRecent(D_80091DA8);
             } else {
@@ -2784,27 +2784,27 @@ tail:
             case 1:
                 Audio_QueueCommand(8321);
                 D_80091A4C = 1;
-                Audio_PlayJingle(2, 0, 0);
+                Audio_PlayBattleSfx(2, 0, 0);
                 break;
             case 3:
                 Audio_QueueCommand(8322);
                 D_80091A4C = 1;
-                Audio_PlayJingle(2, 0, 0);
+                Audio_PlayBattleSfx(2, 0, 0);
                 break;
             case 4:
                 Audio_QueueCommand(8323);
                 D_80091A4C = 1;
-                Audio_PlayJingle(2, 0, 0);
+                Audio_PlayBattleSfx(2, 0, 0);
                 break;
             case 6:
                 Audio_QueueCommand(8320);
                 D_80091A4C = 1;
-                Audio_PlayJingle(2, 0, 0);
+                Audio_PlayBattleSfx(2, 0, 0);
                 break;
             case 5:
                 Audio_QueueCommand(8319);
                 D_80091A4C = 1;
-                Audio_PlayJingle(2, 0, 0);
+                Audio_PlayBattleSfx(2, 0, 0);
                 break;
             default:
                 if (D_800D1B88[arg0]->unk26 != 0) {
@@ -2821,27 +2821,27 @@ tail:
         case 1:
             Audio_QueueCommand(8321);
             D_80091A4C = 1;
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 3:
             Audio_QueueCommand(8322);
             D_80091A4C = 1;
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 4:
             Audio_QueueCommand(8323);
             D_80091A4C = 1;
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 6:
             Audio_QueueCommand(8320);
             D_80091A4C = 1;
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         case 5:
             Audio_QueueCommand(8319);
             D_80091A4C = 1;
-            Audio_PlayJingle(2, 0, 0);
+            Audio_PlayBattleSfx(2, 0, 0);
             break;
         }
     }
@@ -2935,7 +2935,7 @@ tail:
 }
 
 
-/* mkdraft:Announcer_CallMove begin */
+/* mkdraft:Announcer_HandleMoveEvent begin */
 extern u8 D_80091A3C, D_80091AAC, D_80091AB0, D_80091AE4, D_80091AEC, D_80091AE0;
 extern u8 D_80091B00, D_80091AF0, D_80091A40, D_80091AFC, D_80091A4C;
 extern s16 D_80091B10;
@@ -2947,7 +2947,7 @@ u8 Move_GetEffect(u8 arg0);
 
 /* Plays the move sound for move arg1 by species arg2 on side arg0 with sound kind arg3, and updates
  * the commentary on its damage. */
-void Announcer_CallMove(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
+void Announcer_HandleMoveEvent(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
     u32 lim = 0x12C;
     unk_D_800D1B88 **slot;
     s32 percent;
@@ -3009,7 +3009,7 @@ void Announcer_CallMove(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
                         }
                         Announcer_QueueLineAvoidingRecent(D_80091DFC);
                     }
-                    Audio_PlayJingle(2, 0, 0);
+                    Audio_PlayBattleSfx(2, 0, 0);
                 } else if (percent >= 0x47) {
                     if (arg1 == 0xD9) {
                         Audio_QueueDelay(0x3F);
@@ -3021,7 +3021,7 @@ void Announcer_CallMove(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
                         Audio_QueueDelay(0xD);
                         Announcer_QueueLineAvoidingRecent(D_80091E98);
                     }
-                    Audio_PlayJingle(2, 0, 0);
+                    Audio_PlayBattleSfx(2, 0, 0);
                 } else if (percent >= 0x1F) {
                     if (arg1 == 0xD9) {
                         Audio_QueueDelay(0x3F);
@@ -3033,7 +3033,7 @@ void Announcer_CallMove(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
                         Announcer_QueueLineAvoidingRecent(D_80091E98);
                     }
                     if ((*slot)->unk26 == 0) {
-                        Audio_PlayJingle(2, 0, 0);
+                        Audio_PlayBattleSfx(2, 0, 0);
                     }
                 } else if (percent > 0) {
                     if (arg1 == 0xD9) {
@@ -3048,7 +3048,7 @@ void Announcer_CallMove(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
                         }
                     } else {
                         Announcer_QueueLineAvoidingRecent(D_80091E04);
-                        Audio_PlayJingle(2, 0, 0);
+                        Audio_PlayBattleSfx(2, 0, 0);
                     }
                     D_80091AE0 = 1;
                 } else if ((percent == 0) && (D_800D1B78[arg0 ^ 1][1] == 0xCE)) {
@@ -3063,12 +3063,12 @@ void Announcer_CallMove(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
                 break;
             case 0x2E:
                 Announcer_QueueLineAvoidingRecent(D_80092010);
-                Audio_PlayJingle(2, 0, 0);
+                Audio_PlayBattleSfx(2, 0, 0);
                 D_80091AEC = 1;
                 break;
             case 0x12:
                 Announcer_QueueLineAvoidingRecent(D_80091F90);
-                Audio_PlayJingle(2, 0, 0);
+                Audio_PlayBattleSfx(2, 0, 0);
                 D_80091AEC = 1;
                 break;
             }
@@ -3078,7 +3078,7 @@ void Announcer_CallMove(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
         case 2:
             D_80091B10 = arg1;
             if (D_80091AB0 == 0) {
-                Announcer_CommentOnHpChange(arg0, arg1, arg2);
+                Announcer_ClassifyMove(arg0, arg1, arg2);
                 D_80091AB0 = 1;
                 return;
             }
@@ -3098,7 +3098,7 @@ void Announcer_CallMove(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
         }
     }
 }
-/* mkdraft:Announcer_CallMove end */
+/* mkdraft:Announcer_HandleMoveEvent end */
 
 extern u8 D_80091A40, D_80091AFC, D_80091A4C, D_80091AF0, D_80091A80, D_80091A7C, D_80091A48, D_800D1AD2;
 extern s32 D_80091AA8, D_800D1AD4;
@@ -3107,7 +3107,7 @@ void Audio_PlayMoveSound(s32, u32, s32, u8);
 u32 Announcer_EstimateMoveDamage(u8, u32);
 
 /* Records side arg0's HP before and after move arg1 and comments on the damage percentage. */
-void Announcer_CommentOnHpChange(u8 arg0, u32 arg1, u32 arg2) {
+void Announcer_ClassifyMove(u8 arg0, u32 arg1, u32 arg2) {
     u32 amount;
     u32 percent;
     s32 old_hp[2];
@@ -3277,7 +3277,7 @@ void Announcer_CommentOnMove(u8 arg0, u32 arg1, u32 arg2) {
     if (arg2 == 300 || arg2 == 279) { arg2 = 25; }
     if (arg2 == 0 || arg2 >= 252 || arg1 == 300) { return; }
     if (D_80091AB0 == 0) {
-        Announcer_CommentOnHpChange(arg0, arg1, arg2);
+        Announcer_ClassifyMove(arg0, arg1, arg2);
         D_80091AB0 = 1;
     } else { D_80091AB0 = 0; }
     if (arg1 == 251) {
@@ -3285,7 +3285,7 @@ void Announcer_CommentOnMove(u8 arg0, u32 arg1, u32 arg2) {
             Audio_ClearCommandQueue();
             return;
         }
-        Audio_PlayJingle(2, 0, 0);
+        Audio_PlayBattleSfx(2, 0, 0);
         D_80091A7C = 1;
     } else { D_80091A7C = 0; }
     if (arg1 == 164) {
@@ -3330,11 +3330,11 @@ void Announcer_CommentOnMove(u8 arg0, u32 arg1, u32 arg2) {
         break;
     case 6:
         Audio_QueueCommand(8630);
-        Audio_PlayJingle(2, 0, 0);
+        Audio_PlayBattleSfx(2, 0, 0);
         break;
     case 9:
         Audio_QueueCommand(8223);
-        Audio_PlayJingle(2, 0, 0);
+        Audio_PlayBattleSfx(2, 0, 0);
         break;
     case 8:
     case 11:
@@ -3448,7 +3448,7 @@ void Announcer_SetSelectedMove(s32 arg0, s32 arg1) { s32 *p0 = &arg0; *p0 = arg0
  * Queues a sound id in the battle audio command queue with a variant selected by arg1: 1 ORs in 0x3000, 2 ORs in 0x2000, 0 leaves it unchanged, anything else queues nothing.
  * No caller in code or data found statically.
  */
-void Audio_QueueSoundVariant(s32 arg0, s32 arg1) {
+void Announcer_QueueLineWithBank(s32 arg0, s32 arg1) {
     switch (arg1) {
         case 1:
             arg0 |= 0x3000;

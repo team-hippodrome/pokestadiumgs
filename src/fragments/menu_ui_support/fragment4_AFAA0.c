@@ -351,7 +351,7 @@ extern void func_81802308(s32);
 void func_81802690(u8 *arg0, f32 arg1) {
     func_81802208((s32)arg0, arg1);
     func_81802308((s32)arg0);
-    Font_SetEnvColor(0, arg0[0], arg0[1], arg0[2], (s32)((f32)arg0[3] * arg1));
+    Font_SetEnvColorMode(0, arg0[0], arg0[1], arg0[2], (s32)((f32)arg0[3] * arg1));
     Font_SetPrimColorMode(0, arg0[4], arg0[5], arg0[6], (s32)((f32)arg0[7] * arg1));
 }
 
@@ -387,7 +387,7 @@ void func_81802754(void *arg0, void *arg1, f32 arg2) {
         dst[2] = (u8)((f32)src0[2] * scale + (f32)src1[2] * weight);
         dst[3] = (u8)((f32)src0[3] * scale + (f32)src1[3] * weight);
     }
-    Font_SetEnvColor(0, dest[0], dest[1], dest[2], (s32)((f32)dest[3] * arg2));
+    Font_SetEnvColorMode(0, dest[0], dest[1], dest[2], (s32)((f32)dest[3] * arg2));
     Font_SetPrimColorMode(0, dest[4], dest[5], dest[6], (s32)((f32)dest[7] * arg2));
 }
 /* mkdraft:func_81802754 end */
@@ -577,7 +577,7 @@ void WidgetText_DrawRecordList(u8 *record, void *origin, f32 weight, s32 variant
 void WidgetText_DrawRecordWithSetup(void *record, void *origin, f32 weight, s32 variant) {
     Font_ResetDrawState();
     WidgetText_DrawRecord(record, origin, weight, variant);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 void WidgetText_DrawRecordListWithSetup(u8 *record, void *origin, f32 weight, s32 variant) {
@@ -586,7 +586,7 @@ void WidgetText_DrawRecordListWithSetup(u8 *record, void *origin, f32 weight, s3
         WidgetText_DrawRecordWithSetup(record, origin, weight, variant);
         record += 32;
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 void func_818037A0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
@@ -976,7 +976,7 @@ void func_818042E4(void *arg0, u8 *arg1, void *arg2, f32 arg3, s32 arg4) {
             }
         }
         Font_ResetDrawState();
-        func_8004972C(0xFF, 0xFF, 0xFF, (s32) (255.0f * arg3));
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, (s32) (255.0f * arg3));
         if (var_s1_2) {
             // karodo
         }
@@ -1005,7 +1005,7 @@ void func_818042E4(void *arg0, u8 *arg1, void *arg2, f32 arg3, s32 arg4) {
                 WidgetText_DrawRecordList(temp_a0_4, arg1, arg3, 1);
             }
         }
-        Font_DrawQueuedItems();
+        Font_EndDraw();
     }
 }
 /* mkdraft:func_818042E4 end */

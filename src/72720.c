@@ -34,14 +34,14 @@ s32 func_80071B58(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 
-void Party_FromRentalRecord(void *, void *);
+void Pokemon_FromPresetRecord(void *, void *);
 /* Converts up to six compact Pokemon records from `arg1` into party records
- * with Party_FromRentalRecord and clears the remaining slots. */
-void Party_FromRentalRecords(CopyFillDstRecord *arg0, CopyFillInput *arg1) {
+ * with Pokemon_FromPresetRecord and clears the remaining slots. */
+void Party_FromPresetRoster(CopyFillDstRecord *arg0, CopyFillInput *arg1) {
     s32 i;
     if (arg1 != NULL) {
         for (i = 0; (i < (s32)arg1->count) && (i != 6); i++) {
-            Party_FromRentalRecord(&arg0[i], &arg1->records[i]);
+            Pokemon_FromPresetRecord(&arg0[i], &arg1->records[i]);
         }
         for (; i < 6; i++) {
             arg0[i].bytes[0] = 0;

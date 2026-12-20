@@ -597,7 +597,7 @@ void func_8AF1FCA4(void) {
         *(u16 *)(D_8AF39474 + 2) |= 1;
         break;
     }
-    func_8004C54C(0x19, SpeciesModel_GetName(*(s16 *)&D_8AF2D302));
+    func_8004C54C(0x19, Species_GetName(*(s16 *)&D_8AF2D302));
     if (D_8AF39430 != 2) {
         u8 *obj;
 

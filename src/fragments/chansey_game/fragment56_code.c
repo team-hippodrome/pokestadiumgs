@@ -1188,7 +1188,7 @@ void func_86802EE8(void) {
     Font_ResetDrawState();
     Font_SetActive(1, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
     page++;
     if (page >= 21) {
@@ -1256,7 +1256,7 @@ void func_86802EE8(void) {
         Font_PrintfAligned(230, 190, 0, "%d", D_86807CA8);
     }
     Font_DisableTwoCycleTexturing();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 /* mkdraft:func_86802EE8 end */
 
@@ -1383,13 +1383,13 @@ void func_868039F8(void) {
     Font_ResetDrawState();
     Font_SetActive(4, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetPrimColor(0, 0, 0xFF, 0xFF);
     if (*(s32 *)((u8 *)&D_8682F2A8 + 0x48) == 1) {
         D_86807F08 = 1;
     }
     Font_DisableTwoCycleTexturing();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 #undef GROUP_I
 

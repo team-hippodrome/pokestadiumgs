@@ -973,7 +973,7 @@ extern void func_88215420(u8, u8);
 extern void func_88206CC0(u8 *, u8, s32, s16, u8 *, u8 *, void *);
 extern void StorageList_DrawRows(u8, u8);
 extern void Font_ResetDrawState(void);
-extern void Font_DrawQueuedItems(void);
+extern void Font_EndDraw(void);
 extern void Font_SetActive(s32, s32);
 extern void Font_DrawAlignedText(s32, s32, s32, s32);
 extern void *Text_GetString(s32, s32);
@@ -1007,7 +1007,7 @@ void func_882160F8(void) {
         func_88206714(D_88233880, D_88234730[0]);
         Font_ResetDrawState();
         func_88215C4C();
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         return;
     }
 
@@ -1062,7 +1062,7 @@ void func_882160F8(void) {
     }
 
     func_88005F08();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_88207D80(D_88234730[0], *(s32 *)(D_88234730 + 4),
                   *(s16 *)(D_88234730 + 8), D_88234730 + 0xC,
                   D_88234730 + 0x38, func_880032C4() == 0);

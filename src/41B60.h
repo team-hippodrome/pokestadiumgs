@@ -57,9 +57,9 @@ u8 * func_800429D8(SceneLoadContext *arg0, s32 arg1);
 
 void PokeIcon_InitResourceArchives(void);
 void func_80041FA0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2);
-s32 PokeIcon_RequestFrameLoadWithVariant(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3);
-s32 PokeIcon_PollFrameLoad(SceneLoadContext *arg0);
-void PokeIcon_WaitFrameLoad(SceneLoadContext *arg0);
+s32 SceneLoader_RequestModelLoad(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3);
+s32 SceneLoader_PollModelLoad(SceneLoadContext *arg0);
+void SceneLoader_WaitModelLoad(SceneLoadContext *arg0);
 S1_arg1_func_80019420 * BattleAnim_LoadResourceTable(s32 arg0);
 
 #endif // _41B60_H_

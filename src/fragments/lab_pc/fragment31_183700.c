@@ -982,7 +982,7 @@ void func_88212EA0(void)
       func_88206714(&D_88233800, *((u8 *) (((u8 *) ((u32) D_88234720)) + 0)));
       Font_ResetDrawState();
       func_88212E00();
-      Font_DrawQueuedItems();
+      Font_EndDraw();
       return;
     }
     func_88207D14(((u8 *) ((u32) D_88234720)) + 0x64);
@@ -1029,7 +1029,7 @@ void func_88212EA0(void)
     func_880006E0(&D_88005FA0);
     func_88212E00();
     func_88005F08();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_88207D80(*((u8 *) (((u8 *) ((u32) D_88234720)) + 0)), *((s32 *) (((u8 *) ((u32) D_88234720)) + 4)), *((s16 *) (((u8 *) ((u32) D_88234720)) + 8)), ((u8 *) ((u32) D_88234720)) + 0xC, ((u8 *) ((u32) D_88234720)) + 0x38, func_880032C4() == 0);
   }
 }

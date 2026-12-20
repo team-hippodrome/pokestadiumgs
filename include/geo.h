@@ -492,7 +492,7 @@ struct S1_unk_D_800ABE00_cmd20 {
 typedef struct S1_unk_D_800ABE00_cmd21 S1_unk_D_800ABE00_cmd21;
 struct S1_unk_D_800ABE00_cmd21 {
     /* 0x00 */ u8 cmd;
-    /* 0x01 */ u8 partIndex; // GeoNode_CreateScale's arg2
+    /* 0x01 */ u8 partIndex; // GeoNode_CreateBillboard's arg2
     /* 0x02 */ S1_Vec3s position;
     /* 0x08 */ u32 scale; // Q16 fixed point, /65536.0f
     /* 0x0C */ Gfx* displayList;
@@ -552,7 +552,7 @@ typedef struct {
     u8 overrideDirection;
 } SceneDirectionalLight;
 
-/* Node type 0x0E (GeoNode_CreateShadowContext, drawn by Geo_NodeShadowContext); D_80094920 while its children draw. */
+/* Node type 0x0E (GeoNode_CreateModelContext, drawn by Geo_NodeModelContext); D_80094920 while its children draw. */
 typedef struct unk_func_800384C0 {
     /* 0x00 */ S1_GraphNode unk_00;
     /* 0x18 */ s32 unk_18;
@@ -562,7 +562,7 @@ typedef struct unk_func_800384C0 {
     /* 0x25 */ u8 unk_25;
     /* 0x26 */ s16 unk_26;
     /* 0x28 */ u16 unk_28;
-    /* 0x2C */ void *(*unk_2C)(s32, s32); // cleared by GeoNode_CreateShadowContext; fragment 26 callers call it with (0, 0)
+    /* 0x2C */ void *(*unk_2C)(s32, s32); // cleared by GeoNode_CreateModelContext; fragment 26 callers call it with (0, 0)
 } unk_func_800384C0;
 
 typedef struct {
@@ -579,8 +579,8 @@ typedef struct {
 /*
  * Model, animation and image buffers loaded for a display object by the scene worker
  * (//@src/41B60.c PokeIcon_AllocLoadContext). Each queue receives the worker's reply for one
- * request kind: queues[0] models (PokeIcon_RequestFrameLoadWithVariant), [1] backgrounds (PokeIcon_RequestBackgroundLoad),
- * [2] animations (PokeIcon_RequestAnimationLoad), [3] images (PokeIcon_RequestImageLoad).
+ * request kind: queues[0] models (SceneLoader_RequestModelLoad), [1] backgrounds (SceneLoader_RequestResourceListLoad),
+ * [2] animations (SceneLoader_RequestAnimationLoad), [3] images (SceneLoader_RequestImageLoad).
  */
 typedef struct {
     OSMesgQueue queue;
@@ -605,7 +605,7 @@ typedef struct {
     void *loadedCurve;
     u32 unknown44;
     S1_arg1_func_80010CA8 colorAdjust;
-    s16 unk_4C; // written from SceneLoadResult.variant (PokeIcon_ApplyResourceLoadResult), compared with it in PokeIcon_RequestFrameLoadWithVariant
+    s16 unk_4C; // written from SceneLoadResult.variant (PokeIcon_ApplyResourceLoadResult), compared with it in SceneLoader_RequestModelLoad
     u16 unknown4E;
     SceneLoadQueue queues[4];
 } SceneLoadContext;
@@ -645,7 +645,7 @@ extern S1_unk_D_86002F34_alt1 *D_80094910; // Geo_NodeModelRoot
 extern S1_GraphNode *D_80094914; // Geo_NodeModelPartRoot
 extern void *D_80094918;
 extern S1_unk_D_86002F58_004_000 *D_8009491C; // display object: Geo_NodeModelPart
-extern unk_func_800384C0 *D_80094920; // node of type 0x0E: Geo_NodeShadowContext
+extern unk_func_800384C0 *D_80094920; // node of type 0x0E: Geo_NodeModelContext
 extern void *D_80094924[]; // handler per node type 0x00-0x1D
 extern SceneTransformPool D_80124F68; // its top is also labeled D_80126008
 extern SceneScaleStack D_80126010; // its top is also labeled D_80126190

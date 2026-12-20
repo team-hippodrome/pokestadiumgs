@@ -182,10 +182,10 @@ void func_88222CBC(void) {
     for (i = 0, n = 195; i < 2; i++, n += 0x24) {
         Font_DrawAlignedText(379, n, 1, Text_GetString(0x25, i + 0x32));
         if (func_8821B778() == 0) {
-            func_8004972C(0xFF, 0xFF, 0xFF, 100);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 100);
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_88002BA0(0xFF, 0xFF, 0xFF);
     Texture_LoadMultiBlock(D_8800ECC8, 0x100, 2);

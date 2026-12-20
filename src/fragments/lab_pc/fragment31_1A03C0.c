@@ -355,7 +355,7 @@ void LabPC_DrawListChoiceDialog(void) {
     y = *(s16 *)(((u8 *)D_88234950->unk_04) + 14) + 13;
     Font_SetActive(8, 1);
     func_88002820(x, y, 0, (u8 **)((u8 *)D_88234950 + 0x20), 3, 6, (F31TextMask *)((u8 *)D_88234950 + 20));
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     cursor_y = y;
     func_880009A8(D_88234950->unk_0C, x, (cursor_y += 26 * D_88234950->unk_10),
         D_88234950->unk_2C, 20, 5, 5);

@@ -160,7 +160,7 @@ s32 func_8AF003A8(s16 arg0) {
 /* mkdraft:func_8AF00410 begin */
 extern void func_8AC00FFC(s32);
 extern s32 UiScript_Load(s32);
-extern void UiScript_CheckResources(u8 *, s32 *);
+extern void UiScript_LoadResources(u8 *, s32 *);
 
 u8 *func_8AF00410(s16 arg0) {
     u8 *found;
@@ -183,7 +183,7 @@ u8 *func_8AF00410(s16 arg0) {
     *(s16 *)(entry + 4) = 1;
     func_8AC00FFC(func_8AF00360((u8)D_8AF2BF10));
     dc6c = UiScript_Load(arg0);
-    UiScript_CheckResources((u8 *)dc6c, NULL);
+    UiScript_LoadResources((u8 *)dc6c, NULL);
     allocState = MainPool_AllocState(main_pool_get_available(), 0);
     rec = (u8 *)UiScript_Build((s32)allocState, dc6c);
     *(s32 *)(entry + 8) = (s32)rec;
@@ -197,7 +197,7 @@ u8 *func_8AF00410(s16 arg0) {
 /* mkdraft:func_8AF00504 begin */
 extern void func_8AC00FFC(s32);
 extern s32 UiScript_Load(s32);
-extern void UiScript_CheckResources(u8 *, s32 *);
+extern void UiScript_LoadResources(u8 *, s32 *);
 extern s32 func_8AC00DF4();
 
 u8 *func_8AF00504(s16 arg0) {
@@ -224,7 +224,7 @@ u8 *func_8AF00504(s16 arg0) {
     sLoadState.flag = 0;
     sLoadState.tag = load.tag;
     load.stream = UiScript_Load(arg0);
-    UiScript_CheckResources((u8 *)load.stream, NULL);
+    UiScript_LoadResources((u8 *)load.stream, NULL);
     load.pool = MainPool_AllocState(main_pool_get_available(), 0);
     load.record = (u8 *)UiScript_Build((s32)load.pool, load.stream);
     *(s32 *)(load.entry + 8) = (s32)load.record;

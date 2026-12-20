@@ -636,7 +636,7 @@ void func_88509F68(s16 arg0) {
             break;
         }
         if (*p == 0xA5 || *p >= 0xFC) {
-            SpeciesModel_GetName(*D_885230F0.pokemon);
+            Species_GetName(*D_885230F0.pokemon);
             *p = 0xFC;
         }
     }

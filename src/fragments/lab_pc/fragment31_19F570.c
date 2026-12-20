@@ -333,7 +333,7 @@ void func_8822CC50(void) {
         digit -= 1;
         i -= 2;
     } while ((u32)digit >= (u32)digits);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     { Gfx *_g = (Gfx *)(D_800D0510++); _g->words.w0 = 0xDE000000; _g->words.w1 = (u32)D_80094E38; }
     switch (D_88234718) {
     case 1:

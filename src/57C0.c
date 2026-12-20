@@ -316,7 +316,7 @@ void Sched_HandlePreNMI(void) {
         } while (var_s0 != NULL);
     }
     D_800CDA58 = 1;
-    Game_PrepareShutdown();
+    func_80064DF4();
     Audio_StopProcessing();
 }
 

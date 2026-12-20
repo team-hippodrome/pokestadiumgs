@@ -57,17 +57,17 @@ void func_82903058(u8 *arg0, s32 arg1) {
 }
 
 extern u8 D_49B780;
-void Dma_WriteChunks(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3);
+void Dma_ReadRomChunks(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3);
 extern void func_829034D8();
 extern void func_829035C4();
 extern void func_8290367C();
 extern u8 D_82919D48;
-void Dma_WriteChunks(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3);
+void Dma_ReadRomChunks(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3);
 void func_829031F4(void *arg0) {
     u8 *temp_a1;
 
     temp_a1 = ((s32) (((*(s16 *)((u8 *)(arg0) + (0x106C))) * 0x30) - 0x30 + &D_22E0) & 0xFFFFFF) + &D_49B780;
-    Dma_WriteChunks(&D_82919CE0, temp_a1, temp_a1 + 0x30, 0);
+    Dma_ReadRomChunks(&D_82919CE0, temp_a1, temp_a1 + 0x30, 0);
 }
 
 extern void PokeIcon_InitResourceArchives(void);
@@ -81,17 +81,17 @@ void func_8290325C(void *arg0) {
 
 /* mkdraft:func_82903298 begin */
 extern void ModelRenderer_ClearDisplayObject(void *);
-extern void PokeIcon_WaitFrameLoad(s32);
+extern void SceneLoader_WaitModelLoad(s32);
 extern void Model_InitDisplayObject(void *, s32, s32, s32);
 extern void func_8003F9AC(void *, s16, u16);
 extern void func_8003F2C4(s32, void *, s32);
 extern void Vec3s_SetComponents(void *, s16, s16, s16);
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 // Four-byte color adjustment word Model_ComputeNicknameColorVariant writes through its first argument and
-// PokeIcon_RequestFrameLoadWithVariant reads by value.
+// SceneLoader_RequestModelLoad reads by value.
 //@include/229E0.h
 extern void Model_ComputeNicknameColorVariant(Func80041FA0State *, u8 *);
-extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, Func80041FA0State, s32);
+extern s32 SceneLoader_RequestModelLoad(s32, u16, Func80041FA0State, s32);
 // Row of the table D_82919C14 points at, selected by the mode byte at arg0+0x1070; 0x58 bytes
 // per row. D_82919C18 receives the address of the Pokemon record at row offset 8.
 
@@ -106,8 +106,8 @@ void func_82903298(void *arg0) {
     ModelRenderer_ClearDisplayObject(model);
     Model_ComputeNicknameColorVariant(&adjustment, D_82919C18);
     variant = Pokemon_IsShinyDvs(*(u16 *)(D_82919C18 + 0x16));
-    PokeIcon_RequestFrameLoadWithVariant(*(s32 *)((u8 *)arg0 + 0), *(u16 *)((u8 *)arg0 + 0x106C), adjustment, variant);
-    PokeIcon_WaitFrameLoad(*(s32 *)((u8 *)arg0 + 0));
+    SceneLoader_RequestModelLoad(*(s32 *)((u8 *)arg0 + 0), *(u16 *)((u8 *)arg0 + 0x106C), adjustment, variant);
+    SceneLoader_WaitModelLoad(*(s32 *)((u8 *)arg0 + 0));
     Model_InitDisplayObject(model, 0, *(s16 *)((u8 *)arg0 + 0x106C),
                   **(s32 **)(*(u8 **)((u8 *)*(s32 *)((u8 *)arg0 + 0) + 0x38) + 8));
     func_8003F9AC(model, *(s16 *)((u8 *)arg0 + 0x106C), *(u16 *)(D_82919C18 + 0x16));
@@ -385,7 +385,7 @@ extern void func_82903808(s32, s32, s32, s32, u8);
 extern void Font_ResetDrawState(void);
 extern void Font_SetActive(s32, s32);
 extern void Font_PrintfAligned(s32, s32, s32, void *, void *);
-extern void Font_DrawQueuedItems(void);
+extern void Font_EndDraw(void);
 void func_82904070(void) {
     s32 buffer[16];
     s32 value;
@@ -397,7 +397,7 @@ void func_82904070(void) {
         Font_SetActive(1, 0);
         Font_MeasureTextExtent(1, 0, Text_FormatString(buffer, 0x40, 0x33, 0));
         Font_PrintfAligned(0xA0, 0xD3, 1, D_82917430, buffer);
-        Font_DrawQueuedItems();
+        Font_EndDraw();
     }
 }
 

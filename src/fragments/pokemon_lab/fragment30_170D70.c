@@ -86,7 +86,7 @@ void func_881038A0(void) {
     *(u32 *)(mon + 8) = Pokemon_ExpForLevel(mon[0], mon[0x1D]);
     mon[0x21] = mon[0x1D];
     mon[0x22] = 0x7F;
-    HAL_Strcpy((s8 *)(mon + 0x34), SpeciesModel_GetName(mon[0]));
+    HAL_Strcpy((s8 *)(mon + 0x34), Species_GetName(mon[0]));
     HAL_Strcpy((s8 *)(mon + 0x40), Text_GetString(0x1E, 0x1A));
     GbText_EncodeString(mon + 0x4C, mon + 0x40);
     Pokemon_RecalcStats(mon);
@@ -96,7 +96,7 @@ void func_881038A0(void) {
 
 /* mkdraft:func_88103A64 begin */
 // Transfer Pak check for the GB Tower screen. While the session flag unk_168 is set it reruns the
-// Save_CommitAllBankRecords/Save_FlushBank setup for entry 3, or for entries 1 and 2 when unk_44 selects the
+// Save_CommitBankRecords/Save_FlushBank setup for entry 3, or for entries 1 and 2 when unk_44 selects the
 // second list; otherwise it reads the pak status of port D_88006868, requires the pak to stay
 // inserted and calls func_8005ADD8 when the status is nonzero. Returns the status (1 when the
 // unk_44 == 2 path runs); a zero result clears unk_168 so the screen returns to the pak prompt.
@@ -116,13 +116,13 @@ s32 func_88103A64(void) {
         func_881038A0();
         func_88A0057C();
         func_80054A24(D_88104EA0->selected, 0);
-        Save_CommitAllBankRecords(3);
+        Save_CommitBankRecords(3);
         Save_FlushBank(3);
     }
     if (D_88104EA0->unk_44 == 2) {
         if (D_88104EA0->unk_168 != 0) {
             for (i = 0; i < 2; i++) {
-                Save_CommitAllBankRecords(i + 1);
+                Save_CommitBankRecords(i + 1);
                 Save_FlushBank(i + 1);
             }
         }
@@ -351,7 +351,7 @@ void func_88104214(void)
         Font_ResetDrawState();
         Font_SetActive(8, 1);
         Font_DrawAlignedText(0xA9, 0xC1, 1, Text_GetString(0x1E, 0x1B));
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         return;
     }
     switch (*(s16 *)((u8 *)D_88104EA0 + 0x44)) {
@@ -399,7 +399,7 @@ void func_88104214(void)
         var = Text_CountLines(Text_GetString(0x1E, 0x19));
         var = var * 0x1A - 6;
         Font_SetLineHeight(0x1A);
-        func_8004C54C(0x19, SpeciesModel_GetName(*(u8 *)((u8 *)D_88104EA0 + 0xA3)));
+        func_8004C54C(0x19, Species_GetName(*(u8 *)((u8 *)D_88104EA0 + 0xA3)));
         func_8004C54C(0x4B, ((s32 *)((u8 *)D_88104EA0 + 0x54))[*(s16 *)((u8 *)D_88104EA0 + 0x44)]);
         Font_DrawAlignedText(0xA9, 0xCB - (var >> 1), 1, Text_FormatString(sp48, 0x100, 0x1E, 0x19));
     } else {
@@ -411,7 +411,7 @@ void func_88104214(void)
             func_88002820(0x4A, 0xC3, 0, (u8 *)D_88104EA0 + 0x54, 3, 6, (u8 *)D_88104EA0 + 0x48);
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     if (*(s32 *)((u8 *)D_88104EA0 + 0x164) == 0) {
         func_880009A8(*(s32 *)((u8 *)D_88104EA0 + 0x40), 0x4A,
             *(s16 *)((u8 *)D_88104EA0 + 0x44) * 0x1A + 0xC3,
@@ -538,7 +538,7 @@ s32 func_88104730(u8 arg0) {
     *(s16 *)((u8 *)*(void **)((u8 *)D_88104EA0) + 0x12) = 0xB6;
     *(void **)((u8 *)D_88104EA0 + 4) = &D_8800ED50[func_88004804((u8 *)D_88104EA0 + 8, 1, 0x11E, 0x70, 0, 3, 0xFF, 0xFF, 0xFF, D_88000E4C, D_88000E4C, D_88000E4C, D_88000E4C, 0, 0)];
     D_880068B4 = 0;
-    func_8004C54C(0x19, SpeciesModel_GetName(arg0));
+    func_8004C54C(0x19, Species_GetName(arg0));
     Text_FormatString((u8 *)D_88104EA0 + 0x62, 0x40, 0x1E, 0x15);
     j = 0;
     for (; j < 3; j++) {

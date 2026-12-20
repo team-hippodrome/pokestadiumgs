@@ -690,7 +690,7 @@ void func_83502BFC(void)
     *((s32 *) (((u8 *) (&D_83503BA8)) + 0x28)) = 0xFF;
     *((s32 *) (((u8 *) (&D_83503BA8)) + 0x2C)) = 0;
   }
-  func_8004972C(0xFF, 0xFF, 0xFF, *((s32 *) (((u8 *) (&D_83503BA8)) + 0x28)));
+  Font_SetEnvColor(0xFF, 0xFF, 0xFF, *((s32 *) (((u8 *) (&D_83503BA8)) + 0x28)));
   Font_SetPrimColor(0xFF, 0xFF, 0xFF, *((s32 *) (((u8 *) (&D_83503BA8)) + 0x28)));
   if (0) { } // FAKE: diff score 570 without it; the switch scrutinee lands in v0, not retail v1.
   switch (*((s32 *) (((u8 *) (&D_83503BA8)) + 4)))
@@ -710,7 +710,7 @@ void func_83502BFC(void)
   }
 
   Font_DisableTwoCycleTexturing();
-  Font_DrawQueuedItems();
+  Font_EndDraw();
   if (0) { } // FAKE: diff score 30 without it; the 0xFF clamp constant lands in a0, not retail a1.
   gSPDisplayList(D_800D0510++, D_80094E38);
   gDPPipeSync(D_800D0510++);

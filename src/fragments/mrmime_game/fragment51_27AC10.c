@@ -56,7 +56,7 @@ void func_8630500C(void *a) {
     );
 }
 
-extern void Audio_PlaySoundWithResource(u16, void *);
+extern void Audio_PlaySoundWithPan(u16, void *);
 void func_86305038(u8 *arg0, u8 *arg1) {
     f32 x;
     s8 position[2];
@@ -78,9 +78,9 @@ void func_86305038(u8 *arg0, u8 *arg1) {
         sound = 28424;
     }
     func_87C03B60(((u8 *)D_863075D8) + 36700, *(u8 **)(arg0 + 12) + 72, position);
-    Audio_PlaySoundWithResource(sound, position);
+    Audio_PlaySoundWithPan(sound, position);
     if (sound == 28426 || sound == 28423) {
-        Audio_PlaySoundWithResource(28428, position);
+        Audio_PlaySoundWithPan(28428, position);
     }
 }
 

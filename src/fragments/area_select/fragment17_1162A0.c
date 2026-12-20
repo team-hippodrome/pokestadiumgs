@@ -681,7 +681,7 @@ void AreaSelect_DrawPromptTextNode(void) {
     same = 0;
     Font_ResetDrawState();
     Font_SetActive(*(u16 *)(obj + 0x24), 0);
-    func_8004972C(position[0], position[1], position[2], position[3]);
+    Font_SetEnvColor(position[0], position[1], position[2], position[3]);
     if (*(u32 *)second_rect != *(u32 *)position) {
         same = 1;
         Font_EnableTwoCycleTexturing();
@@ -705,8 +705,8 @@ void AreaSelect_DrawPromptTextNode(void) {
         Font_DisableTwoCycleTexturing();
     }
     Font_SetActive(8, 0);
-    func_8004972C(0, 0xFF, 0xFF, 0xFF);
-    Font_DrawQueuedItems();
+    Font_SetEnvColor(0, 0xFF, 0xFF, 0xFF);
+    Font_EndDraw();
 }
 /* mkdraft:AreaSelect_DrawPromptTextNode end */
 

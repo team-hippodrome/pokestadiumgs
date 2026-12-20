@@ -1149,11 +1149,11 @@ void func_8AF0E838(void) {
         if (y - 0x14 < py && py < y2 + 0x14) {
             a = (D_8AF2E888[0xA] == 1) ? alpha : 0xFF;
             col = &D_8AC081B0[D_8AF2E888[5]];
-            func_8004972C(col[0], col[1], col[2], a);
+            Font_SetEnvColor(col[0], col[1], col[2], a);
             Font_Printf(px, py, *(s32 *)(D_8AF2E888 + 0xC));
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_8AC00738();
 
     base = D_8AF2E8A8;
@@ -1175,13 +1175,13 @@ void func_8AF0E838(void) {
         if (y - 0x14 < py && py < y2 + 0x14) {
             a = (D_8AF2E888[0xA] == 1) ? alpha : 0xFF;
             col = &D_8AC081B0[D_8AF2E888[5]];
-            func_8004972C(col[0], col[1], col[2], a);
+            Font_SetEnvColor(col[0], col[1], col[2], a);
             Font_Printf(px, py, *(s32 *)(D_8AF2E888 + 0xC));
         }
     }
     i = 0;
     func_8AC00738();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 
     base = D_8AF2E8AC;
     x = *(s16 *)(base + 8) - 3;
@@ -1206,7 +1206,7 @@ void func_8AF0E838(void) {
             if (y - 0x14 < py && py < y2 + 0x14) {
                 a = (D_8AF2E888[0xA] == 1) ? alpha : 0xFF;
                 col = &D_8AC081B0[D_8AF2E888[5]];
-                func_8004972C(col[0], col[1], col[2], a);
+                Font_SetEnvColor(col[0], col[1], col[2], a);
                 Font_Printf(px, py, *(s32 *)(D_8AF2E888 + 0xC));
             }
             D_8AF2E888 += 0x14;
@@ -1214,7 +1214,7 @@ void func_8AF0E838(void) {
         i++;
     } while (done == 0 && i != 0xC8);
     func_8AC00738();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 
     off = 0xE;
     func_8AC04418(*(s16 *)(D_8AF2E8C0 + 8), *(s16 *)(D_8AF2E8C0 + 0xA),

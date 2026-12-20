@@ -23,13 +23,13 @@ typedef struct unk_func_8004BAE8 {
 
 /* Function prototypes */
 s32 SpeciesModel_LoadTable(void);
-void * SpeciesModel_GetName(s32 arg0);
-s32 SpeciesModel_GetRotation(s32 arg0, Vec3f *arg1);
+void * Species_GetName(s32 arg0);
+s32 SpeciesModel_GetPosition(s32 arg0, Vec3f *arg1);
 f32 SpeciesModel_GetScale(s32 arg0);
 s32 func_8004B8E4(s32 arg0);
 s16 SpeciesTable_GetNicknameHueLimit(s32 arg0, s32 arg1);
 s32 SpeciesTable_GetShinyModelVariant(s32 arg0);
-Result_8004B9E0 SpeciesTable_GetShinyHueShift(s32 arg0);
+Result_8004B9E0 SpeciesTable_GetShinyColorAdjustment(s32 arg0);
 s32 func_8004BA34(s32 arg0);
 u8 * PokeIcon_LoadPoseTable(s32 arg0);
 f32 func_8004BAE8(s32 arg0, s32 arg1);
@@ -40,7 +40,7 @@ void SpeciesModel_SetPosition(s32 arg0, s32 arg1);
 void func_8004BD28(s32 arg0, f32 arg1);
 void func_8004BD78(s32 a, s16 b);
 void SpeciesTable_SetNicknameHueLimit(s32 arg0, s32 arg1, s16 arg2);
-void SpeciesTable_SetShinyHueShift(s32 a, s32 b);
+void SpeciesTable_SetShinyColorAdjustment(s32 a, s32 b);
 void SpeciesModel_CopyTableFromRom(void);
 void func_8004BE84(s32 arg0, s32 arg1, f32 arg2);
 void func_8004BEEC(s32 arg0, s32 arg1, s16 arg2);

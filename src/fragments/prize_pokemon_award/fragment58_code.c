@@ -305,7 +305,7 @@ void func_83400B98(void) {
         OF(B250 + i * 0x168, 0x34) = 4.0f;
         (&D_8340424C)[i] = func_80041C98(1);
         func_80041FA0((&D_8340424C)[i], *(u16 *)((u8 *)&D_834047F0 + 2), D_83403EFC);
-        PokeIcon_WaitFrameLoad((&D_8340424C)[i]);
+        SceneLoader_WaitModelLoad((&D_8340424C)[i]);
         D_83404168 = main_pool_alloc(0x7F8, 0);
         _bzero(D_83404168, 0x7F8);
         D_83404164 = D_83404168;
@@ -548,10 +548,10 @@ extern void Font_ResetDrawState(void);
 extern void Font_SetActive(s32, s32);
 extern void Font_EnableTwoCycleTexturing(void);
 extern void Font_DisableTwoCycleTexturing(void);
-extern void func_8004972C(s32, s32, s32, s32);
+extern void Font_SetEnvColor(s32, s32, s32, s32);
 extern void Font_SetPrimColor(s32, s32, s32, s32);
 extern void Font_PrintfAligned(s32 x, s32 y, s32 mode, const char *format, ...);
-extern void Font_DrawQueuedItems(void);
+extern void Font_EndDraw(void);
 extern void Font_SetLineHeight(s32);
 extern void func_8004C54C(s32, s32);
 extern s32 Text_GetString();
@@ -584,7 +584,7 @@ void func_8340156C(void) {
         Font_ResetDrawState();
         Font_SetActive(2, 1);
         Font_EnableTwoCycleTexturing();
-        func_8004972C(0xFF, 0xFF, 0xFF, (&D_83404888)[z].unk2C);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, (&D_83404888)[z].unk2C);
         Font_SetPrimColor(0xFF, 0xFF, 0xFF, (&D_83404888)[z].unk30);
         if ((&D_83404888)[z].unk1C == 1) {
             (&D_83404888)[z].unk2C += (&D_83404888)[z].unk34 * 20;
@@ -646,7 +646,7 @@ void func_8340156C(void) {
             }
         }
         Font_DisableTwoCycleTexturing();
-        Font_DrawQueuedItems();
+        Font_EndDraw();
     }
 }
 
@@ -664,7 +664,7 @@ void func_83401904(void) {
     Font_ResetDrawState();
     Font_SetActive(1, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_PrintfAligned(20, 20, 0, "frame:%d", D_83404194);
     Font_PrintfAligned(20, 30, 0, "cam posx:%0.1f", D_834048C4);
@@ -675,7 +675,7 @@ void func_83401904(void) {
     Font_PrintfAligned(20, 80, 0, "cam latz:%0.1f", D_834048D8);
     Font_PrintfAligned(20, 90, 0, "cam fovy:%0.1f", D_834048DC);
     Font_DisableTwoCycleTexturing();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 // 20-byte light records start at D_83404188 + 0x78 (color) / + 0x88 (direction).
@@ -696,7 +696,7 @@ void func_83401AAC(void) {
     Font_ResetDrawState();
     Font_SetActive(1, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
     idx = D_834041AC;
     Font_PrintfAligned(0xA0, 0x19, 1, "PAUSE");
@@ -732,7 +732,7 @@ void func_83401AAC(void) {
         Font_PrintfAligned(0x8C, 0x96, 0, "ambient_b  :%d", D_8340422A);
     }
     Font_DisableTwoCycleTexturing();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 // Target x/y position for func_834022F8's sliding sprites.

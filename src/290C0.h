@@ -51,10 +51,10 @@ void Announcer_AttachBattleState(AudioBattleState *arg0);
 void Announcer_PlayBattleOpening(void);
 void Announcer_CommentOnBattleEnd(void);
 void Announcer_CommentOnSendOut(u8 arg0, u32 arg1);
-void Announcer_CommentOnRemoval(u8 arg0);
+void Announcer_CommentOnFaint(u8 arg0);
 void Announcer_CommentOnTurnResult(u8 arg0);
-void Announcer_CallMove(u8 arg0, s32 arg1, u32 arg2, u32 arg3);
-void Announcer_CommentOnHpChange(u8 arg0, u32 arg1, u32 arg2);
+void Announcer_HandleMoveEvent(u8 arg0, s32 arg1, u32 arg2, u32 arg3);
+void Announcer_ClassifyMove(u8 arg0, u32 arg1, u32 arg2);
 void Announcer_CommentOnMove(u8 arg0, u32 arg1, u32 arg2);
 s32 Party_CountLivingGroupMembers(u8 *party);
 

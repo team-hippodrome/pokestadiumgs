@@ -56,7 +56,7 @@ u16 func_88A00020(void *arg0, void *arg1, void *arg2, u8 arg3)
                             break;
                         }
                         if (*mp == 0xA5 || *mp >= 0xFC) {
-                            SpeciesModel_GetName(rec[8]);
+                            Species_GetName(rec[8]);
                             *mp = 0xFC;
                         }
                     }

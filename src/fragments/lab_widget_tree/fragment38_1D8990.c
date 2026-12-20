@@ -16,7 +16,7 @@ void func_889033A0(void *arg0) {
     Font_SetActive((*(s32 *)((u8 *)(arg0) + (0x10))), (*(s16 *)((u8 *)(arg0) + (0x14))));
     Font_SetLineHeight(0x1A);
     Font_DrawAlignedText((*(s16 *)((u8 *)(arg0) + (0))), (*(s16 *)((u8 *)(arg0) + (2))), (*(s32 *)((u8 *)(arg0) + (4))), *(*(s32 **)((u8 *)(arg0) + (8))));
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 typedef struct LabPCChoiceDialog {
@@ -37,7 +37,7 @@ void LabPC_DrawSelectableTextList(void *parent, LabPCTextList *list) {
     Font_ResetDrawState();
     Font_SetActive(list->font, list->spacing_x);
     func_88002820(list->x,list->y,list->align,list->strings,list->count,list->spacing_y,&list->mask);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_880009A8(*(s32 *)((u8 *)parent + 44),
         *(s16 *)((u8 *)parent + 12) + list->left,
         *(s16 *)((u8 *)parent + 14) + list->top + list->selected * (height + list->spacing_y), list->width, height, 8, 6);

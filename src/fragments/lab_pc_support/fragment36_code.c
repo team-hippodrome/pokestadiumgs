@@ -479,9 +479,9 @@ void func_88701240(void) {
     Font_DrawAlignedText(D_88701E00->panel_x + 0xB, D_88701E00->panel_y + 0xB, 0, Text_GetString(0x24, mode));
     Font_DrawAlignedText(D_88701E00->panel_x + 0x4B, D_88701E00->slide_offset + D_88701E00->panel_y, 1, Text_GetString(0x24, 3));
     Font_DrawAlignedText(D_88701E00->panel_x + 0xB9, D_88701E00->slide_offset + D_88701E00->panel_y, 1, Text_GetString(0x24, 4));
-    func_8004972C(0xFF, 0xFF, 0, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
     Font_DrawAlignedText(D_88701E00->panel_x + 0x166, D_88701E00->slide_offset + D_88701E00->panel_y, 2, Text_GetString(0x24, 5));
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     for (row = 0; row < D_88701E00->keyboard_rows; row++) {
         for (i = 0; i < 15; i++) {
             func_88700020(func_8870118C(i), func_887011E8(row), D_88701E00->keyboard[row * 15 + i]);
@@ -502,7 +502,7 @@ void func_88701240(void) {
             func_88700020(x, y, *character);
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0, 0xFF);
     Texture_Draw(D_88701E00->label_x + D_88701E00->panel_x, D_88701E00->slide_offset + D_88701E00->panel_y,

@@ -39,7 +39,7 @@ s32 func_88102F60(void) {
     }
     if ((D_88104E90->unk_CC != 0) &&
         (D_88104E90->unk_2C == 2)) {
-        Save_CommitAllBankRecords(3);
+        Save_CommitBankRecords(3);
         Save_FlushBank(3);
     }
     if (result != 0) {
@@ -184,7 +184,7 @@ void func_881033FC(void) {
     Font_SetActive(8, 1);
     if (((State *)D_88104E90)->d0 != 0) {
         Font_DrawAlignedText(0x13F, 0xCB, 1, (s32)Text_GetString(0x1E, 0x1B));
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         return;
     }
     if (((State *)D_88104E90)->c8 != 0) {
@@ -194,7 +194,7 @@ void func_881033FC(void) {
         func_8004C54C(0x4A, ((TableState *)D_88104E90)->entries[D_88104E90->unk_2C]);
         Font_DrawAlignedText(0x13F, 0xD5 - (sp34 >> 1), 1,
                        (s32)Text_FormatString(sp38.data, 0x100, 0x1E, 0x14));
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         return;
     }
     Font_DrawString(D_8800687C, 0x65, 0x9D, (u8 *)D_88104E90 + 0x38, 1);
@@ -203,7 +203,7 @@ void func_881033FC(void) {
                    D_88104E90->unk_10,
                    D_88104E90->unk_1A,
                    (u8 *)D_88104E90 + 0x30);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     Ui_DrawAnimatedTextureMarker(0x65,
                    (s16)(D_88104E90->unk_2C * 0x1A + 0xC5));
 }

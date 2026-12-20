@@ -86,7 +86,7 @@ extern u8 BattleSetup_IsRound2(void);
 extern s32 BattleSetup_GetRulesForRoom(u16, s32, s32);
 extern void BattleSetup_SetRules(s32);
 extern void BattleSetup_SetTrainerSet(u16, s32, s32);
-extern void BattleSetup_SetTrainerIndex(s32);
+extern void BattleSetup_SetBattleIndex(s32);
 extern void func_8006B7D8(s32);
 extern void func_8006CAC0(void *);
 extern void *BattleSetup_BuildTeamEntryArgs(void);
@@ -157,7 +157,7 @@ s32 Stadium_RunCupSelect(s32 arg0, u32 *arg1) {
                 } else {
                     arg0 = 4;
                 }
-                BattleSetup_SetTrainerIndex(0);
+                BattleSetup_SetBattleIndex(0);
                 func_8006B7D8(0);
             } else {
                 arg0 = 0;
@@ -232,7 +232,7 @@ void Game_State08_Stadium(void) {
             Audio_SetModeBlocking(9, 0, 0);
             if (func_8006C58C() != 0) {
                 Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 0x10, fragment20_ROM_START, fragment21_ROM_START, 1, context->unk_2C);
-                BattleSetup_SetTrainerIndex(context->unk_2C->unk_88);
+                BattleSetup_SetBattleIndex(context->unk_2C->unk_88);
                 BattleSetup_SetBattleCount(context->unk_2C->unk_8A);
                 BattleSetup_SetStage(BattleSetup_GetStageForRoom(BattleSetup_GetModeCode(), BattleSetup_GetRoom(), BattleSetup_GetBattleIndex()));
                 if ((BattleSetup_GetModeCode() & 0xFF) == 2U) {
@@ -278,13 +278,13 @@ void Game_State08_Stadium(void) {
                             state = 9;
                         } else {
                             state = 4;
-                            BattleSetup_SetTrainerIndex(BattleSetup_GetBattleIndex() + 1);
+                            BattleSetup_SetBattleIndex(BattleSetup_GetBattleIndex() + 1);
                         }
                         break;
                     case 3:
                     case 4:
                         state = 3;
-                        BattleSetup_SetTrainerIndex(0);
+                        BattleSetup_SetBattleIndex(0);
                         func_8006B7D8(0);
                         if (BattleSetup_TestFlags(4) != 0) {
                             func_8006A328(4);
@@ -310,7 +310,7 @@ void Game_State08_Stadium(void) {
                 Fragment_LoadAndCall((((u32)D_82900000 & 0x0FF00000) >> 20) - 0x10, fragment67_ROM_START, fragment68_ROM_START, 1, (void *)temp_s0);
                 state = 1;
                 BattleSetup_FreeDemoSceneArgs((void *)temp_s0);
-                BattleSetup_SetTrainerIndex(0);
+                BattleSetup_SetBattleIndex(0);
             }
             break;
         }

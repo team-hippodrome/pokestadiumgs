@@ -700,10 +700,10 @@ void func_87E109FC(s32 *arg0, s32 arg1) {
 
 /* mkdraft:func_87E10B30 begin */
 extern s32 UiScript_Load(s32);
-extern s32 UiScript_CheckResources(u8 *, s32 *);
+extern s32 UiScript_LoadResources(u8 *, s32 *);
 extern void func_87F0A6C8(s32, s32, s32 *, s32 *);
 
-// FAKE: UiScript_CheckResources returns void; the s32 declaration leaves v0 reserved so uopt
+// FAKE: UiScript_LoadResources returns void; the s32 declaration leaves v0 reserved so uopt
 // colors the D_87E1EBB8 load temp v1. Measured diff score without it: 60.
 
 void func_87E10B30(void) {
@@ -723,7 +723,7 @@ void func_87E10B30(void) {
             pool = MainPool_AllocState(main_pool_get_available(), 0);
             *(s32 *)slot = UiScript_Build((s32)pool, resource);
             MainPool_FinalizeAllocation((S1_MemoryBlock *)pool);
-            UiScript_CheckResources((u8 *)resource, &errors);
+            UiScript_LoadResources((u8 *)resource, &errors);
             *(s32 *)((u8 *)D_87E1EBB8 + 0x2BC) |= errors;
             slot[4] = 0;
             func_87E105FC(*(void **)slot, slot[4]);
@@ -740,7 +740,7 @@ void func_87E10B30(void) {
             pool = MainPool_AllocState(main_pool_get_available(), 0);
             *(s32 *)slot = UiScript_Build((s32)pool, resource);
             MainPool_FinalizeAllocation((S1_MemoryBlock *)pool);
-            UiScript_CheckResources((u8 *)resource, &errors);
+            UiScript_LoadResources((u8 *)resource, &errors);
             *(s32 *)((u8 *)D_87E1EBB8 + 0x2BC) |= errors;
             slot[4] = 0;
             func_87E105FC(*(void **)slot, slot[4]);
@@ -757,7 +757,7 @@ void func_87E10B30(void) {
             pool = MainPool_AllocState(main_pool_get_available(), 0);
             *(s32 *)slot = UiScript_Build((s32)pool, resource);
             MainPool_FinalizeAllocation((S1_MemoryBlock *)pool);
-            UiScript_CheckResources((u8 *)resource, &errors);
+            UiScript_LoadResources((u8 *)resource, &errors);
             *(s32 *)((u8 *)D_87E1EBB8 + 0x2BC) |= errors;
             if (i < 3) {
                 func_87F0A6C8(*(s32 *)slot, 0x444D5F43, &D_87E1A5C0, &D_87E1A5C4);
@@ -778,7 +778,7 @@ void func_87E10B30(void) {
             pool = MainPool_AllocState(main_pool_get_available(), 0);
             *(s32 *)slot = UiScript_Build((s32)pool, resource);
             MainPool_FinalizeAllocation((S1_MemoryBlock *)pool);
-            UiScript_CheckResources((u8 *)resource, &errors);
+            UiScript_LoadResources((u8 *)resource, &errors);
             *(s32 *)((u8 *)D_87E1EBB8 + 0x2BC) |= errors;
             slot[4] = 0;
             func_87E105FC(*(void **)slot, slot[4]);

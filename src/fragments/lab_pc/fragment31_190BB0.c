@@ -39,10 +39,10 @@ void func_8821D930(u8 *arg0) {
     Font_SetActive(*(u32 *)(arg0 + 0xC), *(s16 *)(arg0 + 0x10));
     Font_PrintfAligned(*(s16 *)arg0, *(s16 *)(arg0 + 2), *(u32 *)(arg0 + 4), (const char *)(*(u32 *)(arg0 + 8)));
     Font_SetActive(*(u32 *)(entry + 0x10), *(s16 *)(entry + 0x14));
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     func_88002820(*(s16 *)entry, *(s16 *)(entry + 2), *(s8 *)(entry + 7), *(u8 **)(entry + 8),
                   *(u16 *)(entry + 0xC), *(s16 *)(entry + 0x16), entry + 0x2C);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_880009A8(*(s32 *)(entry + 0x24) == 1, *(s16 *)entry,
                   26 * *(s16 *)(entry + 0x28) + *(s16 *)(entry + 2), *(s16 *)(entry + 0xE), 0x14, 6, 6);
 }
@@ -726,7 +726,7 @@ void func_8821F01C(void) {
         }break;
     }
     func_80006F70(&D_800D0510,0,0,640,480);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_880009A8(*(s32 *)(((u8 *)D_882347F0->unk_08)+44),left,(*(s16 *)(((u8 *)D_882347F0->unk_10) + 16)),303,D_882347F0->row_height,3,3);
     if(D_882347F0->delay!=0) {
         D_882347F0->delay = D_882347F0->delay - 1;

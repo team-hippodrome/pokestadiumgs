@@ -1513,29 +1513,29 @@ void func_814057CC(s32 arg0, s32 arg1, u8 *arg2, u8 *arg3) {
             break;
         func_81602DA4(Move_GetType(arg2[i + 2]));
         Font_Printf(arg0 + 0x6B, arg1 + 0x6A + i * 0x14, Move_GetName(arg2[i + 2]));
-        func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         Font_PrintfAligned(arg0 + 0xF7, arg1 + 0x6A + i * 0x14, 2, D_81407A80, arg2[i + 0x18] & 0x3F);
     }
     Font_Printf(arg0 + 0xA, arg1 + 0x68, Text_GetString(0xD, 0x12));
     func_81602DA4(Pokemon_GetType1(arg2[0]));
     Font_Printf(arg0 + 0x14, arg1 + 0x7C, Type_GetName(Pokemon_GetType1(arg2[0])));
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     if (Pokemon_GetType1(arg2[0]) != Pokemon_GetType2(arg2[0])) {
         Font_Printf(arg0 + 0xA, arg1 + 0x90, Text_GetString(0xD, 0x13));
         func_81602DA4(Pokemon_GetType2(arg2[0]));
         Font_Printf(arg0 + 0x14, arg1 + 0xA4, Type_GetName(Pokemon_GetType2(arg2[0])));
-        func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     }
     if (arg2[1] > 0) {
-        func_8004972C(0xFF, 0xBE, 0, 0xFF);
+        Font_SetEnvColor(0xFF, 0xBE, 0, 0xFF);
         Font_Printf(arg0 + 0xA, arg1 + 0x54, Text_GetString(8, arg2[1] - 1));
-        func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     }
     Font_Printf(arg0 + 0x34, arg1 + 0x34, Text_GetString(0xD, 2));
     Font_Printf(arg0 + 0x54, arg1 + 0x34, D_81407A84, *(u16 *)(arg2 + 0x28));
     Font_Printf(arg0 + 0x34, arg1 + 0x20, D_81407A88, Text_GetString(0xD, 0x15), arg2[0x1D]);
     func_81608890(arg0 + 0x6E, arg1 + 0xC, arg2);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     gSPDisplayList(D_800D0510++, D_80094E38);
     for (i = 0; i != 4; i++) {
         if (arg2[i + 2] > 0)
@@ -1592,11 +1592,11 @@ void func_81405CC4(u8 *arg0, s32 arg1, s32 arg2) {
             if ((arg0 + 0x4B40)[(j * 3 + i) * 0x58] != 0) {
                 r = arg0 + 0x4B40 + (j * 3 + i) * 0x58;
                 if (s0 != 0) {
-                    func_8004972C(0xFF, 0xFF, 0, 0xFF);
+                    Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
                 }
                 Font_PrintfAligned(arg1 + 0x2D + i * 0x54, arg2 + 0x34 + j * 0x5C, 3, (const char *)(r + 0x34));
                 if (s0 != 0) {
-                    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+                    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
                 }
                 Font_Printf(arg1 + 0x19 + i * 0x54, arg2 + 0x48 + j * 0x5C, "%s%d", Text_GetString(0xD, 0x15), r[0x1D]);
                 v = func_80064474(r[0], *(u16 *)(r + 0x16));
@@ -1615,7 +1615,7 @@ void func_81405CC4(u8 *arg0, s32 arg1, s32 arg2) {
             } // FAKE
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     gSPDisplayList(D_800D0510++, D_80094D90);
     Gfx_FillRectRgb((s16)(arg1 + 0x56), (s16)(arg2 + 0xA), 1, 0xAA, 0, 0, 0);
     Gfx_FillRectRgb((s16)(arg1 + 0xAA), (s16)(arg2 + 0xA), 1, 0xAA, 0, 0, 0);
@@ -1652,7 +1652,7 @@ void Fragment12_DrawImageAndLabelPanels(void *state, void *manager) {
                 Font_ResetDrawState();
                 Font_SetActive(8, 1);
                 Font_PrintfAligned(label_rect[2] / 2 + label_rect[0], label_rect[1] + 14, 3, (const char *)state + 0x4D50);
-                Font_DrawQueuedItems();
+                Font_EndDraw();
             }
         }
         if ((*(s8 *)((u8 *)state + 9) >= 2) && (func_81600DA8(manager, (u8 *)state + 1) != 0)) {

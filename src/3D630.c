@@ -209,8 +209,8 @@ void GeoRender_SetTextureMode(s16 arg0) {
 
 /* Maps the material's render format to another variant (1 -> 5, 2 -> 7,
  * 3 -> 8, 4 -> 6) while the material level is below 0xFF (translucent). Same as Stadium 1's
- * GeoRender_NormalizeTextureFormat. */
-s16 GeoRender_NormalizeTextureFormat(s16 arg0) {
+ * GeoRender_ResolveRenderLayer. */
+s16 GeoRender_ResolveRenderLayer(s16 arg0) {
     s16 value = arg0 & 0xF;
     s16 result = value;
     if (D_801261B0.level < 0xFF) {
@@ -227,7 +227,7 @@ s16 GeoRender_NormalizeTextureFormat(s16 arg0) {
 void GeoRender_SubmitMaterial(s16 format, Mtx *matrix) {
     if (D_800949A0 != 0 && !(D_801261A4 & 2) && D_801261B0.level > 0) {
         GeoRender_SetTextureMode(format);
-        GeoRender_SelectMaterialSlot(GeoRender_NormalizeTextureFormat(format));
+        GeoRender_SelectMaterialSlot(GeoRender_ResolveRenderLayer(format));
         D_801261A8 = 0;
         if (D_801263A8->unknown00 == 0) {
             GeoRender_SetRenderMode();

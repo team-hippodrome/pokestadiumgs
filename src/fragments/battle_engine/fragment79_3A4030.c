@@ -723,7 +723,7 @@ void func_84136354(u8 arg0) {
     func_841362E4(arg0, 7, 3, 0, 0x12);
 }
 
-extern void Text_GetIconTagArgs(u8 *, u8 *, u8 *, u8 *);
+extern void Text_GetBattleTriggerTagArgs(u8 *, u8 *, u8 *, u8 *);
 void BattleText_CollectEntriesForSide(u8 side) {
     s32 text_id;
     u8 code;
@@ -735,7 +735,7 @@ void BattleText_CollectEntriesForSide(u8 side) {
         parameter1 = 0;
         parameter0 = 0;
         code = 0;
-        Text_GetIconTagArgs(&code, &parameter0, &parameter1, Text_GetString(((u8 *)D_841951F8[side])[1179] + 76, text_id));
+        Text_GetBattleTriggerTagArgs(&code, &parameter0, &parameter1, Text_GetString(((u8 *)D_841951F8[side])[1179] + 76, text_id));
         if (code > 0) {
             ((BattleTextRecord *)D_8419A020)[side].mask |= 1 << code;
             entry = ((BattleTextRecord *)D_8419A020)[side].entries[((BattleTextRecord *)D_8419A020)[side].count];
@@ -1020,7 +1020,7 @@ void BattleSnapshot_AdvanceSideChanges(void) {
 }
 extern void Announcer_CommentOnSendOut(u8, u32);
 extern void func_8002B490(u8);
-extern void Announcer_CommentOnRemoval(u8);
+extern void Announcer_CommentOnFaint(u8);
 extern void Announcer_QueueTurnEvent(u16);
 
 void func_84137404(u8 arg0, u16 arg1) {
@@ -1041,7 +1041,7 @@ void func_84137404(u8 arg0, u16 arg1) {
         func_8002B490(arg0);
         break;
     case 111:
-        Announcer_CommentOnRemoval(arg0);
+        Announcer_CommentOnFaint(arg0);
         break;
     default:
         Announcer_QueueTurnEvent(arg1);
@@ -1239,7 +1239,7 @@ void func_84137D04(u8 arg0) {
         }
     }
 }
-void Audio_PlayJingle(s32, s32, s32);
+void Audio_PlayBattleSfx(s32, s32, s32);
 extern struct unk_D_84195248 D_84195248[2];
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
@@ -1270,7 +1270,7 @@ void func_84137DB8(void) {
                 func_84147228(0x17, 0U, 0, 0xB, 2);
             }
             func_84147228(0x17, 0U, 0, 4, 4);
-            Audio_PlayJingle(0x27, 0, 0);
+            Audio_PlayBattleSfx(0x27, 0, 0);
         }
         D_84195278 = 2;
         func_84134968();
@@ -1338,7 +1338,7 @@ void func_84138364(u8 arg0) {
 extern s32 D_84186170;
 extern void Announcer_SetBattleTimerProgress(u16, u16);
 extern void Announcer_UpdateBattleState(s32);
-extern void Audio_PlayJingle(s32, s32, s32);
+extern void Audio_PlayBattleSfx(s32, s32, s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
 extern struct unk_D_84195248 D_84195248[2];
 void func_841383B4(u8 arg0, u8 arg1, u8 arg2) {
@@ -1364,7 +1364,7 @@ void func_841383B4(u8 arg0, u8 arg1, u8 arg2) {
             func_84147228(0x17, 0, 0, 7, 0);
         func_84147228(0x17, 0, 0, 10, 0);
         func_84147228(0x17, 0, 0, 4, 4);
-        Audio_PlayJingle(0x26, 0, 0);
+        Audio_PlayBattleSfx(0x26, 0, 0);
     }
     func_84134968();
 }
@@ -2652,7 +2652,7 @@ void Battle_UpdatePhase(void) {
             }
             func_84147228(23, 0, 0, 10, 0);
             func_84147228(23, 0, 0, 4, 4);
-            Audio_PlayJingle(38, 0, 0);
+            Audio_PlayBattleSfx(38, 0, 0);
             D_84195278 = 3;
         } else {
             if ((D_8419A008[0].flags & 3) && (D_8419A008[0].flags & 4)) {
@@ -2681,7 +2681,7 @@ void Battle_UpdatePhase(void) {
         if (D_84186158 != 0) {
             Announcer_UpdateBattleState(0);
             func_8413C500();
-            Audio_PlayJingle(52, 0, 0);
+            Audio_PlayBattleSfx(52, 0, 0);
             func_8413C6AC(D_841951F0->unk_9C6, 104);
         } else {
             if (D_84195248[0].phase == 12 && D_84195248[1].phase == 12) {
@@ -2721,7 +2721,7 @@ void Battle_UpdatePhase(void) {
             func_84147228(21, 0, 0, 10, 0);
             func_84147228(21, 0, 0, 4, 4);
         }
-        Audio_PlayJingle(39, 0, 0);
+        Audio_PlayBattleSfx(39, 0, 0);
         D_84195278 = 1;
         break;
     case 7:
@@ -2773,12 +2773,12 @@ s32 func_8413CE84(void) {
         sp20 = ((s32)(sp28 * 0x64) / Display_GetRefreshRate()) + 0x63;
         if (*D_8419A0A0 == 0) {
             if ((func_841484CC(0x15, 0, 0, 1) == 0) && ((sp24 / 100) != (func_84148494(0x15, 0, 0) / 100U))) {
-                Audio_PlayJingle(0x32, 0, 0);
+                Audio_PlayBattleSfx(0x32, 0, 0);
             }
             if (((func_841484CC(0x16, 0, 0, 1) == 0) || (func_841484CC(0x16, 1, 0, 1) == 0)) &&
                 (func_84148494(0x16, 0, 0) != 0)) {
                 if ((sp20 / 100) != (func_84148494(0x16, 0, 0) / 100U)) {
-                    Audio_PlayJingle(0x33, sp20 / 100, 0);
+                    Audio_PlayBattleSfx(0x33, sp20 / 100, 0);
                 }
             }
         }

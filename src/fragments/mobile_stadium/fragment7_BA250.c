@@ -596,11 +596,11 @@ void Fragment7_DrawSavedRecordList(u8 *records, s32 x, s32 y, f32 weight) {
     func_818006FC(x + 13, y + 37, 188, weight);
     Font_ResetDrawState();
     Font_SetActive(8, 1);
-    func_8004972C(255, 255, 255, (s32)(255.0f * weight));
+    Font_SetEnvColor(255, 255, 255, (s32)(255.0f * weight));
     for (i = 0; i < records[1]; i++) {
         Font_Printf(x + 23, y + 45 + i * 26, (char *)(records + 4 + i * 68));
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     gSPDisplayList(D_800D0510++, D_80094D90);
     for (i = 0; i < records[0] - 1; i++) {
         Gfx_FillRectRgb((s16)(x + 23), (s16)(y + 67 + i * 26), 172, 1, 70, 120, 70);
@@ -758,7 +758,7 @@ void func_830020CC(void *arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4) {
         func_8180351C(D_8300F884);
         Font_PrintfAligned(arg2 + 0x7E, (s32)((f32)(arg3 + 0x50) + 71.0f * (i - arg1)), D_8300F884[0], func_81802168(D_8300F88C));
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 extern f32 func_818006B4(void);
@@ -888,9 +888,9 @@ void Fragment7_DrawRecordSummary(void *definition, u8 *state, Vec2s *origin) {
         Font_ResetDrawState();
         func_8180351C(D_8300F890);
         alpha = (s32)(255.0f * weight);
-        func_8004972C(255, 255, 255, alpha);
+        Font_SetEnvColor(255, 255, 255, alpha);
         Font_PrintfAligned(origin->x + 126, origin->y + 50, D_8300F890[0], entry);
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         position = *origin;
         position.x += 95;
         position.y += 76;
@@ -922,12 +922,12 @@ void func_83002ADC(s32 arg0, void *arg1, Vec2s *arg2) {
     if (scale > 0.01f) {
         Font_ResetDrawState();
         func_8180351C(&D_8300F898);
-        func_8004972C(255, 255, 255, (s32)(255.0f * scale));
+        Font_SetEnvColor(255, 255, 255, (s32)(255.0f * scale));
         for (i = 0; i < state[0x3EA5D]; i++) {
             Font_PrintfAligned(arg2->x + (i % 2) * 122 + 65, arg2->y + (i / 2) * 53 + 50,
                 D_8300F898, state + 0x3EA60 + i * 544);
         }
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         for (i = 0; i < state[0x3EA5D]; i++) {
             rect2 = *arg2;
             rect2.x += (i % 2) * 122 + 34;
@@ -1006,11 +1006,11 @@ void Fragment7_DrawRuleSelectionList(s32 definition, void *memory, void *origin_
         alpha = 255.0f * weight;
         for (index = 0; index < 4; index++) {
             if (state->fixed_status[index] == 0) {
-                func_8004972C(0x96, 0x96, 0x96, alpha);
+                Font_SetEnvColor(0x96, 0x96, 0x96, alpha);
             } else if (state->selection == index + 1) {
-                func_8004972C(0xFF, 0xFF, 0, alpha);
+                Font_SetEnvColor(0xFF, 0xFF, 0, alpha);
             } else {
-                func_8004972C(0xFF, 0xFF, 0xFF, alpha);
+                Font_SetEnvColor(0xFF, 0xFF, 0xFF, alpha);
             }
             Font_Printf(origin->x + 13, origin->y + index * 21 + 10,
                           state->fixed[index].resource_id >= 0 ? Text_GetString(15, state->fixed[index].resource_id)
@@ -1018,15 +1018,15 @@ void Fragment7_DrawRuleSelectionList(s32 definition, void *memory, void *origin_
         }
         for (index = 0; index < state->saved_count; index++) {
             if (state->saved_status[index] == 0) {
-                func_8004972C(0x96, 0x96, 0x96, alpha);
+                Font_SetEnvColor(0x96, 0x96, 0x96, alpha);
             } else if (index + 5 == state->selection) {
-                func_8004972C(0xFF, 0xFF, 0, alpha);
+                Font_SetEnvColor(0xFF, 0xFF, 0, alpha);
             } else {
-                func_8004972C(0xFF, 0xFF, 0xFF, alpha);
+                Font_SetEnvColor(0xFF, 0xFF, 0xFF, alpha);
             }
             Font_Printf(origin->x + 13, origin->y + index * 21 + 94, state->saved[index].text);
         }
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         gSPDisplayList(D_800D0510++, D_80094D90);
         for (index = 0; index < 11; index++) {
             Gfx_FillRectRgb((s16)(origin->x + 12), (s16)(origin->y + index * 21 + 28), 136, 1, 0x64, 0x64, 0x64);
@@ -1098,9 +1098,9 @@ void func_830034C8(u8 *state, u8 *record, Vec2s *origin, f32 weight) {
     }
     Font_ResetDrawState();
     func_8180351C(D_8300F8A0);
-    func_8004972C(255, 255, 255, 255.0f * weight);
+    Font_SetEnvColor(255, 255, 255, 255.0f * weight);
     Font_PrintfAligned(origin->x + 121, origin->y + 23, 3, record);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     WidgetTexture_DrawRecord(D_8300CEC0, (u8 *)origin, weight, 0);
     func_81800C18(origin->x + 109, origin->y + 51, 5, *(u16 *)(record + 0xC));
     gSPDisplayList(D_800D0510++, D_80094E38);
@@ -1174,21 +1174,21 @@ void func_830034C8(u8 *state, u8 *record, Vec2s *origin, f32 weight) {
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
     Font_ResetDrawState();
-    func_8004972C(255, 255, 255, 255.0f * weight);
+    Font_SetEnvColor(255, 255, 255, 255.0f * weight);
     func_8180351C(D_8300F8A8);
     for (j = 0; j < 6; j++) {
         s32 x = (j % 2) * 82 + origin->x + 11;
         s32 y = (j / 2) * 59 + origin->y + 124;
         if (ENT(0x10) != 0) {
             if (flags[5] & (1 << j)) {
-                func_8004972C(255, 255, 0, func_818014A8() * (255.0f * weight));
+                Font_SetEnvColor(255, 255, 0, func_818014A8() * (255.0f * weight));
             } else {
-                func_8004972C(255, 255, 255, 255.0f * weight);
+                Font_SetEnvColor(255, 255, 255, 255.0f * weight);
             }
             Font_Printf(x, y, (char *)(record + 0x44 + j * 0x58));
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 #undef ENT
 
@@ -1211,9 +1211,9 @@ void Fragment7_DrawProfileRecordRow(Fragment7ProfileRowDefinition *definition, v
         if (state->mode < 17) {
             Font_ResetDrawState();
             func_8180351C(D_8300F8B0);
-            func_8004972C(255, 255, 255, (s32)(255.0f * weight));
+            Font_SetEnvColor(255, 255, 255, (s32)(255.0f * weight));
             Font_PrintfAligned(origin->x + 121, origin->y + 13, 3, record);
-            Font_DrawQueuedItems();
+            Font_EndDraw();
             WidgetTexture_DrawRecord(D_8300CEA0, (u8 *)origin, weight, 0);
             func_81800C18(origin->x + 104, origin->y + 37, 5, record->trainer_id);
             gSPDisplayList(D_800D0510++, D_80094E38);
@@ -1279,14 +1279,14 @@ void func_830043F0(void *state, void *team, void *visual, Vec2s *origin, f32 wei
         return;
     }
     Font_ResetDrawState();
-    func_8004972C(255, 255, 255, 255.0f * weight);
+    Font_SetEnvColor(255, 255, 255, 255.0f * weight);
     func_8180351C(&D_8300F8D8);
     Font_PrintfAligned(origin->x + 213, origin->y + 11, D_8300F8D8.value, (u8 *)team + 0x468);
     func_8180351C(&D_8300F8E0);
     Font_PrintfAligned(origin->x + 73, origin->y + 35, D_8300F8E0.value, (u8 *)team + 0xD);
     func_8180351C(&D_8300F8E8);
     Font_PrintfAligned(origin->x + 352, origin->y + 35, D_8300F8E8.value, (u8 *)team + 0x1E9);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255.0f * weight);
     func_818011EC(origin->x + 11, origin->y + 25, 56, 56, visual);
@@ -1359,7 +1359,7 @@ void func_830043F0(void *state, void *team, void *visual, Vec2s *origin, f32 wei
     {
     u8 buf[0x80];
     Font_ResetDrawState();
-    func_8004972C(255, 255, 255, 255.0f * weight);
+    Font_SetEnvColor(255, 255, 255, 255.0f * weight);
     func_8180351C(&D_8300F8F0);
     for (i = 0; i < 2; i++) {
         GbText_DecodeTrainerName(buf, (u8 *)&((F7Slot *)team)[i]);
@@ -1372,7 +1372,7 @@ void func_830043F0(void *state, void *team, void *visual, Vec2s *origin, f32 wei
         }
     }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 void Fragment7_DrawTeamListRows(s32 definition, Fragment7TeamRenderState *state, void *origin_memory) {
@@ -1492,7 +1492,7 @@ void func_83004FC0(s32 definition, void *memory, Vec2s *origin) {
         {
         char buf[132];
         Font_ResetDrawState();
-        func_8004972C(255, 255, 255, 255.0f * weight);
+        Font_SetEnvColor(255, 255, 255, 255.0f * weight);
         GbText_DecodeName(buf, ENTS);
         func_8180351C(&D_8300F8F8);
         Font_PrintfAligned(origin->x + 121, origin->y + 23, D_8300F8F8.value, buf);
@@ -1505,7 +1505,7 @@ void func_83004FC0(s32 definition, void *memory, Vec2s *origin) {
         }
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 #undef M
 #undef SL
@@ -1606,7 +1606,7 @@ void func_83005740(s32 definition, void *memory, Vec2s *origin) {
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
     Font_ResetDrawState();
-    func_8004972C(255, 255, 255, 255.0f * weight);
+    Font_SetEnvColor(255, 255, 255, 255.0f * weight);
     func_8180351C(&D_8300F908);
     Font_PrintfAligned(origin->x + 121, origin->y + 23, D_8300F908.value, state + 0x3FF0A);
     func_8180351C(&D_8300F910);
@@ -1616,14 +1616,14 @@ void func_83005740(s32 definition, void *memory, Vec2s *origin) {
         s32 y = (i / 2) * 59 + origin->y + 124;
         if (ENTRY(0x7B60) != 0) {
             if (flags[5] & (1 << i)) {
-                func_8004972C(255, 255, 0, func_818014A8() * (255.0f * weight));
+                Font_SetEnvColor(255, 255, 0, func_818014A8() * (255.0f * weight));
             } else {
-                func_8004972C(255, 255, 255, 255.0f * weight);
+                Font_SetEnvColor(255, 255, 255, 255.0f * weight);
             }
             Font_Printf(x, y, (char *)(state + 0x3FB94 + i * 0x58));
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 #undef ENTRY
 
@@ -2304,10 +2304,10 @@ void func_83007C5C(s32 arg0, void *arg1, void *arg2) {
     func_818057D0(arg0, arg1, arg2);
     Font_ResetDrawState();
     Font_SetActive(8, 1);
-    func_8004972C(0xFF, 0xFF, 0xFF, (s32) (255.0f * sp1C));
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, (s32) (255.0f * sp1C));
     Font_SetLineHeight(0x1A);
     Font_Printf((*(s16 *)((u8 *)(arg2) + (0))) + 0x11, (*(s16 *)((u8 *)(arg2) + (2))) + 0xB, (*(s32 **)((u8 *)(arg1) + (0x3FD70))));
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 
@@ -2875,7 +2875,7 @@ extern s32 func_8004C4B0(s32);
 extern void func_81801F60(u8 *);
 extern void WidgetTree_OpenMessagePanel_fragment4(u8 *);
 extern s32 UiScript_Load(s32);
-extern void UiScript_CheckResources(u8 *, s32 *);
+extern void UiScript_LoadResources(u8 *, s32 *);
 void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *state, s32 resource_id) {
     u8 *sync;
 
@@ -2917,7 +2917,7 @@ void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *state, s32 resource_id) 
         u8 *allocation;
         s32 data;
         data = UiScript_Load((s16)resource_id);
-        UiScript_CheckResources((u8 *)data, 0);
+        UiScript_LoadResources((u8 *)data, 0);
         allocation = MainPool_AllocState(main_pool_get_available(), 0);
         state->panel = (Fragment7PanelNode *)UiScript_Build((s32)allocation, data);
         state->panel->coord_08 += 86;

@@ -45,7 +45,7 @@ void func_8AF16774(u8 arg0) {
         type1 = func_8AF01530(Pokemon_GetType1(species));
         type2 = func_8AF01530(Pokemon_GetType2(species));
         if (type1 == arg0 || type2 == arg0) {
-            SpeciesModel_GetName(species);
+            Species_GetName(species);
             *entry = species;
             entry++;
             D_8AF340BC++;
@@ -70,7 +70,7 @@ void func_8AF16878(u8 arg0, u8 arg1) {
         type2 = func_8AF01530(Pokemon_GetType2(species));
         if (((type1 == arg0) && (type2 == arg1)) ||
             ((type1 == arg1) && (type2 == arg0))) {
-            SpeciesModel_GetName(species);
+            Species_GetName(species);
             *entry = species;
             entry++;
             D_8AF340BC++;
@@ -505,18 +505,18 @@ void func_8AF176C4(void) {
             py = *(s16 *)(((u8 *)D_8AF342E8) + 0xA) + i * 20 - *(s16 *)&D_8AF34808 + 4;
             if (py > y - 20 && py < bottom + 20) {
                 if (D_8AF34D66 > 0 && id == 0xFE) {
-                    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+                    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
                     Font_Printf(px, py, Text_GetString(0x3B, 0xC6));
                 } else if (id != 0xFF) {
                     alpha = (entry[2] == 0) ? 0xFF : 0xA0;
                     color = &D_8AC081B0[entry[1]];
-                    func_8004972C(color[0], color[1], color[2], alpha);
+                    Font_SetEnvColor(color[0], color[1], color[2], alpha);
                     Font_Printf(px, py, Text_GetString(6, id - 1));
                 }
             }
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_8AC00738();
     if (func_8AC0665C(&D_8AF34808, D_8AF347F6) != 0) {
         func_8AC05F00(&D_8AF341F0);

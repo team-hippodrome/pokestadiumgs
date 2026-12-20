@@ -341,7 +341,7 @@ extern s32 func_80040E80(s32, void *);
 
 extern void func_80037E9C(s32, void *);
 
-extern void UiScript_CheckResources(s32, u32 *);
+extern void UiScript_LoadResources(s32, u32 *);
 
 extern void func_87F0A6C8(s32, u32, u32 *, u32 *);
 
@@ -373,7 +373,7 @@ state = MainPool_AllocState(main_pool_get_available(), 0);
 func_80037E9C(0, D_87F15B70);
 *(s32 *)(arg1 + 4) = UiScript_Build(state, *(s32 *)arg1);
 MainPool_FinalizeAllocation(state);
-UiScript_CheckResources(*(s32 *)arg1, (u32 *)(arg1 + 8));
+UiScript_LoadResources(*(s32 *)arg1, (u32 *)(arg1 + 8));
 ResourceManager_LoadTextureFile(427);
 ResourceManager_LoadTextureFile(428);
 *(u32 *)(arg1 + 8) |= 3;
@@ -596,14 +596,14 @@ void func_87F0785C(u8 *arg0) {
     for (i = 0, node = arg0; i < 4; i++) {
         if (*(s32 *) (node + 0x14) != 0) {
             y = i * 0xE + 0x28;
-            func_8004972C(0, 0, 0, 0xAA);
+            Font_SetEnvColor(0, 0, 0, 0xAA);
             Font_PrintfAligned(0xF9, y, 1, *(s32 *) (node + 0x14));
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
             Font_PrintfAligned(0xF8, y, 1, *(s32 *) (node + 0x14));
         }
         node += 4;
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 /* mkdraft:func_87F07FE8 begin */
