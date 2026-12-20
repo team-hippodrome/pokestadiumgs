@@ -1293,9 +1293,9 @@ void func_86602828(void) {
     D_866073E0 = func_80040E80(pool, D_86606D24);
     D_86607400 = func_80040E80(pool, D_86606754);
     D_86607404 = func_80040E80(pool, D_86606660);
-    D_866073F8 = WidgetTree_RunMessagePanelSilent(pool, 0x38);
-    D_866073FC = WidgetTree_RunMessagePanelSilent(pool, 0x39);
-    D_86607408 = WidgetTree_RunMessagePanelSilent(pool, 0xBE);
+    D_866073F8 = ModelLibrary_BuildFirstModel(pool, 0x38);
+    D_866073FC = ModelLibrary_BuildFirstModel(pool, 0x39);
+    D_86607408 = ModelLibrary_BuildFirstModel(pool, 0xBE);
     MainPool_FinalizeAllocation(pool);
     for (i = 0; i < 4; i++) {
         *(s32 *)(D_8660A990 + i * 0x58 + 0x50) = *(u8 *)(*(s32 *)((u8 *)D_86607230 + i * 0x6C0 + 0x14) + 4);

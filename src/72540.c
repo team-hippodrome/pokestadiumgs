@@ -18,7 +18,7 @@ s32 ModelLibrary_InitLoadTable(s32 arg0, s32 arg1) {
 
 extern s32 ModelLibrary_Load(s32);
 extern s32 ModelLibrary_GetFirstLayout(s32);
-extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
+extern s32 ModelLibrary_BuildFirstModel(s32, s32);
 void func_80071984(s32 arg0, s32 arg1) {
     s32 state;
     s32 before;
@@ -31,7 +31,7 @@ void func_80071984(s32 arg0, s32 arg1) {
     entry = &((unk_func_80071984 *)arg0)->unk_000[arg1];
     entry->unk_04 = ModelLibrary_GetFirstLayout(arg1);
     state = MainPool_AllocState(main_pool_get_available(), 0);
-    entry->unk_00 = WidgetTree_RunMessagePanelSilent(state, arg1);
+    entry->unk_00 = ModelLibrary_BuildFirstModel(state, arg1);
     entry->unk_08 = before - sp24;
     MainPool_FinalizeAllocation(state);
     delta = before - main_pool_get_available();

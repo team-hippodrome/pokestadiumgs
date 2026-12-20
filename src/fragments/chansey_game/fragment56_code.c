@@ -1008,7 +1008,7 @@ void func_86802740(void) {
     ModelLibrary_Load(0xB9);
     pool = MainPool_AllocState(main_pool_get_available(), 0);
     D_868086C4 = func_80040E80(pool, D_86807D08);
-    D_8682CD10 = (void *)WidgetTree_RunMessagePanelSilent((s32)pool, 0x91);
+    D_8682CD10 = (void *)ModelLibrary_BuildFirstModel((s32)pool, 0x91);
     D_8682CD14 = (void *)func_80040E80(pool, D_86807B70);
     D_8682CCFC = (void *)func_80040E80(pool, D_86807BA4);
     MainPool_FinalizeAllocation(pool);

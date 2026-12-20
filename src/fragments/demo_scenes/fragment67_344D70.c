@@ -206,7 +206,7 @@ void func_8290894C(void) {
 
     pool = MainPool_AllocState(main_pool_get_available(), 0);
     sHofRoot = func_80040E80(pool, &D_82912E80);
-    sHofModelBlob = WidgetTree_RunMessagePanelSilent((s32)pool, 166);
+    sHofModelBlob = ModelLibrary_BuildFirstModel((s32)pool, 166);
     MainPool_FinalizeAllocation((s32)pool);
     ModelRenderer_InitDisplayRoots();
     func_82908594();

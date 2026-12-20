@@ -115,7 +115,7 @@ s32 ResourceManager_GetCachedTiledImage(s32 arg0);
 s32 ModelLibrary_Load(s32 arg0);
 s32 func_8004DE3C(s32 arg0, s32 arg1);
 void ModelLibrary_GetFirstLayout(s32 arg0);
-s32 WidgetTree_RunMessagePanelSilent(s32 arg0, s32 arg1);
+s32 ModelLibrary_BuildFirstModel(s32 arg0, s32 arg1);
 u8* ModelLibrary_BuildModel(s32 pool, s32 id, s32 index);
 
 s32 func_8004C54C(s32 index, s32 value);

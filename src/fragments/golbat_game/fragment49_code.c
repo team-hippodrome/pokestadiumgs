@@ -2687,7 +2687,7 @@ void func_86107A20(void) {
     GOLBAT_CTX->unk_6C0 = func_80040E80((s32)pool, D_8610A8F8);
     GOLBAT_CTX->unk_6C4 = func_80040E80((s32)pool, D_8610A9D8);
     GOLBAT_CTX->unk_6C8 = func_80040E80((s32)pool, D_8610A0D8);
-    GOLBAT_CTX->unk_6DC = WidgetTree_RunMessagePanelSilent((s32)pool, 0x6E);
+    GOLBAT_CTX->unk_6DC = ModelLibrary_BuildFirstModel((s32)pool, 0x6E);
     MainPool_FinalizeAllocation(pool);
     for (i = 0; i < 4; i++) {
         ModelLibrary_Load(0x35);

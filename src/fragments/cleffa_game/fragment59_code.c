@@ -322,7 +322,7 @@ extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern s32 func_80040E80(s32, void *);
 extern s32 UiScript_Build(s32, s32);
-extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
+extern s32 ModelLibrary_BuildFirstModel(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern s32 func_87F0AD98(s32, s32, s32);
 extern void ModelLibrary_Load(s32);
@@ -428,13 +428,13 @@ void func_8690073C(void) {
     for (i = 0; i < 4; i++) {
         (&D_8690FAC0)[i] = UiScript_Build(pool, D_8690FAE0[i]);
     }
-    D_8690FC94 = WidgetTree_RunMessagePanelSilent(pool, 0x75);
-    D_8690FE3C = WidgetTree_RunMessagePanelSilent(pool, 0x74);
-    D_8690FFE4 = WidgetTree_RunMessagePanelSilent(pool, 0x76);
-    D_86919CF0[0] = WidgetTree_RunMessagePanelSilent(pool, 0x50);
-    D_86919CF0[1] = WidgetTree_RunMessagePanelSilent(pool, 0x64);
-    D_86919CF0[2] = WidgetTree_RunMessagePanelSilent(pool, 0x65);
-    D_86919CF0[3] = WidgetTree_RunMessagePanelSilent(pool, 0x66);
+    D_8690FC94 = ModelLibrary_BuildFirstModel(pool, 0x75);
+    D_8690FE3C = ModelLibrary_BuildFirstModel(pool, 0x74);
+    D_8690FFE4 = ModelLibrary_BuildFirstModel(pool, 0x76);
+    D_86919CF0[0] = ModelLibrary_BuildFirstModel(pool, 0x50);
+    D_86919CF0[1] = ModelLibrary_BuildFirstModel(pool, 0x64);
+    D_86919CF0[2] = ModelLibrary_BuildFirstModel(pool, 0x65);
+    D_86919CF0[3] = ModelLibrary_BuildFirstModel(pool, 0x66);
     D_86911290 = func_80040E80(pool, D_8690E124);
     D_8691143C = func_80040E80(pool, D_8690E19C);
     D_86919020 = func_80040E80(pool, D_8690E1D0);

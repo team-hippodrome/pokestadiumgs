@@ -943,7 +943,7 @@ void func_82905488(void) {
 
 /* mkdraft:func_829054F8 begin */
 extern s32 ModelLibrary_Load(s32);
-extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
+extern s32 ModelLibrary_BuildFirstModel(s32, s32);
 extern s32 Save_EnsureBankLoaded(s32);
 extern void ModelRenderer_InitDisplayRoots(void);
 
@@ -989,7 +989,7 @@ void func_829054F8(void) {
     D_82919D24 = D_82919C14->unk_04;
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
     sp1C = temp_v0;
-    D_82919D1C = WidgetTree_RunMessagePanelSilent(temp_v0, *(s32 *)((u8 *)D_82911FD8 + (D_82919C10 * 0x14)));
+    D_82919D1C = ModelLibrary_BuildFirstModel(temp_v0, *(s32 *)((u8 *)D_82911FD8 + (D_82919C10 * 0x14)));
     MainPool_FinalizeAllocation(sp1C);
     func_82903444();
     ModelRenderer_InitDisplayRoots();

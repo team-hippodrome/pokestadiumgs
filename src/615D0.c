@@ -184,8 +184,9 @@ u8 *GbText_EncodeString(u8 *arg0, s8 *arg1) {
     return result;
 }
 
-/* Encodes name arg1 into Game Boy text at arg0. The default name (text 0x41 entry 2) becomes the
- * single 0x5D control character, which the Game Boy games print as the player's name. */
+/* Encodes zero-terminated string arg1 into Game Boy text at arg0. If it equals text table 0x41 entry 2
+ * ("TRAINER" in the US build) it becomes the single control character 0x5D (<TRAINER> in the pret
+ * charmaps, which the Game Boy games print as "TRAINER"). Inverse of GbText_DecodeTrainerName. Returns arg0. */
 u8 *GbText_EncodeTrainerName(u8 *arg0, s8 *arg1) {
     u8 *result;
 

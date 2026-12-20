@@ -824,7 +824,7 @@ void func_86301E54(void) {
 extern s32 main_pool_get_available(void);
 extern s32 ModelLibrary_Load(s32);
 extern u8 *ModelLibrary_BuildModel(s32, s32, s32);
-extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
+extern s32 ModelLibrary_BuildFirstModel(s32, s32);
 extern void *ModelLibrary_BuildFirstTintedModel(s32, s32, Fragment51InitTint);
 extern Fragment51InitTint func_87F0AD50(s32, s32, s32);
 extern void func_87F0C650(void *);
@@ -866,7 +866,7 @@ void Fragment51_InitScene(void) {
     ((Fragment51InitContext *)D_863075D8)->models_100[2] = ModelLibrary_BuildModel((s32)pool, 120, 4);
     ((Fragment51InitContext *)D_863075D8)->models_100[3] = ModelLibrary_BuildModel((s32)pool, 120, 5);
     ((Fragment51InitContext *)D_863075D8)->models_100[4] = ModelLibrary_BuildModel((s32)pool, 120, 6);
-    ((Fragment51InitContext *)D_863075D8)->model_120 = (void *)WidgetTree_RunMessagePanelSilent((s32)pool, 141);
+    ((Fragment51InitContext *)D_863075D8)->model_120 = (void *)ModelLibrary_BuildFirstModel((s32)pool, 141);
     ((Fragment51InitContext *)D_863075D8)->graph_124 = process_geo_layout(pool, D_86306F50);
     ((Fragment51InitContext *)D_863075D8)->graph_128 = process_geo_layout(pool, D_86306F84);
     MainPool_FinalizeAllocation(pool);

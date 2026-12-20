@@ -642,8 +642,8 @@ void func_87E14FF4(u8 *arg0, s32 arg1) {
     c = (Unk87E14FF4Elem *)MainPool_AllocAligned(pool, 0x318, 4);
     *(s32 *)(arg0 + 0x54) = func_80040E80(pool, D_87E1ACE0);
     *(s32 *)(arg0 + 0x58) = func_80040E80(pool, D_87E1AD14);
-    *(s32 *)(arg0 + 0x5C) = WidgetTree_RunMessagePanelSilent(pool, 0xDC);
-    *(s32 *)(arg0 + 0x60) = WidgetTree_RunMessagePanelSilent(pool, 0xDD);
+    *(s32 *)(arg0 + 0x5C) = ModelLibrary_BuildFirstModel(pool, 0xDC);
+    *(s32 *)(arg0 + 0x60) = ModelLibrary_BuildFirstModel(pool, 0xDD);
     dd = (Unk87E14FF4D *)MainPool_AllocAligned(pool, 0x108, 4);
     e = (Unk87E14FF4E *)MainPool_AllocAligned(pool, 0x10, 4);
     f = (u8 **)MainPool_AllocAligned(pool, 4, 4);

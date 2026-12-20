@@ -657,7 +657,7 @@ void func_87E179F4(u8 *arg0, s32 arg1) {
     ModelLibrary_Load(0x98);
     pool = (void *)MainPool_AllocState(main_pool_get_available(), 0);
     *(void **)(arg0 + 0xC) = (void *)process_geo_layout(pool, &D_87E1B270);
-    *(void **)(arg0 + 0x10) = (void *)WidgetTree_RunMessagePanelSilent(pool, 0x98);
+    *(void **)(arg0 + 0x10) = (void *)ModelLibrary_BuildFirstModel(pool, 0x98);
     *(void **)(arg0 + 0x14) = (void *)process_geo_layout(pool, &D_87E1B2DC);
     MainPool_FinalizeAllocation(pool);
     *(void **)(arg0 + 0x18) = (void *)func_87F08E3C(ResourceManager_GetTexture(0x1B2, 6), 0x0F000000);

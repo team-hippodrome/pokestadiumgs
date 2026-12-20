@@ -155,7 +155,7 @@ void *func_87C03370(s32 arg0, s32 arg1) {
     func_80037E9C(0, D_87C04270);
     obj = MainPool_AllocAligned(arg0, 1360, 4);
     func_8004DE3C(arg0, 152);
-    *(s32 *)(obj + 4) = WidgetTree_RunMessagePanelSilent(arg0, 152);
+    *(s32 *)(obj + 4) = ModelLibrary_BuildFirstModel(arg0, 152);
     *(void **)obj = func_80040E80(arg0, D_87C03D00);
     *(s32 *)(obj + 8) = *(s32 *)(*(u8 **)obj + 12);
     func_87C00120(vec, 500.0, 500.0, 500.0);

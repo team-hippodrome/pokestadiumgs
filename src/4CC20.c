@@ -676,7 +676,7 @@ s32 ResourceManager_FreeImage(s32 value) { s32 result = 0; unk_D_80097120 *ptr =
 
 extern void Dma_ReadRomChunks(u8*, u8*, u8*, s32);
 /* Reads the 40x40 RGBA16 menu icon of display species `id` (1-0x117) from ROM archive 4 into `destination`, or from archive 0x11 when `alternate` is set (shiny icons); Smeargle (0xEB) takes entry `variant` of archive 0x12. Returns `destination`, or NULL for an invalid id or missing archive.
- * The copy is a ROM-to-RAM DMA (Dma_WriteChunks queues Dma_QueueRomRead requests). Called by Icon_LoadForPokemon, whose icons Icon_Draw draws at 40x40. */
+ * The copy is a ROM-to-RAM DMA (Dma_ReadRomChunks). Called by Icon_LoadForPokemon, whose icons Icon_Draw draws at 40x40. */
 u8* Icon_LoadImage(u8* destination, s32 id, s32 alternate, s32 variant) {
     u8* result = NULL;
     unk_func_8004C3B0* normalArchive = (unk_func_8004C3B0*)((unk_D_80097120 *)D_80097120)->unk_10;
@@ -1034,7 +1034,11 @@ void ModelLibrary_GetFirstLayout(s32 arg0) {
 }
 
 extern u8* ModelLibrary_BuildModel(s32, s32, s32);
-s32 WidgetTree_RunMessagePanelSilent(s32 arg0, s32 arg1) {
+
+/* Builds layout 0 of model library file arg1 in pool arg0 through ModelLibrary_BuildModel and returns
+ * the built node. Untinted counterpart of ModelLibrary_BuildFirstTintedModel. Called by func_80071984
+ * (src/72540.c) and most mini-game fragments. */
+s32 ModelLibrary_BuildFirstModel(s32 arg0, s32 arg1) {
     return (s32)ModelLibrary_BuildModel(arg0, arg1, 0);
 }
 
