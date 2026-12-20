@@ -41,7 +41,7 @@ void func_82900C04(s32 arg0) {
 
 
 extern void func_80041FA0(s32, u16, Func80041FA0State);
-extern void func_800428F8(s32 arg0);
+extern void PokeIcon_WaitFrameLoad(s32 arg0);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_8003F2C4(s32, s32, s32);
 
@@ -54,7 +54,7 @@ void func_82900C40(s32 arg0) {
     func_8003F1DC(frame.temp);
     func_80041FA0(*(s32 *)((void *)arg0),
                  *(u16 *)((u8 *)D_82911C60 + (D_82918858 * 0x14)), frame.state);
-    func_800428F8(*(s32 *)((void *)arg0));
+    PokeIcon_WaitFrameLoad(*(s32 *)((void *)arg0));
     func_8003F114(frame.temp, 0,
                   *(s16 *)((u8 *)D_82911C60 + (D_82918858 * 0x14)),
                   *(s32 *)((u8 *)*(s32 **)((u8 *)*(s32 **)((u8 *)*(void **)(void *)arg0 + 0x38) + 8)));

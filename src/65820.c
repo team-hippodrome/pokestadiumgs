@@ -130,7 +130,7 @@ void Game_State11_Options(void) {
 extern void func_8000644C();
 void func_80035140(s32 value);
 void func_8004C020(void);
-void func_80041B84(void);
+void PokeIcon_StartThread(void);
 void func_8006D240(void);
 void Game_ThreadInit(void) {
     __osSetFpcCsr(0x01000C01);
@@ -139,7 +139,7 @@ void Game_ThreadInit(void) {
     func_80035620();
     func_8004C020();
     func_80046980();
-    func_80041B84();
+    PokeIcon_StartThread();
     func_8006D240();
     Game_SetState(0x11);
     D_80128BE0 = -1;

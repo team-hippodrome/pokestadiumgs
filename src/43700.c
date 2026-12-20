@@ -125,8 +125,8 @@ void ModelPreview_RefreshSelection(void *state) {
     func_80042BB0((u16 *)selection);
 }
 
-extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
-extern void func_800428F8(s32);
+extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, Func80041FA0State, s32);
+extern void PokeIcon_WaitFrameLoad(s32);
 s32 ModelPreview_SetSelection(u8 *root, s32 from_record, s32 value, s32 load) {
     s32 result = 0;
     s32 species;
@@ -141,13 +141,13 @@ s32 ModelPreview_SetSelection(u8 *root, s32 from_record, s32 value, s32 load) {
             variant = func_8006456C(((unk_func_80042D94 *)value)->unk_16);
         }
         if (load != 0) {
-            result = func_80041FD0((s32)((ModelPreviewState *)root)->resource, (u16)species, adjustment, variant);
+            result = PokeIcon_RequestFrameLoadWithVariant((s32)((ModelPreviewState *)root)->resource, (u16)species, adjustment, variant);
         } else {
             result = 1;
         }
         if (((ModelPreviewState *)root)->flags & 0x100) {
             if (load != 0) {
-                func_800428F8((s32)((ModelPreviewState *)root)->resource);
+                PokeIcon_WaitFrameLoad((s32)((ModelPreviewState *)root)->resource);
             }
             ModelPreview_RefreshSelection(root);
         }
@@ -181,10 +181,10 @@ s32 ModelPreview_TryCopySelection(PreviewSelectionView *dest, PreviewSelectionVi
     return result;
 }
 
-extern s32 func_800427B8();
+extern s32 PokeIcon_PollFrameLoad();
 s32 func_80043064(u8 *arg0) {
     s32 result = 0;
-    if (func_800427B8(((ModelPreviewState *)arg0)->resource, arg0) != 0) {
+    if (PokeIcon_PollFrameLoad(((ModelPreviewState *)arg0)->resource, arg0) != 0) {
         result = ((PreviewResourceView *)((ModelPreviewState *)arg0)->resource)->model->unk_00;
         ModelPreview_RefreshSelection((ModelPreviewState *)arg0);
     }

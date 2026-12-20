@@ -597,14 +597,14 @@ s32 func_833018B8(s32 arg0, void *arg1) {
 }
 
 extern ColorAdjustment D_8330A2A4;
-extern s32 func_80041FD0(s32, u16, ColorAdjustment, s32);
+extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, ColorAdjustment, s32);
 extern ColorAdjustment func_8003F5AC(u8 *);
 extern s32 func_8006456C(s32);
 void func_833018E8(void) {
     unk_func_833018E8 *var_s0 = (unk_func_833018E8 *)(D_83308E34 + 4);
     s32 var_v0;
 
-    func_80041FD0(D_8330A4CC, D_8330ABDA, D_8330A2A4, D_8330A2A8);
+    PokeIcon_RequestFrameLoadWithVariant(D_8330A4CC, D_8330ABDA, D_8330A2A4, D_8330A2A8);
     D_8330A2A4 = func_8003F5AC((u8 *)var_s0);
     D_8330A2A8 = func_8006456C(var_s0->unk_16);
     if (*(s16 *)(D_83308E34 + 2) != -1) {
@@ -626,7 +626,7 @@ extern ColorAdjustment D_833091DC;
 extern void func_80041FA0(s32, u16, ColorAdjustment);
 extern u32 func_8003570C(void);
 // Declared non-void here: retail never reuses $v0 after this call.
-extern s32 func_800428F8(s32);
+extern s32 PokeIcon_WaitFrameLoad(s32);
 extern void *BinArchive_GetFile(s32, s32);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
@@ -676,7 +676,7 @@ void func_833019CC(void) {
     } else {
         func_833018E8();
     }
-    func_800428F8(D_8330A4CC);
+    PokeIcon_WaitFrameLoad(D_8330A4CC);
     A2B0_S(0x28) = 0;
     D_8330AC00 = D_8330AC04;
     *(s16 *)(D_8330AC00 + 0x658) = D_8330ABD8;
@@ -765,12 +765,12 @@ s32 func_83301C60(void) {
             D_8330ABE0 = func_8003570C() % 101 + 1;
             func_80041FA0(D_8330A4CC, *(u16 *)((u8 *)&D_8330ABD8 + 2), D_833091E0);
         } else {
-            func_80041FD0(D_8330A4CC, *(u16 *)((u8 *)&D_8330ABD8 + 2), D_8330A2A4, D_8330A2A8);
+            PokeIcon_RequestFrameLoadWithVariant(D_8330A4CC, *(u16 *)((u8 *)&D_8330ABD8 + 2), D_8330A2A4, D_8330A2A8);
             D_8330A2A4 = func_8003F5AC(D_83308E34 + 4);
             D_8330A2A8 = func_8006456C(*(u16 *)(D_83308E34 + 0x1A));
             func_833018E8();
         }
-        func_800428F8((&D_8330A4CC)[i]);
+        PokeIcon_WaitFrameLoad((&D_8330A4CC)[i]);
         D_8330AC04 = (u8 *)main_pool_alloc(0x7F8, 0);
         _bzero(D_8330AC04, 0x7F8);
         D_8330AC00 = D_8330AC04;

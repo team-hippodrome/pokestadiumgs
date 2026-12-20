@@ -305,7 +305,7 @@ void func_83400B98(void) {
         OF(B250 + i * 0x168, 0x34) = 4.0f;
         (&D_8340424C)[i] = func_80041C98(1);
         func_80041FA0((&D_8340424C)[i], *(u16 *)((u8 *)&D_834047F0 + 2), D_83403EFC);
-        func_800428F8((&D_8340424C)[i]);
+        PokeIcon_WaitFrameLoad((&D_8340424C)[i]);
         D_83404168 = main_pool_alloc(0x7F8, 0);
         _bzero(D_83404168, 0x7F8);
         D_83404164 = D_83404168;

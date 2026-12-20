@@ -1695,13 +1695,13 @@ void Model_AdjustTextureColors(SceneTextureModel *model, S1_arg1_func_80010CA8 a
 typedef struct { s32 unused0; s32 unused1; s32 offset; s32 size; } CandidateJpegHeader;
 extern s32 Jpeg_DecodeImage(u32, s32, u8 *);
 extern void MainPool_ResetStateToOffset(void *, s32);
-void *func_80041130(void *arg0, void *arg1, s32 arg2, CandidateJpegHeader *arg3) ;
+void *Jpeg_AllocAndDecodeFragment(void *arg0, void *arg1, s32 arg2, CandidateJpegHeader *arg3) ;
 
 extern void Yay0_DecompressAndRelocate(u8 *, u8 *);
-u8 *func_800411F0(void *arg0, u8 *arg1, s32 arg2, u8 *arg3) ;
+u8 *Yay0_AllocAndDecompressFragment(void *arg0, u8 *arg1, s32 arg2, u8 *arg3) ;
 
 extern void Util_Memcpy(u32 *, const u32 *, s32);
-void *func_8004124C(void *arg0, void *arg1, s32 arg2, s32 arg3, u32 arg4) ;
+void *Asset_AllocAndCopyFragment(void *arg0, void *arg1, s32 arg2, s32 arg3, u32 arg4) ;
 
 extern void Dma_WriteChunks(u8 *, u8 *, u8 *, s32);
 s32 Fragment_LoadResourceFromRomRange(s32 pool, s32 destination, s32 start, s32 end, s32 buffer, s32 capacity) ;
@@ -1717,12 +1717,12 @@ struct S1_Fragment {
       u32 sizeInRam;
       char data[RELOCATIONS_SIZE];
 };
-void func_800413A0(S1_MainPoolState* arg0, u32 arg1, S1_Fragment* arg2) ;
+void Fragment_RelocateAndCommitResource(S1_MainPoolState* arg0, u32 arg1, S1_Fragment* arg2) ;
 
 extern s32 Fragment_LoadResourceFromRomRange(s32, s32, s32, s32, s32, s32);
 s32 func_800413E8(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4, s32 arg5) ;
 
-s32 func_80041430(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) ;
+s32 BinArchive_LoadFileToPool(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) ;
 
 typedef struct SceneProcessedModel SceneProcessedModel;
 typedef SceneProcessedModel *(*SceneModelEntry)(s32, s32);
@@ -1751,14 +1751,14 @@ SceneProcessedModel *Fragment_ProcessGeoLayout();
 
 void Fragment_ProcessGeoLayoutList(S1_MemoryBlock* arg0, S1_arg1_func_80019420* arg1) ;
 
-/* mkdraft:func_800416C8 begin */
+/* mkdraft:PokeIcon_LoadModelArchive begin */
 typedef struct { s16 kind; s16 id; s16 buffer; s8 variant; u8 unknown07; OSMesgQueue *reply; void *data; s32 source; u8 *destination; s32 size; S1_arg1_func_80010CA8 adjustment; } SceneWorkerMessageLoad;
 extern u8 *MainPool_InitState(u8 *, s32);
 extern void MainPool_FinalizeAllocation(S1_MemoryBlock *);
 extern OSThread D_80126530;
 
-void func_800416C8(SceneWorkerMessageLoad *message) ;
-/* mkdraft:func_800416C8 end */
+void PokeIcon_LoadModelArchive(SceneWorkerMessageLoad *message) ;
+/* mkdraft:PokeIcon_LoadModelArchive end */
 
 typedef struct {
     s16 kind;
@@ -1775,19 +1775,19 @@ typedef struct {
 } SceneWorkerMessage;
 void PokeIcon_LoadResourceList(SceneWorkerMessageLoad *message) ;
 
-s32 func_80041430(s32, s32, s32, s32, s32, s32);
+s32 BinArchive_LoadFileToPool(s32, s32, s32, s32, s32, s32);
 void func_80041A18(void *arg0) ;
 
 // Dispatcher passes an OSMesg (void*) that this handler reads as a
-// SceneWorkerMessageLoad (the typedef above func_800416C8's splice).
-extern void func_800416C8(SceneWorkerMessageLoad *);
-extern void func_8004186C(void *);
+// SceneWorkerMessageLoad (the typedef above PokeIcon_LoadModelArchive's splice).
+extern void PokeIcon_LoadModelArchive(SceneWorkerMessageLoad *);
+extern void PokeIcon_LoadAnimation(void *);
 extern OSMesgQueue D_80126F00;
-void func_80041A78(void *arg0) ;
+void PokeIcon_ThreadMain(void *arg0) ;
 
-void func_80041A78(void *);
+void PokeIcon_ThreadMain(void *);
 extern void *D_80126EE0;
-void func_80041B84(void) ;
+void PokeIcon_StartThread(void) ;
 
 void PokeIcon_InitLoadContext(SceneLoadContext *context, s32 flags, s32 modelBufferSize) ;
 
@@ -1806,21 +1806,21 @@ void PokeIcon_InitResourceArchives(void) ;
 
 extern s32 D_80126F28;
 extern s32 D_80126F2C;
-void func_80041F14(void) ;
+void PokeIcon_OpenImageArchive(void) ;
 
 extern s16 D_8009F428[];
 s32 func_80041F60(s16 *arg0) ;
 
 typedef Func80041FA0State Func80041FA0Packed;
-s32 func_80041FD0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) ;
+s32 PokeIcon_RequestFrameLoadWithVariant(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) ;
 void func_80041FA0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2) ;
 
 extern void *Util_Malloc(s32);
-s32 func_800421E0(SceneLoadContext *arg0, s32 arg1, s32 arg2) ;
+s32 PokeIcon_RequestBackgroundLoad(SceneLoadContext *arg0, s32 arg1, s32 arg2) ;
 
-s32 func_800422B4(SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3) ;
+s32 PokeIcon_RequestAnimationLoad(SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3) ;
 
-s32 func_8004239C(SceneLoadContext *arg0, s32 arg1) ;
+s32 PokeIcon_RequestImageLoad(SceneLoadContext *arg0, s32 arg1) ;
 
 u32 Model_FindLowestTextureAddress(SceneTextureModel *model) ;
 
@@ -1842,19 +1842,19 @@ s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *context, SceneLoadResult 
 
 extern s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *, SceneLoadResult *);
 
-s32 func_800427B8(SceneLoadContext *arg0) ;
+s32 PokeIcon_PollFrameLoad(SceneLoadContext *arg0) ;
 
-s32 func_80042808(SceneLoadContext *arg0) ;
+s32 PokeIcon_PollBackgroundLoad(SceneLoadContext *arg0) ;
 
 s32 func_80042858(SceneLoadContext *arg0) ;
 
 s32 func_800428A8(SceneLoadContext *arg0) ;
 
-void func_800428F8(SceneLoadContext *arg0) ;
+void PokeIcon_WaitFrameLoad(SceneLoadContext *arg0) ;
 
 void PokeIcon_WaitBackgroundLoad(SceneLoadContext *arg0) ;
 
-void func_80042968(SceneLoadContext *arg0) ;
+void PokeIcon_WaitAnimationLoad(SceneLoadContext *arg0) ;
 
 void func_800429A0(SceneLoadContext *arg0) ;
 

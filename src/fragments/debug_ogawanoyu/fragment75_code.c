@@ -170,7 +170,7 @@ extern void func_8FA005A0(f32, void *);
 extern void func_80041E2C(void);
 extern s32 func_80041C98(s32);
 extern void func_80041FA0(s32, u16, F75Arg4);
-extern void func_800428F8(s32);
+extern void PokeIcon_WaitFrameLoad(s32);
 extern void func_8003F2C4(s32, s32, s32);
 extern void func_8003F3BC(s32, s32);
 extern F75Arg4 D_8FA02040;
@@ -229,7 +229,7 @@ void func_8FA00724(void) {
         *(f32 *)(D_8FA02010 + 0x2C) = 0.0f;
         D_8FA02014 = D_8FA01D30[i] = func_80041C98(1);
         func_80041FA0(D_8FA02014, D_8FA02034, D_8FA02040);
-        func_800428F8(D_8FA02014);
+        PokeIcon_WaitFrameLoad(D_8FA02014);
         D_8FA02038 = 0;
         // Reading D_8FA02038 back raises its uopt priority so its address gets s3.
         D_8FA0203C = D_8FA02038;

@@ -81,17 +81,17 @@ void func_8290325C(void *arg0) {
 
 /* mkdraft:func_82903298 begin */
 extern void func_8003F1DC(void *);
-extern void func_800428F8(s32);
+extern void PokeIcon_WaitFrameLoad(s32);
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F9AC(void *, s16, u16);
 extern void func_8003F2C4(s32, void *, s32);
 extern void Vec3s_SetComponents(void *, s16, s16, s16);
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 // Four-byte color adjustment word func_8003F5AC writes through its first argument and
-// func_80041FD0 reads by value.
+// PokeIcon_RequestFrameLoadWithVariant reads by value.
 //@include/229E0.h
 extern void func_8003F5AC(Func80041FA0State *, u8 *);
-extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
+extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, Func80041FA0State, s32);
 // Row of the table D_82919C14 points at, selected by the mode byte at arg0+0x1070; 0x58 bytes
 // per row. D_82919C18 receives the address of the Pokemon record at row offset 8.
 
@@ -106,8 +106,8 @@ void func_82903298(void *arg0) {
     func_8003F1DC(model);
     func_8003F5AC(&adjustment, D_82919C18);
     variant = func_8006456C(*(u16 *)(D_82919C18 + 0x16));
-    func_80041FD0(*(s32 *)((u8 *)arg0 + 0), *(u16 *)((u8 *)arg0 + 0x106C), adjustment, variant);
-    func_800428F8(*(s32 *)((u8 *)arg0 + 0));
+    PokeIcon_RequestFrameLoadWithVariant(*(s32 *)((u8 *)arg0 + 0), *(u16 *)((u8 *)arg0 + 0x106C), adjustment, variant);
+    PokeIcon_WaitFrameLoad(*(s32 *)((u8 *)arg0 + 0));
     func_8003F114(model, 0, *(s16 *)((u8 *)arg0 + 0x106C),
                   **(s32 **)(*(u8 **)((u8 *)*(s32 *)((u8 *)arg0 + 0) + 0x38) + 8));
     func_8003F9AC(model, *(s16 *)((u8 *)arg0 + 0x106C), *(u16 *)(D_82919C18 + 0x16));

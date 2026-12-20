@@ -2706,7 +2706,7 @@ void func_86107A20(void) {
         *(s32 *)((u8 *)D_8610AD20 + i * 4 + 0x6E4) = func_80041C98(1);
     }
     func_80041FA0(GOLBAT_CTX->unk_6E4, 0x7C, D_8610A1E4);
-    func_800428F8(GOLBAT_CTX->unk_6E4);
+    PokeIcon_WaitFrameLoad(GOLBAT_CTX->unk_6E4);
     func_87F024CC();
     func_87F0252C(D_87F15B70, (u8 *)D_8610AD20 + 0x7C, (u8 *)D_8610AD20 + 0x90, 4);
     func_87F024F4((u8 *)D_8610AD20 + 0x6E8, (u8 *)D_8610AD20 + 0x6FC, 4);
