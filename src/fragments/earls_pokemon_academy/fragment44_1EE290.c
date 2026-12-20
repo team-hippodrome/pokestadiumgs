@@ -681,7 +681,7 @@ void func_8AF0145C(void) {
     for (t = 0; t < 17; t++) {
         value = D_8AF263F0[t];
         for (i = 0; i != 0xFB; i++) {
-            species = func_80063804(i + 1);
+            species = Pokemon_GetSpeciesByJohtoDexNumber(i + 1);
             if (value == func_8006397C(species) || value == func_800639C0(species)) {
                 *out++ = species;
             }
@@ -711,7 +711,7 @@ s32 func_8AF01618(u8 arg0, u8 arg1) {
 
 extern s32 func_80064474(u8, u16);
 u8 func_8AF01654(u8 arg0) {
-    u8 result = func_80063A48(arg0);
+    u8 result = Pokemon_GetEggGroups(arg0);
 
     if ((func_80064474(arg0, 0x80) == 0) &&
         (func_8AF01618(result, 0xD) == 0) &&

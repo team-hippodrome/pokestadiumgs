@@ -141,7 +141,7 @@ s32 func_8821C820(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
         } else if (entries[i]->unk_08 == 252) {
             values[i] = 256;
         } else {
-            values[i] = func_800637C0(entries[i]->unk_08);
+            values[i] = Pokemon_GetJohtoDexNumber(entries[i]->unk_08);
         }
     }
     difference = values[0] - values[1];

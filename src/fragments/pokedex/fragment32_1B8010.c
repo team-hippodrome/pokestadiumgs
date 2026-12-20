@@ -11,8 +11,8 @@
 s32 func_88306D00(u16 *arg0, u16 *arg1) {
     struct { u8 pad[3]; u8 first; u32 unused; } result;
     s32 normalized = (*arg0 >= 0xFE) ? 0xC9 : *arg0;
-    result.first = func_800637C0(normalized);
-    return result.first - func_800637C0((*arg1 >= 0xFE) ? 0xC9 : *arg1);
+    result.first = Pokemon_GetJohtoDexNumber(normalized);
+    return result.first - Pokemon_GetJohtoDexNumber((*arg1 >= 0xFE) ? 0xC9 : *arg1);
 }
 
 s32 func_88306D6C(u16 *arg0, u16 *arg1) {

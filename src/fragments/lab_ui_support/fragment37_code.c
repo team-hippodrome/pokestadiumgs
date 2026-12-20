@@ -520,11 +520,11 @@ extern s32 Envelope_Advance(u8 *);
 extern void func_880008B0(s32, s32, s32);
 extern s32 func_8006397C(u8);
 extern s32 func_800639C0(u8);
-extern const char *func_800646C8(u16, u8);
+extern const char *Pokemon_GetStatusText(u16, u8);
 extern void func_88000308(u8 *, s16);
 extern s32 func_8006456C(u16);
 extern s32 func_80063754(u8);
-extern s32 func_8006483C(u8 *);
+extern s32 Pokemon_GetEggHatchCategory(u8 *);
 extern void func_88005F08(void);
 extern void func_880015F4(s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 func_8800335C(void);
@@ -694,7 +694,7 @@ void func_88801554(void) {
             if (BU8(0) == 252) {
                 s0str = func_8004C874(14, 0);
             } else {
-                s0str = func_800646C8(*(u16 *)(D_880068B0 + 38), BU8(0x24));
+                s0str = Pokemon_GetStatusText(*(u16 *)(D_880068B0 + 38), BU8(0x24));
             }
             if (func_8006461C(BU8(0x20)) == 1) {
                 s0str = func_8004C874(38, 20);
@@ -765,7 +765,7 @@ void func_88801554(void) {
     func_880006BC(&D_88005FA0);
     if (BU8(0x1E) & 1) {
         func_8004989C(27);
-        Font_DrawAlignedText(201, 0x100, 1, func_8004C874(38, func_8006483C(D_880068B0) + 37));
+        Font_DrawAlignedText(201, 0x100, 1, func_8004C874(38, Pokemon_GetEggHatchCategory(D_880068B0) + 37));
     } else {
         idx = 0;
         do {

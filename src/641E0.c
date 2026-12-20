@@ -54,11 +54,25 @@ s32 func_800636C0(u8 arg0, u8 arg1) {
 
 s32 func_80063754(s32 arg0) { s32 *value = &arg0; arg0 &= 0xFF; if (arg0 == 0x9E || (arg0 >= 0xB5 && arg0 < 0xBE)) return 1; return 0; }
 
+/**
+ * Returns byte 2 of a 3-byte per-species record in D_80097FED (species 0 gives 1). Callers use it as the argument of func_88A00FD4 to choose a table row in //@src/fragments/lab_common_support/fragment39_1DA9F0.c. What the byte encodes is not identified.
+ * Called by 12 functions: func_88202104, func_8820C800, func_8820C8A0 (+8 more) in //@src/fragments/lab_pc/; func_88A00938 in //@src/fragments/lab_common_support/. Address taken by func_8820ED44 (//@src/fragments/lab_pc/fragment31_17F280.c:1024).
+ */
 u8 func_8006378C(u8 arg0) { return arg0 == 0 ? 1 : D_80097FEF[arg0 * 3]; }
 
-u8 func_800637C0(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_8009830A[index * 22]; return 0; }
+/**
+ * Returns byte 0 of the species record (22 bytes per species id from D_8009830A, 0 for ids outside 1..0xFB): the Johto Pokedex number (Chikorita 1, Pikachu 22, Bulbasaur 226, Mew 250). Used as the sort key for Pokedex-order listings.
+ * Called by func_8821C820 (//@src/fragments/lab_pc/fragment31_18F6D0.c), func_88306D00 (//@src/fragments/pokedex/fragment32_1B8010.c). Address taken by func_8130A88C (//@src/fragments/team_entry/fragment14_1025F0.c:140).
+ */
+u8 Pokemon_GetJohtoDexNumber(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_8009830A[index * 22]; return 0; }
 
-u8 func_80063804(u8 arg0) { s32 index = arg0; if ((arg0 > 0) || (arg0 < 0xFC)) return D_80099E03[index]; return 0; }
+/**
+ * Inverse of Pokemon_GetJohtoDexNumber: returns the species id at a given Johto Pokedex rank through table D_80099E03 (rank 1 gives Chikorita, 152). Used to build the Pokedex-order species lists (func_82C02834 mode 1, //@src/fragments/earls_pokemon_academy/fragment44_204950.c).
+ * The range check is written with || so it is always true.
+ * Called by 12 functions: func_82D00590 in //@src/fragments/custom_rules_editor/; func_883064C8, func_88308080 in //@src/fragments/pokedex/; func_8AF0145C, func_8AF14648, func_8AF166E0 (+6 more) in //@src/fragments/earls_pokemon_academy/.
+ */
+//!bug: || makes the rank check always true; rank 0 and ranks >= 0xFC index outside the table
+u8 Pokemon_GetSpeciesByJohtoDexNumber(u8 arg0) { s32 index = arg0; if ((arg0 > 0) || (arg0 < 0xFC)) return D_80099E03[index]; return 0; }
 
 u8 Pokemon_GetBaseStat(u8 species, u8 stat) {
     s32 index = species;
@@ -90,9 +104,17 @@ u8 func_8006397C(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) r
 
 u8 func_800639C0(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_80098312[index * 22]; return 0; }
 
-u8 func_80063A04(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_80098316[index * 22]; return 0; }
+/**
+ * Returns the growth rate id from the species record (byte 12; 0 = medium fast, 3 = medium slow, ...). func_80061B88 selects its experience curve formula from it.
+ * Called by func_80061B88 (//@src/615D0.c).
+ */
+u8 Pokemon_GetGrowthRate(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_80098316[index * 22]; return 0; }
 
-u8 func_80063A48(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_80098317[index * 22]; return 0; }
+/**
+ * Returns the egg group byte from the species record (byte 13; two nibbles, e.g. Bulbasaur 0x17 = Monster and Plant, Mew 0xFF = undiscovered). func_8AF01654 compares the nibbles against 0xD and 0xF.
+ * Called by func_8AF01654 (//@src/fragments/earls_pokemon_academy/fragment44_1EE290.c).
+ */
+u8 Pokemon_GetEggGroups(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_80098317[index * 22]; return 0; }
 
 u8 Pokemon_FindEvolutionMethod(u8 species, u8 target, u8 level) {
     s32 species_index = species;
@@ -128,15 +150,27 @@ u8 Pokemon_FindEvolutionMethod(u8 species, u8 target, u8 level) {
     return 0;
 }
 
-u8 func_80063B7C(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_8009D278[index * 12]; return 0; }
+/**
+ * Returns the species this one evolves from (byte 0 of the 12-byte evolution record at D_8009D278), or 0 for a base form. func_8AC00FAC follows it repeatedly to find the first evolution stage.
+ * Called by func_8AC00FAC (//@src/fragments/academy_shared_library/fragment43_1E5A10.c).
+ */
+u8 Pokemon_GetPreEvolution(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_8009D278[index * 12]; return 0; }
 
 s32 func_80063BB8(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return *(s32 *)(D_8009D27C + index * 12); return 0; }
 
-s32 func_80063BF4(u8 arg0, u8 arg1) { s32 index = arg0; s32 bit_index; if ((arg0 > 0) && (arg0 < 0xFC) && (arg1 > 0) && (arg1 < 0x3A)) { bit_index = arg1 - 1; return (D_80098318[index * 22 + (bit_index / 8)] & (1 << (bit_index % 8))) != 0; } return 0; }
+/**
+ * Tests the Gen 2 TM/HM compatibility bit for a species: bit (machine - 1) of the 8 bytes at species record offset 14 (D_80098318), for machine numbers 1..57 (50 TMs and 7 HMs). Used by Pokemon_IsMoveLegal's helper Pokemon_CanLearnGen2MachineMove.
+ * Called by Pokemon_CanLearnGen2MachineMove (//@src/641E0.c), func_8AF0D398 (//@src/fragments/earls_pokemon_academy/fragment44_1F9DB0.c), func_8AF141E8 (//@src/fragments/earls_pokemon_academy/fragment44_201DA0.c).
+ */
+s32 Pokemon_CanLearnGen2Machine(u8 arg0, u8 arg1) { s32 index = arg0; s32 bit_index; if ((arg0 > 0) && (arg0 < 0xFC) && (arg1 > 0) && (arg1 < 0x3A)) { bit_index = arg1 - 1; return (D_80098318[index * 22 + (bit_index / 8)] & (1 << (bit_index % 8))) != 0; } return 0; }
 
-s32 func_80063C90(u8 arg0, u8 arg1) {
+/**
+ * Tests whether a species can learn a move from a Gen 2 TM/HM: converts the move id to its machine number with func_80062F98 and then calls Pokemon_CanLearnGen2Machine.
+ * Called by - (//@src/641E0.c), func_88202FD4 (//@src/fragments/lab_pc/fragment31_175260.c).
+ */
+s32 Pokemon_CanLearnGen2MachineMove(u8 arg0, u8 arg1) {
     u8 a = arg0;
-    return func_80063BF4(a, func_80062F98(arg1));
+    return Pokemon_CanLearnGen2Machine(a, func_80062F98(arg1));
 }
 
 s32 func_80063CC4(u8 arg0, u8 arg1) { s32 index = arg0; s32 bit_index; if ((arg0 > 0) && (arg0 < 0x98) && (arg1 > 0) && (arg1 < 0x38)) { bit_index = arg1 - 1; return (D_800998AC[index * 9 + (bit_index / 8)] & (1 << (bit_index % 8))) != 0; } return 0; }
@@ -208,6 +242,10 @@ s32 Pokemon_CanLearnGen1Machine(u8 species, u8 machine)
     return 0;
 }
 
+/**
+ * Converts the move id to a Gen 1 machine number (func_80063044) and calls func_80063CC4 on the species, but the function returns void so the result is dropped; func_80063F18 is the same lookup returning its result.
+ * Called by func_88202FD4 (//@src/fragments/lab_pc/fragment31_175260.c).
+ */
 void func_80063EE4(u8 arg0, u8 arg1) {
     u8 a = arg0;
     func_80063CC4(a, func_80063044(arg1));
@@ -255,11 +293,19 @@ s32 func_80063F4C(u8 species, u8 move, u8 level, u8 mask, u8 flag) {
     return 0;
 }
 
-s32 func_80064070(u8 arg0, u8 arg1, u8 arg2) {
+/**
+ * Returns nonzero if the species learns the move by level-up at or below the given level in any version's learnset (mask 0xF, flag 1).
+ * No caller in code or data found statically.
+ */
+s32 Pokemon_CanLearnByLevelAnyVersion(u8 arg0, u8 arg1, u8 arg2) {
     return func_80063F4C(arg0, arg1, arg2, 0xF, 1) != 0;
 }
 
-s32 func_800640B4(u8 arg0, u8 arg1, u8 arg2) {
+/**
+ * Returns nonzero if the species learns the move by level-up at or below the given level in the Gold/Silver learnset (mask 4: Pokemon_GetMoveLearnLevelForVersion maps versions 5 and 6 to mask 4).
+ * No caller in code or data found statically.
+ */
+s32 Pokemon_CanLearnByLevelGoldSilver(u8 arg0, u8 arg1, u8 arg2) {
     return func_80063F4C(arg0, arg1, arg2, 4, 1) != 0;
 }
 
@@ -326,7 +372,7 @@ loop_3:
     if (0)
     {
     }
-    if (func_80063C90(arg0, arg1) != 0)
+    if (Pokemon_CanLearnGen2MachineMove(arg0, arg1) != 0)
     {
       return 1;
     }
@@ -363,12 +409,20 @@ s32 func_800643CC(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 
-s32 func_80064404(u8 arg0, u8 arg1, u8 arg2) {
+/**
+ * Move legality check (func_80064248) with mask 4 (the Gold/Silver learnset), also accepting machines and the evolution chain.
+ * Called by func_84301838 (//@src/fragments/battle_preview_ai/fragment81_code.c).
+ */
+s32 Pokemon_IsMoveLegalGoldSilver(u8 arg0, u8 arg1, u8 arg2) {
     return func_80064248(arg0, arg1, arg2, 4);
 }
 
 
-s32 func_8006443C(u8 arg0, u8 arg1, u8 arg2) {
+/**
+ * Move legality check (func_80064248) with mask 0x7F, accepting any version's learnset, machines and the evolution chain.
+ * Called by func_84301838 (//@src/fragments/battle_preview_ai/fragment81_code.c).
+ */
+s32 Pokemon_IsMoveLegalAnyVersion(u8 arg0, u8 arg1, u8 arg2) {
     return func_80064248(arg0, arg1, arg2, 0x7F);
 }
 
@@ -382,14 +436,22 @@ u8 func_80064520(u16 arg0) {
 
 s32 func_8006456C(s32 arg0) { s32 *value = &arg0; if (((*value) & 0x2FFF) == 0x2AAA) return 1; return 0; }
 
-s32 func_80064590(u16 arg0, u16 arg1) { s32 value; if (arg0 == 0) return 3; value = ((s32)(arg0 * 0x30) / (s32)arg1) & 0xFFFF; if (value >= 0x18) return 0; if (value >= 0xA) return 1; return 2; }
+/**
+ * Classifies an HP bar color from current HP (arg0) and max HP (arg1): scales to a 48-pixel bar; 0 HP gives 3, 24 or more pixels gives 0, 10 or more gives 1, otherwise 2. Matches the Game Boy bar thresholds (green, yellow, red).
+ * Called by func_8260BEF4 (//@src/fragments/battle_prep/fragment20_12C460.c), func_8413E514 (//@src/fragments/battle_engine/fragment79_3ADCA0.c).
+ */
+s32 HpBar_GetColorClass(u16 arg0, u16 arg1) { s32 value; if (arg0 == 0) return 3; value = ((s32)(arg0 * 0x30) / (s32)arg1) & 0xFFFF; if (value >= 0x18) return 0; if (value >= 0xA) return 1; return 2; }
 
 s32 func_8006461C(s32 arg0) { s32 temp_v0 = arg0 & 0xFF; s32 *value = &arg0; if (temp_v0 & 0xF) return 1; if (temp_v0 & 0xF0) return 2; return 0; }
 
 s32 func_80064650(arg0, arg1) u16 arg0; u8 arg1; { s32 value = arg1; if (arg0 == 0) return 1; if (value == 0) return 0; if (value & 7) return 2; if (value & 8) return 3; if (value & 0x10) return 4; if (value & 0x20) return 5; return 6; }
 
 s32 func_80064650();
-void func_800646C8(s32 arg0, s32 arg1) { s32 *p0 = &arg0; s32 *p1 = &arg1; func_8004C874(0xE, func_80064650((*p0) & 0xFFFF, (*p1) & 0xFF)); }
+/**
+ * Looks up the status condition text for a Pokemon from its HP and status byte: func_80064650 maps (HP == 0: fainted, bits 0-2 sleep, 3 poison, 4 burn, 5 freeze, else paralysis) to an index into text bank 0xE via func_8004C874. The string is discarded (void return).
+ * Called by func_88801554 (//@src/fragments/lab_ui_support/fragment37_code.c).
+ */
+void Pokemon_GetStatusText(s32 arg0, s32 arg1) { s32 *p0 = &arg0; s32 *p1 = &arg1; func_8004C874(0xE, func_80064650((*p0) & 0xFFFF, (*p1) & 0xFF)); }
 
 s32 func_80064700(s32 arg0) {
     s32 *ptr = &arg0;
@@ -443,4 +505,8 @@ s32 func_800647C8(u8 arg0) {
 
 s32 func_80064800(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return *(s32 *)(D_8009D280 + index * 12); return 0; }
 
-s32 func_8006483C(u8 *arg0) { s32 value; if (!(arg0[0x1E] & 1)) return 0; value = arg0[0x1C]; if (value < 6) return 1; if (value < 0xB) return 2; if (value < 0x29) return 3; return 4; }
+/**
+ * Egg hatch-time category from the Game Boy hatch counter (byte 0x1C of the in-memory Pokemon): 0 if the Pokemon is not an egg (unk_1E bit 0), otherwise 1 for counters below 6, 2 below 11, 3 below 41, else 4.
+ * Called by func_88801554 (//@src/fragments/lab_ui_support/fragment37_code.c).
+ */
+s32 Pokemon_GetEggHatchCategory(u8 *arg0) { s32 value; if (!(arg0[0x1E] & 1)) return 0; value = arg0[0x1C]; if (value < 6) return 1; if (value < 0xB) return 2; if (value < 0x29) return 3; return 4; }

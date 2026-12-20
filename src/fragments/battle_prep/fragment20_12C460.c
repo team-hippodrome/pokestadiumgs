@@ -2950,7 +2950,7 @@ void func_8260BE24(u8 *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_8260BEF4 begin */
-s32 func_80064590(s32, s32);                        /* extern */
+s32 HpBar_GetColorClass(s32, s32);                        /* extern */
 
 // Draws a type 6 panel's HP bars.
 void func_8260BEF4(u8 *arg0, s32 arg1) {
@@ -3009,7 +3009,7 @@ void func_8260BEF4(u8 *arg0, s32 arg1) {
                 if ((*(s16 *)(var_s1 + 0x244) == *(s16 *)(var_s1 + 0x250)) || (*(s16 *)(var_s1 + 0x244) == *(s16 *)(var_s1 + 0x238))) {
                     var_s2 = (var_s2 / 4) * 4;
                 }
-                temp_v0_3 = func_80064590(*(s16 *)(var_s1 + 0x244) & 0xFFFF, *(s16 *)(var_s1 + 0x250) & 0xFFFF) & 0xFFFFFFFF;
+                temp_v0_3 = HpBar_GetColorClass(*(s16 *)(var_s1 + 0x244) & 0xFFFF, *(s16 *)(var_s1 + 0x250) & 0xFFFF) & 0xFFFFFFFF;
                 switch (temp_v0_3) {                /* irregular */
                 case 0:
                     var_s0 = &D_826156F0;

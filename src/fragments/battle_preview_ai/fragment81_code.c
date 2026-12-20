@@ -648,13 +648,13 @@ u8 func_843016CC(u8 *arg0) {
     return item;
 }
 
-extern s32 func_8006443C(u8, u8, u8);
-extern s32 func_80064404(u8, u8, u8);
+extern s32 Pokemon_IsMoveLegalAnyVersion(u8, u8, u8);
+extern s32 Pokemon_IsMoveLegalGoldSilver(u8, u8, u8);
 s32 func_84301838(u8 arg0, u8 arg1, u8 arg2) {
     if (D_84302C8C != 0) {
-        return func_8006443C(arg0, arg1, arg2);
+        return Pokemon_IsMoveLegalAnyVersion(arg0, arg1, arg2);
     } else {
-        return func_80064404(arg0, arg1, arg2);
+        return Pokemon_IsMoveLegalGoldSilver(arg0, arg1, arg2);
     }
 }
 

@@ -534,7 +534,7 @@ u16 Pokemon_StatExpForTarget(s32 stat, s32 species, u16 target, u16 level, u16 d
 s32 func_80061B88(s32 arg0, u16 arg1) {
     s32 sp1C;
     u8 temp_v0;
-    temp_v0 = func_80063A04(arg0 & 0xFF);
+    temp_v0 = Pokemon_GetGrowthRate(arg0 & 0xFF);
     switch (temp_v0) {
     case 0: sp1C = arg1 * arg1 * arg1; break;
     case 1: sp1C = (((s32)(arg1 * arg1 * arg1 * 3) / 4) + (arg1 * 0xA * arg1)) - 0x1E; break;

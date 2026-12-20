@@ -203,7 +203,7 @@ s32 func_8AF1F590(s16 arg0) {
 }
 
 extern s16 *func_8AF01718(s16 *, s32);
-extern s32 func_80063804(u8);
+extern s32 Pokemon_GetSpeciesByJohtoDexNumber(u8);
 extern s32 func_8AC00FAC(u8);
 extern s32 D_8AF2D302;
 
@@ -221,7 +221,7 @@ void func_8AF1F5F0(void) {
  func_8AF01718(D_8AF2BA90[0], D_8AF3779A);
  var_s2 = D_8AF39230;
  for (var_s8 = 1; var_s8 != 252; var_s8++) {
-    var_v0 = func_80063804(var_s8);
+    var_v0 = Pokemon_GetSpeciesByJohtoDexNumber(var_s8);
     var_s1 = var_v0;
     var_s4 = func_8AF01654(var_v0 & 0xFF);
     if (func_8AF1F590(*(s16 *)&D_8AF2D302)) {
@@ -269,7 +269,7 @@ void func_8AF1F5F0(void) {
 #endif
 
 s16 *func_8AF01718(s16 *, s32);                      /* extern */
-s32 func_80063804(u8);                               /* extern */
+s32 Pokemon_GetSpeciesByJohtoDexNumber(u8);                               /* extern */
 u8 func_8AF01654(u8);                                /* extern */
 s32 func_8AC00FAC(u8);                               /* extern */
 s32 func_8AF1E2F0(u8, u8);                           /* extern */
@@ -286,7 +286,7 @@ void func_8AF1F7B8(void) {
     func_8AF01718(D_8AF2BA90[0], D_8AF3779A);
     var_s4 = &D_8AF39230;
     for (var_s0 = 1; var_s0 != 0xFC; var_s0++) {
-        r = func_80063804(var_s0);
+        r = Pokemon_GetSpeciesByJohtoDexNumber(var_s0);
         temp_v0 = r;
         temp_s2 = func_8AF01654(r & 0xFF);
         temp_s3 = func_8AC00FAC(M2C_FIELD(&D_8AF2D302, u8 *, 1)) & 0xFF;
@@ -317,7 +317,7 @@ void func_8AF1F7B8(void) {
 #endif
 
 s16 *func_8AF01718(s16 *, s32);                      /* extern */
-s32 func_80063804(u8);                               /* extern */
+s32 Pokemon_GetSpeciesByJohtoDexNumber(u8);                               /* extern */
 u8 func_8AF01654(u8);                                /* extern */
 s32 func_8AC00FAC(u8);                               /* extern */
 s32 func_8AF1E2F0(u8, u8);                           /* extern */
@@ -334,7 +334,7 @@ void func_8AF1F898(void) {
     func_8AF01718(D_8AF2BA90[0], D_8AF3779A);
     var_s4 = &D_8AF27974;
     for (var_s0 = 1; var_s0 != 0xFC; var_s0++) {
-        r = func_80063804(var_s0);
+        r = Pokemon_GetSpeciesByJohtoDexNumber(var_s0);
         temp_v0 = r;
         temp_s2 = func_8AF01654(r & 0xFF);
         temp_s3 = func_8AC00FAC(M2C_FIELD(&D_8AF2D302, u8 *, 1)) & 0xFF;

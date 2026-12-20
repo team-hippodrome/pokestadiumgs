@@ -434,7 +434,7 @@ void func_8413F858(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 void func_8413F988(u16 arg0, u16 arg1) {
     s32 temp_v0;
 
-    temp_v0 = func_80064590(arg0, arg1);
+    temp_v0 = HpBar_GetColorClass(arg0, arg1);
     switch (temp_v0) {
     case 0:
         ParticleGfx_SetPrimColor_fragment79(D_84186F7C[0], D_84186F7C[1], D_84186F7C[2], 0xFF);

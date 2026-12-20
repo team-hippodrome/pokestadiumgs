@@ -334,7 +334,7 @@ void func_883064C8(s32 arg0)
             do {
                 switch (arg0) {
                 case 0:
-                    var_s2 = func_80063804(var_s1);
+                    var_s2 = Pokemon_GetSpeciesByJohtoDexNumber(var_s1);
                     break;
                 case 1:
                     var_s2 = var_s1;
