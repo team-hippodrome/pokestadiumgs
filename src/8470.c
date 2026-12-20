@@ -369,6 +369,8 @@ s32 StageContext_GetCurrentImage(void) {
 
 /*
  * Returns the status field of the StageContextRecord at D_800D0554, or 0 when the pointer is NULL.
+ * PC port note (xcheck.c) says the game scales animations and timers by the retrace count through this function;
+ * the body here reads the StageContextRecord status field.
  * Called by func_816092FC (//@src/fragments/menu_widget_library/fragment11_D9DE0.c), func_818006B4
  * (//@src/fragments/menu_ui_support/fragment4_AE600.c), func_82403F10 (//@src/fragments/my_room/fragment13_EEC50.c),
  * func_86006D64 (//@src/fragments/hitmontop_game/fragment47_24AE60.c), func_8600B100 and
