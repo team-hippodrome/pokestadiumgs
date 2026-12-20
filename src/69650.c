@@ -7,6 +7,10 @@
 extern void _bzero(void *, s32);
 
 
+/*
+ * If arg0 is not NULL, zeroes 0x5C bytes at arg0, sets unk_00 to 0 and copies a Copy9Layout from arg1 into unk_04.
+ * Called by func_80068CBC (same file).
+ */
 void func_80068A50(void *arg0, void *arg1) {
     if (arg0 != NULL) {
         _bzero(arg0, 0x5C);
@@ -17,6 +21,10 @@ void func_80068A50(void *arg0, void *arg1) {
 
 extern s32 func_8006A3B8(u16);
 extern s32 func_8006A400(s32);
+/*
+ * Selects a (id, level) pair from a switch on arg0 (case 0 gives id 0x200; cases 1-3 give id 0x202 with level 1-3).
+ * Default id 0xFFFF and level 4. Called by func_80068B78 (same file) with the unk_44 field of its argument.
+ */
 void func_80068AB0(u32 arg0) {
     u16 id = 0xFFFF;
     s16 level = 4;
@@ -81,6 +89,11 @@ extern s32 func_8006A424(void);
 extern s32 func_8006A388(void);
 extern void func_8006AB8C(u16, s32, s32);
 
+/*
+ * Builds a scene configuration from the default block D_8009DF30 and the fields of arg0, calling func_80068AB0 with arg0->unk_44
+ * and then func_8006A444 or func_8006A4AC.
+ * Called by func_80068CBC (same file).
+ */
 void func_80068B78(Unk68B78 *arg0) {
     SceneConfig69650 sp38;
     s32 var_a1;
