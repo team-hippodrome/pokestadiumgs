@@ -56,9 +56,9 @@ void func_83400038(s32 arg0) {
 
 void func_8340010C(Fragment58State *arg0) {
     extern s32 D_83403E14;
-    extern s32 func_8004C990(s32, s32);
-    extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-    extern u8 *func_8004CA60(u8 *);
+    extern s32 ResourceManager_GetTexture(s32, s32);
+    extern s32 Texture_Draw(s32, s32, s32, s32, s32);
+    extern u8 *Texture_GetData(u8 *);
     s32 w;
     s32 h;
     s32 frame;
@@ -88,16 +88,16 @@ void func_8340010C(Fragment58State *arg0) {
     frame = tick / 10;
     gDPPipeSync(D_800D0510++);
     gSPDisplayList(D_800D0510++,D_80094E38);
-    frame=func_8004C990(356,frame);
+    frame=ResourceManager_GetTexture(356,frame);
     if(arg0->unk1C==1) {
         gDPSetPrimColor(D_800D0510++,0,0,255,255,255,arg0->unk30);
         gDPSetCombine(D_800D0510++,0xFFB3FF,0xFF64FE7F);
         gDPSetRenderMode(D_800D0510++,G_RM_XLU_SURF,G_RM_XLU_SURF2);
-        func_8004D19C(x+w-30,y+h-30,frame,1,0);
+        Texture_Draw(x+w-30,y+h-30,frame,1,0);
     }
     gSPDisplayList(D_800D0510++,D_80094F50);
     gSPDisplayList(D_800D0510++,D_80094E38);
-    frame=(s32)func_8004CA60((u8 *)func_8004C990(78,0));
+    frame=(s32)Texture_GetData((u8 *)ResourceManager_GetTexture(78,0));
     i=0;
     counter=(s32 *)frame;
     for(;i<4;i++,counter+=64) {
@@ -249,7 +249,7 @@ extern s32 BinArchive_Open(s32, s32, s32, s32);
 extern s32 func_80041C98(s32);
 extern s32 func_80040E80(void *, void *);
 extern s32 WidgetTree_RunMessagePanelSilent(void *, s32);
-extern void func_8004DDF4(s32);
+extern void ModelLibrary_Load(s32);
 extern void func_80041E2C(void);
 extern void func_87F024CC(void);
 extern void func_87F02CE0(void *, void *, s32);
@@ -273,9 +273,9 @@ void func_83400B98(void) {
     if (*D_8340416C != 0) {
         D_834047F0 = 0xCF;
     }
-    func_8004DDF4(0xDE);
+    ModelLibrary_Load(0xDE);
     new_var = &D_83404130;
-    func_8004DDF4(0xD9);
+    ModelLibrary_Load(0xD9);
     block = MainPool_AllocState(main_pool_get_available(), 0);
     D_83404248 = func_80040E80(block, D_83403E20);
     D_834047F8 = WidgetTree_RunMessagePanelSilent(block, 0xDE);
@@ -554,8 +554,8 @@ extern void Font_PrintfAligned(s32 x, s32 y, s32 mode, const char *format, ...);
 extern void Font_DrawQueuedItems(void);
 extern void Font_SetLineHeight(s32);
 extern void func_8004C54C(s32, s32);
-extern s32 func_8004C874();
-extern s32 func_8004C8A0(void *, s32, s32, s32);
+extern s32 Text_GetString();
+extern s32 Text_FormatString(void *, s32, s32, s32);
 
 // Fragment 58's text overlay driver. Fields of D_83404888 and D_834048FC are
 // reached through a FAKE zero index z so uopt reloads each one from its own
@@ -639,10 +639,10 @@ void func_8340156C(void) {
                 if (D_834047F0 == 0xCF) {
                     p += 3;
                 }
-                func_8004C54C(0x1F, func_8004C874(0, D_834047F0 - 1));
-                Font_PrintfAligned((&D_83404888)[z].unk08 + 0xE, y, 0, (const char *)func_8004C8A0(buf, 100, 20, *p));
+                func_8004C54C(0x1F, Text_GetString(0, D_834047F0 - 1));
+                Font_PrintfAligned((&D_83404888)[z].unk08 + 0xE, y, 0, (const char *)Text_FormatString(buf, 100, 20, *p));
             } else {
-                Font_PrintfAligned((&D_83404888)[z].unk08 + 0xE, y, 0, (const char *)func_8004C874(0x14, *p));
+                Font_PrintfAligned((&D_83404888)[z].unk08 + 0xE, y, 0, (const char *)Text_GetString(0x14, *p));
             }
         }
         Font_DisableTwoCycleTexturing();
@@ -879,8 +879,8 @@ void func_83401E64(void) {
     }
 }
 
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern s32 Texture_Draw(s32, s32, s32, s32, s32);
 extern void func_80025B54(u8);
 
 // Records copied wholesale by the stage setup cases below: D_83404848 gets
@@ -955,13 +955,13 @@ void func_834022F8(void) {
         gDPSetPrimColor(D_800D0510++, 0, 0, 0xFF, 0xFF, 0xFF, STATE58(0xF));
         gDPSetRenderMode(D_800D0510++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
         gDPSetCombine(D_800D0510++, 0xFFB3FF, 0xFF64FE7F);
-        tex = func_8004C990(0xF9, 0);
+        tex = ResourceManager_GetTexture(0xF9, 0);
         sy = ROUND_DIFF58((f32)(D_83404848.unk00[i + 4] + 0x34), 52.0f * D_83403F3C);
         sx = ROUND_DIFF58((f32)(D_83404848.unk00[i] + 0x68), 104.0f * D_83403F3C);
         x2 = D_83403F2C[0] + (D_83403F2C[0] - sx) * D_83404848.unk00[i + 8];
         y2 = D_83403F2C[1] + (D_83403F2C[1] - sy) * D_83404848.unk00[i + 12];
-        func_8004D19C(sx, sy, tex, 0, 0);
-        func_8004D19C(x2, y2, tex, 0, 0);
+        Texture_Draw(sx, sy, tex, 0, 0);
+        Texture_Draw(x2, y2, tex, 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
     }
     if (count == 1) {
@@ -999,8 +999,8 @@ void func_834022F8(void) {
         gDPSetEnvColor(D_800D0510++, 0, 0xFF, 0xFF, 0xFF);
         gDPSetRenderMode(D_800D0510++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
         gDPSetCombine(D_800D0510++, 0x309661, 0x552EFF7F);
-        tex = func_8004C990(0xF8, 0);
-        func_8004D19C(0x43, 0x43, tex, 0, 0);
+        tex = ResourceManager_GetTexture(0xF8, 0);
+        Texture_Draw(0x43, 0x43, tex, 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
     }
 }
@@ -1407,11 +1407,11 @@ void func_80008514(s32);                        /* extern */
 void func_80008574(void);                       /* extern */
 s32 Font_Init(s32, s32);                    /* extern */
 s32 func_80047610(void);                        /* extern */
-s32 func_8004C09C(s32);                         /* extern */
+s32 ResourceManager_Init(s32);                         /* extern */
 s32 func_8004C398(void);                        /* extern */
 s32 func_8004C4B0(s32);                         /* extern */
-s32 func_8004C8C0(s32);                         /* extern */
-s32 func_8004D690(s32);                         /* extern */
+s32 ResourceManager_LoadTextureFile(s32);                         /* extern */
+s32 ResourceManager_LoadImage(s32);                         /* extern */
 void func_80051D64(s32, s32);                   /* extern */
 void func_8005487C(void *);                     /* extern */
 void func_800548C4(void *);                     /* extern */
@@ -1444,16 +1444,16 @@ s32 func_83403560(s32 arg0, s16 *arg1) {
     main_pool_push_state(0x504D5052);
     Gfx_InitDisplayListBuffers(0x20000, 0);
     sp4C = func_800082E0(0, 1, 2, 1, 2, 1);
-    func_8004C09C(0x127);
-    D_83404244 = func_8004D690(0x18);
+    ResourceManager_Init(0x127);
+    D_83404244 = ResourceManager_LoadImage(0x18);
     func_8004C4B0(0);
     func_8004C4B0(0x14);
-    func_8004C8C0(0x164);
-    func_8004C8C0(0x102);
-    func_8004C8C0(0x101);
-    func_8004C8C0(0x4E);
-    func_8004C8C0(0xF9);
-    func_8004C8C0(0xF8);
+    ResourceManager_LoadTextureFile(0x164);
+    ResourceManager_LoadTextureFile(0x102);
+    ResourceManager_LoadTextureFile(0x101);
+    ResourceManager_LoadTextureFile(0x4E);
+    ResourceManager_LoadTextureFile(0xF9);
+    ResourceManager_LoadTextureFile(0xF8);
     Font_Init(0x13, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_83400B98();

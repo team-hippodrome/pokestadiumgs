@@ -183,17 +183,17 @@ void func_881033FC(void) {
     Font_ResetDrawState();
     Font_SetActive(8, 1);
     if (((State *)D_88104E90)->d0 != 0) {
-        func_80049064(0x13F, 0xCB, 1, (s32)func_8004C874(0x1E, 0x1B));
+        func_80049064(0x13F, 0xCB, 1, (s32)Text_GetString(0x1E, 0x1B));
         Font_DrawQueuedItems();
         return;
     }
     if (((State *)D_88104E90)->c8 != 0) {
-        sp34 = (Text_CountLines((s32)func_8004C874(0x1E, 0x14)) * 0x1A) - 6;
+        sp34 = (Text_CountLines((s32)Text_GetString(0x1E, 0x14)) * 0x1A) - 6;
         Font_SetLineHeight(0x1A);
         func_8004C54C(0x2A, (s32)func_800635E0(D_88104E90->unk_C7));
         func_8004C54C(0x4A, ((TableState *)D_88104E90)->entries[D_88104E90->unk_2C]);
         func_80049064(0x13F, 0xD5 - (sp34 >> 1), 1,
-                       (s32)func_8004C8A0(sp38.data, 0x100, 0x1E, 0x14));
+                       (s32)Text_FormatString(sp38.data, 0x100, 0x1E, 0x14));
         Font_DrawQueuedItems();
         return;
     }
@@ -225,11 +225,11 @@ s32 func_881035C0(u8 arg0) {
     D_88104E90 = Util_Malloc(212);
     *((u8 *)D_88104E90 + 199) = arg0;
     func_8004C54C(42, (s32)func_800635E0(arg0));
-    func_8004C8A0((u8 *)D_88104E90 + 56, 64, 30, 16);
-    D_88104E90->unk_B8 = func_8004C874(30, 17);
+    Text_FormatString((u8 *)D_88104E90 + 56, 64, 30, 16);
+    D_88104E90->unk_B8 = Text_GetString(30, 17);
     func_8004C54C(21, (s32)D_8800686D);
-    D_88104E90->unk_BC = func_8004C8A0((u8 *)D_88104E90 + 120, 64, 30, 18);
-    D_88104E90->unk_C0 = func_8004C874(30, 19);
+    D_88104E90->unk_BC = Text_FormatString((u8 *)D_88104E90 + 120, 64, 30, 18);
+    D_88104E90->unk_C0 = Text_GetString(30, 19);
     mask.flags = (u8 *)D_88104E90 + 196;
     _bzero(mask.flags, 3);
     for (i = 0; i < 3; i++) {

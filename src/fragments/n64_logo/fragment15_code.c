@@ -10,10 +10,10 @@ void func_83F00020(void) {
 
 extern void func_800088DC(void);
 extern void func_80008648(void);
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern s32 Texture_Draw(s32, s32, s32, s32, s32);
 void func_83F0002C(void) {
-    u16 *image = (u16 *)func_8004C990(0xED, 0);
+    u16 *image = (u16 *)ResourceManager_GetTexture(0xED, 0);
 
     func_800088DC();
     GfxImage_FillCurrent(&D_800D0510, 1);
@@ -23,7 +23,7 @@ void func_83F0002C(void) {
 
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
-        func_8004D19C(x, y, (s32)image, 0, 0);
+        Texture_Draw(x, y, (s32)image, 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
     }
     func_80008648();
@@ -119,9 +119,9 @@ M2C_UNK func_80008514(s32);                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
 M2C_UNK Font_Init(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80047610();                            /* extern */
-M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
+M2C_UNK ResourceManager_Init(M2C_UNK);                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
-M2C_UNK func_8004C8C0(M2C_UNK);                     /* extern */
+M2C_UNK ResourceManager_LoadTextureFile(M2C_UNK);                     /* extern */
 M2C_UNK main_pool_pop_state(M2C_UNK);               /* extern */
 M2C_UNK main_pool_push_state(M2C_UNK);              /* extern */
 extern M2C_UNK D_1000000;
@@ -134,8 +134,8 @@ s32 func_83F002F4(s32 arg0, M2C_UNK arg1) {
     main_pool_push_state(0x4C475657);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
-    func_8004C09C(3);
-    func_8004C8C0(0xED);
+    ResourceManager_Init(3);
+    ResourceManager_LoadTextureFile(0xED);
     Font_Init(0x18, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_83F00020();

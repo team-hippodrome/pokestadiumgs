@@ -46,7 +46,7 @@ typedef struct { u16 h[7]; } Hdr14_8AF09CF4; extern Hdr14_8AF09CF4 D_8AF2D258; e
 
 void func_8004C54C(s32, s32);
 s32 func_8004C594(s32, s32);
-void *func_8004C874(s32, s32);
+void *Text_GetString(s32, s32);
 void func_8AC02C80(s32, s32, s32, s32 *);
 void func_8AC05E40(s32, s32, s32 *);
 void func_8AC05ED4(s32, s32, s32 *);
@@ -116,12 +116,12 @@ void func_8AF09CF4(void) {
     }
     switch (D_8AF2CB80) {
     case 0:
-        func_8004C54C(0x3D, func_8004C874(0x3B, D_8AF2C9E0 + 0x12));
+        func_8004C54C(0x3D, Text_GetString(0x3B, D_8AF2C9E0 + 0x12));
         *(s16 *)((u8 *)title + 0x32) = 0xC4;
         sel = func_8AF01718(D_8AF2BA90[0], D_8AF2C9E0);
         break;
     case 1:
-        func_8004C54C(0x3D, func_8004C874(0xC, D_8AF263C4[D_8AF2C9E2]));
+        func_8004C54C(0x3D, Text_GetString(0xC, D_8AF263C4[D_8AF2C9E2]));
         *(s16 *)((u8 *)title + 0x32) = 0xC3;
         sel = func_8AF01718(&D_8AF2BAD0, D_8AF2C9E2);
         break;

@@ -102,7 +102,7 @@ s32 AreaSelect_InitCursorModel(void *arg0) {
         rec->unk_20 = 0;
         rec->unk_22 = 0;
     }
-    *(s32 *)((u8 *)arg0 + 0x16C) = func_8004C990(sCursorTextureIds[idx][0], sCursorTextureIds[idx][1]);
+    *(s32 *)((u8 *)arg0 + 0x16C) = ResourceManager_GetTexture(sCursorTextureIds[idx][0], sCursorTextureIds[idx][1]);
 }
 
 // Moves the menu selection (sCursorState.unk_08) in direction arg0 and starts the
@@ -563,7 +563,7 @@ void AreaSelect_DrawCursorShadowSprite(s32 texture) {
     width = ((AreaSelectTextureHeader *)texture)->width;
     remaining_height = ((AreaSelectTextureHeader *)texture)->height;
     y = remaining_height / 2;
-    image = func_8004CA60((u8 *)texture);
+    image = Texture_GetData((u8 *)texture);
     if (vertices != NULL) {
         fade = 1.0f - (f32)(320 - sCursorPosY) / 200.0f;
         if (fade < 0.001f) {
@@ -638,7 +638,7 @@ void AreaSelect_DrawCursorSprite(s32 texture) {
     width = ((AreaSelectTextureHeader *)texture)->width;
     remaining_height = ((AreaSelectTextureHeader *)texture)->height;
     y = remaining_height / 2;
-    image = func_8004CA60((u8 *)texture);
+    image = Texture_GetData((u8 *)texture);
     if (vertices != NULL) {
         fade = 1.0f - (f32)(320 - sCursorPosY) / 360.0f;
         if (fade < 0.001f) {

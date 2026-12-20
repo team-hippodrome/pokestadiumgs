@@ -427,7 +427,7 @@ void SceneModel_InitPlayers(void) {
 #include "3280.h"
 #include "4CC20.h"
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
-extern s32 func_8004E018(void *, s32, s32, ColorAdjustment);
+extern s32 ModelLibrary_BuildTintedModel(void *, s32, s32, ColorAdjustment);
 extern s32 func_8004DFEC(void *, s32, ColorAdjustment);
 extern void func_87F024F4(void *, void *, s32);
 
@@ -442,15 +442,15 @@ void func_86206508(void) {
     for (i = 0; i < 4; i++) {
         switch ((*(u8 **)(*(u8 **)(SCENE + 0xF4) + i * 0x6C0 + 0xC))[4]) {
             case 0xA2:
-                func_8004DDF4(0x8E);
+                ModelLibrary_Load(0x8E);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 for (j = 0; j < 2; j++) {
-                    ((s32 (*)[2])(SCENE + 0x14C))[i][j] = func_8004E018(pool, 0x8E, j, func_87F0AD50(*(s32 *)(SCENE + 0xF4), 3, i));
+                    ((s32 (*)[2])(SCENE + 0x14C))[i][j] = ModelLibrary_BuildTintedModel(pool, 0x8E, j, func_87F0AD50(*(s32 *)(SCENE + 0xF4), 3, i));
                 }
                 MainPool_FinalizeAllocation(pool);
                 break;
             case 0xCB:
-                func_8004DDF4(0xDF);
+                ModelLibrary_Load(0xDF);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 ((s32 (*)[2])(SCENE + 0x14C))[i][0] = func_8004DFEC(pool, 0xDF, func_87F0AD50(*(s32 *)(SCENE + 0xF4), 3, i));
                 ((s32 (*)[2])(SCENE + 0x14C))[i][1] = ((s32 (*)[2])(SCENE + 0x14C))[i][0];

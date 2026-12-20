@@ -57,7 +57,7 @@ void func_87E0AAE4(s32 arg0, s32 arg1) {
 }
 
 void func_87E0AB9C(void) {
-    func_8004C8C0(425);
+    ResourceManager_LoadTextureFile(425);
 }
 
 void func_87E0ABBC(u8 *arg0) {
@@ -316,7 +316,7 @@ void func_87E0B2CC(void *arg0) {
     gDPSetTextureFilter(D_800D0510++, G_TF_POINT);
     gDPSetRenderMode(D_800D0510++, 0, 0x0F0A7008);
     gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF279);
-    func_8004D19C(0, 0, func_8004C990(425, 0), 0, 0);
+    Texture_Draw(0, 0, ResourceManager_GetTexture(425, 0), 0, 0);
     var_v1 = *(*(s32 **)((u8 *)temp_s2 + 8));
     if (var_v1 < *(s32 *)((u8 *)temp_s2 + 0x10)) {
         if (temp_fs0 >= 0.0f) {
@@ -324,7 +324,7 @@ void func_87E0B2CC(void *arg0) {
         } else {
             var_s0 = (s32)(temp_fs0 - 0.5f);
         }
-        func_8004D19C(96, var_s0 + 6, func_8004C990(425, 2), 0, 0);
+        Texture_Draw(96, var_s0 + 6, ResourceManager_GetTexture(425, 2), 0, 0);
         var_v1 = *(*(s32 **)((u8 *)temp_s2 + 8));
     }
     if (*(s32 *)((u8 *)temp_s2 + 0xC) < var_v1) {
@@ -334,7 +334,7 @@ void func_87E0B2CC(void *arg0) {
         } else {
             var_s0_2 = (s32)(fv0 - 0.5f);
         }
-        func_8004D19C(96, var_s0_2 + 51, func_8004C990(425, 1), 0, 0);
+        Texture_Draw(96, var_s0_2 + 51, ResourceManager_GetTexture(425, 1), 0, 0);
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
     fv0 = *(f32 *)((u8 *)temp_s2 + 0x14);

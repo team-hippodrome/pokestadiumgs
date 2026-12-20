@@ -186,7 +186,7 @@ extern s32 func_80054E48(s32);
 extern void func_84302148(void *, u8, s32);
 extern void _bzero(void *, s32);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
-extern void *func_8004C874(s32, s32);
+extern void *Text_GetString(s32, s32);
 // Refresh names and metadata; unassigned parties also receive scaled stat experience.
 void RecordSelection_InitializePartyRecords(u8 *context, s32 enabled, s32 suppress_unassigned_flag, s32 profile, s32 update_history) {
     s32 side;
@@ -236,7 +236,7 @@ void RecordSelection_InitializePartyRecords(u8 *context, s32 enabled, s32 suppre
                     if (entry->species > 0 && entry->species < 254) {
                         name = (s8 *)entry + 52;
                         _bzero(name, 12);
-                        HAL_Strcpy(name, func_8004C874(text_table, entry->species - 1));
+                        HAL_Strcpy(name, Text_GetString(text_table, entry->species - 1));
                     }
                     if (unassigned != 0) {
                         switch (profile) {
@@ -374,7 +374,7 @@ void RecordText_CopyUnassignedEntries(void *arg0) {
         inner = 0;
         if (*record == -1) {
             do {
-                result = (s8 *)func_8004C874(table[3] + 76, inner + 33);
+                result = (s8 *)Text_GetString(table[3] + 76, inner + 33);
                 if (result != 0 && *result != 0) {
                     _bcopy(result, ((RecordTextGridState *)records)->groups[outer][inner].text, 12);
                 }
@@ -403,12 +403,12 @@ void RecordNames_LoadFourSlots(u8 *context, s32 override_names) {
         owner = state;
         do {
             if (*owner >= 0 && override_names) {
-                name = func_8004C874(42, 87);
+                name = Text_GetString(42, 87);
                 if (name != 0) {
                     _bcopy(name, (u8 *)state + index * 12 + 2256, 12);
                 }
             } else if (*owner == -1) {
-                name = func_8004C874(42, entry[1] - 1);
+                name = Text_GetString(42, entry[1] - 1);
                 if (name != 0) {
                     _bcopy(name, (u8 *)state + index * 12 + 2256, 12);
                 }
@@ -420,7 +420,7 @@ void RecordNames_LoadFourSlots(u8 *context, s32 override_names) {
 }
 
 extern s32 func_8004C594(s32, s32);
-extern void *func_8004C8A0(void *, s32, s32, s32);
+extern void *Text_FormatString(void *, s32, s32, s32);
 void RecordNames_FormatTwoSlots(u8 *context) {
     s32 index;
     s32 selection;
@@ -441,9 +441,9 @@ void RecordNames_FormatTwoSlots(u8 *context) {
         if (*(s16 *)(slot_context + 176) < 2) {
             if (descriptor[2] >= 0) {
                 func_8004C594(1, descriptor[2] + 1);
-                func_8004C8A0((u8 *)state + index * 12 + 2256, 12, 18, 29);
+                Text_FormatString((u8 *)state + index * 12 + 2256, 12, 18, 29);
             } else {
-                name = func_8004C874(42, record[1] - 1);
+                name = Text_GetString(42, record[1] - 1);
                 if (name != 0) {
                     _bcopy(name, (u8 *)state + index * 12 + 2256, 12);
                 }
@@ -451,7 +451,7 @@ void RecordNames_FormatTwoSlots(u8 *context) {
         } else {
             func_8004C594(1, descriptor[2] + 1);
             func_8004C594(2, descriptor[3] + 1);
-            func_8004C8A0((u8 *)state + index * 12 + 2256, 12, 18, 28);
+            Text_FormatString((u8 *)state + index * 12 + 2256, 12, 18, 28);
         }
         index++;
         slot_context += 1064;
@@ -491,7 +491,7 @@ void RecordNames_LoadTwoSlots(u8 *context) {
             break;
         }
         if (row != 0) {
-            name = func_8004C874(42, row[1] - 1);
+            name = Text_GetString(42, row[1] - 1);
         }
         if (name != 0) {
             _bcopy(name, (u8 *)state + index * 12 + 2256, 12);
@@ -532,7 +532,7 @@ void RecordNames_LoadSelectedOrDefaultSlots(u8 *context) {
             break;
         }
         if (row != 0) {
-            name = func_8004C874(42, row[1] - 1);
+            name = Text_GetString(42, row[1] - 1);
         }
         if (name != 0) {
             _bcopy(name, (u8 *)state + index * 12 + 2256, 12);
@@ -561,7 +561,7 @@ void RecordText_SelectAndMeasure(void *context, u8 records[][152]) {
         } else {
             text_id = D_82615348[(u32)guRandom() % 3];
         }
-        resource = func_8004C874(record[3] + 76, text_id);
+        resource = Text_GetString(record[3] + 76, text_id);
         if (resource != 0) {
             *(s16 *)(cursor + 56) = text_id;
             dimensions = (u8 *)context + index * 4;
@@ -978,7 +978,7 @@ void RecordNames_LoadUnassignedFourSlots(u8 *context) {
     record = ((u8 (*)[152])base)[((s16 *)context)[selection + 12]] + 4;
     do {
         if (*cursor == -1) {
-            name = func_8004C874(42, record[1] - 1);
+            name = Text_GetString(42, record[1] - 1);
             if (name != 0) {
                 _bcopy(name, (u8 *)state + index * 12 + 2256, 12);
             }
@@ -1020,7 +1020,7 @@ void RecordNames_LoadTwoSlotsOptionalDefaults(u8 *context, s32 use_defaults) {
             break;
         }
         if (row != 0) {
-            name = func_8004C874(42, row[1] - 1);
+            name = Text_GetString(42, row[1] - 1);
         }
         if (name != 0) {
             _bcopy(name, (u8 *)state + index * 12 + 2256, 12);
@@ -1061,7 +1061,7 @@ void RecordNames_LoadSelectedOrDefaultPair(u8 *context) {
             break;
         }
         if (row != 0) {
-            name = func_8004C874(42, row[1] - 1);
+            name = Text_GetString(42, row[1] - 1);
         }
         if (name != 0) {
             _bcopy(name, (u8 *)state + index * 12 + 2256, 12);
@@ -1110,7 +1110,7 @@ void func_82602E14(void *arg0) {
         } else {
             selection = D_82615378[guRandom() % 3U];
         }
-        resource = func_8004C874(record[3] + 0x4C, selection);
+        resource = Text_GetString(record[3] + 0x4C, selection);
         if (resource != 0) {
             *(s16 *)((u8 *)arg0 + 0x38 + i * 2) = selection;
             Text_GetFaceTagArgs(&width, &height, resource);

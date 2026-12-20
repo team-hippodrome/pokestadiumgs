@@ -23,8 +23,8 @@ void func_82000DE0(void) {
 
 extern s32 D_82001EB4;
 extern void *BinArchive_Open(s32, s32, s32, s32);
-extern s32 func_8004DC6C(s32, s16 *);
-extern s32 func_8004DCFC(s32, s32);
+extern s32 UiScript_Load(s32, s16 *);
+extern s32 UiScript_CheckResources(s32, s32);
 extern s32 func_8004E308(s32, s32 (*)(s32, u8 *), s32);
 
 // Fragment 16 (title screen) setup. Resets the menu state words, sets the
@@ -55,10 +55,10 @@ void func_82000DE8(void) {
     D_82001EBC = D_82001EBE;
     D_82001EC0 = 0x170;
     D_82001CD0 = NULL;
-    temp_v0 = func_8004DC6C(0xA1, &D_82001EBE);
+    temp_v0 = UiScript_Load(0xA1, &D_82001EBE);
     if (temp_v0 != 0) {
         sp20 = temp_v0;
-        func_8004DCFC(temp_v0, 0);
+        UiScript_CheckResources(temp_v0, 0);
         temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
         sp1C = temp_v0_2;
         D_82001CD0 = func_8004EB58(temp_v0_2, sp20);
@@ -119,7 +119,7 @@ void Fragment16_DrawSelectionList(void) {
         } else {
             func_8004972C(255, 255, 255, 255);
         }
-        Font_Printf(120, y, func_8004C874(0x42, *entry));
+        Font_Printf(120, y, Text_GetString(0x42, *entry));
     }
     Font_DrawQueuedItems();
 }
@@ -129,7 +129,7 @@ void Fragment16_DrawSelectionPopup(void) {
     char buffer[0x80];
     s32 width;
 
-    name = func_8004C874(0x16, D_82001EB0 + 1);
+    name = Text_GetString(0x16, D_82001EB0 + 1);
     {
         Color_RGB8 top = D_82001CF8;
         Color_RGB8 bottom = D_82001CFC;
@@ -174,7 +174,7 @@ void func_82001344(void) {
     if (func_800061EC() != 0) {
         return;
     }
-    text = func_8004C874(0x16, 0);
+    text = Text_GetString(0x16, 0);
     w = Font_MeasureTextExtent(0x10, 0, text);
     x = sTickerX;
     flag = 0;
@@ -447,11 +447,11 @@ s32 fragment16_main(s32 arg0, s32 arg1) {
     func_8005487C(D_82001ED0);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     context = (s32)StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_8004C09C(0x107);
+    ResourceManager_Init(0x107);
     func_8004C4B0(0x16);
     func_8004C4B0(0x41);
     func_8004C4B0(0x42);
-    func_8004C8C0(0x13D);
+    ResourceManager_LoadTextureFile(0x13D);
     Font_Init(0x18, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_82000DE8();

@@ -36,7 +36,7 @@ extern u8 func_88903B00[];
 extern void LabPC_OpenMessageDialog(s8 *title, s16 x, s16 y, s32 style, u8 red, u8 green, u8 blue, u8 delay,
                                     u8 kind, s32 *done, s32 *cancel, s32 *extra, void (*callback)(void));
 extern void func_8004C54C(s32, void *);
-extern s8 *func_8004C8A0(void *, s32, s32, s32);
+extern s8 *Text_FormatString(void *, s32, s32, s32);
 extern void func_88002720(void *, u16, void *);
 extern void func_8821B980(u16, s32);
 extern s32 func_8821C0B0(void);
@@ -88,7 +88,7 @@ void func_8822128C(void) {
                 case 5:
                     if (D_882345F4[9] != 0) {
                         func_8004C54C(24, func_800635E0(D_882345F4[9]));
-                        LabPC_OpenMessageDialog(func_8004C8A0((u8 *)D_88234820 + 0xA5, 128, 37, 102), 380, 287,
+                        LabPC_OpenMessageDialog(Text_FormatString((u8 *)D_88234820 + 0xA5, 128, 37, 102), 380, 287,
                                                 4, 255, 170, 140, 2, 1, (s32 *)(*(u8 **)D_88234820 + 0x2C), NULL,
                                                 (s32 *)func_88903B00, D_88000E4C);
                     } else {
@@ -126,7 +126,7 @@ void func_8822157C(void) {
 /* mkdraft:func_882215A8 begin */
 extern void *Util_Malloc(s32 arg0);
 extern void _bzero(void *, s32);
-extern void *func_8004C874(s32 arg0, s32 arg1);
+extern void *Text_GetString(s32 arg0, s32 arg1);
 extern s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s16, void *);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern s32 func_8821B7E4(u8 arg0);
@@ -154,7 +154,7 @@ void func_882215A8(u8 arg0, s16 arg1) {
             a3 = 0x19;
         }
     }
-    D_88234820->unk_38 = func_8004C8A0(((u8 *)D_88234820) + 0x65, 0x40, 0x25, a3);
+    D_88234820->unk_38 = Text_FormatString(((u8 *)D_88234820) + 0x65, 0x40, 0x25, a3);
 
     if (((D_882345F4[0x26] & 1) != 0) || (D_882345F4[8] == 0xFC)) {
         a3 = 0x1B;
@@ -167,10 +167,10 @@ void func_882215A8(u8 arg0, s16 arg1) {
             a3 = 0x1B;
         }
     }
-    D_88234820->unk_3C = func_8004C874(0x25, a3);
+    D_88234820->unk_3C = Text_GetString(0x25, a3);
 
     for (i = 2; i < 9; i++) {
-        *((s32 *)((((u8 *)D_88234820) + 0x38) + (i * 4))) = func_8004C874(0x25, i + 0x1B);
+        *((s32 *)((((u8 *)D_88234820) + 0x38) + (i * 4))) = Text_GetString(0x25, i + 0x1B);
     }
 
     state.flags = ((u8 *)D_88234820) + 0x5C;

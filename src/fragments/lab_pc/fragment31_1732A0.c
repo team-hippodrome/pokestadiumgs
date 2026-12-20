@@ -52,8 +52,8 @@ void func_88200180(u8 arg0) {
 }
 
 /* mkdraft:func_882001E8 begin */
-extern void func_8004D19C(s32, s32, s32, s32, s32);
-extern void func_8004D1FC(u8 *);
+extern void Texture_Draw(s32, s32, s32, s32, s32);
+extern void Texture_LoadBlock(u8 *);
 extern u8 *D_8823457C;
 
 
@@ -63,7 +63,7 @@ void func_882001E8(void) {
     s32 var_s3;
 
     gSPDisplayList(D_800D0510++, D_88233718);
-    func_8004D1FC(D_8823457C);
+    Texture_LoadBlock(D_8823457C);
 
     var_s3 = 0;
     var_s2 = 0;
@@ -82,7 +82,7 @@ void func_882001E8(void) {
         var_s2 += 0x40;
         var_s3 += 1;
     } while (var_s2 != 0x200);
-    func_8004D19C(0x1A0, 0x20, D_88234580, 0, 0);
+    Texture_Draw(0x1A0, 0x20, D_88234580, 0, 0);
 }
 /* mkdraft:func_882001E8 end */
 

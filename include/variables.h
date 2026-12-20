@@ -1608,7 +1608,7 @@ extern s32 D_8291B858;
 extern s16 D_8291B862;
 extern s32 D_8291B864;
 /* Hall of Fame scene (fragment 67; scene observed at runtime in the Diaulos PC port): geo root rendered by Geo_RenderRootNode, model blob of
- * archive-8 file 166, and the texture func_8004C990(0xC1, 0) returns for func_8004D19C. */
+ * archive-8 file 166, and the texture ResourceManager_GetTexture(0xC1, 0) returns for Texture_Draw. */
 extern s32 sHofRoot;
 extern s32 sHofModelBlob;
 extern s32 sHofTexture;
@@ -4815,7 +4815,7 @@ extern u8 D_8AE0A0B8;
 extern s32 D_8AE0A158;
 extern s16 D_8AE0A15C;
 extern s16 D_8AE0A15E;
-// 0xC80-byte buffer func_8004D878 fills with the Pokemon image for id D_8AE0A15E.
+// 0xC80-byte buffer Icon_LoadForPokemon fills with the Pokemon image for id D_8AE0A15E.
 extern s32 sMonTextures;
 extern u8 D_8AF00000[];
 extern s16 D_8AF263C4[];

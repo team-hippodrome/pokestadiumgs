@@ -67,13 +67,13 @@ u32 D_83503C24[] = {
 void func_83500020(s32 arg0, s32 arg1) {
     s32 pad[2];
     if (arg0 == 0) {
-        D_835040DC = func_8004C990(0x136, 0);
+        D_835040DC = ResourceManager_GetTexture(0x136, 0);
     }
     if (arg0 == 5) {
         gDPPipeSync(D_800D0510++);
         gDPSetPrimColor(D_800D0510++, 0, 0, 0, 0, 0, 0x80);
         gDPSetCombine(D_800D0510++, 0xFFB3FF, 0xFFFCFE38);
-        gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)D_835040DC));
+        gSPSegment(D_800D0510++, 0xF, Texture_GetData((u8 *)D_835040DC));
         gSPDisplayList(D_800D0510++, D_835040D8);
         GeoRender_ApplyMaterialState();
     }
@@ -211,10 +211,10 @@ void func_83500708(void) {
     u8 *image;
 
     gSPDisplayList(D_800D0510++, D_80094E38);
-    texture = func_8004C990(0x44, 2);
+    texture = ResourceManager_GetTexture(0x44, 2);
     y = (s32) ((233.0f - 24.0f * D_83503BE8) + ((233.0f > 24.0f * D_83503BE8) ? 0.5f : -0.5f));
     for (i = 0; i != 0x5A00; i += 0xF00) {
-        image = func_8004CA60((u8 *) texture);
+        image = Texture_GetData((u8 *) texture);
         gDPPipeSync(D_800D0510++);
         { Gfx *_g = D_800D0510++; _g->words.w0 = 0xE200001C; _g->words.w1 = 0x504240; }
         { Gfx *_g = D_800D0510++; _g->words.w0 = 0xFA000000; _g->words.w1 = -1U; }
@@ -259,11 +259,11 @@ void func_83500C14(void) {
 
     gSPDisplayList(D_800D0510++, D_80094E38);
     if (D_83503E84 == 0) {
-        archive = func_8004C990(68, 0);
+        archive = ResourceManager_GetTexture(68, 0);
     } else {
-        archive = func_8004C990(68, 1);
+        archive = ResourceManager_GetTexture(68, 1);
     }
-    texBase = func_8004CA60((u8 *)archive);
+    texBase = Texture_GetData((u8 *)archive);
     gDPPipeSync(D_800D0510++);
     gDPSetRenderMode(D_800D0510++, 0x504240, 0);
     gDPSetPrimColor(D_800D0510++, 0, 0, 255, 255, 255, 255);
@@ -312,7 +312,7 @@ void func_83500C14(void) {
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 
 // Draws eight 0xB00-byte pages of the texture strip from asset (68, 3): for
-// each page it loads the data with func_8004CA60(func_8004C990(68, 3)),
+// each page it loads the data with Texture_GetData(ResourceManager_GetTexture(68, 3)),
 // uploads it into G_TX_LOADTILE, describes a 176x8 tile at G_TX_RENDERTILE,
 // and draws it twice through GfxRect_DrawTextured (prim alpha 80, then 255).
 // D_83503AE8 supplies the first row's y (minus 2); D_83503BE8 scales the
@@ -329,9 +329,9 @@ void func_835012C8(void) {
     s32 pad;
 
     gSPDisplayList(D_800D0510++, D_80094E38);
-    archive = func_8004C990(68, 3);
+    archive = ResourceManager_GetTexture(68, 3);
     y = D_83503AE8 - 2;
-    texBase = func_8004CA60((u8 *)archive);
+    texBase = Texture_GetData((u8 *)archive);
     gDPPipeSync(D_800D0510++);
     gDPSetRenderMode(D_800D0510++, 0x504240, 0);
     gDPSetPrimColor(D_800D0510++, 0, 0, 255, 255, 255, 255);
@@ -382,8 +382,8 @@ void func_8350182C(void) {
         D_835040E0 = 0.0f;
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
-    archive = func_8004C990(0x44, 4);
-    texBase = func_8004CA60((u8 *)archive);
+    archive = ResourceManager_GetTexture(0x44, 4);
+    texBase = Texture_GetData((u8 *)archive);
     gDPSetRenderMode(D_800D0510++, 0x504240, 0);
     gDPSetPrimColor(D_800D0510++, 0, 0, 255, 255, 255, 255);
     gDPSetCombine(D_800D0510++, 0xFCFF97FF, 0xFF2CFE7F);
@@ -472,7 +472,7 @@ void func_83501DC0(void) {
     s32 y;
 
     gSPDisplayList(D_800D0510++, D_80094E38);
-    func_8004C990(0x136, 0);
+    ResourceManager_GetTexture(0x136, 0);
     cnt = 0;
     if (BA8(0x14, s32) == 0) {
         BA8(0x20, s32) = 0;
@@ -482,7 +482,7 @@ void func_83501DC0(void) {
             gDPSetPrimColor(D_800D0510++, 0, 0, 255, 255, 255, BA8(0x1C, s32));
             gDPSetRenderMode(D_800D0510++, 0x504240, 0);
             gDPSetCombine(D_800D0510++, 0xFCFFB3FF, 0xFF64FE7F);
-            func_8004D19C(sPos[0], sPos[1], func_8004C990(0x136, 0), 0, 0);
+            Texture_Draw(sPos[0], sPos[1], ResourceManager_GetTexture(0x136, 0), 0, 0);
         }
         idx = sStartIdx;
         BA8(0x18, s32)++;
@@ -555,7 +555,7 @@ void func_83501DC0(void) {
                 }
                 if (D_83503BC4 < limit) {
                     for (i = 0; i < 11; i++) {
-                        tex = func_8004CA60((u8 *)func_8004C990(0x136, 0));
+                        tex = Texture_GetData((u8 *)ResourceManager_GetTexture(0x136, 0));
                         gDPPipeSync(D_800D0510++);
                         gDPSetTextureImage(D_800D0510++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, (u8 *)tex + i * 0xF00);
                         gDPSetTile(D_800D0510++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, 0, 0, 0, 0, 0, 0);
@@ -624,7 +624,7 @@ void func_83501DC0(void) {
         }
         y = (s32)((184.0f - 55.0f * scale) + ((184.0f > 55.0f * scale) ? 0.5f : -0.5f));
         for (i = 0; i < 11; i++) {
-            tex = func_8004CA60((u8 *)func_8004C990(0x136, 0));
+            tex = Texture_GetData((u8 *)ResourceManager_GetTexture(0x136, 0));
             gDPPipeSync(D_800D0510++);
             gDPSetTextureImage(D_800D0510++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, (u8 *)tex + i * 0xF00);
             gDPSetTile(D_800D0510++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, 0, 0, 0, 0, 0, 0);
@@ -696,15 +696,15 @@ void func_83502BFC(void)
   switch (*((s32 *) (((u8 *) (&D_83503BA8)) + 4)))
   {
     case 0:
-      Font_PrintfAligned(0x140, 0x145, 1, "%s", func_8004C874(0x49, 0));
+      Font_PrintfAligned(0x140, 0x145, 1, "%s", Text_GetString(0x49, 0));
       break;
 
     case 1:
-      Font_PrintfAligned(0x140, 0x145, 1, "%s", func_8004C874(0x49, 1));
+      Font_PrintfAligned(0x140, 0x145, 1, "%s", Text_GetString(0x49, 1));
       break;
 
     case 2:
-      Font_PrintfAligned(0x140, 0x145, 1, "%s", func_8004C874(0x49, 2));
+      Font_PrintfAligned(0x140, 0x145, 1, "%s", Text_GetString(0x49, 2));
       break;
 
   }
@@ -743,9 +743,9 @@ void func_83502BFC(void)
     // FAKE: D_83503D34[4] and the words after it are the counter block; 0x10 is the offset
     // of D_83503D44, so this store targets D_83503D44. Naming that symbol directly lets IDO
     // hoist the address into a3 ahead of the divide (diff score 795); this spelling leaves the
-    // lui in the func_8004C990 delay slot as retail does.
+    // lui in the ResourceManager_GetTexture delay slot as retail does.
     ((s32 *) (((u8 *) (&D_83503D34)) + 0x10))[0] = timer;
-    func_8004D19C(D_83503D48, D_83503D4C, func_8004C990(0x35, val), 1, 0);
+    Texture_Draw(D_83503D48, D_83503D4C, ResourceManager_GetTexture(0x35, val), 1, 0);
   }
   gSPDisplayList(D_800D0510++, D_80094F50);
 }

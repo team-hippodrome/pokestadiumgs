@@ -69,7 +69,7 @@ void func_86600020(s32 arg0, s32 arg1) {
         gfx = D_800D0510++;
         gfx->words.w0 = 0xDB06003C;
         (*counter_ptr) = counter;
-        gfx->words.w1 = (u32)func_8004CA60((u8 *)func_8004C990(0xE1, counter));
+        gfx->words.w1 = (u32)Texture_GetData((u8 *)ResourceManager_GetTexture(0xE1, counter));
         gSPDisplayList(D_800D0510++, D_86606600);
         func_8003CD84();
     }
@@ -87,7 +87,7 @@ void func_86600160(s32 arg0, s32 arg1) {
         gDPSetPrimColor(D_800D0510++, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
         gDPSetCombine(D_800D0510++, 0x509BFF, 0x3FFDFE38);
         gSPSegment(D_800D0510++, 0xF,
-                   func_8004CA60((u8 *)func_8004C990(0xE0, D_8660731C)));
+                   Texture_GetData((u8 *)ResourceManager_GetTexture(0xE0, D_8660731C)));
         gSPDisplayList(D_800D0510++, D_86606560);
         GeoRender_ApplyMaterialState();
     }
@@ -1285,9 +1285,9 @@ void func_86602828(void) {
         func_87F0C650(&D_86607310);
         func_87F0C694(&D_86607310, 0x14);
     }
-    func_8004DDF4(0x38);
-    func_8004DDF4(0x39);
-    func_8004DDF4(0xBE);
+    ModelLibrary_Load(0x38);
+    ModelLibrary_Load(0x39);
+    ModelLibrary_Load(0xBE);
     pool = MainPool_AllocState(main_pool_get_available(), 0);
     D_866073DC = func_80040E80(pool, D_86606C08);
     D_866073E0 = func_80040E80(pool, D_86606D24);
@@ -1304,7 +1304,7 @@ void func_86602828(void) {
         } else {
             *(s32 *)(D_8660A990 + i * 0x58 + 0x50) = 0x6B;
         }
-        func_8004DDF4(*(s32 *)(D_8660A990 + i * 0x58 + 0x50));
+        ModelLibrary_Load(*(s32 *)(D_8660A990 + i * 0x58 + 0x50));
         pool = MainPool_AllocState(main_pool_get_available(), 0);
         ret = func_87F0AD50(D_86607230, 5, i);
         ((s32 *)D_866073E8)[i] = func_8004DFEC(pool, *(s32 *)(D_8660A990 + i * 0x58 + 0x50), ret);
@@ -1605,14 +1605,14 @@ void func_86603604(void) {
             g = D_800D0510++; g->words.w0 = _SHIFTL(G_SETCOMBINE, 24, 8) | _SHIFTL(0xFF97FF, 0, 24); g->words.w1 = (unsigned int)(0xFF2CFE7F);
             inv0 = 1024.0f / scale; \
             rec = D_8660A990 + i * 0x58; \
-            tex = (u8 *)func_8004C990(0x1B2, D_866066C4[F54REC(rec, 0x34)]); \
+            tex = (u8 *)ResourceManager_GetTexture(0x1B2, D_866066C4[F54REC(rec, 0x34)]); \
             off = (0.7 - (f64)scale) / 2; \
             ox = (s32)(off * 36.0); \
             oy = (s32)(off * 28.0); \
             inv0 = 1024.0f / scale; \
             inv1 = h / scale2;
             v = (s32)((0.7 - (f64)(f32)((f64)alpha * 0.02 + 0.7)) / 2 * 36.0); oy = (s32)((0.7 - (f64)(f32)((f64)alpha * 0.02 + 0.7)) / 2 * 28.0); val = 1024.0f / scale2; // FAKE
-            func_8004D1FC(tex);
+            Texture_LoadBlock(tex);
             GfxRect_DrawTextured((s16)(D_86606E4C[i][0] + D_86606E94[i][0] * alpha + ox),
                                  (s16)(D_86606E4C[i][1] + D_86606E94[i][1] * alpha + oy),
                                  (s16)(s32)((*(u16 *)tex * scale2) + (((*(u16 *)tex * scale2) > 0.0f) ? 0.5f : -0.5f)), (s16)(s32)((*(u16 *)(tex + 2) * scale2) + (((*(u16 *)(tex + 2) * scale2) > 0.0f) ? 0.5f : -0.5f)), 0, 0,
@@ -1625,13 +1625,13 @@ void func_86603604(void) {
                           D_86606E4C[i][1] + D_86606E94[i][1] * alpha + oy, scale, scale);
             if (D_8660680C == 0) {} else {
                 g = D_800D0510++; g->words.w0 = _SHIFTL(G_DL, 24, 8) | _SHIFTL(G_DL_PUSH, 16, 8) | _SHIFTL(0, 0, 16); g->words.w1 = (unsigned int)(D_80094E38);
-                tex = (u8 *)func_8004C990(0x19A, 0);
-                func_8004D19C(D_86606E6C[i][0] + D_86606808, D_86606E6C[i][1], (s32)tex, 0, 0);
+                tex = (u8 *)ResourceManager_GetTexture(0x19A, 0);
+                Texture_Draw(D_86606E6C[i][0] + D_86606808, D_86606E6C[i][1], (s32)tex, 0, 0);
                 GfxRect_DrawTextured((s16)(*(u16 *)tex + D_86606E6C[i][0] + D_86606808), (s16)D_86606E6C[i][1],
                                      (s16)(0x36 - D_86606808 * 2), *(s16 *)(tex + 2), (*(u16 *)tex - 1) << 5, 0,
                                      0, 0x400, 0);
                 if (i == 0) {} // FAKE
-                func_8004D150(*(u16 *)tex + D_86606E6C[i][0] - D_86606808 + 0x36, D_86606E6C[i][1], (s32)tex, 0, 1, 0);
+                Texture_DrawFlipped(*(u16 *)tex + D_86606E6C[i][0] - D_86606808 + 0x36, D_86606E6C[i][1], (s32)tex, 0, 1, 0);
                 if (D_86606808 >= 0) {
                     if (D_86606714 == 0) {
                         D_86606808--;
@@ -1661,15 +1661,15 @@ void func_86603604(void) {
                         val = 61.0f;
                     }
                     if (val != zero) {
-                        tex = (u8 *)func_8004C990(0x199, 0);
-                        func_8004D1FC(tex);
+                        tex = (u8 *)ResourceManager_GetTexture(0x199, 0);
+                        Texture_LoadBlock(tex);
                         inv0 = 256.0f / val;
                         GfxRect_DrawTextured((s16)(D_86606E6C[i][0] + 5), (s16)(D_86606E6C[i][1] + 3),
                                              (s16)(s32)(val + ((val > 0.0f) ? 0.5f : -0.5f)), *(s16 *)(tex + 2),
                                              0, 0, (s32)(inv0 + ((inv0 > 0.0f) ? 0.5f : -0.5f)), 0x400, 0);
                                              if (alpha == 0) {} // FAKE
-                        tex = (u8 *)func_8004C990(0x199, 1);
-                        func_8004D1FC(tex);
+                        tex = (u8 *)ResourceManager_GetTexture(0x199, 1);
+                        Texture_LoadBlock(tex);
                         g2 = D_800D0510++; g2->words.w0 = (_SHIFTL(G_SETPRIMCOLOR, 24, 8) | _SHIFTL(0, 8, 8) | _SHIFTL(0, 0, 8)); g2->words.w1 = (_SHIFTL(0xFF, 24, 8) | _SHIFTL(0xFF, 16, 8) | _SHIFTL(0xFF, 8, 8) | _SHIFTL(((10 - F54REC(rec, 0x54)) < 0 ? -(10 - F54REC(rec, 0x54)) : (10 - F54REC(rec, 0x54))) * 20, 0, 8));
                         g3 = D_800D0510++; g3->words.w0 = _SHIFTL(G_SETCOMBINE, 24, 8) | _SHIFTL(0xFFFFFF, 0, 24); g3->words.w1 = (unsigned int)(0xFFFCF67B);
                         inv1 = jitter * 0 + val;
@@ -2793,13 +2793,13 @@ s32 fragment54_main(s32 arg0, void *arg1) {
     main_pool_push_state(0x4D523032);
     Gfx_InitDisplayListBuffers(0x20000, 0);
     sp24 = StageContext_Allocate(0, 1, 3, 1, 2, 1);
-    func_8004C09C(0x123);
+    ResourceManager_Init(0x123);
     func_87F06EAC(0x6A, &D_86607320, D_86607230);
-    func_8004C8C0(0xE0);
-    func_8004C8C0(0xE1);
-    func_8004C8C0(0x1B2);
-    func_8004C8C0(0x19A);
-    func_8004C8C0(0x199);
+    ResourceManager_LoadTextureFile(0xE0);
+    ResourceManager_LoadTextureFile(0xE1);
+    ResourceManager_LoadTextureFile(0x1B2);
+    ResourceManager_LoadTextureFile(0x19A);
+    ResourceManager_LoadTextureFile(0x199);
     Font_Init(D_86607328 | 5 | D_86607378, 0);
     Asset_LoadToSegment((s32) ((u32) ((s32) D_1000000 & 0x0F000000) >> 0x18), &D_446E30, D_447D00, 0);
     func_87F00030();

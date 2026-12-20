@@ -44,7 +44,7 @@ void AreaSelect_InitFadeState(void) {
     s16 *alpha = &sBackdropFadeState.alpha;
     s16 *timer = &sBackdropFadeState.timer;
     _bzero((u8 *)&sBackdropFadeStateAlias, sizeof(sBackdropFadeState));
-    sBackdropFadeStateAlias = func_8004D690(7);
+    sBackdropFadeStateAlias = ResourceManager_LoadImage(7);
     sBackdropRedrawCountdown = -1;
     if (StageContext_GetFadeMode() == 0) {
         *alpha = 255;
@@ -217,14 +217,14 @@ s32 AreaSelect_SlowkingPartDrawCb(s32 mode, S1_GraphNode *node)
       if (asset < 0)
     {
       record = &sSlowkingPartRecords[index];
-      record->texture = (AreaSelectTextureHeader *) func_8004C990(0, 0);
+      record->texture = (AreaSelectTextureHeader *) ResourceManager_GetTexture(0, 0);
       record->tile_height = 5;
       record->tile_count = 1;
     }
     else
     {
       record = &sSlowkingPartRecords[index];
-      record->texture = (AreaSelectTextureHeader *) func_8004C990(1, asset);
+      record->texture = (AreaSelectTextureHeader *) ResourceManager_GetTexture(1, asset);
       record->tile_height = AreaSelect_CalcTextureStripHeight(record->texture->width);
       record->tile_count = AreaSelect_DivCeil(record->texture->height, record->tile_height);
     }
@@ -257,7 +257,7 @@ s32 AreaSelect_SlowkingPartDrawCb(s32 mode, S1_GraphNode *node)
 
     }
 
-      AreaSelect_DrawStrippedTextureQuad(((s16 *) (((s32) sSlowkingPartOffsets) + offset))[0], y, texture->width, texture->height, func_8004CA60((u8 *) texture), texture->format, texture->size, record->tile_height, record->tile_count, 1);
+      AreaSelect_DrawStrippedTextureQuad(((s16 *) (((s32) sSlowkingPartOffsets) + offset))[0], y, texture->width, texture->height, Texture_GetData((u8 *) texture), texture->format, texture->size, record->tile_height, record->tile_count, 1);
       func_8003CD84();
       break;
 
@@ -312,14 +312,14 @@ s32 AreaSelect_MarillPartDrawCb(s32 mode, S1_GraphNode *node) {
     switch (mode) {
     case 0:
         record = &sMarillPartRecords[index];
-        record->texture = (AreaSelectTextureHeader *)func_8004C990(1, asset);
+        record->texture = (AreaSelectTextureHeader *)ResourceManager_GetTexture(1, asset);
         record->tile_height = AreaSelect_CalcTextureStripHeight(record->texture->width);
         record->tile_count = AreaSelect_DivCeil(record->texture->height, record->tile_height);
         break;
     case 5:
         record = &sMarillPartRecords[index];
         texture = record->texture;
-        pixels = func_8004CA60((u8 *)texture);
+        pixels = Texture_GetData((u8 *)texture);
         AreaSelect_DrawStrippedTextureQuad(((s16 *)((s32)sMarillPartOffsets + offset))[0],
                      ((s16 *)((s32)sMarillPartOffsets + offset))[1],
                      texture->width, texture->height, pixels, texture->format,
@@ -378,14 +378,14 @@ s32 AreaSelect_SentretPartDrawCb(s32 mode, S1_GraphNode *node) {
     switch (mode) {
     case 0:
         record = &sSentretPartRecords[index];
-        record->texture = (AreaSelectTextureHeader *)func_8004C990(1, asset);
+        record->texture = (AreaSelectTextureHeader *)ResourceManager_GetTexture(1, asset);
         record->tile_height = AreaSelect_CalcTextureStripHeight(record->texture->width);
         record->tile_count = AreaSelect_DivCeil(record->texture->height, record->tile_height);
         break;
     case 5:
         record = &sSentretPartRecords[index];
         texture = record->texture;
-        pixels = func_8004CA60((u8 *)texture);
+        pixels = Texture_GetData((u8 *)texture);
         AreaSelect_DrawStrippedTextureQuad(((s16 *)((s32)sSentretPartOffsets + offset))[0],
                      ((s16 *)((s32)sSentretPartOffsets + offset))[1],
                      texture->width, texture->height, pixels, texture->format,
@@ -584,15 +584,15 @@ void AreaSelect_InitScene(void *arg0, s32 arg1) {
         }
         var_s2_2 += 0x322;
     } while (var_s2_2 != sBackdropClipBuffersEnd);
-    func_8004C8C0(1);
-    func_8004C8C0(0);
-    func_8004C8C0(8);
-    func_8004C8C0(9);
-    func_8004C8C0(2);
-    func_8004C8C0(3);
-    func_8004C8C0(0xC5);
-    func_8004C8C0(0xC6);
-    func_8004C8C0(0x93);
+    ResourceManager_LoadTextureFile(1);
+    ResourceManager_LoadTextureFile(0);
+    ResourceManager_LoadTextureFile(8);
+    ResourceManager_LoadTextureFile(9);
+    ResourceManager_LoadTextureFile(2);
+    ResourceManager_LoadTextureFile(3);
+    ResourceManager_LoadTextureFile(0xC5);
+    ResourceManager_LoadTextureFile(0xC6);
+    ResourceManager_LoadTextureFile(0x93);
     ModelRenderer_InitDisplayRoots();
     AreaSelect_InitMascotSpriteGroups(arg1);
     AreaSelect_InitCursor(arg1, 0);
@@ -675,7 +675,7 @@ void AreaSelect_DrawPromptTextNode(void) {
     // shifts the 0x30/0x34 slots (score 16).
     s32 junk;
     first_rect = obj + 0x28;
-    result = func_8004C874(*(u16 *)(obj + 0x30), *(u16 *)(obj + 0x32));
+    result = Text_GetString(*(u16 *)(obj + 0x30), *(u16 *)(obj + 0x32));
     position = first_rect;
     second_rect = obj + 0x2C;
     same = 0;

@@ -134,7 +134,7 @@ void func_8AF1EAF4(void) {
     *(s16 *)((u8 *)&payload + 0x4A) = 65;
     func_8AF1EA34((u8 *)D_8AF27960, 10, visible, height, 8, 0, 0, 0, 100, 100, 100, 4, 11, &payload);
     if (D_8AF27964 == 1) func_8AF1E980();
-    func_8004C54C(61, func_8004C874(59, D_8AF3779A + 18));
+    func_8004C54C(61, Text_GetString(59, D_8AF3779A + 18));
     *(s16 *)((u8 *)title + 0x32) = 196;
     sel = func_8AF01718(D_8AF2BA90[0], D_8AF3779A);
     flags = D_8AF2BAB0;

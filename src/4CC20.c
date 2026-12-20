@@ -13,7 +13,9 @@
 s32 BinArchive_Open(s32, s32, s32, s32);
 extern void func_800049B8(s32);
 void *BinArchive_GetFile(s32, s32);
-void func_8004C020(void) {
+/* Opens ROM archive 2 (text) at boot and keeps its files 0x41 and 0 resident in D_80097124 and
+ * D_80097128, so every later resource manager can reuse them as cached files. */
+void ResourceManager_LoadBootText(void) {
     s32 sp1C;
     s32 temp_v0;
 
@@ -36,7 +38,11 @@ extern TextureSelectionState D_80128080;
 extern u8 fragment26_ROM_START[];
 extern u8 fragment27_ROM_START[];
 
-s32 func_8004C09C(u16 flags) {
+/* Allocates the 0x22C-byte resource manager at D_80097120 (if none exists) and opens the ROM archives
+ * selected by flags: 1 textures (archive 1), 2 text (archive 2, boot text files cached), 4 images
+ * (archive 8), 8 icons (archives 4, 0x11, 0x12), 0x100 UI layout scripts (archive 3), 0x10 archive 0xD,
+ * 0x20 model library (archive 0xC), 0x40 trainer images (archive 0xF). */
+s32 ResourceManager_Init(u16 flags) {
     s32 cachedState;
     unk_D_80097120 *state;
     s32 i;
@@ -248,20 +254,23 @@ void* func_8004C7A0(void* destination, s32 capacity, s32 archiveId, s32 entryId)
 }
 
 extern void *func_8004C7A0(void *, s32, s32, s32);
-void *func_8004C874(s32 arg0, s32 arg1) {
+/* Returns string arg1 of text table arg0 of the text archive. */
+void *Text_GetString(s32 arg0, s32 arg1) {
     return func_8004C7A0(NULL, 0, arg0, arg1);
 }
 
-void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* Copies string arg3 of text table arg2 into buffer arg0 (arg1 bytes), substituting the
+ * resource manager's #n numbers and strings. */
+void *Text_FormatString(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return func_8004C7A0(arg0, arg1, arg2, arg3);
 }
 
 extern s32 func_8004C3EC(s32 arg0, s32 arg1, s32 arg2);
 #ifdef CC_CHECK
 // Loads texture file arg0 and masks its entry offsets to 20 bits (the top bits hold flags)
-s32 func_8004C8C0(u16 arg0) {
+s32 ResourceManager_LoadTextureFile(u16 arg0) {
 #else
-s32 func_8004C8C0(arg0)
+s32 ResourceManager_LoadTextureFile(arg0)
 s32 arg0;
 {
 #endif
@@ -304,7 +313,7 @@ s32 func_8004C948(s32 arg0) {
 
 extern s32 func_8004C3B0(s32, s32);
 // Texture arg1 of texture file arg0: the entry offsets count from 8 bytes before their own word
-s32 func_8004C990(s32 arg0, s32 arg1) {
+s32 ResourceManager_GetTexture(s32 arg0, s32 arg1) {
     s32 var_v1;
     unk_func_8004C7A0 *temp_v0;
     var_v1 = 0;
@@ -317,15 +326,20 @@ s32 func_8004C990(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-s32 func_8004CA10(u16 *arg0) { u16 value = 0; if (arg0 != NULL) { value = *arg0; } return value; }
+/* Returns the width of a TextureRenderHeader texture, or 0 for NULL. */
+s32 Texture_GetWidth(u16 *arg0) { u16 value = 0; if (arg0 != NULL) { value = *arg0; } return value; }
 
-s32 func_8004CA24(u16 *arg0) { u16 value = 0; if (arg0 != NULL) { value = arg0[1]; } return value; }
+/* Returns the height of a TextureRenderHeader texture, or 0 for NULL. */
+s32 Texture_GetHeight(u16 *arg0) { u16 value = 0; if (arg0 != NULL) { value = arg0[1]; } return value; }
 
-s32 func_8004CA38(u8 *arg0) { s32 value = -1; if (arg0 != NULL) { value = arg0[4]; } return value; }
+/* Returns the G_IM_FMT format of a TextureRenderHeader texture, or -1 for NULL. */
+s32 Texture_GetFormat(u8 *arg0) { s32 value = -1; if (arg0 != NULL) { value = arg0[4]; } return value; }
 
-s32 func_8004CA4C(u8 *arg0) { s32 value = -1; if (arg0 != NULL) { value = arg0[5]; } return value; }
+/* Returns the G_IM_SIZ texel size of a TextureRenderHeader texture, or -1 for NULL. */
+s32 Texture_GetSize(u8 *arg0) { s32 value = -1; if (arg0 != NULL) { value = arg0[5]; } return value; }
 
-u8 *func_8004CA60(u8 *arg0) { u8 *value = NULL; if (arg0 != NULL) { value = arg0 + 8; } return value; }
+/* Returns the texel data after a texture's 8-byte TextureRenderHeader, or NULL. */
+u8 *Texture_GetData(u8 *arg0) { u8 *value = NULL; if (arg0 != NULL) { value = arg0 + 8; } return value; }
 
 s32 func_8004CA74(u8 *arg0) {
     s32 result = 0;
@@ -348,7 +362,7 @@ u8 *func_8004CB28(u8 *arg0) {
     s32 offset;
     result = NULL;
     if (arg0 != NULL && arg0[4] == 2) {
-        base = func_8004CA60(arg0);
+        base = Texture_GetData(arg0);
         offset = func_8004CA74(arg0);
         result = base + offset + 8;
     }
@@ -359,7 +373,9 @@ extern void func_800459AC(u8*, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // Texture data begins after this eight-byte header; CI palettes follow the pixels.
 
-s32 func_8004CB7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, TextureRenderHeader *arg4, s32 arg5, s32 arg6, s32 arg7) {
+/* Draws texture arg4 at (arg0, arg1) as texture rectangles of as many rows as fit in TMEM,
+ * loading the CI palette when needed. arg6 holds flip flags (2 flips T). */
+s32 Texture_DrawChunked(s32 arg0, s32 arg1, s32 arg2, s32 arg3, TextureRenderHeader *arg4, s32 arg5, s32 arg6, s32 arg7) {
     s32 result;
     u8 *data;
     u8 *palette;
@@ -381,7 +397,7 @@ s32 func_8004CB7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, TextureRenderHeader *a
     u8 *chunk;
     result = 0;
     if (arg4 != NULL) {
-        data = func_8004CA60((u8 *)arg4);
+        data = Texture_GetData((u8 *)arg4);
         palette = func_8004CB28((u8 *)arg4);
         s_start = 0;
         dsdx = dtdy = 1024;
@@ -457,27 +473,30 @@ s32 func_8004CB7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, TextureRenderHeader *a
     return result;
 }
 
-extern s32 func_8004CB7C(s32, s32, s32, s32, TextureRenderHeader *, s32, s32, s32);
-s32 func_8004D150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    return func_8004CB7C(arg0, arg1, 0, 0, arg2, arg3, (s32) (u16) arg4, arg5);
+extern s32 Texture_DrawChunked(s32, s32, s32, s32, TextureRenderHeader *, s32, s32, s32);
+/* Draws texture arg2 at (arg0, arg1) with flip flags arg4 through Texture_DrawChunked. */
+s32 Texture_DrawFlipped(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    return Texture_DrawChunked(arg0, arg1, 0, 0, arg2, arg3, (s32) (u16) arg4, arg5);
 }
 
-extern s32 func_8004D150(s32, s32, s32, s32, s32, s32);
-s32 func_8004D19C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    return func_8004D150(a0, a1, a2, a3, 0, a4);
+extern s32 Texture_DrawFlipped(s32, s32, s32, s32, s32, s32);
+/* Draws texture a2 at (a0, a1) unflipped through Texture_DrawChunked. */
+s32 Texture_Draw(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    return Texture_DrawFlipped(a0, a1, a2, a3, 0, a4);
 }
 
 void func_8004D1C4(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    func_8004CB7C(a0, a1, a2, a3, a4, a5, 0, a6);
+    Texture_DrawChunked(a0, a1, a2, a3, a4, a5, 0, a6);
 }
 
-s32 func_8004D1FC(u8 *arg0) {
+/* Loads a TextureRenderHeader texture into TMEM tile 0 with clamp addressing. Returns 0 for NULL. */
+s32 Texture_LoadBlock(u8 *arg0) {
     s32 sp4C;
 
     sp4C = 0;
     if (arg0 != NULL) {
         sp4C = 1;
-        func_800459AC(func_8004CA60(arg0), ((TextureRenderHeader *)arg0)->format, ((TextureRenderHeader *)arg0)->size, ((TextureRenderHeader *)arg0)->width, (s32)((TextureRenderHeader *)arg0)->height, 1, 0, 2, 2, 0, 0, 0, 0);
+        func_800459AC(Texture_GetData(arg0), ((TextureRenderHeader *)arg0)->format, ((TextureRenderHeader *)arg0)->size, ((TextureRenderHeader *)arg0)->width, (s32)((TextureRenderHeader *)arg0)->height, 1, 0, 2, 2, 0, 0, 0, 0);
     }
     return sp4C;
 }
@@ -488,7 +507,7 @@ s32 func_8004D27C(u8 *arg0, s32 arg1, s32 arg2) {
     sp54 = 0;
     if (arg0 != NULL) {
         sp54 = 1;
-        func_80045DB4(func_8004CA60(arg0), arg1, arg2,
+        func_80045DB4(Texture_GetData(arg0), arg1, arg2,
                       ((TextureRenderHeader *)arg0)->format, (s32)((TextureRenderHeader *)arg0)->size,
                       (s32)((TextureRenderHeader *)arg0)->width, (s32)((TextureRenderHeader *)arg0)->height,
                       1, 0, 2, 2, 0, 0, 0, 0);
@@ -498,15 +517,17 @@ s32 func_8004D27C(u8 *arg0, s32 arg1, s32 arg2) {
 
 s32 func_8004D314(s32 arg0, s32 arg1) { s32 result = -1; if (arg0 == 0xEF && arg1 == 0) result = 0; return result; }
 
-s32 func_8004D334(s32 archive, s32 entry) {
+/* Selects texture arg1 of texture file arg0 as the image font for TextureFont_Printf and loads it
+ * into TMEM. Only file 0xEF entry 0 has glyph widths (D_8009712C). Returns 1 on success. */
+s32 TextureFont_Begin(s32 archive, s32 entry) {
     s32 result;
     result = 0;
-    D_80128080.texture = (u8*)func_8004C990(archive, entry);
+    D_80128080.texture = (u8*)ResourceManager_GetTexture(archive, entry);
     if (D_80128080.texture != NULL && ((unk_D_80097120 *)D_80097120)->unk_04 != 0) {
         D_80128080.index = func_8004D314(archive, entry);
         if (D_80128080.index >= 0) {
             result = 1;
-            func_800459AC(func_8004CA60(D_80128080.texture),
+            func_800459AC(Texture_GetData(D_80128080.texture),
                            ((TextureRenderHeader *)D_80128080.texture)->format, ((TextureRenderHeader *)D_80128080.texture)->size, ((TextureRenderHeader *)D_80128080.texture)->width,
                            (s32)((TextureRenderHeader *)D_80128080.texture)->height, 1, 0, 2, 2, 0, 0, 0, 0);
         }
@@ -516,7 +537,8 @@ s32 func_8004D334(s32 archive, s32 entry) {
 
 extern s16 D_80128082;
 
-void func_8004D40C(s32 arg0) {
+/* Sets the letter spacing of the image font. */
+void TextureFont_SetSpacing(s32 arg0) {
     D_80128082 = (s16)arg0;
 }
 
@@ -586,7 +608,9 @@ s32 func_8004D570(s32 arg0, s32 arg1, u8 *arg2) {
 
 extern s32 _Printf(void* (*)(void*, const void*, s32), void*, const char*, va_list);
 extern void func_8004D488(s32, s32, u8*);
-void func_8004D5B8(s32 x, s32 y, s32 alignment, const char* format, ...) {
+/* Draws printf-style text with the image font selected by TextureFont_Begin;
+ * alignment 1 centers it on x, 2 right-aligns it. */
+void TextureFont_Printf(s32 x, s32 y, s32 alignment, const char* format, ...) {
     char text[256];
     va_list args;
     s32 length;
@@ -610,7 +634,8 @@ void func_8004D5B8(s32 x, s32 y, s32 alignment, const char* format, ...) {
 }
 
 extern s32 func_8004C3EC(s32, s32, s32);
-s32 func_8004D690(s32 value) { s32 result = 0; unk_D_80097120 *ptr = (unk_D_80097120 *)D_80097120; if (ptr != NULL && ptr->unk_0C != 0) result = func_8004C3EC(ptr->unk_0C, value, 1); return result; }
+/* Loads (and caches) file arg0 of the image archive (ROM archive 8), or returns 0. */
+s32 ResourceManager_LoadImage(s32 value) { s32 result = 0; unk_D_80097120 *ptr = (unk_D_80097120 *)D_80097120; if (ptr != NULL && ptr->unk_0C != 0) result = func_8004C3EC(ptr->unk_0C, value, 1); return result; }
 
 extern s32 func_8004C468(s32, s32);
 s32 func_8004D6D8(s32 value) { s32 result = 0; unk_D_80097120 *ptr = (unk_D_80097120 *)D_80097120; if (ptr != NULL && ptr->unk_0C != 0) result = func_8004C468(ptr->unk_0C, value); return result; }
@@ -678,7 +703,9 @@ typedef struct ResourceIconWork {
     ResourceIconTint color;
     s32 variant;
 } ResourceIconWork;
-u8* func_8004D878(u8* destination, s32 id, u8* mon) {
+/* Loads the menu icon of Pokemon mon (or of species id when mon is NULL) into destination,
+ * applying its color tint and Unown form, and the alternate icon set when func_8006456C says so. */
+u8* Icon_LoadForPokemon(u8* destination, s32 id, u8* mon) {
     u8* result = NULL;
     ResourceIconWork* selected;
     ResourceIconWork work;
@@ -716,7 +743,8 @@ u8* func_8004D878(u8* destination, s32 id, u8* mon) {
     return result;
 }
 
-void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4) {
+/* Draws a 40x40 RGBA16 icon at (arg0, arg1); arg3 = 1 centers it on arg0, 2 right-aligns it. */
+void Icon_Draw(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4) {
     s32 var_v0;
 
     var_v0 = arg0;
@@ -733,33 +761,33 @@ void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4) {
     }
 }
 
-s32 func_8004C8C0(u16);
+s32 ResourceManager_LoadTextureFile(u16);
 // Checks that the four border images of a panel command (0x11) are loaded.
 s32 func_8004DA18(void *arg0) {
     s32 var_s0;
 
     var_s0 = 1;
-    if (func_8004C8C0(((unk_func_8004DA18 *)arg0)->unk_18) == 0) {
+    if (ResourceManager_LoadTextureFile(((unk_func_8004DA18 *)arg0)->unk_18) == 0) {
         var_s0 = 0;
     }
-    if (func_8004C8C0(((unk_func_8004DA18 *)arg0)->unk_1C) == 0) {
+    if (ResourceManager_LoadTextureFile(((unk_func_8004DA18 *)arg0)->unk_1C) == 0) {
         var_s0 = 0;
     }
-    if (func_8004C8C0(((unk_func_8004DA18 *)arg0)->unk_20) == 0) {
+    if (ResourceManager_LoadTextureFile(((unk_func_8004DA18 *)arg0)->unk_20) == 0) {
         var_s0 = 0;
     }
-    if (func_8004C8C0(((unk_func_8004DA18 *)arg0)->unk_24) == 0) {
+    if (ResourceManager_LoadTextureFile(((unk_func_8004DA18 *)arg0)->unk_24) == 0) {
         var_s0 = 0;
     }
     return var_s0;
 }
 
-extern s32 func_8004C8C0(u16); extern s32 func_8004DD1C(s32);
+extern s32 ResourceManager_LoadTextureFile(u16); extern s32 func_8004DD1C(s32);
 // Checks the image of an image command (0x12).
 s32 func_8004DA8C(u8 *arg0) {
     s32 result = 1;
     if (((unk_func_8004DA8C *)arg0)->unk_15 == 0) {
-        if (func_8004C8C0(((unk_func_8004DA8C *)arg0)->unk_10) == 0) result = 0;
+        if (ResourceManager_LoadTextureFile(((unk_func_8004DA8C *)arg0)->unk_10) == 0) result = 0;
     } else if (func_8004DD1C(((unk_func_8004DA8C *)arg0)->unk_12) == 0) {
         result = 0;
     }
@@ -820,7 +848,8 @@ s32 func_8004DB5C(u8* cursor, s32* errors) {
     return result;
 }
 
-s32 func_8004DC6C(s32 arg0) {
+/* Loads (and caches) file arg0 of the UI layout script archive (resource manager +0x1C, ROM archive 3).
+s32 UiScript_Load(s32 arg0) {
     s32 temp_a0;
     s32 var_v1;
 
@@ -848,7 +877,8 @@ s32 func_8004DCB4(s32 arg0) {
     return var_v1;
 }
 
-void func_8004DCFC(u8* cursor, s32* errors) {
+/* Checks that every image and texture a UI layout script refers to is loaded, counting failures in errors.
+void UiScript_CheckResources(u8* cursor, s32* errors) {
     func_8004DB5C(cursor, errors);
 }
 
@@ -896,7 +926,9 @@ s32 func_8004DDAC(s32 arg0) {
     return var_v1;
 }
 
-s32 func_8004DDF4(s32 arg0) {
+/* Loads file arg0 of the model library archive (resource manager +0x24, ROM archive 0xC) without
+ * caching it. */
+s32 ModelLibrary_Load(s32 arg0) {
     s32 temp_a0;
     s32 var_v1;
 
@@ -947,12 +979,14 @@ void func_8004DEF8(s32 arg0) {
     func_8004DE84(arg0, 0);
 }
 
-extern u8* func_8004DF38(s32, s32, s32);
+extern u8* ModelLibrary_BuildModel(s32, s32, s32);
 s32 WidgetTree_RunMessagePanelSilent(s32 arg0, s32 arg1) {
-    return (s32)func_8004DF38(arg0, arg1, 0);
+    return (s32)ModelLibrary_BuildModel(arg0, arg1, 0);
 }
 
-u8* func_8004DF38(s32 pool, s32 id, s32 index) {
+/* Builds geo layout index of model library file id in pool and caches the node in the file's
+ * layout table. */
+u8* ModelLibrary_BuildModel(s32 pool, s32 id, s32 index) {
     u8* result = NULL;
     HandlerResult_DE84D* descriptor;
     s32 archive;
@@ -976,13 +1010,15 @@ u8* func_8004DF38(s32 pool, s32 id, s32 index) {
 }
 
 typedef ColorAdjustment Func8004DFECArg;
-extern void *func_8004E018(s32 arg0, s32 arg1, s32 arg2, Func8004DFECArg arg3);
+extern void *ModelLibrary_BuildTintedModel(s32 arg0, s32 arg1, s32 arg2, Func8004DFECArg arg3);
 void *func_8004DFEC(s32 arg0, s32 arg1, Func8004DFECArg arg2) {
-    return func_8004E018(arg0, arg1, 0, arg2);
+    return ModelLibrary_BuildTintedModel(arg0, arg1, 0, arg2);
 }
 
 extern void Model_AdjustTextureColors(u8*, Func8004DFECArg);
-void* func_8004E018(s32 pool, s32 id, s32 index, Func8004DFECArg tint) {
+/* Builds geo layout index of model library file id in pool, applies color adjustment tint to its
+ * textures and caches the node in the file's layout table. */
+void* ModelLibrary_BuildTintedModel(s32 pool, s32 id, s32 index, Func8004DFECArg tint) {
     s32 entry;
     u8* result = NULL;
     s32 archive;
@@ -1007,7 +1043,9 @@ void* func_8004E018(s32 pool, s32 id, s32 index, Func8004DFECArg tint) {
     return result;
 }
 
-u8* func_8004E0F0(u8* destination, s32 id, s32 index) {
+/* DMAs texture index of file id of the trainer image archive (resource manager +0x28) into
+ * destination (0x2008 bytes, allocated when NULL). */
+u8* ResourceManager_LoadTrainerImage(u8* destination, s32 id, s32 index) {
     s32 allocated = 0;
     s32 loaded = 0;
     u32 archiveAddress;

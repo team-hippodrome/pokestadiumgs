@@ -166,10 +166,10 @@ void func_88222CBC(void) {
     func_880008B0(178, 179, 247);
     Font_ResetDrawState();
     Font_SetActive(4, 1);
-    Font_DrawString(D_8800687C, 178, 157, func_8004C874(0x25, 0x30), 1);
+    Font_DrawString(D_8800687C, 178, 157, Text_GetString(0x25, 0x30), 1);
     Font_SetLetterSpacing(0);
     Font_DrawString(D_8800687C, D_88234840->unk_0A, 197,
-                  func_8004C874(0x25, 0x31), 1);
+                  Text_GetString(0x25, 0x31), 1);
     Font_SetActive(8, 1);
     func_88000EC0(buf, D_88234840->unk_04, 1);
     for (i = 2; i >= 0; i--) {
@@ -180,7 +180,7 @@ void func_88222CBC(void) {
         func_80049628(((s16 *)((u8 *)D_88234840 + 0x12))[i], 195, buf[i] + 0x30);
     }
     for (i = 0, n = 195; i < 2; i++, n += 0x24) {
-        func_80049064(379, n, 1, func_8004C874(0x25, i + 0x32));
+        func_80049064(379, n, 1, Text_GetString(0x25, i + 0x32));
         if (func_8821B778() == 0) {
             func_8004972C(0xFF, 0xFF, 0xFF, 100);
         }
@@ -204,7 +204,7 @@ void func_88222CBC(void) {
         }
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0x00, 0xFF);
-        func_8004D1FC(D_882345D0);
+        Texture_LoadBlock(D_882345D0);
         GfxRect_DrawTextured(x, y + 0xB9, D_882345D0->unk_00,
                              *(s16 *)((u8 *)D_882345D0 + 2), 0, 0, 0x400, 0x400, 0);
         GfxRect_DrawTextured(x, 0xD8 - y, D_882345D0->unk_00,
@@ -244,7 +244,7 @@ void func_88223120(void) {
         y += D_88234840->unk_08 + 1;
     }
     D_88234840->unk_0A = y + 3;
-    y = D_88234840->unk_0A + Font_MeasureString(4, 0, func_8004C874(37, 49)) + 4;
+    y = D_88234840->unk_0A + Font_MeasureString(4, 0, Text_GetString(37, 49)) + 4;
     for (i = 2; i >= 0; i--) {
         *(s16 *) (((u8 *)D_88234840) + i * 2 + 0x12) = y;
         y += D_88234840->unk_08 + 1;

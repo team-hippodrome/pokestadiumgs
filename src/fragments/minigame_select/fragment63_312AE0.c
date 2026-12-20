@@ -188,7 +188,7 @@ void func_87E0F664(s32 arg0, s32 arg1) {
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFCFFFFFF, 0xFFFCF238);
         gSPSegment(D_800D0510++, 0xF,
-                   func_8004CA60((u8 *)func_8004C990(0x170, 0)));
+                   Texture_GetData((u8 *)ResourceManager_GetTexture(0x170, 0)));
         gSPDisplayList(D_800D0510++, *(void **)((u8 *)temp_v0 + 0x648));
         GeoRender_ApplyMaterialState();
     }
@@ -301,9 +301,9 @@ void func_87E0F74C(s32 arg0, void *arg1)
 
       func_800504BC(coords);
       gSPDisplayList(D_800D0510++, D_80094E38);
-      temp_v0 = func_8004C990(*((u16 *) (((u8 *) arg1) + 0x24)), sp58);
+      temp_v0 = ResourceManager_GetTexture(*((u16 *) (((u8 *) arg1) + 0x24)), sp58);
       sp5C = temp_v0;
-      func_8004D1FC((u8 *) ((u32) temp_v0));
+      Texture_LoadBlock((u8 *) ((u32) temp_v0));
       GfxRect_DrawTextured((s16) ((*((s16 *) (((u8 *) arg1) + 8))) + coords[0]), (s16) ((*((s16 *) (((u8 *) arg1) + 0xA))) + coords[1]), *((s16 *) ((u8 *) ((u32) sp5C))), *((s16 *) (((u8 *) ((u32) sp5C)) + 2)), 0, 0, 0x400, 0x400, 0);
       {
         sp58 = (s32) D_800D0510;
@@ -422,9 +422,9 @@ void func_87E0FFA0(void *arg0, s32 arg1) {
     if (arg1 != -1) {
         func_800504BC(coords);
         gSPDisplayList(D_800D0510++, D_80094E38);
-        temp_v0 = func_8004C990(*(u16 *)((u8 *)arg0 + 0x24), arg1);
+        temp_v0 = ResourceManager_GetTexture(*(u16 *)((u8 *)arg0 + 0x24), arg1);
         sp40 = temp_v0;
-        func_8004D1FC((u8 *)(u32)temp_v0);
+        Texture_LoadBlock((u8 *)(u32)temp_v0);
         func_80044270((s16)(*(s16 *)((u8 *)arg0 + 8) + coords[0]),
                       (s16)(*(s16 *)((u8 *)arg0 + 0xA) + coords[1]),
                       *(s16 *)((u8 *)(u32)sp40),
@@ -524,8 +524,8 @@ s32 func_87E102D4(s32 arg0, u8 *arg1) {
             sp50 = *(s32 *)(arg1 + 0x20) + ((((1 << *(s32 *)(arg1 + 0x20)) & *(u8 *)((u8 *)D_87E1EBB8->unk_2C4 + 0x2182)) != 0) ? 6 : 2);
             func_800504BC(sp58);
             gSPDisplayList(D_800D0510++, D_80094E38);
-            obj = (u16 *)func_8004C990(*(u16 *)(arg1 + 0x24), sp50);
-            func_8004D1FC((u8 *)obj);
+            obj = (u16 *)ResourceManager_GetTexture(*(u16 *)(arg1 + 0x24), sp50);
+            Texture_LoadBlock((u8 *)obj);
             GfxRect_DrawTextured((s16) (*(s16 *)(arg1 + 8) + sp58[0]), (s16) (*(s16 *)(arg1 + 0xA) + sp58[1]),
                                  (s16) (((f32) (u32)obj[0] * 0.6f >= 0.0f) ? (s32) ((f32) (u32)obj[0] * 0.6f + 0.5f) : (s32) ((f32) (u32)obj[0] * 0.6f - 0.5f)),
                                  (s16) (((f32) (u32)obj[1] * 0.6f >= 0.0f) ? (s32) ((f32) (u32)obj[1] * 0.6f + 0.5f) : (s32) ((f32) (u32)obj[1] * 0.6f - 0.5f)),
@@ -584,7 +584,7 @@ void func_87E105FC(void *arg0, u8 arg1) {
     func_87E10524(arg0, func_87E10598, arg1);
 }
 
-void func_87E10628(void) { func_8004C8C0(0x164); func_8004C8C0(0x165); func_8004C8C0(0x171); func_8004C8C0(0x170); func_8004C8C0(0x1B5); func_8004C8C0(0x1B8); }
+void func_87E10628(void) { ResourceManager_LoadTextureFile(0x164); ResourceManager_LoadTextureFile(0x165); ResourceManager_LoadTextureFile(0x171); ResourceManager_LoadTextureFile(0x170); ResourceManager_LoadTextureFile(0x1B5); ResourceManager_LoadTextureFile(0x1B8); }
 
 extern void *func_87F025B8(void *, void *);
 
@@ -621,7 +621,7 @@ extern s32 main_pool_get_available(void);
 extern u8 *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(S1_MemoryBlock *);
 extern void *process_geo_layout(S1_MemoryBlock *, void *);
-extern s32 func_8004C990(s32, s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
 extern s32 func_87F08DF8(void *, f32, f32, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
 void func_87E107B4(void *arg0) {
@@ -631,7 +631,7 @@ void func_87E107B4(void *arg0) {
     sp28 = (s32)MainPool_AllocState(main_pool_get_available(), 0);
     *(s32 *)((u8 *)arg0 + 0x90c) = (s32)process_geo_layout((S1_MemoryBlock *)sp28, &D_87E1AA4C);
     MainPool_FinalizeAllocation((S1_MemoryBlock *)sp28);
-    *(s32 *)((u8 *)arg0 + 0x910) = func_87F08DF8((void *)func_8004C990(0x170, 0), 0.0f, 25.0f, 0x0f000000);
+    *(s32 *)((u8 *)arg0 + 0x910) = func_87F08DF8((void *)ResourceManager_GetTexture(0x170, 0), 0.0f, 25.0f, 0x0f000000);
     sp20 = (u8 *)arg0 + 0x2c8;
     func_87F0252C(&D_87E1EBA0, sp20, (u8 *)arg0 + 0x2dc, 4);
     *(s32 *)((u8 *)arg0 + 0x930) = 0;
@@ -699,11 +699,11 @@ void func_87E109FC(s32 *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_87E10B30 begin */
-extern s32 func_8004DC6C(s32);
-extern s32 func_8004DCFC(u8 *, s32 *);
+extern s32 UiScript_Load(s32);
+extern s32 UiScript_CheckResources(u8 *, s32 *);
 extern void func_87F0A6C8(s32, s32, s32 *, s32 *);
 
-// FAKE: func_8004DCFC returns void; the s32 declaration leaves v0 reserved so uopt
+// FAKE: UiScript_CheckResources returns void; the s32 declaration leaves v0 reserved so uopt
 // colors the D_87E1EBB8 load temp v1. Measured diff score without it: 60.
 
 void func_87E10B30(void) {
@@ -718,12 +718,12 @@ void func_87E10B30(void) {
     slot = (u8 *)D_87E1EBB8 + 0x1C;
     ids = D_87E1A4DC;
     for (i = 0; i < 2; i++) {
-        resource = func_8004DC6C(*ids);
+        resource = UiScript_Load(*ids);
         if (resource != 0) {
             pool = MainPool_AllocState(main_pool_get_available(), 0);
             *(s32 *)slot = func_8004EB58((s32)pool, resource);
             MainPool_FinalizeAllocation((S1_MemoryBlock *)pool);
-            func_8004DCFC((u8 *)resource, &errors);
+            UiScript_CheckResources((u8 *)resource, &errors);
             *(s32 *)((u8 *)D_87E1EBB8 + 0x2BC) |= errors;
             slot[4] = 0;
             func_87E105FC(*(void **)slot, slot[4]);
@@ -735,12 +735,12 @@ void func_87E10B30(void) {
     slot = (u8 *)D_87E1EBB8 + 0x2C;
     ids = D_87E1A4E4;
     for (i = 0; i < 0x32; i++) {
-        resource = func_8004DC6C(*ids);
+        resource = UiScript_Load(*ids);
         if (resource != 0) {
             pool = MainPool_AllocState(main_pool_get_available(), 0);
             *(s32 *)slot = func_8004EB58((s32)pool, resource);
             MainPool_FinalizeAllocation((S1_MemoryBlock *)pool);
-            func_8004DCFC((u8 *)resource, &errors);
+            UiScript_CheckResources((u8 *)resource, &errors);
             *(s32 *)((u8 *)D_87E1EBB8 + 0x2BC) |= errors;
             slot[4] = 0;
             func_87E105FC(*(void **)slot, slot[4]);
@@ -752,12 +752,12 @@ void func_87E10B30(void) {
     slot = (u8 *)D_87E1EBB8 + 0x1BC;
     ids = D_87E1A5AC;
     for (i = 0; i < 4; i++) {
-        resource = func_8004DC6C(*ids);
+        resource = UiScript_Load(*ids);
         if (resource != 0) {
             pool = MainPool_AllocState(main_pool_get_available(), 0);
             *(s32 *)slot = func_8004EB58((s32)pool, resource);
             MainPool_FinalizeAllocation((S1_MemoryBlock *)pool);
-            func_8004DCFC((u8 *)resource, &errors);
+            UiScript_CheckResources((u8 *)resource, &errors);
             *(s32 *)((u8 *)D_87E1EBB8 + 0x2BC) |= errors;
             if (i < 3) {
                 func_87F0A6C8(*(s32 *)slot, 0x444D5F43, &D_87E1A5C0, &D_87E1A5C4);
@@ -773,12 +773,12 @@ void func_87E10B30(void) {
     slot = (u8 *)D_87E1EBB8 + 0x1DC;
     ids = D_87E1A5BC;
     for (i = 0; i != 1; i++) {
-        resource = func_8004DC6C(*ids);
+        resource = UiScript_Load(*ids);
         if (resource != 0) {
             pool = MainPool_AllocState(main_pool_get_available(), 0);
             *(s32 *)slot = func_8004EB58((s32)pool, resource);
             MainPool_FinalizeAllocation((S1_MemoryBlock *)pool);
-            func_8004DCFC((u8 *)resource, &errors);
+            UiScript_CheckResources((u8 *)resource, &errors);
             *(s32 *)((u8 *)D_87E1EBB8 + 0x2BC) |= errors;
             slot[4] = 0;
             func_87E105FC(*(void **)slot, slot[4]);
@@ -816,25 +816,25 @@ void func_87E10F50(s32 arg0) {
 
 void func_87E10F74(void *arg0, s32 arg1) {
     u32 index = ((u32)*(s32 *)((u8 *)D_87E1EBB8 + 0x2C0) % 26U) >> 1;
-    *(s32 *)((u8 *)arg0 + 4) = func_8004C990(0x164, D_87E1A5EC[index]);
+    *(s32 *)((u8 *)arg0 + 4) = ResourceManager_GetTexture(0x164, D_87E1A5EC[index]);
 }
 
 void func_87E10FD0(void *arg0, s32 arg1) {
     u32 index = ((u32)*(s32 *)((u8 *)D_87E1EBB8 + 0x2C0) % 50U) >> 1;
-    *(s32 *)((u8 *)arg0 + 4) = func_8004C990(0x164, D_87E1A620[index]);
+    *(s32 *)((u8 *)arg0 + 4) = ResourceManager_GetTexture(0x164, D_87E1A620[index]);
 }
 
 void func_87E1102C(void *arg0, s32 arg1) {
     u32 index = ((u32)*(s32 *)((u8 *)D_87E1EBB8 + 0x2C0) % 50U) >> 1;
-    *(s32 *)((u8 *)arg0 + 4) = func_8004C990(0x165, D_87E1A684[index]);
+    *(s32 *)((u8 *)arg0 + 4) = ResourceManager_GetTexture(0x165, D_87E1A684[index]);
 }
 
 void func_87E11088(void *arg0, s32 arg1) {
     u32 index = ((u32)*(s32 *)((u8 *)D_87E1EBB8 + 0x2C0) % 50U) >> 1;
-    *(s32 *)((u8 *)arg0 + 4) = func_8004C990(0x165, D_87E1A6E8[index]);
+    *(s32 *)((u8 *)arg0 + 4) = ResourceManager_GetTexture(0x165, D_87E1A6E8[index]);
 }
 
-void func_87E110E4(void *arg0, s32 arg1) { u8 *base = (u8 *)D_87E1EBB8; s32 index = (s32)*(s8 *)(base + 0x938); s32 result = (((*(u8 **)(base + 0x2C4))[0x2182] & (1 << index)) != 0) ? 4 : 0; *(s32 *)((u8 *)arg0 + 4) = func_8004C990(0x1B5, result + index); }
+void func_87E110E4(void *arg0, s32 arg1) { u8 *base = (u8 *)D_87E1EBB8; s32 index = (s32)*(s8 *)(base + 0x938); s32 result = (((*(u8 **)(base + 0x2C4))[0x2182] & (1 << index)) != 0) ? 4 : 0; *(s32 *)((u8 *)arg0 + 4) = ResourceManager_GetTexture(0x1B5, result + index); }
 
 void func_87E11148(void *arg0, s32 arg1) {
     u8 digit;
@@ -853,21 +853,21 @@ void func_87E11148(void *arg0, s32 arg1) {
         break;
     }
 
-    *(s32 *)((u8 *)arg0 + 4) = func_8004C990(0x1B8, D_87E1AA40[(u8)digit]);
+    *(s32 *)((u8 *)arg0 + 4) = ResourceManager_GetTexture(0x1B8, D_87E1AA40[(u8)digit]);
 }
 
 void func_87E11248(u8 *arg0) {
     Font_ClearItemGroups(arg0 + 0x22C, 9);
     Font_SetItemGroups(arg0 + 0x22C, 9);
-    Font_SetItemGroupAsset(0, func_8004C990(356, D_87E1A5EC[0]), func_87E10F74, 0);
-    Font_SetItemGroupAsset(1, func_8004C990(357, D_87E1A684[0]), func_87E1102C, 0);
-    Font_SetItemGroupAsset(2, func_8004C990(357, D_87E1A6E8[0]), func_87E11088, 0);
-    Font_SetItemGroupAsset(3, func_8004C990(356, D_87E1A620[0]), func_87E10FD0, 0);
-    Font_SetItemGroupAsset(4, func_8004C990(369, 0), NULL, 0);
-    Font_SetItemGroupAsset(5, func_8004C990(437, 0), func_87E110E4, 0);
-    Font_SetItemGroupAsset(6, func_8004C990(440, 0), func_87E11148, 0);
-    Font_SetItemGroupAsset(7, func_8004C990(440, 1), func_87E11148, 1);
-    Font_SetItemGroupAsset(8, func_8004C990(440, 2), func_87E11148, 2);
+    Font_SetItemGroupAsset(0, ResourceManager_GetTexture(356, D_87E1A5EC[0]), func_87E10F74, 0);
+    Font_SetItemGroupAsset(1, ResourceManager_GetTexture(357, D_87E1A684[0]), func_87E1102C, 0);
+    Font_SetItemGroupAsset(2, ResourceManager_GetTexture(357, D_87E1A6E8[0]), func_87E11088, 0);
+    Font_SetItemGroupAsset(3, ResourceManager_GetTexture(356, D_87E1A620[0]), func_87E10FD0, 0);
+    Font_SetItemGroupAsset(4, ResourceManager_GetTexture(369, 0), NULL, 0);
+    Font_SetItemGroupAsset(5, ResourceManager_GetTexture(437, 0), func_87E110E4, 0);
+    Font_SetItemGroupAsset(6, ResourceManager_GetTexture(440, 0), func_87E11148, 0);
+    Font_SetItemGroupAsset(7, ResourceManager_GetTexture(440, 1), func_87E11148, 1);
+    Font_SetItemGroupAsset(8, ResourceManager_GetTexture(440, 2), func_87E11148, 2);
 }
 
 void func_87E113C8(void) {
@@ -1029,7 +1029,7 @@ void func_87E11850(s32 arg0) {
         if ((i == arg0) && (entry[4] == flag)) {
             value = func_8005049C(*(void **)entry, marker);
             if (value != NULL) {
-                func_87E0F188(func_8004C874(*(u16 *)((u8 *)value + 0x30), *(u16 *)((u8 *)value + 0x32)));
+                func_87E0F188(Text_GetString(*(u16 *)((u8 *)value + 0x30), *(u16 *)((u8 *)value + 0x32)));
             }
         }
         entry += 8;
@@ -1121,7 +1121,7 @@ void func_87E11BA4(s32 arg0) {
         break;
     }
 
-    func_8004C54C(0x53, func_8004C874(0x32, sp1C));
+    func_8004C54C(0x53, Text_GetString(0x32, sp1C));
     *(s16 *)((u8 *)D_87E1EBB8 + 0x93A) = func_80054668(sp18);
 }
 
@@ -1136,7 +1136,7 @@ void func_87E11C38(s32 arg0) {
     entry = D_87E1A4B4;
     entry += (arg0 - 5) * 8;
     func_8004C594(2, entry[0]);
-    func_8004C54C(0x54, func_8004C874(0x32, *((s32 *)(entry + 4))));
+    func_8004C54C(0x54, Text_GetString(0x32, *((s32 *)(entry + 4))));
 }
 
 // The effect's update: counts its frames and runs its own update (record 0x94).
@@ -1171,7 +1171,7 @@ void func_87E11D00(s32 arg0, s32 arg1) {
     gDPSetCombine(D_800D0510++, 0xFCFFD3FF, 0xFFFCFE38);
     gDPSetEnvColor(D_800D0510++, 0, 0, 0, context->materialAlpha);
     index = *(u32 *)((u8 *)temp_v0 + 0x8C) % 7;
-    gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)func_8004C990(352, D_87E1AB14[index])));
+    gSPSegment(D_800D0510++, 0xF, Texture_GetData((u8 *)ResourceManager_GetTexture(352, D_87E1AB14[index])));
     gSPDisplayList(D_800D0510++, *(void **)(model + 0x14));
     GeoRender_ApplyMaterialState();
 }
@@ -1194,13 +1194,13 @@ void func_87E11E48(s32 *arg0, s32 arg1, s32 arg2) {
     u8 *pool;
     s32 i;
 
-    func_8004C8C0(352);
+    ResourceManager_LoadTextureFile(352);
     pool = MainPool_AllocState(main_pool_get_available(), 0);
     items = (unk_func_87E11E48_item *)MainPool_AllocAligned((MainPoolState *)pool, arg2 * sizeof(unk_func_87E11E48_item), 4);
     records = (unk_func_87E11E48_record *)MainPool_AllocAligned((MainPoolState *)pool, arg2 * sizeof(unk_func_87E11E48_record), 4);
     *(s32 *)((u8 *)arg1 + 0x18) = (s32)process_geo_layout((S1_MemoryBlock *)pool, D_87E1AAE0);
     MainPool_FinalizeAllocation((S1_MemoryBlock *)pool);
-    *(s32 *)((u8 *)arg1 + 0x14) = func_87F08E3C((void *)func_8004C990(352, D_87E1AB14[0]), 0x0F000000);
+    *(s32 *)((u8 *)arg1 + 0x14) = func_87F08E3C((void *)ResourceManager_GetTexture(352, D_87E1AB14[0]), 0x0F000000);
     func_87F0252C(arg0, (void *)arg1, items, arg2);
     for (i = 0; i < arg2; i++) {
         items[i].unk_38 = &records[i];

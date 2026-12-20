@@ -129,8 +129,8 @@ s32 TextMode8_ChooseCpuAnswerMask(TextMode8AnswerRow *row) {
 
 
 
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(s32, s32);
+extern s32 UiScript_Load(s32);
+extern void UiScript_CheckResources(s32, s32);
 extern s32 func_80040E80(s32, void *);
 extern void *func_8AC06D8C();
 extern void func_8AB01378(s32, void *, s16);
@@ -156,7 +156,7 @@ void *func_8AB0D5F4(void) {
     void *node2;
     s32 bits;
 
-    func_8004C8C0(0x99);
+    ResourceManager_LoadTextureFile(0x99);
     D_8AB12690 = 0;
     D_8AB1269C = 0x14;
     for (var_s1 = 0, slot = (u8 *)&D_8AB12690 + 0x620; var_s1 < 4; var_s1++) {
@@ -179,8 +179,8 @@ void *func_8AB0D5F4(void) {
 
         }
     }
-    temp_v0 = func_8004DC6C(0xE1);
-    func_8004DCFC(temp_v0, 0);
+    temp_v0 = UiScript_Load(0xE1);
+    UiScript_CheckResources(temp_v0, 0);
     temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
     D_8AB16FA0 = func_8004EB58(temp_v0_2, temp_v0);
     D_8AB17234 = func_80040E80(temp_v0_2, &D_8AB112C8);
@@ -234,7 +234,7 @@ void *func_8AB0D5F4(void) {
     func_8004E308(D_8AB11D00, TextLabel_DrawCallback, D_8AB126A8);
     D_8AB12688 = func_8AC06D8C(D_8AB16FA0, 0x72756C65);
     func_8004E308(D_8AB12688, TextLabel_DrawCallback, &D_8AB12BA8);
-    func_8004C8A0(&D_8AB12BA8, 0x100, 0x39, 5);
+    Text_FormatString(&D_8AB12BA8, 0x100, 0x39, 5);
     D_8AB12688->unk_02 &= 0xFFFE;
     func_8AB00B98(D_8AB12688, -1);
     D_8AB17218 = func_8AC06D8C(D_8AB16FA0, 0x74696D77);
@@ -442,10 +442,10 @@ s32 TextMode8_HandlePromptState(s32 phase) {
     switch (phase) {
     case 0:
         *counter = 0;
-        func_8004C54C(15, func_8004C874(0x39, (s8)D_8AB11D0C[0x14] + 0x269));
-        func_8004C8A0(D_8AB126A8, 0x100, 0x39, 0x172);
+        func_8004C54C(15, Text_GetString(0x39, (s8)D_8AB11D0C[0x14] + 0x269));
+        Text_FormatString(D_8AB126A8, 0x100, 0x39, 0x172);
         ((u16 *)D_8AB11D00)[1] |= 1;
-        func_8004C8A0(D_8AB127A8, 0x100, 0x39, 5);
+        Text_FormatString(D_8AB127A8, 0x100, 0x39, 5);
         ((u16 *)((void **)D_8AB12668)[0])[1] |= 1;
         func_8AB00B98(((u8 **)D_8AB12668)[0], -1);
         D_8AB12CBC = 0;
@@ -481,11 +481,11 @@ s32 func_8AB0E4BC(s32 arg0) {
     switch (arg0) {
     case 0:
         func_87F005F0((f32) (D_8AB17220->unk_08 - 0x140), (f32) (0xF0 - D_8AB17220->unk_0A));
-        func_8004C8A0(D_8AB126A8, 0x100, 0x3A, 0x183);
+        Text_FormatString(D_8AB126A8, 0x100, 0x3A, 0x183);
         D_8AB17188 = 3;
         func_800225C4(0x5A);
-        func_8004C54C(0xF, func_8004C874(0x39, *(s8 *)(D_8AB11D0C + 0x14) + 0x269));
-        func_8004C8A0(D_8AB126A8, 0x100, 0x39, 0x172);
+        func_8004C54C(0xF, Text_GetString(0x39, *(s8 *)(D_8AB11D0C + 0x14) + 0x269));
+        Text_FormatString(D_8AB126A8, 0x100, 0x39, 0x172);
         *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16)(*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
         break;
     case 1:
@@ -527,11 +527,11 @@ s32 TextMode8_HandlePrePromptState(s32 phase) {
             *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
             func_8004C594(2, D_8AB12694 + 1);
             if (D_8AB17224 != 0) {
-                func_8004C8A0(D_8AB126A8, 256, 58, 398);
+                Text_FormatString(D_8AB126A8, 256, 58, 398);
             } else if (D_8AB112C0 == 0) {
-                func_8004C8A0(D_8AB126A8, 256, 57, 753);
+                Text_FormatString(D_8AB126A8, 256, 57, 753);
             } else {
-                func_8004C8A0(D_8AB126A8, 256, 58, 397);
+                Text_FormatString(D_8AB126A8, 256, 58, 397);
             }
         } else {
             *(u16 *)((u8 *)D_8AB11D00 + 2) &= ~1;
@@ -575,7 +575,7 @@ s32 TextMode8_RevealPromptText(void) {
     s32 i;
 
     node = D_8AB11D00;
-    func_8004C8A0(D_8AB16FD0, 256, node->unk_30, node->unk_32);
+    Text_FormatString(D_8AB16FD0, 256, node->unk_30, node->unk_32);
     cursor = D_8AB16FD0;
     for (i = 0; i < D_8AB1722C; i++) {
         last = cursor;
@@ -764,7 +764,7 @@ s32 func_8AB0EF44(s32 arg0) {
         if (D_8AB17230 == 1) {
             result = TextMode8_HandleRowCleanupState(0);
             if (D_8AB1722E == 0) {
-                func_8004C8A0(D_8AB16FD0, 256,
+                Text_FormatString(D_8AB16FD0, 256,
                               *(u16 *)((u8 *)D_8AB11D00 + 48),
                               *(u16 *)((u8 *)D_8AB11D00 + 50));
             }
@@ -910,7 +910,7 @@ s32 func_8AB0F518(s32 arg0) {
     case 0:
         *counter = 0;
         *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
-        func_8004C8A0(D_8AB126A8, 256, 57, 389);
+        Text_FormatString(D_8AB126A8, 256, 57, 389);
         D_8AB16FC8->unk_02 &= ~1;
         func_8AB00BA4(102, 0, 0);
         func_800225C4(40);
@@ -939,11 +939,11 @@ s32 func_8AB0F5F8(s32 arg0) {
     case 0:
         *counter = 0;
         D_8AB16FC8->unk_02 = (u16) (D_8AB16FC8->unk_02 & 0xFFFE);
-        func_8004C54C(0xF, func_8004C874(0x39, *(s8 *)(D_8AB11D0C + 0x14) + 0x269));
+        func_8004C54C(0xF, Text_GetString(0x39, *(s8 *)(D_8AB11D0C + 0x14) + 0x269));
         if (*(s16 *)(D_8AB12CB0 + D_8AB1721C * 0x94) == 2) {
-            func_8004C8A0(D_8AB126A8, 0x100, 0x39, D_8AB1721C + 0x228);
+            Text_FormatString(D_8AB126A8, 0x100, 0x39, D_8AB1721C + 0x228);
         } else {
-            func_8004C8A0(D_8AB126A8, 0x100, 0x39, D_8AB1721C + 0x224);
+            Text_FormatString(D_8AB126A8, 0x100, 0x39, D_8AB1721C + 0x224);
         }
         *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16) (*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
         func_80021ED8(0x37);

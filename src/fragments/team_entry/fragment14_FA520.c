@@ -211,7 +211,7 @@ void Fragment14_PreloadSelectionResource(u8 *arg0) {
         message = 0x2E;
         break;
     }
-    func_8004D690(message);
+    ResourceManager_LoadImage(message);
 }
 
 /* mkdraft:func_813029F0 begin */
@@ -238,7 +238,7 @@ s32 func_813029F0(s32 arg0, s32 arg1) {
         Gfx_InitDisplayListBuffers(0x1D800, 0);
         sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
     }
-    func_8004C09C(0xF);
+    ResourceManager_Init(0xF);
     D_81331970 = func_81302920(D_8133197C);
     Font_Init(0x1C, 0);
     func_816031F4();

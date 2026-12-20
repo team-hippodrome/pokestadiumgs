@@ -44,7 +44,7 @@ extern u8 func_8005D8CC(s32);
 extern u8 func_8005D92C(s32);
 extern u8 func_8005D948(s32);
 extern s32 func_8005DDD4(s32);
-extern u8 *func_8004D878(u8 *, s32, u8 *);
+extern u8 *Icon_LoadForPokemon(u8 *, s32, u8 *);
 
 // Refreshes both controller-port records (0x4D30 bytes each) at D_82B087C0, then
 // loads each present Transfer Pak's deck list and copies the decks it selects.
@@ -92,7 +92,7 @@ void func_82B00098(void) {
             }
             func_80062304(handle);
             for (k = 0; k < entry->unk_02; k++) {
-                func_8004D878(entry->unk_230 + k * 0xC80, 0,
+                Icon_LoadForPokemon(entry->unk_230 + k * 0xC80, 0,
                               entry->unk_1C + k * 0x58);
             }
         }
@@ -101,7 +101,7 @@ void func_82B00098(void) {
         case 5:
             break;
         default:
-            handle = (u8 *)func_8004C874(0x2A, i + 0x54);
+            handle = (u8 *)Text_GetString(0x2A, i + 0x54);
             HAL_Strcpy(entry->name, (s8 *)handle);
             break;
         }
@@ -135,10 +135,10 @@ void func_82B002B8(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 i;
     u8 *end;
     s16 *count = &D_82B12224;
-    func_8004C09C(11);
+    ResourceManager_Init(11);
     func_8004C4B0(27);
     func_8004C4B0(42);
-    func_8004C8C0(338);
+    ResourceManager_LoadTextureFile(338);
     _bzero(D_82B087C0, 40080);
     func_82B00098();
     handle = func_8006218C(24, 0, 0, 0);
@@ -151,9 +151,9 @@ void func_82B002B8(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_80062304(handle);
     func_817000A4();
     text = NULL;
-    func_81700974(0, 0, 48, 16, func_8004C874(27, 58), D_82B0853C, D_82B08540, 0);
+    func_81700974(0, 0, 48, 16, Text_GetString(27, 58), D_82B0853C, D_82B08540, 0);
     if (arg1 == 0) text = func_82B01850(D_82B0852C, arg0);
-    if (text == NULL) text = func_8004C874(27, 59);
+    if (text == NULL) text = Text_GetString(27, 59);
     func_81700974(1, 640, 48, 16, text, D_82B0853C, D_82B08540, 0);
     if (arg1 == 0) {
         func_81700C70(0);

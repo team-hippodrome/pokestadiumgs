@@ -19,7 +19,7 @@ void func_87F03BB0(u8 *arg0, s32 arg1) {
     *(u8 **)(arg0 + 24) = (u8 *)MainPool_AllocAligned(pool, arg1 * 32, 4);
     *(void **)(arg0 + 28) = func_80040E80(pool, D_87F0FAA8);
     MainPool_FinalizeAllocation(pool);
-    func_8004C8C0(159);
+    ResourceManager_LoadTextureFile(159);
     func_87F024F4(arg0, *(u8 **)(arg0 + 20), arg1);
     for (i = 0; i < arg1; i++) {
         *(u8 **)(*(u8 **)(arg0 + 24) + i * 32 + 8) = arg0;
@@ -129,9 +129,9 @@ void func_87F04018(s32 arg0, s32 arg1) {
         if (scale > 1.0f) {
             scale = 1.0f;
         }
-        // High byte of the u16 at state+0x1C selects the byte D_87F0F670 passes to func_8004C990.
+        // High byte of the u16 at state+0x1C selects the byte D_87F0F670 passes to ResourceManager_GetTexture.
         index = (state->unk_1C >> 8) % 8;
-        pixels = func_8004CA60((u8 *)func_8004C990(159, D_87F0F670[index]));
+        pixels = Texture_GetData((u8 *)ResourceManager_GetTexture(159, D_87F0F670[index]));
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, state->environment.r, state->environment.g,
                        state->environment.b, (u32)((f32)state->environment.a * scale));

@@ -92,7 +92,7 @@ s32 func_825001B4(s32 arg0, void *arg1) {
 // quadruples that func_82502120 writes to prim/env. The two colors are read from the
 // 0x30-byte entry table at *(u8 **)(D_82508F84 + 0x1C) when *(s16 *)(D_82508F84 + 0x12)
 // is set, and from arg1 + 0x24/0x26 otherwise; a negative second component falls back
-// to the 0x20/0x28 pair of the table. func_8004C990 packs the pair, and func_8004D19C
+// to the 0x20/0x28 pair of the table. ResourceManager_GetTexture packs the pair, and Texture_Draw
 // receives the packed color with the halfwords at arg1 + 8/0xA and two zero arguments.
 
 s32 func_825001F8(s32 arg0, void *arg1)
@@ -149,11 +149,11 @@ s32 func_825001F8(s32 arg0, void *arg1)
       var_s0 = *((s16 *) (((u8 *) arg1) + 0x26));
     }
     func_82502120(&prim, &env, D_82508F6A, D_82508F74, *((s16 *) ((*new_var) + 0x1A)));
-    packed = func_8004C990(color[1], var_s0);
+    packed = ResourceManager_GetTexture(color[1], var_s0);
     gSPDisplayList(D_800D0510++, D_82508760);
     gDPSetPrimColor(D_800D0510++, 0, 0xFF, prim.r, prim.g, prim.b, 0xFF);
     gDPSetEnvColor(D_800D0510++, env.r, env.g, env.b, 0xFF);
-    func_8004D19C(*((s16 *) (((u8 *) arg1) + 8)), *((s16 *) (((u8 *) arg1) + 0xA)), packed, 0, 0);
+    Texture_Draw(*((s16 *) (((u8 *) arg1) + 8)), *((s16 *) (((u8 *) arg1) + 0xA)), packed, 0, 0);
   }
   return 0;
 }
@@ -212,11 +212,11 @@ void func_825004A4(s32 arg0, s32 arg1, u16 *arg2, f32 arg3, u8 *arg4, u8 *arg5, 
         gDPSetEnvColor(D_800D0510++, ((Color_RGBA8 *)arg4)->r, ((Color_RGBA8 *)arg4)->g, ((Color_RGBA8 *)arg4)->b, ((Color_RGBA8 *)arg4)->a);
         gDPSetPrimColor(D_800D0510++, 0, 0, ((Color_RGBA8 *)arg5)->r, ((Color_RGBA8 *)arg5)->g, ((Color_RGBA8 *)arg5)->b, ((Color_RGBA8 *)arg5)->a);
         if (arg6 != 0) {
-            func_8004D1FC((u8 *)arg2);
+            Texture_LoadBlock((u8 *)arg2);
             GfxRect_DrawTextured((s16)(arg0 + x_offset), (s16)(arg1 + y_offset), (s16)draw_width, (s16)draw_height, 0, 0,
                                  (s32)ROUND_MAX(1024.0f / arg3), (s32)ROUND_MAX(1024.0f / arg3), 0);
         } else {
-            func_8004D19C(arg0, arg1, (s32)arg2, 0, 0);
+            Texture_Draw(arg0, arg1, (s32)arg2, 0, 0);
         }
     }
 }

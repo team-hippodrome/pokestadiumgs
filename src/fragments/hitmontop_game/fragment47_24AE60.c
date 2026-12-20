@@ -187,7 +187,7 @@ void func_86004F2C(void *arg0, void *arg1, Fragment47Vec3d *arg2)
 }
 
 extern s32 func_80040E80(s32, void *);
-extern s32 func_8004C8C0(u16 arg0);
+extern s32 ResourceManager_LoadTextureFile(u16 arg0);
 extern s32 func_8600062C();
 extern void func_87F00030(void);
 extern void func_87F01870(void *arg0);
@@ -215,7 +215,7 @@ void func_86004FDC(void *state, void *resource) {
         func_87F0C694(ptr, 0x14);
     }
     *(s32 *)((u8 *)state + 0x75BC) = 0;
-    func_8004C8C0(0xDF);
+    ResourceManager_LoadTextureFile(0xDF);
     ptr = (u8 *)state + 0x68A0;
     func_80071940(0, (s32)ptr);
     func_80071A40((s32)ptr, (s16 *)D_8600D760);
@@ -1149,8 +1149,8 @@ void func_86006D64(s32 state) {
     }
 }
 
-extern s32 func_8004C990(s32, s32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern void Texture_Draw(s32, s32, s32, s32, s32);
 extern void func_8003C6B8(s32);
 extern void func_8600AB6C(s32, s32, void *);
 extern f32 func_87C039D4(void *, void *, f32 *);
@@ -1180,7 +1180,7 @@ void func_86006F20(u8 *arg0) {
     gSPDisplayList(g, D_80094E38);
     g = D_800D0510++;
     gDPSetRenderMode(g, 0, 0x0F0A7008);
-    func_8004D19C(0, 0, func_8004C990(0xDF, 0), 0, 0);
+    Texture_Draw(0, 0, ResourceManager_GetTexture(0xDF, 0), 0, 0);
     g = D_800D0510++;
     g->words.w1 = (u32)D_80094F50;
     g->words.w0 = 0xDE000000;

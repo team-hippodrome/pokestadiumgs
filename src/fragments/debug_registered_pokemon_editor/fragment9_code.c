@@ -123,7 +123,7 @@ s32 func_8FB001C0(u8 *arg0, u8 *arg1) {
                        ((unk_func_8FB02108 *)arg1)->rows[*(s32 *)(arg1 + 56)].info, 12);
             } else {
                 HAL_Strcpy((s8 *)*(u8 **)(arg1 + 72) + 52,
-                           func_8004C874(42, 86));
+                           Text_GetString(42, 86));
             }
             return 1;
     }
@@ -982,7 +982,7 @@ void func_8FB021F8(unk_func_8FB02108 *state) {
         count = 0;
         msg = name;
         if (*(s8 *)(base + 0x4C) == 0) {
-            msg = func_8004C874(0x2A, 0x56);
+            msg = Text_GetString(0x2A, 0x56);
         }
         _bzero(&buffer, 0x180);
         for (i = 0; i != 0x210; i += 0x58) {
@@ -1030,7 +1030,7 @@ void *func_8FB02454(void *arg0) {
     void *var_v1;
 
     temp_a1 = *(u16 *)((u8 *)func_8FB02418((s32)arg0) + 0x3E);
-    temp_v0 = func_8004C874(15, temp_a1);
+    temp_v0 = Text_GetString(15, temp_a1);
     if (temp_v0 != NULL) {
         var_v1 = temp_v0;
     } else {
@@ -1462,7 +1462,7 @@ void func_8FB03328(s32 arg0, s32 arg1) {
     func_800060F4(0xF, 2);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_8004C09C(0x107);
+    ResourceManager_Init(0x107);
     func_8004C4B0(6);
     func_8004C4B0(8);
     func_8004C4B0(0x41);

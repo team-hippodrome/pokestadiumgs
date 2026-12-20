@@ -5,13 +5,13 @@
 
 
 /* mkdraft:func_88308530 begin */
-// Texture-page descriptor with the header func_8004CA60 expects: the compressed pixel data starts
+// Texture-page descriptor with the header Texture_GetData expects: the compressed pixel data starts
 // at the end of the header. Same layout as TextureRenderHeader in 4F800.c.
 //@src/4F800.c
 
 extern void func_800459AC(s32, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-// Draws one 20x20 glyph at (x, y) out of the four-column glyph atlas that func_8004C990(0x7B, 0)
+// Draws one 20x20 glyph at (x, y) out of the four-column glyph atlas that ResourceManager_GetTexture(0x7B, 0)
 // returns. `code` is a character code whose glyphs start at 0x61 ('a'): the atlas row is
 // (code - 0x61) / 4 and the column is (code - 0x61) % 4, so that row's pixels start
 // width * 20 bytes into the atlas. func_8830865C draws a whole string with this, one glyph per
@@ -30,8 +30,8 @@ void func_88308530(s32 x, s32 y, s32 code) {
     s32 row_offset;
 
     palette = code;
-    texture = func_8004C990(0x7B, 0);
-    pixels = func_8004CA60(texture);
+    texture = ResourceManager_GetTexture(0x7B, 0);
+    pixels = Texture_GetData(texture);
     width = texture->width;
     glyph = palette - 0x61;
     palette = 0;

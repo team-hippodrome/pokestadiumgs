@@ -555,12 +555,12 @@ void func_8F400EE0(s32 arg0, s32 arg1) {
     func_8004972C(0, 0, 0xFF, 0xFF);
     Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetActive(16, 0);
-    Font_PrintfAligned(320, 40, 1, func_8004C874(66, 8));
+    Font_PrintfAligned(320, 40, 1, Text_GetString(66, 8));
     if (arg0 != 0) {
         func_8004972C(0, 0, 0xFF, 0xFF);
         Font_SetPrimColor(0, 0xFF, 0xFF, 0xFF);
         Font_SetActive(8, 0);
-        Font_PrintfAligned(320, 64, 1, func_8004C874(66, D_8F402030[*(s16 *)&D_8F4020C0]));
+        Font_PrintfAligned(320, 64, 1, Text_GetString(66, D_8F402030[*(s16 *)&D_8F4020C0]));
     }
     if (arg1 != 0) {
         func_8004972C(0, 0, 0xFF, 0xFF);
@@ -572,22 +572,22 @@ void func_8F400EE0(s32 arg0, s32 arg1) {
     if (D_8F4020CC != NULL) {
         Font_SetActive(8, 0);
         func_8F400E74(D_8F4020E8, 0, D_8F4020EC);
-        Font_PrintfAligned(400, 100, 2, func_8004C874(66, 23));
-        Font_PrintfAligned(400, 120, 2, func_8004C874(66, 24));
+        Font_PrintfAligned(400, 100, 2, Text_GetString(66, 23));
+        Font_PrintfAligned(400, 120, 2, Text_GetString(66, 24));
         func_8F400E74(D_8F4020E8, 1, D_8F4020EE);
-        Font_PrintfAligned(400, 140, 2, func_8004C874(66, 25));
+        Font_PrintfAligned(400, 140, 2, Text_GetString(66, 25));
         func_8F400E74(D_8F4020E8, 2, D_8F4020F0);
-        Font_PrintfAligned(400, 160, 2, func_8004C874(66, 26));
+        Font_PrintfAligned(400, 160, 2, Text_GetString(66, 26));
         func_8F400E74(D_8F4020E8, 3, D_8F4020F2);
-        Font_PrintfAligned(400, 180, 2, func_8004C874(66, 27));
+        Font_PrintfAligned(400, 180, 2, Text_GetString(66, 27));
         func_8F400E74(D_8F4020E8, 4, D_8F4020F4);
-        Font_PrintfAligned(400, 200, 2, func_8004C874(66, 28));
+        Font_PrintfAligned(400, 200, 2, Text_GetString(66, 28));
         func_8F400E74(D_8F4020E8, 5, D_8F4020F6);
-        Font_PrintfAligned(400, 220, 2, func_8004C874(66, 29));
+        Font_PrintfAligned(400, 220, 2, Text_GetString(66, 29));
         func_8F400E74(D_8F4020E8, 6, D_8F4020F8);
-        Font_PrintfAligned(400, 240, 2, func_8004C874(66, 30));
+        Font_PrintfAligned(400, 240, 2, Text_GetString(66, 30));
         func_8F400E74(D_8F4020E8, 7, D_8F4020FA);
-        Font_PrintfAligned(400, 260, 1, func_8004C874(66, 31));
+        Font_PrintfAligned(400, 260, 1, Text_GetString(66, 31));
         func_8F400E74(D_8F4020E8, 0, D_8F4020EC);
         Font_PrintfAligned(400, 100, 0, "%03d", D_8F4020C2);
         Font_PrintfAligned(400, 120, 0, "%s", func_8004B7A4(D_8F4020C2));
@@ -619,7 +619,7 @@ void func_8F401464(void) {
     Font_EnableTwoCycleTexturing();
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetPrimColor(0, 0xFF, 0xFF, 0xFF);
-    Font_Printf(140, 140, func_8004C874(66, 19));
+    Font_Printf(140, 140, Text_GetString(66, 19));
     Font_DisableTwoCycleTexturing();
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     selection = (s16 *)&D_8F4020C0;
@@ -630,9 +630,9 @@ void func_8F401464(void) {
         } else {
             func_8004972C(0xFF, 0xFF, 0, 0xFF);
         }
-        Font_Printf(140, y, func_8004C874(66, D_8F402030[i]));
+        Font_Printf(140, y, Text_GetString(66, D_8F402030[i]));
         if (i == 4) {
-            Font_PrintfAligned(500, y, 2, func_8004C874(66, *extra + 34));
+            Font_PrintfAligned(500, y, 2, Text_GetString(66, *extra + 34));
         }
     }
     Font_DrawQueuedItems();
@@ -950,7 +950,7 @@ s32 fragment72_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x49434D4B);
     Gfx_InitDisplayListBuffers(0x18000, 0);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_8004C09C(3);
+    ResourceManager_Init(3);
     func_8004C4B0(0x42);
     Font_Init(0x18, 0);
     Asset_LoadToSegment(((u32)&D_1000000 & 0x0F000000) >> 24, &D_446E30, &D_447D00, 0);

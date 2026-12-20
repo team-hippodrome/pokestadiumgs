@@ -268,15 +268,15 @@ void func_8AF181F4(void) {
     func_8004C4B0(9);
     func_8004C4B0(0xB);
     func_8004C4B0(7);
-    func_8004C8C0(0x37U);
-    func_8004C8C0(0x143U);
+    ResourceManager_LoadTextureFile(0x37U);
+    ResourceManager_LoadTextureFile(0x143U);
     Font_ClearItemGroups(&D_8AF35030, 2);
     Font_SetItemGroups((s32) &D_8AF35030, 2);
-    Font_SetItemGroupAsset(0, func_8004C990(0x37, 0), 0, 0);
+    Font_SetItemGroupAsset(0, ResourceManager_GetTexture(0x37, 0), 0, 0);
     if (func_8AF00020() != 0) {
-        Font_SetItemGroupAsset(1, func_8004C990(0x37, 1), 0, 0);
+        Font_SetItemGroupAsset(1, ResourceManager_GetTexture(0x37, 1), 0, 0);
     } else {
-        Font_SetItemGroupAsset(1, func_8004C990(0x143, 0), 0, 0);
+        Font_SetItemGroupAsset(1, ResourceManager_GetTexture(0x143, 0), 0, 0);
     }
     func_8AF00504(0x78);
     func_8AF00504(0x35);

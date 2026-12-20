@@ -13,7 +13,7 @@ s32 func_80071940(s32 arg0, s32 arg1) {
     return arg1;
 }
 
-extern s32 func_8004DDF4(s32);
+extern s32 ModelLibrary_Load(s32);
 extern s32 func_8004DEF8(s32);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 void func_80071984(s32 arg0, s32 arg1) {
@@ -24,7 +24,7 @@ void func_80071984(s32 arg0, s32 arg1) {
     unk_func_80071984_entry *entry;
 
     before = main_pool_get_available();
-    func_8004DDF4(arg1);
+    ModelLibrary_Load(arg1);
     entry = &((unk_func_80071984 *)arg0)->unk_000[arg1];
     entry->unk_04 = func_8004DEF8(arg1);
     state = MainPool_AllocState(main_pool_get_available(), 0);

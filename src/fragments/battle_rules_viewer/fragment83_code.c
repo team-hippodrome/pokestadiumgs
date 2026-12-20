@@ -60,17 +60,17 @@ void func_82C002EC(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 void func_82C003B4(void) {
 }
 
-extern void *func_8004C990(s32, s32);
-extern void func_8004D1FC(void *);
+extern void *ResourceManager_GetTexture(s32, s32);
+extern void Texture_LoadBlock(void *);
 void func_82C003BC(u16 arg0, u16 arg1) {
-    void *value = func_8004C990(arg0, arg1);
-    func_8004D1FC(value);
+    void *value = ResourceManager_GetTexture(arg0, arg1);
+    Texture_LoadBlock(value);
 }
 
-extern void func_8004D19C(s32, s32, void *, s32, s32);
+extern void Texture_Draw(s32, s32, void *, s32, s32);
 void func_82C003F8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
-    void *value = func_8004C990(arg2, arg3);
-    func_8004D19C(arg0, arg1, value, 0, 0);
+    void *value = ResourceManager_GetTexture(arg2, arg3);
+    Texture_Draw(arg0, arg1, value, 0, 0);
 }
 
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
@@ -187,8 +187,8 @@ void func_82C00C78(void) {
     }
 }
 
-extern void func_8004D878(void *, s32, s32);
-extern void func_8004D998(s32, s32, void *, s32, s32);
+extern void Icon_LoadForPokemon(void *, s32, s32);
+extern void Icon_Draw(s32, s32, void *, s32, s32);
 extern void Font_ResetDrawState(void);
 extern void Font_DrawQueuedItems(void);
 extern void Font_SetActive(s32, s32);
@@ -273,10 +273,10 @@ void func_82C00F20(void) {
                     id = grid_page->ids[col];
                     if (id != 0) {
                         if (id != grid_page->loaded[col]) {
-                            func_8004D878(grid_page->tex[col], id, 0);
+                            Icon_LoadForPokemon(grid_page->tex[col], id, 0);
                             grid_page->loaded[col] = grid_page->ids[col];
                         }
-                        func_8004D998(*panel_x + col * 0x53 + 0x2F, *panel_y + row * 0x3D + D_82C05E80.unk_004 + 0x2B, grid_page->tex[col], 0, 0);
+                        Icon_Draw(*panel_x + col * 0x53 + 0x2F, *panel_y + row * 0x3D + D_82C05E80.unk_004 + 0x2B, grid_page->tex[col], 0, 0);
                     }
                 }
             }
@@ -444,7 +444,7 @@ void func_82C01FE4(void) {
 }
 
 /* mkdraft:func_82C02078 begin */
-extern s8 * func_8004C874(s32, s32);
+extern s8 * Text_GetString(s32, s32);
 extern void func_80049064(s32 arg0, s32 arg1, s32 arg2, s8 *text);
 extern void Font_SetActive(s32 arg0, s32 arg1);
 extern void func_8004972C(u8 r, u8 g, u8 b, u8 a);
@@ -482,7 +482,7 @@ void func_82C02078(void) {
         Font_SetActive(8, 1);
         Font_SetLineHeight(0x1A);
         func_80049064(((unk_D_82C04C38 *)&D_82C04C38)->panelRect.x + 0x14, ((unk_D_82C04C38 *)&D_82C04C38)->panelRect.y + 0xE, 0, (s8 *)&D_82C04C54);
-        func_80049064(*panel_x + 0x30, *panel_y + 0x13F, 0, func_8004C874(0x15, 0));
+        func_80049064(*panel_x + 0x30, *panel_y + 0x13F, 0, Text_GetString(0x15, 0));
         i = 0;
         if (((unk_D_82C04C38 *)&D_82C04C38)->unk_003[0] > 0) {
             do {
@@ -518,7 +518,7 @@ void func_82C02078(void) {
         if (*(s8 *)((u8 *)&D_82C04C38 + 0xA) < 3) {
             Font_ResetDrawState();
             Font_SetActive(8, 1);
-            func_80049064(*panel_x + 0x14, *panel_y + 0xE, 0, func_8004C874(0x15, 3));
+            func_80049064(*panel_x + 0x14, *panel_y + 0xE, 0, Text_GetString(0x15, 3));
             func_80049064(*panel_x + 0x1FE, *panel_y + 0xE, 2, (s8 *)&D_82C05E90);
             Font_DrawQueuedItems();
         }
@@ -1052,15 +1052,15 @@ void func_82C034C8(void) {
     } while ((*(u8 *)((u8 *)(&D_82C04C38) + (1))) != 9);
 }
 
-extern void func_8004C8C0(s32);
-void func_82C03524(void) { func_8004C8C0(0x101); func_8004C8C0(0x102); func_8004C8C0(0x33); func_8004C8C0(0x79); func_8004C8C0(0x1B); func_8004C8C0(0x1C); func_8004C8C0(0x123); }
+extern void ResourceManager_LoadTextureFile(s32);
+void func_82C03524(void) { ResourceManager_LoadTextureFile(0x101); ResourceManager_LoadTextureFile(0x102); ResourceManager_LoadTextureFile(0x33); ResourceManager_LoadTextureFile(0x79); ResourceManager_LoadTextureFile(0x1B); ResourceManager_LoadTextureFile(0x1C); ResourceManager_LoadTextureFile(0x123); }
 
 extern void func_8004C4B0();
 void func_82C03574(void) { func_8004C4B0(21); func_8004C4B0(19); }
 
 extern s32 func_8004C594(s32, s32);
-extern s8 * func_8004C874(s32, s32);
-extern void *func_8004C8A0(void *, s32, s32, s32);
+extern s8 * Text_GetString(s32, s32);
+extern void *Text_FormatString(void *, s32, s32, s32);
 extern s32 func_82C026D4(s32 arg0);
 s32 func_82C0359C(s32 *arg0, s32 arg1, u8 *arg2) {
     s32 result = 0;
@@ -1071,24 +1071,24 @@ s32 func_82C0359C(s32 *arg0, s32 arg1, u8 *arg2) {
         if (value < 0xFB) {
             arg0[0] = 1;
             func_8004C594(3, masked);
-            func_8004C8A0((s32 *)((u8 *)arg0 + 4), 0x50, 0x15, 0x11);
+            Text_FormatString((s32 *)((u8 *)arg0 + 4), 0x50, 0x15, 0x11);
         } else {
-            HAL_Strcpy((s8 *)arg0 + 4, func_8004C874(0x15, 0x12));
-            HAL_Strcpy((s8 *)arg0 + 0x54, func_8004C874(0x15, 0x2C));
+            HAL_Strcpy((s8 *)arg0 + 4, Text_GetString(0x15, 0x12));
+            HAL_Strcpy((s8 *)arg0 + 0x54, Text_GetString(0x15, 0x2C));
         }
         result = 1;
     }
     return result;
 }
 
-extern s8 *func_8004C874(s32, s32);
+extern s8 *Text_GetString(s32, s32);
 s32 func_82C03674(s32 arg0, s32 arg1, void *arg2) {
     s32 var_v1;
 
     var_v1 = 0;
     if ((*(s16 *)((u8 *)(arg2) + (0x34))) == 0) {
-        HAL_Strcpy(arg0 + 4, func_8004C874(0x15, 6));
-        HAL_Strcpy(arg0 + 0x54, func_8004C874(0x15, 0x1E));
+        HAL_Strcpy(arg0 + 4, Text_GetString(0x15, 6));
+        HAL_Strcpy(arg0 + 0x54, Text_GetString(0x15, 0x1E));
         var_v1 = 1;
     }
     return var_v1;
@@ -1097,26 +1097,26 @@ s32 func_82C03674(s32 arg0, s32 arg1, void *arg2) {
 s32 func_82C036E4(s32 arg0, s32 arg1, void *arg2) {
     switch (*(s16 *)((u8 *)arg2 + 0x34)) {
         case 11:
-            HAL_Strcpy(arg0 + 4, func_8004C874(21, 10));
-            HAL_Strcpy(arg0 + 0x54, func_8004C874(21, 36));
+            HAL_Strcpy(arg0 + 4, Text_GetString(21, 10));
+            HAL_Strcpy(arg0 + 0x54, Text_GetString(21, 36));
             break;
         case 5:
-            HAL_Strcpy(arg0 + 4, func_8004C874(21, 10));
-            HAL_Strcpy(arg0 + 0x54, func_8004C874(21, 37));
+            HAL_Strcpy(arg0 + 4, Text_GetString(21, 10));
+            HAL_Strcpy(arg0 + 0x54, Text_GetString(21, 37));
             break;
         case 1:
         case 2:
         case 3:
         case 4:
-            HAL_Strcpy(arg0 + 4, func_8004C874(21, 9));
-            HAL_Strcpy(arg0 + 0x54, func_8004C874(21, 35));
+            HAL_Strcpy(arg0 + 4, Text_GetString(21, 9));
+            HAL_Strcpy(arg0 + 0x54, Text_GetString(21, 35));
             break;
         default:
-            HAL_Strcpy(arg0 + 4, func_8004C874(21, 8));
+            HAL_Strcpy(arg0 + 4, Text_GetString(21, 8));
             if ((arg1 & 0xFF00) == 0x100) {
-                HAL_Strcpy(arg0 + 0x54, func_8004C874(21, 34));
+                HAL_Strcpy(arg0 + 0x54, Text_GetString(21, 34));
             } else {
-                HAL_Strcpy(arg0 + 0x54, func_8004C874(21, 33));
+                HAL_Strcpy(arg0 + 0x54, Text_GetString(21, 33));
             }
             break;
     }
@@ -1136,16 +1136,16 @@ s32 func_82C0383C(s32 arg0, s32 arg1, void *arg2) {
         case 12:
         case 13:
         case 14:
-            HAL_Strcpy(arg0 + 4, func_8004C874(21, 26));
-            HAL_Strcpy(arg0 + 0x54, func_8004C874(21, 55));
+            HAL_Strcpy(arg0 + 4, Text_GetString(21, 26));
+            HAL_Strcpy(arg0 + 0x54, Text_GetString(21, 55));
             result = 1;
             break;
         case 1:
         case 2:
         case 3:
         case 4:
-            HAL_Strcpy(arg0 + 4, func_8004C874(21, 26));
-            HAL_Strcpy(arg0 + 0x54, func_8004C874(21, 56));
+            HAL_Strcpy(arg0 + 4, Text_GetString(21, 26));
+            HAL_Strcpy(arg0 + 0x54, Text_GetString(21, 56));
             result = 1;
             break;
     }
@@ -1157,8 +1157,8 @@ s32 func_82C03904(s32 arg0, s32 arg1, void *arg2) {
 
     var_v1 = 0;
     if ((*(s16 *)((u8 *)(arg2) + (0x34))) == 5) {
-        HAL_Strcpy(arg0 + 4, func_8004C874(0x15, 0x19));
-        HAL_Strcpy(arg0 + 0x54, func_8004C874(0x15, 0x36));
+        HAL_Strcpy(arg0 + 4, Text_GetString(0x15, 0x19));
+        HAL_Strcpy(arg0 + 0x54, Text_GetString(0x15, 0x36));
         var_v1 = 1;
     }
     return var_v1;
@@ -1187,28 +1187,28 @@ s32 func_82C03974(s32 arg0, s32 arg1, void *arg2)
     case 3:
 
     case 4:
-      HAL_Strcpy(arg0 + 4, func_8004C874(21, 22));
-      HAL_Strcpy(arg0 + 0x54, func_8004C874(21, 51));
+      HAL_Strcpy(arg0 + 4, Text_GetString(21, 22));
+      HAL_Strcpy(arg0 + 0x54, Text_GetString(21, 51));
       break;
 
 
     case 12:
 
     case 13:
-      HAL_Strcpy(arg0 + 4, func_8004C874(21, 21));
+      HAL_Strcpy(arg0 + 4, Text_GetString(21, 21));
       if (!(arg1 & 0xFF00))
     {
-      HAL_Strcpy(arg0 + 0x54, func_8004C874(21, 50));
+      HAL_Strcpy(arg0 + 0x54, Text_GetString(21, 50));
     }
     else
     {
-      HAL_Strcpy(arg0 + 0x54, func_8004C874(21, 49));
+      HAL_Strcpy(arg0 + 0x54, Text_GetString(21, 49));
     }
       break;
 
     case 6:
-      HAL_Strcpy(arg0 + 4, func_8004C874(21, 21));
-      HAL_Strcpy(arg0 + 0x54, func_8004C874(21, 49));
+      HAL_Strcpy(arg0 + 4, Text_GetString(21, 21));
+      HAL_Strcpy(arg0 + 0x54, Text_GetString(21, 49));
       break;
 
     case 14:
@@ -1217,22 +1217,22 @@ s32 func_82C03974(s32 arg0, s32 arg1, void *arg2)
       if (temp_a1 == temp_a2)
     {
       func_8004C594(3, (s32) temp_a1);
-      func_8004C8A0(arg0 + 4, 80, 21, 19);
-      func_8004C8A0(arg0 + 0x54, 360, 21, 45);
+      Text_FormatString(arg0 + 4, 80, 21, 19);
+      Text_FormatString(arg0 + 0x54, 360, 21, 45);
     }
     else
     {
       if ((((s32) temp_a2) < 2) && (temp_a1 == 100))
       {
-        HAL_Strcpy(arg0 + 4, func_8004C874(21, 21));
-        HAL_Strcpy(arg0 + 0x54, func_8004C874(21, 49));
+        HAL_Strcpy(arg0 + 4, Text_GetString(21, 21));
+        HAL_Strcpy(arg0 + 0x54, Text_GetString(21, 49));
       }
       else
       {
         func_8004C594(2, (s32) temp_a2);
         func_8004C594(3, (s32) (*((u8 *) (((u8 *) arg2) + 0x37))));
-        func_8004C8A0(arg0 + 4, 80, 21, 20);
-        func_8004C8A0(arg0 + 0x54, 360, 21, 47);
+        Text_FormatString(arg0 + 4, 80, 21, 20);
+        Text_FormatString(arg0 + 0x54, 360, 21, 47);
       }
     }
       break;
@@ -1258,14 +1258,14 @@ s32 func_82C03974(s32 arg0, s32 arg1, void *arg2)
       }
       sp25 = var_v1;
       func_8004C594(3, (s32) temp_a1_2);
-      func_8004C8A0(arg0 + 4, 80, 21, 19);
-      func_8004C8A0(arg0 + 0x54, 360, 21, (s32) sp25);
+      Text_FormatString(arg0 + 4, 80, 21, 19);
+      Text_FormatString(arg0 + 0x54, 360, 21, (s32) sp25);
     }
     else
       if ((((s32) temp_a2_2) < 2) && (temp_a1_2 == 100))
     {
-      HAL_Strcpy(arg0 + 4, func_8004C874(21, 21));
-      HAL_Strcpy(arg0 + 0x54, func_8004C874(21, 49));
+      HAL_Strcpy(arg0 + 4, Text_GetString(21, 21));
+      HAL_Strcpy(arg0 + 0x54, Text_GetString(21, 49));
     }
     else
     {
@@ -1280,9 +1280,9 @@ s32 func_82C03974(s32 arg0, s32 arg1, void *arg2)
       }
       func_8004C594(2, (s32) temp_a2_2);
       func_8004C594(3, (s32) (*((u8 *) (((u8 *) arg2) + 0x37))));
-      func_8004C8A0(arg0 + 4, 80, 21, 20);
+      Text_FormatString(arg0 + 4, 80, 21, 20);
       sp25 = var_v1;
-      func_8004C8A0(arg0 + 0x54, 360, 21, (s32) sp25);
+      Text_FormatString(arg0 + 0x54, 360, 21, (s32) sp25);
     }
       break;
 
@@ -1292,7 +1292,7 @@ s32 func_82C03974(s32 arg0, s32 arg1, void *arg2)
 }
 
 extern s32 func_8004C594(s32, s32);
-extern void *func_8004C8A0(void *, s32, s32, s32);
+extern void *Text_FormatString(void *, s32, s32, s32);
 s32 func_82C03CA8(s32 arg0, s32 arg1, void *arg2) {
     s32 var_v1;
 
@@ -1306,8 +1306,8 @@ s32 func_82C03CA8(s32 arg0, s32 arg1, void *arg2) {
         arg1 = *(u16 *)((u8 *)(arg2) + 0x38);
         if (arg1 < (*((u8 *)(arg2) + 0x37) * 3)) {
             func_8004C594(3, arg1);
-            func_8004C8A0(arg0 + 4, 0x50, 0x15, 0x17);
-            func_8004C8A0(arg0 + 0x54, 0x168, 0x15, 0x34);
+            Text_FormatString(arg0 + 4, 0x50, 0x15, 0x17);
+            Text_FormatString(arg0 + 0x54, 0x168, 0x15, 0x34);
             var_v1 = 1;
         }
         break;
@@ -1324,14 +1324,14 @@ s32 func_82C03D50(s32 arg0, s32 arg1, s32 arg2) {
 
     var_v1 = 0;
     if ((arg1 & 0xFF00) == 0x300) {
-        HAL_Strcpy(arg0 + 4, func_8004C874(0x15, 0xC));
-        HAL_Strcpy(arg0 + 0x54, func_8004C874(0x15, 0x27));
+        HAL_Strcpy(arg0 + 4, Text_GetString(0x15, 0xC));
+        HAL_Strcpy(arg0 + 0x54, Text_GetString(0x15, 0x27));
         var_v1 = 1;
     }
     return var_v1;
 }
 
-extern s8 * func_8004C874(s32, s32);
+extern s8 * Text_GetString(s32, s32);
 s32 func_82C03DC0(s32 arg0, s32 arg1, void *arg2) {
     s32 var_v1;
 
@@ -1345,17 +1345,17 @@ s32 func_82C03DC0(s32 arg0, s32 arg1, void *arg2) {
     default:
         if (((*(u32 *)((u8 *)arg2 + 0x40) << 5) >> 31) != 0) {
             if (((*(u32 *)((u8 *)arg2 + 0x40) << 2) >> 31) != 0) {
-            HAL_Strcpy(arg0 + 4, func_8004C874(0x15, 0xE));
-            HAL_Strcpy(arg0 + 0x54, func_8004C874(0x15, 0x29));
+            HAL_Strcpy(arg0 + 4, Text_GetString(0x15, 0xE));
+            HAL_Strcpy(arg0 + 0x54, Text_GetString(0x15, 0x29));
             var_v1 = 1;
             } else {
-            HAL_Strcpy(arg0 + 4, func_8004C874(0x15, 0xD));
-            HAL_Strcpy(arg0 + 0x54, func_8004C874(0x15, 0x28));
+            HAL_Strcpy(arg0 + 4, Text_GetString(0x15, 0xD));
+            HAL_Strcpy(arg0 + 0x54, Text_GetString(0x15, 0x28));
             var_v1 = 1;
             }
         } else {
-            HAL_Strcpy(arg0 + 4, func_8004C874(0x15, 0xF));
-            HAL_Strcpy(arg0 + 0x54, func_8004C874(0x15, 0x2A));
+            HAL_Strcpy(arg0 + 4, Text_GetString(0x15, 0xF));
+            HAL_Strcpy(arg0 + 0x54, Text_GetString(0x15, 0x2A));
             var_v1 = 1;
         }
         break;
@@ -1364,31 +1364,31 @@ s32 func_82C03DC0(s32 arg0, s32 arg1, void *arg2) {
 }
 
 s32 func_82C03EE0(s8 *arg0, s32 arg1, s32 arg2) {
-    HAL_Strcpy(arg0 + 4, func_8004C874(0x15, 7));
-    HAL_Strcpy(arg0 + 0x54, func_8004C874(0x15, 0x20));
+    HAL_Strcpy(arg0 + 4, Text_GetString(0x15, 7));
+    HAL_Strcpy(arg0 + 0x54, Text_GetString(0x15, 0x20));
     return 1;
 }
 
-extern s8 * func_8004C874(s32, s32);
+extern s8 * Text_GetString(s32, s32);
 s32 func_82C03F40(s32 arg0, s32 arg1, void *arg2) {
     s32 var_v1;
 
     var_v1 = 0;
     if (((*(u32 *)((u8 *)arg2 + 0x40) << 4) >> 31) == 0) {
-        HAL_Strcpy(arg0 + 4, func_8004C874(0x15, 5));
-        HAL_Strcpy(arg0 + 0x54, func_8004C874(0x15, 0x1F));
+        HAL_Strcpy(arg0 + 4, Text_GetString(0x15, 5));
+        HAL_Strcpy(arg0 + 0x54, Text_GetString(0x15, 0x1F));
         var_v1 = 1;
     }
     return var_v1;
 }
 
-extern s8 * func_8004C874(s32, s32);
+extern s8 * Text_GetString(s32, s32);
 s32 func_82C03FB4(s32 arg0, s32 arg1, void *arg2) {
-    HAL_Strcpy(arg0 + 4, func_8004C874(0x15, 0x10));
+    HAL_Strcpy(arg0 + 4, Text_GetString(0x15, 0x10));
     if ((arg1 & 0xFF00) != 0x200 || (*(s16 *)((u8 *)arg2 + 0x34)) == 5) {
-        HAL_Strcpy(arg0 + 0x54, func_8004C874(0x15, 0x2B));
+        HAL_Strcpy(arg0 + 0x54, Text_GetString(0x15, 0x2B));
     } else {
-        HAL_Strcpy(arg0 + 0x54, func_8004C874(0x15, 0x3C));
+        HAL_Strcpy(arg0 + 0x54, Text_GetString(0x15, 0x3C));
     }
     return 1;
 }
@@ -1399,8 +1399,8 @@ s32 func_82C0405C(s32 arg0, s32 arg1, void *arg2) {
     if ((arg1 & 0xFF00) == 0x200) {
         switch (*(u16 *)((u8 *)arg2 + 0x34)) {
             case 5:
-                HAL_Strcpy(arg0 + 4, func_8004C874(21, 28));
-                HAL_Strcpy(arg0 + 0x54, func_8004C874(21, 58));
+                HAL_Strcpy(arg0 + 4, Text_GetString(21, 28));
+                HAL_Strcpy(arg0 + 0x54, Text_GetString(21, 58));
                 result = 1;
                 break;
             case 0:
@@ -1415,8 +1415,8 @@ s32 func_82C0405C(s32 arg0, s32 arg1, void *arg2) {
             case 12:
             case 13:
             case 14:
-                HAL_Strcpy(arg0 + 4, func_8004C874(21, 29));
-                HAL_Strcpy(arg0 + 0x54, func_8004C874(21, 59));
+                HAL_Strcpy(arg0 + 4, Text_GetString(21, 29));
+                HAL_Strcpy(arg0 + 0x54, Text_GetString(21, 59));
                 result = 1;
                 break;
         }
@@ -1424,7 +1424,7 @@ s32 func_82C0405C(s32 arg0, s32 arg1, void *arg2) {
     return result;
 }
 
-extern s8 *func_8004C874(s32, s32);
+extern s8 *Text_GetString(s32, s32);
 s32 func_82C0412C(s32 arg0, s32 arg1, void *arg2) {
     s32 var_v1;
 
@@ -1442,8 +1442,8 @@ s32 func_82C0412C(s32 arg0, s32 arg1, void *arg2) {
     case 12:
     case 13:
         if (((arg1 & 0xFF00) != 0x100) && ((arg1 & 0xFF00) != 0x200) && ((arg1 & 0xFF00) != 0x700)) {
-            HAL_Strcpy(arg0 + 4, func_8004C874(0x15, 0x18));
-            HAL_Strcpy(arg0 + 0x54, func_8004C874(0x15, 0x35));
+            HAL_Strcpy(arg0 + 4, Text_GetString(0x15, 0x18));
+            HAL_Strcpy(arg0 + 0x54, Text_GetString(0x15, 0x35));
             var_v1 = 1;
         }
         break;
@@ -1456,8 +1456,8 @@ s32 func_82C041CC(s32 arg0, s32 arg1, s32 arg2) {
 
     var_v1 = 0;
     if ((arg1 & 0xFF00) == 0x100) {
-        HAL_Strcpy(arg0 + 4, func_8004C874(0x15, 0x1B));
-        HAL_Strcpy(arg0 + 0x54, func_8004C874(0x15, 0x39));
+        HAL_Strcpy(arg0 + 4, Text_GetString(0x15, 0x1B));
+        HAL_Strcpy(arg0 + 0x54, Text_GetString(0x15, 0x39));
         var_v1 = 1;
     }
     return var_v1;
@@ -1547,50 +1547,50 @@ extern s32 func_8004C54C(s32, s8 *);
 // D_82C04C50; the mode is the u16 at offset 0x34 of that context. Every
 // handled mode stores a value under settings index 0x26 (func_8004C54C writes
 // the word at block + 0x26*4 + 0x2C of the block at D_80097120) and then
-// func_8004C8A0 opens the window at D_82C04C54 with args 0x32, 0x15, 1.
-// Modes 0..13 store the string returned by func_8004C874(0x13, n) with n
+// Text_FormatString opens the window at D_82C04C54 with args 0x32, 0x15, 1.
+// Modes 0..13 store the string returned by Text_GetString(0x13, n) with n
 // chosen per mode; mode 14 stores the context pointer itself. Modes 15 and
 // above do nothing.
 void func_82C0458C(void) {
     switch (*(u16 *)((u8 *)D_82C04C50 + 0x34)) {
     case 0:
-        func_8004C54C(0x26, func_8004C874(0x13, 3));
-        func_8004C8A0(&D_82C04C54, 0x32, 0x15, 1);
+        func_8004C54C(0x26, Text_GetString(0x13, 3));
+        Text_FormatString(&D_82C04C54, 0x32, 0x15, 1);
         return;
     case 1:
     case 2:
     case 3:
     case 4:
-        func_8004C54C(0x26, func_8004C874(0x13, 2));
-        func_8004C8A0(&D_82C04C54, 0x32, 0x15, 1);
+        func_8004C54C(0x26, Text_GetString(0x13, 2));
+        Text_FormatString(&D_82C04C54, 0x32, 0x15, 1);
         return;
     case 5:
-        func_8004C54C(0x26, func_8004C874(0x13, 0));
-        func_8004C8A0(&D_82C04C54, 0x32, 0x15, 1);
+        func_8004C54C(0x26, Text_GetString(0x13, 0));
+        Text_FormatString(&D_82C04C54, 0x32, 0x15, 1);
         return;
     case 6:
-        func_8004C54C(0x26, func_8004C874(0x13, 9));
-        func_8004C8A0(&D_82C04C54, 0x32, 0x15, 1);
+        func_8004C54C(0x26, Text_GetString(0x13, 9));
+        Text_FormatString(&D_82C04C54, 0x32, 0x15, 1);
         return;
     case 11:
-        func_8004C54C(0x26, func_8004C874(0x13, 0xA));
-        func_8004C8A0(&D_82C04C54, 0x32, 0x15, 1);
+        func_8004C54C(0x26, Text_GetString(0x13, 0xA));
+        Text_FormatString(&D_82C04C54, 0x32, 0x15, 1);
         return;
     case 7:
     case 8:
     case 9:
     case 10:
-        func_8004C54C(0x26, func_8004C874(0x13, 1));
-        func_8004C8A0(&D_82C04C54, 0x32, 0x15, 1);
+        func_8004C54C(0x26, Text_GetString(0x13, 1));
+        Text_FormatString(&D_82C04C54, 0x32, 0x15, 1);
         return;
     case 12:
     case 13:
-        func_8004C54C(0x26, func_8004C874(0x13, 6));
-        func_8004C8A0(&D_82C04C54, 0x32, 0x15, 1);
+        func_8004C54C(0x26, Text_GetString(0x13, 6));
+        Text_FormatString(&D_82C04C54, 0x32, 0x15, 1);
         return;
     case 14:
         func_8004C54C(0x26, (s8 *)D_82C04C50);
-        func_8004C8A0(&D_82C04C54, 0x32, 0x15, 1);
+        Text_FormatString(&D_82C04C54, 0x32, 0x15, 1);
         /* fallthrough */
     default:
         return;
@@ -1598,20 +1598,20 @@ void func_82C0458C(void) {
 }
 
 extern s32 func_8004C594(s32, s32);
-extern void *func_8004C8A0(void *, s32, s32, s32);
+extern void *Text_FormatString(void *, s32, s32, s32);
 s32 func_82C026D4(s32);
 void func_82C04778(void) {
     func_8004C594(3, func_82C026D4(D_82C04C50 + 0x14));
-    func_8004C8A0(&D_82C05E90, 0x3C, 0x15, 4);
+    Text_FormatString(&D_82C05E90, 0x3C, 0x15, 4);
 }
 
-extern void func_8004C09C(s32);
+extern void ResourceManager_Init(s32);
 s32 func_82C047C4(s32 arg0, s32 arg1) {
     typedef struct { u8 bytes[8]; } Blob;
     typedef struct { u8 a, b, c, d, e, pad; s16 f, g; u8 h; u8 pad2[9]; s32 i, j; } State;
     State *state;
     extern Blob D_82C04908;
-    func_8004C09C(0xB);
+    ResourceManager_Init(0xB);
     func_82C03524();
     func_82C03574();
     state = (State *)&D_82C04C38;

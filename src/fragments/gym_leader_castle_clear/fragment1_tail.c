@@ -144,19 +144,19 @@ s32 func_83503918(s32 arg0, void *arg1) {
     main_pool_push_state(0x474C4344);
     Gfx_InitDisplayListBuffers(0x20000, 0);
     sp24 = func_800082E0(1, 1, 2, 0, 2, 1);
-    func_8004C09C(7);
+    ResourceManager_Init(7);
     if (D_83503E84 == 0) {
-        D_83503F50 = func_8004D690(0x1A);
+        D_83503F50 = ResourceManager_LoadImage(0x1A);
     } else {
-        D_83503F50 = func_8004D690(0xD);
+        D_83503F50 = ResourceManager_LoadImage(0xD);
     }
     func_8004C4B0(0x49);
-    func_8004C8C0(0x136);
-    func_8004C8C0(0x102);
-    func_8004C8C0(0x101);
-    func_8004C8C0(0x44);
-    func_8004C8C0(0x35);
-    D_835040D8 = func_87F08E3C(func_8004C990(0x136, 0), 0x0F000000);
+    ResourceManager_LoadTextureFile(0x136);
+    ResourceManager_LoadTextureFile(0x102);
+    ResourceManager_LoadTextureFile(0x101);
+    ResourceManager_LoadTextureFile(0x44);
+    ResourceManager_LoadTextureFile(0x35);
+    D_835040D8 = func_87F08E3C(ResourceManager_GetTexture(0x136, 0), 0x0F000000);
     Font_Init(0x10, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8350026C();

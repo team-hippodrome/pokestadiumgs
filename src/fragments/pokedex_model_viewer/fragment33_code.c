@@ -138,8 +138,8 @@ void func_88400284(s32 arg0) {
     u8 *temp_v0;
     u8 *var_s2;
 
-    temp_v0 = func_8004C990(0x3C, 0);
-    var_s2 = func_8004CA60(temp_v0);
+    temp_v0 = ResourceManager_GetTexture(0x3C, 0);
+    var_s2 = Texture_GetData(temp_v0);
     var_s0 = 0;
     var_s1 = 0xD8;
     func_8800528C(arg0);
@@ -215,15 +215,15 @@ void func_88400610(void) {
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 0, 255, 255, 255);
     gDPSetCombineLERP(D_800D0510++, 0, 0, 0, ENVIRONMENT, TEXEL0, 0, ENVIRONMENT, 0, 0, 0, 0, ENVIRONMENT, TEXEL0, 0, ENVIRONMENT, 0);
-    func_8004D19C(42, 195, func_8004C990(268, 0), 0, 0);
+    Texture_Draw(42, 195, ResourceManager_GetTexture(268, 0), 0, 0);
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 0, 255, 0, 255);
     gDPSetCombineLERP(D_800D0510++, TEXEL0, 0, ENVIRONMENT, 0, TEXEL0, 0, ENVIRONMENT, 0, TEXEL0, 0, ENVIRONMENT, 0, TEXEL0, 0, ENVIRONMENT, 0);
     gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0);
-    func_8004D19C(D_884017E0->unk_46, 201, func_8004C990(270, 0), 0, 0);
+    Texture_Draw(D_884017E0->unk_46, 201, ResourceManager_GetTexture(270, 0), 0, 0);
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 255, 255, 150, 255);
-    func_8004D1FC(func_8004C990(269, 0));
+    Texture_LoadBlock(ResourceManager_GetTexture(269, 0));
     func_8840045C(28, 22, 75, 24);
     func_8840045C(D_884017E0->unk_3E, 194, D_884017E0->unk_40, 24);
     if (func_886000F0(D_884017E0->species) >= 2) {
@@ -236,7 +236,7 @@ void func_88400610(void) {
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 220, 255, 230, 255);
     gDPSetRenderMode(D_800D0510++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
-    func_8004D19C(268, 22, func_8004C990(270, 1), 0, 0);
+    Texture_Draw(268, 22, ResourceManager_GetTexture(270, 1), 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
     Font_ResetDrawState();
     Font_SetActive(1, 0);
@@ -368,11 +368,11 @@ void func_88401364(s32 arg0) {
     u16 species;
 
     func_8004C4B0(40);
-    func_8004C8C0(60);
-    func_8004C8C0(270);
-    func_8004C8C0(269);
-    func_8004C8C0(268);
-    func_8004C8C0(332);
+    ResourceManager_LoadTextureFile(60);
+    ResourceManager_LoadTextureFile(270);
+    ResourceManager_LoadTextureFile(269);
+    ResourceManager_LoadTextureFile(268);
+    ResourceManager_LoadTextureFile(332);
     D_884017E0 = Util_Malloc(sizeof(unk_D_884017E0));
     D_884017E0->species = arg0;
     // Ids above 253 index the species tables as 201 (Unown). func_886000C8 treats ids other
@@ -385,7 +385,7 @@ void func_88401364(s32 arg0) {
     table_index = species;
     D_884017E0->unk_34 = func_8006397C(table_index);
     D_884017E0->unk_35 = func_800639C0(table_index);
-    D_884017E0->unk_38 = func_8004C874(40, 16);
+    D_884017E0->unk_38 = Text_GetString(40, 16);
     temp_v0 = Font_MeasureString(1, 0, D_884017E0->unk_38);
     D_884017E0->unk_3C = 283 - temp_v0;
     D_884017E0->unk_3E = D_884017E0->unk_3C - 23;
@@ -433,7 +433,7 @@ s32 fragment33_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x5A4F4F4D);
     Gfx_InitDisplayListBuffers(0x14000, 0);
     sp24 = StageContext_Allocate(0, 1, 3, 1, 2, 1);
-    func_8004C09C(3);
+    ResourceManager_Init(3);
     D_8800687C = Font_Init(1, 0);
     Font_EnableLineBreak();
     func_88401364(arg1);

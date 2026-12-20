@@ -49,7 +49,7 @@ s32 func_8AF1BA18(s32 arg0, u8 *arg1) {
             break;
         case 1:
             D_8AF3759C = *(s8 *)(arg1 + 0x26);
-            D_8AF37594 = Text_CountLines(func_8004C874(*(u16 *)(arg1 + 0x30), *(u16 *)(arg1 + 0x32)));
+            D_8AF37594 = Text_CountLines(Text_GetString(*(u16 *)(arg1 + 0x30), *(u16 *)(arg1 + 0x32)));
             D_8AF37598 = D_8AF37594 * D_8AF3759C;
             D_8AF27494 = *(s16 *)(arg1 + 0xA) + D_8AF37598 - *(s16 *)((u8 *)D_8AF37240 + 0xE) - D_8AF3759C;
             if (D_8AF27494 <= 0) {

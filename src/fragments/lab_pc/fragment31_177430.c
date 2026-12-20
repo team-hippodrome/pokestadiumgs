@@ -40,7 +40,7 @@ typedef struct {
 
 extern u8 *D_88234568[];
 extern s32 func_88002958(u8 **, u16, s32, s16);
-extern s32 func_8004C874(s32, s32);
+extern s32 Text_GetString(s32, s32);
 
 void func_882041F0(void) {
     // Four bytes at 0x88234694 that menu->unk10 points at; as a function-scope
@@ -71,7 +71,7 @@ void func_882041F0(void) {
     }
     ((F31Menu *)&D_88234680)->unk1A = func_88002958(D_88234568, 5, 0x10, 1);
     for (i = 0; i < 5; i++) {
-        D_882346D0[i] = (u8 *)func_8004C874(0x1F, i + 6);
+        D_882346D0[i] = (u8 *)Text_GetString(0x1F, i + 6);
     }
     D_882346CA = func_88002958(D_882346D0, count, 8, 1) + 0x21;
     D_882346C8 = 0x24C - D_882346CA;
@@ -237,10 +237,10 @@ void func_88205200(s32 arg0, s32 arg1) {
 
 
 extern void *D_88234588[];
-extern s32 func_8004D1FC(void *);
+extern s32 Texture_LoadBlock(void *);
 extern s32 func_8004D27C(void *, s32, s32);
 extern void func_88002C2C(u8, u8, u8);
-extern s32 func_8004CA10(void *);
+extern s32 Texture_GetWidth(void *);
 extern s32 Font_DrawString(void *, s32, s32, void *, s32);
 extern s32 Font_SetLetterSpacing(s32);
 extern s16 Envelope_Advance(void *);
@@ -251,23 +251,23 @@ void func_882052F8(void) {
     if(D_88234680[0].state==0) return;
     gSPDisplayList(D_800D0510++,D_80094E38);
     gDPSetAlphaCompare(D_800D0510++,G_AC_NONE);
-    func_8004D1FC(D_8800ECC4);
+    Texture_LoadBlock(D_8800ECC4);
     func_8004D27C(D_8800ECC0,128,1);
     func_88000578(&color,D_8800686C);
     func_88002C2C(color.r,color.g,color.b);
     if(D_88234680[0].state!=3) {
         GfxRect_DrawTextured(0,0,385,60-D_88234680[0].x,0,0,
-            (s32)((1024.0f*func_8004CA10(D_8800ECC4)/385.0f)+(1024.0f*func_8004CA10(D_8800ECC4)/385.0f>0.0f?0.5f:-0.5f)),0,0);
+            (s32)((1024.0f*Texture_GetWidth(D_8800ECC4)/385.0f)+(1024.0f*Texture_GetWidth(D_8800ECC4)/385.0f>0.0f?0.5f:-0.5f)),0,0);
     }
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++,220,150,255,255);
     GfxRect_DrawTextured(393,0,247,304-D_88234680[0].y,0,0,
-        (s32)((1024.0f*func_8004CA10(D_8800ECC4)/247.0f)+(1024.0f*func_8004CA10(D_8800ECC4)/247.0f>0.0f?0.5f:-0.5f)),0,0);
+        (s32)((1024.0f*Texture_GetWidth(D_8800ECC4)/247.0f)+(1024.0f*Texture_GetWidth(D_8800ECC4)/247.0f>0.0f?0.5f:-0.5f)),0,0);
     if(D_88234680[0].state==3 && *(s32 *)((s32)D_88234564+28)==2) {
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++,220,220,180,255);
         GfxRect_DrawTextured(D_882346C8+5,326,(u16)D_882346CA-13,83,0,0,
-            (s32)((1024.0f*func_8004CA10(D_8800ECC4)/((u16)D_882346CA-13))+(1024.0f*func_8004CA10(D_8800ECC4)/((u16)D_882346CA-13)>0.0f?0.5f:-0.5f)),0,0);
+            (s32)((1024.0f*Texture_GetWidth(D_8800ECC4)/((u16)D_882346CA-13))+(1024.0f*Texture_GetWidth(D_8800ECC4)/((u16)D_882346CA-13)>0.0f?0.5f:-0.5f)),0,0);
     }
     func_88002BA0(220,220,180);
     func_88200180(0);
@@ -322,19 +322,19 @@ void func_882052F8(void) {
     }
     if(D_88234680[0].state!=3) {
         Font_SetActive(4,2);
-        Font_PrintfAligned(374,39-D_88234680[0].x,2,"%s %05d",func_8004C874(13,9),D_8800686A);
+        Font_PrintfAligned(374,39-D_88234680[0].x,2,"%s %05d",Text_GetString(13,9),D_8800686A);
     }
     if(D_88234680[0].state==3 && *(s32 *)((s32)D_88234564+28)==2) {
         Font_SetActive(8,2);
         func_8004972C(255,255,255,Envelope_Advance(&D_882346B0));
-        func_80049064(382,207,2,func_8004C874(31,0));
+        func_80049064(382,207,2,Text_GetString(31,0));
     }
     Font_DrawQueuedItems();
     if(D_88234680[0].state==3 && *(s32 *)((s32)D_88234564+28)==2) {
         alpha=Envelope_Advance(&D_882346BC);
         gSPDisplayList(D_800D0510++,D_88233790);
         for(i=0;i<4;i++) {
-            func_8004D1FC(D_88234588[i]);
+            Texture_LoadBlock(D_88234588[i]);
             gDPPipeSync(D_800D0510++);
             gDPSetEnvColor(D_800D0510++,0,0,0,alpha);
             GfxRect_DrawTextured(D_88233770[i*2]+2,D_88233770[i*2+1]+2,((s16 *)D_88234588[i])[0],((s16 *)D_88234588[i])[1],-16,-16,1024,1024,0);

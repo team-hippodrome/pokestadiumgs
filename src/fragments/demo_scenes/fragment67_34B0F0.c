@@ -19,7 +19,7 @@ extern unk_D_8291BC50 D_8291BC50;
 // File-scope bss, pinned at 0x8291BC68 by linker_scripts/us/datamig_bss.ld.
 static unk_D_8291BC68 D_8291BC68;
 
-extern void *func_8004C874(s32, s32);
+extern void *Text_GetString(s32, s32);
 void func_8290E5F0(void) {
     s32 i;
 
@@ -39,7 +39,7 @@ void func_8290E5F0(void) {
         D_8291BC68.text[i] = 0;
     }
     for (i = 0; i < 255; i++) D_8291BC68.revealed[i] = 0;
-    sprintf(D_8291BC68.text, func_8004C874(0x30, 0));
+    sprintf(D_8291BC68.text, Text_GetString(0x30, 0));
 }
 
 
@@ -313,7 +313,7 @@ void func_8290F36C(void) {
 
 M2C_UNK GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK func_800459AC(s32, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
-s32 func_8004CA60(u8 *);                          /* extern */
+s32 Texture_GetData(u8 *);                          /* extern */
 
 void func_8290F374(arg0, arg1, arg2, arg3, arg4)
     s16 arg0;
@@ -323,14 +323,14 @@ void func_8290F374(arg0, arg1, arg2, arg3, arg4)
     u8 *arg4;
 {
     if (arg4 != NULL) {
-        func_800459AC(func_8004CA60(arg4), M2C_FIELD(arg4, u8 *, 4), M2C_FIELD(arg4, u8 *, 5), M2C_FIELD(arg4, u16 *, 0), (s32) M2C_FIELD(arg4, u16 *, 2), 1, 0, 2, 2, 0, 0, 0, 0);
+        func_800459AC(Texture_GetData(arg4), M2C_FIELD(arg4, u8 *, 4), M2C_FIELD(arg4, u8 *, 5), M2C_FIELD(arg4, u16 *, 0), (s32) M2C_FIELD(arg4, u16 *, 2), 1, 0, 2, 2, 0, 0, 0, 0);
     }
     GfxRect_DrawTextured(arg0, arg1, arg2, arg3, 0, 0, 0x400, 0x400, 0);
 }
 
 extern void func_800468A0(s32);
-extern void *func_8004C990(s32, s32);
-extern void func_8004D19C(s32, s32, void *, s32, s32);
+extern void *ResourceManager_GetTexture(s32, s32);
+extern void Texture_Draw(s32, s32, void *, s32, s32);
 
 void func_8290F42C(void) {
     s32 w;
@@ -344,18 +344,18 @@ void func_8290F42C(void) {
     }
     gfx = D_800D0510++;
     gSPDisplayList(gfx, (u32)D_80094E38);
-    func_8004D19C(D_8291BC50.unk_00, D_8291BC50.unk_02, func_8004C990(0x1C6, 0), 0, 0);
+    Texture_Draw(D_8291BC50.unk_00, D_8291BC50.unk_02, ResourceManager_GetTexture(0x1C6, 0), 0, 0);
     switch (D_8291BC50.unk_10) {
         case 1:
         case 4:
-            func_8004D19C(D_8291BC50.unk_00 + 0x6C, D_8291BC50.unk_02 + 0x59, func_8004C990(0x1C6, 3), 0, 0);
+            Texture_Draw(D_8291BC50.unk_00 + 0x6C, D_8291BC50.unk_02 + 0x59, ResourceManager_GetTexture(0x1C6, 3), 0, 0);
             if (D_8291BC50.unk_00) {} // FAKE
-            func_8004D19C(D_8291BC50.unk_00 + 0x8F, D_8291BC50.unk_02 + 0x5F, func_8004C990(0x1C6, 1), 0, 0);
+            Texture_Draw(D_8291BC50.unk_00 + 0x8F, D_8291BC50.unk_02 + 0x5F, ResourceManager_GetTexture(0x1C6, 1), 0, 0);
             break;
         case 2:
         case 3:
-            func_8004D19C(D_8291BC50.unk_00 + 0x6C, D_8291BC52 + 0x59, func_8004C990(0x1C6, 4), 0, 0);
-            func_8004D19C(D_8291BC50.unk_00 + 0x8F, D_8291BC52 + 0x5F, func_8004C990(0x1C6, 2), 0, 0);
+            Texture_Draw(D_8291BC50.unk_00 + 0x6C, D_8291BC52 + 0x59, ResourceManager_GetTexture(0x1C6, 4), 0, 0);
+            Texture_Draw(D_8291BC50.unk_00 + 0x8F, D_8291BC52 + 0x5F, ResourceManager_GetTexture(0x1C6, 2), 0, 0);
             break;
         case 0:
         case 5:
@@ -364,11 +364,11 @@ void func_8290F42C(void) {
     switch (D_8291BC50.unk_12) {
         case 1:
         case 4:
-            func_8004D19C(D_8291BC50.unk_00 + 0x82, D_8291BC50.unk_02 + 0x7A, func_8004C990(0x1C6, 5), 0, 0);
+            Texture_Draw(D_8291BC50.unk_00 + 0x82, D_8291BC50.unk_02 + 0x7A, ResourceManager_GetTexture(0x1C6, 5), 0, 0);
             break;
         case 0:
         case 5:
-            func_8004D19C(D_8291BC50.unk_00 + 0x82, D_8291BC50.unk_02 + 0x7A, func_8004C990(0x1C6, 6), 0, 0);
+            Texture_Draw(D_8291BC50.unk_00 + 0x82, D_8291BC50.unk_02 + 0x7A, ResourceManager_GetTexture(0x1C6, 6), 0, 0);
             break;
         case 2:
         case 3:
@@ -380,11 +380,11 @@ void func_8290F42C(void) {
     D_800D0510 = (Gfx *)w + 1;
     gfx->words.w0 = 0xDE000000;
     gfx->words.w1 = (u32)D_80094E38;
-    func_8290F374(D_8291BC68.unk_00, D_8291BC68.unk_02, 0x1C3, 0x70, func_8004C990(0x150, 1));
-    func_8290F374(D_8291BC68.unk_00, D_8291BC68.unk_02 + 0x70, 0x1C3, 0x18, func_8004C990(0x150, 0));
-    func_8290F374(D_8291BC68.unk_00 + 0x1C3, D_8291BC68.unk_02, 0x18, 0x70, func_8004C990(0x150, 3));
-    func_8004D19C(D_8291BC68.unk_00 + 0x1C3, D_8291BC68.unk_02 + 0x70, func_8004C990(0x150, 2), 0, 0);
-    w = Font_MeasureTextExtent(0x10, 0, func_8004C874(0x30, 0));
+    func_8290F374(D_8291BC68.unk_00, D_8291BC68.unk_02, 0x1C3, 0x70, ResourceManager_GetTexture(0x150, 1));
+    func_8290F374(D_8291BC68.unk_00, D_8291BC68.unk_02 + 0x70, 0x1C3, 0x18, ResourceManager_GetTexture(0x150, 0));
+    func_8290F374(D_8291BC68.unk_00 + 0x1C3, D_8291BC68.unk_02, 0x18, 0x70, ResourceManager_GetTexture(0x150, 3));
+    Texture_Draw(D_8291BC68.unk_00 + 0x1C3, D_8291BC68.unk_02 + 0x70, ResourceManager_GetTexture(0x150, 2), 0, 0);
+    w = Font_MeasureTextExtent(0x10, 0, Text_GetString(0x30, 0));
     Font_ResetDrawState();
     Font_SetActive(0x10, 0);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -393,26 +393,26 @@ void func_8290F42C(void) {
     Font_DrawQueuedItems();
     Font_ResetDrawState();
     Font_SetActive(4, 0);
-    w = Font_MeasureTextExtent(4, 0, func_8004C874(0x30, 1));
-    Font_Printf(D_8291BC68.unk_00 - w + 0x1B8, D_8291BC68.unk_02 + 0x89, "%s", func_8004C874(0x30, 1));
+    w = Font_MeasureTextExtent(4, 0, Text_GetString(0x30, 1));
+    Font_Printf(D_8291BC68.unk_00 - w + 0x1B8, D_8291BC68.unk_02 + 0x89, "%s", Text_GetString(0x30, 1));
     Font_DrawQueuedItems();
     gfx = D_800D0510++;
     gSPDisplayList(gfx, (u32)D_80094E38);
-    func_8004D19C(D_8291BC68.unk_00 - w + 0x19A, D_8291BC68.unk_02 + 0x85, func_8004C990(0x32, 1), 0, 0);
+    Texture_Draw(D_8291BC68.unk_00 - w + 0x19A, D_8291BC68.unk_02 + 0x85, ResourceManager_GetTexture(0x32, 1), 0, 0);
     if (D_8291BC58 == 4) {
         if (D_8291BE6F == 0) {
-            func_8004D19C(0x1EB, 0x176, func_8004C990(0x35, 0), 0, 0);
+            Texture_Draw(0x1EB, 0x176, ResourceManager_GetTexture(0x35, 0), 0, 0);
         }
         if (D_8291BE6F == 1) {
-            func_8004D19C(0x1EB, 0x176, func_8004C990(0x35, 1), 0, 0);
+            Texture_Draw(0x1EB, 0x176, ResourceManager_GetTexture(0x35, 1), 0, 0);
         }
         if (D_8291BC58) {} // FAKE
         if (D_8291BE6F == 2) {
-            func_8004D19C(0x1EB, 0x176, func_8004C990(0x35, 2), 0, 0);
+            Texture_Draw(0x1EB, 0x176, ResourceManager_GetTexture(0x35, 2), 0, 0);
         }
         if (D_8291BC58) {} // FAKE
         if (D_8291BE6F == 3) {
-            func_8004D19C(0x1EB, 0x176, func_8004C990(0x35, 1), 0, 0);
+            Texture_Draw(0x1EB, 0x176, ResourceManager_GetTexture(0x35, 1), 0, 0);
         }
     }
 }
@@ -467,11 +467,11 @@ void func_8290FB1C(void) {
 extern s32 Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern s32 func_80047610(void);
-extern s32 func_8004C09C(s32);
+extern s32 ResourceManager_Init(s32);
 extern s32 func_8004C398(void);
 extern s32 func_8004C4B0(s32);
-extern s32 func_8004C8C0(s32);
-extern s32 func_8004D690(s32);
+extern s32 ResourceManager_LoadTextureFile(s32);
+extern s32 ResourceManager_LoadImage(s32);
 extern s32 D_1000000;
 extern s32 D_446E30;
 extern s32 D_447D00;
@@ -493,12 +493,12 @@ s32 func_8290FB3C(s32 arg0, s32 arg1) {
     Gfx_InitDisplayListBuffers(0x10000, 0);
     temp_s2 = func_800082E0(1, 0, 2, 0, 2, 1);
     Font_Init(0x1C, 0);
-    func_8004C09C(7);
-    D_8291BC48 = func_8004D690(0x19);
-    func_8004C8C0(0x1C6);
-    func_8004C8C0(0x150);
-    func_8004C8C0(0x35);
-    func_8004C8C0(0x32);
+    ResourceManager_Init(7);
+    D_8291BC48 = ResourceManager_LoadImage(0x19);
+    ResourceManager_LoadTextureFile(0x1C6);
+    ResourceManager_LoadTextureFile(0x150);
+    ResourceManager_LoadTextureFile(0x35);
+    ResourceManager_LoadTextureFile(0x32);
     func_8004C4B0(0x30);
     func_8290FB1C();
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);

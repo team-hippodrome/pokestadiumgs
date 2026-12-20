@@ -24,7 +24,7 @@ extern void func_84136AF8(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 extern void func_84134E00(u8 arg0);
 extern void func_8413523C(u8, u8);
 extern void (*D_84185EB0[])(void);
-extern void *func_8004C874(s32, s32);
+extern void *Text_GetString(s32, s32);
 extern void func_841383B4(u8, u8, u8);
 
 extern void func_841383B4(u8, u8, u8);
@@ -485,18 +485,18 @@ void func_841359D0(void) {
     }
 }
 extern s32 Text_CountLines(u8 *);
-extern void *func_8004C8A0(void *, s32, s32, s32);
+extern void *Text_FormatString(void *, s32, s32, s32);
 void BattleSnapshot_AppendText(u8 *snapshot, u16 text_id) {
     u8 *part;
     s32 lines;
     u8 *text;
     part = snapshot + 0x68;
     if (snapshot[0x1EA] + 1 < 4) {
-        text = func_8004C874(0x10, text_id);
+        text = Text_GetString(0x10, text_id);
 
         if (part[0x183] + (lines = Text_CountLines(text)) < 4) {
             *(u16 *)(part + 0x184 + part[0x182] * 2) = text_id;
-            func_8004C8A0(((u8(*)[0x80])part)[part[0x182]], 0x80, 0x10, text_id);
+            Text_FormatString(((u8(*)[0x80])part)[part[0x182]], 0x80, 0x10, text_id);
             part[0x182]++;
             part[0x183] += lines;
             *(s16 *)(part + 0x18C) = 30 + 10 * part[0x183];
@@ -533,7 +533,7 @@ void func_84135BDC(void *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) {
     s32 sp28;
     u8 *s0 = (u8 *)arg0 + 0x1F6;
 
-    func_8004C8A0(s0, 0x80, ((u8 *)D_841951F8[arg1])[0x49B] + 0x4C, arg4);
+    Text_FormatString(s0, 0x80, ((u8 *)D_841951F8[arg1])[0x49B] + 0x4C, arg4);
     Text_GetFaceTagArgs(&sp2C, &sp28, s0);
     s0[0x80] = arg1;
     s0[0x81] = arg1;
@@ -735,7 +735,7 @@ void BattleText_CollectEntriesForSide(u8 side) {
         parameter1 = 0;
         parameter0 = 0;
         code = 0;
-        Text_GetIconTagArgs(&code, &parameter0, &parameter1, func_8004C874(((u8 *)D_841951F8[side])[1179] + 76, text_id));
+        Text_GetIconTagArgs(&code, &parameter0, &parameter1, Text_GetString(((u8 *)D_841951F8[side])[1179] + 76, text_id));
         if (code > 0) {
             ((BattleTextRecord *)D_8419A020)[side].mask |= 1 << code;
             entry = ((BattleTextRecord *)D_8419A020)[side].entries[((BattleTextRecord *)D_8419A020)[side].count];
@@ -3214,7 +3214,7 @@ M2C_UNK func_80008514(s32);                                      /* extern */
 M2C_UNK func_80008574();                                         /* extern */
 M2C_UNK func_80035424(M2C_UNK);                                  /* extern */
 M2C_UNK func_80047610();                                         /* extern */
-M2C_UNK func_8004C09C(M2C_UNK);                                  /* extern */
+M2C_UNK ResourceManager_Init(M2C_UNK);                                  /* extern */
 M2C_UNK func_8004C398();                                         /* extern */
 M2C_UNK func_8410AA18(s32, s32, u8 *);                           /* extern */
 void Battle_InitState(s32, u8 *);                                /* extern */
@@ -3232,7 +3232,7 @@ u8 func_8413E2EC(s32 arg0, s32 arg1) {
     Gfx_InitDisplayListBuffers(0x20000, 0);
     sp24 = func_800082E0(0, 1, 3, 1, 2, 1);
     Asset_LoadToSegment((u32)((s32)&D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
-    func_8004C09C(0x43);
+    ResourceManager_Init(0x43);
     Battle_InitState(arg0, arg1);
     func_8410AA18(sp24, arg0, D_84199D80);
     func_8414831C(*D_8419A0A0);

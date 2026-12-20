@@ -125,7 +125,7 @@ void func_8004EE9C(s32 x, s32 y, s32 width, s32 height, TextureRenderHeader *top
     u8 *image;
 
     if ((topLeft != NULL) && (topRight != NULL) && (bottomLeft != NULL) && (bottomRight != NULL)) {
-        image = func_8004CA60(topLeft);
+        image = Texture_GetData(topLeft);
         func_800459AC((s32)image, topLeft->format, topLeft->size, topLeft->width, topLeft->height, 1, 0, 2,
                       2, 0, 0, 0, 0);
         first_corner_width = topLeft->width;
@@ -133,7 +133,7 @@ void func_8004EE9C(s32 x, s32 y, s32 width, s32 height, TextureRenderHeader *top
         GfxRect_DrawTextured(x, y, first_corner_width, first_corner_height, 0, 0, 0x400, 0x400, 0);
 
         // Top edge, then the top-right corner.
-        func_800459AC((s32)func_8004CA60(topRight), topRight->format, topRight->size, topRight->width, topRight->height, 1,
+        func_800459AC((s32)Texture_GetData(topRight), topRight->format, topRight->size, topRight->width, topRight->height, 1,
                       0, 2, 2, 0, 0, 0, 0);
         GfxRect_DrawTextured(topLeft->width + x, y, width - topLeft->width - topRight->width, topRight->height, 0, 0,
                              0, 0x400, 0);
@@ -141,7 +141,7 @@ void func_8004EE9C(s32 x, s32 y, s32 width, s32 height, TextureRenderHeader *top
         GfxRect_DrawTextured(right - topRight->width, y, topRight->width, topRight->height, 0, 0, 0x400, 0x400, 0);
 
         // Left edge, then the bottom-left corner.
-        func_800459AC((s32)func_8004CA60(bottomLeft), bottomLeft->format, bottomLeft->size, bottomLeft->width,
+        func_800459AC((s32)Texture_GetData(bottomLeft), bottomLeft->format, bottomLeft->size, bottomLeft->width,
                       bottomLeft->height, 1, 0, 2, 2, 0, 0, 0, 0);
         GfxRect_DrawTextured(x, topLeft->height + y, bottomLeft->width, height - topLeft->height - bottomLeft->height,
                              0, 0, 0x400, 0, 0);
@@ -150,7 +150,7 @@ void func_8004EE9C(s32 x, s32 y, s32 width, s32 height, TextureRenderHeader *top
                              0);
 
         // Bottom edge, right edge, then the bottom-right corner.
-        func_800459AC((s32)func_8004CA60(bottomRight), bottomRight->format, bottomRight->size, bottomRight->width,
+        func_800459AC((s32)Texture_GetData(bottomRight), bottomRight->format, bottomRight->size, bottomRight->width,
                       bottomRight->height, 1, 0, 2, 2, 0, 0, 0, 0);
         GfxRect_DrawTextured(bottomLeft->width + x, bottom - bottomLeft->height,
                              width - bottomLeft->width - bottomRight->width, bottomRight->height, 0, 0, 0, 0x400, 0);
@@ -172,7 +172,7 @@ void Ui_DrawMirroredTextureBorder(s32 x, s32 y, s32 width, s32 height, TextureRe
     s32 vertical;
 
     if (texture != NULL) {
-        func_800459AC((s32)func_8004CA60(texture), texture->format, texture->size,
+        func_800459AC((s32)Texture_GetData(texture), texture->format, texture->size,
                       texture->width, texture->height, 1, 0, 2, 2, 0, 0, 0, 0);
         vertical = (texture->height - 1) << 5;
         GfxRect_DrawTextured(x, y, texture->width, texture->height,
@@ -305,13 +305,13 @@ void UiPanelNode_Draw(u8 *node, s32 x, s32 y) {
             gDPSetEnvColor(D_800D0510++, tint.channels.r, tint.channels.g, tint.channels.b, tint.channels.a);
             if (!same_keys) {
                 func_8004EE9C(x, y, ((unk_func_8004F350 *)node)->unk_00.unk_0C, ((unk_func_8004F350 *)node)->unk_00.unk_0E,
-                              (TextureRenderHeader *)func_8004C990(((unk_func_8004F350 *)node)->unk_2C, ((unk_func_8004F350 *)node)->unk_2E),
-                              (TextureRenderHeader *)func_8004C990(((unk_func_8004F350 *)node)->unk_30, ((unk_func_8004F350 *)node)->unk_32),
-                              (TextureRenderHeader *)func_8004C990(((unk_func_8004F350 *)node)->unk_34, ((unk_func_8004F350 *)node)->unk_36),
-                              (TextureRenderHeader *)func_8004C990(((unk_func_8004F350 *)node)->unk_38, ((unk_func_8004F350 *)node)->unk_3A));
+                              (TextureRenderHeader *)ResourceManager_GetTexture(((unk_func_8004F350 *)node)->unk_2C, ((unk_func_8004F350 *)node)->unk_2E),
+                              (TextureRenderHeader *)ResourceManager_GetTexture(((unk_func_8004F350 *)node)->unk_30, ((unk_func_8004F350 *)node)->unk_32),
+                              (TextureRenderHeader *)ResourceManager_GetTexture(((unk_func_8004F350 *)node)->unk_34, ((unk_func_8004F350 *)node)->unk_36),
+                              (TextureRenderHeader *)ResourceManager_GetTexture(((unk_func_8004F350 *)node)->unk_38, ((unk_func_8004F350 *)node)->unk_3A));
             } else {
                 Ui_DrawMirroredTextureBorder(x, y, ((unk_func_8004F350 *)node)->unk_00.unk_0C, ((unk_func_8004F350 *)node)->unk_00.unk_0E,
-                              (TextureRenderHeader *)func_8004C990(((unk_func_8004F350 *)node)->unk_34, ((unk_func_8004F350 *)node)->unk_36));
+                              (TextureRenderHeader *)ResourceManager_GetTexture(((unk_func_8004F350 *)node)->unk_34, ((unk_func_8004F350 *)node)->unk_36));
             }
         }
     }
@@ -385,7 +385,7 @@ void UiImageNode_DrawUnscaled(u8 *node, s32 x, s32 y) {
         }
     }
     if (entry >= 0) {
-        image_address = func_8004C990(((unk_func_8004FC50 *)node)->unk_24, entry);
+        image_address = ResourceManager_GetTexture(((unk_func_8004FC50 *)node)->unk_24, entry);
     }
     if (((unk_func_8004FC50 *)node)->unk_00.unk_01 & 1) {
         flags = 1;
@@ -402,7 +402,7 @@ void UiImageNode_DrawUnscaled(u8 *node, s32 x, s32 y) {
             setup_packet = D_800D0510++;
             gDPSetTextureLUT(setup_packet, G_TT_RGBA16);
         }
-        func_8004D150(x, y, image_address, 0, flags, 0);
+        Texture_DrawFlipped(x, y, image_address, 0, flags, 0);
         if (((TextureRenderHeader *)image_address)->format == G_IM_FMT_CI) {
             restore_packet = D_800D0510++;
             gDPSetTextureLUT(restore_packet, G_TT_NONE);
@@ -499,7 +499,7 @@ void UiTextNode_Draw(u8 *node, s32 x, s32 y) {
     two_colors = 0;
     draw_x = x;
     if (((unk_func_800501F0 *)node)->unk_00.flags & 2) {
-        text = func_8004C8A0(buffer, 512, archive_key[0], ((unk_func_800501F0 *)node)->unk_32);
+        text = Text_FormatString(buffer, 512, archive_key[0], ((unk_func_800501F0 *)node)->unk_32);
         font_id = ((unk_func_800501F0 *)node)->unk_24;
         if (font_id != 0 && text != NULL) {
             text_width = Font_MeasureTextExtent(font_id, 0, text);
@@ -712,10 +712,10 @@ loop:
 }
 
 
-extern u8 *func_8004D878(u8 *, s32, u8 *);
+extern u8 *Icon_LoadForPokemon(u8 *, s32, u8 *);
 extern void func_8004C398(void);
 // Builds six 40-by-40 RGBA16 party-icon slots for the GB Tower state at +0x2204.
-// Deck_ReadEntries supplies the party records; func_8004D878 renders each icon.
+// Deck_ReadEntries supplies the party records; Icon_LoadForPokemon renders each icon.
 //@src/615D0.c
 //@src/4CC20.c
 u8 *GbTower_LoadPartyIcons(void) {
@@ -739,10 +739,10 @@ u8 *GbTower_LoadPartyIcons(void) {
                 handle = func_8006218C(32, port, 0, 0);
                 count = Deck_ReadEntries(party[0], 6, handle);
                 func_80062304(handle);
-                func_8004C09C(8);
+                ResourceManager_Init(8);
                 cursor = allocated;
                 for (i = 0; i < count; i++) {
-                    func_8004D878(cursor, 0, party[i]);
+                    Icon_LoadForPokemon(cursor, 0, party[i]);
                     cursor += 3200;
                 }
                 func_8004C398();

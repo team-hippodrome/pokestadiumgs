@@ -633,7 +633,7 @@ void Fragment6_DrawAvailableEntryList(void *definition, u8 *state, s16 *origin) 
         } else {
             func_8004972C(255, 255, 255, (s32)(255.0f * weight));
         }
-        Font_Printf(origin[0] + 111, origin[1] + row_y + 70, func_8004C874(44, label));
+        Font_Printf(origin[0] + 111, origin[1] + row_y + 70, Text_GetString(44, label));
     }
     Font_DrawQueuedItems();
     scroll = state[67];
@@ -795,18 +795,18 @@ void func_83101D74(void *arg0) {
     s32 temp_v1;
 
     main_pool_push_state(0x46425352);
-    func_8004C09C(7);
-    temp_v0 = func_8004D690(0x16);
+    ResourceManager_Init(7);
+    temp_v0 = ResourceManager_LoadImage(0x16);
     *(void **)((u8 *)arg0 + 0x5C) = temp_v0;
-    func_8004C8C0(0x32);
-    func_8004C8C0(0x76);
+    ResourceManager_LoadTextureFile(0x32);
+    ResourceManager_LoadTextureFile(0x76);
     WidgetTree_OpenMessagePanel_fragment4(arg0);
     func_8004C594(1, ((u8 *)arg0)[0x40] + ((u8 *)arg0)[0x43] - 1);
     func_8004C594(2, ((u8 *)arg0)[0xCB]);
     func_817000A4();
-    temp_v1 = (s32)func_8004C874(0x2C, 0x3F);
+    temp_v1 = (s32)Text_GetString(0x2C, 0x3F);
     func_81700974(0, 0, 0x30, 0x10, temp_v1, D_831038C7, D_831038D0, 0);
-    temp_v1 = (s32)func_8004C874(0x2C, 0x40);
+    temp_v1 = (s32)Text_GetString(0x2C, 0x40);
     func_81700974(1, 0x280, 0x30, 8, temp_v1, D_831038C7, D_831038D0, 0);
     if (((u8 *)arg0)[0x1F] != 0) {
         func_81700C70(0);

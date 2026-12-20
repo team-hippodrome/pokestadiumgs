@@ -238,7 +238,7 @@ void func_82304608(s32 x, s32 y, void *texture, u8 *colorTop, u8 *colorBottom, s
     rows_per_chunk = func_80046540(width, 0x1000);
     chunk_count = func_800464F8(remaining_height, rows_per_chunk);
     vertices = Gfx_AllocDisplayList((chunk_count * 4) * (sizeof(Vtx)));
-    base = func_8004CA60(texture);
+    base = Texture_GetData(texture);
     if (vertices != 0) {
         gSPDisplayList(D_800D0510++, D_82305C20);
         gDPPrim2(D_800D0510++, 0, 0, ((u8 *) colorTop)[0], ((u8 *) colorTop)[1], ((u8 *) colorTop)[2], 0xFF);
@@ -314,7 +314,7 @@ s32 func_823049A8(s32 arg0, s32 arg1) {
         shade[0] = (target_color[3] * blend) / 0xFF;
         shade[1] = (target_color[4] * blend) / 0xFF;
         shade[2] = (target_color[5] * blend) / 0xFF;
-        sprite = func_8004C990(0x49, 2);
+        sprite = ResourceManager_GetTexture(0x49, 2);
         func_82304608(-((s32)*(u16 *)((u8 *)sprite + 0) / 2),
                       (s32)*(u16 *)((u8 *)sprite + 2) / 2,
                       sprite, color, shade,
@@ -419,7 +419,7 @@ void func_82304F5C(s32 x, s32 y, void *texture, void *colorTop, void *colorBotto
     rows_per_chunk = func_80046540(width, 0x1000);
     chunk_count = func_800464F8(remaining_height, rows_per_chunk);
     vertices = Gfx_AllocDisplayList((chunk_count * 4) * (sizeof(Vtx)));
-    base = func_8004CA60(texture);
+    base = Texture_GetData(texture);
     if (vertices != 0) {
         gSPDisplayList(D_800D0510++, D_82305C40);
         gDPSetPrimColor2(D_800D0510++, 0, 0, ((u8 *) colorTop)[0], ((u8 *) colorTop)[1], ((u8 *) colorTop)[2], 0xFF);
@@ -516,7 +516,7 @@ void func_823053A8(void) {
         func_8003F018(rec->obj2);
         func_80037E3C(rec->obj2, f2, i);
         func_8003F114(rec->obj2, 0, -1, sp48);
-        rec->unk_2D0 = func_8004C990(bb[0], bb[1]);
+        rec->unk_2D0 = ResourceManager_GetTexture(bb[0], bb[1]);
         rec->unk_2D4 = 0;
         rec->unk_2D8 = 0;
         rec->unk_2DC = i;
@@ -538,7 +538,7 @@ void func_823053A8(void) {
     func_8003F018(D_82306980);
     func_80037E3C(D_82306980, func_82304520, 0);
     func_8003F114(D_82306980, 0, -1, sp44);
-    D_82306AE8 = func_8004C990(0x49, 0);
+    D_82306AE8 = ResourceManager_GetTexture(0x49, 0);
 }
 
 /* mkdraft:func_823055DC begin */

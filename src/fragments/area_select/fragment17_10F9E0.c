@@ -115,13 +115,13 @@ s32 AreaSelect_MaikoFaceAnimNodeCb(s32 arg0, void *arg1) {
 
 /* mkdraft:AreaSelect_InitContext begin */
 extern void _bzero(void *, s32);
-extern s32 func_8004DC6C(s32 arg0);
-extern void func_8004DCFC(u8 *cursor, s32 *flags);
+extern s32 UiScript_Load(s32 arg0);
+extern void UiScript_CheckResources(u8 *cursor, s32 *flags);
 extern void func_8004E308(void *arg0, void *arg1, void *arg2);
 
 // Slide state kept between this fragment's geo callbacks; AreaSelect_Main passes
 // the address of sAreaSelectContext to AreaSelect_InitContext. Fields 0x8-0x18 hold the cursors
-// that func_8004DCFC scans for the condition flags combined at 0x8220025C.
+// that UiScript_CheckResources scans for the condition flags combined at 0x8220025C.
 
 // arg0 is typed s32 * by the file's prototype, which AreaSelect_Main calls with
 // &sAreaSelectContext; the casts below reach the state fields through that prototype.
@@ -139,28 +139,28 @@ void AreaSelect_InitContext(s32 *arg0, s32 arg1) {
 
     _bzero(((AreaSelectContext *)arg0), 0x28);
     ((AreaSelectContext *)arg0)->selectedArea = -1;
-    ((AreaSelectContext *)arg0)->backdrop = func_8004D690(6);
-    ((AreaSelectContext *)arg0)->maikoLayout = (u8 *)func_8004DC6C(0xD);
-    ((AreaSelectContext *)arg0)->gbCheckLayout = (u8 *)func_8004DC6C(0x14);
-    ((AreaSelectContext *)arg0)->mainUiLayout = (u8 *)func_8004DC6C(0x1A);
-    ((AreaSelectContext *)arg0)->messageUiLayout = (u8 *)func_8004DC6C(0xAA);
-    ((AreaSelectContext *)arg0)->subMenuUiLayout = (u8 *)func_8004DC6C(0xBD);
+    ((AreaSelectContext *)arg0)->backdrop = ResourceManager_LoadImage(6);
+    ((AreaSelectContext *)arg0)->maikoLayout = (u8 *)UiScript_Load(0xD);
+    ((AreaSelectContext *)arg0)->gbCheckLayout = (u8 *)UiScript_Load(0x14);
+    ((AreaSelectContext *)arg0)->mainUiLayout = (u8 *)UiScript_Load(0x1A);
+    ((AreaSelectContext *)arg0)->messageUiLayout = (u8 *)UiScript_Load(0xAA);
+    ((AreaSelectContext *)arg0)->subMenuUiLayout = (u8 *)UiScript_Load(0xBD);
     if (((AreaSelectContext *)arg0)->maikoLayout != NULL) {
-        func_8004DCFC(((AreaSelectContext *)arg0)->maikoLayout, &scan_flags_0);
+        UiScript_CheckResources(((AreaSelectContext *)arg0)->maikoLayout, &scan_flags_0);
     }
     if (((AreaSelectContext *)arg0)->gbCheckLayout != NULL) {
-        func_8004DCFC(((AreaSelectContext *)arg0)->gbCheckLayout, &scan_flags_1);
+        UiScript_CheckResources(((AreaSelectContext *)arg0)->gbCheckLayout, &scan_flags_1);
     }
     if (((AreaSelectContext *)arg0)->mainUiLayout != NULL) {
-        func_8004DCFC(((AreaSelectContext *)arg0)->mainUiLayout, &scan_flags_2);
+        UiScript_CheckResources(((AreaSelectContext *)arg0)->mainUiLayout, &scan_flags_2);
     }
     if (((AreaSelectContext *)arg0)->messageUiLayout != NULL) {
-        func_8004DCFC(((AreaSelectContext *)arg0)->messageUiLayout, &scan_flags_3);
+        UiScript_CheckResources(((AreaSelectContext *)arg0)->messageUiLayout, &scan_flags_3);
     }
     if (((AreaSelectContext *)arg0)->subMenuUiLayout != NULL) {
-        func_8004DCFC(((AreaSelectContext *)arg0)->subMenuUiLayout, &scan_flags_4);
+        UiScript_CheckResources(((AreaSelectContext *)arg0)->subMenuUiLayout, &scan_flags_4);
     }
-    func_8004C8C0(0xE);
+    ResourceManager_LoadTextureFile(0xE);
     Font_Init(scan_flags_0 | 8 | scan_flags_1 | scan_flags_2 | scan_flags_3 | scan_flags_4, 0);
     pool_state = MainPool_AllocState(main_pool_get_available(), 0);
     ((AreaSelectContext *)arg0)->maikoUiTree =
@@ -273,7 +273,7 @@ void AreaSelect_Main(u32 arg0, s32 arg1) {
     main_pool_push_state(0x47424348); // "GBCH"
     Gfx_InitDisplayListBuffers(0x20000, 0);
     configuration = func_800082E0(1, 0, 2, 0, 2, 1);
-    func_8004C09C(263);
+    ResourceManager_Init(263);
     func_80055948(3);
     AreaSelect_InitContext(&sAreaSelectContext, arg1);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);

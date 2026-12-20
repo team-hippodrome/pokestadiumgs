@@ -88,11 +88,11 @@ void func_87E0CA2C(void *arg0, s32 arg1) {
 }
 
 void func_87E0CB88(void) {
-    func_8004C8C0(0x1B2);
-    func_8004C8C0(0x160);
-    func_8004C8C0(0x1B4);
-    func_8004C8C0(0x161);
-    func_8004C8C0(0x19F);
+    ResourceManager_LoadTextureFile(0x1B2);
+    ResourceManager_LoadTextureFile(0x160);
+    ResourceManager_LoadTextureFile(0x1B4);
+    ResourceManager_LoadTextureFile(0x161);
+    ResourceManager_LoadTextureFile(0x19F);
 }
 
 void func_87E0CBC8(void *arg0) {
@@ -924,19 +924,19 @@ void ListSlots_DrawPanel(void *context) {
     gDPSetRenderMode(D_800D0510++, G_RM_CLD_SURF, G_RM_CLD_SURF2);
     gDPSetCombine(D_800D0510++, 0x377E6E, 0x11FCF279);
     gDPSetPrimColor(D_800D0510++, 0, 0, 0, 0, 0, 0);
-    func_8004D19C(5, 5, func_8004C990(434, entry->resource), 0, 0);
+    Texture_Draw(5, 5, ResourceManager_GetTexture(434, entry->resource), 0, 0);
     func_87F0D600(func_87E0167C(), entry->index, 5, 5, 1.0f, 1.0f);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetTextureFilter(D_800D0510++, G_TF_POINT);
     gDPSetRenderMode(D_800D0510++, G_RM_CLD_SURF, G_RM_CLD_SURF2);
     if ((entry->record->flags << 17) >> 31) {
-        func_8004D19C(13, 0, func_8004C990(436, 0), 0, 0);
+        Texture_Draw(13, 0, ResourceManager_GetTexture(436, 0), 0, 0);
     }
     gDPPipeSync(D_800D0510++);
     slot = entry->slots;
     for (i = 0; i < 9; i++, slot++) {
         if (slot->flags & 8) {
-            func_8004D1FC((u8 *)func_8004C990(352, D_87E1A494[5]));
+            Texture_LoadBlock((u8 *)ResourceManager_GetTexture(352, D_87E1A494[5]));
             gDPSetCombine(D_800D0510++, 0xFFD3FF, 0xFFA6FF7F);
             gDPSetEnvColor(D_800D0510++, 0, 0, 0, 64);
             GfxRect_DrawTextured((s16)(i * 27 + 43), 6, 24, 24, 0, 0, 1024, 1024, 0);
@@ -958,7 +958,7 @@ void ListSlots_DrawPanel(void *context) {
             } else {
                 slot->color.channels.a = 255;
             }
-            func_8004D1FC((u8 *)func_8004C990(352, D_87E1A494[frame]));
+            Texture_LoadBlock((u8 *)ResourceManager_GetTexture(352, D_87E1A494[frame]));
             gDPSetCombine(D_800D0510++, 0x50D2A1, 0xFFA7FFFF);
             gDPSetEnvColor(D_800D0510++, slot->color.channels.r, slot->color.channels.g, slot->color.channels.b, slot->color.channels.a);
             GfxRect_DrawTextured((s16)(i * 27 + 43), 6, 24, 24, 0, 0, 1024, 1024, 0);
@@ -968,10 +968,10 @@ void ListSlots_DrawPanel(void *context) {
     gDPSetRenderMode(D_800D0510++, G_RM_CLD_SURF, G_RM_CLD_SURF2);
     gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFEF379);
     gDPSetEnvColor(D_800D0510++, entry->color.channels.r, entry->color.channels.g, entry->color.channels.b, entry->color.channels.a);
-    func_8004D19C(286, 6, func_8004C990(353, 0), 0, 0);
+    Texture_Draw(286, 6, ResourceManager_GetTexture(353, 0), 0, 0);
     gDPPipeSync(D_800D0510++);
     gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF279);
-    func_8004D19C(294, 10, func_8004C990(415, entry->record->count), 0, 0);
+    Texture_Draw(294, 10, ResourceManager_GetTexture(415, entry->record->count), 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 

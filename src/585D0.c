@@ -3454,7 +3454,7 @@ void *func_8005EE88(s32 arg0, s32 arg1, void *arg2) {
         case 3:
         case 4:
             func_8004C594(2, arg1 + 1);
-            func_8004C8A0(arg2, 0x12, 0x41, 0);
+            Text_FormatString(arg2, 0x12, 0x41, 0);
             break;
         case 5:
         case 6:
@@ -4099,10 +4099,10 @@ s32 GbSave_RepairCrystalEggTrainerNames(s32 port) {
                     if (cursor[party_index + 1] == 0xFD) {
                         trainer_name = ((GbSaveBoxName *)cursor)[party_index] + 296;
                         func_80060E48(decoded_name, trainer_name);
-                        if (HAL_Strcmp(decoded_name, func_8004C874(65, 4)) == 0) {
+                        if (HAL_Strcmp(decoded_name, Text_GetString(65, 4)) == 0) {
                             HAL_Memset(trainer_name, 0x50, 11);
                             changed = 1;
-                            func_80060EC8(trainer_name, func_8004C874(65, 3));
+                            func_80060EC8(trainer_name, Text_GetString(65, 3));
                         }
                     }
                     party_index++;

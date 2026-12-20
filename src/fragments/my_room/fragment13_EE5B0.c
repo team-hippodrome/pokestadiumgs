@@ -209,7 +209,7 @@ s32 func_82400A9C(s32 arg0, s32 arg1) {
     main_pool_push_state(0x6D524F4D);
     Gfx_InitDisplayListBuffers(0x31000, 0);
     sp24 = func_800082E0(0, 0, 3, 1, 2, 1);
-    func_8004C09C(0x23);
+    ResourceManager_Init(0x23);
     _bzero(D_824090A0, 0x268);
     fragment3_main(D_824092EC);
     Font_Init(0xF, 0);

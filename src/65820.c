@@ -129,7 +129,7 @@ void Game_State11_Options(void) {
 
 extern void func_8000644C();
 void func_80035140(s32 value);
-void func_8004C020(void);
+void ResourceManager_LoadBootText(void);
 void PokeIcon_StartThread(void);
 void func_8006D240(void);
 void Game_ThreadInit(void) {
@@ -137,7 +137,7 @@ void Game_ThreadInit(void) {
     func_8000644C();
     func_80035140(1);
     func_80035620();
-    func_8004C020();
+    ResourceManager_LoadBootText();
     Font_LoadAnkTables();
     PokeIcon_StartThread();
     func_8006D240();

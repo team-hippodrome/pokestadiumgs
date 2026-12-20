@@ -238,14 +238,14 @@ void Fragment14_DrawPanelContents(Fragment14PanelRect *rectangle, f32 arg1, s32 
     Font_SetLineHeight(28);
     func_8004972C(255, 255, 255, (s32)(255.0f * arg1));
     if (header_height >= 4) {
-        Font_Printf(rectangle->x + 20, (s32)(rectangle->y + 14 - ((1.0f - arg1) * 34.0f)), func_8004C874(15, 0x4B));
+        Font_Printf(rectangle->x + 20, (s32)(rectangle->y + 14 - ((1.0f - arg1) * 34.0f)), Text_GetString(15, 0x4B));
         Font_PrintfAligned(rectangle->x + rectangle->width - 24, (s32)(rectangle->y + 14 - ((1.0f - arg1) * 34.0f)), 2,
-            func_8004C874(15, *(s16 *)((u8 *)arg4 + 0x3E)));
-        Font_Printf(rectangle->x + 53, lower_y + 12, func_8004C874(15, 0x4A));
+            Text_GetString(15, *(s16 *)((u8 *)arg4 + 0x3E)));
+        Font_Printf(rectangle->x + 53, lower_y + 12, Text_GetString(15, 0x4A));
     }
     Font_SetActive(16, 1);
     for (index = 0; index < 4; index++) {
-        Font_Printf(text_x, rectangle->y + index * 32 + 53, func_8004C874(15, index + 0x46));
+        Font_Printf(text_x, rectangle->y + index * 32 + 53, Text_GetString(15, index + 0x46));
     }
     Font_DrawQueuedItems();
     if (arg1 > 0.99f && arg2 >= 0 && arg2 < 4) {

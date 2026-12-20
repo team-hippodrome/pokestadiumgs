@@ -399,10 +399,10 @@ void func_885075A8(void) {
     }
     if (*(s16 *)((u8 *)D_88523010 + 0x1E) <= 0) {
         for (; var_s0 != 3; var_s0 += 1, var_s1 += 4) {
-            *(s32 *)var_s1 = func_8004C874(0x34, var_s0 + 0x14);
+            *(s32 *)var_s1 = Text_GetString(0x34, var_s0 + 0x14);
         }
         var_s1 = func_88002958(sp68, 3, 8, 1) & 0xFFFF;
-        var_s0 = ((s32)*(u16 *)((u8 *)func_8004C990(0x79, 0)) + var_s1 + 0x35) & 0xFFFF;
+        var_s0 = ((s32)*(u16 *)((u8 *)ResourceManager_GetTexture(0x79, 0)) + var_s1 + 0x35) & 0xFFFF;
         func_880048D4(0, 3, 0x13F - (var_s0 >> 1), 0x11F, 0, 1, 0xE6, 0xFF, 0xF0,
                       (s32 *)D_88000E4C, (s32 *)D_88000E4C, (s32 *)D_88000E4C, (s32 *)D_88000E4C, 0, 0, 2);
         *(s32 *)((u8 *)D_88523010 + 8) = (s32)&D_8800EDE8;
@@ -479,12 +479,12 @@ void func_8850779C(void) {
             s3 = func_88500CF0(k);
             Font_SetActive(4, 0);
             if (!(s3[0x1E] & 1)) {
-                Font_PrintfAligned(k * 0x11C + 0x54, 0xA8, 0, "%s%d", func_8004C874(0xD, 0x11), s3[0]);
+                Font_PrintfAligned(k * 0x11C + 0x54, 0xA8, 0, "%s%d", Text_GetString(0xD, 0x11), s3[0]);
             }
             Font_SetLetterSpacing(1);
             for (j = 0, s2 = 0xC2; j != 3; j++, s2 += 0x1A) {
                 if (j != 0 || !(s3[0x1E] & 1)) {
-                    Font_PrintfAligned(k * 0x11C + 0x91, s2, 2, (const char *)func_8004C874(0x34, j + 0xD));
+                    Font_PrintfAligned(k * 0x11C + 0x91, s2, 2, (const char *)Text_GetString(0x34, j + 0xD));
                 }
             }
             Font_SetActive(8, 1);
@@ -497,39 +497,39 @@ void func_8850779C(void) {
             }
             s2 = (s16)(s2 + 0x1A);
             if (s3[0x1E] & 1) {
-                Font_DrawString(D_8800687C, s0, s2, func_8004C874(0x34, 0x10), 1);
+                Font_DrawString(D_8800687C, s0, s2, Text_GetString(0x34, 0x10), 1);
             } else {
                 Font_DrawString(D_8800687C, s0, s2, (s32)(s3 + 0x40), 1);
             }
             s2 = (s16)(s2 + 0x1A);
             if (s3[0x1E] & 1) {
-                Font_DrawString(D_8800687C, s0, s2, func_8004C874(0x34, 0x10), 1);
+                Font_DrawString(D_8800687C, s0, s2, Text_GetString(0x34, 0x10), 1);
             } else {
                 Font_PrintfAligned(s0, s2, 0, "%05d", *(u16 *)(s3 + 6));
             }
             Font_DrawString(D_8800687C, k * 0x111 + 0x58, 0x2B, (s32)(*pe + 6), 1);
             Font_SetActive(4, 0);
-            Font_PrintfAligned(k * 0x111 + 0xBE, 0x2F, 0, "%s %05d", func_8004C874(0xD, 9), *(u16 *)(*pe + 4));
+            Font_PrintfAligned(k * 0x111 + 0xBE, 0x2F, 0, "%s %05d", Text_GetString(0xD, 9), *(u16 *)(*pe + 4));
         }
         if (D_88523010->mode != 0) {
             Font_SetActive(8, 1);
-            Font_PrintfAligned(0x13F, 0x19C, 1, (const char *)func_8004C874(0x34, 0x17));
+            Font_PrintfAligned(0x13F, 0x19C, 1, (const char *)Text_GetString(0x34, 0x17));
             if (*(s32 *)(*(u8 **)((u8 *)D_88523010 + 8) + 0x20) == 2) {
                 if (D_88523018.state == 3) {
                     Font_SetActive(0x10, 1);
-                    Font_PrintfAligned(0x13F, 0x145, 1, (const char *)func_8004C874(0x34, 0x18));
+                    Font_PrintfAligned(0x13F, 0x145, 1, (const char *)Text_GetString(0x34, 0x18));
                 } else {
-                    s0 = (s16)(*(s16 *)(*(u8 **)((u8 *)D_88523010 + 8) + 0xC) + *(u16 *)func_8004C990(0x79, 0) + 0x1F);
+                    s0 = (s16)(*(s16 *)(*(u8 **)((u8 *)D_88523010 + 8) + 0xC) + *(u16 *)ResourceManager_GetTexture(0x79, 0) + 0x1F);
                     for (k = 0, s2 = 0x12C; k != 3; k++, s2 += 0x1A) {
-                        Font_DrawString(D_8800687C, s0, s2, func_8004C874(0x34, k + 0x14), 1);
+                        Font_DrawString(D_8800687C, s0, s2, Text_GetString(0x34, k + 0x14), 1);
                     }
                 }
             }
         } else {
             Font_SetActive(0x10, 1);
-            Font_DrawString(D_8800687C, 0xD8, 0x13F, func_8004C874(0x34, 0x11), 1);
+            Font_DrawString(D_8800687C, 0xD8, 0x13F, Text_GetString(0x34, 0x11), 1);
             for (k = 0, s2 = 0x163; k != 2; k++, s2 += 0x20) {
-                Font_DrawString(D_8800687C, 0x112, s2, func_8004C874(0x34, k + 0x12), 1);
+                Font_DrawString(D_8800687C, 0x112, s2, Text_GetString(0x34, k + 0x12), 1);
             }
         }
         Font_DrawQueuedItems();

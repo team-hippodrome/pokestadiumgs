@@ -1429,7 +1429,7 @@ void func_8006D068(s8 *arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5) {
         break;
     }
     if (var_s0 >= 0) {
-        func_8004C8A0(arg0, arg1, 0x12, var_s0);
+        Text_FormatString(arg0, arg1, 0x12, var_s0);
     }
 }
 /* mkdraft:func_8006D068 end */

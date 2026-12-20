@@ -7,11 +7,11 @@
 
 
 extern s32 Envelope_Advance(void *);
-extern s32 func_8004C8C0();
-extern s32 func_8004C990(s32, s32);
+extern s32 ResourceManager_LoadTextureFile();
+extern s32 ResourceManager_GetTexture(s32, s32);
 void func_88004FF0(s32 archive) {
     s32 entry;
-    func_8004C8C0(archive);
+    ResourceManager_LoadTextureFile(archive);
     switch (archive) {
     case 0x3A:
         entry = 0;
@@ -20,7 +20,7 @@ void func_88004FF0(s32 archive) {
         entry = 0;
         break;
     }
-    D_8800EF3C = func_8004C990(archive, entry);
+    D_8800EF3C = ResourceManager_GetTexture(archive, entry);
 }
 
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
@@ -43,7 +43,7 @@ void func_8800528C(s32 mode) {
     }
 }
 
-extern s32 func_8004D1FC(u8 *);
+extern s32 Texture_LoadBlock(u8 *);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 /* The legacy wrapper forwards an opaque fourth argument that retail ignores. */
 #ifdef CC_CHECK
@@ -65,7 +65,7 @@ s16 height;
     stepY = (s32)((((f32)textureHeight * 1024.0f / (f32)halfHeight > 0.0f) ? 0.5f : -0.5f) +
                  ((f32)textureHeight * 1024.0f / (f32)halfHeight));
     func_8800528C(mode);
-    func_8004D1FC((u8 *)(u32)D_8800EF3C);
+    Texture_LoadBlock((u8 *)(u32)D_8800EF3C);
     func_80044270(0, 0, halfWidth, halfHeight, -16, -16, stepX, stepY, 0);
     func_80044270(halfWidth, 0, halfWidth, halfHeight, ((textureWidth - 1) << 5) + 16, -16, -stepX, stepY, 0);
     func_80044270(0, halfHeight, halfWidth, halfHeight, -16, ((textureHeight - 1) << 5) + 16, stepX, -stepY, 0);
@@ -87,11 +87,11 @@ void func_88005714(void *arg0) {
 
 
 extern void func_8004C594(s32, s32);
-extern void *func_8004C874(s32, s32);
-extern void *func_8004C8A0(void *, s32, s32, s32);
+extern void *Text_GetString(s32, s32);
+extern void *Text_FormatString(void *, s32, s32, s32);
 extern s32 func_88002958(u8 **, u16, s32, s16);
 extern s32 func_8004D27C(u8 *, s32, s32);
-extern s32 func_8004CA10(u8 *);
+extern s32 Texture_GetWidth(u8 *);
 extern void func_88002C2C(u8, u8, u8);
 extern void func_88002BA0(u8, u8, u8);
 extern void func_88002CB8(s16, s16, u16, u16);
@@ -111,10 +111,10 @@ void func_88005740(void) {
     s32 n;
 
     func_8004C594(1, *(u8 *)&D_8800EF41 + 1);
-    strs[0] = func_8004C874(0x27, 9);
-    strs[1] = func_8004C8A0(buf, 0x80, 0x27, 10);
-    strs[2] = func_8004C874(0x27, 11);
-    strs[3] = func_8004C874(0x27, 12);
+    strs[0] = Text_GetString(0x27, 9);
+    strs[1] = Text_FormatString(buf, 0x80, 0x27, 10);
+    strs[2] = Text_GetString(0x27, 11);
+    strs[3] = Text_GetString(0x27, 12);
     for (i = 0; i < 4; i++) {
         lens[i] = Text_CountLines(strs[i]);
     }
@@ -129,12 +129,12 @@ void func_88005740(void) {
     // FAKE: keeps lens[1]/lens[2] live past the box height so its spill lands at 0x3C.
     if (lens[1] > lens[2] && lens[2] > lens[1]) {}
     ys[3] = y + (count - lens[3]) * 26 + 13;
-    func_8004D1FC(D_8800ECC4);
+    Texture_LoadBlock(D_8800ECC4);
     func_8004D27C(D_8800ECC0, 0x80, 1);
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_88002C2C(0xFF, 0xAA, 0x8C);
     // One line: as1 fills the delay slot as retail does.
-    n = func_8004CA10(D_8800ECC4); GfxRect_DrawTextured(x + 5, y + 5, w - 13, (s16)(count * 20 + count * 6 + 23) - 13, 0, 0, (s32)((((f32)func_8004CA10(D_8800ECC4) * 1024.0f / (f32)(w - 13)) > 0.0f ? 0.5f : -0.5f) + 1024.0f * (f32)n / (f32)(w - 13)), 0, 0);
+    n = Texture_GetWidth(D_8800ECC4); GfxRect_DrawTextured(x + 5, y + 5, w - 13, (s16)(count * 20 + count * 6 + 23) - 13, 0, 0, (s32)((((f32)Texture_GetWidth(D_8800ECC4) * 1024.0f / (f32)(w - 13)) > 0.0f ? 0.5f : -0.5f) + 1024.0f * (f32)n / (f32)(w - 13)), 0, 0);
     func_88002BA0(0xFF, 0xAA, 0x8C);
     func_88002CB8(x, y, w, (s16)(count * 20 + count * 6 + 23));
     gSPDisplayList(D_800D0510++, D_80094F50);

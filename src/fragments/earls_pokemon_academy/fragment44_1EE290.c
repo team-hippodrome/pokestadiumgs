@@ -159,8 +159,8 @@ s32 func_8AF003A8(s16 arg0) {
 
 /* mkdraft:func_8AF00410 begin */
 extern void func_8AC00FFC(s32);
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(u8 *, s32 *);
+extern s32 UiScript_Load(s32);
+extern void UiScript_CheckResources(u8 *, s32 *);
 
 u8 *func_8AF00410(s16 arg0) {
     u8 *found;
@@ -182,8 +182,8 @@ u8 *func_8AF00410(s16 arg0) {
     *(s16 *)(entry + 2) = arg0;
     *(s16 *)(entry + 4) = 1;
     func_8AC00FFC(func_8AF00360((u8)D_8AF2BF10));
-    dc6c = func_8004DC6C(arg0);
-    func_8004DCFC((u8 *)dc6c, NULL);
+    dc6c = UiScript_Load(arg0);
+    UiScript_CheckResources((u8 *)dc6c, NULL);
     allocState = MainPool_AllocState(main_pool_get_available(), 0);
     rec = (u8 *)func_8004EB58((s32)allocState, dc6c);
     *(s32 *)(entry + 8) = (s32)rec;
@@ -196,8 +196,8 @@ u8 *func_8AF00410(s16 arg0) {
 
 /* mkdraft:func_8AF00504 begin */
 extern void func_8AC00FFC(s32);
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(u8 *, s32 *);
+extern s32 UiScript_Load(s32);
+extern void UiScript_CheckResources(u8 *, s32 *);
 extern s32 func_8AC00DF4();
 
 u8 *func_8AF00504(s16 arg0) {
@@ -223,8 +223,8 @@ u8 *func_8AF00504(s16 arg0) {
     func_8AC00FFC(load.tag);
     sLoadState.flag = 0;
     sLoadState.tag = load.tag;
-    load.stream = func_8004DC6C(arg0);
-    func_8004DCFC((u8 *)load.stream, NULL);
+    load.stream = UiScript_Load(arg0);
+    UiScript_CheckResources((u8 *)load.stream, NULL);
     load.pool = MainPool_AllocState(main_pool_get_available(), 0);
     load.record = (u8 *)func_8004EB58((s32)load.pool, load.stream);
     *(s32 *)(load.entry + 8) = (s32)load.record;
@@ -311,27 +311,27 @@ void func_8AF00770(s16 arg0) {
         D_8AF263EC = 1;
         switch (arg0) {
         case 1:
-            D_8AF2BACC = func_8004D690(4);
+            D_8AF2BACC = ResourceManager_LoadImage(4);
             func_8AF073B4();
             return;
         case 3:
-            D_8AF2BACC = func_8004D690(14);
+            D_8AF2BACC = ResourceManager_LoadImage(14);
             func_8AF07AAC(2);
             return;
         case 4:
-            D_8AF2BACC = func_8004D690(14);
+            D_8AF2BACC = ResourceManager_LoadImage(14);
             func_8AF07AAC(3);
             return;
         case 5:
-            D_8AF2BACC = func_8004D690(14);
+            D_8AF2BACC = ResourceManager_LoadImage(14);
             func_8AF07AAC(4);
             return;
         case 7:
-            D_8AF2BACC = func_8004D690(16);
+            D_8AF2BACC = ResourceManager_LoadImage(16);
             func_8AF08000();
             return;
         case 8:
-            D_8AF2BACC = func_8004D690(16);
+            D_8AF2BACC = ResourceManager_LoadImage(16);
             func_8AF08CB4();
             return;
         case 9:
@@ -351,11 +351,11 @@ void func_8AF00770(s16 arg0) {
             func_8AF0F2EC();
             return;
         case 13:
-            D_8AF2BACC = func_8004D690(16);
+            D_8AF2BACC = ResourceManager_LoadImage(16);
             func_8AF10D08();
             return;
         case 14:
-            D_8AF2BACC = func_8004D690(16);
+            D_8AF2BACC = ResourceManager_LoadImage(16);
             func_8AF12EB8();
             return;
         case 15:
@@ -363,7 +363,7 @@ void func_8AF00770(s16 arg0) {
             func_8AF14648();
             return;
         case 16:
-            D_8AF2BACC = func_8004D690(16);
+            D_8AF2BACC = ResourceManager_LoadImage(16);
             func_8AF15F28();
             return;
         case 17:
@@ -371,27 +371,27 @@ void func_8AF00770(s16 arg0) {
             func_8AF169A4();
             return;
         case 18:
-            D_8AF2BACC = func_8004D690(16);
+            D_8AF2BACC = ResourceManager_LoadImage(16);
             func_8AF17264();
             return;
         case 19:
-            D_8AF2BACC = func_8004D690(16);
+            D_8AF2BACC = ResourceManager_LoadImage(16);
             func_8AF181F4();
             return;
         case 20:
-            D_8AF2BACC = func_8004D690(16);
+            D_8AF2BACC = ResourceManager_LoadImage(16);
             func_8AF1A764();
             return;
         case 21:
-            D_8AF2BACC = func_8004D690(16);
+            D_8AF2BACC = ResourceManager_LoadImage(16);
             func_8AF1B5E0();
             return;
         case 22:
-            D_8AF2BACC = func_8004D690(16);
+            D_8AF2BACC = ResourceManager_LoadImage(16);
             func_8AF1BB9C();
             return;
         case 23:
-            D_8AF2BACC = func_8004D690(16);
+            D_8AF2BACC = ResourceManager_LoadImage(16);
             func_8AF1C830();
             return;
         case 24:
@@ -419,11 +419,11 @@ void func_8AF00770(s16 arg0) {
             func_8AF2123C();
             return;
         case 31:
-            D_8AF2BACC = func_8004D690(14);
+            D_8AF2BACC = ResourceManager_LoadImage(14);
             func_8AF233B4();
             return;
         case 36:
-            D_8AF2BACC = func_8004D690(4);
+            D_8AF2BACC = ResourceManager_LoadImage(4);
             func_8AF25028();
             return;
         case 2:
@@ -601,7 +601,7 @@ void func_8AF01020(s16 arg0, s16 arg1) {
     // (t6, t7, t8, t9, t2, t3). Diff score 350 with a single << 0xC.
     arg0 += 10.0f * D_80087E50[((((s32)D_8AF2BDC4 << 6) << 6) & 0xFFFF) >> 4];
     gSPDisplayList(D_800D0510++, D_80094E38);
-    func_8004D1FC((u8 *) D_8AF2BF20);
+    Texture_LoadBlock((u8 *) D_8AF2BF20);
     gSPTextureRectangle(D_800D0510++, arg0 << 2, arg1 << 2, (arg0 + 0x28) << 2, (arg1 + 0x19) << 2, G_TX_RENDERTILE, 0, 0,
                         1 << 10, 1 << 10);
     gSPDisplayList(D_800D0510++, D_80094F50);
@@ -609,8 +609,8 @@ void func_8AF01020(s16 arg0, s16 arg1) {
 /* mkdraft:func_8AF01020 end */
 
 /* mkdraft:func_8AF0118C begin */
-extern s32 func_8004CA10(u16 *);
-extern s32 func_8004CA24(u16 *);
+extern s32 Texture_GetWidth(u16 *);
+extern s32 Texture_GetHeight(u16 *);
 
 
 #define FIELD(expr, type, offset) (*(type)((u8 *)(expr) + (offset)))
@@ -631,10 +631,10 @@ void func_8AF0118C(s16 arg0, s16 arg1, void *arg2) {
     temp_s1 += 40.0f * D_80087E50[((((s32)D_8AF2BDC4 << 6) << 6) & 0xFFFF) >> 4];
     sp20 = (FIELD(arg2, u8 *, 1) & 1) != 0;
     gSPDisplayList(D_800D0510++, D_80094E38);
-    sp24 = func_8004C990((s32) FIELD(arg2, u16 *, 0x24), (s32) FIELD(arg2, u16 *, 0x26));
-    sp2C = func_8004CA10((u16 *) sp24);
-    sp2A = func_8004CA24((u16 *) sp24);
-    func_8004D1FC((u8 *) sp24);
+    sp24 = ResourceManager_GetTexture((s32) FIELD(arg2, u16 *, 0x24), (s32) FIELD(arg2, u16 *, 0x26));
+    sp2C = Texture_GetWidth((u16 *) sp24);
+    sp2A = Texture_GetHeight((u16 *) sp24);
+    Texture_LoadBlock((u8 *) sp24);
     // One gSPTextureRectangle per branch: the macro emits the E4 destination rectangle,
     // the E1 texture-coordinate word, and the F1 tile-size word, matching retail's three
     // consecutive 8-byte stores. The if-branch's E1 word is the object's s16 at +0xC
@@ -1105,14 +1105,14 @@ s32 func_8AF02208(s32 arg0, s32 arg1) {
     main_pool_push_state(0x504D4C43);
     Gfx_InitDisplayListBuffers(0x14000, 0);
     configuration = func_800082E0(1, 0, 2, 0, 2, 1);
-    func_8004C09C(0x15F);
+    ResourceManager_Init(0x15F);
     func_80055948(3);
     func_8005487C(D_8AF2BE88);
-    func_8004C8C0(0x1B);
-    func_8004C8C0(0xA6);
-    D_8AF2BF20 = func_8004C990(0xA6, 0);
-    func_8004C8C0(0x11E);
-    func_8004C8C0(0xAE);
+    ResourceManager_LoadTextureFile(0x1B);
+    ResourceManager_LoadTextureFile(0xA6);
+    D_8AF2BF20 = ResourceManager_GetTexture(0xA6, 0);
+    ResourceManager_LoadTextureFile(0x11E);
+    ResourceManager_LoadTextureFile(0xAE);
     archive = BinArchive_Open(D_47B920, D_47D310, 1, 1);
     for (i = 0; i != 14; i++) {
         D_8AF2BA90[i] = BinArchive_GetFile((s32)archive, i);

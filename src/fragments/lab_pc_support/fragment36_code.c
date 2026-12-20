@@ -104,9 +104,9 @@ void func_88700364(u32 mode, u8 *output, u32 callback) {
     main_pool_push_state(0x4E414D45);
     D_88701E00 = Util_Malloc(sizeof(*D_88701E00));
     func_8004C4B0(36);
-    func_8004C8C0(27);
-    func_8004C8C0(29);
-    func_8004C8C0(47);
+    ResourceManager_LoadTextureFile(27);
+    ResourceManager_LoadTextureFile(29);
+    ResourceManager_LoadTextureFile(47);
     D_88701E00->mode = mode;
     D_88701E00->output = output;
     D_88701E00->unk_08 = callback;
@@ -177,7 +177,7 @@ void func_88700364(u32 mode, u8 *output, u32 callback) {
         }
     }
     D_88701E00->slide_offset = D_88701E00->keyboard_y + D_88701E00->keyboard_rows * 16 + D_88701E00->keyboard_rows * 6 + 11;
-    D_88701E00->indicator_x = 340 - Font_MeasureString(4, 0, func_8004C874(36, 5));
+    D_88701E00->indicator_x = 340 - Font_MeasureString(4, 0, Text_GetString(36, 5));
     D_88701E00->label_x = D_88701E00->indicator_x - 18;
     D_88701E00->cursor = 0;
     _bzero(D_88701E00->characters, D_88701E00->capacity * 2);
@@ -447,7 +447,7 @@ void func_88701240(void) {
     u8 row;
     s32 mode;
 
-    texture = (u16 *) func_8004C990(0x1D, 0);
+    texture = (u16 *) ResourceManager_GetTexture(0x1D, 0);
     gSPDisplayList(D_800D0510++, D_80094DE0);
     if (D_88701E00->mode == 0) {
     }  // FAKE: empty branch. Its presence alone puts x in s3 and y in s1; without it
@@ -476,11 +476,11 @@ void func_88701240(void) {
         mode = 0;
         break;
     }
-    func_80049064(D_88701E00->panel_x + 0xB, D_88701E00->panel_y + 0xB, 0, func_8004C874(0x24, mode));
-    func_80049064(D_88701E00->panel_x + 0x4B, D_88701E00->slide_offset + D_88701E00->panel_y, 1, func_8004C874(0x24, 3));
-    func_80049064(D_88701E00->panel_x + 0xB9, D_88701E00->slide_offset + D_88701E00->panel_y, 1, func_8004C874(0x24, 4));
+    func_80049064(D_88701E00->panel_x + 0xB, D_88701E00->panel_y + 0xB, 0, Text_GetString(0x24, mode));
+    func_80049064(D_88701E00->panel_x + 0x4B, D_88701E00->slide_offset + D_88701E00->panel_y, 1, Text_GetString(0x24, 3));
+    func_80049064(D_88701E00->panel_x + 0xB9, D_88701E00->slide_offset + D_88701E00->panel_y, 1, Text_GetString(0x24, 4));
     func_8004972C(0xFF, 0xFF, 0, 0xFF);
-    func_80049064(D_88701E00->panel_x + 0x166, D_88701E00->slide_offset + D_88701E00->panel_y, 2, func_8004C874(0x24, 5));
+    func_80049064(D_88701E00->panel_x + 0x166, D_88701E00->slide_offset + D_88701E00->panel_y, 2, Text_GetString(0x24, 5));
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     for (row = 0; row < D_88701E00->keyboard_rows; row++) {
         for (i = 0; i < 15; i++) {
@@ -505,11 +505,11 @@ void func_88701240(void) {
     Font_DrawQueuedItems();
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0, 0xFF);
-    func_8004D19C(D_88701E00->label_x + D_88701E00->panel_x, D_88701E00->slide_offset + D_88701E00->panel_y,
-                  func_8004C990(0x2F, 0), 0, 0);
+    Texture_Draw(D_88701E00->label_x + D_88701E00->panel_x, D_88701E00->slide_offset + D_88701E00->panel_y,
+                  ResourceManager_GetTexture(0x2F, 0), 0, 0);
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0, func_88700080(&D_88701E00->pulse));
-    func_8004D1FC((u8 *) texture);
+    Texture_LoadBlock((u8 *) texture);
     GfxRect_DrawTextured(D_88701E00->indicator_x + D_88701E00->panel_x,
                          D_88701E00->slide_offset + D_88701E00->panel_y + 0xB,
                          texture[0], texture[1], 0, 0, 0x400, 0x400, 0);
@@ -550,12 +550,12 @@ void func_88701240(void) {
     }
     if (D_88701E00->keyboard_row == D_88701E00->keyboard_rows) {
         if (D_88701E00->keyboard_column < 5) {
-            width = Font_MeasureString(4, 1, func_8004C874(0x24, 3));
+            width = Font_MeasureString(4, 1, Text_GetString(0x24, 3));
             func_8004B314(D_88701E00->panel_x - (width >> 1) + 0x43,
                           D_88701E00->slide_offset + D_88701E00->panel_y - 8, width + 0x10, 0x20);
             return;
         }
-        width = Font_MeasureString(4, 1, func_8004C874(0x24, 4));
+        width = Font_MeasureString(4, 1, Text_GetString(0x24, 4));
         func_8004B314(D_88701E00->panel_x - (width >> 1) + 0xB1,
                       D_88701E00->slide_offset + D_88701E00->panel_y - 8, width + 0x10, 0x20);
         return;

@@ -216,7 +216,7 @@ void func_88000808(u8 type, s16 x, s16 y, s32 arg3, s32 arg4) {
             icon = 2;
             break;
     }
-    func_8004D19C(x, y, func_8004C990(0x38, icon), arg3, arg4);
+    Texture_Draw(x, y, ResourceManager_GetTexture(0x38, icon), arg3, arg4);
 }
 
 void func_880008B0(s16 arg0, s16 arg1, s16 arg2) {

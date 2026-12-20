@@ -49,9 +49,9 @@ void Fragment16_InitGridState(void) {
     state->controls[1] = 0;
     state->controls[2] = D_82001ED6;
     state->controls[3] = func_8005633C();
-    state->resources[0] = func_8004D690(0);
-    state->resources[1] = func_8004D690(1);
-    state->resources[2] = func_8004D690(28);
+    state->resources[0] = ResourceManager_LoadImage(0);
+    state->resources[1] = ResourceManager_LoadImage(1);
+    state->resources[2] = ResourceManager_LoadImage(28);
 }
 
 s32 func_82000098(void) {
@@ -293,8 +293,8 @@ void Fragment16_DrawFadingOverlay(void) {
     if (D_82001EA0 != 0 && D_82001EA4.alpha > 0) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetEnvColor(D_800D0510++, 255, 255, 255, D_82001EA6);
-        texture = func_8004C990(0x13D, 0);
-        func_8004D19C(D_82001EA8, D_82001EAA, texture, 1, 0);
+        texture = ResourceManager_GetTexture(0x13D, 0);
+        Texture_Draw(D_82001EA8, D_82001EAA, texture, 1, 0);
     }
 }
 

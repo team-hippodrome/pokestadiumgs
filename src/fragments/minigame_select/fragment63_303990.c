@@ -21,7 +21,7 @@ void func_87E00030(void) {
     D_87E1BA20->unk_2E04 = 1;
 }
 
-void func_87E00044(void) { func_8004C8C0(260); func_8004C8C0(424); }
+void func_87E00044(void) { ResourceManager_LoadTextureFile(260); ResourceManager_LoadTextureFile(424); }
 
 
 void func_87E0006C(void) {
@@ -135,8 +135,8 @@ void func_87E00394(void) {
     MainPool_FinalizeAllocation(pool);
     D_87E1BA20->unk_3114 = 0;
     func_87F0E390(((u8 *)D_87E1BA20) + 0x3108, *(s32 *)D_87E1BA20);
-    func_8004C8C0(418);
-    D_87E1BA20->unk_04 = func_8004D690(18);
+    ResourceManager_LoadTextureFile(418);
+    D_87E1BA20->unk_04 = ResourceManager_LoadImage(18);
     D_87E1BA20->unk_08 = D_87E1BA20->unk_04;
     D_87E1BA20->unk_0C = D_87E1BA20->unk_04;
     D_87E1BA20->unk_10 = 0;
@@ -194,9 +194,9 @@ void func_87E00590(void) {
 void func_87E005C0(void) {
     s32 var_sp24;
 
-    var_sp24 = func_8004C990(418, 0);
-    func_8004D19C(0, 0, var_sp24, 0, 0);
-    func_8004D150(160, 0, var_sp24, 0, 1, 0);
+    var_sp24 = ResourceManager_GetTexture(418, 0);
+    Texture_Draw(0, 0, var_sp24, 0, 0);
+    Texture_DrawFlipped(160, 0, var_sp24, 0, 1, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
@@ -644,7 +644,7 @@ s32 func_87E01424(s32 arg0, s32 arg1) {
     D_87E1BA20 = D_87E1BA28;
     *(s32 *)D_87E1BA20 = arg1;
     func_87F0DBE0(((u8 *)D_87E1BA20) + 0x30F4, display);
-    func_8004C09C(295);
+    ResourceManager_Init(295);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_87E1144C(((u8 *)D_87E1BA20) + 0x24C8, *(s32 *)D_87E1BA20);
     Font_Init(D_87E1BA20->unk_2784 | 1, 0);

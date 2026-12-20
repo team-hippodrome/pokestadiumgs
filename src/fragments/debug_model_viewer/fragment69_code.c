@@ -467,7 +467,7 @@ void func_8F100DCC(void *arg0, void *arg1) {
     *(s16 *)((u8 *)arg1 + 2) = (s16)(*(s16 *)((u8 *)arg1 + 2) + 6);
     *(u16 *)((u8 *)arg1 + 4) = (u16)(*(u16 *)((u8 *)arg1 + 4) & 0xFFFD);
     temp_s0 = arg1;
-    func_8004D1FC(sp3C);
+    Texture_LoadBlock(sp3C);
     func_80044270(*(s16 *)((u8 *)temp_s0 + 0), *(s16 *)((u8 *)temp_s0 + 2),
         (s16)(*(u16 *)(u32)sp3C / 2), (s16)(*(u16 *)((u8 *)sp3C + 2) / 2), 0, 0, 0x800, 0x800, 0);
 }
@@ -534,15 +534,15 @@ void func_8F100E78(void) {
     cb = func_8F100DCC;
     Font_ClearItemGroups(D_8F1DF288, 0x10);
     Font_SetItemGroups(D_8F1DF288, 0x10);
-    Font_SetItemGroupAsset(0, func_8004C990(0x33, 0), cb, 0);
-    Font_SetItemGroupAsset(1, func_8004C990(0x33, 1), cb, 0);
-    Font_SetItemGroupAsset(2, func_8004C990(0x33, 7), cb, 0);
-    Font_SetItemGroupAsset(3, func_8004C990(0x33, 4), cb, 0);
-    Font_SetItemGroupAsset(4, func_8004C990(0x33, 3), cb, 0);
-    Font_SetItemGroupAsset(5, func_8004C990(0x33, 5), cb, 0);
-    Font_SetItemGroupAsset(6, func_8004C990(0x33, 6), cb, 0);
-    Font_SetItemGroupAsset(7, func_8004C990(0x32, 1), cb, 0);
-    Font_SetItemGroupAsset(8, func_8004C990(0x32, 0), cb, 0);
+    Font_SetItemGroupAsset(0, ResourceManager_GetTexture(0x33, 0), cb, 0);
+    Font_SetItemGroupAsset(1, ResourceManager_GetTexture(0x33, 1), cb, 0);
+    Font_SetItemGroupAsset(2, ResourceManager_GetTexture(0x33, 7), cb, 0);
+    Font_SetItemGroupAsset(3, ResourceManager_GetTexture(0x33, 4), cb, 0);
+    Font_SetItemGroupAsset(4, ResourceManager_GetTexture(0x33, 3), cb, 0);
+    Font_SetItemGroupAsset(5, ResourceManager_GetTexture(0x33, 5), cb, 0);
+    Font_SetItemGroupAsset(6, ResourceManager_GetTexture(0x33, 6), cb, 0);
+    Font_SetItemGroupAsset(7, ResourceManager_GetTexture(0x32, 1), cb, 0);
+    Font_SetItemGroupAsset(8, ResourceManager_GetTexture(0x32, 0), cb, 0);
     func_8F100160();
 }
 
@@ -1669,13 +1669,13 @@ s32 func_8F1037C4(s32 arg0, s32 arg1) {
     main_pool_push_state(0x4D444C56); // 'MDLV'
     Gfx_InitDisplayListBuffers(0x10000, 0);
     sp34 = func_800082E0(0, 1, 3, 1, 2, 1);
-    func_8004C09C(11);
-    func_8004C8C0(51);
-    func_8004C8C0(50);
+    ResourceManager_Init(11);
+    ResourceManager_LoadTextureFile(51);
+    ResourceManager_LoadTextureFile(50);
     var_s1 = D_8F104D20;
     var_s0 = 1;
     do {
-        func_8004D878(var_s1, var_s0, 0);
+        Icon_LoadForPokemon(var_s1, var_s0, 0);
         var_s0++;
         var_s1 += 0xC80;
     } while (var_s0 != 280);

@@ -270,7 +270,7 @@ void func_88223850(void) {
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_88002BA0(0xFF, 0xFF, 0xFF);
-    func_8004D1FC(D_8800ECFC);
+    Texture_LoadBlock(D_8800ECFC);
     func_8004D27C(D_8800ED04, 0x20, 1);
     func_8004D27C(D_8800ECC8, 0x100, 2);
     func_88002EC0(0x123, 0xBD, 0x6F, 0xF6, 3);
@@ -289,11 +289,11 @@ void func_88223850(void) {
     g->words.w1 = 0;
     g->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8);
     gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255);
-    func_8004D334(0xEF, 0);
-    func_8004D40C(1);
+    TextureFont_Begin(0xEF, 0);
+    TextureFont_SetSpacing(1);
     y = 0xD5 - F(0x26, s16);
     for (i = 0; i < n; i++, y += 0x17) {
-        func_8004D5B8(0x13C, y, 2, "%d", i - (-1 - F(0xE, s16)));
+        TextureFont_Printf(0x13C, y, 2, "%d", i - (-1 - F(0xE, s16)));
     }
     Font_ResetDrawState();
     func_880006BC(&D_88005FA0);
@@ -307,13 +307,13 @@ void func_88223850(void) {
     func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
     Font_SetActive(4, 1);
     func_880006E0(&D_88005FA0);
-    Font_DrawString(D_8800687C, 0xB2, 0x9D, func_8004C874(0x25, 0x34), 1);
+    Font_DrawString(D_8800687C, 0xB2, 0x9D, Text_GetString(0x25, 0x34), 1);
     Font_SetActive(8, 1);
     y = 0xC3;
     for (i = 0; i < 2; i++, y += 0x26) {
         if (((s8 *)(ST + 0x36))[i] == -1) {
             func_880006E0(&D_88005FA0);
-            func_80049064(0xE7, y, 1, func_8004C874(0x25, 0x39));
+            func_80049064(0xE7, y, 1, Text_GetString(0x25, 0x39));
         } else {
             c = ((s8 *)(ST + 0x36))[i];
             func_880006E0(func_88000510(buf, c));
@@ -322,7 +322,7 @@ void func_88223850(void) {
     }
     func_880006E0(&D_88005FA0);
     for (i = 0, y = 0x110; i < 2; i++, y += 0x24) {
-        func_80049064(0xE7, y, 1, func_8004C874(0x25, i + 0x32));
+        func_80049064(0xE7, y, 1, Text_GetString(0x25, i + 0x32));
         if (func_8821B7C0() == 0) {
             func_8004972C(0xFF, 0xFF, 0xFF, 0x64);
         }

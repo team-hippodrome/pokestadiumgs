@@ -544,7 +544,7 @@ s32 fragment76_main(s32 arg0, s32 arg1) {
     Gfx_InitDisplayListBuffers(0x10000, 0);
     sp24 = StageContext_Allocate(1, 1, 2, 0, 2, 1);
     Font_Init(0x1C, 0);
-    func_8004C09C(3);
+    ResourceManager_Init(3);
     func_8F701224();
     func_80008514(sp24);
     func_800086A4(2);

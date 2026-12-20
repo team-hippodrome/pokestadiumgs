@@ -74,7 +74,7 @@ void func_8F500130(void) {
     Font_EnableTwoCycleTexturing();
     func_8004972C(0, 0, 255, 255);
     Font_SetPrimColor(255, 255, 255, 255);
-    Font_PrintfAligned(320, 120, 1, func_8004C874(0x42, 9));
+    Font_PrintfAligned(320, 120, 1, Text_GetString(0x42, 9));
     Font_DisableTwoCycleTexturing();
     Font_SetActive(8, 0);
     func_8004C594(3, D_8F5009AC);
@@ -84,7 +84,7 @@ void func_8F500130(void) {
         } else {
             func_8004972C(255, 255, 255, 255);
         }
-        Font_Printf(160, y, func_8004C8A0(buffer, 64, 0x42, *item));
+        Font_Printf(160, y, Text_FormatString(buffer, 64, 0x42, *item));
         y += 24;
     }
     Font_SetActive(8, 0);
@@ -93,7 +93,7 @@ void func_8F500130(void) {
     func_8004C594(3, *selected);
     Font_SetLineHeight(22);
     footerEntry = *selected != 0 ? 0x2A : 0x2B;
-    Font_PrintfAligned(320, 280, 3, func_8004C8A0(buffer, 64, 0x42, footerEntry));
+    Font_PrintfAligned(320, 280, 3, Text_FormatString(buffer, 64, 0x42, footerEntry));
     Font_DrawQueuedItems();
 }
 
@@ -273,7 +273,7 @@ void func_8F500810(void) {
 
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern s32 func_8004C4B0(s32);
-extern s32 func_8004D690(s32);
+extern s32 ResourceManager_LoadImage(s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern void func_80008514(s32);
 extern void func_80008574(void);
@@ -284,10 +284,10 @@ s32 fragment73_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x42474D50);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     configuration = StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_8004C09C(7);
-    func_8004C8C0(0x79);
+    ResourceManager_Init(7);
+    ResourceManager_LoadTextureFile(0x79);
     func_8004C4B0(0x42);
-    D_8F5009A0 = func_8004D690(0x16);
+    D_8F5009A0 = ResourceManager_LoadImage(0x16);
     Font_Init(0x18, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8F500020();

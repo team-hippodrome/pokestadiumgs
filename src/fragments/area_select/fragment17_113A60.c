@@ -232,8 +232,8 @@ void AreaSelect_RenderGateTexture(s32 arg0) {
     // the first two multiply steps only when the symbol is the first operand of
     // this sum; the retail prologue has it there.
     base = (u8 *)(sAreaConfigs + arg0 * 52);
-    tex0 = (void *)func_8004C990(2, *(u16 *)(base + 0xC));
-    tex1 = (void *)func_8004C990(2, *(u16 *)(base + 0xE));
+    tex0 = (void *)ResourceManager_GetTexture(2, *(u16 *)(base + 0xC));
+    tex1 = (void *)ResourceManager_GetTexture(2, *(u16 *)(base + 0xE));
     prim = base + 0x2A;
     env = base + 0x2D;
     if (*(s16 *)(((u8 *)sSceneContext->unk_20)) != 0) {
@@ -253,7 +253,7 @@ void AreaSelect_RenderGateTexture(s32 arg0) {
     gSPDisplayList(D_800D0510++, sGateTextureRenderGfx);
     gDPSetPrimColor2(D_800D0510++, 0, *(s16 *)(base + 0x10), prim[0], prim[1], prim[2], 0xFF);
     gDPSetEnvColor2(D_800D0510++, env[0], env[1], env[2], 0xFF);
-    func_80045DB4(func_8004CA60((u8 *)tex0), 0, 0, *(u8 *)((u8 *)tex0 + 4),
+    func_80045DB4(Texture_GetData((u8 *)tex0), 0, 0, *(u8 *)((u8 *)tex0 + 4),
                   (s32)*(u8 *)((u8 *)tex0 + 5), (s32)*(u16 *)((u8 *)tex0 + 0),
                   (s32)*(u16 *)((u8 *)tex0 + 2), 1, 0, 0, 0, 5, 5,
                   (s32)*(s16 *)(base + 0x1C), (s32)*(s16 *)(base + 0x1E));
@@ -262,7 +262,7 @@ void AreaSelect_RenderGateTexture(s32 arg0) {
     lrs = (u32)((*(f32 *)(state + 8) + 31.0f) * 4.0f);
     lrt = (u32)((*(f32 *)(state + 0xC) + 31.0f) * 4.0f);
     gDPSetTileSize(D_800D0510++, 0, uls, ult, lrs, lrt);
-    func_80045DB4(func_8004CA60((u8 *)tex1), 0x100, 1, *(u8 *)((u8 *)tex1 + 4),
+    func_80045DB4(Texture_GetData((u8 *)tex1), 0x100, 1, *(u8 *)((u8 *)tex1 + 4),
                   (s32)*(u8 *)((u8 *)tex1 + 5), (s32)*(u16 *)((u8 *)tex1 + 0),
                   (s32)*(u16 *)((u8 *)tex1 + 2), 1, 0, 0, 0, 5, 5,
                   (s32)*(s16 *)(base + 0x20), (s32)*(s16 *)(base + 0x22));
@@ -320,11 +320,11 @@ void AreaSelect_DrawGatePortal(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     f32 s;
 
     base = sAreaConfigs + arg1 * 52;
-    hdr = (u16 *)func_8004C990(3, *(u16 *)(base + 8));
+    hdr = (u16 *)ResourceManager_GetTexture(3, *(u16 *)(base + 8));
     step = AreaSelect_CalcStripHeight(hdr[0], 0x800);
     remaining = hdr[1];
     count = AreaSelect_DivCeil(remaining, step);
-    pix = func_8004CA60((u8 *)hdr);
+    pix = Texture_GetData((u8 *)hdr);
     AreaSelect_RenderGateTexture(arg1);
     func_800088DC();
     gSPDisplayList(D_800D0510++, D_80094EC0);
@@ -369,21 +369,21 @@ void AreaSelect_DrawGateShutter(u8 *arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4
     u16 *tex;
 
     base = sAreaConfigs + arg1 * 52;
-    tex = (u16 *)func_8004C990(8, *(u16 *)(base + 0xA));
+    tex = (u16 *)ResourceManager_GetTexture(8, *(u16 *)(base + 0xA));
     w = AreaSelect_CalcStripHeight(tex[0], 0x1000);
     cut = *(s16 *)((u8 *)&sGatePanelStates + arg1 * 24) * tex[1] / 10;
     rem = tex[1] - cut;
     n = AreaSelect_DivCeil(cut, w);
-    img = func_8004CA60((u8 *)tex);
+    img = Texture_GetData((u8 *)tex);
     tex2 = NULL;
     if (arg4 && *(s16 *)(base + 6) != -1) {
-        tex2 = (u16 *)func_8004C990(9, *(s16 *)(base + 6));
+        tex2 = (u16 *)ResourceManager_GetTexture(9, *(s16 *)(base + 6));
     }
     if (tex2 == NULL) {
-        tex2 = (u16 *)func_8004C990(*(u16 *)(arg0 + 0x24), *(u16 *)(arg0 + 0x26));
+        tex2 = (u16 *)ResourceManager_GetTexture(*(u16 *)(arg0 + 0x24), *(u16 *)(arg0 + 0x26));
     }
     c = arg0 + 0x2C;
-    img2 = func_8004CA60((u8 *)tex2);
+    img2 = Texture_GetData((u8 *)tex2);
     gSPDisplayList(D_800D0510++, D_80094EC0);
     gDPSetEnvColor2(D_800D0510++, c[0], c[1], c[2], 0xFF);
     if (n > 0) {

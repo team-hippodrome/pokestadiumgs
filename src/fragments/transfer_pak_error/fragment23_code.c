@@ -84,7 +84,7 @@ extern Mtx D_80094890;
 // Draws a textured band from (x0, y0) to (x1, y1) in an orthographic screen projection: a quad
 // whose top edge spans x0 - 3 .. x0 + 4 at row y0 and bottom edge x1 - 3 .. x1 + 4 at row y1
 // (texture s 0..224, t 2048..0), white vertices, decal RGBA combine and translucent surface
-// mode, textured with the image func_8004C990(14, 1) returns. The projection setup and vertex
+// mode, textured with the image ResourceManager_GetTexture(14, 1) returns. The projection setup and vertex
 // order follow func_88100C80's gradient quad.
 //@src/fragments/30/fragment30_16D4F0.c
 // Old-style definition: func_82A005D8 passes y0 as an unconverted int (no sign extension of
@@ -127,7 +127,7 @@ void func_82A001DC(x0, y0, x1, y1)
     gSPPerspNormalize(D_800D0510++, 0xFFFF);
     gSPMatrix(D_800D0510++, (u32)matrix & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
     gSPMatrix(D_800D0510++, (u32)&D_80094890 & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-    func_8004D1FC((u8 *)func_8004C990(14, 1));
+    Texture_LoadBlock((u8 *)ResourceManager_GetTexture(14, 1));
     gSPVertex(D_800D0510++, (u32)vertices & 0x1FFFFFFF, 4, 0);
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
@@ -163,8 +163,8 @@ s32 func_82A005D8(s32 arg0, u8 *arg1) {
                 func_82A001DC(*(s16 *)(arg1 + 8) + offset, *(s16 *)(arg1 + 0xA) + 8,
                               *(s16 *)(D_82A01990 + slot * 4 + 0xC), *(s16 *)(D_82A01990 + slot * 4 + 0xE));
                 if (slot == *(s32 *)D_82A01990) {
-                    widgetImage = (u16 *)func_8004C990(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26));
-                    cursorImage = (u16 *)func_8004C990(0x74, 0);
+                    widgetImage = (u16 *)ResourceManager_GetTexture(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26));
+                    cursorImage = (u16 *)ResourceManager_GetTexture(0x74, 0);
                     D_82A01998 = *(s16 *)(arg1 + 8) + widgetImage[0] / 2 - (cursorImage[0] * 2) / 2;
                     D_82A0199A = *(s16 *)(arg1 + 0xA) + widgetImage[1] / 2 - cursorImage[1] / 2;
                 }
@@ -247,7 +247,7 @@ s32 func_82A0089C(s32 arg0, u8 *arg1) {
                 *(u16 *)(arg1 + 2) |= 2;
                 // FAKE: D_82A01994 read through D_82A01990 so IDO reloads its address.
                 *(u16 *)(arg1 + 0x32) = *(s32 *)(D_82A01990 + 4) - 1;
-                func_8004C8A0(buffer, 0x200, *(u16 *)(arg1 + 0x30), *(u16 *)(arg1 + 0x32));
+                Text_FormatString(buffer, 0x200, *(u16 *)(arg1 + 0x30), *(u16 *)(arg1 + 0x32));
                 width = Text_CountLines(buffer);
                 diff = *(s8 *)(arg1 + 0x26) * width - D_82A018B4;
                 *(s16 *)(arg1 + 8) = sTextOrigin.x;
@@ -408,8 +408,8 @@ void func_82A00BF4(void)
   }
   while (var_s0 != 4);
 }
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(s32, s32 *);
+extern s32 UiScript_Load(s32);
+extern void UiScript_CheckResources(s32, s32 *);
 extern void func_8004E308(void *, void *, s32);
 
 // Loads the three scene models and binds their node callbacks. The setup state is a
@@ -427,14 +427,14 @@ void func_82A00C84(s32 arg0, s32 arg1) {
     sState.count = arg1;
     sState.cursorX = -1;
     sState.cursorY = -1;
-    if ((sState.modelA = func_8004DC6C(0x24)) != 0) {
-        func_8004DCFC(sState.modelA, 0);
+    if ((sState.modelA = UiScript_Load(0x24)) != 0) {
+        UiScript_CheckResources(sState.modelA, 0);
     }
-    if ((sState.modelB = func_8004DC6C(0xD)) != 0) {
-        func_8004DCFC(sState.modelB, 0);
+    if ((sState.modelB = UiScript_Load(0xD)) != 0) {
+        UiScript_CheckResources(sState.modelB, 0);
     }
-    if ((sState.modelC = func_8004DC6C(0x14)) != 0) {
-        func_8004DCFC(sState.modelC, 0);
+    if ((sState.modelC = UiScript_Load(0x14)) != 0) {
+        UiScript_CheckResources(sState.modelC, 0);
     }
     size = main_pool_get_available();
     pool = MainPool_AllocState(size, 0);
@@ -480,12 +480,12 @@ void func_82A01098(void) {
     s32 offset;
     s32 row;
 
-    texture = (u8 *)func_8004C990(115, 0);
+    texture = (u8 *)ResourceManager_GetTexture(115, 0);
     gSPDisplayList(D_800D0510++, D_82A018B8);
     row = 0;
     row_y = 0;
     do {
-        func_800459AC((*(u16 *)texture << 5) * row + func_8004CA60(texture), texture[4], texture[5],
+        func_800459AC((*(u16 *)texture << 5) * row + Texture_GetData(texture), texture[4], texture[5],
                       *(u16 *)texture, 32, 1, 0, 0, 2, 7, 0, 0, 0);
         offset = 0;
         y = row_y;
@@ -520,11 +520,11 @@ void func_82A011E4(s32 arg0, s16 arg1, s32 arg2) {
     u8 *blue;
     u8 *alpha;
 
-    resource = (u8 *)func_8004C990(0x74, 0);
+    resource = (u8 *)ResourceManager_GetTexture(0x74, 0);
     alpha = (u8 *)&D_82A01900;
     if (resource != NULL) {
         if (arg2 != 0) {
-            func_8004D1FC(resource);
+            Texture_LoadBlock(resource);
             (*(u32 *)alpha)++;
         }
         elapsed = *(u32 *)alpha % 45;
@@ -619,10 +619,10 @@ s32 fragment23_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x4641544C);
     Gfx_InitDisplayListBuffers(0x18000, 0);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_8004C09C(0x103);
-    func_8004C8C0(0x73);
-    func_8004C8C0(0x74);
-    func_8004C8C0(0xE);
+    ResourceManager_Init(0x103);
+    ResourceManager_LoadTextureFile(0x73);
+    ResourceManager_LoadTextureFile(0x74);
+    ResourceManager_LoadTextureFile(0xE);
     Font_Init(0x1C, 0);
     Asset_LoadToSegment((s32) ((u32) ((s32) D_1000000 & 0x0F000000) >> 0x18), &D_446E30, D_447D00, 0);
     func_82A00C84(arg0, arg1);

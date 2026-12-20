@@ -187,13 +187,13 @@ void func_86300494(void) {
 void func_863004E8(void) {
 }
 
-extern s32 func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern u8 *Texture_GetData(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 void func_863004F0(s32 arg0, s32 arg1) {
     if (arg0 == 5) {
         gDPPipeSync(D_800D0510++);
-        gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)func_8004C990(0x93, 0)));
+        gSPSegment(D_800D0510++, 0xF, Texture_GetData((u8 *)ResourceManager_GetTexture(0x93, 0)));
         gDPSetEnvColor(D_800D0510++, 0x7F, 0x7F, 0x7F, 0xFF);
         gSPDisplayList(D_800D0510++, D_863070F0);
         GeoRender_ApplyMaterialState();
@@ -822,8 +822,8 @@ void func_86301E54(void) {
 #include "40600.h"
 #include "39C70.h"
 extern s32 main_pool_get_available(void);
-extern s32 func_8004DDF4(s32);
-extern u8 *func_8004DF38(s32, s32, s32);
+extern s32 ModelLibrary_Load(s32);
+extern u8 *ModelLibrary_BuildModel(s32, s32, s32);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 extern void *func_8004DFEC(s32, s32, Fragment51InitTint);
 extern Fragment51InitTint func_87F0AD50(s32, s32, s32);
@@ -841,7 +841,7 @@ extern s32 func_87F08E3C(void *, s32);
 extern void func_87F0D48C(void *, void *, s32);
 extern void func_86303C00(void *);
 extern void func_87F00688(void);
-extern s32 func_8004C990(s32, s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
 void Fragment51_InitScene(void) {
     u8 *pool;
     s32 i;
@@ -852,31 +852,31 @@ void Fragment51_InitScene(void) {
     if (*(u8 *)((u8 *)((Fragment51InitContext *)D_863075D8)->game_context + 0x2180) == 4) {
         func_87F0C694((u8 *)D_863075D8 + 0x38, 20);
     }
-    func_8004DDF4(120);
-    func_8004DDF4(141);
-    func_8004DDF4(146);
-    func_8004DDF4(154);
+    ModelLibrary_Load(120);
+    ModelLibrary_Load(141);
+    ModelLibrary_Load(146);
+    ModelLibrary_Load(154);
     pool = MainPool_AllocState(main_pool_get_available(), 0);
     ((Fragment51InitContext *)D_863075D8)->scene = process_geo_layout(pool, D_86306EA0);
-    ((Fragment51InitContext *)D_863075D8)->models_114[0] = func_8004DF38((s32)pool, 120, 0);
-    ((Fragment51InitContext *)D_863075D8)->models_114[1] = func_8004DF38((s32)pool, 120, 1);
-    ((Fragment51InitContext *)D_863075D8)->models_114[2] = func_8004DF38((s32)pool, 120, 2);
-    ((Fragment51InitContext *)D_863075D8)->models_100[0] = func_8004DF38((s32)pool, 154, 0);
-    ((Fragment51InitContext *)D_863075D8)->models_100[1] = func_8004DF38((s32)pool, 120, 3);
-    ((Fragment51InitContext *)D_863075D8)->models_100[2] = func_8004DF38((s32)pool, 120, 4);
-    ((Fragment51InitContext *)D_863075D8)->models_100[3] = func_8004DF38((s32)pool, 120, 5);
-    ((Fragment51InitContext *)D_863075D8)->models_100[4] = func_8004DF38((s32)pool, 120, 6);
+    ((Fragment51InitContext *)D_863075D8)->models_114[0] = ModelLibrary_BuildModel((s32)pool, 120, 0);
+    ((Fragment51InitContext *)D_863075D8)->models_114[1] = ModelLibrary_BuildModel((s32)pool, 120, 1);
+    ((Fragment51InitContext *)D_863075D8)->models_114[2] = ModelLibrary_BuildModel((s32)pool, 120, 2);
+    ((Fragment51InitContext *)D_863075D8)->models_100[0] = ModelLibrary_BuildModel((s32)pool, 154, 0);
+    ((Fragment51InitContext *)D_863075D8)->models_100[1] = ModelLibrary_BuildModel((s32)pool, 120, 3);
+    ((Fragment51InitContext *)D_863075D8)->models_100[2] = ModelLibrary_BuildModel((s32)pool, 120, 4);
+    ((Fragment51InitContext *)D_863075D8)->models_100[3] = ModelLibrary_BuildModel((s32)pool, 120, 5);
+    ((Fragment51InitContext *)D_863075D8)->models_100[4] = ModelLibrary_BuildModel((s32)pool, 120, 6);
     ((Fragment51InitContext *)D_863075D8)->model_120 = (void *)WidgetTree_RunMessagePanelSilent((s32)pool, 141);
     ((Fragment51InitContext *)D_863075D8)->graph_124 = process_geo_layout(pool, D_86306F50);
     ((Fragment51InitContext *)D_863075D8)->graph_128 = process_geo_layout(pool, D_86306F84);
     MainPool_FinalizeAllocation(pool);
     for (i = 0; i < 4; i++) {
-        func_8004DDF4(218);
+        ModelLibrary_Load(218);
         pool = MainPool_AllocState(main_pool_get_available(), 0);
         tint = func_87F0AD50((s32)((Fragment51InitContext *)D_863075D8)->game_context, 4, i);
         ((Fragment51InitContext *)D_863075D8)->player_resources[i][0] = func_8004DFEC((s32)pool, 218, tint);
         MainPool_FinalizeAllocation(pool);
-        func_8004DDF4(129);
+        ModelLibrary_Load(129);
         pool = MainPool_AllocState(main_pool_get_available(), 0);
         tint = func_87F0AD50((s32)((Fragment51InitContext *)D_863075D8)->game_context, 4, i);
         ((Fragment51InitContext *)D_863075D8)->player_resources[i][1] = func_8004DFEC((s32)pool, 129, tint);
@@ -903,7 +903,7 @@ void Fragment51_InitScene(void) {
         ((Fragment51InitActor *)((u8 *)D_863075D8 + 0xDC8))[i].user_data = &((Fragment51InitActorData *)((u8 *)D_863075D8 + 0x13F8))[i];
     }
     func_87F024F4((u8 *)D_863075D8 + 0x8298, (u8 *)D_863075D8 + 0x82AC, 4);
-    ((Fragment51InitContext *)D_863075D8)->resource_8F20 = func_87F08E3C((void *)func_8004C990(151, 0), 0x0F000000);
+    ((Fragment51InitContext *)D_863075D8)->resource_8F20 = func_87F08E3C((void *)ResourceManager_GetTexture(151, 0), 0x0F000000);
     func_87F0D48C((u8 *)D_863075D8 + 0x10, ((Fragment51InitContext *)D_863075D8)->game_context, 0);
     func_863048D4();
     func_86300120();
@@ -991,8 +991,8 @@ void func_86302634(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 }
 
 /* mkdraft:func_8630271C begin */
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D1FC(u8 *arg0);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern s32 Texture_LoadBlock(u8 *arg0);
 extern void func_87F061F0(void);
 extern void func_87F06240(s32, s32, f32, f32, s32);
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
@@ -1016,8 +1016,8 @@ void func_8630271C(void) {
         gSPDisplayList(D_800D0510++, D_80094E38);
 
         /* Four 0x6F-byte tiles from the box index stored at D_863075D8+0x8FDC. */
-        p = (u16 *)func_8004C990(0x1B2, D_863075D8->unk_8FDC);
-        func_8004D1FC((u8 *)p);
+        p = (u16 *)ResourceManager_GetTexture(0x1B2, D_863075D8->unk_8FDC);
+        Texture_LoadBlock((u8 *)p);
         scale = 0.8f;
         xa = (f32)p[0] * scale;
         if (xa > 0.0f) {
@@ -1033,8 +1033,8 @@ void func_8630271C(void) {
         }
         GfxRect_DrawTextured(0x1C, 0x10, (s16)(s32)(bx + xa), (s16)(s32)(by + ya), 0, 0, 0x500, 0x500, 0);
 
-        p = (u16 *)func_8004C990(0x1B2, D_863075D8->unk_8FDD);
-        func_8004D1FC((u8 *)p);
+        p = (u16 *)ResourceManager_GetTexture(0x1B2, D_863075D8->unk_8FDD);
+        Texture_LoadBlock((u8 *)p);
         xa = (f32)p[0] * scale;
         if (xa > 0.0f) {
             bx = 0.5f;
@@ -1049,8 +1049,8 @@ void func_8630271C(void) {
         }
         GfxRect_DrawTextured(0x108, 0x10, (s16)(s32)(bx + xa), (s16)(s32)(by + ya), 0, 0, 0x500, 0x500, 0);
 
-        p = (u16 *)func_8004C990(0x1B2, D_863075D8->unk_8FDE);
-        func_8004D1FC((u8 *)p);
+        p = (u16 *)ResourceManager_GetTexture(0x1B2, D_863075D8->unk_8FDE);
+        Texture_LoadBlock((u8 *)p);
         xa = (f32)p[0] * scale;
         if (xa > 0.0f) {
             bx = 0.5f;
@@ -1065,8 +1065,8 @@ void func_8630271C(void) {
         }
         GfxRect_DrawTextured(0x1C, 0xCB, (s16)(s32)(bx + xa), (s16)(s32)(by + ya), 0, 0, 0x500, 0x500, 0);
 
-        p = (u16 *)func_8004C990(0x1B2, D_863075D8->unk_8FDF);
-        func_8004D1FC((u8 *)p);
+        p = (u16 *)ResourceManager_GetTexture(0x1B2, D_863075D8->unk_8FDF);
+        Texture_LoadBlock((u8 *)p);
         xa = (f32)p[0] * scale;
         if (xa > 0.0f) {
             bx = 0.5f;
@@ -1435,15 +1435,15 @@ s32 Fragment51_Run(s32 arg0, void *arg1) {
     if (*(u8 *)((u8 *)D_863075D8->unk_0C + 0x2180) == 4) func_80027EE0(0xFFF);
     Gfx_InitDisplayListBuffers(0x20000, 0);
     display = func_800082E0(0, 0, 2, 1, 2, 1);
-    func_8004C09C(291);
+    ResourceManager_Init(291);
     func_87F09EBC((u8 *)D_863075D8 + 0x7C, D_863075D8->unk_0C);
     func_87F06EAC(153, (u8 *)D_863075D8 + 0x44, D_863075D8->unk_0C);
-    func_8004C8C0(260);
-    func_8004C8C0(147);
-    func_8004C8C0(307);
-    func_8004C8C0(151);
-    func_8004C8C0(434);
-    func_8004C8C0(415);
+    ResourceManager_LoadTextureFile(260);
+    ResourceManager_LoadTextureFile(147);
+    ResourceManager_LoadTextureFile(307);
+    ResourceManager_LoadTextureFile(151);
+    ResourceManager_LoadTextureFile(434);
+    ResourceManager_LoadTextureFile(415);
     func_87F061D0();
     Font_Init(D_863075D8->unk_4C | 8, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);

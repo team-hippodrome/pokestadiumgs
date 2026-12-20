@@ -646,7 +646,7 @@ void func_81310A14(u8 *arg0) {
     Font_ResetDrawState();
     Font_SetActive(16, 1);
     func_8004972C(255, 255, 255, 255.0f * scale);
-    Font_PrintfAligned(rect[0] + 235, rect[1] + 17, 1, func_8004C874(15, *(s32 *)(arg0 + 0x3C) ? 52 : 51));
+    Font_PrintfAligned(rect[0] + 235, rect[1] + 17, 1, Text_GetString(15, *(s32 *)(arg0 + 0x3C) ? 52 : 51));
     Font_DrawQueuedItems();
 }
 
@@ -696,7 +696,7 @@ void func_81310BF8(s32 arg0) {
     if (((u8 *)arg0)[0x38] == 5) {
         if (*(s32 *)((u8 *)arg0 + 0x48) < 4 && *(s32 *)((u8 *)arg0 + 0x48) >= 0) {
             Font_SetActive(16, 1);
-            Font_PrintfAligned(0x140, 0x169, 1, func_8004C874(15, 0x5E));
+            Font_PrintfAligned(0x140, 0x169, 1, Text_GetString(15, 0x5E));
         }
     }
     Font_SetLineHeight(0x18);
@@ -713,20 +713,20 @@ void func_81310BF8(s32 arg0) {
                     number = 0x38;
                 }
                 Font_SetActive(8, 1);
-                Font_PrintfAligned(x, y, 3, func_8004C874(15, number));
+                Font_PrintfAligned(x, y, 3, Text_GetString(15, number));
             } else if (i < 4) {
                 if (((u8 *)arg0)[i + 0x8C] == 0) {
                     Font_SetActive(8, 1);
                     Font_PrintfAligned(x, y, 1, (u8 *)arg0 + i * 12 + 0x54);
                     Font_SetActive(4, 0);
-                    Font_PrintfAligned(x, y + 0x18, 1, "%s %05d", func_8004C874(13, 9),
+                    Font_PrintfAligned(x, y + 0x18, 1, "%s %05d", Text_GetString(13, 9),
                                   *(u16 *)((u8 *)arg0 + i * 2 + 0x84));
                 } else if (((u8 *)arg0)[i + 0x8C] == 6) {
                     Font_SetActive(8, 1);
-                    Font_PrintfAligned(x, y, 1, func_8004C874(23, 0x40));
+                    Font_PrintfAligned(x, y, 1, Text_GetString(23, 0x40));
                     Font_SetActive(4, 0);
-                    Font_PrintfAligned(x, y + 0x18, 1, "%s %s", func_8004C874(13, 9),
-                                  func_8004C874(23, 0x41));
+                    Font_PrintfAligned(x, y + 0x18, 1, "%s %s", Text_GetString(13, 9),
+                                  Text_GetString(23, 0x41));
                 }
             }
         }
@@ -734,7 +734,7 @@ void func_81310BF8(s32 arg0) {
     if (func_8130F970((u8 *)arg0, 4) != 0) {
         func_8004C594(4, *(s32 *)((u8 *)arg0 + 0xA0));
         Font_SetActive(4, 0);
-        Font_PrintfAligned(0xDD, 0x16D, 2, func_8004C8A0(buffer, 0x100, 15, 0x5C));
+        Font_PrintfAligned(0xDD, 0x16D, 2, Text_FormatString(buffer, 0x100, 15, 0x5C));
     }
     Font_DrawQueuedItems();
     if (scale > 0.98f && *(s32 *)((u8 *)arg0 + 0xA8) != 0) {

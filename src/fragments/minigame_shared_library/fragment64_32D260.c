@@ -57,8 +57,8 @@ void func_87F0A714(s32 arg0, Fragment64BarNode *arg1) {
                               ENVIRONMENT, TEXEL0, ENVIRONMENT, 0, 0, 0, TEXEL0);
             gDPSetPrimColor(D_800D0510++, 0, 0, arg1->prim.r, arg1->prim.g, arg1->prim.b, arg1->prim.a);
             gDPSetEnvColor(D_800D0510++, arg1->env.r, arg1->env.g, arg1->env.b, arg1->env.a);
-            texture = (s16 *)func_8004C990(arg1->textureId, arg1->textureIndex);
-            func_8004D1FC((u8 *)texture);
+            texture = (s16 *)ResourceManager_GetTexture(arg1->textureId, arg1->textureIndex);
+            Texture_LoadBlock((u8 *)texture);
             switch (layout->orientation) {
                 case 0:
                     GfxRect_DrawTextured(layout->x, layout->y, layout->bounds[2] - layout->x, texture[1], 0, 0, 0x400,

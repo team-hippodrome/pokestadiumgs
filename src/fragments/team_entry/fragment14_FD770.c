@@ -100,7 +100,7 @@ void func_81305A10(void *arg0, void *arg1, f32 arg2) {
             func_816073A0(arg1);
             Font_ResetDrawState();
             Font_SetActive(4, 1);
-            color = func_8004C874(0xF, 0);
+            color = Text_GetString(0xF, 0);
             Font_Printf(
                 *(s16 *)((u8 *)arg1 + 0) + 0xC,
                 *(s16 *)((u8 *)arg1 + 2) + 0xC,
@@ -225,7 +225,7 @@ void func_81305C54(void *arg0, void *arg1, f32 arg2) {
             valid = func_81601980((s32 *)((u8 *)arg0 + 0x54), value);
             if (value == 0) {
                 if (i == 0) {
-                    text = func_8004C874(0xF, 9);
+                    text = Text_GetString(0xF, 9);
                 } else {
                     text = (s32)D_813124D0;
                 }

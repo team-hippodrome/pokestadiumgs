@@ -48,8 +48,8 @@ void func_818047E0(s32 arg0) {
                 var_s0 += 8;
             } while (*(s16 *)((u8 *)(u32)var_s0) >= 0);
         }
-        func_8004C8C0(0x1B);
-        func_8004C8C0(0x79);
+        ResourceManager_LoadTextureFile(0x1B);
+        ResourceManager_LoadTextureFile(0x79);
     }
 }
 

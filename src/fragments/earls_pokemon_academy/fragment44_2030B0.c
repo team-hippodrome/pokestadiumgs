@@ -89,18 +89,18 @@ void func_8AF15384(u8 arg0) {
         case 2:
             gDPSetPrimColor(D_800D0510++, 0, 0, 0, 200, 200, 255);
             gDPSetEnvColor(D_800D0510++, 0, 200, 200, 255);
-            func_8004D1FC((u8 *)D_8AF33DAC);
+            Texture_LoadBlock((u8 *)D_8AF33DAC);
             break;
         case 5:
             gDPSetPrimColor(D_800D0510++, 0, 0, 200, 200, 0, 255);
             gDPSetEnvColor(D_800D0510++, 200, 200, 0, 255);
-            func_8004D1FC((u8 *)D_8AF33DB4);
+            Texture_LoadBlock((u8 *)D_8AF33DB4);
             break;
         case 20:
         case 40:
             gDPSetPrimColor(D_800D0510++, 0, 0, 200, 0, 0, 255);
             gDPSetEnvColor(D_800D0510++, 200, 0, 0, 255);
-            func_8004D1FC((u8 *)D_8AF33DB0);
+            Texture_LoadBlock((u8 *)D_8AF33DB0);
             break;
     }
 }
@@ -310,10 +310,10 @@ void func_8AF15EF0(void) {
 void func_8AF15F28(void) {
     s32 temp_v0;
 
-    func_8004C8C0(179);
-    D_8AF33DAC = func_8004C990(179, 1);
-    D_8AF33DB0 = func_8004C990(179, 3);
-    D_8AF33DB4 = func_8004C990(179, 5);
+    ResourceManager_LoadTextureFile(179);
+    D_8AF33DAC = ResourceManager_GetTexture(179, 1);
+    D_8AF33DB0 = ResourceManager_GetTexture(179, 3);
+    D_8AF33DB4 = ResourceManager_GetTexture(179, 5);
     func_8AF0A340();
     func_8AF00504(113);
     temp_v0 = func_8AF003A8(113);

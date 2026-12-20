@@ -106,8 +106,8 @@ s32 func_8600CFDC(s32 arg0, void *arg1) {
     main_pool_push_state(0x4D474B50);
     Gfx_InitDisplayListBuffers(0x30000, 0);
     sp20 = func_800082E0(0, 1, 3, 1, 2, 1);
-    func_8004C09C(0x123);
-    func_8004C8C0(0x97);
+    ResourceManager_Init(0x123);
+    ResourceManager_LoadTextureFile(0x97);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8600CDD0((s32)arg1);
     Font_Init(D_8601569C | 0xC, 0);

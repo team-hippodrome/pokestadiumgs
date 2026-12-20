@@ -237,7 +237,7 @@ void func_86500EF8(s32 arg0, S1_GraphNode *arg1)
         }
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
         pkt = D_800D0510++;
-        gSPSegment(pkt, 15, func_8004CA60((u8 *)func_8004C990(0x18D, texture)));
+        gSPSegment(pkt, 15, Texture_GetData((u8 *)ResourceManager_GetTexture(0x18D, texture)));
         gDPSetTextureImage(D_800D0510++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 1, 0x0F000000);
         gDPSetTile(D_800D0510++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 0, 0, G_TX_LOADTILE, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOLOD);
         gDPLoadSync(D_800D0510++);

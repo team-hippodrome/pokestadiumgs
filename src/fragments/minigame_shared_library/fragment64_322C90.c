@@ -26,9 +26,9 @@ void func_87F00030(void) {
     var_v0 = MainPool_AllocState(main_pool_get_available(), 0);
     *(void **)((u8 *)D_87F11768 + 448) = process_geo_layout(var_v0, D_87F0F5B8);
     MainPool_FinalizeAllocation(var_v0);
-    func_8004C8C0(360);
-    *(s32 *)((u8 *)D_87F11768 + 24) = func_87F08E3C((void *)func_8004C990(360, 0), 0x0F000000);
-    *(s32 *)((u8 *)D_87F11768 + 28) = func_87F08E3C((void *)func_8004C990(360, 3), 0x0F000000);
+    ResourceManager_LoadTextureFile(360);
+    *(s32 *)((u8 *)D_87F11768 + 24) = func_87F08E3C((void *)ResourceManager_GetTexture(360, 0), 0x0F000000);
+    *(s32 *)((u8 *)D_87F11768 + 28) = func_87F08E3C((void *)ResourceManager_GetTexture(360, 3), 0x0F000000);
     func_80037E9C(NULL, D_87F11750);
     func_87F0252C(D_87F11750, (u8 *)D_87F11768 + 32, (u8 *)D_87F11768 + 52, 1);
 }
@@ -111,12 +111,12 @@ void func_87F003F8(s32 arg0, s32 arg1) {
             } else {
                 display_list = *(u8 **)(state + 0x18);
             }
-            handle = func_8004C990(360, D_87F0F5EC[*(s32 *)(state + 0x10)]);
+            handle = ResourceManager_GetTexture(360, D_87F0F5EC[*(s32 *)(state + 0x10)]);
             gDPPipeSync(D_800D0510++);
             gDPSetPrimColor(D_800D0510++, 0, 0, 255, 150, 240, 255);
             gDPSetEnvColor(D_800D0510++, 30, 0, 25, 255);
             gDPSetCombine(D_800D0510++, 0x30FFFF, 0x5FFEF238);
-            gSPSegment(D_800D0510++, 15, func_8004CA60((u8 *)handle));
+            gSPSegment(D_800D0510++, 15, Texture_GetData((u8 *)handle));
             gSPDisplayList(D_800D0510++, display_list);
             func_8003CD84();
         }

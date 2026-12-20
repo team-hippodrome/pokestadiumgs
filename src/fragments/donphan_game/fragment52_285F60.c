@@ -18,9 +18,9 @@ void func_86407AA0(void) {
     pool = MainPool_AllocState(main_pool_get_available(), 0);
     ((F52State *)D_86416C00)->graph = process_geo_layout(pool, D_86409800);
     MainPool_FinalizeAllocation(pool);
-    func_8004C8C0(0x157);
-    func_8004C8C0(0x133);
-    ((F52State *)D_86416C00)->displayList = func_87F08E3C(func_8004C990(0x133, 0), 0x0F000000);
+    ResourceManager_LoadTextureFile(0x157);
+    ResourceManager_LoadTextureFile(0x133);
+    ((F52State *)D_86416C00)->displayList = func_87F08E3C(ResourceManager_GetTexture(0x133, 0), 0x0F000000);
     func_87F0252C(D_86409C70, &((F52State *)D_86416C00)->group, ((F52State *)D_86416C00)->items, 4);
 }
 
@@ -43,7 +43,7 @@ void func_86407BF0(s32 kind, s32 unused) {
         gDPSetCombineLERP(D_800D0510++, 0, 0, 0, ENVIRONMENT, ENVIRONMENT, 0, TEXEL0, 0, 0, 0, 0, COMBINED, 0, 0, 0, COMBINED);
         { Gfx* segment = D_800D0510++;
         segment->words.w0 = 0xDB06003C;
-        segment->words.w1 = (u32)func_8004CA60(func_8004C990(0x133, 0)); }
+        segment->words.w1 = (u32)Texture_GetData(ResourceManager_GetTexture(0x133, 0)); }
         gSPDisplayList(D_800D0510++, ((F52State *)D_86416C00)->displayList);
         GeoRender_ApplyMaterialState();
     }

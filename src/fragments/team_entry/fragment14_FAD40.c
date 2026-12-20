@@ -167,7 +167,7 @@ void func_81302E58(void *arg0, s32 arg1) {
 /* mkdraft:func_81302EE4 begin */
 extern void func_8160A994(u8 *arg0);
 extern void func_8160B8A8(u8 *arg0, s32 arg1, s32 arg2);
-extern u8 *func_8004D878(u8 *arg0, s32 arg1, u8 *arg2);
+extern u8 *Icon_LoadForPokemon(u8 *arg0, s32 arg1, u8 *arg2);
 
 
 void func_81302EE4(unk_func_81303648 *arg0, u8 *arg1, const u8 *arg2, s32 arg3, unk_D_81302EE4_party *arg4, s32 arg5) {
@@ -193,7 +193,7 @@ void func_81302EE4(unk_func_81303648 *arg0, u8 *arg1, const u8 *arg2, s32 arg3, 
                 // claim is what colours the load $t3 and the following li's
                 // $t4/$t5/$t6; the plain word assignment scores 40 (load in $t2).
                 *(MonWord *)&slot->unk_078 = *(MonWord *)&party->unk_58;
-                func_8004D878(slot->unk_080, 0, (u8 *)&slot->mon);
+                Icon_LoadForPokemon(slot->unk_080, 0, (u8 *)&slot->mon);
             } else {
                 slot->mon.species = 0;
             }

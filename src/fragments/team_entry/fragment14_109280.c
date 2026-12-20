@@ -35,10 +35,10 @@ s32 func_813110F0(Frag14State *arg0, Frag14Record *arg1, s32 arg2) {
     max_width = 0;
     for (i = 0; i < arg1->entry_count; i++) {
         if (arg0->unk_0C < 0) {
-            str = func_8004C874(arg1->unk_1E, arg0->owner->entries[i].unk_00);
+            str = Text_GetString(arg1->unk_1E, arg0->owner->entries[i].unk_00);
         } else {
             func_8004C594(3, arg0->unk_0C);
-            str = func_8004C8A0(buf, sizeof(buf), arg1->unk_1E, arg0->owner->entries[i].unk_00);
+            str = Text_FormatString(buf, sizeof(buf), arg1->unk_1E, arg0->owner->entries[i].unk_00);
         }
         width = Font_MeasureTextExtent(arg1->font, arg1->unk_17 + 2, str);
         if (max_width < width) {
@@ -162,10 +162,10 @@ void func_813114B8(Frag14State *arg0, s16 arg1) {
     rec = arg0->owner;
     box = &arg0->box_x;
     if (arg0->unk_0C < 0) {
-        str = func_8004C874(rec->unk_1E, arg0->owner->entries[arg1].unk_00);
+        str = Text_GetString(rec->unk_1E, arg0->owner->entries[arg1].unk_00);
     } else {
         func_8004C594(3, arg0->unk_0C);
-        str = func_8004C8A0(buf, 0x100, rec->unk_1E, arg0->owner->entries[arg1].unk_00);
+        str = Text_FormatString(buf, 0x100, rec->unk_1E, arg0->owner->entries[arg1].unk_00);
     }
     // White when the entry is the selected one, opaque black otherwise.
     if (arg0->unk_1C != 0 && arg1 == arg0->index) {
@@ -186,7 +186,7 @@ void func_813114B8(Frag14State *arg0, s16 arg1) {
 /* mkdraft:func_813114B8 end */
 
 extern void Fragment11_DrawThickPanelFrame(s32, s32, s32, s32);
-extern s32 func_8004CA24(void *);
+extern s32 Texture_GetHeight(void *);
 
 // Draws the framed panel and its child object for one fragment record. The 0.1f
 // cutoff is written as a literal: IDO emits it as the function's first .rodata
@@ -234,10 +234,10 @@ void func_81311650(Frag14State *arg0, void *arg1) {
     }
     if (*(s32 *)((u8 *)record + 4) != 0) {
         void *gfx;
-        gfx = (void *)func_8004C990(0x11B, 0);
+        gfx = (void *)ResourceManager_GetTexture(0x11B, 0);
         gSPDisplayList(D_800D0510++, D_80094E38);
-        func_8004D19C(arg0->box_x + 17,
-                      arg0->box_y + arg0->box_height / 2 - func_8004CA24(gfx),
+        Texture_Draw(arg0->box_x + 17,
+                      arg0->box_y + arg0->box_height / 2 - Texture_GetHeight(gfx),
                       (s32)gfx, 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
     }

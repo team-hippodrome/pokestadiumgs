@@ -61,7 +61,7 @@ void func_8160A384(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 /* mkdraft:func_8160A438 begin */
-extern void func_8004D878(s32, s32, s32);
+extern void Icon_LoadForPokemon(s32, s32, s32);
 
 
 s32 func_8160A438(u8 *arg0, s32 arg1, s32 arg2) {
@@ -83,7 +83,7 @@ s32 func_8160A438(u8 *arg0, s32 arg1, s32 arg2) {
     while (dst != arg0) {
         func_80051830(src, dst);
         if (*(u8 *)(zero_dst + 0x20) > 0) {
-            func_8004D878((s32)(zero_dst + 0x80), 0, (s32)src);
+            Icon_LoadForPokemon((s32)(zero_dst + 0x80), 0, (s32)src);
         }
         dst += 0x3C;
         zero_dst += 0xCE8;
@@ -134,16 +134,16 @@ void func_8160A6AC(void *arg0) {
     }
 }
 
-extern void func_8004D878(s32, s32, s32);
+extern void Icon_LoadForPokemon(s32, s32, s32);
 void func_8160A6D0(s32 arg0, s32 arg1) {
     s32 offset = arg1 * 0xCE8;
     u8 *temp_v0 = (u8 *)((u32)arg0 + offset);
     if (temp_v0[0x20] != 0) {
-        func_8004D878((s32)(temp_v0 + 0x80), 0x84, 0);
+        Icon_LoadForPokemon((s32)(temp_v0 + 0x80), 0x84, 0);
     }
 }
 
-extern void func_8004D878(s32, s32, s32);
+extern void Icon_LoadForPokemon(s32, s32, s32);
 void func_8160A72C(s32 arg0) {
     s32 var_s0;
     s32 var_s1;
@@ -151,7 +151,7 @@ void func_8160A72C(s32 arg0) {
     var_s0 = 0;
     var_s1 = arg0 + 0x80;
     do {
-        func_8004D878(var_s1, 0x84, 0);
+        Icon_LoadForPokemon(var_s1, 0x84, 0);
         var_s0 += 0xCE8;
         var_s1 += 0xCE8;
     } while (var_s0 != 0x4D70);
@@ -289,7 +289,7 @@ s32 func_8160A9F0(u8 *arg0) {
 /* mkdraft:func_8160A9F0 end */
 
 extern void func_81600F0C(s32, s16, s16, s32, s32);
-extern void func_8004D998(s32, s32, s32, s32, s32);
+extern void Icon_Draw(s32, s32, s32, s32, s32);
 extern void func_816099E0(s32, s32, f32, f32);
 
 void func_8160ABF0(s32 arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, f32 arg6, s32 arg7, s32 arg8, s32 arg9) {
@@ -322,7 +322,7 @@ void func_8160ABF0(s32 arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg
         }
         if (p != 0) {
             x = func_8160A2E8(i);
-            func_8004D998(x + arg0, func_8160A31C(i) + arg1, p, 0, 1);
+            Icon_Draw(x + arg0, func_8160A31C(i) + arg1, p, 0, 1);
         }
     }
     if (i) {} // FAKE
@@ -354,12 +354,12 @@ void func_8160ABF0(s32 arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg
             s4 = D_8160C2E4;
             Font_MeasureTextExtent(4, 1, (char *)rec + 0x34);
             if (rec[1] != 0) {
-                s4 = func_8004C874(8, rec[1] - 1);
+                s4 = Text_GetString(8, rec[1] - 1);
             }
             Font_SetActive(4, -1);
             y = func_8160A2E8(i);
             x = func_8160A31C(i);
-            Font_Printf(y + arg0 + 0x29, x + arg1 + 0x16, D_8160C2E8, func_8004C874(0xD, 0x15), rec[0x1D]);
+            Font_Printf(y + arg0 + 0x29, x + arg1 + 0x16, D_8160C2E8, Text_GetString(0xD, 0x15), rec[0x1D]);
             Font_SetActive(4, 1);
             x = func_8160A2E8(i);
             Font_Printf(x + arg0 + 0x14, func_8160A31C(i) + arg1 + 0x29, s4);
@@ -397,7 +397,7 @@ void func_8160B128(s32 x, s32 y, s32 arg2, s32 arg3, s32 arg4, s8 *arg5, u16 arg
     if (cond) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetEnvColor(D_800D0510++, 0xFF, 0x6E, 0x3C, 0xFF);
-        func_8004D19C(x + 0x12E, y - 0x11, func_8004C990(0x30, 0), 0, 0);
+        Texture_Draw(x + 0x12E, y - 0x11, ResourceManager_GetTexture(0x30, 0), 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
     }
     Font_ResetDrawState();
@@ -406,11 +406,11 @@ void func_8160B128(s32 x, s32 y, s32 arg2, s32 arg3, s32 arg4, s8 *arg5, u16 arg
         Font_SetActive(8, 1);
         Font_Printf(x + 0x34, y - 0x11, (char *)arg5);
         Font_SetActive(4, 0);
-        Font_Printf(x + 0x9F, y - 0xD, D_8160C2F8, func_8004C874(0xD, 9), arg6);
+        Font_Printf(x + 0x9F, y - 0xD, D_8160C2F8, Text_GetString(0xD, 9), arg6);
     }
     if (cond) {
         Font_SetActive(4, 0);
-        Font_Printf(x + 0x142, y - 0xF, func_8004C874(0xF, arg7 + 0x3A));
+        Font_Printf(x + 0x142, y - 0xF, Text_GetString(0xF, arg7 + 0x3A));
     }
     Font_DrawQueuedItems();
     if (rect != 0) {

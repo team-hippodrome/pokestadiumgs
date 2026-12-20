@@ -46,7 +46,7 @@ char *LabPC_FormatColoredMoveName(char *output, u8 move) {
 
     func_88000510(&color, move == 252 ? 0 : func_80062D98(move));
     sprintf(output, D_88903FE0, color.red, color.green, color.blue,
-        move == 252 ? func_8004C874(69, 19) : (const char *)func_80062CE0(move));
+        move == 252 ? Text_GetString(69, 19) : (const char *)func_80062CE0(move));
     return output;
 }
 

@@ -127,7 +127,7 @@ void func_8AF20B7C(void) {
         grp = 0x10;
     }
     func_8AF1E32C(&D_8AF39640, grp);
-    func_8004C54C(68, func_8004C874(59, grp + 235));
+    func_8004C54C(68, Text_GetString(59, grp + 235));
     node = func_8AC06D8C(page, 0x736C6966);
     *(s16 *)((u8 *)node + 48) = 59;
     *(u16 *)((u8 *)node + 2) = *(u16 *)((u8 *)node + 2) & 0xFFFD;

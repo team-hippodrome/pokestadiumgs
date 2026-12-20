@@ -188,7 +188,7 @@ void func_82910510(F67DisplayRecord* state, s16 x, s16 y, s32 width, s32 height)
         s32 drawX;
         s32 drawY;
     } work;
-    work.texture = (u16*)(u32)func_8004C990(0x52, 1);
+    work.texture = (u16*)(u32)ResourceManager_GetTexture(0x52, 1);
     if (work.texture != NULL) {
         work.interiorWidth = width - 10;
         work.heightWork = height - 10;
@@ -196,7 +196,7 @@ void func_82910510(F67DisplayRecord* state, s16 x, s16 y, s32 width, s32 height)
         if ((work.scale > 0.0f) && (work.interiorWidth > 0) && (work.heightWork > 0)) {
             gSPDisplayList(D_800D0510++, D_80094E78);
             gDPSetRenderMode(D_800D0510++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
-            func_8004D1FC((u8*)work.texture);
+            Texture_LoadBlock((u8*)work.texture);
             gDPPipeSync(D_800D0510++);
             work.heightWork = 10;
             work.derivative = 1024.0f / work.scale;
@@ -219,13 +219,13 @@ void func_82910740(F67DisplayRecord* state, s32 x, s32 y, s32 width, s32 height)
     s32 stripWidth;
     s32 textureHeight;
     u16* texture;
-    texture = (u16*)(u32)func_8004C990(0x51, 1);
+    texture = (u16*)(u32)ResourceManager_GetTexture(0x51, 1);
     stripWidth = (s32)texture[0] / 4;
     textureHeight = texture[1];
     if (texture != NULL) {
         gSPDisplayList(D_800D0510++, D_80094E78);
         gDPSetRenderMode(D_800D0510++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
-        func_8004D1FC((u8*)texture);
+        Texture_LoadBlock((u8*)texture);
         gDPPipeSync(D_800D0510++);
         gDPSetColor(D_800D0510++, G_SETPRIMCOLOR, (_SHIFTL(state->foreground[1], 16, 8) | _SHIFTL(state->foreground[2], 8, 8) | _SHIFTL(state->foreground[0], 24, 8) | _SHIFTL(255, 0, 8)));
         gDPSetColor(D_800D0510++, G_SETENVCOLOR, (_SHIFTL(state->background[1], 16, 8) | _SHIFTL(state->background[2], 8, 8) | _SHIFTL(state->background[0], 24, 8) | _SHIFTL(255, 0, 8)));
@@ -247,7 +247,7 @@ void func_82910B30(void) {
     s32 stripWidth, textureHeight;
     u16* texture;
     s32 width, height;
-    texture = (u16*)(u32)func_8004C990(0x51, 0);
+    texture = (u16*)(u32)ResourceManager_GetTexture(0x51, 0);
     stripWidth = (s32)texture[0] / 4;
     textureHeight = texture[1];
     originX = D_829172D8[D_8291BE80.selection].offsetX + D_8291BE80.x;
@@ -256,12 +256,12 @@ void func_82910B30(void) {
     height = D_829172D8[D_8291BE80.selection].panelHeight;
     Ui_DrawBorderedPanel(originX, originY, width, height, 0);
     gSPDisplayList(D_800D0510++, D_80094E38);
-    func_8004D19C(D_8291BE80.x + 0x20, D_8291BE80.y + 0x26,
-        func_8004C990(D_829172D8[D_8291BE80.selection].iconArchive, D_829172D8[D_8291BE80.selection].iconEntry), 0, 0);
+    Texture_Draw(D_8291BE80.x + 0x20, D_8291BE80.y + 0x26,
+        ResourceManager_GetTexture(D_829172D8[D_8291BE80.selection].iconArchive, D_829172D8[D_8291BE80.selection].iconEntry), 0, 0);
     if (texture != NULL) {
         gSPDisplayList(D_800D0510++, D_80094E78);
         gDPSetRenderMode(D_800D0510++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
-        func_8004D1FC((u8*)texture);
+        Texture_LoadBlock((u8*)texture);
         gDPPipeSync(D_800D0510++);
         gDPSetColor(D_800D0510++, G_SETPRIMCOLOR, (_SHIFTL(D_8291BE80.foreground[1], 16, 8) | _SHIFTL(D_8291BE80.foreground[2], 8, 8) | _SHIFTL(D_8291BE80.foreground[0], 24, 8) | _SHIFTL(255, 0, 8)));
         gDPSetColor(D_800D0510++, G_SETENVCOLOR, (_SHIFTL(D_8291BE80.background[1], 16, 8) | _SHIFTL(D_8291BE80.background[2], 8, 8) | _SHIFTL(D_8291BE80.background[0], 24, 8) | _SHIFTL(255, 0, 8)));
@@ -281,7 +281,7 @@ void func_82910FC8(void) {
     s32 stripWidth, textureHeight;
     u16* texture;
     s32 width, height;
-    texture = (u16*)(u32)func_8004C990(0x51, 0);
+    texture = (u16*)(u32)ResourceManager_GetTexture(0x51, 0);
     stripWidth = (s32)texture[0] / 4;
     textureHeight = texture[1];
     originX = D_829172D8[D_8291BE80.selection].secondOffsetX + D_8291BE80.x;
@@ -292,7 +292,7 @@ void func_82910FC8(void) {
     if (texture != NULL) {
         gSPDisplayList(D_800D0510++, D_80094E78);
         gDPSetRenderMode(D_800D0510++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
-        func_8004D1FC((u8*)texture);
+        Texture_LoadBlock((u8*)texture);
         gDPPipeSync(D_800D0510++);
         gDPSetColor(D_800D0510++, G_SETPRIMCOLOR, (_SHIFTL(D_8291BE80.foreground[1], 16, 8) | _SHIFTL(D_8291BE80.foreground[2], 8, 8) | _SHIFTL(D_8291BE80.foreground[0], 24, 8) | _SHIFTL(255, 0, 8)));
         gDPSetColor(D_800D0510++, G_SETENVCOLOR, (_SHIFTL(D_8291BE80.background[1], 16, 8) | _SHIFTL(D_8291BE80.background[2], 8, 8) | _SHIFTL(D_8291BE80.background[0], 24, 8) | _SHIFTL(255, 0, 8)));
@@ -314,29 +314,29 @@ const char D_829177C8[] = "%s";
 
 void func_82911418(void) {
     Font_SetItemGroups((s32)D_8291BEB0, 4);
-    Font_SetItemGroupAsset(0, func_8004C990(0x38, 5), 0, 0);
-    Font_SetItemGroupAsset(1, func_8004C990(0x38, 1), 0, 0);
-    Font_SetItemGroupAsset(2, func_8004C990(0x38, 7), 0, 0);
-    Font_SetItemGroupAsset(3, func_8004C990(0x33, 5), 0, 0);
+    Font_SetItemGroupAsset(0, ResourceManager_GetTexture(0x38, 5), 0, 0);
+    Font_SetItemGroupAsset(1, ResourceManager_GetTexture(0x38, 1), 0, 0);
+    Font_SetItemGroupAsset(2, ResourceManager_GetTexture(0x38, 7), 0, 0);
+    Font_SetItemGroupAsset(3, ResourceManager_GetTexture(0x33, 5), 0, 0);
     Font_ResetDrawState();
     Font_SetActive(8, 0);
     func_8004972C(255, 255, 255, 255);
-    Font_PrintfAligned(D_8291BE98.x + 0xCE, D_8291BE98.y + 0xC, 1, D_829177C0, func_8004C874(0x1C, D_829172F8[D_8291BE80.selection].id));
-    Font_PrintfAligned(D_8291BE80.x + 0x116, D_8291BE80.y + 0x26, 1, D_829177C4, func_8004C874(0x1C, D_829172FC[D_8291BE80.selection].id));
-    Font_PrintfAligned(D_8291BE80.x + 0x114, D_8291BE80.y + 0x4E, 1, D_829177C8, func_8004C874(0x1C, D_82917300[D_8291BE80.selection].id));
+    Font_PrintfAligned(D_8291BE98.x + 0xCE, D_8291BE98.y + 0xC, 1, D_829177C0, Text_GetString(0x1C, D_829172F8[D_8291BE80.selection].id));
+    Font_PrintfAligned(D_8291BE80.x + 0x116, D_8291BE80.y + 0x26, 1, D_829177C4, Text_GetString(0x1C, D_829172FC[D_8291BE80.selection].id));
+    Font_PrintfAligned(D_8291BE80.x + 0x114, D_8291BE80.y + 0x4E, 1, D_829177C8, Text_GetString(0x1C, D_82917300[D_8291BE80.selection].id));
     Font_DrawQueuedItems();
 }
 
 void func_829115E0(void) {
     func_800468A0(D_8291BE74);
     gSPDisplayList(D_800D0510++, D_80094E38);
-    func_8004D19C(0x191, 0x111, func_8004C990(0x12F, 0), 0, 0);
+    Texture_Draw(0x191, 0x111, ResourceManager_GetTexture(0x12F, 0), 0, 0);
     if (D_8291BE7A != 0) {
         gSPDisplayList(D_800D0510++, D_80094E38);
-        func_8004D19C(0x13D, 0xEF, func_8004C990(D_829172D8[D_8291BE80.selection].alternateArchive, D_829172D8[D_8291BE80.selection].alternateEntry), 0, 0);
+        Texture_Draw(0x13D, 0xEF, ResourceManager_GetTexture(D_829172D8[D_8291BE80.selection].alternateArchive, D_829172D8[D_8291BE80.selection].alternateEntry), 0, 0);
     } else if (D_8291BE80.selection == 1) {
         gSPDisplayList(D_800D0510++, D_80094E38);
-        func_8004D19C(0x13D, 0xEF, func_8004C990(D_829172D8[D_8291BE80.selection].archive, D_829172D8[D_8291BE80.selection].entry), 0, 0);
+        Texture_Draw(0x13D, 0xEF, ResourceManager_GetTexture(D_829172D8[D_8291BE80.selection].archive, D_829172D8[D_8291BE80.selection].entry), 0, 0);
     }
     func_82910510(&D_8291BE98, D_8291BE98.x, D_8291BE98.y, D_829172D8[D_8291BE80.selection].secondaryWidth, D_829172D8[D_8291BE80.selection].secondaryHeight);
     func_82910740(&D_8291BE98, D_8291BE98.x, D_8291BE98.y, D_829172D8[D_8291BE80.selection].secondaryWidth, D_829172D8[D_8291BE80.selection].secondaryHeight);
@@ -405,18 +405,18 @@ s32 func_8291199C(s32 arg0, s32 selection) {
     Gfx_InitDisplayListBuffers(0x10000, 0);
     configuration = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     Font_Init(12, 0);
-    func_8004C09C(7);
-    D_8291BE74 = func_8004D690(2);
-    func_8004C8C0(0x52);
-    func_8004C8C0(0x51);
-    func_8004C8C0(0x12A);
-    func_8004C8C0(0x12B);
-    func_8004C8C0(0x38);
-    func_8004C8C0(0x33);
-    func_8004C8C0(0x126);
-    func_8004C8C0(0x128);
-    func_8004C8C0(0x127);
-    func_8004C8C0(0x12F);
+    ResourceManager_Init(7);
+    D_8291BE74 = ResourceManager_LoadImage(2);
+    ResourceManager_LoadTextureFile(0x52);
+    ResourceManager_LoadTextureFile(0x51);
+    ResourceManager_LoadTextureFile(0x12A);
+    ResourceManager_LoadTextureFile(0x12B);
+    ResourceManager_LoadTextureFile(0x38);
+    ResourceManager_LoadTextureFile(0x33);
+    ResourceManager_LoadTextureFile(0x126);
+    ResourceManager_LoadTextureFile(0x128);
+    ResourceManager_LoadTextureFile(0x127);
+    ResourceManager_LoadTextureFile(0x12F);
     func_8004C4B0(0x1C);
     Asset_LoadToSegment((((u32)D_1000000 & 0x0F000000) >> 24), D_446E30, D_447D00, 0);
     func_82911974((s16)selection);

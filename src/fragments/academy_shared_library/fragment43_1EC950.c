@@ -88,7 +88,7 @@ void func_8AC075A8(void) {
         gSPDisplayList(D_800D0510++, D_8AC07DF0);
         gDPSetPrimColor(D_800D0510++, 0, 0, prim->unk_00, prim->unk_01, prim->unk_02, e->unk_08);
         gDPSetEnvColor(D_800D0510++, env->unk_00, env->unk_01, env->unk_02, 0xFF);
-        func_8004D1FC(tex);
+        Texture_LoadBlock(tex);
         for (j = 0; j < 16; j++, p++) {
             s = (Vec2f *)&p->scale_x;
             fw = (f32)(u32)tex[0] * p->scale_x;
@@ -116,7 +116,7 @@ void func_8AC07A8C(void) {
     index = 0;
     do {
         entry->state = 0;
-        entry->resource = func_8004C990(0x93, 0);
+        entry->resource = ResourceManager_GetTexture(0x93, 0);
         index++;
         entry++;
     } while (index != 3);

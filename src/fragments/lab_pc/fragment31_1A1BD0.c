@@ -29,8 +29,8 @@ s32 MainPool_AllocAligned(s32, s32, M2C_UNK);       /* extern */
 s32 MainPool_AllocState(s32, M2C_UNK);              /* extern */
 M2C_UNK MainPool_FinalizeAllocation(s32);           /* extern */
 u8 **Util_Malloc(M2C_UNK);                          /* extern */
-M2C_UNK func_8004C8C0(M2C_UNK);                     /* extern */
-s32 func_8004C990(M2C_UNK, M2C_UNK);                /* extern */
+M2C_UNK ResourceManager_LoadTextureFile(M2C_UNK);                     /* extern */
+s32 ResourceManager_GetTexture(M2C_UNK, M2C_UNK);                /* extern */
 s8 func_800532C4(M2C_UNK);                          /* extern */
 s32 func_8005CAA4(M2C_UNK);                         /* extern */
 s32 main_pool_get_available();                      /* extern */
@@ -53,12 +53,12 @@ void func_8822E950(void) {
     sp24 = temp_v0;
     M2C_FIELD(D_88234970, s32 *, 0xC) = MainPool_AllocAligned(temp_v0, (u8) M2C_FIELD(D_88234970, s8 *, 0x1C) * 0xC80, 8);
     MainPool_FinalizeAllocation(sp24);
-    func_8004C8C0(0x9A);
-    M2C_FIELD(D_88234970, s32 *, 0x10) = func_8004C990(0x9A, 0);
-    func_8004C8C0(0xF1);
-    M2C_FIELD(D_88234970, s32 *, 0x14) = func_8004C990(0xF1, 0);
-    func_8004C8C0(0xF3);
-    M2C_FIELD(D_88234970, s32 *, 0x18) = func_8004C990(0xF3, 0);
+    ResourceManager_LoadTextureFile(0x9A);
+    M2C_FIELD(D_88234970, s32 *, 0x10) = ResourceManager_GetTexture(0x9A, 0);
+    ResourceManager_LoadTextureFile(0xF1);
+    M2C_FIELD(D_88234970, s32 *, 0x14) = ResourceManager_GetTexture(0xF1, 0);
+    ResourceManager_LoadTextureFile(0xF3);
+    M2C_FIELD(D_88234970, s32 *, 0x18) = ResourceManager_GetTexture(0xF3, 0);
 }
 extern void Util_Free(void *);
 void func_8822EA80(void) {
@@ -160,13 +160,13 @@ extern char **D_8823466C[];
 extern void func_88002BA0(u8, u8, u8);
 extern void func_88002C2C(u8, u8, u8);
 extern void func_88002EC0(s16, s16, u16, u16, u8);
-extern s32 func_8004D334(s32, s32);
-extern void func_8004D40C(s32);
+extern s32 TextureFont_Begin(s32, s32);
+extern void TextureFont_SetSpacing(s32);
 extern s32 func_8004D27C(u8 *, s32, s32);
-extern s32 func_8004D1FC(u8 *);
-extern s32 func_8004CA10(u8 *);
-extern void func_8004D5B8(s32 x, s32 y, s32 alignment, const char *format, ...);
-extern void func_8004D998(s32, s32, void *, s32, s32);
+extern s32 Texture_LoadBlock(u8 *);
+extern s32 Texture_GetWidth(u8 *);
+extern void TextureFont_Printf(s32 x, s32 y, s32 alignment, const char *format, ...);
+extern void Icon_Draw(s32, s32, void *, s32, s32);
 extern void func_880002F4(void *, s16);
 extern s16 Envelope_Advance(void *);
 extern void func_88000308(u8 *, s16);
@@ -174,7 +174,7 @@ extern s32 func_880007B0(u8 *);
 extern void func_88000488(s32 *, s32);
 extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
 extern s32 func_80064474(u8, u16);
-extern void *func_8004C874(s32, s32);
+extern void *Text_GetString(s32, s32);
 extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
 #define G8(p, off) (*(u8 *)((u8 *)(p) + (off)))
 #define GP(p, off) (*(u8 **)((u8 *)(p) + (off)))
@@ -215,8 +215,8 @@ void func_8822EDA8(void) {
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_88002BA0(0xFF, 0xFF, 0xFF);
-    func_8004D334(0xEF, 0);
-    func_8004D40C(1);
+    TextureFont_Begin(0xEF, 0);
+    TextureFont_SetSpacing(1);
     func_8004D27C(GP(GRID, 0x14), 0x100, 1);
     func_8004D27C(GP(GRID, 0x18), 0x180, 2);
 
@@ -235,7 +235,7 @@ void func_8822EDA8(void) {
                         func_80044424(x + l * 9, y, GH(GP(GRID, 0x18), 0), GH(GP(GRID, 0x18), 2), 0, 0, 0x400, 0x400, 0, 2);
                     }
                 } else {
-                    func_8004D5B8(x, y, 0, "%d", G8(*ent, 0x25));
+                    TextureFont_Printf(x, y, 0, "%d", G8(*ent, 0x25));
                 }
             }
         }
@@ -247,12 +247,12 @@ void func_8822EDA8(void) {
                 o = 5;
                 break;
             }
-            func_8004D998(x, y, buf, 0, 0);
+            Icon_Draw(x, y, buf, 0, 0);
         }
     }
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 0xFF, 0xAA, 0x00, 0xFF);
-    func_8004D1FC(GP(GRID, 0x10));
+    Texture_LoadBlock(GP(GRID, 0x10));
     o = 0;
     ent = *(u8 ***)(GP(GRID, 8) + 0x10);
     for (y = 0x7D; o < 5; o++, y += 0x42) {
@@ -271,8 +271,8 @@ void func_8822EDA8(void) {
     func_8004D27C(D_8800ECC8, 0x180, 2);
     func_88002EC0(0x38, 0x70, 0x20F, 0x14F, 3);
     func_88002C2C(0xDC, 0xDC, 0xB4);
-    func_8004D1FC(D_8800ECC4);
-    GfxRect_DrawTextured(0x38, 0x4E, 0x20F, 0x22, 0, 0, SCALE_ROUND(1024.0f, func_8004CA10(D_8800ECC4), 527.0f), 0, 0);
+    Texture_LoadBlock(D_8800ECC4);
+    GfxRect_DrawTextured(0x38, 0x4E, 0x20F, 0x22, 0, 0, SCALE_ROUND(1024.0f, Texture_GetWidth(D_8800ECC4), 527.0f), 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
     Font_ResetDrawState();
     GW(GRID, 0x2C) = 0;
@@ -303,7 +303,7 @@ void func_8822EDA8(void) {
                 l = func_80064474(G8(*ent, 8), *(u16 *)(*ent + 0x1E));
                 g = l;
                 if (l != 0) {
-                    Font_DrawString(D_8800687C, x + 1, y - 0x23, func_8004C874(0x26, g - 1), 1);
+                    Font_DrawString(D_8800687C, x + 1, y - 0x23, Text_GetString(0x26, g - 1), 1);
                 }
             }
         }
@@ -332,7 +332,7 @@ void func_8822FA30(void) {
 /* mkdraft:func_8822FA58 begin */
 
 
-extern u8 *func_8004D878(u8 *destination, s32 id, u8 *mon);
+extern u8 *Icon_LoadForPokemon(u8 *destination, s32 id, u8 *mon);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern void func_88000288(void *arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7);
 
@@ -355,7 +355,7 @@ void func_8822FA58(void *arg0) {
     node = *(u8 **)((u8 *)D_88234970 + 0xC);
     for (i = 0; i < *(u8 *)((u8 *)arg0 + 0x15); i++) {
         u8 *obj = *src;
-        func_8004D878(node, obj[8], obj + 8);
+        Icon_LoadForPokemon(node, obj[8], obj + 8);
         node += 0xC80;
         src++;
     }
@@ -416,7 +416,7 @@ void func_882300E4(void) {
 /* mkdraft:func_8823010C begin */
 
 
-extern void *func_8004C874(s32, s32);
+extern void *Text_GetString(s32, s32);
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 
@@ -428,7 +428,7 @@ void func_8823010C(s32 arg0) {
 
     D_88234980 = Util_Malloc(0x60);
     for (var_s0 = 0; var_s0 != 2; var_s0++) {
-        temp_v0 = func_8004C874(0x22, var_s0 + 0x13);
+        temp_v0 = Text_GetString(0x22, var_s0 + 0x13);
         M2C_FIELD(((u8 *)D_88234980) + var_s0 * 4, void **, 0x54) = temp_v0;
     }
     func_88002AA8(((u8 *)D_88234980) + 0x20, 0, ((u8 *)D_88234980) + 0x54, 2U, 8, 1, 6, 0, 0, 0, 0, 0, 0, D_88006020);

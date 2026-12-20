@@ -69,8 +69,8 @@ s32 func_8AB05A6C(s32 arg0, u8 *arg1) {
 extern void func_8004E308(void *, s32 (*)(s32, u8 *), u8 *);
 extern void func_8AC05E40(void *, u32, u8 *);
 extern void *func_8AC06D8C(void *, u32, ...);
-extern s32 func_8004DC6C(s32);
-extern s32 func_8004DCFC(s32, s32);
+extern s32 UiScript_Load(s32);
+extern s32 UiScript_CheckResources(s32, s32);
 extern s32 func_80040E80(s32, void *);
 extern s32 TextLabel_DrawCallback(s32, u8 *);
 extern s32 func_8AC00270(s32, u8 *);
@@ -85,8 +85,8 @@ void *func_8AB05B88(void) {
     u8 *p;
 
     _bzero(D_8AB12CB0, 0x250);
-    temp_v0 = func_8004DC6C(0xE0);
-    func_8004DCFC(temp_v0, 0);
+    temp_v0 = UiScript_Load(0xE0);
+    UiScript_CheckResources(temp_v0, 0);
     var_s0 = (void **)MainPool_AllocState(main_pool_get_available(), 0);
     D_8AB167A0 = func_8004EB58((s32)var_s0, temp_v0);
     D_8AB16A14 = func_80040E80((s32)var_s0, &D_8AB1124C);
@@ -310,7 +310,7 @@ s32 func_8AB06718(s32 arg0) {
 
     switch (arg0) {
     case 0:
-        func_8004C8A0(D_8AB126A8, 256, 57, 361);
+        Text_FormatString(D_8AB126A8, 256, 57, 361);
         *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
         func_8AC06400(D_8AB168D8, D_8AB168D0);
         func_8AC06400(D_8AB16980, D_8AB16978);
@@ -344,7 +344,7 @@ s32 func_8AB0683C(s32 arg0) {
     switch (arg0) {
     case 0:
         func_87F005F0((f32)(D_8AB16964->unk_08 - 0x140), (f32)(0xF0 - D_8AB16964->unk_0A));
-        func_8004C8A0(D_8AB126A8, 0x100, 0x39, 0x166);
+        Text_FormatString(D_8AB126A8, 0x100, 0x39, 0x166);
         D_8AB16950 = 3;
         func_800225C4(0x5A);
         break;
@@ -388,9 +388,9 @@ s32 func_8AB0699C(s32 arg0) {
             *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
             func_8004C594(2, D_8AB12694 + 1);
             if (D_8AB12694 < 9) {
-                func_8004C8A0(D_8AB126A8, 256, 57, func_8AB023EC(9) + 377);
+                Text_FormatString(D_8AB126A8, 256, 57, func_8AB023EC(9) + 377);
             } else {
-                func_8004C8A0(D_8AB126A8, 256, 57, 386);
+                Text_FormatString(D_8AB126A8, 256, 57, 386);
             }
         } else {
             *(u16 *)((u8 *)D_8AB11D00 + 2) &= ~1;
@@ -411,8 +411,8 @@ s32 func_8AB0699C(s32 arg0) {
 extern void func_8004C594(s32, s32);
 
 // The walker's register colour depends on this fragment file's
-// `extern void *func_8004C8A0(void *, s32, s32, s32);` declaration at line 86.
-// With a void return type, func_8004C8A0's result temp does not occupy v0 and
+// `extern void *Text_FormatString(void *, s32, s32, s32);` declaration at line 86.
+// With a void return type, Text_FormatString's result temp does not occupy v0 and
 // the case 1 walker's cursor and byte registers swap (13 rows).
 // The return type is int, not s32, to agree with the implicit int prototype the
 // caller func_8AB0699C uses at line 199 of the fragment file.
@@ -453,7 +453,7 @@ int func_8AB06AE8(s32 arg0) {
         func_8004C594(2, D_8AB12694 + 1);
         break;
     case 1:
-        func_8004C8A0(D_8AB167B0, 256, *(u16 *)((u8 *)D_8AB11D00 + 48), *(u16 *)((u8 *)D_8AB11D00 + 50));
+        Text_FormatString(D_8AB167B0, 256, *(u16 *)((u8 *)D_8AB11D00 + 48), *(u16 *)((u8 *)D_8AB11D00 + 50));
         cursor = D_8AB167B0;
         t = D_8AB16A1E;
         for (i = 0; i < t; i++) {
@@ -723,7 +723,7 @@ s32 func_8AB073F4(s32 arg0) {
         *counter = 0;
         *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
         func_8AB04AE4();
-        func_8004C8A0(D_8AB126A8, 256, 57, 389);
+        Text_FormatString(D_8AB126A8, 256, 57, 389);
         D_8AB167AC->unk_02 &= ~1;
         for (i = 0; i < 4; i++) {
             *(u16 *)(D_8AB12678[i] + 2) &= ~1;
@@ -766,7 +766,7 @@ s32 func_8AB07538(s32 arg0) {
         D_8AB16A2E = 0;
         D_8AB16A30 = 0;
         func_8AB00BA4(0x1000F, 0, 0);
-        func_8004C8A0(D_8AB126A8, 0x100, 0x39, 0x184);
+        Text_FormatString(D_8AB126A8, 0x100, 0x39, 0x184);
         switch (val) {
         case 0:
             D_8AB169A6 = 0;
@@ -843,7 +843,7 @@ s32 func_8AB07A34(s32 arg0) {
 
     switch (arg0) {
     case 0:
-        func_8004C8A0(D_8AB126A8, (*(volatile s16 *)counter = 0) + 0x100, 0x39, 9); // FAKE: volatile store-in-argument reproduces retail's lui a0 / lui at / sh / addiu a0 order
+        Text_FormatString(D_8AB126A8, (*(volatile s16 *)counter = 0) + 0x100, 0x39, 9); // FAKE: volatile store-in-argument reproduces retail's lui a0 / lui at / sh / addiu a0 order
         func_80021ED8(0x4A);
         switch (*(u16 *)D_8AB11D0C) {
         case 1:
@@ -908,7 +908,7 @@ s32 func_8AB07C34(s32 arg0) {
         } else {
             message = 0xB;
         }
-        func_8004C8A0(D_8AB126A8, 0x100, 0x39, message);
+        Text_FormatString(D_8AB126A8, 0x100, 0x39, message);
         func_8AC06400(D_8AB168D8, D_8AB168D0);
         func_80021ED8(7);
         break;
@@ -944,7 +944,7 @@ s32 func_8AB07DC4(s32 arg0)
     {
         case 0:
             timer = 0;
-            func_8004C8A0(D_8AB126A8, 0x100, 0x39, 0x183);
+            Text_FormatString(D_8AB126A8, 0x100, 0x39, 0x183);
             func_80021ED8(0x4B);
             break;
         case 1:
@@ -973,7 +973,7 @@ s32 func_8AB07E6C(s32 arg0) {
     switch (arg0) {
     case 0:
         timer = 0;
-        func_8004C8A0(D_8AB126A8, 0x100, 0x39, 6);
+        Text_FormatString(D_8AB126A8, 0x100, 0x39, 6);
         func_8AC06400(D_8AB168D8, D_8AB168D0);
         func_80021ED8(7);
         break;
@@ -1010,7 +1010,7 @@ s32 func_8AB07F80(s32 arg0) {
         (*D_8AB16A3A_ptr) = 0;
         func_8AB05A00();
         D_8AB167AC->unk_02 &= 0xFFFE;
-        func_8004C8A0(D_8AB126A8, 0x100, 0x3A, 0x24);
+        Text_FormatString(D_8AB126A8, 0x100, 0x3A, 0x24);
         *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
         func_8AB04AE4();
         D_8AB16960->unk_02 |= 2;

@@ -133,7 +133,7 @@ s8 *func_80060C98(s8 *arg0, u8 *arg1, s32 arg2) {
 
 s8 *func_80060D1C(s8 *arg0, u8 *arg1) {
     if (arg1[0] == 0x5D) {
-        HAL_Strcpy(arg0, (s8 *)func_8004C874(0x41, 2));
+        HAL_Strcpy(arg0, (s8 *)Text_GetString(0x41, 2));
         return arg0;
     } else {
         return func_80060C08(arg0, arg1);
@@ -153,7 +153,7 @@ u8 *func_80060D70(u8 *arg0, s8 *arg1) {
 u8 *func_80060DDC(u8 *arg0, s8 *arg1) {
     u8 *result;
 
-    if (HAL_Strcmp(arg1, (s8 *)func_8004C874(0x41, 2)) == 0) {
+    if (HAL_Strcmp(arg1, (s8 *)Text_GetString(0x41, 2)) == 0) {
         result = arg0;
         *arg0++ = 0x5D;
         *arg0 = 0x50;
@@ -756,7 +756,7 @@ void GbMail_ImportRecord(u8 *dest, u8 *src) {
     if (func_80062C24((s32)(dest + 0x44))) {
         func_80060C98((s8 *)dest, dest + 0x44, language);
     } else {
-        HAL_Strcpy((s8 *)dest, (s8 *)func_8004C874(0x41, 5));
+        HAL_Strcpy((s8 *)dest, (s8 *)Text_GetString(0x41, 5));
     }
     func_80060E48(dest + 0x66, src + 0x21);
     ((unk_func_8006276C_arg1 *)dest)->unk_72 = func_80060A4C(src + 0x2B);

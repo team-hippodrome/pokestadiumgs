@@ -474,7 +474,7 @@ s32 func_8AC010D4(u8 *arg0, u16 arg1, u16 arg2) {
     if (arg0 == NULL) {
         return 0;
     }
-    func_800459AC(func_8004CA60(arg0), (*(u8 *)((u8 *)(arg0) + (4))), (*(u8 *)((u8 *)(arg0) + (5))), (*(u16 *)((u8 *)(arg0) + (0))), (s32) (*(u16 *)((u8 *)(arg0) + (2))), 1, 0, 0, 0, (s32) arg1, (s32) arg2, 0, 0);
+    func_800459AC(Texture_GetData(arg0), (*(u8 *)((u8 *)(arg0) + (4))), (*(u8 *)((u8 *)(arg0) + (5))), (*(u16 *)((u8 *)(arg0) + (0))), (s32) (*(u16 *)((u8 *)(arg0) + (2))), 1, 0, 0, 0, (s32) arg1, (s32) arg2, 0, 0);
     return 1;
 }
 
@@ -493,7 +493,7 @@ s16 func_8AC01354(unk_func_8AC01354 *arg0, s32 arg1) {
 
     count = 0;
     for (i = 0; i < arg1; i++) {
-        arg0->unk_10 = func_8004C874(arg0->unk_08, arg0->unk_0C);
+        arg0->unk_10 = Text_GetString(arg0->unk_08, arg0->unk_0C);
         arg0->unk_14 = Font_MeasureTextExtent(8, 0, arg0->unk_10);
         comparison = HAL_Strcmp((const s8 *)arg0->unk_10, D_8AC07F28);
         arg0++;
@@ -629,7 +629,7 @@ void Fragment43_DrawForwardTextureStrip(void *arg0) {
     gSPDisplayList(D_800D0510++, D_8AC07C10);
     gDPSetPrimColor(D_800D0510++, 0, 0, r, g, b, a);
     gDPSetEnvColor(D_800D0510++, er, eg, eb, ea);
-    func_8004D1FC(draw->texture);
+    Texture_LoadBlock(draw->texture);
     gSPTextureRectangle(D_800D0510++, (x + draw->left) << 2, (y + draw->top) << 2,
         (x + dx + draw->right) << 2, (y + dy + draw->bottom) << 2,
         G_TX_RENDERTILE, 0, 0, 0, 0x400);
@@ -659,7 +659,7 @@ void Fragment43_DrawReverseTextureStrip(void *arg0) {
     gSPDisplayList(D_800D0510++, D_8AC07C10);
     gDPSetPrimColor(D_800D0510++, 0, 0, r, g, b, a);
     gDPSetEnvColor(D_800D0510++, er, eg, eb, ea);
-    func_8004D1FC(draw->texture);
+    Texture_LoadBlock(draw->texture);
     gSPTextureRectangle(D_800D0510++, (x + draw->left) << 2, (y + draw->top) << 2,
         (x + dx + draw->right) << 2, (y + dy + draw->bottom) << 2,
         G_TX_RENDERTILE, 0, draw->bottom << 5, 0, -0x400);
@@ -696,7 +696,7 @@ void func_8AC01B74(void *arg0)
     gSPDisplayList(D_800D0510++, D_8AC07C10);
     gDPSetPrimColor(D_800D0510++, 0, 0, r, g, b, a);
     gDPSetEnvColor(D_800D0510++, er, eg, eb, ea);
-    func_8004D1FC(p->texture);
+    Texture_LoadBlock(p->texture);
     gSPTextureRectangle(D_800D0510++, (x + p->left) << 2, (y + p->top) << 2,
         ((u32)x1 + p->width) << 2, (y1 + p->height) << 2,
         0, 0, 0, 0, 0x400);
@@ -732,7 +732,7 @@ void func_8AC01D88(void *arg0)
     D_8AC099C4 = x + q->right + dx;
     D_8AC099C6 = y + q->bottom + dy;
     gSPDisplayList(D_800D0510++, D_8AC07C50);
-    func_8004D1FC(q->texture);
+    Texture_LoadBlock(q->texture);
     gSPTextureRectangle(D_800D0510++, D_8AC099C0 * 4, D_8AC099C2 * 4,
                         D_8AC099C4 * 4, D_8AC099C6 * 4,
                         G_TX_RENDERTILE, 0, 0, 0, 0x400);
@@ -815,11 +815,11 @@ void func_8AC0202C(void *arg0) {
     gDPSetPrimColor(D_800D0510++, 0, 0, pr, pg, pb, pa);
     gDPSetEnvColor(D_800D0510++, er, eg, eb, ea);
     if (d->texture != NULL) {
-        func_8004D1FC(d->texture);
+        Texture_LoadBlock(d->texture);
     }
     switch (d->mode) {
     case 0:
-        func_8004D19C(x, y, d->texture, 0, 0);
+        Texture_Draw(x, y, d->texture, 0, 0);
         break;
     case 1:
         gSPTextureRectangleFlip(D_800D0510++, x * 4, y * 4, (x + h) * 4, (y + w) * 4, G_TX_RENDERTILE, 0, 0, 0x400, 0x400);
@@ -860,7 +860,7 @@ s32 func_8AC02564(s32 arg0, void *arg1) {
             *(s16 *)(s0 + 0x16) = 0;
             break;
         case 10:
-            *(void **)(s0 + 0x1C) = (void *)func_8004C990(*(u16 *)(v1 + 0x24), *(u16 *)(v1 + 0x26));
+            *(void **)(s0 + 0x1C) = (void *)ResourceManager_GetTexture(*(u16 *)(v1 + 0x24), *(u16 *)(v1 + 0x26));
             *(u16 *)(v1 + 2) &= ~2;
             break;
         default:
@@ -980,7 +980,7 @@ s32 func_8AC02998(s32 arg0, void *arg1) {
     temp_v1 = (*(void **)((u8 *)(arg1) + (0x20)));
     switch (arg0) {
         case 0:
-            (*(s32 *)((u8 *)(temp_v1) + (0x10))) = func_8004C990((*(u16 *)((u8 *)(arg1) + (0x24))), (*(u16 *)((u8 *)(arg1) + (0x26))));
+            (*(s32 *)((u8 *)(temp_v1) + (0x10))) = ResourceManager_GetTexture((*(u16 *)((u8 *)(arg1) + (0x24))), (*(u16 *)((u8 *)(arg1) + (0x26))));
             break;
         case 1:
             func_800504BC((s16 *)(&D_8AC099BC));
@@ -991,8 +991,8 @@ s32 func_8AC02998(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern s32 func_8004CA10(u16 *);
-extern s32 func_8004CA24(u16 *);
+extern s32 Texture_GetWidth(u16 *);
+extern s32 Texture_GetHeight(u16 *);
 s32 Fragment43_SecondaryTextureCallback(s32 arg0, void *arg1) {
     DualTexture43Node *node = arg1;
     DualTexture43State *state;
@@ -1003,12 +1003,12 @@ s32 Fragment43_SecondaryTextureCallback(s32 arg0, void *arg1) {
     state = node->state;
     switch (arg0) {
     case 0:
-        state->second = (u8 *)func_8004C990(node->id, node->index);
-        state->format = func_8004CA38(state->second);
-        state->size = func_8004CA4C(state->second);
-        state->width = func_8004CA10((u16 *)state->image);
-        state->second_width = func_8004CA10((u16 *)state->second);
-        state->height = func_8004CA24((u16 *)state->second);
+        state->second = (u8 *)ResourceManager_GetTexture(node->id, node->index);
+        state->format = Texture_GetFormat(state->second);
+        state->size = Texture_GetSize(state->second);
+        state->width = Texture_GetWidth((u16 *)state->image);
+        state->second_width = Texture_GetWidth((u16 *)state->second);
+        state->height = Texture_GetHeight((u16 *)state->second);
         break;
     case 1:
         if (node->flags & 2) {
@@ -1061,7 +1061,7 @@ s32 func_8AC02D04(s32 arg0, void *arg1) {
     temp_v1 = (*(void **)((u8 *)(arg1) + (0x20)));
     switch (arg0) {
         case 0:
-            (*(s32 *)((u8 *)(temp_v1) + (0x10))) = func_8004C990((*(u16 *)((u8 *)(arg1) + (0x24))), (*(u16 *)((u8 *)(arg1) + (0x26))));
+            (*(s32 *)((u8 *)(temp_v1) + (0x10))) = ResourceManager_GetTexture((*(u16 *)((u8 *)(arg1) + (0x24))), (*(u16 *)((u8 *)(arg1) + (0x26))));
             break;
         case 1:
             func_800504BC((s16 *)(&D_8AC099BC));
@@ -1072,8 +1072,8 @@ s32 func_8AC02D04(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern s32 func_8004CA10(u16 *);
-extern s32 func_8004CA24(u16 *);
+extern s32 Texture_GetWidth(u16 *);
+extern s32 Texture_GetHeight(u16 *);
 s32 Fragment43_DualTextureCallback(s32 arg0, void *arg1) {
     DualTexture43Node *node = arg1;
     DualTexture43State *state;
@@ -1084,12 +1084,12 @@ s32 Fragment43_DualTextureCallback(s32 arg0, void *arg1) {
     state = node->state;
     switch (arg0) {
     case 0:
-        state->second = (u8 *)func_8004C990(node->id, node->index);
-        state->format = func_8004CA38(state->image);
-        state->size = func_8004CA4C(state->image);
-        state->width = func_8004CA10((u16 *)state->image);
-        state->second_width = func_8004CA10((u16 *)state->second);
-        state->height = func_8004CA24((u16 *)state->image);
+        state->second = (u8 *)ResourceManager_GetTexture(node->id, node->index);
+        state->format = Texture_GetFormat(state->image);
+        state->size = Texture_GetSize(state->image);
+        state->width = Texture_GetWidth((u16 *)state->image);
+        state->second_width = Texture_GetWidth((u16 *)state->second);
+        state->height = Texture_GetHeight((u16 *)state->image);
         break;
     case 1:
         if (node->flags & 2) {
@@ -1132,7 +1132,7 @@ s32 func_8AC03050(s32 arg0, void *arg1) {
     temp_v1 = (*(void **)((u8 *)(arg1) + (0x20)));
     switch (arg0) {
         case 0:
-            (*(s32 *)((u8 *)(temp_v1) + (0x10))) = func_8004C990((*(u16 *)((u8 *)(arg1) + (0x24))), (*(u16 *)((u8 *)(arg1) + (0x26))));
+            (*(s32 *)((u8 *)(temp_v1) + (0x10))) = ResourceManager_GetTexture((*(u16 *)((u8 *)(arg1) + (0x24))), (*(u16 *)((u8 *)(arg1) + (0x26))));
             break;
         case 1:
             func_800504BC((s16 *)(&D_8AC099BC));
@@ -1143,8 +1143,8 @@ s32 func_8AC03050(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern s32 func_8004CA10(u16 *);
-extern s32 func_8004CA24(u16 *);
+extern s32 Texture_GetWidth(u16 *);
+extern s32 Texture_GetHeight(u16 *);
 s32 Fragment43_ClippedTextureCallback(s32 arg0, void *arg1) {
     DualTexture43Node *node = arg1;
     DualTexture43State *state;
@@ -1156,12 +1156,12 @@ s32 Fragment43_ClippedTextureCallback(s32 arg0, void *arg1) {
     D_8AC07D20 = *(u32 *)node->unk_04;
     switch (arg0) {
     case 0:
-        state->second = (u8 *)func_8004C990(node->id, node->index);
-        state->format = func_8004CA38(state->second);
-        state->size = func_8004CA4C(state->second);
-        state->width = func_8004CA10((u16 *)state->image);
-        state->second_width = func_8004CA10((u16 *)state->second);
-        state->height = func_8004CA24((u16 *)state->image);
+        state->second = (u8 *)ResourceManager_GetTexture(node->id, node->index);
+        state->format = Texture_GetFormat(state->second);
+        state->size = Texture_GetSize(state->second);
+        state->width = Texture_GetWidth((u16 *)state->image);
+        state->second_width = Texture_GetWidth((u16 *)state->second);
+        state->height = Texture_GetHeight((u16 *)state->image);
         break;
     case 1:
         if (node->flags & 2) {
@@ -1198,8 +1198,8 @@ void func_8AC03334(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     func_8004E308((*(s32 *)((u8 *)(arg3) + (4))), (s32 *) &Fragment43_ClippedTextureCallback, (s32 *) arg3);
 }
 
-extern s32 func_8004CA10(u16 *);
-extern s32 func_8004CA24(u16 *);
+extern s32 Texture_GetWidth(u16 *);
+extern s32 Texture_GetHeight(u16 *);
 extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_8AC033B8(s32 arg0, void *arg1) {
     s16 pos[2];
@@ -1234,13 +1234,13 @@ s32 func_8AC033B8(s32 arg0, void *arg1) {
         y = quad->y + pos[1];
         w = quad->width;
         h = quad->height;
-        data = func_8004CA60(image);
-        width = func_8004CA10((u16 *)image);
-        height = func_8004CA24((u16 *)image);
+        data = Texture_GetData(image);
+        width = Texture_GetWidth((u16 *)image);
+        height = Texture_GetHeight((u16 *)image);
 
-        size = func_8004CA4C(image);
+        size = Texture_GetSize(image);
         if (size == 0) {}  // FAKE
-        format = func_8004CA38(image);
+        format = Texture_GetFormat(image);
         gSPDisplayList(D_800D0510++, D_8AC07D28);
         switch (tile->mode) {
         case 1:
@@ -1414,9 +1414,9 @@ s32 func_8AC03D24(s32 arg0, void *arg1)
         y = pos[1] + s->y;
         w = s->w;
         h = s->h;
-        texture = (u8 *)func_8004C990(s->id, s->index);
-        tw = func_8AC03C74((s16)func_8004CA10((u16 *)texture));
-        th = func_8AC03C74((s16)func_8004CA24((u16 *)texture));
+        texture = (u8 *)ResourceManager_GetTexture(s->id, s->index);
+        tw = func_8AC03C74((s16)Texture_GetWidth((u16 *)texture));
+        th = func_8AC03C74((s16)Texture_GetHeight((u16 *)texture));
         gSPDisplayList(D_800D0510++, D_8AC07CD8);
         gDPSetPrimColor(D_800D0510++, 0, 0, prim.r, prim.g, prim.b, prim.a);
         gDPSetEnvColor(D_800D0510++, env.r, env.g, env.b, env.a);
@@ -1638,18 +1638,18 @@ s32 func_8AC049A8(s32 arg0, void *arg1) {
     func_800504BC(pos);
     switch (arg0) {
     case 0:
-        res = (u8 *)func_8004C990(*(u16 *)((u8 *)st + 0x24), *(u16 *)((u8 *)st + 0x26));
-        st->tex = func_8004CA60(res);
-        st->width = func_8004CA10((u16 *)res);
-        st->height = func_8004CA24((u16 *)res);
-        size = func_8004CA4C(res);
+        res = (u8 *)ResourceManager_GetTexture(*(u16 *)((u8 *)st + 0x24), *(u16 *)((u8 *)st + 0x26));
+        st->tex = Texture_GetData(res);
+        st->width = Texture_GetWidth((u16 *)res);
+        st->height = Texture_GetHeight((u16 *)res);
+        size = Texture_GetSize(res);
         st->sliceH = 0x1000 / (size * st->width);
         if (st->sliceH >= 2 && (st->sliceH & 1)) {
             st->sliceH--;
         }
         st->nSlices = st->height / st->sliceH;
         st->rem = st->height % st->sliceH;
-        st->format = func_8004CA38(res);
+        st->format = Texture_GetFormat(res);
         st->size = size;
         st->flipX = (*(u8 *)((u8 *)arg1 + 1) & 1) != 0;
         st->flipY = (*(u8 *)((u8 *)arg1 + 1) & 2) != 0;
@@ -1665,8 +1665,8 @@ s32 func_8AC049A8(s32 arg0, void *arg1) {
         st->reinit = 0;
         break;
     case 1:
-        res = (u8 *)func_8004C990(*(u16 *)((u8 *)st + 0x24), *(u16 *)((u8 *)st + 0x26));
-        st->tex = func_8004CA60(res);
+        res = (u8 *)ResourceManager_GetTexture(*(u16 *)((u8 *)st + 0x24), *(u16 *)((u8 *)st + 0x26));
+        st->tex = Texture_GetData(res);
         if (st->reinit != 0) {
             st->x = (f32)(*(s16 *)((u8 *)arg1 + 8) + pos[0]) + (f32)st->width * 0.5f;
             st->y = (f32)(*(s16 *)((u8 *)arg1 + 0xA) + pos[1]) + (f32)st->height * 0.5f;
@@ -2103,8 +2103,8 @@ void func_8AC06A94(F43A94State *a, F43A94Owner *b, F43A94Node *c, void *arg3)
     p = &a->sub;
     a->kind = 5;
     if (a->state == 0) {
-        h = (u16 *)func_8004C990(b->node->id, b->node->index);
-        r = func_8004C874(c->id30, c->id32);
+        h = (u16 *)ResourceManager_GetTexture(b->node->id, b->node->index);
+        r = Text_GetString(c->id30, c->id32);
         p->owner = b;
         p->target = *h + Font_MeasureTextExtent(c->id, 0, r);
         p->current = *h;

@@ -19,7 +19,7 @@ void func_80050BE0(void) {
     ptr = D_801281F0;
     for (i = 0; i < 14; i++) {
         func_8004C594(2, i + 1);
-        func_8004C8A0(ptr, 0x20, 0x41, 1);
+        Text_FormatString(ptr, 0x20, 0x41, 1);
         ptr += 0x20;
     }
     func_80055948(3);

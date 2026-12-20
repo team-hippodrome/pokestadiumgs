@@ -32,7 +32,7 @@ s32 func_82500780(s32 arg0, u8 *arg1) {
     sub = (u32)*(s32 *)(arg1 + 0x20) >> 8;
     state = D_82508F84;
     idx = *(s32 *)(arg1 + 0x20) & 0xFF;
-    tex = func_8004C990(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26));
+    tex = ResourceManager_GetTexture(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26));
     alpha = 0.0f;
     flag = 0;
     switch (arg0) {

@@ -10,8 +10,8 @@
 
 /* mkdraft:func_87E18410 begin */
 extern void func_80007444(Gfx **, s32, s32, s32, s32, u16);
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern s32 Texture_Draw(s32, s32, s32, s32, s32);
 
 // Draws a row's panel: its label picture (texture 426) on a cleared 100x26 image.
 void func_87E18410(u8 *arg0) {
@@ -21,8 +21,8 @@ void func_87E18410(u8 *arg0) {
     func_80007444(&D_800D0510, 0, 0, 100, 26, 0xFFFE);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, G_RM_TEX_EDGE, G_RM_TEX_EDGE2);
-    handle = func_8004C990(426, D_87E1B468[*var_t7]);
-    func_8004D19C(0, 0, handle, 0, 0);
+    handle = ResourceManager_GetTexture(426, D_87E1B468[*var_t7]);
+    Texture_Draw(0, 0, handle, 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 /* mkdraft:func_87E18410 end */
@@ -181,7 +181,7 @@ void func_87E189E8(s32 arg0) {
 s32 MainPool_AllocState(s32, M2C_UNK);              /* extern */
 M2C_UNK MainPool_FinalizeAllocation(s32);           /* extern */
 s32 func_80040E80(s32, M2C_UNK *);                  /* extern */
-M2C_UNK func_8004C8C0(M2C_UNK, s32);                /* extern */
+M2C_UNK ResourceManager_LoadTextureFile(M2C_UNK, s32);                /* extern */
 M2C_UNK func_87E10E64(M2C_UNK);                     /* extern */
 M2C_UNK func_87E10EA8(M2C_UNK);                     /* extern */
 M2C_UNK func_87E10F2C(M2C_UNK);                     /* extern */
@@ -214,7 +214,7 @@ void func_87E18A14(u8 *arg0, s32 arg1, s32 arg2) {
     }
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
-    func_8004C8C0(0x1AA, arg1);
+    ResourceManager_LoadTextureFile(0x1AA, arg1);
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
     sp24 = temp_v0;
     M2C_FIELD(arg0, s32 *, 0x24) = func_80040E80(temp_v0, &D_87E1B410);

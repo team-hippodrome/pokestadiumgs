@@ -249,7 +249,7 @@ s32 func_827013F0(Quad800548C4 *arg0, void *arg1) {
     s32 z = 0; // FAKE: zero index for the arg1 home store below
 
     _bzero(&D_827034E0, 0x2B4);
-    if (func_8004C8C0(0xF7) != 0) {
+    if (ResourceManager_LoadTextureFile(0xF7) != 0) {
         zp->state = 0;
         zp->unk_0a = -2;
         zp->flags |= 1;
@@ -928,8 +928,8 @@ s32 func_82702658(void) {
     return (D_827034EC & 1U) != 0;
 }
 
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern s32 Texture_Draw(s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 
@@ -942,13 +942,13 @@ void func_82702810(Fragment22RowEntry *entry) {
     } *color;
     s32 alpha;
 
-    texture = (TextureRenderHeader *)func_8004C990(247, 0);
+    texture = (TextureRenderHeader *)ResourceManager_GetTexture(247, 0);
     alpha = entry->alpha * 160 / 255;
     color = (struct RowColor *)&D_827032C0[entry->kind * 3];
     if (texture != NULL) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetEnvColor(D_800D0510++, color->red, color->green, color->blue, alpha);
-        func_8004D19C(entry->position.x, entry->position.y, (s32)texture, 0, 0);
+        Texture_Draw(entry->position.x, entry->position.y, (s32)texture, 0, 0);
         func_80044270(entry->position.x + texture->width, entry->position.y,
                      entry->width - texture->width, (s16)texture->height,
                      (texture->width - 1) << 5, 0, 0, 1024, 0);
@@ -959,7 +959,7 @@ void func_82702954(void *record, s32 selected) {
     const char *text;
     s32 alpha;
 
-    text = func_8004C874(26, 4);
+    text = Text_GetString(26, 4);
     alpha = (*(s16 *)((u8 *)record + 12) * 255) / 255;
     Font_ResetDrawState();
     func_8004972C(255, 255, 255, alpha);
@@ -1001,7 +1001,7 @@ void func_82702A2C(void *arg0, s32 arg1) {
             *(s16 *)((u8 *)arg0 + 0x12) + 0x40,
             *(s16 *)((u8 *)arg0 + 0x14) + 4,
             0,
-            func_8004C874(0x1A, ((s16 *)&sp38)[*(s16 *)((u8 *)arg0 + 2)]));
+            Text_GetString(0x1A, ((s16 *)&sp38)[*(s16 *)((u8 *)arg0 + 2)]));
     }
     if (panel->data != 0 && ((s16 *)panel->data)[panel->index] >= 0) {
         Font_SetActive(0x10, 0);
@@ -1009,7 +1009,7 @@ void func_82702A2C(void *arg0, s32 arg1) {
             *(s16 *)((u8 *)arg0 + 0x12) + 0x126,
             *(s16 *)((u8 *)arg0 + 0x14) + 4,
             2,
-            func_8004C874(0x1A, ((s16 *)panel->data)[panel->index]));
+            Text_GetString(0x1A, ((s16 *)panel->data)[panel->index]));
     }
     Font_DrawQueuedItems();
 }
@@ -1039,7 +1039,7 @@ s32 arg1;
             *(s16 *)((u8 *)arg0 + 0x12) + 0x40,
             *(s16 *)((u8 *)arg0 + 0x14) + 4,
             0,
-            func_8004C874(0x1A, ((s16 *)&sp2C)[*(s16 *)((u8 *)arg0 + 2)]));
+            Text_GetString(0x1A, ((s16 *)&sp2C)[*(s16 *)((u8 *)arg0 + 2)]));
     }
     Font_DrawQueuedItems();
 }
@@ -1066,7 +1066,7 @@ void func_82702CD8(arg0, arg1) void *arg0; s32 arg1; {
             *(s16 *)((u8 *)arg0 + 0x12) + 0x40,
             *(s16 *)((u8 *)arg0 + 0x14) + 4,
             0,
-            func_8004C874(0x1A, ((s16 *)&sp30)[*(s16 *)((u8 *)arg0 + 2)]));
+            Text_GetString(0x1A, ((s16 *)&sp30)[*(s16 *)((u8 *)arg0 + 2)]));
     }
     Font_DrawQueuedItems();
 }
@@ -1108,15 +1108,15 @@ void func_82702E78(void *record) {
         func_8004972C(255, 255, 0, alpha);
         Font_SetLineHeight(26);
         if (menu->unk_10 == 1) {
-            Font_PrintfAligned(581, 300, 2, func_8004C874(26, 18));
+            Font_PrintfAligned(581, 300, 2, Text_GetString(26, 18));
         } else {
-            Font_PrintfAligned(581, 300, 2, func_8004C874(26, 9));
+            Font_PrintfAligned(581, 300, 2, Text_GetString(26, 9));
         }
     }
     alpha = menu->alpha;
     if (alpha > 0) {
         func_8004972C(255, 255, 0, alpha);
-        Font_PrintfAligned(581, 282, 2, func_8004C874(26, 19));
+        Font_PrintfAligned(581, 282, 2, Text_GetString(26, 19));
     }
     Font_DrawQueuedItems();
 }

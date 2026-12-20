@@ -7,7 +7,7 @@ s32 *func_80062CE0(u8 arg0) {
     s32 *temp_v0;
     s32 *var_v1;
 
-    temp_v0 = (s32 *)func_8004C874(6, arg0 - 1);
+    temp_v0 = (s32 *)Text_GetString(6, arg0 - 1);
     if (temp_v0 != NULL) {
         var_v1 = temp_v0;
     } else {

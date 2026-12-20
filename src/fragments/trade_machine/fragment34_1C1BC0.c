@@ -29,7 +29,7 @@ struct TextureRenderHeader;
 // func_8003CD84 and returns 0. D_8009491C is the scene node being rendered (src/340C0.c); its
 // word at 0x14 selects the D_885229B0 slot and its byte at 0x1D is the alpha of the black env
 // color. Segment 0xF loads entry slot + 0x190 from texture group 0x39 and segment 0xE loads the
-// slot's unk_004 from group 0x104, both through func_8004C990. A slot whose unk_004 is -1 gets
+// slot's unk_004 from group 0x104, both through ResourceManager_GetTexture. A slot whose unk_004 is -1 gets
 // only the pipe sync and env color before func_8003CD84.
 s32 func_885045B0(s32 mode, S1_GraphNode *arg1) {
     s32 index;
@@ -40,8 +40,8 @@ s32 func_885045B0(s32 mode, S1_GraphNode *arg1) {
         gDPSetEnvColor(D_800D0510++, 0, 0, 0, D_8009491C->materialAlpha);
         if (D_885229B0[index].unk_004 != -1) {
             gSPSegment(D_800D0510++, 0xF,
-                       func_8004CA60(func_8004C990(0x39, *(u16 *)((u8 *)&D_885229B0[index] + 0x190))));
-            gSPSegment(D_800D0510++, 0xE, func_8004CA60(func_8004C990(0x104, D_885229B0[index].unk_004)));
+                       Texture_GetData(ResourceManager_GetTexture(0x39, *(u16 *)((u8 *)&D_885229B0[index] + 0x190))));
+            gSPSegment(D_800D0510++, 0xE, Texture_GetData(ResourceManager_GetTexture(0x104, D_885229B0[index].unk_004)));
             gSPDisplayList(D_800D0510++, arg1->unk_14);
         }
         func_8003CD84();
@@ -210,7 +210,7 @@ void func_88504A54(void) {
     func_88504828();
 }
 
-// Eight-byte header at the start of a texture returned by func_8004C990; same
+// Eight-byte header at the start of a texture returned by ResourceManager_GetTexture; same
 // layout as TextureRenderHeader in src/4CC20.c.
 //@src/4CC20.c
 
@@ -229,8 +229,8 @@ void func_88504AF0(s16 x, s16 y) {
     s16 offset;
     f32 wobble;
 
-    tex = func_8004C990(324, 0);
-    data = func_8004CA60(tex);
+    tex = ResourceManager_GetTexture(324, 0);
+    data = Texture_GetData(tex);
     wobble = D_80087E50[D_8850D2BC >> 4] * 2.0f;
     offset = (s32)(((wobble > 0.0f) ? 0.5f : -0.5f) + wobble);
     // FAKE: dead store; diff score 70 without it (x + offset and x - offset + 12 swap s4/s5).
@@ -621,12 +621,12 @@ void func_885059B8(void) {
     s32 result;
     Font_ResetDrawState();
     Font_SetActive(0x10, 1);
-    result = func_8004C874(0x34, 6);
+    result = Text_GetString(0x34, 6);
     Font_DrawString(D_8800687C, 0xD8, 0xFE, result, 1);
     i = 0;
     value = 0x122;
     do {
-        result = func_8004C874(0x34, i + 7);
+        result = Text_GetString(0x34, i + 7);
         Font_DrawString(D_8800687C, 0x112, value, result, 1);
         i++;
         value += 0x20;
@@ -704,19 +704,19 @@ void func_88505B58(void)
       switch (*((s32 *) (((u8 *) slot) + 0x19C)))
       {
         case 1:
-          result = func_8004C874(0x34, 9);
+          result = Text_GetString(0x34, 9);
           break;
 
         case 2:
-          result = func_8004C874(0x34, 0xA);
+          result = Text_GetString(0x34, 0xA);
           break;
 
         case 3:
-          result = func_8004C874(0x34, 0xB);
+          result = Text_GetString(0x34, 0xB);
           break;
 
         case 4:
-          result = func_8004C874(0x34, 0xC);
+          result = Text_GetString(0x34, 0xC);
           break;
 
       }
@@ -852,7 +852,7 @@ void func_88506018(void) {
     u8 *ent;
     s32 xs;
 
-    str = (const char *)func_8004C874(0xD, 9);
+    str = (const char *)Text_GetString(0xD, 9);
     gSPDisplayList(D_800D0510++, D_80094DB8);
     gDPSetPrimColor(D_800D0510++, 0, 0, 0, 0, 0, 0xAA);
     GfxRect_DrawTextured(0x54, 0x6C, 0xC7, 0x4C, 0, 0, 0, 0, 0);
@@ -891,10 +891,10 @@ void func_88506018(void) {
     gSPDisplayList(D_800D0510++, D_80094F50);
     Font_ResetDrawState();
     Font_SetActive(8, 1);
-    Font_PrintfAligned(0x13F, 0x4F, 1, (const char *)func_8004C874(0x34, 2));
+    Font_PrintfAligned(0x13F, 0x4F, 1, (const char *)Text_GetString(0x34, 2));
     if (MENU_STATE == 1) {
         if (MENU_NODE(8) == 2) {
-            Font_PrintfAligned(0x13F, 0x19C, 1, (const char *)func_8004C874(0x34, 3));
+            Font_PrintfAligned(0x13F, 0x19C, 1, (const char *)Text_GetString(0x34, 3));
         }
         if (MENU_NODE(4) == 2) {
             for (i = 0; i != 3; i++) {
@@ -912,13 +912,13 @@ void func_88506018(void) {
                 }
                 Font_SetActive(8, 1);
                 if (ent == NULL) {
-                    Font_PrintfAligned(xs, 0xF3, 1, (const char *)func_8004C874(0x34, 4));
+                    Font_PrintfAligned(xs, 0xF3, 1, (const char *)Text_GetString(0x34, 4));
                 } else {
                     Font_PrintfAligned(xs, 0xF3, 1, (const char *)(ent + 6));
                 }
                 Font_SetActive(4, 0);
                 if (ent == NULL) {
-                    Font_PrintfAligned(xs, 0x10B, 1, "%s %s", str, func_8004C874(0x34, 5));
+                    Font_PrintfAligned(xs, 0x10B, 1, "%s %s", str, Text_GetString(0x34, 5));
                 } else {
                     Font_PrintfAligned(xs, 0x10B, 1, "%s %05d", str, *(u16 *)(ent + 4));
                 }

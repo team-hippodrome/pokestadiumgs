@@ -9,7 +9,7 @@ extern u8 *func_8AC06D8C(s32, s32);
 extern void func_8AC02C80(s32, s32, s32, u8 *);
 extern void func_8004E308(u8 *, void *, s32);
 extern void func_8004C54C(s32, s32);
-extern s32 func_8004C874(s32, s32);
+extern s32 Text_GetString(s32, s32);
 extern u8 D_8AF39A00[], D_8AF39C00[];
 extern u8 D_8AF39E00, D_8AF39E78, D_8AF39EF0, D_8AF39F68;
 extern u8 D_8AF39FE0, D_8AF39FF0;
@@ -17,7 +17,7 @@ extern u8 *D_8AF3A03C, *D_8AF3A040, *D_8AF3A044, *D_8AF3A048;
 
 extern s16 D_8AF3A080, D_8AF3A082;
 extern u8 *D_8AF3A198, *D_8AF3A124;
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+extern s32 Texture_Draw(s32, s32, s32, s32, s32);
 
 // Not referenced by code or data (debug format strings); they open this file's .rodata.
 const char D_8AF2A0F0[] = "ogSetPage_EGG_NAME_S1() target = [%s]\n";
@@ -152,7 +152,7 @@ void func_8AF2123C(void) {
     extern void func_8AF1E32C(void *, u8);
     extern s32 func_8004B7A4(s32);
     extern void func_8004C54C(s32, s32);
-    extern s32 func_8004C874(s32, s32);
+    extern s32 Text_GetString(s32, s32);
     extern int sprintf(char *, const char *, ...);
     u8 *archive;
     u8 *n;
@@ -202,9 +202,9 @@ void func_8AF2123C(void) {
     *(s16 *)(n + 0x32) = 0x104;
     *(u16 *)(n + 2) &= 0xFFFD;
     tensChar = tens + 0xEB;
-    tensText = func_8004C874(0x3B, tensChar);
+    tensText = Text_GetString(0x3B, tensChar);
     onesChar = ones + 0xEB;
-    r = func_8004C874(0x3B, onesChar);
+    r = Text_GetString(0x3B, onesChar);
     sprintf((char *)D_8AF279B0 + 0xA58, "%s/%s", tensText, r);
     func_8004C54C(0x44, (s32)(D_8AF279B0 + 0xA58));
     a = func_8AC06D8C((s32)D_8AF3A04C, 0x67755F31);
@@ -374,7 +374,7 @@ s32 func_8AF219B4(s32 arg0, u8 *arg1) {
         gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
         texture = record[0x18];
         if (index == D_8AF3A082 && *(s16 *)(record + 0x40) == 1) texture = record[0x19];
-        func_8004D19C(x, y, *(s32 *)(record + 0x34 + texture * 4), 0, 0);
+        Texture_Draw(x, y, *(s32 *)(record + 0x34 + texture * 4), 0, 0);
         switch (*(u16 *)&D_8AF3A080) {
         case 9:
             node = *(u8 **)(record + 0x30);
@@ -723,7 +723,7 @@ void func_8AF22594(void) {
 }
 
 extern s32 func_8AC07AF4(s32, s32, u8 *, u8 *);
-extern s32 func_8004C874(s32, s32);
+extern s32 Text_GetString(s32, s32);
 extern void func_8004C54C(s32, s32);
 extern void func_80021ED8(s32);
 extern void func_8AF00130(s32);
@@ -922,13 +922,13 @@ void func_8AF22608(s16 arg0) {
             *(u16 *)(D_8AF3A0AC + 2) |= 2;
             func_8AF21EE0();
             D_8AF3A140 = 0;
-            func_8004C54C(0xC, func_8004C874(0x38, func_8AF21C04() + 0xBA));
+            func_8004C54C(0xC, Text_GetString(0x38, func_8AF21C04() + 0xBA));
             break;
     }
 }
 
-extern void func_8004C8C0(s32);
-extern s32 func_8004C990(s32, s32);
+extern void ResourceManager_LoadTextureFile(s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
 extern void Font_ClearItemGroups(u8 *, s32);
 extern void Font_SetItemGroups(u8 *, s32);
 extern void Font_SetItemGroupAsset(s32, s32, s32, s32);
@@ -938,7 +938,7 @@ extern void func_8AC05E40(s32, s32, u8 *);
 extern void func_8AC06400(u8 *, u8 *);
 extern void func_8AC02C80(s32, s32, s32, u8 *);
 extern void func_8004E308(u8 *, void *, s32);
-extern s32 func_8004E0F0(s32, s16, s32);
+extern s32 ResourceManager_LoadTrainerImage(s32, s16, s32);
 extern void func_8AC0080C(s32);
 extern void func_8AC006F4(void);
 extern void func_80054488(s32, u8);
@@ -949,7 +949,7 @@ extern void func_8AF013D8(void);
 // func_8AF220E8 by four-character tag. For each of the D_8AF3A19C 0x44-byte records
 // at D_8AF3A198, it resolves the three tags stored at +4/+8/+0xC and the per-index
 // 'ff_N'/'fb_N' assets, registers func_8AF219B4 on the third asset, and caches
-// three func_8004E0F0 lookups for the record's halfword id. The starting record
+// three ResourceManager_LoadTrainerImage lookups for the record's halfword id. The starting record
 // D_8AF3A082 comes from the caller's object (kind 1), D_8AF3A084 (when D_8AF26564
 // is set) or 0.
 //@src/fragments/44/fragment44_1EE290.c
@@ -962,15 +962,15 @@ void func_8AF233B4(void) {
     s16 result;
 
     D_8AF3A148 = 0;
-    func_8004C8C0(147);
+    ResourceManager_LoadTextureFile(147);
     func_8AC07A8C();
-    func_8004C8C0(187);
-    func_8004C8C0(50);
+    ResourceManager_LoadTextureFile(187);
+    ResourceManager_LoadTextureFile(50);
     Font_ClearItemGroups(D_8AF3A050, 3);
     Font_SetItemGroups(D_8AF3A050, 3);
-    Font_SetItemGroupAsset(0, func_8004C990(187, 0), 0, 0);
-    Font_SetItemGroupAsset(1, func_8004C990(187, 1), 0, 0);
-    Font_SetItemGroupAsset(2, func_8004C990(50, 1), 0, 0);
+    Font_SetItemGroupAsset(0, ResourceManager_GetTexture(187, 0), 0, 0);
+    Font_SetItemGroupAsset(1, ResourceManager_GetTexture(187, 1), 0, 0);
+    Font_SetItemGroupAsset(2, ResourceManager_GetTexture(50, 1), 0, 0);
     archive = func_8AF220E8();
     D_8AF3A08C = func_8AC06D8C(archive, 'msg1');
     *(s16 *)(D_8AF3A08C + 0x30) = 56;
@@ -1015,9 +1015,9 @@ void func_8AF233B4(void) {
         *(u8 **)(entry + 0x2C) = func_8AC06D8C(archive, i + 'ff_1');
         *(u8 **)(entry + 0x30) = func_8AC06D8C(archive, i + 'fb_1');
         func_8004E308(*(u8 **)(entry + 0x28), callback, i);
-        *(s32 *)(entry + 0x34) = func_8004E0F0(0, *(s16 *)entry, 0);
-        *(s32 *)(entry + 0x38) = func_8004E0F0(0, *(s16 *)entry, 1);
-        *(s32 *)(entry + 0x3C) = func_8004E0F0(0, *(s16 *)entry, 2);
+        *(s32 *)(entry + 0x34) = ResourceManager_LoadTrainerImage(0, *(s16 *)entry, 0);
+        *(s32 *)(entry + 0x38) = ResourceManager_LoadTrainerImage(0, *(s16 *)entry, 1);
+        *(s32 *)(entry + 0x3C) = ResourceManager_LoadTrainerImage(0, *(s16 *)entry, 2);
         entry += 0x44;
     }
     D_8AF3A160 = func_8AC06D8C(archive, 'yub1');

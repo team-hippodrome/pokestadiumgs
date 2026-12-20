@@ -188,7 +188,7 @@ void func_8130D4E0(u8 *arg0, s16 *pos) {
         if (blink) {
             gDPSetEnvColor(D_800D0510++, 0x80, 0x80, 0x80, 0xFF);
         }
-        func_8004D19C(pos[0] + D_81312750[i], pos[1] + D_81312758[i], func_8004C990(51, D_81312760[i]), 1, 0);
+        Texture_Draw(pos[0] + D_81312750[i], pos[1] + D_81312758[i], ResourceManager_GetTexture(51, D_81312760[i]), 1, 0);
         if (blink) {
             gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, 0xFF);
         }
@@ -255,7 +255,7 @@ void func_8130DA04(u8 *arg0, void *arg1) {
     s32 origin_x;
     s32 origin_y;
     // FAKE: never read. The extra stack slot moves the origin_y + lift temp that
-    // func_8004D19C and the last Font_Printf share to the retail sp+0x3C; without
+    // Texture_Draw and the last Font_Printf share to the retail sp+0x3C; without
     // this declaration that temp is spilled at sp+0x40 (diff score 8).
     s32 lower_y;
     s32 index;
@@ -277,12 +277,12 @@ void func_8130DA04(u8 *arg0, void *arg1) {
                 }
                 func_81608918(origin_x + 0x13, *(s8 *)(arg0 + 0x36) * 0x15 + origin_y + 0x26, (f32 *)(arg0 + 0x28));
                 gSPDisplayList(D_800D0510++, D_80094E38);
-                func_8004D19C(origin_x + 0xE, (origin_y + lift) + 0x6C, func_8004C990(0x33, 2), 0, 0);
-                func_8004D19C(origin_x + 0xE, origin_y + 0xA2, func_8004C990(0x33, 1), 0, 0);
+                Texture_Draw(origin_x + 0xE, (origin_y + lift) + 0x6C, ResourceManager_GetTexture(0x33, 2), 0, 0);
+                Texture_Draw(origin_x + 0xE, origin_y + 0xA2, ResourceManager_GetTexture(0x33, 1), 0, 0);
                 gSPDisplayList(D_800D0510++, D_80094F50);
                 Font_ResetDrawState();
                 Font_SetActive(4, 1);
-                label = func_8004C874(0xF, arg0[0x35] + 1);
+                label = Text_GetString(0xF, arg0[0x35] + 1);
                 Font_SetActive(4, 1);
                 Font_Printf(origin_x - Font_MeasureTextExtent(4, 1, label) / 2 + 0x49, origin_y + 0xE, label);
                 index = 0;
@@ -297,29 +297,29 @@ void func_8130DA04(u8 *arg0, void *arg1) {
                         }
                         switch (index) {
                         case 0:
-                            Font_Printf(origin_x + 0x45, origin_y + 0x26 + index * 0x15, func_8004C874(0xF, 4));
+                            Font_Printf(origin_x + 0x45, origin_y + 0x26 + index * 0x15, Text_GetString(0xF, 4));
                             break;
                         case 1:
-                            Font_Printf(origin_x + 0x45, origin_y + 0x26 + index * 0x15, func_8004C874(0xF, 5));
+                            Font_Printf(origin_x + 0x45, origin_y + 0x26 + index * 0x15, Text_GetString(0xF, 5));
                             break;
                         case 2:
-                            Font_Printf(origin_x + 0x45, origin_y + 0x26 + index * 0x15, func_8004C874(0xF, 6));
+                            Font_Printf(origin_x + 0x45, origin_y + 0x26 + index * 0x15, Text_GetString(0xF, 6));
                             break;
                         }
                         index++;
                     } while (index < func_8130CEAC(arg0));
                 }
                 func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-                Font_Printf(origin_x + 0x27, (origin_y + lift) + 0x70, func_8004C874(0xF, 7));
-                Font_Printf(origin_x + 0x27, origin_y + 0xA6, func_8004C874(0xF, 8));
+                Font_Printf(origin_x + 0x27, (origin_y + lift) + 0x70, Text_GetString(0xF, 7));
+                Font_Printf(origin_x + 0x27, origin_y + 0xA6, Text_GetString(0xF, 8));
                 Font_DrawQueuedItems();
             } else {
                 gSPDisplayList(D_800D0510++, D_80094E38);
-                func_8004D19C(origin_x + 0xE, origin_y + 0xB, func_8004C990(0x33, 2), 0, 0);
+                Texture_Draw(origin_x + 0xE, origin_y + 0xB, ResourceManager_GetTexture(0x33, 2), 0, 0);
                 gSPDisplayList(D_800D0510++, D_80094F50);
                 Font_ResetDrawState();
                 Font_SetActive(4, 1);
-                Font_Printf(origin_x + 0x27, origin_y + 0xF, func_8004C874(0xF, 7));
+                Font_Printf(origin_x + 0x27, origin_y + 0xF, Text_GetString(0xF, 7));
                 Font_DrawQueuedItems();
             }
             func_81607408();
@@ -404,26 +404,26 @@ void func_8130DEB8(u8 *arg0, void *arg1) {
             Font_SetActive(8, 1);
             Font_Printf(x + 0xE, y + 0xE, "%s%s", data + 0x34, func_816087C8(data));
             Font_SetActive(4, 1);
-            Font_Printf(x + 0x89, y + 0x12, func_8004C874(0xD, 0x15));
+            Font_Printf(x + 0x89, y + 0x12, Text_GetString(0xD, 0x15));
             Font_SetActive(8, 1);
             Font_Printf(x + 0x98, y + 0xE, "%d", data[0x1D]);
             if (flag == 0) {
                 Font_SetActive(4, 1);
-                Font_Printf(x + 0xE2, y + 0x12, "%s%03d", func_8004C874(0xD, 0x11), data[0]);
+                Font_Printf(x + 0xE2, y + 0x12, "%s%03d", Text_GetString(0xD, 0x11), data[0]);
                 Font_SetActive(4, 1);
                 Font_Printf(x + 0x13A, y + 0x12, func_8004B7A4(data[0]));
             }
             Font_SetActive(4, 0);
-            Font_Printf(x + 0x6E, y + 0x2C, "%s%s", func_8004C874(0xD, 2), func_8004C874(0xD, 0x1C));
+            Font_Printf(x + 0x6E, y + 0x2C, "%s%s", Text_GetString(0xD, 2), Text_GetString(0xD, 0x1C));
             Font_SetActive(8, 1);
             Font_Printf(x + 0x98, y + 0x28, "%d", *(u16 *)(data + 0x28));
             if (flag == 0) {
                 Font_SetActive(4, 2);
-                Font_Printf(x + 0x10B, y + 0x28, func_8004C874(0xD, 3));
-                Font_Printf(x + 0x10B, y + 0x3B, func_8004C874(0xD, 4));
-                Font_Printf(x + 0x10B, y + 0x4E, func_8004C874(0xD, 6));
-                Font_Printf(x + 0x10B, y + 0x61, func_8004C874(0xD, 7));
-                Font_Printf(x + 0x10B, y + 0x74, func_8004C874(0xD, 5));
+                Font_Printf(x + 0x10B, y + 0x28, Text_GetString(0xD, 3));
+                Font_Printf(x + 0x10B, y + 0x3B, Text_GetString(0xD, 4));
+                Font_Printf(x + 0x10B, y + 0x4E, Text_GetString(0xD, 6));
+                Font_Printf(x + 0x10B, y + 0x61, Text_GetString(0xD, 7));
+                Font_Printf(x + 0x10B, y + 0x74, Text_GetString(0xD, 5));
                 Font_SetActive(4, 1);
                 Font_PrintfAligned(x + 0x17E, y + 0x28, 2, "%d", *(u16 *)(data + 0x2A));
                 Font_PrintfAligned(x + 0x17E, y + 0x3B, 2, "%d", *(u16 *)(data + 0x2C));
@@ -432,10 +432,10 @@ void func_8130DEB8(u8 *arg0, void *arg1) {
                 Font_PrintfAligned(x + 0x17E, y + 0x74, 2, "%d", *(u16 *)(data + 0x2E));
             }
             if (func_8130CE30(arg0)) {
-                lbl = (void *)func_8004C874(0xD, 8);
+                lbl = (void *)Text_GetString(0xD, 8);
                 lbl2 = "";
                 if (arg0[0x39] != 0) {
-                    lbl2 = (void *)func_8004C874(8, arg0[0x39] - 1);
+                    lbl2 = (void *)Text_GetString(8, arg0[0x39] - 1);
                 }
                 Font_SetActive(4, 1);
                 Font_PrintfAligned(x + 0x1D9, y + 0x93, 1, lbl);
@@ -447,16 +447,16 @@ void func_8130DEB8(u8 *arg0, void *arg1) {
             }
             Font_SetActive(4, 2);
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-            Font_Printf(x + 0x6E, y + 0x44, "%s%s", func_8004C874(0xD, 0x12), func_8004C874(0xD, 0x16));
+            Font_Printf(x + 0x6E, y + 0x44, "%s%s", Text_GetString(0xD, 0x12), Text_GetString(0xD, 0x16));
             func_81602DA4(func_8006397C(data[0]));
-            w = Font_MeasureTextExtent(4, 2, "%s%s", func_8004C874(0xD, 0x12), func_8004C874(0xD, 0x16));
+            w = Font_MeasureTextExtent(4, 2, "%s%s", Text_GetString(0xD, 0x12), Text_GetString(0xD, 0x16));
             Font_Printf(w + x + 0x6E, y + 0x44, func_80063270(func_8006397C(data[0])));
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
             if (func_8006397C(data[0]) != func_800639C0(data[0])) {
                 func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-                Font_Printf(x + 0x6E, y + 0x57, "%s%s", func_8004C874(0xD, 0x13), func_8004C874(0xD, 0x16));
+                Font_Printf(x + 0x6E, y + 0x57, "%s%s", Text_GetString(0xD, 0x13), Text_GetString(0xD, 0x16));
                 func_81602DA4(func_800639C0(data[0]));
-                w = Font_MeasureTextExtent(4, 2, "%s%s", func_8004C874(0xD, 0x13), func_8004C874(0xD, 0x16));
+                w = Font_MeasureTextExtent(4, 2, "%s%s", Text_GetString(0xD, 0x13), Text_GetString(0xD, 0x16));
                 Font_Printf(w + x + 0x6E, y + 0x57, func_80063270(func_800639C0(data[0])));
                 func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
             }

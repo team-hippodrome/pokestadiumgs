@@ -185,7 +185,7 @@ s32 fragment42_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x4946554C);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     stage = StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_8004C09C(3);
+    ResourceManager_Init(3);
     D_8800687C = Font_Init(0x18, 0);
     func_88D005CC();
     func_80008514(stage);

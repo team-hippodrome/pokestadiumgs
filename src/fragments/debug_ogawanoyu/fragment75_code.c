@@ -21,8 +21,8 @@
 extern S1_unk_D_86002F58_004_000 D_8FA01D40[];
 
 
-extern s32 func_8004CA10(u8 *);
-extern s32 func_8004CA24(u8 *);
+extern s32 Texture_GetWidth(u8 *);
+extern s32 Texture_GetHeight(u8 *);
 extern void func_80045DB4(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_8FA00020(s16 x, s16 y, s16 w, s16 h) {
@@ -37,11 +37,11 @@ void func_8FA00020(s16 x, s16 y, s16 w, s16 h) {
     s16 size;
     s16 fmt;
 
-    img = func_8004CA60(tex);
-    width = func_8004CA10(tex);
-    height = func_8004CA24(tex);
-    size = func_8004CA4C(tex);
-    fmt = func_8004CA38(tex);
+    img = Texture_GetData(tex);
+    width = Texture_GetWidth(tex);
+    height = Texture_GetHeight(tex);
+    size = Texture_GetSize(tex);
+    fmt = Texture_GetFormat(tex);
 
     gSPDisplayList(D_800D0510++, D_8FA01A38);
     gDPSetPrimColor(D_800D0510++, 0, 0x37, 0, 0, 0xFF, 0xFF);
@@ -149,7 +149,7 @@ void func_8FA005A0(f32 arg0, void *arg1) {
 
 void func_8FA00694_padding(void) {}
 
-extern u8* func_8004D878(u8*, s32, u8*);
+extern u8* Icon_LoadForPokemon(u8*, s32, u8*);
 extern s32 D_8FA01950[], D_8FA01958[];
 void func_8FA0069C(void) {
     s32* asset;
@@ -157,7 +157,7 @@ void func_8FA0069C(void) {
     D_8FA020A0 = (u8*)main_pool_alloc(0x1900, 0);
     /* Keep this loop and its initialization on one physical line: IDO's
      * source-line scheduling otherwise delays the end-table address load. */
-    asset = D_8FA01950; offset = 0; do { func_8004D878(offset + D_8FA020A0, *asset, 0); asset++; offset += 0xC80; } while (asset != D_8FA01958); }
+    asset = D_8FA01950; offset = 0; do { Icon_LoadForPokemon(offset + D_8FA020A0, *asset, 0); asset++; offset += 0xC80; } while (asset != D_8FA01958); }
 
 void func_8FA0071C(void) {
 }
@@ -663,9 +663,9 @@ s32 fragment75_main(s32 arg0, s32 arg1) {
     func_80055948(3);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     configuration = StageContext_Allocate(0, 1, 3, 1, 3, 1);
-    func_8004C09C(9);
-    func_8004C8C0(0x99);
-    D_8FA02028 = func_8004C990(0x99, 2);
+    ResourceManager_Init(9);
+    ResourceManager_LoadTextureFile(0x99);
+    D_8FA02028 = ResourceManager_GetTexture(0x99, 2);
     Font_Init(3, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8FA00724();

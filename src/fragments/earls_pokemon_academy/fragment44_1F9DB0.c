@@ -130,33 +130,33 @@ void func_8AF0BD2C(void *arg0) {
     if (*(u8 *)((u8 *)arg0 + 6) == 0) {
         sprintf(D_8AF26A20 + 0x700, D_8AF2E8E8);
     } else if ((s32) * (u8 *)((u8 *)arg0 + 6) < 0x33) {
-        func_8004C8A0(D_8AF26A20 + 0x700, 0x100, 0x3B, 0x39);
+        Text_FormatString(D_8AF26A20 + 0x700, 0x100, 0x3B, 0x39);
     } else {
-        func_8004C8A0(D_8AF26A20 + 0x700, 0x100, 0x3B, 0x3A);
+        Text_FormatString(D_8AF26A20 + 0x700, 0x100, 0x3B, 0x3A);
     }
     if (*(u8 *)((u8 *)arg0 + 7) == 0) {
         sprintf(D_8AF26A20 + 0x800, D_8AF2E8E8, *(u8 *)((u8 *)arg0 + 7));
     } else if ((s32) * (u8 *)((u8 *)arg0 + 7) < 0x33) {
-        func_8004C8A0(D_8AF26A20 + 0x800, 0x100, 0x3B, 0x39);
+        Text_FormatString(D_8AF26A20 + 0x800, 0x100, 0x3B, 0x39);
     } else {
-        func_8004C8A0(D_8AF26A20 + 0x800, 0x100, 0x3B, 0x3A);
+        Text_FormatString(D_8AF26A20 + 0x800, 0x100, 0x3B, 0x3A);
     }
     if (*(u8 *)((u8 *)arg0 + 8) == 0) {
         sprintf(D_8AF26A20 + 0x900, D_8AF2E8E8, *(u8 *)((u8 *)arg0 + 8));
     } else if ((s32) * (u8 *)((u8 *)arg0 + 8) < 0x33) {
-        func_8004C8A0(D_8AF26A20 + 0x900, 0x100, 0x3B, 0x39);
+        Text_FormatString(D_8AF26A20 + 0x900, 0x100, 0x3B, 0x39);
     } else {
-        func_8004C8A0(D_8AF26A20 + 0x900, 0x100, 0x3B, 0x3A);
+        Text_FormatString(D_8AF26A20 + 0x900, 0x100, 0x3B, 0x3A);
     }
     if (*(u8 *)((u8 *)arg0 + 9) == 0) {
         sprintf(D_8AF26A20 + 0xA00, D_8AF2E8E8, *(u8 *)((u8 *)arg0 + 9));
         return;
     }
     if ((s32) * (u8 *)((u8 *)arg0 + 9) < 0x33) {
-        func_8004C8A0(D_8AF26A20 + 0xA00, 0x100, 0x3B, 0x39);
+        Text_FormatString(D_8AF26A20 + 0xA00, 0x100, 0x3B, 0x39);
         return;
     }
-    func_8004C8A0(D_8AF26A20 + 0xA00, 0x100, 0x3B, 0x3A);
+    Text_FormatString(D_8AF26A20 + 0xA00, 0x100, 0x3B, 0x3A);
 }
 /* mkdraft:func_8AF0BD2C end */
 
@@ -195,7 +195,7 @@ void func_8AF0C1D8(void *arg0) {
     sprintf(D_8AF26A20 + 0x100, &D_8AF292A0, pp);
     hit_percent = ((f32)hit * 100.0f) / 255.0f;
     sprintf(D_8AF26A20 + 0x200, &D_8AF292A4, (s32)(rounding_bias + hit_percent) & 0xFF);
-    func_8004C54C(0x2F, (s32)func_8004C874(0xC, D_8AF263C4[func_8AF01530(D_8AF2F988)]));
+    func_8004C54C(0x2F, (s32)Text_GetString(0xC, D_8AF263C4[func_8AF01530(D_8AF2F988)]));
     func_8004C54C(0x31, D_8AF26A20 + 0x100);
     func_8004C54C(0x32, D_8AF26A20 + 0x200);
     if (D_8AF2ECF8 == 1) {
@@ -438,7 +438,7 @@ void func_8AF0CA00(s16 arg0) {
                         D_8AF2E89C++;
                         D_8AF2E888[0] = b1;
                         D_8AF2E888[5] = func_8AF01530(sp8C);
-                        *(s32 *)(D_8AF2E888 + 0xC) = (s32)func_8004C874(6, b1 - 1);
+                        *(s32 *)(D_8AF2E888 + 0xC) = (s32)Text_GetString(6, b1 - 1);
                         if (func_8AF0BB40((s16)b1) != 0) {
                             if (sp8C == D_8AF2ED00 || sp8C == D_8AF2ED02) {
                                 D_8AF2E888[0xA] = 1;
@@ -470,7 +470,7 @@ void func_8AF0CA00(s16 arg0) {
                             }
                             D_8AF2E888[0] = b1;
                             D_8AF2E888[5] = func_8AF01530(sp8C);
-                            *(s32 *)(D_8AF2E888 + 0xC) = (s32)func_8004C874(6, b1 - 1);
+                            *(s32 *)(D_8AF2E888 + 0xC) = (s32)Text_GetString(6, b1 - 1);
                         }
                         if (sp8D & 1) {
                             D_8AF2E888[1] = b0;
@@ -520,12 +520,12 @@ void func_8AF0CE6C(s16 arg0, s16 arg1) {
     if (func_8AF00020() == 0) {
         flag = 0x40;
     }
-    func_8004C874(0, arg0 - 1);
+    Text_GetString(0, arg0 - 1);
     D_8AF2ED00 = func_8006397C(D_8AF2D302[1]);
     D_8AF2ED02 = func_800639C0(D_8AF2D302[1]);
     _bzero(D_8AF2D758, 0x190);
     D_8AF2E89E = 0;
-    func_8004C874(0, arg1 - 1);
+    Text_GetString(0, arg1 - 1);
     D_8AF2D594 = func_80064800(arg1);
     while (1) {
         b0 = D_8AF2D594[0];
@@ -539,11 +539,11 @@ void func_8AF0CE6C(s16 arg0, s16 arg1) {
             D_8AF2E888 = D_8AF2D758;
             for (i = 0; i < 0x14; i++, D_8AF2E888 += 0x14) {
                 if (D_8AF2E888[0] == 0 || b1 == D_8AF2E888[0]) {
-                    func_8004C874(6, b1 - 1);
+                    Text_GetString(6, b1 - 1);
                     if ((sp59 & flag) && b0 > 0) {
                         D_8AF2E888[0] = b1;
                         D_8AF2E888[5] = func_8AF01530(func_80062D98(b1));
-                        *(s32 *)(D_8AF2E888 + 0xC) = func_8004C874(6, b1 - 1);
+                        *(s32 *)(D_8AF2E888 + 0xC) = Text_GetString(6, b1 - 1);
                         if (func_8AF0BB40((s16)b1) != 0) {
                             if (sp58 == D_8AF2ED00 || sp58 == D_8AF2ED02) {
                                 D_8AF2E888[0xA] = 1;
@@ -568,7 +568,7 @@ void func_8AF0CE6C(s16 arg0, s16 arg1) {
         D_8AF2D594 += 3;
     }
     if (func_8AF00020() != 0) {
-        func_8004C874(0, arg0 - 1);
+        Text_GetString(0, arg0 - 1);
         D_8AF2D594 = func_80064800(arg0);
         while (1) {
             b0 = D_8AF2D594[0];
@@ -582,11 +582,11 @@ void func_8AF0CE6C(s16 arg0, s16 arg1) {
                 D_8AF2E888 = D_8AF2D758;
                 for (i = 0; i < 0x14; i++, D_8AF2E888 += 0x14) {
                         if (D_8AF2E888[0] == 0 || b1 == D_8AF2E888[0]) {
-                        func_8004C874(6, b1 - 1);
+                        Text_GetString(6, b1 - 1);
                         if ((sp59 & 0x10) && b0 > 0) {
                             D_8AF2E888[0] = b1;
                             D_8AF2E888[5] = func_8AF01530(func_80062D98(b1));
-                            *(s32 *)(D_8AF2E888 + 0xC) = func_8004C874(6, b1 - 1);
+                            *(s32 *)(D_8AF2E888 + 0xC) = Text_GetString(6, b1 - 1);
                             if (func_8AF0BB40((s16)b1) != 0) {
                                 if (sp58 == D_8AF2ED00 || sp58 == D_8AF2ED02) {
                                     D_8AF2E888[0xA] = 1;
@@ -654,7 +654,7 @@ void func_8AF0D398(s16 arg0) {
             learnset = func_8AF0D29C(move);
             D_8AF2E888[0] = move;
             D_8AF2E888[5] = func_8AF01530(func_80062D98(move));
-            *(s32 *)(D_8AF2E888 + 0xC) = func_8004C874(6, move - 1);
+            *(s32 *)(D_8AF2E888 + 0xC) = Text_GetString(6, move - 1);
             if (func_8AF0BB40(move) != 0 && (type == D_8AF2ED00 || type == D_8AF2ED02)) {
                 D_8AF2E888[0xA] = 1;
             }
@@ -669,7 +669,7 @@ void func_8AF0D398(s16 arg0) {
             learnset = func_8AF0D29C(move);
             D_8AF2E888[0] = move;
             D_8AF2E888[5] = func_8AF01530(func_80062D98(move));
-            *(s32 *)(D_8AF2E888 + 0xC) = func_8004C874(6, move - 1);
+            *(s32 *)(D_8AF2E888 + 0xC) = Text_GetString(6, move - 1);
             if (func_8AF0BB40(move) != 0 && (type == D_8AF2ED00 || type == D_8AF2ED02)) {
                 D_8AF2E888[0xA] = 1;
             }
@@ -684,7 +684,7 @@ void func_8AF0D398(s16 arg0) {
             learnset = func_8AF0D29C(move);
             D_8AF2E888[0] = move;
             D_8AF2E888[5] = func_8AF01530(func_80062D98(move));
-            *(s32 *)(D_8AF2E888 + 0xC) = func_8004C874(6, move - 1);
+            *(s32 *)(D_8AF2E888 + 0xC) = Text_GetString(6, move - 1);
             if (func_8AF0BB40(move) != 0 && (type == D_8AF2ED00 || type == D_8AF2ED02)) {
                 D_8AF2E888[0xA] = 1;
             }
@@ -730,7 +730,7 @@ extern void func_8004E308(s32, void *, s32);
 extern void Fragment43_FillRectangleCallback();
 extern s32 D_8AF2E8B0, D_8AF2E8B4, D_8AF2E8B8, D_8AF2E8BC;
 extern s32 D_8AF2E8C0, D_8AF2E8C8;
-extern s32 func_8004D878(void *, s32, s32);
+extern s32 Icon_LoadForPokemon(void *, s32, s32);
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern void func_8AC05ED4(s32, s32, void *);
 extern void func_8AC0651C(void *, s16, s32, s32, s32);
@@ -750,8 +750,8 @@ void func_8AF0D7C8(void) {
     func_8004C4B0(6);
     func_8004C4B0(7);
     func_8004C4B0(0x3B);
-    func_8004C8C0(0xBE);
-    func_8004C8C0(0x9D);
+    ResourceManager_LoadTextureFile(0xBE);
+    ResourceManager_LoadTextureFile(0x9D);
     func_8AF00504(0x45);
     page = func_8AF003A8(0x45);
     func_8AC06E98(page);
@@ -791,7 +791,7 @@ void func_8AF0D7C8(void) {
     if (func_8AF00020() == 0) {
         *(u16 *)(D_8AF2E8D8 + 2) &= ~1;
     }
-    func_8004D878((void *)D_8AF2ED08, *(s16 *)D_8AF2D302, 0);
+    Icon_LoadForPokemon((void *)D_8AF2ED08, *(s16 *)D_8AF2D302, 0);
     D_8AF2ED00 = func_8006397C(D_8AF2D302[1]);
     D_8AF2ED02 = func_800639C0(D_8AF2D302[1]);
     D_8AF2E898 = 0;
@@ -803,7 +803,7 @@ void func_8AF0D7C8(void) {
     _bzero((s32 *)D_8AF2EA08, 0xE);
     _bzero((s32 *)D_8AF2EA18, 0xE);
     D_8AF2ECF8 = 0;
-    func_8004C54C(0x19, (s32)func_8004C874(0, *(s16 *)D_8AF2D302 - 1));
+    func_8004C54C(0x19, (s32)Text_GetString(0, *(s16 *)D_8AF2D302 - 1));
     D_8AF2D590 = func_8AC00FAC(D_8AF2D302[1]);
     func_8AF0CA00(*(s16 *)D_8AF2D302);
     func_8AF0CE6C(*(s16 *)D_8AF2D302, D_8AF2D590);
@@ -868,11 +868,11 @@ void func_8AF0D7C8(void) {
     D_8AF2E8B4 = func_8AC06D8C(page, 0x6C765F32);
     D_8AF2E8B8 = func_8AC06D8C(page, 0x6C765F33);
     D_8AF2E8BC = func_8AC06D8C(page, 0x6C765F34);
-    D_8AF2E8E4 = func_8004C874(0x3B, 0x3D);
-    D_8AF2E8E8 = func_8004C874(0x3B, 0x46);
-    D_8AF2E8EC = (s32)func_8004C874(0x3B, 0x10C);
-    D_8AF2E8F0 = func_8004C874(0x3B, 0x10D);
-    D_8AF2E8F4 = func_8004C874(0x3B, 0x10E);
+    D_8AF2E8E4 = Text_GetString(0x3B, 0x3D);
+    D_8AF2E8E8 = Text_GetString(0x3B, 0x46);
+    D_8AF2E8EC = (s32)Text_GetString(0x3B, 0x10C);
+    D_8AF2E8F0 = Text_GetString(0x3B, 0x10D);
+    D_8AF2E8F4 = Text_GetString(0x3B, 0x10E);
     D_8AF2E8C0 = func_8AC06D8C(page, 0x77616B31);
     D_8AF2E8C4 = (void *)func_8AC06D8C(page, 0x736C6966);
     D_8AF2E8C8 = func_8AC06D8C(page, 0x706F6B65);
@@ -1083,7 +1083,7 @@ extern s32 func_8AC0665C(void *, s16);
 extern s32 func_8AC0672C(void *, s16);
 extern void func_8AC05F00(void *);
 extern void func_8004B314(s16, s16, s32, s32);
-extern void func_8004D998(s32, s32, u8 *, s32, s32);
+extern void Icon_Draw(s32, s32, u8 *, s32, s32);
 // Declared with an int return (as an implicit declaration would give); the call's v0 def affects register allocation.
 extern s32 Ui_DrawGradientQuad(s32, s32, s32, s32, void *, void *);
 extern s16 D_8AF2E894, D_8AF2E896, D_8AF2E898, D_8AF2E89A;
@@ -1224,7 +1224,7 @@ void func_8AF0E838(void) {
     Ui_DrawGradientQuad(*(s16 *)(c + 8), *(s16 *)(c + 0xA), 0x28, 0x28, &D_8AF26450, &D_8AF26454);
     gSPDisplayList(D_800D0510++, D_80094E38);
     c = D_8AF2E8C8;
-    func_8004D998(*(s16 *)(c + 8), *(s16 *)(c + 0xA), D_8AF2ED08, 0, 0);
+    Icon_Draw(*(s16 *)(c + 8), *(s16 *)(c + 0xA), D_8AF2ED08, 0, 0);
     if (func_8AC0665C(D_8AF2E9F8, D_8AF2ECFA) != 0) {
         func_8AC05F00(D_8AF2EA28);
     }

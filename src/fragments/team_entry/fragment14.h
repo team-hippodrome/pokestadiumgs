@@ -123,7 +123,7 @@ typedef struct unk_func_81310800 {
 } unk_func_81310800;
 
 typedef struct {
-    // Second argument to the string lookups func_8004C874/func_8004C8A0.
+    // Second argument to the string lookups Text_GetString/Text_FormatString.
     u16 unk_00;
     u8 pad02[2];
     s16 value;

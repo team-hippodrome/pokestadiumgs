@@ -82,18 +82,18 @@ void Fragment14_UpdateTitleText(void *arg0, s32 arg1) {
     char *text;
 
     if (arg1 != 0) {
-        text = func_8004C874(0xF, 0x5D);
+        text = Text_GetString(0xF, 0x5D);
     } else {
         if ((*(u16 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x950) & 0xFF00) == 0x200) {
             arg1 = *(s16 *)(*(u8 **)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x940) +
                            0x3E);
             if (arg1 >= 0) {
-                text = func_8004C874(0xF, arg1);
+                text = Text_GetString(0xF, arg1);
             } else {
                 text = (char *)(*(u8 **)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x940));
             }
         } else {
-            text = func_8004C874(0xF, 0x2B);
+            text = Text_GetString(0xF, 0x2B);
         }
     }
     if (text != *(char **)(((u8 *)arg0 + 0x18000) + 0x2164)) {
@@ -220,17 +220,17 @@ void func_81300570(Fragment14SetupState *arg0) {
 
     func_817000A4(arg0);
     if ((*(u16 *)(arg0->data + 0x950) & 0xFF00) == 0x200) {
-        name = func_8004C874(0xF, 0x30);
+        name = Text_GetString(0xF, 0x30);
         if (*(s16 *)(*(u8 **)(arg0->data + 0x940) + 0x3E) >= 0) {
-            text = func_8004C874(0xF, *(s16 *)(*(u8 **)(arg0->data + 0x940) + 0x3E));
+            text = Text_GetString(0xF, *(s16 *)(*(u8 **)(arg0->data + 0x940) + 0x3E));
         } else {
             text = *(u8 **)(arg0->data + 0x940);
         }
         index = 1;
     } else {
-        text = func_8004C874(0xF, 0x2B);
+        text = Text_GetString(0xF, 0x2B);
         if (*(s16 *)(*(u8 **)(arg0->data + 0x940) + 0x3E) >= 0) {
-            name = func_8004C874(0xF, *(s16 *)(*(u8 **)(arg0->data + 0x940) + 0x3E));
+            name = Text_GetString(0xF, *(s16 *)(*(u8 **)(arg0->data + 0x940) + 0x3E));
         } else {
             name = *(u8 **)(arg0->data + 0x940);
         }
@@ -283,7 +283,7 @@ extern u8 D_8009F860[];
 extern void func_80041E2C(void);
 extern s32 func_80041C98(s32);
 extern s32 ModelPreview_Create(s32, s32, s32);
-extern s32 func_8004D878(u8 *, s32, u8 *);
+extern s32 Icon_LoadForPokemon(u8 *, s32, u8 *);
 extern s32 func_80055948(s32);
 extern s32 func_80055A74(s32);
 extern void func_80055BF8(void);
@@ -331,7 +331,7 @@ void func_81300830(void *arg0, void *arg1, void *arg2, s32 arg3) {
     func_80041E2C();
     resource = func_80041C98(1);
     model = (void *)ModelPreview_Create(resource, 0x38, 0x38);
-    func_8004D878((u8 *)arg0 + 0x98, 0x84, NULL);
+    Icon_LoadForPokemon((u8 *)arg0 + 0x98, 0x84, NULL);
     ((State *)arg0)->data = (u8 *)arg2;
     *(u8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x955) = 0;
     func_800060F4(8, 2);
@@ -453,7 +453,7 @@ void func_81300BE8(void *arg0, void *arg1, s32 arg2) {
         } else {
             data = *(u8 **)((u8 *)arg0 + 0x18000 + 0x2148);
             if (((s8 *)data)[arg2 + 0x900] >= 0 && ((s8 *)data)[arg2 + 0x900] < 4) {
-                HAL_Strcpy((s8 *)(*(u8 **)((u8 *)arg0 + 0x18000 + 0x2148) + arg2 * 12 + 0x904), func_8004C874(15, ((s8 *)data)[arg2 + 0x900] + 98));
+                HAL_Strcpy((s8 *)(*(u8 **)((u8 *)arg0 + 0x18000 + 0x2148) + arg2 * 12 + 0x904), Text_GetString(15, ((s8 *)data)[arg2 + 0x900] + 98));
             }
             *(u16 *)(*(u8 **)((u8 *)arg0 + 0x18000 + 0x2148) + arg2 * 2 + 0x934) = 0;
         }
@@ -815,7 +815,7 @@ void Fragment14_UpdateSelectionCommit(void *arg0, s32 arg1) {
         }
         if (*(s8 *)(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot * 12 + 0x904) == 0) {
             HAL_Strcpy((s8 *)((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot * 12 + 0x904,
-                       func_8004C874(0xF, *(s8 *)(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot + 0x900) + 0x62));
+                       Text_GetString(0xF, *(s8 *)(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot + 0x900) + 0x62));
         }
         ((Fragment14SetupState *)arg0)->data[((Fragment14SetupState *)arg0)->slot + 0x93C] = 4;
         Fragment14_AdvanceSelectionSlot(arg0, 1);

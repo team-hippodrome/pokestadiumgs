@@ -190,7 +190,7 @@ void func_8600CD10(void **arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        func_8004DDF4(0x73);
+        ModelLibrary_Load(0x73);
         pool = MainPool_AllocState(main_pool_get_available(), 0);
         arg0[i] = func_8004DFEC((s32)pool, 0x73, func_87F0AD50(arg1, 1, i));
         MainPool_FinalizeAllocation(pool);

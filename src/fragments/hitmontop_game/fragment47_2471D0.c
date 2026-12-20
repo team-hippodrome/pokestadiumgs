@@ -71,10 +71,10 @@ void func_86000CCC(Fragment47TrailBuffer *arg0) {
     Fragment47TrailRecord *outer_record;
 
     records = arg0->records;
-    resource = func_8004C990(151, 0);
+    resource = ResourceManager_GetTexture(151, 0);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
-    func_8004D1FC((u8 *)resource);
+    Texture_LoadBlock((u8 *)resource);
     gSPTexture(D_800D0510++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
     gDPSetTexturePersp(D_800D0510++, G_TP_NONE);
     gDPSetDepthSource(D_800D0510++, G_ZS_PRIM);

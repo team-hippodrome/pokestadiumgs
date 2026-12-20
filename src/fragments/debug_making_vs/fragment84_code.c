@@ -24,8 +24,8 @@ void func_8FC00078(u16 arg0, u16 arg1, u16 arg2, u16 arg3) {
         (((arg0 << 8) & 0xF800) | ((arg1 << 3) & 0x7C0) | ((arg2 >> 2) & 0x3E) | (arg3 & 1))));
 }
 
-extern s32 func_8004C990(s32, s32, s32, s32);
-extern void func_8004D1FC(s32);
+extern s32 ResourceManager_GetTexture(s32, s32, s32, s32);
+extern void Texture_LoadBlock(s32);
 void func_8FC000F4(s32 arg0, s32 arg1) {
     s32 temp_a2;
     s32 temp_a3;
@@ -34,7 +34,7 @@ void func_8FC000F4(s32 arg0, s32 arg1) {
     new_var = 0xFFFF;
     temp_a2 = arg0 & new_var;
     temp_a3 = arg1 & new_var;
-    func_8004D1FC(func_8004C990(temp_a2, temp_a3, temp_a2, temp_a3));
+    Texture_LoadBlock(ResourceManager_GetTexture(temp_a2, temp_a3, temp_a2, temp_a3));
 }
 void func_8FC000F4_padding(void) {}
 
@@ -91,7 +91,7 @@ void func_8FC00558(void) {
     func_8FC003F8(0x186, 0xFF, 0x6E, 0x3C, 0, 0xE1, 0x50);
 }
 
-extern void func_8004D998(s32, s32, void *, s32, s32);
+extern void Icon_Draw(s32, s32, void *, s32, s32);
 void func_8FC0069C(void) {
     s32 p;
     s32 j;
@@ -99,7 +99,7 @@ void func_8FC0069C(void) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     for (p = 0; p < 2; p++) {
         for (j = 0; j < 6; j++) {
-            func_8004D998(D_8FC02448[p] + j * 0x26 + 0xF, 0x15E, (u8 *)&D_8FC02830 + p * 0x4D40 + j * 0xC80 + 0x58, 0, 0);
+            Icon_Draw(D_8FC02448[p] + j * 0x26 + 0xF, 0x15E, (u8 *)&D_8FC02830 + p * 0x4D40 + j * 0xC80 + 0x58, 0, 0);
         }
     }
 }
@@ -120,15 +120,15 @@ void func_8FC00774(void) {
     }
 }
 
-s32 func_8004C874(s32, u8);
+s32 Text_GetString(s32, u8);
 extern u8 D_8FC02831;
 void func_8FC007E0(void) {
     if (D_8FC02831 != 0) {
-        func_80049064(0xDC, 0x64, 0, func_8004C874(0x4B, *(&D_8FC0242F + D_8FC02831)));
+        func_80049064(0xDC, 0x64, 0, Text_GetString(0x4B, *(&D_8FC0242F + D_8FC02831)));
     }
 }
 
-extern s32 func_8004C874(s32, u8);
+extern s32 Text_GetString(s32, u8);
 void func_8FC0082C(u8 *item) {
     s8 *str;
 
@@ -137,12 +137,12 @@ void func_8FC0082C(u8 *item) {
     case 1:
     case 2:
     case 3:
-        func_80049064(*(u16 *)(item + 4), *(u16 *)(item + 6), 0, func_8004C874(0x4B, item[1]));
+        func_80049064(*(u16 *)(item + 4), *(u16 *)(item + 6), 0, Text_GetString(0x4B, item[1]));
         break;
     case 4:
         str = *(s8 **)(item + 0xC);
         if (str[0] == 0) {
-            func_80049064(0x140, *(u16 *)(item + 6), 1, func_8004C874(0x4B, item[1]));
+            func_80049064(0x140, *(u16 *)(item + 6), 1, Text_GetString(0x4B, item[1]));
         } else {
             func_80049064(0x140, *(u16 *)(item + 6), 1, (s32)str);
         }
@@ -150,7 +150,7 @@ void func_8FC0082C(u8 *item) {
     case 5:
         str = *(s8 **)(item + 0xC);
         if (str[0] == 0) {
-            func_80049064(*(u16 *)(item + 4), *(u16 *)(item + 6), 0, func_8004C874(0x4B, item[1]));
+            func_80049064(*(u16 *)(item + 4), *(u16 *)(item + 6), 0, Text_GetString(0x4B, item[1]));
         } else {
             func_80049064(*(u16 *)(item + 4), *(u16 *)(item + 6), 0, (s32)str);
         }
@@ -159,7 +159,7 @@ void func_8FC0082C(u8 *item) {
         if ((&D_8FC02830)[0] == 1 && item == &D_8FC0244C + (&D_8FC02830)[2] * 16) {
             func_8004972C(0xFF, 0xFF, 0, 0xFF);
         }
-        Font_Printf(*(u16 *)(item + 4), *(u16 *)(item + 6), "%s %3d", func_8004C874(0x4B, item[1]), **(u8 **)(item + 0xC));
+        Font_Printf(*(u16 *)(item + 4), *(u16 *)(item + 6), "%s %3d", Text_GetString(0x4B, item[1]), **(u8 **)(item + 0xC));
         func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
         break;
     }
@@ -186,7 +186,7 @@ void func_8FC00AC4(void) {
 
     Font_ResetDrawState();
     Font_SetActive(16, 0);
-    temp_v0 = func_8004C874(75, 0);
+    temp_v0 = Text_GetString(75, 0);
     func_80049064(320, 45, 1, temp_v0);
     func_8FC009C4();
     Font_SetActive(8, -1);
@@ -371,7 +371,7 @@ void func_8FC01068(void) {
 }
 
 /* mkdraft:func_8FC0117C begin */
-extern u8 *func_8004D878(u8 *, s32, u8 *);
+extern u8 *Icon_LoadForPokemon(u8 *, s32, u8 *);
 extern void func_80060E48(void *, void *);
 
 
@@ -409,7 +409,7 @@ loop_2:
         var_s0[0x23] = var_s2[0x4B30];
         temp_v0_2 = Pokemon_GetDisplaySpecies(var_s1);
         var_s0[0x29] = temp_v0_2;
-        func_8004D878(var_s4, temp_v0_2 & 0xFF, NULL);
+        Icon_LoadForPokemon(var_s4, temp_v0_2 & 0xFF, NULL);
         var_s3 += 0xC80;
         var_s0 += 1;
         var_s4 += 0xC80;
@@ -889,16 +889,16 @@ void func_8FC02248(void) {
     } while (D_8FC02830 != 3);
 }
 
-extern void func_8004C8C0(s32);
+extern void ResourceManager_LoadTextureFile(s32);
 void func_8FC0229C(void) {
-    func_8004C8C0(0x154);
-    func_8004C8C0(0xC1);
-    func_8004C8C0(0x101);
-    func_8004C8C0(0x102);
-    func_8004C8C0(0x79);
-    func_8004C8C0(0x1B);
-    func_8004C8C0(0x1C);
-    func_8004C8C0(0xAF);
+    ResourceManager_LoadTextureFile(0x154);
+    ResourceManager_LoadTextureFile(0xC1);
+    ResourceManager_LoadTextureFile(0x101);
+    ResourceManager_LoadTextureFile(0x102);
+    ResourceManager_LoadTextureFile(0x79);
+    ResourceManager_LoadTextureFile(0x1B);
+    ResourceManager_LoadTextureFile(0x1C);
+    ResourceManager_LoadTextureFile(0xAF);
 }
 
 extern void func_8004C4B0();
@@ -915,7 +915,7 @@ void func_8FC0231C(s32 arg0) {
     func_8FC0135C();
 }
 
-extern void func_8004C09C(s32);
+extern void ResourceManager_Init(s32);
 extern void func_80047610(void);
 s32 fragment84_main(s32 arg0, s32 arg1) {
     s32 sp24;
@@ -924,7 +924,7 @@ s32 fragment84_main(s32 arg0, s32 arg1) {
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     Font_Init(0x1C, 0);
-    func_8004C09C(0xB);
+    ResourceManager_Init(0xB);
     func_8FC0231C(0);
     func_80008514(sp24);
     func_800086A4(2);

@@ -6,11 +6,11 @@
 
 
 void func_88600270(void) {
-    func_8004C8C0(2);
-    D_886018A8 = func_8004C990(2, 0);
-    D_886018AC = func_8004C990(2, 1);
-    D_886018B0 = func_8004C990(2, 5);
-    D_886018B4 = func_8004C990(2, 6);
+    ResourceManager_LoadTextureFile(2);
+    D_886018A8 = ResourceManager_GetTexture(2, 0);
+    D_886018AC = ResourceManager_GetTexture(2, 1);
+    D_886018B0 = ResourceManager_GetTexture(2, 5);
+    D_886018B4 = ResourceManager_GetTexture(2, 6);
     D_886018B8 = (s8)((u32)(((f32)func_80001FF0() * 4.0f) / 2) & 0xFF);
     D_886018B9 = (s8)((u32)(((f32)func_80001FF0() * 0.5f) / 2));
 }
@@ -220,13 +220,13 @@ void func_88600D64(s32 translucent) {
             }
         }
     }
-    func_800459AC((s32)func_8004CA60((u8 *)D_88601930.first),
+    func_800459AC((s32)Texture_GetData((u8 *)D_88601930.first),
                   ((TextureRenderHeader *)D_88601930.first)->format,
                   ((TextureRenderHeader *)D_88601930.first)->size,
                   ((TextureRenderHeader *)D_88601930.first)->width,
                   ((TextureRenderHeader *)D_88601930.first)->height,
                   1, 0, 0, 0, 5, 5, D_88601920, D_88601921);
-    func_80045DB4((s32)func_8004CA60((u8 *)D_88601934), 256, 1,
+    func_80045DB4((s32)Texture_GetData((u8 *)D_88601934), 256, 1,
                   ((TextureRenderHeader *)D_88601934)->format,
                   ((TextureRenderHeader *)D_88601934)->size,
                   ((TextureRenderHeader *)D_88601934)->width,

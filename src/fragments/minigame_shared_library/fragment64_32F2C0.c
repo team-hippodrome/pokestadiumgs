@@ -21,7 +21,7 @@ void func_87F0C650(void *arg0) {
     state->second = 0;
     state->active = 0;
     state->pending = 0;
-    func_8004C8C0(0x139);
+    ResourceManager_LoadTextureFile(0x139);
     func_8004C4B0(0x16);
 }
 
@@ -64,7 +64,7 @@ void func_87F0C7B0(FadeTimer* unused) {
     const char* text;
     s32 width;
     if (func_800061EC() == 0) {
-        text = (const char*)func_8004C874(0x16, 0);
+        text = (const char*)Text_GetString(0x16, 0);
         width = Font_MeasureTextExtent(2, 0, text);
         scrollPosition = scrollPosition - 1;
         if (scrollPosition < -width) scrollPosition = scrollPosition + width + 0x3C;
@@ -79,7 +79,7 @@ void func_87F0C7B0(FadeTimer* unused) {
 void func_87F0C88C(FadeTimer* timer) {
     if ((*(u32*)((u8*)timer + 8) >> 31)) {
         gSPDisplayList(D_800D0510++, D_80094E38);
-        func_8004D19C(0xC7, 0xB6, func_8004C990(0x139, 0), 0, 0);
+        Texture_Draw(0xC7, 0xB6, ResourceManager_GetTexture(0x139, 0), 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
         func_87F0C7B0(timer);
     }

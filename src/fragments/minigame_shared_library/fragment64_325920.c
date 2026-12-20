@@ -24,7 +24,7 @@ void func_87F02CE0(void *arg0, u8 *arg1, s32 arg2) {
     *(u8 **)(arg1 + 24) = (u8 *)MainPool_AllocAligned(pool, arg2 * 52, 4);
     *(void **)(arg1 + 28) = func_80040E80(pool, D_87F0F808);
     MainPool_FinalizeAllocation(pool);
-    func_8004C8C0(147);
+    ResourceManager_LoadTextureFile(147);
     func_87F0252C(arg0, arg1, *(u8 **)(arg1 + 20), arg2);
     for (i = 0; i < arg2; i++) {
         *(u8 **)(*(u8 **)(arg1 + 24) + i * 52 + 8) = arg1;
@@ -197,7 +197,7 @@ void func_87F0339C(s32 arg0, void *arg1) {
         context = D_8009491C;
         node = context->unk_000.unk_14;
         state = *(unk_func_87F0339C **)((u8 *)node + 32);
-        pixels = func_8004CA60((u8 *)func_8004C990(147, 0));
+        pixels = Texture_GetData((u8 *)ResourceManager_GetTexture(147, 0));
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, state->environment.r, state->environment.g,
                       state->environment.b, state->environment.a);

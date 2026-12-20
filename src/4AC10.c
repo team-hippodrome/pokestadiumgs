@@ -167,16 +167,16 @@ void func_8004AE3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
 void func_8004AF18(s32 arg0, s32 arg1) {
     s32 result;
     if (StageContext_IsHighResolution() != 0) {
-        result = func_8004C990(0x79, 0);
+        result = ResourceManager_GetTexture(0x79, 0);
         if (result != 0) {
             gSPDisplayList(D_800D0510++, D_80094E38);
-            func_8004D19C(arg0, arg1, result, 0, 0);
+            Texture_Draw(arg0, arg1, result, 0, 0);
         }
     } else {
-        result = func_8004C990(0x7A, 0);
+        result = ResourceManager_GetTexture(0x7A, 0);
         if (result != 0) {
             gSPDisplayList(D_800D0510++, D_80094E38);
-            func_8004D19C(arg0, arg1, result, 0, 0);
+            Texture_Draw(arg0, arg1, result, 0, 0);
         }
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
@@ -216,7 +216,7 @@ s32 func_8004B09C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 *arg4, u8 arg5, u8
     s32 pad[6]; // FAKE: 0x18 unused bytes; without them the frame is 0x58 instead of 0x70 (score 466).
 
     sp6C = 0;
-    temp_v0 = func_8004C990(0x1B, 0);
+    temp_v0 = ResourceManager_GetTexture(0x1B, 0);
     if (temp_v0 != 0) {
         sp6C = 1;
         temp_s0 = D_80087E50[(s32) *arg4 >> 4] * 2;
@@ -226,7 +226,7 @@ s32 func_8004B09C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 *arg4, u8 arg5, u8
         inset = temp_s0;
         gSPDisplayList(D_800D0510++, D_800950D8);
         gDPSetEnvColor(D_800D0510++, arg5, arg6, arg7, 0xFF);
-        func_8004D1FC((u8 *) temp_v0);
+        Texture_LoadBlock((u8 *) temp_v0);
         GfxRect_DrawTextured(inset + arg0, inset + arg1, 0x10, 0xF, 0, 0, 0x400, 0x400, 0);
         GfxRect_DrawTextured(((arg0 + arg2) - inset) - 0x10, inset + arg1, 0x10, 0xF, 0x200, 0, 0x400, 0x400, 0);
         GfxRect_DrawTextured(inset + arg0, ((arg1 + arg3) - inset) - 0xF, 0x10, 0xF, 0x400, 0, 0x400, 0x400, 0);
@@ -265,7 +265,7 @@ void func_8004B35C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4) {
         return;
     }
     hdr = (TextureRenderHeader *)arg4;
-    func_800459AC(func_8004CA60(arg4), hdr->format, hdr->size, hdr->width, hdr->height, 1, 0, 2, 2, 0, 0,
+    func_800459AC(Texture_GetData(arg4), hdr->format, hdr->size, hdr->width, hdr->height, 1, 0, 2, 2, 0, 0,
                   0, 0);
     x = arg0;
     y = arg1;

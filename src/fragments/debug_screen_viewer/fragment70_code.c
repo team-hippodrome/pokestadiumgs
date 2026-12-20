@@ -54,8 +54,8 @@ s32 func_8F200020(s32 kind, TargetGraphNode* node) {
     return 0;
 }
 
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(u8*, s32*);
+extern s32 UiScript_Load(s32);
+extern void UiScript_CheckResources(u8*, s32*);
 extern void func_8004E308(TargetGraphNode*, s32 (*)(s32, TargetGraphNode*), void*);
 
 void func_8F20015C(void) {
@@ -65,8 +65,8 @@ void func_8F20015C(void) {
     if (D_8F200904 != D_8F200908) {
         main_pool_pop_state(0x73636C64);
         main_pool_push_state(0x73636C64);
-        script = func_8004DC6C(D_8F200908 = D_8F200904);
-        func_8004DCFC((u8*)(u32)script, NULL);
+        script = UiScript_Load(D_8F200908 = D_8F200904);
+        UiScript_CheckResources((u8*)(u32)script, NULL);
         allocation = MainPool_AllocState(main_pool_get_available(), 0);
         D_8F20090C = func_8004EB58(allocation, script);
         MainPool_FinalizeAllocation(allocation);
@@ -269,7 +269,7 @@ extern void func_8004C398(void);
 s32 fragment70_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x53435256);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    D_8F200900 = func_8004C09C(0x113);
+    D_8F200900 = ResourceManager_Init(0x113);
     Font_Init(0x3F, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8F200214();

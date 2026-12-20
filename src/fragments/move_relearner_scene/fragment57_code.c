@@ -195,8 +195,8 @@ void func_833003B0(s32 arg0) {
     }
 }
 
-extern u8 *func_8004C990(s32, s32);
-extern void func_8004D19C(s32, s32, u8 *, s32, s32);
+extern u8 *ResourceManager_GetTexture(s32, s32);
+extern void Texture_Draw(s32, s32, u8 *, s32, s32);
 #define gDL D_800D0510
 #define A2B0_I(o) (*(s32 *)((u8 *)&D_8330A2B0 + (o)))
 
@@ -240,12 +240,12 @@ void func_833005F0(Arg833005F0 *arg0) {
     gDPSetCombine(gDL++, 0xFFB3FF, 0xFF64FE7F);
     D_833090CC = alpha;
     if (D_83308E38[A2B0_I(0x08)] >= 16) {
-        tex = func_8004C990(0x164, D_833090D0 / 10);
+        tex = ResourceManager_GetTexture(0x164, D_833090D0 / 10);
         if (arg0->unk_1C == 1 && A2B0_I(0x54) != 0) {
     if (y) {} // FAKE
     if (x) {} // FAKE
     if (x) {} // FAKE
-            func_8004D19C(x + w - 0x1B, y + h - 0x1E, tex, 1, 0);
+            Texture_Draw(x + w - 0x1B, y + h - 0x1E, tex, 1, 0);
         }
     }
     gSPDisplayList(gDL++, D_80094F50);
@@ -253,12 +253,12 @@ void func_833005F0(Arg833005F0 *arg0) {
 
 extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern u8 *func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
+extern u8 *ResourceManager_GetTexture(s32, s32);
+extern u8 *Texture_GetData(u8 *);
 
 #define gDL D_800D0510
 
-// The result of func_8004CA60() is parked in an untyped temp `p` first, so the
+// The result of Texture_GetData() is parked in an untyped temp `p` first, so the
 // copy into the callee-saved `tex` register is emitted at loop entry, after
 // the `i = 0` move (target order: or s3,zero,zero then or s6,zero,v0).
 
@@ -274,7 +274,7 @@ void func_8330084C(unk_8330084C *arg0) {
     s32 qy;
     s32 qx;
     u8 *tex;
-    u8 *p; // temp for the func_8004CA60 result; defers the tex copy to loop entry
+    u8 *p; // temp for the Texture_GetData result; defers the tex copy to loop entry
 
     if (h == 0) {} // FAKE: empty if; without it uopt colors w as s7 and h as s8, with it w is fp and h is s7 as in the target
 
@@ -296,7 +296,7 @@ void func_8330084C(unk_8330084C *arg0) {
     Gfx_FillRectRgba((s16)(x + 5), (s16)(y + 5), (s16)(w - 10), (s16)(h - 10), 0, 0, 0x3C, alpha);
     func_833005F0(arg0);
     gSPDisplayList(gDL++, D_80094E38);
-    p = func_8004CA60(func_8004C990(0x4E, 0));
+    p = Texture_GetData(ResourceManager_GetTexture(0x4E, 0));
     i = 0;
     tex = p;
     for (; i < 4; i++, tex += 0x100) {
@@ -707,7 +707,7 @@ extern void *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void *func_80037E9C(void *, void *);
-extern void func_8004DDF4(s32);
+extern void ModelLibrary_Load(s32);
 extern s32 func_80040E80(void *, void *);
 extern s32 WidgetTree_RunMessagePanelSilent(void *, s32);
 extern void func_80041E2C(void);
@@ -728,11 +728,11 @@ s32 func_83301C60(void) {
     f32 scale;
     s32 pad[4];
 
-    func_8004DDF4(0xBB);
-    func_8004DDF4(0xBD);
-    func_8004DDF4(0xD6);
-    func_8004DDF4(0xD9);
-    func_8004DDF4(0xDB);
+    ModelLibrary_Load(0xBB);
+    ModelLibrary_Load(0xBD);
+    ModelLibrary_Load(0xD6);
+    ModelLibrary_Load(0xD9);
+    ModelLibrary_Load(0xDB);
     block = MainPool_AllocState(main_pool_get_available(), 0);
     D_8330A4C8 = func_80040E80(block, &D_833090E0);
     D_8330ABE8[0] = WidgetTree_RunMessagePanelSilent(block, 0xBB);
@@ -1052,8 +1052,8 @@ void func_83302AC8(void) {
 
 void Font_SetLineHeight(s32);
 s32 func_8004C54C(s32, s32);
-void *func_8004C874(s32, s32);
-void *func_8004C8A0(void *, s32, s32, s32);
+void *Text_GetString(s32, s32);
+void *Text_FormatString(void *, s32, s32, s32);
 extern const char D_833094D4[];
 extern const char D_833094D8[];
 
@@ -1095,17 +1095,17 @@ void func_83302D8C(void) {
             switch (text_id) {
             case 11:
             case 14:
-                func_8004C54C(0x19, (s32)func_8004C874(0, D_8330ABD8 - 1));
-                func_8004C54C(0x41, (s32)func_8004C874(6, D_8330ABDC - 1));
-                Font_PrintfAligned(dialog->draw_x + 0xE, line_y, 0, func_8004C8A0(text, sizeof(text), 0x49, D_83308E38[D_8330A2B8]));
+                func_8004C54C(0x19, (s32)Text_GetString(0, D_8330ABD8 - 1));
+                func_8004C54C(0x41, (s32)Text_GetString(6, D_8330ABDC - 1));
+                Font_PrintfAligned(dialog->draw_x + 0xE, line_y, 0, Text_FormatString(text, sizeof(text), 0x49, D_83308E38[D_8330A2B8]));
                 break;
             case 16:
-                func_8004C54C(0x19, (s32)func_8004C874(0, D_8330ABD8 - 1));
-                func_8004C54C(0x42, (s32)func_8004C874(6, D_8330ABE0 - 1));
-                Font_PrintfAligned(dialog->draw_x + 0xE, line_y, 0, func_8004C8A0(text, sizeof(text), 0x49, D_83308E38[D_8330A2B8]));
+                func_8004C54C(0x19, (s32)Text_GetString(0, D_8330ABD8 - 1));
+                func_8004C54C(0x42, (s32)Text_GetString(6, D_8330ABE0 - 1));
+                Font_PrintfAligned(dialog->draw_x + 0xE, line_y, 0, Text_FormatString(text, sizeof(text), 0x49, D_83308E38[D_8330A2B8]));
                 break;
             default:
-                Font_PrintfAligned(dialog->draw_x + 0xE, line_y, 0, D_833094D4, func_8004C874(0x49, text_id));
+                Font_PrintfAligned(dialog->draw_x + 0xE, line_y, 0, D_833094D4, Text_GetString(0x49, text_id));
                 break;
             }
             if (D_833090AC == 1) {
@@ -1163,8 +1163,8 @@ void func_8330309C(s32 arg0) {
 s32 D_833091F8 = 0;
 s32 D_833091FC = 15;
 s32 D_83309200 = 0;
-extern u8 *func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
+extern u8 *ResourceManager_GetTexture(s32, s32);
+extern u8 *Texture_GetData(u8 *);
 extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 // Emits the translucent full-screen pass for the "whited out" fade: two sprite
@@ -1185,8 +1185,8 @@ void func_83303220(void) {
     s32 sp6C;
     s32 sp68;
 
-    sp6C = (s32) func_8004CA60(func_8004C990(0x137, 1));
-    sp68 = (s32) func_8004CA60(func_8004C990(0x137, 0));
+    sp6C = (s32) Texture_GetData(ResourceManager_GetTexture(0x137, 1));
+    sp68 = (s32) Texture_GetData(ResourceManager_GetTexture(0x137, 0));
 
     gSPDisplayList(D_800D0510++, D_80094E38);
     gSPDisplayList(D_800D0510++, D_80094EC0);
@@ -3971,10 +3971,10 @@ s32 func_80008574();                            /* extern */
 s32 func_800086A4(s32);                     /* extern */
 s32 Font_Init(s32, s32);            /* extern */
 s32 func_80047610();                            /* extern */
-s32 func_8004C09C(s32);                     /* extern */
+s32 ResourceManager_Init(s32);                     /* extern */
 s32 func_8004C398();                            /* extern */
 s32 func_8004C4B0(s32);                     /* extern */
-s32 func_8004D690(s32);                         /* extern */
+s32 ResourceManager_LoadImage(s32);                         /* extern */
 s32 func_80057908(s32);                         /* extern */
 s32 func_80057944(s32);                         /* extern */
 s32 GbSave_LoadAllBuffers(s32);                         /* extern */
@@ -4010,14 +4010,14 @@ s32 func_8330853C(s32 arg0, u8 *arg1) {
     main_pool_push_state(0x4D525357);
     Gfx_InitDisplayListBuffers(0x20000, 0);
     sp24 = func_800082E0(0, 1, 2, 1, 2, 1);
-    func_8004C09C(0x127);
-    D_8330A4C4 = func_8004D690(0x18);
+    ResourceManager_Init(0x127);
+    D_8330A4C4 = ResourceManager_LoadImage(0x18);
     func_8004C4B0(0x49);
     func_8004C4B0(6);
     func_8004C4B0(0);
-    func_8004C8C0(0x4E);
-    func_8004C8C0(0x164);
-    func_8004C8C0(0x137);
+    ResourceManager_LoadTextureFile(0x4E);
+    ResourceManager_LoadTextureFile(0x164);
+    ResourceManager_LoadTextureFile(0x137);
     Font_Init(0x13, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     GbSave_LoadAllBuffers(*(s8 *)(D_83308E34 + 0x5C) - 1);

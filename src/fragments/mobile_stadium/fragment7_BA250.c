@@ -337,7 +337,7 @@ void Fragment7_RefreshCollectionCompatibility(Fragment7RuleCheckState *state, Fr
 void func_83000E38(void) {
 }
 
-extern u8 *func_8004D878(u8 *, s32, u8 *);
+extern u8 *Icon_LoadForPokemon(u8 *, s32, u8 *);
 void func_83000E40(s32 arg0, s32 arg1)
 {
   struct Record { u8 data[0x3C]; };
@@ -348,7 +348,7 @@ void func_83000E40(s32 arg0, s32 arg1)
   struct Group *a;
   struct State *b;
  a = (struct Group *)(u32)arg0; b = (struct State *)(u32)arg1; arg0 = 0; do { arg1 = 0; do { func_80051830(buffer, &a->records[arg1]);
-      func_8004D878(&b->slots[arg1], 0, buffer);
+      Icon_LoadForPokemon(&b->slots[arg1], 0, buffer);
       arg1++;
     } while (arg1 < 6);
     arg0++;
@@ -366,7 +366,7 @@ void func_83000F04(s32 arg0, s32 arg1, s32 arg2)
     struct State *q;
     q = (struct State *)((u32)arg1); arg2 = 0; p = (struct Source *)((u32)arg0); do {
         if (p->data[0] > 0) {
-            func_8004D878(&q->slots[arg2], 0, p->data);
+            Icon_LoadForPokemon(&q->slots[arg2], 0, p->data);
         }
         arg2++;
         p++;
@@ -384,7 +384,7 @@ void func_83000F98(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern u8 *func_8004E0F0(u8 *, s32, s32);
+extern u8 *ResourceManager_LoadTrainerImage(u8 *, s32, s32);
 void Fragment7_LoadTeamVisualResources(Fragment7TeamVisualState *state) {
     s32 bank;
     s32 row;
@@ -397,7 +397,7 @@ void Fragment7_LoadTeamVisualResources(Fragment7TeamVisualState *state) {
         for (row = 0; row < 6 && row < team->count; row++) {
             parts = team->records[row].parts;
             for (part = 0; part < 2; part++) {
-                func_8004E0F0(state->visuals[bank][row][part].bytes,
+                ResourceManager_LoadTrainerImage(state->visuals[bank][row][part].bytes,
                     parts[part].resource,
                     parts[part].entry);
             }
@@ -441,7 +441,7 @@ void Fragment7_LoadControllerDeck(Fragment7DeckReadState *state) {
             (u8 *)(loaded * sizeof(Fragment7DeckVisual) + (u32)state + 0x49538);
         visual = state->visuals;
         do {
-            func_8004D878(visual->bytes, 0, record);
+            Icon_LoadForPokemon(visual->bytes, 0, record);
             visual++;
             record += sizeof(Fragment7DeckEntry);
         } while ((u8 *)visual != end);
@@ -1013,7 +1013,7 @@ void Fragment7_DrawRuleSelectionList(s32 definition, void *memory, void *origin_
                 func_8004972C(0xFF, 0xFF, 0xFF, alpha);
             }
             Font_Printf(origin->x + 13, origin->y + index * 21 + 10,
-                          state->fixed[index].resource_id >= 0 ? func_8004C874(15, state->fixed[index].resource_id)
+                          state->fixed[index].resource_id >= 0 ? Text_GetString(15, state->fixed[index].resource_id)
                                                                : state->fixed[index].text);
         }
         for (index = 0; index < state->saved_count; index++) {
@@ -1082,7 +1082,7 @@ void func_83003320(void *arg0, void *arg1) {
 extern u8 D_8300BC40[];
 extern void func_818011EC(s16, s16, u16, u16, void *);
 extern f32 func_818014A8(void);
-extern void func_8004D998(s32, s32, u8 *, s32, s32);
+extern void Icon_Draw(s32, s32, u8 *, s32, s32);
 extern u8 D_8300F8A0[], D_8300F8A8[], D_8300CEC0[], D_8300CEE0[], D_8300CF20[], D_8300F82C[];
 extern u8 *WidgetTexture_GetDescriptor(void *);
 #define ENT(o) (record + j * 0x58)[o]
@@ -1140,7 +1140,7 @@ void func_830034C8(u8 *state, u8 *record, Vec2s *origin, f32 weight) {
                 f *= func_818014A8();
             }
             gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255.0f * f);
-            func_8004D998(x0, y0, state + 0x3FF38 + j * 0xC80, 0, 1);
+            Icon_Draw(x0, y0, state + 0x3FF38 + j * 0xC80, 0, 1);
             if (flags[7] & (1 << j)) {
                 gDPSetEnvColor(D_800D0510++, 255, 255, 0, func_818014A8() * (255.0f * weight));
             } else {
@@ -1152,7 +1152,7 @@ void func_830034C8(u8 *state, u8 *record, Vec2s *origin, f32 weight) {
     if (*(u8 **)flags == NULL || ((F7TeamFlagsA *)(*(u8 **)flags + 0x40))->flag) {
         F7DescA *desc;
         desc = (F7DescA *)WidgetTexture_GetDescriptor(D_8300F82C);
-        func_8004D1FC((u8 *)desc);
+        Texture_LoadBlock((u8 *)desc);
         for (j = 0; j < 6; j++) {
             s32 x = (j % 2) * 82 + origin->x + 71;
             s32 y = (j / 2) * 59 + origin->y + 91;
@@ -1263,7 +1263,7 @@ void func_830042F0(s32 arg0, void *arg1, u8 *arg2) {
 }
 
 /* Text style slot read by func_8180351C (bytes 4-6) and passed by value as its first word. */
-extern void func_8004D998(s32, s32, u8 *, s32, s32);
+extern void Icon_Draw(s32, s32, u8 *, s32, s32);
 extern u8 *WidgetTexture_GetDescriptor(void *);
 extern u8 D_8300BC40[], D_8300BC80[], D_8300BCC0[];
 extern void func_81800C18(s32, s32, s32, s32);
@@ -1330,7 +1330,7 @@ void func_830043F0(void *state, void *team, void *visual, Vec2s *origin, f32 wei
                 } else if (((F7Slot *)team)[i].mons[j].level < 100) {
                     digits = 2;
                 }
-                func_8004D998(x0, y0, ((T4B00 *)state)[i].b + j * 0xC80 + 0x3FF38, 0, 1);
+                Icon_Draw(x0, y0, ((T4B00 *)state)[i].b + j * 0xC80 + 0x3FF38, 0, 1);
                 func_81800C18(x1, y1, digits, ((F7Slot *)team)[i].mons[j].level);
             }
         }
@@ -1339,7 +1339,7 @@ void func_830043F0(void *state, void *team, void *visual, Vec2s *origin, f32 wei
     if (((F7TeamFlagsA *)((u8 *)team + 0x464))->flag) {
         F7DescA *desc;
         desc = (F7DescA *)WidgetTexture_GetDescriptor(D_8300F82C);
-        func_8004D1FC((u8 *)desc);
+        Texture_LoadBlock((u8 *)desc);
         for (i = 0; i < 2; i++) {
             for (j = 0; j < 6; j++) {
                 s32 x = (j % 2) * 82 + i * 246 + origin->x + 71;
@@ -1409,7 +1409,7 @@ void Fragment7_DrawTeamListRows(s32 definition, Fragment7TeamRenderState *state,
 
 extern u8 D_8300BCC0[];
 extern u8 D_8300CEE0[];
-extern void func_8004D998(s32, s32, u8 *, s32, s32);
+extern void Icon_Draw(s32, s32, u8 *, s32, s32);
 extern u8 *WidgetTexture_GetDescriptor(void *);
 #define ENTS ((u8 *)((T1DC *)team + slot))
 #define SL ((F7Slot *)team + slot)
@@ -1469,13 +1469,13 @@ void func_83004FC0(s32 definition, void *memory, Vec2s *origin) {
             } else if (M.level < 100) {
                 digits = 2;
             }
-            func_8004D998(x0, y0, ((T4B00 *)state)[slot].b + i * 0xC80 + 0x3FF38, 0, 1);
+            Icon_Draw(x0, y0, ((T4B00 *)state)[slot].b + i * 0xC80 + 0x3FF38, 0, 1);
             func_81800C18(x, y, digits, M.level);
         }
     }
     if (((F7TeamFlagsA *)(team + 0x464))->flag) {
         desc = (F7DescA *)WidgetTexture_GetDescriptor(D_8300F82C);
-        func_8004D1FC((u8 *)desc);
+        Texture_LoadBlock((u8 *)desc);
         for (i = 0; i < 6; i++) {
             s32 x = (i % 2) * 82 + origin->x + 71;
             s32 y = (i / 2) * 59 + origin->y + 91;
@@ -1575,7 +1575,7 @@ void func_83005740(s32 definition, void *memory, Vec2s *origin) {
                 f *= func_818014A8();
             }
             gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255.0f * f);
-            func_8004D998(x0, y0, state + 0x49538 + i * 0xC80, 0, 1);
+            Icon_Draw(x0, y0, state + 0x49538 + i * 0xC80, 0, 1);
             if (flags[7] & (1 << i)) {
                 gDPSetEnvColor(D_800D0510++, 255, 255, 0, func_818014A8() * 255.0f * weight);
             } else {
@@ -1586,7 +1586,7 @@ void func_83005740(s32 definition, void *memory, Vec2s *origin) {
     }
     if (*(u8 **)flags == NULL || ((F7TeamFlagsA *)(*(u8 **)flags + 0x40))->flag) {
         desc = (F7DescA *)WidgetTexture_GetDescriptor(D_8300F82C);
-        func_8004D1FC((u8 *)desc);
+        Texture_LoadBlock((u8 *)desc);
         for (i = 0; i < 6; i++) {
             f32 f = weight;
             s32 x = (i % 2) * 82 + origin->x + 71;
@@ -2239,7 +2239,7 @@ void Fragment7_BuildControllerTeam(Fragment7ExportTeam *destination, Fragment7Ex
     }
     destination->active = 1;
     destination->flags = 0x40;
-    HAL_Strcpy((s8 *)destination->label, func_8004C874(41, 41));
+    HAL_Strcpy((s8 *)destination->label, Text_GetString(41, 41));
 }
 
 void Fragment7_HandleTeamPartActions(void *memory, s32 selection) {
@@ -2874,31 +2874,31 @@ void Fragment7_InitializeRecordPanel(void *memory, s32 parent, void *panel_memor
 extern s32 func_8004C4B0(s32);
 extern void func_81801F60(u8 *);
 extern void WidgetTree_OpenMessagePanel_fragment4(u8 *);
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(u8 *, s32 *);
+extern s32 UiScript_Load(s32);
+extern void UiScript_CheckResources(u8 *, s32 *);
 void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *state, s32 resource_id) {
     u8 *sync;
 
     main_pool_push_state(0x4D535243);
-    func_8004C09C(0x15F);
+    ResourceManager_Init(0x15F);
     func_8004C4B0(0x3F);
     func_8004C4B0(0x0F);
     func_8004C4B0(0x29);
-    func_8004C8C0(0xF0);
-    func_8004C8C0(0x76);
-    func_8004C8C0(0x33);
-    func_8004C8C0(0xEF);
-    func_8004C8C0(0xFE);
-    func_8004C8C0(0x9A);
-    func_8004C8C0(0xF0);
+    ResourceManager_LoadTextureFile(0xF0);
+    ResourceManager_LoadTextureFile(0x76);
+    ResourceManager_LoadTextureFile(0x33);
+    ResourceManager_LoadTextureFile(0xEF);
+    ResourceManager_LoadTextureFile(0xFE);
+    ResourceManager_LoadTextureFile(0x9A);
+    ResourceManager_LoadTextureFile(0xF0);
     sync = (u8 *)state + 0x4E044;
     fragment3_main(sync);
     func_81A005F0(sync);
     func_81801F60(D_8300F84C);
     WidgetTree_OpenMessagePanel_fragment4(state);
     Fragment7_LoadTeamVisualResources(state);
-    func_8004E0F0((u8 *)state + 0x30120, 0x40, 1 - *(s32 *)(*(u8 **)((u8 *)state + 56) + 20));
-    func_8004E0F0((u8 *)state + 0x32128, 0x40, 1);
+    ResourceManager_LoadTrainerImage((u8 *)state + 0x30120, 0x40, 1 - *(s32 *)(*(u8 **)((u8 *)state + 56) + 20));
+    ResourceManager_LoadTrainerImage((u8 *)state + 0x32128, 0x40, 1);
     switch (state->mode) {
     case 13:
         func_830009D8((s32)state, (s32)((u8 *)state + state->source_bank * 7012 + state->source_row * 1168 + state->record_scroll * 1168 + 0x386C4), 0);
@@ -2916,8 +2916,8 @@ void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *state, s32 resource_id) 
     {
         u8 *allocation;
         s32 data;
-        data = func_8004DC6C((s16)resource_id);
-        func_8004DCFC((u8 *)data, 0);
+        data = UiScript_Load((s16)resource_id);
+        UiScript_CheckResources((u8 *)data, 0);
         allocation = MainPool_AllocState(main_pool_get_available(), 0);
         state->panel = (Fragment7PanelNode *)func_8004EB58((s32)allocation, data);
         state->panel->coord_08 += 86;

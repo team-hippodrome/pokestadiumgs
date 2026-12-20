@@ -769,7 +769,7 @@ void func_82D019D8(void) {
 /* mkdraft:func_82D01AAC begin */
 extern s8 D_82D238F0[];
 s32 func_8004C594(s32, s32);
-s32 func_8004C8A0(void *, s32, s32, s32);
+s32 Text_FormatString(void *, s32, s32, s32);
 
 
 void func_82D01AAC(void) {
@@ -786,7 +786,7 @@ void func_82D01AAC(void) {
             D_82D23D84 = 2;
             DeckEntry_InitDefaults_fragment82((Fragment82DeckEntry *) D_82D238F0);
             func_8004C594(1, ((Fragment82NameState *) &D_82D23830)->name_index + 1);
-            func_8004C8A0(((Fragment82NameState *) &D_82D23830)->names[((Fragment82NameState *) &D_82D23830)->name_index], 20, 67, 36);
+            Text_FormatString(((Fragment82NameState *) &D_82D23830)->names[((Fragment82NameState *) &D_82D23830)->name_index], 20, 67, 36);
             HAL_Strcpy(D_82D238F0, ((Fragment82NameState *) &D_82D23830)->names[((Fragment82NameState *) &D_82D23830)->name_index]);
             // 0xBC is the byte after Fragment82NameState names[9][20]; that field has no decoded name.
             ((u8 *) &D_82D23830)[0xBC] = func_82D00158(&D_82D23904);

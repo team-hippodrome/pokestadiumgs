@@ -147,12 +147,12 @@ void func_8822A2B4(void) {
         x = *(s16 *)(((u8 *)D_882348D0->unk_04) + 0xC) + 0x13;
         if (D_882347C4[0xC] == 0) {
             Font_SetLineHeight(0x14);
-            Font_DrawString(D_8800687C, x, 0x90, func_8004C874(0x25, 0x57), 1);
+            Font_DrawString(D_8800687C, x, 0x90, Text_GetString(0x25, 0x57), 1);
         } else {
             func_88002820(x, 0x90, 0, ((u8 *)D_882348D0) + 0x78, D_882347C4[0xC], 4, ((u8 *)D_882348D0) + 0xA0);
         }
     }
-    Font_DrawString(D_8800687C, 0xB2, 0x142, func_8004C874(0x25, 0x56), 1);
+    Font_DrawString(D_8800687C, 0xB2, 0x142, Text_GetString(0x25, 0x56), 1);
     Font_SetActive(8, 1);
     // Rows 1 and 2 tint the label text; row 0 keeps the color left by the previous screen.
     for (row = 0, y = 0x15A; row < 3U; row++, y += 0x1A) {
@@ -164,11 +164,11 @@ void func_8822A2B4(void) {
             func_8004972C(D_8823370C[3], D_8823370C[4], D_8823370C[5], 0xFF);
             break;
         }
-        Font_DrawString(D_8800687C, 0xB6, y, func_8004C874(0x25, row + 0x50), 1);
+        Font_DrawString(D_8800687C, 0xB6, y, Text_GetString(0x25, row + 0x50), 1);
     }
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     for (row = 0, y = 0x15A; row != 3; y += 0x1A, row++) {
-        Font_DrawString(D_8800687C, 0x100, y, func_8004C874(0x25, row + 0x53), 1);
+        Font_DrawString(D_8800687C, 0x100, y, Text_GetString(0x25, row + 0x53), 1);
     }
     func_8821D930(((u8 *)D_882348D0) + 0xC);
     if (D_882348D0->unk_98 != 0) {
@@ -193,7 +193,7 @@ void func_8822A534(void) {
 
     D_882348D0 = (s32)Util_Malloc(0xB0);
     for (i = 0; i < 5; i++) {
-        *(s32 *)((u8 *)D_882348D0 + i * 4 + 0x5C) = func_8004C874(0x25, i + 0x4B);
+        *(s32 *)((u8 *)D_882348D0 + i * 4 + 0x5C) = Text_GetString(0x25, i + 0x4B);
     }
 
     i = 0;
@@ -231,7 +231,7 @@ void func_8822A534(void) {
     }
 
     func_88002AA8((u8 *)D_882348D0 + 0x28, 0, (u8 *)D_882348D0 + 0x5C, 5, 8, 1, 6, 0, 0, 0, 0, 0, 0, &state);
-    *(s32 *)((u8 *)D_882348D0 + 0x14) = func_8004C874(0x25, 0x4A);
+    *(s32 *)((u8 *)D_882348D0 + 0x14) = Text_GetString(0x25, 0x4A);
     *(s32 *)((u8 *)D_882348D0 + 0x10) = 0;
     *(s32 *)((u8 *)D_882348D0 + 0x18) = 4;
     *(s16 *)((u8 *)D_882348D0 + 0x1C) = 1;
@@ -246,7 +246,7 @@ void func_8822A534(void) {
 
     if (D_882347C4[0xC] == 0) {
         *(s16 *)((u8 *)((s32)D_882348D0->unk_04) + 0x10) =
-            Font_MeasureString(4, 1, func_8004C874(0x25, 0x57));
+            Font_MeasureString(4, 1, Text_GetString(0x25, 0x57));
     } else {
         *(s16 *)((u8 *)((s32)D_882348D0->unk_04) + 0x10) =
             func_88002958((u8 *)D_882348D0 + 0x78, D_882347C4[0xC], 4, 1);

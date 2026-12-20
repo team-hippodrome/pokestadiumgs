@@ -374,7 +374,7 @@ s32 AreaSelect_DifficultyIconNodeCb(s32 arg0, void *arg1) {
             show = 1;
         }
         if (show != 0) {
-            texture = (u16 *)func_8004C990(*(u16 *)((u8 *)arg1 + 0x24),
+            texture = (u16 *)ResourceManager_GetTexture(*(u16 *)((u8 *)arg1 + 0x24),
                                            func_80050640(*(u8 **)((u8 *)arg1 + 0x34)));
             scale = sDifficultyIconScales[index];
             if ((texture != NULL) && (scale > 0.0f)) {
@@ -384,7 +384,7 @@ s32 AreaSelect_DifficultyIconNodeCb(s32 arg0, void *arg1) {
                 x = (s32)(texture[0] - draw_width) / 2;
                 y = (s32)(texture[1] - draw_height) / 2;
                 gSPDisplayList(D_800D0510++, D_80094E38);
-                func_8004D1FC((u8 *)texture);
+                Texture_LoadBlock((u8 *)texture);
                 step = 1024.0f / scale;
                 GfxRect_DrawTextured((s16)(*(s16 *)((u8 *)arg1 + 8) + x),
                                      (s16)(*(s16 *)((u8 *)arg1 + 0xA) + y),

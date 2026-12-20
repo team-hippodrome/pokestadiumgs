@@ -15,7 +15,7 @@ s32 *func_800635E0(u8 arg0) {
     s32 *temp_v0;
     s32 *var_v1;
 
-    temp_v0 = (s32 *)func_8004C874(8, arg0 - 1);
+    temp_v0 = (s32 *)Text_GetString(8, arg0 - 1);
     if (temp_v0 != NULL) {
         var_v1 = temp_v0;
     } else {
@@ -28,7 +28,7 @@ s32 *func_80063620(u8 arg0) {
     s32 *temp_v0;
     s32 *var_v1;
 
-    temp_v0 = (s32 *)func_8004C874(0xA, arg0 - 1);
+    temp_v0 = (s32 *)Text_GetString(0xA, arg0 - 1);
     if (temp_v0 != NULL) {
         var_v1 = temp_v0;
     } else {
@@ -389,7 +389,7 @@ s32 func_8006461C(s32 arg0) { s32 temp_v0 = arg0 & 0xFF; s32 *value = &arg0; if 
 s32 func_80064650(arg0, arg1) u16 arg0; u8 arg1; { s32 value = arg1; if (arg0 == 0) return 1; if (value == 0) return 0; if (value & 7) return 2; if (value & 8) return 3; if (value & 0x10) return 4; if (value & 0x20) return 5; return 6; }
 
 s32 func_80064650();
-void func_800646C8(s32 arg0, s32 arg1) { s32 *p0 = &arg0; s32 *p1 = &arg1; func_8004C874(0xE, func_80064650((*p0) & 0xFFFF, (*p1) & 0xFF)); }
+void func_800646C8(s32 arg0, s32 arg1) { s32 *p0 = &arg0; s32 *p1 = &arg1; Text_GetString(0xE, func_80064650((*p0) & 0xFFFF, (*p1) & 0xFF)); }
 
 s32 func_80064700(s32 arg0) {
     s32 *ptr = &arg0;
@@ -402,7 +402,7 @@ s32 func_80064700(s32 arg0) {
     return value & 0xFFFF;
 }
 
-// ModelPreview_RefreshSelection and func_8004D878 use this ID for models and icons.
+// ModelPreview_RefreshSelection and Icon_LoadForPokemon use this ID for models and icons.
 //@src/43700.c
 //@src/4CC20.c
 u16 Pokemon_GetDisplaySpecies(u8 *mon) {

@@ -78,8 +78,8 @@ void func_87F00944(u8 *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_col
                            ((arg2.rgba[0] & 0xFF) << 24);
         }
     }
-    func_8004D19C(*(s16 *)(arg0 + 8) + pos[0], *(s16 *)(arg0 + 0xA) + pos[1],
-                  func_8004C990(*(u16 *)(arg0 + 0x24), *(u16 *)(arg0 + 0x26)), 0, 0);
+    Texture_Draw(*(s16 *)(arg0 + 8) + pos[0], *(s16 *)(arg0 + 0xA) + pos[1],
+                  ResourceManager_GetTexture(*(u16 *)(arg0 + 0x24), *(u16 *)(arg0 + 0x26)), 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
@@ -262,13 +262,13 @@ void func_87F012BC(s32 arg0, void *arg1) {
 // D_87F0F610 + arg0 * 4: resource at +0x14, player node at +0x20); arg1 is the
 // bank id. func_87F01870 calls it with (0, 118) for the one-player mode and
 // (1, 194), (2, 121) for the two-player mode.
-extern s32 func_8004DC6C(s32 id);
+extern s32 UiScript_Load(s32 id);
 extern void func_87F0AA80(void *node, s32 id, void *data);
 extern void *func_87F0AB08(void *node, s32 id, void (*callback)(s32, void *), void *arg);
 // FAKE: the callee returns void (//@src/4CC20.c) but is declared with an s32
 // result, because the discarded result keeps v0 reserved in uopt's temp
 // coloring. A void declaration scores 20 (the slot pointer lands in $v1).
-extern s32 func_8004DCFC(u8 *cursor, s32 *errors);
+extern s32 UiScript_CheckResources(u8 *cursor, s32 *errors);
 // Not declared by the included headers; the prototype is required because an
 // implicit int result also keeps v0 reserved after the call (score 15).
 
@@ -278,7 +278,7 @@ void func_87F014C4(s32 arg0, s32 arg1) {
     s32 slot_offset;
     s32 resource;
 
-    resource = func_8004DC6C(arg1);
+    resource = UiScript_Load(arg1);
     slot_offset = arg0 * 4;
     *(s32 *)(D_87F0F610 + slot_offset + 0x14) = resource;
     if (resource != 0) {
@@ -286,7 +286,7 @@ void func_87F014C4(s32 arg0, s32 arg1) {
         *(s32 *)(D_87F0F610 + slot_offset + 0x20) = func_8004EB58((s32)pool_block,
             *(s32 *)(D_87F0F610 + slot_offset + 0x14));
         MainPool_FinalizeAllocation(pool_block);
-        func_8004DCFC(*(u8 **)(D_87F0F610 + slot_offset + 0x14), (s32 *)(D_87F0F610 + 0x2C));
+        UiScript_CheckResources(*(u8 **)(D_87F0F610 + slot_offset + 0x14), (s32 *)(D_87F0F610 + 0x2C));
         // 'PNC1'..'PNC3' channel ids and 'PKM1'..'PKM4' sequence ids.
         // func_87F01110 and func_87F012BC are the per-sequence callbacks;
         // func_87F012BC sets or clears bit 1 of the node's flags word.

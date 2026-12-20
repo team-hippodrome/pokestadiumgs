@@ -787,8 +787,8 @@ void func_80047EC4(u8 *arg0, u8 *arg1) {
 }
 
 extern void _bzero(void *, s32);
-extern s32 func_8004CA10(u16 *);
-extern s32 func_8004CA24(u16 *);
+extern s32 Texture_GetWidth(u16 *);
+extern s32 Texture_GetHeight(u16 *);
 void func_8004803C(u8 *state, u8 *input, s32 *x, s32 y, s32 append) {
     u8 buffer[32];
     s32 index;
@@ -811,12 +811,12 @@ void func_8004803C(u8 *state, u8 *input, s32 *x, s32 y, s32 append) {
                 _bzero(node, sizeof(*node));
                 *link = node;
                 node->x = *x;
-                node->y = y - func_8004CA24(asset) / 2;
+                node->y = y - Texture_GetHeight(asset) / 2;
                 node->flags |= 1;
                 node->flags |= 2;
                 node->next = NULL;
             }
-            *x += func_8004CA10(asset) + (s8)state[0x78];
+            *x += Texture_GetWidth(asset) + (s8)state[0x78];
         }
     }
 }
@@ -1454,7 +1454,7 @@ void Font_DrawQueuedItems(void) {
                         callback(group, node);
                     }
                     if (node->flags & 2) {
-                        func_8004D19C(node->x, node->y, (s32)group->asset, 0, 0);
+                        Texture_Draw(node->x, node->y, (s32)group->asset, 0, 0);
                     }
                 }
                 link = &(*link)->next;

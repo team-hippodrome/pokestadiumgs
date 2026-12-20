@@ -76,7 +76,7 @@ void func_8822C4A0(void) {
         var_a1 = sp1C;
         break;
     }
-    func_80049064(0x140, 0x183, 1, func_8004C874(0x21, var_a1));
+    func_80049064(0x140, 0x183, 1, Text_GetString(0x21, var_a1));
 }
 extern void Input_SetRepeatController(void *);
 
@@ -146,10 +146,10 @@ void func_8822C6D8(u8 arg0, s32 *arg1, u8 *arg2) {
     } else {
         text_id = 18;
     }
-    D_88234920[2] = func_8004C874(33, text_id);
+    D_88234920[2] = Text_GetString(33, text_id);
     D_88234920[3] = arg2;
-    D_88234920[4] = func_8004C874(33, 20);
-    D_88234920[5] = func_8004C874(33, 21);
+    D_88234920[4] = Text_GetString(33, 20);
+    D_88234920[5] = Text_GetString(33, 21);
     mask.enabled = 1;
     mask.flags = (u8 *)D_88234920 + 76;
     _bzero((u8 *)D_88234920 + 76, 4);
@@ -324,7 +324,7 @@ void func_8822CC50(void) {
     Font_ResetDrawState();
     Font_SetActive(8, 1);
     Font_DrawString(D_8800687C, D_88234930->unk_08, y + 19,
-                  func_8004C874(33, 30), 1);
+                  Text_GetString(33, 30), 1);
     func_88000EC0(digits, D_88234930->unk_04, 1);
     i = 2;
     digit = &digits[1];
@@ -339,7 +339,7 @@ void func_8822CC50(void) {
     case 1:
         func_88002BA0(0xFF, 0xFF, 0);
     default:
-        func_8004D1FC((u8 *)D_882345D0);
+        Texture_LoadBlock((u8 *)D_882345D0);
         x = ((s16 *)((u8 *)D_88234930 + 0xC))[0 - ((D_88234930->unk_0E))] + 1;
         GfxRect_DrawTextured(x, (y + 9) + shade, D_882345D0->unk_00,
                              *(s16 *)((u8 *)D_882345D0 + 2), 0, 0, 0x400, 0x400, 0);
@@ -367,7 +367,7 @@ u8 *func_8822CED0(u8 arg0, s16 arg1, u8 arg2, void (*arg3)(void)) {
     u8 slot;
 
     digit_width = Font_MeasureString(8, 1, "9");
-    label_width = Font_MeasureString(8, 1, func_8004C874(33, 30));
+    label_width = Font_MeasureString(8, 1, Text_GetString(33, 30));
     D_88234930 = (s32)Util_Malloc(24);
     text_width = label_width;
     text_width += digit_width * 2;

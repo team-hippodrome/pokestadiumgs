@@ -58,8 +58,8 @@ extern s8 D_8800EF40;
 extern s16 D_8800EF42;
 extern s16 D_8800EF44;
 
-/* Window-handle pointers fragment 30 stores (assigned from func_8004C990, passed to
- * func_8004D1FC/func_8004D27C in fragments 31/32). */
+/* Window-handle pointers fragment 30 stores (assigned from ResourceManager_GetTexture, passed to
+ * Texture_LoadBlock/func_8004D27C in fragments 31/32). */
 extern u8 *D_8800ECFC;
 extern u8 *D_8800ED04;
 

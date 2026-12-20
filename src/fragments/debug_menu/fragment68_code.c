@@ -56,10 +56,10 @@ void func_8F000098(void) {
     Font_EnableTwoCycleTexturing();
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetPrimColor(0, 0, 0xFF, 0xFF);
-    Font_PrintfAligned(320, 40, 1, func_8004C874(0x42, 0));
+    Font_PrintfAligned(320, 40, 1, Text_GetString(0x42, 0));
     Font_DisableTwoCycleTexturing();
     for (index = 0, entry_id = &D_8F0008F0; index != 16; index++, entry_id++) {
-        text = func_8004C874(0x42, *entry_id);
+        text = Text_GetString(0x42, *entry_id);
         if (index == D_8F000920) {
             func_8004972C(0xFF, 0xFF, 0, 0xFF);
         } else {
@@ -221,7 +221,7 @@ s32 fragment68_main(s32 selection, s32 unused) {
     main_pool_push_state(0x4442534C);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     configuration = StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_8004C09C(3);
+    ResourceManager_Init(3);
     func_8004C4B0(0x42);
     Font_Init(0x1B, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);

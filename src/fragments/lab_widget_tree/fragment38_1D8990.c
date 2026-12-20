@@ -47,7 +47,7 @@ void LabPC_InitTwoChoiceDialog(LabPCChoiceDialog *dialog) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        dialog->strings[i] = func_8004C874(69, i);
+        dialog->strings[i] = Text_GetString(69, i);
     }
     func_88002AA8((u8 *)&dialog->layout,0,dialog->strings,2,8,1,6,15,16,13,16,0,0,D_88006020);
     dialog->result = 0;
@@ -77,7 +77,7 @@ void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
     u8 value;
     u8 move;
 
-    header = func_8004C874(69, 2);
+    header = Text_GetString(69, 2);
     gSPDisplayList(D_800D0510++, D_80094DE0);
     func_880008B0(pane->x + 354, pane->y + 269, 157);
     Font_ResetDrawState();
@@ -87,7 +87,7 @@ void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
     for (i = 0; i < pane->count; i++, y += 26) {
         move = pane->pokemon[i + 2];
         func_880006E0(func_88000510(&color, move == 252 ? 0 : func_80062D98(move)));
-        names[i] = move == 252 ? func_8004C874(69, 19) : (const char *)func_80062CE0(move);
+        names[i] = move == 252 ? Text_GetString(69, 19) : (const char *)func_80062CE0(move);
         Font_DrawString(D_8800687C, pane->x + 354, y, names[i], 1);
     }
     func_880006E0(&D_88005FA0);
@@ -100,12 +100,12 @@ void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
         value = func_80062D5C(move);
         y += 20;
         if (value == 0 || value == 1) {
-            Font_PrintfAligned(x, y, 0, D_88904170, func_8004C874(69, 3), func_8004C874(69, 5));
+            Font_PrintfAligned(x, y, 0, D_88904170, Text_GetString(69, 3), Text_GetString(69, 5));
         } else {
-            Font_PrintfAligned(x, y, 0, D_88904178, func_8004C874(69, 3), value);
+            Font_PrintfAligned(x, y, 0, D_88904178, Text_GetString(69, 3), value);
         }
         y += 20;
-        Font_PrintfAligned(x, y, 0, D_88904180, func_8004C874(69, 4),
+        Font_PrintfAligned(x, y, 0, D_88904180, Text_GetString(69, 4),
             (s32)((func_80062DD4(move) * 100) / 255.0f +
                 (0.0f < (func_80062DD4(move) * 100) / 255.0f ? 0.5f : -0.5f)));
         type = func_80062D98(move);
@@ -114,12 +114,12 @@ void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
     Font_DrawString(D_8800687C, x + *(s8 *)(D_8800687C + 120) + Font_MeasureString(0, *(s8 *)(D_8800687C + 120), header), pane->y + 277,
         (const char *)func_80063270(move == 252 ? 19 : type), 1);
     func_88002BA0(255,255,255);
-    func_8004D334(239,0);
-    func_8004D40C(1);
+    TextureFont_Begin(239,0);
+    TextureFont_SetSpacing(1);
     y = pane->y + 171;
     for (i = 0; i < pane->count; i++, y += 26) {
         if (pane->pokemon[i + 2] != 252) {
-            func_8004D5B8(pane->x + 494, y, 0, D_88904188,
+            TextureFont_Printf(pane->x + 494, y, 0, D_88904188,
                 func_80062EB0(pane->pokemon[i + 2], pane->pokemon[i + 24]) & 63);
         }
     }

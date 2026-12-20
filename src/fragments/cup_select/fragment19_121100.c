@@ -567,7 +567,7 @@ void func_8230125C(void) {
 
     gSPDisplayList(D_800D0510++, D_80094E78);
     gDPSetPrimColor(D_800D0510++, 0, 0, 0xFF, 0xFF, 0, 0xFF);
-    func_8004D1FC((u8 *)func_8004C990(147, 0));
+    Texture_LoadBlock((u8 *)ResourceManager_GetTexture(147, 0));
     // Address of the per-frame "disable" flag word. Reached through this pointer so
     // uopt rematerializes it as `lui %hi` plus a folded `lhu %lo` at each of the three
     // reads; reading D_82305E72 directly hoists the address into a ninth saved
@@ -962,7 +962,7 @@ void func_82301DA0(s32 x, s32 y, s32 width, s32 height) {
     s32 h;
     f32 scale;
 
-    tex = (u8 *)func_8004C990(44, 0);
+    tex = (u8 *)ResourceManager_GetTexture(44, 0);
     if (tex == NULL) {
         return;
     }
@@ -970,7 +970,7 @@ void func_82301DA0(s32 x, s32 y, s32 width, s32 height) {
     h = height - 16;
     scale = (f32)w / (f32)(u32)*(u16 *)tex;
     if (scale > 0.0f && w > 0 && h > 0) {
-        func_8004D1FC(tex);
+        Texture_LoadBlock(tex);
         step = 1024.0f / scale;
         // FAKE: the unsigned 16U keeps IDO from reusing w and h across the call.
         GfxRect_DrawTextured(x + 8, y + 8, width - 16U, height - 16U, 0, 0,
@@ -1068,8 +1068,8 @@ void func_82302258(u8 *arg0) {
     }
 }
 
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(u8 *, s32 *);
+extern s32 UiScript_Load(s32);
+extern void UiScript_CheckResources(u8 *, s32 *);
 extern void func_8004E308(void *, void *, void *);
 extern s32 func_8004C4B0(s32);
 extern void *func_80040E80(void *, void *);
@@ -1137,15 +1137,15 @@ void func_82302320(s32 arg0, s32 arg1) {
         (&D_82305EB4)[i + 15] = 0;
     }
     func_82301088();
-    setup->unk_34 = func_8004DC6C(0x72);
+    setup->unk_34 = UiScript_Load(0x72);
     if (setup->unk_34 != 0) {
-        func_8004DCFC((u8 *)setup->unk_34, 0);
+        UiScript_CheckResources((u8 *)setup->unk_34, 0);
     }
-    func_8004C8C0(0x49);
-    func_8004C8C0(0x4D);
-    func_8004C8C0(0x4B);
-    func_8004C8C0(0x2C);
-    func_8004C8C0(0x93);
+    ResourceManager_LoadTextureFile(0x49);
+    ResourceManager_LoadTextureFile(0x4D);
+    ResourceManager_LoadTextureFile(0x4B);
+    ResourceManager_LoadTextureFile(0x2C);
+    ResourceManager_LoadTextureFile(0x93);
     func_8004C4B0(0x2E);
     node = MainPool_AllocState((s32)main_pool_get_available(), 0);
     setup->unk_38 = func_8004EB58((s32)node, setup->unk_34);
@@ -1205,7 +1205,7 @@ void func_82302320(s32 arg0, s32 arg1) {
     func_8230009C();
     func_817000A4();
     node = func_8005049C((void *)setup->unk_38, 0x62617230);
-    func_81700974(0, 0, ((s16 *)node)[5], 0x10, func_8004C874(0x2E, 0xD), &px, &py, *(s16 *)D_82305A70);
+    func_81700974(0, 0, ((s16 *)node)[5], 0x10, Text_GetString(0x2E, 0xD), &px, &py, *(s16 *)D_82305A70);
     node = func_8005049C((void *)setup->unk_38, 0x62617231);
     func_81700974(2, 0, ((s16 *)node)[5], 8, 0, &px, &py, 0);
     if (arg1 == 0) {
@@ -1227,7 +1227,7 @@ void func_82302B8C(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 f
     s32 s;
     f32 step;
 
-    tex = (u8 *)func_8004C990(77, 0);
+    tex = (u8 *)ResourceManager_GetTexture(77, 0);
     if (tex != NULL) {
         scale = (f32)width / (f32)(u32)*(u16 *)tex;
         if (scale > 0.0f && width > 0 && height > 0) {
@@ -1238,7 +1238,7 @@ void func_82302B8C(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 f
                 s = (*(u16 *)tex - 1) << 5;
                 scale = 0.0f - scale;
             }
-            func_8004D1FC(tex);
+            Texture_LoadBlock(tex);
             step = 1024.0f / scale;
             GfxRect_DrawTextured(x, y, width, height, s, 0, (s32)(((step > 0.0f) ? 0.5f : -0.5f) + step), 1024, 0);
         }
@@ -1246,18 +1246,18 @@ void func_82302B8C(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 f
 }
 
 // Close to func_8260B8CC (fragment20); draws resource 75 instead of 81, returns early when
-// func_8004C990 finds no resource or height is not positive, and passes the resource to
-// func_8004D1FC before drawing. Same body as func_82100214 (fragment25).
+// ResourceManager_GetTexture finds no resource or height is not positive, and passes the resource to
+// Texture_LoadBlock before drawing. Same body as func_82100214 (fragment25).
 void func_82302D2C(s32 x, s32 y, s32 width, s32 height) {
     s32 resource;
     s32 tile_width;
     s32 tile_height;
 
-    resource = func_8004C990(75, 0);
+    resource = ResourceManager_GetTexture(75, 0);
     if (resource != 0 && height > 0) {
         tile_width = ((u16 *)resource)[0] / 4;
         tile_height = ((u16 *)resource)[1];
-        func_8004D1FC((u8 *)resource);
+        Texture_LoadBlock((u8 *)resource);
         GfxRect_DrawTextured(x, y, tile_width, tile_height, 0, 0, 1024, 1024, 0);
         GfxRect_DrawTextured(x + tile_width, y, width - tile_width * 2, tile_height,
                              tile_width << 5, 0, 0, 1024, 0);
@@ -1492,7 +1492,7 @@ s32 func_82303508(void) {
         if (++counter[0] >= 2) {
             StageLoader_WaitForRetrace();
             main_pool_pop_state(0x63776C70);
-            D_82305E98 = func_8004D690(*(s16 *)(entry + 8));
+            D_82305E98 = ResourceManager_LoadImage(*(s16 *)(entry + 8));
             main_pool_push_state(0x63776C70);
             func_80008624();
             func_82300020(0);
@@ -1543,7 +1543,7 @@ s32 func_8230362C(s32 arg0, s32 arg1) {
                 entry = &D_82305A74[(timer[2])];
                 if (entry->unk_02 >= 2) {
                     timer[3] = (u16)D_82305E68[(timer[2]) + 14] - 1;
-                    func_81700B8C(2, (const char *)func_8004C874((u16)D_82305E68[(timer[2]) + 6], (u16)D_82305E68[(timer[2]) + 10]));
+                    func_81700B8C(2, (const char *)Text_GetString((u16)D_82305E68[(timer[2]) + 6], (u16)D_82305E68[(timer[2]) + 10]));
                     func_81700C0C(2);
                     result = 3;
                     func_82305988((u16)entry->unk_00, D_82305E84[timer[2]]);
@@ -1635,12 +1635,12 @@ s32 func_82303A04(s32 arg0, s32 arg1) {
     if (D_82305A70[2] != 0) {
         state = 1;
     }
-    func_8004C09C(263);
-    D_82305E94 = func_8004D690(12);
+    ResourceManager_Init(263);
+    D_82305E94 = ResourceManager_LoadImage(12);
     func_82302320(arg0, arg1);
     main_pool_push_state(0x63776C70);
     entry = (u8 *)&D_82305A74[D_82305E6A];
-    D_82305E98 = func_8004D690(*(s16 *)(entry + 8));
+    D_82305E98 = ResourceManager_LoadImage(*(s16 *)(entry + 8));
     func_80008624();
     if (StageContext_GetFadeMode() != 0) {
         func_800086A4(2);

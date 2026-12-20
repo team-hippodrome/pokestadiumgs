@@ -9,9 +9,9 @@
 
 extern struct Fragment44RowJob D_8AF2BDF8;
 
-extern u8 *func_8004D878(u8 *, s32, u8 *);
+extern u8 *Icon_LoadForPokemon(u8 *, s32, u8 *);
 extern s32 Ui_DrawGradientQuad(s32, s32, s32, s32, void *, void *);
-extern void func_8004D998(s32, s32, u8 *, s32, s32);
+extern void Icon_Draw(s32, s32, u8 *, s32, s32);
 void Fragment44_RenderScrollRecord(u8 *buffer, void *record, s16 code, s16 index, s16 x, s16 y) {
     Gfx *cursor;
     u8 *image;
@@ -22,12 +22,12 @@ void Fragment44_RenderScrollRecord(u8 *buffer, void *record, s16 code, s16 index
     *(s16 *)((u8 *)record + 6) = y;
     *(s16 *)((u8 *)record + 8) = (s16)code;
     image = *(u8 **)((u8 *)record + 0xC);
-    func_8004D878(buffer, (s16)code, NULL);
+    Icon_LoadForPokemon(buffer, (s16)code, NULL);
     GfxImage_SetRenderTarget(&D_800D0510, image);
     Ui_DrawGradientQuad(0, 0, *(u16 *)(image + 4), *(u16 *)(image + 6), &D_8AF26450, &D_8AF26454);
     cursor = D_800D0510++;
     gSPDisplayList(cursor, D_80094E38);
-    func_8004D998((s32)*(u16 *)(image + 4) / 2, 4, buffer, 1, 0);
+    Icon_Draw((s32)*(u16 *)(image + 4) / 2, 4, buffer, 1, 0);
     Font_ResetDrawState();
     Font_SetActive(4, 0);
     func_8004972C(255, 255, 255, 200);

@@ -192,26 +192,26 @@ void LabPC_CreateSortDialog(s32 collection, void *selection, void *label_overrid
     D_88234940->unk_DC = collection;
     D_88234940->unk_E0 = selection;
     for (i = 0; i < 2; i++) {
-        *(void **)(((u8 *)D_88234940) + 0x54 + i * 4) = func_8004C874(33, i + 28);
+        *(void **)(((u8 *)D_88234940) + 0x54 + i * 4) = Text_GetString(33, i + 28);
     }
     func_88002AA8((u8 *)D_88234940 + 0x20, 0, (u8 **)(((u8 *)D_88234940) + 0x54), 2, 8, 1, 6, 0, 0, 0, 0, 0, 0, D_88006020);
     switch (collection) {
     case 0:
         message = func_8800005C() ? 17 : 18;
-        label = func_8004C874(33, message);
+        label = Text_GetString(33, message);
         break;
     case 1:
         label = label_override;
         break;
     case 2:
-        label = func_8004C874(33, 20);
+        label = Text_GetString(33, 20);
         break;
     case 3:
-        label = func_8004C874(33, 21);
+        label = Text_GetString(33, 21);
         break;
     }
     func_8004C54C(74, (s32)label);
-    D_88234940->unk_0C = func_8004C8A0((u8 *)D_88234940 + 0x5C, 128, 33, 27);
+    D_88234940->unk_0C = Text_FormatString((u8 *)D_88234940 + 0x5C, 128, 33, 27);
     D_88234940->unk_08 = 0;
     D_88234940->unk_10 = 4;
     D_88234940->unk_14 = 1;
@@ -330,9 +330,9 @@ void LabPC_DrawListChoiceDialog(void) {
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_88002BA0(255, 255, 255);
-    func_8004D334(239, 0);
-    func_8004D40C(2);
-    func_8004D5B8(D_88234950->unk_2E, *(s16 *)(((u8 *)D_88234950->unk_04) + 14) + 19,
+    TextureFont_Begin(239, 0);
+    TextureFont_SetSpacing(2);
+    TextureFont_Printf(D_88234950->unk_2E, *(s16 *)(((u8 *)D_88234950->unk_04) + 14) + 19,
         0, D_88234540, ((u8 *)D_88A01C34)[21], ((u8 *)D_88A01C34)[20]);
     if (D_88234950->unk_10 == 1 || D_88234950->unk_10 == 2) {
         x = D_88234950->unk_5C + *(s16 *)(((u8 *)D_88234950->unk_08) + 12) + 30;
@@ -393,7 +393,7 @@ void func_8822E290(u8 arg0, LabPCBytePair *arg1, LabPCBytePair *arg2) {
         Color_SetRGB((Color_RGBA8 *)rgb, 220, 220, 180);
     } else Color_SetRGB((Color_RGBA8 *)rgb, 150, 150, 130);
     for (i = 0; i < 3; i++) {
-        ((LabPCListChoiceState *)D_88234950)->unk_20[i] = func_8004C874(32, i + 16);
+        ((LabPCListChoiceState *)D_88234950)->unk_20[i] = Text_GetString(32, i + 16);
     }
     label_width = Font_MeasureString(8, 1, ((LabPCListChoiceState *)D_88234950)->unk_20[0]);
     ((LabPCListChoiceState *)D_88234950)->unk_2C = label_width + 34;

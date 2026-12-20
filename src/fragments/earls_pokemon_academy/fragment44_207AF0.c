@@ -8,13 +8,13 @@ extern void _bzero(void *, s32);
 extern void _bzero(void *, s32);
 
 
-void *func_8004C874(s32, s32);
+void *Text_GetString(s32, s32);
 
 s32 *func_8AF19880(s16 arg0) {
     s32 *temp_v0;
     s32 *var_v1;
 
-    temp_v0 = func_8004C874(8, arg0 - 1);
+    temp_v0 = Text_GetString(8, arg0 - 1);
     var_v1 = temp_v0;
     if (temp_v0 == NULL) {
         var_v1 = &D_8AF29BB0;
@@ -22,13 +22,13 @@ s32 *func_8AF19880(s16 arg0) {
     return var_v1;
 }
 
-void *func_8004C874(s32, s32);
+void *Text_GetString(s32, s32);
 
 s32 *func_8AF198C4(s16 arg0) {
     s32 *temp_v0;
     s32 *var_v1;
 
-    temp_v0 = func_8004C874(0xA, arg0 - 1);
+    temp_v0 = Text_GetString(0xA, arg0 - 1);
     var_v1 = temp_v0;
     if (temp_v0 == NULL) {
         var_v1 = &D_8AF29BC0;
@@ -42,9 +42,9 @@ u8 *func_8AF19908(u8 *arg0) {
 
     value = arg0[0];
     if ((value < 0xBE) || (value == 0xFF)) {
-        result = (u8 *)func_8004C874(9, value - 1);
+        result = (u8 *)Text_GetString(9, value - 1);
     } else {
-        result = (u8 *)func_8004C874(7, arg0[1] - 1);
+        result = (u8 *)Text_GetString(7, arg0[1] - 1);
     }
     if (result == NULL) {
         result = D_8AF29BD4;
@@ -58,9 +58,9 @@ u8 *func_8AF19970(u8 *arg0) {
 
     value = arg0[0];
     if ((value < 0xBE) || (value == 0xFF)) {
-        result = (u8 *)func_8004C874(0xB, value - 1);
+        result = (u8 *)Text_GetString(0xB, value - 1);
     } else {
-        result = (u8 *)func_8004C874(7, arg0[1] - 1);
+        result = (u8 *)Text_GetString(7, arg0[1] - 1);
     }
     if (result == NULL) {
         result = D_8AF29BE4;
@@ -68,13 +68,13 @@ u8 *func_8AF19970(u8 *arg0) {
     return result;
 }
 
-void *func_8004C874(s32, s32);
+void *Text_GetString(s32, s32);
 
 s32 *func_8AF199D8(s16 arg0) {
     s32 *temp_v0;
     s32 *var_v1;
 
-    temp_v0 = func_8004C874(7, arg0 - 1);
+    temp_v0 = Text_GetString(7, arg0 - 1);
     var_v1 = temp_v0;
     if (temp_v0 == NULL) {
         var_v1 = &D_8AF29BF8;
@@ -176,7 +176,7 @@ void func_8AF19CB0(s16 arg0, s16 arg1) {
     u8 id;
 
     D_8AF35050 = 0;
-    sprintf(&D_8AF354A8, &D_8AF29C40, func_8004C874(0x3B, arg0 + 0xC7));
+    sprintf(&D_8AF354A8, &D_8AF29C40, Text_GetString(0x3B, arg0 + 0xC7));
     _bzero(&D_8AF357D0, 0x1758);
     slot = &D_8AF2BA90[arg1];
     source = *slot;
@@ -323,7 +323,7 @@ void func_8AF1A0DC(s16 arg0) {
     sp1C = D_8AF2BAAC;
     D_8AF35050 = 2;
     sprintf(&D_8AF354A8, &D_8AF29D44,
-            func_8004C874(0x3B, *p + 0xD2));
+            Text_GetString(0x3B, *p + 0xD2));
     sp22 = func_8AF19A1C(6);
     _bzero(&D_8AF357D0, 0x1758);
     value = *p;
@@ -347,7 +347,7 @@ void func_8AF1A1B8(s16 arg0, s16 arg1) {
 
     temp_s0 = D_8AF2BAC4;
     D_8AF35050 = 2;
-    sprintf(&D_8AF354A8, &D_8AF29DA0, func_8004C874(0x3B, arg1));
+    sprintf(&D_8AF354A8, &D_8AF29DA0, Text_GetString(0x3B, arg1));
     sp22 = func_8AF19A1C(0xC);
     _bzero(&D_8AF357D0, 0x1758);
     value = *p0;
@@ -447,7 +447,7 @@ void func_8AF1A2B8(void *arg0)
       sprintf(&D_8AF351A8, &D_8AF29DD8, D_8AF357B0);
     }
     func_8004C54C(0x30, (s32) (&D_8AF351A8));
-    func_8004C54C(0x2F, func_8004C874(0xC, (s32) D_8AF263C4[func_8AF01530(func_80062D98(vB))]));
+    func_8004C54C(0x2F, Text_GetString(0xC, (s32) D_8AF263C4[func_8AF01530(func_80062D98(vB))]));
   }
   switch (D_8AF35050)
   {
@@ -528,22 +528,22 @@ void func_8AF1A764(void) {
     func_8004C4B0(0x3B);
     func_8004C4B0(7);
     func_8004C4B0(6);
-    func_8004C8C0(0x37);
-    func_8004C8C0(0x143);
-    func_8004C8C0(0x38);
+    ResourceManager_LoadTextureFile(0x37);
+    ResourceManager_LoadTextureFile(0x143);
+    ResourceManager_LoadTextureFile(0x38);
     Font_ClearItemGroups(D_8AF37080, 7);
     Font_SetItemGroups(D_8AF37080, 7);
-    Font_SetItemGroupAsset(0, func_8004C990(0x37, 0), 0, 0);
+    Font_SetItemGroupAsset(0, ResourceManager_GetTexture(0x37, 0), 0, 0);
     if (func_8AF00020() != 0) {
-        Font_SetItemGroupAsset(1, func_8004C990(0x37, 1), 0, 0);
+        Font_SetItemGroupAsset(1, ResourceManager_GetTexture(0x37, 1), 0, 0);
     } else {
-        Font_SetItemGroupAsset(1, func_8004C990(0x143, 0), 0, 0);
+        Font_SetItemGroupAsset(1, ResourceManager_GetTexture(0x143, 0), 0, 0);
     }
-    Font_SetItemGroupAsset(2, func_8004C990(0x38, 2), 0, 0);
-    Font_SetItemGroupAsset(3, func_8004C990(0x38, 5), 0, 0);
-    Font_SetItemGroupAsset(4, func_8004C990(0x38, 4), 0, 0);
-    Font_SetItemGroupAsset(5, func_8004C990(0x38, 1), 0, 0);
-    Font_SetItemGroupAsset(6, func_8004C990(0x38, 7), 0, 0);
+    Font_SetItemGroupAsset(2, ResourceManager_GetTexture(0x38, 2), 0, 0);
+    Font_SetItemGroupAsset(3, ResourceManager_GetTexture(0x38, 5), 0, 0);
+    Font_SetItemGroupAsset(4, ResourceManager_GetTexture(0x38, 4), 0, 0);
+    Font_SetItemGroupAsset(5, ResourceManager_GetTexture(0x38, 1), 0, 0);
+    Font_SetItemGroupAsset(6, ResourceManager_GetTexture(0x38, 7), 0, 0);
     func_8AF00504(0x77);
     page = func_8AF003A8(0x77);
     func_8AC06E98((void *)page);
@@ -613,7 +613,7 @@ void func_8AF1A764(void) {
     func_8004E308(ers1, (s32 *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
     func_8004E308(ers2, (s32 *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
     func_8004E308(ers3, (s32 *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
-    D_8AF357B0 = (s32)func_8004C874(0x3B, 0x46);
+    D_8AF357B0 = (s32)Text_GetString(0x3B, 0x46);
     // FAKE: the (u32) conversion keeps the row offset as a separate *4 then *12;
     // without it IDO folds the row stride into one *48.
     func_8AF1A2B8(((Unk8AF19CB0 *)&D_8AF357D0) + D_8AF357AC + (u32)(D_8AF357AE * 4));

@@ -157,8 +157,8 @@ void func_829007A0(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u
 }
 
 /* mkdraft:func_82900AFC begin */
-extern s32 func_8004CA10(u16 *);
-extern s32 func_8004CA24(u16 *);
+extern s32 Texture_GetWidth(u16 *);
+extern s32 Texture_GetHeight(u16 *);
 void func_829007A0(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7, s32 arg8, s32 arg9);
 
 void func_82900AFC(s16 arg0, s16 arg1, u16 arg2, u16 arg3, u16 *arg4) {
@@ -167,10 +167,10 @@ void func_82900AFC(s16 arg0, s16 arg1, u16 arg2, u16 arg3, u16 *arg4) {
     s32 sp3C;
     s32 sp24 = 1;
     u8 *sp34;
-    sp44 = func_8004CA10(arg4);
-    sp40 = func_8004CA24(arg4);
-    sp34 = func_8004CA60((u8 *)arg4);
-    sp3C = func_8004CA38((u8 *)arg4);
-    func_829007A0(arg0, arg1, arg2, arg3, sp44, sp40, sp34, sp3C, func_8004CA4C((u8 *)arg4), sp24);
+    sp44 = Texture_GetWidth(arg4);
+    sp40 = Texture_GetHeight(arg4);
+    sp34 = Texture_GetData((u8 *)arg4);
+    sp3C = Texture_GetFormat((u8 *)arg4);
+    func_829007A0(arg0, arg1, arg2, arg3, sp44, sp40, sp34, sp3C, Texture_GetSize((u8 *)arg4), sp24);
 }
 /* mkdraft:func_82900AFC end */

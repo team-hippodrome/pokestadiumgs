@@ -11,7 +11,7 @@ void func_826005F0(s32 arg0) {
     D_82615330 = arg0;
 }
 
-extern s32 func_8004C874(s32, s32);
+extern s32 Text_GetString(s32, s32);
 // IDO copies the two initialized colors from anonymous .data templates (D_82615334, D_82615338).
 void func_826005FC(void) {
     s32 i;
@@ -36,7 +36,7 @@ void func_826005FC(void) {
             } else {
                 func_8004972C(255, 255, 0, 255);
             }
-            Font_Printf(120, i * 20 + 220, D_826157D0, func_8004C874(0x29, entry[0] - 1), func_8004C874(0x2A, entry[1] - 1));
+            Font_Printf(120, i * 20 + 220, D_826157D0, Text_GetString(0x29, entry[0] - 1), Text_GetString(0x2A, entry[1] - 1));
         }
     } else {
         Font_Printf(120, 220, D_826157D8, *(s32 *)((u8 *)D_82615330 + 0x98));

@@ -245,7 +245,7 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
         D_82E088E0[*(s32 *)(event + 0x20)] = 1;
         i = D_82E082A0[*(s32 *)(event + 0x20)];
         while (i <= D_82E08430[*(s32 *)(event + 0x20)]) {
-            D_82E06168[i] = func_8004C874(0x35, i);
+            D_82E06168[i] = Text_GetString(0x35, i);
             i++;
         }
         if (*(s32 *)(event + 0x20) == 0) {
@@ -762,13 +762,13 @@ void func_82E02658(void) {
     if (D_82E0543C == 8) {
         if (D_82E07130 == 1) {
             main_pool_push_state(0x6A706567);
-            D_82E075F4 = func_8004D690(0x21);
+            D_82E075F4 = ResourceManager_LoadImage(0x21);
             GfxImage_SetRenderTarget(&D_800D0510, D_82E07604);
             func_82E02CA4(D_82E075F4);
             main_pool_pop_state(0x6A706567);
         } else if (D_82E07130 == 2) {
             main_pool_push_state(0x6A706567);
-            D_82E075F4 = func_8004D690(0x1F);
+            D_82E075F4 = ResourceManager_LoadImage(0x1F);
             GfxImage_SetRenderTarget(&D_800D0510, D_82E07608);
             func_82E02CA4(D_82E075F4);
             main_pool_pop_state(0x6A706567);
@@ -853,7 +853,7 @@ s32 func_82E0292C(s32 arg0, s16 *arg1) {
     main_pool_push_state(0x454E4447);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     configuration = func_800082E0(1, 1, 2, 0, 2, 1);
-    func_8004C09C(0x107);
+    ResourceManager_Init(0x107);
     func_8004C4B0(0x35);
     D_82E05930 = Font_Init(0x3F, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
@@ -1189,8 +1189,8 @@ void func_82E0393C(void) {
 }
 
 extern void func_8003F1DC(void*);
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(u8*, s32*);
+extern s32 UiScript_Load(s32);
+extern void UiScript_CheckResources(u8*, s32*);
 void func_82E04040(s32 scene) {
     void* allocation;
     u8* resource;
@@ -1201,50 +1201,50 @@ void func_82E04040(s32 scene) {
     func_8003F1DC(D_82E057C8);
     switch (scene) {
     case 0:
-        D_82E075F4 = func_8004D690(0x22);
-        resource = (u8*)(u32)func_8004DC6C(0xE4);
+        D_82E075F4 = ResourceManager_LoadImage(0x22);
+        resource = (u8*)(u32)UiScript_Load(0xE4);
         break;
     case 1:
-        D_82E075F4 = func_8004D690(0x23);
-        resource = (u8*)(u32)func_8004DC6C(0xE8);
+        D_82E075F4 = ResourceManager_LoadImage(0x23);
+        resource = (u8*)(u32)UiScript_Load(0xE8);
         break;
     case 2:
-        D_82E075F4 = func_8004D690(0x24);
-        resource = (u8*)(u32)func_8004DC6C(0xCD);
+        D_82E075F4 = ResourceManager_LoadImage(0x24);
+        resource = (u8*)(u32)UiScript_Load(0xCD);
         break;
     case 3:
-        D_82E075F4 = func_8004D690(0x25);
-        resource = (u8*)(u32)func_8004DC6C(0xD0);
+        D_82E075F4 = ResourceManager_LoadImage(0x25);
+        resource = (u8*)(u32)UiScript_Load(0xD0);
         break;
     case 4:
-        D_82E075F4 = func_8004D690(0x26);
-        resource = (u8*)(u32)func_8004DC6C(0xCF);
+        D_82E075F4 = ResourceManager_LoadImage(0x26);
+        resource = (u8*)(u32)UiScript_Load(0xCF);
         break;
     case 5:
-        D_82E075F4 = func_8004D690(0x27);
-        resource = (u8*)(u32)func_8004DC6C(0xE9);
+        D_82E075F4 = ResourceManager_LoadImage(0x27);
+        resource = (u8*)(u32)UiScript_Load(0xE9);
         break;
     case 6:
-        D_82E075F4 = func_8004D690(0x28);
-        resource = (u8*)(u32)func_8004DC6C(0x90);
+        D_82E075F4 = ResourceManager_LoadImage(0x28);
+        resource = (u8*)(u32)UiScript_Load(0x90);
         break;
     case 7:
-        D_82E075F4 = func_8004D690(0x29);
-        resource = (u8*)(u32)func_8004DC6C(0x97);
+        D_82E075F4 = ResourceManager_LoadImage(0x29);
+        resource = (u8*)(u32)UiScript_Load(0x97);
         break;
     case 8:
-        D_82E075F4 = func_8004D690(0x2A);
-        resource = (u8*)(u32)func_8004DC6C(0xCC);
+        D_82E075F4 = ResourceManager_LoadImage(0x2A);
+        resource = (u8*)(u32)UiScript_Load(0xCC);
         break;
     case 9:
-        D_82E075F4 = func_8004D690(0x2B);
-        resource = (u8*)(u32)func_8004DC6C(0x9E);
+        D_82E075F4 = ResourceManager_LoadImage(0x2B);
+        resource = (u8*)(u32)UiScript_Load(0x9E);
         break;
     case 10:
-        resource = (u8*)(u32)func_8004DC6C(0x8F);
+        resource = (u8*)(u32)UiScript_Load(0x8F);
         break;
     }
-    func_8004DCFC(resource, 0);
+    UiScript_CheckResources(resource, 0);
     allocation = MainPool_AllocState(main_pool_get_available(), 0);
     D_82E0760C = (u8*)(u32)func_8004EB58((s32)(u32)allocation, (s32)(u32)resource);
     MainPool_FinalizeAllocation(allocation);

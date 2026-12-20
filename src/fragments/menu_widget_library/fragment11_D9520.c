@@ -169,7 +169,7 @@ s32 *func_816020BC(u8 arg0) {
 
     result = (s32 *)"";
     if (arg0 > 0) {
-        temp_v0 = (s32 *)func_8004C874(9, arg0 - 1);
+        temp_v0 = (s32 *)Text_GetString(9, arg0 - 1);
         if (temp_v0 != NULL) {
             result = temp_v0;
         }

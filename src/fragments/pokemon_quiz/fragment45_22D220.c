@@ -18,7 +18,7 @@
 extern void func_8AB00B78(s32);
 
 extern s32 TextLabel_DrawCallback(s32, u8 *);
-extern s32 func_8004DCFC(s32, s32);
+extern s32 UiScript_CheckResources(s32, s32);
 extern void func_8004E308(void *, s32 (*)(s32, u8 *), u8 *);
 extern void func_8AB00B98(u8 *, u32);
 extern int func_8AB023EC();
@@ -29,7 +29,7 @@ extern void *func_8AC06D8C(void *, u32, ...);
 const char D_8AB11A00[] = "\n";
 
 extern void _bzero(void *, s32);
-extern s32 func_8004DC6C(s32);
+extern s32 UiScript_Load(s32);
 extern s32 func_80040E80(s32, void *);
 extern void func_8AB01378(void *, u16 *, s16);
 extern s32 func_8AB00548(void);
@@ -47,7 +47,7 @@ void *func_8AB080A0(void) {
     s32 m1 = ~1;
     s32 m2 = ~2;
 
-    func_8004C8C0(0x99);
+    ResourceManager_LoadTextureFile(0x99);
     D_8AB16CBC = 0;
     D_8AB12690 = 0;
     for (i = 0; i < 4; i++) {
@@ -59,8 +59,8 @@ void *func_8AB080A0(void) {
             D_8AB12690 += 1;
         }
     }
-    handle = func_8004DC6C(0xE1);
-    func_8004DCFC(handle, 0);
+    handle = UiScript_Load(0xE1);
+    UiScript_CheckResources(handle, 0);
     i = main_pool_get_available();
     pool = MainPool_AllocState(i, 0);
     D_8AB16A40 = func_8004EB58(pool, handle);
@@ -364,9 +364,9 @@ s32 func_8AB08DBC(s32 arg0) {
     result = 0x16;
     switch (arg0) {
     case 0:
-        func_8004C8A0(D_8AB126A8, 0x100, 0x3A, 3);
+        Text_FormatString(D_8AB126A8, 0x100, 0x3A, 3);
         *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16)(*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
-        func_8004C8A0(&D_8AB12BA8, 0x100, 0x39, 8);
+        Text_FormatString(&D_8AB12BA8, 0x100, 0x39, 8);
         D_8AB12688->unk_02 = (u16)(D_8AB12688->unk_02 | 1);
         func_8AB00B98(D_8AB12688, -1U);
         func_8AB04AE4();
@@ -405,7 +405,7 @@ s32 func_8AB08F58(s32 arg0) {
     switch (arg0) {
     case 0:
         func_87F005F0((f32)(*(s16 *)(D_8AB16CB0 + 8) - 0x140), (f32)(0xF0 - *(s16 *)(D_8AB16CB0 + 0xA)));
-        func_8004C8A0(D_8AB126A8, 0x100, 0x3A, 0x183);
+        Text_FormatString(D_8AB126A8, 0x100, 0x3A, 0x183);
         D_8AB16C18 = 3;
         func_800225C4(0x5A);
         break;
@@ -453,13 +453,13 @@ s32 func_8AB090B8(s32 mode) {
             *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
             func_8004C594(2, D_8AB12694 + 1);
             if (D_8AB16CB4 != 0) {
-                func_8004C8A0(D_8AB126A8, 256, 58, 398);
+                Text_FormatString(D_8AB126A8, 256, 58, 398);
             } else if (D_8AB11280 != 0) {
-                func_8004C8A0(D_8AB126A8, 256, 58, 397);
+                Text_FormatString(D_8AB126A8, 256, 58, 397);
             } else if (D_8AB16CBC != 0) {
-                func_8004C8A0(D_8AB126A8, 256, 57, 754);
+                Text_FormatString(D_8AB126A8, 256, 57, 754);
             } else {
-                func_8004C8A0(D_8AB126A8, 256, 58, func_8AB023EC(9) + 388);
+                Text_FormatString(D_8AB126A8, 256, 58, func_8AB023EC(9) + 388);
             }
         } else {
             *(u16 *)((u8 *)D_8AB11D00 + 2) &= ~1;
@@ -501,7 +501,7 @@ s32 func_8AB092F4(void) {
     s32 i;
 
     node = D_8AB11D00;
-    func_8004C8A0(D_8AB16A60, 256, node->unk_30, node->unk_32);
+    Text_FormatString(D_8AB16A60, 256, node->unk_30, node->unk_32);
     cursor = D_8AB16A60;
     for (i = 0; i < D_8AB16CCC; i++) {
         last = cursor;
@@ -735,7 +735,7 @@ s32 func_8AB09A28(s32 arg0) {
             if (new_var == D_8AB16CD0) {
                 result = func_8AB09E28(0);
                 if (D_8AB16CCE == 0) {
-                    func_8004C8A0(D_8AB16A60, 0x100, *(u16 *)((u8 *)D_8AB11D00 + 0x30), *(u16 *)((u8 *)D_8AB11D00 + 0x32));
+                    Text_FormatString(D_8AB16A60, 0x100, *(u16 *)((u8 *)D_8AB11D00 + 0x30), *(u16 *)((u8 *)D_8AB11D00 + 0x32));
                 }
             }
             result = func_8AB099BC(result);
@@ -907,7 +907,7 @@ s32 func_8AB0A074(s32 arg0) {
         for (i = 0; i < 4; i++) {
             D_8AB16C20[i][1] &= ~2;
         }
-        func_8004C8A0(D_8AB126A8, 256, 57, 389);
+        Text_FormatString(D_8AB126A8, 256, 57, 389);
         D_8AB16A58->unk_02 &= ~1;
         func_8AB00BA4(102, 0, 0);
         Audio_PlayDefaultSound(52998);
@@ -1103,7 +1103,7 @@ s32 func_8AB0A720(s32 arg0) {
         *((u16 *)((u8 *)(*p_ca0) + 2)) = (u16)(*((u16 *)((u8 *)(*p_ca0) + 2)) & 0xFFFD);
         *((u16 *)((u8 *)(*p_ca4) + 2)) = (u16)(*((u16 *)((u8 *)(*p_ca4) + 2)) & 0xFFFD);
         func_8004C54C(0xF, (s32)"");
-        func_8004C8A0(D_8AB126A8, 0x100, 0x39, D_8AB16CAC + 0x224);
+        Text_FormatString(D_8AB126A8, 0x100, 0x39, D_8AB16CAC + 0x224);
         dummy2 = D_8AB11D00; if (dummy2 == 0) {} // FAKE
         *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16)(*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
         D_8AB16CC0 = 1;

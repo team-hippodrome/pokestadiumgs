@@ -221,7 +221,7 @@ s32 func_87F02800(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
 extern s32 D_87F0F640[];
 extern s32 D_87F0F650[];
 extern Gfx D_87F0F6C0[];
-extern s32 func_8004C990(s32, s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
 extern void func_8003CD84(void);
 
 
@@ -245,7 +245,7 @@ s32 func_87F02878(s32 arg0, s32 arg1) {
             } else {
                 palette = D_87F0F640[index];
             }
-            texture = func_8004CA60(func_8004C990(0x1B2, palette));
+            texture = Texture_GetData(ResourceManager_GetTexture(0x1B2, palette));
             gDPPipeSync(D_800D0510++);
             { Gfx *segment = D_800D0510++;
             segment->words.w1 = texture;
@@ -282,7 +282,7 @@ void func_87F029EC(void *arg0, u8 *arg1, u8 arg2) {
     *(u8 **)(arg1 + 24) = (u8 *)MainPool_AllocAligned(pool, 96, 4);
     *(void **)(arg1 + 28) = func_80040E80(pool, D_87F0F728);
     MainPool_FinalizeAllocation(pool);
-    func_8004C8C0(434);
+    ResourceManager_LoadTextureFile(434);
     func_87F0252C(arg0, (F2684State *)arg1, *(u8 **)(arg1 + 20), 4);
     for (i = 0; i != 4; i++) {
         object = func_87F025B8(arg1, NULL);

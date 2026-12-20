@@ -308,7 +308,7 @@ s32 func_81307600(void *arg0p, s32 arg1)
 }
 /* mkdraft:func_81307600 end */
 
-extern void func_8004D878(u8 *, s32, u8 *);
+extern void Icon_LoadForPokemon(u8 *, s32, u8 *);
 #define ST ((F8130785C_Tail *)((u8 *)arg0 + 0x10000))
 #define ENTRY(n) (((u8 (*)[0xCE8])arg1)[n])
 
@@ -372,7 +372,7 @@ s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
         }
     }
     for (i = 0; i < count; i++) {
-        func_8004D878(ENTRY(i) + 0x60, 0, ENTRY(i));
+        Icon_LoadForPokemon(ENTRY(i) + 0x60, 0, ENTRY(i));
         if (ST->unk_137F4 >= ST->unk_137FB) {
             ENTRY(i)[0x58] = 5;
         } else {
@@ -523,7 +523,7 @@ extern void func_81605950(void);
 extern void *func_8160771C(u16 arg0, u16 arg1, u16 arg2);
 extern void func_816059CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *color);
 extern s32 func_8130456C(void *, void *);
-extern void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);
+extern void Icon_Draw(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);
 extern s32 func_81601EAC(u8, u8);
 extern void func_81608550(s32, s32, s32, s32, f32);
 extern void func_8160324C(f32 alpha);
@@ -563,7 +563,7 @@ void func_81308078(u8 *arg0, s16 x0, s16 y, s16 x1, s16 y1, F14Mon *arg5) {
     for (i = 0; i < 4; i++) {
         if (sx <= x1 + 0x224 && sx + 0x80 >= x1) {
             if (arg5[i].species != 0) {
-                func_8004D998(sx + 2, y + 2, arg5[i].icon, 0, 1);
+                Icon_Draw(sx + 2, y + 2, arg5[i].icon, 0, 1);
             }
         }
     }
@@ -584,7 +584,7 @@ void func_81308078(u8 *arg0, s16 x0, s16 y, s16 x1, s16 y1, F14Mon *arg5) {
                     Font_SetActive(4, 1);
                     Font_Printf(sx + 0x29, y + 2, arg5[i].name);
                     Font_SetActive(4, -1);
-                    sprintf(buf, "%s %d", func_8004C874(0xD, 0x15), arg5[i].level);
+                    sprintf(buf, "%s %d", Text_GetString(0xD, 0x15), arg5[i].level);
                     Font_Printf(sx + 0x29, y + 0x16, buf);
                 }
             }

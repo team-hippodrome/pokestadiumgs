@@ -4,8 +4,8 @@
 
 
 /* mkdraft:func_82100020 begin */
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D1FC(u8 *);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern s32 Texture_LoadBlock(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 // Both color arguments point at RGBA quads. The quad behind `env` becomes the texture
@@ -14,7 +14,7 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // pairing here is not a transcription error.
 //@src/fragments/20/fragment20_12C460.c
 
-// Draws the texture fetched by func_8004C990 at (x + 8, y + 8) with extent width - 0x10 by
+// Draws the texture fetched by ResourceManager_GetTexture at (x + 8, y + 8) with extent width - 0x10 by
 // height - 0x10, horizontally scaled so the texture's width covers that span. The texture's
 // first u16 is its width; the vertical step stays 1024.
 
@@ -28,7 +28,7 @@ void func_82100020(s32 x, s32 y, s32 width, s32 height, u8 *prim, u8 *env) {
     s32 h;
     f32 scale;
 
-    tex = (u8 *)func_8004C990(44, 0);
+    tex = (u8 *)ResourceManager_GetTexture(44, 0);
     if (tex == NULL) {
         return;
     }
@@ -41,7 +41,7 @@ void func_82100020(s32 x, s32 y, s32 width, s32 height, u8 *prim, u8 *env) {
                        ((Color_RGBA8 *)env)->a);
         gDPSetPrimColor(D_800D0510++, 0, 0, ((Color_RGBA8 *)prim)->r, ((Color_RGBA8 *)prim)->g,
                         ((Color_RGBA8 *)prim)->b, ((Color_RGBA8 *)prim)->a);
-        func_8004D1FC(tex);
+        Texture_LoadBlock(tex);
         step = 1024.0f / scale;
         // FAKE: the unsigned 16U keeps IDO from reusing w and h across the call (diff score
         // 1434 without it).
@@ -51,12 +51,12 @@ void func_82100020(s32 x, s32 y, s32 width, s32 height, u8 *prim, u8 *env) {
 }
 /* mkdraft:func_82100020 end */
 
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D1FC(u8 *);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern s32 Texture_LoadBlock(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 // Close to func_8260B8CC (fragment20); draws resource 75 instead of 81, returns early when
-// func_8004C990 finds no resource, and passes the resource to func_8004D1FC before drawing.
+// ResourceManager_GetTexture finds no resource, and passes the resource to Texture_LoadBlock before drawing.
 // The width is divided as it is loaded; the template's separate `tile_width /= 4` loads the
 // height through a different register (diff score 5).
 void func_82100214(s32 x, s32 y, s32 width, s32 height) {
@@ -64,11 +64,11 @@ void func_82100214(s32 x, s32 y, s32 width, s32 height) {
     s32 tile_width;
     s32 tile_height;
 
-    resource = func_8004C990(75, 0);
+    resource = ResourceManager_GetTexture(75, 0);
     if (resource != 0) {
         tile_width = ((u16 *)resource)[0] / 4;
         tile_height = ((u16 *)resource)[1];
-        func_8004D1FC((u8 *)resource);
+        Texture_LoadBlock((u8 *)resource);
         GfxRect_DrawTextured(x, y, tile_width, tile_height, 0, 0, 1024, 1024, 0);
         GfxRect_DrawTextured(x + tile_width, y, width - tile_width * 2, tile_height,
                              tile_width << 5, 0, 0, 1024, 0);
@@ -145,10 +145,10 @@ void func_821006AC(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_82100764 begin */
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+extern void Texture_Draw(s32, s32, s32, s32, s32);
 
 // Emits the E38 display list, an env colour and a prim colour that share the
-// 255*arg0 alpha, runs func_8004D19C on resource 0x12E, then emits the F50
+// 255*arg0 alpha, runs Texture_Draw on resource 0x12E, then emits the F50
 // list.  The two cursor locals alternate because the retail object keeps the
 // four post-incremented packet cursors in v1/a2/v1/v1; handing `D_800D0510++`
 // straight to each macro colours them v0/v1/v0/v0 (diff score 80).
@@ -167,7 +167,7 @@ s32 func_82100764(f32 arg0) {
     gDPSetEnvColor(pkt1, 0, 255, 255, alpha);
     pkt0 = D_800D0510++;
     gDPSetPrimColor(pkt0, 0, 0, 255, 255, 255, alpha);
-    func_8004D19C(0x191, 0x11D, func_8004C990(0x12E, 0), 0, 0);
+    Texture_Draw(0x191, 0x11D, ResourceManager_GetTexture(0x12E, 0), 0, 0);
     pkt1 = D_800D0510++;
     gSPDisplayList(pkt1, D_80094F50);
 }
@@ -242,12 +242,12 @@ s32 func_82100B2C(s32 a, void *p) {
     return 0;
 }
 
-extern s32 func_8004C874(s32, s32);
+extern s32 Text_GetString(s32, s32);
 extern s32 Font_MeasureTextExtent(u16, s32, s32, void *);
 s32 func_82100B6C(s32 arg0, void *arg1) {
     if (arg0 == 1) {
         if (*(u8 *)arg1 == 4) {
-            s32 value = func_8004C874(0x1C, *(s32 *)((u8 *)*(void **)((u8 *)D_8210418C->unk_04 + 8) + 0x10));
+            s32 value = Text_GetString(0x1C, *(s32 *)((u8 *)*(void **)((u8 *)D_8210418C->unk_04 + 8) + 0x10));
             *(s16 *)((u8 *)arg1 + 0xC) =
                 *(s32 *)((u8 *)arg1 + 0x20) +
                 Font_MeasureTextExtent(*(u16 *)((u8 *)arg1 + 0x24), 0, value, arg1) + 0x1A;
@@ -432,15 +432,15 @@ void func_82101040(void *arg0) {
 
 /* mkdraft:func_82101094 begin */
 extern void main_pool_push_state(s32);
-extern s32 func_8004C09C(s32);
-extern s32 func_8004D690(s32);
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(void *, s32 *);
-extern s32 func_8004C8C0(s32);
+extern s32 ResourceManager_Init(s32);
+extern s32 ResourceManager_LoadImage(s32);
+extern s32 UiScript_Load(s32);
+extern void UiScript_CheckResources(void *, s32 *);
+extern s32 ResourceManager_LoadTextureFile(s32);
 extern s32 func_8004C4B0(s32);
 extern void Font_ClearItemGroups(void *, s32);
 extern s32 Font_SetItemGroups(s32, s32);
-extern s32 func_8004C990(s32, s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
 extern s32 Font_SetItemGroupAsset(s32, s32, s32, s32);
 extern s32 main_pool_get_available(void);
 extern void *MainPool_AllocState(s32, s32);
@@ -475,32 +475,32 @@ void func_82101094(void *arg0, s32 arg1, s32 arg2) {
     s32 padding2;
 
     main_pool_push_state(0x50535253);
-    func_8004C09C(0x107);
+    ResourceManager_Init(0x107);
     *(s32 *)((u8 *)arg0 + 4) = 0;
     *(f32 *)((u8 *)arg0 + 8) = 1.0f;
     *(s32 *)((u8 *)arg0 + 0xC) =
-        func_8004D690(*(s32 *)((u8 *)arg0 + 0x34) != 0 ? 0x15 : 2);
+        ResourceManager_LoadImage(*(s32 *)((u8 *)arg0 + 0x34) != 0 ? 0x15 : 2);
     *(s32 *)((u8 *)arg0 + 0x10) =
-        func_8004DC6C(*(s32 *)((u8 *)arg0 + 0x34) != 0 ? 0x98 : 0x12);
-    func_8004DCFC(*(u8 **)((u8 *)arg0 + 0x10), 0);
-    func_8004C8C0(0x126);
-    func_8004C8C0(0x128);
-    func_8004C8C0(0x127);
-    func_8004C8C0(0x12C);
-    func_8004C8C0(0x12D);
-    func_8004C8C0(0x46);
-    func_8004C8C0(0x02);
-    func_8004C8C0(0x12F);
-    func_8004C8C0(0x130);
-    func_8004C8C0(0x2C);
-    func_8004C8C0(0x4B);
-    func_8004C8C0(0x11C);
-    func_8004C8C0(0x12E);
-    func_8004C8C0(0x130);
+        UiScript_Load(*(s32 *)((u8 *)arg0 + 0x34) != 0 ? 0x98 : 0x12);
+    UiScript_CheckResources(*(u8 **)((u8 *)arg0 + 0x10), 0);
+    ResourceManager_LoadTextureFile(0x126);
+    ResourceManager_LoadTextureFile(0x128);
+    ResourceManager_LoadTextureFile(0x127);
+    ResourceManager_LoadTextureFile(0x12C);
+    ResourceManager_LoadTextureFile(0x12D);
+    ResourceManager_LoadTextureFile(0x46);
+    ResourceManager_LoadTextureFile(0x02);
+    ResourceManager_LoadTextureFile(0x12F);
+    ResourceManager_LoadTextureFile(0x130);
+    ResourceManager_LoadTextureFile(0x2C);
+    ResourceManager_LoadTextureFile(0x4B);
+    ResourceManager_LoadTextureFile(0x11C);
+    ResourceManager_LoadTextureFile(0x12E);
+    ResourceManager_LoadTextureFile(0x130);
     func_8004C4B0(0x1C);
     Font_ClearItemGroups(D_82104210, 1);
     Font_SetItemGroups((s32)D_82104210, 1);
-    Font_SetItemGroupAsset(0, func_8004C990(0x11C, 0), 0, 0);
+    Font_SetItemGroupAsset(0, ResourceManager_GetTexture(0x11C, 0), 0, 0);
     state = MainPool_AllocState(main_pool_get_available(), 0);
     entry = (s32 *)*(s32 *)(D_82103D70 +
                             ((*(s32 *)((u8 *)arg0 + 0x34) << 3) +

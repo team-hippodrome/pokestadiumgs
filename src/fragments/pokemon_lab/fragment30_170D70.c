@@ -87,7 +87,7 @@ void func_881038A0(void) {
     mon[0x21] = mon[0x1D];
     mon[0x22] = 0x7F;
     HAL_Strcpy((s8 *)(mon + 0x34), func_8004B7A4(mon[0]));
-    HAL_Strcpy((s8 *)(mon + 0x40), func_8004C874(0x1E, 0x1A));
+    HAL_Strcpy((s8 *)(mon + 0x40), Text_GetString(0x1E, 0x1A));
     func_80060D70(mon + 0x4C, mon + 0x40);
     func_800619E8(mon);
     func_80061F44(mon);
@@ -350,7 +350,7 @@ void func_88104214(void)
     if (*(u8 *)((u8 *)D_88104EA0 + 0x16C) != 0) {
         Font_ResetDrawState();
         Font_SetActive(8, 1);
-        func_80049064(0xA9, 0xC1, 1, func_8004C874(0x1E, 0x1B));
+        func_80049064(0xA9, 0xC1, 1, Text_GetString(0x1E, 0x1B));
         Font_DrawQueuedItems();
         return;
     }
@@ -366,10 +366,10 @@ void func_88104214(void)
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_88002BA0(0xFF, 0xFF, 0xFF);
-    func_8004D334(0xEF, 0);
+    TextureFont_Begin(0xEF, 0);
     if (*(s32 *)((u8 *)D_88104EA0 + 0x164) == 0 && func_8800005C() == 0) {
-        func_8004D40C(2);
-        func_8004D5B8(Font_MeasureString(8, 1, *(s32 *)((u8 *)D_88104EA0 + 0x54)) + 0x50,
+        TextureFont_SetSpacing(2);
+        TextureFont_Printf(Font_MeasureString(8, 1, *(s32 *)((u8 *)D_88104EA0 + 0x54)) + 0x50,
             0xC9, 0, (const char *)D_88104E70, D_88A01C34->count, D_88A01C34->unk_14);
     }
     switch (*(s16 *)((u8 *)D_88104EA0 + 0x44)) {
@@ -396,12 +396,12 @@ void func_88104214(void)
     }
     Font_SetActive(8, 1);
     if (*(s32 *)((u8 *)D_88104EA0 + 0x164) != 0) {
-        var = Text_CountLines(func_8004C874(0x1E, 0x19));
+        var = Text_CountLines(Text_GetString(0x1E, 0x19));
         var = var * 0x1A - 6;
         Font_SetLineHeight(0x1A);
         func_8004C54C(0x19, func_8004B7A4(*(u8 *)((u8 *)D_88104EA0 + 0xA3)));
         func_8004C54C(0x4B, ((s32 *)((u8 *)D_88104EA0 + 0x54))[*(s16 *)((u8 *)D_88104EA0 + 0x44)]);
-        func_80049064(0xA9, 0xCB - (var >> 1), 1, func_8004C8A0(sp48, 0x100, 0x1E, 0x19));
+        func_80049064(0xA9, 0xCB - (var >> 1), 1, Text_FormatString(sp48, 0x100, 0x1E, 0x19));
     } else {
         Font_SetLineHeight(0x1A);
         Font_DrawString(D_8800687C, 0x4A, 0x81, (u8 *)D_88104EA0 + 0x62, 1);
@@ -539,10 +539,10 @@ s32 func_88104730(u8 arg0) {
     *(void **)((u8 *)D_88104EA0 + 4) = &D_8800ED50[func_88004804((u8 *)D_88104EA0 + 8, 1, 0x11E, 0x70, 0, 3, 0xFF, 0xFF, 0xFF, D_88000E4C, D_88000E4C, D_88000E4C, D_88000E4C, 0, 0)];
     D_880068B4 = 0;
     func_8004C54C(0x19, func_8004B7A4(arg0));
-    func_8004C8A0((u8 *)D_88104EA0 + 0x62, 0x40, 0x1E, 0x15);
+    Text_FormatString((u8 *)D_88104EA0 + 0x62, 0x40, 0x1E, 0x15);
     j = 0;
     for (; j < 3; j++) {
-        *(s32 *)((u8 *)D_88104EA0 + 0x54 + j * 4) = func_8004C874(0x1E, j + 0x16);
+        *(s32 *)((u8 *)D_88104EA0 + 0x54 + j * 4) = Text_GetString(0x1E, j + 0x16);
     }
     if (func_8800005C() != 0) {
         *(u16 *)((u8 *)D_88104EA0 + 0x60) = Font_MeasureString(8, 1, *(void **)((u8 *)D_88104EA0 + 0x5C));

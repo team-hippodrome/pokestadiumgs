@@ -249,7 +249,7 @@ void func_882027F0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
     // Stack slots follow the target with locals declared in this order: named slots
     // fill downward from 0x47, and the first free word after sp2C is 0x24 (0x28 stays
     // a hole). Declaring any further local takes 0x24 and moves the sp46 spill (the
-    // func_80062D5C result across the else-branch func_8004C874 call) to 0x20.
+    // func_80062D5C result across the else-branch Text_GetString call) to 0x20.
     u8 sp47;
     u8 sp46;
     s8 sp45;
@@ -265,16 +265,16 @@ void func_882027F0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
     if (sp47 != 0) {
         sp46 = func_80062D5C(sp47);
         sp45 = func_80062D98(sp47);
-        sp30 = (s32) func_8004C874(0x1F, 0xB);
+        sp30 = (s32) Text_GetString(0x1F, 0xB);
         sp37 = func_80062E10(sp47);
         Font_PrintfAligned(arg5, arg1, 0, "%s%d", sp30, sp37);
         if ((sp46 == 0) || (sp46 == 1)) {
-            sp2C = (s32) func_8004C874(0x1F, 0xC);
-            Font_PrintfAligned(arg3, arg2, 0, "%s%s", sp2C, func_8004C874(0x1F, 0xE));
+            sp2C = (s32) Text_GetString(0x1F, 0xC);
+            Font_PrintfAligned(arg3, arg2, 0, "%s%s", sp2C, Text_GetString(0x1F, 0xE));
         } else {
-            Font_PrintfAligned(arg3, arg2, 0, "%s%d", func_8004C874(0x1F, 0xC), sp46);
+            Font_PrintfAligned(arg3, arg2, 0, "%s%d", Text_GetString(0x1F, 0xC), sp46);
         }
-        sp30 = (s32) func_8004C874(0x1F, 0xD);
+        sp30 = (s32) Text_GetString(0x1F, 0xD);
         sp37 = func_80062DD4(sp47);
         // Both rounding operands are named f32 locals. uopt commutes add.s only when
         // one side is an interior expression node; with two leaves source order decides,
@@ -294,7 +294,7 @@ void func_882027F0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
     }
     // The mode select stays inline: naming it would take a stack slot and make the tail
     // call result spill instead of staying in $v0 for the beqz/or pair.
-    sp30 = (s32) func_8004C874(func_88A008CC(arg0) != 0 ? 0xB : 9, *arg0 - 1);
+    sp30 = (s32) Text_GetString(func_88A008CC(arg0) != 0 ? 0xB : 9, *arg0 - 1);
     if (sp30 != 0) {
         Font_DrawString((u8 *) D_8800687C, arg3, arg1, (const char *) sp30, 1);
     }

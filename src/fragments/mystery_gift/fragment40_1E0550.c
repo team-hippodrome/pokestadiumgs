@@ -18,7 +18,7 @@ void func_88B043B8(u8 arg0) {
 }
 
 void *func_88B043EC(u8 arg0) {
-    return func_8004C874(0x3C, D_88B05CF8[arg0]);
+    return Text_GetString(0x3C, D_88B05CF8[arg0]);
 }
 
 void *func_88B04420(u16 arg0) {
@@ -486,7 +486,7 @@ extern void GbSave_RequirePakPresent(s8 arg0);
 // D_88B0636C, then sound command 3 is sent. Otherwise, when arg3 != 0, func_81C00740
 // writes the receive and select reward ids to D_88B05F6C/D_88B05F6E
 // (@{src/fragments/mystery_gift_support/fragment88_code.c}), func_88B04420 resolves both through the
-// id-to-pointer lookups (func_800635E0 / func_8004C874), func_88B05494 records the
+// id-to-pointer lookups (func_800635E0 / Text_GetString), func_88B05494 records the
 // select id, and func_88B052B0 merges arg0 into the 20-byte entry list at D_88B05F82;
 // arg1 appends arg0 to D_88B0636C before that. A nonzero GbSave_CommitAll result is the
 // return value and is recorded in D_88B05F68; arg3 == 0 calls GbSave_RequirePakPresent

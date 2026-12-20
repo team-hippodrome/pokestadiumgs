@@ -51,49 +51,49 @@ void func_818006FC(s32 arg0, s32 arg1, s32 arg2, f32 alpha, s16 arg4, s16 arg5) 
     }
 }
 
-s32 func_8004C990(s32, s32);
+s32 ResourceManager_GetTexture(s32, s32);
 
 s32 func_818008E4(s32 arg0) {
     switch (arg0) {
     case 7:
-        return func_8004C990(0x14C, 0);
+        return ResourceManager_GetTexture(0x14C, 0);
     case 26:
-        return func_8004C990(0x14C, 1);
+        return ResourceManager_GetTexture(0x14C, 1);
     case 23:
-        return func_8004C990(0x14C, 2);
+        return ResourceManager_GetTexture(0x14C, 2);
     case 27:
-        return func_8004C990(0x14C, 4);
+        return ResourceManager_GetTexture(0x14C, 4);
     case 1:
-        return func_8004C990(0x14C, 5);
+        return ResourceManager_GetTexture(0x14C, 5);
     case 20:
-        return func_8004C990(0x14C, 6);
+        return ResourceManager_GetTexture(0x14C, 6);
     case 2:
     case 6:
-        return func_8004C990(0x14C, 7);
+        return ResourceManager_GetTexture(0x14C, 7);
     case 8:
-        return func_8004C990(0x14C, 8);
+        return ResourceManager_GetTexture(0x14C, 8);
     case 22:
-        return func_8004C990(0x14C, 9);
+        return ResourceManager_GetTexture(0x14C, 9);
     case 4:
-        return func_8004C990(0x14C, 10);
+        return ResourceManager_GetTexture(0x14C, 10);
     case 25:
-        return func_8004C990(0x14C, 11);
+        return ResourceManager_GetTexture(0x14C, 11);
     case 0:
-        return func_8004C990(0x14C, 12);
+        return ResourceManager_GetTexture(0x14C, 12);
     case 3:
-        return func_8004C990(0x14C, 13);
+        return ResourceManager_GetTexture(0x14C, 13);
     case 24:
-        return func_8004C990(0x14C, 14);
+        return ResourceManager_GetTexture(0x14C, 14);
     case 5:
-        return func_8004C990(0x14C, 15);
+        return ResourceManager_GetTexture(0x14C, 15);
     case 9:
-        return func_8004C990(0x14C, 16);
+        return ResourceManager_GetTexture(0x14C, 16);
     case 21:
-        return func_8004C990(0x14C, 17);
+        return ResourceManager_GetTexture(0x14C, 17);
     case 19:
-        return func_8004C990(0x14C, 3);
+        return ResourceManager_GetTexture(0x14C, 3);
     default:
-        return func_8004C990(0x14C, 12);
+        return ResourceManager_GetTexture(0x14C, 12);
     }
 }
 
@@ -123,7 +123,7 @@ extern void func_81800020(f32, f32, f32, f32, s16, s16, f32, f32);
 void func_81800C18(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 i;
 
-    func_8004D1FC(func_8004C990(0xEF, 0));
+    Texture_LoadBlock(ResourceManager_GetTexture(0xEF, 0));
     for (i = 0; i < arg2; i++) {
         func_81800020((f32)(arg0 + (arg2 - 1 - i) * 9), (f32)arg1, 8.0f, 14.0f, (arg3 % 10) * 8, 0, 1.0f, 1.0f);
         arg3 /= 10;
@@ -131,7 +131,7 @@ void func_81800C18(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void func_81800D70(s32 arg0, s32 arg1) {
-    func_8004D1FC(func_8004C990(0xEF, 0));
+    Texture_LoadBlock(ResourceManager_GetTexture(0xEF, 0));
     func_81800020((f32) arg0, (f32) arg1, 8.0f, 14.0f, 0x50, 0, 1.0f, 1.0f);
 }
 
@@ -223,8 +223,8 @@ void func_81800E38(s16 x, s16 y, u16 w, u16 h, u16 imgw, u16 imgh, u8 *img, s32 
 }
 
 /* mkdraft:func_818011EC begin */
-extern s32 func_8004CA10(u16 *);
-extern s32 func_8004CA24(u16 *);
+extern s32 Texture_GetWidth(u16 *);
+extern s32 Texture_GetHeight(u16 *);
 
 void func_818011EC(s16 arg0, s16 arg1, u16 arg2, u16 arg3, void *arg4) {
     s32 sp44;
@@ -233,22 +233,22 @@ void func_818011EC(s16 arg0, s16 arg1, u16 arg2, u16 arg3, void *arg4) {
     s32 sp24 = 1;
     u8 *sp34;
 
-    sp44 = func_8004CA10((u16 *)arg4);
-    sp40 = func_8004CA24((u16 *)arg4);
-    sp34 = func_8004CA60((u8 *)arg4);
-    sp3C = func_8004CA38((u8 *)arg4);
-    func_81800E38(arg0, arg1, arg2, arg3, sp44, sp40, sp34, sp3C, func_8004CA4C((u8 *)arg4), sp24);
+    sp44 = Texture_GetWidth((u16 *)arg4);
+    sp40 = Texture_GetHeight((u16 *)arg4);
+    sp34 = Texture_GetData((u8 *)arg4);
+    sp3C = Texture_GetFormat((u8 *)arg4);
+    func_81800E38(arg0, arg1, arg2, arg3, sp44, sp40, sp34, sp3C, Texture_GetSize((u8 *)arg4), sp24);
 }
 /* mkdraft:func_818011EC end */
 
-extern s32 func_8004CA10(u16 *);
-extern s32 func_8004CA24(u16 *);
+extern s32 Texture_GetWidth(u16 *);
+extern s32 Texture_GetHeight(u16 *);
 s32 func_8180128C(u8 *arg0) {
     s32 scale;
     s32 value;
 
     scale = 8;
-    switch (func_8004CA4C(arg0)) {
+    switch (Texture_GetSize(arg0)) {
     case 0:
         scale = 4;
         break;
@@ -261,8 +261,8 @@ s32 func_8180128C(u8 *arg0) {
         scale = 0x20;
         break;
     }
-    value = func_8004CA10((u16 *)arg0);
-    return func_8004CA24((u16 *)arg0) * scale * value;
+    value = Texture_GetWidth((u16 *)arg0);
+    return Texture_GetHeight((u16 *)arg0) * scale * value;
 }
 
 extern s32 StageContext_GetFadeMode(void);

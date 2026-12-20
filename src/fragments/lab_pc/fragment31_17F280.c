@@ -90,14 +90,14 @@ void func_8820C258(void) {
     func_8004C4B0(0x21);
     func_8004C4B0(9);
     func_8004C4B0(11);
-    func_8004C8C0(28);
-    D_882345D0 = func_8004C990(28, 0);
+    ResourceManager_LoadTextureFile(28);
+    D_882345D0 = ResourceManager_GetTexture(28, 0);
     if (func_800606F4(D_88006868)) {
         D_88234710->unk_C4 = 20;
     } else {
         D_88234710->unk_C4 = 19;
     }
-    func_8004C8C0(D_88234710->unk_C4);
+    ResourceManager_LoadTextureFile(D_88234710->unk_C4);
     func_88A00D0C(pool);
     *(u8*)D_88234710 = 0;
     D_88234710->unk_04 = 1;
@@ -122,7 +122,7 @@ void func_8820C258(void) {
         136, 112, 154, 112, 154, 344, 174, 344, 447, 112,
         465, 112, 465, 344, 485, 344, 5, 34, func_8820C000);
     func_8004C54C(21, (s32)&D_8800686D);
-    func_8004C8A0((u8*)D_88234710 + 0x6C, 64, 33, 19);
+    Text_FormatString((u8*)D_88234710 + 0x6C, 64, 33, 19);
     func_88005B60(0, D_88000E4C, D_88000E4C, D_88000E4C);
 }
 
@@ -348,7 +348,7 @@ extern u8 func_88A01074(u8, u8, s32);
 #define IDLE_A() (ST_S16(0x14) == 0 && ST_S32(0x18) == 0 && ST_S16(0x36) == 0)
 #define IDLE_B() (ST_S16(0x40) == 0 && ST_S32(0x44) == 0 && ST_S16(0x62) == 0)
 #define REC(slot) ((u8 *)&((F31SelectionState *)D_88234710)->records[slot])
-#define ERR(n) do { func_88206508(func_8004C874(0x21, (n)), ST + 0xAC); } while (0)
+#define ERR(n) do { func_88206508(Text_GetString(0x21, (n)), ST + 0xAC); } while (0)
 #define SLOT ST_U8(0)
 
 void func_8820CF8C(void) {
@@ -749,8 +749,8 @@ void func_8820E6A4(void) {
 
     if (D_8800EF58 == 0 && func_8800005C() == 0 && ((F31SelectionState*)D_88234710)->list[((F31SelectionState*)D_88234710)->slot] == 0 && func_88A007BC(((F31SelectionState*)D_88234710)->list[((F31SelectionState*)D_88234710)->slot]) != 0) {
         category = func_8820E580();
-        texture = (u8*)(u32)func_8004C990(D_88234710->unk_C4, 0);
-        func_8004D1FC((u8*)texture);
+        texture = (u8*)(u32)ResourceManager_GetTexture(D_88234710->unk_C4, 0);
+        Texture_LoadBlock((u8*)texture);
         gDPPipeSync(D_800D0510++);
         if (category == 0) {
             gDPSetEnvColor(D_800D0510++, 40, 130, 255, 255);
@@ -771,14 +771,14 @@ void func_8820E6A4(void) {
         } else {
             gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255);
         }
-        func_8004D19C(70, 392, func_8004C990(D_88234710->unk_C4, 1), 0, 0);
+        Texture_Draw(70, 392, ResourceManager_GetTexture(D_88234710->unk_C4, 1), 0, 0);
         gDPPipeSync(D_800D0510++);
         if (category == 1) {
             gDPSetEnvColor(D_800D0510++, 100, 255, 100, 255);
         } else {
             gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255);
         }
-        func_8004D19C(74, 409, func_8004C990(D_88234710->unk_C4, 2), 0, 0);
+        Texture_Draw(74, 409, ResourceManager_GetTexture(D_88234710->unk_C4, 2), 0, 0);
     }
 }
 
@@ -805,7 +805,7 @@ void func_8820E9BC(void) {
             break;
         }
         Font_SetActive(4, 1);
-        Font_DrawString(D_8800687C, 111, 402, func_8004C874(0x21, category + 0x20), 1);
+        Font_DrawString(D_8800687C, 111, 402, Text_GetString(0x21, category + 0x20), 1);
     }
 }
 
@@ -1236,7 +1236,7 @@ void func_8820FC78(u8 slot) {
         limit = func_80053230(0x12);
         break;
     }
-    func_8004D5B8(x, 341, 2, "%d/%d",
+    TextureFont_Printf(x, 341, 2, "%d/%d",
                  func_88A007BC(*(s32*)((u8*)D_88234710 + slot * 4 + 12)), limit);
 }
 
@@ -1245,15 +1245,15 @@ void func_8820FD58(void) { func_8820FC78(0); func_8820FC78(1); }
 
 void func_8820FD80(void) {
     Font_SetActive(4, 2);
-    func_80049064(0x140, 0x1A4, 1, func_8004C874(0x21, 0x1F));
+    func_80049064(0x140, 0x1A4, 1, Text_GetString(0x21, 0x1F));
     Font_SetActive(0x10, 2);
-    func_80049064(0x140, 0x183, 1, func_8004C874(0x21, (D_88234710->unk_08)));
+    func_80049064(0x140, 0x183, 1, Text_GetString(0x21, (D_88234710->unk_08)));
 }
 
 
 
 
-extern s32 func_8004CA10(u8 *);
+extern s32 Texture_GetWidth(u8 *);
 extern void func_88002C2C(u8, u8, u8);
 extern void func_88206714(u8 *, u8);
 extern void func_88207D14(s32);
@@ -1271,11 +1271,11 @@ void func_8820FDF8(void) {
     if (D_880068B8 == 0) {
         if (D_88234714 != 0) {
             gSPDisplayList(D_800D0510++, D_80094E38);
-            func_8004D1FC(D_8800ECC4);
+            Texture_LoadBlock(D_8800ECC4);
             func_88002C2C(0xDC, 0xDC, 0xB4);
             GfxRect_DrawTextured(0x31, 0x17A, 0x21C, 0x3F, 0, 0,
-                                 (s32)(1024.0f * (f32)func_8004CA10(D_8800ECC4) / 540.0f +
-                                       (((f32)func_8004CA10(D_8800ECC4) * 1024.0f / 540.0f > 0.0f) ? 0.5f : -0.5f)),
+                                 (s32)(1024.0f * (f32)Texture_GetWidth(D_8800ECC4) / 540.0f +
+                                       (((f32)Texture_GetWidth(D_8800ECC4) * 1024.0f / 540.0f > 0.0f) ? 0.5f : -0.5f)),
                                  0, 0);
             gSPDisplayList(D_800D0510++, D_80094F50);
             Font_ResetDrawState();
@@ -1321,7 +1321,7 @@ void func_8820FDF8(void) {
             func_88000808(D_8800686C, (s16)x, 0x50, 1, 0x200000);
             break;
         default:
-            func_8004D19C(x, 0x50, D_882345C8, 1, 0x200000);
+            Texture_Draw(x, 0x50, D_882345C8, 1, 0x200000);
             break;
         }
     }
@@ -1333,16 +1333,16 @@ void func_8820FDF8(void) {
     for (i = 0; i < 2; i++) {
         switch (*(s32 *)((u8 *)D_88234710 + j * 4 + 0xC)) {
             case 0:
-                str = (u8 *)func_8004C874(0x21, func_8800005C() ? 0x11 : 0x12);
+                str = (u8 *)Text_GetString(0x21, func_8800005C() ? 0x11 : 0x12);
                 break;
             case 1:
                 str = (u8 *)D_88234710 + 0x6C;
                 break;
             case 2:
-                str = (u8 *)func_8004C874(0x21, 0x14);
+                str = (u8 *)Text_GetString(0x21, 0x14);
                 break;
             case 3:
-                str = (u8 *)func_8004C874(0x21, 0x15);
+                str = (u8 *)Text_GetString(0x21, 0x15);
                 break;
         }
         switch (i) {

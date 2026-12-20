@@ -113,7 +113,7 @@ void func_8AF1DCD4(void) {
     if (D_8AF27934 == 1) {
         func_8AF1DB40();
     }
-    res = func_8004C874(0x3B, D_8AF37798 + 0x12);
+    res = Text_GetString(0x3B, D_8AF37798 + 0x12);
     func_8004C54C(0x3D, res);
     ((Node8AF1DCD4 *)n2)->f32 = 0xC4;
     res = func_8AF01718(*(void **)&D_8AF2BA90, D_8AF37798);

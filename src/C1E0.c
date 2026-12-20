@@ -2267,7 +2267,7 @@ void func_80049D20(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8004C860.s")
 
-#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8004C874.s")
+#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/Text_GetString.s")
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8004C888.s")
 

@@ -268,14 +268,14 @@ void func_82901510(u8 *arg0) {
     func_82900C40(D_8291889C);
 }
 
-extern s32 func_8004C990(s32, s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
 extern void func_829000F8(u8, u8, u8, u8);
 extern void func_82900AFC(s16, s16, u16, u16, s32);
 extern void func_82900254(s16, s16, u16, u16, s16, s16, s16, s16);
 void func_82901554(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 var_v0;
 
-    var_v0 = func_8004C990(344, 0);
+    var_v0 = ResourceManager_GetTexture(344, 0);
     func_829000A0();
     gDPSetCombineLERP(D_800D0510++, 0, 0, 0, PRIMITIVE, 0, 0, 0, TEXEL0,
                      0, 0, 0, PRIMITIVE, 0, 0, 0, TEXEL0);
@@ -342,7 +342,7 @@ void func_82901A6C(void) {
 }
 
 /* mkdraft:func_82901AE0 begin */
-extern void *func_8004C874(s32 arg0, s32 arg1);
+extern void *Text_GetString(s32 arg0, s32 arg1);
 extern s32 Font_MeasureTextExtent(s32 font, s32 flags, const char *format, ...);
 extern void Font_ResetDrawState(void);
 extern void Font_SetActive(s32 a0, s32 a1);
@@ -359,7 +359,7 @@ void func_82901AE0(void) {
     s32 width;
 
     if (func_800061EC() == 0) {
-        text = func_8004C874(22, 0);
+        text = Text_GetString(22, 0);
         width = Font_MeasureTextExtent(16, 0, text);
         pos = *scroll;
         saved_width = width;
@@ -747,10 +747,10 @@ s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_80008514(s32);                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
 M2C_UNK Font_Init(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
+M2C_UNK ResourceManager_Init(M2C_UNK);                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
 M2C_UNK func_8004C4B0(M2C_UNK);                     /* extern */
-M2C_UNK func_8004C8C0(M2C_UNK);                     /* extern */
+M2C_UNK ResourceManager_LoadTextureFile(M2C_UNK);                     /* extern */
 M2C_UNK func_8290277C();                            /* extern */
 M2C_UNK func_82902920();                            /* extern */
 M2C_UNK main_pool_pop_state(M2C_UNK);               /* extern */
@@ -765,9 +765,9 @@ s32 func_82902808(s32 arg0, M2C_UNK arg1) {
     main_pool_push_state(0x4F50454E);
     Gfx_InitDisplayListBuffers(0x14000, 0);
     sp24 = func_800082E0(1, 0, 2, 1, 2, 1);
-    func_8004C09C(3);
+    ResourceManager_Init(3);
     func_8004C4B0(0x16);
-    func_8004C8C0(0x158);
+    ResourceManager_LoadTextureFile(0x158);
     func_82902920();
     Font_Init(0x10, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);

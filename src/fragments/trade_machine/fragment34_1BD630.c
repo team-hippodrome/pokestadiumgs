@@ -119,7 +119,7 @@ M2C_UNK func_80049064(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK Font_SetActive(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK Font_ResetDrawState();                            /* extern */
 M2C_UNK Font_DrawQueuedItems();                            /* extern */
-s32 func_8004C874(M2C_UNK, M2C_UNK);                /* extern */
+s32 Text_GetString(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_88004180();                            /* extern */
 M2C_UNK func_8850C998();                            /* extern */
 
@@ -130,7 +130,7 @@ void func_88500494(void) {
         if (D_8850D670 == 1) {
             Font_ResetDrawState();
             Font_SetActive(0x10, 2);
-            func_80049064(0x140, 0x168, 1, func_8004C874(0x34, 0));
+            func_80049064(0x140, 0x168, 1, Text_GetString(0x34, 0));
             Font_DrawQueuedItems();
         }
     }
@@ -295,8 +295,8 @@ s32 func_80041C98(s32);          /* extern */
 s32 Font_ClearItemGroups(s32 *, s32);   /* extern */
 s32 Font_SetItemGroups(s32 *, s32);   /* extern */
 s32 func_8004C4B0(s32);          /* extern */
-s32 func_8004C8C0(s32);          /* extern */
-s32 func_8004C990(s32, s32);     /* extern */
+s32 ResourceManager_LoadTextureFile(s32);          /* extern */
+s32 ResourceManager_GetTexture(s32, s32);     /* extern */
 s32 func_88004014(void);         /* extern */
 s32 func_88504A54(void);         /* extern */
 s32 func_8850C948(void);         /* extern */
@@ -309,37 +309,37 @@ s32 func_8850C948(void);         /* extern */
 
 
 s32 func_885009D0(void) {
-    func_8004C8C0(0xEF);
-    func_8004C8C0(0x1B);
-    func_8004C8C0(0x79);
-    func_8004C8C0(0x38);
-    func_8004C8C0(0x10);
-    D_8800ECC0 = func_8004C990(0x10, 1);
-    D_8800ECC8 = func_8004C990(0x10, 0);
-    func_8004C8C0(0x11);
-    D_8800ECC4 = func_8004C990(0x11, 0);
-    func_8004C8C0(0x32);
-    D_8800ECCC = func_8004C990(0x32, 0);
-    D_8800ECD0 = func_8004C990(0x32, 1);
-    func_8004C8C0(0x33);
-    D_8800ECE0 = func_8004C990(0x33, 6);
-    D_8800ECE4 = func_8004C990(0x33, 3);
-    D_8800ECE8 = func_8004C990(0x33, 4);
-    D_8800ECEC = func_8004C990(0x33, 5);
-    func_8004C8C0(0xBF);
-    D_8800ECF4 = func_8004C990(0xBF, 5);
-    D_8800ECF8 = (u8 *)func_8004C990(0xBF, 4);
+    ResourceManager_LoadTextureFile(0xEF);
+    ResourceManager_LoadTextureFile(0x1B);
+    ResourceManager_LoadTextureFile(0x79);
+    ResourceManager_LoadTextureFile(0x38);
+    ResourceManager_LoadTextureFile(0x10);
+    D_8800ECC0 = ResourceManager_GetTexture(0x10, 1);
+    D_8800ECC8 = ResourceManager_GetTexture(0x10, 0);
+    ResourceManager_LoadTextureFile(0x11);
+    D_8800ECC4 = ResourceManager_GetTexture(0x11, 0);
+    ResourceManager_LoadTextureFile(0x32);
+    D_8800ECCC = ResourceManager_GetTexture(0x32, 0);
+    D_8800ECD0 = ResourceManager_GetTexture(0x32, 1);
+    ResourceManager_LoadTextureFile(0x33);
+    D_8800ECE0 = ResourceManager_GetTexture(0x33, 6);
+    D_8800ECE4 = ResourceManager_GetTexture(0x33, 3);
+    D_8800ECE8 = ResourceManager_GetTexture(0x33, 4);
+    D_8800ECEC = ResourceManager_GetTexture(0x33, 5);
+    ResourceManager_LoadTextureFile(0xBF);
+    D_8800ECF4 = ResourceManager_GetTexture(0xBF, 5);
+    D_8800ECF8 = (u8 *)ResourceManager_GetTexture(0xBF, 4);
     Font_ClearItemGroups((s32 *)&D_8800ED08, 1);
     Font_SetItemGroups((s32 *)&D_8800ED08, 1);
-    func_8004C8C0(0x147);
-    func_8004C8C0(0x148);
-    func_8004C8C0(0x146);
-    func_8004C8C0(0x14A);
-    func_8004C8C0(0x149);
-    func_8004C8C0(0x145);
-    func_8004C8C0(0x144);
-    func_8004C8C0(0x39);
-    func_8004C8C0(0x104);
+    ResourceManager_LoadTextureFile(0x147);
+    ResourceManager_LoadTextureFile(0x148);
+    ResourceManager_LoadTextureFile(0x146);
+    ResourceManager_LoadTextureFile(0x14A);
+    ResourceManager_LoadTextureFile(0x149);
+    ResourceManager_LoadTextureFile(0x145);
+    ResourceManager_LoadTextureFile(0x144);
+    ResourceManager_LoadTextureFile(0x39);
+    ResourceManager_LoadTextureFile(0x104);
     func_8004C4B0(0x34);
     func_8004C4B0(0x27);
     func_8004C4B0(0xD);
@@ -385,7 +385,7 @@ M2C_UNK func_80008574();                            /* extern */
 M2C_UNK func_800086A4(M2C_UNK);                     /* extern */
 s32 Font_Init(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_80047610();                            /* extern */
-M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
+M2C_UNK ResourceManager_Init(M2C_UNK);                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
 M2C_UNK func_8850089C();                            /* extern */
 M2C_UNK func_885009D0();                            /* extern */
@@ -399,7 +399,7 @@ s32 func_88500C10(s32 arg0, M2C_UNK arg1) {
     main_pool_push_state(0x504D4558);
     Gfx_InitDisplayListBuffers(0x14000, 0);
     sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
-    func_8004C09C(0xB);
+    ResourceManager_Init(0xB);
     D_8800687C = Font_Init(0x1C, 0);
     Font_EnableLineBreak();
     func_885009D0();

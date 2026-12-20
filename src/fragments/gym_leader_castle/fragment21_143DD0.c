@@ -222,7 +222,7 @@ s32 func_825043AC(s32 arg0, s32 arg1) {
     s32 state = 0;
     s32 result;
 
-    func_8004C09C(0x147);
+    ResourceManager_Init(0x147);
     func_8004C4B0(0x31);
     func_8004C4B0(0x29);
     func_8004C4B0(0x2A);

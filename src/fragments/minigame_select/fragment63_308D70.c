@@ -94,7 +94,7 @@ void func_87E055B0(void) {
     }
 }
 
-extern u8 *func_8004CA60(u8 *);
+extern u8 *Texture_GetData(u8 *);
 extern void GeoRender_ApplyMaterialState();
 void func_87E05874(s32 arg0, s32 arg1) {
     S1_unk_D_86002F58_004_000 *context;
@@ -106,7 +106,7 @@ void func_87E05874(s32 arg0, s32 arg1) {
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
         gSPSegment(D_800D0510++, 0xF,
-                   func_8004CA60(*(u8 **)((u8 *)temp_v0 + 0xC)));
+                   Texture_GetData(*(u8 **)((u8 *)temp_v0 + 0xC)));
         gSPDisplayList(D_800D0510++, *(void **)((u8 *)temp_v0 + 0x10));
         GeoRender_ApplyMaterialState();
     }
@@ -337,7 +337,7 @@ void func_87E06100(void *arg0) {
                 } else {
                     var_a1 = 1;
                 }
-                *(s32 *)(temp_s2 + 0xC) = func_8004C990(0x1B2, var_a1);
+                *(s32 *)(temp_s2 + 0xC) = ResourceManager_GetTexture(0x1B2, var_a1);
                 break;
             case 1:
                 *(void **)(temp_s2 + 8) = var_s6;
@@ -466,7 +466,7 @@ void func_87E0664C(arg0) {
     for (i = 0, var_s0 = (u8 *)arg0 + 0xE8; i != 0xC; i++, var_s0 += 8) {
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, 100, 60, 0, *(u8 *)(var_s0 + 4));
-        func_8004D19C(9, 3, *(s32 *)var_s0, 0, 0);
+        Texture_Draw(9, 3, *(s32 *)var_s0, 0, 0);
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
@@ -487,27 +487,27 @@ void func_87E06808(s32 arg0) {
         GfxImage_FillCurrent(&D_800D0510, 0xFFFE);
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0);
-        func_8004D19C(0, 0, func_8004C990(0x172, func_87E067F0(var_s2, *(s32 *)(var_s1 + 0x88))), 0, 0);
+        Texture_Draw(0, 0, ResourceManager_GetTexture(0x172, func_87E067F0(var_s2, *(s32 *)(var_s1 + 0x88))), 0, 0);
     }
 }
 
 void func_87E06908(s32 arg0) {
-    func_8004C8C0(0x18B);
-    func_8004C8C0(0x177);
-    func_8004C8C0(0x176);
-    func_8004C8C0(0x17F);
-    func_8004C8C0(0x184);
-    func_8004C8C0(0x193);
-    func_8004C8C0(0x18C);
-    func_8004C8C0(0x190);
-    func_8004C8C0(0x195);
-    func_8004C8C0(0x198);
-    func_8004C8C0(0x19B);
-    func_8004C8C0(0x1A1);
-    func_8004C8C0(0x172);
-    func_8004C8C0(0x1BF);
-    func_8004C8C0(0x169);
-    func_8004C8C0(0x1B2);
+    ResourceManager_LoadTextureFile(0x18B);
+    ResourceManager_LoadTextureFile(0x177);
+    ResourceManager_LoadTextureFile(0x176);
+    ResourceManager_LoadTextureFile(0x17F);
+    ResourceManager_LoadTextureFile(0x184);
+    ResourceManager_LoadTextureFile(0x193);
+    ResourceManager_LoadTextureFile(0x18C);
+    ResourceManager_LoadTextureFile(0x190);
+    ResourceManager_LoadTextureFile(0x195);
+    ResourceManager_LoadTextureFile(0x198);
+    ResourceManager_LoadTextureFile(0x19B);
+    ResourceManager_LoadTextureFile(0x1A1);
+    ResourceManager_LoadTextureFile(0x172);
+    ResourceManager_LoadTextureFile(0x1BF);
+    ResourceManager_LoadTextureFile(0x169);
+    ResourceManager_LoadTextureFile(0x1B2);
 }
 
 /* mkdraft:func_87E069A4 begin */
@@ -538,18 +538,18 @@ void func_87E069A4(u8 *arg0) {
         var_v0 += 0x20;
         *(u8 *)(var_v0 + 0xCC) = 0;
     } while (var_v1 != 0xC);
-    *(s32 *)((u8 *)arg0 + 0xE8) = func_8004C990(0x18B, 0);
-    *(s32 *)((u8 *)arg0 + 0xF0) = func_8004C990(0x190, 0);
-    *(s32 *)((u8 *)arg0 + 0xF8) = func_8004C990(0x18C, 0);
-    *(s32 *)((u8 *)arg0 + 0x100) = func_8004C990(0x195, 0);
-    *(s32 *)((u8 *)arg0 + 0x108) = func_8004C990(0x176, 0);
-    *(s32 *)((u8 *)arg0 + 0x110) = func_8004C990(0x198, 0);
-    *(s32 *)((u8 *)arg0 + 0x118) = func_8004C990(0x17F, 0);
-    *(s32 *)((u8 *)arg0 + 0x120) = func_8004C990(0x19B, 0);
-    *(s32 *)((u8 *)arg0 + 0x128) = func_8004C990(0x1A1, 0);
-    *(s32 *)((u8 *)arg0 + 0x130) = func_8004C990(0x177, 0);
-    *(s32 *)((u8 *)arg0 + 0x138) = func_8004C990(0x193, 0);
-    *(s32 *)((u8 *)arg0 + 0x140) = func_8004C990(0x184, 0);
+    *(s32 *)((u8 *)arg0 + 0xE8) = ResourceManager_GetTexture(0x18B, 0);
+    *(s32 *)((u8 *)arg0 + 0xF0) = ResourceManager_GetTexture(0x190, 0);
+    *(s32 *)((u8 *)arg0 + 0xF8) = ResourceManager_GetTexture(0x18C, 0);
+    *(s32 *)((u8 *)arg0 + 0x100) = ResourceManager_GetTexture(0x195, 0);
+    *(s32 *)((u8 *)arg0 + 0x108) = ResourceManager_GetTexture(0x176, 0);
+    *(s32 *)((u8 *)arg0 + 0x110) = ResourceManager_GetTexture(0x198, 0);
+    *(s32 *)((u8 *)arg0 + 0x118) = ResourceManager_GetTexture(0x17F, 0);
+    *(s32 *)((u8 *)arg0 + 0x120) = ResourceManager_GetTexture(0x19B, 0);
+    *(s32 *)((u8 *)arg0 + 0x128) = ResourceManager_GetTexture(0x1A1, 0);
+    *(s32 *)((u8 *)arg0 + 0x130) = ResourceManager_GetTexture(0x177, 0);
+    *(s32 *)((u8 *)arg0 + 0x138) = ResourceManager_GetTexture(0x193, 0);
+    *(s32 *)((u8 *)arg0 + 0x140) = ResourceManager_GetTexture(0x184, 0);
 }
 /* mkdraft:func_87E069A4 end */
 
@@ -609,12 +609,12 @@ void func_87E06CB4(void *arg0) {
     state = main_pool_alloc(0x138, 0);
     *(s32 *)((u8 *)arg0 + 0x158) = state;
     *(s32 *)(state + 0) = 0;
-    *(s32 *)(state + 0xC) = func_8004C990(0x1B2, 1);
+    *(s32 *)(state + 0xC) = ResourceManager_GetTexture(0x1B2, 1);
     *(s32 *)(state + 0x10) = func_87F08E3C(*(s32 *)(state + 0xC), 0x0F000000);
     state = *(s32 *)((u8 *)arg0 + 0x158);
     state += 0x9C;
     *(s32 *)(state + 0) = 1;
-    *(s32 *)(state + 0xC) = func_8004C990(0x169, 0);
+    *(s32 *)(state + 0xC) = ResourceManager_GetTexture(0x169, 0);
     *(s32 *)(state + 0x10) = func_87F08DF8(*(s32 *)(state + 0xC), 0x41000000, 0xC1180000, 0x0F000000);
 }
 

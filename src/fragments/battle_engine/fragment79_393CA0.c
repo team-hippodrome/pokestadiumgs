@@ -1120,28 +1120,28 @@ s32 func_84126F2C(u8 arg0, u16 arg1) {
 void func_84126FA0(u8 arg0) {
     switch (arg0) {
     case 0:
-        func_8004C54C(43, (s32)func_8004C874(16, 9));
+        func_8004C54C(43, (s32)Text_GetString(16, 9));
         break;
     case 1:
-        func_8004C54C(43, (s32)func_8004C874(16, 11));
+        func_8004C54C(43, (s32)Text_GetString(16, 11));
         break;
     case 2:
-        func_8004C54C(43, (s32)func_8004C874(16, 13));
+        func_8004C54C(43, (s32)Text_GetString(16, 13));
         break;
     case 3:
-        func_8004C54C(43, (s32)func_8004C874(16, 14));
+        func_8004C54C(43, (s32)Text_GetString(16, 14));
         break;
     case 4:
-        func_8004C54C(43, (s32)func_8004C874(16, 15));
+        func_8004C54C(43, (s32)Text_GetString(16, 15));
         break;
     case 5:
-        func_8004C54C(43, (s32)func_8004C874(16, 12));
+        func_8004C54C(43, (s32)Text_GetString(16, 12));
         break;
     case 6:
-        func_8004C54C(43, (s32)func_8004C874(16, 10));
+        func_8004C54C(43, (s32)Text_GetString(16, 10));
         break;
     case 7:
-        func_8004C54C(43, (s32)func_8004C874(16, 8));
+        func_8004C54C(43, (s32)Text_GetString(16, 8));
         break;
     }
 }
@@ -4958,7 +4958,7 @@ void func_84131760(void) {
             BattleStats_ApplyGuardedStageChange(t, 0, 2, 0);
             func_84136678(t, -1);
             func_8004C54C(26, D_84195200[i] + 0x34);
-            func_8004C54C(42, func_8004C874(8, 151));
+            func_8004C54C(42, Text_GetString(8, 151));
             func_84135B00(151);
             func_8004C54C(28, D_84195200[i] + 0x34);
             func_84135B00(94);

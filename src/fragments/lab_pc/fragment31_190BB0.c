@@ -137,7 +137,7 @@ void func_8821DE58(void) {
     }
     if ((*(u8 *)((u8 *)D_882345F4 + 9) == 0x70) && (func_88202158(D_88234620, 0xFC00) != 0)) {
         LabPC_OpenMessageDialog(
-            func_8004C874(0x25, 0x63), (s16)(D_882347F0->x + 0xAB),
+            Text_GetString(0x25, 0x63), (s16)(D_882347F0->x + 0xAB),
             (s16)(D_882347F0->y + 0xA3), 4, 0xFF, 0xAA, 0x8C, 2, 2,
             (s32 *)((u8 *)D_882347F0->unk_08 + 0x2C),
             &D_882347F0->unk_08->unk_30, (s32 *)D_88000E4C, func_8821DE04);
@@ -146,7 +146,7 @@ void func_8821DE58(void) {
     if (((*(u8 *)((u8 *)D_882345F4 + 0x26) & 2) != 0) && (func_88202158(D_88234620, 0x1000) != 0)) {
         func_8004C54C(0x1A, (s32)((u8 *)D_882345F4 + 0x3C));
         LabPC_OpenMessageDialog(
-            func_8004C8A0(buffer, 0x80, 0x25, 0x65), (s16)(D_882347F0->x + 0xAB),
+            Text_FormatString(buffer, 0x80, 0x25, 0x65), (s16)(D_882347F0->x + 0xAB),
             (s16)(D_882347F0->y + 0xA3), 4, 0xFF, 0xAA, 0x8C, 2, 2,
             (s32 *)((u8 *)D_882347F0->unk_08 + 0x2C),
             &D_882347F0->unk_08->unk_30, (s32 *)D_88000E4C, func_8821DE04);
@@ -211,17 +211,17 @@ void func_8821E21C(u8 arg0, s32 arg1) {
     func_8004C54C(0x1E, LabPC_FormatColoredMoveName(sp150, arg0));
     switch (arg1) {
     case 0:
-        LabPC_OpenMessageDialog(func_8004C8A0(sp50, 0x100, 0x25, 0x61), 0x24D, 0x118, 2, 0xFFU, 0xAAU, 0x8CU, 2U, 2U, &D_882347F0->unk_58.unk_00->unk_2C, &D_882347F0->unk_08->unk_30, (s32 *) D_88000E4C, D_88000E4C);
+        LabPC_OpenMessageDialog(Text_FormatString(sp50, 0x100, 0x25, 0x61), 0x24D, 0x118, 2, 0xFFU, 0xAAU, 0x8CU, 2U, 2U, &D_882347F0->unk_58.unk_00->unk_2C, &D_882347F0->unk_08->unk_30, (s32 *) D_88000E4C, D_88000E4C);
         return;
     case 1:
         func_8004C54C(0x1D, D_882345F4 + 0x3C);
-        LabPC_OpenMessageDialog(func_8004C8A0(sp50, 0x100, 0x25, 0x62), 0x17C, 0x11F, 4, 0xDBU, 0xDCU, 0xB4U, 2U, 0U, &D_880068B4,&D_880068B8, (s32 *) func_88903B00, D_88000E4C);
+        LabPC_OpenMessageDialog(Text_FormatString(sp50, 0x100, 0x25, 0x62), 0x17C, 0x11F, 4, 0xDBU, 0xDCU, 0xB4U, 2U, 0U, &D_880068B4,&D_880068B8, (s32 *) func_88903B00, D_88000E4C);
         return;
     case 2:
-        LabPC_OpenMessageDialog(func_8004C8A0(sp50, 0x100, 0x25, 0x64), 0x1F6, 0xA1, 2, 0xFFU, 0xAAU, 0x8CU, 0U, 2U, NULL, &D_882347F0->unk_08->unk_30, (s32 *) D_88000E4C, D_88000E4C);
+        LabPC_OpenMessageDialog(Text_FormatString(sp50, 0x100, 0x25, 0x64), 0x1F6, 0xA1, 2, 0xFFU, 0xAAU, 0x8CU, 0U, 2U, NULL, &D_882347F0->unk_08->unk_30, (s32 *) D_88000E4C, D_88000E4C);
         return;
     case 3:
-        LabPC_OpenMessageDialog(func_8004C8A0(sp50, 0x100, 0x25, 0x64), 0x1FC, 0x1AC, 8, 0xFFU, 0xAAU, 0x8CU, 0U, 2U, NULL, &D_882347F0->unk_08->unk_30, (s32 *) D_88000E4C, D_88000E4C);
+        LabPC_OpenMessageDialog(Text_FormatString(sp50, 0x100, 0x25, 0x64), 0x1FC, 0x1AC, 8, 0xFFU, 0xAAU, 0x8CU, 0U, 2U, NULL, &D_882347F0->unk_08->unk_30, (s32 *) D_88000E4C, D_88000E4C);
         return;
     }
 }
@@ -636,7 +636,7 @@ void func_8821F01C(void) {
     }
     gSPDisplayList(D_800D0510++,D_80094E38);
     func_88002BA0(255,255,255);
-    func_8004D1FC(D_8800ECFC);
+    Texture_LoadBlock(D_8800ECFC);
     func_8004D27C(D_8800ED04,32,1);
     func_8004D27C(D_8800ECC8,256,2);
     func_88002EC0(D_882347F0->x+15,D_882347F0->y+66,309,244,3);
@@ -653,25 +653,25 @@ void func_8821F01C(void) {
     switch(D_882347F0->unk_00) {
     case 0: case 1:
         switch(D_882347F0->unk_04) {case 1: text_id=90;break;case 2:text_id=91;break;case 3:text_id=93;break;case 4:text_id=92;break;case 5:case 6:case 7:text_id=94;break;}
-        title=func_8004C874(37,text_id); break;
-    case 2: title=func_8004C874(37,96);break;
-    case 3: title=func_8004C874(35,26);break;
-    case 4: title=func_8004C874(35,30);break;
-    case 5: title=func_8004C874(35,28);break;
+        title=Text_GetString(37,text_id); break;
+    case 2: title=Text_GetString(37,96);break;
+    case 3: title=Text_GetString(35,26);break;
+    case 4: title=Text_GetString(35,30);break;
+    case 5: title=Text_GetString(35,28);break;
     }
     Font_DrawString(D_8800687C,x,y,title,1);
     Font_SetActive(4,1);
     x=D_882347F0->x+168;
     y=D_882347F0->y+46;
     switch(D_882347F0->unk_00) {
-    case 0: title=func_8004C874(37,89);break;
+    case 0: title=Text_GetString(37,89);break;
     case 1:case 2:
         if(D_882347F0->unk_00==1)text_id=88;else text_id=95;
         func_8004C54C(25,D_882345F4+60);
-        title=func_8004C8A0(buffer,256,37,text_id);break;
-    case 3:title=func_8004C874(35,27);break;
-    case 4:title=func_8004C874(35,31);break;
-    case 5:title=func_8004C874(35,29);break;
+        title=Text_FormatString(buffer,256,37,text_id);break;
+    case 3:title=Text_GetString(35,27);break;
+    case 4:title=Text_GetString(35,31);break;
+    case 5:title=Text_GetString(35,29);break;
     }
     func_80049064(x,y,1,title);
     x=D_882347F0->x+26;
@@ -684,7 +684,7 @@ void func_8821F01C(void) {
         if((*(s16 *)(((u8 *)D_882347F0->unk_0C) + 4))) {func_80047634(1);title=func_8820137C((*(u8 ***)((u8 *)D_882347F0->unk_0C))[(*(s16 *)(((u8 *)D_882347F0->unk_10) + 8))]);func_80049064(D_882347F0->x+171,y,1,title);func_80047650(1);}break;
     case 4:
         func_8004C594(4,func_88203FB4());
-        title=func_8004C8A0(buffer,256,35,35);
+        title=Text_FormatString(buffer,256,35,35);
         Font_DrawString(D_8800687C,x,y,title,1);break;
     }
     func_80006F70(&D_800D0510,left,top,303,height);
@@ -703,13 +703,13 @@ void func_8821F01C(void) {
             text=func_88A00938(*entry);Font_DrawString(D_8800687C,D_882347F0->text_x,y,text,1);
             Font_SetActive(4,1);
             if((D_882347F0->unk_00!=0 && D_882347F0->unk_00!=1) || !func_88202158(*entry,1)) {
-                text=func_8004C874(31,21);Font_PrintfAligned(D_882347F0->text_x2,y,0,"%s%02d",text,(*entry)[1]);
+                text=Text_GetString(31,21);Font_PrintfAligned(D_882347F0->text_x2,y,0,"%s%02d",text,(*entry)[1]);
             }
             switch(func_88A0083C(*entry)) {
             case 0:if(func_8800005C())text_id=22;else text_id=23;break;
             case 1:text_id=24;break;case 2:text_id=25;break;case 3:text_id=26;break;
             }
-            text=func_8004C874(31,text_id);Font_DrawString(D_8800687C,D_882347F0->text_x3,y,text,1);
+            text=Text_GetString(31,text_id);Font_DrawString(D_8800687C,D_882347F0->text_x3,y,text,1);
         }break;
     case 4:case 5:
         entry=(*(s16 *)(((u8 *)D_882347F0->unk_10) + 10))+(*(u8 ***)((u8 *)D_882347F0->unk_0C));
@@ -719,8 +719,8 @@ void func_8821F01C(void) {
             Font_SetActive(4,1);
             type=(*(u8 **)(*(u8 **)*entry))[8];
             func_880006E0(&D_88233700[type]);
-            if(type==0) {text=func_8004C874(35,type+32);Font_DrawString(D_8800687C,D_882347F0->text_x2,y,text,1);}
-            else {text=func_8004C874(35,type+32);Font_PrintfAligned(D_882347F0->text_x2,y,0,"%s %d",text,(*(u8 **)*entry)[4]+1);}
+            if(type==0) {text=Text_GetString(35,type+32);Font_DrawString(D_8800687C,D_882347F0->text_x2,y,text,1);}
+            else {text=Text_GetString(35,type+32);Font_PrintfAligned(D_882347F0->text_x2,y,0,"%s %d",text,(*(u8 **)*entry)[4]+1);}
             func_880006E0(&D_88005FA0);
             text=(void *)func_800635E0((*entry)[9]);Font_DrawString(D_8800687C,D_882347F0->text_x3,y,text,1);
         }break;

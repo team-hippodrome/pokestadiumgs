@@ -35,8 +35,8 @@ void func_8FD000E4(u8 *arg0, u8 arg1) {
 void func_8FD000E4_padding(void) {}
 
 void func_8FD00124(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
-    s32 value = func_8004C990((s32)arg2, (s32)arg3);
-    func_8004D19C((s32)arg0, (s32)arg1, value, 0, 0);
+    s32 value = ResourceManager_GetTexture((s32)arg2, (s32)arg3);
+    Texture_Draw((s32)arg0, (s32)arg1, value, 0, 0);
 }
 
 extern void func_800459AC(s32, s32, s32, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -113,23 +113,23 @@ void func_8FD00170(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u
     }
 }
 
-extern s32 func_8004CA10(u16 *);
-extern s32 func_8004CA24(u16 *);
+extern s32 Texture_GetWidth(u16 *);
+extern s32 Texture_GetHeight(u16 *);
 void func_8FD00514(s16 arg0, s16 arg1, u16 arg2, u16 arg3, u16 *arg4) {
     s32 sp44;
     s32 sp40;
     s32 sp3C;
     s32 sp24 = 1;
     u8 *sp34;
-    sp44 = func_8004CA10(arg4);
-    sp40 = func_8004CA24(arg4);
-    sp34 = func_8004CA60((u8 *)arg4);
-    sp3C = func_8004CA38((u8 *)arg4);
-    func_8FD00170(arg0, arg1, arg2, arg3, sp44, sp40, sp34, sp3C, func_8004CA4C((u8 *)arg4), sp24);
+    sp44 = Texture_GetWidth(arg4);
+    sp40 = Texture_GetHeight(arg4);
+    sp34 = Texture_GetData((u8 *)arg4);
+    sp3C = Texture_GetFormat((u8 *)arg4);
+    func_8FD00170(arg0, arg1, arg2, arg3, sp44, sp40, sp34, sp3C, Texture_GetSize((u8 *)arg4), sp24);
 }
 
 /* mkdraft:func_8FD005B4 begin */
-u8 *func_8004E0F0(u8 *, s32, s32);
+u8 *ResourceManager_LoadTrainerImage(u8 *, s32, s32);
 
 
 void func_8FD005B4(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
@@ -142,7 +142,7 @@ void func_8FD005B4(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     // the 0x18 word load to t7 and emits the compare as `bne v0,t7`; the retail object
     // loads into t6 and compares `bne t6,v0`. Diff score 25 with plain `sp28` and `sp24`.
     if (((*((s32 *) ((&D_8FD02188) + 0x18))) != ((0, sp28))) || ((*((s32 *) ((&D_8FD02188) + 0x1C))) != ((0, sp24)))) {
-        if (func_8004E0F0((u8 *) (&D_8FD022A8), sp28, sp24) != 0) {
+        if (ResourceManager_LoadTrainerImage((u8 *) (&D_8FD022A8), sp28, sp24) != 0) {
             *((s32 *) ((&D_8FD02188) + 0x1C)) = sp24;
             *((s32 *) ((&D_8FD02188) + 0x18)) = sp28;
             goto block_4;
@@ -158,7 +158,7 @@ void func_8FD005B4(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 
 
 void func_8FD00654(void) {
-    func_8004D1FC(func_8004C990(0x21, 3));
+    Texture_LoadBlock(ResourceManager_GetTexture(0x21, 3));
 }
 
 /* mkdraft:func_8FD00680 begin */
@@ -184,7 +184,7 @@ void func_8FD00680(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 
 
 void func_8FD008BC(void) {
-    func_8004D1FC(func_8004C990(0x1F, 0));
+    Texture_LoadBlock(ResourceManager_GetTexture(0x1F, 0));
 }
 
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
@@ -300,7 +300,7 @@ void func_8FD00CD0(void) {
     Font_ResetDrawState();
     Font_SetActive(4, 0);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_80049064(0xA0, 0x19, 1, func_8004C874(0x4A, 0));
+    func_80049064(0xA0, 0x19, 1, Text_GetString(0x4A, 0));
     Font_SetActive(2, -1);
     Font_SetLineHeight((s32) D_8FD020C8);
     switch (M2C_FIELD(&D_8FD02188, u8 *, 0)) {
@@ -309,45 +309,45 @@ void func_8FD00CD0(void) {
         list_index = 0;
         text_y = 0x32;
         do {
-            func_80049064(0x32, text_y, 0, func_8004C874(0x4A, list_index + 1));
+            func_80049064(0x32, text_y, 0, Text_GetString(0x4A, list_index + 1));
             list_index++;
             text_y += 0xE;
         } while (list_index != 5);
         break;
     case 1:
-        func_80049064(0x32, 0x32, 0, func_8004C874(0x4A, 1));
-        Font_Printf(0x64, 0x46, "%s:%3d", func_8004C874(0x4A, 8), M2C_FIELD(&D_8FD02188, s16 *, 6) + 2);
+        func_80049064(0x32, 0x32, 0, Text_GetString(0x4A, 1));
+        Font_Printf(0x64, 0x46, "%s:%3d", Text_GetString(0x4A, 8), M2C_FIELD(&D_8FD02188, s16 *, 6) + 2);
         func_80049064((u16) D_8FD020B0 + D_8FD020C0, (u16) D_8FD020B4 + D_8FD020C4, 0, (s8 *) D_8FD021A8);
         break;
     case 2:
-        func_80049064(0x32, 0x32, 0, func_8004C874(0x4A, 2));
-        Font_Printf((s32) M2C_FIELD(&D_8FD02188, u16 *, 0xC), 0x46, "%s:%3d", func_8004C874(0x4A, 7), M2C_FIELD(&D_8FD02188, s16 *, 8) - 0x4C);
-        Font_Printf((s32) M2C_FIELD(&D_8FD02188, u16 *, 0xE), 0x46, "%s:%3d", func_8004C874(0x4A, 8), M2C_FIELD(&D_8FD02188, s16 *, 0xA) + 2);
+        func_80049064(0x32, 0x32, 0, Text_GetString(0x4A, 2));
+        Font_Printf((s32) M2C_FIELD(&D_8FD02188, u16 *, 0xC), 0x46, "%s:%3d", Text_GetString(0x4A, 7), M2C_FIELD(&D_8FD02188, s16 *, 8) - 0x4C);
+        Font_Printf((s32) M2C_FIELD(&D_8FD02188, u16 *, 0xE), 0x46, "%s:%3d", Text_GetString(0x4A, 8), M2C_FIELD(&D_8FD02188, s16 *, 0xA) + 2);
         func_80049064((u16) D_8FD020B0 + D_8FD020C0, (u16) D_8FD020B4 + D_8FD020C4, 0, (s8 *) D_8FD021A8);
         break;
     case 3:
-        func_80049064(0x32, 0x32, 0, func_8004C874(0x4A, 3));
-        Font_Printf(0x64, 0x46, "%s:%2d", func_8004C874(0x4A, 8), M2C_FIELD(&D_8FD02188, s16 *, 6) + 2);
+        func_80049064(0x32, 0x32, 0, Text_GetString(0x4A, 3));
+        Font_Printf(0x64, 0x46, "%s:%2d", Text_GetString(0x4A, 8), M2C_FIELD(&D_8FD02188, s16 *, 6) + 2);
         if (M2C_FIELD(&D_8FD02188, u8 *, 1) == 0) {
-            func_80049064(0x82, 0x5A, 0, func_8004C874(0x4A, 9));
+            func_80049064(0x82, 0x5A, 0, Text_GetString(0x4A, 9));
         } else {
             func_80049064((u16) D_8FD020B0 + D_8FD020C0, (u16) D_8FD020B4 + D_8FD020C4, 0, (s8 *) D_8FD021A8);
         }
         if (M2C_FIELD(&D_8FD02188, u8 *, 1) == 2) {
-            func_80049064(0x82, 0x5A, 0, func_8004C874(0x4A, 6));
+            func_80049064(0x82, 0x5A, 0, Text_GetString(0x4A, 6));
         }
         break;
     case 4:
-        func_80049064(0x32, 0x32, 0, func_8004C874(0x4A, 4));
-        Font_Printf((s32) M2C_FIELD(&D_8FD02188, u16 *, 0xC), 0x46, "%s:%3d", func_8004C874(0x4A, 7), M2C_FIELD(&D_8FD02188, s16 *, 8) - 0x4C);
-        Font_Printf((s32) M2C_FIELD(&D_8FD02188, u16 *, 0xE), 0x46, "%s:%2d", func_8004C874(0x4A, 8), M2C_FIELD(&D_8FD02188, s16 *, 0xA) + 2);
+        func_80049064(0x32, 0x32, 0, Text_GetString(0x4A, 4));
+        Font_Printf((s32) M2C_FIELD(&D_8FD02188, u16 *, 0xC), 0x46, "%s:%3d", Text_GetString(0x4A, 7), M2C_FIELD(&D_8FD02188, s16 *, 8) - 0x4C);
+        Font_Printf((s32) M2C_FIELD(&D_8FD02188, u16 *, 0xE), 0x46, "%s:%2d", Text_GetString(0x4A, 8), M2C_FIELD(&D_8FD02188, s16 *, 0xA) + 2);
         if (M2C_FIELD(&D_8FD02188, u8 *, 1) == 0) {
-            func_80049064(0x82, 0x5A, 0, func_8004C874(0x4A, 9));
+            func_80049064(0x82, 0x5A, 0, Text_GetString(0x4A, 9));
         } else {
             func_80049064((u16) D_8FD020B0 + D_8FD020C0, (u16) D_8FD020B4 + D_8FD020C4, 0, (s8 *) D_8FD021A8);
         }
         if (M2C_FIELD(&D_8FD02188, u8 *, 1) == 2) {
-            func_80049064(0x82, 0x5A, 0, func_8004C874(0x4A, 6));
+            func_80049064(0x82, 0x5A, 0, Text_GetString(0x4A, 6));
         }
         break;
     }
@@ -384,7 +384,7 @@ void func_8FD01180(void) {
         if (*(s16 *)(&D_8FD02188 + 6) < 0x10) {
             *(s16 *)(&D_8FD02188 + 6) = 0xBF;
         }
-        func_8004C8A0(D_8FD021A8, 0x100, 0x10, *(s16 *)(&D_8FD02188 + 6));
+        Text_FormatString(D_8FD021A8, 0x100, 0x10, *(s16 *)(&D_8FD02188 + 6));
         return;
     case 2:
         if (*(s16 *)(&D_8FD02188 + 2) == 0) {
@@ -394,7 +394,7 @@ void func_8FD01180(void) {
                 *(s16 *)(&D_8FD02188 + 8) = 0x14A;
             }
             func_8004C4B0(*(s16 *)(&D_8FD02188 + 8));
-            func_8004C8A0(D_8FD021A8, 0x100, *(s16 *)(&D_8FD02188 + 8), *(s16 *)(&D_8FD02188 + 0xA));
+            Text_FormatString(D_8FD021A8, 0x100, *(s16 *)(&D_8FD02188 + 8), *(s16 *)(&D_8FD02188 + 0xA));
             Text_GetFaceTagArgs(D_8FD02198, D_8FD0219C, D_8FD021A8);
             return;
         }
@@ -402,7 +402,7 @@ void func_8FD01180(void) {
         if (*(s16 *)(&D_8FD02188 + 0xA) < 3) {
             *(s16 *)(&D_8FD02188 + 0xA) = 0x18;
         }
-        func_8004C8A0(D_8FD021A8, 0x100, *(s16 *)(&D_8FD02188 + 8), *(s16 *)(&D_8FD02188 + 0xA));
+        Text_FormatString(D_8FD021A8, 0x100, *(s16 *)(&D_8FD02188 + 8), *(s16 *)(&D_8FD02188 + 0xA));
         Text_GetFaceTagArgs(D_8FD02198, D_8FD0219C, D_8FD021A8);
         break;
     }
@@ -427,7 +427,7 @@ void func_8FD01310(void) {
         if (*(s16 *)(&D_8FD02188 + 6) >= 192) {
             *(s16 *)(&D_8FD02188 + 6) = 16;
         }
-        func_8004C8A0(D_8FD021A8, 256, 16, *(s16 *)(&D_8FD02188 + 6));
+        Text_FormatString(D_8FD021A8, 256, 16, *(s16 *)(&D_8FD02188 + 6));
         return;
     case 2:
         if (*(s16 *)(&D_8FD02188 + 2) == 0) {
@@ -437,7 +437,7 @@ void func_8FD01310(void) {
                 *(s16 *)(&D_8FD02188 + 8) = 76;
             }
             func_8004C4B0(*(s16 *)(&D_8FD02188 + 8));
-            func_8004C8A0(D_8FD021A8, 256, *(s16 *)(&D_8FD02188 + 8), *(s16 *)(&D_8FD02188 + 0xA));
+            Text_FormatString(D_8FD021A8, 256, *(s16 *)(&D_8FD02188 + 8), *(s16 *)(&D_8FD02188 + 0xA));
             Text_GetFaceTagArgs(D_8FD02198, D_8FD0219C, D_8FD021A8);
             return;
         }
@@ -445,7 +445,7 @@ void func_8FD01310(void) {
         if (*(s16 *)(&D_8FD02188 + 0xA) >= 25) {
             *(s16 *)(&D_8FD02188 + 0xA) = 3;
         }
-        func_8004C8A0(D_8FD021A8, 256, *(s16 *)(&D_8FD02188 + 8), *(s16 *)(&D_8FD02188 + 0xA));
+        Text_FormatString(D_8FD021A8, 256, *(s16 *)(&D_8FD02188 + 8), *(s16 *)(&D_8FD02188 + 0xA));
         Text_GetFaceTagArgs(D_8FD02198, D_8FD0219C, D_8FD021A8);
         break;
     }
@@ -489,12 +489,12 @@ void func_8FD01554(void) {
             switch (*(u16 *)(&D_8FD02188 + 4)) {
                 case 0:
                     D_8FD02188 = 1;
-                    func_8004C8A0(D_8FD021A8, 256, 16, *(s16 *)(&D_8FD02188 + 6));
+                    Text_FormatString(D_8FD021A8, 256, 16, *(s16 *)(&D_8FD02188 + 6));
                     break;
                 case 1:
                     D_8FD02188 = 2;
                     func_8004C4B0(*(s16 *)(&D_8FD02188 + 8));
-                    func_8004C8A0(D_8FD021A8, 256, *(s16 *)(&D_8FD02188 + 8), *(s16 *)(&D_8FD02188 + 0xA));
+                    Text_FormatString(D_8FD021A8, 256, *(s16 *)(&D_8FD02188 + 8), *(s16 *)(&D_8FD02188 + 0xA));
                     Text_GetFaceTagArgs(D_8FD02198, D_8FD0219C, D_8FD021A8);
                     break;
                 case 2:
@@ -508,7 +508,7 @@ void func_8FD01554(void) {
                     *(u16 *)(&D_8FD02188 + 0xA) = 3;
                     (&D_8FD02188)[1] = 1;
                     func_8004C4B0(*(s16 *)(&D_8FD02188 + 8));
-                    func_8004C8A0(D_8FD021A8, 256, *(s16 *)(&D_8FD02188 + 8), *(s16 *)(&D_8FD02188 + 0xA));
+                    Text_FormatString(D_8FD021A8, 256, *(s16 *)(&D_8FD02188 + 8), *(s16 *)(&D_8FD02188 + 0xA));
                     Text_GetFaceTagArgs(D_8FD02198, D_8FD0219C, D_8FD021A8);
                     break;
                 case 4:
@@ -549,7 +549,7 @@ extern s32 func_8004C504(s32);
 // Per-frame update for the two phases selected by D_8FD02188, each running only while the
 // byte at +1 equals 1. Case 3 advances the counter at +6 while it stays below 0xC0 and
 // reloads it from 0x10 once it reaches 0xC0. Case 4 steps the frame index at +8, which wraps
-// to 0x4C at 0x14B, then sets the field at +0xA to 3 and reissues func_8004C8A0 and
+// to 0x4C at 0x14B, then sets the field at +0xA to 3 and reissues Text_FormatString and
 // Text_GetFaceTagArgs. A Font_MeasureTextExtent width of at least 0xF9 sets the byte at +1 to 2.
 
 
@@ -559,14 +559,14 @@ void func_8FD01794(void) {
         if ((&D_8FD02188)[1] == 1) {
             *(s16 *)(&D_8FD02188 + 6) = *(s16 *)(&D_8FD02188 + 6) + 1;
             if (*(s16 *)(&D_8FD02188 + 6) < 0xC0) {
-                func_8004C8A0(D_8FD021A8, 0x100, 0x10, *(s16 *)(&D_8FD02188 + 6));
+                Text_FormatString(D_8FD021A8, 0x100, 0x10, *(s16 *)(&D_8FD02188 + 6));
                 if (Font_MeasureTextExtent(2, -1, (const char *)D_8FD021A8) >= 0xF9) {
                     (&D_8FD02188)[1] = 2;
                 }
             } else {
                 *(s16 *)(&D_8FD02188 + 6) = 0x10;
                 (&D_8FD02188)[1] = 0;
-                func_8004C8A0(D_8FD021A8, 0x100, 0x10, *(s16 *)(&D_8FD02188 + 6));
+                Text_FormatString(D_8FD021A8, 0x100, 0x10, *(s16 *)(&D_8FD02188 + 6));
             }
         }
         break;
@@ -574,7 +574,7 @@ void func_8FD01794(void) {
         if ((&D_8FD02188)[1] == 1) {
             *(s16 *)(&D_8FD02188 + 0xA) = *(s16 *)(&D_8FD02188 + 0xA) + 1;
             if (*(s16 *)(&D_8FD02188 + 0xA) < 0x19) {
-                func_8004C8A0(D_8FD021A8, 0x100, *(s16 *)(&D_8FD02188 + 8), *(s16 *)(&D_8FD02188 + 0xA));
+                Text_FormatString(D_8FD021A8, 0x100, *(s16 *)(&D_8FD02188 + 8), *(s16 *)(&D_8FD02188 + 0xA));
                 Text_GetFaceTagArgs(D_8FD02198, D_8FD0219C, D_8FD021A8);
                 if (Font_MeasureTextExtent(2, -1, (const char *)D_8FD021A8) >= 0xF9) {
                     (&D_8FD02188)[1] = 2;
@@ -588,7 +588,7 @@ void func_8FD01794(void) {
                 }
                 *(s16 *)(&D_8FD02188 + 0xA) = 3;
                 func_8004C4B0(*(s16 *)(&D_8FD02188 + 8));
-                func_8004C8A0(D_8FD021A8, 0x100, *(s16 *)(&D_8FD02188 + 8), *(s16 *)(&D_8FD02188 + 0xA));
+                Text_FormatString(D_8FD021A8, 0x100, *(s16 *)(&D_8FD02188 + 8), *(s16 *)(&D_8FD02188 + 0xA));
                 Text_GetFaceTagArgs(D_8FD02198, D_8FD0219C, D_8FD021A8);
             }
         }
@@ -621,11 +621,11 @@ void func_8FD019DC(void) {
 
 
 void func_8FD01A38(void) {
-    func_8004C8C0(0x20);
-    func_8004C8C0(0x21);
-    func_8004C8C0(0x1F);
-    func_8004C8C0(0x164);
-    func_8004C8C0(0x7A);
+    ResourceManager_LoadTextureFile(0x20);
+    ResourceManager_LoadTextureFile(0x21);
+    ResourceManager_LoadTextureFile(0x1F);
+    ResourceManager_LoadTextureFile(0x164);
+    ResourceManager_LoadTextureFile(0x7A);
 }
 
 extern void func_8004C4B0(s32);
@@ -642,21 +642,21 @@ void func_8FD01A78(void) {
 void *func_8FD01AB8(u8 arg0) {
     switch (arg0) {
         case 0:
-            return func_8004C874(16, 9);
+            return Text_GetString(16, 9);
         case 1:
-            return func_8004C874(16, 11);
+            return Text_GetString(16, 11);
         case 2:
-            return func_8004C874(16, 13);
+            return Text_GetString(16, 13);
         case 3:
-            return func_8004C874(16, 14);
+            return Text_GetString(16, 14);
         case 4:
-            return func_8004C874(16, 15);
+            return Text_GetString(16, 15);
         case 5:
-            return func_8004C874(16, 12);
+            return Text_GetString(16, 12);
         case 6:
-            return func_8004C874(16, 10);
+            return Text_GetString(16, 10);
         case 7:
-            return func_8004C874(16, 8);
+            return Text_GetString(16, 8);
     }
     //!bug Indices outside 0..7 leave the result unspecified.
 }
@@ -668,13 +668,13 @@ void func_8FD01B90(void) {
     s32 i;
     s32 best;
     s32 best_i;
-    value = (s32)func_8004C874(74, 10);
+    value = (s32)Text_GetString(74, 10);
     func_8004C54C(25, value);
-    value = (s32)func_8004C874(74, 10);
+    value = (s32)Text_GetString(74, 10);
     func_8004C54C(26, value);
-    value = (s32)func_8004C874(74, 11);
+    value = (s32)Text_GetString(74, 11);
     func_8004C54C(27, value);
-    value = (s32)func_8004C874(74, 11);
+    value = (s32)Text_GetString(74, 11);
     func_8004C54C(28, value);
     best = 0;
     best_i = 1;
@@ -738,18 +738,18 @@ void func_8FD01B90(void) {
 }
 
 // Centers the rendered widths (Font_MeasureTextExtent) of texts (74, 7) and (74, 8) from
-// func_8004C874, plus 110, on x = 160. The left x goes to D_8FD02188 + 0xC and
+// Text_GetString, plus 110, on x = 160. The left x goes to D_8FD02188 + 0xC and
 // the second x (left x + width of (74, 7) + 80) to D_8FD02188 + 0xE.
 void func_8FD01DA8(u8 *arg0) {
     s32 width;
 
     if (arg0) {} // karodo: diff score 115 without it (arg0 is stored to its home slot).
-    width = Font_MeasureTextExtent(2, -1, func_8004C874(74, 7));
-    width += Font_MeasureTextExtent(2, -1, func_8004C874(74, 8));
+    width = Font_MeasureTextExtent(2, -1, Text_GetString(74, 7));
+    width += Font_MeasureTextExtent(2, -1, Text_GetString(74, 8));
     width += 110;
     D_8FD02194 = 160 - width / 2;
     M2C_FIELD(&D_8FD02188, s16 *, 0xE) =
-        M2C_FIELD(&D_8FD02188, u16 *, 0xC) + Font_MeasureTextExtent(2, -1, func_8004C874(74, 7)) + 80;
+        M2C_FIELD(&D_8FD02188, u16 *, 0xC) + Font_MeasureTextExtent(2, -1, Text_GetString(74, 7)) + 80;
 }
 
 void func_8FD01E58(s32 arg0) {
@@ -770,7 +770,7 @@ s32 fragment85_main(s32 arg0, s32 arg1) {
     sp24 = StageContext_Allocate(0, 1, 2, 0, 2, 1);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     Font_Init(6, 0);
-    func_8004C09C(0x43);
+    ResourceManager_Init(0x43);
     func_8FD01E58(0);
     func_80008514(sp24);
     func_800086A4(2);

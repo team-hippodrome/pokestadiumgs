@@ -34,8 +34,8 @@ void func_88229138(void) {
 
 
 extern s32 func_8005A228(s8);
-extern s32 func_8004C8A0(void *, s32, s32, s32);
-extern s32 func_8004C874(s32, s32);
+extern s32 Text_FormatString(void *, s32, s32, s32);
+extern s32 Text_GetString(s32, s32);
 extern s32 Envelope_Advance(void *);
 
 
@@ -100,7 +100,7 @@ void func_882291A4(void) {
     } else {
         p = (u8 *)D_882348B0 + 0x20;
         sprintf((char *)((u8 *)D_882348B0 + 0x54), "<COL1,LOAD,240,120,30,%d>", Envelope_Advance((u8 *)D_882348B0 + 0x1A0));
-        ((unk_D_882348B0 *)D_882348B0)->unk_0C = func_8004C8A0((u8 *)D_882348B0 + 0x94, 0x100, 0x27, 1);
+        ((unk_D_882348B0 *)D_882348B0)->unk_0C = Text_FormatString((u8 *)D_882348B0 + 0x94, 0x100, 0x27, 1);
         pressed = D_80087200->buttonsPressed;
         if (pressed & 0x4000) {
             func_800226C0(0x48);
@@ -119,7 +119,7 @@ void func_882291A4(void) {
                     ((((unk_D_882348B0 *)D_882348B0)->unk_1A - ((unk_D_882348B0 *)D_882348B0)->unk_06 - 6) >> 1) -
                     (Font_GetHeight(((unk_D_882348B0 *)D_882348B0)->unk_10) >> 1);
                 ((unk_D_882348B0 *)D_882348B0)->unk_08 = 1;
-                ((unk_D_882348B0 *)D_882348B0)->unk_0C = func_8004C874(0x27, 3);
+                ((unk_D_882348B0 *)D_882348B0)->unk_0C = Text_GetString(0x27, 3);
                 *(s32 *)(p + 0x24) = 2;
                 ((unk_D_882348B0 *)D_882348B0)->unk_1AE = 1;
             } else {
@@ -151,7 +151,7 @@ void func_882295BC(void) {
 
 
 extern s32 func_8004C54C(s32, s32);
-extern s32 func_8004C874(s32, s32);
+extern s32 Text_GetString(s32, s32);
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
 extern s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
@@ -161,7 +161,7 @@ extern int sprintf(char *, const char *, ...);
 
 // Spawns the "<COL1,LOAD,240,120,30,%d>" load/credits object: allocates 0x1B8 bytes at
 // D_882348B0 and fills a display-list head, four rounded random values, a formatted string at
-// +0x54, a palette/sprite block via func_8004C8A0 at +0x94, and a callback record whose
+// +0x54, a palette/sprite block via Text_FormatString at +0x94, and a callback record whose
 // func_88004804 result indexes the 0x4C-stride table D_8800ED50. Each rounded value is
 // (draw * K / 60) + bias, truncated to s32, where bias is +0.5 or -0.5 by the sign of a
 // second draw, giving round-to-nearest for K = 19, 7, 3, 6 and 30 (the last one at +0x1AD
@@ -207,7 +207,7 @@ void func_882295E4(s16 arg0, s16 arg1, s32 arg2)
   D_882348B0 = (u32) Util_Malloc(0x1B8);
   for (i = 0; i < 3; i++)
   {
-    ((s32 *) (((u8 *) D_882348B0) + 0x194))[i] = func_8004C874(0x27, i + 4);
+    ((s32 *) (((u8 *) D_882348B0) + 0x194))[i] = Text_GetString(0x27, i + 4);
   }
 
   func_88002AA8(((u8 *) D_882348B0) + 0x20, 0, ((u8 *) D_882348B0) + 0x194, 3, 8, 1, 6, 0, 0, 0, 0, 0, 0, D_88006020);
@@ -229,7 +229,7 @@ void func_882295E4(s16 arg0, s16 arg1, s32 arg2)
 
   sprintf((char *) (((u8 *) D_882348B0) + 0x54), "<COL1,LOAD,240,120,30,%d>", *((s16 *) (((u8 *) D_882348B0) + 0x1A2)));
   func_8004C54C(0x47, (s32) (((u8 *) D_882348B0) + 0x54));
-  *((void **) (((u8 *) D_882348B0) + 0xC)) = func_8004C8A0(((u8 *) D_882348B0) + 0x94, 0x100, 0x27, 1);
+  *((void **) (((u8 *) D_882348B0) + 0xC)) = Text_FormatString(((u8 *) D_882348B0) + 0x94, 0x100, 0x27, 1);
   *((s32 *) (((u8 *) D_882348B0) + 8)) = 0;
   *((s32 *) (((u8 *) D_882348B0) + 0x10)) = 4;
   *((s16 *) (((u8 *) D_882348B0) + 0x14)) = 1;

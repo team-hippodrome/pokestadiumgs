@@ -345,13 +345,13 @@ s32 func_88211018(void) {
 
 extern u8 *func_800534FC(s32);
 extern s32 func_8004C594(s32, s32);
-extern s32 func_8004C8A0(void *, s32, s32, s32);
+extern s32 Text_FormatString(void *, s32, s32, s32);
 void *func_88211084(void *arg0, void *arg1) {
     if ((*(u8 **)((u8 *)arg0 + 0))[8] == 2) {
         HAL_Strcpy((s8 *)arg1, (s8 *)func_800534FC(*(u8 *)((u8 *)arg0 + 4)));
     } else {
         func_8004C594(2, *(u8 *)((u8 *)arg0 + 4) + 1);
-        func_8004C8A0(arg1, 0x40, 0x41, 0);
+        Text_FormatString(arg1, 0x40, 0x41, 0);
     }
     return arg1;
 }
@@ -474,7 +474,7 @@ void func_882114EC(void) {
 
 
 
-extern s32 func_8004C874(s32, s32);
+extern s32 Text_GetString(s32, s32);
 extern void func_88206508(s32, void *);
 extern void func_88001900(void);
 extern void func_880020CC(void *);
@@ -494,7 +494,7 @@ extern void *func_882104DC(s32, u8);
 #define BTN (*(u16 *)(*(u8 **)&D_80087200 + 8))
 #define EMPTY0 ((PS(0xC) == 0 && PW(0x10) == 0 && PS(0x2E) == 0) ? 1 : 0)
 #define EMPTY1 ((PS(0x38) == 0 && PW(0x3C) == 0 && PS(0x5A) == 0) ? 1 : 0)
-#define ERR(n) func_88206508(func_8004C874(0x22, (n)), P8 + 0x64)
+#define ERR(n) func_88206508(Text_GetString(0x22, (n)), P8 + 0x64)
 // The control block at D_88234720: the selected slot index, then two 0x2C-byte slot records at 0xC.
 #define CTL ((unk_D_88234720_ctl *)D_88234720)
 #define CURSLOT (&CTL->slots[CTL->cur])
@@ -565,7 +565,7 @@ void func_88211550(void) {
                             ERR(0xD);
                             break;
                         case 3:
-                            func_88206508(func_8004C874(0x1F, 0x12), P8 + 0x64);
+                            func_88206508(Text_GetString(0x1F, 0x12), P8 + 0x64);
                             break;
                         case 0:
                             func_800226C0(0x47);
@@ -598,7 +598,7 @@ void func_88211550(void) {
                             ERR(0xE);
                             break;
                         case 3:
-                            func_88206508(func_8004C874(0x1F, 0x12), P8 + 0x64);
+                            func_88206508(Text_GetString(0x1F, 0x12), P8 + 0x64);
                             break;
                         case 0:
                             func_800226C0(0x47);
@@ -634,7 +634,7 @@ void func_88211550(void) {
                     if (func_8800005C() == 0 && func_882110FC(func_882104DC(1, (u8)(1 - P8[0]))) != 0) {
                         func_800226C0(0x47);
                         P8[0x64] = 2;
-                        func_8823010C(func_8004C874(0x22, 0x10));
+                        func_8823010C(Text_GetString(0x22, 0x10));
                     } else {
                         func_800226C0(0x5D);
                         func_88211168(0, 0);
@@ -656,7 +656,7 @@ void func_88211550(void) {
                         (func_882110FC(func_882104DC(3, P8[0])) != 0 || func_882110FC(entry) != 0)) {
                         func_800226C0(0x47);
                         P8[0x64] = 2;
-                        func_8823010C(func_8004C874(0x22, 0x11));
+                        func_8823010C(Text_GetString(0x22, 0x11));
                     } else {
                         func_800226C0(0x5D);
                         func_88211168(0, 0);
@@ -683,14 +683,14 @@ void func_88211550(void) {
                         ERR(0xE);
                         break;
                     case 3:
-                        func_88206508(func_8004C874(0x1F, 0x12), P8 + 0x64);
+                        func_88206508(Text_GetString(0x1F, 0x12), P8 + 0x64);
                         break;
                     case 0:
                         if (func_8800005C() == 0 &&
                             (func_882110FC(func_882104DC(1, (u8)(1 - P8[0]))) != 0 || func_882110FC(entry) != 0)) {
                             func_800226C0(0x47);
                             P8[0x64] = 2;
-                            func_8823010C(func_8004C874(0x22, 0x12));
+                            func_8823010C(Text_GetString(0x22, 0x12));
                         } else {
                             func_800226C0(0x5D);
                             func_88211168(0, 0);
@@ -934,20 +934,20 @@ void func_88212A94(u8 column, u8 limit) {
 }
 /* mkdraft:func_88212A94 end */
 
-extern s32 func_8004C874(s32, s32);
+extern s32 Text_GetString(s32, s32);
 extern void Font_DrawString(s32, s16, s16, s32, s32);
 void func_88212E00(void) {
     if (D_8800EF58 == 0 && D_882346F0 == 0) {
         Font_SetActive(4, 2);
-        func_80049064(0x247, 0x1A4, 2, func_8004C874(0x22, 0x17));
+        func_80049064(0x247, 0x1A4, 2, Text_GetString(0x22, 0x17));
     }
     Font_SetActive(0x10, 2);
-    Font_DrawString(D_8800687C, 0x39, 0x19C, func_8004C874(0x22, *(s16 *)((u8 *)D_88234720 + 8)), 1);
+    Font_DrawString(D_8800687C, 0x39, 0x19C, Text_GetString(0x22, *(s16 *)((u8 *)D_88234720 + 8)), 1);
 }
 
 extern s16 Envelope_Advance();
 extern void func_80006F70();
-extern s32 func_8004D19C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+extern s32 Texture_Draw(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern void func_880002F4(u8 *arg0, s16 arg1);
 extern u8 *func_88000308(u8 *arg0, s16 arg1);
 extern void func_880006BC(u8 *arg0);
@@ -1006,7 +1006,7 @@ void func_88212EA0(void)
 
     func_88005C7C();
     func_88206CC0(&D_88233800, *((u8 *) (((u8 *) ((u32) D_88234720)) + 0)), *((s32 *) (((u8 *) ((u32) D_88234720)) + 4)), *((s16 *) (((u8 *) ((u32) D_88234720)) + 8)), ((u8 *) ((u32) D_88234720)) + 0xC, ((u8 *) ((u32) D_88234720)) + 0x38, &D_88000E4C);
- do { gSPDisplayList(D_800D0510++, D_80094E00); func_88000808(D_8800686C, 0x46, 0x50, 1, 0x200000); func_8004D19C(0x238, 0x50, D_882345C8, 1, 0x200000); gSPDisplayList(D_800D0510++, D_80094F50); Font_ResetDrawState(); } while (0);
+ do { gSPDisplayList(D_800D0510++, D_80094E00); func_88000808(D_8800686C, 0x46, 0x50, 1, 0x200000); Texture_Draw(0x238, 0x50, D_882345C8, 1, 0x200000); gSPDisplayList(D_800D0510++, D_80094F50); Font_ResetDrawState(); } while (0);
     func_880006BC((u8 *)&D_88005FA0);
     *((s32 *) (((u8 *) ((u32) D_88234720)) + 0x74)) = 0;
     if ((func_880032C4() != 0) || (D_8800EF58 != 0))
@@ -1018,7 +1018,7 @@ void func_88212EA0(void)
     Font_SetActive(4, 1);
     for (i = 0; i != 2; i++)
     {
-      func_80049064(0xA9 + i * 0x12C, 0x53, 1, func_8004C874(0x22, i + 0x15));
+      func_80049064(0xA9 + i * 0x12C, 0x53, 1, Text_GetString(0x22, i + 0x15));
     }
 
     func_80006F70(&D_800D0510, 0x34, 0x7D, 0xDF, 0xF2);

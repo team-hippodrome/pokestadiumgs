@@ -34,8 +34,8 @@ void func_81900020(s32 arg0) {
     MainPool_FinalizeAllocation(pool);
     st->scale = 0.0f;
     st->unk_014 = 0;
-    func_8004C8C0(0x1B1);
-    D_81900838 = func_87F08E3C(func_8004C990(0x1B1, 0), 0x0F000000);
+    ResourceManager_LoadTextureFile(0x1B1);
+    D_81900838 = func_87F08E3C(ResourceManager_GetTexture(0x1B1, 0), 0x0F000000);
     func_80037E9C(NULL, (void *)&D_81900DE0);
     for (i = 0; i < 4; i++) {
         func_8003F03C((s32)&st->models[i], &D_81900DE0);
@@ -145,7 +145,7 @@ void func_81900500(s32 arg0, s32 arg1) {
 
     if (arg0 == 5) {
         sceneObject = D_8009491C;
-        asset = func_8004C990(0x1B1, 0);
+        asset = ResourceManager_GetTexture(0x1B1, 0);
         gDPPipeSync(D_800D0510++);
         gDPSetPrimColor(D_800D0510++, 0, 0,
                         D_81900784[sceneObject->colorIndex].primRed,
@@ -158,7 +158,7 @@ void func_81900500(s32 arg0, s32 arg1) {
                        D_81900784[sceneObject->colorIndex].envBlue,
                        D_81900784[sceneObject->colorIndex].primAlpha);
         gDPSetCombine(D_800D0510++, 0x30B3FF, 0x5FFEFE38);
-        gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)asset));
+        gSPSegment(D_800D0510++, 0xF, Texture_GetData((u8 *)asset));
         gSPDisplayList(D_800D0510++, D_81900838);
         func_8003CD84();
     }

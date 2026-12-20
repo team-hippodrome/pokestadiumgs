@@ -90,7 +90,7 @@ s32 Type_ChartIndexToId(s32 arg0) {
 s32 func_80063270(u8 arg0) {
     s32 result;
     if (arg0 < 0x1C) {
-        result = func_8004C874(0xC, D_80097FD8[Type_IdToChartIndex(arg0)]);
+        result = Text_GetString(0xC, D_80097FD8[Type_IdToChartIndex(arg0)]);
         if (result != 0) {
             return result;
         }

@@ -18,9 +18,9 @@ void func_82800020(u8 *arg0, s16 *arg1, s32 arg2) {
     u8 *var_v0;
 
     _bzero(arg0, 192);
-    func_8004C8C0(341);
-    func_8004C8C0(54);
-    *(s32 *)(arg0 + 180) = func_8004D690(arg1[0]);
+    ResourceManager_LoadTextureFile(341);
+    ResourceManager_LoadTextureFile(54);
+    *(s32 *)(arg0 + 180) = ResourceManager_LoadImage(arg1[0]);
     var_v0 = MainPool_AllocState(main_pool_get_available(), 0);
     *(void **)(arg0 + 8) = func_81600E28(var_v0, 1, 25);
     *(s16 **)(arg0 + 184) = arg1;
@@ -36,9 +36,9 @@ void func_828000CC(u8 *arg0) {
     // Word at +4 of the s16 parameter block that func_82800020 stores at +0xB8.
     flags = *(s32 *)(*(u8 **)(arg0 + 0xB8) + 4);
     if (flags & 0x80000) {
-        func_816098B0(func_8004C990(341, 0), D_82802870);
+        func_816098B0(ResourceManager_GetTexture(341, 0), D_82802870);
     } else if (flags & 0x8000000) {
-        func_816098B0(func_8004C990(340, 0), D_82802874);
+        func_816098B0(ResourceManager_GetTexture(340, 0), D_82802874);
     } else {
         func_81600F0C(*(s32 *)(arg0 + 0xB4), 0, 0, 640, 480);
     }
@@ -189,9 +189,9 @@ s32 fragment10_main(s32 arg0, s16 *arg1) {
         Gfx_InitDisplayListBuffers(0x10000, 0);
         configuration = func_800082E0(1, 0, 2, 0, 2, 1);
     }
-    func_8004C09C(0x107);
+    ResourceManager_Init(0x107);
     func_816031AC();
-    func_8004C8C0(0x154);
+    ResourceManager_LoadTextureFile(0x154);
     Font_Init(0x1C, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_82800020(D_828029A0, arg1, arg0);

@@ -141,7 +141,7 @@ void func_87F06734(s32 a0, u8 *out_base, u8 *src_base)
     if ((*((s8 *) entry)) == 0)
     {
       s32 tmp = func_87F065B4(a0, i, (s32) (entry + 4));
-      s32 res = func_8004C874(0x44, tmp);
+      s32 res = Text_GetString(0x44, tmp);
       *((s32 *) (out_ptr + 0x14)) = res;
       *((s8 *) (flag_ptr + 0x24)) = 0;
     }
@@ -180,10 +180,10 @@ void func_87F06804(u8 *node, struct unk_func_87F06804 color) {
     gDPSetColor(D_800D0510++, G_SETENVCOLOR,
         _SHIFTL(((u8 *)&color)[1], 16, 8) | _SHIFTL(((u8 *)&color)[2], 8, 8) |
         _SHIFTL(((u8 *)&color)[3], 0, 8) | _SHIFTL(((u8 *)&color)[0], 24, 8));
-    texture = func_8004C990(*(u16 *)(node + 36), *(u16 *)(node + 38));
+    texture = ResourceManager_GetTexture(*(u16 *)(node + 36), *(u16 *)(node + 38));
     x = *(s16 *)(node + 8) + origin[0];
     y = *(s16 *)(node + 10) + origin[1];
-    func_8004D19C(x, y, texture, 0, 0);
+    Texture_Draw(x, y, texture, 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
@@ -335,13 +335,13 @@ extern void func_87F0E390(u8 *, u8 *);
 
 extern void func_8004C4B0(s32);
 
-extern s32 func_8004DC6C(s32);
+extern s32 UiScript_Load(s32);
 
 extern s32 func_80040E80(s32, void *);
 
 extern void func_80037E9C(s32, void *);
 
-extern void func_8004DCFC(s32, u32 *);
+extern void UiScript_CheckResources(s32, u32 *);
 
 extern void func_87F0A6C8(s32, u32, u32 *, u32 *);
 
@@ -366,16 +366,16 @@ D_87F15B88 = arg1;
 *(s32 *)(arg1 + 40) = 0;
 func_87F0E390(arg1 + 44, arg2);
 func_8004C4B0(68);
-*(s32 *)arg1 = func_8004DC6C(arg0);
+*(s32 *)arg1 = UiScript_Load(arg0);
 if (*(s32 *)arg1 != 0) {
 state = MainPool_AllocState(main_pool_get_available(), 0);
 *(s32 *)(arg1 + 12) = func_80040E80(state, D_87F10D00);
 func_80037E9C(0, D_87F15B70);
 *(s32 *)(arg1 + 4) = func_8004EB58(state, *(s32 *)arg1);
 MainPool_FinalizeAllocation(state);
-func_8004DCFC(*(s32 *)arg1, (u32 *)(arg1 + 8));
-func_8004C8C0(427);
-func_8004C8C0(428);
+UiScript_CheckResources(*(s32 *)arg1, (u32 *)(arg1 + 8));
+ResourceManager_LoadTextureFile(427);
+ResourceManager_LoadTextureFile(428);
 *(u32 *)(arg1 + 8) |= 3;
 switch (arg0) {
 case 97: colors2 = D_87F10D6C; break;
@@ -532,7 +532,7 @@ void func_87F0785C(u8 *arg0) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetCombine(D_800D0510++, 0xFC30FE61, 0x55FEF379);
     gDPSetEnvColor(D_800D0510++, 0, 0, 0, 0xFF);
-    func_8004D1FC((void *) func_8004C990(0x1AB, 0));
+    Texture_LoadBlock((void *) ResourceManager_GetTexture(0x1AB, 0));
     gDPSetPrimColor(D_800D0510++, 0, 0, 0x2F, 0x2F, 0xC3, 0xFF);
     GfxRect_DrawTextured(0xBB, 0x27, 0x62, 0xC, 0, 0, 0x400, 0x400, 0);
     GfxRect_DrawTextured(0x11D, 0x27, 8, 0xC, 0xE0, 0, -0x400, 0x400, 0);
@@ -556,8 +556,8 @@ void func_87F0785C(u8 *arg0) {
         alpha = 255.0f;
     }
     gDPSetEnvColor(D_800D0510++, 0, 0, 0, (u32) alpha);
-    tex = (s16 *) func_8004C990(0x1AC, 0);
-    func_8004D1FC(tex);
+    tex = (s16 *) ResourceManager_GetTexture(0x1AC, 0);
+    Texture_LoadBlock(tex);
     for (i = 0, entry = arg0; i < 4; i++) {
         if (*(s8 *) (entry + 0x24) != 0) {
             GfxRect_DrawTextured(0xC0, (s16) (i * 0xE + 0x28), tex[0], tex[1], 0, 0, 0x400, 0x400, 0);
@@ -581,11 +581,11 @@ void func_87F0785C(u8 *arg0) {
             gDPSetEnvColor(D_800D0510++, 0, 0, 0, 0xFF);
         }
         if (*(u8 *) (arg0 + 0x10) & (1 << i)) {
-            tex = (s16 *) func_8004C990(0x1AB, i + 2);
+            tex = (s16 *) ResourceManager_GetTexture(0x1AB, i + 2);
         } else {
-            tex = (s16 *) func_8004C990(0x1AB, 1);
+            tex = (s16 *) ResourceManager_GetTexture(0x1AB, 1);
         }
-        func_8004D1FC(tex);
+        Texture_LoadBlock(tex);
         GfxRect_DrawTextured(0xBD, (s16) y, tex[0], tex[1], 0, 0, 0x400, 0x400, 0);
         entry++;
         y += 0xE;

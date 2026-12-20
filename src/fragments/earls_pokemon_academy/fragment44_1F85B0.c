@@ -14,12 +14,12 @@
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/earls_pokemon_academy/fragment44_1F85B0/D_8AF29130.s")
 
 /* mkdraft:func_8AF0A340 begin */
-s32 func_8004C990(s32, s32);
-s32 func_8004C8C0(u16);
+s32 ResourceManager_GetTexture(s32, s32);
+s32 ResourceManager_LoadTextureFile(u16);
 
 // Fills the 18 pointer slots D_8AF2D510 to D_8AF2D558 (D_8AF2D558 is the slot just past
 // the end, 0x48 bytes in total) with the archive 0x14C entries named by the index table
-// D_8AF2698C, in table order. func_8004C8C0 marks archive 0x14C's entries as loaded;
+// D_8AF2698C, in table order. ResourceManager_LoadTextureFile marks archive 0x14C's entries as loaded;
 // func_8AF0A3A8 then draws through D_8AF2D510[index]. Its only caller is func_8AF15F28
 // (//@src/fragments/44/fragment44_2030B0.c).
 
@@ -30,13 +30,13 @@ void func_8AF0A340(void) {
     u8 **end;
     u8 *p;
 
-    func_8004C8C0(0x14C);
+    ResourceManager_LoadTextureFile(0x14C);
     // One comma expression, not three statements: as separate statements IDO emits the
     // %lo addends in statement order (src, dst, end), while the retail preheader takes
     // them in reverse (end, dst, src).
     src = D_8AF2698C, dst = D_8AF2D510, end = D_8AF2D558;
     do {
-        p = (u8 *)func_8004C990(0x14C, *src);
+        p = (u8 *)ResourceManager_GetTexture(0x14C, *src);
         src++;
         *(dst++) = p;
     } while (dst != end);
@@ -45,7 +45,7 @@ void func_8AF0A340(void) {
 
 void func_8AF0A3A8(s32 x, s32 y, s16 index) {
     gSPDisplayList(D_800D0510++, D_80094E38);
-    func_8004D1FC(D_8AF2D510[index]);
+    Texture_LoadBlock(D_8AF2D510[index]);
     gSPTextureRectangle(D_800D0510++, x << 2, y << 2, (x + 20) << 2, (y + 20) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10,
                         1 << 10);
 }
@@ -69,13 +69,13 @@ void func_8AF0A4AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
     // D_8AF2D568/D_8AF2D558/D_8AF2D578 are three parallel pointer tables indexed by arg5;
-    // func_8AC010D4 uploads the 3x4 tile, func_8004D19C draws one end cap of the bar.
+    // func_8AC010D4 uploads the 3x4 tile, Texture_Draw draws one end cap of the bar.
     func_8AC010D4(D_8AF2D568[arg5], 3, 4);
     var_t3 = arg0 + var_t2;
     gSPTextureRectangle(D_800D0510++, (arg0 + 8) << 2, arg1 << 2, var_t3 << 2, (arg1 + 0xE) << 2, G_TX_RENDERTILE, 0, 0,
                         0x400, 0x400);
-    func_8004D19C(arg0, arg1, D_8AF2D558[arg5], 0, 0);
-    func_8004D19C(var_t3, arg1, D_8AF2D578[arg5], 0, 0);
+    Texture_Draw(arg0, arg1, D_8AF2D558[arg5], 0, 0);
+    Texture_Draw(var_t3, arg1, D_8AF2D578[arg5], 0, 0);
     if (var_t0 == 1) {
         func_8AF0A4AC(arg0, arg1 + 4, arg2, arg3 - arg4, arg4, arg5);
     }
@@ -164,14 +164,14 @@ s32 func_8AF0A850(s32 arg0, void *arg1) {
     return 0;
 }
 
-s32 func_8004C990(s32, s32);
+s32 ResourceManager_GetTexture(s32, s32);
 
 void func_8AF0A888(void) {
-    D_8AF2D428 = func_8004C990(0xAD, 0);
-    D_8AF2D42C = func_8004C990(0xAD, 1);
-    D_8AF2D430 = func_8004C990(0xAD, 2);
-    D_8AF2D434 = func_8004C990(0xAD, 3);
-    D_8AF2D438 = func_8004C990(0xAD, 4);
+    D_8AF2D428 = ResourceManager_GetTexture(0xAD, 0);
+    D_8AF2D42C = ResourceManager_GetTexture(0xAD, 1);
+    D_8AF2D430 = ResourceManager_GetTexture(0xAD, 2);
+    D_8AF2D434 = ResourceManager_GetTexture(0xAD, 3);
+    D_8AF2D438 = ResourceManager_GetTexture(0xAD, 4);
 }
 
 
@@ -291,7 +291,7 @@ void func_8AF0AB84(u8 arg0) {
         break;
     }
     if (texture != NULL) {
-        func_8004D1FC(texture);
+        Texture_LoadBlock(texture);
     }
 }
 extern void func_8004C4B0(s32);
@@ -323,17 +323,17 @@ void func_8AF0ACDC(void) {
     func_8004C4B0(1);
     func_8004C4B0(2);
     func_8004C4B0(3);
-    func_8004C8C0(0xAD);
-    func_8004C8C0(0xBE);
-    func_8004C8C0(0x14C);
-    func_8004C8C0(0xBC);
-    func_8004C8C0(0x38);
+    ResourceManager_LoadTextureFile(0xAD);
+    ResourceManager_LoadTextureFile(0xBE);
+    ResourceManager_LoadTextureFile(0x14C);
+    ResourceManager_LoadTextureFile(0xBC);
+    ResourceManager_LoadTextureFile(0x38);
     func_8AF0A888();
-    func_8004C8C0(0xC7);
+    ResourceManager_LoadTextureFile(0xC7);
     for (i = 0; &D_8AF2D578[i] < &D_8AF2D578[3]; i++) {
-        D_8AF2D558[i] = func_8004C990(0xC7, i * 3);
-        D_8AF2D568[i] = func_8004C990(0xC7, i * 3 + 1);
-        D_8AF2D578[i] = func_8004C990(0xC7, i * 3 + 2);
+        D_8AF2D558[i] = ResourceManager_GetTexture(0xC7, i * 3);
+        D_8AF2D568[i] = ResourceManager_GetTexture(0xC7, i * 3 + 1);
+        D_8AF2D578[i] = ResourceManager_GetTexture(0xC7, i * 3 + 2);
     }
     func_8AF0A340();
     func_8AF00504(0x3A);
@@ -343,9 +343,9 @@ void func_8AF0ACDC(void) {
     D_8AF2D380 = (u8 *)func_8AC06D8C(page, 0x6E616D65);
     *(s16 *)(D_8AF2D380 + 0x30) = 0;
     *(s16 *)(D_8AF2D380 + 0x32) = (*(s16 *)D_8AF2D302) - 1;
-    func_8004C54C(0x2C, (s32)func_8004C874(2, (*(s16 *)D_8AF2D302) - 1));
-    func_8004C54C(0x2D, (s32)func_8004C874(3, (*(s16 *)D_8AF2D302) - 1));
-    func_8004C54C(0x2E, (s32)func_8004C874(1, (*(s16 *)D_8AF2D302) - 1));
+    func_8004C54C(0x2C, (s32)Text_GetString(2, (*(s16 *)D_8AF2D302) - 1));
+    func_8004C54C(0x2D, (s32)Text_GetString(3, (*(s16 *)D_8AF2D302) - 1));
+    func_8004C54C(0x2E, (s32)Text_GetString(1, (*(s16 *)D_8AF2D302) - 1));
     D_8AF2D384 = (u8 *)func_8AC06D8C(page, 0x63757031);
     D_8AF2D388 = (u8 *)func_8AC06D8C(page, 0x63757032);
     D_8AF2D38C = (u8 *)func_8AC06D8C(page, 0x63757033);
@@ -435,10 +435,10 @@ void func_8AF0ACDC(void) {
     D_8AF2BAC8 = 1;
     D_8AF26948 = 0;
     if (D_8AF2D420 == 1) {
-        func_8004C54C(0x2F, (s32)func_8004C874(0xC, D_8AF263C4[s1[0xD]]));
+        func_8004C54C(0x2F, (s32)Text_GetString(0xC, D_8AF263C4[s1[0xD]]));
     } else {
-        sa = func_8004C874(0xC, D_8AF263C4[s1[0xD]]);
-        sprintf((char *)(D_8AF26944 + 0x52C), "%s/%s", sa, func_8004C874(0xC, D_8AF263C4[s1[0xE]]));
+        sa = Text_GetString(0xC, D_8AF263C4[s1[0xD]]);
+        sprintf((char *)(D_8AF26944 + 0x52C), "%s/%s", sa, Text_GetString(0xC, D_8AF263C4[s1[0xE]]));
         func_8004C54C(0x2F, (s32)(D_8AF26944 + 0x52C));
     }
 }

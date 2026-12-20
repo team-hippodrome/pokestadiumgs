@@ -26,7 +26,7 @@ s32 func_882304B0(u8 *node, u8 index) {
     mask.flags = node + 0x5C;
     _bzero(mask.flags, 3);
     for (i = 0; i < 3; i++) {
-        *(void **)(node + 0x50 + i * 4) = func_8004C874(0x23, i + 0x12);
+        *(void **)(node + 0x50 + i * 4) = Text_GetString(0x23, i + 0x12);
         ok = func_882025B4(i + 2, index);
         if (ok != 0) {
             mask.enabled = 1;
@@ -37,13 +37,13 @@ s32 func_882304B0(u8 *node, u8 index) {
         }
     }
     if (selection == 3) {
-        LabPC_OpenMessageDialog(func_8004C874(0x23, 0x10), 320, 240, 4, 255, 170, 140, 2, 0, &D_880068B4,
+        LabPC_OpenMessageDialog(Text_GetString(0x23, 0x10), 320, 240, 4, 255, 170, 140, 2, 0, &D_880068B4,
                                 &D_880068B8, func_88903B00, D_88000E4C);
         return 0;
     }
     func_88002AA8(node + 0x1C, 0, (u8 **)(node + 0x50), 3, 8, 1, 6, 0, 0, 0, 0, 0, selection, &mask);
     func_8004C54C(0x19, func_800635E0(index));
-    *(void **)(node + 8) = func_8004C8A0(node + 0x5F, 0x80, 0x23, func_80063754(index) ? 0x15 : 0x16);
+    *(void **)(node + 8) = Text_FormatString(node + 0x5F, 0x80, 0x23, func_80063754(index) ? 0x15 : 0x16);
     *(s32 *)(node + 4) = 0;
     *(s32 *)(node + 0xC) = 4;
     *(s16 *)(node + 0x10) = 1;

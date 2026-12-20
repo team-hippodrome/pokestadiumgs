@@ -338,7 +338,7 @@ void func_88C00CE4(f32 arg0, s32 arg1) {
         break;
     }
     gSPPerspNormalize(D_800D0510++, 0xFFFF);
-    func_8004D1FC(func_8004C990(0x1C1, sp44));
+    Texture_LoadBlock(ResourceManager_GetTexture(0x1C1, sp44));
     gSPMatrix(D_800D0510++, (u32)sp50 & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
     gSPMatrix(D_800D0510++, (u32)sp4C & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
     gSPVertex(D_800D0510++, (u32)D_88C01850 & 0x1FFFFFFF, 4, 0);
@@ -362,17 +362,17 @@ void func_88C0107C(s32 arg0) {
     func_800088DC();
     GfxImage_FillCurrent(&D_800D0510, 1);
     gSPDisplayList(D_800D0510++, D_80094E38);
-    func_8004D19C(0x1C3, 0x2D, func_8004C990(0x1C3, 0), 0, 0);
+    Texture_Draw(0x1C3, 0x2D, ResourceManager_GetTexture(0x1C3, 0), 0, 0);
     func_88C00CE4(((f32) state->unk02 + (f32) state->unk03 / 60.0f) * -360.0f / 12.0f, 0);
     func_88C00CE4(((f32) state->unk03 + (f32) state->unk04 / 60.0f) * -360.0f / 60.0f, 1);
     func_88C00CE4((f32) state->unk04 * -360.0f / 60.0f, 2);
     gSPDisplayList(D_800D0510++, D_80094E38);
-    func_8004D19C(0x203, 0x5C, func_8004C990(0x1C1, 0), 0, 0);
+    Texture_Draw(0x203, 0x5C, ResourceManager_GetTexture(0x1C1, 0), 0, 0);
     gDPPipeSync(D_800D0510++);
     gDPSetCombine(D_800D0510++, 0xFC30FE61, 0x55FEF379);
     gDPSetPrimColor(D_800D0510++, 0, 0, D_88C01890[index].r, D_88C01890[index].g, D_88C01890[index].b, 255);
     gDPSetEnvColor(D_800D0510++, D_88C018A8[index].r, D_88C018A8[index].g, D_88C018A8[index].b, 255);
-    func_8004D19C(0x1DE, 0x9B, func_8004C990(0x1C5, D_88C018C0[index]), 0, 0);
+    Texture_Draw(0x1DE, 0x9B, ResourceManager_GetTexture(0x1C5, D_88C018C0[index]), 0, 0);
     func_88C006B8();
     func_80008648();
 }
@@ -446,9 +446,9 @@ void func_88C015DC(void) {
     GbSave_LoadMainSaveBuffer(0);
     GbSave_LoadMailAndGiftBlock(0);
     D_88C01A60 = Util_Malloc(0x30);
-    func_8004C8C0(0x1C3);
-    func_8004C8C0(0x1C1);
-    func_8004C8C0(0x1C5);
+    ResourceManager_LoadTextureFile(0x1C3);
+    ResourceManager_LoadTextureFile(0x1C1);
+    ResourceManager_LoadTextureFile(0x1C5);
     D_88C01A60->unk28 = 0;
     // The block is cached here, but the stores at 0x10-0x14 and the two 0x28
     // reads below reload D_88C01A60 from the global.
@@ -492,7 +492,7 @@ s32 fragment41_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x434C4544);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_8004C09C(3);
+    ResourceManager_Init(3);
     Font_Init(0x18, 0);
     func_88C015DC();
     func_80008514(sp24);

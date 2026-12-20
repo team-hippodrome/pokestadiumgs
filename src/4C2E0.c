@@ -40,7 +40,7 @@ void *func_8004B7A4(s32 arg0) {
     void *result = NULL;
     s32 value = func_8004B754(arg0);
     if (value >= 0) {
-        result = func_8004C874(0, value);
+        result = Text_GetString(0, value);
     }
     return result;
 }

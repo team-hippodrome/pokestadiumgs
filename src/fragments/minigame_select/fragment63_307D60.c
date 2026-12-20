@@ -447,7 +447,7 @@ s32 func_87E04ED4(u8 *arg0) {
 /* mkdraft:func_87E04ED4 end */
 
 void func_87E05128(void) {
-    func_8004C8C0(426);
+    ResourceManager_LoadTextureFile(426);
 }
 
 void func_87E05148(void *arg0) {
@@ -485,7 +485,7 @@ extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
 
 // Draws one framed 100x26 panel per entry of the list at arg0 + 0x14, walking the
 // entries through their 0x04 link and taking the panel's resource from the entry
-// at +0x20. func_8004C990's second argument is selected from the four-element
+// at +0x20. ResourceManager_GetTexture's second argument is selected from the four-element
 // D_87E19A34 table (4, 5, 3, 6) by the resource index at entry + 0x00.
 void func_87E05258(u8 *arg0) {
     u8 *node;
@@ -501,8 +501,8 @@ void func_87E05258(u8 *arg0) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, G_RM_TEX_EDGE, G_RM_TEX_EDGE2);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF279);
-        handle = func_8004C990(426, D_87E19A34[*(s32 *)child]);
-        func_8004D19C(0, 0, handle, 0, 0);
+        handle = ResourceManager_GetTexture(426, D_87E19A34[*(s32 *)child]);
+        Texture_Draw(0, 0, handle, 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
         node = *(u8 **)(node + 4);
     }

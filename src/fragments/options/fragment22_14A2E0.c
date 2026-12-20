@@ -249,10 +249,10 @@ void func_82700604(void) {
     void *pool;
     void *model;
 
-    func_8004C09C(3);
+    ResourceManager_Init(3);
     func_8004C4B0(26);
-    func_8004C8C0(339);
-    func_8004C8C0(121);
+    ResourceManager_LoadTextureFile(339);
+    ResourceManager_LoadTextureFile(121);
     func_827013F0(D_82703340, D_82703350);
     if (D_827031B4 == 1) {
         func_827030D0(D_827031B4);
@@ -285,12 +285,12 @@ void func_82700788(void) {
     s32 offset;
     s32 y;
 
-    texture = (TextureRenderHeader *)func_8004C990(339, 0);
+    texture = (TextureRenderHeader *)ResourceManager_GetTexture(339, 0);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
     gDPSetEnvColor(D_800D0510++, 255, 255, 230, 255);
     for (slice = 0, row = 0; slice < 2U; slice++, row += 64) {
-        func_800459AC((s32)(func_8004CA60((u8 *)texture) + (texture->width * 64 * slice) / 2),
+        func_800459AC((s32)(Texture_GetData((u8 *)texture) + (texture->width * 64 * slice) / 2),
                       texture->format, texture->size, texture->width,
                       64, 1, 0, 0, 2, 7, 0, 0, 0);
         for (offset = 0, y = row; offset != 512; offset += 128, y += 128) {

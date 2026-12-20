@@ -347,7 +347,7 @@ s32 func_8AF03F14(s32 arg0, s32 arg1) {
     return 0;
 }
 
-extern s32 func_8004C874(u16, u16);
+extern s32 Text_GetString(u16, u16);
 s32 func_8AF03F4C(s32 arg0, void *arg1) {
     union { s32 i; s32 pad[5]; } width;
     s32 value;
@@ -357,7 +357,7 @@ s32 func_8AF03F4C(s32 arg0, void *arg1) {
         break;
     case 1:
         width.i = *(s8 *)((u8 *)arg1 + 0x26);
-        value = Text_CountLines(func_8004C874(*(u16 *)((u8 *)arg1 + 0x30), *(u16 *)((u8 *)arg1 + 0x32)));
+        value = Text_CountLines(Text_GetString(*(u16 *)((u8 *)arg1 + 0x30), *(u16 *)((u8 *)arg1 + 0x32)));
         D_8AF26470 = *(s16 *)((u8 *)arg1 + 0xA) + value * width.i - D_8AF2BF78 - width.i;
         if (D_8AF26470 <= 0) {
             D_8AF26470 = 1;
@@ -612,15 +612,15 @@ s32 func_8AF0455C(s32 arg0, u8 *arg1) {
     return 0;
 }
 extern s32 func_800504BC(s16 *);
-extern s32 func_8004C874(u16, u16);
+extern s32 Text_GetString(u16, u16);
 void func_8AF04894(s32 arg0, u8 *arg1) {
     s16 pos[5];
     switch (arg0) {
     case 0:
         *(u16 *)(arg1 + 2) &= ~2;
-        D_8AF2C584 = func_8004C874(0x37, 0x1EE);
-        D_8AF2C588 = func_8004C874(0x37, 0x1EF);
-        D_8AF2C58C = func_8004C874(0x37, 0x1F0);
+        D_8AF2C584 = Text_GetString(0x37, 0x1EE);
+        D_8AF2C588 = Text_GetString(0x37, 0x1EF);
+        D_8AF2C58C = Text_GetString(0x37, 0x1F0);
         break;
     case 1:
         func_800504BC(pos);
@@ -840,11 +840,11 @@ void func_8AF04F38(s32 arg0) {
 }
 /* mkdraft:func_8AF04F38 end */
 
-extern s32 func_8004DC6C(s32);
+extern s32 UiScript_Load(s32);
 extern void func_8AC00DF4(s32);
-extern s32 func_8004DCFC(u8 *, s32 *);
+extern s32 UiScript_CheckResources(u8 *, s32 *);
 extern void func_8AC03334(s32, s32, s32, void *);
-extern void func_8004C8C0(s32);
+extern void ResourceManager_LoadTextureFile(s32);
 extern void func_8AC05E40(s32, s32, void *);
 extern void func_8AC06400(void *, s32);
 extern void func_8AC05ED4(s32, s32, void *);
@@ -877,7 +877,7 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
     base = (u8 *)arg0 + 0x28;
     D_8AF2C322 = 0;
     if (*(s32 *)((u8 *)arg0 + 0x4D8) < 100) {
-        heap = func_8004DC6C(arg1);
+        heap = UiScript_Load(arg1);
         state = MainPool_AllocState(main_pool_get_available(), 0);
         idx = func_8AF04DB8(arg1);
         obj = func_8004EB58(state, heap);
@@ -912,7 +912,7 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
             switch (arg1) {
                 case 0x59:
                     if (arg2 == 1) {
-                        func_8004DCFC((u8 *)ent[2], 0);
+                        UiScript_CheckResources((u8 *)ent[2], 0);
                         func_8AF04C50(arg0, ent[0], D_8AF27E30);
                         func_8AF04CC8(arg0, ent[0], D_8AF27E30);
                         func_8004E308(ent[0], func_8AF03D34, (s32)base);
@@ -928,7 +928,7 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     break;
                 case 0x42:
                     if (arg2 == 1) {
-                        func_8004DCFC((u8 *)ent[2], 0);
+                        UiScript_CheckResources((u8 *)ent[2], 0);
                         func_8AF04C50(arg0, ent[0], D_8AF28274);
                         func_8AF04CC8(arg0, ent[0], D_8AF28274);
                         func_8004E308(ent[0], func_8AF03D34, (s32)base);
@@ -943,7 +943,7 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     break;
                 case 0x4D:
                     if (arg2 == 1) {
-                        func_8004DCFC((u8 *)ent[2], 0);
+                        UiScript_CheckResources((u8 *)ent[2], 0);
                         func_8AF04C50(arg0, ent[0], D_8AF284E4);
                         func_8AF04CC8(arg0, ent[0], D_8AF284E4);
                         func_8004E308(ent[0], func_8AF03D34, (s32)base);
@@ -956,13 +956,13 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     }
                     break;
                 case 0x58:
-                    func_8004DCFC((u8 *)ent[2], 0);
+                    UiScript_CheckResources((u8 *)ent[2], 0);
                     func_8004E308(func_8AC06D8C(ent[0], 0x6579655F), func_8AF03730, 0);
                     func_8004E308(ent[0], func_8AF03F14, (s32)base);
                     break;
                 case 0x30:
-                    func_8004C8C0(sfx);
-                    func_8004DCFC((u8 *)ent[2], 0);
+                    ResourceManager_LoadTextureFile(sfx);
+                    UiScript_CheckResources((u8 *)ent[2], 0);
                     D_8AF2BF64 = (u8 *)func_8AC06D8C(ent[0], 0x6F62695F);
                     su = (u8 *)func_8AC06D8C(ent[0], 0x735F755F);
                     D_8AF2C088 = *(s16 *)((u8 *)func_8AC06D8C(ent[0], 0x735F645F) + 0xA) - *(s16 *)(su + 0xA);
@@ -1001,7 +1001,7 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     func_8AC02C80(ent[0], 0x725F6C5F, 0x725F725F, D_8AF2BF88);
                     break;
                 case 4:
-                    func_8004DCFC((u8 *)ent[2], 0);
+                    UiScript_CheckResources((u8 *)ent[2], 0);
                     waku = func_8AC06D8C(ent[0], 0x77616B75);
                     *(s32 *)(base + 0x4C8) = waku;
                     func_8004E308(waku, func_8AF03E38, waku);
@@ -1009,9 +1009,9 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     func_8004E308((s32)D_8AF2BF68, func_8AF04A14, 0);
                     break;
                 case 0x31:
-                    func_8004C8C0(sfx);
-                    func_8004C8C0(0xB5);
-                    func_8004C8C0(0xB6);
+                    ResourceManager_LoadTextureFile(sfx);
+                    ResourceManager_LoadTextureFile(0xB5);
+                    ResourceManager_LoadTextureFile(0xB6);
                     D_8AF2BF60 = (u8 *)func_8AC06D8C(ent[0], 0x6F62695F);
                     func_8004E308(ent[0], func_8AF03F14, (s32)base);
                     func_8004E308(func_8AC06D8C(ent[0], 0x7469746C), func_8AF04894, (s32)base);
@@ -1238,7 +1238,7 @@ extern s32 func_8AF03BC4(s32, void *);
 extern s32 *func_8AF04E2C();
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8AC00FFC(s32);
-extern s32 func_8004DCFC(u8 *, s32 *);
+extern s32 UiScript_CheckResources(u8 *, s32 *);
 extern void func_80021ED8(s32);
 
 void func_8AF05EE0(void *arg0) {
@@ -1349,7 +1349,7 @@ loop:
 
     func_8AC00FFC(0x5273635A);
     D_8AF2BF40 = 1;
-    func_8004DCFC((u8 *)entry[2], 0);
+    UiScript_CheckResources((u8 *)entry[2], 0);
     *(u16 *)(current + 2) |= 1;
     *(u16 *)(current + 2) |= 2;
     *(u16 *)(old + 2) &= ~1;

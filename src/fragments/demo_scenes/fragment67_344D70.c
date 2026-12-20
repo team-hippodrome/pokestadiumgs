@@ -238,9 +238,9 @@ s32 func_82908A54(s32 arg0, s32 arg1) {
     Gfx_InitDisplayListBuffers(0x18000, 0);
     sp24 = StageContext_Allocate(0, 1, 3, 1, 2, 1);
     Font_Init(6, 0);
-    func_8004C09C(0x21);
-    func_8004C8C0(0xC1);
-    func_8004DDF4(0xA6);
+    ResourceManager_Init(0x21);
+    ResourceManager_LoadTextureFile(0xC1);
+    ModelLibrary_Load(0xA6);
     Asset_LoadToSegment((s32) ((u32) ((s32) D_1000000 & 0x0F000000) >> 0x18), &D_446E30, D_447D00, 0);
     func_8290894C();
     func_80008514(sp24);
@@ -1678,9 +1678,9 @@ void func_8290DF6C(void) {
     do {
         if (((D_8291A7C0.unk_1068 == 0x24) || (D_8291A7C0.unk_1068 == 0x25)) || (D_8291A7C0.unk_1068 == 0x26)) {
             if (D_8291B87A != 0) {
-                sHofTexture = func_8004C990(0xC1, 0);
+                sHofTexture = ResourceManager_GetTexture(0xC1, 0);
                 gSPDisplayList(D_800D0510++, D_80094E38);
-                func_8004D19C(D_8291B874, D_8291B876, sHofTexture, 0, 0);
+                Texture_Draw(D_8291B874, D_8291B876, sHofTexture, 0, 0);
             }
         }
     } while (0);

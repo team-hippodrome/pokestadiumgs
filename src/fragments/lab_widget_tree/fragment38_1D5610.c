@@ -33,7 +33,7 @@ void LabPC_InitEvolutionView(void) {
     main_pool_push_state(0x45564F56);
     D_88904190 = Util_Malloc(348);
     func_8004C4B0(69);
-    func_8004C8C0(53);
+    ResourceManager_LoadTextureFile(53);
     func_88004FF0(58);
     D_88904190->unk_150 = (s16)(u32)(((f32)func_80001FF0() * 20.0f) / 2);
     D_88904190->unk_152 = (s16)(u32)(((f32)func_80001FF0() * 2.0f) / 2);
@@ -525,7 +525,7 @@ void func_88900F54(void) {
 extern s32 func_80043678(u8 *);
 extern void func_800088DC(void);
 extern void func_88002C2C(s32, s32, s32);
-extern s32 func_8004CA10(u8 *);
+extern s32 Texture_GetWidth(u8 *);
 extern void func_88002CB8(s16, s16, s32, s32);
 extern void func_88002EC0(s16, s16, s32, s32, s32);
 
@@ -554,17 +554,17 @@ void func_88901A24(void) {
     *(s32 *)(((u8 *)D_88904190) + 0x64) = func_80043678(*(u8 **)(((u8 *)D_88904190) + 0x60));
     func_800088DC();
     GW(0xDE000000, (u32)D_80094E38);
-    func_8004D1FC(D_8800ECC4);
+    Texture_LoadBlock(D_8800ECC4);
     func_8004D27C(D_8800ECC0, 0x80, 1);
     func_88002C2C(((u8 *)D_88904190)[0x129], ((u8 *)D_88904190)[0x12A], ((u8 *)D_88904190)[0x12B]);
     if (flag != 0) {
-        GfxRect_DrawTextured(PX(0xA4), PY(0x97), 0x16B, 0xA7, 0, 0, (s32)((1024.0f * (f32)func_8004CA10(D_8800ECC4)) / 363.0f + (0.0f < (((f32)func_8004CA10(D_8800ECC4) * 1024.0f) / 363.0f) ? 0.5f : -0.5f)), 0, 0);
+        GfxRect_DrawTextured(PX(0xA4), PY(0x97), 0x16B, 0xA7, 0, 0, (s32)((1024.0f * (f32)Texture_GetWidth(D_8800ECC4)) / 363.0f + (0.0f < (((f32)Texture_GetWidth(D_8800ECC4) * 1024.0f) / 363.0f) ? 0.5f : -0.5f)), 0, 0);
     }
     if (*(s32 *)(((u8 *)D_88904190) + 0x120) == 12) {
         GW(0xE7000000, 0);
         GW(0xFB000000, 0xFFAA8CFF);
     }
-    GfxRect_DrawTextured(PX(0xA4), PY(0x147), 0x16B, 0x72, 0, 0, (s32)((1024.0f * (f32)func_8004CA10(D_8800ECC4)) / 363.0f + (0.0f < (((f32)func_8004CA10(D_8800ECC4) * 1024.0f) / 363.0f) ? 0.5f : -0.5f)), 0, 0);
+    GfxRect_DrawTextured(PX(0xA4), PY(0x147), 0x16B, 0x72, 0, 0, (s32)((1024.0f * (f32)Texture_GetWidth(D_8800ECC4)) / 363.0f + (0.0f < (((f32)Texture_GetWidth(D_8800ECC4) * 1024.0f) / 363.0f) ? 0.5f : -0.5f)), 0, 0);
     GW(0xE7000000, 0);
     GW(0xE200001C, 0x0F0A7008);
     if (flag != 0) {
@@ -590,7 +590,7 @@ void func_88901A24(void) {
         case 8:
         case 10:
             GW(0xDE000000, (u32)D_80094E00);
-            func_8004D19C(*(s8 *)(((u8 *)D_88904190) + 0x12D) + 0x1E9, *(s8 *)(((u8 *)D_88904190) + 0x12E) + 0x195, func_8004C990(0x35, D_88903E48[((u8 *)D_88904190)[0x13D]]), 0, 0x200000);
+            Texture_Draw(*(s8 *)(((u8 *)D_88904190) + 0x12D) + 0x1E9, *(s8 *)(((u8 *)D_88904190) + 0x12E) + 0x195, ResourceManager_GetTexture(0x35, D_88903E48[((u8 *)D_88904190)[0x13D]]), 0, 0x200000);
             ((u8 *)D_88904190)[0x13D]++;
             if (((u8 *)D_88904190)[0x13D] >= 0xCU) {
                 ((u8 *)D_88904190)[0x13D] = 0;
@@ -652,7 +652,7 @@ void func_88901A24(void) {
             case 14: strId = 18; break;
         }
         Font_DrawString(D_8800687C, *(s8 *)(((u8 *)D_88904190) + 0x12D) + 0xAE, *(s8 *)(((u8 *)D_88904190) + 0x12E) + 0x14F,
-                      func_8004C8A0(buf, 0x100, 0x45, strId), 1);
+                      Text_FormatString(buf, 0x100, 0x45, strId), 1);
         Font_DrawQueuedItems();
     }
     switch (*(s32 *)(((u8 *)D_88904190) + 0x120)) {

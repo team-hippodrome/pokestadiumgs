@@ -379,7 +379,7 @@ u32 func_87F0B4AC(void *state, f32 *arg1, f32 *arg2, s16 *arg3) {
     return ((struct MotionState *)state)->flags;
 }
 void func_87F0BD10(void) {
-    func_8004C8C0(447);
+    ResourceManager_LoadTextureFile(447);
 }
 
 void func_87F0BD30(u8 *arg0, u16 arg1, u16 arg2, s32 arg3) {
@@ -414,22 +414,22 @@ void func_87F0BD48(SlotPanelBackground *arg0) {
     b = arg0->color.channels.b;
     gDPSetEnvColor(D_800D0510++, r, g, b, arg0->color.channels.a);
 
-    texture = (u16 *)func_8004C990(0x1BF, 0);
-    func_8004D1FC((u8 *)texture);
+    texture = (u16 *)ResourceManager_GetTexture(0x1BF, 0);
+    Texture_LoadBlock((u8 *)texture);
     GfxRect_DrawTextured(0, 0, arg0->width - texture[0], arg0->height - texture[1], 0, 0, 0x400, 0x400, 0);
 
-    texture = (u16 *)func_8004C990(0x1BF, 1);
-    func_8004D1FC((u8 *)texture);
+    texture = (u16 *)ResourceManager_GetTexture(0x1BF, 1);
+    Texture_LoadBlock((u8 *)texture);
     GfxRect_DrawTextured(arg0->width - texture[0], 0, texture[0], arg0->height - texture[1], 0, 0, 0x400, 0x400,
                          0);
 
-    texture = (u16 *)func_8004C990(0x1BF, 2);
-    func_8004D1FC((u8 *)texture);
+    texture = (u16 *)ResourceManager_GetTexture(0x1BF, 2);
+    Texture_LoadBlock((u8 *)texture);
     GfxRect_DrawTextured(0, arg0->height - texture[1], arg0->width - texture[0], texture[1], 0, 0, 0x400, 0x400,
                          0);
 
-    texture = (u16 *)func_8004C990(0x1BF, 3);
-    func_8004D1FC((u8 *)texture);
+    texture = (u16 *)ResourceManager_GetTexture(0x1BF, 3);
+    Texture_LoadBlock((u8 *)texture);
     GfxRect_DrawTextured(arg0->width - texture[0], arg0->height - texture[1], texture[0], texture[1], 0, 0, 0x400,
                          0x400, 0);
 

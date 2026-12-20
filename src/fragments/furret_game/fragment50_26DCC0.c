@@ -77,7 +77,7 @@ void SceneModels_CreatePairs(void) {
 
 void func_862075BC(void) {
     s32 handle;
-    func_8004DDF4(0xB7);
+    ModelLibrary_Load(0xB7);
     handle = MainPool_AllocState(main_pool_get_available(), 0);
     *(s32 *)(((u8 *)D_8620E198) + 0x16C) = WidgetTree_RunMessagePanelSilent(handle, 0xB7);
     MainPool_FinalizeAllocation(handle);

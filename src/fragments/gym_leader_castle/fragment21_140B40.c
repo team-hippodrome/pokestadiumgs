@@ -18,9 +18,9 @@ extern void _bzero(void *, s32);
 /* Declarations carried over from fragment21_13FFA0.c, which this file
  * continued before func_82500780 was given its own file. */
 
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern s32 func_8004D1FC(u8 *);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern s32 Texture_Draw(s32, s32, s32, s32, s32);
+extern s32 Texture_LoadBlock(u8 *);
 s32 func_825001F8(s32 arg0, void *arg1);
 #ifndef ROUND_MAX
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
@@ -79,8 +79,8 @@ s32 func_82500CF0(s32 arg0, void *arg1) { s32 index = *(s32 *)((u8 *)arg1 + 0x20
 // 'r_rg': the frame image, faded with the window.
 s32 func_82500D24(s32 arg0, void *arg1) { s32 index = *(s32 *)((u8 *)arg1 + 0x20); switch (arg0) { case 0: D_82508FAC[index] = arg1; break; case 1: *(u8 *)((u8 *)arg1 + 0x2F) = D_82508F94; break; } return 0; }
 
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D1FC(u8 *);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern s32 Texture_LoadBlock(u8 *);
 // 'clmp': stretches its image left and right of the 'r_rg' frame.
 s32 func_82500D68(s32 arg0, u8 *arg1) {
     s32 pad0; // FAKE
@@ -100,7 +100,7 @@ s32 func_82500D68(s32 arg0, u8 *arg1) {
             *(u16 *)(arg1 + 2) &= 0xFFFD;
             break;
         case 1:
-            tex = (u8 *)func_8004C990(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26));
+            tex = (u8 *)ResourceManager_GetTexture(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26));
             if (tex == NULL) {
                 break;
             }
@@ -108,10 +108,10 @@ s32 func_82500D68(s32 arg0, u8 *arg1) {
             if (rec == NULL) {
                 break;
             }
-            bar = (u8 *)func_8004C990(*(u16 *)(rec + 0x24), *(u16 *)(rec + 0x26));
+            bar = (u8 *)ResourceManager_GetTexture(*(u16 *)(rec + 0x24), *(u16 *)(rec + 0x26));
             gSPDisplayList(D_800D0510++, D_80094E38);
             gDPSetEnvColor(D_800D0510++, 255, 255, 255, D_82508F94);
-            func_8004D1FC(tex);
+            Texture_LoadBlock(tex);
             y = *(s16 *)(rec + 0xA);
             h = *(u16 *)(bar + 2);
             w = *(s16 *)(rec + 8);
@@ -123,7 +123,7 @@ s32 func_82500D68(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+extern s32 Texture_Draw(s32, s32, s32, s32, s32);
 
 void func_82500EF4(s32 x, s32 y, s32 tex, u8 *env, u8 *prim) {
     gSPDisplayList(D_800D0510++, D_80094E78);
@@ -131,11 +131,11 @@ void func_82500EF4(s32 x, s32 y, s32 tex, u8 *env, u8 *prim) {
     gDPSetAlphaCompare(D_800D0510++, G_AC_DITHER);
     gDPSetEnvColor(D_800D0510++, ((Color_RGBA8 *)env)->r, ((Color_RGBA8 *)env)->g, ((Color_RGBA8 *)env)->b, ((Color_RGBA8 *)env)->a);
     gDPSetPrimColor(D_800D0510++, 0, 0, ((Color_RGBA8 *)prim)->r, ((Color_RGBA8 *)prim)->g, ((Color_RGBA8 *)prim)->b, ((Color_RGBA8 *)prim)->a);
-    func_8004D19C(x, y, tex, 0, 0);
+    Texture_Draw(x, y, tex, 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-extern s32 func_8004C990(s32, s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
 void func_82500EF4(s32, s32, s32, u8 *, u8 *);
 
 // 'r_li': drawn in the 'r_cl' colours.
@@ -160,7 +160,7 @@ s32 func_82501034(s32 arg0, u8 *arg1) {
                 *(unk_func_82501034 *)color1 = *(unk_func_82501034 *)(*(u8 **)(entry + 0x1C) + 0x2C);
             }
             arg1[0x2F] = D_82508F92;
-            func_82500EF4(*(s16 *)(arg1 + 8), *(s16 *)(arg1 + 0xA), func_8004C990(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26)), color0, color1);
+            func_82500EF4(*(s16 *)(arg1 + 8), *(s16 *)(arg1 + 0xA), ResourceManager_GetTexture(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26)), color0, color1);
             break;
     }
     return 0;
@@ -208,8 +208,8 @@ s32 func_825010F8(s32 arg0, u8 *arg1) {
 // 'slif': shown once the window has its full size.
 s32 func_82501244(s32 arg0, void *arg1) { s32 index; u8 *entry; index = *(s32 *)((u8 *)arg1 + 0x20); if ((arg0 != 0) && (arg0 == 1)) { entry = (u8 *)&D_82508F88 + index * 2; if ((*(s16 *)(entry + 0x34) == D_82508F96) && (*(s16 *)(entry + 0x38) == D_82508F98)) { *(u16 *)((u8 *)arg1 + 2) |= 2; } else { *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD; } } return 0; }
 
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(u8 *, s32 *);
+extern s32 UiScript_Load(s32);
+extern void UiScript_CheckResources(u8 *, s32 *);
 extern void func_8004E308(void *, void *, s32);
 void func_825012B4(void) {
     u8 *cfg;
@@ -224,9 +224,9 @@ void func_825012B4(void) {
     for (i = 0; i < 2; i++) {
         slot = D_82508F68 + i * 4;
         if (*(s16 *)(cfg + 0x44) >= 0) {
-            resource = func_8004DC6C(*(s16 *)(cfg + 0x44));
+            resource = UiScript_Load(*(s16 *)(cfg + 0x44));
             if (resource != 0) {
-                func_8004DCFC((u8 *)resource, NULL);
+                UiScript_CheckResources((u8 *)resource, NULL);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 *(s32 *)(slot + 0x34) = func_8004EB58((s32)pool, resource);
                 MainPool_FinalizeAllocation(pool);
@@ -781,8 +781,8 @@ void func_82502528(void) {
 
 extern s32 func_8006AB68(s32, s32, s32);
 extern void func_8004C4B0();
-extern void *func_8004C874(s32, s32);
-extern s32 func_8004E0F0(s32, s32, s32);
+extern void *Text_GetString(s32, s32);
+extern s32 ResourceManager_LoadTrainerImage(s32, s32, s32);
 
 void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5) {
     s32 pad; // FAKE
@@ -816,13 +816,13 @@ void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5) 
                     b = -1;
                     main_pool_push_state(0x746D7367); // 'tmsg'
                     func_8004C4B0(sub->id + 0x4C);
-                    ret = func_8004C874(sub->id + 0x4C, 0);
+                    ret = Text_GetString(sub->id + 0x4C, 0);
                     if (ret != NULL) {
                         Text_GetFaceTagArgs(&a, &b, ret);
                     }
                     main_pool_pop_state(0x746D7367); // 'tmsg'
                     if (a != -1 && b != -1) {
-                        *(s32 *)(p0 + 0x1C + j * 4) = func_8004E0F0(0, a, b);
+                        *(s32 *)(p0 + 0x1C + j * 4) = ResourceManager_LoadTrainerImage(0, a, b);
                     }
                 }
             }
@@ -1070,11 +1070,11 @@ s32 func_82502E60(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4) {
 }
 
 extern void func_82500780();
-extern s32 func_8004D690(s32);
-extern void func_8004C8C0(s32);
+extern s32 ResourceManager_LoadImage(s32);
+extern void ResourceManager_LoadTextureFile(s32);
 extern void func_800355E4(s32);
-extern void func_8004DCFC(u8 *, s32 *);
-extern void *func_8004C874(s32, s32);
+extern void UiScript_CheckResources(u8 *, s32 *);
+extern void *Text_GetString(s32, s32);
 /* Runtime storage between func_82502854's record (0x82508D08) and
  * func_82502EBC's (0x82508F70); other objects live there in retail. */
 static u8 sFragment21RuntimeGap[0x260];
@@ -1105,8 +1105,8 @@ void func_82502EBC(s32 arg0, s32 arg1) {
     *(s16 *)(D_82508F68 + 0x16) = 0;
     switch (arg0) {
     case 2:
-        D_82508D00 = func_8004D690(0x1B);
-        res = func_8004DC6C(0xD1);
+        D_82508D00 = ResourceManager_LoadImage(0x1B);
+        res = UiScript_Load(0xD1);
         cfg = D_825086CC;
         list = *(u8 **)(cfg + 0x1C);
         count = *(s16 *)(cfg + 0x18);
@@ -1118,8 +1118,8 @@ void func_82502EBC(s32 arg0, s32 arg1) {
         *(s16 *)(D_82508F68 + 4) = 0;
         break;
     case 3:
-        D_82508D00 = func_8004D690(0xD);
-        res = func_8004DC6C(0xD4);
+        D_82508D00 = ResourceManager_LoadImage(0xD);
+        res = UiScript_Load(0xD4);
         cfg = D_82508714;
         list = *(u8 **)(cfg + 0x1C);
         count = *(s16 *)(cfg + 0x18);
@@ -1131,8 +1131,8 @@ void func_82502EBC(s32 arg0, s32 arg1) {
         *(s16 *)(D_82508F68 + 4) = 1;
         break;
     default:
-        D_82508D00 = func_8004D690(0x1A);
-        res = func_8004DC6C(0xCB);
+        D_82508D00 = ResourceManager_LoadImage(0x1A);
+        res = UiScript_Load(0xCB);
         cfg = D_82508684;
         list = *(u8 **)(cfg + 0x1C);
         count = *(s16 *)(cfg + 0x18);
@@ -1150,7 +1150,7 @@ void func_82502EBC(s32 arg0, s32 arg1) {
     }
     func_800226C0(a0v);
     if (res != 0) {
-        func_8004DCFC((u8 *)res, 0);
+        UiScript_CheckResources((u8 *)res, 0);
     }
     if (res != 0) {
         pool = MainPool_AllocState(main_pool_get_available(), 0);
@@ -1244,7 +1244,7 @@ void func_82502EBC(s32 arg0, s32 arg1) {
         D_82508F70.unk6 = *(s16 *)(cfg + 0x20);
         ((s16 *)&D_82508F70)[3] = *(s16 *)(cfg + 0x20);
         D_82508F84 = cfg;
-        func_8004C8C0(*(s16 *)(cfg + 0x22));
+        ResourceManager_LoadTextureFile(*(s16 *)(cfg + 0x22));
     }
     if (flag3C != 0) {
         if (func_82501490(arg0, D_82508F6A, list + D_82508F6A * 0x30, D_82508FD8[0], 1) != 0) {
@@ -1278,7 +1278,7 @@ void func_82502EBC(s32 arg0, s32 arg1) {
         }
     }
     func_817000A4();
-    func_81700974(0, 0, 0x30, 0x10, func_8004C874(0x31, v44), &D_825087E0, &D_825087E4, *(s16 *)D_82508680);
+    func_81700974(0, 0, 0x30, 0x10, Text_GetString(0x31, v44), &D_825087E0, &D_825087E4, *(s16 *)D_82508680);
     if (arg1 != 0) {
         func_81700C70(0);
     }

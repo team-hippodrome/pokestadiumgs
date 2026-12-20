@@ -153,8 +153,8 @@ void func_864002CC(void) {
     }
 }
 
-void * func_8004C990();
-extern void *func_8004CA60(void *);
+void * ResourceManager_GetTexture();
+extern void *Texture_GetData(void *);
 extern void func_8003CD84(void);
 extern u8 D_86409718[];
 extern u8 D_864098C0[];
@@ -200,7 +200,7 @@ void func_864004B4(s32 arg0, s32 arg1) {
     }
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, r, g, b, alpha);
-    gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)func_8004C990(0x9F, idx)));
+    gSPSegment(D_800D0510++, 0xF, Texture_GetData((u8 *)ResourceManager_GetTexture(0x9F, idx)));
     gSPDisplayList(D_800D0510++, D_864098C0);
     func_8003CD84();
 }
@@ -393,7 +393,7 @@ void func_86400DDC(s32 arg0, s32 arg1)
     {
       Gfx *segment = D_800D0510++;
       segment->words.w0 = 0xDB06003C;
-      segment->words.w1 = (u32) func_8004CA60(func_8004C990(0x96, alpha, &D_800D0510));
+      segment->words.w1 = (u32) Texture_GetData(ResourceManager_GetTexture(0x96, alpha, &D_800D0510));
     }
     {
       Gfx *_g = (Gfx *) (D_800D0510++);
@@ -2159,12 +2159,12 @@ void func_86405EA4(void) {
 // The tag and members are the header's.
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
-extern s32 func_8004DDF4(s32);
+extern s32 ModelLibrary_Load(s32);
 extern s32 func_80040E80(s32, void *);
-extern u8 *func_8004DF38(s32, s32, s32);
+extern u8 *ModelLibrary_BuildModel(s32, s32, s32);
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
-extern s32 func_8004E018(s32, s32, s32, ColorAdjustment);
-void * func_8004C990();
+extern s32 ModelLibrary_BuildTintedModel(s32, s32, s32, ColorAdjustment);
+void * ResourceManager_GetTexture();
 extern s32 func_87F08E3C(void *, s32);
 extern void func_87F024CC(void);
 extern s32 func_86407610(void);
@@ -2205,11 +2205,11 @@ void func_86405F28(void)
   {
     func_87F0C694((u8 *)D_86416C00 + 0x9C, 0x14);
   }
-  func_8004DDF4(0x71);
+  ModelLibrary_Load(0x71);
   pool = MainPool_AllocState(main_pool_get_available(), 0);
   *((s32 *) ((u8 *)D_86416C00 + 0x6C)) = func_80040E80((s32) pool, D_86409734);
-  *((u8 **) ((u8 *)D_86416C00 + 0x7A8)) = func_8004DF38((s32) pool, 0x71, 0);
-  *((u8 **) ((u8 *)D_86416C00 + 0x7AC)) = func_8004DF38((s32) pool, 0x71, 1);
+  *((u8 **) ((u8 *)D_86416C00 + 0x7A8)) = ModelLibrary_BuildModel((s32) pool, 0x71, 0);
+  *((u8 **) ((u8 *)D_86416C00 + 0x7AC)) = ModelLibrary_BuildModel((s32) pool, 0x71, 1);
   *((s32 *) ((u8 *)D_86416C00 + 0x7B4)) = func_80040E80((s32) pool, D_86409928);
   *((s32 *) ((u8 *)D_86416C00 + 0x7B8)) = func_80040E80((s32) pool, D_8640995C);
   MainPool_FinalizeAllocation(pool);
@@ -2221,11 +2221,11 @@ void func_86405F28(void)
   }
   for (i = 0; i < 4; i++)
   {
-    func_8004DDF4(0x6C);
+    ModelLibrary_Load(0x6C);
     pool = MainPool_AllocState(main_pool_get_available(), 0);
     tint = func_87F0AD50((s32) (*((u8 **) ((u8 *)D_86416C00 + 0x70))), 6, i);
-    *((s32 *) (((u8 *)D_86416C00 + (i * 4)) + 0x788)) = func_8004E018((s32) pool, 0x6C, 0, tint);
-    *((s32 *) (((u8 *)D_86416C00 + (i * 4)) + 0x798)) = func_8004E018((s32) pool, 0x6C, 1, tint);
+    *((s32 *) (((u8 *)D_86416C00 + (i * 4)) + 0x788)) = ModelLibrary_BuildTintedModel((s32) pool, 0x6C, 0, tint);
+    *((s32 *) (((u8 *)D_86416C00 + (i * 4)) + 0x798)) = ModelLibrary_BuildTintedModel((s32) pool, 0x6C, 1, tint);
     MainPool_FinalizeAllocation(pool);
   }
 
@@ -2233,7 +2233,7 @@ void func_86405F28(void)
   // after the tint loop, which is what makes that loop end `slti at,s2,4; bnez` instead of
   // `li at,4; bne s2,at`. Removing it scores 440 (8 rows).
   i ^= 0;
-  *((s32 *) ((u8 *)D_86416C00 + 0xB550)) = func_87F08E3C((void *) func_8004C990(0x96, D_86409720), 0x0F000000);
+  *((s32 *) ((u8 *)D_86416C00 + 0xB550)) = func_87F08E3C((void *) ResourceManager_GetTexture(0x96, D_86409720), 0x0F000000);
   ModelRenderer_InitDisplayRoots();
   func_87F024CC();
   func_86407610();
@@ -2644,15 +2644,15 @@ s32 func_86406CF8(s32 arg0, s32 arg1) {
     }
     Gfx_InitDisplayListBuffers(0x20000, 0);
     var_v0 = func_800082E0(0, 0, 2, 1, 2, 1);
-    func_8004C09C(291);
+    ResourceManager_Init(291);
     func_87F09EBC((u8 *)D_86416C00 + 0x724, *(s32 *)((u8 *)D_86416C00 + 0x70));
     func_87F06EAC(100, (u8 *)D_86416C00 + 0xA8, *(s32 *)((u8 *)D_86416C00 + 0x70));
-    func_8004C8C0(150);
-    func_8004C8C0(159);
-    func_8004C8C0(434);
-    func_8004C8C0(385);
-    func_8004C8C0(386);
-    func_8004C8C0(387);
+    ResourceManager_LoadTextureFile(150);
+    ResourceManager_LoadTextureFile(159);
+    ResourceManager_LoadTextureFile(434);
+    ResourceManager_LoadTextureFile(385);
+    ResourceManager_LoadTextureFile(386);
+    ResourceManager_LoadTextureFile(387);
     func_87F061D0();
     Font_Init(*(s32 *)((u8 *)D_86416C00 + 0xB0) | 2, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);

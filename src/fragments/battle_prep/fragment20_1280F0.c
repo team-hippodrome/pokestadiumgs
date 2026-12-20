@@ -157,7 +157,7 @@ s32 func_826003BC(s32 arg0, void *arg1) {
     }
     Gfx_InitDisplayListBuffers(0x10000, 0);
     configuration = func_800082E0(1, 0, 2, 0, 2, 1);
-    func_8004C09C(0x43);
+    ResourceManager_Init(0x43);
     func_8004C4B0(0x29);
     func_8004C4B0(0x48);
     func_8004C4B0(0x2A);

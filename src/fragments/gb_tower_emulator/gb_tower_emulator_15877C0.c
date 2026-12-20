@@ -60,9 +60,9 @@ extern u8 D_8152FC5A;
 extern u8* D_8152EA50;
 extern u8 D_8152FC80;
 extern s32 D_8152FC54;
-s32 func_8004C09C(u16 flags);
+s32 ResourceManager_Init(u16 flags);
 s32 func_8004C4B0(s32 value);
-void* func_8004C874(s32 arg0, s32 arg1);
+void* Text_GetString(s32 arg0, s32 arg1);
 void func_8004C398(void);
 extern s8 D_8152FCB0[]; // strings copied from the message table
 extern s8* D_81530CB0[0x18];
@@ -2656,7 +2656,7 @@ s32 func_81506360(void) {
     s8* src;
     s8* dst;
 
-    if (func_8004C09C(2) == 0) {
+    if (ResourceManager_Init(2) == 0) {
         return 0;
     }
     if (func_8004C4B0(0x3E) == 0) {
@@ -2664,7 +2664,7 @@ s32 func_81506360(void) {
     }
     dst = D_8152FCB0;
     for (i = 0; i < 0x18; i++) {
-        src = func_8004C874(0x3E, i);
+        src = Text_GetString(0x3E, i);
         if (src == NULL) {
             return 0;
         }

@@ -12,7 +12,7 @@
 // The 48 name slots at D_8419C0C0 (the table ends at D_8419D7A0); func_8413E490 searches them by tag.
 
 // Returns if a slot already has tag arg0; otherwise claims the first empty slot (tag 0) and copies
-// the string func_8004C874(7, arg0 - 1) into its name.
+// the string Text_GetString(7, arg0 - 1) into its name.
 void func_8413E410(u8 arg0) {
     s32 i;
 
@@ -22,7 +22,7 @@ void func_8413E410(u8 arg0) {
         }
         if (((unk_D_8419C0C0 *)&D_8419C0C0)[i].tag == 0) {
             ((unk_D_8419C0C0 *)&D_8419C0C0)[i].tag = arg0;
-            sprintf(((unk_D_8419C0C0 *)&D_8419C0C0)[i].name, (char *)func_8004C874(7, arg0 - 1));
+            sprintf(((unk_D_8419C0C0 *)&D_8419C0C0)[i].name, (char *)Text_GetString(7, arg0 - 1));
             return;
         }
     }
@@ -86,18 +86,18 @@ void func_8413E6B8(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 }
 
 void func_8413E728(u8 arg0) {
-    func_8004C8C0(0x157);
+    ResourceManager_LoadTextureFile(0x157);
     if (arg0 != 0) {
-        func_8004C8C0(0x139);
+        ResourceManager_LoadTextureFile(0x139);
     } else {
-        func_8004C8C0(0x24);
-        func_8004C8C0(0x1E);
-        func_8004C8C0(0x23);
-        func_8004C8C0(0x20);
-        func_8004C8C0(0x21);
-        func_8004C8C0(0x1F);
-        func_8004C8C0(0x22);
-        func_8004C8C0(0x7A);
+        ResourceManager_LoadTextureFile(0x24);
+        ResourceManager_LoadTextureFile(0x1E);
+        ResourceManager_LoadTextureFile(0x23);
+        ResourceManager_LoadTextureFile(0x20);
+        ResourceManager_LoadTextureFile(0x21);
+        ResourceManager_LoadTextureFile(0x1F);
+        ResourceManager_LoadTextureFile(0x22);
+        ResourceManager_LoadTextureFile(0x7A);
     }
 }
 
@@ -217,8 +217,8 @@ void func_8413E8E4(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u
     }
 }
 
-extern s32 func_8004CA10(u16 *);
-extern s32 func_8004CA24(u16 *);
+extern s32 Texture_GetWidth(u16 *);
+extern s32 Texture_GetHeight(u16 *);
 void func_8413E8E4(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7, s32 arg8, s32 arg9);
 void func_8413EC88(s16 arg0, s16 arg1, u16 arg2, u16 arg3, void *arg4) {
     s32 sp44;
@@ -227,15 +227,15 @@ void func_8413EC88(s16 arg0, s16 arg1, u16 arg2, u16 arg3, void *arg4) {
     s32 sp24 = 1;
     u8 *sp34;
 
-    sp44 = func_8004CA10((u16 *)arg4);
-    sp40 = func_8004CA24((u16 *)arg4);
-    sp34 = func_8004CA60((u8 *)arg4);
-    sp3C = func_8004CA38((u8 *)arg4);
-    func_8413E8E4(arg0, arg1, arg2, arg3, sp44, sp40, sp34, sp3C, func_8004CA4C((u8 *)arg4), sp24);
+    sp44 = Texture_GetWidth((u16 *)arg4);
+    sp40 = Texture_GetHeight((u16 *)arg4);
+    sp34 = Texture_GetData((u8 *)arg4);
+    sp3C = Texture_GetFormat((u8 *)arg4);
+    func_8413E8E4(arg0, arg1, arg2, arg3, sp44, sp40, sp34, sp3C, Texture_GetSize((u8 *)arg4), sp24);
 }
 
 /* mkdraft:func_8413ED28 begin */
-extern u8 *func_8004E0F0(u8 *, s32, s32);
+extern u8 *ResourceManager_LoadTrainerImage(u8 *, s32, s32);
 
 void func_8413ED28(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     u8 *res;
@@ -246,7 +246,7 @@ void func_8413ED28(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     unk82 = res[0x82];
     unk83 = res[0x83];
     if (unk82 != D_84186180 || unk83 != D_84186184) {
-        if (func_8004E0F0(D_8419A0B8, unk82, unk83) == 0) {
+        if (ResourceManager_LoadTrainerImage(D_8419A0B8, unk82, unk83) == 0) {
             return;
         }
         D_84186180 = unk82;
@@ -257,8 +257,8 @@ void func_8413ED28(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 /* mkdraft:func_8413ED28 end */
 
 void func_8413EDCC(void) {
-    void *value = func_8004C990(0x21, 3);
-    func_8004D1FC(value);
+    void *value = ResourceManager_GetTexture(0x21, 3);
+    Texture_LoadBlock(value);
 }
 
 void BattleUi_DrawTexturedBorder(s16 x, s16 y, u16 width, u16 height) {
@@ -278,8 +278,8 @@ void BattleUi_DrawTexturedBorder(s16 x, s16 y, u16 width, u16 height) {
 }
 
 void func_8413F034(void) {
-    void *value = func_8004C990(0x1F, 0);
-    func_8004D1FC(value);
+    void *value = ResourceManager_GetTexture(0x1F, 0);
+    Texture_LoadBlock(value);
 }
 
 extern void func_80044270(s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -309,8 +309,8 @@ void func_8413F12C(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 }
 
 void func_8413F1F8(void) {
-    void *value = func_8004C990(0x21, 0);
-    func_8004D1FC(value);
+    void *value = ResourceManager_GetTexture(0x21, 0);
+    Texture_LoadBlock(value);
 }
 
 extern void func_80044270(s32,s32,s32,s32,s32,s32,s32,s32,s32);
@@ -319,8 +319,8 @@ void func_8413F224(s16 arg0, s16 arg1) {
 }
 
 void func_8413F27C(void) {
-    void *value = func_8004C990(0x21, 1);
-    func_8004D1FC(value);
+    void *value = ResourceManager_GetTexture(0x21, 1);
+    Texture_LoadBlock(value);
 }
 
 void func_8413F2A8(s16 arg0, s16 arg1) {
@@ -328,8 +328,8 @@ void func_8413F2A8(s16 arg0, s16 arg1) {
 }
 
 void func_8413F300(void) {
-    void *value = func_8004C990(0x20, 7);
-    func_8004D1FC(value);
+    void *value = ResourceManager_GetTexture(0x20, 7);
+    Texture_LoadBlock(value);
 }
 
 void func_8413F32C(s16 arg0, s16 arg1, u8 arg2) {
@@ -366,8 +366,8 @@ void func_8413F498(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
 /* mkdraft:func_8413F5A8 begin */
 
 void func_8413F5A8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
-    s32 value = (s32)func_8004C990((s32)arg2, (s32)arg3);
-    func_8004D19C((s32)arg0, (s32)arg1, value, 0, 0);
+    s32 value = (s32)ResourceManager_GetTexture((s32)arg2, (s32)arg3);
+    Texture_Draw((s32)arg0, (s32)arg1, value, 0, 0);
 }
 /* mkdraft:func_8413F5A8 end */
 
@@ -417,8 +417,8 @@ void func_8413F7F0(s16 arg0, s16 arg1) {
 }
 
 void func_8413F82C(void) {
-    void *value = func_8004C990(0x20, 5);
-    func_8004D1FC(value);
+    void *value = ResourceManager_GetTexture(0x20, 5);
+    Texture_LoadBlock(value);
 }
 
 void func_8413F858(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
@@ -449,8 +449,8 @@ void func_8413F988(u16 arg0, u16 arg1) {
 }
 
 void func_8413FA34(void) {
-    void *value = func_8004C990(0x20, 6);
-    func_8004D1FC(value);
+    void *value = ResourceManager_GetTexture(0x20, 6);
+    Texture_LoadBlock(value);
 }
 
 void func_8413FA60(s16 arg0, s16 arg1) {
@@ -458,8 +458,8 @@ void func_8413FA60(s16 arg0, s16 arg1) {
 }
 
 void func_8413FAB8(void) {
-    void *value = func_8004C990(0x7A, 0);
-    func_8004D1FC(value);
+    void *value = ResourceManager_GetTexture(0x7A, 0);
+    Texture_LoadBlock(value);
 }
 
 void func_8413FAE4(s16 arg0, s16 arg1) {
@@ -467,13 +467,13 @@ void func_8413FAE4(s16 arg0, s16 arg1) {
 }
 
 void func_8413FB3C(s16 arg0, s16 arg1) {
-    void *value = func_8004C990(0x22, 0);
-    func_8004D19C(arg0, arg1, (s32)value, 0, 0);
+    void *value = ResourceManager_GetTexture(0x22, 0);
+    Texture_Draw(arg0, arg1, (s32)value, 0, 0);
 }
 
 void func_8413FB80(s16 arg0, s16 arg1) {
-    void *value = func_8004C990(0x22, 1);
-    func_8004D19C(arg0, arg1, (s32)value, 0, 0);
+    void *value = ResourceManager_GetTexture(0x22, 1);
+    Texture_Draw(arg0, arg1, (s32)value, 0, 0);
 }
 
 void func_8413FBC4(s16 arg0, s16 arg1, u8 arg2) {
@@ -493,9 +493,9 @@ void func_8413FC34(void)
 
     total = D_84186DEC;
     total += D_84186DE8;
-    first = Font_MeasureTextExtent(2, -2, func_8004C874(0x10, 5));
+    first = Font_MeasureTextExtent(2, -2, Text_GetString(0x10, 5));
     total += first;
-    second = Font_MeasureTextExtent(2, -2, func_8004C874(0x10, 6));
+    second = Font_MeasureTextExtent(2, -2, Text_GetString(0x10, 6));
     total += second;
     x = D_84186DE0 / 2 - total / 2;
     D_8419D7A4[0] = x;
@@ -575,7 +575,7 @@ void func_84140270(void *arg0) {
         ((unk_3ADCA0 *)arg0)->unk_0C,
         ((unk_3ADCA0 *)arg0)->unk_0E,
         ((unk_3ADCA0 *)arg0)->unk_10,
-        func_8004C990(0x157, 0));
+        ResourceManager_GetTexture(0x157, 0));
     func_8413FDB0(arg0);
 }
 
@@ -590,12 +590,12 @@ void func_841402FC(void *arg0) {
     s32 size;
     u8 *texture;
 
-    asset = func_8004C990(0x157, 1);
-    width = func_8004CA10((u16 *)asset);
-    height = func_8004CA24((u16 *)asset);
-    texture = func_8004CA60(asset);
-    format = func_8004CA38(asset);
-    size = func_8004CA4C(asset);
+    asset = ResourceManager_GetTexture(0x157, 1);
+    width = Texture_GetWidth((u16 *)asset);
+    height = Texture_GetHeight((u16 *)asset);
+    texture = Texture_GetData(asset);
+    format = Texture_GetFormat(asset);
+    size = Texture_GetSize(asset);
     gSPDisplayList(D_800D0510++, D_841869E0);
     ParticleGfx_SetPrimColor_fragment79(((unk_3ADCA0 *)arg0)->unk_22, ((unk_3ADCA0 *)arg0)->unk_23,
                                         ((unk_3ADCA0 *)arg0)->unk_24, ((unk_3ADCA0 *)arg0)->unk_25);
@@ -624,12 +624,12 @@ void func_84140474(void *arg0) {
     s32 size;
     u8 *texture;
 
-    asset = func_8004C990(0x157, 1);
-    width = func_8004CA10((u16 *)asset);
-    height = func_8004CA24((u16 *)asset);
-    texture = func_8004CA60(asset);
-    format = func_8004CA38(asset);
-    size = func_8004CA4C(asset);
+    asset = ResourceManager_GetTexture(0x157, 1);
+    width = Texture_GetWidth((u16 *)asset);
+    height = Texture_GetHeight((u16 *)asset);
+    texture = Texture_GetData(asset);
+    format = Texture_GetFormat(asset);
+    size = Texture_GetSize(asset);
     gSPDisplayList(D_800D0510++, D_841869E0);
     ParticleGfx_SetPrimColor_fragment79(((unk_3ADCA0 *)arg0)->unk_22, ((unk_3ADCA0 *)arg0)->unk_23,
                                         ((unk_3ADCA0 *)arg0)->unk_24, ((unk_3ADCA0 *)arg0)->unk_25);
@@ -674,12 +674,12 @@ void func_84140718(void *arg0) {
     u32 format;
     s32 size;
     u8 *texture;
-    asset = func_8004C990(305,0);
-    width = func_8004CA10((u16 *)asset);
-    height = func_8004CA24((u16 *)asset);
-    texture = func_8004CA60(asset);
-    format = func_8004CA38(asset);
-    size = func_8004CA4C(asset);
+    asset = ResourceManager_GetTexture(305,0);
+    width = Texture_GetWidth((u16 *)asset);
+    height = Texture_GetHeight((u16 *)asset);
+    texture = Texture_GetData(asset);
+    format = Texture_GetFormat(asset);
+    size = Texture_GetSize(asset);
     gSPDisplayList(D_800D0510++,D_841869E0);
     stage = ((unk_3ADCA0 *)arg0)->unk_09;
     if (stage >= 8) {
@@ -2057,11 +2057,11 @@ void func_84144634(u8 *state) {
 extern void Font_DrawString(void *, s32, s32, s32, s32);
 void func_8414491C(struct R { u8 pad[10]; s16 x; s16 y; } *arg0) {
     s32 image;
-    image = func_8004C874(0x10, 7);
+    image = Text_GetString(0x10, 7);
     Font_PrintfAligned(arg0->x + D_84186DF0, arg0->y + D_84186DF4, 1, (void *)image);
-    image = func_8004C874(0x10, 5);
+    image = Text_GetString(0x10, 5);
     Font_DrawString(D_8419A0B0, arg0->x + D_8419D7A4[0], arg0->y + D_84186DF8, image, 1);
-    image = func_8004C874(0x10, 6);
+    image = Text_GetString(0x10, 6);
     Font_DrawString(D_8419A0B0, (s32)D_8419D7A6 + arg0->x, arg0->y + D_84186DF8, image, 1);
 }
 
@@ -2071,7 +2071,7 @@ void func_84144A00(void *arg0) {
 
     index = ((unk_3ADCA0 *)arg0)->unk_01;
     func_8004C54C(0x1A, D_84195200[index] + 0x34);
-    func_8004C8A0(
+    Text_FormatString(
         sp20 + 4,
         0x28,
         0x10,
@@ -2124,7 +2124,7 @@ void func_84144B98(void *arg0) {
 }
 
 void func_84144BF4(void *arg0) {
-    s32 resource = func_8004C874(0x16, 0);
+    s32 resource = Text_GetString(0x16, 0);
     ((unk_3ADCA0 *)arg0)->unk_0A = ((unk_3ADCA0 *)arg0)->unk_0A - 1;
     if (((unk_3ADCA0 *)arg0)->unk_0A < -(s32)D_8419D7A0) {
         ((unk_3ADCA0 *)arg0)->unk_0A = 0;
@@ -2154,27 +2154,27 @@ void func_84144C88(void *arg0) {
         case 4:
             Font_Printf(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C20,
                           ((unk_3ADCA0 *)arg0)->unk_0C + D_84186C28,
-                          func_8004C874(0x10, 0));
+                          Text_GetString(0x10, 0));
             break;
         case 5:
             Font_Printf(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C20,
                           ((unk_3ADCA0 *)arg0)->unk_0C + D_84186C28,
-                          func_8004C874(0x10, 4));
+                          Text_GetString(0x10, 4));
             break;
         case 6:
             Font_Printf(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C20,
                           ((unk_3ADCA0 *)arg0)->unk_0C + D_84186C28,
-                          func_8004C874(0x10, 3));
+                          Text_GetString(0x10, 3));
             break;
         case 7:
             Font_Printf(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C24,
                           ((unk_3ADCA0 *)arg0)->unk_0C + D_84186C28,
-                          func_8004C874(0x10, 1));
+                          Text_GetString(0x10, 1));
             break;
         case 8:
             Font_Printf(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C24,
                           ((unk_3ADCA0 *)arg0)->unk_0C + D_84186C28,
-                          func_8004C874(0x10, 2));
+                          Text_GetString(0x10, 2));
             break;
         case 9:
             func_84144118(arg0);
@@ -3120,8 +3120,8 @@ void func_841476E0(u8 *arg0, s16 arg1, u8 arg2, u8 arg3, s32 arg4) {
 /* mkdraft:func_841476E0 end */
 
 // Sets the rectangle of the record at arg0 (x, y, width, height as s16 at 0xA, 0xC, 0xE and
-// 0x10) from the width and height that func_8004CA10 and func_8004CA24 read from entry 0 of
-// resource 343 (func_8004C990), shifted by a step taken from byte 9 (counted from 1 when
+// 0x10) from the width and height that Texture_GetWidth and Texture_GetHeight read from entry 0 of
+// resource 343 (ResourceManager_GetTexture), shifted by a step taken from byte 9 (counted from 1 when
 // arg1 > 0, back from D_84186F34 otherwise). The shift count is step + 30, which sllv takes
 // modulo 32, so a step of 2 or more scales by 2^(step - 2). The width is multiplied by arg2
 // (func_84147A9C and func_84147B20 pass 1.33f) and the rectangle is centered on the 320x240
@@ -3138,9 +3138,9 @@ void func_8414782C(void *arg0, s16 arg1, f32 arg2) {
     } else {
         step = D_84186F34 - ((u8 *)arg0)[9];
     }
-    image = func_8004C990(343, 0);
-    width = func_8004CA10(image);
-    height = func_8004CA24(image);
+    image = ResourceManager_GetTexture(343, 0);
+    width = Texture_GetWidth(image);
+    height = Texture_GetHeight(image);
     if (step > 0) {
         scaledWidth = width << (step + 30);
     } else {
@@ -3528,7 +3528,7 @@ void func_8414831C(u8 arg0) {
         D_84186188[offset - 0x20] |= 2;
     } while (offset != 52 * 0x28); // D_841869A8 ends the array
     if (arg0 != 0 && func_800061EC() == 0) {
-        D_8419D7A0 = Font_MeasureTextExtent(2, -1, func_8004C874(22, 0)) + 80;
+        D_8419D7A0 = Font_MeasureTextExtent(2, -1, Text_GetString(22, 0)) + 80;
         D_84186188[0x788] &= ~1;
         D_84186188[0x788] &= ~2;
     }
@@ -3543,7 +3543,7 @@ void func_84148410(void) {
     func_8004C948(0x23);
     func_8004C948(0x1E);
     func_8004C948(0x24);
-    func_8004C8C0(0x131);
+    ResourceManager_LoadTextureFile(0x131);
 }
 
 u8 func_84148470(u8 arg0) {

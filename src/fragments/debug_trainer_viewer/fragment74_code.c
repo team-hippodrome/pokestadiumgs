@@ -68,7 +68,7 @@ void func_8F6000EC(s32 x, s32 y, u8* image) {
 
     if (image != NULL) {
         /* This setup grouping preserves IDO's matched prologue schedule. */
-        currentX = (s16)x; pixels = func_8004CA60(image); for (offset = 0, currentY = y; offset < 128; offset += 64) {
+        currentX = (s16)x; pixels = Texture_GetData(image); for (offset = 0, currentY = y; offset < 128; offset += 64) {
             func_800459AC(pixels, image[4], image[5], *(u16*)image, 32, 1, 0, 2, 2, 0, 0, 0, 0);
             func_80044270((s16)currentX, (s16)currentY, (s16)(*(u16*)image * 2), 64, 0, 0, 512, 512, 0);
             pixels += 0x1000;
@@ -87,7 +87,7 @@ void func_8F6001FC(void) {
         func_8F6000EC(172, 240, D_8F600C08);
     }
     func_8F60009C(coordinates, 340, 240);
-    func_8004D19C(coordinates[0], coordinates[1], (s32)D_8F600C08, 0, 0);
+    Texture_Draw(coordinates[0], coordinates[1], (s32)D_8F600C08, 0, 0);
 }
 
 void func_8F60028C(void) {
@@ -106,7 +106,7 @@ void func_8F60028C(void) {
     func_8004972C(255, 255, 255, 255);
     Font_SetPrimColor(0, 0, 255, 255);
     func_8F60009C(coordinates, 320, 40);
-    Font_PrintfAligned(coordinates[0], coordinates[1], 1, func_8004C874(0x42, 10));
+    Font_PrintfAligned(coordinates[0], coordinates[1], 1, Text_GetString(0x42, 10));
     Font_DisableTwoCycleTexturing();
     font = *mode == 1 ? 8 : 1;
     Font_SetActive(font, 0);
@@ -117,10 +117,10 @@ void func_8F60028C(void) {
             func_8004972C(255, 255, 0, 255);
         }
         func_8F60009C(coordinates, 320, y);
-        Font_PrintfAligned(coordinates[0], coordinates[1], 2, func_8004C874(0x42, *label));
+        Font_PrintfAligned(coordinates[0], coordinates[1], 2, Text_GetString(0x42, *label));
         switch (i) {
         case 0:
-            Font_PrintfAligned(coordinates[0], coordinates[1], 0, func_8004C874(0x42, D_8F600BC8[D_8F600BF4]));
+            Font_PrintfAligned(coordinates[0], coordinates[1], 0, Text_GetString(0x42, D_8F600BC8[D_8F600BF4]));
             break;
         case 1:
             Font_PrintfAligned(coordinates[0], coordinates[1], 0, D_8F600BD0, D_8F600BFA, D_8F600C04 - 1);
@@ -141,7 +141,7 @@ void func_8F6004D4(void) {
     func_80008648();
 }
 
-extern void func_8004E0F0(u8 *, s32, s32);
+extern void ResourceManager_LoadTrainerImage(u8 *, s32, s32);
 
 // Archive header at the input state's +0x28: `data` is the payload base and each 16-byte entry
 // from +0x10 holds that image's offset into it.
@@ -165,7 +165,7 @@ void func_8F60051C(void) {
         if (state->unk_10[0] != state->unk_08[1] || state->unk_10[1] != state->unk_08[2]) {
             entry = &archive->entries[state->unk_08[1]];
             src = archive->data + entry->offset;
-            func_8004E0F0(state->image, state->unk_08[1], state->unk_08[2]);
+            ResourceManager_LoadTrainerImage(state->image, state->unk_08[1], state->unk_08[2]);
             state->unk_10[0] = state->unk_08[1];
             state->unk_10[1] = state->unk_08[2];
             buf = (u8 *)main_pool_alloc(0x10, 1);
@@ -337,7 +337,7 @@ s32 fragment74_main(s32 arg0, s32 arg1) {
     s32 sp1C;
     main_pool_push_state(0x54524E56);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    sp1C = func_8004C09C(0x43);
+    sp1C = ResourceManager_Init(0x43);
     func_8004C4B0(0x42);
     Font_Init(0x3F, 0);
     Asset_LoadToSegment((((u32)&D_1000000) & 0x0F000000) >> 24, &D_446E30, &D_447D00, 0);
