@@ -16,7 +16,7 @@ void Gfx_DrawTextureI4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8* arg4, s16 arg
 void Gfx_DrawTextureI8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8* arg4, s16 arg5, s32 arg6);
 void Gfx_DrawTextureI16(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8* arg4, s16 arg5, s32 arg6);
 void Gfx_DrawTextureRgba16Ia8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8* arg4, u8* arg5, s16 arg6, s32 arg7);
-s32 func_800464F8(s32 arg0, s32 arg1);
+s32 Math_CeilDivide(s32 arg0, s32 arg1);
 s32 func_80046540(s32 arg0, s32 arg1);
 void func_8004657C(void);
 void func_800468A0(s32 arg0);
