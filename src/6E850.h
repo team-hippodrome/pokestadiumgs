@@ -208,7 +208,7 @@ void Model_InitializeVertexPositions(u8 *model, u8 *transforms, u8 *out);
 void Model_CopyPositionBuffer(void *arg0, void *arg1);
 void func_8006EB14_padding(void);
 f32 func_8006EF04(f32 *arg0, f32 *arg1);
-void Model_BuildVertexLinks(void *arg0);
+void Model_BuildTransformCommands(void *arg0);
 void Model_OffsetVertexHeights(u8 *arg0, u8 *arg1, f32 arg2);
 void Model_OffsetVertexHeightsByClass(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices, f32 yOffset);
 void Model_ApplyVertexOffsets(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices);

@@ -217,12 +217,12 @@ void Model_Initialize(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4
     ((Model_8006FF80 *)arg0)->modelSegment = (u32)&((Model_8006FF80 *)arg0)->unk_08;
     guScale(&D_80129038, scale, scale, scale);
     func_8006DEBC(arg0, arg2, arg4);
-    Model_BuildVertexLinks(arg0);
+    Model_BuildTransformCommands(arg0);
 }
 
 void func_8006E2D0(void *arg0, void *arg1, void *arg2) {
     func_8006DEBC(arg0, arg1, arg2);
-    Model_BuildVertexLinks(arg0);
+    Model_BuildTransformCommands(arg0);
 }
 
 extern VertexNormalCounter *D_80128C70;
@@ -607,7 +607,7 @@ void func_8006F0A8(f32 *src, f32 *dst, f32 totalTime, f32 elapsed, f32 stiffness
     dst[8] += dz * stiffness;
 }
 
-// Transform command built by Model_BuildVertexLinks and applied by func_8006F438 and
+// Transform command built by Model_BuildTransformCommands and applied by func_8006F438 and
 // func_8006F548; a targetIndex of -1 ends the list.
 
 // Per-vertex record of a model, 0x50 bytes each from 0x40 of the model.
@@ -616,7 +616,7 @@ void func_8006F0A8(f32 *src, f32 *dst, f32 totalTime, f32 elapsed, f32 stiffness
 // segment descriptor at 0x4 of the model and the vertex records at 0x40. GS measures
 // the blend distance between the records' positions (0x14) with func_8006EF04
 // instead of reading a vertex segment, and orders joints with func_8006DDE8.
-void Model_BuildVertexLinks(void *arg0) {
+void Model_BuildTransformCommands(void *arg0) {
     // FAKE: pad1, pad2 and pad3 place i, count, sp64, sp60 and sp44 in the original's
     // stack slots; diff score 282 without them.
     s32 i;
