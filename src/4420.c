@@ -156,8 +156,8 @@ s32 Jpeg_DecodeImage(u32 addr, s32 arg1, u8 *arg2)
   temp_s3 = Util_Malloc(0x110);
   temp_s0 = Util_Malloc(0x210);
   func_80003838(&sp300, arg2);
-  func_8000B780(sp300.quantization_table, sp200, 2);
-  func_8000BA3C(sp300.huffman_table, spB0, temp_s3, temp_s0, 4);
+  JpegUtils_ProcessQuantizationTable(sp300.quantization_table, sp200, 2);
+  JpegUtils_ProcessHuffmanTable(sp300.huffman_table, spB0, temp_s3, temp_s0, 4);
   Util_Free(temp_s0);
   Util_Free(temp_s3);
   func_80003A78(&sp74, &spB0, &sp300);
