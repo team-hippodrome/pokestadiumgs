@@ -8,7 +8,7 @@
 s32 func_80033950(void);
 void func_800339CC(void);
 void func_800339D4(void);
-void func_80033F74(u8 channel, u8 arg1);
+void GbAudio_CmdLoop(u8 channel, u8 arg1);
 
 
 void func_8003364C(s32 arg0);
