@@ -212,11 +212,6 @@ void Ui_DrawAnimatedTextureMarker(s16 arg0, s16 arg1)
 // arg4 points at a u16 angle; the corner inset follows that angle's sine
 // (D_80087E50 is the 512-entry sine table indexed by angle >> 4) and advances
 // by 0x2000 per frame when arg8 is nonzero.
-
-/* Draws four corner brackets (texture 0x1B) inside a rectangle, tinted with
- * (arg5, arg6, arg7). Their inset follows the sine of the angle at `arg4`,
- * which advances by 0x2000 per frame when `arg8` is set. Returns 0 when the
- * texture is missing. */
 s32 Ui_DrawPulsingCorners(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 *arg4, u8 arg5, u8 arg6, u8 arg7, s32 arg8) {
     s32 sp6C;
     s16 temp_s0;
