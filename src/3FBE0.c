@@ -127,10 +127,13 @@ void Model_SetMaterialColor2(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     Color_SetRGBA((Color_RGBA8 *)&((S1_unk_D_86002F58_004_000 *)(u32)arg0)->unk_0A0, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
 }
 
-/*
- * Sets materialAlpha of the scene object (S1_unk_D_86002F58_004_000) to value.
- * Called by func_841003AC and func_84100C68 (//@src/fragments/battle_engine/fragment79_36F8B0.c).
- */
+/* Sets the opacity byte at 0x1D (materialAlpha) of scene object arg0 to value; 0xFF is opaque, the value that
+ * Model_InitDisplayObject and GeoNode_CreateModelPart (//@src/38A00.c) store. Its readers use it as an opacity level:
+ * Geo_RenderRootNode passes it to GeoRender_SetMaterialParams, the renderers put it in the LOD-fraction blend factor
+ * of gDPSetPrimColor (//@src/39C70.c, ModelRenderer_SetupSlotColors //@src/6E850.c), the trade machine as env-color alpha
+ * and the donphan game as prim/env alpha, and fragment26's combiner switches to its translucent form when it is not 0xFF.
+ * Called by func_841003AC (resets two models to 0xFF) and func_84100C68 (sets the alpha byte env[3] of an animated
+ * env color) in //@src/fragments/battle_engine/fragment79_36F8B0.c. */
 void SceneObject_SetMaterialAlpha(S1_unk_D_86002F58_004_000 *arg0, u8 value) { arg0->materialAlpha = value; }
 
 /* Sets display object `arg0`'s textureMode (0x1C) to `value`. Stadium 1 twin of the same name
