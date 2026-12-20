@@ -1845,3 +1845,5 @@ sSuspendPanels = D_82210C44;
 func_8003F4DC = SceneObject_SetMaterialAlpha;
 func_80003F54 = Flash_EraseSector;
 func_800464F8 = Math_CeilDivide;
+func_8000B5B0 = String_Append;
+func_80002084 = Display_DisableBlackout;
