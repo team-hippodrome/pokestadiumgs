@@ -108,7 +108,7 @@ extern Ctrl5E0 D_8650C5E0;
 extern s32 D_8650C4CC;
 extern u8 D_865110F0[];
 extern S1_unk_D_86002F58_004_000 D_8650F200[];
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 
 /* Records are 0x168 bytes (Fragment53Model); the actor-pair records at
  * D_865105B0 are 0x2D0. */
@@ -152,7 +152,7 @@ void func_8650515C(s32 arg0, void *arg1) {
                 }
                 D_8650D1B0 = 0;
                 XI(&D_8650C5E0, 0x30) = 2;
-                func_80021ED8(0x13);
+                Audio_PlayMusic(0x13);
                 break;
             case 2:
                 for (i = 0; i < 4; i++) {
@@ -1118,7 +1118,7 @@ void func_86508A14(void) {
         StageFade_StartFromTransparent(0x14);
         func_86501280();
         (*(s32 *)((u8 *)(&D_8650C5E0) + (0xC))) = 5;
-        func_800225C4(0x28);
+        Audio_FadeOutMusic(0x28);
         Audio_PlayDefaultSound(0xCF0B);
         return;
     case 2:
@@ -1487,7 +1487,7 @@ extern f32 D_8650E2B8, D_8650E2BC, D_8650E2C0;
 extern f32 D_8650E420, D_8650E424, D_8650E428;
 extern f32 D_8650E588, D_8650E58C, D_8650E590;
 extern void func_800279C4(s32);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern void Model_InitDisplayObject(void *, s32, s32, s32);
 extern void ModelRenderer_ClearDisplayObject(void *);
 extern void func_86502720(void);
@@ -1518,7 +1518,7 @@ void func_8650952C(void) {
         case 0:
             D_8650D41C++;
             if (D_8650D41C == 30) {
-                func_80021ED8(0x12);
+                Audio_PlayMusic(0x12);
             }
             if (D9D8 < 20) {
                 D9D8 += (s32)ROUND_MAX(2 * D_8650C508);

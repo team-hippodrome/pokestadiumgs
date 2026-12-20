@@ -558,7 +558,7 @@ void func_82501CDC(void *arg0) {
     }
 }
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void func_82508620(void);
 
 void func_82501D18(Fragment21Fade *fade) {
@@ -609,7 +609,7 @@ void func_82501D18(Fragment21Fade *fade) {
             fade->alpha = 0;
             func_82508620();
             if (fade->flags & 8) {
-                func_800225C4(Display_GetRefreshRate() * 2);
+                Audio_FadeOutMusic(Display_GetRefreshRate() * 2);
             }
         }
         break;
@@ -1336,7 +1336,7 @@ s32 func_82503954(s32 arg0) {
     return result;
 }
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 s32 func_82503988(void) {
     s32 ret;
     s32 pad; // FAKE
@@ -1455,7 +1455,7 @@ s32 func_82503988(void) {
             func_800226C0(0x10E);
             if (!flag) {
                 func_800226C0(0x12);
-                func_800225C4(Display_GetRefreshRate());
+                Audio_FadeOutMusic(Display_GetRefreshRate());
             }
         } else if (*(s16 *)(menu + 0xC) != 0 && (b & 0x10)) {
             func_82507C48();

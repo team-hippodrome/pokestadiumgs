@@ -1300,7 +1300,7 @@ void Announcer_CommentOnBattleEnd(void) {
     }
     Audio_PlayJingle(3, 0, 0);
     if (D_80090B94 != 19) {
-        func_80021ED8(38);
+        Audio_PlayMusic(38);
     }
     if (D_800D1B78[0][9] != 0) {
         switch (D_80090B94) {
@@ -3043,7 +3043,7 @@ void Announcer_CallMove(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
 extern u8 D_80091A40, D_80091AFC, D_80091A4C, D_80091AF0, D_80091A80, D_80091A7C, D_80091A48, D_800D1AD2;
 extern s32 D_80091AA8, D_800D1AD4;
 extern u8 D_800D269E[], D_800D26AC[], D_800D26AE[];
-void func_800231A0(s32, u32, s32, u8);
+void Audio_PlayMoveSound(s32, u32, s32, u8);
 u32 Announcer_EstimateMoveDamage(u8, u32);
 
 /* Records side arg0's HP before and after move arg1 and comments on the damage percentage. */
@@ -3072,7 +3072,7 @@ void Announcer_CommentOnHpChange(u8 arg0, u32 arg1, u32 arg2) {
         D_80091A7C = 0;
     }
     if (arg1 == 185) {
-        func_800231A0(185, arg2, 10, arg0);
+        Audio_PlayMoveSound(185, arg2, 10, arg0);
     }
     if (D_80091A48 == 0) {
         Audio_ClearCommandQueue();

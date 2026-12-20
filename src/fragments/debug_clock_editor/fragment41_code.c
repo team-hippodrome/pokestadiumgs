@@ -403,12 +403,12 @@ void func_88C01494(void) {
     } while (done == 0);
 }
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 void func_88C014D8(void) {
     u16 count;
     s32 i;
     count = (u16)((f32)Display_GetRefreshRate() * D_88C01A54 / 2);
-    func_800225C4(count * 2);
+    Audio_FadeOutMusic(count * 2);
     StageFade_StartFromTransparent(count);
     if (count != 0) {
         i = 0;

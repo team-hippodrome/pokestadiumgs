@@ -132,7 +132,7 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
                             state = 7;
                             func_82507BFC();
                             func_800226C0(0x8D);
-                            func_800225C4(Display_GetRefreshRate());
+                            Audio_FadeOutMusic(Display_GetRefreshRate());
                             goto end;
                         }
                         state = 5;
@@ -157,7 +157,7 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
                         state = 7;
                         func_82507BFC();
                         func_800226C0(0x8D);
-                        func_800225C4(Display_GetRefreshRate());
+                        Audio_FadeOutMusic(Display_GetRefreshRate());
                         goto end;
                     }
                 } else {

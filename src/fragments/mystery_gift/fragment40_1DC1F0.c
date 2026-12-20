@@ -116,7 +116,7 @@ void func_88B00288(Func88B00288Rect *arg0, Func88B00288Rect *arg1, s32 arg2) {
 
 /* mkdraft:func_88B003B0 begin */
 extern s32 Audio_GetPlayingNoteCount(s32, s32);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 
 // Clock view of D_88B05F60 + 0x1C used by func_88B003B0. unkC accumulates the frames
 // elapsed since the unk8 timestamp; every whole period of them advances unk5, which
@@ -159,7 +159,7 @@ void func_88B003B0(s32 arg0) {
                 (s16)(u32)(((f32)Display_GetRefreshRate() * 2.0f) / 3.0f);
         } else if (D_88B05F60->unk_45C > 0) {
             if (--D_88B05F60->unk_45C == 0) {
-                func_80021ED8(0x44);
+                Audio_PlayMusic(0x44);
                 D_88B05F60->unk_458 = 0x44;
             }
         }
@@ -331,7 +331,7 @@ void func_88B007A0(void) {
                 if (func_88B0552C(ST(u16, 0x1C), ST(s32, 0x460), ST(s32, 0x464), ST(s32, 0x468)) != 0) {
                     ST(s8, 0x46F) = -1;
                     ST(u8, 0x46C) = 0;
-                    func_80021ED8(0x32);
+                    Audio_PlayMusic(0x32);
                     ST(s32, 0x458) = 0x32;
                     p = (u16)D_88B05F6C; // p reused as a temp: retail keeps this value in a0
                     if (p >= 0x100) {
@@ -410,7 +410,7 @@ void func_88B007A0(void) {
                 case 8:
                 case 9:
                     if (ST(s32, 0x458) != 0x44) {
-                        func_80021ED8(0x44);
+                        Audio_PlayMusic(0x44);
                         ST(s32, 0x458) = 0x44;
                         ST(s16, 0x45C) = 0;
                     }
@@ -995,7 +995,7 @@ void func_88B039E4(void) {
     }
 }
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void StageFade_StartFromTransparent(s32);
 extern void func_88B01FE0(s32);
 void func_88B03A70(void) {
@@ -1003,7 +1003,7 @@ void func_88B03A70(void) {
     s32 i;
     count = (u16)((f32)Display_GetRefreshRate() * 0.3f / 3);
     if (count == 0) {} // FAKE: no code; with the 0.3f literal (was extern rodata) keeps count in s1 like retail
-    func_800225C4(count * 3);
+    Audio_FadeOutMusic(count * 3);
     StageFade_StartFromTransparent(count);
     if (count != 0) {
         i = 0;

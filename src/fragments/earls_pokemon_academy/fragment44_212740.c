@@ -632,8 +632,8 @@ void func_8AF25EA0(void) {
 }
 /* mkdraft:func_8AF25EA0 end */
 
-extern void func_800225C4(s32);
-extern void func_80021ED8(s32);
+extern void Audio_FadeOutMusic(s32);
+extern void Audio_PlayMusic(s32);
 extern void func_8AF00130(s32);
 
 s32 func_8AF25F40(s16 mode) {
@@ -675,7 +675,7 @@ s32 func_8AF25F40(s16 mode) {
             panel->unk_44 = scale;
             sScaleStep = (1.0f - scale) / 15.0f;
             sFrame = 0;
-            func_800225C4(0xF);
+            Audio_FadeOutMusic(0xF);
             func_8AF00130(0xEC);
             return 0;
         case 1:
@@ -688,7 +688,7 @@ s32 func_8AF25F40(s16 mode) {
                 panel->unk_48 = panel->unk_50;
                 panel->unk_44 = 1.0f;
                 panel->unk_4C = panel->unk_54;
-                func_80021ED8(0x49);
+                Audio_PlayMusic(0x49);
                 func_8AF00130(0xED);
                 return -1;
             }
@@ -707,13 +707,13 @@ void func_8AF2610C(void) {
     }
 }
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 s32 Audio_GetPlayingNoteCount();
 
 void func_8AF26154(void) {
     if (Audio_GetPlayingNoteCount() == 0) {
         (*(u16 *)((u8 *)(D_8AF3A664) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AF3A664) + (2))) | 1);
-        func_80021ED8(7);
+        Audio_PlayMusic(7);
         D_8AF3A662 = 5;
         if (D_8AF3A661 == 2) {
             D_8AF3A662 = 6;

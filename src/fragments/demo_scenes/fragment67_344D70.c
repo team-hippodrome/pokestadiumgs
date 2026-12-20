@@ -183,12 +183,12 @@ void func_8290888C(void) {
     }
 }
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 void func_829088EC(void) {
     s32 var_s0;
 
     StageFade_StartFromTransparent(0x10);
-    func_800225C4(0x10);
+    Audio_FadeOutMusic(0x10);
     var_s0 = 0;
     do {
         func_82908608();

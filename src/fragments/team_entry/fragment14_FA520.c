@@ -86,7 +86,7 @@ void func_8130267C(u8 *arg0) {
     }
 }
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern s32 func_81300B50(void *);
 extern s32 D_81311D60;
 
@@ -106,7 +106,7 @@ s32 func_813026D0(s32 arg0) {
     case 1:
         switch (func_81300B50(D_81317800)) {
         case -1:
-            func_800225C4(10);
+            Audio_FadeOutMusic(10);
             D_81331984 = 1;
             func_81700D44(0);
             func_81700D44(1);
@@ -127,7 +127,7 @@ s32 func_813026D0(s32 arg0) {
             tmp = D_8133197C;
             func_8130267C((u8 *)tmp);
             StageFade_StartFromTransparent(5);
-            func_800225C4(10);
+            Audio_FadeOutMusic(10);
             func_81700D44(0);
             func_81700D44(1);
             D_81331984 = 0;

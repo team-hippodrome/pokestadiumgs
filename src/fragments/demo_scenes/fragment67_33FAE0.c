@@ -840,7 +840,7 @@ extern void Save_GetRoundProgress(void *, s32);
 extern void Save_SetRoundProgress(void *, s32);
 extern void Save_CommitTypedRecord(s32, s32);
 extern void Save_FlushDirtyBanks(void);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 
 void func_829051AC(void) {
 
@@ -910,7 +910,7 @@ void func_829051AC(void) {
     }
     Save_CommitTypedRecord(0x14, 0);
     Save_FlushDirtyBanks();
-    func_80021ED8(0x46);
+    Audio_PlayMusic(0x46);
 }
 /* mkdraft:func_829051AC end */
 
@@ -928,12 +928,12 @@ void func_829053F8(void) {
 }
 
 extern void StageFade_StartFromTransparent(s32);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 void func_82905488(void) {
     s32 i;
 
     StageFade_StartFromTransparent(0x20);
-    func_800225C4(0x20);
+    Audio_FadeOutMusic(0x20);
     for (i = 0; i < 0x20; i++) {
         Game_ReadInputs();
         func_829050C8(&D_82918990);

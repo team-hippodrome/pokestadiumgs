@@ -169,7 +169,7 @@ void Audio_PlayJingle(s32 arg0, s32 arg1, s32 arg2) {
         case 19: kind = 1; idx = 0x22; break;
         case 20: kind = 1; idx = 0x23; break;
         case 21:
-            func_800231A0(0xC9, 1, 1);
+            Audio_PlayMoveSound(0xC9, 1, 1);
             return;
         case 22: kind = 1; idx = 0x25; break;
         case 23: kind = 1; idx = 0x26; break;

@@ -111,7 +111,7 @@ void func_8290FF14(F67DisplayRecord* state) {
     }
 }
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 void func_82910258(void) {
     /* Dispatch reads unsigned phase bits; transitions use signed halfwords. */
     switch (*(u16*)&D_8291BE78.phase) {
@@ -120,7 +120,7 @@ void func_82910258(void) {
                 D_8291BE78.phase = 1;
                 func_800226C0(0xA9);
                 func_800226C0(0xA9);
-                func_80021ED8(0x4F);
+                Audio_PlayMusic(0x4F);
             }
             break;
         case 1:
@@ -143,7 +143,7 @@ void func_82910258(void) {
                 D_8291BE78.timer++;
             }
             if (D_8291BE78.timer == 85) {
-                func_80021ED8(0x25);
+                Audio_PlayMusic(0x25);
             }
             if (D_8291BE80.flags == 0 && D_8291BE98.flags == 0 && D_8291BE78.timer >= 86) {
                 D_8291BE78.phase = 3;

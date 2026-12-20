@@ -158,7 +158,7 @@ void func_86B007D0(void) {
     func_87F02328();
 }
 
-extern s32 D_86B0D160; extern s32 D_86B0D164; extern void *D_86B0E0A8; extern s32 func_87F08208(void *); extern void StageContext_SetClearColor(s32); extern void StageFade_StartFromTransparent(s32); extern void func_800225C4(s32); extern void Audio_PlayDefaultSound(s32); extern void func_800226C0(s32); extern void func_86B01720(s32);
+extern s32 D_86B0D160; extern s32 D_86B0D164; extern void *D_86B0E0A8; extern s32 func_87F08208(void *); extern void StageContext_SetClearColor(s32); extern void StageFade_StartFromTransparent(s32); extern void Audio_FadeOutMusic(s32); extern void Audio_PlayDefaultSound(s32); extern void func_800226C0(s32); extern void func_86B01720(s32);
 void func_86B00994(void) {
     s32 temp_v0;
     D_86B0D164 = 0;
@@ -168,7 +168,7 @@ void func_86B00994(void) {
         StageContext_SetClearColor(0xFFFF);
         StageFade_StartFromTransparent(0x14);
         *(s32 *)D_86B181C0 = 2;
-        func_800225C4(0x28);
+        Audio_FadeOutMusic(0x28);
         Audio_PlayDefaultSound(0xCF0B);
         D_86B0D160 = 0;
         return;
@@ -211,7 +211,7 @@ extern void func_86B0B608(s32);
 extern void func_87F00688(void);
 extern void func_8003F3BC(void *, s32);
 extern void StageFade_StartFromOpaque(s32);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern u8 D_86B0D9A8, D_86B0D18C, D_86B0D1C0, D_86B0D88C;
 extern s32 D_86B0E7F0, D_86B0E99C, D_86B180D4, D_86B0E188, D_86B0E190, D_86B0E18C, D_86B0E194, D_86B0E198, D_86B0E19C, D_86B0E1A0, D_86B0E1A4, D_86B17908;
 extern u8 D_86B0E9A0, D_86B0E9B8, D_86B0EE60, D_86B0EE78, D_86B12AD0, D_86B12AF0, D_86B0E088, D_86B13A68, D_86B13A80;
@@ -417,7 +417,7 @@ void func_86B00A3C(void) {
         func_87F00688();
         *(s32 *)D_86B181C0 = 3;
         func_87F00688();
-        func_800225C4(0x28);
+        Audio_FadeOutMusic(0x28);
     }
 }
 
@@ -520,7 +520,7 @@ extern void func_86B0CB1C(s32);
 extern void func_86B04500(s32, s32, s32, s32);
 extern void func_800280C0(void);
 extern void func_800279C4(s32);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 
 // FAKE: `counter` is a parameter only to make this function have 3 automatic
 // locals instead of 4; the real function takes no arguments (the caller at
@@ -598,7 +598,7 @@ void func_86B01770(counter)
     if (*(s32 *)(D_86B17A78 + 0x358) != 0) {
         if (*(s32 *)(D_86B17A78 + 0x354) != 0) {
             if (++(*(s32 *)(D_86B17A78 + 0x358)) == 0x46 && *(s32 *)D_86B17A78 < 4) {
-                func_80021ED8(0x35);
+                Audio_PlayMusic(0x35);
             }
         }
     }
@@ -631,7 +631,7 @@ extern u8 D_86B17364[];
 extern void func_87F0D5B8(void *);
 extern s32 func_87F0C6F4(void *);
 extern void func_800279C4(s32);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 #define FRAG_CONFIRM() \
     if (*(s32 *)(D_86B17A78 + 0x35C) != 0) { \
         if (Fragment64_UpdateBounceAndConfirm(D_86B0E0E0) != 0) { \
@@ -679,7 +679,7 @@ void func_86B01A94(void) {
                 func_800279C4(0x2F00);
             }
             if ((*(s32 *)(D_86B17A78 + 0x284))++ == 0x41) {
-                func_80021ED8(0x35);
+                Audio_PlayMusic(0x35);
             }
             if (func_87F006AC() == 2) {
                 *(s32 *)D_86B181C0 = 4;
@@ -1149,7 +1149,7 @@ s32 func_86B03228(s32 arg0, s32 arg1) {
                 func_8003F210((void *)&D_86B17910, 1);
                 if (*(s32 *)D_86B17A78 < 5) {
                     if (func_8003EC54(&D_86B17910) == 0) {
-                        func_800225C4(2);
+                        Audio_FadeOutMusic(2);
                     }
                 }
                 if (func_8003EC54(&D_86B17910) == 5) {
@@ -1165,9 +1165,9 @@ s32 func_86B03228(s32 arg0, s32 arg1) {
                     func_800279C4(0xAF00);
                     if (*(s32 *)D_86B17A78 < 5) {
                         if (*(s32 *)D_86B17A78 < 4) {
-                            func_80021ED8(0x36);
+                            Audio_PlayMusic(0x36);
                         } else {
-                            func_80021ED8(0x65);
+                            Audio_PlayMusic(0x65);
                         }
                     }
                 }

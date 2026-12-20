@@ -109,7 +109,7 @@ void func_814002E8(void) {
     var_s1 = 0;
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(3);
-    func_80021ED8(0x1C);
+    Audio_PlayMusic(0x1C);
     do {
         Game_ReadInputs();
         func_816018CC(1);

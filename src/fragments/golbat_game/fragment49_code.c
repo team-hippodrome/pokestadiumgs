@@ -173,7 +173,7 @@ void func_86100418(void) {
     }
 }
 extern s32 func_87F08208(void *);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void Audio_PlayDefaultSound(s32);
 extern void func_87F0277C(s32);
 void func_8610068C(void) {
@@ -186,7 +186,7 @@ void func_8610068C(void) {
         StageContext_SetClearColor(0xFFFF);
         StageFade_StartFromTransparent(0x14);
         GOLBAT_CTX_U32->mode = 2;
-        func_800225C4(0x28);
+        Audio_FadeOutMusic(0x28);
         Audio_PlayDefaultSound(0xCF0B);
         return;
     case 2:
@@ -2667,7 +2667,7 @@ extern void func_87F01870(void *);
 extern void func_87F00030(void);
 extern void fragment64_main(s32);
 extern void func_87F00688(void);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 
 
 void func_86107A20(void) {
@@ -2741,7 +2741,7 @@ void func_86107A20(void) {
         func_86104CAC();
         GOLBAT_CTX->mode = 3;
         func_87F00688();
-        func_800225C4(0x28);
+        Audio_FadeOutMusic(0x28);
     }
 }
 
@@ -3125,7 +3125,7 @@ void func_86109394(void) {
     func_87F0277C(D_8610AD20 + 0x8C40);
 }
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 void func_86109404(void) {
     func_86109318();
     if (((u32)(*(u8 *)(D_8610AD20 + 0x97D9)) >> 7) != 0) {
@@ -3136,7 +3136,7 @@ void func_86109404(void) {
     if (*(f32 *)(D_8610AD20 + 0x9774) == 0.0f) {
         *(s32 *)(D_8610AD20 + 0x3C) = 5;
         *(s32 *)(D_8610AD20 + 0x8F20) = 0;
-        func_800225C4(0x28);
+        Audio_FadeOutMusic(0x28);
         func_861008E8();
     }
 }
@@ -3151,7 +3151,7 @@ void func_861094BC(s32 arg0) {
 
 extern s32 func_87F01A40(void);
 extern s32 func_87F006AC(void);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern void Audio_PlayDefaultSound(s32);
 void func_86109510(void) {
     s32 state;
@@ -3163,7 +3163,7 @@ void func_86109510(void) {
         if (func_87F006AC() == 1) { Audio_PlayDefaultSound(0xF06); }
         if (func_87F006AC() == 2) {
             GOLBAT_CTX->mode = 4;
-            Audio_PlayDefaultSound(0xF07); func_80021ED8(0xD); func_86104948();
+            Audio_PlayDefaultSound(0xF07); Audio_PlayMusic(0xD); func_86104948();
         }
         break;
     }

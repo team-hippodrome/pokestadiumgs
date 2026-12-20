@@ -120,7 +120,7 @@ void Audio_ResetRequestId(void) {
 s32 Audio_RequestIfChanged(s32 requestId) {
     if (requestId != D_80094864) {
         D_80094864 = requestId;
-        func_80021ED8(requestId);
+        Audio_PlayMusic(requestId);
     }
     return 0;
 }

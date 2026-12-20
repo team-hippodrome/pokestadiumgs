@@ -177,7 +177,7 @@ void func_87F09EBC(u8 *arg0, s32 arg1) {
 }
 extern void func_87F0A688(TreeNode_80050428 *, s32, s32);
 extern void Audio_PlaySoundWithKind(u16, u8);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 void Fragment64_StartPlayerPanel(Fragment64PanelState *state, u8 *root, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     s32 count;
     u8 enabled;
@@ -241,10 +241,10 @@ void Fragment64_StartPlayerPanel(Fragment64PanelState *state, u8 *root, s32 arg2
             ((Fragment64CounterRow *)(root + 0x2194))[3].state.enabled = (arg6 != 0);
         }
         if (state->model != state->default_model) {
-            func_80021ED8(55);
+            Audio_PlayMusic(55);
             Audio_PlaySoundWithKind(0xCA0F, 36);
         } else {
-            func_80021ED8(56);
+            Audio_PlayMusic(56);
             Audio_PlaySoundWithKind(0x1E09, 40);
         }
         if ((root[0x2180] == 1) && (count != 1)) {
@@ -281,7 +281,7 @@ s32 Fragment64_UpdateBounceAndConfirm(Fragment64PanelState *state) {
         }
         if (state->flags & 2) {
             state->elapsed_frames++;
-            if (state->elapsed_frames == 120) func_80021ED8(80);
+            if (state->elapsed_frames == 120) Audio_PlayMusic(80);
             state->wait_frames++;
             if (state->wait_frames >= 61) {
                 state->wait_frames = 60;
@@ -291,7 +291,7 @@ s32 Fragment64_UpdateBounceAndConfirm(Fragment64PanelState *state) {
                 }
                 if (done == 1) {
                     Audio_PlayDefaultSound(0xCF02);
-                    if (state->elapsed_frames < 120) func_80021ED8(80);
+                    if (state->elapsed_frames < 120) Audio_PlayMusic(80);
                 }
             }
         }

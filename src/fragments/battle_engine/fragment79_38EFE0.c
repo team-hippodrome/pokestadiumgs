@@ -59,7 +59,7 @@ s32 func_8411F8C4(s32 arg0) {
 extern void func_841125F4(s32, s32);
 void func_8411F90C(s32 arg0, s32 arg1) {
     func_8410B104();
-    func_800238C4();
+    Audio_FadeOutPlayer1Slow();
     func_841125F4(func_8411F750(arg0), 0x1F);
 }
 

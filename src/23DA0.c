@@ -3,7 +3,10 @@
 #include "290C0.h"
 
 
-void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
+/* Plays the sound of move `arg0` (1..251) used by species `arg1` with sound
+ * kind `arg2`, after letting the announcer comment on the move. Unown forms
+ * map to Unown. */
+void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2) {
     u8 flag;
     u8 v;
     s32 key;
@@ -152,12 +155,12 @@ void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
                 case 0x2B:
                 case 0x86:
                 case 0xB8:
-                    func_8002390C(0x5A);
+                    Audio_FadeOutPlayer1(0x5A);
                     return;
                 case 0x30:
                 case 0x5F:
                 case 0x67:
-                    func_8002390C(0xB4);
+                    Audio_FadeOutPlayer1(0xB4);
                     return;
                 default:
                     func_80023954();
@@ -268,7 +271,9 @@ void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
     AudioThread_QueueCmdS8(((sel & 0xFF) << 8) | 0x06010000, (s8)v);
 }
 
-void func_800238C4(void) {
+/* In audio mode 2, fades out sequence player 1 over 180 frames and forgets its
+ * sequence. */
+void Audio_FadeOutPlayer1Slow(void) {
     if (D_80090B80 == 2) {
         D_80090220 = 0;
         AudioThread_QueueCmdS32(0x83010000U, 0xB4);
@@ -276,7 +281,9 @@ void func_800238C4(void) {
     }
 }
 
-void func_8002390C(s32 arg0) {
+/* In audio mode 2, fades out sequence player 1 over `arg0` frames and forgets
+ * its sequence. */
+void Audio_FadeOutPlayer1(s32 arg0) {
     if (D_80090B80 == 2) {
         D_80090220 = 0;
         AudioThread_QueueCmdS32(0x83010000U, arg0);
@@ -308,7 +315,7 @@ void func_800239C8(void) {
     if (D_80090224 >= 0) {
         D_80090224--;
         if (D_80090224 < 0) {
-            func_8002390C(D_80090228);
+            Audio_FadeOutPlayer1(D_80090228);
             D_80090228 = 0;
         }
     }

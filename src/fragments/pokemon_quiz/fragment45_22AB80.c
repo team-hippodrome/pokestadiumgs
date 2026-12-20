@@ -336,8 +336,8 @@ s32 func_8AB06718(s32 arg0) {
 extern void func_87F005F0(f32, f32);
 extern void func_87F006BC(void);
 extern u32 func_87F006AC(void);
-extern void func_80021ED8(s32);
-extern void func_800225C4(s32);
+extern void Audio_PlayMusic(s32);
+extern void Audio_FadeOutMusic(s32);
 s32 func_8AB0683C(s32 arg0) {
     s32 result = 5;
     s16 temp_v0;
@@ -346,7 +346,7 @@ s32 func_8AB0683C(s32 arg0) {
         func_87F005F0((f32)(D_8AB16964->unk_08 - 0x140), (f32)(0xF0 - D_8AB16964->unk_0A));
         Text_FormatString(D_8AB126A8, 0x100, 0x39, 0x166);
         D_8AB16950 = 3;
-        func_800225C4(0x5A);
+        Audio_FadeOutMusic(0x5A);
         break;
     case 1:
         func_87F006BC();
@@ -358,7 +358,7 @@ s32 func_8AB0683C(s32 arg0) {
             break;
         case 2:
             func_8AB00BA4(0x64, D_8AB16950, 0);
-            func_80021ED8(0x14);
+            Audio_PlayMusic(0x14);
             D_8AB16950 -= 1;
             break;
         case 3:
@@ -730,7 +730,7 @@ s32 func_8AB073F4(s32 arg0) {
         }
         D_8AB16968->unk_02 &= ~2;
         func_8AB00BA4(65550, 0, 0);
-        func_800225C4(40);
+        Audio_FadeOutMusic(40);
         break;
     case 1:
         *counter += 1;
@@ -828,7 +828,7 @@ s32 func_8AB07538(s32 arg0) {
 
 /* mkdraft:func_8AB07A34 begin */
 extern int func_8AB023EC();
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern void Save_SetAcademyClassMedal(s32, s32);
 
 s32 func_8AB07A34(s32 arg0) {
@@ -844,7 +844,7 @@ s32 func_8AB07A34(s32 arg0) {
     switch (arg0) {
     case 0:
         Text_FormatString(D_8AB126A8, (*(volatile s16 *)counter = 0) + 0x100, 0x39, 9); // FAKE: volatile store-in-argument reproduces retail's lui a0 / lui at / sh / addiu a0 order
-        func_80021ED8(0x4A);
+        Audio_PlayMusic(0x4A);
         switch (*(u16 *)D_8AB11D0C) {
         case 1:
             Save_SetAcademyClassMedal(3, 1);
@@ -888,7 +888,7 @@ s32 func_8AB066B4(s32 arg0);
 u8 Save_GetAcademyClassMedal(s32);
 
 extern void func_8AB00B78(s32);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 s32 func_8AB07C34(s32 arg0) {
     static s16 timer;
     s32 result = 0xF;
@@ -910,7 +910,7 @@ s32 func_8AB07C34(s32 arg0) {
         }
         Text_FormatString(D_8AB126A8, 0x100, 0x39, message);
         func_8AC06400(D_8AB168D8, D_8AB168D0);
-        func_80021ED8(7);
+        Audio_PlayMusic(7);
         break;
     case 1:
         timer += 1;
@@ -932,7 +932,7 @@ s32 func_8AB07C34(s32 arg0) {
 }
 /* mkdraft:func_8AB07C34 end */
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 s32 func_8AB07DC4(s32 arg0)
 {
     static s16 timer;
@@ -945,7 +945,7 @@ s32 func_8AB07DC4(s32 arg0)
         case 0:
             timer = 0;
             Text_FormatString(D_8AB126A8, 0x100, 0x39, 0x183);
-            func_80021ED8(0x4B);
+            Audio_PlayMusic(0x4B);
             break;
         case 1:
             timer += new_var;
@@ -961,7 +961,7 @@ s32 func_8AB07DC4(s32 arg0)
 /* mkdraft:func_8AB07E6C begin */
 
 extern void func_8AB00B78(s32);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 
 s32 func_8AB066B4(s32 arg0);
 s32 func_8AB07E6C(s32 arg0) {
@@ -975,7 +975,7 @@ s32 func_8AB07E6C(s32 arg0) {
         timer = 0;
         Text_FormatString(D_8AB126A8, 0x100, 0x39, 6);
         func_8AC06400(D_8AB168D8, D_8AB168D0);
-        func_80021ED8(7);
+        Audio_PlayMusic(7);
         break;
     case 1:
         timer += 1;
@@ -1018,7 +1018,7 @@ s32 func_8AB07F80(s32 arg0) {
         ptr = D_8AB16A10;
         *(u16 *)((u8 *)ptr + 2) |= 2;
         func_8AB00BA4(0x66, 0, 0);
-        func_80021ED8(7);
+        Audio_PlayMusic(7);
         break;
     case 1:
         (*D_8AB16A3A_ptr) += 1;

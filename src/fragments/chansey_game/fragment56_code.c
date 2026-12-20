@@ -2396,7 +2396,7 @@ void Fragment56_UpdateMovingModels(void) {
 }
 
 extern s32 func_87F08208(void *);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
 extern void Audio_PlayDefaultSound(s32);
@@ -2412,7 +2412,7 @@ void func_868063CC(void) {
         StageFade_StartFromTransparent(0x14);
         Fragment56_ResetMovingModels();
         D_8682F2A8 = 4;
-        func_800225C4(0x28);
+        Audio_FadeOutMusic(0x28);
         Audio_PlayDefaultSound(0xCF0B);
         return;
     case 2:
@@ -2775,7 +2775,7 @@ s32 func_86806E94(s32 arg0) {
             timer++;
         }
         if (timer >= 31) {
-            func_80021ED8(45);
+            Audio_PlayMusic(45);
             D_8682F2A8 = 1;
             timer = 0;
         }

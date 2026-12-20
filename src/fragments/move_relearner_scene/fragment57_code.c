@@ -3082,7 +3082,7 @@ void func_83306BF0(void) {
 extern s32 D_8330921C;
 extern void StageContext_SetClearColor(u16 arg0);
 extern s32 StageFade_StartFromTransparent(s32 duration);
-extern s32 func_800225C4(s32);
+extern s32 Audio_FadeOutMusic(s32);
 extern void func_87F034CC(void *);
 
 void func_83306D0C(void) {
@@ -3123,7 +3123,7 @@ void func_83306D0C(void) {
         M2C_FIELD(&D_8330A2B0, s32 *, 0) = 7;
         M2C_FIELD(&D_8330AA70, f32 *, 0x30) = (f32) M2C_FIELD(&D_8330AA70, f32 *, 0x38);
         *(Func833003B0Blob *) &D_8330AC08 = *(Func833003B0Blob *) D_8330907C;
-        func_800225C4(10);
+        Audio_FadeOutMusic(10);
         StageContext_SetClearColor(1);
         StageFade_StartFromTransparent(20);
     }
@@ -3152,7 +3152,7 @@ void func_83306D0C(void) {
             StageFade_StartFromTransparent(5);
             M2C_FIELD(&D_8330A2B0, s32 *, 0) = 13;
             M2C_FIELD(&D_8330A2B0, s32 *, 4) = 1;
-            func_800225C4(5);
+            Audio_FadeOutMusic(5);
             var_v1 = D_83308E38[M2C_FIELD(&D_8330A2B0, s32 *, 8)];
         }
     }
@@ -3673,13 +3673,13 @@ void func_83307AAC(s32 arg0) {
     }
 }
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 s32 func_83307C2C(s32 arg0) {
     if (arg0 > 0) {
         arg0 += 1;
     }
     if ((D_83308E2C * 5 + 5) < arg0) {
-        func_80021ED8(0x57);
+        Audio_PlayMusic(0x57);
         arg0 = 0;
     }
     return arg0;
@@ -3742,7 +3742,7 @@ s32 func_83307C7C(s32 arg0) {
     case 1:
         ModelRenderer_ClearDisplayObject(&D_8330A4D0);
         ModelRenderer_ClearDisplayObject(D_8330AA70);
-        func_80021ED8(0x56);
+        Audio_PlayMusic(0x56);
         *(Func83307C7CBlob48 *)&D_8330AC08 = *(Func83307C7CBlob48 *)D_8330907C;
         *(Func83307C7CBlob110 *)&D_8330A2B0 = *(Func83307C7CBlob110 *)D_83308F68;
         D_833090D4 = 0x4000;
@@ -3811,7 +3811,7 @@ s32 func_83307C7C(s32 arg0) {
             func_833003B0(2);
         }
         if (D_8330A2B0.frame >= 0x6D) {
-            func_800225C4(0x28);
+            Audio_FadeOutMusic(0x28);
             StageContext_SetClearColor(0xFFFF);
             S32(0) = 7;
             StageFade_StartFromTransparent(0x28);
@@ -3842,7 +3842,7 @@ s32 func_83307C7C(s32 arg0) {
         break;
     case 8:
         if (D_8330A2B0.frame == 5) {
-            func_80021ED8(0x31);
+            Audio_PlayMusic(0x31);
             D_8330AC58 = 1;
             func_833003B0(3);
         }

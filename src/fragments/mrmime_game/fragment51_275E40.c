@@ -1167,7 +1167,7 @@ void Fragment51_DrawSceneFrame(void) {
 extern s32 func_87F08208(void *);
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void Audio_PlayDefaultSound(s32);
 extern void func_86300020(s32);
 void func_86303110(void) {
@@ -1180,7 +1180,7 @@ void func_86303110(void) {
         StageContext_SetClearColor(0xFFFF);
         StageFade_StartFromTransparent(0x14);
         *(s32 *)D_863075D8 = 2;
-        func_800225C4(0x28);
+        Audio_FadeOutMusic(0x28);
         Audio_PlayDefaultSound(0xCF0B);
         break;
     case 2:
@@ -1281,7 +1281,7 @@ void func_863035B0(void) {
 
 extern s32 func_87F01A40(void);
 extern u32 func_87F006AC(void);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern void func_87F0277C();
 extern void Audio_PlayDefaultSound(s32);
 extern void func_86300020(s32 arg0);
@@ -1302,7 +1302,7 @@ void func_86303610(void) {
         if (func_87F006AC() == 2) {
             *(s32 *)D_863075D8 = 4;
             Audio_PlayDefaultSound(0x2F01);
-            func_80021ED8(0x23);
+            Audio_PlayMusic(0x23);
         }
         break;
     case 3:

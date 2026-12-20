@@ -1293,7 +1293,7 @@ void func_8600734C(s32 arg0) {
         func_86001BFC(&((Func8600734CContext *)arg0)->records[i]);
     }
     selected->value2D0 = selected->value2B8 < selected->value198;
-    func_800225C4(40);
+    Audio_FadeOutMusic(40);
     Audio_PlayDefaultSound(0xCF0B);
 }
 
@@ -1344,9 +1344,9 @@ void func_86007428(s32 arg0) {
 }
 /* mkdraft:func_86007428 end */
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 void func_860075A8(void *arg0) {
-    func_80021ED8(0x21);
+    Audio_PlayMusic(0x21);
     func_86004968(arg0);
     (*(u8 *)((u8 *)(arg0) + (0x75C0))) = (u8) ((*(u8 *)((u8 *)(arg0) + (0x75C0))) & 0xFFFB);
 }

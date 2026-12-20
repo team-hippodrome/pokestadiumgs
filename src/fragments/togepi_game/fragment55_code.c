@@ -3081,7 +3081,7 @@ extern s32 D_8670D880;
 extern s32 func_87F08208(void *);
 extern s32 func_8003F210(void *, s32);
 extern void StageContext_SetClearColor(u16);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void func_800279C4(u16);
 extern s32 StageFade_StartFromTransparent(s32);
 void Stage55_UpdateTransition(void) {
@@ -3106,7 +3106,7 @@ void Stage55_UpdateTransition(void) {
         StageContext_SetClearColor(0xFFFF);
         StageFade_StartFromTransparent(20);
         gStage55MainState.mode = 10;
-        func_800225C4(40);
+        Audio_FadeOutMusic(40);
         func_800279C4(0xCF0B);
         break;
     case 2:
@@ -3134,7 +3134,7 @@ void func_86709040(void) {
 
 extern s32 func_87F006AC(void);
 extern void Audio_PlayDefaultSound(s32);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern void func_87F0CA30(void);
 s32 func_867090A8(void) {
     if (D_8670B394 == 1) {
@@ -3146,7 +3146,7 @@ s32 func_867090A8(void) {
     if (func_87F006AC() == 2) {
         D_8670BB48 = 1;
         Audio_PlayDefaultSound(0x5F08);
-        func_80021ED8(0x2E);
+        Audio_PlayMusic(0x2E);
         func_87F0CA30();
     }
 }

@@ -99,8 +99,8 @@ void func_8AF037EC(void) {
     }
 }
 
-extern void func_800231A0(s32, u32, s32, s32);
-extern void func_800238C4(void);
+extern void Audio_PlayMoveSound(s32, u32, s32, s32);
+extern void Audio_FadeOutPlayer1Slow(void);
 extern s32 func_80026098();
 extern s32 UiTree_GetDrawOrigin(s16 *);
 
@@ -129,7 +129,7 @@ s32 func_8AF03878(s32 arg0, void *arg1) {
         if (D_8AF2C568 == *(s32 *)((u8 *)arg1 + 4) && D_8AF2C324 != 0 && func_80026098() == 0) {
             D_8AF2C324 = 0;
             func_8AF07110();
-            func_800238C4();
+            Audio_FadeOutPlayer1Slow();
         }
         off = idx * 2;
         p = &D_8AF2C2F4[idx];
@@ -156,7 +156,7 @@ entry = (struct UnkEntry8 *)((u8 *)entry + off + 2);
                 func_8AF070B4();
                 break;
             case 1:
-                func_800231A0((u8)(val & 0xFF), 1, 0, off);
+                Audio_PlayMoveSound((u8)(val & 0xFF), 1, 0, off);
                 break;
             }
             *p = 1;
@@ -170,7 +170,7 @@ entry = (struct UnkEntry8 *)((u8 *)entry + off + 2);
                 }
                 D_8AF2C2FC[idx] = D_8AF2C2FC[idx] - 1;
                 if (D_8AF2C2FC[idx] == 0) {
-                    func_800238C4();
+                    Audio_FadeOutPlayer1Slow();
                     *p = 2;
                 }
             }
@@ -191,7 +191,7 @@ s32 func_8AF03B38(void) {
     }
     return ret;
 }
-extern void func_800238C4(void);
+extern void Audio_FadeOutPlayer1Slow(void);
 
 void func_8AF03B74(void) {
     s32 i;
@@ -200,7 +200,7 @@ void func_8AF03B74(void) {
         D_8AF2C2F4[i] = 0;
         D_8AF2C2FC[i] = 0x1E;
     }
-    func_800238C4();
+    Audio_FadeOutPlayer1Slow();
 }
 /* mkdraft:func_8AF03BC4 begin */
 extern void func_800226C0(s32);
@@ -850,7 +850,7 @@ extern void func_8AC06400(void *, s32);
 extern void func_8AC05ED4(s32, s32, void *);
 extern void func_8AC027D0(s32, s32, void *, s32);
 extern void func_8AC02C80(s32, s32, s32, void *);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern s32 func_8AF013D8(s32, void *);
 extern s32 func_8AF03E38(s32, void *);
 extern u8 D_8AF27E30[];
@@ -1032,7 +1032,7 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     func_8AC027D0(ent[0], 0x4D617333, D_8AF2C028, D_8AF2BFB4.unk_0);
                     func_8AC027D0(ent[0], 0x4D617334, D_8AF2C058, D_8AF2BFB4.unk_0);
                     func_8AC02C80(ent[0], 0x725F6C5F, 0x725F725F, D_8AF2BF88);
-                    func_80021ED8(7);
+                    Audio_PlayMusic(7);
                     break;
                 default:
                     func_8004E308(ent[0], func_8AF03FF8, (s32)base);
@@ -1239,7 +1239,7 @@ extern s32 *func_8AF04E2C();
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8AC00FFC(s32);
 extern s32 UiScript_CheckResources(u8 *, s32 *);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 
 void func_8AF05EE0(void *arg0) {
     u8 *sub;
@@ -1361,7 +1361,7 @@ loop:
     *(u16 *)(current + 2) |= 1;
     *(u16 *)(current + 2) |= 2;
     D_8AF2646C = 0;
-    func_80021ED8(103);
+    Audio_PlayMusic(103);
 }
 
 s32 func_8AF06404(void *arg0) {
@@ -1390,7 +1390,7 @@ loop:
 }
 
 extern void func_8AF03678(void *, s32);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern void func_8AC01064(s32);
 extern s32 func_8AC06D8C(s32, s32);
 extern s32 * func_8AF04E2C();
@@ -1430,7 +1430,7 @@ void func_8AF06450(void *arg0, s32 arg1) {
     current = (u8 *)func_8AC06D8C(*entry, 0x6A6F6261);
     *(u16 *)(current + 2) |= 1;
     *(u16 *)(current + 2) |= 2;
-    func_80021ED8(7);
+    Audio_PlayMusic(7);
 }
 
 extern s32 func_8AC008E4(void);
@@ -1534,14 +1534,14 @@ s32 func_8AF065DC(void *arg0) {
                     } else {
                         func_8AF00130(3);
                         func_8AF06404(sub);
-                        if (D_8AF26564) { func_80021ED8(7); return -2; }
+                        if (D_8AF26564) { Audio_PlayMusic(7); return -2; }
                     }
                 }
             } else if (*(u16 *)((u8 *)D_8AF263C0 + 8) & 0x4000) {
                 if (func_8AF03B38() == 0) {
                     func_8AF00130(3);
                     result = func_8AF06404(sub);
-                    if (D_8AF26564) { func_80021ED8(7); return -2; }
+                    if (D_8AF26564) { Audio_PlayMusic(7); return -2; }
                     if (result != -1 && result != *(s32 *)(sub + 0x4B4)) {
                         func_8AF06450(arg0, result);
                         func_8AC00824();

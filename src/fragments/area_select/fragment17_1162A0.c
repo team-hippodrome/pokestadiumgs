@@ -870,7 +870,7 @@ void AreaSelect_TriggerConfirmBurst(s32 arg0) {
 s32 AreaSelect_UpdateExitDelay(void) { s32 result = 0; s32 limit; if (AreaSelect_IsSuspendPromptActive()) limit = 15; else limit = 30; sSceneHeaderAlias[2] = sSceneHeaderAlias[2] + 1; if (sSceneHeaderAlias[2] >= limit) result = 1; return result; }
 
 extern s32 Save_SuspendHeaderIsValid(s32);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void StageContext_SetClearColor(u16);
 extern s32 StageFade_StartFromTransparent(s32);
 /* Drives Mode Select states 0..9: fade-in, browse (including C-Right Round 2 toggle with SFX 0x12 when unlocked), Battle Now! submenu (3-4), suspend prompt (6), exit delay (7), fade-out to white/black (8), and exit (9). */
@@ -991,7 +991,7 @@ s32 AreaSelect_StepStateMachine(s32 arg0) {
                     func_80035424(5);
                     break;
                 case 2:
-                    func_800225C4(10);
+                    Audio_FadeOutMusic(10);
                     break;
                 }
             }

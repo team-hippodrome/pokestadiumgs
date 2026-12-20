@@ -316,7 +316,7 @@ void func_82100D20(void *arg0) {
 extern s32 StageContext_GetFadeMode();
 extern s32 StageContext_SetClearColor(s32);
 extern s32 StageFade_StartFromTransparent(s32);
-extern s32 func_800225C4(s32);
+extern s32 Audio_FadeOutMusic(s32);
 extern s32 Audio_FadeOutAll(s32);
 extern s32 Game_ReadInputs();
 
@@ -344,7 +344,7 @@ s32 func_82100D9C(void *arg0) {
                 func_800226C0(0x3D);
                 *(s32 *)((u8 *)arg0 + 4) = *(s32 *)((u8 *)(*(void **)((u8 *)(*(void **)((u8 *)(*(void **)((u8 *)arg0 + 0x1C)) + 4)) + 8)) + 8);
                 if (*(s32 *)((u8 *)arg0 + 4) != 8) {
-                    func_800225C4(0x10);
+                    Audio_FadeOutMusic(0x10);
                 }
                 StageContext_SetClearColor(0xFFFF);
                 StageFade_StartFromTransparent(8);

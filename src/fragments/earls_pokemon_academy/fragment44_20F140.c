@@ -725,7 +725,7 @@ void func_8AF22594(void) {
 extern s32 func_8AC07AF4(s32, s32, u8 *, u8 *);
 extern s32 Text_GetString(s32, s32);
 extern void func_8004C54C(s32, s32);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern void func_8AF00130(s32);
 void func_8AF22608(s16 arg0) {
     s32 pad[1]; // FAKE
@@ -810,7 +810,7 @@ void func_8AF22608(s16 arg0) {
                 if (func_8AC07AF4(0x140, 0xC8, D_8AF279C4, D_8AF279C8) != 0) {
                     func_8AF00130(0xCE);
                 }
-                func_80021ED8(0x49);
+                Audio_PlayMusic(0x49);
                 D_8AF3A194 = 1;
             }
             break;
@@ -1099,7 +1099,7 @@ void func_8AF23B38(void) {
 
 #include "global.h"
 #include "26850.h"
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern void func_8AF00130(s32);
 extern s32 func_8AC07AF4();
 
@@ -1213,7 +1213,7 @@ label_1:
       {
         if (Audio_GetPlayingNoteCount() == 0)
         {
-          func_80021ED8(7);
+          Audio_PlayMusic(7);
           D_8AF3A194 = 0;
           if (D_8AF3A148 != 0)
           {
@@ -1262,7 +1262,7 @@ label_1:
       if ((*((u16 *) (((u8 *) D_8AF263C0) + 8))) & 0x8000)
       {
         func_8AF22608(9);
-        func_80021ED8(0x4A);
+        Audio_PlayMusic(0x4A);
       }
       break;
 
@@ -1296,7 +1296,7 @@ label_1:
     case 10:
       if ((D_8AF3A194 != 0) && (Audio_GetPlayingNoteCount() == 0))
       {
-        func_80021ED8(7);
+        Audio_PlayMusic(7);
         D_8AF3A194 = 0;
       }
       func_8AF21960(&D_8AF3A310, &D_8AF3A394);

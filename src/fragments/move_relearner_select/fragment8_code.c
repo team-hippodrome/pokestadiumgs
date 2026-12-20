@@ -717,7 +717,7 @@ s32 func_8004C4B0(s32 value);
 void WidgetTree_OpenMessagePanel_fragment4(u8 *arg0);
 void func_81801F60(u8 *arg0);
 void func_81801794(void);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 s32 func_81801388(s32, s32);
 void func_81600AF0(s32 arg0, s32 arg1, s32 arg2);
 s32 func_82F01C34(s32 arg0) {
@@ -793,7 +793,7 @@ void func_82F01DC4(s32 arg0, s32 arg1) {
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(1);
     func_81801794();
-    func_80021ED8(0x5E);
+    Audio_PlayMusic(0x5E);
 }
 
 extern void func_80047610();

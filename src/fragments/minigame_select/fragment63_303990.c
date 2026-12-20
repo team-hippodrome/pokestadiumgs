@@ -104,21 +104,21 @@ void func_87E002E4(void) {
     func_87E08BEC(((u8 *)D_87E1BA20) + 0x8C4, (((s32)D_87E1BA20->unk_00)));
 }
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 
 void func_87E00320(s32 *arg0) {
     (D_87E1BA20->unk_1C) = 0xFF;
     *arg0 = 2;
     StageFade_StartFromTransparent(0xF);
-    func_800225C4(0xF);
+    Audio_FadeOutMusic(0xF);
 }
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 s32 func_8002806C();
 
 void func_87E00360(void) {
     if (func_8002806C() != 0x48) {
-        func_80021ED8(0x48);
+        Audio_PlayMusic(0x48);
     }
 }
 
@@ -154,7 +154,7 @@ void func_87E00394(void) {
         case 0:
             func_87E0006C();
             func_87E00148();
-            func_80021ED8(72);
+            Audio_PlayMusic(72);
             break;
         case 1:
             D_87E1BA20->unk_10 = 1;

@@ -618,7 +618,7 @@ void func_87E08B90(s32 arg0) {
     main_pool_pop_state(0x434D4C42);
 }
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 void func_87E08BEC(F63_088E0_Owner *arg0, void *arg1) {
     main_pool_push_state(0x4D47434D);
     arg0->unk_1C = 0;
@@ -637,10 +637,10 @@ void func_87E08BEC(F63_088E0_Owner *arg0, void *arg1) {
         func_87E015C0(1);
         if (func_87E07E08(arg0->data) != 0) {
             func_87E088E0((F63_088E0_Owner *)arg0);
-            func_80021ED8(77);
+            Audio_PlayMusic(77);
             break;
         }
-        func_80021ED8(77);
+        Audio_PlayMusic(77);
         func_87E08844(arg0, 0);
         // func_87E0D41C forwards this pointer to func_87E0D18C, which reads its 0x1C node list.
         //@src/fragments/63/fragment63_310270.c
@@ -650,7 +650,7 @@ void func_87E08BEC(F63_088E0_Owner *arg0, void *arg1) {
 }
 
 extern s32 func_87E0B0EC(s32);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 // State 0: the target-score picker.
 void func_87E08CD8(s32 arg0) {
     s32 sp24;
@@ -665,7 +665,7 @@ void func_87E08CD8(s32 arg0) {
                 func_87E08B14(arg0);
                 func_87E08844(arg0, 1);
                 func_87E015C0(1);
-                func_80021ED8(0x4D);
+                Audio_PlayMusic(0x4D);
             }
         } else {
             func_87E082E4((void *)arg0, 2);
@@ -1122,7 +1122,7 @@ void func_87E09C20(s32 arg0) {
     var_v1 = func_87E0E88C((u8 *)arg0 + 0x8C);
     if ((sp2C == 0) && (var_v1 == 0)) {
         if (*(u32 *)((u8 *)arg0 + 0x7B8) == 1) {
-            func_80021ED8(0x39);
+            Audio_PlayMusic(0x39);
             Audio_PlaySoundWithKind(0xCA0F, 0x24);
         }
         if (((f32) Display_GetRefreshRate() * 1.4333333f) >= 0.0f) {
@@ -1174,7 +1174,7 @@ void func_87E09C20(s32 arg0) {
                 break;
             }
             func_800279C4(0xCF02);
-            func_80021ED8(0x4F);
+            Audio_PlayMusic(0x4F);
         }
     } else {
         *(u32 *)((u8 *)arg0 + 0x7B8) = 0;
@@ -1191,7 +1191,7 @@ void func_87E09F20(u8 *arg0) {
     s32 param;
     u8 *panel;
     s32 delay;
-    if (*(u32 *)(arg0 + 1976) == 120) func_80021ED8(80);
+    if (*(u32 *)(arg0 + 1976) == 120) Audio_PlayMusic(80);
     if (*(u32 *)(arg0 + 1976) == 20) {
         variation = *(s32 *)(arg0 + 20);
         switch (variation) {
@@ -1297,7 +1297,7 @@ void func_87E0A2D4(void *arg0) {
             threshold = (s32)((f32)Display_GetRefreshRate() * 2 - 0.5f);
         }
         if (threshold == *(u32 *)((u8 *)arg0 + 1976)) {
-            func_80021ED8(80);
+            Audio_PlayMusic(80);
         }
     }
     if ((f32)Display_GetRefreshRate() * 0.5f >= 0.0f) {
@@ -1321,7 +1321,7 @@ void func_87E0A2D4(void *arg0) {
         if (result != 0) {
             *(s32 *)((u8 *)arg0 + 4) = 8;
             func_800279C4(0xCF02);
-            func_80021ED8(72);
+            Audio_PlayMusic(72);
             func_87E10F50(-1);
             func_87E10EA8(-1);
             func_87E10F2C(-1);

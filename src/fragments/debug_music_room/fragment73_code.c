@@ -154,8 +154,8 @@ void func_8F500414(void) {
 #include "controller.h"
 
 
-extern void func_800225C4(s32);
-extern void func_80022644(s32);
+extern void Audio_FadeOutMusic(s32);
+extern void Audio_PlayMusicImmediate(s32);
 
 
 s32 func_8F500544(void) {
@@ -211,11 +211,11 @@ s32 func_8F500544(void) {
             // the `jal` delay slot, as retail does (score 230 without these two lines;
             // an s16 local scores 35).
             s32 v = *pick;
-            func_80022644(v);
+            Audio_PlayMusicImmediate(v);
             *alt = *pick;
         } else if (((D_80087200->buttonsPressed) & 0x4000) && *alt != 0) {
             *alt = 0;
-            func_800225C4(0x28);
+            Audio_FadeOutMusic(0x28);
         }
         break;
     case 1:

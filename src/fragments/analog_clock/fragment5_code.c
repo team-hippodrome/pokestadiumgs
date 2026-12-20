@@ -120,7 +120,7 @@ void func_83200744(Frag5Resource *arg0, s32 arg1) {
 
 extern void func_81804FD0(u8 *);
 extern s32 func_81804A20(u8 *);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 s32 func_832007D4(s32 arg0) {
     Game_ReadInputs();
     switch (arg0) {
@@ -140,7 +140,7 @@ s32 func_832007D4(s32 arg0) {
              (D_83200DB0[0x1C] == 0) &&
              (D_83200DB0[0x1E] == 0))) {
             arg0 = 4;
-            func_800225C4(5);
+            Audio_FadeOutMusic(5);
             StageFade_StartFromTransparent(5);
         }
         break;

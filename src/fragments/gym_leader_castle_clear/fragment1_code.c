@@ -952,7 +952,7 @@ void func_83503324(void) {
 }
 /* mkdraft:func_83503324 end */
 
-s32 func_800225C4(s32);
+s32 Audio_FadeOutMusic(s32);
 extern s16 D_83503E80;
 void func_835034A8(void)
 {
@@ -962,7 +962,7 @@ void func_835034A8(void)
     if ((*((s32 *) (((u8 *) (&D_83503BA8)) + 0x10))) == 110)
     {
       *((s32 *) (((u8 *) (&D_83503BA8)) + 0)) = 3;
-      func_800225C4(10);
+      Audio_FadeOutMusic(10);
       *((s32 *) (((u8 *) (&D_83503BA8)) + 0xC)) = 4;
       StageContext_SetClearColor(1);
       StageFade_StartFromTransparent(10);

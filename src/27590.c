@@ -403,7 +403,7 @@ void Audio_PlayDefaultSound(u16 id) {
     context.kind = 0;
     context.scale = 1.0f;
     if (id == 0x5F0A) {
-        func_800225C4(5);
+        Audio_FadeOutMusic(5);
     }
     Audio_BuildAndDispatchSoundEvent(id, 0, &context);
 }

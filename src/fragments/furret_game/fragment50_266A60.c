@@ -1168,7 +1168,7 @@ func_87F00688();
 }
 
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void func_87F0C358(void *, s32, f32, f32, f32, f32, f32, f32);
 
 // Entry in the array at D+0x728BC; the flag word sits at +0xC and consecutive
@@ -1202,7 +1202,7 @@ s32 func_8620392C(void) {
             *(s32 *)record &= ~0x40000000;
         }
     }
-    func_800225C4(0x28);
+    Audio_FadeOutMusic(0x28);
     func_87F0C358((u8 *)D_8620E198 + 0x70, 0x3C, -282.8427124f, 0.0f, -282.8427124f,
                   1400.0f, -45.0f,
                   *(s16 *)((u8 *)D_8620E198 + 0x8E) * 0.005493247882f);
@@ -1461,7 +1461,7 @@ void func_862048B0(void) {
 }
 
 extern s32 func_87F08208(void *);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void Audio_PlayDefaultSound(s32);
 void func_86204A00(void) {
     s32 temp_v0;
@@ -1472,7 +1472,7 @@ void func_86204A00(void) {
         StageContext_SetClearColor(0xFFFF);
         StageFade_StartFromTransparent(0x14);
         *(s32 *)((u8 *)D_8620E198 + 0xE8) = 2;
-        func_800225C4(0x28);
+        Audio_FadeOutMusic(0x28);
         Audio_PlayDefaultSound(0xCF0B);
         break;
     case 2:
@@ -1573,7 +1573,7 @@ void func_86204EB8(void) {
 extern s32 func_87F01A40(void);
 extern u32 func_87F006AC(void);
 extern void Audio_PlayDefaultSound(s32);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 void func_86204F20(void) {
     s32 state;
 
@@ -1591,7 +1591,7 @@ void func_86204F20(void) {
         if (func_87F006AC() == 2) {
             *(s32 *)((u8 *)D_8620E198 + 0xE8) = 4;
             Audio_PlayDefaultSound(0x2F01);
-            func_80021ED8(0x2F);
+            Audio_PlayMusic(0x2F);
             return;
         }
         return;

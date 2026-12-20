@@ -1473,7 +1473,7 @@ s32 func_82303308(void)
 s32 func_82303488(void) { s32 result = 0; s16 *counter = D_82305E68; if (func_82300AB4()) result = 1; if (func_82300F4C()) result |= 2; if (result == 3) { if (++counter[0] < 2) result = 0; } else result = 0; return result; }
 
 extern void StageLoader_EmitSegments(void);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 
 s32 func_82303508(void) {
     s32 result;
@@ -1501,7 +1501,7 @@ s32 func_82303508(void) {
     } else if (func_823000F8() != 0) {
         if (++counter[0] >= 2) {
             result = 1;
-            func_800225C4(Display_GetRefreshRate());
+            Audio_FadeOutMusic(Display_GetRefreshRate());
         }
     }
     return result;

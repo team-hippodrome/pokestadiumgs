@@ -1215,8 +1215,8 @@ extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromOpaque(s32);
 extern s32 StageFade_StartFromTransparent(s32);
 extern void func_80025B54(u8);
-extern void func_80021ED8(s32);
-extern void func_800225C4(s32);
+extern void Audio_PlayMusic(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void func_8003F210(u8 *, s16);
 extern void func_87F0DBFC(u8 *arg0, s32 arg1, u8 arg2, s32 arg3);
 extern void func_87F0DC3C(u8 *arg0);
@@ -1256,7 +1256,7 @@ s32 func_83402FE8(s32 arg0) {
         *(f32 *)((u8 *)&D_83404188 + 0x60) = 400.0f;
         *(f32 *)((u8 *)&D_83404188 + 0x64) = 0.0f;
         *(f32 *)((u8 *)&D_83404188 + 0x68) = 10.0f;
-        func_80021ED8(0x59);
+        Audio_PlayMusic(0x59);
         D_83404188.state = 2;
         break;
     case 2:
@@ -1305,14 +1305,14 @@ s32 func_83402FE8(s32 arg0) {
             break;
         case 3:
             if (frame == (s32)(140.0f / D_83403C78)) {
-                func_800225C4(10);
+                Audio_FadeOutMusic(10);
                 *(s32 *)((u8 *)&D_83404188 + 0x48) = 4;
             }
             break;
         case 4:
             if (frame == 150) {
                 func_87F0DBFC(&D_83404170, 0, 200, -1);
-                func_80021ED8(0x31);
+                Audio_PlayMusic(0x31);
                 *(s32 *)((u8 *)&D_83404188 + 0x34) = 1;
                 *(s32 *)((u8 *)&D_83404188 + 0x30) = 1;
                 *(s32 *)((u8 *)&D_83404188 + 0x48) = 5;
@@ -1342,7 +1342,7 @@ s32 func_83402FE8(s32 arg0) {
             (*(s32 *)((u8 *)&D_83404188 + 0x34))++;
         }
         if (D_83404188.unk_34 == D_83403C7C << 2) {
-            func_80021ED8(0x57);
+            Audio_PlayMusic(0x57);
         }
         func_83402F08();
         func_83402A24();

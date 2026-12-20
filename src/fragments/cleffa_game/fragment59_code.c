@@ -206,7 +206,7 @@ extern void ModelAnim_SetAnimation(void *, s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void StageContext_SetClearColor(s32);
 extern s32 StageFade_StartFromTransparent(s32);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void Audio_PlayDefaultSound(s32);
 extern void func_869015F0(s32);
 extern void func_800226C0(s32);
@@ -227,7 +227,7 @@ void func_869003C8(void) {
         StageContext_SetClearColor(0xFFFF);
         StageFade_StartFromTransparent(0x14);
         *(s32 *)D_8691AD58 = 2;
-        func_800225C4(0x28);
+        Audio_FadeOutMusic(0x28);
         Audio_PlayDefaultSound(0xCF0B);
         D_8690E11C = 0;
         return;
@@ -361,7 +361,7 @@ extern void func_87F0DB3C(u8 *, s32, u8 *);
 extern void StageFade_StartFromOpaque(s32);
 extern void fragment64_main(s32);
 extern void func_87F00688(void);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern s32 func_869004AC(s32, u8 *);
 extern void *D_8690E124[];
 extern void *D_8690E19C[];
@@ -653,7 +653,7 @@ void func_8690073C(void) {
         func_87F00688();
         *(s32 *)D_8691AD58 = 4;
         func_87F00688();
-        func_800225C4(0x28);
+        Audio_FadeOutMusic(0x28);
     }
 }
 
@@ -855,7 +855,7 @@ extern void func_87F006BC(void);
 extern s32 func_87F006AC(void);
 extern s32 func_87F01A40(void);
 extern s32 func_87F02104(void);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern s32 StageContext_GetFadeMode(void);
 extern s32 Fragment64_UpdateBounceAndConfirm(u8 *);
 extern void func_87F0D5B8(u8 *);
@@ -873,7 +873,7 @@ void func_86901AA8(void) {
     }
     if (*(s32 *)D_8691AD58 == 4 && SA->f48 == 0 && SA->f18C != 0) {
         if (SA->f188++ == 0x7D) {
-            func_80021ED8(0x1E);
+            Audio_PlayMusic(0x1E);
             SA->f190 = 1;
         }
     }
@@ -2270,7 +2270,7 @@ void func_869054D4(void) {
 
 /* mkdraft:func_86905630 begin */
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 
 void func_86905630(void) {
     s32 frame;
@@ -2290,7 +2290,7 @@ void func_86905630(void) {
     fadeIn = (1.0 - D_80088E50[(step & 0xFFFF) >> 4]) * 0.5;
     fadeOut = 1.0 - fadeIn;
     if (frame == 0x19) {
-        func_80021ED8(0x1D);
+        Audio_PlayMusic(0x1D);
         *(s32 *)(D_8691A2A0 + 0x18C) = 1;
     }
     D_8690EB3C = (D_8690EB4C[4] * fadeIn) + (D_8690EB4C[0] * fadeOut);
@@ -2318,7 +2318,7 @@ void func_8690580C(void) {
     // incremented value.
     counter = (*(s32 *)(D_8691A2A0 + 0x4C))++;
     if ((*(s32 *)(D_8691A2A0 + 0x48) == 0) && (counter == 0) && (*(s32 *)(D_8691A2A0 + 0x190) == 0)) {
-        func_80021ED8(0x1E);
+        Audio_PlayMusic(0x1E);
     }
     if (counter == 0) {
         if (*(s32 *)(D_8691A2A0 + 0x48) != 4) {
@@ -3759,7 +3759,7 @@ void func_86909FAC(void) {
         D_8690EB44 = D_8690EB4C[10] * fa + D_8690EB4C[6] * (f32)(1.0 - fa);
         D_8690EB48 = D_8690EB4C[11] * fa + D_8690EB4C[7] * (f32)(1.0 - fa);
         if (frame == 0) {
-            func_80021ED8(0x1F);
+            Audio_PlayMusic(0x1F);
         }
         if (frame == 0) {
             for (i = 0; i < 4; i++) {
@@ -3794,7 +3794,7 @@ void func_86909FAC(void) {
     } else if (frame < 0xB4) {
     } else if (frame < 0xD2) {
         if (frame == 0xB4) {
-            func_80021ED8(0x20);
+            Audio_PlayMusic(0x20);
         }
     } else if (frame < 0x122) {
         if (frame == 0xD2) {

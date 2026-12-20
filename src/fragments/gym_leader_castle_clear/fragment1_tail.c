@@ -18,8 +18,8 @@ extern s32 D_83503BA8[];
 extern s32 D_83503DAC;
 extern s32 D_83503AC0[];
 
-void func_80021ED8(s32 arg0);
-void func_800225C4(s32 arg0);
+void Audio_PlayMusic(s32 arg0);
+void Audio_FadeOutMusic(s32 arg0);
 
 void func_835035F0(void) {
     switch (D_83503BB4) {
@@ -64,9 +64,9 @@ s32 func_83503720(s32 arg0) {
             if (StageContext_GetFadeMode() == 0) {
                 D_83503BA8[0] = 2;
                 if (D_83503E80.unk_04 == 0 && D_83503E80.unk_00 == 1) {
-                    func_80021ED8(0x58);
+                    Audio_PlayMusic(0x58);
                 } else {
-                    func_80021ED8(0x5F);
+                    Audio_PlayMusic(0x5F);
                 }
                 if (D_83503AC0[0] == 0) {
                     func_800226C0(0xA5);
@@ -80,7 +80,7 @@ s32 func_83503720(s32 arg0) {
                 D_83503DAC = func_83503678(D_83503DAC);
             }
             if (D_83503DAC >= 6010) {
-                func_800225C4(2);
+                Audio_FadeOutMusic(2);
                 D_83503BA8[0] = 3;
                 StageContext_SetClearColor(1);
                 StageFade_StartFromTransparent(15);

@@ -371,7 +371,7 @@ s32 func_8AB0B6E0(s32 arg0) {
     return result;
 }
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 
 s32 func_8AB0B74C(s32 arg0) {
     s32 sp1C;
@@ -381,7 +381,7 @@ s32 func_8AB0B74C(s32 arg0) {
     case 0:
         StageFade_StartFromTransparent(5);
         if (func_8002806C() != 0x48) {
-            func_800225C4(5);
+            Audio_FadeOutMusic(5);
         }
         break;
     case 1:
@@ -438,8 +438,8 @@ s32 func_8AB0B7CC(s32 arg0) {
 extern void func_87F005F0(f32, f32);
 extern void func_87F006BC(void);
 extern u32 func_87F006AC(void);
-extern void func_800225C4(s32);
-extern void func_80021ED8(s32);
+extern void Audio_FadeOutMusic(s32);
+extern void Audio_PlayMusic(s32);
 s32 func_8AB0B96C(s32 arg0) {
     s32 result = 0x32;
     s16 temp_v0;
@@ -450,7 +450,7 @@ s32 func_8AB0B96C(s32 arg0) {
                       (f32)(0xF0 - D_8AB16F64->unk_0A));
         Text_FormatString(D_8AB126A8, 0x100, 0x3A, 0x183);
         D_8AB16EC8 = 3;
-        func_800225C4(0x5A);
+        Audio_FadeOutMusic(0x5A);
         break;
     case 1:
         func_87F006BC();
@@ -462,7 +462,7 @@ s32 func_8AB0B96C(s32 arg0) {
             break;
         case 2:
             func_8AB00BA4(0x64, D_8AB16EC8, 0);
-            func_80021ED8(0x4C);
+            Audio_PlayMusic(0x4C);
             D_8AB16EC8 -= 1;
             break;
         case 3:
@@ -985,7 +985,7 @@ s32 func_8AB0CA58(s32 arg0) {
         *(u16 *)((u8 *)(*D_8AB12684_ptr) + 2) = (u16)(*(u16 *)((u8 *)(*D_8AB12684_ptr) + 2) & ~1);
         func_8AB00BA4(0x66, 0, 0);
         func_800279C4(0xCF06);
-        func_800225C4(0x28);
+        Audio_FadeOutMusic(0x28);
         D_8AB16F70 = 0;
         D_8AB16F74 = 0;
         break;
@@ -1058,7 +1058,7 @@ s32 func_8AB0CD00(s32 arg0)
             func_8AB04AE4();
             D_8AB126A0 = 0;
             func_8AB00BA4(0x66, 0, 0);
-            func_80021ED8(0x50);
+            Audio_PlayMusic(0x50);
             D_8AB1269C = 0x14;
             func_8AB005B0();
             D_8AB16F70 = 0;
@@ -1166,7 +1166,7 @@ s32 func_8AB0D08C(s32 arg0) {
                               D_8AB13F2C * 0x94));
         Text_FormatString(D_8AB126A8, 0x100, 0x39, 4);
         *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
-        func_80021ED8(0x37);
+        Audio_PlayMusic(0x37);
         Audio_PlaySoundWithKind(0xCA0F, 0x24);
         D_8AB126A0 = 0;
         break;
@@ -1212,7 +1212,7 @@ s32 func_8AB0D20C(s32 arg0) {
         Text_FormatString(D_8AB126A8, 0x100, 0x39, 7);
         *(u16 *)((u8 *)D_8AB11D00 + 2) = *(u16 *)((u8 *)D_8AB11D00 + 2) | 1;
         func_8AB007E0();
-        func_80021ED8(0x39);
+        Audio_PlayMusic(0x39);
         Audio_PlaySoundWithKind(0xCA0F, 0x24);
         break;
     case 1:

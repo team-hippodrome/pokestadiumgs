@@ -718,7 +718,7 @@ s32 func_82E0248C(s32 arg0, u8 *arg1) {
 
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void ModelRenderer_AttachDisplayObject(void*);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern u8 D_82E05660[], D_82E057C8[];
 extern s32 D_82E05650, D_82E05654, D_82E05658, D_82E0565C;
 void func_82E02508(void) {
@@ -741,7 +741,7 @@ void func_82E02508(void) {
     ModelRenderer_AttachDisplayObject(D_82E057C8);
     main_pool_push_state(0x64617461);
     func_82E04040(D_82E0543C++);
-    func_80021ED8(0x52);
+    Audio_PlayMusic(0x52);
 }
 
 extern void BgStage_DrawFrame(void);
@@ -785,7 +785,7 @@ void func_82E02658(void) {
 
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromTransparent(s32);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 
 s32 func_82E02828(s32 arg0) {
     s32 state = arg0;
@@ -800,7 +800,7 @@ s32 func_82E02828(s32 arg0) {
         if (D_82E05440 != 0) {
             state = 2;
             StageFade_StartFromTransparent(5);
-            func_800225C4(0xA);
+            Audio_FadeOutMusic(0xA);
         }
         break;
     case 2:

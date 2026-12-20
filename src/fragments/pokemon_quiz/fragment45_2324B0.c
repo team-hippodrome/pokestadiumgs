@@ -467,9 +467,9 @@ s32 TextMode8_HandlePromptState(s32 phase) {
     return result;
 }
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern void func_8003C6B8(s32);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void func_87F005F0(f32, f32);
 extern void func_87F006BC(void);
 extern u32 func_87F006AC(void);
@@ -483,7 +483,7 @@ s32 func_8AB0E4BC(s32 arg0) {
         func_87F005F0((f32) (D_8AB17220->unk_08 - 0x140), (f32) (0xF0 - D_8AB17220->unk_0A));
         Text_FormatString(D_8AB126A8, 0x100, 0x3A, 0x183);
         D_8AB17188 = 3;
-        func_800225C4(0x5A);
+        Audio_FadeOutMusic(0x5A);
         func_8004C54C(0xF, Text_GetString(0x39, *(s8 *)(D_8AB11D0C + 0x14) + 0x269));
         Text_FormatString(D_8AB126A8, 0x100, 0x39, 0x172);
         *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16)(*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
@@ -496,7 +496,7 @@ s32 func_8AB0E4BC(s32 arg0) {
             D_8AB17188 -= 1;
             break;
         case 2:
-            func_80021ED8(0x4C);
+            Audio_PlayMusic(0x4C);
             func_8AB00BA4(0x64, D_8AB17188, 0);
             D_8AB17188 -= 1;
             break;
@@ -913,7 +913,7 @@ s32 func_8AB0F518(s32 arg0) {
         Text_FormatString(D_8AB126A8, 256, 57, 389);
         D_8AB16FC8->unk_02 &= ~1;
         func_8AB00BA4(102, 0, 0);
-        func_800225C4(40);
+        Audio_FadeOutMusic(40);
         Audio_PlayDefaultSound(52998);
         break;
     case 1:
@@ -946,7 +946,7 @@ s32 func_8AB0F5F8(s32 arg0) {
             Text_FormatString(D_8AB126A8, 0x100, 0x39, D_8AB1721C + 0x224);
         }
         *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16) (*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
-        func_80021ED8(0x37);
+        Audio_PlayMusic(0x37);
         Audio_PlaySoundWithKind(0xCA0F, 0x24);
         func_8AB007E0();
         D_8AB126A0 = 0;

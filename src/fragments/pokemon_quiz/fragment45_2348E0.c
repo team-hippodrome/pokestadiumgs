@@ -286,7 +286,7 @@ s32 func_8AB100E0(s32 arg0) {
 }
 
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern void func_8AB00B78(s32);
 s32 func_8AB10144(s32 arg0) {
     s32 result = 63;
@@ -304,7 +304,7 @@ s32 func_8AB10144(s32 arg0) {
         buttons = *(u16 *)((u8 *)D_80087200 + 8);
         if (buttons & 0x8000) {
             D_8AB17380->unk_02 &= ~1;
-            func_80021ED8(20);
+            Audio_PlayMusic(20);
             result = func_8AB103B0(0);
         } else if (buttons & 0x4000) {
             result = func_8AB100E0(0);
@@ -318,7 +318,7 @@ s32 func_8AB10144(s32 arg0) {
 extern void func_87F005F0(f32, f32);
 extern void func_87F006BC(void);
 extern u32 func_87F006AC(void);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void func_8003C6B8(u8 *);
 s32 func_8AB10248(s32 arg0) {
     s32 result = 64;
@@ -329,7 +329,7 @@ s32 func_8AB10248(s32 arg0) {
                      (f32)(240 - D_8AB17410->unk_0A));
         Text_FormatString(D_8AB126A8, 256, 57, 358);
         D_8AB17400 = 3;
-        func_800225C4(90);
+        Audio_FadeOutMusic(90);
         break;
     case 1:
         func_87F006BC();
@@ -343,7 +343,7 @@ s32 func_8AB10248(s32 arg0) {
             D_8AB17400 -= 1;
             break;
         case 3:
-            func_80021ED8(20);
+            Audio_PlayMusic(20);
             result = func_8AB103B0(0);
             break;
         }
@@ -663,7 +663,7 @@ s32 func_8AB10D30(s32 arg0) {
     return result;
 }
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 s32 func_8AB10DE4(s32 arg0) {
     s16 *counter = &D_8AB17450;
     s32 result = 71;
@@ -680,7 +680,7 @@ s32 func_8AB10DE4(s32 arg0) {
             *(u16 *)(D_8AB12678[i] + 2) &= ~1;
         }
         func_8AB00BA4(65550, 0, 0);
-        func_800225C4(40);
+        Audio_FadeOutMusic(40);
         break;
     case 1:
         *counter += 1;
@@ -694,7 +694,7 @@ s32 func_8AB10DE4(s32 arg0) {
 }
 
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern void func_8AB00B78(s32);
 s32 func_8AB10F14(s32 arg0) {
     s32 result = 73;
@@ -710,7 +710,7 @@ s32 func_8AB10F14(s32 arg0) {
         }
         *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
         func_8AB04AE4();
-        func_80021ED8(7);
+        Audio_PlayMusic(7);
         D_8AB17380->unk_02 |= 1;
         func_8AC06400(D_8AB17388, D_8AB17380);
         break;

@@ -280,8 +280,8 @@ s32 func_8180132C(s32 arg0) {
 }
 
 extern s32 StageFade_StartFromTransparent(s32);
-extern void func_800225C4(s32);
-// In fade mode 0, starts a stage fade and the audio fade picked by audio_fade (1 = func_800225C4,
+extern void Audio_FadeOutMusic(s32);
+// In fade mode 0, starts a stage fade and the audio fade picked by audio_fade (1 = Audio_FadeOutMusic,
 // 2 = Audio_FadeOutAll; both queue 0x830x0000 audio commands with duration * 3). Returns 1 only in
 // fade mode 1.
 //@src/229E0.c
@@ -291,7 +291,7 @@ s32 func_81801388(s32 duration, s32 audio_fade) {
         StageFade_StartFromTransparent(duration);
         switch (audio_fade) {
         case 1:
-            func_800225C4(duration);
+            Audio_FadeOutMusic(duration);
             break;
         case 2:
             Audio_FadeOutAll(duration);

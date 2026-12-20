@@ -2114,7 +2114,7 @@ void func_86405CB4(void) {
 
 extern void func_87F0277C(u8 *);
 extern s32 func_87F08208(u8 *);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void Audio_PlayDefaultSound(s32);
 extern void func_86406660(s32);
 void func_86405E08(void) {
@@ -2127,7 +2127,7 @@ void func_86405E08(void) {
         StageContext_SetClearColor(0xFFFF);
         StageFade_StartFromTransparent(0x14);
         *(s32 *)((u8 *)D_86416C00 + 0x10) = 2;
-        func_800225C4(0x28);
+        Audio_FadeOutMusic(0x28);
         Audio_PlayDefaultSound(0xCF0B);
         break;
     case 2:

@@ -1883,7 +1883,7 @@ void func_81406EA8(void *arg0) {
     func_81403A18((u8 *)arg0 + 0xCC8);
 }
 
-extern void func_800225C4(s32 arg0);
+extern void Audio_FadeOutMusic(s32 arg0);
 void func_81406F44(void *arg0, void *arg1) {
     s32 i;
     s32 done = 1;
@@ -1917,7 +1917,7 @@ void func_81406F44(void *arg0, void *arg1) {
         }
     }
     if (done != 0 && ((F81406AACTailView *)((u8 *)arg0 + 0x18000))->finished == 0) {
-        func_800225C4(0x10);
+        Audio_FadeOutMusic(0x10);
         ((F81406AACStoreView *)arg0)->finished = 1;
     }
     func_81403B7C(arg0, arg1);

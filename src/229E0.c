@@ -12,10 +12,12 @@ f32 func_80021DE0(s32 arg0) {
     return (f32)value / 127.0f;
 }
 
-/* mkdraft:func_80021ED8 begin */
+/* mkdraft:Audio_PlayMusic begin */
 
 
-void func_80021ED8(s32 arg0) {
+/* Starts song `arg0` on the music player (0x12C stops it), resetting the
+ * announcer and choosing the song's volume and crossfade. */
+void Audio_PlayMusic(s32 arg0) {
     s32 blend;
     s32 index;
     s32 alpha;
@@ -198,9 +200,11 @@ void func_80021ED8(s32 arg0) {
         }
     }
 }
-/* mkdraft:func_80021ED8 end */
+/* mkdraft:Audio_PlayMusic end */
 
-void func_800225C4(s32 arg0) {
+/* Fades out the music player over `arg0` * 3 frames and clears the music
+ * request state. */
+void Audio_FadeOutMusic(s32 arg0) {
     AudioThread_QueueCmdS32(0x83000000U, arg0 * 3, arg0);
     AudioThread_ScheduleProcessCmds();
     D_8009019C = 0;
@@ -216,7 +220,9 @@ s32 func_8002263C(void) {
     return 0x61;
 }
 
-void func_80022644(u32 arg0) {
+/* Starts song `arg0` (1..0x61) on the music player at once with its table
+ * volume, bypassing the request state. */
+void Audio_PlayMusicImmediate(u32 arg0) {
     f32 volume;
 
     if (arg0 != 0 && arg0 < 0x62) {

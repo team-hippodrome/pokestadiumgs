@@ -14,7 +14,7 @@ void func_80038F8C(S1_GraphNode *arg0, S1_GraphNode *arg1);
 void GraphNode_RemoveChild(S1_GraphNode *root, S1_GraphNode *node);
 S1_GraphNode *GraphNode_GetChildAtIndex(S1_GraphNode *arg0, s32 arg1);
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern u8 D_800D2B58;
 extern void GbAudio_UpdateSquare1Registers(u8);
 /* Stadium 1 transfer helper: allocates a typed block from the supplied pool. */
@@ -31,7 +31,7 @@ extern s8 D_800901A0;
 extern s8 D_800901A4;
 extern void AudioThread_QueueCmdS32(u32, ...);
 
-void func_800225C4(s32 arg0) ;
+void Audio_FadeOutMusic(s32 arg0) ;
 
 void func_8002260C(s32 arg0, s32 arg1) ;
 
@@ -40,9 +40,9 @@ s32 func_8002263C(void) ;
 extern s8 D_80090220;
 extern s32 D_8009022C;
 extern s8 D_80090B80;
-void func_800238C4(void) ;
+void Audio_FadeOutPlayer1Slow(void) ;
 
-void func_8002390C(s32 arg0) ;
+void Audio_FadeOutPlayer1(s32 arg0) ;
 
 extern void AudioThread_QueueCmdS8(s32, s8);
 void func_80023954(void) ;

@@ -60,7 +60,7 @@ extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromOpaque(s32);
 extern void StageFade_StartFromTransparent(s32);
 extern void StageContext_SetClearColor(u16);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 s32 func_828001FC(u8 *arg0)
 {
   s32 state = 0;
@@ -151,7 +151,7 @@ s32 func_828001FC(u8 *arg0)
       else
         if (((result == (-1)) && ((*((s32 *) (((u8 *) (*((s16 **) (arg0 + 0xB8)))) + 4))) & 0x10000)) || ((result >= 0) && ((*((s32 *) (((u8 *) (*((s16 **) (arg0 + 0xB8)))) + 4))) & 0x40000)))
       {
-        func_800225C4(5);
+        Audio_FadeOutMusic(5);
       }
         break;
 

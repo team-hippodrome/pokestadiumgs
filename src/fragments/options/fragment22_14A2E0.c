@@ -321,7 +321,7 @@ extern s32 D_827031B0, D_827031B4;
 extern s32 StageContext_GetFadeMode(void);
 extern void func_827030D0(s32);
 extern void StageFade_StartFromTransparent(s32);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern s32 D_827031BC;
 s32 func_82700998(s32 state) {
     s32 next_state;
@@ -349,7 +349,7 @@ s32 func_82700998(s32 state) {
             D_827031B4 = 0;
             next_state = 2;
             StageFade_StartFromTransparent(5);
-            func_800225C4(10);
+            Audio_FadeOutMusic(10);
             break;
         case 100:
             D_827031BC = 1;
@@ -359,7 +359,7 @@ s32 func_82700998(s32 state) {
             D_827031B4 = 0;
             next_state = 2;
             StageFade_StartFromTransparent(5);
-            func_800225C4(10);
+            Audio_FadeOutMusic(10);
             break;
         }
         break;

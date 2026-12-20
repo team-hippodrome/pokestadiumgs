@@ -58,7 +58,7 @@ extern void BgStage_DrawFrame();
 extern void StageContext_SetClearColor(u16);
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 extern void BgStage_AdvanceFrame();
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void func_8003CD84(void);
 extern void Gfx_LoadTextureBlock(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_8004E308(s32, s32 (*)(s32, void *), s32);

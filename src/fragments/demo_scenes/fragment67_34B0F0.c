@@ -424,7 +424,7 @@ void func_8290FA00(void) {
     BgStage_AdvanceFrame();
 }
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 void func_8290FA30(void) {
     s32 var_s0;
 
@@ -436,7 +436,7 @@ void func_8290FA30(void) {
         func_8290FA00();
         var_s0 += 1;
     } while (var_s0 != 0xE);
-    func_80021ED8(0x3F);
+    Audio_PlayMusic(0x3F);
     D_8291BC44 = 0;
 }
 
@@ -446,11 +446,11 @@ void func_8290FA9C(void) {
     func_8290FA00();
 }
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 void func_8290FACC(void) {
     s32 var_s0;
 
-    func_800225C4(0x10);
+    Audio_FadeOutMusic(0x10);
     StageFade_StartFromTransparent(0x10);
     var_s0 = 0;
     do {

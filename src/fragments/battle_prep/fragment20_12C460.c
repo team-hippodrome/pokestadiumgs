@@ -5678,7 +5678,7 @@ void func_826127A4(void *arg0) {
             break;
     }
 }
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern s32 D_826153D0;
 void func_826129AC(void *arg0) {
     s32 ready;
@@ -5704,7 +5704,7 @@ void func_826129AC(void *arg0) {
                     func_8260675C(func_82604C40(7, i, (u8 *)arg0 + 0x114, 0x14));
                 }
                 if (*(s16 *)(state + 0x88) == 7) {
-                    func_80021ED8(96);
+                    Audio_PlayMusic(96);
                 }
                 break;
             case 2:
