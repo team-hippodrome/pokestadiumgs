@@ -15,12 +15,12 @@ extern s32 func_8131109C(void *);
 extern void func_8130F7B8(s32, s32);
 extern void _bzero(void *, s32);
 
-extern void func_80057908(u8);
+extern void GbPak_EnablePullShutdown(u8);
 extern s32 GbSave_LoadMainSaveAndBoxSpecies(s32);
 void func_81300020(s32 arg0) {
     main_pool_pop_state(0x50504354);
     main_pool_push_state(0x50504354);
-    func_80057908((u8)arg0);
+    GbPak_EnablePullShutdown((u8)arg0);
     GbSave_LoadMainSaveAndBoxSpecies(arg0);
 }
 
@@ -140,14 +140,14 @@ s32 func_813002D0(void *arg0) {
 // The next slot from arg1 in direction arg2 that takes part (unk_900 >= -1), or one past either end.
 s32 func_81300314(void *arg0, s32 arg1, s32 arg2) { u8 *base = (u8 *)arg0 + 0x18000; do { arg1 += arg2; if (arg1 < 0 || arg1 >= 4) break; if (*(s8 *)(*(u8 **)(base + 0x2148) + arg1 + 0x900) >= -1) break; } while (1); return arg1; }
 
-extern void func_80057944(s32);
+extern void GbPak_DisablePullShutdown(s32);
 
 void func_81300350(void) {
     s32 var_s0;
 
     var_s0 = 0;
     do {
-        func_80057944(var_s0 & 0xFF);
+        GbPak_DisablePullShutdown(var_s0 & 0xFF);
         var_s0 += 1;
     } while (var_s0 != 4);
 }
@@ -563,7 +563,7 @@ void Fragment14_InitSelectedController(void *arg0) {
     func_81300350();
     state->status = 0;
     if (selected >= 0 && selected < 4) {
-        func_80057908(selected);
+        GbPak_EnablePullShutdown(selected);
     }
     Fragment14_ConfigureControllerSelection(arg0, func_813002D0(arg0), selected, 1, 0, 1, 0);
     state->mode = 1;

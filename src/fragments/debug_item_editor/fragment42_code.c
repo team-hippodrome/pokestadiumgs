@@ -165,7 +165,7 @@ extern void func_88A00D0C(s32);
 
 void func_88D005CC(void) {
     s32 pool = mem_pool_try_init(0x14000, 0);
-    func_80057908(0);
+    GbPak_EnablePullShutdown(0);
     D_88006868 = 0;
     *(s16 *)(&D_88006868 + 2) = GbSave_GetTrainerId(D_88006868);
     *(&D_88006868 + 4) = func_8005D92C(D_88006868);
@@ -196,7 +196,7 @@ s32 fragment42_main(s32 arg0, s32 arg1) {
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
-    func_80057944(0);
+    GbPak_DisablePullShutdown(0);
     main_pool_pop_state(0x4946554C);
     return 0;
 }

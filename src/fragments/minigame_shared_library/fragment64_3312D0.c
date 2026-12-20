@@ -440,13 +440,13 @@ s32 func_87F0F2B8(unk_func_87F0F2B8 *ports, s32 port) {
 }
 
 s8 GbTower_SetPollMask(s32);
-extern void func_80057944(s32);
+extern void GbPak_DisablePullShutdown(s32);
 void func_87F0F390(void *arg0) {
     s32 var_s0;
 
     var_s0 = 0;
     do {
-        func_80057944(var_s0 & 0xFF);
+        GbPak_DisablePullShutdown(var_s0 & 0xFF);
         var_s0 += 1;
     } while (var_s0 != 4);
     (*(s8 *)((u8 *)(arg0) + (0x2178))) = GbTower_SetPollMask(0);

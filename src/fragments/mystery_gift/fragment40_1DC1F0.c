@@ -1051,7 +1051,7 @@ void func_88B03B78(s32 arg0)
   f32 sp2C;
   f32 var_fv0;
   u8 *temp_s0;
-  func_80057908(arg0 & 0xFF);
+  GbPak_EnablePullShutdown(arg0 & 0xFF);
   GbSave_LoadMainSaveBuffer(arg0);
   GbSave_LoadMailAndGiftBlock(arg0);
   Save_EnsureBankLoaded(3);
@@ -1195,7 +1195,7 @@ s32 fragment40_main(s32 arg0, s32 arg1) {
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
-    func_80057944((u8)arg0);
+    GbPak_DisablePullShutdown((u8)arg0);
     main_pool_pop_state(0x47494654);
     return 0;
 }

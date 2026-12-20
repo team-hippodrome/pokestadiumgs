@@ -669,7 +669,7 @@ s32 func_82F01A5C(void *arg0) {
             *out = *(unk_func_82F01A5C *)record;
             if (port >= 0 && port < 4) {
                 if (GbSave_GetPortAvailability(port) == 0) {
-                    func_80057908(port);
+                    GbPak_EnablePullShutdown(port);
                     *(s32 *)((u8 *)arg0 + 0xEC8) = func_8005D92C(port);
                     *(s32 *)((u8 *)arg0 + 0xEE8) = func_8005DF20(port);
                     ((u8 *)arg0)[0xEEC + index] = index;

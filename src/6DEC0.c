@@ -78,7 +78,7 @@ void func_8006D440(void) {
         func_80041E2C();
         sp.controller = func_80064C88();
         main_pool_push_state(0x47424D4F);
-        func_80057908(sp.controller);
+        GbPak_EnablePullShutdown(sp.controller);
         GbSave_LoadAllAndBoxSpecies(sp.controller);
 
         if (D_80128C60 != 8) {
@@ -151,16 +151,16 @@ void func_8006D440(void) {
                 }
                 main_pool_pop_state(0x4C414250);
                 if (func_80064C88() != sp.controller) {
-                    func_80057944(sp.controller);
+                    GbPak_DisablePullShutdown(sp.controller);
                     main_pool_pop_state(0x47424D4F);
                     sp.controller = func_80064C88();
                     main_pool_push_state(0x47424D4F);
-                    func_80057908(sp.controller);
+                    GbPak_EnablePullShutdown(sp.controller);
                     GbSave_LoadAllAndBoxSpecies(sp.controller);
                 }
             } while (D_80128C60 != 8);
         }
-        func_80057944(sp.controller);
+        GbPak_DisablePullShutdown(sp.controller);
         main_pool_pop_state(0x47424D4F);
         main_pool_pop_state(0x4C414243);
     }

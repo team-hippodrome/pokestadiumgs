@@ -442,7 +442,7 @@ void func_88C015DC(void) {
     s32 rtc_status;
     s32 status;
 
-    func_80057908(0);
+    GbPak_EnablePullShutdown(0);
     GbSave_LoadMainSaveBuffer(0);
     GbSave_LoadMailAndGiftBlock(0);
     D_88C01A60 = Util_Malloc(0x30);
@@ -504,7 +504,7 @@ s32 fragment41_main(s32 arg0, s32 arg1) {
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
-    func_80057944(0U);
+    GbPak_DisablePullShutdown(0U);
     main_pool_pop_state(0x434C4544);
     return 0;
 }

@@ -241,7 +241,7 @@ s32 func_8850052C(void) {
                 if (D_88523020 != 0) {
                     func_885002A0(2);
                 } else {
-                    func_80057944(func_88504E94(1));
+                    GbPak_DisablePullShutdown(func_88504E94(1));
                     func_885002A0(7);
                 }
                 break;

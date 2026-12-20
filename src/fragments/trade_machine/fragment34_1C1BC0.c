@@ -540,7 +540,7 @@ void func_88505718(void) {
     s32 i;
 
     if (D_8852300C[1] != -1) {
-        func_80057944(D_8852300C[1]);
+        GbPak_DisablePullShutdown(D_8852300C[1]);
         D_8852300C[1] = -1;
     }
     *(s32 *)&D_885229A8 = 1;
@@ -698,7 +698,7 @@ void func_88505B58(void)
         func_88004990(1, 0);
         func_88004990(2, 0);
         D_880068B8 = 1;
-        func_80057908(*((u8 *) (((u8 *) (&D_88522B49)) + (D_88523009 * 0x194))));
+        GbPak_EnablePullShutdown(*((u8 *) (((u8 *) (&D_88522B49)) + (D_88523009 * 0x194))));
         return;
       }
       switch (*((s32 *) (((u8 *) slot) + 0x19C)))

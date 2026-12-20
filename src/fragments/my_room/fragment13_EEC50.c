@@ -940,7 +940,7 @@ void Fragment13_ApplyGroupSelections(struct Fragment13GroupSelection *arg0) {
     s32 key;
     s32 value;
 
-    func_80057908(*((u8 *)arg0 + 0x193));
+    GbPak_EnablePullShutdown(*((u8 *)arg0 + 0x193));
     for (group = 0; group < 8; group++) {
         value = D_82407370[group].defaultValue;
         key = D_82408F38[group];
@@ -958,7 +958,7 @@ void Fragment13_ApplyGroupSelections(struct Fragment13GroupSelection *arg0) {
         func_81B00E58(*((u8 *)arg0 + 0x193), (u8)key, (u8)value);
     }
     func_81B00F78(*((u8 *)arg0 + 0x193));
-    func_80057944(*((u8 *)arg0 + 0x193));
+    GbPak_DisablePullShutdown(*((u8 *)arg0 + 0x193));
     *(s32 *)((u8 *)arg0 + 0x210) = 1;
 }
 

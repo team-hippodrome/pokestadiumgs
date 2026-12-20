@@ -17,7 +17,7 @@ void Game_State02_Run(void) {
     Unk667B0 sp30;
 
     for (i = 0; i < 4; i++) {
-        func_80057944(i);
+        GbPak_DisablePullShutdown(i);
     }
 
     main_pool_push_state(0x67626368);

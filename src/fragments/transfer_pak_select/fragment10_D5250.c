@@ -359,7 +359,7 @@ void func_82801278(u8 *arg0, s32 arg1);
 
 // Mode bits of the word at arg0+0x0: 0x20000 gates the Save_EnsureBankLoaded/func_80054210
 // setup, 0x20000000 gates the func_828014AC slot scan, and 0x200000 suppresses the
-// func_80057908 branch for the slot named by arg2. func_82800020 passes state+0xC
+// GbPak_EnablePullShutdown branch for the slot named by arg2. func_82800020 passes state+0xC
 // as arg0 and a word read from the sprite parameter block as arg3.
 //@{src/fragments/10/fragment10_D4C50.c}
 
@@ -400,9 +400,9 @@ void func_82801510(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     for (i = 0; i < 4; i++) {
         if ((i == arg2) && !(*(s32 *)arg0 & 0x200000)) {
-            func_80057908(i);
+            GbPak_EnablePullShutdown(i);
         } else {
-            func_80057944(i);
+            GbPak_DisablePullShutdown(i);
         }
     }
     *(f32 *)(arg0 + 0x94) = (f32)*(s32 *)(arg0 + 0x10);
@@ -509,7 +509,7 @@ s32 func_82801774(u8 *arg0) {
             index = *(s32 *)(arg0 + 0x10);
             arg0[0xC] = 3;
             if (index >= 0 && index < 4 && *(u8 *)(arg0 + 0x18 + index) == 0) {
-                func_80057908(index);
+                GbPak_EnablePullShutdown(index);
             }
         } else if (*(s32 *)(arg0 + 0x8C) != 0 && (*(s32 *)(arg0) & 0x20000000)) {
             func_800226C0(0xF);

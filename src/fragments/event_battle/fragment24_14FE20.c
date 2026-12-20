@@ -64,7 +64,7 @@ void func_82B00098(void) {
 
     controller_bits = func_800060E8();
     for (i = 0; i < 2; i++) {
-        func_80057908(i);
+        GbPak_EnablePullShutdown(i);
     }
     for (i = 0; i < 2; i++) {
         // FAKE: `j` only moves the connectivity bit ahead of the entry pointer,

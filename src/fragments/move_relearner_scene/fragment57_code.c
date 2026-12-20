@@ -3975,8 +3975,8 @@ s32 ResourceManager_Init(s32);                     /* extern */
 s32 func_8004C398();                            /* extern */
 s32 func_8004C4B0(s32);                     /* extern */
 s32 ResourceManager_LoadImage(s32);                         /* extern */
-s32 func_80057908(s32);                         /* extern */
-s32 func_80057944(s32);                         /* extern */
+s32 GbPak_EnablePullShutdown(s32);                         /* extern */
+s32 GbPak_DisablePullShutdown(s32);                         /* extern */
 s32 GbSave_LoadAllBuffers(s32);                         /* extern */
 s32 func_83301C60();                            /* extern */
 s32 func_833084B0();                            /* extern */
@@ -4005,7 +4005,7 @@ s32 func_8330853C(s32 arg0, u8 *arg1) {
         *(u8 *)((u8 *)&D_8330AC68 + 4) = 1;
         D_83308E34 = &D_8330AC68;
     } else {
-        func_80057908((*(s8 *)(D_83308E34 + 0x5C) - 1) & 0xFF);
+        GbPak_EnablePullShutdown((*(s8 *)(D_83308E34 + 0x5C) - 1) & 0xFF);
     }
     main_pool_push_state(0x4D525357);
     Gfx_InitDisplayListBuffers(0x20000, 0);
@@ -4028,7 +4028,7 @@ s32 func_8330853C(s32 arg0, u8 *arg1) {
     func_800086A4(2);
     func_80008574();
     if (D_833090AC == 0) {
-        func_80057944((*(s8 *)(D_83308E34 + 0x5C) - 1) & 0xFF);
+        GbPak_DisablePullShutdown((*(s8 *)(D_83308E34 + 0x5C) - 1) & 0xFF);
     }
     func_80047610();
     func_8004C398();

@@ -592,7 +592,7 @@ extern void func_80008514(s32 arg0);
 extern void func_800086A4(s32 frames);
 extern u8 *Font_Init(s32 flags, s32 side);
 extern s32 Save_EnsureBankLoaded(s32 arg0);
-extern void func_80057944(u8 arg0);
+extern void GbPak_DisablePullShutdown(u8 arg0);
 extern void main_pool_push_state(s32);
 extern s32 func_82101E70(u8 *, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 
@@ -625,7 +625,7 @@ void func_8210144C(u8 *arg0, s32 arg1) {
     MainPool_FinalizeAllocation((struct S1_MemoryBlock *) temp_v0);
     var_s0 = 0;
     do {
-        func_80057944((u8) var_s0);
+        GbPak_DisablePullShutdown((u8) var_s0);
         var_s0 += 1;
     } while (var_s0 != 4);
     Asset_LoadToSegment((s32) ((u32) ((s32) D_1000000 & 0x0F000000) >> 0x18), D_446E30, D_447D00, 0);

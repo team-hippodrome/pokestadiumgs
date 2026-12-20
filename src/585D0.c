@@ -1093,7 +1093,7 @@ extern s32 GbPak_InitializeCartridge(s32);
 extern s32 GbSave_IdentifyFormat(s32);
 extern s32 GbTower_VerifyPakStillInserted(s32, u8 *);
 extern s32 GbTower_CheckPakRemoved(s32, u8);
-extern void func_80057970(u8);
+extern void GbPak_ClearPortState(u8);
 extern void GbSave_ResetPortCache(u8);
 s32 GbTower_ValidatePortCartridge(s32 port) {
     s32 format;
@@ -1114,7 +1114,7 @@ s32 GbTower_ValidatePortCartridge(s32 port) {
     if (result == 0) {
         D_80128748 &= ~(1 << port);
         D_8012874D &= ~(1 << port);
-        func_80057970((u8)port);
+        GbPak_ClearPortState((u8)port);
         GbSave_ResetPortCache((u8)port);
     }
     return result;

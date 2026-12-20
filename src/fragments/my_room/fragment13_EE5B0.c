@@ -215,7 +215,7 @@ s32 func_82400A9C(s32 arg0, s32 arg1) {
     Font_Init(0xF, 0);
     func_82401000();
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, D_446E30, D_447D00, 0);
-    func_80057908((u8)arg0);
+    GbPak_EnablePullShutdown((u8)arg0);
     func_82400704(arg0);
     func_80008514(sp24);
     func_824009AC();
@@ -225,7 +225,7 @@ s32 func_82400A9C(s32 arg0, s32 arg1) {
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x6D524F4D);
     func_80006158();
-    func_80057944((u8)arg0);
+    GbPak_DisablePullShutdown((u8)arg0);
     return 0;
 }
 /* mkdraft:func_82400A9C end */

@@ -3203,19 +3203,19 @@ void func_8300A81C(s32 arg0, s32 arg1, s32 arg2) {
     func_8300A5B4(arg0, arg1);
 }
 
-extern void func_80057944(s32);
+extern void GbPak_DisablePullShutdown(s32);
 
 void func_8300A858(void) {
     s32 var_s0;
 
     var_s0 = 0;
     do {
-        func_80057944(var_s0 & 0xFF);
+        GbPak_DisablePullShutdown(var_s0 & 0xFF);
         var_s0 += 1;
     } while (var_s0 != 4);
 }
 
-extern void func_80057908(u8);
+extern void GbPak_EnablePullShutdown(u8);
 extern void func_8300A81C(s32, s32, s32);
 s32 Fragment7_RunSelectionMenu(s32 definition, void *memory) {
     u8 *state = memory;
@@ -3243,7 +3243,7 @@ s32 Fragment7_RunSelectionMenu(s32 definition, void *memory) {
         if (selected >= 0) {
             if (selected < 4) {
                 if (func_8005D8CC(selected) == 0) {
-                    func_80057908((u8)selected);
+                    GbPak_EnablePullShutdown((u8)selected);
                 } else {
                     selected = 7;
                 }
