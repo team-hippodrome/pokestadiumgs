@@ -22,7 +22,7 @@ void func_82600020(u8 *arg0) {
     s32 flag;
     s32 i;
 
-    archive = BinArchive_Open(func_800356CC(0xB), 0, 1, 0);
+    archive = BinArchive_Open(RomTable_GetArchiveAddress(0xB), 0, 1, 0);
     flag = 0;
     _bzero(arg0, 0x920);
     {

@@ -481,7 +481,7 @@ SECTIONS
         build/src/fragments/credits/fragment66_code.o(.bss)
     }
     /* The command queue, the queued event state, the twenty-four recent
-     * sound IDs (shifted by func_800289B0), two active slots, following
+     * sound IDs (shifted by Announcer_RecordRecentLine), two active slots, following
      * bytes, and all remaining audio objects. */
     .audio_remaining_bss 0x800D1A90 (NOLOAD) : SUBALIGN(8)
     {

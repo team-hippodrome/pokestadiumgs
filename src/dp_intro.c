@@ -31,7 +31,9 @@ void DisplayTask_Initialize(S1_UnkStruct80001380* arg0) {
 
 
 extern void Sched_SubmitTask(void *, s32);
-void func_80001684(void *arg0, void *arg1, s32 arg2) {
+/* Sets display task arg0's data pointer and size from frame request arg1 (display list +0x04, size +0x08) and
+ * submits it with Sched_SubmitTask(arg0, arg2). Same as Stadium 1's DisplayTask_Submit. */
+void DisplayTask_Submit(void *arg0, void *arg1, s32 arg2) {
     S1_UnkStruct80001380 *task = (S1_UnkStruct80001380 *)arg0;
     unk_func_80001FA8 *req = (unk_func_80001FA8 *)arg1;
 
@@ -85,7 +87,7 @@ void DisplayWorker_SetBufferConfig(unk_func_80001FA8 *req) {
 
 
 extern s32 D_800871D0;
-extern void func_80004BEC(void *);
+extern void Sched_WaitForTaskMessage(void *);
 extern s32 Sched_WaitClientQueue(void *);
 extern s32 Sched_TryReceiveClientQueue(void *);
 
@@ -102,13 +104,13 @@ s32 DisplayWorker_ProcessFrame(void) {
     pendingStateCopied = 0;
 
     if (D_800AA9E0.unk_AA0.unk_04 != 0) {
-        func_80004BEC(&D_800AA9E0.unk_A20);
+        Sched_WaitForTaskMessage(&D_800AA9E0.unk_A20);
     }
 
     if ((D_800AA9E0.unk_A90.unk_04 != 0) &&
         (D_800AA9E0.unk_AB0.unk_0C != D_800AA9E0.unk_A90.unk_0C) &&
         (D_800AA9E0.unk_AB0.unk_03 != D_800AA9E0.unk_A90.unk_03)) {
-        func_80001684(&D_800AA9E0.unk_A20, &D_800AA9E0.unk_A90, 1);
+        DisplayTask_Submit(&D_800AA9E0.unk_A20, &D_800AA9E0.unk_A90, 1);
         pendingStateCopied = 1;
     }
 
@@ -161,7 +163,7 @@ s32 DisplayWorker_ProcessFrame(void) {
     }
 
     if ((pendingStateCopied == 0) && (D_800AA9E0.unk_A90.unk_04 != 0)) {
-        func_80001684(&D_800AA9E0.unk_A20, &D_800AA9E0.unk_A90, 0);
+        DisplayTask_Submit(&D_800AA9E0.unk_A20, &D_800AA9E0.unk_A90, 0);
     }
 
     D_800AA9E0.unk_AB0 = D_800AA9E0.unk_AA0;
@@ -201,8 +203,8 @@ void DisplayWorker_ThreadMain(UNUSED void *arg0) {
     OSMesg msg;
 
     __osSetFpcCsr(0x1000C01);
-    func_80001FA8(&D_800AA9E0.unk_AB0, 0, 1, 2, 0xFF, 0, 0, 0);
-    func_80001FA8(&D_800AA9E0.unk_AA0, 0, 1, 2, 0xFF, 0, 0, 0);
+    Display_SetBufferConfig(&D_800AA9E0.unk_AB0, 0, 1, 2, 0xFF, 0, 0, 0);
+    Display_SetBufferConfig(&D_800AA9E0.unk_AA0, 0, 1, 2, 0xFF, 0, 0, 0);
     Sched_InitClientQueue(&D_800AA9E0, 0, 4);
     Sched_AddClient(&D_800AA9E0);
     DisplayTask_Initialize(&D_800AA9E0.unk_A20);
@@ -253,12 +255,14 @@ done:
 void func_80001CD4(void) {
 }
 
-s32 func_80001CDC(s32 arg0) { return func_80001CB0(arg0); }
+/* Returns 1 when TV type arg0 is 1 (NTSC) or 2 (MPAL), else 0 (func_80001CB0). Thread5_CreateThread blanks the
+ * screen and halts on a PAL console when it returns 0. */
+s32 Display_IsTvTypeSupported(s32 arg0) { return func_80001CB0(arg0); }
 
 extern void Display_ClearFramebufferLine(u16);
 void Thread5_CreateThread(void) {
     OSThread *thread = &D_800AA9E0.client.thread;
-    if (func_80001CDC(osTvType) == 0) {
+    if (Display_IsTvTypeSupported(osTvType) == 0) {
         osViBlack(1);
         osViSetYScale(1.0f);
         while (1) {}
@@ -316,7 +320,9 @@ void Display_WaitForFrames(s32 arg0) {
     }
 }
 
-void func_80001FA8(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6, s32 arg7) {
+/* Fills frame request arg0: bytes +0x01/+0x02/+0x00/+0x03 from arg1-arg4, display list arg5, its size arg6 and
+ * framebuffer info arg7. Same as Stadium 1's Display_SetBufferConfig; DisplayWorker_SetBufferConfig consumes it. */
+void Display_SetBufferConfig(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6, s32 arg7) {
     unk_func_80001FA8 *req = (unk_func_80001FA8 *)arg0;
 
     req->unk_01 = arg1;
@@ -369,6 +375,8 @@ void Display_DisableBlackout(void) {
     D_800871D0 = 0;
 }
 
-f32 func_80002090(void) {
+/* Returns the VI Y scale D_800AA9E0.unk_A8C (1.0, or D_800A17F0 after Vi_SelectMode on a PAL console).
+ * crash_screen_draw reapplies it with osViSetYScale. */
+f32 Display_GetViYScale(void) {
     return D_800AA9E0.unk_A8C;
 }

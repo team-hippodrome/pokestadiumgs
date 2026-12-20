@@ -162,7 +162,7 @@ extern void func_88002C2C(u8, u8, u8);
 extern void func_88002EC0(s16, s16, u16, u16, u8);
 extern s32 TextureFont_Begin(s32, s32);
 extern void TextureFont_SetSpacing(s32);
-extern s32 func_8004D27C(u8 *, s32, s32);
+extern s32 Texture_LoadMultiBlock(u8 *, s32, s32);
 extern s32 Texture_LoadBlock(u8 *);
 extern s32 Texture_GetWidth(u8 *);
 extern void TextureFont_Printf(s32 x, s32 y, s32 alignment, const char *format, ...);
@@ -217,8 +217,8 @@ void func_8822EDA8(void) {
     func_88002BA0(0xFF, 0xFF, 0xFF);
     TextureFont_Begin(0xEF, 0);
     TextureFont_SetSpacing(1);
-    func_8004D27C(GP(GRID, 0x14), 0x100, 1);
-    func_8004D27C(GP(GRID, 0x18), 0x180, 2);
+    Texture_LoadMultiBlock(GP(GRID, 0x14), 0x100, 1);
+    Texture_LoadMultiBlock(GP(GRID, 0x18), 0x180, 2);
 
     o = 0;
     ent = *(u8 ***)(GP(GRID, 8) + 0x10);
@@ -268,7 +268,7 @@ void func_8822EDA8(void) {
     }
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 0xDC, 0xDC, 0xB4, 0xFF);
-    func_8004D27C(D_8800ECC8, 0x180, 2);
+    Texture_LoadMultiBlock(D_8800ECC8, 0x180, 2);
     func_88002EC0(0x38, 0x70, 0x20F, 0x14F, 3);
     func_88002C2C(0xDC, 0xDC, 0xB4);
     Texture_LoadBlock(D_8800ECC4);

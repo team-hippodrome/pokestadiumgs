@@ -18,7 +18,9 @@ extern Gfx D_80097218[];
 extern void _bzero(void *, s32);
 
 
-void func_8004EC00(s32 arg0, s32 arg1) {
+/* Pushes draw origin (`arg0`, `arg1`) on the UI origin stack D_80128128 (index D_80128120, up to
+ * 32 entries; the top is duplicated before it is overwritten). func_8004EC5C pops it. */
+void UiNode_PushDrawOrigin(s32 arg0, s32 arg1) {
     s32 index;
     Pair4EC00G *entry;
     unk_func_8004EC00 *entry2;
@@ -63,7 +65,7 @@ void UiNode_DrawChildren(void *arg0, s32 arg1, s32 arg2) {
     coords = (s16 *)pair.bytes;
     if (head != NULL) {
         do {
-            func_8004EC00(arg1, arg2);
+            UiNode_PushDrawOrigin(arg1, arg2);
             if (node->flags & 1) {
                 callback = node->callback;
                 if (callback != NULL) {
@@ -90,13 +92,16 @@ void func_8004EE04(u8 *arg0, s32 arg1, s32 arg2) {
     UiNode_DrawChildren(arg0, arg1, arg2);
 }
 
-void func_8004EE30(u8 *arg0, const u8 *arg1) {
+/* Copies the three RGB bytes of `arg1` to `arg0`. UiPanelNode_Draw uses it for panel colors. */
+void Color_CopyRGB(u8 *arg0, const u8 *arg1) {
     arg0[0] = arg1[0];
     arg0[1] = arg1[1];
     arg0[2] = arg1[2];
 }
 
-void func_8004EE4C(u16 *arg0, u8 *arg1)
+/* Packs the RGB bytes at `arg1` into an opaque RGBA5551 value at `arg0` (alpha bit set).
+ * UiPanelNode_Draw uses it for the panel fill color. */
+void Color_PackRGBA5551(u16 *arg0, u8 *arg1)
 {
   u8 r = arg1[0];
   u8 g = arg1[1];
@@ -242,7 +247,7 @@ void UiPanelNode_Draw(u8 *node, s32 x, s32 y) {
     u16 packed_fill;
     UiPanelTint tint;
 
-    func_80008494();
+    StageContext_GetCurrent();
     key_fields = (u16 *)&top_left;
     key_fields[0] = ((unk_func_8004F350 *)node)->unk_2C;
     key_fields[1] = ((unk_func_8004F350 *)node)->unk_2E;
@@ -283,13 +288,13 @@ void UiPanelNode_Draw(u8 *node, s32 x, s32 y) {
                 tint = ((unk_func_8004F350 *)node)->unk_44;
                 break;
             case 1:
-                func_8004EE30(first_rgb, ((unk_func_8004F350 *)node)->unk_3C.rgba);
-                func_8004EE30(second_rgb, ((unk_func_8004F350 *)node)->unk_40.rgba);
+                Color_CopyRGB(first_rgb, ((unk_func_8004F350 *)node)->unk_3C.rgba);
+                Color_CopyRGB(second_rgb, ((unk_func_8004F350 *)node)->unk_40.rgba);
                 Ui_DrawGradientQuad(fill_x, fill_y, ((unk_func_8004F350 *)node)->unk_28, ((unk_func_8004F350 *)node)->unk_2A, first_rgb, second_rgb);
                 tint.packed = 0xFFFFFFFF;
                 break;
             case 2:
-                func_8004EE4C(&packed_fill, ((unk_func_8004F350 *)node)->unk_3C.rgba);
+                Color_PackRGBA5551(&packed_fill, ((unk_func_8004F350 *)node)->unk_3C.rgba);
                 gSPDisplayList(D_800D0510++, D_80094DE0);
                 {
                     Gfx *color_packet = D_800D0510++;
@@ -440,7 +445,7 @@ void UiImageNode_DrawTiled(u8 *node, s32 x, s32 y) {
     if (tile_width > 0 && tile_height > 0) {
         scale = (f32)((unk_func_8004FC50 *)node)->unk_00.unk_0C / tile_width;
         vertical_scale = (f32)((unk_func_8004FC50 *)node)->unk_00.unk_0E / tile_height;
-        image_address = func_8004DDAC(((unk_func_8004FC50 *)node)->unk_26);
+        image_address = ResourceManager_GetCachedTiledImage(((unk_func_8004FC50 *)node)->unk_26);
         rounding = (16.0f * scale) > 0.0f ? 0.5f : -0.5f;
         unrounded = (16.0f * scale);
         tile_width = (s32)(rounding + unrounded);
@@ -682,7 +687,9 @@ s32 UiAnimationCursor_Step(u8 *cursor) {
     return result;
 }
 
-s32 func_800506A4(u8 *arg0) {
+/* Returns 1 when image node `arg0`'s animation cursor is on the last entry of its animation and on
+ * that entry's final frame. Area select (Maiko's face) and the Transfer Pak error screen check it. */
+s32 UiImageNode_IsAnimationOnLastFrame(u8 *arg0) {
     s32 result = 0;
     unk_func_80050528 *value;
     unk_func_800505AC *sub;
@@ -808,7 +815,7 @@ void *GbTower_RecvExitMesg(void) {
     return sp1C;
 }
 
-extern void func_800055B0();
+extern void Sched_RemoveClient();
 /* Stops the GB Tower emulator: restores the caller's state and poll mask,
  * blanks the screen, destroys both threads and frees their memory. */
 void GbTower_Stop(void *arg0) {
@@ -816,8 +823,8 @@ void GbTower_Stop(void *arg0) {
     GbTower_SetPollMask(D_801281B8);
     osViBlack(1);
     Display_ApplyPendingVideoMode();
-    func_800055B0(D_801281B0);
-    func_800055B0(D_801281B4);
+    Sched_RemoveClient(D_801281B0);
+    Sched_RemoveClient(D_801281B4);
     osDestroyThread((OSThread *)D_801281B0);
     osDestroyThread((OSThread *)D_801281B4);
     main_pool_pop_state(0x4742454D);

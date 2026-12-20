@@ -472,7 +472,7 @@ void func_88306B24(void) {
     p = (u16 *)(D_88601890 + 0x18);
     for (i = 1; i < 0xFC; i++, p++) {
         if (i == 0xC9) {
-            *p = func_80064700((u8)GbSave_GetFirstUnownSeen(D_88006868));
+            *p = Unown_GetDisplaySpecies((u8)GbSave_GetFirstUnownSeen(D_88006868));
         } else {
             *p = i;
         }

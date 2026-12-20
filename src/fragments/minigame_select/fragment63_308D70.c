@@ -811,7 +811,7 @@ void func_87E0736C(void *arg0) {
     case 0:
         if (*(u32 *)((u8 *)arg0 + 0x17C) >= 21U) {
             func_87E015F4(*(u32 *)((u8 *)arg0 + 0x54) + 72, buffer);
-            func_8002781C(0xCF04, *(u8 *)((u8 *)arg0 + 0x17B), buffer);
+            Audio_PlaySoundForPlayer(0xCF04, *(u8 *)((u8 *)arg0 + 0x17B), buffer);
             (*(s32 *)((u8 *)arg0 + 8))++;
             if (*(s32 *)((u8 *)arg0 + 8) >= 12) {
                 *(s32 *)((u8 *)arg0 + 8) = 0;
@@ -955,7 +955,7 @@ void func_87E076E0(void *arg0) {
             }
             if (buttons & 0xF00) {
                 func_87E015F4(*(s32 *)((u8 *)arg0 + 0x54) + 0x48, result);
-                func_8002781C(0xCF04, *(u8 *)((u8 *)arg0 + 0x17B), result);
+                Audio_PlaySoundForPlayer(0xCF04, *(u8 *)((u8 *)arg0 + 0x17B), result);
             }
         }
     }

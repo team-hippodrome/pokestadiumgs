@@ -80,11 +80,11 @@ PokeIconList44300 *PokeIcon_CreateRenderList(void *arg0, s32 arg1, s32 arg2, s32
 extern s32 func_80064728();
 extern s32 func_8004BA34(s32);
 extern void SpeciesModel_GetRotation(s32, void *);
-extern f32 func_8004B888(s32);
+extern f32 SpeciesModel_GetScale(s32);
 // Points slot arg1 at a species (arg2 == 0) or a party record (arg2 != 0, arg3 is
 // the record) and marks it for rendering.
 /**
- * Points icon slot arg1 of a PokeIconList44300 (made by PokeIcon_CreateRenderList; slots are 0x24 bytes, rendered by PokeIcon_RenderSlot) at a species (arg2 == 0, arg3 is the species id) or at a Pokemon record (arg2 != 0, arg3 is the record pointer; the species comes from func_80064728) and flags it for rendering (slot flag 1, plus 2 for a record). Also reads the model's default offset and scale for the species via SpeciesModel_GetRotation/func_8004B888.
+ * Points icon slot arg1 of a PokeIconList44300 (made by PokeIcon_CreateRenderList; slots are 0x24 bytes, rendered by PokeIcon_RenderSlot) at a species (arg2 == 0, arg3 is the species id) or at a Pokemon record (arg2 != 0, arg3 is the record pointer; the species comes from func_80064728) and flags it for rendering (slot flag 1, plus 2 for a record). Also reads the model's default offset and scale for the species via SpeciesModel_GetRotation/SpeciesModel_GetScale.
  * Called by PokeIcon_SetSlotSpecies (//@src/44300.c), PokeIcon_SetSlotPokemon (//@src/44300.c).
  */
 s32 PokeIcon_SetSlotSubject(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -113,7 +113,7 @@ s32 PokeIcon_SetSlotSubject(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             sp24 = var_a0;
             temp_s0->unk_06 = func_8004BA34(var_a0);
             SpeciesModel_GetRotation(sp24, &temp_s0->unk_08);
-            temp_s0->unk_14 = func_8004B888(sp24);
+            temp_s0->unk_14 = SpeciesModel_GetScale(sp24);
             var_v1 = 1;
             temp_s0->unk_1C = arg3;
         }
@@ -332,7 +332,10 @@ extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, Func80041FA0State, s32
 extern Func80041FA0State Model_ComputeNicknameColorVariant(u8 *);
 
 
-s32 func_80043E70(u8 *arg0, s32 arg1) {
+/* Per-frame step of icon list arg0: starts a frame load for the first slot with a pending load (species from the
+ * slot's Pokemon, shiny variant from its DVs), then waits (arg1 nonzero) or polls for it, and D_80094D80 frames later
+ * clears the slot's pending bit, recolors its pixels and returns the slot index. Returns -1 otherwise. */
+s32 PokeIcon_UpdateListLoads(u8 *arg0, s32 arg1) {
     s32 result = -1;
 
     if (((PokeIconList44300 *)arg0)->unk_06 > 0) {
@@ -423,7 +426,9 @@ typedef struct B4410Value B4410Value; typedef struct B4410Entry B4410Entry; type
 s32 PokeIcon_GetImage(B4410State *arg0, s32 arg1) { s32 result = 0; if (arg1 < arg0->count) { result = arg0->entries[arg1].value->value; } return result; }
 
 
-s32 func_80044144(unk_func_80044144_arg0* arg0) {
+/* Returns 1 when no slot of icon list arg0 has its pending-load bit (bit 0) set, else 0.
+ * Counterpart of Stadium 1's PokeIcon_AreSlotsIdle. */
+s32 PokeIcon_IsListIdle(unk_func_80044144_arg0* arg0) {
     s32 var_v1 = 1;
     s32 var_v0;
 
@@ -439,7 +444,7 @@ s32 func_80044144(unk_func_80044144_arg0* arg0) {
 extern s32 func_8004BB58(s32, s32);
 extern s32 func_8004BC6C(s32, s32);
 extern f32 func_8004BAE8(s32, s32);
-extern void func_8004BBA8(s32, s32, void *);
+extern void IconPose_GetPosition(s32, s32, void *);
 // Poses icon arg1 from row arg3 of the pose table arg2 (PokeIcon_LoadPoseTable).
 /**
  * Poses icon slot arg1 from row arg3 of the pose table arg2 (ROM data loaded by PokeIcon_LoadPoseTable): sets rotation Y, animation frame, scale and position from the row.
@@ -453,7 +458,7 @@ s32 PokeIcon_SetSlotPose(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         PokeIcon_SetSlotRotationY(arg0, arg1, (s16)func_8004BB58(arg2, arg3));
         PokeIcon_SetSlotAnimFrame(arg0, arg1, (s16)func_8004BC6C(arg2, arg3));
         PokeIcon_SetSlotScale(arg0, arg1, func_8004BAE8(arg2, arg3));
-        func_8004BBA8(arg2, arg3, sp28);
+        IconPose_GetPosition(arg2, arg3, sp28);
         PokeIcon_SetSlotPosition(arg0, arg1, sp28);
         var_v1 = 1;
     }

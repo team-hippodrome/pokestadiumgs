@@ -289,9 +289,9 @@ void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     RoomDecor_AddPlaced(242, sprites[2]);
     RoomDecor_AddPlaced(243, sprites[3]);
     if (is_crystal) {
-        func_80064AC8();
+        RoomDecor_SortSpritesByClass();
     }
-    func_80064B84(is_crystal);
+    RoomDecor_AssignSpriteTileOffsets(is_crystal);
     *(Fragment87MapObjectTemplate *)map_objects = D_81B00FB0;
     if (is_crystal) {
         map_objects[10] += 120;

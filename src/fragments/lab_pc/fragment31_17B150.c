@@ -871,7 +871,7 @@ void func_8820AAD0(s16 arg0, s16 arg1, u8 *arg2) {
 
         for (i = 2; i >= 0; i--) {
             if (buffer[i] >= 0) {
-                func_80049628(x - *(u8 *)((u8 *)D_88234700 + i + 0x1997), y, buffer[i] + 0x30);
+                Font_DrawChar(x - *(u8 *)((u8 *)D_88234700 + i + 0x1997), y, buffer[i] + 0x30);
             }
         }
 
@@ -1106,7 +1106,7 @@ void func_8820B124(void) {
                 func_88000EC0(digits, value, 0);
                 for (j = 2; j >= 0; j--) {
                     if (digits[j] >= 0) {
-                        func_80049628(0x241 - ((u8 *)D_88234700)[j + 0x1997], y, digits[j] + 0x30);
+                        Font_DrawChar(0x241 - ((u8 *)D_88234700)[j + 0x1997], y, digits[j] + 0x30);
                     }
                 }
             }

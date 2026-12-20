@@ -597,7 +597,7 @@ void func_82403C84(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     for (i = 0; i < 2; i++) {
         s32 scale = 8;
-        func_8004D27C((u8 *)assets[i], size >> 3, i);
+        Texture_LoadMultiBlock((u8 *)assets[i], size >> 3, i);
         switch (Texture_GetSize((u8 *)assets[i])) {
         case 1:
             break;
@@ -1143,7 +1143,7 @@ void func_82405718(void *dst, void *state) {
 }
 /* mkdraft:func_82405718 end */
 
-extern void func_80038390(void *, void *, u8, u8, u8);
+extern void GeoLight_SetPointLight(void *, void *, u8, u8, u8);
 extern void GeoLight_SetDirection(void *, s16, s16);
 void Fragment13_UpdateSceneLightNode(s32 arg0, void *arg1) {
     u8 *data = *(u8 **)((u8 *)arg1 + 0x14);
@@ -1160,7 +1160,7 @@ void Fragment13_UpdateSceneLightNode(s32 arg0, void *arg1) {
         kind = data[6];
         if (kind >= 19 && kind < 22) {
             Vec3s_FromVec3f(vector, data + 0x28);
-            func_80038390(arg1, vector, 18, 0, 0);
+            GeoLight_SetPointLight(arg1, vector, 18, 0, 0);
         } else {
             func_82404FE8(&pitch, &yaw, data + 0x28);
             GeoLight_SetDirection(arg1, pitch, yaw);

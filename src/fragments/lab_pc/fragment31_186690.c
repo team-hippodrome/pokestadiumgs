@@ -763,7 +763,7 @@ s8 *Text_CopyCharacterPrefix(s8 *output, s8 *input, s32 limit) {
     count = 0;
     for (destination = output; ; count++) {
         if (count >= limit || *input == 0) break;
-        if ((u8)*input >= 0x80 && func_8003514C() == 0) {
+        if ((u8)*input >= 0x80 && Game_GetLanguageMode() == 0) {
             width = 2;
         } else {
             width = 1;
@@ -776,8 +776,8 @@ s8 *Text_CopyCharacterPrefix(s8 *output, s8 *input, s32 limit) {
     return output;
 }
 
-extern void Font_SetActive(s32, s32); extern void Font_DrawAlignedText(s32, s32, s32, s32); extern s32 func_8003514C(void); extern void Font_SetFlags(s32); extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32); extern void func_80047650(s32);
-void func_882158E4(s16 arg0, s16 arg1, s8 *arg2) { s8 temp[0x44]; s32 count; if (arg2[0x66] != 0) { Font_SetActive(4, 1); Font_DrawAlignedText(arg0 + 0xD3, arg1 + 4, 2, arg2 + 0x66); if (func_8003514C() == 0) count = 6; else count = 0xC; Text_CopyCharacterPrefix(temp + 4, arg2, count); Font_SetActive(8, 2); Font_SetFlags(1); Font_DrawString((u8 *)D_8800687C, arg0, arg1, (const char *)(temp + 4), 1); func_80047650(1); } }
+extern void Font_SetActive(s32, s32); extern void Font_DrawAlignedText(s32, s32, s32, s32); extern s32 Game_GetLanguageMode(void); extern void Font_SetFlags(s32); extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32); extern void func_80047650(s32);
+void func_882158E4(s16 arg0, s16 arg1, s8 *arg2) { s8 temp[0x44]; s32 count; if (arg2[0x66] != 0) { Font_SetActive(4, 1); Font_DrawAlignedText(arg0 + 0xD3, arg1 + 4, 2, arg2 + 0x66); if (Game_GetLanguageMode() == 0) count = 6; else count = 0xC; Text_CopyCharacterPrefix(temp + 4, arg2, count); Font_SetActive(8, 2); Font_SetFlags(1); Font_DrawString((u8 *)D_8800687C, arg0, arg1, (const char *)(temp + 4), 1); func_80047650(1); } }
 
 extern void func_880006E0(Color88217F70 *);
 

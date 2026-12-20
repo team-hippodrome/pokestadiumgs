@@ -249,11 +249,11 @@ s32 TeamRules_ValidateSelection(s16 *per_mon, s16 *team_error, u8 *rules, s32 co
             record = i * 88 + (u8 *)records;
             species = record[0];
             if (species != 0) {
-                if (((record[30]) & 1) || func_80071CD0((s32)(rules + 0x14), species - 1) == 0) {
+                if (((record[30]) & 1) || BitArray_Test((s32)(rules + 0x14), species - 1) == 0) {
                     flags = 1;
                 }
                 if (func_82B01254(rules, (record[29])) == 0) flags |= 2;
-                if (func_80071210(rules) == 0) {
+                if (Rules_AllowsDuplicateSpecies(rules) == 0) {
                     for (j = 0; j < count; j++) {
                         if (i != j && (*(j * 88 + (u8 *)records)) == (record[0])) {
                             flags |= 4;
@@ -261,7 +261,7 @@ s32 TeamRules_ValidateSelection(s16 *per_mon, s16 *team_error, u8 *rules, s32 co
                         }
                     }
                 }
-                if (((RuleFlag82B0128C *)(rules + 0x40))->item_check && func_80071230(rules) == 0) {
+                if (((RuleFlag82B0128C *)(rules + 0x40))->item_check && Rules_AllowsDuplicateItems(rules) == 0) {
                     item = record[1];
                     if (item != 0 && func_81601EAC(item, (record[0])) != 0) {
                         for (item_index = 0; item_index < count; item_index++) {
@@ -294,7 +294,7 @@ s32 TeamRules_ValidateSelection(s16 *per_mon, s16 *team_error, u8 *rules, s32 co
             }
         }
         total_level = lowest[0] + lowest[1] + lowest[2];
-        if (func_80071890(rules, total_level) == 0) total_error = 1;
+        if (Rules_IsLevelSumWithinLimit(rules, total_level) == 0) total_error = 1;
     }
     if (team_error != NULL) *team_error = total_error;
     result = rejected;
@@ -1227,7 +1227,7 @@ void func_82B038BC(void *arg0) {
 }
 
 extern s32 ResourceManager_GetTexture(s32, s32);
-void func_82B03934(s32 arg0, s32 arg1) { s32 temp = ResourceManager_GetTexture(0x156, 0); func_8004B35C(arg0, arg1, 0x78, 0x20, temp); }
+void func_82B03934(s32 arg0, s32 arg1) { s32 temp = ResourceManager_GetTexture(0x156, 0); Ui_DrawMirroredTextureFrame(arg0, arg1, 0x78, 0x20, temp); }
 
 extern void *Text_GetString(s32, s32);
 extern s32 ResourceManager_GetTexture(s32, s32);

@@ -90,7 +90,7 @@ extern void func_8004C594(s32, s32);
 extern void *Text_GetString(s32, s32);
 extern void *Text_FormatString(void *, s32, s32, s32);
 extern s32 func_88002958(u8 **, u16, s32, s16);
-extern s32 func_8004D27C(u8 *, s32, s32);
+extern s32 Texture_LoadMultiBlock(u8 *, s32, s32);
 extern s32 Texture_GetWidth(u8 *);
 extern void func_88002C2C(u8, u8, u8);
 extern void func_88002BA0(u8, u8, u8);
@@ -130,7 +130,7 @@ void func_88005740(void) {
     if (lens[1] > lens[2] && lens[2] > lens[1]) {}
     ys[3] = y + (count - lens[3]) * 26 + 13;
     Texture_LoadBlock(D_8800ECC4);
-    func_8004D27C(D_8800ECC0, 0x80, 1);
+    Texture_LoadMultiBlock(D_8800ECC0, 0x80, 1);
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_88002C2C(0xFF, 0xAA, 0x8C);
     // One line: as1 fills the delay slot as retail does.

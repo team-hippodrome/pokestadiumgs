@@ -192,7 +192,7 @@ extern void Icon_Draw(s32, s32, void *, s32, s32);
 extern void Font_ResetDrawState(void);
 extern void Font_DrawQueuedItems(void);
 extern void Font_SetActive(s32, s32);
-extern s32 func_800647C8(s32);
+extern s32 Pokemon_GetSpeciesName(s32);
 extern void Font_DrawAlignedText(s32 arg0, s32 arg1, s32 arg2, s8 *text);
 
 // One page of the 6x6 grid drawn by func_82C00F20. Pages follow D_82C05E80 in .bss
@@ -294,7 +294,7 @@ void func_82C00F20(void) {
                 if (grid_page->used != 0) {
                     left = *panel_x + col * 0x53 + 0x43;
                     top = *panel_y + row * 0x3D + D_82C05E80.unk_004 + 0x53;
-                    Font_DrawAlignedText(left, top, 1, (s8 *)func_800647C8(grid_page->slot[col]));
+                    Font_DrawAlignedText(left, top, 1, (s8 *)Pokemon_GetSpeciesName(grid_page->slot[col]));
                 }
             }
             page++;
@@ -702,10 +702,10 @@ void func_82C0273C(void) {
 /* mkdraft:func_82C0273C end */
 
 extern u8 Pokemon_GetSpeciesByJohtoDexNumber(u8);
-extern u8 func_80073480(u8);
+extern u8 NameOrder_SpeciesAtRankWithoutEgg(u8);
 
 // Fills D_82C05E80.order with slot ids 1..251 (mode 0), or with
-// Pokemon_GetSpeciesByJohtoDexNumber/func_80073480 of each id (modes 1 and 2), calls func_82C0273C,
+// Pokemon_GetSpeciesByJohtoDexNumber/NameOrder_SpeciesAtRankWithoutEgg of each id (modes 1 and 2), calls func_82C0273C,
 // then clears unk_006 and sets unk_000.
 // The old-style definition keeps the u8 parameter's home store and mask in the
 // callee while the callers (declared with an empty parameter list) pass an int,
@@ -734,7 +734,7 @@ void func_82C02834(mode)
         case 2:
             i = 1;
             do {
-                D_82C05E80.order[i - 1] = func_80073480(i);
+                D_82C05E80.order[i - 1] = NameOrder_SpeciesAtRankWithoutEgg(i);
                 i++;
             } while (i < 0xFC);
             break;

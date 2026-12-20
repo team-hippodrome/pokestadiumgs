@@ -63,7 +63,7 @@ void Audio_StartModeChange(s32 kind, s32 category, s32 request) {
                 D_80090BA0 = D_80090B6C;
             }
             Announcer_SetActive(entry->third);
-            func_8002A7A8(category, request);
+            Announcer_SetBattleCategory(category, request);
             D_80090B94 = category;
             D_80090B98 = request;
             break;
@@ -210,7 +210,7 @@ void Audio_ResetCategoryState(void) {
  * default; cases 16 and 17 yield -1 and -2. The second switch on arg1 adds arg1 to the result for
  * arg1 10 (when arg0 is 10-15) and for the default; arg1 11 returns -2 when arg0 is outside 10-15,
  * and arg1 40 returns -3.
- * Called by Audio_PlayMusic (//@src/229E0.c) and func_8002B1CC (//@src/290C0.c). A negative result
+ * Called by Audio_PlayMusic (//@src/229E0.c) and Announcer_PlayBattleOpening (//@src/290C0.c). A negative result
  * means no sound; both callers clamp it to 0.
  */
 s32 func_800265B0(u32 arg0, s32 arg1) {
@@ -311,7 +311,10 @@ s32 Audio_GetEventConfigIndex(s32 category, u32 request) {
     return -1;
 }
 
-void func_80026938(u16 arg0) {
+/* Looks up stage arg0 (values >= 0x1E use 0xE) in D_80090B3C and stores that D_80090AD0 entry's audio heap group
+ * in D_80090B70 and its second byte in D_80090B6C. Audio_StartModeChange (mode 8, battle) uses them instead of the
+ * rules-based entry. The battle drivers call it with BattleSetup_GetStage() before Audio_SetModeBlocking(8, ...). */
+void Audio_SelectStageAudioConfig(u16 arg0) {
     s32 index;
     Color_80026938 *entry;
 

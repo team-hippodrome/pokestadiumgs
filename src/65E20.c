@@ -40,7 +40,7 @@ void Title_RunSceneCommand(u32 arg0, s32 arg1) {
         Game_SetState(0xC);
         break;
     case 1:
-        func_80026938((u16) arg1);
+        Audio_SelectStageAudioConfig((u16) arg1);
         Audio_SetModeBlocking(8, 0, 1);
         func_800355E4(3);
         sp38 = main_pool_alloc(0x9DC, 0);
@@ -151,7 +151,9 @@ extern void func_800354B4(s32, s32, s32);
 extern void func_800355E4(s32);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
 extern u8 fragment17_ROM_START;
-s32 func_800657B0(void) {
+/* Sets audio mode 1, then loads and runs the title screen (fragment 16) and returns its command word: low byte
+ * 1 runs demo battles, 2 runs scene (byte 1, byte 2), anything else starts the main menu (Game_State01_TitleLoop). */
+s32 Game_RunTitleScreen(void) {
     func_800354B4(1, 0, 0);
     func_800355E4(0x24);
     return Fragment_LoadAndCall(((u32)((s32)&D_82000000 & 0x0FF00000) >> 20) - 0x10,
@@ -176,7 +178,7 @@ void Title_RunDemoBattle(u32 arg0) {
     ((unk_func_80065220 *)record)->unk_9D8 = buffer + 952;
     ((unk_func_80065220 *)record)->unk_9D4 = BattleRules_GetPreset(12);
     selection = choices.values[arg0 % 6U];
-    func_80026938(selection);
+    Audio_SelectStageAudioConfig(selection);
     Audio_SetModeBlocking(8, 19, 0);
     func_800355E4(90);
     Fragment_Load(((u32)((s32)D_81100000 & 0x0FF00000) >> 20) - 16,
@@ -220,7 +222,7 @@ void Game_State01_TitleLoop(void) {
     u32 low_byte;
 
     while (Game_GetState() == 1) {
-        command = func_800657B0();
+        command = Game_RunTitleScreen();
         low_byte = command & 0xFF;
         middle_byte = (command >> 8) & 0xFF;
         high_byte = (command >> 16) & 0xFF;

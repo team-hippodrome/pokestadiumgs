@@ -33,7 +33,9 @@ void Audio_InitializeTaskState(void) {
     AudioThread_QueueCmdS32(0xE40000FF, Audio_RenderNextBuffer);
 }
 
-void func_80021B50(void) {
+/* Starts sequence 0 on sequence player 1 with no fade-in (command 0x82010000), as Audio_UpdateMusic does when
+ * D_80090094 is set. Player 1 carries the move sound sequences that Audio_PlayMoveSound starts (seq 10 + (move - 1) / 10). */
+void Audio_PlaySeq0OnMoveSfxPlayer(void) {
     AudioThread_QueueCmdS32(0x82010000, 0);
 }
 
@@ -125,6 +127,6 @@ value_selected:
     Audio_UpdateSoundEvents();
     Audio_UpdateDeferredSounds();
     Audio_UpdateCommandQueue();
-    func_800239C8();
+    Audio_UpdateMoveSfxFadeOutTimer();
     AudioThread_ScheduleProcessCmds();
 }

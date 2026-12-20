@@ -637,8 +637,8 @@ void func_8821F01C(void) {
     gSPDisplayList(D_800D0510++,D_80094E38);
     func_88002BA0(255,255,255);
     Texture_LoadBlock(D_8800ECFC);
-    func_8004D27C(D_8800ED04,32,1);
-    func_8004D27C(D_8800ECC8,256,2);
+    Texture_LoadMultiBlock(D_8800ED04,32,1);
+    Texture_LoadMultiBlock(D_8800ECC8,256,2);
     func_88002EC0(D_882347F0->x+15,D_882347F0->y+66,309,244,3);
     func_88002EC0(D_882347F0->x+18,D_882347F0->y+69,303,17,2);
     func_88002EC0(D_882347F0->x+18,D_882347F0->y+246,303,17,2);

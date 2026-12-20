@@ -1021,7 +1021,7 @@ void BattleSnapshot_AdvanceSideChanges(void) {
 extern void Announcer_CommentOnSendOut(u8, u32);
 extern void func_8002B490(u8);
 extern void Announcer_CommentOnRemoval(u8);
-extern void func_8002C2A0(u16);
+extern void Announcer_QueueTurnEvent(u16);
 
 void func_84137404(u8 arg0, u16 arg1) {
     switch (arg1) {
@@ -1044,7 +1044,7 @@ void func_84137404(u8 arg0, u16 arg1) {
         Announcer_CommentOnRemoval(arg0);
         break;
     default:
-        func_8002C2A0(arg1);
+        Announcer_QueueTurnEvent(arg1);
         break;
     }
 }
@@ -1336,7 +1336,7 @@ void func_84138364(u8 arg0) {
     func_84147228(1, arg0, 0, 4, 4);
 }
 extern s32 D_84186170;
-extern void func_8002B47C(u16, u16);
+extern void Announcer_SetBattleTimerProgress(u16, u16);
 extern void Announcer_UpdateBattleState(s32);
 extern void Audio_PlayJingle(s32, s32, s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
@@ -1349,7 +1349,7 @@ void func_841383B4(u8 arg0, u8 arg1, u8 arg2) {
     ((u8 *)D_84195248)[0x26] = arg1;
     D_8418615C = arg2;
     D_84195278 = 4;
-    func_8002B47C(*(u16 *)((u8 *)&D_8419A008 + 0xE), *(u16 *)((u8 *)&D_8419A008 + 0x10));
+    Announcer_SetBattleTimerProgress(*(u16 *)((u8 *)&D_8419A008 + 0xE), *(u16 *)((u8 *)&D_8419A008 + 0x10));
     if (D_84186170 != 0)
         Announcer_UpdateBattleState(1);
     i = 0;
@@ -1421,7 +1421,7 @@ s32 func_8413860C(u8 arg0) {
 
 void func_84138658(void) {
     extern void *D_841951F8[];
-    extern s32 func_800643CC(s32, s32, s32);
+    extern s32 Pokemon_IsMoveLegal(s32, s32, s32);
     s32 side;
     s32 i;
     s32 j;
@@ -1446,7 +1446,7 @@ void func_84138658(void) {
                 u8 *row = (u8 *)D_841951F8[side] + i * 88 + 24;
                 if (*(row + j + 2) == 0)
                     break;
-                if (func_800643CC(row[0], *(row + j + 2), row[29]) == 0) {
+                if (Pokemon_IsMoveLegal(row[0], *(row + j + 2), row[29]) == 0) {
                     // FAKE: `i << 0` is an arithmetic nop that keeps a separate
                     // copy of i for the divide and modulo pair. Without it the
                     // function scores 148.
@@ -2825,7 +2825,7 @@ f32 func_8413D358(u8 arg0) { return *(f32 *)(D_8419521C + arg0 * 24); }
 
 M2C_UNK BgStage_AdvanceFrame();   /* extern */
 M2C_UNK func_800088DC();   /* extern */
-M2C_UNK func_8002B1CC();   /* extern */
+M2C_UNK Announcer_PlayBattleOpening();   /* extern */
 M2C_UNK Game_ReadInputs();   /* extern */
 M2C_UNK func_8410A608();   /* extern */
 M2C_UNK func_8410A884();   /* extern */
@@ -2870,7 +2870,7 @@ void func_8413D37C(void) {
         Battle_UpdatePhase();
         if (var_s7 == 0) {
             var_s7 = 1;
-            func_8002B1CC();
+            Announcer_PlayBattleOpening();
         }
         if ((D_84195278 != 8) && (D_84186170 != 0)) {
             func_8410A608();
@@ -2943,7 +2943,7 @@ void func_8413D6D4(u8 *arg0, u8 *arg1) {
 
 extern u8 Move_GetBasePp(u8);
 extern s32 Pokemon_ExpForLevel(s32, u16);
-extern s32 func_800647C8(u8);
+extern s32 Pokemon_GetSpeciesName(u8);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern void Pokemon_RecalcStats(u8 *);
 void BattleParty_InitializeFallbackTeam(u8 arg0) {
@@ -2976,7 +2976,7 @@ void BattleParty_InitializeFallbackTeam(u8 arg0) {
         ((unk_D_84195200 *)D_84195200[arg0])->unk_14 = 0xFFFF;
         ((unk_D_84195200 *)D_84195200[arg0])->unk_16 = Math_NextLcg() & 0xFFFF;
         D_84195200[arg0][28] = 255;
-        data = (u8 *)func_800647C8(D_84195200[arg0][0]);
+        data = (u8 *)Pokemon_GetSpeciesName(D_84195200[arg0][0]);
         HAL_Strcpy((s8 *)(D_84195200[arg0] + 52), (s8 *)data);
         *(struct Label7 *)(D_84195200[arg0] + 64) = *(struct Label7 *)D_8418AF68;
         Pokemon_RecalcStats(D_84195200[arg0]);

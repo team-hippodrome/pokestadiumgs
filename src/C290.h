@@ -5,6 +5,6 @@
 
 
 /* Function prototypes */
-s32 func_8000B690(void);
+s32 Cont_CheckAccessoryEeprom(void);
 
 #endif // _C290_H_

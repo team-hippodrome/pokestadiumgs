@@ -10,7 +10,7 @@ extern void GeoNode_CreateModelPart(s32, u8 *, s32, u8 *, u8 *, u8 *);
 extern u8 D_800948E4[];
 void func_841046E0(u8 *arg0) {
     GeoNode_CreateModelPart(0, arg0, -1, (u8 *)&D_800948D0, (u8 *)&D_800948DC, D_800948E4);
-    func_80038F8C(D_84190030, arg0);
+    GraphNode_AppendChild(D_84190030, arg0);
     arg0[1] &= 0xFFFE;
 }
 

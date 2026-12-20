@@ -1045,7 +1045,7 @@ void func_84126C3C(u8 arg0) {
     func_84136CA8();
 }
 
-extern void func_80031844(s32, s32);
+extern void Announcer_SetSelectedMove(s32, s32);
 extern void * D_841951F8[];
 void BattleMove_ResolveSelectedMoves(void) {
     s32 side;
@@ -1074,7 +1074,7 @@ void BattleMove_ResolveSelectedMoves(void) {
             D_84195208[side][29] = 0;
         }
         if ((u8)effect != 111 && (u8)effect != 116) D_84195208[side][25] = 0;
-        func_80031844(side & 0xFF, ((u8 *)D_841951F8[side])[1] > 0 ? ((u8 *)D_841951F8[side])[1] : -1);
+        Announcer_SetSelectedMove(side & 0xFF, ((u8 *)D_841951F8[side])[1] > 0 ? ((u8 *)D_841951F8[side])[1] : -1);
     }
 }
 
@@ -2591,7 +2591,7 @@ void _bcopy(void *, void *, s32);
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK func_8003F6E0(u8 *, u8 *, u8);              /* extern */
+M2C_UNK Model_ComputeNicknameColorForSpecies(u8 *, u8 *, u8);              /* extern */
 
 void func_8412B1D4(void) {
     s32 var_a1;
@@ -2622,7 +2622,7 @@ void func_8412B1D4(void) {
     _bcopy(D_84195208[D_841951BD] + 0x32, D_84195208[D_841951BC] + 0x32, 0xA);
     _bcopy(D_84195208[D_841951BD] + 0x3C, D_84195208[D_841951BC] + 0x3C, 0xA);
     _bcopy(D_84195208[D_841951BD] + 0x1E, D_84195208[D_841951BC] + 0x1E, 7);
-    func_8003F6E0(D_84195208[D_841951BC] + 0x50, D_84195200[D_841951BC], *D_84195208[D_841951BD]);
+    Model_ComputeNicknameColorForSpecies(D_84195208[D_841951BC] + 0x50, D_84195200[D_841951BC], *D_84195208[D_841951BD]);
     var_a1 = 0;
     do {
         temp_v0_3 = &D_84195208[D_841951BC][var_a1];
@@ -4324,7 +4324,7 @@ void BattleAnim_Table_84186004_050(void) {
 
     D_841951D3 = 0;
     if ((D_84195208[D_841951BD][0x10] & 0x10) ||
-        (value = func_80062F2C(D_841951BF), func_84125080() >= value)) {
+        (value = Move_GetEffectChance(D_841951BF), func_84125080() >= value)) {
         D_841951D3 = 1;
     }
 }

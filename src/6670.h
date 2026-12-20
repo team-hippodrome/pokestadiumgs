@@ -5,10 +5,10 @@
 
 
 /* Function prototypes */
-void func_80005A70(void);
+void Cont_InitControllers(void);
 void Cont_StartReadInputs(void);
 void Cont_ReadInputs(void);
-void func_800060F4(s16 arg0, s16 arg1);
+void Cont_SetRepeatDelays(s16 arg0, s16 arg1);
 s32 func_800061EC(void);
 s32 Cont_AttemptReadEeprom(u8 *buffer, u32 size, s32 inaddr);
 s32 Cont_AttemptWriteEeprom(u8 *buffer, u32 size, s32 inaddr);

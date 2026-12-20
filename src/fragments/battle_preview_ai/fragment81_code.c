@@ -849,7 +849,7 @@ void func_84301DEC(void *arg0) {
         *(u16 *)(((u8 *)arg0) + 0x28) = *(u16 *)(((u8 *)arg0) + 0x26);
         *(Fragment81PokemonName *)(((u8 *)arg0) + 0x40) = *(Fragment81PokemonName *)D_84302B34;
         GbText_EncodeName(((u8 *)arg0) + 0x4C, ((u8 *)arg0) + 0x40);
-        func_800625E0((s32)(((u8 *)arg0) + 0x34), ((u8 *)arg0)[0]);
+        Text_CopySpeciesName((s32)(((u8 *)arg0) + 0x34), ((u8 *)arg0)[0]);
         arg0 = ((u8 *)arg0) + 0x58;
         D_84302C88.count = D_84302C88.count + 1;
         D_84302C88.unk_0C = D_84302C88.unk_0C + D_84302CA0.base_stat_total;

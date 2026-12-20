@@ -238,7 +238,7 @@ void func_88205200(s32 arg0, s32 arg1) {
 
 extern void *D_88234588[];
 extern s32 Texture_LoadBlock(void *);
-extern s32 func_8004D27C(void *, s32, s32);
+extern s32 Texture_LoadMultiBlock(void *, s32, s32);
 extern void func_88002C2C(u8, u8, u8);
 extern s32 Texture_GetWidth(void *);
 extern s32 Font_DrawString(void *, s32, s32, void *, s32);
@@ -252,7 +252,7 @@ void func_882052F8(void) {
     gSPDisplayList(D_800D0510++,D_80094E38);
     gDPSetAlphaCompare(D_800D0510++,G_AC_NONE);
     Texture_LoadBlock(D_8800ECC4);
-    func_8004D27C(D_8800ECC0,128,1);
+    Texture_LoadMultiBlock(D_8800ECC0,128,1);
     func_88000578(&color,D_8800686C);
     func_88002C2C(color.r,color.g,color.b);
     if(D_88234680[0].state!=3) {

@@ -173,11 +173,11 @@ void func_88222CBC(void) {
     Font_SetActive(8, 1);
     func_88000EC0(buf, D_88234840->unk_04, 1);
     for (i = 2; i >= 0; i--) {
-        func_80049628(((s16 *)((u8 *)D_88234840 + 0xC))[i], 195, buf[i] + 0x30);
+        Font_DrawChar(((s16 *)((u8 *)D_88234840 + 0xC))[i], 195, buf[i] + 0x30);
     }
     func_88000EC0(buf, D_88234840->unk_06, 1);
     for (i = 2; i >= 0; i--) {
-        func_80049628(((s16 *)((u8 *)D_88234840 + 0x12))[i], 195, buf[i] + 0x30);
+        Font_DrawChar(((s16 *)((u8 *)D_88234840 + 0x12))[i], 195, buf[i] + 0x30);
     }
     for (i = 0, n = 195; i < 2; i++, n += 0x24) {
         Font_DrawAlignedText(379, n, 1, Text_GetString(0x25, i + 0x32));
@@ -188,7 +188,7 @@ void func_88222CBC(void) {
     Font_DrawQueuedItems();
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_88002BA0(0xFF, 0xFF, 0xFF);
-    func_8004D27C(D_8800ECC8, 0x100, 2);
+    Texture_LoadMultiBlock(D_8800ECC8, 0x100, 2);
     for (i = 0, n = 190; i < 2; i++, n += 0x24) {
         func_88002EC0(336, n, 87, 30, 2);
     }

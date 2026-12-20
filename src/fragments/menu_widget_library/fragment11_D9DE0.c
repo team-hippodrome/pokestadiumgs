@@ -1313,13 +1313,13 @@ extern s32 Text_GetString(s32, s32);
 // species byte at D_80098313[species * 22] and the u16 at +0x16 and returns
 // 0 (genderless), 1 or 2; cases 1 and 2 use text 29 and 30 of table 13.
 // Species 29 and 32 (Nidoran female and male) whose name at +0x34 equals the
-// species name from func_800647C8 get the empty string D_8160C120 instead.
+// species name from Pokemon_GetSpeciesName get the empty string D_8160C120 instead.
 //@src/641E0.c
 s32 func_816087C8(u8 *arg0) {
     u8 gender;
 
     gender = func_80064474(arg0[0], *(u16 *)(arg0 + 0x16));
-    if ((arg0[0] == 29 || arg0[0] == 32) && HAL_Strcmp((s8 *)(arg0 + 0x34), (s8 *)func_800647C8(arg0[0])) == 0) {
+    if ((arg0[0] == 29 || arg0[0] == 32) && HAL_Strcmp((s8 *)(arg0 + 0x34), (s8 *)Pokemon_GetSpeciesName(arg0[0])) == 0) {
         return (s32)"";
     }
     switch (gender) {

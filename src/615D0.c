@@ -10,9 +10,11 @@
 #include "4C2E0.h"
 
 
-void func_800609D0(void) {
+/* Points the default Game Boy character table D_80097680 at the table for language mode
+ * Game_GetLanguageMode: 1 English D_80097380, 2-3 D_80097480, 4-5 D_80097580. */
+void GbText_SelectDefaultCharTable(void) {
     s32 mode;
-    mode = func_8003514C();
+    mode = Game_GetLanguageMode();
     switch (mode) {
     case 1:
         D_80097680 = D_80097380;
@@ -35,7 +37,8 @@ u16 GbData_ReadU16BE(const u8* arg0) {
 
 u32 GbData_ReadU24BE(const u8 *arg0) { return ((u32)arg0[0] << 16) | ((u32)arg0[1] << 8) | arg0[2]; }
 
-void func_80060A84(u8* arg0, s32 arg1) { arg0[0] = (arg1 >> 8) & 0xFF; arg0[1] = arg1 & 0xFF; }
+/* Writes `arg1` to `arg0` as a big-endian 16-bit value (Game Boy save byte order). */
+void GbData_WriteU16BE(u8* arg0, s32 arg1) { arg0[0] = (arg1 >> 8) & 0xFF; arg0[1] = arg1 & 0xFF; }
 
 void GbData_WriteU24BE(u8 *arg0, s32 arg1) {
     arg0[0] = (arg1 >> 16) & 0xFF;
@@ -44,7 +47,7 @@ void GbData_WriteU24BE(u8 *arg0, s32 arg1) {
 }
 
 /**
- * Decodes one Game Boy text byte with the current language table (D_80097680, selected by func_800609D0). GbText_DecodeCharForMode takes an explicit mode instead.
+ * Decodes one Game Boy text byte with the current language table (D_80097680, selected by GbText_SelectDefaultCharTable). GbText_DecodeCharForMode takes an explicit mode instead.
  * Called by func_8F900284 (//@src/fragments/debug_gb_sram_editor/fragment78_code.c).
  */
 u8 GbText_DecodeChar(u8 arg0) { extern u8 *D_80097680; return D_80097680[arg0]; }
@@ -68,7 +71,10 @@ u8 GbText_DecodeCharForMode(u8 value, s32 mode) {
     return table[value];
 }
 
-s32 func_80060B28(u8 arg0) {
+/* Returns the Game Boy character code whose entry in D_80097680 equals `arg0`, or 0.
+ * //!bug the u8 index never reaches 0x100, so a character missing from the table loops forever. */
+s32 GbText_EncodeChar(u8 arg0) {
+    //!bug: the u8 index never reaches 0x100, so a character missing from the table loops forever.
     u8 i;
     for (i = 0; i < 0x100; i++) {
         if (arg0 == D_80097680[i]) {
@@ -106,7 +112,7 @@ s32 GbText_EncodeCharForMode(u8 value, s32 mode) {
 
 /**
  * Decodes a Game Boy string (terminated by 0x50) to the N64 character set through the current language table D_80097680, writing a NUL-terminated string. Returns dest.
- * Called by 8 functions: Save_GetEntryTrainerName, Save_GetBoxName, func_80053A50 (+2 more) in //@src/517E0.c; func_80060D1C, GbText_DecodeName, GbText_DecodeName8 in //@src/615D0.c.
+ * Called by 8 functions: Save_GetEntryTrainerName, Save_GetBoxName, func_80053A50 (+2 more) in //@src/517E0.c; GbText_DecodeTrainerName, GbText_DecodeName, GbText_DecodeName8 in //@src/615D0.c.
  */
 s8 *GbText_DecodeString(s8 *arg0, u8 *arg1) {
     s8 *result;
@@ -146,7 +152,9 @@ s8 *GbText_Decode(s8 *arg0, u8 *arg1, s32 arg2) {
     return result;
 }
 
-s8 *func_80060D1C(s8 *arg0, u8 *arg1) {
+/* Decodes Game Boy name `arg1` like GbText_DecodeString, except that the player-name control character
+ * 0x5D becomes the default name (text 0x41 entry 2). Inverse of GbText_EncodeTrainerName. */
+s8 *GbText_DecodeTrainerName(s8 *arg0, u8 *arg1) {
     if (arg1[0] == 0x5D) {
         HAL_Strcpy(arg0, (s8 *)Text_GetString(0x41, 2));
         return arg0;
@@ -155,11 +163,13 @@ s8 *func_80060D1C(s8 *arg0, u8 *arg1) {
     }
 }
 
-u8 *func_80060D70(u8 *arg0, s8 *arg1) {
+/* Encodes zero-terminated string `arg1` into Game Boy text at `arg0` with GbText_EncodeChar and
+ * terminates it with 0x50. Returns `arg0`. */
+u8 *GbText_EncodeString(u8 *arg0, s8 *arg1) {
     u8 *result;
     result = arg0;
     while (*arg1 != 0) {
-        *arg0++ = func_80060B28(*arg1++);
+        *arg0++ = GbText_EncodeChar(*arg1++);
     }
     *arg0 = 0x50;
     return result;
@@ -193,21 +203,21 @@ void GbText_DecodeName(void *arg0, void *arg1) {
 }
 
 /**
- * Copies a 10-byte Game Boy name field, appends the 0x50 terminator and decodes it with func_80060D1C, which replaces a lone 0x5D byte (the GB <TRAINER> control code) with the text from Text_GetString(0x41, 2).
+ * Copies a 10-byte Game Boy name field, appends the 0x50 terminator and decodes it with GbText_DecodeTrainerName, which replaces a lone 0x5D byte (the GB <TRAINER> control code) with the text from Text_GetString(0x41, 2).
  * Called by GbSave_ImportName (//@src/585D0.c), Pokemon_UnpackSaveRecord (//@src/615D0.c).
  */
 void GbText_DecodeName10(void *arg0, void *arg1) {
     u8 sp1C[11];
     _bcopy(arg1, sp1C, 0xA);
     sp1C[0xA] = 0x50;
-    func_80060D1C(arg0, sp1C);
+    GbText_DecodeTrainerName(arg0, sp1C);
 }
 
 extern char * func_80060F68(char *arg0, char *arg1);
 /* Encodes name arg1 into Game Boy text at arg0. Returns arg0. */
 u8 *GbText_EncodeName(void *arg0, void *arg1) {
     char sp1C[11];
-    return func_80060D70(arg0, (s8 *)func_80060F68(sp1C, arg1));
+    return GbText_EncodeString(arg0, (s8 *)func_80060F68(sp1C, arg1));
 }
 
 /**
@@ -222,9 +232,11 @@ void GbText_DecodeName8(void *arg0, void *arg1) {
 }
 
 extern char * func_80060F68(char *arg0, char *arg1);
-void func_80060F38(void *arg0, void *arg1) {
+/* Copies name `arg1` into a 19-byte buffer and encodes it into Game Boy text at `arg0`
+ * (GbText_EncodeString). Called by GbSave_WriteGen2BoxName. */
+void GbText_EncodeBoxName(void *arg0, void *arg1) {
     char sp1C[19];
-    func_80060D70(arg0, func_80060F68(sp1C, arg1));
+    GbText_EncodeString(arg0, func_80060F68(sp1C, arg1));
 }
 
 extern s8 *HAL_Strcpy(s8 *, s8 *); char *func_80060F68(char *arg0, char *arg1) { return (char *)HAL_Strcpy((s8 *)arg0, (s8 *)arg1); }
@@ -378,20 +390,20 @@ extern s32 Species_ToInternalIndex(s32);
  * its Gen 1 internal index. */
 void GbMon_PackGen1Box(u8 *arg0, unk_func_80060FF8 *arg1) {
     arg0[0] = Species_ToInternalIndex(arg1->unk_00);
-    func_80060A84(arg0 + 1, arg1->unk_26);
+    GbData_WriteU16BE(arg0 + 1, arg1->unk_26);
     arg0[3] = arg1->unk_1D;
     arg0[4] = arg1->unk_24;
     arg0[5] = Pokemon_GetType1(arg1->unk_00);
     arg0[6] = Pokemon_GetType2(arg1->unk_00);
     arg0[7] = arg1->unk_01;
-    func_80060A84(arg0 + 0xC, arg1->unk_06);
+    GbData_WriteU16BE(arg0 + 0xC, arg1->unk_06);
     GbData_WriteU24BE(arg0 + 0xE, arg1->unk_08);
-    func_80060A84(arg0 + 0x11, arg1->unk_0C);
-    func_80060A84(arg0 + 0x13, arg1->unk_0E);
-    func_80060A84(arg0 + 0x15, arg1->unk_10);
-    func_80060A84(arg0 + 0x17, arg1->unk_12);
-    func_80060A84(arg0 + 0x19, arg1->unk_14);
-    func_80060A84(arg0 + 0x1B, arg1->unk_16);
+    GbData_WriteU16BE(arg0 + 0x11, arg1->unk_0C);
+    GbData_WriteU16BE(arg0 + 0x13, arg1->unk_0E);
+    GbData_WriteU16BE(arg0 + 0x15, arg1->unk_10);
+    GbData_WriteU16BE(arg0 + 0x17, arg1->unk_12);
+    GbData_WriteU16BE(arg0 + 0x19, arg1->unk_14);
+    GbData_WriteU16BE(arg0 + 0x1B, arg1->unk_16);
     memcpy(arg0 + 8, arg1->unk_02, 4);
     memcpy(arg0 + 0x1D, arg1->unk_18, 4);
 }
@@ -400,14 +412,14 @@ void GbMon_PackGen1Box(u8 *arg0, unk_func_80060FF8 *arg1) {
 void GbMon_PackGen2Box(u8 *arg0, unk_func_80060FF8 *arg1) {
     arg0[0] = arg1->unk_00;
     arg0[1] = arg1->unk_01;
-    func_80060A84(arg0 + 6, arg1->unk_06);
+    GbData_WriteU16BE(arg0 + 6, arg1->unk_06);
     GbData_WriteU24BE(arg0 + 8, arg1->unk_08);
-    func_80060A84(arg0 + 0xB, arg1->unk_0C);
-    func_80060A84(arg0 + 0xD, arg1->unk_0E);
-    func_80060A84(arg0 + 0xF, arg1->unk_10);
-    func_80060A84(arg0 + 0x11, arg1->unk_12);
-    func_80060A84(arg0 + 0x13, arg1->unk_14);
-    func_80060A84(arg0 + 0x15, arg1->unk_16);
+    GbData_WriteU16BE(arg0 + 0xB, arg1->unk_0C);
+    GbData_WriteU16BE(arg0 + 0xD, arg1->unk_0E);
+    GbData_WriteU16BE(arg0 + 0xF, arg1->unk_10);
+    GbData_WriteU16BE(arg0 + 0x11, arg1->unk_12);
+    GbData_WriteU16BE(arg0 + 0x13, arg1->unk_14);
+    GbData_WriteU16BE(arg0 + 0x15, arg1->unk_16);
     arg0[0x1B] = arg1->unk_1C;
     arg0[0x1C] = arg1->unk_20;
     arg0[0x1D] = arg1->unk_21;
@@ -432,11 +444,11 @@ void Pokemon_PackSaveRecord(void *arg0, void *arg1) {
 void GbMon_PackGen1Party(u8 *arg0, unk_func_80060FF8 *arg1) {
     GbMon_PackGen1Box(arg0, arg1);
     arg0[0x21] = arg1->unk_1D;
-    func_80060A84(arg0 + 0x22, arg1->unk_28);
-    func_80060A84(arg0 + 0x24, arg1->unk_2A);
-    func_80060A84(arg0 + 0x26, arg1->unk_2C);
-    func_80060A84(arg0 + 0x28, arg1->unk_2E);
-    func_80060A84(arg0 + 0x2A, Pokemon_CalculateStat(6, arg1->unk_00, arg1->unk_14, arg1->unk_1D, arg1->unk_16));
+    GbData_WriteU16BE(arg0 + 0x22, arg1->unk_28);
+    GbData_WriteU16BE(arg0 + 0x24, arg1->unk_2A);
+    GbData_WriteU16BE(arg0 + 0x26, arg1->unk_2C);
+    GbData_WriteU16BE(arg0 + 0x28, arg1->unk_2E);
+    GbData_WriteU16BE(arg0 + 0x2A, Pokemon_CalculateStat(6, arg1->unk_00, arg1->unk_14, arg1->unk_1D, arg1->unk_16));
 }
 
 /**
@@ -449,13 +461,13 @@ void GbData_WriteGen2PartyMon(u8 *arg0, unk_func_80060FF8 *arg1) {
     if (arg1->unk_1E & 1) {
         arg1->unk_26 = 0;
     }
-    func_80060A84(arg0 + 0x22, arg1->unk_26);
-    func_80060A84(arg0 + 0x24, arg1->unk_28);
-    func_80060A84(arg0 + 0x26, arg1->unk_2A);
-    func_80060A84(arg0 + 0x28, arg1->unk_2C);
-    func_80060A84(arg0 + 0x2A, arg1->unk_2E);
-    func_80060A84(arg0 + 0x2C, arg1->unk_30);
-    func_80060A84(arg0 + 0x2E, arg1->unk_32);
+    GbData_WriteU16BE(arg0 + 0x22, arg1->unk_26);
+    GbData_WriteU16BE(arg0 + 0x24, arg1->unk_28);
+    GbData_WriteU16BE(arg0 + 0x26, arg1->unk_2A);
+    GbData_WriteU16BE(arg0 + 0x28, arg1->unk_2C);
+    GbData_WriteU16BE(arg0 + 0x2A, arg1->unk_2E);
+    GbData_WriteU16BE(arg0 + 0x2C, arg1->unk_30);
+    GbData_WriteU16BE(arg0 + 0x2E, arg1->unk_32);
 }
 
 u16 StatExpSqrt(u16 arg0) { u16 i; for (i = 1; i < 255; i++) { if ((i * i) >= arg0) break; } return i; }
@@ -740,7 +752,9 @@ S1_DeckHandle* Deck_OpenAndSetName(s32 arg0, s32 arg1, s32 arg2, s32 arg3, char*
 }
 
 extern void Save_InvalidateTypedRecord(s32, s32); extern void Util_Free(void *);
-s32 func_8006229C(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)) { Save_InvalidateTypedRecord(arg0[1], arg0[3]); result = 1; } Util_Free(arg0); return result; }
+/* Frees deck handle `arg0`; for a typed save record with pending changes (flags 0x10 / bit 1)
+ * invalidates the record with Save_InvalidateTypedRecord instead of committing it like Deck_Close. */
+s32 Deck_CloseAndDiscard(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)) { Save_InvalidateTypedRecord(arg0[1], arg0[3]); result = 1; } Util_Free(arg0); return result; }
 
 extern s32 Save_CommitTypedRecord(s32, s32);
 extern void Util_Free(void *);
@@ -809,13 +823,15 @@ s32 Deck_WriteEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
     return transferred;
 }
 
-s32 func_800625E0(s32 arg0, s32 arg1) {
+/* Copies the name of species `arg1` (SpeciesModel_GetName) into `arg0` and returns `arg0`.
+ * Stadium 1 twin: Text_CopySpeciesName. */
+s32 Text_CopySpeciesName(s32 arg0, s32 arg1) {
     extern char *func_80060F68(char *, char *);
     func_80060F68(arg0, SpeciesModel_GetName(arg1));
     return arg0;
 }
 
-extern s32 func_80062C24(s32);
+extern s32 GbMail_IsMessageValid(s32);
 extern void _bcopy(const void *, void *, s32);
 void GbMail_ImportRecord(u8 *dest, u8 *src) {
     s32 language = 1;
@@ -838,7 +854,7 @@ void GbMail_ImportRecord(u8 *dest, u8 *src) {
             break;
         }
     }
-    if (func_80062C24((s32)(dest + 0x44))) {
+    if (GbMail_IsMessageValid((s32)(dest + 0x44))) {
         GbText_Decode((s8 *)dest, dest + 0x44, language);
     } else {
         HAL_Strcpy((s8 *)dest, (s8 *)Text_GetString(0x41, 5));
@@ -867,7 +883,7 @@ void GbMail_ExportRecord(s32 arg0, s32 arg1) {
     _bcopy(((unk_func_8006276C_arg1 *)arg1)->unk_44, (void *) arg0, 0x21);
     _bcopy(&sp24, ((unk_func_8006276C_arg0 *)arg0)->unk_21, 8);
     _bcopy(((unk_func_8006276C_arg1 *)arg1)->unk_42, &((unk_func_8006276C_arg0 *)arg0)->unk_29, 2);
-    func_80060A84(((unk_func_8006276C_arg0 *)arg0)->unk_2B, (s32) ((unk_func_8006276C_arg1 *)arg1)->unk_72);
+    GbData_WriteU16BE(((unk_func_8006276C_arg0 *)arg0)->unk_2B, (s32) ((unk_func_8006276C_arg1 *)arg1)->unk_72);
     ((unk_func_8006276C_arg0 *)arg0)->unk_2D = ((unk_func_8006276C_arg1 *)arg1)->unk_74;
     ((unk_func_8006276C_arg0 *)arg0)->unk_2E = ((unk_func_8006276C_arg1 *)arg1)->unk_75;
 }
@@ -933,7 +949,7 @@ void Pokemon_ValidateMovesForGbPort(void *record, u8 port) {
         p[2] = 0;
     }
     if (mon[2] == 0) {
-        mon[2] = ((u8 *)func_80064800(mon[0]))[1];
+        mon[2] = ((u8 *)Pokemon_GetLearnset(mon[0]))[1];
         mon[0x18] = Move_GetBasePp(mon[2]);
     }
 }
@@ -994,19 +1010,21 @@ void Pokemon_SanitizeImported(void *arg0, s32 arg1, s32 arg2) {
 }
 
 /**
- * Always returns 1 (argument unused). Sibling of func_80062C24, which also returns 1 and is called as a validity check on Game Boy text.
+ * Always returns 1 (argument unused). Sibling of GbMail_IsMessageValid, which also returns 1 and is called as a validity check on Game Boy text.
  * No caller in code or data found statically.
  */
 s32 func_80062C18(s32 arg0) { return 1; }
 
-s32 func_80062C24(s32 arg0) { return 1; }
+/* Always returns 1. GbMail_ImportRecord decodes the mail message only when this passes, else uses
+ * the default text 0x41 entry 5. */
+s32 GbMail_IsMessageValid(s32 arg0) { return 1; }
 
 /**
- * Writes the two-byte mail nationality code at +0x42 for the game's language (func_8003514C: 1 = 0x84 0x84, 2 = 0x84 0x85, 3 = 0x84 0x86, 4 = 0x84 0x88, 5 = 0x84 0x92). The same table is read back by GbMail_ImportRecord to pick the language.
+ * Writes the two-byte mail nationality code at +0x42 for the game's language (Game_GetLanguageMode: 1 = 0x84 0x84, 2 = 0x84 0x85, 3 = 0x84 0x86, 4 = 0x84 0x88, 5 = 0x84 0x92). The same table is read back by GbMail_ImportRecord to pick the language.
  * Called by func_88220BDC (//@src/fragments/lab_pc/fragment31_193D50.c).
  */
 void GbMail_SetNationalityForLanguage(u8 *arg0) {
-    s32 temp_v0 = func_8003514C();
+    s32 temp_v0 = Game_GetLanguageMode();
 
     switch (temp_v0) {
     case 1:

@@ -20,7 +20,9 @@ u8 Species_GetNameRank(u8 arg0) { extern u8 D_8009F97F[]; if (arg0 > 0 && arg0 <
 // The species at name rank arg0 in the order without the Egg (the rules panel's and rule editor's species grids);
 // 0x32 is the Egg's rank in the US tables.
 extern u8 D_8009F87F[]; extern u8 D_8009F880[];
-u8 func_80073480(u8 arg0) {
+/* Returns the species at name rank arg0 (1-251) in the Pokemon name order without the Egg: ranks from 0x32 (the
+ * Egg's US rank) on read one entry further in D_8009F87F. The rules viewer and rules editor build species grids with it. */
+u8 NameOrder_SpeciesAtRankWithoutEgg(u8 arg0) {
     s32 index = arg0;
     if (arg0 > 0) {
         if (index < 0x32) return D_8009F87F[index];
@@ -99,7 +101,10 @@ extern SortKeyChar D_800A0070;
 extern SortKeyChar D_800A0074;
 extern SortKeyChar D_800A0078;
 
-s32 func_80073638(u8 *arg0, SortKeyChar *arg1, s32 arg2)
+/* Converts string arg0 into up to arg2 sort-key characters at arg1: lowercase letters become uppercase with the
+ * lowercase bit, accented letters (umlauts) become their base letter with accent 5, and 0xBC/0xBD/0xDF expand to two
+ * entries from D_800A0068-D_800A0078. Text_CompareNamesForSort compares strings with these keys. */
+s32 Text_BuildSortKey(u8 *arg0, SortKeyChar *arg1, s32 arg2)
 {
   s32 i = 0;
   s8 value = arg0[0];
@@ -169,10 +174,10 @@ s32 func_80073638(u8 *arg0, SortKeyChar *arg1, s32 arg2)
   }
 }
 
-s32 func_80073638(u8 *arg0, SortKeyChar *arg1, s32 arg2);
+s32 Text_BuildSortKey(u8 *arg0, SortKeyChar *arg1, s32 arg2);
 
 /**
- * Compares two names for sorting: expands each into per-character sort keys with func_80073638 (letters folded to uppercase, umlauts and ligature characters expanded), then orders by base characters first, then accents, then lowercase flags. Returns 1 if the second name sorts first, -1 if the first does, 0 if equal.
+ * Compares two names for sorting: expands each into per-character sort keys with Text_BuildSortKey (letters folded to uppercase, umlauts and ligature characters expanded), then orders by base characters first, then accents, then lowercase flags. Returns 1 if the second name sorts first, -1 if the first does, 0 if equal.
  * Called by func_8821CAFC (//@src/fragments/lab_pc/fragment31_18F6D0.c), func_8821CB48 (//@src/fragments/lab_pc/fragment31_18F6D0.c). Address taken by func_8821CB48 (//@src/fragments/lab_pc/fragment31_18F6D0.c:262).
  */
 s32 Text_CompareNamesForSort(s8 *str1, s8 *str2) {
@@ -181,9 +186,9 @@ s32 Text_CompareNamesForSort(s8 *str1, s8 *str2) {
     SortKeyChar buf2[0x80];
 
     _bzero(buf1, sizeof(buf1));
-    func_80073638(str1, buf1, 0x80);
+    Text_BuildSortKey(str1, buf1, 0x80);
     _bzero(buf2, sizeof(buf2));
-    func_80073638(str2, buf2, 0x80);
+    Text_BuildSortKey(str2, buf2, 0x80);
 
     for (i = 0; i < 0x80 && buf1[i].base != 0; i++) {
         if (buf2[i].base < buf1[i].base) {
@@ -219,14 +224,16 @@ s32 Text_CompareNamesForSort(s8 *str1, s8 *str2) {
     return 0;
 }
 
-/* mkdraft:func_800739EC begin */
+/* mkdraft:Text_EucToShiftJis begin */
 
 // Converts one EUC/JIS byte pair to Shift-JIS into arg1 (or D_8012B410 when arg1
 // is NULL) and returns arg1. Bytes below 0x80 are copied through; a lead byte
 // >= 0x80 with a zero trail byte ends the output.
 
 
-s8 *func_800739EC(u8 *arg0, s8 *arg1) {
+/* Converts the EUC-JP string arg0 to Shift-JIS in arg1 (D_8012B410 when NULL) and returns arg1. Bytes below 0x80
+ * copy through; a lead byte with a zero trail byte ends the output. */
+s8 *Text_EucToShiftJis(u8 *arg0, s8 *arg1) {
     s8 *p;
     u8 c;
     u8 d;
@@ -270,5 +277,5 @@ s8 *func_800739EC(u8 *arg0, s8 *arg1) {
     *p = 0;
     return arg1;
 }
-/* mkdraft:func_800739EC end */
+/* mkdraft:Text_EucToShiftJis end */
 

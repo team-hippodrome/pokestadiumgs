@@ -22,7 +22,7 @@ void ModelRenderer_AttachDisplayObjectTo(s32 arg0, S1_unk_D_86002F58_004_000 *ar
     S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)(u32)arg0;
 
     GeoNode_CreateModelPart(NULL, (void *) arg0, -1, &D_800948D0, &D_800948DC, (S1_Vec3f *) D_800948E4);
-    func_80038F8C(arg1, (void *) arg0);
+    GraphNode_AppendChild(arg1, (void *) arg0);
     obj->unk_000.unk_01 &= ~1;
 }
 
@@ -30,7 +30,7 @@ void ModelRenderer_AttachSecondaryDisplayObject(void *arg0) {
     S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)arg0;
 
     GeoNode_CreateModelPart(NULL, arg0, 0, &D_800948D0, &D_800948DC, (S1_Vec3f *) D_800948E4);
-    func_80038F8C(D_80126438, arg0);
+    GraphNode_AppendChild(D_80126438, arg0);
     obj->unk_000.unk_01 &= ~1;
 }
 
@@ -38,7 +38,7 @@ void ModelRenderer_AttachSecondaryDisplayObject(void *arg0) {
  * type, model id and default material. Same as Stadium 1's
  * Model_InitDisplayObject. */
 void Model_InitDisplayObject(S1_unk_D_86002F58_004_000 *node, s16 animation, s16 model, void *data) {
-    func_80038F8C(node, data);
+    GraphNode_AppendChild(node, data);
     MtxF_Identity( (f32 *)&node->unk_060);
     node->animType = animation;
     node->modelId = model;
@@ -101,7 +101,7 @@ s32 ModelAnim_SetResourceAnimation(SceneLoadContext *resource, S1_unk_D_86002F58
     } else if (animation < bank->transformCount) {
         if (channel->unk_04 != resource->loadedCurve || animation != channel->unk_00) {
             s32 format;
-            format = func_80042ADC((u8 *)bank);
+            format = PokeIcon_GetAnimationBufferIndex((u8 *)bank);
             if (format >= 0) {
                 PokeIcon_RequestAnimationLoad(resource, format, *(u16 *)bank, ((SceneAnimationTransfer *)bank->transformTracks)[animation].second);
                 PokeIcon_WaitAnimationLoad(resource);
@@ -115,11 +115,15 @@ s32 ModelAnim_SetResourceAnimation(SceneLoadContext *resource, S1_unk_D_86002F58
 
 s32 ModelAnim_SetEventTrack(S1_unk_D_86002F58_004_000 *arg0, s32 arg1) { struct CallbackData { char pad[0x2C]; void *(*callback)(s32, s32); } *data; void *result; data = arg0->unk_000.unk_0C; result = data->callback(0, 0); if (arg1 == -1) { ModelAnim_ClearEventTrack(arg0); } else if (arg1 < *(u8 *)((u8 *)result + 5)) { ModelAnim_BindEventTrack(arg0, (s16)arg1, ((s32 *)*(void **)((u8 *)result + 0x10))[arg1]); return 1; } return 0; }
 
-void func_8003F454(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
+/* Sets display object `arg0`'s material color (unk_0A0) to RGBA `arg1`..`arg4` via Color_SetRGBA.
+ * Stadium 1 twin: Model_SetMaterialColor in model_renderer.c. */
+void Model_SetMaterialColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     Color_SetRGBA((Color_RGBA8 *)&((S1_unk_D_86002F58_004_000 *)(u32)arg0)->unk_0A0, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
 }
 
-void func_8003F498(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
+/* Byte-for-byte duplicate of Model_SetMaterialColor (sets unk_0A0 to RGBA `arg1`..`arg4`).
+ * Only caller is the model callback library (fragment26_15EA30.c). */
+void Model_SetMaterialColor2(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     Color_SetRGBA((Color_RGBA8 *)&((S1_unk_D_86002F58_004_000 *)(u32)arg0)->unk_0A0, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
 }
 
@@ -129,9 +133,14 @@ void func_8003F498(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
  */
 void SceneObject_SetMaterialAlpha(S1_unk_D_86002F58_004_000 *arg0, u8 value) { arg0->materialAlpha = value; }
 
-void func_8003F4E8(S1_unk_D_86002F58_004_000 *arg0, u8 value) { arg0->textureMode = value; }
+/* Sets display object `arg0`'s textureMode (0x1C) to `value`. Stadium 1 twin of the same name
+ * notes mode 1 = gold (Harden); the battle animation timeline sets 1 and 2. */
+void Model_SetMaterialTextureMode(S1_unk_D_86002F58_004_000 *arg0, u8 value) { arg0->textureMode = value; }
 
-s32 func_8003F4F4(S1_unk_D_86002F58_004_000 *arg0, s32 arg1) {
+/* Returns the animation bank record `arg1` of display object `arg0` (D_8009491C when `arg0` is
+ * NULL) by calling its asset's getAnimationBank (+0x2C) with (`arg1`, 0). Stadium 1 twin:
+ * ModelAnim_GetAnimationRecord. */
+s32 ModelAnim_GetAnimationRecord(S1_unk_D_86002F58_004_000 *arg0, s32 arg1) {
     s32 result = 0;
     SceneAnimationAsset *entry;
     if (arg0 == NULL) arg0 = D_8009491C;
@@ -142,7 +151,10 @@ s32 func_8003F4F4(S1_unk_D_86002F58_004_000 *arg0, s32 arg1) {
     return result;
 }
 
-void *func_8003F54C(S1_unk_D_86002F58_004_000 *arg0) {
+/* Returns the segment-resolved (Util_ConvertAddrToVirtAddr) address of the animation bank's unknown18 block
+ * for display object `arg0`, or NULL. ModelRenderer_AdvanceFrame/UpdateModel/Draw and
+ * Particle31_DisplayListCallback use it as their per-model state. */
+void *ModelAnim_GetAnimatedModelState(S1_unk_D_86002F58_004_000 *arg0) {
     void *result = NULL;
     SceneAnimationAsset *entry;
     SceneAnimationBank *value;
@@ -177,7 +189,7 @@ ColorAdjustment *Model_ComputeNicknameColorVariant(ColorAdjustment *arg0, unk_fu
     sp3A = SpeciesTable_GetNicknameHueLimit(arg1->species, 0);
     sp38 = SpeciesTable_GetNicknameHueLimit(arg1->species, 1);
     sp3C.raw = 0;
-    func_800625E0((s32)sp50, arg1->species);
+    Text_CopySpeciesName((s32)sp50, arg1->species);
     func_80060F68(sp40, (char *)arg1->unk_34);
     if (arg1->species != 0xEB && HAL_Strcmp((const s8 *)sp40, (const s8 *)sp50) != 0) {
         var_a0 = ((arg1->unk_06 >> 8) & 0xFF) + (arg1->unk_06 & 0xFF);
@@ -201,14 +213,17 @@ ColorAdjustment *Model_ComputeNicknameColorVariant(ColorAdjustment *arg0, unk_fu
 }
 /* mkdraft:Model_ComputeNicknameColorVariant end */
 
-/* mkdraft:func_8003F6E0 begin */
+/* mkdraft:Model_ComputeNicknameColorForSpecies begin */
 extern char *func_80060F68(char *arg0, char *arg1);
 
 
 // The same icon tint as Model_ComputeNicknameColorVariant, with the species given separately: Transform (func_8412B1D4) recolours the
 // user's form with the target's species and the user's own nickname and trainer. Returns the struct by value like
 // Model_ComputeNicknameColorVariant (IDO passed the result through a hidden pointer in a0; was typed SizeResult).
-SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
+/* Nickname hue shift as Model_ComputeNicknameColorVariant (Stadium 1 Model_ComputeNicknameColorVariant), but takes
+ * the species hue range from `arg2` instead of the Pokemon: Transform recolors the user's form with
+ * the target species. Returns 0 for Smeargle (0xEB) or an unchanged nickname. */
+SizeResult Model_ComputeNicknameColorForSpecies(u8 *arg1, s32 arg2)
 {
     char speciesName[16];
     char nickname[16];
@@ -221,7 +236,7 @@ SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
     low = SpeciesTable_GetNicknameHueLimit(arg2, 0);
     high = SpeciesTable_GetNicknameHueLimit(arg2, 1);
     result.raw = 0;
-    func_800625E0((s32)speciesName, ((unk_func_8003F5AC_arg1 *)arg1)->species);
+    Text_CopySpeciesName((s32)speciesName, ((unk_func_8003F5AC_arg1 *)arg1)->species);
     storedName = ((unk_func_8003F5AC_arg1 *)arg1)->unk_34;
     func_80060F68(nickname, (char *)storedName);
     if (((unk_func_8003F5AC_arg1 *)arg1)->species != 0xEB && HAL_Strcmp((const s8 *)nickname, (const s8 *)speciesName) != 0) {
@@ -236,9 +251,11 @@ SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
     }
     return result;
 }
-/* mkdraft:func_8003F6E0 end */
+/* mkdraft:Model_ComputeNicknameColorForSpecies end */
 
-void func_8003F818(SceneBackgroundRequest *arg0, SceneLoadContext *arg1) {
+/* Zeroes background request `arg0` (0x10 bytes) and sets its load context to `arg1`.
+ * Used with PokeIcon_RequestBackgroundForObject / PokeIcon_PollBackgroundForObject. */
+void PokeIcon_InitBackgroundRequest(SceneBackgroundRequest *arg0, SceneLoadContext *arg1) {
     _bzero(arg0, 0x10);
     arg0->context = arg1;
 }
@@ -269,19 +286,23 @@ void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
     }
 }
 
-void func_8003F904(SceneBackgroundRequest *arg0) {
+/* When PokeIcon_PollBackgroundLoad reports the load finished, stores the context's
+ * loadedBackground in request `arg0`, clears flags 0xE0 and sets 0x10. Stadium 1 twin of the same name. */
+void PokeIcon_PollBackgroundForObject(SceneBackgroundRequest *arg0) {
     if (PokeIcon_PollBackgroundLoad(arg0->context)) {
         arg0->background = (s32)arg0->context->loadedBackground, arg0->flags = (arg0->flags & ~0xE0), arg0->flags |= 0x10;
     }
 }
 
 /*
- * Returns value % 9. Used as a model variant index for entity kind 0xEB by func_8003F970 (same file).
- * Called by func_8003F970 (same file) and ResourceManager_LoadTextureFile (//@src/4CC20.c, through an extern declaration).
+ * Returns value % 9. Used as a model variant index for entity kind 0xEB by SceneObject_GetModelVariant (same file).
+ * Called by SceneObject_GetModelVariant (same file) and ResourceManager_LoadTextureFile (//@src/4CC20.c, through an extern declaration).
  */
 s32 func_8003F954(u16 value) { return value % 9; }
 
-s32 func_8003F970(s32 arg0, u16 arg1) {
+/* Returns the model variant for species `arg0`: `arg1` % 9 (func_8003F954) for Smeargle (0xEB),
+ * otherwise 0. `arg1` is the u16 at +0x16 of the Pokemon record; SceneObject_SetModelVariant stores it. */
+s32 SceneObject_GetModelVariant(s32 arg0, u16 arg1) {
     s32 result = 0;
     if (arg0 == 0xEB) {
         result = func_8003F954(arg1);
@@ -292,7 +313,7 @@ s32 func_8003F970(s32 arg0, u16 arg1) {
 s32 SceneObject_SetModelVariant(S1_unk_D_86002F58_004_000 *object, s32 kind, u16 value) {
     s32 result = 0;
     if (object != NULL) {
-        object->poolIndex = func_8003F970(kind, value);
+        object->poolIndex = SceneObject_GetModelVariant(kind, value);
         result = 1;
     }
     return result;

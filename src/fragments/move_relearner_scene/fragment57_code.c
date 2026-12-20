@@ -638,7 +638,7 @@ extern void main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
 extern s32 Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 func_80041C98(s32);
-extern f32 func_8004B888(s32);
+extern f32 SpeciesModel_GetScale(s32);
 extern s32 func_8003F2C4(s32, s32 *, s32);
 extern s32 func_8003F3BC(s32 *, s32);
 #define A2B0_F(off) (*(f32 *)((u8 *)&D_8330A2B0 + (off)))
@@ -683,7 +683,7 @@ void func_833019CC(void) {
     *(void **)(D_8330AC00 + 0x2D4) = BinArchive_GetFile(*(s32 *)(D_8330AC00 + 0x2D0), *(s16 *)(D_8330AC00 + 0x658) - 1);
     ModelRenderer_ClearDisplayObject(&D_8330A4D0);
     Model_InitDisplayObject((u8 *)&D_8330A4D0, 0, D_8330ABDA, **(void ***)(*(u8 **)(D_8330A4CC + 0x38) + 8));
-    scale = func_8004B888(*(s16 *)(D_8330AC00 + 0x658));
+    scale = SpeciesModel_GetScale(*(s16 *)(D_8330AC00 + 0x658));
     A4D0_F(0x38) = scale;
     A4D0_F(0x34) = scale;
     A4D0_F(0x30) = scale;
@@ -715,7 +715,7 @@ extern void func_87F024CC(void);
 extern void func_87F02CE0(void *, void *, s32);
 extern void ModelRenderer_AttachDisplayObject(void *);
 extern void ModelRenderer_AttachDisplayObjectTo(s32, void *);
-extern s32 func_800356CC(s32);
+extern s32 RomTable_GetArchiveAddress(s32);
 extern s32 BinArchive_Open(s32, s32, s32, s32);
 extern ColorAdjustment D_833091E0;
 extern s32 D_8330AA70[];
@@ -775,11 +775,11 @@ s32 func_83301C60(void) {
         _bzero(D_8330AC04, 0x7F8);
         D_8330AC00 = D_8330AC04;
         *(s16 *)(D_8330AC00 + 0x658) = *(u8 *)(D_83308E34 + 4);
-        scale = func_8004B888(*(s16 *)(D_8330AC00 + 0x658));
+        scale = SpeciesModel_GetScale(*(s16 *)(D_8330AC00 + 0x658));
         A4D0_F(0x38) = scale;
         A4D0_F(0x34) = scale;
         A4D0_F(0x30) = scale;
-        *(s32 *)(D_8330AC00 + 0x2D0) = BinArchive_Open(func_800356CC(0), 0, 1, 1);
+        *(s32 *)(D_8330AC00 + 0x2D0) = BinArchive_Open(RomTable_GetArchiveAddress(0), 0, 1, 1);
         *(void **)(D_8330AC00 + 0x2D4) = BinArchive_GetFile(*(s32 *)(D_8330AC00 + 0x2D0), *(s16 *)(D_8330AC00 + 0x658) - 1);
     }
     ModelRenderer_AttachDisplayObjectTo((s32)D_8330AA70, &D_8330A258);

@@ -253,7 +253,7 @@ u8 MoveSelection_ChooseSlot_fragment86(u8 *mon, u8 *other, u8 slot) {
     func_84400090(D_84401038);
     for (i = 1; i < 252; i++) {
         move = i;
-        if (func_800643CC(mon[0], move & 0xFF, mon[29]) != 0) {
+        if (Pokemon_IsMoveLegal(mon[0], move & 0xFF, mon[29]) != 0) {
             switch (fragment86_main(move)) {
             case 0x20:
                 if (slot == 0) MovePools_ClassifyCandidate_fragment86(move, other);

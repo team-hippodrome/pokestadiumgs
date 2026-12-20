@@ -49,7 +49,7 @@ void func_88800020(void) {
     func_8004C4B0(7);
     *(void **)(D_88804050 + 8) = ModelPreview_Create(D_80128C64, 0x8A, 0x6E);
     **(u16 **)(D_88804050 + 8) &= 0xFFFD;
-    func_80042D74(*(void **)(D_88804050 + 8), func_88005714);
+    ModelPreview_SetBackgroundCallback(*(void **)(D_88804050 + 8), func_88005714);
     D_88804050[0x51] = (s32)(16.0f * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * 16.0f / 60.0f > 0.0f) ? 0.5f : -0.5f));
     if (D_88804050[0x51] & 1) {
         D_88804050[0x51]++;
@@ -515,7 +515,7 @@ extern void func_88002BA0(s32, s32, s32);
 extern s32 func_88005CC0(s32, s8 *);
 extern void func_88002EC0(s32, s32, s32, s32, s32);
 extern void func_88002CB8(s32, s32, s32, s32);
-extern u8 func_8006461C(u8);
+extern u8 Pokemon_GetPokerusState(u8);
 extern s32 Envelope_Advance(u8 *);
 extern void func_880008B0(s32, s32, s32);
 extern s32 Pokemon_GetType1(u8);
@@ -582,7 +582,7 @@ void func_88801554(void) {
             idx++;
         } while (idx < 4);
     }
-    func_8004D27C(D_8800ECC8, 0x100, 2);
+    Texture_LoadMultiBlock(D_8800ECC8, 0x100, 2);
     func_88002EC0(74, 244, 254, 126, 3);
     if (DS32(0x14) != 0) {
         func_88002EC0(336, 244, 229, 126, 3);
@@ -593,7 +593,7 @@ void func_88801554(void) {
         func_88002EC0(432, 120, 133, 116, 3);
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, ((Color88800DC0 *)DPTR(0x34A))->red, ((Color88800DC0 *)DPTR(0x34A))->green, ((Color88800DC0 *)DPTR(0x34A))->blue, 0xFF);
-        func_8004D27C(D_8800ECC0, 0x80, 1);
+        Texture_LoadMultiBlock(D_8800ECC0, 0x80, 1);
         func_88002CB8(61, 79, 520, 327);
         func_88002CB8(61, 402, 520, 45);
     } else {
@@ -602,13 +602,13 @@ void func_88801554(void) {
             case 4:
                 gDPPipeSync(D_800D0510++);
                 gDPSetEnvColor(D_800D0510++, ((Color88800DC0 *)DPTR(0x34A))->red, ((Color88800DC0 *)DPTR(0x34A))->green, ((Color88800DC0 *)DPTR(0x34A))->blue, 0xFF);
-                func_8004D27C(D_8800ECC0, 0x80, 1);
+                Texture_LoadMultiBlock(D_8800ECC0, 0x80, 1);
                 func_88002CB8(61, 402, 520, 45);
                 break;
         }
     }
     if (!(BU8(0x1E) & 1)) {
-        v = func_8006461C(BU8(0x20));
+        v = Pokemon_GetPokerusState(BU8(0x20));
         if (v == 1 || v == 2) {
             gDPPipeSync(D_800D0510++);
             gDPSetCombine(D_800D0510++, 0x309661, 0x552EFF7F);
@@ -696,7 +696,7 @@ void func_88801554(void) {
             } else {
                 s0str = Pokemon_GetStatusText(*(u16 *)(D_880068B0 + 38), BU8(0x24));
             }
-            if (func_8006461C(BU8(0x20)) == 1) {
+            if (Pokemon_GetPokerusState(BU8(0x20)) == 1) {
                 s0str = Text_GetString(38, 20);
             }
             Font_PrintfAligned(235, 211, 0, "%s%s", Text_GetString(38, 8), s0str);

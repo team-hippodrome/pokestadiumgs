@@ -45,7 +45,7 @@ s32 Font_GetGlyphIndex(s32 c);
 void func_81509328(s32 romOffset, void* dst, s32 size);
 void func_8000B6C0(void* src, void* dst);
 void func_815092BC(s32 romAddress, void* dst, s32 size);
-s32 func_800356CC(s32 arg0);
+s32 RomTable_GetArchiveAddress(s32 arg0);
 void Dma_WriteChunks(u8* dst, u8* romStart, u8* romEnd, s32 arg3);
 extern GfxImage* D_8152E950; // framebuffers
 extern GfxImage* D_8152E954;
@@ -126,7 +126,7 @@ extern u8 D_8152FC8C;
 extern u8 D_8152FC60;
 extern u8 D_8152FC68;
 extern u8 D_8152FC7C;
-s32 func_8003514C(void);
+s32 Game_GetLanguageMode(void);
 u8* Font_LoadAnkTables(void);
 void func_81503F90(s32 tvType, s32 port, OSId thread_id, s32 thread_priority, OSMesgQueue* si_event_queue,
                    u16 (*party_icons)[6][0x640]);
@@ -3734,7 +3734,7 @@ void func_815092BC(s32 romAddress, void* dst, s32 size) {
 }
 
 void func_81509328(s32 romOffset, void* dst, s32 size) {
-    func_815092BC(func_800356CC(9) + romOffset, dst, size);
+    func_815092BC(RomTable_GetArchiveAddress(9) + romOffset, dst, size);
 }
 
 void func_81509368(u8* dst) {
@@ -3753,7 +3753,7 @@ void func_815093F8(u8* dst) {
 }
 
 void func_81509440(GbEmuClient* client) {
-    switch (func_8003514C()) {
+    switch (Game_GetLanguageMode()) {
         case 1:
             D_81530F74 = &D_8151109C;
             break;

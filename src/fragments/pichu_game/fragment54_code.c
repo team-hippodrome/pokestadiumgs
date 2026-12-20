@@ -1259,7 +1259,7 @@ extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 extern void *func_80040E80(void *, void *);
 extern F54Ret func_87F0AD50(void *, s32, s32);
-extern s32 func_8004DFEC(void *, s32, F54Ret);
+extern s32 ModelLibrary_BuildFirstTintedModel(void *, s32, F54Ret);
 extern void func_87F01870(void *);
 extern void func_87F0D48C(void *, void *, s32);
 extern void func_87F03700(void *, s32);
@@ -1307,7 +1307,7 @@ void func_86602828(void) {
         ModelLibrary_Load(*(s32 *)(D_8660A990 + i * 0x58 + 0x50));
         pool = MainPool_AllocState(main_pool_get_available(), 0);
         ret = func_87F0AD50(D_86607230, 5, i);
-        ((s32 *)D_866073E8)[i] = func_8004DFEC(pool, *(s32 *)(D_8660A990 + i * 0x58 + 0x50), ret);
+        ((s32 *)D_866073E8)[i] = ModelLibrary_BuildFirstTintedModel(pool, *(s32 *)(D_8660A990 + i * 0x58 + 0x50), ret);
         MainPool_FinalizeAllocation(pool);
     }
     S54(0x94) = 0;

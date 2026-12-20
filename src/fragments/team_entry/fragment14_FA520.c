@@ -59,7 +59,7 @@ s32 func_8130251C() {
     for (i = 0; i < 4; i++) {
         ((F14SelectionByte *)(D_81327800.unk_A17C + 0x904 + i * 0xC))[0] = *(F14SelectionByte *)D_813122A0;
     }
-    D_81327800.unk_A180 = BinArchive_Open(func_800356CC(0xB), 0, 1, 0);
+    D_81327800.unk_A180 = BinArchive_Open(RomTable_GetArchiveAddress(0xB), 0, 1, 0);
     D_81327800.unk_A178 = func_80071B20(D_81327800.unk_A180, func_80071914(*(s32 *)(D_81327800.unk_A17C + 0x940)));
     blk = MainPool_AllocState(main_pool_get_available(), 0);
     D_81327800.unk_A174 = func_81600E28(blk, 1, 0x1C);
@@ -231,7 +231,7 @@ s32 func_813029F0(s32 arg0, s32 arg1) {
     _bzero(&D_81317800, 0x1A188);
     D_8133197C = arg1;
     main_pool_push_state(0x50504B50);
-    temp_v0 = func_80008494();
+    temp_v0 = StageContext_GetCurrent();
     D_81311D50 = temp_v0 == 0;
     sp24 = temp_v0;
     if (D_81311D50 != 0) {

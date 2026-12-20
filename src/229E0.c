@@ -3,7 +3,9 @@
 #include "26CC0.h"
 
 
-f32 func_80021DE0(s32 arg0) {
+/* Returns the volume (0.0-1.0) of BGM track arg0: byte D_80090137[arg0] / 127, where a byte >= 0x80
+ * redirects to D_800917F8[byte & 0x7F]. Audio_PlayMusic and Audio_PlayMusicImmediate scale player 0 (sequence arg0 + 0x27) by it. */
+f32 Audio_GetBgmVolume(s32 arg0) {
     u8 value = D_80090137[arg0];
     if (value >= 0x80) {
         value = D_800917F8[value & 0x7F];
@@ -71,7 +73,7 @@ void Audio_PlayMusic(s32 arg0) {
         }
         switch (arg0) {
         case 0x31:
-            func_80025848(0x41);
+            Audio_StopSfxChannelForCue(0x41);
             break;
         case 0x57:
             D_80090BA4 = 0;
@@ -117,7 +119,7 @@ void Audio_PlayMusic(s32 arg0) {
             if ((u32) arg0 >= 0x62) {
                 return;
             }
-            volume = func_80021DE0(arg0);
+            volume = Audio_GetBgmVolume(arg0);
             AudioThread_QueueCmdS32(((u8) (arg0 + 0x27) << 8) | 0x82000000, 0);
             AudioThread_QueueCmdF32(0x41000000, volume * D_800A2660);
             if (alpha != 0) {
@@ -212,7 +214,9 @@ void Audio_FadeOutMusic(s32 arg0) {
     D_800901A4 = 0;
 }
 
-void func_8002260C(s32 arg0, s32 arg1) {
+/* Starts sequence 1 on sequence player 0, the BGM player (command 0x82000100, no fade-in).
+ * Both arguments are ignored. */
+void Audio_PlaySeq1OnBgmPlayer(s32 arg0, s32 arg1) {
     AudioThread_QueueCmdS32(0x82000100, 0);
   }
 
@@ -230,7 +234,7 @@ void Audio_PlayMusicImmediate(u32 arg0) {
     f32 volume;
 
     if (arg0 != 0 && arg0 < 0x62) {
-        volume = func_80021DE0(arg0);
+        volume = Audio_GetBgmVolume(arg0);
         AudioThread_QueueCmdS32(((u8)(arg0 + 0x27) << 8) | 0x82000000, 0);
         AudioThread_QueueCmdF32(0x41000000, volume * D_800A2664);
     }

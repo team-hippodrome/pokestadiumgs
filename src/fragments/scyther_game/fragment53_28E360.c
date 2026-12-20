@@ -260,7 +260,7 @@ extern s32 ModelLibrary_Load(s32);
 extern s32 func_80040E80(void *, void *);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 extern F53Tint func_87F0AD50(void *, s32, s32);
-extern s32 func_8004DFEC(void *, s32, F53Tint);
+extern s32 ModelLibrary_BuildFirstTintedModel(void *, s32, F53Tint);
 extern void func_86501D6C(void);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_87F01870(void *);
@@ -312,7 +312,7 @@ void func_865059A0(void) {
         }
         ModelLibrary_Load(D_86511698[i].kind);
         pool = MainPool_AllocState(main_pool_get_available(), 0);
-        D_8650DB28[i] = func_8004DFEC(pool, D_86511698[i].kind, func_87F0AD50(D_8650DB10, 2, i));
+        D_8650DB28[i] = ModelLibrary_BuildFirstTintedModel(pool, D_86511698[i].kind, func_87F0AD50(D_8650DB10, 2, i));
         MainPool_FinalizeAllocation(pool);
     }
     *(s32 *)((u8 *)&D_8650C5E0 + 0x54) = 0;
@@ -1921,7 +1921,7 @@ extern void ResourceManager_Init(s32);
 extern void func_87F06EAC(s32, void *, void *);
 extern s32 ModelLibrary_Load(s32);
 extern void ResourceManager_LoadTextureFile(s32);
-extern s32 func_8004DEF8(s32);
+extern s32 ModelLibrary_GetFirstLayout(s32);
 extern s32 ResourceManager_LoadImage(s32);
 extern void func_87F00030(void);
 extern void func_87F01F34(void *);
@@ -1954,7 +1954,7 @@ s32 Fragment53_RunScene(s32 arg0, void *context) {
     ResourceManager_LoadTextureFile(0x18D);
     ResourceManager_LoadTextureFile(0x18F);
     ResourceManager_LoadTextureFile(0x18E);
-    D_8650DB18 = func_8004DEF8(0x3B);
+    D_8650DB18 = ModelLibrary_GetFirstLayout(0x3B);
     D_8650DB1C = (void *)ResourceManager_LoadImage(15);
     Font_Init(D_8650DAE0 | 5 | D_8650DA90, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);

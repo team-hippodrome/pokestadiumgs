@@ -288,7 +288,7 @@ void func_8F100594(Fragment69MenuState *arg0) {
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     Font_EnableTwoCycleTexturing();
     Font_SetPrimColor(0, 0xFF, 0, 0xFF);
-    if (func_8003514C() == 0) {
+    if (Game_GetLanguageMode() == 0) {
         text = D_8F1039E8;
     } else {
         text = D_8F103A04;
@@ -302,7 +302,7 @@ void func_8F100594(Fragment69MenuState *arg0) {
         } else {
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
         }
-        if (func_8003514C() == 0) {
+        if (Game_GetLanguageMode() == 0) {
             itemText = *(void **)((u8 *)D_8F103A20 + tableOffset);
         } else {
             itemText = *(void **)((u8 *)D_8F103A28 + tableOffset);
@@ -330,7 +330,7 @@ void func_8F100740(Fragment69MenuState *arg0) {
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     Font_EnableTwoCycleTexturing();
     Font_SetPrimColor(0xFF, 0, 0, 0xFF);
-    if (func_8003514C() == 0) {
+    if (Game_GetLanguageMode() == 0) {
         text = D_8F103A30;
     } else {
         text = D_8F103A48;
@@ -344,7 +344,7 @@ void func_8F100740(Fragment69MenuState *arg0) {
         } else {
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
         }
-        if (func_8003514C() == 0) {
+        if (Game_GetLanguageMode() == 0) {
             itemText = *(void **)((u8 *)D_8F103A20 + tableOffset);
         } else {
             itemText = *(void **)((u8 *)D_8F103A28 + tableOffset);
@@ -374,7 +374,7 @@ void func_8F1008EC(Fragment69MenuState *arg0) {
     Font_EnableTwoCycleTexturing();
     Font_SetPrimColor(0, 0xFF, 0, 0xFF);
     position = D_8F1039C8[((u8 *)arg0 - D_8F1DF270) / 6];
-    if (func_8003514C() == 0) {
+    if (Game_GetLanguageMode() == 0) {
         title = D_8F103A5C[D_8F1DEE18];
     } else {
         title = D_8F103A64[D_8F1DEE18];
@@ -395,7 +395,7 @@ void func_8F1008EC(Fragment69MenuState *arg0) {
         }
         name = SpeciesModel_GetName(species);
         if (name == NULL) {
-            if (func_8003514C() == 0) {
+            if (Game_GetLanguageMode() == 0) {
                 name = D_8F10398C;
             } else {
                 name = D_8F103998;
@@ -404,7 +404,7 @@ void func_8F1008EC(Fragment69MenuState *arg0) {
         Font_Printf(position[0] + 0xA, position[1] + yOffset + 0x10, D_8F103B2C, species, name);
     }
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    Font_Printf(position[0] + 0xA, position[1] + 0xA0, (func_8003514C() == 0) ? D_8F103B38 : D_8F103B50);
+    Font_Printf(position[0] + 0xA, position[1] + 0xA0, (Game_GetLanguageMode() == 0) ? D_8F103B38 : D_8F103B50);
     Font_DrawQueuedItems();
 }
 
@@ -478,7 +478,7 @@ void func_8F100DCC(void *arg0, void *arg1) {
 extern void GeoNode_SetCallback(void *, void *, void *);
 extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, Func80041FA0State, s32);
 extern s32 func_80040E80(void *, void *);
-extern f32 func_8004B888(s32);
+extern f32 SpeciesModel_GetScale(s32);
 extern s32 func_80041C98(s32);
 extern void func_80041E2C(void);
 extern s32 PokeIcon_WaitFrameLoad(s32);
@@ -500,7 +500,7 @@ void func_8F100E78(void) {
     D_8F1DEE24 = D_8F1DEE1C + D_8F1DEE20;
     D_8F1DEE44 = 0;
     *(s32 *)D_8F1DEE48 = 0;
-    D_8F1DEE4C = func_8004B888(D_8F1DEE24);
+    D_8F1DEE4C = SpeciesModel_GetScale(D_8F1DEE24);
     D_8F1DEE50 = D_800948DC;
     D_8F1DEE60 = 0;
     D_8F1DEE5C = 0;
@@ -521,7 +521,7 @@ void func_8F100E78(void) {
     func_8003F2C4((s32)D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
     func_8003F3BC(&D_8F1DECA8, D_8F1DEE38);
     if (D_8F1DEE24 != 0) {
-        D_8F1DEE4C = func_8004B888(D_8F1DEE24);
+        D_8F1DEE4C = SpeciesModel_GetScale(D_8F1DEE24);
     } else {
         D_8F1DEE4C = 10.0f;
     }
@@ -606,7 +606,7 @@ void func_8F101318(void) {
     Font_EnableTwoCycleTexturing();
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetPrimColor(0, 0, 0xFF, 0xFF);
-    if (func_8003514C() == 0) {
+    if (Game_GetLanguageMode() == 0) {
         text = D_8F103A6C[D_8F1DEE58];
     } else {
         text = D_8F103A9C[D_8F1DEE58];
@@ -628,7 +628,7 @@ void func_8F101318(void) {
             if ((D_8F1DECEC != NULL) && (*D_8F1DECEC & 8)) {
                 Font_EnableTwoCycleTexturing();
                 Font_SetPrimColor(0, 0xFF, 0xFF, 0xFF);
-                if (func_8003514C() == 0) {
+                if (Game_GetLanguageMode() == 0) {
                     text = D_8F103CC8;
                 } else {
                     text = D_8F103CD8;
@@ -640,32 +640,32 @@ void func_8F101318(void) {
             Font_Printf(0x14, 0x32, D_8F103CE4, D_8F1DEE2C);
         }
         if (D_8F103988 == -1) {
-            if (func_8003514C() == 0) {
+            if (Game_GetLanguageMode() == 0) {
                 text = D_8F103CF0;
             } else {
                 text = D_8F103D04;
             }
             Font_Printf(0x14, 0x4E, text);
-            if (func_8003514C() == 0) {
+            if (Game_GetLanguageMode() == 0) {
                 text = D_8F103D14;
             } else {
                 text = D_8F103D28;
             }
             Font_Printf(0x14, 0x5C, text);
-            if (func_8003514C() == 0) {
+            if (Game_GetLanguageMode() == 0) {
                 text = D_8F103D38;
             } else {
                 text = D_8F103D48;
             }
             Font_Printf(0x14, 0x6A, text);
-            if (func_8003514C() == 0) {
+            if (Game_GetLanguageMode() == 0) {
                 text = D_8F103D5C;
             } else {
                 text = "<TEX,8> With";
             }
             Font_Printf(0x14, 0x78, text);
         } else {
-            if (func_8003514C() == 0) {
+            if (Game_GetLanguageMode() == 0) {
                 text = "<TEX,0> こまおくり";
             } else {
                 text = "<TEX,0> Slow-Motion";
@@ -684,7 +684,7 @@ void func_8F101318(void) {
     case 3:
         text = SpeciesModel_GetName(D_8F1039A4);
         if (text == NULL) {
-            if (func_8003514C() == 0) {
+            if (Game_GetLanguageMode() == 0) {
                 text = D_8F10398C;
             } else {
                 text = D_8F103998;
@@ -693,7 +693,7 @@ void func_8F101318(void) {
         Font_Printf(0x14, 0x32, "Sum %d : %s : %dK", D_8F1039A4, text, (u32)(D_8F1039B0 + 0x3FF) >> 0xA);
         text = SpeciesModel_GetName(D_8F1039B4);
         if (text == NULL) {
-            if (func_8003514C() == 0) {
+            if (Game_GetLanguageMode() == 0) {
                 text = D_8F10398C;
             } else {
                 text = D_8F103998;
@@ -702,7 +702,7 @@ void func_8F101318(void) {
         Font_Printf(0x14, 0x46, "Model %d : %s : %dK", D_8F1039B4, text, (u32)(D_8F1039BC + 0x3FF) >> 0xA);
         text = SpeciesModel_GetName(D_8F1039B8);
         if (text == NULL) {
-            if (func_8003514C() == 0) {
+            if (Game_GetLanguageMode() == 0) {
                 text = D_8F10398C;
             } else {
                 text = D_8F103998;
@@ -714,19 +714,19 @@ void func_8F101318(void) {
         Font_Printf(0x14, 0x32, "%3d", *(s16 *)D_8F1DEE48 >> 6);
         Font_Printf(0x14, 0x40, "MIN %3d", hpCur);
         Font_Printf(0x14, 0x4E, "MAX %3d", hpMax);
-        if (func_8003514C() == 0) {
+        if (Game_GetLanguageMode() == 0) {
             text = "<TEX,3>さいしょうちのセット";
         } else {
             text = "<TEX,3>Set MIN";
         }
         Font_Printf(0x14, 0x5C, text);
-        if (func_8003514C() == 0) {
+        if (Game_GetLanguageMode() == 0) {
             text = "<TEX,5>さいだいちのセット";
         } else {
             text = "<TEX,5>Set MAX";
         }
         Font_Printf(0x14, 0x6A, text);
-        if (func_8003514C() == 0) {
+        if (Game_GetLanguageMode() == 0) {
             text = "<TEX,0>レアポケモンのいろをセット";
         } else {
             text = "<TEX,0>Set Rare Pokemon Color";
@@ -756,20 +756,20 @@ void func_8F101318(void) {
                 i++;
             } while (i != 2);
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-            if (func_8003514C() == 0) {
+            if (Game_GetLanguageMode() == 0) {
                 text = "<TEX,3>X-Zのきりかえ";
             } else {
                 text = "<TEX,3>Change X-Z";
             }
             Font_Printf(0x1E, 0x4E, text);
-            if (func_8003514C() == 0) {
+            if (Game_GetLanguageMode() == 0) {
                 text = "<TEX,0>ぜんデータをロムにかきこむ";
             } else {
                 text = "<TEX,0>Write All Data to ROM";
             }
             Font_Printf(0x1E, 0x5C, text);
         } else {
-            if (func_8003514C() == 0) {
+            if (Game_GetLanguageMode() == 0) {
                 text = "ちょうせいできません";
             } else {
                 text = "Can not Control";
@@ -802,7 +802,7 @@ void func_8F101318(void) {
     } else {
         Font_Printf(0x1E, 0xCC, "Sum %3dK/%3dK", (u32)(total + 0x3FF) >> 0xA, (u32)D_8F1DECA0->unk20 >> 0xA);
     }
-    if (func_8003514C() == 0) {
+    if (Game_GetLanguageMode() == 0) {
         text = "<TEX,7>メッセージのオンオフ";
     } else {
         text = "<TEX,7>Message ON/OFF";
@@ -1100,7 +1100,7 @@ void func_8F102708(void) {
 void func_8F1027F8(void) {
     s32 temp_v0;
 
-    temp_v0 = func_800356CC(9);
+    temp_v0 = RomTable_GetArchiveAddress(9);
     Dma_CopyChunks((s32 *)D_8F1DEE68, temp_v0, temp_v0 + 0x408);
 }
 
@@ -1323,13 +1323,13 @@ s32 func_8F102D98(void) {
 
 
 extern s32 func_8F100220(s32);
-extern void func_8004BE50(void);
+extern void SpeciesModel_CopyTableFromRom(void);
 s32 func_8F102F58(void) {
     s32 var_v1;
 
     var_v1 = func_8F100220(1);
     if (var_v1 == 1) {
-        func_8004BE50();
+        SpeciesModel_CopyTableFromRom();
     }
     return var_v1;
 }
@@ -1343,7 +1343,7 @@ s32 func_8F102F94(void) {
 }
 
 
-extern f32 func_8004B888(s32);
+extern f32 SpeciesModel_GetScale(s32);
 extern s32 PokeIcon_WaitFrameLoad(s32);
 extern s32 PokeIcon_PollFrameLoad(s32);
 extern void func_8F100D58(s32, void *);
@@ -1378,7 +1378,7 @@ void func_8F102FB4(s32 arg0, s32 arg1) {
             func_8003F2C4(D_8F1DECA0, &D_8F1DECA8, z);
             func_8003F3BC(&D_8F1DECA8, D_8F1DEE38);
             if (D_8F1DEE24 != 0) {
-                D_8F1DEE4C = func_8004B888(D_8F1DEE24);
+                D_8F1DEE4C = SpeciesModel_GetScale(D_8F1DEE24);
             } else {
                 D_8F1DEE4C = 10.0f;
             }

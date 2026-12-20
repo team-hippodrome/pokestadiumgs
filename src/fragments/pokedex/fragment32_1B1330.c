@@ -311,7 +311,7 @@ extern void func_8830700C();
 extern void func_88307DA4();
 extern s32 func_88307F28();
 extern void func_88305CA8();
-extern s32 func_80043064(void *);
+extern s32 ModelPreview_PollModelLoad(void *);
 extern void func_880020CC();
 
 
@@ -443,7 +443,7 @@ void func_88300B48(void) {
                 goto end;
             }
             Audio_PlayCue(0x47);
-            func_80043064(D_88308DF0);
+            ModelPreview_PollModelLoad(D_88308DF0);
             func_88300020(D_88308DE8, D_88308DF0);
             func_8830032C(1);
             func_883004E4(MSTW(0) >= 4 ? 0 : 1, 1, 1, 1);
@@ -666,7 +666,7 @@ extern s32 D_88308968;
 
 extern s32 func_8830609C(void);
 extern void func_800088DC();
-extern s32 func_80043064(void *);
+extern s32 ModelPreview_PollModelLoad(void *);
 extern s32 ModelPreview_Render(void *);
 extern void func_886013BC(s32, s32);
 extern void func_88005390();
@@ -674,14 +674,14 @@ extern s32 func_8800005C(void);
 extern void func_88000C2C(u16, s16, s16, s16, s16, u16, s16, s16, s16, s16);
 extern void func_88307938();
 extern void Texture_LoadBlock();
-extern s32 func_8004D27C(void *, s32, s32);
+extern s32 Texture_LoadMultiBlock(void *, s32, s32);
 extern void func_80006F70();
 extern void func_88002BA0(u8, u8, u8);
 extern void func_88308530(s32, s32, s32);
 extern u8 func_886000C8(u16);
 extern void Font_ResetDrawState(void);
 extern void func_88000EC0(void *, s16, s32);
-extern void func_80049628(s32, s32, s32);
+extern void Font_DrawChar(s32, s32, s32);
 extern void Font_SetLineHeight(s32);
 extern s32 func_8004C594(s32, s32);
 extern void * Text_FormatString(void *, s32, s32, s32);
@@ -736,7 +736,7 @@ void func_88301C00(s32 arg0) {
         s6 = 0; goto L_tail;
     }
 
-    w = func_80043064(D_88308DF0);
+    w = ModelPreview_PollModelLoad(D_88308DF0);
     if (w > 0) {
         D_88308DFA = w; func_88600C38(D_88308DFA, 0);
         if (D_88308930 == 0 && *(s32 *)((u8 *)0 + (u32)D_88601890) >= 4) {
@@ -804,7 +804,7 @@ void func_88301C00(s32 arg0) {
             sPad = D_88308DFE;
             break;
         }
-        Texture_LoadBlock(D_8800ECFC); func_8004D27C(D_8800ED04, 0x20, 1); func_88000C2C((u16)u0, 0x150, 0x2F, 0x160, 0x2F, sPad, 0x160, 0x11A, 0x172, 0x11A);
+        Texture_LoadBlock(D_8800ECFC); Texture_LoadMultiBlock(D_8800ED04, 0x20, 1); func_88000C2C((u16)u0, 0x150, 0x2F, 0x160, 0x2F, sPad, 0x160, 0x11A, 0x172, 0x11A);
     }
     GW(0xE200001C, 0xF0A4000);
     if (D_88308E0B != 0) {
@@ -949,7 +949,7 @@ void func_88301C00(s32 arg0) {
                     }
                     func_88000EC0(buf218, (s16)u0, 1); s2 = 0x153;
                     for (s7 = 2; s7 >= 0; s7--, s2 += 0xD) {
-                        func_80049628(s2, s4, buf218[s7] + 0x30);
+                        Font_DrawChar(s2, s4, buf218[s7] + 0x30);
                     }
                 }
                 s6 = 0;
@@ -1103,7 +1103,7 @@ void func_88301C00(s32 arg0) {
     }
     case 3: {
         fp = Envelope_Advance(D_88308E18); GW(0xDE000000, (u32)D_80094E38);
-        Texture_LoadBlock(D_8830893C); func_8004D27C(D_88308940, 0x100, 1);
+        Texture_LoadBlock(D_8830893C); Texture_LoadMultiBlock(D_88308940, 0x100, 1);
         func_8830765C(D_8830893C, D_88308940, 0x185, 0x59, 0x1E); func_8830765C(D_8830893C, D_88308940, 0x185, 0x91, 0x1E);
         for (s6 = 0; s6 < 2; s6++) {
             s32 dl;
@@ -1399,8 +1399,8 @@ M2C_UNK Audio_InitializeBufferMemory(M2C_UNK *);    /* extern */
 u8 *ModelPreview_Create(s32, M2C_UNK, M2C_UNK);     /* extern */
 s32 Util_Malloc(M2C_UNK);                           /* extern */
 M2C_UNK _bcopy(u8 *, M2C_UNK *, M2C_UNK);           /* extern */
-M2C_UNK func_80042D74(void *, M2C_UNK *);           /* extern */
-M2C_UNK func_80042FE4(u8 *, u16);                   /* extern */
+M2C_UNK ModelPreview_SetBackgroundCallback(void *, M2C_UNK *);           /* extern */
+M2C_UNK ModelPreview_SelectSpeciesNoLoad(u8 *, u16);                   /* extern */
 M2C_UNK func_8004C948(M2C_UNK);                     /* extern */
 s32 ResourceManager_LoadImage(M2C_UNK);                         /* extern */
 s32 func_8800005C();                                /* extern */
@@ -1506,13 +1506,13 @@ void func_883051E4(s32 arg0, s32 arg1) {
     } else {
         func_88600CC8(*D_88308DF8);
     }
-    func_80042D74(D_88308DF0, &func_886014D8);
-    func_80042D74(D_88308DE8, &func_88005714);
+    ModelPreview_SetBackgroundCallback(D_88308DF0, &func_886014D8);
+    ModelPreview_SetBackgroundCallback(D_88308DE8, &func_88005714);
     if (arg0 == 0) {
         ModelPreview_SetSpecies(D_88308DF0, (s32) *D_88308DF8);
         M2C_FIELD(M2C_FIELD(D_88308DF0, void **, 0x1C), s32 *, 0x4C) = 0;
     } else {
-        func_80042FE4(D_88308DE8, *D_88308DF8);
+        ModelPreview_SelectSpeciesNoLoad(D_88308DE8, *D_88308DF8);
         func_88600074(D_88308DE8);
         M2C_FIELD(M2C_FIELD(D_88308DE8, void **, 0x1C), s32 *, 0x4C) = 0;
     }

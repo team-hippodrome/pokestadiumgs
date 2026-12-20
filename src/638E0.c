@@ -76,7 +76,9 @@ u8 Move_GetMaxPp(u8 arg0, u8 arg1) {
     return 0;
 }
 
-u8 func_80062F2C(u8 arg0) { extern u8 D_8009782F[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009782F[arg0 * 6]; return 0; }
+/* Returns byte 5 of move arg0's 6-byte move data entry (effect, power, type, accuracy, PP, effect chance), the
+ * secondary effect chance, or 0 for ids outside 1-251. The battle engine compares a random byte against it. */
+u8 Move_GetEffectChance(u8 arg0) { extern u8 D_8009782F[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009782F[arg0 * 6]; return 0; }
 
 /*
  * For arg0 in 1-0x39, returns D_80097E13[arg0]; otherwise returns 0. Callers look up entries through
@@ -122,7 +124,7 @@ u8 func_80063014(u8 arg0) { extern u8 D_80097E4F[]; if (arg0 > 0 && arg0 < 0x38)
 /*
  * Reverse lookup: for arg0 in 1-0xA5, scans index i = 1 to 0x37 and returns the first i with
  * func_80063014(i) == arg0; returns 0 if none matches or arg0 is out of range.
- * Called by func_80063EE4 and func_80063F18 (//@src/641E0.c) and func_82F00B28 (//@src/fragments/move_relearner_select/fragment8_code.c).
+ * Called by func_80063EE4 and Pokemon_CanLearnMoveByGen1Machine (//@src/641E0.c) and func_82F00B28 (//@src/fragments/move_relearner_select/fragment8_code.c).
  */
 s32 func_80063044(u8 arg0) {
     s32 temp_a0;

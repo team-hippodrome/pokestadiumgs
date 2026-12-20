@@ -592,7 +592,7 @@ void func_829022E8(s32 arg0) {
     case 3: {
         func_829011D0();
         if (D_82918868[0x32] == ((u8 *)&((Record *)D_82911C60)[(u8)arg0])[0x11]) {
-            func_80025ACC(*(s32 *)((u8 *)&((Record *)D_82911C60)[(u8)arg0] + 4));
+            Audio_StopCommandPreset(*(s32 *)((u8 *)&((Record *)D_82911C60)[(u8)arg0] + 4));
             if (D_829188EC == 0) {
                 *(u16 *)(D_829177F0 + 0x106A) = 5;
             } else {

@@ -17,7 +17,7 @@ extern s32 D_880068B8;
  * an s16 at +2 and byte +4, and fragment42_code.c writes the same three fields. */
 extern s8 D_88006868;
 
-/* Text handle passed to Font_DrawString, pointer, and handles passed to func_8004D27C and friends. */
+/* Text handle passed to Font_DrawString, pointer, and handles passed to Texture_LoadMultiBlock and friends. */
 extern u8 *D_8800687C;
 extern void *D_8800EF54; // alias of D_8800EF50.data (offset +0x04 of F29Callbacks)
 extern u8 *D_8800ECC0;
@@ -59,7 +59,7 @@ extern s16 D_8800EF42;
 extern s16 D_8800EF44;
 
 /* Window-handle pointers fragment 30 stores (assigned from ResourceManager_GetTexture, passed to
- * Texture_LoadBlock/func_8004D27C in fragments 31/32). */
+ * Texture_LoadBlock/Texture_LoadMultiBlock in fragments 31/32). */
 extern u8 *D_8800ECFC;
 extern u8 *D_8800ED04;
 

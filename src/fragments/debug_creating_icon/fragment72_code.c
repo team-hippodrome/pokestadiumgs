@@ -25,7 +25,7 @@
 static Fragment72State sState;
 
 extern void *ModelPreview_Create();
-extern s32 func_80042D54(u8 *arg0, u16 arg1);
+extern s32 ModelPreview_SetClearColor(u8 *arg0, u16 arg1);
 extern s32 ModelPreview_SetSpecies(void *state, s32 species);
 
 // D_8F4020C0 is the base of an unnamed struct: an s16 at +0x2 and the
@@ -74,7 +74,7 @@ void func_8F400020(void) {
     D_8F4020D0 = 0;
     *(void **)(state + 0xC) = ModelPreview_Create((void *)D_8F4020C8, width, height);
     if (*(s16 *)state == 2) {
-        func_80042D54(*(u16 **)(state + 0xC), 0x7BDF);
+        ModelPreview_SetClearColor(*(u16 **)(state + 0xC), 0x7BDF);
     }
     *(*(u16 **)(state + 0xC)) &= 0xFFFD;
     *(*(u16 **)(state + 0xC)) &= 0xFEFF;
@@ -90,26 +90,26 @@ extern void Dma_CopyChunks(s32, s32, s32);
 void func_8F400198(void) {
     s32 temp_v0;
 
-    temp_v0 = func_800356CC(9);
+    temp_v0 = RomTable_GetArchiveAddress(9);
     Dma_CopyChunks(D_8F4020E4, temp_v0, temp_v0 + 0xBDC);
 }
 
 
 extern s32 ModelPreview_SetSpecies(void *, s32);
 extern s32 SpeciesModel_GetRotation(s32, void *);
-extern f32 func_8004B888(s32);
+extern f32 SpeciesModel_GetScale(s32);
 extern s32 func_8004BA34(s32);
 extern f32 func_8004BAE8(s32, s32);
 extern s16 func_8004BB58(s32, s32);
-extern s32 func_8004BBA8(s32, s32, void *);
+extern s32 IconPose_GetPosition(s32, s32, void *);
 extern s32 func_8004BC6C(s32, s32);
-extern void func_8004BCBC(s32, void *);
+extern void SpeciesModel_SetPosition(s32, void *);
 extern void func_8004BD28(s32, f32);
 extern void func_8004BD78(s32, s16);
-extern void func_8004BE50();
+extern void SpeciesModel_CopyTableFromRom();
 extern void func_8004BE84(s32, s32, f32);
 extern void func_8004BEEC(s32, s32, s16);
-extern void func_8004BF3C(s32, s32, void *);
+extern void IconPose_SetPosition(s32, s32, void *);
 extern void func_8004BFC4(s32, s32, s16);
 
 
@@ -192,7 +192,7 @@ void func_8F4001CC(void)
     case 1:
       if (D_8F4020E4 != 0)
     {
-      func_8004BBA8(D_8F4020E4, D_8F4020C2, vec);
+      IconPose_GetPosition(D_8F4020E4, D_8F4020C2, vec);
       if ((*((u16 *) (((u8 *) D_80087200) + 6))) & 0x200)
       {
         vec[0] -= 1.0f;
@@ -201,7 +201,7 @@ void func_8F4001CC(void)
       {
         vec[0] += 1.0f;
       }
-      func_8004BF3C(D_8F4020E4, D_8F4020C2, vec);
+      IconPose_SetPosition(D_8F4020E4, D_8F4020C2, vec);
       return;
     }
       SpeciesModel_GetRotation(D_8F4020C2, vec);
@@ -213,13 +213,13 @@ void func_8F4001CC(void)
     {
       vec[0] += 1.0f;
     }
-      func_8004BCBC(D_8F4020C2, vec);
+      SpeciesModel_SetPosition(D_8F4020C2, vec);
       return;
 
     case 2:
       if (D_8F4020E4 != 0)
     {
-      func_8004BBA8(D_8F4020E4, D_8F4020C2, vec);
+      IconPose_GetPosition(D_8F4020E4, D_8F4020C2, vec);
       if ((*((u16 *) (((u8 *) D_80087200) + 6))) & 0x200)
       {
         vec[1] -= 1.0f;
@@ -228,7 +228,7 @@ void func_8F4001CC(void)
       {
         vec[1] += 1.0f;
       }
-      func_8004BF3C(D_8F4020E4, D_8F4020C2, vec);
+      IconPose_SetPosition(D_8F4020E4, D_8F4020C2, vec);
       return;
     }
       SpeciesModel_GetRotation(D_8F4020C2, vec);
@@ -240,13 +240,13 @@ void func_8F4001CC(void)
     {
       vec[1] += 1.0f;
     }
-      func_8004BCBC(D_8F4020C2, vec);
+      SpeciesModel_SetPosition(D_8F4020C2, vec);
       return;
 
     case 3:
       if (D_8F4020E4 != 0)
     {
-      func_8004BBA8(D_8F4020E4, D_8F4020C2, vec);
+      IconPose_GetPosition(D_8F4020E4, D_8F4020C2, vec);
       if ((*((u16 *) (((u8 *) D_80087200) + 6))) & 0x200)
       {
         vec[2] -= 1.0f;
@@ -255,7 +255,7 @@ void func_8F4001CC(void)
       {
         vec[2] += 1.0f;
       }
-      func_8004BF3C(D_8F4020E4, D_8F4020C2, vec);
+      IconPose_SetPosition(D_8F4020E4, D_8F4020C2, vec);
       return;
     }
       SpeciesModel_GetRotation(D_8F4020C2, vec);
@@ -267,7 +267,7 @@ void func_8F4001CC(void)
     {
       vec[2] += 1.0f;
     }
-      func_8004BCBC(D_8F4020C2, vec);
+      SpeciesModel_SetPosition(D_8F4020C2, vec);
       return;
 
     case 4:
@@ -303,7 +303,7 @@ void func_8F4001CC(void)
       func_8004BE84(D_8F4020E4, D_8F4020C2, fvalue);
       return;
     }
-      fvalue = func_8004B888(D_8F4020C2);
+      fvalue = SpeciesModel_GetScale(D_8F4020C2);
       if ((*((u16 *) (((u8 *) D_80087200) + 0xC))) & 0x200)
     {
       fvalue = fvalue - 1.0f;
@@ -361,8 +361,8 @@ void func_8F4001CC(void)
       }
       /* Retail keeps the tested value in a0 across the beqz and reuses it as the
          outgoing argument here, so the call carries D_8F4020E4 even though
-         func_8004BE50 (src/4C2E0.c) ignores arguments. */
-      func_8004BE50(D_8F4020E4);
+         SpeciesModel_CopyTableFromRom (src/4C2E0.c) ignores arguments. */
+      SpeciesModel_CopyTableFromRom(D_8F4020E4);
     }
       break;
 
@@ -444,14 +444,14 @@ void func_8F400B88(u16* dest, u16* image) {
 void func_8F400C08(s32 arg0, s32 arg1) {
     s32 temp_a1;
 
-    temp_a1 = func_800356CC(4) + (arg0 * 0xC80);
+    temp_a1 = RomTable_GetArchiveAddress(4) + (arg0 * 0xC80);
     Dma_CopyChunks(arg1, temp_a1, temp_a1 + 0xC80);
 }
 
 /* mkdraft:func_8F400C58 begin */
 extern void PokeIcon_SetSlotSpecies(void* arg0, void* arg1, s32 arg2);
 extern s32 PokeIcon_GetImage();
-extern s32 func_80044144();
+extern s32 PokeIcon_IsListIdle();
 extern void func_80044250(s8 value);
 
 
@@ -481,7 +481,7 @@ void func_8F400C58(void) {
         *timer_ptr = 0;
         break;
     case 1:
-        if (func_80044144(*base_ptr) != 0) {
+        if (PokeIcon_IsListIdle(*base_ptr) != 0) {
             *timer_ptr += 1;
             if (*timer_ptr >= 2) {
                 *state_ptr = 2;
@@ -710,7 +710,7 @@ void func_8F401828(void) {
 /* mkdraft:func_8F401828 end */
 
 extern void func_800088DC(void);
-extern void func_80043E70(s32, s32);
+extern void PokeIcon_UpdateListLoads(s32, s32);
 extern void func_8F400EE0(s32, s32);
 
 // Per-frame draw callback; arg0 1/2/3 selects the mode-specific setup.
@@ -724,7 +724,7 @@ void func_8F401918(s32 arg0) {
     sp18 = 0;
     state = (u8 *)&D_8F4020C0;
     if (*(void **)(state + 0x10) != NULL) {
-        func_80043E70((s32)*(void **)(state + 0x10), 1);
+        PokeIcon_UpdateListLoads((s32)*(void **)(state + 0x10), 1);
     }
     func_800088DC();
     if (*(s16 *)(state + 4) != 0) {
@@ -886,14 +886,14 @@ s32 func_8F401C30(s32 arg0) {
 /* mkdraft:func_8F401C30 end */
 
 /* mkdraft:func_8F401D88 begin */
-extern s32 func_80043064();
+extern s32 ModelPreview_PollModelLoad();
 extern s32 ModelPreview_Render(s32 arg0);
 extern s32 SpeciesModel_GetRotation(s32, void *);
-extern f32 func_8004B888(s32);
+extern f32 SpeciesModel_GetScale(s32);
 extern s32 func_8004BA34(s32);
 extern f32 func_8004BAE8(s32, s32);
 extern s16 func_8004BB58(s32, s32);
-extern s32 func_8004BBA8(s32, s32, void *);
+extern s32 IconPose_GetPosition(s32, s32, void *);
 extern s32 func_8004BC6C(s32, s32);
 
 
@@ -911,16 +911,16 @@ void func_8F401D88(void) {
     do {
         Game_ReadInputs();
         if (*pcc != 0) {
-            if (func_80043064(*pcc) != 0) {
+            if (ModelPreview_PollModelLoad(*pcc) != 0) {
                 *(s16 *)(*(u8 **)(*pcc + 0x1C) + 0x1E) = 0;
             }
             if (*pe4 != 0) {
                 *(f32 *)(*pcc + 0x10) = func_8004BAE8(*pe4, *pc2);
                 *(s16 *)(*(u8 **)(*pcc + 0x1C) + 0x20) = func_8004BB58(*pe4, *pc2);
-                func_8004BBA8(*pe4, *pc2, *(u8 **)(*pcc + 0x1C) + 0x24);
+                IconPose_GetPosition(*pe4, *pc2, *(u8 **)(*pcc + 0x1C) + 0x24);
                 ModelAnim_SetFrame(*(u8 **)(*pcc + 0x1C), (s16)func_8004BC6C(*pe4, *pc2));
             } else {
-                *(f32 *)(*pcc + 0x10) = func_8004B888(*pc2);
+                *(f32 *)(*pcc + 0x10) = SpeciesModel_GetScale(*pc2);
                 SpeciesModel_GetRotation(*pc2, *(u8 **)(*pcc + 0x1C) + 0x24);
                 if (*pf8 != 0) {
                     ModelAnim_SetFrame(*(u8 **)(*pcc + 0x1C), (s16)func_8004BA34(*pc2));

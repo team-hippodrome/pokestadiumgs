@@ -81,7 +81,7 @@ void func_82F001CC(u8 *arg0, u8 *arg1, s32 arg2) {
     tmp += 0;
     moveCount = 0;
     if (arg1[0] > 0) {
-        p = (u8 *)func_80064800(arg1[0]);
+        p = (u8 *)Pokemon_GetLearnset(arg1[0]);
         if (p != 0) {
             version = arg2;
             i = 0;
@@ -395,7 +395,7 @@ extern s32 func_80064474(u8, u16);
 // Returns the gender-symbol string shown after a Pokemon's name. func_80064474
 // returns 0 (genderless), 1 or 2 from the species byte at +0x0 and the word at
 // +0x16. Species 29 and 32 (Nidoran) get the empty string D_82F031CC while the
-// name at +0x34 still equals the species name from func_800647C8.
+// name at +0x34 still equals the species name from Pokemon_GetSpeciesName.
 //@src/641E0.c
 u8 *func_82F00C2C(u8 *pokemon) {
     u8 gender;
@@ -404,7 +404,7 @@ u8 *func_82F00C2C(u8 *pokemon) {
     gender = func_80064474(pokemon[0], *(u16 *)(pokemon + 0x16));
     species = pokemon[0];
     if (((species == NIDORAN_FEMALE) || (species == NIDORAN_MALE)) &&
-        (HAL_Strcmp((s8 *)(pokemon + 0x34), (s8 *)func_800647C8(pokemon[0])) == 0)) {
+        (HAL_Strcmp((s8 *)(pokemon + 0x34), (s8 *)Pokemon_GetSpeciesName(pokemon[0])) == 0)) {
         return D_82F031CC;
     }
     switch (gender) {

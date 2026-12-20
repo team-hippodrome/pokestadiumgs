@@ -17,7 +17,7 @@ void Ui_DrawGradientPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 void Ui_DrawBorderedPanelStyleB(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4);
 void Ui_DrawSelectionCorners(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6, s32 arg7);
 void Ui_DrawGoldCorners(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_8004B35C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4);
+void Ui_DrawMirroredTextureFrame(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4);
 
 
 void Ui_DrawTextureMarker(s32 arg0, s32 arg1);

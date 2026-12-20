@@ -8,13 +8,15 @@ extern void _bzero(void *, s32);
 extern void _bzero(void *, s32);
 
 
-s32 func_80071CD0(s32 arg0, s32 arg1) {
+/* Returns bit arg1 of the byte array at arg0, MSB-first within each byte (nonzero when set). func_80071D14 is the
+ * writing counterpart; the rules' species bitmap at +0x14 is read with it. */
+s32 BitArray_Test(s32 arg0, s32 arg1) {
     return *((u8 *)arg0 + (arg1 / 8)) & (1 << (7 - (arg1 % 8)));
 }
 
 // Sets or clears one bit of a byte-backed bit array: bit arg1 of the array
 // based at arg0, MSB-first within each byte. arg2 != 0 sets the bit, arg2 == 0
-// clears it. The read-only twin of this operation is func_80071CD0 directly
+// clears it. The read-only twin of this operation is BitArray_Test directly
 // above in this file (same (u8 *)arg0 + arg1/8 addressing, same
 // 1 << (7 - arg1 % 8) mask).
 //
@@ -61,7 +63,7 @@ void func_80071D98(u8 *arg0, s32 arg1) {
 /* mkdraft:func_80071DD8 begin */
 
 /*
- * Loops over indices 0-0xFF, calling SpeciesModel_GetName(i + 1) and func_80071CD0(arg0, i). The loop body keeps only these calls
+ * Loops over indices 0-0xFF, calling SpeciesModel_GetName(i + 1) and BitArray_Test(arg0, i). The loop body keeps only these calls
  * and empty if statements marked FAKE. No caller found in code or data statically.
  */
 void func_80071DD8(s32 arg0) {
@@ -74,7 +76,7 @@ void func_80071DD8(s32 arg0) {
         name = SpeciesModel_GetName(i + 1);
         if (bit == name) {
         }
-        bit = func_80071CD0(arg0, i);
+        bit = BitArray_Test(arg0, i);
         if (arg0) {} // FAKE: the two empty uses of arg0 give it $s2.
         if (name == bit) {
         }

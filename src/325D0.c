@@ -100,9 +100,9 @@ void GbAudio_InitSynth(s32 arg0, void *arg1)
 
 /* mkdraft:GbAudio_RenderBuffer begin */
 
-s16 func_80031F00();                                /* extern */
+s16 GbAudio_RenderPulse1();                                /* extern */
 s16 GbAudio_RenderNoise();                                /* extern */
-void func_80031E6C(u16);                            /* extern */
+void GbAudio_ApplyQueuedWrites(u16);                            /* extern */
 
 
 /* Renders `arg1` stereo samples of the emulated Game Boy APU (two square, wave
@@ -131,7 +131,7 @@ s32 GbAudio_RenderBuffer(s16 *arg0, s32 arg1) {
     if (arg1 != 0) {
         do {
             if (var_fs0 <= (f32) (u32) var_s1) {
-                func_80031E6C(var_s2);
+                GbAudio_ApplyQueuedWrites(var_s2);
             }
             if (D_800D2760.unk2C & 0x80) {
                 if (D_800D2760.unk29 != 0) {
@@ -139,7 +139,7 @@ s32 GbAudio_RenderBuffer(s16 *arg0, s32 arg1) {
                     D_800D2B18 = D_800D2760.unk28 & 7;
                     D_800D2B19 = (s8) ((s32) (D_800D2760.unk28 & 0x70) >> 4);
                 }
-                sp4C[0] = func_80031F00();
+                sp4C[0] = GbAudio_RenderPulse1();
                 sp4C[1] = GbAudio_RenderPulse2();
                 temp_v0 = GbAudio_RenderNoise();
                 sp4C[3] = temp_v0;
@@ -175,7 +175,10 @@ s32 GbAudio_RenderBuffer(s16 *arg0, s32 arg1) {
 }
 /* mkdraft:GbAudio_RenderBuffer end */
 
-void func_80031E6C(u16 arg0) {
+/* Applies the queued Game Boy register writes from sGbRegQueue head D_800D2AE0 while an entry's limit is >= arg0:
+ * stores the value through the entry's register pointer and sets the register's dirty byte. Called once per output sample
+ * by GbAudio_RenderBuffer. Same as Stadium 1's GbAudio_ApplyQueuedWrites. */
+void GbAudio_ApplyQueuedWrites(u16 arg0) {
     while (sGbRegQueue[D_800D2AE0].limit >= arg0) {
         sGbRegQueue[D_800D2AE0].ptr[0] = sGbRegQueue[D_800D2AE0].value;
         sGbRegQueue[D_800D2AE0].ptr[1] = 1;
@@ -189,7 +192,10 @@ void func_80031E6C(u16 arg0) {
 #define GB_REG(n) (((u8 *)&D_800D2760)[(n) * 2])
 #define GB_DIRTY(n) (((u8 *)&D_800D2760)[(n) * 2 + 1])
 
-s16 func_80031F00(void) {
+/* Renders one sample of Game Boy sound channel 1 (pulse): recomputes the period from NR13/NR14 and the duty
+ * tick split from NR11 bits 6-7 when the registers are dirty, then steps D_800D26B0. Sibling of GbAudio_RenderPulse2;
+ * GbAudio_RenderBuffer mixes it. */
+s16 GbAudio_RenderPulse1(void) {
     u32 i;
     s32 changed;
     s32 freqChanged;

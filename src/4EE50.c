@@ -4,7 +4,9 @@
 
 
 // Appends child to parent's circular child list.
-void func_8004E250(void *arg0, void *arg1) {
+/* Appends UI node `arg1` to the end of parent `arg0`'s circular child list (first child at +0x18,
+ * next/prev at +0x10/+0x14). Stadium 1 twin: GraphNode_AppendChild. */
+void UiTree_AppendChild(void *arg0, void *arg1) {
     unk_func_8004E250 *parent = (unk_func_8004E250 *)arg0;
     unk_func_8004E250 *node = (unk_func_8004E250 *)arg1;
     unk_func_8004E250 *temp_v0;
@@ -27,7 +29,9 @@ void func_8004E250(void *arg0, void *arg1) {
 }
 
 // Initializes the common node header. The node starts active and visible, alone in its sibling list.
-void func_8004E298(s32 arg0, u8 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
+/* Initializes UI node `arg0`: type `arg1`, id `arg2`, rectangle `arg3`-`arg6`, flags 1|2 (active,
+ * visible), alone in its sibling list, no children or callback. */
+void UiTree_InitNode(s32 arg0, u8 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
     typedef struct {
         /* 0x00 */ u8 type;
         /* 0x01 */ u8 flags;
@@ -85,14 +89,16 @@ void UiNode_SetCallback(TargetGraphNode* arg0, TargetGraphCallback arg1, void* a
     }
 }
 
-void func_8004E298(s32, u8, s32, s16, s16, s16, s16);
+void UiTree_InitNode(s32, u8, s32, s16, s16, s16, s16);
 // The node makers allocate from pool when it is given, else initialize the node passed in.
-s32 func_8004E368(s32 arg0, s32 arg1) {
+/* Allocates a 0x24-byte UI node from pool `arg0` (or uses `arg1` when `arg0` is 0) and initializes it
+ * as the type-1 root with id 'ROOT'. Returns the node. */
+s32 UiTree_MakeRootNode(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         arg1 = MainPool_AllocAligned(arg0, 0x24, 4);
     }
     if (arg1 != 0) {
-        func_8004E298(arg1, 1, 0x524F4F54, 0, 0, 0, 0);
+        UiTree_InitNode(arg1, 1, 0x524F4F54, 0, 0, 0, 0);
     }
     return arg1;
 }
@@ -110,7 +116,7 @@ s16 arg6;
         arg1 = MainPool_AllocAligned(arg0, 0x24, 4);
     }
     if (arg1 != 0) {
-        func_8004E298(arg1, 0, arg2, arg3, arg4, arg5, arg6);
+        UiTree_InitNode(arg1, 0, arg2, arg3, arg4, arg5, arg6);
     }
     return arg1;
 }
@@ -160,7 +166,7 @@ s32 *arg21;
         node->unk_3C = *arg19;
         node->unk_40 = *arg20;
         node->unk_44 = *arg21;
-        func_8004E298(arg1, 2, arg2, arg3, arg4, arg5, arg6);
+        UiTree_InitNode(arg1, 2, arg2, arg3, arg4, arg5, arg6);
     }
     return arg1;
 }
@@ -195,7 +201,7 @@ u8 arg12;
         node->unk_2C = -1;
         node->unk_30 = 0xFF;
         node->unk_34 = 0;
-        func_8004E298(arg1, 3, arg2, arg3, arg4, arg5, arg6);
+        UiTree_InitNode(arg1, 3, arg2, arg3, arg4, arg5, arg6);
         if (arg9 & 1) {
             node->unk_00.unk_01 |= 2;
         }
@@ -263,14 +269,16 @@ u16 arg13;
         node->unk_2C = *arg9;
         node->unk_30 = arg12;
         node->unk_32 = arg13;
-        func_8004E298(arg1, 4, arg2, arg3, arg4, arg5, arg6);
+        UiTree_InitNode(arg1, 4, arg2, arg3, arg4, arg5, arg6);
     }
 
     return arg1;
 }
 
 // Links a new node after the last one at the current depth (or under the parent opened by command 1).
-void func_8004E748(s32 arg0) {
+/* Records node `arg0` at the current UI script depth (D_801280A0[D_8012809C]); at depth 0 it becomes the
+ * result root D_80128094 if none, else it is appended as a child of the node opened one level up. */
+void UiScript_AttachNode(s32 arg0) {
     s32 index;
     s32 *entry;
     if (arg0 != 0) {
@@ -282,7 +290,7 @@ void func_8004E748(s32 arg0) {
                 D_80128094 = arg0;
             }
         } else {
-            func_8004E250((void *)(u32)entry[-1], (void *)(u32)arg0);
+            UiTree_AppendChild((void *)(u32)entry[-1], (void *)(u32)arg0);
         }
     }
 }
@@ -290,7 +298,9 @@ void func_8004E748(s32 arg0) {
 extern s32 D_80128098; void func_8004E7AC(void) { D_80128098 = 0; }
 
 // Command 1: the nodes that follow are children of the last node made.
-void func_8004E7B8(void) {
+/* UI script command 1: the nodes that follow become children of the last node made (pushes the depth).
+ * 4-byte command. */
+void UiScript_CmdOpenChildren(void) {
     s32 i = D_8012809C;
     s32 *table = D_801280A0;
     table[i + 1] = table[i];
@@ -300,22 +310,26 @@ void func_8004E7B8(void) {
 
 extern s32 D_80128098;
 // Command 2: back to the parent's level.
-void func_8004E7FC(void) {
+/* UI script command 2: returns to the parent's level (pops the depth). 4-byte command. */
+void UiScript_CmdCloseChildren(void) {
     D_8012809C -= 1;
     D_80128098 += 4;
 }
 
-s32 func_8004E368(s32, s32);
+s32 UiTree_MakeRootNode(s32, s32);
 
 // Command 0xF (0x10 bytes): the root node.
-void func_8004E828(void) {
-    func_8004E748(func_8004E368(D_80128090, 0));
+/* UI script command 0xF (0x10 bytes): makes the root node with UiTree_MakeRootNode and attaches it. */
+void UiScript_CmdRoot(void) {
+    UiScript_AttachNode(UiTree_MakeRootNode(D_80128090, 0));
     D_80128098 += 0x10;
 }
 
 s32 func_8004E3C8();
 // Command 0x10 (0x10 bytes): a group node.
-void func_8004E868(void) {
+/* UI script command 0x10 (0x10 bytes): makes a type-0 group node (func_8004E3C8) with the command's id
+ * and rectangle and attaches it. */
+void UiScript_CmdGroup(void) {
     struct Command {
         u8 pad_00[4];
         s32 value;
@@ -325,14 +339,16 @@ void func_8004E868(void) {
         u16 arg6;
     } *cmd;
     cmd = (struct Command *)(u32)D_80128098;
-    func_8004E748(func_8004E3C8(D_80128090, 0, cmd->value, cmd->arg3, cmd->arg4, cmd->arg5, cmd->arg6));
+    UiScript_AttachNode(func_8004E3C8(D_80128090, 0, cmd->value, cmd->arg3, cmd->arg4, cmd->arg5, cmd->arg6));
     D_80128098 += 0x10;
 }
 
 s32 func_8004E438();
 // Command 0x11 (0x34 bytes): a panel. 0x10 fill rectangle (4 halfwords), 0x18 four corner images (archive and
 // entry halfwords), 0x28 fill color, 0x2C second fill color, 0x30 border color (RGBA).
-void func_8004E8D0(void) {
+/* UI script command 0x11 (0x34 bytes): makes a panel node (func_8004E438) from the command's rectangle,
+ * corner images and colors and attaches it. */
+void UiScript_CmdPanel(void) {
     struct Command {
         u8 pad_00[4]; s32 value; s16 arg3; s16 arg4; u16 arg5; u16 arg6;
         s16 arg7; s16 arg8; s16 arg9; s16 arg10;
@@ -348,13 +364,15 @@ void func_8004E8D0(void) {
     local2 = cmd->local2_value;
     local3 = cmd->local3_value;
     result = func_8004E438(D_80128090, 0, cmd->value, cmd->arg3, cmd->arg4, cmd->arg5, cmd->arg6, cmd->arg7, cmd->arg8, cmd->arg9, cmd->arg10, cmd->arg11, cmd->arg12, cmd->arg13, cmd->arg14, cmd->arg15, cmd->arg16, cmd->arg17, cmd->arg18, &local1, &local2, &local3);
-    func_8004E748(result);
+    UiScript_AttachNode(result);
     D_80128098 += 0x34;
 }
 
 s32 func_8004E52C();
 // Command 0x12 (0x18 bytes): an image. 0x10 archive, 0x12 entry, 0x14 flags, 0x15 tiled, 0x16/0x17 tile grid.
-void func_8004E9C8(void) {
+/* UI script command 0x12 (0x18 bytes): makes an image node (func_8004E52C) from the command's archive,
+ * entry, flags and tile grid and attaches it. */
+void UiScript_CmdImage(void) {
     struct Command {
         u8 pad_00[4];
         s32 value;
@@ -370,7 +388,7 @@ void func_8004E9C8(void) {
         u8 arg12;
     } *cmd;
     cmd = (struct Command *)(u32)D_80128098;
-    func_8004E748(func_8004E52C(D_80128090, 0, cmd->value, cmd->arg3, cmd->arg4, cmd->arg5, cmd->arg6, cmd->arg7, cmd->arg8, cmd->arg9, cmd->arg10, cmd->arg11, cmd->arg12));
+    UiScript_AttachNode(func_8004E52C(D_80128090, 0, cmd->value, cmd->arg3, cmd->arg4, cmd->arg5, cmd->arg6, cmd->arg7, cmd->arg8, cmd->arg9, cmd->arg10, cmd->arg11, cmd->arg12));
     D_80128098 += 0x18;
 }
 
@@ -378,7 +396,9 @@ s32 func_8004E610();
 s32 func_8004EB1C(s32);
 // Command 0x13 (0x24 bytes): a text. 0x10 font size code, 0x14 color, 0x18 second color, 0x1C/0x1D alignment,
 // 0x20 archive, 0x22 entry.
-void func_8004EA60(void) {
+/* UI script command 0x13 (0x24 bytes): makes a text node (func_8004E610) with the font size from
+ * func_8004EB1C, the command's colors, alignment and text entry, and attaches it. */
+void UiScript_CmdText(void) {
     struct Command {
         u8 pad_00[4]; s32 value; s16 arg3; s16 arg4; u16 arg5; u16 arg6;
         s32 shift; s32 local1_value; s32 local2_value; u8 arg10; u8 arg11; u16 pad_1E; u16 arg12; u16 arg13;
@@ -390,7 +410,7 @@ void func_8004EA60(void) {
     local1 = cmd->local1_value;
     local2 = cmd->local2_value;
     shift = func_8004EB1C(cmd->shift);
-    func_8004E748(func_8004E610(D_80128090, 0, cmd->value, cmd->arg3, cmd->arg4, cmd->arg5, cmd->arg6, shift, &local1, &local2, cmd->arg10, cmd->arg11, cmd->arg12, cmd->arg13));
+    UiScript_AttachNode(func_8004E610(D_80128090, 0, cmd->value, cmd->arg3, cmd->arg4, cmd->arg5, cmd->arg6, shift, &local1, &local2, cmd->arg10, cmd->arg11, cmd->arg12, cmd->arg13));
     D_80128098 += 0x24;
 }
 
@@ -398,7 +418,7 @@ void func_8004EA60(void) {
  * Returns value unchanged when value <= 0; otherwise returns 1 << (value + 31). MIPS variable shifts use
  * only the low 5 bits of the count, so for value 1-32 this is 1 << (value - 1) (inferred from the ISA, not
  * checked against a trace).
- * Called by ResourceManager_LoadTextureFile (//@src/4CC20.c) and func_8004EA60 (same file).
+ * Called by ResourceManager_LoadTextureFile (//@src/4CC20.c) and UiScript_CmdText (same file).
  */
 s32 func_8004EB1C(s32 value) { s32 result = value; if (value > 0) result = 1 << (value + 31); return result; }
 

@@ -2432,7 +2432,7 @@ extern s32 ModelLibrary_Load(s32);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 extern s32 func_80040E80(s32, void *);
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
-extern s32 func_8004DFEC(s32, s32, ColorAdjustment);
+extern s32 ModelLibrary_BuildFirstTintedModel(s32, s32, ColorAdjustment);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_87F024CC(void);
 extern void func_87F01870(void *);
@@ -2575,7 +2575,7 @@ M2C_UNK func_86706E34() {
         ModelLibrary_Load(*(s32 *)((u8 *)&D_86728408[i] + 0x98));
         pool = MainPool_AllocState(main_pool_get_available(), 0);
         tint = func_87F0AD50((s32)D_8670FEB0, 8, i);
-        D_8670FEC8[i] = func_8004DFEC(pool, *(s32 *)((u8 *)&D_86728408[i] + 0x98), tint);
+        D_8670FEC8[i] = ModelLibrary_BuildFirstTintedModel(pool, *(s32 *)((u8 *)&D_86728408[i] + 0x98), tint);
         MainPool_FinalizeAllocation(pool);
     }
     ModelRenderer_InitDisplayRoots();

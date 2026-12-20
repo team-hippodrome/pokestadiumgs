@@ -75,7 +75,9 @@ void func_80067454(struct Func800675A0Source *arg0, void *arg1) {
 }
 
 
-void func_800675A0(Func800675A0Dest *arg0, Func800675A0Source *arg1) {
+/* Fills the move relearner scene's argument block arg0 from the selection block arg1 that fragment 8 filled:
+ * bytes 0x246 and 0x245 and the 0x60-byte record of the chosen Pokemon (index 0x244). Called by GymLeaderCastle_RunMoveRelearner. */
+void MoveRelearner_BuildSceneArgs(Func800675A0Dest *arg0, Func800675A0Source *arg1) {
     arg0->value0 = arg1->value246;
     arg0->value2 = arg1->value245;
     arg0->record = arg1->records[arg1->index];
@@ -109,7 +111,7 @@ void GymLeaderCastle_RunMoveRelearner(void *arg0) {
     temp_v1 = sp2C->index;
     if ((temp_v1 >= 0) && (temp_v1 < 6)) {
         sp24 = 1;
-        func_800675A0(sp28, sp2C);
+        MoveRelearner_BuildSceneArgs(sp28, sp2C);
     }
     main_pool_pop_state(0x77617A61);
     if (sp24 != 0) {
@@ -340,7 +342,7 @@ s32 BattleSetup_GetStageForRoom(u16, s32, s32);
 void BattleSetup_SetStage(s32);
 void *BattleSetup_BuildOrderSelectArgs(void);
 s32 BattleSetup_GetStage(void);
-void func_80026938(u16);
+void Audio_SelectStageAudioConfig(u16);
 void func_800355E4(s32);
 void *BattleSetup_BuildBattleArgs(void);
 s32 func_8006C644(void);
@@ -348,7 +350,7 @@ s32 BattleSetup_IsFinalBattle(void);
 void func_8006A328(s32);
 void func_8006A2EC(void);
 void Game_SetState(s32);
-void func_80065D90(s32);
+void StadiumSelect_SetLastDestination(s32);
 
 /* Game state 9: the Gym Leader Castle. Runs the castle screens, team entry,
  * battle prep, battle order select, the battles and the clear scene in a loop
@@ -482,7 +484,7 @@ void Game_State09_GymLeaderCastle(void) {
             break;
         case 6:
             var_s6 = -1;
-            func_80026938(BattleSetup_GetStage());
+            Audio_SelectStageAudioConfig(BattleSetup_GetStage());
             state = 8;
             if (sp2C0 != -1) {
                 Audio_SetModeBlocking(8, sp2C4, BattleSetup_GetBattleIndex() + sp2C0);
@@ -565,7 +567,7 @@ void Game_State09_GymLeaderCastle(void) {
         Game_SetState(1);
     } else {
         Game_SetState(3);
-        func_80065D90(4);
+        StadiumSelect_SetLastDestination(4);
     }
 }
 

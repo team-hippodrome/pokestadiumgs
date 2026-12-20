@@ -254,12 +254,12 @@ void GbSave_ComputeChecksumRange(u8 *arg0, u8 *arg1, u8 *arg2) {
     GbSave_WriteU16LittleEndian(arg2, sum);
 }
 
-extern s32 func_80057294(u8, OSGbpakId *, u8 *);
+extern s32 GbPak_ReadId(u8, OSGbpakId *, u8 *);
 s32 GbSave_IdentifyFormat(s32 arg0) {
     OSGbpakId id;
     u8 status;
     s32 result = 0;
-    if (func_80057294(arg0 & 0xFF, &id, &status) == 0 && id.company_code == 0x3031 && id.country_code != 0) {
+    if (GbPak_ReadId(arg0 & 0xFF, &id, &status) == 0 && id.company_code == 0x3031 && id.country_code != 0) {
         id.game_title[7] = 0;
         if (HAL_Strcmp(id.game_title, (const s8 *)"POKEMON") == 0) {
             if (HAL_Strcmp(id.game_title + 8, (const s8 *)"RED") == 0) result = 1;
@@ -1540,7 +1540,7 @@ s32 GbSave_ScanAllPorts(void) {
 
 extern u16 GbData_ReadU16BE(const u8 *);
 extern s32 GbSave_IsGen1Cartridge(s32 arg0);
-extern void func_80060A84(u8* arg0, s32 arg1);
+extern void GbData_WriteU16BE(u8* arg0, s32 arg1);
 /* For Red/Blue/Yellow saves, sets bit 7 of the current-box byte (SRAM 0x284C, pokered wCurrentBoxNum), the flag those
  * games set once the PC boxes have been initialized. Called by GbSave_LoadBoxData after it resets the box buffers. */
 void GbSave_SetGen1BoxesInitialized(s32 arg0) {
@@ -1550,7 +1550,7 @@ void GbSave_SetGen1BoxesInitialized(s32 arg0) {
         record = (s32)((unk_D_801285D0 *)D_801285D0)[arg0].unk_00;
         value = GbData_ReadU16BE((u8 *)(record + 0x2CC));
         if ((value & 0x8000) == 0) {
-            func_80060A84((u8 *)(record + 0x2CC), value | 0x8000);
+            GbData_WriteU16BE((u8 *)(record + 0x2CC), value | 0x8000);
         }
     }
 }
@@ -1641,7 +1641,7 @@ u8 *GbSave_GetGen2BoxBuffer(s32 index, s32 box) {
     return result;
 }
 
-extern s32 func_80062C24(void *);
+extern s32 GbMail_IsMessageValid(void *);
 extern void GbText_DecodeName10(void *, void *);
 /* Converts the 11-byte Game Boy name arg1 into arg0, or copies the fallback name arg2 if the
  * name is not valid text. */
@@ -1651,7 +1651,7 @@ void GbSave_ImportName(u8 *arg0, const u8 *arg1, const u8 *arg2)
 
     _bcopy(arg1, (s32)buffer, 11);
     buffer[10] = 0x50;
-    if (func_80062C24(buffer) != 0) {
+    if (GbMail_IsMessageValid(buffer) != 0) {
         GbText_DecodeName10((void *)arg0, buffer);
     } else {
         HAL_Strcpy((s8 *)arg0, (s8 *)arg2);
@@ -2238,7 +2238,7 @@ void GbSave_ReadMailboxMail(u8 *dest, s32 port, s32 entry) {
 
     bcopy((((u8 (*)[47])mail)[entry]) + 1069, name, 8);
     name[7] = 0x50;
-    if (func_80062C24(name) == 0) {
+    if (GbMail_IsMessageValid(name) == 0) {
         GbText_EncodeName(name, ((GbSavePortView *)D_80128570)[port].trainer_name);
         bcopy(name, (((u8 (*)[47])mail)[entry]) + 1069, 11);
     }
@@ -2263,7 +2263,7 @@ void GbSave_ReadPartyMail(u8 *dest, s32 port, s32 entry) {
 
     bcopy((((u8 (*)[47])mail)[entry]) + 315, name, 8);
     name[7] = 0x50;
-    if (func_80062C24(name) == 0) {
+    if (GbMail_IsMessageValid(name) == 0) {
         GbText_EncodeName(name, ((GbSavePortView *)D_80128570)[port].trainer_name);
         bcopy(name, (((u8 (*)[47])mail)[entry]) + 315, 11);
     }
@@ -2970,7 +2970,7 @@ s32 GbSave_GetTrainerId(s32 arg0)
 }
 
 extern u8 func_8005D92C(s32 index);
-extern void func_80060A84(u8 *arg0, s32 arg1);
+extern void GbData_WriteU16BE(u8 *arg0, s32 arg1);
 
 /* Writes trainer ID arg1 (big-endian) into the cached save: Gen 1 SRAM 0x2605 (pokered wPlayerID), Gen 2 0x2009
  * (wPlayerID). Called by func_8F8013FC in the debug Pokemon editor (//@src/fragments/debug_pokemon_editor/fragment77_code.c). */
@@ -2978,13 +2978,13 @@ void GbSave_SetTrainerId(s32 arg0, u16 arg1) {
     if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) != 0) {
         switch (func_8005D92C(arg0)) {
             case 1: case 2: case 3: case 4:
-                func_80060A84(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x85, arg1);
+                GbData_WriteU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x85, arg1);
                 break;
             case 5: case 6:
-                func_80060A84(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x9, arg1);
+                GbData_WriteU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x9, arg1);
                 break;
             case 7:
-                func_80060A84(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x9, arg1);
+                GbData_WriteU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x9, arg1);
                 break;
         }
     }
@@ -3143,14 +3143,14 @@ u8 GbSave_GetMysteryGiftPartnerCount(s32 arg0) {
 /* Sets the number of today's Mystery Gift partner IDs (sNumDailyMysteryGiftPartnerIDs, SRAM 0x0BE5). */
 void GbSave_SetMysteryGiftPartnerCount(s32 arg0, u8 arg1) { GbSavePortView *entry = &((GbSavePortView *)D_80128570)[arg0]; if ((entry->flags & 2) != 0) ((unk_func_8005DF98_mail *)entry->unk_68)->unk_5E5 = arg1; }
 
-extern void func_80060A84(u8* arg0, s32 arg1);
+extern void GbData_WriteU16BE(u8* arg0, s32 arg1);
 /* Stores trainer ID `arg2` as today's Mystery Gift partner `arg1` (0-4) at SRAM 0x0BE6, big-endian. */
 void GbSave_SetMysteryGiftPartnerId(s32 arg0, u8 arg1, u16 arg2) {
     GbSavePortView *entry = &((GbSavePortView *)D_80128570)[arg0];
     u8 index = arg1;
     u16 value = arg2;
     if ((entry->flags & 2) != 0 && index < 5) {
-        func_80060A84(entry->unk_68 + index * 2 + 0x5E6, value);
+        GbData_WriteU16BE(entry->unk_68 + index * 2 + 0x5E6, value);
     }
 }
 
@@ -3549,7 +3549,7 @@ void *GbSave_GetBoxName(s32 arg0, s32 arg1, void *arg2) {
     return arg2;
 }
 
-extern void func_80060F38(void *, void *);
+extern void GbText_EncodeBoxName(void *, void *);
 extern u8 func_8005D92C(s32 index);
 s32 GbSave_WriteGen2BoxName(s32 port, s32 box, void *text) {
     s32 result = 0;
@@ -3560,11 +3560,11 @@ s32 GbSave_WriteGen2BoxName(s32 port, s32 box, void *text) {
     switch ((u32)func_8005D92C(port)) {
     case 5:
     case 6:
-        func_80060F38(((GbSavePortView *)D_80128570)[port].save_data.p + box * 9 + 1831, text);
+        GbText_EncodeBoxName(((GbSavePortView *)D_80128570)[port].save_data.p + box * 9 + 1831, text);
         result = 1;
         break;
     case 7:
-        func_80060F38(((GbSavePortView *)D_80128570)[port].save_data.p + box * 9 + 1795, text);
+        GbText_EncodeBoxName(((GbSavePortView *)D_80128570)[port].save_data.p + box * 9 + 1795, text);
         result = 1;
         break;
     }
@@ -4105,7 +4105,7 @@ s32 GbSave_GetCoins(s32 arg0) {
 }
 
 extern u8 func_8005D92C(s32 index);
-extern void func_80060A84(u8 *arg0, s32 arg1);
+extern void GbData_WriteU16BE(u8 *arg0, s32 arg1);
 /* Stores coin count arg1 (clamped to 9999) at the GbSave_GetCoins location, as BCD for Gen 1. Returns 0 with no save
  * loaded. Called by func_87E0835C (//@src/fragments/minigame_select/fragment63_30B540.c). */
 s32 GbSave_SetCoins(s32 arg0, u16 arg1) {
@@ -4125,13 +4125,13 @@ s32 GbSave_SetCoins(s32 arg0, u16 arg1) {
             packed |= (arg1 / 10) << 4;
             arg1 %= 10;
             packed |= arg1;
-            func_80060A84(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x2D0, packed & 0xFFFF);
+            GbData_WriteU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x2D0, packed & 0xFFFF);
             break;
         case 5: case 6:
-            func_80060A84(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x3E2, arg1);
+            GbData_WriteU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x3E2, arg1);
             break;
         case 7:
-            func_80060A84(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x3E3, arg1);
+            GbData_WriteU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x3E3, arg1);
             break;
     }
     return 1;

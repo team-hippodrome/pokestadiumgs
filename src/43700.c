@@ -13,14 +13,17 @@
 #include "36300.h"
 
 
-s32 func_80042B00(s32 arg0, s32 arg1) {
+/* Geo layout callback for the model preview scene: on call 0 stores node `arg1` in D_80126F40,
+ * which ModelPreview_BuildScene takes as the preview model. Stadium 1 twin: PokeIcon_CapturePreviewGeoNode. */
+s32 ModelPreview_CaptureGeoNode(s32 arg0, s32 arg1) {
     if (!arg0) {
         D_80126F40 = arg1;
     }
     return 0;
 }
 
-void func_80042B14(u8 *arg0) {
+/* Clears selection record `arg0` (flags and value). Called by ModelPreview_Create. */
+void ModelPreview_ClearSelection(u8 *arg0) {
     PreviewSelectionRecord *rec = (PreviewSelectionRecord *)arg0;
 
     rec->flags = 0;
@@ -28,7 +31,10 @@ void func_80042B14(u8 *arg0) {
 }
 
 extern s32 func_80064728();
-void func_80042B20(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
+/* Stores selection `arg2` in record `arg0` and marks it pending (flag 2). With `arg1` set, `arg2`
+ * is a Pokemon record: species from func_80064728, nickname color from Model_ComputeNicknameColorVariant, flag 1 set.
+ * Otherwise `arg2` is a species with no color adjustment. Outputs species and adjustment via `arg3`/`arg4`. */
+void ModelPreview_StoreSelection(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     PreviewSelectionRecord *rec = (PreviewSelectionRecord *)arg0;
 
     if (arg1 != 0) {
@@ -44,7 +50,9 @@ void func_80042B20(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     rec->value = arg2;
 }
 
-void func_80042BB0(u16 *arg0) {
+/* Clears the pending flag (2) of selection record `arg0` after ModelPreview_RefreshSelection
+ * has applied it. */
+void ModelPreview_ClearSelectionPending(u16 *arg0) {
     *arg0 &= (u16)~2;
 }
 
@@ -83,17 +91,21 @@ ModelPreviewState *ModelPreview_Create(void *resource, s32 width, s32 height) {
         state->depth = GfxImage_Allocate(0, 2, width, height, 1);
         GfxImage_AttachDepthBuffer((u8 *)state->image, state->depth);
         ModelPreview_BuildScene((u8 *)state, 0, 0, width, height);
-        func_80042B14(state->selection);
+        ModelPreview_ClearSelection(state->selection);
     }
     return state;
 }
 
-s32 func_80042D54(u8 *arg0, u16 arg1) { s32 result = 0; if (arg0 != NULL) { ((ModelPreviewState *)arg0)->clearColor = arg1; result = 1; } return result; }
+/* Sets preview `arg0`'s clearColor (fill color used by ModelPreview_ClearImage when no background
+ * callback is set). Returns 0 if `arg0` is NULL. */
+s32 ModelPreview_SetClearColor(u8 *arg0, u16 arg1) { s32 result = 0; if (arg0 != NULL) { ((ModelPreviewState *)arg0)->clearColor = arg1; result = 1; } return result; }
 
-s32 func_80042D74(u8 *arg0, s32 arg1) { s32 result = 0; if (arg0 != NULL) { ((ModelPreviewState *)arg0)->callback = (void *)arg1; result = 1; } return result; }
+/* Sets preview `arg0`'s background callback, which ModelPreview_ClearImage calls instead of
+ * filling with clearColor. Returns 0 if `arg0` is NULL. */
+s32 ModelPreview_SetBackgroundCallback(u8 *arg0, s32 arg1) { s32 result = 0; if (arg0 != NULL) { ((ModelPreviewState *)arg0)->callback = (void *)arg1; result = 1; } return result; }
 
 extern s32 func_80064728(u8 *);
-extern f32 func_8004B888(s32);
+extern f32 SpeciesModel_GetScale(s32);
 extern s32 SpeciesModel_GetRotation(s32, Vec3f *);
 extern void ModelRenderer_ClearDisplayObject(S1_unk_D_86002F58_004_000 *);
 extern void Model_InitDisplayObject(S1_unk_D_86002F58_004_000 *, s16, s16, void *);
@@ -115,7 +127,7 @@ void ModelPreview_RefreshSelection(void *state) {
     }
     ((ModelPreviewState *)state)->rotationStep = 256;
     ((ModelPreviewState *)state)->countdown = 0;
-    ((ModelPreviewState *)state)->scale = func_8004B888(species);
+    ((ModelPreviewState *)state)->scale = SpeciesModel_GetScale(species);
     SpeciesModel_GetRotation(species, (Vec3f *)((u8 *)((ModelPreviewState *)state)->model + 0x24));
     *(Vec3s *)((u8 *)((ModelPreviewState *)state)->model + 0x1E) = D_800948DC;
     ModelRenderer_ClearDisplayObject(((ModelPreviewState *)state)->model);
@@ -124,7 +136,7 @@ void ModelPreview_RefreshSelection(void *state) {
     ModelAnim_SetResourceAnimation((SceneLoadContext *)((ModelPreviewState *)state)->resource, ((ModelPreviewState *)state)->model, 1);
     ((u8 *)((ModelPreviewState *)state)->model)[2] &= ~0x40;
     ((u8 *)((ModelPreviewState *)state)->model)[2] |= 0x80;
-    func_80042BB0((u16 *)selection);
+    ModelPreview_ClearSelectionPending((u16 *)selection);
 }
 
 extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, Func80041FA0State, s32);
@@ -138,7 +150,7 @@ s32 ModelPreview_SetSelection(u8 *root, s32 from_record, s32 value, s32 load) {
     selection = (PreviewSelectionRecord *)((ModelPreviewState *)root)->selection;
     if ((selection->flags & 2) == 0) {
         variant = 0;
-        func_80042B20((u8 *)selection, from_record, value, &species, &adjustment.word);
+        ModelPreview_StoreSelection((u8 *)selection, from_record, value, &species, &adjustment.word);
         if (from_record != 0) {
             variant = Pokemon_IsShinyDvs(((unk_func_80042D94 *)value)->unk_16);
         }
@@ -169,7 +181,9 @@ s32 ModelPreview_SetSpecies(void *state, s32 species) {
     return ModelPreview_SetSelection(state, 0, species, 1);
 }
 
-void func_80042FE4(void* arg0, void* arg1) {
+/* Selects species `arg1` for preview `arg0` without requesting a model load
+ * (ModelPreview_SetSelection with load 0). */
+void ModelPreview_SelectSpeciesNoLoad(void* arg0, void* arg1) {
     ModelPreview_SetSelection(arg0, 0, arg1, 0);
 }
 
@@ -186,7 +200,9 @@ s32 ModelPreview_TryCopySelection(PreviewSelectionView *dest, PreviewSelectionVi
 }
 
 extern s32 PokeIcon_PollFrameLoad();
-s32 func_80043064(u8 *arg0) {
+/* Polls the preview's frame load; once loaded refreshes the selection and returns the first
+ * word of the loaded model, otherwise 0. The Pokedex and debug icon screens poll it each frame. */
+s32 ModelPreview_PollModelLoad(u8 *arg0) {
     s32 result = 0;
     if (PokeIcon_PollFrameLoad(((ModelPreviewState *)arg0)->resource, arg0) != 0) {
         result = ((PreviewResourceView *)((ModelPreviewState *)arg0)->resource)->model->unk_00;

@@ -738,7 +738,7 @@ extern void *PokeIcon_AllocLoadContext(u32);
 void TextPreview_InitializeModel(s16 species) {
     D_8AB16790 = PokeIcon_AllocLoadContext(1);
     D_8AB1678C = ModelPreview_Create(D_8AB16790, 80, 80);
-    func_80042D54((u8 *)D_8AB1678C, 0);
+    ModelPreview_SetClearColor((u8 *)D_8AB1678C, 0);
     ModelPreview_SetSpecies(D_8AB1678C, species);
     *(u16 *)D_8AB1678C |= 0x100;
     *(u16 *)D_8AB1678C &= ~2;

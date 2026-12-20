@@ -194,7 +194,7 @@ void func_8F00068C(void) {
             D_8F00092C = remaining - 1;
         }
         Game_ReadInputs();
-        if (func_80043064(D_8F000924)) {
+        if (ModelPreview_PollModelLoad(D_8F000924)) {
             *(F68SavedVector*)(*(u8**)((u8*)D_8F000924 + 0x1C) + 0x1E) = saved;
         }
         D_8F000928 = ModelPreview_Render(D_8F000924);

@@ -497,7 +497,9 @@ void MtxF_ScaleRows(MtxF* dest, MtxF* mtx, S1_Vec3f* s) {
     }
 }
 
-void func_80036D8C(f32 *arg0, f32 *arg1) {
+/* Writes the lengths of rows 0, 1 and 2 of the 4x4 float matrix arg0 (the scale along each local axis)
+ * to arg1[0..2]. Geo_NodeShadow uses it. */
+void MtxF_GetAxisScales(f32 *arg0, f32 *arg1) {
     arg1[0] = sqrtf(arg0[0] * arg0[0] + arg0[1] * arg0[1] + arg0[2] * arg0[2]);
     arg1[1] = sqrtf(arg0[4] * arg0[4] + arg0[5] * arg0[5] + arg0[6] * arg0[6]);
     arg1[2] = sqrtf(arg0[8] * arg0[8] + arg0[9] * arg0[9] + arg0[10] * arg0[10]);
