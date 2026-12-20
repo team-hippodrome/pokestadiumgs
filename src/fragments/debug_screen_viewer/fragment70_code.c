@@ -229,7 +229,7 @@ void func_8F20063C(void) {
                 D_8F200910 = 0;
                 func_8F20015C();
             }
-            func_80064D28();
+            Game_ReadInputs();
             func_8F200424();
             state = func_8F200588(state);
             /* Preserve this case layout and the two independent loop flags. */

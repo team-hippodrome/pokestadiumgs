@@ -1643,7 +1643,7 @@ void func_8F1036F4(void) {
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         if ((4 != D_8F1DEE58) && (5 != D_8F1DEE58) && (6 != D_8F1DEE58)) {
             var_a1 = 1;
         } else {

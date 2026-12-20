@@ -845,7 +845,7 @@ s32 func_83101F5C(s32 arg0) {
     s32 var_v1;
 
     var_s1 = 0;
-    func_80064D28();
+    Game_ReadInputs();
     if ((D_831039B0[0x1C] == D_831039B0[0x1D]) && (D_831039B0[0x1E] == D_831039B0[0x1D])) {
         var_s1 = *(s32 *)(D_831039B0 + 0x2F0);
     }

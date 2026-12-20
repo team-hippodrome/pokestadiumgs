@@ -2826,7 +2826,7 @@ f32 func_8413D358(u8 arg0) { return *(f32 *)(D_8419521C + arg0 * 24); }
 M2C_UNK BgStage_AdvanceFrame();   /* extern */
 M2C_UNK func_800088DC();   /* extern */
 M2C_UNK func_8002B1CC();   /* extern */
-M2C_UNK func_80064D28();   /* extern */
+M2C_UNK Game_ReadInputs();   /* extern */
 M2C_UNK func_8410A608();   /* extern */
 M2C_UNK func_8410A884();   /* extern */
 M2C_UNK func_8410A9B4();   /* extern */
@@ -2861,7 +2861,7 @@ void func_8413D37C(void) {
     func_84147228(1, 0U, 0, 0xF, 0);
     func_84147228(1, 1U, 0, 0xF, 0);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_8413CE84();
         if ((s32)D_8419A0A3 > 0) {
             D_8419A0A3 -= 1;

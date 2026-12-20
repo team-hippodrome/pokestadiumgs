@@ -119,7 +119,7 @@ void func_826009A0(void) {
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_82604170();
         func_826007E4();
         temp_v0 = func_82600838(var_s0);

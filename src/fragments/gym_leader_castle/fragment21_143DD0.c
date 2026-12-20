@@ -233,7 +233,7 @@ s32 func_825043AC(s32 arg0, s32 arg1) {
         StageFade_StartFromOpaque(5);
     }
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_825075B0();
         func_8170024C();
         func_8250202C();
@@ -334,7 +334,7 @@ void func_82504628(s32 arg0, u8 *arg1) {
     StageContext_Activate(config);
     StageLoader_WaitForRetrace();
     if (func_8006D268(0x301) != 0) {
-        func_80064D28();
+        Game_ReadInputs();
         if (*(u16 *)((u8 *)D_80087200 + 6) & 0x2000) {
             state = 0;
         }

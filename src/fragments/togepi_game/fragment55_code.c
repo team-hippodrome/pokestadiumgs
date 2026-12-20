@@ -3847,7 +3847,7 @@ void Stage55_RunStage(void) {
     }
     StageFade_StartFromOpaque(10);
     while (1) {
-        func_80064D28();
+        Game_ReadInputs();
         func_86708720();
         gStage55MainState.mode = func_8670A4D4(gStage55MainState.mode);
         if (gStage55MainState.mode == 3) { break; }

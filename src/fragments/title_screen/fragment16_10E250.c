@@ -400,7 +400,7 @@ void func_820019EC(void) {
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0xA);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         Fragment16_UpdateGridFill();
         func_82000794();
         func_820014C4();

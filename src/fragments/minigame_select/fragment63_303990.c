@@ -604,7 +604,7 @@ s32 func_87E0132C(s32 arg0) {
 
 s32 func_87E0132C(s32);
 u32 func_87F0F468(void);
-void func_80064D28(void);
+void Game_ReadInputs(void);
 void func_87E013AC(void) {
     s32 var_s0;
 
@@ -613,7 +613,7 @@ void func_87E013AC(void) {
     StageFade_StartFromOpaque(5);
     do {
         if (func_87F0F468() == -1U) {
-            func_80064D28();
+            Game_ReadInputs();
         }
         var_s0 = func_87E0132C(var_s0);
         func_87E00A84();

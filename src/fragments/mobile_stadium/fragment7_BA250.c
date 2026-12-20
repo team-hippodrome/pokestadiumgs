@@ -3031,7 +3031,7 @@ s32 func_8300A2CC(s32 arg0) {
     int var_v1;
     int var_v2;
     if (D_8304FD00.unk_E04C == -1) {
-        func_80064D28();
+        Game_ReadInputs();
     }
     func_816018CC(1);
     var_v1 = ((Fragment7WidgetState *) (&D_8300FD00))->unk_1D;

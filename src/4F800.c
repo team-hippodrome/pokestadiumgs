@@ -740,7 +740,7 @@ u8 *GbTower_LoadPartyIcons(void) {
     allocated = (u8 *)main_pool_alloc(19200, 0);
     result = NULL;
     if (allocated != NULL) {
-        port = func_80064C88();
+        port = GbTower_GetPort();
         _bzero(allocated, 19200);
         if (port != -1) {
             main_pool_push_state(0x6769636E);

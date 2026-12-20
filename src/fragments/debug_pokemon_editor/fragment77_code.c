@@ -1200,7 +1200,7 @@ void func_8F803130(void) {
     s32 running = 0;
 
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_8F8014E4();
         func_8F8010E4();
         switch (D_8F809FB8) {

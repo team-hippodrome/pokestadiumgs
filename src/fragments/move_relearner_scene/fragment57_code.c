@@ -3952,7 +3952,7 @@ s32 func_833084B0(void) {
         // FAKE: the 64-bit round trip only steers register allocation (t6 instead of v0).
         value = (s64)*(s32 *)(D_8330A288 + 8);
         if (value == -1) {
-            func_80064D28();
+            Game_ReadInputs();
         }
         func_83303564();
         var_s0 = func_83307C7C(var_s0);

@@ -517,7 +517,7 @@ common_tail:
 
 void func_8F7011C8(void) {
     do {
-        func_80064D28();
+        Game_ReadInputs();
         BgStage_DrawFrame();
         func_8F70107C();
         func_8F700420();

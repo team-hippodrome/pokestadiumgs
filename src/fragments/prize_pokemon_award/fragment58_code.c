@@ -1390,7 +1390,7 @@ void func_834034CC(void) {
     StageFade_StartFromOpaque(0x14);
     var_s1 = 8;
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_8340295C();
         temp_v0 = func_83402FE8(var_s0);
         var_s0 = temp_v0;

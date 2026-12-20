@@ -198,7 +198,7 @@ void func_8821D550(void) {
     if (count != 0) {
         i = 0;
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_8821D3FC();
             i++;
         } while (i != count);
@@ -209,7 +209,7 @@ void func_8821D550(void) {
 void func_8821D64C(void) {
     while (D_88234560 != 6) {
         if (D_8800EF40 == -1) {
-            func_80064D28();
+            Game_ReadInputs();
         }
         switch (D_88234560) {
         case 5:
@@ -247,7 +247,7 @@ void func_8821D74C(void) {
     if (count != 0) {
         i = 0;
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_8821D3FC();
             i++;
         } while (i != count);

@@ -1692,7 +1692,7 @@ void func_862052A0(void) {
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0xA);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_86204FEC();
         func_862048B0();
     } while ((*(s32 *)((u8 *)(D_8620E198) + (0xE8))) != 8);

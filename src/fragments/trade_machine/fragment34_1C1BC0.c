@@ -204,7 +204,7 @@ void func_88504A54(void) {
     MainPool_FinalizeAllocation(state);
     *(s32 *)((u8 *)&D_885229A8 + 0) = 0;
     *(s16 *)((u8 *)&D_885229A8 + 4) = 0;
-    D_8852300C[0] = func_80064C88();
+    D_8852300C[0] = GbTower_GetPort();
     D_8852300C[1] = -1;
     D_88523009 = 0;
     func_88504828();

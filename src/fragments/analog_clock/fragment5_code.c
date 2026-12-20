@@ -122,7 +122,7 @@ extern void func_81804FD0(u8 *);
 extern s32 func_81804A20(u8 *);
 extern void func_800225C4(s32);
 s32 func_832007D4(s32 arg0) {
-    func_80064D28();
+    Game_ReadInputs();
     switch (arg0) {
     case 0:
         StageFade_StartFromOpaque(5);

@@ -636,7 +636,7 @@ void func_88102234(void) {
     i = 0;
     if (count != 0) {
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_8810179C(0);
             i += 1;
         } while (i != count);
@@ -650,7 +650,7 @@ void func_88102338(void) {
     if (D_88006860 == 7) {
         do {
             if (D_8800EF40 == -1) {
-                func_80064D28();
+                Game_ReadInputs();
             }
             func_88100264();
             func_880040D4();
@@ -678,7 +678,7 @@ void func_881023CC(void) {
     i = 0;
     if (count != 0) {
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_8810179C(2);
             i += 1;
         } while (i != count);
@@ -710,7 +710,7 @@ s32 func_881024F8(s32 arg0) {
 
     pool = mem_pool_try_init(0x18000, 0);
     D_88104E80 = Util_Malloc(0x44);
-    D_88006868 = func_80064C88();
+    D_88006868 = GbTower_GetPort();
     *(s16 *)(&D_88006868 + 2) = GbSave_GetTrainerId(D_88006868);
     *(&D_88006868 + 4) = func_8005D92C(D_88006868);
     GbSave_GetPlayerName(D_88006868, D_8800686D);

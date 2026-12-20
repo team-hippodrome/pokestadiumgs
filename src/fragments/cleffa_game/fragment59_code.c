@@ -1053,12 +1053,12 @@ void func_86901AA8(void) {
 
 extern void StageLoader_RunFrames(s32);
 extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
+extern void Game_ReadInputs(void);
 void func_869020CC(void) {
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0xA);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_86901AA8();
         func_86901414();
     } while (*(s32 *)D_8691AD58 != 0xC);

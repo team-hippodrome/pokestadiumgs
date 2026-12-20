@@ -1097,9 +1097,9 @@ void DeckMenu_DispatchState_fragment82(void) {
 }
 
 
-void func_80064D28(void);
+void Game_ReadInputs(void);
 void func_82D027D4(void) {
-    func_80064D28();
+    Game_ReadInputs();
     if (D_82D06F80 != 0) {
         D_82D23D86 = (*(u16 *)((u8 *)(D_80087200) + (6)));
         D_82D23D88 = (*(u16 *)((u8 *)(D_80087200) + (8)));

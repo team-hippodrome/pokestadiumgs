@@ -52,7 +52,7 @@ extern GfxImage* D_8152E954;
 extern u8 D_1600010[];
 extern u8 D_1600630[];
 extern u8 D_16061C0[];
-s32 func_80064C88(void);
+s32 GbTower_GetPort(void);
 s32 func_8005DF48(s32 index);
 s32 func_8150FE44(void);
 void func_81502FBC(void);
@@ -2822,7 +2822,7 @@ void func_81506894(u8* arg0) {
 
 void func_8150690C(GbEmuContext* emu) {
     if (emu->unk_5D45 >= 5) {
-        if (func_8005DF48(func_80064C88()) == 0) {
+        if (func_8005DF48(GbTower_GetPort()) == 0) {
             D_8152FC5A = 0;
             bzero(D_8152EA50, 0x2800);
             func_81502FBC();
@@ -3808,7 +3808,7 @@ void func_81509440(GbEmuClient* client) {
         D_81531088 = D_81531080 + 0xB0;
     }
     func_81506360();
-    func_81503F90(osTvType, func_80064C88(), 5, 0x50, &D_800CE100, client->partyIcons);
+    func_81503F90(osTvType, GbTower_GetPort(), 5, 0x50, &D_800CE100, client->partyIcons);
     D_8152FC7C = 0xFF;
     func_81502FBC();
     func_81502E1C(0, 1);

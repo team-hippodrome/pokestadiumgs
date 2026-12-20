@@ -111,7 +111,7 @@ void func_814002E8(void) {
     StageFade_StartFromOpaque(3);
     func_80021ED8(0x1C);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_816018CC(1);
         func_81600954((void *)D_814077A0);
         func_81400020(D_814077A0);

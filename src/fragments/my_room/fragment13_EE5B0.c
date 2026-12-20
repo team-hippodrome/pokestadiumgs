@@ -182,7 +182,7 @@ void func_824009AC(void) {
     do {
         // FAKE: comma expression around -1 swaps the bne operand order; diff score 10 without it.
         if (*(s32 *)(D_824090A0 + 0x254) == (0, -1)) {
-            func_80064D28();
+            Game_ReadInputs();
         }
         func_816018CC(0);
         func_81600954(D_8240AA68);

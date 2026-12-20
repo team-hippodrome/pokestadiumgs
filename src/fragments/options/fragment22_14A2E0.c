@@ -390,7 +390,7 @@ void func_82700AF4(void) {
         StageFade_StartFromOpaque(5);
     }
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_82702658();
         func_827000B8();
         func_82700924();

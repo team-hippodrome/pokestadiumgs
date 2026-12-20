@@ -721,7 +721,7 @@ extern void func_80021ED8(s32);
 s32 func_81801388(s32, s32);
 void func_81600AF0(s32 arg0, s32 arg1, s32 arg2);
 s32 func_82F01C34(s32 arg0) {
-    func_80064D28();
+    Game_ReadInputs();
     func_81804FD0(&D_82F032C0);
     if (func_82F00460(&D_82F032C0) != 0) {
         func_81600AF0((*(s32 *)((u8 *)(&D_82F032C0) + (4))), (s32) &D_82F02B28, 1);

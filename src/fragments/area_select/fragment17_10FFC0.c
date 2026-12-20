@@ -1643,7 +1643,7 @@ void AreaSelect_RunGbCheckLoop(void) {
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         AreaSelect_ScanGbPorts();
         AreaSelect_UpdateAllPortAnims();
         AreaSelect_DrawGbCheckFrame();

@@ -598,7 +598,7 @@ void func_8FD01794(void) {
 /* mkdraft:func_8FD01794 end */
 
 void func_8FD01964(void) {
-    func_80064D28();
+    Game_ReadInputs();
     if (D_8FD020E4 != 0) {
         D_8FD02180 = (D_80087200->buttonsHeld);
         D_8FD02182 = (D_80087200->buttonsPressed);

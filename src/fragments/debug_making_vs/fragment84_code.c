@@ -866,7 +866,7 @@ void func_8FC02168(void) {
 
 
 void func_8FC021D0(void) {
-    func_80064D28();
+    Game_ReadInputs();
     if (D_8FC02438 != 0) {
         D_8FC0C79C = (*(u16 *)((u8 *)(D_80087200) + (6)));
         D_8FC0C79E = (*(u16 *)((u8 *)(D_80087200) + (8)));

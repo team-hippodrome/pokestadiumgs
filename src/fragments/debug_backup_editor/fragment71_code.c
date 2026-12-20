@@ -408,7 +408,7 @@ void func_8F300CAC(void) {
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_8F300770();
         temp_v0 = func_8F300AD0(var_s0);
         var_s0 = temp_v0;

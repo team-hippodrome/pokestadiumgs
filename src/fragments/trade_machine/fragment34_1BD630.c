@@ -263,7 +263,7 @@ extern s32 D_8850D674;
 // Fragment 34's main loop. Starts an opaque fade whose duration is the VI
 // count from Display_GetRefreshRate times 0.3f, halved and truncated to 16 bits
 // (the same formula func_885002A0's mode 7 uses for
-// StageFade_StartFromTransparent), then per frame runs func_80064D28
+// StageFade_StartFromTransparent), then per frame runs Game_ReadInputs
 // (skipped while D_88523018 is 3), func_8850AEA8, func_880040D4 and
 // func_88500494, stepping the frame counter D_8850D674, until
 // func_8850052C signals completion. Returns that signal.
@@ -273,7 +273,7 @@ s32 func_8850089C(void) {
     StageFade_StartFromOpaque((u32) (((f32) Display_GetRefreshRate() * 0.3f) / 2) & 0xFFFF);
     do {
         if (D_88523018.state != 3) {
-            func_80064D28();
+            Game_ReadInputs();
         }
         func_8850AEA8();
         func_880040D4();

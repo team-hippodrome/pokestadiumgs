@@ -1401,7 +1401,7 @@ void func_86303974(void) {
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0xA);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         Fragment51_UpdateState();
         Fragment51_DrawSceneFrame();
     } while (*(s32 *)D_863075D8 != 8);

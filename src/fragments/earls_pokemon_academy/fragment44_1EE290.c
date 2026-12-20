@@ -32,7 +32,7 @@ s32 func_8AF00020(void) {
 extern unk_func_8AF0007C D_8AF2A590;
 
 void func_8AF0007C(s32 arg0) {
-    func_80064D28();
+    Game_ReadInputs();
     D_8AF2A590 = *(unk_func_8AF0007C *)D_80087200;
     if ((D_8AF2BDDC < 4) || (D_8AF2BDD0 != 0) || (arg0 != 1)) {
         D_8AF263C0->pressed = 0;

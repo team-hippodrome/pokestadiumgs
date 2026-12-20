@@ -1449,7 +1449,7 @@ void func_8FB031E0(void *arg0) {
 void func_8FB032C4(s32 arg0, s32 arg1) {
     if ((*(s32 *)((u8 *)(&D_8FB03DF8) + (0x40))) != 2) {
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_8FB029B4(&D_8FB03DF8);
             func_8FB031E0(&D_8FB03DF8);
         } while ((*(s32 *)((u8 *)(&D_8FB03DF8) + (0x40))) != 2);

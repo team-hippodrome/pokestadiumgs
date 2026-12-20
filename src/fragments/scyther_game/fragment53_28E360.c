@@ -1905,7 +1905,7 @@ void Fragment53_RunSceneTransition(void) {
     StageFade_StartFromOpaque(10);
     do {
         func_8650A074();
-        func_80064D28();
+        Game_ReadInputs();
         Fragment53_DrawSceneFrame();
         result = func_86509E54(*(s32 *)((u8 *)&D_8650C5E0 + 0xC));
         *(s32 *)((u8 *)&D_8650C5E0 + 0xC) = result;

@@ -441,7 +441,7 @@ void func_8290FA30(void) {
 }
 
 void func_8290FA9C(void) {
-    func_80064D28();
+    Game_ReadInputs();
     func_8290E8D8();
     func_8290FA00();
 }

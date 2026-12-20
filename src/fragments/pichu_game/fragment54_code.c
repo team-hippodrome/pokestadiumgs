@@ -2753,7 +2753,7 @@ void func_866061E0(void) {
     }
     StageFade_StartFromOpaque(10);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_866040B8();
         *(s32 *)((u8 *)&D_86606788 + 4) = func_86605F04(*(s32 *)((u8 *)&D_86606788 + 4));
     } while (*(s32 *)((u8 *)&D_86606788 + 4) != 3);

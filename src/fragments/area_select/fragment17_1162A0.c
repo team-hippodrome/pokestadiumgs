@@ -1006,7 +1006,7 @@ s32 AreaSelect_StepStateMachine(s32 arg0) {
     return state;
 }
 
-extern s32 StageContext_GetFadeMode(void); extern void StageLoader_RunFrames(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void AreaSelect_UpdateLandingEffects(void); extern void AreaSelect_UpdateSuspendPrompt(void); extern void AreaSelect_UpdateMessageWindowAnim(void); extern s32 AreaSelect_StepStateMachine(s32); extern void Save_SetOptions(void *); extern void Save_CommitTypedRecord(s32, s32); extern s32 sInitialRound2Toggle; extern u8 sOptionsSaveData[];
+extern s32 StageContext_GetFadeMode(void); extern void StageLoader_RunFrames(s32); extern void StageFade_StartFromOpaque(s32); extern void Game_ReadInputs(void); extern void AreaSelect_UpdateLandingEffects(void); extern void AreaSelect_UpdateSuspendPrompt(void); extern void AreaSelect_UpdateMessageWindowAnim(void); extern s32 AreaSelect_StepStateMachine(s32); extern void Save_SetOptions(void *); extern void Save_CommitTypedRecord(s32, s32); extern s32 sInitialRound2Toggle; extern u8 sOptionsSaveData[];
 /* Runs the Mode Select main loop until state 9. On exit, persists any change to the Round 2 toggle bit back into the options save block (slot 0x14). */
 void AreaSelect_RunMainLoop(void) {
     s32 temp_v0;
@@ -1024,7 +1024,7 @@ void AreaSelect_RunMainLoop(void) {
     }
     var_s1 = 9;
     do {
-        func_80064D28();
+        Game_ReadInputs();
         AreaSelect_UpdateLandingEffects();
         AreaSelect_UpdateSuspendPrompt();
         AreaSelect_UpdateMessageWindowAnim();

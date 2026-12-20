@@ -2845,7 +2845,7 @@ void Fragment56_RunSceneLoop(void) {
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(10);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_86803ED8();
     } while (func_86806E94(D_8682F2A8) != 13);
 }

@@ -822,7 +822,7 @@ void func_82E028D0(void) {
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         var_s0 = func_82E02828(var_s0);
         func_82E02658();
     } while (var_s0 != 3);

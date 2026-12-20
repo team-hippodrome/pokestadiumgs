@@ -3256,7 +3256,7 @@ void func_86109864(void) {
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0xA);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_861095EC();
         func_861086AC();
     } while ((GOLBAT_CTX->mode) != 8);

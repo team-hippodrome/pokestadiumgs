@@ -169,7 +169,7 @@ void func_81302854(void) {
         StageFade_StartFromOpaque(1);
     }
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_816018CC(1);
         func_81600954(D_81327800.unk_A174);
         func_81302390(D_81327800.unk_A174);

@@ -269,7 +269,7 @@ void func_88400F48(void) {
     i = 0;
     if (count != 0) {
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_88400610();
             i += 1;
         } while (i != count);
@@ -299,7 +299,7 @@ void func_8840104C(void) {
     do {
         // Nonzero while a GB audio channel is active; input is ignored until the sound ends.
         channels = func_80026098();
-        func_80064D28();
+        Game_ReadInputs();
         if (D_884017E0->unk_31 != 0 && channels == 0) {
             D_884017E0->unk_30 = 3;
         }
@@ -337,7 +337,7 @@ void func_88401200(void) {
     i = 0;
     if (count != 0) {
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_88400610();
             i += 1;
         } while (i != count);

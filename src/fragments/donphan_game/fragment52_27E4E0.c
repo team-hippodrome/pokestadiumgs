@@ -2613,7 +2613,7 @@ void func_86406C6C(void)
   {
     ((struct Func86406C6CState *)D_86416C00)->counter =
         ((struct Func86406C6CState *)D_86416C00)->counter + 1;
-    func_80064D28();
+    Game_ReadInputs();
     func_864069DC();
     func_86406544();
   }

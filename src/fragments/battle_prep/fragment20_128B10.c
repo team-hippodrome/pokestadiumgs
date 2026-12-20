@@ -933,7 +933,7 @@ s32 func_82602930(s32 arg0) {
 
 extern void StageLoader_RunFrames(s32);
 extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
+extern void Game_ReadInputs(void);
 extern void func_82604170(void);
 extern void func_82613814(void);
 void func_82602A0C(void) {
@@ -950,7 +950,7 @@ void func_82602A0C(void) {
         StageFade_StartFromOpaque(5);
     }
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_82604170();
         func_82613814();
         func_82602888();
@@ -1413,7 +1413,7 @@ void RecordSelection_RunPhaseLoop(void) {
         StageFade_StartFromOpaque(5);
     }
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_82604170();
         func_82613814();
         func_82603684();

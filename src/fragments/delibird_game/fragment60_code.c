@@ -775,7 +775,7 @@ void func_86A01C5C(void) {
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0xA);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_86A0167C();
         func_86A012D4();
     } while (*(s32 *)D_86A46548 != 9);

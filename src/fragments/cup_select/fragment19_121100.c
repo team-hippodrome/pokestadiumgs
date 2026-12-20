@@ -1647,7 +1647,7 @@ s32 func_82303A04(s32 arg0, s32 arg1) {
         StageFade_StartFromOpaque(5);
     }
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_82300368();
         func_8170024C();
         func_82300AF8();

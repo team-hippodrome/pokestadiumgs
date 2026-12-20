@@ -150,7 +150,7 @@ s32 func_82504BA0(s32 *arg0, s32 arg1) {
         StageFade_StartFromOpaque(5);
     }
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_8250498C();
         temp_v0 = func_82504B04(var_s1);
         var_s1 = temp_v0;

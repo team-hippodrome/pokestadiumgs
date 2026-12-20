@@ -175,7 +175,7 @@ void func_82908854(void) {
 void func_8290888C(void) {
     if (D_8291B864 != 0) {
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_82908608();
             func_829087C0();
             func_82908800();

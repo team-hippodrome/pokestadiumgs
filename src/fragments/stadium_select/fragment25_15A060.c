@@ -318,7 +318,7 @@ extern s32 StageContext_SetClearColor(s32);
 extern s32 StageFade_StartFromTransparent(s32);
 extern s32 func_800225C4(s32);
 extern s32 func_80025CBC(s32);
-extern s32 func_80064D28();
+extern s32 Game_ReadInputs();
 
 
 s32 func_82100D9C(void *arg0) {
@@ -328,7 +328,7 @@ s32 func_82100D9C(void *arg0) {
     s32 temp_v0;
 
     sp24 = *(s32 *)((u8 *)arg0 + 0x24);
-    func_80064D28();
+    Game_ReadInputs();
     switch (sp24) {                                 /* irregular */
     case 0:
         if (StageContext_GetFadeMode() == 0) {

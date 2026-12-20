@@ -909,7 +909,7 @@ void func_8F401D88(void) {
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         if (*pcc != 0) {
             if (func_80043064(*pcc) != 0) {
                 *(s16 *)(*(u8 **)(*pcc + 0x1C) + 0x1E) = 0;

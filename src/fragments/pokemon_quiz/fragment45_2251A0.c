@@ -2018,7 +2018,7 @@ void TextInterface_RunMainLoop(void) {
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         if (D_8AB11D0C[14] & 1) {
             *(ControllerState *)D_8AB13F00 = *D_80087200;
             D_8AB13F2C = 0;

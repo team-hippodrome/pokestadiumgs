@@ -77,7 +77,7 @@ void func_8600CF80(void) {
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0xA);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_8600CE2C(var_s0);
         temp_v0 = func_8600CE80(var_s0);
         var_s0 = temp_v0;

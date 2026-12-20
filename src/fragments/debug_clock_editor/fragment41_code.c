@@ -385,7 +385,7 @@ void func_88C01398(void) {
     if (count != 0) {
         i = 0;
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_88C0107C(0);
             i++;
         } while (i != count);
@@ -397,7 +397,7 @@ void func_88C01494(void) {
     s32 done;
 
     do {
-        func_80064D28();
+        Game_ReadInputs();
         done = func_88C00084();
         func_88C0107C(1);
     } while (done == 0);
@@ -413,7 +413,7 @@ void func_88C014D8(void) {
     if (count != 0) {
         i = 0;
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_88C0107C(2);
             i++;
         } while (i != count);

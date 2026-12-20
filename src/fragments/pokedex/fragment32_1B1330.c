@@ -1294,7 +1294,7 @@ void func_88304E60(void) {
     if (count != 0) {
         i = 0;
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_88301C00(0);
             i++;
         } while (i != count);
@@ -1328,7 +1328,7 @@ void func_88304F5C(void) {
     M2C_FIELD(M2C_FIELD(D_88308DE8, u8 **, 0x1C), s32 *, 0x4C) = 0x10000;
     if (D_88006860 == 1) {
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_88300B48();
             func_88301C00(1);
         } while (D_88006860 == 1);
@@ -1369,7 +1369,7 @@ void func_88305020(void) {
     if (delay_frames != 0) {
         i = 0;
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_88301C00(2);
             i++;
         } while (i != delay_frames);

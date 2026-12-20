@@ -2102,7 +2102,7 @@ void Fragment46_HandleSelectionInput(void) {
                     D_8AE084EC = 0;
                     func_8AE05910(4);
                     func_8AE00230(0);
-                    func_80064D28();
+                    Game_ReadInputs();
                     Fragment46_PlaySound(0x4E);
                     var_v0 = D_80087200->buttonsPressed;
                 }
@@ -2175,7 +2175,7 @@ void func_8AE06118(void) {
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         if (var_s0 == 1) {
             Fragment46_HandleSelectionInput();
         }
@@ -2239,7 +2239,7 @@ s32 func_8AE0626C(s32 arg0, s32 arg1) {
     case 6:
     case 7:
         D_8AE07924 = 0;
-        if (GbSave_CountOwnedSpecies(func_80064C88()) >= 100) {
+        if (GbSave_CountOwnedSpecies(GbTower_GetPort()) >= 100) {
             D_8AE07924 = 1;
         }
         break;

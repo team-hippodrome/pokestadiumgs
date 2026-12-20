@@ -60,7 +60,7 @@ s32 func_83F001A8(s32 arg0) {
             if ((u32)++D_83F003F0 >= 2) {
                 state = 2;
                 D_83F00400 = osGetTime();
-                func_80064F54();
+                Game_InitSavesOnce();
             }
             break;
         case 2:
@@ -88,7 +88,7 @@ void func_83F00298(void) {
     StageLoader_RunFrames(0xA);
     StageFade_StartFromOpaque(1);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_83F0002C();
         temp_v0 = func_83F001A8(var_s0);
         var_s0 = temp_v0;

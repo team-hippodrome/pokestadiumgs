@@ -669,7 +669,7 @@ void func_8290263C(void) {
     StageFade_StartFromOpaque(0x10);
     var_s0 = 0;
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_82901BA8();
         var_s0 += 1;
     } while (var_s0 != 0x10);
@@ -679,7 +679,7 @@ extern void func_82901BA8(void);
 void func_82902694(void) {
     if (D_829188EC != 0) {
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_8290260C();
             func_82902634();
             if ((D_80087200->buttonsPressed & 0xD000) != 0) {

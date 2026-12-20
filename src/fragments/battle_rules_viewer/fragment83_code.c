@@ -1028,7 +1028,7 @@ void func_82C033E4(void) {
 }
 
 void func_82C03450(void) {
-    func_80064D28();
+    Game_ReadInputs();
     if (D_82C04A10 != 0) {
         D_82C04C30 = (D_80087200->buttonsHeld);
         D_82C04C32 = (D_80087200->buttonsPressed);

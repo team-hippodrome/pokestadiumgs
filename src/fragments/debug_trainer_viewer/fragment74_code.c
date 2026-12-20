@@ -311,7 +311,7 @@ void func_8F6009F0(void) {
         StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_8F60051C();
             func_8F6004D4();
             state = func_8F600948(state);

@@ -29,7 +29,10 @@
 #include "585D0.h"
 
 
-s32 func_80064C20(s32 arg0) {
+/* Returns `arg0`, or -16 (no valid state) when the cartridge halfword at ROM
+ * offset 0xE38 is not 0x828A while the PI is idle. Game_Thread passes every
+ * game state through it. */
+s32 Game_CheckRomSignature(s32 arg0) {
     OSIntMask mask = osSetIntMask(OS_IM_NONE);
 
     if (!(IO_READ(PI_STATUS_REG) & (PI_STATUS_DMA_BUSY | PI_STATUS_IO_BUSY))) {
@@ -42,7 +45,9 @@ s32 func_80064C20(s32 arg0) {
 }
 
 
-s32 func_80064C88(void) {
+/* Returns the controller port that GB Tower runs for (0..3), or -1 when none
+ * is set. */
+s32 GbTower_GetPort(void) {
     return D_80128BE0;
 }
 
@@ -81,7 +86,8 @@ s32 Fragment_LoadAndCall(s32 arg0, u8* romStart, u8* romEnd, u32 arg3, u32 arg4)
     return result;
 }
 
-void func_80064D28(void) { Cont_StartReadInputs(); Cont_ReadInputs(); func_80049ED0(); }
+/* Starts a controller read, waits for it and updates the controller states. */
+void Game_ReadInputs(void) { Cont_StartReadInputs(); Cont_ReadInputs(); func_80049ED0(); }
 
 extern void Display_ClearFramebufferLine(s32);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
@@ -89,7 +95,7 @@ void Game_ShutdownAndLoadFragment(s32 arg0, s32 arg1) {
     osViBlack(1U);
     GbTower_PowerOffAllPaks();
     Audio_StopProcessing();
-    func_80064DF4();
+    Game_PrepareShutdown();
     Display_ClearFramebufferLine(1);
     Display_ApplyPendingVideoMode();
     Display_WaitForFrames(0xA);
@@ -98,7 +104,9 @@ void Game_ShutdownAndLoadFragment(s32 arg0, s32 arg1) {
         fragment23_ROM_START, fragment24_ROM_START, (u32) arg0, (u32) arg1);
 }
 
-void func_80064DF4(void) {
+/* Empty hook called before a shutdown (Game_ShutdownAndLoadFragment and the
+ * pre-NMI handler). */
+void Game_PrepareShutdown(void) {
 }
 
 s32 Game_SetState(s32 value) { s32 result = 0; if (value != D_8009DE94) { D_80128BE4 = D_8009DE94; D_8009DE94 = value; result = 1; } return result; }
@@ -147,7 +155,9 @@ void Game_ThreadInit(void) {
     main_pool_push_state(0x47414D45);
 }
 
-void func_80064F54(void) {
+/* On the first call only: initializes the save data and scans every
+ * Transfer Pak port for Game Boy saves. */
+void Game_InitSavesOnce(void) {
     if (D_8009DE90 == 0) {
         D_8009DE90 = 1;
         func_8004B6E0();
@@ -165,7 +175,7 @@ void Game_Thread(s32 arg0) {
 
     Game_ThreadInit();
 loop:
-    state = func_80064C20(D_8009DE94);
+    state = Game_CheckRomSignature(D_8009DE94);
     switch (state) {
     case 17: func_800354B4(0, 0, 0); Game_State17_Boot(); break;
     case 1: func_80065A18(); break;

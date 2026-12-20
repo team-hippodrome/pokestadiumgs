@@ -65,7 +65,7 @@ void func_80065F50(void) {
         Audio_SetProcessingEnabled(0);
 
         if (s0 != 0) {
-            Game_ShutdownAndLoadFragment(func_80064C88(), s0);
+            Game_ShutdownAndLoadFragment(GbTower_GetPort(), s0);
         }
         main_pool_pop_state(0x656D756C);
         main_pool_push_state(0x656D626B);
@@ -75,8 +75,8 @@ void func_80065F50(void) {
         }
 
         for (s0 = 0; s0 < 4; s0++) {
-            if (func_80064C88() == s0) {
-                func_8005ADD8(func_80064C88());
+            if (GbTower_GetPort() == s0) {
+                func_8005ADD8(GbTower_GetPort());
             } else {
                 func_8005A364(s0);
             }

@@ -556,7 +556,7 @@ void func_8F90132C(void) {
 
     var_s0 = 0;
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_8F900284();
         switch (D_8F911648) {
         case 0:

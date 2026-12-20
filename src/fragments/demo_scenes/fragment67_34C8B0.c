@@ -369,7 +369,7 @@ extern void func_82910258();
 void func_829118D4(void) {
     if (D_8291BE70 != 0) {
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_82910258();
             func_82911850();
         } while (D_8291BE70 != 0);

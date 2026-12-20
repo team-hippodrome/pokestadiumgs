@@ -76,7 +76,7 @@ s32 func_828001FC(u8 *arg0)
   do
   {
     temp = func_8280276C(view);
-    func_80064D28();
+    Game_ReadInputs();
     func_816018CC(1);
     func_8280018C(arg0, state != 1);
     func_828000CC(arg0);
