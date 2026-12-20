@@ -1299,7 +1299,7 @@ void func_82603684(void) {
 }
 
 extern s32 BattleSetup_GetCastleRegion(s32);
-extern s32 BattleSetup_IsLastBattle(s32, s32);
+extern s32 BattleSetup_IsLastBattleIndex(s32, s32);
 extern u16 Save_GetCastleRoomClearBit(s32);
 void func_826036DC(void *arg0) {
     s32 temp_a0;
@@ -1310,7 +1310,7 @@ void func_826036DC(void *arg0) {
     temp_a0 = *(s16 *)((u8 *)arg0 + 0xA);
     sp24 = temp_a0;
     BattleSetup_GetCastleRegion(temp_a0);
-    if (BattleSetup_IsLastBattle(*(s16 *)((u8 *)arg0 + 0x88), *(s16 *)((u8 *)arg0 + 0x8A)) != 0) {
+    if (BattleSetup_IsLastBattleIndex(*(s16 *)((u8 *)arg0 + 0x88), *(s16 *)((u8 *)arg0 + 0x8A)) != 0) {
         sp1E = Save_GetCastleRoomClearBit(sp24);
         temp_v0 = BattleSetup_GetCastleRegion(sp24);
         switch (temp_v0) {
@@ -1332,7 +1332,7 @@ void func_826036DC(void *arg0) {
 
 void func_826037BC(void *arg0) {
     BattleSetup_GetCastleRegion(*(s16 *)((u8 *)(arg0) + (0xA)));
-    if (BattleSetup_IsLastBattle(*(s16 *)((u8 *)(arg0) + (0x88)), *(s16 *)((u8 *)(arg0) + (0x8A))) != 0) {
+    if (BattleSetup_IsLastBattleIndex(*(s16 *)((u8 *)(arg0) + (0x88)), *(s16 *)((u8 *)(arg0) + (0x8A))) != 0) {
         (*(s8 *)((u8 *)(&D_826163C0) + (0xA))) = 1;
         Save_SetRoundProgress(&D_826163C0, D_82615374);
     }

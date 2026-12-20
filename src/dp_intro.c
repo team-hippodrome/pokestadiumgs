@@ -367,10 +367,9 @@ void Display_EnableBlackout(void) {
     D_800871D0 = 1;
 }
 
-/*
- * Clears D_800871D0. Its counterpart Display_EnableBlackout (same file) sets it to 1.
- * No caller found in code or data statically.
- */
+/* Clears D_800871D0, the flag the VI swap path above tests (dp_intro.c, after Vi_SelectMode): while it is nonzero
+ * each swap calls osViBlack(1) and osViSetYScale(1.0), so the screen stays black; when 0 it calls osViBlack(0) and
+ * restores the Y scale. Display_EnableBlackout (same file) sets it to 1. No caller found in code or data statically. */
 void Display_DisableBlackout(void) {
     D_800871D0 = 0;
 }

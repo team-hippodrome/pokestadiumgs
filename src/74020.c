@@ -9,12 +9,20 @@ extern void _bzero(void *dst, s32 size);
 // 250 ids (rank -> id and id -> rank, Item_GetByAlternateRank / Item_GetAlternateRank) that the Lab PC item sort selects as an alternate key. Each language's build has its own tables.
 
 /**
- * Returns the species at name rank arg0 (1..0xFD; the order includes the Egg and the ??? entry), or 0 when out of range. Table D_8009F87F.
- * Called by 7 functions: func_883064C8 in //@src/fragments/pokedex/; func_8F1008EC, func_8F102D98 in //@src/fragments/debug_model_viewer/; func_8F800924, func_8F801988 in //@src/fragments/debug_pokemon_editor/; func_8FB00E40, func_8FB011DC in //@src/fragments/debug_registered_pokemon_editor/.
+ * Returns the species at name rank arg0 (1..0xFD; the order includes the Egg and the ??? entry), or 0 when out of
+ * range. Table D_8009F87F.
+ * Called by 7 functions: func_883064C8 in //@src/fragments/pokedex/; func_8F1008EC, func_8F102D98 in
+ * //@src/fragments/debug_model_viewer/; func_8F800924, func_8F801988 in //@src/fragments/debug_pokemon_editor/;
+ * func_8FB00E40, func_8FB011DC in //@src/fragments/debug_registered_pokemon_editor/.
+ * Checked in pj64 RAM against pret pokecrystal species names: ranks 1-253 give ABRA, AERODACTYL, AIPOM ... ZAPDOS,
+ * ZUBAT, then ???, in alphabetical order with EGG at rank 0x32.
  */
 u8 Species_GetByNameRank(u8 arg0) { extern u8 D_8009F87F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F87F[arg0]; return 0; }
 
-// The name rank of species arg0
+/**
+ * Returns the name rank of species arg0 (1..0xFD), or 0 when out of range. Table D_8009F97F.
+ * Checked in pj64 RAM: the exact inverse of Species_GetByNameRank for all 253 ranks.
+ */
 u8 Species_GetNameRank(u8 arg0) { extern u8 D_8009F97F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F97F[arg0]; return 0; }
 
 // The species at name rank arg0 in the order without the Egg (the rules panel's and rule editor's species grids);
@@ -46,37 +54,61 @@ u8 func_800734CC(u8 arg0) {
 
 /**
  * Returns the move at name rank arg0 (1..0xFB), or 0 when out of range. Table D_8009FA7F.
- * Called by 5 functions: func_882254B8 in //@src/fragments/lab_pc/; func_8F800924, func_8F801988 in //@src/fragments/debug_pokemon_editor/; func_8FB00E40, func_8FB011DC in //@src/fragments/debug_registered_pokemon_editor/.
+ * Called by 5 functions: func_882254B8 in //@src/fragments/lab_pc/; func_8F800924, func_8F801988 in
+ * //@src/fragments/debug_pokemon_editor/; func_8FB00E40, func_8FB011DC in
+ * //@src/fragments/debug_registered_pokemon_editor/.
+ * Checked in pj64 RAM against pret pokecrystal move names: ranks 1-251 give ABSORB, ACID, ACID ARMOR ... WRAP, ZAP
+ * CANNON in exact alphabetical order.
  */
 u8 Move_GetByNameRank(u8 arg0) { extern u8 D_8009FA7F[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009FA7F[arg0]; return 0; }
 
 /**
- * Returns the name rank of move arg0 (1..0xFB), or 0 when out of range. Table D_8009FB7B; inverse of Move_GetByNameRank.
- * Called by func_8F8015A8 (//@src/fragments/debug_pokemon_editor/fragment77_code.c), func_8FB00C1C (//@src/fragments/debug_registered_pokemon_editor/fragment9_code.c).
+ * Returns the name rank of move arg0 (1..0xFB), or 0 when out of range. Table D_8009FB7B; inverse of
+ * Move_GetByNameRank.
+ * Called by func_8F8015A8 (//@src/fragments/debug_pokemon_editor/fragment77_code.c), func_8FB00C1C
+ * (//@src/fragments/debug_registered_pokemon_editor/fragment9_code.c).
+ * Checked in pj64 RAM: the exact inverse of Move_GetByNameRank for all 251 ranks.
  */
 u8 Move_GetNameRank(u8 arg0) { extern u8 D_8009FB7B[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009FB7B[arg0]; return 0; }
 
 /**
  * Returns the item at name rank arg0 (1..0xFA), or 0 when out of range. Table D_8009FC77.
- * Called by 4 functions: func_8F800924, func_8F801988 in //@src/fragments/debug_pokemon_editor/; func_8FB00E40, func_8FB011DC in //@src/fragments/debug_registered_pokemon_editor/.
+ * Called by 4 functions: func_8F800924, func_8F801988 in //@src/fragments/debug_pokemon_editor/; func_8FB00E40,
+ * func_8FB011DC in //@src/fragments/debug_registered_pokemon_editor/.
+ * Checked in pj64 RAM against pret pokecrystal item names: ranks give AMULET COIN, ANTIDOTE, AWAKENING, BASEMENT KEY,
+ * BERRY ... in alphabetical order, with the TERU-SAMA placeholder ids last.
  */
 u8 Item_GetByNameRank(u8 arg0) { extern u8 D_8009FC77[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FC77[arg0]; return 0; }
 
 /**
- * Returns the name rank of item arg0 (1..0xFA), or 0 when out of range. Table D_8009FD73; inverse of Item_GetByNameRank. Also the sort key function the Lab PC installs for item sorting (//@src/fragments/lab_pc/fragment31_1A03C0.c).
- * Called by func_8821CC0C (//@src/fragments/lab_pc/fragment31_18F6D0.c), func_8F8015A8 (//@src/fragments/debug_pokemon_editor/fragment77_code.c), func_8FB00C1C (//@src/fragments/debug_registered_pokemon_editor/fragment9_code.c). Address taken by LabPC_ApplyBytePairSortOrder (//@src/fragments/lab_pc/fragment31_1A03C0.c:119), func_88220050 (//@src/fragments/lab_pc/fragment31_190BB0.c:824).
+ * Returns the name rank of item arg0 (1..0xFA), or 0 when out of range. Table D_8009FD73; inverse of
+ * Item_GetByNameRank. Also the sort key function the Lab PC installs for item sorting
+ * (//@src/fragments/lab_pc/fragment31_1A03C0.c).
+ * Called by func_8821CC0C (//@src/fragments/lab_pc/fragment31_18F6D0.c), func_8F8015A8
+ * (//@src/fragments/debug_pokemon_editor/fragment77_code.c), func_8FB00C1C
+ * (//@src/fragments/debug_registered_pokemon_editor/fragment9_code.c). Address taken by LabPC_ApplyBytePairSortOrder
+ * (//@src/fragments/lab_pc/fragment31_1A03C0.c:119), func_88220050 (//@src/fragments/lab_pc/fragment31_190BB0.c:824).
+ * Checked in pj64 RAM: the exact inverse of Item_GetByNameRank for all 250 ranks.
  */
 u8 Item_GetNameRank(u8 arg0) { extern u8 D_8009FD73[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FD73[arg0]; return 0; }
 
 /**
- * Returns the id at rank arg0 (1..0xFA) in the second 250-entry order, table D_8009FE6F; inverse of Item_GetAlternateRank.
+ * Returns the id at rank arg0 (1..0xFA) in the second 250-entry order, table D_8009FE6F; inverse of
+ * Item_GetAlternateRank.
  * No caller in code or data found statically.
+ * Checked in pj64 RAM: a permutation of the item ids (ICE HEAL, FULL RESTORE, TERU-SAMA ...), not the English
+ * alphabetical order. What the order is based on is not known.
  */
 u8 Item_GetByAlternateRank(u8 arg0) { extern u8 D_8009FE6F[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FE6F[arg0]; return 0; }
 
 /**
- * Returns the rank of id arg0 (1..0xFA) in the second 250-entry order, table D_8009FF6B. The Lab PC uses it in place of Item_GetNameRank as the sort key function (//@src/fragments/lab_pc/fragment31_1A03C0.c, func_88220050 in //@src/fragments/lab_pc/fragment31_190BB0.c).
- * Address taken by LabPC_ApplyBytePairSortOrder (//@src/fragments/lab_pc/fragment31_1A03C0.c:119), func_88220050 (//@src/fragments/lab_pc/fragment31_190BB0.c:822).
+ * Returns the rank of id arg0 (1..0xFA) in the second 250-entry order, table D_8009FF6B. The Lab PC uses it in place
+ * of Item_GetNameRank as the sort key function (//@src/fragments/lab_pc/fragment31_1A03C0.c, func_88220050 in
+ * //@src/fragments/lab_pc/fragment31_190BB0.c).
+ * Address taken by LabPC_ApplyBytePairSortOrder (//@src/fragments/lab_pc/fragment31_1A03C0.c:119), func_88220050
+ * (//@src/fragments/lab_pc/fragment31_190BB0.c:822).
+ * Checked in pj64 RAM: the exact inverse of Item_GetByAlternateRank for all 250 ids. What the order is based on is not
+ * known.
  */
 u8 Item_GetAlternateRank(u8 arg0) {
     if (arg0 > 0 && arg0 < 0xFB) return D_8009FF6B[arg0];

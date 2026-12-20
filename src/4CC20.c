@@ -119,9 +119,11 @@ extern s32 D_80097120; void func_8004C398(void) { D_80097120 = 0; }
 // the pool function of a cached file: forgets it in the file table when the pool frees it
 void func_8004C3A4(s32 unused, u8 *arg1) { *(s32 *)arg1 = 0; }
 
-/* Returns the cached copy of file arg1 of archive arg0 (the pointer at 0x08 of its 0x10-byte file entry), or 0 when
- * arg1 is out of range or the file is not loaded. Called by ResourceManager_LoadFile, ResourceManager_FreeFile, Text_LookupString,
- * ResourceManager_GetTexture and func_8004DE84. */
+/* Returns the cached copy of file arg1 of archive arg0 (the pointer at 0x08 of its 0x10-byte entry, archive + 0x18 +
+ * arg1 * 0x10), or 0 when arg1 is past the file count at 0x0C or the file is not loaded. That slot is the one
+ * ResourceManager_LoadFile registers with main_pool_set_func and func_8004C3A4 zeroes when the pool frees the file.
+ * Called by ResourceManager_LoadFile, ResourceManager_FreeFile, Text_LookupString, ResourceManager_GetTexture and
+ * func_8004DE84. */
 s32 BinArchive_GetLoadedFile(s32 arg0, s32 arg1) {
     s32 result;
     unk_func_8004C3B0_entry *entry;
@@ -360,8 +362,8 @@ s32 Texture_GetSize(u8 *arg0) { s32 value = -1; if (arg0 != NULL) { value = arg0
 /* Returns the texel data after a texture's 8-byte TextureRenderHeader, or NULL. */
 u8 *Texture_GetData(u8 *arg0) { u8 *value = NULL; if (arg0 != NULL) { value = arg0 + 8; } return value; }
 
-/* Returns the byte size of the pixel data of texture arg0 (width * height at 4, 8, 16 or 32 bits per texel by its
- * size field); 0 for NULL. Called by Texture_GetPalette. */
+/* Returns the byte size of the pixel data of texture arg0: width * height at 4, 8, 16 or 32 bits per texel for size
+ * field 0-3 (G_IM_SIZ_4b..G_IM_SIZ_32b); 0 for NULL or another size. Only caller: Texture_GetPalette. */
 s32 Texture_GetPixelDataSize(u8 *arg0) {
     s32 result = 0;
     if (arg0 != NULL) {
@@ -377,8 +379,9 @@ s32 Texture_GetPixelDataSize(u8 *arg0) {
   }
 
 extern s32 Texture_GetPixelDataSize(u8 *);
-/* Returns the CI palette that follows the pixel data of texture arg0, or NULL when the texture's byte 4 is not 2.
- * Called by Texture_DrawChunked. */
+/* Returns the palette of texture arg0, which sits 8 bytes after the end of its pixel data
+ * (Texture_GetData + Texture_GetPixelDataSize + 8), or NULL when the format byte 4 is not 2 (G_IM_FMT_CI, the only
+ * format that has a palette). Called by Texture_DrawChunked. */
 u8 *Texture_GetPalette(u8 *arg0) {
     u8 *result;
     u8 *base;

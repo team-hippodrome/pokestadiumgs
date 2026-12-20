@@ -259,11 +259,9 @@ s32 Flash_TransferPages(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
-/*
- * Erases flash sector arg0 by calling osFlashSectorErase with arg0 << 7 (sector index times 0x80
- * bytes). Returns the libultra result, which callers compare against -1.
- * Called by Save_FlushBank (//@src/517E0.c, two loops that retry while the result is -1).
- */
+/* Erases 16 KiB flash sector arg0: osFlashSectorErase takes a page number and a sector is 128 pages of 128 bytes,
+ * so arg0 << 7 is the sector's first page. Returns the libultra result (-1 on failure).
+ * Called by Save_FlushBank (//@src/517E0.c, two loops that retry while the result is -1). */
 s32 Flash_EraseSector(s32 arg0) { return osFlashSectorErase(arg0 << 7); }
 
 extern void Dma_QueueRomRead(s32, u8 *, u8 *, s32, OSMesgQueue *, s32);

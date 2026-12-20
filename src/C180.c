@@ -22,10 +22,8 @@ s8 *HAL_Strcpy(s8 *arg0, s8 *arg1) {
 }
 
 extern s32 strlen();
-/*
- * Appends the string arg1 to the end of arg0 (strcat behavior: the end is found with strlen and the terminator is copied).
- * Returns arg0. No caller found in code or data statically.
- */
+/* Appends the string arg1 to the end of arg0 and returns arg0 (strcat: the end is found with strlen and the bytes
+ * are copied up to and including the terminator; code-evident). No caller found in code or data statically. */
 s8 *String_Append(s8 *arg0, s8 *arg1) {
     s8 *dst;
     s8 temp;
