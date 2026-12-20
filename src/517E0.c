@@ -1661,9 +1661,9 @@ void Save_UnlockStage(s32 arg0) {
 
 extern s32 Save_GetRecordBank(s32 arg0, s32 arg1);
 extern void func_80051864(s32 a0,s32 a1);
-/* Fills save record 0x15 (0x1A0 bytes): a 0x20-byte header from arg0, Pokemon count arg2 and arg2 Pokemon packed from
+/* Fills save record 0x15 (0x1A0 bytes), the suspend data of a cup or castle run: a 0x20-byte header from arg0, Pokemon count arg2 and arg2 Pokemon packed from
  * 0x58 to 0x3C bytes, and marks it dirty. Called by func_8006CC18 (//@src/6AA80.c). */
-void func_80054B7C(u8 *arg0, u8 *arg1, s32 arg2) {
+void Save_WriteSuspendData(u8 *arg0, u8 *arg1, s32 arg2) {
     unk_func_800511A4 *temp_v0;
     u8 *var_s0;
     u8 *var_s2;

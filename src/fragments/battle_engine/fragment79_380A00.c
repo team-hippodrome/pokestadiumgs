@@ -5007,14 +5007,14 @@ void BattleAnim_Dispatch_247(s32 arg0) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-s32 func_8006A3E0();                                /* extern */
+s32 BattleSetup_GetModeCode();                                /* extern */
 s32 func_8006AC70();                                /* extern */
 void BattleAnim_LoadCameraTrackResource(u8);                         /* extern */
 
 void func_8411D65C(void) {
     s32 temp_v1;
 
-    temp_v1 = func_8006A3E0() & 0xFF00;
+    temp_v1 = BattleSetup_GetModeCode() & 0xFF00;
     switch (temp_v1) {                              /* irregular */
     case 0x300:
         if ((D_841910D8 >= 9) && (D_841910D8 < 0xD)) {

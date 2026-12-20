@@ -1015,11 +1015,11 @@ void func_8FB021F8(unk_func_8FB02108 *state) {
     func_80055028();
 }
 
-extern s32 func_8006B7FC(s32);
+extern s32 BattleSetup_GetModeForTeamGroup(s32);
 struct MsgState *func_8FB02418(s32 arg0)
 {
   s32 temp_v0;
-  temp_v0 = func_8006B7FC(arg0);
+  temp_v0 = BattleSetup_GetModeForTeamGroup(arg0);
   return func_800718B8(func_8006A600(temp_v0 & 0xFFFF, (temp_v0 & 0xFF) & 0xFFu, 0));
 }
 

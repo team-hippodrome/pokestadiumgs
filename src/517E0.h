@@ -208,7 +208,7 @@ u8 func_800549DC(s32 arg0);
 void func_80054A24(s32 arg0, u8 arg1);
 s32 Save_IsStageUnlocked(s32 arg0);
 void Save_UnlockStage(s32 arg0);
-void func_80054B7C(u8 *arg0, u8 *arg1, s32 arg2);
+void Save_WriteSuspendData(u8 *arg0, u8 *arg1, s32 arg2);
 s32 func_80054CC4(u8 *arg0, u8 *arg1);
 s32 func_80055028(void);
 void Save_ResetBank(s32 arg0, u32 arg1);

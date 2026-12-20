@@ -862,10 +862,10 @@ void func_84301DEC(void *arg0) {
 s32 func_843020F0(void) {
     s32 mode;
 
-    if (func_8006A388() != 0) {
+    if (BattleSetup_IsRound2() != 0) {
         return 1;
     }
-    mode = func_8006A3E0() & 0xFF00;
+    mode = BattleSetup_GetModeCode() & 0xFF00;
     if ((mode == 0x100) || (mode == 0x200)) {
         return 1;
     }

@@ -883,13 +883,13 @@ void func_82602888(void) {
 }
 
 
-extern s32 func_8006AD10(u16, s16, s16);
+extern s32 BattleSetup_GetStage(u16, s16, s16);
 extern s32 Save_IsStageUnlocked(s32);
 extern void Save_UnlockStage(s32);
 
 void func_826028E0(Func826028E0StateX *arg0) {
     s32 value;
-    value = func_8006AD10(arg0->unk_08, arg0->unk_0A, arg0->unk_88);
+    value = BattleSetup_GetStage(arg0->unk_08, arg0->unk_0A, arg0->unk_88);
     if (value != -1) {
         if (Save_IsStageUnlocked(value) == 0) {
             Save_UnlockStage(value);
@@ -1299,7 +1299,7 @@ void func_82603684(void) {
 }
 
 extern s32 func_8006CBB8(s32);
-extern s32 func_8006CBA0(s32, s32);
+extern s32 BattleSetup_IsLastBattle(s32, s32);
 extern u16 Save_GetCastleRoomClearBit(s32);
 void func_826036DC(void *arg0) {
     s32 temp_a0;
@@ -1310,7 +1310,7 @@ void func_826036DC(void *arg0) {
     temp_a0 = *(s16 *)((u8 *)arg0 + 0xA);
     sp24 = temp_a0;
     func_8006CBB8(temp_a0);
-    if (func_8006CBA0(*(s16 *)((u8 *)arg0 + 0x88), *(s16 *)((u8 *)arg0 + 0x8A)) != 0) {
+    if (BattleSetup_IsLastBattle(*(s16 *)((u8 *)arg0 + 0x88), *(s16 *)((u8 *)arg0 + 0x8A)) != 0) {
         sp1E = Save_GetCastleRoomClearBit(sp24);
         temp_v0 = func_8006CBB8(sp24);
         switch (temp_v0) {
@@ -1332,7 +1332,7 @@ void func_826036DC(void *arg0) {
 
 void func_826037BC(void *arg0) {
     func_8006CBB8(*(s16 *)((u8 *)(arg0) + (0xA)));
-    if (func_8006CBA0(*(s16 *)((u8 *)(arg0) + (0x88)), *(s16 *)((u8 *)(arg0) + (0x8A))) != 0) {
+    if (BattleSetup_IsLastBattle(*(s16 *)((u8 *)(arg0) + (0x88)), *(s16 *)((u8 *)(arg0) + (0x8A))) != 0) {
         (*(s8 *)((u8 *)(&D_826163C0) + (0xA))) = 1;
         func_80055F6C(&D_826163C0, D_82615374);
     }

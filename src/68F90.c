@@ -8,8 +8,8 @@
 #include "615D0.h"
 
 
-extern s32 func_8006A3B8(u16);
-extern s32 func_8006A400(s32);
+extern s32 BattleSetup_SetModeCode(u16);
+extern s32 BattleSetup_SetRoom(s32);
 void func_80068390(s32 arg0) {
     u16 var_a1;
     s16 var_a2;
@@ -46,10 +46,10 @@ void func_80068390(s32 arg0) {
             var_a1 = 0x110;
             break;
     }
-    func_8006A3B8(var_a1);
-    func_8006A400(var_a2);
+    BattleSetup_SetModeCode(var_a1);
+    BattleSetup_SetRoom(var_a2);
 }
-extern s32 func_8006A3E0(void);
+extern s32 BattleSetup_GetModeCode(void);
 extern s32 func_8006A424(void);
 extern void func_80055948(s32);
 extern void func_8006249C(void *, s32, u8 *);
@@ -62,7 +62,7 @@ s32 func_80068464(u8 *arg0) {
     temp_s0 = ((SceneContext68F90 *)arg0)->unk_20;
     result = 0;
     if (temp_s0->unk_423 != 0) {
-        temp_s0->unk_488 = func_8006A3E0();
+        temp_s0->unk_488 = BattleSetup_GetModeCode();
         temp_s0->unk_48A = func_8006A424();
         func_80055948(3);
         temp_v0 = func_8006218C(0x1A, 0, 0, 1);
@@ -79,11 +79,11 @@ extern SceneContext68F90 *BattleScene_ResetParticipantModelFlags(s32);
 extern SceneSub68F90 *func_8006A278(void);
 extern void func_8006B790(s32);
 extern void func_8006B428(s32, s32);
-extern s32 func_8006A3E0(void);
+extern s32 BattleSetup_GetModeCode(void);
 extern s32 func_8006A424(void);
-extern s32 func_8006A388(void);
+extern s32 BattleSetup_IsRound2(void);
 extern s32 func_8006A600(s32, s32, s32);
-extern s32 func_8006A444(s32);
+extern s32 BattleSetup_SetRules(s32);
 extern s32 func_8006A4AC(void *);
 extern s32 func_8006ABD8(void *);
 extern s32 func_8006AC28(s32);
@@ -91,11 +91,11 @@ extern s32 func_8006A2EC(void);
 extern s32 func_8006A48C(void);
 extern s32 func_8006A51C(s32);
 extern s32 func_8006AEB4(void);
-extern s32 func_8006AC4C(s16);
-extern s32 func_8006ACCC(s16);
+extern s32 BattleSetup_SetTrainerIndex(s16);
+extern s32 BattleSetup_SetBattleCount(s16);
 extern s32 func_8006AC70(void);
-extern s32 func_8006AD10(s32, s32, s32);
-extern s32 func_8006AE90(s32);
+extern s32 BattleSetup_GetStage(s32, s32, s32);
+extern s32 BattleSetup_SetStage(s32);
 extern void *func_8006C9F4(void);
 extern s32 func_8006C58C(void);
 extern void *func_8006BAC4(void);
@@ -152,17 +152,17 @@ void func_800684F0(void) {
                 } else {
                     state = 4;
                     func_80068390(mode);
-                    if ((func_8006A3E0() & 0xFF) != 0x10) {
-                        temp_s1 = func_8006A3E0() & 0xFFFF;
+                    if ((BattleSetup_GetModeCode() & 0xFF) != 0x10) {
+                        temp_s1 = BattleSetup_GetModeCode() & 0xFFFF;
                         temp_s0 = func_8006A424();
-                        func_8006A444(func_8006A600(temp_s1 & 0xFFFF, temp_s0, func_8006A388()));
+                        BattleSetup_SetRules(func_8006A600(temp_s1 & 0xFFFF, temp_s0, BattleSetup_IsRound2()));
                     } else {
                         func_8006A4AC((u8 *)context->unk_34 + 0xC);
                     }
                     func_8006ABD8(&config);
                     func_8006AC28(0);
                 }
-                func_8006B428(*(s32 *)context->unk_34, (func_8006A3E0() & 0xFF) != 2);
+                func_8006B428(*(s32 *)context->unk_34, (BattleSetup_GetModeCode() & 0xFF) != 2);
                 *(s32 *)context->unk_34 = 0;
             } else {
                 state = 0;
@@ -175,11 +175,11 @@ void func_800684F0(void) {
                 Fragment_Load((((u32)D_84300000 & 0x0FF00000) >> 20) - 16, fragment81_ROM_START, fragment82_ROM_START);
                 Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 16,
                                      fragment20_ROM_START, fragment21_ROM_START, 1, (u32)context->unk_2C);
-                func_8006AC4C(context->unk_2C->unk_88);
-                func_8006ACCC(context->unk_2C->unk_8A);
-                temp_s1 = func_8006A3E0() & 0xFFFF;
+                BattleSetup_SetTrainerIndex(context->unk_2C->unk_88);
+                BattleSetup_SetBattleCount(context->unk_2C->unk_8A);
+                temp_s1 = BattleSetup_GetModeCode() & 0xFFFF;
                 temp_s0 = func_8006A424();
-                func_8006AE90(func_8006AD10(temp_s1 & 0xFFFF, temp_s0, func_8006AC70()));
+                BattleSetup_SetStage(BattleSetup_GetStage(temp_s1 & 0xFFFF, temp_s0, func_8006AC70()));
             }
             break;
         case 5: {

@@ -32,8 +32,8 @@ void func_800661F0(void) {
     main_pool_push_state(0x706D7063);
     context = BattleScene_ResetParticipantModelFlags(0);
     func_8006A1FC((s32)work);
-    func_8006A3B8(1024);
-    func_8006ACCC(1);
+    BattleSetup_SetModeCode(1024);
+    BattleSetup_SetBattleCount(1);
     do {
         main_pool_push_state(0x706D6C70);
         switch (state) {
@@ -48,15 +48,15 @@ void func_800661F0(void) {
             case 1:
                 state = 2;
                 mode = 1;
-                func_8006A444(12);
-                func_8006A400(context->unk_30->unk_00 + 25);
-                fragment_b = func_8006A3E0() & 0xFFFF;
+                BattleSetup_SetRules(12);
+                BattleSetup_SetRoom(context->unk_30->unk_00 + 25);
+                fragment_b = BattleSetup_GetModeCode() & 0xFFFF;
                 fragment_a = func_8006A424();
-                func_8006AB8C((u16)fragment_b, fragment_a, func_8006A388());
-                func_8006AC4C(context->unk_30->unk_01);
+                BattleSetup_SetTrainerSet((u16)fragment_b, fragment_a, BattleSetup_IsRound2());
+                BattleSetup_SetTrainerIndex(context->unk_30->unk_01);
                 func_8006ABD8(&config);
                 func_8006AC28(0);
-                func_8006AE90(27);
+                BattleSetup_SetStage(27);
                 break;
             case 2:
                 state = 6;

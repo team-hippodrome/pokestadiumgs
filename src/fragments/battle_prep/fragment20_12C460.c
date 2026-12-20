@@ -5,7 +5,7 @@ extern s32 D_826153D4, D_826153D8, D_826153DC;
 
 extern s32 D_826153C8, D_826153CC;
 extern s32 D_826155F4, D_826155F8, D_826155FC;
-extern s32 func_8006CBA0(s32, s32);
+extern s32 BattleSetup_IsLastBattle(s32, s32);
 extern void func_80043A30(void *, void *, s32);
 extern s32 func_8004418C(void *, s32, s32, s32);
 extern s32 func_80043BD4(void *, s32, s32);
@@ -4615,7 +4615,7 @@ s32 func_826101B4(s32 arg0) {
             *fp &= 0xFFDF;
             *fp |= 0x40;
             *fp &= ~0x100;
-            if (func_826058CC(B[7]) == 0 && func_8006CBA0(*(s16 *)(B + 0x88), *(s16 *)(B + 0x8A)) != 0) {
+            if (func_826058CC(B[7]) == 0 && BattleSetup_IsLastBattle(*(s16 *)(B + 0x88), *(s16 *)(B + 0x8A)) != 0) {
                 *fp &= 0xFFEF;
             } else {
                 *fp |= 0x10;
@@ -4648,7 +4648,7 @@ s32 func_826101B4(s32 arg0) {
             *fp |= 0x40;
             if (func_826058CC(B[7]) == 0) {
                 *fp |= 0x100;
-                if (func_8006CBA0(*(s16 *)(B + 0x88), *(s16 *)(B + 0x8A)) != 0) {
+                if (BattleSetup_IsLastBattle(*(s16 *)(B + 0x88), *(s16 *)(B + 0x8A)) != 0) {
                     *fp |= 0x200;
                 }
             }
