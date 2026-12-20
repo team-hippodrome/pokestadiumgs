@@ -61,7 +61,7 @@ void func_8F8000D0(void *arg0, s32 arg1) {
             Font_PrintfAligned(*(u16 *)((u8 *)arg0 + 2), *(u16 *)((u8 *)arg0 + 4), 2, (const char *)D_8F8038A0, (const char *)((u8 *)arg0 + 0x10));
             if (D_8F809FB0->unk_00 != 0) {
                 slot = D_8F809FB0->unk_00;
-                result = (s32)func_8004B7A4(slot);
+                result = (s32)SpeciesModel_GetName(slot);
                 Font_Printf(*(u16 *)((u8 *)arg0 + 2), *(u16 *)((u8 *)arg0 + 4), (const char *)D_8F8038A4, result,
                               func_8006461C(D_8F809FB0->unk_20) == 1 ? D_8F8038AC :
                               func_8006461C(D_8F809FB0->unk_20) == 2 ? D_8F8038B0 : D_8F8038B4);
@@ -271,7 +271,7 @@ void func_8F800924(void) {
                     Font_PrintfAligned(state->numeric.geometry[0] + 0x50, state->numeric.geometry[1] + row, 2,
                                   D_8F80393C, value);
                     Font_DrawString((u8 *)D_8F809FEC, state->numeric.geometry[0] + 0x50, state->numeric.geometry[1] + row,
-                                  (const char *)func_8004B7A4(value), 1);
+                                  (const char *)SpeciesModel_GetName(value), 1);
                     break;
                 }
                 case 5:

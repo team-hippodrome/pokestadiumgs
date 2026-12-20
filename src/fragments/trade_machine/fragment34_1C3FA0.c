@@ -490,7 +490,7 @@ void func_8850779C(void) {
             Font_SetActive(8, 1);
             s0 = (s16)(k * 0x11C + 0x97);
             s2 = 0xA4;
-            { u8 id = (s3[0x1E] & 1) ? 0xFD : s3[0]; Font_DrawString(D_8800687C, s0, s2, func_8004B7A4(id), 1); }
+            { u8 id = (s3[0x1E] & 1) ? 0xFD : s3[0]; Font_DrawString(D_8800687C, s0, s2, SpeciesModel_GetName(id), 1); }
             s2 = (s16)(s2 + 0x1A);
             if (!(s3[0x1E] & 1)) {
                 Font_DrawString(D_8800687C, s0, s2, (s32)(s3 + 0x34), 1);

@@ -45,13 +45,13 @@ void func_88300054(s16 arg0, u8 arg1, u8 arg2) {
     func_88001D0C(D_8860189C);
     func_88307FB0(D_8860189C);
     D_88308DF8[0] = *((u16 **)(u32)D_88601898)[*(s16 *)(D_8860189C + 8)];
-    func_8004B7A4(D_88308DF8[0]);
+    SpeciesModel_GetName(D_88308DF8[0]);
     ModelPreview_SetSpecies(D_88308DE8, D_88308DF8[0]);
-    func_8004B7A4(D_88308DF8[0]);
+    SpeciesModel_GetName(D_88308DF8[0]);
     D_88308DFA = D_88308DF8[0];
-    func_8004B7A4(D_88308DF8[0]);
+    SpeciesModel_GetName(D_88308DF8[0]);
     func_88600C38(D_88308DFA, 0);
-    func_8004B7A4(D_88308DF8[0]);
+    SpeciesModel_GetName(D_88308DF8[0]);
     D_88308E11 = 3;
     D_88308E0B = 2;
     D_88308E0C = 2;
@@ -380,9 +380,9 @@ void func_88300B48(void) {
         if (D_88308E11 != 0) {
             goto end;
         }
-        func_8004B7A4(D_88308DF8[0]);
+        SpeciesModel_GetName(D_88308DF8[0]);
         func_80026068(D_88308DF8[0] >= 0xFE ? 0xC9 : D_88308DF8[0]);
-        func_8004B7A4(D_88308DF8[0]);
+        SpeciesModel_GetName(D_88308DF8[0]);
         goto end;
     }
     if (D_88308E12 != 0) {
@@ -935,7 +935,7 @@ void func_88301C00(s32 arg0) {
         }
         GW(0xDE000000, (u32)D_80094F50); Font_ResetDrawState();
         if (*(s32 *)((u8 *)0 + (u32)D_88601890) >= 4) {
-            Font_SetActive(8, 2); t2 = func_8004B7A4(0xC9); s4 = 0x44 - *(s16 *)(0x22 + D_8860189C);
+            Font_SetActive(8, 2); t2 = SpeciesModel_GetName(0xC9); s4 = 0x44 - *(s16 *)(0x22 + D_8860189C);
             for (s6 = 0; s6 < (u32)count; s6++, s4 += 0x1E) {
                 Font_DrawString(D_8800687C, 0x172, s4, t2, 1);
             }
@@ -962,7 +962,7 @@ void func_88301C00(s32 arg0) {
                         s5 = 0xC9;
                     }
                     if (func_886000F0((u16)s5) != 0) {
-                        Font_DrawString(D_8800687C, 0x1AE, s4, func_8004B7A4(s5), 1);
+                        Font_DrawString(D_8800687C, 0x1AE, s4, SpeciesModel_GetName(s5), 1);
                     }
                 }
             }
@@ -1040,7 +1040,7 @@ void func_88301C00(s32 arg0) {
                 if (*(s32 *)((u8 *)0 + (u32)D_88601890) >= 4) {
                     func_88300640();
                 } else {
-                    Font_SetActive(0x10, 1); func_80049064(0x9D, 0x60, 1, func_8004B7A4(s5)); Font_SetActive(4, 0); if (s5 * s5 * s5 * s5 * s5 * s5) { } // FAKE
+                    Font_SetActive(0x10, 1); func_80049064(0x9D, 0x60, 1, SpeciesModel_GetName(s5)); Font_SetActive(4, 0); if (s5 * s5 * s5 * s5 * s5 * s5) { } // FAKE
                     if (func_886000F0((u16)s5) >= 2) {
                         func_80049064(0xCC, 0x98, 2, Text_GetString(2, s5 - 1)); func_80049064(0xCC, 0xAC, 2, Text_GetString(3, s5 - 1));
                     } else {

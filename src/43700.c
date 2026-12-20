@@ -94,7 +94,7 @@ s32 func_80042D74(u8 *arg0, s32 arg1) { s32 result = 0; if (arg0 != NULL) { ((Mo
 
 extern s32 func_80064728(u8 *);
 extern f32 func_8004B888(s32);
-extern s32 func_8004B7E0(s32, Vec3f *);
+extern s32 SpeciesModel_GetRotation(s32, Vec3f *);
 extern void ModelRenderer_ClearDisplayObject(S1_unk_D_86002F58_004_000 *);
 extern void Model_InitDisplayObject(S1_unk_D_86002F58_004_000 *, s16, s16, void *);
 extern s32 SceneObject_SetModelVariant(S1_unk_D_86002F58_004_000 *, s32, u16);
@@ -116,7 +116,7 @@ void ModelPreview_RefreshSelection(void *state) {
     ((ModelPreviewState *)state)->rotationStep = 256;
     ((ModelPreviewState *)state)->countdown = 0;
     ((ModelPreviewState *)state)->scale = func_8004B888(species);
-    func_8004B7E0(species, (Vec3f *)((u8 *)((ModelPreviewState *)state)->model + 0x24));
+    SpeciesModel_GetRotation(species, (Vec3f *)((u8 *)((ModelPreviewState *)state)->model + 0x24));
     *(Vec3s *)((u8 *)((ModelPreviewState *)state)->model + 0x1E) = D_800948DC;
     ModelRenderer_ClearDisplayObject(((ModelPreviewState *)state)->model);
     Model_InitDisplayObject((u8 *)((ModelPreviewState *)state)->model, 0, (s16)species, ((PreviewResourceView *)((ModelPreviewState *)state)->resource)->model->models[0]);

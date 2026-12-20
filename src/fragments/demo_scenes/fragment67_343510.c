@@ -186,7 +186,7 @@ void func_82907274(s16 arg0) {
     if (D_82919D48.state == 0) {
         return;
     }
-    str = func_8004B7A4(arg0);
+    str = SpeciesModel_GetName(arg0);
     halfW = Font_MeasureTextExtent(0x10, 0, str) / 2;
     Font_ResetDrawState();
     Font_SetActive(0x10, 0);

@@ -92,8 +92,8 @@ void func_8822AF00(s32 arg0) {
             result = 0x79;
             break;
         case 0x10:
-            func_8004C54C(0x1B, (s32)func_8004B7A4(((u8 *)D_882345F4)[8]));
-            func_8004C54C(0x1C, (s32)func_8004B7A4(D_8823475C));
+            func_8004C54C(0x1B, (s32)SpeciesModel_GetName(((u8 *)D_882345F4)[8]));
+            func_8004C54C(0x1C, (s32)SpeciesModel_GetName(D_8823475C));
             result = 0x7A;
             break;
         case 0x20:

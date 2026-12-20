@@ -1633,7 +1633,7 @@ void GbSave_ReadGen1PartyPokemon(u8 *out, s32 port, s32 slot) {
     Pokemon_SanitizeImported(out, port, 1);
     row = ((GbSaveBoxName *)party)[slot];
     bcopy(row + 272, out + 76, 11);
-    row = func_8004B7A4(out[0]);
+    row = SpeciesModel_GetName(out[0]);
     GbSave_ImportName(out + 52, (((GbSaveBoxName *)party)[slot]) + 338, row);
     GbSave_ImportName(out + 64, (((GbSaveBoxName *)party)[slot]) + 272, ((GbSavePortView *)D_80128570)[port].trainer_name);
     out[30] = 0;
@@ -1655,7 +1655,7 @@ void GbSave_ReadGsPartyPokemon(u8 *out, s32 port, s32 slot) {
     Pokemon_SanitizeImported(out, port, 1);
     row = ((GbSaveBoxName *)party)[slot];
     bcopy(row + 296, out + 76, 11);
-    row = func_8004B7A4(out[0]);
+    row = SpeciesModel_GetName(out[0]);
     GbSave_ImportName(out + 52, (((GbSaveBoxName *)party)[slot]) + 362, row);
     GbSave_ImportName(out + 64, (((GbSaveBoxName *)party)[slot]) + 296, ((GbSavePortView *)D_80128570)[port].trainer_name);
     out[30] = 0;
@@ -1676,7 +1676,7 @@ void GbSave_ReadCrystalPartyPokemon(u8 *out, s32 port, s32 slot) {
     Pokemon_SanitizeImported(out, port, 1);
     row = ((GbSaveBoxName *)party)[slot];
     bcopy(row + 296, out + 76, 11);
-    row = func_8004B7A4(out[0]);
+    row = SpeciesModel_GetName(out[0]);
     GbSave_ImportName(out + 52, (((GbSaveBoxName *)party)[slot]) + 362, row);
     GbSave_ImportName(out + 64, (((GbSaveBoxName *)party)[slot]) + 296, D_80128570 + port * 112 + 82);
     out[30] = 0;
@@ -1777,7 +1777,7 @@ void GbSave_ReadGen1BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot) {
         GbMon_UnpackGen1Box(mon, base->pokemon[slot]);
         Pokemon_SanitizeImported(mon, port, 2);
         bcopy(base->trainer_names[slot], mon + 76, 11);
-        GbSave_ImportName(mon + 52, base->nicknames[slot], (u8 *)func_8004B7A4(mon[0]));
+        GbSave_ImportName(mon + 52, base->nicknames[slot], (u8 *)SpeciesModel_GetName(mon[0]));
         GbSave_ImportName(mon + 64, base->trainer_names[slot], ((GbSavePortView *)D_80128570)[port].trainer_name);
         mon[30] = 0;
         if (mon[0] == 25 && ((GbSavePortView *)D_80128570)[port].version == 4 &&
@@ -1799,7 +1799,7 @@ void GbSave_ReadGen2BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot) {
         GbMon_UnpackGen2Box(mon, base->pokemon[slot]);
         Pokemon_SanitizeImported(mon, port, 0);
         bcopy(base->trainer_names[slot], mon + 76, 11);
-        GbSave_ImportName(mon + 52, base->nicknames[slot], (u8 *)func_8004B7A4(mon[0]));
+        GbSave_ImportName(mon + 52, base->nicknames[slot], (u8 *)SpeciesModel_GetName(mon[0]));
         GbSave_ImportName(mon + 64, base->trainer_names[slot], D_80128570 + port * 112 + 0x52);
         mon[30] = 0;
         if (base->species[slot] == EGG) {

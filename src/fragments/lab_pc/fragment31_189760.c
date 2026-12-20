@@ -870,7 +870,7 @@ void func_8821811C(void) {
                 } } else {
                 func_880006E0(&D_88005FA0); }
             Font_SetLetterSpacing(1);
-            s6 = y + 2; Font_DrawString(D_8800687C, 0x52, s6, func_8004B7A4(s0), 1); switch (D_88234746) { case 0:
+            s6 = y + 2; Font_DrawString(D_8800687C, 0x52, s6, SpeciesModel_GetName(s0), 1); switch (D_88234746) { case 0:
             case 1:
             case 3:
                 func_880006E0(&D_88005FA0);

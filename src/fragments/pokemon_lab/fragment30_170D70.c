@@ -86,7 +86,7 @@ void func_881038A0(void) {
     *(u32 *)(mon + 8) = Pokemon_ExpForLevel(mon[0], mon[0x1D]);
     mon[0x21] = mon[0x1D];
     mon[0x22] = 0x7F;
-    HAL_Strcpy((s8 *)(mon + 0x34), func_8004B7A4(mon[0]));
+    HAL_Strcpy((s8 *)(mon + 0x34), SpeciesModel_GetName(mon[0]));
     HAL_Strcpy((s8 *)(mon + 0x40), Text_GetString(0x1E, 0x1A));
     func_80060D70(mon + 0x4C, mon + 0x40);
     Pokemon_RecalcStats(mon);
@@ -399,7 +399,7 @@ void func_88104214(void)
         var = Text_CountLines(Text_GetString(0x1E, 0x19));
         var = var * 0x1A - 6;
         Font_SetLineHeight(0x1A);
-        func_8004C54C(0x19, func_8004B7A4(*(u8 *)((u8 *)D_88104EA0 + 0xA3)));
+        func_8004C54C(0x19, SpeciesModel_GetName(*(u8 *)((u8 *)D_88104EA0 + 0xA3)));
         func_8004C54C(0x4B, ((s32 *)((u8 *)D_88104EA0 + 0x54))[*(s16 *)((u8 *)D_88104EA0 + 0x44)]);
         func_80049064(0xA9, 0xCB - (var >> 1), 1, Text_FormatString(sp48, 0x100, 0x1E, 0x19));
     } else {
@@ -538,7 +538,7 @@ s32 func_88104730(u8 arg0) {
     *(s16 *)((u8 *)*(void **)((u8 *)D_88104EA0) + 0x12) = 0xB6;
     *(void **)((u8 *)D_88104EA0 + 4) = &D_8800ED50[func_88004804((u8 *)D_88104EA0 + 8, 1, 0x11E, 0x70, 0, 3, 0xFF, 0xFF, 0xFF, D_88000E4C, D_88000E4C, D_88000E4C, D_88000E4C, 0, 0)];
     D_880068B4 = 0;
-    func_8004C54C(0x19, func_8004B7A4(arg0));
+    func_8004C54C(0x19, SpeciesModel_GetName(arg0));
     Text_FormatString((u8 *)D_88104EA0 + 0x62, 0x40, 0x1E, 0x15);
     j = 0;
     for (; j < 3; j++) {

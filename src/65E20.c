@@ -9,7 +9,7 @@
 extern void _bzero(void *, s32);
 
 
-/* mkdraft:func_80065220 begin */
+/* mkdraft:Title_RunSceneCommand begin */
 extern u8 D_82E00000[];
 extern u8 D_83400000[];
 extern u8 fragment27_ROM_START[];
@@ -21,7 +21,9 @@ extern void func_800355E4(s32);
 extern u32 BattleSetup_CreateDemoSceneArgs(void);
 
 
-void func_80065220(u32 arg0, s32 arg1) {
+/* Runs the scene that a title screen command selects (case `arg0`, argument
+ * `arg1`), each in its own 'dbug' pool state. */
+void Title_RunSceneCommand(u32 arg0, s32 arg1) {
     /* FAKE: single-use pointer copy. It claims a 4-byte home in this frame; without it the
        frame shifts and the diff scores 60. */
     u8 *D_81100000_ptr = D_81100000;
@@ -143,7 +145,7 @@ void func_80065220(u32 arg0, s32 arg1) {
     }
     main_pool_pop_state(0x64627567);
 }
-/* mkdraft:func_80065220 end */
+/* mkdraft:Title_RunSceneCommand end */
 
 extern void func_800354B4(s32, s32, s32);
 extern void func_800355E4(s32);
@@ -158,7 +160,9 @@ s32 func_800657B0(void) {
 
 extern unk_D_8009DEA4 D_8009DEA4;
 
-void func_80065814(u32 arg0) {
+/* Attract mode battle: builds a battle record with one of six demo team choices
+ * (picked by `arg0`) and runs the battle engine with it. */
+void Title_RunDemoBattle(u32 arg0) {
     u8 *record;
     u8 *buffer;
     s32 selection;
@@ -183,12 +187,14 @@ void func_80065814(u32 arg0) {
         fragment79_ROM_START, fragment80_ROM_START, selection, (u32)record);
 }
 
-void func_80065974(u32 arg0) {
+/* Runs attract demo `arg0`: even numbers run a demo battle, odd numbers a
+ * mini-game demo; every third mini-game demo is followed by the boot sequence. */
+void Title_RunAttractDemo(u32 arg0) {
     s32 temp_v0;
     temp_v0 = arg0 & 1;
     switch (temp_v0) {
     case 0:
-        func_80065814(arg0 >> 1);
+        Title_RunDemoBattle(arg0 >> 1);
         Audio_ResetRequestId();
         return;
     case 1:
@@ -204,7 +210,9 @@ void func_80065974(u32 arg0) {
 }
 
 
-void func_80065A18(void) {
+/* Game state 1: runs the title screen and acts on its command word (low byte
+ * 1: attract demo, 2: scene command, else main menu) until the state changes. */
+void Game_State01_TitleLoop(void) {
     u16 iteration = 0;
     u32 command;
     u32 high_byte;
@@ -220,11 +228,11 @@ void func_80065A18(void) {
         main_pool_push_state('loop');
         switch (low_byte) {
         case 2:
-            func_80065220(middle_byte, high_byte);
+            Title_RunSceneCommand(middle_byte, high_byte);
             Audio_ResetRequestId();
             break;
         case 1:
-            func_80065974(iteration);
+            Title_RunAttractDemo(iteration);
             iteration++;
             break;
         default:

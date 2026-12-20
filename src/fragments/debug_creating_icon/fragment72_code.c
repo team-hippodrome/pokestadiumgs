@@ -96,7 +96,7 @@ void func_8F400198(void) {
 
 
 extern s32 ModelPreview_SetSpecies(void *, s32);
-extern s32 func_8004B7E0(s32, void *);
+extern s32 SpeciesModel_GetRotation(s32, void *);
 extern f32 func_8004B888(s32);
 extern s32 func_8004BA34(s32);
 extern f32 func_8004BAE8(s32, s32);
@@ -204,7 +204,7 @@ void func_8F4001CC(void)
       func_8004BF3C(D_8F4020E4, D_8F4020C2, vec);
       return;
     }
-      func_8004B7E0(D_8F4020C2, vec);
+      SpeciesModel_GetRotation(D_8F4020C2, vec);
       if ((*((u16 *) (((u8 *) D_80087200) + 6))) & 0x200)
     {
       vec[0] -= 1.0f;
@@ -231,7 +231,7 @@ void func_8F4001CC(void)
       func_8004BF3C(D_8F4020E4, D_8F4020C2, vec);
       return;
     }
-      func_8004B7E0(D_8F4020C2, vec);
+      SpeciesModel_GetRotation(D_8F4020C2, vec);
       if ((*((u16 *) (((u8 *) D_80087200) + 6))) & 0x200)
     {
       vec[1] -= 1.0f;
@@ -258,7 +258,7 @@ void func_8F4001CC(void)
       func_8004BF3C(D_8F4020E4, D_8F4020C2, vec);
       return;
     }
-      func_8004B7E0(D_8F4020C2, vec);
+      SpeciesModel_GetRotation(D_8F4020C2, vec);
       if ((*((u16 *) (((u8 *) D_80087200) + 6))) & 0x200)
     {
       vec[2] -= 1.0f;
@@ -508,7 +508,7 @@ void func_8F400C58(void) {
 
 extern void _bzero(void *, s32);
 extern s32 func_80041C98(s32);
-extern u8 *func_8004BA70(s32);
+extern u8 *PokeIcon_LoadPoseTable(s32);
 extern void func_80041E2C(void);
 
 /* The fragment's 0x48-byte runtime block is sState, which
@@ -526,8 +526,8 @@ void func_8F400DE8(void) {
     block->unk_10 = 0;
     block->unk_14 = 0;
     block->unk_18 = 0;
-    block->unk_1C = (s32)func_8004BA70(0);
-    block->unk_20 = (s32)func_8004BA70(1);
+    block->unk_1C = (s32)PokeIcon_LoadPoseTable(0);
+    block->unk_20 = (s32)PokeIcon_LoadPoseTable(1);
     block->unk_24 = 0;
     func_80041E2C();
 }
@@ -566,7 +566,7 @@ void func_8F400EE0(s32 arg0, s32 arg1) {
         func_8004972C(0, 0, 0xFF, 0xFF);
         Font_SetPrimColor(0, 0xFF, 0xFF, 0xFF);
         Font_SetActive(8, 0);
-        Font_PrintfAligned(320, 64, 1, "%03d:%s", D_8F402100, func_8004B7A4(D_8F402100));
+        Font_PrintfAligned(320, 64, 1, "%03d:%s", D_8F402100, SpeciesModel_GetName(D_8F402100));
     }
     Font_DisableTwoCycleTexturing();
     if (D_8F4020CC != NULL) {
@@ -590,7 +590,7 @@ void func_8F400EE0(s32 arg0, s32 arg1) {
         Font_PrintfAligned(400, 260, 1, Text_GetString(66, 31));
         func_8F400E74(D_8F4020E8, 0, D_8F4020EC);
         Font_PrintfAligned(400, 100, 0, "%03d", D_8F4020C2);
-        Font_PrintfAligned(400, 120, 0, "%s", func_8004B7A4(D_8F4020C2));
+        Font_PrintfAligned(400, 120, 0, "%s", SpeciesModel_GetName(D_8F4020C2));
         func_8F400E74(D_8F4020E8, 1, D_8F4020EE);
         Font_PrintfAligned(400, 140, 0, "%4d", (s32)*(f32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x24));
         func_8F400E74(D_8F4020E8, 2, D_8F4020F0);
@@ -888,7 +888,7 @@ s32 func_8F401C30(s32 arg0) {
 /* mkdraft:func_8F401D88 begin */
 extern s32 func_80043064();
 extern s32 ModelPreview_Render(s32 arg0);
-extern s32 func_8004B7E0(s32, void *);
+extern s32 SpeciesModel_GetRotation(s32, void *);
 extern f32 func_8004B888(s32);
 extern s32 func_8004BA34(s32);
 extern f32 func_8004BAE8(s32, s32);
@@ -921,7 +921,7 @@ void func_8F401D88(void) {
                 ModelAnim_SetFrame(*(u8 **)(*pcc + 0x1C), (s16)func_8004BC6C(*pe4, *pc2));
             } else {
                 *(f32 *)(*pcc + 0x10) = func_8004B888(*pc2);
-                func_8004B7E0(*pc2, *(u8 **)(*pcc + 0x1C) + 0x24);
+                SpeciesModel_GetRotation(*pc2, *(u8 **)(*pcc + 0x1C) + 0x24);
                 if (*pf8 != 0) {
                     ModelAnim_SetFrame(*(u8 **)(*pcc + 0x1C), (s16)func_8004BA34(*pc2));
                 }

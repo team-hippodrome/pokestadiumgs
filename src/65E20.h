@@ -20,11 +20,11 @@ typedef struct unk_func_80065220 {
 
 
 /* Function prototypes */
-void func_80065220(u32 arg0, s32 arg1);
+void Title_RunSceneCommand(u32 arg0, s32 arg1);
 s32 func_800657B0(void);
-void func_80065814(u32 arg0);
-void func_80065974(u32 arg0);
-void func_80065A18(void);
+void Title_RunDemoBattle(u32 arg0);
+void Title_RunAttractDemo(u32 arg0);
+void Game_State01_TitleLoop(void);
 void Game_State17_Boot(void);
 
 #endif // _65E20_H_

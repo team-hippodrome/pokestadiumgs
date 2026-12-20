@@ -358,7 +358,7 @@ void func_8F100740(Fragment69MenuState *arg0) {
 }
 
 extern s32 func_80073420(s32);
-extern void *func_8004B7A4(s32);
+extern void *SpeciesModel_GetName(s32);
 void func_8F1008EC(Fragment69MenuState *arg0) {
     void *title;
     s16 *position;
@@ -393,7 +393,7 @@ void func_8F1008EC(Fragment69MenuState *arg0) {
         } else {
             species = func_80073420(index & 0xFF);
         }
-        name = func_8004B7A4(species);
+        name = SpeciesModel_GetName(species);
         if (name == NULL) {
             if (func_8003514C() == 0) {
                 name = D_8F10398C;
@@ -445,13 +445,13 @@ void func_8F100C64(f32 arg0, void *arg1) {
     GeoCamera_SetPerspective((void *)(u32)*(s32 *)((u8 *)(u32)D_8F1DECA4 + 0xC), 30.0f, 100.0f / arg0, 12800.0f / arg0);
 }
 
-extern s32 func_8004B7E0(s32, void *);
+extern s32 SpeciesModel_GetRotation(s32, void *);
 extern s32 func_8004B8E4(s32);
 
 void func_8F100D58(s32 arg0, void *arg1) {
     Vec3f sp1C;
 
-    func_8004B7E0(arg0, &sp1C);
+    SpeciesModel_GetRotation(arg0, &sp1C);
     if (sp1C.y > -150.0f) {
         *(f32 *)((u8 *)arg1 + 4) = (f32)(func_8004B8E4(arg0) * 4);
         return;
@@ -580,7 +580,7 @@ extern Unk8F101318_AnimRec *D_8F1DECA0;
 
 extern s32 ModelAnim_AdvanceCurveFrame(void *, u16);
 extern s16 ModelAnim_AdvanceEventFrame(void *, u16);
-extern void *func_8004B7A4(s32);
+extern void *SpeciesModel_GetName(s32);
 extern s16 func_8004B920(s32, s32);
 extern Unk8F101318_Mode func_8004B9E0(s32);
 
@@ -615,7 +615,7 @@ void func_8F101318(void) {
     Font_DisableTwoCycleTexturing();
     switch (D_8F1DEE58) {
     case 0:
-        text = func_8004B7A4(D_8F1DEE24);
+        text = SpeciesModel_GetName(D_8F1DEE24);
         if (text == NULL) {
             text = D_8F10398C;
         }
@@ -682,7 +682,7 @@ void func_8F101318(void) {
         }
         break;
     case 3:
-        text = func_8004B7A4(D_8F1039A4);
+        text = SpeciesModel_GetName(D_8F1039A4);
         if (text == NULL) {
             if (func_8003514C() == 0) {
                 text = D_8F10398C;
@@ -691,7 +691,7 @@ void func_8F101318(void) {
             }
         }
         Font_Printf(0x14, 0x32, "Sum %d : %s : %dK", D_8F1039A4, text, (u32)(D_8F1039B0 + 0x3FF) >> 0xA);
-        text = func_8004B7A4(D_8F1039B4);
+        text = SpeciesModel_GetName(D_8F1039B4);
         if (text == NULL) {
             if (func_8003514C() == 0) {
                 text = D_8F10398C;
@@ -700,7 +700,7 @@ void func_8F101318(void) {
             }
         }
         Font_Printf(0x14, 0x46, "Model %d : %s : %dK", D_8F1039B4, text, (u32)(D_8F1039BC + 0x3FF) >> 0xA);
-        text = func_8004B7A4(D_8F1039B8);
+        text = SpeciesModel_GetName(D_8F1039B8);
         if (text == NULL) {
             if (func_8003514C() == 0) {
                 text = D_8F10398C;

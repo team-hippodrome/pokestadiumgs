@@ -411,7 +411,7 @@ void func_8130DEB8(u8 *arg0, void *arg1) {
                 Font_SetActive(4, 1);
                 Font_Printf(x + 0xE2, y + 0x12, "%s%03d", Text_GetString(0xD, 0x11), data[0]);
                 Font_SetActive(4, 1);
-                Font_Printf(x + 0x13A, y + 0x12, func_8004B7A4(data[0]));
+                Font_Printf(x + 0x13A, y + 0x12, SpeciesModel_GetName(data[0]));
             }
             Font_SetActive(4, 0);
             Font_Printf(x + 0x6E, y + 0x2C, "%s%s", Text_GetString(0xD, 2), Text_GetString(0xD, 0x1C));

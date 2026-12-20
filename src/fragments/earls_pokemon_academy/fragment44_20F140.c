@@ -150,7 +150,7 @@ void func_8AF2123C(void) {
     extern void func_8AC02C80(s32, s32, s32, u8 *);
     extern u8 func_8AF01654(u8);
     extern void func_8AF1E32C(void *, u8);
-    extern s32 func_8004B7A4(s32);
+    extern s32 SpeciesModel_GetName(s32);
     extern void func_8004C54C(s32, s32);
     extern s32 Text_GetString(s32, s32);
     extern int sprintf(char *, const char *, ...);
@@ -195,7 +195,7 @@ void func_8AF2123C(void) {
     ones = packed & 0xF;
     func_8AF1E32C(D_8AF39A00, tens);
     func_8AF1E32C(D_8AF39C00, ones);
-    r = func_8004B7A4(D_8AF37798);
+    r = SpeciesModel_GetName(D_8AF37798);
     func_8004C54C(0x19, r);
     n = func_8AC06D8C((s32)D_8AF3A04C, 0x736C6966);
     *(s16 *)(n + 0x30) = 0x3B;

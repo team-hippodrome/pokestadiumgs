@@ -76,7 +76,7 @@ PokeIconList44300 *func_800437B4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 extern s32 func_80064728();
 extern s32 func_8004BA34(s32);
-extern void func_8004B7E0(s32, void *);
+extern void SpeciesModel_GetRotation(s32, void *);
 extern f32 func_8004B888(s32);
 // Points slot arg1 at a species (arg2 == 0) or a party record (arg2 != 0, arg3 is
 // the record) and marks it for rendering.
@@ -105,7 +105,7 @@ s32 func_80043950(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             temp_s0->unk_00 |= 1;
             sp24 = var_a0;
             temp_s0->unk_06 = func_8004BA34(var_a0);
-            func_8004B7E0(sp24, &temp_s0->unk_08);
+            SpeciesModel_GetRotation(sp24, &temp_s0->unk_08);
             temp_s0->unk_14 = func_8004B888(sp24);
             var_v1 = 1;
             temp_s0->unk_1C = arg3;
@@ -394,7 +394,7 @@ extern s32 func_8004BB58(s32, s32);
 extern s32 func_8004BC6C(s32, s32);
 extern f32 func_8004BAE8(s32, s32);
 extern void func_8004BBA8(s32, s32, void *);
-// Poses icon arg1 from row arg3 of the pose table arg2 (func_8004BA70).
+// Poses icon arg1 from row arg3 of the pose table arg2 (PokeIcon_LoadPoseTable).
 s32 func_8004418C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_v1;
     u8 sp28[0xC];

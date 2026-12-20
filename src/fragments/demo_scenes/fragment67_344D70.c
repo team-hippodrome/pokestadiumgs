@@ -543,7 +543,7 @@ void func_8290954C(void) {
         id = D_82916EB6[val * 4];
         if (val > 0 && D_8291B880[i].unk_00 == 1) {
             if (i == 0) {} // FAKE: dead compare that fixes the loop register allocation; diff score 268 without it.
-            str = func_8004B7A4(val);
+            str = SpeciesModel_GetName(val);
             halfW = Font_MeasureTextExtent(4, 0, str) / 2;
             Font_ResetDrawState();
             Font_SetActive(4, 0);
@@ -569,7 +569,7 @@ void func_8290954C(void) {
 }
 
 void func_8290A0B0(s32 model_id, f32 *offset) {
-    func_8004B7E0(model_id, offset);
+    SpeciesModel_GetRotation(model_id, offset);
 }
 
 void func_8290A0D0(f32 *arg0, u16 *arg1) {

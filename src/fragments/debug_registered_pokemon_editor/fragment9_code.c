@@ -595,7 +595,7 @@ void func_8FB011DC(void *arg0, void *arg1) {
                 func_8004972C(255,255,255,255);
                 y = i * 20;
                 Font_PrintfAligned(*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,2,D_8FB03A54,value);
-                Font_DrawString(D_8FB03DF0,*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,func_8004B7A4(value),1);
+                Font_DrawString(D_8FB03DF0,*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,SpeciesModel_GetName(value),1);
                 break;
             case 9:
             case 10:
@@ -1292,7 +1292,7 @@ void func_8FB02A10(void *arg0, s32 arg1) {
             Font_PrintfAligned(*(u16 *)(ent + 4), *(u16 *)(ent + 6), 2, D_8FB03A70, ent + 0x12);
             if (mon[0] != 0) {
                 v = mon[0];
-                name = func_8004B7A4(v);
+                name = SpeciesModel_GetName(v);
                 Font_Printf(*(u16 *)(ent + 4), *(u16 *)(ent + 6), D_8FB03A74, name,
                               (func_8006461C(mon[0x20]) == 1) ? D_8FB03A7C
                               : (func_8006461C(mon[0x20]) == 2) ? D_8FB03A80 : (const char *)D_8FB03A84);

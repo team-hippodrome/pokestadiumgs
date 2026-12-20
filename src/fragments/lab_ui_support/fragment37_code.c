@@ -390,7 +390,7 @@ void func_888010B0(void) {
     Font_SetActive(4, 1);
     Font_DrawString(D_8800687C, 0x170, 0x62, (const char *)(D_88804050 + 0x335), 1);
     Font_SetActive(8, 1);
-    Font_DrawString(D_8800687C, 0x1D1, 0x5E, (const char *)func_8004B7A4(*D_880068B0), 1);
+    Font_DrawString(D_8800687C, 0x1D1, 0x5E, (const char *)SpeciesModel_GetName(*D_880068B0), 1);
 }
 
 extern s32 func_8800335C(void);
@@ -787,7 +787,7 @@ void func_88801554(void) {
         gDPSetPrimColor(D_800D0510++, 0, 0, col2.red, col2.green, col2.blue, 0xFF);
         if (BU8(0x1E) & 1) {
             func_880006E0((struct Color88800DC0 *)&D_88005FA0);
-            Font_DrawString(D_8800687C, 465, 94, (const char *)func_8004B7A4(253), 1);
+            Font_DrawString(D_8800687C, 465, 94, (const char *)SpeciesModel_GetName(253), 1);
         } else {
             idx = 0;
             do {

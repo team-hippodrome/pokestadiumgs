@@ -451,7 +451,7 @@ u16 Pokemon_GetDisplaySpecies(u8 *mon) {
 
 s32 func_800647C8(u8 arg0) {
     void *v;
-    v = func_8004B7A4(arg0);
+    v = SpeciesModel_GetName(arg0);
     if (v) {
         return (s32)v;
     }

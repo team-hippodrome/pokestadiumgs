@@ -578,7 +578,7 @@ extern void *func_80041C98(u32);
 extern void func_80041E2C(void);
 
 extern PokeIconList44300Extern *func_800437B4(void *, s32, s32, s32);
-extern u8 *func_8004BA70(s32);
+extern u8 *PokeIcon_LoadPoseTable(s32);
 extern s32 func_8004C4B0(s32);
 extern void Save_GetRoundProgress(void *, s32);
 extern s32 func_82610C84(s32, s32);
@@ -803,7 +803,7 @@ void func_826020C0(u8 *context)
   list = func_800437B4(load_context, icon_count, icon_x, icon_height);
   *((PokeIconList44300Extern **) (context + 4)) = list;
   *((u16 *) list) |= 0x4;
-  *((u8 **) (context + 8)) = func_8004BA70(0);
+  *((u8 **) (context + 8)) = PokeIcon_LoadPoseTable(0);
   func_82610C84((s32) context, 0);
 }
 
@@ -1146,7 +1146,7 @@ s32 func_82602FE8(void *arg0) {
 
 #include "229E0.h"
 extern PokeIconList44300 *func_800437B4(void *, s32, s32, s32);
-extern u8 *func_8004BA70(s32);
+extern u8 *PokeIcon_LoadPoseTable(s32);
 extern s32 func_8004C4B0(s32);
 extern void Save_GetRoundProgress(void *, s32);
 extern s32 func_826058CC(s32);
@@ -1280,7 +1280,7 @@ void RecordSelection_InitializeDisplayContext(u8 *context) {
     list = func_800437B4(load_context, icon_count, 118, icon_height);
     *(PokeIconList44300 **)(context + 4) = list;
     *(u16 *)list |= 0x4;
-    *(u8 **)(context + 8) = func_8004BA70(0);
+    *(u8 **)(context + 8) = PokeIcon_LoadPoseTable(0);
     *(s16 *)(context + 16) = 0;
     if (mode == 0 && func_826058CC(state[7]) == 0 && func_82602FE8(context + 176) != 0) {
         *(s16 *)(context + 16) = 1;

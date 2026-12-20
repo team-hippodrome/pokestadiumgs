@@ -165,7 +165,7 @@ void func_8AF0F2EC(void) {
     count = 0;
     for (i = 0; i < 7; i++) {
         if (D_8AF2F9D0[i] > 0) {
-            ("SINKA POKEMON[%d] '%s'\n", i, func_8004B7A4(D_8AF2F9D0[i]));
+            ("SINKA POKEMON[%d] '%s'\n", i, SpeciesModel_GetName(D_8AF2F9D0[i]));
             count++;
         }
     }
@@ -215,7 +215,7 @@ void func_8AF0F2EC(void) {
             func_80043BD4(D_8AF26A44, i, func_8AF0EFF0);
         }
     }
-    func_8004C54C(0x19, func_8004B7A4(D_8AF2D302));
+    func_8004C54C(0x19, SpeciesModel_GetName(D_8AF2D302));
     D_8AF2FA88 = (R2Obj *)func_8AC06D8C(root, 0x736C6966);
     D_8AF2FA88->x = 0x3B;
     D_8AF2FA88->y = a5a + 0x56;

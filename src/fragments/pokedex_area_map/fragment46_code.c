@@ -1146,7 +1146,7 @@ void func_8AE029D0(void) {
     D_8AE084FE = 0x60;
     D_8AE08500 = 0x10E;
     D_8AE08502 = 0x1E;
-    func_8004C54C(0x19, func_8004B7A4(D_8AE0A15C));
+    func_8004C54C(0x19, SpeciesModel_GetName(D_8AE0A15C));
     Text_FormatString(D_8AE099B8, 0x100, 0x2B, 4);
     sprintf(D_8AE09950, D_8AE099B8);
     D_8AE09B40 = Font_MeasureTextExtent(1, 0, (s32)D_8AE09950);

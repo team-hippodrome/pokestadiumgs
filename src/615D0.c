@@ -754,7 +754,7 @@ s32 Deck_WriteEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
 
 s32 func_800625E0(s32 arg0, s32 arg1) {
     extern char *func_80060F68(char *, char *);
-    func_80060F68(arg0, func_8004B7A4(arg1));
+    func_80060F68(arg0, SpeciesModel_GetName(arg1));
     return arg0;
 }
 

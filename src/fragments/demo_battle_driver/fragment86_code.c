@@ -333,7 +333,7 @@ void Pokemon_GenerateLevel100_fragment86(u8 *mon, u8 group) {
     *(u16 *)(mon + 20) = 0;
     *(u16 *)(mon + 22) = Math_NextLcg() & 0x7FFF;
     mon[28] = 0xFF;
-    HAL_Strcpy((s8 *)(mon + 52), (s8 *)func_8004B7A4(mon[0]));
+    HAL_Strcpy((s8 *)(mon + 52), (s8 *)SpeciesModel_GetName(mon[0]));
     *(Fragment86TrainerPrefix *)(mon + 64) = *(Fragment86TrainerPrefix *)D_84400C40;
     Pokemon_RecalcStats(mon);
     Pokemon_HealFully(mon);

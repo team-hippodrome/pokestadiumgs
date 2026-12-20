@@ -160,7 +160,7 @@ void Game_ThreadInit(void) {
 void Game_InitSavesOnce(void) {
     if (D_8009DE90 == 0) {
         D_8009DE90 = 1;
-        func_8004B6E0();
+        SpeciesModel_LoadTable();
         Save_InitAtBoot();
         main_pool_push_state(0x4750414B);
         GbSave_ScanAllPorts();
@@ -178,7 +178,7 @@ loop:
     state = Game_CheckRomSignature(D_8009DE94);
     switch (state) {
     case 17: func_800354B4(0, 0, 0); Game_State17_Boot(); break;
-    case 1: func_80065A18(); break;
+    case 1: Game_State01_TitleLoop(); break;
     case 2: func_800354B4(2, 0, 0); func_800355E4(0x25); Game_State02_Run(); break;
     case 3: func_800354B4(2, 0, 0); func_800355E4(0x25); func_80065D9C(); break;
     case 4: func_80065F50(); break;

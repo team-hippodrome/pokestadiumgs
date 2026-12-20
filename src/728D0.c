@@ -60,7 +60,7 @@ void func_80071DD8(s32 arg0) {
 
     bit = 0;
     for (i = 0; i != 0x100; i++) {
-        name = func_8004B7A4(i + 1);
+        name = SpeciesModel_GetName(i + 1);
         if (bit == name) {
         }
         bit = func_80071CD0(arg0, i);
@@ -104,7 +104,7 @@ void func_80071E48(u8 *dst, u8 *src) {
     ((unk_func_80071E48_arg0 *)dst)->unk_30 = Pokemon_CalculateStat(4, ((unk_func_80071E48_arg0 *)dst)->unk_00, ((unk_func_80071E48_arg0 *)dst)->unk_14, ((unk_func_80071E48_arg0 *)dst)->unk_1D, ((unk_func_80071E48_arg0 *)dst)->unk_16);
     ((unk_func_80071E48_arg0 *)dst)->unk_32 = Pokemon_CalculateStat(5, ((unk_func_80071E48_arg0 *)dst)->unk_00, ((unk_func_80071E48_arg0 *)dst)->unk_14, ((unk_func_80071E48_arg0 *)dst)->unk_1D, ((unk_func_80071E48_arg0 *)dst)->unk_16);
 
-    name = (char *)func_8004B7A4(((unk_func_80071E48_arg0 *)dst)->unk_00);
+    name = (char *)SpeciesModel_GetName(((unk_func_80071E48_arg0 *)dst)->unk_00);
     HAL_Strcpy((s8 *)((unk_func_80071E48_arg0 *)dst)->unk_34, (s8 *)name);
 
     for (i = 0; i < 4; i++) {

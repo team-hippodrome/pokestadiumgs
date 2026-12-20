@@ -32,7 +32,7 @@ void Fragment44_RenderScrollRecord(u8 *buffer, void *record, s16 code, s16 index
     Font_SetActive(4, 0);
     func_8004972C(255, 255, 255, 200);
     font_height = Font_GetHeight(4);
-    Font_PrintfAligned((s32)*(u16 *)(image + 4) / 2, *(u16 *)(image + 6) - font_height, 1, D_8AF28940, (char *)func_8004B7A4((s16)code));
+    Font_PrintfAligned((s32)*(u16 *)(image + 4) / 2, *(u16 *)(image + 6) - font_height, 1, D_8AF28940, (char *)SpeciesModel_GetName((s16)code));
     Font_DrawQueuedItems();
 }
 

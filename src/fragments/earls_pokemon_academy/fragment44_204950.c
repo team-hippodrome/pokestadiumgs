@@ -45,7 +45,7 @@ void func_8AF16774(u8 arg0) {
         type1 = func_8AF01530(Pokemon_GetType1(species));
         type2 = func_8AF01530(Pokemon_GetType2(species));
         if (type1 == arg0 || type2 == arg0) {
-            func_8004B7A4(species);
+            SpeciesModel_GetName(species);
             *entry = species;
             entry++;
             D_8AF340BC++;
@@ -70,7 +70,7 @@ void func_8AF16878(u8 arg0, u8 arg1) {
         type2 = func_8AF01530(Pokemon_GetType2(species));
         if (((type1 == arg0) && (type2 == arg1)) ||
             ((type1 == arg1) && (type2 == arg0))) {
-            func_8004B7A4(species);
+            SpeciesModel_GetName(species);
             *entry = species;
             entry++;
             D_8AF340BC++;
