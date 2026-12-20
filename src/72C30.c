@@ -77,6 +77,11 @@ void Minigame_MapControllerButtons(u8 *arg0, u8 *arg1) {
 }
 
 
+/*
+ * Writes s16 8 to arg1 and a code byte to arg1[2]. The code is 2 when the u16 values at arg0 + 0x21A6, 0x21BE, 0x21D6 and
+ * 0x21EE all have bit 15 set; otherwise it depends on the mode byte at arg0 + 0x2181 (0 -> 1, 1 -> 2, further cases in the switch).
+ * Called by func_800723FC (same file).
+ */
 void func_80072264(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 mode;
     s32 i;
@@ -296,6 +301,9 @@ block_6:
 // exactly this pair for an empty void function, and the next function
 // (Minigame_ProcessInput) starts at 0x80072740.
 //@asm/us/nonmatchings/72C30/func_80072650.s
+/*
+ * Empty placeholder (padding) function. No caller found in code or data statically.
+ */
 void func_80072738_padding(void) {}
 
 s32 (*func_80003240(s32 *))(s32 *);

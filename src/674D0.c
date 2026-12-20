@@ -9,6 +9,10 @@
 #include "3280.h"
 #include "65820.h"
 
+/*
+ * Maps a value to a small index: 1 -> 0, 2 -> 1, 3 -> 3, 4 -> 2; any other value gives 0xFFFF.
+ * Called by func_8006694C and func_800669C4 (same file).
+ */
 s32 func_800668D0(s32 a) {
     s32 r = (u32)0xFFFF;
 
@@ -30,9 +34,17 @@ s32 func_800668D0(s32 a) {
     return r;
 }
 
+/*
+ * Returns D_8009DEDC[arg0] for arg0 1-4; otherwise returns 0.
+ * Called by func_800669C4 (same file).
+ */
 s32 func_80066924(s32 arg0) { s32 result = 0; if (arg0 > 0 && arg0 < 5) { result = D_8009DEDC[arg0]; } return result; }
 
 
+/*
+ * Searches the four entries of D_8009DEF0 and returns the first entry whose func_800668D0 index equals arg0; returns 0 if none matches.
+ * Called by func_80066D24 (same file).
+ */
 s32 func_8006694C(u16 arg0, UNUSED s32 arg1) {
     s32 i;
     s32 result = 0;

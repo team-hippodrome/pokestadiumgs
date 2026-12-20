@@ -274,6 +274,9 @@ void clear_profiler_data(void) {
 
 /* mkdraft:func_8000B28C begin */
 
+/*
+ * Sets the OSTime at D_80087E30 to 0. No caller found in code or data statically.
+ */
 void func_8000B28C(void) {
     *(OSTime *)&D_80087E30 = 0;
 }

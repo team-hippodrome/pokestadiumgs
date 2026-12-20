@@ -236,7 +236,7 @@ void func_82304608(s32 x, s32 y, void *texture, u8 *colorTop, u8 *colorBottom, s
     width = ((TextureRenderHeader *) texture)->width;
     remaining_height = ((TextureRenderHeader *) texture)->height;
     rows_per_chunk = func_80046540(width, 0x1000);
-    chunk_count = func_800464F8(remaining_height, rows_per_chunk);
+    chunk_count = Math_CeilDivide(remaining_height, rows_per_chunk);
     vertices = Gfx_AllocDisplayList((chunk_count * 4) * (sizeof(Vtx)));
     base = func_8004CA60(texture);
     if (vertices != 0) {
@@ -393,7 +393,7 @@ extern void func_800459AC(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, 
 #define gDPSetEnvColor2(pkt, r, g, b, a) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(G_SETENVCOLOR, 24, 8); _g->words.w1 = (unsigned int)(_SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(r, 24, 8) | _SHIFTL(a, 0, 8)); }
 
 // Draws a width x height texture at (x, y) as horizontal strips. func_80046540 returns
-// how many even rows of this width fit in one 0x1000-texel TMEM tile, and func_800464F8
+// how many even rows of this width fit in one 0x1000-texel TMEM tile, and Math_CeilDivide
 // rounds the height up to that strip size, so a tall texture is drawn as one four-vertex
 // quad per strip with that strip's pixels uploaded by func_800459AC.
 //
@@ -417,7 +417,7 @@ void func_82304F5C(s32 x, s32 y, void *texture, void *colorTop, void *colorBotto
     width = ((TextureRenderHeader *) texture)->width;
     remaining_height = ((TextureRenderHeader *) texture)->height;
     rows_per_chunk = func_80046540(width, 0x1000);
-    chunk_count = func_800464F8(remaining_height, rows_per_chunk);
+    chunk_count = Math_CeilDivide(remaining_height, rows_per_chunk);
     vertices = Gfx_AllocDisplayList((chunk_count * 4) * (sizeof(Vtx)));
     base = func_8004CA60(texture);
     if (vertices != 0) {

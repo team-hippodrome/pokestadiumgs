@@ -428,6 +428,9 @@ void Geo_NodeClearDepth(s32 arg0) {
     gDPSetCycleType(D_800D0510++, G_CYC_2CYCLE);
 }
 
+/*
+ * Empty function. No caller found in code or data statically.
+ */
 void func_8003AC84(s32 arg0) {}
 
 void Geo_NodeFog(S1_GraphNode *root) {
@@ -475,6 +478,9 @@ void Geo_NodeLight(S1_GraphNode *root) {
     }
 }
 
+/*
+ * Empty function. No caller found in code or data statically.
+ */
 void func_8003B03C(s32 arg0) {}
 
 void Geo_NodeAmbientLight(void *root) {
@@ -951,6 +957,10 @@ void Geo_ProcessCallbacks(S1_GraphNode *root, s32 event) {
     } while (node != root);
 }
 
+/*
+ * Stores value in the global D_80094900.
+ * Called by func_80043C14 (//@src/44300.c).
+ */
 void func_8003C964(s32 value) { D_80094900 = value; }
 
 void GeoRender_AdvanceFrameCounter(void) { D_80094904++; }

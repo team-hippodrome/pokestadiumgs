@@ -3,6 +3,10 @@
 
 
 void *func_80004B4C(s32, s32);
+/*
+ * For arg1 in 0-4, returns func_80004B4C(arg0, arg1) as an s32; otherwise returns 0.
+ * Called by func_8130251C (//@src/fragments/team_entry/fragment14_FA520.c).
+ */
 s32 func_80071B20(s32 arg0, s32 arg1) {
     if ((arg1 < 0) || (arg1 >= 5)) {
         return 0;
@@ -10,6 +14,11 @@ s32 func_80071B20(s32 arg0, s32 arg1) {
     return (s32)func_80004B4C(arg0, arg1);
 }
 
+/*
+ * Returns 0 when arg0 is 0 or func_80004B4C(arg0, arg1) returns 0. Otherwise returns that base address + arg2 * 0x98 + 4,
+ * so arg2 indexes 0x98-byte (152-byte) rows; the same row size is noted at //@src/fragments/battle_prep/fragment20_128B10.c:67.
+ * No caller found in code or data statically.
+ */
 s32 func_80071B58(s32 arg0, s32 arg1, s32 arg2) {
     s32 offset;
     s32 base;
@@ -38,4 +47,8 @@ void func_80071BB8(CopyFillDstRecord *arg0, CopyFillInput *arg1) {
     }
 }
 
+/*
+ * Splits arg0 into its integer part, stored through arg1, and returns the fractional part (arg0 minus the integer part).
+ * Called by func_81305BA8 (//@src/fragments/team_entry/fragment14_FD770.c).
+ */
 f32 func_80071CA0(f32 arg0, f32 *arg1) { s32 value = (s32)arg0; *arg1 = (f32)value; return arg0 - *arg1; }

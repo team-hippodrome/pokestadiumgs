@@ -3,6 +3,11 @@
 #include "35D60.h"
 
 
+/*
+ * Returns the s32 at index arg0 of the table D_80094870 (no bounds check).
+ * Called by func_80050BE0 (//@src/517E0.c) and by func_82701300 and func_82701978
+ * (//@src/fragments/options/fragment22_14B090.c).
+ */
 s32 func_80035160(s32 index) { return D_80094870[index]; }
 
 void Audio_ThreadMain(void *unused) {

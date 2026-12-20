@@ -430,6 +430,13 @@ s32 func_80041F60(s16 *arg0) {
     return result;
 }
 
+/*
+ * Calls func_80041FD0 with arg3 = 0 to queue a resource load for id arg1 in the SceneLoadContext arg0.
+ * Called by func_800429D8 (same file), and by fragments: demo_scenes (func_82900C40, func_8290A358),
+ * move_relearner_scene (func_833019CC, func_83301C60), prize_pokemon_award (func_83400B98),
+ * battle_engine (func_8410AA18), golbat_game (func_86107A20), minigame_select (func_87E05CE4, func_87E14480),
+ * and debug_ogawanoyu (func_8FA00724).
+ */
 void func_80041FA0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2) {
     func_80041FD0(arg0, arg1, arg2, 0);
 }
@@ -728,6 +735,11 @@ void func_800429A0(SceneLoadContext *arg0) {
 }
 
 extern s32 func_80042ADC(u8 *arg0);
+/*
+ * Queues resource arg1 for SceneLoadContext arg0 through func_80041FA0, calls func_800428F8 on the
+ * context, and returns the bank pointer computed afterwards.
+ * No caller found in code or data statically.
+ */
 u8 *func_800429D8(SceneLoadContext *arg0, s32 arg1) {
     u8 *bank;
     Func80041FA0State state;
@@ -752,6 +764,9 @@ u8 *func_800429D8(SceneLoadContext *arg0, s32 arg1) {
     return (u8 *)bank;
 }
 
+/*
+ * Stub that ignores arg0 and returns 0. No caller found in code or data statically.
+ */
 s32 func_80042A64(s32 arg0) { return 0; }
 
 S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32 arg0) {

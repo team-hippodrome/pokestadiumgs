@@ -205,7 +205,7 @@ u8 *func_80060EC8(void *arg0, void *arg1) {
 
 /**
  * Copies an 8-byte Game Boy text field, appends the 0x50 terminator and decodes it with GbText_DecodeString.
- * Called by func_8005EE88 (//@src/585D0.c).
+ * Called by GbSave_GetBoxName (//@src/585D0.c).
  */
 void GbText_DecodeName8(void *arg0, void *arg1) {
     u8 sp1C[9];
@@ -424,7 +424,7 @@ void func_8006162C(u8 *arg0, unk_func_80060FF8 *arg1) {
 
 /**
  * Writes an in-memory Pokemon as a Game Boy Gen 2 party struct (0x30 bytes): the 0x20-byte box fields via func_800614EC, status at 0x20, then current HP at 0x22 (0 when unk_1E bit 0 is set) and max HP, Attack, Defense, Speed, Sp. Atk and Sp. Def at 0x24-0x2E. Reverse of func_8006136C.
- * Called by func_8005B848 (//@src/585D0.c), func_8005B924 (//@src/585D0.c).
+ * Called by GbSave_WriteGsPartyPokemon (//@src/585D0.c), GbSave_WriteCrystalPartyPokemon (//@src/585D0.c).
  */
 void GbData_WriteGen2PartyMon(u8 *arg0, unk_func_80060FF8 *arg1) {
     func_800614EC(arg0, arg1);

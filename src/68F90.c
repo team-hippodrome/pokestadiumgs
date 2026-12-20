@@ -10,6 +10,12 @@
 
 extern s32 BattleSetup_SetModeCode(u16);
 extern s32 BattleSetup_SetRoom(s32);
+/*
+ * Selects a 16-bit id and a level from the high halfword of arg0: 0x30000 -> 0x100, 0x20000 -> 0x101,
+ * 0x40000 -> 0x102 (level 1-3 for low halfword 0-2; other low halfwords keep level 4), 0x10000 -> 0x103, 0x50000 -> 0x110. Default id 0xFFFF,
+ * level 4. Passes the pair to BattleSetup_SetModeCode and BattleSetup_SetRoom.
+ * Called by func_800684F0 (same file).
+ */
 void func_80068390(s32 arg0) {
     u16 var_a1;
     s16 var_a2;
@@ -53,6 +59,12 @@ extern s32 BattleSetup_GetModeCode(void);
 extern s32 func_8006A424(void);
 extern void func_80055948(s32);
 extern void func_8006249C(void *, s32, u8 *);
+/*
+ * If the flag byte at unk_423 of the scene sub-context (SceneContext68F90 unk_20) is nonzero, stores BattleSetup_GetModeCode and
+ * func_8006A424 in unk_488 and unk_48A, loads asset 0x1A through func_8006218C, runs func_8006249C and func_80062304, and
+ * returns 1. Otherwise returns 0.
+ * Called by func_800684F0 (same file).
+ */
 s32 func_80068464(u8 *arg0) {
     unk_func_80068464_20 *temp_s0;
     u8 *temp_v0;

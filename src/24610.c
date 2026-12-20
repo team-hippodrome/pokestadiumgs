@@ -3,6 +3,10 @@
 #include "23DA0.h"
 
 
+/*
+ * Returns the byte at D_8009061C[arg0][arg1] (two-dimensional u8 table lookup, no bounds check).
+ * No caller found in code or data statically (only the header prototype in include/229E0.h).
+ */
 s32 func_80023A10(u8 arg0, u8 arg1) {
     return D_8009061C[arg0][arg1];
 }

@@ -32,11 +32,18 @@ s32 func_80071CD0(s32 arg0, s32 arg1) {
 // The pointer arithmetic stays inline (no temp_a2 local): the store is one
 // statement, so IDO evaluates the branchy ternary before the and-tree's
 // arg1/8 division, matching the target's branch-first layout.
+/*
+ * Sets (arg2 != 0) or clears (arg2 == 0) bit arg1 of the bit array at arg0. Bit 0 is the MSB of byte 0, so the bit lives at
+ * byte arg1 / 8 and mask 1 << (7 - arg1 % 8). No caller found in code or data statically.
+ */
 void func_80071D14(s32 arg0, s32 arg1, s32 arg2)
 {
   s32 var_v0;
   *((u8 *)arg0 + (arg1 / 8)) = ((*(((u8 *)arg0) + (arg1 / 8))) & (~var_v0)) | ((arg2 != 0) ? (var_v0 = 1 << (7 - (arg1 % 8))) : (var_v0 = 1 << (7 - (arg1 % 8)), 0));
 }
+/*
+ * Fills the 32 bytes at arg0 with 0xFF when arg1 is nonzero, otherwise with 0. No caller found in code or data statically.
+ */
 void func_80071D98(u8 *arg0, s32 arg1) {
     s32 index;
     s32 value;
@@ -53,6 +60,10 @@ void func_80071D98(u8 *arg0, s32 arg1) {
 
 /* mkdraft:func_80071DD8 begin */
 
+/*
+ * Loops over indices 0-0xFF, calling func_8004B7A4(i + 1) and func_80071CD0(arg0, i). The loop body keeps only these calls
+ * and empty if statements marked FAKE. No caller found in code or data statically.
+ */
 void func_80071DD8(s32 arg0) {
     s32 i;
     s32 name;

@@ -157,6 +157,11 @@ u8 func_80063454(u8 arg0, u8 arg1, u8 arg2, s32 arg3) {
     return result;
 }
 
+/*
+ * Scans the 3-byte records at D_80097E90 (terminated by 0xFF) for a record whose first two bytes equal
+ * arg0 and arg1, and returns its third byte. Returns 0 for arg0 0 or 1 with arg1 8, and 0 when no record matches.
+ * Called by func_8AF15080 (//@src/fragments/earls_pokemon_academy/fragment44_2030B0.c).
+ */
 u8 func_80063550(u8 arg0, u8 arg1) {
     u8 *entry;
     entry = D_80097E90;

@@ -56,6 +56,10 @@ s32 func_80067300(u8 *arg0) {
 }
 
 struct Func800675A0Source;
+/*
+ * Copies six Func80067454Copy records from the pointer at arg1 + 0x24 into arg0 and clears byte 0x240 of arg0.
+ * Called by func_800675F8 (same file).
+ */
 void func_80067454(struct Func800675A0Source *arg0, void *arg1) {
     Func80067454Copy *dst;
     Func80067454Copy *src;
@@ -118,6 +122,10 @@ void func_800675F8(void *arg0) {
     main_pool_pop_state(0x777A7063);
 }
 
+/*
+ * Maps arg0 1-20 to arg0 + 4 (5-24); other values return 0.
+ * Called by func_800678CC and func_80067AE0 (same file).
+ */
 s32 func_80067800(s32 arg0) {
     s32 result = 0;
 
@@ -147,6 +155,10 @@ s32 func_80067800(s32 arg0) {
 }
 
 s32 func_80067800(s32);
+/*
+ * Reverse lookup of func_80067800: returns the i in 1-20 with func_80067800(i) == arg0, or 0 if none.
+ * Called by func_80067B8C (same file).
+ */
 s32 func_800678CC(s32 arg0) {
     s32 result;
     s32 i;
@@ -165,6 +177,11 @@ loop:
     return result;
 }
 
+/*
+ * Looks up a music bank (*arg1) and track (*arg2) for node arg0 with a switch (node 1 gives bank 0xA, track 0).
+ * Called by func_80067AE0 (same file). The PC port calls it for the gym castle music with node = gym - 4
+ * (PC port file src/port/debug_battle.c).
+ */
 void func_80067930(s32 arg0, s32 *arg1, s32 *arg2) {
     switch (arg0) {
     case 1:
@@ -254,6 +271,11 @@ void func_80067930(s32 arg0, s32 *arg1, s32 *arg2) {
 void func_80067930(s32, s32 *, s32 *);
 u16 BattleSetup_GetModeCode(void);
 s32 BattleSetup_SetTrainerSet(u16, s32, s32);
+/*
+ * Calls BattleSetup_SetRoom with func_80067800(arg0), reads BattleSetup_GetModeCode and func_8006A424, calls BattleSetup_SetTrainerSet with them and
+ * BattleSetup_IsRound2(), then calls func_80067930(arg0, arg1, arg2).
+ * Called by func_80067B8C (same file).
+ */
 void func_80067AE0(s32 arg0, s32 *arg1, s32 *arg2) {
     u8 pad[8];
     s32 sp1C;
@@ -269,6 +291,10 @@ void func_80067AE0(s32 arg0, s32 *arg1, s32 *arg2) {
 s32 func_80067800();
 void func_80067930();
 s32 BattleSetup_SetTrainerSet(u16, s32, s32);
+/*
+ * Maps func_8006CBB8(arg0): 1 -> 2, 2 -> 3, any other value -> 1.
+ * Called by func_80067B8C (same file).
+ */
 s32 func_80067B48(s32 arg0) {
     s32 result;
 

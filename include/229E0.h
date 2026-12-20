@@ -1530,7 +1530,7 @@ void func_8003F454(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) ;
 
 void func_8003F498(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) ;
 
-void func_8003F4DC(S1_unk_D_86002F58_004_000 *arg0, u8 value) ;
+void SceneObject_SetMaterialAlpha(S1_unk_D_86002F58_004_000 *arg0, u8 value) ;
 
 void func_8003F4E8(S1_unk_D_86002F58_004_000 *arg0, u8 value) ;
 

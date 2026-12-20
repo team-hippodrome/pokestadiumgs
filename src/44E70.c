@@ -276,7 +276,11 @@ void func_80046204(s32 image, s32 format, s32 size, u32 width, u32 height, u32 u
     gDPSetTileSize(D_800D0510++, renderTile, uls << 2, ult << 2, lrs << 2, lrt << 2);
 }
 
-s32 func_800464F8(s32 arg0, s32 arg1) {
+/*
+ * Returns arg0 divided by arg1, rounded up (integer quotient plus one when there is a remainder).
+ * Called by func_82304608 and func_82304F5C (//@src/fragments/cup_select/fragment19_124E40.c).
+ */
+s32 Math_CeilDivide(s32 arg0, s32 arg1) {
     s32 temp_lo;
     s32 var_v1;
 
@@ -288,6 +292,10 @@ s32 func_800464F8(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
+/*
+ * Returns arg1 / arg0 with the low bit cleared, i.e. the quotient rounded down to an even value.
+ * Called by func_82304608 and func_82304F5C (//@src/fragments/cup_select/fragment19_124E40.c).
+ */
 s32 func_80046540(s32 arg0, s32 arg1) {
     return (arg1 / arg0) & ~1;
 }

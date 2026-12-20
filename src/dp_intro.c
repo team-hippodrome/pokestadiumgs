@@ -215,6 +215,9 @@ void func_80001B20(UNUSED void *arg0) {
     }
 }
 
+/*
+ * Empty function. No caller found in code or data statically.
+ */
 void func_80001CA8(void) {
 }
 
@@ -235,6 +238,9 @@ done:
     return result;
 }
 
+/*
+ * Empty function. No caller found in code or data statically.
+ */
 void func_80001CD4(void) {
 }
 
@@ -264,6 +270,10 @@ void Thread5_CreateThread(void) {
 void Display_ClearFramebufferLine(u16 color) { s32 width = 640; u16 *buf = (u16 *)D_800AA9E0.unk_9E0->unk8; while (width-- > 0) { *buf++ = color; } osWritebackDCache(D_800AA9E0.unk_9E0->unk8, 0x500); }
 
 
+/*
+ * Returns 1 when all 0x280 u16 pixels of the framebuffer at D_800AA9E0.unk_9E0->unk8 equal the first pixel (a uniform fill), otherwise 0.
+ * No caller found in code or data statically.
+ */
 s32 func_80001E70(void) {
     s32 result = 1;
     u16 *ptr = (u16 *)D_800AA9E0.unk_9E0->unk8;
@@ -309,12 +319,22 @@ void func_80001FA8(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5, s32 a
     req->unk_0C = (FramebufferInfo *)arg7;
 }
 
+/*
+ * Returns D_800AA9E0.unk_AB0.unk_0C as s32.
+ * Called by func_800058B4 (//@src/62E0.c).
+ */
 s32 func_80001FE4(void) {
     return (s32)D_800AA9E0.unk_AB0.unk_0C;
 }
 
 s32 func_80001FF0(void) { extern s32 osTvType; return osTvType == 0 ? 0x32 : 0x3C; }
 
+/*
+ * Returns the u8 field D_800AA9E0.unk_A8B.
+ * Called by func_80008514, func_80008574, func_80008648 and func_800086A4 (//@src/8470.c) and func_8413CE84
+ * (//@src/fragments/battle_engine/fragment79_3A4030.c).
+ * PC port note (xcheck.c): this value is the retrace count of the last game frame, 2 on the port.
+ */
 u8 func_80002014(void) {
     return D_800AA9E0.unk_A8B;
 }
@@ -328,7 +348,11 @@ void Display_EnableBlackout(void) {
     D_800871D0 = 1;
 }
 
-void func_80002084(void) {
+/*
+ * Clears D_800871D0. Its counterpart Display_EnableBlackout (same file) sets it to 1.
+ * No caller found in code or data statically.
+ */
+void Display_DisableBlackout(void) {
     D_800871D0 = 0;
 }
 

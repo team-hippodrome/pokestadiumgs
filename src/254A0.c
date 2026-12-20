@@ -7,6 +7,12 @@ void func_800248A0(void) {
     D_800D1900 += (u32)D_154F190;
 }
 
+/*
+ * Relocates a table whose first byte is an entry count and whose u32 offsets start at +4: each
+ * offset is increased by the table base address arg0. Sets byte +1 to 1 afterwards, which marks
+ * the table as relocated.
+ * Called by func_80024974 (//@src/254A0.c).
+ */
 void func_800248EC(void *arg0) {
     u8 count = *(u8 *)arg0;
     u32 *ptr = (u32 *)((u8 *)arg0 + 4);
@@ -154,6 +160,9 @@ s32 Audio_GetOrCacheResourceId(u32 id) {
     return replacement;
 }
 
+/*
+ * Empty function used as padding between functions in this file. No caller found.
+ */
 void func_80024D6C_padding(void) {}
 
 s32 func_80024E30(u32 arg0) {
@@ -177,6 +186,12 @@ loop_5:
     goto loop_5;
 }
 
+/*
+ * Stores arg0 in D_80090A80 and returns early for 0, 1, 11, 12 and any other value. For arg0 2-10
+ * it maps to a sound ID in 0x100-0x109 (2->0x100, 3->0x107, 4->0x106, 5->0x102, 6->0x103,
+ * 7->0x108, 8->0x105, 9->0x109, 10->0x104) and passes it with 0xA to func_80024480.
+ * Called by func_80024974 (//@src/254A0.c) when the special-sound path is taken.
+ */
 void func_80024E8C(s32 arg0) {
     D_80090A80 = arg0;
     switch (arg0) {

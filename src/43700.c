@@ -254,6 +254,12 @@ void ModelPreview_ApplyEditControls(ModelPreviewState *state) {
     }
 }
 
+/*
+ * Reads buttonsHeld from D_80087200 and nudges arg1 (Vec3s) by 0x400 per held direction. arg0 == 0
+ * selects buttons 0x800 (+x), 0x400 (-x), 0x200 (+y) and 0x100 (-y); any other arg0 selects 8, 4, 2
+ * and 1 for the same four directions. Returns 1 if any of the four buttons was held, otherwise 0.
+ * Called by func_80043500 (same file).
+ */
 s32 func_8004335C(s32 arg0, u8 *arg1) {
     s32 var_a0;
     s32 var_a1;
@@ -292,6 +298,9 @@ s32 func_8004335C(s32 arg0, u8 *arg1) {
     return result;
 }
 
+/*
+ * Stub that ignores arg0 and returns 0. Called by func_80043500 (same file).
+ */
 s32 func_80043444(u8 *arg0) { return 0; }
 
 // Advance rotationY while damping rotationX back to zero.
@@ -377,9 +386,15 @@ s32 func_80043678(u8 *arg0) {
     return (s32)state->image->img_p;
 }
 
+/*
+ * Stores value in D_80094C60 when 0 <= value < 7; other values are ignored. No caller found in code or data statically.
+ */
 void func_800436CC(s32 value) { if (value >= 0 && value < 7) D_80094C60 = value; }
 
 
+/*
+ * Returns D_80094C60. No caller found in code or data statically.
+ */
 s32 func_800436E8(void) {
     return D_80094C60;
 }

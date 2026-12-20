@@ -201,6 +201,15 @@ void Audio_ResetCategoryState(void) {
 // point at 0x80026658, 0x80026660 and 0x80026650, so the case labels appear in that order.
 
 
+/*
+ * Maps category arg0 and level/blend arg1 to a sound-table index. The first switch on arg0 yields
+ * a base value (0, 9, 18, ... 113 for cases 0-11) or a fixed return for cases 12, 14, 15, 18 and the
+ * default; cases 16 and 17 yield -1 and -2. The second switch on arg1 adds arg1 to the result for
+ * arg1 10 (when arg0 is 10-15) and for the default; arg1 11 returns -2 when arg0 is outside 10-15,
+ * and arg1 40 returns -3.
+ * Called by func_80021ED8 (//@src/229E0.c) and func_8002B1CC (//@src/290C0.c). A negative result
+ * means no sound; both callers clamp it to 0.
+ */
 s32 func_800265B0(u32 arg0, s32 arg1) {
     s32 result;
 

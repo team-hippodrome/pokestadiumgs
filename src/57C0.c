@@ -233,6 +233,9 @@ void Sched_PromotePendingTasks(void) {
     }
 }
 
+/*
+ * Empty function. Called by func_800051B0 (same file).
+ */
 void func_80004FF4(void) {
 }
 

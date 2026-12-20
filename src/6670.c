@@ -143,6 +143,10 @@ void func_80006158(void) {
 }
 /* mkdraft:func_80006158 end */
 
+/*
+ * Returns 1 when the controller's status type, masked with 0x1F07, equals CONT_TYPE_NORMAL; otherwise 0.
+ * Called by func_800061EC (same file).
+ */
 s32 func_800061C4(ControllerState *arg0) {
     s32 var_v1;
 
@@ -153,6 +157,14 @@ s32 func_800061C4(ControllerState *arg0) {
     return var_v1;
 }
 
+/*
+ * Returns 1 when func_800060E8() & 1 is set and the controller at D_80087200 is a normal pad (checked by func_800061C4); otherwise 0.
+ * Called by func_8200070C (//@src/fragments/title_screen/fragment16_code.c), func_82001344
+ * (//@src/fragments/title_screen/fragment16_10E250.c), func_82901AE0 and func_82901BA8
+ * (//@src/fragments/demo_scenes/fragment67_33D6A0.c), func_8413E514
+ * (//@src/fragments/battle_engine/fragment79_3ADCA0.c) and func_87F0C7B0
+ * (//@src/fragments/minigame_shared_library/fragment64_32F2C0.c).
+ */
 s32 func_800061EC(void) {
     s32 var_a0;
 

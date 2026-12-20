@@ -35,10 +35,19 @@ void func_8006D2C0(void) {
     *(u32 *)&D_80128C54 = D_80128C38 & 1;
 }
 
+/*
+ * Returns the s32 global D_80128C00. No caller found in code or data statically.
+ */
 s32 func_8006D424(void) { return D_80128C00; }
 
+/*
+ * Empty function. Called by func_8003F114 (//@src/3FBE0.c).
+ */
 void func_8006D430(s32 arg0) {}
 
+/*
+ * Empty function. Called by func_8003F1DC (//@src/3FBE0.c).
+ */
 void func_8006D438(s32 arg0) {}
 
 

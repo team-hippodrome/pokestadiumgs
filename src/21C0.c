@@ -234,6 +234,9 @@
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/21C0/func_80004F84.s")
 
+/*
+ * Empty function (JP build only; this file is compiled for JP). No caller found in code or data statically.
+ */
 void func_80004FD4(void) {
 }
 
