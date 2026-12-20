@@ -379,7 +379,7 @@ void func_82901AE0(void) {
 
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillRectangle(void *, s32, s32, s32, s32, s32);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 void func_82901BA8(void) {
     BgStage_DrawFrame();
     if (D_82918868[0x31] == 3 || D_82918868[0x32] == 0 || D_82918868[0x32] == 6) {
@@ -394,7 +394,7 @@ void func_82901BA8(void) {
     func_82901A6C();
     func_829016B0();
     func_82901AE0();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
@@ -744,8 +744,8 @@ M2C_UNK Asset_LoadToSegment(u32, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80008514(s32);                         /* extern */
-M2C_UNK func_80008574();                            /* extern */
+M2C_UNK StageContext_Activate(s32);                         /* extern */
+M2C_UNK StageContext_Deactivate();                            /* extern */
 M2C_UNK Font_Init(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK ResourceManager_Init(M2C_UNK);                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
@@ -772,11 +772,11 @@ s32 func_82902808(s32 arg0, M2C_UNK arg1) {
     Font_Init(0x10, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_8290277C();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_8290263C();
     func_82902694();
     func_82902714();
-    func_80008574();
+    StageContext_Deactivate();
     Gfx_FreeDisplayListBuffers();
     func_8004C398();
     main_pool_pop_state(0x4F50454E);

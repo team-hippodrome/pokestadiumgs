@@ -1210,7 +1210,7 @@ void func_8F803130(void) {
         case 2: running = func_8F802D0C(); break;
         case 3: running = func_8F802670(); break;
         }
-        func_80008648();
+        BgStage_AdvanceFrame();
     } while (running);
 }
 
@@ -1263,11 +1263,11 @@ s32 fragment77_main(s32 arg0, s32 arg1) {
                         &D_446E30, &D_447D00, 0);
     func_8F8031F8(0);
     GbPak_EnablePullShutdown(0);
-    func_80008514(sp24);
-    func_800086A4(2);
+    StageContext_Activate(sp24);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0x10);
     func_8F803130();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     GbPak_DisablePullShutdown(0);
     Gfx_FreeDisplayListBuffers();

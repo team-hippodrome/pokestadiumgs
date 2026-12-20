@@ -2895,7 +2895,7 @@ extern s32 D_8670D880;
 extern void func_87F022F0(void);
 extern void func_87F0A5BC(void *);
 extern void func_87F0C88C(void *);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 void func_86708720(void) {
     func_800088DC();
     GfxImage_FillCurrent(&D_800D0510, (D_8670C0C8 << 11) | (D_8670C0CC << 6) | (D_8670C0D0 << 1) | 1);
@@ -2956,7 +2956,7 @@ void func_86708720(void) {
     if (D_8670FEB0->unk_2180 == 4) {
         func_87F0C88C(D_8670FEB8);
     }
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern s32 func_8003F210(void *, s32);
@@ -3822,13 +3822,13 @@ s32 func_8670A4D4(s32 arg0) {
 }
 
 extern s32 func_8003F210(void *, s32);
-extern void func_800086A4(s32);
+extern void StageLoader_RunFrames(s32);
 extern s32 func_8670A4D4(s32);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_8003F1DC(void *);
 void Stage55_RunStage(void) {
     s32 index;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     if (*((u8 *)D_8670FEB0 + 0x2180) == 4) {
         D_8670BE84 = 2773;
         D_8670BE80 = -32764;
@@ -3874,8 +3874,8 @@ M2C_UNK Asset_LoadToSegment(u32, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80008514(s32);                         /* extern */
-M2C_UNK func_80008574();                            /* extern */
+M2C_UNK StageContext_Activate(s32);                         /* extern */
+M2C_UNK StageContext_Deactivate();                            /* extern */
 M2C_UNK Audio_HandleEngineCommand(M2C_UNK);                     /* extern */
 M2C_UNK Font_Init(s32, M2C_UNK);                /* extern */
 M2C_UNK func_80047610();                            /* extern */
@@ -3925,9 +3925,9 @@ s32 func_8670A96C(s32 arg0, u8 *arg1) {
     func_87F01F34(D_8670FEB0);
     func_87F0C980();
     func_86706E34();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     Stage55_RunStage();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

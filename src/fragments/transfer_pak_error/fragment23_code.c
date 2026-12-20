@@ -564,7 +564,7 @@ void func_82A015C0(void) {
     UiTree_Draw(D_82A019BC);
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_82A011E4(D_82A01998, D_82A0199A, 1, &D_800D0510);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 s32 func_82A01654(s32 arg0) {
@@ -597,7 +597,7 @@ void func_82A016C4(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
         func_82A00020();
@@ -626,9 +626,9 @@ s32 fragment23_main(s32 arg0, s32 arg1) {
     Font_Init(0x1C, 0);
     Asset_LoadToSegment((s32) ((u32) ((s32) D_1000000 & 0x0F000000) >> 0x18), &D_446E30, D_447D00, 0);
     func_82A00C84(arg0, arg1);
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_82A016C4();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

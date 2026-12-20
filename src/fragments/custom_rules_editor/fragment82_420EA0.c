@@ -1118,7 +1118,7 @@ void func_82D0284C(void) {
         func_82D068A0();
         BgStage_DrawFrame();
         func_82D05C90();
-        func_80008648();
+        BgStage_AdvanceFrame();
     } while (D_82D23D84 != 0xD);
 }
 

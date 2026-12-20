@@ -794,7 +794,7 @@ void func_83502EF0(void) {
     GeoRender_AdvanceFrameCounter();
     func_8003C6B8(D_83503F54);
     func_87F0DFB4(&D_83503F58);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 /* mkdraft:func_83502EF0 end */
 

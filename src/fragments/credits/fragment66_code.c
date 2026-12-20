@@ -746,7 +746,7 @@ void func_82E02508(void) {
 
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 extern s32 D_82E05654;
 void func_82E02658(void) {
     BgStage_DrawFrame();
@@ -780,7 +780,7 @@ void func_82E02658(void) {
     GeoRender_AdvanceFrameCounter();
     Geo_RenderRootNode(D_82E05654);
     UiTree_Draw(D_82E0760C);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern s32 StageContext_GetFadeMode(void);
@@ -813,13 +813,13 @@ s32 func_82E02828(s32 arg0) {
 }
 
 extern void StageFade_StartFromOpaque(s32);
-extern void func_800086A4(s32);
+extern void StageLoader_RunFrames(s32);
 s32 func_82E02828(s32);
 void func_82E028D0(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
         func_80064D28();
@@ -834,8 +834,8 @@ extern void func_80055EF0(void *, s32);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern s32 func_8004C4B0(s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
-extern void func_80008514(s32);
-extern void func_80008574(void);
+extern void StageContext_Activate(s32);
+extern void StageContext_Deactivate(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 
@@ -858,9 +858,9 @@ s32 func_82E0292C(s32 arg0, s16 *arg1) {
     D_82E05930 = Font_Init(0x3F, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_82E02508();
-    func_80008514(configuration);
+    StageContext_Activate(configuration);
     func_82E028D0();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

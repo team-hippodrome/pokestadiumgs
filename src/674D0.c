@@ -115,7 +115,7 @@ s32 func_800669C4(s32 arg0, u32 *arg1) {
     sp50 = 0;
     sp4C = 1;
     Gfx_InitDisplayListBuffers(0x18800, 0);
-    func_80008514(func_800082E0(1, 0, 2, 0, 2, 1));
+    StageContext_Activate(func_800082E0(1, 0, 2, 0, 2, 1));
     do {
         main_pool_push_state(0x63736C70);
         switch (arg0) {
@@ -170,7 +170,7 @@ s32 func_800669C4(s32 arg0, u32 *arg1) {
         }
         main_pool_pop_state(0x63736C70);
     } while (sp4C != 0);
-    func_80008574();
+    StageContext_Deactivate();
     Gfx_FreeDisplayListBuffers();
     return arg0;
 }

@@ -670,7 +670,7 @@ extern void func_87F0A5BC(u8 *);
 extern void func_81900214(s32);
 extern void func_87F01D44(void);
 extern void func_87F0C88C(u8 *);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 void func_86901414(void) {
     func_80043E70(D_8690F9E0, 1);
     func_800088DC();
@@ -724,7 +724,7 @@ void func_86901414(void) {
         func_87F01D44();
     }
     func_87F0C88C(D_8691AD58 + 0x14);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern void StageContext_SetClearColor(s32);
@@ -1051,11 +1051,11 @@ void func_86901AA8(void) {
     }
 }
 
-extern void func_800086A4(s32);
+extern void StageLoader_RunFrames(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
 void func_869020CC(void) {
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0xA);
     do {
         func_80064D28();
@@ -1084,8 +1084,8 @@ extern s32 UiScript_Load(s32);
 extern void UiScript_CheckResources(s32, s32 *);
 extern void Font_Init(s32, s32);
 extern void Asset_LoadToSegment(s32, void *, void *, s32);
-extern void func_80008514(s32);
-extern void func_80008574(void);
+extern void StageContext_Activate(s32);
+extern void StageContext_Deactivate(void);
 extern void func_80006158(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
@@ -1168,9 +1168,9 @@ s32 func_86902134(s32 arg0, s32 arg1) {
         var_s0 += 0x28;
     } while (var_s0 != (u8 *)&D_800CE100);
     func_8690073C();
-    func_80008514(stage);
+    StageContext_Activate(stage);
     func_869020CC();
-    func_80008574();
+    StageContext_Deactivate();
     func_80006158();
     func_80047610();
     func_8004C398();

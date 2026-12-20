@@ -161,7 +161,7 @@ void func_832008F0(s32 arg0) {
     BgStage_DrawFrame();
     func_818017A8();
     func_81805308(D_83200DB0);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 void func_8320092C(s32 arg0, s32 arg1) {
@@ -192,8 +192,8 @@ void func_8320097C(s32 arg0, s32 arg1) {
     func_83200744((Frag5Resource *) D_83200DB0, D_83200DF8);
     func_8004C54C(0x15, (s32) &D_83200D88);
     func_8004C54C(0x46, (s32) &D_83200D90);
-    func_80008514(sp24);
-    func_800086A4(2);
+    StageContext_Activate(sp24);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(1);
     func_81801794();
 }
@@ -201,7 +201,7 @@ void func_8320097C(s32 arg0, s32 arg1) {
 extern void func_80047610(void);
 extern void func_8004C398(void);
 void func_83200A84(s32 arg0, s32 arg1) {
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

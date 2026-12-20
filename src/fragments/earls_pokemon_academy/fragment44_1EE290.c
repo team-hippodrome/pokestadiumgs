@@ -811,7 +811,7 @@ extern void func_800088DC(void);
 extern s32 func_8AC00840(void);
 extern void func_8AC00F04(s32);
 extern void func_8AC005D8(void);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 void func_8AF01910(void) {
     func_8AF10540();
     func_8AF0BB04();
@@ -828,7 +828,7 @@ void func_8AF01910(void) {
     func_8AF00620();
     func_8AC005D8();
     func_8AF00E24();
-    func_80008648();
+    BgStage_AdvanceFrame();
     if (D_8AF2BE78 != 0) {
         func_8AF00770(D_8AF2BE7C);
         D_8AF2BE78 = 0;
@@ -944,7 +944,7 @@ s32 func_8AF01D7C(s32 arg0)
 #endif
 
 M2C_UNK StageFade_StartFromOpaque(M2C_UNK);         /* extern */
-M2C_UNK func_800086A4(M2C_UNK);                     /* extern */
+M2C_UNK StageLoader_RunFrames(M2C_UNK);                     /* extern */
 s32 func_80043678(s32);                             /* extern */
 M2C_UNK func_8AC0080C(M2C_UNK);                     /* extern */
 void func_8AF0007C(s32);                         /* extern */
@@ -962,7 +962,7 @@ void func_8AF01EAC(void) {
     s32 var_s1;
 
     var_s1 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     D_8AF2BDD0 = 0;
     D_8AF2BDD4 = 0;
@@ -1085,8 +1085,8 @@ extern void Save_GetOptions();
 extern u8 *BinArchive_Open(u8 *, u8 *, s32, s32);
 extern s32 func_8004C4B0(s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
-extern void func_80008514(s32);
-extern void func_80008574(void);
+extern void StageContext_Activate(s32);
+extern void StageContext_Deactivate(void);
 extern s32 Save_CommitTypedRecord(s32, s32);
 extern s32 Save_FlushBank(s32);
 extern void func_80047610(void);
@@ -1123,9 +1123,9 @@ s32 func_8AF02208(s32 arg0, s32 arg1) {
     func_8004C4B0(0xC);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8AF01FFC();
-    func_80008514(configuration);
+    StageContext_Activate(configuration);
     func_8AF01EAC();
-    func_80008574();
+    StageContext_Deactivate();
     Save_CommitTypedRecord(0x13, 0);
     Save_FlushBank(3);
     func_80047610();

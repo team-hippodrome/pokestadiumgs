@@ -58,7 +58,7 @@ void func_81400194(void) {
     }
     func_81400098(D_814077A0);
     func_81407118(&D_81407BB8, D_814077A0);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern s32 func_81407258(u8 *);
@@ -107,7 +107,7 @@ void func_814002E8(void) {
     s32 var_s1;
 
     var_s1 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(3);
     func_80021ED8(0x1C);
     do {
@@ -180,13 +180,13 @@ s32 fragment12_main(s32 arg0, s32 arg1) {
     func_814005B0();
     Asset_LoadToSegment(((u32)&D_1000000 & 0x0F000000) >> 24, &D_446E30, D_447D00, 0);
     func_81400124();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_814002E8();
-    func_800086A4(3);
+    StageLoader_RunFrames(3);
     if (D_814077A8 == 1) {
         func_81407310(&D_81407BB8);
     }
-    func_80008574();
+    StageContext_Deactivate();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4F474E5A);

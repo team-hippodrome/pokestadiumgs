@@ -66,7 +66,7 @@ s32 func_88D00020(void) {
 
 M2C_UNK GfxImage_FillCurrent(M2C_UNK *, M2C_UNK);   /* extern */
 M2C_UNK func_80007444(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80008648();                            /* extern */
+M2C_UNK BgStage_AdvanceFrame();                            /* extern */
 M2C_UNK func_800088DC();                            /* extern */
 M2C_UNK Font_PrintfAligned(); /* extern */
 M2C_UNK Font_SetActive(M2C_UNK, M2C_UNK);            /* extern */
@@ -109,7 +109,7 @@ void func_88D00178(void) {
     Font_PrintfAligned(0x15E, 0x8C, 2, &D_88D00A5C, (s32) M2C_FIELD(D_88A01C64, u8 *, 0xF4));
     Font_PrintfAligned(0x15E, 0xA5, 2, &D_88D00A68, (s32) M2C_FIELD(D_88A01C64, u8 *, 0xFC));
     Font_DrawQueuedItems();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 /* mkdraft:func_88D0038C begin */
 
@@ -188,11 +188,11 @@ s32 fragment42_main(s32 arg0, s32 arg1) {
     ResourceManager_Init(3);
     D_8800687C = Font_Init(0x18, 0);
     func_88D005CC();
-    func_80008514(stage);
+    StageContext_Activate(stage);
     func_88D0038C();
     func_88D00488();
     func_88D004C8();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

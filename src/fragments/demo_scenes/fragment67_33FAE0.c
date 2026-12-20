@@ -420,7 +420,7 @@ extern void BgStage_DrawFrame(void);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void Geo_RenderRootNode(s32);
 extern void func_82907274(s32);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 void func_82904208(void) {
     BgStage_DrawFrame();
     func_829060BC();
@@ -441,7 +441,7 @@ void func_82904208(void) {
             func_82904160();
             break;
     }
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 void func_829042A4(f32 *arg0, f32 arg1, f32 arg2) {
@@ -999,8 +999,8 @@ void func_829054F8(void) {
 /* mkdraft:func_829054F8 end */
 
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_80008514(s32);
-extern void func_80008574(void);
+extern void StageContext_Activate(s32);
+extern void StageContext_Deactivate(void);
 extern void Font_Init(s32, s32);
 extern s32 BinArchive_Open(s32, s32, s32, s32);
 extern void ResourceManager_Init(s32);
@@ -1027,11 +1027,11 @@ s32 func_829056A4(void *arg0, void *arg1) {
     func_8004C4B0(0x33);
     Asset_LoadToSegment(((u32)&D_1000000 & 0x0F000000) >> 24, &D_446E30, &D_447D00, 0);
     func_829054F8();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_829051AC();
     func_829053F8();
     func_82905488();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

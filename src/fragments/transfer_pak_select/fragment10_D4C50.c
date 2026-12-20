@@ -43,7 +43,7 @@ void func_828000CC(u8 *arg0) {
         func_81600F0C(*(s32 *)(arg0 + 0xB4), 0, 0, 640, 480);
     }
     func_82802224(arg0 + 0xC, *(s32 *)(arg0 + 8));
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern void func_82801BE8(void *, void *);
@@ -55,7 +55,7 @@ void func_8280018C(u8 *arg0, s32 arg1) {
     func_81600B30(*(void **)(arg0 + 8));
 }
 
-extern void func_800086A4(s32);
+extern void StageLoader_RunFrames(s32);
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromOpaque(s32);
 extern void StageFade_StartFromTransparent(s32);
@@ -70,7 +70,7 @@ s32 func_828001FC(u8 *arg0)
   view = arg0 + 0xC;
   if (((*((s32 *) (((u8 *) (*((s16 **) (arg0 + 0xB8)))) + 4))) & 0xC00000) && (!((*((s32 *) (((u8 *) (*((s16 **) (arg0 + 0xB8)))) + 4))) & 0x10000000)))
   {
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
   }
   do
@@ -172,11 +172,11 @@ s32 func_828001FC(u8 *arg0)
 /* mkdraft:fragment10_main begin */
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
-extern void func_80008514(s32);
+extern void StageContext_Activate(s32);
 extern void func_80008624(void);
-extern void func_800086A4(s32);
+extern void StageLoader_RunFrames(s32);
 extern void StageLoader_WaitForRetrace(void);
-extern void func_80008574(void);
+extern void StageContext_Deactivate(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 
@@ -198,11 +198,11 @@ s32 fragment10_main(s32 arg0, s16 *arg1) {
     if ((*(s32 *)(arg1 + 2) << 5) < 0) {
         func_80008624();
     } else {
-        func_80008514(configuration);
+        StageContext_Activate(configuration);
     }
     result = func_828001FC(D_828029A0);
     if (D_82802A5C != 0) {
-        func_800086A4(2);
+        StageLoader_RunFrames(2);
     }
     func_828027C0(D_828029AC);
     func_80047610();
@@ -210,7 +210,7 @@ s32 fragment10_main(s32 arg0, s16 *arg1) {
     if ((*(s32 *)(arg1 + 2) << 5) < 0) {
         StageLoader_WaitForRetrace();
     } else {
-        func_80008574();
+        StageContext_Deactivate();
         Gfx_FreeDisplayListBuffers();
     }
     main_pool_pop_state(0x43535050);

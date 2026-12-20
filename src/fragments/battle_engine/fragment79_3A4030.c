@@ -2823,7 +2823,7 @@ f32 func_8413D358(u8 arg0) { return *(f32 *)(D_8419521C + arg0 * 24); }
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK func_80008648();   /* extern */
+M2C_UNK BgStage_AdvanceFrame();   /* extern */
 M2C_UNK func_800088DC();   /* extern */
 M2C_UNK func_8002B1CC();   /* extern */
 M2C_UNK func_80064D28();   /* extern */
@@ -2905,7 +2905,7 @@ void func_8413D37C(void) {
             func_8414605C();
             break;
         }
-        func_80008648();
+        BgStage_AdvanceFrame();
         if ((*D_8419A0A0 != 0) && (D_8419A0A3 == 0) && (D_84195278 != 7) &&
             (M2C_FIELD(D_80087200, u16 *, 8) & 0xD000)) {
             func_8413584C(0x14U);
@@ -3210,8 +3210,8 @@ M2C_UNK Gfx_FreeDisplayListBuffers();                            /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK StageFade_StartFromOpaque(M2C_UNK);                      /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80008514(s32);                                      /* extern */
-M2C_UNK func_80008574();                                         /* extern */
+M2C_UNK StageContext_Activate(s32);                                      /* extern */
+M2C_UNK StageContext_Deactivate();                                         /* extern */
 M2C_UNK func_80035424(M2C_UNK);                                  /* extern */
 M2C_UNK func_80047610();                                         /* extern */
 M2C_UNK ResourceManager_Init(M2C_UNK);                                  /* extern */
@@ -3237,11 +3237,11 @@ u8 func_8413E2EC(s32 arg0, s32 arg1) {
     func_8410AA18(sp24, arg0, D_84199D80);
     func_8414831C(*D_8419A0A0);
     func_84136564();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     StageFade_StartFromOpaque(0xA);
     D_8419A0A3 = 0xA;
     func_8413D37C();
-    func_80008574();
+    StageContext_Deactivate();
     func_80035424(4);
     func_80047610();
     func_8004C398();

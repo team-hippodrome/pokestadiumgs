@@ -46,7 +46,7 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern Gfx *Gfx_AllocDisplayList(s32);
 
 extern s32 StageContext_GetFadeMode(void);
-extern s32 StageContext_GetFadeMode(void); extern void func_800086A4(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void AreaSelect_UpdateLandingEffects(void); extern void AreaSelect_UpdateSuspendPrompt(void); extern void AreaSelect_UpdateMessageWindowAnim(void); extern s32 AreaSelect_StepStateMachine(s32); extern void Save_SetOptions(void *); extern void Save_CommitTypedRecord(s32, s32); extern s32 sInitialRound2Toggle; extern u8 sOptionsSaveData[];
+extern s32 StageContext_GetFadeMode(void); extern void StageLoader_RunFrames(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void AreaSelect_UpdateLandingEffects(void); extern void AreaSelect_UpdateSuspendPrompt(void); extern void AreaSelect_UpdateMessageWindowAnim(void); extern s32 AreaSelect_StepStateMachine(s32); extern void Save_SetOptions(void *); extern void Save_CommitTypedRecord(s32, s32); extern s32 sInitialRound2Toggle; extern u8 sOptionsSaveData[];
 extern s32 StageFade_StartFromTransparent(s32);
 extern s32 Save_SuspendHeaderIsValid(s32);
 extern s32 func_800562B8(s32);
@@ -57,7 +57,7 @@ extern u32 func_800060E8(void);
 extern void BgStage_DrawFrame();
 extern void StageContext_SetClearColor(u16);
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
-extern void func_80008648();
+extern void BgStage_AdvanceFrame();
 extern void func_800225C4(s32);
 extern void func_8003CD84(void);
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);

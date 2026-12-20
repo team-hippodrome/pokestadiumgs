@@ -421,7 +421,7 @@ void func_8290F42C(void) {
 void func_8290FA00(void) {
     BgStage_DrawFrame();
     func_8290F42C();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern void func_80021ED8(s32);
@@ -502,7 +502,7 @@ s32 func_8290FB3C(s32 arg0, s32 arg1) {
     func_8004C4B0(0x30);
     func_8290FB1C();
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
-    func_80008514(temp_s2);
+    StageContext_Activate(temp_s2);
     func_8290FA30();
     do {
         main_pool_push_state(0x6C6F6F70);
@@ -533,7 +533,7 @@ s32 func_8290FB3C(s32 arg0, s32 arg1) {
         main_pool_pop_state(0x6C6F6F70);
     } while (var_s0 != 0);
     func_8290FACC();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     Gfx_FreeDisplayListBuffers();
     func_8004C398();

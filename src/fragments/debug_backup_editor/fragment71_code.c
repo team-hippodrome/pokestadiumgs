@@ -154,7 +154,7 @@ void func_8F300770(void) {
     BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 1);
     func_8F3000E8();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 
@@ -405,7 +405,7 @@ void func_8F300CAC(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
         func_80064D28();
@@ -433,9 +433,9 @@ s32 fragment71_main(s32 arg0, s32 arg1) {
     Asset_LoadToSegment(((u32)&D_1000000 & 0x0F000000) >> 24, &D_446E30, D_447D00, 0);
     func_80055A34();
     func_8F300020();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_8F300CAC();
-    func_80008574();
+    StageContext_Deactivate();
     Save_FlushDirtyBanks();
     func_80047610();
     func_8004C398();

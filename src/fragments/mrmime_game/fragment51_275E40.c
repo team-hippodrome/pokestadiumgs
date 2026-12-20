@@ -1131,7 +1131,7 @@ extern void func_87F07FE8(void *);
 extern void func_87F022F0(void);
 extern void func_87F01D44(void);
 extern void func_87F0C88C(void *);
-extern s32 func_80008648(void);
+extern s32 BgStage_AdvanceFrame(void);
 extern u32 func_87F00930(void);
 void Fragment51_DrawSceneFrame(void) {
     func_800088DC();
@@ -1161,7 +1161,7 @@ void Fragment51_DrawSceneFrame(void) {
         func_87F01D44();
     }
     func_87F0C88C((u8 *)D_863075D8 + 0x38);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern s32 func_87F08208(void *);
@@ -1395,10 +1395,10 @@ void Fragment51_UpdateState(void) {
     }
 }
 
-extern void func_800086A4(s32);
+extern void StageLoader_RunFrames(s32);
 extern void StageFade_StartFromOpaque(s32);
 void func_86303974(void) {
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0xA);
     do {
         func_80064D28();
@@ -1415,8 +1415,8 @@ extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern void func_87F09EBC(void *, void *);
 extern void func_87F06EAC(s32, void *, void *);
 extern void func_87F061D0(void);
-extern void func_80008514(s32);
-extern void func_80008574(void);
+extern void StageContext_Activate(s32);
+extern void StageContext_Deactivate(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 extern s32 func_87F0F480(void *);
@@ -1453,9 +1453,9 @@ s32 Fragment51_Run(s32 arg0, void *arg1) {
         controller++;
     } while (controller != controllers_end);
     Fragment51_InitScene();
-    func_80008514(display);
+    StageContext_Activate(display);
     func_86303974();
-    func_80008574();
+    StageContext_Deactivate();
     func_80006158();
     func_80047610();
     func_8004C398();

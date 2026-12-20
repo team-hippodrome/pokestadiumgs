@@ -558,7 +558,7 @@ void func_86A012D4(void) {
         func_87F01D44();
     }
     func_87F0C88C(D_86A46548 + 0x1C);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 void func_86A01480(s32 arg0) {
@@ -772,7 +772,7 @@ void func_86A0167C(void) {
 }
 
 void func_86A01C5C(void) {
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0xA);
     do {
         func_80064D28();
@@ -821,9 +821,9 @@ s32 func_86A01CC4(s32 arg0, s32 arg1) {
     Font_Init(D_86A0F8F0 | 0x2D | D_86A0F940 | flags, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_86A004B4();
-    func_80008514(stage);
+    StageContext_Activate(stage);
     func_86A01C5C();
-    func_80008574();
+    StageContext_Deactivate();
     func_80006158();
     func_80047610();
     func_8004C398();

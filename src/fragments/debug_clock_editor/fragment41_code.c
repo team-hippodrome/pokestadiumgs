@@ -374,7 +374,7 @@ void func_88C0107C(s32 arg0) {
     gDPSetEnvColor(D_800D0510++, D_88C018A8[index].r, D_88C018A8[index].g, D_88C018A8[index].b, 255);
     Texture_Draw(0x1DE, 0x9B, ResourceManager_GetTexture(0x1C5, D_88C018C0[index]), 0, 0);
     func_88C006B8();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 void func_88C01398(void) {
@@ -495,11 +495,11 @@ s32 fragment41_main(s32 arg0, s32 arg1) {
     ResourceManager_Init(3);
     Font_Init(0x18, 0);
     func_88C015DC();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_88C01398();
     func_88C01494();
     func_88C014D8();
-    func_80008574();
+    StageContext_Deactivate();
     Util_Free((s32) D_88C01A60);
     func_80047610();
     func_8004C398();

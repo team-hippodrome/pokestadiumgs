@@ -710,7 +710,7 @@ void AreaSelect_DrawPromptTextNode(void) {
 }
 /* mkdraft:AreaSelect_DrawPromptTextNode end */
 
-extern void func_80008648();
+extern void BgStage_AdvanceFrame();
 extern void BgStage_DrawFrame();
 /* Draws a complete Mode Select frame in layer order: backdrop, main UI, mascot geo root, cross-fade overlay, message/submenu UI, landing ring, 16-star confirm burst, 'Please Select' text, Maiko, and suspend prompt; advances mascot oscillation angles. */
 void AreaSelect_DrawScene(void) {
@@ -730,7 +730,7 @@ void AreaSelect_DrawScene(void) {
         sMarillAnimAngle += 0x400;
         sSentretAnimAngle += 0x400;
     }
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 /* Waits for the backdrop cross-fade to hit alpha 0, enables menu animations (flags |= 1), launches the Ditto cursor drop-in, triggers the Mobile Stadium flash if pending, and plays entry SFX 52. */
@@ -1006,7 +1006,7 @@ s32 AreaSelect_StepStateMachine(s32 arg0) {
     return state;
 }
 
-extern s32 StageContext_GetFadeMode(void); extern void func_800086A4(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void AreaSelect_UpdateLandingEffects(void); extern void AreaSelect_UpdateSuspendPrompt(void); extern void AreaSelect_UpdateMessageWindowAnim(void); extern s32 AreaSelect_StepStateMachine(s32); extern void Save_SetOptions(void *); extern void Save_CommitTypedRecord(s32, s32); extern s32 sInitialRound2Toggle; extern u8 sOptionsSaveData[];
+extern s32 StageContext_GetFadeMode(void); extern void StageLoader_RunFrames(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void AreaSelect_UpdateLandingEffects(void); extern void AreaSelect_UpdateSuspendPrompt(void); extern void AreaSelect_UpdateMessageWindowAnim(void); extern s32 AreaSelect_StepStateMachine(s32); extern void Save_SetOptions(void *); extern void Save_CommitTypedRecord(s32, s32); extern s32 sInitialRound2Toggle; extern u8 sOptionsSaveData[];
 /* Runs the Mode Select main loop until state 9. On exit, persists any change to the Round 2 toggle bit back into the options save block (slot 0x14). */
 void AreaSelect_RunMainLoop(void) {
     s32 temp_v0;
@@ -1019,7 +1019,7 @@ void AreaSelect_RunMainLoop(void) {
     new_var = StageContext_GetFadeMode();
     if (new_var != 0) {
         var_s0 = 0;
-        func_800086A4(2);
+        StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);
     }
     var_s1 = 9;

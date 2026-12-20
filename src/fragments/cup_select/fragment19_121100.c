@@ -1291,7 +1291,7 @@ void func_82303038(void) {
         Geo_RenderRootNode(D_82305EAC);
     }
     func_823008CC(1);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 s32 func_823030A4(void) {
@@ -1643,7 +1643,7 @@ s32 func_82303A04(s32 arg0, s32 arg1) {
     D_82305E98 = ResourceManager_LoadImage(*(s16 *)(entry + 8));
     func_80008624();
     if (StageContext_GetFadeMode() != 0) {
-        func_800086A4(2);
+        StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);
     }
     do {

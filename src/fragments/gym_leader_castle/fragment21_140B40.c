@@ -1312,7 +1312,7 @@ void func_82503840(void) {
         func_81700908();
     }
     func_825020A8();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern void func_82506BEC(s32, s32, s16, s16, void *);

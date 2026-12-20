@@ -277,7 +277,7 @@ void AreaSelect_Main(u32 arg0, s32 arg1) {
     Save_EnsureBankLoaded(3);
     AreaSelect_InitContext(&sAreaSelectContext, arg1);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
-    func_80008514(configuration);
+    StageContext_Activate(configuration);
     while (phase >= 0) {
         main_pool_push_state(0x6D707263); // "mprc"
         switch (phase) {
@@ -298,7 +298,7 @@ void AreaSelect_Main(u32 arg0, s32 arg1) {
         }
         main_pool_pop_state(0x6D707263); // "mprc"
     }
-    func_80008574();
+    StageContext_Deactivate();
     Save_FlushBank(3);
     func_80047610();
     func_8004C398();

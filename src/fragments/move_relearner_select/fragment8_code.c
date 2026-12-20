@@ -753,7 +753,7 @@ void func_82F01D38(s32 arg0) {
     BgStage_DrawFrame();
     func_818017A8();
     func_81805308(&D_82F032C0);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 s32 func_82F01C34(s32);
@@ -789,8 +789,8 @@ void func_82F01DC4(s32 arg0, s32 arg1) {
     WidgetTree_OpenMessagePanel_fragment4(&D_82F032C0);
     func_81801F60(&D_82F031C8);
     Font_Init(0xC, 0);
-    func_80008514(sp24);
-    func_800086A4(2);
+    StageContext_Activate(sp24);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(1);
     func_81801794();
     func_80021ED8(0x5E);
@@ -800,7 +800,7 @@ extern void func_80047610();
 extern void func_8004C398();
 
 void func_82F01EC8(s32 arg0, s32 arg1) {
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

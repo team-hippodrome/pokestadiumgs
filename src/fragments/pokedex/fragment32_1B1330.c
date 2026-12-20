@@ -697,7 +697,7 @@ extern void func_8830765C(void *, void *, s16, s16, u16);
 extern void func_8830780C(void *, s8);
 extern void func_8004972C();
 extern void func_880015F4();
-extern s32 func_80008648(void);
+extern s32 BgStage_AdvanceFrame(void);
 
 #define ENT ((Ent88308E38 *)D_88308E38)
 void func_88301C00(s32 arg0) {
@@ -1278,7 +1278,7 @@ L_tail:
             GW(0xDE000000, (u32)D_80094E00); func_880015F4(0x137, 0x40, 0x108, 0xD2, D_88308DEC, 0, 2, 0); break;
         }
     }
-    GW(0xDE000000, (u32)D_80094F50); func_80008648();
+    GW(0xDE000000, (u32)D_80094F50); BgStage_AdvanceFrame();
 }
 
 
@@ -1579,8 +1579,8 @@ M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK Util_Free(s32);                             /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80008514(s32);                         /* extern */
-M2C_UNK func_80008574();                            /* extern */
+M2C_UNK StageContext_Activate(s32);                         /* extern */
+M2C_UNK StageContext_Deactivate();                            /* extern */
 M2C_UNK func_8002602C();                            /* extern */
 s32 Font_Init(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_80047610();                            /* extern */
@@ -1601,11 +1601,11 @@ s32 func_883059F0(s32 arg0, s32 arg1) {
     D_8800687C = Font_Init(0x1C, 0);
     Font_EnableLineBreak();
     func_883051E4(arg0, arg1);
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_88304E60();
     func_88304F5C();
     func_88305020();
-    func_80008574();
+    StageContext_Deactivate();
     main_pool_pop_state(0x70617274);
     func_80047610();
     func_8004C398();

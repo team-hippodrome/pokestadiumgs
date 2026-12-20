@@ -350,7 +350,7 @@ void func_829115E0(void) {
 void func_82911850(void) {
     BgStage_DrawFrame();
     func_829115E0();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 void func_82911880(void) {
@@ -420,11 +420,11 @@ s32 func_8291199C(s32 arg0, s32 selection) {
     func_8004C4B0(0x1C);
     Asset_LoadToSegment((((u32)D_1000000 & 0x0F000000) >> 24), D_446E30, D_447D00, 0);
     func_82911974((s16)selection);
-    func_80008514(configuration);
+    StageContext_Activate(configuration);
     func_82911880();
     func_829118D4();
     func_8291192C();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     Gfx_FreeDisplayListBuffers();
     func_8004C398();

@@ -121,7 +121,7 @@ void func_8F0004EC(void) {
     BgStage_DrawFrame();
     func_8F000284();
     func_8F000098();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 
@@ -179,7 +179,7 @@ void func_8F00068C(void) {
     s32 remaining;
     F68SavedVector saved;
 
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
         saved = *(F68SavedVector*)(*(u8**)((u8*)D_8F000924 + 0x1C) + 0x1E);
@@ -227,9 +227,9 @@ s32 fragment68_main(s32 selection, s32 unused) {
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_80006148(D_80087200);
     func_8F000020(selection);
-    func_80008514(configuration);
+    StageContext_Activate(configuration);
     func_8F00068C();
-    func_80008574();
+    StageContext_Deactivate();
     func_80006158();
     func_80047610();
     func_8004C398();

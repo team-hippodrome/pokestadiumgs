@@ -121,7 +121,7 @@ extern void ModelAnim_SetResourceAnimation(void*, void*, s32);
 extern s32 func_80043678(void*);
 extern void BgStage_DrawFrame(void);
 extern void Ui_DrawAnimatedTextureMarker(s16, s16);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 void func_8F500414(void) {
     s16* animation;
     u8* node = *(u8**)(D_8F5009B8 + 0x1C);
@@ -147,7 +147,7 @@ void func_8F500414(void) {
     func_8F500130();
     gSPDisplayList(D_800D0510++, D_80094E38);
     Ui_DrawAnimatedTextureMarker(120, D_8F5009A8 * 24 + 194);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 #include "35D60.h"
@@ -255,13 +255,13 @@ s32 func_8F500774(s32 incoming) {
 }
 
 extern void StageFade_StartFromOpaque(s32);
-extern void func_800086A4(s32);
+extern void StageLoader_RunFrames(s32);
 void func_8F500810(void) {
     s32 temp_v0;
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
         func_80064D28();
@@ -275,8 +275,8 @@ extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern s32 func_8004C4B0(s32);
 extern s32 ResourceManager_LoadImage(s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
-extern void func_80008514(s32);
-extern void func_80008574(void);
+extern void StageContext_Activate(s32);
+extern void StageContext_Deactivate(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 s32 fragment73_main(s32 arg0, s32 arg1) {
@@ -291,9 +291,9 @@ s32 fragment73_main(s32 arg0, s32 arg1) {
     Font_Init(0x18, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8F500020();
-    func_80008514(configuration);
+    StageContext_Activate(configuration);
     func_8F500810();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

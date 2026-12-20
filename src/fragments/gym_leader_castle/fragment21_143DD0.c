@@ -229,7 +229,7 @@ s32 func_825043AC(s32 arg0, s32 arg1) {
     func_82502EBC(arg0, arg1);
     func_80008624();
     if (StageContext_GetFadeMode() != 0) {
-        func_800086A4(2);
+        StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);
     }
     do {
@@ -331,7 +331,7 @@ void func_82504628(s32 arg0, u8 *arg1) {
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     Save_EnsureBankLoaded(3);
     func_82502854(state);
-    func_80008514(config);
+    StageContext_Activate(config);
     StageLoader_WaitForRetrace();
     if (func_8006D268(0x301) != 0) {
         func_80064D28();
@@ -361,7 +361,7 @@ void func_82504628(s32 arg0, u8 *arg1) {
         }
         main_pool_pop_state(0x6C6F6F70);
     } while (state != 5);
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x47594D4C);

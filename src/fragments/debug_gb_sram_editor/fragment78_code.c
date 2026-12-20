@@ -573,7 +573,7 @@ void func_8F90132C(void) {
     block_8:
         var_s0 = var_v0;
     block_9:
-        func_80008648();
+        BgStage_AdvanceFrame();
     } while (var_s0 != 0);
 }
 
@@ -603,11 +603,11 @@ s32 fragment78_main(s32 arg0, s32 arg1) {
     Font_Init(0x1C, 0);
     Asset_LoadToSegment((((u32)&D_1000000) & 0x0F000000) >> 24, &D_446E30, &D_447D00, 0);
     func_8F9013E4(0);
-    func_80008514(var_v0);
-    func_800086A4(2);
+    StageContext_Activate(var_v0);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0x10);
     func_8F90132C();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x53524544);

@@ -432,7 +432,7 @@ extern void func_86B08214(void);
 extern void func_87F0A5BC(void *);
 extern void func_87F01D44(void);
 extern void func_87F0C88C(void *);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 void func_86B014E8(void) {
     s32 mode;
 
@@ -500,7 +500,7 @@ void func_86B014E8(void) {
         func_87F01D44();
     }
     func_87F0C88C(((u8 *)D_86B181C0) + 0x1C);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern void StageContext_SetClearColor(s32);
@@ -847,8 +847,8 @@ void func_86B01A94(void) {
     }
 }
 
-extern void func_800086A4(s32);
-void func_86B02180(void) { s32 mode; u8 **state; func_800086A4(2); StageFade_StartFromOpaque(0xA); mode = 0xD; state = (u8 **)((u8 *)&D_86B181C0 + 0); do { func_80064D28(); func_86B01A94(); func_86B014E8(); } while (*(s32 *)*state != mode); }
+extern void StageLoader_RunFrames(s32);
+void func_86B02180(void) { s32 mode; u8 **state; StageLoader_RunFrames(2); StageFade_StartFromOpaque(0xA); mode = 0xD; state = (u8 **)((u8 *)&D_86B181C0 + 0); do { func_80064D28(); func_86B01A94(); func_86B014E8(); } while (*(s32 *)*state != mode); }
 
 extern u8 D_1000000[];
 extern u8 D_446E30[];
@@ -886,9 +886,9 @@ s32 func_86B021E8(s32 arg0, void *arg1) {
     Font_Init(D_86B0E0B0 | 0x3D | D_86B0E100 | flags, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_86B00A3C();
-    func_80008514(stage);
+    StageContext_Activate(stage);
     func_86B02180();
-    func_80008574();
+    StageContext_Deactivate();
     func_80006158();
     func_80047610();
     func_8004C398();

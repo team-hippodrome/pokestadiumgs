@@ -168,7 +168,7 @@ s32 func_826003BC(s32 arg0, void *arg1) {
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     Save_EnsureBankLoaded(3);
     func_82600020(&D_82615A80);
-    func_80008514(configuration);
+    StageContext_Activate(configuration);
     do {
         main_pool_push_state(0x6D707263);
         switch (state) {
@@ -193,7 +193,7 @@ s32 func_826003BC(s32 arg0, void *arg1) {
         main_pool_pop_state(0x6D707263);
     } while (state != 3);
     func_826002BC(&D_82615A80);
-    func_80008574();
+    StageContext_Deactivate();
     Save_CommitTypedRecord(0x14, 0);
     Save_FlushBank(3);
     func_80047610();

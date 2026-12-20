@@ -199,7 +199,7 @@ void func_82001344(void) {
 }
 
 extern void BgStage_DrawFrame(void);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 void func_820014C4(void) {
     BgStage_DrawFrame();
     if (func_8006D268(0x202) != 0 && ((D_80087200->buttonsPressed) & 4) != 0) {
@@ -217,7 +217,7 @@ void func_820014C4(void) {
         Fragment16_DrawSelectionPopup();
     }
     func_82001304();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 s32 Fragment16_HandleSelectionInput(void) {
@@ -397,7 +397,7 @@ void func_820019EC(void) {
     s32 var_s1;
 
     var_s1 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0xA);
     do {
         func_80064D28();
@@ -435,8 +435,8 @@ extern s32 Save_EnsureBankLoaded(s32);
 extern void Save_GetOptions(void *);
 extern void *StageContext_Allocate(s8, s8, s8, s8, s8, s32);
 extern void func_8004C4B0(s32);
-extern void func_80008514(s32);
-extern void func_80008574(void);
+extern void StageContext_Activate(s32);
+extern void StageContext_Deactivate(void);
 extern void func_80047610(void);
 extern void Save_CommitTypedRecord(s32, s32);
 s32 fragment16_main(s32 arg0, s32 arg1) {
@@ -455,9 +455,9 @@ s32 fragment16_main(s32 arg0, s32 arg1) {
     Font_Init(0x18, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_82000DE8();
-    func_80008514(context);
+    StageContext_Activate(context);
     func_820019EC();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     Gfx_FreeDisplayListBuffers();
     Save_CommitTypedRecord(0x14, 0);

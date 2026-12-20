@@ -54,7 +54,7 @@ void func_826007E4(void) {
     if (D_8261533C != 0) {
         func_826005FC();
     }
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 /* D_82615330 is declared s32 earlier in this file; the (u8 *)D_82615330 casts
@@ -116,7 +116,7 @@ void func_826009A0(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
         func_80064D28();

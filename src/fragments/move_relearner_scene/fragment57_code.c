@@ -1219,7 +1219,7 @@ extern void GfxImage_FillCurrent(void *, u16);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void Geo_RenderRootNode(s32);
 extern void func_81A0022C(void *);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 void func_83303564(void) {
     BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 1);
@@ -1238,7 +1238,7 @@ void func_83303564(void) {
         func_83302290();
     }
     func_81A0022C(D_8330A288);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern void *func_87F0328C(void *, s32, f32, f32, f32, f32, s32);
@@ -3937,7 +3937,7 @@ s32 func_83307C7C(s32 arg0) {
 /* mkdraft:func_833084B0 begin */
 extern void StageContext_SetClearColor(u16 arg0);
 extern s32 StageFade_StartFromOpaque(s32 duration);
-extern s32 func_800086A4(s32);
+extern s32 StageLoader_RunFrames(s32);
 extern s32 func_83307C7C();
 
 s32 func_833084B0(void) {
@@ -3945,7 +3945,7 @@ s32 func_833084B0(void) {
     s32 var_s0;
 
     var_s0 = 1;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageContext_SetClearColor(1);
     StageFade_StartFromOpaque(0xA);
     do {
@@ -3966,9 +3966,9 @@ s32 Gfx_InitDisplayListBuffers(s32, s32); /* extern */
 s32 fragment3_main(s32 *);                  /* extern */
 s32 func_80001FF0();                                /* extern */
 s32 func_800082E0(s32, s32, s32, s32, s32, s32); /* extern */
-s32 func_80008514(s32);                         /* extern */
-s32 func_80008574();                            /* extern */
-s32 func_800086A4(s32);                     /* extern */
+s32 StageContext_Activate(s32);                         /* extern */
+s32 StageContext_Deactivate();                            /* extern */
+s32 StageLoader_RunFrames(s32);                     /* extern */
 s32 Font_Init(s32, s32);            /* extern */
 s32 func_80047610();                            /* extern */
 s32 ResourceManager_Init(s32);                     /* extern */
@@ -4023,10 +4023,10 @@ s32 func_8330853C(s32 arg0, u8 *arg1) {
     GbSave_LoadAllBuffers(*(s8 *)(D_83308E34 + 0x5C) - 1);
     func_83301C60();
     fragment3_main(&D_8330A288);
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_833084B0();
-    func_800086A4(2);
-    func_80008574();
+    StageLoader_RunFrames(2);
+    StageContext_Deactivate();
     if (D_833090AC == 0) {
         GbPak_DisablePullShutdown((*(s8 *)(D_83308E34 + 0x5C) - 1) & 0xFF);
     }

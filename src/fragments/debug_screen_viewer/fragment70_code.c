@@ -150,7 +150,7 @@ void func_8F200424(void) {
     if (D_8F200874 != 0) {
         func_8F200258();
     }
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 
@@ -220,8 +220,8 @@ void func_8F20063C(void) {
     do {
         main_pool_push_state(0x7265736F);
         /* The original configuration reads the signed low byte of this halfword. */
-        func_80008514(StageContext_Allocate(*((s8*)&D_8F200870 + 1), 0, 2, 0, 2, 1));
-        func_800086A4(2);
+        StageContext_Activate(StageContext_Allocate(*((s8*)&D_8F200870 + 1), 0, 2, 0, 2, 1));
+        StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);
         main_pool_push_state(0x73636C64);
         do {
@@ -251,7 +251,7 @@ void func_8F20063C(void) {
                 break;
             }
         } while (frames);
-        func_80008574();
+        StageContext_Deactivate();
         main_pool_pop_state(0x7265736F);
         if (D_8F200870 == 1) {
             D_8F200870 = 0;

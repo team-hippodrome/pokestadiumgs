@@ -988,7 +988,7 @@ void Fragment53_DrawSceneFrame(void) {
     if (D_8650DB10->unk_2180 == 4) {
         func_87F0C88C(D_8650DA60);
     }
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern struct Fragment53Model D_8650E6C0[];
@@ -1885,7 +1885,7 @@ void Fragment53_RunSceneTransition(void) {
     s32 *resource;
     s32 result;
 
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     if (D_8650DB10->unk_2180 == 4) {
         secondary = (u8 *)D_8650E6C0; model = (u8 *)D_8650E120;
         resource = D_8650DB28; state = D_86511698; do {
@@ -1961,9 +1961,9 @@ s32 Fragment53_RunScene(s32 arg0, void *context) {
     func_87F00030();
     func_87F01F34(D_8650DB10);
     func_86505EA8();
-    func_80008514(handle);
+    StageContext_Activate(handle);
     Fragment53_RunSceneTransition();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

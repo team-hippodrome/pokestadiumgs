@@ -363,7 +363,7 @@ void func_8FD01120(void) {
     func_8FD00B28();
     func_8FD00BA4();
     func_8FD00CD0();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 /* mkdraft:func_8FD01180 begin */
@@ -772,11 +772,11 @@ s32 fragment85_main(s32 arg0, s32 arg1) {
     Font_Init(6, 0);
     ResourceManager_Init(0x43);
     func_8FD01E58(0);
-    func_80008514(sp24);
-    func_800086A4(2);
+    StageContext_Activate(sp24);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0xA);
     func_8FD019DC();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x52434544);

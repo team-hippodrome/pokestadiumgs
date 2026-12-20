@@ -342,7 +342,7 @@ void func_8FA00E2C(void) {
     func_8003C6B8(D_8FA01D38);
     func_8FA00020(0xC8, 0x8C, 0x40, 0x40);
     func_8FA00AC8();
-    func_80008648();
+    BgStage_AdvanceFrame();
     D_8FA02024 += 1;
 }
 
@@ -645,7 +645,7 @@ extern void Save_CommitTypedRecord(s32,s32);
 extern void func_80047610(void);
 void func_8FA017B8(void) {
     s32 state = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
         func_80064D28();
@@ -669,9 +669,9 @@ s32 fragment75_main(s32 arg0, s32 arg1) {
     Font_Init(3, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8FA00724();
-    func_80008514(configuration);
+    StageContext_Activate(configuration);
     func_8FA017B8();
-    func_80008574();
+    StageContext_Deactivate();
     Save_CommitTypedRecord(0x13, 0);
     Save_FlushBank(3);
     func_80047610();

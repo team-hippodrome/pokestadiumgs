@@ -831,7 +831,7 @@ void func_8F101CDC(void) {
         func_8F101318();
     }
     func_8F100B54();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 /* mkdraft:func_8F101DA0 begin */
@@ -1640,7 +1640,7 @@ void func_8F1036F4(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
         func_80064D28();
@@ -1682,9 +1682,9 @@ s32 func_8F1037C4(s32 arg0, s32 arg1) {
     Font_Init(63, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8F100E78();
-    func_80008514(sp34);
+    StageContext_Activate(sp34);
     func_8F1036F4();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

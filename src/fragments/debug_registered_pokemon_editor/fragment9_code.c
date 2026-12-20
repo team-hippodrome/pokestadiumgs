@@ -1442,7 +1442,7 @@ void func_8FB031E0(void *arg0) {
     if (*(s32 *)((u8 *)arg0 + 0x40) == 1) {
         func_8FB03164(arg0);
     }
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 
@@ -1470,8 +1470,8 @@ void func_8FB03328(s32 arg0, s32 arg1) {
     func_8004C4B0(0x2A);
     D_8FB03DF0 = Font_Init(0x1E, 0);
     func_8FB02560((unk_D_8FB03DF8 *)&D_8FB03DF8);
-    func_80008514(sp24);
-    func_800086A4(2);
+    StageContext_Activate(sp24);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0x10);
 }
 
@@ -1479,7 +1479,7 @@ extern void func_80047610();
 extern void func_8004C398();
 
 void func_8FB033F0(s32 arg0, s32 arg1) {
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

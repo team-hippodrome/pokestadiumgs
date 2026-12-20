@@ -16,12 +16,12 @@ void func_86C00020(void) {
 }
 
 extern void BgStage_DrawFrame(void);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 void func_86C00070(void) {
     BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 0x8421);
     func_81A0022C(&D_86C00350);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern u8 StageContext_GetFadeMode(void);
@@ -51,13 +51,13 @@ s32 func_86C000B4(s32 arg0) {
     return var_s0;
 }
 
-extern void func_800086A4(s32);
+extern void StageLoader_RunFrames(s32);
 extern void StageFade_StartFromOpaque(s32);
 void func_86C00148(void) {
     s32 state = 0;
     s32 value;
 
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
         // FAKE: the 64-bit round trip only steers register allocation (t6 instead of v0).
@@ -90,8 +90,8 @@ M2C_UNK Asset_LoadToSegment(u32, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80008514(s32);                         /* extern */
-M2C_UNK func_80008574();                            /* extern */
+M2C_UNK StageContext_Activate(s32);                         /* extern */
+M2C_UNK StageContext_Deactivate();                            /* extern */
 s32 Font_Init(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_80047610();                            /* extern */
 M2C_UNK ResourceManager_Init(M2C_UNK);                     /* extern */
@@ -114,9 +114,9 @@ s32 func_86C001CC(s32 arg0, M2C_UNK arg1) {
     D_86C0036C = Font_Init(0x3F, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_86C00020();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_86C00148();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

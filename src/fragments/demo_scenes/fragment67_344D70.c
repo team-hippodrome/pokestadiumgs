@@ -161,12 +161,12 @@ void func_82908800(void) {
     GeoRender_AdvanceFrameCounter();
     Geo_RenderRootNode(sHofRoot);
     func_829087E0();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern void func_800355E4(s32);
 void func_82908854(void) {
-    func_800086A4(0x14);
+    StageLoader_RunFrames(0x14);
     func_800355E4(0x51);
     StageFade_StartFromOpaque(0x10);
     D_8291B864 = 1;
@@ -243,11 +243,11 @@ s32 func_82908A54(s32 arg0, s32 arg1) {
     ModelLibrary_Load(0xA6);
     Asset_LoadToSegment((s32) ((u32) ((s32) D_1000000 & 0x0F000000) >> 0x18), &D_446E30, D_447D00, 0);
     func_8290894C();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_82908854();
     func_8290888C();
     func_829088EC();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     Gfx_FreeDisplayListBuffers();
     func_8004C398();

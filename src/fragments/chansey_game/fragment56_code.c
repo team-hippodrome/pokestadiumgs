@@ -1409,7 +1409,7 @@ extern void func_87F07FE8(void *);
 extern void func_87F0A5BC(u8 *);
 extern void func_87F022F0(void);
 extern void func_87F0C88C(u8 *);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 void func_86803ED8(void) {
     func_800088DC();
     func_8000766C(&D_800D0510, 0, 0, 0x140, 0xF0);
@@ -1472,7 +1472,7 @@ void func_86803ED8(void) {
     if (D_86808590->unk_2180 == 4) {
         func_87F0C88C(D_86808630);
     }
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 s32 func_868040EC(s32 arg0, s32 arg1) {
@@ -2842,7 +2842,7 @@ void Fragment56_RunSceneLoop(void) {
             i++;
         } while (i != 4);
     }
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(10);
     do {
         func_80064D28();
@@ -2856,8 +2856,8 @@ extern s32 func_87F08E3C(s32,s32);
 extern void func_87F06EAC(s32,s32 *,void *);
 extern void func_87F00030(void);
 extern void func_87F01F34(void *);
-extern void func_80008514(s32);
-extern void func_80008574(void);
+extern void StageContext_Activate(s32);
+extern void StageContext_Deactivate(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 extern void func_87F0F480(void *);
@@ -2881,8 +2881,8 @@ s32 func_8680729C(s32 arg0, void *arg1) {
     func_87F06EAC(0x6E, &D_86808558, D_86808590);
     Font_Init((D_86808560 | 5) | D_86808510, 0);
     Asset_LoadToSegment((((u32)&D_1000000 & 0x0F000000) >> 24), &D_446E30, D_447D00, 0);
-    func_87F00030(); func_87F01F34(D_86808590); func_86802740(); func_80008514(sp24); Fragment56_RunSceneLoop();
-    func_80008574(); func_80047610(); func_8004C398(); Gfx_FreeDisplayListBuffers();
+    func_87F00030(); func_87F01F34(D_86808590); func_86802740(); StageContext_Activate(sp24); Fragment56_RunSceneLoop();
+    StageContext_Deactivate(); func_80047610(); func_8004C398(); Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4D523034); func_87F0F480(D_86808590); Audio_HandleEngineCommand(0xFFE);
     return D_8682F2B0;
 }

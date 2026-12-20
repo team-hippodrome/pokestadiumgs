@@ -395,7 +395,7 @@ extern void func_81801420(void);
 extern s32 func_82100764(f32);
 extern s32 func_821023F4(s32);
 extern void func_82101A30(void *);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 
 
 void func_82100F68(void *arg0) {
@@ -417,7 +417,7 @@ void func_82100F68(void *arg0) {
     if (func_82100CD8(arg0) != 0) {
         func_821023F4(*(s32 *)((u8 *)arg0 + 0x0));
     }
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 /* mkdraft:func_82100F68 end */
 
@@ -588,8 +588,8 @@ extern s32 Fragment_LoadAndCall(s32 arg0, u8 *romStart, u8 *romEnd, u32 arg3, u3
 extern void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1);
 extern s32 StageFade_StartFromOpaque(s32 duration);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-extern void func_80008514(s32 arg0);
-extern void func_800086A4(s32 frames);
+extern void StageContext_Activate(s32 arg0);
+extern void StageLoader_RunFrames(s32 frames);
 extern u8 *Font_Init(s32 flags, s32 side);
 extern s32 Save_EnsureBankLoaded(s32 arg0);
 extern void GbPak_DisablePullShutdown(u8 arg0);
@@ -631,8 +631,8 @@ void func_8210144C(u8 *arg0, s32 arg1) {
     Asset_LoadToSegment((s32) ((u32) ((s32) D_1000000 & 0x0F000000) >> 0x18), D_446E30, D_447D00, 0);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     Font_Init(8, 0);
-    func_80008514(func_800082E0(1, 0, 2, 0, 2, 1));
-    func_800086A4(2);
+    StageContext_Activate(func_800082E0(1, 0, 2, 0, 2, 1));
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(8);
     func_82101094(arg0, arg1, 1);
     if (*(s32 *) (arg0 + 0x38) != 0) {
@@ -641,12 +641,12 @@ void func_8210144C(u8 *arg0, s32 arg1) {
 }
 /* mkdraft:func_8210144C end */
 
-extern void func_80008574(void);
+extern void StageContext_Deactivate(void);
 extern void func_80047610(void);
 extern void Gfx_FreeDisplayListBuffers(void);
 void func_82101648(s32 arg0) {
     func_82101420(arg0);
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     Gfx_FreeDisplayListBuffers();
     func_82100A40(D_82104170);

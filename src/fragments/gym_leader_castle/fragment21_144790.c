@@ -53,7 +53,7 @@ void func_8250498C(void) {
     func_800468A0((*(s32 *)((u8 *)(sp1C) + (0))));
     UiTree_Draw((*(s32 *)((u8 *)(sp1C) + (4))));
     func_8250483C();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 s32 Fragment21_UpdateSelectionInput(void) {
@@ -146,7 +146,7 @@ s32 func_82504BA0(s32 *arg0, s32 arg1) {
     func_82504810();
     func_80008624();
     if (StageContext_GetFadeMode() != 0) {
-        func_800086A4(2);
+        StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);
     }
     do {

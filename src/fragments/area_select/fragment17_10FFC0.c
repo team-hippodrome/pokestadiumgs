@@ -1456,7 +1456,7 @@ void AreaSelect_DrawGbCheckFrame(void) {
     UiTree_Draw(sGbCheckUiTree);
     UiTree_Draw(((u8 *)sGbCheckContext->unk_1C));
     AreaSelect_DrawPortErrorTexts();
-    func_80008648();
+    BgStage_AdvanceFrame();
     sGbCheckFrameCount += 1;
 }
 
@@ -1640,7 +1640,7 @@ void AreaSelect_RunGbCheckLoop(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
         func_80064D28();

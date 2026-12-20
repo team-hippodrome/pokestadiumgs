@@ -1830,7 +1830,7 @@ void Fragment46_DrawSelectionFrame(void) {
     if ((D_8AE084F8 == 1) && (D_8AE09E64 < 4)) {
         D_8AE09E64 += 1;
     }
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 Fragment46LookupEntry *func_8AE0559C(s16 arg0) {
@@ -2172,7 +2172,7 @@ void func_8AE06118(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
         func_80064D28();
@@ -2326,9 +2326,9 @@ s32 func_8AE0626C(s32 arg0, s32 arg1) {
     Asset_LoadToSegment((((u32)D_1000000 & 0x0F000000) >> 24), D_446E30, D_447D00, 0);
     Fragment_Load(((((u32)D_81000000 & 0x0FF00000) >> 20) - 0x10), fragment26_ROM_START, fragment27_ROM_START);
     func_8AE029D0();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_8AE06118();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

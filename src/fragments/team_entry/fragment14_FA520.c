@@ -74,7 +74,7 @@ void func_81302634(void) {
     BgStage_DrawFrame();
     func_81302438(D_81331974);
     Fragment14_DrawSelectionState(D_81317800, D_81331974);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern s32 func_8006CBB8(s32);
@@ -165,7 +165,7 @@ void func_81302854(void) {
     s32 state = 0;
 
     if (StageContext_GetFadeMode() != 0) {
-        func_800086A4(2);
+        StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(1);
     }
     do {
@@ -245,13 +245,13 @@ s32 func_813029F0(s32 arg0, s32 arg1) {
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_8130251C();
     if (D_81311D50 != 0) {
-        func_80008514(sp24);
+        StageContext_Activate(sp24);
     } else {
         func_80008624();
     }
     func_81302854();
     if (D_81311D50 != 0) {
-        func_80008574();
+        StageContext_Deactivate();
     } else {
         StageLoader_WaitForRetrace();
     }

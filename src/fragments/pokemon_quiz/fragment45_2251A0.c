@@ -1942,7 +1942,7 @@ void func_8AB04EE8(s32 arg0) {
     func_8AB0234C();
     D_8AB1268C++;
     D_8AB1268C &= 0xFFFF;
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 /* mkdraft:func_8AB04EE8 end */
 
@@ -2015,7 +2015,7 @@ void func_8AB05254(void) {
 extern void func_8AB04EE8(s32);
 void TextInterface_RunMainLoop(void) {
     s32 previous_state;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
         func_80064D28();
@@ -2144,9 +2144,9 @@ s32 TextInterface_Run(s32 arg0, u8 *configuration) {
     Audio_InitializeBufferMemory((void *)main_pool_alloc(33792, 0));
     func_800251F8(0);
     func_8AB04210();
-    func_80008514(stage);
+    StageContext_Activate(stage);
     TextInterface_RunMainLoop();
-    func_80008574();
+    StageContext_Deactivate();
     func_8002602C();
     func_800251F8(1);
     if (D_8AB1269E == 8) {

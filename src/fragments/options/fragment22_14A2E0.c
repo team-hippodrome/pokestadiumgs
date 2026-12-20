@@ -303,14 +303,14 @@ void func_82700788(void) {
 
 extern void BgStage_DrawFrame(void);
 extern void func_82702F70(void);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 void func_82700924(void) {
     D_827031C8 = func_80043678(D_827031C4);
     BgStage_DrawFrame();
     func_82700788();
     Geo_RenderRootNode(D_82703358);
     func_82702F70();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 s32 func_82700978(void) {
@@ -374,7 +374,7 @@ s32 func_82700998(s32 state) {
 
 extern void func_80008624(void);
 extern s32 StageContext_GetFadeMode(void);
-extern void func_800086A4(s32);
+extern void StageLoader_RunFrames(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_82702658(void);
 extern void StageLoader_WaitForRetrace(void);
@@ -386,7 +386,7 @@ void func_82700AF4(void) {
     func_82700604();
     func_80008624();
     if (StageContext_GetFadeMode() != 0) {
-        func_800086A4(2);
+        StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);
     }
     do {
@@ -408,8 +408,8 @@ extern u8 D_82703340[], D_82703350[];
 extern s32 Fragment_Load(s32, s32 *, s32 *);
 extern s32 Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-extern s32 func_80008514(s32);
-extern s32 func_80008574();
+extern s32 StageContext_Activate(s32);
+extern s32 StageContext_Deactivate();
 extern s32 func_80047610();
 extern s32 func_8004C398();
 extern s32 Save_GetOptions(u8 *);
@@ -429,7 +429,7 @@ u32 func_82700B84(s32 arg0, s32 arg1) {
     func_80055A34();
     Save_GetOptions(D_82703340);
     func_827005E4((u16 *) D_82703350, D_82703340);
-    func_80008514(temp_s0);
+    StageContext_Activate(temp_s0);
     D_827031B0 = 0;
     D_827031B4 = 0;
     var_s3 = 1;
@@ -449,7 +449,7 @@ u32 func_82700B84(s32 arg0, s32 arg1) {
         }
         main_pool_pop_state(0x6F70746E);
     } while (D_827031B0 >= 0);
-    func_80008574();
+    StageContext_Deactivate();
     if (D_827031BC != 0) {
         Save_FlushDirtyBanks();
     }

@@ -1721,7 +1721,7 @@ extern void func_87F0C930(void *);
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
 extern void func_87F0A5BC(void *);
 extern void func_87F0C88C(void *);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 extern s32 D_86606728;
 extern s32 D_866067FC;
 extern s32 D_8660682C;
@@ -1796,7 +1796,7 @@ void func_866040B8(void) {
         func_87F0C88C(&D_86607310);
     }
     func_8003C6B8(D_866073E0);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern u8 D_86608220[];
@@ -2724,7 +2724,7 @@ void func_866061E0(void) {
     u8 *model;
     u8 *node;
 
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     if ((D_86607230->unk_2180) == 4) {
         dst = (u8 *)&D_866067A0 - 0x18;
         src = D_86606884 + D_8660672C * 0x18;
@@ -2761,8 +2761,8 @@ void func_866061E0(void) {
 /* mkdraft:func_866061E0 end */
 
 s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_80008514(s32);
-extern void func_80008574();
+extern void StageContext_Activate(s32);
+extern void StageContext_Deactivate();
 extern void func_86602828();
 extern void func_866061E0();
 extern void func_87F00030();
@@ -2806,9 +2806,9 @@ s32 fragment54_main(s32 arg0, void *arg1) {
     func_87F0C980();
     func_87F01F34(D_86607230);
     func_86602828();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_866061E0();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

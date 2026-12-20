@@ -716,7 +716,7 @@ extern void Font_SetLineHeight(s32);
 extern void Font_DrawQueuedItems(void);
 extern void Font_ResetDrawState(void);
 extern void func_88005740(void);
-extern s32 func_80008648(void);
+extern s32 BgStage_AdvanceFrame(void);
 extern s32 func_8004C594(s32, s32);
 
 #define FRAMES(n) ((s32)((f32)(n) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(n) / 60.0f > 0.0f) ? 0.5f : -0.5f)))
@@ -962,7 +962,7 @@ after_timers:
     if (D_8800EF40 != -1) {
         func_88005740();
     }
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern void StageFade_StartFromOpaque(s32);
@@ -1157,8 +1157,8 @@ extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void ResourceManager_Init(s32);
 extern s32 Font_Init(s32, s32);
 extern void func_88B03B78(s32);
-extern void func_80008514(s32);
-extern void func_80008574(void);
+extern void StageContext_Activate(s32);
+extern void StageContext_Deactivate(void);
 extern s32 func_88B0552C(u16, s32, s32, s32);
 extern void GbTower_StartPortSession(s8, s32);
 extern void Util_Free(void *);
@@ -1177,11 +1177,11 @@ s32 fragment40_main(s32 arg0, s32 arg1) {
     ResourceManager_Init(7);
     D_8800687C = Font_Init(0x1C, 0);
     func_88B03B78(arg0);
-    func_80008514(temp_s0);
+    StageContext_Activate(temp_s0);
     func_88B038E8();
     func_88B039E4();
     func_88B03A70();
-    func_80008574();
+    StageContext_Deactivate();
     var_s0 = D_88B05F60;
     temp_a1 = var_s0->unk_460;
     if ((temp_a1 != 0) && (var_s0->unk_464 != 0)) {

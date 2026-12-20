@@ -2412,7 +2412,7 @@ void func_86406544(void) {
         func_87F01D44();
     }
     func_87F0C88C((u8 *)D_86416C00 + 0x9C);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 void func_86406660(s32 arg0) {
@@ -2607,7 +2607,7 @@ void func_86406C6C(void)
     s32 counter;
   };
 
-  func_800086A4(2);
+  StageLoader_RunFrames(2);
   StageFade_StartFromOpaque(0xA);
   do
   {
@@ -2664,9 +2664,9 @@ s32 func_86406CF8(s32 arg0, s32 arg1) {
         ptr += 40;
     } while (ptr != end);
     func_86405F28();
-    func_80008514(var_v0);
+    StageContext_Activate(var_v0);
     func_86406C6C();
-    func_80008574();
+    StageContext_Deactivate();
     func_80006158();
     func_80047610();
     func_8004C398();

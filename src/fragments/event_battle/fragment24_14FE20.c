@@ -171,7 +171,7 @@ extern void func_82B080D0();
 void func_82B004FC(s32 arg0) {
     BgStage_DrawFrame();
     func_82B080D0();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 s32 func_8006A600(u16, s32, s32);
@@ -418,7 +418,7 @@ s32 func_82B00914(s32 arg0)
 
     // A fade already running is restarted from opaque over five steps.
     if (StageContext_GetFadeMode() != 0) {
-        func_800086A4(2);
+        StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);
     }
     do {
@@ -511,7 +511,7 @@ u32 func_82B00BE0(u32 arg0, s32 arg1) {
     s32 *request = &D_82B12448;
     // 1 on the first pass only; func_82B002B8 skips its setup while this is nonzero.
     s32 first_frame;
-    // func_800082E0 result, handed to func_80008514.
+    // func_800082E0 result, handed to StageContext_Activate.
     s32 configuration;
     // Loop state: 0 draws a stage frame, 1 loads and runs the requested fragment, 2 exits.
     s32 state;
@@ -533,7 +533,7 @@ u32 func_82B00BE0(u32 arg0, s32 arg1) {
     GbSave_LoadMainSaveBuffer(0);
     GbSave_LoadMainSaveBuffer(1);
     D_82B0852C = -1;
-    func_80008514(configuration);
+    StageContext_Activate(configuration);
     do {
         main_pool_push_state(0x6C6F6F70);
         switch (state) {
@@ -558,7 +558,7 @@ u32 func_82B00BE0(u32 arg0, s32 arg1) {
         }
         main_pool_pop_state(0x6C6F6F70);
     } while (state != 2);
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4556534C);

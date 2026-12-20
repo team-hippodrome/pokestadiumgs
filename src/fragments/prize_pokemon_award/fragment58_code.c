@@ -1007,7 +1007,7 @@ void func_834022F8(void) {
 
 extern void BgStage_DrawFrame(void);
 extern void func_87F0DFB4(void *);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 void func_8340295C(void) {
     BgStage_DrawFrame();
     if (D_834041CC == 0) {
@@ -1030,7 +1030,7 @@ void func_8340295C(void) {
         func_83401AAC();
     }
     func_87F0DFB4(&D_83404170);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern s32 StageFade_StartFromTransparent(s32);
@@ -1370,7 +1370,7 @@ s32 func_83402FE8(s32 arg0) {
 
 extern void Save_EnsureBankLoaded(s32);
 extern void func_80054A24(s32, s32);
-extern void func_800086A4(s32);
+extern void StageLoader_RunFrames(s32);
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern s32 func_83402FE8(s32);
@@ -1385,7 +1385,7 @@ void func_834034CC(void) {
         var_s1 = 0;
     }
     func_80054A24(var_s1, 1);
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageContext_SetClearColor(1);
     StageFade_StartFromOpaque(0x14);
     var_s1 = 8;
@@ -1403,8 +1403,8 @@ void Gfx_FreeDisplayListBuffers(void);          /* extern */
 void Gfx_InitDisplayListBuffers(s32, s32);      /* extern */
 s32 func_80001FF0(void);                        /* extern */
 s32 func_800082E0(s32, s32, s32, s32, s32, s32); /* extern */
-void func_80008514(s32);                        /* extern */
-void func_80008574(void);                       /* extern */
+void StageContext_Activate(s32);                        /* extern */
+void StageContext_Deactivate(void);                       /* extern */
 s32 Font_Init(s32, s32);                    /* extern */
 s32 func_80047610(void);                        /* extern */
 s32 ResourceManager_Init(s32);                         /* extern */
@@ -1457,10 +1457,10 @@ s32 func_83403560(s32 arg0, s16 *arg1) {
     Font_Init(0x13, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_83400B98();
-    func_80008514(sp4C);
+    StageContext_Activate(sp4C);
     func_87F0DBE0(&D_83404170, sp4C);
     func_834034CC();
-    func_80008574();
+    StageContext_Deactivate();
     /* *D_8340416C selects the record set: func_80055EF0/func_80055F6C accept 0 or 1 and index
        func_80051138(0) + mode*0x18. */
     sp48 = (*D_8340416C != 0) ? 1 : 0;

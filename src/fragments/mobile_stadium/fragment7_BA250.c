@@ -2998,7 +2998,7 @@ void func_8300A208(void) {
     BgStage_DrawFrame();
     func_818017A8();
     func_81805308((s32 *)&D_8300FD00);
-    func_80008648();
+    BgStage_AdvanceFrame();
     StageLoader_WaitForRetrace();
     func_8004C398();
     main_pool_pop_state(0x4D535243);
@@ -3091,7 +3091,7 @@ void func_8300A45C(s32 arg0) {
     func_818017A8();
     func_81805308(&D_8300FD00);
     func_81A0022C(&D_8305DD44);
-    func_80008648();
+    BgStage_AdvanceFrame();
     if ((s32) D_8304FBCC > 0) {
         func_8300A208();
     }
@@ -3154,13 +3154,13 @@ void func_8300A5B4(s32 arg0, s32 arg1) {
 void func_8300A6B0(s32 arg0, s32 arg1) {
     main_pool_push_state(0x4D535F31);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    func_80008514(StageContext_Allocate(1, 0, 2, 0, 2, 1));
+    StageContext_Activate(StageContext_Allocate(1, 0, 2, 0, 2, 1));
     StageLoader_WaitForRetrace();
 }
 
 
 void func_8300A71C(s32 arg0, s32 arg1) {
-    func_80008574();
+    StageContext_Deactivate();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4D535F31);
 }

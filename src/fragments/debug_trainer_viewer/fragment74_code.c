@@ -138,7 +138,7 @@ void func_8F6004D4(void) {
     GfxImage_FillCurrent(&D_800D0510, 0x5295);
     func_8F6001FC();
     func_8F60028C();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern void ResourceManager_LoadTrainerImage(u8 *, s32, s32);
@@ -307,8 +307,8 @@ void func_8F6009F0(void) {
     mode = &D_8F600BFF;
     do {
         main_pool_push_state(0x64697370);
-        func_80008514(StageContext_Allocate(*mode, 0, 2, 0, 2, 1));
-        func_800086A4(2);
+        StageContext_Activate(StageContext_Allocate(*mode, 0, 2, 0, 2, 1));
+        StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);
         do {
             func_80064D28();
@@ -322,7 +322,7 @@ void func_8F6009F0(void) {
             default: running = 1; repeat = 1; break;
             }
         } while (running);
-        func_80008574();
+        StageContext_Deactivate();
         main_pool_pop_state(0x64697370);
     } while (repeat);
 }

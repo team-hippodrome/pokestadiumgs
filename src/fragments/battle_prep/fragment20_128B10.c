@@ -871,7 +871,7 @@ extern void func_82602710(u8 *);
 extern void BgStage_DrawFrame(void);
 extern void func_826042A0(void);
 extern void func_82614BD0(void);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 
 void func_82602888(void) {
     func_80043E70(D_82615340->unk_04, 0);
@@ -879,7 +879,7 @@ void func_82602888(void) {
     func_82602710(D_82615340);
     func_826042A0();
     func_82614BD0();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 
@@ -931,7 +931,7 @@ s32 func_82602930(s32 arg0) {
     return result;
 }
 
-extern void func_800086A4(s32);
+extern void StageLoader_RunFrames(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
 extern void func_82604170(void);
@@ -946,7 +946,7 @@ void func_82602A0C(void) {
     var_s0 = 0;
     sp22 = sp24->unk_08 & 0xFF00;
     if (StageContext_GetFadeMode() != 0) {
-        func_800086A4(2);
+        StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);
     }
     do {
@@ -1295,7 +1295,7 @@ void func_82603684(void) {
     func_82602710(D_82615370);
     func_826042A0();
     func_82614BD0();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern s32 func_8006CBB8(s32);
@@ -1409,7 +1409,7 @@ void RecordSelection_RunPhaseLoop(void) {
     phase = 0;
     mode_group = *(u16 *)(state + 8) & 0xFF00;
     if (StageContext_GetFadeMode() != 0) {
-        func_800086A4(2);
+        StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);
     }
     do {
@@ -1420,7 +1420,7 @@ void RecordSelection_RunPhaseLoop(void) {
         next_phase = func_82603870(phase);
         phase = next_phase;
     } while (next_phase != 4);
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     mode_category = func_826058CC(state[7]);
     if (mode_category == 0) {
         switch (mode_group) {

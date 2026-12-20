@@ -130,7 +130,7 @@ void func_82400880(void) {
     BgStage_DrawFrame();
     GeoRender_AdvanceFrameCounter();
     Fragment13_DrawGroupScene(D_824090A0, D_8240AA68);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 /* mkdraft:func_824008C4 begin */
@@ -177,7 +177,7 @@ s32 func_824008C4(s32 arg0) {
 void func_824009AC(void) {
     s32 state = 0;
 
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(30);
     do {
         // FAKE: comma expression around -1 swaps the bne operand order; diff score 10 without it.
@@ -217,9 +217,9 @@ s32 func_82400A9C(s32 arg0, s32 arg1) {
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, D_446E30, D_447D00, 0);
     GbPak_EnablePullShutdown((u8)arg0);
     func_82400704(arg0);
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_824009AC();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

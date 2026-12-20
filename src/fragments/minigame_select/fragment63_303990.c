@@ -312,7 +312,7 @@ void func_87E00A84(void) {
         func_87E11AB8();
     }
     StageLoader_UpdateSegments();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 void func_87E00BDC(s32 *arg0) {
@@ -609,7 +609,7 @@ void func_87E013AC(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
         if (func_87F0F468() == -1U) {
@@ -651,9 +651,9 @@ s32 func_87E01424(s32 arg0, s32 arg1) {
     func_87F0EECC();
     func_87E11248(((u8 *)D_87E1BA20) + 0x24C8);
     func_87E00394();
-    func_80008514(display);
+    StageContext_Activate(display);
     func_87E013AC();
-    func_80008574();
+    StageContext_Deactivate();
     func_80006158();
     func_80047610();
     func_8004C398();

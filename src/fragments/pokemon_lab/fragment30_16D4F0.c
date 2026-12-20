@@ -489,7 +489,7 @@ extern s16 D_88104DC0[], D_88104DD0[], D_88104DE0[];
 
 
 
-extern void func_800088DC(void), func_80008648(void), func_88004180(void);
+extern void func_800088DC(void), BgStage_AdvanceFrame(void), func_88004180(void);
 
 extern void func_80006F70(Gfx **, s16,s16,s16,s32);
 
@@ -620,7 +620,7 @@ void func_8810179C(s32 arg0) {
         gSPDisplayList(D_800D0510++,D_80094F50);
     }
     func_88004180();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 /* mkdraft:func_88102234 begin */
 extern void StageContext_SetClearColor(u16);
@@ -848,8 +848,8 @@ M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK Util_Free(u8 *);                            /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80008514(s32);                         /* extern */
-M2C_UNK func_80008574();                            /* extern */
+M2C_UNK StageContext_Activate(s32);                         /* extern */
+M2C_UNK StageContext_Deactivate();                            /* extern */
 s32 Font_Init(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_80047610();                            /* extern */
 M2C_UNK ResourceManager_Init(M2C_UNK);                     /* extern */
@@ -868,11 +868,11 @@ s32 func_88102E78(s32 arg0, M2C_UNK arg1) {
     ResourceManager_Init(7);
     D_8800687C = Font_Init(0xC, 0);
     func_881024F8(arg0);
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_88102234();
     func_88102338();
     func_881023CC();
-    func_80008574();
+    StageContext_Deactivate();
     Util_Free(D_88104E80);
     func_80047610();
     func_8004C398();

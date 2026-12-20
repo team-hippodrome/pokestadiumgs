@@ -828,7 +828,7 @@ void func_83101EB0(void) {
     BgStage_DrawFrame();
     func_818017A8();
     func_81805308(D_831039B0);
-    func_80008648();
+    BgStage_AdvanceFrame();
     StageLoader_WaitForRetrace();
     func_8004C398();
     main_pool_pop_state(0x46425352);
@@ -873,7 +873,7 @@ void func_83101FFC(s32 arg0) {
     func_8004C594(1, D_831039B0[0x40] + D_831039B0[0x43] - 1);
     func_8004C594(2, D_83103A7B);
     func_81805308(D_831039B0);
-    func_80008648();
+    BgStage_AdvanceFrame();
     if (D_83103A14 > 0) {
         func_83101EB0();
     }
@@ -912,8 +912,8 @@ void func_831020D0(s32 arg0, s32 arg1) {
     Font_Init(0x1C, 0);
     Fragment6_InitializeSelectionState(D_831039B0, D_83103CA4, arg1);
     func_83101D74(D_831039B0);
-    func_80008514(sp24);
-    func_800086A4(2);
+    StageContext_Activate(sp24);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     func_81801794();
     func_800355E4(0x40);
@@ -923,7 +923,7 @@ extern void func_80047610();
 extern void func_8004C398();
 
 void func_831021E8(s32 arg0, s32 arg1) {
-    func_80008574();
+    StageContext_Deactivate();
     func_8004C398();
     func_80047610();
     Gfx_FreeDisplayListBuffers();

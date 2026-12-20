@@ -529,7 +529,7 @@ void func_82C02078(void) {
 }
 /* mkdraft:func_82C02078 end */
 
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 extern void BgStage_DrawFrame();
 extern void func_82C00C78();
 extern void func_82C00F20();
@@ -549,7 +549,7 @@ void func_82C02328(void) {
     func_82C01FE4();
     func_82C02078();
     func_82C01C38();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 void func_82C02390(void *arg0, void *arg1, s8 arg2) {

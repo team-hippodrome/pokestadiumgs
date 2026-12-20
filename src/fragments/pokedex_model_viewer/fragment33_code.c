@@ -257,14 +257,14 @@ void func_88400610(void) {
     gDPFillRectangle(D_800D0510++, 27, 215, 34, 218);
     gDPFillRectangle(D_800D0510++, 27, 21, 104, 47);
     gDPFillRectangle(D_800D0510++, D_884017E0->unk_3E - 1, 193, D_884017E0->unk_3E + D_884017E0->unk_40 + 1, 219);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 void func_88400F48(void) {
     s32 count;
     s32 i;
 
     count = (u32) (((f32)func_80001FF0() * D_884017D0) / 2) & 0xFFFF;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(count);
     i = 0;
     if (count != 0) {
@@ -437,11 +437,11 @@ s32 fragment33_main(s32 arg0, s32 arg1) {
     D_8800687C = Font_Init(1, 0);
     Font_EnableLineBreak();
     func_88401364(arg1);
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_88400F48();
     func_8840104C();
     func_88401200();
-    func_80008574();
+    StageContext_Deactivate();
     Util_Free(D_884017E0);
     func_80047610();
     func_8004C398();

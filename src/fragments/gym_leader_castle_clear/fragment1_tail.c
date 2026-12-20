@@ -113,7 +113,7 @@ void func_835038BC(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(0x1E);
     do {
         func_80064D28();
@@ -161,10 +161,10 @@ s32 func_83503918(s32 arg0, void *arg1) {
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8350026C();
     func_87F0DBE0(D_83503F58, sp24);
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_835038BC();
-    func_800086A4(2);
-    func_80008574();
+    StageLoader_RunFrames(2);
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

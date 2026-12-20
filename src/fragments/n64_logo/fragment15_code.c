@@ -9,7 +9,7 @@ void func_83F00020(void) {
 }
 
 extern void func_800088DC(void);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern s32 Texture_Draw(s32, s32, s32, s32, s32);
 void func_83F0002C(void) {
@@ -26,7 +26,7 @@ void func_83F0002C(void) {
         Texture_Draw(x, y, (s32)image, 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
     }
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 // The loader clears the relocation-table prefix for this runtime timestamp.
@@ -85,7 +85,7 @@ void func_83F00298(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(0xA);
+    StageLoader_RunFrames(0xA);
     StageFade_StartFromOpaque(1);
     do {
         func_80064D28();
@@ -115,8 +115,8 @@ M2C_UNK Asset_LoadToSegment(u32, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80008514(s32);                         /* extern */
-M2C_UNK func_80008574();                            /* extern */
+M2C_UNK StageContext_Activate(s32);                         /* extern */
+M2C_UNK StageContext_Deactivate();                            /* extern */
 M2C_UNK Font_Init(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80047610();                            /* extern */
 M2C_UNK ResourceManager_Init(M2C_UNK);                     /* extern */
@@ -139,9 +139,9 @@ s32 func_83F002F4(s32 arg0, M2C_UNK arg1) {
     Font_Init(0x18, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_83F00020();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_83F00298();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
