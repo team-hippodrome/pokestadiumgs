@@ -101,7 +101,7 @@ void func_881038A0(void) {
 // inserted and calls func_8005ADD8 when the status is nonzero. Returns the status (1 when the
 // unk_44 == 2 path runs); a zero result clears unk_168 so the screen returns to the pak prompt.
 
-extern s32 func_8005B120(s32);
+extern s32 GbSave_CommitAll(s32);
 extern void GbSave_RequirePakPresent(s32);
 extern void func_8005ADD8(s32);
 extern s32 func_80054E48(s32);
@@ -127,7 +127,7 @@ s32 func_88103A64(void) {
             }
         }
     } else {
-        result = func_8005B120(D_88006868);
+        result = GbSave_CommitAll(D_88006868);
         if (D_88104EA0->unk_168 == 0) {
             GbSave_RequirePakPresent(D_88006868);
         }

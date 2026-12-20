@@ -79,7 +79,7 @@ void func_8006D440(void) {
         sp.controller = func_80064C88();
         main_pool_push_state(0x47424D4F);
         func_80057908(sp.controller);
-        func_8005A0F4(sp.controller);
+        GbSave_LoadAllAndBoxSpecies(sp.controller);
 
         if (D_80128C60 != 8) {
             do {
@@ -156,7 +156,7 @@ void func_8006D440(void) {
                     sp.controller = func_80064C88();
                     main_pool_push_state(0x47424D4F);
                     func_80057908(sp.controller);
-                    func_8005A0F4(sp.controller);
+                    GbSave_LoadAllAndBoxSpecies(sp.controller);
                 }
             } while (D_80128C60 != 8);
         }

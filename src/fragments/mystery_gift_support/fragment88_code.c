@@ -109,11 +109,11 @@ s32 MysteryGift_TryPrepareSelections_fragment88(u8 slot, u8 allow_special) {
     save_index = slot;
     func_8005D9E0(save_index, metadata);
     func_80060A84(id_bytes, *(u16 *)metadata);
-    count = func_8005E03C(save_index);
+    count = GbSave_GetMysteryGiftPartnerCount(save_index);
     if (count < 5) {
-        func_8005E0BC(save_index, count, *(u16 *)metadata);
+        GbSave_SetMysteryGiftPartnerId(save_index, count, *(u16 *)metadata);
         count++;
-        func_8005E07C(save_index, count);
+        GbSave_SetMysteryGiftPartnerCount(save_index, count);
         func_81C002E4(id_bytes, D_81C00972, allow_special);
         func_81C002E4(id_bytes, D_81C00976, allow_special);
         result = 1;
@@ -133,7 +133,7 @@ u16 MysteryGift_ReceiveReward_fragment88(u8 slot) {
             decoration = D_81C008C4[D_81C00972[2]];
             if (func_8005F790(slot, decoration) == 0) {
                 result = D_81C008EA[decoration];
-                func_8005F7B8(slot, decoration);
+                GbSave_MarkGiftDecorationReceived(slot, decoration);
                 func_8005F9CC(slot, fragment88_main(decoration));
             }
         }
@@ -141,7 +141,7 @@ u16 MysteryGift_ReceiveReward_fragment88(u8 slot) {
     if (result == 0) {
         if (D_81C00972[1] < 37) {
             result = D_81C0089C[D_81C00972[1]];
-            func_8005DFD4(slot, result);
+            GbSave_SetMysteryGiftItem(slot, result);
         }
     }
     if (result == 0) {
@@ -199,7 +199,7 @@ void MysteryGift_BuildTeam_fragment88(u8 slot) {
         D_81C00940.pokemon[i] = D_81C00830[template_index][i];
     }
     D_81C00940.marker = 0xFF;
-    func_8005E1F0(slot, &D_81C00940);
+    GbSave_SetTrainerHouseEntry(slot, &D_81C00940);
 }
 
 void func_81C00740(u8 arg0, s16 *arg1, s16 *arg2, s32 arg3, u8 arg4) {
@@ -232,7 +232,7 @@ void func_81C007A4(u8 arg0, u16 arg1) {
     data[1] = arg1 & 0xFF; // FAKE: mask is a no-op on this u8 store; without it the diff scores 35
     func_8005E2BC(arg0, data);
     if (result <= 0) {
-        func_8005E07C(arg0, 0);
+        GbSave_SetMysteryGiftPartnerCount(arg0, 0);
     }
 }
 /* mkdraft:func_81C007A4 end */

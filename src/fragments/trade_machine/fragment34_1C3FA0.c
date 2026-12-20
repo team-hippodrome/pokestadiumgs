@@ -57,9 +57,9 @@ void func_88506AA8(void) {
 extern u8 D_8850D6D8;
 
 extern s32 func_80058FD0(s32);
-extern s32 func_80059468(s32);
-extern s32 func_8005B078(s32);
-extern s32 func_8005B058(s32);
+extern s32 GbSave_CommitBoxes(s32);
+extern s32 GbSave_CommitMailAndGiftBlock(s32);
+extern s32 GbSave_CommitMainSave(s32);
 extern void GbSave_RequirePakPresent(s32);
 extern void func_8005ADD8(s32);
 extern void func_8005B140(s32);
@@ -189,11 +189,11 @@ s32 func_88506B2C(void) {
             continue;
         }
         handle = (u8 *)(s32)(((s8 *)&D_8850D6D8)[i * 0xA960]);
-        ptr = (u8 *)func_80059468((s32)handle);
+        ptr = (u8 *)GbSave_CommitBoxes((s32)handle);
         if (ptr != 0) {
-            ptr = (u8 *)func_8005B078((s32)handle);
+            ptr = (u8 *)GbSave_CommitMailAndGiftBlock((s32)handle);
             if (ptr != 0) {
-                ptr = (u8 *)func_8005B058((s32)handle);
+                ptr = (u8 *)GbSave_CommitMainSave((s32)handle);
             }
         }
         if (ptr != 0) {

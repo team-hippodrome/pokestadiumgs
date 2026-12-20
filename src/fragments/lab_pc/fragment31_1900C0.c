@@ -117,7 +117,7 @@ void func_8821CE40(s32 arg0) {
     D_88234588.b = func_8004C990(0xFB, 1);
     D_88234588.c = func_8004C990(0xFB, 2);
     D_88234588.d = func_8004C990(0xFB, 3);
-    if ((func_8800005C() != 0) || (func_8005ED78(D_88006868) >= 0x96)) {
+    if ((func_8800005C() != 0) || (GbSave_CountOwnedSpecies(D_88006868) >= 0x96)) {
         D_882345D4 = 1;
         D_882347E0 = ModelPreview_Create(D_80128C64, 0x64, 0x3C);
         *(u16 *)D_882347E0 &= 0xFFFB;

@@ -2239,7 +2239,7 @@ s32 func_8AE0626C(s32 arg0, s32 arg1) {
     case 6:
     case 7:
         D_8AE07924 = 0;
-        if (func_8005ED78(func_80064C88()) >= 100) {
+        if (GbSave_CountOwnedSpecies(func_80064C88()) >= 100) {
             D_8AE07924 = 1;
         }
         break;

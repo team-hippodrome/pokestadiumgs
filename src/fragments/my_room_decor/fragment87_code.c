@@ -368,7 +368,7 @@ void RoomDecor_RestoreSavedView_fragment87(u8 slot) {
     saved_y = func_8005FB40(save_index);
     player_object = func_8005FE58(save_index, 0);
     if (saved_x != 2 || saved_y != 2) {
-        func_8005FBCC(save_index, 2, 2);
+        GbSave_SetPlayerPosition(save_index, 2, 2);
         for (i = 0; i < 30; i++) {
             func_8005FC7C(save_index, i, D_81B01090[i]);
         }

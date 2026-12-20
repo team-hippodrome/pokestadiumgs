@@ -478,7 +478,7 @@ extern u16 D_88B05F6C;
 extern u16 D_88B05F6E;
 extern void func_80052ECC(s32 arg0);
 extern void func_80054E48(s32 arg0);
-extern s32 func_8005B120(s8 arg0);
+extern s32 GbSave_CommitAll(s8 arg0);
 extern void GbSave_RequirePakPresent(s8 arg0);
 
 // Hands out Mystery Gift reward Pokemon and saves them to the deck lists.
@@ -488,7 +488,7 @@ extern void GbSave_RequirePakPresent(s8 arg0);
 // (@{src/fragments/mystery_gift_support/fragment88_code.c}), func_88B04420 resolves both through the
 // id-to-pointer lookups (func_800635E0 / func_8004C874), func_88B05494 records the
 // select id, and func_88B052B0 merges arg0 into the 20-byte entry list at D_88B05F82;
-// arg1 appends arg0 to D_88B0636C before that. A nonzero func_8005B120 result is the
+// arg1 appends arg0 to D_88B0636C before that. A nonzero GbSave_CommitAll result is the
 // return value and is recorded in D_88B05F68; arg3 == 0 calls GbSave_RequirePakPresent
 // first.
 
@@ -514,7 +514,7 @@ s32 func_88B0552C(u16 arg0, s32 arg1, s32 arg2, s32 arg3) {
             func_80052ECC(3);
             func_80054E48(3);
         }
-        result = func_8005B120((s8)*(u8 *)&D_88006868);
+        result = GbSave_CommitAll((s8)*(u8 *)&D_88006868);
         if (arg3 == 0) {
             GbSave_RequirePakPresent((s8)*(u8 *)&D_88006868);
         }

@@ -27,7 +27,7 @@ void func_88C00020(Frag41_Input *arg0) {
 }
 
 extern s32 GbSave_SetRelativeRtcTime(u8 port, u16 days, u8 hours, u8 minutes, u8 seconds);
-extern void func_8005F620(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
+extern void GbSave_WriteClock(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
 
 // View of the play clock at the top of Frag41_State: days/hours/minutes/seconds at
 // 0x0-0x4, the last tick at 0x8, the sub-second frame counter at 0xC, and the edit
@@ -59,7 +59,7 @@ s32 func_88C00084(void) {
     } else if (D_80087204->buttonsPressed & 0x1000) {
         func_800226C0(2);
         if (D_88C01A60->unk28 != 1) {
-            func_8005F620(0, 0x1FF, 23, 59, 59);
+            GbSave_WriteClock(0, 0x1FF, 23, 59, 59);
         }
         ((Frag41_Rtc *)D_88C01A60)->unk00 = D_88C01A60->unk20 = D_88C01A60->unk2E;
         D_88C01A60->unk22 = 23;
@@ -422,17 +422,17 @@ void func_88C014D8(void) {
 
 /* mkdraft:func_88C015DC begin */
 extern void func_8005A014(s32);
-extern void func_8005A034(s32);
+extern void GbSave_LoadMailAndGiftBlock(s32);
 extern s32 func_8005D92C(s32);
 extern s32 GbSave_ReadRtcTimeWithSavedOffset(u8, u16 *, u8 *, u8 *, u8 *);
-extern s32 func_8005F3B0(s32, s32, s32, s32, s32);
+extern s32 GbSave_ReadClock(s32, s32, s32, s32, s32);
 
 // Fields func_88C015DC writes into the 0x30-byte block D_88C01A60 points at.
 // Frag41_State (above) names the 0x20-0x2E words for func_88C00020 and
 // func_88C006B8; this view adds the RTC fields at 0x00-0x04 and 0x10-0x14 and
 // the 0x08/0x0C timestamp.
 
-// FAKE: func_8005F3B0 is void in src/585D0.c. Declaring the s32 return type here
+// FAKE: GbSave_ReadClock is void in src/585D0.c. Declaring the s32 return type here
 // is what reproduces the target's argument staging; with void it scores 255.
 
 
@@ -444,7 +444,7 @@ void func_88C015DC(void) {
 
     func_80057908(0);
     func_8005A014(0);
-    func_8005A034(0);
+    GbSave_LoadMailAndGiftBlock(0);
     D_88C01A60 = Util_Malloc(0x30);
     func_8004C8C0(0x1C3);
     func_8004C8C0(0x1C1);
@@ -465,7 +465,7 @@ void func_88C015DC(void) {
         D_88C01A60->unk2E = 0x1FF;
         status = D_88C01A60->unk28;
         if (D_88C01A60->unk28 != 2) {
-            func_8005F3B0(0, (s32) &((Frag41_SaveState *) D_88C01A60)->unk10, (s32) &((Frag41_SaveState *) D_88C01A60)->unk12,
+            GbSave_ReadClock(0, (s32) &((Frag41_SaveState *) D_88C01A60)->unk10, (s32) &((Frag41_SaveState *) D_88C01A60)->unk12,
                           (s32) &((Frag41_SaveState *) D_88C01A60)->unk13, (s32) &((Frag41_SaveState *) D_88C01A60)->unk14);
             day_delta = (state->unk00 - ((Frag41_SaveState *) D_88C01A60)->unk10) & 0xFF;
             ((Frag41_SaveState *) D_88C01A60)->unk2C = day_delta;

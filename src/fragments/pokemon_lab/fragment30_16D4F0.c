@@ -496,7 +496,7 @@ extern void func_80006F70(Gfx **, s16,s16,s16,s32);
 
 extern s16 Envelope_Advance(void *);
 
-extern s32 func_8800005C(void),func_8005ED78(s32);
+extern s32 func_8800005C(void),GbSave_CountOwnedSpecies(s32);
 
 extern void func_88000808(s32,s32,s32,s32,s32),func_880009A8(s32,s16,s16,s16,s32,s32,s32);
 
@@ -584,7 +584,7 @@ void func_8810179C(s32 arg0) {
                 else if (*(s16 *)D_88104E80==3 && *(s16 *)(D_88104E80+2)==1) message=15;
                 else message=7;
             } else {
-                if (*(s16 *)D_88104E80==2 && !func_8800005C() && func_8005ED78(D_88006868)<100) message=8;
+                if (*(s16 *)D_88104E80==2 && !func_8800005C() && GbSave_CountOwnedSpecies(D_88006868)<100) message=8;
                 else if (*(s16 *)D_88104E80==3 && func_8800005C()) message=9;
                 else message=*(s16 *)D_88104E80+2;
             }
@@ -711,7 +711,7 @@ s32 func_881024F8(s32 arg0) {
     pool = mem_pool_try_init(0x18000, 0);
     D_88104E80 = Util_Malloc(0x44);
     D_88006868 = func_80064C88();
-    *(s16 *)(&D_88006868 + 2) = func_8005DA1C(D_88006868);
+    *(s16 *)(&D_88006868 + 2) = GbSave_GetTrainerId(D_88006868);
     *(&D_88006868 + 4) = func_8005D92C(D_88006868);
     func_8005DC48(D_88006868, D_8800686D);
     func_8004C8C0(0x1B);
