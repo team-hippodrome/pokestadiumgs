@@ -1926,3 +1926,6 @@ func_8004B98C = SpeciesTable_GetShinyModelVariant;
 func_8004B9E0 = SpeciesTable_GetShinyHueShift;
 func_8004BDB0 = SpeciesTable_SetNicknameHueLimit;
 func_8004BE18 = SpeciesTable_SetShinyHueShift;
+func_8004C3B0 = BinArchive_GetLoadedFile;
+func_8004CA74 = Texture_GetPixelDataSize;
+func_8004CB28 = Texture_GetPalette;

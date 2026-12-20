@@ -94,14 +94,14 @@ void * func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_8004C8C0(u16 arg0);
 
 
-s32 func_8004C3B0(s32 arg0, s32 arg1);
+s32 BinArchive_GetLoadedFile(s32 arg0, s32 arg1);
 s32 func_8004C3EC(s32 arg0, s32 arg1, s32 arg2);
 s32 func_8004C468(s32 arg0, s32 arg1);
 void* func_8004C7A0(void* destination, s32 capacity, s32 archiveId, s32 entryId);
 s32 func_8004C948(s32 arg0);
 s32 func_8004CA38(u8 *arg0);
 s32 func_8004CA4C(u8 *arg0);
-s32 func_8004CA74(u8 *arg0);
+s32 Texture_GetPixelDataSize(u8 *arg0);
 s32 func_8004CB7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, TextureRenderHeader *arg4, s32 arg5, s32 arg6, s32 arg7);
 s32 func_8004D150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_8004D1C4(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
