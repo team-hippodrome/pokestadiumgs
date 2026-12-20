@@ -641,8 +641,9 @@ u8 *Font_NextTagToken(u8 *dest, u8 *input) {
 }
 
 /* Maps a text markup tag name to its id: FONT 0, COL1 1, COL2 2, TEX 3, LINE 4, FACE 5, DIST 6,
- * WAZA (move) 7, KOKA (effect) 8, status icons NEMURI-MEROMERO 9-18, NOROI 19, AKUMU 20, YADORIGI 21,
- * weather HARE 22, AME 23, SUNA 24. Unknown tags return 25. */
+ * WAZA (move) 7, KOKA (move effect) 8, status tags NEMURI-MEROMERO 9-18, NOROI 19, AKUMU 20, YADORIGI 21,
+ * weather HARE 22, AME 23, SUNA 24. Unknown tags return 25. Tags 7-24 are battle trigger rules in COM
+ * trainer lines (Text_GetBattleTriggerTagArgs) and draw nothing. */
 s32 Text_LookupMarkupTag(const s8 * arg0) {
     s32 result = 25;
     if (HAL_Strcmp(arg0, "FONT") == 0) {

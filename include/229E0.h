@@ -957,7 +957,7 @@ void MtxF_SetRotationScaleTranslation(MtxF *matrix, S1_Vec3f *position, S1_Vec3s
 
 void MtxF_SetRotationAndScaledTranslation(MtxF *matrix, S1_Vec3f *position, S1_Vec3s *rotation, S1_Vec3f *scale) ;
 
-void MtxF_ApplyScaleTransform(void *a0,s32 a1,s32 a2,s32 a3,f32 a4);
+void MtxF_BuildBillboard(void *a0,s32 a1,s32 a2,s32 a3,f32 a4);
 
 void MtxF_SetOrthonormalBasis(f32 matrix[4][4], Vec3f *up_direction, Vec3f *position, s32 rotation_y) ;
 
@@ -974,7 +974,7 @@ void MtxF_TransformVec3s(MtxF* arg0, S1_Vec3s* arg1) ;
 
 void MtxF_ToFixed(void *destination, MtxF *source) ;
 
-extern void MtxF_ApplyScaleTransform(void *, s32, s32, s32, f32);
+extern void MtxF_BuildBillboard(void *, s32, s32, s32, f32);
 void MtxF_BuildTransform(MtxF *arg0, S1_Vec3f *arg1, S1_Vec3s *arg2, S1_Vec3f *arg3, MtxF *arg4, MtxF *arg5) ;
 
 extern s16 MathUtil_Atan2s(f32 y, f32 x);

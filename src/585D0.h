@@ -136,7 +136,7 @@ s32 GbSave_WriteRequestedBuffers(s32 port, u8 flags);
 void GbSave_CommitBoxes(s32 arg0);
 void GbSave_ClearBoxBuffers(s32 arg0);
 void GbSave_OnBufferFreed(s32 arg0, u32 arg1);
-s32 GbSave_LoadGiftData(s32 arg0);
+s32 GbSave_LoadMailAndGiftData(s32 arg0);
 void func_80059D00_padding(void);
 void func_80059D00_padding2(void);
 s32 GbSave_LoadRequestedBuffers(s32 port, u8 flags);
@@ -232,7 +232,7 @@ s32 GbSave_ReadRtcTimeWithSavedOffset(u8 port, u16 *days, u8 *hours, u8 *minutes
 void GbSave_ReadClock(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 GbSave_SetRelativeRtcTime(u8 port, u16 days, u8 hours, u8 minutes, u8 seconds);
 void GbSave_WriteClock(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
-s32 GbSave_TestGiftFlag(s32 arg0, u8 arg1);
+s32 GbSave_TestGiftDecorationFlag(s32 arg0, u8 arg1);
 void GbSave_MarkGiftDecorationReceived(s32 arg0, u8 arg1);
 void GbSave_ClearGiftDecorationFlag(s32 arg0, u8 arg1);
 u8 * GbSave_GetRoomDecorations(s32 index);

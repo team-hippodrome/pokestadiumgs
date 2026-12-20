@@ -433,7 +433,7 @@ s32 GbSave_ReadGiftDataAndSyncFlags(s32 index) {
     result = GbPak_ReadCommand(index, buffer, 0x600, 0x640) == 0;
     if (result) {
         for (i = 1; i != 43; i++) {
-            if (GbSave_TestGiftFlag(index, (u8)i)) {
+            if (GbSave_TestGiftDecorationFlag(index, (u8)i)) {
                 GbSave_SetEventFlag(index, GbSave_GetGiftEventFlag((u8)i));
             }
         }
@@ -922,9 +922,12 @@ s8 GbSave_LoadMainSave(s32 port) {
 }
 
 extern s32 GbSave_ReadGiftDataAndSyncFlags(s32);
-/* Allocates the port's 0x640-byte gift data buffer (main pool tag 'DT20' + port), reads it from the
- * Gen 2 cartridge and syncs its flags. Returns 1 if already loaded; frees the buffer on failure. */
-s32 GbSave_LoadGiftData(s32 arg0) {
+
+/* Allocates the port's 0x640-byte buffer (main pool tag 'DT20' + port) and reads SRAM bank 0 0x0600-0x0C3F
+ * of a Gen 2 cartridge into it: party mail and its backup, the mailboxes and their backup, and the Mystery
+ * Gift data (pokecrystal sram.asm sPartyMail..sMysteryGiftTrainer). Then syncs the received gift
+ * decorations to event flags. Returns 1 if already loaded; frees the buffer on failure. */
+s32 GbSave_LoadMailAndGiftData(s32 arg0) {
     s32 result = 0;
     if ((((GbSavePortView *)D_80128570)[arg0].flags & 2) != 0) return 1;
     ((GbSavePortView *)D_80128570)[arg0].unk_68 = (u8 *)main_pool_alloc_with_func(0x640, 0, arg0 + 0x44543230, (s32)GbSave_OnBufferFreed);
@@ -935,9 +938,9 @@ s32 GbSave_LoadGiftData(s32 arg0) {
     }
     return result;
 }
-/* Empty filler function after GbSave_LoadGiftData; nothing calls or references it. */
+/* Empty filler function after GbSave_LoadMailAndGiftData; nothing calls or references it. */
 void func_80059D00_padding(void) {}
-/* Empty filler function after GbSave_LoadGiftData; nothing calls or references it. */
+/* Empty filler function after GbSave_LoadMailAndGiftData; nothing calls or references it. */
 void func_80059D00_padding2(void) {}
 
 extern s32 GbSave_IsGen1Cartridge(s32 arg0);
@@ -1000,7 +1003,7 @@ s32 GbSave_LoadRequestedBuffers(s32 port, u8 flags) {
             result &= GbSave_LoadBoxData(port);
         }
         if (GbSave_IsGen1Cartridge(port) == 0 && (flags & 2)) {
-            result &= GbSave_LoadGiftData(port);
+            result &= GbSave_LoadMailAndGiftData(port);
         }
         if (GbTower_CheckPakRemoved(port, status) == 0) {
             Game_ShutdownAndLoadFragment(port, 2);
@@ -1206,7 +1209,7 @@ void GbSave_CollectGen1FeatureFlags(s32 port) {
 //@asm/us/nonmatchings/585D0/GbSave_CollectGen1FeatureFlags.s
 void func_8005A468_padding(void) {}
 
-/* Sets bit 1 of *arg1 if item arg0 is BLUESKY_MAIL and bit 2 if it is MIRAGE_MAIL.
+/* Sets bit 0x01 of *arg1 if item arg0 is BLUESKY MAIL (0xBB) and bit 0x02 if it is MIRAGE MAIL (0xBD).
  * Returns the updated flags. */
 u8 GbSave_FlagEventMailItem(u8 arg0, u8 *arg1) {
     arg0 = arg0 & 0xFF;
@@ -2905,8 +2908,8 @@ s32 GbSave_WriteRecord(s32 selector, s32 port, s32 box, s32 slot, s32 input) {
     return result;
 }
 
-
-/* Returns the bitmask of ports whose Game Boy save was found. */
+/* Returns the bitmask of ports whose Game Boy cartridge was identified as a Pokemon game by
+ * GbSave_ScanAllPorts (D_80128748). */
 s32 GbSave_GetPresentPortMask(void) {
     return D_80128748;
 }
@@ -3755,7 +3758,7 @@ void GbSave_WriteClock(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
 
 /* Reads (arg2 0), sets (1) or clears (2) flag arg1 (< 0x50) of the bitfield at SRAM 0xABF0 (pokecrystal
  * sMysteryGiftDecorationsReceived) in the port's bank-0 buffer. Returns the flag for reads, 1 when done, 0 otherwise.
- * Called by GbSave_TestGiftFlag, GbSave_MarkGiftDecorationReceived and GbSave_ClearGiftDecorationFlag. */
+ * Called by GbSave_TestGiftDecorationFlag, GbSave_MarkGiftDecorationReceived and GbSave_ClearGiftDecorationFlag. */
 s32 GbSave_AccessGiftDecorationFlag(s32 arg0, u8 arg1, u8 arg2)
 {
     GbSavePortView *record;
@@ -3786,8 +3789,11 @@ s32 GbSave_AccessGiftDecorationFlag(s32 arg0, u8 arg1, u8 arg2)
 
 extern s32 GbSave_AccessGiftDecorationFlag(s32, u8, u8);
 extern s32 GbSave_AccessEventFlag(s32, u16, u8);
-/* Returns gift data flag arg1 (0-79) of port arg0. */
-s32 GbSave_TestGiftFlag(s32 arg0, u8 arg1) {
+
+/* Returns bit arg1 (0-79) of the Mystery Gift decorations-received array (SRAM 0x0BF0, pokecrystal
+ * sMysteryGiftDecorationsReceived) of port arg0. GbSave_ReadGiftDataAndSyncFlags sets the matching
+ * decoration event flag for each set bit; My Room reads those flags. */
+s32 GbSave_TestGiftDecorationFlag(s32 arg0, u8 arg1) {
     return GbSave_AccessGiftDecorationFlag(arg0, arg1, 0);
 }
 

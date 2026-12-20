@@ -131,7 +131,7 @@ u16 MysteryGift_ReceiveReward_fragment88(u8 slot) {
     if (D_81C00972[0]) {
         if (D_81C00972[2] < 37) {
             decoration = D_81C008C4[D_81C00972[2]];
-            if (GbSave_TestGiftFlag(slot, decoration) == 0) {
+            if (GbSave_TestGiftDecorationFlag(slot, decoration) == 0) {
                 result = D_81C008EA[decoration];
                 GbSave_MarkGiftDecorationReceived(slot, decoration);
                 GbSave_SetEventFlag(slot, fragment88_main(decoration));

@@ -769,7 +769,7 @@ void Geo_NodeModelPart(void *root) {
         if (node->unk_000.unk_02 & 0x10) {
             MtxF_Multiply(&matrix, &node->unk_060, &D_80124F68.matrices[D_80124F68.top]);
         } else if (node->unk_000.unk_02 & 8) {
-            MtxF_ApplyScaleTransform(&matrix, (s32)&((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.mtxf, (s32)&D_80124F68.matrices[D_80124F68.top], (s32)&node->unk_024, 1.0f);
+            MtxF_BuildBillboard(&matrix, (s32)&((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.mtxf, (s32)&D_80124F68.matrices[D_80124F68.top], (s32)&node->unk_024, 1.0f);
         } else if (node->unk_000.unk_02 & 0x80) {
             MtxF_SetRotationAndTransformTranslation(matrix.mf, (Vec3f *)&node->unk_024, (Vec3s *)&node->unk_01E);
             MtxF_Multiply(&matrix, &matrix, &D_80124F68.matrices[D_80124F68.top]);
@@ -805,12 +805,12 @@ void Geo_NodeModelPart(void *root) {
  * Geo_NodeDisplayListMatrix. */
 void Geo_NodeDisplayListMatrix(S1_unk_D_86002F34_alt8 *arg0) { s32 *counter = &D_80124F68.top; GeoRender_PushMultipliedMatrix(&arg0->unk_1C, 0); if (arg0->unk_18 != 0 || arg0->unk_00.unk_10 != 0) { GeoRender_SubmitMaterial(arg0->unk_00.unk_03, D_80124F68.stack[D_80124F68.top]); if (arg0->unk_00.unk_10 != 0) arg0->unk_00.unk_10(5, &arg0->unk_00); GeoRender_SubmitDisplayList((s32)arg0->unk_18, (arg0->unk_00.unk_02 & 4) != 0); } Geo_ProcessNodeChildren(arg0); *counter = *counter - 1; }
 
-/* Billboard node (type 0x18): MtxF_ApplyScaleTransform builds a matrix whose 3x3 part comes from the
+/* Billboard node (type 0x18): MtxF_BuildBillboard builds a matrix whose 3x3 part comes from the
  * camera view matrix (D_80094908->unk_60), so the model always faces the camera, scaled by arg0->unk_28.
  * Draws the node's display list and processes the children. Built by GeoNode_CreateBillboard. */
 void Geo_NodeBillboard(S1_unk_D_86002F34_alt9 *arg0) {
     MtxF sp30;
-    MtxF_ApplyScaleTransform(&sp30, (s32)&D_80094908->unk_60.mtxf, (s32)&D_80124F68.matrices[D_80124F68.top], (s32)&arg0->unk_1C, arg0->unk_28);
+    MtxF_BuildBillboard(&sp30, (s32)&D_80094908->unk_60.mtxf, (s32)&D_80124F68.matrices[D_80124F68.top], (s32)&arg0->unk_1C, arg0->unk_28);
     D_80124F68.top++;
     GeoRender_SetMatrix(&sp30, 0);
     if (arg0->unk_18 != 0 || arg0->unk_00.unk_10 != 0) {

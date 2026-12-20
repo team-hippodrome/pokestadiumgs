@@ -4,8 +4,8 @@
 
 extern u16 D_80091B10;
 
-/* Plays the cry of species `channel` with cry kind `kind`, which sets its
- * volume and delay (kind 3 also plays a jingle). Unown forms use Unown's cry;
+/* Plays the cry of species `channel` with cry kind `kind`, which sets its volume and delay; kind 3 also
+ * plays battle sound 1 and kinds 1 and 4 can play battle sound 2 (the crowd). Unown forms use Unown's cry;
  * 300 is a special cry. */
 void Audio_PlayCry(s32 channel, s32 kind) {
     u8 volume;
