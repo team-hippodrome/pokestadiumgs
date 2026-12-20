@@ -882,7 +882,9 @@ s32 func_80059D00(s32 arg0) {
     }
     return result;
 }
+/* Empty filler function after func_80059D00; nothing calls or references it. */
 void func_80059D00_padding(void) {}
+/* Empty filler function after func_80059D00; nothing calls or references it. */
 void func_80059D00_padding2(void) {}
 
 extern s32 func_80057A80(s32 arg0);
