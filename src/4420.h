@@ -79,10 +79,10 @@ typedef struct { u32 raw0; u32 romStart; u32 total_size; u32 num_files; BinFile 
 u16 Jpeg_ReadBigEndianU16(const u8 *arg0);
 void Jpeg_ParseStreamMarkers(S1_JpegMarkerState4420 *arg0, u8 *arg1);
 void Jpeg_InitializeDspTask(S1_UnkStruct80001380 *arg0, void *arg1);
-void func_80003A78(u8 *arg0, u8 *arg1, u8 *arg2);
+void Jpeg_BuildDspInput(u8 *arg0, u8 *arg1, u8 *arg2);
 void Dma_InitializeCompletionQueue(void);
 void Dma_ReadChunks(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_80003E84(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 Flash_TransferPages(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_80003F54(s32 arg0);
 void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2);
 s32 func_800040C4(u8 *arg0);
@@ -93,7 +93,7 @@ u8 * Asset_LoadCompressedToPool(s32 arg0, u8 *arg1, u8 *arg2);
 u8 * Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
 void Fragment_FreeCallback(u32 base_addr, u32 addr);
 void Fragment_Register(s32 arg0, u8 *arg1);
-void func_800049B8(void);
+void BinArchive_Free(void);
 void func_80004B78(void);
 s32 BinArchive_GetCachedFile(BinArchive *archive, s32 file_number);
 

@@ -3,11 +3,17 @@
 #include "728D0.h"
 
 
-s32 func_80071210(u8 *arg0) { return arg0 ? ((((unk_func_80071210 *)arg0)->unk_40 << 1) >> 31) : 0; }
+/* Returns bit 30 of rules arg0's flag word (+0x40), set when the same species may appear twice, or 0 for NULL.
+ * func_800714E8 and TeamRules_ValidateSelection skip the duplicate-species check when it is set. */
+s32 Rules_AllowsDuplicateSpecies(u8 *arg0) { return arg0 ? ((((unk_func_80071210 *)arg0)->unk_40 << 1) >> 31) : 0; }
 
-s32 func_80071230(u8 *arg0) { return arg0 ? ((((unk_func_80071210 *)arg0)->unk_40 << 2) >> 31) : 0; }
+/* Returns bit 29 of rules arg0's flag word (+0x40), set when two Pokemon may hold the same item, or 0 for NULL.
+ * func_800714E8 and TeamRules_ValidateSelection skip the duplicate-item check when it is set. */
+s32 Rules_AllowsDuplicateItems(u8 *arg0) { return arg0 ? ((((unk_func_80071210 *)arg0)->unk_40 << 2) >> 31) : 0; }
 
-s32 func_80071250(u8 *arg0) {
+/* Returns 1 when rules arg0's id (+0x34) is 1-4. In D_8009F828 those four rule sets share cup image 11 and
+ * have no level limits (the Challenge Cup's four classes); Fragment7_HandleTeamPartActions takes the rental part for them. */
+s32 Rules_IsChallengeCup(u8 *arg0) {
     s16 value = ((unk_func_80071210 *)arg0)->unk_34;
 
     return value > 0 && value < 5;
@@ -21,7 +27,7 @@ s32 func_8007126C(s32 arg0, s32 arg1, s32 arg2) {
     if (arg0 != 0) {
         return arg2 >= ((unk_func_80071210 *)arg0)->unk_36 &&
                arg2 <= ((unk_func_80071210 *)arg0)->unk_37 &&
-               func_80071CD0((s32)((unk_func_80071210 *)arg0)->unk_14, arg1) != 0;
+               BitArray_Test((s32)((unk_func_80071210 *)arg0)->unk_14, arg1) != 0;
     } else {
         return 1;
     }
@@ -104,7 +110,9 @@ s32 func_800714E8(void *rules, R *roster) {
     return 1;
 }
 
-s32 func_80071890(void *arg0, s32 arg1) {
+/* Returns 1 when arg1 is within rules arg0's level-sum limit (+0x38), when the limit is 0 or arg0 is NULL.
+ * TeamRules_ValidateSelection passes the sum of the three lowest levels. */
+s32 Rules_IsLevelSumWithinLimit(void *arg0, s32 arg1) {
     u16 temp_v1;
 
     if ((arg0 == NULL) || (temp_v1 = ((unk_func_80071210 *)arg0)->unk_38, (temp_v1 == 0))) {

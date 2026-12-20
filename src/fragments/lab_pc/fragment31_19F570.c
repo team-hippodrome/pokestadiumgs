@@ -329,7 +329,7 @@ void func_8822CC50(void) {
     i = 2;
     digit = &digits[1];
     do {
-        func_80049628(*(s16 *)((u8 *)D_88234930 + 0xA + i), y + 19, *digit + 48);
+        Font_DrawChar(*(s16 *)((u8 *)D_88234930 + 0xA + i), y + 19, *digit + 48);
         digit -= 1;
         i -= 2;
     } while ((u32)digit >= (u32)digits);

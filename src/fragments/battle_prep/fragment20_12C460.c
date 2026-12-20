@@ -3201,7 +3201,7 @@ void func_8260CC24(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 extern void func_80006F70(Gfx **, s16, s16, s16, s32);
-extern s32 func_80008494(void);
+extern s32 StageContext_GetCurrent(void);
 extern void func_8004D1C4(s32, s32, s32, s32, u8 *, s32, s32);
 
 void func_8260CF84(u8 *arg0, s32 arg1)
@@ -3242,7 +3242,7 @@ void func_8260CF84(u8 *arg0, s32 arg1)
   s32 xpos;
   s32 dy;
   base = arg0 + 0x30;
-  ctx = func_80008494();
+  ctx = StageContext_GetCurrent();
   flag = 0;
   if ((*((s16 *) (base + 4))) != 0)
   {
@@ -3334,7 +3334,7 @@ s32 func_8260D3F4(s32 arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_8260D440 begin */
 extern void func_80006F70(Gfx **, s16, s16, s16, s32);
 extern void func_8004D1C4(s32, s32, s32, s32, u8 *, s32, s32);
-extern s32 func_80008494(void);
+extern s32 StageContext_GetCurrent(void);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 void func_8260D440(void *arg0, s32 arg1) {
     static s16 D_82615718[] = { 151, 16 };
@@ -3361,7 +3361,7 @@ void func_8260D440(void *arg0, s32 arg1) {
 
     base = (u8 *)arg0 + 0x30;
     state = (u8 *)arg0 + 0x30;
-    img = func_80008494();
+    img = StageContext_GetCurrent();
     flag = 0;
     if (*(s16 *)(state + 4) != 0) {
         tbl = D_8261571C;
@@ -3417,7 +3417,7 @@ extern s32 ResourceManager_GetTexture(s32, s32);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern void func_80006F70(Gfx **, s16, s16, s16, s32);
 extern s32 Texture_Draw(s32, s32, s32, s32, s32);
-extern s32 func_80008494(void);
+extern s32 StageContext_GetCurrent(void);
 
 void func_8260D820(u8 *arg0, s32 arg1) {
     u8 *base;
@@ -3438,7 +3438,7 @@ void func_8260D820(u8 *arg0, s32 arg1) {
     u32 elem;
     base = arg0 + 0x30;
     tex = (u8 *)ResourceManager_GetTexture(0x51, 2);
-    screen = (u8 *)func_80008494();
+    screen = (u8 *)StageContext_GetCurrent();
     flag = 0;
     x = *(s16 *)(arg0 + 0x14) + *(s16 *)(arg0 + 0x10);
     y = *(s16 *)(arg0 + 0x16) + *(s16 *)(arg0 + 0x12);
@@ -4176,7 +4176,7 @@ void func_8260F4E4(void *arg0) {
 
 extern s32 Pokemon_IsShinyDvs(s32);
 extern s32 func_80064728(void *);
-extern s32 func_8003F970(s32, u16);
+extern s32 SceneObject_GetModelVariant(s32, u16);
 s32 func_8260F6C8(void *arg0, void **arg1, s32 arg2) {
     struct ResultSlot {
         s32 value;
@@ -4195,7 +4195,7 @@ s32 func_8260F6C8(void *arg0, void **arg1, s32 arg2) {
     result.value = -1;
     temp_s5 = Pokemon_IsShinyDvs(*(u16 *)((u8 *)arg0 + 0x16));
     temp_s6 = func_80064728(arg0);
-    temp_s7 = func_8003F970(*(u8 *)arg0, *(u16 *)((u8 *)arg0 + 0x16));
+    temp_s7 = SceneObject_GetModelVariant(*(u8 *)arg0, *(u16 *)((u8 *)arg0 + 0x16));
     i = 0;
     if (arg2 > 0) {
         ptr = arg1;
@@ -4203,7 +4203,7 @@ loop_2:
         entry = *ptr;
         temp_s2 = Pokemon_IsShinyDvs(*(u16 *)((u8 *)entry + 0x16));
         temp_s3 = func_80064728(entry);
-        temp_v0 = func_8003F970(*(u8 *)entry, *(u16 *)((u8 *)entry + 0x16));
+        temp_v0 = SceneObject_GetModelVariant(*(u8 *)entry, *(u16 *)((u8 *)entry + 0x16));
         if ((temp_s6 == temp_s3) && (temp_s5 == temp_s2) && (temp_s7 == temp_v0)) {
             result.value = i;
         } else {

@@ -186,7 +186,7 @@ void func_82D00590(u8 arg0) {
         case 2:
             i = 1;
             do {
-                sDeckMenuState[0x10 + i] = func_80073480(i);
+                sDeckMenuState[0x10 + i] = NameOrder_SpeciesAtRankWithoutEgg(i);
                 i++;
             } while (i < 0xFC);
             break;

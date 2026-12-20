@@ -74,7 +74,7 @@ void Audio_PlayVoiceCue(u8 arg0, u32 arg1, u32 arg2, s32 arg3, u32 arg4) {
         arg2 = 0;
     }
 load:
-    found = func_80024E30(arg1 + 1);
+    found = Audio_FindCachedResourceSlot(arg1 + 1);
     if (found < 0) {
         found = Audio_GetOrCacheResourceId(arg1 + 1);
         func_80035068(D_800D1900 + 4 + arg1 * 8, (u8 *)(u32)&D_800D1908, 8); // FAKE: the (u32) step keeps uopt from giving the address an a1 param hint, so it can take v1 like retail
@@ -126,7 +126,10 @@ play:
     D_80090A54 = 1;
 }
 
-void func_80024D10(s32 arg0) {
+/* Clears the D_80090A54 playing flag and fades sequence player 3 out over arg0 * 3 frames (command 0x83030000).
+ * Player 3 plays the per-species cry banks (0x23 + species / 50) that func_80024974 syncs to model animations;
+ * func_800231A0 calls this with 0x14 before a move's sound. */
+void Audio_FadeOutAnimationCry(s32 arg0) {
     D_80090A54 = 0;
     AudioThread_QueueCmdS32(0x83030000U, arg0 * 3, arg0);
 }
@@ -145,7 +148,7 @@ s32 Audio_GetOrCacheResourceId(u32 id) {
     u8 replacement;
     AudioResourceCacheView *cache;
     if ((id == 0 || id >= 0xFC) && id != 0x12C) { return -1; }
-    found = func_80024E30(id);
+    found = Audio_FindCachedResourceSlot(id);
     if (found == 0 || found == 1) { return found; }
     cache = (AudioResourceCacheView *)D_80090A74;
     for (slot = 0; slot < 2; slot++) {
@@ -162,7 +165,9 @@ s32 Audio_GetOrCacheResourceId(u32 id) {
 
 void func_80024D6C_padding(void) {}
 
-s32 func_80024E30(u32 arg0) {
+/* Returns the slot (0 or 1) of the two-entry id cache D_80090A74 that holds id arg0, -2 if neither does,
+ * or -1 for an invalid id (0 or >= 0xFC, except 0x12C). Audio_GetOrCacheResourceId fills the cache on a miss. */
+s32 Audio_FindCachedResourceSlot(u32 arg0) {
     s32 var_v1;
     u8 *var_v0;
 

@@ -292,7 +292,7 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
         }
         break;
     case 61:
-        func_80025848(62);
+        Audio_StopSfxChannelForCue(62);
         AudioThread_QueueCmdS8(0x06020200U, (s8)arg0);
         AudioThread_QueueCmdF32(0x04020300U, 1.0f);
         audio_state->unk_0C = 0;
@@ -306,7 +306,7 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
     case 78:
     case 79:
     case 92:
-        func_80025848(78);
+        Audio_StopSfxChannelForCue(78);
         AudioThread_QueueCmdS8(0x06020500U, (s8)arg0);
         break;
     case 83:
@@ -339,7 +339,10 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
     if (pan != -1) AudioThread_QueueCmdS8(0x03020000U | ((audio_state->unk_10 & 0xFF) << 8), (s8)pan);
     if (volume != -1) AudioThread_QueueCmdF32(0x02020000U | ((audio_state->unk_10 & 0xFF) << 8), volume / 127.0f);
 }
-void func_80025848(s32 arg0) {
+/* Writes 1 to IO port 5 of the sequence player 2 channel that sound cue arg0 uses: 42 -> channel 0, 18/113-115
+ * -> 2, 62 -> 3, 65 -> 4, 78/92 -> 5. func_80025294 sends it to end the cue-62 loop (cue 61) and before restarting
+ * channel 5 (cues 78, 79, 92). */
+void Audio_StopSfxChannelForCue(s32 arg0) {
     switch (arg0) {
     case 42:
         AudioThread_QueueCmdS8(0x06020005, 1);
@@ -445,7 +448,9 @@ void Audio_ApplyCommandPreset(s32 preset) {
     AudioThread_QueueCmdS8(0x06020300, (s8)fourth);
 }
 
-void func_80025ACC(s32 arg0) {
+/* Counterpart of Audio_ApplyCommandPreset for presets 1-8 on sequence player 2: writes 2 to channel 0 port 0
+ * and 1 to port 5 of channels 1-3 (and channel 4 for preset 7). The demo scenes (fragment 67) call it with a record's preset. */
+void Audio_StopCommandPreset(s32 arg0) {
     switch (arg0) {
     case 7:
         AudioThread_QueueCmdS8(0x06020405, 1);

@@ -17,5 +17,7 @@ void func_80035620(void) {
     main_pool_pop_state('ROMT');
 }
 
-s32 func_800356CC(s32 arg0) { s32 result = 0; if (arg0 >= 0 && arg0 < 19) result = *((s32 *)((u8 *)D_80124D00 + arg0 * 4)); return result; }
+/* Returns entry arg0 (0-18, else 0) of the 19-word ROM table D_80124D00 that func_80035620 decompresses at boot.
+ * Callers pass the result to BinArchive_Open; the PC port names entry 0xF ROM_ARCHIVE_PICTURES. */
+s32 RomTable_GetArchiveAddress(s32 arg0) { s32 result = 0; if (arg0 >= 0 && arg0 < 19) result = *((s32 *)((u8 *)D_80124D00 + arg0 * 4)); return result; }
 

@@ -92,7 +92,10 @@ u8 RoomDecor_FindPlacedValue(u8 arg0)
 }
 
 
-void func_80064AC8(void) {
+/* Sorts the used entries of the 32-entry Game Boy overworld sprite list D_80128B58 by their class byte (+2,
+ * func_80064980: 1 walking, 2 for sprites 51/71/80, 3 still), lowest first. RoomDecor_RebuildObjects_fragment87
+ * calls it for Crystal saves before RoomDecor_AssignSpriteTileOffsets. */
+void RoomDecor_SortSpritesByClass(void) {
     s32 last_index = 31;
     s32 index;
     unk_func_80064AC8 temporary;
@@ -112,7 +115,9 @@ void func_80064AC8(void) {
     }
 }
 
-void func_80064B84(u8 arg0) {
+/* Gives each of the 32 entries of D_80128B58 its first VRAM tile (+3) as the running total of the earlier entries'
+ * tile counts: func_80064940 (12 or 4) when arg0 (Crystal) is set, else func_800648B8 (12, 8 or 4, the Gold/Silver layout). */
+void RoomDecor_AssignSpriteTileOffsets(u8 arg0) {
     u8 sum = 0;
     s32 i = 0;
     for (; i != 32; i++) {

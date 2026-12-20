@@ -356,7 +356,7 @@ extern void GeoCamera_SetViewport(void *, s16, s16, s16, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 // Allocates D_884017E0 for species `arg0`, fills its unk_34..unk_48 fields, and initializes its
 // preview fields the way ModelPreview_Create does (320x240 viewport, 30/100/12800 perspective).
-// It then selects the species with func_80042FE4 and copies the saved rotation, rotationStep
+// It then selects the species with ModelPreview_SelectSpeciesNoLoad and copies the saved rotation, rotationStep
 // and countdown back into the preview with func_88600074.
 //@src/43700.c
 //@src/fragments/35/fragment35_1CCC20.c
@@ -417,7 +417,7 @@ void func_88401364(s32 arg0) {
     state->flags &= ~4;
     state->flags &= ~2;
     state->flags |= 1;
-    func_80042FE4(state, D_884017E0->species);
+    ModelPreview_SelectSpeciesNoLoad(state, D_884017E0->species);
     func_88600074(state);
     *(s32 *)(state->model + 0x4C) = 0;
     D_884017E0->unk_30 = 0;

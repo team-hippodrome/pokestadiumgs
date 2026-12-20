@@ -7,7 +7,7 @@
 
 
 extern void _bcopy(u8 *, u8 *, s32);
-s32 func_800356CC(s32 arg0);
+s32 RomTable_GetArchiveAddress(s32 arg0);
 s32 func_8004C4A4(void);
 /* Decompresses the species model table (0xFD rows of 16 bytes) into
  * D_801270B0. Called once at boot. */
@@ -17,7 +17,7 @@ s32 SpeciesModel_LoadTable(void) {
     u8 *sp18;
     s32 temp_v0;
 
-    temp_v0 = func_800356CC(0xA);
+    temp_v0 = RomTable_GetArchiveAddress(0xA);
     sp1C = temp_v0;
     sp18 = temp_v0 + 0xFD0;
     func_8004C4A4();
@@ -69,7 +69,9 @@ s32 SpeciesModel_GetRotation(s32 arg0, Vec3f *arg1) {
     return result;
 }
 
-f32 func_8004B888(s32 arg0) {
+/* Returns the model scale of display species `arg0` from the species model table D_801270B0 (s16 percent
+ * at +0, divided by 100), or 1.0 for an invalid id. Used for model previews, prize/relearner scenes. */
+f32 SpeciesModel_GetScale(s32 arg0) {
     f32 result = 1.0f;
     s32 value = func_8004B754(arg0);
     if (value >= 0) {
@@ -178,7 +180,10 @@ s16 func_8004BB58(s32 arg0, s32 arg1) {
     return result;
 }
 
-s32 func_8004BBA8(s32 arg0, s32 arg1, Vec3f *arg2) {
+/* Unpacks the 10/12/10-bit position word (+4) of display species `arg1`'s row in icon pose table `arg0`
+ * (func_8004BA70) into `arg2`; returns 1, or 0 with `arg2` = D_800948D0 when `arg0` is NULL or the id
+ * is invalid. func_8004418C copies it into the icon slot's position. */
+s32 IconPose_GetPosition(s32 arg0, s32 arg1, Vec3f *arg2) {
     s32 result = 0;
     s32 value;
     u32 packed;
@@ -205,7 +210,10 @@ s32 func_8004BC6C(s32 arg0, s32 arg1) {
     return result;
 }
 
-void func_8004BCBC(s32 arg0, s32 arg1) {
+/* Packs Vec3f `arg1` into the 10/12/10-bit position word (+0xC) of display species `arg0` in
+ * D_801270B0, the value func_8004B7E0 unpacks into a model's position (+0x24). Used by the debug icon
+ * creator (fragment72). */
+void SpeciesModel_SetPosition(s32 arg0, s32 arg1) {
     s32 value = func_8004B754(arg0);
     struct { Vec3s vec; s16 pad[3]; } storage;
     if (value >= 0) {
@@ -249,12 +257,15 @@ void func_8004BE18(s32 a, s32 b) {
         ((unk_D_801270B0 *)&D_801270B0)[i].unk_04 = b;
 }
 
-s32 func_800356CC(s32);
+s32 RomTable_GetArchiveAddress(s32);
 
-void func_8004BE50(void) {
+/* Copies 0xFD0 bytes from the start of ROM asset 10 into the species model table D_801270B0 with
+ * Dma_CopyChunks (func_8004B6E0 loads it through Asset_LoadCompressed instead). Called by the debug
+ * model viewer and icon creator. */
+void SpeciesModel_CopyTableFromRom(void) {
     s32 temp_v0;
 
-    temp_v0 = func_800356CC(0xA);
+    temp_v0 = RomTable_GetArchiveAddress(0xA);
     Dma_CopyChunks(&D_801270B0, temp_v0, temp_v0 + 0xFD0);
 }
 
@@ -275,7 +286,9 @@ void func_8004BEEC(s32 arg0, s32 arg1, s16 arg2) {
     }
 }
 
-void func_8004BF3C(s32 arg0, s32 arg1, s32 arg2) {
+/* Packs Vec3f `arg2` into the 10/12/10-bit position word (+4) of display species `arg1`'s row in icon
+ * pose table `arg0`. Counterpart of IconPose_GetPosition, used by the debug icon creator (fragment72). */
+void IconPose_SetPosition(s32 arg0, s32 arg1, s32 arg2) {
     s32 value = func_8004B754(arg1);
     struct { Vec3s vec; s16 pad[3]; } storage;
     if ((arg0 != 0) && (value >= 0)) {

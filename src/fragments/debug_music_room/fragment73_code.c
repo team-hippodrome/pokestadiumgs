@@ -15,7 +15,7 @@ extern void func_80041E2C(void);
 extern void _bzero(void *, s32);
 extern s16 func_8002263C(void);
 extern u8 *ModelPreview_Create(s32, s32, s32);
-extern void func_80042D54(u8 *, s32);
+extern void ModelPreview_SetClearColor(u8 *, s32);
 extern void ModelPreview_SetSpecies(u8 *, s32);
 extern void func_800371B4(u8 *, u8 *, f32, s32, s32);
 extern f32 D_8F500990[];
@@ -46,7 +46,7 @@ void func_8F500020(void) {
     D_8F5009A0.unk_0E = func_8002263C();
     D_8F5009A0.unk_10 = 0;
     D_8F5009A0.unk_18 = ModelPreview_Create((s32)(D_8F5009A0.unk_14 = (void *)sp20), 0x80, 0x80);
-    func_80042D54(D_8F5009A0.unk_18, 0);
+    ModelPreview_SetClearColor(D_8F5009A0.unk_18, 0);
     D_8F5009A0.unk_1C = 0;
     *(u16 *)D_8F5009A0.unk_18 &= 0xFFFD;
     *(u16 *)D_8F5009A0.unk_18 &= 0xFFFB;

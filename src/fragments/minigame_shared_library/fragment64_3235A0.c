@@ -367,9 +367,9 @@ void func_87F019A4(void) {
 /* mkdraft:func_87F019A4 end */
 
 extern void Audio_PlayDefaultSound(s32);
-extern void func_8002809C();
+extern void Audio_UnmuteMusic();
 void func_87F019F0(void) {
-    func_8002809C();
+    Audio_UnmuteMusic();
     if ((*(s32 *)((u8 *)(D_87F0F610) + (0x30))) == 2) {
         Audio_PlayDefaultSound(0xCF08);
         return;

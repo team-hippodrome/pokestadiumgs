@@ -43,7 +43,9 @@ s32 Audio_GetPlayingNoteCount(void) {
     return AudioThread_GetEnabledNotesCount();
 }
 
-void func_80025D64(u8 arg0) {
+/* Mutes every sequence player when arg0 is nonzero (command 0xF1FF0000), otherwise unmutes them all
+ * (0xF2FF0000 with data 0, which leaves individual notes alone). */
+void Audio_SetAllSeqPlayersMuted(u8 arg0) {
     if (arg0 != 0) {
         AudioThread_QueueCmdS32(0xF1FF0000U, 0);
     } else {

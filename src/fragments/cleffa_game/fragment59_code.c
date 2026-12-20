@@ -327,7 +327,7 @@ extern void MainPool_FinalizeAllocation(s32);
 extern s32 func_87F0AD98(s32, s32, s32);
 extern void ModelLibrary_Load(s32);
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
-extern void *func_8004DFEC(s32, s32, ColorAdjustment);
+extern void *ModelLibrary_BuildFirstTintedModel(s32, s32, ColorAdjustment);
 extern s32 func_80041E2C();
 extern s32 func_80041C98(s32);
 extern s32 PokeIcon_CreateRenderList(s32, s32, s32, s32);
@@ -450,13 +450,13 @@ void func_8690073C(void) {
                 ModelLibrary_Load(0xBA);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 tmp = func_87F0AD50(*(s32 *)(D_8691AD58 + 0xC), 7, i);
-                *s3 = (s32)func_8004DFEC(pool, 0xBA, tmp);
+                *s3 = (s32)ModelLibrary_BuildFirstTintedModel(pool, 0xBA, tmp);
                 MainPool_FinalizeAllocation(pool);
             } else {
                 ModelLibrary_Load(0x72);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 tmp = func_87F0AD50(*(s32 *)(D_8691AD58 + 0xC), 7, i);
-                *s3 = (s32)func_8004DFEC(pool, 0x72, tmp);
+                *s3 = (s32)ModelLibrary_BuildFirstTintedModel(pool, 0x72, tmp);
                 MainPool_FinalizeAllocation(pool);
             }
         } else if (type == 0xAE) {
@@ -466,13 +466,13 @@ void func_8690073C(void) {
                 ModelLibrary_Load(0xCD);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 tmp = func_87F0AD50(*(s32 *)(D_8691AD58 + 0xC), 7, i);
-                *s3 = (s32)func_8004DFEC(pool, 0xCD, tmp);
+                *s3 = (s32)ModelLibrary_BuildFirstTintedModel(pool, 0xCD, tmp);
                 MainPool_FinalizeAllocation(pool);
             } else {
                 ModelLibrary_Load(0x77);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 tmp = func_87F0AD50(*(s32 *)(D_8691AD58 + 0xC), 7, i);
-                *s3 = (s32)func_8004DFEC(pool, 0x77, tmp);
+                *s3 = (s32)ModelLibrary_BuildFirstTintedModel(pool, 0x77, tmp);
                 MainPool_FinalizeAllocation(pool);
             }
         }
@@ -657,7 +657,7 @@ void func_8690073C(void) {
     }
 }
 
-extern void func_80043E70(s32, s32);
+extern void PokeIcon_UpdateListLoads(s32, s32);
 extern void func_800088DC(void);
 extern void GfxImage_FillCurrent(Gfx **, u16);
 extern void func_8000766C(Gfx **, s32, s32, s32, s32);
@@ -672,7 +672,7 @@ extern void func_87F01D44(void);
 extern void func_87F0C88C(u8 *);
 extern void BgStage_AdvanceFrame(void);
 void func_86901414(void) {
-    func_80043E70(D_8690F9E0, 1);
+    PokeIcon_UpdateListLoads(D_8690F9E0, 1);
     func_800088DC();
     if (*(s32 *)D_8691AD58 == 8 || *(s32 *)D_8691AD58 == 9 || *(s32 *)D_8691AD58 == 10) {
         GfxImage_FillCurrent(&D_800D0510, 1);
@@ -2892,7 +2892,7 @@ void func_8690580C(void) {
     }
 }
 
-extern s32 func_80044144(s32);
+extern s32 PokeIcon_IsListIdle(s32);
 
 extern void func_8690C7F0(s32);
 
@@ -2914,7 +2914,7 @@ void func_86907614(void) {
     s32 env;
     s32 color_pad[2]; // FAKE: preserve color word stack offsets.
     f64 fraction;
-    if (func_80044144(D_8690F9E0) != 0 && timer != 0) {
+    if (PokeIcon_IsListIdle(D_8690F9E0) != 0 && timer != 0) {
         index = func_8690C46C();
         switch ((*(s32 *)(D_8691A2A0+72))) {
 case 0:

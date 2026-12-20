@@ -66,7 +66,7 @@ void func_87E07CD0(void) {
     s32 *q;
     p = &D_87E1A1F8;
     q = &D_87E1A1FC;
-    if (func_8003514C() != 0) {
+    if (Game_GetLanguageMode() != 0) {
         value = *(u16 *)((u8 *)D_80087200 + 8);
         if (value != 0) {
             var_v1 = value;

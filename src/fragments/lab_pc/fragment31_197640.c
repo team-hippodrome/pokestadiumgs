@@ -244,7 +244,7 @@ void func_882246FC(void) {
 extern void func_880008B0(s16, s16, s16);
 extern void func_88002BA0();
 extern void Texture_LoadBlock();
-extern void func_8004D27C();
+extern void Texture_LoadMultiBlock();
 extern void func_88002EC0(s16, s16, u16, u16, u8);
 extern void func_88000C2C(u16, s16, s16, s16, s16, u16, s16, s16, s16, s16);
 extern void func_80006F70();
@@ -334,8 +334,8 @@ void func_8822497C(void) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_88002BA0(0xFF, 0xFF, 0xFF);
     Texture_LoadBlock(D_8800ECFC);
-    func_8004D27C(D_8800ED04, 0x20, 1);
-    func_8004D27C(D_8800ECC8, 0x100, 2);
+    Texture_LoadMultiBlock(D_8800ED04, 0x20, 1);
+    Texture_LoadMultiBlock(D_8800ECC8, 0x100, 2);
     func_88002EC0(0x15C, 0xA7, 0xA8, 0x10D, 3);
     for (i = 0, y = 0xA7; i < 4; i++, y += 0x26) {
         func_88002EC0(0xB6, y, 0x9C, 0x20, 3);
@@ -987,7 +987,7 @@ extern void func_88002820(s16,s16,s32,void *,s32,s32,void *);
 
 extern u8 *D_882345CC;
 extern void func_88002BA0();
-extern void func_8004D27C();
+extern void Texture_LoadMultiBlock();
 extern void Texture_LoadBlock();
 extern void TextureFont_SetSpacing();
 extern void TextureFont_Printf();
@@ -1028,7 +1028,7 @@ void func_88226918(s32 arg0) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_88002BA0(0xFF, 0xFF, 0xFF);
     TextureFont_Begin(0xEF, 0);
-    func_8004D27C(D_8800ECC8, 0x100, 2);
+    Texture_LoadMultiBlock(D_8800ECC8, 0x100, 2);
     func_88002EC0(0xE7, 0x10B, 0x44, 0x1E, 2);
     TextureFont_SetSpacing(2);
     TextureFont_Printf(Font_MeasureString(8, 1, Text_GetString(0x25, 0x2C)) + 0xD6, 0xC3, 0, "%d/%d",
@@ -1062,7 +1062,7 @@ void func_88226918(s32 arg0) {
         } else {
             x = F(0x2A, s16);
         }
-        if (func_8003514C() == 0) {
+        if (Game_GetLanguageMode() == 0) {
             x++;
         }
         GfxRect_DrawTextured(0x17D, (s16)(x * 0x14 + 0x89), 0xA, *(s16 *)(D_882345CC + 2), 0x120, 0,
@@ -1073,9 +1073,9 @@ void func_88226918(s32 arg0) {
     gDPSetRenderMode(D_800D0510++, 0x504240, 0);
     gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF279);
     Texture_LoadBlock(F(0xB0, u8 *));
-    func_8004D27C(F(0xB4, u8 *), 0x80, 1);
-    func_8004D27C(F(0xB8, u8 *), 0x100, 2);
-    func_8004D27C(F(0xBC, u8 *), 0x180, 3);
+    Texture_LoadMultiBlock(F(0xB4, u8 *), 0x80, 1);
+    Texture_LoadMultiBlock(F(0xB8, u8 *), 0x100, 2);
+    Texture_LoadMultiBlock(F(0xBC, u8 *), 0x180, 3);
     for (i = 0; i < 3; i++) {
         switch (i) {
         case 0:
@@ -1221,7 +1221,7 @@ void func_88227224(void) {
     M2C_FIELD(D_88234870, void **, 4) = (void *) ((func_88004804(NULL, 3, 0xA7, 0x92, 0, 1, 0xDC, 0xDC, 0xB4, &func_88226378, &func_88226918, func_88225C20, func_88225C48, var_s1_2, 0) * 0x4C) + (u8 *)D_8800ED50);
     M2C_FIELD(M2C_FIELD(D_88234870, void **, 4), s16 *, 0x10) = 0xCA;
     M2C_FIELD(M2C_FIELD(D_88234870, void **, 4), s16 *, 0x12) = 0xA7;
-    if (func_8003514C() == 0) {
+    if (Game_GetLanguageMode() == 0) {
         var_v0 = 0x92;
     } else {
         var_v0 = 0x7E;
@@ -1582,7 +1582,7 @@ void func_88228390(void) {
     *(u8 **)D_88234880 = &((u8 *)D_8800ED50)[idx * 0x4C];
     *(s16 *)(*(u8 **)D_88234880 + 0x10) = 0xB0;
     *(s16 *)(*(u8 **)D_88234880 + 0x12) = 0x97;
-    if (func_8003514C() == 0) {
+    if (Game_GetLanguageMode() == 0) {
         posX = 0x92;
     } else {
         posX = 0x7E;

@@ -15,7 +15,9 @@ void Sched_ResetTaskState(u8 *arg0) {
     task->notifyFlag = 0;
 }
 
-s32 func_80004BEC(u8 *arg0) {
+/* Blocks until a message arrives on task arg0's completion queue. Same as Stadium 1's Sched_WaitForTaskMessage;
+ * DisplayWorker_ProcessFrame and the JPEG decoder wait on their RSP tasks with it. */
+s32 Sched_WaitForTaskMessage(u8 *arg0) {
     OSMesg msg;
     return osRecvMesg(&((S1_UnkStruct80001380 *)arg0)->queue, &msg, 1);
 }
@@ -467,7 +469,9 @@ void Sched_AddClient(S1_unk_D_800AA660 *arg0) {
     arg0->nextClient = NULL;
 }
 
-void func_800055B0(S1_unk_D_800AA660 *arg0) {
+/* Unlinks scheduler client arg0 from the client list (D_800CD020's clientList, head D_800CDA30).
+ * Same as Stadium 1's Sched_RemoveClient; Sched_AddClient adds clients. */
+void Sched_RemoveClient(S1_unk_D_800AA660 *arg0) {
     S1_unk_D_800AA660 **var_v0 = &((SchedState57C0 *)D_800CD020)->clientList;
     S1_unk_D_800AA660 *var_v1 = D_800CDA30;
 

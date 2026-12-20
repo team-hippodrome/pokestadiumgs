@@ -105,7 +105,7 @@ s32 func_88902CF0(void *arg0, u8 *arg1, s8 arg2) {
 }
 
 s32 func_88902E4C(u32 *cursor, u8 *pokemon, s8 slot) {
-    *cursor = func_80064800(pokemon[0]);
+    *cursor = Pokemon_GetLearnset(pokemon[0]);
     return func_88902CF0(cursor, pokemon, slot);
 }
 
@@ -118,7 +118,7 @@ s32 LabPC_FindLevelUpEvolution(u8 *pokemon, s32 use_clock) {
     u8 minute;
     u8 second;
 
-    rule = (u8 *)func_80063BB8(pokemon[0]);
+    rule = (u8 *)Pokemon_GetEvolutions(pokemon[0]);
     if (rule != NULL && pokemon[1] != EVERSTONE) {
         while (rule[0] != 0) {
             switch (rule[0]) {

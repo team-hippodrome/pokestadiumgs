@@ -114,10 +114,10 @@ void func_87E00320(s32 *arg0) {
 }
 
 extern void Audio_PlayMusic(s32);
-s32 func_8002806C();
+s32 Audio_GetCurrentBgmId();
 
 void func_87E00360(void) {
-    if (func_8002806C() != 0x48) {
+    if (Audio_GetCurrentBgmId() != 0x48) {
         Audio_PlayMusic(0x48);
     }
 }

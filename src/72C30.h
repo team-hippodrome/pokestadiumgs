@@ -66,14 +66,14 @@ typedef struct unk_D_8012B3E8 {
 /* Function prototypes */
 void Minigame_ProcessPlayerEvents(u8 *arg0, u8 arg1, s32 arg2);
 void Minigame_UpdateControllerState(u8 *arg0, u8 arg1);
-void func_800720A8(unk_func_800720A8 *arg0);
+void Minigame_ResetRoundInfo(unk_func_800720A8 *arg0);
 void Minigame_SetPlayerMask(s8 arg0);
 void Minigame_ResetPlayerSubstate(s32 *arg0);
-void func_80072184(u8 *arg0);
+void Minigame_InitSessionState(u8 *arg0);
 void Minigame_SetModeDefaults(u8 *arg0);
 void Minigame_MapControllerButtons(u8 *arg0, u8 *arg1);
 void Minigame_UpdatePlayerCounters(void);
-void func_80072650(u8 *arg0);
+void Minigame_SetupQuizConfig(u8 *arg0);
 void func_80072738_padding(void);
 void Minigame_ProcessInput(u8 *arg0);
 void Minigame_ResetControllerPoll(u8 *arg0);

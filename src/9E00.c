@@ -185,7 +185,7 @@ void crash_screen_draw(OSThread* faultedThread) {
     crash_screen_sleep(2000);
 
     osViBlack(0);
-    osViSetYScale(func_80002090());
+    osViSetYScale(Display_GetViYScale());
     osViRepeatLine(0);
     osViSwapBuffer(D_800D05B0.frameBuf);
 

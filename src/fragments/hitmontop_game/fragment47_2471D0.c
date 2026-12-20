@@ -156,7 +156,7 @@ extern void func_87C03B60(u8 *, f32 *, s8 *);
 // Converts the f64 position at arg0 to f32, passes it through func_87C03B60
 // with *(arg0 + 0x1870) + 0x8150 to fill the s8 pair at 0x1890, then scales that
 // pair by 1.33 and clamps it to [-127, 127]. Callers in this file
-// then pass the pair at 0x1890 to the sound-event functions func_8002781C and
+// then pass the pair at 0x1890 to the sound-event functions Audio_PlaySoundForPlayer and
 // func_800278C0.
 //@src/229E0.c
 void func_86001924(void *arg0) {
@@ -398,7 +398,7 @@ void func_86002234(u8 *arg0, s32 arg1, f32 arg2, void *arg3, void *arg4) {
     func_86002070(arg0, arg1, arg2, arg3, arg4);
 }
 
-extern void func_8002781C(s32, u8, void *);
+extern void Audio_PlaySoundForPlayer(s32, u8, void *);
 extern void func_87C01DB8();
 extern f64 D_8600DEF0;
 
@@ -407,7 +407,7 @@ s32 func_860022F8(u8 *arg0) {
         *(s32 *)(arg0 + 0x1828) == 3 && *(f64 *)(arg0 + 0x17D0) <= 0.0) {
         *(f64 *)(arg0 + 0x17E0) = D_8600DEF0;
         func_86001924(arg0);
-        func_8002781C(0x4F02, arg0[0x1813], arg0 + 0x1890);
+        Audio_PlaySoundForPlayer(0x4F02, arg0[0x1813], arg0 + 0x1890);
         func_87C01DB8(arg0 + 0x17A0, 1, 0, arg0);
         return 1;
     }
@@ -956,7 +956,7 @@ void func_860037D8(u8 *arg0, u8 *arg1, s32 *arg2, f64 *arg3) {
     }
 }
 
-extern void func_800277F0(u16, void *);
+extern void Audio_PlaySoundWithResource(u16, void *);
 
 void func_86003868(u8 *first, u8 *second, void *sound_context, f64 impact) {
     s32 next_index_first;
@@ -974,11 +974,11 @@ void func_86003868(u8 *first, u8 *second, void *sound_context, f64 impact) {
     func_860037D8(second, first, &next_index_second, &next_timer_second);
 
     if (*(f64 *)(D_8600DE30 + 0x2A0) < impact && special_pair) {
-        func_800277F0(20228, sound_context);
+        Audio_PlaySoundWithResource(20228, sound_context);
     } else if (*(f64 *)(D_8600DE30 + 0x298) < impact) {
-        func_800277F0(20231, sound_context);
+        Audio_PlaySoundWithResource(20231, sound_context);
     } else if (*(f64 *)(D_8600DE30 + 0x290) < impact) {
-        func_800277F0(20227, sound_context);
+        Audio_PlaySoundWithResource(20227, sound_context);
     }
 
     *(s32 *)(first + 0x1818) = next_index_first;
@@ -1008,14 +1008,14 @@ void func_86003A0C(u8 *arg0) {
     func_87C01E98((u8 *)arg0 + 0x17A0, MathUtil_Random_ZeroOne(), MathUtil_Random_ZeroOne());
 }
 
-extern void func_8002781C(s32, u8, void *);
+extern void Audio_PlaySoundForPlayer(s32, u8, void *);
 extern void func_87C01E30(void *, void *, s32);
 extern f64 MathUtil_Atan2d_fragment48(f64, f64);
 void func_86003A98(u8 *arg0) {
     *(s32 *)(arg0 + 0x1868) = 0;
     *(s32 *)(arg0 + 0x186C) = 0;
     func_86001924(arg0);
-    func_8002781C(0x4F06, arg0[0x1813], arg0 + 0x1890);
+    Audio_PlaySoundForPlayer(0x4F06, arg0[0x1813], arg0 + 0x1890);
     func_87C01E30(arg0 + 0x17A0, D_8600D5F0, 0);
     *(f64 *)(arg0 + 0x17D0) = D_8600E020;
     *(f64 *)(arg0 + 0x17D8) = MathUtil_Atan2d_fragment48(*(f64 *)arg0, *(f64 *)(arg0 + 0x10));
@@ -1024,7 +1024,7 @@ void func_86003A98(u8 *arg0) {
 
 extern void Audio_PlayObjectSound(u16, u8);
 extern f64 MathUtil_Atan2d_fragment48(f64,f64);
-extern void func_8002781C(s32, u8, void *);
+extern void Audio_PlaySoundForPlayer(s32, u8, void *);
 void func_86003B10(u8 *arg0) {
     s32 index;
     s32 offset;
@@ -1034,7 +1034,7 @@ void func_86003B10(u8 *arg0) {
     *(s32 *)(arg0 + 0x186C) = 0;
     *(s32 *)(arg0 + 0x1820) += 1;
     func_86001924(arg0);
-    func_8002781C(0x4F05, arg0[0x1813], arg0 + 0x1890);
+    Audio_PlaySoundForPlayer(0x4F05, arg0[0x1813], arg0 + 0x1890);
     *(f64 *)(arg0 + 0x17D8) = MathUtil_Atan2d_fragment48(-*(f64 *)arg0, -*(f64 *)(arg0 + 0x10));
     index = 0;
     offset = 0;

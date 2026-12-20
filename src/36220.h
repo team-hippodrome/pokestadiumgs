@@ -8,6 +8,6 @@
 void func_80035620(void);
 
 
-s32 func_800356CC(s32 arg0);
+s32 RomTable_GetArchiveAddress(s32 arg0);
 
 #endif // _36220_H_

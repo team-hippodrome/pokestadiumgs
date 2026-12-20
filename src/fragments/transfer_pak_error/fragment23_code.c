@@ -72,7 +72,7 @@ void func_82A00020(void)
 /* mkdraft:func_82A00020 end */
 
 s32 func_82A00178(s32 arg0, u8 *arg1) {
-    if ((arg0 != 0) && (arg0 == 1) && (func_800506A4(arg1) != 0)) {
+    if ((arg0 != 0) && (arg0 == 1) && (UiImageNode_IsAnimationOnLastFrame(arg1) != 0)) {
         UiImageNode_PlayAnimation(arg1, D_82A01898[guRandom() & 3]);
     }
     return 0;

@@ -659,7 +659,7 @@ void func_8290A3C4(s32 arg0, s32 arg1) {
     D_8291A7C0.records[arg0].model.unk_002 &= ~0x40;
     Vec3f_SetComponentsDuplicate(D_8291A7C0.records[arg0].position, D_829139C0[D_8291A7C0.unk_1068].position[arg1][0], D_829139C0[D_8291A7C0.unk_1068].position[arg1][1], D_829139C0[D_8291A7C0.unk_1068].position[arg1][2]);
     Vec3s_SetComponents(D_8291A7C0.records[arg0].rotation, D_829139C0[D_8291A7C0.unk_1068].rotation[arg1][0], D_829139C0[D_8291A7C0.unk_1068].rotation[arg1][1], D_829139C0[D_8291A7C0.unk_1068].rotation[arg1][2]);
-    scale = func_8004B888(((u16 (*)[17])D_82913210)[D_8291A7C0.unk_1068][arg1]) * 0.05f;
+    scale = SpeciesModel_GetScale(((u16 (*)[17])D_82913210)[D_8291A7C0.unk_1068][arg1]) * 0.05f;
     Vec3f_SetComponentsDuplicate(D_8291A7C0.records[arg0].model.scale, scale, scale, scale);
     D_8291A7C0.records[arg0].unk_198 = D_829139C0[D_8291A7C0.unk_1068].unk_0FC[arg1];
 }
@@ -703,7 +703,7 @@ void func_8290A6F4(s32 arg0, s32 arg1) {
     Vec3s_SetComponents(D_8291A7C0.records[arg0].rotation, 0, 0, 0);
     Vec3f_SetComponentsDuplicate(D_8291A7C0.records[arg0].position, D_82913820[arg1].position[0], D_82913820[arg1].position[1], D_82913820[arg1].position[2]);
     D_8291A7C0.records[arg0].unk_1A3 = D_82913820[arg1].unk_0C;
-    scale = func_8004B888(D_829137A8[arg1]) * 0.05f;
+    scale = SpeciesModel_GetScale(D_829137A8[arg1]) * 0.05f;
     Vec3f_SetComponentsDuplicate(D_8291A7C0.records[arg0].model.scale, scale, scale, scale);
     D_8291A7C0.records[arg0].unk_198 = 0.0f;
 }
@@ -743,7 +743,7 @@ void func_8290A920(s32 arg0, s32 arg1) {
     D_8291A7C0.records[arg0].model.unk_002 &= ~0x40;
     Vec3f_SetComponentsDuplicate(D_8291A7C0.records[arg0].position, D_829139C0[D_8291A7C0.unk_1068].position[arg1][0], D_829139C0[D_8291A7C0.unk_1068].position[arg1][1], D_829139C0[D_8291A7C0.unk_1068].position[arg1][2]);
     Vec3s_SetComponents(D_8291A7C0.records[arg0].rotation, D_829139C0[D_8291A7C0.unk_1068].rotation[arg1][0], D_829139C0[D_8291A7C0.unk_1068].rotation[arg1][1], D_829139C0[D_8291A7C0.unk_1068].rotation[arg1][2]);
-    scale = func_8004B888(((u16 (*)[17])D_82913210)[D_8291A7C0.unk_1068][arg1]) * 0.05f;
+    scale = SpeciesModel_GetScale(((u16 (*)[17])D_82913210)[D_8291A7C0.unk_1068][arg1]) * 0.05f;
     Vec3f_SetComponentsDuplicate(D_8291A7C0.records[arg0].model.scale, scale, scale, scale);
     D_8291A7C0.records[arg0].unk_198 = D_829139C0[D_8291A7C0.unk_1068].unk_0FC[arg1];
 }

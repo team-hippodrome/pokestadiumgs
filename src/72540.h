@@ -16,7 +16,7 @@ typedef struct unk_func_80071984 {
 
 
 /* Function prototypes */
-s32 func_80071940(s32 arg0, s32 arg1);
+s32 ModelLibrary_InitLoadTable(s32 arg0, s32 arg1);
 void func_80071A40(s32 arg0, s16 *arg1);
 s32 func_80071ADC(s32 arg0, s32 arg1);
 

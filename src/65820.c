@@ -51,9 +51,14 @@ s32 GbTower_GetPort(void) {
     return D_80128BE0;
 }
 
-s32 func_80064C94(s32 value) { s32 result = 0; if (value >= 0 && value < 4) { D_80128BE0 = value; result = 1; } return result; }
+/* Sets the GB Tower controller port D_80128BE0 to `value` (0-3); returns 0 for an out-of-range
+ * port. Counterpart of GbTower_GetPort. */
+s32 GbTower_SetPort(s32 value) { s32 result = 0; if (value >= 0 && value < 4) { D_80128BE0 = value; result = 1; } return result; }
 
 
+/* Stores `arg0` in D_80128BE8. Game_State02_Run sets it from the area select result (+0x02);
+ * func_80068B78 sets 0. While it is 0, BattleSetup_BuildPrepArgs (cup kinds 0x200/0x500)
+ * copies D_80128BEA into its output at +0xC; otherwise it writes -1. */
 void func_80064CB8(s32 arg0) {
     D_80128BE8 = arg0;
 }
@@ -64,6 +69,8 @@ s16 func_80064CC4(void) {
 }
 
 
+/* Stores `arg0` in D_80128BEA (read by func_80064CDC). Game_State02_Run sets it from the area
+ * select result (+0x04), func_80068B78 from a 2-bit setup field (bf_05). */
 void func_80064CD0(s32 arg0) {
     D_80128BEA = arg0;
 }
@@ -117,7 +124,8 @@ s32 Game_GetState(void) {
 }
 
 
-s32 func_80064E38(void) {
+/* Returns D_80128BE4, the game state that Game_SetState saved before its last change. */
+s32 Game_GetPreviousState(void) {
     return D_80128BE4;
 }
 

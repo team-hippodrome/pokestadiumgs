@@ -365,12 +365,12 @@ void func_88100C80(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5) {
 }
 
 extern s32 Texture_LoadBlock(u8 *);
-extern s32 func_8004D27C(u8 *, s32, s32);
+extern s32 Texture_LoadMultiBlock(u8 *, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_8810106C(u8 *arg0, u8 *arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7,
                    u8 arg8, u8 arg9, u8 arg10) {
     Texture_LoadBlock(arg0);
-    func_8004D27C(arg1, 256, 1);
+    Texture_LoadMultiBlock(arg1, 256, 1);
     gDPPipeSync(D_800D0510++);
     gDPSetPrimColor(D_800D0510++, 0, 0, arg4, arg5, arg6, arg7);
     gDPSetEnvColor(D_800D0510++, arg8, arg9, arg10, 255);
@@ -538,8 +538,8 @@ void func_8810179C(s32 arg0) {
     }
     gSPDisplayList(D_800D0510++,D_80094E38);
     if (arg0 && D_880068B8) {
-        func_8004B35C(*(s16 *)(D_88104E80+40),*(s16 *)(D_88104E80+42),*(u16 *)(D_88104E80+44),*(u16 *)(D_88104E80+46),ResourceManager_GetTexture(164,0));
-        func_8004B35C(*(s16 *)(D_88104E80+48),*(s16 *)(D_88104E80+50),*(u16 *)(D_88104E80+52),*(u16 *)(D_88104E80+54),ResourceManager_GetTexture(334,1));
+        Ui_DrawMirroredTextureFrame(*(s16 *)(D_88104E80+40),*(s16 *)(D_88104E80+42),*(u16 *)(D_88104E80+44),*(u16 *)(D_88104E80+46),ResourceManager_GetTexture(164,0));
+        Ui_DrawMirroredTextureFrame(*(s16 *)(D_88104E80+48),*(s16 *)(D_88104E80+50),*(u16 *)(D_88104E80+52),*(u16 *)(D_88104E80+54),ResourceManager_GetTexture(334,1));
     }
     if (*(s8 *)(D_88104E80+8)>0) func_881014E4(D_88104D60[*(s8 *)(D_88104E80+8)]);
     else if (*(s8 *)(D_88104E80+8)==0 && D_88104E80[7]==0) {

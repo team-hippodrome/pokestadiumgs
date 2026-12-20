@@ -1019,7 +1019,7 @@ s32 func_829056A4(void *arg0, void *arg1) {
     Gfx_InitDisplayListBuffers(0x18000, 0);
     sp24 = StageContext_Allocate(0, 1, 3, 1, 2, 1);
     Font_Init(0x13, 0);
-    sBinArchive = BinArchive_Open(func_800356CC(0x10), 0, 1, 1);
+    sBinArchive = BinArchive_Open(RomTable_GetArchiveAddress(0x10), 0, 1, 1);
     D_82919C14 = (void *)arg1;
     ResourceManager_Init(0x23);
     ResourceManager_LoadTextureFile(0x43);

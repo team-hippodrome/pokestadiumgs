@@ -102,8 +102,8 @@ s32 func_80043B48(void *arg0, s32 arg1, f32 arg2);
 s32 func_80043B8C(void *arg0, s32 arg1, u16 arg2);
 s32 func_80043BD4(Func80043BD4State *arg0, s32 arg1, s32 arg2);
 void PokeIcon_RenderSlot(PokeIconList44300 *arg0, s32 arg1);
-s32 func_80043E70(u8 *arg0, s32 arg1);
-s32 func_80044144(unk_func_80044144_arg0* arg0);
+s32 PokeIcon_UpdateListLoads(u8 *arg0, s32 arg1);
+s32 PokeIcon_IsListIdle(unk_func_80044144_arg0* arg0);
 s32 func_8004418C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 

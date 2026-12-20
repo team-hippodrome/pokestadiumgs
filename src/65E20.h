@@ -21,7 +21,7 @@ typedef struct unk_func_80065220 {
 
 /* Function prototypes */
 void Title_RunSceneCommand(u32 arg0, s32 arg1);
-s32 func_800657B0(void);
+s32 Game_RunTitleScreen(void);
 void Title_RunDemoBattle(u32 arg0);
 void Title_RunAttractDemo(u32 arg0);
 void Game_State01_TitleLoop(void);

@@ -42,7 +42,7 @@ void func_88220BB8(void) {
 
 
 
-extern void func_80060D70(void *arg0, void *arg1);
+extern void GbText_EncodeString(void *arg0, void *arg1);
 extern void func_80062C30(void *arg0);
 extern void _bcopy(void *, void *, s32);
 void Util_Free(s32 arg0);
@@ -75,9 +75,9 @@ void func_88220BDC(void) {
     *(u8 *)((u8 *)D_88234800 + 0x78) = *((u8 *)D_882345F4 + 8);
     *(u8 *)((u8 *)D_88234800 + 0x79) = *(u8 *)D_88234620;
 
-    func_80060D70((u8 *)D_88234800 + 0x48, (u8 *)D_88234800 + 4);
+    GbText_EncodeString((u8 *)D_88234800 + 0x48, (u8 *)D_88234800 + 4);
 
-    if (func_8003514C() != 0) {
+    if (Game_GetLanguageMode() != 0) {
         func_80062C30((u8 *)D_88234800 + 4);
     }
 

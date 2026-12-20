@@ -735,8 +735,8 @@ void func_816018CC(s32 arg0) {
 
     if ((*(u16 *)((u8 *)D_8008720C + 6) & 0x2000) && (*(u16 *)((u8 *)D_8008720C + 8) & 0x8000)) {
         sp18 = osViGetCurrentFramebuffer();
-        sp1C = func_800356CC(9);
-        temp_v1 = func_800356CC(9);
+        sp1C = RomTable_GetArchiveAddress(9);
+        temp_v1 = RomTable_GetArchiveAddress(9);
         if (arg0 != 0) {
             var_v0 = 4;
         } else {

@@ -205,7 +205,10 @@ void func_80046F2C(u8 *arg0, s32 arg1) {
     arg0[0x79] = (u8)arg1;
 }
 
-s32 func_80046F34(u16 arg0) {
+/* Maps a two-byte JIS/EUC-JP code (high bits masked) to a glyph index: ASCII and JIS symbols via
+ * D_80126F5C/D_80126F60, digits, Latin letters, hiragana/katakana via D_80126F64; 0x2574 -> 0xFF.
+ * Used by func_800470B8 for font mode 0 (Japanese fonts). Stadium 1 twin: Font_GetGlyphIndex. */
+s32 Font_GetJisGlyphIndex(u16 arg0) {
     s32 result;
     s32 index;
     result = 0;
@@ -222,7 +225,9 @@ s32 func_80046F34(u16 arg0) {
     return result;
 }
 
-s32 func_80047058(u16 arg0) {
+/* Maps a single-byte code to a glyph index for font mode 1 (US fonts): 0x20-0x7F via
+ * D_80126F5C, 0x90-0xFF via D_80126F60, otherwise 0. */
+s32 Font_GetAnkGlyphIndex(u16 arg0) {
     s32 result;
     s32 code;
     arg0 &= 0xFF;
@@ -242,9 +247,9 @@ done:
 s32 func_800470B8(u16 arg0) {
     s32 result;
     if (D_80126F58[0] == 0) {
-        result = func_80046F34(arg0);
+        result = Font_GetJisGlyphIndex(arg0);
     } else {
-        result = func_80047058(arg0);
+        result = Font_GetAnkGlyphIndex(arg0);
     }
     return result;
 }
@@ -310,7 +315,7 @@ s32 func_800471D8(u8 *font, s32 unused, u16 glyph) {
     index = func_800470B8(glyph);
     /* The font record stores its byte-width table pointer at +4. */
     width = ((struct FontHeightRecord *)font)->data[index];
-    if (func_8003514C() == 0 && (D_80094FB4 & 1)) {
+    if (Game_GetLanguageMode() == 0 && (D_80094FB4 & 1)) {
         width = ((struct FontHeightRecord *)font)->height;
     }
     return width;
@@ -742,7 +747,9 @@ void func_80047DC4(u8 *arg0, u8 *arg1) {
     }
 }
 
-void func_80047EC4(u8 *arg0, u8 *arg1) {
+/* Handles a <COL2 ...> markup tag: LOAD/PUSH r g b a pushes a prim color with Font_PushPrimColor
+ * and toggles two-cycle texturing when it differs from the base color; POP pops it. */
+void Text_ApplyCol2Tag(u8 *arg0, u8 *arg1) {
     u8 buffer[0x20];
     s32 type;
     u8 red;
@@ -789,7 +796,9 @@ void func_80047EC4(u8 *arg0, u8 *arg1) {
 extern void _bzero(void *, s32);
 extern s32 Texture_GetWidth(u16 *);
 extern s32 Texture_GetHeight(u16 *);
-void func_8004803C(u8 *state, u8 *input, s32 *x, s32 y, s32 append) {
+/* Handles a <TEX n> markup tag: looks up item group n of the font state; with `append` set queues
+ * its texture at (*x, `y` - height/2), and advances *x by the texture width plus letter spacing. */
+void Text_ApplyTexTag(u8 *state, u8 *input, s32 *x, s32 y, s32 append) {
     u8 buffer[32];
     s32 index;
     struct FontItemGroup *group;
@@ -823,11 +832,13 @@ void func_8004803C(u8 *state, u8 *input, s32 *x, s32 y, s32 append) {
 
 void func_80048188(u8 *arg0, u8 *arg1) { u8 temp[0x20]; func_800477C4(temp, arg1); func_80046F2C(arg0, func_80047BD4(temp)); }
 
-s32 func_800481C0(u8 *arg0, s32 value) { if (func_8003514C() != 0) value = 0; arg0[0x78] = value; return 1; }
+s32 func_800481C0(u8 *arg0, s32 value) { if (Game_GetLanguageMode() != 0) value = 0; arg0[0x78] = value; return 1; }
 
 s32 func_800481FC(u8 *arg0, u8 *arg1) { u8 temp[0x20]; func_800477C4(temp, arg1); return func_800481C0(arg0, func_80047BD4(temp)); }
 
-void func_80048234(u8 *text) {
+/* Parses the two numeric arguments of a <FACE a b> tag into D_80094FA0 and D_80094FA4 (-1 when
+ * absent), which Text_GetFaceTagArgs returns. */
+void Text_ParseFaceTagArgs(u8 *text) {
     u8 buffer[0x20];
 
     text = func_800477C4(buffer, text);
@@ -844,7 +855,9 @@ void func_80048234(u8 *text) {
     }
 }
 
-void func_800482C0(u8 *text) {
+/* Parses the two numeric arguments of a WAZA/KOKA icon tag into D_80094FB0 and D_80094FAC (0 when
+ * absent), which Text_GetIconTagArgs returns. */
+void Text_ParseIconTagArgs(u8 *text) {
     u8 buffer[0x40];
 
     text = func_800477C4(buffer, text);
@@ -872,7 +885,10 @@ void func_80048344(u8 *arg0) {
     }
 }
 
-u8 *func_80048390(u8 *state, u8 *input, s32 *x, s32 y, s32 draw) {
+/* Reads one markup tag body (up to '>') and dispatches it by Text_LookupMarkupTag. With `draw`
+ * set applies FONT/COL1/COL2/TEX/LINE/DIST; otherwise only collects FACE, WAZA/KOKA and status
+ * icon arguments. Returns the input pointer past the tag. */
+u8 *Text_ProcessMarkupTag(u8 *state, u8 *input, s32 *x, s32 y, s32 draw) {
     u8 token[32];
     u8 buffer[128];
     u8 *output;
@@ -907,10 +923,10 @@ u8 *func_80048390(u8 *state, u8 *input, s32 *x, s32 y, s32 draw) {
             func_80047DC4(state, output);
             break;
         case 2:
-            func_80047EC4(state, output);
+            Text_ApplyCol2Tag(state, output);
             break;
         case 3:
-            func_8004803C(state, output, x, y, draw);
+            Text_ApplyTexTag(state, output, x, y, draw);
             break;
         case 4:
             func_80048188(state, output);
@@ -925,21 +941,21 @@ u8 *func_80048390(u8 *state, u8 *input, s32 *x, s32 y, s32 draw) {
             func_80047D24(state, output);
             break;
         case 3:
-            func_8004803C(state, output, x, y, draw);
+            Text_ApplyTexTag(state, output, x, y, draw);
             break;
         case 5:
-            func_80048234(output);
+            Text_ParseFaceTagArgs(output);
             break;
         case 6:
             func_800481FC(state, output);
             break;
         case 7:
             D_80094FA8 = 8;
-            func_800482C0(output);
+            Text_ParseIconTagArgs(output);
             break;
         case 8:
             D_80094FA8 = 12;
-            func_800482C0(output);
+            Text_ParseIconTagArgs(output);
             break;
         case 9:
             D_80094FA8 = 6;
@@ -1136,7 +1152,7 @@ s32 Font_DrawString(u8 *state, s32 x, s32 y, const char *text, s32 draw) {
             metrics.baseline = y + metrics.baseline;
             break;
         case 60:
-            cursor = func_80048390(state, (u8 *)cursor, &x, metrics.baseline - Font_GetHeight(((struct FontHeightState *)state)->fontStack[state[0x7B]]) / 2, draw);
+            cursor = Text_ProcessMarkupTag(state, (u8 *)cursor, &x, metrics.baseline - Font_GetHeight(((struct FontHeightState *)state)->fontStack[state[0x7B]]) / 2, draw);
             break;
         default:
             if (D_80126F58[0] == 0 && character >= 0x80 && *cursor != 0) {
@@ -1359,11 +1375,13 @@ void Font_PrintfAligned(s32 x, s32 y, s32 mode, const char *format, ...) {
 }
 
 
-void func_80049628(s32 arg0, s32 arg1, s32 arg2) {
+/* Draws character `arg2` at (`arg0`, `arg1`) with the current font state D_80126F50
+ * (Font_DrawGlyph with draw set). */
+void Font_DrawChar(s32 arg0, s32 arg1, s32 arg2) {
     Font_DrawGlyph(D_80126F50, arg0, arg1, arg2, 1);
 }
 
-/* Sets the letter spacing of the text state (forced to 0 when func_8003514C returns nonzero). */
+/* Sets the letter spacing of the text state (forced to 0 when Game_GetLanguageMode returns nonzero). */
 s32 Font_SetLetterSpacing(s32 value) { s32 result=0; if (D_80126F50 != NULL) result=func_800481C0(D_80126F50,value); return result; }
 
 extern s32 Font_SetLetterSpacing(s32);
@@ -1503,7 +1521,7 @@ void Text_GetFaceTagArgs(s32 *first, s32 *second, u8 *text) {
         do {
             switch (character) {
             case '<':
-                cursor = func_80048390(NULL, cursor, NULL, 0, 0);
+                cursor = Text_ProcessMarkupTag(NULL, cursor, NULL, 0, 0);
                 if (first != NULL && D_80094FA0 != -1) {
                     *first = D_80094FA0;
                     D_80094FA0 = -1;
@@ -1541,7 +1559,7 @@ void Text_GetIconTagArgs(u8 *first, u8 *second, u8 *third, u8 *text) {
         do {
             switch (character) {
             case '<':
-                cursor = func_80048390(NULL, cursor, NULL, 0, 0);
+                cursor = Text_ProcessMarkupTag(NULL, cursor, NULL, 0, 0);
                 *first = D_80094FA8;
                 *second = D_80094FAC;
                 *third = D_80094FB0;

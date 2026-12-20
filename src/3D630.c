@@ -12,7 +12,9 @@ void GeoRender_SetCombineMode(Gfx* arg0, S1_arg1_func_81407874_014_000_010* arg1
                       GCCc1w1(arg1->unk_09, arg1->unk_0C, arg1->unk_0E, arg1->unk_0B, arg1->unk_0D, arg1->unk_0F));
 }
 
-void func_8003CB3C(Gfx *arg0, u8 arg1, u8 arg2) {
+/* Emits the color combiner for material combine mode arg1 from table D_80094AAC. When the primitive level
+ * arg2 is 0xFF the second cycle's alpha inputs become (0 - 0) * 0 + COMBINED. Called by GeoRender_ApplyMaterialState. */
+void GeoRender_SetCombineModeFromTable(Gfx *arg0, u8 arg1, u8 arg2) {
     S1_arg1_func_81407874_014_000_010 local;
     local = D_80094AAC[arg1];
     if (arg2 == 0xFF) {
@@ -70,7 +72,7 @@ void GeoRender_ApplyMaterialState(void) {
     } else {
         gSPTexture(D_800D0510++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
     }
-    func_8003CB3C(D_800D0510++, D_801263A8->combineMode, D_801263A8->primitiveLevel);
+    GeoRender_SetCombineModeFromTable(D_800D0510++, D_801263A8->combineMode, D_801263A8->primitiveLevel);
     gSPSetGeometryMode(D_800D0510++, G_SHADE | G_CULL_BACK | G_SHADING_SMOOTH);
     gSPClearGeometryMode(D_800D0510++, G_FOG | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR);
     gSPLookAt(D_800D0510++, (u32)((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.lookat & 0x1FFFFFFF);
@@ -111,7 +113,7 @@ void GeoRender_SetPrimitiveColor(ScenePrimitiveColor *node) {
 void GeoRender_SetCombineTableEntry(u8 *arg0) {
     if (D_801263A8->combineMode != arg0[0]) {
         GeoRender_SyncMaterialState();
-        func_8003CB3C(D_800D0510++, arg0[0], arg0[1]);
+        GeoRender_SetCombineModeFromTable(D_800D0510++, arg0[0], arg0[1]);
         D_801263A8->combineMode = arg0[0];
     }
 }
@@ -195,7 +197,9 @@ void GeoRender_SelectMaterialSlot(s16 slot) {
     }
 }
 
-void func_8003D7B8(s16 arg0) {
+/* Sets the material state's textureVariant to its flags byte (unknown02) for texture formats 1-3, 7 and 0x84,
+ * otherwise to 0. Called by GeoRender_SubmitMaterial. Stadium 1's GeoRender_SetTextureMode tests format 6 instead of 7. */
+void GeoRender_SetTextureMode(s16 arg0) {
     if (((arg0 > 0) && (arg0 < 4)) || (arg0 == 0x84) || (arg0 == 7)) {
         D_801261B0.textureVariant = D_801261B0.unknown02;
         return;
@@ -222,7 +226,7 @@ s16 GeoRender_NormalizeTextureFormat(s16 arg0) {
 
 void GeoRender_SubmitMaterial(s16 format, Mtx *matrix) {
     if (D_800949A0 != 0 && !(D_801261A4 & 2) && D_801261B0.level > 0) {
-        func_8003D7B8(format);
+        GeoRender_SetTextureMode(format);
         GeoRender_SelectMaterialSlot(GeoRender_NormalizeTextureFormat(format));
         D_801261A8 = 0;
         if (D_801263A8->unknown00 == 0) {

@@ -11,7 +11,7 @@
 #include "36220.h"
 
 s32 BinArchive_Open(s32, s32, s32, s32);
-extern void func_800049B8(s32);
+extern void BinArchive_Free(s32);
 void *BinArchive_GetFile(s32, s32);
 /* Opens ROM archive 2 (text) at boot and keeps its files 0x41 and 0 resident in D_80097124 and
  * D_80097128, so every later resource manager can reuse them as cached files. */
@@ -19,11 +19,11 @@ void ResourceManager_LoadBootText(void) {
     s32 sp1C;
     s32 temp_v0;
 
-    temp_v0 = BinArchive_Open(func_800356CC(2), 0, 2, 1);
+    temp_v0 = BinArchive_Open(RomTable_GetArchiveAddress(2), 0, 2, 1);
     sp1C = temp_v0;
     D_80097124 = (s32)BinArchive_GetFile(temp_v0, 0x41);
     D_80097128 = (s32)BinArchive_GetFile(sp1C, 0);
-    func_800049B8(sp1C);
+    BinArchive_Free(sp1C);
 }
 
 void func_8004C088(s32 arg0, s32 arg1) {
@@ -52,12 +52,12 @@ s32 ResourceManager_Init(u16 flags) {
         if ((state = (unk_D_80097120 *)main_pool_alloc(0x22C, 0)) != NULL) {
             main_pool_set_func((u8 *)state, 0, (s32)func_8004C088);
             if ((state->unk_00 = flags) & 1) {
-                state->unk_04 = BinArchive_Open(func_800356CC(1), 0, 1, 0);
+                state->unk_04 = BinArchive_Open(RomTable_GetArchiveAddress(1), 0, 1, 0);
             } else {
                 state->unk_04 = 0;
             }
             if (state->unk_00 & 2) {
-                state->unk_08 = BinArchive_Open(func_800356CC(2), 0, 1, 0);
+                state->unk_08 = BinArchive_Open(RomTable_GetArchiveAddress(2), 0, 1, 0);
                 ((unk_func_8004C3B0 *)state->unk_08)->unk_10[0x41].unk_08 = D_80097124;
                 ((unk_func_8004C3B0 *)state->unk_08)->unk_10[0].unk_08 = D_80097128;
             } else {
@@ -67,37 +67,37 @@ s32 ResourceManager_Init(u16 flags) {
                 state->unk_2C[i] = 0;
             }
             if (state->unk_00 & 4) {
-                state->unk_0C = BinArchive_Open(func_800356CC(8), 0, 1, 0);
+                state->unk_0C = BinArchive_Open(RomTable_GetArchiveAddress(8), 0, 1, 0);
             } else {
                 state->unk_0C = 0;
             }
             if (state->unk_00 & 8) {
-                state->unk_10 = BinArchive_Open(func_800356CC(4), 0, 1, 0);
-                state->unk_14 = BinArchive_Open(func_800356CC(0x11), 0, 1, 0);
-                state->unk_18 = BinArchive_Open(func_800356CC(0x12), 0, 1, 0);
+                state->unk_10 = BinArchive_Open(RomTable_GetArchiveAddress(4), 0, 1, 0);
+                state->unk_14 = BinArchive_Open(RomTable_GetArchiveAddress(0x11), 0, 1, 0);
+                state->unk_18 = BinArchive_Open(RomTable_GetArchiveAddress(0x12), 0, 1, 0);
             } else {
                 state->unk_10 = 0;
                 state->unk_14 = 0;
                 state->unk_18 = 0;
             }
             if (state->unk_00 & 0x100) {
-                state->unk_1C = BinArchive_Open(func_800356CC(3), 0, 1, 0);
+                state->unk_1C = BinArchive_Open(RomTable_GetArchiveAddress(3), 0, 1, 0);
             } else {
                 state->unk_1C = 0;
             }
             if (state->unk_00 & 0x10) {
-                state->unk_20 = BinArchive_Open(func_800356CC(0xD), 0, 1, 0);
+                state->unk_20 = BinArchive_Open(RomTable_GetArchiveAddress(0xD), 0, 1, 0);
             } else {
                 state->unk_20 = 0;
             }
             if (state->unk_00 & 0x20) {
-                state->unk_24 = BinArchive_Open(func_800356CC(0xC), 0, 1, 1);
+                state->unk_24 = BinArchive_Open(RomTable_GetArchiveAddress(0xC), 0, 1, 1);
                 Fragment_Load(((((u32)&D_81000000 & 0x0FF00000) >> 20) - 0x10), &fragment26_ROM_START, &fragment27_ROM_START);
             } else {
                 state->unk_24 = 0;
             }
             if (state->unk_00 & 0x40) {
-                state->unk_28 = BinArchive_Open(func_800356CC(0xF), 0, 1, 0);
+                state->unk_28 = BinArchive_Open(RomTable_GetArchiveAddress(0xF), 0, 1, 0);
             } else {
                 state->unk_28 = 0;
             }
@@ -130,7 +130,10 @@ s32 func_8004C3B0(s32 arg0, s32 arg1) {
     return result;
 }
 
-s32 func_8004C3EC(s32 arg0, s32 arg1, s32 arg2) {
+/* Returns file `arg1` of archive `arg0`: the cached copy when one exists and `arg2` is nonzero, else a
+ * new BinArchive_GetFile load whose pool free callback (func_8004C3A4) clears the cache slot at
+ * `arg0` + 0x18 + `arg1` * 0x10. */
+s32 ResourceManager_LoadFile(s32 arg0, s32 arg1, s32 arg2) {
     s32 result;
     result = func_8004C3B0(arg0, arg1);
     if (result == 0 || arg2 == 0) {
@@ -143,7 +146,9 @@ s32 func_8004C3EC(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 extern s32 func_8004C3B0(s32, s32);
-s32 func_8004C468(s32 arg0, s32 arg1) {
+/* Frees the cached copy of file `arg1` of archive `arg0` with main_pool_try_free. Returns 1 if one was
+ * cached, else 0. */
+s32 ResourceManager_FreeFile(s32 arg0, s32 arg1) {
     s32 result;
     s32 value;
     result = 0;
@@ -157,15 +162,18 @@ s32 func_8004C468(s32 arg0, s32 arg1) {
 
 extern s32 D_80097120; s32 func_8004C4A4(void) { return D_80097120; }
 
-extern s32 D_80097120; extern s32 func_8004C3EC(s32,s32,s32); s32 func_8004C4B0(s32 value){s32 result=0; unk_D_80097120 *ptr=(unk_D_80097120 *)D_80097120; if(ptr!=NULL&&ptr->unk_08!=0&&func_8004C3EC(ptr->unk_08,value,1)!=0)result=1; return result;}
+extern s32 D_80097120; extern s32 ResourceManager_LoadFile(s32,s32,s32); s32 func_8004C4B0(s32 value){s32 result=0; unk_D_80097120 *ptr=(unk_D_80097120 *)D_80097120; if(ptr!=NULL&&ptr->unk_08!=0&&ResourceManager_LoadFile(ptr->unk_08,value,1)!=0)result=1; return result;}
 
-extern s32 D_80097120; extern s32 func_8004C468(s32,s32); s32 func_8004C504(s32 value){s32 result=0; unk_D_80097120 *ptr=(unk_D_80097120 *)D_80097120; if(ptr!=NULL&&ptr->unk_08!=0)result=func_8004C468(ptr->unk_08,value); return result;}
+extern s32 D_80097120; extern s32 ResourceManager_FreeFile(s32,s32); s32 func_8004C504(s32 value){s32 result=0; unk_D_80097120 *ptr=(unk_D_80097120 *)D_80097120; if(ptr!=NULL&&ptr->unk_08!=0)result=ResourceManager_FreeFile(ptr->unk_08,value); return result;}
 
 extern s32 D_80097120; s32 func_8004C54C(s32 index,s32 value){s32 result=0; unk_D_80097120 *ptr=(unk_D_80097120 *)D_80097120; if(ptr!=NULL&&ptr->unk_08!=0&&index>=0xA&&index<0x80){ptr->unk_2C[index]=value; result=1;} return result;}
 
 extern s32 D_80097120; s32 func_8004C594(s32 index,s32 value){s32 result=0; unk_D_80097120 *ptr=(unk_D_80097120 *)D_80097120; if(ptr!=NULL&&ptr->unk_08!=0&&index>0&&index<10&&value>=0){ptr->unk_2C[index]=value; result=1;} return result;}
 
-void func_8004C5E0(s8* output, s32 capacity, s8* input) {
+/* Copies string `input` into `output` (at most `capacity` - 1 chars) expanding "#NN" codes: 1-9 print
+ * resource manager variable +0x2C[NN] with "%d" (set by func_8004C594), 10-127 insert the string it
+ * points to (func_8004C54C). */
+void Text_ExpandVariables(s8* output, s32 capacity, s8* input) {
     s8* number;
     s8* start;
     s8* cursor;
@@ -221,7 +229,10 @@ void func_8004C5E0(s8* output, s32 capacity, s8* input) {
 }
 
 // A text file: a big-endian count, then that many big-endian offsets of the strings from the file start
-void* func_8004C7A0(void* destination, s32 capacity, s32 archiveId, s32 entryId) {
+/* Returns entry `entryId` of text file `archiveId` (0x41 and 0 from the boot cache, others from the
+ * resource manager's text archive). With `destination` set, expands it there with Text_ExpandVariables
+ * and returns `destination`. Backs Text_GetString and Text_FormatString. */
+void* Text_LookupString(void* destination, s32 capacity, s32 archiveId, s32 entryId) {
     void* result = NULL;
     unk_func_8004C7A0* table;
     u8* text;
@@ -246,26 +257,26 @@ void* func_8004C7A0(void* destination, s32 capacity, s32 archiveId, s32 entryId)
                 result = text;
             } else {
                 result = destination;
-                func_8004C5E0(destination, capacity, (s8*)text);
+                Text_ExpandVariables(destination, capacity, (s8*)text);
             }
         }
     }
     return result;
 }
 
-extern void *func_8004C7A0(void *, s32, s32, s32);
+extern void *Text_LookupString(void *, s32, s32, s32);
 /* Returns string arg1 of text table arg0 of the text archive. */
 void *Text_GetString(s32 arg0, s32 arg1) {
-    return func_8004C7A0(NULL, 0, arg0, arg1);
+    return Text_LookupString(NULL, 0, arg0, arg1);
 }
 
 /* Copies string arg3 of text table arg2 into buffer arg0 (arg1 bytes), substituting the
  * resource manager's #n numbers and strings. */
 void *Text_FormatString(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    return func_8004C7A0(arg0, arg1, arg2, arg3);
+    return Text_LookupString(arg0, arg1, arg2, arg3);
 }
 
-extern s32 func_8004C3EC(s32 arg0, s32 arg1, s32 arg2);
+extern s32 ResourceManager_LoadFile(s32 arg0, s32 arg1, s32 arg2);
 #ifdef CC_CHECK
 // Loads texture file arg0 and masks its entry offsets to 20 bits (the top bits hold flags)
 s32 ResourceManager_LoadTextureFile(u16 arg0) {
@@ -281,7 +292,7 @@ s32 arg0;
     result = 0;
     if (D_80097120 != 0) {
         sp18 = 0;
-        value = (unk_func_8004C7A0 *)func_8004C3EC(((unk_D_80097120 *)D_80097120)->unk_04, arg0, 1);
+        value = (unk_func_8004C7A0 *)ResourceManager_LoadFile(((unk_D_80097120 *)D_80097120)->unk_04, arg0, 1);
         result = sp18;
         if (value != NULL) {
             i = 0;
@@ -305,7 +316,7 @@ s32 func_8004C948(s32 arg0) {
     if (D_80097120 != 0) {
         temp_a0 = ((unk_D_80097120 *)D_80097120)->unk_04;
         if (temp_a0 != 0) {
-            var_v1 = func_8004C468(temp_a0, arg0);
+            var_v1 = ResourceManager_FreeFile(temp_a0, arg0);
         }
     }
     return var_v1;
@@ -502,7 +513,9 @@ s32 Texture_LoadBlock(u8 *arg0) {
 }
 
 extern void Gfx_LoadMultiBlock(u8 *, s32, s32, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_8004D27C(u8 *arg0, s32 arg1, s32 arg2) {
+/* Loads TextureRenderHeader texture `arg0` into TMEM address `arg1` for render tile `arg2` with
+ * Gfx_LoadMultiBlock (clamped, no mask). Returns 0 for NULL, else 1. */
+s32 Texture_LoadMultiBlock(u8 *arg0, s32 arg1, s32 arg2) {
     s32 sp54;
     sp54 = 0;
     if (arg0 != NULL) {
@@ -566,7 +579,10 @@ s32 func_8004D43C(s32 arg0, s32 arg1)
 }
 
 extern s16 D_8009712C[];
-void func_8004D488(s32 x, s32 y, u8* text) {
+/* Draws `text` at (`x`, `y`) with the image font selected by TextureFont_Begin: each glyph found by
+ * func_8004D43C is a fixed-width cell (D_8009712C[font]) plus the font spacing. Used by
+ * TextureFont_Printf. */
+void TextureFont_DrawString(s32 x, s32 y, u8* text) {
     s32 width = D_8009712C[D_80128080.index];
     u32 character = *text;
     u8* cursor = text + 1;
@@ -607,7 +623,7 @@ s32 func_8004D570(s32 arg0, s32 arg1, u8 *arg2) {
 }
 
 extern s32 _Printf(void* (*)(void*, const void*, s32), void*, const char*, va_list);
-extern void func_8004D488(s32, s32, u8*);
+extern void TextureFont_DrawString(s32, s32, u8*);
 /* Draws printf-style text with the image font selected by TextureFont_Begin;
  * alignment 1 centers it on x, 2 right-aligns it. */
 void TextureFont_Printf(s32 x, s32 y, s32 alignment, const char* format, ...) {
@@ -628,20 +644,25 @@ void TextureFont_Printf(s32 x, s32 y, s32 alignment, const char* format, ...) {
                 x -= func_8004D570(D_80128080.index, D_80128080.spacing, (u8*)text);
                 break;
             }
-            func_8004D488(x, y, (u8*)text);
+            TextureFont_DrawString(x, y, (u8*)text);
         }
     }
 }
 
-extern s32 func_8004C3EC(s32, s32, s32);
+extern s32 ResourceManager_LoadFile(s32, s32, s32);
 /* Loads (and caches) file arg0 of the image archive (ROM archive 8), or returns 0. */
-s32 ResourceManager_LoadImage(s32 value) { s32 result = 0; unk_D_80097120 *ptr = (unk_D_80097120 *)D_80097120; if (ptr != NULL && ptr->unk_0C != 0) result = func_8004C3EC(ptr->unk_0C, value, 1); return result; }
+s32 ResourceManager_LoadImage(s32 value) { s32 result = 0; unk_D_80097120 *ptr = (unk_D_80097120 *)D_80097120; if (ptr != NULL && ptr->unk_0C != 0) result = ResourceManager_LoadFile(ptr->unk_0C, value, 1); return result; }
 
-extern s32 func_8004C468(s32, s32);
-s32 func_8004D6D8(s32 value) { s32 result = 0; unk_D_80097120 *ptr = (unk_D_80097120 *)D_80097120; if (ptr != NULL && ptr->unk_0C != 0) result = func_8004C468(ptr->unk_0C, value); return result; }
+extern s32 ResourceManager_FreeFile(s32, s32);
+/* Frees cached file `value` of the image archive (resource manager +0x0C, ROM archive 8); counterpart
+ * of ResourceManager_LoadImage. Returns 1 if it was cached. */
+s32 ResourceManager_FreeImage(s32 value) { s32 result = 0; unk_D_80097120 *ptr = (unk_D_80097120 *)D_80097120; if (ptr != NULL && ptr->unk_0C != 0) result = ResourceManager_FreeFile(ptr->unk_0C, value); return result; }
 
 extern void Dma_WriteChunks(u8*, u8*, u8*, s32);
-u8* func_8004D720(u8* destination, s32 id, s32 alternate, s32 variant) {
+/* DMAs the 40x40 RGBA16 menu icon of id `id` (1-0x117) into `destination` from ROM archive 4, or archive
+ * 0x11 when `alternate` is set (shiny); id 0xEB takes entry `variant` of archive 0x12. Returns
+ * `destination`, or NULL. Called by Icon_LoadForPokemon. */
+u8* Icon_LoadImage(u8* destination, s32 id, s32 alternate, s32 variant) {
     u8* result = NULL;
     unk_func_8004C3B0* normalArchive = (unk_func_8004C3B0*)((unk_D_80097120 *)D_80097120)->unk_10;
     unk_func_8004C3B0* alternateArchive = (unk_func_8004C3B0*)((unk_D_80097120 *)D_80097120)->unk_14;
@@ -713,7 +734,7 @@ u8* Icon_LoadForPokemon(u8* destination, s32 id, u8* mon) {
     work.variant = 0;
     if (D_80097120 != 0) {
         if (mon == NULL) {
-            result = func_8004D720(destination, id, 0, 0);
+            result = Icon_LoadImage(destination, id, 0, 0);
         } else {
             work.color.tint = Model_ComputeNicknameColorVariant(mon);
             work.mode = 0;
@@ -734,7 +755,7 @@ u8* Icon_LoadForPokemon(u8* destination, s32 id, u8* mon) {
             }
             selected = &work;
             record = mon;
-            result = func_8004D720(destination, func_80064728(record), selected->mode == 1, selected->variant);
+            result = Icon_LoadImage(destination, func_80064728(record), selected->mode == 1, selected->variant);
             if (result != NULL && selected->color.tint.raw != 0) {
                 PokeIcon_AdjustImageColors((u16*)destination, 0x640, selected->color.tint);
             }
@@ -857,7 +878,7 @@ s32 UiScript_Load(s32 arg0) {
     if (D_80097120 != 0) {
         temp_a0 = ((unk_D_80097120 *)D_80097120)->unk_1C;
         if (temp_a0 != 0) {
-            var_v1 = func_8004C3EC(temp_a0, arg0, 1);
+            var_v1 = ResourceManager_LoadFile(temp_a0, arg0, 1);
         }
     }
     return var_v1;
@@ -871,7 +892,7 @@ s32 func_8004DCB4(s32 arg0) {
     if (D_80097120 != 0) {
         temp_a0 = ((unk_D_80097120 *)D_80097120)->unk_1C;
         if (temp_a0 != 0) {
-            var_v1 = func_8004C468(temp_a0, arg0);
+            var_v1 = ResourceManager_FreeFile(temp_a0, arg0);
         }
     }
     return var_v1;
@@ -890,7 +911,7 @@ s32 func_8004DD1C(s32 arg0) {
     if (D_80097120 != 0) {
         temp_a0 = ((unk_D_80097120 *)D_80097120)->unk_20;
         if (temp_a0 != 0) {
-            var_v1 = func_8004C3EC(temp_a0, arg0, 1);
+            var_v1 = ResourceManager_LoadFile(temp_a0, arg0, 1);
         }
     }
     return var_v1;
@@ -904,7 +925,7 @@ s32 func_8004DD64(s32 arg0) {
     if (D_80097120 != 0) {
         temp_a0 = ((unk_D_80097120 *)D_80097120)->unk_20;
         if (temp_a0 != 0) {
-            var_v1 = func_8004C468(temp_a0, arg0);
+            var_v1 = ResourceManager_FreeFile(temp_a0, arg0);
         }
     }
     return var_v1;
@@ -912,7 +933,9 @@ s32 func_8004DD64(s32 arg0) {
 
 s32 func_8004C3B0(s32, s32);
 
-s32 func_8004DDAC(s32 arg0) {
+/* Returns cached file `arg0` of ROM archive 0xD (resource manager +0x20) without loading it, or 0.
+ * UiImageNode_DrawTiled draws it; func_8004DD1C loads these files for tiled image commands. */
+s32 ResourceManager_GetCachedTiledImage(s32 arg0) {
     s32 temp_a0;
     s32 var_v1;
 
@@ -936,7 +959,7 @@ s32 ModelLibrary_Load(s32 arg0) {
     if (D_80097120 != 0) {
         temp_a0 = ((unk_D_80097120 *)D_80097120)->unk_24;
         if (temp_a0 != 0) {
-            var_v1 = func_8004C3EC(temp_a0, arg0, 0);
+            var_v1 = ResourceManager_LoadFile(temp_a0, arg0, 0);
         }
     }
     return var_v1;
@@ -975,7 +998,9 @@ s32 func_8004DE84(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-void func_8004DEF8(s32 arg0) {
+/* Returns layout 0 of model library file `arg0` through func_8004DE84 (declared void here; the value
+ * stays in v0 and func_80071984 stores it). */
+void ModelLibrary_GetFirstLayout(s32 arg0) {
     func_8004DE84(arg0, 0);
 }
 
@@ -1011,7 +1036,9 @@ u8* ModelLibrary_BuildModel(s32 pool, s32 id, s32 index) {
 
 typedef ColorAdjustment Func8004DFECArg;
 extern void *ModelLibrary_BuildTintedModel(s32 arg0, s32 arg1, s32 arg2, Func8004DFECArg arg3);
-void *func_8004DFEC(s32 arg0, s32 arg1, Func8004DFECArg arg2) {
+/* Builds layout 0 of model library file `arg1` in pool `arg0` with color adjustment `arg2` through
+ * ModelLibrary_BuildTintedModel. Used by the mini-game scene setups for per-player tinted models. */
+void *ModelLibrary_BuildFirstTintedModel(s32 arg0, s32 arg1, Func8004DFECArg arg2) {
     return ModelLibrary_BuildTintedModel(arg0, arg1, 0, arg2);
 }
 

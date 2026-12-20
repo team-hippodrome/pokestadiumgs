@@ -1316,7 +1316,7 @@ void func_84153E28(void *arg0, u8 arg1) {
     u8 roll;
 
     selected_move = *(u8 *)((u8 *)arg0 + arg1 + 6);
-    roll = func_80062F2C(selected_move);
+    roll = Move_GetEffectChance(selected_move);
     if (selected_move == 0)
         return;
     if (func_84154B24() == arg1) {
