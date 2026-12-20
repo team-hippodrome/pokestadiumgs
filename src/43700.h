@@ -68,27 +68,27 @@ s32 func_80042B00(s32 arg0, s32 arg1);
 void func_80042B14(u8 *arg0);
 void func_80042B20(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4);
 void func_80042BB0(u16 *arg0);
-void func_80042BC0(u8 *arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4);
+void ModelPreview_BuildScene(u8 *arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4);
 ModelPreviewState * ModelPreview_Create(void *resource, s32 width, s32 height);
 s32 func_80042D54(u8 *arg0, u16 arg1);
 s32 func_80042D74(u8 *arg0, s32 arg1);
 void ModelPreview_RefreshSelection(void *state);
 s32 ModelPreview_SetSelection(u8 *root, s32 from_record, s32 value, s32 load);
-void func_80042F94(void* arg0, void* arg1);
-s32 func_80042FBC(void *state, s32 species);
+void ModelPreview_SetPokemon(void* arg0, void* arg1);
+s32 ModelPreview_SetSpecies(void *state, s32 species);
 void func_80042FE4(void* arg0, void* arg1);
 s32 ModelPreview_TryCopySelection(PreviewSelectionView *dest, PreviewSelectionView *source);
 s32 func_80043064(u8 *arg0);
 void ModelPreview_ApplyEditControls(ModelPreviewState *state);
 s32 func_80043444(u8 *arg0);
 void ModelPreview_UpdateAutoRotation(u8 *state);
-s32 func_80043678(u8 *arg0);
+s32 ModelPreview_Render(u8 *arg0);
 void func_800436CC(s32 value);
 s32 func_800436E8(void);
 
 
 s32 func_8004335C(s32 arg0, u8 *arg1);
-void func_80043500(u8 *arg0);
-void func_800435D4(u8 *arg0);
+void ModelPreview_Update(u8 *arg0);
+void ModelPreview_ClearImage(u8 *arg0);
 
 #endif // _43700_H_

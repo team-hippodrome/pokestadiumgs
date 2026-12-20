@@ -547,7 +547,7 @@ void func_88801554(void) {
     const char *str;
 
     str = Text_GetString(38, 43);
-    DS32(0xC) = func_80043678(DS32(8));
+    DS32(0xC) = ModelPreview_Render(DS32(8));
     func_800088DC();
     gSPDisplayList(D_800D0510++, D_80094E38);
     if (DU8(0x10) == 0) {
@@ -904,7 +904,7 @@ void func_88802DCC(s32 mode, u8 *pokemon, void (*open)(void), void (*draw)(void)
     char suffix[8];
     const char *text;
     u8 kind;
-    func_80042F94(*(void **)(D_88804050 + 8), pokemon);
+    ModelPreview_SetPokemon(*(void **)(D_88804050 + 8), pokemon);
     if (mode == 3) {
         Color_SetRGB((Color88800DC0 *)(D_88804050 + 0x34A), 230, 255, 240);
         *(s32 *)(D_88804050 + 0x350) = 1;

@@ -21,7 +21,7 @@ void func_88300020(s32 arg0, s32 arg1) { func_8004300C(arg0); func_88600020(arg1
 extern u16 D_88308DF8[];
 extern void func_88001D0C(void *);
 extern void func_88307FB0(void *);
-extern s32 func_80042FBC(void *, s32);
+extern s32 ModelPreview_SetSpecies(void *, s32);
 extern void func_88600C38(u16, s32);
 void func_88300054(s16 arg0, u8 arg1, u8 arg2) {
     s32 previous;
@@ -46,7 +46,7 @@ void func_88300054(s16 arg0, u8 arg1, u8 arg2) {
     func_88307FB0(D_8860189C);
     D_88308DF8[0] = *((u16 **)(u32)D_88601898)[*(s16 *)(D_8860189C + 8)];
     func_8004B7A4(D_88308DF8[0]);
-    func_80042FBC(D_88308DE8, D_88308DF8[0]);
+    ModelPreview_SetSpecies(D_88308DE8, D_88308DF8[0]);
     func_8004B7A4(D_88308DF8[0]);
     D_88308DFA = D_88308DF8[0];
     func_8004B7A4(D_88308DF8[0]);
@@ -64,13 +64,13 @@ void func_88300054(s16 arg0, u8 arg1, u8 arg2) {
 }
 
 extern s32 func_886000F0(u16);
-extern s32 func_80042FBC(void *, s32);
+extern s32 ModelPreview_SetSpecies(void *, s32);
 
 extern u16 D_88308DF8[];
 void func_88300230(u16 species) {
     if (func_886000F0(species) != 0) {
         if (species != D_88308DF8[0]) {
-            if (func_80042FBC(D_88308DF0, species) != 0) {
+            if (ModelPreview_SetSpecies(D_88308DF0, species) != 0) {
                 D_88308DF8[0] = species;
             }
         }
@@ -667,7 +667,7 @@ extern s32 D_88308968;
 extern s32 func_8830609C(void);
 extern void func_800088DC();
 extern s32 func_80043064(void *);
-extern s32 func_80043678(void *);
+extern s32 ModelPreview_Render(void *);
 extern void func_886013BC(s32, s32);
 extern void func_88005390();
 extern s32 func_8800005C(void);
@@ -750,13 +750,13 @@ void func_88301C00(s32 arg0) {
             if (func_886000F0(D_88308DFA) == 1) {
                 D_886017AC = 0;
             }
-            D_88308DF4 = func_80043678(D_88308DF0);
+            D_88308DF4 = ModelPreview_Render(D_88308DF0);
             if (func_886000F0(D_88308DFA) == 1) {
                 D_886017AC = t2; func_886013BC(D_88308DF0, 1);
             }
             break;
         case 1:
-            D_88308DEC = func_80043678(D_88308DE8);
+            D_88308DEC = ModelPreview_Render(D_88308DE8);
             if (func_886000F0(D_88308DFA) == 1) {
                 func_88005390(1, *(s16 *)(4 + D_88308DE8), *(s16 *)(6 + D_88308DE8));
             }
@@ -1509,7 +1509,7 @@ void func_883051E4(s32 arg0, s32 arg1) {
     func_80042D74(D_88308DF0, &func_886014D8);
     func_80042D74(D_88308DE8, &func_88005714);
     if (arg0 == 0) {
-        func_80042FBC(D_88308DF0, (s32) *D_88308DF8);
+        ModelPreview_SetSpecies(D_88308DF0, (s32) *D_88308DF8);
         M2C_FIELD(M2C_FIELD(D_88308DF0, void **, 0x1C), s32 *, 0x4C) = 0;
     } else {
         func_80042FE4(D_88308DE8, *D_88308DF8);

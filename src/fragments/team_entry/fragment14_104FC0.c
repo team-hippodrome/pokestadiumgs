@@ -794,11 +794,11 @@ void func_8130F270(u8 *arg0) {
     }
 }
 
-// FAKE: func_80042F94 is void at its definition (src/43700.c); an int return reserves v0
+// FAKE: ModelPreview_SetPokemon is void at its definition (src/43700.c); an int return reserves v0
 // across this call, and the countdown local read from arg0+0x70 then takes v1.
 // Declaring the real void return gives diff score 35.
-extern s32 func_80042F94();
-extern s32 func_80043678(u8 *arg0);
+extern s32 ModelPreview_SetPokemon();
+extern s32 ModelPreview_Render(u8 *arg0);
 
 
 void func_8130F2C4(u8 *arg0, u8 *arg1) {
@@ -856,7 +856,7 @@ void func_8130F2C4(u8 *arg0, u8 *arg1) {
     if (timer != 0) {
         *(s32 *)(arg0 + 0x70) -= 1;
         if (*(s32 *)(arg0 + 0x70) == 0) {
-            func_80042F94(*(void **)(arg0 + 0x68), *(void **)(arg0 + 0x6C));
+            ModelPreview_SetPokemon(*(void **)(arg0 + 0x68), *(void **)(arg0 + 0x6C));
         }
         timer = *(s32 *)(arg0 + 0x70);
     }
@@ -869,7 +869,7 @@ void func_8130F2C4(u8 *arg0, u8 *arg1) {
             case 7:
                 if (*(u8 **)(arg0 + 0x68) != NULL) {
                     ModelAnim_SetSpeed(*(u8 **)(*(u8 **)(arg0 + 0x68) + 0x1C), func_816092FC() * 32768.0f);
-                    *(s32 *)(arg0 + 0x60) = func_80043678(*(u8 **)(arg0 + 0x68));
+                    *(s32 *)(arg0 + 0x60) = ModelPreview_Render(*(u8 **)(arg0 + 0x68));
                 }
                 break;
         }

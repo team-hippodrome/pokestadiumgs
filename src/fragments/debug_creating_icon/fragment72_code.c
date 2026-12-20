@@ -26,7 +26,7 @@ static Fragment72State sState;
 
 extern void *ModelPreview_Create();
 extern s32 func_80042D54(u8 *arg0, u16 arg1);
-extern s32 func_80042FBC(void *state, s32 species);
+extern s32 ModelPreview_SetSpecies(void *state, s32 species);
 
 // D_8F4020C0 is the base of an unnamed struct: an s16 at +0x2 and the
 // ModelPreview pointer at +0xC whose u16 flags the three masks below clear.
@@ -81,7 +81,7 @@ void func_8F400020(void) {
     if (*(s16 *)state != 1) {
         *(*(u16 **)(state + 0xC)) &= 0xFFFB;
     }
-    func_80042FBC(*(u16 **)(state + 0xC), *((s16 *)(state + 2)));
+    ModelPreview_SetSpecies(*(u16 **)(state + 0xC), *((s16 *)(state + 2)));
     D_8F4020E8 = 0;
 }
 
@@ -95,7 +95,7 @@ void func_8F400198(void) {
 }
 
 
-extern s32 func_80042FBC(void *, s32);
+extern s32 ModelPreview_SetSpecies(void *, s32);
 extern s32 func_8004B7E0(s32, void *);
 extern f32 func_8004B888(s32);
 extern s32 func_8004BA34(s32);
@@ -184,7 +184,7 @@ void func_8F4001CC(void)
     }
       if (species != (*ptr))
     {
-      func_80042FBC(D_8F4020CC, *ptr);
+      ModelPreview_SetSpecies(D_8F4020CC, *ptr);
       return;
     }
       break;
@@ -887,7 +887,7 @@ s32 func_8F401C30(s32 arg0) {
 
 /* mkdraft:func_8F401D88 begin */
 extern s32 func_80043064();
-extern s32 func_80043678(s32 arg0);
+extern s32 ModelPreview_Render(s32 arg0);
 extern s32 func_8004B7E0(s32, void *);
 extern f32 func_8004B888(s32);
 extern s32 func_8004BA34(s32);
@@ -926,7 +926,7 @@ void func_8F401D88(void) {
                     ModelAnim_SetFrame(*(u8 **)(*pcc + 0x1C), (s16)func_8004BA34(*pc2));
                 }
             }
-            *pd8 = func_80043678(*pcc);
+            *pd8 = ModelPreview_Render(*pcc);
         }
         func_8F401918(var_s0);
         var_s0 = func_8F401C30(var_s0);

@@ -50,7 +50,9 @@ void func_80042BB0(u16 *arg0) {
 
 extern void GeoCamera_SetViewport(void *, s16, s16, s16, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
-void func_80042BC0(u8 *arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4) {
+/* Builds the preview's scene from geo layout D_80094C64 in its own pool and
+ * sets the camera viewport and a 30 degree perspective. */
+void ModelPreview_BuildScene(u8 *arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4) {
     s32 temp;
 
     temp = MainPool_AllocState(main_pool_get_available(), 0);
@@ -80,7 +82,7 @@ ModelPreviewState *ModelPreview_Create(void *resource, s32 width, s32 height) {
         state->image = (GfxImage *)func_800071A4(0, 2, width, height, 0);
         state->depth = func_800071A4(0, 2, width, height, 1);
         GfxImage_AttachDepthBuffer((u8 *)state->image, state->depth);
-        func_80042BC0((u8 *)state, 0, 0, width, height);
+        ModelPreview_BuildScene((u8 *)state, 0, 0, width, height);
         func_80042B14(state->selection);
     }
     return state;
@@ -155,13 +157,15 @@ s32 ModelPreview_SetSelection(u8 *root, s32 from_record, s32 value, s32 load) {
     return result;
 }
 
-void func_80042F94(void* arg0, void* arg1) {
+/* Shows the Pokemon in party record `arg1` (species, form and shiny DVs),
+ * loading its model. */
+void ModelPreview_SetPokemon(void* arg0, void* arg1) {
     ModelPreview_SetSelection(arg0, 1, arg1, 1);
 }
 
 // Return the model-selection load status consumed by the preview browser.
 //@src/fragments/32/fragment32_1B1330.c
-s32 func_80042FBC(void *state, s32 species) {
+s32 ModelPreview_SetSpecies(void *state, s32 species) {
     return ModelPreview_SetSelection(state, 0, species, 1);
 }
 
@@ -317,7 +321,10 @@ void ModelPreview_UpdateAutoRotation(u8 *state) {
 
 extern s32 func_8004335C();
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-void func_80043500(u8 *arg0) {
+/* Per-frame update: applies the edit controls when enabled, handles stick
+ * rotation (flag 2) and resumes auto rotation (flag 4) 120 frames after the
+ * last input, then applies the preview scale to the model. */
+void ModelPreview_Update(u8 *arg0) {
     s32 result;
     u16 flags;
     s16 countdown;
@@ -350,7 +357,9 @@ void func_80043500(u8 *arg0) {
 }
 
 extern void GfxImage_ClearDepthRectangle();
-void func_800435D4(u8 *arg0) {
+/* Clears the preview image to its clear color, or draws the preview's
+ * background callback and clears only the depth buffer. */
+void ModelPreview_ClearImage(u8 *arg0) {
     ModelPreviewState *state = (ModelPreviewState *)arg0;
     void (*callback)();
     callback = (void (*)())state->callback;
@@ -364,14 +373,16 @@ void func_800435D4(u8 *arg0) {
     }
 }
 
-extern void func_80043500();
-extern void func_800435D4();
-s32 func_80043678(u8 *arg0) {
+extern void ModelPreview_Update();
+extern void ModelPreview_ClearImage();
+/* Updates the preview, renders its scene into the preview image and returns
+ * the image's pixels. */
+s32 ModelPreview_Render(u8 *arg0) {
     ModelPreviewState *state = (ModelPreviewState *)arg0;
 
-    func_80043500(state);
+    ModelPreview_Update(state);
     GfxImage_SetRenderTarget(&D_800D0510, state->image);
-    func_800435D4(state);
+    ModelPreview_ClearImage(state);
     GeoRender_AdvanceFrameCounter();
     Geo_RenderRootNode((u8 *)state->layout);
     return (s32)state->image->img_p;

@@ -74,7 +74,7 @@ void func_8F000098(void) {
 
 /*
  * Draws the scrolling background: the 128x128 RGBA16 image at D_8F000928 (set each frame from
- * func_80043678 in func_8F00068C) is loaded as eight 128x16 bands of 4 KiB each, and every band
+ * ModelPreview_Render in func_8F00068C) is loaded as eight 128x16 bands of 4 KiB each, and every band
  * is drawn in a 5x5 grid of rectangles spaced 128 pixels apart. D_8F000918 is the horizontal
  * texture offset in texels (+1 per frame, wraps at 128); D_8F00091C is the vertical screen
  * offset (-1 per frame, reset to 0 below -127).
@@ -186,7 +186,7 @@ void func_8F00068C(void) {
         remaining = D_8F00092C;
         if (remaining == 0) {
             D_8F00092C = 150;
-            func_80042FBC(D_8F000924, D_8F000910);
+            ModelPreview_SetSpecies(D_8F000924, D_8F000910);
             if (++D_8F000910 >= 252) {
                 D_8F000910 = 0;
             }
@@ -197,7 +197,7 @@ void func_8F00068C(void) {
         if (func_80043064(D_8F000924)) {
             *(F68SavedVector*)(*(u8**)((u8*)D_8F000924 + 0x1C) + 0x1E) = saved;
         }
-        D_8F000928 = func_80043678(D_8F000924);
+        D_8F000928 = ModelPreview_Render(D_8F000924);
         func_8F0004EC();
         state = func_8F000524(state);
     } while (state != 3);

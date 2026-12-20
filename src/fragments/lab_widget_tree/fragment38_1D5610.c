@@ -321,7 +321,7 @@ extern void func_88902BE0(u8 *, u8);
 
 extern s32 func_8003F2C4(void *, void *, s32);
 
-extern void func_80042F94(void *, void *);
+extern void ModelPreview_SetPokemon(void *, void *);
 
 void func_88900F54(void) {
     enum { ready_status = 1 };
@@ -388,7 +388,7 @@ void func_88900F54(void) {
                 }
             }
             while (func_8000204C() == 0) {}
-            func_80042F94(*(u8 * *)(((u8 *)D_88904190) + 96), *(u8 * *)(((u8 *)D_88904190) + 104));
+            ModelPreview_SetPokemon(*(u8 * *)(((u8 *)D_88904190) + 96), *(u8 * *)(((u8 *)D_88904190) + 104));
 
             func_8003F2C4(*(void **)((*(u8 **)(((u8 *)D_88904190) + 96)) + 20), *(void **)((*(u8 **)(((u8 *)D_88904190) + 96)) + 28), *(s8 *)(((u8 *)D_88904190) + 309));
             *(s32 *)(*(u8 **)(*(u8 * *)(((u8 *)D_88904190) + 96) + 28) + 76) = 0;
@@ -522,7 +522,7 @@ void func_88900F54(void) {
 
 
 
-extern s32 func_80043678(u8 *);
+extern s32 ModelPreview_Render(u8 *);
 extern void func_800088DC(void);
 extern void func_88002C2C(s32, s32, s32);
 extern s32 Texture_GetWidth(u8 *);
@@ -551,7 +551,7 @@ void func_88901A24(void) {
             flag = 1;
         }
     }
-    *(s32 *)(((u8 *)D_88904190) + 0x64) = func_80043678(*(u8 **)(((u8 *)D_88904190) + 0x60));
+    *(s32 *)(((u8 *)D_88904190) + 0x64) = ModelPreview_Render(*(u8 **)(((u8 *)D_88904190) + 0x60));
     func_800088DC();
     GW(0xDE000000, (u32)D_80094E38);
     Texture_LoadBlock(D_8800ECC4);
@@ -756,13 +756,13 @@ void func_88902624(s32 mode, u8 *pokemon, s8 level) {
     }
 }
 
-extern void func_80042F94(void *, void *);
+extern void ModelPreview_SetPokemon(void *, void *);
 extern u8 D_880068C0[];
 extern void func_88005048(void);
 
 u8 LabPC_OpenEvolutionView(s32 kind, u8 *pokemon, s8 slot, s32 context,
                          s32 *cb2, s32 *cb3, void (*done)(void), u8 delay) {
-    func_80042F94(D_88904190->unk_60, pokemon);
+    ModelPreview_SetPokemon(D_88904190->unk_60, pokemon);
     Audio_InitializeBufferMemory(D_880068C0);
     if (kind == 0) {
         D_88904190->unk_12D = -26;

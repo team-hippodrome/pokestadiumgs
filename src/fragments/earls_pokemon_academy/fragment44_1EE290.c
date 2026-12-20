@@ -945,7 +945,7 @@ s32 func_8AF01D7C(s32 arg0)
 
 M2C_UNK StageFade_StartFromOpaque(M2C_UNK);         /* extern */
 M2C_UNK StageLoader_RunFrames(M2C_UNK);                     /* extern */
-s32 func_80043678(s32);                             /* extern */
+s32 ModelPreview_Render(s32);                             /* extern */
 M2C_UNK func_8AC0080C(M2C_UNK);                     /* extern */
 void func_8AF0007C(s32);                         /* extern */
 s32 func_8AF01D7C(s32);                             /* extern */
@@ -979,7 +979,7 @@ void func_8AF01EAC(void) {
         func_8AF0007C(var_s1);
         func_8AF01750();
         if (D_8AF2BAC8 == 1) {
-            D_8AF2BA8C = func_80043678(D_8AF2BA84);
+            D_8AF2BA8C = ModelPreview_Render(D_8AF2BA84);
             D_8AF2BAC8 = 2;
         }
         func_8AF01910();

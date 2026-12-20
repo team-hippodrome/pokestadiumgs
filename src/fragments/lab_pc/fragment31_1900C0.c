@@ -123,7 +123,7 @@ void func_8821CE40(s32 arg0) {
         *(u16 *)D_882347E0 &= 0xFFFB;
         *(u16 *)D_882347E0 &= 0xFFFD;
         func_80042D54(D_882347E0, 0);
-        func_80042FBC(D_882347E0, 0xAC);
+        ModelPreview_SetSpecies(D_882347E0, 0xAC);
         tv = *(s32 *)(*(u8 **)(D_882347E0 + 0x18) + 0xC);
         func_800371B4(tv + 0xB4, tv + 0xA8, 0x449C4000, 0x71C, 0);
         func_8003F2C4(D_80128C64, *(s32 *)(D_882347E0 + 0x1C), 7);
@@ -159,7 +159,7 @@ void func_8821D3FC(void) {
             ModelAnim_SetFrame(anim, 0);
         }
         *(f32 *)(D_882347E0 + 0x10) = func_8004B888(0xAC) * (f32)*(s8 *)(D_88234564 + 0x20) / (f32)D_8800EF18;
-        D_882347E4 = func_80043678(D_882347E0);
+        D_882347E4 = ModelPreview_Render(D_882347E0);
     }
     func_800088DC();
     switch (D_88234560) {

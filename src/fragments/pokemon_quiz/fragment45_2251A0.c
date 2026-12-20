@@ -31,7 +31,7 @@ void func_8AB00020(void) {
     } while (i != 10);
 }
 
-// RGBA16 preview image address returned by func_80043678.
+// RGBA16 preview image address returned by ModelPreview_Render.
 //@src/43700.c
 extern void _bzero(void *, s32);
 void func_8AB00084(void) {
@@ -739,7 +739,7 @@ void TextPreview_InitializeModel(s16 species) {
     D_8AB16790 = PokeIcon_AllocLoadContext(1);
     D_8AB1678C = ModelPreview_Create(D_8AB16790, 80, 80);
     func_80042D54((u8 *)D_8AB1678C, 0);
-    func_80042FBC(D_8AB1678C, species);
+    ModelPreview_SetSpecies(D_8AB1678C, species);
     *(u16 *)D_8AB1678C |= 0x100;
     *(u16 *)D_8AB1678C &= ~2;
     *(u16 *)D_8AB1678C &= ~4;
@@ -747,7 +747,7 @@ void TextPreview_InitializeModel(s16 species) {
 }
 
 void func_8AB01F80(s16 arg0) {
-    func_80042FBC(D_8AB1678C, arg0 + 1);
+    ModelPreview_SetSpecies(D_8AB1678C, arg0 + 1);
     D_8AB126A0 = 1;
 }
 
@@ -2036,7 +2036,7 @@ void TextInterface_RunMainLoop(void) {
         previous_state = D_8AB14188;
         D_8AB14188 = func_8AB051AC(D_8AB14188);
         if (D_8AB126A0 == 1) {
-            D_8AB16794 = func_80043678(D_8AB1678C);
+            D_8AB16794 = ModelPreview_Render(D_8AB1678C);
             D_8AB126A0 = 2;
         }
         func_8AB04EE8(previous_state);

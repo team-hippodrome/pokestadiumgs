@@ -263,7 +263,7 @@ void func_82700604(void) {
     func_80042D54((u8 *)D_827031C4, 0);
     D_827031C4->flags &= ~2;
     D_827031C4->flags &= ~4;
-    func_80042FBC(D_827031C4, 178);
+    ModelPreview_SetSpecies(D_827031C4, 178);
     D_827031C4->scale *= D_827032F0;
     camera = (Fragment22Camera *)((Fragment22GraphNode *)D_827031C4->layout)->camera;
 
@@ -305,7 +305,7 @@ extern void BgStage_DrawFrame(void);
 extern void func_82702F70(void);
 extern void BgStage_AdvanceFrame(void);
 void func_82700924(void) {
-    D_827031C8 = func_80043678(D_827031C4);
+    D_827031C8 = ModelPreview_Render(D_827031C4);
     BgStage_DrawFrame();
     func_82700788();
     Geo_RenderRootNode(D_82703358);

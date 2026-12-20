@@ -428,7 +428,7 @@ void func_8AF0ACDC(void) {
     D_8AF2BA84 = ModelPreview_Create(D_8AF2BA88, 0x60, 0x70);
     func_8004E308((s32)D_8AF2D3CC, func_8AF0A850, 0);
     func_80042D74(D_8AF2BA84, func_8AF0A800);
-    func_80042FBC(D_8AF2BA84, id);
+    ModelPreview_SetSpecies(D_8AF2BA84, id);
     *D_8AF2BA84 |= 0x100;
     *D_8AF2BA84 &= ~2;
     *D_8AF2BA84 &= 0xFFFB;

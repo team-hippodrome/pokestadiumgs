@@ -16,7 +16,7 @@ extern void _bzero(void *, s32);
 extern s16 func_8002263C(void);
 extern u8 *ModelPreview_Create(s32, s32, s32);
 extern void func_80042D54(u8 *, s32);
-extern void func_80042FBC(u8 *, s32);
+extern void ModelPreview_SetSpecies(u8 *, s32);
 extern void func_800371B4(u8 *, u8 *, f32, s32, s32);
 extern f32 D_8F500990[];
 void func_8F500020(void) {
@@ -50,7 +50,7 @@ void func_8F500020(void) {
     D_8F5009A0.unk_1C = 0;
     *(u16 *)D_8F5009A0.unk_18 &= 0xFFFD;
     *(u16 *)D_8F5009A0.unk_18 &= 0xFFFB;
-    func_80042FBC(D_8F5009A0.unk_18, 0xAC);
+    ModelPreview_SetSpecies(D_8F5009A0.unk_18, 0xAC);
     *(f32 *)(D_8F5009A0.unk_18 + 0x10) *= D_8F500990[0];
     if (*(u8 **)(*(u8 **)(D_8F5009A0.unk_18 + 0x18) + 0xC)) {} // FAKE: moves the camera pointer from v0 to v1.
     p = *(u8 **)(*(u8 **)(D_8F5009A0.unk_18 + 0x18) + 0xC);
@@ -118,7 +118,7 @@ f32 D_8F500990[4] = { 0.6f, 0.0f, 0.0f, 0.0f };
 
 extern s32 ModelAnim_IsFinished(void*);
 extern void ModelAnim_SetResourceAnimation(void*, void*, s32);
-extern s32 func_80043678(void*);
+extern s32 ModelPreview_Render(void*);
 extern void BgStage_DrawFrame(void);
 extern void Ui_DrawAnimatedTextureMarker(s16, s16);
 extern void BgStage_AdvanceFrame(void);
@@ -140,7 +140,7 @@ void func_8F500414(void) {
         ModelAnim_SetResourceAnimation(D_8F5009B4, node, -1);
         ModelAnim_SetResourceAnimation(D_8F5009B4, node, *animation);
     }
-    D_8F5009BC = func_80043678(D_8F5009B8);
+    D_8F5009BC = ModelPreview_Render(D_8F5009B8);
     BgStage_DrawFrame();
     Gfx_DrawScreenBackground(D_8F5009A0);
     func_8F5002F4();
