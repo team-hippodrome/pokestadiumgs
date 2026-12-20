@@ -57,7 +57,7 @@ void func_8F500020(void) {
     func_800371B4(p + 0xB4, p + 0xA8, 1250.0f, 0x71C, 0);
 }
 
-extern void func_8004972C(s32, s32, s32, s32);
+extern void Font_SetEnvColor(s32, s32, s32, s32);
 extern s32 func_8004C594(s32, s32);
 s16 D_8F500980[2] = { 0x28, 0x29 };
 void func_8F500130(void) {
@@ -72,7 +72,7 @@ void func_8F500130(void) {
     selected = &D_8F5009A8;
     Font_SetActive(16, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(0, 0, 255, 255);
+    Font_SetEnvColor(0, 0, 255, 255);
     Font_SetPrimColor(255, 255, 255, 255);
     Font_PrintfAligned(320, 120, 1, Text_GetString(0x42, 9));
     Font_DisableTwoCycleTexturing();
@@ -80,21 +80,21 @@ void func_8F500130(void) {
     func_8004C594(3, D_8F5009AC);
     for (i = 0, item = D_8F500980, y = 190; i < 2; i++, item++) {
         if (i == *selected) {
-            func_8004972C(255, 255, 0, 255);
+            Font_SetEnvColor(255, 255, 0, 255);
         } else {
-            func_8004972C(255, 255, 255, 255);
+            Font_SetEnvColor(255, 255, 255, 255);
         }
         Font_Printf(160, y, Text_FormatString(buffer, 64, 0x42, *item));
         y += 24;
     }
     Font_SetActive(8, 0);
-    func_8004972C(255, 255, 255, 255);
+    Font_SetEnvColor(255, 255, 255, 255);
     selected = &D_8F5009AA;
     func_8004C594(3, *selected);
     Font_SetLineHeight(22);
     footerEntry = *selected != 0 ? 0x2A : 0x2B;
     Font_PrintfAligned(320, 280, 3, Text_FormatString(buffer, 64, 0x42, footerEntry));
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 void func_8F5002F4(void) {

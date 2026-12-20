@@ -51,7 +51,7 @@ void func_8822AB28(void) {
     Font_SetActive(4, 1);
     Font_DrawString(D_8800687C, 178, 157, Text_GetString(37, 72), 1);
     Font_DrawString(D_8800687C, 182, 189, (const char *)(u32)D_882348E0 + 4, 1);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 extern s32 func_88004804(s32, s32, s16, s16, s32, s32, s32, s32, s32,
                          void (*)(void), void (*)(void), void (*)(void),

@@ -5,7 +5,7 @@
 
 
 /* Function prototypes */
-u8 * FlagGroup_GetWordPtr(u16 arg0);
+u8 * FlagGroup_GetHalfwordPtr(u16 arg0);
 s32 func_8006D268(u16 arg0);
 
 #endif // _6DDA0_H_

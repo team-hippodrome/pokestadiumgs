@@ -63,7 +63,7 @@ void func_80071D98(u8 *arg0, s32 arg1) {
 /* mkdraft:func_80071DD8 begin */
 
 /*
- * Loops over indices 0-0xFF, calling SpeciesModel_GetName(i + 1) and BitArray_Test(arg0, i). The loop body keeps only these calls
+ * Loops over indices 0-0xFF, calling Species_GetName(i + 1) and BitArray_Test(arg0, i). The loop body keeps only these calls
  * and empty if statements marked FAKE. No caller found in code or data statically.
  */
 void func_80071DD8(s32 arg0) {
@@ -73,7 +73,7 @@ void func_80071DD8(s32 arg0) {
 
     bit = 0;
     for (i = 0; i != 0x100; i++) {
-        name = SpeciesModel_GetName(i + 1);
+        name = Species_GetName(i + 1);
         if (bit == name) {
         }
         bit = BitArray_Test(arg0, i);
@@ -85,11 +85,10 @@ void func_80071DD8(s32 arg0) {
 }
 /* mkdraft:func_80071DD8 end */
 
-
-/* Converts one compact Pokemon record (species, level, moves, item, stat
- * experience, DVs, nickname) into a party record, deriving its experience from
- * its level. */
-void Party_FromRentalRecord(u8 *dst, u8 *src) {
+/* Converts one compact ROM Pokemon record (species, level, moves, item, stat experience, DVs, nickname)
+ * into a 0x58-byte Pokemon, deriving its experience from its level. Used for COM trainers, Battle Now
+ * teams and rentals; the caller sets the rental flag itself. */
+void Pokemon_FromPresetRecord(u8 *dst, u8 *src) {
     char *name;
     s32 shift;
     s32 i;
@@ -120,7 +119,7 @@ void Party_FromRentalRecord(u8 *dst, u8 *src) {
     ((unk_func_80071E48_arg0 *)dst)->unk_30 = Pokemon_CalculateStat(4, ((unk_func_80071E48_arg0 *)dst)->unk_00, ((unk_func_80071E48_arg0 *)dst)->unk_14, ((unk_func_80071E48_arg0 *)dst)->unk_1D, ((unk_func_80071E48_arg0 *)dst)->unk_16);
     ((unk_func_80071E48_arg0 *)dst)->unk_32 = Pokemon_CalculateStat(5, ((unk_func_80071E48_arg0 *)dst)->unk_00, ((unk_func_80071E48_arg0 *)dst)->unk_14, ((unk_func_80071E48_arg0 *)dst)->unk_1D, ((unk_func_80071E48_arg0 *)dst)->unk_16);
 
-    name = (char *)SpeciesModel_GetName(((unk_func_80071E48_arg0 *)dst)->unk_00);
+    name = (char *)Species_GetName(((unk_func_80071E48_arg0 *)dst)->unk_00);
     HAL_Strcpy((s8 *)((unk_func_80071E48_arg0 *)dst)->unk_34, (s8 *)name);
 
     for (i = 0; i < 4; i++) {

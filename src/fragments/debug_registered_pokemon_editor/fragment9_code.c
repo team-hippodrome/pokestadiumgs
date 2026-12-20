@@ -358,7 +358,7 @@ void func_8FB009C0(void *arg0) {
             row += 15;
             y += 1;
         } while (row < last);
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         n = 0;
     } while (0);
     p = (u8 *)arg0;
@@ -579,7 +579,7 @@ void func_8FB011DC(void *arg0, void *arg1) {
     Font_ResetDrawState();
     Font_SetActive(4,0);
     for (i = 0; i < *(u16 *)((u8 *)arg0 + 12); i++) {
-        func_8004972C(255,255,255,255);
+        Font_SetEnvColor(255,255,255,255);
         if (**(u16 **)((u8 *)arg1 + 68) != 1 && **(u16 **)((u8 *)arg1 + 68) != 4 && *(s16 *)((u8 *)arg0 + 10) + i == 0) {
             Font_DrawString(D_8FB03DF0,*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2),D_8FB03A4C,1);
         } else {
@@ -592,10 +592,10 @@ void func_8FB011DC(void *arg0, void *arg1) {
                 break;
             case 7:
                 value = Species_GetByNameRank(*(s16 *)((u8 *)arg0 + 10) + i);
-                func_8004972C(255,255,255,255);
+                Font_SetEnvColor(255,255,255,255);
                 y = i * 20;
                 Font_PrintfAligned(*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,2,D_8FB03A54,value);
-                Font_DrawString(D_8FB03DF0,*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,SpeciesModel_GetName(value),1);
+                Font_DrawString(D_8FB03DF0,*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,Species_GetName(value),1);
                 break;
             case 9:
             case 10:
@@ -603,12 +603,12 @@ void func_8FB011DC(void *arg0, void *arg1) {
             case 12:
                 pick = Move_GetByNameRank(*(s16 *)((u8 *)arg0 + 10) + i);
                 if (Pokemon_IsMoveLegal(mon[0],pick,mon[29])) {
-                    func_8004972C(255,255,255,255);
+                    Font_SetEnvColor(255,255,255,255);
                     key = pick;
                 } else {
                     key = pick;
-                    if (Pokemon_IsMoveLegal(mon[0],key,100)) func_8004972C(255,255,100,255);
-                    else func_8004972C(255,100,100,255);
+                    if (Pokemon_IsMoveLegal(mon[0],key,100)) Font_SetEnvColor(255,255,100,255);
+                    else Font_SetEnvColor(255,100,100,255);
                 }
                 y = i * 20;
                 Font_PrintfAligned(*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,2,D_8FB03A5C,pick);
@@ -623,7 +623,7 @@ void func_8FB011DC(void *arg0, void *arg1) {
             }
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_8FB00020(*(u16 *)((u8 *)arg0 + 0),(*(s16 *)((u8 *)arg0 + 8) - *(s16 *)((u8 *)arg0 + 10)) * 20 + *(u16 *)((u8 *)arg0 + 2) + 16,*(u16 *)((u8 *)arg0 + 4));
 }
 s32 func_8FB01634(void *arg0_, void *arg1_) {
@@ -888,7 +888,7 @@ void func_8FB01EC4(void *arg0) {
             var_s1 -= 1;
         } while (var_s0 >= 0);
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_8FB00020(state->x + ((state->count - state->offset) * 0x14), state->y + 0x12, 0x14);
 }
 
@@ -916,7 +916,7 @@ void func_8FB01FCC(void *arg0) {
             var_s2 -= 1;
         } while (var_s0 >= 0);
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_8FB00020(state->x + ((state->count - state->offset) * 0x14), state->y + 0x12, 0x14);
 }
 
@@ -1275,9 +1275,9 @@ void func_8FB02A10(void *arg0, s32 arg1) {
     team = (u8 *)&((unk_func_8FB02108 *)arg0)->rows[*(s32 *)((u8 *)arg0 + 0x38)];
     mon = ((unk_func_8FB02108_row *)team)->entries[*(s32 *)((u8 *)arg0 + 0x3C)];
     if (sel) {
-        func_8004972C(0xFF, 0xFF, 0, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
     } else {
-        func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     }
     ent = D_8FB034A0 + arg1 * 0x24;
     switch (*(u16 *)ent) {
@@ -1292,7 +1292,7 @@ void func_8FB02A10(void *arg0, s32 arg1) {
             Font_PrintfAligned(*(u16 *)(ent + 4), *(u16 *)(ent + 6), 2, D_8FB03A70, ent + 0x12);
             if (mon[0] != 0) {
                 v = mon[0];
-                name = SpeciesModel_GetName(v);
+                name = Species_GetName(v);
                 Font_Printf(*(u16 *)(ent + 4), *(u16 *)(ent + 6), D_8FB03A74, name,
                               (Pokemon_GetPokerusState(mon[0x20]) == 1) ? D_8FB03A7C
                               : (Pokemon_GetPokerusState(mon[0x20]) == 2) ? D_8FB03A80 : (const char *)D_8FB03A84);
@@ -1312,14 +1312,14 @@ void func_8FB02A10(void *arg0, s32 arg1) {
             if (((Mon8FB *)mon)->moves[*(u16 *)ent - 9] != 0) {
                 key = ((Mon8FB *)mon)->moves[*(u16 *)ent - 9];
                 if (Pokemon_IsMoveLegal(mon[0], key, mon[0x1D])) {
-                    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+                    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
                 } else if (Pokemon_IsMoveLegal(mon[0], key, 100)) {
-                    func_8004972C(0xFF, 0xFF, 100, 0xFF);
+                    Font_SetEnvColor(0xFF, 0xFF, 100, 0xFF);
                 } else {
-                    func_8004972C(0xFF, 100, 100, 0xFF);
+                    Font_SetEnvColor(0xFF, 100, 100, 0xFF);
                 }
                 Font_Printf(*(u16 *)(ent + 4), *(u16 *)(ent + 6), Move_GetName(key));
-                func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+                Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
             }
             break;
         case 13:
@@ -1438,7 +1438,7 @@ void func_8FB031E0(void *arg0) {
         var_s0 += 1;
     } while (var_s0 != var_s1);
     Font_PrintfAligned(0x64, 0x46, 1, *(s32 *)((u8 *)arg0 + (state->index << 2)));
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     if (*(s32 *)((u8 *)arg0 + 0x40) == 1) {
         func_8FB03164(arg0);
     }

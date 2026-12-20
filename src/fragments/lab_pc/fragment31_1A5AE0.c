@@ -67,7 +67,7 @@ void LabPC_DrawFieldSwapLabels(void) {
             *(s32 *)(*(u8 **)motion->entries[0] + 12) = *(s32 *)(*(u8 **)motion->entries[1] + 12);
         }
     }
-    func_8004972C(255, 255, 255, alpha);
+    Font_SetEnvColor(255, 255, 255, alpha);
     for (i = 0; i != 2; i++) {
         if (motion->rows[i] != -1) {
             field = motion->entries[i][9];

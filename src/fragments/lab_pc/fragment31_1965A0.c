@@ -324,10 +324,10 @@ void func_88223850(void) {
     for (i = 0, y = 0x110; i < 2; i++, y += 0x24) {
         Font_DrawAlignedText(0xE7, y, 1, Text_GetString(0x25, i + 0x32));
         if (func_8821B7C0() == 0) {
-            func_8004972C(0xFF, 0xFF, 0xFF, 0x64);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0x64);
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     if (F(0x30, s32) != 0) {
         s16 v = F(0x34, s16);
         if (v >= 2) {

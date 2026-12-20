@@ -532,7 +532,7 @@ void UiTextNode_Draw(u8 *node, s32 x, s32 y) {
                 Font_SetActive(((unk_func_800501F0 *)node)->unk_24, 0);
                 Font_SetLineHeight(((unk_func_800501F0 *)node)->unk_26);
                 primary_color = &((unk_func_800501F0 *)node)->unk_28;
-                func_8004972C(primary_color->rgba[0], primary_color->rgba[1], primary_color->rgba[2], primary_color->rgba[3]);
+                Font_SetEnvColor(primary_color->rgba[0], primary_color->rgba[1], primary_color->rgba[2], primary_color->rgba[3]);
                 if (((unk_func_800501F0 *)node)->unk_28.packed != secondary_color->packed) {
                     two_colors = 1;
                     Font_EnableTwoCycleTexturing();
@@ -543,7 +543,7 @@ void UiTextNode_Draw(u8 *node, s32 x, s32 y) {
                 if (two_colors) {
                     Font_DisableTwoCycleTexturing();
                 }
-                Font_DrawQueuedItems();
+                Font_EndDraw();
             }
         }
     }
@@ -758,7 +758,7 @@ u8 *GbTower_LoadPartyIcons(void) {
     allocated = (u8 *)main_pool_alloc(19200, 0);
     result = NULL;
     if (allocated != NULL) {
-        port = GbTower_GetPort();
+        port = GbSave_GetActivePort();
         _bzero(allocated, 19200);
         if (port != -1) {
             main_pool_push_state(0x6769636E);

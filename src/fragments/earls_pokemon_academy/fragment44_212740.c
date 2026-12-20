@@ -82,9 +82,9 @@ extern Flags_8AF24A7C *D_8AF3A62C;
 extern Flags_8AF24A7C *D_8AF3A630;
 extern Flags_8AF24A7C *D_8AF3A634;
 extern Flags_8AF24A7C *D_8AF3A638;
-extern u8 Save_GetAcademyClassMedal(s32);
+extern u8 Save_GetAcademySectionClearFlag(s32);
 // Clears bit 0 of every listed entry's flags, then sets it again for each entry whose
-// Save_GetAcademyClassMedal, func_80054794 bit or func_8AC004E0 check passes. Only the first six of
+// Save_GetAcademySectionClearFlag, func_80054794 bit or func_8AC004E0 check passes. Only the first six of
 // the nine D_8AF3A63C-D_8AF3A65C words are reset to 0 first.
 void func_8AF24628(void) {
     D_8AF3A464->flags &= ~1;
@@ -113,47 +113,47 @@ void func_8AF24628(void) {
     D_8AF3A64C = 0;
     D_8AF3A650 = 0;
 
-    if (Save_GetAcademyClassMedal(0) == 1) {
+    if (Save_GetAcademySectionClearFlag(0) == 1) {
         D_8AF3A61C->flags |= 1;
         D_8AF3A63C = 1;
     }
 
-    if (Save_GetAcademyClassMedal(1) == 1) {
+    if (Save_GetAcademySectionClearFlag(1) == 1) {
         D_8AF3A624->flags |= 1;
         D_8AF3A640 = 1;
     }
 
-    if (Save_GetAcademyClassMedal(2) == 1) {
+    if (Save_GetAcademySectionClearFlag(2) == 1) {
         D_8AF3A62C->flags |= 1;
         D_8AF3A644 = 1;
     }
 
-    if (Save_GetAcademyClassMedal(3) == 1) {
+    if (Save_GetAcademySectionClearFlag(3) == 1) {
         D_8AF3A618->flags |= 1;
         D_8AF3A648 = 1;
     }
 
-    if (Save_GetAcademyClassMedal(4) == 1) {
+    if (Save_GetAcademySectionClearFlag(4) == 1) {
         D_8AF3A620->flags |= 1;
         D_8AF3A64C = 1;
     }
 
-    if (Save_GetAcademyClassMedal(5) == 1) {
+    if (Save_GetAcademySectionClearFlag(5) == 1) {
         D_8AF3A628->flags |= 1;
         D_8AF3A650 = 1;
     }
 
-    if (Save_GetAcademyClassMedal(6) == 1) {
+    if (Save_GetAcademySectionClearFlag(6) == 1) {
         D_8AF3A630->flags |= 1;
         D_8AF3A654 = 1;
     }
 
-    if (Save_GetAcademyClassMedal(7) == 1) {
+    if (Save_GetAcademySectionClearFlag(7) == 1) {
         D_8AF3A634->flags |= 1;
         D_8AF3A658 = 1;
     }
 
-    if (Save_GetAcademyClassMedal(8) == 1) {
+    if (Save_GetAcademySectionClearFlag(8) == 1) {
         D_8AF3A638->flags |= 1;
         D_8AF3A65C = 1;
     }

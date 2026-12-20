@@ -529,11 +529,11 @@ u16 Pokemon_GetDisplaySpecies(u8 *mon) {
     return result;
 }
 
-/* Returns the name of species `arg0` (SpeciesModel_GetName, text file 0), or the empty string D_800A5160.
+/* Returns the name of species `arg0` (Species_GetName, text file 0), or the empty string D_800A5160.
  * Callers compare it with a nickname to detect an unnamed Pokemon. */
 s32 Pokemon_GetSpeciesName(u8 arg0) {
     void *v;
-    v = SpeciesModel_GetName(arg0);
+    v = Species_GetName(arg0);
     if (v) {
         return (s32)v;
     }

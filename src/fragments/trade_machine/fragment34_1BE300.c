@@ -745,7 +745,7 @@ void func_88501AE8(void) {
         Font_SetActive(8, 1);
         Font_DrawString(D_8800687C, STB(0xA) * 273 + 88, 43, &D_8850D678[base->id * 20 + 6], 1);
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     if (STH(0x56) == 0) {
         func_880009A8(*(s32 *)(*(u8 **)(ST + 4) + 0x2C), STH(0xC) * 87 + 59, STH(0xE) * 66 + 115, 86, 65, 0, 0);
     }

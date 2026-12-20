@@ -31,18 +31,18 @@ void func_8250483C(void) {
     temp_s4 = D_825087F0;
     Font_ResetDrawState();
     Font_SetActive(8, 0);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     var_s0 = 0;
     do {
         if (var_s0 != *(s16 *)((u8 *)temp_s4 + 0xC)) {
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         } else {
-            func_8004972C(0xFF, 0xFF, 0, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
         }
         Font_Printf(((var_s0 / 11) * 0xA0) + 0x64, ((var_s0 % 11) * 0x14) + 0x64, Text_GetString(0x31, var_s0 + 0x10));
         var_s0++;
     } while (var_s0 != 0x14);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 void func_8250498C(void) {
@@ -535,27 +535,27 @@ void func_8250610C(Fragment21PoolNode *arg0) {
     if (arg0->unk_2C == arg0->unk_5A) {
         alpha = 0xFF;
     }
-    func_8004972C(0xFF, 0xFF, 0xFF, alpha);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, alpha);
     tx = x + p->x0 + (arg0->width - p->x0) / 2;
     Font_PrintfAligned(tx, y + p->y0, 1, Text_FormatString(buf, 0x80, arg0->unk_2A, arg0->unk_2C));
     rem = 0xFF - alpha;
     if (rem > 0) {
-        func_8004972C(0xFF, 0xFF, 0xFF, rem);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, rem);
         Font_PrintfAligned(tx, y + p->y0, 1, Text_FormatString(buf, 0x80, arg0->unk_58, arg0->unk_5A));
     }
     alpha = arg0->opacity;
     if (arg0->unk_2E == arg0->unk_5C) {
         alpha = 0xFF;
     }
-    func_8004972C(0xFF, 0xFF, 0xFF, alpha);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, alpha);
     tx = x + p->x1 + (arg0->width - p->x1) / 2;
     Font_PrintfAligned(tx, y + p->y1, 1, Text_GetString(0x2A, arg0->unk_2E));
     rem = 0xFF - alpha;
     if (rem > 0) {
-        func_8004972C(0xFF, 0xFF, 0xFF, rem);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, rem);
         Font_PrintfAligned(tx, y + p->y1, 1, Text_GetString(0x2A, arg0->unk_5C));
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 void func_825064A4(Fragment21PoolNode *arg0) {
@@ -600,12 +600,12 @@ void func_825064A4(Fragment21PoolNode *arg0) {
     if (arg0->unk_2C == arg0->unk_5A) {
         alpha = 0xFF;
     }
-    func_8004972C(0xFF, 0xFF, 0xFF, alpha);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, alpha);
     tx = x + arg0->width / 2;
     Font_PrintfAligned(tx, y + D_8250902A, 1, Text_FormatString(buf, 0x80, arg0->unk_2A, arg0->unk_2C));
     rem = 0xFF - alpha;
     if (rem > 0) {
-        func_8004972C(0xFF, 0xFF, 0xFF, rem);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, rem);
         tx = x + p->x0 + (arg0->width - p->x0) / 2;
         Font_PrintfAligned(tx, y + p->y0, 1, Text_FormatString(buf, 0x80, arg0->unk_58, arg0->unk_5A));
     }
@@ -613,14 +613,14 @@ void func_825064A4(Fragment21PoolNode *arg0) {
     if (arg0->unk_2E == arg0->unk_5C) {
         alpha = 0xFF;
     }
-    func_8004972C(0xFF, 0xFF, 0xFF, alpha);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, alpha);
     rem = 0xFF - alpha;
     tx = x + p->x1 + (arg0->width - p->x1) / 2;
     if (rem > 0) {
-        func_8004972C(0xFF, 0xFF, 0xFF, rem);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, rem);
         Font_PrintfAligned(tx, y + p->y1, 1, Text_GetString(0x2A, arg0->unk_5C));
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 void func_8250684C(void) {

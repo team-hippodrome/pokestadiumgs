@@ -39,7 +39,7 @@ void LabPC_DrawCrossColumnListSwapEntries(void) {
             func_8820030C((u32 *)&motion->lists[0], (u32 *)&motion->lists[1]);
         }
     }
-    func_8004972C(255, 255, 255, alpha);
+    Font_SetEnvColor(255, 255, 255, alpha);
     for (i = 0; i != 2; i++) {
         x = i * 297 + 77;
         y = motion->rows[i] * 27 + 128;

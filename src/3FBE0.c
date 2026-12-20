@@ -101,10 +101,10 @@ s32 ModelAnim_SetResourceAnimation(SceneLoadContext *resource, S1_unk_D_86002F58
     } else if (animation < bank->transformCount) {
         if (channel->unk_04 != resource->loadedCurve || animation != channel->unk_00) {
             s32 format;
-            format = PokeIcon_GetAnimationBufferIndex((u8 *)bank);
+            format = SceneLoader_GetModelBufferIndex((u8 *)bank);
             if (format >= 0) {
-                PokeIcon_RequestAnimationLoad(resource, format, *(u16 *)bank, ((SceneAnimationTransfer *)bank->transformTracks)[animation].second);
-                PokeIcon_WaitAnimationLoad(resource);
+                SceneLoader_RequestAnimationLoad(resource, format, *(u16 *)bank, ((SceneAnimationTransfer *)bank->transformTracks)[animation].second);
+                SceneLoader_WaitAnimationLoad(resource);
             }
         }
         ModelAnim_BindTransformCurve(object, (s16)animation, resource->loadedCurve, 0x10000);
@@ -253,9 +253,9 @@ SizeResult Model_ComputeNicknameColorForSpecies(u8 *arg1, s32 arg2)
 }
 /* mkdraft:Model_ComputeNicknameColorForSpecies end */
 
-/* Zeroes background request `arg0` (0x10 bytes) and sets its load context to `arg1`.
- * Used with PokeIcon_RequestBackgroundForObject / PokeIcon_PollBackgroundForObject. */
-void PokeIcon_InitBackgroundRequest(SceneBackgroundRequest *arg0, SceneLoadContext *arg1) {
+/* Zeroes resource list request `arg0` (0x10 bytes) and sets its load context to `arg1`. The battle engine
+ * uses these requests to load move effect resources. */
+void SceneLoader_InitResourceListRequest(SceneBackgroundRequest *arg0, SceneLoadContext *arg1) {
     _bzero(arg0, 0x10);
     arg0->context = arg1;
 }
@@ -275,7 +275,7 @@ void func_8003F864(SceneBackgroundRequest *arg0) { arg0->flags = (u8)(arg0->flag
 
 void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
     if (!(request->flags & 0x40) && (request->flags & 0x80)) {
-        PokeIcon_RequestBackgroundLoad(request->context, request->source, request->background);
+        SceneLoader_RequestResourceListLoad(request->context, request->source, request->background);
         request->flags |= 0x40;
         request->flags &= ~0x10;
         if (request->flags & 0x20) {
@@ -286,10 +286,10 @@ void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
     }
 }
 
-/* When PokeIcon_PollBackgroundLoad reports the load finished, stores the context's
- * loadedBackground in request `arg0`, clears flags 0xE0 and sets 0x10. Stadium 1 twin of the same name. */
-void PokeIcon_PollBackgroundForObject(SceneBackgroundRequest *arg0) {
-    if (PokeIcon_PollBackgroundLoad(arg0->context)) {
+/* When SceneLoader_PollResourceListLoad reports the load finished, stores the loaded list in request
+ * `arg0`, clears its flags 0xE0 and sets 0x10. */
+void SceneLoader_PollResourceListRequest(SceneBackgroundRequest *arg0) {
+    if (SceneLoader_PollResourceListLoad(arg0->context)) {
         arg0->background = (s32)arg0->context->loadedBackground, arg0->flags = (arg0->flags & ~0xE0), arg0->flags |= 0x10;
     }
 }

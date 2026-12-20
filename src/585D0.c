@@ -570,10 +570,11 @@ s32 GbSave_InvalidateCrystalChecksum(s32 arg0) {
     return result;
 }
 
-/* Recomputes the main-save checksum of the cached save in port arg0 and writes only the checksum block back to the
- * cartridge (Gen 1: 0x3520; Gen 2: 0x2D00 and its 0x7F00 copy). Returns 1 on success.
- * Called by func_88506B2C in the Trade Machine (//@src/fragments/trade_machine/fragment34_1C3FA0.c) after a trade. */
-s32 GbSave_RewriteChecksum(s32 arg0) {
+/* Invalidates the main-save checksum of the Game Boy save in port arg0 by calling the generation's
+ * invalidate function (GbSave_InvalidateGen1Checksum, ...GoldSilver..., ...Crystal..., which XOR it).
+ * The Trade Machine calls it before it writes boxes and mail, and restores a valid checksum when it
+ * commits, so a power cut mid-trade leaves an invalid save. Stadium 1: GbSave_InvalidateMainDataChecksum. */
+s32 GbSave_InvalidateMainSaveChecksum(s32 arg0) {
     s32 result = 0;
     switch (func_8005D92C(arg0)) {
     case 1:
@@ -614,13 +615,15 @@ s32 GbSave_ReadGen1BoxBanks(s32 arg0) {
 
 extern s32 GbSave_ReadRtcTime(u8, u16 *, u8 *, u8 *, u8 *, u8);
 extern s32 GbPak_ReadCommand();
-/* Reads the 0x3E40-byte Gold/Silver/Crystal PC box area at SRAM 0x4000 into the port's box buffer. */
-s32 GbSave_ReadGen2BoxBank(s32 arg0) {
+
+/* Reads the 0x3E40-byte Gold/Silver/Crystal PC box area at SRAM 0x4000 (banks 2 and 3) into the port's
+ * box buffer. Returns 1 on success. */
+s32 GbSave_ReadGen2BoxBanks(s32 arg0) {
     return GbPak_ReadCommand(arg0, ((unk_D_801285D0 *)D_801285D4)[arg0].unk_00, 0x4000, 0x3E40) == 0;
 }
 
 /* Reads the PC box banks of the cartridge in port arg0, picking the Gen 1 (GbSave_ReadGen1BoxBanks) or Gen 2
- * (GbSave_ReadGen2BoxBank) layout from the detected version. Called by GbSave_LoadBoxData. */
+ * (GbSave_ReadGen2BoxBanks) layout from the detected version. Called by GbSave_LoadBoxData. */
 s32 GbSave_ReadBoxBanks(s32 arg0) {
     s32 result;
     result = 0x0;
@@ -634,7 +637,7 @@ s32 GbSave_ReadBoxBanks(s32 arg0) {
     case 5:
     case 6:
     case 7:
-        result = GbSave_ReadGen2BoxBank(arg0);
+        result = GbSave_ReadGen2BoxBanks(arg0);
         break;
     }
     return result;
@@ -1262,7 +1265,7 @@ void GbSave_CollectGsFeatureFlags(s32 port) {
     if (progress & 64) {
         *(u32 *)port_state |= 0x80000;
     }
-    flags = Save_GetOptionsField01();
+    flags = Save_GetAcademyItemFlags();
     item_count = GbSave_GetRecordCount(44, port, 0);
     item_index = 0;
     if (item_count > 0) {
@@ -1306,8 +1309,8 @@ void GbSave_CollectGsFeatureFlags(s32 port) {
             item_index++;
         } while (item_index < item_count);
     }
-    if (flags != Save_GetOptionsField01()) {
-        Save_SetOptionsField01(flags);
+    if (flags != Save_GetAcademyItemFlags()) {
+        Save_SetAcademyItemFlags(flags);
         Save_CommitTypedRecord(19, 0);
     }
 }
@@ -1380,7 +1383,7 @@ void GbSave_CollectCrystalFeatureFlags(s32 port) {
     if (progress_flags & 64) {
         *(u32 *)port_state |= 0x80000;
     }
-    ((u8 *)&item_and_features)[1] = Save_GetOptionsField01();
+    ((u8 *)&item_and_features)[1] = Save_GetAcademyItemFlags();
     item_count = GbSave_GetRecordCount(44, port, 0);
     item_index = 0;
     if (item_count > 0) {
@@ -1437,8 +1440,8 @@ void GbSave_CollectCrystalFeatureFlags(s32 port) {
         ((u8 *)&item_and_features)[1] |= 0x10;
     }
     GbSave_ReadAuxiliaryStatus((u8)port);
-    if (((u8 *)&item_and_features)[1] != Save_GetOptionsField01()) {
-        Save_SetOptionsField01(((u8 *)&item_and_features)[1]);
+    if (((u8 *)&item_and_features)[1] != Save_GetAcademyItemFlags()) {
+        Save_SetAcademyItemFlags(((u8 *)&item_and_features)[1]);
         Save_CommitTypedRecord(19, 0);
     }
 }
@@ -1641,8 +1644,8 @@ u8 *GbSave_GetGen2BoxBuffer(s32 index, s32 box) {
     return result;
 }
 
-extern s32 GbMail_IsMessageValid(void *);
-extern void GbText_DecodeName10(void *, void *);
+extern s32 GbText_IsValid(void *);
+extern void GbText_DecodeTrainerName10(void *, void *);
 /* Converts the 11-byte Game Boy name arg1 into arg0, or copies the fallback name arg2 if the
  * name is not valid text. */
 void GbSave_ImportName(u8 *arg0, const u8 *arg1, const u8 *arg2)
@@ -1651,8 +1654,8 @@ void GbSave_ImportName(u8 *arg0, const u8 *arg1, const u8 *arg2)
 
     _bcopy(arg1, (s32)buffer, 11);
     buffer[10] = 0x50;
-    if (GbMail_IsMessageValid(buffer) != 0) {
-        GbText_DecodeName10((void *)arg0, buffer);
+    if (GbText_IsValid(buffer) != 0) {
+        GbText_DecodeTrainerName10((void *)arg0, buffer);
     } else {
         HAL_Strcpy((s8 *)arg0, (s8 *)arg2);
     }
@@ -1671,7 +1674,7 @@ void GbSave_ReadGen1PartyPokemon(u8 *out, s32 port, s32 slot) {
     Pokemon_SanitizeImported(out, port, 1);
     row = ((GbSaveBoxName *)party)[slot];
     bcopy(row + 272, out + 76, 11);
-    row = SpeciesModel_GetName(out[0]);
+    row = Species_GetName(out[0]);
     GbSave_ImportName(out + 52, (((GbSaveBoxName *)party)[slot]) + 338, row);
     GbSave_ImportName(out + 64, (((GbSaveBoxName *)party)[slot]) + 272, ((GbSavePortView *)D_80128570)[port].trainer_name);
     out[30] = 0;
@@ -1693,7 +1696,7 @@ void GbSave_ReadGsPartyPokemon(u8 *out, s32 port, s32 slot) {
     Pokemon_SanitizeImported(out, port, 1);
     row = ((GbSaveBoxName *)party)[slot];
     bcopy(row + 296, out + 76, 11);
-    row = SpeciesModel_GetName(out[0]);
+    row = Species_GetName(out[0]);
     GbSave_ImportName(out + 52, (((GbSaveBoxName *)party)[slot]) + 362, row);
     GbSave_ImportName(out + 64, (((GbSaveBoxName *)party)[slot]) + 296, ((GbSavePortView *)D_80128570)[port].trainer_name);
     out[30] = 0;
@@ -1714,7 +1717,7 @@ void GbSave_ReadCrystalPartyPokemon(u8 *out, s32 port, s32 slot) {
     Pokemon_SanitizeImported(out, port, 1);
     row = ((GbSaveBoxName *)party)[slot];
     bcopy(row + 296, out + 76, 11);
-    row = SpeciesModel_GetName(out[0]);
+    row = Species_GetName(out[0]);
     GbSave_ImportName(out + 52, (((GbSaveBoxName *)party)[slot]) + 362, row);
     GbSave_ImportName(out + 64, (((GbSaveBoxName *)party)[slot]) + 296, D_80128570 + port * 112 + 82);
     out[30] = 0;
@@ -1819,7 +1822,7 @@ void GbSave_ReadGen1BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot) {
         GbMon_UnpackGen1Box(mon, base->pokemon[slot]);
         Pokemon_SanitizeImported(mon, port, 2);
         bcopy(base->trainer_names[slot], mon + 76, 11);
-        GbSave_ImportName(mon + 52, base->nicknames[slot], (u8 *)SpeciesModel_GetName(mon[0]));
+        GbSave_ImportName(mon + 52, base->nicknames[slot], (u8 *)Species_GetName(mon[0]));
         GbSave_ImportName(mon + 64, base->trainer_names[slot], ((GbSavePortView *)D_80128570)[port].trainer_name);
         mon[30] = 0;
         if (mon[0] == 25 && ((GbSavePortView *)D_80128570)[port].version == 4 &&
@@ -1841,7 +1844,7 @@ void GbSave_ReadGen2BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot) {
         GbMon_UnpackGen2Box(mon, base->pokemon[slot]);
         Pokemon_SanitizeImported(mon, port, 0);
         bcopy(base->trainer_names[slot], mon + 76, 11);
-        GbSave_ImportName(mon + 52, base->nicknames[slot], (u8 *)SpeciesModel_GetName(mon[0]));
+        GbSave_ImportName(mon + 52, base->nicknames[slot], (u8 *)Species_GetName(mon[0]));
         GbSave_ImportName(mon + 64, base->trainer_names[slot], D_80128570 + port * 112 + 0x52);
         mon[30] = 0;
         if (base->species[slot] == EGG) {
@@ -2238,7 +2241,7 @@ void GbSave_ReadMailboxMail(u8 *dest, s32 port, s32 entry) {
 
     bcopy((((u8 (*)[47])mail)[entry]) + 1069, name, 8);
     name[7] = 0x50;
-    if (GbMail_IsMessageValid(name) == 0) {
+    if (GbText_IsValid(name) == 0) {
         GbText_EncodeName(name, ((GbSavePortView *)D_80128570)[port].trainer_name);
         bcopy(name, (((u8 (*)[47])mail)[entry]) + 1069, 11);
     }
@@ -2246,9 +2249,10 @@ void GbSave_ReadMailboxMail(u8 *dest, s32 port, s32 entry) {
 }
 
 extern void GbMail_ExportRecord(s32, s32);
-/* Writes mail message `arg0` into mailbox backup slot `arg2` of port `arg1`
- * (0x2F-byte mail entries from SRAM 0x0A0C). */
-void GbSave_WriteMailboxBackupEntry(s32 arg0, s32 arg1, s32 arg2) {
+
+/* Writes mail message `arg0` into mailbox slot `arg2` of port `arg1` (0x2F-byte mail entries from SRAM
+ * 0x0A0C), the slot GbSave_ReadMailboxMail reads. */
+void GbSave_WriteMailboxMail(s32 arg0, s32 arg1, s32 arg2) {
     s32 offset = arg2 * 47;
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D8)[arg1].unk_00;
     GbMail_ExportRecord(v0 + offset + 0x40C, arg0);
@@ -2263,16 +2267,16 @@ void GbSave_ReadPartyMail(u8 *dest, s32 port, s32 entry) {
 
     bcopy((((u8 (*)[47])mail)[entry]) + 315, name, 8);
     name[7] = 0x50;
-    if (GbMail_IsMessageValid(name) == 0) {
+    if (GbText_IsValid(name) == 0) {
         GbText_EncodeName(name, ((GbSavePortView *)D_80128570)[port].trainer_name);
         bcopy(name, (((u8 (*)[47])mail)[entry]) + 315, 11);
     }
     GbMail_ImportRecord(dest, (((u8 (*)[47])mail)[entry]) + 282);
 }
 
-/* Writes mail message `arg0` into party-mail backup slot `arg2` of port `arg1`
- * (0x2F-byte mail entries from SRAM 0x071A). */
-void GbSave_WritePartyMailBackupEntry(s32 arg0, s32 arg1, s32 arg2) {
+/* Writes mail message `arg0` into party mail slot `arg2` of port `arg1` (0x2F-byte mail entries from
+ * SRAM 0x071A), the slot GbSave_ReadPartyMail reads. */
+void GbSave_WritePartyMail(s32 arg0, s32 arg1, s32 arg2) {
     s32 offset = arg2 * 47;
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D8)[arg1].unk_00;
     GbMail_ExportRecord(v0 + offset + 0x11A, arg0);
@@ -2883,10 +2887,10 @@ s32 GbSave_WriteRecord(s32 selector, s32 port, s32 box, s32 slot, s32 input) {
             GbSave_WriteInventoryPacket(input, port);
             break;
         case 36:
-            GbSave_WriteMailboxBackupEntry(input, port, slot);
+            GbSave_WriteMailboxMail(input, port, slot);
             break;
         case 37:
-            GbSave_WritePartyMailBackupEntry(input, port, slot);
+            GbSave_WritePartyMail(input, port, slot);
             break;
         case 38:
         case 39:
@@ -3054,9 +3058,10 @@ extern u8 *GbText_EncodeName(void *, void *);
 #else
 #define RETURN_NO_VALUE return
 #endif
-/* Copies the player name of the loaded save (SRAM 0x2598 in Red/Blue/Yellow, 0x200B + 9 in
- * Gold/Silver/Crystal) to `arg1` with GbText_EncodeName. */
-s32 GbSave_CopyPlayerName(s32 arg0, void *arg1) {
+/* Writes Stadium string `arg1` into the player name of the cached save of port `arg0`
+ * (GbText_EncodeName into save offset 0x18 for Red/Blue/Yellow, 0xB for Gold/Silver/Crystal).
+ * Setter counterpart of GbSave_GetPlayerName. Returns 0 when the port has no save loaded. */
+s32 GbSave_SetPlayerName(s32 arg0, void *arg1) {
     if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) == 0) {
         return 0;
     }

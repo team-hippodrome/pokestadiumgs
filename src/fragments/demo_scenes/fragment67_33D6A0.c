@@ -41,7 +41,7 @@ void func_82900C04(s32 arg0) {
 
 
 extern void func_80041FA0(s32, u16, Func80041FA0State);
-extern void PokeIcon_WaitFrameLoad(s32 arg0);
+extern void SceneLoader_WaitModelLoad(s32 arg0);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_8003F2C4(s32, s32, s32);
 
@@ -54,7 +54,7 @@ void func_82900C40(s32 arg0) {
     ModelRenderer_ClearDisplayObject(frame.temp);
     func_80041FA0(*(s32 *)((void *)arg0),
                  *(u16 *)((u8 *)D_82911C60 + (D_82918858 * 0x14)), frame.state);
-    PokeIcon_WaitFrameLoad(*(s32 *)((void *)arg0));
+    SceneLoader_WaitModelLoad(*(s32 *)((void *)arg0));
     Model_InitDisplayObject(frame.temp, 0,
                   *(s16 *)((u8 *)D_82911C60 + (D_82918858 * 0x14)),
                   *(s32 *)((u8 *)*(s32 **)((u8 *)*(s32 **)((u8 *)*(void **)(void *)arg0 + 0x38) + 8)));
@@ -346,7 +346,7 @@ extern void *Text_GetString(s32 arg0, s32 arg1);
 extern s32 Font_MeasureTextExtent(s32 font, s32 flags, const char *format, ...);
 extern void Font_ResetDrawState(void);
 extern void Font_SetActive(s32 a0, s32 a1);
-extern void Font_DrawQueuedItems(void);
+extern void Font_EndDraw(void);
 extern void Font_Printf(s32 arg0, s32 arg1, const char *arg2, ...);
 
 
@@ -368,7 +368,7 @@ void func_82901AE0(void) {
         Font_Printf(pos, 400, text);
         pos = pos + saved_width;
         Font_Printf(pos + 120, 400, text);
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         next_pos = (*scroll -= 2);
         if (-saved_width >= next_pos) {
             *scroll = *scroll + saved_width + 120;

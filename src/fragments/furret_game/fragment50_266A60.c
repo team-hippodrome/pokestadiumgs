@@ -282,7 +282,7 @@ s32 SceneCollision_TestBoundedPlaneHit(u8 *node, f32 *plane, f32 limit, f32 *fir
     return result;
 }
 
-extern void Audio_PlaySoundWithResource(u32, void *);
+extern void Audio_PlaySoundWithPan(u32, void *);
 void func_86200AD4(Candidate86200AD4Obj *arg0, Candidate86200AD4Obj1 *arg1, Vec3f *arg2, Vec3f *arg3, f32 arg4) {
     f32 temp_fv0;
     f32 temp_fv1;
@@ -296,7 +296,7 @@ void func_86200AD4(Candidate86200AD4Obj *arg0, Candidate86200AD4Obj1 *arg1, Vec3
     arg2->y = arg2->y + arg3->y * temp_fv1;
     arg2->z = arg2->z + arg3->z * temp_fv1;
     if (D_8620E198->unk_64 * 0.75f * 100.0f * arg1->q34 * 0.04f < arg4 && arg1->q48 > 55.0f) {
-        Audio_PlaySoundWithResource(0xBF03U, (u8 *)arg1 + 0x38);
+        Audio_PlaySoundWithPan(0xBF03U, (u8 *)arg1 + 0x38);
     }
 }
 

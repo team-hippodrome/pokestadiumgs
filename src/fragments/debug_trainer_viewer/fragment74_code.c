@@ -103,7 +103,7 @@ void func_8F60028C(void) {
     font = *mode == 1 ? 16 : 2;
     Font_SetActive(font, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(255, 255, 255, 255);
+    Font_SetEnvColor(255, 255, 255, 255);
     Font_SetPrimColor(0, 0, 255, 255);
     func_8F60009C(coordinates, 320, 40);
     Font_PrintfAligned(coordinates[0], coordinates[1], 1, Text_GetString(0x42, 10));
@@ -112,9 +112,9 @@ void func_8F60028C(void) {
     Font_SetActive(font, 0);
     for (i = 0, y = 70, label = D_8F600BC0; i < 3; i++, y += 22, label++) {
         if (i != D_8F600BF6) {
-            func_8004972C(255, 255, 255, 255);
+            Font_SetEnvColor(255, 255, 255, 255);
         } else {
-            func_8004972C(255, 255, 0, 255);
+            Font_SetEnvColor(255, 255, 0, 255);
         }
         func_8F60009C(coordinates, 320, y);
         Font_PrintfAligned(coordinates[0], coordinates[1], 2, Text_GetString(0x42, *label));
@@ -130,7 +130,7 @@ void func_8F60028C(void) {
             break;
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 void func_8F6004D4(void) {
@@ -170,7 +170,7 @@ void func_8F60051C(void) {
             state->unk_10[1] = state->unk_08[2];
             buf = (u8 *)main_pool_alloc(0x10, 1);
             if (buf != NULL) {
-                Dma_WriteChunks(buf, src, src + 0x10, 0);
+                Dma_ReadRomChunks(buf, src, src + 0x10, 0);
                 state->unk_10[3] = *(s32 *)buf;
                 main_pool_try_free((s32)buf);
             }

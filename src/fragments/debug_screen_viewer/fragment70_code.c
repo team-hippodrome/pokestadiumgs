@@ -55,7 +55,7 @@ s32 func_8F200020(s32 kind, TargetGraphNode* node) {
 }
 
 extern s32 UiScript_Load(s32);
-extern void UiScript_CheckResources(u8*, s32*);
+extern void UiScript_LoadResources(u8*, s32*);
 extern void UiNode_SetCallback(TargetGraphNode*, s32 (*)(s32, TargetGraphNode*), void*);
 
 void func_8F20015C(void) {
@@ -66,7 +66,7 @@ void func_8F20015C(void) {
         main_pool_pop_state(0x73636C64);
         main_pool_push_state(0x73636C64);
         script = UiScript_Load(D_8F200908 = D_8F200904);
-        UiScript_CheckResources((u8*)(u32)script, NULL);
+        UiScript_LoadResources((u8*)(u32)script, NULL);
         allocation = MainPool_AllocState(main_pool_get_available(), 0);
         D_8F20090C = UiScript_Build(allocation, script);
         MainPool_FinalizeAllocation(allocation);
@@ -105,7 +105,7 @@ void func_8F200258(void) {
     }
     Font_SetActive(font, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(255, 255, 255, 255);
+    Font_SetEnvColor(255, 255, 255, 255);
     Font_SetPrimColor(0, 0, 255, 255);
     if (Game_GetLanguageMode() == 0) {
         Font_PrintfAligned(x, y, 1, D_8F200880);
@@ -135,7 +135,7 @@ void func_8F200258(void) {
     } else {
         Font_Printf(x, y, D_8F2008E4, *(s16*)((u8*)(u32)D_8F20090C + 8), *(s16*)((u8*)(u32)D_8F20090C + 0xA));
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 void func_8F200424(void) {

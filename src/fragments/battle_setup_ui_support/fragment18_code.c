@@ -195,11 +195,11 @@ s32 func_8170031C(u8 *arg0) {
             }
             Font_ResetDrawState();
             Font_SetActive(*(s16 *)(arg0 + 6), 0);
-            func_8004972C(0, 0, 0, *(s16 *)(arg0 + 0x1C));
+            Font_SetEnvColor(0, 0, 0, *(s16 *)(arg0 + 0x1C));
             Font_PrintfAligned(textX + 2, *(s16 *)(arg0 + 2) + offset + 2, alignment, *(s32 *)(arg0 + 8));
-            func_8004972C(0xFF, 0xFF, 0xFF, *(s16 *)(arg0 + 0x1C));
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, *(s16 *)(arg0 + 0x1C));
             Font_PrintfAligned(textX, *(s16 *)(arg0 + 2) + offset, alignment, *(s32 *)(arg0 + 8));
-            Font_DrawQueuedItems();
+            Font_EndDraw();
         }
     }
 }

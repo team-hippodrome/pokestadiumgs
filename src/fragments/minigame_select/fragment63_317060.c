@@ -256,8 +256,8 @@ void func_87E14458(void) {
 
 extern ColorAdjustment Model_ComputeNicknameColorVariant(u8 *);
 extern void func_80041FA0(u8 *, u16, ColorAdjustment);
-extern s32 PokeIcon_RequestFrameLoadWithVariant(u8 *, u16, ColorAdjustment, s32);
-extern void PokeIcon_WaitFrameLoad(u8 *);
+extern s32 SceneLoader_RequestModelLoad(u8 *, u16, ColorAdjustment, s32);
+extern void SceneLoader_WaitModelLoad(u8 *);
 extern void func_8003F2C4(u8 *, u8 *, s32);
 extern void func_8003F3BC(void *, s32);
 extern void Model_InitDisplayObject(void *, s32, s32, s32);
@@ -272,9 +272,9 @@ void func_87E14480(u8 *resource, Fragment63MonSlot *slot, u8 *model, s32 arg3, s
         func_80041FA0(resource, Pokemon_GetDisplaySpecies(mon), slot->adjustment);
     } else {
         species = Pokemon_GetDisplaySpecies(mon);
-        PokeIcon_RequestFrameLoadWithVariant(resource, species, Model_ComputeNicknameColorVariant(mon), Pokemon_IsShinyDvs(*(u16 *)(mon + 0x16)));
+        SceneLoader_RequestModelLoad(resource, species, Model_ComputeNicknameColorVariant(mon), Pokemon_IsShinyDvs(*(u16 *)(mon + 0x16)));
     }
-    PokeIcon_WaitFrameLoad(resource);
+    SceneLoader_WaitModelLoad(resource);
     Model_InitDisplayObject(model, 0, 0, **(s32 **)(*(u8 **)(resource + 0x38) + 8));
     func_8003F2C4(resource, model, arg3);
     func_8003F3BC(model, arg4);

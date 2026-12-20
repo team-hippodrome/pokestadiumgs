@@ -50,7 +50,7 @@ s32 func_80064940(u8 arg0) {
 
 /*
  * Switch lookup on arg0 returning a class value: 0 for arg0 0; 2 for 51, 71 and 80; 3 for 81, 87, 91, 92, 94 and 95; 1 for any other value.
- * Called by RoomDecor_AddPlaced (same file), which stores the result in the table at D_80128B5A.
+ * Called by RoomDecor_AddSprite (same file), which stores the result in the table at D_80128B5A.
  */
 s32 func_80064980(u8 arg0) {
     s32 result;
@@ -79,25 +79,25 @@ s32 func_80064980(u8 arg0) {
     return result;
 }
 
-
-/* Empties the list of placed decorations D_80128B58 (32 four-byte entries). */
-void RoomDecor_ClearPlacedList(void) {
+/* Empties the room sprite list D_80128B58 (32 entries of {sprite id, graphics id, class, VRAM tile
+ * offset}). */
+void RoomDecor_ClearSpriteList(void) {
     D_80128B50 = 0;
     _bzero(&D_80128B58, 0x80);
 }
 
-/* Appends decoration `arg0` with value `arg1` to the placed list, with a flag
- * for whether the value is nonzero. */
-void RoomDecor_AddPlaced(u8 arg0, u8 arg1) {
+/* Appends sprite `arg0` with graphics id `arg1` to the room sprite list, with its class from
+ * func_80064980 (0-3). My Room adds the player (1, 1) and the four variable sprites 240-243. */
+void RoomDecor_AddSprite(u8 arg0, u8 arg1) {
     (&D_80128B58)[(u8)D_80128B50 * 4] = arg0;
     (&D_80128B58)[(u8)D_80128B50 * 4 + 1] = arg1;
     (&D_80128B5A)[(u8)D_80128B50 * 4] = func_80064980(arg1);
     D_80128B50 = (u8)D_80128B50 + 1;
 }
 
-/* Returns byte 3 of the placed-list entry for decoration `arg0`, or 0 when it is
- * not placed. */
-u8 RoomDecor_FindPlacedValue(u8 arg0)
+/* Returns the VRAM tile offset (byte 3, set by RoomDecor_AssignSpriteTileOffsets) of sprite `arg0` in
+ * the room sprite list, or 0 when it is not in the list. */
+u8 RoomDecor_GetSpriteTileOffset(u8 arg0)
 {
  do { register u8 *ptr = &D_80128B58; loop: if ((*ptr) != 0) { if (arg0 == (*ptr)) { return ptr[3]; } ptr += 4; if (ptr != (&D_80128BD8)) { goto loop; } } } while (0);
   return 0;

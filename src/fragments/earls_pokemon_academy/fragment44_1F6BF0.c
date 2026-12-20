@@ -435,5 +435,5 @@ s16 func_8AF09130(void) {
 
 void func_8AF09B2C(void) {
     Font_ResetDrawState();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }

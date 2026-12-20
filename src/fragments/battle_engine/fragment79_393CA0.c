@@ -258,15 +258,15 @@ void func_84124DEC(u8 arg0) {
     }
 }
 
-extern s32 SpeciesModel_GetName(s32);
+extern s32 Species_GetName(s32);
 extern s32 func_8004C54C(s32, s32);
 void func_84124E44(u8 arg0) {
     u8 other;
 
-    func_8004C54C(0x19, SpeciesModel_GetName(D_84195208[arg0][0]));
+    func_8004C54C(0x19, Species_GetName(D_84195208[arg0][0]));
     func_8004C54C(0x1A, (s32)(D_84195200[arg0] + 0x34));
     other = 1 - arg0;
-    func_8004C54C(0x1B, SpeciesModel_GetName(D_84195208[other][0]));
+    func_8004C54C(0x1B, Species_GetName(D_84195208[other][0]));
     func_8004C54C(0x1C, (s32)(D_84195200[other] + 0x34));
 }
 
@@ -4329,14 +4329,14 @@ void BattleAnim_Table_84186004_050(void) {
     }
 }
 
-extern s32 SpeciesModel_GetName(s32);
+extern s32 Species_GetName(s32);
 extern s32 func_8004C54C(s32, s32);
 void func_841300D0(void) {
     D_841951BC = 1 - D_841951BC;
     D_841951BD = 1 - D_841951BD;
-    func_8004C54C(0x19, SpeciesModel_GetName(D_84195208[D_841951BC][0]));
+    func_8004C54C(0x19, Species_GetName(D_84195208[D_841951BC][0]));
     func_8004C54C(0x1A, (s32)(D_84195200[D_841951BC] + 0x34));
-    func_8004C54C(0x1B, SpeciesModel_GetName(D_84195208[D_841951BD][0]));
+    func_8004C54C(0x1B, Species_GetName(D_84195208[D_841951BD][0]));
     func_8004C54C(0x1C, (s32)(D_84195200[D_841951BD] + 0x34));
 }
 
@@ -4973,7 +4973,7 @@ extern ColorAdjustment Model_ComputeNicknameColorVariant(u8 *);
 extern void func_841567B8(u8, u8);
 extern void BattleMoveState_CopySelectedMoves(u8);
 extern void _bcopy(void *, void *, s32);
-extern s32 SpeciesModel_GetName(s32);
+extern s32 Species_GetName(s32);
 extern s32 func_8004C54C(s32, s32);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 extern void * D_841951F8[];
@@ -5008,10 +5008,10 @@ void Battle_InitializeActivePokemon(u8 arg0, u8 arg1) {
     if (rec[0x24] & 0x10) ((unk_D_84195200 *)out)->unk_3C >>= 1;
     func_841567B8(arg0, 1);
     BattleMoveState_CopySelectedMoves(arg0);
-    func_8004C54C(0x19, SpeciesModel_GetName(rec[0]));
+    func_8004C54C(0x19, Species_GetName(rec[0]));
     func_8004C54C(0x1A, (s32)(rec + 0x34));
     { u8 **opponent = (u8 **)((u8 *)&D_84195204 + -(arg0 * 4));
-      func_8004C54C(0x1B, SpeciesModel_GetName((*opponent)[0]));
+      func_8004C54C(0x1B, Species_GetName((*opponent)[0]));
       func_8004C54C(0x1C, (s32)(*opponent + 0x34)); }
     func_84136A9C(arg0, -1, (s32)arg1, 4);
 }
@@ -5663,7 +5663,7 @@ void Battle_QueueHpLossFeedback(u8 side) {
     BattleRecord_AdvanceWriteSlot();
     func_84133304(side);
     func_84136678(side, -1);
-    func_8004C54C(25, SpeciesModel_GetName(D_84195208[(unsigned int)side][0]));
+    func_8004C54C(25, Species_GetName(D_84195208[(unsigned int)side][0]));
     func_8004C54C(26, (s32)(D_84195200[(unsigned int)side] + 52));
     opponent_side = 1 - side;
     hp_loss_percent =
@@ -5717,7 +5717,7 @@ void Battle_QueueSwitchInHpMessage(u8 arg0, s32 arg1, s32 arg2) {
     u16 message;
 
     func_84136678(arg0, -1);
-    func_8004C54C(25, SpeciesModel_GetName(D_84195208[arg0][0]));
+    func_8004C54C(25, Species_GetName(D_84195208[arg0][0]));
     func_8004C54C(26, (s32)(D_84195200[arg0] + 52));
     if (D_841951F0->unk_9C7) {
         animation = 3;

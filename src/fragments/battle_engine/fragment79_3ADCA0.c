@@ -1868,16 +1868,16 @@ void func_84143FF4(void *arg0) {
     sp1F[3] = temp_a0;
     temp_v0 = func_8413D29C(temp_a0);
     if (temp_v0[0x10] != 0) {
-        func_8004972C(D_84186F90[0], D_84186F90[1], D_84186F90[2], 0xFF);
+        Font_SetEnvColor(D_84186F90[0], D_84186F90[1], D_84186F90[2], 0xFF);
     } else {
-        func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     }
     Font_PrintfAligned(
         ((unk_3ADCA0 *)arg0)->unk_0A + D_84186BBC,
         ((unk_3ADCA0 *)arg0)->unk_0C + D_84186BC0,
         1,
         ((u8 **)&D_841951F8)[sp1F[3]] + 0x48C);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
 }
 
 extern void func_84143E64(u16, u16, s32, u16, s32);
@@ -1911,13 +1911,13 @@ void func_84144118(u8 *arg0) {
         bit_byte = (u8)((s32)(*(u8 *)(((u8 **)&D_841951F8)[index] + 0xA)) / 2);
         bit_offset = (u8)(((s32)(*(u8 *)(((u8 **)&D_841951F8)[index] + 0xA)) % 2) * 4);
         if ((*(u8 *)((slot + 0x11) + bit_byte)) & (1 << (bit_offset + i))) {
-            func_8004972C(D_84186F90[0], D_84186F90[1], D_84186F90[2], 0xFF);
+            Font_SetEnvColor(D_84186F90[0], D_84186F90[1], D_84186F90[2], 0xFF);
         } else {
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         }
         Font_PrintfAligned(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C7C[i], ((unk_3ADCA0 *)arg0)->unk_0C + D_84186C84[i], 1, Move_GetName(move_id));
     }
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
 }
 
 extern s32 Move_GetName(u8);
@@ -1935,9 +1935,9 @@ void func_841442BC(void *arg0)
     Font_SetActive(1, 0);
     text = func_8413E490(id);
     Font_SetLineHeight(D_84186CD0);
-    func_8004972C(20, 20, 20, 255);
+    Font_SetEnvColor(20, 20, 20, 255);
     Font_DrawString(D_8419A0B0, ((unk_3ADCA0 *)arg0)->unk_0A + D_84186CC8 + 1, ((unk_3ADCA0 *)arg0)->unk_0C + D_84186CCC + 1, text, 1);
-    func_8004972C(255, 255, 255, 255);
+    Font_SetEnvColor(255, 255, 255, 255);
     Font_DrawString(D_8419A0B0, ((unk_3ADCA0 *)arg0)->unk_0A + D_84186CC8, ((unk_3ADCA0 *)arg0)->unk_0C + D_84186CCC, text, 1);
     Font_SetActive(2, -1);
 }
@@ -2040,12 +2040,12 @@ void func_84144634(u8 *state) {
         name = pokemon->unk_00[0];
     }
     image = Item_GetName(pokemon->unk_00[1]);
-    func_8004972C(20, 20, 20, 255);
+    Font_SetEnvColor(20, 20, 20, 255);
     BattleUi_DrawNameLabel((((unk_3ADCA0 *)state)->unk_0A + D_84186DA0 + 1) & 0xFFFF,
                            (((unk_3ADCA0 *)state)->unk_0C + D_84186DA4 + 1) & 0xFFFF,
                            pokemon->unk_00[0], *(u16 *)((u8 *)pokemon + 0x16), (char *)Pokemon_GetSpeciesName(name));
     Font_PrintfAligned(((unk_3ADCA0 *)state)->unk_0A + D_84186DB0 + 1, ((unk_3ADCA0 *)state)->unk_0C + D_84186DB4 + 1, 1, (void *)image);
-    func_8004972C(255, 255, 255, 255);
+    Font_SetEnvColor(255, 255, 255, 255);
     BattleUi_DrawNameLabel((((unk_3ADCA0 *)state)->unk_0A + D_84186DA0) & 0xFFFF,
                            (((unk_3ADCA0 *)state)->unk_0C + D_84186DA4) & 0xFFFF,
                            pokemon->unk_00[0], *(u16 *)((u8 *)pokemon + 0x16), (char *)Pokemon_GetSpeciesName(name));
@@ -2415,7 +2415,7 @@ void func_84145BA0(u8 arg0) {
         Font_ResetDrawState();
         Font_SetActive(2, -1);
         func_84144C88(D_84186908);
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         return;
     }
     gSPDisplayList(D_800D0510++, D_841869A8);
@@ -2490,7 +2490,7 @@ void func_84145BA0(u8 arg0) {
     for (i = 0; i < 52; i++) {
         func_84144C88(D_84186188 + i * 0x28);
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 /* mkdraft:func_84145BA0 end */
 

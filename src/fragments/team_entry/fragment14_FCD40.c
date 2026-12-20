@@ -236,7 +236,7 @@ void Fragment14_DrawPanelContents(Fragment14PanelRect *rectangle, f32 arg1, s32 
     Font_ResetDrawState();
     Font_SetActive(8, 1);
     Font_SetLineHeight(28);
-    func_8004972C(255, 255, 255, (s32)(255.0f * arg1));
+    Font_SetEnvColor(255, 255, 255, (s32)(255.0f * arg1));
     if (header_height >= 4) {
         Font_Printf(rectangle->x + 20, (s32)(rectangle->y + 14 - ((1.0f - arg1) * 34.0f)), Text_GetString(15, 0x4B));
         Font_PrintfAligned(rectangle->x + rectangle->width - 24, (s32)(rectangle->y + 14 - ((1.0f - arg1) * 34.0f)), 2,
@@ -247,7 +247,7 @@ void Fragment14_DrawPanelContents(Fragment14PanelRect *rectangle, f32 arg1, s32 
     for (index = 0; index < 4; index++) {
         Font_Printf(text_x, rectangle->y + index * 32 + 53, Text_GetString(15, index + 0x46));
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     if (arg1 > 0.99f && arg2 >= 0 && arg2 < 4) {
         func_81608918(text_x - 40, rectangle->y + arg2 * 32 + 53, arg3);
     }

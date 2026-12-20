@@ -121,7 +121,7 @@ s32 func_80041C98(s32);
 s32 func_80041D84(s32);
 void func_80041E2C(void);
 void func_80041FA0(s32, u16, Func80041FA0State);
-void PokeIcon_WaitFrameLoad(s32);
+void SceneLoader_WaitModelLoad(s32);
 void func_8410A524(s32, s32, s32);
 void func_8410A5BC(s32, s32, s32);
 s32 func_8410580C(s32, u8 *, s32);
@@ -179,7 +179,7 @@ void func_8410AA18(void *arg0, s32 arg1, s32 arg2) {
     D_84190518 = func_80041D84(0xFC);
     D_84191208->unk_5BC = 0;
     func_80041FA0(D_84190518, 0xFC, *(Func80041FA0State *)(((u8 *)D_84191208) + 0x5BC));
-    PokeIcon_WaitFrameLoad(D_84190518);
+    SceneLoader_WaitModelLoad(D_84190518);
     D_841910DC = BinArchive_Open(RomTable_GetArchiveAddress(0), 0, 1, 1);
     D_84193DD0 = (u8 *)arg2;
     func_8411DBF4(3);

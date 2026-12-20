@@ -205,7 +205,7 @@ void func_8006AB68(s32 arg0, s32 arg1, s32 arg2);
 s32 BattleSetup_SetTrainerSet(u16 arg0, s32 arg1, s32 arg2);
 s32 func_8006ABD8(void *arg0);
 s32 func_8006AC28(s32 value);
-s32 BattleSetup_SetTrainerIndex(s32 value);
+s32 BattleSetup_SetBattleIndex(s32 value);
 s32 BattleSetup_GetBattleIndex(void);
 s32 BattleSetup_IsFinalBattle(void);
 s32 BattleSetup_SetBattleCount(s32 value);
@@ -213,10 +213,10 @@ s32 BattleSetup_GetBattleCount(void);
 s32 BattleSetup_GetStageForRoom(u16 code, s32 kind, s32 level);
 s32 BattleSetup_SetStage(s32 value);
 s32 BattleSetup_GetStage(void);
-s32 BattleSetup_SetSideAiProfile(s32 arg0, void *arg1);
+s32 BattleSetup_SetSideComHeader(s32 arg0, void *arg1);
 s32 func_8006AF28(s32 arg0, void *arg1);
 s32 func_8006AF84(void);
-s32 BattleSetup_GetPrepTable(void);
+s32 BattleSetup_GetTrainerSet(void);
 s32 BattleSetup_IsAcademyTrainerSet(s32 arg0);
 void func_8006AFE4(s8 *arg0, s8 *arg1);
 s32 func_8006B07C(s8 *arg0);
@@ -238,7 +238,7 @@ void * BattleSetup_AllocZeroedBlock(void);
 SmallCA54 * BattleSetup_CreateCupSelectArgs(s32 arg0);
 InitCAE0 * BattleSetup_CreateGymLeaderCastleArgs(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u16 arg5);
 s32 BattleSetup_GetCastleRegion(s32 arg0);
-s32 BattleSetup_SaveProgressRecord(s32 arg0, s32 arg1);
+s32 BattleSetup_SaveSuspendData(s32 arg0, s32 arg1);
 s32 BattleSetup_RestoreSuspendData(u8 *arg0,u8 *arg1);
 s32 BattleSetup_GetModeNameTextId(u16 arg0);
 s32 BattleSetup_GetRoomNameTextId(s16 arg0);
@@ -246,7 +246,7 @@ void BattleSetup_FormatSuspendLabel(s8 *arg0, s32 arg1, u16 arg2, s32 arg3, s32 
 
 
 s32 func_8006A5AC(s32 arg0);
-s32 BattleSetup_GetTrainerSet(u16 arg0, s32 arg1, s32 arg2);
+s32 BattleSetup_GetTrainerSetForRoom(u16 arg0, s32 arg1, s32 arg2);
 s32 BattleSetup_IsLastBattle(s32 a,s32 b);
 
 #endif // _6AA80_H_

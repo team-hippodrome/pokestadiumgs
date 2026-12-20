@@ -165,7 +165,7 @@ void func_8AF0F2EC(void) {
     count = 0;
     for (i = 0; i < 7; i++) {
         if (D_8AF2F9D0[i] > 0) {
-            ("SINKA POKEMON[%d] '%s'\n", i, SpeciesModel_GetName(D_8AF2F9D0[i]));
+            ("SINKA POKEMON[%d] '%s'\n", i, Species_GetName(D_8AF2F9D0[i]));
             count++;
         }
     }
@@ -215,7 +215,7 @@ void func_8AF0F2EC(void) {
             PokeIcon_SetSlotBackdropCallback(D_8AF26A44, i, func_8AF0EFF0);
         }
     }
-    func_8004C54C(0x19, SpeciesModel_GetName(D_8AF2D302));
+    func_8004C54C(0x19, Species_GetName(D_8AF2D302));
     D_8AF2FA88 = (R2Obj *)func_8AC06D8C(root, 0x736C6966);
     D_8AF2FA88->x = 0x3B;
     D_8AF2FA88->y = a5a + 0x56;
@@ -1183,7 +1183,7 @@ s16 func_8AF113D8(void) {
 
 void func_8AF12398(void) {
     Font_ResetDrawState();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 void func_8AF123C0(void) {
@@ -1729,7 +1729,7 @@ void func_8AF13718(void) {
                         alpha = (D_8AF2BDC4 % 20 >= 10) ? 0x80 : 0xFF;
                     }
                     color = &D_8AC081B0[entry->palette];
-                    func_8004972C(color->r, color->g, color->b, alpha);
+                    Font_SetEnvColor(color->r, color->g, color->b, alpha);
                     if (col == D_8AF316A4 && row == D_8AF316A6 && (D_8AF3118C->unk_02 & 1)) {
                         p = &tmp;
                         *p = *color;
@@ -1745,7 +1745,7 @@ void func_8AF13718(void) {
             }
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_8AC00738();
     if (func_8AC0665C(&D_8AF316B8, D_8AF316A6)) {
         func_8AC05F00(D_8AF31088);

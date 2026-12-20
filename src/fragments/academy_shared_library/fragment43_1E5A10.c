@@ -137,8 +137,8 @@ s32 func_8AC00334(s16 arg0, s16 arg1) {
     return (Save_GetAcademyEntry((s32) arg1) >> arg0) & 1 & 0xFF;
 }
 
-extern u8 Save_GetAcademyClassMedal(s32);
-extern s32 Save_SetAcademyClassMedal(s32, u8);
+extern u8 Save_GetAcademySectionClearFlag(s32);
+extern s32 Save_SetAcademySectionClearFlag(s32, u8);
 extern void Save_CommitTypedRecord(s32, s32);
 extern s32 Save_FlushBank(s32);
 s32 Fragment43_TryGrantCompletionReward(s16 arg0) {
@@ -161,15 +161,15 @@ s32 Fragment43_TryGrantCompletionReward(s16 arg0) {
         return 0;
     }
     switch (mode) {
-    case 0: flag = Save_GetAcademyClassMedal(6); break;
-    case 1: flag = Save_GetAcademyClassMedal(7); break;
-    case 2: flag = Save_GetAcademyClassMedal(8); break;
+    case 0: flag = Save_GetAcademySectionClearFlag(6); break;
+    case 1: flag = Save_GetAcademySectionClearFlag(7); break;
+    case 2: flag = Save_GetAcademySectionClearFlag(8); break;
     }
     if (flag == 0) {
     switch (mode) {
-    case 0: Save_SetAcademyClassMedal(6, 1); break;
-    case 1: Save_SetAcademyClassMedal(7, 1); break;
-    case 2: Save_SetAcademyClassMedal(8, 1); break;
+    case 0: Save_SetAcademySectionClearFlag(6, 1); break;
+    case 1: Save_SetAcademySectionClearFlag(7, 1); break;
+    case 2: Save_SetAcademySectionClearFlag(8, 1); break;
     }
     Save_CommitTypedRecord(19, 0);
     Save_FlushBank(3);
@@ -178,22 +178,22 @@ s32 Fragment43_TryGrantCompletionReward(s16 arg0) {
     return 0;
 }
 
-extern u8 Save_GetAcademyClassMedal(s32);
+extern u8 Save_GetAcademySectionClearFlag(s32);
 s32 func_8AC004E0(s16 arg0) {
     s32 result = 0;
     switch (arg0) {
     case 0:
-        if ((Save_GetAcademyClassMedal(0) == 1) && (Save_GetAcademyClassMedal(3) == 1) && (Save_GetAcademyClassMedal(6) == 1)) {
+        if ((Save_GetAcademySectionClearFlag(0) == 1) && (Save_GetAcademySectionClearFlag(3) == 1) && (Save_GetAcademySectionClearFlag(6) == 1)) {
             result = 1;
         }
         break;
     case 1:
-        if ((Save_GetAcademyClassMedal(1) == 1) && (Save_GetAcademyClassMedal(4) == 1) && (Save_GetAcademyClassMedal(7) == 1)) {
+        if ((Save_GetAcademySectionClearFlag(1) == 1) && (Save_GetAcademySectionClearFlag(4) == 1) && (Save_GetAcademySectionClearFlag(7) == 1)) {
             result = 1;
         }
         break;
     case 2:
-        if ((Save_GetAcademyClassMedal(2) == 1) && (Save_GetAcademyClassMedal(5) == 1) && (Save_GetAcademyClassMedal(8) == 1)) {
+        if ((Save_GetAcademySectionClearFlag(2) == 1) && (Save_GetAcademySectionClearFlag(5) == 1) && (Save_GetAcademySectionClearFlag(8) == 1)) {
             result = 1;
         }
         break;
@@ -534,15 +534,15 @@ s32 Fragment43_DrawTextEntries(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s16 arg4)
             if (arg4 == i) {
                 ((TextEntry *)arg2)->state = 2;
                 width = Font_MeasureTextExtent(8, 0, ((TextEntry *)arg2)->text) + 20;
-                func_8004972C(((TextEntry *)arg2)->selected[0], ((TextEntry *)arg2)->selected[1], ((TextEntry *)arg2)->selected[2], ((TextEntry *)arg2)->selected[3]);
+                Font_SetEnvColor(((TextEntry *)arg2)->selected[0], ((TextEntry *)arg2)->selected[1], ((TextEntry *)arg2)->selected[2], ((TextEntry *)arg2)->selected[3]);
             } else {
                 ((TextEntry *)arg2)->state = 1;
-                func_8004972C(((TextEntry *)arg2)->normal[0], ((TextEntry *)arg2)->normal[1], ((TextEntry *)arg2)->normal[2], ((TextEntry *)arg2)->normal[3]);
+                Font_SetEnvColor(((TextEntry *)arg2)->normal[0], ((TextEntry *)arg2)->normal[1], ((TextEntry *)arg2)->normal[2], ((TextEntry *)arg2)->normal[3]);
             }
             Font_Printf(arg0 + ((TextEntry *)arg2)->x, arg1 + ((TextEntry *)arg2)->y, ((TextEntry *)arg2)->text);
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     return width;
 }
 
@@ -963,12 +963,12 @@ s32 func_8AC02898(s32 arg0, struct Fragment43RenderState *arg1) {
         sp24 = *(struct Fragment43PackedWord *)((u8 *)arg1 + 0x2C);
         Font_ResetDrawState();
         Font_SetActive(arg1->mode, 0);
-        func_8004972C(((u8 *)&sp28)[0], ((u8 *)&sp28)[1], ((u8 *)&sp28)[2], ((u8 *)&sp28)[3]);
+        Font_SetEnvColor(((u8 *)&sp28)[0], ((u8 *)&sp28)[1], ((u8 *)&sp28)[2], ((u8 *)&sp28)[3]);
         Font_SetPrimColor(((u8 *)&sp24)[0], ((u8 *)&sp24)[1], ((u8 *)&sp24)[2], ((u8 *)&sp24)[3]);
         Font_SetLetterSpacing(0);
         Font_SetLineHeight(arg1->shade);
         Font_PrintfAligned(sp3E, sp3C, arg1->alpha, sp34);
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         break;
     }
     return 0;

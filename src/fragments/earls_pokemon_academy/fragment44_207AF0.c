@@ -152,7 +152,7 @@ s32 func_8AF19BA0(s32 arg0) {
 }
 
 s32 func_8AF19BDC(u8 arg0) {
-    u32 flags = Save_GetOptionsField01();
+    u32 flags = Save_GetAcademyItemFlags();
 
     switch (arg0) {
         case 187: if (!(flags & 1)) return 0; break;
@@ -770,7 +770,7 @@ void func_8AF1B23C(void) {
     func_8AC0077C(left, *(s16 *)(D_8AF35180 + 10), right, bottom);
     Font_ResetDrawState();
     Font_SetActive(4, 0);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     var_s1 = (u8 *)&D_8AF357D0;
     for (var_s2 = 0; var_s2 < sp42; var_s2++) {
         for (var_s0 = 0; var_s0 != 4; var_s0++, var_s1 += 12) {
@@ -784,7 +784,7 @@ void func_8AF1B23C(void) {
             }
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     func_8AC00738();
     if (func_8AC0665C(D_8AF357C0_ptr, D_8AF357AE) != 0) {
         func_8AC05F00(&D_8AF35058);
@@ -924,6 +924,6 @@ s16 func_8AF1B770(void) {
 void func_8AF1B910(void) {
     Font_ResetDrawState();
     Font_SetActive(0x10, 0);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    Font_DrawQueuedItems();
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_EndDraw();
 }

@@ -276,7 +276,7 @@ void func_88800714(void) {
         Font_DrawString(D_8800687C, (s32)(*(s8 *)(D_8800687C + 0x78) + Font_MeasureString(0, *(s8 *)(D_8800687C + 0x78), sp44)) + 0x1BB, 0x103, Type_GetName(sp3F), 1);
         Font_SetActive(8, 0);
         Font_DrawString(D_8800687C, 0x12F, 0xFF, Move_GetName(sp43), 1);
-        Font_DrawQueuedItems();
+        Font_EndDraw();
     }
 }
 /* mkdraft:func_88800714 end */
@@ -335,7 +335,7 @@ void func_88800DC0(s8 index, u8 alpha) {
     if (alpha == 255) {
         func_880006E0(&color);
     } else {
-        func_8004972C(color.red, color.green, color.blue, alpha);
+        Font_SetEnvColor(color.red, color.green, color.blue, alpha);
     }
     Font_DrawString(D_8800687C, 0x87, index * 27 + 0x100, move == 252 ? Text_GetString(0x26, 0x2A) : Move_GetName(move), 1);
 }
@@ -390,7 +390,7 @@ void func_888010B0(void) {
     Font_SetActive(4, 1);
     Font_DrawString(D_8800687C, 0x170, 0x62, (const char *)(D_88804050 + 0x335), 1);
     Font_SetActive(8, 1);
-    Font_DrawString(D_8800687C, 0x1D1, 0x5E, (const char *)SpeciesModel_GetName(*D_880068B0), 1);
+    Font_DrawString(D_8800687C, 0x1D1, 0x5E, (const char *)Species_GetName(*D_880068B0), 1);
 }
 
 extern s32 func_8800335C(void);
@@ -787,7 +787,7 @@ void func_88801554(void) {
         gDPSetPrimColor(D_800D0510++, 0, 0, col2.red, col2.green, col2.blue, 0xFF);
         if (BU8(0x1E) & 1) {
             func_880006E0((struct Color88800DC0 *)&D_88005FA0);
-            Font_DrawString(D_8800687C, 465, 94, (const char *)SpeciesModel_GetName(253), 1);
+            Font_DrawString(D_8800687C, 465, 94, (const char *)Species_GetName(253), 1);
         } else {
             idx = 0;
             do {
@@ -811,7 +811,7 @@ void func_88801554(void) {
         Font_SetActive(16, 1);
         Font_DrawString(D_8800687C, 77, 90, (const char *)(D_880068B0 + 52), 1);
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     gSPDisplayList(D_800D0510++, D_80094E00);
     if (DU8(0x10) != 0 || DU8(0x11) != 0) {
         switch (DS32(0)) {

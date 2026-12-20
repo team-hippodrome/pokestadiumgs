@@ -124,7 +124,7 @@ void Fragment64_DrawExpandingPanel(Fragment64MotionState *state) {
 
 extern void func_87F0E390(u8 *, s32);
 extern s32 UiScript_Load(s32);
-extern void UiScript_CheckResources(u8 *, s32 *);
+extern void UiScript_LoadResources(u8 *, s32 *);
 
 void func_87F09EBC(u8 *arg0, s32 arg1) {
     u8 *sp2C;
@@ -156,13 +156,13 @@ void func_87F09EBC(u8 *arg0, s32 arg1) {
         *(s32 *)(arg0 + 0x1C) = UiScript_Build((s32)sp2C, *(s32 *)(arg0 + 0xC));
         MainPool_FinalizeAllocation(sp2C);
     }
-    UiScript_CheckResources((u8 *)*(s32 *)(arg0 + 0), &sp28);
+    UiScript_LoadResources((u8 *)*(s32 *)(arg0 + 0), &sp28);
     *(s32 *)(arg0 + 0x20) |= sp28;
-    UiScript_CheckResources((u8 *)*(s32 *)(arg0 + 4), &sp28);
+    UiScript_LoadResources((u8 *)*(s32 *)(arg0 + 4), &sp28);
     *(s32 *)(arg0 + 0x20) |= sp28;
-    UiScript_CheckResources((u8 *)*(s32 *)(arg0 + 8), &sp28);
+    UiScript_LoadResources((u8 *)*(s32 *)(arg0 + 8), &sp28);
     *(s32 *)(arg0 + 0x20) |= sp28;
-    UiScript_CheckResources((u8 *)*(s32 *)(arg0 + 0xC), &sp28);
+    UiScript_LoadResources((u8 *)*(s32 *)(arg0 + 0xC), &sp28);
     *(s32 *)(arg0 + 0x20) |= sp28;
     ResourceManager_LoadTextureFile(444);
     ResourceManager_LoadTextureFile(445);
@@ -176,7 +176,7 @@ void func_87F09EBC(u8 *arg0, s32 arg1) {
     *(f32 *)(arg0 + 0x2C) = 0.0f;
 }
 extern void func_87F0A688(TreeNode_80050428 *, s32, s32);
-extern void Audio_PlaySoundWithKind(u16, u8);
+extern void Audio_PlaySoundWithDuration(u16, u8);
 extern void Audio_PlayMusic(s32);
 void Fragment64_StartPlayerPanel(Fragment64PanelState *state, u8 *root, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     s32 count;
@@ -242,10 +242,10 @@ void Fragment64_StartPlayerPanel(Fragment64PanelState *state, u8 *root, s32 arg2
         }
         if (state->model != state->default_model) {
             Audio_PlayMusic(55);
-            Audio_PlaySoundWithKind(0xCA0F, 36);
+            Audio_PlaySoundWithDuration(0xCA0F, 36);
         } else {
             Audio_PlayMusic(56);
-            Audio_PlaySoundWithKind(0x1E09, 40);
+            Audio_PlaySoundWithDuration(0x1E09, 40);
         }
         if ((root[0x2180] == 1) && (count != 1)) {
             state->flags |= 4;

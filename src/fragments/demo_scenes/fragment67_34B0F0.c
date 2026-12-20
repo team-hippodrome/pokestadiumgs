@@ -387,15 +387,15 @@ void func_8290F42C(void) {
     w = Font_MeasureTextExtent(0x10, 0, Text_GetString(0x30, 0));
     Font_ResetDrawState();
     Font_SetActive(0x10, 0);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetLineHeight(0x20);
     Font_Printf(0x138 - w / 2, 0x137, "%s", D_8291BD6F);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     Font_ResetDrawState();
     Font_SetActive(4, 0);
     w = Font_MeasureTextExtent(4, 0, Text_GetString(0x30, 1));
     Font_Printf(D_8291BC68.unk_00 - w + 0x1B8, D_8291BC68.unk_02 + 0x89, "%s", Text_GetString(0x30, 1));
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     gfx = D_800D0510++;
     gSPDisplayList(gfx, (u32)D_80094E38);
     Texture_Draw(D_8291BC68.unk_00 - w + 0x19A, D_8291BC68.unk_02 + 0x85, ResourceManager_GetTexture(0x32, 1), 0, 0);

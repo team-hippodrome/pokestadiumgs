@@ -500,7 +500,7 @@ void func_865064B0(void) {
     Font_ResetDrawState();
     Font_SetActive(1, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
     D_8650D2E8++;
     if (D_8650D2E8 >= 0x15) {
@@ -590,7 +590,7 @@ void func_865064B0(void) {
     Font_PrintfAligned(0x78, 0xB4, 0, &D_8650D624);
     Font_PrintfAligned(0xE6, 0xB4, 0, &D_8650D634, D_8650C4D4);
     Font_DisableTwoCycleTexturing();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 /* mkdraft:func_865064B0 end */
 
@@ -900,7 +900,7 @@ void func_86507AFC(void) {
     Font_ResetDrawState();
     Font_SetActive(4, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetPrimColor(0, 0, 0xFF, 0xFF);
     if (D_8650D0A4 != D_8650D3E0 && F53_CTRL(0x54) == 0 && saved < D_8650C4B0) {
         D_8650D3E0 = D_8650D0A4;
@@ -911,7 +911,7 @@ void func_86507AFC(void) {
         Font_PrintfAligned(0xA0, 0x64, 1, D_8650D638);
     }
     Font_DisableTwoCycleTexturing();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 s32 D_8650D3E4[5] = { 0, 1, 2, 3, 4 };
@@ -1145,7 +1145,7 @@ void func_86508ABC(void) {
 }
 
 extern u32 func_87F006AC(void);
-extern void Audio_PlaySoundWithKind(u16, u8);
+extern void Audio_PlaySoundWithDuration(u16, u8);
 /* The caller discards this value; only the paused path specifies a result. */
 s32 Fragment53_UpdateStartState(void) {
     s32 i;
@@ -1160,7 +1160,7 @@ s32 Fragment53_UpdateStartState(void) {
         Audio_PlayDefaultSound(0x1F0E);
         *(s32 *)((u8 *)&D_8650C5E0 + 0xC) = 1;
         *(s32 *)((u8 *)&D_8650C5E0 + 8) = -2;
-        Audio_PlaySoundWithKind(0x1B06, 140);
+        Audio_PlaySoundWithDuration(0x1B06, 140);
         *(s32 *)((u8 *)&D_8650C5E0 + 0x38) = 1;
         for (i = 0; i < 4; i++) {
             Model_InitDisplayObject(&D_8650DB80[i], 0, -1, D_8650DB40[i]);
@@ -1573,13 +1573,13 @@ void func_8650952C(void) {
             limit = D_8650C5E0.f50;
             switch (limit) {
             case 3:
-                Audio_PlaySoundWithKind(0x1C07, 0x8C);
+                Audio_PlaySoundWithDuration(0x1C07, 0x8C);
                 break;
             case 2:
-                Audio_PlaySoundWithKind(0x1D08, 0x8C);
+                Audio_PlaySoundWithDuration(0x1D08, 0x8C);
                 break;
             case 1:
-                Audio_PlaySoundWithKind(0x1E09, 0x8C);
+                Audio_PlaySoundWithDuration(0x1E09, 0x8C);
                 break;
             case 0:
                 break;
@@ -1679,7 +1679,7 @@ void func_8650952C(void) {
             D_8650C5E0.f08 = -3;
         } else {
             D_8650C5E0.f38 = 1;
-            Audio_PlaySoundWithKind(0x1B06, 0x8C);
+            Audio_PlaySoundWithDuration(0x1B06, 0x8C);
         }
     }
 }

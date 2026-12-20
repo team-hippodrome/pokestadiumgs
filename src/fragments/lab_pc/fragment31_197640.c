@@ -411,10 +411,10 @@ void func_8822497C(void) {
     for (i = 0, y = 0x146; i < 2; i++, y += 0x24) {
         Font_DrawAlignedText(0x103, y, 1, Text_GetString(0x25, i + 0x32));
         if (func_8821B79C() == 0) {
-            func_8004972C(0xFF, 0xFF, 0xFF, 0x64);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0x64);
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 
     // Cursor highlight.
     if (MENU->unk_030 != 0) {
@@ -1123,16 +1123,16 @@ void func_88226918(s32 arg0) {
         x += 0x1A;
     }
     if (F(0x93, u8) != 0) {
-        func_8004972C(0xFF, 0xFF, 0xFF, 0x64);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0x64);
     }
     Font_PrintfAligned(0x108, 0x110, 1, Text_GetString(0x25, 0x2F));
     if (F(0, u8) == 3 && F(0x84, s16) == 2) {
         u8 *p = ST + 0x40;
         Font_SetLineHeight(0x1A);
-        func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         Font_DrawAlignedText(*(s16 *)p, *(s16 *)(p + 2), *(s32 *)(p + 4), **(s32 **)(p + 8));
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     if (F(0x80, s32) != 0) {
         if (F(0x84, s16) == 3) {
             Ui_DrawGoldCorners(0xE2, 0x106, 0x4E, 0x28);
@@ -1484,7 +1484,7 @@ void func_88227EE8(s32 arg0) {
     }
     Font_SetActive(8,1);
     func_88002820(182,209,0,(u8 *)D_88234880+0x54,3,6,(u8 *)D_88234880+0x48);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     if (D_88234880->unk_40) {
         func_880009A8(*(s32 *)(*(u8 **)D_88234880+0x2C),182,(s16)(209+26 * D_88234880->unk_44),D_88234880->unk_60,20,5,5);
     } else {

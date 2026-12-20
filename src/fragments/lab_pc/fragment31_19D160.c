@@ -158,15 +158,15 @@ void func_8822A2B4(void) {
     for (row = 0, y = 0x15A; row < 3U; row++, y += 0x1A) {
         switch (row) {
         case 1:
-            func_8004972C(D_8823370C[0], D_8823370C[1], D_8823370C[2], 0xFF);
+            Font_SetEnvColor(D_8823370C[0], D_8823370C[1], D_8823370C[2], 0xFF);
             break;
         case 2:
-            func_8004972C(D_8823370C[3], D_8823370C[4], D_8823370C[5], 0xFF);
+            Font_SetEnvColor(D_8823370C[3], D_8823370C[4], D_8823370C[5], 0xFF);
             break;
         }
         Font_DrawString(D_8800687C, 0xB6, y, Text_GetString(0x25, row + 0x50), 1);
     }
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     for (row = 0, y = 0x15A; row != 3; y += 0x1A, row++) {
         Font_DrawString(D_8800687C, 0x100, y, Text_GetString(0x25, row + 0x53), 1);
     }

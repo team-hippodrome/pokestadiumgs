@@ -121,7 +121,7 @@ void func_88307DE8(void) {
         count = (node->unk_16 == 0) ? 1 : 2;
         for (j = 0, x = 461; j != count; j++, x += 140) {
             func_88000510(color, func_88307AD0(i, j));
-            func_8004972C(color[0], color[1], color[2], 255);
+            Font_SetEnvColor(color[0], color[1], color[2], 255);
             Font_DrawAlignedText(x - node->unk_16, y, 1, func_88307BCC(i, j));
         }
     }

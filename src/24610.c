@@ -11,9 +11,10 @@ s32 func_80023A10(u8 arg0, u8 arg1) {
     return D_8009061C[arg0][arg1];
 }
 
-/* Starts song or jingle `arg0` on sequence player 2, choosing the variant
- * through the player's IO port (for example the battle intro). */
-void Audio_PlayJingle(s32 arg0, s32 arg1, s32 arg2) {
+/* Plays battle sound effect `arg0` on sequence player 2, which holds the battle sound sequence: crowd
+ * noise, Poke Ball throws and release, landing and faint thuds by species weight (D_8009022C), weather and
+ * status loops, menu sounds. Case 21 forwards to Audio_PlayMoveSound(0xC9, 1, 1). */
+void Audio_PlayBattleSfx(s32 arg0, s32 arg1, s32 arg2) {
     u8 kind;
     u8 idx;
 
@@ -239,9 +240,9 @@ void Audio_PlayJingle(s32 arg0, s32 arg1, s32 arg2) {
     AudioThread_QueueCmdS8(((kind & 0xFF) << 8) | 0x06020000, idx);
 }
 
-/* Signals the jingle `arg0` playing on sequence player 2 to end by setting its
- * channel IO port 5 to 1. */
-void Audio_EndJingle(u32 arg0, s32 arg1) {
+/* Stops a looping battle sound effect on sequence player 2 by setting a channel IO port 5 to 1
+ * (channel 0 for crowd/weather ids 0, 26-28, 100-106; channel 1 for 30 and 35). */
+void Audio_StopBattleSfx(u32 arg0, s32 arg1) {
     switch (arg0) {
     case 0:
     case 26:

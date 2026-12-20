@@ -20,7 +20,7 @@ s32 func_87F0AB60(s32 arg0, s32 arg1, s32 arg2) {
 extern s16 SpeciesTable_GetNicknameHueLimit(s32 arg0, s32 arg1);
 extern ColorAdjustment Model_ComputeNicknameColorVariant(u8 *arg0);
 extern s32 SpeciesTable_GetShinyModelVariant(s32 arg0);
-extern ColorAdjustment SpeciesTable_GetShinyHueShift(s32 arg0);
+extern ColorAdjustment SpeciesTable_GetShinyColorAdjustment(s32 arg0);
 
 
 ColorAdjustment func_87F0ABA4(u8 *arg0, s32 mode) {
@@ -54,7 +54,7 @@ ColorAdjustment func_87F0ABA4(u8 *arg0, s32 mode) {
         result = Model_ComputeNicknameColorVariant(entry);
         if (Pokemon_IsShinyDvs(*(u16 *)(entry + 0x16)) != 0) {
             if (SpeciesTable_GetShinyModelVariant(*(u8 *)entry) == 2) {
-                result = SpeciesTable_GetShinyHueShift(*(u8 *)entry);
+                result = SpeciesTable_GetShinyColorAdjustment(*(u8 *)entry);
             }
         }
     }

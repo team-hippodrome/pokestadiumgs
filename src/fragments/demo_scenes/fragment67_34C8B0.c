@@ -320,11 +320,11 @@ void func_82911418(void) {
     Font_SetItemGroupAsset(3, ResourceManager_GetTexture(0x33, 5), 0, 0);
     Font_ResetDrawState();
     Font_SetActive(8, 0);
-    func_8004972C(255, 255, 255, 255);
+    Font_SetEnvColor(255, 255, 255, 255);
     Font_PrintfAligned(D_8291BE98.x + 0xCE, D_8291BE98.y + 0xC, 1, D_829177C0, Text_GetString(0x1C, D_829172F8[D_8291BE80.selection].id));
     Font_PrintfAligned(D_8291BE80.x + 0x116, D_8291BE80.y + 0x26, 1, D_829177C4, Text_GetString(0x1C, D_829172FC[D_8291BE80.selection].id));
     Font_PrintfAligned(D_8291BE80.x + 0x114, D_8291BE80.y + 0x4E, 1, D_829177C8, Text_GetString(0x1C, D_82917300[D_8291BE80.selection].id));
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 void func_829115E0(void) {

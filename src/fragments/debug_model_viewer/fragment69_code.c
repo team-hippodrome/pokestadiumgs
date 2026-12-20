@@ -285,7 +285,7 @@ void func_8F100594(Fragment69MenuState *arg0) {
 
     Font_ResetDrawState();
     Font_SetActive(0x20, 0);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_EnableTwoCycleTexturing();
     Font_SetPrimColor(0, 0xFF, 0, 0xFF);
     if (Game_GetLanguageMode() == 0) {
@@ -298,9 +298,9 @@ void func_8F100594(Fragment69MenuState *arg0) {
     Font_DisableTwoCycleTexturing();
     item = 0; tableOffset = 0; yOffset = 0; do {
         if (item == arg0->selected) {
-            func_8004972C(0xFF, 0xFF, 0, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
         } else {
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         }
         if (Game_GetLanguageMode() == 0) {
             itemText = *(void **)((u8 *)D_8F103A20 + tableOffset);
@@ -312,7 +312,7 @@ void func_8F100594(Fragment69MenuState *arg0) {
         tableOffset += 4;
         yOffset += 0xE;
     } while (item != 2);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 extern u8 D_8F103A30[];
@@ -327,7 +327,7 @@ void func_8F100740(Fragment69MenuState *arg0) {
 
     Font_ResetDrawState();
     Font_SetActive(0x20, 0);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_EnableTwoCycleTexturing();
     Font_SetPrimColor(0xFF, 0, 0, 0xFF);
     if (Game_GetLanguageMode() == 0) {
@@ -340,9 +340,9 @@ void func_8F100740(Fragment69MenuState *arg0) {
     Font_DisableTwoCycleTexturing();
     item = 0; tableOffset = 0; yOffset = 0; do {
         if (item == arg0->selected) {
-            func_8004972C(0xFF, 0xFF, 0, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
         } else {
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         }
         if (Game_GetLanguageMode() == 0) {
             itemText = *(void **)((u8 *)D_8F103A20 + tableOffset);
@@ -354,11 +354,11 @@ void func_8F100740(Fragment69MenuState *arg0) {
         tableOffset += 4;
         yOffset += 0xC;
     } while (item != 2);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 extern s32 Species_GetByNameRank(s32);
-extern void *SpeciesModel_GetName(s32);
+extern void *Species_GetName(s32);
 void func_8F1008EC(Fragment69MenuState *arg0) {
     void *title;
     s16 *position;
@@ -370,7 +370,7 @@ void func_8F1008EC(Fragment69MenuState *arg0) {
 
     Font_ResetDrawState();
     Font_SetActive(0x20, 0);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_EnableTwoCycleTexturing();
     Font_SetPrimColor(0, 0xFF, 0, 0xFF);
     position = D_8F1039C8[((u8 *)arg0 - D_8F1DF270) / 6];
@@ -384,16 +384,16 @@ void func_8F1008EC(Fragment69MenuState *arg0) {
     for (i = 0, yOffset = 0; i < 10; i++, yOffset += 14) {
         index = D_8F1DEE1C + i;
         if (i == D_8F1DEE20) {
-            func_8004972C(0xFF, 0xFF, 0, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
         } else {
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         }
         if (D_8F1DEE18 == 0) {
             species = index;
         } else {
             species = Species_GetByNameRank(index & 0xFF);
         }
-        name = SpeciesModel_GetName(species);
+        name = Species_GetName(species);
         if (name == NULL) {
             if (Game_GetLanguageMode() == 0) {
                 name = D_8F10398C;
@@ -403,9 +403,9 @@ void func_8F1008EC(Fragment69MenuState *arg0) {
         }
         Font_Printf(position[0] + 0xA, position[1] + yOffset + 0x10, D_8F103B2C, species, name);
     }
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_Printf(position[0] + 0xA, position[1] + 0xA0, (Game_GetLanguageMode() == 0) ? D_8F103B38 : D_8F103B50);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 /* mkdraft:func_8F100B54 begin */
@@ -445,13 +445,13 @@ void func_8F100C64(f32 arg0, void *arg1) {
     GeoCamera_SetPerspective((void *)(u32)*(s32 *)((u8 *)(u32)D_8F1DECA4 + 0xC), 30.0f, 100.0f / arg0, 12800.0f / arg0);
 }
 
-extern s32 SpeciesModel_GetRotation(s32, void *);
+extern s32 SpeciesModel_GetPosition(s32, void *);
 extern s32 func_8004B8E4(s32);
 
 void func_8F100D58(s32 arg0, void *arg1) {
     Vec3f sp1C;
 
-    SpeciesModel_GetRotation(arg0, &sp1C);
+    SpeciesModel_GetPosition(arg0, &sp1C);
     if (sp1C.y > -150.0f) {
         *(f32 *)((u8 *)arg1 + 4) = (f32)(func_8004B8E4(arg0) * 4);
         return;
@@ -472,16 +472,16 @@ void func_8F100DCC(void *arg0, void *arg1) {
         (s16)(*(u16 *)(u32)sp3C / 2), (s16)(*(u16 *)((u8 *)sp3C + 2) / 2), 0, 0, 0x800, 0x800, 0);
 }
 
-// Four signed bytes passed to PokeIcon_RequestFrameLoadWithVariant as one word.
+// Four signed bytes passed to SceneLoader_RequestModelLoad as one word.
 
 
 extern void GeoNode_SetCallback(void *, void *, void *);
-extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, Func80041FA0State, s32);
+extern s32 SceneLoader_RequestModelLoad(s32, u16, Func80041FA0State, s32);
 extern s32 func_80040E80(void *, void *);
 extern f32 SpeciesModel_GetScale(s32);
 extern s32 func_80041C98(s32);
 extern void func_80041E2C(void);
-extern s32 PokeIcon_WaitFrameLoad(s32);
+extern s32 SceneLoader_WaitModelLoad(s32);
 extern s32 func_8003F2C4(s32, u8 *, s32);
 extern s32 func_8003F3BC(u8 *, s32);
 
@@ -512,8 +512,8 @@ void func_8F100E78(void) {
     D_8F1DECA0 = (Unk8F101318_AnimRec *)func_80041C98(5);
     func_80041E2C();
     D_8F1DEE34 = 0;
-    PokeIcon_RequestFrameLoadWithVariant((s32)D_8F1DECA0, D_8F1DEE26, *(Func80041FA0State *)&D_8F1DEE44, 0);
-    PokeIcon_WaitFrameLoad((s32)D_8F1DECA0);
+    SceneLoader_RequestModelLoad((s32)D_8F1DECA0, D_8F1DEE26, *(Func80041FA0State *)&D_8F1DEE44, 0);
+    SceneLoader_WaitModelLoad((s32)D_8F1DECA0);
     D_8F1DEE2C = D_8F1DEE28 = 0;
     D_8F1DEE3C = D_8F1DEE38 = 0;
     ModelRenderer_ClearDisplayObject(&D_8F1DECA8);
@@ -580,9 +580,9 @@ extern Unk8F101318_AnimRec *D_8F1DECA0;
 
 extern s32 ModelAnim_AdvanceCurveFrame(void *, u16);
 extern s16 ModelAnim_AdvanceEventFrame(void *, u16);
-extern void *SpeciesModel_GetName(s32);
+extern void *Species_GetName(s32);
 extern s16 SpeciesTable_GetNicknameHueLimit(s32, s32);
-extern Unk8F101318_Mode SpeciesTable_GetShinyHueShift(s32);
+extern Unk8F101318_Mode SpeciesTable_GetShinyColorAdjustment(s32);
 
 
 void func_8F101318(void) {
@@ -599,12 +599,12 @@ void func_8F101318(void) {
     hpMax = SpeciesTable_GetNicknameHueLimit(D_8F1DEE24, 1);
     object = D_8F1DECB4;
     icon = (*(void *(**)(s32, s32))((u8 *)object + 0x2C))(0, 0);
-    mode = SpeciesTable_GetShinyHueShift(D_8F1DEE24);
+    mode = SpeciesTable_GetShinyColorAdjustment(D_8F1DEE24);
     Font_ResetDrawState();
     Font_SetLineHeight(0xE);
     Font_SetActive(0x20, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetPrimColor(0, 0, 0xFF, 0xFF);
     if (Game_GetLanguageMode() == 0) {
         text = D_8F103A6C[D_8F1DEE58];
@@ -615,7 +615,7 @@ void func_8F101318(void) {
     Font_DisableTwoCycleTexturing();
     switch (D_8F1DEE58) {
     case 0:
-        text = SpeciesModel_GetName(D_8F1DEE24);
+        text = Species_GetName(D_8F1DEE24);
         if (text == NULL) {
             text = D_8F10398C;
         }
@@ -682,7 +682,7 @@ void func_8F101318(void) {
         }
         break;
     case 3:
-        text = SpeciesModel_GetName(D_8F1039A4);
+        text = Species_GetName(D_8F1039A4);
         if (text == NULL) {
             if (Game_GetLanguageMode() == 0) {
                 text = D_8F10398C;
@@ -691,7 +691,7 @@ void func_8F101318(void) {
             }
         }
         Font_Printf(0x14, 0x32, "Sum %d : %s : %dK", D_8F1039A4, text, (u32)(D_8F1039B0 + 0x3FF) >> 0xA);
-        text = SpeciesModel_GetName(D_8F1039B4);
+        text = Species_GetName(D_8F1039B4);
         if (text == NULL) {
             if (Game_GetLanguageMode() == 0) {
                 text = D_8F10398C;
@@ -700,7 +700,7 @@ void func_8F101318(void) {
             }
         }
         Font_Printf(0x14, 0x46, "Model %d : %s : %dK", D_8F1039B4, text, (u32)(D_8F1039BC + 0x3FF) >> 0xA);
-        text = SpeciesModel_GetName(D_8F1039B8);
+        text = Species_GetName(D_8F1039B8);
         if (text == NULL) {
             if (Game_GetLanguageMode() == 0) {
                 text = D_8F10398C;
@@ -744,9 +744,9 @@ void func_8F101318(void) {
         if (D_80094BB0 != NULL) {
             do {
                 if (i == D_8F1DEE60) {
-                    func_8004972C(0xFF, 0xFF, 0, 0xFF);
+                    Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
                 } else {
-                    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+                    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
                 }
                 if (i == 0) {
                     Font_Printf(0x1E, i * 7 * 2 + 0x32, "X %4d", *(s16 *)((u8 *)D_80094BB0 + 0x1A));
@@ -755,7 +755,7 @@ void func_8F101318(void) {
                 }
                 i++;
             } while (i != 2);
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
             if (Game_GetLanguageMode() == 0) {
                 text = "<TEX,3>X-Zのきりかえ";
             } else {
@@ -794,7 +794,7 @@ void func_8F101318(void) {
         break;
     }
     total = D_8F1DECA0->unk2C + D_8F1DECA0->unk34;
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_Printf(0x1E, 0xB4, "MODEL %3dK", (u32)(D_8F1DECA0->unk2C + 0x3FF) >> 0xA);
     Font_Printf(0x1E, 0xC0, "ANIME %3dK", (u32)(D_8F1DECA0->unk34 + 0x3FF) >> 0xA);
     if (total >= 0x26001) {
@@ -808,7 +808,7 @@ void func_8F101318(void) {
         text = "<TEX,7>Message ON/OFF";
     }
     Font_Printf(0x1E, 0xD8, text);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 extern s32 D_8F103988;
@@ -886,7 +886,7 @@ void func_8F101DA0(void) {
 }
 /* mkdraft:func_8F101DA0 end */
 
-extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, Func80041FA0State, s32);
+extern s32 SceneLoader_RequestModelLoad(s32, u16, Func80041FA0State, s32);
 void func_8F101FF4(void) {
     s32 old = D_8F1DEE24;
 
@@ -905,7 +905,7 @@ void func_8F101FF4(void) {
     if (old != D_8F1DEE24) {
         D_8F1DEE44 = 0;
         D_8F1DEE5C = 0;
-        PokeIcon_RequestFrameLoadWithVariant(D_8F1DECA0, D_8F1DEE24, *(Func80041FA0State *)&D_8F1DEE44, 0);
+        SceneLoader_RequestModelLoad(D_8F1DECA0, D_8F1DEE24, *(Func80041FA0State *)&D_8F1DEE44, 0);
     }
 }
 
@@ -1009,11 +1009,11 @@ void func_8F102394(void) {
 // Func80041FA0State (union of the four state bytes) is declared above
 // func_8F101FF4 in src/fragments/69/fragment69_code.c.
 
-extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, Func80041FA0State, s32);
+extern s32 SceneLoader_RequestModelLoad(s32, u16, Func80041FA0State, s32);
 extern void SpeciesTable_SetNicknameHueLimit(s32 arg0, s32 arg1, s16 arg2);
-// The packed state reaches SpeciesTable_SetShinyHueShift as a 4-byte value; the union parameter
+// The packed state reaches SpeciesTable_SetShinyColorAdjustment as a 4-byte value; the union parameter
 // makes IDO copy it to the outgoing argument slot as the ROM does.
-extern void SpeciesTable_SetShinyHueShift(s32 a, Func80041FA0State b);
+extern void SpeciesTable_SetShinyColorAdjustment(s32 a, Func80041FA0State b);
 
 
 void func_8F102488(void) {
@@ -1038,11 +1038,11 @@ void func_8F102488(void) {
         }
     }
     if (D_80087200->buttonsPressed & 0x8000) {
-        SpeciesTable_SetShinyHueShift(D_8F1DEE24, *(Func80041FA0State *)D_8F1DEE48);
+        SpeciesTable_SetShinyColorAdjustment(D_8F1DEE24, *(Func80041FA0State *)D_8F1DEE48);
     }
     if (D_8F1DEE44 != ((Func80041FA0State *)D_8F1DEE48)->word) {
         D_8F1DEE5C = 0;
-        if (PokeIcon_RequestFrameLoadWithVariant(D_8F1DECA0, D_8F1DEE26,
+        if (SceneLoader_RequestModelLoad(D_8F1DECA0, D_8F1DEE26,
                           *(Func80041FA0State *)D_8F1DEE48, 0) != 0) {
             D_8F1DEE44 = ((Func80041FA0State *)D_8F1DEE48)->word;
             D_8F1DEE30 = D_8F1DECF0;
@@ -1051,7 +1051,7 @@ void func_8F102488(void) {
 }
 /* mkdraft:func_8F102488 end */
 
-extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, Func80041FA0State, s32);
+extern s32 SceneLoader_RequestModelLoad(s32, u16, Func80041FA0State, s32);
 void func_8F102618(void) {
     if (D_80087200->buttonsRepeat & 0x200) {
         D_8F1DEE48[3]--;
@@ -1067,7 +1067,7 @@ void func_8F102618(void) {
     }
     if (D_8F1DEE44 != ((Func80041FA0State *)D_8F1DEE48)->word) {
         D_8F1DEE5C = 0;
-        if (PokeIcon_RequestFrameLoadWithVariant(D_8F1DECA0, D_8F1DEE26, *(Func80041FA0State *)D_8F1DEE48, 0) != 0) {
+        if (SceneLoader_RequestModelLoad(D_8F1DECA0, D_8F1DEE26, *(Func80041FA0State *)D_8F1DEE48, 0) != 0) {
             D_8F1DEE44 = ((Func80041FA0State *)D_8F1DEE48)->word;
             D_8F1DEE30 = D_8F1DECF0;
         }
@@ -1089,7 +1089,7 @@ void func_8F102708(void) {
     }
     if (D_8F1DEE44 != ((Func80041FA0State *)D_8F1DEE48)->word) {
         D_8F1DEE5C = 0;
-        if (PokeIcon_RequestFrameLoadWithVariant(D_8F1DECA0, D_8F1DEE26, *(Func80041FA0State *)D_8F1DEE48, 0) != 0) {
+        if (SceneLoader_RequestModelLoad(D_8F1DECA0, D_8F1DEE26, *(Func80041FA0State *)D_8F1DEE48, 0) != 0) {
             D_8F1DEE44 = ((Func80041FA0State *)D_8F1DEE48)->word;
             D_8F1DEE30 = D_8F1DECF0;
         }
@@ -1188,7 +1188,7 @@ void func_8F102A20(void) {
     }
 }
 
-extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, Func80041FA0State, s32);
+extern s32 SceneLoader_RequestModelLoad(s32, u16, Func80041FA0State, s32);
 void func_8F102A98(void) {
     s32 previous;
     s32 var_a3;
@@ -1212,7 +1212,7 @@ void func_8F102A98(void) {
         } else {
             var_a3 = 0;
         }
-        PokeIcon_RequestFrameLoadWithVariant(D_8F1DECA0, D_8F1DEE26, *(Func80041FA0State *)&D_8F1DEE44, var_a3);
+        SceneLoader_RequestModelLoad(D_8F1DECA0, D_8F1DEE26, *(Func80041FA0State *)&D_8F1DEE44, var_a3);
     }
 }
 
@@ -1315,7 +1315,7 @@ s32 func_8F102D98(void) {
         if (D_8F1DEE24 != old_state) {
             D_8F1DEE44 = 0;
             D_8F1DEE5C = 0;
-            PokeIcon_RequestFrameLoadWithVariant(D_8F1DECA0, (u16)D_8F1DEE24, *(Func80041FA0State *)&D_8F1DEE44, 0);
+            SceneLoader_RequestModelLoad(D_8F1DECA0, (u16)D_8F1DEE24, *(Func80041FA0State *)&D_8F1DEE44, 0);
         }
     }
     return state;
@@ -1344,8 +1344,8 @@ s32 func_8F102F94(void) {
 
 
 extern f32 SpeciesModel_GetScale(s32);
-extern s32 PokeIcon_WaitFrameLoad(s32);
-extern s32 PokeIcon_PollFrameLoad(s32);
+extern s32 SceneLoader_WaitModelLoad(s32);
+extern s32 SceneLoader_PollModelLoad(s32);
 extern void func_8F100D58(s32, void *);
 
 
@@ -1355,9 +1355,9 @@ void func_8F102FB4(s32 arg0, s32 arg1) {
     s16 *values;
 
     if (arg0 != 0) {
-        var_v0 = PokeIcon_WaitFrameLoad(D_8F1DECA0);
+        var_v0 = SceneLoader_WaitModelLoad(D_8F1DECA0);
     } else {
-        var_v0 = PokeIcon_PollFrameLoad(D_8F1DECA0);
+        var_v0 = SceneLoader_PollModelLoad(D_8F1DECA0);
     }
     if (var_v0 != 0) {
         ModelRenderer_ClearDisplayObject(&D_8F1DECA8);
@@ -1419,7 +1419,7 @@ s32 func_8F103194(void)
   {
     D_8F1DEE44 = 0;
     D_8F1DEE5C = D_8F1DEE24 * 0; // FAKE: a plain D_8F1DEE24 use for path 1's address register
-    PokeIcon_RequestFrameLoadWithVariant(D_8F1DECA0, D_8F1DEE26, *((Func80041FA0State *) (&D_8F1DEE44)), 0);
+    SceneLoader_RequestModelLoad(D_8F1DECA0, D_8F1DEE26, *((Func80041FA0State *) (&D_8F1DEE44)), 0);
     func_8F102FB4(1, 1);
     obj = D_8F1DECB4;
     res = obj->unk2C(0, 0);
@@ -1512,7 +1512,7 @@ extern s32 func_8F10018C(s32);
 extern void func_8F100274(s32);
 extern s32 func_8F1001D0(s32);
 extern s32 func_8F103194(void);
-extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, Func80041FA0State, s32);
+extern s32 SceneLoader_RequestModelLoad(s32, u16, Func80041FA0State, s32);
 extern s32 D_8F1039A4;
 extern u32 D_8F1039A8;
 extern u32 D_8F1039AC;
@@ -1601,7 +1601,7 @@ s32 func_8F103478(s32 arg0) {
                 // reached off the D_8F1DEE24 base so the address folds into the
                 // base register the 0x97 store already loaded; naming D_8F1DEE26
                 // scores 1130.
-                PokeIcon_RequestFrameLoadWithVariant(D_8F1DECA0, *(u16 *)((u8 *)&D_8F1DEE24 + 2), *(Func80041FA0State *)&D_8F1DEE44, 0);
+                SceneLoader_RequestModelLoad(D_8F1DECA0, *(u16 *)((u8 *)&D_8F1DEE24 + 2), *(Func80041FA0State *)&D_8F1DEE44, 0);
             }
             break;
         case 7:

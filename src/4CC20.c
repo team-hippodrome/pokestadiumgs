@@ -678,7 +678,7 @@ extern s32 ResourceManager_FreeFile(s32, s32);
  * of ResourceManager_LoadImage. Returns 1 if it was cached. */
 s32 ResourceManager_FreeImage(s32 value) { s32 result = 0; unk_D_80097120 *ptr = (unk_D_80097120 *)D_80097120; if (ptr != NULL && ptr->unk_0C != 0) result = ResourceManager_FreeFile(ptr->unk_0C, value); return result; }
 
-extern void Dma_WriteChunks(u8*, u8*, u8*, s32);
+extern void Dma_ReadRomChunks(u8*, u8*, u8*, s32);
 /* DMAs the 40x40 RGBA16 menu icon of id `id` (1-0x117) into `destination` from ROM archive 4, or archive
  * 0x11 when `alternate` is set (shiny); id 0xEB takes entry `variant` of archive 0x12. Returns
  * `destination`, or NULL. Called by Icon_LoadForPokemon. */
@@ -705,7 +705,7 @@ u8* Icon_LoadImage(u8* destination, s32 id, s32 alternate, s32 variant) {
                 start = (u8*)(entry->unk_00 + normalArchive->unk_04);
                 end = entry->unk_04 + start;
             }
-            Dma_WriteChunks(destination, start, end, 0);
+            Dma_ReadRomChunks(destination, start, end, 0);
             result = destination;
         }
     }
@@ -769,7 +769,7 @@ u8* Icon_LoadForPokemon(u8* destination, s32 id, u8* mon) {
                     work.color.tint.raw = 0;
                     break;
                 case 2:
-                    work.color.result = SpeciesTable_GetShinyHueShift(id);
+                    work.color.result = SpeciesTable_GetShinyColorAdjustment(id);
                     break;
                 }
             }
@@ -858,7 +858,7 @@ s32 func_8004DAF0(void *arg0, s32 *arg1) {
 }
 
 /* Walks the layout command list at arg0 and returns 1 only if every panel (0x11), image (0x12) and 0x13 command has its
- * resources loaded; the 0x13 commands' flags are combined into *arg1. Called by UiScript_CheckResources. */
+ * resources loaded; the 0x13 commands' flags are combined into *arg1. Called by UiScript_LoadResources. */
 s32 func_8004DB5C(u8* cursor, s32* errors) {
     s32 result = 1;
     u8* scan = cursor;
@@ -923,8 +923,10 @@ s32 func_8004DCB4(s32 arg0) {
     return var_v1;
 }
 
-/* Checks that every image and texture a UI layout script refers to is loaded, counting failures in errors. */
-void UiScript_CheckResources(u8* cursor, s32* errors) {
+/* Walks UI layout script `cursor` and loads every texture, tiled image and text bank its commands use
+ * (func_8004DB5C). When `fontSizes` is not NULL, ORs the font sizes the script needs into it; callers pass
+ * that mask to Font_Init. CupSelect_InitScreen and the Gym Leader Castle pass NULL to only load. */
+void UiScript_LoadResources(u8* cursor, s32* errors) {
     func_8004DB5C(cursor, errors);
 }
 
@@ -1126,12 +1128,12 @@ u8* ResourceManager_LoadTrainerImage(u8* destination, s32 id, s32 index) {
                 header = (unk_func_8004C7A0*)(u32)main_pool_alloc(0x10, 1);
                 if (header != NULL) {
                     end = chunk + 0x10;
-                    Dma_WriteChunks((u8*)header, chunk, end, 0);
+                    Dma_ReadRomChunks((u8*)header, chunk, end, 0);
                     if (index >= 0 && index < (s32)header->unk_00) {
                         u8* start = (s32)header->unk_04[index] + chunk - 8;
                         end = start;
                         end = end + 0x2008;
-                        Dma_WriteChunks(destination, start, end, 0);
+                        Dma_ReadRomChunks(destination, start, end, 0);
                         loaded = 1;
                     }
                     main_pool_try_free((s32)header);

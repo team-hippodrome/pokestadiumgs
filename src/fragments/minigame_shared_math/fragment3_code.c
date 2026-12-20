@@ -195,7 +195,7 @@ void func_81A0022C(void *arg0) {
             Font_DrawAlignedText(textX, lineY[3], 1, lines[3]);
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 

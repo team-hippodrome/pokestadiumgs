@@ -1101,7 +1101,7 @@ void CupSelect_LoadClearedCupMasks(u8 *arg0) {
 }
 
 extern s32 UiScript_Load(s32);
-extern void UiScript_CheckResources(u8 *, s32 *);
+extern void UiScript_LoadResources(u8 *, s32 *);
 extern void UiNode_SetCallback(void *, void *, void *);
 extern s32 func_8004C4B0(s32);
 extern void *func_80040E80(void *, void *);
@@ -1172,7 +1172,7 @@ void CupSelect_InitScreen(s32 arg0, s32 arg1) {
     CupSelect_ClearTrophyGlints();
     setup->uiLayoutScript = UiScript_Load(0x72);
     if (setup->uiLayoutScript != 0) {
-        UiScript_CheckResources((u8 *)setup->uiLayoutScript, 0);
+        UiScript_LoadResources((u8 *)setup->uiLayoutScript, 0);
     }
     ResourceManager_LoadTextureFile(0x49);
     ResourceManager_LoadTextureFile(0x4D);
@@ -1251,8 +1251,8 @@ void CupSelect_InitScreen(s32 arg0, s32 arg1) {
 void CupSelect_FlushQueuedText(void) {
     Font_ResetDrawState();
     Font_SetActive(8, 0);
-    func_8004972C(0, 0xFF, 0xFF, 0xFF);
-    Font_DrawQueuedItems();
+    Font_SetEnvColor(0, 0xFF, 0xFF, 0xFF);
+    Font_EndDraw();
 }
 
 /* Draws a tinted horizontal gradient strip from texture (77, 0), optionally mirrored horizontally when flip != 0. */

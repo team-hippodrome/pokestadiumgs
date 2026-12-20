@@ -267,9 +267,10 @@ s32 Flash_TransferPages(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 Flash_EraseSector(s32 arg0) { return osFlashSectorErase(arg0 << 7); }
 
 extern void Dma_QueueRomRead(s32, u8 *, u8 *, s32, OSMesgQueue *, s32);
-/* Copies the ROM range [arg1, arg2) to RAM at arg0 in 0x1000-byte DMA requests on device arg3,
- * waiting for each request to complete. */
-void Dma_WriteChunks(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
+
+/* Copies the ROM range [arg1, arg2) to RAM at arg0 in 0x1000-byte Dma_QueueRomRead requests on device
+ * arg3, waiting for each one to complete. */
+void Dma_ReadRomChunks(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     s32 remaining = arg2 - arg1;
     s32 chunk;
     while (remaining > 0) {
@@ -374,7 +375,7 @@ u8 *Asset_CopyUncompressed(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 arg4, s32
         result = MainPool_AllocAligned(arg0, arg4, 0x10);
     }
     if (result != NULL) {
-        Dma_WriteChunks(result, arg1, arg2, arg3);
+        Dma_ReadRomChunks(result, arg1, arg2, arg3);
     }
     return result;
 }
@@ -393,17 +394,17 @@ u8 *Asset_LoadCompressed(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     }
     header = main_pool_alloc(0x18, mode);
     if (header != NULL) {
-        Dma_WriteChunks((u8 *)header, arg0, arg0 + 0x18, arg3);
+        Dma_ReadRomChunks((u8 *)header, arg0, arg0 + 0x18, arg3);
         if (header->magic[0] == 0x50455253 && header->magic[1] == 0x2D535A50) {
             data = main_pool_alloc(((arg1 - arg0) + 0xF) & ~0xF, mode);
             if (data != NULL) {
-                Dma_WriteChunks(data, arg0, arg1, arg3);
+                Dma_ReadRomChunks(data, arg0, arg1, arg3);
                 result = Yay0_LoadDecompressedAsset(0, data, data, arg2);
             }
         } else if (header->magic[0] == 0x50524553 && header->magic[1] == 0x4A504547) {
             data = main_pool_alloc(((arg1 - arg0) + 0xF) & ~0xF, mode);
             if (data != NULL) {
-                Dma_WriteChunks(data, arg0, arg1, arg3);
+                Dma_ReadRomChunks(data, arg0, arg1, arg3);
                 result = Jpeg_LoadDecodedImage(0, data, data, arg2);
             }
         } else {
@@ -423,17 +424,17 @@ u8 *Asset_LoadCompressedToPool(s32 arg0, u8 *arg1, u8 *arg2) {
     result = NULL;
     header = main_pool_alloc(0x18, 1);
     if (header != NULL) {
-        Dma_WriteChunks((u8 *)header, arg1, arg1 + 0x18, 0);
+        Dma_ReadRomChunks((u8 *)header, arg1, arg1 + 0x18, 0);
         if (header->magic[0] == 0x50455253 && header->magic[1] == 0x2D535A50) {
             data = main_pool_alloc(((arg2 - arg1) + 0xF) & ~0xF, 1);
             if (data != NULL) {
-                Dma_WriteChunks(data, arg1, arg2, 0);
+                Dma_ReadRomChunks(data, arg1, arg2, 0);
                 result = Yay0_LoadDecompressedAsset(arg0, data, data, -1);
             }
         } else if (header->magic[0] == 0x50524553 && header->magic[1] == 0x4A504547) {
             data = main_pool_alloc(((arg2 - arg1) + 0xF) & ~0xF, 1);
             if (data != NULL) {
-                Dma_WriteChunks(data, arg1, arg2, 0);
+                Dma_ReadRomChunks(data, arg1, arg2, 0);
                 result = Jpeg_LoadDecodedImage(arg0, data, data, -1);
             }
         } else {

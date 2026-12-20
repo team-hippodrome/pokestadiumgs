@@ -41,7 +41,7 @@ void Game_State04_GbTower(void) {
     main_pool_pop_state(0x656D736C);
 
     if (s0 >= 0 && s0 < 4) {
-        GbTower_SetPort(s0);
+        GbSave_SetActivePort(s0);
         Audio_EnableModeFlag();
         Audio_ResetRequestId();
         main_pool_push_state(0x656D626B);
@@ -67,7 +67,7 @@ void Game_State04_GbTower(void) {
         Audio_SetProcessingEnabled(0);
 
         if (s0 != 0) {
-            Game_ShutdownAndLoadFragment(GbTower_GetPort(), s0);
+            Game_ShutdownAndLoadFragment(GbSave_GetActivePort(), s0);
         }
         main_pool_pop_state(0x656D756C);
         main_pool_push_state(0x656D626B);
@@ -77,8 +77,8 @@ void Game_State04_GbTower(void) {
         }
 
         for (s0 = 0; s0 < 4; s0++) {
-            if (GbTower_GetPort() == s0) {
-                func_8005ADD8(GbTower_GetPort());
+            if (GbSave_GetActivePort() == s0) {
+                func_8005ADD8(GbSave_GetActivePort());
             } else {
                 func_8005A364(s0);
             }

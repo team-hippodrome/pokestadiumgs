@@ -24,7 +24,7 @@ void func_82000DE0(void) {
 extern s32 D_82001EB4;
 extern void *BinArchive_Open(s32, s32, s32, s32);
 extern s32 UiScript_Load(s32, s16 *);
-extern s32 UiScript_CheckResources(s32, s32);
+extern s32 UiScript_LoadResources(s32, s32);
 extern s32 UiNode_SetCallback(s32, s32 (*)(s32, u8 *), s32);
 
 // Fragment 16 (title screen) setup. Resets the menu state words, sets the
@@ -58,7 +58,7 @@ void func_82000DE8(void) {
     temp_v0 = UiScript_Load(0xA1, &D_82001EBE);
     if (temp_v0 != 0) {
         sp20 = temp_v0;
-        UiScript_CheckResources(temp_v0, 0);
+        UiScript_LoadResources(temp_v0, 0);
         temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
         sp1C = temp_v0_2;
         D_82001CD0 = UiScript_Build(temp_v0_2, sp20);
@@ -99,7 +99,7 @@ void Fragment16_DrawVersionStamp(void) {
     _bcopy((u8 *)(u32)D_82001CD4 + 6, minute, 2);
     minute[2] = 0;
     Font_SetActive(0x10, 0);
-    func_8004972C(255, 255, 255, 255);
+    Font_SetEnvColor(255, 255, 255, 255);
     Font_PrintfAligned(600, 50, 2, D_82001D10, month, day, hour, minute);
 }
 
@@ -115,13 +115,13 @@ void Fragment16_DrawSelectionList(void) {
     Font_SetActive(8, 0);
     for (i = 0, entry = D_82001C10, y = 50; i < 19; i++, entry++, y += 20) {
         if (i == D_82001EAC) {
-            func_8004972C(255, 255, 0, 255);
+            Font_SetEnvColor(255, 255, 0, 255);
         } else {
-            func_8004972C(255, 255, 255, 255);
+            Font_SetEnvColor(255, 255, 255, 255);
         }
         Font_Printf(120, y, Text_GetString(0x42, *entry));
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 void Fragment16_DrawSelectionPopup(void) {
@@ -142,13 +142,13 @@ void Fragment16_DrawSelectionPopup(void) {
         Ui_DrawGradientPanel(140, 140, width + 40, 60, (s32)&top, (s32)&bottom);
         Font_ResetDrawState();
         Font_SetActive(8, 0);
-        func_8004972C(255, 255, 255, 255);
+        Font_SetEnvColor(255, 255, 255, 255);
         if (name != NULL) {
             Font_Printf(160, 160, buffer);
         } else {
             Font_Printf(160, 160, buffer);
         }
-        Font_DrawQueuedItems();
+        Font_EndDraw();
     }
 }
 
@@ -157,7 +157,7 @@ void func_82001304(void) {
     if (D_82001CD4 != 0) {
         Fragment16_DrawVersionStamp();
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 extern void func_80007444(void *, s32, s32, s32, s32, s32);
@@ -188,7 +188,7 @@ void func_82001344(void) {
     Font_Printf(x, D_82001EC0, text);
     x += w + 0x78;
     Font_Printf(x, D_82001EC0, text);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     sTickerX -= 2;
     if (sTickerX <= -w) {
         sTickerX += w + 0x78;

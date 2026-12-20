@@ -645,9 +645,9 @@ void func_81310A14(u8 *arg0) {
     }
     Font_ResetDrawState();
     Font_SetActive(16, 1);
-    func_8004972C(255, 255, 255, 255.0f * scale);
+    Font_SetEnvColor(255, 255, 255, 255.0f * scale);
     Font_PrintfAligned(rect[0] + 235, rect[1] + 17, 1, Text_GetString(15, *(s32 *)(arg0 + 0x3C) ? 52 : 51));
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 
@@ -701,7 +701,7 @@ void func_81310BF8(s32 arg0) {
     }
     Font_SetLineHeight(0x18);
     Font_SetActive(8, 1);
-    func_8004972C(0xFF, 0xFF, 0xFF, (s32)(255.0f * alpha));
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, (s32)(255.0f * alpha));
     for (i = 0; i != 7; i++) {
         // Slot label coordinates; they shadow the cursor x/y used after the loop.
         s16 number = R143[i][3];
@@ -736,7 +736,7 @@ void func_81310BF8(s32 arg0) {
         Font_SetActive(4, 0);
         Font_PrintfAligned(0xDD, 0x16D, 2, Text_FormatString(buffer, 0x100, 15, 0x5C));
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     if (scale > 0.98f && *(s32 *)((u8 *)arg0 + 0xA8) != 0) {
         if (*(s32 *)((u8 *)arg0 + 0x48) >= 0 && *(s32 *)((u8 *)arg0 + 0x48) < 7) {
             x = rect[0] + R143[*(s32 *)((u8 *)arg0 + 0x48)][0];

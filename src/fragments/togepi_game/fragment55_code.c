@@ -1956,7 +1956,7 @@ void func_867043AC(s32 arg0, u8 *arg1) {
                             D_8670C874 = D_8670BB58;
                             PI(st, 0x44) = 1;
                             func_800279C4(0x5F08);
-                            Audio_PlaySoundWithKind(0x1C07, 0x44);
+                            Audio_PlaySoundWithDuration(0x1C07, 0x44);
                             arg0 = D_8670BB8C + 1;
                         } else {
                             func_800279C4(0x5F08);
@@ -2723,10 +2723,10 @@ extern void Font_DisableTwoCycleTexturing(void);
 extern void Font_EnableTwoCycleTexturing(void);
 extern void Font_PrintfAligned(s32 x, s32 y, s32 mode, const char *format, ...);
 extern void Font_SetActive(s32 a0, s32 a1);
-extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
+extern void Font_SetEnvColor(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void Font_SetPrimColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void Font_ResetDrawState(void);
-extern void Font_DrawQueuedItems(void);
+extern void Font_EndDraw(void);
 extern void func_87F09040(void);
 extern s32 D_8670C098;
 extern s32 D_8670BDC0;
@@ -2737,7 +2737,7 @@ void func_86707E2C(void) {
     Font_ResetDrawState();
     Font_SetActive(1, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
     D_8670C098 += 1;
     if (D_8670C098 >= 21) {
@@ -2869,7 +2869,7 @@ void func_86707E2C(void) {
     }
     func_867035A8();
     Font_DisableTwoCycleTexturing();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 void func_867086E4(void) {

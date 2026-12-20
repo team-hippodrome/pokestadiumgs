@@ -169,9 +169,9 @@ void func_813114B8(Frag14State *arg0, s16 arg1) {
     }
     // White when the entry is the selected one, opaque black otherwise.
     if (arg0->unk_1C != 0 && arg1 == arg0->index) {
-        func_8004972C(0xFF, 0xFF, 0, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
     } else {
-        func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     }
     Font_SetActive(rec->font, rec->unk_17 + 2);
     if (((Frag14EntryExt *)arg0->owner->entries)[arg1].unk_06 == 0) {
@@ -223,7 +223,7 @@ void func_81311650(Frag14State *arg0, void *arg1) {
     for (i = 0; i < record->entry_count; i++) {
         func_813114B8(arg0, i);
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     if (arg0->index >= 0 && arg0->unk_1C != 0) {
         // The position summands are written box_y + unk_10 + product: IDO flattens
         // same-typed additions left to right, and only this order puts the two

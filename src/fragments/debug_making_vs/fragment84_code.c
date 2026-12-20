@@ -157,10 +157,10 @@ void func_8FC0082C(u8 *item) {
         break;
     case 6:
         if ((&D_8FC02830)[0] == 1 && item == &D_8FC0244C + (&D_8FC02830)[2] * 16) {
-            func_8004972C(0xFF, 0xFF, 0, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
         }
         Font_Printf(*(u16 *)(item + 4), *(u16 *)(item + 6), "%s %3d", Text_GetString(0x4B, item[1]), **(u8 **)(item + 0xC));
-        func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         break;
     }
 }
@@ -193,7 +193,7 @@ void func_8FC00AC4(void) {
     Font_SetLineHeight(22);
     // FAKE: the loops and their do-while(0) wrapper must stay on one source line; split over lines it does not match (diff score 30)
     do { func_8FC007E0(); var_s0 = &D_8FC0244C; var_s1 = D_8FC024DC; do { func_8FC0082C(var_s0); var_s0 += 0x10; } while (var_s0 != var_s1); } while (0);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 
@@ -228,7 +228,7 @@ void func_8FC00B68(void) {
     func_8FC00138(state->x + state->column * 20 + (state->column / 5) * 5 - 15, state->y + state->row * 20 + 46, 16);
     Font_ResetDrawState();
     Font_SetActive(8, 0);
-    func_8004972C(255, 255, 255, 255);
+    Font_SetEnvColor(255, 255, 255, 255);
     count = 0;
     i = 0;
     while (state->text[i] != 0) {
@@ -244,9 +244,9 @@ void func_8FC00B68(void) {
         if (code != 10) {
             Font_DrawChar(state->x + count * 18, state->y, code);
         } else {
-            func_8004972C(255, 128, 100, 255);
+            Font_SetEnvColor(255, 128, 100, 255);
             Font_DrawChar(state->x + count * 20 - 5, state->y, -24105);
-            func_8004972C(255, 255, 255, 255);
+            Font_SetEnvColor(255, 255, 255, 255);
         }
         count++;
     }
@@ -256,7 +256,7 @@ void func_8FC00B68(void) {
             Font_DrawChar(state->x + column * 20 + (column / 5) * 5 - 15, state->y + row * 20 + 30, table[column]);
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 extern void func_8FC003F8(s16, s16, u16, u16, u8, u8, u8);
@@ -304,7 +304,7 @@ void func_8FC00FD0(void) {
     func_80060358(0, &D_8FC0C2D8);
 }
 
-extern void Dma_WriteChunks(u8 *, u8 *, u8 *, s32);
+extern void Dma_ReadRomChunks(u8 *, u8 *, u8 *, s32);
 void _bcopy(s32 *, s32, s32);
 void func_8FC00FF8(void *dst, u8 index) {
     u8 scratch[0x44 + 16];
@@ -313,7 +313,7 @@ void func_8FC00FF8(void *dst, u8 index) {
     if (!index) {
         return;
     }
-    Dma_WriteChunks((u8 *)((u32)scratch & ~7U), (end = D_15833A0 + index * 0x44) - 0x44, end, 0);
+    Dma_ReadRomChunks((u8 *)((u32)scratch & ~7U), (end = D_15833A0 + index * 0x44) - 0x44, end, 0);
     _bcopy((s32 *)((u32)scratch & ~7U), (s32)dst, 0x44);
 }
 
@@ -478,7 +478,7 @@ void func_8FC0135C(void) {
 extern void func_8FC0117C();
 extern void func_8FC01288();
 void func_8FC01408(void) {
-    Dma_WriteChunks((u8 *) &D_8FC0C2D8, (u8 *)0x03FEF000, (u8 *)0x03FEF490, 0);
+    Dma_ReadRomChunks((u8 *) &D_8FC0C2D8, (u8 *)0x03FEF000, (u8 *)0x03FEF490, 0);
     D_8FC0243C = 0;
     if ((s32) D_8FC0C6FB > 0) {
         func_8FC0117C();

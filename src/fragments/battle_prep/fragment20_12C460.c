@@ -3634,8 +3634,8 @@ void func_8260E140(u8 *arg0, s32 arg1) {
 }
 
 extern void Font_ResetDrawState(void);
-extern void Font_DrawQueuedItems(void);
-void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
+extern void Font_EndDraw(void);
+void Font_SetEnvColor(s32 a0, s32 a1, s32 a2, s32 a3);
 void Font_SetActive(s32 a0, s32 a1);
 void Font_SetLineHeight(s32 arg0);
 extern void Font_Printf(s32, s32, s32 *);
@@ -3651,7 +3651,7 @@ void func_8260E1B4(void *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     sp24 = *(s16 *)((u8 *)arg0 + 0x14) + *(s16 *)((u8 *)arg0 + 0x10);
     sp26 = *(s16 *)((u8 *)arg0 + 0x16) + *(s16 *)((u8 *)arg0 + 0x12);
     Font_ResetDrawState();
-    func_8004972C(0xFF, 0xFF, 0xFF, arg4);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, arg4);
     Font_SetActive(4, 0);
     Font_SetLineHeight(0x10);
     if (arg2 != NULL) {
@@ -3663,15 +3663,15 @@ void func_8260E1B4(void *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4) {
         idx2 = *(s16 *)((u8 *)arg0 + 2) * 2;
         Font_Printf(*(s16 *)(D_82615738 + idx2) + sp24, *(s16 *)(D_82615740 + idx2) + sp26, arg3);
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 extern void Font_Printf(s32, s32, s32 *);
 extern void Font_SetActive(s32 a0, s32 a1);
-extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
+extern void Font_SetEnvColor(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void Font_SetLineHeight(s32 arg0);
 extern void Font_ResetDrawState(void);
-extern void Font_DrawQueuedItems(void);
+extern void Font_EndDraw(void);
 void func_8260E2C4(void *arg0, s32 arg1) {
     s16 pad2;
     s16 pad1;
@@ -3685,13 +3685,13 @@ void func_8260E2C4(void *arg0, s32 arg1) {
         base = (struct Entry *)((u8 *)arg0 + 0x30);
         if (*(s16 *)((u8 *)arg0 + 0x2E) == *(s16 *)((u8 *)arg0 + 0x26) && base->count > 0) {
             Font_ResetDrawState();
-            func_8004972C(0xFF, 0xFF, 0xFF, base->count);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, base->count);
             Font_SetActive(8, 0);
             Font_SetLineHeight(0x14);
             if (*(s32 **)((u8 *)base + 8) != NULL) {
                 Font_Printf(sp20 + base->x, sp22 + base->y, *(s32 **)((u8 *)base + 8));
             }
-            Font_DrawQueuedItems();
+            Font_EndDraw();
         }
     }
 }
@@ -3699,9 +3699,9 @@ void func_8260E2C4(void *arg0, s32 arg1) {
 extern s32 Text_GetString(s32, s32);
 extern void Font_PrintfAligned(s32, s32, s32, s32);
 extern void Font_SetActive(s32 a0, s32 a1);
-extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
+extern void Font_SetEnvColor(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void Font_ResetDrawState(void);
-extern void Font_DrawQueuedItems(void);
+extern void Font_EndDraw(void);
 void func_8260E398(void *arg0, s32 arg1) {
     static u8 D_82615744[] = { 0xB4, 0x73, 0x78, 0xFF, 0xC3, 0x14, 0x32, 0x96, 0x96, 0xDC, 0xB4, 0xDC, 0x3C, 0x3C, 0xFF, 0x96, 0xB4, 0x14, 0x96, 0x64, 0xFF, 0xF5, 0x14, 0x19 };
     s16 y;
@@ -3713,8 +3713,8 @@ void func_8260E398(void *arg0, s32 arg1) {
     x = (*((s16 *) (((u8 *) arg0) + 0x14))) + (*((s16 *) (((u8 *) arg0) + 0x10)));
     y = (*((s16 *) (((u8 *) arg0) + 0x16))) + (*((s16 *) (((u8 *) arg0) + 0x12)));
     Font_ResetDrawState();
-    do { Font_SetActive(8, 0); index = 0; offset = x + 0x4B; do { table_index = ((*((s16 *) (((u8 *) arg0) + 2))) * 4) + index; entry = D_82615744 + (table_index * 3); func_8004972C(entry[0], entry[1], entry[2], 0xFF); Font_PrintfAligned(offset, y + 0x9E, 1, Text_GetString(0x12, table_index)); index++; offset += 0x87; } while (index != 4); } while (0);
-    Font_DrawQueuedItems();
+    do { Font_SetActive(8, 0); index = 0; offset = x + 0x4B; do { table_index = ((*((s16 *) (((u8 *) arg0) + 2))) * 4) + index; entry = D_82615744 + (table_index * 3); Font_SetEnvColor(entry[0], entry[1], entry[2], 0xFF); Font_PrintfAligned(offset, y + 0x9E, 1, Text_GetString(0x12, table_index)); index++; offset += 0x87; } while (index != 4); } while (0);
+    Font_EndDraw();
 }
 
 extern void func_8004C594(s32, s32);
@@ -3731,7 +3731,7 @@ void func_8260E4A8(void *arg0, s32 arg1) {
     y = *(s16 *)((u8 *)arg0 + 0x16) + *(s16 *)((u8 *)arg0 + 0x12);
     Font_ResetDrawState();
     Font_SetActive(8, 0);
-    func_8004972C(255, 255, 255, 255);
+    Font_SetEnvColor(255, 255, 255, 255);
     Font_PrintfAligned(x + 150, y + 13, 1, Text_GetString(18, 8));
     sub = (s16 *)((u8 *)arg0 + 0x30);
     for (i = 0; i < 2; i++) {
@@ -3749,7 +3749,7 @@ void func_8260E4A8(void *arg0, s32 arg1) {
         func_8004C594(2, sub[i + 6]);
         Font_PrintfAligned(x + 252, y + 63 + i * 71, 2, Text_FormatString(buf, 0x80, 18, 12));
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 void func_8260E684(void *arg0, s32 arg1) {
@@ -3828,9 +3828,9 @@ void func_8260E684(void *arg0, s32 arg1) {
     Font_ResetDrawState();
     Font_SetActive(8,0);
     if (heading != 0) {
-        func_8004972C(128,128,128,128);
+        Font_SetEnvColor(128,128,128,128);
         Font_PrintfAligned(*(s16 *)((u8 *)arg0+36)/2 + coords[0] + 2,coords[1]+14,1,heading);
-        func_8004972C(255,255,255,255);
+        Font_SetEnvColor(255,255,255,255);
         Font_PrintfAligned(*(s16 *)((u8 *)arg0+36)/2 + coords[0],coords[1]+12,1,heading);
     }
     i=0;
@@ -3841,14 +3841,14 @@ void func_8260E684(void *arg0, s32 arg1) {
         shadow_y=draw_y+2;
         entry=entries;
         do {
-        func_8004972C(128,128,128,128);
+        Font_SetEnvColor(128,128,128,128);
         text = Text_GetString(18,*(s16 *)(entry+4));
         label_x = shadow_x;
         label_y = shadow_y;
         Font_PrintfAligned(label_x,label_y,0,text);
-        if (i==config[1]) func_8004972C(255,255,0,255);
-        else if (*(s16 *)entry != 0) func_8004972C(255,255,255,255);
-        else func_8004972C(128,128,128,255);
+        if (i==config[1]) Font_SetEnvColor(255,255,0,255);
+        else if (*(s16 *)entry != 0) Font_SetEnvColor(255,255,255,255);
+        else Font_SetEnvColor(128,128,128,255);
         text = Text_GetString(18,*(s16 *)(entry+4));
         Font_PrintfAligned(draw_x,draw_y,0,text);
             entry += 12;
@@ -3862,15 +3862,15 @@ void func_8260E684(void *arg0, s32 arg1) {
         func_8004C594(2,*(s16 *)(info+140));
         info_text=Text_FormatString(buffer,128,18,19);
         if (info_text != 0) {
-            func_8004972C(128,128,128,128);
+            Font_SetEnvColor(128,128,128,128);
             info_draw_x=coords[0]+info_x;
             info_draw_y=coords[1]+info_y;
             Font_PrintfAligned(info_draw_x+2,info_draw_y+2,2,info_text);
-            func_8004972C(255,255,255,255);
+            Font_SetEnvColor(255,255,255,255);
             Font_PrintfAligned(info_draw_x,info_draw_y,2,info_text);
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 void func_8260EA60(void *arg0, s32 arg1) {
     s32 frame_pad[3]; // FAKE: keeps half_width in the retail frame slot.
@@ -3920,9 +3920,9 @@ void func_8260EA60(void *arg0, s32 arg1) {
         if (text) {
             // FAKE: keeping the assignments together preserves the retail delay-slot store.
             text_coord = center + offset; shadow_coord = coords[3] + 20;
-            func_8004972C(128, 128, 128, 128);
+            Font_SetEnvColor(128, 128, 128, 128);
             Font_PrintfAligned(center + offset + 2, shadow_coord + 2, 1, (s32)text);
-            func_8004972C(255, 255, 255, 255);
+            Font_SetEnvColor(255, 255, 255, 255);
             Font_PrintfAligned(text_coord, shadow_coord, 1, (s32)text);
         }
         shadow_coord = center + 2;
@@ -3930,12 +3930,12 @@ void func_8260EA60(void *arg0, s32 arg1) {
         func_826150A4((s8 *)buffer, 128, *(u16 *)(state + 8), *(s16 *)(state + 10),
                       *(s16 *)(state + 136), *(s16 *)(D_8261A5A0 + 20));
         arg0 = buffer; // FAKE: reuses a variable for the buffer pointer to preserve the frame size.
-        func_8004972C(128, 128, 128, 128);
+        Font_SetEnvColor(128, 128, 128, 128);
         text_coord = coords[3] + 48;
         Font_PrintfAligned(shadow_coord, text_coord + 2, 1, (s32)arg0);
-        func_8004972C(255, 255, 255, 255);
+        Font_SetEnvColor(255, 255, 255, 255);
         Font_PrintfAligned(center, text_coord, 1, (s32)arg0);
-        Font_DrawQueuedItems();
+        Font_EndDraw();
     }
 }
 /* mkdraft:func_8260ED40 begin */
@@ -3977,7 +3977,7 @@ void func_8260ED40(void *arg0, s32 arg1) {
     Font_SetActive(8, 0);
     Font_SetActive(8, 0);
     Font_SetLineHeight(0x18);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_PrintfAligned(spD0 + 0x36, spD2 + 0xA, 0, Text_GetString(0x12, 0x33));
     Font_PrintfAligned(spD0 + 0x36, spD2 + 0x92, 0, Text_GetString(0x12, 0x34));
     Font_PrintfAligned(spD0 + ((struct UnkArg0 *)arg0)->unk_24.x / 2, spD2 + 0x105, 1,
@@ -3985,14 +3985,14 @@ void func_8260ED40(void *arg0, s32 arg1) {
     sp38 = spD0 + 0x66;
     for (arg1 = 0; arg1 != 2; arg1++) {
         if (arg1 == D_8261A4AE) {
-            func_8004972C(0xFF, 0xFF, 0, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
         } else {
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         }
         Font_PrintfAligned(sp38, spD2 + 0xBC + arg1 * 0x1F, 0,
                       Text_GetString(0x12, D_8261552C[arg1]));
     }
-    func_8004972C(0xD2, 0, 0, 0xFF);
+    Font_SetEnvColor(0xD2, 0, 0, 0xFF);
     Font_PrintfAligned(spD0 + 0x5C, spD2 + 0x2A, 0,
                   Text_GetString(0x12, BattleSetup_GetModeNameTextId(*(u16 *)((u8 *)spD4 + 0))));
     Font_PrintfAligned(spD0 + 0x5C, spD2 + 0x40, 0,
@@ -4001,13 +4001,13 @@ void func_8260ED40(void *arg0, s32 arg1) {
     BattleSetup_FormatSuspendLabel(bufp, 0x80, *(u16 *)((u8 *)spD4 + 0), *(s16 *)((u8 *)spD4 + 2),
                   *(u8 *)((u8 *)spD4 + 5), *(u8 *)((u8 *)spD4 + 7));
     Font_PrintfAligned(spD0 + 0x5C, spD2 + 0x56, 0, (s32)bufp);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     if (!(*(u16 *)((u8 *)spD4 + 0) & 0xFF00)) {
         func_8004C594(1, *(u8 *)((u8 *)spD4 + 6));
         Text_FormatString(bufp, 0x80, 0x12, 0x32);
         Font_PrintfAligned(spD0 + 0x139, spD2 + 0x6C, 2, (s32)bufp);
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 /* mkdraft:func_8260ED40 end */
 
@@ -5804,7 +5804,7 @@ extern void Audio_PlayCue(s32);
 extern s32 func_82604390(s32);
 extern s32 func_82610D14(void);
 extern s32 Save_SuspendHeaderIsValid(void *);
-extern void BattleSetup_SaveProgressRecord(s32, s32);
+extern void BattleSetup_SaveSuspendData(s32, s32);
 
 void func_82612E1C(u8 *arg0) {
     u8 *first;
@@ -5874,7 +5874,7 @@ void func_82612E1C(u8 *arg0) {
                         } else {
                             ready = 0;
                         }
-                        BattleSetup_SaveProgressRecord(ready, *(s16 *)(player + 0x8C));
+                        BattleSetup_SaveSuspendData(ready, *(s16 *)(player + 0x8C));
                     }
                 } else {
                     if (*(s16 *)(elem + 2) != 0) {
@@ -5994,7 +5994,7 @@ void func_826132D8(void *arg0) {
     }
 }
 
-extern void BattleSetup_SaveProgressRecord(s32, s32);
+extern void BattleSetup_SaveSuspendData(s32, s32);
 void func_826134DC(void *arg0) {
     u8 *first;
     u8 *second;
@@ -6048,7 +6048,7 @@ void func_826134DC(void *arg0) {
                                 (*(s16 *)(state + 0x8C))--;
                             }
                         }
-                        BattleSetup_SaveProgressRecord(flag, *(s16 *)(state + 0x8C));
+                        BattleSetup_SaveSuspendData(flag, *(s16 *)(state + 0x8C));
                         Audio_PlayCue(131);
                     } else {
                         *(s32 *)(*(u8 **)((u8 *)arg0 + 0x110) + 0x9C) = *(u16 *)(*(u8 **)(sub + 8) + 6);

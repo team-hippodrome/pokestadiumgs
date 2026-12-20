@@ -203,7 +203,7 @@ void Fragment46_BuildLookupMatrices(void) {
 }
 
 extern s32 UiScript_Load(s32);
-extern void UiScript_CheckResources(u8 *, s32 *);
+extern void UiScript_LoadResources(u8 *, s32 *);
 
 s32 func_8AE00C1C(s32 arg0) {
     s32 state;
@@ -211,7 +211,7 @@ s32 func_8AE00C1C(s32 arg0) {
     s32 entry;
 
     archive = UiScript_Load(arg0);
-    UiScript_CheckResources((u8 *)archive, NULL);
+    UiScript_LoadResources((u8 *)archive, NULL);
     state = MainPool_AllocState(main_pool_get_available(), 0);
     entry = UiScript_Build(state, archive);
     MainPool_FinalizeAllocation(state);
@@ -1146,7 +1146,7 @@ void func_8AE029D0(void) {
     D_8AE084FE = 0x60;
     D_8AE08500 = 0x10E;
     D_8AE08502 = 0x1E;
-    func_8004C54C(0x19, SpeciesModel_GetName(D_8AE0A15C));
+    func_8004C54C(0x19, Species_GetName(D_8AE0A15C));
     Text_FormatString(D_8AE099B8, 0x100, 0x2B, 4);
     sprintf(D_8AE09950, D_8AE099B8);
     D_8AE09B40 = Font_MeasureTextExtent(1, 0, (s32)D_8AE09950);
@@ -1606,7 +1606,7 @@ block_77: ;
     } else if (D_8AE09E6A == 1) {
         Font_PrintfAligned(0xA0, 0x64, 1, (const char *) D_8AE09B08);
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 // The retail func_8AE03D94 symbol runs to 0x8AE04477: 8 bytes past its epilogue
@@ -2239,7 +2239,7 @@ s32 func_8AE0626C(s32 arg0, s32 arg1) {
     case 6:
     case 7:
         D_8AE07924 = 0;
-        if (GbSave_CountOwnedSpecies(GbTower_GetPort()) >= 100) {
+        if (GbSave_CountOwnedSpecies(GbSave_GetActivePort()) >= 100) {
             D_8AE07924 = 1;
         }
         break;

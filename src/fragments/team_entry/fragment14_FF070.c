@@ -364,7 +364,7 @@ s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
             if (i < ST->unk_137B0[0]) {
                 idx = func_81306EE0(arg0, ST->unk_137F4);
                 buf[count] = rec2->items[idx][i];
-                Party_FromRentalRecord(ENTRY(count), ((u8 (*)[0x18])ST->unk_137B0)[buf[count]] + 4);
+                Pokemon_FromPresetRecord(ENTRY(count), ((u8 (*)[0x18])ST->unk_137B0)[buf[count]] + 4);
                 i++;
                 ENTRY(count)[0x1E] |= 4;
                 count++;
@@ -577,9 +577,9 @@ void func_81308078(u8 *arg0, s16 x0, s16 y, s16 x1, s16 y1, F14Mon *arg5) {
                     // FAKE: empty then-branch (retail branch layout)
                 } else {
                     if (func_8130456C(OWNER, &arg5[i])) {
-                        func_8004972C(0xFF, 0xFF, 0xFF, (s32)(SCALE * 255.00f / 16));
+                        Font_SetEnvColor(0xFF, 0xFF, 0xFF, (s32)(SCALE * 255.00f / 16));
                     } else {
-                        func_8004972C(0x96, 0x96, 0x96, (s32)(SCALE * 255.000f / 16));
+                        Font_SetEnvColor(0x96, 0x96, 0x96, (s32)(SCALE * 255.000f / 16));
                     }
                     Font_SetActive(4, 1);
                     Font_Printf(sx + 0x29, y + 2, arg5[i].name);
@@ -590,7 +590,7 @@ void func_81308078(u8 *arg0, s16 x0, s16 y, s16 x1, s16 y1, F14Mon *arg5) {
             }
         }
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, SCALE * 255.0000f / 16);
     func_8160852C();

@@ -116,12 +116,12 @@ s32 AreaSelect_MaikoFaceAnimNodeCb(s32 arg0, void *arg1) {
 /* mkdraft:AreaSelect_InitContext begin */
 extern void _bzero(void *, s32);
 extern s32 UiScript_Load(s32 arg0);
-extern void UiScript_CheckResources(u8 *cursor, s32 *flags);
+extern void UiScript_LoadResources(u8 *cursor, s32 *flags);
 extern void UiNode_SetCallback(void *arg0, void *arg1, void *arg2);
 
 // Slide state kept between this fragment's geo callbacks; AreaSelect_Main passes
 // the address of sAreaSelectContext to AreaSelect_InitContext. Fields 0x8-0x18 hold the cursors
-// that UiScript_CheckResources scans for the condition flags combined at 0x8220025C.
+// that UiScript_LoadResources scans for the condition flags combined at 0x8220025C.
 
 // arg0 is typed s32 * by the file's prototype, which AreaSelect_Main calls with
 // &sAreaSelectContext; the casts below reach the state fields through that prototype.
@@ -146,19 +146,19 @@ void AreaSelect_InitContext(s32 *arg0, s32 arg1) {
     ((AreaSelectContext *)arg0)->messageUiLayout = (u8 *)UiScript_Load(0xAA);
     ((AreaSelectContext *)arg0)->subMenuUiLayout = (u8 *)UiScript_Load(0xBD);
     if (((AreaSelectContext *)arg0)->maikoLayout != NULL) {
-        UiScript_CheckResources(((AreaSelectContext *)arg0)->maikoLayout, &scan_flags_0);
+        UiScript_LoadResources(((AreaSelectContext *)arg0)->maikoLayout, &scan_flags_0);
     }
     if (((AreaSelectContext *)arg0)->gbCheckLayout != NULL) {
-        UiScript_CheckResources(((AreaSelectContext *)arg0)->gbCheckLayout, &scan_flags_1);
+        UiScript_LoadResources(((AreaSelectContext *)arg0)->gbCheckLayout, &scan_flags_1);
     }
     if (((AreaSelectContext *)arg0)->mainUiLayout != NULL) {
-        UiScript_CheckResources(((AreaSelectContext *)arg0)->mainUiLayout, &scan_flags_2);
+        UiScript_LoadResources(((AreaSelectContext *)arg0)->mainUiLayout, &scan_flags_2);
     }
     if (((AreaSelectContext *)arg0)->messageUiLayout != NULL) {
-        UiScript_CheckResources(((AreaSelectContext *)arg0)->messageUiLayout, &scan_flags_3);
+        UiScript_LoadResources(((AreaSelectContext *)arg0)->messageUiLayout, &scan_flags_3);
     }
     if (((AreaSelectContext *)arg0)->subMenuUiLayout != NULL) {
-        UiScript_CheckResources(((AreaSelectContext *)arg0)->subMenuUiLayout, &scan_flags_4);
+        UiScript_LoadResources(((AreaSelectContext *)arg0)->subMenuUiLayout, &scan_flags_4);
     }
     ResourceManager_LoadTextureFile(0xE);
     Font_Init(scan_flags_0 | 8 | scan_flags_1 | scan_flags_2 | scan_flags_3 | scan_flags_4, 0);

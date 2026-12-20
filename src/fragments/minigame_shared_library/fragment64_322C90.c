@@ -208,7 +208,7 @@ s32 func_87F006BC(void) {
 
 M2C_UNK Font_Printf(M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK Font_SetActive(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_8004972C(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK Font_SetEnvColor(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK Font_ResetDrawState();                            /* extern */
 extern M2C_UNK D_87F11430;
 extern M2C_UNK D_87F11434;
@@ -219,7 +219,7 @@ void func_87F0085C(void) {
     if (!(M2C_FIELD(D_87F11768, s32 *, 8) & 1) && (M2C_FIELD(D_87F11768, s32 *, 0x10) < 4)) {
         Font_ResetDrawState();
         Font_SetActive(8, 0);
-        func_8004972C(0xFF, 0xFF, 0, (s32) (M2C_FIELD(D_87F11768, f32 *, 0x14) * 255.0f));
+        Font_SetEnvColor(0xFF, 0xFF, 0, (s32) (M2C_FIELD(D_87F11768, f32 *, 0x14) * 255.0f));
         temp_a3 = M2C_FIELD(D_87F11768, s32 *, 0x10);
         if (temp_a3 == 0) {
             Font_Printf(0x80, 0x6E, &D_87F11430, temp_a3);

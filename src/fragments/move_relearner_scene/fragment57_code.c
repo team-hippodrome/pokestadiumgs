@@ -597,14 +597,14 @@ s32 func_833018B8(s32 arg0, void *arg1) {
 }
 
 extern ColorAdjustment D_8330A2A4;
-extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, ColorAdjustment, s32);
+extern s32 SceneLoader_RequestModelLoad(s32, u16, ColorAdjustment, s32);
 extern ColorAdjustment Model_ComputeNicknameColorVariant(u8 *);
 extern s32 Pokemon_IsShinyDvs(s32);
 void func_833018E8(void) {
     unk_func_833018E8 *var_s0 = (unk_func_833018E8 *)(D_83308E34 + 4);
     s32 var_v0;
 
-    PokeIcon_RequestFrameLoadWithVariant(D_8330A4CC, D_8330ABDA, D_8330A2A4, D_8330A2A8);
+    SceneLoader_RequestModelLoad(D_8330A4CC, D_8330ABDA, D_8330A2A4, D_8330A2A8);
     D_8330A2A4 = Model_ComputeNicknameColorVariant((u8 *)var_s0);
     D_8330A2A8 = Pokemon_IsShinyDvs(var_s0->unk_16);
     if (*(s16 *)(D_83308E34 + 2) != -1) {
@@ -626,7 +626,7 @@ extern ColorAdjustment D_833091DC;
 extern void func_80041FA0(s32, u16, ColorAdjustment);
 extern u32 Math_NextLcg(void);
 // Declared non-void here: retail never reuses $v0 after this call.
-extern s32 PokeIcon_WaitFrameLoad(s32);
+extern s32 SceneLoader_WaitModelLoad(s32);
 extern void *BinArchive_GetFile(s32, s32);
 extern void ModelRenderer_ClearDisplayObject(void *);
 extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
@@ -676,7 +676,7 @@ void func_833019CC(void) {
     } else {
         func_833018E8();
     }
-    PokeIcon_WaitFrameLoad(D_8330A4CC);
+    SceneLoader_WaitModelLoad(D_8330A4CC);
     A2B0_S(0x28) = 0;
     D_8330AC00 = D_8330AC04;
     *(s16 *)(D_8330AC00 + 0x658) = D_8330ABD8;
@@ -765,12 +765,12 @@ s32 func_83301C60(void) {
             D_8330ABE0 = Math_NextLcg() % 101 + 1;
             func_80041FA0(D_8330A4CC, *(u16 *)((u8 *)&D_8330ABD8 + 2), D_833091E0);
         } else {
-            PokeIcon_RequestFrameLoadWithVariant(D_8330A4CC, *(u16 *)((u8 *)&D_8330ABD8 + 2), D_8330A2A4, D_8330A2A8);
+            SceneLoader_RequestModelLoad(D_8330A4CC, *(u16 *)((u8 *)&D_8330ABD8 + 2), D_8330A2A4, D_8330A2A8);
             D_8330A2A4 = Model_ComputeNicknameColorVariant(D_83308E34 + 4);
             D_8330A2A8 = Pokemon_IsShinyDvs(*(u16 *)(D_83308E34 + 0x1A));
             func_833018E8();
         }
-        PokeIcon_WaitFrameLoad((&D_8330A4CC)[i]);
+        SceneLoader_WaitModelLoad((&D_8330A4CC)[i]);
         D_8330AC04 = (u8 *)main_pool_alloc(0x7F8, 0);
         _bzero(D_8330AC04, 0x7F8);
         D_8330AC00 = D_8330AC04;
@@ -888,10 +888,10 @@ void func_83302180(void *arg0) {
 
 extern void Font_PrintfAligned(s32 x, s32 y, s32 mode, const char *format, ...);
 extern void Font_SetActive(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
+extern void Font_SetEnvColor(s32, s32, s32, s32);
 extern void Font_SetPrimColor(s32, s32, s32, s32);
 extern void Font_ResetDrawState(void);
-extern void Font_DrawQueuedItems(void);
+extern void Font_EndDraw(void);
 extern void Font_EnableTwoCycleTexturing(void);
 extern void Font_DisableTwoCycleTexturing(void);
 
@@ -921,7 +921,7 @@ void func_83302290(void) {
     Font_ResetDrawState();
     Font_SetActive(1, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(255, 255, 255, 255);
+    Font_SetEnvColor(255, 255, 255, 255);
     Font_SetPrimColor(255, 255, 255, 255);
     idx = D_8330A2CC;
     Font_PrintfAligned(0xA0, 0x19, 1, "PAUSE");
@@ -1002,7 +1002,7 @@ void func_83302290(void) {
         }
     }
     Font_DisableTwoCycleTexturing();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 #undef LIGHT
@@ -1024,7 +1024,7 @@ void func_83302AC8(void) {
     Font_ResetDrawState();
     Font_SetActive(1, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_PrintfAligned(20, 20, 0, "frame:%d", D_8330A2B0.frame);
     if (D_8330A2B0.unk_10 < 3) {
@@ -1045,7 +1045,7 @@ void func_83302AC8(void) {
         Font_PrintfAligned(20, 90, 0, "cam fovy:%0.1f", D_8330ACDC);
     }
     Font_DisableTwoCycleTexturing();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 /* mkdraft:func_83302D8C begin */
@@ -1083,7 +1083,7 @@ void func_83302D8C(void) {
         Font_ResetDrawState();
         Font_SetActive(2, 1);
         Font_EnableTwoCycleTexturing();
-        func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xC8);
         line_y = dialog->draw_y + 0xE;
         Font_SetLineHeight(0xE);
@@ -1113,7 +1113,7 @@ void func_83302D8C(void) {
             }
         }
         Font_DisableTwoCycleTexturing();
-        Font_DrawQueuedItems();
+        Font_EndDraw();
     }
 }
 /* mkdraft:func_83302D8C end */

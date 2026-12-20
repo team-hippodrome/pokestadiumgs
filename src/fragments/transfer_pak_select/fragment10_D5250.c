@@ -130,24 +130,24 @@ void func_82800BC8(s32 arg0, f32 arg1) {
     cursor += Texture_GetWidth(texture) + 6;
     Font_ResetDrawState();
     Font_SetActive(8, 1);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_Printf(cursor, 0x162, label_a);
     cursor = cursor + width_a + 0x1E;
     // The selected row is drawn white first; the other row is dimmed to 0xAA.
     if (arg0 != 0) {
         Font_SetActive(8, 1);
         Font_Printf(cursor, 0x157, label_b);
-        func_8004972C(0xAA, 0xAA, 0xAA, 0xAA);
+        Font_SetEnvColor(0xAA, 0xAA, 0xAA, 0xAA);
         Font_SetActive(4, 1);
         Font_Printf(cursor, 0x171, label_c);
     } else {
         Font_SetActive(8, 1);
         Font_Printf(cursor, 0x16D, label_c);
-        func_8004972C(0xAA, 0xAA, 0xAA, 0xAA);
+        Font_SetEnvColor(0xAA, 0xAA, 0xAA, 0xAA);
         Font_SetActive(4, 1);
         Font_Printf(cursor, 0x157, label_b);
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 /* mkdraft:func_82800BC8 end */
 
@@ -205,7 +205,7 @@ void func_82801144(void) {
     Font_Printf(0x70, 0xE7, result1);
     Font_SetActive(8, 1);
     Font_PrintfAligned(0x20E, 0x14B, 2, result2);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 s32 func_828011F8(s32 arg0) {
@@ -677,7 +677,7 @@ void func_82801D7C(u8 *arg0, s32 arg1, s32 arg2) {
         Font_SetActive(0x10, 1);
         Font_SetLineHeight(0x14);
         Font_PrintfAligned(arg1, (s16)arg2 + 7, 1, text);
-        Font_DrawQueuedItems();
+        Font_EndDraw();
     }
     func_81607408();
 }
@@ -714,7 +714,7 @@ void func_82801F88(u8 *arg0, s32 arg1) {
             Font_SetActive(4, 1);
             Font_SetLineHeight(20);
             Font_Printf(position[0] + 7, position[1] + 7, text);
-            Font_DrawQueuedItems();
+            Font_EndDraw();
         }
         func_81607408();
     }
@@ -855,7 +855,7 @@ void func_82802224(u8 *arg0, void *arg1) {
                 if (arg0[144] & (1 << i)) {
                     scale = func_818014A8();
                     value = 128.0f * scale + 127.0f;
-                    func_8004972C(value, value, 127, 255);
+                    Font_SetEnvColor(value, value, 127, 255);
                 }
                 Font_PrintfAligned(rect[2] / 2 + rect[0], rect[1] + 7, 1, (s32)(arg0 + 28 + i * 12));
                 Font_SetActive(4, 0);
@@ -866,7 +866,7 @@ void func_82802224(u8 *arg0, void *arg1) {
                     value = Text_GetString(13, 9);
                     Font_PrintfAligned(rect[2] / 2 + rect[0], rect[1] + 31, 1, "%s %s", value, Text_GetString(23, 65));
                 }
-                Font_DrawQueuedItems();
+                Font_EndDraw();
             }
             if (!func_82800BB4(arg0) || kind[24] != 2) {
                 func_82801F88(arg0, i);

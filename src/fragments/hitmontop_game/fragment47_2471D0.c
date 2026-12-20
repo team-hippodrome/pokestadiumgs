@@ -956,7 +956,7 @@ void func_860037D8(u8 *arg0, u8 *arg1, s32 *arg2, f64 *arg3) {
     }
 }
 
-extern void Audio_PlaySoundWithResource(u16, void *);
+extern void Audio_PlaySoundWithPan(u16, void *);
 
 void func_86003868(u8 *first, u8 *second, void *sound_context, f64 impact) {
     s32 next_index_first;
@@ -974,11 +974,11 @@ void func_86003868(u8 *first, u8 *second, void *sound_context, f64 impact) {
     func_860037D8(second, first, &next_index_second, &next_timer_second);
 
     if (*(f64 *)(D_8600DE30 + 0x2A0) < impact && special_pair) {
-        Audio_PlaySoundWithResource(20228, sound_context);
+        Audio_PlaySoundWithPan(20228, sound_context);
     } else if (*(f64 *)(D_8600DE30 + 0x298) < impact) {
-        Audio_PlaySoundWithResource(20231, sound_context);
+        Audio_PlaySoundWithPan(20231, sound_context);
     } else if (*(f64 *)(D_8600DE30 + 0x290) < impact) {
-        Audio_PlaySoundWithResource(20227, sound_context);
+        Audio_PlaySoundWithPan(20227, sound_context);
     }
 
     *(s32 *)(first + 0x1818) = next_index_first;

@@ -1081,7 +1081,7 @@ extern void func_87F06EAC(s32, void *, void *);
 extern void func_87F09EBC(void *, void *);
 extern void ModelLibrary_Load(s32);
 extern s32 UiScript_Load(s32);
-extern void UiScript_CheckResources(s32, s32 *);
+extern void UiScript_LoadResources(s32, s32 *);
 extern void Font_Init(s32, s32);
 extern void Asset_LoadToSegment(s32, void *, void *, s32);
 extern void StageContext_Activate(s32);
@@ -1123,42 +1123,42 @@ s32 func_86902134(s32 arg0, s32 arg1) {
     temp_v0 = UiScript_Load(126);
     D_8690FAE0[0] = temp_v0;
     if (temp_v0 != 0) {
-        UiScript_CheckResources(D_8690FAE0[0], &flags);
+        UiScript_LoadResources(D_8690FAE0[0], &flags);
     }
     temp_v0 = UiScript_Load(129);
     D_8690FAE0[1] = temp_v0;
     if (temp_v0 != 0) {
-        UiScript_CheckResources(D_8690FAE0[1], &flags);
+        UiScript_LoadResources(D_8690FAE0[1], &flags);
     }
     temp_v0 = UiScript_Load(127);
     D_8690FAE0[2] = temp_v0;
     if (temp_v0 != 0) {
-        UiScript_CheckResources(D_8690FAE0[2], &flags);
+        UiScript_LoadResources(D_8690FAE0[2], &flags);
     }
     temp_v0 = UiScript_Load(128);
     D_8690FAE0[3] = temp_v0;
     if (temp_v0 != 0) {
-        UiScript_CheckResources(D_8690FAE0[3], &flags);
+        UiScript_LoadResources(D_8690FAE0[3], &flags);
     }
     temp_v0 = UiScript_Load(130);
     D_8690FAD0[0] = temp_v0;
     if (temp_v0 != 0) {
-        UiScript_CheckResources(D_8690FAD0[0], &flags);
+        UiScript_LoadResources(D_8690FAD0[0], &flags);
     }
     temp_v0 = UiScript_Load(131);
     D_8690FAD0[1] = temp_v0;
     if (temp_v0 != 0) {
-        UiScript_CheckResources(D_8690FAD0[1], &flags);
+        UiScript_LoadResources(D_8690FAD0[1], &flags);
     }
     temp_v0 = UiScript_Load(125);
     D_8690FAD0[2] = temp_v0;
     if (temp_v0 != 0) {
-        UiScript_CheckResources(D_8690FAD0[2], &flags);
+        UiScript_LoadResources(D_8690FAD0[2], &flags);
     }
     temp_v0 = UiScript_Load(133);
     D_8690FAD0[3] = temp_v0;
     if (temp_v0 != 0) {
-        UiScript_CheckResources(D_8690FAD0[3], &flags);
+        UiScript_LoadResources(D_8690FAD0[3], &flags);
     }
     Font_Init(D_8690F9F0 | 0x29 | D_8690FA40 | flags, 0);
     Asset_LoadToSegment((u32)((s32)&D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);

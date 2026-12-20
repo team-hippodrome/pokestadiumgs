@@ -221,7 +221,7 @@ void func_81602DA4(s32 arg0) {
     void *temp_v0;
 
     temp_v0 = func_81602C68(arg0);
-    func_8004972C((*(u8 *)((u8 *)(temp_v0) + (0))), (*(u8 *)((u8 *)(temp_v0) + (1))), (*(u8 *)((u8 *)(temp_v0) + (2))), 0xFF);
+    Font_SetEnvColor((*(u8 *)((u8 *)(temp_v0) + (0))), (*(u8 *)((u8 *)(temp_v0) + (1))), (*(u8 *)((u8 *)(temp_v0) + (2))), 0xFF);
 }
 
 extern void ResourceManager_LoadTextureFile(s32);
@@ -732,9 +732,9 @@ void func_8160615C(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
     gSPDisplayList(D_800D0510++, D_80094F50);
     Font_ResetDrawState();
     Font_SetActive(8, -4);
-    func_8004972C(0xFF, 0xFF, 0xFF, (s32)(255.0f * arg3));
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, (s32)(255.0f * arg3));
     Font_Printf(arg0 - 6, arg1 - 0x11, D_8160C0C0, arg2);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 /* mkdraft:func_8160615C end */
 
@@ -763,7 +763,7 @@ void func_81606304(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             Font_SetActive(4, 0);
             Font_Printf(arg0 + width + 0xA4, arg1 + 0x12, Type_GetName(Move_GetType(idx)));
             Font_SetActive(4, 0);
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
             Font_Printf(arg0 + 0xA4, arg1 + 0x12, "%s%s", Text_GetString(0xD, 1), Text_GetString(0xD, 0x16));
             if (val < 2) {
                 Font_Printf(arg0 + 0xE, arg1 + 0x26, "%s%s---", Text_GetString(0xD, 0xF), Text_GetString(0xD, 0x16));
@@ -774,7 +774,7 @@ void func_81606304(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             Font_Printf(arg0 + 0x95, arg1 + 0x26, "%s%s%3.0f", Text_GetString(0xD, 0x10), Text_GetString(0xD, 0x16), (f64)pct);
             Font_SetLineHeight(0x14);
             Font_Printf(arg0 + 0xE, arg1 + 0x3E, Text_GetString(7, arg4 - 1));
-            Font_DrawQueuedItems();
+            Font_EndDraw();
             Fragment11_SetClippedScissor(&D_800D0510, 0, 0, 0x280, 0x1E0);
         }
     }
@@ -1172,7 +1172,7 @@ void func_816078C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     Font_SetActive(4, 1);
     gDPSetRenderMode(D_800D0510++, 0, 0x0F0A7008);
     Font_PrintfAligned(arg0 + offset, arg1, 0, D_8160C118, format, buf);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 /* mkdraft:func_81607B1C begin */
@@ -1445,7 +1445,7 @@ void func_81609170(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
         Font_SetActive(arg2, arg3);
         Font_SetLineHeight(arg4);
         Font_PrintfAligned(arg0, arg1 + arg6, 1, arg8);
-        Font_DrawQueuedItems();
+        Font_EndDraw();
     }
 }
 /* mkdraft:func_81609170 end */
@@ -1503,9 +1503,9 @@ void func_8160955C(s32 arg0, s32 arg1, s32 arg2) {
     text = Text_GetString(0xF, arg2 + 0x25);
     Font_ResetDrawState();
     Font_SetActive(8, 1);
-    func_8004972C(color[0], color[1], color[2], 0xFF);
+    Font_SetEnvColor(color[0], color[1], color[2], 0xFF);
     Font_PrintfAligned(arg0, arg1 - 0xA, 1, text);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 /* mkdraft:func_8160955C end */
 

@@ -282,12 +282,12 @@ void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     actors = func_8005FE58(save_index, 1);
     map_objects = GbSave_GetMapObjectPtr(save_index, map_slot);
     _bzero(actors, 160);
-    RoomDecor_ClearPlacedList();
-    RoomDecor_AddPlaced(1, 1);
-    RoomDecor_AddPlaced(240, sprites[0]);
-    RoomDecor_AddPlaced(241, sprites[1]);
-    RoomDecor_AddPlaced(242, sprites[2]);
-    RoomDecor_AddPlaced(243, sprites[3]);
+    RoomDecor_ClearSpriteList();
+    RoomDecor_AddSprite(1, 1);
+    RoomDecor_AddSprite(240, sprites[0]);
+    RoomDecor_AddSprite(241, sprites[1]);
+    RoomDecor_AddSprite(242, sprites[2]);
+    RoomDecor_AddSprite(243, sprites[3]);
     if (is_crystal) {
         RoomDecor_SortSpritesByClass();
     }
@@ -300,7 +300,7 @@ void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     if (decorations[4] != 0) {
         *(Fragment87ActorTemplate *)actors = D_81B00FF0;
         actors[1] = map_slot;
-        actors[2] = RoomDecor_FindPlacedValue(240);
+        actors[2] = RoomDecor_GetSpriteTileOffset(240);
         actors[6] = (actors[6] & 0xF8) + func_81B006EC(decorations[4]);
         map_objects[0] = next_object++;
         actors += 40;
@@ -315,7 +315,7 @@ void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     if (decorations[5] != 0) {
         *(Fragment87ActorTemplate *)actors = D_81B01018;
         actors[1] = map_slot;
-        actors[2] = RoomDecor_FindPlacedValue(241);
+        actors[2] = RoomDecor_GetSpriteTileOffset(241);
         actors[6] = (actors[6] & 0xF8) + func_81B00728(decorations[5]);
         map_objects[0] = next_object++;
         actors += 40;
@@ -330,7 +330,7 @@ void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     if (decorations[6] != 0) {
         *(Fragment87ActorTemplate *)actors = D_81B01040;
         actors[1] = map_slot;
-        actors[2] = RoomDecor_FindPlacedValue(242);
+        actors[2] = RoomDecor_GetSpriteTileOffset(242);
         actors[6] = (actors[6] & 0xF8) + func_81B00728(decorations[6]);
         map_objects[0] = next_object++;
         actors += 40;
@@ -345,7 +345,7 @@ void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     if (decorations[7] != 0) {
         *(Fragment87ActorTemplate *)actors = D_81B01068;
         actors[1] = map_slot;
-        actors[2] = RoomDecor_FindPlacedValue(243);
+        actors[2] = RoomDecor_GetSpriteTileOffset(243);
         actors[6] = (actors[6] & 0xF8) + func_81B00764(decorations[7]);
         map_objects[0] = next_object++;
         actors += 40;

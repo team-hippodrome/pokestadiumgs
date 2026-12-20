@@ -73,15 +73,15 @@ void func_8F700420(void) {
     if (D_8F701358->kind != 8) {
         do {
             if (index == D_8F7023B4) {
-                func_8004972C(255, 255, 200, 255);
+                Font_SetEnvColor(255, 255, 200, 255);
             } else {
-                func_8004972C(128, 128, 100, 255);
+                Font_SetEnvColor(128, 128, 100, 255);
             }
             func_8F700028(&D_8F701358[index]);
             index++;
         } while (D_8F701358[index].kind != 8);
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 
@@ -91,7 +91,7 @@ void func_8F700538(u8 arg0) {
     if (!arg0) {
         return;
     }
-    Dma_WriteChunks(&D_8F702368, (temp_a2 = D_15833A0 + arg0 * 0x44) - 0x44, temp_a2, 0);
+    Dma_ReadRomChunks(&D_8F702368, (temp_a2 = D_15833A0 + arg0 * 0x44) - 0x44, temp_a2, 0);
 }
 void func_8F70058C(u8 arg0) {
     u8 *temp_a2;

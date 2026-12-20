@@ -289,11 +289,11 @@ void func_8130DA04(u8 *arg0, void *arg1) {
                 if (func_8130CEAC(arg0) > 0) {
                     do {
                         if (index == *(s8 *)(arg0 + 0x36)) {
-                            func_8004972C(0xFF, 0xFF, 0, 0xFF);
+                            Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
                         } else if (index == 0 && func_8130CE3C(arg0) != 0) {
-                            func_8004972C(0x80, 0x80, 0x80, 0xFF);
+                            Font_SetEnvColor(0x80, 0x80, 0x80, 0xFF);
                         } else {
-                            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+                            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
                         }
                         switch (index) {
                         case 0:
@@ -309,10 +309,10 @@ void func_8130DA04(u8 *arg0, void *arg1) {
                         index++;
                     } while (index < func_8130CEAC(arg0));
                 }
-                func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+                Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
                 Font_Printf(origin_x + 0x27, (origin_y + lift) + 0x70, Text_GetString(0xF, 7));
                 Font_Printf(origin_x + 0x27, origin_y + 0xA6, Text_GetString(0xF, 8));
-                Font_DrawQueuedItems();
+                Font_EndDraw();
             } else {
                 gSPDisplayList(D_800D0510++, D_80094E38);
                 Texture_Draw(origin_x + 0xE, origin_y + 0xB, ResourceManager_GetTexture(0x33, 2), 0, 0);
@@ -320,7 +320,7 @@ void func_8130DA04(u8 *arg0, void *arg1) {
                 Font_ResetDrawState();
                 Font_SetActive(4, 1);
                 Font_Printf(origin_x + 0x27, origin_y + 0xF, Text_GetString(0xF, 7));
-                Font_DrawQueuedItems();
+                Font_EndDraw();
             }
             func_81607408();
         }
@@ -400,7 +400,7 @@ void func_8130DEB8(u8 *arg0, void *arg1) {
                 func_81602DA4(Move_GetType(data[2 + i]));
                 Font_Printf(x + xo, D_813127D0[i] + y, name);
             }
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
             Font_SetActive(8, 1);
             Font_Printf(x + 0xE, y + 0xE, "%s%s", data + 0x34, func_816087C8(data));
             Font_SetActive(4, 1);
@@ -411,7 +411,7 @@ void func_8130DEB8(u8 *arg0, void *arg1) {
                 Font_SetActive(4, 1);
                 Font_Printf(x + 0xE2, y + 0x12, "%s%03d", Text_GetString(0xD, 0x11), data[0]);
                 Font_SetActive(4, 1);
-                Font_Printf(x + 0x13A, y + 0x12, SpeciesModel_GetName(data[0]));
+                Font_Printf(x + 0x13A, y + 0x12, Species_GetName(data[0]));
             }
             Font_SetActive(4, 0);
             Font_Printf(x + 0x6E, y + 0x2C, "%s%s", Text_GetString(0xD, 2), Text_GetString(0xD, 0x1C));
@@ -440,27 +440,27 @@ void func_8130DEB8(u8 *arg0, void *arg1) {
                 Font_SetActive(4, 1);
                 Font_PrintfAligned(x + 0x1D9, y + 0x93, 1, lbl);
                 if (func_8130CE3C(arg0)) {
-                    func_8004972C(0x80, 0x80, 0x80, 0xFF);
+                    Font_SetEnvColor(0x80, 0x80, 0x80, 0xFF);
                 }
                 Font_PrintfAligned(x + 0x1D8, y + 0xA5, 1, lbl2);
-                func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+                Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
             }
             Font_SetActive(4, 2);
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
             Font_Printf(x + 0x6E, y + 0x44, "%s%s", Text_GetString(0xD, 0x12), Text_GetString(0xD, 0x16));
             func_81602DA4(Pokemon_GetType1(data[0]));
             w = Font_MeasureTextExtent(4, 2, "%s%s", Text_GetString(0xD, 0x12), Text_GetString(0xD, 0x16));
             Font_Printf(w + x + 0x6E, y + 0x44, Type_GetName(Pokemon_GetType1(data[0])));
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
             if (Pokemon_GetType1(data[0]) != Pokemon_GetType2(data[0])) {
-                func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+                Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
                 Font_Printf(x + 0x6E, y + 0x57, "%s%s", Text_GetString(0xD, 0x13), Text_GetString(0xD, 0x16));
                 func_81602DA4(Pokemon_GetType2(data[0]));
                 w = Font_MeasureTextExtent(4, 2, "%s%s", Text_GetString(0xD, 0x13), Text_GetString(0xD, 0x16));
                 Font_Printf(w + x + 0x6E, y + 0x57, Type_GetName(Pokemon_GetType2(data[0])));
-                func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+                Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
             }
-            Font_DrawQueuedItems();
+            Font_EndDraw();
         }
         func_81607408();
     }

@@ -477,7 +477,7 @@ extern void Save_FlushBank(s32);
 // clear its own field. When any field's low bit is set (0x55) it also services the
 // GB Tower port D_88006868 through GbSave_CommitAll, GbSave_RequirePakPresent and
 // func_8005ADD8, then walks the three mask bytes at D_88233754 and passes slot+1
-// to Save_CommitAllBankRecords and Save_FlushBank for each byte with a bit in common with the
+// to Save_CommitBankRecords and Save_FlushBank for each byte with a bit in common with the
 // state byte. Returns 1 when D_882345E0 is zero or the port query succeeded; on
 // success the state byte and D_88233750 are cleared, otherwise D_88233750 is set.
 
@@ -529,7 +529,7 @@ s32 func_88201048(void) {
             do {
                 var_s0 = i + 1;
                 if ((*var_s2) & D_882345E0) {
-                    Save_CommitAllBankRecords(var_s0);
+                    Save_CommitBankRecords(var_s0);
                     Save_FlushBank(var_s0);
                 }
                 i++;

@@ -43,22 +43,22 @@ void func_87E1921C(F87E1921C_State *state) {
         gSPTextureRectangle(D_800D0510++, 0, 0, 320 << 2, 240 << 2, G_TX_RENDERTILE, 0, 0, 1024, 1024);
         Font_ResetDrawState();
         Font_SetActive(1, 0);
-        func_8004972C(255, 255, 255, 255);
+        Font_SetEnvColor(255, 255, 255, 255);
         Font_Printf(20, 10, D_87E1B980);
         Font_Printf(20, 20, D_87E1B99C);
         for (i = 0; i < 4; i++) {
             switch (i) {
                 case 0:
-                    func_8004972C(130, 130, 255, 255);
+                    Font_SetEnvColor(130, 130, 255, 255);
                     break;
                 case 1:
-                    func_8004972C(130, 255, 130, 255);
+                    Font_SetEnvColor(130, 255, 130, 255);
                     break;
                 case 2:
-                    func_8004972C(255, 130, 130, 255);
+                    Font_SetEnvColor(255, 130, 130, 255);
                     break;
                 case 3:
-                    func_8004972C(255, 255, 130, 255);
+                    Font_SetEnvColor(255, 255, 130, 255);
                     break;
             }
             if (func_8005DED8(i) && state->players[i].active) {
@@ -106,7 +106,7 @@ void func_87E1921C(F87E1921C_State *state) {
                 }
             }
         }
-        Font_DrawQueuedItems();
+        Font_EndDraw();
     }
 }
 

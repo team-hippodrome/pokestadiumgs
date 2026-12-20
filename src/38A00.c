@@ -236,9 +236,9 @@ s32 GeoNode_CreateUpdateLights(s32 arg0, s32 arg1) {
     return var_a2;
 }
 
-/* Allocates a shadow context node (type 0xE, drawn by Geo_NodeShadowContext)
- * and its shadow settings. Stadium 1 has the same constructor. */
-S1_GraphNode *GeoNode_CreateShadowContext(void *arg0, S1_GraphNode *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u16 arg8) {
+/* Allocates a model context node (type 0xE, drawn by Geo_NodeModelContext): texture and material table
+ * pointers (+0x18, +0x1C, +0x20), their counts and flags (+0x24..+0x28). Built by geo layout command 0x17. */
+S1_GraphNode *GeoNode_CreateModelContext(void *arg0, S1_GraphNode *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u16 arg8) {
     S1_GraphNode *new_var;
     u8 *new_var2;
     if (arg0 != 0) {
@@ -321,7 +321,8 @@ S1_unk_D_86002F34_alt5* GeoNode_CreateTranslateRotate(S1_MainPoolState* arg0, S1
     return arg1;
 }
 
-S1_unk_D_86002F34_alt22* GeoNode_CreateTranslate(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt22* arg1, S1_Vec3f* arg2) {
+/* Allocates a scale node (type 0x13, drawn by Geo_NodeScale) with scale factors *arg2. */
+S1_unk_D_86002F34_alt22* GeoNode_CreateScale(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt22* arg1, S1_Vec3f* arg2) {
     if (arg0 != NULL) {
         arg1 = MainPool_AllocAligned(arg0, sizeof(S1_unk_D_86002F34_alt22), 4);
     }
@@ -424,7 +425,8 @@ void *GeoNode_CreateDisplayListMatrixFromTransform(s32 arg0, s32 arg1, s32 arg2,
     GeoNode_CreateDisplayListMatrix(arg0, arg1, arg2, arg3, temp);
 }
 
-S1_unk_D_86002F34_alt9* GeoNode_CreateScale(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt9* arg1, s32 arg2, Gfx* arg3, S1_Vec3f* arg4,
+/* Allocates a camera-facing billboard node (type 0x18, drawn by Geo_NodeBillboard) for display list arg3. */
+S1_unk_D_86002F34_alt9* GeoNode_CreateBillboard(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt9* arg1, s32 arg2, Gfx* arg3, S1_Vec3f* arg4,
                                    f32 arg5) {
     if (arg0 != NULL) {
         arg1 = MainPool_AllocAligned(arg0, sizeof(S1_unk_D_86002F34_alt9), 4);

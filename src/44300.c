@@ -79,12 +79,12 @@ PokeIconList44300 *PokeIcon_CreateRenderList(void *arg0, s32 arg1, s32 arg2, s32
 }
 extern s32 func_80064728();
 extern s32 func_8004BA34(s32);
-extern void SpeciesModel_GetRotation(s32, void *);
+extern void SpeciesModel_GetPosition(s32, void *);
 extern f32 SpeciesModel_GetScale(s32);
 // Points slot arg1 at a species (arg2 == 0) or a party record (arg2 != 0, arg3 is
 // the record) and marks it for rendering.
 /**
- * Points icon slot arg1 of a PokeIconList44300 (made by PokeIcon_CreateRenderList; slots are 0x24 bytes, rendered by PokeIcon_RenderSlot) at a species (arg2 == 0, arg3 is the species id) or at a Pokemon record (arg2 != 0, arg3 is the record pointer; the species comes from func_80064728) and flags it for rendering (slot flag 1, plus 2 for a record). Also reads the model's default offset and scale for the species via SpeciesModel_GetRotation/SpeciesModel_GetScale.
+ * Points icon slot arg1 of a PokeIconList44300 (made by PokeIcon_CreateRenderList; slots are 0x24 bytes, rendered by PokeIcon_RenderSlot) at a species (arg2 == 0, arg3 is the species id) or at a Pokemon record (arg2 != 0, arg3 is the record pointer; the species comes from func_80064728) and flags it for rendering (slot flag 1, plus 2 for a record). Also reads the model's default offset and scale for the species via SpeciesModel_GetPosition/SpeciesModel_GetScale.
  * Called by PokeIcon_SetSlotSpecies (//@src/44300.c), PokeIcon_SetSlotPokemon (//@src/44300.c).
  */
 s32 PokeIcon_SetSlotSubject(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -112,7 +112,7 @@ s32 PokeIcon_SetSlotSubject(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             temp_s0->unk_00 |= 1;
             sp24 = var_a0;
             temp_s0->unk_06 = func_8004BA34(var_a0);
-            SpeciesModel_GetRotation(sp24, &temp_s0->unk_08);
+            SpeciesModel_GetPosition(sp24, &temp_s0->unk_08);
             temp_s0->unk_14 = SpeciesModel_GetScale(sp24);
             var_v1 = 1;
             temp_s0->unk_1C = arg3;
@@ -326,9 +326,9 @@ void PokeIcon_RenderSlot(PokeIconList44300 *arg0, s32 arg1) {
 
 
 extern u16 func_80037B08(u16, Func80041FA0State);
-extern s32 PokeIcon_PollFrameLoad(s32);
-extern s32 PokeIcon_WaitFrameLoad(s32);
-extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, Func80041FA0State, s32);
+extern s32 SceneLoader_PollModelLoad(s32);
+extern s32 SceneLoader_WaitModelLoad(s32);
+extern s32 SceneLoader_RequestModelLoad(s32, u16, Func80041FA0State, s32);
 extern Func80041FA0State Model_ComputeNicknameColorVariant(u8 *);
 
 
@@ -369,8 +369,8 @@ s32 PokeIcon_UpdateListLoads(u8 *arg0, s32 arg1) {
             }
         }
     } else if (((PokeIconList44300 *)arg0)->unk_00 & 1) {
-        if ((arg1 != 0) ? PokeIcon_WaitFrameLoad((s32)((PokeIconList44300 *)arg0)->unk_08)
-                        : PokeIcon_PollFrameLoad((s32)((PokeIconList44300 *)arg0)->unk_08)) {
+        if ((arg1 != 0) ? SceneLoader_WaitModelLoad((s32)((PokeIconList44300 *)arg0)->unk_08)
+                        : SceneLoader_PollModelLoad((s32)((PokeIconList44300 *)arg0)->unk_08)) {
             ((PokeIconList44300 *)arg0)->unk_00 &= ~1;
             PokeIcon_RenderSlot((PokeIconList44300 *)arg0, ((PokeIconList44300 *)arg0)->unk_04);
             ((PokeIconList44300 *)arg0)->unk_06 = D_80094D80;
@@ -408,7 +408,7 @@ s32 PokeIcon_UpdateListLoads(u8 *arg0, s32 arg1) {
                 if (((PokeIconList44300 *)arg0)->unk_00 & 0x100) {
                     variant = 1;
                 }
-                PokeIcon_RequestFrameLoadWithVariant((s32)((PokeIconList44300 *)arg0)->unk_08, (u16)species, adjustment2, variant);
+                SceneLoader_RequestModelLoad((s32)((PokeIconList44300 *)arg0)->unk_08, (u16)species, adjustment2, variant);
                 ((PokeIconList44300 *)arg0)->unk_04 = i;
                 break;
             }

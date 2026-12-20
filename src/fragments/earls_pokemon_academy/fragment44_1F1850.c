@@ -628,7 +628,7 @@ void func_8AF04894(s32 arg0, u8 *arg1) {
         pos[2] = *(s16 *)(arg1 + 0xA) + pos[1];
         Font_ResetDrawState();
         Font_SetActive(8, 0);
-        func_8004972C(0xFF, 0xFF, 5, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 5, 0xFF);
         switch (D_8AF2BA6C) {
         case 3:
             Font_PrintfAligned(pos[3], pos[2], 1, D_8AF28A90, D_8AF2C584);
@@ -640,7 +640,7 @@ void func_8AF04894(s32 arg0, u8 *arg1) {
             Font_PrintfAligned(pos[3], pos[2], 1, D_8AF28A98, D_8AF2C58C);
         break;
         }
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         break;
     }
 }
@@ -842,7 +842,7 @@ void func_8AF04F38(s32 arg0) {
 
 extern s32 UiScript_Load(s32);
 extern void func_8AC00DF4(s32);
-extern s32 UiScript_CheckResources(u8 *, s32 *);
+extern s32 UiScript_LoadResources(u8 *, s32 *);
 extern void func_8AC03334(s32, s32, s32, void *);
 extern void ResourceManager_LoadTextureFile(s32);
 extern void func_8AC05E40(s32, s32, void *);
@@ -912,7 +912,7 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
             switch (arg1) {
                 case 0x59:
                     if (arg2 == 1) {
-                        UiScript_CheckResources((u8 *)ent[2], 0);
+                        UiScript_LoadResources((u8 *)ent[2], 0);
                         func_8AF04C50(arg0, ent[0], D_8AF27E30);
                         func_8AF04CC8(arg0, ent[0], D_8AF27E30);
                         UiNode_SetCallback(ent[0], func_8AF03D34, (s32)base);
@@ -928,7 +928,7 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     break;
                 case 0x42:
                     if (arg2 == 1) {
-                        UiScript_CheckResources((u8 *)ent[2], 0);
+                        UiScript_LoadResources((u8 *)ent[2], 0);
                         func_8AF04C50(arg0, ent[0], D_8AF28274);
                         func_8AF04CC8(arg0, ent[0], D_8AF28274);
                         UiNode_SetCallback(ent[0], func_8AF03D34, (s32)base);
@@ -943,7 +943,7 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     break;
                 case 0x4D:
                     if (arg2 == 1) {
-                        UiScript_CheckResources((u8 *)ent[2], 0);
+                        UiScript_LoadResources((u8 *)ent[2], 0);
                         func_8AF04C50(arg0, ent[0], D_8AF284E4);
                         func_8AF04CC8(arg0, ent[0], D_8AF284E4);
                         UiNode_SetCallback(ent[0], func_8AF03D34, (s32)base);
@@ -956,13 +956,13 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     }
                     break;
                 case 0x58:
-                    UiScript_CheckResources((u8 *)ent[2], 0);
+                    UiScript_LoadResources((u8 *)ent[2], 0);
                     UiNode_SetCallback(func_8AC06D8C(ent[0], 0x6579655F), func_8AF03730, 0);
                     UiNode_SetCallback(ent[0], func_8AF03F14, (s32)base);
                     break;
                 case 0x30:
                     ResourceManager_LoadTextureFile(sfx);
-                    UiScript_CheckResources((u8 *)ent[2], 0);
+                    UiScript_LoadResources((u8 *)ent[2], 0);
                     D_8AF2BF64 = (u8 *)func_8AC06D8C(ent[0], 0x6F62695F);
                     su = (u8 *)func_8AC06D8C(ent[0], 0x735F755F);
                     D_8AF2C088 = *(s16 *)((u8 *)func_8AC06D8C(ent[0], 0x735F645F) + 0xA) - *(s16 *)(su + 0xA);
@@ -1001,7 +1001,7 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     func_8AC02C80(ent[0], 0x725F6C5F, 0x725F725F, D_8AF2BF88);
                     break;
                 case 4:
-                    UiScript_CheckResources((u8 *)ent[2], 0);
+                    UiScript_LoadResources((u8 *)ent[2], 0);
                     waku = func_8AC06D8C(ent[0], 0x77616B75);
                     *(s32 *)(base + 0x4C8) = waku;
                     UiNode_SetCallback(waku, func_8AF03E38, waku);
@@ -1238,7 +1238,7 @@ extern s32 func_8AF03BC4(s32, void *);
 extern s32 *func_8AF04E2C();
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8AC00FFC(s32);
-extern s32 UiScript_CheckResources(u8 *, s32 *);
+extern s32 UiScript_LoadResources(u8 *, s32 *);
 extern void Audio_PlayMusic(s32);
 
 void func_8AF05EE0(void *arg0) {
@@ -1349,7 +1349,7 @@ loop:
 
     func_8AC00FFC(0x5273635A);
     D_8AF2BF40 = 1;
-    UiScript_CheckResources((u8 *)entry[2], 0);
+    UiScript_LoadResources((u8 *)entry[2], 0);
     *(u16 *)(current + 2) |= 1;
     *(u16 *)(current + 2) |= 2;
     *(u16 *)(old + 2) &= ~1;

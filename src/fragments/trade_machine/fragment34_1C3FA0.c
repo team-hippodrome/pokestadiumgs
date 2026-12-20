@@ -56,7 +56,7 @@ void func_88506AA8(void) {
 /* mkdraft:func_88506B2C begin */
 extern u8 D_8850D6D8;
 
-extern s32 GbSave_RewriteChecksum(s32);
+extern s32 GbSave_InvalidateMainSaveChecksum(s32);
 extern s32 GbSave_CommitBoxes(s32);
 extern s32 GbSave_CommitMailAndGiftBlock(s32);
 extern s32 GbSave_CommitMainSave(s32);
@@ -174,7 +174,7 @@ s32 func_88506B2C(void) {
             if (i < *(s16 *)((u8 *)D_88523010 + 0x24)) {
                 continue;
             }
-            if (GbSave_RewriteChecksum(((s8 *)&D_8850D6D8)[i * 0xA960]) != 0) {
+            if (GbSave_InvalidateMainSaveChecksum(((s8 *)&D_8850D6D8)[i * 0xA960]) != 0) {
                 *(s16 *)((u8 *)D_88523010 + 0x24) += 1;
             } else {
                 break;
@@ -490,7 +490,7 @@ void func_8850779C(void) {
             Font_SetActive(8, 1);
             s0 = (s16)(k * 0x11C + 0x97);
             s2 = 0xA4;
-            { u8 id = (s3[0x1E] & 1) ? 0xFD : s3[0]; Font_DrawString(D_8800687C, s0, s2, SpeciesModel_GetName(id), 1); }
+            { u8 id = (s3[0x1E] & 1) ? 0xFD : s3[0]; Font_DrawString(D_8800687C, s0, s2, Species_GetName(id), 1); }
             s2 = (s16)(s2 + 0x1A);
             if (!(s3[0x1E] & 1)) {
                 Font_DrawString(D_8800687C, s0, s2, (s32)(s3 + 0x34), 1);
@@ -532,7 +532,7 @@ void func_8850779C(void) {
                 Font_DrawString(D_8800687C, 0x112, s2, Text_GetString(0x34, k + 0x12), 1);
             }
         }
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         a2 = (s16)(D_80087E50[*(u16 *)&D_8850D2D0 >> 4] * 3.0f);
         if (D_88523010->mode != 0) {
             if (*(s32 *)(*(u8 **)((u8 *)D_88523010 + 8) + 0x20) == 2 && D_88523018.state != 3) {

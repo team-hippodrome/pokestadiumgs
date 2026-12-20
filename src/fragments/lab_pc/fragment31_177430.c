@@ -310,13 +310,13 @@ void func_882052F8(void) {
     case 2:case 3:case 6:case 7:
         Font_SetActive(16,1);
         for(i=0,y=141-D_88234680[0].y;i!=5;i++,y+=32) {
-            if(i==4 && D_88234680[0].mask.enabled==1) func_8004972C(255,255,255,100);
+            if(i==4 && D_88234680[0].mask.enabled==1) Font_SetEnvColor(255,255,255,100);
             if(D_88234680[0].y<245 && (i==D_88234680[0].unk_08 || (D_88234680[0].state!=6 &&
                 !(D_88234680[0].state==3 && D_88234680[0].unk_28==6 && *(s32 *)((s32)D_88234564+28)==3)))) {
                 if(y<35) Font_DrawString(D_8800687C,403,35,D_88234568[i],1);
                 else Font_DrawString(D_8800687C,403,y,D_88234568[i],1);
             }
-            if(i==4 && D_88234680[0].mask.enabled==1) func_8004972C(255,255,255,255);
+            if(i==4 && D_88234680[0].mask.enabled==1) Font_SetEnvColor(255,255,255,255);
         }
         break;
     }
@@ -326,10 +326,10 @@ void func_882052F8(void) {
     }
     if(D_88234680[0].state==3 && *(s32 *)((s32)D_88234564+28)==2) {
         Font_SetActive(8,2);
-        func_8004972C(255,255,255,Envelope_Advance(&D_882346B0));
+        Font_SetEnvColor(255,255,255,Envelope_Advance(&D_882346B0));
         Font_DrawAlignedText(382,207,2,Text_GetString(31,0));
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
     if(D_88234680[0].state==3 && *(s32 *)((s32)D_88234564+28)==2) {
         alpha=Envelope_Advance(&D_882346BC);
         gSPDisplayList(D_800D0510++,D_88233790);

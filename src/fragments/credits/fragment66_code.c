@@ -269,7 +269,7 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
             step = D_82E06168[0xFBC / 4];
             break;
         }
-        Font_SetEnvColor(0, D_82E07C60[*(s32 *)(event + 0x20)], D_82E07DF0[*(s32 *)(event + 0x20)], D_82E07F80[*(s32 *)(event + 0x20)], 0xFF);
+        Font_SetEnvColorMode(0, D_82E07C60[*(s32 *)(event + 0x20)], D_82E07DF0[*(s32 *)(event + 0x20)], D_82E07F80[*(s32 *)(event + 0x20)], 0xFF);
         Font_SetPrimColorMode(0, 0xFF, 0xFF, 0xFF, 0xFF);
         count = 0;
         for (i = D_82E082A0[*(s32 *)(event + 0x20)]; i <= D_82E08430[*(s32 *)(event + 0x20)]; ) {
@@ -309,7 +309,7 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
             step = D_82E06168[0xFBC / 4];
             break;
         }
-        Font_SetEnvColor(0, D_82E07C60[*(s32 *)(event + 0x20)], D_82E07DF0[*(s32 *)(event + 0x20)], D_82E07F80[*(s32 *)(event + 0x20)], 0xFF);
+        Font_SetEnvColorMode(0, D_82E07C60[*(s32 *)(event + 0x20)], D_82E07DF0[*(s32 *)(event + 0x20)], D_82E07F80[*(s32 *)(event + 0x20)], 0xFF);
         Font_SetPrimColorMode(0, 0xFF, 0xFF, 0xFF, 0xFF);
         count = 0;
         for (i = D_82E082A0[*(s32 *)(event + 0x20)]; i <= D_82E08430[*(s32 *)(event + 0x20)]; ) {
@@ -336,7 +336,7 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
         }
         }
         Font_DisableTwoCycleTexturing();
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         D_82E08750[*(s32 *)(event + 0x20)]++;
         break;
     }
@@ -1190,7 +1190,7 @@ void func_82E0393C(void) {
 
 extern void ModelRenderer_ClearDisplayObject(void*);
 extern s32 UiScript_Load(s32);
-extern void UiScript_CheckResources(u8*, s32*);
+extern void UiScript_LoadResources(u8*, s32*);
 void func_82E04040(s32 scene) {
     void* allocation;
     u8* resource;
@@ -1244,7 +1244,7 @@ void func_82E04040(s32 scene) {
         resource = (u8*)(u32)UiScript_Load(0x8F);
         break;
     }
-    UiScript_CheckResources(resource, 0);
+    UiScript_LoadResources(resource, 0);
     allocation = MainPool_AllocState(main_pool_get_available(), 0);
     D_82E0760C = (u8*)(u32)UiScript_Build((s32)(u32)allocation, (s32)(u32)resource);
     MainPool_FinalizeAllocation(allocation);

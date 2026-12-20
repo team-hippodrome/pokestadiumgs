@@ -500,7 +500,7 @@ extern s32 func_8800005C(void),GbSave_CountOwnedSpecies(s32);
 
 extern void func_88000808(s32,s32,s32,s32,s32),func_880009A8(s32,s16,s16,s16,s32,s32,s32);
 
-extern void Font_ResetDrawState(void),Font_SetActive(s32,s32),Font_SetLineHeight(s32),Font_DrawQueuedItems(void);
+extern void Font_ResetDrawState(void),Font_SetActive(s32,s32),Font_SetLineHeight(s32),Font_EndDraw(void);
 
 extern void *Text_GetString(s32,s32),*Text_FormatString(void *,s32,s32,s32);
 
@@ -598,7 +598,7 @@ void func_8810179C(s32 arg0) {
             Font_SetActive(4,3);
             Font_DrawString(D_8800687C,248,53,Text_GetString(30,1),1);
             Font_PrintfAligned(285,53,0,D_88104E60,D_8800686A);
-            Font_DrawQueuedItems();
+            Font_EndDraw();
         }
         if (*(s8 *)(D_88104E80+8)==0 && D_88006860!=8) {
             s32 active;
@@ -710,7 +710,7 @@ s32 func_881024F8(s32 arg0) {
 
     pool = mem_pool_try_init(0x18000, 0);
     D_88104E80 = Util_Malloc(0x44);
-    D_88006868 = GbTower_GetPort();
+    D_88006868 = GbSave_GetActivePort();
     *(s16 *)(&D_88006868 + 2) = GbSave_GetTrainerId(D_88006868);
     *(&D_88006868 + 4) = func_8005D92C(D_88006868);
     GbSave_GetPlayerName(D_88006868, D_8800686D);

@@ -25,7 +25,7 @@ void func_8414A2F0(arg0, arg1)
     if (arg1 != 0xFF) {
         _bzero(D_841951F8[arg0] + 0x49C, 0x44);
         if (arg1 != 0) {
-            Dma_WriteChunks(buf, (end = D_15833A0 + idx * 0x44) - 0x44, end, 0);
+            Dma_ReadRomChunks(buf, (end = D_15833A0 + idx * 0x44) - 0x44, end, 0);
             _bcopy(buf, D_841951F8[arg0] + 0x49C, 0x44);
         }
     }

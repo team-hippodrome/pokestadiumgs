@@ -150,7 +150,7 @@ void func_8AF2123C(void) {
     extern void func_8AC02C80(s32, s32, s32, u8 *);
     extern u8 func_8AF01654(u8);
     extern void func_8AF1E32C(void *, u8);
-    extern s32 SpeciesModel_GetName(s32);
+    extern s32 Species_GetName(s32);
     extern void func_8004C54C(s32, s32);
     extern s32 Text_GetString(s32, s32);
     extern int sprintf(char *, const char *, ...);
@@ -195,7 +195,7 @@ void func_8AF2123C(void) {
     ones = packed & 0xF;
     func_8AF1E32C(D_8AF39A00, tens);
     func_8AF1E32C(D_8AF39C00, ones);
-    r = SpeciesModel_GetName(D_8AF37798);
+    r = Species_GetName(D_8AF37798);
     func_8004C54C(0x19, r);
     n = func_8AC06D8C((s32)D_8AF3A04C, 0x736C6966);
     *(s16 *)(n + 0x30) = 0x3B;
@@ -520,7 +520,7 @@ void func_8AF21EE0(void) {
     }
 }
 
-extern u8 Save_GetAcademyClassMedal(s32);
+extern u8 Save_GetAcademySectionClearFlag(s32);
 void func_8AF21FBC(s16 arg0) {
     s32 i;
     s16 flags[6];
@@ -529,7 +529,7 @@ void func_8AF21FBC(s16 arg0) {
     i = 0;
     flag = flags;
     do {
-        *flag = Save_GetAcademyClassMedal(i);
+        *flag = Save_GetAcademySectionClearFlag(i);
         i++;
         flag++;
     } while (i != 6);
@@ -709,14 +709,14 @@ s32 func_8AF223C8(void) {
 /* mkdraft:func_8AF223C8 end */
 
 extern void Save_CommitTypedRecord(s32, s32);
-extern void Save_SetAcademyClassMedal(u8, s32);
+extern void Save_SetAcademySectionClearFlag(u8, s32);
 extern void Save_FlushBank(s32);
 s32 func_8AF223C8();
 
 void func_8AF22594(void) {
     if (func_8AF223C8() >= D_8AF3A19C) {
-        D_8AF3A144 = Save_GetAcademyClassMedal(*D_8AF2BDD8);
-        Save_SetAcademyClassMedal(*D_8AF2BDD8, 1);
+        D_8AF3A144 = Save_GetAcademySectionClearFlag(*D_8AF2BDD8);
+        Save_SetAcademySectionClearFlag(*D_8AF2BDD8, 1);
         Save_CommitTypedRecord(0x13, 0);
         Save_FlushBank(3);
     }
@@ -1240,8 +1240,8 @@ label_1:
       if ((*((u16 *) (((u8 *) D_8AF263C0) + 8))) & 0x8000)
       {
         func_8AF00130(0xC2);
-        Save_GetAcademyClassMedal(*D_8AF2BDD8);
-        if (((*(u8 *) (&D_8AF3A144)) == 0) && (Save_GetAcademyClassMedal(*D_8AF2BDD8) == 1) && (D_8AF3A174 == 1))
+        Save_GetAcademySectionClearFlag(*D_8AF2BDD8);
+        if (((*(u8 *) (&D_8AF3A144)) == 0) && (Save_GetAcademySectionClearFlag(*D_8AF2BDD8) == 1) && (D_8AF3A174 == 1))
         {
           func_8AF22608(8);
           func_8AC0080C(4);
@@ -1417,7 +1417,7 @@ label_1:
 }
 
 extern void Font_ResetDrawState();
-extern void Font_DrawQueuedItems();
+extern void Font_EndDraw();
 extern void func_8AC005D8();
 extern void func_8AC075A8();
 void func_8AF2447C(void) {
@@ -1427,5 +1427,5 @@ void func_8AF2447C(void) {
         func_8AC075A8();
     }
     Font_ResetDrawState();
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }

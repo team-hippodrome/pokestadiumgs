@@ -106,8 +106,8 @@ s32 Font_SelectLoadedFont(u8 *state, s32 mode, s32 font) {
 
 /**
  * Environment-color stack: mode 0 overwrites the top RGBA word (unk_54, depth at state+0x7C), mode 1 pushes (max depth 3). Does not emit a display list command.
- * Used by Font_PushEnvColor (which also emits gDPSetEnvColor) and Font_ResetDrawState (text state reset).
- * Called by Font_PushEnvColor (//@src/47580.c), Font_ResetDrawState (//@src/47580.c).
+ * Used by Font_StateSetEnvColor (which also emits gDPSetEnvColor) and Font_ResetDrawState (text state reset).
+ * Called by Font_StateSetEnvColor (//@src/47580.c), Font_ResetDrawState (//@src/47580.c).
  */
 s32 Font_StackSetEnvColor(u8 *arg0, s32 arg1, u8 *arg2) {
     s32 result;
@@ -142,9 +142,9 @@ void Font_PopEnvColor(u8 *arg0) {
     }
 }
 
-/* Puts env color (r, g, b, a) on the text color stack (mode 0 replaces the top, mode 1 pushes)
- * and emits gDPSetEnvColor if it differs from the current top. Returns 1 if applied. */
-s32 Font_PushEnvColor(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a) {
+/* Sets env color (r, g, b, a) on the text color stack of font state `state` (mode 0 replaces the top,
+ * mode 1 pushes) and emits gDPSetEnvColor if it differs from the current top. Returns 1 if applied. */
+s32 Font_StateSetEnvColor(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a) {
     s32 result;
     struct { u8 r, g, b, a; } color;
     result = 0;
@@ -166,8 +166,8 @@ s32 Font_PushEnvColor(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a) {
 
 /**
  * Primitive-color stack: mode 0 overwrites the top RGBA word (unk_64, depth at state+0x7D), mode 1 pushes (max depth 3). Does not emit a display list command.
- * Used by Font_PushPrimColor (which also emits gDPSetPrimColor), Font_ResetDrawState and Font_ResetPrimColorStack.
- * Called by Font_PushPrimColor (//@src/47580.c), Font_ResetDrawState (//@src/47580.c), Font_ResetPrimColorStack (//@src/47580.c).
+ * Used by Font_StateSetPrimColor (which also emits gDPSetPrimColor), Font_ResetDrawState and Font_ResetPrimColorStack.
+ * Called by Font_StateSetPrimColor (//@src/47580.c), Font_ResetDrawState (//@src/47580.c), Font_ResetPrimColorStack (//@src/47580.c).
  */
 s32 Font_StackSetPrimColor(u8 *arg0, s32 arg1, u8 *arg2) {
     s32 result;
@@ -202,9 +202,9 @@ void Font_PopPrimColor(u8 *arg0) {
     }
 }
 
-/* Puts prim color (r, g, b, a) on the text color stack (mode 0 replaces the top, mode 1 pushes)
- * and emits gDPSetPrimColor if it differs from the current top. Returns 1 if applied. */
-s32 Font_PushPrimColor(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a) {
+/* Sets prim color (r, g, b, a) on the text color stack of font state `state` (mode 0 replaces the top,
+ * mode 1 pushes) and emits gDPSetPrimColor if it differs from the current top. Returns 1 if applied. */
+s32 Font_StateSetPrimColor(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a) {
     s32 result;
     struct { u8 r, g, b, a; } color;
     result = 0;
@@ -522,7 +522,7 @@ u8 *Font_Init(s32 flags, s32 side) {
     D_80126F50 = (u8 *)main_pool_alloc_with_func(0x80, side, 0x50524E54, (s32)Font_OnStateFreed);
     if (D_80126F50 != NULL) {
         _bzero(D_80126F50, 0x80);
-        Font_DisableLineBreak();
+        Font_EnableGlyphClipping();
         ((struct FontHeightState *)D_80126F50)->unk_48 = Font_OpenArchive();
         Font_LoadSizes(flags);
         D_80094FB4 = 0;
@@ -540,16 +540,16 @@ void Font_SetFlags(u16 arg0) { D_80094FB4 |= arg0; }
 
 extern u16 D_80094FB4; void func_80047650(u16 arg0) { D_80094FB4 &= ~arg0; }
 
-
-/**
- * Sets bit 0x04 of state+0x7A, which makes Font_DrawGlyph draw glyphs with GfxRect_DrawTextured instead of gSPTextureRectangle (Font_EnableLineBreak clears it). Also run by Font_Init and Font_ResetDrawState.
- * Called by Font_Init (//@src/47580.c), Font_ResetDrawState (//@src/47580.c).
- */
-void Font_DisableLineBreak(void) {
+/* Sets bit 0x04 of the font state's flags (+0x7A). With it set, Font_DrawGlyph draws glyphs with
+ * GfxRect_DrawTextured, which clips them to the scissor box, instead of gSPTextureRectangle. Font_Init
+ * sets it by default. Line breaks are not affected: Font_DrawString handles '\n' without this bit. */
+void Font_EnableGlyphClipping(void) {
     D_80126F50[0x7A] |= 4;
 }
 
-void Font_EnableLineBreak(void) { D_80126F50[0x7A] = (u8)(D_80126F50[0x7A] & ~4); }
+/* Clears bit 0x04 of the font state's flags, so Font_DrawGlyph draws glyphs with gSPTextureRectangle
+ * without scissor clipping. Counterpart of Font_EnableGlyphClipping. */
+void Font_DisableGlyphClipping(void) { D_80126F50[0x7A] = (u8)(D_80126F50[0x7A] & ~4); }
 
 extern void _bzero(void *, s32);
 /* Zeroes arg1 16-byte text item groups at arg0. */
@@ -800,7 +800,7 @@ void Font_TagFont(u8 *arg0, u8 *arg1) {
 
 
 /**
- * COL1 text tag handler: <COL1 LOAD|PUSH r g b a> sets the environment color (Font_PushEnvColor path), <COL1 POP> restores the previous one (Font_PopEnvColor).
+ * COL1 text tag handler: <COL1 LOAD|PUSH r g b a> sets the environment color (Font_StateSetEnvColor path), <COL1 POP> restores the previous one (Font_PopEnvColor).
  * Dispatched as tag 1 by Text_ProcessMarkupTag.
  * Called by Text_ProcessMarkupTag (//@src/47580.c).
  */
@@ -827,7 +827,7 @@ void Font_TagEnvColor(u8 *arg0, u8 *arg1) {
             value1 = Font_ParseTagInt(buffer);
 
             arg1 = Font_NextTagToken(buffer, arg1);
-            Font_PushEnvColor(arg0, type, value3, value2, value1, Font_ParseTagInt(buffer) & 0xFF);
+            Font_StateSetEnvColor(arg0, type, value3, value2, value1, Font_ParseTagInt(buffer) & 0xFF);
             break;
 
         case 10:
@@ -836,7 +836,7 @@ void Font_TagEnvColor(u8 *arg0, u8 *arg1) {
     }
 }
 
-/* Handles a <COL2 ...> markup tag: LOAD/PUSH r g b a pushes a prim color with Font_PushPrimColor
+/* Handles a <COL2 ...> markup tag: LOAD/PUSH r g b a pushes a prim color with Font_StateSetPrimColor
  * and toggles two-cycle texturing when it differs from the base color; POP pops it. */
 void Text_ApplyCol2Tag(u8 *arg0, u8 *arg1) {
     u8 buffer[0x20];
@@ -861,7 +861,7 @@ void Text_ApplyCol2Tag(u8 *arg0, u8 *arg1) {
             blue = Font_ParseTagInt(buffer);
             arg1 = Font_NextTagToken(buffer, arg1);
             alpha = Font_ParseTagInt(buffer);
-            if (Font_PushPrimColor(arg0, type, red, green, blue, alpha)) {
+            if (Font_StateSetPrimColor(arg0, type, red, green, blue, alpha)) {
                 current = ((struct FontHeightState *)arg0)->unk_54[arg0[0x7C]];
                 color[0] = red;
                 color[1] = green;
@@ -956,9 +956,10 @@ void Text_ParseFaceTagArgs(u8 *text) {
     }
 }
 
-/* Parses the two numeric arguments of a WAZA/KOKA icon tag into D_80094FB0 and D_80094FAC (0 when
- * absent), which Text_GetIconTagArgs returns. */
-void Text_ParseIconTagArgs(u8 *text) {
+/* Parses the two numeric arguments of a WAZA (move) or KOKA (move effect) tag into D_80094FB0 (id) and
+ * D_80094FAC (how often the line may trigger, 1-4); 0 when absent. These tags are battle-text trigger
+ * rules in COM trainer lines, read only by Text_GetBattleTriggerTagArgs (e.g. "<WAZA,213,4>" = Attract). */
+void Text_ParseBattleTriggerTagArgs(u8 *text) {
     u8 buffer[0x40];
 
     text = Font_NextTagToken(buffer, text);
@@ -975,12 +976,10 @@ void Text_ParseIconTagArgs(u8 *text) {
     }
 }
 
-/**
- * Text tag handler for the status-condition tags (DOKU, DOKUDOKU, YAKEDO, KOHRI, MAHI, HIRUMI, SHIBARI, KONRAN, MEROMERO, NOROI, AKUMU, YADORIGI, HARE, AME, SUNA: poison, toxic, burn, freeze, paralysis, flinch, bind, confusion, infatuation, curse, nightmare, leech seed, sun, rain, sandstorm).
- * Stores its one argument in D_80094FAC; Text_ProcessMarkupTag sets D_80094FA8 = 6 and D_80094FB0 to the tag's 1-16 index first (measure pass only; read back by Text_GetIconTagArgs).
- * Called by Text_ProcessMarkupTag (//@src/47580.c).
- */
-void Font_TagStatusIcon(u8 *arg0) {
+/* Parses the one argument of a status or weather trigger tag (DOKU, YAKEDO, ... HARE, AME, SUNA) into
+ * D_80094FAC (how often the line may trigger, 1-4). Text_ProcessMarkupTag sets D_80094FA8 = 6 and the
+ * tag's index in D_80094FB0 first. Only runs in the measuring pass, never while drawing. */
+void Text_ParseStatusTriggerTagArg(u8 *arg0) {
     u8 buffer[0x40];
 
     Font_NextTagToken(buffer, arg0);
@@ -1057,91 +1056,91 @@ u8 *Text_ProcessMarkupTag(u8 *state, u8 *input, s32 *x, s32 y, s32 draw) {
             break;
         case 7:
             D_80094FA8 = 8;
-            Text_ParseIconTagArgs(output);
+            Text_ParseBattleTriggerTagArgs(output);
             break;
         case 8:
             D_80094FA8 = 12;
-            Text_ParseIconTagArgs(output);
+            Text_ParseBattleTriggerTagArgs(output);
             break;
         case 9:
             D_80094FA8 = 6;
             D_80094FB0 = 1;
-            Font_TagStatusIcon(output);
+            Text_ParseStatusTriggerTagArg(output);
             break;
         case 10:
             D_80094FA8 = 6;
             D_80094FB0 = 2;
-            Font_TagStatusIcon(output);
+            Text_ParseStatusTriggerTagArg(output);
             break;
         case 11:
             D_80094FA8 = 6;
             D_80094FB0 = 3;
-            Font_TagStatusIcon(output);
+            Text_ParseStatusTriggerTagArg(output);
             break;
         case 12:
             D_80094FA8 = 6;
             D_80094FB0 = 4;
-            Font_TagStatusIcon(output);
+            Text_ParseStatusTriggerTagArg(output);
             break;
         case 13:
             D_80094FA8 = 6;
             D_80094FB0 = 5;
-            Font_TagStatusIcon(output);
+            Text_ParseStatusTriggerTagArg(output);
             break;
         case 14:
             D_80094FA8 = 6;
             D_80094FB0 = 6;
-            Font_TagStatusIcon(output);
+            Text_ParseStatusTriggerTagArg(output);
             break;
         case 15:
             D_80094FA8 = 6;
             D_80094FB0 = 7;
-            Font_TagStatusIcon(output);
+            Text_ParseStatusTriggerTagArg(output);
             break;
         case 16:
             D_80094FA8 = 6;
             D_80094FB0 = 8;
-            Font_TagStatusIcon(output);
+            Text_ParseStatusTriggerTagArg(output);
             break;
         case 17:
             D_80094FA8 = 6;
             D_80094FB0 = 9;
-            Font_TagStatusIcon(output);
+            Text_ParseStatusTriggerTagArg(output);
             break;
         case 18:
             D_80094FA8 = 6;
             D_80094FB0 = 10;
-            Font_TagStatusIcon(output);
+            Text_ParseStatusTriggerTagArg(output);
             break;
         case 19:
             D_80094FA8 = 6;
             D_80094FB0 = 11;
-            Font_TagStatusIcon(output);
+            Text_ParseStatusTriggerTagArg(output);
             break;
         case 20:
             D_80094FA8 = 6;
             D_80094FB0 = 12;
-            Font_TagStatusIcon(output);
+            Text_ParseStatusTriggerTagArg(output);
             break;
         case 21:
             D_80094FA8 = 6;
             D_80094FB0 = 13;
-            Font_TagStatusIcon(output);
+            Text_ParseStatusTriggerTagArg(output);
             break;
         case 22:
             D_80094FA8 = 6;
             D_80094FB0 = 14;
-            Font_TagStatusIcon(output);
+            Text_ParseStatusTriggerTagArg(output);
             break;
         case 23:
             D_80094FA8 = 6;
             D_80094FB0 = 15;
-            Font_TagStatusIcon(output);
+            Text_ParseStatusTriggerTagArg(output);
             break;
         case 24:
             D_80094FA8 = 6;
             D_80094FB0 = 16;
-            Font_TagStatusIcon(output);
+            Text_ParseStatusTriggerTagArg(output);
             break;
         }
     }
@@ -1514,14 +1513,13 @@ void Font_SelectFont(s32 arg0, s32 arg1) {
 
 extern u8 *D_80126F50; void func_80049708(void) { Font_StackPopFont(D_80126F50); }
 
-/**
- * Public wrapper: sets the environment color on the active font state via Font_PushEnvColor (mode, r, g, b, a). func_8004972C passes mode 0.
- * Called by func_81802690 (//@src/fragments/menu_ui_support/fragment4_AFAA0.c), func_81802754 (//@src/fragments/menu_ui_support/fragment4_AFAA0.c), func_82E00E5C (//@src/fragments/credits/fragment66_code.c).
- */
-extern void Font_SetEnvColor(s32,s32,s32,s32,s32); void func_8004972C(s32 a0,s32 a1,s32 a2,s32 a3){Font_SetEnvColor(0,a0,a1,a2,a3);}
+/* Sets the environment color (r, g, b, a) of the active font state, replacing the top of its color
+ * stack (Font_SetEnvColorMode with mode 0). */
+extern void Font_SetEnvColorMode(s32,s32,s32,s32,s32); void Font_SetEnvColor(s32 a0,s32 a1,s32 a2,s32 a3){Font_SetEnvColorMode(0,a0,a1,a2,a3);}
 
-void Font_SetEnvColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    Font_PushEnvColor(D_80126F50, arg0, arg1, arg2, arg3, arg4);
+/* Sets the environment color of the active font state with Font_StateSetEnvColor(mode arg0, r, g, b, a). */
+void Font_SetEnvColorMode(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Font_StateSetEnvColor(D_80126F50, arg0, arg1, arg2, arg3, arg4);
 }
 
 extern u8 *D_80126F50; void func_800497C0(void) { Font_PopEnvColor(D_80126F50); }
@@ -1533,11 +1531,11 @@ void Font_SetPrimColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 /**
- * Public wrapper: sets the primitive color on the active font state via Font_PushPrimColor (mode, r, g, b, a). Font_SetPrimColor passes mode 0.
+ * Public wrapper: sets the primitive color on the active font state via Font_StateSetPrimColor (mode, r, g, b, a). Font_SetPrimColor passes mode 0.
  * Called by 4 functions: Font_SetPrimColor in //@src/47580.c; func_81802690, func_81802754 in //@src/fragments/menu_ui_support/; func_82E00E5C in //@src/fragments/credits/.
  */
 void Font_SetPrimColorMode(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    Font_PushPrimColor(D_80126F50, arg0, arg1, arg2, arg3, arg4);
+    Font_StateSetPrimColor(D_80126F50, arg0, arg1, arg2, arg3, arg4);
 }
 
 extern u8 *D_80126F50; void func_80049878(void) { Font_PopPrimColor(D_80126F50); }
@@ -1557,7 +1555,7 @@ void Font_ResetDrawState(void) {
     flags = D_80126F50[0x7A];
     D_80126F50[0x7A] = 0;
     if (flags & 4) {
-        Font_DisableLineBreak();
+        Font_EnableGlyphClipping();
     }
     D_80126F50[0x79] = 0x28;
     ((struct FontHeightState *)D_80126F50)->unk_4C = 0;
@@ -1577,9 +1575,10 @@ void Font_ResetDrawState(void) {
     gSPDisplayList(D_800D0510++, D_80094FB8);
 }
 
-/* Draws and frees the items queued in each registered text item group, running the group's
- * callback and drawing its asset for items with flag 2. */
-void Font_DrawQueuedItems(void) {
+/* Ends a text draw: if item groups are registered, draws and frees their queued items (running each
+ * group's callback and drawing its asset for items with flag 2), then always emits the closing display
+ * list D_80095000. Callers pair it with Font_ResetDrawState. */
+void Font_EndDraw(void) {
     s32 i;
     struct FontItemGroup *group;
     struct FontQueuedItem **link;
@@ -1668,9 +1667,11 @@ void Text_GetFaceTagArgs(s32 *first, s32 *second, u8 *text) {
     }
 }
 
-/* Scans text for markup tags and returns the icon size, kind and status values set by its last
- * WAZA, KOKA or status icon tag. */
-void Text_GetIconTagArgs(u8 *first, u8 *second, u8 *third, u8 *text) {
+/* Scans `text` for markup tags and returns the trigger rule of its last WAZA, KOKA or status tag:
+ * `first` = rule kind (D_80094FA8: 6 status/weather, 8 move, 12 move effect), `second` = frequency
+ * (1-4), `third` = move, effect or status id. BattleText_CollectEntriesForSide in the battle engine calls
+ * it on each COM trainer line to decide when that line is spoken. */
+void Text_GetBattleTriggerTagArgs(u8 *first, u8 *second, u8 *third, u8 *text) {
     u8 *cursor;
     s32 character;
 

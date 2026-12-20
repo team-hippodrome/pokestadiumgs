@@ -112,7 +112,7 @@ void func_8AF20B7C(void) {
     u8 dead; /* FAKE: unused; packs grp into 0x2A instead of 0x2B (score 2 without) */
     u8 grp;
 
-    SpeciesModel_GetName(D_8AF37798);
+    Species_GetName(D_8AF37798);
     func_8AF00504(139);
     page = func_8AF003A8(139);
     func_8AC06E98(page);
@@ -145,7 +145,7 @@ void func_8AF20B7C(void) {
         *(s16 *)((u8 *)node + 50) = 276;
         break;
     }
-    func_8004C54C(25, SpeciesModel_GetName(D_8AF37798));
+    func_8004C54C(25, Species_GetName(D_8AF37798));
     func_8AF02C28(D_8AF279A0, &D_8AF39640, &D_8AF2BE28, 0x494C5331);
     state = (u8 *)D_8AF279A0 + 40;
     *(s16 *)(state + 24) = 1;

@@ -173,7 +173,7 @@ extern SceneContext69650 *BattleScene_ResetParticipantModelFlags(s32);
 extern void BattleSetup_ResetTeamEntry(void);
 extern void *BattleSetup_BuildTeamEntryArgs(void);
 extern s32 func_8006C58C(void);
-extern void BattleSetup_SetTrainerIndex(s32);
+extern void BattleSetup_SetBattleIndex(s32);
 extern void BattleSetup_SetBattleCount(s32);
 extern void BattleSetup_ApplyPrepTeams(void);
 extern void *BattleSetup_BuildOrderSelectArgs(void);
@@ -253,7 +253,7 @@ void Game_State16_FreeBattle(void) {
             if (func_8006C58C() != 0) {
                 Fragment_Load((((u32)D_84300000 & 0x0FF00000) >> 20) - 0x10, fragment81_ROM_START, fragment82_ROM_START);
                 Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 0x10, fragment20_ROM_START, fragment21_ROM_START, 1U, context->unk_2C);
-                BattleSetup_SetTrainerIndex(context->unk_2C->unk_88);
+                BattleSetup_SetBattleIndex(context->unk_2C->unk_88);
                 BattleSetup_SetBattleCount(context->unk_2C->unk_8A);
                 if ((BattleSetup_GetModeCode() & 0xFF) == 2U) {
                     BattleSetup_ApplyPrepTeams();

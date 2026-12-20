@@ -299,7 +299,7 @@ void func_8FD00CD0(void) {
 
     Font_ResetDrawState();
     Font_SetActive(4, 0);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_DrawAlignedText(0xA0, 0x19, 1, Text_GetString(0x4A, 0));
     Font_SetActive(2, -1);
     Font_SetLineHeight((s32) D_8FD020C8);
@@ -351,7 +351,7 @@ void func_8FD00CD0(void) {
         }
         break;
     }
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 /* mkdraft:func_8FD00CD0 end */
 

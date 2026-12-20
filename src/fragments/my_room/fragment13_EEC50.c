@@ -213,7 +213,7 @@ void Fragment13_DrawSelectionFooter(s32 arg0, s32 arg1) {
     if (arg0) {
         Font_ResetDrawState();
         func_82401DD4(arg1);
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         return;
     }
     packet = D_800D0510++;
@@ -226,7 +226,7 @@ void Fragment13_DrawSelectionFooter(s32 arg0, s32 arg1) {
     Font_SetActive(2, 1);
     Font_Printf(44, 209, Text_GetString(60, 3));
     Font_Printf(256, 209, Text_GetString(60, 5));
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 extern void func_82401DD4(s32);
@@ -235,7 +235,7 @@ void func_824021AC(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         Font_ResetDrawState();
         func_82401DD4(arg1);
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         return;
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
@@ -244,7 +244,7 @@ void func_824021AC(s32 arg0, s32 arg1) {
     Font_ResetDrawState();
     Font_SetActive(2, 1);
     Font_Printf(0x100, 0xD1, Text_GetString(0x3C, 5));
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 extern void func_82401DD4(s32);
@@ -255,7 +255,7 @@ void func_8240227C(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         Font_ResetDrawState();
         func_82401DD4(arg1);
-        Font_DrawQueuedItems();
+        Font_EndDraw();
         return;
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
@@ -268,7 +268,7 @@ void func_8240227C(s32 arg0, s32 arg1) {
     Font_Printf(0x35, 0xD1, Text_GetString(0x3C, 1));
     Font_Printf(0xA2, 0xD1, Text_GetString(0x3C, 2));
     Font_Printf(0x102, 0xD1, Text_GetString(0x3C, 0x41));
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 void Fragment13_DrawTintedPanel(void *context, s32 x_center, s32 y_center, u16 *size, void *selector, f32 amount, u8 *color) {
@@ -343,7 +343,7 @@ void Fragment13_DrawSelectionHeader(s32 arg0, s32 arg1) {
     Font_SetActive(2, 1);
     Font_Printf(47, 22, Text_GetString(60, 4));
     Font_Printf(257, 22, Text_GetString(60, 5));
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 
 s32 func_824029E4(s32 arg0, s16 arg1) {
@@ -433,7 +433,7 @@ void Fragment13_DrawScrollingLabelPanel(s32 context, void *list, f32 selection, 
                 if (index < func_824029E4((s32)list, group)) {
                     Font_PrintfAligned((s32)((1.0f - fraction) * 140.0f + 160.0f), text_y, 1, (const char *)(u32)Fragment13_GetGroupedItemLabel(list, group, (s16)(index + 1)));
                 }
-                Font_DrawQueuedItems();
+                Font_EndDraw();
                 func_80006F70(&D_800D0510, 0, 0, 320, 240);
             }
         }
@@ -828,7 +828,7 @@ void Fragment13_DrawConfirmationDialog(struct Fragment13DialogView *arg0, void *
             Font_Printf(x + 10, y + 8, arg0->title);
             Font_Printf(x + 43, y + 56, arg0->leftLabel);
             Font_Printf(x + 120, y + 56, arg0->rightLabel);
-            Font_DrawQueuedItems();
+            Font_EndDraw();
             func_80006F70(&D_800D0510, 0, 0, 320, 240);
         }
     }

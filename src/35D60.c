@@ -46,10 +46,10 @@ void Thread4_CreateThread(void) {
     osStartThread(&D_80122B20);
 }
 
-/* Runs one audio frame update (Audio_UpdateMusic: sound events, deferred sounds, command queue, move-sound fade timer,
+/* Runs one audio frame update (Audio_Update: sound events, deferred sounds, command queue, move-sound fade timer,
  * then AudioThread_ScheduleProcessCmds). Called by Audio_SetModeBlocking and by every 8470.c frame advance. */
 void Audio_UpdateFrame(void) {
-    Audio_UpdateMusic();
+    Audio_Update();
 }
 
 s32 Audio_StopProcessing(void) {

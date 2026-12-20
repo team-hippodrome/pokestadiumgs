@@ -1413,7 +1413,7 @@ void AreaSelect_DrawPortErrorTexts(void) {
             Font_EnableTwoCycleTexturing();
             Font_SetActive(*(u16 *)(text + 0x24), 1);
             Font_SetLineHeight(*(s8 *)(text + 0x26));
-            func_8004972C(new_color[0], new_color[1], new_color[2], new_color[3]);
+            Font_SetEnvColor(new_color[0], new_color[1], new_color[2], new_color[3]);
             if (*(u32 *)old_color != *(u32 *)new_color) {
                 dirty = 1;
                 Font_EnableTwoCycleTexturing();
@@ -1439,7 +1439,7 @@ void AreaSelect_DrawPortErrorTexts(void) {
         }
         record += 0x14;
     } while (++slot != (u8 **)&sGbGlowEffects);
-    Font_DrawQueuedItems();
+    Font_EndDraw();
 }
 /* mkdraft:AreaSelect_DrawPortErrorTexts end */
 

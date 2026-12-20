@@ -49,7 +49,7 @@ void Game_State14_Run(void) {
             if (func_8006C58C() != 0) {
                 Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 16,
                                      fragment20_ROM_START, fragment21_ROM_START, 1, (u32)context->unk_2C);
-                BattleSetup_SetTrainerIndex(context->unk_2C->unk_88);
+                BattleSetup_SetBattleIndex(context->unk_2C->unk_88);
                 BattleSetup_SetBattleCount(context->unk_2C->unk_8A);
                 fragment_b = BattleSetup_GetModeCode() & 0xFFFF;
                 BattleSetup_SetStage(BattleSetup_GetStageForRoom((u16)fragment_b, BattleSetup_GetRoom(), BattleSetup_GetBattleIndex()));
@@ -234,7 +234,7 @@ void Game_State15_Run(void) {
             if (func_8006C58C() != 0) {
                 Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 16,
                                      fragment20_ROM_START, fragment21_ROM_START, 1, (u32)context->unk_2C);
-                BattleSetup_SetTrainerIndex(context->unk_2C->unk_88);
+                BattleSetup_SetBattleIndex(context->unk_2C->unk_88);
                 BattleSetup_SetBattleCount(context->unk_2C->unk_8A);
             }
             break;

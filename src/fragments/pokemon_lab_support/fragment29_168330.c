@@ -198,12 +198,12 @@ void func_88002820(s16 x, s16 y, s8 style, u8 **text, u16 count,
         cursor = text;
         do {
             if (mask->enabled && mask->flags[row]) {
-                func_8004972C(255, 255, 255, 100);
+                Font_SetEnvColor(255, 255, 255, 100);
             }
             Font_DrawAlignedText(x, y, style, *cursor);
             y += step;
             if (mask->enabled && mask->flags[row]) {
-                func_8004972C(255, 255, 255, 255);
+                Font_SetEnvColor(255, 255, 255, 255);
             }
             row++;
             cursor++;
