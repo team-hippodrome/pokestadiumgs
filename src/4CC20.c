@@ -848,7 +848,7 @@ s32 func_8004DB5C(u8* cursor, s32* errors) {
     return result;
 }
 
-/* Loads (and caches) file arg0 of the UI layout script archive (resource manager +0x1C, ROM archive 3).
+/* Loads (and caches) file arg0 of the UI layout script archive (resource manager +0x1C, ROM archive 3). */
 s32 UiScript_Load(s32 arg0) {
     s32 temp_a0;
     s32 var_v1;
@@ -877,7 +877,7 @@ s32 func_8004DCB4(s32 arg0) {
     return var_v1;
 }
 
-/* Checks that every image and texture a UI layout script refers to is loaded, counting failures in errors.
+/* Checks that every image and texture a UI layout script refers to is loaded, counting failures in errors. */
 void UiScript_CheckResources(u8* cursor, s32* errors) {
     func_8004DB5C(cursor, errors);
 }
