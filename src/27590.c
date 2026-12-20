@@ -261,7 +261,7 @@ void func_80027490(void) {
 
 /*
  * Callback that fills a Candidate275E8Bits record: sets value to D_80090BBC[arg0][0] and active to 1,
- * then returns arg0. Used as a function pointer, not called directly: func_80027E30 passes it as the
+ * then returns arg0. No direct caller found. The address is passed by func_80027E30 (same file) as the
  * argument of command 0xE4000000 (//@src/27590.c, line 521).
  */
 s32 func_800275E8(u8 arg0, Candidate275E8Bits *arg1) {
