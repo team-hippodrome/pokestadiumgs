@@ -36,8 +36,10 @@ void Save_InitAtBoot(void) {
     main_pool_pop_state(0x424B5550);
 }
 
-/* Returns the cached copy of save bank arg0 (arg1 0: working copy, else backup copy) from the per-bank table at
- * D_801281C0, or 0 when that bank has not been loaded. No caller found in code or data. */
+/* Returns the in-memory copy of save bank arg0 from the per-bank table at D_801281C0: the working copy (+0x04) for
+ * arg1 == 0, else the backup copy (+0x08); 0 when the bank is not loaded (flag bit 0 clear). Save_RestoreRecord copies
+ * a record from the +0x08 buffer back over the +0x04 buffer, which fixes the two roles. No caller found in code, data
+ * or the Dec 20 pj64 runs. */
 s32 Save_GetBankBuffer(s32 arg0, s32 arg1) {
     Func80051780Entry *temp_v0;
     s32 var_v1 = 0;
@@ -54,9 +56,11 @@ s32 Save_GetBankBuffer(s32 arg0, s32 arg1) {
 
 extern s32 D_800972B0[]; s32 func_80050CF8(s32 arg0){s32 result=0;if(arg0>=0&&arg0<4)result=D_800972B0[arg0];return result;}
 
-/* Returns which of the four 0x4000-byte FlashRAM banks holds save record type arg0 (0x10-0x1E). Team records (0x10)
- * go by team group arg1 (groups 0-3 in bank 0, 4-5 in bank 1) and PC boxes (0x11) by box (box 0 in bank 1, the rest in
- * bank 2); everything else is in bank 3. Called by every record accessor in this file (e.g. Save_CommitRecord callers). */
+/* Returns which of the four 0x4000-byte FlashRAM banks holds save record type arg0 (0x10-0x1E): team records (0x10)
+ * by team group arg1 (groups 0-3 in bank 0, 4-5 in bank 1), PC boxes (0x11) box 0 in bank 1 and the others in bank 2,
+ * types 0x16/0x17 in bank 1, everything else in bank 3. This matches the record offsets pj64-pokestadium-debug's
+ * Stadium 2 save editor checked in the US game (team groups at 0x0000-0x2D00 and 0x4000/0x4F00, box 1 at 0x5E00,
+ * boxes 2-14 from 0x8000, progress record 0x14 at 0xC1A0). Called by every record accessor in this file. */
 s32 Save_GetRecordBank(s32 arg0, s32 arg1) {
     s32 result = -1;
     switch (arg0) {
@@ -79,7 +83,8 @@ s32 Save_GetRecordBank(s32 arg0, s32 arg1) {
     return result;
 }
 
-/* Returns the byte size of one save record of type arg0, footer included (team 0x180, PC box 0x4D8, progress 0x60, ...).
+/* Returns the byte size of one save record of type arg0, footer included: team 0x180 and PC box 0x4D8 (the sizes
+ * pj64-pokestadium-debug's Stadium 2 save editor reads and writes), progress (0x14) 0x60, suspend data (0x15) 0x1A0.
  * Called by Save_CommitTypedRecord, Save_InvalidateTypedRecord, Save_RestoreTypedRecord and Save_ResetTypedRecord. */
 s32 Save_GetRecordSize(s32 arg0) {
     s32 result = 0;
@@ -915,8 +920,9 @@ void Save_ResetLoadedBanks(void) {
     { extern s32 D_800972C0; D_800972C0 = 0; }
 }
 
-/* Returns how many entries save record type arg0 holds (6 Pokemon per team, 20 per PC box, ...).
- * Called by Save_SetRecordEntryCount, Save_IncrementRecordEntryCount, Save_WriteRecordEntry, the Lab PC and the Lab common code. */
+/* Returns how many entries save record type arg0 holds: 6 Pokemon per team (0x10) and 20 per PC box (0x11), the
+ * counts the save editor in pj64-pokestadium-debug confirms in the US game. Called by Save_SetRecordEntryCount,
+ * Save_IncrementRecordEntryCount, Save_WriteRecordEntry, the Lab PC and the Lab common code. */
 s32 Save_GetRecordCapacity(s32 arg0) {
     s32 result = 0;
     switch (arg0) {
@@ -938,10 +944,11 @@ s32 Save_GetRecordCapacity(s32 arg0) {
 }
 
 /* Returns how many separate lists save record type arg0 has: 14 PC boxes for 0x11, 1 for team records (0x10), 0 for
- * other types. Counterpart of GbSave_GetRecordListCount; called by the Lab PC and Pokemon Lab fragments. */
+ * other types. Stadium 2 counterpart of GbSave_GetRecordListCount; called by the Lab PC and Pokemon Lab fragments. */
 s32 Save_GetRecordListCount(s32 arg0){s32 result=0;switch(arg0){case 0x10:result=1;break;case 0x11:result=0xE;break;}return result;}
 
-/* Returns the in-memory size of one entry of save record type arg0 (0x58 for a team or box Pokemon). Called by Deck_InitializeSaveBackend. */
+/* Returns the in-memory size of one entry of save record type arg0: 0x58 for a team or box Pokemon, the size
+ * func_80051830 expands each stored 0x3C-byte Pokemon to. Called by Deck_InitializeSaveBackend. */
 s32 Save_GetRecordEntrySize(s32 arg0) {
     s32 result = 0;
     switch (arg0) {
@@ -1026,9 +1033,9 @@ s32 Save_GetBoxName(s32 arg0, u8 *arg1) {
 extern void GbText_EncodeString(u8 *, u8 *);
 extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 
-/* Writes string arg1 (converted to the Game Boy charset with a 0x50 terminator by GbText_EncodeString) as the name of PC box
- * arg0 at record offset 0x10, and marks the box record dirty. Called by func_88200EDC in the Lab PC
- * (//@src/fragments/lab_pc/fragment31_1736F0.c). */
+/* Writes string arg1 (converted to the Game Boy charset with a 0x50 terminator by GbText_EncodeString) as the name of
+ * PC box arg0 at offset 0x10 of the box record (type 0x11), and marks the record dirty. Called by func_88200EDC in
+ * the Lab PC (//@src/fragments/lab_pc/fragment31_1736F0.c). */
 void Save_SetBoxName(void *arg0, s32 arg1) {
     u8 *v0;
     if (arg1 == 0) {
@@ -1133,8 +1140,8 @@ u8 Save_GetRecordEntryCount(s32 arg0, s32 arg1) {
     }
     return var_v1;
 }
-/* Sets the entry count (byte 1) of save record type arg0 / list arg1 to arg2 when arg2 is below the record's capacity,
- * and marks the record dirty. Called by Deck_InitializeSaveBackend. */
+/* Sets the entry count (byte 1) of save record type arg0 / list arg1 to arg2 when arg2 is below the type's capacity
+ * (Save_GetRecordCapacity), and marks the record dirty. Called by Deck_InitializeSaveBackend. */
 void Save_SetRecordEntryCount(s32 arg0, s32 arg1, s32 arg2) {
     if (arg2 < Save_GetRecordCapacity(arg0)) {
         switch (arg0) {
@@ -1184,8 +1191,8 @@ void Save_SetRecordEntryCount(s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 
-/* Adds one to the entry count of save record type arg0 / list arg1 when it is below capacity, and marks the record
- * dirty. Called by Save_WriteRecordEntry. */
+/* Adds one to the entry count (byte 1) of save record type arg0 / list arg1 when it is below the type's capacity, and
+ * marks the record dirty. Called by Save_WriteRecordEntry. */
 void Save_IncrementRecordEntryCount(s32 arg0, s32 arg1) {
     s32 temp_s0;
 
@@ -1453,17 +1460,21 @@ s32 Save_WriteRecordEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
 
 extern void *Save_GetProgressRecord(s32);
 
-/* Copies the 8-byte block at offset 0x14 of the progress record (type 0x14) into arg0. Game_State04_GbTower
- * (//@src/66B50.c) passes its fields to the GB Tower emulator start (GbTower_Start). Also called by the Stadium
- * select, Transfer Pak select, demo scene and debug backup editor fragments. */
+/* Copies the 8-byte GB Tower block at offset 0x14 of the progress record (type 0x14) into arg0.
+ * Game_State04_GbTower (//@src/66B50.c) passes bytes 0 and 1, bit 0 of byte 2 and the halfword at 4 to GbTower_Start,
+ * which stores them at 0x220A, 0x220B, 0x220C and 0x2208 (buttonBindings) of the emulator state; the emulator uses
+ * 0x220A/0x220B as a 0-2 setting for Gen 1 and Gen 2 cartridges, then GbTower_Stop hands them back and this block is
+ * saved again. Also read by the Stadium select, Transfer Pak select and demo scene fragments (pj64: called by
+ * func_82100658 when the Stadium select hub loads). */
 void Save_GetGbTowerSettings(Pair80054210 *arg0) {
     Pair80054210 *v0 = (Pair80054210 *)((u8 *)Save_GetProgressRecord(0) + 0x14);
     *arg0 = *v0;
 }
 
 extern s32 _bcmp(const void *, const void *, s32);
-/* Stores the 8-byte block arg0 at offset 0x14 of the progress record and marks it dirty when it changed.
- * Called by the Stadium select, Transfer Pak select, demo scene and debug backup editor fragments. */
+/* Stores the 8-byte GB Tower block arg0 (see Save_GetGbTowerSettings) at offset 0x14 of the progress record and marks
+ * it dirty when it changed. Called by Game_State04_GbTower after a GB Tower session and by the Transfer Pak select,
+ * demo scene (func_8290FDB0 sets byte 0) and debug backup editor fragments. */
 void Save_SetGbTowerSettings(Pair80054210 *arg0) {
     Pair80054210 *temp_v0;
     if (_bcmp(arg0, (u8 *)Save_GetProgressRecord(0) + 0x14, sizeof(Pair80054210)) != 0) {
@@ -1693,9 +1704,10 @@ void func_80054A24(s32 arg0, u8 arg1) {
     }
 }
 
-/* Returns whether bit arg0 (0-31) of the Free Battle stage unlock word (progress record offset 0x0C) is set.
- * Called by func_826028E0 (//@src/fragments/battle_prep/fragment20_128B10.c) and func_831000FC
- * (//@src/fragments/free_battle_rules/fragment6_code.c). */
+/* Returns whether bit arg0 (0-31) of the stage unlock word (progress record offset 0x0C) is set. The Free Battle rules
+ * screen (func_831000FC, //@src/fragments/free_battle_rules/fragment6_code.c) offers stages 0-2 always and the others
+ * only when unlocked. pj64: entering Falkner's room in the Gym Leader Castle on a new save ran
+ * BattleSetup_GetStageForRoom(0x300, 5) = 0, then this returned 0 and func_826028E0 called Save_UnlockStage(0). */
 s32 Save_IsStageUnlocked(s32 arg0) {
     s32 result = 0;
     unk_func_80051138 *temp_v0;
@@ -1711,9 +1723,10 @@ s32 Save_IsStageUnlocked(s32 arg0) {
 
 extern void * Save_GetProgressRecord(s32 arg0);
 extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
-/* Sets bit arg0 (0-31) of the Free Battle stage unlock word and marks the progress record dirty when it changed.
- * Save_ResetTypedRecord uses it to unlock the default stages of a new save. Also called by func_826028E0
- * (//@src/fragments/battle_prep/fragment20_128B10.c). */
+/* Sets bit arg0 (0-31) of the stage unlock word (progress record offset 0x0C) and marks the progress record dirty when
+ * it changed. Save_ResetTypedRecord unlocks the default stages of a new save; func_826028E0
+ * (//@src/fragments/battle_prep/fragment20_128B10.c) unlocks a Castle room's stage when the player enters it
+ * (pj64: stage 0 on entering Falkner's room). */
 void Save_UnlockStage(s32 arg0) {
     unk_func_80051138 *temp_v0;
     s32 flags;
@@ -1731,8 +1744,10 @@ void Save_UnlockStage(s32 arg0) {
 
 extern s32 Save_GetRecordBank(s32 arg0, s32 arg1);
 extern void func_80051864(s32 a0,s32 a1);
-/* Fills save record 0x15 (0x1A0 bytes), the suspend data of a cup or castle run: a 0x20-byte header from arg0, Pokemon count arg2 and arg2 Pokemon packed from
- * 0x58 to 0x3C bytes, and marks it dirty. Called by BattleSetup_SaveProgressRecord (//@src/6AA80.c). */
+/* Fills save record 0x15 (0x1A0 bytes), the suspend data of a cup or castle run: a 0x20-byte header from arg0,
+ * Pokemon count arg2 and arg2 Pokemon packed from 0x58 to 0x3C bytes (func_80051864), and sets the record's dirty
+ * flag (byte 0 bit 1). Called by BattleSetup_SaveProgressRecord (//@src/6AA80.c); BattleSetup_RestoreSuspendData reads the
+ * same layout back. */
 void Save_WriteSuspendData(u8 *arg0, u8 *arg1, s32 arg2) {
     unk_func_800511A4 *temp_v0;
     u8 *var_s0;
@@ -2173,11 +2188,12 @@ void Save_LoadAllBanks(void) {
     } while (var_s0 != 4);
 }
 
-/* Selects team group arg0 (0-5; out-of-range values keep the current one) for the team-record accessors and returns the
- * previously selected group. Called by the Team Entry, menu widget and debug registered Pokemon editor fragments. */
+/* Selects registered-team group arg0 (0-5; out-of-range values keep the current one) for the team-record accessors and
+ * returns the previously selected group. pj64: entering the Gym Leader Castle's team entry (header "Registered Pokemon /
+ * Gym Leader Castle") selects group 4 from func_81300830 and func_81302290 (team entry fragment). */
 s32 Save_SelectTeamGroup(s32 arg0) { extern s32 D_800972C0; s32 old = D_800972C0; if (arg0 >= 0 && arg0 < 6) D_800972C0 = arg0; return old; }
 
-/* Copies team arg1 (0-9) of the selected team group (0x180 bytes) into arg0; returns 1 on success.
+/* Copies team arg1 (0-9) of the selected team group (one 0x180-byte record) into arg0; returns 1 on success.
  * Called by Deck_CompactRegisteredTeams, the menu widget and the debug registered Pokemon editor fragments. */
 s32 Save_ReadTeam(void *arg0, s32 arg1) {
     typedef struct { s32 words[96]; } Copy80055A9C;
@@ -2330,15 +2346,17 @@ void Save_SetRoundProgress(void *arg0, s32 arg1) {
     Save_SetTypedRecordFlags(0x14, 0, 2);
 }
 
-/* Returns the bit a Gym Leader Castle room sets in its round's progress words: rooms 5-13 map to bits 0-8 of the Johto
- * word, 14-15 to bits 0-1 of the Elite Four word and 16-24 to bits 0-8 of the Kanto word (Red is bit 8).
- * Called by func_826036DC (//@src/fragments/battle_prep/fragment20_128B10.c) when a Castle battle is won. */
+/* Returns the bit a Gym Leader Castle room sets in its round's progress words: rooms 5-13 (Falkner to Clair with the
+ * Team Rocket stop, diaulos debug_battle.c CASTLE_FIRST_GYM 5) map to bits 0-8 of the Johto word, 14-15 to bits 0-1 of
+ * the Elite Four word and 16-24 (Lt. Surge onward, CASTLE_FIRST_KANTO 16) to bits 0-8 of the Kanto word; Red is Kanto
+ * bit 8, which Save_IsRivalUnlocked tests. Called by func_826036DC (//@src/fragments/battle_prep/fragment20_128B10.c). */
 s32 Save_GetCastleRoomClearBit(s32 arg0) { s32 result = 0; switch (arg0) { case 5: result = 1; break; case 6: result = 2; break; case 7: result = 4; break; case 8: result = 8; break; case 9: result = 0x10; break; case 10: result = 0x20; break; case 11: result = 0x40; break; case 12: result = 0x80; break; case 13: result = 0x100; break; case 14: result = 1; break; case 15: result = 2; break; case 16: result = 1; break; case 17: result = 2; break; case 18: result = 4; break; case 19: result = 8; break; case 20: result = 0x10; break; case 21: result = 0x20; break; case 22: result = 0x40; break; case 23: result = 0x80; break; case 24: result = 0x100; break; } return result; }
 
 extern void Save_GetRoundProgress(void *, s32);
-/* Returns 1 when round arg0's progress has Little Cup, all four Poke Cup and Challenge Cup divisions, Prime Cup and Red
- * (Kanto bit 8) cleared, the condition for the Rival battle. Called by func_821008BC
- * (//@src/fragments/stadium_select/fragment25_15A060.c). */
+/* Returns 1 when round arg0's progress block has Little Cup (byte 6 bit 0), all four Poke Cup and Challenge Cup
+ * divisions (bytes 7 and 8, low nibble) and Prime Cup (byte 9 bit 0) cleared plus Red (Kanto word bit 8).
+ * pj64-pokestadium-debug's save editor confirmed in the US game that these bits open the Rival battle. pj64: the
+ * Stadium select hub calls it (func_821008BC) and gets 0 on a new save. */
 s32 Save_IsRivalUnlocked(s32 arg0) {
     s32 result = 1;
     u8 local[0x18];
@@ -2357,8 +2375,9 @@ s32 Save_IsRivalUnlocked(s32 arg0) {
     return result;
 }
 
-/* Returns 1 when the round progress block arg0 has Little Cup, all Poke Cup and Challenge Cup divisions and Prime Cup
- * cleared. Called by Save_GetClearMarkLevel. */
+/* Returns 1 when round progress block arg0 has Little Cup, all Poke Cup and Challenge Cup divisions and Prime Cup
+ * cleared (the cup half of Save_IsRivalUnlocked's test). pj64: called twice (rounds 0 and 1) by
+ * Save_GetClearMarkLevel when the Stadium select hub loads. */
 s32 Save_AreAllCupsCleared(void *arg0) {
     s32 var_v1;
 
