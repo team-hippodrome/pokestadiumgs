@@ -367,6 +367,14 @@ s32 StageContext_GetCurrentImage(void) {
     return result;
 }
 
+/*
+ * Returns the status field of the StageContextRecord at D_800D0554, or 0 when the pointer is NULL.
+ * Called by func_816092FC (//@src/fragments/menu_widget_library/fragment11_D9DE0.c), func_818006B4
+ * (//@src/fragments/menu_ui_support/fragment4_AE600.c), func_82403F10 (//@src/fragments/my_room/fragment13_EEC50.c),
+ * func_86006D64 (//@src/fragments/hitmontop_game/fragment47_24AE60.c), func_8600B100 and
+ * func_8600B328 (//@src/fragments/hitmontop_game/fragment47_2507E0.c), func_87C018C8
+ * (//@src/fragments/minigame_actor_framework/fragment48_257730.c) and func_87C03574 (//@src/fragments/minigame_actor_framework/fragment48_258D80.c).
+ */
 s32 func_80008970(void) { s32 value = 0; if (D_800D0554 != 0) { value = ((StageContextRecord *)(u32)D_800D0554)->status; } return value; }
 
 s32 StageContext_IsHighResolution(void) { extern s32 D_800D0554; s32 value = 0; if (D_800D0554 != 0) { value = ((StageContextRecord *)(u32)D_800D0554)->resolution == 1; } return value; }
