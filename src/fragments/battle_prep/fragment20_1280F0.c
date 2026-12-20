@@ -28,7 +28,7 @@ void func_82600020(u8 *arg0) {
     {
         s16 n = *(s16 *)((u8 *)D_82615324 + 4);
         if (n >= 0) {
-            *(void **)(arg0 + 0xC) = func_80004B4C(archive, n);
+            *(void **)(arg0 + 0xC) = BinArchive_GetFile(archive, n);
         } else {
             *(u32 *)(arg0 + 0xC) = 0;
         }
@@ -39,7 +39,7 @@ void func_82600020(u8 *arg0) {
         flag = 1;
     }
     if (flag != 0) {
-        *(void **)(arg0 + 0xAC) = func_80004B4C(archive, 5);
+        *(void **)(arg0 + 0xAC) = BinArchive_GetFile(archive, 5);
     }
     *(void **)arg0 = D_82615324;
     *(s16 *)(arg0 + 0x16) = *(s16 *)((u8 *)D_82615324 + 0x88);

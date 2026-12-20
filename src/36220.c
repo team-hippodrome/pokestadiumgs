@@ -10,7 +10,7 @@ void func_80035620(void) {
     s32 i;
 
     main_pool_push_state('ROMT');
-    src = func_800042C0(D_437620, D_437670, 0, 0);
+    src = Asset_LoadCompressed(D_437620, D_437670, 0, 0);
     for (i = 0; i < 19; i++) {
         D_80124D00[i] = src[i];
     }

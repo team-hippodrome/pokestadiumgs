@@ -96,7 +96,7 @@ s32 Fragment_LoadResourceFromRomRange(s32 pool, s32 destination, s32 start, s32 
     u32 *header;
     if ((u32)capacity >= size) {
         header = (u32 *)buffer;
-        func_80003F74((u8 *)buffer, (u8 *)start, (u8 *)end, 0);
+        Dma_WriteChunks((u8 *)buffer, (u8 *)start, (u8 *)end, 0);
         if (header[0] == 0x50455253 && header[1] == 0x2D535A50) {
             result = (s32)func_800411F0((void *)pool, (u8 *)destination, buffer, (u8 *)buffer);
         } else if (header[0] == 0x50524553 && header[1] == 0x4A504547) {
@@ -263,13 +263,13 @@ void func_8004186C(void *arg0)
     if (temp != NULL) {
         record = (u8 *)(base->unk_04 + table->unk_00);
         aligned = (unk_func_80041430 *)(((u32)temp + 0xF) & ~0xF);
-        func_80003F74((u8 *)aligned, record, record + 0x20, 0);
+        Dma_WriteChunks((u8 *)aligned, record, record + 0x20, 0);
         count = aligned->unk_0C;
         Util_Free(temp);
         size = count << 4;
         node = (unk_func_80041430 *)MainPool_AllocAligned(pool, size + 0x10, 0x10);
         if (node != NULL) {
-            func_80003F74((u8 *)node, record, record + size + 0x10, 0);
+            Dma_WriteChunks((u8 *)node, record, record + size + 0x10, 0);
             node->unk_04 = (u32)record;
             node->unk_00 |= 2;
             node->unk_00 |= 4;
@@ -759,7 +759,7 @@ S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32 arg0) {
     S1_arg1_func_80019420 *sp20;
     S1_MemoryBlock *sp1C;
     sp20 = NULL;
-    sp24 = (s32)func_80004B4C(D_80126F24, arg0);
+    sp24 = (s32)BinArchive_GetFile(D_80126F24, arg0);
     if (sp24 != 0) {
         sp1C = MainPool_AllocState(main_pool_get_available(), 0);
         sp20 = (S1_arg1_func_80019420 *)(sp24 + 0x20);

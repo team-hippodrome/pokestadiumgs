@@ -20,7 +20,7 @@ s32 func_8004B6E0(void) {
     sp18 = temp_v0 + 0xFD0;
     func_8004C4A4();
     main_pool_push_state(0x504D4442);
-    _bcopy(func_800042C0((u8 *) sp1C, sp18, 0, 0), &D_801270B0, 0xFD0);
+    _bcopy(Asset_LoadCompressed((u8 *) sp1C, sp18, 0, 0), &D_801270B0, 0xFD0);
     main_pool_pop_state(0x504D4442);
     return 0;
 }

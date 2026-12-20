@@ -42,7 +42,7 @@ void TeamParameters_Load_fragment80(u8 arg0) {
     end = D_15833A0 + mode * 0x44;
     buffer = ((u32)scratch & ~7U);
     start = end - 0x44;
-    func_80003F74((u8 *)buffer, start, end, 0);
+    Dma_WriteChunks((u8 *)buffer, start, end, 0);
     if (start != D_1587718) {
         _bcopy((u8 *)buffer, (u8 *)D_84203B54 + offset + 0x49C, 0x44);
     }

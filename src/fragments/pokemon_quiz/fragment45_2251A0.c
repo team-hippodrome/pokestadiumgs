@@ -2094,7 +2094,7 @@ s32 TextInterface_Run(s32 arg0, u8 *configuration) {
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     archive = BinArchive_Open(D_47D310, D_48B920, 1, 1);
     for (index = 0; index < 598; index++) {
-        resource = func_80004B4C(archive, index);
+        resource = BinArchive_GetFile(archive, index);
         ((void **)D_8AB11D10)[index] = resource;
     }
     func_8AB003A4(239);

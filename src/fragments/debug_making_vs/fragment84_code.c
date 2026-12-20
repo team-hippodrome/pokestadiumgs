@@ -304,7 +304,7 @@ void func_8FC00FD0(void) {
     func_80060358(0, &D_8FC0C2D8);
 }
 
-extern void func_80003F74(u8 *, u8 *, u8 *, s32);
+extern void Dma_WriteChunks(u8 *, u8 *, u8 *, s32);
 void _bcopy(s32 *, s32, s32);
 void func_8FC00FF8(void *dst, u8 index) {
     u8 scratch[0x44 + 16];
@@ -313,7 +313,7 @@ void func_8FC00FF8(void *dst, u8 index) {
     if (!index) {
         return;
     }
-    func_80003F74((u8 *)((u32)scratch & ~7U), (end = D_15833A0 + index * 0x44) - 0x44, end, 0);
+    Dma_WriteChunks((u8 *)((u32)scratch & ~7U), (end = D_15833A0 + index * 0x44) - 0x44, end, 0);
     _bcopy((s32 *)((u32)scratch & ~7U), (s32)dst, 0x44);
 }
 
@@ -478,7 +478,7 @@ void func_8FC0135C(void) {
 extern void func_8FC0117C();
 extern void func_8FC01288();
 void func_8FC01408(void) {
-    func_80003F74((u8 *) &D_8FC0C2D8, (u8 *)0x03FEF000, (u8 *)0x03FEF490, 0);
+    Dma_WriteChunks((u8 *) &D_8FC0C2D8, (u8 *)0x03FEF000, (u8 *)0x03FEF490, 0);
     D_8FC0243C = 0;
     if ((s32) D_8FC0C6FB > 0) {
         func_8FC0117C();

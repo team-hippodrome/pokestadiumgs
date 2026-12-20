@@ -91,7 +91,7 @@ void func_8F700538(u8 arg0) {
     if (!arg0) {
         return;
     }
-    func_80003F74(&D_8F702368, (temp_a2 = D_15833A0 + arg0 * 0x44) - 0x44, temp_a2, 0);
+    Dma_WriteChunks(&D_8F702368, (temp_a2 = D_15833A0 + arg0 * 0x44) - 0x44, temp_a2, 0);
 }
 void func_8F70058C(u8 arg0) {
     u8 *temp_a2;

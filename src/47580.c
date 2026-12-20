@@ -21,7 +21,7 @@ u8 *func_80046980(void) {
     main_pool_push_state(0x414E4B50);
     D_80126F50 = NULL;
     D_80126F58[0] = 0xFF;
-    blob = func_800042C0((u8 *)&D_437670, (u8 *)&D_437750, 0, 0);
+    blob = Asset_LoadCompressed((u8 *)&D_437670, (u8 *)&D_437750, 0, 0);
     if (blob != NULL) {
         *(struct FontTableHeader *)D_80126F58 = *(struct FontTableHeader *)blob;
         if (((struct FontTableHeader *)blob)->tables[0] != 0) {
@@ -433,7 +433,7 @@ void *func_80047524(void) {
 s32 func_80047104(s32);
 
 u8 *func_80047558(s32 arg0, s32 arg1) {
-    return func_80004B4C(arg0, func_80047104(arg1));
+    return BinArchive_GetFile(arg0, func_80047104(arg1));
 }
 
 extern void _bzero(void *, s32);

@@ -804,7 +804,7 @@ void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5) 
         func_82502404((s16 *)p0, (s16 *)(D_82508D12 + i * 0x3C), arg0, arg1, arg2, i, *(s16 *)(rp + 0x26));
         *(void **)(p0 + 4) = func_8005049C(arg3, *(s32 *)(rp + 0x18));
         *(void **)(p0 + 8) = func_8005049C(arg3, *(s32 *)(rp + 0x1C));
-        *(u8 **)(p0 + 0xC) = func_80004B4C(D_82508D08, func_8006AB68(0x300, *(s16 *)(rp + 0x26), *(s16 *)D_82508680));
+        *(u8 **)(p0 + 0xC) = BinArchive_GetFile(D_82508D08, func_8006AB68(0x300, *(s16 *)(rp + 0x26), *(s16 *)D_82508680));
         if (*(u8 **)(p0 + 0xC) != NULL) {
             n = **(u8 **)(p0 + 0xC);
             for (j = 0; j < 8; j++) {

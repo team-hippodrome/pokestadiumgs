@@ -1703,7 +1703,7 @@ u8 *func_800411F0(void *arg0, u8 *arg1, s32 arg2, u8 *arg3) ;
 extern void Util_Memcpy(u32 *, const u32 *, s32);
 void *func_8004124C(void *arg0, void *arg1, s32 arg2, s32 arg3, u32 arg4) ;
 
-extern void func_80003F74(u8 *, u8 *, u8 *, s32);
+extern void Dma_WriteChunks(u8 *, u8 *, u8 *, s32);
 s32 Fragment_LoadResourceFromRomRange(s32 pool, s32 destination, s32 start, s32 end, s32 buffer, s32 capacity) ;
 
 #define RELOCATIONS_SIZE 1
@@ -1860,7 +1860,7 @@ void func_800429A0(SceneLoadContext *arg0) ;
 
 s32 func_80042A64(s32 arg0) ;
 
-extern void *func_80004B4C(s32 arg0, s32 arg1);
+extern void *BinArchive_GetFile(s32 arg0, s32 arg1);
 extern S1_MemoryBlock *MainPool_AllocState(s32 arg0, s32 arg1);
 extern s32 main_pool_get_available(void);
 extern void MainPool_FinalizeAllocation(S1_MemoryBlock *arg0);

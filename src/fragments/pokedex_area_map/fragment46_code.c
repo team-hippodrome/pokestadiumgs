@@ -1092,9 +1092,9 @@ void func_8AE029D0(void) {
     ModelRenderer_InitDisplayRoots();
     temp_v0 = BinArchive_Open(D_4494C0, D_47B920, 1, 1);
     sp18 = temp_v0;
-    D_8AE084B0 = func_80004B4C(temp_v0, 0);
-    D_8AE084B4 = func_80004B4C(sp18, 1);
-    D_8AE084B8 = func_80004B4C(sp18, 2);
+    D_8AE084B0 = BinArchive_GetFile(temp_v0, 0);
+    D_8AE084B4 = BinArchive_GetFile(sp18, 1);
+    D_8AE084B8 = BinArchive_GetFile(sp18, 2);
     temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
     sp1C = temp_v0_2;
     func_8AE00CC8(temp_v0_2);
@@ -2186,7 +2186,7 @@ void func_8AE06118(void) {
     } while (temp_v0 != 3);
 }
 
-void *func_8AE06198(s32 arg0, s32 arg1, u16 arg2) { void *base; void *result; u8 *entry; s32 offset; s32 sentinel; base = func_80004B4C(arg0, arg1); offset = *(s32 *)((u8 *)base + arg2 * 4); result = (void *)(offset + (s32)base); entry = (u8 *)result; sentinel = -1; for (;;) { if (*(s16 *)entry == sentinel) break; if (*(s32 *)(entry + 4)) *(s32 *)(entry + 4) += (s32)base; if (*(s32 *)(entry + 8)) *(s32 *)(entry + 8) += (s32)base; if (*(s32 *)(entry + 0xC)) *(s32 *)(entry + 0xC) += (s32)base; if (*(s32 *)(entry + 0x10)) *(s32 *)(entry + 0x10) += (s32)base; if (*(s32 *)(entry + 0x14)) *(s32 *)(entry + 0x14) += (s32)base; if (*(s32 *)(entry + 0x18)) *(s32 *)(entry + 0x18) += (s32)base; if (*(s32 *)(entry + 0x1C)) *(s32 *)(entry + 0x1C) += (s32)base; if (*(s32 *)(entry + 0x20)) *(s32 *)(entry + 0x20) += (s32)base; entry += 0x28; } return result; }
+void *func_8AE06198(s32 arg0, s32 arg1, u16 arg2) { void *base; void *result; u8 *entry; s32 offset; s32 sentinel; base = BinArchive_GetFile(arg0, arg1); offset = *(s32 *)((u8 *)base + arg2 * 4); result = (void *)(offset + (s32)base); entry = (u8 *)result; sentinel = -1; for (;;) { if (*(s16 *)entry == sentinel) break; if (*(s32 *)(entry + 4)) *(s32 *)(entry + 4) += (s32)base; if (*(s32 *)(entry + 8)) *(s32 *)(entry + 8) += (s32)base; if (*(s32 *)(entry + 0xC)) *(s32 *)(entry + 0xC) += (s32)base; if (*(s32 *)(entry + 0x10)) *(s32 *)(entry + 0x10) += (s32)base; if (*(s32 *)(entry + 0x14)) *(s32 *)(entry + 0x14) += (s32)base; if (*(s32 *)(entry + 0x18)) *(s32 *)(entry + 0x18) += (s32)base; if (*(s32 *)(entry + 0x1C)) *(s32 *)(entry + 0x1C) += (s32)base; if (*(s32 *)(entry + 0x20)) *(s32 *)(entry + 0x20) += (s32)base; entry += 0x28; } return result; }
 
 /* mkdraft:func_8AE0626C begin */
 extern s32 D_8AE098D8;

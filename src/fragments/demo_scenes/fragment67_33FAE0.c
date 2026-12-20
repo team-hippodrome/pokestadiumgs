@@ -57,17 +57,17 @@ void func_82903058(u8 *arg0, s32 arg1) {
 }
 
 extern u8 D_49B780;
-void func_80003F74(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3);
+void Dma_WriteChunks(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3);
 extern void func_829034D8();
 extern void func_829035C4();
 extern void func_8290367C();
 extern u8 D_82919D48;
-void func_80003F74(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3);
+void Dma_WriteChunks(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3);
 void func_829031F4(void *arg0) {
     u8 *temp_a1;
 
     temp_a1 = ((s32) (((*(s16 *)((u8 *)(arg0) + (0x106C))) * 0x30) - 0x30 + &D_22E0) & 0xFFFFFF) + &D_49B780;
-    func_80003F74(&D_82919CE0, temp_a1, temp_a1 + 0x30, 0);
+    Dma_WriteChunks(&D_82919CE0, temp_a1, temp_a1 + 0x30, 0);
 }
 
 extern void PokeIcon_InitResourceArchives(void);
@@ -133,7 +133,7 @@ void func_829033DC(f32 *arg0, f32 arg1, f32 arg2) {
 s32 main_pool_get_available();
 s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
-void *func_80004B4C(s32, s32);
+void *BinArchive_GetFile(s32, s32);
 extern void func_829061CC(s32, void *, s32 (*)(s32, s32));
 extern void main_pool_push_state(s32);
 void func_82903444(void) {
@@ -142,7 +142,7 @@ void func_82903444(void) {
     s32 temp_v0;
 
     main_pool_push_state(0x53544144);
-    sp18 = (s32)func_80004B4C(sBinArchive, D_82919D24);
+    sp18 = (s32)BinArchive_GetFile(sBinArchive, D_82919D24);
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
     sp1C = temp_v0;
     func_829061CC(D_82919D24, (void *)temp_v0, (s32 (*)(s32, s32))sp18);

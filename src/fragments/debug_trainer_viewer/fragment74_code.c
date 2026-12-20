@@ -170,7 +170,7 @@ void func_8F60051C(void) {
             state->unk_10[1] = state->unk_08[2];
             buf = (u8 *)main_pool_alloc(0x10, 1);
             if (buf != NULL) {
-                func_80003F74(buf, src, src + 0x10, 0);
+                Dma_WriteChunks(buf, src, src + 0x10, 0);
                 state->unk_10[3] = *(s32 *)buf;
                 main_pool_try_free((s32)buf);
             }

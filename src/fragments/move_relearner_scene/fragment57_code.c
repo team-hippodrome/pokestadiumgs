@@ -627,7 +627,7 @@ extern void func_80041FA0(s32, u16, ColorAdjustment);
 extern u32 func_8003570C(void);
 // Declared non-void here: retail never reuses $v0 after this call.
 extern s32 func_800428F8(s32);
-extern void *func_80004B4C(s32, s32);
+extern void *BinArchive_GetFile(s32, s32);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern S1_unk_D_86002F58_004_000 D_8330A4D0[];
@@ -680,7 +680,7 @@ void func_833019CC(void) {
     A2B0_S(0x28) = 0;
     D_8330AC00 = D_8330AC04;
     *(s16 *)(D_8330AC00 + 0x658) = D_8330ABD8;
-    *(void **)(D_8330AC00 + 0x2D4) = func_80004B4C(*(s32 *)(D_8330AC00 + 0x2D0), *(s16 *)(D_8330AC00 + 0x658) - 1);
+    *(void **)(D_8330AC00 + 0x2D4) = BinArchive_GetFile(*(s32 *)(D_8330AC00 + 0x2D0), *(s16 *)(D_8330AC00 + 0x658) - 1);
     func_8003F1DC(&D_8330A4D0);
     func_8003F114((u8 *)&D_8330A4D0, 0, D_8330ABDA, **(void ***)(*(u8 **)(D_8330A4CC + 0x38) + 8));
     scale = func_8004B888(*(s16 *)(D_8330AC00 + 0x658));
@@ -780,7 +780,7 @@ s32 func_83301C60(void) {
         A4D0_F(0x34) = scale;
         A4D0_F(0x30) = scale;
         *(s32 *)(D_8330AC00 + 0x2D0) = BinArchive_Open(func_800356CC(0), 0, 1, 1);
-        *(void **)(D_8330AC00 + 0x2D4) = func_80004B4C(*(s32 *)(D_8330AC00 + 0x2D0), *(s16 *)(D_8330AC00 + 0x658) - 1);
+        *(void **)(D_8330AC00 + 0x2D4) = BinArchive_GetFile(*(s32 *)(D_8330AC00 + 0x2D0), *(s16 *)(D_8330AC00 + 0x658) - 1);
     }
     func_8003F03C((s32)D_8330AA70, &D_8330A258);
     *(f32 *)((u8 *)D_8330AA70 + 0x30) = 0.45f;

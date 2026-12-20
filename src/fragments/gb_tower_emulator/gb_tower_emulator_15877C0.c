@@ -46,7 +46,7 @@ void func_81509328(s32 romOffset, void* dst, s32 size);
 void func_8000B6C0(void* src, void* dst);
 void func_815092BC(s32 romAddress, void* dst, s32 size);
 s32 func_800356CC(s32 arg0);
-void func_80003F74(u8* dst, u8* romStart, u8* romEnd, s32 arg3);
+void Dma_WriteChunks(u8* dst, u8* romStart, u8* romEnd, s32 arg3);
 extern GfxImage* D_8152E950; // framebuffers
 extern GfxImage* D_8152E954;
 extern u8 D_1600010[];
@@ -3730,7 +3730,7 @@ void func_815092BC(s32 romAddress, void* dst, s32 size) {
     } else {
         osWritebackDCacheAll();
     }
-    func_80003F74(dst, (u8*)romAddress, (u8*)(romAddress + size), 0);
+    Dma_WriteChunks(dst, (u8*)romAddress, (u8*)(romAddress + size), 0);
 }
 
 void func_81509328(s32 romOffset, void* dst, s32 size) {
@@ -3739,17 +3739,17 @@ void func_81509328(s32 romOffset, void* dst, s32 size) {
 
 void func_81509368(u8* dst) {
     osWritebackDCacheAll();
-    func_80003F74(dst, D_1600630, (u8*)(((u32)D_16061C0 + 1) & ~1), 0);
+    Dma_WriteChunks(dst, D_1600630, (u8*)(((u32)D_16061C0 + 1) & ~1), 0);
 }
 
 void func_815093B0(u8* dst) {
     osWritebackDCacheAll();
-    func_80003F74(dst, D_15B9B60, (u8*)(((u32)D_1600010 + 1) & ~1), 0);
+    Dma_WriteChunks(dst, D_15B9B60, (u8*)(((u32)D_1600010 + 1) & ~1), 0);
 }
 
 void func_815093F8(u8* dst) {
     osWritebackDCacheAll();
-    func_80003F74(dst, D_1600010, (u8*)(((u32)D_1600630 + 1) & ~1), 0);
+    Dma_WriteChunks(dst, D_1600010, (u8*)(((u32)D_1600630 + 1) & ~1), 0);
 }
 
 void func_81509440(GbEmuClient* client) {

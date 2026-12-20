@@ -12,15 +12,15 @@
 
 s32 BinArchive_Open(s32, s32, s32, s32);
 extern void func_800049B8(s32);
-void *func_80004B4C(s32, s32);
+void *BinArchive_GetFile(s32, s32);
 void func_8004C020(void) {
     s32 sp1C;
     s32 temp_v0;
 
     temp_v0 = BinArchive_Open(func_800356CC(2), 0, 2, 1);
     sp1C = temp_v0;
-    D_80097124 = (s32)func_80004B4C(temp_v0, 0x41);
-    D_80097128 = (s32)func_80004B4C(sp1C, 0);
+    D_80097124 = (s32)BinArchive_GetFile(temp_v0, 0x41);
+    D_80097128 = (s32)BinArchive_GetFile(sp1C, 0);
     func_800049B8(sp1C);
 }
 
@@ -128,7 +128,7 @@ s32 func_8004C3EC(s32 arg0, s32 arg1, s32 arg2) {
     s32 result;
     result = func_8004C3B0(arg0, arg1);
     if (result == 0 || arg2 == 0) {
-        result = (s32)func_80004B4C(arg0, arg1);
+        result = (s32)BinArchive_GetFile(arg0, arg1);
         if (result != 0) {
             main_pool_set_func((u8*)(u32)result, arg0 + 0x18 + arg1 * 0x10, (s32)func_8004C3A4);
         }
@@ -615,7 +615,7 @@ s32 func_8004D690(s32 value) { s32 result = 0; unk_D_80097120 *ptr = (unk_D_8009
 extern s32 func_8004C468(s32, s32);
 s32 func_8004D6D8(s32 value) { s32 result = 0; unk_D_80097120 *ptr = (unk_D_80097120 *)D_80097120; if (ptr != NULL && ptr->unk_0C != 0) result = func_8004C468(ptr->unk_0C, value); return result; }
 
-extern void func_80003F74(u8*, u8*, u8*, s32);
+extern void Dma_WriteChunks(u8*, u8*, u8*, s32);
 u8* func_8004D720(u8* destination, s32 id, s32 alternate, s32 variant) {
     u8* result = NULL;
     unk_func_8004C3B0* normalArchive = (unk_func_8004C3B0*)((unk_D_80097120 *)D_80097120)->unk_10;
@@ -639,7 +639,7 @@ u8* func_8004D720(u8* destination, s32 id, s32 alternate, s32 variant) {
                 start = (u8*)(entry->unk_00 + normalArchive->unk_04);
                 end = entry->unk_04 + start;
             }
-            func_80003F74(destination, start, end, 0);
+            Dma_WriteChunks(destination, start, end, 0);
             result = destination;
         }
     }
@@ -1029,12 +1029,12 @@ u8* func_8004E0F0(u8* destination, s32 id, s32 index) {
                 header = (unk_func_8004C7A0*)(u32)main_pool_alloc(0x10, 1);
                 if (header != NULL) {
                     end = chunk + 0x10;
-                    func_80003F74((u8*)header, chunk, end, 0);
+                    Dma_WriteChunks((u8*)header, chunk, end, 0);
                     if (index >= 0 && index < (s32)header->unk_00) {
                         u8* start = (s32)header->unk_04[index] + chunk - 8;
                         end = start;
                         end = end + 0x2008;
-                        func_80003F74(destination, start, end, 0);
+                        Dma_WriteChunks(destination, start, end, 0);
                         loaded = 1;
                     }
                     main_pool_try_free((s32)header);

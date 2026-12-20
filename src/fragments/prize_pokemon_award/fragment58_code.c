@@ -311,7 +311,7 @@ void func_83400B98(void) {
         D_83404164 = D_83404168;
         *(s16 *)(P164 + 0x658) = D_834047F0;
         *(s32 *)(P164 + 0x2D0) = BinArchive_Open(func_800356CC(0), 0, 1, 1);
-        *(void **)(P164 + 0x2D4) = func_80004B4C(*(s32 *)(P164 + 0x2D0), *(s16 *)(P164 + 0x658) - 1);
+        *(void **)(P164 + 0x2D4) = BinArchive_GetFile(*(s32 *)(P164 + 0x2D0), *(s16 *)(P164 + 0x658) - 1);
     }
     func_8003F03C(B688, (s32)new_var);
     OF(B688, 0x38) = 0.0f;

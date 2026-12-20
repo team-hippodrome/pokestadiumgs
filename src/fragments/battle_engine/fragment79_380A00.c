@@ -546,7 +546,7 @@ void BattleAnim_LoadModelResource(u8 *arg0) {
     entry = ((s32 (*)[4])D_841910DC)[((unk_D_84191200 *)arg0)->unk_658];
     start = (u8 *)(entry[0] + *(s32 *)(D_841910DC + 4));
     end = start + entry[1];
-    func_80003F74(D_84191210 + func_8411E1F8((s32)arg0) * 5600, start, end, 0);
+    Dma_WriteChunks(D_84191210 + func_8411E1F8((s32)arg0) * 5600, start, end, 0);
     ((unk_D_84191200 *)arg0)->unk_2D4 = D_84191210 + func_8411E1F8((s32)arg0) * 5600;
 }
 
@@ -795,23 +795,23 @@ void func_84113014(u8 *arg0) {
     size4 = 0x50;
     p4 = (u8 *)((s32)&D_49B780 + (((s32)((((unk_D_84191200 *)arg0)->unk_658 * size4 - size4) + &D_8970)) & 0xFFFFFF));
     if ((s32)arg0 == (s32)D_84191208) {
-        func_80003F74(D_84193ED8 + func_8411E1F8((s32)arg0) * 0x50, p4, p4 + size4, 0);
-        func_80003F74(D_84193DF8 + func_8411E1F8((s32)arg0) * 0x20, p3, p3 + size3, 0);
-        func_80003F74(D_84193E38 + func_8411E1F8((s32)arg0) * 0x30, p1, p1 + size1, 0);
+        Dma_WriteChunks(D_84193ED8 + func_8411E1F8((s32)arg0) * 0x50, p4, p4 + size4, 0);
+        Dma_WriteChunks(D_84193DF8 + func_8411E1F8((s32)arg0) * 0x20, p3, p3 + size3, 0);
+        Dma_WriteChunks(D_84193E38 + func_8411E1F8((s32)arg0) * 0x30, p1, p1 + size1, 0);
         if (((unk_D_84191200 *)arg0)->unk_658 != 0xFC) {
-            func_80003F74(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + size2, 0);
+            Dma_WriteChunks(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + size2, 0);
         }
     } else {
-        func_80003F74(D_84193ED8 + func_8411E1F8((s32)arg0) * 0x50, p4, p4 + size4, 0);
-        func_80003F74(D_84193DF8 + func_8411E1F8((s32)arg0) * 0x20, p3, p3 + size3, 0);
-        func_80003F74(D_84193E38 + func_8411E1F8((s32)arg0) * 0x30, p1, p1 + size1, 0);
+        Dma_WriteChunks(D_84193ED8 + func_8411E1F8((s32)arg0) * 0x50, p4, p4 + size4, 0);
+        Dma_WriteChunks(D_84193DF8 + func_8411E1F8((s32)arg0) * 0x20, p3, p3 + size3, 0);
+        Dma_WriteChunks(D_84193E38 + func_8411E1F8((s32)arg0) * 0x30, p1, p1 + size1, 0);
         if (((unk_D_84191200 *)arg0)->unk_658 != 0xFC) {
-            func_80003F74(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + size2, 0);
+            Dma_WriteChunks(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + size2, 0);
             *(f32 *)(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20 + 8) *= -1.0f;
             *(s16 *)(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20 + 2) *= -1;
             if (*(s16 *)(D_84193EAA + func_8411E1F8((s32)arg0) * 0x20) != 0x200) {
                 p2 = (u8 *)((((s32)((*(s16 *)(D_84193EAA + func_8411E1F8((s32)arg0) * 0x20) * 0x20 - 0x40) + &D_5730)) & 0xFFFFFF) + (s32)&D_49B780);
-                func_80003F74(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + size2, 0);
+                Dma_WriteChunks(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + size2, 0);
             }
         }
     }
@@ -879,7 +879,7 @@ void BattleAnim_LoadCameraTrackResource(u8 arg0) {
     if (D_841910D8 == 25 && arg0 == 3) arg0 = 1;
     D_841911F9 = arg0;
     rom = D_49B780 + (D_84183A90[D_841911F9] & 0xFFFFFF);
-    func_80003F74(D_84190520, rom, rom + D_841851D4[D_841911F9][0], 0);
+    Dma_WriteChunks(D_84190520, rom, rom + D_841851D4[D_841911F9][0], 0);
 }
 
 extern u8 D_49B780[];
@@ -889,7 +889,7 @@ void BattleAnim_LoadSpeciesCameraPreset(u8 *arg0) {
     unk_func_84113658 *destination;
     unk_func_84113658 record;
     rom = D_49B780 + (((u32)D_E0A0 + (*(s16 *)(arg0 + 26) - 1) * 16) & 0xFFFFFF);
-    func_80003F74((u8 *)&record, rom, rom + 16, 0);
+    Dma_WriteChunks((u8 *)&record, rom, rom + 16, 0);
     destination = (unk_func_84113658 *)(D_8418455C + 1092);
     destination->unk_00 = record.unk_00;
     destination->unk_02 = record.unk_02;

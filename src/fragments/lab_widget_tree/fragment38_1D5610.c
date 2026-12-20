@@ -715,7 +715,7 @@ extern void *BinArchive_Open();
 // 3/5/6 through the fire/water/leaf stone checks. The resulting species is
 // stored at D_88904190->unk_134; when it is nonzero the function pushes the
 // 'EXCL' main-pool state, opens the archive func_800356CC(0) returns, and
-// copies byte 0x13B0 of the entry func_80004B4C selects with species - 1
+// copies byte 0x13B0 of the entry BinArchive_GetFile selects with species - 1
 // into D_88904190[0x135] before popping the state again.
 void func_88902624(s32 mode, u8 *pokemon, s8 level) {
     typedef struct { u8 bytes[0x136]; } ResourceRecord;
@@ -751,7 +751,7 @@ void func_88902624(s32 mode, u8 *pokemon, s8 level) {
         main_pool_push_state(0x4558434C);
         record = (ResourceRecord *)func_800356CC(0);
         record = (ResourceRecord *)BinArchive_Open(record, 0, 1, 1);
-        ((u8 *)D_88904190)[0x135] = ((u8 *)func_80004B4C(record, D_88904190->unk_134 - 1))[0x13B0];
+        ((u8 *)D_88904190)[0x135] = ((u8 *)BinArchive_GetFile(record, D_88904190->unk_134 - 1))[0x13B0];
         main_pool_pop_state(0x4558434C);
     }
 }

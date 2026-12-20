@@ -1115,7 +1115,7 @@ s32 func_8AF02208(s32 arg0, s32 arg1) {
     func_8004C8C0(0xAE);
     archive = BinArchive_Open(D_47B920, D_47D310, 1, 1);
     for (i = 0; i != 14; i++) {
-        D_8AF2BA90[i] = func_80004B4C((s32)archive, i);
+        D_8AF2BA90[i] = BinArchive_GetFile((s32)archive, i);
     }
     func_80047588(0x1C, 0);
     func_8004C4B0(0x36);
