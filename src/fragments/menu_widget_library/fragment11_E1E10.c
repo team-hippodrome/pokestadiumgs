@@ -441,10 +441,10 @@ void func_8160B3E0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f
     if (arg10 != 0) {
         func_8160B5BC(arg0, (u8 *)rect);
         if (arg11 != 0) {
-            func_8004B314(rect[0] + arg1, rect[1] + arg2, rect[2], rect[3]);
+            Ui_DrawGoldCorners(rect[0] + arg1, rect[1] + arg2, rect[2], rect[3]);
             return;
         }
-        func_8004B2CC(rect[0] + arg1, rect[1] + arg2, rect[2], rect[3], 0x96, 0x96, 0x5A, 0);
+        Ui_DrawSelectionCorners(rect[0] + arg1, rect[1] + arg2, rect[2], rect[3], 0x96, 0x96, 0x5A, 0);
     }
 }
 

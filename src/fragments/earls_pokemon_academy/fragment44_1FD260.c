@@ -1757,6 +1757,6 @@ void func_8AF13718(void) {
         D_8AF31E06 = D_8AF316A0 + D_8AF316A4 * 130 - 4;
         D_8AF31E08 = D_8AF316A2 + D_8AF316A6 * 20 - D_8AF316B8.fields[0] - 6;
     }
-    func_8004B314(D_8AF31E06, D_8AF31E08, 130, 36);
+    Ui_DrawGoldCorners(D_8AF31E06, D_8AF31E08, 130, 36);
 }
 

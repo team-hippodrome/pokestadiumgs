@@ -172,7 +172,7 @@ void func_8822A2B4(void) {
     }
     func_8821D930(((u8 *)D_882348D0) + 0xC);
     if (D_882348D0->unk_98 != 0) {
-        func_8004B314(x - 6, D_882348D0->unk_9C * 0x14 + 0x8A, *(u16 *)(((u8 *)D_882348D0->unk_04) + 0x10) - 0x1D, 0x1C);
+        Ui_DrawGoldCorners(x - 6, D_882348D0->unk_9C * 0x14 + 0x8A, *(u16 *)(((u8 *)D_882348D0->unk_04) + 0x10) - 0x1D, 0x1C);
     }
 }
 /* mkdraft:func_8822A2B4 end */

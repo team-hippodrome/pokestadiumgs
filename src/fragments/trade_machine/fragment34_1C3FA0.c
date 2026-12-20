@@ -536,10 +536,10 @@ void func_8850779C(void) {
         a2 = (s16)(D_80087E50[*(u16 *)&D_8850D2D0 >> 4] * 3.0f);
         if (D_88523010->mode != 0) {
             if (*(s32 *)(*(u8 **)((u8 *)D_88523010 + 8) + 0x20) == 2 && D_88523018.state != 3) {
-                func_8004AF18(*(s16 *)(*(u8 **)((u8 *)D_88523010 + 8) + 0xC) + a2 + 0x17, D_88523010->selection * 26 + 0x12A);
+                Ui_DrawTextureMarker(*(s16 *)(*(u8 **)((u8 *)D_88523010 + 8) + 0xC) + a2 + 0x17, D_88523010->selection * 26 + 0x12A);
             }
         } else {
-            func_8004AF18(a2 + 0xEA, (D_88523010->selection << 5) + 0x163);
+            Ui_DrawTextureMarker(a2 + 0xEA, (D_88523010->selection << 5) + 0x163);
         }
         D_8850D2D0 = D_8850D2D0 + 0x1000;
     }

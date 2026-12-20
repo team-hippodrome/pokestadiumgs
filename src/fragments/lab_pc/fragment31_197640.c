@@ -421,13 +421,13 @@ void func_8822497C(void) {
         s16 cursor = MENU->cursor;
 
         if (cursor >= 4) {
-            func_8004B314(0xD3, cursor * 0x24 + 0xAC, 0x61, 0x28);
+            Ui_DrawGoldCorners(0xD3, cursor * 0x24 + 0xAC, 0x61, 0x28);
         } else {
-            func_8004B314(0xB1, cursor * 0x26 + 0xA2, 0xA6, 0x2A);
+            Ui_DrawGoldCorners(0xB1, cursor * 0x26 + 0xA2, 0xA6, 0x2A);
         }
     } else {
-        func_8004B314(0x15C, MENU->cursorY - 3, 0xA8, 0x1C);
-        func_8004B2CC(0xB1, MENU->cursor * 0x26 + 0xA2, 0xA6, 0x2A, 0x96, 0x96, 0x5A, 0);
+        Ui_DrawGoldCorners(0x15C, MENU->cursorY - 3, 0xA8, 0x1C);
+        Ui_DrawSelectionCorners(0xB1, MENU->cursor * 0x26 + 0xA2, 0xA6, 0x2A, 0x96, 0x96, 0x5A, 0);
     }
 }
 
@@ -1135,9 +1135,9 @@ void func_88226918(s32 arg0) {
     Font_DrawQueuedItems();
     if (F(0x80, s32) != 0) {
         if (F(0x84, s16) == 3) {
-            func_8004B314(0xE2, 0x106, 0x4E, 0x28);
+            Ui_DrawGoldCorners(0xE2, 0x106, 0x4E, 0x28);
         } else {
-            func_8004B314(0xB1, F(0x84, s16) * 0x1A + 0xB8, 0x9C, 0x1E);
+            Ui_DrawGoldCorners(0xB1, F(0x84, s16) * 0x1A + 0xB8, 0x9C, 0x1E);
         }
     } else {
         if (F(0x84, s16) == 1) {
@@ -1146,7 +1146,7 @@ void func_88226918(s32 arg0) {
             y = F(0x2A, s16);
         }
         M = F(8, u8 *);
-        func_8004B314(*(s16 *)(M + 0xC) + 0x13, *(s16 *)(M + 0xE) + y * 0x14 + 6, F(0x3E, u16) + 0xA, 0x1A);
+        Ui_DrawGoldCorners(*(s16 *)(M + 0xC) + 0x13, *(s16 *)(M + 0xE) + y * 0x14 + 6, F(0x3E, u16) + 0xA, 0x1A);
     }
 }
 
@@ -1488,9 +1488,9 @@ void func_88227EE8(s32 arg0) {
     if (D_88234880->unk_40) {
         func_880009A8(*(s32 *)(*(u8 **)D_88234880+0x2C),182,(s16)(209+26 * D_88234880->unk_44),D_88234880->unk_60,20,5,5);
     } else {
-        func_8004B2CC(177,204+26 * D_88234880->unk_44,*(u16 *)((u8 *)D_88234880+0x60)+10,30,150,150,90,0);
+        Ui_DrawSelectionCorners(177,204+26 * D_88234880->unk_44,*(u16 *)((u8 *)D_88234880+0x60)+10,30,150,150,90,0);
         row = D_88234880->unk_44==1 ? *(s8 *)((u8 *)D_88234880+0x13) : *(s8 *)((u8 *)D_88234880+0x23);
-        func_8004B314(*(s16 *)(((u8 *)D_88234880->unk_04)+12)+19,*(s16 *)(((u8 *)D_88234880->unk_04)+14)+20*row+6,D_88234880->unk_36+10,26);
+        Ui_DrawGoldCorners(*(s16 *)(((u8 *)D_88234880->unk_04)+12)+19,*(s16 *)(((u8 *)D_88234880->unk_04)+14)+20*row+6,D_88234880->unk_36+10,26);
     }
 }
 extern s32 Font_MeasureString();

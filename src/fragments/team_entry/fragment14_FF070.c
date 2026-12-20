@@ -726,7 +726,7 @@ void func_8130881C(u8 *arg0, void *arg1) {
     case 8:
     case 9:
     case 10:
-        func_8004B314((s32)fx, (s32)fy, 0x75, 0x28);
+        Ui_DrawGoldCorners((s32)fx, (s32)fy, 0x75, 0x28);
         break;
     default:
         break;

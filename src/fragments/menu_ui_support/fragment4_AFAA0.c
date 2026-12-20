@@ -1022,13 +1022,13 @@ void WidgetSelection_DrawMarker(u8 *script, void *origin, s32 selected, f32 weig
             if (active) {
                 Ui_DrawAnimatedTextureMarker(rect.x, rect.y);
             } else {
-                func_8004AF18(rect.x, rect.y);
+                Ui_DrawTextureMarker(rect.x, rect.y);
             }
         } else {
             if (active) {
-                func_8004B314(rect.x, rect.y, rect.w, rect.h);
+                Ui_DrawGoldCorners(rect.x, rect.y, rect.w, rect.h);
             } else {
-                func_8004B2CC(rect.x, rect.y, rect.w, rect.h, 150, 150, 90, 0);
+                Ui_DrawSelectionCorners(rect.x, rect.y, rect.w, rect.h, 150, 150, 90, 0);
             }
         }
     }

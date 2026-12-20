@@ -244,7 +244,7 @@ void func_81305C54(void *arg0, void *arg1, f32 arg2) {
     Font_DrawQueuedItems();
     func_816073A0(arg1);
     Fragment14_ComputeGridCursorPosition(arg0, cursor);
-    func_8004B314(cursor[0] + *(s16 *)((u8 *)arg1 + 0) - 5,
+    Ui_DrawGoldCorners(cursor[0] + *(s16 *)((u8 *)arg1 + 0) - 5,
                   cursor[1] + *(s16 *)((u8 *)arg1 + 2) - 5, 0x9D, 0x24);
     func_81607408();
 }

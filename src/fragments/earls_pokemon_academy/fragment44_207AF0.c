@@ -796,7 +796,7 @@ void func_8AF1B23C(void) {
         D_8AF370F0 = (D_8AF357A8 + (D_8AF357AC * 130)) - 4;
         D_8AF370F2 = ((D_8AF357AA + (D_8AF357AE * 20)) - *(s16 *)D_8AF357C0_ptr) - 6;
     }
-    func_8004B314(D_8AF370F0, D_8AF370F2, 130, 36);
+    Ui_DrawGoldCorners(D_8AF370F0, D_8AF370F2, 130, 36);
 }
 /* mkdraft:func_8AF1B23C end */
 

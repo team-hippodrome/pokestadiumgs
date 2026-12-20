@@ -63,17 +63,17 @@ void func_800057DC(void) {
 }
 
 
-extern void func_80005568(void *);
+extern void Sched_AddClient(void *);
 
 void func_800058B4(UNUSED void *arg0) {
     f32 scale;
     struct_80001FE4 *temp_v0;
 
     __osSetFpcCsr(0x1000C01);
-    func_80005568(D_800CDA60);
+    Sched_AddClient(D_800CDA60);
     scale = 1.0f;
     while (1) {
-        func_80004F34(D_800CDA60);
+        Sched_WaitClientQueue(D_800CDA60);
         if (((unk_D_800CD020_62E0 *)D_800CD020)->unk_A38 != 0) {
             if ((u32)((unk_D_800CDA60 *)D_800CDA60)->unk_5E0 < 16) {
                 temp_v0 = func_80001FE4();

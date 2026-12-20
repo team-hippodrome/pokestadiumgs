@@ -688,14 +688,14 @@ s32 func_800506A4(u8 *arg0) {
 }
 
 extern void Sched_InitClientQueue();
-extern void func_80005568();
+extern void Sched_AddClient();
 void GbTower_AudioThread(s32 arg0) {
     CallbackThread_80050700 callback = (CallbackThread_80050700)func_80003240(D_815097B0);
     __osSetFpcCsr(0x01000C01);
     Sched_InitClientQueue(D_801281B4, 0, 1);
-    func_80005568(D_801281B4);
+    Sched_AddClient(D_801281B4);
 loop:
-    func_80004F34(D_801281B4);
+    Sched_WaitClientQueue(D_801281B4);
     if (((unk_D_800CD020 *)D_800CD020)->unk_A38 >= 0x15) {
         goto loop;
     }
@@ -708,11 +708,11 @@ void GbTower_EmuThread(s32 arg0) {
     CallbackThread_800507B8 callback2 = (CallbackThread_800507B8)func_80003240(D_81509674);
     __osSetFpcCsr(0x01000C01);
     Sched_InitClientQueue(D_801281B0, 0, 1);
-    func_80005568(D_801281B0);
+    Sched_AddClient(D_801281B0);
     callback1(D_801281B0);
     osStartThread((OSThread *)D_801281B4);
 loop:
-    func_80004F34(D_801281B0);
+    Sched_WaitClientQueue(D_801281B0);
     if (((unk_D_800CD020 *)D_800CD020)->unk_A38 >= 0x15) {
         goto loop;
     }

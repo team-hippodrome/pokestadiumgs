@@ -1106,9 +1106,9 @@ void func_8130CB5C(u8 *arg0, s32 arg1) {
             func_8130B4E8(arg0, rect3);
             func_81607360(rect3);
             if (func_8130AA18(arg0) != 0) {
-                func_8004B314(0x5F, y, 0x1D6, 0x92);
+                Ui_DrawGoldCorners(0x5F, y, 0x1D6, 0x92);
             } else {
-                func_8004B2CC(0x5F, y, 0x1D6, 0x92, 0x96, 0x96, 0x5A, 0);
+                Ui_DrawSelectionCorners(0x5F, y, 0x1D6, 0x92, 0x96, 0x96, 0x5A, 0);
             }
             func_81607408();
         }

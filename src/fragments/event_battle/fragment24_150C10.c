@@ -2855,7 +2855,7 @@ void func_82B07BEC(void) {
     }
     if (var_s0 != NULL) {
         func_82B0284C((u8 *)var_s0, (u8 *)&sp24[0]);
-        func_8004B314(sp24[0], sp24[1], *(s16 *)((u8 *)var_s0 + 0x48), *(s16 *)((u8 *)var_s0 + 0x4A));
+        Ui_DrawGoldCorners(sp24[0], sp24[1], *(s16 *)((u8 *)var_s0 + 0x48), *(s16 *)((u8 *)var_s0 + 0x4A));
     }
 }
 

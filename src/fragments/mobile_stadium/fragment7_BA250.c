@@ -627,7 +627,7 @@ void Fragment7_DrawFirstRecordListPanel(s32 definition, void *memory, Vec2s *ori
     }
     if (weight > 0.99f && rect.width > 0) {
         func_81801854(&rect, &rect, origin);
-        func_8004B2CC(rect.x, rect.y, rect.width, rect.height, 150, 150, 90, 0);
+        Ui_DrawSelectionCorners(rect.x, rect.y, rect.width, rect.height, 150, 150, 90, 0);
     }
     func_8180567C(definition, state, origin);
 }
@@ -652,7 +652,7 @@ void Fragment7_DrawSecondRecordListPanel(s32 definition, void *memory, Vec2s *or
     }
     if (weight > 0.99f && rect.width > 0) {
         func_81801854(&rect, &rect, origin);
-        func_8004B2CC(rect.x, rect.y, rect.width, rect.height, 150, 150, 90, 0);
+        Ui_DrawSelectionCorners(rect.x, rect.y, rect.width, rect.height, 150, 150, 90, 0);
     }
     func_8180567C(definition, state, origin);
 }
@@ -807,7 +807,7 @@ void func_83002424(s32 arg0, void *arg1, void *arg2) {
     }
     if (alpha > 0.99f && rect.w > 0) {
         func_81801854(&rect, &rect, arg2);
-        func_8004B2CC(rect.x, rect.y, rect.w, rect.h, 0x96, 0x96, 0x5A, 0);
+        Ui_DrawSelectionCorners(rect.x, rect.y, rect.w, rect.h, 0x96, 0x96, 0x5A, 0);
     }
     func_8180567C(arg0, state, arg2);
 }
@@ -856,7 +856,7 @@ void Fragment7_DrawSecondTeamListPanel(s32 definition, void *memory, Vec2s *orig
             rect = *(Fragment7ListRect *)D_8300C2A2;
             rect.y = (s16)((f32)rect.y + 71.0f * (((f32)selected - 1.0f) - position));
             func_81801854(&rect, &rect, origin);
-            func_8004B2CC(rect.x, rect.y, rect.width, rect.height, 0x96, 0x96, 0x5A, 0);
+            Ui_DrawSelectionCorners(rect.x, rect.y, rect.width, rect.height, 0x96, 0x96, 0x5A, 0);
         }
     }
     func_818017A8();
@@ -957,7 +957,7 @@ void func_83002ADC(s32 arg0, void *arg1, Vec2s *arg2) {
     }
     if (scale > 0.99f && rect.w > 0) {
         func_81801854(&rect, &rect, arg2);
-        func_8004B2CC(rect.x, rect.y, rect.w, rect.h, 150, 150, 90, 0);
+        Ui_DrawSelectionCorners(rect.x, rect.y, rect.w, rect.h, 150, 150, 90, 0);
     }
     WidgetResources_DrawSelection(arg0, (s32)state, (s32)arg2);
 }

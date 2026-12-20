@@ -410,14 +410,14 @@ skip:
     Font_DrawQueuedItems();
     switch (data[0]) {
     case 1:
-        func_8004B314(x + 0xA, y - (-9 - (s8)data[1] * 26), 0xB2, 0x20);
+        Ui_DrawGoldCorners(x + 0xA, y - (-9 - (s8)data[1] * 26), 0xB2, 0x20);
         return;
     case 2:
-        func_8004B2CC(x + 0xA, y - (-9 - (s8)data[1] * 26), 0xB2, 0x20, 0x96, 0x96, 0x5A, 0);
-        func_8004B314(x + 0xA, y - (-9 - (s8)data[3] * 26U), 0xB2, 0x20);
+        Ui_DrawSelectionCorners(x + 0xA, y - (-9 - (s8)data[1] * 26), 0xB2, 0x20, 0x96, 0x96, 0x5A, 0);
+        Ui_DrawGoldCorners(x + 0xA, y - (-9 - (s8)data[3] * 26U), 0xB2, 0x20);
         return;
     case 3:
-        func_8004B2CC(x + 0xA, y - (-9 - (s8)data[1] * 26), 0xB2, 0x20, 0x96, 0x96, 0x5A, 0);
+        Ui_DrawSelectionCorners(x + 0xA, y - (-9 - (s8)data[1] * 26), 0xB2, 0x20, 0x96, 0x96, 0x5A, 0);
         return;
     case 4:
         if ((s8)data[1] < 4) {
@@ -446,7 +446,7 @@ skip:
         func_88701240();
         return;
     case 6:
-        func_8004AF18(x + 0x12, y - (-0x1E - (s8)data[1] * 30));
+        Ui_DrawTextureMarker(x + 0x12, y - (-0x1E - (s8)data[1] * 30));
         return;
     }
 }
@@ -669,7 +669,7 @@ void func_82D04DC8(Fragment82MenuRow *row) {
         }
     }
     Font_DrawQueuedItems();
-    func_8004B314(row->x + data->col * 0x53 + 0x1A,
+    Ui_DrawGoldCorners(row->x + data->col * 0x53 + 0x1A,
                   row->y + (data->row - data->top) * 0x3D + data->scroll + 0x29,
                   0x52, 0x3C);
     gSPDisplayList(D_800D0510++, D_82D07210);

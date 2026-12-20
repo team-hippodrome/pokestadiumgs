@@ -1082,7 +1082,7 @@ extern void func_8AC00738(void);
 extern s32 func_8AC0665C(void *, s16);
 extern s32 func_8AC0672C(void *, s16);
 extern void func_8AC05F00(void *);
-extern void func_8004B314(s16, s16, s32, s32);
+extern void Ui_DrawGoldCorners(s16, s16, s32, s32);
 extern void Icon_Draw(s32, s32, u8 *, s32, s32);
 // Declared with an int return (as an implicit declaration would give); the call's v0 def affects register allocation.
 extern s32 Ui_DrawGradientQuad(s32, s32, s32, s32, void *, void *);
@@ -1247,5 +1247,5 @@ void func_8AF0E838(void) {
         D_8AF2F992 = D_8AF2E894 + D_8AF2E898 * 120;
         D_8AF2F994 = D_8AF2E896 + D_8AF2E89A * 20 - *(s16 *)sel - 5;
     }
-    func_8004B314(D_8AF2F992, D_8AF2F994, 0x6E, 0x1E);
+    Ui_DrawGoldCorners(D_8AF2F992, D_8AF2F994, 0x6E, 0x1E);
 }

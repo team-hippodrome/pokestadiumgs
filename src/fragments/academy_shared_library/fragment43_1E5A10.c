@@ -557,10 +557,10 @@ void func_8AC015B0(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s16 arg4) {
     temp_v0 = Fragment43_DrawTextEntries(arg0, arg1, arg2, arg3, arg4);
     temp_a2 = (s16) temp_v0;
     if (temp_v0 > 0) {
-        func_8004B314(D_8AC099B8, D_8AC099BA, temp_a2, 0x1E);
+        Ui_DrawGoldCorners(D_8AC099B8, D_8AC099BA, temp_a2, 0x1E);
         return;
     }
-    func_8004B314(D_8AC099B8, D_8AC099BA, 0x1E, 0x1E);
+    Ui_DrawGoldCorners(D_8AC099B8, D_8AC099BA, 0x1E, 0x1E);
 }
 
 void func_8AC01634(void *arg0) {

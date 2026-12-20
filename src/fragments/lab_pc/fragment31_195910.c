@@ -194,7 +194,7 @@ void func_88222CBC(void) {
     }
     idx = D_88234840->unk_18;
     if (idx == 6) {
-        func_8004B314(333, D_88234840->unk_1A * 0x24 + 0xBB, 93, 0x24);
+        Ui_DrawGoldCorners(333, D_88234840->unk_1A * 0x24 + 0xBB, 93, 0x24);
     } else {
         y = (s8)(D_80087E50[(D_88234840->unk_1C) >> 4] * 2);
         if (idx >= 0 && idx < 3) {

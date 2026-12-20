@@ -151,7 +151,10 @@ void Ui_DrawGradientPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-void func_8004AE3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
+/* Draws a panel with border style B (style C in low resolution) and fills its
+ * inset with `arg4` when it is at least 15x15. Same as Stadium 1's
+ * Ui_DrawBorderedPanelStyleB. */
+void Ui_DrawBorderedPanelStyleB(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     if (StageContext_IsHighResolution() != 0) {
         Ui_DrawBorderStyleB(arg0, arg1, arg2, arg3);
@@ -164,7 +167,9 @@ void func_8004AE3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-void func_8004AF18(s32 arg0, s32 arg1) {
+/* Draws the marker texture (resource 0x79 in high resolution, else 0x7A) at
+ * (arg0, arg1). Same as Stadium 1's Ui_DrawTextureMarker. */
+void Ui_DrawTextureMarker(s32 arg0, s32 arg1) {
     s32 result;
     if (StageContext_IsHighResolution() != 0) {
         result = ResourceManager_GetTexture(0x79, 0);
@@ -195,20 +200,24 @@ void Ui_DrawAnimatedTextureMarker(s16 arg0, s16 arg1)
   {
     arg0 = (arg0 - phase) + 0xC;
   }
-  func_8004AF18(arg0, arg1);
+  Ui_DrawTextureMarker(arg0, arg1);
   phase = *new_var;
   phase = (phase + 1) % 12;
   D_800950D0 = phase;
 }
 
-/* mkdraft:func_8004B09C begin */
+/* mkdraft:Ui_DrawPulsingCorners begin */
 
 // Draws the four 0x10x0xF textured corners of the arg0/arg1/arg2/arg3 rectangle.
 // arg4 points at a u16 angle; the corner inset follows that angle's sine
 // (D_80087E50 is the 512-entry sine table indexed by angle >> 4) and advances
 // by 0x2000 per frame when arg8 is nonzero.
 
-s32 func_8004B09C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 *arg4, u8 arg5, u8 arg6, u8 arg7, s32 arg8) {
+/* Draws four corner brackets (texture 0x1B) inside a rectangle, tinted with
+ * (arg5, arg6, arg7). Their inset follows the sine of the angle at `arg4`,
+ * which advances by 0x2000 per frame when `arg8` is set. Returns 0 when the
+ * texture is missing. */
+s32 Ui_DrawPulsingCorners(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 *arg4, u8 arg5, u8 arg6, u8 arg7, s32 arg8) {
     s32 sp6C;
     s16 temp_s0;
     s16 inset;
@@ -237,14 +246,18 @@ s32 func_8004B09C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 *arg4, u8 arg5, u8
     }
     return sp6C;
 }
-/* mkdraft:func_8004B09C end */
+/* mkdraft:Ui_DrawPulsingCorners end */
 
-void func_8004B2CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6, s32 arg7) {
-    func_8004B09C(arg0, arg1, arg2, arg3, D_80095110, arg4, arg5, arg6, arg7);
+/* Draws pulsing corner brackets with the shared selection angle D_80095110 and
+ * a caller-chosen color. */
+void Ui_DrawSelectionCorners(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6, s32 arg7) {
+    Ui_DrawPulsingCorners(arg0, arg1, arg2, arg3, D_80095110, arg4, arg5, arg6, arg7);
 }
 
-void func_8004B314(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_8004B09C(arg0, arg1, arg2, arg3, D_80095114, 0xF0, 0xD4, 0x68, 1);
+/* Draws pulsing gold (0xF0, 0xD4, 0x68) corner brackets with their own angle
+ * D_80095114. */
+void Ui_DrawGoldCorners(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    Ui_DrawPulsingCorners(arg0, arg1, arg2, arg3, D_80095114, 0xF0, 0xD4, 0x68, 1);
 }
 
 extern void Gfx_LoadTextureBlock(u8 *image, u8 format, u8 size, u16 width, s32 height, s32 swapped, s32 palette, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);

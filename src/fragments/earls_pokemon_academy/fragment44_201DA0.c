@@ -529,7 +529,7 @@ void func_8AF14D3C(void) {
     func_8AC007B8(*(s32 *)(state + 8), *(s32 *)(state + 0xC) + 5, *(s16 *)(state + 0x28), *(s16 *)(state + 0x2A) - 50);
     func_8AF02F18(state);
     func_8AC00738();
-    func_8004B314(x, y, 88, 68);
+    Ui_DrawGoldCorners(x, y, 88, 68);
     if (func_8AC0665C(D_8AF33718, *(s16 *)(sprite + 0x10)) != 0) {
         func_8AC05F00(D_8AF33628);
     }

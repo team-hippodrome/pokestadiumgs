@@ -1356,7 +1356,7 @@ void func_81608918(s32 arg0, s32 arg1, f32 *arg2) {
     } else {
         arg0 += (24.0f - *arg2) / 2;
     }
-    func_8004AF18(arg0, arg1);
+    Ui_DrawTextureMarker(arg0, arg1);
 }
 
 

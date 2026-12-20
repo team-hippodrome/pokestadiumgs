@@ -551,15 +551,15 @@ void func_88701240(void) {
     if (D_88701E00->keyboard_row == D_88701E00->keyboard_rows) {
         if (D_88701E00->keyboard_column < 5) {
             width = Font_MeasureString(4, 1, Text_GetString(0x24, 3));
-            func_8004B314(D_88701E00->panel_x - (width >> 1) + 0x43,
+            Ui_DrawGoldCorners(D_88701E00->panel_x - (width >> 1) + 0x43,
                           D_88701E00->slide_offset + D_88701E00->panel_y - 8, width + 0x10, 0x20);
             return;
         }
         width = Font_MeasureString(4, 1, Text_GetString(0x24, 4));
-        func_8004B314(D_88701E00->panel_x - (width >> 1) + 0xB1,
+        Ui_DrawGoldCorners(D_88701E00->panel_x - (width >> 1) + 0xB1,
                       D_88701E00->slide_offset + D_88701E00->panel_y - 8, width + 0x10, 0x20);
         return;
     }
-    func_8004B314(func_8870118C(D_88701E00->keyboard_column) - 8,
+    Ui_DrawGoldCorners(func_8870118C(D_88701E00->keyboard_column) - 8,
                   func_887011E8(D_88701E00->keyboard_row) - 8, 0x20, 0x20);
 }

@@ -492,7 +492,7 @@ extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
 // by 2 pixels on every side. arg0 == 0 selects the highlight rect at
 // +0x52/+0x56/+0x58, otherwise +0x5A/+0x5E/+0x60; its y comes from field 0x10
 // of arg3 or arg4. arg1 selects the textured background (func_880009A8) over
-// the solid fill (func_8004B2CC), and arg5 gates the highlight.
+// the solid fill (Ui_DrawSelectionCorners), and arg5 gates the highlight.
 
 
 void func_88207D80(u8 arg0, s32 arg1, s16 arg2, void *arg3, void *arg4, u16 arg5) {
@@ -507,14 +507,14 @@ void func_88207D80(u8 arg0, s32 arg1, s16 arg2, void *arg3, void *arg4, u16 arg5
         func_880009A8(D_880068B4, pos_x, pos_y, D_882346F8->unk_4E, row_height, -2, -2);
         return;
     }
-    func_8004B2CC(pos_x + 2, pos_y + 2, D_882346F8->unk_4E - 4, row_height - 4, 0x96, 0x96, 0x5A, 0);
+    Ui_DrawSelectionCorners(pos_x + 2, pos_y + 2, D_882346F8->unk_4E - 4, row_height - 4, 0x96, 0x96, 0x5A, 0);
     if ((D_8800EF58 == 0) && (arg5 != 0)) {
         if (arg0 == 0) {
-            func_8004B314(D_882346F8->unk_52 - 2, *(s16 *)((u8 *)arg3 + 0x10) - 2,
+            Ui_DrawGoldCorners(D_882346F8->unk_52 - 2, *(s16 *)((u8 *)arg3 + 0x10) - 2,
                           D_882346F8->unk_56 + 4, D_882346F8->unk_58 + 4);
             return;
         }
-        func_8004B314(D_882346F8->unk_5A - 2, *(s16 *)((u8 *)arg4 + 0x10) - 2,
+        Ui_DrawGoldCorners(D_882346F8->unk_5A - 2, *(s16 *)((u8 *)arg4 + 0x10) - 2,
                       D_882346F8->unk_5E + 4, D_882346F8->unk_60 + 4);
     }
 }

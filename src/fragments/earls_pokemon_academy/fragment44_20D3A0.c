@@ -97,7 +97,7 @@ s32 func_8AF1F294(s32 arg0, Func8AF1F130Arg *arg1) {
             y = angles[1] + arg1->y;
             z = arg1->z;
             w = arg1->w;
-            func_8004B314(x - 5, y - 5, z + 10, w + 10);
+            Ui_DrawGoldCorners(x - 5, y - 5, z + 10, w + 10);
         }
     }
     return 0;

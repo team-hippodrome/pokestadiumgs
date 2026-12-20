@@ -10,7 +10,7 @@ void Audio_ThreadMain(void *unused) {
     s32 tick;
     __osSetFpcCsr(0x01000C01);
     Sched_InitClientQueue(&D_80122B20, 1, 1);
-    func_80005568(&D_80122B20);
+    Sched_AddClient(&D_80122B20);
     D_80122A40 = 1;
     D_80122B18 = 0;
     osCreateMesgQueue(&D_80122A4C, &D_80122A48[0].message, 1);
@@ -20,7 +20,7 @@ void Audio_ThreadMain(void *unused) {
     Audio_InitializeTaskState();
     func_80025C50(2);
     while (1) {
-        func_80004F34((u8 *)&D_80122B20);
+        Sched_WaitClientQueue((u8 *)&D_80122B20);
         profiler_log_thread4_time();
         if (D_80122A40 != 0 && ((unk_D_800CD020_35D60 *)D_800CD020)->unk_A38 < 21) {
             task = (OSTask *)Audio_BuildSchedulerTask();

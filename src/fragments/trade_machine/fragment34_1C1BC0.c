@@ -268,7 +268,7 @@ void func_88504D9C(void) {
         break;
     }
     if (active != 0) {
-        func_8004AF18((s16)(D_80087E50[D_8850D2C0 >> 4] * 3.0f) + sp1E, sp1C);
+        Ui_DrawTextureMarker((s16)(D_80087E50[D_8850D2C0 >> 4] * 3.0f) + sp1E, sp1C);
     }
     *(s16 *)&D_8850D2C0 = (s16)D_8850D2C0 + 0x1000;
 }

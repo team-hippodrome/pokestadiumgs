@@ -361,7 +361,7 @@ void LabPC_DrawListChoiceDialog(void) {
         D_88234950->unk_2C, 20, 5, 5);
     if (D_88234950->unk_0C == 0) {
         row = (D_88234950->unk_10 == 1) ? D_88234950->unk_3A : D_88234950->unk_4A;
-        func_8004B314(*(s16 *)(((u8 *)D_88234950->unk_08) + 12) + 19,
+        Ui_DrawGoldCorners(*(s16 *)(((u8 *)D_88234950->unk_08) + 12) + 19,
             20 * row + *(s16 *)(((u8 *)D_88234950->unk_08) + 14) + 6,
             D_88234950->unk_5E + 10, 26);
     }

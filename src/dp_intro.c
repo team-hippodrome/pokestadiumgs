@@ -86,7 +86,7 @@ void DisplayWorker_SetBufferConfig(unk_func_80001FA8 *req) {
 
 extern s32 D_800871D0;
 extern void func_80004BEC(void *);
-extern s32 func_80004F34(void *);
+extern s32 Sched_WaitClientQueue(void *);
 extern s32 Sched_TryReceiveClientQueue(void *);
 
 
@@ -113,7 +113,7 @@ s32 DisplayWorker_ProcessFrame(void) {
     }
 
     for (index = 1; index < (s32)D_800AA9E0.unk_AB0.unk_00; index++) {
-        if (func_80004F34(&D_800AA9E0) == 0x56545245) {
+        if (Sched_WaitClientQueue(&D_800AA9E0) == 0x56545245) {
             retraceCount++;
         }
     }
@@ -169,7 +169,7 @@ s32 DisplayWorker_ProcessFrame(void) {
 
     profiler_log_worker_time(3);
 
-    if (func_80004F34(&D_800AA9E0) == 0x56545245) {
+    if (Sched_WaitClientQueue(&D_800AA9E0) == 0x56545245) {
         retraceCount++;
     }
 
@@ -178,21 +178,21 @@ s32 DisplayWorker_ProcessFrame(void) {
 
 
 
-extern s32 func_80004F34(void *);
+extern s32 Sched_WaitClientQueue(void *);
 extern s32 Sched_TryReceiveClientQueue(void *);
 
 void DisplayWorker_DrainEvents(void) {
-    func_80004F34(&D_800AA9E0);
+    Sched_WaitClientQueue(&D_800AA9E0);
     if (D_800AA9E0.client.queue.validCount > 0) {
         do {
             Sched_TryReceiveClientQueue(&D_800AA9E0);
         } while (D_800AA9E0.client.queue.validCount > 0);
     }
-    func_80004F34(&D_800AA9E0);
+    Sched_WaitClientQueue(&D_800AA9E0);
 }
 
 extern void Sched_InitClientQueue(void *, s32, s32);
-extern void func_80005568(void *);
+extern void Sched_AddClient(void *);
 
 /* Display thread entry: sets up the frame configs and scheduler queue, then
  * processes frames and requests forever. Same as Stadium 1's
@@ -204,7 +204,7 @@ void DisplayWorker_ThreadMain(UNUSED void *arg0) {
     func_80001FA8(&D_800AA9E0.unk_AB0, 0, 1, 2, 0xFF, 0, 0, 0);
     func_80001FA8(&D_800AA9E0.unk_AA0, 0, 1, 2, 0xFF, 0, 0, 0);
     Sched_InitClientQueue(&D_800AA9E0, 0, 4);
-    func_80005568(&D_800AA9E0);
+    Sched_AddClient(&D_800AA9E0);
     DisplayTask_Initialize(&D_800AA9E0.unk_A20);
 
     while (1) {

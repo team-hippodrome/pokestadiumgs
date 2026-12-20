@@ -315,7 +315,7 @@ void func_8AF21864(void) {
         func_8AC05F00(&D_8AF39E78);
     }
     if (D_8AF3A008 == 0) {
-        func_8004B314(*(s32 *)(base + 8), *(s32 *)(base + 0xC), 255, 195);
+        Ui_DrawGoldCorners(*(s32 *)(base + 8), *(s32 *)(base + 0xC), 255, 195);
     }
     base = D_8AF279B0 + 0x52C;
     if (func_8AC06800(&D_8AF39FF0, *(s16 *)(base + 0x38)) != 0) {
@@ -325,7 +325,7 @@ void func_8AF21864(void) {
         func_8AC05F00(&D_8AF39F68);
     }
     if (D_8AF3A008 == 1) {
-        func_8004B314(*(s32 *)(base + 8), *(s32 *)(base + 0xC), 255, 195);
+        Ui_DrawGoldCorners(*(s32 *)(base + 8), *(s32 *)(base + 0xC), 255, 195);
     }
 }
 
@@ -384,7 +384,7 @@ s32 func_8AF219B4(s32 arg0, u8 *arg1) {
             if (index == D_8AF3A082) {
                 node = *(u8 **)(record + 0x30);
                 *(u16 *)(node + 2) |= 1;
-                func_8004B2CC(x, y, 64, 64, 255, 255, 0, 1);
+                Ui_DrawSelectionCorners(x, y, 64, 64, 255, 255, 0, 1);
             } else {
                 node = *(u8 **)(record + 0x30);
                 *(u16 *)(node + 2) &= ~1;
