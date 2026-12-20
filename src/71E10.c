@@ -113,7 +113,8 @@ s32 func_80071890(void *arg0, s32 arg1) {
     return (s32) temp_v1 >= arg1;
 }
 
-s32 func_800718B8(s32 arg0) { extern s32 D_8009F828[]; if (arg0 < 0 || arg0 >= 0xF) return 0; return D_8009F828[arg0]; }
+/* Returns preset battle rules `arg0` (0..14) from D_8009F828, or NULL. */
+s32 BattleRules_GetPreset(s32 arg0) { extern s32 D_8009F828[]; if (arg0 < 0 || arg0 >= 0xF) return 0; return D_8009F828[arg0]; }
 
 s32 func_800718E4(u8 *arg0) { return ResourceManager_LoadImage(arg0 != NULL ? ((unk_func_80071210 *)arg0)->unk_3A : 8); }
 

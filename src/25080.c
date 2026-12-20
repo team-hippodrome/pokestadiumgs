@@ -4,7 +4,10 @@
 
 extern u16 D_80091B10;
 
-void func_80024480(s32 channel, s32 kind) {
+/* Plays the cry of species `channel` with cry kind `kind`, which sets its
+ * volume and delay (kind 3 also plays a jingle). Unown forms use Unown's cry;
+ * 300 is a special cry. */
+void Audio_PlayCry(s32 channel, s32 kind) {
     u8 volume;
     s32 flag;
     u8 sv;

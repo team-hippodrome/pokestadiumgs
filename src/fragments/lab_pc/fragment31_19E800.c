@@ -22,12 +22,12 @@
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK func_800226C0(M2C_UNK);                     /* extern */
+M2C_UNK Audio_PlayCue(M2C_UNK);                     /* extern */
 void func_88004990(u8, u8);                 /* extern */
 M2C_UNK func_882026A4(s32, s32);                    /* extern */
 
 void func_8822B580(s32 arg0) {
-    func_800226C0(0x47);
+    Audio_PlayCue(0x47);
     func_882026A4(D_882345F4, arg0);
     M2C_FIELD(D_88234910, s32 *, 0x190) = 1;
     M2C_FIELD(D_88234910, s32 *, 0x194) = arg0;
@@ -78,12 +78,12 @@ void func_8822B6A4(void) {
                 break;
             }
         } else {
-            func_800226C0(72);
+            Audio_PlayCue(72);
             D_880068B8 = 1;
         }
         func_88004990(*((u8 *)D_88234910->unk_04), 0);
     } else if (buttons & 0x4000) {
-        func_800226C0(72);
+        Audio_PlayCue(72);
         func_88004990(*((u8 *)D_88234910->unk_04), 0);
         D_880068B8 = 1;
     } else {
@@ -176,7 +176,7 @@ void func_8822BAF8(void) {
     base = (u8 *)D_88234910 + 0x24;
     if (((u8 *)&D_889041B8)[0] == 0) {
         if (*(u16 *)((u8 *)(u32)D_80087200 + 8) & 0x4000) {
-            func_800226C0(0x48);
+            Audio_PlayCue(0x48);
             func_88004990(*(((u8 *)D_88234910->unk_00)), 0);
             D_880068B8 = 1;
         } else if (*(u16 *)((u8 *)(u32)D_80087200 + 8) & 0x8000) {
@@ -187,7 +187,7 @@ void func_8822BAF8(void) {
                     func_8822B580(1);
                     break;
                 case 1:
-                    func_800226C0(0x47);
+                    Audio_PlayCue(0x47);
                     func_8822B80C();
                     break;
                 }
@@ -200,7 +200,7 @@ void func_8822BAF8(void) {
                 case 2:
                 case 3:
                 case 4:
-                    func_800226C0(0x47);
+                    Audio_PlayCue(0x47);
                     func_8822B80C();
                     break;
                 }

@@ -273,7 +273,7 @@ void func_8130FD10(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u
     *(s32 *)(arg0 + 0x48) = arg2;
     func_8130FBC0(arg0);
     if (arg5 != 0) {
-        func_800226C0(0xA5);
+        Audio_PlayCue(0xA5);
     }
     switch (arg0[0x38]) {
         case 0:
@@ -481,7 +481,7 @@ s32 func_8131058C(u8 *arg0) {
     entry = (u8 *)D_800CE060 + arg0[0x39] * 0x28;
     *(f32 *)(arg0 + 0x30) = 16.0f;
     if (*(s32 *)(arg0 + 0xA8) == 0) {
-        func_800226C0(5);
+        Audio_PlayCue(5);
         arg0[0x38] = 2;
         *(s32 *)(arg0 + 0x48) = -1;
         return 1;
@@ -508,7 +508,7 @@ s32 func_8131058C(u8 *arg0) {
             *(s32 *)(arg0 + 0x48) = index;
         }
         if (old != index) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
     } else {
         *(s32 *)(arg0 + 0x48) = 0;
@@ -520,7 +520,7 @@ s32 func_8131058C(u8 *arg0) {
             // Written base first: `arg0[index + 0x8C]` makes IDO emit `addu $t9,$a1,$a3`.
             switch (*(u8 *)(arg0 + 0x8C + index)) {
             case 0:
-                func_800226C0(0x8F);
+                Audio_PlayCue(0x8F);
                 arg0[0x38] = 4;
                 func_8130F8B4(arg0, 0);
                 break;
@@ -530,7 +530,7 @@ s32 func_8131058C(u8 *arg0) {
                 break;
             }
         } else {
-            func_800226C0(0x8F);
+            Audio_PlayCue(0x8F);
             arg0[0x38] = 4;
             func_8130F8B4(arg0, 0);
         }
@@ -538,7 +538,7 @@ s32 func_8131058C(u8 *arg0) {
         arg0[0x38] = 4;
         func_8130F8B4(arg0, 0);
         *(s32 *)(arg0 + 0x48) = -1;
-        func_800226C0(3);
+        Audio_PlayCue(3);
     }
     return 1;
 }

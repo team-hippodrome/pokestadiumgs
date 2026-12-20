@@ -58,13 +58,13 @@ void func_82600CF4(void *arg0) {
     (*(u16 *)((u8 *)(arg0) + (0x26))) = (u16) (*(u16 *)((u8 *)(arg0) + (0x28)));
 }
 
-// Working Pokemon fields unpacked by func_80071E48 and recalculated by Pokemon_RecalcStats.
+// Working Pokemon fields unpacked by Party_FromRentalRecord and recalculated by Pokemon_RecalcStats.
 //@src/615D0.c
 //@src/728D0.c
 extern void Math_SeedLcg(u32);
 extern s32 BattleSetup_SetSideAiProfile(s32, void *);
-extern void func_80071E48(void *, void *);
-// func_80071B58 indexes 152-byte rows; func_80071BB8 reads count and Pokemon.
+extern void Party_FromRentalRecord(void *, void *);
+// func_80071B58 indexes 152-byte rows; Party_FromRentalRecords reads count and Pokemon.
 //@src/72720.c
 void RecordSelection_PrepareTwoParties(u8 *context, s32 randomize) {
     u8 row_count;
@@ -101,7 +101,7 @@ void RecordSelection_PrepareTwoParties(u8 *context, s32 randomize) {
             do {
                 row = (RecordPartyPackedRow *)(selected[record] * 152 + *(u8 **)(context + 12) + 4);
                 entry = &((RecordSelectionWorkingGrid *)*(u8 **)context)->groups[side][record];
-                func_80071E48(entry, &row->pokemon[pair_choices[record][side]]);
+                Party_FromRentalRecord(entry, &row->pokemon[pair_choices[record][side]]);
                 if ((*(s8 **)context)[side] == -1) {
                     switch ((*(s16 *)(*(u8 **)context + 12))) {
                     case 0: divisor = 4; break;
@@ -128,7 +128,7 @@ void RecordSelection_PrepareTwoParties(u8 *context, s32 randomize) {
     } while (side != 2);
 }
 
-extern void func_80071BB8(void *, void *);
+extern void Party_FromRentalRecords(void *, void *);
 void RecordSelection_LoadLevelMatchedParties(u8 *context) {
     s32 highest_level;
     s32 side;
@@ -166,7 +166,7 @@ void RecordSelection_LoadLevelMatchedParties(u8 *context) {
         }
         if (index >= 0 && index < (*(u8 **)(context + 12))[0]) {
             row = &((RecordPartyPackedRow *)(*(u8 **)(context + 12) + 4))[index];
-            func_80071BB8(&(*(RecordSelectionWorkingGrid **)context)->groups[side][0], row);
+            Party_FromRentalRecords(&(*(RecordSelectionWorkingGrid **)context)->groups[side][0], row);
             level = highest_level > 50 ? highest_level : 50;
             for (member = 0; member < 6; member++) {
                 update_entry = &(*(RecordSelectionWorkingGrid **)context)->groups[side][member];
@@ -298,7 +298,7 @@ void RecordSelection_LoadSelectedParties(u8 *context, s32 load_records) {
             if (index >= 0 && index < (*(u8 **)(context + 12))[0]) {
                 row = &((RecordPartyPackedRow *)(*(u8 **)(context + 12) + 4))[index];
                 if (load_records != 0) {
-                    func_80071BB8(&((RecordSelectionWorkingGrid *)state)->groups[side][0], row);
+                    Party_FromRentalRecords(&((RecordSelectionWorkingGrid *)state)->groups[side][0], row);
                     state = *(RecordSelectedPartyHeader **)context;
                 }
                 if (state->metadata_layout == 0) {
@@ -921,7 +921,7 @@ s32 func_82602930(s32 arg0) {
             result = 3;
             StageContext_SetClearColor(1);
             StageFade_StartFromTransparent(5);
-            func_800226C0(0x65);
+            Audio_PlayCue(0x65);
         }
         break;
     case 3:
@@ -1386,8 +1386,8 @@ s32 func_82603870(s32 arg0) {
             result = 3;
             StageContext_SetClearColor(1);
             StageFade_StartFromTransparent(5);
-            func_800226C0(101);
-            func_80035424(10);
+            Audio_PlayCue(101);
+            Audio_FadeOutAllForStage(10);
         }
         break;
     case 3:

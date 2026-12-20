@@ -86,7 +86,7 @@ s32 func_82500780(s32 arg0, u8 *arg1) {
                                     D_82508F7C++;
                                 }
                                 if (D_82508F7C == 2) {
-                                    func_800226C0(1);
+                                    Audio_PlayCue(1);
                                 }
                             }
                         }
@@ -104,7 +104,7 @@ s32 func_82500780(s32 arg0, u8 *arg1) {
                 *(s16 *)(arg1 + 0xA) = p[11];
                 func_825004A4(*(s16 *)(arg1 + 8), *(s16 *)(arg1 + 0xA), (u16 *)tex, 1.0f, arg1 + 0x2C, arg1 + 0x30, *(s16 *)(state + 0x10));
                 if (flag != 0 && D_82508F7A > 0) {
-                    func_800226C0(0x10F);
+                    Audio_PlayCue(0x10F);
                 }
             }
             if (D_82508D10 == ENTRY && D_82508F70 == 0) {

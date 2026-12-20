@@ -209,7 +209,7 @@ extern s32 StageFade_StartFromTransparent(s32);
 extern void Audio_FadeOutMusic(s32);
 extern void Audio_PlayDefaultSound(s32);
 extern void func_869015F0(s32);
-extern void func_800226C0(s32);
+extern void Audio_PlayCue(s32);
 void func_869003C8(void) {
     u8 *var_s0;
     s32 temp_v0;
@@ -233,7 +233,7 @@ void func_869003C8(void) {
         return;
     case 2:
         func_869015F0(0);
-        func_800226C0(3);
+        Audio_PlayCue(3);
         D_8690E11C = 1;
         return;
     }

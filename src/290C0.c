@@ -1147,7 +1147,7 @@ void Announcer_UpdateBattleState(s32 arg0) {
  u32 *counter;
  s32 j;
  if (arg0) {
-  func_800226C0(0);
+  Audio_PlayCue(0);
   D_80091A1C = 1;
   D_80091A20 = 0;
   D_80091A34 = 0;

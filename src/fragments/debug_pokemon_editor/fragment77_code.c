@@ -712,7 +712,7 @@ s32 func_8F801FC4(void) {
 
     raw = Input_GetRepeatedDPad(); input = raw;
     if (raw) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
         switch (input) {
             case 0x200:
                 page = sPage;
@@ -772,7 +772,7 @@ s32 func_8F8021E8(void) {
     event = func_8F801FC4();
     func_8F800924();
     if (event == 1) {
-        func_800226C0(2);
+        Audio_PlayCue(2);
         if (((s16*)D_8F809FC0.halfwords)[4] < D_8F8034CC[D_8F809FB4][3]) {
             ((s16*)D_8F809FC0.halfwords)[4] = D_8F8034CC[D_8F809FB4][3];
         }
@@ -782,7 +782,7 @@ s32 func_8F8021E8(void) {
         func_8F801988();
         D_8F809FB8 = 0;
     } else if (event == 2) {
-        func_800226C0(3);
+        Audio_PlayCue(3);
         D_8F809FB8 = 0;
     }
     return 1;
@@ -828,7 +828,7 @@ s32 func_8F8023B8(void)
   input = raw;
   if (raw)
   {
-    func_800226C0(1);
+    Audio_PlayCue(1);
     switch (input)
     {
       case 0x200:
@@ -853,7 +853,7 @@ s32 func_8F8023B8(void)
   if (buttons & 0x8000)
   {
     ch = D_8F8037DC[CX + CY * 15];
-    func_800226C0(2);
+    Audio_PlayCue(2);
     if (ch != 0xA5)
     {
       func_8F802324(ch);
@@ -908,7 +908,7 @@ s32 func_8F802670(void) {
         func_8F801988();
         D_8F809FB8 = 0;
     } else if (sp1C == 2) {
-        func_800226C0(3);
+        Audio_PlayCue(3);
         D_8F809FB8 = 0;
     }
     return 1;
@@ -948,7 +948,7 @@ s32 func_8F8027C4(void) {
     /* IDO schedules this conversion with the input call on the same source line. */
     raw = Input_GetRepeatedDPad(); input = raw;
     if (raw) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
         switch (input) {
         case 0x200:
             state->numeric.selected++;
@@ -996,7 +996,7 @@ s32 func_8F80299C(void) {
     event = func_8F8027C4();
     func_8F800E50();
     if (event == 1) {
-        func_800226C0(2);
+        Audio_PlayCue(2);
         if (((s32*)D_8F809FC0.halfwords)[5] < D_8F8034CC[D_8F809FB4][3]) {
             ((s32*)D_8F809FC0.halfwords)[5] = D_8F8034CC[D_8F809FB4][3];
         }
@@ -1006,7 +1006,7 @@ s32 func_8F80299C(void) {
         func_8F801988();
         D_8F809FB8 = 0;
     } else if (event == 2) {
-        func_800226C0(3);
+        Audio_PlayCue(3);
         D_8F809FB8 = 0;
     }
     return 1;
@@ -1046,7 +1046,7 @@ s32 func_8F802B40(void) {
     /* IDO schedules this conversion with the input call on the same source line. */
     raw = Input_GetRepeatedDPad(); input = raw;
     if (raw) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
         switch (input) {
         case 0x200:
             state->numeric.selected++;
@@ -1094,7 +1094,7 @@ s32 func_8F802D0C(void) {
     event = func_8F802B40();
     func_8F800F7C();
     if (event == 1) {
-        func_800226C0(2);
+        Audio_PlayCue(2);
         if (((s32*)D_8F809FC0.halfwords)[5] < D_8F8034CC[D_8F809FB4][3]) {
             ((s32*)D_8F809FC0.halfwords)[5] = D_8F8034CC[D_8F809FB4][3];
         }
@@ -1104,7 +1104,7 @@ s32 func_8F802D0C(void) {
         func_8F801988();
         D_8F809FB8 = 0;
     } else if (event == 2) {
-        func_800226C0(3);
+        Audio_PlayCue(3);
         D_8F809FB8 = 0;
     }
     return 1;
@@ -1155,26 +1155,26 @@ s32 func_8F802ECC(void) {
     input = Input_GetRepeatedDPad();
     buttons = D_80087200->buttonsPressed;
     if (buttons & 0x8000) {
-        func_800226C0(2);
+        Audio_PlayCue(2);
         result = func_8F802DD8();
     } else if (buttons & 0x4000) {
-        func_800226C0(3);
+        Audio_PlayCue(3);
         D_8F809FB4 = 0;
     } else if (input == 0x800) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
         D_8F809FB4 = ((u8*)D_8F8034CC[D_8F809FB4])[12];
     } else if (input == 0x400) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
         D_8F809FB4 = ((u8*)D_8F8034CC[D_8F809FB4])[13];
     } else if (input == 0x200) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
         D_8F809FB4 = ((u8*)D_8F8034CC[D_8F809FB4])[14];
     } else if (input == 0x100) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
         D_8F809FB4 = ((u8*)D_8F8034CC[D_8F809FB4])[15];
     } else {
         if (buttons & 8) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
             D_8F809FA4--;
             if (D_8F809FA4 < 0) {
                 if (D_8F809FA0 - 1 > 0) {
@@ -1185,7 +1185,7 @@ s32 func_8F802ECC(void) {
             }
             D_8F809FB0 = D_8F809FA8 + D_8F809FA4 * 0x58;
         } else if (buttons & 4) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
             D_8F809FA4++;
             if (D_8F809FA4 >= D_8F809FA0) {
                 D_8F809FA4 = 0;

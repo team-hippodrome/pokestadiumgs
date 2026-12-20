@@ -345,7 +345,7 @@ loop_2:
 }
 
 void func_8AB00B78(s32 arg0) {
-    func_800226C0(arg0);
+    Audio_PlayCue(arg0);
 }
 
 void func_8AB00B98(u8 *arg0, u32 arg1) {

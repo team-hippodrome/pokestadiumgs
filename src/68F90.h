@@ -50,7 +50,7 @@ typedef struct SceneSub68F90 {
 
 /* Function prototypes */
 s32 func_80068464(u8 *arg0);
-void func_800684F0(void);
+void Game_State13_EventBattle(void);
 
 
 void func_80068390(s32 arg0);

@@ -220,6 +220,6 @@ void func_80024E8C(s32 arg0) {
         arg0 = 0x104;
         break;
     }
-    func_80024480(arg0, 0xA);
+    Audio_PlayCry(arg0, 0xA);
 }
 

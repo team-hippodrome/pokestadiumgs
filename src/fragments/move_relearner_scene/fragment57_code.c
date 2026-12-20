@@ -3038,7 +3038,7 @@ void func_83305C1C(s32 arg0) {
 #endif
 
 s32 ModelAnim_IsFinished(M2C_UNK *);                /* extern */
-M2C_UNK func_80024480(s32, M2C_UNK);                /* extern */
+M2C_UNK Audio_PlayCry(s32, M2C_UNK);                /* extern */
 M2C_UNK func_8003F2C4(s32, M2C_UNK *, s32);         /* extern */
 M2C_UNK func_8003F3BC(M2C_UNK *, s32);              /* extern */
 void func_83300020(s32);                     /* extern */
@@ -3056,7 +3056,7 @@ void func_83306BF0(void) {
         if (M2C_FIELD(&D_8330A2B0, s32 *, 0x30) == 0) {
             if (M2C_FIELD(&D_8330A2B0, s32 *, 0x48) == 1) {
                 M2C_FIELD(&D_8330A2B0, s32 *, 0) = 9;
-                func_80024480(D_8330ABD8, 4);
+                Audio_PlayCry(D_8330ABD8, 4);
                 func_8003F2C4(D_8330A4CC, &D_8330A4D0, M2C_FIELD(&D_8330A2B0, s32 *, 0x34));
                 func_8003F3BC(&D_8330A4D0, M2C_FIELD(&D_8330A2B0, s32 *, 0x38));
                 M2C_FIELD(&D_8330A2B0, s32 *, 0x30) = 1;
@@ -3131,7 +3131,7 @@ void func_83306D0C(void) {
     if (var_v1 == 17) {
         temp_v0_2 = D_80087200->buttonsPressed;
         if ((temp_v0_2 & 0x8000) && (M2C_FIELD(&D_8330A2B0, s32 *, 0x54) == 2)) {
-            func_800226C0(2);
+            Audio_PlayCue(2);
             func_833003B0(7);
             if (D_833090AC == 1) {
                 M2C_FIELD(&D_8330A2B0, s32 *, 0) = 13;
@@ -3158,7 +3158,7 @@ void func_83306D0C(void) {
     }
     if ((var_v1 == 16) && (D_80087200->buttonsPressed & 0x8000) && (M2C_FIELD(&D_8330A2B0, s32 *, 0x54) == 2)) {
         func_833003B0(6);
-        func_800226C0(2);
+        Audio_PlayCue(2);
     }
 }
 /* mkdraft:func_83306D0C end */

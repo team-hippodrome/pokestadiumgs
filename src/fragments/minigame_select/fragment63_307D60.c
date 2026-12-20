@@ -408,7 +408,7 @@ s32 func_87E04ED4(u8 *arg0) {
         if ((var_a0 != 0) && (func_87E13688() != 0)) {
             func_87E04D2C(arg0);
             *(s32 *)arg0 = 3;
-            func_800226C0(3);
+            Audio_PlayCue(3);
             func_87E0168C(3, 0x8CU, 0xE);
         }
         break;

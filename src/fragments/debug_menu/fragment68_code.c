@@ -148,15 +148,15 @@ s32 func_8F000524(s32 incoming) {
             }
         }
         if (previous != D_8F000920) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
         if (D_80087200->buttonsPressed & 0x8000) {
             leaving = 1;
-            func_800226C0(2);
+            Audio_PlayCue(2);
         } else if (D_80087200->buttonsPressed & 0x4000) {
             D_8F000920 = -1;
             leaving = 1;
-            func_800226C0(3);
+            Audio_PlayCue(3);
         }
         if (leaving) {
             state = 2;

@@ -74,7 +74,7 @@ void MenuSelection_StepSkipping_fragment82(s8 *selection, u8 first, u8 last, u8 
             }
         }
         if (original != *selection) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
     } else if (D_82D23D8A & 0x400) {
         (*selection)++;
@@ -88,7 +88,7 @@ void MenuSelection_StepSkipping_fragment82(s8 *selection, u8 first, u8 last, u8 
             }
         }
         if (original != *selection) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
     }
 }
@@ -109,7 +109,7 @@ s32 func_82D002CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
     }
     if (original != arg0) {
-        func_800226C0(0x13);
+        Audio_PlayCue(0x13);
     }
     return arg0;
 }
@@ -264,38 +264,38 @@ void func_82D0087C(void)
       func_82D06B34(8, 5, 0);
       D_82D23D84 = 3;
       ((Fragment82DeckMenuState *) (&D_82D23830))->kind = 5;
-      func_800226C0(0xA3);
+      Audio_PlayCue(0xA3);
       return;
 
     case 1:
       func_82D006B8();
       D_82D23D84 = 4;
       ((Fragment82DeckMenuState *) (&D_82D23830))->kind = 6;
-      func_800226C0(0xA3);
+      Audio_PlayCue(0xA3);
       return;
 
     case 2:
       D_82D23D84 = 5;
       ((Fragment82DeckMenuState *) (&D_82D23830))->kind = 7;
       ((Fragment82DeckMenuState *) (&D_82D23830))->digit = 2;
-      func_800226C0(0xA3);
+      Audio_PlayCue(0xA3);
       return;
 
     case 3:
       D_82D23D84 = 6;
       ((Fragment82DeckMenuState *) (&D_82D23830))->kind = 8;
       ((Fragment82DeckMenuState *) (&D_82D23830))->digit = 2;
-      func_800226C0(0xA3);
+      Audio_PlayCue(0xA3);
       return;
 
     case 4:
       ((Fragment82DeckMenuState *) (&D_82D23830))->settings.flag26 = (((Fragment82DeckMenuState *) (&D_82D23830))->settings.flag26 + 1) & 0x1;
-      func_800226C0(0x12);
+      Audio_PlayCue(0x12);
       return;
 
     case 5:
       ((Fragment82DeckMenuState *) (&D_82D23830))->settings.flag29 = (((Fragment82DeckMenuState *) (&D_82D23830))->settings.flag29 + 1) & 0x1;
-      func_800226C0(0x12);
+      Audio_PlayCue(0x12);
       return;
 
     case 6:
@@ -337,7 +337,7 @@ void func_82D0087C(void)
 
     }
 
-      func_800226C0(0x11);
+      Audio_PlayCue(0x11);
       return;
 
     default:
@@ -513,7 +513,7 @@ void func_82D0125C(void)
     if ((*((s8 *) (D_82D07428 + 0xD))) != 0)
     {
       --(*((s8 *) (D_82D07428 + 0xD)));
-      func_800226C0(1);
+      Audio_PlayCue(1);
     }
   }
   else
@@ -527,7 +527,7 @@ void func_82D0125C(void)
         --(*((s8 *) (D_82D07428 + 0xC)));
       }
     }
-    func_800226C0(1);
+    Audio_PlayCue(1);
   }
   if (D_82D23D8A & 0x200)
   {
@@ -540,7 +540,7 @@ void func_82D0125C(void)
         --(*((s8 *) (D_82D07428 + 0xD)));
       }
     }
-    func_800226C0(1);
+    Audio_PlayCue(1);
   }
   else
     if (D_82D23D8A & 0x100)
@@ -558,20 +558,20 @@ void func_82D0125C(void)
     {
       *((s8 *) (D_82D07428 + 0xC)) = 0;
     }
-    func_800226C0(1);
+    Audio_PlayCue(1);
   }
   if (D_82D23D88 & 0x8000)
   {
     func_82D000A0(D_82D23904, ((u8 (*)[6]) D_82D07428)[(*((s8 *) (D_82D07428 + 0xD)))][(*((s8 *) (D_82D07428 + 0xC))) + 0x11]);
     D_82D238EC = func_82D00158(D_82D23904);
-    func_800226C0(0x12);
+    Audio_PlayCue(0x12);
   }
   else
     if (D_82D23D88 & 2)
   {
     SpeciesMask_Invert_fragment82(D_82D23904);
     D_82D238EC = func_82D00158(D_82D23904);
-    func_800226C0(0x12);
+    Audio_PlayCue(0x12);
   }
   else
     if (D_82D23D88 & 1)
@@ -582,7 +582,7 @@ void func_82D0125C(void)
       D_82D07428[0x10] = 0;
     }
     func_82D00590(D_82D07428[0x10]);
-    func_800226C0(0x12);
+    Audio_PlayCue(0x12);
   }
   else
     if (D_82D23D88 & 0x4000)
@@ -591,14 +591,14 @@ void func_82D0125C(void)
     {
       D_82D23D84 = 0xB;
       func_82D06B34(0xA, 1, 0);
-      func_800226C0(5);
+      Audio_PlayCue(5);
     }
     else
     {
       func_82D06B34(9, 2, 0);
       D_82D23D84 = 2;
       D_82D23830 = 4;
-      func_800226C0(0x92);
+      Audio_PlayCue(0x92);
     }
   }
   position = (*((s8 *) (D_82D07428 + 0xD))) * 0x3D;
@@ -638,10 +638,10 @@ void func_82D01590(void) {
     if (D_82D23D8A & 0x200) {
         ((Fragment82NameState *)&D_82D23830)->digit--;
         if (((Fragment82NameState *)&D_82D23830)->digit < 0) ((Fragment82NameState *)&D_82D23830)->digit = 5;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     } else if (D_82D23D8A & 0x100) {
         ((Fragment82NameState *)&D_82D23830)->digit++; if (((Fragment82NameState *)&D_82D23830)->digit >= 6) ((Fragment82NameState *)&D_82D23830)->digit = 0;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     pd = (s8 *)&D_82D23830 + 2;
     d = *pd;
@@ -702,7 +702,7 @@ void func_82D01590(void) {
     if (D_82D23D88 & 0xC000) {
         D_82D23D84 = 2;
         ((Fragment82NameState *)&D_82D23830)->kind = 4;
-        func_800226C0(0x92);
+        Audio_PlayCue(0x92);
     }
 }
 
@@ -712,11 +712,11 @@ void DeckMenu_EditBoundedValue_fragment82(void) {
     if (D_82D23D8A & 0x200) {
         ((Fragment82NameState *)&D_82D23830)->digit--;
         if (((Fragment82NameState *)&D_82D23830)->digit < 0) ((Fragment82NameState *)&D_82D23830)->digit = 2;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     } else if (D_82D23D8A & 0x100) {
         ((Fragment82NameState *)&D_82D23830)->digit++;
         if (((Fragment82NameState *)&D_82D23830)->digit >= 3) ((Fragment82NameState *)&D_82D23830)->digit = 0;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     lower = D_82D23926 * 3;
     upper = D_82D23927 * 3;
@@ -734,7 +734,7 @@ void DeckMenu_EditBoundedValue_fragment82(void) {
     if (D_82D23D88 & 0xC000) {
         D_82D23D84 = 2;
         ((Fragment82NameState *)&D_82D23830)->kind = 4;
-        func_800226C0(146);
+        Audio_PlayCue(146);
     }
 }
 
@@ -790,7 +790,7 @@ void func_82D01AAC(void) {
             HAL_Strcpy(D_82D238F0, ((Fragment82NameState *) &D_82D23830)->names[((Fragment82NameState *) &D_82D23830)->name_index]);
             // 0xBC is the byte after Fragment82NameState names[9][20]; that field has no decoded name.
             ((u8 *) &D_82D23830)[0xBC] = func_82D00158(&D_82D23904);
-            func_800226C0(144);
+            Audio_PlayCue(144);
             return;
 
         case 1:
@@ -803,7 +803,7 @@ void func_82D01AAC(void) {
             D_82D23D84 = 2;
             *((Fragment82StoredDeck *) D_82D238F0) = ((Fragment82StoredDecks *) (&D_82D23938))->entries[((Fragment82NameState *) &D_82D23830)->name_index];
             ((u8 *) &D_82D23830)[0xBC] = func_82D00158(&D_82D23904);
-            func_800226C0(144);
+            Audio_PlayCue(144);
             return;
 
         case 2:
@@ -812,7 +812,7 @@ void func_82D01AAC(void) {
             ((u8 *) &D_82D23828)[0] = 1;
             ((u8 *) &D_82D23828)[1] = 1;
             ((u8 *) &D_82D23828)[3] = 30;
-            func_800226C0(144);
+            Audio_PlayCue(144);
             return;
 
         case 3:
@@ -823,7 +823,7 @@ void func_82D01AAC(void) {
             if (((Fragment82NameState *) &D_82D23830)->secondary_selection >= ((Fragment82NameState *) &D_82D23830)->name_count) {
                 ((Fragment82NameState *) &D_82D23830)->secondary_selection = 0;
             }
-            func_800226C0(2);
+            Audio_PlayCue(2);
             return;
     }
 }
@@ -856,7 +856,7 @@ void func_82D01D68(void) {
     if (var_v0 != 4) {
         func_82D06B34(6, 1, 0);
     }
-    func_800226C0(3);
+    Audio_PlayCue(3);
 }
 
 void func_82D01E4C(void) {
@@ -891,7 +891,7 @@ void func_82D01EB8(void) {
 void func_82D0201C(void) {
     if (D_82D23D8A & 0x300) {
         ((u8 *)&D_82D23828)[1] = (((u8 *)&D_82D23828)[1] + 1) & 1;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     if (D_82D23D88 & 0xC000) {
         if ((D_82D23D88 & 0x8000) && ((u8 *)&D_82D23828)[1] == 0) {
@@ -908,13 +908,13 @@ void func_82D0201C(void) {
                 func_82D01D68();
                 ((u8 *)&D_82D23828)[0] = 0;
             }
-            func_800226C0(0x43);
+            Audio_PlayCue(0x43);
         } else {
             ((u8 *)&D_82D23828)[2] = 0x1C;
             ((u8 *)&D_82D23828)[0] = 0;
             ((u8 *)&D_82D23830)[0] = 1;
             D_82D23D84 = 7;
-            func_800226C0(3);
+            Audio_PlayCue(3);
         }
     }
 }
@@ -938,9 +938,9 @@ void func_82D022D0(void) {
         if (D_82D23D88 & 0x8000) {
         DeckMenu_SwapEntries_fragment82();
             *(s8 *)((u8 *)&D_82D23830 + 1) = *(s8 *)((u8 *)&D_82D23830 + 3);
-            func_800226C0(0x44);
+            Audio_PlayCue(0x44);
         } else {
-            func_800226C0(3);
+            Audio_PlayCue(3);
         }
         D_82D23D84 = 7;
         ((u8 *)&D_82D23830)[0] = 1;
@@ -969,12 +969,12 @@ void func_82D023EC(void) {
                 state->unk_04[1] = D_82D23938;
                 state->selection = D_82D23938;
                 func_82D019D8();
-                func_800226C0(163);
+                Audio_PlayCue(163);
                 return;
             }
             D_82D2382A = 24;
             D_82D23D84 = 10;
-            func_800226C0(5);
+            Audio_PlayCue(5);
             return;
 
         case 1:
@@ -985,12 +985,12 @@ void func_82D023EC(void) {
                 state->selection = 0;
                 D_82D2382A = 25;
                 func_82D019D8();
-                func_800226C0(163);
+                Audio_PlayCue(163);
                 return;
             }
             D_82D2382A = 26;
             D_82D23D84 = 10;
-            func_800226C0(5);
+            Audio_PlayCue(5);
             return;
 
         case 2:
@@ -1001,12 +1001,12 @@ void func_82D023EC(void) {
                 state->selection = 0;
                 D_82D2382A = 28;
                 func_82D019D8();
-                func_800226C0(163);
+                Audio_PlayCue(163);
                 return;
             }
             D_82D2382A = 26;
             D_82D23D84 = 10;
-            func_800226C0(5);
+            Audio_PlayCue(5);
             return;
 
         case 3:
@@ -1017,12 +1017,12 @@ void func_82D023EC(void) {
                 state->selection = 0;
                 D_82D2382A = 29;
                 func_82D019D8();
-                func_800226C0(163);
+                Audio_PlayCue(163);
                 return;
             }
             D_82D2382A = 27;
             D_82D23D84 = 10;
-            func_800226C0(5);
+            Audio_PlayCue(5);
             return;
 
         case 4:
@@ -1035,7 +1035,7 @@ void func_82D023EC(void) {
             func_82D06B34(8, 2, 0);
             D_82D23D84 = 12;
             func_82D00444();
-            func_800226C0(17);
+            Audio_PlayCue(17);
             break;
     }
 }

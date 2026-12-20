@@ -375,7 +375,7 @@ void func_8350182C(void) {
         D_83503CFC = D_83503CFC + 0.2;
     } else if (D_83503AC0[3] == 0) {
         D_83503AC0[3] = 1;
-        func_800226C0(0x77);
+        Audio_PlayCue(0x77);
     }
     if (BE0 < 0.0f) {
         BE0 = 0.0f;
@@ -578,7 +578,7 @@ void func_83501DC0(void) {
                     }
                 }
                 if (done == 2) {
-                    func_800226C0(0x125);
+                    Audio_PlayCue(0x125);
                     D_83503BC4 = limit;
                     sStartIdx = idx + 1;
                 }
@@ -605,7 +605,7 @@ void func_83501DC0(void) {
                 sDir = 0;
                 if (D_83503AC0[4] == 0) {
                     D_83503AC0[4] = 1;
-                    func_800226C0(0x66);
+                    Audio_PlayCue(0x66);
                     D_83503BCC = 1;
                     Model_InitDisplayObject(&D_83503F70, 0, -1, D_83503F6C);
                     ((f32 *)&D_83503F70)[10] = 115.0f;
@@ -871,7 +871,7 @@ void func_83503188(void) {
     temp_fa0 = (D_83503DA4 * D_83503DA4) + (f32) (*(s32 *) ((u8 *) (&D_83503AD4) + 0xC));
     if ((f32) (s32) (var_fv1 + var_fa1) <= temp_fa0) {
         if (D_83503AC0[1] == 0) {
-            func_800226C0(0x66);
+            Audio_PlayCue(0x66);
             D_83503AC0[1] = 1;
             var_fv0 = 27.0f * D_83503BE8;
             var_fa1 = 155.0f - var_fv0;
@@ -926,7 +926,7 @@ void func_83503324(void) {
     temp_fa0 = ((f32) (*((s32 *) (((u8 *) (&D_83503AD4)) + 0x14)))) - ((*D_83503DA8_ptr) * (*D_83503DA8_ptr));
     if (temp_fa0 <= ((f32) ((s32) (var_fv1 + var_fa0)))) {
         if (D_83503AC0[2] == 0) {
-            func_800226C0(0x66);
+            Audio_PlayCue(0x66);
             var_fa1 = D_83503E44;
             D_83503AC0[2] = 1;
             var_fv0 = 32.0f * D_83503BE8;

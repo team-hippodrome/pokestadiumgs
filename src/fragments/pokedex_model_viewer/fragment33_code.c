@@ -307,14 +307,14 @@ void func_8840104C(void) {
         if (D_884017E0->unk_30 != 0) {
             D_884017E0->unk_30 = D_884017E0->unk_30 - 1;
         } else if (channels == 0 && (D_80087200->buttonsPressed & 0x4000)) {
-            func_800226C0(0x48);
+            Audio_PlayCue(0x48);
             exitRequested = 1;
         } else if (channels == 0 && (D_80087200->buttonsPressed & 0x8000)) {
             s32 species = D_884017E0->species;
             func_80026068(species > 253 ? 201 : species);
         } else if (D_80087200->buttonsPressed & 0x1000) {
             if (channels == 0) {
-                func_800226C0(0x137);
+                Audio_PlayCue(0x137);
             }
             D_884017E0->countdown = 0;
             D_884017E0->rotationStep = 256;

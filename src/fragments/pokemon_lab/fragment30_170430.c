@@ -76,7 +76,7 @@ extern s32 func_8005A228(s8);
 // 0 -> 1 -> 2 and then runs the sequence held in the s8 at +0xD1: 1 runs the func_8005A228
 // checks on port D_88006868 and stores 1 or 3 in the result byte +0xD3, while a result of 2
 // moves +0xD1 to 2 and loads the countdown +0xD2 with 3; 2 counts +0xD2 down and plays
-// func_800226C0(330) on its last frame, or clears +0xD1 and +0xD2 when it reaches 0; 0 calls
+// Audio_PlayCue(330) on its last frame, or clears +0xD1 and +0xD2 when it reaches 0; 0 calls
 // func_88102F60 and either finishes with +0xD3 = -1 or restarts with +0xD3 = 2.
 // While +0xD0 is 0, a set +0xC8 flag (set below by A_BUTTON) is cleared by any button in
 // 0xCF00; otherwise B_BUTTON closes the port session through func_881030BC and A_BUTTON sets
@@ -109,7 +109,7 @@ void func_881030F4(void) {
             if (D_88104E90->unk_D1 == 2) {
                 D_88104E90->unk_D2 -= 1;
                 if (D_88104E90->unk_D2 == 1) {
-                    func_800226C0(330);
+                    Audio_PlayCue(330);
                 } else if (D_88104E90->unk_D2 <= 0) {
                     D_88104E90->unk_D1 = 0;
                     D_88104E90->unk_D2 = 0;
@@ -117,12 +117,12 @@ void func_881030F4(void) {
             }
             if (D_88104E90->unk_D1 == 0) {
                 if (func_88102F60() != 0) {
-                    func_800226C0(17);
+                    Audio_PlayCue(17);
                     func_881030BC();
                     D_88104E90->unk_D3 = -1;
                 } else {
                     D_88104E90->unk_D1 = 1;
-                    func_800226C0(5);
+                    Audio_PlayCue(5);
                     D_88104E90->unk_D3 = 2;
                     switch (func_8005A228(D_88006868)) {
                         case 1:
@@ -139,16 +139,16 @@ void func_881030F4(void) {
         }
     } else if (D_88104E90->unk_C8 != 0) {
         if (D_80087200->buttonsPressed & 0xCF00) {
-            func_800226C0(330);
+            Audio_PlayCue(330);
             D_88104E90->unk_C8 = 0;
             D_88104E90->unk_D0 = 1;
         }
     } else {
         if (D_80087200->buttonsPressed & B_BUTTON) {
-            func_800226C0(3);
+            Audio_PlayCue(3);
             func_881030BC();
         } else if (D_80087200->buttonsPressed & A_BUTTON) {
-            func_800226C0(333);
+            Audio_PlayCue(333);
             D_88104E90->unk_C8 = 1;
         } else {
             func_88002720((u8 *)D_88104E90 + 0x2C, D_88104E90->unk_10,

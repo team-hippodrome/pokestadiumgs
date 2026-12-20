@@ -23,10 +23,10 @@ s32 func_88D00020(void) {
     s32 i;
 
     if (D_80087200->buttonsPressed & B_BUTTON) {
-        func_800226C0(3);
+        Audio_PlayCue(3);
         ret = 1;
     } else if (D_80087200->buttonsPressed & START_BUTTON) {
-        func_800226C0(2);
+        Audio_PlayCue(2);
         dst = *(u8 **)(D_88A01C64 + 0xF8);
         for (i = 0; i < 250; i++, dst += 2) {
             dst[0] = D_88D00740[i];

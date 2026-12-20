@@ -59,7 +59,7 @@ s32 func_88229FB0(void) {
 
     state = (u8 *)D_882348D0 + 0x28;
     if (D_80087200->buttonsPressed & 0x4000) {
-        func_800226C0(0x48);
+        Audio_PlayCue(0x48);
         if (D_882348D0->unk_98 != 0) {
             D_882348D0->unk_98 = 0;
             *(s32 *)(state + 0x24) = 1;
@@ -71,19 +71,19 @@ s32 func_88229FB0(void) {
             if (CACHE->count == 0 ||
                 (CACHE->count == 1 && (*(u16 *)D_88234758 & 0x20) &&
                  *(s32 *)(FLAGS + 0x18) == 3)) {
-                func_800226C0(0x49);
+                Audio_PlayCue(0x49);
             } else {
-                func_800226C0(0x47);
+                Audio_PlayCue(0x47);
                 D_882348D0->unk_98 = 1;
                 *(s32 *)(state + 0x24) = 2;
             }
         } else {
             func_8821C2F4();
             if (*(s16 *)(state + 0x28) == 4) {
-                func_800226C0(0x137);
+                Audio_PlayCue(0x137);
                 func_8821B980(0x20, 0);
             } else {
-                func_800226C0(0x5C);
+                Audio_PlayCue(0x5C);
                 if (*(s16 *)(state + 0x28) == 3) {
                     *(s32 *)(FLAGS + 0x18) = D_882348D0->unk_9C + 3;
                     *(u8 *)(FLAGS + 0x1C) =

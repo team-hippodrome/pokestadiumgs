@@ -403,7 +403,7 @@ s32 func_87E18F08(u8 *arg0) {
         if (buttons & 0x4000) {
             if (func_87E13688()) {
                 func_87E18D20(arg0);
-                func_800226C0(3);
+                Audio_PlayCue(3);
                 *(s32 *)(arg0 + 4) = 2;
                 *(s32 *)(arg0 + 8) = 4;
                 func_87E0168C(3, 0x8C, 0xE);

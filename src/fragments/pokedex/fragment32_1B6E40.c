@@ -108,7 +108,7 @@ void func_88305CA8(void) {
                 case 0:
                 case 2:
                 case 3:
-                    func_800226C0(74);
+                    Audio_PlayCue(74);
                     D_88308E0D = 2;
                     if (D_88308930 == 0) {
                         func_88307FB0(D_8860189C);

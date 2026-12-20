@@ -175,7 +175,7 @@ extern void func_88903B00(void);
 
 void func_88206508(void *arg0, u8 *arg1) {
     *arg1 = 2;
-    func_800226C0(73);
+    Audio_PlayCue(73);
     func_88903C50(arg0, 320, 240, 4, 255, 170, 140, 2, 0,
                  &D_880068B4,&D_880068B8, func_88903B00, D_88000E4C);
 }

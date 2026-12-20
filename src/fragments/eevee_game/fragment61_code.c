@@ -158,7 +158,7 @@ void func_86B007D0(void) {
     func_87F02328();
 }
 
-extern s32 D_86B0D160; extern s32 D_86B0D164; extern void *D_86B0E0A8; extern s32 func_87F08208(void *); extern void StageContext_SetClearColor(s32); extern void StageFade_StartFromTransparent(s32); extern void Audio_FadeOutMusic(s32); extern void Audio_PlayDefaultSound(s32); extern void func_800226C0(s32); extern void func_86B01720(s32);
+extern s32 D_86B0D160; extern s32 D_86B0D164; extern void *D_86B0E0A8; extern s32 func_87F08208(void *); extern void StageContext_SetClearColor(s32); extern void StageFade_StartFromTransparent(s32); extern void Audio_FadeOutMusic(s32); extern void Audio_PlayDefaultSound(s32); extern void Audio_PlayCue(s32); extern void func_86B01720(s32);
 void func_86B00994(void) {
     s32 temp_v0;
     D_86B0D164 = 0;
@@ -174,7 +174,7 @@ void func_86B00994(void) {
         return;
     case 2:
         func_86B01720(0);
-        func_800226C0(3);
+        Audio_PlayCue(3);
         D_86B0D160 = 1;
         return;
     }

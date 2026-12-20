@@ -67,7 +67,7 @@ void func_882291A4(void) {
             if (((unk_D_882348B0 *)D_882348B0)->unk_1AF == 2) {
                 ((unk_D_882348B0 *)D_882348B0)->unk_1B0 = ((unk_D_882348B0 *)D_882348B0)->unk_1B0 - 1;
                 if (((unk_D_882348B0 *)D_882348B0)->unk_1B0 == 1) {
-                    func_800226C0(0x12C);
+                    Audio_PlayCue(0x12C);
                 } else if (((unk_D_882348B0 *)D_882348B0)->unk_1B0 <= 0) {
                     ((unk_D_882348B0 *)D_882348B0)->unk_1AF = 0;
                     ((unk_D_882348B0 *)D_882348B0)->unk_1B0 = 0;
@@ -75,14 +75,14 @@ void func_882291A4(void) {
             }
             if (((unk_D_882348B0 *)D_882348B0)->unk_1AF == 0) {
                 if (func_88201048() != 0) {
-                    func_800226C0(0x12D);
+                    Audio_PlayCue(0x12D);
                     func_88004990(*(u8 *)((unk_D_882348B0 *)D_882348B0)->unk_00, 0);
                     D_880068B8 = 1;
                     ((unk_D_882348B0 *)D_882348B0)->unk_1AC = 1;
                     ((unk_D_882348B0 *)D_882348B0)->unk_1B1 = -1;
                 } else {
                     ((unk_D_882348B0 *)D_882348B0)->unk_1AF = 1;
-                    func_800226C0(0x61);
+                    Audio_PlayCue(0x61);
                     ((unk_D_882348B0 *)D_882348B0)->unk_1B1 = 2;
                     switch (func_8005A228(D_88006868)) {
                     case 1:
@@ -103,13 +103,13 @@ void func_882291A4(void) {
         ((unk_D_882348B0 *)D_882348B0)->unk_0C = Text_FormatString((u8 *)D_882348B0 + 0x94, 0x100, 0x27, 1);
         pressed = D_80087200->buttonsPressed;
         if (pressed & 0x4000) {
-            func_800226C0(0x48);
+            Audio_PlayCue(0x48);
             func_88004990(*(u8 *)((unk_D_882348B0 *)D_882348B0)->unk_00, 0);
             D_880068B8 = 1;
             ((unk_D_882348B0 *)D_882348B0)->unk_1AC = 0;
         } else if (pressed & 0x8000) {
             if (*(s16 *)(p + 0x28) == 0) {
-                func_800226C0(0x12C);
+                Audio_PlayCue(0x12C);
                 ((unk_D_882348B0 *)D_882348B0)->unk_10 = 0x10;
                 ((unk_D_882348B0 *)D_882348B0)->unk_04 =
                     (*(u16 *)((u8 *)((unk_D_882348B0 *)D_882348B0)->unk_00 + 0x10) >> 1) +
@@ -127,9 +127,9 @@ void func_882291A4(void) {
                 D_880068B8 = 1;
                 ((unk_D_882348B0 *)D_882348B0)->unk_1AC = 2 - *(s16 *)(p + 0x28);
                 if (*(s16 *)(p + 0x28) == 1) {
-                    func_800226C0(0x12E);
+                    Audio_PlayCue(0x12E);
                 } else {
-                    func_800226C0(0x48);
+                    Audio_PlayCue(0x48);
                 }
             }
         } else {

@@ -101,7 +101,7 @@ void func_8822EB78(void) {
     s16 start[2];
 
     if (D_80087200->buttonsPressed & 0x4000) {
-        func_800226C0(0x48);
+        Audio_PlayCue(0x48);
         D_880068B8 = 1;
         func_88004990(**(u8 **)D_88234970, 0);
         return;
@@ -109,10 +109,10 @@ void func_8822EB78(void) {
     if (D_80087200->buttonsPressed & 0x8000) {
         index = ((Grid *)D_88234970)->x + ((Grid *)D_88234970)->y * 6;
         if (index >= ((Grid *)D_88234970)->unk8->unk15) {
-            func_800226C0(0x49);
+            Audio_PlayCue(0x49);
             return;
         }
-        func_800226C0(0x47);
+        Audio_PlayCue(0x47);
         D_882345F4 = ((Grid *)D_88234970)->unk8->unk10[index];
         func_8822EB10(D_882345F4 + 8);
         return;
@@ -146,7 +146,7 @@ void func_8822EB78(void) {
     // in each compare (t3=start[0], t4=grid->x, t5=start[1], t6=grid->y). The typed
     // `((Grid *)D_88234970)->x/y` form scores 60.
     if (start[0] != (*(s16 *)((u8 *)D_88234970 + 4)) || start[1] != (*(s16 *)((u8 *)D_88234970 + 6))) {
-        func_800226C0(0x46);
+        Audio_PlayCue(0x46);
     }
 }
 
@@ -393,14 +393,14 @@ void func_88230048(void) {
 
     temp_v0 = (u8 *)D_88234980 + 0x20;
     if (D_80087200->buttonsPressed & 0x4000) {
-        func_800226C0(72);
+        Audio_PlayCue(72);
         func_88230010();
         D_88234980->unk_5C = 1;
         D_88234724 = 0;
         return;
     }
     if (D_80087200->buttonsPressed & 0x8000) {
-        func_800226C0(93);
+        Audio_PlayCue(93);
         func_88230010();
         D_88234980->unk_5C = 0;
         return;

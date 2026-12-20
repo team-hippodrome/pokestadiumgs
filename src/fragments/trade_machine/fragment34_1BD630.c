@@ -158,10 +158,10 @@ s32 func_8850052C(void) {
                 break;
             case 1:
                 if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
-                    func_800226C0(3);
+                    Audio_PlayCue(3);
                     func_885002A0(7);
                 } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
-                    func_800226C0(2);
+                    Audio_PlayCue(2);
                     func_885002A0(2);
                 }
                 break;

@@ -258,7 +258,7 @@ void AreaSelect_UpdateSuspendPromptOpen(void *arg0) {
     switch (temp_v0) {
     case 0:
         AreaSelect_OpenSuspendPanel((s16 *)((u8 *)arg0 + 0x14));
-        func_800226C0(0xA9);
+        Audio_PlayCue(0xA9);
         break;
     case 2:
         *(s16 *)((u8 *)arg0 + 2) = 2;
@@ -288,25 +288,25 @@ void AreaSelect_UpdateSuspendPromptMenu(void *arg0) {
         }
     }
     if (previous_selection != menu->selection) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) != 0) {
         switch (menu->selection) {
         case 0:
             menu->state = 4;
             menu->result = 1;
-            func_800226C0(147);
+            Audio_PlayCue(147);
             break;
         case 1:
             menu->state = 4;
             menu->result = 0;
-            func_800226C0(163);
+            Audio_PlayCue(163);
             break;
         case 2:
             menu->state = 3;
             menu->counter = 0;
             menu->secondary_selection = 1;
-            func_800226C0(16);
+            Audio_PlayCue(16);
             break;
         }
     }
@@ -323,7 +323,7 @@ void AreaSelect_UpdateSuspendDeleteConfirm(void *arg0) {
     switch (*(s16 *)((u8 *)arg0 + 44)) {
     case 0:
         AreaSelect_OpenSuspendPanel((s16 *)((u8 *)arg0 + 42));
-        func_800226C0(166);
+        Audio_PlayCue(166);
         break;
     case 2:
         if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x800) != 0) {
@@ -339,14 +339,14 @@ void AreaSelect_UpdateSuspendDeleteConfirm(void *arg0) {
             }
         }
         if (previous_selection != menu->secondary_selection) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
         if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) != 0) {
             if (menu->secondary_selection == 0) {
                 menu->state = 4;
                 menu->result = 0;
                 Save_ResetAndCommitTypedRecord(21, 0);
-                func_800226C0(67);
+                Audio_PlayCue(67);
             } else {
                 return_to_menu = 1;
             }
@@ -359,8 +359,8 @@ void AreaSelect_UpdateSuspendDeleteConfirm(void *arg0) {
         menu->state = 2;
         menu->counter = 0;
         AreaSelect_CloseSuspendPanel((s16 *)((u8 *)arg0 + 42));
-        func_800226C0(3);
-        func_800226C0(168);
+        Audio_PlayCue(3);
+        Audio_PlayCue(168);
         menu->selected_panel = 0;
     }
 }

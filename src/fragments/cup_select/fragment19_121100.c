@@ -367,9 +367,9 @@ void func_82300AF8(void) {
                     }
                     if (D_82305E68[0x5A / 2 + i] == 0) {
                         if ((&D_82305EBA)[i] < 0) {
-                            func_800226C0(0xA5);
+                            Audio_PlayCue(0xA5);
                         } else {
-                            func_800226C0(0xA6);
+                            Audio_PlayCue(0xA6);
                         }
                     }
                     if (D_82305E68[0x5A / 2 + i] < sSlideInFrames) {
@@ -1363,7 +1363,7 @@ s32 func_823030C4(void) {
         }
     }
     if (start_index != (*index_ptr)) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     {
         entry = (u8 *)&D_82305A74[*index_ptr];
@@ -1371,17 +1371,17 @@ s32 func_823030C4(void) {
         if (buttons_final & 0x8000) {
             result = 1;
             D_82305E6C = (*index_ptr);
-            func_800226C0(0x8C);
+            Audio_PlayCue(0x8C);
         } else if (buttons_final & 0x4000) {
             result = 1;
             D_82305E6C = -1;
-            func_800226C0(3);
+            Audio_PlayCue(3);
         } else if (buttons_final & 0x10) {
             call_result = BattleSetup_GetRulesForRoom(*(u16 *)entry, 1, (s32) * (s16 *)D_82305A70);
             result = 1;
             D_82305E6C = -2;
-            D_82305EA8 = func_800718B8(call_result);
-            func_800226C0(0xD2);
+            D_82305EA8 = BattleRules_GetPreset(call_result);
+            Audio_PlayCue(0xD2);
         }
     }
     return result;
@@ -1395,7 +1395,7 @@ s32 func_82305A28();
 // flags at D_80087200+0x8 and clamped to [0, ceiling]. The ceiling is the u16
 // at +0x1C of the record D_82305E68[D_82305E68[2]] (s16 index at D_82305E68+4,
 // scaled by two). When the counter differs from the value saved at entry,
-// func_800226C0(1) is called. The 0x8000/0x4000 flags latch D_82305E70 from the
+// Audio_PlayCue(1) is called. The 0x8000/0x4000 flags latch D_82305E70 from the
 // counter (or -1) and return 1; otherwise the function returns 0.
 
 s32 func_82303308(void)
@@ -1450,7 +1450,7 @@ s32 func_82303308(void)
     current = *counterPtr;
     if (previous != current)
     {
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     buttons = *((u16 *) (((u8 *) D_80087200) + 8));
     if (buttons & 0x8000)
@@ -1458,13 +1458,13 @@ s32 func_82303308(void)
         result = 1;
         selected = *counterPtr;
         D_82305E70 = selected;
-        func_800226C0(0x8D);
+        Audio_PlayCue(0x8D);
     }
     else if (buttons & 0x4000)
     {
         result = 1;
         D_82305E70 = -1;
-        func_800226C0(3);
+        Audio_PlayCue(3);
     }
     return result;
 }
@@ -1559,7 +1559,7 @@ s32 func_8230362C(s32 arg0, s32 arg1) {
                 } else {
                     result = 6;
                     *timer = 0;
-                    func_80035424(15);
+                    Audio_FadeOutAllForStage(15);
                 }
             } else if ((timer[2]) == -2) {
                 result = 4;
@@ -1570,7 +1570,7 @@ s32 func_8230362C(s32 arg0, s32 arg1) {
                 result = 7;
                 StageContext_SetClearColor(1);
                 StageFade_StartFromTransparent(5);
-                func_80035424(15);
+                Audio_FadeOutAllForStage(15);
             }
         }
         break;
@@ -1592,7 +1592,7 @@ s32 func_8230362C(s32 arg0, s32 arg1) {
                 } else {
                     result = 6;
                     *timer = 0;
-                    func_80035424(15);
+                    Audio_FadeOutAllForStage(15);
                 }
                 func_82305A0C();
             } else {

@@ -62,7 +62,7 @@ s32 func_82000098(void) {
         state->controls[1] = 0;
         D_82001D6C = -1;
         ret = 1;
-        func_800226C0(350);
+        Audio_PlayCue(350);
     }
     return ret;
 }

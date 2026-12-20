@@ -166,11 +166,11 @@ void func_88B003B0(s32 arg0) {
     }
 
     if (state->unkC >= Display_GetRefreshRate()) {
-        // func_800226C0(0x155) fires once per whole second when 0x458 is not the
+        // Audio_PlayCue(0x155) fires once per whole second when 0x458 is not the
         // running-countdown value and arg0 is 1. Display_GetRefreshRate returns the frame
         // rate, so a whole period of unkC is one second.
         if ((D_88B05F60->unk_458 != 0x32 || ret == 0) && arg0 == 1) {
-            func_800226C0(0x155);
+            Audio_PlayCue(0x155);
         }
         while (state->unkC >= Display_GetRefreshRate()) {
             state->unkC = state->unkC - Display_GetRefreshRate();
@@ -344,7 +344,7 @@ void func_88B007A0(void) {
                 } else {
                     ST(s32, 0x468) = 0;
                     ST(s8, 0x46D) = 1;
-                    func_800226C0(5);
+                    Audio_PlayCue(5);
                     ST(s8, 0x46F) = 2;
                     r = func_8005A228(D_88006868);
                     switch (r) {
@@ -373,14 +373,14 @@ void func_88B007A0(void) {
             ST(u8, 3) = Credits_RandomRange((s32)((0.0f < ((f32)r * 4.0f) / 60.0f ? 0.5f : -0.5f) + (4.0f * (f32)sp28) / 60.0f)) + 1;
         } else {
             if (*(s16 *)ST(void *, 0x450) == 6 && (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000)) {
-                func_800226C0(3);
+                Audio_PlayCue(3);
                 func_88B00020(7);
                 ST(s32, 0x464) = 1;
             } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
                 if (*(s16 *)ST(void *, 0x450) == 6) {
-                    func_800226C0(0x158);
+                    Audio_PlayCue(0x158);
                 } else {
-                    func_800226C0(2);
+                    Audio_PlayCue(2);
                 }
                 switch (*(s16 *)ST(void *, 0x450)) {
                 case 2:
@@ -985,7 +985,7 @@ void func_88B038E8(void) {
 
 extern void func_88B01FE0(s32);
 void func_88B039E4(void) {
-    func_800226C0(4);
+    Audio_PlayCue(4);
     while (D_88B05F60->unk_248 == 0) {
         if (D_8800EF40 == -1) {
             Game_ReadInputs();
@@ -1243,7 +1243,7 @@ s32 func_88B041C4(u8 *arg0) {
             } while (value != 0x3E);
         }
         if (value == 0 || *(s16 *)(arg0 + 0x204) >= *(s16 *)(arg0 + 0x206)) {
-            if (*(s32 *)(arg0 + 0x210) == 0) func_800226C0(0x157);
+            if (*(s32 *)(arg0 + 0x210) == 0) Audio_PlayCue(0x157);
             *(s32 *)(arg0 + 0x20C) = 1;
             result = 1;
             break;
@@ -1253,8 +1253,8 @@ s32 func_88B041C4(u8 *arg0) {
         break;
     }
     *(s8 *)(arg0 + *(s16 *)(arg0 + 0x204) + 4) = 0;
-    if (*(s32 *)(arg0 + 0x210) != 0) func_800226C0(0x127);
-    else func_800226C0(0x156);
+    if (*(s32 *)(arg0 + 0x210) != 0) Audio_PlayCue(0x127);
+    else Audio_PlayCue(0x156);
     return result;
 }
 /* mkdraft:func_88B041C4 end */

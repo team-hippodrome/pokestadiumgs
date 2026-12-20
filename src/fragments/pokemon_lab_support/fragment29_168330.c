@@ -34,7 +34,7 @@ s16 func_8800230C(Fragment29Node *node) {
     }
     if (selected != 0) {
         func_880022F0();
-        func_800226C0(*(s32 *)((u8 *)node + 0x1C));
+        Audio_PlayCue(*(s32 *)((u8 *)node + 0x1C));
     } else if (node->alt != 0) {
         (*(s8 *)&D_8800ED40)--;
         if (*(s8 *)&D_8800ED40 <= 0) {
@@ -53,7 +53,7 @@ s16 func_8800230C(Fragment29Node *node) {
                 (*(s8 *)&D_8800ED41)--;
                 if (*(s8 *)&D_8800ED41 <= 0) {
                     D_8800ED41 = *(s8 *)((u8 *)node + 0x1A);
-                    func_800226C0(*(s32 *)((u8 *)node + 0x1C));
+                    Audio_PlayCue(*(s32 *)((u8 *)node + 0x1C));
                 }
             }
         }
@@ -178,9 +178,9 @@ void func_88002720(s16 *arg0, u16 arg1, s32 *arg2) {
             } while (1);
             if (prev != *arg0) {
                 if (D_80128C60 < 4) {
-                    func_800226C0(70);
+                    Audio_PlayCue(70);
                 } else {
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                 }
             }
         }
@@ -510,7 +510,7 @@ void func_88003A00(u8 *arg0) {
     duration = *(s32 *)(arg0 + 20) == 3 ? 4 : D_8800EF18;
     switch (*(s32 *)(arg0 + 28)) {
     case 1:
-        if (D_80128C60 >= 5 && *(s8 *)(arg0 + 32) == 0) func_800226C0(4);
+        if (D_80128C60 >= 5 && *(s8 *)(arg0 + 32) == 0) Audio_PlayCue(4);
         (*(s8 *)(arg0 + 32))++;
         if (*(s8 *)(arg0 + 32) <= 0) return;
         break;
@@ -522,8 +522,8 @@ void func_88003A00(u8 *arg0) {
             (*(s8 *)(arg0 + 32))--;
             if (*(s8 *)(arg0 + 32) == duration) {
                 *(s32 *)(arg0 + 28) = 3;
-                if (D_80128C60 < 4) func_800226C0(91);
-                else func_800226C0(6);
+                if (D_80128C60 < 4) Audio_PlayCue(91);
+                else Audio_PlayCue(6);
                 (*(s8 *)(arg0 + 32))--;
             } else return;
         } else return;
@@ -544,10 +544,10 @@ void func_88003A00(u8 *arg0) {
             *(s16 *)(arg0 + 2) = *(s16 *)(arg0 + 10);
             *(s16 *)(arg0 + 4) = *(u16 *)(arg0 + 12);
             *(s16 *)(arg0 + 6) = *(u16 *)(arg0 + 14);
-            if (D_80128C60 < 4) func_800226C0(74);
+            if (D_80128C60 < 4) Audio_PlayCue(74);
             if (arg0[24] == 255 && arg0[25] == 170 && arg0[26] == 140) {
-                if (D_80128C60 < 4) func_800226C0(97);
-                else func_800226C0(5);
+                if (D_80128C60 < 4) Audio_PlayCue(97);
+                else Audio_PlayCue(5);
             }
             (*(void (**)(void))(arg0 + 60))();
             return;
@@ -577,12 +577,12 @@ void func_88003A00(u8 *arg0) {
             *(s16 *)(arg0 + 4) = *(u16 *)(arg0 + 12);
             *(s16 *)(arg0 + 6) = *(u16 *)(arg0 + 14);
             if (D_80128C60 < 4) {
-                func_800226C0(74);
-                if (arg0[24] == 219 && arg0[25] == 220 && arg0[26] == 180) func_800226C0(80);
+                Audio_PlayCue(74);
+                if (arg0[24] == 219 && arg0[25] == 220 && arg0[26] == 180) Audio_PlayCue(80);
             }
             if (arg0[24] == 255 && arg0[25] == 170 && arg0[26] == 140) {
-                if (D_80128C60 < 4) func_800226C0(97);
-                else func_800226C0(5);
+                if (D_80128C60 < 4) Audio_PlayCue(97);
+                else Audio_PlayCue(5);
             }
             (*(void (**)(void))(arg0 + 60))();
         } else {

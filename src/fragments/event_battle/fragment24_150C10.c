@@ -26,7 +26,7 @@ void func_82B00E10(void) {
 }
 /* mkdraft:func_82B00E10 end */
 
-extern void func_800226C0();
+extern void Audio_PlayCue();
 s32 func_82B00E34(s32 arg0) {
     s16 *sp1C;
     s16 *temp_v1;
@@ -38,7 +38,7 @@ s32 func_82B00E34(s32 arg0) {
     temp_v1 = &((s16 *)D_82B12450)[var_v0];
     if ((*(s16 *)((u8 *)(temp_v1) + (0xFF4))) == 0) {
         sp1C = temp_v1;
-        func_800226C0();
+        Audio_PlayCue();
         var_a1 = 1;
         (*(s16 *)((u8 *)(temp_v1) + (0xFF4))) = 1;
     }
@@ -209,7 +209,7 @@ s32 func_82B011C0(s32 arg0, s32 arg1) {
     case 2: var_a2 = 0; break;
     case 4: var_a2 = -2; break;
     }
-    if (var_a2 >= 0) var_v1 = func_800718B8(var_a2);
+    if (var_a2 >= 0) var_v1 = BattleRules_GetPreset(var_a2);
     else if (var_a2 == -2) var_v1 = ((s32 *)&D_82B12674)[arg1];
     return var_v1;
 }
@@ -2222,7 +2222,7 @@ void func_82B0671C(void) {
     }
     state->unk_08 = row * 3 + col;
     if (old != state->unk_08) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     entry = (s16 *)(D_82B08550 + state->unk_08 * 4);
     if (*entry != 0) {
@@ -2270,18 +2270,18 @@ void func_82B0671C(void) {
                     break;
             }
             if (state->unk_08 == 5) {
-                func_800226C0(0x10);
+                Audio_PlayCue(0x10);
             } else {
-                func_800226C0(0x8C);
+                Audio_PlayCue(0x8C);
             }
         } else {
-            func_800226C0(5);
+            Audio_PlayCue(5);
         }
     } else if (btn2 & 0x4000) {
         state->counter = 0;
         state->unk_0a = -1;
         state->state = 9;
-        func_800226C0(3);
+        Audio_PlayCue(3);
     } else if (btn2 & 0x10) {
         if (*entry != 0) {
             state->unk_02 = state->state;
@@ -2289,7 +2289,7 @@ void func_82B0671C(void) {
             state->counter = 0;
             state->unk_0a = state->unk_08; state->unk_0a |= 0x100;
             state->state = 8;
-            func_800226C0(0xD2);
+            Audio_PlayCue(0xD2);
             m->listCount = 0;
             for (i = 0; i < m->itemCount; i++) {
                 m->list[m->listCount++] = *(void **)(D_82B12450 + i * 4 + 0xB68);
@@ -2342,13 +2342,13 @@ void func_82B06C98(void) {
             } while (ENABLED(base) == 0);
         }
         if (old[0] != CUR) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
         buttons = BTN(8);
         if (buttons & 0x4000) {
             changed[0] = 1;
             func_82B0560C();
-            func_800226C0(3);
+            Audio_PlayCue(3);
         } else {
             switch (CUR) {
             case 0:
@@ -2360,7 +2360,7 @@ void func_82B06C98(void) {
                     }
                 }
                 if (prev != OPT(4)) {
-                    func_800226C0(0x12);
+                    Audio_PlayCue(0x12);
                 }
                 func_82B0556C();
                 break;
@@ -2381,7 +2381,7 @@ void func_82B06C98(void) {
                     }
                 }
                 if (prev != OPT(6)) {
-                    func_800226C0(0x13);
+                    Audio_PlayCue(0x13);
                 }
                 break;
             case 2:
@@ -2401,13 +2401,13 @@ void func_82B06C98(void) {
                     }
                 }
                 if (prev != OPT(8)) {
-                    func_800226C0(0x13);
+                    Audio_PlayCue(0x13);
                 }
                 break;
             case 3:
                 if (buttons & 0x8000) {
                     changed[0] = 1;
-                    func_800226C0(0x11);
+                    Audio_PlayCue(0x11);
                 }
                 break;
             }
@@ -2512,13 +2512,13 @@ void func_82B070B8(s32 arg0, s32 arg1) {
 
 // Compares the D_82B1246C value from before the func_82B02870() gate with the
 // value left by the two 0xC-button clamps, reports a change with
-// func_800226C0(1), then dispatches the 0x8 word's 0x8000/0x4000 buttons.
+// Audio_PlayCue(1), then dispatches the 0x8 word's 0x8000/0x4000 buttons.
 // The address local and the compare read straight from memory are what give the
 // target's frame (0x20 bytes, ra at 0x14, the saved value at 0x18): a named
 // compare temporary scores 195, named clamp temporaries 250, and reading the
 // extern directly instead of through the local scores 4588
 // (matching_notes/try_candidate.py, IDO 7.1).
-// Needs `extern void func_800226C0();` at file scope: the three calls pass
+// Needs `extern void Audio_PlayCue();` at file scope: the three calls pass
 // arguments and the retail file declares that extern old-style.
 
 void func_82B072DC(void) {
@@ -2541,21 +2541,21 @@ void func_82B072DC(void) {
             }
         }
         if (sp18 != (*D_82B1246C_ptr)) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
         input = *(u16 *)((u8 *)D_80087200 + 8);
         if (input & 0x8000) {
             func_82B02A34(func_82B02800(1, 3), 1);
             func_82B02A34(func_82B02800(6, 0), 0);
             func_82B06360(1);
-            func_800226C0(0x8D);
+            Audio_PlayCue(0x8D);
             return;
         }
         if (input & 0x4000) {
             func_82B029B8(func_82B02800(1, 3), -1);
             func_82B02A34(func_82B02800(6, 0), 1);
             func_82B060A0(1);
-            func_800226C0(3);
+            Audio_PlayCue(3);
         }
     }
 }
@@ -2571,10 +2571,10 @@ extern s32 func_82B060A0(s32);
 
 // Moves the cup cursor D_82B1246E with the pad word at D_80087200+0xC: bit 0x800 decrements
 // it (clamped at 0), bit 0x400 increments it (clamped at D_82B12470-1). A changed cursor
-// reports func_800226C0(1). The pad word at D_80087200+0x8 then selects the confirm path
-// (bit 0x8000: func_82B06360(1), then func_800226C0(0x8D) when the cursor is below
-// D_82B12470, else func_800226C0(5)) or the cancel path (bit 0x4000:
-// func_82B029B8(..., -1), func_82B02A34(..., 1), func_82B060A0(1), func_800226C0(3)).
+// reports Audio_PlayCue(1). The pad word at D_80087200+0x8 then selects the confirm path
+// (bit 0x8000: func_82B06360(1), then Audio_PlayCue(0x8D) when the cursor is below
+// D_82B12470, else Audio_PlayCue(5)) or the cancel path (bit 0x4000:
+// func_82B029B8(..., -1), func_82B02A34(..., 1), func_82B060A0(1), Audio_PlayCue(3)).
 
 void func_82B07454(void) {
     s16 *D_82B1246E_ptr = &D_82B1246E;
@@ -2597,7 +2597,7 @@ void func_82B07454(void) {
             }
         }
         if (sp18 != (*D_82B1246E_ptr)) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
         temp_v0_2 = (*(u16 *)((u8 *)D_80087200 + 0x8));
         if (temp_v0_2 & 0x8000) {
@@ -2605,24 +2605,24 @@ void func_82B07454(void) {
                 func_82B02A34(func_82B02800(1, 4), 1);
                 func_82B02A34(func_82B02800(7, 0), 0);
                 func_82B06360(1);
-                func_800226C0(0x8D);
+                Audio_PlayCue(0x8D);
                 return;
             }
-            func_800226C0(5);
+            Audio_PlayCue(5);
             return;
         }
         if (temp_v0_2 & 0x4000) {
             func_82B029B8(func_82B02800(1, 4), -1);
             func_82B02A34(func_82B02800(7, 0), 1);
             func_82B060A0(1);
-            func_800226C0(3);
+            Audio_PlayCue(3);
         }
     }
 }
 /* mkdraft:func_82B07454 end */
 
 
-extern void func_800226C0();
+extern void Audio_PlayCue();
 extern void func_82B02A34(void *, s32);
 extern s32 func_82B060A0(s32);
 
@@ -2645,7 +2645,7 @@ void func_82B0760C(void) {
         }
         if (state->counter == 0 && (state->flags & 4)) {
             state->counter = 1;
-            func_800226C0(5);
+            Audio_PlayCue(5);
         }
         if (*(u16 *)((u8 *)D_80087200 + 0xC) & 0x200) {
             do {
@@ -2662,7 +2662,7 @@ void func_82B0760C(void) {
             } while (((s16 *)(base + 0x246))[*(s16 *)(base + 0x244)] == 0);
         }
         if (prev != *sel) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
         if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
             switch (*sel) {
@@ -2670,7 +2670,7 @@ void func_82B0760C(void) {
                 confirm = 1;
                 state->unk_0a = 0; // FAKE: makes IDO promote the field (store after the arg setup)
                 state->unk_0a = D_82B12458;
-                func_800226C0(0x93);
+                Audio_PlayCue(0x93);
                 break;
             case 1:
                 state->unk_02 = state->state;
@@ -2681,7 +2681,7 @@ void func_82B0760C(void) {
                 state->flags &= ~2;
                 state->flags &= ~4;
                 D_82B1245A = v;
-                func_800226C0(0xD2);
+                Audio_PlayCue(0xD2);
                 if (*(s16 *)((u8 *)state + 0x250) > 0) {
                     entry = (u8 *)&D_82B12450;
                     i = 0;
@@ -2694,12 +2694,12 @@ void func_82B0760C(void) {
                 break;
             case 2:
                 cancel = 1;
-                func_800226C0(3);
+                Audio_PlayCue(3);
                 break;
             }
         } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
             cancel = 1;
-            func_800226C0(3);
+            Audio_PlayCue(3);
         }
     }
     if (confirm) {
@@ -2729,7 +2729,7 @@ void func_82B0760C(void) {
 }
 
 /* mkdraft:func_82B07960 begin */
-extern void func_800226C0();
+extern void Audio_PlayCue();
 
 extern void func_82B02A34(void *, s32);
 extern s32 func_82B060A0(s32);
@@ -2743,7 +2743,7 @@ void func_82B07960(void) {
     if (func_82B02870() != 0) {
         if (state->counter == 0) {
             state->counter = 1;
-            func_800226C0(5);
+            Audio_PlayCue(5);
         }
         if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
             switch (D_82B13008) {
@@ -2765,7 +2765,7 @@ void func_82B07960(void) {
                 func_82B060A0(1);
                 break;
             }
-            func_800226C0(3);
+            Audio_PlayCue(3);
         }
     }
 }

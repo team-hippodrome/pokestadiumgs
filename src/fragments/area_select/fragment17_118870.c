@@ -154,9 +154,9 @@ void AreaSelect_MoveCursorSelection(s32 arg0) {
         }
         *(unk_func_8220AC64_pair *)&sCursorLerpStart = *(unk_func_8220AC64_pair *)&sCursorPosX;
         if (cur->isGate != 0 || nw->isGate != 0) {
-            func_800226C0(0x34);
+            Audio_PlayCue(0x34);
         } else {
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
     }
 }
@@ -209,7 +209,7 @@ void AreaSelect_UpdateCursorDropIn(void) {
         transition->state = 2;
         transition->unk_02 = 0;
         AreaSelect_SpawnLandingEffect(record->unk_1C, record->unk_1E);
-        func_800226C0(0x36);
+        Audio_PlayCue(0x36);
     }
 }
 
@@ -295,19 +295,19 @@ void AreaSelect_UpdateCursorIdle(void) {
             switch (rec->unk_08) {
                 case 0:
                     *(s16 *)&rec->unk_0A[0] = rec->unk_08;
-                    func_800226C0(0xA3);
+                    Audio_PlayCue(0xA3);
                     break;
                 case 1:
                     sel = 1;
-                    func_800226C0(0x37);
+                    Audio_PlayCue(0x37);
                     break;
                 case 2:
                     sel = 1;
-                    func_800226C0(0x38);
+                    Audio_PlayCue(0x38);
                     break;
                 default:
                     sel = 1;
-                    func_800226C0(0x37);
+                    Audio_PlayCue(0x37);
                     break;
             }
             if (sel) {
@@ -319,7 +319,7 @@ void AreaSelect_UpdateCursorIdle(void) {
             }
         } else if (btn & 0x4000) {
             *(s16 *)&rec->unk_0A[0] = -2;
-            func_800226C0(3);
+            Audio_PlayCue(3);
         } else if (*(u16 *)((u8 *)D_80087200 + 0xC) & 0x800) {
             AreaSelect_MoveCursorSelection(0);
         } else if (*(u16 *)((u8 *)D_80087200 + 0xC) & 0x400) {
@@ -760,7 +760,7 @@ s32 AreaSelect_StartCursorConfirm(void) {
         sCursorScaleX = 0.75f;
         sCursorScaleY = 0.75f;
         sCursorResult = -1;
-        func_800226C0(57);
+        Audio_PlayCue(57);
         result = 1;
     }
     return result;

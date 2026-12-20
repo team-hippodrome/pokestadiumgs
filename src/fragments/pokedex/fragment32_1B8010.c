@@ -60,7 +60,7 @@ void func_88306E90(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, s8 arg5) {
 
 void func_88306F18(u8 arg0) {
     if (arg0 < D_88308EB1) {
-        func_800226C0(0x46);
+        Audio_PlayCue(0x46);
         D_88308EB2 = D_88308EB1 - 1;
         D_88308EB6 = D_88308EB8[D_88308EB2];
         D_88308EA0 = 1;
@@ -69,7 +69,7 @@ void func_88306F18(u8 arg0) {
 
 void func_88306F90(void) {
     if (D_88308EB1 < (D_88308EB0 - 1)) {
-        func_800226C0(0x46);
+        Audio_PlayCue(0x46);
         D_88308EB2 = D_88308EB1 + 1;
         D_88308EB6 = D_88308EB8[D_88308EB2];
         D_88308EA0 = 2;

@@ -873,7 +873,7 @@ s32 func_81804088(void *arg0, u8 *arg1) {
         case 1:
             if (*(void **)((u8 *)arg0 + 0x14) != NULL) {
                 if (mask & (1 << (*value + 0x1F))) {
-                    func_800226C0(5);
+                    Audio_PlayCue(5);
                 } else {
                     ((Fragment4SelectionCallback) * (void **)((u8 *)arg0 + 0x14))(arg1, *value);
                 }
@@ -898,7 +898,7 @@ s32 func_81804088(void *arg0, u8 *arg1) {
         if (selection >= 0) {
             result = func_81803D80(arg0, current_value, selection, mask);
             if (result != *value) {
-                func_800226C0(1);
+                Audio_PlayCue(1);
                 *value = result;
             }
         }

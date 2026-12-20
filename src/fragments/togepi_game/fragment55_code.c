@@ -3115,7 +3115,7 @@ void Stage55_UpdateTransition(void) {
         gStage55MainState.exit_result = 0;
         StageContext_SetClearColor(0xFFFF);
         StageFade_StartFromTransparent(10);
-        func_800226C0(3);
+        Audio_PlayCue(3);
         break;
     }
 }

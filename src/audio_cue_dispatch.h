@@ -5,6 +5,6 @@
 
 
 /* Function prototypes */
-void func_800226C0(u32 arg0);
+void Audio_PlayCue(u32 arg0);
 
 #endif // _AUDIO_CUE_DISPATCH_H_
