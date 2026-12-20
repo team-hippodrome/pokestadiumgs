@@ -242,7 +242,7 @@ s32 func_8006A4AC(void *arg0) {
 
 /* mkdraft:func_8006A51C begin */
 /* Maps a rule set id (func_8006A48C) to the value the battle passes to Audio_SetModeBlocking(8, ...).
- * Called by the cup, castle, Rival and 68F90.c drivers; its address is also taken by func_8006A4AC. */
+ * Called by the mode drivers in 674D0.c, 68F90.c, 69650.c and 69F70.c. */
 s32 func_8006A51C(s32 arg0) {
     s32 result = 0;
     switch (arg0) {
@@ -367,7 +367,7 @@ s32 func_8006A600(u16 code, s32 arg1, s32 arg2) {
 
 /* Returns the trainer set (battle-prep table file in ROM archive 0xB) for mode code arg0, room arg1 and round arg2:
  * 5/6 Free Battle, 7-12 cups, 13-32 Gym Leader Castle rooms, 33 Rival, 34-60 their round 2 sets, 61-68 Challenge Cup,
- * 69-71 Academy classes. Called by BattleSetup_SetTrainerSet and func_8006AB68; its address is taken by func_8006A600. */
+ * 69-71 Academy classes. Called by BattleSetup_SetTrainerSet and func_8006AB68. */
 s32 BattleSetup_GetTrainerSet(u16 arg0, s32 arg1, s32 arg2) {
  u16 high; s32 value; s32 low; s32 result; u16 *home=&arg0;
  /* arg0's address is taken only to reproduce the 0(sp) store IDO emits in the prologue;
@@ -815,7 +815,7 @@ s32 func_8006B790(s32 value) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_80
 s32 func_8006B7B4(s32 value) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_8009DF70 *)D_8009DF70)->unk_1B = value; result = 1; } return result; }
 
 /* Stores arg0 at offset 0x18 of the battle setup (saved in the suspend data by func_8006CC18).
- * Called by the cup and castle drivers and BattleSetup_RestoreSuspendData. */
+ * Called by the cup driver (//@src/674D0.c) and BattleSetup_RestoreSuspendData. */
 s32 func_8006B7D8(s32 value) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_8009DF70 *)D_8009DF70)->unk_18 = value; result = 1; } return result; }
 
 /* Returns the mode code of registered-team group arg0: 0 Free Battle (0x220), 1 Little Cup, 2 Poke Cup, 3 Prime Cup,
