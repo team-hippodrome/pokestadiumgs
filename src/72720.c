@@ -15,7 +15,8 @@ s32 func_80071B20(s32 arg0, s32 arg1) {
 }
 
 /*
- * Returns 0 when arg0 is 0 or func_80004B4C(arg0, arg1) returns 0. Otherwise returns that base address + arg2 * 0x98 + 4.
+ * Returns 0 when arg0 is 0 or func_80004B4C(arg0, arg1) returns 0. Otherwise returns that base address + arg2 * 0x98 + 4,
+ * so arg2 indexes 0x98-byte (152-byte) rows; the same row size is noted at //@src/fragments/battle_prep/fragment20_128B10.c:67.
  * No caller found in code or data statically.
  */
 s32 func_80071B58(s32 arg0, s32 arg1, s32 arg2) {
