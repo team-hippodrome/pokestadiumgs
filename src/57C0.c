@@ -473,7 +473,8 @@ void Sched_AddClient(S1_unk_D_800AA660 *arg0) {
 }
 
 /* Unlinks scheduler client arg0 from the client list (D_800CD020's clientList, head D_800CDA30); Sched_AddClient adds
- * clients. Operation fully determined by the body. */
+ * clients. Operation fully determined by the body.
+ * pj64 (Dec 20 hunt on a382167): hit exiting GB Tower back to White City, called from GbTower_Stop+0x50. */
 void Sched_RemoveClient(S1_unk_D_800AA660 *arg0) {
     S1_unk_D_800AA660 **var_v0 = &((SchedState57C0 *)D_800CD020)->clientList;
     S1_unk_D_800AA660 *var_v1 = D_800CDA30;

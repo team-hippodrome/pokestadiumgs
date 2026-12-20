@@ -204,7 +204,7 @@ void GbSave_SetTrainerId(s32 arg0, u16 arg1);
 s32 GbSave_GetCurrentBoxNumber(s32 arg0);
 s32 GbSave_GetPlayerName(s32 arg0, s32 arg1);
 s32 GbSave_SetPlayerName(s32 arg0, void *arg1);
-u8 func_8005DF98(s32 i);
+u8 GbSave_GetMysteryGiftItem(s32 i);
 u8 GbSave_GetMysteryGiftPartnerCount(s32 arg0);
 void GbSave_SetMysteryGiftPartnerCount(s32 arg0, u8 arg1);
 void GbSave_SetMysteryGiftPartnerId(s32 arg0, u8 arg1, u16 arg2);

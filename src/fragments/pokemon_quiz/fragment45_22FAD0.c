@@ -1174,7 +1174,7 @@ s32 func_8AB0D08C(s32 arg0) {
         *timer += 1;
         TextHighlight_AnimateScales();
         if ((u32)Audio_GetPlayingNoteCount() < 2U && *timer >= 0x3D) {
-            selection = func_80054668(*((u8 *)D_8AB11D0C + 2) - 1);
+            selection = Save_GetQuizBestScore(*((u8 *)D_8AB11D0C + 2) - 1);
             *timer = 0x78;
             if (selection < *(s16 *)((u8 *)&D_8AB12CB2 +
                                      D_8AB13F2C * 0x94)) {
@@ -1206,7 +1206,7 @@ s32 func_8AB0D20C(s32 arg0) {
     switch (arg0) {
     case 0:
         selection = D_8AB11D0C[2] - 1;
-        (*timer) = 0, func_800546E0(selection, D_8AB12CB3[D_8AB13F2C * 0x94]);
+        (*timer) = 0, Save_SetQuizBestScore(selection, D_8AB12CB3[D_8AB13F2C * 0x94]);
         Save_CommitTypedRecord(0x13, 0);
         Save_FlushBank(3);
         Text_FormatString(D_8AB126A8, 0x100, 0x39, 7);

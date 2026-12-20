@@ -748,7 +748,7 @@ s32 func_881024F8(s32 arg0) {
     if (func_8800005C() != 0) {
         ctx->unk04 = 0;
     } else if (func_8005DE8C(D_88006868) == 0) {
-        ctx->unk04 = func_8005DF98(D_88006868);
+        ctx->unk04 = GbSave_GetMysteryGiftItem(D_88006868);
     } else {
         ctx->unk04 = 0;
     }

@@ -414,7 +414,8 @@ u8 *Asset_LoadCompressed(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
 }
 
 /* Sub-pool version of Asset_LoadCompressed: loads the ROM range [arg1, arg2) into sub-pool arg0,
- * decompressing PERS-SZP files and decoding PRESJPEG files. */
+ * decompressing PERS-SZP files and decoding PRESJPEG files.
+ * Unreachable in US: only reachable when func_80004A40 receives a non-NULL sub-pool via func_80004B78 -> func_8004DE3C -> unreferenced func_87C03370. */
 u8 *Asset_LoadCompressedToPool(s32 arg0, u8 *arg1, u8 *arg2) {
     PresJpegHeader *header;
     u8 *data;
@@ -504,7 +505,8 @@ void Fragment_Register(s32 arg0, u8 *arg1) {
 }
 
 /* Relocates fragment arg2 with id arg1 inside sub-pool arg0, then sets the pool's used size to
- * end just past the fragment's sizeInRam. */
+ * end just past the fragment's sizeInRam.
+ * Unreachable in US: only reachable when func_80004A40 receives a non-NULL sub-pool via func_80004B78 -> func_8004DE3C -> unreferenced func_87C03370. */
 void Fragment_RelocateAndCommit(S1_MainPoolState* arg0, u32 arg1, S1_Fragment* arg2) {
     Memmap_RelocateFragment(arg1, arg2);
     MainPool_ResetStateToOffset(arg0, ((u32)arg2 + arg2->sizeInRam) - (u32)arg0->listHeadR);
@@ -654,6 +656,7 @@ void *BinArchive_GetFile(s32 arg0, s32 arg1) {
 /*
  * Calls func_80004A40 with no arguments (the callee takes two; the mismatch is in the original code).
  * Called by ResourceManager_LoadTextureFile (//@src/4CC20.c).
+ * Unreachable in US: only called by func_8004DE3C (//@src/4CC20.c), whose only caller func_87C03370 has no callers.
  */
 void func_80004B78(void) {
     func_80004A40();

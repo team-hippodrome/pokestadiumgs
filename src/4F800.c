@@ -817,7 +817,8 @@ void *GbTower_RecvExitMesg(void) {
 
 extern void Sched_RemoveClient();
 /* Stops the GB Tower emulator: restores the caller's state and poll mask,
- * blanks the screen, destroys both threads and frees their memory. */
+ * blanks the screen, destroys both threads and frees their memory.
+ * pj64 (Dec 20 hunt on a382167): hit exiting GB Tower back to White City, called from Game_State04_GbTower+0x17C. */
 void GbTower_Stop(void *arg0) {
     *(Copy8_80050994 *)arg0 = ((unk_D_801281B0 *)D_801281B0)->unk_2208;
     GbTower_SetPollMask(D_801281B8);

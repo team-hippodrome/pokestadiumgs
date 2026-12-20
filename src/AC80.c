@@ -124,7 +124,8 @@ void draw_reference_profiler_bars(void) {
 
 
 /* Profiler mode 1: draws one bar per recorded CPU, audio and graphics task
- * duration of the last frame. Same as Stadium 1's draw_profiler_mode_1. */
+ * duration of the last frame. Same as Stadium 1's draw_profiler_mode_1.
+ * pj64 (Dec 20 hunt on a382167): verified rendering profiler bar mode 1 via D_80087230 in RAM. */
 void draw_profiler_mode_1(void) {
     s32 i;
     ProfilerFrameDataAC80 *profiler =
@@ -157,7 +158,8 @@ void draw_profiler_mode_1(void) {
 }
 
 /* Profiler mode 0: draws the game, render, RSP and RDP durations of the last
- * frame as overlapping bars. Same as Stadium 1's draw_profiler_mode_0. */
+ * frame as overlapping bars. Same as Stadium 1's draw_profiler_mode_0.
+ * pj64 (Dec 20 hunt on a382167): verified rendering profiler bar mode 0 via D_80087230 in RAM. */
 void draw_profiler_mode_0(void) {
     s32 i;
     ProfilerFrameDataAC80 *profiler =
@@ -254,6 +256,7 @@ void draw_profiler(s32 profiler_mode) {
 
 // Same code as Pokemon Stadium's print_profiler_metrics (src/profiler.c); GS first
 // prints the OSTime at D_80087E30 as "MAXA" on the line above.
+/* pj64 (Dec 20 hunt on a382167): verified rendering MAXA/CPU/RCP readouts by enabling profiler flag D_80087230 in RAM. */
 void print_profiler_metrics(void) {
     // FAKE: pad and pad2 place the spilled profiler pointer and index like the original;
     // diff score 20 without pad and 18 without pad2.

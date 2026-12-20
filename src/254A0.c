@@ -65,7 +65,7 @@ void Audio_PlayVoiceCue(u8 arg0, u32 arg1, u32 arg2, s32 arg3, u32 arg4) {
     }
     arg1--;
     if (special && D_80091B04 != 0xFB) {
-        func_80024E8C(arg2);
+        Audio_PlayYellowPikachuCry(arg2);
     }
     D_80090A54 = 0;
     if (arg2 != 0 || side == D_80090A78) {
@@ -204,8 +204,9 @@ loop_5:
  * it maps to a sound ID in 0x100-0x109 (2->0x100, 3->0x107, 4->0x106, 5->0x102, 6->0x103,
  * 7->0x108, 8->0x105, 9->0x109, 10->0x104) and passes it with 0xA to Audio_PlayCry.
  * Called by Audio_PlayVoiceCue (//@src/254A0.c) when the special-sound path is taken.
+ * pj64 (Dec 20 hunt on a382167): hit when Pokemon Yellow's Partner Pikachu (display species 279 / 0x117) entered battle in Prime Cup, called from Audio_PlayVoiceCue+0x74.
  */
-void func_80024E8C(s32 arg0) {
+void Audio_PlayYellowPikachuCry(s32 arg0) {
     D_80090A80 = arg0;
     switch (arg0) {
     case 0:

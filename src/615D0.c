@@ -1067,6 +1067,7 @@ s32 GbText_IsValid(s32 arg0) { return 1; }
  * In the pret charmap these are "EE", "EF", "EG", "EI" and "ES", which pret pokecrystal ParseMailLanguage
  * (engine/pokemon/european_mail.asm) reads from the mail Nationality field as English, French, German, Italian and
  * Spanish.
+ * pj64 (Dec 20 hunt on a382167): hit composing new Flower Mail in Gold Lab PC, called from func_88220BDC+0xF0.
  */
 void GbMail_SetNationalityForLanguage(u8 *arg0) {
     s32 temp_v0 = Game_GetLanguageMode();

@@ -15,6 +15,7 @@ extern s32 BattleSetup_SetRoom(s32);
  * 0x40000 -> 0x102 (level 1-3 for low halfword 0-2; other low halfwords keep level 4), 0x10000 -> 0x103, 0x50000 -> 0x110. Default id 0xFFFF,
  * level 4. Passes the pair to BattleSetup_SetModeCode and BattleSetup_SetRoom.
  * Called by Game_State13_EventBattle (same file).
+ * pj64 (Dec 20 hunt on a382167): hit configuring a 2P Event Battle, called from Game_State13_EventBattle+0x184.
  */
 void func_80068390(s32 arg0) {
     u16 var_a1;
@@ -64,6 +65,7 @@ extern void func_8006249C(void *, s32, u8 *);
  * BattleSetup_GetRoom in unk_488 and unk_48A, loads asset 0x1A through Deck_Open, runs func_8006249C and Deck_Close, and
  * returns 1. Otherwise returns 0.
  * Called by Game_State13_EventBattle (same file).
+ * pj64 (Dec 20 hunt on a382167): hit after finishing a 2P Event Battle, called from Game_State13_EventBattle+0x49C.
  */
 s32 func_80068464(u8 *arg0) {
     unk_func_80068464_20 *temp_s0;

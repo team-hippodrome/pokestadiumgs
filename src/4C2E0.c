@@ -185,7 +185,7 @@ u8 *PokeIcon_LoadPoseTable(s32 arg0) {
 // s16 scale (percent), s16 unk_02, u32 packed 10/12/10-bit position (IconPose_GetPosition), u8 frame.
 /* Returns the scale (percent / 100) of species arg1's row in icon pose table arg0, or 1.0 when arg0 is NULL.
  * Called by PokeIcon_SetSlotPose (//@src/44300.c) and the debug icon creator. */
-f32 func_8004BAE8(s32 arg0, s32 arg1) {
+f32 IconPose_GetScale(s32 arg0, s32 arg1) {
     f32 result = 1.0f;
     s32 value = SpeciesTable_GetIndex(arg1);
     if ((arg0 != 0) && (value >= 0)) {
@@ -226,7 +226,7 @@ s32 IconPose_GetPosition(s32 arg0, s32 arg1, Vec3f *arg2) {
 
 /* Returns the frame byte (0x08) of species arg1's row in icon pose table arg0. Called by PokeIcon_SetSlotPose and the debug
  * icon creator. */
-s32 func_8004BC6C(s32 arg0, s32 arg1) {
+s32 IconPose_GetFrame(s32 arg0, s32 arg1) {
     s16 result = 0;
     s32 value = SpeciesTable_GetIndex(arg1);
     if ((arg0 != 0) && (value >= 0)) {
@@ -249,7 +249,8 @@ void SpeciesModel_SetPosition(s32 arg0, s32 arg1) {
 }
 
 /* Stores arg1 * 100 as the s16 at 0x00 of species arg0's species-table row. Called by the debug icon creator
- * (//@src/fragments/debug_creating_icon/fragment72_code.c). */
+ * (//@src/fragments/debug_creating_icon/fragment72_code.c).
+ * pj64 (Dec 20 hunt on a382167): hit in Debug Creating Icon, called from func_8F4001CC+0x644. */
 void func_8004BD28(s32 arg0, f32 arg1) {
     s32 value = SpeciesTable_GetIndex(arg0);
     if (value >= 0) {
@@ -266,7 +267,8 @@ void func_8004BD78(s32 a, s16 b) {
 
 /* Sets one end (arg1 0: low, 1: high) of species arg0's nickname hue range (species table 0x08/0x0A, the fields
  * SpeciesTable_GetNicknameHueLimit returns) to arg2. Only caller: func_8F102488 in the debug model viewer
- * (//@src/fragments/debug_model_viewer/fragment69_code.c), which edits the range live. */
+ * (//@src/fragments/debug_model_viewer/fragment69_code.c), which edits the range live.
+ * pj64 (Dec 20 hunt on a382167): hit editing nickname hue in Debug Model Viewer, called from func_8F102488+0xBC. */
 void SpeciesTable_SetNicknameHueLimit(s32 arg0, s32 arg1, s16 arg2) {
     s32 value = SpeciesTable_GetIndex(arg0);
     if (value >= 0) {
@@ -282,7 +284,8 @@ void SpeciesTable_SetNicknameHueLimit(s32 arg0, s32 arg1, s16 arg2) {
 }
 
 /* Sets species arg0's shiny color adjustment word to arg1. Called by func_8F102488 in the debug model
- * viewer. */
+ * viewer.
+ * pj64 (Dec 20 hunt on a382167): hit editing shiny color in Debug Model Viewer, called from func_8F102488+0x11C. */
 void SpeciesTable_SetShinyColorAdjustment(s32 a, s32 b) {
     s32 i = SpeciesTable_GetIndex(a);
     if (i >= 0)
@@ -300,8 +303,9 @@ void SpeciesModel_WriteTableToRom(void) {
     Dma_CopyChunks(&D_801270B0, temp_v0, temp_v0 + 0xFD0);
 }
 
-/* Stores arg2 * 100 as the scale of species arg1's row in icon pose table arg0. Called by the debug icon creator. */
-void func_8004BE84(s32 arg0, s32 arg1, f32 arg2) {
+/* Stores arg2 * 100 as the scale of species arg1's row in icon pose table arg0. Called by the debug icon creator.
+ * pj64 (Dec 20 hunt on a382167): hit in Debug Creating Icon, called from func_8F4001CC+0x5DC. */
+void IconPose_SetScale(s32 arg0, s32 arg1, f32 arg2) {
     s32 value = SpeciesTable_GetIndex(arg1);
     if ((arg0 != 0) && (value >= 0)) {
         (value + (unk_func_8004BAE8 *)arg0)->unk_00 = (s16)(arg2 * 100.0f);
@@ -332,8 +336,9 @@ void IconPose_SetPosition(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-/* Stores arg2 as the frame byte of species arg1's row in icon pose table arg0. Called by the debug icon creator. */
-void func_8004BFC4(s32 arg0, s32 arg1, s16 arg2) {
+/* Stores arg2 as the frame byte of species arg1's row in icon pose table arg0. Called by the debug icon creator.
+ * pj64 (Dec 20 hunt on a382167): hit in Debug Creating Icon, called from func_8F4001CC+0x6E8. */
+void IconPose_SetFrame(s32 arg0, s32 arg1, s16 arg2) {
     s32 temp_v0;
 
     temp_v0 = SpeciesTable_GetIndex(arg1);

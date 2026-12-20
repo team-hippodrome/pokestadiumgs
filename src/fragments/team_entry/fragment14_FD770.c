@@ -130,7 +130,7 @@ void func_81305BA8(void *arg0, s32 *arg1, s32 *arg2) {
     s32 offset;
     f32 whole;
 
-    offset = (s32) (-func_80071CA0(
+    offset = (s32) (-Math_Modf(
         (f32)(u32)(*(u8 *)((u8 *)arg0 + 0x8A)) +
             (((f32)(*(s16 *)((u8 *)arg0 + 0x7C)) - (f32)(u32)(*(u8 *)((u8 *)arg0 + 0x8A))) *
              func_8130571C(arg0)),

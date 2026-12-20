@@ -359,7 +359,8 @@ s32 Texture_GetSize(u8 *arg0) { s32 value = -1; if (arg0 != NULL) { value = arg0
 u8 *Texture_GetData(u8 *arg0) { u8 *value = NULL; if (arg0 != NULL) { value = arg0 + 8; } return value; }
 
 /* Returns the byte size of the pixel data of texture arg0: width * height at 4, 8, 16 or 32 bits per texel for size
- * field 0-3 (G_IM_SIZ_4b..G_IM_SIZ_32b); 0 for NULL or another size. Only caller: Texture_GetPalette. */
+ * field 0-3 (G_IM_SIZ_4b..G_IM_SIZ_32b); 0 for NULL or another size. Only caller: Texture_GetPalette.
+ * pj64 (Dec 20 hunt on a382167): hit rendering the Eager Eevee pause overlay, called from func_8004CB28+0x2C. */
 s32 Texture_GetPixelDataSize(u8 *arg0) {
     s32 result = 0;
     if (arg0 != NULL) {
@@ -996,7 +997,8 @@ s32 ModelLibrary_Load(s32 arg0) {
 
 extern s32 func_80004B78(s32, s32, s32);
 /* Calls func_80004B78 with arg0, the archive at D_80097120 offset 0x24 and arg1; returns 0 without that archive.
- * Called by func_87C03370 (//@src/fragments/minigame_actor_framework/fragment48_258D80.c). */
+ * Called by func_87C03370 (//@src/fragments/minigame_actor_framework/fragment48_258D80.c).
+ * Unreachable in US: only caller func_87C03370 (//@src/fragments/minigame_actor_framework/fragment48_258D80.c) has no callers. */
 s32 func_8004DE3C(s32 arg0, s32 arg1) {
     s32 temp_a1;
     s32 var_v1;

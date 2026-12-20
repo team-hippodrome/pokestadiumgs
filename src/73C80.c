@@ -40,6 +40,7 @@ void func_800730BC(WholeCopyDestination1128 *arg0, WholeCopySource2200 *arg1) {
 /*
  * Two-pass copy on the side records at arg0 and arg1: the selected pass uses an address, the fill pass a source slot index.
  * Called by BattleSetup_BuildBattleArgs (//@src/6AA80.c).
+ * JP Mobile Stadium only: gated on (mode & 0xFF00) == 0x700.
  */
 void func_80073208(u8 *arg0, u8 *arg1) {
     s32 side;
@@ -82,6 +83,7 @@ void func_80073208(u8 *arg0, u8 *arg1) {
 /*
  * Copies one WholeCopyDestination476 entry from arg1 (index arg3) into arg0 (index arg2).
  * Called by BattleSetup_BuildOrderSelectArgs (//@src/6AA80.c).
+ * JP Mobile Stadium only: gated on (mode & 0xFF00) == 0x700.
  */
 void func_80073394(u8 *arg0, u8 *arg1, u8 arg2, u8 arg3) {
     WholeCopyDestination476 *src;

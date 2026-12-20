@@ -61,8 +61,9 @@ struct Func800675A0Source;
 /*
  * Copies six Func80067454Copy records from the pointer at arg1 + 0x24 into arg0 and clears byte 0x240 of arg0.
  * Called by GymLeaderCastle_RunMoveRelearner (same file).
+ * pj64 (Dec 20 hunt on a382167): hit unlocking Move Relearner after beating Elite 4 + Lance with a Gen 2 Crystal cart team, called from GymLeaderCastle_RunMoveRelearner+0x5C.
  */
-void func_80067454(struct Func800675A0Source *arg0, void *arg1) {
+void MoveRelearner_InitPartySelection(struct Func800675A0Source *arg0, void *arg1) {
     Func80067454Copy *dst;
     Func80067454Copy *src;
     s32 i;
@@ -77,7 +78,8 @@ void func_80067454(struct Func800675A0Source *arg0, void *arg1) {
 
 /* Fills the argument block arg0 of the move relearner scene (fragment 57) from the selection block arg1 that fragment 8
  * filled: bytes 0x246 and 0x245 and the 0x60-byte record of the chosen Pokemon (index 0x244). Called by
- * GymLeaderCastle_RunMoveRelearner between the two fragments. */
+ * GymLeaderCastle_RunMoveRelearner between the two fragments.
+ * pj64 (Dec 20 hunt on a382167): hit selecting Crystal Kadabra in Move Relearner, called from GymLeaderCastle_RunMoveRelearner+0x114. */
 void MoveRelearner_BuildSceneArgs(Func800675A0Dest *arg0, Func800675A0Source *arg1) {
     arg0->value0 = arg1->value246;
     arg0->value2 = arg1->value245;
@@ -87,7 +89,7 @@ void MoveRelearner_BuildSceneArgs(Func800675A0Dest *arg0, Func800675A0Source *ar
 void main_pool_push_state(s32);
 void main_pool_pop_state(s32);
 void func_800354B4(s32, s32, s32);
-void func_80067454(Func800675A0Source *, void *);
+void MoveRelearner_InitPartySelection(Func800675A0Source *, void *);
 /* Runs the move relearner select screen (fragment 8) on a copy of the castle's
  * party, then stores the selected Pokemon's record. */
 void GymLeaderCastle_RunMoveRelearner(void *arg0) {
@@ -102,7 +104,7 @@ void GymLeaderCastle_RunMoveRelearner(void *arg0) {
     sp28 = main_pool_alloc(0x64, 0);
     func_800354B4(0xA, 0, 0);
     main_pool_push_state(0x77617A61);
-    func_80067454(sp2C, arg0);
+    MoveRelearner_InitPartySelection(sp2C, arg0);
     Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 0x10,
         fragment11_ROM_START, fragment12_ROM_START);
     Fragment_Load((((u32)D_81800000 & 0x0FF00000) >> 20) - 0x10,
@@ -165,6 +167,7 @@ s32 func_80067800(s32);
 /*
  * Reverse lookup of func_80067800: returns the i in 1-20 with func_80067800(i) == arg0, or 0 if none.
  * Called by Game_State09_GymLeaderCastle (same file).
+ * pj64 (Dec 20 hunt on a382167): hit resuming a suspended Gym Leader Castle run, called from Game_State09_GymLeaderCastle+0xE4.
  */
 s32 func_800678CC(s32 arg0) {
     s32 result;
@@ -301,6 +304,7 @@ s32 BattleSetup_SetTrainerSet(u16, s32, s32);
 /*
  * Maps BattleSetup_GetCastleRegion(arg0): 1 -> 2, 2 -> 3, any other value -> 1.
  * Called by Game_State09_GymLeaderCastle (same file).
+ * pj64 (Dec 20 hunt on a382167): hit resuming a suspended Gym Leader Castle run, called from Game_State09_GymLeaderCastle+0x104.
  */
 s32 func_80067B48(s32 arg0) {
     s32 result;

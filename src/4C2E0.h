@@ -32,20 +32,20 @@ s32 SpeciesTable_GetShinyModelVariant(s32 arg0);
 Result_8004B9E0 SpeciesTable_GetShinyColorAdjustment(s32 arg0);
 s32 func_8004BA34(s32 arg0);
 u8 * PokeIcon_LoadPoseTable(s32 arg0);
-f32 func_8004BAE8(s32 arg0, s32 arg1);
+f32 IconPose_GetScale(s32 arg0, s32 arg1);
 s16 func_8004BB58(s32 arg0, s32 arg1);
 s32 IconPose_GetPosition(s32 arg0, s32 arg1, Vec3f *arg2);
-s32 func_8004BC6C(s32 arg0, s32 arg1);
+s32 IconPose_GetFrame(s32 arg0, s32 arg1);
 void SpeciesModel_SetPosition(s32 arg0, s32 arg1);
 void func_8004BD28(s32 arg0, f32 arg1);
 void func_8004BD78(s32 a, s16 b);
 void SpeciesTable_SetNicknameHueLimit(s32 arg0, s32 arg1, s16 arg2);
 void SpeciesTable_SetShinyColorAdjustment(s32 a, s32 b);
 void SpeciesModel_WriteTableToRom(void);
-void func_8004BE84(s32 arg0, s32 arg1, f32 arg2);
+void IconPose_SetScale(s32 arg0, s32 arg1, f32 arg2);
 void func_8004BEEC(s32 arg0, s32 arg1, s16 arg2);
 void IconPose_SetPosition(s32 arg0, s32 arg1, s32 arg2);
-void func_8004BFC4(s32 arg0, s32 arg1, s16 arg2);
+void IconPose_SetFrame(s32 arg0, s32 arg1, s16 arg2);
 
 
 s32 SpeciesTable_GetIndex(s32 a);

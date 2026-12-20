@@ -58,7 +58,7 @@ s32 GbSave_SetActivePort(s32 value) { s32 result = 0; if (value >= 0 && value < 
 
 /* Stores `arg0` in D_80128BE8 (read back by func_80064CC4). Game_State02_Run sets it from the area select result (+0x02) before entering state 14;
  * func_80068B78 sets 0. While it is 0, BattleSetup_BuildPrepArgs (mode kinds 0x200/0x500, and 0x700 with +0x1B == 3) copies D_80128BEA into its output
- * at +0xC, otherwise it writes -1; Game_State14_Run turns it into -1 (0) or 1. Its meaning is not established.
+ * at +0xC, otherwise it writes -1; Game_State14_BattleNow turns it into -1 (0) or 1. Its meaning is not established.
  * pj64: not called on the Poke Cup path into battle, so it is not a hook for every route into state 14. */
 void func_80064CB8(s32 arg0) {
     D_80128BE8 = arg0;
@@ -67,7 +67,7 @@ void func_80064CB8(s32 arg0) {
 
 /*
  * Returns the s16 global D_80128BE8.
- * Called by Game_State14_Run (//@src/69F70.c) and BattleSetup_BuildPrepArgs (//@src/6AA80.c).
+ * Called by Game_State14_BattleNow (//@src/69F70.c) and BattleSetup_BuildPrepArgs (//@src/6AA80.c).
  */
 s16 func_80064CC4(void) {
     return D_80128BE8;
@@ -211,7 +211,7 @@ loop:
     case 11: func_800354B4(2, 0, 0); func_800355E4(0x2A); Game_State11_Options(); break;
     case 12: func_800354B4(0x1E, 0, 0); Game_State12_Nop(); break;
     case 13: Game_State13_EventBattle(); break;
-    case 14: Game_State14_Run(); break;
+    case 14: Game_State14_BattleNow(); break;
     case 15: Game_State15_Run(); break;
     case 16: Game_State16_FreeBattle(); break;
     case 18: Game_State18_Run(); break;

@@ -482,8 +482,8 @@ s32 PokeIcon_IsListIdle(unk_func_80044144_arg0* arg0) {
 }
 
 extern s32 func_8004BB58(s32, s32);
-extern s32 func_8004BC6C(s32, s32);
-extern f32 func_8004BAE8(s32, s32);
+extern s32 IconPose_GetFrame(s32, s32);
+extern f32 IconPose_GetScale(s32, s32);
 extern void IconPose_GetPosition(s32, s32, void *);
 // Poses icon arg1 from row arg3 of the pose table arg2 (PokeIcon_LoadPoseTable).
 /**
@@ -500,8 +500,8 @@ s32 PokeIcon_SetSlotPose(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     var_v1 = 0;
     if ((arg0 != 0) && (arg2 != 0)) {
         PokeIcon_SetSlotRotationY(arg0, arg1, (s16)func_8004BB58(arg2, arg3));
-        PokeIcon_SetSlotAnimFrame(arg0, arg1, (s16)func_8004BC6C(arg2, arg3));
-        PokeIcon_SetSlotScale(arg0, arg1, func_8004BAE8(arg2, arg3));
+        PokeIcon_SetSlotAnimFrame(arg0, arg1, (s16)IconPose_GetFrame(arg2, arg3));
+        PokeIcon_SetSlotScale(arg0, arg1, IconPose_GetScale(arg2, arg3));
         IconPose_GetPosition(arg2, arg3, sp28);
         PokeIcon_SetSlotPosition(arg0, arg1, sp28);
         var_v1 = 1;

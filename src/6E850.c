@@ -290,7 +290,8 @@ extern VertexNormalCounter *D_80128C70;
 // each accumulated normal into the vertex color fields, scaled so a unit
 // normal maps to 120.
 /* Accumulates the face normals of the segment's triangles (indices through the remap table) into the per-vertex counters at D_80128C70, then stores
- * each vertex's averaged normal, scaled so a unit normal is 120, in its normal/color fields (the Vtx n fields copied by Model_BuildVertexRuntimeData). */
+ * each vertex's averaged normal, scaled so a unit normal is 120, in its normal/color fields (the Vtx n fields copied by Model_BuildVertexRuntimeData).
+ * Unused by Pokemon species models: a full 281-model (0-280) all-animations sweep in Debug Model Viewer confirmed only flame/buoyancy cases 10/11 execute, not cases 1-6 or 12-14. */
 void Model_ComputeVertexNormals(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices)
 {
   s32 i;

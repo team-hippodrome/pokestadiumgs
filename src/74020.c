@@ -30,7 +30,8 @@ u8 Species_GetNameRank(u8 arg0) { extern u8 D_8009F97F[]; if (arg0 > 0 && arg0 <
 extern u8 D_8009F87F[]; extern u8 D_8009F880[];
 /* Returns the species at name rank arg0 (1-251) in the alphabetical Pokemon name order without the Egg: D_8009F87F is
  * the name order (rank 1 Abra, 2 Aerodactyl, ...) and holds the Egg (0xFD) at rank 0x32 in the US table, so ranks from
- * 0x32 on read one entry further. The rules viewer and rules editor build their species grids with it. */
+ * 0x32 on read one entry further. The rules viewer and rules editor build their species grids with it.
+ * pj64 (Dec 20 hunt on a382167): hit sorting Qualifying Pokemon A-Z in Free Battle Rules Viewer, called from func_82C02834+0xD4. */
 u8 NameOrder_SpeciesAtRankWithoutEgg(u8 arg0) {
     s32 index = arg0;
     if (arg0 > 0) {
@@ -111,6 +112,7 @@ u8 Item_GetByAlternateRank(u8 arg0) { extern u8 D_8009FE6F[]; if (arg0 > 0 && ar
  * (//@src/fragments/lab_pc/fragment31_190BB0.c:822).
  * Checked in pj64 RAM: the exact inverse of Item_GetByAlternateRank for all 250 ids. What the order is based on is not
  * known.
+ * pj64 (Dec 20 hunt on a382167): hit sorting items in Gen 1 Red Lab PC, called from func_8821FFB4+0x20.
  */
 u8 Item_GetAlternateRank(u8 arg0) {
     if (arg0 > 0 && arg0 < 0xFB) return D_8009FF6B[arg0];

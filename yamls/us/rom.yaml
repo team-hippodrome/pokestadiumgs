@@ -383,7 +383,7 @@
     - [0xA37C0, .rodata, 23DA0] # Audio_PlayMoveSound switch tables
     - [0xA3BD0, .rodata, 24610] # command tables and constants
     - [0xA3E10, .rodata, 25080] # Audio_PlayCry's switch tables and constant
-    - [0xA3E80, .rodata, 254A0] # func_80024E8C's switch table
+    - [0xA3E80, .rodata, 254A0] # Audio_PlayYellowPikachuCry's switch table
     - [0xA3EC0, .rodata, 25B20] # command dispatch tables and constants
     - [0xA43A0, .rodata, 26CC0] # mode and category dispatch tables
     - [0xA4590, .rodata, 27590] # bank sizes, debug strings, then literals and jump tables

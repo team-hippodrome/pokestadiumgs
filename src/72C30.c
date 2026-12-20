@@ -88,8 +88,9 @@ void Minigame_MapControllerButtons(u8 *arg0, u8 *arg1) {
  * Writes s16 8 to arg1 and a code byte to arg1[2]. The code is 2 when the u16 values at arg0 + 0x21A6, 0x21BE, 0x21D6 and
  * 0x21EE all have bit 15 set; otherwise it depends on the mode byte at arg0 + 0x2181 (0 -> 1, 1 -> 2, further cases in the switch).
  * Called by func_800723FC (same file).
+ * pj64 (Dec 20 hunt on a382167): hit on a Mini-Game Champion sudden-death tie-breaker quiz, called from func_800723FC+0xBC.
  */
-void func_80072264(u8 *arg0, u8 *arg1, s32 arg2) {
+void Minigame_SetupTiebreakerQuizConfig(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 mode;
     s32 i;
 
@@ -184,7 +185,7 @@ void func_800723FC(s32 arg0, s32 *arg1)
         if (out)
         {
         }
-        func_80072264((u8 *) (&D_801291E0), out, ((((((unsigned) (((unk_D_801291E0 *)(&D_801291E0))->unk_2188.unk_08[0].unk_16.unk_02)) >> 15) != 0) + ((((unsigned) (((unk_D_801291E0 *)(&D_801291E0))->unk_2188.unk_08[1].unk_16.unk_02)) >> 15) != 0)) + ((((unsigned) (((unk_D_801291E0 *)(&D_801291E0))->unk_2188.unk_08[2].unk_16.unk_02)) >> 15) != 0)) + ((((unsigned) (((unk_D_801291E0 *)(&D_801291E0))->unk_2188.unk_08[3].unk_16.unk_02)) >> 15) != 0));
+        Minigame_SetupTiebreakerQuizConfig((u8 *) (&D_801291E0), out, ((((((unsigned) (((unk_D_801291E0 *)(&D_801291E0))->unk_2188.unk_08[0].unk_16.unk_02)) >> 15) != 0) + ((((unsigned) (((unk_D_801291E0 *)(&D_801291E0))->unk_2188.unk_08[1].unk_16.unk_02)) >> 15) != 0)) + ((((unsigned) (((unk_D_801291E0 *)(&D_801291E0))->unk_2188.unk_08[2].unk_16.unk_02)) >> 15) != 0)) + ((((unsigned) (((unk_D_801291E0 *)(&D_801291E0))->unk_2188.unk_08[3].unk_16.unk_02)) >> 15) != 0));
         Fragment_Load(((((u32) D_8AC00000) & 0x0FF00000) >> 20) - 0x10, fragment43_ROM_START, fragment44_ROM_START);
         Fragment_LoadAndCall(((((u32) D_8AB00000) & 0x0FF00000) >> 20) - 0x10, fragment45_ROM_START, fragment46_ROM_START, 0, (u32)out);
 

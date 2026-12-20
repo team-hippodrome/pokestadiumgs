@@ -54,5 +54,6 @@ void Party_FromPresetRoster(CopyFillDstRecord *arg0, CopyFillInput *arg1) {
 /*
  * Splits arg0 into its integer part, stored through arg1, and returns the fractional part (arg0 minus the integer part).
  * Called by func_81305BA8 (//@src/fragments/team_entry/fragment14_FD770.c).
+ * pj64 (Dec 20 hunt on a382167): hit scrolling in Team Entry, called from func_81305BA8+0x58.
  */
-f32 func_80071CA0(f32 arg0, f32 *arg1) { s32 value = (s32)arg0; *arg1 = (f32)value; return arg0 - *arg1; }
+f32 Math_Modf(f32 arg0, f32 *arg1) { s32 value = (s32)arg0; *arg1 = (f32)value; return arg0 - *arg1; }

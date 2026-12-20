@@ -21,8 +21,9 @@ extern u8 fragment27_ROM_START[];
 
 /* Game state 14 (entered from the main menu areas, result 1): battle setup in
  * mode 0x500, then battle prep, battle order select and the battle engine in a
- * loop until the setup reports the end. */
-void Game_State14_Run(void) {
+ * loop until the setup reports the end.
+ * pj64 (Dec 20 hunt on a382167): hit entering Battle Now from Area Select, called from Game_Thread+0x1E4. */
+void Game_State14_BattleNow(void) {
     u32 state;
     s32 temp;
     SceneContext69900 *context;
@@ -157,7 +158,8 @@ extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
 extern u8 D_83400000;
 
 /* Runs the prize Pokemon award fragment (fragment 58) with the minigame shared
- * library loaded. */
+ * library loaded.
+ * pj64 (Dec 20 hunt on a382167): hit winning Baton Pass Farfetch'd after beating VS Rival with a Gen 2 Crystal cart team, called from Game_State15_Run+0x49C. */
 void Game_RunPrizeAward(void) {
     // FAKE: a one-element array preserves the retail halfword packet stack slot.
     s16 var_v0[1];

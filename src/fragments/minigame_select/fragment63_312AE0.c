@@ -1122,7 +1122,7 @@ void func_87E11BA4(s32 arg0) {
     }
 
     func_8004C54C(0x53, Text_GetString(0x32, sp1C));
-    *(s16 *)((u8 *)D_87E1EBB8 + 0x93A) = func_80054668(sp18);
+    *(s16 *)((u8 *)D_87E1EBB8 + 0x93A) = Save_GetQuizBestScore(sp18);
 }
 
 extern s32 func_8004C594(s32, s32);
