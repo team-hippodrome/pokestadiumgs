@@ -18,7 +18,7 @@ void Audio_ThreadMain(void *unused) {
     osSendMesg(&D_80122A4C, (OSMesg)0x444F4E45, OS_MESG_NOBLOCK);
     osSendMesg(&D_80122AB4, (OSMesg)0x444F4E45, OS_MESG_NOBLOCK);
     Audio_InitializeTaskState();
-    func_80025C50(2);
+    Audio_SetSoundMode(2);
     while (1) {
         Sched_WaitClientQueue((u8 *)&D_80122B20);
         profiler_log_thread4_time();
@@ -46,7 +46,7 @@ void func_8003539C(void) {
 }
 
 s32 Audio_StopProcessing(void) {
-    func_80025C9C();
+    Audio_PreNMI();
     D_80122A40 = 0;
     return 0;
 }
@@ -54,7 +54,7 @@ s32 Audio_StopProcessing(void) {
 s32 Audio_WaitForPendingTasks(void) {
     s32 completed = 0;
 
-    while (func_80025D44() != 0) {
+    while (Audio_GetPlayingNoteCount() != 0) {
         completed++;
     }
     return completed;
@@ -67,7 +67,7 @@ void func_80035424(s32 arg0) {
         value = arg0;
         value *= ((unk_func_80035424 *)entry)->unk_10;
     }
-    func_80025CBC(value);
+    Audio_FadeOutAll(value);
 }
 
 void Audio_SetProcessingEnabled(s32 enabled) { D_80122A40 = enabled ? 0 : 1; }
@@ -98,7 +98,7 @@ s32 Audio_SetModeBlocking(s32 mode, s32 arg1, s32 arg2) {
             func_8003539C();
             while (tick == *(volatile s32 *)&D_8009486C) {
             }
-        } while (func_80025D44() != 0);
+        } while (Audio_GetPlayingNoteCount() != 0);
         func_800260C0(mode, arg1, arg2);
         while (func_80026298() == 0) {
             readyTick = *(volatile s32 *)&D_8009486C;

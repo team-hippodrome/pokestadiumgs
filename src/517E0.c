@@ -27,7 +27,7 @@ void Save_InitAtBoot(void) {
     }
     Save_EnsureBankLoaded(3);
     Save_GetOptions(&local);
-    func_80025C50(func_80035160(local.a));
+    Audio_SetSoundMode(func_80035160(local.a));
     if (local.b & 1) {
         Announcer_SetEnabled(1);
     } else {

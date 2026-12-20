@@ -653,7 +653,7 @@ void Geo_NodeAnimatedPart(s32 root) {
     rotation = node->unk_1E;
     scaling = node->unk_24;
     Vec3f_FromVec3s((Vec3f *)&position, (Vec3s *)&node->unk_18);
-    func_8003E8C8(&position, &rotation, &scaling, node->unk_32 * 3);
+    ModelAnim_EvaluateJointTransform(&position, &rotation, &scaling, node->unk_32 * 3);
     if (node->unk_31 & 2) {
         MtxF_BuildTransform(&matrix, &position, &rotation, &scaling, &((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.mtxf, &D_80124F68.matrices[D_80124F68.top]);
         D_80124F68.top++;
@@ -708,7 +708,7 @@ void Geo_PrepareAnimatedPart(s32 root) {
     rotation = node->unk_1E;
     scaling = node->unk_24;
     Vec3f_FromVec3s((Vec3f *)&position, (Vec3s *)&node->unk_18);
-    func_8003E8C8(&position, &rotation, &scaling, node->unk_32 * 3);
+    ModelAnim_EvaluateJointTransform(&position, &rotation, &scaling, node->unk_32 * 3);
     if (node->unk_31 & 2) {
         MtxF_BuildTransform(&matrix, &position, &rotation, &scaling, &((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.mtxf, &D_80124F68.matrices[D_80124F68.top]);
         D_80124F68.top++;
@@ -754,7 +754,7 @@ void Geo_NodeModelPart(void *root) {
     S1_unk_D_86002F58_004_000 *node = (S1_unk_D_86002F58_004_000 *)root;
     if (D_80094910->unk_18 == node->animType || node->animType == 10) {
         node->anchorCount = 0;
-        func_8003E7B0((S1_unk_D_86002F58_004_000_040_raw *)&node->unk_040, D_80094904, (node->unk_000.unk_02 & 0x20) != 0);
+        ModelAnim_BeginCurveContext((S1_unk_D_86002F58_004_000_040_raw *)&node->unk_040, D_80094904, (node->unk_000.unk_02 & 0x20) != 0);
         ModelAnim_BeginEventContext(&node->unk_054, D_80094904, (node->unk_000.unk_02 & 0x20) != 0);
         if (node->unk_000.unk_02 & 0x10) {
             MtxF_Multiply(&matrix, &node->unk_060, &D_80124F68.matrices[D_80124F68.top]);
@@ -849,7 +849,7 @@ void Geo_NodeShadowTexture(void *root) {
         color.g = (color.g * D_8009491C->unk_03C.g) / 255;
         color.b = (color.b * D_8009491C->unk_03C.b) / 255;
     }
-    func_8003EE20(&texture, D_80094920->unk_18, node->unk_20);
+    ModelAnim_GetEventAtFrame(&texture, D_80094920->unk_18, node->unk_20);
     GeoRender_SetMaterialTexture(node->unk_22, color, (void *)texture, (void *)material, display_list);
     Geo_ProcessNodeChildren(root);
 }

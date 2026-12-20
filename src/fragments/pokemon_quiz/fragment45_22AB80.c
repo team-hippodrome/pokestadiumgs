@@ -949,7 +949,7 @@ s32 func_8AB07DC4(s32 arg0)
             break;
         case 1:
             timer += new_var;
-            if ((((u32) func_80025D44()) < 2U) && (timer >= 0x3D))
+            if ((((u32) Audio_GetPlayingNoteCount()) < 2U) && (timer >= 0x3D))
             {
                 result = func_8AB07E6C(0);
             }

@@ -317,7 +317,7 @@ extern s32 StageContext_GetFadeMode();
 extern s32 StageContext_SetClearColor(s32);
 extern s32 StageFade_StartFromTransparent(s32);
 extern s32 func_800225C4(s32);
-extern s32 func_80025CBC(s32);
+extern s32 Audio_FadeOutAll(s32);
 extern s32 Game_ReadInputs();
 
 
@@ -369,7 +369,7 @@ s32 func_82100D9C(void *arg0) {
             sp24 = 3;
             temp_v0_2 = *(s32 *)((u8 *)arg0 + 4);
             if ((temp_v0_2 != 8) && (temp_v0_2 != 0)) {
-                func_80025CBC(8);
+                Audio_FadeOutAll(8);
             }
         }
         break;

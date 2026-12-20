@@ -117,21 +117,21 @@ extern u8 D_80090BA4;
 void Audio_SetPreset(s32 preset) ;
 
 extern s8 D_80090B90;
-void func_80025C50(u32 arg0) ;
+void Audio_SetSoundMode(u32 arg0) ;
 
 extern s32 AudioThread_PreNMIInternal(void);
-s32 func_80025C9C(void) ;
+s32 Audio_PreNMI(void) ;
 
 void Audio_DisableCommandQueue(void);
 extern u8 D_80090B9C;
 void func_8002B1A0(void);
 extern void func_80028140(void);
 
-void func_80025CBC(s32 arg0) ;
+void Audio_FadeOutAll(s32 arg0) ;
 
 extern s32 AudioThread_GetEnabledNotesCount(void);
 
-s32 func_80025D44(void) ;
+s32 Audio_GetPlayingNoteCount(void) ;
 
 void func_80025D64(u8 arg0) ;
 
@@ -1219,7 +1219,7 @@ extern void Geo_PrepareShadowChildren(s32);
 
 void Geo_PrepareTranslate(s32 arg0) ;
 
-extern void func_8003E8C8(S1_Vec3f *, S1_Vec3s *, S1_Vec3f *, s32);
+extern void ModelAnim_EvaluateJointTransform(S1_Vec3f *, S1_Vec3s *, S1_Vec3f *, s32);
 extern void MtxF_SetRotationScaleTranslation(MtxF *, S1_Vec3f *, S1_Vec3s *, S1_Vec3f *);
 extern void MtxF_SetRotationAndScaledTranslation(MtxF *, S1_Vec3f *, S1_Vec3s *, S1_Vec3f *);
 extern void GeoRender_PushScale(S1_Vec3f *);
@@ -1233,7 +1233,7 @@ extern void GeoRender_SubmitMaterial(s16, Mtx *);
 extern void GeoRender_SubmitDisplayList(s32, s32);
 void Geo_NodeDisplayListPart(S1_unk_D_86002F34_alt7 *arg0) ;
 
-extern void func_8003E7B0(S1_unk_D_86002F58_004_000_040_raw *, u16, s32);
+extern void ModelAnim_BeginCurveContext(S1_unk_D_86002F58_004_000_040_raw *, u16, s32);
 extern void ModelAnim_BeginEventContext(S1_unk_D_86002F58_004_000_054 *, u16, s32);
 extern void ModelAnim_EndCurveContext(void);
 extern void ModelAnim_EndEventContext(void);
@@ -1250,7 +1250,7 @@ void Geo_NodeScale(S1_unk_D_86002F34_alt9 *arg0) ;
 
 void Geo_NodeDisplayList(S1_unk_func_80011B94 *arg0) ;
 
-extern void func_8003EE20(s32 *, s32, s32);
+extern void ModelAnim_GetEventAtFrame(s32 *, s32, s32);
 extern void GeoRender_SetMaterialTexture(s32, S1_Color_RGBA8_u32, void *, void *, s32);
 void Geo_NodeShadowTexture(void *root) ;
 
@@ -1426,12 +1426,12 @@ s32 ModelAnim_AdvanceCurveFrame(S1_unk_D_86002F58_004_000_040_raw* arg0, u16 arg
 
 extern s32 D_801263E0; void ModelAnim_ResetCurveContext(void) ;
 
-void func_8003E7B0(S1_unk_D_86002F58_004_000_040_raw *arg0, u16 arg1, s32 arg2) ;
+void ModelAnim_BeginCurveContext(S1_unk_D_86002F58_004_000_040_raw *arg0, u16 arg1, s32 arg2) ;
 
 extern s32 D_801263E0; void ModelAnim_EndCurveContext(void) ;
 
 extern S1_unk_D_800ABCC0 D_801263B0[2];
-void func_8003E8C8(S1_Vec3f *arg0, S1_Vec3s *arg1, S1_Vec3f *arg2, s32 arg3) ;
+void ModelAnim_EvaluateJointTransform(S1_Vec3f *arg0, S1_Vec3s *arg1, S1_Vec3f *arg2, s32 arg3) ;
 
 void ModelAnim_ClearTransformChannel(S1_unk_D_86002F58_004_000 *arg0) ;
 
@@ -1469,7 +1469,7 @@ void ModelAnim_BeginEventContext(S1_unk_D_86002F58_004_000_054 *state, u16 rende
 
 extern s32 D_80126410; void ModelAnim_EndEventContext(void) ;
 
-void func_8003EE20(s32 *arg0, s32 arg1, s32 arg2) ;
+void ModelAnim_GetEventAtFrame(s32 *arg0, s32 arg1, s32 arg2) ;
 
 void ModelAnim_ClearEventTrack(S1_unk_D_86002F58_004_000 *arg0) ;
 
@@ -1479,7 +1479,7 @@ void ModelAnim_SetEventFrame(S1_unk_D_86002F58_004_000 *arg0, s16 value) ;
 
 void func_8003EF60(S1_unk_D_86002F58_004_000 *arg0) ;
 
-void func_8003EF70(S1_unk_D_86002F58_004_000 *arg0) ;
+void ModelAnim_ResumeEventTrack(S1_unk_D_86002F58_004_000 *arg0) ;
 
 s32 ModelAnim_IsEventFrame(S1_unk_D_86002F58_004_000 *arg0, s16 value) ;
 

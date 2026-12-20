@@ -115,7 +115,7 @@ void func_88B00288(Func88B00288Rect *arg0, Func88B00288Rect *arg1, s32 arg2) {
 }
 
 /* mkdraft:func_88B003B0 begin */
-extern s32 func_80025D44(s32, s32);
+extern s32 Audio_GetPlayingNoteCount(s32, s32);
 extern void func_80021ED8(s32);
 
 // Clock view of D_88B05F60 + 0x1C used by func_88B003B0. unkC accumulates the frames
@@ -134,7 +134,7 @@ void func_88B003B0(s32 arg0) {
     state = (Func88B003B0State *)((u8 *)D_88B05F60 + 0x1C);
     // The frame counter at D_800CDA34 + 0x20 has no symbol of its own.
     now = *(u32 *)((u8 *)&D_800CDA34 + 0x20);
-    ret = func_80025D44(arg0, now);
+    ret = Audio_GetPlayingNoteCount(arg0, now);
 
     // Each arm adds the frames elapsed since the stored unk8 timestamp. now is read
     // as monotonic, so the second arm covers a stored timestamp newer than now.
@@ -151,7 +151,7 @@ void func_88B003B0(s32 arg0) {
     // 0x458 == 0x32 marks a countdown that ticks 0x45C down by one each frame and
     // switches 0x458 to 0x44 when it reaches 0. A countdown that has not started
     // (0x45C == -1) is sized from two thirds of a frame period when 0x454 is
-    // nonzero and func_80025D44 returned 0 this frame.
+    // nonzero and Audio_GetPlayingNoteCount returned 0 this frame.
     if (D_88B05F60->unk_458 == 0x32) {
         if (D_88B05F60->unk_454 != 0 && ret == 0 &&
             D_88B05F60->unk_45C == -1) {

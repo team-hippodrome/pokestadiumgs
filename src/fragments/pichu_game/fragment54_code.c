@@ -1828,7 +1828,7 @@ void func_86604370(void) {
         ModelRenderer_ClearDisplayObject(b);
         ModelRenderer_ClearDisplayObject(c);
         for (j = 0; j < 0x5A0; j += 0x168) {
-            func_8003EF70(inner + j);
+            ModelAnim_ResumeEventTrack(inner + j);
         }
         anim += 0x168;
         source += 4;

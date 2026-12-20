@@ -79,7 +79,7 @@ s32 func_81400218(s32 arg0) {
             StageFade_StartFromTransparent(5);
             temp_v1 = temp_v0;
             if (temp_v1 < 0) {
-                func_80025CBC(5);
+                Audio_FadeOutAll(5);
             }
             if (temp_v1 > 0) {
                 D_814077A8 = 1;

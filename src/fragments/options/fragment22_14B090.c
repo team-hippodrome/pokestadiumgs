@@ -213,7 +213,7 @@ void func_82701300(void *arg0, u8 *arg1, s32 arg2) {
             case 0:
                 *(s16 *)((u8 *)entry + 0x20) = arg1[0];
                 if (arg2 != 0) {
-                    func_80025C50((u32)func_80035160(arg1[0]));
+                    Audio_SetSoundMode((u32)func_80035160(arg1[0]));
                 }
                 break;
             case 1:
@@ -451,7 +451,7 @@ void func_82701978(Fragment22Menu *menu) {
         }
         switch ((u16)(menu->unk_04 = func_82700DD0(menu->unk_04))) {
         case 0:
-            func_80025C50(func_80035160(choice->selection));
+            Audio_SetSoundMode(func_80035160(choice->selection));
             func_800226C0(21);
             break;
         case 1:

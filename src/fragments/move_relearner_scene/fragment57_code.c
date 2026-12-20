@@ -3865,8 +3865,8 @@ s32 func_83307C7C(s32 arg0) {
         if (S32(0x4C) > 0) {
             S32(0x4C) += 1;
         }
-        if (S32(0x4C) >= 0x15 && func_80025D44() != 0) {
-            func_80025CBC(2);
+        if (S32(0x4C) >= 0x15 && Audio_GetPlayingNoteCount() != 0) {
+            Audio_FadeOutAll(2);
         }
         if (StageContext_GetFadeMode() == 1) {
             S32(0) = S32(4);
@@ -3879,10 +3879,10 @@ s32 func_83307C7C(s32 arg0) {
         if (S32(0x4C) > 0) {
             S32(0x4C) += 1;
         }
-        if (S32(0x4C) >= 0x15 && func_80025D44() != 0) {
-            func_80025CBC(2);
+        if (S32(0x4C) >= 0x15 && Audio_GetPlayingNoteCount() != 0) {
+            Audio_FadeOutAll(2);
         }
-        if (func_80025D44() == 0) {
+        if (Audio_GetPlayingNoteCount() == 0) {
             if (StageContext_GetFadeMode() == 1) {
                 S32(0x58) = -1;
                 S32(0x3C) = 0;

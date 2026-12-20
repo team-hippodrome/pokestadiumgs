@@ -3070,7 +3070,7 @@ s32 func_8300A2CC(s32 arg0) {
         if (*(s32 *)(((Fragment7WidgetState *) (&D_8300FD00))->unk_38 + 0x10) != 0) {
             if (func_81801388(0xF, 1) != 0) {
                 arg0 = 1;
-                func_80025CBC(3);
+                Audio_FadeOutAll(3);
             }
         } else {
             arg0 = 1;

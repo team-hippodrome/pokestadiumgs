@@ -384,7 +384,7 @@ void func_84112218(u8 *arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_84112218 end */
 
 void func_84112290(u8 *arg0) {
-    func_8003EF70(arg0);
+    ModelAnim_ResumeEventTrack(arg0);
     *(u8 *)(arg0 + 2) = *(u8 *)(arg0 + 2) | 0x20;
     ModelAnim_SetEventTrack(arg0, -1);
     ModelAnim_SetEventFrame(arg0, 0);
@@ -2738,7 +2738,7 @@ void func_8411854C(u8 *arg0) {
         func_841087B8(arg0[0x618], func_8411E164((s32)arg0), (s32)arg0);
         BattleAnim_DispatchActionFeedback(arg0);
         *(u16 *)((u8 *)arg0 + 0x7f4) &= 0xFFFD;
-        func_8003EF70(arg0);
+        ModelAnim_ResumeEventTrack(arg0);
         arg0[2] |= 0x20;
         func_84108A10(arg0);
         *(u16 *)((u8 *)arg0 + 0x7f4) &= 0xFFDF;
@@ -3285,7 +3285,7 @@ void func_84119908(u8 *arg0) {
         func_84111348((s32)arg0, 0);
         func_84108CE8(arg0);
         ((unk_D_84191200 *)arg0)->unk_7F4 &= ~1;
-        func_8003EF70(arg0);
+        ModelAnim_ResumeEventTrack(arg0);
         ((unk_D_84191200 *)arg0)->unk_7F4 &= ~0x40;
         arg0[0x7F6] = 4;
         func_84112564((s32)arg0);
@@ -3318,7 +3318,7 @@ void BattleAnim_UpdateModelEventSequence(u8 *arg0) {
     case 0:
         if (((unk_D_84191200 *)arg0)->unk_7E8 == 20) {
             ((unk_D_84191200 *)arg0)->unk_7F4 &= ~1;
-            func_8003EF70(arg0);
+            ModelAnim_ResumeEventTrack(arg0);
             ((unk_D_84191200 *)arg0)->unk_7F4 &= ~0x40;
             func_84108CE8(arg0);
             if (func_84111C8C(arg0)) {
@@ -3465,7 +3465,7 @@ void func_84119F24(u8 *arg0) {
                         if (*(s16 *)((u8 *)arg0 + 0x7e8) == 0x23) {
                             arg0[0x7F6] = 1;
                             *(u16 *)((u8 *)arg0 + 0x7f4) &= ~2;
-                            func_8003EF70(arg0);
+                            ModelAnim_ResumeEventTrack(arg0);
                             arg0[2] |= 0x20;
                             func_84108CE8(arg0);
                             *(u16 *)((u8 *)arg0 + 0x7f4) &= ~0x20;
@@ -4377,7 +4377,7 @@ void BattleAnim_UpdateCategoryCameraSequence(u8 *arg0) {
                 func_84112464(arg0);
                 break;
             case 35: case 42: case 57:
-                func_8003EF70(arg0);
+                ModelAnim_ResumeEventTrack(arg0);
                 func_84112324(arg0);
                 break;
             }

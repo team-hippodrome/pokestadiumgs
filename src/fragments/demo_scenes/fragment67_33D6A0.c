@@ -702,7 +702,7 @@ void func_82902714(void) {
         func_82901BA8();
         var_s0 += 1;
     } while (var_s0 != 0xA);
-    func_80025CBC(1);
+    Audio_FadeOutAll(1);
 }
 
 /* mkdraft:func_8290277C begin */

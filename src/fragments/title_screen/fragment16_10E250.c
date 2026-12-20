@@ -251,7 +251,7 @@ s32 Fragment16_HandleSelectionInput(void) {
 
 s32 func_82001688(void) {
     s32 result = 0;
-    if (func_80025D44() == 0) {
+    if (Audio_GetPlayingNoteCount() == 0) {
         result = 1;
     } else if (func_8006D268(0x201) != 0 && ((D_80087200->buttonsPressed) & 2) != 0) {
         result = 1;

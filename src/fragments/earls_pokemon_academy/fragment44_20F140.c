@@ -1211,7 +1211,7 @@ label_1:
     case 4:
       if (D_8AF3A194 != 0)
       {
-        if (func_80025D44() == 0)
+        if (Audio_GetPlayingNoteCount() == 0)
         {
           func_80021ED8(7);
           D_8AF3A194 = 0;
@@ -1281,7 +1281,7 @@ label_1:
           }
         }
       }
-      if (((u32) func_80025D44() < 2) && (D_8AF3A142 >= 0xB5))
+      if (((u32) Audio_GetPlayingNoteCount() < 2) && (D_8AF3A142 >= 0xB5))
       {
         func_8AF22608(0xA);
         func_8AC0080C(4);
@@ -1294,7 +1294,7 @@ label_1:
       break;
 
     case 10:
-      if ((D_8AF3A194 != 0) && (func_80025D44() == 0))
+      if ((D_8AF3A194 != 0) && (Audio_GetPlayingNoteCount() == 0))
       {
         func_80021ED8(7);
         D_8AF3A194 = 0;

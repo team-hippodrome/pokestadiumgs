@@ -1173,7 +1173,7 @@ s32 func_8AB0D08C(s32 arg0) {
     case 1:
         *timer += 1;
         TextHighlight_AnimateScales();
-        if ((u32)func_80025D44() < 2U && *timer >= 0x3D) {
+        if ((u32)Audio_GetPlayingNoteCount() < 2U && *timer >= 0x3D) {
             selection = func_80054668(*((u8 *)D_8AB11D0C + 2) - 1);
             *timer = 0x78;
             if (selection < *(s16 *)((u8 *)&D_8AB12CB2 +

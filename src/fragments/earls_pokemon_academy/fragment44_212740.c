@@ -708,10 +708,10 @@ void func_8AF2610C(void) {
 }
 
 extern void func_80021ED8(s32);
-s32 func_80025D44();
+s32 Audio_GetPlayingNoteCount();
 
 void func_8AF26154(void) {
-    if (func_80025D44() == 0) {
+    if (Audio_GetPlayingNoteCount() == 0) {
         (*(u16 *)((u8 *)(D_8AF3A664) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AF3A664) + (2))) | 1);
         func_80021ED8(7);
         D_8AF3A662 = 5;
