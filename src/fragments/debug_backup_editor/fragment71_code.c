@@ -25,8 +25,8 @@ void func_8F300020(void) {
     func_80054210(D_8F300F28);
     Save_GetOptions(D_8F300F30);
     func_8005493C(D_8F300F40);
-    func_80055EF0(D_8F300F48, 0);
-    func_80055EF0(D_8F300F60, 1);
+    Save_GetRoundProgress(D_8F300F48, 0);
+    Save_GetRoundProgress(D_8F300F60, 1);
 }
 void func_8F300020_padding(void) {}
 
@@ -163,7 +163,7 @@ extern void Save_CommitTypedRecord(s32, s32);
 // Bits 0x800/0x400 of the halfword at D_80087200 + 0xC move the cursor D_8F300E10
 // over items 0-13; in the halfword at D_80087200 + 8, bit 1 switches between the two
 // 24-byte records at D_8F300F48, 0x8000 toggles the item under the cursor, and 0x4000
-// passes D_8F300F28-D_8F300F60 to func_80054248 through func_80055F6C and returns 1.
+// passes D_8F300F28-D_8F300F60 to func_80054248 through Save_SetRoundProgress and returns 1.
 s32 func_8F3007B0(void) {
     s32 result = 0;
     u8 *record;
@@ -281,8 +281,8 @@ s32 func_8F3007B0(void) {
         func_80054248(D_8F300F28);
         Save_SetOptions(D_8F300F30);
         func_80054974(D_8F300F40);
-        func_80055F6C(D_8F300F48, 0);
-        func_80055F6C(D_8F300F60, 1);
+        Save_SetRoundProgress(D_8F300F48, 0);
+        Save_SetRoundProgress(D_8F300F60, 1);
         Save_CommitTypedRecord(20, 0);
         result = 1;
     }
@@ -431,7 +431,7 @@ s32 fragment71_main(s32 arg0, s32 arg1) {
     ResourceManager_LoadTextureFile(0x33);
     Font_Init(0xD, 0);
     Asset_LoadToSegment(((u32)&D_1000000 & 0x0F000000) >> 24, &D_446E30, D_447D00, 0);
-    func_80055A34();
+    Save_LoadAllBanks();
     func_8F300020();
     StageContext_Activate(sp24);
     func_8F300CAC();

@@ -442,7 +442,7 @@ void func_8822E290(u8 arg0, LabPCBytePair *arg1, LabPCBytePair *arg2) {
             ((LabPCListChoiceState *)D_88234950)->unk_64 = Util_Malloc(list->count * 4);
             for (i = 0; i < list->count; i++) {
                 ((LabPCListChoiceState *)D_88234950)->unk_64[i] = Util_Malloc(18);
-                func_80053524(i, ((LabPCListChoiceState *)D_88234950)->unk_64[i]);
+                Save_GetBoxName(i, ((LabPCListChoiceState *)D_88234950)->unk_64[i]);
             }
             list->items = ((LabPCListChoiceState *)D_88234950)->unk_64;
         }

@@ -174,7 +174,7 @@ void func_82B004FC(s32 arg0) {
     BgStage_AdvanceFrame();
 }
 
-s32 func_8006A600(u16, s32, s32);
+s32 BattleSetup_GetRulesForRoom(u16, s32, s32);
 s32 func_82B084D4(void);
 
 
@@ -202,7 +202,7 @@ s32 func_82B0052C(void) {
     }
     id = D_82B08530[index];
     if (id != 0x110) {
-        D_82B12448 = func_800718B8(func_8006A600(id, 1, 0));
+        D_82B12448 = func_800718B8(BattleSetup_GetRulesForRoom(id, 1, 0));
     } else {
         D_82B12448 = (u8 *)(D_82B08528 * 0x44 + 0x9A68 + (s32)&D_82B087C0);
     }

@@ -836,8 +836,8 @@ void func_829050C8(void *arg0) {
 /* mkdraft:func_829051AC begin */
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromOpaque(s32);
-extern void func_80055EF0(void *, s32);
-extern void func_80055F6C(void *, s32);
+extern void Save_GetRoundProgress(void *, s32);
+extern void Save_SetRoundProgress(void *, s32);
 extern void Save_CommitTypedRecord(s32, s32);
 extern void Save_FlushDirtyBanks(void);
 extern void func_80021ED8(s32);
@@ -847,9 +847,9 @@ void func_829051AC(void) {
     StageContext_SetClearColor(1);
     StageFade_StartFromOpaque(0x10);
     if (D_82919C14->unk_06 != 0) {
-        func_80055EF0(&D_82919C20, 1);
+        Save_GetRoundProgress(&D_82919C20, 1);
     } else {
-        func_80055EF0(&D_82919C20, 0);
+        Save_GetRoundProgress(&D_82919C20, 0);
     }
     switch (*(u16 *)D_82919C14) {
         case 0:
@@ -904,9 +904,9 @@ void func_829051AC(void) {
             break;
     }
     if (D_82919C14->unk_06 != 0) {
-        func_80055F6C(&D_82919C20, 1);
+        Save_SetRoundProgress(&D_82919C20, 1);
     } else {
-        func_80055F6C(&D_82919C20, 0);
+        Save_SetRoundProgress(&D_82919C20, 0);
     }
     Save_CommitTypedRecord(0x14, 0);
     Save_FlushDirtyBanks();

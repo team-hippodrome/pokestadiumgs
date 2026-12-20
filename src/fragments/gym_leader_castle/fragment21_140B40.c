@@ -435,7 +435,7 @@ void func_82501754(u16 *arg0) {
     if (mask != 0) {
         D_82508FD8[i] |= mask;
         enabled = (*(s16 *)D_82508680 != 0) ? 1 : 0;
-        func_80055F6C(D_82508FCC, enabled);
+        Save_SetRoundProgress(D_82508FCC, enabled);
         Save_CommitTypedRecord(20, 0);
         Save_FlushBank(3);
     }
@@ -843,7 +843,7 @@ void func_82502854(s32 arg0) {
     _bzero(D_82508F68, 0x7C);
     D_82508F72 = -1;
     enabled = (*(s16 *)D_82508680 != 0) ? 1 : 0;
-    func_80055EF0(D_82508FCC, enabled);
+    Save_GetRoundProgress(D_82508FCC, enabled);
 }
 
 s16 func_825028E8(u8 *arg0)

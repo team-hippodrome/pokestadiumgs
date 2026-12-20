@@ -42,7 +42,7 @@ s32 func_88D00020(void) {
         *(s32 *)(D_88A01C64 + 0x110) = 1;
         *(s32 *)(D_88A01C64 + 0x10C) = *(s32 *)(D_88A01C64 + 0x110);
         func_88A01990();
-        func_80052ECC(3);
+        Save_CommitAllBankRecords(3);
         Save_FlushBank(3);
     }
     return ret;

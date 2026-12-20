@@ -180,7 +180,7 @@ void RecordSelection_LoadLevelMatchedParties(u8 *context) {
 }
 
 // Each side's 1,064-byte descriptor starts with its member count and owner bytes.
-extern void func_80055F6C(void *, s32);
+extern void Save_SetRoundProgress(void *, s32);
 extern void Save_CommitTypedRecord(s32, s32);
 extern s32 Save_FlushBank(s32);
 extern void func_84302148(void *, u8, s32);
@@ -223,7 +223,7 @@ void RecordSelection_InitializePartyRecords(u8 *context, s32 enabled, s32 suppre
                     if (history_index >= 0 && history_index < 4) {
                         if (D_826163A0[history_index + 16] < 250) {
                             D_826163A0[history_index + 16]++;
-                            func_80055F6C(D_826163A0, D_82615344);
+                            Save_SetRoundProgress(D_826163A0, D_82615344);
                             Save_CommitTypedRecord(20, 0);
                             Save_FlushBank(3);
                             state = *(u8 **)context;
@@ -580,7 +580,7 @@ extern void func_80041E2C(void);
 extern PokeIconList44300Extern *func_800437B4(void *, s32, s32, s32);
 extern u8 *func_8004BA70(s32);
 extern s32 func_8004C4B0(s32);
-extern void func_80055EF0(void *, s32);
+extern void Save_GetRoundProgress(void *, s32);
 extern s32 func_82610C84(s32, s32);
 
 
@@ -624,7 +624,7 @@ void func_826020C0(u8 *context)
   {
     D_82615344 = 0;
   }
-  func_80055EF0(D_826163A0, D_82615344);
+  Save_GetRoundProgress(D_826163A0, D_82615344);
   switch ((*((u16 *) (state + 8))) & 0xFF00)
   {
     case 0x400:
@@ -1148,7 +1148,7 @@ s32 func_82602FE8(void *arg0) {
 extern PokeIconList44300 *func_800437B4(void *, s32, s32, s32);
 extern u8 *func_8004BA70(s32);
 extern s32 func_8004C4B0(s32);
-extern void func_80055EF0(void *, s32);
+extern void Save_GetRoundProgress(void *, s32);
 extern s32 func_826058CC(s32);
 extern s32 func_82610C84(s32, s32);
 extern Func82615340StateX *D_82615370;
@@ -1182,7 +1182,7 @@ void RecordSelection_InitializeDisplayContext(u8 *context) {
     D_82615370 = (Func82615340StateX *)context;
     if (((s8 *)state)[15] != 0) D_82615374 = 1;
     else D_82615374 = 0;
-    func_80055EF0(&D_826163C0, D_82615374);
+    Save_GetRoundProgress(&D_826163C0, D_82615374);
 
     // Select the active row and preserve the entry mode for the final history update.
     switch (mode) {
@@ -1298,7 +1298,7 @@ void func_82603684(void) {
     BgStage_AdvanceFrame();
 }
 
-extern s32 func_8006CBB8(s32);
+extern s32 BattleSetup_GetCastleRegion(s32);
 extern s32 func_8006CBA0(s32, s32);
 extern u16 func_80056024(s32);
 void func_826036DC(void *arg0) {
@@ -1309,10 +1309,10 @@ void func_826036DC(void *arg0) {
 
     temp_a0 = *(s16 *)((u8 *)arg0 + 0xA);
     sp24 = temp_a0;
-    func_8006CBB8(temp_a0);
+    BattleSetup_GetCastleRegion(temp_a0);
     if (func_8006CBA0(*(s16 *)((u8 *)arg0 + 0x88), *(s16 *)((u8 *)arg0 + 0x8A)) != 0) {
         sp1E = func_80056024(sp24);
-        temp_v0 = func_8006CBB8(sp24);
+        temp_v0 = BattleSetup_GetCastleRegion(sp24);
         switch (temp_v0) {
         case 0:
             (*(u16 *)((u8 *)&D_826163C0 + 0x0)) |= sp1E;
@@ -1325,16 +1325,16 @@ void func_826036DC(void *arg0) {
             break;
         }
         if (sp1E != 0) {
-            func_80055F6C((s32 *)&D_826163C0, D_82615374);
+            Save_SetRoundProgress((s32 *)&D_826163C0, D_82615374);
         }
     }
 }
 
 void func_826037BC(void *arg0) {
-    func_8006CBB8(*(s16 *)((u8 *)(arg0) + (0xA)));
+    BattleSetup_GetCastleRegion(*(s16 *)((u8 *)(arg0) + (0xA)));
     if (func_8006CBA0(*(s16 *)((u8 *)(arg0) + (0x88)), *(s16 *)((u8 *)(arg0) + (0x8A))) != 0) {
         (*(s8 *)((u8 *)(&D_826163C0) + (0xA))) = 1;
-        func_80055F6C(&D_826163C0, D_82615374);
+        Save_SetRoundProgress(&D_826163C0, D_82615374);
     }
 }
 

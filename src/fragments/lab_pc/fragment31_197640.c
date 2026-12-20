@@ -1162,7 +1162,7 @@ extern void *Text_GetString(s32, void *);
 extern void ResourceManager_LoadTextureFile(s32);
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern u16 func_800532C4(s32);
-extern void func_80053524(s32, void *);
+extern void Save_GetBoxName(s32, void *);
 extern u16 func_8005CB38(s8, s32);
 extern void func_8005EE88(s8, u32, void *);
 extern void func_88002AA8(u8 *, s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *);
@@ -1202,7 +1202,7 @@ void func_88227224(void) {
     }
     for (var_s1 = 0; var_s1 < (u16) M2C_FIELD(D_88234870, u16 *, 0x28); var_s1++) {
         *(void **)(*(u8 **)(D_88234870 + 0x7C) + var_s1 * 4) = Util_Malloc(0x12U);
-        func_80053524(var_s1, *(void **)(*(u8 **)(D_88234870 + 0x7C) + var_s1 * 4));
+        Save_GetBoxName(var_s1, *(void **)(*(u8 **)(D_88234870 + 0x7C) + var_s1 * 4));
     }
     M2C_FIELD(D_88234870, s32 *, 0x14) = (s32) M2C_FIELD(D_88234870, s32 *, 0x78);
     M2C_FIELD(D_88234870, u8 **, 0x24) = (u8 *) M2C_FIELD(D_88234870, u8 **, 0x7C);
@@ -1528,7 +1528,7 @@ void func_88228390(void) {
             *(void **)((u8 *)D_88234880 + 0x3C) = Util_Malloc(list->count * 4);
             for (j = 0; j < list->count; j++) {
                 (*(void ***)((u8 *)D_88234880 + 0x3C))[j] = Util_Malloc(0x12);
-                func_80053524(j, (*(void ***)((u8 *)D_88234880 + 0x3C))[j]);
+                Save_GetBoxName(j, (*(void ***)((u8 *)D_88234880 + 0x3C))[j]);
             }
             list->entries = *(void **)((u8 *)D_88234880 + 0x3C);
         }

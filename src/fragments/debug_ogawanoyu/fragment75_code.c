@@ -59,7 +59,7 @@ void func_8FA00020(s16 x, s16 y, s16 w, s16 h) {
 }
 
 /* mkdraft:func_8FA00380 begin */
-u8 func_8005453C(s32);
+u8 Save_GetAcademyClassMedal(s32);
 u8 func_80054794();
 s32 func_800547F4(u8);
 
@@ -76,15 +76,15 @@ void func_8FA00380(void) {
     u8 sp1F;
     u8 temp_v0;
 
-    sp27 = func_8005453C(0);
-    sp26 = func_8005453C(1);
-    sp25 = func_8005453C(2);
-    sp24 = func_8005453C(3);
-    sp23 = func_8005453C(4);
-    sp22 = func_8005453C(5);
-    sp21 = func_8005453C(6);
-    sp20 = func_8005453C(7);
-    sp1F = func_8005453C(8);
+    sp27 = Save_GetAcademyClassMedal(0);
+    sp26 = Save_GetAcademyClassMedal(1);
+    sp25 = Save_GetAcademyClassMedal(2);
+    sp24 = Save_GetAcademyClassMedal(3);
+    sp23 = Save_GetAcademyClassMedal(4);
+    sp22 = Save_GetAcademyClassMedal(5);
+    sp21 = Save_GetAcademyClassMedal(6);
+    sp20 = Save_GetAcademyClassMedal(7);
+    sp1F = Save_GetAcademyClassMedal(8);
     temp_v0 = func_80054794();
     D_8FA01990 = temp_v0;
     if ((sp24 == 1) && (sp27 == 1) && (sp21 == 1)) {
@@ -249,7 +249,7 @@ void func_8FA00AC0(void) {
 }
 
 extern s32 func_80054410(s32);
-extern u8 func_8005453C(s32);
+extern u8 Save_GetAcademyClassMedal(s32);
 extern u8 Save_GetOptionsField01(void);
 void func_8FA00AC8(void) {
     s32 pad; // FAKE
@@ -272,7 +272,7 @@ void func_8FA00AC8(void) {
             p++;
         }
         for (i = 0, p = b4C; i < 9; i++) {
-            *p = func_8005453C(i);
+            *p = Save_GetAcademyClassMedal(i);
             p++;
         }
     }
@@ -402,7 +402,7 @@ void func_8FA00F4C(void)
 }
 /* mkdraft:func_8FA00F4C end */
 
-u8 func_800542B0(s32);
+u8 Save_GetAcademyEntry(s32);
 extern void func_800542E4(s16, s32);
 void func_8FA010B0(s16 arg0, s16 arg1, u8 arg2) {
     s32 temp_a0;
@@ -410,7 +410,7 @@ void func_8FA010B0(s16 arg0, s16 arg1, u8 arg2) {
     s32 var_a1;
 
     temp_v1 = (1 << arg0) & 0xFF;
-    temp_a0 = func_800542B0(arg1) & ~temp_v1;
+    temp_a0 = Save_GetAcademyEntry(arg1) & ~temp_v1;
     var_a1 = temp_a0 & 0xFF;
     if (arg2 != 0) {
         var_a1 = (temp_a0 | temp_v1) & 0xFF;
@@ -419,11 +419,11 @@ void func_8FA010B0(s16 arg0, s16 arg1, u8 arg2) {
 }
 
 /* mkdraft:func_8FA01110 begin */
-extern u8 func_800542B0(s32);
-extern s32 func_800545B4(s32, u8);
+extern u8 Save_GetAcademyEntry(s32);
+extern s32 Save_SetAcademyClassMedal(s32, u8);
 
 // Store 1 in saved-block byte 6 + arg0 when bit arg0 of every progress byte
-// returned by func_800542B0(i) is set, otherwise store 0. Mode 0 covers 20
+// returned by Save_GetAcademyEntry(i) is set, otherwise store 0. Mode 0 covers 20
 // progress bytes; modes 1 and 2 cover 11.
 //!bug: an arg0 outside 0..2 uses the uninitialized count.
 //@src/517E0.c
@@ -441,19 +441,19 @@ void func_8FA01110(s16 arg0) {
     }
     all = 1;
     for (i = 0; i < count; i++) {
-        all &= (u8)((func_800542B0(i) >> arg0) & 1);
+        all &= (u8)((Save_GetAcademyEntry(i) >> arg0) & 1);
     }
     if (all == 1) {
         switch (arg0) {
-        case 0: func_800545B4(6, 1); break;
-        case 1: func_800545B4(7, 1); break;
-        case 2: func_800545B4(8, 1); break;
+        case 0: Save_SetAcademyClassMedal(6, 1); break;
+        case 1: Save_SetAcademyClassMedal(7, 1); break;
+        case 2: Save_SetAcademyClassMedal(8, 1); break;
         }
     } else {
         switch (arg0) {
-        case 0: func_800545B4(6, 0); break;
-        case 1: func_800545B4(7, 0); break;
-        case 2: func_800545B4(8, 0); break;
+        case 0: Save_SetAcademyClassMedal(6, 0); break;
+        case 1: Save_SetAcademyClassMedal(7, 0); break;
+        case 2: Save_SetAcademyClassMedal(8, 0); break;
         }
     }
 }
@@ -463,8 +463,8 @@ void func_8FA01110(s16 arg0) {
 extern u8 Save_GetOptionsField01(void);
 extern s32 Save_SetOptionsField01(u8 arg0);
 extern s32 func_80054488(s32 arg0, u8 arg1);
-extern u8 func_8005453C(s32 arg0);
-extern s32 func_800545B4(s32 arg0, u8 arg1);
+extern u8 Save_GetAcademyClassMedal(s32 arg0);
+extern s32 Save_SetAcademyClassMedal(s32 arg0, u8 arg1);
 extern void func_8FA01110(s16 arg0);
 
 
@@ -515,9 +515,9 @@ s32 func_8FA0125C(void) {
                 func_80054488(i, (D_8FA02050[0] >> i) & 1);
             }
             if (D_8FA02050[0] == 0x7F) {
-                func_800545B4(0, 1);
+                Save_SetAcademyClassMedal(0, 1);
             } else {
-                func_800545B4(0, 0);
+                Save_SetAcademyClassMedal(0, 0);
             }
             func_8FA00380();
             break;
@@ -530,9 +530,9 @@ s32 func_8FA0125C(void) {
                 func_80054488(i + 7, (D_8FA02050[1] >> i) & 1);
             }
             if (D_8FA02050[1] == 0x1F) {
-                func_800545B4(1, 1);
+                Save_SetAcademyClassMedal(1, 1);
             } else {
-                func_800545B4(1, 0);
+                Save_SetAcademyClassMedal(1, 0);
             }
             func_8FA00380();
             break;
@@ -545,18 +545,18 @@ s32 func_8FA0125C(void) {
                 func_80054488(i + 12, (D_8FA02050[2] >> i) & 1);
             }
             if (D_8FA02050[2] == 0xF) {
-                func_800545B4(2, 1);
+                Save_SetAcademyClassMedal(2, 1);
             } else {
-                func_800545B4(2, 0);
+                Save_SetAcademyClassMedal(2, 0);
             }
             func_8FA00380();
             break;
         case 4:
             break;
         case 5:
-            flag1 = func_8005453C(3);
-            flag2 = func_8005453C(4);
-            flag3 = func_8005453C(5);
+            flag1 = Save_GetAcademyClassMedal(3);
+            flag2 = Save_GetAcademyClassMedal(4);
+            flag3 = Save_GetAcademyClassMedal(5);
             if (flag1 == 0 && flag2 == 0 && flag3 == 0) {
                 flag1 = 1;
             } else if (flag1 == 1 && flag2 == 0 && flag3 == 0) {
@@ -568,9 +568,9 @@ s32 func_8FA0125C(void) {
                 flag2 = 0;
                 flag3 = 0;
             }
-            func_800545B4(3, flag1);
-            func_800545B4(4, flag2);
-            func_800545B4(5, flag3);
+            Save_SetAcademyClassMedal(3, flag1);
+            Save_SetAcademyClassMedal(4, flag2);
+            Save_SetAcademyClassMedal(5, flag3);
             func_8FA00380();
             break;
         case 6:

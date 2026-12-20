@@ -5008,7 +5008,7 @@ void BattleAnim_Dispatch_247(s32 arg0) {
 #endif
 
 s32 func_8006A3E0();                                /* extern */
-s32 func_8006AC70();                                /* extern */
+s32 BattleSetup_GetBattleIndex();                                /* extern */
 void BattleAnim_LoadCameraTrackResource(u8);                         /* extern */
 
 void func_8411D65C(void) {
@@ -5021,7 +5021,7 @@ void func_8411D65C(void) {
             BattleAnim_LoadCameraTrackResource(5);
             return;
         }
-        if (func_8006AC70() == 0) {
+        if (BattleSetup_GetBattleIndex() == 0) {
             BattleAnim_LoadCameraTrackResource(5);
             return;
         }

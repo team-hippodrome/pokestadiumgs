@@ -265,7 +265,7 @@ void func_88204080(void *arg0) {
         do {
             *(void **)((u8 *)D_88234670[1] + (var_s1 * 4)) =
                 mem_pool_alloc(arg0, 18);
-            func_80053524(var_s1, *(void **)((u8 *)D_88234670[1] + (var_s1 * 4)));
+            Save_GetBoxName(var_s1, *(void **)((u8 *)D_88234670[1] + (var_s1 * 4)));
             var_s1++;
         } while (var_s1 != var_s6);
     }

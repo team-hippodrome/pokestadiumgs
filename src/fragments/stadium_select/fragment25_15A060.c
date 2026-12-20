@@ -116,7 +116,7 @@ s32 func_82100514(s32 arg0, s16 *arg1, u8 *arg2) {
 }
 
 extern void Save_GetOptions(void *);
-extern void func_80055EF0(void *, s32);
+extern void Save_GetRoundProgress(void *, s32);
 extern void func_80054210(void *);
 // Loads the options from the save data.
 void func_82100658(void *arg0) {
@@ -124,7 +124,7 @@ void func_82100658(void *arg0) {
     Save_GetOptions((u8 *)arg0 + 0x20);
     if ((*(u16 *)((u8 *)arg0 + 0x22) & 1) != 0) flag = 1;
     else flag = 0;
-    func_80055EF0((u8 *)arg0 + 8, flag);
+    Save_GetRoundProgress((u8 *)arg0 + 8, flag);
     func_80054210(arg0);
 }
 
@@ -216,7 +216,7 @@ void func_82100A40(void *arg0) {
     if (_bcmp((u8 *)arg0 + 0x70, (u8 *)arg0 + 0x40, 0x30) != 0) {
         s32 flag = ((State *)arg0)->unk_28 ? 1 : 0;
 
-        func_80055F6C((u8 *)arg0 + 0x78, flag);
+        Save_SetRoundProgress((u8 *)arg0 + 0x78, flag);
         func_80054248((u8 *)arg0 + 0x70);
         Save_CommitTypedRecord(20, 0);
         Save_FlushDirtyBanks();

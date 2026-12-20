@@ -120,13 +120,13 @@ s32 func_8AC00270(s32 arg0, u8 *arg1)
   return 0;
 }
 
-extern u8 func_800542B0(s32);
+extern u8 Save_GetAcademyEntry(s32);
 void func_8AC002D8(s16 arg0, s16 arg1, u8 arg2)
 {
   s32 temp_a2;
   s32 temp_v1;
   temp_v1 = 1 << arg0;
-  temp_a2 = ((func_800542B0(arg1) & 0xFFFF) & (~temp_v1)) & 0xFF;
+  temp_a2 = ((Save_GetAcademyEntry(arg1) & 0xFFFF) & (~temp_v1)) & 0xFF;
   if (arg2 != 0)
   {
     func_800542E4(arg1, (temp_v1 | temp_a2) & 0xFF, temp_a2);
@@ -134,11 +134,11 @@ void func_8AC002D8(s16 arg0, s16 arg1, u8 arg2)
 }
 
 s32 func_8AC00334(s16 arg0, s16 arg1) {
-    return (func_800542B0((s32) arg1) >> arg0) & 1 & 0xFF;
+    return (Save_GetAcademyEntry((s32) arg1) >> arg0) & 1 & 0xFF;
 }
 
-extern u8 func_8005453C(s32);
-extern s32 func_800545B4(s32, u8);
+extern u8 Save_GetAcademyClassMedal(s32);
+extern s32 Save_SetAcademyClassMedal(s32, u8);
 extern void Save_CommitTypedRecord(s32, s32);
 extern s32 Save_FlushBank(s32);
 s32 Fragment43_TryGrantCompletionReward(s16 arg0) {
@@ -155,21 +155,21 @@ s32 Fragment43_TryGrantCompletionReward(s16 arg0) {
     }
     all = 1;
     for (i = 0; i < count; i++) {
-        all &= (u8)((func_800542B0(i) >> mode) & 1);
+        all &= (u8)((Save_GetAcademyEntry(i) >> mode) & 1);
     }
     if (all == 0) {
         return 0;
     }
     switch (mode) {
-    case 0: flag = func_8005453C(6); break;
-    case 1: flag = func_8005453C(7); break;
-    case 2: flag = func_8005453C(8); break;
+    case 0: flag = Save_GetAcademyClassMedal(6); break;
+    case 1: flag = Save_GetAcademyClassMedal(7); break;
+    case 2: flag = Save_GetAcademyClassMedal(8); break;
     }
     if (flag == 0) {
     switch (mode) {
-    case 0: func_800545B4(6, 1); break;
-    case 1: func_800545B4(7, 1); break;
-    case 2: func_800545B4(8, 1); break;
+    case 0: Save_SetAcademyClassMedal(6, 1); break;
+    case 1: Save_SetAcademyClassMedal(7, 1); break;
+    case 2: Save_SetAcademyClassMedal(8, 1); break;
     }
     Save_CommitTypedRecord(19, 0);
     Save_FlushBank(3);
@@ -178,22 +178,22 @@ s32 Fragment43_TryGrantCompletionReward(s16 arg0) {
     return 0;
 }
 
-extern u8 func_8005453C(s32);
+extern u8 Save_GetAcademyClassMedal(s32);
 s32 func_8AC004E0(s16 arg0) {
     s32 result = 0;
     switch (arg0) {
     case 0:
-        if ((func_8005453C(0) == 1) && (func_8005453C(3) == 1) && (func_8005453C(6) == 1)) {
+        if ((Save_GetAcademyClassMedal(0) == 1) && (Save_GetAcademyClassMedal(3) == 1) && (Save_GetAcademyClassMedal(6) == 1)) {
             result = 1;
         }
         break;
     case 1:
-        if ((func_8005453C(1) == 1) && (func_8005453C(4) == 1) && (func_8005453C(7) == 1)) {
+        if ((Save_GetAcademyClassMedal(1) == 1) && (Save_GetAcademyClassMedal(4) == 1) && (Save_GetAcademyClassMedal(7) == 1)) {
             result = 1;
         }
         break;
     case 2:
-        if ((func_8005453C(2) == 1) && (func_8005453C(5) == 1) && (func_8005453C(8) == 1)) {
+        if ((Save_GetAcademyClassMedal(2) == 1) && (Save_GetAcademyClassMedal(5) == 1) && (Save_GetAcademyClassMedal(8) == 1)) {
             result = 1;
         }
         break;

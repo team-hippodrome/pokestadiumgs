@@ -55,7 +55,7 @@ void func_8160A384(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     buffer[0x178] = (u8)arg3;
     func_80055B14(buffer, arg2);
-    func_800535D4(0x10, arg2, (u8 *)arg0 + 0x11, (u8 *)arg0 + 0x11,
+    Save_SetEntryTrainerInfo(0x10, arg2, (u8 *)arg0 + 0x11, (u8 *)arg0 + 0x11,
                   *(u16 *)((u8 *)arg0 + 0x4D90));
     Save_CommitTypedRecord(0x10, arg2);
 }
@@ -74,8 +74,8 @@ s32 func_8160A438(u8 *arg0, s32 arg1, s32 arg2) {
     _bzero(buffer, 0x180);
     func_80055A74(arg1);
     func_80055A9C(buffer, arg2);
-    *(u16 *)(arg0 + 0x4D90) = func_800533A4(0x10, arg2);
-    func_80053440(0x10, arg2, arg0 + 0x11);
+    *(u16 *)(arg0 + 0x4D90) = Save_GetEntryTrainerId(0x10, arg2);
+    Save_GetEntryTrainerName(0x10, arg2, arg0 + 0x11);
     zero_dst = arg0;
     src = arg0 + 0x20;
     arg0 = buffer + 0x178;
@@ -190,7 +190,7 @@ s32 func_8160A844(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     func_80055A74(arg2);
     func_80055A9C(buffer, arg3);
-    func_80053440(0x10, arg3, arg1);
+    Save_GetEntryTrainerName(0x10, arg3, arg1);
     src = arg0;
     zero_dst = arg0;
     arg0 = buffer + 0x178;

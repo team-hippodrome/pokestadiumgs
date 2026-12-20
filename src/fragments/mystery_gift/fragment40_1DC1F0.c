@@ -1034,7 +1034,7 @@ extern void ResourceManager_LoadTextureFile(s32);
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern s32 ResourceManager_LoadImage(s32);
 extern s32 Item_GetName(s32);
-extern s32 func_800562B8(s32);
+extern s32 Save_IsRivalBeaten(s32);
 extern s32 func_88B04ADC(u16);
 extern s32 func_88B04C38(u16);
 extern void *Util_Malloc(s32);
@@ -1143,7 +1143,7 @@ void func_88B03B78(s32 arg0)
   D_88B05F60->unk_46D = 0;
   D_88B05F60->unk_46E = 0;
   D_88B05F60->unk_46F = -1;
-  D_88B05F64 = func_800562B8(0);
+  D_88B05F64 = Save_IsRivalBeaten(0);
   D_88B05F68 = 0;
   D_88B05F6C = 0xAD;
   D_88B05F6E = 0xAD;
