@@ -117,8 +117,8 @@ void SceneMotion_CreateThreeModels(void) {
         result = func_87F025B8((u8 *)D_8620E198 + 466332, 0);
         if (result != 0) {
             model = (u8 *)result + 36;
-            func_8003F1DC(model);
-            func_8003F114(model, 0, -1, *(s32 *)((u8 *)D_8620E198 + 320 + i * 4));
+            ModelRenderer_ClearDisplayObject(model);
+            Model_InitDisplayObject(model, 0, -1, *(s32 *)((u8 *)D_8620E198 + 320 + i * 4));
         }
     }
 }
@@ -446,8 +446,8 @@ s32 func_8620157C(s32 arg0) {
     result = func_87F025B8((u8 *)D_8620E198 + 0xED88, (void *)func_8620148C);
     if (result != NULL) {
         ptr = (u8 *)result + 0x24;
-        func_8003F1DC(ptr);
-        func_8003F114(ptr, 0, -1, *(s32 *)((u8 *)D_8620E198 + 0x13C));
+        ModelRenderer_ClearDisplayObject(ptr);
+        Model_InitDisplayObject(ptr, 0, -1, *(s32 *)((u8 *)D_8620E198 + 0x13C));
         scale = *(f32 *)((u8 *)arg0 + 0x34) * (*(f32 *)((u8 *)D_8620E198 + 0x64) * 0.75f);
         *(f32 *)((u8 *)result + 0x5C) = scale;
         *(f32 *)((u8 *)result + 0x58) = scale;
@@ -738,8 +738,8 @@ void func_86201E70(s32 arg0) {
             *(s32 *)(child + 0x30) = arg0;
             *(f32 *)(child + 0x48) = 0.0f;
             *(Vec3f *)(child + 0x3C) = *(Vec3f *)((u8 *)data + 0x48);
-            func_8003F1DC((u8 *)data + 0x24);
-            func_8003F114((u8 *)data + 0x24, 0, -1, value);
+            ModelRenderer_ClearDisplayObject((u8 *)data + 0x24);
+            Model_InitDisplayObject((u8 *)data + 0x24, 0, -1, value);
             *(u8 *)((u8 *)data + 0x26) |= 0x10;
         }
     }

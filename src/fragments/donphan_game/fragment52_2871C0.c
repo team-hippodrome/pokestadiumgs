@@ -120,8 +120,8 @@ void func_8640912C(void *arg0, s32 arg1) {
         if (object != NULL) {
             base = object + 0x24;
             GeoNode_SetCallback(base, (void *)func_86408D00, *(void **)(object + 0x38));
-            func_8003F1DC(base);
-            func_8003F114(base, 0, -1, *(s32 *)((u8 *)arg0 + 0x1364));
+            ModelRenderer_ClearDisplayObject(base);
+            Model_InitDisplayObject(base, 0, -1, *(s32 *)((u8 *)arg0 + 0x1364));
             child = *(u8 **)(object + 0x38);
             *(s32 *)(object + 0xC4) = -0x100;
             *(u8 *)(object + 0x26) |= 0x10;

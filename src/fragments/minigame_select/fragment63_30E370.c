@@ -111,8 +111,8 @@ void func_87E0AC8C(u8 *arg0) {
     parent = *(u8 **)(arg0 + 0x34);
     obj = func_87F0AEC0(arg0 + 0x1C, func_87E0AA8C, 0x0F000000, 0xD0, 0x56, (s32)func_87E0B2CC, (s32)parent);
     if (obj != NULL) {
-        func_8003F1DC(obj + 0x24);
-        func_8003F114(obj + 0x24, 0, -1, *(s32 *)(arg0 + 0x18));
+        ModelRenderer_ClearDisplayObject(obj + 0x24);
+        Model_InitDisplayObject(obj + 0x24, 0, -1, *(s32 *)(arg0 + 0x18));
         *(f32 *)(obj + 0x48) = D_87E1A234[0];
         *(f32 *)(obj + 0x4C) = D_87E1A234[1];
         *(s16 *)(obj + 0x42) = -0x4000;

@@ -30,7 +30,7 @@ static Fragment22PreviewState sPreviewState;
 void func_82700020(void *arg0) {
     Fragment22PreviewState *state = &sPreviewState;
 
-    func_8003F018((s32)&D_82703360);
+    ModelRenderer_AttachDisplayObject((s32)&D_82703360);
     state->unk_04 = 0;
     state->unk_06 = 0;
     state->data = arg0;
@@ -38,7 +38,7 @@ void func_82700020(void *arg0) {
     state->unk_0A = 0;
     state->unk_0E = 320;
     state->unk_10 = 240;
-    func_8003F114((u8 *)&D_82703360, 0, -1, state->data);
+    Model_InitDisplayObject((u8 *)&D_82703360, 0, -1, state->data);
 }
 
 /* mkdraft:func_827000B8 begin */

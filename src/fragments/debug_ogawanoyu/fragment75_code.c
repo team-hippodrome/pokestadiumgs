@@ -223,7 +223,7 @@ void func_8FA00724(void) {
     for (i = 0; i < 2; i++) {
         D_8FA02010 = (s32)&D_8FA01D40[i];
         D_8FA02034 = D_8FA01950[i];
-        func_8003F018((void *)D_8FA02010);
+        ModelRenderer_AttachDisplayObject((void *)D_8FA02010);
         *(f32 *)(D_8FA02010 + 0x24) = (i - 1) * 50.0f;
         *(f32 *)(D_8FA02010 + 0x28) = 0.0f;
         *(f32 *)(D_8FA02010 + 0x2C) = 0.0f;
@@ -233,8 +233,8 @@ void func_8FA00724(void) {
         D_8FA02038 = 0;
         // Reading D_8FA02038 back raises its uopt priority so its address gets s3.
         D_8FA0203C = D_8FA02038;
-        func_8003F1DC(D_8FA02010);
-        func_8003F114(D_8FA02010, 0, D_8FA02034, **(s32 **)(*(s32 *)(D_8FA02014 + 0x38) + 8));
+        ModelRenderer_ClearDisplayObject(D_8FA02010);
+        Model_InitDisplayObject(D_8FA02010, 0, D_8FA02034, **(s32 **)(*(s32 *)(D_8FA02014 + 0x38) + 8));
         func_8003F2C4(D_8FA02014, D_8FA02010, D_8FA02038);
         func_8003F3BC(D_8FA02010, 0);
     }

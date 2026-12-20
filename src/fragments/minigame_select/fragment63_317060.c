@@ -102,8 +102,8 @@ void func_87E13924(void *arg0, s32 arg1) {
 }
 
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(void *, s32, s32, s32);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void Model_InitDisplayObject(void *, s32, s32, s32);
 void *func_87E13C94(u8 *arg0) {
     u8 *obj;
     s32 *node;
@@ -111,8 +111,8 @@ void *func_87E13C94(u8 *arg0) {
     obj = func_87F025B8(arg0 + 4, func_87E1374C);
     if (obj != NULL) {
         node = (s32 *)(obj + 0x24);
-        func_8003F1DC(node);
-        func_8003F114(node, 0, -1, *(s32 *)(arg0 + 0x54));
+        ModelRenderer_ClearDisplayObject(node);
+        Model_InitDisplayObject(node, 0, -1, *(s32 *)(arg0 + 0x54));
         node = *(s32 **)(obj + 0x38);
         obj[0x25] &= 0xFFFE;
         node[0] = 0;
@@ -160,8 +160,8 @@ void func_87E13E04(void) {
 
 /* mkdraft:func_87E13F84 begin */
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(void *, s32, s32, s32);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void Model_InitDisplayObject(void *, s32, s32, s32);
 
 // Throws 32 streamers in random colours (D_87E1ADA8) from above the screen.
 void func_87E13F84(s32 arg0, s32 arg1) {
@@ -173,8 +173,8 @@ void func_87E13F84(s32 arg0, s32 arg1) {
     for (i = 0; i < 0x20; i++) {
         item = func_87F025B8((u8 *)arg0 + 4, func_87E13E04);
         if (item != NULL) {
-            func_8003F1DC(item + 0x24);
-            func_8003F114(item + 0x24, 0, -1, *(s32 *)((u8 *)arg0 + 0x58));
+            ModelRenderer_ClearDisplayObject(item + 0x24);
+            Model_InitDisplayObject(item + 0x24, 0, -1, *(s32 *)((u8 *)arg0 + 0x58));
             *(s32 *)(item + 0xC) |= arg1;
             *(s32 *)(item + 0x1C) = Math_NextLcg() & 0xFFFF;
             *(s32 *)(item + 0x60) = D_87E1ADA8[i % 6];
@@ -254,13 +254,13 @@ void func_87E14458(void) {
     func_87E13924(D_87F119DC, (*(s32 *)((u8 *)(D_87F119DC) + (0x20))));
 }
 
-extern ColorAdjustment func_8003F5AC(u8 *);
+extern ColorAdjustment Model_ComputeNicknameColorVariant(u8 *);
 extern void func_80041FA0(u8 *, u16, ColorAdjustment);
 extern s32 PokeIcon_RequestFrameLoadWithVariant(u8 *, u16, ColorAdjustment, s32);
 extern void PokeIcon_WaitFrameLoad(u8 *);
 extern void func_8003F2C4(u8 *, u8 *, s32);
 extern void func_8003F3BC(void *, s32);
-extern void func_8003F114(void *, s32, s32, s32);
+extern void Model_InitDisplayObject(void *, s32, s32, s32);
 void func_87E14480(u8 *resource, Fragment63MonSlot *slot, u8 *model, s32 arg3, s32 arg4) {
     u8 *mon = slot->mon + 4;
     u16 species;
@@ -272,10 +272,10 @@ void func_87E14480(u8 *resource, Fragment63MonSlot *slot, u8 *model, s32 arg3, s
         func_80041FA0(resource, Pokemon_GetDisplaySpecies(mon), slot->adjustment);
     } else {
         species = Pokemon_GetDisplaySpecies(mon);
-        PokeIcon_RequestFrameLoadWithVariant(resource, species, func_8003F5AC(mon), Pokemon_IsShinyDvs(*(u16 *)(mon + 0x16)));
+        PokeIcon_RequestFrameLoadWithVariant(resource, species, Model_ComputeNicknameColorVariant(mon), Pokemon_IsShinyDvs(*(u16 *)(mon + 0x16)));
     }
     PokeIcon_WaitFrameLoad(resource);
-    func_8003F114(model, 0, 0, **(s32 **)(*(u8 **)(resource + 0x38) + 8));
+    Model_InitDisplayObject(model, 0, 0, **(s32 **)(*(u8 **)(resource + 0x38) + 8));
     func_8003F2C4(resource, model, arg3);
     func_8003F3BC(model, arg4);
     model[0x1D] = 0;
@@ -344,7 +344,7 @@ s32 func_87E146DC(void *arg0, s32 arg1, s32 arg2) {
     s32 out1;
 
     if (func_87E14578((void *)arg1, &out0, &out1) != 0 || arg2 != 0) {
-        func_8003F1DC((u8 *)arg0 + 0x24);
+        ModelRenderer_ClearDisplayObject((u8 *)arg0 + 0x24);
         func_87E14480(*(u8 **)arg1,
                       (Fragment63MonSlot *)((*(s32 *)(arg1 + 8) * 12 +
                                              *(s32 *)(arg1 + 4)) + 0x88),
@@ -680,7 +680,7 @@ void func_87E15334(u8 *arg0)
     F15334StackChild *child;
     u8 *pool[2];
     f32 scale;
-     do {         pool[0] = arg0 + 0x2C;         child = func_87F025B8(pool[0], func_87E14D24);         if (child != 0) {             func_8003F1DC(child->anim);             func_8003F114(child->anim, 0, -1, *(s32 *)(arg0 + 0x60));             scale = 0.15f;             child->scale[0] = scale;             child->scale[1] = scale;             child->scale[2] = scale;             child->opacity = 0xFF;             *(F15334StackChild **)(arg0 + 0x40) = child;         }         child = func_87F025B8(pool[0], func_87E14BA8);         if (child != 0) {             func_8003F1DC(child->anim);             func_8003F114(child->anim, 0, -1, *(s32 *)(arg0 + 0x5C));             ModelAnim_SetAnimation(child->anim, 0);             scale = 0.32f;             child->scale[2] = scale;             child->scale[1] = scale;             child->scale[0] = scale;             child->height = 5.0f;             child->alpha = 0xC8;         }     } while (0);
+     do {         pool[0] = arg0 + 0x2C;         child = func_87F025B8(pool[0], func_87E14D24);         if (child != 0) {             ModelRenderer_ClearDisplayObject(child->anim);             Model_InitDisplayObject(child->anim, 0, -1, *(s32 *)(arg0 + 0x60));             scale = 0.15f;             child->scale[0] = scale;             child->scale[1] = scale;             child->scale[2] = scale;             child->opacity = 0xFF;             *(F15334StackChild **)(arg0 + 0x40) = child;         }         child = func_87F025B8(pool[0], func_87E14BA8);         if (child != 0) {             ModelRenderer_ClearDisplayObject(child->anim);             Model_InitDisplayObject(child->anim, 0, -1, *(s32 *)(arg0 + 0x5C));             ModelAnim_SetAnimation(child->anim, 0);             scale = 0.32f;             child->scale[2] = scale;             child->scale[1] = scale;             child->scale[0] = scale;             child->height = 5.0f;             child->alpha = 0xC8;         }     } while (0);
 }
 
 extern void *func_87F025B8(void *, void *);

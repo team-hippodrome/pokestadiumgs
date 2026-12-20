@@ -93,18 +93,18 @@ typedef struct {
 
 typedef struct unk_D_8291A7C0_000_004 {
     /* 0x000 */ u8 unk_000;
-    /* 0x001 */ u8 unk_001; // bit 0 set by func_8003F114, cleared by func_8003F03C and func_8003F1DC
-    /* 0x002 */ u8 unk_002; // flag bits written by func_8003F114
+    /* 0x001 */ u8 unk_001; // bit 0 set by Model_InitDisplayObject, cleared by ModelRenderer_AttachDisplayObjectTo and ModelRenderer_ClearDisplayObject
+    /* 0x002 */ u8 unk_002; // flag bits written by Model_InitDisplayObject
     /* 0x003 */ char unk_003[0x17];
-    /* 0x01A */ s16 modelId; // func_8003F114's model argument
+    /* 0x01A */ s16 modelId; // Model_InitDisplayObject's model argument
     /* 0x01C */ u8 unk_01C;
-    /* 0x01D */ u8 alpha; // func_8003F4DC stores it; func_8003F114 resets it to 0xFF
+    /* 0x01D */ u8 alpha; // func_8003F4DC stores it; Model_InitDisplayObject resets it to 0xFF
     /* 0x01E */ char unk_01E[0x12];
     /* 0x030 */ f32 scale[3]; // func_8290A6F4 sets all three to the func_8004B888 factor for the model
     /* 0x03C */ char unk_03C[4];
     /* 0x040 */ s16 animation; // index ModelAnim_SetResourceAnimation compares and rebinds
     /* 0x042 */ char unk_042[0x1E];
-    /* 0x060 */ f32 mtx[4][4]; // func_8003F114 sets identity; Scene67_UpdateRecordTransform stores the record's transform
+    /* 0x060 */ f32 mtx[4][4]; // Model_InitDisplayObject sets identity; Scene67_UpdateRecordTransform stores the record's transform
     /* 0x0A0 */ char unk_0A0[0xC8];
 } unk_D_8291A7C0_000_004; // size = 0x168
 

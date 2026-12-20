@@ -222,7 +222,7 @@ void func_87E05CE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Func80041FA0State temp_a2 = D_87E1A174;
     func_80041FA0(arg0, (u16)arg1, temp_a2);
     PokeIcon_WaitFrameLoad(arg0);
-    func_8003F114((void *)arg2, 0, 0, *(s32 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)arg0 + 0x38) + 8)));
+    Model_InitDisplayObject((void *)arg2, 0, 0, *(s32 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)arg0 + 0x38) + 8)));
     ModelAnim_SetResourceAnimation(arg0, arg2, arg3);
     func_8003F3BC(arg2, arg4);
 }
@@ -268,7 +268,7 @@ void func_87E05D74(void) {
             entry = NULL;
         }
         if (entry != NULL) {
-            func_8003F1DC((u8 *)D_87F119DC + 0x24);
+            ModelRenderer_ClearDisplayObject((u8 *)D_87F119DC + 0x24);
             func_87E05CE4(*(s32 *)(obj + 0x90), *(s32 *)entry, (s32)((u8 *)D_87F119DC + 0x24), *(s32 *)(entry + 4), *(s32 *)(entry + 0x18));
             *(Vec3f *)((u8 *)D_87F119DC + 0x48) = *(Vec3f *)(entry + 0x38);
             *(Vec3s *)((u8 *)D_87F119DC + 0x42) = *(Vec3s *)(entry + 0x30);
@@ -315,8 +315,8 @@ void func_87E06100(void *arg0) {
         if (temp_v0 != NULL) {
             temp_s1 = temp_v0 + 0x24;
             *(void **)((u8 *)arg0 + 0x54) = temp_v0;
-            func_8003F1DC(temp_s1);
-            func_8003F114(temp_s1, 0, -1, *(s32 *)((u8 *)arg0 + 0x168));
+            ModelRenderer_ClearDisplayObject(temp_s1);
+            Model_InitDisplayObject(temp_s1, 0, -1, *(s32 *)((u8 *)arg0 + 0x168));
             *(u8 **)(temp_v0 + 0x38) = temp_s2;
             *(void **)(temp_s2 + 4) = temp_v0;
             switch (var_s3) {
@@ -372,8 +372,8 @@ void func_87E06290(u8 *arg0) {
         if (NULL != obj) {
             a = arg0 + 0x58;
             node = obj + 0x24;
-            func_8003F1DC(node);
-            func_8003F114(node, 0, -1, *(s32 *)(arg0 + 0x160));
+            ModelRenderer_ClearDisplayObject(node);
+            Model_InitDisplayObject(node, 0, -1, *(s32 *)(arg0 + 0x160));
             *(u8 **)(obj + 0x38) = obj;
             *(u32 *)(obj + 0xC) |= 0x10000000;
             *(u8 **)(obj + 0x20) = a;
@@ -391,8 +391,8 @@ void func_87E06290(u8 *arg0) {
             a = (u8 *)D_87E19FC4[i];
             b = (u8 *)D_87E1A054[i];
             node = obj + 0x24;
-            func_8003F1DC(node);
-            func_8003F114(node, 0, -1, *(s32 *)(arg0 + 0x164));
+            ModelRenderer_ClearDisplayObject(node);
+            Model_InitDisplayObject(node, 0, -1, *(s32 *)(arg0 + 0x164));
             *(u8 **)(obj + 0x38) = obj;
             *(u32 *)(obj + 0xC) |= 0x20000000;
             *(u8 **)(obj + 0x20) = target;
@@ -419,7 +419,7 @@ void func_87E06290(u8 *arg0) {
         if (NULL != obj) {
             *(s32 *)b = *(s32 *)(arg0 + 8);
             node = obj + 0x24;
-            func_8003F1DC(node);
+            ModelRenderer_ClearDisplayObject(node);
             *(u8 **)(obj + 0x20) = *(u8 **)(arg0 + 0x154) + i * 0x94;
             *(u32 *)(obj + 0xC) |= 0x40000000;
             if (NULL != a) {

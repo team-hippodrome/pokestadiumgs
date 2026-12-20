@@ -555,9 +555,9 @@ void func_8411281C(u8 *arg0) {
 }
 
 /* mkdraft:func_8411283C begin */
-extern void func_8003F018(void *);
-extern void func_8003F1DC(u8 *);
-extern void func_8003F114(u8 *, s32, s16, s32);
+extern void ModelRenderer_AttachDisplayObject(void *);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
+extern void Model_InitDisplayObject(u8 *, s32, s16, s32);
 extern void func_8003F9AC(u8 *, s16, u16);
 extern void func_8003F2C4(s32, s32, s32);
 
@@ -568,9 +568,9 @@ void func_8411283C(u8 *arg0) {
 
     for (i = 0; i < 2; i++) {
         elem = arg0 + 0x2D8 + i * 0x170;
-        func_8003F018(elem);
-        func_8003F1DC(elem);
-        func_8003F114(elem, 0, ((unk_D_84191200 *)arg0)->unk_658, **(s32 **)(*(s32 *)(((unk_D_84191200 *)arg0)->unk_5C0 + 0x38) + 8));
+        ModelRenderer_AttachDisplayObject(elem);
+        ModelRenderer_ClearDisplayObject(elem);
+        Model_InitDisplayObject(elem, 0, ((unk_D_84191200 *)arg0)->unk_658, **(s32 **)(*(s32 *)(((unk_D_84191200 *)arg0)->unk_5C0 + 0x38) + 8));
         index = func_8411E1F8((s32)arg0);
         func_8003F9AC(arg0, ((unk_D_84191200 *)arg0)->unk_000.modelId, ((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04);
         func_8003F2C4(((unk_D_84191200 *)arg0)->unk_5C0, (s32)elem, 0);
@@ -580,17 +580,17 @@ void func_8411283C(u8 *arg0) {
 }
 /* mkdraft:func_8411283C end */
 
-extern void func_8003F018(void *);
+extern void ModelRenderer_AttachDisplayObject(void *);
 extern s32 func_8003F3BC(void *, s32);
-extern void func_8003F114(u8 *, s32, s16, s32);
-extern void func_8003F1DC(u8 *);
+extern void Model_InitDisplayObject(u8 *, s32, s16, s32);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
 extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
 extern void SceneObject_SetModelVariant(u8 *, s16, u16);
 void func_8411293C(u8 *arg0, u8 *arg1, s16 arg2) {
     s32 index;
-    func_8003F018(arg1);
-    func_8003F1DC(arg1);
-    func_8003F114(arg1, arg2, ((unk_D_84191200 *)arg0)->unk_658, **(s32 **)(*(s32 *)(((unk_D_84191200 *)arg0)->unk_5C0 + 0x38) + 8));
+    ModelRenderer_AttachDisplayObject(arg1);
+    ModelRenderer_ClearDisplayObject(arg1);
+    Model_InitDisplayObject(arg1, arg2, ((unk_D_84191200 *)arg0)->unk_658, **(s32 **)(*(s32 *)(((unk_D_84191200 *)arg0)->unk_5C0 + 0x38) + 8));
     index = func_8411E1F8((s32)arg0);
     SceneObject_SetModelVariant(arg1, *(s16 *)(arg1 + 0x1A), ((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04);
     ModelAnim_SetResourceAnimation(*(void **)(arg0 + 0x5C0), arg1, *(u8 *)(((unk_D_84191200 *)arg0)->unk_2D4 + 0x139C));
@@ -598,19 +598,19 @@ void func_8411293C(u8 *arg0, u8 *arg1, s16 arg2) {
 }
 
 void func_841129E8(u8 *arg0, s16 arg1, s32 arg2) {
-    extern void func_8003F114(u8 *, s32, s16, s32);
+    extern void Model_InitDisplayObject(u8 *, s32, s16, s32);
     extern void SceneObject_SetModelVariant(u8 *, s16, u16);
     s32 index;
 
-    func_8003F114(arg0, 0, arg1, arg2);
+    Model_InitDisplayObject(arg0, 0, arg1, arg2);
     index = func_8411E1F8((s32)arg0);
     SceneObject_SetModelVariant(arg0, arg1,
         ((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04);
 }
 
 /* mkdraft:func_84112A40 begin */
-extern void func_8003F1DC(u8 *);
-extern void func_8003F114(u8 *, s32, s16, s32);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
+extern void Model_InitDisplayObject(u8 *, s32, s16, s32);
 extern void func_8003F9AC(u8 *, s16, u16);
 extern void func_8003F2C4(s32, s32, s32);
 
@@ -621,8 +621,8 @@ void func_84112A40(u8 *arg0) {
 
     for (i = 0; i < 2; i++) {
         elem = arg0 + 0x2D8 + i * 0x170;
-        func_8003F1DC(elem);
-        func_8003F114(elem, 0, ((unk_D_84191200 *)arg0)->unk_658, **(s32 **)(*(s32 *)(((unk_D_84191200 *)arg0)->unk_5C0 + 0x38) + 8));
+        ModelRenderer_ClearDisplayObject(elem);
+        Model_InitDisplayObject(elem, 0, ((unk_D_84191200 *)arg0)->unk_658, **(s32 **)(*(s32 *)(((unk_D_84191200 *)arg0)->unk_5C0 + 0x38) + 8));
         index = func_8411E1F8((s32)arg0);
         func_8003F9AC(elem, ((unk_D_84191200 *)arg0)->unk_000.modelId, ((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04);
         ModelAnim_SetFrame(elem, 0);
@@ -637,7 +637,7 @@ void func_84112B44(u8 *arg0) {
     BattleAnim_LoadModelResource(arg0);
 }
 
-extern void func_8003F1DC(u8 *);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
 extern void func_84108E00(u8 *, s32);
 extern void func_84112158(s32 arg0, s32 arg1);
 void BattleAnim_LoadSpecialModel(u8 *arg0) {
@@ -650,7 +650,7 @@ void BattleAnim_LoadSpecialModel(u8 *arg0) {
         ((unk_D_84191200 *)arg0)->unk_658 = 252;
         func_84112B44(arg0);
         func_84113014(arg0);
-        func_8003F1DC(arg0);
+        ModelRenderer_ClearDisplayObject(arg0);
         func_841129E8(arg0, 252, **(s32 **)(*(u8 **)((u8 *)D_84190518 + 56) + 8));
         func_84112158((s32)arg0, 251);
         func_84112704(arg0);
@@ -666,7 +666,7 @@ void BattleAnim_LoadSpecialModel(u8 *arg0) {
 }
 
 extern void func_84108F88(u8 *, s32);
-extern void func_8003F1DC(u8 *);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
 extern void func_84112158(s32 arg0, s32 arg1);
 extern void func_8411EFE4(s32);
 void BattleAnim_RefreshSpeciesModel(u8 *arg0) {
@@ -674,7 +674,7 @@ void BattleAnim_RefreshSpeciesModel(u8 *arg0) {
     *(s16 *)((u8 *)arg0 + 0x658) = *(s16 *)(arg0 + 1628);
     func_84112B44(arg0);
     func_84113014(arg0);
-    func_8003F1DC(arg0);
+    ModelRenderer_ClearDisplayObject(arg0);
     func_841129E8(arg0, *(s16 *)((u8 *)arg0 + 0x658), **(s32 **)(*(u8 **)(*(u8 **)(arg0 + 1472) + 56) + 8));
     if (*(s16 *)((u8 *)arg0 + 0x658) == 50 || *(s16 *)((u8 *)arg0 + 0x658) == 51) arg0[2] &= ~0x40;
     func_84112158((s32)arg0, 251);
@@ -722,7 +722,7 @@ void func_84112EAC(void *arg0) {
     }
 }
 
-extern void func_8003F1DC(u8 *);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
 extern void func_8411F558(u8 *, s32);
 extern void func_84112158(s32 arg0, s32 arg1);
 extern void func_8411EFE4(s32);
@@ -730,7 +730,7 @@ void func_84112EDC(u8 *arg0) {
     ((unk_D_84191200 *)arg0)->unk_658 = *(s16 *)(arg0 + 0x65C);
     func_84112B44(arg0);
     func_84113014(arg0);
-    func_8003F1DC(arg0);
+    ModelRenderer_ClearDisplayObject(arg0);
     func_841129E8(arg0, ((unk_D_84191200 *)arg0)->unk_658, *(s32 *)(*(s32 *)(*(s32 *)(((unk_D_84191200 *)arg0)->unk_5C0 + 0x38) + 8)));
     if (((unk_D_84191200 *)arg0)->unk_658 == 0x32 || ((unk_D_84191200 *)arg0)->unk_658 == 0x33) {
         *(u8 *)(arg0 + 2) &= 0xFFBF;

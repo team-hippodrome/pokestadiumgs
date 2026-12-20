@@ -116,7 +116,7 @@ extern void PokeIcon_InitResourceArchives();
 s32 main_pool_get_available(void);
 void ModelRenderer_InitDisplayRoots(void);
 void func_87F02CB0(s32 arg0, s32 arg1);
-void func_8003F018(s32 arg0);
+void ModelRenderer_AttachDisplayObject(s32 arg0);
 void func_8350026C(void) {
     s32 sp1C[3];
     s32 temp_v0;
@@ -128,7 +128,7 @@ void func_8350026C(void) {
     ModelRenderer_InitDisplayRoots();
     PokeIcon_InitResourceArchives();
     func_87F02CB0((s32) &D_83503F30, 0x64);
-    func_8003F018((s32) &D_83503F70);
+    ModelRenderer_AttachDisplayObject((s32) &D_83503F70);
 }
 
 #define RAND01() (Math_NextLcg() / 4294967296.0f)
@@ -433,7 +433,7 @@ void func_83501D3C(void) {
     }
 }
 
-extern void func_8003F114(void *, s32, s32, s32);
+extern void Model_InitDisplayObject(void *, s32, s32, s32);
 
 extern unk_D_83503B00 D_83503E88;
 
@@ -607,7 +607,7 @@ void func_83501DC0(void) {
                     D_83503AC0[4] = 1;
                     func_800226C0(0x66);
                     D_83503BCC = 1;
-                    func_8003F114(&D_83503F70, 0, -1, D_83503F6C);
+                    Model_InitDisplayObject(&D_83503F70, 0, -1, D_83503F6C);
                     ((f32 *)&D_83503F70)[10] = 115.0f;
                     ((f32 *)&D_83503F70)[14] = 3.3f;
                     ((f32 *)&D_83503F70)[13] = ((f32 *)&D_83503F70)[14];

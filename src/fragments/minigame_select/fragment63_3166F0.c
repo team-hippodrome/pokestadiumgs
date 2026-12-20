@@ -84,8 +84,8 @@ void func_87E131D8(void *arg0) {
     temp_v0 = func_87F025B8((u8 *)arg0 + 0x2C, func_87E12D80);
     temp_a0 = (void *)((u8 *)temp_v0 + 0x24);
     if (temp_v0 != 0) {
-        func_8003F1DC(temp_a0);
-        func_8003F114(temp_a0, 0, -1, *(s32 *)((u8 *)arg0 + 0x254));
+        ModelRenderer_ClearDisplayObject(temp_a0);
+        Model_InitDisplayObject(temp_a0, 0, -1, *(s32 *)((u8 *)arg0 + 0x254));
         *(void **)((u8 *)temp_v0 + 0x38) = arg0;
         *(u8 *)((u8 *)temp_v0 + 0x25) &= 0xFFFE;
     }

@@ -203,7 +203,7 @@ extern void ModelLibrary_Load(s32);
 #include "color_adjustment.h"
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 extern s32 ModelLibrary_BuildTintedModel(s32, s32, s32, ColorAdjustment);
-extern void func_8003F018(void *);
+extern void ModelRenderer_AttachDisplayObject(void *);
 extern void GeoNode_SetCallback(u8 *, void *, s32);
 extern void func_87F03BB0(void *, s32);
 extern void func_87F029B8(void *, s32);
@@ -223,12 +223,12 @@ extern u32 D_86B16D90[];
 extern u8 D_86B0E1A8, D_86B0E1C0, D_86B0E7F8, D_86B0E810, D_86B178E8;
 extern s32 func_86B023FC();
 extern s32 func_86B03228();
-extern void func_8003F03C(void *, void *);
+extern void ModelRenderer_AttachDisplayObjectTo(void *, void *);
 extern void func_87F06430(void *, s32);
-extern void func_8003F114(u8 *, s32, s32, s32);
+extern void Model_InitDisplayObject(u8 *, s32, s32, s32);
 extern void func_8003F210(void *, s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
-extern void func_8003F1DC(u8 *);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
 extern Unk86B181F0 D_86B181F0;
 void func_86B00A3C(void) {
     s32 padA[2]; // FAKE
@@ -350,24 +350,24 @@ void func_86B00A3C(void) {
     }
     sixth = 0.16666667f;
     for (i = 0; i < 4; i++) {
-        func_8003F03C(&D_86B17340[i], &D_87F15B70);
+        ModelRenderer_AttachDisplayObjectTo(&D_86B17340[i], &D_87F15B70);
         func_87F06430(D_86B17364 + i * 0x168, i);
         D_86B17340[i].unk_030.z = sixth;
         D_86B17340[i].unk_030.y = sixth;
         D_86B17340[i].unk_030.x = sixth;
         D_86B17340[i].unk_024.y = 50.0f;
-        func_8003F114(&D_86B17340[i], 0, -1, D_86B16D90[i]);
+        Model_InitDisplayObject(&D_86B17340[i], 0, -1, D_86B16D90[i]);
         func_8003F210(&D_86B17340[i], 0);
         ModelAnim_SetFrame(&D_86B17340[i], guRandom() % 30);
     }
     for (i = 0; i < 4; i++) {
-        func_8003F018(&D_86B16DA0[i]);
+        ModelRenderer_AttachDisplayObject(&D_86B16DA0[i]);
         GeoNode_SetCallback(&D_86B16DA0[i], func_86B023FC, i);
         D_86B16DA0[i].unk_030.z = sixth;
         D_86B16DA0[i].unk_030.y = sixth;
         D_86B16DA0[i].unk_030.x = sixth;
     }
-    func_8003F018((u8 *)&D_86B17910);
+    ModelRenderer_AttachDisplayObject((u8 *)&D_86B17910);
     GeoNode_SetCallback((u8 *)&D_86B17910, func_86B03228, 0);
     *(f32 *)((u8 *)&D_86B17910 + 0x38) = 0.5f;
     *(f32 *)((u8 *)&D_86B17910 + 0x34) = *(f32 *)((u8 *)&D_86B17910 + 0x38);
@@ -398,7 +398,7 @@ void func_86B00A3C(void) {
     func_86B007D0();
     if (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2180) == 4) {
         for (i = 0; i < 4; i++) {
-            func_8003F114(&D_86B16DA0[i], 0, -1, D_86B16D90[i]);
+            Model_InitDisplayObject(&D_86B16DA0[i], 0, -1, D_86B16D90[i]);
             func_86B0B608(i);
             ep = &D_86B181F0.unk18[i];
             ep->unk15 = 0xB4;
@@ -406,8 +406,8 @@ void func_86B00A3C(void) {
             ep->unk13 = 0xFF;
             ep->unk14 = 0xFF;
         }
-        func_8003F1DC((u8 *)&D_86B17910);
-        func_8003F114((u8 *)&D_86B17910, 0, -1, D_86B17908);
+        ModelRenderer_ClearDisplayObject((u8 *)&D_86B17910);
+        Model_InitDisplayObject((u8 *)&D_86B17910, 0, -1, D_86B17908);
         func_8003F210((u8 *)&D_86B17910, 1);
         ModelAnim_SetFrame((u8 *)&D_86B17910, 0x1E);
         func_8003F3BC((u8 *)&D_86B17910, 0);
@@ -604,11 +604,11 @@ void func_86B01770(counter)
     }
 }
 
-extern void func_8003F1DC(u8 *);
-extern void func_8003F114(u8 *, s32, s32, s32);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
+extern void Model_InitDisplayObject(u8 *, s32, s32, s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_8003F210(void *, s32);
-extern void func_8003F03C(void *, void *);
+extern void ModelRenderer_AttachDisplayObjectTo(void *, void *);
 extern void func_87F06430(void *, s32);
 extern s32 func_87F00930(void);
 extern void func_87F006BC(void);
@@ -653,14 +653,14 @@ void func_86B01A94(void) {
     switch (*(s32 *)D_86B181C0) {
     case 0:
         for (i = 0; i < 4; i++) {
-            func_8003F1DC(&D_86B16DA0[i]);
+            ModelRenderer_ClearDisplayObject(&D_86B16DA0[i]);
             p = D_86B18208 + i * 0x18;
             p[0x12] = 0xFF;
             p[0x13] = 0xFF;
             p[0x14] = 0xFF;
             p[0x15] = 0;
         }
-        func_8003F1DC((u8 *)&D_86B17910);
+        ModelRenderer_ClearDisplayObject((u8 *)&D_86B17910);
         if (StageContext_GetFadeMode() == 0) {
             *(s32 *)D_86B181C0 = 1;
         }
@@ -810,13 +810,13 @@ void func_86B01A94(void) {
             D_86B181C0->unk_04 = 0;
             StageFade_StartFromTransparent(0xA);
             for (i = 0; i < 4; i++) {
-                func_8003F03C(&D_86B17340[i], &D_87F15B70);
+                ModelRenderer_AttachDisplayObjectTo(&D_86B17340[i], &D_87F15B70);
                 func_87F06430(D_86B17364 + i * 0x168, i);
                 D_86B17340[i].unk_030.z = 0.16666667f;
                 D_86B17340[i].unk_030.y = 0.16666667f;
                 D_86B17340[i].unk_030.x = 0.16666667f;
                 D_86B17340[i].unk_024.y = 50.0f;
-                func_8003F114(&D_86B17340[i], 0, -1, D_86B16D90[i]);
+                Model_InitDisplayObject(&D_86B17340[i], 0, -1, D_86B16D90[i]);
                 func_8003F210(&D_86B17340[i], 0);
                 ModelAnim_SetFrame(&D_86B17340[i], guRandom() % 30);
             }
@@ -1599,8 +1599,8 @@ extern s32 D_86B0E190;
 extern void ModelAnim_SetFrame(u8 *arg0, s16 value);
 extern void func_8003F210(void *, s32);
 extern void func_8003F3BC(void *, s32);
-extern void func_8003F114(u8 *, s32, s32, s32);
-extern void func_8003F1DC(u8 *);
+extern void Model_InitDisplayObject(u8 *, s32, s32, s32);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
 extern u8 *func_87F025B8(u8 *, void (*)(void));
 
 void func_86B04500(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -1622,12 +1622,12 @@ void func_86B04500(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     *(f32 *)(result + 0x5C) = 0.35555556f;
     *(f32 *)(result + 0x58) = 0.35555556f;
     *(f32 *)(result + 0x54) = 0.35555556f;
-    func_8003F1DC(node);
+    ModelRenderer_ClearDisplayObject(node);
     switch(arg1) {
     case 0:
         switch(arg2) {
-        case 0: func_8003F114(node, 0, -1, D_86B0E194); break;
-        case 1: func_8003F114(node, 0, -1, D_86B0E198); break;
+        case 0: Model_InitDisplayObject(node, 0, -1, D_86B0E194); break;
+        case 1: Model_InitDisplayObject(node, 0, -1, D_86B0E198); break;
         }
         switch(arg3) {
         case 0: func_8003F210(node, 0); ModelAnim_SetFrame(node, 0); break;
@@ -1639,8 +1639,8 @@ void func_86B04500(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         *(f32 *)(result + 0x58) = 0.35555556f;
         *(f32 *)(result + 0x54) = 0.35555556f;
         switch(arg2) {
-        case 0: func_8003F114(node, 0, -1, D_86B0E190); func_8003F3BC(node, 0); break;
-        case 1: func_8003F114(node, 0, -1, D_86B0E190); func_8003F3BC(node, 0); break;
+        case 0: Model_InitDisplayObject(node, 0, -1, D_86B0E190); func_8003F3BC(node, 0); break;
+        case 1: Model_InitDisplayObject(node, 0, -1, D_86B0E190); func_8003F3BC(node, 0); break;
         }
         switch(arg3) {
         case 0: func_8003F210(node, 0); ModelAnim_SetFrame(node, 0); break;
@@ -1652,7 +1652,7 @@ void func_86B04500(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         *(f32 *)(result + 0x58) = 0.5f;
         *(f32 *)(result + 0x54) = 0.5f;
         *(f32 *)(result + 0x50) = 0.0f;
-        func_8003F114(node, 0, -1, D_86B0E188);
+        Model_InitDisplayObject(node, 0, -1, D_86B0E188);
         switch(arg3) {
         case 0: func_8003F210(node, 1); ModelAnim_SetFrame(node, 0); break;
         case 1: func_8003F210(node, 2); ModelAnim_SetFrame(node, 1); break;
@@ -1683,8 +1683,8 @@ void func_86B04870(void) {
 }
 
 extern u8 *func_87F025B8(u8 *, void (*)(void));
-extern void func_8003F114(u8 *, s32, s32, s32);
-extern void func_8003F1DC(u8 *);
+extern void Model_InitDisplayObject(u8 *, s32, s32, s32);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
 extern void func_8003F210(void *, s32);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern s32 D_86B0E18C;
@@ -1830,15 +1830,15 @@ void func_86B04970(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4,
         *(f32 *)(ptr + 0x58) = 0.35555556f;
         *(f32 *)(ptr + 0x54) = 0.35555556f;
         anim = ptr + 0x24;
-        func_8003F1DC(anim);
+        ModelRenderer_ClearDisplayObject(anim);
         switch (arg0) {
             case 0:
                 switch (arg1) {
                     case 0:
-                        func_8003F114(anim, 0, -1, D_86B0E194);
+                        Model_InitDisplayObject(anim, 0, -1, D_86B0E194);
                         break;
                     case 1:
-                        func_8003F114(anim, 0, -1, D_86B0E198);
+                        Model_InitDisplayObject(anim, 0, -1, D_86B0E198);
                         break;
                 }
                 func_8003F210(anim, 1);
@@ -1850,10 +1850,10 @@ void func_86B04970(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4,
                 *(f32 *)(ptr + 0x54) = 0.24888889f;
                 switch (arg1) {
                     case 0:
-                        func_8003F114(anim, 0, -1, D_86B0E18C);
+                        Model_InitDisplayObject(anim, 0, -1, D_86B0E18C);
                         break;
                     case 1:
-                        func_8003F114(anim, 0, -1, D_86B0E18C);
+                        Model_InitDisplayObject(anim, 0, -1, D_86B0E18C);
                         break;
                 }
                 func_8003F210(anim, 1);
@@ -1863,7 +1863,7 @@ void func_86B04970(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4,
                 *(f32 *)(ptr + 0x5C) = 0.5f;
                 *(f32 *)(ptr + 0x58) = 0.5f;
                 *(f32 *)(ptr + 0x54) = 0.5f;
-                func_8003F114(anim, 0, -1, D_86B0E188);
+                Model_InitDisplayObject(anim, 0, -1, D_86B0E188);
                 func_8003F210(anim, 2);
                 ModelAnim_SetSpeed(anim, 0);
                 break;
@@ -1919,8 +1919,8 @@ void func_86B05194(void) {
 }
 
 extern u8 *func_87F025B8(u8 *, void (*)(void));
-extern void func_8003F1DC(u8 *);
-extern void func_8003F114(u8 *, s32, s32, s32);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
+extern void Model_InitDisplayObject(u8 *, s32, s32, s32);
 extern void ModelAnim_SetAnimation(u8 *, s32);
 
 extern s32 D_86B0E19C;
@@ -1944,10 +1944,10 @@ void func_86B052BC(s32 arg0) {
         *(f32 *)(object + 0x5C) = scale;
         *(f32 *)(object + 0x58) = scale;
         *(f32 *)(object + 0x54) = scale;
-        func_8003F1DC(base);
+        ModelRenderer_ClearDisplayObject(base);
         switch (arg0) {
         case 0:
-            func_8003F114(base, 0, -1, D_86B0E19C);
+            Model_InitDisplayObject(base, 0, -1, D_86B0E19C);
             ModelAnim_SetAnimation(base, 0);
             break;
         case 1:
@@ -1956,7 +1956,7 @@ void func_86B052BC(s32 arg0) {
             *(f32 *)(object + 0x48) = D_80088E50[index] * factor;
             *(f32 *)(object + 0x4C) = D_80087E50[index] * factor;
             *(f32 *)(object + 0x50) = 0.0f;
-            func_8003F114(base, 0, -1, D_86B0E1A0);
+            Model_InitDisplayObject(base, 0, -1, D_86B0E1A0);
             ModelAnim_SetAnimation(base, 0);
             break;
         }
@@ -1978,8 +1978,8 @@ void func_86B05428(void) {
 }
 
 extern u8 *func_87F025B8(u8 *, void (*)(void));
-extern void func_8003F1DC(u8 *);
-extern void func_8003F114(u8 *, s32, s32, s32);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
+extern void Model_InitDisplayObject(u8 *, s32, s32, s32);
 extern void ModelAnim_SetAnimation(u8 *, s32);
 extern s32 D_86B0E1A4;
 void func_86B05484(f32 arg0, f32 arg1, f32 arg2, s32 arg3) {
@@ -1995,12 +1995,12 @@ void func_86B05484(f32 arg0, f32 arg1, f32 arg2, s32 arg3) {
         *(f32 *)(object + 0x58) = scale;
         *(f32 *)(object + 0x54) = scale;
         base = object + 0x24;
-        func_8003F1DC(base);
+        ModelRenderer_ClearDisplayObject(base);
         *(f32 *)(object + 0x48) = arg0;
         *(f32 *)(object + 0x4C) = arg1;
         *(f32 *)(object + 0x50) = arg2;
         *(s32 *)(object + 0x20) = arg3;
-        func_8003F114(base, 0, -1, D_86B0E1A4);
+        Model_InitDisplayObject(base, 0, -1, D_86B0E1A4);
         ModelAnim_SetAnimation(base, 0);
     }
 }
@@ -2883,10 +2883,10 @@ void func_86B08978(void) {
 
     if (StageContext_GetFadeMode() == 1) {
         for (i = 0; i < 4; i++) {
-            func_8003F1DC(&D_86B17340[i]);
+            ModelRenderer_ClearDisplayObject(&D_86B17340[i]);
         }
         for (i = 0; i < 4; i++) {
-            func_8003F114(&D_86B16DA0[i], 0, -1, D_86B16D90[i]);
+            Model_InitDisplayObject(&D_86B16DA0[i], 0, -1, D_86B16D90[i]);
             func_86B0B608(i);
             color = &D_86B181F0.unk18[i];
             color->unk12 = 0xFF;
@@ -2894,8 +2894,8 @@ void func_86B08978(void) {
             color->unk14 = 0xFF;
             color->unk15 = 0xB4;
         }
-        func_8003F1DC(&D_86B17910);
-        func_8003F114(&D_86B17910, 0, -1, D_86B17908);
+        ModelRenderer_ClearDisplayObject(&D_86B17910);
+        Model_InitDisplayObject(&D_86B17910, 0, -1, D_86B17908);
         func_8003F210(&D_86B17910, 1);
         ModelAnim_SetFrame(&D_86B17910, 0x1E);
         func_8003F3BC(&D_86B17910, 0);
@@ -3161,8 +3161,8 @@ void func_86B09480(void) {
 }
 
 extern s32 D_86B180D4;
-extern void func_8003F114(u8 *, s32, s32, s32);
-extern void func_8003F1DC(u8 *);
+extern void Model_InitDisplayObject(u8 *, s32, s32, s32);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
 extern u8 * func_87F025B8(u8 *, void (*)(void));
 void func_86B0952C(void) {
     u8 *object;
@@ -3178,8 +3178,8 @@ void func_86B0952C(void) {
         *(f32 *)(object + 0x54) = 2.0f;
         *(s32 *)&D_86B17B0C = 0xFF;
         base = object + 0x24;
-        func_8003F1DC(base);
-        func_8003F114(base, 0, -1, D_86B180D4);
+        ModelRenderer_ClearDisplayObject(base);
+        Model_InitDisplayObject(base, 0, -1, D_86B180D4);
     }
 }
 
@@ -3587,8 +3587,8 @@ extern void GeoNode_SetCallback(u8 *, void *, s32);
 extern s32 func_86B0355C(s32, S1_unk_D_86002F58_004_000 *);
 extern void D_86B0B600();
 extern s32 D_86B0E7F0;
-extern void func_8003F114(u8 *, s32, s32, s32);
-extern void func_8003F1DC(u8 *);
+extern void Model_InitDisplayObject(u8 *, s32, s32, s32);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
 extern u8 * func_87F025B8(u8 *, void (*)(void));
 void func_86B0B608(s32 arg0) {
     u8 *object;
@@ -3604,8 +3604,8 @@ void func_86B0B608(s32 arg0) {
         *(f32 *)(object + 0x54) = 2.5f;
         *(f32 *)(object + 0x58) = 2.5f;
         *(f32 *)(object + 0x5C) = 2.5f;
-        func_8003F1DC(object + 0x24);
-        func_8003F114(object + 0x24, 0, -1, D_86B0E7F0);
+        ModelRenderer_ClearDisplayObject(object + 0x24);
+        Model_InitDisplayObject(object + 0x24, 0, -1, D_86B0E7F0);
     }
 }
 
@@ -3676,8 +3676,8 @@ extern void func_86B0B7B4(void);
 
 extern void func_86B0B7B4(void);
 extern s32 D_86B0E99C;
-extern void func_8003F114(u8 *, s32, s32, s32);
-extern void func_8003F1DC(u8 *);
+extern void Model_InitDisplayObject(u8 *, s32, s32, s32);
+extern void ModelRenderer_ClearDisplayObject(u8 *);
 extern u8 * func_87F025B8(u8 *, void (*)(void));
 void func_86B0B9A0(void) {
     u8 *object;
@@ -3693,8 +3693,8 @@ void func_86B0B9A0(void) {
         *(f32 *)(object + 0x5C) = 3.5f;
         *(f32 *)(object + 0x58) = 3.5f;
         *(f32 *)(object + 0x54) = 3.5f;
-        func_8003F1DC(base);
-        func_8003F114(base, 0, -1, D_86B0E99C);
+        ModelRenderer_ClearDisplayObject(base);
+        Model_InitDisplayObject(base, 0, -1, D_86B0E99C);
     }
 }
 

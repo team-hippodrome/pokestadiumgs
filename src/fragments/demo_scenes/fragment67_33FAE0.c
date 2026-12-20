@@ -71,26 +71,26 @@ void func_829031F4(void *arg0) {
 }
 
 extern void PokeIcon_InitResourceArchives(void);
-extern void func_8003F018(s32);
+extern void ModelRenderer_AttachDisplayObject(s32);
 extern s32 PokeIcon_AllocLoadContext(s32);
 void func_8290325C(void *arg0) {
     PokeIcon_InitResourceArchives();
-    func_8003F018((s32)((u8 *)arg0 + 4));
+    ModelRenderer_AttachDisplayObject((s32)((u8 *)arg0 + 4));
     *(s32 *)arg0 = PokeIcon_AllocLoadContext(5);
 }
 
 /* mkdraft:func_82903298 begin */
-extern void func_8003F1DC(void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
 extern void PokeIcon_WaitFrameLoad(s32);
-extern void func_8003F114(void *, s32, s32, s32);
+extern void Model_InitDisplayObject(void *, s32, s32, s32);
 extern void func_8003F9AC(void *, s16, u16);
 extern void func_8003F2C4(s32, void *, s32);
 extern void Vec3s_SetComponents(void *, s16, s16, s16);
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
-// Four-byte color adjustment word func_8003F5AC writes through its first argument and
+// Four-byte color adjustment word Model_ComputeNicknameColorVariant writes through its first argument and
 // PokeIcon_RequestFrameLoadWithVariant reads by value.
 //@include/229E0.h
-extern void func_8003F5AC(Func80041FA0State *, u8 *);
+extern void Model_ComputeNicknameColorVariant(Func80041FA0State *, u8 *);
 extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, Func80041FA0State, s32);
 // Row of the table D_82919C14 points at, selected by the mode byte at arg0+0x1070; 0x58 bytes
 // per row. D_82919C18 receives the address of the Pokemon record at row offset 8.
@@ -103,12 +103,12 @@ void func_82903298(void *arg0) {
     model = (u8 *)arg0 + 4;
     D_82919C18 = ((unk_D_82919C14_000 *)D_82919C14)[*(u8 *)((u8 *)arg0 + 0x1070)].unk_08;
     *(u16 *)((u8 *)arg0 + 0x106C) = Pokemon_GetDisplaySpecies(D_82919C18);
-    func_8003F1DC(model);
-    func_8003F5AC(&adjustment, D_82919C18);
+    ModelRenderer_ClearDisplayObject(model);
+    Model_ComputeNicknameColorVariant(&adjustment, D_82919C18);
     variant = Pokemon_IsShinyDvs(*(u16 *)(D_82919C18 + 0x16));
     PokeIcon_RequestFrameLoadWithVariant(*(s32 *)((u8 *)arg0 + 0), *(u16 *)((u8 *)arg0 + 0x106C), adjustment, variant);
     PokeIcon_WaitFrameLoad(*(s32 *)((u8 *)arg0 + 0));
-    func_8003F114(model, 0, *(s16 *)((u8 *)arg0 + 0x106C),
+    Model_InitDisplayObject(model, 0, *(s16 *)((u8 *)arg0 + 0x106C),
                   **(s32 **)(*(u8 **)((u8 *)*(s32 *)((u8 *)arg0 + 0) + 0x38) + 8));
     func_8003F9AC(model, *(s16 *)((u8 *)arg0 + 0x106C), *(u16 *)(D_82919C18 + 0x16));
     func_8003F2C4(*(s32 *)((u8 *)arg0 + 0), model, 0);
@@ -172,12 +172,12 @@ void func_8290351C(void) {
     func_800371B4((u8 *)D_82919C38 + 0xB4, (u8 *)D_82919C38 + 0xA8, D_82919D34, D_82919D2E, D_82919D30);
 }
 
-extern void func_8003F114(void *, s32, s32, s32);
+extern void Model_InitDisplayObject(void *, s32, s32, s32);
 extern void Vec3s_SetComponents(void *, s16, s16, s16);
 void func_829035C4(u8 *arg0) {
     D_82919A08 = arg0 + 0x34C;
-    func_8003F018((s32)D_82919A08);
-    func_8003F114(D_82919A08, 0, -1, D_82919D1C);
+    ModelRenderer_AttachDisplayObject((s32)D_82919A08);
+    Model_InitDisplayObject(D_82919A08, 0, -1, D_82919D1C);
     Vec3f_SetComponentsDuplicate((u8 *)D_82919A08 + 0x24, 0.0f, *(f32 *)((u8 *)D_82911FD4 + D_82919C10 * 0x14), 0.0f);
     Vec3s_SetComponents((u8 *)D_82919A08 + 0x1E, 0, -0x8000, 0);
     *((u8 *)D_82919A08 + 1) &= 0xFFFE;

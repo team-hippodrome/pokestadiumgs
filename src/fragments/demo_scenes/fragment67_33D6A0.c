@@ -35,7 +35,7 @@ extern void PokeIcon_InitResourceArchives(void);
 extern s32 PokeIcon_AllocLoadContext(s32);
 void func_82900C04(s32 arg0) {
     PokeIcon_InitResourceArchives();
-    func_8003F018((s32)((u8 *)(u32)arg0 + 4));
+    ModelRenderer_AttachDisplayObject((s32)((u8 *)(u32)arg0 + 4));
     *(s32 *)(u32)arg0 = PokeIcon_AllocLoadContext(5);
 }
 
@@ -51,11 +51,11 @@ void func_82900C40(s32 arg0) {
 
     frame.state.word = D_82911E34;
     frame.temp = (s32)((void *)arg0) + 4;
-    func_8003F1DC(frame.temp);
+    ModelRenderer_ClearDisplayObject(frame.temp);
     func_80041FA0(*(s32 *)((void *)arg0),
                  *(u16 *)((u8 *)D_82911C60 + (D_82918858 * 0x14)), frame.state);
     PokeIcon_WaitFrameLoad(*(s32 *)((void *)arg0));
-    func_8003F114(frame.temp, 0,
+    Model_InitDisplayObject(frame.temp, 0,
                   *(s16 *)((u8 *)D_82911C60 + (D_82918858 * 0x14)),
                   *(s32 *)((u8 *)*(s32 **)((u8 *)*(s32 **)((u8 *)*(void **)(void *)arg0 + 0x38) + 8)));
     *(u8 *)((u8 *)((void *)arg0) + 6) &= 0xFFBF;

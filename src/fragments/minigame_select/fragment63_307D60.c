@@ -157,8 +157,8 @@ void func_87E04790(u8 *arg0) {
         var = i * 5 + 5;
         sub = *(u8 **)(node + 0x20);
         work = node + 0x24;
-        func_8003F1DC(work);
-        func_8003F114(work, 0, -1, *(void **)(arg0 + 0x26C));
+        ModelRenderer_ClearDisplayObject(work);
+        Model_InitDisplayObject(work, 0, -1, *(void **)(arg0 + 0x26C));
         state = sub + 0xC;
         work = node + 0x48;
         rot = node + 0x42;

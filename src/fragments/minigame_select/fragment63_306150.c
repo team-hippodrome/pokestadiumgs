@@ -436,8 +436,8 @@ void func_87E03850(void *arg0) {
         if (entry != NULL) {
             node = entry + 36;
             child = *(u8 **)(entry + 32);
-            func_8003F1DC(node);
-            func_8003F114(node, 0, -1, *(void **)((u8 *)arg0 + 504));
+            ModelRenderer_ClearDisplayObject(node);
+            Model_InitDisplayObject(node, 0, -1, *(void **)((u8 *)arg0 + 504));
             *(void **)(entry + 56) = entry;
             // Per-entry position and scale triples; each array holds two
             // triples at 0, 68, 0 and 0, 12, 0.
@@ -493,8 +493,8 @@ void func_87E03A08(void *arg0) {
   entry = func_87F025B8(base, func_87E02B60);
   if (entry != NULL) {
    node = entry + 0x24;
-   func_8003F1DC(node);
-   func_8003F114(node, 0, -1, *(s32 *)((u8 *)arg0 + 0x1FC));
+   ModelRenderer_ClearDisplayObject(node);
+   Model_InitDisplayObject(node, 0, -1, *(s32 *)((u8 *)arg0 + 0x1FC));
    *(u32 *)(entry + 0x38) = (u32)entry;
    *(f32 *)(entry + 0x48) = i * spacing + start + offset;
    if ((*(u8 **)((u8 *)arg0 + 0x204))[0x2180] == 3) {
@@ -543,8 +543,8 @@ void func_87E03B70(void *arg0) {
             var_v0 = func_87F025B8((s32)base, &D_87E03018);
             if (var_v0 != NULL) {
                 temp_s1 = var_v0 + 0x24;
-                func_8003F1DC(temp_s1);
-                func_8003F114(temp_s1, 0, -1,
+                ModelRenderer_ClearDisplayObject(temp_s1);
+                Model_InitDisplayObject(temp_s1, 0, -1,
                               *((void **)((u8 *)arg0 + 0x200)));
                 *(u32 *)(var_v0 + 0x38) = (u32)var_v0;
                 *(f32 *)(var_v0 + 0x4C) = var_f0;

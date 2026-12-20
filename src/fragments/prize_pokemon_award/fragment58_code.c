@@ -261,7 +261,7 @@ extern void func_87F02CE0(void *, void *, s32);
 
 // Scene init: loads the message panels and the anim/model resources, then resets
 // the actor at D_83404250 (scale 4), D_83404688 and D_834043B8 (scale 1).
-// The (s32) casts on the func_8003F03C args make those uses separate uopt
+// The (s32) casts on the ModelRenderer_AttachDisplayObjectTo args make those uses separate uopt
 // expressions, so &D_83404130 is rematerialised at every use as in retail.
 void func_83400B98(void) {
     void *block;
@@ -296,7 +296,7 @@ void func_83400B98(void) {
     }
     n = 1;
     for (i = 0; i < n; i++) {
-        func_8003F018(B250 + i * 0x168);
+        ModelRenderer_AttachDisplayObject(B250 + i * 0x168);
         OF(B250 + i * 0x168, 0x24) = 0.0f;
         OF(B250 + i * 0x168, 0x2C) = 0.0f;
         OF(B250 + i * 0x168, 0x28) = 0.0f;
@@ -313,7 +313,7 @@ void func_83400B98(void) {
         *(s32 *)(P164 + 0x2D0) = BinArchive_Open(func_800356CC(0), 0, 1, 1);
         *(void **)(P164 + 0x2D4) = BinArchive_GetFile(*(s32 *)(P164 + 0x2D0), *(s16 *)(P164 + 0x658) - 1);
     }
-    func_8003F03C(B688, (s32)new_var);
+    ModelRenderer_AttachDisplayObjectTo(B688, (s32)new_var);
     OF(B688, 0x38) = 0.0f;
     OF(B688, 0x34) = OF(B688, 0x38);
     OF(B688, 0x30) = OF(B688, 0x34);
@@ -321,7 +321,7 @@ void func_83400B98(void) {
     OF(B688, 0x2C) = 0.0f;
     OF(B688, 0x28) = 0.0f;
     for (i = 0; i < 1; i++) {
-        func_8003F03C(B3B8 + i * 0x168, (s32)new_var);
+        ModelRenderer_AttachDisplayObjectTo(B3B8 + i * 0x168, (s32)new_var);
         OF(B3B8 + i * 0x168, 0x24) = 0.0f;
         OF(B3B8 + i * 0x168, 0x2C) = 0.0f;
         OF(B3B8 + i * 0x168, 0x28) = 0.0f;
@@ -1063,10 +1063,10 @@ void func_83402B10(void) {
     u8 *model;
 
     D_834041B0 = 0;
-    func_8003F1DC(&D_83404250);
-    func_8003F114(&D_83404250, 0, D_834047F2,
+    ModelRenderer_ClearDisplayObject(&D_83404250);
+    Model_InitDisplayObject(&D_83404250, 0, D_834047F2,
                   **(s32 **)((u8 *)*(void **)((u8 *)D_8340424C + 0x38) + 8));
-    func_8003F114(&D_83404688, 0, -1, (void *)D_83404800);
+    Model_InitDisplayObject(&D_83404688, 0, -1, (void *)D_83404800);
     *(u8 *)(&D_83404688 + 0x1D) = 0xFF;
     model_scale = func_8004B888(D_83404164->unk_658);
     *(f32 *)(&D_83404688 + 0x2C) = 0.0f;
@@ -1163,7 +1163,7 @@ void func_83402DA8(void) {
         *(f32 *)((u8 *)&D_83404688 + 0x38) = height + 0.0085;
         height = *(f32 *)((u8 *)&D_83404688 + 0x38);
     } else if (*(u8 *)((u8 *)&D_83404688 + 0x1D) < 0x19) {
-        func_8003F1DC(&D_83404688);
+        ModelRenderer_ClearDisplayObject(&D_83404688);
         height = *(f32 *)((u8 *)&D_83404688 + 0x38);
     } else {
         *(u8 *)((u8 *)&D_83404688 + 0x1D) -= 0x14;
@@ -1270,7 +1270,7 @@ s32 func_83402FE8(s32 arg0) {
     case 3:
         D_83404888 = D_83403DCC;
         *(s32 *)((u8 *)&D_83404188 + 0x10) = 1;
-        func_8003F114(&D_834043B8, 0, -1, (void *)D_834047F8);
+        Model_InitDisplayObject(&D_834043B8, 0, -1, (void *)D_834047F8);
         func_8003F210(&D_834043B8, 0);
         ModelAnim_SetFrame(&D_834043B8, 0);
         *(s32 *)((u8 *)&D_83404188 + 0xC) = 0;

@@ -693,9 +693,9 @@ void Fragment53_InitRoundState(void) {
     func_86501280();
     for (i = 0; i < 4; i++) {
         D_8650F200[i].unk_01E.x = -512;
-        func_8003F1DC(&D_8650F200[i]);
+        ModelRenderer_ClearDisplayObject(&D_8650F200[i]);
         for (j = 0; j < 2; j++) {
-            func_8003F1DC(D_865105B0 + i * 0x2D0 + j * 0x168);
+            ModelRenderer_ClearDisplayObject(D_865105B0 + i * 0x2D0 + j * 0x168);
         }
     }
     D_8650D9D8 = -70;
@@ -1124,23 +1124,23 @@ void func_86503B98(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
             }
         }
         if (D_8650C5E4 == *(s32 *)((u8 *)state + 0x2C)) {
-            func_8003F114(D_865105B0 + index * 0x2D0, 0, -1, *(s32 *)(D_8650DB50 + index * 2));
-            func_8003F114(D_865105B0 + index * 0x2D0 + 0x168, 0, -1, *(s32 *)(D_8650DB50 + index * 2 + 1));
+            Model_InitDisplayObject(D_865105B0 + index * 0x2D0, 0, -1, *(s32 *)(D_8650DB50 + index * 2));
+            Model_InitDisplayObject(D_865105B0 + index * 0x2D0 + 0x168, 0, -1, *(s32 *)(D_8650DB50 + index * 2 + 1));
             entry = (u8 *)D_86510010 + offset;
             if (*(s32 *)((u8 *)state + 0x54) == 3) {
                 entry = (u8 *)D_86510010 + offset;
-                func_8003F114(entry, 0, -1, D_8650DB78);
+                Model_InitDisplayObject(entry, 0, -1, D_8650DB78);
             } else {
-                func_8003F114(entry, 0, -1, D_8650DB74);
+                Model_InitDisplayObject(entry, 0, -1, D_8650DB74);
             }
             func_8003F210(entry, 0);
             ModelAnim_SetSpeed(entry, 0x10000);
         }
         if (((s32)*(s32 *)((u8 *)D_86510010 + offset + 0x48) >> 16) == 0xF) {
-            func_8003F1DC((u8 *)D_86510010 + offset);
+            ModelRenderer_ClearDisplayObject((u8 *)D_86510010 + offset);
         }
         if (D_8650C5E4 == (*(s32 *)((u8 *)state + 0x2C) + 1)) {
-            func_8003F1DC((u8 *)D_8650F200 + offset);
+            ModelRenderer_ClearDisplayObject((u8 *)D_8650F200 + offset);
         }
         if (*(s32 *)((u8 *)state + 4) > 0) {
             *(s32 *)((u8 *)state + 4) += 1;
@@ -1192,7 +1192,7 @@ void func_865040E4(s32 arg0) {
         if (D_8650C49C[arg0] < -0x1C2) {
             *(s32 *)((u8 *)&D_8650C5E0 + 0x44) = 1;
             for (i = 0; i < 4; i++) {
-                func_8003F114(&D_8650F200[i], 0, -1, D_8650DB24);
+                Model_InitDisplayObject(&D_8650F200[i], 0, -1, D_8650DB24);
                 D_8650C49C[i] = -0x352 - D_8650C49C[i];
             }
         }
@@ -1253,8 +1253,8 @@ void func_865040E4(s32 arg0) {
             v1 = 400 - -(s32)(Math_NextLcg() % 101);
             D_8650C49C[i] = v1;
             *(s32 *)((u8 *)&D_86511698[i] + 0x7C) = v1;
-            func_8003F1DC(&D_8650DB80[i]);
-            func_8003F1DC(&D_8650F7A0[i]);
+            ModelRenderer_ClearDisplayObject(&D_8650DB80[i]);
+            ModelRenderer_ClearDisplayObject(&D_8650F7A0[i]);
         }
         break;
     case 3:

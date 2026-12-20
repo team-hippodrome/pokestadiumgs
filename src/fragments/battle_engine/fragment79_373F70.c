@@ -67,7 +67,7 @@ void func_84104818(u8 *arg0) {
     }
     *(s32 *)((u8 *)D_8418D2A0 + i * 0x16C + 0x168) = 0;
     ((u8 *)D_8418D2A0 + i * 0x16C)[2] &= 0xFFFD;
-    func_8003F1DC((u8 *)D_8418D2A0 + i * 0x16C);
+    ModelRenderer_ClearDisplayObject((u8 *)D_8418D2A0 + i * 0x16C);
 }
 extern void func_84104818(u8 *);
 void func_8410488C(u8 *arg0) {
@@ -80,7 +80,7 @@ void BattleAnim_SetModelAnimFrame(u8 *arg0, s16 arg1) {
 }
 
 void func_841048E0(u8 *arg0, s16 arg1) {
-    func_8003F114(arg0, 0, -1, D_8418CA20[arg1]);
+    Model_InitDisplayObject(arg0, 0, -1, D_8418CA20[arg1]);
 }
 
 extern void ModelAnim_BindTransformCurve(u8 *, s32, s32, s32);

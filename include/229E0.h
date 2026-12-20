@@ -645,16 +645,16 @@ void func_80033C50(s32 arg0) ;
 void func_80033C58(u8 arg0) ;
 
 extern u8 D_800D2C6B;
-extern u8 func_800347E8(u8);
+extern u8 GbAudio_ReadStreamByte(u8);
 extern void func_80033ED8(u8, u8);
 extern void GbAudio_ReadChannelParameters(u8, u8);
 extern void func_80033ED0(void);
-extern void func_800348C4(u8, u8);
-extern s32 func_80034838(u8, u8, u8);
+extern void GbAudio_SetNoteDuration(u8, u8);
+extern s32 GbAudio_GetNoteFrequency(u8, u8, u8);
 extern void func_800339DC(u8);
 void GbAudio_ProcessChannelStream(u8 channel) ;
 
-extern u8 func_800347E8(u8 arg0);
+extern u8 GbAudio_ReadStreamByte(u8 arg0);
 void GbAudio_ReadChannelParameters(u8 channel, u8 value) ;
 
 extern void (*D_800921E4[])(u8, u8);
@@ -752,7 +752,7 @@ void func_800347DC(s32 arg0, s32 arg1) ;
 
 extern u8 func_80034D98(const u8 *);
 
-void func_800348C4(u8 arg0, u8 arg1)
+void GbAudio_SetNoteDuration(u8 arg0, u8 arg1)
 ;
 
 void func_8003492C(u8 arg0, u16 arg1) ;
@@ -768,7 +768,7 @@ void func_80034A94(u16 arg0) ;
 
 extern const u8 *D_80094454[];
 extern u8 GbAudio_StartSequenceChannel(const u8 *command);
-extern u8 func_80034CF8(const u8 *arg0);
+extern u8 GbAudio_ReadByte(const u8 *arg0);
 void GbAudio_StartSequence(u16 sequence, u16 parameter, u16 volume)
 ;
 
@@ -1492,21 +1492,21 @@ extern S1_GraphNode* GeoNode_CreateContainer(S1_MainPoolState*, S1_GraphNode*);
 extern u8 D_80126438[];
 void ModelRenderer_InitDisplayRoots(void) ;
 
-extern void func_8003F03C(s32, S1_unk_D_86002F58_004_000 *);
-void func_8003F018(s32 arg0) ;
+extern void ModelRenderer_AttachDisplayObjectTo(s32, S1_unk_D_86002F58_004_000 *);
+void ModelRenderer_AttachDisplayObject(s32 arg0) ;
 
 extern S1_unk_D_86002F58_004_000 *GeoNode_CreateModelPart(S1_MainPoolState *, void *, s16, S1_Vec3f *, S1_Vec3s *, S1_Vec3f *);
-void func_8003F03C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) ;
+void ModelRenderer_AttachDisplayObjectTo(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) ;
 
 void ModelRenderer_AttachSecondaryDisplayObject(void *arg0) ;
 
 extern void func_8007074C(void *);
 extern void func_8006D430(s32);
-void func_8003F114(S1_unk_D_86002F58_004_000 *node, s16 animation, s16 model, void *data) ;
+void Model_InitDisplayObject(S1_unk_D_86002F58_004_000 *node, s16 animation, s16 model, void *data) ;
 
 extern void func_8006D438();
 
-void func_8003F1DC(S1_unk_D_86002F58_004_000 *arg0) ;
+void ModelRenderer_ClearDisplayObject(S1_unk_D_86002F58_004_000 *arg0) ;
 
 typedef SceneAnimationBank *(*SceneAnimationBankGetter)(s32, s32);
 typedef struct {

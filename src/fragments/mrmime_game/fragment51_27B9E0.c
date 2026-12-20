@@ -528,8 +528,8 @@ void func_86306D3C(void) {
     if (obj != NULL) {
         data = *(u8 **)(obj + 0x20);
         node = obj + 0x24;
-        func_8003F1DC(node);
-        func_8003F114(node, 0, -1, D_863075D8->unk_100);
+        ModelRenderer_ClearDisplayObject(node);
+        Model_InitDisplayObject(node, 0, -1, D_863075D8->unk_100);
         *(u8 **)(obj + 0x38) = obj;
         *(s32 *)(obj + 0xC) |= 0x10000000;
         *(s16 *)(obj + 0x46) = -0x2000;

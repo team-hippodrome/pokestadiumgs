@@ -624,8 +624,8 @@ void func_87E17928(u8 *arg0) {
 
     entry = func_87F025B8(arg0 + 0x1C, func_87E177E0);
     if (entry != NULL) {
-        func_8003F1DC(entry + 0x24);
-        func_8003F114(entry + 0x24, 0, -1, *(s32 *)(arg0 + 0x10));
+        ModelRenderer_ClearDisplayObject(entry + 0x24);
+        Model_InitDisplayObject(entry + 0x24, 0, -1, *(s32 *)(arg0 + 0x10));
         scale = 1.2f;
         entry[0x25] &= ~1;
         entry[0x26] |= 0x10;

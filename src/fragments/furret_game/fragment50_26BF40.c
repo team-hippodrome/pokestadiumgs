@@ -15,8 +15,8 @@ extern s32 ModelAnim_IsFinished(u8 *);
 extern s32 func_8003EC54(u8 *);
 extern void func_87F02684(s32);
 extern s32 func_8620581C(s32, u8 *, u8 *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(u8 *, s16, s16, void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 extern s32 ModelAnim_HasCrossedFrame(u8 *, s16);
 extern void func_800277F0(u16, void *);
 extern u8 *func_87F025B8(u8 *, void (*)(void));
@@ -301,8 +301,8 @@ void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
 
     if (*(u32 *)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 24 + 474044) & 0x80000000) {
         if (D_87F119DC->unk_64 != 3) {
-            func_8003F1DC(((u8 *)D_87F119DC) + 36);
-            func_8003F114(((u8 *)D_87F119DC) + 36, 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
+            ModelRenderer_ClearDisplayObject(((u8 *)D_87F119DC) + 36);
+            Model_InitDisplayObject(((u8 *)D_87F119DC) + 36, 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
             func_8003F210(((u8 *)D_87F119DC) + 36, 3);
             *(s16 *)(((u8 *)D_87F119DC->unk_68) + 6) = 66;
             return;
@@ -329,8 +329,8 @@ void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
             return;
         }
         if (D_87F119DC->unk_64 != 4) {
-            func_8003F1DC(((u8 *)D_87F119DC) + 36);
-            func_8003F114(((u8 *)D_87F119DC) + 36, 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
+            ModelRenderer_ClearDisplayObject(((u8 *)D_87F119DC) + 36);
+            Model_InitDisplayObject(((u8 *)D_87F119DC) + 36, 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
             func_8003F210(((u8 *)D_87F119DC) + 36, 4);
             *(s16 *)(((u8 *)D_87F119DC->unk_68) + 6) = 116;
         }
@@ -384,8 +384,8 @@ void SceneModel_InitPlayers(void) {
         model = func_87F025B8((u8 *)D_8620E198 + 467556, callback);
         if (model != NULL) {
             work = model + 36;
-            func_8003F1DC(work);
-            func_8003F114(work, 0, -1, *(void **)((u8 *)D_8620E198 + player_index * 8 + 332));
+            ModelRenderer_ClearDisplayObject(work);
+            Model_InitDisplayObject(work, 0, -1, *(void **)((u8 *)D_8620E198 + player_index * 8 + 332));
             func_8003F210(work, 0);
             work = *(u8 **)(model + 32);
             scale = D_8620E198->unk_D8 * 0.31f;

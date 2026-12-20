@@ -252,7 +252,7 @@ void func_841350AC(u8 arg0, u8 arg1, u8 arg2) {
     }
 }
 #include "color_adjustment.h"
-extern ColorAdjustment func_8003F5AC(u8 *);
+extern ColorAdjustment Model_ComputeNicknameColorVariant(u8 *);
 extern void *D_841951F8[];
 void BattleSnapshot_SetPartyMember(u8 *snapshot, u8 side, u8 index) {
     u8 *party;
@@ -265,7 +265,7 @@ void BattleSnapshot_SetPartyMember(u8 *snapshot, u8 side, u8 index) {
     } else {
         *(u16 *)(dst + 12) = Pokemon_GetDisplaySpecies(party);
         *(u16 *)(dst + 20) = *(u16 *)(party + 22);
-        *(ColorAdjustment *)(dst + 24) = func_8003F5AC(party);
+        *(ColorAdjustment *)(dst + 24) = Model_ComputeNicknameColorVariant(party);
     }
     *(u16 *)(dst + 14) = *(u16 *)(party + 38);
     *(u16 *)(dst + 16) = party[36];
@@ -2922,7 +2922,7 @@ extern void _bcopy(void *, void *, s32);
 extern s32 func_80064728(void *);
 extern u8 Pokemon_GetType1(u8);
 extern u8 Pokemon_GetType2(u8);
-extern ColorAdjustment func_8003F5AC(u8 *);
+extern ColorAdjustment Model_ComputeNicknameColorVariant(u8 *);
 extern void _bzero(void *, s32);
 void func_8413D6D4(u8 *arg0, u8 *arg1) {
     u8 i;
@@ -2938,7 +2938,7 @@ void func_8413D6D4(u8 *arg0, u8 *arg1) {
     _bcopy(arg1 + 0x2A, arg0 + 0x3C, 0xA);
     for (i = 0; i < 7; ++i)
         *(arg0 + i + 0x1E) = 7;
-    *(ColorAdjustment *)(arg0 + 0x50) = func_8003F5AC(arg1);
+    *(ColorAdjustment *)(arg0 + 0x50) = Model_ComputeNicknameColorVariant(arg1);
 }
 
 extern u8 Move_GetBasePp(u8);

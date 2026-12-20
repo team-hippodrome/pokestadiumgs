@@ -225,8 +225,8 @@ void func_86400804(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
     object = func_87F025B8((u8 *)D_86416C00 + 0x3334, (void *)func_864002CC);
     if (object != NULL) {
         GeoNode_SetCallback(object + 0x24, (void *)func_864007B8, object);
-        func_8003F1DC(object + 0x24);
-        func_8003F114(object + 0x24, 0, -1, *(s32 *)((u8 *)D_86416C00 + 0x7B8));
+        ModelRenderer_ClearDisplayObject(object + 0x24);
+        Model_InitDisplayObject(object + 0x24, 0, -1, *(s32 *)((u8 *)D_86416C00 + 0x7B8));
         *(u8 *)(object + 0x26) |= 0x10;
         sp2C = Math_NextLcg();
         if ((((f32)Display_GetRefreshRate() / 60.0f) * 6.0f) >= 0.0f) {
@@ -416,8 +416,8 @@ void func_864012A0(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
         child = *(u8 **)(object + 0x20);
         *(u8 **)(object + 0x38) = object;
         base = object + 0x24;
-        func_8003F1DC(base);
-        func_8003F114(base, 0, -1, *(s32 *)((u8 *)D_86416C00 + 0x7B4));
+        ModelRenderer_ClearDisplayObject(base);
+        Model_InitDisplayObject(base, 0, -1, *(s32 *)((u8 *)D_86416C00 + 0x7B4));
         *(s32 *)(object + 0x0C) |= 0x10000000;
         *(s32 *)(object + 0x1C) = 0;
         *(f32 *)(object + 0x48) = arg1;
@@ -1622,21 +1622,21 @@ void func_86404A0C(u8 *arg0) {
     case 4:
         if (*(s32 *)(arg0 + 0xC) & 0x40000) {
             if (*(s32 *)(arg0 + 0x30) != ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]) {
-                func_8003F1DC(arg0 + 0x24);
-                func_8003F114(arg0 + 0x24, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]);
+                ModelRenderer_ClearDisplayObject(arg0 + 0x24);
+                Model_InitDisplayObject(arg0 + 0x24, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]);
             }
             func_8003F210(arg0 + 0x24, 0);
         } else if (*(s32 *)(child + 0x20) > 0) {
             if (*(s32 *)(arg0 + 0x30) != ((s32 *)((u8 *)D_86416C00 + 0x798))[*(s32 *)child]) {
-                func_8003F1DC(arg0 + 0x24);
-                func_8003F114(arg0 + 0x24, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x798))[*(s32 *)child]);
+                ModelRenderer_ClearDisplayObject(arg0 + 0x24);
+                Model_InitDisplayObject(arg0 + 0x24, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x798))[*(s32 *)child]);
             }
             func_8003F210(arg0 + 0x24, 4);
             func_8002781C(0x5001, *(u8 *)(child + 3), child + 0x58);
         } else {
             if (*(s32 *)(arg0 + 0x30) != ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]) {
-                func_8003F1DC(arg0 + 0x24);
-                func_8003F114(arg0 + 0x24, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]);
+                ModelRenderer_ClearDisplayObject(arg0 + 0x24);
+                Model_InitDisplayObject(arg0 + 0x24, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]);
                 ModelAnim_SetFrame(arg0 + 0x24, (s16)(Math_NextLcg() % 7));
             }
             func_8003F210(arg0 + 0x24, 1);
@@ -1652,8 +1652,8 @@ void func_86404A0C(u8 *arg0) {
         break;
     case 5:
         if (*(s32 *)(arg0 + 0x30) != ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]) {
-            func_8003F1DC(arg0 + 0x24);
-            func_8003F114(arg0 + 0x24, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]);
+            ModelRenderer_ClearDisplayObject(arg0 + 0x24);
+            Model_InitDisplayObject(arg0 + 0x24, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]);
         }
         if (*(s32 *)(arg0 + 0xC) & 0x20000) {
             if (*(s32 *)(arg0 + 0xC) & 0x10000) {
@@ -1997,8 +1997,8 @@ void func_864057E0(void) {
         if (object != NULL) {
             unk = *(u8 **)(object + 0x20);
             child = object + 0x24;
-            func_8003F1DC(child);
-            func_8003F114(child, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x788))[i]);
+            ModelRenderer_ClearDisplayObject(child);
+            Model_InitDisplayObject(child, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x788))[i]);
             func_8003F210(child, 1);
             ModelAnim_SetFrame(child, (s16)(Math_NextLcg() % 7));
             *(s32 *)(unk + 0x00) = i;
@@ -2064,7 +2064,7 @@ void func_864057E0(void) {
 
 // The three 0.37f stores are separate literals: the ROM holds three 0.37f words at
 // 0x86409B78-0x86409B80 even though the compiled code loads only one of them.
-void func_86405BEC(void) { u8 *obj; f32 value; obj = (u8 *)D_86416C00 + 0xC8BC; func_8003F03C(obj, D_86409C70); func_8003F1DC(obj); func_8003F114(obj, 0, -1, *(s32 *)((u8 *)D_86416C00 + 0x7A8)); *(f32 *)(obj + 0x38) = 0.37f; *(f32 *)(obj + 0x34) = 0.37f; *(f32 *)(obj + 0x30) = 0.37f; obj = (u8 *)D_86416C00 + 0xCA24; func_8003F018(obj); func_8003F1DC(obj); func_8003F114(obj, 0, -1, *(s32 *)((u8 *)D_86416C00 + 0x7AC)); value = 0.37f; *(f32 *)(obj + 0x38) = value; *(f32 *)(obj + 0x34) = value; *(f32 *)(obj + 0x30) = value; }
+void func_86405BEC(void) { u8 *obj; f32 value; obj = (u8 *)D_86416C00 + 0xC8BC; ModelRenderer_AttachDisplayObjectTo(obj, D_86409C70); ModelRenderer_ClearDisplayObject(obj); Model_InitDisplayObject(obj, 0, -1, *(s32 *)((u8 *)D_86416C00 + 0x7A8)); *(f32 *)(obj + 0x38) = 0.37f; *(f32 *)(obj + 0x34) = 0.37f; *(f32 *)(obj + 0x30) = 0.37f; obj = (u8 *)D_86416C00 + 0xCA24; ModelRenderer_AttachDisplayObject(obj); ModelRenderer_ClearDisplayObject(obj); Model_InitDisplayObject(obj, 0, -1, *(s32 *)((u8 *)D_86416C00 + 0x7AC)); value = 0.37f; *(f32 *)(obj + 0x38) = value; *(f32 *)(obj + 0x34) = value; *(f32 *)(obj + 0x30) = value; }
 
 extern s32 func_87F026E8(s32, void *);
 extern void func_86409240(s32);

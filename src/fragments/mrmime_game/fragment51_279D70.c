@@ -77,8 +77,8 @@ void func_86304318(f32 x, f32 y, f32 z, f32 scale, u8 kind) {
     object = func_87F025B8(((u8 *)D_863075D8) + 0x1F84, func_8630421C);
     if (object != NULL) {
         base = object + 0x24;
-        func_8003F1DC(base);
-        func_8003F114(base, 0, -1, D_863075D8->unk_128);
+        ModelRenderer_ClearDisplayObject(base);
+        Model_InitDisplayObject(base, 0, -1, D_863075D8->unk_128);
         *(f32 *)(object + 0x48) = x;
         *(f32 *)(object + 0x4C) = y;
         *(f32 *)(object + 0x50) = z;
@@ -146,8 +146,8 @@ void func_86304544(u8 *parent) {
         f32 scale;
         u8 *owner;
 
-        func_8003F1DC(object + 0x24);
-        func_8003F114(object + 0x24, 0, -1, D_863075D8->unk_124);
+        ModelRenderer_ClearDisplayObject(object + 0x24);
+        Model_InitDisplayObject(object + 0x24, 0, -1, D_863075D8->unk_124);
         scale = D_86307548;
         owner = *(u8 **)(parent + 0x20);
         *(u8 **)(object + 0x38) = parent;

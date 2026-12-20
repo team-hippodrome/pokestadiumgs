@@ -126,8 +126,8 @@ void func_87F003F8(s32 arg0, s32 arg1) {
 
 extern void func_87F026E8(void *, void *);
 extern u8 *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(u8 *, s16, s16, void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 void func_87F00534(f32 arg0, f32 arg1) {
     u8 *obj;
 
@@ -135,8 +135,8 @@ void func_87F00534(f32 arg0, f32 arg1) {
     obj = func_87F025B8((u8 *)D_87F11768 + 0x20, func_87F00138);
     if (obj != NULL) {
         GeoNode_SetCallback(obj + 0x24, NULL, obj);
-        func_8003F1DC(obj + 0x24);
-        func_8003F114(obj + 0x24, 0, -1, *(void **)((u8 *)D_87F11768 + 0x1C0));
+        ModelRenderer_ClearDisplayObject(obj + 0x24);
+        Model_InitDisplayObject(obj + 0x24, 0, -1, *(void **)((u8 *)D_87F11768 + 0x1C0));
         *(f32 *)(obj + 0x48) = arg0;
         *(f32 *)(obj + 0x4C) = arg1;
         *(f32 *)(obj + 0x54) = 0.0f;

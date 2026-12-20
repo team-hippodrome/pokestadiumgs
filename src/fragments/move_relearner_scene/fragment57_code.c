@@ -48,8 +48,8 @@ extern S1_unk_D_86002F58_004_000 D_8330A4D0[];
 extern u8 D_8330A338[];
 #define F338 (*(f32 *)D_8330A338)
 extern s32 func_8003C9B8();
-extern void func_8003F1DC(void *);
-extern void func_8003F114(u8 *, s16, s16, void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 
 #define A2B0(type, off) (*(type *)((u8 *)&D_8330A2B0 + (off)))
 #define AA70(type, off) (*(type *)((u8 *)D_8330AA70 + (off)))
@@ -87,7 +87,7 @@ void func_83300020(s32 arg0) {
         Vec3f_SetComponentsDuplicate(&A2B0(f32, 0x7C), F338, D_8330A33C, D_8330A340);
         Vec3f_SetComponentsDuplicate(&A2B0(f32, 0x88), F338, D_8330A33C, D_8330A340);
         Vec3f_SetComponentsDuplicate(&A2B0(f32, 0xC4), F338, D_8330A33C, D_8330A340);
-        func_8003F114((u8 *)D_8330AA70, 0, -1, (void *)D_8330ABF4);
+        Model_InitDisplayObject((u8 *)D_8330AA70, 0, -1, (void *)D_8330ABF4);
         AA70(u8, 0x1D) = 0xFF;
         A2B0(s32, 0x20) = 1;
         return;
@@ -109,7 +109,7 @@ void func_83300020(s32 arg0) {
             visible = 0;
         }
         if (alpha < 6) {
-            func_8003F1DC(D_8330AA70);
+            ModelRenderer_ClearDisplayObject(D_8330AA70);
             AA70(u8, 0x1D) = 0;
             A2B0(s32, 0x20) = 0;
             alpha = AA70(u8, 0x1D);
@@ -598,14 +598,14 @@ s32 func_833018B8(s32 arg0, void *arg1) {
 
 extern ColorAdjustment D_8330A2A4;
 extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, ColorAdjustment, s32);
-extern ColorAdjustment func_8003F5AC(u8 *);
+extern ColorAdjustment Model_ComputeNicknameColorVariant(u8 *);
 extern s32 Pokemon_IsShinyDvs(s32);
 void func_833018E8(void) {
     unk_func_833018E8 *var_s0 = (unk_func_833018E8 *)(D_83308E34 + 4);
     s32 var_v0;
 
     PokeIcon_RequestFrameLoadWithVariant(D_8330A4CC, D_8330ABDA, D_8330A2A4, D_8330A2A8);
-    D_8330A2A4 = func_8003F5AC((u8 *)var_s0);
+    D_8330A2A4 = Model_ComputeNicknameColorVariant((u8 *)var_s0);
     D_8330A2A8 = Pokemon_IsShinyDvs(var_s0->unk_16);
     if (*(s16 *)(D_83308E34 + 2) != -1) {
         D_8330ABDC = var_s0->unk_02[*(s16 *)(D_83308E34 + 2)];
@@ -628,8 +628,8 @@ extern u32 Math_NextLcg(void);
 // Declared non-void here: retail never reuses $v0 after this call.
 extern s32 PokeIcon_WaitFrameLoad(s32);
 extern void *BinArchive_GetFile(s32, s32);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(u8 *, s16, s16, void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 extern S1_unk_D_86002F58_004_000 D_8330A4D0[];
 extern s32 D_8330ABE0;
 extern void func_83303AB0(s32);
@@ -681,8 +681,8 @@ void func_833019CC(void) {
     D_8330AC00 = D_8330AC04;
     *(s16 *)(D_8330AC00 + 0x658) = D_8330ABD8;
     *(void **)(D_8330AC00 + 0x2D4) = BinArchive_GetFile(*(s32 *)(D_8330AC00 + 0x2D0), *(s16 *)(D_8330AC00 + 0x658) - 1);
-    func_8003F1DC(&D_8330A4D0);
-    func_8003F114((u8 *)&D_8330A4D0, 0, D_8330ABDA, **(void ***)(*(u8 **)(D_8330A4CC + 0x38) + 8));
+    ModelRenderer_ClearDisplayObject(&D_8330A4D0);
+    Model_InitDisplayObject((u8 *)&D_8330A4D0, 0, D_8330ABDA, **(void ***)(*(u8 **)(D_8330A4CC + 0x38) + 8));
     scale = func_8004B888(*(s16 *)(D_8330AC00 + 0x658));
     A4D0_F(0x38) = scale;
     A4D0_F(0x34) = scale;
@@ -713,8 +713,8 @@ extern s32 WidgetTree_RunMessagePanelSilent(void *, s32);
 extern void func_80041E2C(void);
 extern void func_87F024CC(void);
 extern void func_87F02CE0(void *, void *, s32);
-extern void func_8003F018(void *);
-extern void func_8003F03C(s32, void *);
+extern void ModelRenderer_AttachDisplayObject(void *);
+extern void ModelRenderer_AttachDisplayObjectTo(s32, void *);
 extern s32 func_800356CC(s32);
 extern s32 BinArchive_Open(s32, s32, s32, s32);
 extern ColorAdjustment D_833091E0;
@@ -755,7 +755,7 @@ s32 func_83301C60(void) {
     }
     n = 1;
     for (i = 0; i < n; i++) {
-        func_8003F018(&D_8330A4D0[i]);
+        ModelRenderer_AttachDisplayObject(&D_8330A4D0[i]);
         D_8330ABD8 = *(u8 *)(D_83308E34 + 4);
         D_8330A4D0[i].unk_030.x = 8.0f;
         D_8330A4D0[i].unk_030.z = 8.0f;
@@ -766,7 +766,7 @@ s32 func_83301C60(void) {
             func_80041FA0(D_8330A4CC, *(u16 *)((u8 *)&D_8330ABD8 + 2), D_833091E0);
         } else {
             PokeIcon_RequestFrameLoadWithVariant(D_8330A4CC, *(u16 *)((u8 *)&D_8330ABD8 + 2), D_8330A2A4, D_8330A2A8);
-            D_8330A2A4 = func_8003F5AC(D_83308E34 + 4);
+            D_8330A2A4 = Model_ComputeNicknameColorVariant(D_83308E34 + 4);
             D_8330A2A8 = Pokemon_IsShinyDvs(*(u16 *)(D_83308E34 + 0x1A));
             func_833018E8();
         }
@@ -782,7 +782,7 @@ s32 func_83301C60(void) {
         *(s32 *)(D_8330AC00 + 0x2D0) = BinArchive_Open(func_800356CC(0), 0, 1, 1);
         *(void **)(D_8330AC00 + 0x2D4) = BinArchive_GetFile(*(s32 *)(D_8330AC00 + 0x2D0), *(s16 *)(D_8330AC00 + 0x658) - 1);
     }
-    func_8003F03C((s32)D_8330AA70, &D_8330A258);
+    ModelRenderer_AttachDisplayObjectTo((s32)D_8330AA70, &D_8330A258);
     *(f32 *)((u8 *)D_8330AA70 + 0x30) = 0.45f;
     *(f32 *)((u8 *)D_8330AA70 + 0x38) = 0.45f;
     *(f32 *)((u8 *)D_8330AA70 + 0x34) = 0.45f;
@@ -790,7 +790,7 @@ s32 func_83301C60(void) {
     *(f32 *)((u8 *)D_8330AA70 + 0x2C) = 0.0f;
     *(f32 *)((u8 *)D_8330AA70 + 0x28) = 0.0f;
     for (i = 0; i < 3; i++) {
-        func_8003F018(&D_8330A638[i]);
+        ModelRenderer_AttachDisplayObject(&D_8330A638[i]);
         D_8330A638[i].unk_030.x = 1.0f;
         D_8330A638[i].unk_030.z = 1.0f;
         D_8330A638[i].unk_030.y = 1.0f;
@@ -3740,8 +3740,8 @@ s32 func_83307C7C(s32 arg0) {
         }
         break;
     case 1:
-        func_8003F1DC(&D_8330A4D0);
-        func_8003F1DC(D_8330AA70);
+        ModelRenderer_ClearDisplayObject(&D_8330A4D0);
+        ModelRenderer_ClearDisplayObject(D_8330AA70);
         func_80021ED8(0x56);
         *(Func83307C7CBlob48 *)&D_8330AC08 = *(Func83307C7CBlob48 *)D_8330907C;
         *(Func83307C7CBlob110 *)&D_8330A2B0 = *(Func83307C7CBlob110 *)D_83308F68;
@@ -3755,7 +3755,7 @@ s32 func_83307C7C(s32 arg0) {
         F32(0xD4) = 10.0f;
         F32(0xDC) = 100.0f;
         func_87F034CC(&D_8330AC38);
-        func_8003F114(D_8330A638, 0, -1, D_8330ABE8[0]);
+        Model_InitDisplayObject(D_8330A638, 0, -1, D_8330ABE8[0]);
         func_8003F210(D_8330A638, 0);
         func_8003F3BC((s32 *)D_8330A638, 0);
         ModelAnim_SetFrame(D_8330A638, 0);
@@ -3775,8 +3775,8 @@ s32 func_83307C7C(s32 arg0) {
         if (StageContext_GetFadeMode() == 1) {
             StageFade_StartFromOpaque(0xA);
             D_8330A2B0.unk_10 = 2;
-            func_8003F1DC(D_8330A638);
-            func_8003F114(D_8330A7A0, 0, -1, D_8330ABEC);
+            ModelRenderer_ClearDisplayObject(D_8330A638);
+            Model_InitDisplayObject(D_8330A7A0, 0, -1, D_8330ABEC);
             func_8003F210(D_8330A7A0, 0);
             ModelAnim_SetFrame(D_8330A7A0, 0);
             D_8330A2B0.frame = 0;
@@ -3798,8 +3798,8 @@ s32 func_83307C7C(s32 arg0) {
         D_8330A2B0.unk_10 = 3;
         D_8330A2B0.frame = 0;
         F32(0xDC) = 5.0f;
-        func_8003F1DC(D_8330A7A0);
-        func_8003F114(D_8330A908, 0, -1, D_8330ABF0);
+        ModelRenderer_ClearDisplayObject(D_8330A7A0);
+        Model_InitDisplayObject(D_8330A908, 0, -1, D_8330ABF0);
         func_8003F210(D_8330A908, 0);
         S32(0) = 6;
         break;
@@ -3825,7 +3825,7 @@ s32 func_83307C7C(s32 arg0) {
             D_833090D4 = 0x4000;
             D_833090D8 = 0;
             F32(0xDC) = 100.0f;
-            func_8003F1DC(D_8330A908);
+            ModelRenderer_ClearDisplayObject(D_8330A908);
             S32(0) = 8;
             S32(0x40) = 1;
             func_83303AB0(D_8330ABD8);
@@ -3887,8 +3887,8 @@ s32 func_83307C7C(s32 arg0) {
                 S32(0x58) = -1;
                 S32(0x3C) = 0;
                 D_8330AC20 = 0;
-                func_8003F1DC(&D_8330A4D0);
-                func_8003F1DC(D_8330AA70);
+                ModelRenderer_ClearDisplayObject(&D_8330A4D0);
+                ModelRenderer_ClearDisplayObject(D_8330AA70);
                 func_87F034CC(&D_8330AC38);
                 S32(0) = 0xB;
                 S32(0x58) = 1;

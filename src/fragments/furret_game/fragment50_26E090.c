@@ -20,8 +20,8 @@ extern s32 ResourceManager_GetTexture(s32, s32);
 extern u8 *Texture_GetData(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 extern u8 *func_87F025B8(void *, void (*)(void));
-extern void func_8003F1DC(void *);
-extern void func_8003F114(u8 *, s16, s16, void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 extern void func_87F024F4(void *, u8 *, s32);
 
 void SceneAux_UpdatePosition(s32 event, S1_unk_D_86002F58_004_000 *node) {
@@ -66,8 +66,8 @@ void SceneAux_CreateModels(void) {
         item = func_87F025B8(((u8 *)D_8620E198) + 472380, 0);
         if (item != 0) {
             GeoNode_SetCallback((struct S1_GraphNode *)(item + 36), (AuxGraphCallback)SceneAux_UpdatePosition, item);
-            func_8003F1DC(item + 36);
-            func_8003F114(item + 36, 0, -1, D_8620E198->unk_170);
+            ModelRenderer_ClearDisplayObject(item + 36);
+            Model_InitDisplayObject(item + 36, 0, -1, D_8620E198->unk_170);
             *(s32 *)(item + 56) = index;
             *(f32 *)(item + 92) = 9.0f;
             *(f32 *)(item + 88) = 9.0f;

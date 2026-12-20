@@ -142,8 +142,8 @@ void func_87E18828(u8 *arg0) {
         *(s32 *)(slots + i * 0x90 + 4) = 0;
         node = func_87F0AEC0(arg0 + 0xC, func_87E18504, 0x0F000000, 0x64, 0x1A, func_87E18410, link + i * 0x90);
         if (node != NULL) {
-            func_8003F1DC(node + 0x24);
-            func_8003F114(node + 0x24, 0, -1, *(void **)(arg0 + 0x24));
+            ModelRenderer_ClearDisplayObject(node + 0x24);
+            Model_InitDisplayObject(node + 0x24, 0, -1, *(void **)(arg0 + 0x24));
             *(f32 *)(node + 0x5C) = 1.0f;
             *(f32 *)(node + 0x58) = 1.0f;
             *(f32 *)(node + 0x54) = 1.0f;

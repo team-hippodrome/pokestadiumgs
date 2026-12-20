@@ -20,7 +20,7 @@ void func_8300A9E0(void *arg0) {
 }
 
 typedef struct { u32 words[17]; } Fragment7RuleRecord;
-extern ColorAdjustment func_8003F5AC(u8 *);
+extern ColorAdjustment Model_ComputeNicknameColorVariant(u8 *);
 
 typedef struct { Fragment7BankHeader header; Fragment7RuleRecord records[8]; } Fragment7RuleBank;
 void Fragment7_InitializeRuleBank(void *bank, s32 expanded, s32 source) {
@@ -288,7 +288,7 @@ void Fragment7_ValidateProfileEntries(void *profile) {
 
     for (index = 0; index < 6; index++) {
         if (((Fragment7ProfileRecord *)profile)->pokemon[index].species > 0) {
-            func_8003F5AC((u8 *)&((Fragment7ProfileRecord *)profile)->pokemon[index]);
+            Model_ComputeNicknameColorVariant((u8 *)&((Fragment7ProfileRecord *)profile)->pokemon[index]);
         }
     }
 }

@@ -1667,8 +1667,8 @@ void func_86104CAC(void) {
             *(s32 *)(record + 32) = i;
             func_861034A8((Struct861034A8 *)record, i);
             model = record + 36;
-            func_8003F1DC(model);
-            func_8003F114(model, 0, -1, *(s32 *)((u8 *)D_8610AD20 + i * 4 + 1740));
+            ModelRenderer_ClearDisplayObject(model);
+            Model_InitDisplayObject(model, 0, -1, *(s32 *)((u8 *)D_8610AD20 + i * 4 + 1740));
             func_8003F210(model, 2);
             ModelAnim_SetFrame(model, (s16)(Math_NextLcg() % 10));
             *(u8 **)pool = record;
@@ -1817,8 +1817,8 @@ void func_86105508(void) {
             // 44-byte record of the array at *(D_8610AD20) + 0x8DE0.
             pool = (f32 *)(*(s32 *)&D_8610AD20 + 0x8DE0 + var_s2 * 0x2C);
             // Model at +0x24; the +0x6CC table holds this record's model id.
-            func_8003F1DC(record + 0x24);
-            func_8003F114(record + 0x24, 0, -1, *(s32 *)(*(s32 *)&D_8610AD20 + var_s2 * 4 + 0x6CC));
+            ModelRenderer_ClearDisplayObject(record + 0x24);
+            Model_InitDisplayObject(record + 0x24, 0, -1, *(s32 *)(*(s32 *)&D_8610AD20 + var_s2 * 4 + 0x6CC));
             func_8003F210(record + 0x24, 2);
             ModelAnim_SetFrame(record + 0x24, (s16)(Math_NextLcg() % 10));
             func_87F06430(record + 0x48, var_s2);
@@ -1972,8 +1972,8 @@ void func_86105C30(f32 arg0) {
         obj->z = 0.0f;
         *(u32 *)data = 0;
         *(f32 *)(data + 4) = arg0;
-        func_8003F1DC(obj->model);
-        func_8003F114(obj->model, 0, -1, GOLBAT_CTX_U32->unk_6C4);
+        ModelRenderer_ClearDisplayObject(obj->model);
+        Model_InitDisplayObject(obj->model, 0, -1, GOLBAT_CTX_U32->unk_6C4);
     }
 }
 
@@ -2073,8 +2073,8 @@ void func_86106044(f32 arg0) {
         *(f32 *)(obj + 0x54) = 3.375f;
         *(f32 *)(obj + 0x58) = 3.375f;
         *(f32 *)(obj + 0x5C) = 3.375f;
-        func_8003F1DC(node);
-        func_8003F114(node, 0, -1, GOLBAT_CTX_U32->unk_6C8);
+        ModelRenderer_ClearDisplayObject(node);
+        Model_InitDisplayObject(node, 0, -1, GOLBAT_CTX_U32->unk_6C8);
         *data = D_8610A10C;
     }
 }
@@ -2511,8 +2511,8 @@ void func_86107098(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
     if (obj != NULL) {
         *(u8 **)(obj + 0x38) = obj;
         func_86106630(obj, arg0, *(f32 *)&arg2, *(f32 *)&arg3, arg4, arg5, arg6, arg7);
-        func_8003F1DC(obj + 0x24);
-        func_8003F114(obj + 0x24, 0, -1, GOLBAT_CTX_U32->unk_6C0);
+        ModelRenderer_ClearDisplayObject(obj + 0x24);
+        Model_InitDisplayObject(obj + 0x24, 0, -1, GOLBAT_CTX_U32->unk_6C0);
         *(s32 *)(obj + 0x20) = arg1;
     }
 }
@@ -2558,8 +2558,8 @@ void func_861072AC(f32 arg0) {
     obj = func_87F025B8((u8 *)(u32)D_8610AD20 + 0x8C40, (void *)func_86107208);
     if (obj != NULL) {
         node = obj + 0x24;
-        func_8003F1DC(node);
-        func_8003F114(node, 0, -1, GOLBAT_CTX_U32->unk_6DC);
+        ModelRenderer_ClearDisplayObject(node);
+        Model_InitDisplayObject(node, 0, -1, GOLBAT_CTX_U32->unk_6DC);
         scale = (ModelAnim_SetAnimation(node, 0), 0.2f);
         *(f32 *)(obj + 0x5C) = scale;
         *(f32 *)(obj + 0x58) = scale;
@@ -3399,8 +3399,8 @@ void func_86109EAC(void *arg0, s32 arg1, s32 arg2) {
     entry[0x654] = arg1;
     *(s32 *)(entry + 0x64C) = arg2;
     GeoNode_SetCallback(result + 0x24, func_86109AE0, entry + 0x644);
-    func_8003F1DC(result + 0x24);
-    func_8003F114(result + 0x24, 0, -1, *(s32 *)((u8 *)arg0 + 0x694));
+    ModelRenderer_ClearDisplayObject(result + 0x24);
+    Model_InitDisplayObject(result + 0x24, 0, -1, *(s32 *)((u8 *)arg0 + 0x694));
     *(f32 *)(result + 0x5C) = 2.25f;
     *(f32 *)(result + 0x58) = 2.25f;
     *(f32 *)(result + 0x54) = 2.25f;

@@ -217,8 +217,8 @@ void func_87F0DA08(s32 arg0, s32 arg1) {
 /* mkdraft:func_87F0DA08 end */
 
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(u8 *, s16, s16, void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 
 // When arg0 + 0x20 holds model data, takes a free 0x18C-byte object from the pool
 // at arg0 + 0xC with func_87F025B8, initializes the object's model node at +0x24 with
@@ -235,8 +235,8 @@ void func_87F0DB3C(u8 *arg0, s32 arg1, S1_unk_D_86002F58_004_000 *source) {
         object = func_87F025B8(arg0 + 0xC, NULL);
         if (object != NULL) {
             data = *(unk_func_87F0D96C_014 **)(object + 0x38);
-            func_8003F1DC(object + 0x24);
-            func_8003F114(object + 0x24, 0, -1, *(void **)(arg0 + 0x20));
+            ModelRenderer_ClearDisplayObject(object + 0x24);
+            Model_InitDisplayObject(object + 0x24, 0, -1, *(void **)(arg0 + 0x20));
             GeoNode_SetCallback(object + 0x24, func_87F0D96C, data);
             data->unk_00 = arg1;
             data->unk_04 = source;

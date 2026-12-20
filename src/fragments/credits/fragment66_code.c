@@ -717,7 +717,7 @@ s32 func_82E0248C(s32 arg0, u8 *arg1) {
 }
 
 extern void ModelRenderer_InitDisplayRoots(void);
-extern void func_8003F018(void*);
+extern void ModelRenderer_AttachDisplayObject(void*);
 extern void func_80021ED8(s32);
 extern u8 D_82E05660[], D_82E057C8[];
 extern s32 D_82E05650, D_82E05654, D_82E05658, D_82E0565C;
@@ -737,8 +737,8 @@ void func_82E02508(void) {
     D_82E07604 = func_800071A4(0, 2, 320, 240, 0);
     D_82E07608 = func_800071A4(0, 2, 320, 240, 0);
     ModelRenderer_InitDisplayRoots();
-    func_8003F018(D_82E05660);
-    func_8003F018(D_82E057C8);
+    ModelRenderer_AttachDisplayObject(D_82E05660);
+    ModelRenderer_AttachDisplayObject(D_82E057C8);
     main_pool_push_state(0x64617461);
     func_82E04040(D_82E0543C++);
     func_80021ED8(0x52);
@@ -928,8 +928,8 @@ void func_82E02F00(s32 x, s32 y, u8 opacity) {
 }
 
 #define PH82E05950 ((F66Phase *)&D_82E05950)
-extern void func_8003F114(u8*, s32, s32, s32);
-extern void func_8003F1DC(void*);
+extern void Model_InitDisplayObject(u8*, s32, s32, s32);
+extern void ModelRenderer_ClearDisplayObject(void*);
 
 extern f32 D_82E05684, D_82E05688, D_82E057EC, D_82E057F0;
 
@@ -997,11 +997,11 @@ void func_82E030B0(void) {
             now = D_82E07130;
             dur = D_82E06138.unused0C;
             if (D_82E07130 == D_82E06138.value + 3) {
-                func_8003F1DC(D_82E05660);
+                ModelRenderer_ClearDisplayObject(D_82E05660);
                 D_82E05684 = (f32)((x1 - x0) * (now - start) / dur + x0);
                 D_82E05688 = (f32)((y1 - y0) * (now - start) / dur + y0);
                 D_82E05660[0x1D] = 0;
-                func_8003F114(D_82E05660, 0, -1, D_82E05658);
+                Model_InitDisplayObject(D_82E05660, 0, -1, D_82E05658);
                 D_82E05660[0x1D] = 0;
             }
             D_82E05684 = (f32)((x1 - x0) * (now - start) / dur + x0);
@@ -1025,10 +1025,10 @@ void func_82E030B0(void) {
             D_82E057F0 = (f32)((y1 - y0) * (now - start) / dur + y0);
             D_82E057E5 = alpha;
             if (D_82E07130 >= fadeStart && D_82E07130 < fadeEnd && D_82E07130 == (fadeStart + 3 | (D_82E07130 ^ D_82E07130))) {
-                func_8003F1DC(D_82E057C8);
+                ModelRenderer_ClearDisplayObject(D_82E057C8);
                 D_82E057EC = (f32)((x1 - x0) * (now - start) / dur + x0);
                 D_82E057F0 = (f32)((y1 - y0) * (now - start) / dur + y0);
-                func_8003F114(D_82E057C8, 0, -1, D_82E0565C); D_82E057E5 = alpha; D_82E057EC = (f32)((x1 - x0) * (now - start) / dur + x0); D_82E057F0 = (f32)((y1 - y0) * (now - start) / dur + y0);
+                Model_InitDisplayObject(D_82E057C8, 0, -1, D_82E0565C); D_82E057E5 = alpha; D_82E057EC = (f32)((x1 - x0) * (now - start) / dur + x0); D_82E057F0 = (f32)((y1 - y0) * (now - start) / dur + y0);
             }
 
             if (elapsed < PH82E05950->rise) {
@@ -1188,7 +1188,7 @@ void func_82E0393C(void) {
     }
 }
 
-extern void func_8003F1DC(void*);
+extern void ModelRenderer_ClearDisplayObject(void*);
 extern s32 UiScript_Load(s32);
 extern void UiScript_CheckResources(u8*, s32*);
 void func_82E04040(s32 scene) {
@@ -1197,8 +1197,8 @@ void func_82E04040(s32 scene) {
     /* Valid scene indices are 0..10, as in the original switch. */
     main_pool_pop_state(0x64617461);
     main_pool_push_state(0x64617461);
-    func_8003F1DC(D_82E05660);
-    func_8003F1DC(D_82E057C8);
+    ModelRenderer_ClearDisplayObject(D_82E05660);
+    ModelRenderer_ClearDisplayObject(D_82E057C8);
     switch (scene) {
     case 0:
         D_82E075F4 = ResourceManager_LoadImage(0x22);

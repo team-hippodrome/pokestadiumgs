@@ -102,8 +102,8 @@ s16 func_885047B4(u8 *arg0) {
     return ret;
 }
 
-extern void func_8003F018(void *arg0);
-extern void func_8003F114(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void ModelRenderer_AttachDisplayObject(void *arg0);
+extern void Model_InitDisplayObject(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 // Fills the four slot records in D_885229B0 (one per player-info entry at D_8850D678) with the
 // entry index and its func_885047B4 readiness code. The entry selected by D_8852300C[0] takes
@@ -111,7 +111,7 @@ extern void func_8003F114(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 // The inner switch maps the player's game-port byte (info[1]) to the savedata slot index at
 // +0x190 (Stadium 1 Trade_SetupBoxSlots, src/fragments/trade_machine/trade_machine_28ED00.c).
 // Finally each of the D_88523008 active records gets its graph node at +0x28 attached and
-// initialised through func_8003F018/func_8003F114 and stamped with its loop index.
+// initialised through ModelRenderer_AttachDisplayObject/Model_InitDisplayObject and stamped with its loop index.
 //
 // Preconditions outside this snippet (already above the GLOBAL_ASM pragma in
 // fragment34_1C1BC0.c): the unk_D_885229B0 typedef + `extern unk_D_885229B0 D_885229B0[];`,
@@ -189,8 +189,8 @@ void func_88504828(void) {
     rec = D_885229B0;
     for (i = 0; i < *(s8 *)D_88523008; i++, rec++) {
         node = (u8 *)rec + 0x28;
-        func_8003F018(node);
-        func_8003F114(node, 0, -1, D_88523004);
+        ModelRenderer_AttachDisplayObject(node);
+        Model_InitDisplayObject(node, 0, -1, D_88523004);
         *(s32 *)(node + 0x14) = i;
         *(u8 *)(node + 1) &= ~1;
     }

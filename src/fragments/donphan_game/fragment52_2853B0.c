@@ -58,8 +58,8 @@ void func_8640708C(void) {
     for (i = 0; i < *(s32 *)((u8 *)D_86416C00 + 0xE0); i++) {
         node = func_87F025B8((u8 *)D_86416C00 + 0xE0, func_86406EF0);
         if (node != NULL) {
-            func_8003F1DC(node + 0x24);
-            func_8003F114(node + 0x24, 0, -1, *(void **)((u8 *)D_86416C00 + 0x788 + i * 4));
+            ModelRenderer_ClearDisplayObject(node + 0x24);
+            Model_InitDisplayObject(node + 0x24, 0, -1, *(void **)((u8 *)D_86416C00 + 0x788 + i * 4));
             func_8003F210(node + 0x24, 0);
             ModelAnim_SetFrame(node + 0x24, (s16)(Math_NextLcg() & 0xF));
             rec = (u8 *)D_86416C00 + 0xCB8C + i * 0x5C;

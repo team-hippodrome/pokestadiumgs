@@ -506,7 +506,7 @@ void func_8F100E78(void) {
     D_8F1DEE5C = 0;
     func_8F100C64(D_8F1DEE4C, &D_8F1DEE50);
     ModelRenderer_InitDisplayRoots();
-    func_8003F018(&D_8F1DECA8);
+    ModelRenderer_AttachDisplayObject(&D_8F1DECA8);
     func_8F100D58(D_8F1DEE24, &D_8F1DECCC);
     GeoNode_SetCallback(&D_8F1DECA8, func_8F100020, NULL);
     D_8F1DECA0 = (Unk8F101318_AnimRec *)func_80041C98(5);
@@ -516,8 +516,8 @@ void func_8F100E78(void) {
     PokeIcon_WaitFrameLoad((s32)D_8F1DECA0);
     D_8F1DEE2C = D_8F1DEE28 = 0;
     D_8F1DEE3C = D_8F1DEE38 = 0;
-    func_8003F1DC(&D_8F1DECA8);
-    func_8003F114(&D_8F1DECA8, 0, D_8F1DEE26, *(void **)(*(s32 *)(*(s32 *)((u8 *)D_8F1DECA0 + 0x38) + 8)));
+    ModelRenderer_ClearDisplayObject(&D_8F1DECA8);
+    Model_InitDisplayObject(&D_8F1DECA8, 0, D_8F1DEE26, *(void **)(*(s32 *)(*(s32 *)((u8 *)D_8F1DECA0 + 0x38) + 8)));
     func_8003F2C4((s32)D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
     func_8003F3BC(&D_8F1DECA8, D_8F1DEE38);
     if (D_8F1DEE24 != 0) {
@@ -1360,8 +1360,8 @@ void func_8F102FB4(s32 arg0, s32 arg1) {
         var_v0 = PokeIcon_PollFrameLoad(D_8F1DECA0);
     }
     if (var_v0 != 0) {
-        func_8003F1DC(&D_8F1DECA8);
-        func_8003F114(&D_8F1DECA8, 0, D_8F1DEE26, *(void **)(*(s32 *)(*(s32 *)((u8 *)D_8F1DECA0 + 0x38) + 8)));
+        ModelRenderer_ClearDisplayObject(&D_8F1DECA8);
+        Model_InitDisplayObject(&D_8F1DECA8, 0, D_8F1DEE26, *(void **)(*(s32 *)(*(s32 *)((u8 *)D_8F1DECA0 + 0x38) + 8)));
         if (arg1 != 0) {
             *(s32 *)D_8F1DEE48 = 0;
             D_8F1DEE34 = 0;

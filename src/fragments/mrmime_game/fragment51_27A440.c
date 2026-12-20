@@ -13,8 +13,8 @@ void func_86304620(void) {
         if (D_8630745D == D_87F119DC->unk_64) {
             if (Math_NextLcg() % 6 == 0) {
                 Math_NextLcg();
-                func_8003F1DC(((u8 *)D_87F119DC) + 0x24);
-                func_8003F114(((u8 *)D_87F119DC) + 0x24, 0, -1,
+                ModelRenderer_ClearDisplayObject(((u8 *)D_87F119DC) + 0x24);
+                Model_InitDisplayObject(((u8 *)D_87F119DC) + 0x24, 0, -1,
                               ((s32 (*)[2])(((u8 *)D_863075D8) + 0xE0))[((s32)D_87F119DC->unk_20)][D_8630745E]);
                 func_8003F210(((u8 *)D_87F119DC) + 0x24, D_8630745F);
             }
@@ -39,9 +39,9 @@ void func_8630470C(void) {
 
     for (slot = 0; slot != 4; slot++) {
         node = func_87F025B8(((u8 *)D_863075D8) + 0x88DC, func_86304620);
-        func_8003F1DC(node + 0x24);
+        ModelRenderer_ClearDisplayObject(node + 0x24);
         anim = node + 0x24;
-        func_8003F114(anim, 0, -1, ((s32 (*)[2])(((u8 *)D_863075D8) + 0xE0))[slot][*D_8630745C_ptr]);
+        Model_InitDisplayObject(anim, 0, -1, ((s32 (*)[2])(((u8 *)D_863075D8) + 0xE0))[slot][*D_8630745C_ptr]);
         func_8003F210(anim, *D_8630745D_ptr);
         ModelAnim_SetFrame(anim, (s16) (Math_NextLcg() % 41));
         ModelAnim_SetSpeed(anim, 0x17FFE);

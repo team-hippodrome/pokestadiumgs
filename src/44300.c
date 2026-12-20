@@ -207,8 +207,8 @@ s32 func_80043BD4(Func80043BD4State *arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_80043C14 begin */
 extern s8 D_80094CF4;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_8003F1DC(S1_unk_D_86002F58_004_000 *);
-extern void func_8003F114(S1_unk_D_86002F58_004_000 *, s16, s16, void *);
+extern void ModelRenderer_ClearDisplayObject(S1_unk_D_86002F58_004_000 *);
+extern void Model_InitDisplayObject(S1_unk_D_86002F58_004_000 *, s16, s16, void *);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void func_8003C964(s32);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
@@ -245,10 +245,10 @@ void func_80043C14(PokeIconList44300 *arg0, s32 arg1) {
     arg0->unk_18->unk_24 = slot->unk_08;
     Vec3f_SetComponentsDuplicate(arg0->unk_18->unk_30, slot->unk_14, slot->unk_14, slot->unk_14);
     arg0->unk_18->unk_20 = slot->unk_02;
-    func_8003F1DC(arg0->unk_18);
+    ModelRenderer_ClearDisplayObject(arg0->unk_18);
     // The high halfword of species is the second s16 the model setup reads; the
     // byte-cast form keeps the load as the retail lh rather than a shift.
-    func_8003F114((u8 *)arg0->unk_18, 0, *(s16 *)((u8 *)&species + 2), model0);
+    Model_InitDisplayObject((u8 *)arg0->unk_18, 0, *(s16 *)((u8 *)&species + 2), model0);
     SceneObject_SetModelVariant((u8 *)arg0->unk_18, species, variant);
     if (D_80094CF4 != -1) {
         arg0->unk_18->unk_A6 = D_80094CF4;
@@ -287,7 +287,7 @@ extern u16 func_80037B08(u16, Func80041FA0State);
 extern s32 PokeIcon_PollFrameLoad(s32);
 extern s32 PokeIcon_WaitFrameLoad(s32);
 extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, Func80041FA0State, s32);
-extern Func80041FA0State func_8003F5AC(u8 *);
+extern Func80041FA0State Model_ComputeNicknameColorVariant(u8 *);
 
 
 s32 func_80043E70(u8 *arg0, s32 arg1) {
@@ -307,7 +307,7 @@ s32 func_80043E70(u8 *arg0, s32 arg1) {
             }
             if (((PokeIconList44300 *)arg0)->unk_00 & 2) {
                 if (slot->unk_00 & 2) {
-                    adjustment = func_8003F5AC((u8 *)slot->unk_1C);
+                    adjustment = Model_ComputeNicknameColorVariant((u8 *)slot->unk_1C);
                 } else {
                     adjustment.word = 0;
                 }
@@ -352,7 +352,7 @@ s32 func_80043E70(u8 *arg0, s32 arg1) {
                     } else if (((PokeIconList44300 *)arg0)->unk_00 & 4) {
                         adjustment2.word = 0;
                     } else {
-                        adjustment2 = func_8003F5AC((u8 *)mon);
+                        adjustment2 = Model_ComputeNicknameColorVariant((u8 *)mon);
                     }
                     monId = mon->unk_16;
                     variant = Pokemon_IsShinyDvs(monId);

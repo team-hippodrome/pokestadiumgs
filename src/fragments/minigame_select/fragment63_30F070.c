@@ -68,8 +68,8 @@ void func_87E0B884(void *arg0) {
         node = func_87F0AEC0((u8 *)arg0 + 0xC, func_87E0B700, 0x0F000000, 124, 28,
                              func_87E0C6CC, base + i * 0x9C);
         if (node != NULL) {
-            func_8003F1DC(node + 0x24);
-            func_8003F114(node + 0x24, 0, -1, *(void **)((u8 *)arg0 + 8));
+            ModelRenderer_ClearDisplayObject(node + 0x24);
+            Model_InitDisplayObject(node + 0x24, 0, -1, *(void **)((u8 *)arg0 + 8));
             /* D_87E1A3B4 holds six rows of three floats; the file-wide f32[]
                declaration is flat because func_87E0C390 walks it by stride 3. */
             *(f32 *)(node + 0x48) = ((f32 (*)[3])D_87E1A3B4)[i][0];

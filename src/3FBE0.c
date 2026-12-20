@@ -10,11 +10,15 @@ void ModelRenderer_InitDisplayRoots(void) {
     GeoNode_CreateContainer(0, D_80126438);
 }
 
-void func_8003F018(s32 arg0) {
-    func_8003F03C(arg0, D_80126420);
+/* Attaches a display object to the main display root D_80126420. Same as
+ * Stadium 1's ModelRenderer_AttachDisplayObject. */
+void ModelRenderer_AttachDisplayObject(s32 arg0) {
+    ModelRenderer_AttachDisplayObjectTo(arg0, D_80126420);
 }
 
-void func_8003F03C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
+/* Sets up `arg0` as a model part node with the default position, rotation and
+ * scale, appends it to `arg1` and marks it inactive. */
+void ModelRenderer_AttachDisplayObjectTo(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)(u32)arg0;
 
     GeoNode_CreateModelPart(NULL, (void *) arg0, -1, &D_800948D0, &D_800948DC, (S1_Vec3f *) D_800948E4);
@@ -30,7 +34,10 @@ void ModelRenderer_AttachSecondaryDisplayObject(void *arg0) {
     obj->unk_000.unk_01 &= ~1;
 }
 
-void func_8003F114(S1_unk_D_86002F58_004_000 *node, s16 animation, s16 model, void *data) {
+/* Attaches `data` to a display object, resets its matrix and sets its animation
+ * type, model id and default material. Same as Stadium 1's
+ * Model_InitDisplayObject. */
+void Model_InitDisplayObject(S1_unk_D_86002F58_004_000 *node, s16 animation, s16 model, void *data) {
     func_80038F8C(node, data);
     MtxF_Identity( (f32 *)&node->unk_060);
     node->animType = animation;
@@ -54,7 +61,9 @@ void func_8003F114(S1_unk_D_86002F58_004_000 *node, s16 animation, s16 model, vo
     func_8006D430((s32)node);
 }
 
-void func_8003F1DC(S1_unk_D_86002F58_004_000 *arg0) {
+/* Detaches a display object's graph and marks it inactive. Same as Stadium 1's
+ * ModelRenderer_ClearDisplayObject. */
+void ModelRenderer_ClearDisplayObject(S1_unk_D_86002F58_004_000 *arg0) {
     func_8006D438();
     arg0->unk_000.unk_0C = NULL;
     arg0->unk_000.unk_01 = (u8) (arg0->unk_000.unk_01 & 0xFFFE);
@@ -144,11 +153,14 @@ void *func_8003F54C(S1_unk_D_86002F58_004_000 *arg0) {
     return result;
 }
 
-/* mkdraft:func_8003F5AC begin */
+/* mkdraft:Model_ComputeNicknameColorVariant begin */
 extern char *func_80060F68(char *arg0, char *arg1);
 
 
-ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *arg1) {
+/* Derives a Pokemon's model color variant from its nickname, OT id and OT name
+ * (nothing for a default nickname). Same as Stadium 1's
+ * Model_ComputeNicknameColorVariant. */
+ColorAdjustment *Model_ComputeNicknameColorVariant(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *arg1) {
     char sp50[0x10];
     char sp40[0x10];
     ColorAdjustment sp3C;
@@ -183,15 +195,15 @@ ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *ar
     *arg0 = sp3C;
     return arg0;
 }
-/* mkdraft:func_8003F5AC end */
+/* mkdraft:Model_ComputeNicknameColorVariant end */
 
 /* mkdraft:func_8003F6E0 begin */
 extern char *func_80060F68(char *arg0, char *arg1);
 
 
-// The same icon tint as func_8003F5AC, with the species given separately: Transform (func_8412B1D4) recolours the
+// The same icon tint as Model_ComputeNicknameColorVariant, with the species given separately: Transform (func_8412B1D4) recolours the
 // user's form with the target's species and the user's own nickname and trainer. Returns the struct by value like
-// func_8003F5AC (IDO passed the result through a hidden pointer in a0; was typed SizeResult).
+// Model_ComputeNicknameColorVariant (IDO passed the result through a hidden pointer in a0; was typed SizeResult).
 SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
 {
     char speciesName[16];

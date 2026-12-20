@@ -17,12 +17,12 @@
 #include "4420.h"
 #include "geo.h"
 
-// Model display object at 0x004 of each D_8291A7C0 record. func_8003F018 attaches it to a
-// display root, func_8003F114 initializes it, and the ModelAnim_* functions read its animation
+// Model display object at 0x004 of each D_8291A7C0 record. ModelRenderer_AttachDisplayObject attaches it to a
+// display root, Model_InitDisplayObject initializes it, and the ModelAnim_* functions read its animation
 // channel at 0x040. Only the members this file uses are broken out.
 //@src/229E0.c
 
-// Fragment67 model record. func_82908594 runs func_8003F018 over ten records and allocates load
+// Fragment67 model record. func_82908594 runs ModelRenderer_AttachDisplayObject over ten records and allocates load
 // contexts for the first four; func_8290A5B0 activates records from the D_82913210 row selected by
 // D_8291A7C0.unk_1068.
 
@@ -102,7 +102,7 @@ void func_82908520(void) {
 
 extern void PokeIcon_InitResourceArchives(void);
 extern s32 PokeIcon_AllocLoadContext(s32);
-void func_82908594(void) { u8 *temp_s0; u8 *temp_s1; PokeIcon_InitResourceArchives(); temp_s0 = (u8 *)&D_8291A7C0.records[0].model; temp_s1 = (u8 *)&D_8291A7C0.records[10].model; do { func_8003F018((s32)temp_s0); temp_s0 += sizeof(unk_D_8291A7C0_000); } while (temp_s0 < temp_s1); temp_s0 = (u8 *)&D_8291A7C0.records[0]; temp_s1 = (u8 *)&D_8291A7C0.records[4]; do { ((unk_D_8291A7C0_000 *)temp_s0)->loadContext = PokeIcon_AllocLoadContext(5); temp_s0 += sizeof(unk_D_8291A7C0_000); } while (temp_s0 != temp_s1); }
+void func_82908594(void) { u8 *temp_s0; u8 *temp_s1; PokeIcon_InitResourceArchives(); temp_s0 = (u8 *)&D_8291A7C0.records[0].model; temp_s1 = (u8 *)&D_8291A7C0.records[10].model; do { ModelRenderer_AttachDisplayObject((s32)temp_s0); temp_s0 += sizeof(unk_D_8291A7C0_000); } while (temp_s0 < temp_s1); temp_s0 = (u8 *)&D_8291A7C0.records[0]; temp_s1 = (u8 *)&D_8291A7C0.records[4]; do { ((unk_D_8291A7C0_000 *)temp_s0)->loadContext = PokeIcon_AllocLoadContext(5); temp_s0 += sizeof(unk_D_8291A7C0_000); } while (temp_s0 != temp_s1); }
 
 void func_82908608(void) {
     func_82908520();
@@ -639,14 +639,14 @@ void func_8290A2FC(void) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        func_8003F1DC(&D_8291A7C0.records[i].model);
+        ModelRenderer_ClearDisplayObject(&D_8291A7C0.records[i].model);
         D_8291A7C0.records[i].active = 0;
     }
 }
 
 extern void func_80041FA0(s32, u16, Func80041FA0State);
 void func_8290A358(s32 arg0, u16 arg1) {
-    func_8003F1DC(&D_8291A7C0.records[arg0].model);
+    ModelRenderer_ClearDisplayObject(&D_8291A7C0.records[arg0].model);
     func_80041FA0(D_8291A7C0.records[arg0].loadContext, (u16)arg1, *(Func80041FA0State *)(&D_82912F10));
 }
 
@@ -654,7 +654,7 @@ extern unk_D_829139C0 D_829139C0[];
 void func_8290A3C4(s32 arg0, s32 arg1) {
     f32 scale;
 
-    func_8003F114(&D_8291A7C0.records[arg0].model, 0, ((u16 (*)[17])D_82913210)[D_8291A7C0.unk_1068][arg1], **(s32 **)(*(u8 **)(D_8291A7C0.records[arg0].loadContext + 0x38) + 8));
+    Model_InitDisplayObject(&D_8291A7C0.records[arg0].model, 0, ((u16 (*)[17])D_82913210)[D_8291A7C0.unk_1068][arg1], **(s32 **)(*(u8 **)(D_8291A7C0.records[arg0].loadContext + 0x38) + 8));
     ModelAnim_SetResourceAnimation(D_8291A7C0.records[arg0].loadContext, &D_8291A7C0.records[arg0].model, 0);
     D_8291A7C0.records[arg0].model.unk_002 &= ~0x40;
     Vec3f_SetComponentsDuplicate(D_8291A7C0.records[arg0].position, D_829139C0[D_8291A7C0.unk_1068].position[arg1][0], D_829139C0[D_8291A7C0.unk_1068].position[arg1][1], D_829139C0[D_8291A7C0.unk_1068].position[arg1][2]);
@@ -697,7 +697,7 @@ extern unk_D_82913820 D_82913820[];
 void func_8290A6F4(s32 arg0, s32 arg1) {
     f32 scale;
 
-    func_8003F114(&D_8291A7C0.records[arg0].model, 0, D_829137A8[arg1], **(s32 **)(*(u8 **)(D_8291A7C0.records[arg0].loadContext + 0x38) + 8));
+    Model_InitDisplayObject(&D_8291A7C0.records[arg0].model, 0, D_829137A8[arg1], **(s32 **)(*(u8 **)(D_8291A7C0.records[arg0].loadContext + 0x38) + 8));
     ModelAnim_SetResourceAnimation(D_8291A7C0.records[arg0].loadContext, &D_8291A7C0.records[arg0].model, 0);
     D_8291A7C0.records[arg0].model.unk_002 &= ~0x40;
     Vec3s_SetComponents(D_8291A7C0.records[arg0].rotation, 0, 0, 0);
@@ -737,8 +737,8 @@ void func_8290A81C(s32 arg0) {
 void func_8290A920(s32 arg0, s32 arg1) {
     f32 scale;
 
-    func_8003F1DC(&D_8291A7C0.records[arg0].model);
-    func_8003F114(&D_8291A7C0.records[arg0].model, 0, ((u16 (*)[17])D_82913210)[D_8291A7C0.unk_1068][arg1], **(s32 **)(*(u8 **)(D_8291A7C0.records[0].loadContext + 0x38) + 8));
+    ModelRenderer_ClearDisplayObject(&D_8291A7C0.records[arg0].model);
+    Model_InitDisplayObject(&D_8291A7C0.records[arg0].model, 0, ((u16 (*)[17])D_82913210)[D_8291A7C0.unk_1068][arg1], **(s32 **)(*(u8 **)(D_8291A7C0.records[0].loadContext + 0x38) + 8));
     ModelAnim_SetResourceAnimation(D_8291A7C0.records[0].loadContext, &D_8291A7C0.records[arg0].model, D_8291A7C0.records[0].model.animation);
     D_8291A7C0.records[arg0].model.unk_002 &= ~0x40;
     Vec3f_SetComponentsDuplicate(D_8291A7C0.records[arg0].position, D_829139C0[D_8291A7C0.unk_1068].position[arg1][0], D_829139C0[D_8291A7C0.unk_1068].position[arg1][1], D_829139C0[D_8291A7C0.unk_1068].position[arg1][2]);
@@ -793,9 +793,9 @@ void func_8290ACA8(void) {
     // FAKE: one source line for the four initializations and the loop head;
     // the assembler orders the address setup by line. Diff score 100 without it.
     model = (u8 *)D_8291A388; position = D_8291A3AC; scale = D_8291A3B8; origin = (u8 *)D_829139C0; do {
-        func_8003F1DC(model);
-        func_8003F018((s32)model);
-        func_8003F114(model, 0, -1, sHofModelBlob);
+        ModelRenderer_ClearDisplayObject(model);
+        ModelRenderer_AttachDisplayObject((s32)model);
+        Model_InitDisplayObject(model, 0, -1, sHofModelBlob);
         func_8003F210(model, 0);
         model[1] &= ~1;
         Vec3f_SetComponentsDuplicate((f32 *)scale, 0.5f, 0.5f, 0.5f);
@@ -963,7 +963,7 @@ void func_8290B264(void) {
         func_82908640(((u16 (*)[17])D_82913210)[D_8291A7C0.unk_1068][16]);
         D_8291B87A = 0;
         for (i = 0; i < 3; i++) {
-            func_8003F1DC(&D_8291A388[i]);
+            ModelRenderer_ClearDisplayObject(&D_8291A388[i]);
         }
     }
 }

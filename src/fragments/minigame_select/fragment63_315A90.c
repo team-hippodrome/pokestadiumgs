@@ -108,8 +108,8 @@ void func_87E123B8(s32 arg0) {
             }
             *(s32 *)(child + 0x8) = func_87F08E3C(*(s32 *)(child + 0x4), 0x0F000000);
             base = node + 0x24;
-            func_8003F1DC(base);
-            func_8003F114(base, 0, -1, *(s32 *)((u8 *)arg0 + 0x18));
+            ModelRenderer_ClearDisplayObject(base);
+            Model_InitDisplayObject(base, 0, -1, *(s32 *)((u8 *)arg0 + 0x18));
             *(struct Vector *)(node + 0x48) = *(struct Vector *)(src);
             func_87F0AFD0(child + 0xC, node + 0x48, node + 0x54, node + 0x42);
         }

@@ -34,7 +34,7 @@ void func_80042B20(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     if (arg1 != 0) {
         *arg3 = func_80064728(arg2);
         rec->flags |= 1;
-        func_8003F5AC(arg4, arg2);
+        Model_ComputeNicknameColorVariant(arg4, arg2);
     } else {
         *arg3 = arg2;
         rec->flags &= 0xFFFE;
@@ -95,8 +95,8 @@ s32 func_80042D74(u8 *arg0, s32 arg1) { s32 result = 0; if (arg0 != NULL) { ((Mo
 extern s32 func_80064728(u8 *);
 extern f32 func_8004B888(s32);
 extern s32 func_8004B7E0(s32, Vec3f *);
-extern void func_8003F1DC(S1_unk_D_86002F58_004_000 *);
-extern void func_8003F114(S1_unk_D_86002F58_004_000 *, s16, s16, void *);
+extern void ModelRenderer_ClearDisplayObject(S1_unk_D_86002F58_004_000 *);
+extern void Model_InitDisplayObject(S1_unk_D_86002F58_004_000 *, s16, s16, void *);
 extern s32 SceneObject_SetModelVariant(S1_unk_D_86002F58_004_000 *, s32, u16);
 extern s32 ModelAnim_SetResourceAnimation(SceneLoadContext *, S1_unk_D_86002F58_004_000 *, s32);
 // Resolve the pending record/species selection into the preview display object.
@@ -118,8 +118,8 @@ void ModelPreview_RefreshSelection(void *state) {
     ((ModelPreviewState *)state)->scale = func_8004B888(species);
     func_8004B7E0(species, (Vec3f *)((u8 *)((ModelPreviewState *)state)->model + 0x24));
     *(Vec3s *)((u8 *)((ModelPreviewState *)state)->model + 0x1E) = D_800948DC;
-    func_8003F1DC(((ModelPreviewState *)state)->model);
-    func_8003F114((u8 *)((ModelPreviewState *)state)->model, 0, (s16)species, ((PreviewResourceView *)((ModelPreviewState *)state)->resource)->model->models[0]);
+    ModelRenderer_ClearDisplayObject(((ModelPreviewState *)state)->model);
+    Model_InitDisplayObject((u8 *)((ModelPreviewState *)state)->model, 0, (s16)species, ((PreviewResourceView *)((ModelPreviewState *)state)->resource)->model->models[0]);
     SceneObject_SetModelVariant(((ModelPreviewState *)state)->model, species, variant);
     ModelAnim_SetResourceAnimation((SceneLoadContext *)((ModelPreviewState *)state)->resource, ((ModelPreviewState *)state)->model, 1);
     ((u8 *)((ModelPreviewState *)state)->model)[2] &= ~0x40;

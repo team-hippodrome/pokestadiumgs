@@ -82,8 +82,8 @@ extern F52Item* func_87F025B8(F52Group*, void*);
 void func_86407D58(void* argument) {
     F52Item* item;
     /* Keep these statements grouped: their line relationship affects IDO scheduling. */
-    item = func_87F025B8(&((F52State *)D_86416C00)->group, 0); if (item != 0) { GeoNode_SetCallback((u8*)item + 0x24, func_86407CE0, argument); func_8003F1DC((u8*)item + 0x24);
-        func_8003F114((u8*)item + 0x24, 0, -1, ((F52State *)D_86416C00)->graph);
+    item = func_87F025B8(&((F52State *)D_86416C00)->group, 0); if (item != 0) { GeoNode_SetCallback((u8*)item + 0x24, func_86407CE0, argument); ModelRenderer_ClearDisplayObject((u8*)item + 0x24);
+        Model_InitDisplayObject((u8*)item + 0x24, 0, -1, ((F52State *)D_86416C00)->graph);
         item->scale[0] = 2.534400225f;
         item->scale[1] = item->scale[2] = 5.28f;
         item->angles[1] = -DEG_TO_BINANG(90);

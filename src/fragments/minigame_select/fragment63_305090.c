@@ -130,8 +130,8 @@ void func_87E01B50(void *arg0)
     {
       base = *((u8 **) (node + 0x20));
       ptr = node + 0x24;
-      func_8003F1DC(ptr);
-      func_8003F114(ptr, 0, -1, *((void **) (((u8 *) arg0) + 0x27C)));
+      ModelRenderer_ClearDisplayObject(ptr);
+      Model_InitDisplayObject(ptr, 0, -1, *((void **) (((u8 *) arg0) + 0x27C)));
       *((u8 **) (node + 0x38)) = node;
       *((unk_D_87E1973C *) (node + 0x48)) = *((unk_D_87E1973C *) (&D_87E1973C[(i * 3) + 0]));
       *((f32 *) (node + 0x54)) = 2.0f;

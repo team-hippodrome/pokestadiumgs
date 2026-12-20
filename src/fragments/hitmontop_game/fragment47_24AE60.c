@@ -272,8 +272,8 @@ extern void func_86007648(s32, s32);
 // the animation addiu in the branch delay slot.
 //
 // Loop 2 walks i < 2, j < 4, k < 4 and acts only on j < k. Each selected entry
-// is re-created by func_8003F018, the handle from func_80071ADC (0xC7 on side 0,
-// 0xC8 on side 1) is func_8003F114's fourth argument, and flag bit 0 is cleared.
+// is re-created by ModelRenderer_AttachDisplayObject, the handle from func_80071ADC (0xC7 on side 0,
+// 0xC8 on side 1) is Model_InitDisplayObject's fourth argument, and flag bit 0 is cleared.
 //
 // The entry address is spelled as a cast of arg0 at each use. With a node
 // pointer local the flag load shares the call argument's base (`lbu 1($s0)`);
@@ -313,8 +313,8 @@ void func_8600520C(s32 arg0) {
         for (j = 0; j < 4; j++) {
             for (k = 0; k < 4; k++) {
                 if (j < k) {
-                    func_8003F018((s32)&((Func8600520CContext *)arg0)->nodes[i][j][k]);
-                    func_8003F114((s32)&((Func8600520CContext *)arg0)->nodes[i][j][k], 0, -1,
+                    ModelRenderer_AttachDisplayObject((s32)&((Func8600520CContext *)arg0)->nodes[i][j][k]);
+                    Model_InitDisplayObject((s32)&((Func8600520CContext *)arg0)->nodes[i][j][k], 0, -1,
                                   func_80071ADC((s32)resource_file, i > 0 ? 0xC8 : 0xC7));
                     ((Func8600520CContext *)arg0)->nodes[i][j][k].flags &= ~1;
                 }

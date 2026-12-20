@@ -35,14 +35,14 @@ void func_87C02E24(u8 *arg0, void *arg1, void *arg2, void *arg3) {
     u8 *target;
 
     scale = *(f32 *)(arg0 + 0x388) / 250.0f;
-    func_8003F03C((s32)arg0, arg2);
-    func_8003F03C((s32)(arg0 + 0x168), arg1);
+    ModelRenderer_AttachDisplayObjectTo((s32)arg0, arg2);
+    ModelRenderer_AttachDisplayObjectTo((s32)(arg0 + 0x168), arg1);
     i = 0;
     model = arg0;
     offset = 0;
     do {
-        func_8003F1DC(model);
-        func_8003F114(model, 0, -1, arg3);
+        ModelRenderer_ClearDisplayObject(model);
+        Model_InitDisplayObject(model, 0, -1, arg3);
         *(f32 *)(model + 0x30) = scale;
         *(f32 *)(model + 0x34) = scale;
         *(f32 *)(model + 0x38) = scale;

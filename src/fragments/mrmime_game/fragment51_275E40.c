@@ -203,8 +203,8 @@ void func_863004F0(s32 arg0, s32 arg1) {
 /* mkdraft:func_863005B8 begin */
 extern f32 __cosf(f32);
 extern f32 __sinf(f32);
-extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_8003F1DC(void *);
+extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
 extern void *func_87F025B8(void *, void (*)(void));
 //!bug: declared to return a value but never returns one; the caller ignores it.
 
@@ -219,8 +219,8 @@ s32 func_863005B8(void) {
     for (i = 0; i < 4; i++) {
         obj = func_87F025B8((u8 *)D_863075D8 + 0x1488, func_863004E8);
         if (obj != NULL) {
-            func_8003F1DC(obj + 0x24);
-            func_8003F114(obj + 0x24, 0, -1, *(void **)((u8 *)D_863075D8 + i * 4 + 0x104));
+            ModelRenderer_ClearDisplayObject(obj + 0x24);
+            Model_InitDisplayObject(obj + 0x24, 0, -1, *(void **)((u8 *)D_863075D8 + i * 4 + 0x104));
             *(f32 *)(obj + 0x5C) = angle;
             *(f32 *)(obj + 0x58) = angle;
             *(f32 *)(obj + 0x54) = angle;
@@ -234,8 +234,8 @@ s32 func_863005B8(void) {
 /* mkdraft:func_863005B8 end */
 
 extern void *func_87F025B8(void *, void (*)(void));
-extern void func_8003F1DC(void *);
-extern void func_8003F114(u8 *, s16, s16, void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 //!bug: declared to return a value but never returns one; the caller ignores it.
 s32 func_863006F8(void) {
     s32 i;
@@ -244,8 +244,8 @@ s32 func_863006F8(void) {
     for (i = 0; i < 3; i++) {
         obj = func_87F025B8((u8 *)D_863075D8 + 0x1ACC, NULL);
         if (obj != NULL) {
-            func_8003F1DC(obj + 0x24);
-            func_8003F114(obj + 0x24, 0, -1, *(void **)((u8 *)D_863075D8 + 0x114 + i * 4));
+            ModelRenderer_ClearDisplayObject(obj + 0x24);
+            Model_InitDisplayObject(obj + 0x24, 0, -1, *(void **)((u8 *)D_863075D8 + 0x114 + i * 4));
             *(f32 *)(obj + 0x5C) = 0.1f;
             *(f32 *)(obj + 0x58) = 0.1f;
             *(f32 *)(obj + 0x54) = 0.1f;
@@ -439,15 +439,15 @@ void func_86300FB4(void) {
 }
 
 extern void *func_87F025B8(void *, void (*)(void));
-extern void func_8003F1DC(void *);
-extern void func_8003F114(u8 *, s16, s16, void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 extern s32 func_8003F210(void *, s32);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 void *Fragment51_CloneScaledActor(void *arg0) {
     u8 *node;
     node = func_87F025B8((u8 *)D_863075D8 + 0x770, func_86300FB4);
     if (node != NULL) {
-        func_8003F1DC(node + 0x24);
+        ModelRenderer_ClearDisplayObject(node + 0x24);
         func_8003F210(node + 0x24, 2);
         ModelAnim_SetSpeed(node + 0x24, 0x20000);
         node[0x26] |= 0x10;
@@ -462,24 +462,24 @@ void *Fragment51_CloneScaledActor(void *arg0) {
 
 extern s32 ModelAnim_IsFinished(void *);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
-extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_8003F1DC(void *);
+extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
 extern s32 func_8003F210(void *, s32);
 void Fragment51_UpdatePlayerAnimations(void *arg0) {
     switch (D_87F119DC->unk_64) {
     case 0:
         if (ModelAnim_IsFinished((u8 *)D_87F119DC + 0x24)) {
-            func_8003F1DC((u8 *)D_87F119DC + 0x24);
-            func_8003F114((u8 *)D_87F119DC + 0x24, 0, -1, ((Fragment51TransitionResources *)D_863075D8)->resources[*(s32 *)arg0][D_8630745E]);
+            ModelRenderer_ClearDisplayObject((u8 *)D_87F119DC + 0x24);
+            Model_InitDisplayObject((u8 *)D_87F119DC + 0x24, 0, -1, ((Fragment51TransitionResources *)D_863075D8)->resources[*(s32 *)arg0][D_8630745E]);
             func_8003F210((u8 *)D_87F119DC + 0x24, D_8630745F);
-            func_8003F114((u8 *)*(void **)((u8 *)arg0 + 0x40) + 0x24, 0, -1, D_863075D8->unk_120);
+            Model_InitDisplayObject((u8 *)*(void **)((u8 *)arg0 + 0x40) + 0x24, 0, -1, D_863075D8->unk_120);
             func_8003F210((u8 *)*(void **)((u8 *)arg0 + 0x40) + 0x24, 1);
         }
         break;
     case 1:
         if (ModelAnim_IsFinished((u8 *)D_87F119DC + 0x24)) {
-            func_8003F1DC((u8 *)D_87F119DC + 0x24);
-            func_8003F114((u8 *)D_87F119DC + 0x24, 0, -1, ((Fragment51TransitionResources *)D_863075D8)->resources[*(s32 *)arg0][D_86307458]);
+            ModelRenderer_ClearDisplayObject((u8 *)D_87F119DC + 0x24);
+            Model_InitDisplayObject((u8 *)D_87F119DC + 0x24, 0, -1, ((Fragment51TransitionResources *)D_863075D8)->resources[*(s32 *)arg0][D_86307458]);
             func_8003F210((u8 *)D_87F119DC + 0x24, D_86307459);
             ModelAnim_SetSpeed((u8 *)D_87F119DC + 0x24, 0x10000);
             func_8003F210((u8 *)*(void **)((u8 *)arg0 + 0x40) + 0x24, 2);
@@ -513,8 +513,8 @@ void Fragment51_UpdateResultAnimations(void *arg0) {
             animation = 4;
             speed = 0x28;
         }
-        func_8003F1DC((void *)((u8 *)D_87F119DC + 0x24));
-        func_8003F114((void *)((u8 *)D_87F119DC + 0x24), 0, -1,
+        ModelRenderer_ClearDisplayObject((void *)((u8 *)D_87F119DC + 0x24));
+        Model_InitDisplayObject((void *)((u8 *)D_87F119DC + 0x24), 0, -1,
                      ((Func86301250ResourceGrid *)D_863075D8)->resources[*(s32 *)arg0][selection[0]]);
         ModelAnim_SetAnimation((void *)((u8 *)D_87F119DC + 0x24), selection[1]);
         func_8003F3BC((void *)((u8 *)D_87F119DC + 0x24), 0);
@@ -735,8 +735,8 @@ extern void func_863013C8(void);
 extern void GeoNode_SetCallback(void *, s32 (*)(s32, void *), void *);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern u32 Math_NextLcg();
-extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_8003F1DC(void *);
+extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
 extern s32 func_8003F210(void *, s32);
 extern void * func_87F025B8(void *, void (*)(void));
 void Fragment51_InitPlayerActor(s32 player_index) {
@@ -747,8 +747,8 @@ void Fragment51_InitPlayerActor(s32 player_index) {
     actor = func_87F025B8((u8 *)D_863075D8 + 0x12C, func_863013C8);
     if (actor != NULL) {
         player = actor->player;
-        func_8003F1DC(&actor->model);
-        func_8003F114((u8 *)&actor->model, 0, -1, ((Fragment51PlayerSetupContext *)D_863075D8)->resources[player_index][D_8630745C]);
+        ModelRenderer_ClearDisplayObject(&actor->model);
+        Model_InitDisplayObject((u8 *)&actor->model, 0, -1, ((Fragment51PlayerSetupContext *)D_863075D8)->resources[player_index][D_8630745C]);
         func_8003F210(&actor->model, D_8630745D);
         ModelAnim_SetSpeed((u8 *)&actor->model, 0x20000);
         GeoNode_SetCallback(&actor->model, NULL, actor);

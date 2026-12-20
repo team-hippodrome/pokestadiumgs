@@ -510,12 +510,12 @@ void func_823053A8(void) {
         f1 = func_82304260;
         f2 = func_823043D8;
         rec = &D_82306B00[i];
-        func_8003F018(rec->obj);
+        ModelRenderer_AttachDisplayObject(rec->obj);
         GeoNode_SetCallback(rec->obj, f1, i);
-        func_8003F114(rec->obj, 0, -1, sp4C);
-        func_8003F018(rec->obj2);
+        Model_InitDisplayObject(rec->obj, 0, -1, sp4C);
+        ModelRenderer_AttachDisplayObject(rec->obj2);
         GeoNode_SetCallback(rec->obj2, f2, i);
-        func_8003F114(rec->obj2, 0, -1, sp48);
+        Model_InitDisplayObject(rec->obj2, 0, -1, sp48);
         rec->unk_2D0 = ResourceManager_GetTexture(bb[0], bb[1]);
         rec->unk_2D4 = 0;
         rec->unk_2D8 = 0;
@@ -535,9 +535,9 @@ void func_823053A8(void) {
         }
     }
     D_82306AEC = 0;
-    func_8003F018(D_82306980);
+    ModelRenderer_AttachDisplayObject(D_82306980);
     GeoNode_SetCallback(D_82306980, func_82304520, 0);
-    func_8003F114(D_82306980, 0, -1, sp44);
+    Model_InitDisplayObject(D_82306980, 0, -1, sp44);
     D_82306AE8 = ResourceManager_GetTexture(0x49, 0);
 }
 

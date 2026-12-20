@@ -193,9 +193,9 @@ extern void GeoNode_SetCallback(void *, void (*)(s32, u8 *), void *);
 extern void func_86001B1C(u8 *);
 void func_86001A60(u8 *arg0, s32 *arg1) {
     u8 *temp_s0 = arg0 + 4;
-    func_8003F03C(temp_s0, D_87F15B70);
-    func_8003F1DC(temp_s0);
-    func_8003F114(temp_s0, 0, -1, arg1[*(s32 *)arg0]);
+    ModelRenderer_AttachDisplayObjectTo(temp_s0, D_87F15B70);
+    ModelRenderer_ClearDisplayObject(temp_s0);
+    Model_InitDisplayObject(temp_s0, 0, -1, arg1[*(s32 *)arg0]);
     func_87C01888(arg0 + 0x16C, temp_s0, D_8600D540);
     GeoNode_SetCallback(temp_s0, func_86001838, arg0);
     func_86001B1C(arg0);
@@ -455,15 +455,15 @@ void func_86002470(u8 *object, s32 resource_file, s32 *models) {
     func_86007BE4(object, *(s32 *)(object + 0x1810));
     func_86001FCC(object);
     main_model = object + 0x120;
-    func_8003F018((s32)main_model);
+    ModelRenderer_AttachDisplayObject((s32)main_model);
     secondary = object + 0x288;
-    func_8003F018((s32)secondary);
+    ModelRenderer_AttachDisplayObject((s32)secondary);
     effect = object + 0x14D0;
-    func_8003F018((s32)effect);
+    ModelRenderer_AttachDisplayObject((s32)effect);
     overlay = object + 0x1638;
-    func_8003F018((s32)overlay);
-    func_8003F114(main_model, 0, -1, models[*(s32 *)(object + 0x1810)]);
-    func_8003F114(secondary, 0, -1, func_80071ADC(resource_file, 79));
+    ModelRenderer_AttachDisplayObject((s32)overlay);
+    Model_InitDisplayObject(main_model, 0, -1, models[*(s32 *)(object + 0x1810)]);
+    Model_InitDisplayObject(secondary, 0, -1, func_80071ADC(resource_file, 79));
     resource_id = 0;
     switch (*(s32 *)(object + 0x1810)) {
         case 0:
@@ -479,7 +479,7 @@ void func_86002470(u8 *object, s32 resource_file, s32 *models) {
             resource_id = 196;
             break;
     }
-    func_8003F114(effect, 0, -1, func_80071ADC(resource_file, resource_id));
+    Model_InitDisplayObject(effect, 0, -1, func_80071ADC(resource_file, resource_id));
     switch (*(s32 *)(object + 0x1810)) {
         case 0:
             resource_id = 191;
@@ -494,7 +494,7 @@ void func_86002470(u8 *object, s32 resource_file, s32 *models) {
             resource_id = 193;
             break;
     }
-    func_8003F114(overlay, 0, -1, func_80071ADC(resource_file, resource_id));
+    Model_InitDisplayObject(overlay, 0, -1, func_80071ADC(resource_file, resource_id));
     object[0x14D2] |= 0x10;
     object[0x163A] |= 0x10;
     object[0x122] |= 0x10;

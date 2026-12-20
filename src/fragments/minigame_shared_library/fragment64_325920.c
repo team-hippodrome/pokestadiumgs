@@ -148,8 +148,8 @@ void func_87F03204(void *arg0, void *arg1)
 }
 
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(u8 *, s16, s16, void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 // Starts a twinkle of mode arg1 at (x, y, z) living arg6 frames.
 void *func_87F0328C(u8 *arg0, s32 arg1, f32 x, f32 y, f32 z, f32 scale, s32 arg6) {
     u8 *object;
@@ -160,8 +160,8 @@ void *func_87F0328C(u8 *arg0, s32 arg1, f32 x, f32 y, f32 z, f32 scale, s32 arg6
     if (object != NULL) {
         model = object + 36;
         GeoNode_SetCallback((S1_GraphNode *)model, func_87F02F00, object);
-        func_8003F1DC(model);
-        func_8003F114(model, 0, -1, *(void **)(arg0 + 28));
+        ModelRenderer_ClearDisplayObject(model);
+        Model_InitDisplayObject(model, 0, -1, *(void **)(arg0 + 28));
         object[38] |= 0x10;
         state = *(unk_func_87F0328C **)(object + 32);
         *(f32 *)(object + 72) = x;

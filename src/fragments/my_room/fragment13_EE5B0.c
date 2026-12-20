@@ -79,8 +79,8 @@ s32 func_824005D8(s32 arg0, void *arg1) {
             result = *(s32 *)((u8 *)state + 0x1F4) + 9;
             break;
     }
-    func_8003F1DC(arg1);
-    func_8003F114(arg1, 0, -1, func_80071ADC(D_82409FC0, D_82408EE0[result]));
+    ModelRenderer_ClearDisplayObject(arg1);
+    Model_InitDisplayObject(arg1, 0, -1, func_80071ADC(D_82409FC0, D_82408EE0[result]));
 }
 /* mkdraft:func_824005D8 end */
 

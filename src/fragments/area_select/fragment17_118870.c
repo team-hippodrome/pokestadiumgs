@@ -727,9 +727,9 @@ void AreaSelect_InitCursor(s32 arg0, s32 arg1) {
     MainPool_FinalizeAllocation(pool);
     for (index = 0; index < 2; index++) {
         record = &sCursorModels[index];
-        func_8003F018((s32)record->model);
+        ModelRenderer_AttachDisplayObject((s32)record->model);
         GeoNode_SetCallback(record->model, AreaSelect_CursorGeoCb, (void *)index);
-        func_8003F114(record->model, 0, -1, record->layout);
+        Model_InitDisplayObject(record->model, 0, -1, record->layout);
     }
 }
 

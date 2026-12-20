@@ -695,7 +695,7 @@ typedef union ResourceIconTint {
     S1_arg1_func_80010CA8 tint;
     Result_8004B9E0 result;
 } ResourceIconTint;
-extern S1_arg1_func_80010CA8 func_8003F5AC(u8*);
+extern S1_arg1_func_80010CA8 Model_ComputeNicknameColorVariant(u8*);
 extern s32 func_80064728(u8*);
 extern s32 func_8003F954(u16);
 typedef struct ResourceIconWork {
@@ -715,7 +715,7 @@ u8* Icon_LoadForPokemon(u8* destination, s32 id, u8* mon) {
         if (mon == NULL) {
             result = func_8004D720(destination, id, 0, 0);
         } else {
-            work.color.tint = func_8003F5AC(mon);
+            work.color.tint = Model_ComputeNicknameColorVariant(mon);
             work.mode = 0;
             id = func_80064728(mon);
             if (id == 0xEB) {

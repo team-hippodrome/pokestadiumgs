@@ -113,8 +113,8 @@ void func_87E0CC18(void *arg0) {
         node = func_87F0AEC0((u8 *)arg0 + 0x10, func_87E0C93C, (void *)0x0F000000, 320, 36, ListSlots_DrawPanel,
                              (u8 *)arg0 + 0x28 + i * 0xEC);
         if (node != NULL) {
-            func_8003F1DC(node + 0x24);
-            func_8003F114(node + 0x24, 0, -1, *(void **)((u8 *)arg0 + 8));
+            ModelRenderer_ClearDisplayObject(node + 0x24);
+            Model_InitDisplayObject(node + 0x24, 0, -1, *(void **)((u8 *)arg0 + 8));
             *(f32 *)(node + 0x5C) = scale;
             *(f32 *)(node + 0x58) = scale;
             *(f32 *)(node + 0x54) = scale;

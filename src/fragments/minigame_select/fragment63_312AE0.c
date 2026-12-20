@@ -597,8 +597,8 @@ void func_87E10670(void) {
         entry = func_87F025B8((u8 *)D_87E1EBB8 + 0x2C8, func_87E0F33C);
         if (entry != NULL) {
             node = entry + 0x24;
-            func_8003F1DC(node);
-            func_8003F114(node, 0, -1, D_87E1EBB8->unk_90C);
+            ModelRenderer_ClearDisplayObject(node);
+            Model_InitDisplayObject(node, 0, -1, D_87E1EBB8->unk_90C);
             *(f32 *)(entry + 0x48) = i * 44.0f + 96.0f + -160.0f;
             *(f32 *)(entry + 0x4C) = -38.0f;
             *(f32 *)(entry + 0x50) = 0.0f;
@@ -1219,8 +1219,8 @@ void *func_87E12070(void *arg0, s32 arg1, s32 arg2) {
     temp_v0 = func_87F025B8(arg0, func_87E11CC0);
     if (temp_v0 != NULL) {
         temp_a0 = (u8 *)temp_v0 + 0x24;
-        func_8003F1DC(temp_a0);
-        func_8003F114(temp_a0, 0, -1, *(s32 *)((u8 *)arg0 + 0x18));
+        ModelRenderer_ClearDisplayObject(temp_a0);
+        Model_InitDisplayObject(temp_a0, 0, -1, *(s32 *)((u8 *)arg0 + 0x18));
         *(u8 *)((u8 *)temp_v0 + 0x26) |= 8;
         temp_a0 = *(void **)((u8 *)temp_v0 + 0x38);
         *(s32 *)((u8 *)temp_a0 + 0x94) = arg1;
