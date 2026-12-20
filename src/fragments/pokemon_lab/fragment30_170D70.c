@@ -77,8 +77,8 @@ void func_881038A0(void) {
         // temporary shifts down one register (diff score 90).
         mon[i + 0x18] = Move_GetBasePp(mon[i + 2]) & 0xFF;
     }
-    func_80035700(guRandom() + osGetCount());
-    *(u16 *)(mon + 0x16) = func_8003570C();
+    Math_SeedLcg(guRandom() + osGetCount());
+    *(u16 *)(mon + 0x16) = Math_NextLcg();
     mon[0] = (*(u8 **)(D_88104E80 + 0x20))[0xA3];
     *(u16 *)(mon + 6) = 0x7D0;
     mon[0x1D] = 5;

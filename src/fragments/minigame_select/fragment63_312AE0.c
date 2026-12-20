@@ -266,7 +266,7 @@ void func_87E0F74C(s32 arg0, void *arg1)
           sp58 = D_87E1A74C[((*((u32 *) p)) & 0xF) >> 1];
           if ((((*((u32 *) p)) & 0xF) >> 1) == 5)
         {
-          if ((func_8003570C() % 101) < 20)
+          if ((Math_NextLcg() % 101) < 20)
           {
             func_87E0F740(p, 2);
           }
@@ -327,7 +327,7 @@ void func_87E0FBB4(s32 arg0, u8 *arg1, u32 arg2, u32 arg3) {
     } else {
         *(u32 *)(arg1 + 8) = 0;
         *(u32 *)(arg1 + 0x14) &= ~1;
-        if (func_8003570C() % 61 == 0) {
+        if (Math_NextLcg() % 61 == 0) {
             *(u32 *)(arg1 + 4) = 0;
             *(u32 *)(arg1 + 0x14) |= 1;
         }
@@ -347,10 +347,10 @@ void func_87E0FC90(s32 arg0, u8 *arg1, void *arg2, u32 arg3, u32 arg4) {
         }
     } else {
         *(s32 *)(arg1 + 0x10) = -1;
-        if (func_8003570C() % 21 == 0) {
+        if (Math_NextLcg() % 21 == 0) {
             *(u32 *)arg1 = 0;
             *(u32 *)(arg1 + 0x14) |= 2;
-            *(u32 *)(arg1 + 0xC) = func_8003570C() % arg3;
+            *(u32 *)(arg1 + 0xC) = Math_NextLcg() % arg3;
         }
     }
 

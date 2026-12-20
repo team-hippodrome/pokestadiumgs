@@ -98,28 +98,28 @@ s32 GeoCallback_InitCamera(s32 arg0, void *arg1) {
 }
 /* mkdraft:GeoCallback_InitCamera end */
 
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
 s32 func_869000D0(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 x;
     s16 y;
     s16 z;
     if (arg0 == 2) {
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
         arg1->pitch = (s16)(y + DEG_TO_BINANG(45));
         arg1->yaw = (s16)(z - DEG_TO_BINANG(45));
     }
     return 0;
 }
 
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
 s32 func_86900138(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 x;
     s16 y;
     s16 z;
     if (arg0 == 2) {
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
         arg1->pitch = (s16)(-DEG_TO_BINANG(45) - y);
         arg1->yaw = (s16)(z + DEG_TO_BINANG(135));
     }

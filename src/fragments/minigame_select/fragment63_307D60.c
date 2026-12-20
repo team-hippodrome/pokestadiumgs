@@ -260,7 +260,7 @@ extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 // three axes from the node's floats at +0x54. Otherwise the position floats
 // are used raw with the second shifted by -360 degrees (priority 15), and
 // func_87F0B2F4 sets the rotation from the halfword pair at +0x42 plus three
-// LCG draws at func_8003570C, each scaled from [0,1) over 4294967296.0f to
+// LCG draws at Math_NextLcg, each scaled from [0,1) over 4294967296.0f to
 // -45..45, -45..45 and -180..180 degrees.
 // The same call pair over the same list shape is in func_87E01F44 and
 // func_87E04D2C.
@@ -291,9 +291,9 @@ void func_87E04AFC(void *arg0) {
                 func_87F0B1A4(state, (f32 *)(node + 0x48), *(f32 *)(node + 0x48),
                     *(f32 *)(node + 0x4C) + -360.0f, *(f32 *)(node + 0x50), 0xF,
                     0x2000);
-                first_draw = func_8003570C();
-                second_draw = func_8003570C();
-                third_draw = func_8003570C();
+                first_draw = Math_NextLcg();
+                second_draw = Math_NextLcg();
+                third_draw = Math_NextLcg();
                 second_angle = (f32)(u32)second_draw;
                 third_angle = (f32)(u32)third_draw;
                 func_87F0B2F4(state, (s16 *)(node + 0x42),
@@ -315,7 +315,7 @@ extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 // node + 0x20, plus 0xC) goes to func_87F0B1A4 with the node's position floats
 // at 0x48..0x50, the second shifted by -360 degrees, priority 15.
 // func_87F0B2F4 then receives the same state pointer with the node's halfword
-// pair at 0x42 and three angles built from func_8003570C draws, each scaled
+// pair at 0x42 and three angles built from Math_NextLcg draws, each scaled
 // from [0,1) over 4294967296.0f to -45..45 for the first two and -180..180 for
 // the third.
 // The same pair of calls runs over another node list in func_87E0AF44.
@@ -339,9 +339,9 @@ void func_87E04D2C(void *arg0) {
             state = object + 0xC;
             func_87F0B1A4(state, (f32 *)(node + 0x48), *(f32 *)(node + 0x48),
                 *(f32 *)(node + 0x4C) + -360.0f, *(f32 *)(node + 0x50), 0xF, 0x2000);
-            first_draw = func_8003570C();
-            second_draw = func_8003570C();
-            third_draw = func_8003570C();
+            first_draw = Math_NextLcg();
+            second_draw = Math_NextLcg();
+            third_draw = Math_NextLcg();
             second_angle = (f32)(u32)second_draw;
             third_angle = (f32)(u32)third_draw;
             func_87F0B2F4(state, (s16 *)(node + 0x42),

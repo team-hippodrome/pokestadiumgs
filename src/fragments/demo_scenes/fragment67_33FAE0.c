@@ -466,13 +466,13 @@ void func_8290430C(u8 *arg0) {
 /* mkdraft:func_8290430C end */
 
 /* mkdraft:func_829043B4 begin */
-extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(void *, void *, f32 *, s16 *, s16 *);
 extern f32 Math_StepToF(f32, f32, f32, f32);
 
 // Per-frame update of the D_82919C38 record. Captures 0xAC with a 6.0 floor into
 // speed[0], writes Math_StepToF(0x44, 0x4C, 0x48, 0x48) back to 0x44, fills `eye`
 // from the 0x3C/0x3E rotation, copies the pointee's 0xA8 vector into `position`,
-// calls func_80037120 to obtain the distance/rotation pair for eye vs position,
+// calls Vec3f_CalculateDistanceAngles to obtain the distance/rotation pair for eye vs position,
 // then calls func_800371B4 again with &position, pointee+0xA8 and the scale
 // distance * 0x44 * 0.7f. The trailing blocks decay 0xAC 0.85 of the way back to
 // 6.0 from the captured speed[0], the second one only while 6.0 < 0xAC <= 7.0.
@@ -499,7 +499,7 @@ void func_829043B4(u8 *arg0) {
                   *(s16 *)((u8 *)&D_82919C38 + 0x3C), *(s16 *)((u8 *)&D_82919C38 + 0x3E));
     Vec3f_SetComponentsDuplicate(&position, D_82919C38->unk_A8,
                                  D_82919C38->unk_AC, D_82919C38->unk_B0);
-    func_80037120(&position, &eye, distance, &rotation[0], &rotation[1]);
+    Vec3f_CalculateDistanceAngles(&position, &eye, distance, &rotation[0], &rotation[1]);
     func_800371B4(&position, (u8 *)D_82919C38 + 0xA8,
                   *(f32 *)((u8 *)&D_82919C38 + 0x44) * distance[0] * 0.7f, rotation[0], rotation[1]);
     if (D_82919C38->unk_AC <= 6.0f) {

@@ -2,7 +2,7 @@
 #include "fragment50.h"
 
 
-extern Vec3f *func_80035A10(Vec3f *);
+extern Vec3f *Vec3f_Normalize(Vec3f *);
 
 s32 Geometry_IsPointInTriangleXZ(f32 point_x, f32 point_z, f32 first_x, f32 first_z, f32 second_x, f32 second_z, f32 third_x, f32 third_z) {
     f32 ax, az, bx, bz, cx, cz;
@@ -76,7 +76,7 @@ s32 Geometry_TestSphereContact(f32 *first, f32 radius, f32 *second, Vec3f *norma
             if (normal->x == 0.0f && normal->y == 0.0f && normal->z == 0.0f) {
                 normal->x = 1.0f;
             } else {
-                func_80035A10(normal);
+                Vec3f_Normalize(normal);
             }
             *depth = radius - distance;
             result = 1;
@@ -101,7 +101,7 @@ s32 Geometry_TestSegmentContact(f32 *point, f32 radius, f32 *start, f32 *end, Ve
     Geometry_ComputeLineProjection(point, start, end, &distance, &parameter, normal);
     if (distance < radius && parameter >= 0 && parameter <= 1) {
         result = 1;
-        func_80035A10(normal);
+        Vec3f_Normalize(normal);
         normal->x *= -1.0f;
         normal->y *= -1.0f;
         normal->z *= -1.0f;

@@ -2,11 +2,15 @@
 #include "36300.h"
 
 
-void func_80035700(u32 seed) {
+/* Seeds the linear congruential generator read by Math_NextLcg. Mini-games
+ * seed it from osGetTime. */
+void Math_SeedLcg(u32 seed) {
     D_80124D50 = seed;
 }
 
-u32 func_8003570C(void) {
+/* Advances the linear congruential generator (x * 0x19660D + 0x3C6EF35F) and
+ * returns the new state. */
+u32 Math_NextLcg(void) {
     D_80124D50 = D_80124D50 * 0x0019660D + 0x3C6EF35F;
     return D_80124D50;
 }
@@ -89,7 +93,9 @@ Vec3f359A0 *Vec3f_CrossProduct(Vec3f359A0 *out, Vec3f359A0 *a, Vec3f359A0 *b) {
     return out;
 }
 
-Vec3f35A10 *func_80035A10(Vec3f35A10 *arg0) {
+/* Scales `arg0` to unit length in place and returns it. Same as Stadium 1's
+ * Vec3f_Normalize. */
+Vec3f35A10 *Vec3f_Normalize(Vec3f35A10 *arg0) {
     f32 scale = 1.0f / sqrtf((arg0->x * arg0->x) + (arg0->y * arg0->y) + (arg0->z * arg0->z));
     arg0->x *= scale; arg0->y *= scale; arg0->z *= scale; return arg0;
 }
@@ -406,18 +412,21 @@ void MtxF_SetRotationAndScaledTranslation(MtxF *matrix, S1_Vec3f *position, S1_V
     matrix->mf[3][3] = 1.0f;
 }
 
-void func_80036714(void *a0,s32 a1,s32 a2,s32 a3,f32 a4){f32 r0,r1,r2; r0=sqrtf(((f32*)a2)[0]*((f32*)a2)[0]+((f32*)a2)[1]*((f32*)a2)[1]+((f32*)a2)[2]*((f32*)a2)[2])*a4;r1=sqrtf(((f32*)a2)[4]*((f32*)a2)[4]+((f32*)a2)[5]*((f32*)a2)[5]+((f32*)a2)[6]*((f32*)a2)[6])*a4;r2=sqrtf(((f32*)a2)[8]*((f32*)a2)[8]+((f32*)a2)[9]*((f32*)a2)[9]+((f32*)a2)[10]*((f32*)a2)[10])*a4;((f32*)a0)[0]=((f32*)a1)[0]*r0;((f32*)a0)[1]=((f32*)a1)[4]*r0;((f32*)a0)[2]=((f32*)a1)[8]*r0;((f32*)a0)[3]=0;((f32*)a0)[4]=((f32*)a1)[1]*r1;((f32*)a0)[5]=((f32*)a1)[5]*r1;((f32*)a0)[6]=((f32*)a1)[9]*r1;((f32*)a0)[7]=0;((f32*)a0)[8]=((f32*)a1)[2]*r2;((f32*)a0)[9]=((f32*)a1)[6]*r2;((f32*)a0)[10]=((f32*)a1)[10]*r2;((f32*)a0)[11]=0;((f32*)a0)[12]=((f32*)a2)[0]*((f32*)a3)[0]+((f32*)a2)[4]*((f32*)a3)[1]+((f32*)a2)[8]*((f32*)a3)[2]+((f32*)a2)[12];((f32*)a0)[13]=((f32*)a2)[1]*((f32*)a3)[0]+((f32*)a2)[5]*((f32*)a3)[1]+((f32*)a2)[9]*((f32*)a3)[2]+((f32*)a2)[13];((f32*)a0)[14]=((f32*)a2)[2]*((f32*)a3)[0]+((f32*)a2)[6]*((f32*)a3)[1]+((f32*)a2)[10]*((f32*)a3)[2]+((f32*)a2)[14];((f32*)a0)[15]=1;}
+/* Builds a camera-facing matrix at the translation of `a2` transformed into view
+ * space, keeping each axis length of `a2` times `a4`. Same as Stadium 1's
+ * MtxF_ApplyScaleTransform; Geo_NodeScale uses it for billboards. */
+void MtxF_ApplyScaleTransform(void *a0,s32 a1,s32 a2,s32 a3,f32 a4){f32 r0,r1,r2; r0=sqrtf(((f32*)a2)[0]*((f32*)a2)[0]+((f32*)a2)[1]*((f32*)a2)[1]+((f32*)a2)[2]*((f32*)a2)[2])*a4;r1=sqrtf(((f32*)a2)[4]*((f32*)a2)[4]+((f32*)a2)[5]*((f32*)a2)[5]+((f32*)a2)[6]*((f32*)a2)[6])*a4;r2=sqrtf(((f32*)a2)[8]*((f32*)a2)[8]+((f32*)a2)[9]*((f32*)a2)[9]+((f32*)a2)[10]*((f32*)a2)[10])*a4;((f32*)a0)[0]=((f32*)a1)[0]*r0;((f32*)a0)[1]=((f32*)a1)[4]*r0;((f32*)a0)[2]=((f32*)a1)[8]*r0;((f32*)a0)[3]=0;((f32*)a0)[4]=((f32*)a1)[1]*r1;((f32*)a0)[5]=((f32*)a1)[5]*r1;((f32*)a0)[6]=((f32*)a1)[9]*r1;((f32*)a0)[7]=0;((f32*)a0)[8]=((f32*)a1)[2]*r2;((f32*)a0)[9]=((f32*)a1)[6]*r2;((f32*)a0)[10]=((f32*)a1)[10]*r2;((f32*)a0)[11]=0;((f32*)a0)[12]=((f32*)a2)[0]*((f32*)a3)[0]+((f32*)a2)[4]*((f32*)a3)[1]+((f32*)a2)[8]*((f32*)a3)[2]+((f32*)a2)[12];((f32*)a0)[13]=((f32*)a2)[1]*((f32*)a3)[0]+((f32*)a2)[5]*((f32*)a3)[1]+((f32*)a2)[9]*((f32*)a3)[2]+((f32*)a2)[13];((f32*)a0)[14]=((f32*)a2)[2]*((f32*)a3)[0]+((f32*)a2)[6]*((f32*)a3)[1]+((f32*)a2)[10]*((f32*)a3)[2]+((f32*)a2)[14];((f32*)a0)[15]=1;}
 
 void MtxF_SetOrthonormalBasis(f32 matrix[4][4], Vec3f *up_direction, Vec3f *position, s32 rotation_y) {
     Vec3f reference;
     Vec3f lateral;
     Vec3f forward;
     Vec3f_SetComponentsDuplicate(&reference, D_80087E50[(u16)rotation_y >> 4], 0.0f, D_80088E50[(u16)rotation_y >> 4]);
-    func_80035A10(up_direction);
+    Vec3f_Normalize(up_direction);
     Vec3f_CrossProduct(&lateral, up_direction, &reference);
-    func_80035A10(&lateral);
+    Vec3f_Normalize(&lateral);
     Vec3f_CrossProduct(&forward, &lateral, up_direction);
-    func_80035A10(&forward);
+    Vec3f_Normalize(&forward);
     matrix[0][0] = lateral.x;
     matrix[0][1] = lateral.y;
     matrix[0][2] = lateral.z;
@@ -522,13 +531,15 @@ void MtxF_BuildTransform(MtxF *arg0, S1_Vec3f *arg1, S1_Vec3s *arg2, S1_Vec3f *a
     MtxF sp60;
     MtxF sp20;
 
-    func_80036714(&sp60, (s32)arg4, (s32)arg5, (s32)arg1, 1.0f);
+    MtxF_ApplyScaleTransform(&sp60, (s32)arg4, (s32)arg5, (s32)arg1, 1.0f);
     MtxF_SetRotationTranslationF(sp20.mf, (void *)&D_800948D0, (void *)arg2);
     MtxF_Multiply(&sp20, &sp20, &sp60);
     MtxF_ScaleRows(arg0, &sp20, arg3);
 }
 
-void func_80037120(S1_Vec3f *arg0, S1_Vec3f *arg1, f32 *arg2, s16 *arg3, s16 *arg4) {
+/* Writes the distance from `arg0` to `arg1` and the pitch and yaw that point
+ * along it. Same as Stadium 1's Vec3f_CalculateDistanceAngles. */
+void Vec3f_CalculateDistanceAngles(S1_Vec3f *arg0, S1_Vec3f *arg1, f32 *arg2, s16 *arg3, s16 *arg4) {
     f32 dx; f32 dy; f32 dz;
     dx = arg1->x - arg0->x; dy = arg1->y - arg0->y; dz = arg1->z - arg0->z;
     *arg2 = sqrtf(dx * dx + dy * dy + dz * dz);
@@ -590,7 +601,9 @@ f32 Math_StepToF(f32 current, f32 target, f32 inc, f32 dec) {
     return current;
 }
 
-s16 func_80037360(s16* arg0, s32 arg1, s32 arg2) {
+/* Reads signed bit field `arg1` of width `arg2` from a packed array of s16.
+ * Same as Stadium 1's PackedBits_ReadSigned. */
+s16 PackedBits_ReadSigned(s16* arg0, s32 arg1, s32 arg2) {
     S1_Vec2s_s32 spC;
     s16* temp_a3 = &arg0[(arg1 * arg2) / 16];
     s16* p_spC = &spC.x;

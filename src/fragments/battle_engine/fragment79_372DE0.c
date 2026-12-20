@@ -389,9 +389,9 @@ void ParticleGfx_BuildBillboardRotatedMatrixYScaled(MtxF* arg0, MtxF* arg1, Vec3
 
 // Basis with normalized arg1 as row 1, rows 0 and 2 from cross products with the reference
 // vector (sin arg3, 0, cos arg3); scaled by arg4 and translated to arg2. Same body as Stadium 1 ParticleGfx_BuildDirectionMatrix
-// (src/fragments/particle_math/particle_math_261F90.c there); func_80035A10 normalizes in place.
+// (src/fragments/particle_math/particle_math_261F90.c there); Vec3f_Normalize normalizes in place.
 extern void Vec3f_SetComponentsDuplicate(Vec3f *, f32, f32, f32);
-extern Vec3f *func_80035A10(Vec3f *);
+extern Vec3f *Vec3f_Normalize(Vec3f *);
 extern Vec3f *Vec3f_CrossProduct(Vec3f *, Vec3f *, Vec3f *);
 void func_84104270(MtxF* arg0, Vec3f arg1, Vec3f arg2, s16 arg3, f32 arg4) {
     Vec3f sp3C;
@@ -399,11 +399,11 @@ void func_84104270(MtxF* arg0, Vec3f arg1, Vec3f arg2, s16 arg3, f32 arg4) {
     Vec3f sp24;
 
     Vec3f_SetComponentsDuplicate(&sp3C, D_80087E50[(u16) arg3 >> 4], 0.0f, D_80088E50[(u16) arg3 >> 4]);
-    func_80035A10(&arg1);
+    Vec3f_Normalize(&arg1);
     Vec3f_CrossProduct(&sp30, &arg1, &sp3C);
-    func_80035A10(&sp30);
+    Vec3f_Normalize(&sp30);
     Vec3f_CrossProduct(&sp24, &sp30, &arg1);
-    func_80035A10(&sp24);
+    Vec3f_Normalize(&sp24);
 
     arg0->mf[0][0] = sp30.x * arg4;
     arg0->mf[0][1] = sp30.y * arg4;

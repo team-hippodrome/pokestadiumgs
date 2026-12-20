@@ -228,7 +228,7 @@ void func_86400804(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
         func_8003F1DC(object + 0x24);
         func_8003F114(object + 0x24, 0, -1, *(s32 *)((u8 *)D_86416C00 + 0x7B8));
         *(u8 *)(object + 0x26) |= 0x10;
-        sp2C = func_8003570C();
+        sp2C = Math_NextLcg();
         if ((((f32)func_80001FF0() / 60.0f) * 6.0f) >= 0.0f) {
             var_v1 = (s32)((((f32)func_80001FF0() / 60.0f) * 6.0f) + 0.5f);
         } else {
@@ -579,9 +579,9 @@ void func_86401920(void *arg0, void *arg1) {
             v.y = v.y / dist;
             v.z = v.z / dist;
         } else {
-            v.x = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
-            v.y = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
-            v.z = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
+            v.x = 2.0f * ((f32)Math_NextLcg() / 4294967296.0f) - 1.0f;
+            v.y = 2.0f * ((f32)Math_NextLcg() / 4294967296.0f) - 1.0f;
+            v.z = 2.0f * ((f32)Math_NextLcg() / 4294967296.0f) - 1.0f;
             func_87D005E8(&v.x, &v.y, &v.z);
         }
         *(f32 *)(pa + 0x2C) = *(f32 *)(pa + 0x2C) + (-v.x * diff * 0.5f);
@@ -629,7 +629,7 @@ void func_86401DBC(void *arg0, void *arg1, f32 arg2) {
     f32 random;
     s32 mask;
     if (*(f32 *)((u8 *)arg0 + 0x4C) <= 0.0f) {
-        if (*(f32 *)D_86416C00 * ((f32)func_8003570C() / 4294967296.0f) < arg2) {
+        if (*(f32 *)D_86416C00 * ((f32)Math_NextLcg() / 4294967296.0f) < arg2) {
             mask = 0x10000000;
             if (*(u32 *)((u8 *)arg0 + 0xC) & 0x01000000) {
                 flags = 0x01000000 << *(s32 *)((u8 *)arg1 + 0);
@@ -643,7 +643,7 @@ void func_86401DBC(void *arg0, void *arg1, f32 arg2) {
             } else {
                 scale = 0.75f;
             }
-            random = (f32)func_8003570C();
+            random = (f32)Math_NextLcg();
             scale *= (random / 4294967296.0f) + 0.5f;
             func_86400804(
                 *(f32 *)((u8 *)arg0 + 0x48),
@@ -1135,13 +1135,13 @@ void func_86403550(u8 *arg0) {
     value = *(s8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + 0x2181);
     switch (value) {
         case 0:
-            scale = func_8003570C() / 4294967296.0f + 1.0f;
+            scale = Math_NextLcg() / 4294967296.0f + 1.0f;
             break;
         case 1:
-            scale = func_8003570C() / 4294967296.0f * 0.2f + 0.3f;
+            scale = Math_NextLcg() / 4294967296.0f * 0.2f + 0.3f;
             break;
         case 2:
-            scale = func_8003570C() / 4294967296.0f * 0.3f + 0.2f;
+            scale = Math_NextLcg() / 4294967296.0f * 0.3f + 0.2f;
             break;
         case 3:
             scale = 0.0f;
@@ -1319,21 +1319,21 @@ s32 func_86403CDC(void *arg0, void *arg1, f32 arg2) {
     switch (mode) {
     case 0:
         if (func_86403CB4(arg1) == 0) {
-            if ((f32)func_8003570C() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)] * 0.2f) {
+            if ((f32)Math_NextLcg() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)] * 0.2f) {
                 result = 0x8000;
             }
         }
         break;
     case 1:
         if (func_86403CB4(arg1) == 0) {
-            if ((f32)func_8003570C() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)] * 0.7f) {
+            if ((f32)Math_NextLcg() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)] * 0.7f) {
                 result = 0x8000;
             }
         }
         break;
     case 2:
         if (func_86403CB4(arg1) == 0) {
-            if ((f32)func_8003570C() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)]) {
+            if ((f32)Math_NextLcg() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)]) {
                 result = 0x8000;
             }
         }
@@ -1341,7 +1341,7 @@ s32 func_86403CDC(void *arg0, void *arg1, f32 arg2) {
     case 3:
         if (*(s32 *)((u8 *)arg1 + 4) == 0 || *(s32 *)((u8 *)arg1 + 4) == 1 || *(s32 *)((u8 *)arg1 + 4) == 3 || *(s32 *)((u8 *)arg1 + 4) == 2) {
             if (func_86403CB4(arg1) == 0) {
-                if ((f32)func_8003570C() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)]) {
+                if ((f32)Math_NextLcg() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)]) {
                     result = 0x8000;
                 }
             }
@@ -1518,7 +1518,7 @@ u16 func_86403F5C(u8 *arg0) {
             sp50 = 0;
             break;
         case 1:
-            sp48 = func_8003570C();
+            sp48 = Math_NextLcg();
             if ((((f32)func_80001FF0() / 60.0f) * 10.0f) >= 0.0f) {
                 count = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) + 0.5f);
             } else {
@@ -1527,7 +1527,7 @@ u16 func_86403F5C(u8 *arg0) {
             sp50 = (sp48 % (u32)(count + 1)) == 0;
             break;
         case 2:
-            sp48 = func_8003570C();
+            sp48 = Math_NextLcg();
             if ((((f32)func_80001FF0() / 60.0f) * 10.0f) >= 0.0f) {
                 count = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) + 0.5f);
             } else {
@@ -1557,11 +1557,11 @@ f32 func_86404724(void) {
     kind = *(s8 *)((u8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70)) + 0x2181);
     switch (kind) {
     case 0:
-        result = (f32)func_8003570C();
+        result = (f32)Math_NextLcg();
         result = (((result / 4294967296.0f) + (result / 4294967296.0f)) - 1.0f) * 23.2f * 6.0f;
         break;
     case 1:
-        result = (f32)func_8003570C();
+        result = (f32)Math_NextLcg();
         result = (((result / 4294967296.0f) + (result / 4294967296.0f)) - 1.0f) * 23.2f * 2.0f;
         break;
     default:
@@ -1637,7 +1637,7 @@ void func_86404A0C(u8 *arg0) {
             if (*(s32 *)(arg0 + 0x30) != ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]) {
                 func_8003F1DC(arg0 + 0x24);
                 func_8003F114(arg0 + 0x24, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]);
-                ModelAnim_SetFrame(arg0 + 0x24, (s16)(func_8003570C() % 7));
+                ModelAnim_SetFrame(arg0 + 0x24, (s16)(Math_NextLcg() % 7));
             }
             func_8003F210(arg0 + 0x24, 1);
             if (ModelAnim_HasCrossedFrame(arg0 + 0x24, 1) != 0) {
@@ -1929,7 +1929,7 @@ void func_864055CC(void) {
             *(f32 *)(node + 0x18) = 0.0f;
             if (*(s16 *)(state + 0x64) == 1) {
                 func_8003F210(state + 0x24, 0);
-                ModelAnim_SetFrame(state + 0x24, (s16)(func_8003570C() & 0xF));
+                ModelAnim_SetFrame(state + 0x24, (s16)(Math_NextLcg() & 0xF));
             }
         }
     }
@@ -1985,9 +1985,9 @@ void func_864057E0(void) {
     for (i = 0; i < 4; i++) {
         indices[i] = i;
     }
-    for (i = 0; i < (func_8003570C() % 101) * 4; i++) {
-        j = func_8003570C() & 3;
-        k = func_8003570C() & 3;
+    for (i = 0; i < (Math_NextLcg() % 101) * 4; i++) {
+        j = Math_NextLcg() & 3;
+        k = Math_NextLcg() & 3;
         temp = indices[j];
         indices[j] = indices[k];
         indices[k] = temp;
@@ -2000,7 +2000,7 @@ void func_864057E0(void) {
             func_8003F1DC(child);
             func_8003F114(child, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x788))[i]);
             func_8003F210(child, 1);
-            ModelAnim_SetFrame(child, (s16)(func_8003570C() % 7));
+            ModelAnim_SetFrame(child, (s16)(Math_NextLcg() % 7));
             *(s32 *)(unk + 0x00) = i;
             *(f32 *)(unk + 0x18) = 20.0f;
             *(f32 *)(unk + 0x1C) = 0.0f;
@@ -2087,7 +2087,7 @@ void func_86405CB4(void) {
     s32 i;
     u8 *entry;
 
-    func_80035700(osGetTime());
+    Math_SeedLcg(osGetTime());
     entry = (u8 *)D_86416C00 + 0x7D0;
     for (i = 0; i < 4; i++, entry += 0x18C) {
         func_87F026E8((s32)((u8 *)D_86416C00 + 0x7BC), entry);

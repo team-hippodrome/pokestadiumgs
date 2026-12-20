@@ -52,7 +52,7 @@ void func_867000C8(s32 arg0, s32 arg1) {
 
 extern s32 D_8670B394;
 extern s32 D_8670C958;
-extern u32 func_8003570C(void);
+extern u32 Math_NextLcg(void);
 extern void GeoRender_ApplyMaterialState(void);
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern u8 * Texture_GetData(u8 *);
@@ -73,7 +73,7 @@ void Stage55_DrawAnimatedResource(s32 arg0, s32 arg1) {
         if (frame >= 12) {
             frame = 0;
             if (D_8670B394 == 0) {
-                advance = func_8003570C() & 1;
+                advance = Math_NextLcg() & 1;
                 (*(u32 *)((u8 *)context + 0x14)) += advance;
             }
         } else if (frame >= 6) {
@@ -357,7 +357,7 @@ s32 func_8670122C(s32 arg0) {
                         return index;
                     }
                     if (slot_id == 0xA) {
-                        chance = func_8003570C() % 101;
+                        chance = Math_NextLcg() % 101;
                         if ((ctx->unk14 != 0) && (*(f32 *) ((u8 *) state + 0x10)) > 50.0f) {
                             chance = 0x64;
                         }
@@ -747,7 +747,7 @@ void func_86702434(void)
       {
         *((s32 *) (((u8 *) (&D_8670BB48)) + 0x58)) = 0;
       }
-      temp_v0_5 = func_8003570C();
+      temp_v0_5 = Math_NextLcg();
       *((s32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 0x2C)) = 0;
       *((s32 *) (((u8 *) temp_s0) + 0x14)) = 1;
       if ((((s32) temp_v0_5) & 3) < 3)
@@ -762,8 +762,8 @@ void func_86702434(void)
           temp_ft3 = (f32) (0x19 - (guRandom() % 10));
           *((f32 *) (((u8 *) temp_s0) + 4)) = temp_ft3;
           *((s32 *) (((u8 *) temp_s0) + (0x10 & 0xFFFFFFFF))) = 4;
-          *((f32 *) (((u8 *) temp_s0) + 8)) = (f32) (((f64) (((((f32) func_8003570C()) / 4294967296.0f) * 0.3f) * ((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) temp_s0) + 0x30)))))))) + 1.5);
-          *((f32 *) (((u8 *) temp_s0) + 0xC)) = (f32) (((f64) (((((f32) func_8003570C()) / 4294967296.0f) * 0.5f) * ((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) temp_s0) + 0x30)))))))) + 4.0);
+          *((f32 *) (((u8 *) temp_s0) + 8)) = (f32) (((f64) (((((f32) Math_NextLcg()) / 4294967296.0f) * 0.3f) * ((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) temp_s0) + 0x30)))))))) + 1.5);
+          *((f32 *) (((u8 *) temp_s0) + 0xC)) = (f32) (((f64) (((((f32) Math_NextLcg()) / 4294967296.0f) * 0.5f) * ((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) temp_s0) + 0x30)))))))) + 4.0);
 
           break;
 
@@ -772,8 +772,8 @@ void func_86702434(void)
           temp_ft4 = (f32) (0x19 - (guRandom() % 10));
           *((f32 *) (((u8 *) temp_s0) + 4)) = temp_ft4;
           *((s32 *) (((u8 *) temp_s0) + 0x10)) = 3;
-          *((f32 *) (((u8 *) temp_s0) + 8)) = (f32) (((f64) (((((f32) func_8003570C()) / 4294967296.0f) * 0.2f * ((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) temp_s0) + 0x30))))))))) + 1.3);
-          *((f32 *) (((u8 *) temp_s0) + 0xC)) = (f32) (((f64) (((((f32) func_8003570C()) / 4294967296.0f) * 0.2f * ((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) temp_s0) + 0x30))))))))) + 3.5);
+          *((f32 *) (((u8 *) temp_s0) + 8)) = (f32) (((f64) (((((f32) Math_NextLcg()) / 4294967296.0f) * 0.2f * ((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) temp_s0) + 0x30))))))))) + 1.3);
+          *((f32 *) (((u8 *) temp_s0) + 0xC)) = (f32) (((f64) (((((f32) Math_NextLcg()) / 4294967296.0f) * 0.2f * ((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) temp_s0) + 0x30))))))))) + 3.5);
           break;
 
         case 3:
@@ -781,10 +781,10 @@ void func_86702434(void)
           temp_ft3_2 = (f32) (0x1E - (guRandom() % 10));
           *((f32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 4)) = temp_ft3_2;
           *((s32 *) (((u8 *) temp_s0) + 0x10)) = 2;
-          temp_v0_6 = func_8003570C();
+          temp_v0_6 = Math_NextLcg();
           var_ft1_4 = (f32) ((u32) temp_v0_6);
           *((f32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 8)) = (f32) (((f64) (((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 0x30)))))) * ((var_ft1_4 / 4294967296.0f) * 0.15f))) + 1.15);
-          temp_v0_7 = func_8003570C();
+          temp_v0_7 = Math_NextLcg();
           var_ft2 = (f32) ((u32) temp_v0_7);
           *((f32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 0xC)) = (f32) (((f64) (((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 0x30)))))) * ((var_ft2 / 4294967296.0f) * 0.15f))) + 2.8);
           break;
@@ -794,10 +794,10 @@ void func_86702434(void)
           temp_ft1 = (f32) (0x1E - (guRandom() % 10));
           *((f32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 4)) = temp_ft1;
           *((s32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 0x10)) = 1;
-          temp_v0_8 = func_8003570C();
+          temp_v0_8 = Math_NextLcg();
           var_ft5_3 = (f32) ((u32) temp_v0_8);
           *((f32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 8)) = (f32) (((f64) (((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 0x30)))))) * ((var_ft5_3 / 4294967296.0f) * 0.15f))) + 1.0);
-          temp_v0_9 = func_8003570C();
+          temp_v0_9 = Math_NextLcg();
           var_ft0 = (f32) ((u32) temp_v0_9);
           *((f32 *) (((u8 *) temp_s0) + 0xC)) = (f32) (((f64) (((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) temp_s0) + 0x30)))))) * ((var_ft0 / 4294967296.0f) * 0.15f))) + 2.2);
 
@@ -983,7 +983,7 @@ void func_86702E50(s32 idx) {
     D_8670C854 = D_8670C890;
     D_8670C900 = *p;
     if (k == 28 || D_8670B4E4 == p) {
-        st->unkA4 = func_8003570C() % 3;
+        st->unkA4 = Math_NextLcg() % 3;
     }
     if (D_8670C900 == NULL) {
         return;
@@ -1025,7 +1025,7 @@ loop:
         if (ENT_86701C6C(idx).unk2C == 1) {
             slot->unk04[1] = c4;
         }
-        r = func_8003570C() % 101;
+        r = Math_NextLcg() % 101;
         if (r < D_8670B3D4[(&D_8670B374)[idx]][ENT_86701C6C(idx).unk30]) {
             slot->unk04[1] = c3;
         } else {
@@ -1062,7 +1062,7 @@ loop:
         row->scale[1] = D_8670BDD8[(s32)D_8670C900[2]][1];
         row->scale[2] = D_8670BDD8[(s32)D_8670C900[2]][2];
         if (D_8670C900[2] == 11) {
-            st->unkA0 += (func_8003570C() & 1) + 1;
+            st->unkA0 += (Math_NextLcg() & 1) + 1;
             if (st->unkA0 >= 3) {
                 st->unkA0 = 0;
             }
@@ -1423,9 +1423,9 @@ void func_86703E9C(s32 arg0) {
     u32 rand1;
     u32 rand0;
 
-    rand0 = func_8003570C();
-    rand1 = func_8003570C();
-    rand2 = func_8003570C();
+    rand0 = Math_NextLcg();
+    rand1 = Math_NextLcg();
+    rand2 = Math_NextLcg();
     func_87F03884(D_86727CB0, 0, &D_86710C20[arg0], 10.0f, 90.0f, -20.0f, (rand0 % 31) * 0x200,
                   ((f32)rand1 / 4294967296.0f) * 1.5f * 5.0f, (rand2 % 3) + 2);
 }
@@ -1438,7 +1438,7 @@ void func_86703F9C(void) {
     value = D_8670BB58 - D_86727CD8[0] * 1800;
     D_86727CD8[1] = value / 30;
     value -= D_86727CD8[1] * 30;
-    D_86727CD8[2] = func_8003570C() % 3 + value * 100 / 30;
+    D_86727CD8[2] = Math_NextLcg() % 3 + value * 100 / 30;
 }
 /* mkdraft:func_86703F9C end */
 
@@ -2276,7 +2276,7 @@ s32 func_8670675C(s32 arg0, s32 arg1) {
     return 0;
 }
 
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
 s32 GeoCallback_OrientToCamera(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 x;
@@ -2284,7 +2284,7 @@ s32 GeoCallback_OrientToCamera(s32 arg0, SceneDirectionalLight *arg1) {
     s16 z;
 
     if (arg0 == 2) {
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
         arg1->pitch = y + DEG_TO_BINANG(45);
         arg1->yaw = z - DEG_TO_BINANG(45);
     }
@@ -2669,7 +2669,7 @@ M2C_UNK func_86706E34() {
         F32AT(&D_867111C0[i], 0x34) = 0.3f;
         F32AT(&D_867111C0[i], 0x30) = 0.3f;
         F32AT(&D_867111C0[i], 0x28) = 60.0f;
-        *(s32 *)((u8 *)&D_86728408[i] + 0x40) = func_8003570C() % 0x2EF;
+        *(s32 *)((u8 *)&D_86728408[i] + 0x40) = Math_NextLcg() % 0x2EF;
         *(s32 *)((u8 *)&D_86728408[i] + 0x2C) = 0;
         *(s32 *)((u8 *)&D_86728408[i] + 0x3C) = (s32)(2000.0f / (f32)D_8670C070[i]);
         func_8003F210(&D_867111C0[i], 0);

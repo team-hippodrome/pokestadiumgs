@@ -321,25 +321,25 @@ void func_84148D54(u8 arg0) {
                     score = -200;
                 }
                 if (m != 0 && r0 > 0 && dmg == 0) {
-                    score += func_8003570C() % 41 + 40;
+                    score += Math_NextLcg() % 41 + 40;
                 }
                 if (r3 >= 0xB3 && r1 < 0x80) {
-                    score += func_8003570C() % 41;
+                    score += Math_NextLcg() % 41;
                     score += 10;
                     if (*(u16 *)(opp + 0x42) < ((unk_D_84195200 *)ent)->unk_2E) {
                         score += 20;
                     }
                 }
                 if (r2 >= 0xB3) {
-                    score -= func_8003570C() % 41 + 10;
+                    score -= Math_NextLcg() % 41 + 10;
                 }
                 if (r2 < 0x80 && r0 >= 0xB3) {
-                    score += func_8003570C() % 41 + 10;
+                    score += Math_NextLcg() % 41 + 10;
                 }
                 if (((unk_D_84195200 *)D_84195200[other])->unk_26 < hp) {
                     score -= 0x50;
                 }
-                if (best_score < score || (score == best_score && (best_idx == -1 || (func_8003570C() & 1)))) {
+                if (best_score < score || (score == best_score && (best_idx == -1 || (Math_NextLcg() & 1)))) {
                     best_idx = i;
                     best_score = score;
                 }
@@ -409,7 +409,7 @@ u8 func_841493E8(void) {
 u8 func_841493F4(void) { return D_8419D7B1; }
 
 void func_84149400(void) {
-    D_8419D7B2 = func_8003570C();
+    D_8419D7B2 = Math_NextLcg();
 }
 
 u8 func_84149424(void) { return D_8419D7B2; }

@@ -32,7 +32,7 @@ void func_87F0C094(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s16 arg5,
 // scales them by D_87F11714, so the pair is s16.
 //@src/fragments/64/fragment64_32EC70.c
 
-extern void func_80035A10(Vec3f *arg0);
+extern void Vec3f_Normalize(Vec3f *arg0);
 
 void func_87F0C0FC(unk_87F0C0FC *arg0) {
     Vec3f dir;
@@ -46,15 +46,15 @@ void func_87F0C0FC(unk_87F0C0FC *arg0) {
     dir.x = arg0->unk_0C - arg0->unk_00;
     dir.y = arg0->unk_10 - arg0->unk_04;
     dir.z = arg0->unk_14 - arg0->unk_08;
-    func_80035A10(&dir);
+    Vec3f_Normalize(&dir);
     lateral.x = up.y * dir.z - up.z * dir.y;
     lateral.y = up.z * dir.x - up.x * dir.z;
     lateral.z = up.x * dir.y - up.y * dir.x;
-    func_80035A10(&lateral);
+    Vec3f_Normalize(&lateral);
     up.x = dir.y * lateral.z - dir.z * lateral.y;
     up.y = dir.z * lateral.x - dir.x * lateral.z;
     up.z = dir.x * lateral.y - dir.y * lateral.x;
-    func_80035A10(&up);
+    Vec3f_Normalize(&up);
 
     if ((D_80087200->buttonsHeld & 0x8000) != 0) {
         f32 limit = D_87F11710;

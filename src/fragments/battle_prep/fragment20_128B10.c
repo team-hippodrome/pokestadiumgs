@@ -2,7 +2,7 @@
 #include "fragment20.h"
 
 
-extern u32 func_8003570C(void);
+extern u32 Math_NextLcg(void);
 
 extern void func_82600A40(s32 *, s32, s32);
 
@@ -16,7 +16,7 @@ void func_82600A40(s32 *output, s32 draw_count, s32 pool_count) {
  if (*(s32 *)((u8 *)D_82615340 + 0x98) == 0) {
  index = guRandom() % (u32)count;
  } else {
- index = func_8003570C() % (u32)count;
+ index = Math_NextLcg() % (u32)count;
  }
  output[i] = permutation[index];
  for (j = index; j < count - 1; j++) {
@@ -61,7 +61,7 @@ void func_82600CF4(void *arg0) {
 // Working Pokemon fields unpacked by func_80071E48 and recalculated by Pokemon_RecalcStats.
 //@src/615D0.c
 //@src/728D0.c
-extern void func_80035700(u32);
+extern void Math_SeedLcg(u32);
 extern s32 BattleSetup_SetSideAiProfile(s32, void *);
 extern void func_80071E48(void *, void *);
 // func_80071B58 indexes 152-byte rows; func_80071BB8 reads count and Pokemon.
@@ -86,7 +86,7 @@ void RecordSelection_PrepareTwoParties(u8 *context, s32 randomize) {
     profiles[1] = *(u8 **)(context + 12) + 460;
     profiles[2] = *(u8 **)(context + 12) + 612;
     if (randomize != 0) {
-        if (*(u32 *)(context + 152) != 0) func_80035700(*(u32 *)(context + 152));
+        if (*(u32 *)(context + 152) != 0) Math_SeedLcg(*(u32 *)(context + 152));
         RecordSelection_ChooseSortedIndices(selected, 6, row_count);
         for (record = 0; record < 6; record++) {
             func_82600A40(permutation, 3, 3);

@@ -249,12 +249,12 @@ void func_87E18B0C(void *arg0) {
         } else {
             func_87F0B1A4(draw_record, (f32 *)(node + 0x48), *(f32 *)(node + 0x48),
                           *(f32 *)(node + 0x4C) + -360.0f, *(f32 *)(node + 0x50), 0xF, 0x2000);
-            // func_8003570C returns an unsigned 32-bit value; the divide and the -45/-180
+            // Math_NextLcg returns an unsigned 32-bit value; the divide and the -45/-180
             // offsets map it onto the 90/360 degree ranges used by func_87F0B2F4.
             func_87F0B2F4(draw_record, (s16 *)(node + 0x42),
-                          ((f32) func_8003570C() / 4294967296.0f) * 90.0f - 45.0f,
-                          ((f32) func_8003570C() / 4294967296.0f) * 90.0f - 45.0f,
-                          ((f32) func_8003570C() / 4294967296.0f) * 360.0f - 180.0f, 0xF, 0);
+                          ((f32) Math_NextLcg() / 4294967296.0f) * 90.0f - 45.0f,
+                          ((f32) Math_NextLcg() / 4294967296.0f) * 90.0f - 45.0f,
+                          ((f32) Math_NextLcg() / 4294967296.0f) * 360.0f - 180.0f, 0xF, 0);
         }
         node = *(u8 **)(node + 4);
     }
@@ -267,7 +267,7 @@ void func_87E18B0C(void *arg0) {
 // offset 0xC to a state block whose render state begins 8 bytes in; func_87F0B1A4
 // receives it with the node's position floats at 0x48..0x50 (the second shifted by
 // -360.0f) and priority 15, then func_87F0B2F4 randomizes the node's rotation at
-// 0x42 from three LCG draws at func_8003570C, each scaled from [0,1) over
+// 0x42 from three LCG draws at Math_NextLcg, each scaled from [0,1) over
 // 4294967296.0f to -45..45, -45..45 and -180..180 degrees.
 
 
@@ -288,9 +288,9 @@ void func_87E18D20(void *arg0) {
             state = state_block + 8;
             func_87F0B1A4(state, (f32 *)(node + 0x48), *(f32 *)(node + 0x48),
                 *(f32 *)(node + 0x4C) + -360.0f, *(f32 *)(node + 0x50), 0xF, 0x2000);
-            temp_s2 = func_8003570C();
-            temp_s3 = func_8003570C();
-            temp_v0 = func_8003570C();
+            temp_s2 = Math_NextLcg();
+            temp_s3 = Math_NextLcg();
+            temp_v0 = Math_NextLcg();
             var_ft5 = (f32)(u32)temp_s3;
             var_ft4 = (f32)(u32)temp_v0;
             func_87F0B2F4(state, (s16 *)(node + 0x42), (((f32)temp_s2 / 4294967296.0f) * 90.0f) - 45.0f,

@@ -245,7 +245,7 @@ void func_87E05D74(void) {
                 if (*(s32 *)((u8 *)D_87E1EB90 + 4) == 2) {
                     func_8003F2C4(*(s32 *)(obj + 0x90), (u8 *)D_87F119DC + 0x24, *(s32 *)(entry + 0x14));
                 } else {
-                    r = func_8003570C() & 3;
+                    r = Math_NextLcg() & 3;
                     func_8003F2C4(*(s32 *)(obj + 0x90), (u8 *)D_87F119DC + 0x24, -1);
                     func_8003F2C4(*(s32 *)(obj + 0x90), (u8 *)D_87F119DC + 0x24, *(s32 *)((u8 *)((s32 *)entry + r) + 4));
                     func_8003F3BC((s32)((u8 *)D_87F119DC + 0x24), -1);
@@ -254,7 +254,7 @@ void func_87E05D74(void) {
             }
             // The redundant second 0x7C test is in the retail branch sequence.
             if ((D_87F119DC->unk_7C == 0) || ((D_87F119DC->unk_7C != 0) && ModelAnim_IsEventTrackDone((u8 *)D_87F119DC + 0x24))) {
-                if ((f32)func_8003570C() / 4294967296.0f < (f64)0.05f) {
+                if ((f32)Math_NextLcg() / 4294967296.0f < (f64)0.05f) {
                     func_8003F3BC((s32)((u8 *)D_87F119DC + 0x24), -1);
                     func_8003F3BC((s32)((u8 *)D_87F119DC + 0x24), *(s32 *)(entry + 0x28));
                 }
@@ -729,9 +729,9 @@ void func_87E07040(s32 arg0, void *arg1, s32 arg2) {
     u32 temp_a0;
     temp_s0 = (u8 *)arg1;
     func_87F0B1A4(arg0, temp_s0 + 0x48, *(f32 *)(temp_s0 + 0x48), *(f32 *)(temp_s0 + 0x4C) + -360.0f, *(f32 *)(temp_s0 + 0x50), arg2, 0x2000);
-    temp_v1 = func_8003570C();
-    temp_v0 = func_8003570C();
-    temp_a0 = func_8003570C();
+    temp_v1 = Math_NextLcg();
+    temp_v0 = Math_NextLcg();
+    temp_a0 = Math_NextLcg();
     func_87F0B2F4(arg0, (void *)(temp_s0 + 0x42), (f32)temp_v1 / 4294967296.0f * 90.0f - 45.0f, (f32)temp_v0 / 4294967296.0f * 90.0f - 45.0f, (f32)temp_a0 / 4294967296.0f * 360.0f - 180.0f, arg2, 0);
 }
 
@@ -820,7 +820,7 @@ void func_87E0736C(void *arg0) {
             if (*(s32 *)((u8 *)arg0 + 0x184) < *(s32 *)((u8 *)arg0 + 0x180)) {
                 mask = 1 << *(s32 *)((u8 *)arg0 + 8);
                 if ((*(u16 *)((u8 *)(*(void **)((u8 *)arg0 + 0x170)) + 0x21F4) & mask) == 0) {
-                    if ((func_8003570C() % (13 - func_87E07278(arg0))) == 0) {
+                    if ((Math_NextLcg() % (13 - func_87E07278(arg0))) == 0) {
                         func_87E072FC(arg0, mask);
                         *(u32 *)((u8 *)arg0 + 0x188) = 1;
                         *(u32 *)((u8 *)arg0 + 0x17C) = 0;
@@ -887,7 +887,7 @@ u16 func_87E074BC(u8 *arg0) {
         smallest = indices[0];
         smallest_index = 0;
         for (i = 1; i != 4; i++) {
-            if ((indices[i] < smallest) || ((smallest == indices[i]) && (func_8003570C() % 100 < 49))) {
+            if ((indices[i] < smallest) || ((smallest == indices[i]) && (Math_NextLcg() % 100 < 49))) {
                 smallest = indices[i];
                 smallest_index = i;
             }
@@ -1030,7 +1030,7 @@ s32 func_87E07A2C(u8 *state) {
     u8 *data;
 
     selection = 0;
-    remaining = func_8003570C() % 145U;
+    remaining = Math_NextLcg() % 145U;
     data = *(u8 **)(state + 0x170);
     if (*(u16 *)(data + 0x21F4) == 0xFFF) {
         *(u16 *)(data + 0x21F4) = 0;
@@ -1054,7 +1054,7 @@ void func_87E07AC4(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x188) = 0;
     *(s32 *)(arg0 + 0x17C) = 0;
     *(s32 *)(arg0 + 0x180) = 0;
-    *(s32 *)(arg0 + 0x184) = (func_8003570C() % 13U) + 6;
+    *(s32 *)(arg0 + 0x184) = (Math_NextLcg() % 13U) + 6;
     *(s32 *)(arg0 + 0x178) = arg1;
     *(s32 *)(arg0 + 0xC) = func_87E07A2C(arg0);
     if (*(u8 *)((u8 *)*(void **)(arg0 + 0x170) + 0x2180) == 0) {

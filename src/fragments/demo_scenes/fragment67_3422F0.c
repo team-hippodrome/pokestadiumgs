@@ -24,7 +24,7 @@ s32 func_829057F0(s32 arg0, SceneDirectionalLight *arg1) {
 extern s32 D_82919D24;
 extern u8 D_82919DD0[];
 extern u8 D_829120C0[];
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s16 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s16 *, s16 *, s16 *);
 
 // D_829120C0 holds 12-byte rows of three 4-byte colors, indexed by D_82919D24, and
 // D_82919DD0 holds three 4-byte tints (func_82906170 resets them to white). This writes the
@@ -53,7 +53,7 @@ s32 func_82905830(s32 arg0, SceneDirectionalLight *arg1) {
             arg1->color.g = (((Fragment67Color *)D_82919DD0)->g * D_829120C0[D_82919D24 * 12 + 1]) / 255;
             arg1->color.b = (((Fragment67Color *)D_82919DD0)->b * D_829120C0[D_82919D24 * 12 + 2]) / 255;
         }
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
         arg1->pitch = sp2E + DEG_TO_BINANG(45);
         arg1->yaw = sp2C - DEG_TO_BINANG(45);
     }
@@ -65,7 +65,7 @@ s32 func_82905830(s32 arg0, SceneDirectionalLight *arg1) {
 extern s32 D_82919D24;
 extern u8 D_82919DD0[];
 extern u8 D_829120C0[];
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s16 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s16 *, s16 *, s16 *);
 
 // Second color of D_829120C0's 12-byte row for D_82919D24, scaled by the second tint in
 // D_82919DD0 unless that tint is white, then writes the second anchored screen point.
@@ -98,7 +98,7 @@ s32 func_82905A88(s32 arg0, SceneDirectionalLight *arg1) {
             arg1->color.g = (((Fragment67Color *)(D_82919DD0 + 4))->g * D_829120C0[D_82919D24 * 12 + 5]) / 255;
             arg1->color.b = (((Fragment67Color *)(D_82919DD0 + 4))->b * D_829120C0[D_82919D24 * 12 + 6]) / 255;
         }
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
         arg1->pitch = -DEG_TO_BINANG(45) - sp2E;
         arg1->yaw = sp2C + DEG_TO_BINANG(135);
     }

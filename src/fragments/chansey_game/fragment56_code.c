@@ -303,14 +303,14 @@ s32 func_868003E4(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
 s32 func_86800434(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
         arg1->pitch = (s16)(sp26 + DEG_TO_BINANG(45));
         arg1->yaw = (s16)(sp24 - DEG_TO_BINANG(45));
     }
@@ -323,7 +323,7 @@ s32 func_8680049C(s32 arg0, SceneDirectionalLight *arg1) {
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
         arg1->pitch = (s16)(-DEG_TO_BINANG(45) - sp26);
         arg1->yaw = (s16)(sp24 + DEG_TO_BINANG(135));
     }
@@ -384,40 +384,40 @@ void func_86800594(void) {
         case 0:
             break;
         case 1:
-            *(f32 *)((u8 *)&D_8682EE18[i] + 0x100) = func_8003570C() / 4294967296.0f * 0.1f;
-            *(f32 *)((u8 *)&D_8682EE18[i] + 0xF4) = (f32)((f64)(func_8003570C() / 4294967296.0f * 0.2f) + 0.2);
+            *(f32 *)((u8 *)&D_8682EE18[i] + 0x100) = Math_NextLcg() / 4294967296.0f * 0.1f;
+            *(f32 *)((u8 *)&D_8682EE18[i] + 0xF4) = (f32)((f64)(Math_NextLcg() / 4294967296.0f * 0.2f) + 0.2);
             if (i == *(s32 *)((u8 *)&D_8682F2A8 + 0x38)) {
                 *(f32 *)((u8 *)&D_8682EE18[i] + 0x100) = 0.0f;
                 *(f32 *)((u8 *)&D_8682EE18[i] + 0xF4) = 0.01f;
             }
-            *(f32 *)((u8 *)&D_8682EE18[i] + 0xF8) = (f32)((f64)(func_8003570C() / 4294967296.0f * 0.3f) + 0.3);
+            *(f32 *)((u8 *)&D_8682EE18[i] + 0xF8) = (f32)((f64)(Math_NextLcg() / 4294967296.0f * 0.3f) + 0.3);
             *(f32 *)((u8 *)&D_8682EE18[i] + 0xFC) = 0.0f;
             break;
         case 2:
-            *(f32 *)((u8 *)&D_8682EE18[i] + 0x100) = func_8003570C() / 4294967296.0f * 0.20f; // FAKE: "0.2f" here scores 0; all five plain scores 2120
+            *(f32 *)((u8 *)&D_8682EE18[i] + 0x100) = Math_NextLcg() / 4294967296.0f * 0.20f; // FAKE: "0.2f" here scores 0; all five plain scores 2120
             if (i == *(s32 *)((u8 *)&D_8682F2A8 + 0x38)) {
                 *(f32 *)((u8 *)&D_8682EE18[i] + 0x100) = 0.10f; // FAKE: "0.1f" here scores 0; all five plain scores 2120
             }
-            *(f32 *)((u8 *)&D_8682EE18[i] + 0xF4) = (f32)((f64)(func_8003570C() / 4294967296.0f * 0.50f) + 0.5); // FAKE: "0.5f" here scores 0; all five plain scores 2120
-            *(f32 *)((u8 *)&D_8682EE18[i] + 0xF8) = (f32)((f64)(func_8003570C() / 4294967296.0f * 0.5f) + 0.5);
+            *(f32 *)((u8 *)&D_8682EE18[i] + 0xF4) = (f32)((f64)(Math_NextLcg() / 4294967296.0f * 0.50f) + 0.5); // FAKE: "0.5f" here scores 0; all five plain scores 2120
+            *(f32 *)((u8 *)&D_8682EE18[i] + 0xF8) = (f32)((f64)(Math_NextLcg() / 4294967296.0f * 0.5f) + 0.5);
             *(f32 *)((u8 *)&D_8682EE18[i] + 0xFC) = 0.0f;
             break;
         case 3:
-            *(f32 *)((u8 *)&D_8682EE18[i] + 0x100) = (f32)((f64)(func_8003570C() / 4294967296.0f) * 0.4);
+            *(f32 *)((u8 *)&D_8682EE18[i] + 0x100) = (f32)((f64)(Math_NextLcg() / 4294967296.0f) * 0.4);
             if (i == *(s32 *)((u8 *)&D_8682F2A8 + 0x38)) {
                 *(f32 *)((u8 *)&D_8682EE18[i] + 0x100) = 0.200f; // FAKE: "0.2f" here scores 0; all five plain scores 2120
             }
-            *(f32 *)((u8 *)&D_8682EE18[i] + 0xF4) = (f32)((f64)(func_8003570C() / 4294967296.0f) + 1.0);
-            *(f32 *)((u8 *)&D_8682EE18[i] + 0xF8) = (f32)((f64)(func_8003570C() / 4294967296.0f) + 1.0);
+            *(f32 *)((u8 *)&D_8682EE18[i] + 0xF4) = (f32)((f64)(Math_NextLcg() / 4294967296.0f) + 1.0);
+            *(f32 *)((u8 *)&D_8682EE18[i] + 0xF8) = (f32)((f64)(Math_NextLcg() / 4294967296.0f) + 1.0);
             *(f32 *)((u8 *)&D_8682EE18[i] + 0xFC) = 0.0f;
             break;
         case 4:
-            *(f32 *)((u8 *)&D_8682EE18[i] + 0x100) = (f32)((f64)(func_8003570C() / 4294967296.0f) * 0.5);
+            *(f32 *)((u8 *)&D_8682EE18[i] + 0x100) = (f32)((f64)(Math_NextLcg() / 4294967296.0f) * 0.5);
             if (i == *(s32 *)((u8 *)&D_8682F2A8 + 0x38)) {
                 *(f32 *)((u8 *)&D_8682EE18[i] + 0x100) = 0.30f; // FAKE: "0.3f" here scores 1955; all five plain scores 2120
             }
-            *(f32 *)((u8 *)&D_8682EE18[i] + 0xF4) = (f32)((f64)(func_8003570C() / 4294967296.0f * 1.5f) + 1.5);
-            *(f32 *)((u8 *)&D_8682EE18[i] + 0xF8) = (f32)((f64)(func_8003570C() / 4294967296.0f * 1.5f) + 1.5);
+            *(f32 *)((u8 *)&D_8682EE18[i] + 0xF4) = (f32)((f64)(Math_NextLcg() / 4294967296.0f * 1.5f) + 1.5);
+            *(f32 *)((u8 *)&D_8682EE18[i] + 0xF8) = (f32)((f64)(Math_NextLcg() / 4294967296.0f * 1.5f) + 1.5);
             *(f32 *)((u8 *)&D_8682EE18[i] + 0xFC) = 0.0f;
             break;
         }
@@ -529,7 +529,7 @@ void Fragment56_InitStateRecords(void) {
         for (entry_index = 0; entry_index < 20; entry_index++) {
             *(s16 *)(((u8 *)D_8682E618) + group_index * 480 + entry_index * 24 + 8) = 0;
             *(f32 *)(((u8 *)D_8682E618) + group_index * 480 + entry_index * 24 + 4) = 0.0f;
-            *(f32 *)(((u8 *)D_8682E618) + group_index * 480 + entry_index * 24 + 12) = (f32)(func_8003570C() % 3U + 1U);
+            *(f32 *)(((u8 *)D_8682E618) + group_index * 480 + entry_index * 24 + 12) = (f32)(Math_NextLcg() % 3U + 1U);
             *(f32 *)(((u8 *)D_8682E618) + group_index * 480 + entry_index * 24 + 16) = 0.0f;
             *(f32 *)(((u8 *)D_8682E618) + group_index * 480 + entry_index * 24 + 20) = 0.0f;
             *(s32 *)(((u8 *)D_8682E618) + group_index * 480 + entry_index * 24 + 0) = 0;
@@ -575,7 +575,7 @@ void Fragment56_InitStateRecords(void) {
     func_86800594();
 }
 
-extern u32 func_8003570C(void);
+extern u32 Math_NextLcg(void);
 extern u8 D_868085C0[];
 extern u8 *func_87F03884(u8 *, s32, void *, f32, f32, f32, s16, f32, s32);
 void func_8680105C(s32 arg0) {
@@ -585,9 +585,9 @@ void func_8680105C(s32 arg0) {
     u8 *ptr;
     u32 scale_multiplier = 4;
     f32 zero;
-    rand0 = func_8003570C();
-    rand1 = func_8003570C();
-    func_8003570C();
+    rand0 = Math_NextLcg();
+    rand1 = Math_NextLcg();
+    Math_NextLcg();
     ptr =&D_868086C8[arg0];
     zero = 0.0f;
     func_87F03884(D_868085C0, 0, ptr, 20.0f, *(f32 *)(ptr + 0xB0) - *(f32 *)(ptr + 0x28) + 30.0f, zero, (rand0 % 31) * 0x200, ((f32)rand1 / 4294967296.0f) * 1.8f * (f32)scale_multiplier, 1);
@@ -683,24 +683,24 @@ void func_868014C0(s32 arg0) {
             D_8682F304 - D_8682EE18[arg0].threshold * D_86807C78) {
             switch (D_8682EE18[arg0].difficulty) {
             case 1:
-                D_8682EE18[arg0].timer = 200 - ((func_8003570C() % 21) * D_8682F2D4) / 4;
+                D_8682EE18[arg0].timer = 200 - ((Math_NextLcg() % 21) * D_8682F2D4) / 4;
                 D_8682EE18[arg0].unk_10C = -1;
-                D_8682EE18[arg0].speed = D_8682EE18[arg0].base_speed * (func_8003570C() / 4294967296.0f * 0.1f) * D_86807DFC;
+                D_8682EE18[arg0].speed = D_8682EE18[arg0].base_speed * (Math_NextLcg() / 4294967296.0f * 0.1f) * D_86807DFC;
                 break;
             case 2:
-                D_8682EE18[arg0].timer = 150 - ((func_8003570C() % 21) * D_8682F2D4) / 4;
+                D_8682EE18[arg0].timer = 150 - ((Math_NextLcg() % 21) * D_8682F2D4) / 4;
                 D_8682EE18[arg0].unk_10C = -1;
-                D_8682EE18[arg0].speed = D_8682EE18[arg0].base_speed * (func_8003570C() / 4294967296.0f * 0.1f) * D_86807DFC;
+                D_8682EE18[arg0].speed = D_8682EE18[arg0].base_speed * (Math_NextLcg() / 4294967296.0f * 0.1f) * D_86807DFC;
                 break;
             case 3:
-                D_8682EE18[arg0].timer = 120 - ((func_8003570C() % 21) * D_8682F2D4) / 4;
+                D_8682EE18[arg0].timer = 120 - ((Math_NextLcg() % 21) * D_8682F2D4) / 4;
                 D_8682EE18[arg0].unk_10C = -1;
-                D_8682EE18[arg0].speed = (D_8682EE18[arg0].base_speed + func_8003570C() / 4294967296.0f * 0.3f) * D_86807DFC;
+                D_8682EE18[arg0].speed = (D_8682EE18[arg0].base_speed + Math_NextLcg() / 4294967296.0f * 0.3f) * D_86807DFC;
                 break;
             case 4:
-                D_8682EE18[arg0].timer = 80 - ((func_8003570C() % 21) * D_8682F2D4) / 2;
+                D_8682EE18[arg0].timer = 80 - ((Math_NextLcg() % 21) * D_8682F2D4) / 2;
                 D_8682EE18[arg0].unk_10C = -1;
-                D_8682EE18[arg0].speed = (D_8682EE18[arg0].base_speed + func_8003570C() / 4294967296.0f * 0.5f) * D_86807DFC;
+                D_8682EE18[arg0].speed = (D_8682EE18[arg0].base_speed + Math_NextLcg() / 4294967296.0f * 0.5f) * D_86807DFC;
                 break;
             }
             D_8682EE18[arg0].target = -1;
@@ -729,7 +729,7 @@ void func_868014C0(s32 arg0) {
     }
     D_8682EE18[arg0].target = nearest;
     if (D_8682EE18[arg0].randomize == 1) {
-        D_8682EE18[arg0].selection += func_8003570C() % 4;
+        D_8682EE18[arg0].selection += Math_NextLcg() % 4;
         if (D_8682EE18[arg0].selection >= 4) {
             D_8682EE18[arg0].selection -= 3;
         }
@@ -745,7 +745,7 @@ void func_868014C0(s32 arg0) {
             return;
         }
         D_8682EE18[arg0].selected = nearest;
-    } else if (func_8003570C() % 101 < D_86807C70) {
+    } else if (Math_NextLcg() % 101 < D_86807C70) {
         if (typeA != -1) {
             if (choice == ((Fragment56CatchRecord (*)[40])D_8682CD18)[arg0][typeB].unk_08) {
                 old_choice = choice;
@@ -776,8 +776,8 @@ void func_868014C0(s32 arg0) {
             }
         }
     }
-    random = func_8003570C() % 101;
-    if (D_86807BDC[D_8682F2E4 - 1][D_8682F2EC] + func_8003570C() % 11 < random) {
+    random = Math_NextLcg() % 101;
+    if (D_86807BDC[D_8682F2E4 - 1][D_8682F2EC] + Math_NextLcg() % 11 < random) {
         if (old_choice == 0) {
             choice++;
             if (choice >= 4) {
@@ -1517,7 +1517,7 @@ void func_8680422C(s32 arg0) {
     for (i = 0; i < n; i++) {
         *(s32 *)&((u8 *)D_8682E618)[arg0 * 0x1E0 + i * 0x18] = 1;
         *(s16 *)&((u8 *)D_8682E618)[arg0 * 0x1E0 + i * 0x18 + 8] =
-            (s16)((func_8003570C() % 17) << 8);
+            (s16)((Math_NextLcg() % 17) << 8);
         *(f32 *)&((u8 *)D_8682E618)[arg0 * 0x1E0 + i * 0x18 + 0xC] = 10.0f;
         *(f32 *)&((u8 *)D_8682E618)[arg0 * 0x1E0 + i * 0x18 + 0x10] = 0.0f;
         *(f32 *)&((u8 *)D_8682E618)[arg0 * 0x1E0 + i * 0x18 + 0x14] = 4.9f;
@@ -1786,7 +1786,7 @@ void func_86804EE0(void) {
     f32 speed;
 
     for (;;) {
-        rnd = func_8003570C() % 101;
+        rnd = Math_NextLcg() % 101;
         slot = SPAWN_STATE(s32, 0x1C);
         SPAWN_STATE(s32, 0x1C) += 1;
         if (SPAWN_STATE(s32, 0x1C) >= 40) {
@@ -2064,7 +2064,7 @@ void func_8680537C(void)
             ;
             *((s32 *) (((u8 *) (&D_8682F2A8)) + 0x28)) = (*((s32 *) (((u8 *) (&D_8682F2A8)) + 0x28))) + 1;
           }
-          if (((u32) (func_8003570C() % 101U)) >= 0x33U)
+          if (((u32) (Math_NextLcg() % 101U)) >= 0x33U)
           {
             D_86807C90 = 1;
           }
@@ -2281,7 +2281,7 @@ void Fragment56_ResetMovingModels(void) {
     f32 travel_distance;
     for (group_index = 0, moving_model = ((u8 *)D_8681E388); group_index < 4; group_index++) {
         variant_offset = 0;
-        random_value = func_8003570C() % 101;
+        random_value = Math_NextLcg() % 101;
         sign = random_value % 2 ? 1 : -1;
         *(s32 *)(((u8 *)D_8682ED98) + group_index * 32 + 8) = 0;
         *(f32 *)(moving_model + 0x2C) = 1000.0f;
@@ -2290,7 +2290,7 @@ void Fragment56_ResetMovingModels(void) {
         *(f32 *)(moving_model + 0x28) = *(f32 *)(((u8 *)D_8682ED98) + group_index * 32 + 0x18);
         *(f32 *)(((u8 *)D_8682ED98) + group_index * 32 + 0x14) = (f32)(-sign * random_value * 5);
         *(f32 *)(moving_model + 0x24) = *(f32 *)(((u8 *)D_8682ED98) + group_index * 32 + 0x14);
-        random_value = func_8003570C() % 51;
+        random_value = Math_NextLcg() % 51;
         if (random_value < 10) {
             *(s32 *)(((u8 *)D_8682ED98) + group_index * 32) = 1;
             *(s32 *)(((u8 *)D_8682ED98) + group_index * 32 + 4) = 1;
@@ -2326,7 +2326,7 @@ void Fragment56_ResetMovingModels(void) {
 extern u8 D_868085E8[];
 extern f32 D_8682F30C;
 extern s32 D_8682F310;
-extern u32 func_8003570C(void);
+extern u32 Math_NextLcg(void);
 extern u8 *func_87F03884(u8 *, s32, void *, f32, f32, f32, s16, f32, s32);
 void func_86806044(s32 arg0) {
     s32 pad[3]; // FAKE: unused stack space; original live locals remain unrecovered.
@@ -2336,9 +2336,9 @@ void func_86806044(s32 arg0) {
     u8 *ptr;
     D_8682F310 = 1;
     D_8682F30C = 1.2f;
-    rand0 = func_8003570C();
-    rand1 = func_8003570C();
-    rand2 = func_8003570C();
+    rand0 = Math_NextLcg();
+    rand1 = Math_NextLcg();
+    rand2 = Math_NextLcg();
     ptr =&D_86808C68[arg0];
     func_87F03884(D_868085E8, 0, ptr, 0.0f, *(f32 *)(ptr + 0xB0) - 20.0f, -20.0f, (rand0 % 31) * 0x200, ((f32)rand1 / 4294967296.0f) * 1.5f * D_8682F30C, (rand2 % (D_8682F310 + 1)) + 1);
 }

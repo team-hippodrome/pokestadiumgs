@@ -23,9 +23,9 @@ u8 MysteryGift_RollItemIndex_fragment88(u8 first_bits, u8 second_bits) {
     u8 result;
     s32 bit_set;
 
-    if ((u8)func_8003570C() < 25U) {
-        if ((u8)func_8003570C() < 50U) {
-            if ((u8)func_8003570C() < 50U) {
+    if ((u8)Math_NextLcg() < 25U) {
+        if ((u8)Math_NextLcg() < 50U) {
+            if ((u8)Math_NextLcg() < 50U) {
                 if (first_bits & 0x80) {
                     result = 33;
                 } else {
@@ -35,13 +35,13 @@ u8 MysteryGift_RollItemIndex_fragment88(u8 first_bits, u8 second_bits) {
                 result = ((first_bits >> 4) & 7) + 24;
             }
         } else {
-            index = func_8003570C();
+            index = Math_NextLcg();
             index &= 3;
             bit_set = (first_bits & (1 << index)) ? 1 : 0;
             result = index * 2 + bit_set + 16;
         }
     } else {
-        index = func_8003570C();
+        index = Math_NextLcg();
         index &= 7;
         bit_set = (second_bits & (1 << index)) ? 1 : 0;
         result = index * 2 + bit_set;
@@ -55,10 +55,10 @@ u8 MysteryGift_RollDecorationIndex_fragment88(u8 first_bits, u8 second_bits, u8 
     u8 result;
     s32 bit_set;
 
-    if ((u8)func_8003570C() < 36U) {
-        if ((u8)func_8003570C() < 72U) {
-            if ((u8)func_8003570C() < 72U) {
-                result = func_8003570C() % 256;
+    if ((u8)Math_NextLcg() < 36U) {
+        if ((u8)Math_NextLcg() < 72U) {
+            if ((u8)Math_NextLcg() < 72U) {
+                result = Math_NextLcg() % 256;
                 if (result < 77) {
                     if (rare_choice) {
                         result = 34;
@@ -76,13 +76,13 @@ u8 MysteryGift_RollDecorationIndex_fragment88(u8 first_bits, u8 second_bits, u8 
                 result = ((first_bits >> 4) & 7) + 24;
             }
         } else {
-            index = func_8003570C();
+            index = Math_NextLcg();
             index &= 3;
             bit_set = (first_bits & (1 << index)) ? 1 : 0;
             result = index * 2 + bit_set + 16;
         }
     } else {
-        index = func_8003570C();
+        index = Math_NextLcg();
         index &= 7;
         bit_set = (second_bits & (1 << index)) ? 1 : 0;
         result = index * 2 + bit_set;
@@ -91,7 +91,7 @@ u8 MysteryGift_RollDecorationIndex_fragment88(u8 first_bits, u8 second_bits, u8 
 }
 
 void func_81C002E4(void *arg0, void *arg1, u8 arg2) {
-    (*(s8 *)((u8 *)(arg1) + (0))) = (s8) (func_8003570C() & 1);
+    (*(s8 *)((u8 *)(arg1) + (0))) = (s8) (Math_NextLcg() & 1);
     (*(s8 *)((u8 *)(arg1) + (1))) = MysteryGift_RollItemIndex_fragment88((*(u8 *)((u8 *)(arg0) + (0))), (*(u8 *)((u8 *)(arg0) + (1))));
     (*(s8 *)((u8 *)(arg1) + (2))) = MysteryGift_RollDecorationIndex_fragment88((*(u8 *)((u8 *)(arg0) + (1))), (*(u8 *)((u8 *)(arg0) + (0))), arg2);
 }
@@ -105,7 +105,7 @@ s32 MysteryGift_TryPrepareSelections_fragment88(u8 slot, u8 allow_special) {
     s32 result;
 
     result = 0;
-    func_80035700(osGetCount());
+    Math_SeedLcg(osGetCount());
     save_index = slot;
     GbSave_GetTrainerIdAndName(save_index, metadata);
     func_80060A84(id_bytes, *(u16 *)metadata);
@@ -194,7 +194,7 @@ void MysteryGift_BuildTeam_fragment88(u8 slot) {
         D_81C00940.version = 2;
         break;
     }
-    template_index = func_8003570C() % 3;
+    template_index = Math_NextLcg() % 3;
     for (i = 0; i < 6; i++) {
         D_81C00940.pokemon[i] = D_81C00830[template_index][i];
     }

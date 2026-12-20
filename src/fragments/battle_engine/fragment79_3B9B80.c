@@ -638,12 +638,12 @@ u8 func_8414C3BC(void) {
         u8 flag = *entry;
         if ((flag & 1) != 0 && (flag & 2) == 0) {
             if ((flag & 0x10) == 0) {
-                u32 val = func_8003570C();
+                u32 val = Math_NextLcg();
                 if (bestVal < val) {
                     bestVal = val;
                     best = i;
                 } else if (bestVal == val) {
-                    if (best == -1 || (func_8003570C() & 1) != 0) {
+                    if (best == -1 || (Math_NextLcg() & 1) != 0) {
                         best = i;
                     }
                 }
@@ -718,7 +718,7 @@ void func_8414C4AC(void) {
                 if (best_index_flag10 == no_index) {
                     goto accept_entry_flag10;
                 }
-                if (!(func_8003570C() & 1)) {
+                if (!(Math_NextLcg() & 1)) {
                     goto skip_entry_flag10;
                 }
                 accept_entry_flag10:
@@ -737,7 +737,7 @@ void func_8414C4AC(void) {
                 if (best_index == no_index) {
                     goto accept_entry;
                 }
-                if (!(func_8003570C() & 1)) {
+                if (!(Math_NextLcg() & 1)) {
                     goto skip_entry;
                 }
                 accept_entry:
@@ -777,18 +777,18 @@ void func_8414C4AC(void) {
         }
         move_slot = best_index % moves_per_slot;
         func_84156800((s32) Move_GetName(*((u8 *) (((u8 *) ((*((u8 **) (((u8 *) D_84195208) + side_offset))) + move_slot)) + 5))), 0);
-        roll = func_8003570C();
+        roll = Math_NextLcg();
         command = D_84195248 + (side * 0x18);
         *((s8 *) (((u8 *) command) + 0x12)) = (s8) ((roll & 7) | 0x20);
-        *((s8 *) (((u8 *) command) + 0x13)) = (s8) ((func_8003570C() & 7) | (move_slot * 0x10));
+        *((s8 *) (((u8 *) command) + 0x13)) = (s8) ((Math_NextLcg() & 7) | (move_slot * 0x10));
         return;
     }
     func_84156800((s32) ((u8 *) (&((u8 (*)[0x58]) record)[party_slot][0x4C])), 0);
     func_84156800((s32) Move_GetName(((u8 *) (&((u8 (*)[0x58]) (*record_ptr))[party_slot][(best_index % moves_per_slot) + 0x1A]))[0]), 0);
-    roll = func_8003570C();
+    roll = Math_NextLcg();
     command = D_84195248 + (side * 0x18);
     *((s8 *) (((u8 *) command) + 0x12)) = (s8) ((roll & 7) | 0x50);
-    *((s8 *) (((u8 *) command) + 0x13)) = (s8) ((func_8003570C() & 7) | (party_slot * 0x10));
+    *((s8 *) (((u8 *) command) + 0x13)) = (s8) ((Math_NextLcg() & 7) | (party_slot * 0x10));
 }
 /* mkdraft:func_8414C4AC end */
 

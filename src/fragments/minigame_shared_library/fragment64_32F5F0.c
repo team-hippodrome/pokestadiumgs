@@ -16,7 +16,7 @@ void func_87F0C980(void) {
 void func_87F0C9D0(s32 arg0) {
     if (*(s32 *)(D_87F15B90 + 0x10) != 0 && arg0 == 0) {
         (*(s32 *)(D_87F15B90 + 0))++;
-        *(s32 *)(D_87F15B90 + 4) = func_8003570C() % 100;
+        *(s32 *)(D_87F15B90 + 4) = Math_NextLcg() % 100;
     }
 }
 

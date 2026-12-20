@@ -800,7 +800,7 @@ u16 func_8AB023EC(u32 arg0) {
     if (arg0 == 0) {
         return 0;
     }
-    return ((u32) (func_8003570C() >> 0xC) % arg0) & 0xFFFF;
+    return ((u32) (Math_NextLcg() >> 0xC) % arg0) & 0xFFFF;
 }
 
 extern void *Text_FormatString(void *, s32, s32, s32);
@@ -1664,7 +1664,7 @@ void func_8AB04210(void) {
     func_8AC07A8C();
     {
         u32 c = osGetCount();
-        func_80035700(((c & 0xFFFF0000) >> 16) | ((c & 0xFFFF) << 16));
+        Math_SeedLcg(((c & 0xFFFF0000) >> 16) | ((c & 0xFFFF) << 16));
     }
     for (i = 0; i < 4; i++) {
         _bzero(D_8AB12CB0 + i * 0x94, 0x94);

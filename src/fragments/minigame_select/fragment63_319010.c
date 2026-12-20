@@ -84,7 +84,7 @@ void func_87E15A78(void *arg0) {
     }
 }
 
-extern void func_80035A10(f32 *);
+extern void Vec3f_Normalize(f32 *);
 extern void Vec3f_CrossProduct(f32 *, f32 *, f32 *);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern f32 D_87E1B344[][3];
@@ -103,25 +103,25 @@ void func_87E15AD0(f32 *arg0) {
     s32 i;
     f32 x;
 
-    a = func_8003570C();
-    b = func_8003570C();
-    c = func_8003570C();
+    a = Math_NextLcg();
+    b = Math_NextLcg();
+    c = Math_NextLcg();
     Vec3f_SetComponentsDuplicate(v80, (f32)a / 4294967296.0f * 2.0f - 1.0f, (f32)b / 4294967296.0f * 2.0f - 1.0f,
                                  (f32)c / 4294967296.0f * 2.0f - 1.0f);
     func_87E15A78(v80);
-    func_80035A10(v80);
-    a = func_8003570C();
-    b = func_8003570C();
-    c = func_8003570C();
+    Vec3f_Normalize(v80);
+    a = Math_NextLcg();
+    b = Math_NextLcg();
+    c = Math_NextLcg();
     // FAKE: the 1.00f spelling stops IDO from sharing the 1.0f register with the first vector
     Vec3f_SetComponentsDuplicate(v68, (f32)a / 4294967296.0f * 2.0f - 1.00f, (f32)b / 4294967296.0f * 2.0f - 1.00f,
                                  (f32)c / 4294967296.0f * 2.0f - 1.00f);
     func_87E15A78(v68);
-    func_80035A10(v68);
+    Vec3f_Normalize(v68);
     Vec3f_CrossProduct(v74, v68, v80);
-    func_80035A10(v74);
+    Vec3f_Normalize(v74);
     Vec3f_CrossProduct(v68, v80, v74);
-    func_80035A10(v68);
+    Vec3f_Normalize(v68);
     arg0[0] = v80[0];
     arg0[1] = v80[1];
     arg0[2] = v80[2];
@@ -171,7 +171,7 @@ void func_87E15E18(f32 *arg0, f32 *arg1, s32 *arg2, s32 arg3) {
 }
 
 extern void func_87E15E18(f32 *, f32 *, s32 *, s32);
-extern void func_80035A10(f32 *);
+extern void Vec3f_Normalize(f32 *);
 void func_87E1614C(f32 *arg0, f32 *arg1, s32 *arg2, s32 arg3, s32 *arg4, s32 arg5) {
     s32 pad;
     f32 first[3];
@@ -183,12 +183,12 @@ void func_87E1614C(f32 *arg0, f32 *arg1, s32 *arg2, s32 arg3, s32 *arg4, s32 arg
     arg0[1] = second[1] - first[1];
     arg0[2] = second[2] - first[2];
     if ((arg0[0] != 0.0f) || (arg0[1] != 0.0f) || (arg0[2] != 0.0f)) {
-        func_80035A10(arg0);
+        Vec3f_Normalize(arg0);
     }
 }
 
 extern void Vec3f_CrossProduct(f32 *, f32 *, f32 *);
-extern void func_80035A10(f32 *);
+extern void Vec3f_Normalize(f32 *);
 void func_87E16200(f32 *arg0, f32 *arg1, f32 *arg2) {
     f32 v64[3];
     f32 v58[3];
@@ -197,26 +197,26 @@ void func_87E16200(f32 *arg0, f32 *arg1, f32 *arg2) {
     f32 v34[3];
     f32 v28[3];
     Vec3f_CrossProduct(v40, arg2, arg0);
-    func_80035A10(v40);
+    Vec3f_Normalize(v40);
     Vec3f_CrossProduct(v28, arg0, arg1);
-    func_80035A10(v28);
+    Vec3f_Normalize(v28);
     Vec3f_CrossProduct(v58, arg1, arg2);
-    func_80035A10(v58);
+    Vec3f_Normalize(v58);
     Vec3f_CrossProduct(v34, arg0, arg1);
-    func_80035A10(v34);
+    Vec3f_Normalize(v34);
     Vec3f_CrossProduct(v64, arg1, arg2);
-    func_80035A10(v64);
+    Vec3f_Normalize(v64);
     Vec3f_CrossProduct(v4C, arg2, arg0);
-    func_80035A10(v4C);
+    Vec3f_Normalize(v4C);
     arg0[0] += v58[0] + v64[0]; arg0[1] += v58[1] + v64[1]; arg0[2] += v58[2] + v64[2];
     arg0[0] /= 3.0f; arg0[1] /= 3.0f; arg0[2] /= 3.0f;
-    func_80035A10(arg0);
+    Vec3f_Normalize(arg0);
     arg1[0] += v40[0] + v4C[0]; arg1[1] += v40[1] + v4C[1]; arg1[2] += v40[2] + v4C[2];
     arg1[0] /= 3.0f; arg1[1] /= 3.0f; arg1[2] /= 3.0f;
-    func_80035A10(arg1);
+    Vec3f_Normalize(arg1);
     arg2[0] += v28[0] + v34[0]; arg2[1] += v28[1] + v34[1]; arg2[2] += v28[2] + v34[2];
     arg2[0] /= 3.0f; arg2[1] /= 3.0f; arg2[2] /= 3.0f;
-    func_80035A10(arg2);
+    Vec3f_Normalize(arg2);
 }
 
 void func_87E1643C(void *arg0, void *arg1, void *arg2, void *arg3) {
@@ -340,7 +340,7 @@ void func_87E16894(void *arg0) {
 }
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_80035A10(f32 *);
+extern void Vec3f_Normalize(f32 *);
 extern void Vec3f_CrossProduct(f32 *, f32 *, f32 *);
 void func_87E16AA4(void *arg0) {
     f32 v0[3];
@@ -350,11 +350,11 @@ void func_87E16AA4(void *arg0) {
     Vec3f_SetComponentsDuplicate(v0, *(f32 *)((u8 *)arg0 + 0), *(f32 *)((u8 *)arg0 + 4), *(f32 *)((u8 *)arg0 + 8));
     Vec3f_SetComponentsDuplicate(v1, *(f32 *)((u8 *)arg0 + 0x10), *(f32 *)((u8 *)arg0 + 0x14), *(f32 *)((u8 *)arg0 + 0x18));
     Vec3f_SetComponentsDuplicate(v2, *(f32 *)((u8 *)arg0 + 0x20), *(f32 *)((u8 *)arg0 + 0x24), *(f32 *)((u8 *)arg0 + 0x28));
-    func_80035A10(v0);
+    Vec3f_Normalize(v0);
     Vec3f_CrossProduct(v1, v2, v0);
-    func_80035A10(v1);
+    Vec3f_Normalize(v1);
     Vec3f_CrossProduct(v2, v0, v1);
-    func_80035A10(v2);
+    Vec3f_Normalize(v2);
     func_87E1643C(arg0, v0, v1, v2);
 }
 
@@ -690,7 +690,7 @@ s32 func_87E17B34(void *arg0) {
             if (*(u16 *)(((u8 *)D_800CE060) + ((s8 *)arg0)[2] * 40 + 8) & 0x8000) {
                 ((s8 *)D_87E1EC88)[1] = 2;
             }
-        } else if (*(u32 *)((u8 *)D_87E1EC88 + 4) > ((func_8003570C() % 31u) + 15u)) {
+        } else if (*(u32 *)((u8 *)D_87E1EC88 + 4) > ((Math_NextLcg() % 31u) + 15u)) {
             ((s8 *)D_87E1EC88)[1] = 2;
         }
         if (((s8 *)D_87E1EC88)[1] == 2) {

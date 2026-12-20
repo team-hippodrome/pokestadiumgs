@@ -5,7 +5,7 @@
 
 extern f32 D_87D007D0, D_87D007D4, D_87D007E0;
 extern void* Vec3f_CrossProduct(void*, void*, void*);
-extern void* func_80035A10(void*);
+extern void* Vec3f_Normalize(void*);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 void fragment65_main(f32* m, f32 angle, f32 x, f32 y, f32 z) {
@@ -85,7 +85,7 @@ void func_87D00354(f32* m, f32* vector) {
         up[2] = 0.0f;
         up[1] = 1.0f;
         Vec3f_CrossProduct(axis, up, vector);
-        func_80035A10(axis);
+        Vec3f_Normalize(axis);
         MtxF_Copy(copy, m);
         fragment65_main(rotation, angle, axis[0], axis[1], axis[2]);
         MtxF_Multiply(m, copy, rotation);

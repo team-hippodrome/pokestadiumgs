@@ -201,7 +201,7 @@ void func_84201F2C(u8 arg0) {
     for (i = 0; i < D_84203B54[arg0].roster_count; i++) {
         D_84203A88[i].flags = 0;
         if (D_84203A40.flags & 8) {
-            D_84203A88[i].score = (u16)func_8003570C();
+            D_84203A88[i].score = (u16)Math_NextLcg();
         } else {
             D_84203A88[i].score = TeamMember_SumMatchupValues_fragment80(arg0, 1 - arg0, (u8)i);
         }
@@ -325,7 +325,7 @@ void TeamCandidates_InsertRanked_fragment80(void *arg0) {
     s32 j;
     for (i = 0; i < 8; i++) {
         if (((Fragment80CandidateList *)&D_84203AD0)->entries[i].total < ((F84202744State *)arg0)->total) break;
-        if (((Fragment80CandidateList *)&D_84203AD0)->entries[i].total == ((F84202744State *)arg0)->total && (func_8003570C() & 1)) break;
+        if (((Fragment80CandidateList *)&D_84203AD0)->entries[i].total == ((F84202744State *)arg0)->total && (Math_NextLcg() & 1)) break;
     }
     if (i < 8) {
         for (j = 7; j > i; j--) {
@@ -358,7 +358,7 @@ void func_84202A20(u8 arg0) {
     u8 first, second;
     F84202744State state;
 
-    D_84203B5C = (func_8003570C() & 1) + 1;
+    D_84203B5C = (Math_NextLcg() & 1) + 1;
     if (D_84203A40.flags & 0x80) {
         limit = 1;
     } else {
@@ -420,7 +420,7 @@ void func_84202BD0(F84202744State *state) {
             best_score = i;
             max_score = entry->score;
         } else if (max_score == entry->score) {
-            if (best_score == -1 || (func_8003570C() & 1)) {
+            if (best_score == -1 || (Math_NextLcg() & 1)) {
                 best_score = i;
                 max_score = entry->score;
             }
@@ -429,7 +429,7 @@ void func_84202BD0(F84202744State *state) {
             best_hp = i;
             max_hp = *(u16 *)((u8 *)member + 0x2E);
         } else if (max_hp == *(u16 *)((u8 *)member + 0x2E)) {
-            if (max_hp == -1 || (func_8003570C() & 1)) {
+            if (max_hp == -1 || (Math_NextLcg() & 1)) {
                 best_hp = i;
                 max_hp = *(u16 *)((u8 *)member + 0x2E);
             }
@@ -481,7 +481,7 @@ u8 TeamCandidate_SelectLead_fragment80(F84202744State *state) {
             best = i;
             maximum = entry->unk04;
         } else if (maximum == entry->unk04) {
-            if (best == -1 || (func_8003570C() & 1)) {
+            if (best == -1 || (Math_NextLcg() & 1)) {
                 best = i;
                 maximum = entry->unk04;
             }
@@ -496,7 +496,7 @@ void TeamCandidate_PromoteChoice_fragment80(void *arg0) {
     s32 chosen;
     u8 temp;
     if (!(D_84203A40.flags & 0x100)) {
-        if (D_84203A40.flags & 0x10) chosen = func_8003570C() % ((u8 *)arg0)[2];
+        if (D_84203A40.flags & 0x10) chosen = Math_NextLcg() % ((u8 *)arg0)[2];
         else chosen = func_84202FE4(arg0);
         temp = ((u8 *)arg0)[3];
         ((u8 *)arg0)[3] = ((u8 *)arg0)[chosen + 3];
@@ -542,7 +542,7 @@ void func_842032AC(void) {
         if (limit >= last) {
             limit = last;
         }
-        index = func_8003570C() % (limit + 1);
+        index = Math_NextLcg() % (limit + 1);
         TeamCandidate_PromoteChoice_fragment80((u8 *)&D_84203AD0 + (index * 0x10 + 4));
         TeamRoster_ApplyCandidateOrder_fragment80((u8 *)&D_84203AD0 + (index * 0x10 + 4));
     }
@@ -576,7 +576,7 @@ void func_842033EC(F842029A8Record *arg0, void *arg1) {
     D_84203B58 = arg1;
     state.count = osGetCount();
     value = guRandom() & state.count;
-    func_80035700(((value & 0xFFFF0000) >> 16) | ((value & 0xFFFF) << 16));
+    Math_SeedLcg(((value & 0xFFFF0000) >> 16) | ((value & 0xFFFF) << 16));
 }
 
 u8 func_84203440(void) {

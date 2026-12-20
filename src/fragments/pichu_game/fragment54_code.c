@@ -153,7 +153,7 @@ void func_86600298(void) {
         if (SG.x94 < 3) {
             step = 2;
         }
-        if ((s32)(func_8003570C() % 101) < 50 - SG.x88 * 15) {
+        if ((s32)(Math_NextLcg() % 101) < 50 - SG.x88 * 15) {
             AB10 = 5;
             SG.x88 += step;
         } else {
@@ -334,7 +334,7 @@ void func_86600678(void) {
         }
         if (flagB == 1) {
             if (flagA == 1) {
-                REC.x8 = (func_8003570C() & 3) + 1;
+                REC.x8 = (Math_NextLcg() & 3) + 1;
             } else {
                 REC.x8 = G54->x5C;
             }
@@ -458,11 +458,11 @@ void func_86600EEC(void) {
         *(s32 *)(D_8660AAF0 + i * 4) = 0;
         *(s32 *)(&D_86606788 + 0x78) = 0;
         *(s32 *)(D_8660A990 + i * 0x58 + 0x3C) = 0;
-        *(s32 *)(D_8660A990 + i * 0x58 + 0x48) = func_8003570C() % 5;
+        *(s32 *)(D_8660A990 + i * 0x58 + 0x48) = Math_NextLcg() % 5;
         *(s32 *)(D_8660A990 + i * 0x58 + 0x4C) = 0;
         *(s32 *)(D_8660A990 + i * 0x58 + 0x54) = 10;
     }
-    *(s32 *)(&D_86606788 + 0x90) = func_8003570C() % 11;
+    *(s32 *)(&D_86606788 + 0x90) = Math_NextLcg() % 11;
     *(s32 *)(&D_86606788 + 0x0C) = 0;
     *(s32 *)(&D_86606788 + 0x8C) = 0;
     *(s32 *)(&D_86606788 + 0x9C) = 0x50;
@@ -555,9 +555,9 @@ void func_86601188(s32 arg0, s32 arg1) {
         color = *(s32 *)(D_86606AFC + *(s32 *)(D_8660A998 + arg0 * 88) * 8 - 4);
         zscale = 100;
     }
-    rand0 = func_8003570C();
-    rand1 = func_8003570C();
-    rand2 = func_8003570C();
+    rand0 = Math_NextLcg();
+    rand1 = Math_NextLcg();
+    rand2 = Math_NextLcg();
     func_87F03884(D_86607260, 0,&D_86607410[arg0], (f32)type, (f32)color, (f32)zscale,
                   (rand0 % 31) * 0x200,
                   ((f32)rand1 / 4294967296.0f) * 1.5f * (f32)scale,
@@ -606,7 +606,7 @@ void func_86601408(s32 arg0) {
     // The comma init is load-bearing: assigning ptr in its own statement makes
     // IDO place the hoisted float constants one slot later in the preheader.
     for (ptr =&D_86607410[arg0], i = 0; i != 2; i++) {
-        raw_angle = (u16)func_8003570C();
+        raw_angle = (u16)Math_NextLcg();
         angle = raw_angle;
         // Player-record field +0x28 selects which quarter turn biases the
         // sampled angle: 1 and 3 turn it back (case 3 only above 0x4001),
@@ -628,8 +628,8 @@ void func_86601408(s32 arg0) {
         // Named so the D_86606B20 address takes $t0 and this index takes $t1;
         // inlining `angle >> 4` swaps the two.
         table_index = angle >> 4;
-        rand0 = func_8003570C();
-        rand1 = func_8003570C();
+        rand0 = Math_NextLcg();
+        rand1 = Math_NextLcg();
 
         // D_86606B20 holds one s32 x/y pair per facing mode, at field +0x28 * 8;
         // the -8 and -4 load offsets pick that pair's x and y.
@@ -654,9 +654,9 @@ void func_866016D0(s32 arg0) {
     s32 *coords;
     void *ptr;
 
-    rand0 = func_8003570C();
-    rand1 = func_8003570C();
-    rand2 = func_8003570C();
+    rand0 = Math_NextLcg();
+    rand1 = Math_NextLcg();
+    rand2 = Math_NextLcg();
     coords = D_86606B40[arg0];
     ptr =&D_866079B0[arg0];
     func_87F03884(D_866072E8, 0, ptr, (f32)coords[0], (f32)coords[1], 0.0f, (rand0 % 31) * 0x200, ((f32)rand1 / 4294967296.0f) * 0.5f * (f32)2, rand2 & 3);
@@ -1168,7 +1168,7 @@ s32 func_8660265C(s32 arg0, s32 arg1) {
     return 0;
 }
 
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
 s32 func_866026B8(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 x;
@@ -1176,14 +1176,14 @@ s32 func_866026B8(s32 arg0, SceneDirectionalLight *arg1) {
     s16 z;
 
     if (arg0 == 2) {
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
         arg1->pitch = y + DEG_TO_BINANG(45);
         arg1->yaw = z - DEG_TO_BINANG(45);
     }
     return 0;
 }
 
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
 s32 func_86602720(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 x;
@@ -1191,7 +1191,7 @@ s32 func_86602720(s32 arg0, SceneDirectionalLight *arg1) {
     s16 z;
 
     if (arg0 == 2) {
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
         arg1->pitch = -DEG_TO_BINANG(45) - y;
         arg1->yaw = z + DEG_TO_BINANG(135);
     }
@@ -1641,7 +1641,7 @@ void func_86603604(void) {
                     zero = 0;
                     jitter = zero;
                     if (F54REC(rec, 0x10) == 1) {
-                        jitter = (f32)(func_8003570C() & 1);
+                        jitter = (f32)(Math_NextLcg() & 1);
                     }
                     if (D_86606714 == 0) {
                         D_86607224.scroll += 0x1000;
@@ -2220,7 +2220,7 @@ void func_866049D4(void) {
                 m = M54(i);
                 if (R54(rec, 0x2C) == 0) {
                     if ((R54(m, 0x48) >> 16) == 0x2B) {
-                        r = func_8003570C() % 24;
+                        r = Math_NextLcg() % 24;
                         func_8003F210(m, 0xB);
                         ModelAnim_SetEventFrame(m, (s16)r);
                         ModelAnim_SetFrame(m, (s16)r);
@@ -2243,7 +2243,7 @@ void func_866049D4(void) {
         case 8:
                 m = M54(i);
                 if ((R54(m, 0x48) >> 16) == 0x18) {
-                    r = func_8003570C() % 19;
+                    r = Math_NextLcg() % 19;
                     ModelAnim_SetEventFrame(m, (s16)r);
                     ModelAnim_SetFrame(m, (s16)r);
                 }
@@ -2409,7 +2409,7 @@ void func_866055C8(void) {
     value = D_8660679C - D_8660A980[0] * 1800;
     D_8660A980[1] = value / 30;
     value -= D_8660A980[1] * 30;
-    D_8660A980[2] = func_8003570C() % 3 + value * 100 / 30;
+    D_8660A980[2] = Math_NextLcg() % 3 + value * 100 / 30;
 }
 
 extern s32 D_86606714;

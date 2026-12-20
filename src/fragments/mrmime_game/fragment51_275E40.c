@@ -253,9 +253,9 @@ s32 func_863006F8(void) {
     }
 }
 
-u32 func_8003570C();
+u32 Math_NextLcg();
 void func_863007B8(void *arg0) {
-    (*(f32 *)((u8 *)(arg0) + (0x38))) = (f32) ((((f32) func_8003570C() / 4294967296.0f) - 0.5f) * 0.5f);
+    (*(f32 *)((u8 *)(arg0) + (0x38))) = (f32) ((((f32) Math_NextLcg() / 4294967296.0f) - 0.5f) * 0.5f);
 }
 
 extern void func_87D00720(f32 *, f32 *, f32 *, f32 *, f32 *);
@@ -347,7 +347,7 @@ s32 func_86300818(f32 *arg0, f32 *arg1, f32 *arg2, f32 arg3) {
     return found;
 }
 
-extern u32 func_8003570C();
+extern u32 Math_NextLcg();
 void func_86300C74(s32 *arg0) {
     struct LocalRange {
         u8 pad00[0x10];
@@ -359,12 +359,12 @@ void func_86300C74(s32 *arg0) {
 
     p = ((struct LocalRange *)D_87F119DC->unk_20);
     if (((u32)D_87F119DC->unk_0C) & 0x80000000) {
-        p->target = (func_8003570C() / 4294967296.0f) * (p->upper - p->lower) + p->lower;
+        p->target = (Math_NextLcg() / 4294967296.0f) * (p->upper - p->lower) + p->lower;
         D_87F119DC->unk_0C &= 0x7FFFFFFF;
     } else {
         *arg0 = p->target - D_87F119DC->unk_48.x;
         if (((*arg0 > 0.0f) ? *arg0 : -*arg0) < 5.0f) {
-            if ((func_8003570C() % 101) < 5) {
+            if ((Math_NextLcg() % 101) < 5) {
                 D_87F119DC->unk_0C |= 0x80000000;
             }
         } else if (*arg0 > 0.0f) {
@@ -376,7 +376,7 @@ void func_86300C74(s32 *arg0) {
 }
 
 extern s32 func_86300818(f32 *, f32 *, f32 *, f32);
-extern u32 func_8003570C(void);
+extern u32 Math_NextLcg(void);
 void Fragment51_ComputeActorInput(s32 *arg0, s32 *arg1) {
     f32 scale;
     s32 i;
@@ -390,7 +390,7 @@ void Fragment51_ComputeActorInput(s32 *arg0, s32 *arg1) {
     }
     if (func_86300818(&x, &y, &z, scale) != 0) {
         *arg0 = x - D_87F119DC->unk_48.x;
-        if ((func_8003570C() / 4294967296.0f) < (*(f32 *)((u8 *)D_863075D8 + 0x8F44))) {
+        if ((Math_NextLcg() / 4294967296.0f) < (*(f32 *)((u8 *)D_863075D8 + 0x8F44))) {
             if (y < 42.0f) {
                 *arg1 = 0x8000;
             }
@@ -734,7 +734,7 @@ struct Fragment51PlayerActor {
 extern void func_863013C8(void);
 extern void GeoNode_SetCallback(void *, s32 (*)(s32, void *), void *);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
-extern u32 func_8003570C();
+extern u32 Math_NextLcg();
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_8003F1DC(void *);
 extern s32 func_8003F210(void *, s32);
@@ -769,7 +769,7 @@ void Fragment51_InitPlayerActor(s32 player_index) {
         player->score = 0;
         player->position_x = actor->model.position.x;
         player->position_y = actor->model.position.y;
-        player->unk_38 = func_8003570C() / 4294967296.0f - 0.5f;
+        player->unk_38 = Math_NextLcg() / 4294967296.0f - 0.5f;
         player->unk_34 = 0.5;
         player->companion = Fragment51_CloneScaledActor(actor);
         player->companion_x = player->companion->model.position.x;

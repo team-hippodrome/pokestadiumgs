@@ -558,7 +558,7 @@ void func_84135CD4(u8 arg0, s16 arg1, u16 arg2, u16 arg3) {
     func_84135BDC(D_84195280 + (var_v0 * 0x280), arg0, arg1, arg2, (s32)arg3);
 }
 
-extern u32 func_8003570C(void);
+extern u32 Math_NextLcg(void);
 s32 func_84135D3C(u8 *arg0, u8 *arg1) {
     if ((arg0[2] == 0) && (arg1[2] != 0)) {
         return 1;
@@ -572,7 +572,7 @@ s32 func_84135D3C(u8 *arg0, u8 *arg1) {
     if (arg1[1] < arg0[1]) {
         return -1;
     }
-    return 1 - ((func_8003570C() & 1) * 2);
+    return 1 - ((Math_NextLcg() & 1) * 2);
 }
 s32 func_84135DD8(u8 arg0, u8 arg1, u8 arg2) {
     u8 *p = &arg0;
@@ -616,7 +616,7 @@ u8 *func_84135E4C(u8 arg0, u8 arg1, u8 arg2) {
     return best;
 }
 
-extern u32 func_8003570C(void);
+extern u32 Math_NextLcg(void);
 s32 func_84135F94(u8 *arg0) {
     s32 result;
 
@@ -630,7 +630,7 @@ s32 func_84135F94(u8 *arg0) {
         arg0[1] = 0;
         break;
     case 4:
-        result = func_8003570C() & 1;
+        result = Math_NextLcg() & 1;
         break;
     case 3:
         result = 1;
@@ -2475,7 +2475,7 @@ void func_8413C18C(u8 arg0) {
     switch (ptr[0xD]) {
     case 1:
         if (ptr[0xF] == 0)
-            ptr[0xF] = (func_8003570C() & 0xF) * 3 + 3;
+            ptr[0xF] = (Math_NextLcg() & 0xF) * 3 + 3;
         else if (--ptr[0xF] == 0) {
             if (func_8413860C(arg0) < 4)
                 func_841397FC(arg0, 2);
@@ -2486,7 +2486,7 @@ void func_8413C18C(u8 arg0) {
     case 2:
     case 5:
         if (ptr[0xF] == 0)
-            ptr[0xF] = (func_8003570C() & 0xF) * 3 + 3;
+            ptr[0xF] = (Math_NextLcg() & 0xF) * 3 + 3;
         else if (--ptr[0xF] == 0)
             BattleSelection_ConfirmChoice(arg0, (u8)func_8413860C(arg0));
         break;
@@ -2974,7 +2974,7 @@ void BattleParty_InitializeFallbackTeam(u8 arg0) {
         ((unk_D_84195200 *)D_84195200[arg0])->unk_10 = 0xFFFF;
         ((unk_D_84195200 *)D_84195200[arg0])->unk_12 = 0xFFFF;
         ((unk_D_84195200 *)D_84195200[arg0])->unk_14 = 0xFFFF;
-        ((unk_D_84195200 *)D_84195200[arg0])->unk_16 = func_8003570C() & 0xFFFF;
+        ((unk_D_84195200 *)D_84195200[arg0])->unk_16 = Math_NextLcg() & 0xFFFF;
         D_84195200[arg0][28] = 255;
         data = (u8 *)func_800647C8(D_84195200[arg0][0]);
         HAL_Strcpy((s8 *)(D_84195200[arg0] + 52), (s8 *)data);

@@ -329,7 +329,7 @@ void func_84120E7C(u8 *arg0) {
 /* mkdraft:func_84120F5C begin */
 extern Vec3f D_84183C98;
 extern Vec3s D_84183CA4;
-extern void func_80037120(u8 *, u8 *, f32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(u8 *, u8 *, f32 *, s16 *, s16 *);
 extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
 extern void func_8003F2C4(u8 *, u8 *, s16);
 
@@ -351,7 +351,7 @@ void func_84120F5C(u8 *arg0, s16 step) {
         func_8003F2C4(*(u8 **)(arg0 + 0x5C0), arg0 + 0x2D8 + i * 368,
                       *(s16 *)(arg0 + 0x40));
         ModelAnim_SetFrame(arg0 + 0x2D8 + i * 368, (s16)(*(s32 *)(arg0 + 0x48) >> 16));
-        func_80037120(arg0 + 0x24, arg0 + 0x2FC + i * 368, &distance, &rotationX,
+        Vec3f_CalculateDistanceAngles(arg0 + 0x24, arg0 + 0x2FC + i * 368, &distance, &rotationX,
                       &rotationY);
         func_800371B4(arg0 + 0x24, arg0 + 0x2FC + i * 368, distance * ((f32 *)&ratio)[i],
                       rotationX, rotationY);
@@ -1160,7 +1160,7 @@ void func_84123A90(void *arg0) {
 
 /* mkdraft:func_84123B08 begin */
 
-extern void func_80037120(u8 *, u8 *, f32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(u8 *, u8 *, f32 *, s16 *, s16 *);
 extern void func_841203B4(f32 *, f32, f32);
 
 void func_84123B08(u8 *arg0) {
@@ -1180,7 +1180,7 @@ void func_84123B08(u8 *arg0) {
         func_841203B4((f32 *)(arg0 + 0x38), 0.2f, 0.5f);
         BattleAnim_StepToS16((s16 *)(arg0 + 0x606), -0x4000, 0xAAA);
         if (((unk_D_84191200 *)arg0)->unk_606 == -0x4000) {
-            func_80037120((*(u8 **)D_841911E0) + 0xB4, (*(u8 **)D_841911E0) + 0xA8, &sp34, &sp2E, &sp2C);
+            Vec3f_CalculateDistanceAngles((*(u8 **)D_841911E0) + 0xB4, (*(u8 **)D_841911E0) + 0xA8, &sp34, &sp2E, &sp2C);
             func_8411F1AC(arg0, sp44);
             ((unk_D_84191200 *)arg0)->unk_602 = ((unk_D_84191200 *)arg0)->unk_602 + angle_step;
             temp_fv0 = D_80087E50[((u16)((unk_D_84191200 *)arg0)->unk_602) >> 4] * radius;

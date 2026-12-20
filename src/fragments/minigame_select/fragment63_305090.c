@@ -232,7 +232,7 @@ extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 // and the third float plus 200.0f, priority 10), the angles stay fixed;
 // otherwise the same call runs with the raw floats (second shifted by
 // -360.0f, priority 15) and func_87F0B2F4 randomizes the rotation from
-// three LCG draws at func_8003570C, each scaled from [0,1) over
+// three LCG draws at Math_NextLcg, each scaled from [0,1) over
 // 4294967296.0f to -45..45, -45..45 and -180..180 degrees.
 void func_87E01F44(void *arg0) {
     f32 var_ft1;
@@ -255,9 +255,9 @@ void func_87E01F44(void *arg0) {
             } else {
                 func_87F0B1A4(temp_s1, var_s0 + 0x48, *(f32 *)(var_s0 + 0x48),
                     *(f32 *)(var_s0 + 0x4C) + -360.0f, *(f32 *)(var_s0 + 0x50), 0xF, 0x2000);
-                temp_s2 = func_8003570C();
-                temp_s3 = func_8003570C();
-                temp_v0_2 = func_8003570C();
+                temp_s2 = Math_NextLcg();
+                temp_s3 = Math_NextLcg();
+                temp_v0_2 = Math_NextLcg();
                 var_ft2 = (f32)(u32)temp_s3;
                 var_ft1 = (f32)(u32)temp_v0_2;
                 func_87F0B2F4(temp_s1, var_s0 + 0x42, (((f32)temp_s2 / 4294967296.0f) * 90.0f) - 45.0f,

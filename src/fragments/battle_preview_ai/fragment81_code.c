@@ -52,14 +52,14 @@ u8 HeldItem_ForSpecies_fragment81(u8 species) {
     return item;
 }
 
-extern u8 D_843023A8[]; u8 func_8430009C(void) { return D_843023A8[(func_8003570C() & 3)]; }
+extern u8 D_843023A8[]; u8 func_8430009C(void) { return D_843023A8[(Math_NextLcg() & 3)]; }
 
 u8 HeldItem_ForMoveType_fragment81(u8 type) {
     u8 item = 0;
 
     switch (type) {
     case 0:
-        if (func_8003570C() & 1) {
+        if (Math_NextLcg() & 1) {
             item = 104;
         } else {
             item = 170;
@@ -105,7 +105,7 @@ u8 HeldItem_ForMoveType_fragment81(u8 type) {
         item = 107;
         break;
     case 26:
-        if (func_8003570C() & 1) {
+        if (Math_NextLcg() & 1) {
             item = 144;
         } else {
             item = 151;
@@ -121,7 +121,7 @@ u8 HeldItem_ForMoveType_fragment81(u8 type) {
     return item;
 }
 
-extern u8 D_843023AC[]; u8 func_843001CC(void) { u32 value = func_8003570C(); u32 remainder = value % 10; return D_843023AC[remainder]; }
+extern u8 D_843023AC[]; u8 func_843001CC(void) { u32 value = Math_NextLcg(); u32 remainder = value % 10; return D_843023AC[remainder]; }
 
 void func_84300200(u8 *arg0, u8 arg1) {
     if (arg0 != 0) {
@@ -135,7 +135,7 @@ u8 ByteList_ChooseRandom_fragment81(u8 *list) {
     u8 index;
     u32 offset;
 
-    fraction = (f32)((f64)func_8003570C() / 4294967296.0);
+    fraction = (f32)((f64)Math_NextLcg() / 4294967296.0);
     //!bug The count is read before the null-pointer guard.
     count = list[0];
     offset = (u32)((f32)count * fraction);
@@ -421,7 +421,7 @@ u8 func_84300BE8(void) {
 u8 MoveSelection_ChooseFirst_fragment81(void) {
     u8 move = 0;
 
-    if (func_84300348(D_84302D06) > 0 && (func_8003570C() & 1)) {
+    if (func_84300348(D_84302D06) > 0 && (Math_NextLcg() & 1)) {
         move = ByteList_ChooseRandom_fragment81(D_84302D06);
         ByteList_RemoveFirst_fragment81(D_84302D06, move);
         ByteList_RemoveFirst_fragment81(D_84302E46, move);
@@ -433,7 +433,7 @@ u8 MoveSelection_ChooseFirst_fragment81(void) {
         move = ByteList_ChooseRandom_fragment81(D_84302D06);
         ByteList_RemoveFirst_fragment81(D_84302D06, move);
         ByteList_RemoveFirst_fragment81(D_84302E46, move);
-    } else if (func_84300348(D_84302E46) > 0 && (func_8003570C() & 1)) {
+    } else if (func_84300348(D_84302E46) > 0 && (Math_NextLcg() & 1)) {
         move = ByteList_ChooseRandom_fragment81(D_84302E46);
         ByteList_RemoveFirst_fragment81(D_84302D06, move);
         ByteList_RemoveFirst_fragment81(D_84302E46, move);
@@ -445,7 +445,7 @@ u8 MoveSelection_ChooseFirst_fragment81(void) {
         move = ByteList_ChooseRandom_fragment81(D_84302E46);
         ByteList_RemoveFirst_fragment81(D_84302D06, move);
         ByteList_RemoveFirst_fragment81(D_84302E46, move);
-    } else if (func_84300348(D_84302DA6) > 0 && (func_8003570C() & 1)) {
+    } else if (func_84300348(D_84302DA6) > 0 && (Math_NextLcg() & 1)) {
         move = ByteList_ChooseRandom_fragment81(D_84302DA6);
         ByteList_RemoveFirst_fragment81(D_84302DA6, move);
         ByteList_RemoveFirst_fragment81(D_84302EFA, move);
@@ -457,7 +457,7 @@ u8 MoveSelection_ChooseFirst_fragment81(void) {
         move = ByteList_ChooseRandom_fragment81(D_84302DA6);
         ByteList_RemoveFirst_fragment81(D_84302DA6, move);
         ByteList_RemoveFirst_fragment81(D_84302EFA, move);
-    } else if (func_84300348(D_84302EFA) > 0 && (func_8003570C() & 1)) {
+    } else if (func_84300348(D_84302EFA) > 0 && (Math_NextLcg() & 1)) {
         move = ByteList_ChooseRandom_fragment81(D_84302EFA);
         ByteList_RemoveFirst_fragment81(D_84302DA6, move);
         ByteList_RemoveFirst_fragment81(D_84302EFA, move);
@@ -511,7 +511,7 @@ u8 MoveSelection_ChooseSecond_fragment81(u8 *mon) {
         }
         if (func_84300348(candidates) > 0) {
             chosen = ByteList_ChooseRandom_fragment81(candidates);
-        } else if ((func_8003570C() & 1) && func_84300348(D_84302DA6) > 0) {
+        } else if ((Math_NextLcg() & 1) && func_84300348(D_84302DA6) > 0) {
             chosen = ByteList_ChooseRandom_fragment81(D_84302DA6);
             ByteList_RemoveFirst_fragment81(D_84302DA6, chosen);
             ByteList_RemoveFirst_fragment81(D_84302EFA, chosen);
@@ -593,7 +593,7 @@ u8 MoveSelection_ChooseFourth_fragment81(u8 *mon) {
             }
         }
     }
-    if (func_84300348(candidates) > 0 && (func_8003570C() & 1)) {
+    if (func_84300348(candidates) > 0 && (Math_NextLcg() & 1)) {
         chosen = ByteList_ChooseRandom_fragment81(candidates);
     }
     if (chosen == 0) {
@@ -617,7 +617,7 @@ u8 func_843016CC(u8 *arg0) {
     species = arg0[0];
     move_type = arg0[2];
     do {
-        roll = func_8003570C() & 0xFF;
+        roll = Math_NextLcg() & 0xFF;
         if (roll >= 243) {
             item = HeldItem_ForSpecies_fragment81(species);
             if (item == 0) {
@@ -720,7 +720,7 @@ void Pokemon_ShuffleMoves_fragment81(u8 *mon) {
     }
     if (count >= 2) {
         for (i = 0; i < 3; i++) {
-            index = func_8003570C() % count;
+            index = Math_NextLcg() % count;
             temp = (mon + 2)[index];
             (mon + 2)[index] = mon[2];
             mon[2] = temp;
@@ -784,7 +784,7 @@ void TeamRoster_Shuffle_fragment81(void) {
 
     i = 10;
     while (i-- > 0) {
-        value = func_8003570C();
+        value = Math_NextLcg();
         saved = ((Fragment81PokemonRecord *)D_84302C80)[0];
         index = value % 6;
         ((Fragment81PokemonRecord *)D_84302C80)[0] = ((Fragment81PokemonRecord *)D_84302C80)[index];
@@ -820,7 +820,7 @@ void func_84301DEC(void *arg0) {
         ((u8 *)arg0)[1] = func_843016CC(((u8 *)arg0));
         // FAKE: the & 0xFFFF costs no instruction but one temp slot; it keeps the following
         // call's t-registers in the target's numbering (diff score 315 without the mask).
-        *(u16 *)(((u8 *)arg0) + 6) = (u16)(func_8003570C() & 0xFFFF);
+        *(u16 *)(((u8 *)arg0) + 6) = (u16)(Math_NextLcg() & 0xFFFF);
         Pokemon_ShuffleMoves_fragment81(((u8 *)arg0));
         func_84301C58(((u8 *)arg0));
         *(s32 *)(((u8 *)arg0) + 8) = Pokemon_ExpForLevel(((u8 *)arg0)[0], ((u8 *)arg0)[0x1D]);
@@ -834,10 +834,10 @@ void func_84301DEC(void *arg0) {
             *(u16 *)(((u8 *)arg0) + 0x14) = cut;
         }
         // FAKE: temp slot from the & 0xFFFF as above; diff score 285 without the mask.
-        *(u16 *)(((u8 *)arg0) + 0x16) = (u16)(func_8003570C() & 0xFFFF);
+        *(u16 *)(((u8 *)arg0) + 0x16) = (u16)(Math_NextLcg() & 0xFFFF);
         // FAKE: temp slot from the & 0xFF as above; diff score 285 without the mask.
-        ((u8 *)arg0)[0x1C] = (u8)(func_8003570C() & 0xFF);
-        if (((u8 *)arg0)[0] == 0x19 && !(func_8003570C() & 0xFF)) {
+        ((u8 *)arg0)[0x1C] = (u8)(Math_NextLcg() & 0xFF);
+        if (((u8 *)arg0)[0] == 0x19 && !(Math_NextLcg() & 0xFF)) {
             ((u8 *)arg0)[0x1E] |= 2;
         }
         *(u16 *)(((u8 *)arg0) + 0x26) = Pokemon_CalculateStat(0, ((u8 *)arg0)[0], *(u16 *)(((u8 *)arg0) + 0xC), ((u8 *)arg0)[0x1D], *(u16 *)(((u8 *)arg0) + 0x16));
@@ -879,7 +879,7 @@ void func_84302148(u8 *arg0, u8 arg1, s32 arg2) {
     D_84302C80 = arg0;
     if (D_84302C80 != NULL) {
         _bzero(&D_84302C88, 24);
-        func_80035700(osGetCount());
+        Math_SeedLcg(osGetCount());
         D_84302C88.selector = func_8006A424() - 1;
         D_84302C88.unk_0C = 0;
         D_84302C88.stat_limit = 0;
@@ -892,7 +892,7 @@ void func_84302148(u8 *arg0, u8 arg1, s32 arg2) {
         if (arg2 != 0) {
             D_84302C88.rules = &D_843028DC[(D_84302C88.selector & 3) * 8 + D_84302C88.unk_02];
         } else {
-            D_84302C88.rules = &D_84302A44[func_8003570C() % 6];
+            D_84302C88.rules = &D_84302A44[Math_NextLcg() % 6];
         }
         func_84301DEC(arg0);
     }

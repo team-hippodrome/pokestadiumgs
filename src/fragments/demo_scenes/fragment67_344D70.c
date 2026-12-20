@@ -33,7 +33,7 @@
 extern Fragment67Entry D_82916B80[];
 extern unk_D_8291A7C0 D_8291A7C0;
 extern u8 D_82913210[];
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s16 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s16 *, s16 *, s16 *);
 s32 func_82908270(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad0;
     s16 pad1;
@@ -46,7 +46,7 @@ s32 func_82908270(s32 arg0, SceneDirectionalLight *arg1) {
         arg1->color.r = D_82916B80[D_8291A7C0.unk_1068].unk0;
         arg1->color.g = D_82916B80[D_8291A7C0.unk_1068].unk1;
         arg1->color.b = D_82916B80[D_8291A7C0.unk_1068].unk2;
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
         arg1->pitch = D_82916B80[D_8291A7C0.unk_1068].unkA + sp2E;
         arg1->yaw = D_82916B80[D_8291A7C0.unk_1068].unkC + sp2C;
     }
@@ -65,7 +65,7 @@ s32 func_82908370(s32 arg0, SceneDirectionalLight *arg1) {
         arg1->color.r = D_82916B80[D_8291A7C0.unk_1068].unk3;
         arg1->color.g = D_82916B80[D_8291A7C0.unk_1068].unk4;
         arg1->color.b = D_82916B80[D_8291A7C0.unk_1068].unk5;
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
         arg1->pitch = D_82916B80[D_8291A7C0.unk_1068].unkE + sp2E;
         arg1->yaw = D_82916B80[D_8291A7C0.unk_1068].unk10 + sp2C;
     }
@@ -1426,7 +1426,7 @@ void Scene67_UpdateStaggeredAnimations(void) {
 }
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s16 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s16 *, s16 *, s16 *);
 extern void Scene67_UpdateRecordTransform(s32);
 extern void func_8290B264(void);
 void func_8290CFD8(void) {
@@ -1443,7 +1443,7 @@ void func_8290CFD8(void) {
             func_8290E438(D_8291A7C0.records[i].position, i);
             D_8291A7C0.records[i].unk_1A0++;
             if (D_8291A7C0.records[i].unk_1A0 < 151) {
-                func_80037120(sp6C, D_8291A7C0.records[i].position, &sp68, &sp66, &sp64);
+                Vec3f_CalculateDistanceAngles(sp6C, D_8291A7C0.records[i].position, &sp68, &sp66, &sp64);
                 D_8291A7C0.records[i].rotation[1] = sp64;
                 Scene67_UpdateRecordTransform(i);
             }
@@ -1482,7 +1482,7 @@ void Scene67_UpdateFadeOutSequence(void) {
         ModelAnim_SetFrame((u8 *)&D_8291A7C0.records[D_8291A7C0.unk_1071].model, config[1] + D_8291A7C0.records[0].unk_1A0);
     }
     for (i = 0; i < 6; i++) {
-        func_80037120(D_8291A7C0.records[i].position, (void *)(D_8291A380 + 0xA8), (void *)&distance, &pitch, &yaw);
+        Vec3f_CalculateDistanceAngles(D_8291A7C0.records[i].position, (void *)(D_8291A380 + 0xA8), (void *)&distance, &pitch, &yaw);
         D_8291A7C0.records[i].rotation[1] = yaw;
         Scene67_UpdateRecordTransform(i);
     }

@@ -165,8 +165,8 @@ void func_864082A8(void) {
         if (*(s32 *)(state + 8) >= 10) {
             *(s32 *)(state + 0) = *(s32 *)(state + 4);
             *(s32 *)(state + 8) = 0;
-            *(u32 *)(state + 4) = ((func_8003570C() & 0xFF) << 24) | ((func_8003570C() & 0xFF) << 16) |
-                                  ((func_8003570C() & 0xFF) << 8) | 0xFF;
+            *(u32 *)(state + 4) = ((Math_NextLcg() & 0xFF) << 24) | ((Math_NextLcg() & 0xFF) << 16) |
+                                  ((Math_NextLcg() & 0xFF) << 8) | 0xFF;
         }
         f = (f32)*(s32 *)(state + 8) / 10.0f;
         gSPDisplayList(D_800D0510++, D_80094E38);

@@ -12,7 +12,7 @@ extern void func_841112C8(void);
 extern void func_84111248();
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(void *, void *, f32 *, s16 *, s16 *);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
 extern void func_84120BB4(u8 *, s32);
 extern void func_8410B884(u8 *, void *, u8 *, s16);
@@ -110,7 +110,7 @@ void func_841113F8(s32 arg0, s32 arg1) {
 
 extern Vec3f D_841839C0;
 extern Vec3f D_841839CC;
-extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(void *, void *, f32 *, s16 *, s16 *);
 void BattleAnim_UpdateAudioProjections(u8 *arg0, u8 *arg1) {
     Vec3f origin = D_841839C0;
     Vec3f reference = D_841839CC;
@@ -120,29 +120,29 @@ void BattleAnim_UpdateAudioProjections(u8 *arg0, u8 *arg1) {
     f32 reference_distance;
     s16 reference_angle;
     s16 reference_pitch;
-    func_80037120((u8 *)D_84191208 + 36, (arg0 + 168), &distance, &angle, &pitch);
+    Vec3f_CalculateDistanceAngles((u8 *)D_84191208 + 36, (arg0 + 168), &distance, &angle, &pitch);
     func_8002421C(0, (f32)pitch, (s32)distance);
     if (((unk_D_84193DD0 *)D_84193DD0)->unk_04 == 34 || ((unk_D_84193DD0 *)D_84193DD0)->unk_04 == 101) {
         if (D_841910E1 & 16) {
-            func_80037120((u8 *)D_8419120C + 36, arg1 + 168, &distance, &angle, &pitch);
+            Vec3f_CalculateDistanceAngles((u8 *)D_8419120C + 36, arg1 + 168, &distance, &angle, &pitch);
         } else {
-            func_80037120((u8 *)D_8419120C + 36, (arg0 + 168), &distance, &angle, &pitch);
+            Vec3f_CalculateDistanceAngles((u8 *)D_8419120C + 36, (arg0 + 168), &distance, &angle, &pitch);
         }
     } else {
-        func_80037120((u8 *)D_8419120C + 36, (arg0 + 168), &distance, &angle, &pitch);
+        Vec3f_CalculateDistanceAngles((u8 *)D_8419120C + 36, (arg0 + 168), &distance, &angle, &pitch);
     }
     func_8002421C(1, (f32)pitch, (s32)distance);
     if (D_841910E1 & 16) {
-        func_80037120(arg1 + 180, (arg1 + 168), &distance, &angle, &pitch);
-        func_80037120(&origin, &reference, &reference_distance, &reference_angle, &reference_pitch);
+        Vec3f_CalculateDistanceAngles(arg1 + 180, (arg1 + 168), &distance, &angle, &pitch);
+        Vec3f_CalculateDistanceAngles(&origin, &reference, &reference_distance, &reference_angle, &reference_pitch);
         pitch = reference_pitch - pitch;
-        func_80037120((arg1 + 168), &reference, &distance, &reference_angle, &reference_pitch);
+        Vec3f_CalculateDistanceAngles((arg1 + 168), &reference, &distance, &reference_angle, &reference_pitch);
         func_8002421C(2, (f32)pitch, (s32)distance);
     } else {
-        func_80037120(arg0 + 180, (arg0 + 168), &distance, &angle, &pitch);
-        func_80037120(&origin, &reference, &reference_distance, &reference_angle, &reference_pitch);
+        Vec3f_CalculateDistanceAngles(arg0 + 180, (arg0 + 168), &distance, &angle, &pitch);
+        Vec3f_CalculateDistanceAngles(&origin, &reference, &reference_distance, &reference_angle, &reference_pitch);
         pitch = reference_pitch - pitch;
-        func_80037120((arg0 + 168), &reference, &distance, &reference_angle, &reference_pitch);
+        Vec3f_CalculateDistanceAngles((arg0 + 168), &reference, &distance, &reference_angle, &reference_pitch);
         func_8002421C(2, (f32)pitch, (s32)distance);
     }
 }
@@ -197,17 +197,17 @@ void BattleAnim_AllocateSideObjects(void) {
 void BattleAnim_SelectCameraPreset(u8 *arg0, u16 arg1) {
     s32 selector = arg1;
     switch (selector) {
-    case 40: *(u16 *)(arg0 + 152) = D_84183BDC[func_8003570C() % 6]; break;
-    case 41: *(u16 *)(arg0 + 152) = D_84183BE8[func_8003570C() % 4]; break;
-    case 42: *(u16 *)(arg0 + 152) = D_84183BF0[func_8003570C() % 6]; break;
-    case 43: *(u16 *)(arg0 + 152) = D_84183BFC[func_8003570C() % 4]; break;
-    case 44: *(u16 *)(arg0 + 152) = D_84183C04[func_8003570C() % 3]; break;
-    case 45: *(u16 *)(arg0 + 152) = D_84183C0C[func_8003570C() % 3]; break;
-    case 46: *(u16 *)(arg0 + 152) = D_84183C14[func_8003570C() % 3]; break;
-    case 47: *(u16 *)(arg0 + 152) = D_84183C1C[func_8003570C() % 3]; break;
-    case 48: *(u16 *)(arg0 + 152) = D_84183C24[func_8003570C() % 3]; break;
-    case 49: *(u16 *)(arg0 + 152) = D_84183C2C[func_8003570C() % 4]; break;
-    case 50: *(u16 *)(arg0 + 152) = D_84183C34[func_8003570C() % 3]; break;
+    case 40: *(u16 *)(arg0 + 152) = D_84183BDC[Math_NextLcg() % 6]; break;
+    case 41: *(u16 *)(arg0 + 152) = D_84183BE8[Math_NextLcg() % 4]; break;
+    case 42: *(u16 *)(arg0 + 152) = D_84183BF0[Math_NextLcg() % 6]; break;
+    case 43: *(u16 *)(arg0 + 152) = D_84183BFC[Math_NextLcg() % 4]; break;
+    case 44: *(u16 *)(arg0 + 152) = D_84183C04[Math_NextLcg() % 3]; break;
+    case 45: *(u16 *)(arg0 + 152) = D_84183C0C[Math_NextLcg() % 3]; break;
+    case 46: *(u16 *)(arg0 + 152) = D_84183C14[Math_NextLcg() % 3]; break;
+    case 47: *(u16 *)(arg0 + 152) = D_84183C1C[Math_NextLcg() % 3]; break;
+    case 48: *(u16 *)(arg0 + 152) = D_84183C24[Math_NextLcg() % 3]; break;
+    case 49: *(u16 *)(arg0 + 152) = D_84183C2C[Math_NextLcg() % 4]; break;
+    case 50: *(u16 *)(arg0 + 152) = D_84183C34[Math_NextLcg() % 3]; break;
     default: *(u16 *)(arg0 + 152) = selector; break;
     }
 }
@@ -1132,7 +1132,7 @@ void BattleAnim_ConfigureGuardedCategoryCamera(u8 *arg0) {
         if (func_8411F8C4(func_8411E1F8((s32)arg0)) != 0) blocked = 1;
         if (blocked == 0) {
             func_8411FEE8(45);
-            ((unk_D_841911E0 *)D_841911E0)->unk_98 = D_84183C44[func_8003570C() % 7U];
+            ((unk_D_841911E0 *)D_841911E0)->unk_98 = D_84183C44[Math_NextLcg() % 7U];
             if (((unk_D_841911E0 *)D_841911E0)->unk_98 == 5) {
                 func_841125F4((void *)func_8411E164((s32)arg0), 0);
                 func_84111348((s32)arg0, 12);
@@ -1151,7 +1151,7 @@ void BattleAnim_ConfigureGuardedCategoryCamera(u8 *arg0) {
         if (func_8411F8C4(func_8411E1F8((s32)arg0)) != 0) blocked = 1;
         if (blocked == 0) {
             func_8411FEE8(61);
-            ((unk_D_841911E0 *)D_841911E0)->unk_98 = D_84183C54[func_8003570C() % 6U];
+            ((unk_D_841911E0 *)D_841911E0)->unk_98 = D_84183C54[Math_NextLcg() % 6U];
             func_84111348((s32)arg0, 0);
             func_841125F4(arg0, 0);
         }
@@ -2083,7 +2083,7 @@ void func_841168A0(u8 *arg0) {
         sp1C = ((unk_D_84191200 *)arg0)->unk_618 - 1;
         *(u16 *)(D_841911E0 + 0x98) =
             *(u16 *)((u8 *)&D_84183BDC +
-                ((func_8003570C() % 6) * 2));
+                ((Math_NextLcg() % 6) * 2));
         ((unk_D_84191200 *)arg0)->unk_61F = 0xFF;
         BattleAnim_ApplyAnimationRecord(arg0, sp1C);
     }
@@ -2200,7 +2200,7 @@ void BattleAnim_ConfigureAnimationCamera(u8 *arg0) {
     else arg0[1567] = 255;
     switch (((unk_D_84193DD0 *)D_84193DD0)->unk_04) {
     case 16: case 20: case 75: BattleAnim_SelectCameraPreset(D_841911E0, 40); break;
-    case 17: ((unk_D_841911E0 *)D_841911E0)->unk_98 = D_84183BDC[func_8003570C() % 6]; break;
+    case 17: ((unk_D_841911E0 *)D_841911E0)->unk_98 = D_84183BDC[Math_NextLcg() % 6]; break;
     case 13: BattleAnim_SelectCameraPreset(D_841911E0, *(u16 *)(D_841849BA + arg0[1560] * 8)); break;
     case 15: BattleAnim_SelectCameraPreset(D_841911E0, *(u16 *)(D_841849BA + arg0[1560] * 8)); break;
     case 21: ((unk_D_841911E0 *)D_841911E0)->unk_98 = 3; break;
@@ -3582,7 +3582,7 @@ void func_8411A3D4(void *arg0) {
     if ((((unk_D_84191200 *)arg0)->unk_7EC & 1) == 0) {
         *(u16 *)(D_841911E0 + 0x98) =
             *(u16 *)((u8 *)&D_84183C74 +
-                ((func_8003570C() % 3) * 2));
+                ((Math_NextLcg() % 3) * 2));
         temp_v1 = *(void **)((u8 *)arg0 + 0x2D4);
         *(u8 *)((u8 *)arg0 + 0x619) = *(u8 *)((u8 *)temp_v1 + 0x13CF);
         ((unk_D_84191200 *)arg0)->unk_61A = *(u8 *)((u8 *)temp_v1 + 0x13CE);
@@ -3823,7 +3823,7 @@ void func_8411ABAC(u8 *arg0) {
     func_841126C8((s32)arg0);
     ((unk_D_84191200 *)arg0)->unk_7E8 = 0;
     func_8411FEE8(0x258);
-    ((unk_D_841911E0 *)D_841911E0)->unk_98 = *(u16 *)((u8 *)&D_84183C7C + ((func_8003570C() & 3) << 1));
+    ((unk_D_841911E0 *)D_841911E0)->unk_98 = *(u16 *)((u8 *)&D_84183C7C + ((Math_NextLcg() & 3) << 1));
     func_84111348((s32)arg0, 0x1B);
     func_80023A3C(6, 0, 0);
     switch (((unk_D_84193DD0 *)D_84193DD0)->unk_04) {
@@ -4313,7 +4313,7 @@ void BattleAnim_InitializePackedModelState(u8 *arg0) {
     ((unk_D_84191200 *)arg0)->unk_7E8 = 0;
     if (((unk_D_841911E0 *)D_841911E0)->unk_98 != 33) {
         func_84111248();
-        ((unk_D_841911E0 *)D_841911E0)->unk_98 = *(u16 *)(D_84183AA8 + (func_8003570C() & 1) * 2);
+        ((unk_D_841911E0 *)D_841911E0)->unk_98 = *(u16 *)(D_84183AA8 + (Math_NextLcg() & 1) * 2);
         func_8410C544((s32)*(u8 **)D_841911E0, (s32)arg0, ((unk_D_841911E0 *)D_841911E0)->unk_98);
     }
     model.side = func_8411E1F8((s32)arg0);
@@ -4918,7 +4918,7 @@ void BattleAnim_Dispatch_211(u8 *arg0) {
     *(s32 *)(arg0 + D_841911F4 * 4 + 0x5C8) = D_84183D50;
 }
 
-extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(void *, void *, f32 *, s16 *, s16 *);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_8411FEE8(s32);
@@ -4931,7 +4931,7 @@ void func_8411D388(u8 *arg0) {
     switch (((unk_D_84191200 *)arg0)->unk_7F6) {
     case 0:
         Camera_ComputeEyeFromAngles(D_841904DC, (u8 *)position, ((unk_D_841911E0 *)D_841911E0)->unk_40, ((unk_D_841911E0 *)D_841911E0)->unk_3C, ((unk_D_841911E0 *)D_841911E0)->unk_3E);
-        func_80037120((s32)D_841904D0, (s32)position, (s32 *)&distance, &angleY, &angleX);
+        Vec3f_CalculateDistanceAngles((s32)D_841904D0, (s32)position, (s32 *)&distance, &angleY, &angleX);
         if ((distance <= 1.75f) && (((unk_D_84191200 *)arg0)->unk_7E8 >= 6)) {
             ((unk_D_84191200 *)arg0)->unk_7E8 = 0;
             ((unk_D_84191200 *)arg0)->unk_7F6 = 1;
@@ -5025,17 +5025,17 @@ void func_8411D65C(void) {
             BattleAnim_LoadCameraTrackResource(5);
             return;
         }
-        BattleAnim_LoadCameraTrackResource((func_8003570C() % 5U) & 0xFF);
+        BattleAnim_LoadCameraTrackResource((Math_NextLcg() % 5U) & 0xFF);
         return;
     case 0x0:
-        BattleAnim_LoadCameraTrackResource((func_8003570C() % 5U) & 0xFF);
+        BattleAnim_LoadCameraTrackResource((Math_NextLcg() % 5U) & 0xFF);
         return;
     case 0x400:
-        BattleAnim_LoadCameraTrackResource((func_8003570C() % 5U) & 0xFF);
+        BattleAnim_LoadCameraTrackResource((Math_NextLcg() % 5U) & 0xFF);
         return;
     case 0x200:
         if ((D_841910D8 >= 0x17) && (D_841910D8 < 0x1D)) {
-            BattleAnim_LoadCameraTrackResource((func_8003570C() % 5U) & 0xFF);
+            BattleAnim_LoadCameraTrackResource((Math_NextLcg() % 5U) & 0xFF);
             return;
         }
         BattleAnim_LoadCameraTrackResource(5);
@@ -5044,7 +5044,7 @@ void func_8411D65C(void) {
         BattleAnim_LoadCameraTrackResource(5);
         return;
     default:
-        BattleAnim_LoadCameraTrackResource((func_8003570C() % 5U) & 0xFF);
+        BattleAnim_LoadCameraTrackResource((Math_NextLcg() % 5U) & 0xFF);
         return;
     }
 }

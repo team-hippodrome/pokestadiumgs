@@ -420,7 +420,7 @@ s32 func_87E0D7D8(u8 *arg0) {
     }
     *(s32 *)(arg0 + 0x400) = 0;
     *(s32 *)(arg0 + 0x3FC) = 0;
-    *(s32 *)(arg0 + 0x404) = (func_8003570C() % 9) + 8;
+    *(s32 *)(arg0 + 0x404) = (Math_NextLcg() % 9) + 8;
     return ret;
 }
 
@@ -466,7 +466,7 @@ void func_87E0D8EC(u8 *arg0) {
         *(s32 *)(arg0 + 0x400) = 0;
         *(s32 *)(arg0 + 0x3FC) = 0;
     }
-    *(s32 *)(arg0 + 0x404) = (func_8003570C() % 9) + 4;
+    *(s32 *)(arg0 + 0x404) = (Math_NextLcg() % 9) + 4;
 }
 
 extern void func_87E134C0(void);

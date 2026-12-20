@@ -123,7 +123,7 @@ void SceneMotion_CreateThreeModels(void) {
     }
 }
 
-extern void func_80035A10(f32 *);
+extern void Vec3f_Normalize(f32 *);
 
 void func_862005B4(s32 arg0, s32 arg1, s32 arg2) {
     struct Record {
@@ -142,7 +142,7 @@ void func_862005B4(s32 arg0, s32 arg1, s32 arg2) {
                 (f32 *)(u32)(((u32)(((struct Record *)(u32)arg1)->index1) * 12) + (u32)arg0),
                 (f32 *)(u32)(((u32)(((struct Record *)(u32)arg1)->index2) * 12) + (u32)arg0)
             );
-            func_80035A10(cross);
+            Vec3f_Normalize(cross);
             ((struct Record *)(u32)arg1)->x = cross[0];
             ((struct Record *)(u32)arg1)->y = cross[1];
             ((struct Record *)(u32)arg1)->z = cross[2];
@@ -177,7 +177,7 @@ s32 func_86200738(s32 arg0, s32 arg1) {
     return 1;
 }
 
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
 s32 func_86200794(s32 a, SceneDirectionalLight *p) {
     s16 pad;
     s32 x;
@@ -185,7 +185,7 @@ s32 func_86200794(s32 a, SceneDirectionalLight *p) {
     s16 z;
 
     if (a == 2) {
-        func_80037120(
+        Vec3f_CalculateDistanceAngles(
             &D_80094908->unk_60.at,
             &D_80094908->unk_60.eye,
             &x,
@@ -198,14 +198,14 @@ s32 func_86200794(s32 a, SceneDirectionalLight *p) {
     return 0;
 }
 
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
 s32 func_862007FC(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
         arg1->pitch = (s16)(-DEG_TO_BINANG(45) - sp26);
         arg1->yaw = (s16)(sp24 + DEG_TO_BINANG(135));
     }
@@ -331,7 +331,7 @@ void func_86200C30(s32 baseAddr, void *objv, void *triv, s32 *count, f32 *arg4) 
         d[1] = -tf[1];
         d[2] = -tf[2];
     } else {
-        func_80035A10(d);
+        Vec3f_Normalize(d);
     }
     p[0] = node[0] - KA * d[0];
     p[1] = node[1] - KA * d[1];
@@ -490,11 +490,11 @@ void func_8620169C(void) {
     for (i = 0; i < 4; i++) {
         ((unk_func_8620169C *)D_8620E198)->order[i] = i;
     }
-    count = func_8003570C() % 11;
+    count = Math_NextLcg() % 11;
     for (i = 0; i < count; i++) {
-        func_8003570C(); // Draw discarded.
-        first = func_8003570C() & 3;
-        second = func_8003570C() & 3;
+        Math_NextLcg(); // Draw discarded.
+        first = Math_NextLcg() & 3;
+        second = Math_NextLcg() & 3;
         value = ((unk_func_8620169C *)D_8620E198)->order[first];
         ((unk_func_8620169C *)D_8620E198)->order[first] = ((unk_func_8620169C *)D_8620E198)->order[second];
         ((unk_func_8620169C *)D_8620E198)->order[second] = value;
@@ -776,9 +776,9 @@ void func_8620218C(void *a0, void *a1) {
                     p.y = *(f32 *)(arg1 + 0x14) - *(f32 *)(arg0 + 0x14);
                     p.z = *(f32 *)(arg1 + 0x18) - *(f32 *)(arg0 + 0x18);
                     if (dist == 0.0f) {
-                        n.x = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
-                        n.y = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
-                        n.z = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
+                        n.x = 2.0f * ((f32)Math_NextLcg() / 4294967296.0f) - 1.0f;
+                        n.y = 2.0f * ((f32)Math_NextLcg() / 4294967296.0f) - 1.0f;
+                        n.z = 2.0f * ((f32)Math_NextLcg() / 4294967296.0f) - 1.0f;
                         if (n.x == 0.0f && n.y == 0.0f && n.z == 0.0f) {
                             n.x = 1.0f;
                         }
@@ -787,7 +787,7 @@ void func_8620218C(void *a0, void *a1) {
                         n.y = dy;
                         n.z = dz;
                     }
-                    func_80035A10((f32 *)&n);
+                    Vec3f_Normalize((f32 *)&n);
                     k = (p.x * n.x + p.y * n.y + p.z * n.z) * 0.1f;
                     a->vel[0] += n.x * k;
                     a->vel[1] += n.y * k;
@@ -856,7 +856,7 @@ void func_862025E0(void) {
 // at +0x2182 of the object at D_8620E198 + 0xF4, and 0x20000000 otherwise; this function
 // counts the four 24-byte records at D_8620E198 + 0x73BBC that carry 0x20000000, selects a
 // 16-byte table from D_862090A8..D_862090B4 by the byte at +0x2181 of the same object,
-// shuffles the table with 256 exchanges indexed by func_8003570C() % count, and then writes
+// shuffles the table with 256 exchanges indexed by Math_NextLcg() % count, and then writes
 // table[count++] to word +0xC of each counted record in slot order.
 //!bug: the switch has no default. A selector outside 0..3 leaves src uninitialized, so the
 // 16-byte copy below reads whatever that frame slot holds.
@@ -903,8 +903,8 @@ void func_862026C8(void) {
 
     if (count > 0) {
         for (i = 0; i != 0x100; i++) {
-            a = func_8003570C() % count;
-            b = func_8003570C() % count;
+            a = Math_NextLcg() % count;
+            b = Math_NextLcg() % count;
             t = table[a];
             table[a] = table[b];
             table[b] = t;
@@ -929,7 +929,7 @@ void func_862026C8(void) {
 // carry the 0x20000000 bit. The signed halfword at slot +0x10 is copied from
 // D_86208F28 + 0x3C, and the byte at slot +0x16 starts as the slot's own index; the first
 // and last of those bytes are then exchanged, and when the byte at +0x60 is nonzero they
-// are exchanged up to 40 more times in pairs picked by func_8003570C.
+// are exchanged up to 40 more times in pairs picked by Math_NextLcg.
 
 void func_862028F0(void) {
     s32 slot;
@@ -953,11 +953,11 @@ void func_862028F0(void) {
     *((u8 *)(((u8 *)D_8620E198) + 0x73BD2)) = 3;
     *((u8 *)(((u8 *)D_8620E198) + 0x73C1A)) = 0;
     if ((*((u8 *)(((u8 *)D_8620E198) + 0x60))) != 0) {
-        swap_count = func_8003570C() % 41;
+        swap_count = Math_NextLcg() % 41;
         for (slot = 0; slot < swap_count; slot++) {
-            func_8003570C();
-            first_slot = func_8003570C() & 3;
-            second_slot = func_8003570C() & 3;
+            Math_NextLcg();
+            first_slot = Math_NextLcg() & 3;
+            second_slot = Math_NextLcg() & 3;
             first_record = ((u8 *)D_8620E198) + (first_slot * 24) + 0x73BBC;
             second_record = ((u8 *)D_8620E198) + (second_slot * 24) + 0x73BBC;
             swap_value = first_record[0x16];
@@ -985,7 +985,7 @@ void func_86202AC4(void) {
     s32 i;
     u8 *ptr;
 
-    func_80035700(osGetTime());
+    Math_SeedLcg(osGetTime());
     ptr = (u8 *)D_8620E198 + 0x188;
     for (i = 0; i < 0x80; i++) {
         func_87F026E8((u8 *)D_8620E198 + 0x174, ptr);
@@ -1500,7 +1500,7 @@ void func_86204A9C(void) {
         ((unk_func_86204A9C *)D_8620E198)->unk73BB0 = 0;
         if (*(s32 *)((u8 *)D_8620E198 + 0x178) < *(s32 *)((u8 *)D_8620E198 + 0x48) &&
             ((unk_func_86204A9C *)D_8620E198)->unk73BAC > 0) {
-            value = *(s32 *)((u8 *)D_8620E198 + 0x48) * (func_8003570C() % 34);
+            value = *(s32 *)((u8 *)D_8620E198 + 0x48) * (Math_NextLcg() % 34);
             if (value >= 81) {
                 func_86201E70(5);
             } else if (value >= 61) {

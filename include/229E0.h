@@ -894,9 +894,9 @@ s32 Audio_RequestIfChanged(s32 requestId) ;
 s32 func_800356CC(s32 arg0) ;
 
 extern u32 D_80124D50;
-void func_80035700(u32 seed) ;
+void Math_SeedLcg(u32 seed) ;
 
-u32 func_8003570C(void) ;
+u32 Math_NextLcg(void) ;
 
 Color_RGBA8 *Color_SetRGB(Color_RGBA8 *arg0, u8 r, u8 g, u8 b) ;
 
@@ -924,7 +924,7 @@ typedef Vec3f Vec3f359A0;
 Vec3f359A0 *Vec3f_CrossProduct(Vec3f359A0 *out, Vec3f359A0 *a, Vec3f359A0 *b) ;
 
 typedef Vec3f Vec3f35A10;
-Vec3f35A10 *func_80035A10(Vec3f35A10 *arg0) ;
+Vec3f35A10 *Vec3f_Normalize(Vec3f35A10 *arg0) ;
 
 void *Vec3s_SetComponents(void *arg0, s16 arg1, s16 arg2, s16 arg3) ;
 
@@ -957,7 +957,7 @@ void MtxF_SetRotationScaleTranslation(MtxF *matrix, S1_Vec3f *position, S1_Vec3s
 
 void MtxF_SetRotationAndScaledTranslation(MtxF *matrix, S1_Vec3f *position, S1_Vec3s *rotation, S1_Vec3f *scale) ;
 
-void func_80036714(void *a0,s32 a1,s32 a2,s32 a3,f32 a4);
+void MtxF_ApplyScaleTransform(void *a0,s32 a1,s32 a2,s32 a3,f32 a4);
 
 void MtxF_SetOrthonormalBasis(f32 matrix[4][4], Vec3f *up_direction, Vec3f *position, s32 rotation_y) ;
 
@@ -974,11 +974,11 @@ void MtxF_TransformVec3s(MtxF* arg0, S1_Vec3s* arg1) ;
 
 void MtxF_ToFixed(void *destination, MtxF *source) ;
 
-extern void func_80036714(void *, s32, s32, s32, f32);
+extern void MtxF_ApplyScaleTransform(void *, s32, s32, s32, f32);
 void MtxF_BuildTransform(MtxF *arg0, S1_Vec3f *arg1, S1_Vec3s *arg2, S1_Vec3f *arg3, MtxF *arg4, MtxF *arg5) ;
 
 extern s16 MathUtil_Atan2s(f32 y, f32 x);
-void func_80037120(S1_Vec3f *arg0, S1_Vec3f *arg1, f32 *arg2, s16 *arg3, s16 *arg4) ;
+void Vec3f_CalculateDistanceAngles(S1_Vec3f *arg0, S1_Vec3f *arg1, f32 *arg2, s16 *arg3, s16 *arg4) ;
 
 void Camera_ComputeEyeFromAngles(S1_Vec3f *from, S1_Vec3f *to, f32 dist, s16 pitch, s16 yaw) ;
 
@@ -988,7 +988,7 @@ s32 Math_StepToS32(s32 current, s32 target, s32 inc, s32 dec) ;
 
 f32 Math_StepToF(f32 current, f32 target, f32 inc, f32 dec) ;
 
-s16 func_80037360(s16* arg0, s32 arg1, s32 arg2) ;
+s16 PackedBits_ReadSigned(s16* arg0, s32 arg1, s32 arg2) ;
 
 void Color_RGBToHSV(f32 arg0, f32 arg1, f32 arg2, S1_Vec3f* arg3) ;
 

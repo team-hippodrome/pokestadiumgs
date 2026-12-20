@@ -24,7 +24,7 @@ void SceneModels_SelectAlternateAnimation(void) {
         if (D_87F119DC->unk_64 == 0) {
             func_8003F1DC(((u8 *)D_87F119DC) + 36);
             func_8003F114(((u8 *)D_87F119DC) + 36, 0, -1, (*(SceneModelResources *)(((u8 *)D_8620E198) + 332))[((s32)D_87F119DC->unk_20)][1]);
-            if (func_8003570C() % 5 == 0) {
+            if (Math_NextLcg() % 5 == 0) {
                 ModelAnim_SetAnimation(((u8 *)D_87F119DC) + 36, 4);
                 ModelAnim_SetFrame(((u8 *)D_87F119DC) + 36, 7);
             } else {
@@ -53,7 +53,7 @@ void SceneModels_CreatePairs(void) {
             func_8003F1DC(item + 36);
             func_8003F114(item + 36, 0, -1, (*(SceneModelResources *)(((u8 *)D_8620E198) + 332))[index][0]);
             ModelAnim_SetAnimation(item + 36, 0);
-            ModelAnim_SetFrame(item + 36, func_8003570C() % (*(u16 *)(*(u8 **)(item + 104) + 10) + 1));
+            ModelAnim_SetFrame(item + 36, Math_NextLcg() % (*(u16 *)(*(u8 **)(item + 104) + 10) + 1));
             func_87F06430((f32 *)(item + 72), index);
             *(f32 *)(item + 92) = 0.08f;
             *(f32 *)(item + 88) = 0.08f;

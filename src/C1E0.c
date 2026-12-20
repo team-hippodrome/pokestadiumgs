@@ -1247,7 +1247,7 @@ void func_80033DC0(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_800359D8.s")
 
-#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_80035A10.s")
+#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/Vec3f_Normalize.s")
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_80035A48.s")
 

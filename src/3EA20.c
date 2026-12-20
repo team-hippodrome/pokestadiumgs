@@ -35,7 +35,7 @@ s16 ModelAnim_EvaluateRotationChannel(S1_unk_D_800ABCC0* arg0, s32 arg1) {
         } else {
             var_a1 = (temp_v0->rotationBaseIndex + temp_v0->rotationKeyCount) - 1;
         }
-        var_v1 = func_80037360(arg0->rotationValues, var_a1, 0xC) * 0x10;
+        var_v1 = PackedBits_ReadSigned(arg0->rotationValues, var_a1, 0xC) * 0x10;
     }
     return var_v1;
 }
@@ -61,9 +61,9 @@ f32 ModelAnim_EvaluateScaleChannel(S1_unk_D_800ABCC0* arg0, s32 arg1) {
         }
 
         if (arg0->flags & 4) {
-            var_fv1 = func_80037360(arg0->scaleValues, var_a1, 0x10);
+            var_fv1 = PackedBits_ReadSigned(arg0->scaleValues, var_a1, 0x10);
         } else {
-            var_fv1 = func_80037360(arg0->scaleValues, var_a1, 0xC);
+            var_fv1 = PackedBits_ReadSigned(arg0->scaleValues, var_a1, 0xC);
         }
     }
 

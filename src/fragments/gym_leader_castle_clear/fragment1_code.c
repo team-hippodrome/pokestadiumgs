@@ -83,28 +83,28 @@ s32 func_83500124(s32 arg0, s32 arg1) {
     GeoCamera_SetEyeAtUp(arg1, 0, 0.0f, D_80088E50[D_83503C20 >> 4] * 1700.0f, 0.0f, 0.0f, 0.0f, 0);
     return 0;
 }
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
 s32 func_83500198(s32 arg0, SceneDirectionalLight *arg1) {
     s32 pad;
     s32 v28;
     s16 v26;
     s16 v24;
     if (arg0 == 2) {
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &v28, &v26, &v24);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &v28, &v26, &v24);
         arg1->pitch = (s16)(v26 + DEG_TO_BINANG(45));
         arg1->yaw = (s16)(v24 - DEG_TO_BINANG(45));
     }
     return 0;
 }
 
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
 s32 func_83500200(s32 arg0, SceneDirectionalLight *arg1) {
     s32 pad;
     s32 v28;
     s16 v26;
     s16 v24;
     if (arg0 == 2) {
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &v28, &v26, &v24);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &v28, &v26, &v24);
         arg1->pitch = (s16)(-DEG_TO_BINANG(45) - v26);
         arg1->yaw = (s16)(v24 + DEG_TO_BINANG(135));
     }
@@ -131,7 +131,7 @@ void func_8350026C(void) {
     func_8003F018((s32) &D_83503F70);
 }
 
-#define RAND01() (func_8003570C() / 4294967296.0f)
+#define RAND01() (Math_NextLcg() / 4294967296.0f)
 void func_83500300(void) {
     static f32 D_83503CDC = -40.0f;
     static f32 D_83503CE0 = 0.0f;
@@ -171,7 +171,7 @@ void func_83500300(void) {
         }
         obj = func_87F0328C(&D_83503F30, 0, RAND01() * vz * (40.0f * D_83503CE8),
                             RAND01() * (vx < 0 ? -vx : vx) * (D_83503CF4 * D_83503CE8) + D_83503CDC, 0,
-                            (f64)(RAND01() * 0.8f) * D_83503CE8, (func_8003570C() % 9) + D_83503CE0);
+                            (f64)(RAND01() * 0.8f) * D_83503CE8, (Math_NextLcg() % 9) + D_83503CE0);
         if (obj != NULL) {
             D_83503CEC++;
             if (D_83503CEC >= 126) {
@@ -188,7 +188,7 @@ void func_83500300(void) {
             col[0x12] = 255;
             col[0x13] = 255;
             // FAKE: one line, so as1 schedules the 0x15..0x17 stores like retail
-            col[0x14] = (func_8003570C() % 176) * D_83503CF0 + 80; col[0x15] = 255; col[0x16] = 0; col[0x17] = 255;
+            col[0x14] = (Math_NextLcg() % 176) * D_83503CF0 + 80; col[0x15] = 255; col[0x16] = 0; col[0x17] = 255;
         }
     }
 }

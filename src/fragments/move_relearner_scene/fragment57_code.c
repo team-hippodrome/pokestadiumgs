@@ -336,7 +336,7 @@ extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern void GeoCamera_SetEyeAtUp(void *, f32, f32, f32, f32, f32, f32, u16);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, f32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, f32 *, s16 *, s16 *);
 extern void func_800371B4(void *, f32 *, f32, s16, s16);
 extern f32 D_8330ACDC;
 extern Func83300CB0Entry D_83308E9C[];
@@ -388,10 +388,10 @@ s32 func_83300CB0(s32 arg0, u8 *arg1) {
             d2 = 0.0f;
             d3 = 0.0f;
         }
-        func_80037120(D_8330A380, D_8330A338, &d1, &x1, &y1);
-        func_80037120(D_8330A380, D_8330A32C, &d2, &x2, &y2);
-        func_80037120(D_8330A338, D_8330A32C, &d3, &x3, &y3);
-        func_80037120(D_8330A374, D_8330A35C, &d4, &x4, &y4);
+        Vec3f_CalculateDistanceAngles(D_8330A380, D_8330A338, &d1, &x1, &y1);
+        Vec3f_CalculateDistanceAngles(D_8330A380, D_8330A32C, &d2, &x2, &y2);
+        Vec3f_CalculateDistanceAngles(D_8330A338, D_8330A32C, &d3, &x3, &y3);
+        Vec3f_CalculateDistanceAngles(D_8330A374, D_8330A35C, &d4, &x4, &y4);
         if ((d4 > 40.0f || d2 > 40.0f) && D_8330A2B0.unk_30 == 0) {
             if (D_8330ACF4 > 0x4000) {
                 D_8330ACF4 = 0x4000;
@@ -424,7 +424,7 @@ s32 func_83300CB0(s32 arg0, u8 *arg1) {
                 func_800371B4(D_8330A380, v58, d2 * D_8330A2B0.unk_64, x2, y2);
                 Vec3f_SetComponentsDuplicate(v40, D_8330A2B0.cameraAt[0], D_8330A2B0.cameraAt[1], D_8330A2B0.cameraAt[2]);
                 Vec3f_SetComponentsDuplicate((f32 *)D_8330A380, v58[0], v58[1], v58[2]);
-                func_80037120(D_8330A380, D_8330A338, &d5, &x5, &y5);
+                Vec3f_CalculateDistanceAngles(D_8330A380, D_8330A338, &d5, &x5, &y5);
                 if (d5 < D_8330A2B0.unk_68 || D_8330A2B0.unk_30 == 0) {
                     D_8330ACF6 += 0x400;
                     D_8330ACF4 = 0;
@@ -487,7 +487,7 @@ s32 func_83300CB0(s32 arg0, u8 *arg1) {
 }
 
 /* mkdraft:func_833015C8 begin */
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, f32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, f32 *, s16 *, s16 *);
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
 
@@ -526,7 +526,7 @@ s32 func_833015C8(s32 arg0, u8 *arg1) {
         if (*(s32 *)((u8 *)&D_8330A2B0 + 0x10) > 0 && *(s32 *)((u8 *)&D_8330A2B0 + 0x10) < 4) {
             mode_flag = 0;
         }
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &distance, &angleX, &angleY);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &distance, &angleX, &angleY);
         *(s16 *)(dst + 0x1C) = (*(s16 *)((u8 *)&D_8330A2B0 + 0xF4) + angleX) + DEG_TO_BINANG(45);
         *(s16 *)(dst + 0x1E) = angleY - ((*(s16 *)((u8 *)&D_8330A2B0 + 0xF6) + DEG_TO_BINANG(45)) * mode_flag);
     }
@@ -535,7 +535,7 @@ s32 func_833015C8(s32 arg0, u8 *arg1) {
 /* mkdraft:func_833015C8 end */
 
 /* mkdraft:func_8330173C begin */
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, f32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, f32 *, s16 *, s16 *);
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
 
@@ -574,7 +574,7 @@ s32 func_8330173C(s32 arg0, u8 *arg1) {
         if (*(s32 *)((u8 *)&D_8330A2B0 + 0x10) > 0 && *(s32 *)((u8 *)&D_8330A2B0 + 0x10) < 4) {
             mode_flag = 0;
         }
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &distance, &angleX, &angleY);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &distance, &angleX, &angleY);
         *(s16 *)(dst + 0x1C) = -DEG_TO_BINANG(45) - (u32)(*(s16 *)((u8 *)&D_8330A2B0 + 0x108) + angleX);
         *(s16 *)(dst + 0x1E) = (*(s16 *)((u8 *)&D_8330A2B0 + 0x10A) + DEG_TO_BINANG(135)) * mode_flag + angleY;
     }
@@ -624,7 +624,7 @@ void func_833018E8(void) {
 
 extern ColorAdjustment D_833091DC;
 extern void func_80041FA0(s32, u16, ColorAdjustment);
-extern u32 func_8003570C(void);
+extern u32 Math_NextLcg(void);
 // Declared non-void here: retail never reuses $v0 after this call.
 extern s32 PokeIcon_WaitFrameLoad(s32);
 extern void *BinArchive_GetFile(s32, s32);
@@ -670,8 +670,8 @@ void func_833019CC(void) {
     Gfx_InitDisplayListBuffers(0x20000, 0);
     D_8330A4CC = func_80041C98(1);
     if (D_833090AC == 1) {
-        D_8330ABDC = func_8003570C() % 101 + 1;
-        D_8330ABE0 = func_8003570C() % 101 + 1;
+        D_8330ABDC = Math_NextLcg() % 101 + 1;
+        D_8330ABE0 = Math_NextLcg() % 101 + 1;
         func_80041FA0(D_8330A4CC, D_8330ABDA, D_833091DC);
     } else {
         func_833018E8();
@@ -761,8 +761,8 @@ s32 func_83301C60(void) {
         D_8330A4D0[i].unk_030.z = 8.0f;
         D_8330A4D0[i].unk_030.y = 8.0f;
         if (D_833090AC == 1) {
-            D_8330ABDC = func_8003570C() % 101 + 1;
-            D_8330ABE0 = func_8003570C() % 101 + 1;
+            D_8330ABDC = Math_NextLcg() % 101 + 1;
+            D_8330ABE0 = Math_NextLcg() % 101 + 1;
             func_80041FA0(D_8330A4CC, *(u16 *)((u8 *)&D_8330ABD8 + 2), D_833091E0);
         } else {
             PokeIcon_RequestFrameLoadWithVariant(D_8330A4CC, *(u16 *)((u8 *)&D_8330ABD8 + 2), D_8330A2A4, D_8330A2A8);
@@ -1243,7 +1243,7 @@ void func_83303564(void) {
 
 extern void *func_87F0328C(void *, s32, f32, f32, f32, f32, s32);
 
-#define RAND01() ((f32)func_8003570C() / 4294967296.0f)
+#define RAND01() ((f32)Math_NextLcg() / 4294967296.0f)
 #define ABSF(x) ((x) < 0 ? -(x) : (x))
 
 // Spawns four randomly offset effect objects (func_87F0328C) while D_8330A2B0's state is 9.
@@ -1306,7 +1306,7 @@ void func_83303640() {
         }
         obj = func_87F0328C(D_8330AC38, 0, RAND01() * b * (25.0f * D_83309210) + D_8330ABFC,
                             RAND01() * ABSF(a) * (40.0f * D_83309210) + D_83309204, A2B0_F(0x90) + 100.0f,
-                            (f64)(RAND01() * 0.8f) * D_83309210, func_8003570C() % 9 + D_83309208);
+                            (f64)(RAND01() * 0.8f) * D_83309210, Math_NextLcg() % 9 + D_83309208);
         if (obj != NULL) {
             D_83309214++;
             if (D_83309214 >= 0x7E) {
@@ -1322,7 +1322,7 @@ void func_83303640() {
             col[0x11] = 0xFF;
             col[0x12] = 0xFF;
             col[0x13] = 0xFF;
-            col[0x14] = func_8003570C() % 0xB0 * D_83309218 + 0x50;
+            col[0x14] = Math_NextLcg() % 0xB0 * D_83309218 + 0x50;
             col[0x17] = 0xFF;
             col[0x16] = 0;
             col[0x15] = 0xFF;

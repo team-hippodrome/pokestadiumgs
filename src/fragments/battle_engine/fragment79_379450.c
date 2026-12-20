@@ -4,12 +4,12 @@
 #include "geo.h"
 
 extern unk_D_841833E0 D_841833E0[];
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s16 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s16 *, s16 *, s16 *);
 
 // Same code as func_82905830 in fragment67_3422F0.c, on this file's tables: copies the
 // first color (bytes 0-2) of the 12-byte D_841833E0 row D_84190208 into node bytes
 // 0x18-0x1A, scaled by the first tint in D_84190218 unless that tint is white, and
-// offsets the angles from func_80037120 into node halfwords 0x1C/0x1E.
+// offsets the angles from Vec3f_CalculateDistanceAngles into node halfwords 0x1C/0x1E.
 //@src/fragments/67/fragment67_3422F0.c
 s32 func_84109BC0(s32 arg0, SceneDirectionalLight *arg1) {
     s16 white = 0xFF;
@@ -34,7 +34,7 @@ s32 func_84109BC0(s32 arg0, SceneDirectionalLight *arg1) {
             arg1->color.g = (D_84190218.tints[0].g * D_841833E0[D_84190208].unk_00[1]) / 255;
             arg1->color.b = (D_84190218.tints[0].b * D_841833E0[D_84190208].unk_00[2]) / 255;
         }
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
         arg1->pitch = sp2E + pitch_bias;
         arg1->yaw = sp2C - yaw_bias;
     }
@@ -66,7 +66,7 @@ s32 func_84109E18(s32 arg0, SceneDirectionalLight *arg1) {
             arg1->color.g = (D_84190218.tints[1].g * D_841833E0[D_84190208].unk_00[5]) / 255;
             arg1->color.b = (D_84190218.tints[1].b * D_841833E0[D_84190208].unk_00[6]) / 255;
         }
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
         arg1->pitch = -pitch_bias - sp2E;
         arg1->yaw = sp2C + yaw_bias;
     }

@@ -632,7 +632,7 @@ s32 func_87E01424(s32 arg0, s32 arg1) {
     main_pool_push_state(0x4D475345); // 'MGSE'
     Save_EnsureBankLoaded(3);
     Audio_HandleEngineCommand(0xFFF);
-    func_80035700(osGetTime());
+    Math_SeedLcg(osGetTime());
     // FAKE: both pointer assignments share one source line; diff score 30 without it.
     ptr = D_800CE060, end = (u8 *)&D_800CE100;
     do {

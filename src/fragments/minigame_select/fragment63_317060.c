@@ -143,8 +143,8 @@ void func_87E13E04(void) {
     if (!(((u32)D_87F119DC->unk_0C) & 0x10000000)) {
         func_87E13924(D_87F119DC, ((s32)D_87F119DC->unk_20));
     }
-    D_87F119DC->unk_42.x += func_8003570C() & 0xFFF;
-    D_87F119DC->unk_42.y += func_8003570C() & 0xFFF;
+    D_87F119DC->unk_42.x += Math_NextLcg() & 0xFFF;
+    D_87F119DC->unk_42.y += Math_NextLcg() & 0xFFF;
     D_87F119DC->unk_48.x += D_87F119DC->unk_10.x + D_87F119DC->unk_10.z * D_80087E50[(u16)((((u32)D_87F119DC->unk_1C) % 360U) * 0x2FF) >> 4];
     D_87F119DC->unk_48.y += D_87F119DC->unk_10.y;
     if (D_87F119DC->unk_48.y < -200.0f) {
@@ -176,17 +176,17 @@ void func_87E13F84(s32 arg0, s32 arg1) {
             func_8003F1DC(item + 0x24);
             func_8003F114(item + 0x24, 0, -1, *(s32 *)((u8 *)arg0 + 0x58));
             *(s32 *)(item + 0xC) |= arg1;
-            *(s32 *)(item + 0x1C) = func_8003570C() & 0xFFFF;
+            *(s32 *)(item + 0x1C) = Math_NextLcg() & 0xFFFF;
             *(s32 *)(item + 0x60) = D_87E1ADA8[i % 6];
-            *(f32 *)(item + 0x48) = (f32)func_8003570C() / 4294967296.0f * 320.0f - 160.0f;
-            *(f32 *)(item + 0x4C) = (f32)func_8003570C() / 4294967296.0f * 240.0f + 200.0f;
-            r = (f32)func_8003570C() / 4294967296.0f * 0.05f + 0.15f;
+            *(f32 *)(item + 0x48) = (f32)Math_NextLcg() / 4294967296.0f * 320.0f - 160.0f;
+            *(f32 *)(item + 0x4C) = (f32)Math_NextLcg() / 4294967296.0f * 240.0f + 200.0f;
+            r = (f32)Math_NextLcg() / 4294967296.0f * 0.05f + 0.15f;
             *(f32 *)(item + 0x5C) = r;
             *(f32 *)(item + 0x58) = r;
             *(f32 *)(item + 0x54) = r;
-            *(f32 *)(item + 0x10) = ((f32)func_8003570C() / 4294967296.0f - 0.5f) * 2.0f;
-            *(f32 *)(item + 0x18) = ((f32)func_8003570C() / 4294967296.0f - 0.5f) * 5.0f;
-            *(f32 *)(item + 0x14) = -1.0f - (f32)func_8003570C() / 4294967296.0f;
+            *(f32 *)(item + 0x10) = ((f32)Math_NextLcg() / 4294967296.0f - 0.5f) * 2.0f;
+            *(f32 *)(item + 0x18) = ((f32)Math_NextLcg() / 4294967296.0f - 0.5f) * 5.0f;
+            *(f32 *)(item + 0x14) = -1.0f - (f32)Math_NextLcg() / 4294967296.0f;
             *(s32 *)(item + 0x20) = arg0;
             node = *(s32 **)(item + 0x38);
             node[0] = 0;
@@ -358,9 +358,9 @@ s32 func_87E146DC(void *arg0, s32 arg1, s32 arg2) {
                       *(f32 *)((u8 *)&D_87E1EC10 + 0x10),
                       *(f32 *)((u8 *)&D_87E1EC10 + 0x14),
                       D_87E1B168[*(s32 *)(arg1 + 8)],
-                      (((f32)func_8003570C() / 4294967296.0f) * 20.0f) * -1.0f -
+                      (((f32)Math_NextLcg() / 4294967296.0f) * 20.0f) * -1.0f -
                           5.0f,
-                      (((f32)func_8003570C() / 4294967296.0f) * 60.0f) - 30.0f);
+                      (((f32)Math_NextLcg() / 4294967296.0f) * 60.0f) - 30.0f);
         result = 1;
     }
     return result;
@@ -408,7 +408,7 @@ void func_87E14984(void *arg0) {
     }
     if (ModelAnim_IsEventTrackDone(global + 0x24) != 0) {
         if (sp1C != 0) {
-            if ((func_8003570C() % 31U) < 2U) {
+            if ((Math_NextLcg() % 31U) < 2U) {
                 ModelAnim_SetEventTrack((u8 *)D_87F119DC + 0x24, -1);
                 ModelAnim_SetEventTrack((u8 *)D_87F119DC + 0x24, sp18);
             }

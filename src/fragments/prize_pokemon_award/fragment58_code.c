@@ -196,7 +196,7 @@ s32 func_834006A8(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, f32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, f32 *, s16 *, s16 *);
 extern Fragment58State188 D_83404188;
 s32 func_83400A64(s32 arg0, u8 *arg1) {
     s32 i;
@@ -212,7 +212,7 @@ s32 func_83400A64(s32 arg0, u8 *arg1) {
             if (++i == 3) break;
         }
         dst[0x1B] = D_83404188.colorA[3];
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &distance, &angleX, &angleY);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &distance, &angleX, &angleY);
         *(s16 *)(dst + 0x1C) = angleX + DEG_TO_BINANG(45);
         *(s16 *)(dst + 0x1E) = angleY;
     }
@@ -233,7 +233,7 @@ s32 func_83400AFC(s32 arg0, u8 *arg1) {
             if (++i == 3) break;
         }
         dst[0x1B] = D_83404188.colorB[3];
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &distance, &angleX, &angleY);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &distance, &angleX, &angleY);
         *(s16 *)(dst + 0x1C) = -DEG_TO_BINANG(45) - angleX;
         *(s16 *)(dst + 0x1E) = angleY;
     }
@@ -388,10 +388,10 @@ void func_83400EA4(s32 arg0) {
                 fx = -2.8f;
                 fy = 2.8f;
             }
-            fx = (f32)func_8003570C() / 4294967296.0f * fx;
-            fy = (f32)func_8003570C() / 4294967296.0f * fy;
-            rnd = func_8003570C();
-            rnd2 = func_8003570C();
+            fx = (f32)Math_NextLcg() / 4294967296.0f * fx;
+            fy = (f32)Math_NextLcg() / 4294967296.0f * fy;
+            rnd = Math_NextLcg();
+            rnd2 = Math_NextLcg();
             obj = func_87F0328C(&blob, 0,
                                 30.0f * D_83403F0C * fx + ((F58Pos *)&D_83404188)->x,
                                 35.0f * D_83403F0C * fy + D_83403F00,
@@ -416,7 +416,7 @@ void func_83400EA4(s32 arg0) {
                 sub->c[1] = 0xFF;
                 sub->c[2] = 0xFF;
                 sub->c[3] = 0xFF;
-                sub->c[4] = func_8003570C() % 0xB0 + 0x50;
+                sub->c[4] = Math_NextLcg() % 0xB0 + 0x50;
                 sub->c[5] = 0xFF;
                 sub->c[6] = 0;
                 sub->c[7] = 0xFF;
@@ -1110,7 +1110,7 @@ void func_83402C80(void) {
 
 extern f32 D_83404274[3];
 extern f32 D_83403D80[3];
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, f32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, f32 *, s16 *, s16 *);
 extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s16);
 void func_83402D00(void) {
     f32 position[3];
@@ -1118,7 +1118,7 @@ void func_83402D00(void) {
     s16 angle_x;
     s16 angle_y;
 
-    func_80037120(D_83404274, D_83403D80, &distance, &angle_x, &angle_y);
+    Vec3f_CalculateDistanceAngles(D_83404274, D_83403D80, &distance, &angle_x, &angle_y);
     if (distance > 10.0f) {
         Camera_ComputeEyeFromAngles(D_83404274, position, (f32)((f64)distance * 0.1), angle_x, angle_y);
         Vec3f_SetComponentsDuplicate(D_83404274, position[0], position[1], position[2]);

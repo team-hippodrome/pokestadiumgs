@@ -759,7 +759,7 @@ void Geo_NodeModelPart(void *root) {
         if (node->unk_000.unk_02 & 0x10) {
             MtxF_Multiply(&matrix, &node->unk_060, &D_80124F68.matrices[D_80124F68.top]);
         } else if (node->unk_000.unk_02 & 8) {
-            func_80036714(&matrix, (s32)&((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.mtxf, (s32)&D_80124F68.matrices[D_80124F68.top], (s32)&node->unk_024, 1.0f);
+            MtxF_ApplyScaleTransform(&matrix, (s32)&((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.mtxf, (s32)&D_80124F68.matrices[D_80124F68.top], (s32)&node->unk_024, 1.0f);
         } else if (node->unk_000.unk_02 & 0x80) {
             MtxF_SetRotationAndTransformTranslation(matrix.mf, (Vec3f *)&node->unk_024, (Vec3s *)&node->unk_01E);
             MtxF_Multiply(&matrix, &matrix, &D_80124F68.matrices[D_80124F68.top]);
@@ -800,7 +800,7 @@ void Geo_NodeDisplayListMatrix(S1_unk_D_86002F34_alt8 *arg0) { s32 *counter = &D
  * Geo_NodeScale. */
 void Geo_NodeScale(S1_unk_D_86002F34_alt9 *arg0) {
     MtxF sp30;
-    func_80036714(&sp30, (s32)&D_80094908->unk_60.mtxf, (s32)&D_80124F68.matrices[D_80124F68.top], (s32)&arg0->unk_1C, arg0->unk_28);
+    MtxF_ApplyScaleTransform(&sp30, (s32)&D_80094908->unk_60.mtxf, (s32)&D_80124F68.matrices[D_80124F68.top], (s32)&arg0->unk_1C, arg0->unk_28);
     D_80124F68.top++;
     GeoRender_SetMatrix(&sp30, 0);
     if (arg0->unk_18 != 0 || arg0->unk_00.unk_10 != 0) {

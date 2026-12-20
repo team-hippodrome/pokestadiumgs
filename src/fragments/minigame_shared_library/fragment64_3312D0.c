@@ -227,7 +227,7 @@ void func_87F0EA40(Elem *arg0, u8 arg1)
 
         if (found)
         {
-          selected = ((((f32) func_8003570C()) / 4294967296.0f) < 0.5f) ? (0) : (1);
+          selected = ((((f32) Math_NextLcg()) / 4294967296.0f) < 0.5f) ? (0) : (1);
         }
         else
         {

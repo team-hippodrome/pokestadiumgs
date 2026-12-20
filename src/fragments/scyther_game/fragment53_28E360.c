@@ -225,28 +225,28 @@ s32 func_86505858(s32 arg0, s32 arg1) {
     return 0;
 }
 
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
 s32 func_865058CC(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
         arg1->pitch = (s16)(sp26 + DEG_TO_BINANG(45));
         arg1->yaw = (s16)(sp24 - DEG_TO_BINANG(45));
     }
     return 0;
 }
 
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
 s32 func_86505934(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
         arg1->pitch = (s16)(-DEG_TO_BINANG(45) - sp26);
         arg1->yaw = (s16)(sp24 + DEG_TO_BINANG(135));
     }
@@ -1640,7 +1640,7 @@ void func_8650952C(void) {
         D_8650C5E0.f00++;
         for (i = 0; i < 4; i++) {
             D_865119A0[i] = 0.0f;
-            r = func_8003570C() % 11;
+            r = Math_NextLcg() % 11;
             if (r >= 6) {
                 D_8650F200[i].unk_01E.x = (r * 256) / 2;
             } else {
@@ -1859,13 +1859,13 @@ void func_8650A074(void) {
                 // FAKE: no-op kept only to steer uopt's register assignment; without it busy
                 // and the loop-end pointer land in v1/a0 and the function scores 35 instead of 0.
                 if (busy) {}
-                offset = func_8003570C() % 51;
+                offset = Math_NextLcg() % 51;
                 *p = offset;
                 if (offset < 15) {
                     *p = 0;
                 }
                 D_8650D12C = 0.0f;
-                *q = func_8003570C() % 5;
+                *q = Math_NextLcg() % 5;
                 *(s32 *)((u8 *)&D_8650C5E0 + 8) = 1;
                 D_8650D12C = 0.0f;
             }
