@@ -343,10 +343,10 @@ void func_80028CA8(const void *sound_candidates);
 void func_80028CA8_padding(void) ;
 void func_80028CA8_padding2(void) ;
 
-s32 func_80028CE8(void *arg0, s32 arg1) ;
+s32 Audio_GetListNode(void *arg0, s32 arg1) ;
 
 extern u8 D_800D2660[];
-s32 func_80028E60(u32 arg0)
+s32 Audio_TestAndSetMoveUsed(u32 arg0)
 ;
 
 void func_80028EA8(void) ;
@@ -432,7 +432,7 @@ void func_8002C2A0(unsigned short arg0)
 extern s32 D_800D1A90[];
 void func_800314D4(s32 arg0) ;
 
-void func_80031530(u16 a) ;
+void Audio_QueueDelay(u16 a) ;
 
 void func_80031530_padding(void) ;
 
@@ -450,7 +450,7 @@ void Audio_UpdateCommandQueue(void) ;
 extern u8 D_800D1B90[];
 void func_80031844(s32 arg0, s32 arg1) ;
 
-void func_80031880(s32 arg0, s32 arg1) ;
+void Audio_QueueSoundVariant(s32 arg0, s32 arg1) ;
 
 s32 func_800318C8(void) ;
 

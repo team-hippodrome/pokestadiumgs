@@ -1956,3 +1956,7 @@ func_80043B8C = PokeIcon_SetSlotFillColor;
 func_80043BD4 = PokeIcon_SetSlotBackdropCallback;
 func_8004410C = PokeIcon_GetImage;
 func_8004418C = PokeIcon_SetSlotPose;
+func_80028CE8 = Audio_GetListNode;
+func_80028E60 = Audio_TestAndSetMoveUsed;
+func_80031530 = Audio_QueueDelay;
+func_80031880 = Audio_QueueSoundVariant;

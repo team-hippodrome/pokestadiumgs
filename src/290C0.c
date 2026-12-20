@@ -378,11 +378,23 @@ void func_80028CA8(const void *sound_candidates) {
     }
 }
 
+/**
+ * Empty function that pads the gap after func_80028CA8; no references.
+ * No caller in code or data found statically.
+ */
 void func_80028CA8_padding(void) {}
 
+/**
+ * Empty function that pads the gap after func_80028CA8_padding; no references.
+ * No caller in code or data found statically.
+ */
 void func_80028CA8_padding2(void) {}
 
-s32 func_80028CE8(void *arg0, s32 arg1) {
+/**
+ * Returns the node at position arg1 of a singly linked list (root->next, node fields: a, b = sound candidate list, next), stopping early at the last node. Used by func_80028D9C to pick a random entry.
+ * Called by func_80028D9C (//@src/290C0.c).
+ */
+s32 Audio_GetListNode(void *arg0, s32 arg1) {
     struct Node { u32 a; u32 b; struct Node *next; };
     struct Root { u32 a; struct Node *next; };
     struct Node *node = ((struct Root *)arg0)->next;
@@ -421,7 +433,7 @@ loop:
         }
     }
     found = node;
-    func_80028CA8((const void *)((struct Node *)func_80028CE8(arg0, AudioThread_NextRandom() % count))->b);
+    func_80028CA8((const void *)((struct Node *)Audio_GetListNode(arg0, AudioThread_NextRandom() % count))->b);
     node = found;
     ((struct Root *)arg0)->a++;
     if (node->next != 0 && ((struct Root *)arg0)->a >= node->a) {
@@ -430,7 +442,11 @@ loop:
 }
 /* mkdraft:func_80028D9C end */
 
-s32 func_80028E60(u32 arg0)
+/**
+ * Tests and sets bit (arg0 - 1) of the 256-bit bitmap D_800D2660: returns 1 if the bit was already set, otherwise sets it and returns 0. The battle audio handler passes the move id (arg1) and plays a different sound (case 14 vs 4 or 5) depending on whether the move was used before; Audio_ResetQueueAndBitmap clears the bitmap.
+ * Called by func_80030AD4 (//@src/290C0.c).
+ */
+s32 Audio_TestAndSetMoveUsed(u32 arg0)
 {
   u8 *ptr;
   int value;
@@ -450,6 +466,10 @@ s32 func_80028E60(u32 arg0)
   return mask != (mask = 0);
 }
 
+/**
+ * Runs func_80028D9C on the phrase list D_80091B90: plays a random sound candidate list from the leading nodes and advances the list. Which battle event owns that list is not identified.
+ * No caller in code or data found statically.
+ */
 void func_80028EA8(void) { extern u8 D_80091B90[]; func_80028D9C(D_80091B90); }
 
 extern u8 D_80091C14[], D_80091CB8[], D_80091CE0[], D_80091CA8[], D_80091CD8[], D_80091CA0[], D_80091C90[], D_80091C1C[];
@@ -535,7 +555,7 @@ void func_80028ECC(void) {
     if (sp1D == 0) {} // FAKE
     if (sp1D == 0) {} // FAKE
     if (sp1D == 0) {} // FAKE
-    func_80031530(0xF);
+    Audio_QueueDelay(0xF);
     if (D_80091A44 != 0 || D_800D2638 == 0) {
         goto done;
     }
@@ -587,16 +607,16 @@ void func_80028ECC(void) {
                     switch (D_800D1B78[1][9]) {
                         case 2:
                             func_800314D4(0x2130);
-                            func_80031530(6);
+                            Audio_QueueDelay(6);
                             func_800314D4(0x2138);
                             break;
                         case 1:
                             func_800314D4(0x2131);
-                            func_80031530(6);
+                            Audio_QueueDelay(6);
                             func_800314D4(0x2139);
                             break;
                         default:
-                            func_80031530(0xA);
+                            Audio_QueueDelay(0xA);
                             if (D_800D2652 != 0) {
                                 func_80028CA8(D_80091BBC);
                             } else {
@@ -609,21 +629,21 @@ void func_80028ECC(void) {
                     switch (D_800D1B78[1][9]) {
                         case 3:
                             func_800314D4(0x2132);
-                            func_80031530(6);
+                            Audio_QueueDelay(6);
                             func_800314D4(0x213B);
                             break;
                         case 2:
                             func_800314D4(0x2133);
-                            func_80031530(6);
+                            Audio_QueueDelay(6);
                             func_800314D4(0x213F);
                             break;
                         case 1:
                             func_800314D4(0x2134);
-                            func_80031530(6);
+                            Audio_QueueDelay(6);
                             func_800314D4(0x213A);
                             break;
                         default:
-                            func_80031530(0xA);
+                            Audio_QueueDelay(0xA);
                             if (D_800D2652 != 0) {
                                 func_80028CA8(D_80091BBC);
                             } else {
@@ -636,21 +656,21 @@ void func_80028ECC(void) {
                     switch (D_800D1B78[1][9]) {
                         case 3:
                             func_800314D4(0x2135);
-                            func_80031530(6);
+                            Audio_QueueDelay(6);
                             func_800314D4(0x213C);
                             break;
                         case 2:
                             func_800314D4(0x2136);
-                            func_80031530(6);
+                            Audio_QueueDelay(6);
                             func_800314D4(0x213D);
                             break;
                         case 1:
                             func_800314D4(0x2137);
-                            func_80031530(6);
+                            Audio_QueueDelay(6);
                             func_800314D4(0x213E);
                             break;
                         default:
-                            func_80031530(0xA);
+                            Audio_QueueDelay(0xA);
                             if (D_800D2652 != 0) {
                                 func_80028CA8(D_80091BBC);
                             } else {
@@ -666,11 +686,11 @@ void func_80028ECC(void) {
                             func_80028CA8(D_80091CF8);
                         } else {
                             func_800314D4(0x2153);
-                            func_80031530(0xA);
+                            Audio_QueueDelay(0xA);
                             func_800314D4(0x2154);
-                            func_80031530(6);
+                            Audio_QueueDelay(6);
                             func_800314D4(0x2155);
-                            func_80031530(6);
+                            Audio_QueueDelay(6);
                             func_80028CA8(D_80091D08);
                         }
                     } else {
@@ -679,13 +699,13 @@ void func_80028ECC(void) {
                                 func_80028CA8(D_80091D00);
                             } else {
                                 func_800314D4(0x2151);
-                                func_80031530(6);
+                                Audio_QueueDelay(6);
                                 func_800314D4(0x2152);
-                                func_80031530(6);
+                                Audio_QueueDelay(6);
                                 func_80028CA8(D_80091D08);
                             }
                         } else {
-                            func_80031530(0xA);
+                            Audio_QueueDelay(0xA);
                             if (D_800D2652 != 0) {
                                 func_80028CA8(D_80091BBC);
                             } else {
@@ -702,11 +722,11 @@ void func_80028ECC(void) {
                     func_80028CA8(D_80091CF8);
                 } else {
                     func_800314D4(0x2153);
-                    func_80031530(0xA);
+                    Audio_QueueDelay(0xA);
                     func_800314D4(0x2154);
-                    func_80031530(6);
+                    Audio_QueueDelay(6);
                     func_800314D4(0x2155);
-                    func_80031530(6);
+                    Audio_QueueDelay(6);
                     func_80028CA8(D_80091D08);
                 }
             } else {
@@ -715,13 +735,13 @@ void func_80028ECC(void) {
                         func_80028CA8(D_80091D00);
                     } else {
                         func_800314D4(0x2151);
-                        func_80031530(6);
+                        Audio_QueueDelay(6);
                         func_800314D4(0x2152);
-                        func_80031530(6);
+                        Audio_QueueDelay(6);
                         func_80028CA8(D_80091D08);
                     }
                 } else {
-                    func_80031530(0xA);
+                    Audio_QueueDelay(0xA);
                     if (D_800D2652 != 0) {
                         func_80028CA8(D_80091BBC);
                     } else {
@@ -823,7 +843,7 @@ void func_80028ECC(void) {
                 func_80028CA8(D_80091CC8);
                 goto end;
             }
-            func_80031530(0xA);
+            Audio_QueueDelay(0xA);
             if (D_80091B0C != 0) {
                 ratio = (f32)(u32)D_80091B08 / (f32)(u32)D_80091B0C;
                 if (0.1f < ratio && ratio < 0.3f && D_80091A70 == 0) {
@@ -858,29 +878,29 @@ void func_80028ECC(void) {
     }
 end:
     if (D_800D2652 != 0 && ((u8 *)D_800D1B70)[0x9C4] == 1 && D_80091AB8 == 0) {
-        func_80031530(200);
+        Audio_QueueDelay(200);
         func_800314D4(0x215E);
-        func_80031530(10);
+        Audio_QueueDelay(10);
         func_800314D4(0x215F);
         D_80091AB8 = 1;
     } else if (D_800D2652 != 0 && ((u8 *)D_800D1B70)[0x9C4] == 2 && D_80091ABC == 0) {
-        func_80031530(200);
+        Audio_QueueDelay(200);
         func_800314D4(0x2162);
-        func_80031530(10);
+        Audio_QueueDelay(10);
         func_800314D4(0x2163);
         D_80091ABC = 1;
     } else if (D_800D2652 != 0 && ((u8 *)D_800D1B70)[0x9C4] == 3 && D_80091AC0 == 0) {
-        func_80031530(200);
+        Audio_QueueDelay(200);
         func_800314D4(0x2160);
-        func_80031530(10);
+        Audio_QueueDelay(10);
         func_800314D4(0x2161);
         D_80091AC0 = 1;
     }
     if (D_800D2652 != 0) {
         if (AudioThread_NextRandom() % 15 == 1 && D_800D2638 >= 3) {
-            func_80031530(200);
+            Audio_QueueDelay(200);
             func_80028CA8(D_80091BDC);
-            func_80031530(10);
+            Audio_QueueDelay(10);
             if (D_800D2651 == 8) {
                 func_80028CA8(D_80091C00);
             } else {
@@ -889,7 +909,7 @@ end:
         }
     }
 done:
-    func_80031530(0x258);
+    Audio_QueueDelay(0x258);
     func_800314D4(0x20000000);
 }
 
@@ -1099,10 +1119,18 @@ void func_8002A830(AudioBattleState *arg0) {
         func_8002AAD0(0);
     }
 }
+/**
+ * Stores arg0 in D_800D2630. No reader of D_800D2630 found.
+ * No caller in code or data found statically.
+ */
 void func_8002A9C0(s32 arg0) {
     D_800D2630 = arg0;
 }
 
+/**
+ * Stores arg0 in D_800D2634. No reader of D_800D2634 found.
+ * No caller in code or data found statically.
+ */
 void func_8002A9CC(s32 arg0) {
     D_800D2634 = arg0;
 }
@@ -1209,11 +1237,11 @@ void func_8002AAFC(s32 arg0) {
   if (D_80091A14 && !AudioThread_GetSamplePosUntilEnd(4,1,0)) {
    if (D_800D1B88[0]->unk26 && D_800D1B88[1]->unk26) {
     if (AudioThread_NextRandom()%3 == 1) {
-     func_80031530(5);
+     Audio_QueueDelay(5);
      func_80028CA8(D_80091BA0);
     }
    } else {
-    func_80031530(5);
+    Audio_QueueDelay(5);
     func_80028CA8(D_80091BB0);
    }
   }
@@ -1235,6 +1263,10 @@ void func_8002AAFC(s32 arg0) {
   }
  }
 }
+/**
+ * Resets the battle audio state (func_8002A25C) and calls func_80024180(0, 0). Runs first in func_80025CBC, which then queues audio commands 0x83000000-0x83040000 with arg0 * 3 as their value.
+ * Called by func_80025CBC (//@src/26850.c).
+ */
 void func_8002B1A0(void) { func_8002A25C(); func_80024180(0, 0); }
 
 /* mkdraft:func_8002B1CC begin */
@@ -1252,10 +1284,10 @@ void func_8002B1CC(void) {
     if ((D_80090B94 < 0xA) || (D_80090B94 >= 0x10)) {
         if (D_80090B98 == 0xA) {
             func_800314D4(0x310C);
-            func_80031530(6);
+            Audio_QueueDelay(6);
         } else if (D_80090B98 == 0xB) {
             func_800314D4(0x3116);
-            func_80031530(6);
+            Audio_QueueDelay(6);
         }
         if (D_80090B94 == 0x10) {
             func_800314D4(0x3115);
@@ -1419,10 +1451,10 @@ void func_8002B5B0(u8 arg0, u32 arg1) {
                 }
             }
             if (roster_changed != 0) {
-                func_80031530(5);
+                Audio_QueueDelay(5);
                 func_80028CA8(D_80091F08);
             }
-            func_80031530(5);
+            Audio_QueueDelay(5);
             if (D_800D2608[arg0][9] == 1 && (u8)D_80091A18 == 0) {
                 func_80028CA8(D_80091F20);
             } else {
@@ -1546,14 +1578,14 @@ void func_8002BE44(u8 arg0) {
             D_800D1B78[arg0 ^ 1][9] != 0 &&
             D_800D1ACC[arg0] == 0 &&
             D_80091AE8 == 0) {
-            func_80031530(70);
+            Audio_QueueDelay(70);
             func_80028CA8(D_80091EE4);
         } else if ((u8)D_80091A18 != 0 &&
             Party_CountLivingGroupMembers(D_800D1B78[arg0]) == 0 &&
             Party_CountLivingGroupMembers(D_800D1B78[arg0 ^ 1]) > 0 &&
             D_800D1ACC[arg0] == 0 &&
             D_80091AE8 == 0) {
-            func_80031530(70);
+            Audio_QueueDelay(70);
             func_800314D4(8417);
         } else {
             if (D_800D2618[arg0] >= (s32)D_800D1B88[arg0]->unk28) {
@@ -2197,7 +2229,7 @@ void func_8002C2E0(u8 arg0) {
             seen_event_37 = 0;
             seen_event_68 = 0;
             func_80031564();
-            func_80031530(25);
+            Audio_QueueDelay(25);
             func_80028CA8(D_80091E28);
             break;
         case 126:
@@ -2626,7 +2658,7 @@ tail:
             D_80091A4C = 1;
             if ((f32)D_800D1B88[arg0]->unk26 / (f32)D_800D1B88[arg0]->unk28 < 0.05f &&
                 D_800D1B88[arg0]->unk26 != 0 && D_800D1B78[arg0][1] != 203) {
-                func_80031530(13);
+                Audio_QueueDelay(13);
                 func_80028CA8(D_80091E98);
             }
             func_80023A3C(2, 0, 0);
@@ -2646,7 +2678,7 @@ tail:
             D_80091A4C = 1;
             if ((f32)D_800D1B88[arg0]->unk26 / (f32)D_800D1B88[arg0]->unk28 < 0.05f &&
                 D_800D1B88[arg0]->unk26 != 0 && D_800D1B78[arg0][1] != 203) {
-                func_80031530(13);
+                Audio_QueueDelay(13);
                 func_80028CA8(D_80091E98);
             }
         }
@@ -2670,7 +2702,7 @@ tail:
         }
         if ((f32)D_800D1B88[arg0]->unk26 / (f32)D_800D1B88[arg0]->unk28 < 0.05f &&
             D_800D1B88[arg0]->unk26 != 0 && D_800D1B78[arg0][1] != 203) {
-            func_80031530(13);
+            Audio_QueueDelay(13);
             func_80028CA8(D_80091E98);
         }
         func_80023A3C(2, 0, 0);
@@ -2696,7 +2728,7 @@ tail:
             }
             if ((f32)D_800D1B88[arg0]->unk26 / (f32)D_800D1B88[arg0]->unk28 < 0.05f &&
                 D_800D1B88[arg0]->unk26 != 0 && D_800D1B78[arg0][1] != 203) {
-                func_80031530(13);
+                Audio_QueueDelay(13);
                 func_80028CA8(D_80091E98);
             }
             D_80091A4C = 1;
@@ -2913,10 +2945,10 @@ void func_80030420(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
             if (D_80091A3C != 0) {
                 if (D_80091A4C == 0) {
                     Audio_ClearCommandQueue();
-                    func_80031530(0x19);
+                    Audio_QueueDelay(0x19);
                 }
             } else {
-                func_80031530(0xA);
+                Audio_QueueDelay(0xA);
             }
             if (D_80091A4C == 0) {
                 if (D_800D1AD2 == 0xF) {
@@ -2924,31 +2956,31 @@ void func_80030420(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
                         func_80028CA8(D_80091E90);
                     } else {
                         if (arg1 == 0xD9) {
-                            func_80031530(0x3F);
+                            Audio_QueueDelay(0x3F);
                         }
                         func_80028CA8(D_80091DFC);
                     }
                     func_80023A3C(2, 0, 0);
                 } else if (percent >= 0x47) {
                     if (arg1 == 0xD9) {
-                        func_80031530(0x3F);
+                        Audio_QueueDelay(0x3F);
                     }
                     func_80028CA8(D_80091DB4);
                     D_80091AE4 = 1;
                     if ((f32)(u32)(*slot)->unk26 / (f32)(u32)(*slot)->unk28 < 0.05f &&
                         (*slot)->unk26 != 0 && D_800D1B78[arg0][1] != 0xCB) {
-                        func_80031530(0xD);
+                        Audio_QueueDelay(0xD);
                         func_80028CA8(D_80091E98);
                     }
                     func_80023A3C(2, 0, 0);
                 } else if (percent >= 0x1F) {
                     if (arg1 == 0xD9) {
-                        func_80031530(0x3F);
+                        Audio_QueueDelay(0x3F);
                     }
                     func_80028CA8(D_80091DC4);
                     if ((f32)(u32)(*slot)->unk26 / (f32)(u32)(*slot)->unk28 < 0.05f &&
                         (*slot)->unk26 != 0 && D_800D1B78[arg0][1] != 0xCB) {
-                        func_80031530(0xD);
+                        Audio_QueueDelay(0xD);
                         func_80028CA8(D_80091E98);
                     }
                     if ((*slot)->unk26 == 0) {
@@ -2956,13 +2988,13 @@ void func_80030420(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
                     }
                 } else if (percent > 0) {
                     if (arg1 == 0xD9) {
-                        func_80031530(0x3F);
+                        Audio_QueueDelay(0x3F);
                     }
                     if ((*slot)->unk26 != 0) {
                         func_80028CA8(D_80091DD0);
                         if ((f32)(u32)(*slot)->unk26 / (f32)(u32)(*slot)->unk28 < 0.05f &&
                             (*slot)->unk26 != 0 && D_800D1B78[arg0][1] != 0xCB) {
-                            func_80031530(0xD);
+                            Audio_QueueDelay(0xD);
                             func_80028CA8(D_80091E98);
                         }
                     } else {
@@ -3071,7 +3103,7 @@ void func_80030AD4(u8 arg0, u32 arg1, u32 arg2) {
     switch (amount) {
     case (u32)-1:
         D_800D1B62[arg0] = 0;
-        if (func_80028E60(arg1) == 0) {
+        if (Audio_TestAndSetMoveUsed(arg1) == 0) {
             D_800D1AD2 = 14;
         } else {
             D_800D1AD2 = 4;
@@ -3079,7 +3111,7 @@ void func_80030AD4(u8 arg0, u32 arg1, u32 arg2) {
         return;
     case (u32)-2:
         D_800D1B62[arg0] = 0;
-        if (func_80028E60(arg1) == 0) {
+        if (Audio_TestAndSetMoveUsed(arg1) == 0) {
             D_800D1AD2 = 14;
         } else {
             D_800D1AD2 = 5;
@@ -3088,7 +3120,7 @@ void func_80030AD4(u8 arg0, u32 arg1, u32 arg2) {
     case (u32)-3:
         D_800D1B62[arg0] = 0;
         D_80091AE8 = arg0 + 1;
-        if (func_80028E60(arg1) == 0) {
+        if (Audio_TestAndSetMoveUsed(arg1) == 0) {
             D_800D1AD2 = 14;
         } else {
             D_800D1AD2 = 6;
@@ -3096,7 +3128,7 @@ void func_80030AD4(u8 arg0, u32 arg1, u32 arg2) {
         return;
     case (u32)-4:
         D_800D1B62[arg0] = 0;
-        if (func_80028E60(arg1) == 0) {
+        if (Audio_TestAndSetMoveUsed(arg1) == 0) {
             D_800D1AD2 = 14;
         } else {
             D_800D1AD2 = 7;
@@ -3107,7 +3139,7 @@ void func_80030AD4(u8 arg0, u32 arg1, u32 arg2) {
         return;
     case (u32)-6:
         D_800D1B62[arg0] = 0;
-        if (func_80028E60(arg1) == 0) {
+        if (Audio_TestAndSetMoveUsed(arg1) == 0) {
             D_800D1AD2 = 14;
         } else if (D_800D26AC[arg0] == 1) {
             D_800D1AD2 = 14;
@@ -3117,7 +3149,7 @@ void func_80030AD4(u8 arg0, u32 arg1, u32 arg2) {
         return;
     case (u32)-7:
         D_800D1B62[arg0] = 0;
-        if (func_80028E60(arg1) == 0) {
+        if (Audio_TestAndSetMoveUsed(arg1) == 0) {
             D_800D1AD2 = 14;
         } else {
             D_800D1AD2 = 10;
@@ -3129,7 +3161,7 @@ void func_80030AD4(u8 arg0, u32 arg1, u32 arg2) {
         return;
     case (u32)-9:
         D_800D1B62[arg0] = 0;
-        if (func_80028E60(arg1) == 0) {
+        if (Audio_TestAndSetMoveUsed(arg1) == 0) {
             D_800D1AD2 = 14;
         } else {
             D_800D1AD2 = 12;
@@ -3137,7 +3169,7 @@ void func_80030AD4(u8 arg0, u32 arg1, u32 arg2) {
         return;
     case (u32)-10:
         D_800D1B62[arg0] = 0;
-        if (func_80028E60(arg1) == 0) {
+        if (Audio_TestAndSetMoveUsed(arg1) == 0) {
             D_800D1AD2 = 14;
         } else {
             D_800D1AD2 = 13;
@@ -3150,7 +3182,7 @@ void func_80030AD4(u8 arg0, u32 arg1, u32 arg2) {
     default:
         D_800D1B62[arg0] = 0;
         if (amount >= (u32)old_hp[arg0 ^ 1]) {
-            if (func_80028E60(arg1) == 0) {
+            if (Audio_TestAndSetMoveUsed(arg1) == 0) {
                 D_800D1AD2 = 14;
                 return;
             }
@@ -3238,7 +3270,7 @@ void func_8003121C(u8 arg0, u32 arg1, u32 arg2) {
         sound[0] = arg1 + 12287;
         func_800314D4((u16)sound[0]);
         if (sound[0] == 12513) {
-            func_80031530(6);
+            Audio_QueueDelay(6);
             func_80028CA8(D_80091F10);
             D_80091A44 = 1;
             D_80091AC8 = 1;
@@ -3271,10 +3303,18 @@ void func_800314D4(s32 arg0) {
     }
 }
 
-void func_80031530(u16 a) {
+/**
+ * Queues a delay of the given length in the battle audio command queue: enqueues 0x10000000 | frames, which Audio_UpdateCommandQueue loads into the wait counter D_80091A30 before it plays the next entry.
+ * Called by 8 functions: func_80028ECC, func_8002AAFC, func_8002B1CC (+5 more) in //@src/290C0.c.
+ */
+void Audio_QueueDelay(u16 a) {
     func_800314D4(a | 0x10000000);
 }
 
+/**
+ * Empty function that pads the gap after Audio_QueueDelay; no references.
+ * No caller in code or data found statically.
+ */
 void func_80031530_padding(void) {}
 
 void Audio_ClearCommandQueue(void) {
@@ -3346,7 +3386,11 @@ void Audio_UpdateCommandQueue(void) {
 
 void func_80031844(s32 arg0, s32 arg1) { s32 *p0 = &arg0; *p0 = arg0; arg0 &= 0xFF; if (arg0 < 2) { if (arg1 <= 0) D_800D1B90[arg0] = 0; else D_800D1B90[arg0] = arg1; } }
 
-void func_80031880(s32 arg0, s32 arg1) {
+/**
+ * Queues a sound id in the battle audio command queue with a variant selected by arg1: 1 ORs in 0x3000, 2 ORs in 0x2000, 0 leaves it unchanged, anything else queues nothing.
+ * No caller in code or data found statically.
+ */
+void Audio_QueueSoundVariant(s32 arg0, s32 arg1) {
     switch (arg1) {
         case 1:
             arg0 |= 0x3000;
