@@ -42,7 +42,11 @@ void GbData_WriteU24BE(u8 *arg0, s32 arg1) {
     arg0[2] = arg1 & 0xFF;
 }
 
-u8 func_80060AAC(u8 arg0) { extern u8 *D_80097680; return D_80097680[arg0]; }
+/**
+ * Decodes one Game Boy text byte with the current language table (D_80097680, selected by func_800609D0). GbText_DecodeCharForMode takes an explicit mode instead.
+ * Called by func_8F900284 (//@src/fragments/debug_gb_sram_editor/fragment78_code.c).
+ */
+u8 GbText_DecodeChar(u8 arg0) { extern u8 *D_80097680; return D_80097680[arg0]; }
 
 u8 GbText_DecodeCharForMode(u8 value, s32 mode) {
     u8 *table;
@@ -99,7 +103,11 @@ s32 GbText_EncodeCharForMode(u8 value, s32 mode) {
     return 0;
 }
 
-s8 *func_80060C08(s8 *arg0, u8 *arg1) {
+/**
+ * Decodes a Game Boy string (terminated by 0x50) to the N64 character set through the current language table D_80097680, writing a NUL-terminated string. Returns dest.
+ * Called by 8 functions: func_80053440, func_80053524, func_80053A50 (+2 more) in //@src/517E0.c; func_80060D1C, func_80060E48, GbText_DecodeName8 in //@src/615D0.c.
+ */
+s8 *GbText_DecodeString(s8 *arg0, u8 *arg1) {
     s8 *result;
     result = arg0;
     while (*arg1 != 0x50) {
@@ -109,6 +117,10 @@ s8 *func_80060C08(s8 *arg0, u8 *arg1) {
     return result;
 }
 
+/**
+ * Same operation as GbText_DecodeString (decode a 0x50-terminated Game Boy string through D_80097680), written with a different loop shape.
+ * No caller in code or data found statically.
+ */
 s8 *func_80060C50(s8 *arg0, u8 *arg1) {
     s8 *result;
     result = arg0;
@@ -136,7 +148,7 @@ s8 *func_80060D1C(s8 *arg0, u8 *arg1) {
         HAL_Strcpy(arg0, (s8 *)func_8004C874(0x41, 2));
         return arg0;
     } else {
-        return func_80060C08(arg0, arg1);
+        return GbText_DecodeString(arg0, arg1);
     }
 }
 
@@ -171,10 +183,14 @@ void func_80060E48(void *arg0, void *arg1) {
     u8 sp1C[11];
     _bcopy(arg1, sp1C, 0xA);
     sp1C[0xA] = 0x50;
-    func_80060C08(arg0, sp1C);
+    GbText_DecodeString(arg0, sp1C);
 }
 
-void func_80060E88(void *arg0, void *arg1) {
+/**
+ * Copies a 10-byte Game Boy name field, appends the 0x50 terminator and decodes it with func_80060D1C, which replaces a lone 0x5D byte (the GB <TRAINER> control code) with the text from func_8004C874(0x41, 2).
+ * Called by func_8005B314 (//@src/585D0.c), Pokemon_UnpackSaveRecord (//@src/615D0.c).
+ */
+void GbText_DecodeName10(void *arg0, void *arg1) {
     u8 sp1C[11];
     _bcopy(arg1, sp1C, 0xA);
     sp1C[0xA] = 0x50;
@@ -187,11 +203,15 @@ u8 *func_80060EC8(void *arg0, void *arg1) {
     return func_80060D70(arg0, (s8 *)func_80060F68(sp1C, arg1));
 }
 
-void func_80060EF8(void *arg0, void *arg1) {
+/**
+ * Copies an 8-byte Game Boy text field, appends the 0x50 terminator and decodes it with GbText_DecodeString.
+ * Called by func_8005EE88 (//@src/585D0.c).
+ */
+void GbText_DecodeName8(void *arg0, void *arg1) {
     u8 sp1C[9];
     _bcopy(arg1, sp1C, 8);
     sp1C[8] = 0x50;
-    func_80060C08(arg0, sp1C);
+    GbText_DecodeString(arg0, sp1C);
 }
 
 extern char * func_80060F68(char *arg0, char *arg1);
@@ -202,11 +222,23 @@ void func_80060F38(void *arg0, void *arg1) {
 
 extern s8 *HAL_Strcpy(s8 *, s8 *); char *func_80060F68(char *arg0, char *arg1) { return (char *)HAL_Strcpy((s8 *)arg0, (s8 *)arg1); }
 
-s32 func_80060F88(void) { return 0x46; }
+/**
+ * Returns 70, the starting friendship func_80060FF8 stores in unk_1C when converting a Game Boy Gen 1 Pokemon (unk_1C is written to offset 0x1B, the friendship byte, by func_800614EC).
+ * Called by func_80060FF8 (//@src/615D0.c).
+ */
+s32 GbData_GetDefaultFriendship(void) { return 0x46; }
 
-s32 func_80060F90(void) { return 0; }
+/**
+ * Returns 0, the Pokerus byte func_80060FF8 stores in unk_20 when converting a Gen 1 Pokemon (unk_20 is written to offset 0x1C, the Pokerus byte, by func_800614EC).
+ * Called by func_80060FF8 (//@src/615D0.c).
+ */
+s32 GbData_GetDefaultPokerus(void) { return 0; }
 
-u8 func_80060F98(u8 arg0) {
+/**
+ * Converts the Gen 1 box struct's byte 7 (catch rate) to a held item id by looking it up in the pair table D_80097684 (0 stays 0, unlisted values pass through). Used by func_80060FF8.
+ * Called by func_80060FF8 (//@src/615D0.c).
+ */
+u8 GbData_ConvertCatchRateToItem(u8 arg0) {
     u8 *entry;
     entry = D_80097684;
     if (arg0 == 0) {
@@ -221,14 +253,14 @@ u8 func_80060F98(u8 arg0) {
     return arg0;
 }
 
-extern s32 func_80062008(s32);
+extern s32 Species_FromInternalIndex(s32);
 void func_80060FF8(unk_func_80060FF8 *arg0, u8 *arg1) {
     s32 i;
     u8 *src;
     u8 *dst;
     u8 value;
-    arg0->unk_00 = func_80062008(arg1[0]);
-    arg0->unk_01 = func_80060F98(arg1[7]);
+    arg0->unk_00 = Species_FromInternalIndex(arg1[0]);
+    arg0->unk_01 = GbData_ConvertCatchRateToItem(arg1[7]);
     arg0->unk_26 = func_80060A4C(arg1 + 1);
     arg0->unk_24 = arg1[4];
     arg0->unk_06 = func_80060A4C(arg1 + 0xC);
@@ -250,19 +282,19 @@ void func_80060FF8(unk_func_80060FF8 *arg0, u8 *arg1) {
         arg0->unk_02[i] = 0;
         arg0->unk_18[i] = 0;
     }
-    arg0->unk_1C = func_80060F88();
-    arg0->unk_20 = func_80060F90();
+    arg0->unk_1C = GbData_GetDefaultFriendship();
+    arg0->unk_20 = GbData_GetDefaultPokerus();
     arg0->unk_21 = 0;
     arg0->unk_22 = 0;
 }
 
-extern s32 func_80062030(s32);
+extern s32 GbData_ValidateSpeciesId(s32);
 void func_80061124(unk_func_80060FF8 *arg0, u8 *arg1) {
     s32 i;
     u8 *src;
     u8 *dst;
     u8 value;
-    arg0->unk_00 = func_80062030(arg1[0]);
+    arg0->unk_00 = GbData_ValidateSpeciesId(arg1[0]);
     arg0->unk_01 = arg1[1];
     arg0->unk_24 = 0;
     arg0->unk_06 = func_80060A4C(arg1 + 6);
@@ -291,11 +323,16 @@ void func_80061124(unk_func_80060FF8 *arg0, u8 *arg1) {
     arg0->unk_22 = arg1[0x1E];
 }
 
-void func_80061248(u8 *arg0, u8 *arg1) {
+/**
+ * Unpacks a 0x3C-byte save Pokemon record (Game Boy box struct fields plus nickname at 0x24 and OT name at 0x30) into the in-memory Pokemon: copies the first 0x24 bytes and the raw OT name (to +0x4C), and decodes the nickname to +0x34 and OT name to +0x40.
+ * Inverse of Pokemon_PackSaveRecord (via func_80051864).
+ * Called by func_80051830 (//@src/517E0.c).
+ */
+void Pokemon_UnpackSaveRecord(u8 *arg0, u8 *arg1) {
     _bcopy(arg1, arg0, 0x24);
     _bcopy(arg1 + 0x30, arg0 + 0x4C, 0xB);
-    func_80060E88(arg0 + 0x34, arg1 + 0x24);
-    func_80060E88(arg0 + 0x40, arg1 + 0x30);
+    GbText_DecodeName10(arg0 + 0x34, arg1 + 0x24);
+    GbText_DecodeName10(arg0 + 0x40, arg1 + 0x30);
     arg0[0x24] = 0;
 }
 
@@ -365,7 +402,11 @@ void func_800614EC(u8 *arg0, unk_func_80060FF8 *arg1) {
     memcpy(arg0 + 0x17, arg1->unk_18, 4);
 }
 
-void func_800615D0(void *arg0, void *arg1) {
+/**
+ * Packs an in-memory Pokemon into a 0x3C-byte save record: copies the first 0x24 bytes and the raw OT name (from +0x4C), and encodes the nickname at +0x34 to Game Boy text with func_80060EC8. Inverse of Pokemon_UnpackSaveRecord.
+ * Called by func_80051864 (//@src/517E0.c), whose argument order is swapped.
+ */
+void Pokemon_PackSaveRecord(void *arg0, void *arg1) {
     _bcopy(arg1, arg0, 0x24);
     _bcopy((u8 *)arg1 + 0x4C, (u8 *)arg0 + 0x30, 0xB);
     func_80060EC8((u8 *)arg0 + 0x24, (u8 *)arg1 + 0x34);
@@ -381,7 +422,11 @@ void func_8006162C(u8 *arg0, unk_func_80060FF8 *arg1) {
     func_80060A84(arg0 + 0x2A, Pokemon_CalculateStat(6, arg1->unk_00, arg1->unk_14, arg1->unk_1D, arg1->unk_16));
 }
 
-void func_800616BC(u8 *arg0, unk_func_80060FF8 *arg1) {
+/**
+ * Writes an in-memory Pokemon as a Game Boy Gen 2 party struct (0x30 bytes): the 0x20-byte box fields via func_800614EC, status at 0x20, then current HP at 0x22 (0 when unk_1E bit 0 is set) and max HP, Attack, Defense, Speed, Sp. Atk and Sp. Def at 0x24-0x2E. Reverse of func_8006136C.
+ * Called by func_8005B848 (//@src/585D0.c), func_8005B924 (//@src/585D0.c).
+ */
+void GbData_WriteGen2PartyMon(u8 *arg0, unk_func_80060FF8 *arg1) {
     func_800614EC(arg0, arg1);
     arg0[0x20] = arg1->unk_24;
     if (arg1->unk_1E & 1) {
@@ -575,9 +620,17 @@ extern u8 D_800976A0[]; u8 func_80061FD0(s32 index) { return D_800976A0[index]; 
 
 s32 Species_ToInternalIndex(s32 index) { if (index <= 0 || index >= 0x98) return 0; return D_800976D7[index]; }
 
-s32 func_80062008(s32 index) { if (index <= 0 || index >= 0xBF) return 0xFC; return D_8009776F[index]; }
+/**
+ * Converts a Gen 1 internal species index (1..0xBE) to the species id through table D_8009776F; anything else gives 0xFC. Inverse of Species_ToInternalIndex.
+ * Called by func_8005E350 (//@src/585D0.c), func_80060FF8 (//@src/615D0.c).
+ */
+s32 Species_FromInternalIndex(s32 index) { if (index <= 0 || index >= 0xBF) return 0xFC; return D_8009776F[index]; }
 
-s32 func_80062030(s32 value) { if (value > 0 && value < 0xFC) return value; return 0xFC; }
+/**
+ * Returns the species id unchanged if it is 1..0xFB, otherwise 0xFC (invalid). Used by func_80061124 when reading Gen 2 box structs.
+ * Called by func_80061124 (//@src/615D0.c).
+ */
+s32 GbData_ValidateSpeciesId(s32 value) { if (value > 0 && value < 0xFC) return value; return 0xFC; }
 
 void func_80062054(S1_DeckHandle *arg0) {
     S1_DeckHandle *s0;
@@ -666,7 +719,11 @@ extern s32 func_80051D64(s32, s32);
 extern void Util_Free(void *);
 s32 func_80062304(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)) { func_80051D64(arg0[1], arg0[3]); result = 1; } Util_Free(arg0); return result; }
 
-s32 func_8006236C(S1_DeckHandle *arg0, s32 arg1) { s32 result = 0; if (arg0->recordSize >= arg1) { arg0->cursor = arg1; result = 1; } return result; }
+/**
+ * Sets the deck cursor to the given offset if it is within the record size (S1_DeckHandle fields recordSize and cursor); returns 1 on success. Named Deck_SetCursor in the Stadium 1 decomp.
+ * Called by func_8130785C (//@src/fragments/team_entry/fragment14_FF070.c), func_87F0F234 (//@src/fragments/minigame_shared_library/fragment64_3312D0.c).
+ */
+s32 Deck_SetCursor(S1_DeckHandle *arg0, s32 arg1) { s32 result = 0; if (arg0->recordSize >= arg1) { arg0->cursor = arg1; result = 1; } return result; }
 
 extern s32 func_80053B38(s32, s32, s32, u8 *);
 extern s32 func_8005D698(s32, s32, s32, s32, u8 *);
@@ -770,7 +827,11 @@ void GbMail_ImportRecord(u8 *dest, u8 *src) {
     }
 }
 
-void func_8006276C(s32 arg0, s32 arg1) {
+/**
+ * Writes a mail record (0x2F bytes in the Game Boy save: message 0x21, author name 8 at 0x21, 2-byte nationality code at 0x29, author id at 0x2B, species at 0x2D, mail type at 0x2E) from the in-memory form; inverse of GbMail_ImportRecord.
+ * Called by func_8005C880 (//@src/585D0.c), func_8005C988 (//@src/585D0.c).
+ */
+void GbMail_ExportRecord(s32 arg0, s32 arg1) {
     s32 pad_frame[2];
     s32 sp24;
 
@@ -783,8 +844,16 @@ void func_8006276C(s32 arg0, s32 arg1) {
     ((unk_func_8006276C_arg0 *)arg0)->unk_2E = ((unk_func_8006276C_arg1 *)arg1)->unk_75;
 }
 
+/**
+ * Empty function.
+ * No caller in code or data found statically.
+ */
 void func_800627F0(s32 arg0, s32 arg1) {}
 
+/**
+ * Empty function.
+ * No caller in code or data found statically.
+ */
 void func_800627FC(s32 arg0, s32 arg1) {}
 
 extern s32 func_80057A80(s32);
@@ -891,11 +960,19 @@ void func_80062BD4(void *arg0, s32 arg1, s32 arg2) {
     func_80062978(arg0, arg2);
 }
 
+/**
+ * Always returns 1 (argument unused). Sibling of func_80062C24, which also returns 1 and is called as a validity check on Game Boy text.
+ * No caller in code or data found statically.
+ */
 s32 func_80062C18(s32 arg0) { return 1; }
 
 s32 func_80062C24(s32 arg0) { return 1; }
 
-void func_80062C30(u8 *arg0) {
+/**
+ * Writes the two-byte mail nationality code at +0x42 for the game's language (func_8003514C: 1 = 0x84 0x84, 2 = 0x84 0x85, 3 = 0x84 0x86, 4 = 0x84 0x88, 5 = 0x84 0x92). The same table is read back by GbMail_ImportRecord to pick the language.
+ * Called by func_88220BDC (//@src/fragments/lab_pc/fragment31_193D50.c).
+ */
+void GbMail_SetNationalityForLanguage(u8 *arg0) {
     s32 temp_v0 = func_8003514C();
 
     switch (temp_v0) {

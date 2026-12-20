@@ -91,7 +91,7 @@ void func_8F900284(void)
   s32 *fmt;
   func_800088DC();
  GfxImage_FillCurrent(&D_800D0510, 1U); func_800498C4(); func_800496A4(0x10, 0); func_800495F8(0x140, 0x1E, 1, &D_8F9015B0); func_800496A4(4, 0); walk = D_8F901534; var_s0 = 0; do { func_8F900200((u8 *) walk, var_s0 == D_8F911644); var_s0 += 1; walk += 1; } while (var_s0 != 3); func_8004972C(0xFF, 0xFF, 0xFF, 0xFF); func_800495BC(0x46, 0x4B, &D_8F9015BC, D_8F91163C); fmt = &D_8F9015C4; n = 0; col = 0; do { func_800495BC((col * 0x22) + 0xB4, 0x4B, fmt, col); n++; col = n; } while (n < 8); var_fp = 0; var_v0 = 0; do { temp_s0 = (var_v0 * 8) + D_8F911638;
-    temp_s3 = (var_v0 * 0x16) + 0x69; func_800495BC(0x46, temp_s3, &D_8F9015C8, temp_s0); cell = &D_8F901630 + temp_s0; n = 0; col = 0; do { func_800495BC((col * 0x22) + 0xB4, temp_s3, &D_8F9015D0, (s32) cell[col]); if (D_8F901530 != 0) { func_80049628((col * 0x10) + 0x1CC, temp_s3, func_80060AAC(cell[col])); } else { func_80049628((col * 0x10) + 0x1CC, temp_s3, (s32) cell[col]); } n++; col = n; } while (n < 8); if (col) { } //karodo
+    temp_s3 = (var_v0 * 0x16) + 0x69; func_800495BC(0x46, temp_s3, &D_8F9015C8, temp_s0); cell = &D_8F901630 + temp_s0; n = 0; col = 0; do { func_800495BC((col * 0x22) + 0xB4, temp_s3, &D_8F9015D0, (s32) cell[col]); if (D_8F901530 != 0) { func_80049628((col * 0x10) + 0x1CC, temp_s3, GbText_DecodeChar(cell[col])); } else { func_80049628((col * 0x10) + 0x1CC, temp_s3, (s32) cell[col]); } n++; col = n; } while (n < 8); if (col) { } //karodo
     var_fp++;
     var_v0 = var_fp;
   }

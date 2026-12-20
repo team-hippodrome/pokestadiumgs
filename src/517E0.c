@@ -360,16 +360,16 @@ void Save_ClearRecord(u8 *arg0, s32 arg1, s32 arg2) {
     *temp_v0 |= 2;
 }
 
-extern void func_80061248(u8 *, u8 *);
+extern void Pokemon_UnpackSaveRecord(u8 *, u8 *);
 extern void func_800619E8(void *);
 
 void func_80051830(void *arg0, void *arg1) {
-    func_80061248((u8 *)arg0, (u8 *)arg1);
+    Pokemon_UnpackSaveRecord((u8 *)arg0, (u8 *)arg1);
     func_800619E8(arg0);
     ((unk_func_80051830 *)arg0)->unk_26 = ((unk_func_80051830 *)arg0)->unk_28;
 }
 
-extern void func_800615D0(s32,s32); void func_80051864(s32 a0,s32 a1){func_800615D0(a1,a0);}
+extern void Pokemon_PackSaveRecord(s32,s32); void func_80051864(s32 a0,s32 a1){Pokemon_PackSaveRecord(a1,a0);}
 
 extern void _bcopy(void *, void *, s32);
 extern void _bzero(void *, s32);
@@ -919,7 +919,7 @@ s32 func_800533A4(s32 arg0, s32 arg1) {
     return result;
 }
 
-extern s8 *func_80060C08(s8 *, u8 *);
+extern s8 *GbText_DecodeString(s8 *, u8 *);
 s32 func_80053440(s32 arg0, s32 arg1, u8 *arg2) {
     u32 result = 0;
     u8 *next;
@@ -931,7 +931,7 @@ s32 func_80053440(s32 arg0, s32 arg1, u8 *arg2) {
         case 0x11: next = (u8 *)func_80050F60(0, arg1) + 4; break;
         case 0x12: next = (u8 *)func_80051028(0, arg1) + 4; break;
         }
-        if (next != 0) result = (s32)func_80060C08((s8 *)arg2, next);
+        if (next != 0) result = (s32)GbText_DecodeString((s8 *)arg2, next);
     }
     return result;
 }
@@ -946,7 +946,7 @@ s32 func_80053524(s32 arg0, u8 *arg1) {
         next = func_80050F60(0, arg0);
         if (next != -0x10) {
             next += 0x10;
-            result = (s32)func_80060C08((s8 *)arg1, (u8 *)next);
+            result = (s32)GbText_DecodeString((s8 *)arg1, (u8 *)next);
         }
     }
     return result;
@@ -1148,7 +1148,7 @@ void func_80053A50(u8 *arg0, u8 *arg1) {
     u8 *source;
     s32 offset;
 
-    func_80060C08((s8 *)arg0, arg1);
+    GbText_DecodeString((s8 *)arg0, arg1);
     destination = ((unk_func_80053A50 *)arg0)->unk_10;
     offset = 0;
     ((unk_func_80053A50 *)arg0)->unk_0C = ((unk_func_80053A50 *)arg1)->unk_0C;
@@ -1161,9 +1161,9 @@ void func_80053A50(u8 *arg0, u8 *arg1) {
     } while (offset != 0x168);
 }
 
-void func_80053AC8(u16 *a0,u16 *a1){a0[0]=a1[0];a0[1]=a1[1];a0[2]=a1[2];func_80060C08((s8 *)(a0+4),(u8 *)(a1+4));}
+void func_80053AC8(u16 *a0,u16 *a1){a0[0]=a1[0];a0[1]=a1[1];a0[2]=a1[2];GbText_DecodeString((s8 *)(a0+4),(u8 *)(a1+4));}
 
-void func_80053B04(u16 *a0,u16 *a1){a0[0]=a1[0];a0[1]=a1[1];func_80060C08((s8 *)(a0+2),(u8 *)(a1+2));}
+void func_80053B04(u16 *a0,u16 *a1){a0[0]=a1[0];a0[1]=a1[1];GbText_DecodeString((s8 *)(a0+2),(u8 *)(a1+2));}
 
 extern void _bcopy(void *, void *, s32);
 
@@ -1254,7 +1254,7 @@ s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
   return result;
 }
 
-extern void func_8006276C(s32,s32); void func_80053DDC(s32 a0,s32 a1){func_8006276C(a1,a0);}
+extern void GbMail_ExportRecord(s32,s32); void func_80053DDC(s32 a0,s32 a1){GbMail_ExportRecord(a1,a0);}
 
 void func_80053E08(u8 *arg0, u8 *arg1) {
     u8 *var_s2;
