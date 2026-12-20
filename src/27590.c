@@ -259,6 +259,11 @@ void func_80027490(void) {
     }
 }
 
+/*
+ * Callback that fills a Candidate275E8Bits record: sets value to D_80090BBC[arg0][0] and active to 1,
+ * then returns arg0. Used as a function pointer, not called directly: func_80027E30 passes it as the
+ * argument of command 0xE4000000 (//@src/27590.c, line 521).
+ */
 s32 func_800275E8(u8 arg0, Candidate275E8Bits *arg1) {
     arg1->value = D_80090BBC[arg0][0];
     arg1->active = 1;
@@ -323,6 +328,11 @@ void func_80027774(u16 arg0, u8 arg1) {
     Audio_BuildAndDispatchSoundEvent(arg0, 0, &context);
 }
 
+/*
+ * Forwards resource_id and mode to func_8002781C with a garbage third argument; the sound-event
+ * dispatch behind it is not annotated here.
+ * Called by func_861000B8 and func_86105204 (//@src/fragments/golbat_game/fragment49_code.c).
+ */
 void func_800277C4(u16 resource_id, u8 mode) {
     func_8002781C(resource_id, mode);
 }
@@ -368,6 +378,14 @@ void func_8002781C(u16 arg0, u8 arg1, void *arg2) {
 }
 
 
+/*
+ * Builds a ResourceContext with resource and pitch as scale. When channel is 0x4000 the scale is
+ * recomputed as pitch * 0.5 + 0.25, adjusted by type (0: -0.05, 1: +0.05, 3: -0.1). type is clamped
+ * to 3 when 4 or higher. Dispatches the result through func_80027BD4 (alias of
+ * Audio_BuildAndDispatchSoundEvent).
+ * Called by func_860032DC (//@src/fragments/hitmontop_game/fragment47_2471D0.c) and func_86006364
+ * (//@src/fragments/hitmontop_game/fragment47_24AE60.c).
+ */
 void func_800278C0(u16 channel, u8 type, void *resource, f32 pitch) {
     ResourceContext_80027774 context;
 
