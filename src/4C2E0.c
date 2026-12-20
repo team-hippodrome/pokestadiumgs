@@ -27,9 +27,10 @@ s32 SpeciesModel_LoadTable(void) {
     return 0;
 }
 
-/* Returns the row of the species table D_801270B0 for species id arg0: species 1-253 (the 251 Pokemon, 252 and the Egg)
- * use row id - 1, the Unown form ids 0xFE-0x116 share Unown's row (200) and 0x117 uses Pikachu's row (24); -1 otherwise.
- * Called by every species-table accessor in this file. */
+/* Returns the row of the 16-byte species table D_801270B0 (253 rows, 0xFD0 bytes) for species id arg0: ids 1-253
+ * (the 251 Pokemon, 252 and the Egg 253) use row id - 1, the 25 Unown letter form ids 0xFE-0x116 share Unown's row
+ * (200, species 201) and 0x117 uses Pikachu's row (24); -1 otherwise. Checked in pj64 by reading the table at
+ * 0x801270B0: row 200 has hue range -180..180 and row 24 is Pikachu's. Called by every species-table accessor here. */
 s32 SpeciesTable_GetIndex(s32 a) {
     s32 r = -1;
     if (a > 0 && a <= 0xfd)
@@ -94,9 +95,10 @@ s32 func_8004B8E4(s32 arg0) {
     return result;
 }
 
-/* Returns one end (arg1 0: low, 1: high) of species arg0's nickname hue range, in degrees (species table 0x08/0x0A).
- * Model_ComputeNicknameColorVariant and Model_ComputeNicknameColorForSpecies (//@src/3FBE0.c) keep the hue they derive from a nickname inside it.
- * Also called by the mini-game shared library and the debug model viewer. */
+/* Returns one end (arg1 0: low, 1: high) of species arg0's nickname hue range (species table s16 fields 0x08/0x0A).
+ * Model_ComputeNicknameColorForSpecies (//@src/3FBE0.c) computes hue = low + (high - low) * sum / 255 from a byte sum
+ * of the OT ID, nickname and OT name, only when the nickname differs from the species name and the species is not
+ * Smeargle. Table read in pj64 at 0x801270B0: Bulbasaur -45..70, Pikachu -15..25, Smeargle -25..25, Unown -180..180. */
 s16 SpeciesTable_GetNicknameHueLimit(s32 arg0, s32 arg1) {
     s16 result = 0;
     s32 value = SpeciesTable_GetIndex(arg0);
@@ -113,9 +115,11 @@ s16 SpeciesTable_GetNicknameHueLimit(s32 arg0, s32 arg1) {
     return result;
 }
 
-/* Returns 2 when species arg0 has a shiny hue shift (species table 0x04 != -1) and 1 when its shiny uses separate
- * textures. PokeIcon_RequestFrameLoadWithVariant (//@src/41B60.c) puts it in the model load request of a shiny Pokemon.
- * Also called by ResourceManager_LoadTextureFile and the mini-game shared library. */
+/* Returns 2 when species arg0's shiny is drawn by a color adjustment of the normal texture (species table s32 0x04 is
+ * not -1) and 1 when it has a separate shiny image set (0x04 == -1); 0 for an invalid id. Icon_LoadForPokemon
+ * (//@src/4CC20.c) uses mode 1 to load the alternate image set and mode 2 to apply the 0x04 color adjustment.
+ * Table read in pj64 at 0x801270B0: only Clefairy, Clefable, Jigglypuff, Wigglytuff, Gyarados, Noctowl, Cleffa and
+ * Igglybuff have 0x04 == -1. Also called by PokeIcon_RequestFrameLoadWithVariant and ResourceManager_LoadTextureFile. */
 s32 SpeciesTable_GetShinyModelVariant(s32 arg0) {
     s32 result = 0;
     s32 value = SpeciesTable_GetIndex(arg0);
@@ -260,8 +264,9 @@ void func_8004BD78(s32 a, s16 b) {
         ((unk_D_801270B0 *)&D_801270B0)[i].unk_03 = (u8)b;
 }
 
-/* Sets one end (arg1 0: low, 1: high) of species arg0's nickname hue range to arg2. Called by func_8F102488 in the
- * debug model viewer (//@src/fragments/debug_model_viewer/fragment69_code.c). */
+/* Sets one end (arg1 0: low, 1: high) of species arg0's nickname hue range (species table 0x08/0x0A, the fields
+ * SpeciesTable_GetNicknameHueLimit returns) to arg2. Only caller: func_8F102488 in the debug model viewer
+ * (//@src/fragments/debug_model_viewer/fragment69_code.c), which edits the range live. */
 void SpeciesTable_SetNicknameHueLimit(s32 arg0, s32 arg1, s16 arg2) {
     s32 value = SpeciesTable_GetIndex(arg0);
     if (value >= 0) {
