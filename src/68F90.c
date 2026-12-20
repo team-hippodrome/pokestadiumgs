@@ -106,7 +106,7 @@ extern s32 func_8006AEB4(void);
 extern s32 BattleSetup_SetTrainerIndex(s16);
 extern s32 BattleSetup_SetBattleCount(s16);
 extern s32 func_8006AC70(void);
-extern s32 BattleSetup_GetStage(s32, s32, s32);
+extern s32 BattleSetup_GetStageForRoom(s32, s32, s32);
 extern s32 BattleSetup_SetStage(s32);
 extern void *func_8006C9F4(void);
 extern s32 func_8006C58C(void);
@@ -191,7 +191,7 @@ void func_800684F0(void) {
                 BattleSetup_SetBattleCount(context->unk_2C->unk_8A);
                 temp_s1 = BattleSetup_GetModeCode() & 0xFFFF;
                 temp_s0 = func_8006A424();
-                BattleSetup_SetStage(BattleSetup_GetStage(temp_s1 & 0xFFFF, temp_s0, func_8006AC70()));
+                BattleSetup_SetStage(BattleSetup_GetStageForRoom(temp_s1 & 0xFFFF, temp_s0, func_8006AC70()));
             }
             break;
         case 5: {

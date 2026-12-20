@@ -693,7 +693,7 @@ void func_800347DC(s32 arg0, s32 arg1) { }
 
 u8 func_800347E8(u8 arg0) {
     GbAudioStreamRecord *entry = (GbAudioStreamRecord *)&D_800D2B78 + arg0;
-    u8 result = GbAudio_ReadStreamByte(entry->unk_08);
+    u8 result = GbAudio_LoadStreamByte(entry->unk_08);
     entry->unk_08 += 1;
     return result;
 }
@@ -873,7 +873,7 @@ void GbAudio_QueueChannelReset(u16 address) {
 /**
  * Returns the byte at the given stream pointer. Called by func_800347E8, the stream byte reader.
  */
-u8 GbAudio_ReadStreamByte(const u8 *arg0) { return arg0[0]; }
+u8 GbAudio_LoadStreamByte(const u8 *arg0) { return arg0[0]; }
 
  u8 *func_80034DA0(void) { if (D_80092520 & 0x20) return D_800925E8; return D_800925E4; }
 

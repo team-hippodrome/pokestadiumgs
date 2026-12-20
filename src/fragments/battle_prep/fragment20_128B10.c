@@ -883,13 +883,13 @@ void func_82602888(void) {
 }
 
 
-extern s32 BattleSetup_GetStage(u16, s16, s16);
+extern s32 BattleSetup_GetStageForRoom(u16, s16, s16);
 extern s32 Save_IsStageUnlocked(s32);
 extern void Save_UnlockStage(s32);
 
 void func_826028E0(Func826028E0StateX *arg0) {
     s32 value;
-    value = BattleSetup_GetStage(arg0->unk_08, arg0->unk_0A, arg0->unk_88);
+    value = BattleSetup_GetStageForRoom(arg0->unk_08, arg0->unk_0A, arg0->unk_88);
     if (value != -1) {
         if (Save_IsStageUnlocked(value) == 0) {
             Save_UnlockStage(value);

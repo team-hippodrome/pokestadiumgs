@@ -750,7 +750,7 @@ void func_800347D0(s32 arg0, s32 arg1) ;
 
 void func_800347DC(s32 arg0, s32 arg1) ;
 
-extern u8 GbAudio_ReadStreamByte(const u8 *);
+extern u8 GbAudio_LoadStreamByte(const u8 *);
 
 void func_800348C4(u8 arg0, u8 arg1)
 ;
@@ -778,7 +778,7 @@ void func_80034C50(s32 arg0) ;
 
 void GbAudio_QueueChannelReset(u16 address) ;
 
-u8 GbAudio_ReadStreamByte(const u8 *arg0) ;
+u8 GbAudio_LoadStreamByte(const u8 *arg0) ;
 
 extern u8 D_80092520; extern u8 D_800925E4[]; extern u8 D_800925E8[]; u8 *func_80034DA0(void) ;
 

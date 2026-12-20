@@ -98,7 +98,7 @@ extern void BattleSetup_RestoreSuspendData(void *, void *);
 extern s32 func_8006C58C(void);
 extern void BattleSetup_SetBattleCount(s32);
 extern s32 func_8006AC70(void);
-extern s32 BattleSetup_GetStage(u16, s32, s32);
+extern s32 BattleSetup_GetStageForRoom(u16, s32, s32);
 extern void BattleSetup_SetStage(s32);
 extern void func_8006B0B8(void);
 extern void *func_8006BAC4(void);
@@ -230,7 +230,7 @@ void func_80066D24(void) {
                 Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 0x10, fragment20_ROM_START, fragment21_ROM_START, 1, context->unk_2C);
                 BattleSetup_SetTrainerIndex(context->unk_2C->unk_88);
                 BattleSetup_SetBattleCount(context->unk_2C->unk_8A);
-                BattleSetup_SetStage(BattleSetup_GetStage(BattleSetup_GetModeCode(), func_8006A424(), func_8006AC70()));
+                BattleSetup_SetStage(BattleSetup_GetStageForRoom(BattleSetup_GetModeCode(), func_8006A424(), func_8006AC70()));
                 if ((BattleSetup_GetModeCode() & 0xFF) == 2U) {
                     func_8006B0B8();
                 }

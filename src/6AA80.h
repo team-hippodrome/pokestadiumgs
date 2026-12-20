@@ -210,7 +210,7 @@ s32 func_8006AC70(void);
 s32 func_8006AC90(void);
 s32 BattleSetup_SetBattleCount(s32 value);
 s32 func_8006ACF0(void);
-s32 BattleSetup_GetStage(u16 code, s32 kind, s32 level);
+s32 BattleSetup_GetStageForRoom(u16 code, s32 kind, s32 level);
 s32 BattleSetup_SetStage(s32 value);
 s32 func_8006AEB4(void);
 s32 func_8006AED4(s32 arg0, void *arg1);

@@ -345,20 +345,20 @@ void WidgetTexture_SetWeightedColors(void *arg0, f32 weight) {
     gDPSetEnvColor(D_800D0510++, style[0], style[1], style[2], (f32)style[3] * weight);
 }
 
-extern void Font_SetPrimColor(s32, s32, s32, s32, s32);
+extern void Font_SetPrimColorMode(s32, s32, s32, s32, s32);
 extern void func_81802208(s32, f32);
 extern void func_81802308(s32);
 void func_81802690(u8 *arg0, f32 arg1) {
     func_81802208((s32)arg0, arg1);
     func_81802308((s32)arg0);
     Font_SetEnvColor(0, arg0[0], arg0[1], arg0[2], (s32)((f32)arg0[3] * arg1));
-    Font_SetPrimColor(0, arg0[4], arg0[5], arg0[6], (s32)((f32)arg0[7] * arg1));
+    Font_SetPrimColorMode(0, arg0[4], arg0[5], arg0[6], (s32)((f32)arg0[7] * arg1));
 }
 
 /* mkdraft:func_81802754 begin */
 extern void func_81802208(s32, f32);
 extern void func_81802308(s32);
-extern void Font_SetPrimColor(s32, s32, s32, s32, s32);
+extern void Font_SetPrimColorMode(s32, s32, s32, s32, s32);
 
 // Blend eight bytes of arg0 and arg1 using the weight from func_818014A8, then
 // pass the result in two runs of four to the color writers, alpha scaled by arg2.
@@ -388,7 +388,7 @@ void func_81802754(void *arg0, void *arg1, f32 arg2) {
         dst[3] = (u8)((f32)src0[3] * scale + (f32)src1[3] * weight);
     }
     Font_SetEnvColor(0, dest[0], dest[1], dest[2], (s32)((f32)dest[3] * arg2));
-    Font_SetPrimColor(0, dest[4], dest[5], dest[6], (s32)((f32)dest[7] * arg2));
+    Font_SetPrimColorMode(0, dest[4], dest[5], dest[6], (s32)((f32)dest[7] * arg2));
 }
 /* mkdraft:func_81802754 end */
 

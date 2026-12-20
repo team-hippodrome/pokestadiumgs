@@ -492,13 +492,13 @@ s32 BattleSetup_SetBattleCount(s32 value) { s32 result = 0; if (D_8009DF70 != 0)
 
 s32 func_8006ACF0(void) { s32 result = 0; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->unk_16; return result; }
 
-/* mkdraft:BattleSetup_GetStage begin */
+/* mkdraft:BattleSetup_GetStageForRoom begin */
 
 
 /* Returns the battle stage for mode code arg0 and room arg1 (castle gyms, Elite Four, Kanto leaders, Red; cups 23-26;
  * Academy 27, Free Battle 28, Rival 29). Castle room 14 picks the Elite Four member's stage by arg2.
  * Called by the mode drivers and func_826028E0 (//@src/fragments/battle_prep/fragment20_128B10.c). */
-s32 BattleSetup_GetStage(u16 code, s32 kind, s32 level) {
+s32 BattleSetup_GetStageForRoom(u16 code, s32 kind, s32 level) {
     s32 result = -1;
     // FAKE: `code` is already u16, so this mask is an arithmetic nop; it keeps a
     // zero-extended copy of `code` alive in a second register for the default
@@ -607,9 +607,9 @@ s32 BattleSetup_GetStage(u16 code, s32 kind, s32 level) {
     }
     return result;
 }
-/* mkdraft:BattleSetup_GetStage end */
+/* mkdraft:BattleSetup_GetStageForRoom end */
 
-/* Stores stage arg0 (BattleSetup_GetStage numbering) at offset 0x14 of the battle setup. Called by the mode drivers. */
+/* Stores stage arg0 (BattleSetup_GetStageForRoom numbering) at offset 0x14 of the battle setup. Called by the mode drivers. */
 s32 BattleSetup_SetStage(s32 value) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_8009DF70 *)D_8009DF70)->unk_14 = value; result = 1; } return result; }
 
 s32 func_8006AEB4(void) { s32 result = -1; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->unk_14; return result; }

@@ -220,7 +220,7 @@ s32 func_80046E64(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a) {
  * Sets the line advance in pixels (state+0x79) that func_80048E30 adds to y at each newline and Font_DrawFormattedV adds between wrapped lines; reset value is 0x28 in func_800498C4.
  * Called by Font_TagLineHeight (//@src/47580.c), func_8004989C (//@src/47580.c).
  */
-void Font_SetLineHeight(u8 *arg0, s32 arg1) {
+void Font_StateSetLineHeight(u8 *arg0, s32 arg1) {
     arg0[0x79] = (u8)arg1;
 }
 
@@ -886,22 +886,22 @@ void func_8004803C(u8 *state, u8 *input, s32 *x, s32 y, s32 append) {
 }
 
 /**
- * LINE text tag handler: reads one integer and stores it as the line height via Font_SetLineHeight. Dispatched as tag 4 by func_80048390.
+ * LINE text tag handler: reads one integer and stores it as the line height via Font_StateSetLineHeight. Dispatched as tag 4 by func_80048390.
  * Called by func_80048390 (//@src/47580.c).
  */
-void Font_TagLineHeight(u8 *arg0, u8 *arg1) { u8 temp[0x20]; Font_NextTagToken(temp, arg1); Font_SetLineHeight(arg0, Font_ParseTagInt(temp)); }
+void Font_TagLineHeight(u8 *arg0, u8 *arg1) { u8 temp[0x20]; Font_NextTagToken(temp, arg1); Font_StateSetLineHeight(arg0, Font_ParseTagInt(temp)); }
 
 /**
  * Stores the extra pixels added after each glyph (state+0x78, added to x in func_80048830) and returns 1; forced to 0 when func_8003514C() is nonzero.
  * Called by Font_TagLetterSpacing (//@src/47580.c), func_80049668 (//@src/47580.c).
  */
-s32 Font_SetLetterSpacing(u8 *arg0, s32 value) { if (func_8003514C() != 0) value = 0; arg0[0x78] = value; return 1; }
+s32 Font_StateSetLetterSpacing(u8 *arg0, s32 value) { if (func_8003514C() != 0) value = 0; arg0[0x78] = value; return 1; }
 
 /**
- * DIST text tag handler: reads one integer and applies it as the letter spacing via Font_SetLetterSpacing. Dispatched as tag 6 by func_80048390.
+ * DIST text tag handler: reads one integer and applies it as the letter spacing via Font_StateSetLetterSpacing. Dispatched as tag 6 by func_80048390.
  * Called by func_80048390 (//@src/47580.c).
  */
-s32 Font_TagLetterSpacing(u8 *arg0, u8 *arg1) { u8 temp[0x20]; Font_NextTagToken(temp, arg1); return Font_SetLetterSpacing(arg0, Font_ParseTagInt(temp)); }
+s32 Font_TagLetterSpacing(u8 *arg0, u8 *arg1) { u8 temp[0x20]; Font_NextTagToken(temp, arg1); return Font_StateSetLetterSpacing(arg0, Font_ParseTagInt(temp)); }
 
 void func_80048234(u8 *text) {
     u8 buffer[0x20];
@@ -1443,7 +1443,7 @@ void func_80049628(s32 arg0, s32 arg1, s32 arg2) {
     func_80048830(D_80126F50, arg0, arg1, arg2, 1);
 }
 
-s32 func_80049668(s32 value) { s32 result=0; if (D_80126F50 != NULL) result=Font_SetLetterSpacing(D_80126F50,value); return result; }
+s32 func_80049668(s32 value) { s32 result=0; if (D_80126F50 != NULL) result=Font_StateSetLetterSpacing(D_80126F50,value); return result; }
 
 extern s32 func_80049668(s32);
 void func_800496A4(s32 a0, s32 a1) { Font_SelectFont(0, a0); func_80049668(a1); }
@@ -1471,23 +1471,23 @@ void Font_SetEnvColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 extern u8 *D_80126F50; void func_800497C0(void) { func_80046C18(D_80126F50); }
 
-extern void Font_SetPrimColor(s32, s32, s32, s32, s32);
+extern void Font_SetPrimColorMode(s32, s32, s32, s32, s32);
 void func_800497E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    Font_SetPrimColor(0, arg0, arg1, arg2, arg3);
+    Font_SetPrimColorMode(0, arg0, arg1, arg2, arg3);
 }
 
 /**
  * Public wrapper: sets the primitive color on the active font state via func_80046E64 (mode, r, g, b, a). func_800497E4 passes mode 0.
  * Called by 4 functions: func_800497E4 in //@src/47580.c; func_81802690, func_81802754 in //@src/fragments/menu_ui_support/; func_82E00E5C in //@src/fragments/credits/.
  */
-void Font_SetPrimColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void Font_SetPrimColorMode(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     func_80046E64(D_80126F50, arg0, arg1, arg2, arg3, arg4);
 }
 
 extern u8 *D_80126F50; void func_80049878(void) { func_80046DD4(D_80126F50); }
 
 void func_8004989C(s32 arg0) {
-    Font_SetLineHeight(D_80126F50, arg0);
+    Font_StateSetLineHeight(D_80126F50, arg0);
 }
 
 void func_800498C4(void) {

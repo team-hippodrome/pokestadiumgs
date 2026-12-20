@@ -49,7 +49,7 @@ void func_80069370(void) {
                 BattleSetup_SetTrainerIndex(context->unk_2C->unk_88);
                 BattleSetup_SetBattleCount(context->unk_2C->unk_8A);
                 fragment_b = BattleSetup_GetModeCode() & 0xFFFF;
-                BattleSetup_SetStage(BattleSetup_GetStage((u16)fragment_b, func_8006A424(), func_8006AC70()));
+                BattleSetup_SetStage(BattleSetup_GetStageForRoom((u16)fragment_b, func_8006A424(), func_8006AC70()));
                 func_8006B0B8();
                 state = 5;
             }
