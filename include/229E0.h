@@ -740,7 +740,7 @@ void GbAudio_CmdForceStereoPanning(u8 arg0, u8 arg1) ;
 void GbAudio_CmdVolume(u8 arg0, s32 arg1) ;
 
 extern u16 D_800D2B9A;
-void GbAudio_CmdAddTempoDelta(u8 arg0, s32 arg1) ;
+void GbAudio_CmdTempoRelative(u8 arg0, s32 arg1) ;
 
 void GbAudio_CmdSfxPriorityOn(s32 arg0, s32 arg1) ;
 
@@ -757,12 +757,12 @@ void GbAudio_SetNoteDuration(u8 arg0, u8 arg1)
 
 void GbAudio_SetGroupTempo(u8 arg0, u16 arg1) ;
 
-extern void GbAudio_ResetChannelPanning(u8);
+extern void GbAudio_SetLRTracks(u8);
 void GbAudio_StartChannel(u8 arg0) ;
 
 extern u8 D_800D2B9C[];
 extern u8 * func_80034DA0(void);
-void GbAudio_ResetChannelPanning(u8 arg0) ;
+void GbAudio_SetLRTracks(u8 arg0) ;
 
 void GbAudio_SetMusicIdAndPause(u16 arg0) ;
 

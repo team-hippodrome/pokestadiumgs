@@ -454,8 +454,12 @@ loop:
 /* mkdraft:Announcer_QueueLineFromTieredPool end */
 
 /**
- * Tests and sets bit (arg0 - 1) of the 256-bit bitmap D_800D2660: returns 1 if the bit was already set, otherwise sets it and returns 0. The battle audio handler passes the move id (arg1) and plays a different sound (case 14 vs 4 or 5) depending on whether the move was used before; Audio_ResetQueueAndBitmap clears the bitmap.
+ * Tests and sets bit (arg0 - 1) of the 256-bit bitmap D_800D2660: returns 1 if the bit was already set, otherwise sets
+ * it and returns 0. The battle audio handler passes the move id (arg1) and plays a different sound (case 14 vs 4 or 5)
+ * depending on whether the move was used before; Audio_ResetQueueAndBitmap clears the bitmap.
  * Called by Announcer_CommentOnHpChange (//@src/290C0.c).
+ * The id is the move: the caller's caller switches on it with 0xAE, 0x2E and 0x12, which are CURSE, ROAR and WHIRLWIND
+ * in pret pokecrystal constants/move_constants.asm.
  */
 s32 Audio_TestAndSetMoveUsed(u32 arg0)
 {
@@ -3353,8 +3357,11 @@ void Audio_QueueCommand(s32 arg0) {
 }
 
 /**
- * Queues a delay of the given length in the battle audio command queue: enqueues 0x10000000 | frames, which Audio_UpdateCommandQueue loads into the wait counter D_80091A30 before it plays the next entry.
- * Called by 8 functions: Announcer_CommentOnSituation, Announcer_UpdateBattleState, Announcer_PlayBattleOpening (+5 more) in //@src/290C0.c.
+ * Queues a delay of the given length in the battle audio command queue: enqueues 0x10000000 | frames, which
+ * Audio_UpdateCommandQueue loads into the wait counter D_80091A30 before it plays the next entry.
+ * Called by 8 functions: Announcer_CommentOnSituation, Announcer_UpdateBattleState, Announcer_PlayBattleOpening (+5
+ * more) in //@src/290C0.c.
+ * Seen at runtime in a battle, called from Announcer_CommentOnSituation with 15 and 600.
  */
 void Audio_QueueDelay(u16 a) {
     Audio_QueueCommand(a | 0x10000000);

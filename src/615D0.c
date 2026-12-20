@@ -47,8 +47,11 @@ void GbData_WriteU24BE(u8 *arg0, s32 arg1) {
 }
 
 /**
- * Decodes one Game Boy text byte with the current language table (D_80097680, selected by GbText_SelectDefaultCharTable). GbText_DecodeCharForMode takes an explicit mode instead.
+ * Decodes one Game Boy text byte with the current language table (D_80097680, selected by
+ * GbText_SelectDefaultCharTable). GbText_DecodeCharForMode takes an explicit mode instead.
  * Called by func_8F900284 (//@src/fragments/debug_gb_sram_editor/fragment78_code.c).
+ * In pj64 RAM, D_80097680 points to the US table at 0x80097380, which maps 0x80-0xBF to "A".."Z", "():;[]", "a".."z"
+ * and 0xF6-0xFF to "0".."9", the pret pokecrystal charmap.
  */
 u8 GbText_DecodeChar(u8 arg0) { extern u8 *D_80097680; return D_80097680[arg0]; }
 
@@ -111,8 +114,12 @@ s32 GbText_EncodeCharForMode(u8 value, s32 mode) {
 }
 
 /**
- * Decodes a Game Boy string (terminated by 0x50) to the N64 character set through the current language table D_80097680, writing a NUL-terminated string. Returns dest.
- * Called by 8 functions: Save_GetEntryTrainerName, Save_GetBoxName, func_80053A50 (+2 more) in //@src/517E0.c; GbText_DecodeTrainerName, GbText_DecodeName, GbText_DecodeName8 in //@src/615D0.c.
+ * Decodes a Game Boy string (terminated by 0x50) to the N64 character set through the current language table
+ * D_80097680, writing a NUL-terminated string. Returns dest.
+ * Called by 8 functions: Save_GetEntryTrainerName, Save_GetBoxName, func_80053A50 (+2 more) in //@src/517E0.c;
+ * GbText_DecodeTrainerName, GbText_DecodeName, GbText_DecodeName8 in //@src/615D0.c.
+ * 0x50 is the "@" string terminator of the pret charmap. In pj64 RAM, D_80097680 points to the US table at 0x80097380,
+ * which maps 0x80-0xBF to "A".."Z", "():;[]", "a".."z" and 0xF6-0xFF to "0".."9", the pret pokecrystal charmap.
  */
 s8 *GbText_DecodeString(s8 *arg0, u8 *arg1) {
     s8 *result;
@@ -223,6 +230,7 @@ u8 *GbText_EncodeName(void *arg0, void *arg1) {
 /**
  * Copies an 8-byte Game Boy text field, appends the 0x50 terminator and decodes it with GbText_DecodeString.
  * Called by GbSave_GetBoxName (//@src/585D0.c).
+ * pret pokecrystal box names are BOX_NAME_LENGTH 9 bytes, 8 characters plus the terminator.
  */
 void GbText_DecodeName8(void *arg0, void *arg1) {
     u8 sp1C[9];
@@ -242,20 +250,29 @@ void GbText_EncodeBoxName(void *arg0, void *arg1) {
 extern s8 *HAL_Strcpy(s8 *, s8 *); char *func_80060F68(char *arg0, char *arg1) { return (char *)HAL_Strcpy((s8 *)arg0, (s8 *)arg1); }
 
 /**
- * Returns 70, the starting friendship GbMon_UnpackGen1Box stores in unk_1C when converting a Game Boy Gen 1 Pokemon (unk_1C is written to offset 0x1B, the friendship byte, by GbMon_PackGen2Box).
+ * Returns 70, the starting friendship GbMon_UnpackGen1Box stores in unk_1C when converting a Game Boy Gen 1 Pokemon
+ * (unk_1C is written to offset 0x1B, the friendship byte, by GbMon_PackGen2Box).
  * Called by GbMon_UnpackGen1Box (//@src/615D0.c).
+ * Same as pret pokecrystal's Time Capsule conversion (engine/link/link.asm), which gives Gen 1 Pokemon BASE_HAPPINESS,
+ * 70.
  */
 s32 GbData_GetDefaultFriendship(void) { return 0x46; }
 
 /**
- * Returns 0, the Pokerus byte GbMon_UnpackGen1Box stores in unk_20 when converting a Gen 1 Pokemon (unk_20 is written to offset 0x1C, the Pokerus byte, by GbMon_PackGen2Box).
+ * Returns 0, the Pokerus byte GbMon_UnpackGen1Box stores in unk_20 when converting a Gen 1 Pokemon (unk_20 is written
+ * to offset 0x1C, the Pokerus byte, by GbMon_PackGen2Box).
  * Called by GbMon_UnpackGen1Box (//@src/615D0.c).
+ * Same as pret pokecrystal's Time Capsule conversion (engine/link/link.asm), which clears PokerusStatus.
  */
 s32 GbData_GetDefaultPokerus(void) { return 0; }
 
 /**
- * Converts the Gen 1 box struct's byte 7 (catch rate) to a held item id by looking it up in the pair table D_80097684 (0 stays 0, unlisted values pass through). Used by GbMon_UnpackGen1Box.
+ * Converts the Gen 1 box struct's byte 7 (catch rate) to a held item id by looking it up in the pair table D_80097684
+ * (0 stays 0, unlisted values pass through). Used by GbMon_UnpackGen1Box.
  * Called by GbMon_UnpackGen1Box (//@src/615D0.c).
+ * D_80097684 in pj64 RAM is exactly pret pokecrystal TimeCapsule_CatchRateItems (data/items/catch_rate_items.asm):
+ * 0x19 gives LEFTOVERS, 0x2D BITTER_BERRY, 0x32 GOLD_BERRY, and nine values give BERRY. pret
+ * TimeCapsule_ReplaceTeruSama passes unlisted values through the same way.
  */
 u8 GbData_ConvertCatchRateToItem(u8 arg0) {
     u8 *entry;
@@ -345,9 +362,12 @@ void GbMon_UnpackGen2Box(unk_func_80060FF8 *arg0, u8 *arg1) {
 }
 
 /**
- * Unpacks a 0x3C-byte save Pokemon record (Game Boy box struct fields plus nickname at 0x24 and OT name at 0x30) into the in-memory Pokemon: copies the first 0x24 bytes and the raw OT name (to +0x4C), and decodes the nickname to +0x34 and OT name to +0x40.
+ * Unpacks a 0x3C-byte save Pokemon record (Game Boy box struct fields plus nickname at 0x24 and OT name at 0x30) into
+ * the in-memory Pokemon: copies the first 0x24 bytes and the raw OT name (to +0x4C), and decodes the nickname to +0x34
+ * and OT name to +0x40.
  * Inverse of Pokemon_PackSaveRecord (via func_80051864).
  * Called by func_80051830 (//@src/517E0.c).
+ * Reached from Deck_ReadSaveEntry through func_80051830. Not seen at runtime itself.
  */
 void Pokemon_UnpackSaveRecord(u8 *arg0, u8 *arg1) {
     _bcopy(arg1, arg0, 0x24);
@@ -430,8 +450,11 @@ void GbMon_PackGen2Box(u8 *arg0, unk_func_80060FF8 *arg1) {
 }
 
 /**
- * Packs an in-memory Pokemon into a 0x3C-byte save record: copies the first 0x24 bytes and the raw OT name (from +0x4C), and encodes the nickname at +0x34 to Game Boy text with GbText_EncodeName. Inverse of Pokemon_UnpackSaveRecord.
+ * Packs an in-memory Pokemon into a 0x3C-byte save record: copies the first 0x24 bytes and the raw OT name (from
+ * +0x4C), and encodes the nickname at +0x34 to Game Boy text with GbText_EncodeName. Inverse of
+ * Pokemon_UnpackSaveRecord.
  * Called by func_80051864 (//@src/517E0.c), whose argument order is swapped.
+ * Seen at runtime called from func_80051864 on the save write path.
  */
 void Pokemon_PackSaveRecord(void *arg0, void *arg1) {
     _bcopy(arg1, arg0, 0x24);
@@ -452,8 +475,12 @@ void GbMon_PackGen1Party(u8 *arg0, unk_func_80060FF8 *arg1) {
 }
 
 /**
- * Writes an in-memory Pokemon as a Game Boy Gen 2 party struct (0x30 bytes): the 0x20-byte box fields via GbMon_PackGen2Box, status at 0x20, then current HP at 0x22 (0 when unk_1E bit 0 is set) and max HP, Attack, Defense, Speed, Sp. Atk and Sp. Def at 0x24-0x2E. Reverse of GbMon_UnpackGen2Party.
+ * Writes an in-memory Pokemon as a Game Boy Gen 2 party struct (0x30 bytes): the 0x20-byte box fields via
+ * GbMon_PackGen2Box, status at 0x20, then current HP at 0x22 (0 when unk_1E bit 0 is set) and max HP, Attack, Defense,
+ * Speed, Sp. Atk and Sp. Def at 0x24-0x2E. Reverse of GbMon_UnpackGen2Party.
  * Called by GbSave_WriteGsPartyPokemon (//@src/585D0.c), GbSave_WriteCrystalPartyPokemon (//@src/585D0.c).
+ * Same layout as pret pokecrystal party_struct (macros/ram.asm): status at 0x20, HP at 0x22, then max HP and the five
+ * stats.
  */
 void GbData_WriteGen2PartyMon(u8 *arg0, unk_func_80060FF8 *arg1) {
     GbMon_PackGen2Box(arg0, arg1);
@@ -654,13 +681,17 @@ extern u8 D_800976A0[]; u8 func_80061FD0(s32 index) { return D_800976A0[index]; 
 s32 Species_ToInternalIndex(s32 index) { if (index <= 0 || index >= 0x98) return 0; return D_800976D7[index]; }
 
 /**
- * Converts a Gen 1 internal species index (1..0xBE) to the species id through table D_8009776F; anything else gives 0xFC. Inverse of Species_ToInternalIndex.
+ * Converts a Gen 1 internal species index (1..0xBE) to the species id through table D_8009776F; anything else gives
+ * 0xFC. Inverse of Species_ToInternalIndex.
  * Called by GbSave_MarkSpeciesInBitmap (//@src/585D0.c), GbMon_UnpackGen1Box (//@src/615D0.c).
+ * D_8009776F in pj64 RAM equals pret pokecrystal Pokered_MonIndices (data/pokemon/gen1_order.asm) for all 151 Gen 1
+ * species; the 39 unused (MissingNo) indices give 152.
  */
 s32 Species_FromInternalIndex(s32 index) { if (index <= 0 || index >= 0xBF) return 0xFC; return D_8009776F[index]; }
 
 /**
- * Returns the species id unchanged if it is 1..0xFB, otherwise 0xFC (invalid). Used by GbMon_UnpackGen2Box when reading Gen 2 box structs.
+ * Returns the species id unchanged if it is 1..0xFB, otherwise 0xFC (invalid). Used by GbMon_UnpackGen2Box when
+ * reading Gen 2 box structs.
  * Called by GbMon_UnpackGen2Box (//@src/615D0.c).
  */
 s32 GbData_ValidateSpeciesId(s32 value) { if (value > 0 && value < 0xFC) return value; return 0xFC; }
@@ -762,8 +793,12 @@ extern void Util_Free(void *);
 s32 Deck_Close(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)) { Save_CommitTypedRecord(arg0[1], arg0[3]); result = 1; } Util_Free(arg0); return result; }
 
 /**
- * Sets the deck cursor to the given offset if it is within the record size (S1_DeckHandle fields recordSize and cursor); returns 1 on success. Named Deck_SetCursor in the Stadium 1 decomp.
- * Called by func_8130785C (//@src/fragments/team_entry/fragment14_FF070.c), func_87F0F234 (//@src/fragments/minigame_shared_library/fragment64_3312D0.c).
+ * Sets the deck cursor to the given offset if it is within the record size (S1_DeckHandle fields recordSize and
+ * cursor); returns 1 on success. Named Deck_SetCursor in the Stadium 1 decomp.
+ * Called by func_8130785C (//@src/fragments/team_entry/fragment14_FF070.c), func_87F0F234
+ * (//@src/fragments/minigame_shared_library/fragment64_3312D0.c).
+ * Stadium 2 use: team_entry's func_8130785C calls it with an entry index and then Deck_ReadEntries, which reads the
+ * entry at the cursor, so the cursor is the next entry index rather than a byte offset.
  */
 s32 Deck_SetCursor(S1_DeckHandle *arg0, s32 arg1) { s32 result = 0; if (arg0->recordSize >= arg1) { arg0->cursor = arg1; result = 1; } return result; }
 
@@ -872,8 +907,11 @@ void GbMail_ImportRecord(u8 *dest, u8 *src) {
 }
 
 /**
- * Writes a mail record (0x2F bytes in the Game Boy save: message 0x21, author name 8 at 0x21, 2-byte nationality code at 0x29, author id at 0x2B, species at 0x2D, mail type at 0x2E) from the in-memory form; inverse of GbMail_ImportRecord.
+ * Writes a mail record (0x2F bytes in the Game Boy save: message 0x21, author name 8 at 0x21, 2-byte nationality code
+ * at 0x29, author id at 0x2B, species at 0x2D, mail type at 0x2E) from the in-memory form; inverse of
+ * GbMail_ImportRecord.
  * Called by GbSave_WriteMailboxBackupEntry (//@src/585D0.c), GbSave_WritePartyMailBackupEntry (//@src/585D0.c).
+ * Same layout as pret pokecrystal mailmsg (macros/ram.asm).
  */
 void GbMail_ExportRecord(s32 arg0, s32 arg1) {
     s32 pad_frame[2];
@@ -1020,8 +1058,13 @@ s32 func_80062C18(s32 arg0) { return 1; }
 s32 GbMail_IsMessageValid(s32 arg0) { return 1; }
 
 /**
- * Writes the two-byte mail nationality code at +0x42 for the game's language (Game_GetLanguageMode: 1 = 0x84 0x84, 2 = 0x84 0x85, 3 = 0x84 0x86, 4 = 0x84 0x88, 5 = 0x84 0x92). The same table is read back by GbMail_ImportRecord to pick the language.
+ * Writes the two-byte mail nationality code at +0x42 for the game's language (Game_GetLanguageMode: 1 = 0x84 0x84, 2 =
+ * 0x84 0x85, 3 = 0x84 0x86, 4 = 0x84 0x88, 5 = 0x84 0x92). The same table is read back by GbMail_ImportRecord to pick
+ * the language.
  * Called by func_88220BDC (//@src/fragments/lab_pc/fragment31_193D50.c).
+ * In the pret charmap these are "EE", "EF", "EG", "EI" and "ES", which pret pokecrystal ParseMailLanguage
+ * (engine/pokemon/european_mail.asm) reads from the mail Nationality field as English, French, German, Italian and
+ * Spanish.
  */
 void GbMail_SetNationalityForLanguage(u8 *arg0) {
     s32 temp_v0 = Game_GetLanguageMode();

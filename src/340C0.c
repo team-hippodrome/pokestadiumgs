@@ -166,9 +166,10 @@ void func_800339E4(void) {
 }
 
 /**
- * Applies a channel's per-tick effects: duty pattern rotation (flags_04 bit 0x04, GbAudio_RotateDutyPattern),
- * pitch offset add (bit 0x10, GbAudio_ApplyPitchOffset) and vibrato (bit 0x01, GbAudio_ApplyVibrato).
- * Called per channel by GbAudio_UpdateChannels (//@src/33A40.c), the per-tick GB sound driver update.
+ * Per-tick channel effects: duty-cycle loop (record byte 4 bit 0x04, GbAudio_RotateDutyPattern), pitch offset (bit
+ * 0x10, GbAudio_ApplyPitchOffset) and vibrato (bit 0x01, GbAudio_ApplyVibrato).
+ * Counterpart of pret pokecrystal HandleTrackVibrato (audio/engine.asm), which tests SOUND_DUTY_LOOP,
+ * SOUND_PITCH_OFFSET and SOUND_VIBRATO in this order. Called per channel by GbAudio_UpdateChannels (//@src/33A40.c).
  */
 void GbAudio_UpdateChannelEffects(u8 arg0) { if ((s32)(&D_800D2B78 + arg0 * 0x3C)[4] & 4) { GbAudio_RotateDutyPattern(arg0); } if ((s32)(&D_800D2B78 + arg0 * 0x3C)[4] & 0x10) { GbAudio_ApplyPitchOffset(arg0); } if ((s32)(&D_800D2B78 + arg0 * 0x3C)[4] & 1) { GbAudio_ApplyVibrato(arg0); } }
 
@@ -368,8 +369,11 @@ void GbAudio_DispatchCommand(u8 a, u8 b) {
 void func_80033F14(s32 arg0, s32 arg1) {}
 
 /**
- * Stream command 0xFF (return from call): clears the in-call flag (flags_03 bit 0x02) and restores the read pointer (unk_08) from the saved return pointer (unk_0C).
- * Dispatched as slot 0xFF of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by GbAudio_DispatchCommand from GbAudio_ProcessChannelStream.
+ * GB sound-driver stream command 0xFF, pret Music_Ret: clears the channel's subroutine flag (flags_03 bit 0x02) and
+ * resumes the stream at the saved return address unk_0C. (Slot 0xFE, pret Music_Call, is the empty func_80033F5C
+ * here.)
+ * Slot 0xFF of the command table at 0x80092524 (GbAudio_DispatchCommand), whose entries match pret pokecrystal
+ * MusicCommands (audio/engine.asm) one for one.
  */
 void GbAudio_CmdReturn(u8 arg0, u8 arg1) {
     GbAudioStreamRecord *entry;
@@ -392,8 +396,11 @@ void func_80033F5C(s32 arg0, s32 arg1) {}
 void func_80033F68(s32 arg0, s32 arg1) {}
 
 /**
- * Stream command 0xFD (loop): reads a repeat count, then on each pass rewinds the read pointer by a byte offset read from the stream until the count (unk_20) runs out.
- * Dispatched as slot 0xFD of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by GbAudio_DispatchCommand from GbAudio_ProcessChannelStream.
+ * GB sound-driver stream command 0xFD, pret Music_Loop: reads a loop count (0 = loop forever) and a backward offset;
+ * while the count (unk_20, active flag flags_03 bit 0x04) is nonzero it jumps back, then falls through past the offset
+ * byte.
+ * Slot 0xFD of the command table at 0x80092524 (GbAudio_DispatchCommand), whose entries match pret pokecrystal
+ * MusicCommands (audio/engine.asm) one for one.
  */
 void GbAudio_CmdLoop(u8 channel, u8 arg1) {
     GbAudioStreamRecord *entry;
@@ -511,9 +518,11 @@ void func_80034238(unsigned char arg0, s32 arg1)
 }
 
 /**
- * Stream command 0xDE (duty cycle pattern): sets flags_04 bit 0x04, stores the byte rotated right by 2 at record offset 0x25 and its top two bits as the current duty (unk_16).
- * The pattern is rotated each note by GbAudio_RotateDutyPattern via GbAudio_UpdateChannelEffects.
- * Dispatched as slot 0xDE of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by GbAudio_DispatchCommand from GbAudio_ProcessChannelStream.
+ * GB sound-driver stream command 0xDE, pret Music_DutyCyclePattern: sets the duty-loop flag (record byte 4 bit 0x04),
+ * stores the pattern byte (+0x25) that GbAudio_RotateDutyPattern rotates each tick, and sets the current duty (+0x16)
+ * to its top two bits.
+ * Slot 0xDE of the command table at 0x80092524 (GbAudio_DispatchCommand), whose entries match pret pokecrystal
+ * MusicCommands (audio/engine.asm) one for one.
  */
 void GbAudio_CmdDutyCyclePattern(u8 index, s32 unused) {
     u8 result;
@@ -536,8 +545,9 @@ void func_800342F4(char arg0, s32 arg1)
 }
 
 /**
- * Stream command 0xDF (toggle SFX): flips flags_03 bit 0x08, which makes GbAudio_ProcessChannelStream read packed note parameters (GbAudio_ReadChannelParameters).
- * Dispatched as slot 0xDF of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by GbAudio_DispatchCommand from GbAudio_ProcessChannelStream.
+ * GB sound-driver stream command 0xDF, pret Music_ToggleSFX: toggles flags_03 bit 0x08, the channel's SFX flag.
+ * Slot 0xDF of the command table at 0x80092524 (GbAudio_DispatchCommand), whose entries match pret pokecrystal
+ * MusicCommands (audio/engine.asm) one for one.
  */
 void GbAudio_CmdToggleSfx(u8 arg0, s32 arg1) {
     u8 *ptr;
@@ -581,8 +591,10 @@ void GbAudio_CmdSfxToggleNoise(u8 arg0, s32 arg1) {
 }
 
 /**
- * Stream command 0xD8 (note type): reads the note-length multiplier into record offset 0x36 (unk_36), then for non-noise channels also reads the volume envelope via GbAudio_CmdVolumeEnvelope.
- * Dispatched as slot 0xD8 of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by GbAudio_DispatchCommand from GbAudio_ProcessChannelStream.
+ * GB sound-driver stream command 0xD8, pret Music_NoteType: reads the note length (+0x36) and, except on the noise
+ * channel (channel & 3 == 3), the volume envelope via GbAudio_CmdVolumeEnvelope.
+ * Slot 0xD8 of the command table at 0x80092524 (GbAudio_DispatchCommand), whose entries match pret pokecrystal
+ * MusicCommands (audio/engine.asm) one for one.
  */
 void GbAudio_CmdNoteType(u8 arg0, u8 arg1) {
     s8 result = GbAudio_ReadStreamByte(arg0);
@@ -603,8 +615,10 @@ void GbAudio_CmdPitchSweep(u8 arg0, s32 arg1) {
 }
 
 /**
- * Stream command 0xDB (duty cycle): stores the next byte shifted left by 6 at record offset 0x16 (unk_16, NRx1 duty bits).
- * Dispatched as slot 0xDB of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by GbAudio_DispatchCommand from GbAudio_ProcessChannelStream.
+ * GB sound-driver stream command 0xDB, pret Music_DutyCycle: reads a duty value and stores it shifted into bits 6-7
+ * (+0x16).
+ * Slot 0xDB of the command table at 0x80092524 (GbAudio_DispatchCommand), whose entries match pret pokecrystal
+ * MusicCommands (audio/engine.asm) one for one.
  */
 void GbAudio_CmdDutyCycle(u8 arg0, s32 arg1)
 {
@@ -614,16 +628,20 @@ void GbAudio_CmdDutyCycle(u8 arg0, s32 arg1)
 }
 
 /**
- * Stream command 0xDC (volume envelope): stores the next stream byte at record offset 0x17 (unk_17, written to NRx2). Also called by GbAudio_CmdNoteType for non-noise channels.
- * Dispatched as slot 0xDC of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by GbAudio_DispatchCommand from GbAudio_ProcessChannelStream.
+ * GB sound-driver stream command 0xDC, pret Music_VolumeEnvelope: reads one byte into the channel's volume envelope
+ * (+0x17).
+ * Slot 0xDC of the command table at 0x80092524 (GbAudio_DispatchCommand), whose entries match pret pokecrystal
+ * MusicCommands (audio/engine.asm) one for one.
  */
 void GbAudio_CmdVolumeEnvelope(u8 arg0, s32 arg1) {
     *(&D_800D2B8F + (arg0 * 0x3C)) = GbAudio_ReadStreamByte(arg0);
 }
 
 /**
- * Stream command 0xDA (tempo): reads a big-endian 16-bit tempo and applies it to the channel group via GbAudio_SetGroupTempo.
- * Dispatched as slot 0xDA of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by GbAudio_DispatchCommand from GbAudio_ProcessChannelStream.
+ * GB sound-driver stream command 0xDA, pret Music_Tempo: reads a big-endian 16-bit tempo and applies it to the channel
+ * group with GbAudio_SetGroupTempo.
+ * Slot 0xDA of the command table at 0x80092524 (GbAudio_DispatchCommand), whose entries match pret pokecrystal
+ * MusicCommands (audio/engine.asm) one for one.
  */
 void GbAudio_CmdTempo(u8 arg0, s32 arg1) {
     struct { u8 pad[7]; u8 hi; } temp;
@@ -634,8 +652,10 @@ void GbAudio_CmdTempo(u8 arg0, s32 arg1) {
 }
 
 /**
- * Stream commands 0xD0-0xD7 (octave): stores the low 3 bits of the command byte as the channel octave (unk_1B).
- * Dispatched as slot 0xD0-0xD7 of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by GbAudio_DispatchCommand from GbAudio_ProcessChannelStream.
+ * GB sound-driver stream command 0xD0-0xD7, pret Music_Octave8 to Music_Octave1: stores command byte & 7 as the
+ * channel octave (unk_1B).
+ * Slot 0xD0-0xD7 of the command table at 0x80092524 (GbAudio_DispatchCommand), whose entries match pret pokecrystal
+ * MusicCommands (audio/engine.asm) one for one.
  */
 void GbAudio_CmdOctave(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
@@ -645,16 +665,20 @@ void GbAudio_CmdOctave(s32 arg0, s32 arg1) {
 }
 
 /**
- * Stream command 0xD9 (transpose): stores the next stream byte at record offset 0x1C (unk_1C); GbAudio_GetNoteFrequency splits it into an octave shift (high nibble) and semitone shift (low nibble) when computing the note period.
- * Dispatched as slot 0xD9 of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by GbAudio_DispatchCommand from GbAudio_ProcessChannelStream.
+ * GB sound-driver stream command 0xD9, pret Music_Transpose: reads one byte into the channel transposition (+0x1C).
+ * Slot 0xD9 of the command table at 0x80092524 (GbAudio_DispatchCommand), whose entries match pret pokecrystal
+ * MusicCommands (audio/engine.asm) one for one.
  */
 void GbAudio_CmdTranspose(u8 arg0, s32 arg1) {
     *(&D_800D2B94 + (arg0 * 0x3C)) = GbAudio_ReadStreamByte(arg0);
 }
 
 /**
- * Stream command 0xEF (stereo panning): applies the panning byte via GbAudio_CmdForceStereoPanning only when bit 0x20 of D_80092520 is set; otherwise consumes and discards the byte.
- * Dispatched as slot 0xEF of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by GbAudio_DispatchCommand from GbAudio_ProcessChannelStream.
+ * GB sound-driver stream command 0xEF, pret Music_StereoPanning: applies the panning byte with
+ * GbAudio_CmdForceStereoPanning only when D_80092520 bit 0x20 is set (pret wOptions bit STEREO = 5), else just
+ * consumes the byte.
+ * Slot 0xEF of the command table at 0x80092524 (GbAudio_DispatchCommand), whose entries match pret pokecrystal
+ * MusicCommands (audio/engine.asm) one for one.
  */
 void GbAudio_CmdStereoPanning(u8 arg0, u8 arg1) {
     if (D_80092520 & 0x20) {
@@ -665,12 +689,13 @@ void GbAudio_CmdStereoPanning(u8 arg0, u8 arg1) {
 }
 
 /**
- * Stream command 0xE4 (force stereo panning): resets the channel's NR51 mask with GbAudio_ResetChannelPanning, then ANDs it with the next stream byte (record offset 0x24).
- * Also called by GbAudio_CmdStereoPanning.
- * Dispatched as slot 0xE4 of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by GbAudio_DispatchCommand from GbAudio_ProcessChannelStream.
+ * GB sound-driver stream command 0xE4, pret Music_ForceStereoPanning: resets the channel's NR51 track bits
+ * (GbAudio_SetLRTracks) and ANDs the parameter byte into them (+0x24).
+ * Slot 0xE4 of the command table at 0x80092524 (GbAudio_DispatchCommand), whose entries match pret pokecrystal
+ * MusicCommands (audio/engine.asm) one for one.
  */
 void GbAudio_CmdForceStereoPanning(u8 arg0, u8 arg1) {
-    GbAudio_ResetChannelPanning(arg0);
+    GbAudio_SetLRTracks(arg0);
     (&D_800D2B78 + arg0 * 0x3C)[0x24] &= GbAudio_ReadStreamByte(arg0);
 }
 
@@ -682,10 +707,12 @@ void GbAudio_CmdVolume(u8 arg0, s32 arg1) {
 }
 
 /**
- * Stream command 0xE9: reads a signed byte, adds it to the channel group's current tempo (unk_22) and applies the sum via GbAudio_SetGroupTempo.
- * Dispatched as slot 0xE9 of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by GbAudio_DispatchCommand from GbAudio_ProcessChannelStream.
+ * GB sound-driver stream command 0xE9, pret Music_TempoRelative: adds a signed parameter byte to the current tempo
+ * (unk_22) and applies the result with GbAudio_SetGroupTempo.
+ * Slot 0xE9 of the command table at 0x80092524 (GbAudio_DispatchCommand), whose entries match pret pokecrystal
+ * MusicCommands (audio/engine.asm) one for one.
  */
-void GbAudio_CmdAddTempoDelta(u8 arg0, s32 arg1) {
+void GbAudio_CmdTempoRelative(u8 arg0, s32 arg1) {
     s32 result = GbAudio_ReadStreamByte(arg0);
     u16 value = result;
     if (result >= 0x80) value = result + 0xFF00;
@@ -694,16 +721,18 @@ void GbAudio_CmdAddTempoDelta(u8 arg0, s32 arg1) {
 }
 
 /**
- * Stream command 0xEC (SFX priority on): sets D_800D2B6A = 1. While it is set, GbAudio_UpdateChannels mutes music channels 0-3 whenever any SFX channel 4-7 is active.
- * Dispatched as slot 0xEC of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by GbAudio_DispatchCommand from GbAudio_ProcessChannelStream.
+ * GB sound-driver stream command 0xEC, pret Music_SFXPriorityOn: sets D_800D2B6A (pret wSFXPriority) to 1.
+ * Slot 0xEC of the command table at 0x80092524 (GbAudio_DispatchCommand), whose entries match pret pokecrystal
+ * MusicCommands (audio/engine.asm) one for one.
  */
 void GbAudio_CmdSfxPriorityOn(s32 arg0, s32 arg1) {
     D_800D2B6A = 1;
 }
 
 /**
- * Stream command 0xED (SFX priority off): clears D_800D2B6A.
- * Dispatched as slot 0xED of the stream-command table at 0x80092524 (D_800921E4[command], commands 0xD0-0xFF) by GbAudio_DispatchCommand from GbAudio_ProcessChannelStream.
+ * GB sound-driver stream command 0xED, pret Music_SFXPriorityOff: clears D_800D2B6A (pret wSFXPriority).
+ * Slot 0xED of the command table at 0x80092524 (GbAudio_DispatchCommand), whose entries match pret pokecrystal
+ * MusicCommands (audio/engine.asm) one for one.
  */
 void GbAudio_CmdSfxPriorityOff(s32 arg0, s32 arg1) {
     D_800D2B6A = 0;
@@ -772,8 +801,10 @@ void GbAudio_SetNoteDuration(u8 arg0, u8 arg1)
 }
 
 /**
- * Sets the tempo (unk_22) of every record in the same group as the channel (0-3 music, 4-7 SFX) and clears each note-timing accumulator (unk_1E).
- * Called by GbAudio_CmdTempo and GbAudio_CmdAddTempoDelta.
+ * Sets the tempo (unk_22) of all four channels in the caller's group (0-3 music, 4-7 SFX) and clears each one's note-
+ * duration modifier (unk_1E).
+ * Counterpart of pret pokecrystal SetGlobalTempo and Tempo (audio/engine.asm), which split on NUM_MUSIC_CHANS the same
+ * way. Called by GbAudio_CmdTempo and GbAudio_CmdTempoRelative.
  */
 void GbAudio_SetGroupTempo(u8 arg0, u16 arg1) {
     u32 first;
@@ -795,21 +826,23 @@ void GbAudio_SetGroupTempo(u8 arg0, u16 arg1) {
     }
 }
 
-/* Sets channel `arg0`'s left/right output mask (GbAudio_ResetChannelPanning) and turns the channel on (record byte 3
+/* Sets channel `arg0`'s left/right output mask (GbAudio_SetLRTracks) and turns the channel on (record byte 3
  * bit 0). Game Boy engine counterpart: StartChannel. Called per channel by GbAudio_StartSequence. */
 void GbAudio_StartChannel(u8 arg0) {
     GbAudioStreamRecord *temp_v0;
 
-    GbAudio_ResetChannelPanning(arg0);
+    GbAudio_SetLRTracks(arg0);
     temp_v0 = (GbAudioStreamRecord *)&D_800D2B78 + arg0;
     temp_v0->flags_03 = temp_v0->flags_03 | 1;
 }
 
 /**
- * Sets a channel's NR51 panning mask (record offset 0x24) from the 4-byte table selected by func_80034DA0 (D_800925E4/D_800925E8, 0x11 0x22 0x44 0x88), indexed by channel & 3.
- * Called by GbAudio_CmdForceStereoPanning and GbAudio_StartChannel.
+ * Sets the channel's NR51 left/right track bits (+0x24) from the 4-byte table GetLRTracks-equivalent func_80034DA0
+ * returns (D_800925E4 mono or D_800925E8 stereo by option bit 0x20; both 0x11 0x22 0x44 0x88), indexed by channel & 3.
+ * Counterpart of pret pokecrystal SetLRTracks / MonoTracks / StereoTracks (audio/engine.asm). Called by
+ * GbAudio_CmdForceStereoPanning and GbAudio_StartChannel.
  */
-void GbAudio_ResetChannelPanning(u8 arg0) {
+void GbAudio_SetLRTracks(u8 arg0) {
     u8 *table;
     u8 offset;
 
@@ -911,7 +944,8 @@ void GbAudio_QueueChannelReset(u16 address) {
 }
 
 /**
- * Returns the byte at the given stream pointer. Called by GbAudio_ReadStreamByte, the stream byte reader.
+ * Returns the byte at stream address arg0. Counterpart of pret pokecrystal _LoadMusicByte (home/audio.asm); called by
+ * GbAudio_ReadStreamByte, the GetMusicByte counterpart that then advances the channel's stream pointer.
  */
 u8 GbAudio_LoadStreamByte(const u8 *arg0) { return arg0[0]; }
 
@@ -950,7 +984,10 @@ void GbAudio_PlayPokemonCry(s32 arg0, s32 arg1)
 }
 
 /**
- * Sets D_800D2B49 (NR50 master volume shadow, written to 0xFF24 each tick by GbAudio_UpdateChannels) to 0x77, maximum volume on both sides. No caller in code or data found statically.
+ * Sets D_800D2B49, the NR50 master volume written to 0xFF24 each tick by GbAudio_UpdateChannels, to 0x77 (both sides
+ * at maximum).
+ * Counterpart of pret pokecrystal MaxVolume (home/audio.asm); the next two functions match LowVolume (0x33) and
+ * MinVolume (0) in the same order. No caller in code or data found statically, and none was hit in the runtime trace.
  */
 void GbAudio_SetMasterVolumeMax(void) { D_800D2B49 = 0x77; }
 
@@ -972,7 +1009,8 @@ void func_80034ED0(void) { D_800D2B59 = 4; }
 void func_80034EE0(void) { D_800D2B59 = 0x84; }
 
 /**
- * Runs the sound-driver tick (func_80034DF0) the given number of times. No caller in code or data found statically.
+ * Runs the sound-driver tick (func_80034DF0, which calls GbAudio_UpdateChannels) arg0 & 0xFF times. No caller in code
+ * or data found statically, and none was hit in the runtime trace.
  */
 void GbAudio_RunTicks(s32 arg0)
 {
