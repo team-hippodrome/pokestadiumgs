@@ -1500,7 +1500,7 @@ void func_8003F03C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) ;
 
 void ModelRenderer_AttachSecondaryDisplayObject(void *arg0) ;
 
-extern void func_8007074C(void *);
+extern void ModelRenderer_ResetModelState(void *);
 extern void func_8006D430(s32);
 void func_8003F114(S1_unk_D_86002F58_004_000 *node, s16 animation, s16 model, void *data) ;
 
