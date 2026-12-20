@@ -157,7 +157,7 @@ void GbSave_ReadAuxiliaryStatus(u8 port);
 void GbSave_LoadPortSave(s32 arg0);
 void GbTower_StartPortSession(s32 arg0);
 s32 GbSave_ScanAllPorts(void);
-void GbSave_SetGen1BoxesInitialized(s32 arg0);
+void GbSave_SetGen1HasChangedBoxes(s32 arg0);
 void GbSave_CommitMainSave(s32 arg0);
 s32 GbSave_CommitMailAndGiftBlock(s32 arg0);
 s32 GbSave_CommitBufferFlag8(s32 arg0);
