@@ -154,12 +154,12 @@ void Audio_ResetCategoryState(void) {
             AudioThread_QueueCmdS32(0x82010000U, 0);
             AudioThread_QueueCmdF32(0x41010000, 0.63f);
             D_80090B80 = 1;
-            func_80024D44();
+            Audio_ResetVoiceCues();
             AudioThread_QueueCmdS32(0x82032300U, 0);
             D_80090A50 = 35;
             break;
         case 30:
-            func_80024D44();
+            Audio_ResetVoiceCues();
             AudioThread_QueueCmdS32(0x82032300U, 0);
             D_80090A50 = 35;
             break;

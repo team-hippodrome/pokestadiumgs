@@ -27,7 +27,7 @@ void Audio_InitializeTaskState(void) {
     func_80021AC0(0, 0);
     func_80028140();
     func_80035020(2);
-    func_800248A0();
+    Audio_LoadVoiceCueTable();
     AudioThread_QueueCmdS32(0xE40000FF, Audio_RenderNextBuffer);
 }
 

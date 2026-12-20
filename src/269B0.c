@@ -53,9 +53,9 @@ s32 Audio_RenderNextBuffer(s32 arg0, s32 samples, s32 initialize, s32 arg3) {
     if ((s8)D_80090B8C == 0) { return 0; }
     buffer = D_800D1990[D_80090AC0];
     if (initialize == 1) {
-        func_80031A6C(32000, D_800D198C);
+        GbAudio_InitSynth(32000, D_800D198C);
     }
-    result = func_80031C84(buffer, samples);
+    result = GbAudio_RenderBuffer(buffer, samples);
     D_80090AC0++;
     D_80090AC0 %= 3;
     if ((s8)D_80090B8C == 0) { return 0; }
@@ -70,7 +70,7 @@ void Audio_InitializeBufferMemory(void *buffer) {
     D_800D1990[0] = (s16 *)((u8 *)D_800D198C + 0x2380);
     D_800D1990[1] = (s16 *)((u8 *)D_800D1990[0] + 0x2000);
     D_800D1990[2] = (s16 *)((u8 *)D_800D1990[1] + 0x2000);
-    func_80031A6C(32000, D_800D198C);
+    GbAudio_InitSynth(32000, D_800D198C);
     AudioThread_QueueCmdS32(0x82030300, 0);
     AudioThread_ScheduleProcessCmds();
     func_80025E7C();

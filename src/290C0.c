@@ -1176,9 +1176,9 @@ void Announcer_UpdateBattleState(s32 arg0) {
    D_800D26AE[0] = Party_CountLivingGroupMembers(D_800D1B78[0]);
    D_800D26AE[1] = Party_CountLivingGroupMembers(D_800D1B7C);
   }
-  if (((u8 *)D_800D1B70)[0x9C4] == 1) func_80023A3C(27,0,0);
-  else if (((u8 *)D_800D1B70)[0x9C4] == 3) func_80023A3C(28,0,0);
-  else func_80023A3C(0,0,0);
+  if (((u8 *)D_800D1B70)[0x9C4] == 1) Audio_PlayJingle(27,0,0);
+  else if (((u8 *)D_800D1B70)[0x9C4] == 3) Audio_PlayJingle(28,0,0);
+  else Audio_PlayJingle(0,0,0);
   Announcer_CommentOnSituation();
   D_800D2618[0] = D_800D1B88[0]->unk26;
   D_800D2618[1] = D_800D1B88[1]->unk26;
@@ -1218,7 +1218,7 @@ void Announcer_UpdateBattleState(s32 arg0) {
   D_80091AE8 = 0;
   D_80091AF0 = 0;
   D_80091AF4 = 0;
-  func_80024180(0,0);
+  Audio_EndJingle(0,0);
   Audio_ClearCommandQueue();
   if (D_80091A14 && !AudioThread_GetSamplePosUntilEnd(4,1,0)) {
    if (D_800D1B88[0]->unk26 && D_800D1B88[1]->unk26) {
@@ -1249,7 +1249,7 @@ void Announcer_UpdateBattleState(s32 arg0) {
   }
  }
 }
-void func_8002B1A0(void) { Announcer_Reset(); func_80024180(0, 0); }
+void func_8002B1A0(void) { Announcer_Reset(); Audio_EndJingle(0, 0); }
 
 /* mkdraft:func_8002B1CC begin */
 
@@ -1296,9 +1296,9 @@ void func_8002B1CC(void) {
 void Announcer_CommentOnBattleEnd(void) {
     D_80091A18 = 0;
     if (D_80090B94 != 19) {
-        func_80023A3C(70, 0, 0);
+        Audio_PlayJingle(70, 0, 0);
     }
-    func_80023A3C(3, 0, 0);
+    Audio_PlayJingle(3, 0, 0);
     if (D_80090B94 != 19) {
         func_80021ED8(38);
     }
@@ -1333,7 +1333,7 @@ void Announcer_CommentOnBattleEnd(void) {
 void func_8002B43C(void) {
     D_80091A18 = 0;
     Announcer_UpdateBattleState(0);
-    func_80023A3C(3, 0, 0);
+    Audio_PlayJingle(3, 0, 0);
     Audio_QueueCommand(0x2226);
 }
 
@@ -1665,7 +1665,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
         switch (gAudioQueuedState.event_queue[i]) {
         case 30:
             Audio_QueueCommand(8649);
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 31:
             D_800D2610[arg0] = (D_800D1B88[arg0])->unk26;
@@ -1691,7 +1691,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 35:
             func_80028CA8(D_80091F80);
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             D_80091A90 = 1;
             break;
         case 36:
@@ -1703,7 +1703,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
                 D_800D1B5E[arg0] = 3;
             }
             D_80091A4C = 1;
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 37:
             seen_event_37 = 1;
@@ -1729,7 +1729,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
                 }
             }
             if (D_800D1B80[arg0][23] == 0) {
-                func_80023A3C(2, 0, 0);
+                Audio_PlayJingle(2, 0, 0);
             }
             break;
         case 41:
@@ -1748,7 +1748,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             Audio_QueueCommand(8661);
             D_800D262E[0] = D_800D1B88[0]->unk00[1];
             D_800D262E[1] = D_800D1B88[1]->unk00[1];
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 46:
             Audio_QueueCommand(8735);
@@ -1764,7 +1764,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 51:
             func_80028CA8(D_80091F90);
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 53:
             func_80028CA8(D_80092028);
@@ -1784,7 +1784,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 57:
             Audio_QueueCommand(8666);
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 58:
             Audio_QueueCommand(8674);
@@ -1801,15 +1801,15 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 61:
             Audio_QueueCommand(8631);
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 62:
             func_80028CA8(D_80091DF4);
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 63:
             Audio_QueueCommand(8684);
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             D_800D1B6C[0] = 1;
             D_800D1B6C[1] = 1;
             break;
@@ -1846,7 +1846,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             continue;
         case 70:
             Audio_QueueCommand(8654);
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             D_800D2610[0] = D_800D1B88[0]->unk26;
             D_800D2610[1] = D_800D1B88[1]->unk26;
             break;
@@ -1922,7 +1922,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             Audio_QueueCommand(8571);
             D_800D26A2[arg0] = 0;
             D_80091AA4 = 0;
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             continue;
         case 78:
         case 79:
@@ -2046,7 +2046,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             D_80091AF0 = 1;
             D_80091ADC = 1;
             D_800D2610[arg0] = (D_800D1B88[arg0])->unk26;
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 93:
             Audio_QueueCommand(8629);
@@ -2105,7 +2105,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 104:
             Audio_QueueCommand(8648);
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             D_800D1B64[1] = D_800D1B64[0] = 0;
             for (j = 0; j < 7; j++) {
                 D_800D2620[0][j] = D_800D1B80[0][j + 30];
@@ -2121,7 +2121,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
                 D_800D1B60[arg0] = 3;
             }
             D_80091A4C = 1;
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 106:
             func_80028CA8(D_80091FB8);
@@ -2156,7 +2156,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 113:
             func_80028CA8(D_80091F64);
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 114:
             D_80091A8C = 1;
@@ -2193,7 +2193,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             Audio_QueueCommand(8571);
             D_800D26A2[arg0] = 0;
             D_80091AA4 = 0;
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 121:
             func_80028CA8(D_80091FF0);
@@ -2208,7 +2208,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
         case 124:
             D_800D1B6E[arg0] = 1;
             Audio_QueueCommand(8632);
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 125:
             if (1) {} // karodo
@@ -2241,7 +2241,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
         case 129:
             if (D_80091AAC == 248) {
                 Audio_QueueCommand(8705);
-                func_80023A3C(2, 0, 0);
+                Audio_PlayJingle(2, 0, 0);
                 D_80091AAC = 0;
             break;
             }
@@ -2251,7 +2251,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 131:
             Audio_QueueCommand(8707);
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             D_80091AD8 = 1;
             break;
         case 132:
@@ -2277,11 +2277,11 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 137:
             func_80028CA8(D_80092010);
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 138:
             Audio_QueueCommand(8672);
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             D_80091A90 = 1;
             break;
         case 139:
@@ -2440,7 +2440,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 157:
             Audio_QueueCommand(8712);
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 158:
             Audio_QueueCommand(8640);
@@ -2482,7 +2482,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
                 Audio_QueueCommand(8317);
                 D_80091AA0 = 1;
             }
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             D_800D1B66[arg0] = 1;
             break;
         case 168:
@@ -2509,7 +2509,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             }
             D_800D1B66[arg0] = 0;
             D_800D1B68[arg0] = 3;
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 170:
             Audio_QueueCommand(8640);
@@ -2519,11 +2519,11 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 172:
             Audio_QueueCommand(8716);
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 173:
             Audio_QueueCommand(8717);
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 174:
             func_80028CA8(D_80091F98);
@@ -2544,7 +2544,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 178:
             Audio_QueueCommand(8676);
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             D_80091A90 = 1;
             break;
         case 179:
@@ -2566,7 +2566,7 @@ void Announcer_CommentOnTurnResult(u8 arg0) {
             break;
         case 183:
             Audio_QueueCommand(8718);
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             D_80091A8C = 1;
             break;
         case 186:
@@ -2624,7 +2624,7 @@ tail:
             } else {
                 func_80028CA8(D_80091DFC);
             }
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
         } else if (seen_event_37 != 0) {
             if (percent < 30) {
                 if (D_800D1B88[arg0]->unk26 != 0) {
@@ -2648,19 +2648,19 @@ tail:
                 func_80031530(13);
                 func_80028CA8(D_80091E98);
             }
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
         } else {
             if (percent < 31) {
                 if (D_800D1B88[arg0]->unk26 != 0) {
                     func_80028CA8(D_80091DD0);
                 } else {
                     func_80028CA8(D_80091E04);
-                    func_80023A3C(2, 0, 0);
+                    Audio_PlayJingle(2, 0, 0);
                 }
             } else {
                 func_80028CA8(D_80091D88);
                 D_80091AE4 = 1;
-                func_80023A3C(2, 0, 0);
+                Audio_PlayJingle(2, 0, 0);
             }
             D_80091A4C = 1;
             if ((f32)D_800D1B88[arg0]->unk26 / (f32)D_800D1B88[arg0]->unk28 < 0.05f &&
@@ -2692,7 +2692,7 @@ tail:
             func_80031530(13);
             func_80028CA8(D_80091E98);
         }
-        func_80023A3C(2, 0, 0);
+        Audio_PlayJingle(2, 0, 0);
         D_80091A4C = 1;
     } else if (seen_event_68 != 0) {
         if (percent >= 30) {
@@ -2703,11 +2703,11 @@ tail:
                 } else {
                     func_80028CA8(D_80091DFC);
                 }
-                func_80023A3C(2, 0, 0);
+                Audio_PlayJingle(2, 0, 0);
             } else if (percent >= 71) {
                 func_80028CA8(D_80091DE4);
                 D_80091AE4 = 1;
-                func_80023A3C(2, 0, 0);
+                Audio_PlayJingle(2, 0, 0);
             } else if (D_800D1B88[arg0]->unk26 != 0) {
                 func_80028CA8(D_80091DA8);
             } else {
@@ -2724,27 +2724,27 @@ tail:
             case 1:
                 Audio_QueueCommand(8321);
                 D_80091A4C = 1;
-                func_80023A3C(2, 0, 0);
+                Audio_PlayJingle(2, 0, 0);
                 break;
             case 3:
                 Audio_QueueCommand(8322);
                 D_80091A4C = 1;
-                func_80023A3C(2, 0, 0);
+                Audio_PlayJingle(2, 0, 0);
                 break;
             case 4:
                 Audio_QueueCommand(8323);
                 D_80091A4C = 1;
-                func_80023A3C(2, 0, 0);
+                Audio_PlayJingle(2, 0, 0);
                 break;
             case 6:
                 Audio_QueueCommand(8320);
                 D_80091A4C = 1;
-                func_80023A3C(2, 0, 0);
+                Audio_PlayJingle(2, 0, 0);
                 break;
             case 5:
                 Audio_QueueCommand(8319);
                 D_80091A4C = 1;
-                func_80023A3C(2, 0, 0);
+                Audio_PlayJingle(2, 0, 0);
                 break;
             default:
                 if (D_800D1B88[arg0]->unk26 != 0) {
@@ -2761,27 +2761,27 @@ tail:
         case 1:
             Audio_QueueCommand(8321);
             D_80091A4C = 1;
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 3:
             Audio_QueueCommand(8322);
             D_80091A4C = 1;
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 4:
             Audio_QueueCommand(8323);
             D_80091A4C = 1;
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 6:
             Audio_QueueCommand(8320);
             D_80091A4C = 1;
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         case 5:
             Audio_QueueCommand(8319);
             D_80091A4C = 1;
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
             break;
         }
     }
@@ -2949,7 +2949,7 @@ void Announcer_CallMove(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
                         }
                         func_80028CA8(D_80091DFC);
                     }
-                    func_80023A3C(2, 0, 0);
+                    Audio_PlayJingle(2, 0, 0);
                 } else if (percent >= 0x47) {
                     if (arg1 == 0xD9) {
                         func_80031530(0x3F);
@@ -2961,7 +2961,7 @@ void Announcer_CallMove(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
                         func_80031530(0xD);
                         func_80028CA8(D_80091E98);
                     }
-                    func_80023A3C(2, 0, 0);
+                    Audio_PlayJingle(2, 0, 0);
                 } else if (percent >= 0x1F) {
                     if (arg1 == 0xD9) {
                         func_80031530(0x3F);
@@ -2973,7 +2973,7 @@ void Announcer_CallMove(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
                         func_80028CA8(D_80091E98);
                     }
                     if ((*slot)->unk26 == 0) {
-                        func_80023A3C(2, 0, 0);
+                        Audio_PlayJingle(2, 0, 0);
                     }
                 } else if (percent > 0) {
                     if (arg1 == 0xD9) {
@@ -2988,7 +2988,7 @@ void Announcer_CallMove(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
                         }
                     } else {
                         func_80028CA8(D_80091E04);
-                        func_80023A3C(2, 0, 0);
+                        Audio_PlayJingle(2, 0, 0);
                     }
                     D_80091AE0 = 1;
                 } else if ((percent == 0) && (D_800D1B78[arg0 ^ 1][1] == 0xCE)) {
@@ -3003,12 +3003,12 @@ void Announcer_CallMove(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
                 break;
             case 0x2E:
                 func_80028CA8(D_80092010);
-                func_80023A3C(2, 0, 0);
+                Audio_PlayJingle(2, 0, 0);
                 D_80091AEC = 1;
                 break;
             case 0x12:
                 func_80028CA8(D_80091F90);
-                func_80023A3C(2, 0, 0);
+                Audio_PlayJingle(2, 0, 0);
                 D_80091AEC = 1;
                 break;
             }
@@ -3225,7 +3225,7 @@ void Announcer_CommentOnMove(u8 arg0, u32 arg1, u32 arg2) {
             Audio_ClearCommandQueue();
             return;
         }
-        func_80023A3C(2, 0, 0);
+        Audio_PlayJingle(2, 0, 0);
         D_80091A7C = 1;
     } else { D_80091A7C = 0; }
     if (arg1 == 164) {
@@ -3270,11 +3270,11 @@ void Announcer_CommentOnMove(u8 arg0, u32 arg1, u32 arg2) {
         break;
     case 6:
         Audio_QueueCommand(8630);
-        func_80023A3C(2, 0, 0);
+        Audio_PlayJingle(2, 0, 0);
         break;
     case 9:
         Audio_QueueCommand(8223);
-        func_80023A3C(2, 0, 0);
+        Audio_PlayJingle(2, 0, 0);
         break;
     case 8:
     case 11:

@@ -93,7 +93,7 @@ void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
                     sel = 0;
                     break;
                 case 0x85:
-                    func_80023A3C(0x28, 0, 0);
+                    Audio_PlayJingle(0x28, 0, 0);
                     return;
                 case 0x7A:
                     if (arg1 == 0x2A || arg1 == 0x5A || arg1 == 0x5C || arg1 == 0x5E || arg1 == 0xAD) {
@@ -204,7 +204,7 @@ void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
                     sel = 0;
                     break;
                 case 0x85:
-                    func_80023A3C(0x28, 0, 0);
+                    Audio_PlayJingle(0x28, 0, 0);
                     return;
                 case 0x7A:
                     if (arg1 == 0x2A || arg1 == 0x5A || arg1 == 0x5C || arg1 == 0x5E || arg1 == 0xAD) {

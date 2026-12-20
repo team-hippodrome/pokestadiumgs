@@ -121,7 +121,7 @@ void BattleAnim_UpdateAudioProjections(u8 *arg0, u8 *arg1) {
     s16 reference_angle;
     s16 reference_pitch;
     Vec3f_CalculateDistanceAngles((u8 *)D_84191208 + 36, (arg0 + 168), &distance, &angle, &pitch);
-    func_8002421C(0, (f32)pitch, (s32)distance);
+    Audio_SetSoundPosition(0, (f32)pitch, (s32)distance);
     if (((unk_D_84193DD0 *)D_84193DD0)->unk_04 == 34 || ((unk_D_84193DD0 *)D_84193DD0)->unk_04 == 101) {
         if (D_841910E1 & 16) {
             Vec3f_CalculateDistanceAngles((u8 *)D_8419120C + 36, arg1 + 168, &distance, &angle, &pitch);
@@ -131,19 +131,19 @@ void BattleAnim_UpdateAudioProjections(u8 *arg0, u8 *arg1) {
     } else {
         Vec3f_CalculateDistanceAngles((u8 *)D_8419120C + 36, (arg0 + 168), &distance, &angle, &pitch);
     }
-    func_8002421C(1, (f32)pitch, (s32)distance);
+    Audio_SetSoundPosition(1, (f32)pitch, (s32)distance);
     if (D_841910E1 & 16) {
         Vec3f_CalculateDistanceAngles(arg1 + 180, (arg1 + 168), &distance, &angle, &pitch);
         Vec3f_CalculateDistanceAngles(&origin, &reference, &reference_distance, &reference_angle, &reference_pitch);
         pitch = reference_pitch - pitch;
         Vec3f_CalculateDistanceAngles((arg1 + 168), &reference, &distance, &reference_angle, &reference_pitch);
-        func_8002421C(2, (f32)pitch, (s32)distance);
+        Audio_SetSoundPosition(2, (f32)pitch, (s32)distance);
     } else {
         Vec3f_CalculateDistanceAngles(arg0 + 180, (arg0 + 168), &distance, &angle, &pitch);
         Vec3f_CalculateDistanceAngles(&origin, &reference, &reference_distance, &reference_angle, &reference_pitch);
         pitch = reference_pitch - pitch;
         Vec3f_CalculateDistanceAngles((arg0 + 168), &reference, &distance, &reference_angle, &reference_pitch);
-        func_8002421C(2, (f32)pitch, (s32)distance);
+        Audio_SetSoundPosition(2, (f32)pitch, (s32)distance);
     }
 }
 
@@ -272,12 +272,12 @@ void func_84111D64(u8 *arg0, s32 arg1) {
     }
 }
 
-extern void func_80024974(s32, s16, s16, s32, s32);
+extern void Audio_PlayVoiceCue(s32, s16, s16, s32, s32);
 void func_84111DB4(u8 *arg0, s32 arg1) {
     if ((*(f32 *)((u8 *)(arg0) + (0x28))) == 0.0f) {
-        func_80024974(func_8411E1F8((s32) arg0) & 0xFF, (*(s16 *)((u8 *)(arg0) + (0x1A))), (*(s16 *)((u8 *)(arg0) + (0x40))), 0, arg1);
+        Audio_PlayVoiceCue(func_8411E1F8((s32) arg0) & 0xFF, (*(s16 *)((u8 *)(arg0) + (0x1A))), (*(s16 *)((u8 *)(arg0) + (0x40))), 0, arg1);
     } else {
-        func_80024974(func_8411E1F8((s32) arg0) & 0xFF, (*(s16 *)((u8 *)(arg0) + (0x1A))), (*(s16 *)((u8 *)(arg0) + (0x40))), 1, arg1);
+        Audio_PlayVoiceCue(func_8411E1F8((s32) arg0) & 0xFF, (*(s16 *)((u8 *)(arg0) + (0x1A))), (*(s16 *)((u8 *)(arg0) + (0x40))), 1, arg1);
     }
     ModelAnim_SetFrame(arg0, (s16) arg1);
 }
@@ -1361,7 +1361,7 @@ void BattleAnim_UpdateMoveTimeline(u8 *arg0) {
         if (arg0[1560] == 173 && (((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_00 & 7) != 0) func_84112324(arg0);
     }
     if (*(s16 *)((u8 *)arg0 + 0x7e8) == arg0[1568] && (D_84193DD0[9] & 8) != 0) {
-        func_80023A3C(15, 0, 0);
+        Audio_PlayJingle(15, 0, 0);
         func_8410890C(252, (s32)arg0);
     }
     if (*(s8 *)((u8 *)arg0 + 0x619) + 1 == *(s16 *)((u8 *)arg0 + 0x7e8) && ((unk_D_841911E0 *)D_841911E0)->unk_98 == 4) ((unk_D_841911E0 *)D_841911E0)->unk_88 = 60.0f;
@@ -1471,7 +1471,7 @@ void BattleAnim_UpdateTimedFinishPhase(s32 object) {
         func_84112580((s32)arg0);
         if (((unk_D_841911E0 *)D_841911E0)->unk_98 == 4) ((unk_D_841911E0 *)D_841911E0)->unk_88 = 60.0f;
         func_84108728(arg0[1560], arg0, func_8411E164((s32)arg0));
-        func_80023A3C(12, *(s16 *)((u8 *)arg0 + 0x1a), 0);
+        Audio_PlayJingle(12, *(s16 *)((u8 *)arg0 + 0x1a), 0);
         func_841122D4(arg0);
         func_8410890C(256, (s32)arg0);
         *(u16 *)((u8 *)arg0 + 0x7f4) |= 0x40;
@@ -2386,7 +2386,7 @@ void func_84117648(u8 *arg0) {
 extern void func_8410890C(s32, s32);
 void func_841176E0(void *arg0) {
     if (((*(s16 *)((u8 *)(arg0) + (0x7E8))) == (*(u8 *)((u8 *)(arg0) + (0x619)))) && ((*(u8 *)((u8 *)(D_84193DD0) + (9))) & 0x10)) {
-        func_80023A3C(0x10, 0, 0);
+        Audio_PlayJingle(0x10, 0, 0);
         func_8410890C(0xFD, (s32) arg0);
     }
 }
@@ -2463,7 +2463,7 @@ void BattleAnim_DispatchActionFeedback(u8 *arg0) {
     selection = arg0[1560];
     if (arg0[1560] == 48) {
         if ((D_84193DD0[9] & 7) != 5) {
-            func_80023A3C(8, 0, 0);
+            Audio_PlayJingle(8, 0, 0);
         }
         func_800231A0(arg0[1560], ((unk_D_84191200 *)arg0)->unk_658, 1);
     } else if (selection == 217 || selection == 168) {
@@ -2604,8 +2604,8 @@ void BattleAnim_UpdateTimedMoveEvents(u8 *arg0) {
         func_841087B8(arg0[1560], func_8411E164((s32)arg0), (s32)arg0);
         func_84123F60(arg0, arg0[1567]);
         switch (((unk_D_84193DD0 *)D_84193DD0)->unk_04) {
-        case 16: func_80023A3C(17, 0, 0); break;
-        case 20: func_80023A3C(18, 0, 0); break;
+        case 16: Audio_PlayJingle(17, 0, 0); break;
+        case 20: Audio_PlayJingle(18, 0, 0); break;
         default: BattleAnim_DispatchActionFeedback(arg0); break;
         }
     }
@@ -2646,7 +2646,7 @@ void func_84118138(u8 *arg0) {
     if (func_84117CAC(arg0) != 0) {
         func_841087B8(arg0[0x618], func_8411E164((s32)arg0), (s32)arg0);
         BattleAnim_DispatchActionFeedback(arg0);
-        func_80023A3C(9, 0, 0);
+        Audio_PlayJingle(9, 0, 0);
         *(u16 *)((u8 *)arg0 + 0x7f4) |= 0x20;
     }
     func_84117880(arg0);
@@ -2678,7 +2678,7 @@ void func_841182E0(u8 *a) {
         func_84112158((s32)a, 0xFE);
     if (func_84117CAC(a)) {
         BattleAnim_DispatchActionFeedback(a);
-        func_80023A3C(9, 0, 0);
+        Audio_PlayJingle(9, 0, 0);
         *(u16 *)(a + 0x7F4) |= 0x20;
     }
     func_84117C18(a);
@@ -2765,7 +2765,7 @@ void func_8411862C(u8 *arg0) {
         func_841087B8(arg0[0x618], func_8411E164((s32)arg0), (s32)arg0);
         func_84112158((s32)arg0, 0x105);
         func_8410890C(0x100, (s32)arg0);
-        func_80023A3C(0xC, *(s16 *)((u8 *)arg0 + 0x1a), 0);
+        Audio_PlayJingle(0xC, *(s16 *)((u8 *)arg0 + 0x1a), 0);
         BattleAnim_DispatchActionFeedback(arg0);
         *(u16 *)((u8 *)arg0 + 0x7f4) |= 0x40;
     }
@@ -2971,115 +2971,115 @@ void BattleAnim_UpdateCategoryActionTimeline(u8 *arg0) {
         case 69:
             if ((((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][1] & 4) == 0) {
                 func_8410890C(261, (s32)arg0);
-                func_80023A3C(30, 0, 0);
+                Audio_PlayJingle(30, 0, 0);
                 func_84123F60(arg0, 16);
             }
             break;
         case 72:
             func_8410890C(293, (s32)arg0);
-            func_80023A3C(21, 0, 0);
+            Audio_PlayJingle(21, 0, 0);
             break;
         case 60:
         case 61:
         case 68:
             func_8410890C(257, (s32)arg0);
-            func_80023A3C(11, 0, 0);
+            Audio_PlayJingle(11, 0, 0);
             break;
         case 62:
             func_8410890C(258, (s32)arg0);
-            func_80023A3C(13, 0, 0);
+            Audio_PlayJingle(13, 0, 0);
             break;
         case 63:
             func_8410890C(259, (s32)arg0);
-            func_80023A3C(14, 0, 0);
+            Audio_PlayJingle(14, 0, 0);
             break;
         case 65:
-            func_80023A3C(15, 0, 0);
+            Audio_PlayJingle(15, 0, 0);
             func_8410890C(252, (s32)arg0);
             break;
         case 78:
-            func_80023A3C(31, 0, 0);
+            Audio_PlayJingle(31, 0, 0);
             func_8410890C(272, (s32)arg0);
             break;
         case 66:
-            func_80023A3C(16, 0, 0);
+            Audio_PlayJingle(16, 0, 0);
             func_8410890C(253, (s32)arg0);
             break;
         case 76:
             func_8410890C(255, (s32)arg0);
-            func_80023A3C(34, 0, 0);
+            Audio_PlayJingle(34, 0, 0);
             break;
         case 6:
             func_8410890C(264, (s32)arg0);
-            func_80023A3C(24, 0, 0);
+            Audio_PlayJingle(24, 0, 0);
             break;
         case 70:
             func_8410890C(267, (s32)arg0);
-            func_80023A3C(22, 0, 0);
+            Audio_PlayJingle(22, 0, 0);
             break;
         case 64:
             func_8410890C(266, (s32)arg0);
-            func_80023A3C(20, 0, 0);
+            Audio_PlayJingle(20, 0, 0);
             break;
         case 67:
             func_8410890C(265, (s32)arg0);
-            func_80023A3C(19, 0, 0);
+            Audio_PlayJingle(19, 0, 0);
             break;
         case 73:
-            func_80023A3C(25, 0, 0);
+            Audio_PlayJingle(25, 0, 0);
             func_8410890C(271, (s32)arg0);
             break;
         case 74:
             func_8410890C(269, (s32)arg0);
-            func_80023A3C(29, 0, 0);
+            Audio_PlayJingle(29, 0, 0);
             break;
         case 87:
-            func_80023A3C(46, 0, 0);
+            Audio_PlayJingle(46, 0, 0);
             func_8410890C(296, (s32)arg0);
             break;
         case 77:
             func_8410890C(270, (s32)arg0);
-            func_80023A3C(29, 0, 0);
+            Audio_PlayJingle(29, 0, 0);
             break;
         case 79:
-            func_80023A3C(15, 0, 0);
+            Audio_PlayJingle(15, 0, 0);
             func_8410890C(273, (s32)arg0);
             break;
         case 80:
             func_8410890C(280, (s32)arg0);
-            func_80023A3C(35, 0, 0);
+            Audio_PlayJingle(35, 0, 0);
             break;
         case 81:
             func_8410890C(279, (s32)arg0);
-            func_80023A3C(33, 0, 0);
+            Audio_PlayJingle(33, 0, 0);
             break;
         case 82:
             func_8410890C(277, (s32)arg0);
-            func_80023A3C(33, 0, 0);
+            Audio_PlayJingle(33, 0, 0);
             break;
         case 83:
             func_8410890C(278, (s32)arg0);
-            func_80023A3C(33, 0, 0);
+            Audio_PlayJingle(33, 0, 0);
             break;
         case 84:
             func_8410890C(276, (s32)arg0);
-            func_80023A3C(33, 0, 0);
+            Audio_PlayJingle(33, 0, 0);
             break;
         case 85:
             func_8410890C(291, (s32)arg0);
-            func_80023A3C(37, 0, 0);
+            Audio_PlayJingle(37, 0, 0);
             break;
         case 86:
             func_8410890C(269, (s32)arg0);
-            func_80023A3C(295, 0, 0);
+            Audio_PlayJingle(295, 0, 0);
             break;
         case 88:
             func_8410890C(297, (s32)arg0);
-            func_80023A3C(36, 0, 0);
+            Audio_PlayJingle(36, 0, 0);
             break;
         case 89:
             func_84108728(195, arg0, func_8411E164((s32)arg0));
-            func_80023A3C(47, 0, 0);
+            Audio_PlayJingle(47, 0, 0);
             break;
         }
     }
@@ -3093,8 +3093,8 @@ void BattleAnim_UpdateCategoryActionTimeline(u8 *arg0) {
         func_841206D0(arg0);
         func_8411FEE8(0);
         *(s32 *)(arg0 + 1480 + D_841911F4 * 4) = D_84183D50;
-        if (((unk_D_84193DD0 *)D_84193DD0)->unk_04 == 69) func_80024180(30, 0);
-        if (((unk_D_84193DD0 *)D_84193DD0)->unk_04 == 80) func_80024180(35, 0);
+        if (((unk_D_84193DD0 *)D_84193DD0)->unk_04 == 69) Audio_EndJingle(30, 0);
+        if (((unk_D_84193DD0 *)D_84193DD0)->unk_04 == 80) Audio_EndJingle(35, 0);
     }
 }
 
@@ -3182,30 +3182,30 @@ void func_84119630(u8 *arg0) {
         switch (((unk_D_84193DD0 *)D_84193DD0)->unk_04) {
             case 0x31:
                 func_8410890C(0x106, (s32)arg0);
-                func_80023A3C(0x1A, 0, 0);
+                Audio_PlayJingle(0x1A, 0, 0);
                 break;
             case 0x34:
                 func_8410890C(0x121, (s32)arg0);
-                func_80023A3C(0x1A, 0, 0);
+                Audio_PlayJingle(0x1A, 0, 0);
                 break;
             case 0x32:
                 func_8410890C(0x107, (s32)arg0);
-                func_80023A3C(0x1B, 0, 0);
+                Audio_PlayJingle(0x1B, 0, 0);
                 break;
             case 0x35:
                 func_8410890C(0x11F, (s32)arg0);
-                func_80023A3C(0x29, 0, 0);
+                Audio_PlayJingle(0x29, 0, 0);
                 break;
             case 0x30:
                 func_8410890C(0x113, (s32)arg0);
-                func_80023A3C(0x1C, 0, 0);
+                Audio_PlayJingle(0x1C, 0, 0);
                 break;
             case 0x33:
                 func_8410890C(0x120, (s32)arg0);
-                func_80023A3C(0x2A, 0, 0);
+                Audio_PlayJingle(0x2A, 0, 0);
                 break;
             case 0x36:
-                func_80023A3C(0x17, 0, 0);
+                Audio_PlayJingle(0x17, 0, 0);
                 func_8410890C(0x10C, (s32)arg0);
                 break;
         }
@@ -3238,15 +3238,15 @@ void func_84119630(u8 *arg0) {
         switch (((unk_D_84193DD0 *)D_84193DD0)->unk_04) {
             case 0x31:
             case 0x34:
-                func_80024180(0x1A, 0);
+                Audio_EndJingle(0x1A, 0);
                 break;
             case 0x32:
             case 0x35:
-                func_80024180(0x1B, 0);
+                Audio_EndJingle(0x1B, 0);
                 break;
             case 0x30:
             case 0x33:
-                func_80024180(0x1C, 0);
+                Audio_EndJingle(0x1C, 0);
                 break;
         }
         *(s32 *)(arg0 + 0x5C8 + D_841911F4 * 4) = D_84183D50;
@@ -3543,7 +3543,7 @@ void BattleAnim_Dispatch_143(s32 arg0) {
     if (*(s16 *)((u8 *)(u8 *)arg0 + 0x7E8) == 2) {
         func_84112564(arg0);
         func_8410890C(0x104, arg0);
-        func_80023A3C(8, 0, 0);
+        Audio_PlayJingle(8, 0, 0);
     }
     if (*(s16 *)((u8 *)(u8 *)arg0 + 0x7E8) == 0x1E) {
         *(u16 *)((u8 *)(u8 *)arg0 + 0x7F4) &= 0xFFFE;
@@ -3668,12 +3668,12 @@ void func_8411A620(u8 *arg0) {
             if (M2C_FIELD(arg0, u8 *, 0x619) == M2C_FIELD(arg0, s16 *, 0x7E8)) {
                 if (func_8411E244(arg0, 0x119) != 0xFF) {
                     func_8410890C(0x119, (s32) arg0);
-                    func_80023A3C(7, (s32) M2C_FIELD(arg0, s16 *, 0x1A), 0);
+                    Audio_PlayJingle(7, (s32) M2C_FIELD(arg0, s16 *, 0x1A), 0);
                 }
                 func_84112580((s32) arg0);
             }
             if (M2C_FIELD(arg0, u8 *, 0x61A) == M2C_FIELD(arg0, s16 *, 0x7E8)) {
-                func_80023A3C(6, 0, 0);
+                Audio_PlayJingle(6, 0, 0);
                 func_8410890C(0x11A, (s32) arg0);
                 func_8411FEE8(0);
                 M2C_FIELD(arg0, s8 *, 0x7F6) = 2;
@@ -3825,7 +3825,7 @@ void func_8411ABAC(u8 *arg0) {
     func_8411FEE8(0x258);
     ((unk_D_841911E0 *)D_841911E0)->unk_98 = *(u16 *)((u8 *)&D_84183C7C + ((Math_NextLcg() & 3) << 1));
     func_84111348((s32)arg0, 0x1B);
-    func_80023A3C(6, 0, 0);
+    Audio_PlayJingle(6, 0, 0);
     switch (((unk_D_84193DD0 *)D_84193DD0)->unk_04) {
         case 0x20:
             ((unk_D_841911E0 *)D_841911E0)->unk_98 = 0x11;
@@ -4125,7 +4125,7 @@ void func_8411B5A8(u8 *arg0) {
         if (((unk_D_84191200 *)arg0)->unk_7E8 == 30) {
             arg0[0x7F6] = 2;
             func_84108728(0x90, arg0, func_8411E164((s32)arg0));
-            func_80023A3C(0x2D, 0, 0);
+            Audio_PlayJingle(0x2D, 0, 0);
         }
         break;
     case 2:
@@ -4365,7 +4365,7 @@ void BattleAnim_UpdateCategoryCameraSequence(u8 *arg0) {
             arg0[29] = 0;
             func_8411EF08(arg0);
             func_8410890C(290, (s32)arg0);
-            func_80023A3C(5, 0, 0);
+            Audio_PlayJingle(5, 0, 0);
             ((unk_D_84191200 *)arg0)->unk_7E8 = 0;
             ((unk_D_84191200 *)arg0)->unk_7F6 = 2;
             ((unk_D_841911E0 *)D_841911E0)->unk_44 = 0.0f;
@@ -4392,8 +4392,8 @@ void BattleAnim_UpdateCategoryCameraSequence(u8 *arg0) {
             ((unk_D_841911E0 *)D_841911E0)->unk_3C = 0;
         }
         if (((unk_D_84191200 *)arg0)->unk_7E8 == 49) {
-            if (Pokemon_IsShinyDvs(((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][2]) == 1) func_80023A3C(61, 0, 0);
-            else func_80023A3C(60, 0, 0);
+            if (Pokemon_IsShinyDvs(((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][2]) == 1) Audio_PlayJingle(61, 0, 0);
+            else Audio_PlayJingle(60, 0, 0);
         }
         if (((unk_D_84191200 *)arg0)->unk_7E8 == 62) ((unk_D_841911E0 *)D_841911E0)->unk_44 = 0.0f;
         if (((unk_D_84191200 *)arg0)->unk_7E8 < 62) func_8410C720(*(u8 **)D_841911E0, arg0, 50.0f, 70.0f, 0.0f, 0);
@@ -4566,8 +4566,8 @@ void BattleAnim_UpdateSideTrackViewportTransition(u8 *arg0) {
         ((unk_D_841911E0 *)D_841911E0)->unk_9E = 320 - ((unk_D_841911E0 *)D_841911E4)->unk_9E;
         if (((unk_D_841911E0 *)D_841911E4)->unk_9E == 30) {
             func_8410890C(292, D_8419120C);
-            if (Pokemon_IsShinyDvs(*(u16 *)(D_84193DD0 + 36)) == 1) func_80023A3C(61, 0, 0);
-            else func_80023A3C(60, 0, 0);
+            if (Pokemon_IsShinyDvs(*(u16 *)(D_84193DD0 + 36)) == 1) Audio_PlayJingle(61, 0, 0);
+            else Audio_PlayJingle(60, 0, 0);
         }
         if (((unk_D_841911E0 *)D_841911E4)->unk_9E == 320) {
             func_841112C8();
@@ -4683,17 +4683,17 @@ void func_8411C9DC(u8 *arg0) {
                     func_8410B08C();
             }
             if (((unk_D_84191200 *)arg0)->unk_7E8 == 0) {
-                func_80023A3C(4, 0, 0);
-                func_80023A3C(4, 1, 0);
+                Audio_PlayJingle(4, 0, 0);
+                Audio_PlayJingle(4, 1, 0);
             }
             break;
         case 2:
             if (((unk_D_84191200 *)arg0)->unk_7E8 == 0x6B) {
                 s32 i = func_8411E1F8((s32)arg0);
                 if (Pokemon_IsShinyDvs(((unk_D_84193DD0 *)D_84193DD0)->unk_10[i].unk_04) == 1)
-                    func_80023A3C(0x3D, 0, 0);
+                    Audio_PlayJingle(0x3D, 0, 0);
                 else
-                    func_80023A3C(0x3C, 0, 0);
+                    Audio_PlayJingle(0x3C, 0, 0);
             }
             func_8411C7B8(D_84191208, D_841911E0, 0x78);
             func_8411C7B8(D_8419120C, D_841911E4, 0x78);
@@ -4793,7 +4793,7 @@ void BattleAnim_UpdateSideViewportTransition(u8 *arg0) {
             func_8411FEE8(0);
             func_8411C7B8((u8 *)D_8419120C, D_841911E4, 120);
             func_8410890C(299, D_8419120C);
-            func_80023A3C(4, 1, 0);
+            Audio_PlayJingle(4, 1, 0);
         } else {
             func_8410B08C();
         }
@@ -4806,9 +4806,9 @@ void BattleAnim_UpdateSideViewportTransition(u8 *arg0) {
     case 4:
         if (((unk_D_84191200 *)arg0)->unk_7E8 == 107) {
             if (Pokemon_IsShinyDvs(((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8(D_8419120C)][2]) == 1) {
-                func_80023A3C(61, 0, 0);
+                Audio_PlayJingle(61, 0, 0);
             } else {
-                func_80023A3C(60, 0, 0);
+                Audio_PlayJingle(60, 0, 0);
             }
         }
         func_8411C7B8((u8 *)D_8419120C, D_841911E4, 120);
@@ -4871,16 +4871,16 @@ void BattleAnim_UpdateTimedEffectSequence(u8 *arg0) {
         func_8411C7B8((void *)D_84191208, D_841911E0, 220);
         if (((unk_D_84191200 *)arg0)->unk_7E8 == 100) {
             func_8410890C(298, (s32)arg0);
-            func_80023A3C(4, 0, 0);
+            Audio_PlayJingle(4, 0, 0);
             arg0[2038] = 2;
         }
         break;
     case 2:
         if (((unk_D_84191200 *)arg0)->unk_7E8 == 207) {
             if (Pokemon_IsShinyDvs(((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][2]) == 1) {
-                func_80023A3C(61, 0, 0);
+                Audio_PlayJingle(61, 0, 0);
             } else {
-                func_80023A3C(60, 0, 0);
+                Audio_PlayJingle(60, 0, 0);
             }
         }
         func_8411C7B8((void *)D_84191208, D_841911E0, 220);

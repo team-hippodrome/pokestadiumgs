@@ -60,7 +60,7 @@ void func_800239C8(void) ;
 extern s32 D_8009061C[][4];
 s32 func_80023A10(u8 arg0, u8 arg1) ;
 
-void func_80024180(u32 arg0, s32 arg1) ;
+void Audio_EndJingle(u32 arg0, s32 arg1) ;
 
 s32 func_80024864(void) ;
 
@@ -68,7 +68,7 @@ extern u32 D_800D1900;
 extern u8 D_154F190[];
 extern void func_80035068(u32 rom, u8 *destination, u32 remaining);
 
-void func_800248A0(void) ;
+void Audio_LoadVoiceCueTable(void) ;
 
 void func_800248EC(void *arg0) ;
 
@@ -80,7 +80,7 @@ extern s32 D_80090A50;
 extern u8 D_80090A74[2];
 extern s8 D_80090A78;
 
-void func_80024D44(void) ;
+void Audio_ResetVoiceCues(void) ;
 
 extern s32 func_80024E30(u32);
 extern u8 D_80090A7C;
@@ -144,8 +144,8 @@ extern u8 D_80090B8C;
 extern u32 D_80090AC0;
 extern s16 *D_800D1990[3];
 extern void *D_800D198C;
-extern void func_80031A6C(s32, void *);
-extern s32 func_80031C84(s16 *, s32);
+extern void GbAudio_InitSynth(s32, void *);
+extern s32 GbAudio_RenderBuffer(s16 *, s32);
 s32 Audio_RenderNextBuffer(s32 arg0, s32 samples, s32 initialize, s32 arg3) ;
 
 extern void func_80034DD0(void);
@@ -406,9 +406,9 @@ extern s8 D_80091A18;
 void func_8002AAD0(u8 arg0) ;
 
 extern void Announcer_Reset();
-extern void func_80024180();
+extern void Audio_EndJingle();
 
-extern void func_80023A3C(s32, s32, s32);
+extern void Audio_PlayJingle(s32, s32, s32);
 extern void Announcer_UpdateBattleState(s32);
 
 void func_8002B43C(void) ;

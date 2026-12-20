@@ -65,7 +65,7 @@ void func_80024480(s32 channel, s32 kind) {
             delay = D_8009065E[channel][0];
         }
         sv = 104;
-        func_80023A3C(1, 0, 0);
+        Audio_PlayJingle(1, 0, 0);
         break;
     case 4:
         if (flag) {
@@ -76,7 +76,7 @@ void func_80024480(s32 channel, s32 kind) {
         }
         sv = 127;
         if (D_80090BA4 == 0) {
-            func_80023A3C(2, 0, 0);
+            Audio_PlayJingle(2, 0, 0);
         }
         break;
     case 5:
@@ -113,7 +113,7 @@ void func_80024480(s32 channel, s32 kind) {
             sv = 112;
             delay = D_8009065F[channel][0];
         }
-        func_80023A3C(2, 0, 0);
+        Audio_PlayJingle(2, 0, 0);
         break;
     case 10:
         sv = 127;

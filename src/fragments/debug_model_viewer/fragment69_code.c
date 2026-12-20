@@ -910,11 +910,11 @@ void func_8F101FF4(void) {
 }
 
 extern s32 ModelAnim_SetResourceAnimation(s32, u8 *, s32);
-extern void func_80024974();
+extern void Audio_PlayVoiceCue();
 // Debug animation selector for D_8F1DECA8. D-pad left/right steps D_8F1DEE2C through the
 // animation count at byte 4 of the record returned by the callback at D_8F1DECB4 + 0x2C,
 // wrapping at both ends. A plays the selected animation once (mode 0) and calls
-// func_80024974 with D_8F1DEE24 when that is 1-251; C-left replays it each time
+// Audio_PlayVoiceCue with D_8F1DEE24 when that is 1-251; C-left replays it each time
 // ModelAnim_IsFinished reports the end (mode 1); C-right alternates it with animation 0
 // (mode 2). Input is read only while D_8F103988 is -1.
 void func_8F1020A4(void) {
@@ -943,7 +943,7 @@ void func_8F1020A4(void) {
                 ModelAnim_SetResourceAnimation(D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
                 if (D_8F1DEE24 > 0 && D_8F1DEE24 < 252) {
                     // FAKE: `^ 0` on D_8F1DEE24; diff score 135 without it.
-                    func_80024974(0, D_8F1DEE24 ^ 0, D_8F1DEE28, 0, 0);
+                    Audio_PlayVoiceCue(0, D_8F1DEE24 ^ 0, D_8F1DEE28, 0, 0);
                 }
             } else if (D_80087200->buttonsPressed & L_CBUTTONS) {
                 D_8F1DEE34 = 1;
