@@ -298,7 +298,7 @@ void func_8006ABD8(void *);
 s32 func_8006A35C(s32);
 void func_8006CDA0(void *, void *);
 void func_8006A3B8(s32);
-s32 func_8006CAE0(s32, s32, s32, s32, s32, u16);
+s32 BattleSetup_CreateGymLeaderCastleArgs(s32, s32, s32, s32, s32, u16);
 void func_8006CB80(s32);
 void func_8006A180(void);
 void *func_8006B928(void);
@@ -385,7 +385,7 @@ void func_80067B8C(void) {
             Audio_SetModeBlocking(7, 0, 0);
             Fragment_Load((((u32)D_81700000 & 0x0FF00000) >> 20) - 0x10, fragment18_ROM_START, fragment19_ROM_START);
             Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 0x10, fragment11_ROM_START, fragment12_ROM_START);
-            temp_s0_3 = func_8006CAE0(var_s5, sp2B8, sp2B4, sp2B0, var_s6, sp72);
+            temp_s0_3 = BattleSetup_CreateGymLeaderCastleArgs(var_s5, sp2B8, sp2B4, sp2B0, var_s6, sp72);
             var_s6 = -1;
             temp_v0 = Fragment_LoadAndCall((((u32)D_82500000 & 0x0FF00000) >> 20) - 0x10, fragment21_ROM_START, fragment22_ROM_START, 0, (void *)temp_s0_3);
             if (temp_v0 == 0) {

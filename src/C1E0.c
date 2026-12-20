@@ -3740,7 +3740,7 @@ void func_80065854(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8006C6F0.s")
 
-#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8006C714.s")
+#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/BattleSetup_CreateDemoSceneArgs.s")
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8006C734.s")
 

@@ -19,7 +19,9 @@ extern u8 fragment29_ROM_START;
 extern u8 fragment30_ROM_START;
 extern u8 fragment40_ROM_START;
 extern u8 fragment41_ROM_START;
-void func_80069E80(void) {
+/* Loads the Pokemon Lab support library (fragment 29), runs the Mystery Gift
+ * fragment (fragment 40) in its own pool state, then sets game state 2. */
+void MysteryGift_Run(void) {
     main_pool_push_state(0x70727374);
     func_800355E4(0x44);
     Fragment_Load(((u32) ((s32) &D_88000000 & 0x0FF00000) >> 20) - 0x10, &fragment29_ROM_START, &fragment30_ROM_START);
@@ -181,7 +183,9 @@ NodeA1FC *func_8006A1FC(s32 arg0) {
     return result;
 }
 
-InitA278 *func_8006A278(void) {
+/* Allocates the 0x50-byte event battle block of the battle setup context with
+ * its defaults (1, 15, 30). Returns NULL without a context. */
+InitA278 *BattleSetup_CreateEventBattleBlock(void) {
     InitA278 *result = NULL;
     if (D_8009DF70 != 0) {
         result = main_pool_alloc(0x50, 0);
@@ -582,7 +586,9 @@ s32 func_8006AE90(s32 value) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_80
 
 s32 func_8006AEB4(void) { s32 result = -1; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->unk_14; return result; }
 
-s32 func_8006AED4(s32 arg0, void *arg1) {
+/* Copies the first four bytes of a trainer row (including its COM AI profile)
+ * into side `arg0` of the battle record. Returns 1 on success. */
+s32 BattleSetup_SetSideAiProfile(s32 arg0, void *arg1) {
     unk_D_8009DF70_1C *base;
     s32 result = 0;
     if (D_8009DF70 != 0) {
@@ -1132,10 +1138,12 @@ void *func_8006C664(void) {
     return result;
 }
 
-/* mkdraft:func_8006C714 begin */
+/* mkdraft:BattleSetup_CreateDemoSceneArgs begin */
 
 
-void *func_8006C714(void) {
+/* Allocates the argument block for the demo scenes fragment (fragment 67) from
+ * the battle setup context: its mode, flags and the player's six Pokemon. */
+void *BattleSetup_CreateDemoSceneArgs(void) {
     unk_8006C714_result *result;
     s32 i;
 
@@ -1166,16 +1174,19 @@ void *func_8006C714(void) {
     }
     return result;
 }
-/* mkdraft:func_8006C714 end */
+/* mkdraft:BattleSetup_CreateDemoSceneArgs end */
 
 extern void main_pool_try_free(void);
-void func_8006C9C0(void) { main_pool_try_free(); if (D_8009DF70 != 0) ((unk_D_8009DF70 *)D_8009DF70)->unk_38 = NULL; }
+/* Frees the block from BattleSetup_CreateDemoSceneArgs and clears the
+ * context's pointer to it. */
+void BattleSetup_FreeDemoSceneArgs(void) { main_pool_try_free(); if (D_8009DF70 != 0) ((unk_D_8009DF70 *)D_8009DF70)->unk_38 = NULL; }
 
 void *func_8006C9F4(void) { void *result = main_pool_alloc(0x440, 0); if (result != NULL) _bzero(result, 0x440); return result; }
 
 extern void main_pool_try_free(void); void func_8006CA34(void) { main_pool_try_free(); }
 
-SmallCA54 *func_8006CA54(s32 arg0) {
+/* Allocates the 4-byte argument for the Cup select fragment (fragment 19). */
+SmallCA54 *BattleSetup_CreateCupSelectArgs(s32 arg0) {
     SmallCA54 *result = main_pool_alloc(4, 0);
     if (result != NULL) {
         _bzero(result, 4);
@@ -1189,7 +1200,9 @@ SmallCA54 *func_8006CA54(s32 arg0) {
 
 extern void main_pool_try_free(void); void func_8006CAC0(void) { main_pool_try_free(); }
 
-InitCAE0 *func_8006CAE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u16 arg5) {
+/* Allocates the 0x10-byte argument for the Gym Leader Castle fragment
+ * (fragment 21). */
+InitCAE0 *BattleSetup_CreateGymLeaderCastleArgs(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u16 arg5) {
     InitCAE0 *result = main_pool_alloc(0x10, 0);
     if (result != NULL) {
         _bzero(result, 0x10);
@@ -1252,7 +1265,9 @@ extern s16 D_8009DF74; void func_8006CC0C(void) { D_8009DF74 = 0; }
 
 extern void _bcopy(void *, void *, s32);
 extern void Save_CommitTypedRecord(s32, s32);
-s32 func_8006CC18(s32 arg0, s32 arg1) {
+/* Saves the current battle progress (mode, round, the player's entered Pokemon)
+ * as save record 0x15. `arg0` counts the round as won. */
+s32 BattleSetup_SaveProgressRecord(s32 arg0, s32 arg1) {
     s32 result;
     u8 pad[8];
     PacketCC18B packet;

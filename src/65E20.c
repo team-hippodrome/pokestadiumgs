@@ -18,7 +18,7 @@ extern u8 fragment68_ROM_START;
 extern SceneFragmentEntry Fragment_Load(s32, u8 *, u8 *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
 extern void func_800355E4(s32);
-extern u32 func_8006C714(void);
+extern u32 BattleSetup_CreateDemoSceneArgs(void);
 
 
 void func_80065220(u32 arg0, s32 arg1) {
@@ -95,7 +95,7 @@ void func_80065220(u32 arg0, s32 arg1) {
         break;
     case 12:
         Audio_SetModeBlocking(0xA, 0, 0);
-        temp_v0 = func_8006C714();
+        temp_v0 = BattleSetup_CreateDemoSceneArgs();
         if (temp_v0 != 0) {
             Fragment_LoadAndCall(((u32) ((s32) &D_82900000 & 0x0FF00000) >> 20) - 0x10,
                 &fragment67_ROM_START, &fragment68_ROM_START, 1U, temp_v0);

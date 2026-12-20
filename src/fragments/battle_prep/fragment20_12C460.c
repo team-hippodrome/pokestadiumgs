@@ -5804,7 +5804,7 @@ extern void func_800226C0(s32);
 extern s32 func_82604390(s32);
 extern s32 func_82610D14(void);
 extern s32 Save_SuspendHeaderIsValid(void *);
-extern void func_8006CC18(s32, s32);
+extern void BattleSetup_SaveProgressRecord(s32, s32);
 
 void func_82612E1C(u8 *arg0) {
     u8 *first;
@@ -5874,7 +5874,7 @@ void func_82612E1C(u8 *arg0) {
                         } else {
                             ready = 0;
                         }
-                        func_8006CC18(ready, *(s16 *)(player + 0x8C));
+                        BattleSetup_SaveProgressRecord(ready, *(s16 *)(player + 0x8C));
                     }
                 } else {
                     if (*(s16 *)(elem + 2) != 0) {
@@ -5994,7 +5994,7 @@ void func_826132D8(void *arg0) {
     }
 }
 
-extern void func_8006CC18(s32, s32);
+extern void BattleSetup_SaveProgressRecord(s32, s32);
 void func_826134DC(void *arg0) {
     u8 *first;
     u8 *second;
@@ -6048,7 +6048,7 @@ void func_826134DC(void *arg0) {
                                 (*(s16 *)(state + 0x8C))--;
                             }
                         }
-                        func_8006CC18(flag, *(s16 *)(state + 0x8C));
+                        BattleSetup_SaveProgressRecord(flag, *(s16 *)(state + 0x8C));
                         func_800226C0(131);
                     } else {
                         *(s32 *)(*(u8 **)((u8 *)arg0 + 0x110) + 0x9C) = *(u16 *)(*(u8 **)(sub + 8) + 6);

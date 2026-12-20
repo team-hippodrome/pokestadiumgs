@@ -63,7 +63,7 @@ extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern s32 func_8006A328(u16);
 extern void func_8006A180(void);
 extern void func_800355E4(s32);
-extern void *func_8006CA54(s32);
+extern void *BattleSetup_CreateCupSelectArgs(s32);
 extern void Fragment_Load(s32, void *, void *);
 extern u32 Fragment_LoadAndCall(s32, void *, void *, u32, void *);
 extern void func_8006A3B8(u16);
@@ -97,8 +97,8 @@ extern void *func_8006C664(void);
 extern u8 *func_8006C644(void);
 extern s32 func_8006A2F8(u16);
 extern s32 func_8006AC90(void);
-extern void *func_8006C714(void);
-extern void func_8006C9C0(void *);
+extern void *BattleSetup_CreateDemoSceneArgs(void);
+extern void BattleSetup_FreeDemoSceneArgs(void *);
 extern void func_8006A2EC(void);
 
 s32 func_800669C4(s32 arg0, u32 *arg1) {
@@ -124,7 +124,7 @@ s32 func_800669C4(s32 arg0, u32 *arg1) {
             func_8006A180();
             Audio_SetModeBlocking(7, 0, 0);
             func_800355E4(0x33);
-            temp_s3 = func_8006CA54(sp50);
+            temp_s3 = BattleSetup_CreateCupSelectArgs(sp50);
             Fragment_Load((((u32)D_81700000 & 0x0FF00000) >> 20) - 0x10, fragment18_ROM_START, fragment18_ROM_END);
             Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 0x10, fragment11_ROM_START, fragment11_ROM_END);
             temp_v0 = Fragment_LoadAndCall((((u32)D_82300000 & 0x0FF00000) >> 20) - 0x10, fragment19_ROM_START, fragment20_ROM_START, *arg1, temp_s3);
@@ -289,11 +289,11 @@ void func_80066D24(void) {
         case 9:
             Audio_ResetModeSelector();
             Audio_SetModeBlocking(0xA, 0, 0);
-            temp_s0 = (s32)func_8006C714();
+            temp_s0 = (s32)BattleSetup_CreateDemoSceneArgs();
             if ((void *)temp_s0 != NULL) {
                 Fragment_LoadAndCall((((u32)D_82900000 & 0x0FF00000) >> 20) - 0x10, fragment67_ROM_START, fragment68_ROM_START, 1, (void *)temp_s0);
                 state = 1;
-                func_8006C9C0((void *)temp_s0);
+                BattleSetup_FreeDemoSceneArgs((void *)temp_s0);
                 func_8006AC4C(0);
             }
             break;

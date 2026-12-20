@@ -62,7 +62,7 @@ void func_82600CF4(void *arg0) {
 //@src/615D0.c
 //@src/728D0.c
 extern void func_80035700(u32);
-extern s32 func_8006AED4(s32, void *);
+extern s32 BattleSetup_SetSideAiProfile(s32, void *);
 extern void func_80071E48(void *, void *);
 // func_80071B58 indexes 152-byte rows; func_80071BB8 reads count and Pokemon.
 //@src/72720.c
@@ -119,10 +119,10 @@ void RecordSelection_PrepareTwoParties(u8 *context, s32 randomize) {
             } while (record != 6);
         }
         if (side == 0) {
-            func_8006AED4(side, direct_first);
+            BattleSetup_SetSideAiProfile(side, direct_first);
         } else {
-            if ((*(s16 *)(*(u8 **)context + 12)) == -1) func_8006AED4(side, direct_second);
-            else func_8006AED4(side, profiles[(*(s16 *)(*(u8 **)context + 12))]);
+            if ((*(s16 *)(*(u8 **)context + 12)) == -1) BattleSetup_SetSideAiProfile(side, direct_second);
+            else BattleSetup_SetSideAiProfile(side, profiles[(*(s16 *)(*(u8 **)context + 12))]);
         }
         side++;
     } while (side != 2);
@@ -173,7 +173,7 @@ void RecordSelection_LoadLevelMatchedParties(u8 *context) {
                 update_entry->level = level;
                 func_82600CF4(update_entry);
             }
-            func_8006AED4(side, row);
+            BattleSetup_SetSideAiProfile(side, row);
         }
         side++;
     } while (side != 2);
@@ -303,11 +303,11 @@ void RecordSelection_LoadSelectedParties(u8 *context, s32 load_records) {
                 }
                 if (state->metadata_layout == 0) {
                     if (side < 2) {
-                        func_8006AED4(side, row);
+                        BattleSetup_SetSideAiProfile(side, row);
                     }
                 } else {
                     if (side / 2 < 2) {
-                        func_8006AED4(side / 2, row);
+                        BattleSetup_SetSideAiProfile(side / 2, row);
                     }
                 }
             }
@@ -344,7 +344,7 @@ void func_826018BC(void *arg0) {
     do {
         temp_v0 = *(u8 **)arg0;
         if (*(s8 *)(temp_v0 + i) == -1) {
-            func_8006AED4(i, values[(*(s16 *)(temp_v0 + 0xC))]);
+            BattleSetup_SetSideAiProfile(i, values[(*(s16 *)(temp_v0 + 0xC))]);
         }
         i += 1;
     } while (i != 2);

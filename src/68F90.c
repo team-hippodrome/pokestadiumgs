@@ -76,7 +76,7 @@ s32 func_80068464(u8 *arg0) {
 }
 
 extern SceneContext68F90 *BattleScene_ResetParticipantModelFlags(s32);
-extern SceneSub68F90 *func_8006A278(void);
+extern SceneSub68F90 *BattleSetup_CreateEventBattleBlock(void);
 extern void func_8006B790(s32);
 extern void func_8006B428(s32, s32);
 extern s32 func_8006A3E0(void);
@@ -131,7 +131,7 @@ void func_800684F0(void) {
     state = 7;
     main_pool_push_state(0x62747063);
     context = BattleScene_ResetParticipantModelFlags(0);
-    func_8006A278();
+    BattleSetup_CreateEventBattleBlock();
     func_8006B790(1);
     do {
         main_pool_push_state(0x62746C70);
