@@ -79,7 +79,7 @@ void func_8004E9C8(void);
 void func_8004EA60(void);
 u16 func_8004EB38(u16 *arg0);
 s32 func_8004EB40(u16 *arg0);
-s32 func_8004EB58(s32 arg0, s32 arg1);
+s32 UiScript_Build(s32 arg0, s32 arg1);
 
 
 void func_8004E748(s32 arg0);

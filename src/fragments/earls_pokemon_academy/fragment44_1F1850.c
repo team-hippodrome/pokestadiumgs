@@ -697,7 +697,7 @@ s32 func_8AF04A54(s32 arg0, u8 *arg1) {
 }
 /* mkdraft:func_8AF04A54 end */
 
-extern void func_8004E308(s32, void *, s32);
+extern void UiNode_SetCallback(s32, void *, s32);
 extern s32 func_8AC06D8C(s32, s32);
 void func_8AF04C50(void *arg0, s32 arg1, u8 *arg2) {
     void *callback = func_8AF0455C;
@@ -711,13 +711,13 @@ void func_8AF04C50(void *arg0, s32 arg1, u8 *arg2) {
         }
         found = func_8AC06D8C(arg1, value);
         if (found != 0) {
-            func_8004E308(found, callback, (s32)arg2);
+            UiNode_SetCallback(found, callback, (s32)arg2);
         }
         arg2 += 0x34;
     }
 }
 
-extern void func_8004E308(s32, void *, s32);
+extern void UiNode_SetCallback(s32, void *, s32);
 extern s32 func_8AC06D8C(s32, s32);
 void func_8AF04CC8(void *arg0, s32 arg1, u8 *arg2) {
     void *callback = func_8AF044C4;
@@ -730,7 +730,7 @@ void func_8AF04CC8(void *arg0, s32 arg1, u8 *arg2) {
         offset = (u8 *)arg0 + 0x28;
         found = func_8AC06D8C(arg1, value);
         *(s32 *)(*(u8 **)(offset + 0x500) + 0x30) = found;
-        if (found != 0) func_8004E308(found, callback, (s32)offset);
+        if (found != 0) UiNode_SetCallback(found, callback, (s32)offset);
         arg2 += 0x34;
     }
 }
@@ -799,7 +799,7 @@ s32 arg1;
 
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8AC03C28(void);
-extern void func_8004E308(s32, void *, s32);
+extern void UiNode_SetCallback(s32, void *, s32);
 void func_8AF04E8C(s32 arg0) {
     s32 result;
     s32 i;
@@ -809,14 +809,14 @@ void func_8AF04E8C(s32 arg0) {
     for (i = 0; i < 6; i++) {
         s32 value = func_8AC06D8C(arg0, 0x69636E30 + i);
         if (value) {
-            func_8004E308(value, callback, result);
+            UiNode_SetCallback(value, callback, result);
         }
     }
 }
 
 /* mkdraft:func_8AF04F38 begin */
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(s32, void *, s32);
+extern void UiNode_SetCallback(s32, void *, s32);
 extern void func_8AC04604(void);
 
 void func_8AF04F38(s32 arg0) {
@@ -834,7 +834,7 @@ void func_8AF04F38(s32 arg0) {
     for (i = 0; i < 6; i++) {
         value = handles[i];
         if (value != 0) {
-            func_8004E308(value, callback, i);
+            UiNode_SetCallback(value, callback, i);
         }
     }
 }
@@ -880,7 +880,7 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
         heap = UiScript_Load(arg1);
         state = MainPool_AllocState(main_pool_get_available(), 0);
         idx = func_8AF04DB8(arg1);
-        obj = func_8004EB58(state, heap);
+        obj = UiScript_Build(state, heap);
         MainPool_FinalizeAllocation(state);
         if (idx != -1 && idx < 100) {
             ent = (s32 *)base + idx * 3;
@@ -915,8 +915,8 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                         UiScript_CheckResources((u8 *)ent[2], 0);
                         func_8AF04C50(arg0, ent[0], D_8AF27E30);
                         func_8AF04CC8(arg0, ent[0], D_8AF27E30);
-                        func_8004E308(ent[0], func_8AF03D34, (s32)base);
-                        func_8004E308(ent[1], func_8AF03F4C, (s32)base);
+                        UiNode_SetCallback(ent[0], func_8AF03D34, (s32)base);
+                        UiNode_SetCallback(ent[1], func_8AF03F4C, (s32)base);
                         func_8AC03334(ent[0], 0x74305F6C, 0x74305F72, D_8AF2C330);
                         func_8AC03334(ent[0], 0x74315F6C, 0x74315F72, D_8AF2C35C);
                         func_8AC03334(ent[0], 0x74325F6C, 0x74325F72, D_8AF2C388);
@@ -931,8 +931,8 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                         UiScript_CheckResources((u8 *)ent[2], 0);
                         func_8AF04C50(arg0, ent[0], D_8AF28274);
                         func_8AF04CC8(arg0, ent[0], D_8AF28274);
-                        func_8004E308(ent[0], func_8AF03D34, (s32)base);
-                        func_8004E308(ent[1], func_8AF03F4C, (s32)base);
+                        UiNode_SetCallback(ent[0], func_8AF03D34, (s32)base);
+                        UiNode_SetCallback(ent[1], func_8AF03F4C, (s32)base);
                         func_8AC03334(ent[0], 0x74305F6C, 0x74305F72, D_8AF2C330);
                         func_8AC03334(ent[0], 0x74315F6C, 0x74315F72, D_8AF2C35C);
                         func_8AC03334(ent[0], 0x74325F6C, 0x74325F72, D_8AF2C388);
@@ -946,8 +946,8 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                         UiScript_CheckResources((u8 *)ent[2], 0);
                         func_8AF04C50(arg0, ent[0], D_8AF284E4);
                         func_8AF04CC8(arg0, ent[0], D_8AF284E4);
-                        func_8004E308(ent[0], func_8AF03D34, (s32)base);
-                        func_8004E308(ent[1], func_8AF03F4C, (s32)base);
+                        UiNode_SetCallback(ent[0], func_8AF03D34, (s32)base);
+                        UiNode_SetCallback(ent[1], func_8AF03F4C, (s32)base);
                         func_8AC03334(ent[0], 0x74305F6C, 0x74305F72, D_8AF2C330);
                         func_8AC03334(ent[0], 0x74315F6C, 0x74315F72, D_8AF2C35C);
                         func_8AC03334(ent[0], 0x74325F6C, 0x74325F72, D_8AF2C388);
@@ -957,8 +957,8 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     break;
                 case 0x58:
                     UiScript_CheckResources((u8 *)ent[2], 0);
-                    func_8004E308(func_8AC06D8C(ent[0], 0x6579655F), func_8AF03730, 0);
-                    func_8004E308(ent[0], func_8AF03F14, (s32)base);
+                    UiNode_SetCallback(func_8AC06D8C(ent[0], 0x6579655F), func_8AF03730, 0);
+                    UiNode_SetCallback(ent[0], func_8AF03F14, (s32)base);
                     break;
                 case 0x30:
                     ResourceManager_LoadTextureFile(sfx);
@@ -973,15 +973,15 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     mark = (u8 *)func_8AC06D8C(ent[0], 0x6D61726B);
                     *(s16 *)(mark + 0x24) = sfx;
                     *(s16 *)(mark + 0x26) = 0;
-                    func_8004E308(ent[0], func_8AF03F14, (s32)base);
+                    UiNode_SetCallback(ent[0], func_8AF03F14, (s32)base);
                     slid = func_8AC06D8C(ent[0], 0x736C6964);
-                    func_8004E308(slid, func_8AF04404, (s32)base);
+                    UiNode_SetCallback(slid, func_8AF04404, (s32)base);
                     UiImageNode_SetAnimationCursor((void *)slid, D_8AF2C4E8);
                     UiImageNode_PlayAnimation((void *)slid, (s32)D_8AF26498);
                     cate = func_8AC06D8C(ent[0], 0x63617465);
-                    func_8004E308(cate, func_8AF03DA8, cate);
-                    func_8004E308(func_8AC06D8C(ent[0], 0x6B6F756D), func_8AF03DF0, (s32)base);
-                    func_8004E308(func_8AC06D8C(ent[0], 0x66756B69), func_8AF04A54, 0);
+                    UiNode_SetCallback(cate, func_8AF03DA8, cate);
+                    UiNode_SetCallback(func_8AC06D8C(ent[0], 0x6B6F756D), func_8AF03DF0, (s32)base);
+                    UiNode_SetCallback(func_8AC06D8C(ent[0], 0x66756B69), func_8AF04A54, 0);
                     func_8AC05ED4(ent[0], 0x79616A31, &D_8AF2C098);
                     func_8AC05ED4(ent[0], 0x79616A32, &D_8AF2C110);
                     oya = func_8AC06D8C(ent[0], 0x6F796131);
@@ -990,8 +990,8 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     winc = (u8 *)func_8AC06D8C(ent[0], 0x77696E63);
                     D_8AF2BF5C = (u8 *)func_8AC06D8C(ent[0], 0x6D696769);
                     D_8AF2BF58 = (u8 *)func_8AC06D8C(ent[0], 0x68696461);
-                    func_8004E308((s32)D_8AF2BF5C, func_8AF013D8, 0);
-                    func_8004E308((s32)D_8AF2BF58, func_8AF013D8, 0);
+                    UiNode_SetCallback((s32)D_8AF2BF5C, func_8AF013D8, 0);
+                    UiNode_SetCallback((s32)D_8AF2BF58, func_8AF013D8, 0);
                     D_8AF2BF48 = (u8 *)func_8AC06D8C(ent[0], 0x74616731);
                     D_8AF2BF4C = (u8 *)func_8AC06D8C(ent[0], 0x74616732);
                     func_8AC027D0(ent[0], 0x4D617331, D_8AF2BFC0, D_8AF2BFB8.unk_0);
@@ -1004,24 +1004,24 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     UiScript_CheckResources((u8 *)ent[2], 0);
                     waku = func_8AC06D8C(ent[0], 0x77616B75);
                     *(s32 *)(base + 0x4C8) = waku;
-                    func_8004E308(waku, func_8AF03E38, waku);
+                    UiNode_SetCallback(waku, func_8AF03E38, waku);
                     D_8AF2BF68 = (u8 *)func_8AC06D8C(ent[0], 0x6B6F6B31);
-                    func_8004E308((s32)D_8AF2BF68, func_8AF04A14, 0);
+                    UiNode_SetCallback((s32)D_8AF2BF68, func_8AF04A14, 0);
                     break;
                 case 0x31:
                     ResourceManager_LoadTextureFile(sfx);
                     ResourceManager_LoadTextureFile(0xB5);
                     ResourceManager_LoadTextureFile(0xB6);
                     D_8AF2BF60 = (u8 *)func_8AC06D8C(ent[0], 0x6F62695F);
-                    func_8004E308(ent[0], func_8AF03F14, (s32)base);
-                    func_8004E308(func_8AC06D8C(ent[0], 0x7469746C), func_8AF04894, (s32)base);
+                    UiNode_SetCallback(ent[0], func_8AF03F14, (s32)base);
+                    UiNode_SetCallback(func_8AC06D8C(ent[0], 0x7469746C), func_8AF04894, (s32)base);
                     slid = func_8AC06D8C(ent[0], 0x736C6964);
-                    func_8004E308(slid, func_8AF04340, (s32)base);
+                    UiNode_SetCallback(slid, func_8AF04340, (s32)base);
                     UiImageNode_SetAnimationCursor((void *)slid, D_8AF2C4E8);
                     UiImageNode_PlayAnimation((void *)slid, (s32)D_8AF26498);
                     su = (u8 *)func_8AC06D8C(ent[0], 0x735F755F);
                     D_8AF2C088 = *(s16 *)((u8 *)func_8AC06D8C(ent[0], 0x735F645F) + 0xA) - *(s16 *)(su + 0xA);
-                    func_8004E308(func_8AC06D8C(ent[0], 0x66756B69), func_8AF04A54, 0);
+                    UiNode_SetCallback(func_8AC06D8C(ent[0], 0x66756B69), func_8AF04A54, 0);
                     mark = (u8 *)func_8AC06D8C(ent[0], 0x6D61726B);
                     *(s16 *)(mark + 0x24) = sfx;
                     *(s16 *)(mark + 0x26) = 0;
@@ -1035,8 +1035,8 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     Audio_PlayMusic(7);
                     break;
                 default:
-                    func_8004E308(ent[0], func_8AF03FF8, (s32)base);
-                    func_8004E308(ent[1], func_8AF03F4C, (s32)base);
+                    UiNode_SetCallback(ent[0], func_8AF03FF8, (s32)base);
+                    UiNode_SetCallback(ent[1], func_8AF03F4C, (s32)base);
                     break;
             }
             if (winc != NULL) {
@@ -1267,65 +1267,65 @@ void func_8AF05EE0(void *arg0) {
     h2 = func_8AC06D8C(*entry, 0x53453032);
     h3 = func_8AC06D8C(*entry, 0x53453033);
     if (h1 != 0) {
-        func_8004E308(h1, (void *)&func_8AF03878, 0);
+        UiNode_SetCallback(h1, (void *)&func_8AF03878, 0);
     }
     if (h2 != 0) {
-        func_8004E308(h2, (void *)&func_8AF03878, 1);
+        UiNode_SetCallback(h2, (void *)&func_8AF03878, 1);
     }
     if (h3 != 0) {
-        func_8004E308(h3, (void *)&func_8AF03878, 2);
+        UiNode_SetCallback(h3, (void *)&func_8AF03878, 2);
     }
 
     h4 = func_8AC06D8C(*entry, 0x4A565331);
     h5 = func_8AC06D8C(*entry, 0x4A565332);
     h6 = func_8AC06D8C(*entry, 0x4A565333);
     if (h4 != 0) {
-        func_8004E308(h4, (void *)&func_8AF03BC4, 0);
+        UiNode_SetCallback(h4, (void *)&func_8AF03BC4, 0);
     }
     if (h5 != 0) {
-        func_8004E308(h5, (void *)&func_8AF03BC4, 1);
+        UiNode_SetCallback(h5, (void *)&func_8AF03BC4, 1);
     }
     if (h6 != 0) {
-        func_8004E308(h6, (void *)&func_8AF03BC4, 2);
+        UiNode_SetCallback(h6, (void *)&func_8AF03BC4, 2);
     }
 
     h7 = func_8AC06D8C(*entry, 0x4A564431);
     h8 = func_8AC06D8C(*entry, 0x4A564432);
     h9 = func_8AC06D8C(*entry, 0x4A564433);
     if (h7 != 0) {
-        func_8004E308(h7, (void *)&func_8AF03BC4, 3);
+        UiNode_SetCallback(h7, (void *)&func_8AF03BC4, 3);
     }
     if (h8 != 0) {
-        func_8004E308(h8, (void *)&func_8AF03BC4, 4);
+        UiNode_SetCallback(h8, (void *)&func_8AF03BC4, 4);
     }
     if (h9 != 0) {
-        func_8004E308(h9, (void *)&func_8AF03BC4, 5);
+        UiNode_SetCallback(h9, (void *)&func_8AF03BC4, 5);
     }
 
     h10 = func_8AC06D8C(*entry, 0x4A564331);
     h11 = func_8AC06D8C(*entry, 0x4A564332);
     h12 = func_8AC06D8C(*entry, 0x4A564333);
     if (h10 != 0) {
-        func_8004E308(h10, (void *)&func_8AF03BC4, 6);
+        UiNode_SetCallback(h10, (void *)&func_8AF03BC4, 6);
     }
     if (h11 != 0) {
-        func_8004E308(h11, (void *)&func_8AF03BC4, 7);
+        UiNode_SetCallback(h11, (void *)&func_8AF03BC4, 7);
     }
     if (h12 != 0) {
-        func_8004E308(h12, (void *)&func_8AF03BC4, 8);
+        UiNode_SetCallback(h12, (void *)&func_8AF03BC4, 8);
     }
 
     h13 = func_8AC06D8C(*entry, 0x4A564531);
     h14 = func_8AC06D8C(*entry, 0x4A564532);
     h15 = func_8AC06D8C(*entry, 0x4A564533);
     if (h13 != 0) {
-        func_8004E308(h13, (void *)&func_8AF03BC4, 9);
+        UiNode_SetCallback(h13, (void *)&func_8AF03BC4, 9);
     }
     if (h14 != 0) {
-        func_8004E308(h14, (void *)&func_8AF03BC4, 0xA);
+        UiNode_SetCallback(h14, (void *)&func_8AF03BC4, 0xA);
     }
     if (h15 != 0) {
-        func_8004E308(h15, (void *)&func_8AF03BC4, 0xB);
+        UiNode_SetCallback(h15, (void *)&func_8AF03BC4, 0xB);
     }
 
     func_8AF035E0(sub);

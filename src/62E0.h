@@ -24,8 +24,8 @@ typedef struct {
 /* Function prototypes */
 void SoftReset_ClearLines320(u16* buf);
 void SoftReset_ClearLines640(u16* buf);
-void func_800057DC(void);
-void func_800058B4(UNUSED void *arg0);
+void SoftReset_FadeFramebuffer(void);
+void SoftReset_ThreadMain(UNUSED void *arg0);
 void SoftReset_CreateThread(void);
 
 #endif // _62E0_H_

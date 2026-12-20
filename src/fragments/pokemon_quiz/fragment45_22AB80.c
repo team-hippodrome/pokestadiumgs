@@ -66,7 +66,7 @@ s32 func_8AB05A6C(s32 arg0, u8 *arg1) {
 }
 
 
-extern void func_8004E308(void *, s32 (*)(s32, u8 *), u8 *);
+extern void UiNode_SetCallback(void *, s32 (*)(s32, u8 *), u8 *);
 extern void func_8AC05E40(void *, u32, u8 *);
 extern void *func_8AC06D8C(void *, u32, ...);
 extern s32 UiScript_Load(s32);
@@ -88,7 +88,7 @@ void *func_8AB05B88(void) {
     temp_v0 = UiScript_Load(0xE0);
     UiScript_CheckResources(temp_v0, 0);
     var_s0 = (void **)MainPool_AllocState(main_pool_get_available(), 0);
-    D_8AB167A0 = func_8004EB58((s32)var_s0, temp_v0);
+    D_8AB167A0 = UiScript_Build((s32)var_s0, temp_v0);
     D_8AB16A14 = func_80040E80((s32)var_s0, &D_8AB1124C);
     MainPool_FinalizeAllocation((s32)var_s0);
     func_8AC06E98(D_8AB167A0);
@@ -96,13 +96,13 @@ void *func_8AB05B88(void) {
     D_8AB167A0->unk_02 |= 2;
     D_8AB167A4 = func_8AC06D8C(D_8AB167A0, 0x6A6F6231);
     D_8AB167A8 = func_8AC06D8C(D_8AB167A0, 0x6A6F6232);
-    func_8004E308(func_8AC06D8C(D_8AB167A0, 0x6579655F), func_8AC00270, NULL);
+    UiNode_SetCallback(func_8AC06D8C(D_8AB167A0, 0x6579655F), func_8AC00270, NULL);
     D_8AB167AC = func_8AC06D8C(D_8AB167A0, 0x6D6F6E64);
-    func_8004E308(D_8AB167AC, TextLabel_DrawCallback, &D_8AB167B0);
+    UiNode_SetCallback(D_8AB167AC, TextLabel_DrawCallback, &D_8AB167B0);
     func_8AB00B98((u8 *)D_8AB167AC, -1U);
     D_8AB11D00 = func_8AC06D8C(D_8AB167A0, 0x6D657373);
     *(u16 *)((u8 *)D_8AB11D00 + 2) &= 0xFFFE;
-    func_8004E308(D_8AB11D00, TextLabel_DrawCallback, D_8AB126A8);
+    UiNode_SetCallback(D_8AB11D00, TextLabel_DrawCallback, D_8AB126A8);
     func_8AB00B98((u8 *)D_8AB11D00, -1U);
     D_8AB168B0 = func_8AC06D8C(D_8AB167A0, 0x70696331);
     D_8AB168B4 = func_8AC06D8C(D_8AB167A0, 0x70696332);
@@ -114,7 +114,7 @@ void *func_8AB05B88(void) {
     D_8AB168CC = func_8AC06D8C(D_8AB167A0, 0x70636E34);
     D_8AB16964 = func_8AC06D8C(D_8AB167A0, 0x676F6F6F);
     D_8AB16954 = func_8AC06D8C(D_8AB167A0, 0x63646E62);
-    func_8004E308(D_8AB16954, func_8AB05A6C, NULL);
+    UiNode_SetCallback(D_8AB16954, func_8AB05A6C, NULL);
     D_8AB1695C = func_8AC06D8C(D_8AB167A0, 0x666B6931);
     D_8AB1695C->unk_02 &= 0xFFFD;
     D_8AB16960 = func_8AC06D8C(D_8AB167A0, 0x666B6932, &D_8AB1695C);
@@ -129,12 +129,12 @@ void *func_8AB05B88(void) {
     D_8AB16968 = func_8AC06D8C(D_8AB167A0, 0x7175736E, a2, a3);
     D_8AB16968->unk_02 &= 0xFFFD;
     D_8AB169F8 = func_8AC06D8C(D_8AB167A0, 0x73656E31, &D_8AB16968);
-    func_8004E308(D_8AB169F8, func_8AC0444C, NULL);
+    UiNode_SetCallback(D_8AB169F8, func_8AC0444C, NULL);
     D_8AB169FC = func_8AC06D8C(D_8AB167A0, 0x73656E32);
     D_8AB16A00 = func_8AC06D8C(D_8AB167A0, 0x73656E33);
     D_8AB16A04 = func_8AC06D8C(D_8AB167A0, 0x73656E34);
     var_s0 = &D_8AB169FC; do {
-        func_8004E308(*var_s0, func_8AC0456C, NULL);
+        UiNode_SetCallback(*var_s0, func_8AC0456C, NULL);
         var_s0++;
     } while (var_s0 != &D_8AB16A08);
     D_8AB16970 = func_8AC06D8C(D_8AB167A0, 0x6D6F6A30);
@@ -159,7 +159,7 @@ void *func_8AB05B88(void) {
     func_8AC06400(D_8AB168D8, D_8AB168D0);
     func_8AC00DF4(D_8AB167A0);
     D_8AB1696C = func_8AC06D8C(D_8AB167A0, 0x70617070);
-    func_8004E308(D_8AB1696C, func_8AC03D24, NULL);
+    UiNode_SetCallback(D_8AB1696C, func_8AC03D24, NULL);
     D_8AB1696C->unk_2C = -0x2301;
     D_8AB1696C->unk_30 = 0xFF;
     D_8AB16978 = func_8AC06D8C(D_8AB167A0, 0x73636F72);

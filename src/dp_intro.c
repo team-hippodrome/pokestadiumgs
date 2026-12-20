@@ -271,7 +271,7 @@ void Thread5_CreateThread(void) {
     D_800AA9E0.unk_A8A = 0;
     D_800AA9E0.unk_A8B = 0;
     D_800AA9E0.unk_A8C = 1.0f;
-    D_800AA9E0.unk_9E0 = (FramebufferInfo *)func_800071A4(0, 2, 0x280, 1, 1);
+    D_800AA9E0.unk_9E0 = (FramebufferInfo *)GfxImage_Allocate(0, 2, 0x280, 1, 1);
     Display_ClearFramebufferLine(1);
     Dma_WriteChunks(D_800AB4A0, (u8 *)0xB0000B70, (u8 *)0xB0000C70, 0);
 }
@@ -330,7 +330,7 @@ void func_80001FA8(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5, s32 a
 
 /*
  * Returns D_800AA9E0.unk_AB0.unk_0C as s32.
- * Called by func_800058B4 (//@src/62E0.c).
+ * Called by SoftReset_ThreadMain (//@src/62E0.c).
  */
 s32 func_80001FE4(void) {
     return (s32)D_800AA9E0.unk_AB0.unk_0C;

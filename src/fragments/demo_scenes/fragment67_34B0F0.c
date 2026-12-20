@@ -265,7 +265,7 @@ void func_8290EFA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5, u
     Mtx *sp7C;
     Vp *sp78;
 
-    temp_s1 = func_8000731C();
+    temp_s1 = GfxImage_GetCurrent();
     temp_s2 = Gfx_AllocDisplayList(sizeof(Vtx) * 4);
     sp7C = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
     sp78 = Gfx_AllocDisplayList(sizeof(Vp) * 1);

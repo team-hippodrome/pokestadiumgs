@@ -57,7 +57,7 @@ extern s32 func_8AC06D8C(s32, s32);
 
 extern void func_8AC03C28(void);
 
-extern void func_8004E308(s32, void *, void *);
+extern void UiNode_SetCallback(s32, void *, void *);
 
 
 
@@ -106,7 +106,7 @@ void func_8AF1EAF4(void) {
     pic0 = func_8AC06D8C(page, 0x70696330);
     pic1 = func_8AC06D8C(page, 0x70696363);
     *(u16 *)((u8 *)pic0 + 2) |= 1;
-    func_8004E308(pic0, func_8AC03C28, (void *)pic1);
+    UiNode_SetCallback(pic0, func_8AC03C28, (void *)pic1);
     D_8AF39110 = (void *)func_8AC06D8C(page, 0x6162746E);
     func_8AC05E40(page, 0x6162746E, D_8AF39118);
     func_8AC06400(D_8AF39118, D_8AF39110);

@@ -47,7 +47,7 @@ void Thread4_CreateThread(void) {
 }
 
 void func_8003539C(void) {
-    func_80021BBC();
+    Audio_UpdateMusic();
 }
 
 s32 Audio_StopProcessing(void) {
@@ -104,8 +104,8 @@ s32 Audio_SetModeBlocking(s32 mode, s32 arg1, s32 arg2) {
             while (tick == *(volatile s32 *)&D_8009486C) {
             }
         } while (Audio_GetPlayingNoteCount() != 0);
-        func_800260C0(mode, arg1, arg2);
-        while (func_80026298() == 0) {
+        Audio_StartModeChange(mode, arg1, arg2);
+        while (Audio_IsModeChangeDone() == 0) {
             readyTick = *(volatile s32 *)&D_8009486C;
             while (readyTick == *(volatile s32 *)&D_8009486C) {
             }

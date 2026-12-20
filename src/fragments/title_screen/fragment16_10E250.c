@@ -25,7 +25,7 @@ extern s32 D_82001EB4;
 extern void *BinArchive_Open(s32, s32, s32, s32);
 extern s32 UiScript_Load(s32, s16 *);
 extern s32 UiScript_CheckResources(s32, s32);
-extern s32 func_8004E308(s32, s32 (*)(s32, u8 *), s32);
+extern s32 UiNode_SetCallback(s32, s32 (*)(s32, u8 *), s32);
 
 // Fragment 16 (title screen) setup. Resets the menu state words, sets the
 // version-stamp delay D_82001D50 to half the current VI count plus 10, and
@@ -33,7 +33,7 @@ extern s32 func_8004E308(s32, s32 (*)(s32, u8 *), s32);
 // window config 0xA1; when that succeeds, func_82000DE8 stores its handle,
 // finalizes a main-pool allocation for D_82001CD0, and registers the
 // title/kuro/moji/EXPA archive callbacks func_82000D10/D24/D64/D80 through
-// func_8004E308. Finishes by resetting the fade state (func_8200070C) and
+// UiNode_SetCallback. Finishes by resetting the fade state (func_8200070C) and
 // caching resource 0x10's word at offset 0xC in D_82001EB4.
 void func_82000DE8(void) {
     s32 sp20;
@@ -61,12 +61,12 @@ void func_82000DE8(void) {
         UiScript_CheckResources(temp_v0, 0);
         temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
         sp1C = temp_v0_2;
-        D_82001CD0 = func_8004EB58(temp_v0_2, sp20);
+        D_82001CD0 = UiScript_Build(temp_v0_2, sp20);
         MainPool_FinalizeAllocation(sp1C);
-        func_8004E308(UiTree_FindNode(D_82001CD0, 0x7469746C), func_82000D10, 0);
-        func_8004E308(UiTree_FindNode(D_82001CD0, 0x6B75726F), (s32 (*)(s32, u8 *)) func_82000D24, 0);
-        func_8004E308(UiTree_FindNode(D_82001CD0, 0x6D6F6A69), (s32 (*)(s32, u8 *)) func_82000D64, 0);
-        func_8004E308(UiTree_FindNode(D_82001CD0, 0x45585041), (s32 (*)(s32, u8 *)) func_82000D80, 0);
+        UiNode_SetCallback(UiTree_FindNode(D_82001CD0, 0x7469746C), func_82000D10, 0);
+        UiNode_SetCallback(UiTree_FindNode(D_82001CD0, 0x6B75726F), (s32 (*)(s32, u8 *)) func_82000D24, 0);
+        UiNode_SetCallback(UiTree_FindNode(D_82001CD0, 0x6D6F6A69), (s32 (*)(s32, u8 *)) func_82000D64, 0);
+        UiNode_SetCallback(UiTree_FindNode(D_82001CD0, 0x45585041), (s32 (*)(s32, u8 *)) func_82000D80, 0);
     }
     func_8200070C();
     D_82001EB4 = (*(s32 *)((u8 *)(BinArchive_Open(func_800356CC(0x10), 0, 1, 1)) + (0xC)));

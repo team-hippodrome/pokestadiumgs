@@ -61,7 +61,7 @@ extern void BgStage_AdvanceFrame();
 extern void Audio_FadeOutMusic(s32);
 extern void func_8003CD84(void);
 extern void Gfx_LoadTextureBlock(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_8004E308(s32, s32 (*)(s32, void *), s32);
+extern void UiNode_SetCallback(s32, s32 (*)(s32, void *), s32);
 extern void Save_GetOptions(u8 *);
 extern void func_81600F0C(void *, s32, s32, s32, s32);
 extern void AreaSelect_InitFadeState(void);

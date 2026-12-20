@@ -13,10 +13,10 @@ typedef struct {
 
 /* Function prototypes */
 s32 func_8006D424(void);
-void func_8006D440(void);
+void Game_State05_Run(void);
 void Game_State19_Run(void);
 
 
-void func_8006D2C0(void);
+void FrameCounter_Update(void);
 
 #endif // _6DEC0_H_

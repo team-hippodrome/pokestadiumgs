@@ -271,12 +271,12 @@ void func_8290379C(void *arg0) {
 
 // Close to Pokemon Stadium's GalleryUI_DrawGradientQuad; GS takes the alpha as u8, does not
 // clear G_FOG, and adds G_SHADING_SMOOTH to the geometry mode.
-extern GfxImage *func_8000731C(void);
+extern GfxImage *GfxImage_GetCurrent(void);
 extern void *Gfx_AllocDisplayList(s32);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Mtx D_80094890;
 void func_82903808(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
-    GfxImage *temp_s1 = func_8000731C();
+    GfxImage *temp_s1 = GfxImage_GetCurrent();
     Vtx *temp_s2 = Gfx_AllocDisplayList(sizeof(Vtx) * 4);
     Mtx *sp84 = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
     Vp *sp80 = Gfx_AllocDisplayList(sizeof(Vp) * 1);

@@ -1159,16 +1159,16 @@ Gfx *Model_Draw(Gfx *arg0, void *arg1, s32 arg2) {
     return arg0;
 }
 
-extern s16 *func_80003240(s32);
+extern s16 *Util_ConvertAddrToVirtAddr(s32);
 s16 ModelRenderer_GetObjectType(void) {
     s16 result;
-    result = *func_80003240((s32)&D_8009491C->modelId);
+    result = *Util_ConvertAddrToVirtAddr((s32)&D_8009491C->modelId);
     return result;
 }
 
 extern s16 D_80129078;
 /**
- * Resets the model state for node arg0: clears the initialized flag (unk_02) of its three model entries and the state, zeroes D_80129078, then calls the fragment function resolved by func_80003240(func_81003ECC) if one is loaded. Skipped for node type 0xDB.
+ * Resets the model state for node arg0: clears the initialized flag (unk_02) of its three model entries and the state, zeroes D_80129078, then calls the fragment function resolved by Util_ConvertAddrToVirtAddr(func_81003ECC) if one is loaded. Skipped for node type 0xDB.
  * This makes ModelRenderer_UpdateModel rebuild the entry with Model_Initialize on the next draw.
  * Called by Model_InitDisplayObject (//@src/3FBE0.c).
  */
@@ -1190,7 +1190,7 @@ void ModelRenderer_ResetModelState(void *arg0)
 
       state->unk_02 = 0;
       D_80129078 = 0;
-      result = func_80003240((s32) func_81003ECC);
+      result = Util_ConvertAddrToVirtAddr((s32) func_81003ECC);
       if (result != 0)
       {
         ((void (*)(void *)) result)(arg0);
@@ -1215,7 +1215,7 @@ void ModelRenderer_AdvanceFrame(void *arg0) {
             state[3] = 1;
         }
         state[2] = (&D_80094904)[0];
-        ((void (*)(void))func_80003240((s32)func_81003F44))();
+        ((void (*)(void))Util_ConvertAddrToVirtAddr((s32)func_81003F44))();
     }
 }
 

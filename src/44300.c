@@ -58,14 +58,14 @@ PokeIconList44300 *PokeIcon_CreateRenderList(void *arg0, s32 arg1, s32 arg2, s32
         list->unk_18 = 0;
 
         if (arg0 != NULL) {
-            list->depth = func_800071A4(0, 2, arg2, arg3, 1);
+            list->depth = GfxImage_Allocate(0, 2, arg2, arg3, 1);
         }
 
         for (i = 0; i < arg1; i++) {
             list->slots[i].unk_00 = 0;
             list->slots[i].unk_04 = 0;
             list->slots[i].unk_1C = 0;
-            list->slots[i].image = (GfxImage *)func_800071A4(0, 2, arg2, arg3, 0);
+            list->slots[i].image = (GfxImage *)GfxImage_Allocate(0, 2, arg2, arg3, 0);
             list->slots[i].unk_20 = 0;
             _bzero(list->slots[i].image->img_p, arg2 * arg3 * 2);
             if (list->depth != NULL) {

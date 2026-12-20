@@ -1476,7 +1476,7 @@ void Save_SetGbTowerSettings(Pair80054210 *arg0) {
 s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
 
 /* Returns byte entry `arg0` of the Pokemon Academy record (save record type 0x13, read through
- * func_80053B38). Used when the Academy grants a completion reward. */
+ * Deck_ReadSaveEntry). Used when the Academy grants a completion reward. */
 u8 Save_GetAcademyEntry(s32 arg0) {
     u8 sp1F;
 

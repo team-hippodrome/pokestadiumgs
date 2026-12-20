@@ -283,7 +283,7 @@ void func_87F014C4(s32 arg0, s32 arg1) {
     *(s32 *)(D_87F0F610 + slot_offset + 0x14) = resource;
     if (resource != 0) {
         pool_block = MainPool_AllocState(main_pool_get_available(), 0);
-        *(s32 *)(D_87F0F610 + slot_offset + 0x20) = func_8004EB58((s32)pool_block,
+        *(s32 *)(D_87F0F610 + slot_offset + 0x20) = UiScript_Build((s32)pool_block,
             *(s32 *)(D_87F0F610 + slot_offset + 0x14));
         MainPool_FinalizeAllocation(pool_block);
         UiScript_CheckResources(*(u8 **)(D_87F0F610 + slot_offset + 0x14), (s32 *)(D_87F0F610 + 0x2C));

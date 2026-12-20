@@ -5,14 +5,14 @@
 
 
 extern s32 func_87F0EFA0;
-extern s32 (*func_80003240(s32 *))(s32 *);
+extern s32 (*Util_ConvertAddrToVirtAddr(s32 *))(s32 *);
 void Minigame_ProcessPlayerEvents(u8 *arg0, u8 arg1, s32 arg2) {
-    ((void (*)(u8 *, u8, s32))(void *)func_80003240(&func_87F0EFA0))(arg0, arg1, arg2);
+    ((void (*)(u8 *, u8, s32))(void *)Util_ConvertAddrToVirtAddr(&func_87F0EFA0))(arg0, arg1, arg2);
 }
 
 extern s32 func_87F0EDDC;
 void Minigame_UpdateControllerState(u8 *arg0, u8 arg1) {
-    ((void (*)(u8 *, u8))(void *)func_80003240(&func_87F0EDDC))(arg0, arg1);
+    ((void (*)(u8 *, u8))(void *)Util_ConvertAddrToVirtAddr(&func_87F0EDDC))(arg0, arg1);
 }
 
 
@@ -132,7 +132,7 @@ void func_80072264(u8 *arg0, u8 *arg1, s32 arg2) {
 
 extern u8 func_87F097B0;
 void Minigame_UpdatePlayerCounters(void) {
-    ((void (*)(void *, s8))(void *)func_80003240(&func_87F097B0))(&D_801291E0, D_8012B363);
+    ((void (*)(void *, s8))(void *)Util_ConvertAddrToVirtAddr(&func_87F097B0))(&D_801291E0, D_8012B363);
 }
 
 struct unk_D_8012B3E8;
@@ -306,20 +306,20 @@ block_6:
  */
 void func_80072738_padding(void) {}
 
-s32 (*func_80003240(s32 *))(s32 *);
+s32 (*Util_ConvertAddrToVirtAddr(s32 *))(s32 *);
 extern u8 func_87F0EE0C;
 void Minigame_ProcessInput(u8 *arg0) {
-    func_80003240(&func_87F0EE0C)(&D_801291E0);
+    Util_ConvertAddrToVirtAddr(&func_87F0EE0C)(&D_801291E0);
 }
 
 extern u8 func_87F0F390;
 void Minigame_ResetControllerPoll(u8 *arg0) {
-    func_80003240(&func_87F0F390)((s32 *)arg0);
+    Util_ConvertAddrToVirtAddr(&func_87F0F390)((s32 *)arg0);
 }
 
 extern u8 func_87F0F3E4;
 void Minigame_ResetRoundPlayers(u8 *arg0) {
-    func_80003240(&func_87F0F3E4)((s32 *)arg0);
+    Util_ConvertAddrToVirtAddr(&func_87F0F3E4)((s32 *)arg0);
 }
 
 #define SEG(x) (((((u32)(x)) & 0x0FF00000) >> 20) - 0x10)
@@ -328,7 +328,9 @@ extern u8 D_81000000[];
 extern u8 fragment26_ROM_START[];
 extern u8 fragment27_ROM_START[];
 #define G ((unk_D_801291E0 *)&D_801291E0)
-void func_800727D4(s32 arg0) {
+/* Game state 10 (and the attract demo with `arg0` 1): loads the mini-game
+ * libraries and runs the Mini-Game Park in its own 'mini' pool state. */
+void Game_State10_MiniGames(s32 arg0) {
     s32 state;
     main_pool_push_state(0x6D696E69);
     Fragment_Load(SEG(D_81A00000), fragment3_ROM_START, fragment3_ROM_END);

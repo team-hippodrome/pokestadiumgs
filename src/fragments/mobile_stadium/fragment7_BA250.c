@@ -2919,7 +2919,7 @@ void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *state, s32 resource_id) 
         data = UiScript_Load((s16)resource_id);
         UiScript_CheckResources((u8 *)data, 0);
         allocation = MainPool_AllocState(main_pool_get_available(), 0);
-        state->panel = (Fragment7PanelNode *)func_8004EB58((s32)allocation, data);
+        state->panel = (Fragment7PanelNode *)UiScript_Build((s32)allocation, data);
         state->panel->coord_08 += 86;
         MainPool_FinalizeAllocation(allocation);
     }

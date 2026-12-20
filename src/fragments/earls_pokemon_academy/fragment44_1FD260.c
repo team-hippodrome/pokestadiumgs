@@ -99,7 +99,7 @@ extern void *func_8AF00504(s16);
 extern s32 func_8AF003A8(s16);
 extern void func_8AC06E98(void *);
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(void *, void *, void *);
+extern void UiNode_SetCallback(void *, void *, void *);
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern void func_8AF0F220(u8);
 
@@ -211,7 +211,7 @@ void func_8AF0F2EC(void) {
         *e = 0;
         if (D_8AF2FA08[i] != NULL) {
             ("pane_win[%d] = 0x%08x\n", i, D_8AF2FA08[i]);
-            func_8004E308(D_8AF2FA08[i], func_8AF0F1A0, (void *)i);
+            UiNode_SetCallback(D_8AF2FA08[i], func_8AF0F1A0, (void *)i);
             PokeIcon_SetSlotBackdropCallback(D_8AF26A44, i, func_8AF0EFF0);
         }
     }
@@ -244,7 +244,7 @@ void func_8AF0F2EC(void) {
         if (D_8AF2FA20[i] != NULL && D_8AF2FA38[i] != NULL && D_8AF2F9D0[i] > 0) {
             D_8AF2FA20[i]->x = 0;
             D_8AF2FA20[i]->y = D_8AF2F9D0[i] - 1;
-            func_8004E308(D_8AF2FA38[i], func_8AF0F040, (void *)(s32)D_8AF2F9D0[i]);
+            UiNode_SetCallback(D_8AF2FA38[i], func_8AF0F040, (void *)(s32)D_8AF2F9D0[i]);
         }
     }
 
@@ -756,9 +756,9 @@ void func_8AF10D08(void) {
     D_8AF300C8 = (void *)func_8AC06D8C(page, 0x74655F31);
     D_8AF300CC = (void *)func_8AC06D8C(page, 0x74655F32);
     D_8AF300D0 = (void *)func_8AC06D8C(page, 0x74655F33);
-    func_8004E308((void *)D_8AF300C8, (void *)func_8AF013D8, NULL);
-    func_8004E308((void *)D_8AF300CC, (void *)func_8AF013D8, NULL);
-    func_8004E308((void *)D_8AF300D0, (void *)func_8AF013D8, NULL);
+    UiNode_SetCallback((void *)D_8AF300C8, (void *)func_8AF013D8, NULL);
+    UiNode_SetCallback((void *)D_8AF300CC, (void *)func_8AF013D8, NULL);
+    UiNode_SetCallback((void *)D_8AF300D0, (void *)func_8AF013D8, NULL);
     D_8AF300D4 = (void *)func_8AC06D8C(page, 0x626F6F6B);
     D_8AF3011C = (void *)func_8AC06D8C(page, 0x6E5F7769);
     D_8AF30120 = (void *)func_8AC06D8C(page, 0x745F7769);
@@ -782,10 +782,10 @@ void func_8AF10D08(void) {
     D_8AF30150 = (void *)func_8AC06D8C(page, 0x6B5F325F);
     D_8AF3014C->unk_02 &= 0xFFFE;
     D_8AF3014C->unk_02 &= 0xFFFD;
-    func_8004E308((void *)D_8AF30138, (void *)func_8AF10570, NULL);
-    func_8004E308((void *)D_8AF30140, (void *)func_8AF1060C, NULL);
-    func_8004E308((void *)D_8AF30148, (void *)func_8AF106A8, NULL);
-    func_8004E308((void *)D_8AF30150, (void *)func_8AF10784, NULL);
+    UiNode_SetCallback((void *)D_8AF30138, (void *)func_8AF10570, NULL);
+    UiNode_SetCallback((void *)D_8AF30140, (void *)func_8AF1060C, NULL);
+    UiNode_SetCallback((void *)D_8AF30148, (void *)func_8AF106A8, NULL);
+    UiNode_SetCallback((void *)D_8AF30150, (void *)func_8AF10784, NULL);
     page = func_8AF003A8(0x35);
     func_8AC02C80(page, 0x74697431, 0x74697432, D_8AF300E8);
     D_8AF30114 = (void *)func_8AC06D8C(page, 0x7469746C);
@@ -1543,12 +1543,12 @@ void func_8AF12EB8(void) {
     fourth = func_8AC06D8C(page, 0x65727334);
     fifth = func_8AC06D8C(page, 0x65727335);
     sixth = func_8AC06D8C(page, 0x65727336);
-    func_8004E308(first, (void *)func_8AC039A4, (s32 *)0xFFF1);
-    func_8004E308(second, (void *)func_8AC039A4, (s32 *)0xFFF1);
-    func_8004E308(third, (void *)func_8AC039A4, (s32 *)0xFFF1);
-    func_8004E308(fourth, (void *)func_8AC039A4, (s32 *)0xFFF1);
-    func_8004E308(fifth, (void *)func_8AC039A4, (s32 *)0xFFF1);
-    func_8004E308(sixth, (void *)func_8AC039A4, (s32 *)0xFFF1);
+    UiNode_SetCallback(first, (void *)func_8AC039A4, (s32 *)0xFFF1);
+    UiNode_SetCallback(second, (void *)func_8AC039A4, (s32 *)0xFFF1);
+    UiNode_SetCallback(third, (void *)func_8AC039A4, (s32 *)0xFFF1);
+    UiNode_SetCallback(fourth, (void *)func_8AC039A4, (s32 *)0xFFF1);
+    UiNode_SetCallback(fifth, (void *)func_8AC039A4, (s32 *)0xFFF1);
+    UiNode_SetCallback(sixth, (void *)func_8AC039A4, (s32 *)0xFFF1);
     D_8AF31188 = (void *)func_8AC06D8C(page, 0x7469746C);
     D_8AF31188->unk_30 = 0x3B;
     D_8AF31188->unk_32 = 0x9F;

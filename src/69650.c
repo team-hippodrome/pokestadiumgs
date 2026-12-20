@@ -9,7 +9,7 @@ extern void _bzero(void *, s32);
 
 /*
  * If arg0 is not NULL, zeroes 0x5C bytes at arg0, sets unk_00 to 0 and copies a Copy9Layout from arg1 into unk_04.
- * Called by func_80068CBC (same file).
+ * Called by FreeBattle_RunRules (same file).
  */
 void func_80068A50(void *arg0, void *arg1) {
     if (arg0 != NULL) {
@@ -92,7 +92,7 @@ extern void BattleSetup_SetTrainerSet(u16, s32, s32);
 /*
  * Builds a scene configuration from the default block D_8009DF30 and the fields of arg0, calling func_80068AB0 with arg0->unk_44
  * and then BattleSetup_SetRules or BattleSetup_SetCustomRules.
- * Called by func_80068CBC (same file).
+ * Called by FreeBattle_RunRules (same file).
  */
 void func_80068B78(Unk68B78 *arg0) {
     SceneConfig69650 sp38;
@@ -138,7 +138,9 @@ extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];
 extern void Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, void *);
-s32 func_80068CBC(void *arg0) {
+/* Runs the Free Battle rules screen (fragment 6) on a 0x5C-byte copy of the
+ * battle setup and returns its result. */
+s32 FreeBattle_RunRules(void *arg0) {
     s32 var_v1;
     s32 sp2C;
     void *temp_v0;
@@ -185,7 +187,9 @@ extern s32 func_8006A328(u16);
 extern s32 func_8006A2F8(u16);
 extern void func_8006A2EC(void);
 
-void func_80068E14(void) {
+/* Game state 16: Free Battle. Runs the rules screen, team entry, battle prep,
+ * battle order select and the battle engine in a loop. */
+void Game_State16_FreeBattle(void) {
     s32 state;
     void *sp90;
     void *sp8C;
@@ -217,7 +221,7 @@ void func_80068E14(void) {
                 _bzero(&sp64, sizeof(Copy9Layout));
             }
             BattleSetup_ResetTeamEntry();
-            if (func_80068CBC(&sp64) != 0) {
+            if (FreeBattle_RunRules(&sp64) != 0) {
                 if ((BattleSetup_GetModeCode() & 0xFF) != 2U) {
                     state = 3;
                 } else {

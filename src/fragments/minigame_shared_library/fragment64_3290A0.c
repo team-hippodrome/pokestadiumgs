@@ -371,7 +371,7 @@ if (*(s32 *)arg1 != 0) {
 state = MainPool_AllocState(main_pool_get_available(), 0);
 *(s32 *)(arg1 + 12) = func_80040E80(state, D_87F10D00);
 func_80037E9C(0, D_87F15B70);
-*(s32 *)(arg1 + 4) = func_8004EB58(state, *(s32 *)arg1);
+*(s32 *)(arg1 + 4) = UiScript_Build(state, *(s32 *)arg1);
 MainPool_FinalizeAllocation(state);
 UiScript_CheckResources(*(s32 *)arg1, (u32 *)(arg1 + 8));
 ResourceManager_LoadTextureFile(427);

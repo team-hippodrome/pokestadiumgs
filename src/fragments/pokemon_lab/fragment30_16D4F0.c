@@ -336,7 +336,7 @@ void func_88100C80(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5) {
         return;
     }
 
-    dims = (s16 *)func_8000731C();
+    dims = (s16 *)GfxImage_GetCurrent();
     vertices = Gfx_AllocDisplayList(sizeof(Vtx) * 4);
     matrix = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
     viewport = Gfx_AllocDisplayList(sizeof(Vp) * 1);

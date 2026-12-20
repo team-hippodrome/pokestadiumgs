@@ -4,7 +4,9 @@ extern void _bzero(void *, s32);
 
 
 
-OSPiHandle *func_80006540(void) {
+/* Returns the PI handle for cartridge SRAM at 0x08000000, setting it up on
+ * first use. Same as Stadium 1's Storage_GetSramHandle. */
+OSPiHandle *Storage_GetSramHandle(void) {
     static OSPiHandle sramHandle;
 
     void *baseAddr = OS_PHYSICAL_TO_K1(0x08000000);
@@ -28,7 +30,7 @@ s32 Storage_ReadSram(void *arg0) {
     OSIoMesg msg;
     OSPiHandle *handle;
     struct Func800065DCState *p = (struct Func800065DCState *)arg0;
-    handle = (OSPiHandle *)(u32)func_80006540();
+    handle = (OSPiHandle *)(u32)Storage_GetSramHandle();
     msg.hdr.pri = 0;
     msg.hdr.retQueue = &D_800D0474;
     msg.dramAddr = p->vaddr;
@@ -45,7 +47,7 @@ s32 func_80006664(void *arg0) {
     OSIoMesg msg;
     OSPiHandle *handle;
     struct Func80006664State *p = (struct Func80006664State *)arg0;
-    handle = (OSPiHandle *)(u32)func_80006540();
+    handle = (OSPiHandle *)(u32)Storage_GetSramHandle();
     msg.hdr.pri = 0;
     msg.hdr.retQueue = &D_800D0474;
     msg.dramAddr = p->vaddr;
@@ -108,7 +110,9 @@ s32 Storage_StartFlashWriteBuffer(void *arg0) {
     return 0;
 }
 
-void func_800068C4(void *arg0) {
+/* Storage thread: initializes flash, then serves queued save requests forever.
+ * Same as Stadium 1's Storage_ThreadEntry. */
+void Storage_ThreadEntry(void *arg0) {
     struct unk_func_800068C4 { u8 unk0; u8 filler[0x27]; s32 unk28; };
     struct unk_func_800068C4 *req;
     OSMesg result;
@@ -150,7 +154,7 @@ void rsp_init(void) {
     osCreateMesgQueue(&D_800D0474, &D_800D043C, 1);
     osCreateMesgQueue(&D_800D045C, &D_800D03FC, 0x10);
     osCreatePiManager(0x96, &D_800D0444, &D_800D033C, 0x20);
-    osCreateThread(&D_800CE170, 0x14, func_800068C4, NULL, &D_800D0320, 0x5A);
+    osCreateThread(&D_800CE170, 0x14, Storage_ThreadEntry, NULL, &D_800D0320, 0x5A);
     osStartThread(&D_800CE170);
 }
 

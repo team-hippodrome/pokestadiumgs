@@ -21,7 +21,7 @@ extern u8 D_80128BF0[]; extern void _bzero(void *, s32); void func_8006D240(void
 
 /*
  * Looks up a record with func_8006D1A0(arg0 & 0xFF00) and returns 1 when the record's low byte has any bit of arg0's low byte set, else 0. Returns 0 when no record is found.
- * Called by func_80066D24 (//@src/674D0.c), func_820014C4 and func_82001688 (//@src/fragments/title_screen/fragment16_10E250.c),
+ * Called by Game_State08_Stadium (//@src/674D0.c), func_820014C4 and func_82001688 (//@src/fragments/title_screen/fragment16_10E250.c),
  * func_82504628 (//@src/fragments/gym_leader_castle/fragment21_143DD0.c) and func_826003BC (//@src/fragments/battle_prep/fragment20_1280F0.c).
  */
 s32 func_8006D268(u16 arg0) {

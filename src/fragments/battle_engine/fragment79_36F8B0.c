@@ -1363,7 +1363,7 @@ void func_841031F4(u8 *record, void *arg1, s32 matrix) {
         model = *(u8 **)(entry + 4);
         type = *(u16 *)entry;
         count = *(u16 *)(entry + 2);
-        draw = (void (*)(u8 *, s32))func_80003240(func_8100348C);
+        draw = (void (*)(u8 *, s32))Util_ConvertAddrToVirtAddr(func_8100348C);
         func_84102B3C(record, (void *)matrix, type);
         for (i = 0; i < count; i++) {
             draw(record, *(s32 *)model);
@@ -1383,7 +1383,7 @@ void func_841032F0(u8 *record, s32 matrix) {
 
     model = *(u8 **)(D_8418CB88 + 4);
     type = *(u16 *)D_8418CB88;
-    draw = (void (*)(u8 *, s32))func_80003240(func_8100348C);
+    draw = (void (*)(u8 *, s32))Util_ConvertAddrToVirtAddr(func_8100348C);
     func_84102B3C(record, (void *)matrix, type);
     draw(record, *(s32 *)model);
     func_84102E84(*(u16 *)(model + count_offset), record);

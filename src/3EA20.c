@@ -249,10 +249,10 @@ void ModelAnim_BeginCurveContext(S1_unk_D_86002F58_004_000_040_raw *arg0, u16 ar
             ctx->flags = arg0->unk_04->unk_00;
             ctx->currentFrame = arg0->unk_08.raw >> 16;
             ctx->curveData = data;
-            ctx->channels = func_80003240(data->unk_0C);
-            ctx->translationValues = func_80003240(data->unk_10);
-            ctx->rotationValues = func_80003240(data->unk_14);
-            ctx->scaleValues = func_80003240(data->unk_18);
+            ctx->channels = Util_ConvertAddrToVirtAddr(data->unk_0C);
+            ctx->translationValues = Util_ConvertAddrToVirtAddr(data->unk_10);
+            ctx->rotationValues = Util_ConvertAddrToVirtAddr(data->unk_14);
+            ctx->scaleValues = Util_ConvertAddrToVirtAddr(data->unk_18);
             if (ctx->currentFrame < 0) {
                 ctx->currentFrame = 0;
             }
@@ -298,7 +298,7 @@ void ModelAnim_EvaluateJointTransform(S1_Vec3f *arg0, S1_Vec3s *arg1, S1_Vec3f *
 void ModelAnim_ClearTransformChannel(S1_unk_D_86002F58_004_000 *arg0) { arg0->unk_040.unk_00 = -1; arg0->unk_040.unk_04 = NULL; }
 
 s32 ModelAnim_BindTransformCurve(S1_unk_D_86002F58_004_000* arg0, s16 arg1, void* arg2, s32 arg3) {
-    S1_unk_D_86002F58_004_000_040_004* temp_v0 = func_80003240(arg2);
+    S1_unk_D_86002F58_004_000_040_004* temp_v0 = Util_ConvertAddrToVirtAddr(arg2);
     S1_unk_D_86002F58_004_000_040* ptr = &arg0->unk_040;
 
     if ((temp_v0 != ptr->unk_04) || (arg1 != ptr->unk_00)) {
@@ -362,8 +362,8 @@ void ModelAnim_BeginEventContext(S1_unk_D_86002F58_004_000_054 *state, u16 rende
             context->active = 1;
             context->frame = state->unk_08;
             context->data = data;
-            context->indices = func_80003240(data->unk_0C);
-            context->values = func_80003240(data->unk_10);
+            context->indices = Util_ConvertAddrToVirtAddr(data->unk_0C);
+            context->values = Util_ConvertAddrToVirtAddr(data->unk_10);
             if (context->frame < 0) {
                 context->frame = 0;
             }
@@ -392,7 +392,7 @@ void ModelAnim_GetEventAtFrame(s32 *arg0, s32 arg1, s32 arg2) {
 void ModelAnim_ClearEventTrack(S1_unk_D_86002F58_004_000 *arg0) { arg0->unk_054.unk_00 = -1; arg0->unk_054.unk_04 = NULL; }
 
 s16 ModelAnim_BindEventTrack(S1_unk_D_86002F58_004_000* arg0, s16 arg1, s32 arg2) {
-    S1_unk_D_86002F58_004_000_054_004* temp_v0 = func_80003240(arg2);
+    S1_unk_D_86002F58_004_000_054_004* temp_v0 = Util_ConvertAddrToVirtAddr(arg2);
     S1_unk_D_86002F58_004_000_054* ptr = &arg0->unk_054;
 
     if ((temp_v0 != ptr->unk_04) || (arg1 != ptr->unk_00)) {

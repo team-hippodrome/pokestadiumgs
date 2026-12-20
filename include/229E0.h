@@ -161,7 +161,7 @@ extern u8 GbAudio_GetActiveChannelMask(void); void func_80026098(void) ;
 
 s32 func_80018ACC();
 extern u8 D_80090B64;
-s32 func_80026298(void) ;
+s32 Audio_IsModeChangeDone(void) ;
 
 extern s32 D_80090B60;
 extern u8 D_80090B68;
@@ -818,12 +818,12 @@ u8 GbAudio_GetActiveChannelMask(void) ;
 
 extern s32 D_80094570;
 
-void func_80034FE0(void) ;
+void GbAudio_Tick(void) ;
 
 extern OSMesgQueue D_800D2D60;
 extern OSPiHandle *D_800D2D78;
 extern void *D_800D2D7C;
-void func_80035020(s32 arg0) ;
+void Rom_InitDevice(s32 arg0) ;
 
 void Audio_ReadRomBlocking(u32 rom, u8 *destination, u32 remaining) ;
 
@@ -864,7 +864,7 @@ extern void Audio_ThreadMain(void *);
 extern s32 D_80124D00[19];
 void Thread4_CreateThread(void) ;
 
-extern void func_80021BBC(void);
+extern void Audio_UpdateMusic(void);
 void func_8003539C(void) ;
 
 s32 Audio_StopProcessing(void) ;
@@ -882,7 +882,7 @@ void Audio_ResetModeSelector(void) ;
 extern s32 D_80094868;
 void Audio_EnableModeFlag(void) ;
 
-extern void func_800260C0(s32, s32, s32);
+extern void Audio_StartModeChange(s32, s32, s32);
 extern void func_800262F0(void);
 s32 Audio_SetModeBlocking(s32 mode, s32 arg1, s32 arg2) ;
 
@@ -961,7 +961,7 @@ void MtxF_ApplyScaleTransform(void *a0,s32 a1,s32 a2,s32 a3,f32 a4);
 
 void MtxF_SetOrthonormalBasis(f32 matrix[4][4], Vec3f *up_direction, Vec3f *position, s32 rotation_y) ;
 
-extern void *func_80003240();
+extern void *Util_ConvertAddrToVirtAddr();
 extern Vtx *GeoOverlay_BuildFadeQuad(S1_unk_D_86002F34_00C_0CC *, S1_unk_D_86002F34_00C_040 *);
 extern Mtx D_80094890;
 void MtxF_Multiply(MtxF* arg0, MtxF* arg1, MtxF* arg2) ;
@@ -1266,7 +1266,7 @@ extern u8 D_1000D08[];
 // Project the model shadow onto y = 0 and fade it with height.
 void Geo_NodeShadow(S1_unk_D_86002F34_alt12 *node) ;
 
-extern void func_8006D2C0(void);
+extern void FrameCounter_Update(void);
 void Geo_RenderRootNode(u8 *node) ;
 
 void Geo_ProcessCallbacks(S1_GraphNode *root, s32 event) ;

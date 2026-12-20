@@ -141,7 +141,7 @@ void StageLoader_SetupFrame(void) {
     if (D_80087230 != 0) { print_profiler_metrics(); }
     TextRenderer_FlushQueuedStrings(&D_800D0510, StageContext_IsHighResolution());
     if (D_80087230 != 0) { draw_profiler(D_80087230 - 1); }
-    if (D_80087230 != 0) { if (D_80087234 != 0) { func_800034E4(&D_800D0510); } }
+    if (D_80087230 != 0) { if (D_80087234 != 0) { MainPool_DrawUsageBar(&D_800D0510); } }
     gDPFullSync(D_800D0510++);
     gSPEndDisplayList(D_800D0510++);
     Gfx_AllocDisplayList(0);
@@ -208,11 +208,11 @@ StageContextRecord *StageContext_Allocate(s8 resolution, s8 mode, s8 imageCount,
         if (allocate != 0) {
             index = 0;
             while (index < context->imageCount) {
-                context->images[index] = func_800071A4(0, 2, context->width, context->height, 1);
+                context->images[index] = GfxImage_Allocate(0, 2, context->width, context->height, 1);
                 index++;
             }
             if (context->depthFlag == 1) {
-                depth = func_800071A4(0, 2, context->width, context->height, 0);
+                depth = GfxImage_Allocate(0, 2, context->width, context->height, 0);
                 index = 0;
                 while (index < context->imageCount) {
                     GfxImage_AttachDepthBuffer((u8 *)(u32)context->images[index], (u8 *)(u32)depth);

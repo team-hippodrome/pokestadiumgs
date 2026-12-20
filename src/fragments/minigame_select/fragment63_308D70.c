@@ -554,7 +554,7 @@ void func_87E069A4(u8 *arg0) {
 /* mkdraft:func_87E069A4 end */
 
 void func_87E06B18(void *arg0) {
-    (*(s32 *)((u8 *)(arg0) + (0x5C))) = func_800071A4(0, 2, 0x102, 0x17, 0);
+    (*(s32 *)((u8 *)(arg0) + (0x5C))) = GfxImage_Allocate(0, 2, 0x102, 0x17, 0);
 }
 
 extern s32 PokeIcon_AllocLoadContext(s32);
@@ -593,7 +593,7 @@ void func_87E06BCC(u8 *arg0) {
         *(s32 *)(record + 0x88) = 0;
         *(s32 *)(record + 0x8C) = unk;
         *(f32 *)(record + 0x94) = 0.0f;
-        temp = func_800071A4(0, 2, 0x40, 0x40, 0);
+        temp = GfxImage_Allocate(0, 2, 0x40, 0x40, 0);
     }
 }
 /* mkdraft:func_87E06BCC end */

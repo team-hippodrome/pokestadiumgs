@@ -19,7 +19,7 @@ void GeoNode_Init(S1_GraphNode* arg0, u8 arg1) {
  * calls the callback with event 0. Same as Stadium 1's GeoNode_SetCallback. */
 void GeoNode_SetCallback(S1_GraphNode* arg0, S1_func_D_86002F34_000_010 arg1, void* arg2) {
     if (arg1 != NULL) {
-        arg1 = func_80003240(arg1);
+        arg1 = Util_ConvertAddrToVirtAddr(arg1);
     }
 
     if (arg0 != NULL) {

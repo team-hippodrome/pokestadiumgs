@@ -1271,7 +1271,7 @@ void func_816083A4(void) {
     s16 *dims;
     Mtx *matrix;
     Vp *viewport;
-    dims = (s16 *)func_8000731C();
+    dims = (s16 *)GfxImage_GetCurrent();
     matrix = Gfx_AllocDisplayList(0x40);
     viewport = Gfx_AllocDisplayList(0x10);
     Gfx_SetViewportDimensions(viewport, dims[2], dims[3]);
@@ -1361,7 +1361,7 @@ void func_81608918(s32 arg0, s32 arg1, f32 *arg2) {
 
 
 // Returns the previously cached image pointer while adopting the current one:
-// func_8000731C returns the GfxImage that GfxImage_SetRenderTarget bound last
+// GfxImage_GetCurrent returns the GfxImage that GfxImage_SetRenderTarget bound last
 // (D_80087220), whose img_p field sits at offset 8. With no render target
 // bound, the cached pointer is returned unchanged.
 //@src/7A50.c
@@ -1370,7 +1370,7 @@ s32 func_816089E0(void) {
     s32 previous;
     s32 target;
 
-    target = func_8000731C();
+    target = GfxImage_GetCurrent();
     if ((target != 0) && (*(s32 *)((u8 *)target + 8) != 0)) {
         previous = *cached_image;
         *cached_image = *(s32 *)((u8 *)target + 8);

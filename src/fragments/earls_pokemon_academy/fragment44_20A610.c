@@ -148,7 +148,7 @@ void func_8AF1C804(void) {
 // func_8AF1C830 (src/fragments/44/fragment44_20A610.c) - matched C body.
 // US target: asm/us/nonmatchings/fragments/44/fragment44_20A610/func_8AF1C830.s
 
-extern void func_8004E308(s32, s32 *, s32 *);
+extern void UiNode_SetCallback(s32, s32 *, s32 *);
 extern s16 func_8AC01354(u8 *, s32);
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern void func_8AC05E40(s32, s32, s32);
@@ -197,9 +197,9 @@ void func_8AF1C830(void) {
     D_8AF377D0 = (u8 *)func_8AC06D8C(page, 0x755F755F);
     D_8AF377CC->unk_02 &= 0xFFFE;
     D_8AF377CC->unk_02 &= 0xFFFD;
-    func_8004E308((s32)D_8AF377C0, (s32 *)func_8AF1C3A0, NULL);
-    func_8004E308((s32)D_8AF377C8, (s32 *)func_8AF1C43C, NULL);
-    func_8004E308((s32)D_8AF377D0, (s32 *)func_8AF1C4D8, NULL);
+    UiNode_SetCallback((s32)D_8AF377C0, (s32 *)func_8AF1C3A0, NULL);
+    UiNode_SetCallback((s32)D_8AF377C8, (s32 *)func_8AF1C43C, NULL);
+    UiNode_SetCallback((s32)D_8AF377D0, (s32 *)func_8AF1C4D8, NULL);
     page = func_8AF003A8(0x35);
     func_8AC02C80(page, 0x74697431, 0x74697432, D_8AF37728);
     D_8AF37790 = (u8 *)func_8AC06D8C(page, 0x7469746C);

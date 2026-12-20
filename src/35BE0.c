@@ -2,14 +2,18 @@
 #include "35BE0.h"
 
 
-void func_80034FE0(void) {
+/* Runs the Game Boy music engine for one tick when it is enabled, then counts
+ * the audio frame. */
+void GbAudio_Tick(void) {
     if ((s8) D_80090B8C != 0) {
         func_80034DF0();
     }
     D_80094570 += 1;
 }
 
-void func_80035020(s32 arg0) {
+/* Initializes the cartridge ROM PI handle (unless `arg0` is 1) and its message
+ * queue. Same as Stadium 1's Rom_InitDevice. */
+void Rom_InitDevice(s32 arg0) {
     if (arg0 != 1) {
         D_800D2D78 = osCartRomInit();
     }

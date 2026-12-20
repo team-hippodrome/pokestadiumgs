@@ -49,7 +49,7 @@ void func_81400194(void) {
     s32 temp_v0;
 
     BgStage_DrawFrame();
-    temp_v0 = func_8000731C();
+    temp_v0 = GfxImage_GetCurrent();
     D_814077B4 = D_814077B8;
     if (temp_v0 != 0) {
         D_814077B8 = (*(s32 *)((u8 *)(temp_v0) + (8)));

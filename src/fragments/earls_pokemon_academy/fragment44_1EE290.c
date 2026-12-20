@@ -185,7 +185,7 @@ u8 *func_8AF00410(s16 arg0) {
     dc6c = UiScript_Load(arg0);
     UiScript_CheckResources((u8 *)dc6c, NULL);
     allocState = MainPool_AllocState(main_pool_get_available(), 0);
-    rec = (u8 *)func_8004EB58((s32)allocState, dc6c);
+    rec = (u8 *)UiScript_Build((s32)allocState, dc6c);
     *(s32 *)(entry + 8) = (s32)rec;
     MainPool_FinalizeAllocation(allocState);
     *(u16 *)(rec + 2) |= 1;
@@ -226,7 +226,7 @@ u8 *func_8AF00504(s16 arg0) {
     load.stream = UiScript_Load(arg0);
     UiScript_CheckResources((u8 *)load.stream, NULL);
     load.pool = MainPool_AllocState(main_pool_get_available(), 0);
-    load.record = (u8 *)func_8004EB58((s32)load.pool, load.stream);
+    load.record = (u8 *)UiScript_Build((s32)load.pool, load.stream);
     *(s32 *)(load.entry + 8) = (s32)load.record;
     MainPool_FinalizeAllocation(load.pool);
     *(u16 *)(load.record + 2) |= 1;

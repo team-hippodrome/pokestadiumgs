@@ -721,7 +721,7 @@ void func_87E10B30(void) {
         resource = UiScript_Load(*ids);
         if (resource != 0) {
             pool = MainPool_AllocState(main_pool_get_available(), 0);
-            *(s32 *)slot = func_8004EB58((s32)pool, resource);
+            *(s32 *)slot = UiScript_Build((s32)pool, resource);
             MainPool_FinalizeAllocation((S1_MemoryBlock *)pool);
             UiScript_CheckResources((u8 *)resource, &errors);
             *(s32 *)((u8 *)D_87E1EBB8 + 0x2BC) |= errors;
@@ -738,7 +738,7 @@ void func_87E10B30(void) {
         resource = UiScript_Load(*ids);
         if (resource != 0) {
             pool = MainPool_AllocState(main_pool_get_available(), 0);
-            *(s32 *)slot = func_8004EB58((s32)pool, resource);
+            *(s32 *)slot = UiScript_Build((s32)pool, resource);
             MainPool_FinalizeAllocation((S1_MemoryBlock *)pool);
             UiScript_CheckResources((u8 *)resource, &errors);
             *(s32 *)((u8 *)D_87E1EBB8 + 0x2BC) |= errors;
@@ -755,7 +755,7 @@ void func_87E10B30(void) {
         resource = UiScript_Load(*ids);
         if (resource != 0) {
             pool = MainPool_AllocState(main_pool_get_available(), 0);
-            *(s32 *)slot = func_8004EB58((s32)pool, resource);
+            *(s32 *)slot = UiScript_Build((s32)pool, resource);
             MainPool_FinalizeAllocation((S1_MemoryBlock *)pool);
             UiScript_CheckResources((u8 *)resource, &errors);
             *(s32 *)((u8 *)D_87E1EBB8 + 0x2BC) |= errors;
@@ -776,7 +776,7 @@ void func_87E10B30(void) {
         resource = UiScript_Load(*ids);
         if (resource != 0) {
             pool = MainPool_AllocState(main_pool_get_available(), 0);
-            *(s32 *)slot = func_8004EB58((s32)pool, resource);
+            *(s32 *)slot = UiScript_Build((s32)pool, resource);
             MainPool_FinalizeAllocation((S1_MemoryBlock *)pool);
             UiScript_CheckResources((u8 *)resource, &errors);
             *(s32 *)((u8 *)D_87E1EBB8 + 0x2BC) |= errors;

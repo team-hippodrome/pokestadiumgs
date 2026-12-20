@@ -105,7 +105,7 @@ void Gfx_SetupOrthoProjection(void) {
     s16 *dims;
     Mtx *matrix;
     Vp *viewport;
-    dims = (s16 *)func_8000731C();
+    dims = (s16 *)GfxImage_GetCurrent();
     matrix = Gfx_AllocDisplayList(0x40);
     viewport = Gfx_AllocDisplayList(0x10);
     Gfx_SetViewportDimensions(viewport, dims[2], dims[3]);

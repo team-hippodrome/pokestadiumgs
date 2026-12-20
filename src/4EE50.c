@@ -71,9 +71,9 @@ struct TargetGraphNode {
     void* unk_20;
 };
 // Attaches a callback to node and calls it with event 0.
-void func_8004E308(TargetGraphNode* arg0, TargetGraphCallback arg1, void* arg2) {
+void UiNode_SetCallback(TargetGraphNode* arg0, TargetGraphCallback arg1, void* arg2) {
     if (arg1 != NULL) {
-        arg1 = func_80003240(arg1);
+        arg1 = Util_ConvertAddrToVirtAddr(arg1);
     }
 
     if (arg0 != NULL) {
@@ -415,7 +415,9 @@ u16 func_8004EB38(u16 *arg0) { return *arg0; }
  */
 s32 func_8004EB40(u16 *arg0) { u16 index = *arg0; return ((unk_D_80097154 *)D_80097154)[index].unk_00; }
 
-s32 func_8004EB58(s32 arg0, s32 arg1) {
+/* Runs a UI layout command stream and builds its tree of UI nodes, returning
+ * the root. */
+s32 UiScript_Build(s32 arg0, s32 arg1) {
     typedef struct CallbackEntry {
         void (*callback)(void);
         s32 unused;
@@ -425,7 +427,7 @@ s32 func_8004EB58(s32 arg0, s32 arg1) {
 
     D_80128090 = arg0;
     D_80128094 = 0;
-    D_80128098 = func_80003240(arg1);
+    D_80128098 = Util_ConvertAddrToVirtAddr(arg1);
     D_8012809C = 0;
     D_801280A0[0] = 0;
     current = D_80128098;

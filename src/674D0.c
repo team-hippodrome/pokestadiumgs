@@ -11,7 +11,7 @@
 
 /*
  * Maps a value to a small index: 1 -> 0, 2 -> 1, 3 -> 3, 4 -> 2; any other value gives 0xFFFF.
- * Called by func_8006694C and func_800669C4 (same file).
+ * Called by func_8006694C and Stadium_RunCupSelect (same file).
  */
 s32 func_800668D0(s32 a) {
     s32 r = (u32)0xFFFF;
@@ -36,14 +36,14 @@ s32 func_800668D0(s32 a) {
 
 /*
  * Returns D_8009DEDC[arg0] for arg0 1-4; otherwise returns 0.
- * Called by func_800669C4 (same file).
+ * Called by Stadium_RunCupSelect (same file).
  */
 s32 func_80066924(s32 arg0) { s32 result = 0; if (arg0 > 0 && arg0 < 5) { result = D_8009DEDC[arg0]; } return result; }
 
 
 /*
  * Searches the four entries of D_8009DEF0 and returns the first entry whose func_800668D0 index equals arg0; returns 0 if none matches.
- * Called by func_80066D24 (same file).
+ * Called by Game_State08_Stadium (same file).
  */
 s32 func_8006694C(u16 arg0, UNUSED s32 arg1) {
     s32 i;
@@ -113,7 +113,9 @@ extern void *BattleSetup_CreateDemoSceneArgs(void);
 extern void BattleSetup_FreeDemoSceneArgs(void *);
 extern void func_8006A2EC(void);
 
-s32 func_800669C4(s32 arg0, u32 *arg1) {
+/* Runs the Cup select screen (fragment 19) with the argument from
+ * BattleSetup_CreateCupSelectArgs and stores the selected cup in `arg1`. */
+s32 Stadium_RunCupSelect(s32 arg0, u32 *arg1) {
     UNUSED s32 pad54[7];
     s32 sp50;
     s32 sp4C;
@@ -187,7 +189,9 @@ s32 func_800669C4(s32 arg0, u32 *arg1) {
     return arg0;
 }
 
-void func_80066D24(void) {
+/* Game state 8: Stadium cups. Runs cup select, battle prep, battle order select,
+ * the battles and the demo scenes in a loop. */
+void Game_State08_Stadium(void) {
     s32 state;
     UNUSED s32 pad2A8;
     u8 *sp2A4;
@@ -220,7 +224,7 @@ void func_80066D24(void) {
         switch (state) {
         case 1:
         case 3:
-            state = func_800669C4(state, &sp29C);
+            state = Stadium_RunCupSelect(state, &sp29C);
             break;
         case 4:
             Fragment_Load((((u32)D_84300000 & 0x0FF00000) >> 20) - 0x10, fragment81_ROM_START, fragment82_ROM_START);

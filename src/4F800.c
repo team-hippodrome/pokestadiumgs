@@ -701,7 +701,7 @@ s32 func_800506A4(u8 *arg0) {
 extern void Sched_InitClientQueue();
 extern void Sched_AddClient();
 void GbTower_AudioThread(s32 arg0) {
-    CallbackThread_80050700 callback = (CallbackThread_80050700)func_80003240(D_815097B0);
+    CallbackThread_80050700 callback = (CallbackThread_80050700)Util_ConvertAddrToVirtAddr(D_815097B0);
     __osSetFpcCsr(0x01000C01);
     Sched_InitClientQueue(D_801281B4, 0, 1);
     Sched_AddClient(D_801281B4);
@@ -715,8 +715,8 @@ loop:
 }
 
 void GbTower_EmuThread(s32 arg0) {
-    CallbackThread_800507B8 callback1 = (CallbackThread_800507B8)func_80003240(D_81509440);
-    CallbackThread_800507B8 callback2 = (CallbackThread_800507B8)func_80003240(D_81509674);
+    CallbackThread_800507B8 callback1 = (CallbackThread_800507B8)Util_ConvertAddrToVirtAddr(D_81509440);
+    CallbackThread_800507B8 callback2 = (CallbackThread_800507B8)Util_ConvertAddrToVirtAddr(D_81509674);
     __osSetFpcCsr(0x01000C01);
     Sched_InitClientQueue(D_801281B0, 0, 1);
     Sched_AddClient(D_801281B0);

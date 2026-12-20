@@ -11,7 +11,9 @@
 
 extern void AudioLoad_Init(void);
 extern void AudioThread_QueueCmdF32(s32, f32);
-void func_80021AC0(s32 arg0, s32 arg1) {
+/* Initializes the audio loader and sets the default volumes of sequence
+ * players 0 and 1. */
+void Audio_InitPlayers(s32 arg0, s32 arg1) {
     if (arg0 || arg1) {
         /* intentionally empty */
     }
@@ -20,13 +22,13 @@ void func_80021AC0(s32 arg0, s32 arg1) {
     AudioThread_QueueCmdF32(0x41000000, 0.81f);
 }
 
-extern void func_80021AC0(s32, s32);
+extern void Audio_InitPlayers(s32, s32);
 extern void AudioThread_QueueCmdS32(s32, s32);
 
 void Audio_InitializeTaskState(void) {
-    func_80021AC0(0, 0);
+    Audio_InitPlayers(0, 0);
     func_80028140();
-    func_80035020(2);
+    Rom_InitDevice(2);
     Audio_LoadVoiceCueTable();
     AudioThread_QueueCmdS32(0xE40000FF, Audio_RenderNextBuffer);
 }
@@ -39,7 +41,7 @@ s32 Audio_BuildSchedulerTask(void) {
     s32 *address;
     address = &D_80090090;
     *address = AudioThread_Update();
-    func_80034FE0();
+    GbAudio_Tick();
     if (*address == 0) {
         return 0;
     }
@@ -52,7 +54,9 @@ extern u8 D_80090220;
 extern u8 D_80090A54;
 extern s8 D_80090B80;
 extern s32 D_80094570;
-void func_80021BBC(void) {
+/* Per-frame audio update: applies pending music player changes, then updates
+ * the sound effect engine, deferred sounds and the audio command queue. */
+void Audio_UpdateMusic(void) {
     s32 desired;
     s32 first;
     s32 second_value;
