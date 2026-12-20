@@ -250,7 +250,12 @@ s32 func_80003E84(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
-s32 func_80003F54(s32 arg0) { return osFlashSectorErase(arg0 << 7); }
+/*
+ * Erases flash sector arg0 by calling osFlashSectorErase with arg0 << 7 (sector index times 0x80
+ * bytes). Returns the libultra result, which callers compare against -1.
+ * Called by func_80054E48 (//@src/517E0.c, two loops that retry while the result is -1).
+ */
+s32 Flash_EraseSector(s32 arg0) { return osFlashSectorErase(arg0 << 7); }
 
 extern void Dma_QueueRomRead(s32, u8 *, u8 *, s32, OSMesgQueue *, s32);
 void func_80003F74(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
@@ -280,6 +285,10 @@ void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2) {
     }
 }
 
+/*
+ * Returns the outputSize field of the PRESJPEG header at arg0 plus 0x100.
+ * Called by func_800040D0 (same file).
+ */
 s32 func_800040C4(u8 *arg0) {
     return ((PresJpegHeader *)arg0)->outputSize + 0x100;
 }
@@ -610,6 +619,10 @@ void *func_80004B4C(s32 arg0, s32 arg1) {
     return func_80004A40(NULL, (S1_BinArchive *)arg0, arg1);
 }
 
+/*
+ * Calls func_80004A40 with no arguments (the callee takes two; the mismatch is in the original code).
+ * Called by func_8004C8C0 (//@src/4CC20.c).
+ */
 void func_80004B78(void) {
     func_80004A40();
 }

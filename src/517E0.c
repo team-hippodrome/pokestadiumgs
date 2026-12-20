@@ -1656,7 +1656,7 @@ s32 func_80054E48(s32 arg0) {
         result = 1;
         _bcopy((void *)entry->unk4, (void *)entry->unk8, (u32)D_800972B0[arg0]);
         count = 0;
-        while (func_80003F54(arg0) == -1) {
+        while (Flash_EraseSector(arg0) == -1) {
             count++;
             if (count == 4) {
                 return -1;
@@ -1671,7 +1671,7 @@ s32 func_80054E48(s32 arg0) {
             }
         }
         count = 0;
-        while (func_80003F54(arg0 + 4) == -1) {
+        while (Flash_EraseSector(arg0 + 4) == -1) {
             count++;
             if (count == 4) {
                 return -1;
