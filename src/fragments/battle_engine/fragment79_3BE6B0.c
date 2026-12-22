@@ -20,7 +20,7 @@ u8 func_841493F4(void);
 void func_8414ED5C(u8 *);
 void func_84150330(u8 *, u8);
 
-void func_8414EE88(u8 *arg0) {
+void func_8414EE88(unk_D_8419D7C0 *arg0) {
     u8 side;
     u8 other_side;
     u8 count;
@@ -60,8 +60,8 @@ void func_8414EE88(u8 *arg0) {
 }
 /* mkdraft:func_8414EE88 end */
 
-void func_8414EFD0(u8 *arg0) {
-    arg0[1] = 0;
+void func_8414EFD0(unk_D_8419D7C0 *arg0) {
+    arg0->unk_01 = 0;
     func_8414EE88(arg0);
 }
 
@@ -76,7 +76,7 @@ extern void func_8414FC30(u8 *arg0, u8 arg1);
 extern void func_84150330(u8 *plan, u8 side);
 extern void func_84153E28(u8 *arg0, u8 arg1);
 
-void func_8414EFF0(u8 *arg0) {
+void func_8414EFF0(unk_D_8419D7C0 *arg0) {
     u8 side;
     u8 other;
     u8 *state;
@@ -89,9 +89,9 @@ void func_8414EFF0(u8 *arg0) {
 
     side = func_84154B24();
     other = (1 - side) & 0xFF;
-    arg0[1] = 0;
+    arg0->unk_01 = 0;
     BattleState_PushSnapshot();
-    if (arg0[0] & 4) {
+    if (arg0->unk_00 & 4) {
         state = func_8414C98C(arg0);
         if (func_84154B64(other)->hp == 0) {
             m1 = func_841493E8();
