@@ -21,6 +21,11 @@ options:
   reloc_addrs_path:
     - relocs/reloc_addrs-jp.txt
 
+  # C sources keep the US-address names (func_/D_ + US address), so automatic JP
+  # names need their own spelling to avoid naming two different addresses alike.
+  symbol_name_format: jp_$VRAM
+  symbol_name_format_no_rom: jp_$VRAM_$SEG
+
   asm_path: asm/jp
   src_path: src
   asset_path: assets/jp
