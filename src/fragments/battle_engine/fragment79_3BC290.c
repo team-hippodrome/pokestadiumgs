@@ -110,7 +110,7 @@ void func_8414CD18(void *state, u8 side, u8 move) {
 void func_8414CDB8(u8 *arg0, u8 arg1, u8 arg2) {
     unk_func_84154C10 *value;
     value = func_84154B64(arg1);
-    *(u16 *)(arg0 + arg1 * 2 + 0x16) =
+    ((Frag79Entry *)arg0)->eval.unk12[arg1] =
         func_84148560(value->hp, value->maxHp, arg2);
 }
 
@@ -725,8 +725,8 @@ void func_8414E2A8(u8 *arg0, u8 arg1, s32 arg2) {
     func_84154B64(record_index);
     opponent = func_84154B64(other_index);
     base = (u32)arg0 + 4;
-    if ((u32)other_index == arg0[5]) {
-        if (opponent->hp < ((u16 *)(arg0 + 0xE))[record_index]) {
+    if ((u32)other_index == ((Frag79Entry *)arg0)->eval.unk01) {
+        if (opponent->hp < ((Frag79Entry *)arg0)->eval.unk0A[record_index]) {
             return;
         }
     }
