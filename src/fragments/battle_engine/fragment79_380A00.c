@@ -176,8 +176,7 @@ s32 func_84111868(s32 arg0, u8 *arg1, u8 *arg2) {
     return 0;
 }
 
-extern s32 sBattleTeams[];
-extern void _bzero(void *, s32);
+extern void _bzero(BattleMonRuntime *, s32);
 void BattleAnim_AllocateSideObjects(void) {
     D_84191200[0] = main_pool_alloc(2040, 0);
     D_84191200[1] = main_pool_alloc(2040, 0);

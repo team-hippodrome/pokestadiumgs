@@ -2439,7 +2439,6 @@ extern f64 D_8418C610;
 extern f32 D_8418C618;
 extern f32 D_8418C61C;
 extern const f32 D_8418C788;
-extern u8* D_8418C950;
 extern s32 D_8418C954;
 extern void* D_8418CAB0;
 extern void* D_8418CAB4;

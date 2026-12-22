@@ -19,13 +19,13 @@ void func_8411DCCC(u8 *arg0, f32 *arg1) {
     arg1[2] = ((ActivePokemon *)arg0)->displayObject.unk_024.z;
     index = func_8411E1F8((s32)arg0);
     if ((((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_02 & BATTLE_SNAPSHOT_SIDE_FLAG_FLYING) != 0) {
-        arg1[1] = ((ActivePokemon *)arg0)->unk_638 + 200.0f;
+        arg1[1] = ((ActivePokemon *)arg0)->unk_634.y + 200.0f;
     } else {
         index = func_8411E1F8((s32)arg0);
         if ((((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_02 & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) {
             arg1[1] = 0.0f;
         } else {
-            arg1[1] = ((ActivePokemon *)arg0)->unk_638;
+            arg1[1] = ((ActivePokemon *)arg0)->unk_634.y;
         }
     }
 }
@@ -46,7 +46,7 @@ void *arg1;
 
     sp24 = D_84183AB0;
     if ((((ActivePokemon *)arg0)->displayObject.modelId) == 0x5F) {
-        Vec3f_SetComponentsDuplicate(arg1, ((BattleCameraController *)D_841911E0)->unk_50, ((BattleCameraController *)D_841911E0)->unk_54, ((BattleCameraController *)D_841911E0)->unk_58);
+        Vec3f_SetComponentsDuplicate(arg1, ((BattleCameraController *)D_841911E0)->unk_50.x, ((BattleCameraController *)D_841911E0)->unk_50.y, ((BattleCameraController *)D_841911E0)->unk_50.z);
         return;
     }
     if ((((ActivePokemon *)arg0)->displayObject.modelId) == 0x33) {

@@ -270,9 +270,9 @@ void func_8410668C(u8 *arg0) {
     } while (i != PARTICLE_COUNT);
 
     if (found != NULL) {
-        ((Particle *)arg0)->unk_2C += *(f32 *)(found + 0x20);
-        ((Particle *)arg0)->unk_30 += *(f32 *)(found + 0x24);
-        ((Particle *)arg0)->unk_34 += *(f32 *)(found + 0x28);
+        ((Particle *)arg0)->unk_2C.x += *(f32 *)(found + 0x20);
+        ((Particle *)arg0)->unk_2C.y += *(f32 *)(found + 0x24);
+        ((Particle *)arg0)->unk_2C.z += *(f32 *)(found + 0x28);
     }
 }
 s32 ParticleMath_LacksBits();
@@ -602,9 +602,9 @@ void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
                     offset.z = (f32)(s8)func_8411ED40(D_84190194, *(u16 *)(root + 0xA));
                 }
                 ParticleMath_RotateVec3fY(&rotated, offset, *(Vec3s *)((u8 *)D_84190194 + 0x1E));
-                ((Particle *)node)->unk_2C += rotated.x;
-                ((Particle *)node)->unk_30 += rotated.y;
-                ((Particle *)node)->unk_34 += rotated.z;
+                ((Particle *)node)->unk_2C.x += rotated.x;
+                ((Particle *)node)->unk_2C.y += rotated.y;
+                ((Particle *)node)->unk_2C.z += rotated.z;
             }
             func_8410679C(node, root, index, scale);
             func_84106AC4(node, child, index, scale);
@@ -655,11 +655,11 @@ void func_841076B8(u8 *root) {
             func_84100020(node, 0x3000);
             func_8410679C(node, root, index, 1.0f);
             func_84106AC4(node, child, index, 1.0f);
-            ((Particle *)node)->unk_44 = 160.0f;
+            ((Particle *)node)->unk_44.x = 160.0f;
             ((Particle *)node)->unk_18 = ((Particle *)node)->unk_1C;
-            ((Particle *)node)->unk_48 = 120.0f;
-            ((Particle *)node)->unk_20.x += ((Particle *)node)->unk_2C + 160.0f;
-            ((Particle *)node)->unk_20.y += ((Particle *)node)->unk_30 + 120.0f;
+            ((Particle *)node)->unk_44.y = 120.0f;
+            ((Particle *)node)->unk_20.x += ((Particle *)node)->unk_2C.x + 160.0f;
+            ((Particle *)node)->unk_20.y += ((Particle *)node)->unk_2C.y + 120.0f;
             func_84106F34(node, child);
         }
     }

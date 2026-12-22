@@ -87,11 +87,11 @@ void func_84100174(u8 *arg0) {
     arg0[0x85] = 0xFF;
     arg0[0x84] = 0xFF;
     ((Particle *)arg0)->unk_6A.z = 0;
-    ((Particle *)arg0)->unk_4C = 0.0f;
-    ((Particle *)arg0)->unk_74 = 0;
-    ((Particle *)arg0)->unk_44 = ((Particle *)arg0)->unk_48 = ((Particle *)arg0)->unk_4C;
+    ((Particle *)arg0)->unk_44.z = 0.0f;
+    ((Particle *)arg0)->unk_70.z = 0;
+    ((Particle *)arg0)->unk_44.x = ((Particle *)arg0)->unk_44.y = ((Particle *)arg0)->unk_44.z;
     ((Particle *)arg0)->unk_6A.x = ((Particle *)arg0)->unk_6A.y = ((Particle *)arg0)->unk_6A.z;
-    ((Particle *)arg0)->unk_70 = ((Particle *)arg0)->unk_72 = ((Particle *)arg0)->unk_74;
+    ((Particle *)arg0)->unk_70.x = ((Particle *)arg0)->unk_70.y = ((Particle *)arg0)->unk_70.z;
     arg0[0x8E] = 0xFF;
     arg0[0x8D] = 0xFF;
     arg0[0x8C] = 0xFF;
@@ -103,15 +103,15 @@ void func_84100174(u8 *arg0) {
     ((Particle *)arg0)->unk_20.z = 0.0f;
     ((Particle *)arg0)->unk_20.y = 0.0f;
     ((Particle *)arg0)->unk_20.x = 0.0f;
-    ((Particle *)arg0)->unk_34 = 0.0f;
-    ((Particle *)arg0)->unk_30 = 0.0f;
-    ((Particle *)arg0)->unk_2C = 0.0f;
-    ((Particle *)arg0)->unk_40 = 0.0f;
-    ((Particle *)arg0)->unk_3C = 0.0f;
-    ((Particle *)arg0)->unk_38 = 0.0f;
-    ((Particle *)arg0)->unk_58 = 0.0f;
-    ((Particle *)arg0)->unk_54 = 0.0f;
-    ((Particle *)arg0)->unk_50 = 0.0f;
+    ((Particle *)arg0)->unk_2C.z = 0.0f;
+    ((Particle *)arg0)->unk_2C.y = 0.0f;
+    ((Particle *)arg0)->unk_2C.x = 0.0f;
+    ((Particle *)arg0)->unk_38.z = 0.0f;
+    ((Particle *)arg0)->unk_38.y = 0.0f;
+    ((Particle *)arg0)->unk_38.x = 0.0f;
+    ((Particle *)arg0)->unk_50.z = 0.0f;
+    ((Particle *)arg0)->unk_50.y = 0.0f;
+    ((Particle *)arg0)->unk_50.x = 0.0f;
     ((Particle *)arg0)->unk_5C = 0.0f;
     ((Particle *)arg0)->unk_18 = 1.0f;
     ((Particle *)arg0)->unk_1C = 1.0f;
@@ -714,14 +714,14 @@ void func_841013F4(u8 *arg0, s16 arg1) {
         rotated.z *= scale * 0.01f;
     }
     if (arg1 == 8) {
-        ((Particle *)arg0)->unk_44 = rotated.x;
-        ((Particle *)arg0)->unk_48 = rotated.y;
-        ((Particle *)arg0)->unk_4C = rotated.z;
+        ((Particle *)arg0)->unk_44.x = rotated.x;
+        ((Particle *)arg0)->unk_44.y = rotated.y;
+        ((Particle *)arg0)->unk_44.z = rotated.z;
         return;
     }
-    ((Particle *)arg0)->unk_44 += rotated.x;
-    ((Particle *)arg0)->unk_48 += rotated.y;
-    ((Particle *)arg0)->unk_4C += rotated.z;
+    ((Particle *)arg0)->unk_44.x += rotated.x;
+    ((Particle *)arg0)->unk_44.y += rotated.y;
+    ((Particle *)arg0)->unk_44.z += rotated.z;
 }
 
 /* mkdraft:func_84101888 begin */
@@ -972,14 +972,14 @@ void func_84101D54(u8 *arg0) {
                                     ((Particle *)arg0)->unk_60 = *(s16 *)(dynamics[1] + 4);
                             }
                             if (arg0[151] == 100)
-                                ((Particle *)arg0)->unk_48 += 0.01f * (((Particle *)arg0)->unk_60) * scale;
+                                ((Particle *)arg0)->unk_44.y += 0.01f * (((Particle *)arg0)->unk_60) * scale;
                             else
-                                ((Particle *)arg0)->unk_48 +=
+                                ((Particle *)arg0)->unk_44.y +=
                                     ((u32)arg0[151] / 100.0f) * 0.01f * (((Particle *)arg0)->unk_60) * scale;
                         }
                     }
                     if (dynamics[2] && arg0[127] >= *(s16 *)dynamics[2])
-                        ((Particle *)arg0)->unk_48 -= 0.01f * (*(s16 *)(dynamics[2] + 2)) * scale;
+                        ((Particle *)arg0)->unk_44.y -= 0.01f * (*(s16 *)(dynamics[2] + 2)) * scale;
                 }
             }
             if (*(u8 **)(*(u8 **)(state + 16) + 8))

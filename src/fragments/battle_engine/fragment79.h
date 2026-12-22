@@ -346,30 +346,6 @@ typedef struct unk_func_84140474 {
     /* 0x10 */ s16 height;
 } unk_func_84140474;
 
-typedef struct {
-    u8 unk_00[2];
-    u8 moves[4];
-    u8 unk_06[2];
-    u32 experience;
-    u8 unk_0C[12];
-    u8 pps[4];
-    u8 unk_1C;
-    u8 level;
-    u8 unk_1E[8];
-    u16 hp;
-    u16 max_hp;
-    u8 unk_2A[46];
-} Candidate84141D1CPokemon;
-
-typedef struct {
-    u8 unk_00[8];
-    u8 count;
-    u8 unk_09;
-    u8 active_slot;
-    u8 unk_0B[13];
-    Candidate84141D1CPokemon mons[6];
-} Candidate84141D1CParty;
-
 typedef struct { u8 pad0[0x26]; u16 cur; u16 hp; } Sub58;
 
 typedef struct { u8 pad0[0x18]; Sub58 s; u8 pad[0x58 - 0x18 - 0x2A]; } Mon58;
@@ -385,21 +361,6 @@ typedef struct {
     u8 species;
     u8 unk_10[8];
 } BattleSnapshotDisplay;
-
-typedef struct {
-    u8 unk_00[0x24];
-    u8 status;
-    u8 unk_25;
-    u16 hp;
-    u8 unk_28[0x30];
-} PartyMon;
-
-typedef struct {
-    u8 unk_00[8];
-    u8 count;
-    u8 unk_09[15];
-    PartyMon mons[6];
-} Party;
 
 typedef struct {
     u8 kind;
@@ -428,15 +389,6 @@ typedef struct Unk8414327C {
     /* 0x0C */ s16 unkC;
 } Unk8414327C;
 
-typedef struct {
-    u8 unk_00[2];
-    u8 effect;
-    u8 unk_03;
-    u8 unk_04[8];
-    s32 amount;
-    u8 unk_10[0x10];
-} Calc_841487A8;
-
 typedef struct { s64 unk0; u8 pad8[4]; s32 dmg; u8 pad10[4]; u8 *unk_14; } F84148D54_Ctx;
 
 typedef struct { u8 b[0xCC]; } F84148D54_Rec;
@@ -450,93 +402,11 @@ typedef struct unk_D_841951F0_9D4 {
 } unk_D_841951F0_9D4;
 
 typedef struct {
-    u8 flags;
-    u8 unk1;
-    u8 b2[2];
-    u8 c4[2];
-    u8 c6[2];
-    u8 unk8[2];
-    u16 hA[2];
-    u16 hE[2];
-    u16 h12[2];
-    u16 h16[2];
-    u16 h1A[2];
-    u16 h1E[2];
-    u16 h22[2];
-    u8 unk26[6];
-    s32 w2C[2];
-    s32 w34[2];
-} A59CSub;
-
-typedef struct {
     u8 unk0[0x3E];
     u16 hp;
     u16 hq;
     u8 unk42[0x16];
 } A59CMon;
-
-typedef struct {
-    u8 b0;
-    u8 flags;
-    u8 idx[2];
-    A59CSub sub;
-} A59CEnt;
-
-typedef struct {
-    u8 flags;
-    u8 count;
-    u16 u2;
-    u16 u4;
-    u16 u6;
-    u16 u8_;
-    u8 padA[6];
-    s32 w10;
-    s32 w14;
-    s32 w18;
-    s32 w1C;
-    s32 w20;
-    s32 w24;
-    A59CEnt ent[2];
-} A59CRec;
-
-typedef struct { u8 unk00[0x58]; } TeamRecord;
-
-typedef struct unk_func_84154B0C {
-    /* 0x00 */ u8 unk_00[0x42];
-    /* 0x42 */ u16 unk_42;
-    /* 0x44 */ u8 unk_44[0x88];
-} unk_func_84154B0C; // size = 0xCC
-
-typedef struct {
-    u8 unk_00;
-    u8 selected_side;
-    u8 moves[2];
-    u8 unk_04[6];
-    u16 amount_0A[2];
-    u16 amount_0E[2];
-    u16 amount_12[2];
-    u16 amount_16[2];
-    u16 amount_1A[2];
-    u8 unk_1E[4];
-    u16 amount_22[2];
-    u16 amount_26[2];
-    u8 unk_2A[0x34 - 0x2A];
-    u32 scale_34[2];
-} Fragment79EffectView;
-
-typedef struct {
-    u8 unk_00[12];
-    s32 amount;
-    const u8 *mon;
-    const u8 *opponent;
-    const u8 *side_record;
-    const u8 *other_record;
-} Fragment79DamageCalculation;
-
-typedef struct unk_func_8414CB10 {
-    /* 0x00 */ u8 *mon;
-    /* 0x04 */ u8 unk_04[12];
-} unk_func_8414CB10; // size = 0x10
 
 typedef struct {
     /* 0x00 */ u8 flags;
@@ -552,7 +422,8 @@ typedef struct {
     /* 0x1A */ u16 unk1A[2];
     /* 0x1E */ u16 unk1E[2];
     /* 0x22 */ u16 unk22[2];
-    /* 0x26 */ u8 unk26[6];
+    /* 0x26 */ u16 unk26[2];
+    /* 0x2A */ u8 unk2A[2];
     /* 0x2C */ s32 unk2C[2];
     /* 0x34 */ s32 unk34[2];
 } Frag79Eval;
@@ -564,38 +435,45 @@ typedef struct {
     /* 0x04 */ Frag79Eval eval;
 } Frag79Entry; // size 0x40
 
+typedef struct {
+    u8 flags;
+    u8 count;
+    u16 u2;
+    u16 u4;
+    u16 u6;
+    u16 u8_;
+    u8 padA[6];
+    s32 w10;
+    s32 w14;
+    s32 w18;
+    s32 w1C;
+    s32 w20;
+    s32 w24;
+    Frag79Entry ent[2];
+} A59CRec;
+
+typedef struct { u8 unk00[0x58]; } TeamRecord;
+
+typedef struct unk_func_84154B0C {
+    /* 0x00 */ u8 unk_00[0x42];
+    /* 0x42 */ u16 unk_42;
+    /* 0x44 */ u8 unk_44[0x88];
+} unk_func_84154B0C; // size = 0xCC
+
+typedef struct unk_func_8414CB10 {
+    /* 0x00 */ u8 *mon;
+    /* 0x04 */ u8 unk_04[12];
+} unk_func_8414CB10; // size = 0x10
+
 typedef struct unk_func_8414FB24 {
     /* 0x00 */ u8 unk_00[0x2E];
     /* 0x2E */ u8 unk_2E[2];
 } unk_func_8414FB24;
 
 typedef struct {
-    u8 flags;
-    u8 unk_01[7];
-    u8 selected[2];
-    u8 unk_0A[42];
-    u32 score[2];
-} BattlePlanScoreHeader;
-
-typedef struct {
     u8 unk_00[13];
     u8 stages[7];
 } BattlePlanStageRecord;
-
-typedef struct B0Ent841524B4 {
-    /* 0x00 */ u8 unk_00[0x24];
-    /* 0x24 */ u8 active;
-    /* 0x25 */ u8 unk_25;
-    /* 0x26 */ u16 hp;
-    /* 0x28 */ u8 unk_28[0x30];
-} B0Ent841524B4; // size = 0x58
-
-typedef struct B0Side841524B4 {
-    /* 0x00 */ u8 unk_00[8];
-    /* 0x08 */ u8 count;
-    /* 0x09 */ u8 unk_09[0xF];
-    /* 0x18 */ B0Ent841524B4 ents[1];
-} B0Side841524B4;
 
 struct unk_D_8419E780 {
     u8 unk_00[0x15];
@@ -1742,7 +1620,7 @@ void Battle_UpdatePhase(void);
 u8 * BattleSnapshot_GetActiveTextBlock(void);
 u8 * BattleSnapshot_GetActiveDialogue(void);
 void Battle_MainLoop(void);
-void Battle_InitActiveMonFromParty(u8 *arg0, u8 *arg1);
+void Battle_InitActiveMonFromParty(BattleMonRuntime *arg0, BattleMon *arg1);
 void Battle_InitializeSideDisplayStates(void);
 void BattleSnapshot_InitializeBuffer(void);
 u8 Battle_Entry(s32 arg0, s32 arg1);
@@ -2338,7 +2216,7 @@ s32 func_841251CC(u8 arg0);
 void Battle_LoadMoveCommandStream(u8 move_id);
 void func_84125424(u8 arg0);
 void func_84125508(u8 *arg0, u16 arg1, u8 arg2);
-void func_84125650(u8 *arg0, u8 arg1);
+void func_84125650(BattleMonRuntime *arg0, u8 arg1);
 void func_84125734(u8 arg0);
 s32 func_84125778(u8 arg0);
 s32 func_84125B88(u8 arg0, u8 arg1, u8 arg2);
@@ -2409,7 +2287,7 @@ void BattleSnapshot_SetCurrentSideStatus(u8 arg0, s16 arg1, u16 arg2);
 void BattleSnapshot_SetPrevSideStatus(u8 arg0, u16 arg1, u16 arg2);
 void BattleSnapshot_BookmarkWriteSlot(u8 arg0);
 void BattleThread_RequestTurnChoices(u8 arg0, u8 arg1, u8 arg2);
-void BattleHud_InitSideDisplayState(u8 arg0, u8 *arg1);
+void BattleHud_InitSideDisplayState(u8 arg0, BattleMon *arg1);
 s32 BattleReplay_ReadChoice(u8 arg0);
 s32 Battle_HasMoveWithPp(u8 arg0);
 s32 Battle_HasUsableMove(u8 arg0);
@@ -2507,7 +2385,7 @@ s32 func_8414C924(u8 arg0, u8 arg1);
 u8 * func_8414C960(u8 arg0);
 void func_8414C9AC(u8 *arg0, u8 arg1);
 void func_8414D720(Frag79Entry *arg0, u8 arg1);
-void BattleEffects_AddMoveTypeResponse(Fragment79EffectView *view, u8 side);
+void BattleEffects_AddMoveTypeResponse(Frag79Eval *view, u8 side);
 void func_8414DC58(s32 arg0, u8 arg1);
 void func_8414E880(s32 arg0);
 void func_8414EA4C(s32 arg0);
@@ -2692,9 +2570,7 @@ struct ActivePokemon {
     /* 0x62A */ s16 unk_62A;
     /* 0x62C */ s16 unk_62C;
     /* 0x62E */ u8 unk_62E[0x6];
-    /* 0x634 */ f32 unk_634;
-    /* 0x638 */ f32 unk_638;
-    /* 0x63C */ f32 unk_63C;
+    /* 0x634 */ Vec3f unk_634;
     /* 0x640 */ f32 unk_640;
     /* 0x644 */ f32 unk_644;
     /* 0x648 */ f32 unk_648;
@@ -2775,8 +2651,6 @@ typedef struct unk_D_84187330 {
 extern unk_D_84187330 *D_84187330;
 
 extern u8 *D_84193DD0;
-extern u8 *sBattleActiveMons[];
-extern u8 *sBattleActivePartyMons[];
 extern u8 *D_8418CA20[];
 extern u8 *D_841911E4;
 /* Trail pool zeroed with 0x5C90 bytes in fragment79_3C60B0.c. */
@@ -2899,6 +2773,9 @@ struct BattleTeam {
     /* 0x49A */ u8 comActive;
     /* 0x49B */ u8 unk_49B[0x45];
 }; // size = 0x4E0
+extern BattleTeam *sBattleTeams[];
+extern BattleMonRuntime *sBattleActiveMons[];
+extern BattleMon *sBattleActivePartyMons[];
 
 /* Top-level battle session block pointed to by sBattleContext (size = 0x9DC). */
 struct BattleSetupContext {
@@ -2928,12 +2805,8 @@ struct BattleCameraController {
     /* 0x44 */ f32 unk_44;
     /* 0x48 */ f32 unk_48;
     /* 0x4C */ f32 unk_4C;
-    /* 0x50 */ f32 unk_50;
-    /* 0x54 */ f32 unk_54;
-    /* 0x58 */ f32 unk_58;
-    /* 0x5C */ f32 unk_5C;
-    /* 0x60 */ f32 unk_60;
-    /* 0x64 */ f32 unk_64;
+    /* 0x50 */ Vec3f unk_50;
+    /* 0x5C */ Vec3f unk_5C;
     /* 0x68 */ f32 unk_68;
     /* 0x6C */ f32 unk_6C;
     /* 0x70 */ f32 unk_70;
@@ -3051,27 +2924,19 @@ struct unk_3ADCA0 {
  */
 //@src/fragments/battle_engine/fragment79_36F8B0.c
 struct Particle {
-    /* 0x00 */ u8 *prev; // func_84100350 links prev->next = next and next->prev = prev
-    /* 0x04 */ u8 *next;
-    /* 0x08 */ u8 *unk_08;
+    /* 0x00 */ Particle *prev; // func_84100350 links prev->next = next and next->prev = prev
+    /* 0x04 */ Particle *next;
+    /* 0x08 */ ActivePokemon *unk_08;
     /* 0x0C */ u8 *unk_0C; // freed with func_84104818 by func_841003AC
     /* 0x10 */ u8 *unk_10;
     /* 0x14 */ u32 unk_14; // flags; func_84100054/func_84100030/func_84100074 test and set bits
     /* 0x18 */ f32 unk_18; // func_84100174 sets 1.0f
     /* 0x1C */ f32 unk_1C; // func_84100174 sets 1.0f
     /* 0x20 */ Vec3f unk_20;
-    /* 0x2C */ f32 unk_2C;
-    /* 0x30 */ f32 unk_30;
-    /* 0x34 */ f32 unk_34;
-    /* 0x38 */ f32 unk_38;
-    /* 0x3C */ f32 unk_3C;
-    /* 0x40 */ f32 unk_40;
-    /* 0x44 */ f32 unk_44;
-    /* 0x48 */ f32 unk_48;
-    /* 0x4C */ f32 unk_4C;
-    /* 0x50 */ f32 unk_50;
-    /* 0x54 */ f32 unk_54;
-    /* 0x58 */ f32 unk_58;
+    /* 0x2C */ Vec3f unk_2C;
+    /* 0x38 */ Vec3f unk_38;
+    /* 0x44 */ Vec3f unk_44;
+    /* 0x50 */ Vec3f unk_50;
     /* 0x5C */ f32 unk_5C;
     /* 0x60 */ s16 unk_60;
     /* 0x62 */ s16 unk_62;
@@ -3079,9 +2944,7 @@ struct Particle {
     /* 0x66 */ s16 unk_66;
     /* 0x68 */ u16 unk_68;
     /* 0x6A */ Vec3s unk_6A;
-    /* 0x70 */ s16 unk_70;
-    /* 0x72 */ s16 unk_72;
-    /* 0x74 */ s16 unk_74;
+    /* 0x70 */ Vec3s unk_70;
     /* 0x76 */ u8 unk_76[6];
     /* 0x7C */ u8 unk_7C; // update mode switched on by func_841029DC; 2 routes frames to Audio_SetChannelGroupCounts
     /* 0x7D */ u8 unk_7D;
@@ -3090,10 +2953,19 @@ struct Particle {
     /* 0x80 */ u8 unk_80;
     /* 0x81 */ u8 unk_81;
     /* 0x82 */ u8 unk_82;
-    /* 0x83 */ u8 unk_83[6]; // func_84100174 sets 0xFF
+    /* 0x83 */ u8 unk_83; // func_84100174 sets 0x83-0x88 to 0xFF
+    /* 0x84 */ u8 unk_84;
+    /* 0x85 */ u8 unk_85;
+    /* 0x86 */ u8 unk_86;
+    /* 0x87 */ u8 unk_87;
+    /* 0x88 */ u8 unk_88;
     /* 0x89 */ u8 unk_89;
     /* 0x8A */ u8 unk_8A;
-    /* 0x8B */ u8 unk_8B[5]; // func_84100174 sets 0xFF; animation frames write 0x8B-0x8E
+    /* 0x8B */ u8 unk_8B; // func_84100174 sets 0x8B-0x8F to 0xFF; animation frames write 0x8B-0x8E
+    /* 0x8C */ u8 unk_8C;
+    /* 0x8D */ u8 unk_8D;
+    /* 0x8E */ u8 unk_8E;
+    /* 0x8F */ u8 unk_8F;
     /* 0x90 */ u8 unk_90;
     /* 0x91 */ u8 unk_91;
     /* 0x92 */ u8 unk_92; // func_84100174 sets, func_84100094 clears, func_8410009C tests
@@ -3103,6 +2975,7 @@ struct Particle {
     /* 0x98 */ s8 inUse; // set by func_84100260 when claimed, cleared by func_84100350
     /* 0x99 */ u8 unk_99[3];
 }; // size = 0x9C
+extern u8 *D_8418C950;
 
 #define PARTICLE_COUNT 300
 

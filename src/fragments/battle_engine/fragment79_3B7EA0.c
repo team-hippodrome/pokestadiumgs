@@ -3,7 +3,7 @@
 #include "63CF0.h"
 #include "641E0.h"
 #include "36300.h"
-extern void _bzero(void *, s32);
+extern void _bzero(BattleMonRuntime *, s32);
 
 
 // Not referenced by code or data (debug format strings); they open this file's .rodata.
@@ -64,7 +64,7 @@ void func_841487A8(u8 *arg0) {
     u8 side;
     u8 other;
     u8 move;
-    Calc_841487A8 calc;
+    Fragment79DamageContext calc;
     u8 info[0xC];
     u8 *rec;
     u8 *otherRec;
@@ -107,7 +107,7 @@ void func_841487A8(u8 *arg0) {
             if ((((unk_D_84195200 *)rec)->unk_26 & 7) && !BattleRecord_HasMove(rec, 0xD6)) {
                 return;
             }
-            if (calc.unk_03 == 0) {
+            if (calc.power == 0) {
                 return;
             }
             break;
@@ -122,22 +122,22 @@ void func_841487A8(u8 *arg0) {
         case 0x4B:
         case 0x50:
         case 0x91:
-            calc.amount = calc.amount * 0.4;
+            calc.damage = calc.damage * 0.4;
             break;
         case 0x97:
             if (func_84154B0C()[0x198] != 2) {
-                calc.amount = calc.amount * 0.4;
+                calc.damage = calc.damage * 0.4;
             }
             break;
         case 0x9B:
-            calc.amount = calc.amount * 0.65;
+            calc.damage = calc.damage * 0.65;
             break;
     }
-    if (*(u16 *)(arg0 + 4) < calc.amount) {
+    if (*(u16 *)(arg0 + 4) < calc.damage) {
         arg0[2] = move;
-        *(u16 *)(arg0 + 4) = calc.amount;
+        *(u16 *)(arg0 + 4) = calc.damage;
     }
-    v = info[2] * calc.amount / 255;
+    v = info[2] * calc.damage / 255;
     if (arg0 == 0) {} // FAKE
     if (*(u16 *)(arg0 + 6) < v) {
         arg0[3] = move;
@@ -164,7 +164,7 @@ void func_84148AC8(u8 *arg0) {
     s32 i;
 
     for (i = 0; i != 4; i++) {
-        arg0[1] = sBattleActiveMons[arg0[0]][i + 5];
+        arg0[1] = sBattleActiveMons[arg0[0]]->moves[i];
         func_841487A8(arg0);
     }
 }
@@ -182,7 +182,6 @@ void func_84148B40(u8 *arg0) {
     }
 }
 
-extern u8 *sBattleTeams[];
 u8 func_84148BB4(u8 arg0) {
     u8 index;
     s32 result;
@@ -202,7 +201,7 @@ u8 func_84148BB4(u8 arg0) {
         return 0;
     }
     if ((result & 0x12) || (ptr[0x15] & 0x20)) {
-        return sBattleTeams[index][1];
+        return sBattleTeams[index]->unk_001;
     }
     return 0xFF;
 }
@@ -246,7 +245,6 @@ s32 func_84148C74(u8 arg0) {
 }
 /* mkdraft:func_84148C74 end */
 
-extern u8 *sBattleTeams[];
 extern u8 Move_GetName(u8);
 extern s32 func_84156800(u8 *, s32);
 void func_84148D54(u8 arg0) {
@@ -295,10 +293,10 @@ void func_84148D54(u8 arg0) {
     func_84149D0C(&sp70);
     hp = sp70.dmg;
     func_841485A4(&r1, sp70.dmg, *(u16 *)(sp70.unk_14 + 0x2A));
-    func_84156800(sBattleActivePartyMons[arg0] + 0x34, 0);
+    func_84156800((u8 *) sBattleActivePartyMons[arg0] + 0x34, 0);
     if (arg0 * 4) {} // FAKE: orders the arg0 * 4 spill slot
-    for (i = 0; i < sBattleTeams[arg0][8]; i++) {
-        ent = sBattleTeams[arg0] + i * 0x58 + 0x18;
+    for (i = 0; i < sBattleTeams[arg0]->pickedCount; i++) {
+        ent = (u8 *) sBattleTeams[arg0] + i * 0x58 + 0x18;
         if (((unk_D_84195200 *)ent)->unk_26 != 0) {
             score = 0;
             if (i != own[1]) {
@@ -336,7 +334,7 @@ void func_84148D54(u8 arg0) {
                 if (r2 < 0x80 && r0 >= 0xB3) {
                     score += Math_NextLcg() % 41 + 10;
                 }
-                if (((unk_D_84195200 *)sBattleActivePartyMons[other])->unk_26 < hp) {
+                if (sBattleActivePartyMons[other]->hp < hp) {
                     score -= 0x50;
                 }
                 if (best_score < score || (score == best_score && (best_idx == -1 || (Math_NextLcg() & 1)))) {
@@ -362,7 +360,6 @@ void func_84148D54(u8 arg0) {
 
 
 /* mkdraft:func_84149294 begin */
-extern u8 *sBattleTeams[];
 // The definition takes a u8 battler index (//@src/fragments/79/fragment79_3B9B80.c),
 // but this prototype is s32 so that IDO passes the index through instead of
 // masking it with andi at each call site.
@@ -386,9 +383,9 @@ void func_84149294(u8 arg0) {
     D_8419D7B0[1] = 0;
     if (func_8414A3C0(idx, 4) == 0) {
         ptr = &sBattleTeams[arg0];
-        if (!(sBattleActiveMons[idx][17] & 0x80) && ((*ptr)[9] >= 2)) {
+        if (!(sBattleActiveMons[idx]->unk_11 & 0x80) && ((*ptr)[9] >= 2)) {
             func_84148D54(arg0);
-            if ((sBattleActiveMons[arg0][13] & 0x10) && (sBattleActiveMons[arg0][23] == 1)) {
+            if ((sBattleActiveMons[arg0]->unk_0D & 0x10) && (sBattleActiveMons[arg0]->unk_13[4] == 1)) {
                 add = 80;
             }
             D_8419D7B0[1] = (D_8419D7B0[1] + add >= 0x100) ? 0xFF : D_8419D7B0[1] + add;
