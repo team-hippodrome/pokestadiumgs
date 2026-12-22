@@ -7,8 +7,6 @@
 #include "615D0.h"
 #include "C180.h"
 
-
-
 // The 48 name slots at D_8419C0C0 (the table ends at D_8419D7A0); func_8413E490 searches them by tag.
 
 // Returns if a slot already has tag arg0; otherwise claims the first empty slot (tag 0) and copies
@@ -28,7 +26,6 @@ void func_8413E410(u8 arg0) {
     }
 }
 
-
 s32 func_8413E490(u8 arg0) {
     s32 i;
 
@@ -40,8 +37,6 @@ s32 func_8413E490(u8 arg0) {
     return (s32)&D_8418B1C0;
 }
 
-
-extern void func_8413E410(u8);
 void func_8413E514(void) {
     typedef struct {
         u8 prefix[0x1A];
@@ -67,7 +62,6 @@ void func_8413E514(void) {
         p++;
     } while (p != (u8 **) sBattleActivePartyMons);
 }
-
 
 void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a) {
     gDPSetPrimColor(D_800D0510++, 0, 0, r, g, b, a);
@@ -102,7 +96,6 @@ void func_8413E728(u8 arg0) {
 
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C504(s32);
-extern void func_8413E514(void);
 void func_8413E7A8(u8 arg0) {
     func_8004C4B0(7);
     func_8413E514();
@@ -136,10 +129,8 @@ s32 func_8413E890(f32 arg0) { s32 low = ((s32)arg0) & 0x1F; return ((low << 10) 
 void func_8413E8DC(void) {
 }
 
-extern s32 func_8413E890(f32);
 extern void Gfx_LoadTextureBlock(s32 image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette,
                           s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
-
 
 void func_8413E8E4(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7,
                    s32 arg8, s32 arg9) {
@@ -351,7 +342,6 @@ void func_8413F390(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
     }
 }
 
-extern void func_8413F32C(s16 arg0, s16 arg1, u8 arg2);
 void func_8413F498(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
     do {
         arg0 -= 6;
@@ -369,12 +359,10 @@ void func_8413F5A8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 }
 /* mkdraft:func_8413F5A8 end */
 
-extern void func_8413F5A8(s16,s16,u16,u16);
 void func_8413F5F4(s16 arg0, s16 arg1, s32 arg2) {
     func_8413F5A8(arg0, arg1, 0x23, D_84186FE0[arg2]);
 }
 
-extern void func_8413F5A8(s16,s16,u16,u16);
 extern s32 Type_IdToChartIndex(s32);
 void func_8413F640(s16 arg0, s16 arg1, s32 arg2) {
     s32 temp_v0;
@@ -389,7 +377,6 @@ void func_8413F640(s16 arg0, s16 arg1, s32 arg2) {
     }
 }
 
-extern void func_8413F5A8(s16, s16, u16, u16);
 void func_8413F6C0(s16 arg0, s16 arg1, u16 arg3) {
     func_8413F5A8(arg0, arg1, 0x1E, (u16)(s32)arg3);
 }
@@ -560,7 +547,6 @@ void func_8413FDB0(void *arg0) {
         gDPScisFillRectangle(D_800D0510++, s->x, s->y + s->dy, s->x + s->dx, 0xF0);
 }
 
-extern void func_8413EC88(s16, s16, u16, u16, void *);
 void func_84140270(unk_3ADCA0 *arg0) {
     gSPDisplayList(D_800D0510++, D_841869E0);
     ParticleGfx_SetPrimColor_fragment79(
@@ -729,7 +715,6 @@ void func_84140718(unk_3ADCA0 *arg0) {
     }
 }
 
-extern void func_8413F5A8(s16,s16,u16,u16);
 void func_84140B64(unk_3ADCA0 *arg0) {
     u8 sp27;
     s32 temp_v0;
@@ -754,7 +739,6 @@ void func_84140B64(unk_3ADCA0 *arg0) {
     func_8413F5A8(arg0->unk_0A, arg0->unk_0C, 0x131, 1);
 }
 
-extern void func_84140718();
 void func_84140C8C(unk_3ADCA0 *arg0) {
     s32 temp_v0;
 
@@ -771,7 +755,6 @@ void func_84140C8C(unk_3ADCA0 *arg0) {
     }
 }
 
-extern void func_8413FBC4(s16, s16, u8);
 void func_84140CFC(unk_3ADCA0 *arg0) {
     u8 temp_v0;
     u8 temp_a2;
@@ -787,8 +770,6 @@ void func_84140CFC(unk_3ADCA0 *arg0) {
 }
 
 /* mkdraft:func_84140D68 begin */
-void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
-
 
 void func_84140D68(unk_3ADCA0 *arg0) {
     u8 idx;
@@ -844,7 +825,6 @@ void func_84140D68(unk_3ADCA0 *arg0) {
 }
 /* mkdraft:func_84140D68 end */
 
-extern void func_8413F12C(s16, s16, u16, u16);
 void func_84140F1C(unk_3ADCA0 *arg0) {
     u8 temp_v0;
     u8 temp_v0_2;
@@ -961,7 +941,6 @@ void func_841410A0(void *arg0) {
 // (arg0[0x12] + D_84186D00, arg0[0x14] + D_84186CF4). The first coordinate is
 // stepped by 0x43 for each further layer that func_8413FD04 reports present.
 
-
 void func_8414111C(unk_3ADCA0 *arg0) {
     u8 index;
     u16 offset = 0;
@@ -983,10 +962,6 @@ void func_8414111C(unk_3ADCA0 *arg0) {
     }
 }
 /* mkdraft:func_8414111C end */
-
-
-extern void ParticleGfx_SetPrimColor_fragment79(u8,u8,u8,u8);
-
 
 void func_84141278(unk_3ADCA0 *arg0) {
     u8 index;
@@ -1032,8 +1007,6 @@ void func_84141278(unk_3ADCA0 *arg0) {
 }
 
 /* mkdraft:func_84141538 begin */
-extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
-
 
 void func_84141538(unk_3ADCA0 *arg0) {
     u32 sprite;
@@ -1100,8 +1073,6 @@ void func_84141538(unk_3ADCA0 *arg0) {
 /* mkdraft:func_84141538 end */
 
 extern s16 D_84186CC4;
-extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
-
 
 void func_84141768(void *arg0) {
     unk_3ADCA0 *p = arg0;
@@ -1169,7 +1140,6 @@ void func_84141768(void *arg0) {
 }
 
 extern s32 Move_GetType(u8);
-extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 extern s32 Type_IdToChartIndex(s32);
 void func_84141BE0(unk_3ADCA0 *arg0)
 {
@@ -1205,13 +1175,11 @@ void func_84141BE0(unk_3ADCA0 *arg0)
 
 /* mkdraft:func_84141D1C begin */
 extern s16 D_84186D84;
-extern void func_8413F640(s16, s16, s32);
 extern s32 Move_GetType(u8);
 
 // Layout of the BattleTeam/BattleMon typedefs declared later in
 // this file for BattlePanel_DrawPartyLevelHpColumns; that block is not in scope
 // here.
-
 
 void func_84141D1C(unk_3ADCA0 *state)
 {
@@ -1258,9 +1226,7 @@ void func_84141D1C(unk_3ADCA0 *state)
 /* mkdraft:func_84141D1C end */
 
 /* mkdraft:func_84141F20 begin */
-extern void func_84141D1C(unk_3ADCA0 *);
 extern s32 Move_GetType(u8);
-
 
 void func_84141F20(unk_3ADCA0 *arg0)
 {
@@ -1321,8 +1287,6 @@ void func_841420A4(unk_3ADCA0 *arg0) {
     }
 }
 
-extern void func_8413F858(s16, s16, u16, u16);
-extern u8 func_8413FD04(u8, u8, u8);
 void func_8414216C(unk_3ADCA0 *arg0) {
     u8 side;
     u16 xoff = 0;
@@ -1402,15 +1366,12 @@ void func_8414216C(unk_3ADCA0 *arg0) {
     }
 }
 
-
 /* mkdraft:func_841427DC begin */
 // The two-entry party pointer table. The fragment-wide declaration above types
 // the symbol as one pointer, so the table entries are read through a cast.
 extern s16 D_84186CFC;
 extern s16 D_84186D64;
 extern s32 func_80064650(u16, u8);
-extern u8 func_8413FD04(u8, u8, u8);
-extern void func_8413F5F4(s16, s16, s32);
 
 // One 24-byte battle-snapshot display record per side. name (0x0) and value
 // (0x4) agree with struct BattleSnapshotDisplayState in the fragment 79
@@ -1429,7 +1390,6 @@ extern void func_8413F5F4(s16, s16, s32);
 // three resolved party-list slots (case 11), the party grid (case 12) and a
 // single changed party member (case 13). state[8] gates all four cases; state[0]
 // selects the case and state[1] the side.
-
 
 void func_841427DC(unk_3ADCA0 *state) {
     // Declaration order matters for the match: IDO assigns stack slots by live
@@ -1494,8 +1454,6 @@ void func_841427DC(unk_3ADCA0 *state) {
 
 extern s16 D_84186CC0, D_84186CC4;
 extern s16 D_84186EB4, D_84186EB8, D_84186EBC, D_84186EC0;
-extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
-extern void func_8413F5A8(s16,s16,u16,u16);
 void func_84142B78(void *arg0)
 {
     Candidate84142B78Record *p = arg0;
@@ -1549,7 +1507,6 @@ void func_84142EB0(unk_3ADCA0 *arg0) {
     }
 }
 
-extern void func_8413F390(s16, s16, s16, u16);
 void func_84142F0C(unk_3ADCA0 *arg0) {
     s32 var_s0;
     BattleSnapshotDisplayState *sp20;
@@ -1565,10 +1522,6 @@ void func_84142F0C(unk_3ADCA0 *arg0) {
 }
 
 extern u8 Move_GetMaxPp(u8, u8);
-extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
-extern void func_8413F32C(s16 arg0, s16 arg1, u8 arg2);
-extern void func_8413F390(s16, s16, s16, u16);
-extern void func_8413F498(s16 arg0, s16 arg1, s16 arg2, u16 arg3);
 void func_841430D0(unk_3ADCA0 *arg0) {
     u8 **table;
     u8 index;
@@ -1602,12 +1555,6 @@ void func_841430D0(unk_3ADCA0 *arg0) {
 extern u8 Move_GetPower(u8);
 extern u8 Move_GetAccuracy(u8);
 extern u8 Move_GetMaxPp(u8, u8);
-extern void ParticleGfx_SetPrimColor_fragment79(u8, u8, u8, u8);
-extern void func_8413F32C(s16, s16, u8);
-extern void func_8413F390(s16, s16, s16, u16);
-extern void func_8413F498(s16, s16, s16, u16);
-extern s32 func_8413E840(f32);
-
 
 void func_8414327C(Unk8414327C *arg0) {
     u8 move;
@@ -1639,10 +1586,6 @@ void func_8414327C(Unk8414327C *arg0) {
 }
 /* mkdraft:func_8414327C end */
 
-extern u8 func_8413FD04(u8,u8,u8);
-extern void func_8413F32C(s16,s16,u8);
-extern void func_8413F390(s16, s16, s16, u16);
-extern void func_8413F498(s16,s16,s16,u16);
 extern s16 D_84186CFC,D_84186D04,D_84186D08,D_84186D0C,D_84186D10,D_84186D14;
 void BattlePanel_DrawPartyLevelHpColumns(unk_3ADCA0 *state) {
     s32 column;
@@ -1669,9 +1612,6 @@ void BattlePanel_DrawPartyLevelHpColumns(unk_3ADCA0 *state) {
 }
 
 extern s16 D_84186CFC,D_84186D04,D_84186D08,D_84186D0C,D_84186D10,D_84186D14;
-extern void func_8413F32C(s16,s16,u8);
-extern void func_8413F390(s16, s16, s16, u16);
-extern void func_8413F498(s16,s16,s16,u16);
 void BattlePanel_DrawPartyLevelHpGrid(unk_3ADCA0 *state)
 {
   u8 side;
@@ -1704,10 +1644,6 @@ void BattlePanel_DrawPartyLevelHpGrid(unk_3ADCA0 *state)
 }
 
 extern s16 D_84186D54,D_84186D64,D_84186D68,D_84186D6C,D_84186D70,D_84186D74,D_84186D84,D_84186D88,D_84186D8C,D_84186D90;
-extern void func_8413F32C(s16,s16,u8);
-extern void func_8413F390(s16, s16, s16, u16);
-extern void func_8413F498(s16,s16,s16,u16);
-extern void ParticleGfx_SetPrimColor_fragment79(u8,u8,u8,u8);
 extern u8 Move_GetMaxPp(u8,u8);
 void BattlePanel_DrawSelectedLevelHpAndPp(unk_3ADCA0 *state) {
     u8 side;
@@ -1746,7 +1682,6 @@ void BattlePanel_DrawSelectedLevelHpAndPp(unk_3ADCA0 *state) {
     ParticleGfx_SetPrimColor_fragment79(255,255,255,255);
 }
 
-extern void func_8413F390(s16, s16, s16, u16);
 void func_84143BF4(unk_3ADCA0 *arg0) {
     u16 sp26;
 
@@ -1765,7 +1700,6 @@ void func_84143BF4(unk_3ADCA0 *arg0) {
     ParticleGfx_SetPrimColor_fragment79(0xFFU, 0xFFU, 0xFFU, 0xFFU);
 }
 
-extern void func_8413F390(s16, s16, s16, u16);
 void func_84143CF0(unk_3ADCA0 *arg0) {
     u16 sp1E;
 
@@ -1774,8 +1708,6 @@ void func_84143CF0(unk_3ADCA0 *arg0) {
     func_8413F390((s16) (arg0->unk_0A + D_84186E9C), (s16) (arg0->unk_0C + D_84186EA0), 2, sp1E);
     ParticleGfx_SetPrimColor_fragment79(0xFFU, 0xFFU, 0xFFU, 0xFFU);
 }
-
-extern void BattlePanel_DrawPartyLevelHpGrid(unk_3ADCA0 *);
 
 void func_84143D8C(unk_3ADCA0 *arg0) {
     if (arg0->unk_08 & 1) {
@@ -1868,7 +1800,6 @@ void func_84143FF4(unk_3ADCA0 *arg0) {
     Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
 }
 
-extern void func_84143E64(u16, u16, s32, u16, s32);
 void func_841440B4(unk_3ADCA0 *arg0) {
     BattleSnapshotDisplayState *temp_v0;
 
@@ -1877,7 +1808,6 @@ void func_841440B4(unk_3ADCA0 *arg0) {
 }
 
 extern s32 Move_GetName(u8);
-
 
 void func_84144118(unk_3ADCA0 *arg0) {
     s32 i;
@@ -1907,7 +1837,6 @@ void func_84144118(unk_3ADCA0 *arg0) {
 }
 
 extern s32 Move_GetName(u8);
-extern s32 func_8413E490(u8);
 extern void Font_DrawString(void *, s32, s32, s32, s32);
 void func_841442BC(unk_3ADCA0 *arg0)
 {
@@ -1928,8 +1857,6 @@ void func_841442BC(unk_3ADCA0 *arg0)
     Font_SetActive(2, -1);
 }
 
-extern u8 func_8413FD04(u8 arg0, u8 arg1, u8 arg2);
-extern void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4);
 void BattleUi_DrawNameRow(unk_3ADCA0 *row) {
     s32 i;
     u16 x;
@@ -1948,12 +1875,10 @@ void BattleUi_DrawNameRow(unk_3ADCA0 *row) {
 }
 
 /* mkdraft:func_84144514 begin */
-extern void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4);
 
 #ifndef M2C_FIELD
 #define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
 #endif
-
 
 void func_84144514(void *arg0) {
     s32 var_s2;
@@ -1992,7 +1917,6 @@ extern s32 Move_GetName(u8);
 // row per move slot, then the name label and image at +1,+1 in dark gray and
 // again at the origin in white. Move ids come from sBattleActiveMons when the selected
 // slot is the active battler, and from the party record otherwise.
-
 
 void func_84144634(unk_3ADCA0 *state) {
     u8 side;
@@ -2069,7 +1993,6 @@ void func_84144A00(unk_3ADCA0 *arg0) {
 /* mkdraft:func_84144A90 begin */
 extern s16 D_84186E10, D_84186E14;
 
-
 void func_84144A90(unk_3ADCA0 *arg0) {
     u8 *pool;
     u32 acc;
@@ -2117,10 +2040,6 @@ void func_84144BF4(unk_3ADCA0 *arg0) {
 }
 
 /* mkdraft:func_84144C88 begin */
-extern void func_84144118();
-extern void func_84144514();
-extern void func_84144634();
-
 
 void func_84144C88(unk_3ADCA0 *arg0) {
     u8 flags;
@@ -2287,7 +2206,6 @@ void func_84145744(unk_3ADCA0 *arg0) {
     }
 }
 
-extern void func_8413ED28(s16, s16, u16, u16);
 void func_841457C4(unk_3ADCA0 *arg0) {
     if (!(arg0->unk_08 & 1) && (arg0->unk_00 == 0x12)) {
         ParticleGfx_SetPrimColor_fragment79(arg0->unk_22, arg0->unk_23, arg0->unk_24, arg0->unk_25);
@@ -2383,10 +2301,6 @@ void func_84145B2C(unk_3ADCA0 *arg0) {
 }
 
 /* mkdraft:func_84145BA0 begin */
-
-extern void func_84141F20(unk_3ADCA0 *arg0);
-extern void func_84142B78(void *);
-
 
 void func_84145BA0(u8 arg0) {
     s32 i;
@@ -2485,7 +2399,6 @@ void func_8414605C(void) {
 }
 
 /* mkdraft:func_841460C0 begin */
-
 
 u8 *func_841460C0(u8 arg0, u8 arg1, u8 arg2) {
     u8 *result = NULL;
@@ -2815,7 +2728,6 @@ void func_84146D98(unk_3ADCA0 *arg0, u8 *arg1) {
     arg0->unk_25 = 0xFF;
 }
 
-extern u8 BattleHud_GetSideControllerPort(u8, u8);
 void BattleUi_UpdateElementColor(unk_3ADCA0 *element, s32 palette_index) {
     switch (element->unk_00) {
     case 0:
@@ -2892,7 +2804,6 @@ void func_84146F24(unk_3ADCA0 *arg0, s32 arg1, u8 arg2) {
     arg0->unk_02[1] = arg2;
 }
 
-
 void func_84147008(unk_3ADCA0 *arg0, u8 arg1) {
     s32 var0;
     s32 var1;
@@ -2919,9 +2830,6 @@ void func_84147008(unk_3ADCA0 *arg0, u8 arg1) {
     }
 }
 
-extern void BattleUi_UpdateElementColor(unk_3ADCA0 * , s32);
-extern void func_84146F24(unk_3ADCA0 * , s32, u8);
-extern void func_84147008(unk_3ADCA0 *, u8);
 void func_841470C4(unk_3ADCA0 *arg0, u8 arg1, u32 arg2) {
   if (arg0 == NULL) return;
   switch (arg1) {
@@ -2983,8 +2891,6 @@ void func_841470C4(unk_3ADCA0 *arg0, u8 arg1, u32 arg2) {
   }
 }
 
-extern u8 *func_841460C0(u8, u8, u8);
-extern void func_841470C4(unk_3ADCA0 *, u8, u32);
 void func_84147228(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     func_841470C4(func_841460C0(arg0, arg1, arg2), arg3, arg4);
 }
@@ -2999,7 +2905,6 @@ void func_84147270(unk_3ADCA0 *arg0, u8 arg1, s16 arg2) {
     } else arg0->unk_08 &= ~2;
 }
 
-extern void func_84147270(unk_3ADCA0 *arg0, u8 arg1, s16 arg2);
 void func_8414735C(unk_3ADCA0 *arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4)
 {
     s32 direction;
@@ -3070,9 +2975,6 @@ void func_8414760C(unk_3ADCA0 *arg0, s16 arg1, u8 arg2, s16 arg3) {
 }
 
 /* mkdraft:func_841476E0 begin */
-extern void func_84146B0C(unk_3ADCA0 *, s32);
-extern void func_84147270(unk_3ADCA0 *, u8, s16);
-
 
 void func_841476E0(unk_3ADCA0 *arg0, s16 arg1, u8 arg2, u8 arg3, s32 arg4) {
     if (arg3 >= arg0->unk_09) {
@@ -3181,9 +3083,6 @@ void func_84147A04(unk_3ADCA0 *arg0, s16 arg1) {
     arg0->unk_08 = arg0->unk_08 & 0xFFFC;
 }
 
-extern void func_8414782C(unk_3ADCA0 *, s16, f32);
-extern void func_84147968(unk_3ADCA0 *, s16);
-extern void func_84147A04(unk_3ADCA0 *, s16);
 void func_84147A9C(unk_3ADCA0 *arg0) {
     s32 temp_v0;
 
@@ -3203,9 +3102,6 @@ void func_84147A9C(unk_3ADCA0 *arg0) {
     }
 }
 
-extern void func_8414782C(unk_3ADCA0 *, s16, f32);
-extern void func_84147968(unk_3ADCA0 *, s16);
-extern void func_84147A04(unk_3ADCA0 *, s16);
 void func_84147B20(unk_3ADCA0 *arg0) {
     s32 temp_v0;
 
@@ -3240,7 +3136,6 @@ void func_84147B20(unk_3ADCA0 *arg0) {
 // so the second pass writes the lower pair.
 //!bug: the clamp value 10 is one s16 past the ten copied entries, so those writes read the
 // stack word above the copy instead of entry 10 of D_84187004 (which is 0 in the retail data).
-
 
 void func_84147BA4(unk_3ADCA0 *arg0) {
     union SavedTable {
@@ -3281,8 +3176,6 @@ void func_84147BA4(unk_3ADCA0 *arg0) {
 /* mkdraft:func_84147BA4 end */
 
 /* mkdraft:func_84147C9C begin */
-extern void func_841476E0(unk_3ADCA0 *, s16, u8, u8, s32);
-
 
 void func_84147C9C(unk_3ADCA0 *arg0) {
     switch (arg0->unk_00) {
@@ -3340,8 +3233,6 @@ void func_84147C9C(unk_3ADCA0 *arg0) {
 }
 /* mkdraft:func_84147C9C end */
 
-extern void func_841476E0(unk_3ADCA0 *, s16, u8, u8, s32);
-
 void func_84147E50(unk_3ADCA0 *arg0) {
     switch (arg0->unk_00) {
     case 0:
@@ -3392,8 +3283,6 @@ void func_84147E50(unk_3ADCA0 *arg0) {
     }
 }
 
-extern void func_841474B4(unk_3ADCA0 *, s16, s16, u8, s16);
-
 void func_84147FF4(unk_3ADCA0 *arg0) {
     switch (arg0->unk_00) {
     case 4:
@@ -3405,8 +3294,6 @@ void func_84147FF4(unk_3ADCA0 *arg0) {
         break;
     }
 }
-
-extern void func_841474B4(unk_3ADCA0 *, s16, s16, u8, s16);
 
 void func_84148054(unk_3ADCA0 *arg0) {
     switch (*(u8 *)arg0) {
@@ -3442,7 +3329,6 @@ void func_84148128(unk_3ADCA0 *arg0) {
     }
 }
 
-extern void BattleSelection_SetSideUiReady(u8, s32);
 void func_841481BC(void *arg0) {
     u8 *state = arg0;
 
@@ -3481,7 +3367,6 @@ void func_841481BC(void *arg0) {
     }
 }
 
-extern void BattleSelection_SetSideUiReady(u8 arg0, s32 arg1);
 void func_841482BC(void) {
     u8 *p;
     u8 *end;
@@ -3532,7 +3417,6 @@ u8 func_84148470(u8 arg0) {
     return D_841865EA[arg0 * 40];
 }
 
-extern u8 *func_841460C0(u8, u8, u8);
 s32 func_84148494(u8 arg0, u8 arg1, u8 arg2) {
     return *(s32 *)(func_841460C0(arg0, arg1, arg2) + 4);
 }

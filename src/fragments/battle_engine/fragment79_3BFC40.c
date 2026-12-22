@@ -5,7 +5,6 @@
 #include "641E0.h"
 #include "moves.h"
 
-
 extern void *func_84156590(u8);
 extern s32 func_84156618(u8, u8, s32);
 extern void func_8414A180(u8 *, u8, u8);
@@ -331,7 +330,6 @@ s32 func_84151420(unk_func_84154C10 *arg0, u8 arg1) {
     return 1;
 }
 
-
 s32 func_84151498(unk_func_84154C10 *arg0) {
     s32 i;
 
@@ -441,7 +439,6 @@ void func_84151838(void *arg0, u8 arg1) {
         base->flags |= 2;
     }
 }
-
 
 void func_841518D0(void *arg0, u8 arg1, u8 arg2) {
     u8 local = arg2 / 3;
@@ -756,7 +753,6 @@ void func_84152408(void *arg0, u8 arg1) {
     }
 }
 
-
 // Counts the side's entries that are active and have hp left.
 u8 func_841524B4(u8 arg0) {
     u8 count = 0;
@@ -896,7 +892,6 @@ void BattlePlan_ScoreCurse(Frag79Entry *plan, u8 side) {
 }
 
 extern void * func_8414A3A0(u8);
-
 
 void func_84152AC0(void *arg0, u8 arg1) {
     u8 chance;
@@ -1154,7 +1149,6 @@ mark_plan:
     base->flags |= 2;
 }
 
-unk_D_8419E780 *func_84154B30(u8);
 u8 func_84153718(u8 arg0) {
     unk_D_8419E780 *state;
     u8 result;
@@ -1304,8 +1298,6 @@ void func_84153D94(void *arg0, u8 arg1) {
         base->flags |= 2;
     }
 }
-
-
 
 void func_84153E28(void *arg0, u8 arg1) {
     s32 effect;

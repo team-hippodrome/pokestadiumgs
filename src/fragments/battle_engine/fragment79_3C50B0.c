@@ -3,7 +3,6 @@
 #include "638E0.h"
 #include "615D0.h"
 
-
 void BattleMoveState_RefreshSelectedStats(u8 side) {
     u8 *stat_base;
     u8 selected_record;
@@ -147,8 +146,6 @@ u8 BattleMoveState_FindStrongestMove(u8 side, u8 category) {
 }
 
 extern u8 *func_8414A3A0(u8);
-
-
 
 void func_84155F28(u8 arg0, u8 arg1) {
     MoveStatRecord *record;

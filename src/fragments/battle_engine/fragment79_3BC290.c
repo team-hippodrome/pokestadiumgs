@@ -433,11 +433,7 @@ void func_8414D610(s32 arg0, u8 arg1) {
     }
 }
 s32 func_84156618(u8 arg0, u8 arg1, u8 arg2);
-unk_D_8419E780 *func_84154B30(u8 arg0);
-u8 Move_GetEffect(u8 arg0);
 s32 func_84156618(u8 arg0, u8 arg1, u8 arg2);
-unk_D_8419E780 *func_84154B30(u8 arg0);
-u8 Move_GetEffect(u8 arg0);
 // Same layout as fragment79_3B9B80.c's Frag79Eval (entry + 4); [2] arrays are
 // indexed by side.
 
@@ -619,8 +615,6 @@ void func_8414DC58(s32 arg0, u8 arg1) {
         }
     }
 }
-
-
 
 void func_8414DD94(void *state) {
     u8 side;
@@ -1035,7 +1029,6 @@ void BattleEffects_HalveAmountsForStatus(void *state) {
     }
 }
 
-u8 func_84154B24();
 void func_8414ED5C(s32 arg0) {
     u8 sp1F;
     u8 sp1E;

@@ -3,7 +3,6 @@
 #include "638E0.h"
 #include "moves.h"
 
-
 extern void *func_84156590(u8);
 extern s32 func_84156618(u8, u8, s32);
 void func_8414FC30(u8 *plan, u8 side) {

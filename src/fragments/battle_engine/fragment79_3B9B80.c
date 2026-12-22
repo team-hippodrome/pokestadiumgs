@@ -5,7 +5,6 @@
 #include "4420.h"
 extern void _bzero(BattleMonRuntime *, s32);
 
-
 extern void _bcopy(void *, void *, s32);
 
 // Copies the 0x44-byte record arg1 (1-based) of D_15833A0 into this side's
@@ -270,7 +269,6 @@ extern s32 func_8414A3C0(u8, u32);
 // 0x58-byte record stride: the target indexes the same base with a
 // /4 quotient (record) and a %4 remainder (byte within the record).
 
-
 void func_8414B574(void)
 {
   s32 temp_v0;
@@ -524,7 +522,6 @@ s32 func_8414BF94(u8 side, u8 slot) {
 // sBattleActiveMons[arg0][27] being nonzero, and by func_8414A3C0(arg0, 2) being
 // nonzero.
 
-
 s32 func_8414C048(u8 arg0, u8 arg1, u8 arg2) {
     BattleTeam *side;
 
@@ -558,7 +555,6 @@ s32 func_8414C048(u8 arg0, u8 arg1, u8 arg2) {
 /* mkdraft:func_8414C048 end */
 
 extern u8 sSideSelectionStates[];
-
 
 void func_8414C18C(void)
 {
@@ -665,7 +661,6 @@ extern s32 func_84156800(s32, s32);
 // Two scans over the 24 D_8419D7C0 records keep the highest priority entry
 // (record word 0x24) among records with and without flag bit 0x10; the
 // non-0x10 pick is preferred, with the 0x10 pick used when none qualified.
-
 
 void func_8414C4AC(void) {
     s32 num_entries;
@@ -806,7 +801,6 @@ s32 func_8414C7D4(u8 arg0) {
             return 1;
     }
 }
-
 
 // 0xCC-byte records at the base returned by func_84154B0C.
 
