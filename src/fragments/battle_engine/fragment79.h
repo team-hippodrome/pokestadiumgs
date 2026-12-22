@@ -174,10 +174,6 @@ struct BattleHeaderSide {
     /* 0x0C */ ColorAdjustment color;
 }; // size = 0x10
 
-typedef struct BattleSnapshotCopy {
-    /* 0x000 */ u32 words[0xA0];
-} BattleSnapshotCopy; // size = 0x280
-
 typedef struct BattleTrainerDialogueState {
     /* 0x00 */ u32 availableMask;
     /* 0x04 */ u32 armedMask;
@@ -185,26 +181,6 @@ typedef struct BattleTrainerDialogueState {
     /* 0x09 */ u8 entries[13][4];
     /* 0x3D */ u8 pad_3D[3];
 } BattleTrainerDialogueState; // size = 0x40
-
-struct BattleSnapshotChangeArg {
-    /* 0x00 */ s16 kindValue;
-    /* 0x02 */ u16 value;
-    /* 0x04 */ u16 maximum;
-    /* 0x06 */ u16 status;
-    /* 0x08 */ u16 dvs;
-    /* 0x0A */ u16 timer;
-    /* 0x0C */ f32 delta;
-    /* 0x10 */ u8 *name;
-    /* 0x14 */ u8 species;
-    /* 0x15 */ u8 level;
-    /* 0x16 */ u8 kind;
-    /* 0x17 */ u8 pad;
-}; // size = 0x18
-
-struct BattleSnapshotChangeView {
-    /* 0x00 */ u8 prefix[44];
-    /* 0x2C */ struct BattleSnapshotChangeArg changes[2];
-}; // size = 0x5C
 
 /* Per-side HUD display cache (sSideDisplayStates[2]; size = 0x18) updated from queued
    BattleSnapshot changes by BattleSnapshot_UpdateDisplay / BattleSnapshot_ApplySideChanges
@@ -293,18 +269,6 @@ typedef struct BattleSnapshotQueue {
     /* 0x4D82 */ u8 pad_4D82[2];
 } BattleSnapshotQueue; // size = 0x4D84
 
-struct BattleSnapshotState {
-    /* 0x000 */ u8 kind;
-    /* 0x001 */ u8 flags;
-    /* 0x002 */ u16 enabled;
-    /* 0x004 */ u16 command;
-    /* 0x006 */ u16 duration;
-    /* 0x008 */ u8 prefix[36];
-    /* 0x02C */ struct BattleSnapshotSideChange changes[2];
-    /* 0x05C */ struct BattleSnapshotStatusChange statuses[2];
-    /* 0x068 */ u8 remainder[536];
-}; // size = 0x280
-
 typedef struct BattleSideSelectionState {
     /* 0x00 */ u8 *inputs[2];
     /* 0x08 */ u8 rosterRowLatch;
@@ -320,15 +284,6 @@ typedef struct BattleSideSelectionState {
     /* 0x13 */ u8 comStep2Cmd;
     /* 0x14 */ u8 pad_14[4];
 } BattleSideSelectionState; // size = 0x18
-
-struct BattleSnapshotPartyMember {
-    /* 0x00 */ u8 bytes[88];
-}; // size = 0x58
-
-struct BattleSnapshotParty {
-    /* 0x00 */ u8 prefix[24];
-    /* 0x18 */ struct BattleSnapshotPartyMember members[6];
-};
 
 typedef struct BattleTimerState {
     /* 0x00 */ s32 totalTimeLimit;
@@ -357,18 +312,6 @@ typedef struct unk_func_84140474 {
 typedef struct { u8 pad0[0x26]; u16 cur; u16 hp; } Sub58;
 
 typedef struct { u8 pad0[0x18]; Sub58 s; u8 pad[0x58 - 0x18 - 0x2A]; } Mon58;
-
-typedef struct {
-    u32 name;
-    f32 value;
-    u16 maximum;
-    u8 unk_0A;
-    u8 status;
-    u16 dvs;
-    u8 level;
-    u8 species;
-    u8 unk_10[8];
-} BattleSnapshotDisplay;
 
 typedef struct {
     u8 kind;
@@ -1601,7 +1544,7 @@ void func_841352DC_padding2(void);
 void BattleHud_SlideOutSidePanels(u8 arg0);
 s32 BattleSnapshot_AreSideChangesDone(void);
 s32 BattleSnapshot_IsDialogueWaitDone(void);
-void BattleSnapshot_CheckSwitchInReset(u8 *arg0);
+void BattleSnapshot_CheckSwitchInReset(BattleSnapshot *arg0);
 void Battle_StartExitFadeOut(u8 arg0);
 void BattleSnapshot_TryDequeueNext(void);
 void BattleSnapshot_UpdatePump(void);
@@ -1629,7 +1572,7 @@ void BattleHud_HideTrainerDialogue(void);
 void BattleHud_ShowBattleText(void *arg0);
 s32 BattleHud_HideBattleText(void);
 void BattleSnapshot_UpdateDisplay(void);
-void BattleSnapshot_ApplySideChanges(u8 *arg0);
+void BattleSnapshot_ApplySideChanges(BattleSnapshot *arg0);
 void BattleSnapshot_FlushAllImmediate(void);
 void BattleSnapshot_ClearFrameFlags(void);
 void BattleHud_RestoreBattleHpBox(u8 arg0);
@@ -2348,7 +2291,7 @@ void BattleText_CollectEntriesForSide(u8 side);
 void BattleSnapshot_SetTextMetadata(u8 *arg0, u8 arg1, s16 arg2);
 void BattleSnapshot_SetCurrentTextMeta(u8 arg0, s16 arg1);
 void BattleSnapshot_SetPrevTextMeta(u8 arg0, s16 arg1);
-void BattleSnapshot_SetSideChange(struct BattleSnapshotChangeView *arg0, u8 arg1, s16 arg2, s16 arg3, u8 arg4);
+void BattleSnapshot_SetSideChange(BattleSnapshot *arg0, u8 arg1, s16 arg2, s16 arg3, u8 arg4);
 void BattleSnapshot_SetCurrentSideChange(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 void BattleSnapshot_SetPrevSideChange(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 void BattleSnapshot_SetSideStatus(void *arg0, u8 arg1, s16 arg2, u16 arg3);
@@ -2386,7 +2329,7 @@ void BattleSelection_HandleErrorInput(u8 arg0);
 void BattleSelection_UpdateDemoDriver(u8 arg0);
 void Battle_StartEndSequence(u8 arg0, u16 arg1);
 u8 BattleHud_GetSideControllerPort(u8 arg0, u8 arg1);
-u8 * BattleHud_GetSideDisplayState(u8 arg0);
+BattleSnapshotDisplayState *BattleHud_GetSideDisplayState(u8 arg0);
 void BattleSelection_SetSideUiReady(u8 arg0, s32 arg1);
 void Battle_SignalBattleEnd(u8 arg0);
 void BattleParty_InitializeFallbackTeam(u8 arg0);
@@ -2533,7 +2476,8 @@ extern u8 D_841951C3;
 extern u8 D_841951D2;
 extern u8 D_841951E4;
 extern u8 D_841951E5;
-extern u8 sSideDisplayStates[];
+extern BattleSnapshotDisplayState sSideDisplayStates[2];
+extern BattleSnapshot sActiveSnapshot;
 extern BattleSnapshotQueue sBattleSnapshotQueue;
 extern u8 sActiveSnapshotFlags;
 extern u8 sIdleCameraStep;
@@ -2578,6 +2522,20 @@ struct unk_D_84191210 {
     /* 0x12 */ u8 unk_12;
     /* 0x13 */ u8 unk_13;
 }; // size = 0x14
+
+/* Per-side species record read from ROM into D_84193E38 by func_84113014 (size = 0x30). */
+typedef struct unk_D_84193E38 {
+    /* 0x00 */ u8 unk_00[4];
+    /* 0x04 */ f32 unk_04;
+    /* 0x08 */ f32 unk_08;
+    /* 0x0C */ f32 unk_0C;
+    /* 0x10 */ f32 unk_10;
+    /* 0x14 */ f32 unk_14;
+    /* 0x18 */ f32 unk_18;
+    /* 0x1C */ f32 unk_1C;
+    /* 0x20 */ f32 unk_20;
+    /* 0x24 */ u8 unk_24[0xC];
+} unk_D_84193E38; // size = 0x30
 
 /* Per-side species record copied from ROM into D_84193DF8 by func_84113014 (size = 0x20). */
 struct unk_D_84193DF8 {
@@ -2662,7 +2620,7 @@ struct ActivePokemon {
     /* 0x65E */ u8 unk_65E[0x3];
     /* 0x661 */ u8 unk_661;
     /* 0x662 */ u8 unk_662[0x2];
-    /* 0x664 */ s32 unk_664;
+    /* 0x664 */ unk_D_84193E38 *unk_664;
     /* 0x668 */ unk_ActivePokemon_668 *unk_668;
     /* 0x66C */ s32 unk_66C;
     /* 0x670 */ s32 unk_670;
@@ -2780,7 +2738,7 @@ struct BattleMon {
     /* 0x30 */ u16 specialAttack;
     /* 0x32 */ u16 specialDefense;
     /* 0x34 */ char nickname[12];
-    /* 0x40 */ char otName[12];
+    /* 0x40 */ char otName[US_JP(12, 8)];
     /* 0x4C */ u8 rawOtName[11];
     /* 0x57 */ u8 unk_57;
 }; // size = 0x58
@@ -2848,12 +2806,12 @@ struct BattleTeam {
     /* 0x00A */ u8 activePartyIndex;
     /* 0x00B */ u8 unk_00B[0xD];
     /* 0x018 */ BattleMon party[6];
-    /* 0x228 */ u8 unk_228[0x210];
+    /* 0x228 */ u8 unk_228[US_JP(0x210, 0x1F8)];
     /* 0x438 */ BattleMonRuntime activeMon;
     /* 0x48C */ char trainerName[14];
     /* 0x49A */ u8 comActive;
     /* 0x49B */ u8 unk_49B[0x45];
-}; // size = 0x4E0
+}; // size = 0x4E0 (JP 0x4B0)
 extern BattleTeam *sBattleTeams[];
 extern BattleMonRuntime *sBattleActiveMons[];
 extern BattleMon *sBattleActivePartyMons[];
