@@ -69,7 +69,7 @@ void func_88308080(void) {
         box_capacity = GbSave_GetRecordCapacity(33);
         boxes = GbSave_GetRecordListCount(D_88006868, 33);
         total = 0;
-        records = mem_pool_alloc(pool, (boxes * box_capacity + first_capacity) * 88);
+        records = mem_pool_alloc(pool, (boxes * box_capacity + first_capacity) * US_JP(88, 84));
         for (i = 0, record = records; i < boxes + 1; i++) {
             if (i == 0) {
                 handle = Deck_Open(32, D_88006868, 0, 0);
@@ -81,11 +81,11 @@ void func_88308080(void) {
             if (handle != NULL) {
                 count = Deck_ReadEntries(record, capacity, handle);
                 total += count;
-                record += count * 88;
+                record += count * US_JP(88, 84);
                 Deck_Close(handle);
             }
         }
-        for (i = 0, record = records; i != total; i++, record += 88) {
+        for (i = 0, record = records; i != total; i++, record += US_JP(88, 84)) {
             if (record[0] == 201) {
                 D_88601890[878 + Unown_GetLetter(*(u16 *)(record + 22))] = 3;
             }

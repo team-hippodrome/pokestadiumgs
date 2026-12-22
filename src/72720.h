@@ -5,7 +5,7 @@
 
 
 typedef struct {
-    u8 bytes[0x58];
+    u8 bytes[US_JP(0x58, 0x54)];
 } CopyFillDstRecord;
 
 typedef struct {

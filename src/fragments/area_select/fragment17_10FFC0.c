@@ -824,34 +824,35 @@ s32 AreaSelect_ControllerShadowNodeCb(s32 arg0, u8 *arg1) {
 s32 AreaSelect_GetLeftCartSpriteIdx(s32 arg0) {
     s32 var_v1;
 
-    var_v1 = 5;
+    var_v1 = US_JP(5, 2);
     switch (arg0) {
         case 1:
-            var_v1 = 11;
+            var_v1 = US_JP(11, 5);
             break;
         case 2:
-            var_v1 = 7;
+            var_v1 = US_JP(7, 3);
             break;
         case 3:
-            var_v1 = 1;
+            var_v1 = US_JP(1, 0);
             break;
         case 4:
-            var_v1 = 15;
+            var_v1 = US_JP(15, 7);
             break;
         case 5:
-            var_v1 = 9;
+            var_v1 = US_JP(9, 4);
             break;
         case 6:
-            var_v1 = 13;
+            var_v1 = US_JP(13, 6);
             break;
         case 7:
-            var_v1 = 3;
+            var_v1 = US_JP(3, 1);
             break;
     }
 
     return var_v1;
 }
 /* Maps GB game ID 1..7 and side flag (isLeft) to the cartridge sprite entry (even entries 10,6,0,14,8,12,2 for right-facing ports 2-3; delegates to AreaSelect_GetLeftCartSpriteIdx for ports 0-1). */
+#ifndef VERSION_JP
 s32 AreaSelect_GetCartSpriteIdx(s32 arg0, s32 arg1) {
     s32 sp1C = 4;
 
@@ -885,6 +886,7 @@ s32 AreaSelect_GetCartSpriteIdx(s32 arg0, s32 arg1) {
 
     return sp1C;
 }
+#endif
 
 extern s32 Texture_DrawFlipped(s32, s32, s32, s32, s32, s32);
 extern s32 AreaSelect_UpdateGbGlow(AreaSelectGbGlowRecord *, s32, s32, u8, s32);
@@ -903,15 +905,21 @@ s32 AreaSelect_GbCartridgeNodeCb(s32 arg0, u8 *arg1)
   u8 *p;
   u8 *entry;
   s32 var_a2;
+#ifndef VERSION_JP
   s32 var_t0;
+#endif
   AreaSelectGbGlowRecord *rec;
   s32 result;
   s32 ret;
 
+#ifdef VERSION_JP
+  index = *((s32 *) (arg1 + 0x20)) & 0xF;
+#endif
   var_a2 = 0;
   if ((*((s32 *) (arg1 + 0x20))) & 0x80)
   {
     var_a2 = 1;
+#ifndef VERSION_JP
   }
   index = *((s32 *) (arg1 + 0x20)) & 0xF;
   if (index < 2)
@@ -921,6 +929,7 @@ s32 AreaSelect_GbCartridgeNodeCb(s32 arg0, u8 *arg1)
   else
   {
     var_a1 = 0;
+#endif
   }
   switch (arg0)
   {
@@ -929,7 +938,11 @@ s32 AreaSelect_GbCartridgeNodeCb(s32 arg0, u8 *arg1)
       // First source appearance of index * 0x3C; IDO assigns compiler-temp slots in
       // first-appearance order, and this places the `rec` spill at 0x28(sp) as retail has it.
       s32 keep = index * 0x3C;
+#ifdef VERSION_JP
+      *((u16 *) (arg1 + 0x26)) = AreaSelect_GetLeftCartSpriteIdx(sGbPort0GameId[index * 0x14]);
+#else
       *((u16 *) (arg1 + 0x26)) = AreaSelect_GetCartSpriteIdx(sGbPort0GameId[index * 0x14], var_a1);
+#endif
       p = ((u8 *) (&sGbPortAnims)) + keep;
       if (var_a2 != 0)
       {
@@ -992,12 +1005,22 @@ s32 AreaSelect_GbCartridgeNodeCb(s32 arg0, u8 *arg1)
             *((u16 *) (arg1 + 2)) &= 0xFFFD;
             gSPDisplayList(D_800D0510++, sGbCartFlashSetupDL);
             gDPSetPrimColor(D_800D0510++, 0, ret, 0, 0, 0, 0xFF);
+#ifdef VERSION_JP
+            var_a1 = 0;
+#else
             var_t0 = 0;
+#endif
             if (rec >= (AreaSelectGbGlowRecord *) sGbGlowEffectPort2)
             {
+#ifdef VERSION_JP
+              var_a1 = 1;
+            }
+            Texture_DrawFlipped(*((s16 *) (arg1 + 8)), *((s16 *) (arg1 + 0xA)), result, 0, var_a1, 0);
+#else
               var_t0 = 1;
             }
             Texture_DrawFlipped(*((s16 *) (arg1 + 8)), *((s16 *) (arg1 + 0xA)), result, 0, var_t0, 0);
+#endif
           }
         }
       }
@@ -1321,7 +1344,9 @@ s32 AreaSelect_Gen1WarpLabelNodeCb(s32 arg0, u8 *arg1) {
 /* mkdraft:AreaSelect_Gen1WarpLabelNodeCb end */
 
 /* Font item group 0 callback that emits gDPPipeSync and gDPSetEnvColor(0xFF, 0xFF, 0x00, 0xFF) for inline yellow glyphs from archive 0x142. */
+#ifndef VERSION_JP
 s32 AreaSelect_SetFontGroupYellowEnv(s32 arg0, s32 arg1) { gDPPipeSync(D_800D0510++); gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0, 0xFF); return 0; }
+#endif
 
 extern void AreaSelect_StartGbIdleGlow(void *, s32);
 extern void AreaSelect_ResetBgClipRect(void);
@@ -1371,9 +1396,12 @@ void AreaSelect_InitGbCheckScreen(void *arg0)
   UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, 0x4E363452), AreaSelect_N64ConsoleNodeCb, (s32) 1);
   node = UiTree_FindNode(sGbCheckUiTree, 0x4142544E);
   UiNode_SetCallback((s32) node, AreaSelect_AButtonPromptNodeCb, 0);
- UiImageNode_SetAnimationCursor(node, &sAButtonAnimCursor); UiImageNode_PlayAnimation(node, (s32) (&sAButtonAnimData)); index = 0; do { UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, index + 0x504C4731), AreaSelect_ControllerPlugNodeCb, index); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, index + 0x47425531), AreaSelect_GbCartridgeNodeCb, index); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, index + 0x47424431), AreaSelect_GbCartridgeNodeCb, index + 0x80); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, index + 0x434E5431), AreaSelect_ControllerNodeCb, index); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, index + 0x53445731), AreaSelect_ControllerShadowNodeCb, index); index++; } while (index < 4); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, 0x57494E31), AreaSelect_MessageWindowNodeCb, (s32) 1); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, 0x4D534730), AreaSelect_MessageTextNodeCb, 0); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, 0x4D534731), AreaSelect_MessageTextNodeCb, (s32) 1); index = 0; do { UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, index + 0x4E414D30), AreaSelect_TrainerNameNodeCb, index); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, index + 0x49443030), AreaSelect_TrainerIdNodeCb, index); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, index + 0x45525230), AreaSelect_PortErrorNodeCb, index); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, index + 0x57415030), AreaSelect_Gen1WarpLabelNodeCb, index); index++; } while (index != 4); AreaSelect_ResetBgClipRect(); ResourceManager_LoadTextureFile(0x142); Font_ClearItemGroups(&sGbCheckFontGroups, 4);
+ UiImageNode_SetAnimationCursor(node, &sAButtonAnimCursor); UiImageNode_PlayAnimation(node, (s32) (&sAButtonAnimData)); index = 0; do { UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, index + 0x504C4731), AreaSelect_ControllerPlugNodeCb, index); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, index + 0x47425531), AreaSelect_GbCartridgeNodeCb, index); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, index + 0x47424431), AreaSelect_GbCartridgeNodeCb, index + 0x80); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, index + 0x434E5431), AreaSelect_ControllerNodeCb, index); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, index + 0x53445731), AreaSelect_ControllerShadowNodeCb, index); index++; } while (index < 4); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, 0x57494E31), AreaSelect_MessageWindowNodeCb, (s32) 1); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, 0x4D534730), AreaSelect_MessageTextNodeCb, 0); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, 0x4D534731), AreaSelect_MessageTextNodeCb, (s32) 1); index = 0; do { UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, index + 0x4E414D30), AreaSelect_TrainerNameNodeCb, index); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, index + 0x49443030), AreaSelect_TrainerIdNodeCb, index); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, index + 0x45525230), AreaSelect_PortErrorNodeCb, index); UiNode_SetCallback(UiTree_FindNode(sGbCheckUiTree, index + 0x57415030), AreaSelect_Gen1WarpLabelNodeCb, index); index++; } while (index != 4); AreaSelect_ResetBgClipRect();
+#ifndef VERSION_JP
+ ResourceManager_LoadTextureFile(0x142); Font_ClearItemGroups(&sGbCheckFontGroups, 4);
   Font_SetItemGroups((s32) (&sGbCheckFontGroups), 4);
   Font_SetItemGroupAsset(0, ResourceManager_GetTexture(0x142, 1), (s32) AreaSelect_SetFontGroupYellowEnv, 0);
+#endif
 }
 
 /* mkdraft:AreaSelect_DrawPortErrorTexts begin */

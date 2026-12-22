@@ -292,7 +292,7 @@ s32 func_86300818(f32 *arg0, f32 *arg1, f32 *arg2, f32 arg3) {
     limit = arg3;
     while (node != NULL) {
         obj = *(u8 **)(node + 0x20);
-        if ((D_863075D8->unk_8FE0 == 0) && ((1 << *(s8 *)(obj + 0x20)) & *(u8 *)(((u8 *)D_863075D8->unk_0C) + 0x2182))) {
+        if ((D_863075D8->unk_8FE0 == 0) && ((1 << *(s8 *)(obj + 0x20)) & *(u8 *)(((u8 *)D_863075D8->unk_0C) + US_JP(0x2182, 0x201A)))) {
             limit *= 0.1f;
         }
         switch (D_863075D8->unk_8FE0) {
@@ -560,7 +560,7 @@ void func_863013C8(void)
       break;
 
     case 4:
-      if (((*((u8 *) ((((u8 *)D_863075D8->unk_0C)) + 0x2180))) != 4) && ((D_87F119DC->unk_0C) & 0x10000000))
+      if (((*((u8 *) ((((u8 *)D_863075D8->unk_0C)) + US_JP(0x2180, 0x2018)))) != 4) && ((D_87F119DC->unk_0C) & 0x10000000))
     {
       temp_fv0 = ctrl->stickXNorm;
       if (temp_fv0 >= 0.0f)
@@ -774,7 +774,7 @@ void Fragment51_InitPlayerActor(s32 player_index) {
         player->companion = Fragment51_CloneScaledActor(actor);
         player->companion_x = player->companion->model.position.x;
         player->companion_y = player->companion->model.position.y;
-        if (*(u8 *)((u8 *)((Fragment51PlayerSetupContext *)D_863075D8)->game_context + 0x2182) & (1 << player_index)) actor->flags |= 0x10000000;
+        if (*(u8 *)((u8 *)((Fragment51PlayerSetupContext *)D_863075D8)->game_context + US_JP(0x2182, 0x201A)) & (1 << player_index)) actor->flags |= 0x10000000;
         else actor->flags |= 0x20000000;
         actor->flags |= 0x80000000;
     }
@@ -849,7 +849,7 @@ void Fragment51_InitScene(void) {
     Fragment51InitContext *context;
     Fragment51InitTint tint;
     func_87F0C650((u8 *)D_863075D8 + 0x38);
-    if (*(u8 *)((u8 *)((Fragment51InitContext *)D_863075D8)->game_context + 0x2180) == 4) {
+    if (*(u8 *)((u8 *)((Fragment51InitContext *)D_863075D8)->game_context + US_JP(0x2180, 0x2018)) == 4) {
         func_87F0C694((u8 *)D_863075D8 + 0x38, 20);
     }
     ModelLibrary_Load(120);
@@ -911,10 +911,10 @@ void Fragment51_InitScene(void) {
     func_86303C00(&((Fragment51InitConfig *)D_86307428)[((Fragment51InitContext *)D_863075D8)->config_index]);
     for (i = 0; i < 4; i++) {
         context = (Fragment51InitContext *)D_863075D8;
-        ((Fragment51InitContext *)D_863075D8)->player_codes[i] = (*(u8 *)((u8 *)context->game_context + 0x2182) & (1 << i) ? 6 : 2) + i;
+        ((Fragment51InitContext *)D_863075D8)->player_codes[i] = (*(u8 *)((u8 *)context->game_context + US_JP(0x2182, 0x201A)) & (1 << i) ? 6 : 2) + i;
     }
     func_86301E54();
-    if (*(u8 *)((u8 *)((Fragment51InitContext *)D_863075D8)->game_context + 0x2180) == 4) {
+    if (*(u8 *)((u8 *)((Fragment51InitContext *)D_863075D8)->game_context + US_JP(0x2180, 0x2018)) == 4) {
         func_86301E14();
         ((Fragment51InitContext *)D_863075D8)->state = 3;
         func_87F00688();
@@ -946,7 +946,7 @@ void Fragment51_UpdateResults(void) {
     ((Fragment51ResultFrameContext *)D_863075D8)->result_frame = ((Fragment51ResultFrameContext *)D_863075D8)->result_frame + 1;
     if (((Fragment51ResultFrameContext *)D_863075D8)->result_frame == 8) {
         if (Fragment51_CountTopScorers(&top_score) < 4) {
-            if ((*(u8 *)((u8 *)D_863075D8->unk_0C + 0x2180)) == 4) {
+            if ((*(u8 *)((u8 *)D_863075D8->unk_0C + US_JP(0x2180, 0x2018))) == 4) {
                 func_87F0C930((u8 *)D_863075D8 + 0x38);
             } else {
                 func_87F0A098((u8 *)D_863075D8 + 0x7C, D_863075D8->unk_0C, 4,
@@ -956,7 +956,7 @@ void Fragment51_UpdateResults(void) {
                               top_score == ((Fragment51PlayerRecord *)D_863072F8)[3].score);
             }
         } else {
-            if ((*(u8 *)((u8 *)D_863075D8->unk_0C + 0x2180)) == 4) {
+            if ((*(u8 *)((u8 *)D_863075D8->unk_0C + US_JP(0x2180, 0x2018))) == 4) {
                 func_87F0C930((u8 *)D_863075D8 + 0x38);
             } else {
                 func_87F0A098((u8 *)D_863075D8 + 0x7C, D_863075D8->unk_0C, 4, 0, 0, 0, 0);
@@ -964,7 +964,7 @@ void Fragment51_UpdateResults(void) {
         }
     }
     if (func_87F0A3E8((u8 *)D_863075D8 + 0x7C) != 0) {
-        if ((*(u8 *)((u8 *)D_863075D8->unk_0C + 0x2180)) == 1) {
+        if ((*(u8 *)((u8 *)D_863075D8->unk_0C + US_JP(0x2180, 0x2018))) == 1) {
             func_86300020(2);
         } else {
             *(s32 *)D_863075D8 = 6;
@@ -1012,7 +1012,7 @@ void func_8630271C(void) {
     s32 pad[10];
     s32 first;
 
-    if ((*(u8 *)((u8 *)D_863075D8->unk_0C + 0x2180)) != 4) {
+    if ((*(u8 *)((u8 *)D_863075D8->unk_0C + US_JP(0x2180, 0x2018))) != 4) {
         gSPDisplayList(D_800D0510++, D_80094E38);
 
         /* Four 0x6F-byte tiles from the box index stored at D_863075D8+0x8FDC. */
@@ -1427,12 +1427,12 @@ s32 Fragment51_Run(s32 arg0, void *arg1) {
     main_pool_push_state(0x4D59524D);
     D_863075D8 = D_863075E0;
     D_863075D8->unk_0C = arg1;
-    if (*(u8 *)((u8 *)D_863075D8->unk_0C + 0x2182) == 15) {
+    if (*(u8 *)((u8 *)D_863075D8->unk_0C + US_JP(0x2182, 0x201A)) == 15) {
         D_863075D8->unk_8FE0 = 1;
     } else {
-        D_863075D8->unk_8FE0 = *(s8 *)((u8 *)D_863075D8->unk_0C + 0x2181);
+        D_863075D8->unk_8FE0 = *(s8 *)((u8 *)D_863075D8->unk_0C + US_JP(0x2181, 0x2019));
     }
-    if (*(u8 *)((u8 *)D_863075D8->unk_0C + 0x2180) == 4) Audio_HandleEngineCommand(0xFFF);
+    if (*(u8 *)((u8 *)D_863075D8->unk_0C + US_JP(0x2180, 0x2018)) == 4) Audio_HandleEngineCommand(0xFFF);
     Gfx_InitDisplayListBuffers(0x20000, 0);
     display = func_800082E0(0, 0, 2, 1, 2, 1);
     ResourceManager_Init(291);

@@ -23,13 +23,13 @@ void func_87E027E0(void *arg0)
   s32 *new_var;
   void *temp_v1;
   temp_v1 = *((void **) (((u8 *) arg0) + 0x204));
-  temp_v0 = *((u8 *) (((u8 *) temp_v1) + 0x2180));
+  temp_v0 = *((u8 *) (((u8 *) temp_v1) + US_JP(0x2180, 0x2018)));
   switch (temp_v0)
   {
     case 0:
 
     case 1:
-      if ((*((u8 *) (((u8 *) temp_v1) + 0x2182))) != 0)
+      if ((*((u8 *) (((u8 *) temp_v1) + US_JP(0x2182, 0x201A)))) != 0)
     {
       sp1C = ((*((s32 *) (((u8 *) arg0) + 4))) * 0xC) + (&D_87E19934);
     }
@@ -130,7 +130,7 @@ void func_87E02B60(void) {
 
     obj = ((u8 *)D_87F119DC->unk_20);
     ctx = D_87E1EB78; st = ((u8 *)D_87E1EB78->unk_204);
-    if ((1 << *(s32 *)obj) & *(u8 *)(((u8 *)D_87E1EB78->unk_204) + 0x2182)) {
+    if ((1 << *(s32 *)obj) & *(u8 *)(((u8 *)D_87E1EB78->unk_204) + US_JP(0x2182, 0x201A))) {
         sel[0] = *(s32 *)obj + 6;
         if (D_87E1EB78->unk_04 == 0) {
             *(f32 *)(obj + 0xC) += 255.0f;
@@ -152,7 +152,7 @@ void func_87E02B60(void) {
             }
         }
     } else {
-        if (*(u8 *)(((u8 *)D_87E1EB78->unk_204) + 0x2180) == 3) {
+        if (*(u8 *)(((u8 *)D_87E1EB78->unk_204) + US_JP(0x2180, 0x2018)) == 3) {
             sel[0] = 0;
         } else {
             sel[0] = 1;
@@ -264,7 +264,7 @@ void func_87E031C0(void *arg0) {
             gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF279);
             switch (*(s32 *)(sub + 4)) {
             case 0:
-                if (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x204) + 0x2180) == 3) {
+                if (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x204) + US_JP(0x2180, 0x2018)) == 3) {
                     texture = ResourceManager_GetTexture(424, 8);
                 } else {
                     texture = ResourceManager_GetTexture(424, 7);
@@ -273,7 +273,7 @@ void func_87E031C0(void *arg0) {
                 func_8003C6B8(*(s32 *)((u8 *)arg0 + 0x1F4));
                 break;
             case 1:
-                switch (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x204) + 0x2180)) {
+                switch (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x204) + US_JP(0x2180, 0x2018))) {
                 case 0:
                     texture = ResourceManager_GetTexture(424, 2);
                     frame = func_87E01798(*(s32 *)sub);
@@ -497,7 +497,7 @@ void func_87E03A08(void *arg0) {
    Model_InitDisplayObject(node, 0, -1, *(s32 *)((u8 *)arg0 + 0x1FC));
    *(u32 *)(entry + 0x38) = (u32)entry;
    *(f32 *)(entry + 0x48) = i * spacing + start + offset;
-   if ((*(u8 **)((u8 *)arg0 + 0x204))[0x2180] == 3) {
+   if ((*(u8 **)((u8 *)arg0 + 0x204))[US_JP(0x2180, 0x2018)] == 3) {
     *(f32 *)(entry + 0x4C) = lower;
    } else {
     *(f32 *)(entry + 0x4C) = upper;
@@ -521,8 +521,8 @@ void func_87E03B70(void *arg0) {
 
     base = (u8 *)arg0 + 0x1B0;
     func_87F02684((s32)base);
-    if (((*(u8 **)((u8 *)arg0 + 0x204))[0x2180] == 0) ||
-        ((*(u8 **)((u8 *)arg0 + 0x204))[0x2180] == 1)) {
+    if (((*(u8 **)((u8 *)arg0 + 0x204))[US_JP(0x2180, 0x2018)] == 0) ||
+        ((*(u8 **)((u8 *)arg0 + 0x204))[US_JP(0x2180, 0x2018)] == 1)) {
         var_f0 = -10.0f;
         // FAKE: the empty self-compare ends the block that holds -10.0f, so
         // uopt's FPR walk reaches it before the loop-invariant constants;
@@ -663,7 +663,7 @@ s32 func_87E03FF0(void *arg0) {
     s32 result;
     void *p;
     p = *(void **)((u8 *)arg0 + 0x204);
-    result = ((*(u8 *)((u8 *)p + 0x2182) & 1) != 0);
+    result = ((*(u8 *)((u8 *)p + US_JP(0x2182, 0x201A)) & 1) != 0);
     if (result) {
         ;
         return func_87E016D8(p) >= 2;
@@ -685,7 +685,7 @@ void func_87E04048(void *arg0) {
     u8 *node;
     u8 *state;
 
-    if ((*(u8 **)((u8 *)arg0 + 516))[8576] == 3) {
+    if ((*(u8 **)((u8 *)arg0 + 516))[US_JP(8576, 8216)] == 3) {
         node = *(u8 **)((u8 *)arg0 + 16) + 396;
         state = *(u8 **)(node + 32);
         if ((*(s32 *)(state + 148) == 0) && (((unk_func_87E04048 *)(state + 120))->unk_00_30 == 0)) {
@@ -739,11 +739,11 @@ s32 func_87E04114(u8 *arg0) {
                 if ((*((u16 *) (rec + 8))) & 0x8000) {
                     p = *((u8 **) (arg0 + 0x204));
                     bit = (1 << i) & 0xFF;
-                    if ((*((u8 *) (p + 0x2182))) & bit) {
-                        *((u8 *) (p + 0x2182)) &= ~bit;
+                    if ((*((u8 *) (p + US_JP(0x2182, 0x201A)))) & bit) {
+                        *((u8 *) (p + US_JP(0x2182, 0x201A))) &= ~bit;
                         func_800279C4(0xCF02);
                     } else {
-                        *((u8 *) (p + 0x2182)) |= bit;
+                        *((u8 *) (p + US_JP(0x2182, 0x201A))) |= bit;
                         func_800279C4(0xCF02);
                     }
                 }
@@ -765,7 +765,7 @@ s32 func_87E04114(u8 *arg0) {
         }
 
         if (((func_87E1369C() != 0) && (!(flags & 0x8000))) && (!(flags & 0x4000))) {
-            if ((*((u8 *) ((*((u8 **) (arg0 + 0x204))) + 0x2180))) == 3) {
+            if ((*((u8 *) ((*((u8 **) (arg0 + 0x204))) + US_JP(0x2180, 0x2018)))) == 3) {
                 if (func_87E03FF0(arg0) == 0) {
                     *((s32 *) (arg0 + 4)) = 0;
                     flags &= 0xF3FF;

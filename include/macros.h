@@ -14,4 +14,11 @@
 // Rounds up to a multiple of 16.
 #define ALIGN16(val) (((val) + 0xFu) & ~0xFu)
 
+/* Selects a constant that differs between the US and JP ROMs. */
+#ifdef VERSION_JP
+#define US_JP(us, jp) (jp)
+#else
+#define US_JP(us, jp) (us)
+#endif
+
 #endif

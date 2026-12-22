@@ -328,7 +328,7 @@ void func_87E06100(void *arg0) {
                 temp_v0_2 = *(s32 *)((u8 *)arg0 + 0x178);
                 var_s6 = temp_v0;
                 if ((temp_v0_2 >= 0) && (temp_v0_2 < 4)) {
-                    if (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x2182) & (1 << temp_v0_2)) {
+                    if (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x170) + US_JP(0x2182, 0x201A)) & (1 << temp_v0_2)) {
                         temp_a1 = 6;
                     } else {
                         temp_a1 = 2;
@@ -629,7 +629,7 @@ extern void func_87E10F2C(s32);
 void func_87E06D8C(u8 *arg0, s32 arg1) {
     main_pool_push_state(1296516947);
     *(s32 *)(arg0 + 368) = arg1;
-    *(s32 *)(arg0 + 8) = *(s8 *)((u8 *)(u32)arg1 + 8579);
+    *(s32 *)(arg0 + 8) = *(s8 *)((u8 *)(u32)arg1 + US_JP(8579, 8219));
     *(s32 *)(arg0 + 4) = 0;
     *(s32 *)(arg0 + 0) = 0;
     arg0[396] &= ~0x80;
@@ -769,7 +769,7 @@ s32 func_87E07278(u8 *arg0) {
     s32 count = 0;
     s32 i;
     for (i = 0; i < 12; i++) {
-        if (*(u16 *)(*(u8 **)(arg0 + 0x170) + 0x21F4) & (1 << i)) {
+        if (*(u16 *)(*(u8 **)(arg0 + 0x170) + US_JP(0x21F4, 0x208C)) & (1 << i)) {
             count++;
         }
     }
@@ -780,10 +780,10 @@ s32 func_87E07278(u8 *arg0) {
 void func_87E072FC(void *a, u16 b) {
     u8 *p;
     p = *(u8 **)((u8 *)a + 368);
-    *(u16 *)(p + 8692) |= b;
+    *(u16 *)(p + US_JP(8692, 8332)) |= b;
     p = *(u8 **)((u8 *)a + 368);
-    if (*(u16 *)(p + 8692) == 0xFFF)
-        *(u16 *)(p + 8692) = 0;
+    if (*(u16 *)(p + US_JP(8692, 8332)) == 0xFFF)
+        *(u16 *)(p + US_JP(8692, 8332)) = 0;
 }
 
 extern void func_87E0168C(s32, s32, s32);
@@ -819,7 +819,7 @@ void func_87E0736C(void *arg0) {
             (*(s32 *)((u8 *)arg0 + 0x180))++;
             if (*(s32 *)((u8 *)arg0 + 0x184) < *(s32 *)((u8 *)arg0 + 0x180)) {
                 mask = 1 << *(s32 *)((u8 *)arg0 + 8);
-                if ((*(u16 *)((u8 *)(*(void **)((u8 *)arg0 + 0x170)) + 0x21F4) & mask) == 0) {
+                if ((*(u16 *)((u8 *)(*(void **)((u8 *)arg0 + 0x170)) + US_JP(0x21F4, 0x208C)) & mask) == 0) {
                     if ((Math_NextLcg() % (13 - func_87E07278(arg0))) == 0) {
                         func_87E072FC(arg0, mask);
                         *(u32 *)((u8 *)arg0 + 0x188) = 1;
@@ -914,14 +914,14 @@ void func_87E076E0(void *arg0) {
     s8 result[4]; // FAKE: 4-byte size reproduces the target's 12-byte named-local region
 
     table = D_87E19B7C + *(s32 *)((u8 *)arg0 + 8) * 4;
-    if ((1 << *(s32 *)((u8 *)arg0 + 0x178)) & *(u8 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x2182)) {
+    if ((1 << *(s32 *)((u8 *)arg0 + 0x178)) & *(u8 *)(*(u8 **)((u8 *)arg0 + 0x170) + US_JP(0x2182, 0x201A))) {
         buttons = *(u16 *)((u8 *)D_800CE060 + *(s32 *)((u8 *)arg0 + 0x178) * 0x28 + 8);
     } else {
         buttons = func_87E074BC(arg0);
     }
     if ((*(u32 *)((u8 *)arg0 + 0x18C) >> 31) != 0) {
         if (func_87E05400(1) != 0) {
-            if (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x2180) == 1) {
+            if (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x170) + US_JP(0x2180, 0x2018)) == 1) {
                 func_87E072FC(arg0, (1 << *(s32 *)((u8 *)arg0 + 8)) & 0xFFFF);
             }
             func_87E07330(arg0);
@@ -934,7 +934,7 @@ void func_87E076E0(void *arg0) {
             *(u8 *)((u8 *)arg0 + 0x18C) = (*(u8 *)((u8 *)arg0 + 0x18C) & 0xFF) | 0x80;
         }
         if (buttons & 0x4000) {
-            if ((func_87E05400(1) != 0) && (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x2180) == 0)) {
+            if ((func_87E05400(1) != 0) && (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x170) + US_JP(0x2180, 0x2018)) == 0)) {
                 func_87E07194(arg0);
                 *(s32 *)((u8 *)arg0 + 4) = 3;
                 Audio_PlayCue(3);
@@ -992,13 +992,13 @@ s32 func_87E078DC(s32 arg0) {
     case 2:
         if (func_87E06E48((void *)arg0) != 0) {
             sp20 = 0;
-            *(u8 *)(*(s32 *)(arg0 + 0x170) + 0x2183) = *(s32 *)(arg0 + 8);
+            *(u8 *)(*(s32 *)(arg0 + 0x170) + US_JP(0x2183, 0x201B)) = *(s32 *)(arg0 + 8);
         }
         break;
     case 3:
         if (func_87E06E48((void *)arg0) != 0) {
             sp20 = 1;
-            *(u8 *)(*(s32 *)(arg0 + 0x170) + 0x2183) = *(s32 *)(arg0 + 8);
+            *(u8 *)(*(s32 *)(arg0 + 0x170) + US_JP(0x2183, 0x201B)) = *(s32 *)(arg0 + 8);
         }
         break;
     }
@@ -1032,8 +1032,8 @@ s32 func_87E07A2C(u8 *state) {
     selection = 0;
     remaining = Math_NextLcg() % 145U;
     data = *(u8 **)(state + 0x170);
-    if (*(u16 *)(data + 0x21F4) == 0xFFF) {
-        *(u16 *)(data + 0x21F4) = 0;
+    if (*(u16 *)(data + US_JP(0x21F4, 0x208C)) == 0xFFF) {
+        *(u16 *)(data + US_JP(0x21F4, 0x208C)) = 0;
     }
     for (step = 0; step < (s32)remaining; step++) {
         do {
@@ -1041,7 +1041,7 @@ s32 func_87E07A2C(u8 *state) {
             if (selection >= 12) {
                 selection = 0;
             }
-            used_bit = *(u16 *)(*(u8 **)(state + 0x170) + 0x21F4) & ((u32)(1 << selection));
+            used_bit = *(u16 *)(*(u8 **)(state + 0x170) + US_JP(0x21F4, 0x208C)) & ((u32)(1 << selection));
         } while (used_bit);
     }
     return selection;
@@ -1049,7 +1049,7 @@ s32 func_87E07A2C(u8 *state) {
 /* mkdraft:func_87E07A2C end */
 void func_87E07AC4(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0) = 0;
-    *(s32 *)(arg0 + 8) = (s32)*(s8 *)((u8 *)*(void **)(arg0 + 0x170) + 0x2183);
+    *(s32 *)(arg0 + 8) = (s32)*(s8 *)((u8 *)*(void **)(arg0 + 0x170) + US_JP(0x2183, 0x201B));
     *(s32 *)(arg0 + 4) = 0;
     *(s32 *)(arg0 + 0x188) = 0;
     *(s32 *)(arg0 + 0x17C) = 0;
@@ -1057,9 +1057,9 @@ void func_87E07AC4(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x184) = (Math_NextLcg() % 13U) + 6;
     *(s32 *)(arg0 + 0x178) = arg1;
     *(s32 *)(arg0 + 0xC) = func_87E07A2C(arg0);
-    if (*(u8 *)((u8 *)*(void **)(arg0 + 0x170) + 0x2180) == 0) {
+    if (*(u8 *)((u8 *)*(void **)(arg0 + 0x170) + US_JP(0x2180, 0x2018)) == 0) {
         *(s32 *)(arg0 + 0x174) = 1;
-    } else if (*(s8 *)((u8 *)*(void **)(arg0 + 0x170) + 0x218F) == 0) {
+    } else if (*(s8 *)((u8 *)*(void **)(arg0 + 0x170) + US_JP(0x218F, 0x2027)) == 0) {
         *(s32 *)(arg0 + 0x174) = 0;
     } else {
         *(s32 *)(arg0 + 0x174) = 1;

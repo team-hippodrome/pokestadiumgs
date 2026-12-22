@@ -135,7 +135,7 @@ extern struct Fragment53ActorState D_86511698[];
 
 /* Accessed through D_8650DB10 in fragment scyther_game; fields are the offsets those accesses use. */
 typedef struct unk_D_8650DB10 {
-    /* 0x00 */ char unk_00[0x2180];
+    /* 0x00 */ char unk_00[US_JP(0x2180, 0x2018)];
     /* 0x2180 */ u8 unk_2180;
 } unk_D_8650DB10;
 extern unk_D_8650DB10 *D_8650DB10;

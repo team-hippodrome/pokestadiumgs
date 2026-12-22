@@ -19,7 +19,7 @@ void Input_SetRepeatController(s32 value);
 
 void func_8822AD4C(void) {
     if (D_88234660 != 0) {
-        func_88220AD0(0x17C, 0x11F);
+        func_88220AD0(US_JP(0x17C, 0x178), 0x11F);
     } else {
         Input_SetRepeatController((s32)D_80087200);
         func_88001900();
@@ -121,7 +121,7 @@ void func_8822AF00(s32 arg0) {
         }
         *(s32 *)(D_882348F0 + 0x38) = (s32)Text_FormatString((void *)(D_882348F0 + 0x3C), 0x200, 0x25, result);
         func_88002AA8((void *)(D_882348F0 + 4), 0, (void *)(D_882348F0 + 0x38), 1, 8, 1, 6, 0xF, 0x12, 0xD, 0x10, 0, 0, &D_88006020);
-        *((void **)((u8 *)D_882348F0)) = (void *)((func_88004804((s32)(D_882348F0 + 4), 0, 0x17C, 0x11F, 4, 1, 0xFF, 0xAA, 0x8C, &func_8822ADB0, &func_8822AE04, &func_8822AD40, &func_8822AD4C, 0, 0) * 0x4C) + ((u8 *)&D_8800ED50));
+        *((void **)((u8 *)D_882348F0)) = (void *)((func_88004804((s32)(D_882348F0 + 4), 0, US_JP(0x17C, 0x178), 0x11F, 4, 1, 0xFF, 0xAA, 0x8C, &func_8822ADB0, &func_8822AE04, &func_8822AD40, &func_8822AD4C, 0, 0) * 0x4C) + ((u8 *)&D_8800ED50));
         D_880068B4 = 0;
         D_882347BC = 0;
     }
@@ -158,21 +158,21 @@ extern void func_80047650(s32);
 
 void func_8822B2D8(void) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
-    func_880008B0(210, 257, 332);
+    func_880008B0(US_JP(210, 206), 257, 332);
     Font_ResetDrawState();
     Font_SetActive(4, 1);
-    Font_DrawString(D_8800687C, 210, 235, (const char *)(((u8 *)D_88234900) + 8), 1);
+    Font_DrawString(D_8800687C, US_JP(210, 206), 235, (const char *)(((u8 *)D_88234900) + 8), 1);
     if (*(s8 *)(((u8 *)D_88234900->unk_04) + 0x66) != 0) {
-        Font_DrawString(D_8800687C, 280, 321,
+        Font_DrawString(D_8800687C, US_JP(280, 276), 321,
                       (const char *)(((u8 *)D_88234900->unk_04) + 0x66), 1);
-        Font_DrawString(D_8800687C, 365, 321, (const char *)Text_GetString(13, 9), 1);
+        Font_DrawString(D_8800687C, US_JP(365, 361), 321, (const char *)Text_GetString(13, 9), 1);
         Font_SetLetterSpacing(0);
-        Font_PrintfAligned(400, 321, 0, D_882344F0,
+        Font_PrintfAligned(US_JP(400, 396), 321, 0, D_882344F0,
                       *(u16 *)(((u8 *)D_88234900->unk_04) + 0x72));
         Font_SetActive(8, 1);
         Font_SetLineHeight(26);
         Font_SetFlags(1);
-        Font_DrawAlignedText(376, 267, 1, (s32)((u8 *)D_88234900->unk_04));
+        Font_DrawAlignedText(US_JP(376, 372), 267, 1, (s32)((u8 *)D_88234900->unk_04));
         func_80047650(1);
     }
 }
@@ -191,7 +191,7 @@ void func_8822B43C(u8 arg0)
   *((s32 *) (((u8 *) D_88234900) + 4)) = func_8820137C(D_882345F4);
   func_8004C54C(0x18, Item_GetName(arg0));
   Text_FormatString(((u8 *)D_88234900) + 8, 0x40, 0x25, 0x75);
-  D_88234900->unk_00 = (void *) ((func_88004804(0, 3, 0xC7, 0xE0, 0, 1, 0xDC, 0xDC, 0xB4, &func_8822B284, &func_8822B2D8, &func_8822B240, &func_8822B24C, 2, 0) * 0x4C) + ((u8 *)&D_8800ED50));
+  D_88234900->unk_00 = (void *) ((func_88004804(0, 3, US_JP(0xC7, 0xC3), 0xE0, 0, 1, 0xDC, 0xDC, 0xB4, &func_8822B284, &func_8822B2D8, &func_8822B240, &func_8822B24C, 2, 0) * 0x4C) + ((u8 *)&D_8800ED50));
   *((s16 *) (((u8 *) (D_88234900->unk_00)) + 0x10)) = 0x165;
   *((s16 *) (((u8 *) (D_88234900->unk_00)) + 0x12)) = 0x81;
   D_880068B4 = 0;

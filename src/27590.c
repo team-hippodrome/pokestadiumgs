@@ -545,7 +545,7 @@ void Audio_StartSoundEngine(void) {
     Audio_ResetSoundSlots();
     D_80090BB0 = 1;
     AudioThread_QueueCmdS32(0x82020900, 0);
-    AudioThread_QueueCmdF32(0x41020000, 0.648f);
+    AudioThread_QueueCmdF32(0x41020000, US_JP(0.648f, 0.72f));
     for (i = 0; i < 16; i = (i + 1) & 0xFF) {
         AudioThread_QueueCmdS32(((u8)i << 8) | 0x10020000, (u32)&sSfxChannelRecords[i]);
     }

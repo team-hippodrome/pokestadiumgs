@@ -141,7 +141,7 @@ void *arg0;
     s32 count;
 
     for (i = 0; i < 4; i++) {
-        arr[i] = *(s32 *)((u8 *)*(void **)((u8 *)arg0 + 4) + 0x2190 + i * 0x18);
+        arr[i] = *(s32 *)((u8 *)*(void **)((u8 *)arg0 + 4) + US_JP(0x2190, 0x2028) + i * 0x18);
     }
 
     for (i = 0; i < 4; i++) {
@@ -157,10 +157,10 @@ void *arg0;
     for (i = 0; i < 4; i++) {
     }
 
-    if (*(u8 *)((u8 *)*(void **)((u8 *)arg0 + 4) + 0x21F6) >= 2) {
+    if (*(u8 *)((u8 *)*(void **)((u8 *)arg0 + 4) + US_JP(0x21F6, 0x208E)) >= 2) {
         *(u8 **)((u8 *)arg0 + 0x24) = D_87E1A358;
         *(s32 *)((u8 *)arg0 + 0x28) = 0x10;
-    } else if ((ratio = (f32)(arr[0] - arr[1]) / (f32)*(s32 *)((u8 *)*(void **)((u8 *)arg0 + 4) + 0x2188)) >= 0.4f) {
+    } else if ((ratio = (f32)(arr[0] - arr[1]) / (f32)*(s32 *)((u8 *)*(void **)((u8 *)arg0 + 4) + US_JP(0x2188, 0x2020))) >= 0.4f) {
         *(u8 **)((u8 *)arg0 + 0x24) = D_87E1A330;
         *(s32 *)((u8 *)arg0 + 0x28) = 0xE;
     } else {
@@ -174,7 +174,7 @@ void *arg0;
         if (tmp > 0 && count >= 3) {
             *(u8 **)((u8 *)arg0 + 0x24) = D_87E1A344;
             *(s32 *)((u8 *)arg0 + 0x28) = 0xF;
-        } else if ((ratio = (f32)arr[0] / (f32)*(s32 *)((u8 *)*(void **)((u8 *)arg0 + 4) + 0x2188)) <= 0.3f) {
+        } else if ((ratio = (f32)arr[0] / (f32)*(s32 *)((u8 *)*(void **)((u8 *)arg0 + 4) + US_JP(0x2188, 0x2020))) <= 0.3f) {
             *(u8 **)((u8 *)arg0 + 0x24) = D_87E1A2F4;
             *(s32 *)((u8 *)arg0 + 0x28) = 0xB;
         } else if (ratio <= 0.6f) {

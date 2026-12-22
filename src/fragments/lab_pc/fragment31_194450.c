@@ -88,7 +88,7 @@ void func_8822128C(void) {
                 case 5:
                     if (D_882345F4[9] != 0) {
                         func_8004C54C(24, Item_GetName(D_882345F4[9]));
-                        LabPC_OpenMessageDialog(Text_FormatString((u8 *)D_88234820 + 0xA5, 128, 37, 102), 380, 287,
+                        LabPC_OpenMessageDialog(Text_FormatString((u8 *)D_88234820 + 0xA5, 128, 37, 102), US_JP(380, 376), 287,
                                                 4, 255, 170, 140, 2, 1, (s32 *)(*(u8 **)D_88234820 + 0x2C), NULL,
                                                 (s32 *)func_88903B00, D_88000E4C);
                     } else {
@@ -203,7 +203,7 @@ void func_882215A8(u8 arg0, s16 arg1) {
     }
     func_88002AA8(((u8 *)D_88234820) + 4, 0, ((u8 *)D_88234820) + 0x38, 9, 8, 1, 6, 15, 16, 13, 16, 2, D_88234748,
                   &state);
-    *((void **)D_88234820) = (void *)((func_88004804(((u8 *)D_88234820) + 4, 0, 0xA8, arg1, 0, 1, 0xDC, 0xDC, 0xB4,
+    *((void **)D_88234820) = (void *)((func_88004804(((u8 *)D_88234820) + 4, 0, US_JP(0xA8, 0xA0), arg1, 0, 1, 0xDC, 0xDC, 0xB4,
                                                     &func_8822128C, &func_8822157C, &func_882211D0, &func_882211F8, 0,
                                                     0) * 0x4C) + (u8 *)D_8800ED50);
     D_880068B4 = 0;

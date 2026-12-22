@@ -12,7 +12,7 @@ typedef struct CopyA4AC { s32 words[17]; } CopyA4AC;
 typedef struct U4A { u8 bytes[4]; } U4A;
 
 typedef struct unk_D_8009DF70_58 {
-    s32 unk_00[22];
+    s32 unk_00[US_JP(22, 21)];
 } unk_D_8009DF70_58;
 
 typedef struct unk_D_8009DF70_60 {
@@ -151,11 +151,11 @@ typedef struct unk_func_8006B428 {
     unk_D_8009DF70_58 unk_10[6];
 } unk_func_8006B428;
 
-typedef struct { u32 b[22]; } Struct58b;
+typedef struct { u32 b[US_JP(22, 21)]; } Struct58b;
 
 typedef struct { Struct58b e[6]; } S210b;
 
-typedef struct { u8 b[0x60]; } S60b;
+typedef struct { u8 b[US_JP(0x60, 0x5C)]; } S60b;
 
 typedef struct SmallCA54 { s16 flag; s8 value; u8 pad3; } SmallCA54;
 
@@ -182,7 +182,7 @@ typedef struct PacketCC18B {
     u8 tail16;
 } PacketCC18B;
 
-typedef struct CopyCC18Phase2B { s32 words[22]; } CopyCC18Phase2B;
+typedef struct CopyCC18Phase2B { s32 words[US_JP(22, 21)]; } CopyCC18Phase2B;
 
 /* Function prototypes */
 void MysteryGift_Run(void);

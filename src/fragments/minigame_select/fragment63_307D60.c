@@ -27,7 +27,7 @@ void func_87E04400(void *arg0) {
     unk_func_87E04400 *var_v0;
     s32 temp_v1;
 
-    if (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x270) + 0x2180) == 0) {
+    if (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x270) + US_JP(0x2180, 0x2018)) == 0) {
         var_v0 = &D_87E19A44[*(s32 *)((u8 *)arg0 + 4)];
     } else {
         var_v0 = &D_87E19A74[*(s32 *)((u8 *)arg0 + 4)];
@@ -212,7 +212,7 @@ extern void func_87E134C0(void);
 extern void func_87E13490(void);
 extern void func_87E13480(u8 *);
 void func_87E04A14(u8 *arg0) {
-    switch (*(s8 *)(*(u8 **)(arg0 + 0x270) + 0x2181)) {
+    switch (*(s8 *)(*(u8 **)(arg0 + 0x270) + US_JP(0x2181, 0x2019))) {
         case 0: *(s32 *)(arg0 + 4) = 3; break;
         case 1: *(s32 *)(arg0 + 4) = 2; break;
         case 2: *(s32 *)(arg0 + 4) = 1; break;
@@ -417,19 +417,19 @@ s32 func_87E04ED4(u8 *arg0) {
             switch (*(s32 *)(arg0 + 4)) {
             case 0:
                 sp3C = 0;
-                *(s8 *)(*(u8 **)(arg0 + 0x270) + 0x2181) = 3;
+                *(s8 *)(*(u8 **)(arg0 + 0x270) + US_JP(0x2181, 0x2019)) = 3;
                 break;
             case 1:
                 sp3C = 1;
-                *(s8 *)(*(u8 **)(arg0 + 0x270) + 0x2181) = 2;
+                *(s8 *)(*(u8 **)(arg0 + 0x270) + US_JP(0x2181, 0x2019)) = 2;
                 break;
             case 2:
                 sp3C = 2;
-                *(s8 *)(*(u8 **)(arg0 + 0x270) + 0x2181) = 1;
+                *(s8 *)(*(u8 **)(arg0 + 0x270) + US_JP(0x2181, 0x2019)) = 1;
                 break;
             case 3:
                 sp3C = 3;
-                *(s8 *)(*(u8 **)(arg0 + 0x270) + 0x2181) = 0;
+                *(s8 *)(*(u8 **)(arg0 + 0x270) + US_JP(0x2181, 0x2019)) = 0;
                 break;
             }
         }

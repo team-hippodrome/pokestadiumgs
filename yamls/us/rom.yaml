@@ -100,6 +100,7 @@
     - [0x4CC20, c]
     - [0x4EE50, c]
     - [0x4F800, c]
+    - [0x51300, c]
     - [0x517E0, c]
     - [0x56F90, c]
     - [0x585D0, c]
@@ -111,6 +112,7 @@
     - [0x65810, pad]
     - [0x65820, c]
     - [0x65E20, c]
+    - [0x66720, c]
     - [0x667B0, c]
     - [0x66990, c]
     - [0x66B50, c]
@@ -685,7 +687,7 @@
     - [0xFCD40,  c,       fragments/team_entry/fragment14_FCD40]
     - [0xFD770,  c,       fragments/team_entry/fragment14_FD770]
     - [0xFF070,  c,       fragments/team_entry/fragment14_FF070]
-    - [0x1025F0, c,       fragments/team_entry/fragment14_1025F0]
+    - [0x102A70, c,       fragments/team_entry/fragment14_102A70]
     - [0x104FC0, c,       fragments/team_entry/fragment14_104FC0]
     - [0x1077C0, c,       fragments/team_entry/fragment14_1077C0]
     - [0x109280, c,       fragments/team_entry/fragment14_109280]
@@ -702,7 +704,7 @@
     - [0x10A600, .rodata, fragments/team_entry/fragment14_FCD40] # D_81312470, all three jump tables and renderer floats
     - [0x10A660, .rodata, fragments/team_entry/fragment14_FD770] # original leading word, four tables and float literals
     - [0x10A6D0, .rodata, fragments/team_entry/fragment14_FF070] # the deck loading strings, then the literals and jump tables of its functions
-    - [0x10A780, .rodata, fragments/team_entry/fragment14_1025F0] # the command lists D_813125F0 through D_81312640, then jtbl_81312648 onward
+    - [0x10A780, .rodata, fragments/team_entry/fragment14_102A70] # the command lists D_813125F0 through D_81312640, then jtbl_81312648 onward
     - [0x10A8C0, .rodata, fragments/team_entry/fragment14_104FC0] # D_81312730 through jtbl_8131285C
     - [0x10AA10, .rodata, fragments/team_entry/fragment14_1077C0] # D_81312880 (the three command lists D_813120E0's records point at) through D_813129F0's padding
     - [0x10AB90, .rodata, fragments/team_entry/fragment14_109280] # D_81312A00 + jtbl_81312A04 + D_81312A10 (jtbl_81311AAC tail) + jtbl_81312A18 + jtbl_81312A2C, 16-byte aligned
@@ -733,11 +735,9 @@
     subsegments:
     - [0x10D470, textbin, fragments/title_screen/fragment16_header]
     - [0x10D490, c,       fragments/title_screen/fragment16_code]
-    - [0x10E250, c,       fragments/title_screen/fragment16_10E250]
     - [0x10F080, .data,   fragments/title_screen/fragment16_code]
-    - [0x10F170, .data,   fragments/title_screen/fragment16_10E250] # func_82001344's ticker static.
     - [0x10F180, data,    fragments/title_screen/fragment16_10F180]
-    - [0x10F1A0, .rodata, fragments/title_screen/fragment16_10E250] # Jump tables.
+    - [0x10F1A0, .rodata, fragments/title_screen/fragment16_code] # Jump tables.
     - [0x10F1C0, rodata]
     # The fade state's load image (0x82001EA0) and the trailing data blob
     # follow the constant pool; keep them in the .rodata group, as fragments
@@ -999,6 +999,7 @@
     - [0x1900C0, c,       fragments/lab_pc/fragment31_1900C0]
     - [0x190BB0, c,       fragments/lab_pc/fragment31_190BB0]
     - [0x193D50, c,       fragments/lab_pc/fragment31_193D50]
+    - [0x1941C0, c,       fragments/lab_pc/fragment31_1941C0]
     - [0x194450, c,       fragments/lab_pc/fragment31_194450]
     - [0x194C30, c,       fragments/lab_pc/fragment31_194C30]
     - [0x195910, c,       fragments/lab_pc/fragment31_195910]
@@ -1245,6 +1246,7 @@
     - [0x204950, c,       fragments/earls_pokemon_academy/fragment44_204950]
     - [0x205C30, c,       fragments/earls_pokemon_academy/fragment44_205C30]
     - [0x207AF0, c,       fragments/earls_pokemon_academy/fragment44_207AF0]
+    - [0x209740, c,       fragments/earls_pokemon_academy/fragment44_209740]
     - [0x209BD0, c,       fragments/earls_pokemon_academy/fragment44_209BD0]
     - [0x20A610, c,       fragments/earls_pokemon_academy/fragment44_20A610]
     - [0x20BDB0, c,       fragments/earls_pokemon_academy/fragment44_20BDB0]
@@ -1583,6 +1585,7 @@
     - [0x30F070, c,       fragments/minigame_select/fragment63_30F070]
     - [0x310270, c,       fragments/minigame_select/fragment63_310270]
     - [0x312AE0, c,       fragments/minigame_select/fragment63_312AE0]
+    - [0x315630, c,       fragments/minigame_select/fragment63_315630]
     - [0x315A90, c,       fragments/minigame_select/fragment63_315A90]
     - [0x3166F0, c,       fragments/minigame_select/fragment63_3166F0]
     - [0x317060, c,       fragments/minigame_select/fragment63_317060]
@@ -1627,6 +1630,7 @@
     - [0x32C420, c,       fragments/minigame_shared_library/fragment64_32C420]
     - [0x32D260, c,       fragments/minigame_shared_library/fragment64_32D260]
     - [0x32D7D0, c,       fragments/minigame_shared_library/fragment64_32D7D0]
+    - [0x32DA50, c,       fragments/minigame_shared_library/fragment64_32DA50]
     - [0x32DC40, c,       fragments/minigame_shared_library/fragment64_32DC40]
     - [0x32EC70, c,       fragments/minigame_shared_library/fragment64_32EC70]
     - [0x32F2C0, c,       fragments/minigame_shared_library/fragment64_32F2C0]
@@ -1942,6 +1946,7 @@
     - [0x4194A0, c,       fragments/battle_order_select_support/fragment80_4194A0]
     - [0x41A5F0, c,       fragments/battle_order_select_support/fragment80_41A5F0]
     - [0x41AC50, c,       fragments/battle_order_select_support/fragment80_41AC50]
+    - [0x41C8C0, c,       fragments/battle_order_select_support/fragment80_41C8C0]
     - [0x41C930, c,       fragments/battle_order_select_support/fragment80_41C930]
     - [0x41C940, data,    fragments/battle_order_select_support/fragment80_data]
     - [0x41C9A0, .rodata, fragments/battle_order_select_support/fragment80_4194A0] # Jump tables.

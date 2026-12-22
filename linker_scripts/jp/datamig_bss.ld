@@ -7,6 +7,11 @@
 
 SECTIONS
 {
+    .27590_data 0x800931CC (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/27590.o(.data)
+    }
+
     .fragment1_code_bss 0x835040E4 (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/gym_leader_castle_clear/fragment1_code.o(.bss)
@@ -20,6 +25,16 @@ SECTIONS
     .fragment10_D5250_bss 0x82802A60 (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/transfer_pak_select/fragment10_D5250.o(.bss)
+    }
+
+    .fragment15_code_bss 0x83F00400 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/n64_logo/fragment15_code.o(.bss)
+    }
+
+    .fragment16_code_bss 0x82001CB8 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/title_screen/fragment16_code.o(.bss)
     }
 
     .fragment17_113A60_bss 0x822104B8 (NOLOAD) : SUBALIGN(4)
@@ -62,6 +77,11 @@ SECTIONS
         build/src/fragments/cup_select/fragment19_124E40.o(.bss)
     }
 
+    .fragment20_12C460_bss 0x8261A3D0 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/battle_prep/fragment20_12C460.o(.bss)
+    }
+
     .fragment21_140700_bss 0x82508F7C (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/gym_leader_castle/fragment21_140700.o(.bss)
@@ -102,9 +122,29 @@ SECTIONS
         build/src/fragments/options/fragment22_14B090.o(.bss)
     }
 
+    .fragment23_code_data 0x82A01964 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/transfer_pak_error/fragment23_code.o(.data)
+    }
+
+    .fragment23_code_bss 0x82A018D0 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/transfer_pak_error/fragment23_code.o(.bss)
+    }
+
+    .fragment24_150C10_bss 0x82B12400 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/event_battle/fragment24_150C10.o(.bss)
+    }
+
     .fragment31_177430_bss 0x882345A4 (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/lab_pc/fragment31_177430.o(.bss)
+    }
+
+    .fragment31_18E660_bss 0x88234671 (NOLOAD) : SUBALIGN(1)
+    {
+        build/src/fragments/lab_pc/fragment31_18E660.o(.bss)
     }
 
     .fragment32_1B6E40_data 0x88308E20 (NOLOAD) : SUBALIGN(4)
@@ -122,9 +162,19 @@ SECTIONS
         build/src/fragments/academy_shared_library/fragment43_1E5A10.o(.bss)
     }
 
+    .fragment44_1EE290_bss 0x8AF2B9D0 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/earls_pokemon_academy/fragment44_1EE290.o(.bss)
+    }
+
     .fragment44_1F0680_bss 0x8AF2B9E0 (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/earls_pokemon_academy/fragment44_1F0680.o(.bss)
+    }
+
+    .fragment44_207AF0_bss 0x8AF35260 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/earls_pokemon_academy/fragment44_207AF0.o(.bss)
     }
 
     .fragment44_20D3A0_bss 0x8AF39058 (NOLOAD) : SUBALIGN(4)
@@ -135,6 +185,56 @@ SECTIONS
     .fragment44_212740_bss 0x8AF3A198 (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/earls_pokemon_academy/fragment44_212740.o(.bss)
+    }
+
+    .fragment45_22AB80_bss 0x8AB16676 (NOLOAD) : SUBALIGN(2)
+    {
+        build/src/fragments/pokemon_quiz/fragment45_22AB80.o(.bss)
+    }
+
+    .fragment54_code_bss 0x86607410 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/pichu_game/fragment54_code.o(.bss)
+    }
+
+    .fragment55_code_bss 0x8670C850 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/togepi_game/fragment55_code.o(.bss)
+    }
+
+    .fragment57_code_bss 0x8330ABF8 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/move_relearner_scene/fragment57_code.o(.bss)
+    }
+
+    .fragment58_code_bss 0x83404948 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/prize_pokemon_award/fragment58_code.o(.bss)
+    }
+
+    .fragment59_code_bss 0x8691A2A0 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/cleffa_game/fragment59_code.o(.bss)
+    }
+
+    .fragment60_code_bss 0x86A465BC (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/delibird_game/fragment60_code.o(.bss)
+    }
+
+    .fragment61_code_bss 0x86B17A78 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/eevee_game/fragment61_code.o(.bss)
+    }
+
+    .fragment66_code_bss 0x82E05778 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/credits/fragment66_code.o(.bss)
+    }
+
+    .fragment67_344D70_bss 0x8291B1A0 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/demo_scenes/fragment67_344D70.o(.bss)
     }
 
     .fragment67_34AB40_bss 0x8291B534 (NOLOAD) : SUBALIGN(4)
@@ -165,6 +265,26 @@ SECTIONS
     .fragment75_code_bss 0x8FA0208A (NOLOAD) : SUBALIGN(2)
     {
         build/src/fragments/debug_ogawanoyu/fragment75_code.o(.bss)
+    }
+
+    .fragment77_code_bss 0x8F809D9C (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/debug_pokemon_editor/fragment77_code.o(.bss)
+    }
+
+    .fragment82_420EA0_data 0x82D07438 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/custom_rules_editor/fragment82_420EA0.o(.data)
+    }
+
+    .fragment83_code_bss 0x82C05E30 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/battle_rules_viewer/fragment83_code.o(.bss)
+    }
+
+    .fragment84_code_bss 0x8FC0C728 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/debug_making_vs/fragment84_code.o(.bss)
     }
 
 }

@@ -4,16 +4,16 @@
 #include "global.h"
 
 
-typedef struct { u8 b[0x58]; } MonRec58;
+typedef struct { u8 b[US_JP(0x58, 0x54)]; } MonRec58;
 
 typedef struct unk_func_82F01958 {
-    u8 unk_000[3791];
+    u8 unk_000[US_JP(3791, 3767)];
     u8 unk_ECF;
     u8 unk_ED0[16];
 } unk_func_82F01958;
 
 typedef struct {
-    s32 unk_00[0x16];
+    s32 unk_00[US_JP(0x16, 0x15)];
 } unk_func_82F01A5C;
 
 

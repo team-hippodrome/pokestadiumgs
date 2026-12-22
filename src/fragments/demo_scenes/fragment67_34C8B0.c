@@ -67,7 +67,7 @@ void func_8290FE04(s16 arg0) {
     D_8291BE98.foreground[0] = foreground[0];
     D_8291BE98.foreground[1] = foreground[1];
     D_8291BE98.foreground[2] = foreground[2];
-    Font_ClearItemGroups(D_8291BEB0, 4);
+    Font_ClearItemGroups(D_8291BEB0, US_JP(4, 5));
     func_8290FDB0(arg0);
 }
 
@@ -313,11 +313,18 @@ const char D_829177C4[] = "%s";
 const char D_829177C8[] = "%s";
 
 void func_82911418(void) {
-    Font_SetItemGroups((s32)D_8291BEB0, 4);
+    Font_SetItemGroups((s32)D_8291BEB0, US_JP(4, 5));
     Font_SetItemGroupAsset(0, ResourceManager_GetTexture(0x38, 5), 0, 0);
+#ifdef VERSION_JP
+    Font_SetItemGroupAsset(1, ResourceManager_GetTexture(0x38, 4), 0, 0);
+    Font_SetItemGroupAsset(2, ResourceManager_GetTexture(0x38, 1), 0, 0);
+    Font_SetItemGroupAsset(3, ResourceManager_GetTexture(0x38, 7), 0, 0);
+    Font_SetItemGroupAsset(4, ResourceManager_GetTexture(0x33, 5), 0, 0);
+#else
     Font_SetItemGroupAsset(1, ResourceManager_GetTexture(0x38, 1), 0, 0);
     Font_SetItemGroupAsset(2, ResourceManager_GetTexture(0x38, 7), 0, 0);
     Font_SetItemGroupAsset(3, ResourceManager_GetTexture(0x33, 5), 0, 0);
+#endif
     Font_ResetDrawState();
     Font_SetActive(8, 0);
     Font_SetEnvColor(255, 255, 255, 255);

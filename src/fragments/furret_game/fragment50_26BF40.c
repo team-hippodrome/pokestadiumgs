@@ -307,7 +307,7 @@ void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
             *(s16 *)(((u8 *)D_87F119DC->unk_68) + 6) = 66;
             return;
         }
-        if (ModelAnim_HasCrossedFrame(((u8 *)D_87F119DC) + 36, 69) && (*(u8 **)(((u8 *)D_8620E198->unk_F4) + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 1728 + 12))[4] == 162) {
+        if (ModelAnim_HasCrossedFrame(((u8 *)D_87F119DC) + 36, 69) && (*(u8 **)(((u8 *)D_8620E198->unk_F4) + ((ScenePlayerSelectionPrefix *)metadata)->player_index * US_JP(1728, 1656) + 12))[4] == 162) {
             counter = metadata[26];
             ticks = D_8620E198->unk_3C;
             if ((s32)counter < ticks * 2) {
@@ -440,7 +440,7 @@ void func_86206508(void) {
     u8 *p;
 
     for (i = 0; i < 4; i++) {
-        switch ((*(u8 **)(*(u8 **)(SCENE + 0xF4) + i * 0x6C0 + 0xC))[4]) {
+        switch ((*(u8 **)(*(u8 **)(SCENE + 0xF4) + i * US_JP(0x6C0, 0x678) + 0xC))[4]) {
             case 0xA2:
                 ModelLibrary_Load(0x8E);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);

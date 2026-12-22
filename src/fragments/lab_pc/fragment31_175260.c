@@ -474,7 +474,9 @@ s32 func_88202FD4(u8 *arg0, u8 *arg1) {
         q = p;
         for (i = 0; i != 4u; i++, q++) {
             if (q[0xA] != 0 && q[0xA] != 0xFC &&
+#ifndef VERSION_JP
                 q[0xA] != 0xA6 &&
+#endif
                 ((q[0x20] & 0xC0) >> 6) != 3) {
                 result = 1;
                 break;

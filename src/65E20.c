@@ -28,11 +28,11 @@ void Title_RunSceneCommand(u32 arg0, s32 arg1) {
     /* FAKE: single-use pointer copy. It claims a 4-byte home in this frame; without it the
        frame shifts and the diff scores 60. */
     u8 *D_81100000_ptr = D_81100000;
-    s32 sp38;       /* main_pool_alloc(0x9DC) block; +0x9D4 and +0x9D8 are written in case 1 */
+    s32 sp38;       /* scene arguments; +0x9D4 and +0x9D8 are written in case 1 */
     s32 sp34;       /* main_pool_alloc(0x490) block; +0x3B8 is stored into sp38+0x9D8 */
     s16 sp30[2];    /* case 11 clears halfword 0, then fragment 58 receives the address */
     s32 sp2C;       /* case 13 clears all 4 bytes, then fragment 66 receives the address */
-    s16 sp24[3];    /* case 18 sets 1, 1, 0, then fragment 1 receives the address */
+    s16 sp24[3];    /* case 18 (JP: 19) sets 1, 1, 0, then fragment 1 receives the address */
     s32 temp_v0;
 
     main_pool_push_state(0x64627567);
@@ -44,11 +44,11 @@ void Title_RunSceneCommand(u32 arg0, s32 arg1) {
         Audio_SelectStageAudioConfig((u16) arg1);
         Audio_SetModeBlocking(8, 0, 1);
         func_800355E4(3);
-        sp38 = main_pool_alloc(0x9DC, 0);
-        _bzero((void *) sp38, 0x9DC);
-        sp34 = main_pool_alloc(0x490, 0);
-        _bzero((void *) sp34, 0x490);
-        ((unk_func_80065220 *)sp38)->unk_9D8 = (void *)(sp34 + 0x3B8);
+        sp38 = main_pool_alloc(US_JP(0x9DC, 0x97C), 0);
+        _bzero((void *) sp38, US_JP(0x9DC, 0x97C));
+        sp34 = main_pool_alloc(US_JP(0x490, 0x480), 0);
+        _bzero((void *) sp34, US_JP(0x490, 0x480));
+        ((unk_func_80065220 *)sp38)->unk_9D8 = (void *)(sp34 + US_JP(0x3B8, 0x3A8));
         ((unk_func_80065220 *)sp38)->unk_9D4 = BattleRules_GetPreset(0xC);
         Fragment_Load(((u32) ((s32) D_81100000_ptr & 0x0FF00000) >> 20) - 0x10,
             fragment27_ROM_START, fragment28_ROM_START);
@@ -110,20 +110,30 @@ void Title_RunSceneCommand(u32 arg0, s32 arg1) {
         Fragment_LoadAndCall(((u32) ((s32) &D_82E00000 & 0x0FF00000) >> 20) - 0x10,
             fragment66_ROM_START, &fragment67_ROM_START, 0U, (u32) &sp2C);
         break;
+#ifdef VERSION_JP
     case 14:
+        Fragment_Load(((u32) ((s32) D_81600000 & 0x0FF00000) >> 20) - 0x10,
+            fragment11_ROM_START, fragment12_ROM_START);
+        Fragment_Load(((u32) ((s32) D_81800000 & 0x0FF00000) >> 20) - 0x10,
+            fragment4_ROM_START, fragment5_ROM_START);
+        Fragment_LoadAndCall(((u32) ((s32) D_82F00000 & 0x0FF00000) >> 20) - 0x10,
+            fragment8_ROM_START, fragment9_ROM_START, 0U, 0U);
+        break;
+#endif
+    case US_JP(14, 15):
         Game_SetState(0x12);
         break;
-    case 15:
+    case US_JP(15, 16):
         Audio_SetModeBlocking(0xD, 0, 0);
         Fragment_LoadAndCall(((u32) ((s32) &D_82900000 & 0x0FF00000) >> 20) - 0x10,
             &fragment67_ROM_START, &fragment68_ROM_START, 2U, 0U);
         break;
-    case 16:
+    case US_JP(16, 17):
         Audio_SetModeBlocking(7, 0, 0);
         Fragment_LoadAndCall(((u32) ((s32) &D_82900000 & 0x0FF00000) >> 20) - 0x10,
             &fragment67_ROM_START, &fragment68_ROM_START, 3U, 0U);
         break;
-    case 17:
+    case US_JP(17, 18):
         Audio_SetModeBlocking(0xC, 0, 0);
         Fragment_Load(((u32) ((s32) D_81A00000 & 0x0FF00000) >> 20) - 0x10,
             fragment3_ROM_START, fragment4_ROM_START);
@@ -132,7 +142,7 @@ void Title_RunSceneCommand(u32 arg0, s32 arg1) {
         Fragment_LoadAndCall(((u32) ((s32) D_83300000 & 0x0FF00000) >> 20) - 0x10,
             fragment57_ROM_START, fragment58_ROM_START, 0U, 0U);
         break;
-    case 18:
+    case US_JP(18, 19):
         sp24[0] = 1;
         sp24[1] = 1;
         sp24[2] = 0;
@@ -173,12 +183,12 @@ void Title_RunDemoBattle(u32 arg0) {
     s32 selection;
     unk_D_8009DEA4 choices = D_8009DEA4;
 
-    buffer = (u8 *)(u32)main_pool_alloc(1168, 0);
-    _bzero(buffer, 1168);
-    record = (u8 *)(u32)main_pool_alloc(2524, 0);
-    _bzero(record, 2524);
+    buffer = (u8 *)(u32)main_pool_alloc(US_JP(0x490, 0x480), 0);
+    _bzero(buffer, US_JP(0x490, 0x480));
+    record = (u8 *)(u32)main_pool_alloc(US_JP(0x9DC, 0x97C), 0);
+    _bzero(record, US_JP(0x9DC, 0x97C));
     ((unk_func_80065220 *)record)->unk_9C3 = 1;
-    ((unk_func_80065220 *)record)->unk_9D8 = buffer + 952;
+    ((unk_func_80065220 *)record)->unk_9D8 = buffer + US_JP(0x3B8, 0x3A8);
     ((unk_func_80065220 *)record)->unk_9D4 = BattleRules_GetPreset(12);
     selection = choices.values[arg0 % 6U];
     Audio_SelectStageAudioConfig(selection);
@@ -247,15 +257,4 @@ void Game_State01_TitleLoop(void) {
         }
         main_pool_pop_state('loop');
     }
-}
-
-extern u8 fragment15_ROM_START;
-extern u8 fragment67_ROM_START;
-extern u8 fragment68_ROM_START;
-void Game_State17_Boot(void) {
-    Fragment_LoadAndCall(((u32)((s32)&D_83F00000 & 0x0FF00000) >> 20) - 0x10,
-        &fragment15_ROM_START, &fragment16_ROM_START, 0, 0);
-    Fragment_LoadAndCall(((u32)((s32)&D_82900000 & 0x0FF00000) >> 20) - 0x10,
-        &fragment67_ROM_START, &fragment68_ROM_START, 0, 0);
-    Game_SetState(1);
 }

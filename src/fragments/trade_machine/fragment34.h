@@ -6,7 +6,7 @@
 #include "fragment30_globals.h"
 
 typedef struct Item88500020 {
-    s32 words[0x16];
+    s32 words[US_JP(0x16, 0x15)];
 } Item88500020;
 
 typedef union CopyRecord88500020 {
@@ -35,7 +35,7 @@ typedef struct {
     u8 flags;
     u8 pad1F[7];
     u16 kind;
-    u8 pad28[0x30];
+    u8 pad28[US_JP(0x30, 0x2C)];
 } Record;
 
 typedef struct {
@@ -47,7 +47,7 @@ typedef struct {
 typedef struct {
     u8 count;
     u8 pad01[3];
-    u8 items[30][0x58];
+    u8 items[30][US_JP(0x58, 0x54)];
     u8 name[0x20];
 } Fragment34BoxRow;
 

@@ -617,8 +617,8 @@ s32 func_8AF2228C(void) {
     c = entry[0x1C];
     party = *(u8 **)(D_8AF2BDD8 + 4);
     x = party[0x18];
-    y = party[0x70];
-    party += 0xC8; // FAKE
+    y = party[US_JP(0x70, 0x6C)];
+    party += US_JP(0xC8, 0xC0); // FAKE
     z = *party;
     if (x == a && y == b && z == c) {
         result = 1;
@@ -644,9 +644,9 @@ s32 func_8AF2228C(void) {
 s32 func_8AF22384(void) {
     u8 *entry = *(u8 **)(D_8AF2BDD8 + 4);
     s32 first = *(u16 *)(entry + 0x3E);
-    s32 second = *(u16 *)(entry + 0x96);
+    s32 second = *(u16 *)(entry + US_JP(0x96, 0x92));
     s32 third;
-    entry += 0xC8;
+    entry += US_JP(0xC8, 0xC0);
     third = *(u16 *)(entry + 0x26);
     if ((first > 0) && (second > 0) && (third > 0)) {
         return 1;
@@ -1047,7 +1047,7 @@ void func_8AF233B4(void) {
     if (D_8AF2BA6E == 1) {
         D_8AF3A174 = 3;
         D_8AF3A176 = 7;
-        switch ((*(u8 **)(D_8AF2BDD8 + 4))[0x9C6]) {
+        switch ((*(u8 **)(D_8AF2BDD8 + 4))[US_JP(0x9C6, 0x966)]) {
             case 0:
             case 4:
                 if (func_8AF2228C() != 0) {

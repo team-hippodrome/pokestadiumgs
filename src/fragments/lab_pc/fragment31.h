@@ -1340,7 +1340,7 @@ typedef struct unk_D_88234740 {
     /* 0x1A */ s8 unk_1A;
     /* 0x1B */ s8 unk_1B;
     /* 0x1C */ s8 unk_1C;
-    /* 0x1D */ s8 unk_1D;
+    /* 0x1D */ u8 unk_1D;
     /* 0x1E */ s8 unk_1E;
     /* 0x1F */ char unk_1F[0x5];
     /* 0x24 */ s32 unk_24;

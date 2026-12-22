@@ -26,8 +26,8 @@ typedef struct unk_func_80071E48_arg0 {
     /* 0x2E */ u16 unk_2E;
     /* 0x30 */ u16 unk_30;
     /* 0x32 */ u16 unk_32;
-    /* 0x34 */ char unk_34[0x24];
-} unk_func_80071E48_arg0; /* size = 0x58 */
+    /* 0x34 */ char unk_34[US_JP(0x24, 0x20)];
+} unk_func_80071E48_arg0; /* size = 0x58 (US), 0x54 (JP) */
 
 typedef struct unk_func_80071E48_arg1 {
     /* 0x00 */ u8 unk_00;

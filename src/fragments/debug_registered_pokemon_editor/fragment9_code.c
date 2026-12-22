@@ -585,7 +585,7 @@ void func_8FB011DC(void *arg0, void *arg1) {
         } else {
             switch (**(u16 **)((u8 *)arg1 + 68)) {
             case 4:
-                Font_DrawString(D_8FB03DF0,*(u16 *)((u8 *)arg0 + 0),*(u16 *)((u8 *)arg0 + 2) + i * 20,((unk_func_8FB02108 *)arg1)->rows[*(s32 *)((u8 *)arg1 + 56)].entries[(u32)*(s16 *)((u8 *)arg0 + 10)] + i * 88U + 52,1);
+                Font_DrawString(D_8FB03DF0,*(u16 *)((u8 *)arg0 + 0),*(u16 *)((u8 *)arg0 + 2) + i * 20,((unk_func_8FB02108 *)arg1)->rows[*(s32 *)((u8 *)arg1 + 56)].entries[(u32)*(s16 *)((u8 *)arg0 + 10)] + i * US_JP(88U, 84U) + 52,1);
                 break;
             case 1:
                 Font_DrawString(D_8FB03DF0,*(u16 *)((u8 *)arg0 + 0),*(u16 *)((u8 *)arg0 + 2) + i * 20,((u8 **)arg1 + *(s16 *)((u8 *)arg0 + 10))[i],1);
@@ -632,7 +632,7 @@ s32 func_8FB01634(void *arg0_, void *arg1_) {
     u8 *rec;
     switch (**(u16 **)(arg1 + 0x44)) {
     case 5:
-        *(u16 *)(arg1 + *(s32 *)(arg1 + 0x38) * 0x220 + 0x58) = *(s32 *)(arg0 + 0x14);
+        *(u16 *)(arg1 + *(s32 *)(arg1 + 0x38) * US_JP(0x220, 0x208) + 0x58) = *(s32 *)(arg0 + 0x14);
         break;
     case 3:
         *(s32 *)(arg1 + 0x38) = *(s32 *)(arg0 + 0x14) - 1;
@@ -740,7 +740,7 @@ s32 func_8FB01A74(arg0, arg1) s32 *arg0; u8 *arg1; {
     u8 *p;
     switch (*(u16 *)*(u8 **)(arg1 + 0x44)) {
     case 37: arg0[5] = *(u16 *)(*(u8 **)(arg1 + 0x48) + 0xC); break;
-    case 5: arg0[5] = ((u16 (*)[0x110])(arg1 + 0x58))[*(s32 *)(arg1 + 0x38)][0]; break;
+    case 5: arg0[5] = ((u16 (*)[US_JP(0x110, 0x104)])(arg1 + 0x58))[*(s32 *)(arg1 + 0x38)][0]; break;
     case 3: arg0[5] = *(s32 *)(arg1 + 0x38) + 1; break;
     case 13: arg0[5] = *(u16 *)(*(u8 **)(arg1 + 0x48) + 6); break;
     case 20: arg0[5] = *(u16 *)(*(u8 **)(arg1 + 0x48) + 0x16); break;
@@ -978,14 +978,14 @@ void func_8FB021F8(unk_func_8FB02108 *state) {
     base = (u8 *)state;
     name = (u8 *)state + 0x4C;
     row = (u8 *)state;
-    for (; offset < 0x1540; offset += 0x220, base += 0x220, name += 0x220, row += 0x220) {
+    for (; offset < US_JP(0x1540, 0x1450); offset += US_JP(0x220, 0x208), base += US_JP(0x220, 0x208), name += US_JP(0x220, 0x208), row += US_JP(0x220, 0x208)) {
         count = 0;
         msg = name;
         if (*(s8 *)(base + 0x4C) == 0) {
             msg = Text_GetString(0x2A, 0x56);
         }
         _bzero(&buffer, 0x180);
-        for (i = 0; i != 0x210; i += 0x58) {
+        for (i = 0; i != US_JP(0x210, 0x1F8); i += US_JP(0x58, 0x54)) {
             if (*(u8 *)(row + i + 0x5C) != 0) {
                 func_80051864((s32)(row + i + 0x5C),
                               (s32)((u8 *)&buffer.entries[count++][0]));
@@ -1062,7 +1062,7 @@ void Fragment9_UpdateSelectionPointers(void *state) {
         *(s32 *)((u8 *)state + 0x3C) = 0;
     }
     row_index = *(s32 *)((u8 *)state + 0x3C);
-    *(s32 *)((u8 *)state + 0x48) = (s32)(&((Fragment9SelectionColumn *)((u8 *)state + 0x5C))[*(s32 *)((u8 *)state + 0x38)][row_index * 0x58]);
+    *(s32 *)((u8 *)state + 0x48) = (s32)(&((Fragment9SelectionColumn *)((u8 *)state + 0x5C))[*(s32 *)((u8 *)state + 0x38)][row_index * US_JP(0x58, 0x54)]);
     *(s32 *)((u8 *)state + 0x44) = (s32)((*(s32 *)((u8 *)state + 0x30) * 0x24) + (s32)&D_8FB034A0);
 }
 /* mkdraft:Fragment9_UpdateSelectionPointers end */
@@ -1105,18 +1105,18 @@ s32 func_8FB02608(void *arg0) {
     var_v1 = 0;
     switch (*(u16 *)((u8 *)*(void **)((u8 *)arg0 + 0x44) + 2)) {
         case 0:
-            var_v1 = func_8FB01C14((u8 *)arg0 + 0x158C, arg0, 0xA);
+            var_v1 = func_8FB01C14((u8 *)arg0 + US_JP(0x158C, 0x149C), arg0, 0xA);
             break;
         case 1:
-            var_v1 = func_8FB01C14((u8 *)arg0 + 0x158C, arg0, 0x10);
+            var_v1 = func_8FB01C14((u8 *)arg0 + US_JP(0x158C, 0x149C), arg0, 0x10);
             break;
         case 2:
-            var_v1 = func_8FB00170((u8 *)arg0 + 0x158C, arg0);
+            var_v1 = func_8FB00170((u8 *)arg0 + US_JP(0x158C, 0x149C), arg0);
             break;
         case 4:
             break;
         case 3:
-            var_v1 = func_8FB00F78((u8 *)arg0 + 0x158C, arg0);
+            var_v1 = func_8FB00F78((u8 *)arg0 + US_JP(0x158C, 0x149C), arg0);
             break;
     }
     return var_v1;
@@ -1196,16 +1196,16 @@ void func_8FB02878(void *arg0) {
 
     switch (*(u16 *)(*(u8 **)((u8 *)arg0 + 0x44) + 2)) {
         case 0:
-            result = func_8FB01CF8((u8 *)arg0 + 0x158C, arg0, 10);
+            result = func_8FB01CF8((u8 *)arg0 + US_JP(0x158C, 0x149C), arg0, 10);
             break;
         case 1:
-            result = func_8FB01CF8((u8 *)arg0 + 0x158C, arg0, 16);
+            result = func_8FB01CF8((u8 *)arg0 + US_JP(0x158C, 0x149C), arg0, 16);
             break;
         case 2:
-            result = func_8FB005E4((u8 *)arg0 + 0x158C);
+            result = func_8FB005E4((u8 *)arg0 + US_JP(0x158C, 0x149C));
             break;
         case 3:
-            result = func_8FB00FE8((u8 *)arg0 + 0x158C);
+            result = func_8FB00FE8((u8 *)arg0 + US_JP(0x158C, 0x149C));
             break;
         case 4:
             break;
@@ -1220,13 +1220,13 @@ void func_8FB02878(void *arg0) {
             switch (((u16 *)result)[1]) {
                 case 0:
                 case 1:
-                    func_8FB01634((u8 *)arg0 + 0x158C, arg0);
+                    func_8FB01634((u8 *)arg0 + US_JP(0x158C, 0x149C), arg0);
                     break;
                 case 2:
-                    func_8FB001C0((u8 *)arg0 + 0x158C, arg0);
+                    func_8FB001C0((u8 *)arg0 + US_JP(0x158C, 0x149C), arg0);
                     break;
                 case 3:
-                    func_8FB00E40((u8 *)arg0 + 0x158C, arg0);
+                    func_8FB00E40((u8 *)arg0 + US_JP(0x158C, 0x149C), arg0);
                     break;
                 case 4:
                     break;
@@ -1403,16 +1403,16 @@ void func_8FB02A10(void *arg0, s32 arg1) {
 void func_8FB03164(void *arg0) {
     switch ((*(u16 *)((u8 *)(*(void **)((u8 *)(arg0) + (0x44))) + (2)))) {
     case 0:
-        func_8FB01EC4((void *)((u8 *)(arg0) + (0x158C)));
+        func_8FB01EC4((void *)((u8 *)(arg0) + (US_JP(0x158C, 0x149C))));
         break;
     case 1:
-        func_8FB01FCC((void *)((u8 *)(arg0) + (0x158C)));
+        func_8FB01FCC((void *)((u8 *)(arg0) + (US_JP(0x158C, 0x149C))));
         break;
     case 2:
-        func_8FB009C0((void *)((u8 *)(arg0) + (0x158C)));
+        func_8FB009C0((void *)((u8 *)(arg0) + (US_JP(0x158C, 0x149C))));
         break;
     case 3:
-        func_8FB011DC((void *)((u8 *)(arg0) + (0x158C)), arg0);
+        func_8FB011DC((void *)((u8 *)(arg0) + (US_JP(0x158C, 0x149C))), arg0);
         break;
     case 4:
         break;

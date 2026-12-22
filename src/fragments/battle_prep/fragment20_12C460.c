@@ -725,7 +725,7 @@ void func_826053A4(void *arg0, void *arg1) {
     // while "base + index * stride" puts the scaled index in rs.
     //@matching_notes/spool/draw_profiler_mode_0.meta
     data = (u8 *)&(*(u8 (*)[1][0x16])state)[*(s16 *)((u8 *)arg1 + 2)] + 0x1C;
-    rec = *(s16 *)((u8 *)arg1 + 2) * 0x428 + *(u8 **)((u8 *)arg0 + 0x110) + 0xB0;
+    rec = *(s16 *)((u8 *)arg1 + 2) * US_JP(0x428, 0x3F8) + *(u8 **)((u8 *)arg0 + 0x110) + 0xB0;
     other = *(s16 *)(state + 0x88);
     if (*(u8 **)(*(u8 **)((u8 *)arg0 + 0x110) + 0xC) != 0) {
         sub = *(s16 *)((u8 *)&(*(s16 (*)[1])*(u8 **)((u8 *)arg0 + 0x110))[other] + 0x18) * 0x98 + *(u8 **)(*(u8 **)((u8 *)arg0 + 0x110) + 0xC) + 4;
@@ -777,7 +777,7 @@ void func_826053A4(void *arg0, void *arg1) {
     } else {
         *(s32 *)(entry + 0xC) = (u8 *)&(*(u8 (*)[1][0x16])state)[*(s16 *)(desc + 2)] + 0x1C;
     }
-    *(s32 *)(entry + 0x10) = (u8 *)&(*(u8 (*)[1][0xC])state)[*(s16 *)(desc + 2)] + 0x8D0;
+    *(s32 *)(entry + 0x10) = (u8 *)&(*(u8 (*)[1][0xC])state)[*(s16 *)(desc + 2)] + US_JP(0x8D0, 0x870);
     i = 0;
     do {
         i += 1;
@@ -1005,8 +1005,8 @@ void func_82605908(void *arg0, void *arg1) {
         }
     }
     for (i = 0; i < *(s16 *)(d + 6); i++) {
-        *(s16 *)(d + 0x238 + i * 2) = *(u16 *)(rows + 0x2E + i * 0x58);
-        tmp = *(s16 *)(rows + 0x30 + i * 0x58);
+        *(s16 *)(d + 0x238 + i * 2) = *(u16 *)(rows + 0x2E + i * US_JP(0x58, 0x54));
+        tmp = *(s16 *)(rows + 0x30 + i * US_JP(0x58, 0x54));
         *(s16 *)(d + 0x25C + i * 2) = 0;
         *(s16 *)(d + 0x250 + i * 2) = tmp;
         *(s16 *)(d + 0x244 + i * 2) = tmp;
@@ -1071,14 +1071,14 @@ void func_82605EF4(void *arg0, void *arg1) {
     *(s16 *)((u8 *)arg1 + 0x24) = 0x131;
     *(s16 *)((u8 *)arg1 + 0x26) = D_82615504[*(s16 *)((u8 *)arg1 + 0)];
     for (i = 0; i < 2; i++) {
-        p = *(u8 **)((u8 *)arg0 + 0x110) + i * 0x428 + 0xB0;
+        p = *(u8 **)((u8 *)arg0 + 0x110) + i * US_JP(0x428, 0x3F8) + 0xB0;
         d[i] = *(s16 *)p;
         for (j = 0; j < 2; j++) {
             d[2 * i + 2 + j] = *(s8 *)(p + 2 + j);
         }
     }
     for (i = 0; i < 2; i++) {
-        d[6 + i] = *(s16 *)(pool + 0x900 + i * 2);
+        d[6 + i] = *(s16 *)(pool + US_JP(0x900, 0x8A0) + i * 2);
     }
 }
 /* mkdraft:func_82605EF4 end */
@@ -3966,7 +3966,7 @@ void func_8260ED40(void *arg0, s32 arg1) {
     u8 buf[0x80];
     s32 sp38;
 
-    spD4 = (u8 *)D_8261A5A0 + 0x900;
+    spD4 = (u8 *)D_8261A5A0 + US_JP(0x900, 0x8A0);
     spD0 = *(s16 *)((u8 *)arg0 + 0x14) + *(s16 *)((u8 *)arg0 + 0x10);
     spD2 = *(s16 *)((u8 *)arg0 + 0x16) + *(s16 *)((u8 *)arg0 + 0x12);
     if (*((u8 *)spD4 + 4) != 0) {
@@ -4292,7 +4292,7 @@ s32 func_8260F7FC(s32 arg0) {
         s8 a1 = *(s8 *)(B + i + 0x74);
         s8 a2 = *(s8 *)(B + i + 0x78);
         if (a1 == -1) {
-            u8 *rec = (u8 *)arg0 + i * 0x428;
+            u8 *rec = (u8 *)arg0 + i * US_JP(0x428, 0x3F8);
 
             rec += 0xB0;
             if (*(s16 *)rec >= 2) {
@@ -4317,7 +4317,7 @@ s32 func_8260F7FC(s32 arg0) {
     }
     for (i = 0; i < *(s16 *)(*(u8 **)(st->unk_110 + 4) + 2); i++) {
         sState8261A490.unk_38[i] = i;
-        p = ((u8 (*)[6][0x58])(B + 0x90))[i / 6][i % 6];
+        p = ((u8 (*)[6][US_JP(0x58, 0x54)])(B + 0x90))[i / 6][i % 6];
         sState8261A490.unk_68[i] = p;
         if (*p != 0) {
             v = func_8260F6C8(p, D_8261A4F8, i - 1);
@@ -4632,7 +4632,7 @@ s32 func_826101B4(s32 arg0) {
             *fp |= 0x20;
             *fp &= 0xFFBF;
             *fp &= ~0x100;
-            if (*(s8 *)(arg0 + 0x4DA) != -1) {
+            if (*(s8 *)(arg0 + US_JP(0x4DA, 0x4AA)) != -1) {
                 *fp |= 0x800;
             }
             break;
@@ -4665,7 +4665,7 @@ s32 func_826101B4(s32 arg0) {
         case 0x200:
             *fp |= 0x10;
             *fp |= 8;
-            if (*(s8 *)(arg0 + 0x4DA) != -1) {
+            if (*(s8 *)(arg0 + US_JP(0x4DA, 0x4AA)) != -1) {
                 *fp |= 0x800;
             }
             break;
@@ -5863,7 +5863,7 @@ void func_82612E1C(u8 *arg0) {
                 *(s16 *)(arg0 + 6) = 0;
                 *(s32 *)(*(u8 **)(arg0 + 0x110) + 0x9C) = func_82604390(*(u16 *)(elem + 6));
                 if (*(s32 *)(*(u8 **)(arg0 + 0x110) + 0x9C) == 7) {
-                    if (Save_SuspendHeaderIsValid(*(u8 **)(arg0 + 0x110) + 0x900) == 0) {
+                    if (Save_SuspendHeaderIsValid(*(u8 **)(arg0 + 0x110) + US_JP(0x900, 0x8A0)) == 0) {
                         if (*(s16 *)(elem + 2) != 0) {
                             if (*(s16 *)(player + 0x8C) > 0) {
                                 (*(s16 *)(player + 0x8C))--;
@@ -5924,7 +5924,7 @@ void func_826131A4(u8 *arg0) {
     }
     if ((*(s16 *)(arg0 + 6) >= D_826157B0) && (done != 0)) {
         if (*(s32 *)(*(u8 **)(arg0 + 0x110) + 0x9C) == 7) {
-            if (Save_SuspendHeaderIsValid(*(u8 **)(arg0 + 0x110) + 0x900) != 0) {
+            if (Save_SuspendHeaderIsValid(*(u8 **)(arg0 + 0x110) + US_JP(0x900, 0x8A0)) != 0) {
                 ready = 1;
             } else {
                 ready = 0;

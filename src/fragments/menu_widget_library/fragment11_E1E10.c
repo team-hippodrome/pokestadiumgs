@@ -10,7 +10,7 @@ void func_8160A270(u8 *arg0) {
     s32 i;
 
     for (i = 0; i < 6; i++) {
-        *(u8 *)((u8 *)arg0 + i * 0xCE8 + 0x3E) &= 0xFFFD;
+        *(u8 *)((u8 *)arg0 + i * US_JP(0xCE8, 0xCE0) + 0x3E) &= 0xFFFD;
     }
 }
 s32 func_8160A2E8(s32 arg0) {
@@ -24,14 +24,14 @@ s32 func_8160A31C(s32 arg0) {
 
 void *func_8160A33C(void *arg0, s32 arg1) {
     while (arg1-- > 0) {
-        arg0 = *(void **)((u8 *)arg0 + 0x4D98);
+        arg0 = *(void **)((u8 *)arg0 + US_JP(0x4D98, 0x4D68));
     }
     return arg0;
 }
 
 void *func_8160A360(void *arg0, s32 arg1) {
     while (arg1-- > 0) {
-        arg0 = *(void **)((u8 *)arg0 + 0x4D94);
+        arg0 = *(void **)((u8 *)arg0 + US_JP(0x4D94, 0x4D64));
     }
     return arg0;
 }
@@ -51,12 +51,12 @@ void func_8160A384(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     while (dst != end) {
         func_80051864(src, dst);
         dst += 0x3C;
-        src += 0xCE8;
+        src += US_JP(0xCE8, 0xCE0);
     }
     buffer[0x178] = (u8)arg3;
     Save_WriteTeam(buffer, arg2);
     Save_SetEntryTrainerInfo(0x10, arg2, (u8 *)arg0 + 0x11, (u8 *)arg0 + 0x11,
-                  *(u16 *)((u8 *)arg0 + 0x4D90));
+                  *(u16 *)((u8 *)arg0 + US_JP(0x4D90, 0x4D60)));
     Save_CommitTypedRecord(0x10, arg2);
 }
 
@@ -74,7 +74,7 @@ s32 func_8160A438(u8 *arg0, s32 arg1, s32 arg2) {
     _bzero(buffer, 0x180);
     Save_SelectTeamGroup(arg1);
     Save_ReadTeam(buffer, arg2);
-    *(u16 *)(arg0 + 0x4D90) = Save_GetEntryTrainerId(0x10, arg2);
+    *(u16 *)(arg0 + US_JP(0x4D90, 0x4D60)) = Save_GetEntryTrainerId(0x10, arg2);
     Save_GetEntryTrainerName(0x10, arg2, arg0 + 0x11);
     zero_dst = arg0;
     src = arg0 + 0x20;
@@ -83,12 +83,12 @@ s32 func_8160A438(u8 *arg0, s32 arg1, s32 arg2) {
     while (dst != arg0) {
         func_80051830(src, dst);
         if (*(u8 *)(zero_dst + 0x20) > 0) {
-            Icon_LoadForPokemon((s32)(zero_dst + 0x80), 0, (s32)src);
+            Icon_LoadForPokemon((s32)(zero_dst + US_JP(0x80, 0x78)), 0, (s32)src);
         }
         dst += 0x3C;
-        zero_dst += 0xCE8;
-        src += 0xCE8;
-        *(s32 *)(zero_dst - 0xC70) = 0;
+        zero_dst += US_JP(0xCE8, 0xCE0);
+        src += US_JP(0xCE8, 0xCE0);
+        *(s32 *)(zero_dst - US_JP(0xC70, 0xC6C)) = 0;
     }
     return buffer[0x178];
 }
@@ -136,10 +136,10 @@ void func_8160A6AC(void *arg0) {
 
 extern void Icon_LoadForPokemon(s32, s32, s32);
 void func_8160A6D0(s32 arg0, s32 arg1) {
-    s32 offset = arg1 * 0xCE8;
+    s32 offset = arg1 * US_JP(0xCE8, 0xCE0);
     u8 *temp_v0 = (u8 *)((u32)arg0 + offset);
     if (temp_v0[0x20] != 0) {
-        Icon_LoadForPokemon((s32)(temp_v0 + 0x80), 0x84, 0);
+        Icon_LoadForPokemon((s32)(temp_v0 + US_JP(0x80, 0x78)), 0x84, 0);
     }
 }
 
@@ -149,12 +149,12 @@ void func_8160A72C(s32 arg0) {
     s32 var_s1;
 
     var_s0 = 0;
-    var_s1 = arg0 + 0x80;
+    var_s1 = arg0 + US_JP(0x80, 0x78);
     do {
         Icon_LoadForPokemon(var_s1, 0x84, 0);
-        var_s0 += 0xCE8;
-        var_s1 += 0xCE8;
-    } while (var_s0 != 0x4D70);
+        var_s0 += US_JP(0xCE8, 0xCE0);
+        var_s1 += US_JP(0xCE8, 0xCE0);
+    } while (var_s0 != US_JP(0x4D70, 0x4D40));
 }
 
 s32 func_8160A780(s32 arg0, s32 slot) {
@@ -198,8 +198,8 @@ s32 func_8160A844(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     while (dst != arg0) {
         func_80051830(src, dst);
         dst += 0x3C;
-        src += 0x60;
-        zero_dst += 0x60;
+        src += US_JP(0x60, 0x5C);
+        zero_dst += US_JP(0x60, 0x5C);
         *(s32 *)(zero_dst - 8) = 0;
     }
     return buffer[0x178];
@@ -209,7 +209,7 @@ s32 func_8160A8DC(arg0)
 u8 *arg0;
 {
     s32 i = 0;
-    s32 stride = 0xCE8;
+    s32 stride = US_JP(0xCE8, 0xCE0);
     if (arg0[0x20] != 0) {
         do {
             i++;
@@ -237,14 +237,14 @@ void func_8160A94C(void* arg0) {
     s32 var_v0;
 
     for (var_v0 = 0; var_v0 < 6; var_v0++) {
-        *((u8*)arg0 + var_v0 * 3304 + 0x20) = 0;
+        *((u8*)arg0 + var_v0 * US_JP(3304, 3296) + 0x20) = 0;
     }
 }
 
 void func_8160A994(u8 *arg0)
 {
   func_8160A94C(arg0);
-  *((u16 *) (arg0 + 0x4D90)) = 0;
+  *((u16 *) (arg0 + US_JP(0x4D90, 0x4D60))) = 0;
   arg0[0x11] = D_8160C2E0 & 0xFFFFu;
 }
 
@@ -267,7 +267,7 @@ s32 func_8160A9CC(void) {
 
 // The lowest level total of any three of the panel's Pokemon (600 at most).
 s32 func_8160A9F0(u8 *arg0) {
-    typedef struct { u8 bytes[0xCE8]; } Record;
+    typedef struct { u8 bytes[US_JP(0xCE8, 0xCE0)]; } Record;
     s32 limit = func_8160A8DC(arg0);
     s32 best_sum = 0x258;
     s32 i, j, k;
@@ -318,7 +318,7 @@ void func_8160ABF0(s32 arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg
     for (i = 0; i < 6; i++) {
         p = arg8;
         if (((Rec8160ABF0 *)arg2)[i].flag != 0) {
-            p = i * 0xCE8 + (s32)arg2 + 0x60;
+            p = i * US_JP(0xCE8, 0xCE0) + (s32)arg2 + US_JP(0x60, 0x58);
         }
         if (p != 0) {
             x = func_8160A2E8(i);
@@ -349,7 +349,7 @@ void func_8160ABF0(s32 arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg
     Font_ResetDrawState();
     Font_SetEnvColor(0xFF, 0xFF, 0xFF, (s32)a);
     for (i = 0; i < 6; i++) {
-        u8 *rec = (u8 *)arg2 + i * 0xCE8;
+        u8 *rec = (u8 *)arg2 + i * US_JP(0xCE8, 0xCE0);
         if (*rec != 0) {
             s4 = D_8160C2E4;
             Font_MeasureTextExtent(4, 1, (char *)rec + 0x34);
@@ -437,7 +437,7 @@ void func_8160B3E0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f
     } else {
         var_v1 = 0;
     }
-    func_8160B128(arg1, arg2, arg3, arg4, arg5, arg0 + 0x11, *(u16 *)(arg0 + 0x4D90), var_v1, arg6, arg8);
+    func_8160B128(arg1, arg2, arg3, arg4, arg5, arg0 + 0x11, *(u16 *)(arg0 + US_JP(0x4D90, 0x4D60)), var_v1, arg6, arg8);
     if (arg10 != 0) {
         func_8160B5BC(arg0, (u8 *)rect);
         if (arg11 != 0) {
@@ -537,12 +537,12 @@ void func_8160B8A8(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 s32 func_8160B8E0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
-    struct Record { u32 words[826]; };
+    struct Record { u32 words[US_JP(826, 824)]; };
     u8 *entry;
 
-    entry = (u8 *)((u32)arg0 + arg2 * 0xCE8);
-    if (*(s32 *)(entry + 0x78) == 0 ||
-        *(s32 *)(arg1 + 0x58) != *(s32 *)(entry + 0x78) ||
+    entry = (u8 *)((u32)arg0 + arg2 * US_JP(0xCE8, 0xCE0));
+    if (*(s32 *)(entry + US_JP(0x78, 0x74)) == 0 ||
+        *(s32 *)(arg1 + US_JP(0x58, 0x54)) != *(s32 *)(entry + US_JP(0x78, 0x74)) ||
         arg1[0] != entry[0x20]) {
         *(struct Record *)(entry + 0x20) = *(struct Record *)arg1;
         arg0[arg2 + 0xB] = 1;
@@ -555,10 +555,10 @@ s32 func_8160B8E0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
 }
 
 s32 func_8160B9A0(u8 *arg0, s32 arg1, s32 arg2) {
-    u8 *entry = (u8 *)((u32)arg0 + arg1 * 0xCE8);
+    u8 *entry = (u8 *)((u32)arg0 + arg1 * US_JP(0xCE8, 0xCE0));
     if (entry[0x20] != 0) {
         entry[0x20] = 0;
-        *(s32 *)(entry + 0x78) = 0;
+        *(s32 *)(entry + US_JP(0x78, 0x74)) = 0;
         arg0[arg1 + 0xB] = 1;
         if (arg2 != 0) {
             Audio_PlayCue(0x98);

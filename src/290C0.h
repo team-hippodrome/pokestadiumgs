@@ -15,7 +15,7 @@ typedef struct {
 } BattleMetadata84;
 
 typedef struct {
-    u32 words[312];
+    u32 words[US_JP(312, 300)];
 } AudioBattleState;
 
 typedef struct {
@@ -26,7 +26,7 @@ typedef struct {
     /* 0x36 */ u16 unk_36;
     /* 0x38 */ u16 unk_38;
     /* 0x3A */ u16 unk_3A;
-    /* 0x3C */ u8 unk_3C[28];
+    /* 0x3C */ u8 unk_3C[US_JP(28, 24)];
 } AudioRosterMember;
 
 typedef struct {
@@ -40,7 +40,7 @@ typedef struct {
     BattleMetadata84 metadata;
 } AudioRoster;
 
-typedef struct { u8 unk00[38]; u16 hp; u8 unk28[48]; } PartyCountMember;
+typedef struct { u8 unk00[38]; u16 hp; u8 unk28[US_JP(48, 44)]; } PartyCountMember;
 
 
 /* Function prototypes */

@@ -148,7 +148,7 @@ s32 func_87F02104(void) {
             Cont_EnableStickAsDpad((ControllerState *)p);
             p += sizeof(ControllerState);
         }
-        if (*(u8 *)(*(u8 **)(((u8 *)D_87F11980) + 0x18) + 0x2182) != 0) {
+        if (*(u8 *)(*(u8 **)(((u8 *)D_87F11980) + 0x18) + US_JP(0x2182, 0x201A)) != 0) {
             *(s32 *)(((u8 *)D_87F11980) + 0xC) = 1;
         } else {
             *(s32 *)(((u8 *)D_87F11980) + 0xC) = 2;
