@@ -20,7 +20,7 @@ void Save_InitAtBoot(void) {
     u8 *ptr;
     main_pool_push_state(0x424B5550);
     ptr = D_801281F0;
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < US_JP(14, 9); i++) {
         func_8004C594(2, i + 1);
         Text_FormatString(ptr, 0x20, 0x41, 1);
         ptr += 0x20;
@@ -90,13 +90,13 @@ s32 Save_GetRecordSize(s32 arg0) {
     s32 result = 0;
     switch (arg0) {
     case 0x10: result = 0x180; break;
-    case 0x11: result = 0x4D8; break;
+    case 0x11: result = US_JP(0x4D8, 0x730); break;
     case 0x12: result = 0x20C; break;
     case 0x13: result = 0x54; break;
     case 0x14: result = 0x60; break;
     case 0x15: result = 0x1A0; break;
-    case 0x16: result = 0x936; break;
-    case 0x17: result = 0x58A; break;
+    case 0x16: result = US_JP(0x936, 0x83C); break;
+    case 0x17: result = US_JP(0x58A, 0x4F4); break;
     case 0x18: result = 0x250; break;
     case 0x19: result = 0x1B10; break;
     case 0x1A: result = 0x490; break;
@@ -146,8 +146,8 @@ s32 arg1;
         var_v1 = arg1;
     }
     var_a0 = var_a2;
-    if (temp_v0 == 2) var_a0 += var_v1 * 0x4D8;
-    else var_a0 += var_v1 * 0x4D8 + 0x1E00;
+    if (temp_v0 == 2) var_a0 += var_v1 * US_JP(0x4D8, 0x730);
+    else var_a0 += var_v1 * US_JP(0x4D8, 0x730) + 0x1E00;
     return var_a0;
 }
 
@@ -223,9 +223,9 @@ void *Save_GetMailListRecord(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x16, -1);
     void *result;
     if (arg0 == 0) {
-        result = (void *)(((unk_D_801281C4 *)D_801281C4)[idx].unk_00 + 0x22d8);
+        result = (void *)(((unk_D_801281C4 *)D_801281C4)[idx].unk_00 + US_JP(0x22D8, 0x2530));
     } else {
-        result = (void *)(((unk_D_801281C4 *)D_801281C8)[idx].unk_00 + 0x22d8);
+        result = (void *)(((unk_D_801281C4 *)D_801281C8)[idx].unk_00 + US_JP(0x22D8, 0x2530));
     }
     return result;
 }
@@ -238,9 +238,9 @@ void *Save_GetMailSlotsRecord(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x17, -1);
     void *result;
     if (arg0 == 0) {
-        result = (void *)(((unk_D_801281C4 *)D_801281C4)[idx].unk_00 + 0x2c0e);
+        result = (void *)(((unk_D_801281C4 *)D_801281C4)[idx].unk_00 + US_JP(0x2C0E, 0x2D6C));
     } else {
-        result = (void *)(((unk_D_801281C4 *)D_801281C8)[idx].unk_00 + 0x2c0e);
+        result = (void *)(((unk_D_801281C4 *)D_801281C8)[idx].unk_00 + US_JP(0x2C0E, 0x2D6C));
     }
     return result;
 }
@@ -895,7 +895,7 @@ void Save_CommitBankRecords(s32 arg0) {
             Save_CommitTypedRecord(0x17, 0);
             break;
         case 2:
-            for (i = 1; i != 14; i++) Save_CommitTypedRecord(0x11, i);
+            for (i = 1; i != US_JP(14, 9); i++) Save_CommitTypedRecord(0x11, i);
             break;
         case 3:
             Save_CommitTypedRecord(0x14, 0);
@@ -960,7 +960,7 @@ s32 Save_GetRecordCapacity(s32 arg0) {
     s32 result = 0;
     switch (arg0) {
     case 0x10: result = 0x6; break;
-    case 0x11: result = 0x14; break;
+    case 0x11: result = US_JP(0x14, 0x1E); break;
     case 0x13: result = 0x2D; break;
     case 0x12: result = 0xFA; break;
     case 0x16: result = 0x32; break;
@@ -978,23 +978,23 @@ s32 Save_GetRecordCapacity(s32 arg0) {
 
 /* Returns how many separate lists save record type arg0 has: 14 PC boxes for 0x11, 1 for team records (0x10), 0 for
  * other types. Stadium 2 counterpart of GbSave_GetRecordListCount; called by the Lab PC and Pokemon Lab fragments. */
-s32 Save_GetRecordListCount(s32 arg0){s32 result=0;switch(arg0){case 0x10:result=1;break;case 0x11:result=0xE;break;}return result;}
+s32 Save_GetRecordListCount(s32 arg0){s32 result=0;switch(arg0){case 0x10:result=1;break;case 0x11:result=US_JP(0xE, 9);break;}return result;}
 
 /* Returns the in-memory size of one entry of save record type arg0: 0x58 for a team or box Pokemon, the size
  * func_80051830 expands each stored 0x3C-byte Pokemon to. Called by Deck_InitializeSaveBackend. */
 s32 Save_GetRecordEntrySize(s32 arg0) {
     s32 result = 0;
     switch (arg0) {
-    case 0x10: result = 0x58; break;
-    case 0x11: result = 0x58; break;
+    case 0x10: result = US_JP(0x58, 0x54); break;
+    case 0x11: result = US_JP(0x58, 0x54); break;
     case 0x12: result = 0x2; break;
     case 0x13: result = 0x1; break;
     case 0x16: result = 0x76; break;
     case 0x17: result = 0x76; break;
     case 0x18: result = 0x44; break;
-    case 0x19: result = 0x490; break;
-    case 0x1A: result = 0x490; break;
-    case 0x1B: result = 0x220; break;
+    case 0x19: result = US_JP(0x490, 0x480); break;
+    case 0x1A: result = US_JP(0x490, 0x480); break;
+    case 0x1B: result = US_JP(0x220, 0x208); break;
     case 0x1C: result = 0x14; break;
     case 0x1D: result = 0x10; break;
     case 0x1E: result = 0x1; break;
@@ -1045,7 +1045,7 @@ s32 Save_GetEntryTrainerName(s32 arg0, s32 arg1, u8 *arg2) {
     return result;
 }
 
-extern u8 D_801281F0[]; u8 *func_800534FC(s32 arg0){u8 *result=NULL;if(arg0>=0&&arg0<0xE)result=D_801281F0+arg0*0x20;return result;}
+extern u8 D_801281F0[]; u8 *func_800534FC(s32 arg0){u8 *result=NULL;if(arg0>=0&&arg0<US_JP(0xE, 9))result=D_801281F0+arg0*0x20;return result;}
 
 /* Decodes the name of Stadium PC box arg0 (save record type 0x11, Game Boy charset at +0x10) into arg1 (save to buffer); arg1 is left empty if the box record is not present.
  * Inverse of Save_SetBoxName. Called by the Lab PC and Pokemon Lab fragments. */
@@ -1283,7 +1283,7 @@ void func_80053A50(u8 *arg0, u8 *arg1) {
     do {
         func_80051830(destination, source);
         offset += 0x3C;
-        destination += 0x58;
+        destination += US_JP(0x58, 0x54);
         source += 0x3C;
     } while (offset != 0x168);
 }
@@ -1338,17 +1338,17 @@ s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
 
       case 22:
 #ifdef CC_CHECK
-        ((void (*)()) func_80053A30)(arg3, (((u8 *) Save_GetMailListRecord(0)) + (arg2 * 0x2F)) + 2);
+        ((void (*)()) func_80053A30)(arg3, (((u8 *) Save_GetMailListRecord(0)) + (arg2 * US_JP(0x2F, 0x2A))) + 2);
 #else
-        func_80053A30(arg3, (((u8 *) Save_GetMailListRecord(0)) + (arg2 * 0x2F)) + 2);
+        func_80053A30(arg3, (((u8 *) Save_GetMailListRecord(0)) + (arg2 * US_JP(0x2F, 0x2A))) + 2);
 #endif
         break;
 
       case 23:
 #ifdef CC_CHECK
-        ((void (*)()) func_80053A30)(arg3, (((u8 *) Save_GetMailSlotsRecord(0)) + (arg2 * 0x2F)) + 2);
+        ((void (*)()) func_80053A30)(arg3, (((u8 *) Save_GetMailSlotsRecord(0)) + (arg2 * US_JP(0x2F, 0x2A))) + 2);
 #else
-        func_80053A30(arg3, (((u8 *) Save_GetMailSlotsRecord(0)) + (arg2 * 0x2F)) + 2);
+        func_80053A30(arg3, (((u8 *) Save_GetMailSlotsRecord(0)) + (arg2 * US_JP(0x2F, 0x2A))) + 2);
 #endif
         break;
 
@@ -1404,7 +1404,7 @@ void func_80053E08(u8 *arg0, u8 *arg1) {
     do {
         func_80051864((s32)var_s0, (s32)var_s2);
         var_s1 += 0x3C;
-        var_s0 += 0x58;
+        var_s0 += US_JP(0x58, 0x54);
         var_s2 += 0x3C;
     } while (var_s1 != 0x168);
 }
@@ -1459,10 +1459,10 @@ s32 Save_WriteRecordEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
             entry[arg2 + 2] = arg3[0];
             break;
         case 0x16:
-            func_80053DDC((s32)arg3, (s32)((u8 *)Save_GetMailListRecord(0) + arg2 * 0x2F + 2));
+            func_80053DDC((s32)arg3, (s32)((u8 *)Save_GetMailListRecord(0) + arg2 * US_JP(0x2F, 0x2A) + 2));
             break;
         case 0x17:
-            func_80053DDC((s32)arg3, (s32)((u8 *)Save_GetMailSlotsRecord(0) + arg2 * 0x2F + 2));
+            func_80053DDC((s32)arg3, (s32)((u8 *)Save_GetMailSlotsRecord(0) + arg2 * US_JP(0x2F, 0x2A) + 2));
             break;
         case 0x18:
             func_800519AC(arg3, (u8 *)Save_GetCustomRulesRecord(0) + arg2 * 0x48 + 4);
@@ -1813,7 +1813,7 @@ void Save_WriteSuspendData(u8 *arg0, u8 *arg1, s32 arg2) {
         temp_v0->unk_02 = *(Header54B7C *)arg0;
         temp_v0->unk_22 = arg2;
         for (var_s1 = 0; var_s1 < arg2; var_s1++) {
-            func_80051864((s32)(arg1 + var_s1 * 0x58), (s32)(temp_v0->unk_24 + var_s1 * 0x3C));
+            func_80051864((s32)(arg1 + var_s1 * US_JP(0x58, 0x54)), (s32)(temp_v0->unk_24 + var_s1 * 0x3C));
         }
     }
 }
@@ -1834,7 +1834,7 @@ s32 Save_LoadSuspendRecord(u8 *arg0, u8 *arg1) {
         result = (s16)temp_v0->unk_22;
         if (arg1 != NULL) {
             for (var_s1 = 0; var_s1 < result; var_s1++) {
-                func_80051830(arg1 + var_s1 * 0x58, temp_v0->unk_24 + var_s1 * 0x3C);
+                func_80051830(arg1 + var_s1 * US_JP(0x58, 0x54), temp_v0->unk_24 + var_s1 * 0x3C);
             }
         }
     }
@@ -1995,7 +1995,7 @@ void Save_LoadWithRepair(s32 arg0, s32 arg1) {
             break;
         case 17:
             slot = arg1;
-            size = 1240;
+            size = US_JP(0x4D8, 0x730);
             primary = (u8 *)func_80050F60(0, arg1);
             backup = (u8 *)func_80050F60(1, arg1);
             break;
@@ -2010,12 +2010,12 @@ void Save_LoadWithRepair(s32 arg0, s32 arg1) {
             backup = Save_GetAcademyRecord(1);
             break;
         case 22:
-            size = 2358;
+            size = US_JP(0x936, 0x83C);
             primary = Save_GetMailListRecord(0);
             backup = Save_GetMailListRecord(1);
             break;
         case 23:
-            size = 1418;
+            size = US_JP(0x58A, 0x4F4);
             primary = Save_GetMailSlotsRecord(0);
             backup = Save_GetMailSlotsRecord(1);
             break;
@@ -2160,7 +2160,7 @@ void func_8005577C(s32 arg0) {
             Save_ResetAndCommitTypedRecord(0x11, var_s0);
         }
         var_s0 += 1;
-    } while (var_s0 != 0xE);
+    } while (var_s0 != US_JP(0xE, 9));
 }
 
 /* Same as func_800555B4 for bank 3: records 0x12-0x15 and 0x18-0x1E. Called by Save_ResetLoadedBanks and Save_EnsureBankLoaded. */

@@ -16,7 +16,7 @@ void func_88230EE0(void) {
     if (func_8821C0B0() == 0) {
         func_8822AF00(D_882345F4 + 0x3C);
     } else if (D_88234660 != 0) {
-        func_88220AD0(0x17C, 0x11F);
+        func_88220AD0(US_JP(0x17C, 0x178), 0x11F);
     } else {
         func_88001900();
         D_880068B4 = 1;

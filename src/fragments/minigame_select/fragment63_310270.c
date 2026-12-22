@@ -13,7 +13,7 @@
 
 int ListSlots_FindSelectedRecord(void *context) {
     typedef struct { s32 count; u8 unk_04[16]; u32 upper : 16; u32 selected : 1; u32 lower : 15; } SlotSelectionRecord;
-    typedef struct { u8 unk_0000[8592]; SlotSelectionRecord records[4]; } SlotSelectionData;
+    typedef struct { u8 unk_0000[US_JP(8592, 8232)]; SlotSelectionRecord records[4]; } SlotSelectionData;
     SlotSelectionRecord *record;
     s32 result;
     s32 i;
@@ -57,9 +57,9 @@ void func_87E0CA2C(void *arg0, s32 arg1) {
 
     entry = (u8 *)arg0 + 0x28 + arg1 * 0xEC;
     entry[0xE8] = arg1;
-    *(void **)(entry + 0x88) = (u8 *)*(void **)((u8 *)arg0 + 4) + 0x2190 + arg1 * 0x18;
+    *(void **)(entry + 0x88) = (u8 *)*(void **)((u8 *)arg0 + 4) + US_JP(0x2190, 0x2028) + arg1 * 0x18;
 
-    *(s32 *)(entry + 0xD4) = (*(u8 *)((u8 *)*(void **)((u8 *)arg0 + 4) + 0x2182) & (1 << arg1)) ? arg1 + 6 : arg1 + 2;
+    *(s32 *)(entry + 0xD4) = (*(u8 *)((u8 *)*(void **)((u8 *)arg0 + 4) + US_JP(0x2182, 0x201A)) & (1 << arg1)) ? arg1 + 6 : arg1 + 2;
 
     *(s32 *)(entry + 0xD8) = 0;
     entry[0xE9] &= ~0x80;
@@ -161,7 +161,7 @@ void func_87E0CDDC(u8 *arg0, s32 arg1, s32 arg2) {
     *(s32 *)(entry + 0x100) = 0;
     temp_v1 = entry + 0x28;
     flags = entry + 0xB4;
-    for (i = 0; i < *(s32 *)(*(u8 **)(arg0 + 4) + 0x2188); i++) {
+    for (i = 0; i < *(s32 *)(*(u8 **)(arg0 + 4) + US_JP(0x2188, 0x2020)); i++) {
         start = **(s32 **)(temp_v1 + 0x88);
         end = **(s32 **)(temp_v1 + 0x88) + arg2;
         if (start <= i && i < end) {
@@ -181,7 +181,7 @@ void func_87E0CE60(u8 *arg0, s32 arg1, s32 arg2) {
     *(s32 *)(arg0 + arg1 * 0xEC + 0x100) = 0;
     temp_v0 = arg0 + arg1 * 0xEC + 0x28;
     temp_a3 = arg0 + arg1 * 0xEC + 0xB4;
-    for (i = 0; i < *(s32 *)(*(u8 **)(arg0 + 4) + 0x2188); i++) {
+    for (i = 0; i < *(s32 *)(*(u8 **)(arg0 + 4) + US_JP(0x2188, 0x2020)); i++) {
         value = **(s32 **)(temp_v0 + 0x88);
         if (i >= value - arg2 && i < value) {
             *temp_a3 |= 5;
@@ -203,7 +203,7 @@ void ListSlots_ResetEntryState(void *arg0, s32 arg1) {
         } else {
             *slot = 0;
         }
-        if (i < *(s32 *)(*(u8 **)((u8 *)arg0 + 4) + 8584)) {
+        if (i < *(s32 *)(*(u8 **)((u8 *)arg0 + 4) + US_JP(8584, 8224))) {
             *slot |= 8;
         }
         *(s32 *)(slot + 4) = -1;
@@ -275,7 +275,7 @@ void func_87E0D3A0(u8 *arg0) {
 void func_87E0D3C0(u8 *arg0) {
     *(s32 *)(arg0 + 0x3F4) = 3;
     *(s32 *)(arg0 + 0x3FC) = 0;
-    *(s32 *)(arg0 + 0x3F8) = *(s8 *)(*(u8 **)(arg0 + 4) + 0x218D);
+    *(s32 *)(arg0 + 0x3F8) = *(s8 *)(*(u8 **)(arg0 + 4) + US_JP(0x218D, 0x2025));
     func_87E0D18C(arg0);
 }
 
@@ -303,7 +303,7 @@ void func_87E0D43C(void *arg0) {
         offset = 0;
         do {
             model = *(u8 **)(*(u8 **)(node + 0x38) + 0xC);
-            if (((u32)*(s32 *)(*(u8 **)((u8 *)arg0 + 4) + offset + 0x21A4) << 18) >> 31) {
+            if (((u32)*(s32 *)(*(u8 **)((u8 *)arg0 + 4) + offset + US_JP(0x21A4, 0x203C)) << 18) >> 31) {
                 func_87F0B1A4(model, (f32 *)(node + 0x48), *(f32 *)(node + 0x48),
                               *(f32 *)(node + 0x4C), *(f32 *)(node + 0x50) + 20.0f, 10, 0x1000);
                 found = 1;
@@ -334,7 +334,7 @@ void ListSlots_UpdateAlternatingAnimations(u8 *state) {
     for (node = *(u8 **)(state + 28); node != NULL; node = *(u8 **)(node + 4)) {
         position = D_87E1A434[i];
         object = *(u8 **)(*(u8 **)(node + 56) + 12);
-        if (**(s32 **)(object + 136) < *(s32 *)(*(u8 **)(state + 4) + 8584)) {
+        if (**(s32 **)(object + 136) < *(s32 *)(*(u8 **)(state + 4) + US_JP(8584, 8224))) {
             angle = (i % 2) ? -360.0f : 360.0f;
             duration = (i % 2) * 5 + 10;
             func_87F0B1A4(object, (f32 *)(node + 72), position[0], position[1], position[2], duration, 0x2000);
@@ -372,12 +372,12 @@ void func_87E0D75C(u8 *arg0) {
     *(s32 *)(arg0 + 0x3F8) = 0;
     index = ListSlots_FindSelectedRecord(arg0);
     if (index == -1) {
-        *(s8 *)(*(u8 **)(arg0 + 4) + 0x218D) = 0;
+        *(s8 *)(*(u8 **)(arg0 + 4) + US_JP(0x218D, 0x2025)) = 0;
         return;
     }
     data = *(u8 **)(arg0 + 4);
-    if (*(s32 *)(data + 0x2190 + index * 24) + *(s8 *)(data + 0x218D) > *(s32 *)(data + 0x2188)) {
-        *(s8 *)(data + 0x218D) = *(s32 *)(data + 0x2188) - *(s32 *)(data + 0x2190 + index * 24);
+    if (*(s32 *)(data + US_JP(0x2190, 0x2028) + index * 24) + *(s8 *)(data + US_JP(0x218D, 0x2025)) > *(s32 *)(data + US_JP(0x2188, 0x2020))) {
+        *(s8 *)(data + US_JP(0x218D, 0x2025)) = *(s32 *)(data + US_JP(0x2188, 0x2020)) - *(s32 *)(data + US_JP(0x2190, 0x2028) + index * 24);
     }
 }
 
@@ -585,7 +585,7 @@ void ListSlots_UpdateTransferAnimation(void) {
     if (*(s32 *)(((u8 *)D_87F119DC->unk_38) + 136) == 0) {
         selected = ListSlots_FindSelectedRecord(context);
         if (selected != -1) {
-            (*(s32 *)(*(u8 **)(context + 4) + selected * 24 + 8592))++;
+            (*(s32 *)(*(u8 **)(context + 4) + selected * 24 + US_JP(8592, 8232)))++;
             ListSlots_ResetEntryState(context, selected);
         }
         func_87F026E8(D_87F119D8, D_87F119DC);
@@ -621,16 +621,16 @@ void func_87E0DE34(void *arg0)
   if (selected == (-1))
   {
     slot = *((s8 *) (((u8 *) arg0) + 0x408));
-    entry = (((u8 *) (*((u8 **) (((u8 *) arg0) + 4)))) + 0x2190) + (slot * 24);
+    entry = (((u8 *) (*((u8 **) (((u8 *) arg0) + 4)))) + US_JP(0x2190, 0x2028)) + (slot * 24);
     other = entry;
     selected = slot;
   }
   else
   {
-    entry = (((u8 *) (*((u8 **) (((u8 *) arg0) + 4)))) + 0x2190) + (selected * 24);
+    entry = (((u8 *) (*((u8 **) (((u8 *) arg0) + 4)))) + US_JP(0x2190, 0x2028)) + (selected * 24);
     slot = *((s8 *) (((u8 *) arg0) + 0x408));
   }
-  other = (((u8 *) (*((u8 **) (((u8 *) arg0) + 4)))) + 0x2190) + (slot * 24);
+  other = (((u8 *) (*((u8 **) (((u8 *) arg0) + 4)))) + US_JP(0x2190, 0x2028)) + (slot * 24);
   t0 = (*((u8 **) (((u8 *) arg0) + 0x18))) + (slot * 0x18C);
   s2 = (*((u8 **) (((u8 *) arg0) + 0x18))) + (selected * 0x18C);
   obj = func_87E12070(((u8 *) arg0) + 0x3D8, (s32) ListSlots_UpdateTransferAnimation, 0);
@@ -663,7 +663,7 @@ s32 func_87E0E110(void *arg0) {
     s32 temp;
 
     sp20 = ((Fragment63_SubStruct *)((u8 *)arg0 + 0x28))[(s8)((u8 *)arg0)[0x408]].val;
-    if ((*(s8 *)(*(u8 **)((u8 *)arg0 + 4) + 0x218D) == *(s32 *)((u8 *)arg0 + 0x3F8)) && (*(s32 *)((u8 *)arg0 + 0x3DC) == 0)) {
+    if ((*(s8 *)(*(u8 **)((u8 *)arg0 + 4) + US_JP(0x218D, 0x2025)) == *(s32 *)((u8 *)arg0 + 0x3F8)) && (*(s32 *)((u8 *)arg0 + 0x3DC) == 0)) {
         sp24 = 1;
     } else {
         if ((((f32)Display_GetRefreshRate() / 60.0f) * 20.0f) >= 0.0f) {
@@ -674,8 +674,8 @@ s32 func_87E0E110(void *arg0) {
 
         if (temp + 1 < *(s32 *)((u8 *)arg0 + 0x3FC)) {
             if (*sp20 == 0) {
-                *(s8 *)(*(u8 **)((u8 *)arg0 + 4) + 0x218D) = *(s32 *)((u8 *)arg0 + 0x3F8);
-            } else if (*(s32 *)((u8 *)arg0 + 0x3F8) < *(s8 *)(*(u8 **)((u8 *)arg0 + 4) + 0x218D)) {
+                *(s8 *)(*(u8 **)((u8 *)arg0 + 4) + US_JP(0x218D, 0x2025)) = *(s32 *)((u8 *)arg0 + 0x3F8);
+            } else if (*(s32 *)((u8 *)arg0 + 0x3F8) < *(s8 *)(*(u8 **)((u8 *)arg0 + 4) + US_JP(0x218D, 0x2025))) {
                 func_87E0DE34(arg0);
                 *(s32 *)((u8 *)arg0 + 0x3FC) = 0;
                 (*sp20)--;
@@ -733,7 +733,7 @@ extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 
 // Sends one mark to every selected player whose score is below the target.
 void func_87E0E3EC(u8 *arg0) {
-    SlotRecord *record = (SlotRecord *)(*(u8 **)(arg0 + 4) + 0x2190);
+    SlotRecord *record = (SlotRecord *)(*(u8 **)(arg0 + 4) + US_JP(0x2190, 0x2028));
     u8 *entry;
     u8 *node;
     s32 i;
@@ -743,7 +743,7 @@ void func_87E0E3EC(u8 *arg0) {
     for (i = 0; i != 4; i++, record++) {
         if (record->marked) {
             entry = *(u8 **)(arg0 + 0x18) + i * 0x18C;
-            if (record->count < *(s32 *)(*(u8 **)(arg0 + 4) + 0x2188)) {
+            if (record->count < *(s32 *)(*(u8 **)(arg0 + 4) + US_JP(0x2188, 0x2020))) {
                 node = func_87E12070(arg0 + 0x3D8, (s32)func_87E0E32C, i);
                 if (node != NULL) {
                     *(u8 **)(node + 0x20) = arg0;

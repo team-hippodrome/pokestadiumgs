@@ -34,7 +34,7 @@ static s32 D_8330AC58;
 static f32 D_8330AC5C;
 static f32 D_8330AC60;
 static s32 D_8330AC64; // unreferenced
-static s32 D_8330AC68[0x19];
+static s32 D_8330AC68[US_JP(0x19, 0x18)];
 static f32 D_8330ACCC;
 static f32 D_8330ACD0;
 static f32 D_8330ACD4;
@@ -1125,14 +1125,14 @@ extern s32 Deck_Close(u8 *);
 extern u8 Move_GetBasePp(u8);
 
 void func_8330309C(s32 arg0) {
-    u8 buffer[30][0x58];
+    u8 buffer[30][US_JP(0x58, 0x54)];
     u8 *handle;
     s32 deckType;
     s32 slot;
     s32 count;
     s32 select;
 
-    select = D_83308E34[0x5D];
+    select = D_83308E34[US_JP(0x5D, 0x59)];
     count = 0;
     if (select == 0) {
         deckType = 0x20;
@@ -1149,8 +1149,8 @@ void func_8330309C(s32 arg0) {
         }
         Deck_Close(handle);
     }
-    buffer[D_83308E34[0x5E]][*(s32 *)((u8 *)&D_8330A2B0 + 0x50) + 2] = D_8330ABE0;
-    buffer[D_83308E34[0x5E]][*(s32 *)((u8 *)&D_8330A2B0 + 0x50) + 0x18] = Move_GetBasePp(D_8330ABE0);
+    buffer[D_83308E34[US_JP(0x5E, 0x5A)]][*(s32 *)((u8 *)&D_8330A2B0 + 0x50) + 2] = D_8330ABE0;
+    buffer[D_83308E34[US_JP(0x5E, 0x5A)]][*(s32 *)((u8 *)&D_8330A2B0 + 0x50) + 0x18] = Move_GetBasePp(D_8330ABE0);
 
     handle = Deck_Open(deckType, arg0, slot, 1);
     if (handle != 0) {
@@ -3897,7 +3897,7 @@ s32 func_83307C7C(s32 arg0) {
         }
         break;
     case 11:
-        func_8330309C(((s8 *)D_83308E34)[0x5C] - 1);
+        func_8330309C(((s8 *)D_83308E34)[US_JP(0x5C, 0x58)] - 1);
         S32(0) = 0xC;
         break;
     case 12:
@@ -3907,7 +3907,7 @@ s32 func_83307C7C(s32 arg0) {
         if (S32(0x58) < 0) {
             S32(0x58) -= 1;
         }
-        if (func_81A00074(D_8330A288, ((s8 *)D_83308E34)[0x5C] - 1) != 0) {
+        if (func_81A00074(D_8330A288, ((s8 *)D_83308E34)[US_JP(0x5C, 0x58)] - 1) != 0) {
             if (S32(0x58) > 0) {
                 S32(0) = 0xD;
                 S32(4) = 0xE;
@@ -4005,7 +4005,7 @@ s32 func_8330853C(s32 arg0, u8 *arg1) {
         *(u8 *)((u8 *)&D_8330AC68 + 4) = 1;
         D_83308E34 = &D_8330AC68;
     } else {
-        GbPak_EnablePullShutdown((*(s8 *)(D_83308E34 + 0x5C) - 1) & 0xFF);
+        GbPak_EnablePullShutdown((*(s8 *)(D_83308E34 + US_JP(0x5C, 0x58)) - 1) & 0xFF);
     }
     main_pool_push_state(0x4D525357);
     Gfx_InitDisplayListBuffers(0x20000, 0);
@@ -4020,7 +4020,7 @@ s32 func_8330853C(s32 arg0, u8 *arg1) {
     ResourceManager_LoadTextureFile(0x137);
     Font_Init(0x13, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
-    GbSave_LoadAllBuffers(*(s8 *)(D_83308E34 + 0x5C) - 1);
+    GbSave_LoadAllBuffers(*(s8 *)(D_83308E34 + US_JP(0x5C, 0x58)) - 1);
     func_83301C60();
     fragment3_main(&D_8330A288);
     StageContext_Activate(sp24);
@@ -4028,7 +4028,7 @@ s32 func_8330853C(s32 arg0, u8 *arg1) {
     StageLoader_RunFrames(2);
     StageContext_Deactivate();
     if (D_833090AC == 0) {
-        GbPak_DisablePullShutdown((*(s8 *)(D_83308E34 + 0x5C) - 1) & 0xFF);
+        GbPak_DisablePullShutdown((*(s8 *)(D_83308E34 + US_JP(0x5C, 0x58)) - 1) & 0xFF);
     }
     func_80047610();
     func_8004C398();

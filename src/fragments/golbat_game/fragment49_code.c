@@ -227,7 +227,7 @@ extern s32 func_87F0C930(s32);
 extern s32 func_87F0A098(void *, void *, s32, u32, u32, u32, u32);
 void func_861007D8(void) {
     s32 v0 = *(s32 *)&D_8610AD20;
-    if (*(u8 *)((u8 *)(u32)*(s32 *)((u8 *)(u32)v0) + 0x2180) == 4) {
+    if (*(u8 *)((u8 *)(u32)*(s32 *)((u8 *)(u32)v0) + US_JP(0x2180, 0x2018)) == 4) {
         func_87F0C930(v0 + 0x2C);
         return;
     }
@@ -326,7 +326,7 @@ extern void *func_87F0A3E8(void *);
 void func_86100A58(void) {
     func_86109394();
     if (func_87F0A3E8((void *)((u8 *)(u32)D_8610AD20 + 0x9704)) != NULL) {
-        if (*(u8 *)((u8 *)(u32)*(s32 *)((u8 *)(u32)D_8610AD20) + 0x2180) == 1) {
+        if (*(u8 *)((u8 *)(u32)*(s32 *)((u8 *)(u32)D_8610AD20) + US_JP(0x2180, 0x2018)) == 1) {
             func_861094BC(2);
         } else {
             GOLBAT_CTX_U32->mode = 6;
@@ -1303,7 +1303,7 @@ void func_8610362C(void) {
     *(f32 *)((u8 *)D_87F119DC + 0x10) *= scale;
     *(f32 *)((u8 *)D_87F119DC + 0x14) *= scale;
     *(f32 *)((u8 *)D_87F119DC + 0x14) += GOLBAT_CTX_U32->f97CC;
-    if (*(u8 *)(**(u8 ***)&D_8610AD20 + 0x2180) != 4 && (*(s32 *)((u8 *)D_87F119DC + 0xC) << 3) < 0) {
+    if (*(u8 *)(**(u8 ***)&D_8610AD20 + US_JP(0x2180, 0x2018)) != 4 && (*(s32 *)((u8 *)D_87F119DC + 0xC) << 3) < 0) {
         v = ret = func_8610320C();
     } else {
         v = ret = func_86102E8C(&(*(C8610 **)&D_8610AD20)->entries[*(u32 *)((u8 *)D_87F119DC + 0x20)]);
@@ -1672,7 +1672,7 @@ void func_86104CAC(void) {
             func_8003F210(model, 2);
             ModelAnim_SetFrame(model, (s16)(Math_NextLcg() % 10));
             *(u8 **)pool = record;
-            if ((*(u8 *)(*(u8 **)D_8610AD20 + 8578) & (1 << i)) != 0) {
+            if ((*(u8 *)(*(u8 **)D_8610AD20 + US_JP(8578, 8218)) & (1 << i)) != 0) {
                 *(u32 *)(record + 12) |= 0x10000000;
             } else {
                 *(u32 *)(*(u8 **)pool + 12) |= 0x20000000;
@@ -2675,7 +2675,7 @@ void func_86107A20(void) {
     s32 i;
 
     func_87F0C650((u8 *)D_8610AD20 + 0x2C);
-    if (*(u8 *)((u8 *)(u32)*(s32 *)((u8 *)D_8610AD20) + 0x2180) == 4) {
+    if (*(u8 *)((u8 *)(u32)*(s32 *)((u8 *)D_8610AD20) + US_JP(0x2180, 0x2018)) == 4) {
         func_87F0C694((u8 *)D_8610AD20 + 0x2C, 0x14);
     }
     GOLBAT_CTX->mode = 0;
@@ -2722,7 +2722,7 @@ void func_86107A20(void) {
     }
     func_87F024F4((u8 *)D_8610AD20 + 0x8C40, (u8 *)D_8610AD20 + 0x8C54, 1);
     func_87F029B8((u8 *)D_8610AD20 + 0x8FD8,
-                  *(u8 *)((u8 *)(u32)*(s32 *)((u8 *)D_8610AD20) + 0x2182));
+                  *(u8 *)((u8 *)(u32)*(s32 *)((u8 *)D_8610AD20) + US_JP(0x2182, 0x201A)));
     func_87F0D48C((u8 *)D_8610AD20 + 4, (void *)*(s32 *)((u8 *)D_8610AD20), D_87F119C0);
     func_87F02CB0((u8 *)D_8610AD20 + 0x8FF8, 0x80);
     func_87F034F0(&D_8610ACF0, (u8 *)D_8610AD20 + 0x9018, 0x20);
@@ -2732,11 +2732,11 @@ void func_86107A20(void) {
     fragment64_main(0x19);
     for (i = 0; i < 4; i++) {
         *(s32 *)((u8 *)D_8610AD20 + i * 4 + 0x96F4) =
-            (*(u8 *)((u8 *)(u32)*(s32 *)((u8 *)D_8610AD20) + 0x2182) & (1 << i) ? 6 : 2) + i;
+            (*(u8 *)((u8 *)(u32)*(s32 *)((u8 *)D_8610AD20) + US_JP(0x2182, 0x201A)) & (1 << i) ? 6 : 2) + i;
     }
     *(s32 *)((u32)(u8 *)D_8610AD20 + 0x97E0) = 0;
     func_8610880C();
-    if (*(u8 *)((u8 *)(u32)*(s32 *)((u8 *)D_8610AD20) + 0x2180) == 4) {
+    if (*(u8 *)((u8 *)(u32)*(s32 *)((u8 *)D_8610AD20) + US_JP(0x2180, 0x2018)) == 4) {
         func_86105008();
         func_86104CAC();
         GOLBAT_CTX->mode = 3;
@@ -2780,7 +2780,7 @@ void func_86108018(void) {
     f32 scale;
     f32 xa, ya;
     f32 bx, by;
-    if (*(u8 *)((u8 *)*(void **)((u8 *)D_8610AD20 + 0) + 0x2180) != 4) {
+    if (*(u8 *)((u8 *)*(void **)((u8 *)D_8610AD20 + 0) + US_JP(0x2180, 0x2018)) != 4) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         p = (u16 *)ResourceManager_GetTexture(434, GOLBAT_CTX->unk_96F4);
         Texture_LoadBlock(p);
@@ -3282,13 +3282,13 @@ s32 fragment49_main(s32 arg0, s32 arg1) {
     D_8610AD20 = (s32)D_8610AD28;
     *(s32 *)D_8610AD20 = arg1;
 
-    if (*(u8 *)(*(s32 *)D_8610AD20 + 0x2182) == 15) {
+    if (*(u8 *)(*(s32 *)D_8610AD20 + US_JP(0x2182, 0x201A)) == 15) {
         GOLBAT_CTX->s97E4 = 1;
     } else {
-        GOLBAT_CTX->s97E4 = *(s8 *)(*(s32 *)D_8610AD20 + 0x2181);
+        GOLBAT_CTX->s97E4 = *(s8 *)(*(s32 *)D_8610AD20 + US_JP(0x2181, 0x2019));
     }
 
-    if (*(u8 *)(*(s32 *)D_8610AD20 + 0x2180) == 4) {
+    if (*(u8 *)(*(s32 *)D_8610AD20 + US_JP(0x2180, 0x2018)) == 4) {
         Audio_HandleEngineCommand(0xFFF);
     }
 

@@ -1036,9 +1036,9 @@ void func_8820B124(void) {
         func_88000488((s32 *)((u8 *)D_88234700 + 0x84), 0);
         func_880006E0(&D_88005FA0);
         if (record[0] == 0xFC) {
-            Font_DrawAlignedText(0xE6, 0x14F, 2, Text_GetString(0x20, 0x18));
+            Font_DrawAlignedText(US_JP(0xE6, 0x11A), 0x14F, 2, Text_GetString(0x20, 0x18));
         } else {
-            Font_PrintfAligned(0xE6, 0x14F, 2, "%d", *(u16 *)(record + 0x28));
+            Font_PrintfAligned(US_JP(0xE6, 0x11A), 0x14F, 2, "%d", *(u16 *)(record + 0x28));
         }
         Font_SetActive(4, 2);
         Font_DrawString((u8 *)D_8800687C, 0xAE, 0x153, (const char *)Text_GetString(0x20, 0x13), 1);

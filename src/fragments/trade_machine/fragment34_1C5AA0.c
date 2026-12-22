@@ -555,7 +555,7 @@ void func_88509A38(void) {
         }
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, 255, 255, 255, ball->unk_0E);
-        gDPLoadTextureBlock(D_800D0510++, &D_8850D6D8 + i * 0xA960 + 8, G_IM_FMT_RGBA, G_IM_SIZ_16b, 40, 40, 0,
+        gDPLoadTextureBlock(D_800D0510++, &D_8850D6D8 + i * US_JP(0xA960, 0xA258) + 8, G_IM_FMT_RGBA, G_IM_SIZ_16b, 40, 40, 0,
                             G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
         if (ball->unk_00 == 1) {
             for (j = 0; j < k; j++) {
@@ -607,7 +607,7 @@ void func_88509EC8(void) {
     func_8850A0A0(0, 0, 0x280, 0x1E0);
     D_880068B8 = 1;
     if (D_885230F0.view != 0) {
-        Icon_LoadForPokemon((s32)(D_885230F0.species * 0xA960 + 8 + &D_8850D6D8), 0, (s32)D_885230F0.pokemon);
+        Icon_LoadForPokemon((s32)(D_885230F0.species * US_JP(0xA960, 0xA258) + 8 + &D_8850D6D8), 0, (s32)D_885230F0.pokemon);
     }
 }
 
@@ -640,10 +640,10 @@ void func_88509F68(s16 arg0) {
             *p = 0xFC;
         }
     }
-    rec = &D_8850D6D8 + arg0 * 0xA960;
+    rec = &D_8850D6D8 + arg0 * US_JP(0xA960, 0xA258);
     D_885230F0.view = LabPC_OpenEvolutionView(0, D_885230F0.pokemon, *(s8 *)rec, 0, func_88509E74, func_88509F40, func_88509EC8, 0);
     D_880068B4 = 0;
-    rec[0xA958] = *D_885230F0.pokemon;
+    rec[US_JP(0xA958, 0xA250)] = *D_885230F0.pokemon;
 }
 
 void func_8850A0A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {

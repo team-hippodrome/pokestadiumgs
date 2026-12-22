@@ -77,7 +77,7 @@ u8 func_8006378C(u8 arg0) { return arg0 == 0 ? 1 : D_80097FEF[arg0 * 3]; }
  * Pokedex number (Chikorita 1, Pikachu 22, Bulbasaur 226, Mew 250). Used as the sort key for Pokedex-order listings.
  * Called by func_8821C820 (//@src/fragments/lab_pc/fragment31_18F6D0.c), func_88306D00
  * (//@src/fragments/pokedex/fragment32_1B8010.c). Address taken by func_8130A88C
- * (//@src/fragments/team_entry/fragment14_1025F0.c:140).
+ * (//@src/fragments/team_entry/fragment14_FF070.c).
  * Checked against pret pokecrystal: decoding the 22-byte records at D_8009830A for all 251 species, byte 0 equals the
  * species' rank in pret data/pokemon/dex_order_new.asm for every species.
  */

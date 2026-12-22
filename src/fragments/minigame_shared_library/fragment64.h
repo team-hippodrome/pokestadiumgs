@@ -129,7 +129,7 @@ typedef struct {
     u8 fourth;
 } Func87F08E7C_Record;
 
-typedef struct { u8 bytes[0x6C0]; } Fragment64ModelSpan;
+typedef struct { u8 bytes[US_JP(0x6C0, 0x678)]; } Fragment64ModelSpan;
 
 typedef struct { u16 enabled:1; u16 other:15; } Fragment64CounterState;
 
@@ -190,7 +190,7 @@ typedef struct TargetGraphNode TargetGraphNode;
 typedef s32 (*TargetGraphCallback)(s32, TargetGraphNode *);
 
 typedef struct {
-    u8 *entries[0x1B0];
+    u8 *entries[US_JP(0x1B0, 0x19E)];
 } func_87F0AD98Row;
 
 typedef union SlotPanelColor {
@@ -302,7 +302,7 @@ typedef struct State {
 } State;
 
 typedef struct unk_func_87F0E660_00 {
-    u8 unk_00[0x5C];
+    u8 unk_00[US_JP(0x5C, 0x58)];
 } unk_func_87F0E660_00;
 
 typedef struct unk_func_87F0E660_678 {
@@ -318,13 +318,13 @@ typedef struct unk_func_87F0E660 {
 typedef struct {
     void *unk_00[12];
     struct {
-        u8 unk_00[0x5C];
+        u8 unk_00[US_JP(0x5C, 0x58)];
     } unk_30[18];
     u8 unk_6A8[0x18];
 } Elem;
 
 typedef struct unk_func_87F0EE0C {
-    u8 unk_000[1704];
+    u8 unk_000[US_JP(1704, 1632)];
     u8 unk_6A8[16];
     u8 unk_6B8_7 : 1;
     u8 unk_6B8_6 : 1;
@@ -333,7 +333,7 @@ typedef struct unk_func_87F0EE0C {
 } unk_func_87F0EE0C;
 
 typedef struct unk_func_87F0EFA0 {
-    /* 0x000 */ u8 unk_000[18][0x5C];
+    /* 0x000 */ u8 unk_000[18][US_JP(0x5C, 0x58)];
     /* 0x678 */ u8 unk_678[0x40];
     /* 0x6B8 */ u32 unk_6B8_7 : 1;
                 u32 unk_6B8_6 : 1;
@@ -344,7 +344,7 @@ typedef struct unk_func_87F0EFA0 {
 typedef struct unk_func_87F0F2B8_Item {
     /* 0x00 */ u8 unk_00[0x30];
     /* 0x30 */ s8 unk_30;
-    /* 0x31 */ u8 unk_31[0x2B];
+    /* 0x31 */ u8 unk_31[US_JP(0x2B, 0x27)];
 } unk_func_87F0F2B8_Item; // size = 0x5C
 
 typedef struct unk_func_87F0F2B8 {
@@ -355,7 +355,7 @@ typedef struct unk_func_87F0F2B8 {
 } unk_func_87F0F2B8; // size = 0x6C0
 
 typedef struct {
-    u8 pad_0000[0x2184]; s32 unk_2184; u8 pad_2188[0x1E]; u16 unk_21A6;
+    u8 pad_0000[US_JP(0x2184, 0x201C)]; s32 unk_2184; u8 pad_2188[0x1E]; u16 unk_21A6;
     u8 pad_21A8[0x16]; u16 unk_21BE; u8 pad_21C0[0x16]; u16 unk_21D6;
     u8 pad_21D8[0x16]; u16 unk_21EE;
 } State_87F0F480;

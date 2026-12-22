@@ -33,6 +33,7 @@ void func_87E07BD0(void) {
 extern void Save_EnsureBankLoaded(s32);
 extern void Save_CommitTypedRecord(s32, s32);
 extern void Save_FlushBank(s32);
+#ifndef VERSION_JP
 void func_87E07C20(s32 arg0) {
     u16 sp18[4];
 
@@ -45,20 +46,26 @@ void func_87E07C20(s32 arg0) {
     Save_FlushBank(3);
     main_pool_pop_state(0x4D475346);
 }
+#endif
 
+#ifndef VERSION_JP
 void func_87E07C90(void) {
     func_87E07C20(2);
 }
+#endif
 
+#ifndef VERSION_JP
 void func_87E07CB0(void) {
     func_87E07C20(1);
 }
+#endif
 
 /* mkdraft:func_87E07CD0 begin */
 extern void func_800279C4(s32);
 
 
 
+#ifndef VERSION_JP
 void func_87E07CD0(void) {
     u32 value;
     u32 var_v1;
@@ -94,6 +101,7 @@ void func_87E07CD0(void) {
         }
     }
 }
+#endif
 /* mkdraft:func_87E07CD0 end */
 
 /* mkdraft:func_87E07DD0 begin */
@@ -105,7 +113,7 @@ s32 func_87E07DD0(s32 arg0) {
 
     ret = -1;
     for (i = 0; i != 4; i++) {
-        if ((u32)*(u16 *)((u8 *)arg0 + 0x21A6 + i * 24) >> 15) {
+        if ((u32)*(u16 *)((u8 *)arg0 + US_JP(0x21A6, 0x203E) + i * 24) >> 15) {
             ret = i;
             break;
         }
@@ -118,7 +126,7 @@ s32 func_87E07E08(void *arg0) {
     s32 count = 0;
     s32 offset;
     for (offset = 0; offset < 0x60; offset += 0x18) {
-        count += (u32)*(u16 *)((u8 *)arg0 + 0x21A6 + offset) >> 15;
+        count += (u32)*(u16 *)((u8 *)arg0 + US_JP(0x21A6, 0x203E) + offset) >> 15;
     }
     return count;
 }
@@ -130,11 +138,11 @@ s32 func_87E07E38(s32 arg0) {
     s32 i;
 
     for (i = 0; i != 4; i++) {
-        if ((u32)*(u16 *)((u8 *)arg0 + 0x21A6 + i * 0x18) >> 15) {
-            switch (*(s8 *)((u8 *)arg0 + 0x218E)) {
+        if ((u32)*(u16 *)((u8 *)arg0 + US_JP(0x21A6, 0x203E) + i * 0x18) >> 15) {
+            switch (*(s8 *)((u8 *)arg0 + US_JP(0x218E, 0x2026))) {
                 case 1:
                 case 2:
-                    if (!(((u32)*(s32 *)((u8 *)arg0 + 0x21A4 + i * 0x18) << 17) >> 31)) {
+                    if (!(((u32)*(s32 *)((u8 *)arg0 + US_JP(0x21A4, 0x203C) + i * 0x18) << 17) >> 31)) {
                         found = 1;
                     }
                     break;
@@ -142,7 +150,7 @@ s32 func_87E07E38(s32 arg0) {
                     found = 1;
                     break;
             }
-            if (found && *(s32 *)((u8 *)arg0 + 0x2190 + i * 0x18) + *(s8 *)((u8 *)arg0 + 0x218D) >= *(s32 *)((u8 *)arg0 + 0x2188)) {
+            if (found && *(s32 *)((u8 *)arg0 + US_JP(0x2190, 0x2028) + i * 0x18) + *(s8 *)((u8 *)arg0 + US_JP(0x218D, 0x2025)) >= *(s32 *)((u8 *)arg0 + US_JP(0x2188, 0x2020))) {
                 ret = i;
                 break;
             }
@@ -158,7 +166,7 @@ s32 func_87E07ED8(s32 arg0) {
 
     ret = -1;
     for (i = 0; i != 4; i++) {
-        if (*(s32 *)((u8 *)arg0 + i * 0x18 + 0x2190) >= *(s32 *)((u8 *)arg0 + 0x2188)) {
+        if (*(s32 *)((u8 *)arg0 + i * 0x18 + US_JP(0x2190, 0x2028)) >= *(s32 *)((u8 *)arg0 + US_JP(0x2188, 0x2020))) {
             ret = i;
             break;
         }
@@ -185,8 +193,8 @@ s32 func_87E07F4C(void *arg0) {
     s32 value;
     u8 *node;
 
-    next = *(s32 *)((u8 *)arg0 + 0x21A8);
-    value = *(s32 *)((u8 *)arg0 + 0x2190);
+    next = *(s32 *)((u8 *)arg0 + US_JP(0x21A8, 0x2040));
+    value = *(s32 *)((u8 *)arg0 + US_JP(0x2190, 0x2028));
     node = arg0;
     // FAKE: diff score 120 without this store. uopt copy-propagates `node = arg0`
     // away, folding the 0x21C0/0x21D8 loads back onto a0. Clearing arg0 after the copy
@@ -198,11 +206,11 @@ s32 func_87E07F4C(void *arg0) {
     if (value < next) {
         value = next;
     }
-    next = *(s32 *)((u8 *)node + 0x21C0);
+    next = *(s32 *)((u8 *)node + US_JP(0x21C0, 0x2058));
     if (value < next) {
         value = next;
     }
-    next = *(s32 *)((u8 *)node + 0x21D8);
+    next = *(s32 *)((u8 *)node + US_JP(0x21D8, 0x2070));
     if (value < next) {
         value = next;
     }
@@ -225,7 +233,7 @@ void func_87E07F98(void *arg0) {
     s32 i;
 
     value = func_87E07F4C(arg0);
-    ptr = (Record *)((u8 *)arg0 + 0x2190);
+    ptr = (Record *)((u8 *)arg0 + US_JP(0x2190, 0x2028));
     for (i = 0; i < 4; i++, ptr++) {
         if (ptr->id > 0 && value == ptr->id) {
             ptr->tested = 1;
@@ -249,7 +257,7 @@ s32 func_87E0808C(void *arg0) {
     s32 i;
 
     func_87E07F98(arg0);
-    ptr = (Record *)((u8 *)arg0 + 0x2190);
+    ptr = (Record *)((u8 *)arg0 + US_JP(0x2190, 0x2028));
     for (i = 0; i < 4; i++, ptr++) {
         if (ptr->tested && ptr->marked) {
             result = 1;
@@ -283,7 +291,7 @@ void func_87E08168(void *arg0) {
         u8 flags;
         u8 tail;
     } Record;
-    Record *ptr = (Record *)((u8 *)arg0 + 0x2190);
+    Record *ptr = (Record *)((u8 *)arg0 + US_JP(0x2190, 0x2028));
     s32 i;
 
     for (i = 0; i < 4; i++, ptr++) {
@@ -299,25 +307,25 @@ void func_87E081A0(void *arg0) {
     u8 *ptr;
     s32 value;
     s32 i;
-    ptr = (u8 *)arg0 + 0x2190;
+    ptr = (u8 *)arg0 + US_JP(0x2190, 0x2028);
     for (i = 0; i < 4; i++) {
-        switch (*(s8 *)((u8 *)arg0 + 0x218E)) {
+        switch (*(s8 *)((u8 *)arg0 + US_JP(0x218E, 0x2026))) {
         case 1:
         case 2:
             if ((*(s32 *)(ptr + 0x14) << 17) >> 31) {
                 value = *(s32 *)ptr;
             } else {
-                value = *(s8 *)((u8 *)arg0 + 0x218D) + *(s32 *)ptr;
+                value = *(s8 *)((u8 *)arg0 + US_JP(0x218D, 0x2025)) + *(s32 *)ptr;
             }
             break;
         case 0:
-            value = *(s8 *)((u8 *)arg0 + 0x218D) + *(s32 *)ptr;
+            value = *(s8 *)((u8 *)arg0 + US_JP(0x218D, 0x2025)) + *(s32 *)ptr;
             break;
         default:
-            value = *(s8 *)((u8 *)arg0 + 0x218D) + *(s32 *)ptr;
+            value = *(s8 *)((u8 *)arg0 + US_JP(0x218D, 0x2025)) + *(s32 *)ptr;
             break;
         }
-        if (value >= *(s32 *)((u8 *)arg0 + 0x2188)) ((F87E081A0Record *)ptr)->flag = 1;
+        if (value >= *(s32 *)((u8 *)arg0 + US_JP(0x2188, 0x2020))) ((F87E081A0Record *)ptr)->flag = 1;
         else ((F87E081A0Record *)ptr)->flag = 0;
         ptr += 0x18;
     }
@@ -328,7 +336,7 @@ void func_87E082E4(F63_088E0_Owner *arg0, s32 arg1) {
     arg0->unk_00 = arg1;
     if (arg1 != 1) {
         if ((arg1 == 2) || (arg1 == 3)) {
-            func_87E080F8((s32)arg0->data + 0x2188);
+            func_87E080F8((s32)arg0->data + US_JP(0x2188, 0x2020));
             arg0->data->unk_2188.unk_68 = 0;
             func_87E01628();
             main_pool_pop_state(0x4D47434D);
@@ -374,8 +382,8 @@ s32 func_87E083CC(void *arg0, s32 arg1)
   s32 active;
   result = 0;
   p = ((u8 *) (*((void **) (((u8 *) arg0) + 0x20)))) + (arg1 * 0x18);
-  ptr = p + 0x2190;
-  rec = ((u8 *) (*((void **) (((u8 *) arg0) + 0x20)))) + ((18 * arg1) * 96);
+  ptr = p + US_JP(0x2190, 0x2028);
+  rec = ((u8 *) (*((void **) (((u8 *) arg0) + 0x20)))) + ((18 * arg1) * US_JP(96, 92));
   ctx = rec + 0x30;
   state = ((u8 *) arg0) + 0x644;
   for (i = 0; i < 18; i++)
@@ -385,7 +393,7 @@ s32 func_87E083CC(void *arg0, s32 arg1)
     {
       if (rec[0x50] < 0xC8)
       {
-        if ((*((s32 *) (((u8 *) (*((void **) (((u8 *) arg0) + 0x20)))) + 0x2188))) >= 7)
+        if ((*((s32 *) (((u8 *) (*((void **) (((u8 *) arg0) + 0x20)))) + US_JP(0x2188, 0x2020)))) >= 7)
         {
           rec[0x50]++;
           result = 1;
@@ -395,7 +403,7 @@ s32 func_87E083CC(void *arg0, s32 arg1)
       }
       else
       {
-        if (((func_87E016D8(*((void **) (((u8 *) arg0) + 0x20))) == 1) && ((*((s8 *) (((u8 *) (*((void **) (((u8 *) arg0) + 0x20)))) + 0x2181))) == 3)) && ((*((s32 *) (((u8 *) (*((void **) (((u8 *) arg0) + 0x20)))) + 0x2188))) == 9))
+        if (((func_87E016D8(*((void **) (((u8 *) arg0) + 0x20))) == 1) && ((*((s8 *) (((u8 *) (*((void **) (((u8 *) arg0) + 0x20)))) + US_JP(0x2181, 0x2019)))) == 3)) && ((*((s32 *) (((u8 *) (*((void **) (((u8 *) arg0) + 0x20)))) + US_JP(0x2188, 0x2020)))) == 9))
         {
 if (rec[0x50] < 0xFF) { rec[0x50]++; result = 1; changed = 1; } goto after;
         }
@@ -408,8 +416,8 @@ if (rec[0x50] < 0xFF) { rec[0x50]++; result = 1; changed = 1; } goto after;
     ;
     func_87E155E8(state, arg1, i, ctx, changed, (ptr[4] - 1) >= 0);
     ptr++;
-    rec += 0x5C;
-    ctx += 0x5C;
+    rec += US_JP(0x5C, 0x58);
+    ctx += US_JP(0x5C, 0x58);
   }
 
   return result;
@@ -477,7 +485,7 @@ void func_87E085CC(F63_088E0_Owner *arg0, s32 arg1) {
 
 void func_87E087B0(void *arg0) {
     main_pool_push_state(0x434D5456);
-    func_87E0ADA8((u8 *)arg0 + 0x24, 0, (s32 *)(*(s32 *)((u8 *)arg0 + 0x20) + 0x2188), 9, 5);
+    func_87E0ADA8((u8 *)arg0 + 0x24, 0, (s32 *)(*(s32 *)((u8 *)arg0 + 0x20) + US_JP(0x2188, 0x2020)), 9, 5);
     *(s32 *)((u8 *)arg0 + 4) = 0;
     func_87E0AC8C((u8 *)arg0 + 0x24);
 }
@@ -817,15 +825,15 @@ void func_87E08EF0(void *arg0) {
                 func_87E0C590((u8 *)arg0 + 0x60, *(s8 *)((u8 *)arg0 + 0x7BC));
                 func_87E08D70(arg0);
                 func_87E081A0(*(s32 *)((u8 *)arg0 + 0x20));
-                switch (*(s8 *)((u8 *)*(u8 **)((u8 *)arg0 + 0x20) + 0x218E)) {
+                switch (*(s8 *)((u8 *)*(u8 **)((u8 *)arg0 + 0x20) + US_JP(0x218E, 0x2026))) {
                 case 0:
-                    func_87E10EA8(*(s8 *)((u8 *)*(u8 **)((u8 *)arg0 + 0x20) + 0x218D) + 0x10);
+                    func_87E10EA8(*(s8 *)((u8 *)*(u8 **)((u8 *)arg0 + 0x20) + US_JP(0x218D, 0x2025)) + 0x10);
                     break;
                 case 1:
-                    func_87E10EA8(*(s8 *)((u8 *)*(u8 **)((u8 *)arg0 + 0x20) + 0x218D) + 0x13);
+                    func_87E10EA8(*(s8 *)((u8 *)*(u8 **)((u8 *)arg0 + 0x20) + US_JP(0x218D, 0x2025)) + 0x13);
                     break;
                 case 2:
-                    func_87E10EA8(*(s8 *)((u8 *)*(u8 **)((u8 *)arg0 + 0x20) + 0x218D) + 0x16);
+                    func_87E10EA8(*(s8 *)((u8 *)*(u8 **)((u8 *)arg0 + 0x20) + US_JP(0x218D, 0x2025)) + 0x16);
                     break;
                 }
                 func_87E10F2C(2);
@@ -845,7 +853,7 @@ void func_87E08EF0(void *arg0) {
                 for (row = 0; row < 4; row++) {
                     // Bit 13 of the flag word at entry+0x1C (entries start at 0x2188,
                     // stride 0x18); func_87E07E38 tests bit 14 of the same word.
-                    if (((u32)*(s32 *)(*(u8 **)((u8 *)arg0 + 0x20) + 0x21A4 + row * 24) << 18) >> 31) {
+                    if (((u32)*(s32 *)(*(u8 **)((u8 *)arg0 + 0x20) + US_JP(0x21A4, 0x203C) + row * 24) << 18) >> 31) {
                         func_87E12AA0((u8 *)arg0 + 0x628, row, func_87E0F144((u8 *)arg0 + 0x8C, row));
                     }
                 }
@@ -1196,7 +1204,7 @@ void func_87E09F20(u8 *arg0) {
         variation = *(s32 *)(arg0 + 20);
         switch (variation) {
         default:
-            param = *(s32 *)(*(u8 **)(arg0 + 32) + 8584);
+            param = *(s32 *)(*(u8 **)(arg0 + 32) + US_JP(8584, 8224));
             break;
         case 1: case 3: case 4:
             param = 0;
@@ -1237,7 +1245,9 @@ void func_87E09F20(u8 *arg0) {
                 func_800279C4(0xCF02);
             }
         }
+#ifndef VERSION_JP
         func_87E07CD0();
+#endif
     }
 }
 extern void func_87F0F3E4(s32);
@@ -1259,7 +1269,7 @@ void func_87E0A1B8(s32 arg0) {
     if (*(s32 *)((u8 *)(u32)arg0 + 0x7B8) == 0x1E) {
         func_87F0F3E4(*(s32 *)((u8 *)(u32)arg0 + 0x20));
         if (((*(u32 *)((u8 *)(u32)*(s32 *)((u8 *)(u32)arg0 + 0x20) +
-                       (sp2C * 0x6C0) + 0x6B8)) >> 31) != 0) {
+                       (sp2C * US_JP(0x6C0, 0x678)) + US_JP(0x6B8, 0x670))) >> 31) != 0) {
             func_87E10EA8(0x30);
             func_87E10F2C(0);
         }
@@ -1307,7 +1317,7 @@ void func_87E0A2D4(void *arg0) {
     }
     if ((u32)threshold < *(u32 *)((u8 *)arg0 + 1976)) {
         //!bug: func_87E07ED8 can return -1; the shift count is not checked.
-        if (*(u8 *)(*(u8 **)((u8 *)arg0 + 32) + 8578) &
+        if (*(u8 *)(*(u8 **)((u8 *)arg0 + 32) + US_JP(8578, 8218)) &
             (1 << func_87E07ED8(*(s32 *)((u8 *)arg0 + 32)))) {
             if ((f32)Display_GetRefreshRate() * 2.5f >= 0.0f) {
                 threshold = (s32)((f32)Display_GetRefreshRate() * 2.5f + 0.5f);

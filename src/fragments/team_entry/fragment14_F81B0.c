@@ -34,7 +34,7 @@ s32 func_81300064(s32 arg0) {
 // Requests phase arg1; Fragment14_EnterSelectionState runs at the start of the next update.
 void func_813000BC(void *arg0, s32 arg1) {
     typedef struct {
-        u8 pad_0[0x1A141];
+        u8 pad_0[US_JP(0x1A141, 0x1A051)];
         s8 flag;
         u8 pad_1[0x2A];
         s32 value;
@@ -55,21 +55,21 @@ s32 func_813000E4(void *arg0) {
     s8 temp_a1;
     void *temp_v0;
 
-    temp_v0 = (*(void **)((u8 *)(arg0) + (0x1A148)));
+    temp_v0 = (*(void **)((u8 *)(arg0) + (US_JP(0x1A148, 0x1A058))));
     var_v1 = 0;
-    temp_a1 = (*(s8 *)((u8 *)(temp_v0) + (0x900)));
+    temp_a1 = (*(s8 *)((u8 *)(temp_v0) + (US_JP(0x900, 0x8A0))));
     if ((temp_a1 >= 0) && (temp_a1 < 4)) {
         var_v1 = 1;
     }
-    temp_a0 = (*(s8 *)((u8 *)(temp_v0) + (0x901)));
+    temp_a0 = (*(s8 *)((u8 *)(temp_v0) + (US_JP(0x901, 0x8A1))));
     if ((temp_a0 >= 0) && (temp_a0 < 4)) {
         var_v1 += 1;
     }
-    temp_a0_2 = (*(s8 *)((u8 *)(temp_v0) + (0x902)));
+    temp_a0_2 = (*(s8 *)((u8 *)(temp_v0) + (US_JP(0x902, 0x8A2))));
     if ((temp_a0_2 >= 0) && (temp_a0_2 < 4)) {
         var_v1 += 1;
     }
-    temp_a0_3 = (*(s8 *)((u8 *)(temp_v0) + (0x903)));
+    temp_a0_3 = (*(s8 *)((u8 *)(temp_v0) + (US_JP(0x903, 0x8A3))));
     if ((temp_a0_3 >= 0) && (temp_a0_3 < 4)) {
         var_v1 += 1;
     }
@@ -84,19 +84,19 @@ void Fragment14_UpdateTitleText(void *arg0, s32 arg1) {
     if (arg1 != 0) {
         text = Text_GetString(0xF, 0x5D);
     } else {
-        if ((*(u16 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x950) & 0xFF00) == 0x200) {
-            arg1 = *(s16 *)(*(u8 **)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x940) +
+        if ((*(u16 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + US_JP(0x2148, 0x2058)) + US_JP(0x950, 0x8F0)) & 0xFF00) == 0x200) {
+            arg1 = *(s16 *)(*(u8 **)(*(u8 **)(((u8 *)arg0 + 0x18000) + US_JP(0x2148, 0x2058)) + US_JP(0x940, 0x8E0)) +
                            0x3E);
             if (arg1 >= 0) {
                 text = Text_GetString(0xF, arg1);
             } else {
-                text = (char *)(*(u8 **)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x940));
+                text = (char *)(*(u8 **)(*(u8 **)(((u8 *)arg0 + 0x18000) + US_JP(0x2148, 0x2058)) + US_JP(0x940, 0x8E0)));
             }
         } else {
             text = Text_GetString(0xF, 0x2B);
         }
     }
-    if (text != *(char **)(((u8 *)arg0 + 0x18000) + 0x2164)) {
+    if (text != *(char **)(((u8 *)arg0 + 0x18000) + US_JP(0x2164, 0x2074))) {
         func_81700B8C(1, text);
         func_81700CDC(1);
         ((Fragment14SetupState *)arg0)->title = text;
@@ -127,7 +127,7 @@ s32 func_813002D0(void *arg0) {
     s32 result;
 
     state = (Fragment14SetupState *)arg0;
-    value = *(s8 *)(state->data + state->slot + 0x900);
+    value = *(s8 *)(state->data + state->slot + US_JP(0x900, 0x8A0));
     if ((value < 4) && (value >= 0)) {
         result = value;
     } else {
@@ -138,7 +138,7 @@ s32 func_813002D0(void *arg0) {
 /* mkdraft:func_813002D0 end */
 
 // The next slot from arg1 in direction arg2 that takes part (unk_900 >= -1), or one past either end.
-s32 func_81300314(void *arg0, s32 arg1, s32 arg2) { u8 *base = (u8 *)arg0 + 0x18000; do { arg1 += arg2; if (arg1 < 0 || arg1 >= 4) break; if (*(s8 *)(*(u8 **)(base + 0x2148) + arg1 + 0x900) >= -1) break; } while (1); return arg1; }
+s32 func_81300314(void *arg0, s32 arg1, s32 arg2) { u8 *base = (u8 *)arg0 + 0x18000; do { arg1 += arg2; if (arg1 < 0 || arg1 >= 4) break; if (*(s8 *)(*(u8 **)(base + US_JP(0x2148, 0x2058)) + arg1 + US_JP(0x900, 0x8A0)) >= -1) break; } while (1); return arg1; }
 
 extern void GbPak_DisablePullShutdown(s32);
 
@@ -173,7 +173,7 @@ void Fragment14_ConfigureControllerSelection(void *arg0, s32 arg1, s32 arg2, s32
     }
     func_81300244((s32)arg0, arg2, arg1);
     func_81307DC0((u8 *)arg0 + 0xDA8, (s32)arg0, arg1, arg2,
-                  *(void **)((u8 *)arg0 + 0x1A14C));
+                  *(void **)((u8 *)arg0 + US_JP(0x1A14C, 0x1A05C)));
     id = 0;
     name[0] = D_81312180;
     if (arg2 < 4 && arg2 >= 0) {
@@ -181,25 +181,25 @@ void Fragment14_ConfigureControllerSelection(void *arg0, s32 arg1, s32 arg2, s32
         HAL_Strcpy((s8 *)name, (s8 *)info + 2);
         id = *(u16 *)info;
         if (func_81300064(arg2) != 0) {
-            ((Fragment14SetupState *)arg0)->data[0x955] |= 1 << ((Fragment14SetupState *)arg0)->slot;
+            ((Fragment14SetupState *)arg0)->data[US_JP(0x955, 0x8F5)] |= 1 << ((Fragment14SetupState *)arg0)->slot;
         } else {
-            ((Fragment14SetupState *)arg0)->data[0x955] &= ~(1 << ((Fragment14SetupState *)arg0)->slot);
+            ((Fragment14SetupState *)arg0)->data[US_JP(0x955, 0x8F5)] &= ~(1 << ((Fragment14SetupState *)arg0)->slot);
         }
     }
     if (arg3 != 0) {
         arg2 = 0;
     } else {
         arg2 = (s32)(((Fragment14SetupState *)arg0)->data +
-                     ((Fragment14SetupState *)arg0)->slot * 0x240);
+                     ((Fragment14SetupState *)arg0)->slot * US_JP(0x240, 0x228));
     }
-    func_81302EE4((u8 *)arg0 + 0x15370, arg0, name, id, (void *)arg2, (u8 *)arg0 + 0x1A144);
+    func_81302EE4((u8 *)arg0 + US_JP(0x15370, 0x152B0), arg0, name, id, (void *)arg2, (u8 *)arg0 + US_JP(0x1A144, 0x1A054));
     func_8130A460((u8 *)arg0 + 0xDA8, arg4, arg6, func_81609530(3));
     if (arg3 != 0) {
         arg2 = func_81302290(arg0);
     } else {
         arg2 = -1;
     }
-    func_81304178((u8 *)arg0 + 0x15370, arg2, arg5, arg6);
+    func_81304178((u8 *)arg0 + US_JP(0x15370, 0x152B0), arg2, arg5, arg6);
 }
 
 /* mkdraft:func_81300570 begin */
@@ -219,27 +219,27 @@ void func_81300570(Fragment14SetupState *arg0) {
     u8 *text;
 
     func_817000A4(arg0);
-    if ((*(u16 *)(arg0->data + 0x950) & 0xFF00) == 0x200) {
+    if ((*(u16 *)(arg0->data + US_JP(0x950, 0x8F0)) & 0xFF00) == 0x200) {
         name = Text_GetString(0xF, 0x30);
-        if (*(s16 *)(*(u8 **)(arg0->data + 0x940) + 0x3E) >= 0) {
-            text = Text_GetString(0xF, *(s16 *)(*(u8 **)(arg0->data + 0x940) + 0x3E));
+        if (*(s16 *)(*(u8 **)(arg0->data + US_JP(0x940, 0x8E0)) + 0x3E) >= 0) {
+            text = Text_GetString(0xF, *(s16 *)(*(u8 **)(arg0->data + US_JP(0x940, 0x8E0)) + 0x3E));
         } else {
-            text = *(u8 **)(arg0->data + 0x940);
+            text = *(u8 **)(arg0->data + US_JP(0x940, 0x8E0));
         }
         index = 1;
     } else {
         text = Text_GetString(0xF, 0x2B);
-        if (*(s16 *)(*(u8 **)(arg0->data + 0x940) + 0x3E) >= 0) {
-            name = Text_GetString(0xF, *(s16 *)(*(u8 **)(arg0->data + 0x940) + 0x3E));
+        if (*(s16 *)(*(u8 **)(arg0->data + US_JP(0x940, 0x8E0)) + 0x3E) >= 0) {
+            name = Text_GetString(0xF, *(s16 *)(*(u8 **)(arg0->data + US_JP(0x940, 0x8E0)) + 0x3E));
         } else {
-            name = *(u8 **)(arg0->data + 0x940);
+            name = *(u8 **)(arg0->data + US_JP(0x940, 0x8E0));
         }
-        if ((*(u16 *)(arg0->data + 0x950) & 0xFF00) == 0x300) {
+        if ((*(u16 *)(arg0->data + US_JP(0x950, 0x8F0)) & 0xFF00) == 0x300) {
             index = 2;
         }
     }
     func_81700974(0, 0, 0x30, 0x10, name, D_81311D30 + index * 3, D_81311D3C + index * 3,
-                  *(void **)(arg0->data + 0x94C));
+                  *(void **)(arg0->data + US_JP(0x94C, 0x8EC)));
     func_81700974(1, 0x280, 0x30, 8, text, D_81311D30 + index * 3,
                   D_81311D3C + index * 3, NULL);
     func_81700C0C(0);
@@ -260,9 +260,9 @@ void Fragment14_AdvanceSelectionSlot(void *arg0, s32 arg1) {
         func_813000BC(arg0, 9);
     } else {
         ((Fragment14SetupState *)arg0)->slot = next;
-        switch (*(u8 *)(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot + 0x93C)) {
+        switch (*(u8 *)(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot + US_JP(0x93C, 0x8DC))) {
         case 4:
-            _bzero(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot * 0x240, 0x240);
+            _bzero(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot * US_JP(0x240, 0x228), US_JP(0x240, 0x228));
             func_813000BC(arg0, 5);
             break;
         case 0:
@@ -296,7 +296,7 @@ extern void func_81311CFC(void *);
 
 void func_81300830(void *arg0, void *arg1, void *arg2, s32 arg3) {
     typedef struct {
-        u8 pad00000[0x1A138];
+        u8 pad00000[US_JP(0x1A138, 0x1A048)];
         s32 mode;
         s32 unk1A13C;
         s8 active;
@@ -322,7 +322,7 @@ void func_81300830(void *arg0, void *arg1, void *arg2, s32 arg3) {
     B220J4Bytes position;
     s8 value;
 
-    _bzero(arg0, 0x1A170);
+    _bzero(arg0, US_JP(0x1A170, 0x1A080));
     if (D_8009F860[0] >= 4) {
         D_8009F860[0] = 1;
     } else if (D_8009F860[0] <= 0) {
@@ -333,19 +333,19 @@ void func_81300830(void *arg0, void *arg1, void *arg2, s32 arg3) {
     model = (void *)ModelPreview_Create(resource, 0x38, 0x38);
     Icon_LoadForPokemon((u8 *)arg0 + 0x98, 0x84, NULL);
     ((State *)arg0)->data = (u8 *)arg2;
-    *(u8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x955) = 0;
+    *(u8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + US_JP(0x2148, 0x2058)) + US_JP(0x955, 0x8F5)) = 0;
     Cont_SetRepeatDelays(8, 2);
-    if (*(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x944) >= 0) {
+    if (*(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + US_JP(0x2148, 0x2058)) + US_JP(0x944, 0x8E4)) >= 0) {
         Save_EnsureBankLoaded(0);
         Save_EnsureBankLoaded(1);
-        Save_SelectTeamGroup(*(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x944));
+        Save_SelectTeamGroup(*(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + US_JP(0x2148, 0x2058)) + US_JP(0x944, 0x8E4)));
         Deck_CompactRegisteredTeams();
     }
     ((State *)arg0)->unk1A13C = 0;
     ((State *)arg0)->mode = 0;
     position = *(B220J4Bytes *)func_81609530(7);
-    *(B220J4Bytes *)((u8 *)arg0 + 0x1A15C) = position;
-    *(B220J4Bytes *)((u8 *)arg0 + 0x1A154) = *(B220J4Bytes *)&position;
+    *(B220J4Bytes *)((u8 *)arg0 + US_JP(0x1A15C, 0x1A06C)) = position;
+    *(B220J4Bytes *)((u8 *)arg0 + US_JP(0x1A154, 0x1A064)) = *(B220J4Bytes *)&position;
     ((State *)arg0)->active = -1;
     ((State *)arg0)->requested = -1;
     ((State *)arg0)->unk1A150 = arg3;
@@ -355,20 +355,20 @@ void func_81300830(void *arg0, void *arg1, void *arg2, s32 arg3) {
     ((State *)arg0)->unk1A14C = (u8 *)arg1;
     ((State *)arg0)->pending = 0;
     func_8130E99C(arg0,
-                  ((((u32)*(u32 *)(*(u8 **)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x940) + 0x40) << 5) >> 0x1F) != 0)
+                  ((((u32)*(u32 *)(*(u8 **)(*(u8 **)(((u8 *)arg0 + 0x18000) + US_JP(0x2148, 0x2058)) + US_JP(0x940, 0x8E0)) + 0x40) << 5) >> 0x1F) != 0)
                       ? (s32)((u8 *)arg0 + 0xD18)
                       : 0,
                   resource, (u8 *)model);
     i = 3;
     do {
-        value = *(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + i + 0x93C);
+        value = *(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + US_JP(0x2148, 0x2058)) + i + US_JP(0x93C, 0x8DC));
         if ((value >= 0) && (value < 4) && (func_8005D8CC(value) != 0)) {
-            *(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + i + 0x93C) = -1;
+            *(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + US_JP(0x2148, 0x2058)) + i + US_JP(0x93C, 0x8DC)) = -1;
         }
-        if (*(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + i + 0x93C) < 0) {
-            _bzero(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + i * 0x240, 0x240);
+        if (*(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + US_JP(0x2148, 0x2058)) + i + US_JP(0x93C, 0x8DC)) < 0) {
+            _bzero(*(u8 **)(((u8 *)arg0 + 0x18000) + US_JP(0x2148, 0x2058)) + i * US_JP(0x240, 0x228), US_JP(0x240, 0x228));
         }
-        if (*(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + i + 0x900) >= -1) {
+        if (*(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + US_JP(0x2148, 0x2058)) + i + US_JP(0x900, 0x8A0)) >= -1) {
             ((State *)arg0)->slot = i;
         }
         i--;
@@ -401,7 +401,7 @@ s32 Fragment14_GetSelectionExitStatus(void *arg0) {
 extern void func_8130A570(s32, s32);
 extern void func_81304208(s32);
 extern void func_81311C18(s32);
-void func_81300BA0(s32 arg0) { func_8130A570(arg0 + 0xDA8, 0); func_81304208(arg0 + 0x15370); func_81311C18(arg0 + 0x74); }
+void func_81300BA0(s32 arg0) { func_8130A570(arg0 + 0xDA8, 0); func_81304208(arg0 + US_JP(0x15370, 0x152B0)); func_81311C18(arg0 + 0x74); }
 
 // Saves the party panel's six Pokemon (and its trainer name and id) into slot arg2 of the setup record.
 void func_81300BE8(void *arg0, void *arg1, s32 arg2) {
@@ -409,7 +409,7 @@ void func_81300BE8(void *arg0, void *arg1, s32 arg2) {
         u8 species;
         u8 unk_01;
         u8 unk_02[2];
-        s32 unk_04[0x15];
+        s32 unk_04[US_JP(0x15, 0x14)];
     } MonData;
     typedef struct {
         s32 v;
@@ -423,7 +423,7 @@ void func_81300BE8(void *arg0, void *arg1, s32 arg2) {
         u8 unk_00[0x20];
         MonData pokemon;
         WordStruct unk_78;
-        u8 unk_7C[0xCE8 - 0x7C];
+        u8 unk_7C[US_JP(0xCE8 - 0x7C, 0xCE0 - 0x78)];
     } Fragment14SourceRecord;
     typedef struct {
         u8 unk_00[0x40];
@@ -437,25 +437,25 @@ void func_81300BE8(void *arg0, void *arg1, s32 arg2) {
     u8 *data;
     if (arg2 >= 0 && arg2 < 4) {
         for (i = 0; i < 6; i++) {
-            ((Fragment14TransferRecord (*)[6])*(u8 **)((u8 *)arg0 + 0x18000 + 0x2148))[arg2][i].pokemon =
+            ((Fragment14TransferRecord (*)[6])*(u8 **)((u8 *)arg0 + 0x18000 + US_JP(0x2148, 0x2058)))[arg2][i].pokemon =
                 ((Fragment14SourceRecord *)arg1)[i].pokemon;
-            ((Fragment14TransferRecord (*)[6])*(u8 **)((u8 *)arg0 + 0x18000 + 0x2148))[arg2][i].unk_58 =
+            ((Fragment14TransferRecord (*)[6])*(u8 **)((u8 *)arg0 + 0x18000 + US_JP(0x2148, 0x2058)))[arg2][i].unk_58 =
                 ((Fragment14SourceRecord *)arg1)[i].unk_78;
         }
-        if (!((Fragment14TransferFlags *)*(u8 **)(*(u8 **)((u8 *)arg0 + 0x18000 + 0x2148) + 0x940))->bits.unk_26) {
+        if (!((Fragment14TransferFlags *)*(u8 **)(*(u8 **)((u8 *)arg0 + 0x18000 + US_JP(0x2148, 0x2058)) + US_JP(0x940, 0x8E0)))->bits.unk_26) {
             for (i = 0; i < 6; i++) {
-                ((u8 *)&((Fragment14TransferRecord (*)[6])*(u8 **)((u8 *)arg0 + 0x18000 + 0x2148))[arg2][i])[1] = 0;
+                ((u8 *)&((Fragment14TransferRecord (*)[6])*(u8 **)((u8 *)arg0 + 0x18000 + US_JP(0x2148, 0x2058)))[arg2][i])[1] = 0;
             }
         }
         if (*(s8 *)((u8 *)arg1 + 17) != 0) {
-            HAL_Strcpy((s8 *)(*(u8 **)((u8 *)arg0 + 0x18000 + 0x2148) + arg2 * 12 + 0x904), (s8 *)arg1 + 17);
-            *(u16 *)(*(u8 **)((u8 *)arg0 + 0x18000 + 0x2148) + arg2 * 2 + 0x934) = *(u16 *)((u8 *)arg1 + 0x4D90);
+            HAL_Strcpy((s8 *)(*(u8 **)((u8 *)arg0 + 0x18000 + US_JP(0x2148, 0x2058)) + arg2 * 12 + US_JP(0x904, 0x8A4)), (s8 *)arg1 + 17);
+            *(u16 *)(*(u8 **)((u8 *)arg0 + 0x18000 + US_JP(0x2148, 0x2058)) + arg2 * 2 + US_JP(0x934, 0x8D4)) = *(u16 *)((u8 *)arg1 + US_JP(0x4D90, 0x4D60));
         } else {
-            data = *(u8 **)((u8 *)arg0 + 0x18000 + 0x2148);
-            if (((s8 *)data)[arg2 + 0x900] >= 0 && ((s8 *)data)[arg2 + 0x900] < 4) {
-                HAL_Strcpy((s8 *)(*(u8 **)((u8 *)arg0 + 0x18000 + 0x2148) + arg2 * 12 + 0x904), Text_GetString(15, ((s8 *)data)[arg2 + 0x900] + 98));
+            data = *(u8 **)((u8 *)arg0 + 0x18000 + US_JP(0x2148, 0x2058));
+            if (((s8 *)data)[arg2 + US_JP(0x900, 0x8A0)] >= 0 && ((s8 *)data)[arg2 + US_JP(0x900, 0x8A0)] < 4) {
+                HAL_Strcpy((s8 *)(*(u8 **)((u8 *)arg0 + 0x18000 + US_JP(0x2148, 0x2058)) + arg2 * 12 + US_JP(0x904, 0x8A4)), Text_GetString(15, ((s8 *)data)[arg2 + US_JP(0x900, 0x8A0)] + 98));
             }
-            *(u16 *)(*(u8 **)((u8 *)arg0 + 0x18000 + 0x2148) + arg2 * 2 + 0x934) = 0;
+            *(u16 *)(*(u8 **)((u8 *)arg0 + 0x18000 + US_JP(0x2148, 0x2058)) + arg2 * 2 + US_JP(0x934, 0x8D4)) = 0;
         }
     }
 }
@@ -482,21 +482,21 @@ void func_81300E34(void *arg0) {
     func_81300350();
     ((Fragment14SetupState *)arg0)->status = 0;
     func_8130015C(arg0, 0);
-    func_8130FC80((u8 *)arg0 + 0xF64C, *(s8 *)(((Fragment14SetupState *)arg0)->data + 0x944) >= 0,
-                  *(s16 *)(*(u8 **)(((Fragment14SetupState *)arg0)->data + 0x940) + 0x34) != 14,
-                  (u8 *)arg0 + 0x1A144, *(s32 *)((u8 *)arg0 + 0x1A150));
+    func_8130FC80((u8 *)arg0 + US_JP(0xF64C, 0xF5BC), *(s8 *)(((Fragment14SetupState *)arg0)->data + US_JP(0x944, 0x8E4)) >= 0,
+                  *(s16 *)(*(u8 **)(((Fragment14SetupState *)arg0)->data + US_JP(0x940, 0x8E0)) + 0x34) != 14,
+                  (u8 *)arg0 + US_JP(0x1A144, 0x1A054), *(s32 *)((u8 *)arg0 + US_JP(0x1A150, 0x1A060)));
     result = func_813002D0(arg0);
     idle = ((Fragment14SetupState *)arg0)->mode == 0;
     if (((Fragment14SetupState *)arg0)->slot == 0) {
         control = func_81609530(5);
     } else {
-        control = (u8 *)arg0 + 0x1A15C;
+        control = (u8 *)arg0 + US_JP(0x1A15C, 0x1A06C);
     }
     count = func_81302290(arg0);
-    func_8130FD10((u8 *)arg0 + 0xF64C, result,
-                  *(s8 *)(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot + 0x93C),
-                  *(s8 *)(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot + 0x900),
-                  ((Fragment14SetupState *)arg0)->slot, idle, (u8 *)arg0 + 0x1A15C, control, 0, count);
+    func_8130FD10((u8 *)arg0 + US_JP(0xF64C, 0xF5BC), result,
+                  *(s8 *)(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot + US_JP(0x93C, 0x8DC)),
+                  *(s8 *)(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot + US_JP(0x900, 0x8A0)),
+                  ((Fragment14SetupState *)arg0)->slot, idle, (u8 *)arg0 + US_JP(0x1A15C, 0x1A06C), control, 0, count);
     ((Fragment14SetupState *)arg0)->mode = 1;
 }
 /* mkdraft:func_81300E34 end */
@@ -509,7 +509,7 @@ void Fragment14_InitSelectionAdvance(void *arg0) {
     s32 exhausted;
 
     selected = *(s8 *)(((Fragment14SetupState *)arg0)->data +
-                      ((Fragment14SetupState *)arg0)->slot + 0x93C);
+                      ((Fragment14SetupState *)arg0)->slot + US_JP(0x93C, 0x8DC));
     exhausted = func_81300314(arg0, ((Fragment14SetupState *)arg0)->slot, 1) >= 4;
     Fragment14_UpdateTitleText(arg0, 0);
     func_81300350();
@@ -526,8 +526,8 @@ void Fragment14_InitSelectionPreview(void *arg0) {
     Fragment14_UpdateTitleText(arg0, 1);
     func_81300350();
     ((Fragment14SetupState *)arg0)->status = 0;
-    func_81304C3C(((u8 *)arg0 + 0xF630), (s32)arg0, func_813002D0(arg0));
-    func_81304C58(((u8 *)arg0 + 0xF630), ((u8 *)arg0 + 0x1A15C));
+    func_81304C3C(((u8 *)arg0 + US_JP(0xF630, 0xF5A0)), (s32)arg0, func_813002D0(arg0));
+    func_81304C58(((u8 *)arg0 + US_JP(0xF630, 0xF5A0)), ((u8 *)arg0 + US_JP(0x1A15C, 0x1A06C)));
     ((Fragment14SetupState *)arg0)->mode = 0;
 }
 
@@ -542,15 +542,15 @@ void func_813010B0(Fragment14SetupState *arg0) {
     Fragment14_UpdateTitleText(arg0, 1);
     func_81300350();
     arg0->status = 0;
-    func_8130FC80((u8 *)arg0 + 0xF64C, 0,
-                  *(s16 *)(*(u8 **)(arg0->data + 0x940) + 0x34) != 14,
-                  (u8 *)arg0 + 0x1A144, *(s32 *)((u8 *)arg0 + 0x1A150));
+    func_8130FC80((u8 *)arg0 + US_JP(0xF64C, 0xF5BC), 0,
+                  *(s16 *)(*(u8 **)(arg0->data + US_JP(0x940, 0x8E0)) + 0x34) != 14,
+                  (u8 *)arg0 + US_JP(0x1A144, 0x1A054), *(s32 *)((u8 *)arg0 + US_JP(0x1A150, 0x1A060)));
     result = func_813002D0(arg0);
     idle = arg0->mode == 0;
     count = func_81302290(arg0);
-    func_8130FD10((u8 *)arg0 + 0xF64C, result,
-                  *(s8 *)(arg0->data + arg0->slot + 0x93C), *(s8 *)(arg0->data + arg0->slot + 0x900),
-                  arg0->slot, idle, (u8 *)arg0 + 0x1A15C, (u8 *)arg0 + 0x1A15C, 1, count);
+    func_8130FD10((u8 *)arg0 + US_JP(0xF64C, 0xF5BC), result,
+                  *(s8 *)(arg0->data + arg0->slot + US_JP(0x93C, 0x8DC)), *(s8 *)(arg0->data + arg0->slot + US_JP(0x900, 0x8A0)),
+                  arg0->slot, idle, (u8 *)arg0 + US_JP(0x1A15C, 0x1A06C), (u8 *)arg0 + US_JP(0x1A15C, 0x1A06C), 1, count);
     arg0->mode = 1;
 }
 
@@ -575,7 +575,7 @@ s8 func_8130125C(void *arg0, s32 arg1) {
     s8 temp_v1;
     sp1C = func_81302290(arg0);
     if (func_813000E4(arg0) != 0) {
-        temp_v1 = *(s8 *)((u8 *)(*(void **)((u8 *)arg0 + 0x1A148)) + 0x954);
+        temp_v1 = *(s8 *)((u8 *)(*(void **)((u8 *)arg0 + US_JP(0x1A148, 0x1A058))) + US_JP(0x954, 0x8F4));
         if ((temp_v1 >= 0) && (temp_v1 < sp1C)) {
             return temp_v1;
         }
@@ -591,15 +591,15 @@ void Fragment14_InitSelectionPanelMode0(void *arg0) {
     func_81300350();
     ((Fragment14SetupState *)arg0)->status = 0;
     if (((Fragment14SetupState *)arg0)->slot == 0 &&
-        *(s8 *)(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot + 0x93C) == 4) {
+        *(s8 *)(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot + US_JP(0x93C, 0x8DC)) == 4) {
         selected = func_8130125C(arg0, (s32)(((Fragment14SetupState *)arg0)->data +
-                                          ((Fragment14SetupState *)arg0)->slot * 0x240));
+                                          ((Fragment14SetupState *)arg0)->slot * US_JP(0x240, 0x228)));
         if (selected < 0) {
             selected = 0;
         }
     }
     func_8130B220(((u8 *)arg0 + 0xD18), arg0, func_813002D0(arg0), selected);
-    func_8130B320(((u8 *)arg0 + 0xD18), (u8 *)arg0 + 0x1A154, 0,
+    func_8130B320(((u8 *)arg0 + 0xD18), (u8 *)arg0 + US_JP(0x1A154, 0x1A064), 0,
                  func_81300314(arg0, ((Fragment14SetupState *)arg0)->slot, 1) >= 4);
     ((Fragment14SetupState *)arg0)->mode = 0;
 }
@@ -610,7 +610,7 @@ void Fragment14_InitSelectionPanelMode2(void *arg0) {
     ((Fragment14SetupState *)arg0)->status = 0;
     Fragment14_UpdateTitleText(arg0, 1);
     func_8130B220(((u8 *)arg0 + 0xD18), arg0, func_813002D0(arg0), 0);
-    func_8130B320(((u8 *)arg0 + 0xD18), ((u8 *)arg0 + 0x1A154), 2, 0);
+    func_8130B320(((u8 *)arg0 + 0xD18), ((u8 *)arg0 + US_JP(0x1A154, 0x1A064)), 2, 0);
     ((Fragment14SetupState *)arg0)->mode = 0;
 }
 
@@ -620,7 +620,7 @@ void Fragment14_InitSelectionPanelMode1(void *arg0) {
     func_81300350();
     ((Fragment14SetupState *)arg0)->status = 0;
     func_8130B220(((u8 *)arg0 + 0xD18), arg0, func_813002D0(arg0), 0);
-    func_8130B320(((u8 *)arg0 + 0xD18), ((u8 *)arg0 + 0x1A154), 1, 0);
+    func_8130B320(((u8 *)arg0 + 0xD18), ((u8 *)arg0 + US_JP(0x1A154, 0x1A064)), 1, 0);
     ((Fragment14SetupState *)arg0)->mode = 0;
 }
 
@@ -629,7 +629,7 @@ void func_813014D0(void *arg0) {
     temp_a0 = (s32)arg0;
     Fragment14_UpdateTitleText(arg0, 0);
     func_81300350();
-    *(s32 *)((u8 *)temp_a0 + 0x1A168) = 0;
+    *(s32 *)((u8 *)temp_a0 + US_JP(0x1A168, 0x1A078)) = 0;
 }
 
 void func_8130150C(void *arg0) {
@@ -637,7 +637,7 @@ void func_8130150C(void *arg0) {
     temp_a0 = (s32)arg0;
     Fragment14_UpdateTitleText(arg0, 0);
     func_81300350();
-    *(s32 *)((u8 *)temp_a0 + 0x1A168) = 0;
+    *(s32 *)((u8 *)temp_a0 + US_JP(0x1A168, 0x1A078)) = 0;
 }
 
 extern void func_813000BC(void *arg0, s32 arg1);
@@ -648,9 +648,9 @@ extern s32 func_8131109C(void *);
 void Fragment14_UpdateSlotDialog(void *arg0, s32 arg1) {
     s32 result;
 
-    func_81310894(((u8 *)arg0 + 0xF64C), arg1);
-    result = func_8131109C(((u8 *)arg0 + 0xF64C));
-    func_8130F7B8((s32)((u8 *)arg0 + 0xF64C), (s32)((u8 *)arg0 + 0x1A154));
+    func_81310894(((u8 *)arg0 + US_JP(0xF64C, 0xF5BC)), arg1);
+    result = func_8131109C(((u8 *)arg0 + US_JP(0xF64C, 0xF5BC)));
+    func_8130F7B8((s32)((u8 *)arg0 + US_JP(0xF64C, 0xF5BC)), (s32)((u8 *)arg0 + US_JP(0x1A154, 0x1A064)));
     switch (result) {
     case 4:
         func_813000BC(arg0, 5);
@@ -659,8 +659,8 @@ void Fragment14_UpdateSlotDialog(void *arg0, s32 arg1) {
         func_813000BC(arg0, 2);
         break;
     case -1:
-        *(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) +
-                *(s8 *)(((u8 *)arg0 + 0x18000) + 0x2142) + 0x93C) = -1;
+        *(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + US_JP(0x2148, 0x2058)) +
+                *(s8 *)(((u8 *)arg0 + 0x18000) + US_JP(0x2142, 0x2052)) + US_JP(0x93C, 0x8DC)) = -1;
         Fragment14_AdvanceSelectionSlot(arg0, -1);
         break;
     case 0:
@@ -668,8 +668,8 @@ void Fragment14_UpdateSlotDialog(void *arg0, s32 arg1) {
     case 2:
     case 3:
     case 6:
-        *(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) +
-                *(s8 *)(((u8 *)arg0 + 0x18000) + 0x2142) + 0x93C) = result;
+        *(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + US_JP(0x2148, 0x2058)) +
+                *(s8 *)(((u8 *)arg0 + 0x18000) + US_JP(0x2142, 0x2052)) + US_JP(0x93C, 0x8DC)) = result;
         func_813000BC(arg0, 1);
         break;
     case -2:
@@ -691,22 +691,22 @@ void func_81301648(Fragment14SetupState *arg0, s32 arg1) {
     s32 result;
 
     func_8130A044((u8 *)arg0 + 0xDA8, arg1);
-    func_81303EF4((u8 *)arg0 + 0x15370, arg1);
-    func_813000DC((u8 *)arg0 + 0x15370);
+    func_81303EF4((u8 *)arg0 + US_JP(0x15370, 0x152B0), arg1);
+    func_813000DC((u8 *)arg0 + US_JP(0x15370, 0x152B0));
     func_8130F2C4(arg0, arg1);
     func_813069BC((u8 *)arg0 + 0xD18, arg1);
     func_81311AAC((u8 *)arg0 + 0x74, arg1);
-    func_81306F74((u8 *)arg0 + 0xDA8, (u8 *)arg0 + 0x1A154);
-    result = func_81304AD0((u8 *)arg0 + 0x15370);
+    func_81306F74((u8 *)arg0 + 0xDA8, (u8 *)arg0 + US_JP(0x1A154, 0x1A064));
+    result = func_81304AD0((u8 *)arg0 + US_JP(0x15370, 0x152B0));
     if (result == 0) {
         return;
     }
     if (result > 0) {
-        func_81300BE8(arg0, (u8 *)arg0 + 0x15370, arg0->slot);
+        func_81300BE8(arg0, (u8 *)arg0 + US_JP(0x15370, 0x152B0), arg0->slot);
         func_81300730(arg0, 1);
     } else if (result < 0) {
-        _bzero(arg0->data + arg0->slot * 0x240, 0x240);
-        *(s8 *)(arg0->data + arg0->slot + 0x93C) = -1;
+        _bzero(arg0->data + arg0->slot * US_JP(0x240, 0x228), US_JP(0x240, 0x228));
+        *(s8 *)(arg0->data + arg0->slot + US_JP(0x93C, 0x8DC)) = -1;
         func_813000BC(arg0, 0);
     }
 }
@@ -716,8 +716,8 @@ extern void func_81311AAC(void *, s32);
 void Fragment14_UpdateSelectionPreview(void *arg0, s32 arg1) {
     s32 result;
 
-    Fragment14_UpdatePanelState((u8 *)arg0 + 0xF630, (void *)arg1);
-    result = Fragment14_GetPanelResult(((u8 *)arg0 + 0xF630));
+    Fragment14_UpdatePanelState((u8 *)arg0 + US_JP(0xF630, 0xF5A0), (void *)arg1);
+    result = Fragment14_GetPanelResult(((u8 *)arg0 + US_JP(0xF630, 0xF5A0)));
     if (result < 0) {
         func_813000BC(arg0, 0);
     } else if (result > 0) {
@@ -733,7 +733,7 @@ void Fragment14_UpdateSelectionPreview(void *arg0, s32 arg1) {
                 break;
         }
     }
-    Fragment14_InterpolatePanelRectangle(((u8 *)arg0 + 0xF630), (u8 *)arg0 + 0x1A154);
+    Fragment14_InterpolatePanelRectangle(((u8 *)arg0 + US_JP(0xF630, 0xF5A0)), (u8 *)arg0 + US_JP(0x1A154, 0x1A064));
     func_81311AAC((u8 *)arg0 + 0x74, arg1);
 }
 
@@ -742,12 +742,12 @@ void Fragment14_UpdateSelectionPage(void *arg0, s32 arg1) {
 
     panel = (u8 *)arg0 + 0xDA8;
     func_8130A044(panel, arg1);
-    func_81303EF4(((u8 *)arg0 + 0x15370), arg1);
+    func_81303EF4(((u8 *)arg0 + US_JP(0x15370, 0x152B0)), arg1);
     func_8130F2C4(arg0, arg1);
     Fragment14_UpdateGridState((u8 *)arg0 + 0xD18, (void *)arg1);
     func_81311AAC((u8 *)arg0 + 0x74, arg1);
-    func_81306F74(panel, (u8 *)arg0 + 0x1A154);
-    arg1 = func_81304AD0(((u8 *)arg0 + 0x15370));
+    func_81306F74(panel, (u8 *)arg0 + US_JP(0x1A154, 0x1A064));
+    arg1 = func_81304AD0(((u8 *)arg0 + US_JP(0x15370, 0x152B0)));
     if (arg1 != 0) {
         if (arg1 > 0) {
             func_813000BC(arg0, 2);
@@ -760,9 +760,9 @@ void Fragment14_UpdateSelectionPage(void *arg0, s32 arg1) {
 void Fragment14_UpdateControllerDialog(void *arg0, s32 arg1) {
     s32 result;
 
-    func_81310894(((u8 *)arg0 + 0xF64C), arg1);
-    result = func_8131109C(((u8 *)arg0 + 0xF64C));
-    func_8130F7B8((s32)((u8 *)arg0 + 0xF64C), (s32)((u8 *)arg0 + 0x1A154));
+    func_81310894(((u8 *)arg0 + US_JP(0xF64C, 0xF5BC)), arg1);
+    result = func_8131109C(((u8 *)arg0 + US_JP(0xF64C, 0xF5BC)));
+    func_8130F7B8((s32)((u8 *)arg0 + US_JP(0xF64C, 0xF5BC)), (s32)((u8 *)arg0 + US_JP(0x1A154, 0x1A064)));
     switch (result) {
     case -1:
         func_813000BC(arg0, 2);
@@ -795,29 +795,29 @@ void Fragment14_UpdateSelectionCommit(void *arg0, s32 arg1) {
     func_8130C334(panel);
     func_81311AAC((u8 *)arg0 + 0x74, arg1);
     func_8130F2C4(arg0, arg1);
-    func_8130B3B8(panel, (u8 *)arg0 + 0x1A154);
+    func_8130B3B8(panel, (u8 *)arg0 + US_JP(0x1A154, 0x1A064));
     result = func_8130CDD4(panel);
     if (result < 0) {
         if (func_813000E4(arg0) != 0 && ((Fragment14SetupState *)arg0)->slot == 0) {
-            ((Fragment14SetupState *)arg0)->data[0x954] = 0;
+            ((Fragment14SetupState *)arg0)->data[US_JP(0x954, 0x8F4)] = 0;
         }
         func_813000BC(arg0, 0);
     } else if (result > 0) {
         if (func_813000E4(arg0) != 0 && ((Fragment14SetupState *)arg0)->slot == 0) {
-            ((Fragment14SetupState *)arg0)->data[0x954] = result - 1;
+            ((Fragment14SetupState *)arg0)->data[US_JP(0x954, 0x8F4)] = result - 1;
         }
-        if (func_8160A844(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot * 0x240,
-                         ((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot * 12 + 0x904,
-                         *(s8 *)(((Fragment14SetupState *)arg0)->data + 0x944), result - 1) != 0) {
-            ((Fragment14SetupState *)arg0)->data[0x955] |= 1 << ((Fragment14SetupState *)arg0)->slot;
+        if (func_8160A844(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot * US_JP(0x240, 0x228),
+                         ((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot * 12 + US_JP(0x904, 0x8A4),
+                         *(s8 *)(((Fragment14SetupState *)arg0)->data + US_JP(0x944, 0x8E4)), result - 1) != 0) {
+            ((Fragment14SetupState *)arg0)->data[US_JP(0x955, 0x8F5)] |= 1 << ((Fragment14SetupState *)arg0)->slot;
         } else {
-            ((Fragment14SetupState *)arg0)->data[0x955] &= ~(1 << ((Fragment14SetupState *)arg0)->slot);
+            ((Fragment14SetupState *)arg0)->data[US_JP(0x955, 0x8F5)] &= ~(1 << ((Fragment14SetupState *)arg0)->slot);
         }
-        if (*(s8 *)(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot * 12 + 0x904) == 0) {
-            HAL_Strcpy((s8 *)((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot * 12 + 0x904,
-                       Text_GetString(0xF, *(s8 *)(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot + 0x900) + 0x62));
+        if (*(s8 *)(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot * 12 + US_JP(0x904, 0x8A4)) == 0) {
+            HAL_Strcpy((s8 *)((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot * 12 + US_JP(0x904, 0x8A4),
+                       Text_GetString(0xF, *(s8 *)(((Fragment14SetupState *)arg0)->data + ((Fragment14SetupState *)arg0)->slot + US_JP(0x900, 0x8A0)) + 0x62));
         }
-        ((Fragment14SetupState *)arg0)->data[((Fragment14SetupState *)arg0)->slot + 0x93C] = 4;
+        ((Fragment14SetupState *)arg0)->data[((Fragment14SetupState *)arg0)->slot + US_JP(0x93C, 0x8DC)] = 4;
         Fragment14_AdvanceSelectionSlot(arg0, 1);
         ((Fragment14SetupState *)arg0)->mode = 1;
     }
@@ -834,7 +834,7 @@ void func_81301BDC(s32 arg0, s32 arg1) {
     func_8130C334((void *)sub);
     func_81311AAC((void *)(arg0 + 0x74), arg1);
     func_8130F2C4((void *)arg0, arg1);
-    func_8130B3B8((void *)sub, (void *)(arg0 + 0x1A154));
+    func_8130B3B8((void *)sub, (void *)(arg0 + US_JP(0x1A154, 0x1A064)));
     if (func_8130CDD4((void *)sub)) {
         func_813000BC((void *)arg0, 2);
     }
@@ -845,7 +845,7 @@ void func_81301C54(s32 arg0, s32 arg1) {
     func_8130C334((void *)sub);
     func_81311AAC((void *)(arg0 + 0x74), arg1);
     func_8130F2C4((void *)arg0, arg1);
-    func_8130B3B8((void *)sub, (void *)(arg0 + 0x1A154));
+    func_8130B3B8((void *)sub, (void *)(arg0 + US_JP(0x1A154, 0x1A064)));
     if (func_8130CDD4((void *)sub)) {
         func_813000BC((void *)arg0, 2);
     }
@@ -858,9 +858,9 @@ void func_81301CD8(u8 *arg0, s32 arg1) {}
 extern void func_81311030(s32);
 extern void func_8130F7B8(s32, s32);
 void func_81301CE4(s32 arg0) {
-    s32 temp_a0 = arg0 + 0xF64C;
+    s32 temp_a0 = arg0 + US_JP(0xF64C, 0xF5BC);
     func_81311030(temp_a0);
-    func_8130F7B8(temp_a0, arg0 + 0x1A154);
+    func_8130F7B8(temp_a0, arg0 + US_JP(0x1A154, 0x1A064));
 }
 
 extern void func_8130881C(s32);
@@ -871,7 +871,7 @@ extern void func_81311650(s32, s32);
 void func_81301D28(s32 arg0, s32 arg1)
 {
   func_8130881C(arg0 + 0xDA8);
-  func_8130302C(arg0 + 0x15370, arg1);
+  func_8130302C(arg0 + US_JP(0x15370, 0x152B0), arg1);
   func_8130DEB8(arg0, arg1);
   func_813060C8(arg0 + 0xD18, arg1);
   func_81311650(arg0 + 0x74, arg1);
@@ -881,21 +881,21 @@ void func_81301D28(s32 arg0, s32 arg1)
 }
 
 void func_81301D94(s32 arg0) {
-    s32 temp_a0 = arg0 + 0xF64C;
+    s32 temp_a0 = arg0 + US_JP(0xF64C, 0xF5BC);
     func_81311030(temp_a0);
-    func_8130F7B8(temp_a0, arg0 + 0x1A154);
+    func_8130F7B8(temp_a0, arg0 + US_JP(0x1A154, 0x1A064));
 }
 
 
 void func_81301DD8(s32 arg0, s32 arg1) {
-    Fragment14_DrawSelectionPanel((u8 *)arg0 + 0xF630, (void *)arg1);
+    Fragment14_DrawSelectionPanel((u8 *)arg0 + US_JP(0xF630, 0xF5A0), (void *)arg1);
     func_81311650(arg0 + 0x74, arg1);
 }
 
 void func_81301E14(s32 arg0, s32 arg1)
 {
   func_8130881C(arg0 + 0xDA8);
-  func_8130302C(arg0 + 0x15370, arg1);
+  func_8130302C(arg0 + US_JP(0x15370, 0x152B0), arg1);
   if (arg1)
   {
   }
@@ -932,7 +932,7 @@ void Fragment14_EnterSelectionState(void *arg0, s32 arg1) {
     ((Fragment14SetupState *)arg0)->pending = 0;
     ((Fragment14SetupState *)arg0)->requested = arg1;
     ((Fragment14SetupState *)arg0)->active = arg1;
-    *(B220J4Bytes *)((u8 *)arg0 + 0x1A15C) = *(B220J4Bytes *)((u8 *)arg0 + 0x1A154);
+    *(B220J4Bytes *)((u8 *)arg0 + US_JP(0x1A15C, 0x1A06C)) = *(B220J4Bytes *)((u8 *)arg0 + US_JP(0x1A154, 0x1A064));
     switch (((Fragment14SetupState *)arg0)->active) {
     case 0: func_81300E34(arg0); break;
     case 1: Fragment14_InitSelectionAdvance(arg0); break;
@@ -961,10 +961,10 @@ extern void func_813018FC(void *, s32);
 extern void func_813019C8(void *, s32);
 
 void func_8130209C(void *arg0, s32 arg1) {
-    if (*(s32 *)(((u8 *)arg0 + 0x18000) + 0x216C) != 0) {
-        func_81301F64(arg0, *(s8 *)(((u8 *)arg0 + 0x18000) + 0x2141));
+    if (*(s32 *)(((u8 *)arg0 + 0x18000) + US_JP(0x216C, 0x207C)) != 0) {
+        func_81301F64(arg0, *(s8 *)(((u8 *)arg0 + 0x18000) + US_JP(0x2141, 0x2051)));
     }
-    switch (*(u8 *)(((u8 *)arg0 + 0x18000) + 0x2140)) {
+    switch (*(u8 *)(((u8 *)arg0 + 0x18000) + US_JP(0x2140, 0x2050))) {
     case 0:
         func_81301548(arg0, arg1);
         break;
@@ -1018,7 +1018,7 @@ extern s32 Save_SelectTeamGroup(s32);
 extern s32 Deck_FindFirstFreeTeamSlot(void);
 // The number of teams in the selected box (0 when none is selected).
 s32 func_81302290(void *arg0) {
-    s8 value = *(s8 *)((u8 *)(*(void **)((u8 *)arg0 + 0x1A148)) + 0x944);
+    s8 value = *(s8 *)((u8 *)(*(void **)((u8 *)arg0 + US_JP(0x1A148, 0x1A058))) + US_JP(0x944, 0x8E4));
     if (value < 0) {
         return 0;
     }
@@ -1027,7 +1027,7 @@ s32 func_81302290(void *arg0) {
 }
 
 s32 func_813022D8(void *arg0) {
-    s8 value = *(s8 *)((u8 *)(*(void **)((u8 *)arg0 + 0x1A148)) + 0x944);
+    s8 value = *(s8 *)((u8 *)(*(void **)((u8 *)arg0 + US_JP(0x1A148, 0x1A058))) + US_JP(0x944, 0x8E4));
     return value >= 0;
 }
 
@@ -1037,7 +1037,7 @@ extern void Save_FlushDirtyBanks(void);
 // Stores the party panel arg1 as a new team in the selected box, if it has room.
 s32 func_813022F4(void *arg0, void *arg1) {
     typedef struct {
-        u8 pad_0[0x1A13C];
+        u8 pad_0[US_JP(0x1A13C, 0x1A04C)];
         s32 status;
     } State;
     s32 sp1C;
@@ -1046,8 +1046,8 @@ s32 func_813022F4(void *arg0, void *arg1) {
         sp1C = func_81302290(arg0);
         if (sp1C < 0xA) {
             func_8160A270(arg1);
-            value = *(s8 *)((u8 *)(*(void **)((u8 *)arg0 + 0x1A148)) + 0x944);
-            func_8160A384(arg1, value, sp1C, *(s32 *)((u8 *)arg0 + 0x1A168));
+            value = *(s8 *)((u8 *)(*(void **)((u8 *)arg0 + US_JP(0x1A148, 0x1A058))) + US_JP(0x944, 0x8E4));
+            func_8160A384(arg1, value, sp1C, *(s32 *)((u8 *)arg0 + US_JP(0x1A168, 0x1A078)));
             ((State *)arg0)->status = 1;
             Save_FlushDirtyBanks();
             return 1;

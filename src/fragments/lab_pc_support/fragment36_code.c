@@ -16,6 +16,7 @@ extern void _bzero(void *, s32);
 /* The 412-byte name-entry state allocated by func_88700364. */
 
 extern s32 Font_MeasureString(s32, s32, const char *);
+#ifndef VERSION_JP
 /* Center one glyph within a 16-pixel keyboard cell. */
 void func_88700020(s32 x, s32 y, s32 character) {
     char text[2];
@@ -26,6 +27,7 @@ void func_88700020(s32 x, s32 y, s32 character) {
     x += (16 - width) >> 1;
     Font_DrawChar(x, y, character);
 }
+#endif
 
 
 /* Advance a delay/rise/hold/fall cycle and return its rounded value. */
@@ -74,7 +76,7 @@ void func_88700288(void *arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u
 s32 func_887002F4(void) {
     s32 result;
     switch (D_88701E00->mode) {
-        case 0: result = 0xA7; break;
+        case 0: result = US_JP(0xA7, 0x9F); break;
         case 3: result = 0x81; break;
         default: result = 0x81; break;
     }
@@ -97,9 +99,11 @@ extern void func_8000612C(void);
 extern u16 D_88701B00[], D_88701BD4[], D_88701CC4[];
 /* Allocate the name-entry state and select its keyboard, sounds and pulse. */
 void func_88700364(u32 mode, u8 *output, u32 callback) {
+#ifndef VERSION_JP
     s32 i;
     u16 *cell;
     s32 excluded_index;
+#endif
 
     main_pool_push_state(0x4E414D45);
     D_88701E00 = Util_Malloc(sizeof(*D_88701E00));
@@ -144,6 +148,7 @@ void func_88700364(u32 mode, u8 *output, u32 callback) {
         D_88701E00->invalid_sound = 73;
         D_88701E00->confirm_sound = 98;
     }
+#ifndef VERSION_JP
     switch (Game_GetLanguageMode()) {
     case 1:
         D_88701E00->keyboard_y = 127;
@@ -179,6 +184,7 @@ void func_88700364(u32 mode, u8 *output, u32 callback) {
     D_88701E00->slide_offset = D_88701E00->keyboard_y + D_88701E00->keyboard_rows * 16 + D_88701E00->keyboard_rows * 6 + 11;
     D_88701E00->indicator_x = 340 - Font_MeasureString(4, 0, Text_GetString(36, 5));
     D_88701E00->label_x = D_88701E00->indicator_x - 18;
+#endif
     D_88701E00->cursor = 0;
     _bzero(D_88701E00->characters, D_88701E00->capacity * 2);
     func_8000612C();
@@ -204,10 +210,72 @@ void func_887009A0(void) {
 }
 
 void func_887009F0(void) {
-    D_88701E00->keyboard_column = 0;
-    D_88701E00->keyboard_row = D_88701E00->keyboard_rows;
+    D_88701E00->keyboard_column = US_JP(0, 14);
+    D_88701E00->keyboard_row = US_JP(D_88701E00->keyboard_rows, 9);
 }
 
+#ifdef VERSION_JP
+/* Put a sound mark on the previous kana, or fill empty positions with spaces and insert. */
+void func_88700A10(u16 character) {
+    s8 i;
+#ifdef VERSION_JP
+    u16 previous;
+#endif
+    if (character == 0x212B) {
+        if (D_88701E00->cursor != 0) {
+#ifdef VERSION_JP
+            previous = D_88701E00->characters[D_88701E00->cursor - 1];
+#endif
+            for (i = 0; i < 40; i++) {
+#ifdef VERSION_JP
+                if (previous == D_jp_88701B80[i]) {
+#else
+                if (D_88701E00->characters[D_88701E00->cursor - 1] == D_jp_88701B80[i]) {
+#endif
+                    Audio_PlayCue(D_88701E00->insert_sound);
+                    D_88701E00->characters[D_88701E00->cursor - 1]++;
+                    break;
+                }
+            }
+        }
+    } else if (character == 0x212C) {
+        if (D_88701E00->cursor != 0) {
+#ifdef VERSION_JP
+            previous = D_88701E00->characters[D_88701E00->cursor - 1];
+#endif
+            for (i = 0; i < 10; i++) {
+#ifdef VERSION_JP
+                if (previous == D_jp_88701BD0[i]) {
+#else
+                if (D_88701E00->characters[D_88701E00->cursor - 1] == D_jp_88701BD0[i]) {
+#endif
+                    Audio_PlayCue(D_88701E00->insert_sound);
+                    D_88701E00->characters[D_88701E00->cursor - 1] += 2;
+                    break;
+                }
+            }
+        }
+    } else if (D_88701E00->characters[D_88701E00->capacity - 1] != 0 || D_88701E00->cursor == D_88701E00->capacity) {
+        Audio_PlayCue(D_88701E00->invalid_sound);
+        D_88701E00->error_flash = 2;
+    } else {
+        Audio_PlayCue(D_88701E00->insert_sound);
+        for (i = 0; i < D_88701E00->cursor; i++) {
+            if (D_88701E00->characters[i] == 0) {
+                D_88701E00->characters[i] = 0xA1A1;
+            }
+        }
+        for (i = D_88701E00->capacity - 1; i > D_88701E00->cursor; i--) {
+            D_88701E00->characters[i] = D_88701E00->characters[i - 1];
+        }
+        D_88701E00->characters[D_88701E00->cursor] = character;
+        D_88701E00->cursor++;
+        if (D_88701E00->cursor == D_88701E00->capacity) {
+            func_887009F0();
+        }
+    }
+}
+#else
 /* Fill empty positions before the cursor with spaces, then insert. */
 void func_88700A10(u16 character) {
     s8 i;
@@ -231,6 +299,7 @@ void func_88700A10(u16 character) {
         }
     }
 }
+#endif
 
 /* Delete the nonempty character immediately before the cursor. */
 void func_88700B58(void) {
@@ -282,6 +351,9 @@ void func_88700C34(void) {
 
 
 void func_88700CE4(void) {
+#ifdef VERSION_JP
+    u16 character;
+#endif
     s16 previous_position[2];
     s16 old_cursor;
     s32 next_cursor;
@@ -296,6 +368,38 @@ void func_88700CE4(void) {
     //@include/controller.h
     pressed = *(u16 *) ((u8 *)D_80087200 + 8);
     if (pressed & 0x8000) {
+#ifdef VERSION_JP
+        if (D_88701E00->keyboard_row == 9) {
+            if (D_88701E00->keyboard_column >= 10) {
+                if (D_88701E00->characters[0] == 0) {
+                    Audio_PlayCue(D_88701E00->delete_sound);
+                } else {
+                    Audio_PlayCue(D_88701E00->confirm_sound);
+                }
+                func_88700C34();
+                callback = D_88701E00->unk_08;
+                if (callback != 0) {
+                    ((void (*)(void)) callback)();
+                }
+            } else {
+                func_88700B58();
+            }
+        } else {
+            character = D_jp_88701A70[D_88701E00->keyboard_row][D_88701E00->keyboard_column];
+            // R adds a voiced sound mark (the next code), L a semi-voiced one.
+            if (*(u16 *) ((u8 *)D_80087200 + 6) & 0x10) {
+                if ((character >= 0xA4AB && character < 0xA4C9) || (character >= 0xA4CF && character < 0xA4DC) ||
+                    (character >= 0xA5AB && character < 0xA5C9) || (character >= 0xA5CF && character < 0xA5DC)) {
+                    character += 1;
+                }
+            } else if (*(u16 *) ((u8 *)D_80087200 + 6) & 0x20) {
+                if ((character >= 0xA4CF && character < 0xA4DC) || (character >= 0xA5CF && character < 0xA5DC)) {
+                    character += 2;
+                }
+            }
+            func_88700A10(character);
+        }
+#else
         if (D_88701E00->keyboard_row == D_88701E00->keyboard_rows) {
             if (D_88701E00->keyboard_column < 5) {
                 if (D_88701E00->characters[0] == 0) {
@@ -314,6 +418,7 @@ void func_88700CE4(void) {
         } else {
             func_88700A10(D_88701E00->keyboard[D_88701E00->keyboard_column + D_88701E00->keyboard_row * 15]);
         }
+#endif
     } else {
         if (pressed & 0x1000) {
             Audio_PlayCue(D_88701E00->insert_sound);
@@ -373,6 +478,48 @@ void func_88700CE4(void) {
                 previous_position[0] = D_88701E00->keyboard_column;
                 previous_position[1] = D_88701E00->keyboard_row;
                 repeat = *(u16 *) ((u8 *)D_80087200 + 0xC);
+#ifdef VERSION_JP
+                if (repeat & 0x200) {
+                    if (D_88701E00->keyboard_row == 9) {
+                        if (D_88701E00->keyboard_column >= 10) {
+                            D_88701E00->keyboard_column = 9;
+                        }
+                    } else {
+                        D_88701E00->keyboard_column--;
+                        if (D_88701E00->keyboard_column < 0) {
+                            D_88701E00->keyboard_column = 14;
+                        }
+                    }
+                } else if (repeat & 0x100) {
+                    if (D_88701E00->keyboard_row == 9) {
+                        if (D_88701E00->keyboard_column < 10) {
+                            D_88701E00->keyboard_column = 10;
+                        }
+                    } else {
+                        D_88701E00->keyboard_column++;
+                        if (D_88701E00->keyboard_column >= 15) {
+                            D_88701E00->keyboard_column = 0;
+                        }
+                    }
+                }
+                repeat = *(u16 *) ((u8 *)D_80087200 + 0xC);
+                if (repeat & 0x800) {
+                    D_88701E00->keyboard_row--;
+                    if (D_88701E00->keyboard_row < 0) {
+                        if (D_88701E00->keyboard_column >= 5) {
+                            D_88701E00->keyboard_row = 9;
+                        } else {
+                            D_88701E00->keyboard_row = 8;
+                        }
+                    }
+                } else if (repeat & 0x400) {
+                    D_88701E00->keyboard_row++;
+                    if ((D_88701E00->keyboard_row >= 9) &&
+                       ((D_88701E00->keyboard_column < 5) || (D_88701E00->keyboard_row >= 10))) {
+                        D_88701E00->keyboard_row = 0;
+                    }
+                }
+#else
                 if (repeat & 0x200) {
                     if (D_88701E00->keyboard_row == D_88701E00->keyboard_rows) {
                         if (D_88701E00->keyboard_column >= 5) {
@@ -416,6 +563,7 @@ void func_88700CE4(void) {
                         }
                     }
                 }
+#endif
                 if ((previous_position[0] != *(s16 *) ((u8 *) D_88701E00 + 0x58)) ||
                    (previous_position[1] != *(s16 *) ((u8 *) D_88701E00 + 0x5A))) {
                     Audio_PlayCue(D_88701E00->unk_78);
@@ -427,14 +575,149 @@ void func_88700CE4(void) {
 /* mkdraft:func_88700CE4 end */
 
 s16 func_8870118C(s16 arg0) {
-    return (s16) ((*(s16 *)((u8 *)(D_88701E00) + (0xC))) + (arg0 * 0x16) + ((arg0 / 13) * 0xC) + 0x17);
+    return (s16) ((*(s16 *)((u8 *)(D_88701E00) + (0xC))) + (arg0 * 0x16) + ((arg0 / US_JP(13, 5)) * 0xC) + US_JP(0x17, 0x11));
 }
 
 s16 func_887011E8(s16 arg0)
 {
+#ifdef VERSION_JP
+  return (s16) (*((s16 *) (((u8 *) D_88701E00) + 0xE)) + (arg0 * 0x16) + ((arg0 / 4) * 4) + 0x69);
+#else
   return (s16) ((((*((s16 *) (((u8 *) D_88701E00) + 0xE))) + (*((s16 *) (((u8 *) D_88701E00) + 0x5C)))) + (arg0 * 0x16)) + ((arg0 / 5) * 4));
+#endif
 }
 
+#ifdef VERSION_JP
+void func_88701240(void) {
+    u8 pad[16];  // FAKE: the function has no 16-byte object of its own; the local only
+                 // widens the frame from 0x58 to retail's 0x68 while texture stays at 0x54.
+    u16 *texture;
+    u16 *character;
+    s16 x;
+    s16 y;
+    s16 width;
+    u8 i;
+    u8 row;
+    s32 mode;
+
+    texture = (u16 *) ResourceManager_GetTexture(0x1D, 0);
+    gSPDisplayList(D_800D0510++, D_80094DE0);
+#ifndef VERSION_JP
+    if (D_88701E00->mode == 0) {
+    }  // FAKE: empty branch. Its presence alone puts x in s3 and y in s1; without it
+       // the color assignment of the whole function shifts.
+#endif
+    x = D_88701E00->panel_x + 0xB;
+    y = D_88701E00->panel_y + 0x21;
+    for (i = 0; i < 2; i++, y++) {
+        gDPPipeSync(D_800D0510++);
+        if (i == 0) {
+            gDPSetFillColor(D_800D0510++, 0x10001);
+        } else {
+            gDPSetFillColor(D_800D0510++, -1);
+        }
+        gDPFillRectangle(D_800D0510++, x, y, x + 0x167, y);
+    }
+    Font_ResetDrawState();
+    Font_SetActive(4, 1);
+    switch (D_88701E00->mode) {
+    case 2:
+        mode = 1;
+        break;
+    case 3:
+        mode = 2;
+        break;
+    default:
+        mode = 0;
+        break;
+    }
+    Font_DrawAlignedText(D_88701E00->panel_x + 0xB, D_88701E00->panel_y + 0xB, 0, Text_GetString(0x24, mode));
+    Font_DrawAlignedText(D_88701E00->panel_x + 0x138, D_88701E00->panel_y + 0x13A, 1, Text_GetString(0x24, 3));
+    Font_DrawAlignedText(D_88701E00->panel_x + 0xBE, D_88701E00->panel_y + 0x13A, 1, Text_GetString(0x24, 4));
+    Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
+    Font_DrawAlignedText(D_88701E00->panel_x + 0x35, D_88701E00->panel_y + 0x13A, 0, Text_GetString(0x24, 5));
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
+    for (row = 0; row < 9; row++) {
+        for (i = 0; i < 15; i++) {
+            Font_DrawChar(func_8870118C(i), func_887011E8(row), D_jp_88701A70[row][i]);
+        }
+    }
+    Font_SetActive(8, 2);
+    y = D_88701E00->entry_y;
+    character = D_88701E00->characters;
+    x = D_88701E00->entry_x;
+    for (i = 0; i < D_88701E00->capacity; i++, character++, x += 0x14) {
+        if ((D_88701E00->mode == 0 || D_88701E00->mode == 1) && i != 0 && (i & 0xF) == 0) {
+            x = D_88701E00->entry_x;
+            y += 0x1A;
+        }
+        if (*character == 0) {
+            Font_DrawChar(x + 3, y, 0xA1A6);
+        } else {
+            Font_DrawChar(x, y, *character);
+        }
+    }
+    Font_EndDraw();
+    gSPDisplayList(D_800D0510++, D_80094E38);
+    gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0, 0xFF);
+    Texture_Draw(D_88701E00->panel_x + 0x11, D_88701E00->panel_y + 0x13A,
+                  ResourceManager_GetTexture(0x2F, 0), 0, 0);
+    gDPPipeSync(D_800D0510++);
+    gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0, func_88700080(&D_88701E00->pulse));
+    Texture_LoadBlock((u8 *) texture);
+    GfxRect_DrawTextured(D_88701E00->panel_x + 0x23, D_88701E00->panel_y + 0x145,
+                         texture[0], texture[1], 0, 0, 0x400, 0x400, 0);
+    if (D_88701E00->cursor != D_88701E00->capacity) {
+        if (D_88701E00->mode != 2 && D_88701E00->mode != 3) {
+            x = D_88701E00->entry_x + (D_88701E00->cursor % 16) * 0x14 + 1;
+            y = D_88701E00->entry_y + (D_88701E00->cursor / 16) * 0x1A + 0x12;
+        } else {
+            x = D_88701E00->entry_x + D_88701E00->cursor * 0x14 + 1;
+            y = D_88701E00->entry_y + 0x12;
+        }
+        GfxRect_DrawTextured(x, y, texture[0], texture[1], 0, 0, 0x400, 0x400, 0);
+    }
+    if (D_88701E00->cursor == D_88701E00->capacity || D_88701E00->error_flash != 0) {
+        if (D_88701E00->mode != 2 && D_88701E00->mode != 3) {
+            x = D_88701E00->entry_x + 0x140;
+            y = D_88701E00->entry_y + (D_88701E00->capacity / 16) * 0x1A - 0x17;
+        } else {
+            x = D_88701E00->entry_x + D_88701E00->capacity * 0x14;
+            y = D_88701E00->entry_y + 3;
+        }
+        if (D_88701E00->error_flash) {
+            D_88701E00->error_flash--;
+            gDPPipeSync(D_800D0510++);
+            gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0, 0xFF);
+        }
+        {
+            Gfx *_g = (Gfx *) D_800D0510++;
+            // w0 and w1 stay on one source line: as1 orders their two sw/or groups by
+            // .loc line, and splitting the statements swaps the two sw instructions.
+            // The x addend is written x - (0 - texture[1]) because uopt folds a
+            // subtracted negation back into addu while keeping x as the left operand,
+            // which is the retail encoding; a direct + emits the lhu result first.
+            _g->words.w0 = _SHIFTL(0xE5, 24, 8) | _SHIFTL((y + ((u16 *) texture)[0]) * 4, 0, 12) | _SHIFTL((x - (0 - ((u16 *) texture)[1])) * 4, 12, 12);             _g->words.w1 = _SHIFTL(0, 24, 3) | _SHIFTL(x * 4, 12, 12) | _SHIFTL(y * 4, 0, 12);
+            gImmp1(D_800D0510++, G_RDPHALF_1, (_SHIFTL(0, 16, 16) | _SHIFTL(0, 0, 16)));
+            gImmp1(D_800D0510++, G_RDPHALF_2, (_SHIFTL(0x400, 16, 16) | _SHIFTL(0x400, 0, 16)));
+        }
+    }
+    if (D_88701E00->keyboard_row == 9) {
+        if (D_88701E00->keyboard_column >= 10) {
+            width = Font_MeasureString(4, 1, Text_GetString(0x24, 3));
+            Ui_DrawGoldCorners(D_88701E00->panel_x - (width >> 1) + 0x130,
+                          D_88701E00->panel_y + 0x132, width + 0x10, 0x20);
+            return;
+        }
+        width = Font_MeasureString(4, 1, Text_GetString(0x24, 4));
+        Ui_DrawGoldCorners(D_88701E00->panel_x - (width >> 1) + 0xB6,
+                      D_88701E00->panel_y + 0x132, width + 0x10, 0x20);
+        return;
+    }
+    Ui_DrawGoldCorners(func_8870118C(D_88701E00->keyboard_column) - 8,
+                  func_887011E8(D_88701E00->keyboard_row) - 8, 0x20, 0x20);
+}
+#else
 void func_88701240(void) {
     u8 pad[16];  // FAKE: the function has no 16-byte object of its own; the local only
                  // widens the frame from 0x58 to retail's 0x68 while texture stays at 0x54.
@@ -563,3 +846,4 @@ void func_88701240(void) {
     Ui_DrawGoldCorners(func_8870118C(D_88701E00->keyboard_column) - 8,
                   func_887011E8(D_88701E00->keyboard_row) - 8, 0x20, 0x20);
 }
+#endif

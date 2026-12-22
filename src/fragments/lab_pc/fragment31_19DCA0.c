@@ -46,11 +46,11 @@ extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
 
 void func_8822AB28(void) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
-    func_880008B0(178, 179, 204);
+    func_880008B0(US_JP(178, 170), 179, 204);
     Font_ResetDrawState();
     Font_SetActive(4, 1);
-    Font_DrawString(D_8800687C, 178, 157, Text_GetString(37, 72), 1);
-    Font_DrawString(D_8800687C, 182, 189, (const char *)(u32)D_882348E0 + 4, 1);
+    Font_DrawString(D_8800687C, US_JP(178, 170), 157, Text_GetString(37, 72), 1);
+    Font_DrawString(D_8800687C, US_JP(182, 174), 189, (const char *)(u32)D_882348E0 + 4, 1);
     Font_EndDraw();
 }
 extern s32 func_88004804(s32, s32, s16, s16, s32, s32, s32, s32, s32,
@@ -64,7 +64,7 @@ void func_8822ABE8(u8 *arg0) {
     s32 result;
 
     D_882348E0 = (s32)Util_Malloc(0x208);
-    result = func_88004804(0, 3, 0xA7, 0x92, 0, 1, 0xDC, 0xDC, 0xB4,
+    result = func_88004804(0, 3, US_JP(0xA7, 0x9F), 0x92, 0, 1, 0xDC, 0xDC, 0xB4,
                            D_88000E4C, func_8822AB28, func_8822AA20, func_8822AA50, 2, 0);
     *(void **)D_882348E0 = (u8 *)D_8800ED50 + (result * 0x4C);
     *(s16 *)(*(s32 *)D_882348E0 + 0x10) = 0xE5;

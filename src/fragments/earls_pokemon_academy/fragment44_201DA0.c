@@ -225,17 +225,27 @@ s32 func_8AF141E8(s16 arg0, s16 arg1) {
                     table[2] = entry0;
                     result = one;
                 }
+#ifndef VERSION_JP
                 if (entry2 & 0x40) {
                     if (entry0 >= 2) {
                         *(u16 *)(table + 8) = one;
                         result = one;
                     }
                 }
+#endif
                 // Slots 3, 5 and 6 are filled only while func_8AF00020() is true.
                 if (func_8AF00020() != 0) {
                     if (entry2 & 0x8) {
                         table[3] = entry0;
                         result = one;
+#ifdef VERSION_JP
+                    }
+                    if (entry2 & 0x40) {
+                        if (entry0 >= 2) {
+                            *(u16 *)(table + 8) = one;
+                            result = one;
+                        }
+#endif
                     }
                     if (entry2 & 0x20) {
                         if (entry0 >= 2) {
@@ -373,7 +383,9 @@ void func_8AF14648(void) {
     ResourceManager_LoadTextureFile(0xBEU);
     ResourceManager_LoadTextureFile(0x37U);
     ResourceManager_LoadTextureFile(0x38U);
+#ifndef VERSION_JP
     ResourceManager_LoadTextureFile(0x143U);
+#endif
     Font_ClearItemGroups(&D_8AF31E10, 3);
     Font_SetItemGroups((s32) &D_8AF31E10, 3);
     Font_SetItemGroupAsset(0, ResourceManager_GetTexture(0x37, 0), 0, 0);

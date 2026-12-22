@@ -229,6 +229,38 @@ void GbTower_PowerOffAllPaks(void) {
 
 /* Returns 1 if the Game Boy cartridge header title is one of the seven Pokemon
  * games (Red, Green, Blue, Yellow, Gold, Silver, Crystal). */
+#ifdef VERSION_JP
+s32 GbPak_IsPokemonCartridge(u8 *arg0) {
+    s8 *name;
+
+    arg0[0x3D] = 0;
+    name = (s8 *)(arg0 + 0x34);
+    if (arg0[0x4A] == 0) {
+        if (HAL_Strcmp(name, D_800A49B0) == 0) {
+            return 1;
+        }
+        if (HAL_Strcmp(name, D_800A49BC) == 0) {
+            return 1;
+        }
+        if (HAL_Strcmp(name, D_800A49C8) == 0) {
+            return 1;
+        }
+        if (HAL_Strcmp(name, D_800A49D4) == 0) {
+            return 1;
+        }
+        if (HAL_Strcmp(name, D_800A49E0) == 0) {
+            return 1;
+        }
+        if (HAL_Strcmp(name, D_800A49EC) == 0) {
+            return 1;
+        }
+        if (HAL_Strcmp(name, D_800A49F8) == 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 s32 GbPak_IsPokemonCartridge(u8 *arg0) {
     s8 *name;
     arg0[0x3D] = 0;
@@ -256,6 +288,7 @@ s32 GbPak_IsPokemonCartridge(u8 *arg0) {
     }
     return 0;
 }
+#endif
 
 s32 GbPak_InitializePorts(void) {
     s32 port;
@@ -517,7 +550,9 @@ s32 GbPak_ReadClock(u8 port, u16 *days, u8 *hours, u8 *minutes, u8 *seconds) {
         return result;
     }
     *days = (high << 8) | low;
+#ifndef VERSION_JP
     *days %= 140;
+#endif
     D_8012855C[port] = 0xFF;
     return result;
 }

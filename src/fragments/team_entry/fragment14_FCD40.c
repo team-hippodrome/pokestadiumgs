@@ -267,7 +267,7 @@ void Fragment14_DrawSelectionPanel(u8 *arg0, void *arg1) {
             opacity = 0.0f;
         }
         Fragment14_DrawPanelContents((Fragment14PanelRect *)rectangle, opacity, arg0[0x18], (f32 *)(arg0 + 0x10),
-            *(void **)(*(u8 **)(*(u8 **)arg0 + 0x1A148) + 0x940));
+            *(void **)(*(u8 **)(*(u8 **)arg0 + US_JP(0x1A148, 0x1A058)) + US_JP(0x940, 0x8E0)));
     }
 }
 

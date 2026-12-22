@@ -39,7 +39,7 @@ void func_87E000D4(void) {
 }
 
 void func_87E00100(s32 arg0) {
-    *(s32 *)(*(u8 **)D_87E1BA20 + 0x21F8) = arg0;
+    *(s32 *)(*(u8 **)D_87E1BA20 + US_JP(0x21F8, 0x2090)) = arg0;
     D_87E1BA20->unk_24 = 6;
     func_87E17F74(((u8 *)D_87E1BA20) + 0x2260, *(void **)D_87E1BA20);
 }
@@ -80,7 +80,7 @@ s32 func_87E0023C(s32 arg0) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (((u8 *)arg0)[0x2182] & (1 << i)) {
+        if (((u8 *)arg0)[US_JP(0x2182, 0x201A)] & (1 << i)) {
             result = i;
             break;
         }
@@ -150,7 +150,7 @@ void func_87E00394(void) {
     func_87E107B4(((u8 *)D_87E1BA20) + 0x24C8);
     D_87E1BA20->unk_2E04 = 1;
     func_87E13380(((u8 *)D_87E1BA20) + 0x2E08);
-    switch (*(s32 *)(*(u8 **)D_87E1BA20 + 0x2184)) {
+    switch (*(s32 *)(*(u8 **)D_87E1BA20 + US_JP(0x2184, 0x201C))) {
         case 0:
             func_87E0006C();
             func_87E00148();
@@ -174,11 +174,11 @@ void func_87E00394(void) {
             func_87E00360();
             break;
         case 6:
-            func_87E00100(*(s32 *)(*(u8 **)D_87E1BA20 + 0x21F8));
+            func_87E00100(*(s32 *)(*(u8 **)D_87E1BA20 + US_JP(0x21F8, 0x2090)));
             func_87E00360();
             break;
         case 5:
-            func_87E00100(*(s32 *)(*(u8 **)D_87E1BA20 + 0x21F8));
+            func_87E00100(*(s32 *)(*(u8 **)D_87E1BA20 + US_JP(0x21F8, 0x2090)));
             func_87E00360();
             break;
     }
@@ -345,11 +345,11 @@ void func_87E00C70(s32 *arg0) {
         func_87E01F04(((u8 *)D_87E1BA20) + 0x28);
         switch (state) {
             case 1:
-                *(s32 *)(*(u8 **)D_87E1BA20 + 0x2184) = 2;
+                *(s32 *)(*(u8 **)D_87E1BA20 + US_JP(0x2184, 0x201C)) = 2;
                 func_87E00184();
                 break;
             case 0:
-                *(s32 *)(*(u8 **)D_87E1BA20 + 0x2184) = 1;
+                *(s32 *)(*(u8 **)D_87E1BA20 + US_JP(0x2184, 0x201C)) = 1;
                 func_87E00184();
                 break;
             case 2:
@@ -387,9 +387,9 @@ void func_87E00D54(void) {
     base = state;
     result = 0;
     for (i = 0; i < 4; i++) {
-        record = (unk_func_87E00D54_Record *)(base + i * 0x6C0);
+        record = (unk_func_87E00D54_Record *)(base + i * US_JP(0x6C0, 0x678));
         if (!record->unk_6B8_30 &&
-            (state[0x2182] & (1 << i)) != 0 &&
+            (state[US_JP(0x2182, 0x201A)] & (1 << i)) != 0 &&
             (buttons & (1 << i)) != 0) {
             result = 1;
         }
@@ -406,10 +406,10 @@ void func_87E00D54(void) {
 void func_87E00E04(s32 arg0) {
     D_87E1BA20->unk_3114 += 1;
     if (D_87E1BA20->unk_3114 >= 5) {
-        func_87F0EFA0(*(u8 **)D_87E1BA20, (*(u8 **)D_87E1BA20)[0x2182], 1);
-        switch ((*(u8 **)D_87E1BA20)[0x2182]) {
+        func_87F0EFA0(*(u8 **)D_87E1BA20, (*(u8 **)D_87E1BA20)[US_JP(0x2182, 0x201A)], 1);
+        switch ((*(u8 **)D_87E1BA20)[US_JP(0x2182, 0x201A)]) {
             case 15:
-                switch ((*(u8 **)D_87E1BA20)[0x2180]) {
+                switch ((*(u8 **)D_87E1BA20)[US_JP(0x2180, 0x2018)]) {
                     case 0:
                         func_87E000D4();
                         func_87E0027C();
@@ -455,7 +455,7 @@ void func_87E00F4C(s32 arg0) {
             case 1:
             case 2:
             case 3:
-                switch ((*(u8 **)D_87E1BA20)[0x2180]) {
+                switch ((*(u8 **)D_87E1BA20)[US_JP(0x2180, 0x2018)]) {
                     case 0:
                         func_87E000D4();
                         func_87E0027C();
@@ -485,9 +485,9 @@ void func_87E0101C(s32 *state) {
     if (result != 2) {
         switch (result) {
         case 0:
-            switch (*(u8 *)(*(u8 **)D_87E1BA20 + 0x2180)) {
+            switch (*(u8 *)(*(u8 **)D_87E1BA20 + US_JP(0x2180, 0x2018))) {
             case 0:
-                D_87E1BA20->unk_1C = *(s8 *)(*(u8 **)D_87E1BA20 + 0x2183);
+                D_87E1BA20->unk_1C = *(s8 *)(*(u8 **)D_87E1BA20 + US_JP(0x2183, 0x201B));
                 *state = 2;
                 StageFade_StartFromTransparent(5);
                 break;
@@ -501,7 +501,7 @@ void func_87E0101C(s32 *state) {
         case 1:
             func_87E07B74(((u8 *)D_87E1BA20) + 0x734);
             func_87E0006C();
-            if (*(u8 *)(*(u8 **)D_87E1BA20 + 0x2182) == 15) {
+            if (*(u8 *)(*(u8 **)D_87E1BA20 + US_JP(0x2182, 0x201A)) == 15) {
                 func_87E00184();
             } else {
                 func_87E00204();
@@ -521,18 +521,18 @@ void func_87E01128(s32 arg0) {
         func_87E13654();
         return;
     case 1:
-        D_87E1BA20->unk_1C = *(s8 *)(*(u8 **)D_87E1BA20 + 0x2183);
+        D_87E1BA20->unk_1C = *(s8 *)(*(u8 **)D_87E1BA20 + US_JP(0x2183, 0x201B));
         *(s32 *)arg0 = 2;
         StageFade_StartFromTransparent(5);
         return;
     case 2:
         func_87E0006C();
-        switch (*(u8 *)(*(u8 **)D_87E1BA20 + 0x2180)) {
+        switch (*(u8 *)(*(u8 **)D_87E1BA20 + US_JP(0x2180, 0x2018))) {
         case 0:
             func_87E0027C();
             break;
         case 1:
-            if (*(u8 *)(*(u8 **)D_87E1BA20 + 0x2182) == 15) {
+            if (*(u8 *)(*(u8 **)D_87E1BA20 + US_JP(0x2182, 0x201A)) == 15) {
                 func_87E00184();
             } else {
                 func_87E00204();
@@ -712,19 +712,19 @@ s32 func_87E016D8(void *arg0)
   u8 temp_v0;
   ;
   var_v1 = 0;
-  if ((*((u8 *) (((u8 *) arg0) + 0x2182))) & 1)
+  if ((*((u8 *) (((u8 *) arg0) + US_JP(0x2182, 0x201A)))) & 1)
   {
     var_v1 = 1;
   }
-  if ((*((u8 *) (((u8 *) arg0) + 0x2182))) & 2)
+  if ((*((u8 *) (((u8 *) arg0) + US_JP(0x2182, 0x201A)))) & 2)
   {
     var_v1 += 1;
   }
-  if ((*((u8 *) (((u8 *) arg0) + 0x2182))) & 4)
+  if ((*((u8 *) (((u8 *) arg0) + US_JP(0x2182, 0x201A)))) & 4)
   {
     var_v1 += 1;
   }
-  if ((*((u8 *) (((u8 *) arg0) + 0x2182))) & 8)
+  if ((*((u8 *) (((u8 *) arg0) + US_JP(0x2182, 0x201A)))) & 8)
   {
     var_v1 += 1;
   }

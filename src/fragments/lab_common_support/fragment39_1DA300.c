@@ -38,7 +38,7 @@ u16 func_88A00020(void *arg0, void *arg1, void *arg2, u8 arg3)
                 entries = *(u8 ***)(q + 0x10);
                 q[0x15] = 0;
                 do {
-                    _bzero(rec + 8, 0x58);
+                    _bzero(rec + 8, US_JP(0x58, 0x54));
                     if (Deck_ReadEntries(rec + 8, 1, handle) == 0) {
                         break;
                     }
@@ -65,7 +65,7 @@ u16 func_88A00020(void *arg0, void *arg1, void *arg2, u8 arg3)
                     q[0x15] = q[0x15] + 1;
                     *entries++ = rec;
                     count++;
-                    rec += 0x60;
+                    rec += US_JP(0x60, 0x5C);
                 } while (1);
                 Deck_CloseAndInvalidate(handle);
             }

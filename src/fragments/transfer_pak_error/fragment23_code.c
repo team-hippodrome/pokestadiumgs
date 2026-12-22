@@ -263,34 +263,35 @@ s32 func_82A0089C(s32 arg0, u8 *arg1) {
 s32 func_82A009A0(s32 arg0) {
     s32 var_v1;
 
-    var_v1 = 5;
+    var_v1 = US_JP(5, 2);
     switch (arg0) {
         case 1:
-            var_v1 = 11;
+            var_v1 = US_JP(11, 5);
             break;
         case 2:
-            var_v1 = 7;
+            var_v1 = US_JP(7, 3);
             break;
         case 3:
-            var_v1 = 1;
+            var_v1 = US_JP(1, 0);
             break;
         case 4:
-            var_v1 = 15;
+            var_v1 = US_JP(15, 7);
             break;
         case 5:
-            var_v1 = 9;
+            var_v1 = US_JP(9, 4);
             break;
         case 6:
-            var_v1 = 13;
+            var_v1 = US_JP(13, 6);
             break;
         case 7:
-            var_v1 = 3;
+            var_v1 = US_JP(3, 1);
             break;
     }
 
     return var_v1;
 }
 
+#ifndef VERSION_JP
 s32 func_82A00A04(s32 arg0, s32 arg1) {
     s32 var_v1;
 
@@ -325,6 +326,7 @@ s32 func_82A00A04(s32 arg0, s32 arg1) {
 
     return var_v1;
 }
+#endif
 
 s32 func_82A00A90(void *arg0) {
     s32 var_v1;
@@ -346,14 +348,20 @@ s32 func_82A00ABC(s32 arg0, u8 *arg1) {
     u8 *entry;
 
     index = *(s32 *)(arg1 + 0x20);
+#ifndef VERSION_JP
     if (index < 2) {
         var_a1 = 1;
     } else {
         var_a1 = 0;
     }
+#endif
     switch (arg0) {
         case 0:
+#ifdef VERSION_JP
+            *(s16 *)(arg1 + 0x26) = func_82A009A0(*(&D_82A01A09 + index * 4));
+#else
             *(s16 *)(arg1 + 0x26) = func_82A00A04(*(&D_82A01A09 + index * 4), var_a1);
+#endif
             entry = D_82A019C8 + index * 0x10;
             // FAKE: dead test that splits the case-0 block; IDO then schedules the
             // case-1 index*4 shift into the beq delay slot. Diff score 160 without it.

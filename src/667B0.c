@@ -46,6 +46,11 @@ void Game_State02_Run(void) {
         case 5:
             Game_SetState(11);
             break;
+#ifdef VERSION_JP
+        case 6:
+            Game_SetState(18);
+            break;
+#endif
         case 4:
             Game_SetState(19);
             break;

@@ -4,7 +4,7 @@
 #include "global.h"
 
 
-typedef struct {u8 pad[0x1D];u8 value;u8 rest[0x3A];} R;
+typedef struct {u8 pad[0x1D];u8 value;u8 rest[US_JP(0x3A, 0x36)];} R;
 
 typedef struct unk_func_80071210 {
     /* 0x00 */ u8 pad_00[0x14];

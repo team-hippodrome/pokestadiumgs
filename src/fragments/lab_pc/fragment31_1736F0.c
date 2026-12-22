@@ -111,12 +111,18 @@ s32 func_882005F8(void) {
     Box **box;
     u8 count;
     u8 *handle;
+#ifdef VERSION_JP
+    u32 x;
+#else
     s32 n;                  // FAKE: unused; claims the fourth word from the frame top so buf lands at
                             // 0x4C instead of 0x50. Score 5 without it.
+#endif
     u32 j;
     BoxEntry58 **entry;
-    u8 buf[0x58];
+    u8 buf[US_JP(0x58, 0x54)];
+#ifndef VERSION_JP
     u32 x;
+#endif
 
     changed = 0;
     group = (BoxGroup *)D_88A01C30;
@@ -140,9 +146,9 @@ s32 func_882005F8(void) {
                     }
                     entry = (*box)->entries;
                     for (x = 0; x != count; x++) {
-                        _bzero(buf, 0x58);
+                        _bzero(buf, US_JP(0x58, 0x54));
                         Deck_ReadEntries(buf, 1, handle);
-                        if (_bcmp((*entry)->data, buf, 0x58) != 0) {
+                        if (_bcmp((*entry)->data, buf, US_JP(0x58, 0x54)) != 0) {
                             (*box)->changed = 1;
                             changed = (*box)->changed;
                             break;

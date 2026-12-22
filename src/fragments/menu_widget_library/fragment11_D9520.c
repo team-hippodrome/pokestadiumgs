@@ -42,7 +42,9 @@ void func_81601B00(s32 arg0, s32 arg1, s32 arg2) {
     s32 index;
     GbPartyRecord party;
     GbPairRecord pair;
+#ifndef VERSION_JP
     u8 *mon;
+#endif
 
     if (arg1 < 0 || arg1 >= 4 || GbSave_GetPortAvailability(arg1)) {
         return;
@@ -73,9 +75,15 @@ void func_81601B00(s32 arg0, s32 arg1, s32 arg2) {
         if (handle2 != 0) {
             if (Deck_ReadEntries((u8 *)&party, 1, handle2) != 0) {
                 for (index = 0; index < party.data[0x39]; index++) {
+#ifdef VERSION_JP
+                    handle = party.data + 0x3A + index * 2;
+                    if (handle[0] > 0 && handle[1] > 0) {
+                        func_816019C0(arg0, handle[0], arg2);
+#else
                     mon = party.data + 0x3A + index * 2;
                     if (mon[0] > 0 && mon[1] > 0) {
                         func_816019C0(arg0, mon[0], arg2);
+#endif
                     }
                 }
                 Deck_Close(handle2);

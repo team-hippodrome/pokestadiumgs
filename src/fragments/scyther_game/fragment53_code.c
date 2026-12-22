@@ -149,7 +149,11 @@ void func_86500780(s32 arg0, S1_GraphNode *arg1) {
    }
   }
   for (i = 0; i < 14; i++) vtx[i] = D_8650C160[i];
+#ifdef VERSION_JP
+  scale *= 35.0f * *(f32 *)((u8 *)st + 0x64);
+#else
   scale *= 35.0f;
+#endif
   for (j = 0; j < 7; j++) {
    vtx[D_8650C84C[j]].v.ob[1] = *(s32 *)((u8 *)st + 0x5C) + scale;
    vtx[D_8650C868[j]].v.ob[1] = *(s32 *)((u8 *)st + 0x5C) - scale;

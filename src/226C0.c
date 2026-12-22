@@ -18,8 +18,8 @@ void Audio_InitPlayers(s32 arg0, s32 arg1) {
         /* intentionally empty */
     }
     AudioLoad_Init();
-    AudioThread_QueueCmdF32(0x41010000, 0.63f);
-    AudioThread_QueueCmdF32(0x41000000, 0.81f);
+    AudioThread_QueueCmdF32(0x41010000, US_JP(0.63f, 0.7f));
+    AudioThread_QueueCmdF32(0x41000000, US_JP(0.81f, 0.9f));
 }
 
 extern void Audio_InitPlayers(s32, s32);
@@ -69,7 +69,7 @@ void Audio_Update(void) {
         AudioThread_QueueCmdS32(0x82010000, 0);
         D_80090B80 = 1;
         AudioThread_QueueCmdS32(0x82020600, 0);
-        AudioThread_QueueCmdF32(0x41020000, 0.648f);
+        AudioThread_QueueCmdF32(0x41020000, US_JP(0.648f, 0.72f));
         D_80090094 = 0;
     }
     switch ((u32)D_80094570) {

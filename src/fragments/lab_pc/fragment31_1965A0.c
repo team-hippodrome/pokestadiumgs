@@ -214,7 +214,7 @@ void func_88223850(void) {
     s8 c;
 
     gSPDisplayList(D_800D0510++, D_80094DE0);
-    func_880008B0(0xB2, 0xB3, 0xE4);
+    func_880008B0(US_JP(0xB2, 0xAA), 0xB3, 0xE4);
     n = F(0x26, s16) == 0 ? 9 : 0xA;
     for (i = 0, y = 0xC0; i < 2; i++, y += 0x26) {
         g = D_800D0510++;
@@ -229,7 +229,7 @@ void func_88223850(void) {
             g->words.w1 = (unsigned int)(0x39CF39CF);
             g->words.w0 = _SHIFTL(G_SETFILLCOLOR, 24, 8);
         }
-        gDPFillRectangle(D_800D0510++, 185, y, 277, y + 0x19);
+        gDPFillRectangle(D_800D0510++, US_JP(185, 177), y, US_JP(277, 269), y + 0x19);
     }
     y = 0xD1 - F(0x26, s16);
     for (i = 0; i < n; i++, y += 0x17) {
@@ -256,7 +256,7 @@ void func_88223850(void) {
                 gDPSetFillColor(D_800D0510++, 0x09A909A9);
             }
         }
-        gDPFillRectangle(D_800D0510++, 294, a3, 398, a1);
+        gDPFillRectangle(D_800D0510++, US_JP(294, 286), a3, US_JP(398, 390), a1);
         a1++;
         if (a1 < 0x19F) {
             gDPPipeSync(D_800D0510++);
@@ -265,7 +265,7 @@ void func_88223850(void) {
             } else {
                 gDPSetFillColor(D_800D0510++, 0x7D3F7D3F);
             }
-            gDPFillRectangle(D_800D0510++, 294, a1, 398, a1);
+            gDPFillRectangle(D_800D0510++, US_JP(294, 286), a1, US_JP(398, 390), a1);
         }
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
@@ -273,18 +273,18 @@ void func_88223850(void) {
     Texture_LoadBlock(D_8800ECFC);
     Texture_LoadMultiBlock(D_8800ED04, 0x20, 1);
     Texture_LoadMultiBlock(D_8800ECC8, 0x100, 2);
-    func_88002EC0(0x123, 0xBD, 0x6F, 0xF6, 3);
+    func_88002EC0(US_JP(0x123, 0x11B), 0xBD, 0x6F, 0xF6, 3);
     for (i = 0, y = 0xBD; i < 2; i++, y += 0x26) {
-        func_88002EC0(0xB6, y, 0x63, 0x20, 3);
+        func_88002EC0(US_JP(0xB6, 0xAE), y, 0x63, 0x20, 3);
     }
     for (i = 0, y = 0x10B; i < 2; i++, y += 0x24) {
-        func_88002EC0(0xBC, y, 0x57, 0x1E, 2);
+        func_88002EC0(US_JP(0xBC, 0xB4), y, 0x57, 0x1E, 2);
     }
-    func_88002EC0(0x126, 0xC0, 0x69, 0x11, 2);
-    func_88002EC0(0x126, 0x19F, 0x69, 0x11, 2);
-    func_88000C2C((F(0xE, s16) == 0 && F(0x26, s16) == 0) ? 0 : 1, 0x141, 0xC4, 0x153, 0xC4,
-                  ((u16)F(0x10, u16) - F(0x12, u8) == F(0xE, s16)) ? 0 : 1, 0x153, 0x1A3, 0x167, 0x1A3);
-    func_80006F70(&D_800D0510, 0x126, 0xD1, 0x69, 0xCE);
+    func_88002EC0(US_JP(0x126, 0x11E), 0xC0, 0x69, 0x11, 2);
+    func_88002EC0(US_JP(0x126, 0x11E), 0x19F, 0x69, 0x11, 2);
+    func_88000C2C((F(0xE, s16) == 0 && F(0x26, s16) == 0) ? 0 : 1, US_JP(0x141, 0x139), 0xC4, US_JP(0x153, 0x14B), 0xC4,
+                  ((u16)F(0x10, u16) - F(0x12, u8) == F(0xE, s16)) ? 0 : 1, US_JP(0x153, 0x14B), 0x1A3, US_JP(0x167, 0x15F), 0x1A3);
+    func_80006F70(&D_800D0510, US_JP(0x126, 0x11E), 0xD1, 0x69, 0xCE);
     g = D_800D0510++;
     g->words.w1 = 0;
     g->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8);
@@ -293,7 +293,7 @@ void func_88223850(void) {
     TextureFont_SetSpacing(1);
     y = 0xD5 - F(0x26, s16);
     for (i = 0; i < n; i++, y += 0x17) {
-        TextureFont_Printf(0x13C, y, 2, "%d", i - (-1 - F(0xE, s16)));
+        TextureFont_Printf(US_JP(0x13C, 0x134), y, 2, "%d", i - (-1 - F(0xE, s16)));
     }
     Font_ResetDrawState();
     func_880006BC(&D_88005FA0);
@@ -302,27 +302,27 @@ void func_88223850(void) {
     for (i = 0; i < n; i++, y += 0x17) {
         c = SELECTED(i);
         func_880006E0(func_88000510(buf, c));
-        Font_DrawString(D_8800687C, 0x145, y, Type_GetName(c), 1);
+        Font_DrawString(D_8800687C, US_JP(0x145, 0x13D), y, Type_GetName(c), 1);
     }
     func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
     Font_SetActive(4, 1);
     func_880006E0(&D_88005FA0);
-    Font_DrawString(D_8800687C, 0xB2, 0x9D, Text_GetString(0x25, 0x34), 1);
+    Font_DrawString(D_8800687C, US_JP(0xB2, 0xAA), 0x9D, Text_GetString(0x25, 0x34), 1);
     Font_SetActive(8, 1);
     y = 0xC3;
     for (i = 0; i < 2; i++, y += 0x26) {
         if (((s8 *)(ST + 0x36))[i] == -1) {
             func_880006E0(&D_88005FA0);
-            Font_DrawAlignedText(0xE7, y, 1, Text_GetString(0x25, 0x39));
+            Font_DrawAlignedText(US_JP(0xE7, 0xDF), y, 1, Text_GetString(0x25, 0x39));
         } else {
             c = ((s8 *)(ST + 0x36))[i];
             func_880006E0(func_88000510(buf, c));
-            Font_DrawAlignedText(0xE7, y, 1, Type_GetName(c));
+            Font_DrawAlignedText(US_JP(0xE7, 0xDF), y, 1, Type_GetName(c));
         }
     }
     func_880006E0(&D_88005FA0);
     for (i = 0, y = 0x110; i < 2; i++, y += 0x24) {
-        Font_DrawAlignedText(0xE7, y, 1, Text_GetString(0x25, i + 0x32));
+        Font_DrawAlignedText(US_JP(0xE7, 0xDF), y, 1, Text_GetString(0x25, i + 0x32));
         if (func_8821B7C0() == 0) {
             Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0x64);
         }
@@ -331,13 +331,13 @@ void func_88223850(void) {
     if (F(0x30, s32) != 0) {
         s16 v = F(0x34, s16);
         if (v >= 2) {
-            Ui_DrawGoldCorners(0xB7, v * 0x24 + 0xBE, 0x61, 0x28);
+            Ui_DrawGoldCorners(US_JP(0xB7, 0xAF), v * 0x24 + 0xBE, 0x61, 0x28);
         } else {
-            Ui_DrawGoldCorners(0xB1, v * 0x26 + 0xB8, 0x6D, 0x2A);
+            Ui_DrawGoldCorners(US_JP(0xB1, 0xA9), v * 0x26 + 0xB8, 0x6D, 0x2A);
         }
     } else {
-        Ui_DrawGoldCorners(0x123, F(0x14, s16) - 3, 0x6F, 0x1C);
-        Ui_DrawSelectionCorners(0xB1, F(0x34, s16) * 0x26 + 0xB8, 0x6D, 0x2A, 0x96, 0x96, 0x5A, 0);
+        Ui_DrawGoldCorners(US_JP(0x123, 0x11B), F(0x14, s16) - 3, 0x6F, 0x1C);
+        Ui_DrawSelectionCorners(US_JP(0xB1, 0xA9), F(0x34, s16) * 0x26 + 0xB8, 0x6D, 0x2A, 0x96, 0x96, 0x5A, 0);
     }
 }
 
@@ -352,7 +352,7 @@ void func_882241B8(void) {
     s32 first_refresh_rate;
 
     D_88234850 = (s32)Util_Malloc(0x38);
-    result = func_88004804(0, 3, 167, 146, 0, 1, 220, 220, 180,
+    result = func_88004804(0, 3, US_JP(167, 159), 146, 0, 1, 220, 220, 180,
                            func_882235CC, func_88223850, func_88223320,
                            func_88223348, 0, 0);
     *(void **)D_88234850 = (u8 *)D_8800ED50 + result * 0x4C;

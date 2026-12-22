@@ -57,10 +57,10 @@ s32 func_8130251C() {
 
     func_8000612C();
     for (i = 0; i < 4; i++) {
-        ((F14SelectionByte *)(D_81327800.unk_A17C + 0x904 + i * 0xC))[0] = *(F14SelectionByte *)D_813122A0;
+        ((F14SelectionByte *)(D_81327800.unk_A17C + US_JP(0x904, 0x8A4) + i * 0xC))[0] = *(F14SelectionByte *)D_813122A0;
     }
     D_81327800.unk_A180 = BinArchive_Open(RomTable_GetArchiveAddress(0xB), 0, 1, 0);
-    D_81327800.unk_A178 = func_80071B20(D_81327800.unk_A180, func_80071914(*(s32 *)(D_81327800.unk_A17C + 0x940)));
+    D_81327800.unk_A178 = func_80071B20(D_81327800.unk_A180, func_80071914(*(s32 *)(D_81327800.unk_A17C + US_JP(0x940, 0x8E0))));
     blk = MainPool_AllocState(main_pool_get_available(), 0);
     D_81327800.unk_A174 = func_81600E28(blk, 1, 0x1C);
     MainPool_FinalizeAllocation(blk);
@@ -79,8 +79,8 @@ void func_81302634(void) {
 
 extern s32 BattleSetup_GetCastleRegion(s32);
 void func_8130267C(u8 *arg0) {
-    if (*(s16 *)(*(u8 **)(arg0 + 0x940) + 0x34) == 6) {
-        s32 result = BattleSetup_GetCastleRegion(*(u16 *)(arg0 + 0x952));
+    if (*(s16 *)(*(u8 **)(arg0 + US_JP(0x940, 0x8E0)) + 0x34) == 6) {
+        s32 result = BattleSetup_GetCastleRegion(*(u16 *)(arg0 + US_JP(0x952, 0x8F2)));
         if (result == 0 || result == 1 || result == 2)
             StageContext_SetClearColor(1);
     }
@@ -183,11 +183,11 @@ void func_81302854(void) {
 
 void Fragment14_PreloadSelectionResource(u8 *arg0) {
     u16 message;
-    u8 *metadata = *(u8 **)(arg0 + 0x940);
+    u8 *metadata = *(u8 **)(arg0 + US_JP(0x940, 0x8E0));
     message = *(u16 *)(metadata + 0x3A);
     switch (*(s16 *)(metadata + 0x34)) {
     case 6:
-        switch (BattleSetup_GetCastleRegion(*(u16 *)(arg0 + 0x952))) {
+        switch (BattleSetup_GetCastleRegion(*(u16 *)(arg0 + US_JP(0x952, 0x8F2)))) {
         case 0:
             message = 0x1A;
             break;
@@ -203,7 +203,7 @@ void Fragment14_PreloadSelectionResource(u8 *arg0) {
         message = 0x17;
         break;
     }
-    switch (*(u16 *)(arg0 + 0x950) & 0xFF00) {
+    switch (*(u16 *)(arg0 + US_JP(0x950, 0x8F0)) & 0xFF00) {
     case 0x400:
         message = 0xE;
         break;
@@ -228,7 +228,7 @@ s32 func_813029F0(s32 arg0, s32 arg1) {
     s32 sp24;
     s32 temp_v0;
 
-    _bzero(&D_81317800, 0x1A188);
+    _bzero(&D_81317800, US_JP(0x1A188, 0x1A098));
     D_8133197C = arg1;
     main_pool_push_state(0x50504B50);
     temp_v0 = StageContext_GetCurrent();

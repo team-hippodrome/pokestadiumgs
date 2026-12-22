@@ -141,24 +141,24 @@ s32 func_82F00460(u8 *arg0) {
     u8 index;
     u8 *mon;
 
-    if (*(u8 *)(arg0 + 0xEDF) == *(u8 *)(arg0 + 0xECE)) {
+    if (*(u8 *)(arg0 + US_JP(0xEDF, 0xEC7)) == *(u8 *)(arg0 + US_JP(0xECE, 0xEB6))) {
         return 0;
     }
-    func_82F001CC(arg0 + 0xED1, ((u8 (*)[0x58])arg0)[*(u8 *)(arg0 + 0xECE)] - 0x20, *(s32 *)(arg0 + 0xEC8));
-    mon = ((u8 (*)[0x58])arg0)[*(u8 *)(arg0 + 0xECE)];
-    if (*(u8 *)(mon - 0x20) == 0) {
+    func_82F001CC(arg0 + US_JP(0xED1, 0xEB9), ((u8 (*)[US_JP(0x58, 0x54)])arg0)[*(u8 *)(arg0 + US_JP(0xECE, 0xEB6))] - US_JP(0x20, 0x1C), *(s32 *)(arg0 + US_JP(0xEC8, 0xEB0)));
+    mon = ((u8 (*)[US_JP(0x58, 0x54)])arg0)[*(u8 *)(arg0 + US_JP(0xECE, 0xEB6))];
+    if (*(u8 *)(mon - US_JP(0x20, 0x1C)) == 0) {
         return 0;
     }
-    func_8004C54C(0x19, (s32)(mon + 0x14));
-    Icon_LoadForPokemon(arg0 + 0x248, 0, ((u8 (*)[0x58])arg0)[*(u8 *)(arg0 + 0xECE)] - 0x20);
+    func_8004C54C(0x19, (s32)(mon + US_JP(0x14, 0x18)));
+    Icon_LoadForPokemon(arg0 + US_JP(0x248, 0x230), 0, ((u8 (*)[US_JP(0x58, 0x54)])arg0)[*(u8 *)(arg0 + US_JP(0xECE, 0xEB6))] - US_JP(0x20, 0x1C));
     // Read the selected slot once: the store to 0xEDF and the loop's stride both use it.
-    index = *(u8 *)(arg0 + 0xECE);
-    *(s32 *)(arg0 + 0xEE4) = 1;
-    *(u8 *)(arg0 + 0xEDF) = index;
+    index = *(u8 *)(arg0 + US_JP(0xECE, 0xEB6));
+    *(s32 *)(arg0 + US_JP(0xEE4, 0xECC)) = 1;
+    *(u8 *)(arg0 + US_JP(0xEDF, 0xEC7)) = index;
     // Clear the busy flag if any of the slot's four state bytes is zero.
     for (i = 0; i < 4; i++) {
-        if (*(u8 *)((u8 *)arg0 + index * 0x58 + i - 0x1E) == 0) {
-            *(s32 *)(arg0 + 0xEE4) = 0;
+        if (*(u8 *)((u8 *)arg0 + index * US_JP(0x58, 0x54) + i - US_JP(0x1E, 0x1A)) == 0) {
+            *(s32 *)(arg0 + US_JP(0xEE4, 0xECC)) = 0;
             break;
         }
     }
@@ -168,8 +168,8 @@ s32 func_82F00460(u8 *arg0) {
 
 void func_82F00580(u8 *arg0) {
     // FAKE: the comma expression puts arg0 second in the addu; diff score 10 without it.
-    func_8004C54C(65, Move_GetName((arg0[0xECF] + (0, arg0))[0xED0]));
-    func_8004C54C(66, Move_GetName(((u8(*)[0x58])arg0)[arg0[0xECE]][arg0[0xED0] - 31]));
+    func_8004C54C(65, Move_GetName((arg0[US_JP(0xECF, 0xEB7)] + (0, arg0))[US_JP(0xED0, 0xEB8)]));
+    func_8004C54C(66, Move_GetName(((u8(*)[US_JP(0x58, 0x54)])arg0)[arg0[US_JP(0xECE, 0xEB6)]][arg0[US_JP(0xED0, 0xEB8)] - US_JP(31, 27)]));
 }
 
 void func_82F005F8(void *arg0, s32 arg1) {
@@ -217,12 +217,12 @@ void func_82F006C8(void *arg0, s32 arg1) {
 }
 
 void func_82F006F4(void *arg0) {
-    (*(s8 **)((u8 *)arg0 + 0xEF4))[0x244] =
-        *(s8 *)((u8 *)arg0 - ((s32)0 - (s32)*(u8 *)((u8 *)arg0 + 0xECE)) + 0xEEB);
-    (*(s8 **)((u8 *)arg0 + 0xEF4))[0x245] =
-        *(u8 *)((u8 *)arg0 + 0xED0) - 1;
-    (*(s8 **)((u8 *)arg0 + 0xEF4))[0x246] =
-        *(u8 *)((u8 *)arg0 - ((s32)0 - (s32)*(u8 *)((u8 *)arg0 + 0xECF)) + 0xED0);
+    (*(s8 **)((u8 *)arg0 + US_JP(0xEF4, 0xEDC)))[US_JP(0x244, 0x22C)] =
+        *(s8 *)((u8 *)arg0 - ((s32)0 - (s32)*(u8 *)((u8 *)arg0 + US_JP(0xECE, 0xEB6))) + US_JP(0xEEB, 0xED3));
+    (*(s8 **)((u8 *)arg0 + US_JP(0xEF4, 0xEDC)))[US_JP(0x245, 0x22D)] =
+        *(u8 *)((u8 *)arg0 + US_JP(0xED0, 0xEB8)) - 1;
+    (*(s8 **)((u8 *)arg0 + US_JP(0xEF4, 0xEDC)))[US_JP(0x246, 0x22E)] =
+        *(u8 *)((u8 *)arg0 - ((s32)0 - (s32)*(u8 *)((u8 *)arg0 + US_JP(0xECF, 0xEB7))) + US_JP(0xED0, 0xEB8));
 }
 
 void func_82F00730(void *arg0, s32 arg1) {
@@ -239,11 +239,11 @@ void func_82F00730(void *arg0, s32 arg1) {
 }
 
 void func_82F00788(void *arg0) {
-    (*(s8 **)((u8 *)arg0 + 0xEF4))[0x244] =
-        *(s8 *)((u8 *)arg0 - ((s32)0 - (s32)*(u8 *)((u8 *)arg0 + 0xECE)) + 0xEEB);
-    (*(s8 **)((u8 *)arg0 + 0xEF4))[0x245] = -1;
-    (*(s8 **)((u8 *)arg0 + 0xEF4))[0x246] =
-        *(u8 *)((u8 *)arg0 - ((s32)0 - (s32)*(u8 *)((u8 *)arg0 + 0xECF)) + 0xED0);
+    (*(s8 **)((u8 *)arg0 + US_JP(0xEF4, 0xEDC)))[US_JP(0x244, 0x22C)] =
+        *(s8 *)((u8 *)arg0 - ((s32)0 - (s32)*(u8 *)((u8 *)arg0 + US_JP(0xECE, 0xEB6))) + US_JP(0xEEB, 0xED3));
+    (*(s8 **)((u8 *)arg0 + US_JP(0xEF4, 0xEDC)))[US_JP(0x245, 0x22D)] = -1;
+    (*(s8 **)((u8 *)arg0 + US_JP(0xEF4, 0xEDC)))[US_JP(0x246, 0x22E)] =
+        *(u8 *)((u8 *)arg0 - ((s32)0 - (s32)*(u8 *)((u8 *)arg0 + US_JP(0xECF, 0xEB7))) + US_JP(0xED0, 0xEB8));
 }
 
 void func_82F007C0(void *arg0, s32 arg1) {
@@ -287,17 +287,17 @@ void func_82F00860(s32 arg0, void *arg1, void *arg2) {
     alpha = (s32)(255.0f * fade);
     Font_SetEnvColor(0xFF, 0xFF, 0xFF, alpha);
     for (i = 0; i != 6; i++) {
-        if (*(u8 *)(base + i * 0x58 + 0x38) == 0) {
+        if (*(u8 *)(base + i * US_JP(0x58, 0x54) + 0x38) == 0) {
             continue;
         }
-        text = base + i * 0x58 + 0x6C;
-        if ((*(s32 *)((u8 *)entry + 0x20) != 0) && ((i + 1) == *(u8 *)(base + 0xECE))) {
+        text = base + i * US_JP(0x58, 0x54) + 0x6C;
+        if ((*(s32 *)((u8 *)entry + 0x20) != 0) && ((i + 1) == *(u8 *)(base + US_JP(0xECE, 0xEB6)))) {
             Font_SetEnvColor(0xFF, 0xFF, 0, alpha);
         }
         Font_Printf(*(s16 *)((u8 *)arg2 + 0) + ((i % 2) * 0x6C) + 0xC,
                       *(s16 *)((u8 *)arg2 + 2) + ((i / 2) * 0x1A) + 0xA,
                       text);
-        if ((*(s32 *)((u8 *)entry + 0x20) != 0) && ((i + 1) == *(u8 *)(base + 0xECE))) {
+        if ((*(s32 *)((u8 *)entry + 0x20) != 0) && ((i + 1) == *(u8 *)(base + US_JP(0xECE, 0xEB6)))) {
             Font_SetEnvColor(0xFF, 0xFF, 0xFF, alpha);
         }
     }
@@ -313,14 +313,14 @@ void func_82F00A3C(void *arg0, s32 arg1) {
         return;
     }
     if (arg1 != 0) {
-        if (*(u8 *)((u8 *)(u32)arg0 + arg1 * 0x58 - 0x20) > 0) {
-            if (*(s8 *)((u8 *)(u32)arg0 + arg1 + 0xEEB) < 0) {
+        if (*(u8 *)((u8 *)(u32)arg0 + arg1 * US_JP(0x58, 0x54) - US_JP(0x20, 0x1C)) > 0) {
+            if (*(s8 *)((u8 *)(u32)arg0 + arg1 + US_JP(0xEEB, 0xED3)) < 0) {
                 *(u8 *)((u8 *)(u32)arg0 + 0x1E) = 4;
                 Audio_PlayCue(5);
-            } else if (*(s32 *)((u8 *)(u32)arg0 + 0xEE8) != 0) {
+            } else if (*(s32 *)((u8 *)(u32)arg0 + US_JP(0xEE8, 0xED0)) != 0) {
                 *(u8 *)((u8 *)(u32)arg0 + 0x1E) = 3;
                 Audio_PlayCue(5);
-            } else if (*(u8 *)((u8 *)(u32)arg0 + 0xED1) != 0) {
+            } else if (*(u8 *)((u8 *)(u32)arg0 + US_JP(0xED1, 0xEB9)) != 0) {
                 *(u8 *)((u8 *)(u32)arg0 + 0x1E) = 5;
                 Audio_PlayCue(0x90);
             } else {
@@ -359,12 +359,12 @@ void func_82F00B28(void *arg0, s32 arg1) {
     }
     // Records are 0x58 bytes long, selected by the u8 index at 0xEDF; arg1 then indexes the
     // byte inside the record, biased by 0x1F.
-    if (((u8 (*)[0x58])base)[base[0xEDF]][arg1 - 0x1F] != 0) {
-        s32 value = ((u8 (*)[0x58])base)[base[0xEDF]][arg1 - 0x1F];
+    if (((u8 (*)[US_JP(0x58, 0x54)])base)[base[US_JP(0xEDF, 0xEC7)]][arg1 - US_JP(0x1F, 0x1B)] != 0) {
+        s32 value = ((u8 (*)[US_JP(0x58, 0x54)])base)[base[US_JP(0xEDF, 0xEC7)]][arg1 - US_JP(0x1F, 0x1B)];
 
         //!bug switch values outside 0..7 leave result uninitialized; the unsigned bound test
         // also sends negative values down that path.
-        switch (*(s32 *)(base + 0xEC8)) {
+        switch (*(s32 *)(base + US_JP(0xEC8, 0xEB0))) {
         case 0:
         case 1:
         case 2:
@@ -438,7 +438,7 @@ void func_82F00CF4(s32 arg0, u8 *arg1, s16 *arg2) {
     s32 alpha;
     u8 type; // FAKE: holding the first type in a declared u8 orders the beq operands and stack temps.
 
-    mon = ((MonRec58 *)(arg1 + 0x38))[arg1[0xECE] - 1].b;
+    mon = ((MonRec58 *)(arg1 + 0x38))[arg1[US_JP(0xECE, 0xEB6)] - 1].b;
     fade = func_818055E0((void *)arg0, arg1);
     entry = func_818054D0((void *)arg0, arg1[0x1F]);
     x = arg2[0];
@@ -459,7 +459,7 @@ void func_82F00CF4(s32 arg0, u8 *arg1, s16 *arg2) {
         if ((type = Pokemon_GetType1(mon[0])) != Pokemon_GetType2(mon[0])) {
             Texture_Draw(x + 0x56, y + 0x4E, (s32)func_82F00020(Pokemon_GetType2(mon[0])), 0, 0);
         }
-        Icon_Draw(x + 0xC, y + 0x24, (s32)arg1 + 0x248, 0, 1);
+        Icon_Draw(x + 0xC, y + 0x24, (s32)arg1 + US_JP(0x248, 0x230), 0, 1);
         gSPDisplayList(D_800D0510++, D_80094F50);
         Font_ResetDrawState();
         alpha = 255.0f * fade;
@@ -474,7 +474,7 @@ void func_82F00CF4(s32 arg0, u8 *arg1, s16 *arg2) {
         for (i = 0; i < 4; i++) {
             if (mon[2 + i] > 0) {
                 rgb = func_81602C68(Move_GetType(mon[2 + i]));
-                if (*(s32 *)(entry + 0x20) != 0 && (i + 1) == arg1[0xED0]) {
+                if (*(s32 *)(entry + 0x20) != 0 && (i + 1) == arg1[US_JP(0xED0, 0xEB8)]) {
                     Font_SetEnvColor(0xFF, 0xFF, 0, alpha);
                 } else {
                     Font_SetEnvColor(rgb[0], rgb[1], rgb[2], alpha);
@@ -499,9 +499,9 @@ void func_82F01220(void *arg0, s32 arg1) {
         Audio_PlayCue(3);
         return;
     }
-    if (((u8 *)arg0)[0xED0 + arg1] > 0) {
+    if (((u8 *)arg0)[US_JP(0xED0, 0xEB8) + arg1] > 0) {
         Audio_PlayCue(0x90);
-        ((u8 *)arg0)[0x1E] = (*(s32 *)((u8 *)arg0 + 0xEE4) != 0) ? 6 : 9;
+        ((u8 *)arg0)[0x1E] = (*(s32 *)((u8 *)arg0 + US_JP(0xEE4, 0xECC)) != 0) ? 6 : 9;
     } else if (arg1 != 0) {
         Audio_PlayCue(5);
     }
@@ -535,14 +535,14 @@ void func_82F012AC(s32 arg0, u8 *arg1, s16 *arg2) {
         y += arg2[1] + 40;
         if (!arg1) {}
         if (!arg1) {}
-        if (move[3793] > 0) {
-            color = func_81602C68(Move_GetType(move[3793]));
-            if (*(s32 *)(entry + 32) && i + 1 == arg1[3791]) {
+        if (move[US_JP(3793, 3769)] > 0) {
+            color = func_81602C68(Move_GetType(move[US_JP(3793, 3769)]));
+            if (*(s32 *)(entry + 32) && i + 1 == arg1[US_JP(3791, 3767)]) {
                 Font_SetEnvColor(255, 255, 0, (s32)((f32)255.0 * fade));
             } else {
                 Font_SetEnvColor(color[0], color[1], color[2], alpha);
             }
-            Font_Printf(x, y, Move_GetName(move[3793]));
+            Font_Printf(x, y, Move_GetName(move[US_JP(3793, 3769)]));
         }
     }
     Font_EndDraw();
@@ -550,13 +550,13 @@ void func_82F012AC(s32 arg0, u8 *arg1, s16 *arg2) {
     gSPDisplayList((*display)++, D_80094E38);
     gDPSetEnvColor((*display)++, 255, 255, 255, (u32)alpha_float);
     for (i = 0, move = arg1; i != 14; i++, move++) {
-        type = Move_GetType(move[3793]);
+        type = Move_GetType(move[US_JP(3793, 3769)]);
         x = (i % 2) * 168;
         x += arg2[0] + 12;
         y = (i / 2) * 26;
         y += arg2[1] + 40;
         if (!arg1) {}
-        if (move[3793] != 0) {
+        if (move[US_JP(3793, 3769)] != 0) {
             Texture_Draw(x, y, func_82F00020(type), 0, 0);
         }
     }
@@ -622,7 +622,7 @@ void func_82F019CC(void *arg0, void *arg1, s16 *arg2) {
 
     weight = func_818055E0(arg0, (u8 *)arg1);
     WidgetResources_DrawRecords((s32)arg0, (s32)arg1, (s32)arg2);
-    value = ((u8 (*)[88])arg1)[((u8 *)arg1)[3790]][((u8 *)arg1)[3792] - 31];
+    value = ((u8 (*)[US_JP(88, 84)])arg1)[((u8 *)arg1)[US_JP(3790, 3766)]][((u8 *)arg1)[US_JP(3792, 3768)] - US_JP(31, 27)];
     func_82F01658(arg2[0], arg2[1], value, weight);
     WidgetResources_DrawSelection((s32)arg0, (s32)arg1, (s32)arg2);
 }
@@ -647,8 +647,8 @@ s32 func_82F01A5C(void *arg0) {
 
     base = (u8 *)arg0 + 0x38;
     // Roster pointer; holds the same object whose buffer is cleared next.
-    state = *(u8 **)((u8 *)arg0 + 0xEF4);
-    _bzero(base, 0x210);
+    state = *(u8 **)((u8 *)arg0 + US_JP(0xEF4, 0xEDC));
+    _bzero(base, US_JP(0x210, 0x1F8));
     // Count occupied roster entries (stride 0x60), up to six.
     count = 0;
     probe = state;
@@ -657,7 +657,7 @@ s32 func_82F01A5C(void *arg0) {
             break;
         }
         count++;
-        probe += 0x60;
+        probe += US_JP(0x60, 0x5C);
     }
     if (count > 0) {
         index = 0;
@@ -665,23 +665,23 @@ s32 func_82F01A5C(void *arg0) {
         out = (unk_func_82F01A5C *)base;
         do {
             // 1-based port id; 1-4 are the four Transfer Pak ports.
-            port = ((s8 *)record)[0x58] - 1;
+            port = ((s8 *)record)[US_JP(0x58, 0x54)] - 1;
             *out = *(unk_func_82F01A5C *)record;
             if (port >= 0 && port < 4) {
                 if (GbSave_GetPortAvailability(port) == 0) {
                     GbPak_EnablePullShutdown(port);
-                    *(s32 *)((u8 *)arg0 + 0xEC8) = func_8005D92C(port);
-                    *(s32 *)((u8 *)arg0 + 0xEE8) = func_8005DF20(port);
-                    ((u8 *)arg0)[0xEEC + index] = index;
+                    *(s32 *)((u8 *)arg0 + US_JP(0xEC8, 0xEB0)) = func_8005D92C(port);
+                    *(s32 *)((u8 *)arg0 + US_JP(0xEE8, 0xED0)) = func_8005DF20(port);
+                    ((u8 *)arg0)[US_JP(0xEEC, 0xED4) + index] = index;
                 } else {
                     return 0;
                 }
             } else {
                 // No cartridge in the slot.
-                ((s8 *)arg0)[0xEEC + index] = -1;
+                ((s8 *)arg0)[US_JP(0xEEC, 0xED4) + index] = -1;
             }
             index++;
-            record += 0x60;
+            record += US_JP(0x60, 0x5C);
             out++;
         } while (index != count);
     }
@@ -690,15 +690,15 @@ s32 func_82F01A5C(void *arg0) {
 
 extern void func_81804954(void *, s32, s32, void *, s32);
 s32 func_82F01BAC(void *arg0, s32 arg1, void *arg2) {
-    _bzero(arg0, 0xEF8);
-    *(s32 *)((u8 *)(u32)arg0 + 0xEF4) = (s32)arg2;
-    *(s8 *)((u8 *)(u32)arg2 + 0x244) = -1;
+    _bzero(arg0, US_JP(0xEF8, 0xEE0));
+    *(s32 *)((u8 *)(u32)arg0 + US_JP(0xEF4, 0xEDC)) = (s32)arg2;
+    *(s8 *)((u8 *)(u32)arg2 + US_JP(0x244, 0x22C)) = -1;
     if (func_82F01A5C(arg0) == 0) {
         return 0;
     }
     func_81804954(
         arg0,
-        *(u8 *)((u8 *)(u32)*(s32 *)((u8 *)(u32)arg0 + 0xEF4) + 0x240),
+        *(u8 *)((u8 *)(u32)*(s32 *)((u8 *)(u32)arg0 + US_JP(0xEF4, 0xEDC)) + US_JP(0x240, 0x228)),
         0xB,
         D_82F03100,
         arg1);
@@ -727,12 +727,12 @@ s32 func_82F01C34(s32 arg0) {
         func_81600AF0((*(s32 *)((u8 *)(&D_82F032C0) + (4))), (s32) &D_82F02B28, 1);
         func_81600AF0((*(s32 *)((u8 *)(&D_82F032C0) + (4))), (s32) &D_82F02F48, 1);
     }
-    if ((*(u8 *)((u8 *)(&D_82F032C0) + (0xECF))) != (*(u8 *)((u8 *)(&D_82F032C0) + (0xEE0)))) {
-        (*(u8 *)((u8 *)(&D_82F032C0) + (0xEE0))) = (u8) (*(u8 *)((u8 *)(&D_82F032C0) + (0xECF)));
+    if ((*(u8 *)((u8 *)(&D_82F032C0) + (US_JP(0xECF, 0xEB7)))) != (*(u8 *)((u8 *)(&D_82F032C0) + (US_JP(0xEE0, 0xEC8))))) {
+        (*(u8 *)((u8 *)(&D_82F032C0) + (US_JP(0xEE0, 0xEC8)))) = (u8) (*(u8 *)((u8 *)(&D_82F032C0) + (US_JP(0xECF, 0xEB7))));
         func_81600AF0((*(s32 *)((u8 *)(&D_82F032C0) + (4))), (s32) &D_82F0305C, 1);
     }
-    if ((*(u8 *)((u8 *)(&D_82F032C0) + (0xED0))) != (*(u8 *)((u8 *)(&D_82F032C0) + (0xEE1)))) {
-        (*(u8 *)((u8 *)(&D_82F032C0) + (0xEE1))) = (u8) (*(u8 *)((u8 *)(&D_82F032C0) + (0xED0)));
+    if ((*(u8 *)((u8 *)(&D_82F032C0) + (US_JP(0xED0, 0xEB8)))) != (*(u8 *)((u8 *)(&D_82F032C0) + (US_JP(0xEE1, 0xEC9))))) {
+        (*(u8 *)((u8 *)(&D_82F032C0) + (US_JP(0xEE1, 0xEC9)))) = (u8) (*(u8 *)((u8 *)(&D_82F032C0) + (US_JP(0xED0, 0xEB8))));
         func_81600AF0((*(s32 *)((u8 *)(&D_82F032C0) + (4))), (s32) &D_82F030CC, 1);
     }
     func_82F00580(&D_82F032C0);

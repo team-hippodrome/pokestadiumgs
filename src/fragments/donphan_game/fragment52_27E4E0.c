@@ -1132,7 +1132,7 @@ void func_86403550(u8 *arg0) {
     f32 scale;
     s32 value;
 
-    value = *(s8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + 0x2181);
+    value = *(s8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + US_JP(0x2181, 0x2019));
     switch (value) {
         case 0:
             scale = Math_NextLcg() / 4294967296.0f + 1.0f;
@@ -1315,7 +1315,7 @@ s32 func_86403CDC(void *arg0, void *arg1, f32 arg2) {
     s32 mode;
 
     result = 0;
-    mode = *(s8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + 0x2181);
+    mode = *(s8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + US_JP(0x2181, 0x2019));
     switch (mode) {
     case 0:
         if (func_86403CB4(arg1) == 0) {
@@ -1436,7 +1436,7 @@ u16 func_86403F5C(u8 *arg0) {
         break;
     }
     v = func_864037C0(arg0, state, sp58, pos, dir1, dir0, sp5C);
-    if (*(s8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + 0x2181) == 3 && *(s32 *)(state + 0xC) == 9) {
+    if (*(s8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + US_JP(0x2181, 0x2019)) == 3 && *(s32 *)(state + 0xC) == 9) {
         v = 1;
     }
     switch (*(u32 *)(state + 4)) {
@@ -1512,7 +1512,7 @@ u16 func_86403F5C(u8 *arg0) {
         break;
     }
     if (*(u32 *)(arg0 + 0xC) & 0x02000000) {
-        kind = *(s8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + 0x2181);
+        kind = *(s8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + US_JP(0x2181, 0x2019));
         switch (kind) {
         case 0:
             sp50 = 0;
@@ -1554,7 +1554,7 @@ f32 func_86404724(void) {
     s8 kind;
     f32 result;
 
-    kind = *(s8 *)((u8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70)) + 0x2181);
+    kind = *(s8 *)((u8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70)) + US_JP(0x2181, 0x2019));
     switch (kind) {
     case 0:
         result = (f32)Math_NextLcg();
@@ -1721,7 +1721,7 @@ void func_86404D8C(void) {
     for (i = 0; i < 4; i++, state += 0x18C, pad += 0x28) {
         func_86404824(state);
         mode = *(u8 **)((u8 *)D_86416C00 + 0x70);
-        if (mode[0x2180] != 4 && (mode[0x2182] & (1 << i))) {
+        if (mode[US_JP(0x2180, 0x2018)] != 4 && (mode[US_JP(0x2182, 0x201A)] & (1 << i))) {
             buttons = *(u16 *)(pad + 6) & 0xF00;
             buttons |= *(u16 *)(pad + 8);
         } else {
@@ -2201,7 +2201,7 @@ void func_86405F28(void)
   s32 j;
   spare = D_864097EC;
   func_87F0C650((u8 *)D_86416C00 + 0x9C);
-  if ((*((u8 *) ((*((u8 **) ((u8 *)D_86416C00 + 0x70))) + 0x2180))) == 4)
+  if ((*((u8 *) ((*((u8 **) ((u8 *)D_86416C00 + 0x70))) + US_JP(0x2180, 0x2018)))) == 4)
   {
     func_87F0C694((u8 *)D_86416C00 + 0x9C, 0x14);
   }
@@ -2281,7 +2281,7 @@ void func_86405F28(void)
   func_86409280((u8 *)D_86416C00 + 0xB554, D_86409CA0);
   func_87F0252C(D_87F15B70, (u8 *)D_86416C00 + 0xE0, (u8 *)D_86416C00 + 0xF4, 4);
   func_86405BEC();
-  func_87F029B8((s32) ((u8 *)D_86416C00 + 0xCDBC), *((u8 *) ((*((u8 **) ((u8 *)D_86416C00 + 0x70))) + 0x2182)));
+  func_87F029B8((s32) ((u8 *)D_86416C00 + 0xCDBC), *((u8 *) ((*((u8 **) ((u8 *)D_86416C00 + 0x70))) + US_JP(0x2182, 0x201A))));
   func_87F0D48C((u8 *)D_86416C00 + 0x74, *((u8 **) ((u8 *)D_86416C00 + 0x70)), 0);
   func_87F02CB0((s32) ((u8 *)D_86416C00 + 0xCDDC), 0x1E);
   func_86400028();
@@ -2290,7 +2290,7 @@ void func_86405F28(void)
   // Tail of the same obj + 0x2180 == 4 branch as the entry guard: the two per-scene
   // registrations func_86407034/func_864057E0, the store of render mode 3 to obj + 0x10,
   // and the final setup call func_87F00688.
-  if ((*((u8 *) ((*((u8 **) ((u8 *)D_86416C00 + 0x70))) + 0x2180))) == 4)
+  if ((*((u8 *) ((*((u8 **) ((u8 *)D_86416C00 + 0x70))) + US_JP(0x2180, 0x2018)))) == 4)
   {
     func_86407034();
     func_864057E0();
@@ -2371,7 +2371,7 @@ void func_864064DC(void) {
     v1 = func_87F0A3E8((u8 *)D_86416C00 + 0x724);
     if (v1 != NULL) {
         v0 = (u8 *)D_86416C00;
-        if (*(u8 *)(*(u8 **)(v0 + 0x70) + 0x2180) == 1) {
+        if (*(u8 *)(*(u8 **)(v0 + 0x70) + US_JP(0x2180, 0x2018)) == 1) {
             func_86406660(2);
         } else {
             *(s32 *)(v0 + 0x10) = 6;
@@ -2447,7 +2447,7 @@ void func_86406710(void) {
             *(s32 *)(node + 0xC) |= 0x40000000;
             node = *(u8 **)(node + 4);
         }
-        if (*(u8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + 0x2180) == 4) {
+        if (*(u8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + US_JP(0x2180, 0x2018)) == 4) {
             func_87F0C930((u8 *)D_86416C00 + 0x9C);
             return;
         }
@@ -2639,7 +2639,7 @@ s32 func_86406CF8(s32 arg0, s32 arg1) {
     main_pool_push_state(0x4D59524D); // 'MYRM'
     D_86416C00 = D_86409CB8;
     *(s32 *)((u8 *)D_86416C00 + 0x70) = arg1;
-    if (*(u8 *)((u8 *)*(s32 *)((u8 *)D_86416C00 + 0x70) + 0x2180) == 4) {
+    if (*(u8 *)((u8 *)*(s32 *)((u8 *)D_86416C00 + 0x70) + US_JP(0x2180, 0x2018)) == 4) {
         Audio_HandleEngineCommand(4095);
     }
     Gfx_InitDisplayListBuffers(0x20000, 0);

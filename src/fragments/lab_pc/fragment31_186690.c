@@ -763,7 +763,11 @@ s8 *Text_CopyCharacterPrefix(s8 *output, s8 *input, s32 limit) {
     count = 0;
     for (destination = output; ; count++) {
         if (count >= limit || *input == 0) break;
+#ifdef VERSION_JP
+        if ((u8)*input >= 0x80) {
+#else
         if ((u8)*input >= 0x80 && Game_GetLanguageMode() == 0) {
+#endif
             width = 2;
         } else {
             width = 1;
@@ -777,7 +781,7 @@ s8 *Text_CopyCharacterPrefix(s8 *output, s8 *input, s32 limit) {
 }
 
 extern void Font_SetActive(s32, s32); extern void Font_DrawAlignedText(s32, s32, s32, s32); extern s32 Game_GetLanguageMode(void); extern void Font_SetFlags(s32); extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32); extern void func_80047650(s32);
-void func_882158E4(s16 arg0, s16 arg1, s8 *arg2) { s8 temp[0x44]; s32 count; if (arg2[0x66] != 0) { Font_SetActive(4, 1); Font_DrawAlignedText(arg0 + 0xD3, arg1 + 4, 2, arg2 + 0x66); if (Game_GetLanguageMode() == 0) count = 6; else count = 0xC; Text_CopyCharacterPrefix(temp + 4, arg2, count); Font_SetActive(8, 2); Font_SetFlags(1); Font_DrawString((u8 *)D_8800687C, arg0, arg1, (const char *)(temp + 4), 1); func_80047650(1); } }
+void func_882158E4(s16 arg0, s16 arg1, s8 *arg2) { s8 temp[0x44]; s32 count; if (arg2[0x66] != 0) { Font_SetActive(4, 1); Font_DrawAlignedText(arg0 + 0xD3, arg1 + 4, 2, arg2 + 0x66); if (Game_GetLanguageMode() == 0) count = 6; else count = US_JP(0xC, 0x20); Text_CopyCharacterPrefix(temp + 4, arg2, count); Font_SetActive(8, 2); Font_SetFlags(1); Font_DrawString((u8 *)D_8800687C, arg0, arg1, (const char *)(temp + 4), 1); func_80047650(1); } }
 
 extern void func_880006E0(Color88217F70 *);
 
@@ -863,7 +867,11 @@ extern void func_80047650(s32);
 extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
 extern void Font_DrawAlignedText(s32, s32, s32, s32);
 extern void *Text_GetString(s32, s32);
+#ifdef VERSION_JP
+void func_88215D4C(void) { u8 *p; p = StorageList_GetEntry(1, *D_88234730); if (((s8 *)p)[0x66] != 0) { Font_SetLineHeight(0x20); Font_SetActive(0x10, 2); Font_SetFlags(1); Font_DrawString((u8 *)D_8800687C, 0x80, 0x154, (const char *)p, 1); func_80047650(1); Font_SetActive(8, 1); Font_DrawString((u8 *)D_8800687C, 0xD5, 0x196, (const char *)(p + 0x66), 1); Font_SetActive(4, 1); Font_DrawString((u8 *)D_8800687C, 0x13E, 0x19A, (const char *)Text_GetString(0xD, 9), 1); Font_SetLetterSpacing(0); Font_PrintfAligned(0x161, 0x19A, 0, "%05d", *(u16 *)(p + 0x72)); } }
+#else
 void func_88215D4C(void) { u8 *p; p = StorageList_GetEntry(1, *D_88234730); if (((s8 *)p)[0x66] != 0) { Font_SetLineHeight(0x20); Font_SetActive(0x10, 2); Font_SetFlags(1); Font_DrawAlignedText(0x13F, 0x154, 1, (s32)p); func_80047650(1); Font_SetActive(8, 1); Font_DrawString((u8 *)D_8800687C, 0xD5, 0x196, (const char *)(p + 0x66), 1); Font_SetActive(4, 1); Font_DrawString((u8 *)D_8800687C, 0x13E, 0x19A, (const char *)Text_GetString(0xD, 9), 1); Font_SetLetterSpacing(0); Font_PrintfAligned(0x161, 0x19A, 0, "%05d", *(u16 *)(p + 0x72)); } }
+#endif
 
 /* mkdraft:func_88215E54 begin */
 extern s32 Texture_LoadBlock(u8 *arg0);

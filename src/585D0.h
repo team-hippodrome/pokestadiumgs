@@ -52,9 +52,9 @@ typedef struct unk_func_8005E304_arg1 {
 } unk_func_8005E304_arg1;
 
 typedef struct unk_func_8005DF98_mail {
-    /* 0x000 */ u8 pad_000[0x40B];
+    /* 0x000 */ u8 pad_000[US_JP(0x40B, 0x39D)];
     /* 0x40B */ u8 unk_40B;
-    /* 0x40C */ u8 pad_40C[0x1D8];
+    /* 0x40C */ u8 pad_40C[US_JP(0x1D8, 0x1B4)];
     /* 0x5E4 */ u8 unk_5E4;
     /* 0x5E5 */ u8 unk_5E5;
     /* 0x5E6 */ u8 unk_5E6[0x0A];
@@ -64,22 +64,22 @@ typedef struct unk_func_8005DF98_mail {
     /* 0x5FE */ u8 unk_5FE[0x20];
 } unk_func_8005DF98_mail;
 
-typedef u8 GbSaveBoxName[11];
+typedef u8 GbSaveBoxName[US_JP(11, 6)];
 
 typedef struct {
     u8 count;
-    u8 species[21];
-    u8 pokemon[20][33];
-    GbSaveBoxName trainer_names[20];
-    GbSaveBoxName nicknames[20];
+    u8 species[US_JP(21, 31)];
+    u8 pokemon[US_JP(20, 30)][33];
+    GbSaveBoxName trainer_names[US_JP(20, 30)];
+    GbSaveBoxName nicknames[US_JP(20, 30)];
 } GbSaveGen1BoxView;
 
 typedef struct {
     u8 count;
-    u8 species[21];
-    u8 pokemon[20][32];
-    GbSaveBoxName trainer_names[20];
-    GbSaveBoxName nicknames[20];
+    u8 species[US_JP(21, 31)];
+    u8 pokemon[US_JP(20, 30)][32];
+    GbSaveBoxName trainer_names[US_JP(20, 30)];
+    GbSaveBoxName nicknames[US_JP(20, 30)];
     u8 unk_44E[2];
 } GbSaveGen2BoxView;
 
@@ -91,6 +91,37 @@ typedef struct { u8 bytes[0x34]; } GbSaveBackupBlock34;
 typedef struct { u8 bytes[8]; } GbSaveBackupHeader8;
 
 typedef struct { u8 *data; } Batch59578Buffer;
+
+#ifdef VERSION_JP
+/* A large entry of the Kin Gin download block with its check footer. */
+typedef struct {
+    /* 0x000 */ s32 unk_000[0x11F];
+    /* 0x47C */ u8 unk_47C[4];
+} GbSaveDownloadEntryA; /* size = 0x480 */
+
+/* The contents of a small entry of the Kin Gin download block. */
+typedef struct {
+    /* 0x00 */ s32 unk_00[0x11];
+} GbSaveDownloadRecordB; /* size = 0x44 */
+
+/* A small entry of the Kin Gin download block with its check footer. */
+typedef struct {
+    /* 0x00 */ GbSaveDownloadRecordB unk_00;
+    /* 0x44 */ u8 unk_44[4];
+} GbSaveDownloadEntryB; /* size = 0x48 */
+
+/* The 0x1000-byte download block at address 0xF000 of a Kin Gin cartridge. */
+typedef struct {
+    /* 0x000 */ u8 unk_000; /* number of valid entries in unk_004 */
+    /* 0x001 */ u8 unk_001; /* number of valid entries in unk_D84 */
+    /* 0x002 */ u8 unk_002[2];
+    /* 0x004 */ GbSaveDownloadEntryA unk_004[3];
+    /* 0xD84 */ GbSaveDownloadEntryB unk_D84[5];
+    /* 0xEEC */ u8 unk_EEC[0xF5];
+    /* 0xFE1 */ u8 unk_FE1;
+    /* 0xFE2 */ u8 unk_FE2[0x1E];
+} GbSaveDownloadBlock; /* size = 0x1000 */
+#endif
 
 typedef struct {
     u8 count;

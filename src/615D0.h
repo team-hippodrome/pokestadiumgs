@@ -2,6 +2,7 @@
 #define _615D0_H_
 
 #include "global.h"
+#include "pokemon.h"
 
 
 typedef struct S1_DeckHandle {
@@ -50,9 +51,11 @@ typedef struct unk_func_80060FF8 {
 
 typedef struct unk_func_8006276C_arg0 {
     /* 0x00 */ u8 pad_00[0x21];
-    /* 0x21 */ u8 unk_21[0x8];
+    /* 0x21 */ u8 unk_21[US_JP(8, 5)];
+#ifndef VERSION_JP
     /* 0x29 */ u8 unk_29;
     /* 0x2A */ u8 unk_2A;
+#endif
     /* 0x2B */ u8 unk_2B[2];
     /* 0x2D */ u8 unk_2D;
     /* 0x2E */ u8 unk_2E;
@@ -76,13 +79,25 @@ u16 GbData_ReadU16BE(const u8* arg0);
 u32 GbData_ReadU24BE(const u8 *arg0);
 void GbData_WriteU16BE(u8* arg0, s32 arg1);
 void GbData_WriteU24BE(u8 *arg0, s32 arg1);
+#ifdef VERSION_JP
+u16 GbText_DecodeChar(u8 arg0);
+#else
 u8 GbText_DecodeChar(u8 arg0);
+#endif
 u8 GbText_DecodeCharForMode(u8 value, s32 mode);
+#ifdef VERSION_JP
+s32 GbText_EncodeChar(u16 arg0);
+#else
 s32 GbText_EncodeChar(u8 arg0);
+#endif
 s32 GbText_EncodeCharForMode(u8 value, s32 mode);
 s8 * GbText_DecodeString(s8 *arg0, u8 *arg1);
 s8 * func_80060C50(s8 *arg0, u8 *arg1);
+#ifdef VERSION_JP
+s8 * GbText_Decode(s8 *arg0, u8 *arg1);
+#else
 s8 * GbText_Decode(s8 *arg0, u8 *arg1, s32 arg2);
+#endif
 s8 * GbText_DecodeTrainerName(s8 *arg0, u8 *arg1);
 u8 * GbText_EncodeString(u8 *arg0, s8 *arg1);
 u8 * GbText_EncodeTrainerName(u8 *arg0, s8 *arg1);
@@ -124,10 +139,19 @@ s32 Deck_WriteEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle);
 s32 Text_CopySpeciesName(s32 arg0, s32 arg1);
 void GbMail_ImportRecord(u8 *dest, u8 *src);
 void GbMail_ExportRecord(s32 arg0, s32 arg1);
+#ifdef VERSION_JP
+void func_800627F0(GbTeam *arg0, u8 *arg1);
+void func_800627FC(u8 *arg0, GbTeam *arg1);
+#else
 void func_800627F0(s32 arg0, s32 arg1);
 void func_800627FC(s32 arg0, s32 arg1);
+#endif
 void Pokemon_SanitizeImported(void *arg0, s32 arg1, s32 arg2);
+#ifdef VERSION_JP
+s32 func_80062C18(u8 arg0);
+#else
 s32 func_80062C18(s32 arg0);
+#endif
 void GbMail_SetNationalityForLanguage(u8 *arg0);
 
 
@@ -139,6 +163,10 @@ s32 GbData_ValidateSpeciesId(s32 value);
 void Pokemon_ValidateSpeciesForGbPort(void *record, u8 port);
 void Pokemon_ValidateMovesForGbPort(void *record, u8 port);
 void Pokemon_FixLevelAndStats(void *record, s32 mode);
+#ifdef VERSION_JP
+s32 GbText_IsValid(u8 *arg0);
+#else
 s32 GbText_IsValid(s32 arg0);
+#endif
 
 #endif // _615D0_H_

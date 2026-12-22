@@ -294,8 +294,12 @@ void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     RoomDecor_AssignSpriteTileOffsets(is_crystal);
     *(Fragment87MapObjectTemplate *)map_objects = D_81B00FB0;
     if (is_crystal) {
+#ifdef VERSION_JP
+        map_objects[10] -= 178;
+#else
         map_objects[10] += 120;
         map_objects[11] += 15;
+#endif
     }
     if (decorations[4] != 0) {
         *(Fragment87ActorTemplate *)actors = D_81B00FF0;
@@ -309,8 +313,12 @@ void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     map_objects += 16;
     *(Fragment87MapObjectTemplate *)map_objects = D_81B00FC0;
     if (is_crystal) {
+#ifdef VERSION_JP
+        map_objects[10] -= 178;
+#else
         map_objects[10] += 120;
         map_objects[11] += 15;
+#endif
     }
     if (decorations[5] != 0) {
         *(Fragment87ActorTemplate *)actors = D_81B01018;
@@ -324,8 +332,12 @@ void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     map_objects += 16;
     *(Fragment87MapObjectTemplate *)map_objects = D_81B00FD0;
     if (is_crystal) {
+#ifdef VERSION_JP
+        map_objects[10] -= 178;
+#else
         map_objects[10] += 120;
         map_objects[11] += 15;
+#endif
     }
     if (decorations[6] != 0) {
         *(Fragment87ActorTemplate *)actors = D_81B01040;
@@ -339,8 +351,12 @@ void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     map_objects += 16;
     *(Fragment87MapObjectTemplate *)map_objects = D_81B00FE0;
     if (is_crystal) {
+#ifdef VERSION_JP
+        map_objects[10] -= 178;
+#else
         map_objects[10] += 120;
         map_objects[11] += 15;
+#endif
     }
     if (decorations[7] != 0) {
         *(Fragment87ActorTemplate *)actors = D_81B01068;

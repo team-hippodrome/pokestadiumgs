@@ -195,13 +195,13 @@ void func_88400610(void) {
     if (func_886000F0(D_884017E0->species) == 1) func_88400284(1);
     gSPDisplayList(D_800D0510++, D_80094DE0);
     gDPSetFillColor(D_800D0510++, 0x67FF67FF);
-    gDPFillRectangle(D_800D0510++, 108, 24, 262, 24);
+    gDPFillRectangle(D_800D0510++, US_JP(108, 97), 24, 262, 24);
     gDPFillRectangle(D_800D0510++, 30, 51, 30, 216);
-    gDPFillRectangle(D_800D0510++, 108, 22, 108, 26);
+    gDPFillRectangle(D_800D0510++, US_JP(108, 97), 22, US_JP(108, 97), 26);
     gDPFillRectangle(D_800D0510++, 262, 22, 262, 26);
     gDPFillRectangle(D_800D0510++, 28, 51, 32, 51);
     gDPFillRectangle(D_800D0510++, 28, 216, 32, 216);
-    for (i = 0, x = 119; i < 13; i++, x += 11) {
+    for (i = 0, x = US_JP(119, 108); i < US_JP(13, 14); i++, x += 11) {
         gDPFillRectangle(D_800D0510++, x, 23, x, 25);
     }
     for (i = 0, y = 62; i < 14; i++, y += 11) {
@@ -209,7 +209,7 @@ void func_88400610(void) {
     }
     gSPDisplayList(D_800D0510++, D_80094DB8);
     gDPSetPrimColor(D_800D0510++, 0, 0, 0, 0, 0, 170);
-    gDPFillRectangle(D_800D0510++, 30, 24, 101, 44);
+    gDPFillRectangle(D_800D0510++, 30, 24, US_JP(101, 90), 44);
     gDPFillRectangle(D_800D0510++, D_884017E0->unk_42, 196, D_884017E0->unk_42 + D_884017E0->unk_44, 216);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPPipeSync(D_800D0510++);
@@ -224,7 +224,7 @@ void func_88400610(void) {
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 255, 255, 150, 255);
     Texture_LoadBlock(ResourceManager_GetTexture(269, 0));
-    func_8840045C(28, 22, 75, 24);
+    func_8840045C(28, 22, US_JP(75, 64), 24);
     func_8840045C(D_884017E0->unk_3E, 194, D_884017E0->unk_40, 24);
     if (func_886000F0(D_884017E0->species) >= 2) {
         gDPPipeSync(D_800D0510++);
@@ -242,20 +242,20 @@ void func_88400610(void) {
     Font_SetActive(1, 0);
     species = D_884017E0->species;
     if (species >= 254) name_id = 201; else name_id = species;
-    Font_DrawAlignedText(65, 29, 1, Species_GetName(name_id));
+    Font_DrawAlignedText(US_JP(65, 60), 29, 1, Species_GetName(name_id));
     Font_DrawString(D_8800687C, D_884017E0->unk_3C, 201, D_884017E0->unk_38, 1);
     Font_EndDraw();
     gDPPipeSync(D_800D0510++);
     gDPSetCycleType(D_800D0510++, G_CYC_1CYCLE);
     gDPSetCombineMode(D_800D0510++, G_CC_SHADE, G_CC_SHADE);
     gDPSetRenderMode(D_800D0510++, 0x5F505240, 0);
-    gDPFillRectangle(D_800D0510++, 108, 23, 263, 26);
-    gDPFillRectangle(D_800D0510++, 107, 21, 110, 28);
+    gDPFillRectangle(D_800D0510++, US_JP(108, 97), 23, 263, 26);
+    gDPFillRectangle(D_800D0510++, US_JP(107, 96), 21, US_JP(110, 99), 28);
     gDPFillRectangle(D_800D0510++, 261, 21, 264, 28);
     gDPFillRectangle(D_800D0510++, 29, 51, 32, 217);
     gDPFillRectangle(D_800D0510++, 27, 50, 34, 53);
     gDPFillRectangle(D_800D0510++, 27, 215, 34, 218);
-    gDPFillRectangle(D_800D0510++, 27, 21, 104, 47);
+    gDPFillRectangle(D_800D0510++, 27, 21, US_JP(104, 93), 47);
     gDPFillRectangle(D_800D0510++, D_884017E0->unk_3E - 1, 193, D_884017E0->unk_3E + D_884017E0->unk_40 + 1, 219);
     BgStage_AdvanceFrame();
 }

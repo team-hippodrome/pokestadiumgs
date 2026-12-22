@@ -156,7 +156,7 @@ void func_864082A8(void) {
     f32 f, k, sc;
 
     state = (u8 *)D_86416C00 + 0xCE00;
-    if (*(u8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + 0x2180) == 4) {
+    if (*(u8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + US_JP(0x2180, 0x2018)) == 4) {
         return;
     }
     func_86408048();
@@ -207,7 +207,7 @@ void func_864082A8(void) {
     sc = 0.56f;
     k = 1024.0f / k;
     for (i = 0; i < 4; i++) {
-        tex = (u16 *)ResourceManager_GetTexture(0x1B2, ((*(u8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + 0x2182) & (1 << i)) ? 6 : 2) + i);
+        tex = (u16 *)ResourceManager_GetTexture(0x1B2, ((*(u8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + US_JP(0x2182, 0x201A)) & (1 << i)) ? 6 : 2) + i);
         Texture_LoadBlock(tex);
         GfxRect_DrawTextured((s16)(SLOT_TILE(i)[3] + 18.0f), (s16)SLOT_TILE(i)[4],
                              (s16)((f32)tex[0] * sc + HALF_ROUND((f32)tex[0] * sc)),

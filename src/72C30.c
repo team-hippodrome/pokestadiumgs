@@ -95,13 +95,13 @@ void Minigame_SetupTiebreakerQuizConfig(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 i;
 
     *(s16 *)(arg1 + 0) = 8;
-    if (((u32)*(u16 *)(arg0 + 0x21A6) >> 15) != 0 &&
-        ((u32)*(u16 *)(arg0 + 0x21BE) >> 15) != 0 &&
-        ((u32)*(u16 *)(arg0 + 0x21D6) >> 15) != 0 &&
-        ((u32)*(u16 *)(arg0 + 0x21EE) >> 15) != 0) {
+    if (((u32)*(u16 *)(arg0 + US_JP(0x21A6, 0x203E)) >> 15) != 0 &&
+        ((u32)*(u16 *)(arg0 + US_JP(0x21BE, 0x2056)) >> 15) != 0 &&
+        ((u32)*(u16 *)(arg0 + US_JP(0x21D6, 0x206E)) >> 15) != 0 &&
+        ((u32)*(u16 *)(arg0 + US_JP(0x21EE, 0x2086)) >> 15) != 0) {
         arg1[2] = 2;
     } else {
-        mode = *(s8 *)(arg0 + 0x2181);
+        mode = *(s8 *)(arg0 + US_JP(0x2181, 0x2019));
         switch (mode) {
             case 0:
                 arg1[2] = 1;
@@ -119,15 +119,15 @@ void Minigame_SetupTiebreakerQuizConfig(u8 *arg0, u8 *arg1, s32 arg2) {
     i = 0;
     do {
         mode = 1 << (i + 4);
-        if (((u32)*(u16 *)((arg0 + 0x21A6) + (24 * i)) >> 15) != 0 || arg2 == 0) {
-            if (arg0[0x2182] & (1 << i)) {
+        if (((u32)*(u16 *)((arg0 + US_JP(0x21A6, 0x203E)) + (24 * i)) >> 15) != 0 || arg2 == 0) {
+            if (arg0[US_JP(0x2182, 0x201A)] & (1 << i)) {
                 arg1[0xE] |= 1 << i;
             } else {
                 arg1[0xE] |= mode;
             }
         }
-        if (((u32)*(u16 *)((arg0 + 0x21BE) + (24 * i)) >> 15) != 0 || arg2 == 0) {
-            if (arg0[0x2182] & (1 << (i + 1))) {
+        if (((u32)*(u16 *)((arg0 + US_JP(0x21BE, 0x2056)) + (24 * i)) >> 15) != 0 || arg2 == 0) {
+            if (arg0[US_JP(0x2182, 0x201A)] & (1 << (i + 1))) {
                 arg1[0xE] |= 1 << (i + 1);
             } else {
                 arg1[0xE] |= 1 << (i + 5);
@@ -135,7 +135,7 @@ void Minigame_SetupTiebreakerQuizConfig(u8 *arg0, u8 *arg1, s32 arg2) {
         }
         i += 2;
     } while (i != 4);
-    arg1[0x14] = *(s8 *)(arg0 + 0x2183);
+    arg1[0x14] = *(s8 *)(arg0 + US_JP(0x2183, 0x201B));
 }
 
 extern u8 func_87F097B0;

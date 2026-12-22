@@ -365,7 +365,11 @@ void func_8130DEB8(u8 *arg0, void *arg1) {
         }
         func_816048E0(rect.unk_00, rect.unk_02, rect.unk_04, rect.unk_06, fade);
         func_80006F70(&D_800D0510, rect.unk_00 + 8, rect.unk_02 + 8, rect.unk_04 - 0x13, rect.unk_06 - 0x13);
+#ifdef VERSION_JP
+        if (fade <= 0.1f) {
+#else
         if (fade <= 0.1f && data[0] > 0 && data[0] < 0xFC) {
+#endif
             func_81605908(x + 0x95, y + 0x74, 0x40, 0x40, &D_813120C4);
             func_81605950();
             if (func_8130CE30(arg0)) {
@@ -522,9 +526,9 @@ void func_8130E99C(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3) {
 }
 
 void func_8130EA8C(u8 *arg0, u8 *arg1) {
-    if ((*(u8 **)(arg0 + 0x6C) != arg1) || (*(s32 *)(arg1 + 0x58) != *(s32 *)(arg0 + 0x24))) {
+    if ((*(u8 **)(arg0 + 0x6C) != arg1) || (*(s32 *)(arg1 + US_JP(0x58, 0x54)) != *(s32 *)(arg0 + 0x24))) {
         *(u8 **)(arg0 + 0x6C) = arg1;
-        *(s32 *)(arg0 + 0x24) = *(s32 *)(arg1 + 0x58);
+        *(s32 *)(arg0 + 0x24) = *(s32 *)(arg1 + US_JP(0x58, 0x54));
         *(s32 *)(arg0 + 0x00) = 1;
         *(u8 *)(arg0 + 0x39) = arg1[1];
         func_81601D24((s32)(arg0 + 0x3C), arg1[0]);
@@ -540,9 +544,13 @@ void func_8130EB04(u8 *arg0, s16 arg1, u8 *arg2, s16 arg3, unk_D_8130EB04 *arg4,
     *(s32 *)(arg0 + 4) = arg7;
     if (arg2[0] == 0) {
         func_8130F5AC(arg0);
+#ifdef VERSION_JP
+        *(u8 **)(arg0 + 0x6C) = arg2;
+#else
         *(s32 *)(arg0 + 0x6C) = 0;
         arg0[0x34] = 0;
         *(f32 *)(arg0 + 0x2C) = 0.0f;
+#endif
         return;
     }
     switch (arg0[0x34]) {
