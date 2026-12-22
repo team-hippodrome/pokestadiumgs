@@ -186,38 +186,45 @@ void func_8414CF74(s32 arg0, u8 arg1, u8 arg2) {
 }
 extern void func_84154FC4(unk_func_84154C10 *, u8, u8);
 
+// state is a Frag79Entry. The Frag79Eval pointer below is offset by side * 2 so that
+// unk16[0] and unk0A[0] are the side's own entries of those arrays.
 void func_8414D008(void *state, u8 side, u8 move) {
     s32 hp;
-    u8 calc[0x28]; // damage-calculation record filled by func_84149D54, finalized by func_84149D0C
+    struct {
+        Fragment79DamageContext context;
+        s32 unk_20;
+        s32 unk_24;
+    } calc;
     s32 amount;
-    u8 inner[0x48]; // mon record filled by func_84154FC4; calc+0x10 is pointed at it
+    u8 inner[0x48]; // an unk_func_84154C10 filled by func_84154FC4; 0x48 keeps the frame size
     s32 i;
 
-    func_84149D54(calc, side, move);
-    if (*(u16 *)(*(u8 **)(calc + 0x10) + 0x26) == 0) {
-        func_84149D0C(calc);
-        hp = *(s32 *)(calc + 0x24);
-        amount = *(s32 *)(calc + 0xC);
+    func_84149D54(&calc.context, side, move);
+    if (calc.context.attacker->statusCondition == 0) {
+        func_84149D0C(&calc);
+        // The cast keeps this a fresh load into hp's own register.
+        hp = *(s32 *)&calc.unk_24;
+        amount = calc.context.damage;
         if (hp > 0) {
-            *(u16 *)((u8 *)((u32)state + side * 2 + 4) + 0x16) += hp;
+            ((Frag79Eval *)((u32)state + side * 2 + 4))->unk16[0] += hp;
             hp -= amount;
-            *(s32 *)(calc + 0x24) = hp;
+            calc.unk_24 = hp;
         } else {
-            *(u16 *)((u8 *)((u32)state + side * 2 + 4) + 0xA) += amount;
+            ((Frag79Eval *)((u32)state + side * 2 + 4))->unk0A[0] += amount;
         }
     }
-    hp = *(s32 *)(calc + 0x24);
-    for (i = (*(u8 **)(calc + 0x18))[0]; i >= 0; i--) {
-        if (i != (*(u8 **)(calc + 0x18))[1] && sBattleTeams[side]->party[i].statusCondition == 0) {
-            func_84154FC4(inner, side, i);
-            *(u8 **)(calc + 0x10) = inner;
-            func_84149D0C(calc);
-            amount = *(s32 *)(calc + 0xC);
+    hp = calc.unk_24;
+    for (i = calc.context.unk_18->unk_00; i >= 0; i--) {
+        if (i != calc.context.unk_18->unk_01 && sBattleTeams[side]->party[i].statusCondition == 0) {
+            func_84154FC4((unk_func_84154C10 *)inner, side, i);
+            calc.context.attacker = (unk_func_84154C10 *)inner;
+            func_84149D0C(&calc);
+            amount = calc.context.damage;
             if (hp > 0) {
-                *(u16 *)((u8 *)((u32)state + side * 2 + 4) + 0x16) += hp;
+                ((Frag79Eval *)((u32)state + side * 2 + 4))->unk16[0] += hp;
                 hp -= amount;
             } else {
-                *(u16 *)((u8 *)((u32)state + side * 2 + 4) + 0xA) += amount;
+                ((Frag79Eval *)((u32)state + side * 2 + 4))->unk0A[0] += amount;
             }
         }
     }
