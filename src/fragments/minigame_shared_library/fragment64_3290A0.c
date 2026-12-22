@@ -155,7 +155,7 @@ void func_87F06734(s32 a0, u8 *out_base, u8 *src_base)
       while (0);
     }
     i++;
-    src_ptr += 0x6C0;
+    src_ptr += US_JP(0x6C0, 0x678);
     out_ptr += 4;
     flag_ptr += 1;
   }
@@ -376,7 +376,7 @@ MainPool_FinalizeAllocation(state);
 UiScript_LoadResources(*(s32 *)arg1, (u32 *)(arg1 + 8));
 ResourceManager_LoadTextureFile(427);
 ResourceManager_LoadTextureFile(428);
-*(u32 *)(arg1 + 8) |= 3;
+*(u32 *)(arg1 + 8) |= US_JP(3, 1);
 switch (arg0) {
 case 97: colors2 = D_87F10D6C; break;
 case 110: colors2 = D_87F10D74; break;
@@ -506,7 +506,7 @@ default: func_87F0AA80(*(s32 *)(arg1 + 4), 0x415F4D31, D_87F10E50);
 func_87F0AA80(*(s32 *)(arg1 + 4), 0x545F4D31, D_87F10FC0);
 break;
 }
-arg1[16] = arg2[0x2182];
+arg1[16] = arg2[US_JP(0x2182, 0x201A)];
 func_87F06734(arg0, arg1, arg2);
 }
 }
@@ -644,7 +644,7 @@ s32 func_87F08208(u8 *arg0) {
     flags = func_87F0E610(arg0 + 0x2C, Display_GetRefreshRate() * 2);
     if (flags & 0x1000) {
         result = 1;
-    } else if (((*(u8 **)(arg0 + 0x30))[0x2180] == 0) &&
+    } else if (((*(u8 **)(arg0 + 0x30))[US_JP(0x2180, 0x2018)] == 0) &&
                (u16)(flags & 0x4000)) { // FAKE: u16 cast of the masked flags; diff score 10 without it.
         result = 2;
     }

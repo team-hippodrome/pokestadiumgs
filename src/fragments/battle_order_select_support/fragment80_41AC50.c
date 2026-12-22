@@ -32,8 +32,8 @@ extern F842029A8State D_84203AD0;
 extern u8 D_15833A0[], D_1587718[];
 extern void _bcopy(const void *, void *, s32);
 void TeamParameters_Load_fragment80(u8 arg0) {
-    s32 offset = arg0 * 0x4E0;
-    u8 mode = ((u8 *)D_84203B54 + offset)[0x49A];
+    s32 offset = arg0 * US_JP(0x4E0, 0x4B0);
+    u8 mode = ((u8 *)D_84203B54 + offset)[US_JP(0x49A, 0x46A)];
     u8 *end;
     u32 buffer;
     /* Whole u64s provide the minimum aligned capacity for the 68-byte DMA. */
@@ -44,9 +44,9 @@ void TeamParameters_Load_fragment80(u8 arg0) {
     start = end - 0x44;
     Dma_ReadRomChunks((u8 *)buffer, start, end, 0);
     if (start != D_1587718) {
-        _bcopy((u8 *)buffer, (u8 *)D_84203B54 + offset + 0x49C, 0x44);
+        _bcopy((u8 *)buffer, (u8 *)D_84203B54 + offset + US_JP(0x49C, 0x46C), 0x44);
     }
-    _bcopy((u8 *)D_84203B54 + offset + 0x49C, &D_84203A40, 0x44);
+    _bcopy((u8 *)D_84203B54 + offset + US_JP(0x49C, 0x46C), &D_84203A40, 0x44);
 }
 
 void TeamCandidates_Reset_fragment80(void) {
@@ -381,7 +381,7 @@ void func_84202A20(u8 arg0) {
 }
 
 void func_84202B58(u8 arg0) {
-    u8 *record = (u8 *)D_84203B54 + arg0 * 0x4E0;
+    u8 *record = (u8 *)D_84203B54 + arg0 * US_JP(0x4E0, 0x4B0);
 
     if (record[7] == 6) {
         if (record[8] == 3) {
@@ -527,7 +527,7 @@ void TeamRoster_ApplyCandidateOrder_fragment80(void *arg0) {
         }
     }
     for (i = 0; i < ((F84202744State *)arg0)->count; i++) {
-        func_842034B0((u8 *)team + i * 0x58 + 0x4C, 0);
+        func_842034B0((u8 *)team + i * US_JP(0x58, 0x54) + 0x4C, 0);
     }
 }
 
@@ -554,7 +554,7 @@ void TeamScores_Rank_fragment80(u8);
 void func_84202B58(u8);
 void TeamCandidates_VisitMembers_fragment80(u8);
 void func_84203360(u8 arg0) {
-    if (((u8 *)D_84203B54)[arg0 * 0x4E0 + 0x49A] != 0) {
+    if (((u8 *)D_84203B54)[arg0 * US_JP(0x4E0, 0x4B0) + US_JP(0x49A, 0x46A)] != 0) {
         TeamParameters_Load_fragment80(arg0);
         TeamCandidates_Reset_fragment80();
         func_84201F2C(arg0);
@@ -577,40 +577,4 @@ void func_842033EC(F842029A8Record *arg0, void *arg1) {
     state.count = osGetCount();
     value = guRandom() & state.count;
     Math_SeedLcg(((value & 0xFFFF0000) >> 16) | ((value & 0xFFFF) << 16));
-}
-
-u8 func_84203440(void) {
-    return D_842034D0;
-}
-
-u8 func_8420344C(void) {
-    return D_842034D4;
-}
-
-u8 func_84203458(void) {
-    return D_842034D8;
-}
-
-u8 func_84203464(void) {
-    return D_842034DC;
-}
-
-u8 func_84203470(void) {
-    return D_842034E0;
-}
-
-u8 func_8420347C(void) {
-    return D_842034E4;
-}
-
-u8 func_84203488(void) {
-    return D_842034EC;
-}
-
-u8 func_84203494(void) {
-    return D_842034F0;
-}
-
-u8 func_842034A0(void) {
-    return D_842034E8;
 }

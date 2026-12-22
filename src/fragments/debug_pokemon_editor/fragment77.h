@@ -37,7 +37,11 @@ void func_8F801F44(void);
 s32 func_8F801FC4(void);
 s32 func_8F8021E8(void);
 void func_8F8022B4(void);
+#ifdef VERSION_JP
+void func_8F802324(u16 character);
+#else
 void func_8F802324(u8 character);
+#endif
 s32 func_8F802670(void);
 void func_8F8026DC(void);
 s32 func_8F8027C4(void);
@@ -60,6 +64,12 @@ void func_8F8031F8(s32 id);
 
 
 extern u16 D_8F8034CC[][17];
+#ifdef VERSION_JP
+extern u16 D_jp_8F803CBC[][15]; /* Kana keyboard, 9 rows of 15 cells, EUC-JP codes. */
+extern u16 D_jp_8F803DCC[]; /* The 40 kana that can take a voiced sound mark. */
+extern u16 D_jp_8F803E1C[]; /* The 10 kana that can take a semi-voiced sound mark. */
+extern char D_jp_8F803F5C[];
+#endif
 extern u8 D_8F803E08;
 extern F77EditorState D_8F809FC0;
 extern s32 D_8F809FEC;

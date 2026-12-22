@@ -10,6 +10,7 @@
 #include "4C2E0.h"
 
 
+#ifndef VERSION_JP
 /* Points the default Game Boy character table D_80097680 at the table for language mode Game_GetLanguageMode: 1 English (D_80097380),
  * 2-3 French/German (D_80097480), 4-5 Italian/Spanish (D_80097580); other modes leave it unchanged.
  * GbText_DecodeChar, GbText_EncodeChar and the string helpers use D_80097680. No caller found statically in the US build. */
@@ -30,6 +31,7 @@ void GbText_SelectDefaultCharTable(void) {
         break;
     }
 }
+#endif
 
 /* Reads a big-endian u16 from Game Boy Pokemon data. */
 u16 GbData_ReadU16BE(const u8* arg0) {
@@ -54,8 +56,21 @@ void GbData_WriteU24BE(u8 *arg0, s32 arg1) {
  * In pj64 RAM, D_80097680 points to the US table at 0x80097380, which maps 0x80-0xBF to "A".."Z", "():;[]", "a".."z"
  * and 0xF6-0xFF to "0".."9", the pret pokecrystal charmap.
  */
-u8 GbText_DecodeChar(u8 arg0) { extern u8 *D_80097680; return D_80097680[arg0]; }
+#ifdef VERSION_JP
+/* EUC-JP code or ASCII character for each Game Boy character code. */
+extern u16 D_jp_80098C60[];
 
+u16 GbText_DecodeChar(u8 arg0) {
+    if (arg0 >= 0xF6 && arg0 < 0xFF) {
+        return arg0 - 0xC6;
+    }
+    return D_jp_80098C60[arg0];
+}
+#else
+u8 GbText_DecodeChar(u8 arg0) { extern u8 *D_80097680; return D_80097680[arg0]; }
+#endif
+
+#ifndef VERSION_JP
 u8 GbText_DecodeCharForMode(u8 value, s32 mode) {
     u8 *table;
     table = D_80097680;
@@ -74,10 +89,24 @@ u8 GbText_DecodeCharForMode(u8 value, s32 mode) {
     }
     return table[value];
 }
+#endif
 
 /* Returns the Game Boy character code whose entry in the current character table D_80097680 equals N64 character `arg0`.
  * //!bug the u8 index never reaches 0x100, so a character missing from the table loops forever (observed in diaulos with the English table and an
  * accented European trainer name). */
+#ifdef VERSION_JP
+s32 GbText_EncodeChar(u16 arg0) {
+    //!bug: the u8 index never reaches 0x100, so a character missing from the table loops forever.
+    u8 i;
+
+    for (i = 0; i < 0x100; i++) {
+        if (arg0 == D_jp_80098C60[i]) {
+            return i;
+        }
+    }
+    return 0;
+}
+#else
 s32 GbText_EncodeChar(u8 arg0) {
     //!bug: the u8 index never reaches 0x100, so a character missing from the table loops forever.
     u8 i;
@@ -88,7 +117,9 @@ s32 GbText_EncodeChar(u8 arg0) {
     }
     return 0;
 }
+#endif
 
+#ifndef VERSION_JP
 s32 GbText_EncodeCharForMode(u8 value, s32 mode) {
     u8 *table;
     //!bug: the byte index wraps forever if value is absent from the table.
@@ -114,6 +145,7 @@ s32 GbText_EncodeCharForMode(u8 value, s32 mode) {
     }
     return 0;
 }
+#endif
 
 /**
  * Decodes a Game Boy string (terminated by 0x50) to the N64 character set through the current language table
@@ -123,6 +155,32 @@ s32 GbText_EncodeCharForMode(u8 value, s32 mode) {
  * 0x50 is the "@" string terminator of the pret charmap. In pj64 RAM, D_80097680 points to the US table at 0x80097380,
  * which maps 0x80-0xBF to "A".."Z", "():;[]", "a".."z" and 0xF6-0xFF to "0".."9", the pret pokecrystal charmap.
  */
+#ifdef VERSION_JP
+s8 *GbText_DecodeString(s8 *arg0, u8 *arg1) {
+    s8 *result;
+    u8 character;
+    s32 code;
+
+    result = arg0;
+    while ((character = *arg1) != 0x50) {
+        code = character;
+        if (code >= 0xF6 && code < 0x100) {
+            *arg0++ = code - 0xC6;
+        } else {
+            code = D_jp_80098C60[character];
+            if (code >= 0x100) {
+                *arg0++ = (code >> 8) & 0xFF;
+                *arg0++ = D_jp_80098C60[*arg1] & 0xFF;
+            } else {
+                *arg0++ = code & 0xFF;
+            }
+        }
+        arg1++;
+    }
+    *arg0 = 0;
+    return result;
+}
+#else
 s8 *GbText_DecodeString(s8 *arg0, u8 *arg1) {
     s8 *result;
     result = arg0;
@@ -132,7 +190,9 @@ s8 *GbText_DecodeString(s8 *arg0, u8 *arg1) {
     *arg0 = 0;
     return result;
 }
+#endif
 
+#ifndef VERSION_JP
 /**
  * Same operation as GbText_DecodeString (decode a 0x50-terminated Game Boy string through D_80097680), written with a different loop shape.
  * No caller in code or data found statically.
@@ -148,9 +208,47 @@ s8 *func_80060C50(s8 *arg0, u8 *arg1) {
     *arg0 = 0;
     return result;
 }
+#endif
 
 /* Decodes Game Boy text arg1 (terminated by 0x50) into a zero-terminated string at arg0
  * with character mode arg2. Returns arg0. */
+#ifdef VERSION_JP
+/* The codes 0x1D and 0x25 expand to the character of code 0xC6 or 0xC9 and a space. */
+s8 *GbText_Decode(s8 *arg0, u8 *arg1) {
+    s8 *result;
+    u8 character;
+    s32 code;
+
+    result = arg0;
+    while ((character = *arg1) != 0x50) {
+        code = character;
+        if (code >= 0xF6 && code < 0x100) {
+            *arg0++ = code - 0xC6;
+        } else if (character == 0x1D) {
+            *arg0++ = (D_jp_80098C60[0xC6] >> 8) & 0xFF;
+            *arg0++ = D_jp_80098C60[0xC6] & 0xFF;
+            *arg0++ = (D_jp_80098C60[0x7F] >> 8) & 0xFF;
+            *arg0++ = D_jp_80098C60[0x7F] & 0xFF;
+        } else if (character == 0x25) {
+            *arg0++ = (D_jp_80098C60[0xC9] >> 8) & 0xFF;
+            *arg0++ = D_jp_80098C60[0xC9] & 0xFF;
+            *arg0++ = (D_jp_80098C60[0x7F] >> 8) & 0xFF;
+            *arg0++ = D_jp_80098C60[0x7F] & 0xFF;
+        } else {
+            code = D_jp_80098C60[character];
+            if (code >= 0x100) {
+                *arg0++ = (code >> 8) & 0xFF;
+                *arg0++ = D_jp_80098C60[*arg1] & 0xFF;
+            } else {
+                *arg0++ = code & 0xFF;
+            }
+        }
+        arg1++;
+    }
+    *arg0 = 0;
+    return result;
+}
+#else
 s8 *GbText_Decode(s8 *arg0, u8 *arg1, s32 arg2) {
     s8 *result;
     result = arg0;
@@ -160,6 +258,7 @@ s8 *GbText_Decode(s8 *arg0, u8 *arg1, s32 arg2) {
     *arg0 = 0;
     return result;
 }
+#endif
 
 /* Decodes 0x50-terminated Game Boy name `arg1` into `arg0` like GbText_DecodeString, except that a name starting with control character 0x5D
  * (<TRAINER> in the pret charmaps, which the Game Boy games print as "TRAINER") becomes text table 0x41 entry 2 ("TRAINER" in the US build).
@@ -174,6 +273,45 @@ s8 *GbText_DecodeTrainerName(s8 *arg0, u8 *arg1) {
 }
 
 /* Encodes zero-terminated N64 string `arg1` into Game Boy text at `arg0` (GbText_EncodeChar per character) and terminates it with 0x50. Returns `arg0`. */
+#ifdef VERSION_JP
+u8 *GbText_EncodeString(u8 *arg0, s8 *arg1) {
+    u8 *result;
+    s32 i;
+    s32 character;
+    u16 code;
+
+    result = arg0;
+    while ((character = *arg1) != 0) {
+        if (*(u8 *)arg1 & 0x80) {
+            code = (((u8 *)arg1)[0] << 8) | ((u8 *)arg1)[1];
+            if (code == 0xA1A1) {
+                *arg0++ = 0x7F;
+            } else {
+                for (i = 0; i < 0x100; i++) {
+                    if (code == D_jp_80098C60[i]) {
+                        *arg0++ = i;
+                        break;
+                    }
+                }
+            }
+            arg1 += 2;
+        } else {
+            arg1++;
+            if (character >= '0' && character <= '9') {
+                *arg0++ = character + 0xC6;
+            } else if (character == '$') {
+                *arg0++ = 0xEF;
+            } else if (character == '@') {
+                *arg0++ = 0xF5;
+            } else if (character == '\n') {
+                *arg0++ = 0x4E;
+            }
+        }
+    }
+    *arg0 = 0x50;
+    return result;
+}
+#else
 u8 *GbText_EncodeString(u8 *arg0, s8 *arg1) {
     u8 *result;
     result = arg0;
@@ -183,6 +321,7 @@ u8 *GbText_EncodeString(u8 *arg0, s8 *arg1) {
     *arg0 = 0x50;
     return result;
 }
+#endif
 
 /* Encodes zero-terminated string arg1 into Game Boy text at arg0. If it equals text table 0x41 entry 2
  * ("TRAINER" in the US build) it becomes the single control character 0x5D (<TRAINER> in the pret
@@ -206,9 +345,9 @@ extern void Pokemon_ValidateMovesForGbPort(void *, u8);
 extern void Pokemon_FixLevelAndStats(void *, s32);
 /* Decodes a 10-character Game Boy name (not necessarily terminated) from arg1 into arg0. */
 void GbText_DecodeName(void *arg0, void *arg1) {
-    u8 sp1C[11];
-    _bcopy(arg1, sp1C, 0xA);
-    sp1C[0xA] = 0x50;
+    u8 sp1C[US_JP(11, 6)];
+    _bcopy(arg1, sp1C, sizeof(sp1C) - 1);
+    sp1C[sizeof(sp1C) - 1] = 0x50;
     GbText_DecodeString(arg0, sp1C);
 }
 
@@ -216,9 +355,9 @@ void GbText_DecodeName(void *arg0, void *arg1) {
  * GbText_DecodeTrainerName, which replaces a lone 0x5D byte (the GB <TRAINER> control code) with the text
  * from Text_GetString(0x41, 2). */
 void GbText_DecodeTrainerName10(void *arg0, void *arg1) {
-    u8 sp1C[11];
-    _bcopy(arg1, sp1C, 0xA);
-    sp1C[0xA] = 0x50;
+    u8 sp1C[US_JP(11, 6)];
+    _bcopy(arg1, sp1C, sizeof(sp1C) - 1);
+    sp1C[sizeof(sp1C) - 1] = 0x50;
     GbText_DecodeTrainerName(arg0, sp1C);
 }
 
@@ -249,7 +388,31 @@ void GbText_EncodeBoxName(void *arg0, void *arg1) {
     GbText_EncodeString(arg0, func_80060F68(sp1C, arg1));
 }
 
-extern s8 *HAL_Strcpy(s8 *, s8 *); char *func_80060F68(char *arg0, char *arg1) { return (char *)HAL_Strcpy((s8 *)arg0, (s8 *)arg1); }
+extern s8 *HAL_Strcpy(s8 *, s8 *);
+#ifdef VERSION_JP
+/* Copies string arg1 to arg0. The katakana he, be, pe and ri, which the Game Boy games do not have, become hiragana. */
+char *func_80060F68(char *arg0, char *arg1) {
+    char *result;
+    u16 code;
+
+    result = arg0;
+    while (*(s8 *)arg1 != 0) {
+        if (*(s8 *)arg1 & 0x80) {
+            code = (((u8 *)arg1)[0] << 8) | ((u8 *)arg1)[1];
+            if (code == 0xA5EA || (code >= 0xA5D8 && code < 0xA5DB)) {
+                *arg0++ = *(s8 *)arg1++ & 0xFE;
+            } else {
+                *arg0++ = *(s8 *)arg1++;
+            }
+        }
+        *arg0++ = *(s8 *)arg1++;
+    }
+    *arg0 = 0;
+    return result;
+}
+#else
+char *func_80060F68(char *arg0, char *arg1) { return (char *)HAL_Strcpy((s8 *)arg0, (s8 *)arg1); }
+#endif
 
 /**
  * Returns 70, the starting friendship GbMon_UnpackGen1Box stores in unk_1C when converting a Game Boy Gen 1 Pokemon
@@ -373,7 +536,7 @@ void GbMon_UnpackGen2Box(unk_func_80060FF8 *arg0, u8 *arg1) {
  */
 void Pokemon_UnpackSaveRecord(u8 *arg0, u8 *arg1) {
     _bcopy(arg1, arg0, 0x24);
-    _bcopy(arg1 + 0x30, arg0 + 0x4C, 0xB);
+    _bcopy(arg1 + 0x30, arg0 + 0x4C, US_JP(0xB, 6));
     GbText_DecodeTrainerName10(arg0 + 0x34, arg1 + 0x24);
     GbText_DecodeTrainerName10(arg0 + 0x40, arg1 + 0x30);
     arg0[0x24] = 0;
@@ -460,7 +623,7 @@ void GbMon_PackGen2Box(u8 *arg0, unk_func_80060FF8 *arg1) {
  */
 void Pokemon_PackSaveRecord(void *arg0, void *arg1) {
     _bcopy(arg1, arg0, 0x24);
-    _bcopy((u8 *)arg1 + 0x4C, (u8 *)arg0 + 0x30, 0xB);
+    _bcopy((u8 *)arg1 + 0x4C, (u8 *)arg0 + 0x30, US_JP(0xB, 6));
     GbText_EncodeName((u8 *)arg0 + 0x24, (u8 *)arg1 + 0x34);
 }
 
@@ -870,8 +1033,28 @@ s32 Text_CopySpeciesName(s32 arg0, s32 arg1) {
     return arg0;
 }
 
-extern s32 GbText_IsValid(s32);
 extern void _bcopy(const void *, void *, s32);
+#ifdef VERSION_JP
+void GbMail_ImportRecord(u8 *dest, u8 *src) {
+    _bcopy(src, dest + 0x44, 33);
+    dest[0x65] = 0x50;
+    if (GbText_IsValid(dest + 0x44)) {
+        GbText_Decode((s8 *)dest, dest + 0x44);
+    } else {
+        HAL_Strcpy((s8 *)dest, (s8 *)Text_GetString(0x41, 5));
+    }
+    GbText_DecodeName(dest + 0x66, src + 0x21);
+    ((unk_func_8006276C_arg1 *)dest)->unk_72 = GbData_ReadU16BE(((unk_func_8006276C_arg0 *)src)->unk_2B);
+    ((unk_func_8006276C_arg1 *)dest)->unk_74 = ((unk_func_8006276C_arg0 *)src)->unk_2D;
+    if (((unk_func_8006276C_arg1 *)dest)->unk_74 == 0 || ((unk_func_8006276C_arg1 *)dest)->unk_74 >= 252) {
+        ((unk_func_8006276C_arg1 *)dest)->unk_74 = 132;
+    }
+    ((unk_func_8006276C_arg1 *)dest)->unk_75 = ((unk_func_8006276C_arg0 *)src)->unk_2E;
+    if (!Item_IsMail(((unk_func_8006276C_arg1 *)dest)->unk_75)) {
+        ((unk_func_8006276C_arg1 *)dest)->unk_75 = 186;
+    }
+}
+#else
 void GbMail_ImportRecord(u8 *dest, u8 *src) {
     s32 language = 1;
     _bcopy(src, dest + 0x44, 33);
@@ -909,12 +1092,25 @@ void GbMail_ImportRecord(u8 *dest, u8 *src) {
         ((unk_func_8006276C_arg1 *)dest)->unk_75 = 186;
     }
 }
+#endif
 
 /**
  * Writes a mail record (0x2F bytes in the Game Boy save: message 0x21, author name 8 at 0x21, 2-byte nationality code at 0x29, author id at 0x2B, species at 0x2D, mail type at 0x2E) from the in-memory form; inverse of GbMail_ImportRecord.
  * Called by GbSave_WriteMailboxMail (//@src/585D0.c), GbSave_WritePartyMail (//@src/585D0.c).
  * Same layout as pret pokecrystal mailmsg (macros/ram.asm).
  */
+#ifdef VERSION_JP
+void GbMail_ExportRecord(s32 arg0, s32 arg1) {
+    u8 name[8];
+
+    GbText_EncodeName(name, ((unk_func_8006276C_arg1 *)arg1)->unk_66);
+    _bcopy(((unk_func_8006276C_arg1 *)arg1)->unk_44, (void *) arg0, 0x21);
+    _bcopy(name, ((unk_func_8006276C_arg0 *)arg0)->unk_21, 5);
+    GbData_WriteU16BE(((unk_func_8006276C_arg0 *)arg0)->unk_2B, (s32) ((unk_func_8006276C_arg1 *)arg1)->unk_72);
+    ((unk_func_8006276C_arg0 *)arg0)->unk_2D = ((unk_func_8006276C_arg1 *)arg1)->unk_74;
+    ((unk_func_8006276C_arg0 *)arg0)->unk_2E = ((unk_func_8006276C_arg1 *)arg1)->unk_75;
+}
+#else
 void GbMail_ExportRecord(s32 arg0, s32 arg1) {
     s32 pad_frame[2];
     s32 sp24;
@@ -927,18 +1123,50 @@ void GbMail_ExportRecord(s32 arg0, s32 arg1) {
     ((unk_func_8006276C_arg0 *)arg0)->unk_2D = ((unk_func_8006276C_arg1 *)arg1)->unk_74;
     ((unk_func_8006276C_arg0 *)arg0)->unk_2E = ((unk_func_8006276C_arg1 *)arg1)->unk_75;
 }
+#endif
 
 /**
  * Empty function.
  * No caller in code or data found statically.
  */
+#ifdef VERSION_JP
+/* Unpacks the Game Boy party record arg1 (trainer ID at 0x6, Gen 2 party Pokemon from 0x50) into the team arg0. */
+void func_800627F0(GbTeam *arg0, u8 *arg1) {
+    s32 i;
+
+    arg0->trainerId = GbData_ReadU16BE(arg1 + 6);
+    for (i = 0; i < 6; i++) {
+        if (arg1[0x50 + i * 0x30] == 0) {
+            break;
+        }
+        GbMon_UnpackGen2Party((unk_func_80060FF8 *)arg0->pokemon[i], arg1 + 0x50 + i * 0x30);
+    }
+}
+#else
 void func_800627F0(s32 arg0, s32 arg1) {}
+#endif
 
 /**
  * Empty function.
  * No caller in code or data found statically.
  */
+#ifdef VERSION_JP
+/* Packs the team arg1 into the Game Boy party record arg0: trainer name, trainer ID, the names and trainer names of
+ * the Pokemon and the Gen 2 party Pokemon. */
+void func_800627FC(u8 *arg0, GbTeam *arg1) {
+    s32 i;
+
+    GbText_EncodeName(arg0, arg1);
+    GbData_WriteU16BE(arg0 + 6, arg1->trainerId);
+    for (i = 0; i < 6; i++) {
+        GbData_WriteGen2PartyMon(arg0 + 0x50 + i * 0x30, (unk_func_80060FF8 *)arg1->pokemon[i]);
+        GbText_EncodeName(arg0 + 8 + i * 6, arg1->pokemon[i] + 0x34);
+        GbText_EncodeName(arg0 + 0x2C + i * 6, arg1->pokemon[i] + 0x40);
+    }
+}
+#else
 void func_800627FC(s32 arg0, s32 arg1) {}
+#endif
 
 extern s32 GbSave_IsGen1Cartridge(s32);
 void Pokemon_ValidateSpeciesForGbPort(void *record, u8 port) {
@@ -1053,12 +1281,76 @@ void Pokemon_SanitizeImported(void *arg0, s32 arg1, s32 arg2) {
  * Always returns 1 (argument unused). Sibling of GbText_IsValid, which also returns 1 and is called as a validity check on Game Boy text.
  * No caller in code or data found statically.
  */
+#ifdef VERSION_JP
+/* Returns 1 if arg0 is a character that Game Boy text can contain, else 0. */
+s32 func_80062C18(u8 arg0) {
+    if (arg0 == 0) {
+        return 1;
+    }
+    if (arg0 >= 0x61) {
+        return 1;
+    }
+    if (arg0 == 0x4E) {
+        return 1;
+    }
+    if (arg0 == 0x50) {
+        return 1;
+    }
+    if (arg0 == 0x5D) {
+        return 1;
+    }
+    if (arg0 < 5) {
+        return 0;
+    }
+    if (arg0 < 0x14) {
+        return 1;
+    }
+    if (arg0 < 0x19) {
+        return 0;
+    }
+    if (arg0 < 0x20) {
+        return 1;
+    }
+    if (arg0 < 0x22) {
+        return 0;
+    }
+    if (arg0 < 0x38) {
+        return 1;
+    }
+    if (arg0 < 0x3A) {
+        return 0;
+    }
+    if (arg0 < 0x3F) {
+        return 1;
+    }
+    if (arg0 < 0x40) {
+        return 0;
+    }
+    if (arg0 < 0x49) {
+        return 1;
+    }
+    return 0;
+}
+#else
 s32 func_80062C18(s32 arg0) { return 1; }
+#endif
 
 /* Always returns 1. Validity check on Game Boy text before decoding: GbSave_ImportName (nicknames, OT
  * names), GbSave_ReadMailboxMail and GbSave_ReadPartyMail (sender names) and GbMail_ImportRecord call it. */
+#ifdef VERSION_JP
+s32 GbText_IsValid(u8 *arg0) {
+    while (*arg0 != 0x50) {
+        if (func_80062C18(*arg0++) == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+#else
 s32 GbText_IsValid(s32 arg0) { return 1; }
+#endif
 
+#ifndef VERSION_JP
 /**
  * Writes the two-byte mail nationality code at +0x42 for the game's language (Game_GetLanguageMode: 1 = 0x84 0x84, 2 =
  * 0x84 0x85, 3 = 0x84 0x86, 4 = 0x84 0x88, 5 = 0x84 0x92). The same table is read back by GbMail_ImportRecord to pick
@@ -1095,3 +1387,4 @@ void GbMail_SetNationalityForLanguage(u8 *arg0) {
         break;
     }
 }
+#endif

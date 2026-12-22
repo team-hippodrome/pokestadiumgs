@@ -107,26 +107,26 @@ void func_88216544(void) {
     D_88234746 = 0;
     D_88234740->unk_00 = 1;
     D_88234740->unk_04 = 1;
-    D_88234740->unk_05 = 0x68;
+    D_88234740->unk_05 = US_JP(0x68, 0x70);
     D_88234740->unk_06 = 0x40;
     D_88234740->unk_07 = 0x40;
     D_88234740->unk_08 = 0x60;
     D_88234740->unk_09 = 0x60;
     D_88234740->unk_0C = 0x30;
-    D_88234740->unk_0D = 0x38;
+    D_88234740->unk_0D = US_JP(0x38, 0x40);
     D_88234740->unk_0E = 0x40;
     D_88234740->unk_0F = 0x40;
     D_88234740->unk_10 = 0x40;
     D_88234740->unk_11 = 0x40;
     D_88234740->unk_12 = 0x40;
-    D_88234740->unk_13 = 0x6A;
-    D_88234740->unk_14 = 0x6A;
-    D_88234740->unk_15 = 0x6A;
-    D_88234740->unk_16 = 0x6A;
+    D_88234740->unk_13 = US_JP(0x6A, 0x6C);
+    D_88234740->unk_14 = US_JP(0x6A, 0x6C);
+    D_88234740->unk_15 = US_JP(0x6A, 0x6C);
+    D_88234740->unk_16 = US_JP(0x6A, 0x6C);
     D_88234740->unk_1A = 0x34;
     D_88234740->unk_1B = 0x58;
     D_88234740->unk_1C = 0x68;
-    D_88234740->unk_1D = 0x78;
+    D_88234740->unk_1D = US_JP(0x78, 0x80);
     D_88234740->unk_1E = 0x3C;
     D_8823474A = 0;
     D_88234748 = D_8823474A;
@@ -151,7 +151,7 @@ void func_88216544(void) {
                   (s32)((f32)10 * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32)10 / 60.0f > 0.0f) ? 0.5f : -0.5f)),
                   0,
                   (s32)((f32)10 * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32)10 / 60.0f > 0.0f) ? 0.5f : -0.5f)));
-    D_8800EF42 = 0x17C;
+    D_8800EF42 = US_JP(0x17C, 0x178);
     D_8800EF44 = 0x11F;
     func_88005B60(0, D_88000E4C, D_88000E4C, D_88000E4C);
 }
@@ -175,7 +175,7 @@ s32 func_88216D98(s8 arg0, s8 arg1) {
             break;
         default:
             i = 0;
-            x = 168;
+            x = US_JP(168, 160);
             width = ((u8 *)D_88234740) + 5 + arg0 * 7;
             // One source line: as1 orders the loop's sltu after the sll by .loc line.
             while (i + 2 < arg1) { i++; x += *width++; }
@@ -191,7 +191,7 @@ s32 func_88216E28(s8 arg0, s8 arg1) {
         result = 0x1E;
         break;
     case 1:
-        result = 0x58;
+        result = US_JP(0x58, 0x50);
         break;
     default:
         result = ((u8 *)D_88234740)[arg0 * 7 + arg1 + 3];
@@ -208,14 +208,14 @@ s32 func_882295E4(s32, s32, void (*)());
 
 void func_88216E80(void) {
     if (func_88201F0C() != 0) {
-        func_88228F30(0x17C, 0x11F, func_88216520);
+        func_88228F30(US_JP(0x17C, 0x178), 0x11F, func_88216520);
         return;
     }
     if (func_88200D04(7) != 0) {
-        func_882295E4(0x17C, 0x11F, func_88216520);
+        func_882295E4(US_JP(0x17C, 0x178), 0x11F, func_88216520);
         return;
     }
-    func_88228BCC(0x17C, 0x11F, func_88216520);
+    func_88228BCC(US_JP(0x17C, 0x178), 0x11F, func_88216520);
 }
 
 
@@ -371,19 +371,19 @@ mode0_done:
                 second_kind=(**(u8 ***)entry)[8];
                 if(func_8800005C()==0 && ((first && second_kind==1) || (second && first_kind==1))) {
                     Audio_PlayCue(71);
-                    LabPC_OpenMessageDialog(Text_GetString(31,15),380,287,4,255,170,140,2,1,&D_880068B4,&D_880068B8,(s32 *)func_88903B00,D_88000E4C);
+                    LabPC_OpenMessageDialog(Text_GetString(31,15),US_JP(380, 376),287,4,255,170,140,2,1,&D_880068B4,&D_880068B8,(s32 *)func_88903B00,D_88000E4C);
                     goto mode1_done;
                 }
                 if(func_8800005C()!=0 && ((first && second_kind!=2) || (second && first_kind!=2))) {
                     Audio_PlayCue(71);
-                    LabPC_OpenMessageDialog(Text_GetString(31,16),380,287,4,255,170,140,2,1,&D_880068B4,&D_880068B8,(s32 *)func_88903B00,D_88000E4C);
+                    LabPC_OpenMessageDialog(Text_GetString(31,16),US_JP(380, 376),287,4,255,170,140,2,1,&D_880068B4,&D_880068B8,(s32 *)func_88903B00,D_88000E4C);
                     goto mode1_done;
                 }
                 if(func_8800005C()==0 && func_88203FB4()==0 &&
                     ((first_kind==2 && second_kind!=2 && first==0 && second==1) ||
                      (first_kind!=2 && second_kind==2 && first==1 && second==0))) {
                     Audio_PlayCue(71);
-                    LabPC_OpenMessageDialog(Text_GetString(31,17),380,287,4,255,170,140,2,1,&D_880068B4,&D_880068B8,(s32 *)func_88903B00,D_88000E4C);
+                    LabPC_OpenMessageDialog(Text_GetString(31,17),US_JP(380, 376),287,4,255,170,140,2,1,&D_880068B4,&D_880068B8,(s32 *)func_88903B00,D_88000E4C);
                     goto mode1_done;
                 }
                 request=Util_Malloc(12);
@@ -474,20 +474,24 @@ void StorageList_DrawCategoryLabel(s16 x, s16 y, u8 category, u8 ordinal, u8 alp
                      D_88233700[category].b, alpha);
     }
     if (category == 0) {
-        Font_DrawString((u8 *)D_8800687C, x + 11, y + 2, (const char *)Text_GetString(37, 9), 1);
+        Font_DrawString((u8 *)D_8800687C, x + US_JP(11, 5), y + 2, (const char *)Text_GetString(37, 9), 1);
     } else {
         text = (const char *)Text_GetString(37, category + 9);
-        x += 11;
+        x += US_JP(11, 5);
         y += 2;
         Font_DrawString((u8 *)D_8800687C, x, y, text, 1);
         x += Font_MeasureString(4, 1, text);
         x += Font_MeasureString(4, 1, " ");
+#ifdef VERSION_JP
+        Font_DrawChar(x, y, ordinal + 49);
+#else
         if (ordinal + 1 >= 10) {
             Font_DrawChar(x, y, 49);
             Font_DrawChar(x + ((u8 *)D_88234740)[148], y, ordinal + 39);
         } else {
             Font_DrawChar(x, y, ordinal + 49);
         }
+#endif
     }
 }
 
@@ -625,14 +629,14 @@ void func_8821811C(void) {
         }
         gSPDisplayList(D_800D0510++, D_80094DE0); if (D_889041B4 != 4) {
             GX(0xF7000000, 0x10001);
-            GX(0xF629C6A8, 0x2981F4); if (D_889041B4 == 3) {
+            GX(US_JP(0xF629C6A8, 0xF627C6A8), US_JP(0x2981F4, 0x2781F4)); if (D_889041B4 == 3) {
                 GX(0xF63F0248, 0xC0244);
             } else {
                 gDPFillRectangle(D_800D0510++, 48, 145, 591, 146); }
             gDPPipeSync(D_800D0510++);
             gDPSetFillColor(D_800D0510++, (FILLCOL(D_88233B60) << 16) | FILLCOL(D_88233B60)); if (pp) { } // FAKE
             if (D_889041B4 != 3) {
-                if (SB->active == 0 || !(s0 = ((*(s16 *)(D_88006880 + 0xA)) == 0 && (*(s16 *)(D_88006880 + 0x22)) == 0) ? 0 : 1)) { gDPFillRectangle(D_800D0510++, 78, 125, 165, 144);
+                if (SB->active == 0 || !(s0 = ((*(s16 *)(D_88006880 + 0xA)) == 0 && (*(s16 *)(D_88006880 + 0x22)) == 0) ? 0 : 1)) { gDPFillRectangle(D_800D0510++, 78, 125, US_JP(165, 157), 144);
                 }
             }
             if (SB->active != 0) {
@@ -644,12 +648,12 @@ void func_8821811C(void) {
                     if ((((*(s16 *)(D_88006880 + 0xA)) + i) & 1) == 0) {
                         gDPFillRectangle(D_800D0510++, 48, r0, 77, r1);
                     } else {
-                        gDPFillRectangle(D_800D0510++, 78, r0, 165, r1);
+                        gDPFillRectangle(D_800D0510++, 78, r0, US_JP(165, 157), r1);
                     }
                 }
             } else {
                 s4 = SB->widths[D_88234746];
-                for (s2 = 0, s3 = 0xA8; s2 < D_882338A0[D_88234746]; s2++, s4++) { if ((s2 & 1) && func_88218064(s3, *s4, &r3, &r2)) {
+                for (s2 = 0, s3 = US_JP(0xA8, 0xA0); s2 < D_882338A0[D_88234746]; s2++, s4++) { if ((s2 & 1) && func_88218064(s3, *s4, &r3, &r2)) {
                         gDPFillRectangle(D_800D0510++, r3, 125, r2, 144); } s3 += *s4; } }
             gDPPipeSync(D_800D0510++);
             gDPSetFillColor(D_800D0510++, (FILLCOL(D_88233B60 + 3) << 16) | FILLCOL(D_88233B60 + 3));
@@ -657,14 +661,14 @@ void func_8821811C(void) {
                 y = 0x93 - (*(s16 *)(D_88006880 + 0x22));
                 for (i = 0; i != n; i++, y += 0x14) {
                     func_882180C4(i, y, &r0, &r1);
-                    if ((((*(s16 *)(D_88006880 + 0xA)) + i) & 1) == 0) { gDPFillRectangle(D_800D0510++, 78, r0, 165, r1);
+                    if ((((*(s16 *)(D_88006880 + 0xA)) + i) & 1) == 0) { gDPFillRectangle(D_800D0510++, 78, r0, US_JP(165, 157), r1);
                     } else {
                         gDPFillRectangle(D_800D0510++, 48, r0, 77, r1); }
                 }
             } else {
                 gDPFillRectangle(D_800D0510++, 48, 125, 77, 144);
                 s4 = SB->widths[D_88234746];
-                for (s2 = 0, s3 = 0xA8; s2 < D_882338A0[D_88234746]; s2++, s4++) { if (!(s2 & 1) && func_88218064(s3, *s4, &r3, &r2)) {
+                for (s2 = 0, s3 = US_JP(0xA8, 0xA0); s2 < D_882338A0[D_88234746]; s2++, s4++) { if (!(s2 & 1) && func_88218064(s3, *s4, &r3, &r2)) {
                         gDPFillRectangle(D_800D0510++, r3, 125, r2, 144);
                     }
                     s3 += *s4;
@@ -672,10 +676,10 @@ void func_8821811C(void) {
             }
             gDPPipeSync(D_800D0510++); gDPSetFillColor(D_800D0510++, (FILLCOL(D_88233B60 + 6) << 16) | (FILLCOL(D_88233B60 + 6) + c * 0)); // FAKE
             if ((SB->active != 0 && (s0 = (*(s16 *)(D_88006880 + 0xA) == 0 && *(s16 *)(D_88006880 + 0x22) == 0) ? 0 : 1)) || D_889041B4 == 3) {
-                gDPFillRectangle(D_800D0510++, 78, 125, 165, 144); }
+                gDPFillRectangle(D_800D0510++, 78, 125, US_JP(165, 157), 144); }
             if (SB->active != 0) {
                 s4 = SB->widths[D_88234746];
-                for (s2 = 0, s3 = 0xA8; s2 < D_882338A0[D_88234746]; s2++, s4++) { if ((s2 & 1) && func_88218064(s3, *s4, &r3, &r2)) {
+                for (s2 = 0, s3 = US_JP(0xA8, 0xA0); s2 < D_882338A0[D_88234746]; s2++, s4++) { if ((s2 & 1) && func_88218064(s3, *s4, &r3, &r2)) {
                         gDPFillRectangle(D_800D0510++, r3, 125, r2, 144);
                     } s3 += *s4;
                 }
@@ -683,13 +687,13 @@ void func_8821811C(void) {
                 y = 0x93 - (*(s16 *)(D_88006880 + 0x22)); for (i = 0; i != n; i++, y += 0x14) {
                     func_882180C4(i, y, &r0, &r1); if ((((*(s16 *)(D_88006880 + 0xA)) + i) & 1) == 0) {
                         gDPFillRectangle(D_800D0510++, 48, r0, 77, r1); } else {
-                        gDPFillRectangle(D_800D0510++, 78, r0, 165, r1); }
+                        gDPFillRectangle(D_800D0510++, 78, r0, US_JP(165, 157), r1); }
                 }
             } gDPPipeSync(D_800D0510++); gDPSetFillColor(D_800D0510++, (FILLCOL(D_88233B60 + 9) << 16) | FILLCOL(D_88233B60 + 9));
             if (SB->active != 0) {
                 gDPFillRectangle(D_800D0510++, 48, 125, 77, 144);
                 s4 = SB->widths[D_88234746];
-                for (s2 = 0, s3 = 0xA8; s2 < D_882338A0[D_88234746]; s2++, s4++) { if (!(s2 & 1) && func_88218064(s3, *s4, &r3, &r2)) {
+                for (s2 = 0, s3 = US_JP(0xA8, 0xA0); s2 < D_882338A0[D_88234746]; s2++, s4++) { if (!(s2 & 1) && func_88218064(s3, *s4, &r3, &r2)) {
                         gDPFillRectangle(D_800D0510++, r3, 125, r2, 144); }
                     s3 += *s4; }
             } else {
@@ -697,19 +701,19 @@ void func_8821811C(void) {
                     func_882180C4(i, y, &r0, &r1);
                     if ((((*(s16 *)(D_88006880 + 0xA)) + i) & 1) != 0) {
                         gDPFillRectangle(D_800D0510++, 48, r0, 77, r1); } else {
-                        gDPFillRectangle(D_800D0510++, 78, r0, 165, r1); }
+                        gDPFillRectangle(D_800D0510++, 78, r0, US_JP(165, 157), r1); }
                 }
             } }
         if (D_889041B4 == 3) {
-            func_80006F70(&D_800D0510, 0xA8, 0x93, 0x55, 0x118);
+            func_80006F70(&D_800D0510, US_JP(0xA8, 0xA0), 0x93, US_JP(0x55, 0x5D), 0x118);
         } else {
-            func_80006F70(&D_800D0510, 0xA8, 0x93, 0x1A8, 0x118);
+            func_80006F70(&D_800D0510, US_JP(0xA8, 0xA0), 0x93, US_JP(0x1A8, 0x1B0), 0x118);
         } gDPPipeSync(D_800D0510++);
             gDPSetFillColor(D_800D0510++, (FILLCOL(D_88233B60 + 12) << 16) | FILLCOL(D_88233B60 + 12));
             y = 0x93 - (*(s16 *)(D_88006880 + 0x22));
             for (i = 0; i != n; i++, y += 0x14) {
                 s4 = SB->widths[D_88234746];
-                for (s2 = 0, s3 = 0xA8; s2 < D_882338A0[D_88234746]; s2++, s4++) {
+                for (s2 = 0, s3 = US_JP(0xA8, 0xA0); s2 < D_882338A0[D_88234746]; s2++, s4++) {
     if (s3) { } // FAKE
                     if (!(s2 & 1) && !(((*(s16 *)(D_88006880 + 0xA)) + i) & 1)) {
                         func_88001144(s3, y, *s4, 0x14, 0x300000);
@@ -719,7 +723,7 @@ void func_8821811C(void) {
             } gDPPipeSync(D_800D0510++); gDPSetFillColor(D_800D0510++, (FILLCOL(D_88233B60 + 15) << 16) | FILLCOL(D_88233B60 + 15));
             y = 0x93 - (*(s16 *)(D_88006880 + 0x22));
             for (i = 0; i != n; i++, y += 0x14) { s4 = SB->widths[D_88234746];
-                for (s2 = 0, s3 = 0xA8; s2 < D_882338A0[D_88234746]; s2++, s4++) { if (!(s2 & 1) && (((*(s16 *)(D_88006880 + 0xA)) + i) & 1)) {
+                for (s2 = 0, s3 = US_JP(0xA8, 0xA0); s2 < D_882338A0[D_88234746]; s2++, s4++) { if (!(s2 & 1) && (((*(s16 *)(D_88006880 + 0xA)) + i) & 1)) {
                         func_88001144(s3, y, *s4, 0x14, 0x300000); }
                     s3 += *s4;
                 }
@@ -729,7 +733,7 @@ void func_8821811C(void) {
             y = 0x93 - (*(s16 *)(D_88006880 + 0x22));
             for (i = 0; i != n; i++, y += 0x14) {
                 s4 = SB->widths[D_88234746];
-                for (s2 = 0, s3 = 0xA8; s2 < D_882338A0[D_88234746]; s2++, s4++) { if ((s2 & 1) && !(((*(s16 *)(D_88006880 + 0xA)) + i) & 1)) {
+                for (s2 = 0, s3 = US_JP(0xA8, 0xA0); s2 < D_882338A0[D_88234746]; s2++, s4++) { if ((s2 & 1) && !(((*(s16 *)(D_88006880 + 0xA)) + i) & 1)) {
                         func_88001144(s3, y, *s4, 0x14, 0x300000);
                     } s3 += *s4; } }
             gDPPipeSync(D_800D0510++);
@@ -737,7 +741,7 @@ void func_8821811C(void) {
             y = 0x93 - (*(s16 *)(D_88006880 + 0x22));
             for (i = 0; i != n; i++, y += 0x14) {
                 s4 = SB->widths[D_88234746];
-                for (s2 = 0, s3 = 0xA8; s2 < D_882338A0[D_88234746]; s2++, s4++) {
+                for (s2 = 0, s3 = US_JP(0xA8, 0xA0); s2 < D_882338A0[D_88234746]; s2++, s4++) {
                     if ((s2 & 1) && (((*(s16 *)(D_88006880 + 0xA)) + i) & 1)) { func_88001144(s3, y, *s4, 0x14, 0x300000);
                     } s3 += *s4; }
             }
@@ -762,7 +766,7 @@ void func_8821811C(void) {
                     s0 = row;
                 }
                 func_882180C4(s0, row * 20 - (*(s16 *)(D_88006880 + 0x22)) + 0x93, &r0, &r1);
-                gDPFillRectangle(D_800D0510++, 78, r0, 165, r1); gDPFillRectangle(D_800D0510++, s3, r0, func_88216E28(3, 5) + s3 - 1, r1);
+                gDPFillRectangle(D_800D0510++, 78, r0, US_JP(165, 157), r1); gDPFillRectangle(D_800D0510++, s3, r0, func_88216E28(3, 5) + s3 - 1, r1);
             }
         }
         func_88005C7C();
@@ -777,21 +781,21 @@ void func_8821811C(void) {
                 GfxRect_DrawTextured(0x2D, 0x4D, 0x226, 0x1C, 0, 0, RND2(550.0f), 0, 0);
                 if (D_8823474D != 0) {
                     func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
-                } } GfxRect_DrawTextured(0x32, 0x6E, 0x73, 0xD, 0, 0, RND2(115.0f), 0, 0);
-            GfxRect_DrawTextured(0xA9, 0x6E, 0x1A5, 0xD, 0, 0, RND2(421.0f), 0, 0);
-            GfxRect_DrawTextured(0x32, 0x1AD, 0x73, 0xD, 0, 0, RND2(115.0f), 0, 0);
+                } } GfxRect_DrawTextured(0x32, 0x6E, US_JP(0x73, 0x6B), 0xD, 0, 0, RND2(US_JP(115.0f, 107.0f)), 0, 0);
+            GfxRect_DrawTextured(US_JP(0xA9, 0xA1), 0x6E, US_JP(0x1A5, 0x1AD), 0xD, 0, 0, RND2(US_JP(421.0f, 429.0f)), 0, 0);
+            GfxRect_DrawTextured(0x32, 0x1AD, US_JP(0x73, 0x6B), 0xD, 0, 0, RND2(US_JP(115.0f, 107.0f)), 0, 0);
             if (D_889041B4 == 3) {
-                func_80006F70(&D_800D0510, 0xA7, 0x1AB, 0x56, 0x11); }
-            GfxRect_DrawTextured(0xA9, 0x1AD, 0x1A5, 0xD, 0, 0, RND2(421.0f), 0, 0);
+                func_80006F70(&D_800D0510, US_JP(0xA7, 0x9F), 0x1AB, US_JP(0x56, 0x5E), 0x11); }
+            GfxRect_DrawTextured(US_JP(0xA9, 0xA1), 0x1AD, US_JP(0x1A5, 0x1AD), 0xD, 0, 0, RND2(US_JP(421.0f, 429.0f)), 0, 0);
             if (D_889041B4 == 3) {
                 func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
             } func_88002BA0(0xDC, 0xDC, 0xB4);
             func_88002CB8(0x28, 0x48, 0x233, 0x17F);
-            func_88002EC0(0x2D, 0x69, 0x226, 0x156, 3); func_88002EC0(0x30, 0x6C, 0x77, 0x11, 2);
-            func_88002EC0(0xA7, 0x6C, 0x1A9, 0x11, 2);
-            func_88002EC0(0x30, 0x1AB, 0x77, 0x11, 2); if (D_889041B4 == 3) {
-                func_80006F70(&D_800D0510, 0xA7, 0x1AB, 0x56, 0x11); }
-            func_88002EC0(0xA7, 0x1AB, 0x1A9, 0x11, 2);
+            func_88002EC0(0x2D, 0x69, 0x226, 0x156, 3); func_88002EC0(0x30, 0x6C, US_JP(0x77, 0x6F), 0x11, 2);
+            func_88002EC0(US_JP(0xA7, 0x9F), 0x6C, US_JP(0x1A9, 0x1B1), 0x11, 2);
+            func_88002EC0(0x30, 0x1AB, US_JP(0x77, 0x6F), 0x11, 2); if (D_889041B4 == 3) {
+                func_80006F70(&D_800D0510, US_JP(0xA7, 0x9F), 0x1AB, US_JP(0x56, 0x5E), 0x11); }
+            func_88002EC0(US_JP(0xA7, 0x9F), 0x1AB, US_JP(0x1A9, 0x1B1), 0x11, 2);
             if (D_889041B4 == 3) { func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
                 func_88002CB8(0xFD, 0x7C, 0x156, 0x146);
             }
@@ -805,16 +809,16 @@ void func_8821811C(void) {
                 TRF(D_800D0510++, (w + 0x6A) << 2, 0x56 << 2,
                                         ((u16)SB->pA4[1] + w + 0x6A) << 2,
                                         ((u16)SB->pA4[0] + 0x56) << 2, 0, 0xFFF0, 0xFFF0, 0x400, 0x400); Texture_Draw((u16)SB->pA4[1] + w + 0x6E, 0x4F, D_8800ECD0, 0, 0);
-            } Texture_Draw(0x37, 0x7F, SB->x9C, 0, 0); Texture_LoadBlock(D_8800ECFC); Texture_LoadMultiBlock(D_8800ED04, 0x20, 1); Texture_LoadMultiBlock(D_8800ED00, 0x40, 2); func_88000C2C((u16)(((*(s16 *)(D_88006880 + 0xA)) == 0 && (*(s16 *)(D_88006880 + 0x22)) == 0) ? 0 : 1), 0x53, 0x70, 0x63, 0x70, (((*(u16 *)(D_88006880 + 0xC)) - (*(u8 *)(D_88006880 + 0xE))) == (*(s16 *)(D_88006880 + 0xA))) ? 0 : 1, 0x63, 0x1AF, 0x75, 0x1AF); gDPPipeSync(D_800D0510++);
+            } Texture_Draw(0x37, 0x7F, SB->x9C, 0, 0); Texture_LoadBlock(D_8800ECFC); Texture_LoadMultiBlock(D_8800ED04, 0x20, 1); Texture_LoadMultiBlock(D_8800ED00, 0x40, 2); func_88000C2C((u16)(((*(s16 *)(D_88006880 + 0xA)) == 0 && (*(s16 *)(D_88006880 + 0x22)) == 0) ? 0 : 1), US_JP(0x53, 0x4F), 0x70, US_JP(0x63, 0x5F), 0x70, (((*(u16 *)(D_88006880 + 0xC)) - (*(u8 *)(D_88006880 + 0xE))) == (*(s16 *)(D_88006880 + 0xA))) ? 0 : 1, US_JP(0x63, 0x5F), 0x1AF, US_JP(0x75, 0x71), 0x1AF); gDPPipeSync(D_800D0510++);
             switch (D_889041B4) { case 1: case 2:
                 gDPSetEnvColor(D_800D0510++, 100, 100, 100, 255);
                 break;
             default: gDPSetEnvColor(D_800D0510++, 255, 255, 0, 255);
                 break;
             }
-            func_88000A5C(0xAC, 0x70, 4);
+            func_88000A5C(US_JP(0xAC, 0xA8), 0x70, 4);
             func_88000A5C(0x23D, 0x70, 5);
-            func_88000A5C(0xAC, 0x1AF, 4);
+            func_88000A5C(US_JP(0xAC, 0xA8), 0x1AF, 4);
             if (D_889041B4 != 3) { func_88000A5C(0x23D, 0x1AF, 5);
             }
             if (D_8823474C != 0 || D_8823474D != 0) { if (D_882347B4 != 0) {
@@ -839,8 +843,8 @@ void func_8821811C(void) {
             Font_DrawString(D_8800687C, 0x66, 0x51, Text_GetString(0x25, 1), 1); Font_DrawAlignedText(0x176, 0x51, 1, Text_GetString(0x25, 2));
         }
         Font_SetActive(4, 1); if (D_889041B4 != 4) {
-            Font_DrawAlignedText(0x7A, 0x7F, 1, Text_GetString(0x25, 3));
-            s3 = 0xA8; if (D_889041B4 == 3) { func_80006F70(&D_800D0510, 0x30, 0x7D, 0xCD, 0x12E);
+            Font_DrawAlignedText(US_JP(0x7A, 0x76), 0x7F, 1, Text_GetString(0x25, 3));
+            s3 = US_JP(0xA8, 0xA0); if (D_889041B4 == 3) { func_80006F70(&D_800D0510, 0x30, 0x7D, 0xCD, 0x12E);
             } s4 = SB->widths[D_88234746];
             for (s2 = 0; s2 < D_882338A0[D_88234746]; s2++, s4++) { Font_DrawAlignedText((*s4 >> 1) + s3, 0x7F, 1, SB->vals[D_88234746][s2]);
                 s3 += *s4;
@@ -850,7 +854,7 @@ void func_8821811C(void) {
         case 3: func_80006F70(&D_800D0510, 0x30, 0x93, 0xCD, 0x118);
             break;
         case 4:
-            func_80006F70(&D_800D0510, 0xA8, 0x93, 0x1A8, 0x118);
+            func_80006F70(&D_800D0510, US_JP(0xA8, 0xA0), 0x93, US_JP(0x1A8, 0x1B0), 0x118);
             break;
         default:
             func_80006F70(&D_800D0510, 0x30, 0x93, 0x220, 0x118);
@@ -858,7 +862,7 @@ void func_8821811C(void) {
         } if ((u32)n >= D_88234744) {
             n = D_88234744;
         } y = 0x93 - (*(s16 *)(D_88006880 + 0x22)); pp = (*(s16 *)(D_88006880 + 0xA)) + (u8 **)D_88234750; for (i = 0; i != n; i++, pp++, y += 0x14) { if (r0) { } // FAKE
-            s5 = *pp; s2 = 0; s3 = 0xA8;
+            s5 = *pp; s2 = 0; s3 = US_JP(0xA8, 0xA0);
             if ((*pp)[0x26] & 1) { // FAKE
                 s0 = 0xFD; } else { s0 = s5[8];
             } if ((D_889041B4 == 1 && (s5[0x26] & 1)) || (D_889041B4 == 3 && D_88234740->unk_12C == 0 && func_88202FD4(s5, D_88234620) == 0)) { func_880006E0(Color_SetRGB(&col, 150, 150, 150));
@@ -870,7 +874,7 @@ void func_8821811C(void) {
                 } } else {
                 func_880006E0(&D_88005FA0); }
             Font_SetLetterSpacing(1);
-            s6 = y + 2; Font_DrawString(D_8800687C, 0x52, s6, Species_GetName(s0), 1); switch (D_88234746) { case 0:
+            s6 = y + 2; Font_DrawString(D_8800687C, US_JP(0x52, 0x50), s6, Species_GetName(s0), 1); switch (D_88234746) { case 0:
             case 1:
             case 3:
                 func_880006E0(&D_88005FA0);
@@ -887,7 +891,7 @@ void func_8821811C(void) {
                     StE4 stE4; s32 z;
 
                     switch (s2) { case 0:
-                        Font_DrawString(D_8800687C, s3 + 0xE, s6, s5 + 0x3C, 1);
+                        Font_DrawString(D_8800687C, s3 + US_JP(0xE, 0x12), s6, s5 + 0x3C, 1);
                         break; case 1: if (!(q[0x1E] & 1) && q[0] != 0xFC) {
                             s1 = func_80064474(q[0], *(u16 *)(q + 0x16));
                             if (s1 != 0) {
@@ -954,10 +958,10 @@ void func_8821811C(void) {
                     break;
                 case 3: switch (s2) {
                     case 1:
-                        { s32 t = (q[0x1E] & 1) ? Text_GetString(0x25, 0x29) : (s32)(q + 0x40); Font_DrawString(D_8800687C, s3 + 0xF, s6, t, 1); }
+                        { s32 t = (q[0x1E] & 1) ? Text_GetString(0x25, 0x29) : (s32)(q + 0x40); Font_DrawString(D_8800687C, s3 + US_JP(0xF, 0x9), s6, t, 1); }
                         break; case 2:
                         if (!(q[0x1E] & 1)) { s1 = (u8)(q[0x1C] / 50);
-                            func_880006E0(D_882338A8 + s1 * 3); Font_SetLetterSpacing(0); Font_DrawString(D_8800687C, s3 + 7, s6, Text_GetString(0x25, s1 + 0x42), 1);
+                            func_880006E0(D_882338A8 + s1 * 3); Font_SetLetterSpacing(0); Font_DrawString(D_8800687C, s3 + US_JP(7, 4), s6, Text_GetString(0x25, s1 + 0x42), 1);
                             Font_SetLetterSpacing(1);
                         }
                         break;
@@ -1005,10 +1009,10 @@ void func_8821811C(void) {
                 GfxRect_DrawTextured(s3, ty, 8, 0xE, (buf1DC[c] * 8) << 5, 0, 0x400, 0x400, 0);
             } if (D_88234746 == 3) {
                 if ((*pp)[0x26] & 1) {
-                    for (s2 = 0, s3 = 0xAC; s2 != 5; s2++, s3 += 9) {
+                    for (s2 = 0, s3 = US_JP(0xAC, 0xA4); s2 != 5; s2++, s3 += 9) {
                         GfxRect_DrawTexturedTile(s3, ty, SB->pA8[0], SB->pA8[1], 0, 0, 0x400, 0x400, 0, 1);
                     }
-                } else { TextureFont_Printf(0xAC, y + 3, 0, "%05d", *(u16 *)(*pp + 0xE));
+                } else { TextureFont_Printf(US_JP(0xAC, 0xA4), y + 3, 0, "%05d", *(u16 *)(*pp + 0xE));
                 }
             }
         }
@@ -1019,7 +1023,7 @@ void func_8821811C(void) {
             if (SB->active != 0) {
                 s3 = 0x4E;
                 y = (*(s16 *)(D_88006880 + 0x10));
-                w = 0x58; } else {
+                w = US_JP(0x58, 0x50); } else {
                 s8 m = SB->m;
 
                 y = 0x7D;
@@ -1028,10 +1032,10 @@ void func_8821811C(void) {
                     w = 0x1E;
                     break; case 1:
                     s3 = 0x4E;
-                    w = 0x58;
+                    w = US_JP(0x58, 0x50);
                     break;
                 default:
-                    s3 = 0xA8; s4 = SB->widths[D_88234746];
+                    s3 = US_JP(0xA8, 0xA0); s4 = SB->widths[D_88234746];
                     for (s2 = 0; s2 < D_882338A0[D_88234746]; s2++, s4++) { if (m == s2 + (0, 2)) { // FAKE
                             w = *s4;
                             if (s2 < D_882338A4[D_88234746] - 1) {

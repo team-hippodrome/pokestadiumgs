@@ -30,7 +30,7 @@ typedef struct unk_func_81600E28 {
     /* 0x2C */ u8 unk_2C[4];
 } unk_func_81600E28; // size = 0x30
 
-typedef struct { u8 unk_00[0x01]; u8 unk_01; u8 unk_02[0x5E]; } GbBoxEntry;
+typedef struct { u8 unk_00[0x01]; u8 unk_01; u8 unk_02[US_JP(0x5E, 0x5A)]; } GbBoxEntry;
 
 typedef struct { u8 data[0x90]; } GbPartyRecord;
 
@@ -47,7 +47,7 @@ typedef struct unk_func_81609A90 {
     u8 unk_00_01 : 1;
 } unk_func_81609A90;
 
-typedef struct Rec8160ABF0 { u8 flag; u8 lvl; u8 unk02[0x1B]; u8 unk1D; u8 unk1E[0x16]; char name[0x2C]; u8 unk60[0xC88]; } Rec8160ABF0;
+typedef struct Rec8160ABF0 { u8 flag; u8 lvl; u8 unk02[0x1B]; u8 unk1D; u8 unk1E[0x16]; char name[US_JP(0x2C, 0x28)]; u8 unk60[US_JP(0xC88, 0xC84)]; } Rec8160ABF0;
 
 /* Function prototypes */
 f32 fragment11_main(f32 arg0);

@@ -560,7 +560,7 @@ void func_8FD01794(void) {
             *(s16 *)(&D_8FD02188 + 6) = *(s16 *)(&D_8FD02188 + 6) + 1;
             if (*(s16 *)(&D_8FD02188 + 6) < 0xC0) {
                 Text_FormatString(D_8FD021A8, 0x100, 0x10, *(s16 *)(&D_8FD02188 + 6));
-                if (Font_MeasureTextExtent(2, -1, (const char *)D_8FD021A8) >= 0xF9) {
+                if (Font_MeasureTextExtent(2, -1, (const char *)D_8FD021A8) >= US_JP(0xF9, 0xE8)) {
                     (&D_8FD02188)[1] = 2;
                 }
             } else {
@@ -576,7 +576,7 @@ void func_8FD01794(void) {
             if (*(s16 *)(&D_8FD02188 + 0xA) < 0x19) {
                 Text_FormatString(D_8FD021A8, 0x100, *(s16 *)(&D_8FD02188 + 8), *(s16 *)(&D_8FD02188 + 0xA));
                 Text_GetFaceTagArgs(D_8FD02198, D_8FD0219C, D_8FD021A8);
-                if (Font_MeasureTextExtent(2, -1, (const char *)D_8FD021A8) >= 0xF9) {
+                if (Font_MeasureTextExtent(2, -1, (const char *)D_8FD021A8) >= US_JP(0xF9, 0xE8)) {
                     (&D_8FD02188)[1] = 2;
                 }
             } else {

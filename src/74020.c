@@ -35,7 +35,7 @@ extern u8 D_8009F87F[]; extern u8 D_8009F880[];
 u8 NameOrder_SpeciesAtRankWithoutEgg(u8 arg0) {
     s32 index = arg0;
     if (arg0 > 0) {
-        if (index < 0x32) return D_8009F87F[index];
+        if (index < US_JP(0x32, 0x6A)) return D_8009F87F[index];
         if (arg0 < 0xFC) return D_8009F880[arg0];
     }
     return 0;
@@ -50,7 +50,7 @@ u8 func_800734CC(u8 arg0) {
     u8 result = 0;
     if ((arg0 > 0) && (arg0 < 0xFC)) {
         result = D_8009F97F[index];
-        if (result >= 0x33) result--;
+        if (result >= US_JP(0x33, 0x6B)) result--;
     }
     return result;
 }
@@ -81,7 +81,11 @@ u8 Move_GetNameRank(u8 arg0) { extern u8 D_8009FB7B[]; if (arg0 > 0 && arg0 < 0x
  * Checked in pj64 RAM against pret pokecrystal item names: ranks give AMULET COIN, ANTIDOTE, AWAKENING, BASEMENT KEY,
  * BERRY ... in alphabetical order, with the TERU-SAMA placeholder ids last.
  */
+#ifdef VERSION_JP
+u8 Item_GetByNameRank(u8 arg0) { extern u8 D_8009FC77[]; if (arg0 > 0) return D_8009FC77[arg0]; return 0; }
+#else
 u8 Item_GetByNameRank(u8 arg0) { extern u8 D_8009FC77[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FC77[arg0]; return 0; }
+#endif
 
 /**
  * Returns the name rank of item arg0 (1..0xFA), or 0 when out of range. Table D_8009FD73; inverse of
@@ -93,7 +97,11 @@ u8 Item_GetByNameRank(u8 arg0) { extern u8 D_8009FC77[]; if (arg0 > 0 && arg0 < 
  * (//@src/fragments/lab_pc/fragment31_1A03C0.c:119), func_88220050 (//@src/fragments/lab_pc/fragment31_190BB0.c:824).
  * Checked in pj64 RAM: the exact inverse of Item_GetByNameRank for all 250 ranks.
  */
+#ifdef VERSION_JP
+u8 Item_GetNameRank(u8 arg0) { extern u8 D_8009FD73[]; if (arg0 > 0) return D_8009FD73[arg0]; return 0; }
+#else
 u8 Item_GetNameRank(u8 arg0) { extern u8 D_8009FD73[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FD73[arg0]; return 0; }
+#endif
 
 /**
  * Returns the id at rank arg0 (1..0xFA) in the second 250-entry order, table D_8009FE6F; inverse of
@@ -118,13 +126,150 @@ u8 Item_GetAlternateRank(u8 arg0) {
     if (arg0 > 0 && arg0 < 0xFB) return D_8009FF6B[arg0];
     return 0;
 }
+#ifndef VERSION_JP
 /**
  * Empty function that pads the gap after Item_GetAlternateRank; no references.
  * No caller in code or data found statically.
  */
 void func_80073600_padding(void) {}
+#endif
 
 
+#ifdef VERSION_JP
+extern u8 D_jp_800A1850[]; // second bytes of the voiced kana (dakuten); the plain kana is one less
+extern u8 D_jp_800A1868[]; // semi-voiced kana (handakuten); the plain kana is two less
+extern u8 D_jp_800A1870[]; // small kana; the full-size kana is one more
+extern u8 D_jp_800A187C[]; // kana that end in a
+extern u8 D_jp_800A1888[]; // kana that end in i
+extern u8 D_jp_800A1894[]; // kana that end in u
+extern u8 D_jp_800A18A0[]; // kana that end in e
+extern u8 D_jp_800A18AC[]; // kana that end in o
+extern s32 HAL_Strcmp(s8 *, s8 *);
+
+/* Returns 1 if byte arg0 is in the list arg1, which ends with 0xFF, else 0. */
+s32 func_jp_80074E30(u8 arg0, u8 *arg1) {
+    s32 found;
+
+    while (*arg1 != 0xFF) {
+        found = arg0 == *arg1;
+        arg1++;
+        if (found) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/**
+ * Compares two EUC-JP names for sorting. Lowercase letters compare as uppercase, katakana as hiragana, voiced and small
+ * kana as the plain kana, and the long vowel mark as the vowel of the kana before it. The first of these differences
+ * decides only between names that are otherwise equal. An empty name sorts last. Returns a positive value if the second
+ * name sorts first, a negative one if the first does, 0 if equal.
+ */
+s32 Text_CompareNamesForSort(s8 *str1, s8 *str2) {
+    s32 i;
+    u8 high[2];
+    u8 low[2];
+    u8 previous[2];
+    s8 variant[2];
+    s8 result;
+    s8 *cursor[2];
+
+    result = 0;
+    if (*str1 == 0 && *str2 != 0) {
+        return 1;
+    }
+    if (*str1 != 0 && *str2 == 0) {
+        return -1;
+    }
+    if (HAL_Strcmp(str1, str2) == 0) {
+        return 0;
+    }
+    cursor[0] = str1;
+    cursor[1] = str2;
+    do {
+        for (i = 0; i < 2; i++) {
+            high[i] = *cursor[i]++;
+            low[i] = 0;
+            variant[i] = 0;
+            if (high[i] >= 'a' && high[i] <= 'z') {
+                high[i] -= 0x20;
+                variant[i]++;
+            } else if (high[i] >= 0x80) {
+                low[i] = *cursor[i]++;
+                if (high[i] == 0xA1 && low[i] == 0xBC) {
+                    if (previous[i] == 0) {
+                        high[i] = '-';
+                        low[i] = 0;
+                    } else if (func_jp_80074E30(previous[i], D_jp_800A187C)) {
+                        high[i] = 0xA4;
+                        low[i] = 0xA2;
+                        variant[i]++;
+                    } else if (func_jp_80074E30(previous[i], D_jp_800A1888)) {
+                        high[i] = 0xA4;
+                        low[i] = 0xA4;
+                        variant[i]++;
+                    } else if (func_jp_80074E30(previous[i], D_jp_800A1894)) {
+                        high[i] = 0xA4;
+                        low[i] = 0xA6;
+                        variant[i]++;
+                    } else if (func_jp_80074E30(previous[i], D_jp_800A18A0)) {
+                        high[i] = 0xA4;
+                        low[i] = 0xA8;
+                        variant[i]++;
+                    } else if (func_jp_80074E30(previous[i], D_jp_800A18AC)) {
+                        high[i] = 0xA4;
+                        low[i] = 0xAA;
+                        variant[i]++;
+                    } else if (previous[i] == 0xF3) {
+                        high[i] = 0xA4;
+                        low[i] = 0xF3;
+                        variant[i]++;
+                    }
+                }
+                if (high[i] == 0xA5) {
+                    high[i] = 0xA4;
+                    variant[i] += 0x10;
+                }
+                if (func_jp_80074E30(low[i], D_jp_800A1850)) {
+                    low[i]--;
+                    variant[i]++;
+                } else if (func_jp_80074E30(low[i], D_jp_800A1868)) {
+                    low[i] -= 2;
+                    variant[i] += 2;
+                } else if (func_jp_80074E30(low[i], D_jp_800A1870)) {
+                    low[i]++;
+                    variant[i] += 3;
+                }
+            }
+            previous[i] = low[i];
+        }
+        if (result == 0) {
+            result = variant[0] - variant[1];
+        }
+    } while (high[0] == high[1] && low[0] == low[1] && *cursor[0] != 0 && *cursor[1] != 0);
+
+    if (high[0] > high[1]) {
+        return 1;
+    }
+    if (high[0] < high[1]) {
+        return -1;
+    }
+    if (low[0] > low[1]) {
+        return 1;
+    }
+    if (low[0] < low[1]) {
+        return -1;
+    }
+    if (*cursor[0] != 0 && *cursor[1] == 0) {
+        return 1;
+    }
+    if (*cursor[0] == 0 && *cursor[1] != 0) {
+        return -1;
+    }
+    return result;
+}
+#else
 typedef struct SortKeyChar {
     /* 0x0 */ u8 base;
     /* 0x1 */ u8 accent : 7;
@@ -291,6 +436,7 @@ s32 Text_CompareNamesForSort(s8 *str1, s8 *str2) {
 
     return 0;
 }
+#endif
 
 /* mkdraft:Text_EucToShiftJis begin */
 

@@ -1,12 +1,12 @@
 # Proposed file names
 
-A proposal, not a record of decisions: no file has been renamed. It covers all 485 `.c` files under `src/` at
+A proposal, not a record of decisions: no file has been renamed. It covers all 489 `.c` files under `src/`; text and code were read at
 `ff37094`. Delete a row once its file is renamed or the proposal is rejected, and delete this page when it is empty.
 
 - New names use the Stadium 1 decomp's style: snake case, prefixed with the directory inside `src/fragments/`. The
   directory stays the same. "Stadium 1" in a row means a similar file in `pokestadium` or `pokestadium0`.
-- **high** (292): the name follows from named functions, a matching Stadium 1 file, or text the file prints.
-  **medium** (162): inferred from what the code does. **low** (17): a guess, or the purpose is unclear.
+- **high** (293): the name follows from named functions, a matching Stadium 1 file, or text the file prints.
+  **medium** (164): inferred from what the code does. **low** (20): a guess, or the purpose is unclear.
 - "Text bank N" is the first argument of `Text_GetString`; bank text was decoded from the US ROM. "Page N" is the
   Academy's page id in `fragment44_1EE290.c`.
 - Evidence is static: source, ROM text and the Stadium 1 decomp. Nothing was checked at runtime for this page.
@@ -83,7 +83,8 @@ A proposal, not a record of decisions: no file has been renamed. It covers all 4
 | `4C2E0.c` | `species_model.c` | high | `SpeciesModel_*`, `SpeciesTable_*`, `IconPose_*` tables |
 | `4CC20.c` | `resource_manager.c` | high | `ResourceManager_*`, `Texture_*`, `Text_GetString` |
 | `4EE50.c` | `ui_script.c` | high | `UiScript_Cmd*` layout interpreter |
-| `4F800.c` | `ui_tree.c` | medium | `UiNode_*`, `UiTree_*`; the tail holds GB Tower start/stop and may deserve its own file |
+| `4F800.c` | `ui_tree.c` | medium | `UiNode_*`, `UiTree_*` |
+| `51300.c` | `gb_tower.c` | high | `GbTower_*`: starts, runs and stops the Game Boy emulator |
 | `517E0.c` | `save_data.c` | high | `Save_*`; Stadium 1 `save_data.c` |
 | `56F90.c` | `gb_pak.c` | high | `GbPak_*` Transfer Pak access; counterpart of Stadium 1 `gb_tower.c` |
 | `585D0.c` | `gb_save.c` | high | `GbSave_*`: Gen 1 and Gen 2 save files |
@@ -94,6 +95,7 @@ A proposal, not a record of decisions: no file has been renamed. It covers all 4
 | `654A0.c` | `room_decor_sprites.c` | high | `RoomDecor_*Sprite*` |
 | `65820.c` | `game_state.c` | high | `Game_SetState`, `Game_Thread`; Stadium 1 `game_state.c` |
 | `65E20.c` | `state_title.c` | high | `Game_State01_TitleLoop`, `Title_RunAttractDemo` |
+| `66720.c` | `state_boot.c` | high | Only `Game_State17_Boot`, which sets state 1 after the N64 logo fragment |
 | `667B0.c` | `state_02.c` | low | Only `Game_State02_Run`; the state's purpose is not established |
 | `66990.c` | `state_stadium_select.c` | high | `Game_State03_StadiumSelect` |
 | `66B50.c` | `state_gb_tower.c` | high | `Game_State04_GbTower` |
@@ -259,6 +261,7 @@ A proposal, not a record of decisions: no file has been renamed. It covers all 4
 | `fragment80_4194A0.c` | `battle_order_select_support_type_score.c` | high | `fragment80_main`, `TypeScore_*`: COM order choice |
 | `fragment80_41A5F0.c` | `battle_order_select_support_move_damage.c` | high | `MoveDamage_*` |
 | `fragment80_41AC50.c` | `battle_order_select_support_team_candidates.c` | high | `TeamCandidates_*` |
+| `fragment80_41C8C0.c` | `battle_order_select_support_getters.c` | medium | Nine getters that each return one byte |
 | `fragment80_41C930.c` | `battle_order_select_support_stub_41C930.c` | high | One function that returns its first argument |
 
 ## `src/fragments/battle_prep/`
@@ -334,6 +337,7 @@ A proposal, not a record of decisions: no file has been renamed. It covers all 4
 | `fragment44_204950.c` | `earls_pokemon_academy_type_lists.c` | high | Pages 17-18: Pokémon and moves of a type |
 | `fragment44_205C30.c` | `earls_pokemon_academy_item_menu.c` | high | Page 19: `ogSetPage_ITEM_MENU` |
 | `fragment44_207AF0.c` | `earls_pokemon_academy_item_list.c` | high | Page 20; also page 21, the controls menu |
+| `fragment44_209740.c` | `earls_pokemon_academy_controls_menu.c` | medium | Page 21: a two-choice menu |
 | `fragment44_209BD0.c` | `earls_pokemon_academy_controls.c` | medium | Page 22, entered from the controls menu |
 | `fragment44_20A610.c` | `earls_pokemon_academy_egg_group_menu.c` | high | Page 23: choose by name, group or baby |
 | `fragment44_20BDB0.c` | `earls_pokemon_academy_egg_pokemon_list.c` | high | Page 24: Pokémon by name range |
@@ -429,6 +433,7 @@ A proposal, not a record of decisions: no file has been renamed. It covers all 4
 | `fragment31_1900C0.c` | `lab_pc_main.c` | high | Entry and screen switch |
 | `fragment31_190BB0.c` | `lab_pc_item_and_mail_actions.c` | medium | Give, take and store actions |
 | `fragment31_193D50.c` | `lab_pc_held_item_checks.c` | medium | Held item and capacity checks |
+| `fragment31_1941C0.c` | `lab_pc_message_box.c` | low | Opens a small text box from text bank 31 and waits for a button |
 | `fragment31_194450.c` | `lab_pc_held_item_menu.c` | high | Give and take menu |
 | `fragment31_194C30.c` | `lab_pc_list_options_menu.c` | high | Text bank 37 menu |
 | `fragment31_195910.c` | `lab_pc_filter_level.c` | high | Filter dialog: level |
@@ -512,6 +517,7 @@ A proposal, not a record of decisions: no file has been renamed. It covers all 4
 | `fragment63_30F070.c` | `minigame_select_result_comment.c` | medium | Result message |
 | `fragment63_310270.c` | `minigame_select_score_panels.c` | high | `ListSlots_*` score rows |
 | `fragment63_312AE0.c` | `minigame_select_model_util.c` | medium | Model and effect helpers |
+| `fragment63_315630.c` | `minigame_select_effects.c` | low | Effect update callbacks and their setup |
 | `fragment63_315A90.c` | `minigame_select_player_icons.c` | medium | Icon per player |
 | `fragment63_3166F0.c` | `minigame_select_motion_objects.c` | medium | Shared moving objects used by all card screens |
 | `fragment63_317060.c` | `minigame_select_podium.c` | medium | Final ranking scene |
@@ -539,6 +545,7 @@ A proposal, not a record of decisions: no file has been renamed. It covers all 4
 | `fragment64_32C420.c` | `minigame_shared_library_player_panel.c` | high | `Fragment64_StartPlayerPanel` |
 | `fragment64_32D260.c` | `minigame_shared_library_ui_node_util.c` | medium | UI node helpers |
 | `fragment64_32D7D0.c` | `minigame_shared_library_picture_slots.c` | medium | Pokémon pictures with nickname and shiny colors |
+| `fragment64_32DA50.c` | `minigame_shared_library_picture_nodes.c` | low | Allocates the nodes that carry a rendered picture |
 | `fragment64_32DC40.c` | `minigame_shared_library_panel_draw.c` | medium | Tween and panel drawing |
 | `fragment64_32EC70.c` | `minigame_shared_library_camera_blend.c` | medium | Blends two cameras |
 | `fragment64_32F2C0.c` | `minigame_shared_library_pause.c` | medium | Controller check and pause |
@@ -681,7 +688,7 @@ A proposal, not a record of decisions: no file has been renamed. It covers all 4
 | `fragment14_FCD40.c` | `team_entry_registration_panel.c` | medium | Registration panel |
 | `fragment14_FD770.c` | `team_entry_item_grid.c` | medium | Item grid |
 | `fragment14_FF070.c` | `team_entry_rental_list.c` | medium | Rental Pokémon list |
-| `fragment14_1025F0.c` | `team_entry_box_list.c` | medium | Registered and box Pokémon list |
+| `fragment14_102A70.c` | `team_entry_box_list.c` | medium | Registered and box Pokémon list |
 | `fragment14_104FC0.c` | `team_entry_pokemon_details.c` | high | Stat and move labels from text banks 13 and 15 |
 | `fragment14_1077C0.c` | `team_entry_gb_pak_check.c` | medium | Transfer Pak and registration checks |
 | `fragment14_109280.c` | `team_entry_text_menu.c` | medium | Text menu |
@@ -690,8 +697,7 @@ A proposal, not a record of decisions: no file has been renamed. It covers all 4
 
 | Current | Proposed | Confidence | Evidence |
 |---|---|---|---|
-| `fragment16_code.c` | `title_screen_logo_fade.c` | high | `Fragment16_UpdateGridFill`, `Fragment16_DrawFadingOverlay` |
-| `fragment16_10E250.c` | `title_screen_main.c` | high | `fragment16_main`; version stamp and command list |
+| `fragment16_code.c` | `title_screen_main.c` | high | `fragment16_main`; the logo grid fade, version stamp and command list |
 
 ## `src/fragments/trade_machine/`
 

@@ -52,7 +52,7 @@ extern u8 D_80091F48[], D_80091F50[], D_80091F58[], D_80091F6C[];
 u8 D_800D1B40[36];
 u8 D_800D1B64[2];
 u8 D_800D1B66[2];
-u8 D_800D1B68[2720];
+u8 D_800D1B68[US_JP(2720, 2624)];
 u8 *D_800D2608[2];
 s32 D_800D2610[2];
 s32 D_800D2618[2];
@@ -895,19 +895,19 @@ void Announcer_CommentOnSituation(void) {
             break;
     }
 end:
-    if (D_800D2652 != 0 && ((u8 *)D_800D1B70)[0x9C4] == 1 && D_80091AB8 == 0) {
+    if (D_800D2652 != 0 && ((u8 *)D_800D1B70)[US_JP(0x9C4, 0x964)] == 1 && D_80091AB8 == 0) {
         Audio_QueueDelay(200);
         Audio_QueueCommand(0x215E);
         Audio_QueueDelay(10);
         Audio_QueueCommand(0x215F);
         D_80091AB8 = 1;
-    } else if (D_800D2652 != 0 && ((u8 *)D_800D1B70)[0x9C4] == 2 && D_80091ABC == 0) {
+    } else if (D_800D2652 != 0 && ((u8 *)D_800D1B70)[US_JP(0x9C4, 0x964)] == 2 && D_80091ABC == 0) {
         Audio_QueueDelay(200);
         Audio_QueueCommand(0x2162);
         Audio_QueueDelay(10);
         Audio_QueueCommand(0x2163);
         D_80091ABC = 1;
-    } else if (D_800D2652 != 0 && ((u8 *)D_800D1B70)[0x9C4] == 3 && D_80091AC0 == 0) {
+    } else if (D_800D2652 != 0 && ((u8 *)D_800D1B70)[US_JP(0x9C4, 0x964)] == 3 && D_80091AC0 == 0) {
         Audio_QueueDelay(200);
         Audio_QueueCommand(0x2160);
         Audio_QueueDelay(10);
@@ -1223,8 +1223,8 @@ void Announcer_UpdateBattleState(s32 arg0) {
    D_800D26AE[0] = Party_CountLivingGroupMembers(D_800D1B78[0]);
    D_800D26AE[1] = Party_CountLivingGroupMembers(D_800D1B7C);
   }
-  if (((u8 *)D_800D1B70)[0x9C4] == 1) Audio_PlayBattleSfx(27,0,0);
-  else if (((u8 *)D_800D1B70)[0x9C4] == 3) Audio_PlayBattleSfx(28,0,0);
+  if (((u8 *)D_800D1B70)[US_JP(0x9C4, 0x964)] == 1) Audio_PlayBattleSfx(27,0,0);
+  else if (((u8 *)D_800D1B70)[US_JP(0x9C4, 0x964)] == 3) Audio_PlayBattleSfx(28,0,0);
   else Audio_PlayBattleSfx(0,0,0);
   Announcer_CommentOnSituation();
   D_800D2618[0] = D_800D1B88[0]->unk26;
@@ -1456,7 +1456,7 @@ void Announcer_CommentOnSendOut(u8 arg0, u32 arg1) {
         }
         active_index = D_800D1B78[arg0][10];
         D_800D1B38[arg0] = active_index;
-        D_800D1B88[arg0] = (unk_D_800D1B88 *)(D_800D1B78[arg0] + active_index * 88 + 24);
+        D_800D1B88[arg0] = (unk_D_800D1B88 *)&((AudioRoster *)D_800D1B78[arg0])->members[active_index];
         D_800D1B98[arg0] = ((AudioRoster *)D_800D1B78[arg0])->metadata;
         if (D_800D1B78[arg0][10] < D_800D1B78[arg0][3]) {
             roster_kind = 0;
@@ -3127,11 +3127,11 @@ void Announcer_ClassifyMove(u8 arg0, u32 arg1, u32 arg2) {
     D_80091AF0 = 0;
     D_80091A80 = 0;
     if (D_800D1B38[arg0] == D_800D1B78[arg0][10]) {
-        D_800D1B88[arg0] = (unk_D_800D1B88 *)(D_800D1B78[arg0][10] * 88 + D_800D1B78[arg0] + 24);
+        D_800D1B88[arg0] = (unk_D_800D1B88 *)&((AudioRoster *)D_800D1B78[arg0])->members[D_800D1B78[arg0][10]];
         D_800D1B98[arg0] = ((AudioRoster *)D_800D1B78[arg0])->metadata;
     }
     if (D_800D1B38[arg0 ^ 1] == D_800D1B78[arg0 ^ 1][10]) {
-        D_800D1B88[arg0 ^ 1] = (unk_D_800D1B88 *)(D_800D1B78[arg0 ^ 1][10] * 88 + D_800D1B78[arg0 ^ 1] + 24);
+        D_800D1B88[arg0 ^ 1] = (unk_D_800D1B88 *)&((AudioRoster *)D_800D1B78[arg0 ^ 1])->members[D_800D1B78[arg0 ^ 1][10]];
         D_800D1B98[arg0 ^ 1] = ((AudioRoster *)D_800D1B78[arg0 ^ 1])->metadata;
     }
     if (D_80091AB4 != arg0) {

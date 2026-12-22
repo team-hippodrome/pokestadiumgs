@@ -24,8 +24,8 @@ void func_81400098(s32 arg0) {
         func_81600F0C(D_81407BB0, 0, 0x1A1, 0x230, 0x3F);
     }
     Fragment12_DrawScrollingFooter(
-        ((u32)*(s32 *)(*(u8 **)((u8 *)(u32)D_814077AC + 0x844) + 0x40)) >> 31,
-        *(s32 *)((u8 *)(u32)D_814077AC + 0x888)
+        ((u32)*(s32 *)(*(u8 **)((u8 *)(u32)D_814077AC + US_JP(0x844, 0x7E4)) + 0x40)) >> 31,
+        *(s32 *)((u8 *)(u32)D_814077AC + US_JP(0x888, 0x828))
     );
 }
 
@@ -127,7 +127,7 @@ extern s32 BattleSetup_GetCastleRegion(s32);
 extern s32 ResourceManager_LoadImage(s32);
 s32 func_81400398(void *arg0) {
     typedef struct { u8 pad_0034[0x34]; s16 kind; u8 pad_0036[4]; u16 value; } Header;
-    typedef struct { u8 pad_0000[0x844]; Header *header; u8 pad_0848[0x54]; s16 value_89C; s16 value_89E; } State;
+    typedef struct { u8 pad_0000[US_JP(0x844, 0x7E4)]; Header *header; u8 pad_0848[0x54]; s16 value_89C; s16 value_89E; } State;
     u16 var_a1;
     s32 temp_v1;
     s32 temp_v0_2;
@@ -168,7 +168,7 @@ s32 fragment12_main(s32 arg0, s32 arg1) {
     s32 sp24;
 
     D_814077AC = (u8 *)(u32)arg1;
-    D_814077A4 = *(s32 *)(D_814077AC + 0x840);
+    D_814077A4 = *(s32 *)(D_814077AC + US_JP(0x840, 0x7E0));
     main_pool_push_state(0x4F474E5A);
     Gfx_InitDisplayListBuffers(0x50000, 0);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
@@ -353,6 +353,7 @@ extern u8 D_81407874[];
 //@src/fragments/12/fragment12_E7C00.c
 //@src/fragments/11/fragment11_D9DE0.c
 void Fragment12_DrawMessagePanel(s32 x, s32 y, s32 width, s32 height, f32 transition, s32 translucent) {
+#ifndef VERSION_JP
     u8 *message;
     s32 line_offset;
 
@@ -362,6 +363,7 @@ void Fragment12_DrawMessagePanel(s32 x, s32 y, s32 width, s32 height, f32 transi
     } else {
         line_offset = 15;
     }
+#endif
     Fragment11_DrawThickPanelFrame(x, y, width, height);
     if (translucent != 0) {
         func_81607DB0(x + 8, y + 8, width - 19, height - 19,
@@ -375,7 +377,11 @@ void Fragment12_DrawMessagePanel(s32 x, s32 y, s32 width, s32 height, f32 transi
         Font_ResetDrawState();
         Font_SetActive(16, 1);
         Font_SetLineHeight(30);
+#ifdef VERSION_JP
+        Font_PrintfAligned(x + 85, y + 16, 3, (const char *)Text_GetString(17, 8));
+#else
         Font_PrintfAligned(x + 85, y + line_offset + 16, 3, (const char *)message);
+#endif
         Font_EndDraw();
         func_80006F70(&D_800D0510, 0, 0, 640, 480);
     }
@@ -687,8 +693,12 @@ s32 Font_MeasureTextExtent(s32, s32, const char *, ...);
 s32 Texture_Draw(s32, s32, s32, s32, s32);
 // Original footer format payloads, including the unused measurement debug string.
 const char D_814078D0[4] = "";
+#ifdef VERSION_JP
+const char D_814078D4[8] = "%s%s";
+#else
 const char D_814078D4[20] = "%s%s\0\0\0\0<LENGTH>%d\n";
 const char D_814078E8[8] = "%s%s";
+#endif
 const char D_814078F0[12] = "%s%s%s%s";
 // Scroll table 17 entries 0/1 and optional suffix 9 through the 286-pixel footer clip.
 //@src/fragments/11/fragment11_D9DE0.c
@@ -706,9 +716,11 @@ void Fragment12_DrawScrollingFooter(s32 single_copy, s32 include_suffix) {
     }
     scroll_position += 2;
     cycle_width = Font_MeasureTextExtent(8, 1, D_814078D4, main_text, suffix);
+#ifndef VERSION_JP
     if (single_copy) {
         cycle_width += 286;
     }
+#endif
     if (cycle_width < scroll_position) {
         scroll_position -= cycle_width;
     }
@@ -726,11 +738,20 @@ void Fragment12_DrawScrollingFooter(s32 single_copy, s32 include_suffix) {
     Font_Printf(80, 425, Text_GetString(17, 2));
     Font_Printf(172, 425, Text_GetString(17, 3));
     func_80006F70(&D_800D0510, 261, 425, 286, 20);
+#ifdef VERSION_JP
+    Font_EnableGlyphClipping();
+    do {
+#else
     if (single_copy) {
         Font_Printf(547 - scroll_position, 425, D_814078E8, main_text, suffix);
     } else {
+#endif
         Font_Printf(261 - scroll_position, 425, D_814078F0, main_text, suffix, main_text, suffix);
+#ifdef VERSION_JP
+    } while (0); // FAKE
+#else
     }
+#endif
     Font_EndDraw();
     func_80006F70(&D_800D0510, 0, 0, 640, 480);
 }

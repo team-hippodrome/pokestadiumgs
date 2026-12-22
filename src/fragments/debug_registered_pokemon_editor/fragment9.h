@@ -8,14 +8,14 @@ typedef struct {
     /* 0x00 */ u8 info[0xC];
     /* 0x0C */ s16 unk_0C;
     /* 0x0E */ u8 unk_0E[2];
-    /* 0x10 */ u8 entries[6][0x58];
+    /* 0x10 */ u8 entries[6][US_JP(0x58, 0x54)];
 } unk_func_8FB02108_row; // size = 0x220
 
 typedef struct {
     /* 0x000 */ u8 unk_000[0x34];
     /* 0x034 */ s32 index;
     /* 0x038 */ u8 unk_038[0x14];
-    /* 0x04C */ unk_func_8FB02108_row rows[10];
+    /* 0x04C */ unk_func_8FB02108_row rows[US_JP(10, 5)];
 } unk_func_8FB02108;
 
 typedef struct NameEditBuffer {
@@ -39,7 +39,7 @@ typedef struct EditMon8FB {
 
 struct MsgState { u8 pad[0x40]; u32 flags; };
 
-typedef u8 Fragment9SelectionColumn[0x220];
+typedef u8 Fragment9SelectionColumn[US_JP(0x220, 0x208)];
 
 typedef struct unk_D_8FB03DF8 {
     /* 0x00 */ void *images[6];

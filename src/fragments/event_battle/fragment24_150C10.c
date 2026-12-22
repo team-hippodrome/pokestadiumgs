@@ -21,7 +21,7 @@ void func_82B00E10(void) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        *(s16 *)((u8 *)((s16 *)D_82B12450 + i) + 0xFF4) = 0;
+        *(s16 *)((u8 *)((s16 *)D_82B12450 + i) + US_JP(0xFF4, 0xFDC)) = 0;
     }
 }
 /* mkdraft:func_82B00E10 end */
@@ -36,11 +36,11 @@ s32 func_82B00E34(s32 arg0) {
     var_v0 = 0;
     if ((arg0 == 0xA6) || (arg0 == 0xA8)) var_v0 = 1;
     temp_v1 = &((s16 *)D_82B12450)[var_v0];
-    if ((*(s16 *)((u8 *)(temp_v1) + (0xFF4))) == 0) {
+    if ((*(s16 *)((u8 *)(temp_v1) + (US_JP(0xFF4, 0xFDC)))) == 0) {
         sp1C = temp_v1;
         Audio_PlayCue();
         var_a1 = 1;
-        (*(s16 *)((u8 *)(temp_v1) + (0xFF4))) = 1;
+        (*(s16 *)((u8 *)(temp_v1) + (US_JP(0xFF4, 0xFDC)))) = 1;
     }
     return var_a1;
 }
@@ -55,14 +55,14 @@ void func_82B00EA4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     // line reproduce the original allocation; diff score 345 with plain
     // accesses and 60 with the statements on separate lines.
     count = &D_82B13240;
-    if (*(s16 *)((u8 *)&D_82B12450 + 0xDF0) < 32) {
-        entry = (u8 *)&D_82B12450 + D_82B13240 * 16; *(s16 *)((u8 *)&D_82B12458 + 0xDE8) = *count + 1;
-        *(s32 *)(entry + 0xDF4) = arg0;
-        *(s16 *)(entry + 0xDF8) = arg1;
-        *(s16 *)(entry + 0xDFC) = arg2;
-        *(s16 *)(entry + 0xDFE) = arg2 + arg4 - 1;
-        *(s16 *)(entry + 0xE02) = arg3;
-        entry = entry + 0xDF4;
+    if (*(s16 *)((u8 *)&D_82B12450 + US_JP(0xDF0, 0xDD8)) < 32) {
+        entry = (u8 *)&D_82B12450 + D_82B13240 * 16; *(s16 *)((u8 *)&D_82B12458 + US_JP(0xDE8, 0xDD0)) = *count + 1;
+        *(s32 *)(entry + US_JP(0xDF4, 0xDDC)) = arg0;
+        *(s16 *)(entry + US_JP(0xDF8, 0xDE0)) = arg1;
+        *(s16 *)(entry + US_JP(0xDFC, 0xDE4)) = arg2;
+        *(s16 *)(entry + US_JP(0xDFE, 0xDE6)) = arg2 + arg4 - 1;
+        *(s16 *)(entry + US_JP(0xE02, 0xDEA)) = arg3;
+        entry = entry + US_JP(0xDF4, 0xDDC);
         bottom = arg3 + arg5 - 1;
         *(s16 *)(entry + 0xC) = bottom;
     }
@@ -72,9 +72,9 @@ void *func_82B00F14(s32 arg0) {
     s32 i;
     void *result = NULL;
     u8 *entry = (u8 *)&D_82B12450;
-    for (i = 0; i < *(s16 *)(entry + 0xDF0); i++) {
-        if (*(s32 *)(entry + 0xDF4 + i * 0x10) == arg0) {
-            result = entry + 0xDF4 + i * 0x10;
+    for (i = 0; i < *(s16 *)(entry + US_JP(0xDF0, 0xDD8)); i++) {
+        if (*(s32 *)(entry + US_JP(0xDF4, 0xDDC) + i * 0x10) == arg0) {
+            result = entry + US_JP(0xDF4, 0xDDC) + i * 0x10;
             break;
         }
     }
@@ -246,7 +246,7 @@ s32 TeamRules_ValidateSelection(s16 *per_mon, s16 *team_error, u8 *rules, s32 co
     for (i = 0; i < count; i++) {
         flags = 0;
         if (rules != NULL) {
-            record = i * 88 + (u8 *)records;
+            record = i * US_JP(88, 84) + (u8 *)records;
             species = record[0];
             if (species != 0) {
                 if (((record[30]) & 1) || BitArray_Test((s32)(rules + 0x14), species - 1) == 0) {
@@ -255,7 +255,7 @@ s32 TeamRules_ValidateSelection(s16 *per_mon, s16 *team_error, u8 *rules, s32 co
                 if (func_82B01254(rules, (record[29])) == 0) flags |= 2;
                 if (Rules_AllowsDuplicateSpecies(rules) == 0) {
                     for (j = 0; j < count; j++) {
-                        if (i != j && (*(j * 88 + (u8 *)records)) == (record[0])) {
+                        if (i != j && (*(j * US_JP(88, 84) + (u8 *)records)) == (record[0])) {
                             flags |= 4;
                             break;
                         }
@@ -265,7 +265,7 @@ s32 TeamRules_ValidateSelection(s16 *per_mon, s16 *team_error, u8 *rules, s32 co
                     item = record[1];
                     if (item != 0 && func_81601EAC(item, (record[0])) != 0) {
                         for (item_index = 0; item_index < count; item_index++) {
-                            if (i != item_index && (*(item_index * 88 + (u8 *)records + 1)) == (record[1])) {
+                            if (i != item_index && (*(item_index * US_JP(88, 84) + (u8 *)records + 1)) == (record[1])) {
                                 flags |= 8;
                                 break;
                             }
@@ -282,7 +282,7 @@ s32 TeamRules_ValidateSelection(s16 *per_mon, s16 *team_error, u8 *rules, s32 co
     if (rejected == 0 && rules != NULL) {
         for (i = 0; i < 3; i++) lowest[i] = 999;
         for (i = 0; i < count; i++) {
-            record = i * 88 + (u8 *)records;
+            record = i * US_JP(88, 84) + (u8 *)records;
             if (record[29] <= lowest[2]) lowest[2] = record[29];
             if (record[29] <= lowest[1]) {
                 lowest[2] = lowest[1];
@@ -1618,7 +1618,7 @@ void func_82B04718(arg0)
     }
     Texture_LoadBlock((u8 *)ResourceManager_GetTexture(0x9A, 0));
     for (i = 0; i < *(s16 *)(panel + 6); i++) {
-        entry = *(u8 **)(panel + 8) + i * 0x58;
+        entry = *(u8 **)(panel + 8) + i * US_JP(0x58, 0x54);
         s1 = 1;
         if (*(u8 **)(panel + 0xC) != NULL) {
             s1 = entry[1];
@@ -1640,7 +1640,7 @@ void func_82B04718(arg0)
     func_8004C54C(0x16, (s32)num);
     Font_PrintfAligned(xy[0] + 0x40, xy[1] + 0x4D, 1, (char *)Text_FormatString(buf, 0x80, 0x1B, 0x29));
     for (i = 0; i < *(s16 *)(panel + 6); i++) {
-        entry = *(u8 **)(panel + 8) + i * 0x58;
+        entry = *(u8 **)(panel + 8) + i * US_JP(0x58, 0x54);
         func_82B04430(xy[0] + (i % 3) * 0x80 + 0xAC, xy[1] + (i / 3) * 0x30 + 9, (s32)(entry + 0x34),
                       *(s16 *)(panel + 0x10 + i * 2), alpha);
         if (!(entry[0x1E] & 1)) {
@@ -1806,7 +1806,7 @@ s32 func_82B05654(void *arg0, u32 arg1, s16 arg2, u8 *arg3, s32 arg4, s32 arg5) 
     s32 ok = TRUE;
     u8 *buf = D_82B12450; // the 0xFF8-byte state block; 0x20 holds the row count
 
-    _bzero(buf, 0xFF8);
+    _bzero(buf, US_JP(0xFF8, 0xFE0));
     if (ok) ok = ResourceManager_LoadTextureFile(0x42);
     if (ok) ok = ResourceManager_LoadTextureFile(0x41);
     if (ok) ok = ResourceManager_LoadTextureFile(0x4F);
@@ -2069,7 +2069,7 @@ extern void _bzero(void *, s32);
 extern void *Text_GetString(s32, s32);
 s16 D_82B0865C[10] = { 0x1E, 0x2D, 0x3C, 0x4B, 0, 0, 0, 0, 0, 0 };
 void func_82B062F8(void *arg0, s32 arg1) {
-    _bzero(arg0, 0x58);
+    _bzero(arg0, US_JP(0x58, 0x54));
     if (arg1 < 4) {
         ((u8 *)arg0)[0x1D] = ((s16 *)&D_82B0865C)[arg1];
         HAL_Strcpy((u8 *)arg0 + 0x34, Text_GetString(0x1B, 0x30));
@@ -2114,7 +2114,7 @@ void func_82B06360(s32 arg0) {
             entry = D_82B13030;
             do {
                 func_82B062F8(entry, *(s16 *)(base + 0x1C));
-                entry += 0x58;
+                entry += US_JP(0x58, 0x54);
             } while (entry != (u8 *)&D_82B13240);
             func_82B05EF0(i, *(s32 *)(D_82B12450 + i * 4 + 0xBBC), *(u16 *)(D_82B12450 + i * 2 + 0xBC4), 6,
                           (s32)(base + 0xBE0), 0);

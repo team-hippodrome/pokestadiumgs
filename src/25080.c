@@ -173,7 +173,7 @@ void Audio_PlayCry(s32 channel, s32 kind) {
         sv = 112;
         break;
     }
-    sv = sv * 0.81f;
+    sv = sv * US_JP(0.81f, 0.9f);
     Audio_QueueDeferredSound(--channel, delay, sv);
 }
 

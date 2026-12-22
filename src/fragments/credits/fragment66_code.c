@@ -229,6 +229,13 @@ extern s32 D_82E07C60[], D_82E07DF0[], D_82E07F80[], D_82E08110[], D_82E082A0[],
 /* Declared int-returning (the real one is void) so v0 stays pinned across the call, as in retail. */
 extern s32 Font_SetPrimColorMode(s32, s32, s32, s32, s32);
 
+// Pixels that credits block `id` has scrolled: its frame count times the scroll speed (tenths of a pixel in US).
+#ifdef VERSION_JP
+#define CREDITS_SCROLL_OFFSET(id) (D_82E06168[0xFA0 / 4] * D_82E08750[id])
+#else
+#define CREDITS_SCROLL_OFFSET(id) ((D_82E06168[0xFA0 / 4] * D_82E08750[id]) / 10)
+#endif
+
 s32 func_82E00E5C(s32 kind, u8 *event) {
     s32 i;
     s32 count;
@@ -273,23 +280,27 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
         Font_SetPrimColorMode(0, 0xFF, 0xFF, 0xFF, 0xFF);
         count = 0;
         for (i = D_82E082A0[*(s32 *)(event + 0x20)]; i <= D_82E08430[*(s32 *)(event + 0x20)]; ) {
-            Font_PrintfAligned(D_82E06168[0xFA4 / 4], 480 - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 + step * count, 2, "%s", D_82E06168[i]);
+            Font_PrintfAligned(D_82E06168[0xFA4 / 4], 480 - CREDITS_SCROLL_OFFSET(*(s32 *)(event + 0x20)) + step * count, 2, "%s", D_82E06168[i]);
             i++;
             if (i <= D_82E08430[*(s32 *)(event + 0x20)]) {
-                Font_PrintfAligned(D_82E06168[0xFAC / 4], 480 - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 + step * count, 0, "%s", D_82E06168[i]);
+                Font_PrintfAligned(D_82E06168[0xFAC / 4], 480 - CREDITS_SCROLL_OFFSET(*(s32 *)(event + 0x20)) + step * count, 0, "%s", D_82E06168[i]);
             }
             i++;
             count++;
         }
         if (D_82E088E0[*(s32 *)(event + 0x20)] != 0) {
-            if (step * count - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 < 0) {
+#ifdef VERSION_JP
+            if (-D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)] + step * count < 0) {
+#else
+            if (step * count - CREDITS_SCROLL_OFFSET(*(s32 *)(event + 0x20)) < 0) {
+#endif
                 if (*(s32 *)(event + 0x20) < (u32)D_82E06168[0xFC0 / 4]) {
                     *(u16 *)(D_82E085C4[*(s32 *)(event + 0x20)] + 2) |= 1;
                 }
                 D_82E088E0[*(s32 *)(event + 0x20)] = 0;
             }
         }
-        if (480 - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 + step * count < 0) {
+        if (480 - CREDITS_SCROLL_OFFSET(*(s32 *)(event + 0x20)) + step * count < 0) {
             if (D_82E06168[0xFC0 / 4] == *(s32 *)(event + 0x20)) {
                 ((s32 *)&D_82E05950)[2] = ((s32 *)&D_82E07130)[0] - D_82E06138.value + 1;
                 ((s32 *)&D_82E05950)[3] = ((s32 *)&D_82E05950)[5] + ((s32 *)&D_82E07130)[0] - D_82E06138.value + 1;
@@ -313,19 +324,23 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
         Font_SetPrimColorMode(0, 0xFF, 0xFF, 0xFF, 0xFF);
         count = 0;
         for (i = D_82E082A0[*(s32 *)(event + 0x20)]; i <= D_82E08430[*(s32 *)(event + 0x20)]; ) {
-            Font_PrintfAligned(D_82E06168[0xFA8 / 4], 480 - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 + step * count, 1, "%s", D_82E06168[i]);
+            Font_PrintfAligned(D_82E06168[0xFA8 / 4], 480 - CREDITS_SCROLL_OFFSET(*(s32 *)(event + 0x20)) + step * count, 1, "%s", D_82E06168[i]);
             i++;
             count++;
         }
         if (D_82E088E0[*(s32 *)(event + 0x20)] != 0) {
-            if (step * count - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 < 0) {
+#ifdef VERSION_JP
+            if (-D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)] + step * count < 0) {
+#else
+            if (step * count - CREDITS_SCROLL_OFFSET(*(s32 *)(event + 0x20)) < 0) {
+#endif
                 if (*(s32 *)(event + 0x20) < (u32)D_82E06168[0xFC0 / 4]) {
                     *(u16 *)(D_82E085C4[*(s32 *)(event + 0x20)] + 2) |= 1;
                 }
                 D_82E088E0[*(s32 *)(event + 0x20)] = 0;
             }
         }
-        if (480 - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 + step * count < 0) {
+        if (480 - CREDITS_SCROLL_OFFSET(*(s32 *)(event + 0x20)) + step * count < 0) {
             if (D_82E06168[0xFC0 / 4] == *(s32 *)(event + 0x20)) {
                 ((s32 *)&D_82E05950)[2] = ((s32 *)&D_82E07130)[0] - D_82E06138.value + 1;
                 ((s32 *)&D_82E05950)[3] = ((s32 *)&D_82E05950)[5] + ((s32 *)&D_82E07130)[0] - D_82E06138.value + 1;

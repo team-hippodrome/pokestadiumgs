@@ -127,15 +127,15 @@ void func_81A0022C(void *arg0) {
     }
     if (StageContext_IsHighResolution()) {
         if (*(s32 *)((u8 *)arg0 + 8) == -1) {
-            width = 220;
+            width = US_JP(220, 160);
             height = 26;
-            x = 210;
+            x = US_JP(210, 240);
             y = 227;
         } else {
-            width = 440;
-            height = 154;
-            x = 100;
-            y = 163;
+            width = US_JP(440, 320);
+            height = US_JP(154, 180);
+            x = US_JP(100, 160);
+            y = US_JP(163, 150);
         }
         func_80007444(&D_800D0510, x - 16, y - 16, width + 32, height + 32, 0x6001);
         gSPDisplayList(D_800D0510++, D_80094E38);
@@ -143,15 +143,15 @@ void func_81A0022C(void *arg0) {
         gSPDisplayList(D_800D0510++, D_80094F50);
     } else {
         if (*(s32 *)((u8 *)arg0 + 8) == -1) {
-            width = 110;
+            width = US_JP(110, 80);
             height = 12;
-            x = 105;
+            x = US_JP(105, 120);
             y = 114;
         } else {
-            width = 220;
-            height = 77;
-            x = 50;
-            y = 82;
+            width = US_JP(220, 160);
+            height = US_JP(77, 90);
+            x = US_JP(50, 80);
+            y = US_JP(82, 75);
         }
         func_80007444(&D_800D0510, x - 8, y - 8, width + 16, height + 16, 0x6001);
         gSPDisplayList(D_800D0510++, D_80094E38);
@@ -168,14 +168,14 @@ void func_81A0022C(void *arg0) {
         Font_SetActive(8, 0);
         Font_SetLineHeight(26);
         textX = 320;
-        lineY[0] = lineY[1] = lineY[2] = y + 8;
-        lineY[3] = y + 52;
+        lineY[0] = lineY[1] = lineY[2] = US_JP(y + 8, y);
+        lineY[3] = y + US_JP(52, 78);
     } else {
         Font_SetActive(1, 0);
         Font_SetLineHeight(13);
         textX = 160;
-        lineY[0] = lineY[1] = lineY[2] = y + 4;
-        lineY[3] = y + 26;
+        lineY[0] = lineY[1] = lineY[2] = US_JP(y + 4, y);
+        lineY[3] = y + US_JP(26, 39);
     }
     if (*(s32 *)((u8 *)arg0 + 8) == -1) {
         Font_DrawAlignedText(textX, lineY[0], 1, lines[0]);

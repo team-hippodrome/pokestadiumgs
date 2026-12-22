@@ -706,7 +706,9 @@ extern s32 func_88A00248(u32, u8 *, u8 *, u8 *, s32, s32);
 #define ctx ((Unk881024F8 *)D_88104E80)
 s32 func_881024F8(s32 arg0) {
     u32 pool;
+#ifndef VERSION_JP
     u8 buf[16];
+#endif
 
     pool = mem_pool_try_init(0x18000, 0);
     D_88104E80 = Util_Malloc(0x44);
@@ -729,10 +731,15 @@ s32 func_881024F8(s32 arg0) {
     D_8800ECC0 = ResourceManager_GetTexture(0x10, 1);
     ResourceManager_LoadTextureFile(0x11);
     D_8800ECC4 = ResourceManager_GetTexture(0x11, 0);
+#ifndef VERSION_JP
     Save_EnsureBankLoaded(3);
+#endif
     ResourceManager_LoadTextureFile(0x37);
     Font_ClearItemGroups(D_8800ED08, 2);
     Font_SetItemGroups(D_8800ED08, 2);
+#ifdef VERSION_JP
+    Font_SetItemGroupAsset(0, ResourceManager_GetTexture(0x37, 1), 0, 0);
+#else
     Save_GetOptions(buf);
     if (!(*(u16 *)(buf + 2) & 0x100)) {
         ResourceManager_LoadTextureFile(0x143);
@@ -740,11 +747,15 @@ s32 func_881024F8(s32 arg0) {
     } else {
         Font_SetItemGroupAsset(0, ResourceManager_GetTexture(0x37, 1), 0, 0);
     }
+#endif
     Font_SetItemGroupAsset(1, ResourceManager_GetTexture(0x37, 0), 0, 0);
     func_8004C4B0(0x1E);
     func_8004C4B0(8);
     func_8004C4B0(0x27);
     D_880068AC = ResourceManager_LoadImage(3);
+#ifdef VERSION_JP
+    Save_EnsureBankLoaded(3);
+#endif
     if (func_8800005C() != 0) {
         ctx->unk04 = 0;
     } else if (func_8005DE8C(D_88006868) == 0) {

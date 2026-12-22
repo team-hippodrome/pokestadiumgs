@@ -163,7 +163,7 @@ void func_8006D240(void);
 void Game_ThreadInit(void) {
     __osSetFpcCsr(0x01000C01);
     Cont_SetupControllers();
-    func_80035140(1);
+    func_80035140(US_JP(1, 0));
     RomTable_Load();
     ResourceManager_LoadBootText();
     Font_LoadAnkTables();

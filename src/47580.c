@@ -31,6 +31,9 @@ u8 *Font_LoadAnkTables(void) {
             ((struct FontTableHeader *)D_80126F58)->tables[0] = (u32)D_80126F68;
         }
         if (((struct FontTableHeader *)blob)->tables[1] != 0) {
+#ifdef VERSION_JP
+            _bcopy(&((struct FontTableBlob *)blob)->bytes[((struct FontTableHeader *)blob)->tables[1]], D_80126FC8, 0x60);
+#else
             u8 *copySource;
             count = 0x60;
             copySource = &((struct FontTableBlob *)blob)->bytes[((struct FontTableHeader *)blob)->tables[1]];
@@ -38,6 +41,7 @@ u8 *Font_LoadAnkTables(void) {
                 count = D_80126F58[1] + 0x60;
             }
             _bcopy(copySource, D_80126FC8, count);
+#endif
             ((struct FontTableHeader *)D_80126F58)->tables[1] = (u32)D_80126FC8;
         }
         if (((struct FontTableHeader *)blob)->tables[2] != 0) {
@@ -279,8 +283,8 @@ s32 Font_GetAnkGlyphIndex(u16 arg0) {
         result = (D_80126F5C - 0x20)[arg0];
         goto done;
     }
-    if (code >= 0x90 && code < 0x100) {
-        result = (D_80126F60 - 0x90)[code];
+    if (code >= US_JP(0x90, 0xA0) && code < 0x100) {
+        result = (D_80126F60 - US_JP(0x90, 0xA0))[code];
     }
 done:
     return result;
@@ -385,7 +389,11 @@ s32 Font_GetGlyphAdvance(u8 *font, s32 unused, u16 glyph) {
     index = Font_GetGlyphIndex(glyph);
     /* The font record stores its byte-width table pointer at +4. */
     width = ((struct FontHeightRecord *)font)->data[index];
+    #ifdef VERSION_JP
+    if (D_80094FB4 & 1) {
+#else
     if (Game_GetLanguageMode() == 0 && (D_80094FB4 & 1)) {
+#endif
         width = ((struct FontHeightRecord *)font)->height;
     }
     return width;
@@ -988,7 +996,19 @@ void Font_TagLineHeight(u8 *arg0, u8 *arg1) { u8 temp[0x20]; Font_NextTagToken(t
  * Game_GetLanguageMode() is nonzero in the US game, so 0 is stored; rewriting the tag to "<DIST,9>" changed nothing on
  * screen.
  */
+#ifdef VERSION_JP
+s32 Font_StateSetLetterSpacing(u8 *arg0, s32 value) {
+    s32 result = 0;
+
+    if (Game_GetLanguageMode() == 0) {
+        arg0[0x78] = value;
+        result = 1;
+    }
+    return result;
+}
+#else
 s32 Font_StateSetLetterSpacing(u8 *arg0, s32 value) { if (Game_GetLanguageMode() != 0) value = 0; arg0[0x78] = value; return 1; }
+#endif
 
 /**
  * DIST text tag handler: reads one integer and applies it as the letter spacing via Font_StateSetLetterSpacing.
@@ -1331,6 +1351,13 @@ s32 Font_DrawString(u8 *state, s32 x, s32 y, const char *text, s32 draw) {
             if (draw == 0 && *cursor == 0) {
                 x -= (s8)state[0x78];
             }
+#ifdef VERSION_JP
+            if (Font_IdToSlot(((struct FontHeightState *)state)->fontStack[state[0x7B]]) >= 2) {
+                x -= 2;
+            } else {
+                x--;
+            }
+#else
             if (D_80126F58[0] == 0) {
                 if (Font_IdToSlot(((struct FontHeightState *)state)->fontStack[state[0x7B]]) >= 2) {
                     x -= 2;
@@ -1344,6 +1371,7 @@ s32 Font_DrawString(u8 *state, s32 x, s32 y, const char *text, s32 draw) {
                     x--;
                 }
             }
+#endif
             break;
         }
         if (maximum < x - metrics.start) {
@@ -1401,9 +1429,11 @@ s32 Font_MeasureTextExtent(s32 font, s32 flags, const char *format, ...) {
     va_list args;
 
     work.width = 0;
+#ifndef VERSION_JP
     if (D_80126F58[0] != 0) {
         flags = 0;
     }
+#endif
     state = Util_Malloc(0x80);
     if (state == NULL) {
         return 0;
@@ -1444,9 +1474,11 @@ s32 Font_MeasureString(s32 font, s32 flags, const char *text) {
     };
 
     result = 0;
+#ifndef VERSION_JP
     if (D_80126F58[0] != 0) {
         flags = 0;
     }
+#endif
     state = Util_Malloc(0x80);
     if (state == 0) {
         return 0;

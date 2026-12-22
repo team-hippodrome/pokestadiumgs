@@ -122,7 +122,7 @@ play:
         AudioThread_QueueCmdS32(0xE3000000, 0);
     }
     AudioThread_QueueCmdS32(((bank & 0xFF) << 8) | 0x82030000, 0);
-    AudioThread_QueueCmdF32(0x41030000, 0.63f);
+    AudioThread_QueueCmdF32(0x41030000, US_JP(0.63f, 0.7f));
     D_80090A50 = bank;
     AudioThread_QueueCmdS8(0x06030000, pitch);
     fine *= 6;

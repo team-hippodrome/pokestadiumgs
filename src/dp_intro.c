@@ -230,11 +230,13 @@ void DisplayWorker_ThreadMain(UNUSED void *arg0) {
     }
 }
 
+#ifndef VERSION_JP
 /*
  * Empty function. No caller found in code or data statically.
  */
 void func_80001CA8(void) {
 }
+#endif
 
 #ifdef VERSION_EU
 // Both empty functions stand before func_80001CB0 in the European ROM.
@@ -242,6 +244,22 @@ void func_80001CD4(void) {
 }
 #endif
 
+#ifdef VERSION_JP
+s32 func_80001CB0(s32 arg0) {
+    s32 result = 0;
+
+    if (arg0 == 1) {
+        result = 1;
+    }
+    return result;
+}
+
+/*
+ * Empty function. No caller found in code or data statically.
+ */
+void func_80001CA8(void) {
+}
+#else
 s32 func_80001CB0(arg0)
 s32 arg0;
 {
@@ -263,6 +281,7 @@ done:
 #endif
     return result;
 }
+#endif
 
 #ifndef VERSION_EU
 /*

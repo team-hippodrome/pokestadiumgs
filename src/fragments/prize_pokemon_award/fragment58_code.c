@@ -1291,13 +1291,21 @@ s32 func_83402FE8(s32 arg0) {
             }
             break;
         case 1:
+#ifdef VERSION_JP
+            if (frame == (s32)(90.0f / D_83403C78)) {
+#else
             if (frame == 90) {
+#endif
                 func_83402B10();
                 *(s32 *)((u8 *)&D_83404188 + 0x48) = 2;
             }
             break;
         case 2:
+#ifdef VERSION_JP
+            if (frame == (s32)(105.0f / D_83403C78)) {
+#else
             if (frame == 105) {
+#endif
                 ModelAnim_SetFrame(&D_83404250, 0);
                 ModelAnim_SetEventFrame(&D_83404250, 0);
                 *(s32 *)((u8 *)&D_83404188 + 0x48) = 3;
@@ -1310,7 +1318,11 @@ s32 func_83402FE8(s32 arg0) {
             }
             break;
         case 4:
+#ifdef VERSION_JP
+            if (frame == (s32)(150.0f / D_83403C78)) {
+#else
             if (frame == 150) {
+#endif
                 func_87F0DBFC(&D_83404170, 0, 200, -1);
                 Audio_PlayMusic(0x31);
                 *(s32 *)((u8 *)&D_83404188 + 0x34) = 1;
@@ -1319,16 +1331,28 @@ s32 func_83402FE8(s32 arg0) {
             }
             break;
         case 5:
+#ifdef VERSION_JP
+            if (frame == (s32)(190.0f / D_83403C78)) {
+#else
             if (frame == 190) {
+#endif
                 func_87F0DC3C(&D_83404170);
                 *(s32 *)((u8 *)&D_83404188 + 0x48) = 6;
             }
             break;
         }
+#ifdef VERSION_JP
+        if (frame > (s32)(95.0f / D_83403C78)) {
+#else
         if (frame >= 96) {
+#endif
             func_83402F08();
         }
+#ifdef VERSION_JP
+        if (frame >= (s32)(209.0f / D_83403C78)) {
+#else
         if (frame >= 209) {
+#endif
             D_83404188.state = 5;
             *(s32 *)((u8 *)&D_83404188 + 0x30) = 2;
         }

@@ -85,7 +85,7 @@ void func_83F00298(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    StageLoader_RunFrames(0xA);
+    StageLoader_RunFrames(US_JP(0xA, 0x2));
     StageFade_StartFromOpaque(1);
     do {
         Game_ReadInputs();

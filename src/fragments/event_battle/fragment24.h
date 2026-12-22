@@ -14,7 +14,7 @@ typedef struct F82B00098_Entry {
     /* 0x0007 */ u8 unk_07; /* never written by this function */
     /* 0x0008 */ u16 unk_08; /* first halfword of GbSave_GetTrainerIdAndName's buffer */
     /* 0x000A */ s8 name[0x12]; /* name string after that halfword, or a status message */
-    /* 0x001C */ u8 unk_1C[0x214]; /* deck entries, 0x58 bytes each, filled by Deck_ReadEntries */
+    /* 0x001C */ u8 unk_1C[US_JP(0x214, 0x1FC)]; /* deck entries, 0x58 bytes each, filled by Deck_ReadEntries */
     /* 0x0230 */ u8 unk_230[0x4B00]; /* per-deck copies, 0xC80 bytes each, filled by Icon_LoadForPokemon */
 } F82B00098_Entry;
 

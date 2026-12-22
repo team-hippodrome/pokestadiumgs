@@ -158,7 +158,7 @@ void func_82C00C78(void) {
             func_82C002B8((u8 *)&((unk_D_82C04C38 *)&D_82C04C38)->panelRect);
             gSPDisplayList(D_800D0510++, D_80094DE0);
             func_82C0012C((s32)D_82C04918);
-            func_82C002EC(D_82C04C44 + 8, D_82C04C46 + 2, D_82C04C48 - 19, D_82C04C4A - 20);
+            func_82C002EC(D_82C04C44 + US_JP(8, 2), D_82C04C46 + 2, D_82C04C48 - US_JP(19, 4), D_82C04C4A - US_JP(20, 4));
             break;
         case 1:
         case 2:
@@ -166,7 +166,7 @@ void func_82C00C78(void) {
             func_82C002B8((u8 *)&((unk_D_82C04C38 *)&D_82C04C38)->panelRect);
             gSPDisplayList(D_800D0510++, D_80094DE0);
             func_82C0012C((s32)D_82C04918);
-            func_82C002EC(D_82C04C44 + 8, D_82C04C46 + 40, D_82C04C48 - 19, D_82C04C4A - 58);
+            func_82C002EC(D_82C04C44 + US_JP(8, 2), D_82C04C46 + 40, D_82C04C48 - US_JP(19, 4), D_82C04C4A - US_JP(58, 42));
             break;
         // Same drawing as modes 1, 2 and 4; the jump table at jtbl_82C04A20 sends modes 5 and 7
         // to a separate copy of the code.
@@ -175,14 +175,14 @@ void func_82C00C78(void) {
             func_82C002B8((u8 *)&((unk_D_82C04C38 *)&D_82C04C38)->panelRect);
             gSPDisplayList(D_800D0510++, D_80094DE0);
             func_82C0012C((s32)D_82C04918);
-            func_82C002EC(D_82C04C44 + 8, D_82C04C46 + 40, D_82C04C48 - 19, D_82C04C4A - 58);
+            func_82C002EC(D_82C04C44 + US_JP(8, 2), D_82C04C46 + 40, D_82C04C48 - US_JP(19, 4), D_82C04C4A - US_JP(58, 42));
             break;
         case 3:
             rect = &((unk_D_82C04C38 *)&D_82C04C38)->entries[((unk_D_82C04C38 *)&D_82C04C38)->row].rect;
             func_82C002B8((u8 *)rect);
             gSPDisplayList(D_800D0510++, D_80094DE0);
             func_82C0012C((s32)D_82C04918);
-            func_82C002EC(rect->x + 8, rect->y + 36, rect->width - 19, rect->height - 46);
+            func_82C002EC(rect->x + US_JP(8, 2), rect->y + 36, rect->width - US_JP(19, 4), rect->height - US_JP(46, 38));
             break;
     }
 }
@@ -374,12 +374,17 @@ void func_82C01C38(void) {
     func_82C002B8(D_82C04900);
     switch (((unk_D_82C04C38 *)&D_82C04C38)->mode) {
         case 1:
+#ifndef VERSION_JP
             if (*(s8 *)((u8 *)&D_82C04C38 + 0xA) == 0) {
                 break;
             }
             // fallthrough
+#endif
         case 0:
         case 5:
+#ifdef VERSION_JP
+        case 6:
+#endif
         case 7:
             gSPDisplayList(D_800D0510++, D_82C04968);
             ParticleGfx_SetPrimColor_fragment83(255, 255, 255, 255);
@@ -474,11 +479,16 @@ void func_82C02078(void) {
 
     // FAKE: the menu record is re-cast at every use; caching it in one local
     // moves the base from s5 to a temp register and costs a diff score of 1414.
+#ifdef VERSION_JP
+    Font_ResetDrawState();
+#endif
     switch (((unk_D_82C04C38 *)&D_82C04C38)->mode) {
     case 1:
     case 2:
     case 4:
+#ifndef VERSION_JP
         Font_ResetDrawState();
+#endif
         Font_SetActive(8, 1);
         Font_SetLineHeight(0x1A);
         Font_DrawAlignedText(((unk_D_82C04C38 *)&D_82C04C38)->panelRect.x + 0x14, ((unk_D_82C04C38 *)&D_82C04C38)->panelRect.y + 0xE, 0, (s8 *)&D_82C04C54);
@@ -495,8 +505,12 @@ void func_82C02078(void) {
                 i++;
             } while (i < ((unk_D_82C04C38 *)&D_82C04C38)->unk_003[0]);
         }
+#ifdef VERSION_JP
+        break;
+#else
         Font_EndDraw();
         return;
+#endif
     case 3:
         // The record base and the string block at 0x50 of it are addressed
         // relative to D_82C04C38, 0x1CC bytes apart per row.
@@ -506,26 +520,42 @@ void func_82C02078(void) {
         // FAKE: dead store of the record base; without it the row base lands in
         // a saved register instead of 0x214/0x50 offsets from it, diff score 670.
         record = 0;
+#ifndef VERSION_JP
         Font_ResetDrawState();
+#endif
         Font_SetActive(4, 1);
         Font_DrawAlignedText(rect->x + 0x14, rect->y + 0xE, 0, (s8 *)(text + 4));
         Font_SetActive(8, 0);
         Font_SetLineHeight(0x1A);
         Font_DrawAlignedText(rect->x + 0x14, rect->y + 0x2D, 0, (s8 *)(text + 0x54));
+#ifdef VERSION_JP
+        break;
+#else
         Font_EndDraw();
         return;
+#endif
     case 5:
         if (*(s8 *)((u8 *)&D_82C04C38 + 0xA) < 3) {
+#ifndef VERSION_JP
             Font_ResetDrawState();
+#endif
             Font_SetActive(8, 1);
             Font_DrawAlignedText(*panel_x + 0x14, *panel_y + 0xE, 0, Text_GetString(0x15, 3));
             Font_DrawAlignedText(*panel_x + 0x1FE, *panel_y + 0xE, 2, (s8 *)&D_82C05E90);
+#ifndef VERSION_JP
             Font_EndDraw();
+#endif
         }
         /* fallthrough */
     default:
+#ifdef VERSION_JP
+        break;
+    }
+    Font_EndDraw();
+#else
         return;
     }
+#endif
 }
 /* mkdraft:func_82C02078 end */
 
@@ -578,13 +608,17 @@ void func_82C02440(void) {
             *(s8 *)((u8 *)&D_82C04C38 + 0xA) = *(s8 *)((u8 *)&D_82C04C38 + 0xA) - 1;
             if (*(s8 *)((u8 *)&D_82C04C38 + 0xA) == 0) {
                 *(u8 *)((u8 *)&D_82C04C38 + 1) = 1;
+#ifndef VERSION_JP
                 *(s8 *)((u8 *)&D_82C04C38 + 0xA) = 2;
+#endif
             }
             break;
         case 1:
+#ifndef VERSION_JP
             if (*(s8 *)((u8 *)&D_82C04C38 + 0xA) > 0) {
                 *(s8 *)((u8 *)&D_82C04C38 + 0xA) = *(s8 *)((u8 *)&D_82C04C38 + 0xA) - 1;
             }
+#endif
             break;
         case 2:
             entry = (u8 *)&D_82C04C38;
@@ -604,7 +638,9 @@ void func_82C02440(void) {
             *(s8 *)((u8 *)&D_82C04C38 + 0xA) = *(s8 *)((u8 *)&D_82C04C38 + 0xA) - 1;
             if (*(s8 *)((u8 *)&D_82C04C38 + 0xA) == 0) {
                 *(u8 *)((u8 *)&D_82C04C38 + 1) = 1;
+#ifndef VERSION_JP
                 *(s8 *)((u8 *)&D_82C04C38 + 0xA) = 2;
+#endif
             }
             break;
         case 5:

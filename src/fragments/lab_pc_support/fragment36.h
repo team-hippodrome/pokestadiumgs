@@ -20,17 +20,21 @@ typedef struct Fragment36NameEntry {
     s16 cursor;
     u16 characters[32];
     s16 keyboard_column, keyboard_row;
+#ifndef VERSION_JP
     s16 keyboard_y;
     u8 keyboard_rows, unk_5F;
     u16 *keyboard;
     s16 slide_offset;
     s16 label_x, indicator_x;
+#endif
     Fragment36Envelope pulse;
     u8 error_flash, unk_77;
     s32 unk_78;
     s32 insert_sound, delete_sound, invalid_sound;
     s32 confirm_sound;
+#ifndef VERSION_JP
     u16 keyboard_copy[135];
+#endif
 } Fragment36NameEntry;
 
 
@@ -52,5 +56,10 @@ void func_88701240(void);
 
 
 extern Fragment36NameEntry *D_88701E00;
+#ifdef VERSION_JP
+extern u16 D_jp_88701A70[][15]; /* Kana keyboard, 9 rows of 15 cells, EUC-JP codes. */
+extern u16 D_jp_88701B80[]; /* The 40 kana that can take a voiced sound mark. */
+extern u16 D_jp_88701BD0[]; /* The 10 kana that can take a semi-voiced sound mark. */
+#endif
 
 #endif // _FRAGMENT36_H_

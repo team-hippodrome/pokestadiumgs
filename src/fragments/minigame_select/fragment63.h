@@ -6,7 +6,7 @@
 #include "72C30.h"
 
 typedef struct unk_func_87E00D54_Record {
-    /* 0x000 */ u8 unk_000[0x6B8];
+    /* 0x000 */ u8 unk_000[US_JP(0x6B8, 0x670)];
     /* 0x6B8 */ u32 unk_6B8_31 : 1;
                 u32 unk_6B8_30 : 1;
                 u32 unk_6B8_00 : 30;
@@ -27,7 +27,7 @@ typedef struct {
   s32 unk_8;
 } unk_D_87E1973C;
 
-typedef struct { u8 pad_00[0x2180]; u8 mode; } F1E24ObjB;
+typedef struct { u8 pad_00[US_JP(0x2180, 0x2018)]; u8 mode; } F1E24ObjB;
 
 typedef struct { u8 pad_00[4]; s32 value; u8 pad_08[0x278]; F1E24ObjB *obj; s8 out_284; s8 out_285; } F1E24StateB;
 
@@ -136,7 +136,7 @@ typedef struct unk_func_87E0E2C8_2190 {
 } unk_func_87E0E2C8_2190;
 
 typedef struct unk_func_87E0E2C8 {
-    u8 unk_0000[8584];
+    u8 unk_0000[US_JP(8584, 8224)];
     s32 unk_2188;
     u8 unk_218C[4];
     unk_func_87E0E2C8_2190 unk_2190[4];
@@ -226,7 +226,7 @@ typedef struct {
     u8 level;
     u8 pad21[0x17];
     s8 name[10];
-    u8 pad42[0x1A];
+    u8 pad42[US_JP(0x1A, 0x16)];
 } F87E1921C_Entry; /* size 0x5C */
 
 typedef struct {

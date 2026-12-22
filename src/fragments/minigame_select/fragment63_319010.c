@@ -381,7 +381,7 @@ void func_87E16B50(void *arg0) {
     // == D_87E1B404): uopt shares a symbol address across references, and the
     // retail object has two folded lui/%lo references instead of a base register.
     *(s32 *)((u8 *)D_87E1B3F4 + 0x10) = D_87E1B404 + 1;
-    if ((1 << (D_87E1EC88->unk_02)) & (((u8 *)D_87E1EC88->unk_08))[0x2182]) {
+    if ((1 << (D_87E1EC88->unk_02)) & (((u8 *)D_87E1EC88->unk_08))[US_JP(0x2182, 0x201A)]) {
         // Array-pointer cast, not ((CtrlTemp *)D_800CE060)[i]: the array
         // subscript shares one base+index web with the two reads below and
         // emits lui a2 / addiu a2 / addu a0,a2,t3 / move v1,a0 as retail.
@@ -686,7 +686,7 @@ s32 func_87E17B34(void *arg0) {
     }
     switch (((s8 *)D_87E1EC88)[1]) {
     case 1:
-        if ((1 << ((s8 *)arg0)[2]) & *(u8 *)(*(u8 **)((u8 *)arg0 + 8) + 0x2182)) {
+        if ((1 << ((s8 *)arg0)[2]) & *(u8 *)(*(u8 **)((u8 *)arg0 + 8) + US_JP(0x2182, 0x201A))) {
             if (*(u16 *)(((u8 *)D_800CE060) + ((s8 *)arg0)[2] * 40 + 8) & 0x8000) {
                 ((s8 *)D_87E1EC88)[1] = 2;
             }
@@ -821,13 +821,13 @@ void func_87E17F74(void *arg0, void *arg1) {
 
     main_pool_push_state(0x4D514D53);
     *(void **)((u8 *)arg0 + 0x264) = arg1;
-    state = *(s32 *)((u8 *)arg1 + 0x21F8);
+    state = *(s32 *)((u8 *)arg1 + US_JP(0x21F8, 0x2090));
     switch (state) {
     case 0:
     case 1:
         *(s32 *)((u8 *)arg0 + 0) = 1;
         func_87E18A14((u8 *)arg0 + 4,
-                      *(s32 *)((u8 *)*(void **)((u8 *)arg0 + 0x264) + 0x2200),
+                      *(s32 *)((u8 *)*(void **)((u8 *)arg0 + 0x264) + US_JP(0x2200, 0x2098)),
                       0x2C);
         break;
     case 2:
@@ -837,15 +837,15 @@ void func_87E17F74(void *arg0, void *arg1) {
     case 3:
         *(s32 *)((u8 *)arg0 + 0) = 4;
         func_87E18A14((u8 *)arg0 + 0x238,
-                      *(s32 *)((u8 *)*(void **)((u8 *)arg0 + 0x264) + 0x2204),
+                      *(s32 *)((u8 *)*(void **)((u8 *)arg0 + 0x264) + US_JP(0x2204, 0x209C)),
                       0x2D);
         break;
     }
 }
 
 void func_87E18034(u8 *arg0, s32 arg1) {
-    *(s32 *)(*(u8 **)(arg0 + 0x264) + 0x2200) = arg1;
-    *(s32 *)(*(u8 **)(arg0 + 0x264) + 0x2184) = 3;
+    *(s32 *)(*(u8 **)(arg0 + 0x264) + US_JP(0x2200, 0x2098)) = arg1;
+    *(s32 *)(*(u8 **)(arg0 + 0x264) + US_JP(0x2184, 0x201C)) = 3;
     *(s32 *)arg0 = 1;
 }
 
@@ -892,7 +892,7 @@ s32 func_87E18120(s32 arg0) {
         case 0:
             *(s32 *)arg0 = 4;
             func_87E18A14((u8 *)arg0 + 0x238,
-                          *(s32 *)(*(u8 **)((u8 *)arg0 + 0x264) + 0x2204),
+                          *(s32 *)(*(u8 **)((u8 *)arg0 + 0x264) + US_JP(0x2204, 0x209C)),
                           0x2D);
             break;
         case 1:
@@ -904,8 +904,8 @@ s32 func_87E18120(s32 arg0) {
 }
 
 void func_87E181B4(u8 *arg0, s32 arg1) {
-    *(s32 *)(*(u8 **)(arg0 + 0x264) + 0x2204) = arg1;
-    *(s32 *)(*(u8 **)(arg0 + 0x264) + 0x2184) = 4;
+    *(s32 *)(*(u8 **)(arg0 + 0x264) + US_JP(0x2204, 0x209C)) = arg1;
+    *(s32 *)(*(u8 **)(arg0 + 0x264) + US_JP(0x2184, 0x201C)) = 4;
     *(s32 *)arg0 = 4;
 }
 
@@ -963,16 +963,16 @@ s32 func_87E182A8(u8 *arg0) {
         temp_v0_2 = *(s32 *)(arg0 + 0);
         switch (temp_v0_2) {
         case 0:
-            *(s32 *)(*(u8 **)(arg0 + 0x264) + 0x21F8) = 0;
+            *(s32 *)(*(u8 **)(arg0 + 0x264) + US_JP(0x21F8, 0x2090)) = 0;
             break;
         case 1:
-            *(s32 *)(*(u8 **)(arg0 + 0x264) + 0x21F8) = 1;
+            *(s32 *)(*(u8 **)(arg0 + 0x264) + US_JP(0x21F8, 0x2090)) = 1;
             break;
         case 3:
-            *(s32 *)(*(u8 **)(arg0 + 0x264) + 0x21F8) = 2;
+            *(s32 *)(*(u8 **)(arg0 + 0x264) + US_JP(0x21F8, 0x2090)) = 2;
             break;
         case 4:
-            *(s32 *)(*(u8 **)(arg0 + 0x264) + 0x21F8) = 3;
+            *(s32 *)(*(u8 **)(arg0 + 0x264) + US_JP(0x21F8, 0x2090)) = 3;
             break;
         }
     }

@@ -99,7 +99,7 @@ void func_8FC0069C(void) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     for (p = 0; p < 2; p++) {
         for (j = 0; j < 6; j++) {
-            Icon_Draw(D_8FC02448[p] + j * 0x26 + 0xF, 0x15E, (u8 *)&D_8FC02830 + p * 0x4D40 + j * 0xC80 + 0x58, 0, 0);
+            Icon_Draw(D_8FC02448[p] + j * 0x26 + 0xF, 0x15E, (u8 *)&D_8FC02830 + p * US_JP(0x4D40, 0x4D28) + j * 0xC80 + 0x58, 0, 0);
         }
     }
 }
@@ -175,7 +175,7 @@ void func_8FC009C4(void) {
     u8 *names;
 
     // FAKE: the preheader assignments and the loop must share one source line; with the loop on separate lines IDO emits the "%d" address addiu last instead of first, moving four prologue addiu instructions (diff score 55)
-    if (D_8FC0C6FB > 0) { records = (u8 *)&D_8FC0C2D8; ids = D_8FC02448; names = D_8FC02859; do { Font_DrawAlignedText(*ids + 0x1E, 0x136, 0, (s32)names); for (j = 0; j < 3; j++) { Font_Printf(*ids + *(u8 *)(records + 0x1D4 + j) * 0x26 + 0x19, 0x17C, "%d", j + 1); } records += 0x1DC; ids++; names += 0x4D40; } while (names != &D_8FC0C2D9); }
+    if (D_8FC0C6FB > 0) { records = (u8 *)&D_8FC0C2D8; ids = D_8FC02448; names = D_8FC02859; do { Font_DrawAlignedText(*ids + 0x1E, 0x136, 0, (s32)names); for (j = 0; j < 3; j++) { Font_Printf(*ids + *(u8 *)(records + US_JP(0x1D4, 0x1CC) + j) * 0x26 + 0x19, 0x17C, "%d", j + 1); } records += US_JP(0x1DC, 0x1D4); ids++; names += US_JP(0x4D40, 0x4D28); } while (names != &D_8FC0C2D9); }
 }
 /* mkdraft:func_8FC009C4 end */
 
@@ -295,9 +295,9 @@ s32 func_8FC00F48(u32 *arg0, s32 arg1) {
 
 s32 func_8FC00F48(u32 *, s32);
 void func_8FC00F88(void) {
-    (*(s8 *)((u8 *)(&D_8FC0C2D8) + (0x48C))) = 0x50;
-    (*(s8 *)((u8 *)(&D_8FC0C2D8) + (0x48D))) = 0x33;
-    func_8FC00F34(&D_8FC0C766, func_8FC00F48(&D_8FC0C2D8, 0x48C) & 0xFFFF);
+    (*(s8 *)((u8 *)(&D_8FC0C2D8) + (US_JP(0x48C, 0x47C)))) = 0x50;
+    (*(s8 *)((u8 *)(&D_8FC0C2D8) + (US_JP(0x48D, 0x47D)))) = 0x33;
+    func_8FC00F34(&D_8FC0C766, func_8FC00F48(&D_8FC0C2D8, US_JP(0x48C, 0x47C)) & 0xFFFF);
 }
 
 void func_8FC00FD0(void) {
@@ -357,7 +357,7 @@ void func_8FC01068(void) {
         func_8FC00FF8(&D_8FC0C468, D_8FC02858);
         func_8FC00FF8(&D_8FC0C644, D_8FC07598);
         func_8FC00F88();
-        Dma_CopyChunks(&D_8FC0C2D8, 0x03FEF000, 0x03FEF490);
+        Dma_CopyChunks(&D_8FC0C2D8, 0x03FEF000, US_JP(0x03FEF490, 0x03FEF480));
         Save_EnsureBankLoaded(3);
         temp_v0 = Deck_Open(0x19, 0, 0, 1);
         sp1C = temp_v0;
@@ -403,7 +403,7 @@ void func_8FC0117C(void) {
         var_s4 = var_s7 + 0x30;
         var_s2 = var_s7;
         var_s1 = var_s7 + 0x4B30;
-        var_s5 = var_fp + 0x28;
+        var_s5 = var_fp + US_JP(0x28, 0x20);
 loop_2:
         func_80051830(var_s1, var_s5);
         var_s0[0x23] = var_s2[0x4B30];
@@ -413,16 +413,16 @@ loop_2:
         var_s3 += 0xC80;
         var_s0 += 1;
         var_s4 += 0xC80;
-        var_s2 += 0x58;
-        var_s1 += 0x58;
+        var_s2 += US_JP(0x58, 0x54);
+        var_s1 += US_JP(0x58, 0x54);
         var_s5 += 0x3C;
         if (var_s3 != 0x4B00) {
             goto loop_2;
         }
-        temp_v0 = sp44 + 0x4D40;
+        temp_v0 = sp44 + US_JP(0x4D40, 0x4D28);
         sp44 = temp_v0;
-        var_fp += 0x1DC;
-        var_s7 += 0x4D40;
+        var_fp += US_JP(0x1DC, 0x1D4);
+        var_s7 += US_JP(0x4D40, 0x4D28);
         // FAKE: dead read of the copy cursor at the outer loop tail. It emits
         // no instruction and has no runtime effect; the read only makes the
         // copy web live here, which colours the copy cursor s2 and the counter
@@ -449,12 +449,12 @@ void func_8FC01288(void) {
         return;
     }
     if ((*(s8 *)((u8 *)&D_8FC02830 + 0x35) == 0) ||
-        (*(s8 *)((u8 *)&D_8FC02830 + 0x4D75) == 0)) {
+        (*(s8 *)((u8 *)&D_8FC02830 + US_JP(0x4D75, 0x4D5D)) == 0)) {
         *(u8 *)((u8 *)&D_8FC02830 + 1) = 6;
         return;
     }
     if ((*(u8 *)((u8 *)&D_8FC02830 + 0x28) == 0) ||
-        (*(u8 *)((u8 *)&D_8FC02830 + 0x4D68) == 0)) {
+        (*(u8 *)((u8 *)&D_8FC02830 + US_JP(0x4D68, 0x4D50)) == 0)) {
         *(u8 *)((u8 *)&D_8FC02830 + 1) = 7;
         return;
     }
@@ -478,7 +478,7 @@ void func_8FC0135C(void) {
 extern void func_8FC0117C();
 extern void func_8FC01288();
 void func_8FC01408(void) {
-    Dma_ReadRomChunks((u8 *) &D_8FC0C2D8, (u8 *)0x03FEF000, (u8 *)0x03FEF490, 0);
+    Dma_ReadRomChunks((u8 *) &D_8FC0C2D8, (u8 *)0x03FEF000, (u8 *)US_JP(0x03FEF490, 0x03FEF480), 0);
     D_8FC0243C = 0;
     if ((s32) D_8FC0C6FB > 0) {
         func_8FC0117C();
@@ -909,7 +909,7 @@ extern void func_8FC0135C();
 void func_8FC0231C(s32 arg0) {
     func_8FC0229C();
     func_8FC022F4();
-    _bzero(&D_8FC02830, 0x9AA8);
+    _bzero(&D_8FC02830, US_JP(0x9AA8, 0x9A78));
     (*(s8 *)((u8 *)(&D_8FC02830) + (0))) = 0;
     (*(s8 *)((u8 *)(&D_8FC02830) + (2))) = 0;
     func_8FC0135C();

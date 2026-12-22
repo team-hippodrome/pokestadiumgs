@@ -160,6 +160,7 @@ void Cont_ResetInputModes(void) {
 }
 /* mkdraft:Cont_ResetInputModes end */
 
+#ifndef VERSION_JP
 /*
  * Returns 1 when the controller's status type, masked with 0x1F07, equals CONT_TYPE_NORMAL; otherwise 0.
  * Called by func_800061EC (same file).
@@ -177,7 +178,7 @@ s32 func_800061C4(ControllerState *arg0) {
 /*
  * Returns 1 when func_800060E8() & 1 is set and the controller at D_80087200 is a normal pad (checked by func_800061C4); otherwise 0.
  * Called by func_8200070C (//@src/fragments/title_screen/fragment16_code.c), func_82001344
- * (//@src/fragments/title_screen/fragment16_10E250.c), func_82901AE0 and func_82901BA8
+ * (//@src/fragments/title_screen/fragment16_code.c), func_82901AE0 and func_82901BA8
  * (//@src/fragments/demo_scenes/fragment67_33D6A0.c), func_8413E514
  * (//@src/fragments/battle_engine/fragment79_3ADCA0.c) and func_87F0C7B0
  * (//@src/fragments/minigame_shared_library/fragment64_32F2C0.c).
@@ -191,6 +192,7 @@ s32 func_800061EC(void) {
     }
     return var_a0;
 }
+#endif
 
 extern u8 D_800CE119; s32 func_80006230(void) { return D_800CE119 != 0; }
 
@@ -245,7 +247,18 @@ extern s32 osEepromProbe(OSMesgQueue *);
 
 /* Sets up the SI message queue, finds the connected standard controllers and
  * the EEPROM, and returns the controller bit pattern. Same role as Stadium 1's
- * Cont_SetupControllers. */
+ * Cont_SetupControllers. The JP version does not check the controller type. */
+#ifdef VERSION_JP
+u8 Cont_SetupControllers(void) {
+    Cont_InitEepromQueue();
+    osCreateMesgQueue(&D_800CE100, &D_800CE148, 1);
+    osSetEventMesg(5U, &D_800CE100, NULL);
+    osContInit(&D_800CE100, &D_800CE118, D_800CE120);
+    D_800CE119 = osEepromProbe(&D_800CE100);
+    Cont_InitControllers();
+    return D_800CE118;
+}
+#else
 u8 Cont_SetupControllers(void)
 {
   OSContStatus *new_var2;
@@ -276,3 +289,4 @@ u8 Cont_SetupControllers(void)
   Cont_InitControllers();
   return D_800CE118;
 }
+#endif

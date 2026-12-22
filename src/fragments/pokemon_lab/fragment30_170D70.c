@@ -55,8 +55,8 @@ void func_881038A0(void) {
     // word at D_88104E80 + 0x20. IDO folds the addend into the %lo relocation, giving the
     // same lui/lw pair the target has.
     mon = *(u8 **)(D_88104E80 + 0x20);
-    mon += (*(u8 **)(D_88104E80 + 0x20))[0xA2] * 0x60 + 0xAC;
-    _bzero(mon, 0x58);
+    mon += (*(u8 **)(D_88104E80 + 0x20))[0xA2] * US_JP(0x60, 0x5C) + 0xAC;
+    _bzero(mon, US_JP(0x58, 0x54));
     if ((*(u8 **)(D_88104E80 + 0x20))[0xA3] == 0x53) {
         mon[2] = D_88104E50;
         mon[3] = D_88104E51;
@@ -347,7 +347,7 @@ void func_88104214(void)
     u8 pad[4]; // FAKE: unused stack slot; without it the frame is 0x160, sp48 sits at sp+0x44, and the diff score is 95.
     u8 sp48[0x100];
 
-    if (*(u8 *)((u8 *)D_88104EA0 + 0x16C) != 0) {
+    if (*(u8 *)((u8 *)D_88104EA0 + US_JP(0x16C, 0x164)) != 0) {
         Font_ResetDrawState();
         Font_SetActive(8, 1);
         Font_DrawAlignedText(0xA9, 0xC1, 1, Text_GetString(0x1E, 0x1B));
@@ -367,7 +367,7 @@ void func_88104214(void)
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_88002BA0(0xFF, 0xFF, 0xFF);
     TextureFont_Begin(0xEF, 0);
-    if (*(s32 *)((u8 *)D_88104EA0 + 0x164) == 0 && func_8800005C() == 0) {
+    if (*(s32 *)((u8 *)D_88104EA0 + US_JP(0x164, 0x15C)) == 0 && func_8800005C() == 0) {
         TextureFont_SetSpacing(2);
         TextureFont_Printf(Font_MeasureString(8, 1, *(s32 *)((u8 *)D_88104EA0 + 0x54)) + 0x50,
             0xC9, 0, (const char *)D_88104E70, D_88A01C34->count, D_88A01C34->unk_14);
@@ -395,7 +395,7 @@ void func_88104214(void)
         break;
     }
     Font_SetActive(8, 1);
-    if (*(s32 *)((u8 *)D_88104EA0 + 0x164) != 0) {
+    if (*(s32 *)((u8 *)D_88104EA0 + US_JP(0x164, 0x15C)) != 0) {
         var = Text_CountLines(Text_GetString(0x1E, 0x19));
         var = var * 0x1A - 6;
         Font_SetLineHeight(0x1A);
@@ -412,14 +412,14 @@ void func_88104214(void)
         }
     }
     Font_EndDraw();
-    if (*(s32 *)((u8 *)D_88104EA0 + 0x164) == 0) {
+    if (*(s32 *)((u8 *)D_88104EA0 + US_JP(0x164, 0x15C)) == 0) {
         func_880009A8(*(s32 *)((u8 *)D_88104EA0 + 0x40), 0x4A,
             *(s16 *)((u8 *)D_88104EA0 + 0x44) * 0x1A + 0xC3,
             *(s16 *)((u8 *)D_88104EA0 + 0x60), 0x14, 5, 5);
     }
     if (*(s32 *)((u8 *)D_88104EA0 + 0x40) == 0) {
         row = (*(s16 *)((u8 *)D_88104EA0 + 0x44) == 1) ? *(s16 *)((u8 *)D_88104EA0 + 0x12) : *(s16 *)((u8 *)D_88104EA0 + 0x22);
-        func_880009A8(*(s32 *)((u8 *)D_88104EA0 + 0x164) == 0, 0x133, row * 0x14 + 0x82,
+        func_880009A8(*(s32 *)((u8 *)D_88104EA0 + US_JP(0x164, 0x15C)) == 0, 0x133, row * 0x14 + 0x82,
             *(s16 *)((u8 *)D_88104EA0 + 0x36), 0x10, 7, 5);
     }
 }
@@ -440,7 +440,7 @@ s32 func_88104730(u8 arg0) {
     u8 *list;
     u8 *entry;
 
-    D_88104EA0 = Util_Malloc(0x170);
+    D_88104EA0 = Util_Malloc(US_JP(0x170, 0x168));
     if (arg0 == 0x53) {
         ((u8 *)D_88104EA0)[0xA2] = 0;
     } else {
@@ -559,11 +559,11 @@ s32 func_88104730(u8 arg0) {
             off += 4;
         } while (off != 8);
     }
-    *(s32 *)((u8 *)D_88104EA0 + 0x164) = 0;
-    *(s32 *)((u8 *)D_88104EA0 + 0x168) = 1;
-    *(u8 *)((u8 *)D_88104EA0 + 0x16C) = 0;
-    *(u8 *)((u8 *)D_88104EA0 + 0x16D) = 0;
-    *(u8 *)((u8 *)D_88104EA0 + 0x16E) = 0;
-    *(s8 *)((u8 *)D_88104EA0 + 0x16F) = -1;
+    *(s32 *)((u8 *)D_88104EA0 + US_JP(0x164, 0x15C)) = 0;
+    *(s32 *)((u8 *)D_88104EA0 + US_JP(0x168, 0x160)) = 1;
+    *(u8 *)((u8 *)D_88104EA0 + US_JP(0x16C, 0x164)) = 0;
+    *(u8 *)((u8 *)D_88104EA0 + US_JP(0x16D, 0x165)) = 0;
+    *(u8 *)((u8 *)D_88104EA0 + US_JP(0x16E, 0x166)) = 0;
+    *(s8 *)((u8 *)D_88104EA0 + US_JP(0x16F, 0x167)) = -1;
     return 1;
 }

@@ -286,11 +286,11 @@ void Game_State16_FreeBattle(void) {
             sp88 = func_8006C644();
             if (sp88 != NULL) {
                 for (i = 0; i < 2; i++) {
-                    ((s16 *)(sp88 + 0x900))[i] = sp5C[i];
+                    ((s16 *)(sp88 + US_JP(0x900, 0x8A0)))[i] = sp5C[i];
                 }
                 temp_s0 = Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 0x10, fragment20_ROM_START, fragment21_ROM_START, 2U, context->unk_2C);
                 for (i = 0; i < 2; i++) {
-                    sp5C[i] = ((s16 *)(sp88 + 0x900))[i];
+                    sp5C[i] = ((s16 *)(sp88 + US_JP(0x900, 0x8A0)))[i];
                 }
                 func_8006A328(2);
                 switch (temp_s0) {

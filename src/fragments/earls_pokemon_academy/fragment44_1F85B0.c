@@ -187,11 +187,13 @@ void func_8AF0A900(s16 arg0) {
     byte_offset = arg0 * 2;
     entry = (u16 *)((u8 *)entry + byte_offset - 2);
     flags = *entry;
+#ifndef VERSION_JP
     if (Game_GetLanguageMode() != 0) {
         shifted_flags = (flags & 0x4000) >> 1;
         flags &= 0xDFFF;
         flags |= shifted_flags;
     }
+#endif
     for (i = 0; i < 7; i++) {
         shifted_flags = flags << i;
         if ((shifted_flags & 0x8000) == 0) {
@@ -199,9 +201,11 @@ void func_8AF0A900(s16 arg0) {
         } else {
             D_8AF2D390[i][1] |= 2;
         }
+#ifndef VERSION_JP
     }
     if (Game_GetLanguageMode() != 0) {
         D_8AF2D394[1] &= ~2;
+#endif
     }
     if (byte_offset == 502 && (Save_GetAcademyItemFlags() & 0x10)) {
         D_8AF2D3A8[1] |= 2;
@@ -310,12 +314,14 @@ extern void UiNode_SetCallback(s32, void *, s32);
 void func_8AF0ACDC(void) {
     s32 pad[2]; // FAKE
     u8 *data = D_8AF26944;
-    s32 pad1[7]; // FAKE
+    s32 pad1[US_JP(7, 6)]; // FAKE
     s32 page;
     s32 id;
     s32 i;
     u8 sp8;
+#ifndef VERSION_JP
     u8 *cwak;
+#endif
     u8 *s1;
     u8 *sa;
     D_8AF2D508 = 0;
@@ -362,11 +368,13 @@ void func_8AF0ACDC(void) {
             *(s16 *)(D_8AF2D3A0[i] + 0x24) = 0xBE;
             *(s16 *)(D_8AF2D3A0[i] + 0x26) = 0;
         }
+#ifndef VERSION_JP
     }
     cwak = (u8 *)func_8AC06D8C(page, 0x6377616B);
     if (func_8AF00020() == 0) {
         D_8AF2D390[6][1] &= 0xFFFE;
         *(u16 *)(cwak + 2) &= 0xFFFE;
+#endif
     }
     D_8AF2D3AC = (void *)func_8AC06D8C(page, 0x6D746870);
     D_8AF2D3B0 = (void *)func_8AC06D8C(page, 0x6D746174);

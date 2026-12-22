@@ -7,7 +7,7 @@
 typedef struct SceneConfig68F90 { s32 words[4]; } SceneConfig68F90;
 
 typedef struct unk_func_80068464_20 {
-    /* 0x000 */ u8 pad_000[0x423];
+    /* 0x000 */ u8 pad_000[US_JP(0x423, 0x413)];
     /* 0x423 */ u8 unk_423;
     /* 0x424 */ u8 pad_424[0x64];
     /* 0x488 */ s16 unk_488;
@@ -15,7 +15,7 @@ typedef struct unk_func_80068464_20 {
 } unk_func_80068464_20;
 
 typedef struct unk_func_800684F0_1C {
-    /* 0x000 */ u8 pad_000[0x9C0];
+    /* 0x000 */ u8 pad_000[US_JP(0x9C0, 0x960)];
     /* 0x9C0 */ s8 unk_9C0;
     /* 0x9C1 */ s8 unk_9C1;
 } unk_func_800684F0_1C;

@@ -50,7 +50,7 @@ void StorageList_BuildPointers(s32 detect_marker) {
 
     mode = func_8800005C() != 0 ? 1 : 0;
     D_88234744 = 0;
-    for (index = 0, record = (u8 *)D_88A01C38, destination = (u8 **)D_88234750; index < (u16)D_882345F0; index++, record += 96) {
+    for (index = 0, record = (u8 *)D_88A01C38, destination = (u8 **)D_88234750; index < (u16)D_882345F0; index++, record += US_JP(96, 92)) {
         if (detect_marker != 0 && D_882347C0 == 0) {
             eligible = mode != 0 ? func_880007B0(record + 8) : 1;
             if (eligible != 0 && Pokemon_GetPokerusState(record[40]) != 0) {

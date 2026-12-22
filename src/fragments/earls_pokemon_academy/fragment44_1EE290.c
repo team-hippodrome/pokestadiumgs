@@ -19,6 +19,7 @@
 
 s32 func_8AF244D0();
 
+#ifndef VERSION_JP
 s32 func_8AF00020(void) {
     if (Game_GetLanguageMode() == 0) {
         return 1;
@@ -28,6 +29,7 @@ s32 func_8AF00020(void) {
     }
     return 0;
 }
+#endif
 
 extern unk_func_8AF0007C D_8AF2A590;
 
@@ -1107,7 +1109,9 @@ s32 func_8AF02208(s32 arg0, s32 arg1) {
     configuration = func_800082E0(1, 0, 2, 0, 2, 1);
     ResourceManager_Init(0x15F);
     Save_EnsureBankLoaded(3);
+#ifndef VERSION_JP
     Save_GetOptions(D_8AF2BE88);
+#endif
     ResourceManager_LoadTextureFile(0x1B);
     ResourceManager_LoadTextureFile(0xA6);
     D_8AF2BF20 = ResourceManager_GetTexture(0xA6, 0);

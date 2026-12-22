@@ -130,7 +130,7 @@ void func_8300AF68(void *arg0, void *arg1) {
 
     index = *(u8 *)((u8 *)arg0 + 1);
     if (index < *(u8 *)((u8 *)arg0 + 0)) {
-        dst = (u8 *)((u32)arg0 + (index * 0x490));
+        dst = (u8 *)((u32)arg0 + (index * US_JP(0x490, 0x480)));
         *(Fragment7TeamRecord *)(dst + 4) = *(Fragment7TeamRecord *)arg1;
         *(u8 *)((u8 *)arg0 + 1) = *(u8 *)((u8 *)arg0 + 1) + 1;
     }
@@ -139,7 +139,7 @@ void func_8300AF68(void *arg0, void *arg1) {
 void func_8300AFD8(void *arg0, void *arg1, s32 arg2) {
     u8 *dst;
     if (arg2 < *(u8 *)((u8 *)arg0 + 1)) {
-        dst = (u8 *)((u32)arg0 + (arg2 * 0x490));
+        dst = (u8 *)((u32)arg0 + (arg2 * US_JP(0x490, 0x480)));
         *(Fragment7TeamRecord *)(dst + 4) = *(Fragment7TeamRecord *)arg1;
     }
 }
@@ -223,7 +223,7 @@ void func_8300B3A8(void *arg0, void *arg1) {
     u8 *dst;
     index = *(u8 *)((u8 *)arg0 + 1);
     if (index < *(u8 *)((u8 *)arg0 + 0)) {
-        dst = (u8 *)((u32)arg0 + (index * 0x220));
+        dst = (u8 *)((u32)arg0 + (index * US_JP(0x220, 0x208)));
         *(Fragment7ProfileRecord *)(dst + 4) = *(Fragment7ProfileRecord *)arg1;
         *(u8 *)((u8 *)arg0 + 1) = *(u8 *)((u8 *)arg0 + 1) + 1;
     }
@@ -232,7 +232,7 @@ void func_8300B3A8(void *arg0, void *arg1) {
 void func_8300B410(void *arg0, void *arg1, s32 arg2) {
     u8 *dst;
     if (arg2 < *(u8 *)((u8 *)arg0 + 1)) {
-        dst = (u8 *)((u32)arg0 + (arg2 * 0x220));
+        dst = (u8 *)((u32)arg0 + (arg2 * US_JP(0x220, 0x208)));
         *(Fragment7ProfileRecord *)(dst + 4) = *(Fragment7ProfileRecord *)arg1;
     }
 }

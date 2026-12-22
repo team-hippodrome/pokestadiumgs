@@ -363,10 +363,10 @@ skip:
             Font_SetEnvColor(0xFF, 0xFF, 0xFF, alpha);
         }
         Font_SetActive(8, 3);
-        Font_Printf(x + 0x18C, y + 0x5C, (s32)D_82D07310, data[0xF6]);
-        Font_Printf(x + 0x1BB, y + 0x5C, (s32)D_82D07318, data[0xF7]);
+        Font_Printf(x + US_JP(0x18C, 0x146), y + 0x5C, (s32)D_82D07310, data[0xF6]);
+        Font_Printf(x + US_JP(0x1BB, 0x19C), y + 0x5C, (s32)D_82D07318, data[0xF7]);
         Font_SetActive(4, 1);
-        Font_DrawAlignedText(x + 0x1AE, y + 0x5E, 0, (s32)D_82D07320);
+        Font_DrawAlignedText(x + US_JP(0x1AE, 0x187), y + 0x5E, 0, (s32)D_82D07320);
         Font_SetActive(8, 3);
         if ((s8)data[1] == 3) {
             if (data[0] == 8) {
@@ -432,15 +432,15 @@ skip:
         gSPDisplayList(D_800D0510++, D_82D071D8);
         ParticleGfx_SetPrimColor_fragment82(0xFF, 0xFF, 0, 0xFF);
         if ((s8)data[2] < 3) {
-            func_82D03BEC((s16)(x - (-0x18B - (s8)data[2] * 10)), (s16)(y + 0x52), 0x1F);
+            func_82D03BEC((s16)(x - (-US_JP(0x18B, 0x145) - (s8)data[2] * US_JP(10, 21))), (s16)(y + 0x52), 0x1F);
         } else {
-            func_82D03BEC((s16)(x - (-0x19D - (s8)data[2] * 10)), (s16)(y + 0x52), 0x1F);
+            func_82D03BEC((s16)(x - (-US_JP(0x19D, 0x15D) - (s8)data[2] * US_JP(10, 21))), (s16)(y + 0x52), 0x1F);
         }
         return;
     case 8:
         gSPDisplayList(D_800D0510++, D_82D071D8);
         ParticleGfx_SetPrimColor_fragment82(0xFF, 0xFF, 0, 0xFF);
-        func_82D03BEC((s16)(x + D_82D23D90 - (0U - (s8)data[2] * 10)), (s16)(y + 0x70), 0x1F);
+        func_82D03BEC((s16)(x + D_82D23D90 - (US_JP(0U, 1U) - (s8)data[2] * US_JP(10, 21))), (s16)(y + 0x70), 0x1F);
         return;
     case 5:
         func_88701240();
@@ -1150,7 +1150,9 @@ void func_82D06D50(void) {
     func_82D02D00();
     D_82D23D94 = 474 - Font_MeasureTextExtent(4, 1, (void *)Text_GetString(0x43, 0x10));
     D_82D23D90 = D_82D23D94 - Font_MeasureTextExtent(8, 3, D_82D0732C) - 4;
+#ifndef VERSION_JP
     if (D_82D23D94 == 474) D_82D23D90 += 4;
+#endif
     D_82D23D92 = D_82D23D90 - Font_MeasureTextExtent(4, 1, (void *)Text_GetString(0x43, 0xF)) - 4;
     width = Font_MeasureTextExtent(8, 1, (void *)Text_GetString(0x43, 0x23)) + 32;
     height = Text_CountLines((void *)Text_GetString(0x43, 0x23)) * 26;

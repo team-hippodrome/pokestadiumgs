@@ -98,7 +98,7 @@ typedef struct unk_func_88103D30 unk_func_88103D30;
 typedef struct {
     unk_func_88103D30 *owner;
     u8 index;
-    u8 unk_05[91];
+    u8 unk_05[US_JP(91, 87)];
 } unk_func_88103D30_entry;
 
 struct unk_func_88103D30 {

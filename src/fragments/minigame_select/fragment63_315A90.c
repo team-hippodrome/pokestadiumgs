@@ -195,7 +195,7 @@ void func_87E126D4(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
             func_87F0B1A4(var_s0 + 12, (f32 *)(var_s2 + 72),
                 ((f32 *)arg1)[0], ((f32 *)arg1)[1], ((f32 *)arg1)[2], arg3, arg4);
             if (*(s32 *)var_s0 == 0) {
-                *(s32 *)(var_s0 + 4) = ResourceManager_GetTexture(359, *(s32 *)(*(u8 **)arg0 + 8584) - 5);
+                *(s32 *)(var_s0 + 4) = ResourceManager_GetTexture(359, *(s32 *)(*(u8 **)arg0 + US_JP(8584, 8224)) - 5);
             }
         }
         var_s2 += 396;
