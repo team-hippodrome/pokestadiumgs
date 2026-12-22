@@ -4,7 +4,6 @@
 #include "BF50.h"
 #include "geo.h"
 
-
 void func_84156820(void) {
     func_84169B80();
     _bzero(D_8419F070, 0x5C90);
@@ -726,7 +725,7 @@ extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 s32 func_841580C8(void) {
     s32 var_v1;
-    f32 sp68[3];
+    Vec3f sp68;
     f32 sp64;
     f32 sp60;
     f32 sp5C;
@@ -741,10 +740,10 @@ s32 func_841580C8(void) {
     }
 
     if (*(s16 *)&D_841A4D00 < 4) {
-        BattleAnim_EffectSecondaryOwnerBonePosition((s32)(u32)sp68);
-        sp64 = sp68[0];
-        sp60 = sp68[1];
-        sp5C = sp68[2];
+        BattleAnim_EffectSecondaryOwnerBonePosition((s32)(u32)&sp68);
+        sp64 = sp68.x;
+        sp60 = sp68.y;
+        sp5C = sp68.z;
         sp58 = 1.0f;
         sp4C = (((*(s16 *)&D_841A4D00 % 3) * M_PI_F) / 3.0) + (f64)DEG_TO_RAD(30);
         sp54 = (f64)__sinf(sp4C);
@@ -1265,9 +1264,6 @@ void BattleAnim_StartEffect39CombinedTrail_Draw(void) {
 
 extern f32 D_8418C5F0;
 extern f32 D_8418C5F4;
-extern void Math_NormalizeXYZ(f32 *, f32 *, f32 *);
-extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
-extern f32 Math_AbsF32(f32);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 
@@ -1348,7 +1344,6 @@ void BattleAnim_BuildTerrainCameraBounds(void *output) {
     ((f32 *)output)[7] = planeUpY * eyeXOrHalfHeight;
     ((f32 *)output)[8] = planeUpZ * eyeXOrHalfHeight;
 }
-
 
 f32 BattleAnim_SampleTerrainHeightAndSlope(f32 x, f32 z, f32 *slope) {
     f32 cellX;
@@ -1565,7 +1560,6 @@ s32 func_8415A364(void) {
     return 0;
 }
 
-
 void BattleAnim_InitializeTerrainGrid(s32 orientation, s16 warmup, s32 duration) {
     s32 i;
     s32 j;
@@ -1597,7 +1591,6 @@ void BattleAnim_InitializeTerrainGrid(s32 orientation, s16 warmup, s32 duration)
     }
 }
 
-
 void BattleAnim_SetTerrainGridPointValue(u8 value) {
     Fragment79TerrainPointView *point;
     s32 i;
@@ -1611,7 +1604,6 @@ void BattleAnim_SetTerrainGridPointValue(u8 value) {
     }
 }
 
-
 void BattleAnim_UpdateTerrainGrid(void) {
     s32 status;
 
@@ -1624,7 +1616,6 @@ void BattleAnim_UpdateTerrainGrid(void) {
     D_841A4D62 = (D_841A4D62 + 2) & 0x3FFF;
     D_841A4D64 = (D_841A4D64 - 1) & 0x3FFF;
 }
-
 
 Gfx *func_8415ADE0(Gfx *gfx) {
     s32 i;

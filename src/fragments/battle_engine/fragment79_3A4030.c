@@ -2,33 +2,12 @@
 #include "fragment79.h"
 
 /* Exact declarations visible before this split in the original translation unit. */
-extern void BattleSnapshot_InitCurrentHeader(u8, u8);
-extern void BattleSnapshot_SetCurrentSideFlags(u8, u8);
-extern void BattleSnapshot_SetCurrentMoveId(u8 arg0);
-extern void BattleSnapshot_SetCurrentHitTier(s32 arg0);
-extern void BattleSnapshot_SetCurrentTextMeta(u8, s16);
-extern void BattleSnapshot_AppendCurrentText(u16);
-extern void BattleDialogue_ArmEvent(u8, u8);
-extern s32 BattleSnapshot_TryQueueCurrentDialogue(u8, s16, u16, u8, u8);
-extern void BattleSnapshot_BookmarkWriteSlot(u8);
 extern void func_84136CA8(void);
-extern void BattleSnapshot_SetCurrentSideChange(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
-extern void BattleSnapshot_SetCurrentSideStatus(u8, s16, u16);
-extern void BattleSnapshot_SetPrevSideStatus(u8, u16, u16);
-extern void BattleSnapshot_AppendPrevText(u16 arg0);
-extern s32 BattleSnapshot_TryQueuePrevDialogue(u8 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4);
-extern void BattleSnapshot_SetPrevTextMeta(u8 arg0, s16 arg1);
 extern u8 D_8418548C[];
-extern void BattleSnapshot_SetPrevSideChange(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
-extern void BattleSnapshot_OrCurrentAnimFlags(u8 arg0);
-extern void BattleSnapshot_SetCurrentPartyMember(u8, u8);
 extern void (*D_84185EB0[])(void);
 extern void *Text_GetString(s32, s32);
-extern void BattleThread_RequestTurnChoices(u8, u8, u8);
 
-extern void BattleThread_RequestTurnChoices(u8, u8, u8);
 extern void func_84126CD0(void);
-extern void BattleSnapshot_InitCurrentHeader(u8 arg0, u8 arg1);
 extern void func_84136CA8(void);
 /* Battle simulation thread entry point: runs initial send-out, then loops turn selection, execution, and end-of-turn resolution. */
 void BattleThread_MainLoop(void *arg0) {
@@ -150,7 +129,6 @@ void BattleSnapshot_BuildHeader(BattleSnapshot *data, u8 arg1, u8 command) {
     } while (party != end);
 }
 
-extern void BattleSnapshot_SetPartyMember(u8 *, u8, u8);
 /* Initializes the header of the current write slot in the 30-slot battle snapshot ring buffer. */
 void BattleSnapshot_InitCurrentHeader(u8 arg0, u8 command) {
     BattleSnapshot_BuildHeader(&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, command);
@@ -310,7 +288,6 @@ void BattleSnapshot_SetCurrentPartyMember(u8 arg0, u8 arg1) {
     BattleSnapshot_SetPartyMember((u8 *)&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, arg1);
 }
 
-extern void BattleSnapshot_SetPartyMember(u8 *, u8, u8);
 /* Writes party slot arg1's appearance, HP, and status into the previous snapshot write slot. */
 void BattleSnapshot_SetPrevPartyMember(u8 arg0, u8 arg1) {
     s32 idx = sBattleSnapshotQueue.writeIndex - 1;
@@ -320,21 +297,19 @@ void BattleSnapshot_SetPrevPartyMember(u8 arg0, u8 arg1) {
     BattleSnapshot_SetPartyMember((u8 *)&sBattleSnapshotQueue.records[idx], arg0, arg1);
 }
 
-extern void BattleSnapshot_SetSideAppearance(void *, u8);
 /* Updates sides[arg0] display species, DVs, and ColorAdjustment on the previous snapshot write slot. */
 void BattleSnapshot_SetPrevSideAppearance(u8 arg0) {
     s32 idx = sBattleSnapshotQueue.writeIndex - 1;
     if (idx < 0) {
         idx = 0x1D;
     }
-    BattleSnapshot_SetSideAppearance((u8 *)&sBattleSnapshotQueue.records[idx], arg0);
+    BattleSnapshot_SetSideAppearance(&sBattleSnapshotQueue.records[idx], arg0);
 }
 /* Empty 8-byte retail stub (`jr $ra; nop`) preserved per style guide. */
 void func_841352DC_padding1(void) {}
 /* Empty 8-byte retail stub (`jr $ra; nop`) preserved per style guide. */
 void func_841352DC_padding2(void) {}
 
-extern void func_84147228(u8, u8, u8, u8, s32);
 /* Slides out HUD widgets 0..3 (nameplate, HP box, 3D portrait, Poké Balls) for one side with staggered delays. */
 void BattleHud_SlideOutSidePanels(u8 arg0) {
     func_84147228(0, arg0, 0, 0xB, 3);
@@ -464,7 +439,6 @@ void BattleSnapshot_CheckSwitchInReset(BattleSnapshot *arg0) {
 }
 
 extern void StageFade_StartFromTransparent(u8);
-extern void func_84147228(u8, u8, u8, u8, s32);
 /* Starts the battle exit fade-out over arg0 frames and enters battle phase 7. */
 void Battle_StartExitFadeOut(u8 arg0) {
     StageFade_StartFromTransparent(arg0);
@@ -499,7 +473,6 @@ void BattleSnapshot_DequeueNext(void) {
 }
 
 s32 BattleSnapshot_IsReadyToDequeue();
-extern void BattleSnapshot_DequeueNext();
 
 /* Dequeues the next battle snapshot if ready and clears the idle-camera active flag. */
 void BattleSnapshot_TryDequeueNext(void) {
@@ -508,7 +481,6 @@ void BattleSnapshot_TryDequeueNext(void) {
         sIdleCameraActive = 0;
     }
 }
-extern void BattleSnapshot_QueueIdleCamera();
 /* Per-frame snapshot dispatcher: pumps idle camera in phase 1 or dequeues battle snapshots in phases 2 and 6. */
 void BattleSnapshot_UpdatePump(void) {
     switch (sBattlePhase) { /* irregular */
@@ -542,7 +514,6 @@ void BattleSnapshot_AppendText(u8 *snapshot, u16 text_id) {
     }
 }
 
-extern void BattleSnapshot_AppendText(u8 *, u16);
 /* Appends a battle narration text ID (bank 0x10) to the current snapshot write slot. */
 void BattleSnapshot_AppendCurrentText(u16 arg0) {
     BattleSnapshot_AppendText((u8 *)&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0);
@@ -558,7 +529,6 @@ void BattleSnapshot_AppendPrevText(u16 arg0) {
 }
 
 extern u8 *sBattleSnapshotBookmarks[];
-extern void BattleSnapshot_AppendText(u8 *, u16);
 /* Appends a battle narration text ID (bank 0x10) to a bookmarked snapshot slot (0..3). */
 void BattleSnapshot_AppendBookmarkedText(u8 arg0, u16 arg1) {
     if (arg0 < 4) {
@@ -584,12 +554,10 @@ void BattleSnapshot_SetTrainerDialogue(void *arg0, u8 arg1, s16 arg2, u16 arg3, 
     *(u16 *)&s0[0x86] = arg3;
 }
 
-extern void BattleSnapshot_SetTrainerDialogue(void *, u8, s16, u16, u16);
 /* Writes a direct trainer dialogue entry ID into the current snapshot write slot. */
 void BattleSnapshot_SetCurrentDialogue(u8 arg0, s16 arg1, u16 arg2, u16 arg3) {
     BattleSnapshot_SetTrainerDialogue(&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, arg1, arg2, arg3);
 }
-extern void BattleSnapshot_SetTrainerDialogue(void *, u8, s16, u16, u16);
 /* Writes a direct trainer dialogue entry ID into the previous snapshot write slot. */
 void BattleSnapshot_SetPrevDialogue(u8 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 var_v0;
@@ -679,7 +647,6 @@ s32 BattleDialogue_RollFrequency(u8 *arg0) {
     }
     return result;
 }
-extern void BattleSnapshot_SetTrainerDialogue(void *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4);
 /* Attempts to select, roll, and queue a conditional COM trainer quote into a BattleSnapshot. */
 s32 BattleSnapshot_TryQueueDialogue(void *arg0, u8 arg1, s16 arg2, u16 arg3, s32 arg4, s32 arg5) {
     s32 result = 0;
@@ -698,12 +665,10 @@ s32 BattleSnapshot_TryQueueDialogue(void *arg0, u8 arg1, s16 arg2, u16 arg3, s32
     return result;
 }
 
-extern s32 BattleSnapshot_TryQueueDialogue(void *, u8, s16, u16, s32, s32);
 /* Attempts to queue a conditional COM trainer quote on the current snapshot write slot. */
 s32 BattleSnapshot_TryQueueCurrentDialogue(u8 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4) {
     return BattleSnapshot_TryQueueDialogue(&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, arg1, arg2, arg3, arg4);
 }
-extern s32 BattleSnapshot_TryQueueDialogue(void *, u8, s16, u16, s32, s32);
 /* Attempts to queue a conditional COM trainer quote on the previous snapshot write slot. */
 s32 BattleSnapshot_TryQueuePrevDialogue(u8 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4) {
     s32 var_v0;
@@ -714,7 +679,6 @@ s32 BattleSnapshot_TryQueuePrevDialogue(u8 arg0, s16 arg1, u16 arg2, u8 arg3, u8
     }
     return BattleSnapshot_TryQueueDialogue(&sBattleSnapshotQueue.records[var_v0], arg0, arg1, arg2, (s32)arg3, (s32)arg4);
 }
-extern s32 BattleSnapshot_TryQueueDialogue(void *, u8, s16, u16, s32, s32);
 extern u8 *sBattleSnapshotBookmarks[];
 /* Attempts to queue a conditional COM trainer quote on a bookmarked snapshot slot (0..3). */
 s32 BattleSnapshot_TryQueueBookmarkedDialogue(u8 arg0, u8 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5) {
@@ -759,7 +723,6 @@ void BattleDialogue_AddEntry(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     p[8] = p[8] + 1;
 }
 
-extern void BattleDialogue_AddEntry(u8, u8, u8, u8, s32);
 /* Registers the 7 standard COM trainer battle-event dialogue entries (codes 1..7 -> text IDs 0xC..0x12). */
 void BattleDialogue_RegisterDefaultEntries(u8 arg0) {
     BattleDialogue_AddEntry(arg0, 1, 1, 0, 0xC);
@@ -796,7 +759,6 @@ void BattleText_CollectEntriesForSide(u8 side) {
         }
     }
 }
-extern void BattleText_CollectEntriesForSide(u8);
 /* Initializes conditional trainer dialogue rule tables for both battle sides if COM-controlled. */
 void BattleDialogue_InitAllSides(void) {
     s32 i;
@@ -822,8 +784,6 @@ void BattleSnapshot_SetTextMetadata(u8 *arg0, u8 arg1, s16 arg2) {
     *(s16 *)(base + 0x18A) = arg2;
 }
 
-
-extern void BattleSnapshot_SetTextMetadata(u8 *, u8, s16);
 /* Sets battle text box side, color slot, and start delay on the current snapshot write slot. */
 void BattleSnapshot_SetCurrentTextMeta(u8 arg0, s16 arg1) {
     BattleSnapshot_SetTextMetadata((u8 *)&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, arg1);
@@ -839,7 +799,6 @@ void BattleSnapshot_SetPrevTextMeta(u8 arg0, s16 arg1) {
     }
     BattleSnapshot_SetTextMetadata((u8 *)&sBattleSnapshotQueue.records[var_v0], arg0, arg1);
 }
-extern void BattleSnapshot_SetTextMetadata(u8 *, u8, s16);
 extern u8 *sBattleSnapshotBookmarks[];
 /* Sets battle text box side, color slot, and start delay on a bookmarked snapshot slot (0..3). */
 void BattleSnapshot_SetBookmarkedTextMeta(u8 arg0, u8 arg1, s16 arg2) {
@@ -900,12 +859,10 @@ void BattleSnapshot_SetSideChange(BattleSnapshot *arg0, u8 arg1, s16 arg2, s16 a
     }
 }
 
-extern void BattleSnapshot_SetSideChange(BattleSnapshot *, u8, s16, s16, u8);
 /* Stages a side HP/HUD change event on the current snapshot write slot. */
 void BattleSnapshot_SetCurrentSideChange(u8 arg0, s16 arg1, s16 arg2, u8 arg3) {
     BattleSnapshot_SetSideChange(&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, arg1, arg2, arg3);
 }
-extern void BattleSnapshot_SetSideChange(BattleSnapshot *, u8, s16, s16, u8);
 /* Stages a side HP/HUD change event on the previous snapshot write slot. */
 void BattleSnapshot_SetPrevSideChange(u8 arg0, s16 arg1, s16 arg2, u8 arg3) {
     s32 var_v0;
@@ -925,22 +882,19 @@ void BattleSnapshot_SetSideStatus(void *arg0, u8 arg1, s16 arg2, u16 arg3) {
     *(u16 *)(ptr + 0x5E) = 1;
 }
 
-extern void BattleSnapshot_SetSideStatus(void *, u8, s16, u16);
 /* Stages a delayed HUD status-ailment update on the current snapshot write slot. */
 void BattleSnapshot_SetCurrentSideStatus(u8 arg0, s16 arg1, u16 arg2) {
-    BattleSnapshot_SetSideStatus((u8 *)&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, arg1, arg2);
+    BattleSnapshot_SetSideStatus(&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, arg1, arg2);
 }
 
-extern void BattleSnapshot_SetSideStatus(void *, u8, s16, u16);
 /* Stages a delayed HUD status-ailment update on the previous snapshot write slot. */
 void BattleSnapshot_SetPrevSideStatus(u8 arg0, u16 arg1, u16 arg2) {
     s32 idx = sBattleSnapshotQueue.writeIndex - 1;
     if (idx < 0) {
         idx = 0x1D;
     }
-    BattleSnapshot_SetSideStatus((u8 *)&sBattleSnapshotQueue.records[idx], arg0, arg1, arg2);
+    BattleSnapshot_SetSideStatus(&sBattleSnapshotQueue.records[idx], arg0, arg1, arg2);
 }
-extern void BattleSnapshot_SetSideStatus(void *, u8, s16, u16);
 extern u8 *sBattleSnapshotBookmarks[];
 /* Stages a delayed HUD status-ailment update on a bookmarked snapshot slot (0..3). */
 void BattleSnapshot_SetBookmarkedSideStatus(u8 arg0, u8 arg1, s32 arg2, u16 arg3) {
@@ -993,7 +947,6 @@ void BattleSnapshot_ClearBookmarks(void) {
 }
 extern BattleSideSelectionState sSideSelectionStates[2];
 
-extern void func_84147228(u8, u8, u8, u8, s32);
 /* Per-frame animator for active snapshot HP interpolation, status updates, switch-in HUD swaps, and HP box shake/flash. */
 void BattleSnapshot_AdvanceSideChanges(void) {
 
@@ -1112,7 +1065,6 @@ void BattleAnnouncer_DispatchTextId(u8 arg0, u16 arg1) {
         break;
     }
 }
-extern void BattleAnnouncer_DispatchTextId(u8, u16);
 extern void Announcer_CommentOnTurnResult(u8);
 /* Dispatches all queued text IDs in a snapshot text block to the announcer and flushes commentary. */
 void BattleAnnouncer_FlushTextBlock(void *arg0) {
@@ -1136,7 +1088,6 @@ void BattleHud_ShowTrainerDialogue(void *arg0) {
     func_84147228(0x12, 0U, 0, 0xA, 0);
 }
 
-extern s32 func_841484CC(u8, u8, u8, u8);
 /* Hides the trainer dialogue box (widget 17) and portrait (widget 18) if currently visible. */
 void BattleHud_HideTrainerDialogue(void) {
     if (func_841484CC(0x11, 0, 0, 1) == 0) {
@@ -1151,7 +1102,6 @@ void BattleHud_ShowBattleText(void *arg0) {
     func_84147228(0x10, 0U, 0, 0xA, 0);
 }
 
-extern void func_84147228(u8, u8, u8, u8, s32);
 /* Hides the main battle narration text box (widget 16) if currently visible, returning 1 if it just closed. */
 s32 BattleHud_HideBattleText(void) {
     s32 result = 0;
@@ -1246,7 +1196,7 @@ void BattleSnapshot_ApplySideChanges(BattleSnapshot *arg0) {
         }
     }
     if (events->duration > 0) {
-        BattleAnnouncer_FlushTextBlock((u8 *) events);
+        BattleAnnouncer_FlushTextBlock(events);
     }
     arg0->duration = 0;
 }
@@ -1264,7 +1214,6 @@ void BattleSnapshot_FlushAllImmediate(void) {
     }
     BattleSnapshot_ApplySideChanges(destination);
 }
-extern void BattleSnapshot_SetCurrentHitTier(s32);
 extern u8 sActiveSnapshotFlags;
 extern u8 D_8418548C[];
 /* Clears one-frame animation pulse bits (0x01, 0x02, 0x04) from sActiveSnapshotFlags at end of frame. */
@@ -1289,7 +1238,6 @@ void BattleSnapshot_ClearFrameFlags(void) {
     }
 }
 
-extern void func_84147228(u8, u8, u8, u8, s32);
 /* Repositions and slides in side arg0's battle-mode HP box (widget 1) when leaving command selection. */
 void BattleHud_RestoreBattleHpBox(u8 arg0) {
     if (*(f32 *)(sSide0DisplayedHp + arg0 * 24) > 0.0f) {
@@ -1339,7 +1287,6 @@ void BattleSnapshot_FlushAndWait(void) {
     }
 }
 
-extern void func_84147228(u8, u8, u8, u8, s32);
 extern BattleSideSelectionState sSideSelectionStates[2];
 /* Slides in all command-selection HUD panels and action buttons (widgets 0..8) for side arg0. */
 void BattleHud_ShowSelectionMenu(u8 arg0) {
@@ -1403,7 +1350,6 @@ extern s32 sBattleSceneRenderEnabled;
 extern void Announcer_SetBattleTimerProgress(u16, u16);
 extern void Announcer_UpdateBattleState(s32);
 extern void Audio_PlayBattleSfx(s32, s32, s32);
-extern void func_84147228(u8, u8, u8, u8, s32);
 extern BattleSideSelectionState sSideSelectionStates[2];
 /* Transitions to command selection (phase 4), starts wipe/audio, and blocks the battle thread until choices are confirmed. */
 void BattleThread_RequestTurnChoices(u8 arg0, u8 arg1, u8 arg2) {
@@ -1472,7 +1418,6 @@ s32 BattleReplay_ReadChoice(u8 arg0) {
         return result;
     }
 }
-
 
 /* Scans both parties with Pokemon_IsMoveLegal to flag illegal moves and trigger purple trainer/move text. */
 void Battle_ScanIllegalPartyMoves(void) {
@@ -1578,7 +1523,6 @@ s32 Battle_HasUsableMove(u8 arg0) {
     }
     return 0;
 }
-extern void BattleSelection_ShowChoiceError(u8, u8);
 extern void Audio_PlayCue(s32);
 extern BattleSideSelectionState sSideSelectionStates[2];
 /* Closes active submenu widgets, displays choice error code arg1 in widget 15 with buzzer SFX, and enters phase 9. */
@@ -1631,8 +1575,6 @@ void BattleSelection_ShowChoiceError(u8 arg0, u8 arg1) {
     sSideSelectionStates[arg0].menuPhase = 9;
 }
 
-extern s32 func_84148494(u8, u8, u8);
-extern void func_84147228(u8, u8, u8, u8, s32);
 /* Closes the choice error dialog (widget 15), restores CANCEL/CHECK buttons, and returns to phase 2 or 5. */
 void BattleSelection_DismissChoiceError(u8 arg0) {
     func_84147228(7, arg0, 0, 10, 0);
@@ -1710,7 +1652,6 @@ void BattleSelection_ConfirmChoice(u8 side, u8 selection) {
     sSideSelectionStates[side].uiReady = 0;
 }
 
-extern void BattleSelection_ConfirmChoice(u8, u8);
 /* Fallback when no usable moves remain: confirms a 0-PP move slot (or slot 0) so the engine executes Struggle. */
 void BattleSelection_ConfirmStruggle(u8 arg0) {
     s32 i;
@@ -1725,7 +1666,6 @@ void BattleSelection_ConfirmStruggle(u8 arg0) {
     BattleSelection_ConfirmChoice(arg0, 0);
 }
 
-extern void BattleSelection_ConfirmChoice(u8, u8);
 /* Auto-selects the first non-empty, non-disabled move with PP > 0 when the turn timer expires. */
 void BattleSelection_ConfirmFirstUsableMove(u8 arg0) {
     u8 index = arg0;
@@ -1768,11 +1708,7 @@ void BattleSelection_CancelConfirmedChoice(u8 arg0) {
     Audio_PlayCue(3);
 }
 
-extern void BattleSelection_ShowChoiceError(u8, u8);
 extern void Audio_PlayCue(s32);
-extern s32 Battle_HasUsableMove(u8 arg0);
-extern void BattleSelection_ConfirmChoice(u8, u8);
-extern void BattleSelection_ConfirmStruggle(u8);
 /* Validates move slot arg1 (0..3): emits SFX 5 / error 0 (no PP) / error 1 (disabled), confirms move, or triggers Struggle. */
 void BattleSelection_HandleMoveChoice(u8 arg0, u8 arg1) {
     if (Battle_HasUsableMove(arg0) != 0) {
@@ -1837,7 +1773,6 @@ void BattleSelection_ConfirmFirstHealthyMon(u8 arg0) {
 }
 
 extern void Audio_PlayCue(s32);
-extern void func_84147228(u8, u8, u8, u8, s32);
 /* Transitions from the top-level menu (phase 1) into Fight (arg1=2) or Pokémon (arg1=5). */
 void BattleSelection_EnterSubMenu(u8 arg0, u8 arg1) {
     u8 index = arg0;
@@ -1901,7 +1836,6 @@ void BattleSelection_ReturnToMainMenu(u8 arg0, u8 arg1) {
 }
 
 extern void Audio_PlayCue(s32);
-extern void func_84147228(u8, u8, u8, u8, s32);
 /* Opens the QUIT? NO/YES confirmation dialog (widget 14, phase 8) if the opponent is not already quitting. */
 void BattleSelection_OpenQuitDialog(u8 arg0) {
     if (*(&sSide1MenuPhase + -(arg0 * 24)) != 8) {
@@ -1919,7 +1853,6 @@ void BattleSelection_OpenQuitDialog(u8 arg0) {
 }
 
 extern void Audio_PlayCue(s32);
-extern void func_84147228(u8, u8, u8, u8, s32);
 /* Closes the QUIT? dialog (widget 14) and restores the top-level BATTLE/POKéMON/RUN buttons (phase 1). */
 void BattleSelection_CloseQuitDialog(u8 arg0) {
     u8 index = arg0;
@@ -1934,8 +1867,6 @@ void BattleSelection_CloseQuitDialog(u8 arg0) {
     func_84147228(0xE, index, 0, 0xB, 0);
     func_84147228(0xE, index, 0, 4, 4);
 }
-extern void BattleSelection_OpenQuitDialog(u8);
-extern void BattleSelection_EnterSubMenu(u8, u8);
 extern BattleSideSelectionState sSideSelectionStates[2];
 /* Handles top-level command menu input (phase 1): A -> Fight, B -> Pokémon, Start -> Quit. */
 void BattleSelection_HandleMainMenuInput(s32 arg0) {
@@ -1953,7 +1884,6 @@ void BattleSelection_HandleMainMenuInput(s32 arg0) {
         BattleSelection_OpenQuitDialog(arg0);
 }
 extern void Audio_PlayCue(s32);
-extern void func_84147228(u8, u8, u8, u8, s32);
 extern BattleSideSelectionState sSideSelectionStates[2];
 /* Opens the 4-move overview panel (widget 9) and control hint box (widget 19) while R is held (phase 3). */
 void BattleSelection_ShowMoveOverlay(u8 arg0) {
@@ -2035,10 +1965,6 @@ void BattleSelection_CloseMoveInspect(u8 arg0) {
     }
     sSideSelectionStates[arg0].menuPhase = 2;
 }
-extern void BattleSelection_ShowMoveDetail(u8, u8);
-extern void BattleSelection_ShowMoveOverlay(u8);
-extern void BattleSelection_HandleMoveChoice(u8 arg0, u8 arg1);
-extern void BattleSelection_ReturnToMainMenu(u8, u8);
 extern BattleSideSelectionState sSideSelectionStates[2];
 /* Handles Fight menu input (phases 2, 3, 4): D-pad inspects move detail, R shows all moves, L cancels, C-buttons pick moves. */
 void BattleSelection_HandleMoveInput(u8 arg0) {
@@ -2124,7 +2050,6 @@ void BattleSelection_EnterDualRoster(u8 arg0) {
     sSideSelectionStates[arg0].menuPhase = 6;
 }
 extern void Audio_PlayCue(s32);
-extern void func_84147228(u8, u8, u8, u8, s32);
 extern BattleSideSelectionState sSideSelectionStates[2];
 // Close to BattleSelection_ShowCoopMonDetail; gated on arg2 being below byte 8 of sBattleTeams[arg0] instead of a
 // per-slot flag, has no case 7, and case 6 starts with two calls whose first argument is arg3.
@@ -2165,7 +2090,6 @@ void BattleSelection_ShowPartyMonDetail(arg0, arg1, arg2, arg3)
     }
 }
 extern void Audio_PlayCue(s32);
-extern void func_84147228(u8, u8, u8, u8, s32);
 extern BattleSideSelectionState sSideSelectionStates[2];
 /* Opens or updates the party Pokémon detail card (widget 13, phase 7) for a 2-player co-op partition. */
 void BattleSelection_ShowCoopMonDetail(u8 arg0, u8 arg1, u8 arg2) {
@@ -2232,7 +2156,6 @@ void BattleSelection_CloseRosterInspect(arg0, arg1)
     sSideSelectionStates[arg0].menuPhase = 5;
 }
 
-extern void func_84147228(u8, u8, u8, u8, s32);
 extern BattleSideSelectionState sSideSelectionStates[2];
 /* Closes both co-op roster partitions (widget 11 sub 0 & 1) or detail card (widget 13) and returns to phase 5. */
 void BattleSelection_CloseDualRosterInspect(u8 arg0) {
@@ -2261,7 +2184,6 @@ void BattleSelection_CloseDualRosterInspect(u8 arg0) {
     sSideSelectionStates[arg0].menuPhase = 5;
 }
 
-extern void BattleSelection_EnterRosterSelection(u8, u8, u8);
 /* Handles 1-player Pokémon menu input for parties of <=3 Pokémon (widget 11). */
 void BattleSelection_HandleSmallRosterInput(u8 side) {
     u8 *record;
@@ -2331,7 +2253,6 @@ void BattleSelection_HandleLargeRosterInput(u8 side) {
     else if (*(u16 *)(record + 8) & 1)
         BattleSelection_HandlePartyChoice(side, 5);
 }
-extern u8 func_84148470(u8);
 /* Handles 2-player co-op Pokémon menu input across two controller partitions (widget 11 sub 0 & 1). */
 void BattleSelection_ProcessControllerPartitions(u8 arg0) {
     /* The 24-byte state stores controller pointers at offsets 0 and 4. */
@@ -2389,9 +2310,6 @@ void BattleSelection_ProcessControllerPartitions(u8 arg0) {
         BattleSelection_HandlePartyChoice(arg0, offsets[1] + 2);
     }
 }
-extern void BattleSelection_HandleSmallRosterInput(u8);
-extern void BattleSelection_HandleLargeRosterInput(u8);
-extern void BattleSelection_ProcessControllerPartitions(u8);
 /* Routes Pokémon switch menu input (phases 5, 6, 7) to Small, Large, or 2P Partitioned roster handlers. */
 void BattleSelection_HandleRosterInput(s32 arg0) {
     s32 *home = &arg0;
@@ -2430,7 +2348,6 @@ void Battle_HandleConfirmChoiceInput(u8 arg0) {
     }
 }
 extern BattleSideSelectionState sSideSelectionStates[2];
-extern void BattleSelection_CancelConfirmedChoice(u8);
 /* Allows a side in confirmed-waiting state (phase 11) to press L to undo its locked choice. */
 void BattleSelection_HandleConfirmedInput(u8 arg0) {
     u8 **entry = (u8 **)((u8 *)((u8 *)sSideSelectionStates) + arg0 * 24);
@@ -2439,7 +2356,6 @@ void BattleSelection_HandleConfirmedInput(u8 arg0) {
         BattleSelection_CancelConfirmedChoice(arg0);
     }
 }
-extern void BattleSelection_DismissChoiceError(u8 arg0);
 extern BattleSideSelectionState sSideSelectionStates[2];
 /* Dismisses an active choice error dialog (phase 9) when any button is pressed on the side's controller(s). */
 void BattleSelection_HandleErrorInput(u8 arg0) {
@@ -2449,10 +2365,6 @@ void BattleSelection_HandleErrorInput(u8 arg0) {
     }
 }
 
-extern void BattleSelection_HandleMainMenuInput(s32);
-extern void BattleSelection_HandleMoveInput(u8);
-extern void Battle_HandleConfirmChoiceInput(u8);
-extern void BattleSelection_HandleErrorInput(u8);
 extern u8 func_84148510(u8);
 /* Per-side human input state machine dispatching menuPhase 1..11 to the corresponding input handler. */
 void BattleSelection_UpdateHumanInput(s32 arg0) {
@@ -2484,9 +2396,6 @@ void BattleSelection_UpdateHumanInput(s32 arg0) {
         break;
     }
 }
-extern void BattleSelection_EnterSubMenu(u8, u8);
-extern void BattleSelection_HandleMoveChoice(u8, u8);
-extern void BattleSelection_HandlePartyChoice(u8, u8);
 extern BattleSideSelectionState sSideSelectionStates[2];
 /* Drives a COM trainer's menu selections using the packed step-1/step-2 commands written by the COM planner. */
 void BattleSelection_UpdateComDriver(s32 arg0) {
@@ -2513,13 +2422,6 @@ void BattleSelection_UpdateComDriver(s32 arg0) {
     }
 }
 
-extern s32 Battle_HasUsableMove(u8);
-extern void BattleSelection_ConfirmFirstUsableMove(u8);
-extern void BattleSelection_ConfirmStruggle(u8);
-extern void BattleSelection_ReturnToMainMenu(u8, u8);
-extern void BattleSelection_ConfirmFirstHealthyMon(u8);
-extern void BattleSelection_CloseQuitDialog(u8);
-extern void BattleSelection_DismissChoiceError(u8);
 /* Automatically resolves a side's menu state when the per-turn countdown timer expires. */
 void BattleSelection_AutoResolveTimeout(u8 arg0) {
     switch (sSideSelectionStates[arg0].menuPhase - 1) {
@@ -2550,7 +2452,6 @@ void BattleSelection_AutoResolveTimeout(u8 arg0) {
         break;
     }
 }
-extern s32 BattleReplay_ReadChoice(u8);
 extern BattleSideSelectionState sSideSelectionStates[2];
 /* Drives menu transitions during battle replay playback (replayMode == 2) using recorded choice nibbles. */
 void BattleSelection_UpdateReplayDriver(u8 arg0) {
@@ -2576,7 +2477,6 @@ void BattleSelection_UpdateReplayDriver(u8 arg0) {
     }
 }
 
-extern void BattleSelection_ConfirmChoice(u8, u8);
 extern s32 sBattleTurnTimerExpired;
 /* Drives scripted 2-turn attract-mode demo battles and triggers fade-out after turn 2. */
 void BattleSelection_UpdateDemoDriver(u8 arg0) {
@@ -2603,7 +2503,6 @@ void BattleSelection_UpdateDemoDriver(u8 arg0) {
     }
 }
 extern s32 sBattleTurnTimerExpired;
-extern void BattleSelection_UpdateDemoDriver(u8);
 extern BattleSideSelectionState sSideSelectionStates[2];
 /* Master per-frame command-selection dispatcher choosing Replay, Demo, Timeout, COM, or Human driver for each side. */
 void BattleSelection_UpdateAllSides(void) {
@@ -2703,7 +2602,6 @@ void Battle_RenderBlankFallback(void) {
     }
 }
 extern s32 sBattleLoopRunning, sBattleTurnTimerExpired, sBattleTimeLimitReached;
-extern void func_84148650(u8);
 extern s32 Display_GetRefreshRate(void);
 extern BattleSideSelectionState sSideSelectionStates[2];
 /* Core battle phase state machine driving transitions across phases 1, 3, 4, 5, 7, and 8. */
@@ -2890,7 +2788,6 @@ u8 BattleHud_GetSideControllerPort(u8 arg0, u8 arg1) {
 BattleSnapshotDisplayState *BattleHud_GetSideDisplayState(u8 arg0) { return &sSideDisplayStates[arg0]; }
 /* Sets side arg0's uiReady flag (0 while blocking HUD animations run, 1 when idle). */
 void BattleSelection_SetSideUiReady(u8 arg0, s32 arg1) { sSide0UiReady[arg0 * 24] = arg1; }
-extern void Battle_StartEndSequence(u8, u16);
 /* Called by the battle logic thread on KO victory or double-KO draw to start end presentation and block. */
 void Battle_SignalBattleEnd(u8 arg0) {
     sBattleContext->winnerSide = arg0;
@@ -3089,7 +2986,6 @@ extern void GbSave_LoadMainSaveBuffer(s32);
 extern u8 *Deck_Open(s32, s32, s32, s32);
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
 extern s32 Deck_Close(u8 *);
-extern void BattleParty_InitializeFallbackTeam(u8);
 /* Loads up to 6 party Pokémon from the Game Boy Transfer Pak save on port arg0, falling back to BattleParty_InitializeFallbackTeam if empty. */
 void Battle_LoadPlayerDeck(u8 arg0) {
     struct Team {
@@ -3176,9 +3072,6 @@ void BattleSnapshot_InitializeBuffer(void) {
 }
 extern BattleSideSelectionState sSideSelectionStates[2];
 extern s32 GbSave_GetPresentPortMask(void);
-extern void Battle_LoadPlayerDeck(u8);
-extern void BattleParty_InitializeFallbackTeam(u8);
-extern void BattleHud_InitSideDisplayState(u8, BattleMon *);
 extern void Announcer_AttachBattleState(void *);
 extern s32 Display_GetRefreshRate(void);
 /* Initializes all battle runtime state: teams, active battlers, display states, snapshots, legality, announcer, COM, timers, replay, and battle thread. */
@@ -3319,8 +3212,6 @@ M2C_UNK func_8004C398();                                         /* extern */
 M2C_UNK func_8410AA18(s32, s32, BattleSnapshot *);                           /* extern */
 void Battle_InitState(s32, u8 *);                                /* extern */
 M2C_UNK func_8414831C(u8);                                       /* extern */
-M2C_UNK main_pool_pop_state(M2C_UNK);                            /* extern */
-M2C_UNK main_pool_push_state(M2C_UNK);                           /* extern */
 extern M2C_UNK D_1000000;
 extern M2C_UNK D_446E30;
 extern M2C_UNK D_447D00;

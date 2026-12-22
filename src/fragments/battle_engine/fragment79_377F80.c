@@ -411,7 +411,7 @@ void func_8410922C(s32 arg0) {
 /* mkdraft:func_8410922C end */
 
 /* mkdraft:func_841092B8 begin */
-void func_841092B8(void *arg0) {
+void func_841092B8(S1_unk_D_86002F34_00C *arg0) {
     s32 i;
 
     for (i = 0; i < 8; i++) {
@@ -424,7 +424,7 @@ void func_841092B8(void *arg0) {
 /* mkdraft:func_841092B8 end */
 
 /* mkdraft:func_8410933C begin */
-void func_8410933C(void *arg0) {
+void func_8410933C(S1_unk_D_86002F34_00C *arg0) {
     s32 i;
 
     for (i = 0; i < 8; i++) {

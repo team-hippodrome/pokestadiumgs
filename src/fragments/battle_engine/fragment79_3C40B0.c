@@ -4,7 +4,6 @@
 #include "641E0.h"
 #include "63CF0.h"
 
-
 /* mkdraft:func_84154820 begin */
 extern s32 func_84154FC4(unk_func_84154C10 *, u8, u8);
 
@@ -23,7 +22,6 @@ extern s32 func_84154FC4(unk_func_84154C10 *, u8, u8);
 // three to their home slots), so it takes three arguments. Passing arg1 as the
 // third one keeps arg1's masked value in a2 up to the call, which leaves a3 for
 // the masked arg0 that survives the call.
-
 
 void func_84154820(u8 arg0, u8 arg1) {
     u8 *p = (u8 *)((struct unk_D_8419E780 *)D_8419E780 + arg0);
@@ -120,7 +118,6 @@ s32 func_84154B9C(u8 arg0, u16 arg1) {
     return 0;
 }
 
-
 void func_84154C10(unk_func_84154C10 *arg0, u8 arg1) {
     BattleMonRuntime *value = sBattleActiveMons[arg1];
     BattleMon *aux = sBattleActivePartyMons[arg1];
@@ -183,7 +180,6 @@ void func_84154C10(unk_func_84154C10 *arg0, u8 arg1) {
     arg0->minimized = value->minimized;
 }
 
-
 void func_84154DF8(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     BattleMon *p;
     p = &sBattleTeams[arg1]->party[arg2];
@@ -244,8 +240,6 @@ void func_84154DF8(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     arg0->unk_46 = 0;
     *(s32 *)((u8 *) arg0 + 0x48) = 0;
 }
-
-
 
 s32 func_84154FC4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     u8 *side;
@@ -317,7 +311,6 @@ s32 func_84154FC4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
 /* mkdraft:func_841551D4 begin */
 extern u8 *func_84156590(u8, u8);
 extern u8 *func_841565E0(u8 arg0);
-
 
 void func_841551D4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     u8 *sp1C;

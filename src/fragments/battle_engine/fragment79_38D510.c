@@ -186,8 +186,8 @@ s32 func_8411E22C(ActivePokemon *arg0) {
     return (arg0->unk_2D4)[254].unk_02;
 }
 
-s32 func_8411E238(u8 *arg0) {
-    return *(u8 *)(*(u8 **)(arg0 + 0x2D4) + 0x13DB);
+s32 func_8411E238(ActivePokemon *arg0) {
+    return arg0->unk_2D4[254].unk_03;
 }
 
 u8 func_8411E244(ActivePokemon *arg0, s32 arg1) {

@@ -24,7 +24,7 @@ void BattleAnim_ModelDispatch_044(S1_unk_D_86002F34_00C *arg0, ActivePokemon *ar
 void BattleAnim_ModelDispatch_071(S1_unk_D_86002F34_00C *arg0, void *arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_8410EA58(arg0, arg1, D_841911E8->unk_98);
-    D_841911E8->stages[D_841911EC].update = (void (*)(u8 *, s32))D_84184148;
+    D_841911E8->stages[D_841911EC].update = D_84184148;
 }
 
 void func_8411123C(u8 *arg0, s32 arg1) {}
@@ -784,14 +784,13 @@ void BattleAnim_LoadCameraTrackResource(u8 arg0) {
 }
 
 extern u8 D_49B780[];
-extern u8 D_8418455C[];
 void BattleAnim_LoadSpeciesCameraPreset(u8 *arg0) {
     u8 *rom;
     unk_func_84113658 *destination;
     unk_func_84113658 record;
     rom = D_49B780 + (((u32)D_E0A0 + (*(s16 *)(arg0 + 26) - 1) * 16) & 0xFFFFFF);
     Dma_ReadRomChunks((u8 *)&record, rom, rom + 16, 0);
-    destination = (unk_func_84113658 *)(D_8418455C + 1092);
+    destination = (unk_func_84113658 *)&D_8418455C[39];
     destination->unk_00 = record.unk_00;
     destination->unk_02 = record.unk_02;
     destination->unk_04 = record.unk_04;

@@ -22,7 +22,7 @@ void BattleAnim_ModelDispatch_113(S1_unk_D_86002F34_00C *arg0, ActivePokemon *ar
         func_8411EF20(arg1);
     }
     func_8410C934(arg0, arg1, D_841911E8->unk_98);
-    D_841911E8->stages[D_841911EC].update = (void (*)(u8 *, s32))D_84184148;
+    D_841911E8->stages[D_841911EC].update = D_84184148;
 }
 
 void BattleAnim_ModelDispatch_141(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
@@ -33,7 +33,7 @@ void BattleAnim_ModelDispatch_141(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
         func_8411EF20((u8 *)arg1);
     }
     func_8410C934(arg0, arg1, D_841911E8->unk_98);
-    D_841911E8->stages[D_841911EC].update = (void (*)(u8 *, s32))D_84184148;
+    D_841911E8->stages[D_841911EC].update = D_84184148;
 }
 
 void BattleAnim_UpdateCameraWave(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
