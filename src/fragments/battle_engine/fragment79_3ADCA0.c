@@ -1527,12 +1527,11 @@ void func_84142B78(void *arg0)
 }
 
 void func_84142DCC(unk_3ADCA0 *arg0) {
-    Frag79Eval *base = (u8 *)arg0;
-    u8 index = base->unk06[1];
-    u8 *entry = base;
+    u8 index = (u8)arg0->unk_04;
+    u8 *entry = (u8 *)arg0;
     entry += index << 2;
-    if ((base->unk08[0] & 1) == 0 && (base->unk08[0] & 2) == 0 && base->flags == 14) {
-        func_8413FAE4(*(s16 *)((u8 *) base + 10) + *(s16 *)(entry + 18), *(s16 *)((u8 *) base + 12) + *(s16 *)(entry + 20));
+    if ((arg0->unk_08 & 1) == 0 && (arg0->unk_08 & 2) == 0 && arg0->unk_00 == 14) {
+        func_8413FAE4(arg0->unk_0A + *(s16 *)(entry + 18), arg0->unk_0C + *(s16 *)(entry + 20));
     }
 }
 
@@ -2566,10 +2565,10 @@ void func_841464D8(unk_3ADCA0 *arg0) {
     arg0->unk_0C = D_84186BF8[index];
 }
 
-void func_84146504(u8 *arg0, u8 arg1) {
-    u8 index = arg0[1];
-    *(u16 *)(arg0 + 0xA) = *(u16 *)((u8 *)D_84186C00 + (arg1 << 2) + (index << 1));
-    *(u16 *)(arg0 + 0xC) = *(u16 *)((u8 *)D_84186C0C + (index << 1));
+void func_84146504(unk_3ADCA0 *arg0, u8 arg1) {
+    u8 index = arg0->unk_01;
+    arg0->unk_0A = *(u16 *)((u8 *)D_84186C00 + (arg1 << 2) + (index << 1));
+    arg0->unk_0C = *(u16 *)((u8 *)D_84186C0C + (index << 1));
 }
 
 void func_84146540(unk_3ADCA0 *arg0) {
@@ -2664,31 +2663,31 @@ void func_84146808(unk_3ADCA0 *arg0) {
 
 void func_84146884(unk_3ADCA0 *arg0) {
     u8 temp_v0;
-    u8 **temp_v1;
+    BattleTeam **temp_v1;
     s32 temp_a1;
     s32 temp_a1_2;
 
     temp_v0 = arg0->unk_01;
     temp_v1 = &sBattleTeams[temp_v0];
     temp_a1 = temp_v0 * 2;
-    if ((*temp_v1)[2] == 1) {
+    if ((*temp_v1)->trainerType == 1) {
         temp_a1_2 = temp_v0 * 2;
-        arg0->unk_0A = *(u16 *)((u8 *)D_84186E4C + temp_a1_2);
-        if ((*temp_v1)[8] < 4) {
-            arg0->unk_0C = *(u16 *)((u8 *)D_84186E50 + temp_a1_2);
+        arg0->unk_0A = D_84186E4C[temp_v0];
+        if ((*temp_v1)->pickedCount < 4) {
+            arg0->unk_0C = D_84186E50[temp_v0];
         } else {
-            arg0->unk_0C = *(u16 *)((u8 *)D_84186E54 + temp_a1_2);
+            arg0->unk_0C = D_84186E54[temp_v0];
         }
         arg0->unk_0E = D_84186E60;
         arg0->unk_10 = D_84186E38;
         arg0->unk_12 = D_84186E6C;
-        arg0->unk_14 = *(s16 *)((u8 *)D_84186E70 + temp_a1_2);
+        arg0->unk_14 = D_84186E70[temp_v0];
         arg0->unk_16 = D_84186E74;
-        arg0->unk_18 = *(s16 *)((u8 *)D_84186E78 + temp_a1_2);
+        arg0->unk_18 = D_84186E78[temp_v0];
         return;
     }
-    arg0->unk_0A = *(u16 *)((u8 *)D_84186E58 + temp_a1);
-    arg0->unk_0C = *(u16 *)((u8 *)D_84186E5C + temp_a1);
+    arg0->unk_0A = D_84186E58[temp_v0];
+    arg0->unk_0C = D_84186E5C[temp_v0];
     arg0->unk_0E = D_84186E64;
     arg0->unk_10 = D_84186E68;
     arg0->unk_12 = D_84186E7C;
@@ -2730,27 +2729,27 @@ void func_84146A74(unk_3ADCA0 *arg0) {
 
 extern u16 D_84186ED8, D_84186EDC;
 
-void func_84146AB8(u8 *arg0) {
-    *(u16 *)(arg0 + 0xA) = D_84186ED8;
-    *(u16 *)(arg0 + 0xC) = D_84186EDC;
+void func_84146AB8(unk_3ADCA0 *arg0) {
+    arg0->unk_0A = D_84186ED8;
+    arg0->unk_0C = D_84186EDC;
 }
 
 extern u16 D_84186EE0, D_84186EE4;
 
-void func_84146AD4(u8 *arg0) {
-    *(u16 *)(arg0 + 0xA) = D_84186EE0;
-    *(u16 *)(arg0 + 0xC) = D_84186EE4;
+void func_84146AD4(unk_3ADCA0 *arg0) {
+    arg0->unk_0A = D_84186EE0;
+    arg0->unk_0C = D_84186EE4;
 }
 
 extern u16 D_84186EE8, D_84186EEC;
 
-void func_84146AF0(u8 *arg0) {
-    *(u16 *)(arg0 + 0xA) = D_84186EE8;
-    *(u16 *)(arg0 + 0xC) = D_84186EEC;
+void func_84146AF0(unk_3ADCA0 *arg0) {
+    arg0->unk_0A = D_84186EE8;
+    arg0->unk_0C = D_84186EEC;
 }
 
-void func_84146B0C(u8 *arg0, s32 arg1) {
-    switch (arg0[0]) {
+void func_84146B0C(unk_3ADCA0 *arg0, s32 arg1) {
+    switch (arg0->unk_00) {
     case 0: func_8414640C(arg0); break;
     case 1: func_84146450(arg0); break;
     case 2: func_84146494(arg0); break;
@@ -2758,8 +2757,8 @@ void func_84146B0C(u8 *arg0, s32 arg1) {
     case 4: func_84146504(arg0, 0); break;
     case 5: func_84146504(arg0, 1); break;
     case 6: func_84146504(arg0, 2); break;
-    case 7: func_84146504(arg0, arg0[1]); break;
-    case 8: func_84146504(arg0, arg0[1] ? 2 : (arg1 ? 0 : 1)); break;
+    case 7: func_84146504(arg0, arg0->unk_01); break;
+    case 8: func_84146504(arg0, arg0->unk_01 ? 2 : (arg1 ? 0 : 1)); break;
     case 9: func_84146540(arg0); break;
     case 10: func_841465CC(arg0); break;
     case 11: func_84146610(arg0); break;
@@ -2809,18 +2808,18 @@ void func_84146D38(unk_3ADCA0 *arg0) {
     }
 }
 
-void func_84146D98(u8 *arg0, u8 *arg1) {
-    arg0[0x22] = arg1[0];
-    arg0[0x23] = arg1[1];
-    arg0[0x24] = arg1[2];
-    arg0[0x25] = 0xFF;
+void func_84146D98(unk_3ADCA0 *arg0, u8 *arg1) {
+    arg0->unk_22 = arg1[0];
+    arg0->unk_23 = arg1[1];
+    arg0->unk_24 = arg1[2];
+    arg0->unk_25 = 0xFF;
 }
 
 extern u8 BattleHud_GetSideControllerPort(u8, u8);
-void BattleUi_UpdateElementColor(u8 *element, s32 palette_index) {
-    switch (element[0]) {
+void BattleUi_UpdateElementColor(unk_3ADCA0 *element, s32 palette_index) {
+    switch (element->unk_00) {
     case 0:
-        func_84146D98(element, D_84186F44 + BattleHud_GetSideControllerPort(element[1], element[2]) * 3);
+        func_84146D98(element, D_84186F44 + BattleHud_GetSideControllerPort(element->unk_01, element->unk_02[0]) * 3);
         break;
     case 1:
     case 2:
@@ -2832,11 +2831,11 @@ void BattleUi_UpdateElementColor(u8 *element, s32 palette_index) {
     case 14:
     case 15:
     case 28:
-        func_84146D98(element, D_84186F50 + BattleHud_GetSideControllerPort(element[1], element[2]) * 3);
+        func_84146D98(element, D_84186F50 + BattleHud_GetSideControllerPort(element->unk_01, element->unk_02[0]) * 3);
         break;
     case 16:
     case 17:
-        func_84146D98(element, D_84186F50 + element[2] * 3);
+        func_84146D98(element, D_84186F50 + element->unk_02[0] * 3);
         break;
     case 4:
         func_84146D98(element, D_84186F68);
@@ -2865,32 +2864,32 @@ void BattleUi_UpdateElementColor(u8 *element, s32 palette_index) {
     }
 }
 
-void func_84146F24(u8 *arg0, s32 arg1, u8 arg2) {
-    switch (arg0[0]) {
+void func_84146F24(unk_3ADCA0 *arg0, s32 arg1, u8 arg2) {
+    switch (arg0->unk_00) {
         case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 18: case 19:
-            arg0[9] = D_84186F00 + arg1 - arg0[9];
+            arg0->unk_09 = D_84186F00 + arg1 - arg0->unk_09;
             break;
         case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 20:
-            arg0[9] = D_84186F08 + arg1 - arg0[9] + 1;
+            arg0->unk_09 = D_84186F08 + arg1 - arg0->unk_09 + 1;
             if (arg2 == 10) {
-                if (D_84186F08 < arg0[9]) {
-                    arg0[9] = D_84186F08;
+                if (D_84186F08 < arg0->unk_09) {
+                    arg0->unk_09 = D_84186F08;
                 }
-            } else if (D_84186F04 < arg0[9]) {
-                arg0[9] = D_84186F04;
+            } else if (D_84186F04 < arg0->unk_09) {
+                arg0->unk_09 = D_84186F04;
             }
             break;
         case 23:
-            arg0[9] = D_84186F34 + arg1;
+            arg0->unk_09 = D_84186F34 + arg1;
             break;
         case 24:
-            arg0[9] = 32;
+            arg0->unk_09 = 32;
             break;
         default:
-            arg0[9] = D_84186F00 + arg1;
+            arg0->unk_09 = D_84186F00 + arg1;
             break;
     }
-    arg0[3] = arg2;
+    arg0->unk_02[1] = arg2;
 }
 
 
@@ -2920,8 +2919,8 @@ void func_84147008(unk_3ADCA0 *arg0, u8 arg1) {
     }
 }
 
-extern void BattleUi_UpdateElementColor(u8 * , s32);
-extern void func_84146F24(u8 * , s32, u8);
+extern void BattleUi_UpdateElementColor(unk_3ADCA0 * , s32);
+extern void func_84146F24(unk_3ADCA0 * , s32, u8);
 extern void func_84147008(unk_3ADCA0 *, u8);
 void func_841470C4(unk_3ADCA0 *arg0, u8 arg1, u32 arg2) {
   if (arg0 == NULL) return;
@@ -2990,17 +2989,17 @@ void func_84147228(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     func_841470C4(func_841460C0(arg0, arg1, arg2), arg3, arg4);
 }
 
-void func_84147270(u8 *arg0, u8 arg1, s16 arg2) {
+void func_84147270(unk_3ADCA0 *arg0, u8 arg1, s16 arg2) {
     if (arg2 > 0) {
-        arg0[0x25] = ((arg1 - arg0[9]) * 0xFF + 0xFF) / arg1;
-        if (arg2 == arg0[9]) arg0[8] &= ~2;
+        arg0->unk_25 = ((arg1 - arg0->unk_09) * 0xFF + 0xFF) / arg1;
+        if (arg2 == arg0->unk_09) arg0->unk_08 &= ~2;
     } else if (arg2 < 0) {
-        arg0[0x25] = (arg0[9] * 0xFF) / arg1;
-        if (-arg2 == arg0[9]) arg0[8] |= 2;
-    } else arg0[8] &= ~2;
+        arg0->unk_25 = (arg0->unk_09 * 0xFF) / arg1;
+        if (arg0->unk_09 == -arg2) arg0->unk_08 |= 2;
+    } else arg0->unk_08 &= ~2;
 }
 
-extern void func_84147270(u8 *arg0, u8 arg1, s16 arg2);
+extern void func_84147270(unk_3ADCA0 *arg0, u8 arg1, s16 arg2);
 void func_8414735C(unk_3ADCA0 *arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4)
 {
     s32 direction;
@@ -3063,16 +3062,16 @@ void func_8414760C(unk_3ADCA0 *arg0, s16 arg1, u8 arg2, s16 arg3) {
     if (arg2 < arg0->unk_09) return;
     index = (arg1 > 0) ? (arg2 - arg0->unk_09) : (arg0->unk_09 - 1);
     arg0->unk_12 = D_84186C34 + D_84186F2C[index];
-    *(s16 *)((u8 *)arg0 + 0x18) = ((s16 *)&D_84186C3C)[1] + D_84186F24[index];
-    *(s16 *)((u8 *)arg0 + 0x1A) = ((s16 *)&D_84186C34)[2] - D_84186F2C[index];
-    *(s16 *)((u8 *)arg0 + 0x20) = ((s16 *)&D_84186C3C)[3] - D_84186F24[index];
+    arg0->unk_18 = ((s16 *)&D_84186C3C)[1] + D_84186F24[index];
+    arg0->unk_1A = ((s16 *)&D_84186C34)[2] - D_84186F2C[index];
+    arg0->unk_20 = ((s16 *)&D_84186C3C)[3] - D_84186F24[index];
     arg0->unk_08 &= 0xFFFE;
     func_84147270(arg0, arg2, arg3);
 }
 
 /* mkdraft:func_841476E0 begin */
-extern void func_84146B0C(u8 *, s32);
-extern void func_84147270(u8 *, u8, s16);
+extern void func_84146B0C(unk_3ADCA0 *, s32);
+extern void func_84147270(unk_3ADCA0 *, u8, s16);
 
 
 void func_841476E0(unk_3ADCA0 *arg0, s16 arg1, u8 arg2, u8 arg3, s32 arg4) {
