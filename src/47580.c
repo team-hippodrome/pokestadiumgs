@@ -1775,7 +1775,7 @@ void Text_GetFaceTagArgs(s32 *first, s32 *second, u8 *text) {
 
 /* Scans `text` for markup tags and returns the trigger rule of its last WAZA, KOKA or status tag:
  * `first` = rule kind (D_80094FA8: 6 status/weather, 8 move, 12 move effect), `second` = frequency
- * (1-4), `third` = move, effect or status id. BattleText_CollectEntriesForSide in the battle engine calls
+ * (1-4), `third` = move, effect or status id. BattleDialogue_CollectEntriesForSide in the battle engine calls
  * it on each COM trainer line to decide when that line is spoken. */
 void Text_GetBattleTriggerTagArgs(u8 *first, u8 *second, u8 *third, u8 *text) {
     u8 *cursor;

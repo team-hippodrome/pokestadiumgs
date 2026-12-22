@@ -810,7 +810,7 @@ func_84150EA4 = BattlePlan_ScoreStatReduction;
 func_84153554 = BattlePlan_AddBatonPassBonus;
 func_8412F49C = BattleEffect_HealByWeather;
 func_841315C4 = BattleCommand_RunSequence;
-func_84136CA8 = BattleRecord_AdvanceWriteSlot;
+func_84136CA8 = BattleSnapshot_AdvanceWriteSlot;
 func_84127C88 = BattleDamage_RollCriticalHit;
 func_8412D950 = BattleEffect_ClearPartyStatus;
 func_82601A84 = RecordNames_LoadFourSlots;
@@ -1353,7 +1353,7 @@ func_8290BADC = Scene67_UpdateModelMotionNegativeX;
 
 func_84133714 = Battle_QueueSwitchInHpMessage;
 
-func_84136440 = BattleText_CollectEntriesForSide;
+func_84136440 = BattleDialogue_CollectEntriesForSide;
 
 func_8412A804 = BattleCommand_031;
 
@@ -1391,9 +1391,9 @@ func_84128664 = BattleCommand_008;
 
 func_841308A8 = BattleCommand_150;
 
-func_8413BC64 = Battle_HandleConfirmChoiceInput;
+func_8413BC64 = BattleSelection_HandleQuitDialogInput;
 
-func_8413DB28 = Battle_InitializeSideDisplayStates;
+func_8413DB28 = BattleSelection_InitSideStates;
 
 func_84128D48 = BattleCommand_014;
 
@@ -1423,7 +1423,7 @@ func_84138A0C = BattleSelection_ShowChoiceError;
 
 func_84139618 = BattleSelection_HandlePartyChoice;
 
-func_8413B870 = BattleSelection_ProcessControllerPartitions;
+func_8413B870 = BattleSelection_HandleCoopRosterInput;
 
 func_8413D7AC = BattleParty_InitializeFallbackTeam;
 
@@ -1439,7 +1439,7 @@ func_8413B468 = BattleSelection_HandleSmallRosterInput;
 
 func_8413B5D4 = BattleSelection_HandleLargeRosterInput;
 
-func_8413A6CC = BattleSelection_EnterRosterSelection;
+func_8413A6CC = BattleSelection_ShowRosterOverlay;
 
 func_841350F4 = BattleSnapshot_SetPartyMember;
 
@@ -2137,14 +2137,14 @@ func_84134968 = BattleThread_WaitSyncMessage;
 Display_QueueFramebufferRequest_fragment79 = BattleThread_SendSyncMessage;
 func_841349C0 = Battle_RoundFloatHalfUp;
 func_84134A10 = BattleSnapshot_StepDelayTimer;
-func_84134CBC = BattleSnapshot_InitCurrentHeader;
+func_84134CBC = BattleSnapshot_BuildCurrentHeader;
 func_84134D04 = BattleSnapshot_GetCurrentCommand;
-func_84134D28 = BattleSnapshot_InitPrevHeader;
-func_84134D80 = BattleSnapshot_InitBookmarkedHeader;
+func_84134D28 = BattleSnapshot_BuildPrevHeader;
+func_84134D80 = BattleSnapshot_BuildBookmarkedHeader;
 func_84134DD8 = BattleSnapshot_SetCurrentMoveId;
 func_84134E00 = BattleSnapshot_OrCurrentAnimFlags;
-func_84134E30 = BattleSnapshot_SetCurrentHitTier;
-func_84134E7C = BattleSnapshot_SetBookmarkedHitTier;
+func_84134E30 = BattleSnapshot_SetCurrentHitResult;
+func_84134E7C = BattleSnapshot_SetBookmarkedHitResult;
 func_84134EC8 = BattleSnapshot_OrPrevAnimFlags;
 func_84134F0C = BattleSnapshot_OrBookmarkedAnimFlags;
 func_84134F50 = BattleSnapshot_SetSideFlags;
@@ -2237,7 +2237,7 @@ func_84139F44 = BattleSelection_ShowMoveOverlay;
 func_8413A12C = BattleSelection_ShowMoveDetail;
 func_8413A340 = BattleSelection_CloseMoveInspect;
 func_8413A53C = BattleSelection_HandleMoveInput;
-func_8413A8C4 = BattleSelection_EnterDualRoster;
+func_8413A8C4 = BattleSelection_ShowDualRosterOverlay;
 func_8413AB2C = BattleSelection_ShowPartyMonDetail;
 func_8413AD98 = BattleSelection_ShowCoopMonDetail;
 func_8413B08C = BattleSelection_CloseRosterInspect;

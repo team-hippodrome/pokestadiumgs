@@ -616,7 +616,7 @@ void func_84112DB8(void) {
 void func_84112E40(ActivePokemon *arg0) {
     s32 index;
 
-    index = func_8411E1F8(func_8411F750(D_84193DD0->kind));
+    index = func_8411E1F8(func_8411F750(D_84193DD0->actorSide));
     if ((D_84193DD0->sides[index].flags & BATTLE_SNAPSHOT_SIDE_FLAG_SUBSTITUTE) != 0) {
         BattleAnim_LoadSpecialModel(arg0);
         return;

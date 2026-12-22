@@ -174,7 +174,7 @@ s32 func_8411FE80(void) {
 }
 
 void func_8411FEAC(u8 arg0, u16 arg1, u8 arg2) {
-    D_84193DD0->kind = arg0;
+    D_84193DD0->actorSide = arg0;
     D_84193DD0->command = arg1;
     D_84193DD0->enabled = 1;
     D_84193DD0->moveId = arg2;
@@ -213,15 +213,15 @@ void func_8411FF1C(void) {
     case 104:
     case 105:
         func_84112DB8();
-        func_8411F90C(D_84193DD0->kind, D_84193DD0->command);
+        func_8411F90C(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 90:
         D_841911FA = 0;
         func_84112DB8();
-        func_8411F94C(D_84193DD0->kind, D_84193DD0->command);
+        func_8411F94C(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 91:
-        flags = D_84193DD0->sides[D_84193DD0->kind].flags;
+        flags = D_84193DD0->sides[D_84193DD0->actorSide].flags;
         if (flags & BATTLE_SNAPSHOT_SIDE_FLAG_RAIN) {
             func_84109118(1);
         } else if (flags & BATTLE_SNAPSHOT_SIDE_FLAG_SUN) {
@@ -230,36 +230,36 @@ void func_8411FF1C(void) {
             func_84109118(2);
         }
         func_84112DB8();
-        func_8411F9D8(D_84193DD0->kind, D_84193DD0->command);
+        func_8411F9D8(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 0:
         cmd = D_84193DD0->moveId;
         if (cmd == 91) {
-            func_8411FB2C(D_84193DD0->kind, D_84193DD0->command);
+            func_8411FB2C(D_84193DD0->actorSide, D_84193DD0->command);
         } else if (cmd == 164) {
-            func_8411FDD0(D_84193DD0->kind, D_84193DD0->command);
+            func_8411FDD0(D_84193DD0->actorSide, D_84193DD0->command);
         } else if (cmd == 144) {
-            func_8411FDFC(D_84193DD0->kind, D_84193DD0->command);
+            func_8411FDFC(D_84193DD0->actorSide, D_84193DD0->command);
         } else if (cmd == 251) {
-            func_8411FA50(D_84193DD0->kind, D_84193DD0->command);
+            func_8411FA50(D_84193DD0->actorSide, D_84193DD0->command);
         } else if (cmd > 0 && cmd < 251) {
-            func_8411FA7C(D_84193DD0->kind, D_84193DD0->command);
+            func_8411FA7C(D_84193DD0->actorSide, D_84193DD0->command);
         }
         break;
     case 26:
-        func_8411FAD4(D_84193DD0->kind, D_84193DD0->command);
+        func_8411FAD4(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 27:
-        func_8411FB00(D_84193DD0->kind, D_84193DD0->command);
+        func_8411FB00(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 22:
     case 23:
     case 24:
     case 25:
-        func_8411FAA8(D_84193DD0->kind, D_84193DD0->command);
+        func_8411FAA8(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 1:
-        func_8411FB60(D_84193DD0->kind, D_84193DD0->command);
+        func_8411FB60(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 6:
     case 60:
@@ -291,7 +291,7 @@ void func_8411FF1C(void) {
     case 87:
     case 88:
     case 89:
-        func_8411FDA4(D_84193DD0->kind, D_84193DD0->command);
+        func_8411FDA4(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 2:
     case 3:
@@ -301,7 +301,7 @@ void func_8411FF1C(void) {
     case 8:
     case 9:
     case 44:
-        func_8411FB8C(D_84193DD0->kind, D_84193DD0->command);
+        func_8411FB8C(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 10:
     case 11:
@@ -317,32 +317,32 @@ void func_8411FF1C(void) {
     case 21:
     case 59:
     case 75:
-        func_8411FBB8(D_84193DD0->kind, D_84193DD0->command);
+        func_8411FBB8(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 55:
-        func_841125F4(func_8411F750(D_84193DD0->kind), 32);
+        func_841125F4(func_8411F750(D_84193DD0->actorSide), 32);
         break;
     case 28:
-        func_8411FBE4(D_84193DD0->kind, D_84193DD0->command);
+        func_8411FBE4(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 29:
-        func_8411FC10(D_84193DD0->kind, D_84193DD0->command);
+        func_8411FC10(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 38:
-        func_8411FD78(D_84193DD0->kind, D_84193DD0->command);
+        func_8411FD78(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 34:
-        func_8411FC94(D_84193DD0->kind, D_84193DD0->command);
+        func_8411FC94(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 45:
     case 46:
     case 47:
-        func_8411FD20(D_84193DD0->kind, D_84193DD0->command);
+        func_8411FD20(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 33:
     case 35:
     case 36:
-        func_8411FCF4(D_84193DD0->kind, D_84193DD0->command);
+        func_8411FCF4(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 41:
     case 42:
@@ -352,12 +352,12 @@ void func_8411FF1C(void) {
     case 58:
         D_841911FA = 0;
         func_84111C1C();
-        func_8411FCF4(D_84193DD0->kind, D_84193DD0->command);
+        func_8411FCF4(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 30:
     case 31:
     case 32:
-        func_8411FD4C(D_84193DD0->kind, D_84193DD0->command);
+        func_8411FD4C(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 48:
     case 49:
@@ -367,16 +367,16 @@ void func_8411FF1C(void) {
     case 53:
         func_84112DB8();
     case 54:
-        func_8411FE54(D_84193DD0->kind, D_84193DD0->command);
+        func_8411FE54(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 39:
-        func_8411FE28(D_84193DD0->kind, D_84193DD0->command);
+        func_8411FE28(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 37:
-        func_8411FC68(D_84193DD0->kind, D_84193DD0->command);
+        func_8411FC68(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 40:
-        func_8411FC3C(D_84193DD0->kind, D_84193DD0->command);
+        func_8411FC3C(D_84193DD0->actorSide, D_84193DD0->command);
         break;
     case 101:
         if (D_841911F9 == 5) {
@@ -389,7 +389,7 @@ void func_8411FF1C(void) {
         func_841125F4(func_8411F750(0), 29);
         break;
     case 103:
-        func_841125F4(func_8411F750(D_84193DD0->kind), 30);
+        func_841125F4(func_8411F750(D_84193DD0->actorSide), 30);
         break;
     }
 }
