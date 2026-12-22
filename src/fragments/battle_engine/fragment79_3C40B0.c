@@ -309,7 +309,7 @@ s32 func_84154FC4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
 }
 
 /* mkdraft:func_841551D4 begin */
-extern u8 *func_84156590(u8, u8);
+extern MoveStatRecord *func_84156590(u8, u8);
 extern MoveStatSelected *func_841565E0(u8 arg0);
 
 void func_841551D4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
@@ -319,7 +319,7 @@ void func_841551D4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     BattleMon *temp_a1;
 
     sp1C = func_841565E0(arg1);
-    temp_v0 = (MoveStatRecord *)func_84156590(arg1, arg2);
+    temp_v0 = func_84156590(arg1, arg2);
     temp_v1 = sBattleActiveMons[arg1];
     temp_a1 = &sBattleTeams[arg1]->party[arg2];
     arg0->species = temp_v1->species;
@@ -398,7 +398,7 @@ void func_8415541C(unk_func_8415541C *arg0, u8 arg1, u8 arg2) {
     arg0->specialDefense = mon->specialDefense;
 }
 
-extern u8 *func_84156590(u8, u8);
+extern MoveStatRecord *func_84156590(u8, u8);
 void func_841554B4(unk_func_8415541C *arg0, u8 arg1, u8 arg2) {
     MoveStatRecord *value;
     value = func_84156590(arg1, arg2);

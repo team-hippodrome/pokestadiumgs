@@ -9,11 +9,11 @@ void BattleMoveState_RefreshSelectedStats(u8 side) {
 
     selected_record = sBattleTeams[side]->activePartyIndex;
     stat_base = (u8 *)(D_8419EE00 + side) + selected_record * sizeof(MoveStatRecord);
-    func_84125508((u8 *)&(D_8419EE00 + side)->attack, ((MoveStatSide *)stat_base)->records[0].attack, sBattleActiveMons[side]->statStages[0]);
-    func_84125508((u8 *)&(D_8419EE00 + side)->defense, ((MoveStatSide *)stat_base)->records[0].defense, sBattleActiveMons[side]->statStages[1]);
-    func_84125508((u8 *)&(D_8419EE00 + side)->speed, ((MoveStatSide *)stat_base)->records[0].speed, sBattleActiveMons[side]->statStages[2]);
-    func_84125508((u8 *)&(D_8419EE00 + side)->special_attack, ((MoveStatSide *)stat_base)->records[0].special_attack, sBattleActiveMons[side]->statStages[3]);
-    func_84125508((u8 *)&(D_8419EE00 + side)->special_defense, ((MoveStatSide *)stat_base)->records[0].special_defense, sBattleActiveMons[side]->statStages[4]);
+    func_84125508(&(D_8419EE00 + side)->attack, ((MoveStatSide *)stat_base)->records[0].attack, sBattleActiveMons[side]->statStages[0]);
+    func_84125508(&(D_8419EE00 + side)->defense, ((MoveStatSide *)stat_base)->records[0].defense, sBattleActiveMons[side]->statStages[1]);
+    func_84125508(&(D_8419EE00 + side)->speed, ((MoveStatSide *)stat_base)->records[0].speed, sBattleActiveMons[side]->statStages[2]);
+    func_84125508(&(D_8419EE00 + side)->special_attack, ((MoveStatSide *)stat_base)->records[0].special_attack, sBattleActiveMons[side]->statStages[3]);
+    func_84125508(&(D_8419EE00 + side)->special_defense, ((MoveStatSide *)stat_base)->records[0].special_defense, sBattleActiveMons[side]->statStages[4]);
     stat_base = (u8 *)(D_8419EE00 + side);
     if (sBattleActivePartyMons[side]->statusCondition & 0x40) {
         ((MoveStatSide *)stat_base)->speed >>= 2;
@@ -251,8 +251,8 @@ u8 *func_8415655C(u8 arg0) {
     return (u8 *) &D_8419EE00[arg0];
 }
 
-u8 *func_84156590(u8 arg0, u8 arg1) {
-    return (u8 *) &D_8419EE00[arg0].records[arg1];
+MoveStatRecord *func_84156590(u8 arg0, u8 arg1) {
+    return &D_8419EE00[arg0].records[arg1];
 }
 
 MoveStatSelected *func_841565E0(u8 arg0) {

@@ -5,7 +5,6 @@
 #include "641E0.h"
 #include "moves.h"
 
-extern void *func_84156590(u8);
 extern s32 func_84156618(u8, u8, s32);
 extern void func_8414A180(u8 *, u8, u8);
 extern void func_8414D198(void *, u8);

@@ -1390,7 +1390,7 @@ s32 func_84125200(u8 arg0);
 void func_841253F4(void);
 void func_84125484(u8 arg0);
 void func_841254E0(void);
-void func_841255AC(u8 *arg0, u16 arg1, u8 arg2);
+void func_841255AC(u16 *arg0, u16 arg1, u8 arg2);
 void func_841256E0(u8 arg0, u8 arg1);
 void func_841259D4(u8 arg0);
 s32 func_84125AB8(u8 arg0);
@@ -2301,7 +2301,7 @@ s32 func_84124EFC(u8 arg0, u8 *arg1);
 s32 func_841251CC(u8 arg0);
 void Battle_LoadMoveCommandStream(u8 move_id);
 void func_84125424(u8 arg0);
-void func_84125508(u8 *arg0, u16 arg1, u8 arg2);
+void func_84125508(u16 *arg0, u16 arg1, u8 arg2);
 void func_84125650(BattleMonRuntime *arg0, u8 arg1);
 void func_84125734(u8 arg0);
 s32 func_84125778(u8 arg0);
@@ -2873,6 +2873,13 @@ struct BattleMonRuntime {
     /* 0x4C */ s32 effectCounter; // Bide damage accumulator / multi-hit count
     /* 0x50 */ ColorAdjustment colorAdjustment;
 }; // size = 0x54
+
+/* The two stat blocks of BattleMonRuntime as arrays, for code that indexes them by stat (same order as statStages). */
+typedef struct BattleMonRuntimeStats {
+    /* 0x00 */ u8 unk_00[0x32];
+    /* 0x32 */ u16 unmodified[5];
+    /* 0x3C */ u16 modified[5];
+} BattleMonRuntimeStats; // size = 0x46
 
 /* Per-side battle team block pointed to by sBattleTeams[side] (size = 0x4E0 / 1248 bytes).
    Two contiguous BattleTeam blocks form the first 0x9C0 bytes of BattleSetupContext. */

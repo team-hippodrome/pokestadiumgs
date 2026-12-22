@@ -3,7 +3,7 @@
 #include "638E0.h"
 #include "moves.h"
 
-extern void *func_84156590(u8);
+extern MoveStatRecord *func_84156590(u8);
 extern s32 func_84156618(u8, u8, s32);
 void func_8414FC30(u8 *plan, u8 side) {
     u8 *slot;
@@ -42,7 +42,7 @@ void func_8414FC30(u8 *plan, u8 side) {
         }
     } else if (own->statusCondition & 7) {
         a1 = func_84154B30(side)->unk_01;
-        a3 = ((u8 *)func_84156590(side))[0xD];
+        a3 = func_84156590(side)->unk_0C[1];
         if (func_84156618(side, a1, 0x20) != 0) {
             if (a3 < 2 && move != SLEEP_TALK && move != SNORE) {
                 slot[4] = 1;
