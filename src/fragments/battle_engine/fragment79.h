@@ -2842,48 +2842,6 @@ struct unk_D_8419E780 {
     /* 0x54 */ unk_func_8415541C party[6];
 }; // size = 0xCC
 
-/* Generic 0x58-byte offset view still used as a raw cast on party, runtime, and COM scratch
-   buffers in fragment79_393CA0.c and fragment79_3C40B0.c (prefer BattleMon / BattleMonRuntime). */
-typedef struct unk_D_84195200 {
-    /* 0x00 */ u8 unk_00[0x8];
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ u16 unk_0C;
-    /* 0x0E */ u16 unk_0E;
-    /* 0x10 */ u16 unk_10;
-    /* 0x12 */ u16 unk_12;
-    /* 0x14 */ u16 unk_14;
-    /* 0x16 */ u16 unk_16;
-    /* 0x18 */ u16 unk_18;
-    /* 0x1A */ u16 unk_1A;
-    /* 0x1C */ u16 unk_1C;
-    /* 0x1E */ u16 unk_1E;
-    /* 0x20 */ u8 unk_20[0x4];
-    /* 0x24 */ u8 unk_24;
-    /* 0x25 */ u8 unk_25;
-    /* 0x26 */ u16 unk_26;
-    /* 0x28 */ u16 unk_28;
-    /* 0x2A */ u16 unk_2A;
-    /* 0x2C */ u16 unk_2C;
-    /* 0x2E */ u16 unk_2E;
-    /* 0x30 */ u16 unk_30;
-    /* 0x32 */ u16 unk_32;
-    /* 0x34 */ u16 unk_34;
-    /* 0x36 */ u16 unk_36;
-    /* 0x38 */ u16 unk_38;
-    /* 0x3A */ u16 unk_3A;
-    /* 0x3C */ u16 unk_3C;
-    /* 0x3E */ u16 unk_3E;
-    /* 0x40 */ u16 unk_40;
-    /* 0x42 */ u16 unk_42;
-    /* 0x44 */ u16 unk_44;
-    /* 0x46 */ u16 unk_46;
-    /* 0x48 */ u16 unk_48;
-    /* 0x4A */ u16 unk_4A;
-    /* 0x4C */ u32 unk_4C;
-    /* 0x50 */ ColorAdjustment unk_50;
-    /* 0x54 */ u8 unk_54[4];
-} unk_D_84195200; // size = 0x58
-
 /* Widget/state struct used across fragment79_3ADCA0.c (size = 0x30). */
 typedef struct unk_3ADCA0 {
     /* 0x00 */ u8 unk_00;
