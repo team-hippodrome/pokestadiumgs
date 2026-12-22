@@ -238,7 +238,7 @@ void func_84154DF8(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     arg0->unk_44 = 0;
     arg0->unk_22 = 0;
     arg0->unk_46 = 0;
-    *(s32 *)((u8 *) arg0 + 0x48) = 0;
+    arg0->minimized = 0;
 }
 
 s32 func_84154FC4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
@@ -305,7 +305,7 @@ s32 func_84154FC4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     arg0->unk_44 = 0;
     arg0->unk_22 = 0;
     arg0->unk_46 = 0;
-    *(s32 *)((u8 *) arg0 + 0x48) = 0;
+    arg0->minimized = 0;
 }
 
 /* mkdraft:func_841551D4 begin */
@@ -314,17 +314,17 @@ extern u8 *func_841565E0(u8 arg0);
 
 void func_841551D4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     u8 *sp1C;
-    u8 *temp_v0;
+    MoveStatRecord *temp_v0;
     BattleMonRuntime *temp_v1;
-    u8 *temp_a1;
+    BattleMon *temp_a1;
 
     sp1C = func_841565E0(arg1);
-    temp_v0 = func_84156590(arg1, arg2);
+    temp_v0 = (MoveStatRecord *)func_84156590(arg1, arg2);
     temp_v1 = sBattleActiveMons[arg1];
-    temp_a1 = (u8 *)&sBattleTeams[arg1]->party[arg2];
+    temp_a1 = &sBattleTeams[arg1]->party[arg2];
     arg0->species = temp_v1->species;
-    arg0->heldItem = temp_v0[0xB];
-    *(s16 *)((u8 *) arg0 + 0x26) = temp_a1[0x24];
+    arg0->heldItem = temp_v0->unk_0B;
+    arg0->statusCondition = temp_a1->statusCondition;
     arg0->type1 = temp_v1->type1;
     arg0->type2 = temp_v1->type2;
     arg0->moves[0] = sp1C[1];
@@ -335,14 +335,14 @@ void func_841551D4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     arg0->pp[1] = temp_v1->pp[1];
     arg0->pp[2] = temp_v1->pp[2];
     arg0->pp[3] = temp_v1->pp[3];
-    arg0->level = temp_a1[0x1D];
-    arg0->hp = *(u16 *)(temp_a1 + 0x26);
-    arg0->maxHp = *(u16 *)(temp_a1 + 0x28);
-    arg0->unmodifiedAttack = *(u16 *)(temp_v0 + 0xE);
-    arg0->unmodifiedDefense = *(u16 *)(temp_v0 + 0x10);
-    arg0->unmodifiedSpeed = *(u16 *)(temp_v0 + 0x12);
-    arg0->unmodifiedSpecialAttack = *(u16 *)(temp_v0 + 0x14);
-    arg0->unmodifiedSpecialDefense = *(u16 *)(temp_v0 + 0x16);
+    arg0->level = temp_a1->level;
+    arg0->hp = temp_a1->hp;
+    arg0->maxHp = temp_a1->maxHp;
+    arg0->unmodifiedAttack = temp_v0->attack;
+    arg0->unmodifiedDefense = temp_v0->defense;
+    arg0->unmodifiedSpeed = temp_v0->speed;
+    arg0->unmodifiedSpecialAttack = temp_v0->special_attack;
+    arg0->unmodifiedSpecialDefense = temp_v0->special_defense;
     arg0->modifiedAttack = *(u16 *)(sp1C + 6);
     arg0->modifiedDefense = *(u16 *)(sp1C + 8);
     arg0->modifiedSpeed = *(u16 *)(sp1C + 0xA);
@@ -355,8 +355,8 @@ void func_841551D4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     arg0->statStages[4] = temp_v1->statStages[4];
     arg0->statStages[5] = temp_v1->statStages[5];
     arg0->statStages[6] = temp_v1->statStages[6];
-    arg0->friendship = temp_v0[0xC];
-    arg0->dvs = *(u16 *)(temp_a1 + 0x16);
+    arg0->friendship = temp_v0->unk_0C[0];
+    arg0->dvs = temp_a1->dvs;
     arg0->substituteHp = temp_v1->substituteHp;
     arg0->unk_15 = temp_v1->unk_0D;
     arg0->unk_16 = temp_v1->unk_0E;
@@ -374,10 +374,10 @@ void func_841551D4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     arg0->unk_23 = temp_v1->unk_1B;
     arg0->unk_24 = temp_v1->unk_26[0];
     arg0->unk_25 = temp_v1->unk_26[1];
-    *(s16 *)((u8 *) arg0 + 0x44) = temp_v1->effectCounter;
+    arg0->unk_44 = temp_v1->effectCounter;
     arg0->unk_22 = temp_v1->unk_13[7];
     arg0->unk_46 = temp_v1->unk_30;
-    *(s32 *)((u8 *) arg0 + 0x48) = temp_v1->minimized;
+    arg0->minimized = temp_v1->minimized;
 }
 /* mkdraft:func_841551D4 end */
 
