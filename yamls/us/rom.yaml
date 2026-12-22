@@ -1865,6 +1865,7 @@
     - [0x393CA0, c,       fragments/battle_engine/fragment79_393CA0]
     - [0x3A4250, c,       fragments/battle_engine/fragment79_3A4250] # Aligned boundary after early command dispatcher tables.
     - [0x3ADCA0, c,       fragments/battle_engine/fragment79_3ADCA0]
+    - [0x3B7DA0, c,       fragments/battle_engine/fragment79_3B7DA0]
     - [0x3B7DB0, c,       fragments/battle_engine/fragment79_3B7DB0]
     - [0x3B7EA0, c,       fragments/battle_engine/fragment79_3B7EA0]
     - [0x3B9B80, c,       fragments/battle_engine/fragment79_3B9B80]

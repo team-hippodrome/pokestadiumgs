@@ -222,6 +222,7 @@ A proposal, not a record of decisions: no file has been renamed. It covers all 4
 | `fragment79_393CA0.c` | `battle_engine_battle_mechanics.c` | high | `BattleCommand_*`, accuracy, damage and faint resolution |
 | `fragment79_3A4250.c` | `battle_engine_battle_main.c` | high | `Battle_UpdatePhase`, battle thread, command menus; see PR #2841 |
 | `fragment79_3ADCA0.c` | `battle_engine_hud.c` | high | `BattlePanel_*`, `BattleUi_DrawNameRow` |
+| `fragment79_3B7DA0.c` | `battle_engine_stub.c` | low | A single stub that returns 0 |
 | `fragment79_3B7DB0.c` | `battle_engine_com_ratio.c` | medium | Clamped ratio helpers next to the COM AI |
 | `fragment79_3B7EA0.c` | `battle_engine_com_damage_estimate.c` | high | `MoveDamage_ComputeBase` |
 | `fragment79_3B9B80.c` | `battle_engine_com_decision.c` | medium | Top of the COM plan evaluation |

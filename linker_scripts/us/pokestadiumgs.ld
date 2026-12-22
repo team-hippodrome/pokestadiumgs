@@ -5456,6 +5456,7 @@ SECTIONS
         build/src/fragments/battle_engine/fragment79_393CA0.o(.text);
         build/src/fragments/battle_engine/fragment79_3A4250.o(.text);
         build/src/fragments/battle_engine/fragment79_3ADCA0.o(.text);
+        build/src/fragments/battle_engine/fragment79_3B7DA0.o(.text);
         build/src/fragments/battle_engine/fragment79_3B7DB0.o(.text);
         build/src/fragments/battle_engine/fragment79_3B7EA0.o(.text);
         build/src/fragments/battle_engine/fragment79_3B9B80.o(.text);
@@ -5531,7 +5532,9 @@ SECTIONS
         build/src/fragments/battle_engine/fragment79_3A4250.o(.data);
         fragments_battle_engine_fragment79_3ADCA0 = .;
         build/src/fragments/battle_engine/fragment79_3ADCA0.o(.data);
+        fragments_battle_engine_fragment79_3B7DA0 = .;
         fragments_battle_engine_fragment79_3B7DB0 = .;
+        build/src/fragments/battle_engine/fragment79_3B7DA0.o(.data);
         build/src/fragments/battle_engine/fragment79_3B7DB0.o(.data);
         fragments_battle_engine_fragment79_3B7EA0 = .;
         build/src/fragments/battle_engine/fragment79_3B7EA0.o(.data);
@@ -5619,6 +5622,7 @@ SECTIONS
         build/src/fragments/battle_engine/fragment79_3A4250.o(.rodata);
         build/asm/us/data/3FAA50.rodata.o(.rodata);
         build/src/fragments/battle_engine/fragment79_3ADCA0.o(.rodata);
+        build/src/fragments/battle_engine/fragment79_3B7DA0.o(.rodata);
         build/src/fragments/battle_engine/fragment79_3B7DB0.o(.rodata);
         build/src/fragments/battle_engine/fragment79_3B7EA0.o(.rodata);
         build/asm/us/data/3FB230.rodata.o(.rodata);
@@ -5681,6 +5685,7 @@ SECTIONS
         build/src/fragments/battle_engine/fragment79_393CA0.o(.bss);
         build/src/fragments/battle_engine/fragment79_3A4250.o(.bss);
         build/src/fragments/battle_engine/fragment79_3ADCA0.o(.bss);
+        build/src/fragments/battle_engine/fragment79_3B7DA0.o(.bss);
         build/src/fragments/battle_engine/fragment79_3B7DB0.o(.bss);
         build/src/fragments/battle_engine/fragment79_3B7EA0.o(.bss);
         build/src/fragments/battle_engine/fragment79_3B9B80.o(.bss);

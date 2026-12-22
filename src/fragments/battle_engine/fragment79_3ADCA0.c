@@ -3462,7 +3462,3 @@ s32 func_841484CC(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
     value = func_841460C0(arg0, arg1, arg2);
     return (value[8] & arg3) != 0;
 }
-
-s32 func_84148510(u8 *arg0) {
-    return 0;
-}
