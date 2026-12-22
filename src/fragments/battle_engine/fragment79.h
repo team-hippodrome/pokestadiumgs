@@ -482,6 +482,7 @@ typedef struct {
     u16 attack, defense, speed, special_attack, special_defense;
     MoveStatRecord records[12];
 } MoveStatSide;
+extern MoveStatSide D_8419EE00[];
 
 typedef struct {
     f32 field_00;
