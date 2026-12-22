@@ -39,7 +39,9 @@ u32 D_8F103900[] = {
 s32 D_8F103984 = 1;
 s32 D_8F103988 = -1;
 u8 D_8F10398C[] = "\xA4\xC0\xA4\xDF\xA1\xBC\xA4\xAF\xA4\xF3";
+#ifndef VERSION_JP
 u8 D_8F103998[] = "DummyMon";
+#endif
 s32 D_8F1039A4 = 0;
 u32 D_8F1039A8 = 0;
 u32 D_8F1039AC = 0;
@@ -55,12 +57,18 @@ s16 D_8F1039C8[][5] = {
     { 50, 50, 180, 50, 2 },
 };
 u8 D_8F1039E8[] = "\xA5\xC7\xA1\xBC\xA5\xBF\xA4\xF2\xA5\xED\xA5\xE0\xA4\xCB\xA5\xBB\xA1\xBC\xA5\xD6\xA4\xB7\xA4\xDE\xA4\xB9";
+#ifndef VERSION_JP
 u8 D_8F103A04[] = "Save current data to ROM?";
+#endif
 extern u8 D_8F103AD0[], D_8F103AD8[], D_8F103AE0[], D_8F103AE4[];
 void *D_8F103A20[] = { D_8F103AD0, D_8F103AD8 };
+#ifndef VERSION_JP
 void *D_8F103A28[] = { D_8F103AE0, D_8F103AE4 };
+#endif
 u8 D_8F103A30[] = "\xA4\xB7\xA4\xE5\xA4\xA6\xA4\xEA\xA4\xE7\xA4\xA6\xA4\xB7\xA4\xDE\xA4\xB9\xA4\xAB\xA1\xA9";
+#ifndef VERSION_JP
 u8 D_8F103A48[] = "Quit ?";
+#endif
 
 // Debug toggle on the Z trigger; the flag is a function-local static, which is why every access
 // re-forms its address instead of reusing one base register.
@@ -264,11 +272,15 @@ void func_8F10049C(Fragment69MenuState *arg0) {
 
 extern u8 D_8F103AE8[], D_8F103AF8[], D_8F103B0C[], D_8F103B1C[];
 u8 *D_8F103A5C[] = { D_8F103AE8, D_8F103AF8 };
+#ifndef VERSION_JP
 u8 *D_8F103A64[] = { D_8F103B0C, D_8F103B1C };
+#endif
 extern u8 D_8F103B64[], D_8F103B78[], D_8F103B88[], D_8F103B9C[], D_8F103BB8[], D_8F103BC4[], D_8F103BCC[], D_8F103BD4[], D_8F103BDC[], D_8F103BE8[], D_8F103C00[], D_8F103C10[];
 u8 *D_8F103A6C[] = { D_8F103B64, D_8F103B78, D_8F103B88, D_8F103B9C, D_8F103BB8, D_8F103BC4, D_8F103BCC, D_8F103BD4, D_8F103BDC, D_8F103BE8, D_8F103C00, D_8F103C10 };
 extern u8 D_8F103C1C[], D_8F103C2C[], D_8F103C38[], D_8F103C4C[], D_8F103C60[], D_8F103C64[], D_8F103C70[], D_8F103C7C[], D_8F103C84[], D_8F103C8C[], D_8F103C98[], D_8F103CA8[];
+#ifndef VERSION_JP
 u8 *D_8F103A9C[] = { D_8F103C1C, D_8F103C2C, D_8F103C38, D_8F103C4C, D_8F103C60, D_8F103C64, D_8F103C70, D_8F103C7C, D_8F103C84, D_8F103C8C, D_8F103C98, D_8F103CA8, NULL };
+#endif
 
 extern s16 D_8F1039C8[][5];
 extern u8 D_8F1039E8[];
@@ -402,12 +414,13 @@ void func_8F1008EC(Fragment69MenuState *arg0) {
     s32 species;
     void *name;
 
+    position = D_8F1039C8[((u8 *)arg0 - D_8F1DF270) / 6];
+
     Font_ResetDrawState();
     Font_SetActive(0x20, 0);
     Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     Font_EnableTwoCycleTexturing();
     Font_SetPrimColor(0, 0xFF, 0, 0xFF);
-    position = D_8F1039C8[((u8 *)arg0 - D_8F1DF270) / 6];
 #ifdef VERSION_JP
     Font_Printf(position[0] + 0xA, position[1] + 4, D_8F103A5C[D_8F1DEE18]);
 #else
@@ -759,7 +772,7 @@ void func_8F101318(void) {
             }
 #endif
         }
-        Font_Printf(0x14, 0x32, "Sum %d : %s : %dK", D_8F1039A4, text, (u32)(D_8F1039B0 + 0x3FF) >> 0xA);
+        Font_Printf(0x14, 0x32, US_JP("Sum %d : %s : %dK", "ごうけい %d : %s : %dK"), D_8F1039A4, text, (u32)(D_8F1039B0 + 0x3FF) >> 0xA);
         text = Species_GetName(D_8F1039B4);
         if (text == NULL) {
 #ifdef VERSION_JP
@@ -772,7 +785,7 @@ void func_8F101318(void) {
             }
 #endif
         }
-        Font_Printf(0x14, 0x46, "Model %d : %s : %dK", D_8F1039B4, text, (u32)(D_8F1039BC + 0x3FF) >> 0xA);
+        Font_Printf(0x14, 0x46, US_JP("Model %d : %s : %dK", "モデル %d : %s : %dK"), D_8F1039B4, text, (u32)(D_8F1039BC + 0x3FF) >> 0xA);
         text = Species_GetName(D_8F1039B8);
         if (text == NULL) {
 #ifdef VERSION_JP
@@ -785,12 +798,12 @@ void func_8F101318(void) {
             }
 #endif
         }
-        Font_Printf(0x14, 0x5A, "Anime %d : %s : %dK", D_8F1039B8, text, (u32)(D_8F1039C0 + 0x3FF) >> 0xA);
+        Font_Printf(0x14, 0x5A, US_JP("Anime %d : %s : %dK", "アニメ %d : %s : %dK"), D_8F1039B8, text, (u32)(D_8F1039C0 + 0x3FF) >> 0xA);
         break;
     case 4:
         Font_Printf(0x14, 0x32, "%3d", *(s16 *)D_8F1DEE48 >> 6);
-        Font_Printf(0x14, 0x40, "MIN %3d", hpCur);
-        Font_Printf(0x14, 0x4E, "MAX %3d", hpMax);
+        Font_Printf(0x14, 0x40, US_JP("MIN %3d", "さいしょう%3d"), hpCur);
+        Font_Printf(0x14, 0x4E, US_JP("MAX %3d", "さいだい %3d"), hpMax);
 #ifdef VERSION_JP
         Font_Printf(0x14, 0x5C, "<TEX,3>さいしょうちのセット");
         Font_Printf(0x14, 0x6A, "<TEX,5>さいだいちのセット");
@@ -887,9 +900,9 @@ void func_8F101318(void) {
         break;
     case 10:
         Font_Printf(0x14, 0x32, "%d", D_8F1DEE5C);
-        Font_Printf(0x14, 0x40, "H %3d", mode.unk00 >> 6);
-        Font_Printf(0x14, 0x4E, "L %3d", mode.unk03);
-        Font_Printf(0x14, 0x5C, "S %3d", mode.unk02);
+        Font_Printf(0x14, 0x40, US_JP("H %3d", "しきそう%3d"), mode.unk00 >> 6);
+        Font_Printf(0x14, 0x4E, US_JP("L %3d", "きど  %3d"), mode.unk03);
+        Font_Printf(0x14, 0x5C, US_JP("S %3d", "さいど %3d"), mode.unk02);
         break;
     case 11:
         Font_Printf(0x14, 0x32, "%d", D_8F1DED4E);
@@ -897,12 +910,12 @@ void func_8F101318(void) {
     }
     total = D_8F1DECA0->unk2C + D_8F1DECA0->unk34;
     Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
-    Font_Printf(0x1E, 0xB4, "MODEL %3dK", (u32)(D_8F1DECA0->unk2C + 0x3FF) >> 0xA);
-    Font_Printf(0x1E, 0xC0, "ANIME %3dK", (u32)(D_8F1DECA0->unk34 + 0x3FF) >> 0xA);
+    Font_Printf(0x1E, 0xB4, US_JP("MODEL %3dK", "モデル %3dK"), (u32)(D_8F1DECA0->unk2C + 0x3FF) >> 0xA);
+    Font_Printf(0x1E, 0xC0, US_JP("ANIME %3dK", "アニメ %3dK"), (u32)(D_8F1DECA0->unk34 + 0x3FF) >> 0xA);
     if (total >= 0x26001) {
-        Font_Printf(0x1E, 0xCC, "<COL1,PUSH,255,0,0,255>Sum %3dK/%3dK<COL1,POP>", (u32)(total + 0x3FF) >> 0xA, 0x98);
+        Font_Printf(0x1E, 0xCC, US_JP("<COL1,PUSH,255,0,0,255>Sum %3dK/%3dK<COL1,POP>", "<COL1,PUSH,255,0,0,255>ごうけい %3dK/%3dK<COL1,POP>"), (u32)(total + 0x3FF) >> 0xA, 0x98);
     } else {
-        Font_Printf(0x1E, 0xCC, "Sum %3dK/%3dK", (u32)(total + 0x3FF) >> 0xA, (u32)D_8F1DECA0->unk20 >> 0xA);
+        Font_Printf(0x1E, 0xCC, US_JP("Sum %3dK/%3dK", "ごうけい %3dK/%3dK"), (u32)(total + 0x3FF) >> 0xA, (u32)D_8F1DECA0->unk20 >> 0xA);
     }
 #ifdef VERSION_JP
     Font_Printf(0x1E, 0xD8, "<TEX,7>メッセージのオンオフ");

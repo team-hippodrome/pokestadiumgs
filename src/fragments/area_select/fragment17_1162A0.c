@@ -481,16 +481,17 @@ void AreaSelect_InitScene(void *arg0, s32 arg1) {
 #endif
     Save_GetOptions(sOptionsSaveData);
 #ifdef VERSION_JP
-    pad0 = ((*(u16 *)((u8 *)(sOptionsSaveData) + 2)) & 4) != 0;
-    if (pad0 && !(((u8 *)sOptionsSaveData)[5] & 1)) {
+    // `node` first holds options flag 4: a separate variable gets another saved register.
+    node = ((*(u16 *)((u8 *)(sOptionsSaveData) + 2)) & 4) != 0;
+    if (node && !(((u8 *)sOptionsSaveData)[5] & 1)) {
         ((u8 *)sOptionsSaveData)[5] |= 1;
         Save_SetOptions(sOptionsSaveData);
         pad1 = 1;
     }
-    if (pad0 && pad1) {
+    if (node && pad1) {
         arg1 = 5;
     }
-    AreaSelect_InitSceneState(arg1, pad0, pad1);
+    AreaSelect_InitSceneState(arg1, node, pad1);
 #else
     AreaSelect_InitSceneState(arg1, 0, 0);
 #endif
@@ -612,7 +613,11 @@ void AreaSelect_InitScene(void *arg0, s32 arg1) {
     ResourceManager_LoadTextureFile(0x93);
     ModelRenderer_InitDisplayRoots();
     AreaSelect_InitMascotSpriteGroups(arg1);
+#ifdef VERSION_JP
+    AreaSelect_InitCursor(arg1, ((*(u16 *)((u8 *)(sOptionsSaveData) + 2)) & 4) != 0);
+#else
     AreaSelect_InitCursor(arg1, 0);
+#endif
     node = UiTree_FindNode(sAreaSelectMainUiTree, 0x6B6E5F74);
     if (node != 0) {
         AreaSelect_GetAreaCursorPosition(0, sp80);

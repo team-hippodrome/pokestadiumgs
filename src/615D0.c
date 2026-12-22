@@ -277,11 +277,10 @@ s8 *GbText_DecodeTrainerName(s8 *arg0, u8 *arg1) {
 u8 *GbText_EncodeString(u8 *arg0, s8 *arg1) {
     u8 *result;
     s32 i;
-    s32 character;
     u16 code;
 
     result = arg0;
-    while ((character = *arg1) != 0) {
+    while (*arg1 != 0) {
         if (*(u8 *)arg1 & 0x80) {
             code = (((u8 *)arg1)[0] << 8) | ((u8 *)arg1)[1];
             if (code == 0xA1A1) {
@@ -296,16 +295,16 @@ u8 *GbText_EncodeString(u8 *arg0, s8 *arg1) {
             }
             arg1 += 2;
         } else {
-            arg1++;
-            if (character >= '0' && character <= '9') {
-                *arg0++ = character + 0xC6;
-            } else if (character == '$') {
+            if (*arg1 >= '0' && *arg1 <= '9') {
+                *arg0++ = *arg1 + 0xC6;
+            } else if (*arg1 == '$') {
                 *arg0++ = 0xEF;
-            } else if (character == '@') {
+            } else if (*arg1 == '@') {
                 *arg0++ = 0xF5;
-            } else if (character == '\n') {
+            } else if (*arg1 == '\n') {
                 *arg0++ = 0x4E;
             }
+            arg1++;
         }
     }
     *arg0 = 0x50;

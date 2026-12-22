@@ -1227,18 +1227,21 @@ s32 func_88B041C4(u8 *arg0) {
     if (D_80087200->buttonsPressed & 0x8000) {
         *(u8 *)(arg0 + 0x208) = 6;
     }
-    if (arg0 == NULL) { } // FAKE: demotes arg0 in uopt's save-register walk; without it the diff score is 190
     while (1) {
         value = *(u8 *)(*(s16 *)(arg0 + 0x204) + *(u8 **)arg0);
-        *(u8 *)(arg0 + *(s16 *)(arg0 + 0x204) + 4) = value;
+        *(s8 *)(arg0 + *(s16 *)(arg0 + 0x204) + 4) = value;
         *(s16 *)(arg0 + 0x204) += 1;
+#ifdef VERSION_JP
+        if (value >= 0x80) {
+#else
         if (value >= 0x80 && Game_GetLanguageMode() == 0) {
+#endif
             *(s8 *)(arg0 + *(s16 *)(arg0 + 0x204) + 4) = *(s8 *)(*(s16 *)(arg0 + 0x204) + *(u8 **)arg0);
             *(s16 *)(arg0 + 0x204) += 1;
         } else if (value == 0x3C) {
             do {
                 value = *(u8 *)(*(s16 *)(arg0 + 0x204) + *(u8 **)arg0);
-                *(u8 *)(arg0 + *(s16 *)(arg0 + 0x204) + 4) = value;
+                *(s8 *)(arg0 + *(s16 *)(arg0 + 0x204) + 4) = value;
                 *(s16 *)(arg0 + 0x204) += 1;
             } while (value != 0x3E);
         }

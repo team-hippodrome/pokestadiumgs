@@ -3404,6 +3404,7 @@ SECTIONS
         build/src/fragments/earls_pokemon_academy/fragment44_1F85B0.o(.text);
         build/src/fragments/earls_pokemon_academy/fragment44_1F9DB0.o(.text);
         build/src/fragments/earls_pokemon_academy/fragment44_1FD260.o(.text);
+        build/src/fragments/earls_pokemon_academy/fragment44_200630.o(.text);
         build/src/fragments/earls_pokemon_academy/fragment44_201DA0.o(.text);
         build/src/fragments/earls_pokemon_academy/fragment44_2030B0.o(.text);
         build/src/fragments/earls_pokemon_academy/fragment44_204950.o(.text);
@@ -3447,6 +3448,7 @@ SECTIONS
         build/src/fragments/earls_pokemon_academy/fragment44_1F9DB0.o(.data);
         fragments_earls_pokemon_academy_fragment44_1FD260 = .;
         build/src/fragments/earls_pokemon_academy/fragment44_1FD260.o(.data);
+        build/src/fragments/earls_pokemon_academy/fragment44_200630.o(.data);
         fragments_earls_pokemon_academy_fragment44_201DA0 = .;
         build/src/fragments/earls_pokemon_academy/fragment44_201DA0.o(.data);
         fragments_earls_pokemon_academy_fragment44_2030B0 = .;
@@ -3502,6 +3504,7 @@ SECTIONS
         build/src/fragments/earls_pokemon_academy/fragment44_1F9DB0.o(.rodata);
         build/asm/us/data/2174A0.rodata.o(.rodata);
         build/src/fragments/earls_pokemon_academy/fragment44_1FD260.o(.rodata);
+        build/src/fragments/earls_pokemon_academy/fragment44_200630.o(.rodata);
         build/src/fragments/earls_pokemon_academy/fragment44_201DA0.o(.rodata);
         build/asm/us/data/fragments/earls_pokemon_academy/fragment44_rodata_tail.rodata.o(.rodata);
         build/src/fragments/earls_pokemon_academy/fragment44_2030B0.o(.rodata);
@@ -3543,6 +3546,7 @@ SECTIONS
         build/src/fragments/earls_pokemon_academy/fragment44_1F85B0.o(.bss);
         build/src/fragments/earls_pokemon_academy/fragment44_1F9DB0.o(.bss);
         build/src/fragments/earls_pokemon_academy/fragment44_1FD260.o(.bss);
+        build/src/fragments/earls_pokemon_academy/fragment44_200630.o(.bss);
         build/src/fragments/earls_pokemon_academy/fragment44_201DA0.o(.bss);
         build/src/fragments/earls_pokemon_academy/fragment44_2030B0.o(.bss);
         build/src/fragments/earls_pokemon_academy/fragment44_204950.o(.bss);

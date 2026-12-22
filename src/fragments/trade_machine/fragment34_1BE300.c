@@ -632,6 +632,7 @@ void func_88501AE8(void) {
         y = 145;
         e = rowp[col] + 4;
         for (j = 0; j < 5; j++, y += 66) {
+            do {} while (0); // FAKE: block boundary; only the JP registers need it (diff score 553 without it).
             x = xoff - STH(0x56) + 73;
             for (i = 0; i < 6; i++, x += 87) {
                 if (k == rowp[col][0]) {

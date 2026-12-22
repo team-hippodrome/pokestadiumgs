@@ -149,7 +149,7 @@ SECTIONS
         build/src/517E0.o(.text);
         build/src/56F90.o(.text);
         build/src/585D0.o(.text);
-        build/asm/jp/615D0.o(.text);
+        build/src/615D0.o(.text);
         build/src/638E0.o(.text);
         build/src/63CF0.o(.text);
         build/src/641E0.o(.text);
@@ -539,7 +539,7 @@ SECTIONS
         _585D0 = .;
         build/src/585D0.o(.data);
         _615D0 = .;
-        build/asm/jp/615D0.o(.data);
+        build/src/615D0.o(.data);
         _638E0 = .;
         build/src/638E0.o(.data);
         _63CF0 = .;
@@ -728,9 +728,9 @@ SECTIONS
         build/src/56F90.o(.rodata);
         build/asm/jp/data/A6DF0.rodata.o(.rodata);
         build/src/585D0.o(.rodata);
-        build/asm/jp/615D0.o(.rodata);
+        build/src/615D0.o(.rodata);
         build/src/638E0.o(.rodata);
-        build/asm/jp/data/A7450.rodata.o(.rodata);
+        build/asm/jp/data/A7490.rodata.o(.rodata);
         build/src/63CF0.o(.rodata);
         build/src/641E0.o(.rodata);
         build/src/654A0.o(.rodata);
@@ -874,7 +874,7 @@ SECTIONS
         build/src/517E0.o(.bss);
         build/src/56F90.o(.bss);
         build/src/585D0.o(.bss);
-        build/asm/jp/615D0.o(.bss);
+        build/src/615D0.o(.bss);
         build/src/638E0.o(.bss);
         build/src/63CF0.o(.bss);
         build/src/641E0.o(.bss);
@@ -1737,7 +1737,7 @@ SECTIONS
         build/src/fragments/area_select/fragment17_10FFC0.o(.text);
         build/src/fragments/area_select/fragment17_113A60.o(.text);
         build/src/fragments/area_select/fragment17_1154C0.o(.text);
-        build/asm/jp/fragments/area_select/fragment17_1162A0.o(.text);
+        build/src/fragments/area_select/fragment17_1162A0.o(.text);
         build/src/fragments/area_select/fragment17_118870.o(.text);
         build/src/fragments/area_select/fragment17_11A7F0.o(.text);
         build/src/fragments/area_select/fragment17_11B210.o(.text);
@@ -1755,7 +1755,7 @@ SECTIONS
         fragments_area_select_fragment17_1154C0 = .;
         build/src/fragments/area_select/fragment17_1154C0.o(.data);
         fragments_area_select_fragment17_1162A0 = .;
-        build/asm/jp/fragments/area_select/fragment17_1162A0.o(.data);
+        build/src/fragments/area_select/fragment17_1162A0.o(.data);
         fragments_area_select_fragment17_118870 = .;
         build/src/fragments/area_select/fragment17_118870.o(.data);
         fragments_area_select_fragment17_11A7F0 = .;
@@ -1773,8 +1773,7 @@ SECTIONS
         build/src/fragments/area_select/fragment17_10FFC0.o(.rodata);
         build/src/fragments/area_select/fragment17_113A60.o(.rodata);
         build/src/fragments/area_select/fragment17_1154C0.o(.rodata);
-        build/asm/jp/fragments/area_select/fragment17_1162A0.o(.rodata);
-        build/asm/jp/data/fragments/area_select/fragment17_data_11EC80.rodata.o(.rodata);
+        build/src/fragments/area_select/fragment17_1162A0.o(.rodata);
         build/src/fragments/area_select/fragment17_118870.o(.rodata);
         build/src/fragments/area_select/fragment17_11A7F0.o(.rodata);
         build/src/fragments/area_select/fragment17_11B210.o(.rodata);
@@ -1792,7 +1791,7 @@ SECTIONS
         build/src/fragments/area_select/fragment17_10FFC0.o(.bss);
         build/src/fragments/area_select/fragment17_113A60.o(.bss);
         build/src/fragments/area_select/fragment17_1154C0.o(.bss);
-        build/asm/jp/fragments/area_select/fragment17_1162A0.o(.bss);
+        build/src/fragments/area_select/fragment17_1162A0.o(.bss);
         build/src/fragments/area_select/fragment17_118870.o(.bss);
         build/src/fragments/area_select/fragment17_11A7F0.o(.bss);
         build/src/fragments/area_select/fragment17_11B210.o(.bss);
@@ -2921,7 +2920,7 @@ SECTIONS
         fragment34_TEXT_START = .;
         build/asm/jp/data/fragments/trade_machine/fragment34_header.o(.text);
         build/src/fragments/trade_machine/fragment34_1BD630.o(.text);
-        build/asm/jp/fragments/trade_machine/fragment34_1BE300.o(.text);
+        build/src/fragments/trade_machine/fragment34_1BE300.o(.text);
         build/src/fragments/trade_machine/fragment34_1C1BC0.o(.text);
         build/src/fragments/trade_machine/fragment34_1C3FA0.o(.text);
         build/src/fragments/trade_machine/fragment34_1C5AA0.o(.text);
@@ -2933,7 +2932,7 @@ SECTIONS
         fragments_trade_machine_fragment34_1BD630 = .;
         build/src/fragments/trade_machine/fragment34_1BD630.o(.data);
         fragments_trade_machine_fragment34_1BE300 = .;
-        build/asm/jp/fragments/trade_machine/fragment34_1BE300.o(.data);
+        build/src/fragments/trade_machine/fragment34_1BE300.o(.data);
         fragments_trade_machine_fragment34_1C1BC0 = .;
         build/src/fragments/trade_machine/fragment34_1C1BC0.o(.data);
         fragments_trade_machine_fragment34_data_1CB450_data = .;
@@ -2951,8 +2950,7 @@ SECTIONS
         fragment34_RODATA_START = .;
         build/asm/jp/data/fragments/trade_machine/fragment34_header.o(.rodata);
         build/src/fragments/trade_machine/fragment34_1BD630.o(.rodata);
-        build/asm/jp/fragments/trade_machine/fragment34_1BE300.o(.rodata);
-        build/asm/jp/data/fragments/trade_machine/fragment34_data_1CB820.rodata.o(.rodata);
+        build/src/fragments/trade_machine/fragment34_1BE300.o(.rodata);
         build/src/fragments/trade_machine/fragment34_1C1BC0.o(.rodata);
         build/src/fragments/trade_machine/fragment34_1C3FA0.o(.rodata);
         build/src/fragments/trade_machine/fragment34_1C5AA0.o(.rodata);
@@ -2967,7 +2965,7 @@ SECTIONS
         fragment34_BSS_START = .;
         build/asm/jp/data/fragments/trade_machine/fragment34_header.o(.bss);
         build/src/fragments/trade_machine/fragment34_1BD630.o(.bss);
-        build/asm/jp/fragments/trade_machine/fragment34_1BE300.o(.bss);
+        build/src/fragments/trade_machine/fragment34_1BE300.o(.bss);
         build/src/fragments/trade_machine/fragment34_1C1BC0.o(.bss);
         build/src/fragments/trade_machine/fragment34_1C3FA0.o(.bss);
         build/src/fragments/trade_machine/fragment34_1C5AA0.o(.bss);
@@ -3215,7 +3213,7 @@ SECTIONS
         FILL(0x00000000);
         fragment40_TEXT_START = .;
         build/asm/jp/data/fragments/mystery_gift/fragment40_header.o(.text);
-        build/asm/jp/fragments/mystery_gift/fragment40_1DC1F0.o(.text);
+        build/src/fragments/mystery_gift/fragment40_1DC1F0.o(.text);
         build/src/fragments/mystery_gift/fragment40_1E0550.o(.text);
         fragment40_TEXT_END = .;
         fragment40_TEXT_SIZE = ABSOLUTE(fragment40_TEXT_END - fragment40_TEXT_START);
@@ -3223,7 +3221,7 @@ SECTIONS
         fragments_mystery_gift_fragment40_header = .;
         build/asm/jp/data/fragments/mystery_gift/fragment40_header.o(.data);
         fragments_mystery_gift_fragment40_1DC1F0 = .;
-        build/asm/jp/fragments/mystery_gift/fragment40_1DC1F0.o(.data);
+        build/src/fragments/mystery_gift/fragment40_1DC1F0.o(.data);
         fragments_mystery_gift_fragment40_1E0550 = .;
         build/src/fragments/mystery_gift/fragment40_1E0550.o(.data);
         fragments_mystery_gift_fragment40_data_1E2540_data = .;
@@ -3232,8 +3230,9 @@ SECTIONS
         fragment40_DATA_SIZE = ABSOLUTE(fragment40_DATA_END - fragment40_DATA_START);
         fragment40_RODATA_START = .;
         build/asm/jp/data/fragments/mystery_gift/fragment40_header.o(.rodata);
-        build/asm/jp/fragments/mystery_gift/fragment40_1DC1F0.o(.rodata);
+        build/src/fragments/mystery_gift/fragment40_1DC1F0.o(.rodata);
         build/src/fragments/mystery_gift/fragment40_1E0550.o(.rodata);
+        build/asm/jp/data/fragments/mystery_gift/fragment40_data_1E2BC0.rodata.o(.rodata);
         fragment40_RODATA_END = .;
         fragment40_RODATA_SIZE = ABSOLUTE(fragment40_RODATA_END - fragment40_RODATA_START);
     }
@@ -3243,7 +3242,7 @@ SECTIONS
         FILL(0x00000000);
         fragment40_BSS_START = .;
         build/asm/jp/data/fragments/mystery_gift/fragment40_header.o(.bss);
-        build/asm/jp/fragments/mystery_gift/fragment40_1DC1F0.o(.bss);
+        build/src/fragments/mystery_gift/fragment40_1DC1F0.o(.bss);
         build/src/fragments/mystery_gift/fragment40_1E0550.o(.bss);
         fragment40_BSS_END = .;
         fragment40_BSS_SIZE = ABSOLUTE(fragment40_BSS_END - fragment40_BSS_START);
@@ -3401,7 +3400,8 @@ SECTIONS
         build/src/fragments/earls_pokemon_academy/fragment44_1F7DD0.o(.text);
         build/src/fragments/earls_pokemon_academy/fragment44_1F85B0.o(.text);
         build/src/fragments/earls_pokemon_academy/fragment44_1F9DB0.o(.text);
-        build/asm/jp/fragments/earls_pokemon_academy/fragment44_1FD260.o(.text);
+        build/src/fragments/earls_pokemon_academy/fragment44_1FD260.o(.text);
+        build/src/fragments/earls_pokemon_academy/fragment44_200630.o(.text);
         build/src/fragments/earls_pokemon_academy/fragment44_201DA0.o(.text);
         build/src/fragments/earls_pokemon_academy/fragment44_2030B0.o(.text);
         build/src/fragments/earls_pokemon_academy/fragment44_204950.o(.text);
@@ -3447,7 +3447,9 @@ SECTIONS
         fragments_earls_pokemon_academy_fragment44_1F9DB0 = .;
         build/src/fragments/earls_pokemon_academy/fragment44_1F9DB0.o(.data);
         fragments_earls_pokemon_academy_fragment44_1FD260 = .;
-        build/asm/jp/fragments/earls_pokemon_academy/fragment44_1FD260.o(.data);
+        build/src/fragments/earls_pokemon_academy/fragment44_1FD260.o(.data);
+        fragments_earls_pokemon_academy_fragment44_200630 = .;
+        build/src/fragments/earls_pokemon_academy/fragment44_200630.o(.data);
         fragments_earls_pokemon_academy_fragment44_201DA0 = .;
         build/src/fragments/earls_pokemon_academy/fragment44_201DA0.o(.data);
         fragments_earls_pokemon_academy_fragment44_2030B0 = .;
@@ -3499,9 +3501,11 @@ SECTIONS
         build/src/fragments/earls_pokemon_academy/fragment44_1F7DD0.o(.rodata);
         build/src/fragments/earls_pokemon_academy/fragment44_1F85B0.o(.rodata);
         build/src/fragments/earls_pokemon_academy/fragment44_1F9DB0.o(.rodata);
-        build/asm/jp/fragments/earls_pokemon_academy/fragment44_1FD260.o(.rodata);
-        build/src/fragments/earls_pokemon_academy/fragment44_201DA0.o(.rodata);
         build/asm/jp/data/fragments/earls_pokemon_academy/fragment44_data_217B10.rodata.o(.rodata);
+        build/src/fragments/earls_pokemon_academy/fragment44_1FD260.o(.rodata);
+        build/src/fragments/earls_pokemon_academy/fragment44_200630.o(.rodata);
+        build/src/fragments/earls_pokemon_academy/fragment44_201DA0.o(.rodata);
+        build/asm/jp/data/fragments/earls_pokemon_academy/fragment44_data_217F90.rodata.o(.rodata);
         build/src/fragments/earls_pokemon_academy/fragment44_2030B0.o(.rodata);
         build/src/fragments/earls_pokemon_academy/fragment44_204950.o(.rodata);
         build/asm/jp/data/fragments/earls_pokemon_academy/fragment44_data_218140.rodata.o(.rodata);
@@ -3540,7 +3544,8 @@ SECTIONS
         build/src/fragments/earls_pokemon_academy/fragment44_1F7DD0.o(.bss);
         build/src/fragments/earls_pokemon_academy/fragment44_1F85B0.o(.bss);
         build/src/fragments/earls_pokemon_academy/fragment44_1F9DB0.o(.bss);
-        build/asm/jp/fragments/earls_pokemon_academy/fragment44_1FD260.o(.bss);
+        build/src/fragments/earls_pokemon_academy/fragment44_1FD260.o(.bss);
+        build/src/fragments/earls_pokemon_academy/fragment44_200630.o(.bss);
         build/src/fragments/earls_pokemon_academy/fragment44_201DA0.o(.bss);
         build/src/fragments/earls_pokemon_academy/fragment44_2030B0.o(.bss);
         build/src/fragments/earls_pokemon_academy/fragment44_204950.o(.bss);
@@ -3572,7 +3577,7 @@ SECTIONS
         FILL(0x00000000);
         fragment45_TEXT_START = .;
         build/asm/jp/data/fragments/pokemon_quiz/fragment45_header.o(.text);
-        build/asm/jp/fragments/pokemon_quiz/fragment45_2251A0.o(.text);
+        build/src/fragments/pokemon_quiz/fragment45_2251A0.o(.text);
         build/src/fragments/pokemon_quiz/fragment45_22AB80.o(.text);
         build/src/fragments/pokemon_quiz/fragment45_22D220.o(.text);
         build/src/fragments/pokemon_quiz/fragment45_22FAD0.o(.text);
@@ -3584,7 +3589,7 @@ SECTIONS
         fragments_pokemon_quiz_fragment45_header = .;
         build/asm/jp/data/fragments/pokemon_quiz/fragment45_header.o(.data);
         fragments_pokemon_quiz_fragment45_2251A0 = .;
-        build/asm/jp/fragments/pokemon_quiz/fragment45_2251A0.o(.data);
+        build/src/fragments/pokemon_quiz/fragment45_2251A0.o(.data);
         fragments_pokemon_quiz_fragment45_22AB80 = .;
         build/src/fragments/pokemon_quiz/fragment45_22AB80.o(.data);
         fragments_pokemon_quiz_fragment45_22D220 = .;
@@ -3601,7 +3606,7 @@ SECTIONS
         fragment45_DATA_SIZE = ABSOLUTE(fragment45_DATA_END - fragment45_DATA_START);
         fragment45_RODATA_START = .;
         build/asm/jp/data/fragments/pokemon_quiz/fragment45_header.o(.rodata);
-        build/asm/jp/fragments/pokemon_quiz/fragment45_2251A0.o(.rodata);
+        build/src/fragments/pokemon_quiz/fragment45_2251A0.o(.rodata);
         build/src/fragments/pokemon_quiz/fragment45_22AB80.o(.rodata);
         build/src/fragments/pokemon_quiz/fragment45_22D220.o(.rodata);
         build/src/fragments/pokemon_quiz/fragment45_22FAD0.o(.rodata);
@@ -3617,7 +3622,7 @@ SECTIONS
         FILL(0x00000000);
         fragment45_BSS_START = .;
         build/asm/jp/data/fragments/pokemon_quiz/fragment45_header.o(.bss);
-        build/asm/jp/fragments/pokemon_quiz/fragment45_2251A0.o(.bss);
+        build/src/fragments/pokemon_quiz/fragment45_2251A0.o(.bss);
         build/src/fragments/pokemon_quiz/fragment45_22AB80.o(.bss);
         build/src/fragments/pokemon_quiz/fragment45_22D220.o(.bss);
         build/src/fragments/pokemon_quiz/fragment45_22FAD0.o(.bss);
@@ -5003,21 +5008,22 @@ SECTIONS
         FILL(0x00000000);
         fragment69_TEXT_START = .;
         build/asm/jp/data/fragments/debug_model_viewer/fragment69_header.o(.text);
-        build/asm/jp/fragments/debug_model_viewer/fragment69_code.o(.text);
+        build/src/fragments/debug_model_viewer/fragment69_code.o(.text);
         fragment69_TEXT_END = .;
         fragment69_TEXT_SIZE = ABSOLUTE(fragment69_TEXT_END - fragment69_TEXT_START);
         fragment69_DATA_START = .;
         fragments_debug_model_viewer_fragment69_header = .;
         build/asm/jp/data/fragments/debug_model_viewer/fragment69_header.o(.data);
         fragments_debug_model_viewer_fragment69_code = .;
-        build/asm/jp/fragments/debug_model_viewer/fragment69_code.o(.data);
-        fragments_debug_model_viewer_fragment69_data_35B210_data = .;
-        build/asm/jp/data/fragments/debug_model_viewer/fragment69_data_35B210.data.o(.data);
+        build/src/fragments/debug_model_viewer/fragment69_code.o(.data);
+        fragments_debug_model_viewer_fragment69_data_35B370_data = .;
+        build/asm/jp/data/fragments/debug_model_viewer/fragment69_data_35B370.data.o(.data);
         fragment69_DATA_END = .;
         fragment69_DATA_SIZE = ABSOLUTE(fragment69_DATA_END - fragment69_DATA_START);
         fragment69_RODATA_START = .;
         build/asm/jp/data/fragments/debug_model_viewer/fragment69_header.o(.rodata);
-        build/asm/jp/fragments/debug_model_viewer/fragment69_code.o(.rodata);
+        build/src/fragments/debug_model_viewer/fragment69_code.o(.rodata);
+        build/asm/jp/data/fragments/debug_model_viewer/fragment69_data_35B7A0.rodata.o(.rodata);
         fragment69_RODATA_END = .;
         fragment69_RODATA_SIZE = ABSOLUTE(fragment69_RODATA_END - fragment69_RODATA_START);
     }
@@ -5027,7 +5033,7 @@ SECTIONS
         FILL(0x00000000);
         fragment69_BSS_START = .;
         build/asm/jp/data/fragments/debug_model_viewer/fragment69_header.o(.bss);
-        build/asm/jp/fragments/debug_model_viewer/fragment69_code.o(.bss);
+        build/src/fragments/debug_model_viewer/fragment69_code.o(.bss);
         fragment69_BSS_END = .;
         fragment69_BSS_SIZE = ABSOLUTE(fragment69_BSS_END - fragment69_BSS_START);
     }
@@ -5442,6 +5448,7 @@ SECTIONS
         build/asm/jp/fragments/battle_engine/fragment79_3ADCA0.o(.text);
         build/src/fragments/battle_engine/fragment79_3B7DB0.o(.text);
         build/asm/jp/fragments/battle_engine/fragment79_3B7EA0.o(.text);
+        build/asm/jp/fragments/battle_engine/fragment79_3B9B80.o(.text);
         build/asm/jp/fragments/battle_engine/fragment79_3BC290.o(.text);
         build/asm/jp/fragments/battle_engine/fragment79_3BE6B0.o(.text);
         build/src/fragments/battle_engine/fragment79_3BEAF0.o(.text);
@@ -5516,6 +5523,8 @@ SECTIONS
         build/src/fragments/battle_engine/fragment79_3B7DB0.o(.data);
         fragments_battle_engine_fragment79_3B7EA0 = .;
         build/asm/jp/fragments/battle_engine/fragment79_3B7EA0.o(.data);
+        fragments_battle_engine_fragment79_3B9B80 = .;
+        build/asm/jp/fragments/battle_engine/fragment79_3B9B80.o(.data);
         fragments_battle_engine_fragment79_3BC290 = .;
         build/asm/jp/fragments/battle_engine/fragment79_3BC290.o(.data);
         fragments_battle_engine_fragment79_3BE6B0 = .;
@@ -5590,6 +5599,7 @@ SECTIONS
         build/asm/jp/fragments/battle_engine/fragment79_3ADCA0.o(.rodata);
         build/src/fragments/battle_engine/fragment79_3B7DB0.o(.rodata);
         build/asm/jp/fragments/battle_engine/fragment79_3B7EA0.o(.rodata);
+        build/asm/jp/fragments/battle_engine/fragment79_3B9B80.o(.rodata);
         build/asm/jp/fragments/battle_engine/fragment79_3BC290.o(.rodata);
         build/asm/jp/fragments/battle_engine/fragment79_3BE6B0.o(.rodata);
         build/asm/jp/data/fragments/battle_engine/fragment79_data_3F85F0.rodata.o(.rodata);
@@ -5648,6 +5658,7 @@ SECTIONS
         build/asm/jp/fragments/battle_engine/fragment79_3ADCA0.o(.bss);
         build/src/fragments/battle_engine/fragment79_3B7DB0.o(.bss);
         build/asm/jp/fragments/battle_engine/fragment79_3B7EA0.o(.bss);
+        build/asm/jp/fragments/battle_engine/fragment79_3B9B80.o(.bss);
         build/asm/jp/fragments/battle_engine/fragment79_3BC290.o(.bss);
         build/asm/jp/fragments/battle_engine/fragment79_3BE6B0.o(.bss);
         build/src/fragments/battle_engine/fragment79_3BEAF0.o(.bss);

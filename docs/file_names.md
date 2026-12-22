@@ -1,6 +1,6 @@
 # Proposed file names
 
-A proposal, not a record of decisions: no file has been renamed. It covers all 489 `.c` files under `src/`; text and code were read at
+A proposal, not a record of decisions: no file has been renamed. It covers all 490 `.c` files under `src/`; text and code were read at
 `ff37094`. Delete a row once its file is renamed or the proposal is rejected, and delete this page when it is empty.
 
 - New names use the Stadium 1 decomp's style: snake case, prefixed with the directory inside `src/fragments/`. The
@@ -331,7 +331,8 @@ A proposal, not a record of decisions: no file has been renamed. It covers all 4
 | `fragment44_1F7DD0.c` | `earls_pokemon_academy_pokemon_list.c` | high | Page 9: list for the chosen name range or type |
 | `fragment44_1F85B0.c` | `earls_pokemon_academy_pokemon_details.c` | high | Page 10: height, weight, stats, matchups |
 | `fragment44_1F9DB0.c` | `earls_pokemon_academy_pokemon_moves.c` | high | Page 11: level, TM/HM and Egg moves |
-| `fragment44_1FD260.c` | `earls_pokemon_academy_evolution_and_move_menus.c` | high | Page 12 evolution (`ogSetPage_PM_SINKA`), 13 move menu, 14 move list; better split |
+| `fragment44_1FD260.c` | `earls_pokemon_academy_evolution_and_move_menu.c` | high | Page 12 evolution (`ogSetPage_PM_SINKA`) and page 13 move menu; better split |
+| `fragment44_200630.c` | `earls_pokemon_academy_move_list.c` | medium | Page 14: move list for the chosen type or category |
 | `fragment44_201DA0.c` | `earls_pokemon_academy_move_details.c` | medium | Page 15: move name and how each Pokémon learns it |
 | `fragment44_2030B0.c` | `earls_pokemon_academy_type_chart.c` | high | Page 16: matchup grid |
 | `fragment44_204950.c` | `earls_pokemon_academy_type_lists.c` | high | Pages 17-18: Pokémon and moves of a type |
