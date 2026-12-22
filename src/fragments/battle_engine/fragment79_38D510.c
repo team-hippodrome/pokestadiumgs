@@ -211,58 +211,58 @@ u8 func_8411E244(void *arg0, s32 arg1) {
     case 277:
     case 278:
     case 279:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x45];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x45];
     case 280:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x40];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x40];
     case 274:
     case 290:
     case 292:
     case 298:
     case 299:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x4A];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x4A];
     case 252:
     case 253:
     case 272:
     case 273:
-        return (((ActivePokemon *)arg0)->unk_67C)[4];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[4];
     case 254:
-        return (((ActivePokemon *)arg0)->unk_67C)[9];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[9];
     case 271:
     case 296:
-        return (((ActivePokemon *)arg0)->unk_67C)[0xE];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0xE];
     case 255:
-        return (((ActivePokemon *)arg0)->unk_2D4)[0x13DA];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x13DA];
     case 281:
-        return (((ActivePokemon *)arg0)->unk_2D4)[0x13C7];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x13C7];
     case 282:
     case 283:
     case 294:
-        return (((ActivePokemon *)arg0)->unk_2D4)[0x13C6];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x13C6];
     case 256:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x13];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x13];
     case 257:
     case 258:
     case 259:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x18];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x18];
     case 260:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x1D];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x1D];
     case 261:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x22];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x22];
     case 264:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x27];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x27];
     case 265:
     case 266:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x2C];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x2C];
     case 267:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x31];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x31];
     case 268:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x36];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x36];
     case 269:
     case 270:
     case 295:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x3B];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x3B];
     case 291:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x4F];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x4F];
     default:
         return 0;
     }
@@ -274,58 +274,58 @@ u8 func_8411E358(void *arg0, s32 arg1) {
     case 277:
     case 278:
     case 279:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x44];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x44];
     case 280:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x3F];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x3F];
     case 274:
     case 290:
     case 292:
     case 298:
     case 299:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x49];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x49];
     case 252:
     case 253:
     case 272:
     case 273:
-        return (((ActivePokemon *)arg0)->unk_67C)[3];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[3];
     case 254:
-        return (((ActivePokemon *)arg0)->unk_67C)[8];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[8];
     case 271:
     case 296:
-        return (((ActivePokemon *)arg0)->unk_67C)[0xD];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0xD];
     case 255:
-        return (((ActivePokemon *)arg0)->unk_2D4)[0x67B];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x67B];
     case 281:
-        return (((ActivePokemon *)arg0)->unk_2D4)[0x13D7];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x13D7];
     case 282:
     case 283:
     case 294:
-        return (((ActivePokemon *)arg0)->unk_2D4)[0x13D3];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x13D3];
     case 256:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x12];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x12];
     case 257:
     case 258:
     case 259:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x17];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x17];
     case 260:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x1C];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x1C];
     case 261:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x21];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x21];
     case 264:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x26];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x26];
     case 265:
     case 266:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x2B];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x2B];
     case 267:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x30];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x30];
     case 268:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x35];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x35];
     case 269:
     case 270:
     case 295:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x3A];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x3A];
     case 291:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x4E];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x4E];
     default:
         return 0;
     }
@@ -337,58 +337,58 @@ u8 func_8411E46C(void *arg0, s32 arg1) {
     case 277:
     case 278:
     case 279:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x41];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x41];
     case 280:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x3C];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x3C];
     case 274:
     case 290:
     case 292:
     case 298:
     case 299:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x46];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x46];
     case 252:
     case 253:
     case 272:
     case 273:
-        return (((ActivePokemon *)arg0)->unk_67C)[0];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0];
     case 254:
-        return (((ActivePokemon *)arg0)->unk_67C)[5];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[5];
     case 271:
     case 296:
-        return (((ActivePokemon *)arg0)->unk_67C)[0xA];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0xA];
     case 255:
-        return (((ActivePokemon *)arg0)->unk_2D4)[0x678];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x678];
     case 281:
-        return (((ActivePokemon *)arg0)->unk_2D4)[0x13D4];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x13D4];
     case 282:
     case 283:
     case 294:
-        return (((ActivePokemon *)arg0)->unk_2D4)[0x13D0];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x13D0];
     case 256:
-        return (((ActivePokemon *)arg0)->unk_67C)[0xF];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0xF];
     case 257:
     case 258:
     case 259:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x14];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x14];
     case 260:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x19];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x19];
     case 261:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x1E];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x1E];
     case 264:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x23];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x23];
     case 265:
     case 266:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x28];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x28];
     case 267:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x2D];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x2D];
     case 268:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x32];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x32];
     case 269:
     case 270:
     case 295:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x37];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x37];
     case 291:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x4B];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x4B];
     default:
         return 0;
     }
@@ -402,87 +402,87 @@ u8 func_8411E580(void *arg0, s32 arg1) {
     case 277:
     case 278:
     case 279:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x42];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x42];
     case 280:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x3D];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x3D];
     case 274:
     case 290:
     case 292:
     case 298:
     case 299:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x47];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x47];
     case 252:
     case 253:
     case 272:
     case 273:
-        return (((ActivePokemon *)arg0)->unk_67C)[1];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[1];
     case 254:
-        return (((ActivePokemon *)arg0)->unk_67C)[6];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[6];
     case 271:
     case 296:
         if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_02 & BATTLE_SNAPSHOT_SIDE_FLAG_FLYING) {
             if (((ActivePokemon *)arg0)->displayObject.modelId == 163) {
-                return (u32)(((ActivePokemon *)arg0)->unk_67C)[0xB] + 35.0f;
+                return (u32)((u8 *)((ActivePokemon *)arg0)->unk_67C)[0xB] + 35.0f;
             } else if (((ActivePokemon *)arg0)->displayObject.modelId == 84) {
-                return (u32)(((ActivePokemon *)arg0)->unk_67C)[0xB] + 45.0f;
+                return (u32)((u8 *)((ActivePokemon *)arg0)->unk_67C)[0xB] + 45.0f;
             } else if (((ActivePokemon *)arg0)->displayObject.modelId == 85) {
-                return (u32)(((ActivePokemon *)arg0)->unk_67C)[0xB] + 40.0f;
+                return (u32)((u8 *)((ActivePokemon *)arg0)->unk_67C)[0xB] + 40.0f;
             } else {
-                return (((ActivePokemon *)arg0)->unk_67C)[0xB];
+                return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0xB];
             }
         }
-        return (((ActivePokemon *)arg0)->unk_67C)[0xB];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0xB];
     case 255:
-        return (((ActivePokemon *)arg0)->unk_2D4)[0x679];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x679];
     case 281:
-        return (((ActivePokemon *)arg0)->unk_2D4)[0x13D5];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x13D5];
     case 282:
     case 283:
     case 294:
-        return (((ActivePokemon *)arg0)->unk_2D4)[0x13D1];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x13D1];
     case 256:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x10];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x10];
     case 257:
     case 258:
     case 259:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x15];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x15];
     case 260:
         if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_02 & BATTLE_SNAPSHOT_SIDE_FLAG_FLYING) {
             if (((ActivePokemon *)arg0)->displayObject.modelId == 163) {
-                return (u32)(((ActivePokemon *)arg0)->unk_67C)[0x1A] + 30.0f;
+                return (u32)((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x1A] + 30.0f;
             } else if (((ActivePokemon *)arg0)->displayObject.modelId == 84) {
-                return (u32)(((ActivePokemon *)arg0)->unk_67C)[0x1A] + 45.0f;
+                return (u32)((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x1A] + 45.0f;
             } else if (((ActivePokemon *)arg0)->displayObject.modelId == 85) {
-                return (u32)(((ActivePokemon *)arg0)->unk_67C)[0x1A] + 40.0f;
+                return (u32)((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x1A] + 40.0f;
             } else {
-                return (((ActivePokemon *)arg0)->unk_67C)[0x1A];
+                return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x1A];
             }
         }
-        return (((ActivePokemon *)arg0)->unk_67C)[0x1A];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x1A];
     case 261:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x1F];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x1F];
     case 264:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x24];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x24];
     case 265:
     case 266:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x29];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x29];
     case 267:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x2E];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x2E];
     case 268:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x33];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x33];
     case 269:
     case 270:
     case 295:
         if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_02 & BATTLE_SNAPSHOT_SIDE_FLAG_FLYING) {
             if (((ActivePokemon *)arg0)->displayObject.modelId == 163) {
-                return (u32)(((ActivePokemon *)arg0)->unk_67C)[0x38] + 35.0f;
+                return (u32)((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x38] + 35.0f;
             } else {
-                return (((ActivePokemon *)arg0)->unk_67C)[0xB];
+                return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0xB];
             }
         }
-        return (((ActivePokemon *)arg0)->unk_67C)[0x38];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x38];
     case 291:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x4C];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x4C];
     default:
         return 0;
     }
@@ -494,58 +494,58 @@ u8 func_8411ED40(void *arg0, s32 arg1) {
     case 277:
     case 278:
     case 279:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x43];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x43];
     case 280:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x3E];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x3E];
     case 274:
     case 290:
     case 292:
     case 298:
     case 299:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x48];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x48];
     case 252:
     case 253:
     case 272:
     case 273:
-        return (((ActivePokemon *)arg0)->unk_67C)[2];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[2];
     case 271:
     case 296:
-        return (((ActivePokemon *)arg0)->unk_67C)[0xC];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0xC];
     case 254:
-        return (((ActivePokemon *)arg0)->unk_67C)[7];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[7];
     case 255:
-        return (((ActivePokemon *)arg0)->unk_2D4)[0x67A];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x67A];
     case 281:
-        return (((ActivePokemon *)arg0)->unk_2D4)[0x13D6];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x13D6];
     case 282:
     case 283:
     case 294:
-        return (((ActivePokemon *)arg0)->unk_2D4)[0x13D2];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x13D2];
     case 256:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x11];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x11];
     case 257:
     case 258:
     case 259:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x16];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x16];
     case 260:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x1B];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x1B];
     case 261:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x20];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x20];
     case 264:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x25];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x25];
     case 265:
     case 266:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x2A];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x2A];
     case 267:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x2F];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x2F];
     case 268:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x34];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x34];
     case 269:
     case 270:
     case 295:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x39];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x39];
     case 291:
-        return (((ActivePokemon *)arg0)->unk_67C)[0x4D];
+        return ((u8 *)((ActivePokemon *)arg0)->unk_67C)[0x4D];
     default:
         return 0;
     }

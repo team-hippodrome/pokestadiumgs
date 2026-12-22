@@ -78,7 +78,7 @@ typedef struct BattleCameraPreset {
 
 typedef struct {
     s32 context;
-    void (*update)(u8 *, s32);
+    void (*update)(S1_unk_D_86002F34_00C *, s32);
 } BattleCameraStage;
 
 typedef struct {
@@ -2587,20 +2587,64 @@ typedef struct PokemonAfterimage {
     /* 0x16E */ u8 unk_16E[2];
 } PokemonAfterimage; // size = 0x170
 
+typedef struct ActivePokemon ActivePokemon;
+
+/* Animation cue record. Each side has 280 of them in D_84191210, indexed by moveId - 1 and then by
+   fixed cues such as 254 (size = 0x14). */
+typedef struct unk_D_84191210 {
+    /* 0x00 */ u8 unk_00; // resource animation index, passed to func_84111D64
+    /* 0x01 */ s8 unk_01; // passed to func_84111E50
+    /* 0x02 */ u8 unk_02;
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ u8 unk_04[0x3];
+    /* 0x07 */ u8 unk_07;
+    /* 0x08 */ u8 unk_08;
+    /* 0x09 */ u8 unk_09;
+    /* 0x0A */ u8 unk_0A;
+    /* 0x0B */ u8 unk_0B[0x4];
+    /* 0x0F */ u8 unk_0F;
+    /* 0x10 */ u8 unk_10;
+    /* 0x11 */ u8 unk_11;
+    /* 0x12 */ u8 unk_12;
+    /* 0x13 */ u8 unk_13;
+} unk_D_84191210; // size = 0x14
+
+/* Per-side species record copied from ROM into D_84193DF8 by func_84113014 (size = 0x20). */
+typedef struct unk_D_84193DF8 {
+    /* 0x00 */ f32 unk_00;
+    /* 0x04 */ f32 unk_04;
+    /* 0x08 */ f32 unk_08;
+    /* 0x0C */ f32 unk_0C;
+    /* 0x10 */ s16 unk_10;
+    /* 0x12 */ s16 unk_12;
+    /* 0x14 */ u8 unk_14[0xC];
+} unk_D_84193DF8; // size = 0x20
+
+/* Entry of the 16-entry per-side species record copied from ROM into D_84193ED8 by func_84113014
+   (record size = 0x50). */
+typedef struct unk_D_84193ED8 {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ u8 unk_02;
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ u8 unk_04;
+} unk_D_84193ED8; // size = 0x05
+
 /* Per-side 3D battle scene actor allocated via main_pool_alloc(0x7F8) into
    D_84191200[0..1] (D_84191208 = side 0, D_8419120C = side 1, D_84190194 = active
    effect owner). Holds the Pokémon model, afterimages, Poké Ball display object, and
    motion/animation state; battle mechanics live in BattleTeam/BattleMonRuntime. */
-typedef struct ActivePokemon {
+struct ActivePokemon {
     /* 0x000 */ S1_unk_D_86002F58_004_000 displayObject;
     /* 0x168 */ S1_unk_D_86002F58_004_000 unk_168;
     /* 0x2D0 */ u8 unk_2D0[0x4];
-    /* 0x2D4 */ u8 *unk_2D4;
+    /* 0x2D4 */ unk_D_84191210 *unk_2D4;
     /* 0x2D8 */ PokemonAfterimage afterimages[2];
     /* 0x5B8 */ u8 unk_5B8[0x4];
     /* 0x5BC */ s32 unk_5BC;
     /* 0x5C0 */ s32 unk_5C0;
-    /* 0x5C4 */ u8 unk_5C4[0x20];
+    /* 0x5C4 */ u8 unk_5C4[0x4];
+    /* 0x5C8 */ void (*unk_5C8[7])(ActivePokemon *); // run in order by BattleAnim_RunObjectCallbacks
     /* 0x5E4 */ Vec3f unk_5E4;
     /* 0x5F0 */ Vec3f unk_5F0;
     /* 0x5FC */ s16 unk_5FC;
@@ -2655,8 +2699,8 @@ typedef struct ActivePokemon {
     /* 0x66C */ s32 unk_66C;
     /* 0x670 */ s32 unk_670;
     /* 0x674 */ s32 unk_674;
-    /* 0x678 */ u8 *unk_678;
-    /* 0x67C */ u8 *unk_67C;
+    /* 0x678 */ unk_D_84193DF8 *unk_678;
+    /* 0x67C */ unk_D_84193ED8 *unk_67C;
     /* 0x680 */ S1_unk_D_86002F58_004_000 pokeBall;
     /* 0x7E8 */ s16 unk_7E8;
     /* 0x7EA */ s16 unk_7EA;
@@ -2665,11 +2709,33 @@ typedef struct ActivePokemon {
     /* 0x7F4 */ u16 unk_7F4;
     /* 0x7F6 */ s8 unk_7F6;
     /* 0x7F7 */ u8 unk_7F7;
-} ActivePokemon; // size = 0x7F8
+}; // size = 0x7F8
 
 extern ActivePokemon *D_84190194;
 extern ActivePokemon *D_84191208;
 extern ActivePokemon *D_8419120C;
+
+/* Battle scene state allocated via main_pool_alloc(0x94) into D_84193FA0. */
+typedef struct unk_D_84193FA0 {
+    /* 0x00 */ u8 unk_00[0x34];
+    /* 0x34 */ u8 unk_34;
+    /* 0x35 */ u8 unk_35[0xC];
+    /* 0x41 */ u8 unk_41;
+    /* 0x42 */ u8 unk_42[0x32];
+    /* 0x74 */ s16 unk_74;
+    /* 0x76 */ s16 unk_76;
+    /* 0x78 */ u8 unk_78[0x4];
+    /* 0x7C */ s8 unk_7C;
+    /* 0x7D */ u8 unk_7D[0x3];
+    /* 0x80 */ s16 unk_80;
+    /* 0x82 */ s16 unk_82;
+    /* 0x84 */ u8 unk_84[0x2];
+    /* 0x86 */ s16 unk_86;
+    /* 0x88 */ s16 unk_88;
+    /* 0x8A */ u8 unk_8A[0x6];
+    /* 0x90 */ s16 unk_90;
+    /* 0x92 */ u8 unk_92[0x2];
+} unk_D_84193FA0; // size = 0x94
 
 /* Per-side 32x32 portrait thumbnail renderer state allocated via main_pool_alloc(0x19C)
    into D_84193F80[0..1] / D_84193F88 / D_84193F8C (//@src/fragments/battle_engine/fragment79_38EBD0.c). */

@@ -397,17 +397,17 @@ void func_841122D4(u8 *arg0) {
         func_84112158(arg0, 0x105);
     } else {
         ((ActivePokemon *)arg0)->unk_7F4 |= 1;
-        func_84111E50(arg0, *(u8 *)(((ActivePokemon *)arg0)->unk_2D4 + 0x1465));
+        func_84111E50(arg0, *(u8 *)((u8 *)((ActivePokemon *)arg0)->unk_2D4 + 0x1465));
     }
 }
 
 /* mkdraft:func_84112324 begin */
 void func_84112324(u8 *arg0) {
     if (func_84111C8C(arg0) != 0) {
-        func_84111D64(arg0, *(u8 *)(((ActivePokemon *)arg0)->unk_2D4 + 0x1464));
+        func_84111D64(arg0, *(u8 *)((u8 *)((ActivePokemon *)arg0)->unk_2D4 + 0x1464));
         if (((ActivePokemon *)arg0)->displayObject.modelId == 0x6E) {
-            func_84111E50(arg0, *(s8 *)(((ActivePokemon *)arg0)->unk_2D4 + 0x1465));
-            if (*(s8 *)(((ActivePokemon *)arg0)->unk_2D4 + 0x1465) >= 0) {
+            func_84111E50(arg0, *(s8 *)((u8 *)((ActivePokemon *)arg0)->unk_2D4 + 0x1465));
+            if (*(s8 *)((u8 *)((ActivePokemon *)arg0)->unk_2D4 + 0x1465) >= 0) {
                 func_84111E80(arg0, *(u16 *)(*(u8 **)(arg0 + 0x58) + 0xA) - 1);
             }
         }
@@ -416,9 +416,9 @@ void func_84112324(u8 *arg0) {
         }
     } else {
         ((ActivePokemon *)arg0)->unk_7F4 |= 1;
-        func_84111D64(arg0, *(u8 *)(((ActivePokemon *)arg0)->unk_2D4 + 0x1464));
-        func_84111E50(arg0, *(s8 *)(((ActivePokemon *)arg0)->unk_2D4 + 0x1465));
-        if (*(s8 *)(((ActivePokemon *)arg0)->unk_2D4 + 0x1465) >= 0) {
+        func_84111D64(arg0, *(u8 *)((u8 *)((ActivePokemon *)arg0)->unk_2D4 + 0x1464));
+        func_84111E50(arg0, *(s8 *)((u8 *)((ActivePokemon *)arg0)->unk_2D4 + 0x1465));
+        if (*(s8 *)((u8 *)((ActivePokemon *)arg0)->unk_2D4 + 0x1465) >= 0) {
             func_84111E80(arg0, *(u16 *)(*(u8 **)(arg0 + 0x58) + 0xA) - 1);
         }
     }
@@ -547,7 +547,7 @@ void BattleAnim_LoadModelResource(u8 *arg0) {
     start = (u8 *)(entry[0] + *(s32 *)(D_841910DC + 4));
     end = start + entry[1];
     Dma_ReadRomChunks(D_84191210 + func_8411E1F8((s32)arg0) * 5600, start, end, 0);
-    ((ActivePokemon *)arg0)->unk_2D4 = D_84191210 + func_8411E1F8((s32)arg0) * 5600;
+    ((ActivePokemon *)arg0)->unk_2D4 = (unk_D_84191210 *)(D_84191210 + func_8411E1F8((s32)arg0) * 5600);
 }
 
 void func_8411281C(u8 *arg0) {
@@ -593,8 +593,8 @@ void func_8411293C(u8 *arg0, u8 *arg1, s16 arg2) {
     Model_InitDisplayObject(arg1, arg2, ((ActivePokemon *)arg0)->unk_658, **(s32 **)(*(s32 *)(((ActivePokemon *)arg0)->unk_5C0 + 0x38) + 8));
     index = func_8411E1F8((s32)arg0);
     SceneObject_SetModelVariant(arg1, *(s16 *)(arg1 + 0x1A), ((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04);
-    ModelAnim_SetResourceAnimation(*(void **)(arg0 + 0x5C0), arg1, *(u8 *)(((ActivePokemon *)arg0)->unk_2D4 + 0x139C));
-    func_8003F3BC(arg1, *(u8 *)(((ActivePokemon *)arg0)->unk_2D4 + 0x139D));
+    ModelAnim_SetResourceAnimation(*(void **)(arg0 + 0x5C0), arg1, *(u8 *)((u8 *)((ActivePokemon *)arg0)->unk_2D4 + 0x139C));
+    func_8003F3BC(arg1, *(u8 *)((u8 *)((ActivePokemon *)arg0)->unk_2D4 + 0x139D));
 }
 
 void func_841129E8(u8 *arg0, s16 arg1, s32 arg2) {
@@ -920,12 +920,12 @@ void func_841137F0(u8 *arg0) {}
 extern void func_84111D64(u8 *, s32);
 void func_841137F8(u8 *arg0) {
     if ((((ActivePokemon *)arg0)->unk_7E8 % 0xC8) == 0) {
-        func_84111E50(arg0, (((ActivePokemon *)arg0)->unk_2D4)[0x139D]);
+        func_84111E50(arg0, ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x139D]);
         func_84111E80(arg0, 0);
     }
     if (ModelAnim_IsFinished(arg0) != 0) {
-        if (*(s16 *)(arg0 + 0x40) != (((ActivePokemon *)arg0)->unk_2D4)[0x139C]) {
-            func_84111D64(arg0, (((ActivePokemon *)arg0)->unk_2D4)[0x139C]);
+        if (*(s16 *)(arg0 + 0x40) != ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x139C]) {
+            func_84111D64(arg0, ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x139C]);
         } else {
             func_84111DB4(arg0, 0);
         }
@@ -935,11 +935,11 @@ void func_841137F8(u8 *arg0) {
 extern void func_84111D64(u8 *, s32);
 void func_8411388C(u8 *arg0) {
     if ((((ActivePokemon *)arg0)->unk_7E8 % 0xC8) == 0) {
-        func_84111E50(arg0, (((ActivePokemon *)arg0)->unk_2D4)[0x1479]);
+        func_84111E50(arg0, ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x1479]);
         func_84111E80(arg0, 0);
     }
-    if (ModelAnim_IsFinished(arg0) != 0 || *(s16 *)(arg0 + 0x40) != (((ActivePokemon *)arg0)->unk_2D4)[0x1478]) {
-        func_84111D64(arg0, (((ActivePokemon *)arg0)->unk_2D4)[0x1478]);
+    if (ModelAnim_IsFinished(arg0) != 0 || *(s16 *)(arg0 + 0x40) != ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x1478]) {
+        func_84111D64(arg0, ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x1478]);
         func_84111DB4(arg0, 0);
     }
 }
@@ -1234,7 +1234,7 @@ extern s32 func_8411E164(s32);
 void BattleAnim_ApplyAnimationRecord(u8 *arg0, s32 index) {
     u8 *entry;
 
-    entry = ((ActivePokemon *)arg0)->unk_2D4 + index * 20;
+    entry = (u8 *)((ActivePokemon *)arg0)->unk_2D4 + index * 20;
     arg0[1558] = entry[0];
     arg0[1559] = entry[1];
     arg0[1561] = entry[11];
@@ -1642,8 +1642,8 @@ extern void func_84111D64(u8 *arg0, s32 arg1);
 extern void func_8411EE74();
 void func_84115988(u8 *arg0) {
     if (ModelAnim_IsFinished(arg0)) {
-        func_84111E50(arg0, *(s8 *)(((ActivePokemon *)arg0)->unk_2D4 + 0x139D));
-        func_84111D64(arg0, *(u8 *)(((ActivePokemon *)arg0)->unk_2D4 + 0x139C));
+        func_84111E50(arg0, *(s8 *)((u8 *)((ActivePokemon *)arg0)->unk_2D4 + 0x139D));
+        func_84111D64(arg0, *(u8 *)((u8 *)((ActivePokemon *)arg0)->unk_2D4 + 0x139C));
     }
     if (((ActivePokemon *)arg0)->displayObject.unk_024.y <= -func_8411E1B4(arg0) * 3.0f) {
         arg0[2] &= ~2;
@@ -1954,7 +1954,7 @@ void BattleAnim_Dispatch_059(s32 arg0) {
 void func_84116410(u8 *arg0) {
     if ((((ActivePokemon *)arg0)->unk_7EC & 1) == 0) {
         s32 index = arg0[0x618] - 1;
-        arg0[0x616] = *(u8 *)(((ActivePokemon *)arg0)->unk_2D4 + (index * 0x14));
+        arg0[0x616] = *(u8 *)((u8 *)((ActivePokemon *)arg0)->unk_2D4 + (index * 0x14));
         BattleAnim_ApplyAnimationRecord(arg0, index);
     }
 }
@@ -3296,8 +3296,8 @@ void func_84119908(u8 *arg0) {
         if (CALL_FUNC_84111C8C(arg0)) {
             func_841120AC(arg0, 0x105, 0x14);
         } else {
-            func_84111E50(arg0, (((ActivePokemon *)arg0)->unk_2D4)[0x152D]);
-            if (*(s8 *)(((ActivePokemon *)arg0)->unk_2D4 + 0x152D) < 0 || local.saved[5] <= 0) {
+            func_84111E50(arg0, ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[0x152D]);
+            if (*(s8 *)((u8 *)((ActivePokemon *)arg0)->unk_2D4 + 0x152D) < 0 || local.saved[5] <= 0) {
                 func_841120AC(arg0, 0x105, 0x14);
             } else {
                 func_841120AC(arg0, 0xFB, *(u16 *)(*(u8 **)(arg0 + 0x58) + 0xA) + 0x36);
@@ -3322,11 +3322,11 @@ void BattleAnim_UpdateModelEventSequence(u8 *arg0) {
             ((ActivePokemon *)arg0)->unk_7F4 &= ~0x40;
             func_84108CE8(arg0);
             if (func_84111C8C(arg0)) {
-                func_84111D64(arg0, (((ActivePokemon *)arg0)->unk_2D4)[5420]);
+                func_84111D64(arg0, ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[5420]);
                 func_84111DB4(arg0, 0);
                 arg0[2038] = 1;
             } else {
-                func_84111E50(arg0, (((ActivePokemon *)arg0)->unk_2D4)[5421]);
+                func_84111E50(arg0, ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[5421]);
                 func_84111E80(arg0, 0);
                 arg0[2038] = 1;
             }
@@ -3335,7 +3335,7 @@ void BattleAnim_UpdateModelEventSequence(u8 *arg0) {
     case 1:
         if (func_84111C8C(arg0)) {
             if (ModelAnim_IsFinished(arg0)) {
-                func_84111D64(arg0, (((ActivePokemon *)arg0)->unk_2D4)[5020]);
+                func_84111D64(arg0, ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[5020]);
                 func_84111DB4(arg0, 0);
                 ((ActivePokemon *)arg0)->unk_7E8 = 0;
                 arg0[2038] = 2;
@@ -3344,7 +3344,7 @@ void BattleAnim_UpdateModelEventSequence(u8 *arg0) {
             }
         } else {
             if (func_84111FA4(arg0)) {
-                func_84111E50(arg0, (((ActivePokemon *)arg0)->unk_2D4)[5021]);
+                func_84111E50(arg0, ((u8 *)((ActivePokemon *)arg0)->unk_2D4)[5021]);
                 func_84111E80(arg0, 0);
                 ((ActivePokemon *)arg0)->unk_7E8 = 0;
                 arg0[2038] = 2;
@@ -3561,8 +3561,8 @@ void func_8411A310(u8 *arg0) {
     temp_v0 = *(u8 **)(arg0 + 0xC);
     temp_v1 = ((u8 * (*)(s32, s32))*(void **)(temp_v0 + 0x2C))(0, 0);
     if (((ActivePokemon *)arg0)->unk_7E8 >= arg0[0x61A]) {
-        func_84111E50(arg0, *(s8 *)(((ActivePokemon *)arg0)->unk_2D4 + 0x13C5));
-        if (*(s8 *)(((ActivePokemon *)arg0)->unk_2D4 + 0x13C5) >= 0) {
+        func_84111E50(arg0, *(s8 *)((u8 *)((ActivePokemon *)arg0)->unk_2D4 + 0x13C5));
+        if (*(s8 *)((u8 *)((ActivePokemon *)arg0)->unk_2D4 + 0x13C5) >= 0) {
             if (temp_v1[5] > 0) {
                 temp_a3 = *(u16 *)(*(u8 **)(arg0 + 0x58) + 0xA) - 1;
                 if (temp_a3 < arg0[0x61A]) {
@@ -3833,11 +3833,11 @@ void func_8411ABAC(u8 *arg0) {
             func_84112464(arg0);
             break;
         case 0x1E:
-            func_84111D64(arg0, *(u8 *)(((ActivePokemon *)arg0)->unk_2D4 + 0x139C));
+            func_84111D64(arg0, *(u8 *)((u8 *)((ActivePokemon *)arg0)->unk_2D4 + 0x139C));
             break;
         case 0x1F:
             func_84108A10(arg0);
-            func_84111D64(arg0, *(u8 *)(((ActivePokemon *)arg0)->unk_2D4 + 0x139C));
+            func_84111D64(arg0, *(u8 *)((u8 *)((ActivePokemon *)arg0)->unk_2D4 + 0x139C));
             func_84112324(arg0);
             break;
         default:
@@ -3929,7 +3929,7 @@ void func_8411AF6C(u8 *arg0) {
     if ((((ActivePokemon *)arg0)->unk_7EC & 1) == 0) {
         ((BattleCameraController *)D_841911E0)->unk_98 = 0;
         index = arg0[0x618] - 1;
-        entry = ((ActivePokemon *)arg0)->unk_2D4 + (index * 0x14);
+        entry = (u8 *)((ActivePokemon *)arg0)->unk_2D4 + (index * 0x14);
         arg0[0x616] = entry[0];
         arg0[0x61F] = 0xFF;
         arg0[0x617] = entry[1];
