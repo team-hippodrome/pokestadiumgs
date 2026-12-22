@@ -2577,7 +2577,7 @@ struct ActivePokemon {
     /* 0x654 */ f32 unk_654;
     /* 0x658 */ s16 unk_658;
     /* 0x65A */ u8 unk_65A[0x2];
-    /* 0x65C */ u16 unk_65C;
+    /* 0x65C */ s16 unk_65C;
     /* 0x65E */ u8 unk_65E[0x3];
     /* 0x661 */ u8 unk_661;
     /* 0x662 */ u8 unk_662[0x2];
