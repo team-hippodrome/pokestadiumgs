@@ -167,7 +167,7 @@ void BattleAnim_InitActorFromActionFlags(ActivePokemon *arg0) {
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void func_84120960(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     f32 f1;
-    (*(s16 *)((u8 *)(arg1) + (0x7EA))) = 0;
+    (arg1->unk_7EA) = 0;
     Vec3f_SetComponentsDuplicate(&arg0->unk_60.up.x, 0.0f, 1.0f, 0.0f);
     func_8411EF08((u8 *) D_84191208);
     func_8411EF08((u8 *) D_8419120C);
@@ -186,7 +186,7 @@ void func_84120960(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern s32 func_8411E164(s32 arg0);
 void func_84120A50(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
-    (*(s16 *)((u8 *)(arg1) + (0x7EA))) = 0;
+    (arg1->unk_7EA) = 0;
     Vec3f_SetComponentsDuplicate(&arg0->unk_60.up.x, 0.0f, 1.0f, 0.0f);
     func_8411EF08((u8 *) D_84191208);
     func_8411EF08((u8 *) D_8419120C);
@@ -197,7 +197,7 @@ void func_84120A50(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void func_84120AC4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     f32 f1;
-    (*(s16 *)((u8 *)(arg1) + (0x7EA))) = 0;
+    (arg1->unk_7EA) = 0;
     Vec3f_SetComponentsDuplicate(&arg0->unk_60.up.x, 0.0f, 1.0f, 0.0f);
     func_8411EF08((u8 *) D_84191208);
     func_8411EF08((u8 *) D_8419120C);
@@ -217,7 +217,7 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void func_8411EF2C(s32 arg0);
 void func_8410B578(f32 arg0);
 void func_84120BB4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
-    (*(s16 *)((u8 *)(arg1) + (0x7EA))) = 0;
+    (arg1->unk_7EA) = 0;
     Vec3f_SetComponentsDuplicate(&arg0->unk_60.up.x, 0.0f, 1.0f, 0.0f);
     func_8411EF2C(arg1);
     BattleAnim_InitActorFromActionFlags(D_84191208);
@@ -241,7 +241,7 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern s32 func_8411E164(s32 arg0);
 extern void func_841125F4(ActivePokemon *, s32);
 void func_84120CA4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
-    (*(s16 *)((u8 *)(arg1) + (0x7EA))) = 0;
+    (arg1->unk_7EA) = 0;
     Vec3f_SetComponentsDuplicate(&arg0->unk_60.up.x, 0.0f, 1.0f, 0.0f);
     func_8411EF08((u8 *) D_84191208);
     func_8411EF08((u8 *) D_8419120C);
@@ -258,7 +258,7 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void func_84120D34(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1)
 {
   s32 temp_v1;
-  *((s16 *) (((u8 *) arg1) + 0x7EA)) = 0;
+  arg1->unk_7EA = 0;
   func_8411EFE4(D_84191208);
   func_8411EFE4(D_8419120C);
   func_8411EF08((u8 *) D_84191208);
@@ -268,11 +268,11 @@ void func_84120D34(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1)
   BattleAnim_InitActorFromActionFlags(D_8419120C);
   func_841125F4(func_8411E164(temp_v1), 0);
   Vec3f_SetComponentsDuplicate(&arg0->unk_60.up.x, 0.0f, 1.0f, 0.0f);
-  temp_v1 = *((s16 *) (((u8 *) arg1) + 0x1A));
-  if ((temp_v1 != 0x32) && ((*((s16 *) (((u8 *) arg1) + 0x1A))) != 0x33))
+  temp_v1 = arg1->displayObject.modelId;
+  if ((temp_v1 != 0x32) && ((arg1->displayObject.modelId) != 0x33))
   {
-    *((u8 *) (((u8 *) arg1) + 1)) &= 0xFFFE;
-    *((f32 *) (((u8 *) arg1) + 0x28)) = 30.0f;
+    arg1->displayObject.unk_000.unk_01 &= 0xFFFE;
+    arg1->displayObject.unk_024.y = 30.0f;
     if (arg1)
     {
     }
@@ -291,7 +291,7 @@ void func_8411EE74(ActivePokemon *arg0);
 void func_8411EF08(ActivePokemon *arg0);
 void func_8410B578(f32 arg0);
 void func_84120E14(ActivePokemon *arg0) {
-    (*(s16 *)((u8 *)(arg0) + (0x7EA))) = 0;
+    (arg0->unk_7EA) = 0;
     func_8411EFE4(func_8411E164(arg0));
     func_8411EE74((u8 *) arg0);
     func_8411EF08(func_8411E164(arg0));
@@ -450,13 +450,13 @@ void BattleAnim_UpdateStagedTurn(ActivePokemon *arg0) {
 void func_8412142C(ActivePokemon *arg0) {
     f32 *temp_a0;
 
-    M2C_FIELD(arg0, s16 *, 0x5FE) = 0;
-    M2C_FIELD(arg0, s16 *, 0x5FC) = 0;
-    M2C_FIELD(arg0, s8 *, 0x623) = 0;
-    M2C_FIELD(arg0, s8 *, 0x624) = 0;
-    M2C_FIELD(arg0, s16 *, 0x604) = (s16) M2C_FIELD(arg0, s16 *, 0x20);
+    arg0->unk_5FE = 0;
+    arg0->unk_5FC = 0;
+    arg0->unk_623 = 0;
+    arg0->unk_624 = 0;
+    arg0->unk_604 = (s16) arg0->displayObject.unk_01E.y;
     temp_a0 = &arg0->unk_5E4;
-    M2C_FIELD(temp_a0, f32 *, 0x28) = (f32) (M2C_FIELD(arg0, f32 *, 0x34) * D_84189C70);
+    M2C_FIELD(temp_a0, f32 *, 0x28) = (f32) (arg0->displayObject.unk_030.y * D_84189C70);
     Vec3f_SetComponentsDuplicate(temp_a0, 0.0f, 0.0f, 0.0f);
     Vec3f_SetComponentsDuplicate(&arg0->unk_5F0, 0.0f, 0.0f, 0.0f);
     BattleAnim_InitSwayOffset(arg0, 1.0f, 0x4000);
@@ -558,8 +558,8 @@ void func_841217E4(ActivePokemon *arg0) {
 void func_841218EC(ActivePokemon *arg0) {
     arg0->unk_5FE = 0;
     arg0->unk_5FC = 0;
-    ((u8 *) arg0)[0x623] = 0;
-    ((u8 *) arg0)[0x624] = 0;
+    arg0->unk_623 = 0;
+    arg0->unk_624 = 0;
     arg0->unk_60C = 0.0f;
     func_84120E7C(arg0);
 }
@@ -788,7 +788,7 @@ void func_84122998(ActivePokemon *arg0) {
 }
 
 void func_84122A04(ActivePokemon *arg0) {
-    ((u8 *) arg0)[0x623] = 0;
+    arg0->unk_623 = 0;
 }
 
 void BattleAnim_UpdateTerrainPose(ActivePokemon *arg0) {
