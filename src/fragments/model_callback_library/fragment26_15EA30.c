@@ -705,7 +705,6 @@ void func_81003750(u8 *arg0, s32 arg1) {}
 void func_8100375C(u8 *arg0, s32 arg1) {}
 
 extern f32 D_80128C58;
-extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 extern void Model_SetFogBlendColorAlt(s32, s32, s32, s32, u8);
 s32 func_81003768(s32 event, S1_unk_D_86002F58_004_000 *node) {
     if (event == 2) {

@@ -3,7 +3,6 @@
 #include "23DA0.h"
 #include "36300.h"
 
-
 s32 func_8411F750(s32 arg0) {
     if (arg0 == 0) {
         return D_84191208;
@@ -13,7 +12,6 @@ s32 func_8411F750(s32 arg0) {
 
 s32 func_8411F770(s32 arg0) { if (arg0 == (s32)D_84191208) return 0; return 1; }
 
-extern void func_8411FEE8(u16);
 s32 func_8411F794(s32 arg0) {
     if (((D_84193DD0->sides[arg0].flags) & BATTLE_SNAPSHOT_SIDE_FLAG_FLYING) != 0) {
         func_8411FEE8(0);
@@ -22,7 +20,6 @@ s32 func_8411F794(s32 arg0) {
     return 0;
 }
 
-extern void func_8411FEE8(u16);
 s32 func_8411F7E0(s32 arg0) {
     if (((D_84193DD0->sides[arg0].flags) & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) {
         func_8411FEE8(0);
@@ -47,7 +44,6 @@ s32 func_8411F878(s32 arg0) {
     return 0;
 }
 
-extern void func_8411FEE8(u16);
 s32 func_8411F8C4(s32 arg0) {
     if ((D_84193DD0->sides[arg0].hp) == 0) {
         func_8411FEE8(0);
@@ -56,15 +52,12 @@ s32 func_8411F8C4(s32 arg0) {
     return 0;
 }
 
-extern void func_841125F4(ActivePokemon *, s32);
 void func_8411F90C(s32 arg0, s32 arg1) {
     func_8410B104();
     Audio_FadeOutPlayer1Slow();
     func_841125F4(func_8411F750(arg0), 0x1F);
 }
 
-extern void func_841125F4(ActivePokemon *, s32);
-extern void func_8411FEE8(u16 arg0);
 void func_8411F94C(void *arg0, void *arg1) {
     u32 v0;
 

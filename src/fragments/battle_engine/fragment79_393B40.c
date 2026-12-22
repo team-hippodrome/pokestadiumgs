@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
 
-
 void func_841242B0(u8 *arg0, s32 arg1, s32 arg2) {}
 
 void func_841242C0(void) {

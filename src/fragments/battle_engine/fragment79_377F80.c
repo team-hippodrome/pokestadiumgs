@@ -9,45 +9,36 @@
 // between the modes; D_84190194 ends up as the attacker in both, the participant
 // whose byte at 0x618 holds the move ID.
 //@src/fragments/battle_engine/fragment79_380A00.c
-void func_841086F0(arg0, arg1, arg2) s32 arg0;
-ActivePokemon *arg1;
-ActivePokemon *arg2;
-{
+void func_841086F0(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2) {
     D_84190180 = arg0;
     D_84190184 = 1;
-    D_84190194 = (s32)arg1;
+    D_84190194 = arg1;
     D_84190198 = arg1;
     D_8419019C = arg2;
     D_841901B8 = 0;
 }
 
-extern void func_841086F0();
 extern u32 D_84190188;
-void func_84108728(void) {
-#ifdef CC_CHECK
-    func_841086F0(0, NULL, NULL); // retail passes whatever is in a0-a2
-#else
-    func_841086F0();
-#endif
+void func_84108728(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2) {
+    func_841086F0(arg0, arg1, arg2);
     D_84190188 = 0;
 }
 
-extern void func_841086F0();
 extern u32 D_84190188;
 
-void func_8410874C(s32 arg0, s32 arg1, s32 arg2) {
+void func_8410874C(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2) {
     func_841086F0(arg0, arg1, arg2);
     D_84190194 = arg2;
     D_84190188 = 2;
     D_841901B8 = 1;
 }
-void func_8410878C(s32 arg0, s32 arg1, s32 arg2) {
+void func_8410878C(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2) {
     D_84190194 = arg2;
     D_84190188 = 2;
     D_841901B8 = 1;
 }
 void func_841089D8(s32 arg0);
-void func_841087B8(s32 arg0, s32 arg1, s32 arg2) {
+void func_841087B8(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2) {
     if ((D_84193DD0->animFlags & 7) == 1) {
         switch (arg0) { /* irregular */
         case GROWL:
@@ -85,13 +76,8 @@ void func_841087B8(s32 arg0, s32 arg1, s32 arg2) {
 
 extern u32 D_84190188;
 extern u32 D_841901A8;
-extern void func_841086F0();
-void func_841088CC(s32 arg0) {
-#ifdef CC_CHECK
-    func_841086F0(0, NULL, NULL); // retail passes whatever is in a0-a2
-#else
-    func_841086F0();
-#endif
+void func_841088CC(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2) {
+    func_841086F0(arg0, arg1, arg2);
     D_84190188 = 1;
     if (arg0 == DIG) {
         D_841901A8 = 1;
@@ -123,10 +109,15 @@ void func_84108974(s32 arg0) {
         D_841901A8 = 0;
     }
 }
-extern void func_84105E3C(); extern void func_841003AC(); extern void func_84109460(); extern void func_84108974(); void func_841089D8(s32 arg0){ func_84105E3C(arg0); func_841003AC(arg0); func_84109460(arg0); func_84108974(arg0); }
+extern void func_84105E3C();
+void func_841089D8(s32 arg0) {
+    func_84105E3C(arg0);
+    func_841003AC(arg0);
+    func_84109460(arg0);
+    func_84108974(arg0);
+}
 
 /* mkdraft:func_84108A10 begin */
-extern float sqrtf(float value);
 
 void func_84108A10(s32 arg0) {
     s32 i;
@@ -151,7 +142,6 @@ void func_84108A10(s32 arg0) {
 /* mkdraft:func_84108A10 end */
 
 /* mkdraft:func_84108AF8 begin */
-extern s32 func_8411E1F8(s32);
 
 void func_84108AF8(ActivePokemon *arg0) {
     s32 index;
@@ -172,19 +162,19 @@ void func_84108AF8(ActivePokemon *arg0) {
             child = *(u8 **)(entry + 16);
             // D_84193DD0 + 16 is an array of 16-byte species records; element 0 is
             // the flag word tested here.
-            if (((D_84193DD0->sides[func_8411E1F8((s32)arg0)].status & 7) != 0) &&
+            if (((D_84193DD0->sides[func_8411E1F8(arg0)].status & 7) != 0) &&
                 (child != NULL) && (*(u8 **)(child + 20) != NULL)) {
                 // Species 18 in the 7-mask case.
                 if (*(s16 *)(*(u8 **)(child + 20)) == 18) {
                     result = 1;
                 }
             }
-            if (((D_84193DD0->sides[func_8411E1F8((s32)arg0)].status == 0x20) &&
+            if (((D_84193DD0->sides[func_8411E1F8(arg0)].status == 0x20) &&
                  (object != NULL) && (*(u8 **)(object + 20) != NULL)) &&
                 (*(s16 *)(*(u8 **)(object + 20)) == 317)) {
                 result = 1;
             }
-            if (((D_84193DD0->sides[func_8411E1F8((s32)arg0)].flags & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) &&
+            if (((D_84193DD0->sides[func_8411E1F8(arg0)].flags & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) &&
                 (object != NULL) && (*(u8 **)(object + 20) != NULL)) {
                 // Species 211 in the 4-mask case.
                 if (*(s16 *)(*(u8 **)(object + 20)) == 211) {
@@ -391,7 +381,6 @@ void func_84109118(s32 arg0) {
     }
 }
 
-
 void func_841091CC(void) {
     s32 index;
 
@@ -485,12 +474,11 @@ s32 BattleAnim_GetSecondaryOwnerSpecies(void) { return func_8411EF5C(D_84190198)
 void func_841094D4(u32 arg0) { D_841901B0 = arg0; }
 u32 func_841094E0(void) { return D_841901B0; }
 u32 func_841094EC(void) { return D_841901B8; }
-extern u32 func_8411EE54(ActivePokemon *arg0);
 f32 func_841094F8(void) {
     f32 var_ft1;
     u32 temp_v0;
 
-    temp_v0 = func_8411EE54((u8 *)D_84190194);
+    temp_v0 = func_8411EE54(D_84190194);
     var_ft1 = (f32)temp_v0;
     return var_ft1 * D_84188E20;
 }
@@ -510,7 +498,6 @@ f32 func_84109590(void) {
     var_ft1 = (f32)temp_v0;
     return var_ft1 * D_84188E28;
 }
-extern u32 func_8411E358(ActivePokemon *arg0, s32 arg1);
 f32 func_841095DC(void) {
     f32 var_ft1;
     u32 temp_v0;
@@ -534,25 +521,23 @@ void func_84109630(ActivePokemon *arg0, Vec3f *pos) {
     pos->z += rotated.z;
 }
 s32 GeoRender_FindAnchorPosition(s32, s16, s32);
-s32 func_8411E21C(ActivePokemon *arg0);
-extern void func_8411DCCC(ActivePokemon *, s32);
 void func_8410971C(s32 arg0) {
-    if (GeoRender_FindAnchorPosition(D_84190194, func_8411E21C((u8 *)D_84190194), arg0) == 0) {
+    if (GeoRender_FindAnchorPosition(D_84190194, func_8411E21C(D_84190194), arg0) == 0) {
         func_8411DCCC(D_84190194, arg0);
     }
     func_84109630(D_84190194, arg0);
 }
 void func_84109780(void *position) {
     if (GeoRender_FindAnchorPosition(D_84190198, func_8411E21C(D_84190198), (s32)position) == 0) {
-        func_8411DCCC((s32)D_84190198, (s32)position);
+        func_8411DCCC(D_84190198, (s32)position);
     }
-    func_84109630((s32)D_84190198, (s32)position);
+    func_84109630(D_84190198, (s32)position);
 }
 s32 func_841097E4(s32 arg0) {
     if (GeoRender_FindAnchorPosition((s32)D_8419019C, func_8411E22C(D_8419019C), arg0) == 0) {
-        func_8411DCCC((s32)D_8419019C, arg0);
+        func_8411DCCC(D_8419019C, arg0);
     }
-    func_84109630((s32)D_8419019C, arg0);
+    func_84109630(D_8419019C, arg0);
 }
 
 void func_84109848(s32 arg0) {
@@ -571,7 +556,6 @@ void func_841098C0(s32 arg0) {
 }
 /* mkdraft:func_841098FC begin */
 extern s32 func_8003C9B8(u8 *, s16, Vec3f *);
-extern s32 func_8411E1F8(s32);
 
 void func_841098FC(Vec3f *arg0) {
     if (func_8003C9B8(D_8419019C, func_8411E22C(D_8419019C), arg0) == 0) {
@@ -594,9 +578,6 @@ void func_841098FC(Vec3f *arg0) {
 }
 /* mkdraft:func_841098FC end */
 
-extern s32 func_8411E46C(ActivePokemon *, s32);
-extern s32 func_8411E580(ActivePokemon *, s32);
-extern s32 func_8411ED40(ActivePokemon *, s32);
 void func_84109A18(ActivePokemon *arg0, Vec3f *pos) {
     Vec3f offset;
     Vec3f rotated;
