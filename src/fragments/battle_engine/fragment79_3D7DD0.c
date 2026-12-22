@@ -2,39 +2,14 @@
 #include "fragment79.h"
 #include "6E850.h"
 
-typedef struct S1_unk_D_843C2C00_064 S1_unk_D_843C2C00_064;
 typedef struct S1_unk_D_843C3508 S1_unk_D_843C3508;
-typedef struct S1_unk_D_843C2C00_024 S1_unk_D_843C2C00_024;
-typedef struct S1_unk_D_84389CE0 S1_unk_D_84389CE0;
 typedef struct S1_unk_D_843C3508_0A4 S1_unk_D_843C3508_0A4;
-struct S1_unk_D_843C2C00_064 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-};
-struct S1_unk_D_843C2C00_024 {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ s32 unk_18;
-    /* 0x1C */ s32 unk_1C;
-};
 struct S1_unk_D_843C3508_0A4 {
     /* 0x00 */ f32 unk_00;
     /* 0x04 */ f32 unk_04;
     /* 0x08 */ f32 unk_08;
     /* 0x0C */ S1_Vec3f unk_0C;
     /* 0x18 */ S1_Vec3f unk_18;
-};
-struct S1_unk_D_84389CE0 {
-    /* 0x00 */ Color_RGBA8 unk_00;
-    /* 0x04 */ u8 unk_04;
 };
 struct S1_unk_D_843C3508 {
     /* 0x000 */ s16 unk_000;

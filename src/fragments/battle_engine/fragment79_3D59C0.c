@@ -12,8 +12,8 @@ extern s16 D_841A4DB4, D_841A4DB2;
 
 // Unlike Stadium 1's fifty-record pool, GS initializes twenty-six records.
 void TrailEffectPool_Init(void) {
-    TrailPoolRecord *var_v0 = &D_8419F070[0];
-    TrailPoolSample *var_a0;
+    Trail50Effect *var_v0 = &D_8419F070[0];
+    Trail50EffectNode *var_a0;
     s32 i;
     s32 j;
 
@@ -43,8 +43,8 @@ void TrailEffectPool_Init(void) {
 }
 void TrailEffectPool_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6, u8 arg7, u8 arg8,
                            u8 arg9, f32 argA, f32 argB, f32 argC, s16 argD) {
-    TrailPoolRecord *var_v1;
-    TrailPoolSample *var_s0;
+    Trail50Effect *var_v1;
+    Trail50EffectNode *var_s0;
     s32 i;
     s32 j;
     Vec3f sp7C;
@@ -115,14 +115,14 @@ void func_8416654C(f32 arg0, f32 *arg1, f32 arg2) {
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 
-void func_841665D4(TrailPoolRecord *arg0) {
+void func_841665D4(Trail50Effect *arg0) {
     f64 grow = 2.0;
     f32 floor_y = 0.0f;
     f32 gain = 20.0f;
     s32 next_age = 1;
     s32 i;
     f32 wave_scale = arg0->unk014;
-    TrailPoolSample *var_s0 = &arg0->samples[0];
+    Trail50EffectNode *var_s0 = &arg0->samples[0];
     f32 denom;
     f32 dy;
     Vec3f anchor;
@@ -196,7 +196,7 @@ void func_841665D4(TrailPoolRecord *arg0) {
 
 s32 TrailEffectPool_IsComplete(void) {
     s32 i;
-    TrailPoolRecord *stream;
+    Trail50Effect *stream;
     s32 state_flag;
 
     D_841A4DB2++;
@@ -239,8 +239,8 @@ Gfx *func_84166A64(Gfx *arg0, s32 arg1) {
     s32 i;
     s32 j;
     s32 k;
-    TrailPoolSample *temp_s0;
-    TrailPoolRecord *var_s5;
+    Trail50EffectNode *temp_s0;
+    Trail50Effect *var_s5;
     Vtx *var_s0;
     Vec3f sp184;
     UNUSED s32 pad[15]; // FAKE: unused stack space (also in Stadium 1); sets the frame layout.

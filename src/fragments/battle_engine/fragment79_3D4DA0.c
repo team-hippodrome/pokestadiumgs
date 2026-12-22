@@ -1,68 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
 
-typedef struct S1_unk_D_843C2C00_064 S1_unk_D_843C2C00_064;
-typedef struct S1_DoubleTextureTrail S1_DoubleTextureTrail;
-typedef struct S1_unk_D_843C2C00_024 S1_unk_D_843C2C00_024;
-typedef struct S1_unk_D_84389CE0 S1_unk_D_84389CE0;
-typedef struct S1_unk_D_843C2C00_0B0 S1_unk_D_843C2C00_0B0;
-struct S1_unk_D_843C2C00_064 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-};
-struct S1_unk_D_843C2C00_024 {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ s32 unk_18;
-    /* 0x1C */ s32 unk_1C;
-};
-struct S1_unk_D_84389CE0 {
-    /* 0x00 */ Color_RGBA8 unk_00;
-    /* 0x04 */ u8 unk_04;
-};
-struct S1_unk_D_843C2C00_0B0 {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ u8 unk_04;
-    /* 0x08 */ f32 unk_08;
-    /* 0x0C */ f32 unk_0C;
-    /* 0x10 */ S1_Vec3f unk_10;
-    /* 0x1C */ f32 unk_1C;
-    /* 0x20 */ f32 unk_20;
-    /* 0x24 */ f32 unk_24;
-};
-struct S1_DoubleTextureTrail {
-    /* 0x000 */ s16 unk_000;
-    /* 0x002 */ s16 unk_002;
-    /* 0x004 */ s16 unk_004;
-    /* 0x006 */ s16 unk_006;
-    /* 0x008 */ f32 unk_008;
-    /* 0x00C */ f32 unk_00C;
-    /* 0x010 */ f32 unk_010;
-    /* 0x014 */ f32 unk_014;
-    /* 0x018 */ Vtx* unk_018;
-    /* 0x01C */ s32 unk_01C;
-    /* 0x020 */ s32 unk_020;
-    /* 0x024 */ S1_unk_D_843C2C00_024 unk_024;
-    /* 0x044 */ S1_unk_D_843C2C00_024 unk_044;
-    /* 0x064 */ S1_unk_D_843C2C00_064 unk_064;
-    /* 0x070 */ S1_unk_D_843C2C00_064 unk_070;
-    /* 0x07C */ S1_unk_D_84389CE0 unk_07C;
-    /* 0x081 */ S1_unk_D_84389CE0 unk_081;
-    /* 0x086 */ Color_RGBA8 unk_086;
-    /* 0x08C */ f32 unk_08C;
-    /* 0x090 */ f32 unk_090;
-    /* 0x094 */ s16 unk_094;
-    /* 0x096 */ char unk096[0x1A];
-    /* 0x0B0 */ S1_unk_D_843C2C00_0B0 unk_0B0[10];
-};
 // Four 0x41C-byte streams, each retaining fifteen current/previous samples.
 // GS adds a live scalar at 0x0C before the pool node's position.
 //@src/fragments/79/fragment79_3C60B0.c
@@ -71,8 +9,8 @@ extern s16 D_841A4DB4, D_841A4DB2;
 void OwnerAnchoredFourStream_Init(void) {
     s32 i;
     s32 j;
-    AnchorTrailStream* var_v0 = (AnchorTrailStream *)D_84187BD0;
-    TrailSample* var_a0;
+    OwnerAnchoredFourStream* var_v0 = (OwnerAnchoredFourStream *)D_84187BD0;
+    FourStreamTrailNode* var_a0;
 
     for (i = 0; i < 4; i++, var_v0++) {
         var_v0->active = 0;
@@ -99,8 +37,8 @@ void OwnerAnchoredFourStream_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 a
                    f32 argA, f32 argB, f32 argC, s16 argD) {
     s32 i;
     s32 j;
-    AnchorTrailStream* var_v1;
-    TrailSample* var_s0;
+    OwnerAnchoredFourStream* var_v1;
+    FourStreamTrailNode* var_s0;
     Vec3f sp64;
     Vec3f sp58;
 
@@ -111,7 +49,7 @@ void OwnerAnchoredFourStream_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 a
     sp58.y = arg4;
     sp58.z = arg5;
 
-    var_v1 = (AnchorTrailStream *)D_84187BD0;
+    var_v1 = (OwnerAnchoredFourStream *)D_84187BD0;
     for (i = 0; i < 4; i++, var_v1++) {
         if (var_v1->active == 0) {
             var_v1->active = 1;
@@ -160,9 +98,9 @@ void OwnerAnchoredFourStream_Update(f32 arg0, f32 *arg1, f32 arg2) {
 }
 
 void OwnerAnchoredFourStream_UpdateNodeChain(u8 *data) {
-    AnchorTrailStream *arg0 = (AnchorTrailStream *)data;
+    OwnerAnchoredFourStream *arg0 = (OwnerAnchoredFourStream *)data;
     s32 i;
-    TrailSample* var_s0 = &arg0->samples[0];
+    FourStreamTrailNode* var_s0 = &arg0->samples[0];
 
     for (i = 0; i < 15; i++, var_s0++) {
         if (i == 0) {
@@ -237,8 +175,8 @@ Gfx *func_84165CC0(Gfx *arg0) {
     s32 i;
     s32 j;
     s32 k;
-    TrailSample *temp_s0;
-    AnchorTrailStream *var_s5;
+    FourStreamTrailNode *temp_s0;
+    OwnerAnchoredFourStream *var_s5;
     Vtx *var_s0;
     Vec3f sp154;
     UNUSED s32 pad[15]; // FAKE: unused stack space (also in Stadium 1); sets the frame layout.
@@ -247,7 +185,7 @@ Gfx *func_84165CC0(Gfx *arg0) {
     Mtx spC0;
     s16 var_s3;
 
-    var_s5 = (AnchorTrailStream *)D_84187BD0;
+    var_s5 = (OwnerAnchoredFourStream *)D_84187BD0;
     for (i = 0; i < 4; i++, var_s5++) {
         if (var_s5->active == 1) {
             temp_s0 = &var_s5->samples[0];

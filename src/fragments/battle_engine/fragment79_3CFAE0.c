@@ -2,12 +2,12 @@
 #include "fragment79.h"
 #include "6E850.h"
 
-extern Fragment79PhaseGridState *D_841876E0;
+extern Trail40Variant *D_841876E0;
 extern void *Gfx_AllocDisplayList(s32);
 extern f32 sqrtf(f32);
 extern f32 __sinf(f32);
 void PhaseGrid16_AddRipple(s16 origin_column, s16 origin_row) {
-    Fragment79PhaseGridNode* node = &D_841876E0->nodes[0][0];
+    Trail40VariantNode* node = &D_841876E0->nodes[0][0];
     s32 row;
     s32 column;
 
@@ -36,7 +36,7 @@ void PhaseGrid16_Initialize(s16 duration) {
     s16 random_row;
     s16 texture_row;
     s16 texture_column;
-    Fragment79PhaseGridNode* node;
+    Trail40VariantNode* node;
 
     D_841876E0->age = 0;
     D_841876E0->duration = duration;
@@ -98,7 +98,7 @@ void PhaseGrid16_RecomputeNormal(s32 row, s32 column) {
     f32 second_x;
     f32 second_y;
     f32 second_z;
-    Fragment79PhaseGridNode *node;
+    Trail40VariantNode *node;
     s16 contribution_count;
 
     node = &D_841876E0->nodes[row][column];
@@ -199,7 +199,7 @@ void PhaseGrid16_RecomputeNormal(s32 row, s32 column) {
     }
 }
 
-void PhaseGrid16_FillVertex(Fragment79PhaseGridNode* node, Vtx* vertex) {
+void PhaseGrid16_FillVertex(Trail40VariantNode* node, Vtx* vertex) {
     f32 normal_x;
     f32 normal_y;
     f32 normal_z;
@@ -222,7 +222,7 @@ void PhaseGrid16_FillVertex(Fragment79PhaseGridNode* node, Vtx* vertex) {
 }
 
 s32 PhaseGrid16_Update(void) {
-    Fragment79PhaseGridNode* node;
+    Trail40VariantNode* node;
     s32 row;
     s32 column;
     s32 status;
@@ -273,7 +273,7 @@ s32 PhaseGrid16_Update(void) {
 }
 
 void PhaseGrid16_BuildViewMatrix(void) {
-    Fragment79PhaseGridCamera * camera;
+    Fragment79GridCamera * camera;
     f32 eye_x;
     f32 eye_y;
     f32 eye_z;
@@ -290,7 +290,7 @@ void PhaseGrid16_BuildViewMatrix(void) {
     f32 offset_x;
 
     D_841876E0->matrix = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
-    camera = (Fragment79PhaseGridCamera *)func_841094A4();
+    camera = (Fragment79GridCamera *)func_841094A4();
 
     at_x = camera->at.x;
     at_y = camera->at.y;
@@ -327,7 +327,7 @@ extern void * Gfx_AllocDisplayList(s32);
 Gfx* PhaseGrid16_Draw(Gfx* display_list) {
     s32 row;
     s32 column;
-    Fragment79PhaseGridNode* node;
+    Trail40VariantNode* node;
     s32 triangle_parity;
     Vtx* vertex;
     s32 index;

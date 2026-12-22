@@ -2,14 +2,14 @@
 #include "fragment79.h"
 #include "6E850.h"
 
-extern Fragment79GridState *D_84187630;
+extern Trail40 *D_84187630;
 extern void *Gfx_AllocDisplayList(s32);
 void RippleGrid16_Initialize(s16 duration) {
     s32 row;
     s32 column;
     s16 row_uv;
     s16 column_uv;
-    Fragment79GridNode* node;
+    Trail40Node* node;
 
     D_84187630->age = 0;
     D_84187630->duration = duration;
@@ -51,7 +51,7 @@ void RippleGrid16_RecomputeNormal(s32 row, s32 column) {
     f32 second_x;
     f32 second_y;
     f32 second_z;
-    Fragment79GridNode *node;
+    Trail40Node *node;
     s16 contribution_count;
 
     node = &D_84187630->nodes[row][column];
@@ -152,7 +152,7 @@ void RippleGrid16_RecomputeNormal(s32 row, s32 column) {
     }
 }
 
-void RippleGrid16_FillVertex(Fragment79GridNode* node, Vtx* vertex) {
+void RippleGrid16_FillVertex(Trail40Node* node, Vtx* vertex) {
     f32 normal_x;
     f32 normal_y;
     f32 normal_z;
@@ -177,7 +177,7 @@ void RippleGrid16_FillVertex(Fragment79GridNode* node, Vtx* vertex) {
 extern f32 sqrtf(f32);
 extern f32 __sinf(f32);
 s32 RippleGrid16_Update(void) {
-    Fragment79GridNode* node;
+    Trail40Node* node;
     s32 row;
     s32 column;
     s32 status;
@@ -284,7 +284,7 @@ extern void * Gfx_AllocDisplayList(s32);
 Gfx* RippleGrid16_Draw(Gfx* display_list) {
     s32 row;
     s32 column;
-    Fragment79GridNode* node;
+    Trail40Node* node;
     s32 triangle_parity;
     Vtx* vertex;
     s32 index;
