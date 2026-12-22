@@ -279,7 +279,7 @@ extern ColorAdjustment Model_ComputeNicknameColorVariant(BattleMon *);
 void BattleSnapshot_SetPartyMember(u8 *snapshot, u8 side, u8 index) {
     u8 *party;
     u8 *dst = (u8 *)&((u8(*)[16])snapshot)[side];
-    party = (u8 *)sBattleTeams[side] + index * 88 + 24;
+    party = (u8 *)&sBattleTeams[side]->party[index];
     if (index == sBattleTeams[side]->activePartyIndex) {
         *(u16 *)(dst + 12) = sBattleActiveMons[side]->displaySpecies;
         *(u16 *)(dst + 20) = sBattleActivePartyMons[side]->dvs;
@@ -574,7 +574,7 @@ void BattleSnapshot_SetTrainerDialogue(void *arg0, u8 arg1, s16 arg2, u16 arg3, 
     s32 sp28;
     u8 *s0 = (u8 *)arg0 + 0x1F6;
 
-    Text_FormatString(s0, 0x80, sBattleTeams[arg1]->unk_49B[0] + 0x4C, arg4);
+    Text_FormatString(s0, 0x80, sBattleTeams[arg1]->unk_49B + 0x4C, arg4);
     Text_GetFaceTagArgs(&sp2C, &sp28, s0);
     s0[0x80] = arg1;
     s0[0x81] = arg1;
@@ -784,7 +784,7 @@ void BattleText_CollectEntriesForSide(u8 side) {
         parameter1 = 0;
         parameter0 = 0;
         code = 0;
-        Text_GetBattleTriggerTagArgs(&code, &parameter0, &parameter1, Text_GetString(sBattleTeams[side]->unk_49B[0] + 76, text_id));
+        Text_GetBattleTriggerTagArgs(&code, &parameter0, &parameter1, Text_GetString(sBattleTeams[side]->unk_49B + 76, text_id));
         if (code > 0) {
             ((BattleTrainerDialogueState *)sBattleTrainerDialogue)[side].availableMask |= 1 << code;
             entry = ((BattleTrainerDialogueState *)sBattleTrainerDialogue)[side].entries[((BattleTrainerDialogueState *)sBattleTrainerDialogue)[side].count];
@@ -1496,7 +1496,7 @@ void Battle_ScanIllegalPartyMoves(void) {
         }
         for (i = 0; i < sBattleTeams[side]->broughtCount; i = (i + 1) & 0xFF) {
             for (j = 0; j < 4; j = (j + 1) & 0xFF) {
-                u8 *row = (u8 *)sBattleTeams[side] + i * 88 + 24;
+                u8 *row = (u8 *)&sBattleTeams[side]->party[i];
                 if (*(row + j + 2) == 0)
                     break;
                 if (Pokemon_IsMoveLegal(row[0], *(row + j + 2), row[29]) == 0) {
@@ -1828,7 +1828,7 @@ void BattleSelection_ConfirmFirstHealthyMon(u8 arg0) {
     BattleTeam *base = sBattleTeams[arg0];
     s32 i;
     for (i = 0; i < base->pickedCount; i++) {
-        u8 *ptr = (u8 *) base + i * 0x58;
+        u8 *ptr = (u8 *) base + i * sizeof(BattleMon);
         if (ptr[0x18] != 0 && *(u16 *)(ptr + 0x3E) > 0 && i != base->activePartyIndex) {
             BattleSelection_ConfirmChoice(arg0, (u8)(i + 4));
             return;
@@ -2616,7 +2616,7 @@ void BattleSelection_UpdateAllSides(void) {
             if (sSideSelectionStates[i].uiReady != 0) {
                 active = sBattleComControlEnabled[i] != 0;
                 if (active)
-                    active = ((u8 **)sBattleTeams)[i][0x49A] != 0;
+                    active = sBattleTeams[i]->comActive != 0;
                 if (mode)
                     BattleSelection_UpdateReplayDriver((u8)i);
                 else if (sBattleDemoMode[0] != 0)
@@ -2643,7 +2643,7 @@ void Battle_JudgeTimeUpWinner(void) {
         sum[i] = 0.0f;
         if (sBattleTeams[i]->pickedCount > 0) {
             for (j = 0; j < sBattleTeams[i]->pickedCount; j++) {
-                u8 *r = (u8 *)sBattleTeams[i] + 0x18 + j * 0x58;
+                u8 *r = (u8 *)&sBattleTeams[i]->party[j];
                 if (r[0] != 0) {
                     if (*(u16 *)(r + 0x26) > 0) {
                         cnt[i]++;
@@ -3053,14 +3053,14 @@ void BattleParty_InitializeFallbackTeam(u8 arg0) {
     s32 i;
     s32 j;
 
-    sBattleTeams[arg0] = ((u8(*)[1248])sBattleContext)[arg0];
+    sBattleTeams[arg0] = &sBattleContext->teams[arg0];
     sBattleTeams[arg0]->trainerType = 1;
     sBattleTeams[arg0]->broughtCount = 6;
     sBattleTeams[arg0]->pickedCount = 3;
     sBattleTeams[arg0]->unk_009 = 3;
     sBattleTeams[arg0]->partnerSplitIndex = 3;
     for (i = 0; i < 6; i++) {
-        sBattleActivePartyMons[arg0] = (u8 *)sBattleTeams[arg0] + i * 88 + 24;
+        sBattleActivePartyMons[arg0] = (u8 *)&sBattleTeams[arg0]->party[i];
         sBattleActivePartyMons[arg0]->species = arg0 * 3 + i + 6;
         for (j = 0; j < 4; j++) {
             sBattleActivePartyMons[arg0]->moves[j] = 251 - arg0 * 24 - i * 4 - j;
@@ -3083,7 +3083,7 @@ void BattleParty_InitializeFallbackTeam(u8 arg0) {
     }
     data = (u8 *)sBattleTeams[arg0];
     sBattleActivePartyMons[arg0] = (u8 *) data + 24;
-    sBattleActiveMons[arg0] = (u8 *) data + 1080;
+    sBattleActiveMons[arg0] = &((BattleTeam *)data)->activeMon;
 }
 extern void GbSave_LoadMainSaveBuffer(s32);
 extern u8 *Deck_Open(s32, s32, s32, s32);
@@ -3093,7 +3093,7 @@ extern void BattleParty_InitializeFallbackTeam(u8);
 /* Loads up to 6 party Pokémon from the Game Boy Transfer Pak save on port arg0, falling back to BattleParty_InitializeFallbackTeam if empty. */
 void Battle_LoadPlayerDeck(u8 arg0) {
     struct Team {
-        u8 bytes[1248];
+        u8 bytes[sizeof(BattleTeam)];
     };
     u8 *handle;
     s32 value;
@@ -3101,7 +3101,7 @@ void Battle_LoadPlayerDeck(u8 arg0) {
     value = arg0;
     sBattleTeams[arg0] = ((struct Team *)sBattleContext)[arg0].bytes;
     sBattleActivePartyMons[arg0] = (u8 *)sBattleTeams[arg0] + 24;
-    sBattleActiveMons[arg0] = (u8 *)sBattleTeams[arg0] + 1080;
+    sBattleActiveMons[arg0] = &sBattleTeams[arg0]->activeMon;
     GbSave_LoadMainSaveBuffer(value);
     handle = Deck_Open(32, value, 0, 0);
     sBattleTeams[arg0]->trainerType = 1;
@@ -3226,11 +3226,11 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
                 sBattleTeams[i] = &((struct Team *)sBattleContext)[i];
                 sBattleTeams[i]->activePartyIndex = 0;
                 sBattleActivePartyMons[i] = (u8 *)sBattleTeams[i] + 24;
-                sBattleActiveMons[i] = (u8 *)sBattleTeams[i] + 1080;
+                sBattleActiveMons[i] = &sBattleTeams[i]->activeMon;
                 sBattleTeams[i]->comActive = 0;
             }
-            *(struct BattleName *)((u8 *)sBattleTeams[0] + 1164) = *(struct BattleName *)sDefaultSide0TrainerName;
-            *(struct BattleName *)((u8 *)sBattleTeams[1] + 1164) = *(struct BattleName *)sDefaultSide1TrainerName;
+            *(struct BattleName *)sBattleTeams[0]->trainerName = *(struct BattleName *)sDefaultSide0TrainerName;
+            *(struct BattleName *)sBattleTeams[1]->trainerName = *(struct BattleName *)sDefaultSide1TrainerName;
             sSideSelectionStates[0].controllerPort0 = 0;
             sSideSelectionStates[1].controllerPort0 = 1;
             sSideSelectionStates[0].controllerPort1 = 2;
@@ -3240,8 +3240,8 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
             sBattleTeams[1] = &((struct Team *)sBattleContext)[1];
             sBattleActivePartyMons[0] = ((struct Team *)sBattleTeams[0])->rows[sBattleTeams[0]->activePartyIndex].bytes;
             sBattleActivePartyMons[1] = ((struct Team *)sBattleTeams[1])->rows[sBattleTeams[1]->activePartyIndex].bytes;
-            sBattleActiveMons[0] = (u8 *)sBattleTeams[0] + 1080;
-            sBattleActiveMons[1] = (u8 *)sBattleTeams[1] + 1080;
+            sBattleActiveMons[0] = &sBattleTeams[0]->activeMon;
+            sBattleActiveMons[1] = &sBattleTeams[1]->activeMon;
             sSideSelectionStates[0].controllerPort0 = sBattleTeams[0]->controllerPort0;
             sSideSelectionStates[0].controllerPort1 = sBattleTeams[0]->controllerPort1;
             sSideSelectionStates[1].controllerPort0 = sBattleTeams[1]->controllerPort0;

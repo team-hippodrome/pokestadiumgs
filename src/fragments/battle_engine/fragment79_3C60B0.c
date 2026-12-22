@@ -1486,21 +1486,21 @@ s32 func_8415A364(void) {
     WaterHeightMap *map;
     f32 tmp;
 
-    ((WaterHeightMap *)D_84187330)->counter++;
-    if (((WaterHeightMap *)D_84187330)->limit < ((WaterHeightMap *)D_84187330)->counter) {
+    D_84187330->unk_04++;
+    if (D_84187330->unk_08 < D_84187330->unk_04) {
         return -1;
     }
 
-    if (((WaterHeightMap *)D_84187330)->counter < 60) {
+    if (D_84187330->unk_04 < 60) {
         ptr = &((WaterHeightMap *)D_84187330)->nodes[0][0];
         for (j = 0; j < 16; j++) {
-            ptr->rotation += (30.0 * __sinf((((((WaterHeightMap *)D_84187330)->counter + j) % 15) * D_8418C5F8) / 15.0f)) + 10.0;
+            ptr->rotation += (30.0 * __sinf((((D_84187330->unk_04 + j) % 15) * D_8418C5F8) / 15.0f)) + 10.0;
             ptr++;
         }
         ((WaterHeightMap *)D_84187330)->waveScale += D_8418C600;
     } else {
         ptr = (WaterHeightNode *)(((u8 *)D_84187330) + 0x1038);
-        if (((((WaterHeightMap *)D_84187330)->counter - 60) % 90) < 70) {
+        if (((D_84187330->unk_04 - 60) % 90) < 70) {
             for (j = 0; j < 13; j++) {
                 if (0) {} // karodo
                 if (ptr->rotation > 0.0) {

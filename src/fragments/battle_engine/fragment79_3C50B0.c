@@ -156,7 +156,7 @@ void func_84155F28(u8 arg0, u8 arg1) {
     s32 i;
     u8 *party;
     context = func_8414A3A0(1 - arg0);
-    party = (u8 *) sBattleTeams[arg0] + arg1 * 88 + 24;
+    party = (u8 *)&sBattleTeams[arg0]->party[arg1];
     if (party[0] == 202) {
         record = &D_8419EE00[arg0].records[arg1];
         for (i = 0; i < 4; i++) {
@@ -207,7 +207,7 @@ void BattleMoveState_RefreshSelectedMoves(u8 side) {
 void BattleMoveState_CopyPartyStatToRecord(u8 side, u8 slot, u8 stat) {
     u8 *party;
 
-    party = (u8 *) sBattleTeams[side] + slot * 88 + 24;
+    party = (u8 *)&sBattleTeams[side]->party[slot];
     switch (stat) {
         case 0:
             D_8419EE00[side].records[slot].attack = *(u16 *)(party + 42);
