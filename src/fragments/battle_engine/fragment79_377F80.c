@@ -2,7 +2,6 @@
 #include "fragment79.h"
 #include "moves.h"
 
-extern u8 *D_84190198;
 // Queues animation ID arg0 (a MoveAnimRecord index) for func_841052AC and stores the
 // two participants it is played between in D_84190198 and D_8419019C.
 // func_841088CC (mode 1) is called as (move, attacker, opponent) and func_841087B8

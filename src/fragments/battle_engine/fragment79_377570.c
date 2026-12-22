@@ -246,7 +246,6 @@ void func_84108358(void) {
     }
 }
 
-extern s32 D_84190198;
 void func_841083B0(void) {
     s32 index;
 
