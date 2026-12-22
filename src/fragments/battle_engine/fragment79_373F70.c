@@ -31,9 +31,9 @@ s32 func_841047A4(u8 *arg0) {
 // and sets that word to 1; func_84104818 clears it again. When every entry up
 // to D_84190020 is in use, passes "Can't Alloc Hms Effect Dynamic"
 // to func_84105CA0 and returns NULL.
-u8 *func_841047AC(void) {
+S1_unk_D_86002F58_004_000 *func_841047AC(void) {
     s32 i;
-    u8 *entry;
+    S1_unk_D_86002F58_004_000 *entry;
 
     entry = NULL;
     i = 0;
@@ -67,30 +67,30 @@ void func_84104818(S1_unk_D_86002F58_004_000 *arg0) {
     ModelRenderer_ClearDisplayObject((u8 *)D_8418D2A0 + i * 0x16C);
 }
 void func_8410488C(u8 *arg0) {
-    u8 *ptr = *(u8 **)(arg0 + 0xC);
+    S1_unk_D_86002F58_004_000 *ptr = *(u8 **)(arg0 + 0xC);
     if (ptr != NULL) func_84104818(ptr);
 }
 
-void BattleAnim_SetModelAnimFrame(u8 *arg0, s16 arg1) {
+void BattleAnim_SetModelAnimFrame(S1_unk_D_86002F58_004_000 *arg0, s16 arg1) {
     ModelAnim_SetFrame(arg0, arg1);
 }
 
-void func_841048E0(u8 *arg0, s16 arg1) {
+void func_841048E0(S1_unk_D_86002F58_004_000 *arg0, s16 arg1) {
     Model_InitDisplayObject(arg0, 0, -1, D_8418CA20[arg1]);
 }
 
 extern void ModelAnim_BindTransformCurve(u8 *, s32, s32, s32);
-void BattleAnim_BindModelAnim(u8 *arg0, s16 arg1) {
+void BattleAnim_BindModelAnim(S1_unk_D_86002F58_004_000 *arg0, s16 arg1) {
     ModelAnim_BindTransformCurve(arg0, 0, D_8418CA20[arg1], 0x10000);
 }
 
-void BattleAnim_BindModelAnimReversed(u8 *arg0, s16 arg1) {
+void BattleAnim_BindModelAnimReversed(S1_unk_D_86002F58_004_000 *arg0, s16 arg1) {
     ModelAnim_BindTransformCurve(arg0, 0, D_8418CA20[arg1], 0xFFFF0000);
-    ModelAnim_SetFrame(arg0, (s16)(*(u16 *)(*(u8 **)(arg0 + 0x44) + 0xA) - 1));
+    ModelAnim_SetFrame(arg0, (s16)((arg0->unk_040.unk_04)->unk_0A - 1));
 }
 
-void func_841049B4(u8* arg0) {
-    ModelAnim_SetFrame(arg0, (s16)(*(u16*)(*(u8**)(arg0 + 0x44) + 0xA) - 1));
+void func_841049B4(S1_unk_D_86002F58_004_000 *arg0) {
+    ModelAnim_SetFrame(arg0, (s16)((arg0->unk_040.unk_04)->unk_0A - 1));
 }
 
 s32 BattleAnim_IsModelAnimComplete(u8 *arg0) {
@@ -210,16 +210,16 @@ void func_84104A00(Particle *arg0) {
 // at arg1+0x38, +0x2C, +0x44 and +0x50; when bit 0x10 of the word at model+8
 // is set, D_84190020 also receives the sum of the first two.
 
-u8 *func_84104D28(u8 *arg0, Particle *arg1, s32 arg2) {
-    u8 *obj;
-    u8 *state;
+S1_unk_D_86002F58_004_000 *func_84104D28(u8 *arg0, Particle *arg1, s32 arg2) {
+    S1_unk_D_86002F58_004_000 *obj;
+    ActivePokemon *state;
     u8 *model;
 
     obj = func_841047AC();
     state = arg1->unk_08;
     model = *(u8 **)arg0;
     if (obj != NULL) {
-        *(u8 **)(obj + 0x14) = arg1;
+        obj->unk_000.unk_14 = arg1;
         arg1->unk_0C = obj;
         arg1->unk_7E = arg2;
         if (ParticleMath_HasBits(model + 4, 1)) {
@@ -228,15 +228,15 @@ u8 *func_84104D28(u8 *arg0, Particle *arg1, s32 arg2) {
         } else {
             func_84104A00(arg1);
         }
-        *(f32 *)(obj + 0x24) = arg1->unk_38.x +
+        obj->unk_024.x = arg1->unk_38.x +
             arg1->unk_2C.x +
             arg1->unk_44.x +
             arg1->unk_50.x;
-        *(f32 *)(obj + 0x28) = arg1->unk_38.y +
+        obj->unk_024.y = arg1->unk_38.y +
             arg1->unk_2C.y +
             arg1->unk_44.y +
             arg1->unk_50.y;
-        *(f32 *)(obj + 0x2C) = arg1->unk_38.z +
+        obj->unk_024.z = arg1->unk_38.z +
             arg1->unk_2C.z +
             arg1->unk_44.z +
             arg1->unk_50.z;
@@ -254,11 +254,11 @@ u8 *func_84104D28(u8 *arg0, Particle *arg1, s32 arg2) {
         func_84102750(arg1->unk_0C, model);
         if (*(s16 *)(*(u8 **)(model + 0x14))) {
             func_841048E0(obj, *(s16 *)(*(u8 **)(model + 0x14)));
-            if (state[2] & 2) {
-                obj[2] |= 2;
+            if (state->displayObject.unk_000.unk_02 & 2) {
+                obj->unk_000.unk_02 |= 2;
             }
             if (ParticleMath_HasBits(model + 8, 2)) {
-                *(s16 *)(obj + 0x18) = 3;
+                obj->animType = 3;
             }
         }
         if (*(s16 *)(*(u8 **)(model + 0x14) + 2)) {
@@ -273,19 +273,19 @@ u8 *func_84104D28(u8 *arg0, Particle *arg1, s32 arg2) {
                 func_841049B4(obj);
             }
         }
-        obj[0x1D] = arg1->unk_87;
+        obj->materialAlpha = arg1->unk_87;
     }
     return obj;
 }
 /* mkdraft:func_84104D28 end */
 
-u8 *func_84104F54(Particle *arg0) {
-    u8 *value;
+S1_unk_D_86002F58_004_000 *func_84104F54(Particle *arg0) {
+    S1_unk_D_86002F58_004_000 *value;
     value = func_841047AC();
     if (value != NULL) {
-        *(u8 **)(value + 0x14) = arg0;
+        value->unk_000.unk_14 = arg0;
         arg0->unk_0C = value;
-        BattleAnim_GetPointAlongCameraRay(value + 0x24, 50.0f);
+        BattleAnim_GetPointAlongCameraRay((u8 *) &value->unk_024, 50.0f);
         func_841048E0(value, 0x130);
     }
     return value;
