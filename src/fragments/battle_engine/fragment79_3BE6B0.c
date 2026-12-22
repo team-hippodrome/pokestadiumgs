@@ -101,7 +101,7 @@ void func_8414EFF0(u8 *arg0) {
     BattleState_PushSnapshot();
     if (arg0[0] & 4) {
         state = func_8414C98C(arg0);
-        if (*(u16 *)(func_84154B64(other) + 0x28) == 0) {
+        if (func_84154B64(other)->hp == 0) {
             m1 = func_841493E8();
             *(u8 *)((u32)state + (u32)other + 2) = m1;
             m2 = func_841493E8();
@@ -132,7 +132,7 @@ void func_8414EFF0(u8 *arg0) {
     if (sBattleContext->weatherTurns == 1) {
         ((u8 *)func_84154B0C())[0x198] = 0;
     }
-    if (*(u16 *)(func_84154B64(other) + 0x28) == 0) {
+    if (func_84154B64(other)->hp == 0) {
         m3 = func_841493E8();
         other_slot[2] = m3;
         m4 = func_841493E8();

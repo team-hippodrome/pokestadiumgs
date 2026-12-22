@@ -40,8 +40,8 @@ s32 func_841486B0(u8 arg0, u8 arg1) {
     s32 q;
     s32 x;
 
-    p = func_84156618(arg0, func_84154B30(arg0)[1], 0x4);
-    q = func_84156618(arg0, func_84154B30(arg0)[1], 0x8);
+    p = func_84156618(arg0, func_84154B30(arg0)->unk_01, 0x4);
+    q = func_84156618(arg0, func_84154B30(arg0)->unk_01, 0x8);
     x = func_800630C0(arg1);
 
     if (p != 0 && q != 0) {
@@ -66,8 +66,8 @@ void func_841487A8(u8 *arg0) {
     u8 move;
     Fragment79DamageContext calc;
     u8 info[0xC];
-    u8 *rec;
-    u8 *otherRec;
+    unk_func_84154C10 *rec;
+    unk_func_84154C10 *otherRec;
     s32 v;
 
     side = arg0[0];
@@ -85,26 +85,26 @@ void func_841487A8(u8 *arg0) {
         case 0x07:
             return;
         case 0x26:
-            if (!(otherRec[0x19] & 0x20)) {
+            if (!(otherRec->unk_19 & 0x20)) {
                 return;
             }
             break;
         case 0x5C:
-            if (((unk_D_84195200 *)rec)->unk_26 & 0x20) {
+            if (rec->statusCondition & 0x20) {
                 return;
             }
             break;
         case 0x6C:
         case 0x7D:
-            if ((((unk_D_84195200 *)rec)->unk_26 & 7) && !BattleRecord_HasMove(rec, 0xD6)) {
+            if ((rec->statusCondition & 7) && !BattleRecord_HasMove(rec, 0xD6)) {
                 return;
             }
             break;
         default:
-            if (((unk_D_84195200 *)rec)->unk_26 & 0x20) {
+            if (rec->statusCondition & 0x20) {
                 return;
             }
-            if ((((unk_D_84195200 *)rec)->unk_26 & 7) && !BattleRecord_HasMove(rec, 0xD6)) {
+            if ((rec->statusCondition & 7) && !BattleRecord_HasMove(rec, 0xD6)) {
                 return;
             }
             if (calc.power == 0) {
@@ -147,13 +147,13 @@ void func_841487A8(u8 *arg0) {
 
 void func_84148A4C(u8 *arg0) {
     s32 i;
-    u8 *value;
+    unk_func_84154C10 *value;
 
     value = func_84154B64(arg0[0]);
     i = 1;
     do {
         arg0[1] = (u8)i;
-        if (Pokemon_IsMoveLegal(value[0], i & 0xFF, value[0xC]) != 0) {
+        if (Pokemon_IsMoveLegal(value->species, i & 0xFF, value->level) != 0) {
             func_841487A8(arg0);
         }
         i += 1;
@@ -227,8 +227,8 @@ s32 func_84148C74(u8 arg0) {
     record[0] = arg0;
     value = func_84155D5C(
         arg0,
-        func_84154B30(arg0)[1],
-        func_84154B30((1 - (u32)arg0) & 0xFF)[1]
+        func_84154B30(arg0)->unk_01,
+        func_84154B30((1 - (u32)arg0) & 0xFF)->unk_01
     );
     record[1] = value;
     if (value != 0) {
@@ -236,7 +236,7 @@ s32 func_84148C74(u8 arg0) {
         func_84148B40(record);
         return record[3];
     }
-    if (func_84156618(arg0, func_84154B30(arg0)[1], 2) != 0) {
+    if (func_84156618(arg0, func_84154B30(arg0)->unk_01, 2) != 0) {
         func_84148AC8(record);
         return record[3];
     }
@@ -814,7 +814,7 @@ void func_84149FB8(u8 *arg0) {
 /* mkdraft:func_84149FB8 end */
 
 extern u8 Move_GetType(u8);
-extern s32 func_84155574(u8 *, u8);
+extern s32 func_84155574(unk_func_84154C10 *, u8);
 void func_8414A0C8(u8 *arg0) {
     s32 difference;
     s32 result;

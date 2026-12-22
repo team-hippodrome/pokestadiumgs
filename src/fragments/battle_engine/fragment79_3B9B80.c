@@ -232,7 +232,7 @@ void func_8414A59C(u8 *recp, u8 side) {
         if (ent->unk01 & 1) {
             r1 <<= 2;
         }
-        if (func_84154B64(other)[0x19] & 0x40) {
+        if (func_84154B64(other)->unk_19 & 0x40) {
             r0 >>= 2;
         }
         if ((rec->flags & 2) && !(rec->flags & 4)) {
@@ -856,6 +856,6 @@ u8 *func_8414C98C(u8 *record) {
 
 void func_8414C9AC(u8 *arg0, u8 arg1) {
     arg0[0] = arg1;
-    arg0[2] = func_84154B30(0)[1];
-    arg0[3] = func_84154B30(1)[1];
+    arg0[2] = func_84154B30(0)->unk_01;
+    arg0[3] = func_84154B30(1)->unk_01;
 }

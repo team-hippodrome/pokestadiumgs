@@ -5171,7 +5171,7 @@ s32 Battle_SelectTurnOrder(void) {
 
 extern void Battle_ResolveOpponentFaint(u8);
 void func_84132300(void) {
-    if ((*(u16 *)((u8 *)(*sBattleActivePartyMons) + (0x26))) == 0) {
+    if (((*sBattleActivePartyMons)->hp) == 0) {
         Battle_ResolveOpponentFaint(1);
     }
     if ((*(u16 *)((u8 *)(sBattleActivePartyMon1) + (0x26))) == 0) {

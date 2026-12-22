@@ -6,7 +6,7 @@
 
 
 /* mkdraft:func_84154820 begin */
-extern s32 func_84154FC4(u8 *, u8, u8);
+extern s32 func_84154FC4(unk_func_84154C10 *, u8, u8);
 
 // D_8419E780 is an array of 0xCC-byte side records (func_84154B30 returns
 // D_8419E780 + arg0 * 0xCC for the same array), so a record pointer makes an
@@ -30,7 +30,7 @@ void func_84154820(u8 arg0, u8 arg1) {
     if (p[0] != arg1) {
         p[1] = arg1;
         func_84154FC4(p + 8, arg0, arg1);
-        ((struct unk_D_8419E780 *)((u32)D_8419E84C + (8 - arg0 * 0xCC)))->unk_15 &= ~0x80;
+        ((unk_func_84154C10 *)((u32)D_8419E84C + (8 - arg0 * 0xCC)))->unk_15 &= ~0x80;
     }
 }
 /* mkdraft:func_84154820 end */
@@ -100,11 +100,11 @@ u8 func_84154B24(void) {
     return D_8419E91A;
 }
 
-u8 *func_84154B30(u8 arg0) {
+unk_D_8419E780 *func_84154B30(u8 arg0) {
     return D_8419E780 + arg0 * 0xCC;
 }
 
-u8 *func_84154B64(u8 arg0) {
+unk_func_84154C10 *func_84154B64(u8 arg0) {
     return D_8419E780 + arg0 * 0xCC + 8;
 }
 
@@ -121,197 +121,197 @@ s32 func_84154B9C(u8 arg0, u16 arg1) {
 }
 
 
-void func_84154C10(u8 *arg0, u8 arg1) {
+void func_84154C10(unk_func_84154C10 *arg0, u8 arg1) {
     BattleMonRuntime *value = sBattleActiveMons[arg1];
     BattleMon *aux = sBattleActivePartyMons[arg1];
-    arg0[0] = value->species;
-    arg0[1] = aux->heldItem;
-    ((unk_D_84195200 *)arg0)->unk_26 = aux->statusCondition;
-    arg0[2] = value->type1;
-    arg0[3] = value->type2;
-    arg0[4] = value->moves[0];
-    arg0[5] = value->moves[1];
-    arg0[6] = value->moves[2];
-    arg0[7] = value->moves[3];
-    arg0[8] = value->pp[0];
-    arg0[9] = value->pp[1];
-    arg0[0xA] = value->pp[2];
-    arg0[0xB] = value->pp[3];
-    arg0[0xC] = aux->level;
-    ((unk_D_84195200 *)arg0)->unk_28 = aux->hp;
-    ((unk_D_84195200 *)arg0)->unk_2A = aux->maxHp;
-    ((unk_D_84195200 *)arg0)->unk_2C = value->unmodifiedAttack;
-    ((unk_D_84195200 *)arg0)->unk_2E = value->unmodifiedDefense;
-    ((unk_D_84195200 *)arg0)->unk_30 = value->unmodifiedSpeed;
-    ((unk_D_84195200 *)arg0)->unk_32 = value->unmodifiedSpecialAttack;
-    ((unk_D_84195200 *)arg0)->unk_34 = value->unmodifiedSpecialDefense;
-    ((unk_D_84195200 *)arg0)->unk_36 = value->modifiedAttack;
-    ((unk_D_84195200 *)arg0)->unk_38 = value->modifiedDefense;
-    ((unk_D_84195200 *)arg0)->unk_3A = value->modifiedSpeed;
-    ((unk_D_84195200 *)arg0)->unk_3C = value->modifiedSpecialAttack;
-    ((unk_D_84195200 *)arg0)->unk_3E = value->modifiedSpecialDefense;
-    arg0[0xD] = value->statStages[0];
-    arg0[0xE] = value->statStages[1];
-    arg0[0xF] = value->statStages[2];
-    arg0[0x10] = value->statStages[3];
-    arg0[0x11] = value->statStages[4];
-    arg0[0x12] = value->statStages[5];
-    arg0[0x13] = value->statStages[6];
-    arg0[0x14] = aux->friendship;
-    ((unk_D_84195200 *)arg0)->unk_40 = value->dvs;
-    ((unk_D_84195200 *)arg0)->unk_42 = value->substituteHp;
-    arg0[0x15] = value->unk_0D;
-    arg0[0x16] = value->unk_0E;
-    arg0[0x17] = value->unk_0F;
-    arg0[0x18] = value->unk_10;
-    arg0[0x19] = value->unk_11;
-    arg0[0x1A] = value->unk_12;
-    arg0[0x1B] = value->unk_13[0];
-    arg0[0x1C] = value->unk_13[1];
-    arg0[0x1D] = value->unk_13[2];
-    arg0[0x1E] = value->unk_13[3];
-    arg0[0x1F] = value->unk_13[4];
-    arg0[0x20] = value->unk_13[5];
-    arg0[0x21] = value->unk_13[6];
-    arg0[0x23] = value->unk_1B;
-    arg0[0x24] = value->unk_26[0];
-    arg0[0x25] = value->unk_26[1];
-    ((unk_D_84195200 *)arg0)->unk_44 = ((unk_D_84195200 *)value)->unk_4C;
+    arg0->species = value->species;
+    arg0->heldItem = aux->heldItem;
+    arg0->statusCondition = aux->statusCondition;
+    arg0->type1 = value->type1;
+    arg0->type2 = value->type2;
+    arg0->moves[0] = value->moves[0];
+    arg0->moves[1] = value->moves[1];
+    arg0->moves[2] = value->moves[2];
+    arg0->moves[3] = value->moves[3];
+    arg0->pp[0] = value->pp[0];
+    arg0->pp[1] = value->pp[1];
+    arg0->pp[2] = value->pp[2];
+    arg0->pp[3] = value->pp[3];
+    arg0->level = aux->level;
+    arg0->hp = aux->hp;
+    arg0->maxHp = aux->maxHp;
+    arg0->unmodifiedAttack = value->unmodifiedAttack;
+    arg0->unmodifiedDefense = value->unmodifiedDefense;
+    arg0->unmodifiedSpeed = value->unmodifiedSpeed;
+    arg0->unmodifiedSpecialAttack = value->unmodifiedSpecialAttack;
+    arg0->unmodifiedSpecialDefense = value->unmodifiedSpecialDefense;
+    arg0->modifiedAttack = value->modifiedAttack;
+    arg0->modifiedDefense = value->modifiedDefense;
+    arg0->modifiedSpeed = value->modifiedSpeed;
+    arg0->modifiedSpecialAttack = value->modifiedSpecialAttack;
+    arg0->modifiedSpecialDefense = value->modifiedSpecialDefense;
+    arg0->statStages[0] = value->statStages[0];
+    arg0->statStages[1] = value->statStages[1];
+    arg0->statStages[2] = value->statStages[2];
+    arg0->statStages[3] = value->statStages[3];
+    arg0->statStages[4] = value->statStages[4];
+    arg0->statStages[5] = value->statStages[5];
+    arg0->statStages[6] = value->statStages[6];
+    arg0->friendship = aux->friendship;
+    arg0->dvs = value->dvs;
+    arg0->substituteHp = value->substituteHp;
+    arg0->unk_15 = value->unk_0D;
+    arg0->unk_16 = value->unk_0E;
+    arg0->unk_17 = value->unk_0F;
+    arg0->unk_18 = value->unk_10;
+    arg0->unk_19 = value->unk_11;
+    arg0->unk_1A = value->unk_12;
+    arg0->unk_1B = value->unk_13[0];
+    arg0->unk_1C = value->unk_13[1];
+    arg0->unk_1D = value->unk_13[2];
+    arg0->unk_1E = value->unk_13[3];
+    arg0->unk_1F = value->unk_13[4];
+    arg0->unk_20 = value->unk_13[5];
+    arg0->unk_21 = value->unk_13[6];
+    arg0->unk_23 = value->unk_1B;
+    arg0->unk_24 = value->unk_26[0];
+    arg0->unk_25 = value->unk_26[1];
+    arg0->unk_44 = ((unk_D_84195200 *)value)->unk_4C;
 
-    arg0[0x22] = value->unk_13[7];
-    ((unk_D_84195200 *)arg0)->unk_46 = value->unk_30;
-    *(u32 *)(arg0 + 0x48) = value->minimized;
+    arg0->unk_22 = value->unk_13[7];
+    arg0->unk_46 = value->unk_30;
+    arg0->minimized = value->minimized;
 }
 
 
-void func_84154DF8(u8 *arg0, u8 arg1, u8 arg2) {
+void func_84154DF8(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     u8 *p;
     p = (u8 *) sBattleTeams[arg1] + arg2 * 88 + 0x18;
-    arg0[0] = p[0];
-    arg0[1] = p[1];
-    ((unk_D_84195200 *)arg0)->unk_26 = p[0x24];
-    arg0[2] = Pokemon_GetType1(p[0]);
-    arg0[3] = Pokemon_GetType2(p[0]);
-    arg0[4] = p[2];
-    arg0[5] = p[3];
-    arg0[6] = p[4];
-    arg0[7] = p[5];
-    arg0[8] = p[0x18];
-    arg0[9] = p[0x19];
-    arg0[0xA] = p[0x1A];
-    arg0[0xB] = p[0x1B];
-    arg0[0xC] = p[0x1D];
-    ((unk_D_84195200 *)arg0)->unk_28 = ((unk_D_84195200 *)p)->unk_26;
-    ((unk_D_84195200 *)arg0)->unk_2A = ((unk_D_84195200 *)p)->unk_28;
-    ((unk_D_84195200 *)arg0)->unk_2C = ((unk_D_84195200 *)p)->unk_2A;
-    ((unk_D_84195200 *)arg0)->unk_2E = ((unk_D_84195200 *)p)->unk_2C;
-    ((unk_D_84195200 *)arg0)->unk_30 = ((unk_D_84195200 *)p)->unk_2E;
-    ((unk_D_84195200 *)arg0)->unk_32 = ((unk_D_84195200 *)p)->unk_30;
-    ((unk_D_84195200 *)arg0)->unk_34 = ((unk_D_84195200 *)p)->unk_32;
-    ((unk_D_84195200 *)arg0)->unk_36 = ((unk_D_84195200 *)p)->unk_2A;
-    ((unk_D_84195200 *)arg0)->unk_38 = ((unk_D_84195200 *)p)->unk_2C;
-    ((unk_D_84195200 *)arg0)->unk_3A = ((unk_D_84195200 *)p)->unk_2E;
-    ((unk_D_84195200 *)arg0)->unk_3C = ((unk_D_84195200 *)p)->unk_30;
-    ((unk_D_84195200 *)arg0)->unk_3E = ((unk_D_84195200 *)p)->unk_32;
-    arg0[0xD] = 7;
-    arg0[0xE] = 7;
-    arg0[0xF] = 7;
-    arg0[0x10] = 7;
-    arg0[0x11] = 7;
-    arg0[0x12] = 7;
-    arg0[0x13] = 7;
-    arg0[0x14] = p[0x1C];
-    ((unk_D_84195200 *)arg0)->unk_40 = ((unk_D_84195200 *)p)->unk_16;
-    ((unk_D_84195200 *)arg0)->unk_42 = 0;
-    arg0[0x15] = 0;
-    arg0[0x16] = 0;
-    arg0[0x17] = 0;
-    arg0[0x18] = 0;
-    arg0[0x19] = 0;
-    arg0[0x1A] = 0;
-    arg0[0x1B] = 0;
-    arg0[0x1C] = 0;
-    arg0[0x1D] = 0;
-    arg0[0x1E] = 0;
-    arg0[0x1F] = 0;
-    arg0[0x20] = 0;
-    arg0[0x21] = 0;
-    arg0[0x23] = 0;
-    arg0[0x24] = 0;
-    arg0[0x25] = 0;
-    ((unk_D_84195200 *)arg0)->unk_44 = 0;
-    arg0[0x22] = 0;
-    ((unk_D_84195200 *)arg0)->unk_46 = 0;
-    *(s32 *)(arg0 + 0x48) = 0;
+    arg0->species = p[0];
+    arg0->heldItem = p[1];
+    arg0->statusCondition = p[0x24];
+    arg0->type1 = Pokemon_GetType1(p[0]);
+    arg0->type2 = Pokemon_GetType2(p[0]);
+    arg0->moves[0] = p[2];
+    arg0->moves[1] = p[3];
+    arg0->moves[2] = p[4];
+    arg0->moves[3] = p[5];
+    arg0->pp[0] = p[0x18];
+    arg0->pp[1] = p[0x19];
+    arg0->pp[2] = p[0x1A];
+    arg0->pp[3] = p[0x1B];
+    arg0->level = p[0x1D];
+    arg0->hp = ((unk_D_84195200 *)p)->unk_26;
+    arg0->maxHp = ((unk_D_84195200 *)p)->unk_28;
+    arg0->unmodifiedAttack = ((unk_D_84195200 *)p)->unk_2A;
+    arg0->unmodifiedDefense = ((unk_D_84195200 *)p)->unk_2C;
+    arg0->unmodifiedSpeed = ((unk_D_84195200 *)p)->unk_2E;
+    arg0->unmodifiedSpecialAttack = ((unk_D_84195200 *)p)->unk_30;
+    arg0->unmodifiedSpecialDefense = ((unk_D_84195200 *)p)->unk_32;
+    arg0->modifiedAttack = ((unk_D_84195200 *)p)->unk_2A;
+    arg0->modifiedDefense = ((unk_D_84195200 *)p)->unk_2C;
+    arg0->modifiedSpeed = ((unk_D_84195200 *)p)->unk_2E;
+    arg0->modifiedSpecialAttack = ((unk_D_84195200 *)p)->unk_30;
+    arg0->modifiedSpecialDefense = ((unk_D_84195200 *)p)->unk_32;
+    arg0->statStages[0] = 7;
+    arg0->statStages[1] = 7;
+    arg0->statStages[2] = 7;
+    arg0->statStages[3] = 7;
+    arg0->statStages[4] = 7;
+    arg0->statStages[5] = 7;
+    arg0->statStages[6] = 7;
+    arg0->friendship = p[0x1C];
+    arg0->dvs = ((unk_D_84195200 *)p)->unk_16;
+    arg0->substituteHp = 0;
+    arg0->unk_15 = 0;
+    arg0->unk_16 = 0;
+    arg0->unk_17 = 0;
+    arg0->unk_18 = 0;
+    arg0->unk_19 = 0;
+    arg0->unk_1A = 0;
+    arg0->unk_1B = 0;
+    arg0->unk_1C = 0;
+    arg0->unk_1D = 0;
+    arg0->unk_1E = 0;
+    arg0->unk_1F = 0;
+    arg0->unk_20 = 0;
+    arg0->unk_21 = 0;
+    arg0->unk_23 = 0;
+    arg0->unk_24 = 0;
+    arg0->unk_25 = 0;
+    arg0->unk_44 = 0;
+    arg0->unk_22 = 0;
+    arg0->unk_46 = 0;
+    *(s32 *)((u8 *) arg0 + 0x48) = 0;
 }
 
 
 
-s32 func_84154FC4(u8 *arg0, u8 arg1, u8 arg2) {
+s32 func_84154FC4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     u8 *side;
     u8 *state;
 
     state = (u8 *) sBattleTeams[arg1] + arg2 * 0x58;
     side = D_8419E780 + (u32)arg1 * 0xCC + (u32)arg2 * 0x14;
 
-    arg0[0] = state[0x18];
-    arg0[1] = side[0x5C];
+    arg0->species = state[0x18];
+    arg0->heldItem = side[0x5C];
     side += 0x54;
     state += 0x18;
-    ((unk_D_84195200 *)arg0)->unk_26 = state[0x24];
-    arg0[2] = Pokemon_GetType1(state[0]);
-    arg0[3] = Pokemon_GetType2(state[0]);
-    arg0[4] = side[0];
-    arg0[5] = side[1];
-    arg0[6] = side[2];
-    arg0[7] = side[3];
-    arg0[8] = side[4];
-    arg0[9] = side[5];
-    arg0[0xA] = side[6];
-    arg0[0xB] = side[7];
-    arg0[0xC] = state[0x1D];
-    ((unk_D_84195200 *)arg0)->unk_28 = *(u16 *)(state + 0x26);
-    ((unk_D_84195200 *)arg0)->unk_2A = *(u16 *)(state + 0x28);
-    ((unk_D_84195200 *)arg0)->unk_2C = *(u16 *)(side + 0xA);
-    ((unk_D_84195200 *)arg0)->unk_2E = ((unk_D_84195200 *)side)->unk_0C;
-    ((unk_D_84195200 *)arg0)->unk_30 = ((unk_D_84195200 *)side)->unk_0E;
-    ((unk_D_84195200 *)arg0)->unk_32 = ((unk_D_84195200 *)side)->unk_10;
-    ((unk_D_84195200 *)arg0)->unk_34 = ((unk_D_84195200 *)side)->unk_12;
-    ((unk_D_84195200 *)arg0)->unk_36 = *(u16 *)(side + 0xA);
-    ((unk_D_84195200 *)arg0)->unk_38 = ((unk_D_84195200 *)side)->unk_0C;
-    ((unk_D_84195200 *)arg0)->unk_3A = ((unk_D_84195200 *)side)->unk_0E;
-    ((unk_D_84195200 *)arg0)->unk_3C = ((unk_D_84195200 *)side)->unk_10;
-    ((unk_D_84195200 *)arg0)->unk_3E = ((unk_D_84195200 *)side)->unk_12;
-    arg0[0xD] = 7;
-    arg0[0xE] = 7;
-    arg0[0xF] = 7;
-    arg0[0x10] = 7;
-    arg0[0x11] = 7;
-    arg0[0x12] = 7;
-    arg0[0x13] = 7;
-    arg0[0x14] = side[9];
-    ((unk_D_84195200 *)arg0)->unk_40 = *(u16 *)(state + 0x16);
-    ((unk_D_84195200 *)arg0)->unk_42 = 0;
-    arg0[0x15] = 0;
-    arg0[0x16] = 0;
-    arg0[0x17] = 0;
-    arg0[0x18] = 0;
-    arg0[0x19] = 0;
-    arg0[0x1A] = 0;
-    arg0[0x1B] = 0;
-    arg0[0x1C] = 0;
-    arg0[0x1D] = 0;
-    arg0[0x1E] = 0;
-    arg0[0x1F] = 0;
-    arg0[0x20] = 0;
-    arg0[0x21] = 0;
-    arg0[0x23] = 0;
-    arg0[0x24] = 0;
-    arg0[0x25] = 0;
-    ((unk_D_84195200 *)arg0)->unk_44 = 0;
-    arg0[0x22] = 0;
-    ((unk_D_84195200 *)arg0)->unk_46 = 0;
-    *(s32 *)(arg0 + 0x48) = 0;
+    arg0->statusCondition = state[0x24];
+    arg0->type1 = Pokemon_GetType1(state[0]);
+    arg0->type2 = Pokemon_GetType2(state[0]);
+    arg0->moves[0] = side[0];
+    arg0->moves[1] = side[1];
+    arg0->moves[2] = side[2];
+    arg0->moves[3] = side[3];
+    arg0->pp[0] = side[4];
+    arg0->pp[1] = side[5];
+    arg0->pp[2] = side[6];
+    arg0->pp[3] = side[7];
+    arg0->level = state[0x1D];
+    arg0->hp = *(u16 *)(state + 0x26);
+    arg0->maxHp = *(u16 *)(state + 0x28);
+    arg0->unmodifiedAttack = *(u16 *)(side + 0xA);
+    arg0->unmodifiedDefense = ((unk_D_84195200 *)side)->unk_0C;
+    arg0->unmodifiedSpeed = ((unk_D_84195200 *)side)->unk_0E;
+    arg0->unmodifiedSpecialAttack = ((unk_D_84195200 *)side)->unk_10;
+    arg0->unmodifiedSpecialDefense = ((unk_D_84195200 *)side)->unk_12;
+    arg0->modifiedAttack = *(u16 *)(side + 0xA);
+    arg0->modifiedDefense = ((unk_D_84195200 *)side)->unk_0C;
+    arg0->modifiedSpeed = ((unk_D_84195200 *)side)->unk_0E;
+    arg0->modifiedSpecialAttack = ((unk_D_84195200 *)side)->unk_10;
+    arg0->modifiedSpecialDefense = ((unk_D_84195200 *)side)->unk_12;
+    arg0->statStages[0] = 7;
+    arg0->statStages[1] = 7;
+    arg0->statStages[2] = 7;
+    arg0->statStages[3] = 7;
+    arg0->statStages[4] = 7;
+    arg0->statStages[5] = 7;
+    arg0->statStages[6] = 7;
+    arg0->friendship = side[9];
+    arg0->dvs = *(u16 *)(state + 0x16);
+    arg0->substituteHp = 0;
+    arg0->unk_15 = 0;
+    arg0->unk_16 = 0;
+    arg0->unk_17 = 0;
+    arg0->unk_18 = 0;
+    arg0->unk_19 = 0;
+    arg0->unk_1A = 0;
+    arg0->unk_1B = 0;
+    arg0->unk_1C = 0;
+    arg0->unk_1D = 0;
+    arg0->unk_1E = 0;
+    arg0->unk_1F = 0;
+    arg0->unk_20 = 0;
+    arg0->unk_21 = 0;
+    arg0->unk_23 = 0;
+    arg0->unk_24 = 0;
+    arg0->unk_25 = 0;
+    arg0->unk_44 = 0;
+    arg0->unk_22 = 0;
+    arg0->unk_46 = 0;
+    *(s32 *)((u8 *) arg0 + 0x48) = 0;
 }
 
 /* mkdraft:func_841551D4 begin */
@@ -319,7 +319,7 @@ extern u8 *func_84156590(u8, u8);
 extern u8 *func_841565E0(u8 arg0);
 
 
-void func_841551D4(u8 *arg0, u8 arg1, u8 arg2) {
+void func_841551D4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     u8 *sp1C;
     u8 *temp_v0;
     BattleMonRuntime *temp_v1;
@@ -329,62 +329,62 @@ void func_841551D4(u8 *arg0, u8 arg1, u8 arg2) {
     temp_v0 = func_84156590(arg1, arg2);
     temp_v1 = sBattleActiveMons[arg1];
     temp_a1 = (u8 *) sBattleTeams[arg1] + arg2 * 0x58 + 0x18;
-    arg0[0] = temp_v1->species;
-    arg0[1] = temp_v0[0xB];
-    *(s16 *)(arg0 + 0x26) = temp_a1[0x24];
-    arg0[2] = temp_v1->type1;
-    arg0[3] = temp_v1->type2;
-    arg0[4] = sp1C[1];
-    arg0[5] = sp1C[2];
-    arg0[6] = sp1C[3];
-    arg0[7] = sp1C[4];
-    arg0[8] = temp_v1->pp[0];
-    arg0[9] = temp_v1->pp[1];
-    arg0[0xA] = temp_v1->pp[2];
-    arg0[0xB] = temp_v1->pp[3];
-    arg0[0xC] = temp_a1[0x1D];
-    ((unk_D_84195200 *)arg0)->unk_28 = *(u16 *)(temp_a1 + 0x26);
-    ((unk_D_84195200 *)arg0)->unk_2A = *(u16 *)(temp_a1 + 0x28);
-    ((unk_D_84195200 *)arg0)->unk_2C = *(u16 *)(temp_v0 + 0xE);
-    ((unk_D_84195200 *)arg0)->unk_2E = *(u16 *)(temp_v0 + 0x10);
-    ((unk_D_84195200 *)arg0)->unk_30 = *(u16 *)(temp_v0 + 0x12);
-    ((unk_D_84195200 *)arg0)->unk_32 = *(u16 *)(temp_v0 + 0x14);
-    ((unk_D_84195200 *)arg0)->unk_34 = *(u16 *)(temp_v0 + 0x16);
-    ((unk_D_84195200 *)arg0)->unk_36 = *(u16 *)(sp1C + 6);
-    ((unk_D_84195200 *)arg0)->unk_38 = *(u16 *)(sp1C + 8);
-    ((unk_D_84195200 *)arg0)->unk_3A = *(u16 *)(sp1C + 0xA);
-    ((unk_D_84195200 *)arg0)->unk_3C = *(u16 *)(sp1C + 0xC);
-    ((unk_D_84195200 *)arg0)->unk_3E = *(u16 *)(sp1C + 0xE);
-    arg0[0xD] = temp_v1->statStages[0];
-    arg0[0xE] = temp_v1->statStages[1];
-    arg0[0xF] = temp_v1->statStages[2];
-    arg0[0x10] = temp_v1->statStages[3];
-    arg0[0x11] = temp_v1->statStages[4];
-    arg0[0x12] = temp_v1->statStages[5];
-    arg0[0x13] = temp_v1->statStages[6];
-    arg0[0x14] = temp_v0[0xC];
-    ((unk_D_84195200 *)arg0)->unk_40 = *(u16 *)(temp_a1 + 0x16);
-    ((unk_D_84195200 *)arg0)->unk_42 = temp_v1->substituteHp;
-    arg0[0x15] = temp_v1->unk_0D;
-    arg0[0x16] = temp_v1->unk_0E;
-    arg0[0x17] = temp_v1->unk_0F;
-    arg0[0x18] = temp_v1->unk_10;
-    arg0[0x19] = temp_v1->unk_11;
-    arg0[0x1A] = temp_v1->unk_12;
-    arg0[0x1B] = temp_v1->unk_13[0];
-    arg0[0x1C] = temp_v1->unk_13[1];
-    arg0[0x1D] = temp_v1->unk_13[2];
-    arg0[0x1E] = temp_v1->unk_13[3];
-    arg0[0x1F] = temp_v1->unk_13[4];
-    arg0[0x20] = temp_v1->unk_13[5];
-    arg0[0x21] = temp_v1->unk_13[6];
-    arg0[0x23] = temp_v1->unk_1B;
-    arg0[0x24] = temp_v1->unk_26[0];
-    arg0[0x25] = temp_v1->unk_26[1];
-    *(s16 *)(arg0 + 0x44) = temp_v1->effectCounter;
-    arg0[0x22] = temp_v1->unk_13[7];
-    ((unk_D_84195200 *)arg0)->unk_46 = temp_v1->unk_30;
-    *(s32 *)(arg0 + 0x48) = temp_v1->minimized;
+    arg0->species = temp_v1->species;
+    arg0->heldItem = temp_v0[0xB];
+    *(s16 *)((u8 *) arg0 + 0x26) = temp_a1[0x24];
+    arg0->type1 = temp_v1->type1;
+    arg0->type2 = temp_v1->type2;
+    arg0->moves[0] = sp1C[1];
+    arg0->moves[1] = sp1C[2];
+    arg0->moves[2] = sp1C[3];
+    arg0->moves[3] = sp1C[4];
+    arg0->pp[0] = temp_v1->pp[0];
+    arg0->pp[1] = temp_v1->pp[1];
+    arg0->pp[2] = temp_v1->pp[2];
+    arg0->pp[3] = temp_v1->pp[3];
+    arg0->level = temp_a1[0x1D];
+    arg0->hp = *(u16 *)(temp_a1 + 0x26);
+    arg0->maxHp = *(u16 *)(temp_a1 + 0x28);
+    arg0->unmodifiedAttack = *(u16 *)(temp_v0 + 0xE);
+    arg0->unmodifiedDefense = *(u16 *)(temp_v0 + 0x10);
+    arg0->unmodifiedSpeed = *(u16 *)(temp_v0 + 0x12);
+    arg0->unmodifiedSpecialAttack = *(u16 *)(temp_v0 + 0x14);
+    arg0->unmodifiedSpecialDefense = *(u16 *)(temp_v0 + 0x16);
+    arg0->modifiedAttack = *(u16 *)(sp1C + 6);
+    arg0->modifiedDefense = *(u16 *)(sp1C + 8);
+    arg0->modifiedSpeed = *(u16 *)(sp1C + 0xA);
+    arg0->modifiedSpecialAttack = *(u16 *)(sp1C + 0xC);
+    arg0->modifiedSpecialDefense = *(u16 *)(sp1C + 0xE);
+    arg0->statStages[0] = temp_v1->statStages[0];
+    arg0->statStages[1] = temp_v1->statStages[1];
+    arg0->statStages[2] = temp_v1->statStages[2];
+    arg0->statStages[3] = temp_v1->statStages[3];
+    arg0->statStages[4] = temp_v1->statStages[4];
+    arg0->statStages[5] = temp_v1->statStages[5];
+    arg0->statStages[6] = temp_v1->statStages[6];
+    arg0->friendship = temp_v0[0xC];
+    arg0->dvs = *(u16 *)(temp_a1 + 0x16);
+    arg0->substituteHp = temp_v1->substituteHp;
+    arg0->unk_15 = temp_v1->unk_0D;
+    arg0->unk_16 = temp_v1->unk_0E;
+    arg0->unk_17 = temp_v1->unk_0F;
+    arg0->unk_18 = temp_v1->unk_10;
+    arg0->unk_19 = temp_v1->unk_11;
+    arg0->unk_1A = temp_v1->unk_12;
+    arg0->unk_1B = temp_v1->unk_13[0];
+    arg0->unk_1C = temp_v1->unk_13[1];
+    arg0->unk_1D = temp_v1->unk_13[2];
+    arg0->unk_1E = temp_v1->unk_13[3];
+    arg0->unk_1F = temp_v1->unk_13[4];
+    arg0->unk_20 = temp_v1->unk_13[5];
+    arg0->unk_21 = temp_v1->unk_13[6];
+    arg0->unk_23 = temp_v1->unk_1B;
+    arg0->unk_24 = temp_v1->unk_26[0];
+    arg0->unk_25 = temp_v1->unk_26[1];
+    *(s16 *)((u8 *) arg0 + 0x44) = temp_v1->effectCounter;
+    arg0->unk_22 = temp_v1->unk_13[7];
+    arg0->unk_46 = temp_v1->unk_30;
+    *(s32 *)((u8 *) arg0 + 0x48) = temp_v1->minimized;
 }
 /* mkdraft:func_841551D4 end */
 
@@ -422,21 +422,21 @@ void func_841554B4(u8 *arg0, u8 arg1, u8 arg2) {
     ((unk_D_84195200 *)arg0)->unk_12 = ((unk_D_84195200 *)value)->unk_16;
 }
 
-s32 func_84155544(u8 *arg0, u8 arg1) {
+s32 func_84155544(unk_func_84154C10 *arg0, u8 arg1) {
     s32 result;
-    result = (arg1 == arg0[2]);
+    result = (arg0->type1 == arg1);
     if (result == 0) {
-        result = (arg1 == arg0[3]);
+        result = (arg0->type2 == arg1);
     }
     return result;
 }
 
-void func_84155574(u8 *arg0, u8 arg1) {
-    Type_GetEffectiveness(arg1, arg0[2], arg0[3], (arg0[0x15] & 8) != 0);
+void func_84155574(unk_func_84154C10 *arg0, u8 arg1) {
+    Type_GetEffectiveness(arg1, arg0->type1, arg0->type2, (arg0->unk_15 & 8) != 0);
 }
 
 extern void _bcopy(void *source, u8 *destination, s32 size);
-s32 BattleRecord_HasPoweredMoveOfType(u8 *record, u8 type) {
+s32 BattleRecord_HasPoweredMoveOfType(unk_func_84154C10 *record, u8 type) {
     s32 i;
     const u8 *cursor;
     u8 move;
@@ -455,12 +455,12 @@ s32 BattleRecord_HasPoweredMoveOfType(u8 *record, u8 type) {
     return 0;
 }
 
-s32 BattleRecord_HasMove(u8 *record, u8 move) {
+s32 BattleRecord_HasMove(unk_func_84154C10 *record, u8 move) {
     s32 i;
     u8 current;
 
     for (i = 0; i < 4; i++) {
-        current = record[i + 4];
+        current = record->moves[i];
         if (current == move) {
             return 1;
         }
@@ -468,7 +468,7 @@ s32 BattleRecord_HasMove(u8 *record, u8 move) {
     return 0;
 }
 
-s32 func_841556C4(u8 *arg0, u8 arg1)
+s32 func_841556C4(unk_func_84154C10 *arg0, u8 arg1)
 {
     s32 var_s0;
     u8 *var_s1;

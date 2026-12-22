@@ -99,7 +99,7 @@ void func_8414F4A0(s32 arg0, s32 arg1) {
     u16 var_s2;
     u16 temp_v1;
     s32 var_v0;
-    u8 *temp_s1;
+    unk_func_84154C10 *temp_s1;
     u8 temp_a0;
     u8 temp_v0;
 
@@ -114,12 +114,12 @@ void func_8414F4A0(s32 arg0, s32 arg1) {
     for (var_s0 = 0; var_s0 != 4;) {
         temp_v1 = *(u16 *)(func_8414C960(((sBattleTeams[temp_s4]->activePartyIndex * moves_per_slot) + var_s0) & 0xFF) + 6);
         var_s0 += 1;
-        if ((s32)temp_v1 < (s32)*(u16 *)((u8 *)temp_s1 + 0x28)) {
+        if ((s32)temp_v1 < (s32)temp_s1->hp) {
             var_v0 = temp_v1;
         } else {
-            var_v0 = *(u16 *)((u8 *)temp_s1 + 0x28);
+            var_v0 = temp_s1->hp;
         }
-        temp_v1_2 = ((s32)(var_v0 * scale) / (s32)*(u16 *)((u8 *)temp_s1 + 0x2A)) & 0xFF;
+        temp_v1_2 = ((s32)(var_v0 * scale) / (s32)temp_s1->maxHp) & 0xFF;
         if (var_s2 < temp_v1_2) {
             var_s2 = temp_v1_2 & 0xFF;
         }
@@ -137,11 +137,11 @@ void func_8414F5F0(void *arg0) {
 
 void func_8414F618(void *arg0) {
     u8 value;
-    u8 *ptr;
+    unk_func_84154C10 *ptr;
     func_8414F5F0(arg0);
     value = func_84154B24();
     ptr = func_84154B64(1 - value);
-    if (*(u16 *)(ptr + 0x26) & 0x20) {
+    if (ptr->statusCondition & 0x20) {
         func_8414F3FC(arg0);
     }
 }
@@ -273,25 +273,25 @@ void func_8414FA3C(void *arg0) {
     u8 side = func_84154B24();
     u8 other = 1 - side;
     u8 ok = 1;
-    u8 *self;
-    u8 *mon;
+    unk_func_84154C10 *self;
+    unk_func_84154C10 *mon;
 
     self = func_84154B64(side);
     mon = func_84154B64(other);
-    if (mon[0xD] >= 10) {
+    if (mon->statStages[0] >= 10) {
         ok = 0;
     }
-    if (mon[0x10] >= 10) {
+    if (mon->statStages[3] >= 10) {
         ok = 0;
     }
-    if (func_84154B30(side)[2] >= 2) {
-        if (mon[0x13] >= 10) {
+    if (func_84154B30(side)->unk_02 >= 2) {
+        if (mon->statStages[6] >= 10) {
             ok = 0;
         }
-        if (mon[0xE] >= 10) {
+        if (mon->statStages[1] >= 10) {
             ok = 0;
         }
-        if (mon[0x11] >= 10) {
+        if (mon->statStages[4] >= 10) {
             ok = 0;
         }
     }

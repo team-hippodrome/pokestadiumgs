@@ -8,6 +8,8 @@
 typedef struct BattleMon BattleMon;
 typedef struct BattleMonRuntime BattleMonRuntime;
 typedef struct BattleTeam BattleTeam;
+typedef struct unk_func_84154C10 unk_func_84154C10;
+typedef struct unk_D_8419E780 unk_D_8419E780;
 
 typedef struct {
     u8 pad_00[1];
@@ -463,12 +465,6 @@ typedef struct {
     u8 unk_00[13];
     u8 stages[7];
 } BattlePlanStageRecord;
-
-struct unk_D_8419E780 {
-    u8 unk_00[0x15];
-    u8 unk_15;
-    u8 unk_16[0xCC - 0x16];
-};
 
 typedef struct F79Flags { u8 a, b, c, d; } F79Flags;
 
@@ -1828,7 +1824,7 @@ void BattlePlan_ScoreParalysis(void *plan, u8 side, u8 move, u8 chance);
 void BattlePlan_ScoreHaze(u8 *plan, u8 side);
 void BattlePlan_AddRampageBonus(u8 *plan, u8 side);
 void func_8415132C(void *arg0, u8 arg1);
-s32 func_84151498(u8 *arg0);
+s32 func_84151498(unk_func_84154C10 *arg0);
 u8 BattlePlan_CountResistingMoveSlots(u8 side, u8 target_type);
 void BattlePlan_AddConversionBonus(u8 *plan, u8 side);
 void BattlePlan_AddFlinchBonus(u8 *plan, u8 side, u8 chance);
@@ -1856,7 +1852,7 @@ void func_841526CC(void *arg0, u8 arg1);
 void func_841528C4(void *arg0, u8 arg1);
 void BattlePlan_ScoreCurse(u8 *plan, u8 side);
 void func_84152C34(void *arg0, u8 arg1);
-s32 BattlePlan_HasOnlyNormalOrFightingMoves(u8 *state);
+s32 BattlePlan_HasOnlyNormalOrFightingMoves(unk_func_84154C10 *state);
 u8 BattlePlan_CountHitObstacles(u8 side);
 void BattlePlan_AddHitObstacleBonus(u8 *plan, u8 side);
 void BattlePlan_AddPerishSongBonus(u8 *plan, u8 side);
@@ -1876,7 +1872,7 @@ void func_841548CC(u8 arg0);
 void func_84154AD4(void);
 u8 * func_84154B0C(void);
 u8 func_84154B18(void);
-void func_84154DF8(u8 *arg0, u8 arg1, u8 arg2);
+void func_84154DF8(unk_func_84154C10 *arg0, u8 arg1, u8 arg2);
 void BattleState_PushSnapshot(void);
 void func_84155A1C(void);
 void BattleMoveState_RecordMoveAgainstSlot(u8 side, u8 selected, u8 opposing, u8 move);
@@ -2385,23 +2381,23 @@ void func_8414F4A0(s32 arg0, s32 arg1);
 void BattlePlan_ApplyPursuitMultiplier(u8 *state, u8 side);
 void BattlePlan_ScoreStatIncrease(u8 *plan, u8 side, u8 move, u8 chance, u8 stage, u8 gain);
 void BattlePlan_ScoreStatReduction(u8 *plan, u8 side, u8 move, u8 chance, u8 stage, u8 drop);
-s32 func_84151420(u8 *arg0, u8 arg1);
+s32 func_84151420(unk_func_84154C10 *arg0, u8 arg1);
 void func_84151B8C(s32 arg0, u8 arg1, u8 arg2);
 void func_84152AC0(void *arg0, u8 arg1);
 void func_84154820(u8 arg0, u8 arg1);
 void func_84154948(u8 arg0);
 u8 func_84154B24(void);
-u8 * func_84154B30(u8 arg0);
-u8 * func_84154B64(u8 arg0);
+unk_D_8419E780 *func_84154B30(u8 arg0);
+unk_func_84154C10 *func_84154B64(u8 arg0);
 s32 func_84154B9C(u8 arg0, u16 arg1);
-void func_84154C10(u8 *arg0, u8 arg1);
-void func_841551D4(u8 *arg0, u8 arg1, u8 arg2);
+void func_84154C10(unk_func_84154C10 *arg0, u8 arg1);
+void func_841551D4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2);
 void func_8415541C(u8 *arg0, u8 arg1, u8 arg2);
 void func_841554B4(u8 *arg0, u8 arg1, u8 arg2);
-s32 func_84155544(u8 *arg0, u8 arg1);
-s32 BattleRecord_HasPoweredMoveOfType(u8 *record, u8 type);
-s32 BattleRecord_HasMove(u8 *record, u8 move);
-s32 func_841556C4(u8 *arg0, u8 arg1);
+s32 func_84155544(unk_func_84154C10 *arg0, u8 arg1);
+s32 BattleRecord_HasPoweredMoveOfType(unk_func_84154C10 *record, u8 type);
+s32 BattleRecord_HasMove(unk_func_84154C10 *record, u8 move);
+s32 func_841556C4(unk_func_84154C10 *arg0, u8 arg1);
 void func_841557B0(void);
 void BattleMoveState_RefreshSelectedStats(u8 side);
 void BattleMoveState_CopySelectedMoves(u8 side);
@@ -2770,6 +2766,79 @@ typedef struct unk_D_84193DD0 {
     /* 0x0C */ u8 unk_0C[4];
     /* 0x10 */ unk_D_84193DD0_entry unk_10[2];
 } unk_D_84193DD0; // size = 0x30
+
+/* Battle state of one Pokemon inside unk_D_8419E780, filled by func_84154C10 from
+   sBattleActiveMons / sBattleActivePartyMons. */
+struct unk_func_84154C10 {
+    /* 0x00 */ u8 species;
+    /* 0x01 */ u8 heldItem;
+    /* 0x02 */ u8 type1;
+    /* 0x03 */ u8 type2;
+    /* 0x04 */ u8 moves[4];
+    /* 0x08 */ u8 pp[4];
+    /* 0x0C */ u8 level;
+    /* 0x0D */ u8 statStages[7];
+    /* 0x14 */ u8 friendship;
+    /* 0x15 */ u8 unk_15;
+    /* 0x16 */ u8 unk_16;
+    /* 0x17 */ u8 unk_17;
+    /* 0x18 */ u8 unk_18;
+    /* 0x19 */ u8 unk_19;
+    /* 0x1A */ u8 unk_1A;
+    /* 0x1B */ u8 unk_1B;
+    /* 0x1C */ u8 unk_1C;
+    /* 0x1D */ u8 unk_1D;
+    /* 0x1E */ u8 unk_1E;
+    /* 0x1F */ u8 unk_1F;
+    /* 0x20 */ u8 unk_20;
+    /* 0x21 */ u8 unk_21;
+    /* 0x22 */ u8 unk_22;
+    /* 0x23 */ u8 unk_23;
+    /* 0x24 */ u8 unk_24;
+    /* 0x25 */ u8 unk_25;
+    /* 0x26 */ u16 statusCondition;
+    /* 0x28 */ u16 hp;
+    /* 0x2A */ u16 maxHp;
+    /* 0x2C */ u16 unmodifiedAttack;
+    /* 0x2E */ u16 unmodifiedDefense;
+    /* 0x30 */ u16 unmodifiedSpeed;
+    /* 0x32 */ u16 unmodifiedSpecialAttack;
+    /* 0x34 */ u16 unmodifiedSpecialDefense;
+    /* 0x36 */ u16 modifiedAttack;
+    /* 0x38 */ u16 modifiedDefense;
+    /* 0x3A */ u16 modifiedSpeed;
+    /* 0x3C */ u16 modifiedSpecialAttack;
+    /* 0x3E */ u16 modifiedSpecialDefense;
+    /* 0x40 */ u16 dvs;
+    /* 0x42 */ u16 substituteHp;
+    /* 0x44 */ u16 unk_44;
+    /* 0x46 */ u16 unk_46;
+    /* 0x48 */ u32 minimized;
+}; // size = 0x4C
+
+/* Per-party-slot entry of unk_D_8419E780. */
+typedef struct unk_func_8415541C {
+    /* 0x00 */ u8 moves[4];
+    /* 0x04 */ u8 pp[4];
+    /* 0x08 */ u8 heldItem;
+    /* 0x09 */ u8 friendship;
+    /* 0x0A */ u16 attack;
+    /* 0x0C */ u16 defense;
+    /* 0x0E */ u16 speed;
+    /* 0x10 */ u16 specialAttack;
+    /* 0x12 */ u16 specialDefense;
+} unk_func_8415541C; // size = 0x14
+
+/* One of the two 0xCC-byte records in D_8419E780 (func_84154B30). */
+struct unk_D_8419E780 {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ u8 unk_02;
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ u8 unk_04[4];
+    /* 0x08 */ unk_func_84154C10 mon;
+    /* 0x54 */ unk_func_8415541C party[6];
+}; // size = 0xCC
 
 /* Generic 0x58-byte offset view still used as a raw cast on party, runtime, and COM scratch
    buffers in fragment79_393CA0.c and fragment79_3C40B0.c (prefer BattleMon / BattleMonRuntime). */
