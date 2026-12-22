@@ -470,8 +470,8 @@ void MoveDamage_ComputeBase_fragment79(void *arg0) {
 }
 /* mkdraft:MoveDamage_ComputeBase_fragment79 end */
 
-void func_841496C0(u8 *arg0) {
-    Fragment79DamageContext *ctx = (Fragment79DamageContext *)arg0;
+void func_841496C0(Fragment79DamageContext *arg0) {
+    Fragment79DamageContext *ctx = arg0;
 
     if (ctx->unk_01 == 0xA5) {
         return;

@@ -301,8 +301,8 @@ void func_8414FA3C(void *arg0) {
 }
 
 
-void func_8414FB24(u8 *arg0) {
-    switch (Move_GetEffect(((unk_func_8414FB24 *)arg0)->unk_2E[func_84154B24()])) {
+void func_8414FB24(unk_func_8414FB24 *arg0) {
+    switch (Move_GetEffect(arg0->unk_2E[func_84154B24()])) {
         case 5:
         case 6:
         case 31:
