@@ -530,7 +530,8 @@ void func_80058D98_padding(void) {}
 void func_80058D98_padding2(void) {}
 
 /* Recomputes the Red/Blue/Yellow main-data checksum, inverts it (^ 0xFF) and writes the 0x20-byte row holding it to SRAM 0x3520, so pokered sMainDataCheckSum (0x3523)
- * no longer matches and the Game Boy game rejects the save. Called by GbSave_InvalidateMainSaveChecksum (//@src/585D0.c) before a trade's multi-bank writes. */
+ * no longer matches and the Game Boy game rejects the save. Called by GbSave_InvalidateMainSaveChecksum (//@src/585D0.c) before a trade's multi-bank writes.
+ * pj64 (Dec 20 hunt on a382167): hit committing a Gen 1 Red Time Capsule trade save, called from GbSave_InvalidateMainSaveChecksum+0x40. */
 s32 GbSave_InvalidateGen1Checksum(s32 arg0)
 {
     Arg1_80057F58 data;
@@ -544,7 +545,8 @@ s32 GbSave_InvalidateGen1Checksum(s32 arg0)
 
 /* Recomputes the Gold/Silver main checksum (0x2009-0x2D68, pokegold sChecksum at SRAM 0x2D69), inverts it and writes the 0x20-byte row holding it to SRAM 0x2D00,
  * so the Game Boy game rejects the main save. The same row is also written to 0x7F00, which in pokegold's layout lies after sBackupCheckValue2 (0x7E6F);
- * the backup checksum sBackupChecksum (0x7E6D) is not touched. Called by GbSave_InvalidateMainSaveChecksum. */
+ * the backup checksum sBackupChecksum (0x7E6D) is not touched. Called by GbSave_InvalidateMainSaveChecksum.
+ * pj64 (Dec 20 hunt on a382167): hit committing a Gold/Crystal trade save, called from GbSave_InvalidateMainSaveChecksum+0x50. */
 s32 GbSave_InvalidateGoldSilverChecksum(s32 arg0) {
     Arg1_80057F58 data;
     s32 result;
@@ -601,7 +603,8 @@ s32 GbSave_InvalidateMainSaveChecksum(s32 arg0) {
 extern s32 GbPak_ReadCommand(s32, u8 *, s32, s32);
 extern s32 GbSave_WriteGen1BoxBank(s32, s32);
 /* Reads one Red/Blue/Yellow PC box bank (six 0x462-byte boxes and their checksums, 0x1A60 bytes) from cartridge SRAM 0x4000 (arg1 0: pokered sBox1, bank 2) or 0x6000
- * (arg1 1: sBox7, bank 3) into the port's box buffer at arg1 * 0x1A60. Returns 1 on success. */
+ * (arg1 1: sBox7, bank 3) into the port's box buffer at arg1 * 0x1A60. Returns 1 on success.
+ * pj64 (Dec 20 hunt on a382167): hit entering Pokemon Lab with a Gen 1 Red Pak, called from GbSave_ReadGen1BoxBanks+0xC. */
 s32 GbSave_ReadGen1BoxBank(s32 arg0, s32 arg1) {
     s32 base = (s32)((unk_D_801285D0 *)D_801285D4)[arg0].unk_00;
     s32 size = (arg1 == 0) ? 0x4000 : 0x6000;
@@ -610,7 +613,8 @@ s32 GbSave_ReadGen1BoxBank(s32 arg0, s32 arg1) {
 
 /* Reads both Red/Blue/Yellow PC box banks (SRAM 0x4000 and 0x6000, 0x1A60 bytes each: pokered sBox1-sBox6 and
  * sBox7-sBox12 plus sBank2/sBank3 box checksums at +0x1A4C) into the port's box buffer. Returns 1 only if both
- * reads succeed. Called by GbSave_ReadBoxBanks. */
+ * reads succeed. Called by GbSave_ReadBoxBanks.
+ * pj64 (Dec 20 hunt on a382167): hit entering Pokemon Lab with a Gen 1 Red Pak, called from GbSave_ReadBoxBanks+0x40. */
 s32 GbSave_ReadGen1BoxBanks(s32 arg0) {
     if (GbSave_ReadGen1BoxBank(arg0, 0) != 0) {
         return GbSave_ReadGen1BoxBank(arg0, 1);
@@ -650,7 +654,8 @@ s32 GbSave_ReadBoxBanks(s32 arg0) {
 
 /* Writes Red/Blue/Yellow box bank arg1 (0: cartridge SRAM 0x4000, pokered sBox1-sBox6; 1: 0x6000, sBox7-sBox12;
  * 0x1A60 bytes including the bank's box checksums) from the port's box buffer through GbPak_WriteVerified.
- * Called by GbSave_WriteGen1BoxBanks. */
+ * Called by GbSave_WriteGen1BoxBanks.
+ * pj64 (Dec 20 hunt on a382167): hit saving PC box changes on a Gen 1 Red Pak, called from GbSave_WriteGen1BoxBanks+0xC. */
 s32 GbSave_WriteGen1BoxBank(s32 arg0, s32 arg1) {
     s32 base = (s32)((unk_D_801285D0 *)D_801285D4)[arg0].unk_00;
     s32 size = (arg1 == 0) ? 0x4000 : 0x6000;
@@ -658,7 +663,8 @@ s32 GbSave_WriteGen1BoxBank(s32 arg0, s32 arg1) {
 }
 
 /* Writes both Red/Blue/Yellow PC box banks back to the cartridge with GbSave_WriteGen1BoxBank; returns 1 only if
- * both writes succeed. Called by GbSave_WriteBoxBanks. */
+ * both writes succeed. Called by GbSave_WriteBoxBanks.
+ * pj64 (Dec 20 hunt on a382167): hit saving PC box changes on a Gen 1 Red Pak, called from GbSave_WriteBoxBanks+0x40. */
 s32 GbSave_WriteGen1BoxBanks(s32 arg0) {
     if (GbSave_WriteGen1BoxBank(arg0, 0) != 0) {
         return GbSave_WriteGen1BoxBank(arg0, 1);
@@ -1772,7 +1778,8 @@ extern u8 *GbText_EncodeName(void *, void *);
 /* Writes Stadium-format Pokemon arg0 into party slot arg2 of the cached Gold/Silver save in port arg1: the 48-byte
  * party struct at SRAM 0x2892 (pokegold wPartyMon1), the OT name at 0x29B2 (wPartyMonOTs), the nickname at 0x29F4
  * (wPartyMonNicknames) and the species list entry at 0x288B (wPartySpecies; 0xFD for an Egg).
- * Called by GbSave_WritePartyPokemon for versions 5 and 6. */
+ * Called by GbSave_WritePartyPokemon for versions 5 and 6.
+ * pj64 (Dec 20 hunt on a382167): hit committing Gold Lab PC list/party changes, called from GbSave_WritePartyPokemon+0x60. */
 void GbSave_WriteGsPartyPokemon(u8 *arg0, s32 arg1, s32 arg2) {
     s32 base;
     s32 record;
@@ -1970,7 +1977,8 @@ struct S1_GbSaveBoxEntry {
       u8 speciesIndices[1];
       char unk002[0x12];
 };
-/* Sets the Pokemon count of Gen 1 PC box arg1 to arg2 and terminates its species list with 0xFF. */
+/* Sets the Pokemon count of Gen 1 PC box arg1 to arg2 and terminates its species list with 0xFF.
+ * pj64 (Dec 20 hunt on a382167): hit saving Gen 1 Red PC box changes, called from GbSave_SetBoxCount+0x28. */
 void GbSave_SetGen1BoxCount(s32 arg0, s32 arg1, s32 arg2) {
     S1_GbSaveBoxEntry* temp_v0 = GbSave_GetGen1BoxBuffer(arg0, arg1);
 
@@ -2015,7 +2023,8 @@ void GbSave_GetGen1ItemPair(s32 arg0, s32 arg1, s32 arg2) {
 
 extern s32 GbSave_GetRecordCount(s32 arg0, s32 arg1, s32 arg2);
 /* Gold/Silver version of GbSave_GetGen1ItemPair: entry arg2 of the PC item list at SRAM 0x247F (pokegold wPCItems;
- * count wNumPCItems at 0x247E). Called by GbSave_ReadPcItemEntry. */
+ * count wNumPCItems at 0x247E). Called by GbSave_ReadPcItemEntry.
+ * pj64 (Dec 20 hunt on a382167): hit entering Pokemon Lab with a Gold Pak, called from GbSave_ReadPcItemEntry+0x60. */
 void GbSave_GetGsItemPair(s32 arg0, s32 arg1, s32 arg2) {
     s32 base = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     base += 9;
@@ -2072,7 +2081,8 @@ void GbSave_SetGen1ItemPair(s32 source, s32 port, s32 entry) {
 }
 
 /* Gold/Silver version of GbSave_SetGen1ItemPair: stores pair arg0 as entry arg2 (0-49) of the PC item list at SRAM
- * 0x247F (pokegold wPCItems). Called by GbSave_SetItemPair. */
+ * 0x247F (pokegold wPCItems). Called by GbSave_SetItemPair.
+ * pj64 (Dec 20 hunt on a382167): hit saving Gold Lab PC item changes, called from GbSave_SetItemPair+0x60. */
 void GbSave_SetGsItemPair(s32 arg0, s32 arg1, s32 arg2)
 {
     typedef struct { u8 first; u8 second; } Pair;
@@ -2174,7 +2184,8 @@ void GbSave_ReadGen1Inventory(s32 arg0, s32 arg1) {
 }
 
 /* Copies the Gold/Silver bag (0x98 bytes from SRAM 0x23E6: pokegold wTMsHMs, then the item, key item and ball
- * pockets) into packet arg0. Called by GbSave_ReadInventoryPacket. */
+ * pockets) into packet arg0. Called by GbSave_ReadInventoryPacket.
+ * pj64 (Dec 20 hunt on a382167): hit entering Pokemon Lab with a Gold Pak, called from GbSave_ReadInventoryPacket+0x50. */
 void GbSave_ReadGsInventory(s32 arg0, s32 arg1) {
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     _bcopy(v0 + 0x3E6, arg0, 0x98);
@@ -2208,14 +2219,16 @@ void GbSave_ReadInventoryPacket(s32 arg0, s32 arg1) {
 }
 
 /* Writes the item pocket of bag packet arg0 (offset 0x39, 0x2A bytes) back to the Red/Blue/Yellow bag at SRAM 0x25C9
- * (pokered wNumBagItems). Called by GbSave_WriteInventoryPacket. */
+ * (pokered wNumBagItems). Called by GbSave_WriteInventoryPacket.
+ * pj64 (Dec 20 hunt on a382167): hit committing Gen 1 Red Lab PC item changes, called from GbSave_WriteInventoryPacket+0x48. */
 void GbSave_WriteGen1Inventory(s32 arg0, s32 arg1) {
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     _bcopy(arg0 + 0x39, v0 + 0x49, 0x2A);
 }
 
 /* Writes bag packet arg0 back to the Gold/Silver bag at SRAM 0x23E6 (pokegold wTMsHMs, 0x98 bytes).
- * Called by GbSave_WriteInventoryPacket. */
+ * Called by GbSave_WriteInventoryPacket.
+ * pj64 (Dec 20 hunt on a382167): hit committing Gold Lab PC/Gift item changes, called from GbSave_WriteInventoryPacket+0x58. */
 void GbSave_WriteGsInventory(s32 arg0, s32 arg1) {
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     _bcopy(arg0, v0 + 0x3E6, 0x98);
@@ -2640,7 +2653,8 @@ void GbSave_TruncateGen1RecordCount(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 extern s32 GbSave_GetRecordCount(s32, s32, s32);
 /* Gold/Silver version of GbSave_TruncateCrystalRecordCount: party count at SRAM 0x288A (pokegold wPartyCount),
- * PC item count at 0x247E (wNumPCItems), type 0x24 in the bank-0 buffer. Called by GbSave_TruncateRecordCount. */
+ * PC item count at 0x247E (wNumPCItems), type 0x24 in the bank-0 buffer. Called by GbSave_TruncateRecordCount.
+ * pj64 (Dec 20 hunt on a382167): hit updating Gold Lab PC/Gift record counts, called from GbSave_TruncateRecordCount+0x64. */
 void GbSave_TruncateGsRecordCount(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *base = ((GbSavePortView *)D_80128570)[arg1].save_data.p;
     unk_func_8005DF98_mail *data = (unk_func_8005DF98_mail *)((GbSavePortView *)D_80128570)[arg1].unk_68;
@@ -2762,7 +2776,8 @@ void GbSave_IncrementGen1RecordCount(s32 arg0, s32 arg1, s32 arg2)
 extern s32 GbSave_GetRecordCapacity(s32);
 extern s32 GbSave_GetGsRecordCount(s32, s32, s32);
 /* Adds one to the Gold/Silver count of record type arg0 on port arg1, unless it is at capacity,
- * and moves the list terminator. */
+ * and moves the list terminator.
+ * pj64 (Dec 20 hunt on a382167): hit committing Gold Lab PC list changes, called from GbSave_IncrementRecordCount+0x60. */
 void GbSave_IncrementGsRecordCount(s32 arg0, s32 arg1, s32 arg2) {
     u8 *base = ((GbSavePortView *)D_80128570)[arg1].save_data.p;
     unk_func_8005DF98_mail *data = (unk_func_8005DF98_mail *)((GbSavePortView *)D_80128570)[arg1].unk_68;
@@ -3318,7 +3333,8 @@ extern void GbSave_MarkSpeciesInBitmap(s32, s32, s32, s32);
 extern void GbSave_AddGen2BoxSpeciesToBitmap(u8, s32);
 /* Gold/Silver version of GbSave_BuildGen1SpeciesBitmap: clears the port's 0x20-byte species bitmap and sets a bit for
  * every species in the party (SRAM 0x288A, pokegold wPartyCount + wPartySpecies) and the PC boxes.
- * Called by GbSave_BuildSpeciesBitmap. */
+ * Called by GbSave_BuildSpeciesBitmap.
+ * pj64 (Dec 20 hunt on a382167): hit entering Pokemon Lab with a Gold Pak, called from GbSave_BuildSpeciesBitmap+0x48. */
 void GbSave_BuildGsSpeciesBitmap(s32 arg0) {
     s32 sp1C;
     u8 *sp20;

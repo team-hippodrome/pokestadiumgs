@@ -115,7 +115,7 @@ s32 func_88103A64(void) {
     if (D_88104EA0->unk_168 != 0) {
         func_881038A0();
         func_88A0057C();
-        func_80054A24(D_88104EA0->selected, 0);
+        Save_SetPrizePokemonFlag(D_88104EA0->selected, 0);
         Save_CommitBankRecords(3);
         Save_FlushBank(3);
     }
