@@ -2209,7 +2209,7 @@ void func_8411C1D4(ActivePokemon *arg0, BattleCameraController *arg1, s32 arg2);
 void func_8411C7B8(ActivePokemon *arg0, BattleCameraController *arg1, s32 arg2);
 void func_8411DA2C(ActivePokemon *arg0);
 s32 func_8411DC80(u16 arg0, s32 *arg1, s32 arg2);
-void func_8411DCCC(ActivePokemon *arg0, f32 *arg1);
+void func_8411DCCC(ActivePokemon *arg0, Vec3f *arg1);
 void func_8411E0A4(ActivePokemon *arg0, Vec3f *arg1, BattleCameraController *arg2);
 s32 func_8411E140(ActivePokemon *arg0);
 ActivePokemon *func_8411E164(ActivePokemon *arg0);

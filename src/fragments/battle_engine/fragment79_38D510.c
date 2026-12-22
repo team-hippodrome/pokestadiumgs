@@ -12,19 +12,19 @@ s32 func_8411DC80(u16 arg0, s32 *arg1, s32 arg2) {
     return 0;
 }
 
-void func_8411DCCC(ActivePokemon *arg0, f32 *arg1) {
+void func_8411DCCC(ActivePokemon *arg0, Vec3f *arg1) {
     s32 index;
-    arg1[0] = arg0->displayObject.unk_024.x;
-    arg1[2] = arg0->displayObject.unk_024.z;
+    arg1->x = arg0->displayObject.unk_024.x;
+    arg1->z = arg0->displayObject.unk_024.z;
     index = func_8411E1F8(arg0);
     if ((D_84193DD0->sides[index].flags & BATTLE_SNAPSHOT_SIDE_FLAG_FLYING) != 0) {
-        arg1[1] = arg0->unk_634.y + 200.0f;
+        arg1->y = arg0->unk_634.y + 200.0f;
     } else {
         index = func_8411E1F8(arg0);
         if ((D_84193DD0->sides[index].flags & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) {
-            arg1[1] = 0.0f;
+            arg1->y = 0.0f;
         } else {
-            arg1[1] = arg0->unk_634.y;
+            arg1->y = arg0->unk_634.y;
         }
     }
 }
@@ -36,7 +36,7 @@ void func_8411DCCC(ActivePokemon *arg0, f32 *arg1) {
 
 void func_8411DD8C(arg0, arg1)
 ActivePokemon *arg0;
-void *arg1;
+Vec3f *arg1;
 {
     s32 sp24;
 
