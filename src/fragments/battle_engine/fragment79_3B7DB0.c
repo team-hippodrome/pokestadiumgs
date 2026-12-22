@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
 
-
 u16 func_84148520(u16 arg0, u16 arg1, u8 arg2) {
     s32 result;
     arg1 >>= arg2;

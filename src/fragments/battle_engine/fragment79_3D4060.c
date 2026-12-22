@@ -3,12 +3,12 @@
 #include "BF50.h"
 
 void OwnerLinkedFourStream_Init(void) {
-    OwnerTrailStream *stream;
-    TrailSample *sample;
+    OwnerLinkedFourStream *stream;
+    FourStreamTrailNode *sample;
     s32 i;
     s32 j;
 
-    stream = (OwnerTrailStream *)D_84187B70;
+    stream = (OwnerLinkedFourStream *)D_84187B70;
     for (i = 0; i < 4; i++, stream++) {
         stream->active = 0;
         stream->age = 0;
@@ -34,8 +34,8 @@ void OwnerLinkedFourStream_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg
                                  u8 arg9, f32 arg10, f32 arg11, f32 arg12, s16 arg13) {
     s32 i;
     s32 j;
-    OwnerTrailStream *var_v1;
-    TrailSample *var_s0;
+    OwnerLinkedFourStream *var_v1;
+    FourStreamTrailNode *var_s0;
     Vec3f sp64;
     Vec3f sp58;
 
@@ -47,7 +47,7 @@ void OwnerLinkedFourStream_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg
     sp58.y = arg4;
     sp58.z = arg5;
 
-    var_v1 = (OwnerTrailStream *)D_84187B70;
+    var_v1 = (OwnerLinkedFourStream *)D_84187B70;
     for (i = 0; i < 4; i++, var_v1++) {
         if (var_v1->active == 0) {
             var_v1->active = 1;
@@ -88,8 +88,8 @@ void OwnerLinkedFourStream_Update(f32 arg0, f32 *arg1, f32 arg2) {
     guRotateF(sp30, (arg0 * 360.0) / two_pi, 1.0f, 0.0f, 0.0f);
     guMtxXFMF(sp30, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }
-void OwnerLinkedFourStream_UpdateNodeChain(OwnerTrailStream *arg0) {
-    TrailSample *var_s0 = &arg0->samples[0];
+void OwnerLinkedFourStream_UpdateNodeChain(OwnerLinkedFourStream *arg0) {
+    FourStreamTrailNode *var_s0 = &arg0->samples[0];
     s32 i;
     f32 var_ft4;
 
@@ -157,7 +157,7 @@ void OwnerLinkedFourStream_UpdateNodeChain(OwnerTrailStream *arg0) {
 }
 
 s32 OwnerLinkedFourStream_IsComplete(void) {
-    OwnerTrailStream *ptr = (OwnerTrailStream *)D_84187B70;
+    OwnerLinkedFourStream *ptr = (OwnerLinkedFourStream *)D_84187B70;
     s32 i = 0;
     do {
         if (ptr->active == 1) {
@@ -184,8 +184,8 @@ Gfx *func_841650A8(Gfx *arg0) {
     s32 i;
     s32 j;
     s32 k;
-    OwnerTrailStream *var_s5;
-    TrailSample *temp_s0;
+    OwnerLinkedFourStream *var_s5;
+    FourStreamTrailNode *temp_s0;
     Mtx *temp_v0;
     Vec3f sp154;
     UNUSED s32 pad[14]; // FAKE: unused stack space (also in Stadium 1); sets the frame layout.
@@ -195,7 +195,7 @@ Gfx *func_841650A8(Gfx *arg0) {
     Mtx sp90;
     f32 scale = 0.09f;
 
-    var_s5 = (OwnerTrailStream *)D_84187B70;
+    var_s5 = (OwnerLinkedFourStream *)D_84187B70;
     for (i = 0; i < 4; i++, var_s5++) {
         if (var_s5->active == 1) {
             temp_s0 = &var_s5->samples[0];

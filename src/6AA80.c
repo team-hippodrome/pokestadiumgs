@@ -647,7 +647,7 @@ s32 BattleSetup_GetStage(void) { s32 result = -1; unk_D_8009DF70 *ptr = (unk_D_8
 
 /* Copies the 4-byte header of a COM trainer row into side `arg0` of the battle record (+0x498): +0x49A is
  * the BattleAi table index and +0x49B the text bank of the trainer's lines (read by
- * BattleText_CollectEntriesForSide). Returns 1 on success. */
+ * BattleDialogue_CollectEntriesForSide). Returns 1 on success. */
 s32 BattleSetup_SetSideComHeader(s32 arg0, void *arg1) {
     unk_D_8009DF70_1C *base;
     s32 result = 0;

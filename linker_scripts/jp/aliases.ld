@@ -205,3 +205,5 @@ func_8AB04BD4 = TextPanels_UpdateVisibility;
 func_8AC01160 = Fragment43_DrawDarkOverlayRect;
 func_8AC039A4 = Fragment43_FillRectangleCallback;
 func_8AF02C28 = Fragment44_InitializeScrollList;
+sBattleActiveMons = D_84195208;
+sBattleTeams = D_841951F8;

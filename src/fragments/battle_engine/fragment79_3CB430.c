@@ -220,35 +220,35 @@ void func_8415C530(void) {
     s16 temp_v0;
     s32 i;
     s32 j;
-    Radial20_79 *var_a2;
-    Radial20Node_79 *var_v1;
+    Radial20 *var_a2;
+    Radial20Node *var_v1;
     temp_v0 = func_84169BA8();
-    var_a2 = (Radial20_79 *)(D_84187530 + 0x3C8);
+    var_a2 = (Radial20 *)(D_84187530 + 0x3C8);
     for (i = 0; i < 10; i++) {
-        var_a2->unk_000 = 0;
-        var_a2->unk_004 = 0;
-        var_a2->unk_006 = 0;
-        var_v1 = &var_a2->unk_048[0];
+        var_a2->active = 0;
+        var_a2->age = 0;
+        var_a2->duration = 0;
+        var_v1 = &var_a2->nodes[0];
         for (j = 0; j < 20; j++, var_v1++) {
-            var_v1->unk_00 = 0.0f;
-            var_v1->unk_04 = 0;
-            var_v1->unk_08 = 1.0f;
-            var_v1->unk_0C = 0.0f;
-            var_v1->unk_10 = 0.0f;
-            var_v1->unk_14 = 0.0f;
-            var_v1->unk_18 = 0.0f;
-            var_v1->unk_1C = 0.0f;
-            var_v1->unk_20 = 0.0f;
-            var_v1->unk_24 = 0.0f;
+            var_v1->ordinal = 0.0f;
+            var_v1->alpha = 0;
+            var_v1->scale = 1.0f;
+            var_v1->angle = 0.0f;
+            var_v1->position.x = 0.0f;
+            var_v1->position.y = 0.0f;
+            var_v1->position.z = 0.0f;
+            var_v1->velocity.x = 0.0f;
+            var_v1->velocity.y = 0.0f;
+            var_v1->velocity.z = 0.0f;
         }
-        var_a2->unk_002 = temp_v0;
+        var_a2->resource = temp_v0;
         var_a2++;
     }
 }
 
 void Radial20_StartStraight(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 type, u8 r, u8 g, u8 b, u8 alpha, f32 field_18, f32 scale, f32 field_14, s16 duration) {
-    Fragment79RadialState *state;
-    Fragment79RadialNode *node;
+    Radial20 *state;
+    Radial20Node *node;
     s32 i;
     s32 j;
     Vec3f position;
@@ -260,17 +260,17 @@ void Radial20_StartStraight(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 typ
     velocity.x = vx;
     velocity.y = vy;
     velocity.z = vz;
-    state = (Fragment79RadialState *)(D_84187530 + 0x3C8);
+    state = (Radial20 *)(D_84187530 + 0x3C8);
     for (i = 0; i < 10; i++, state++) {
         if (state->active == 0) {
             state->active = 1;
             state->age = 0;
             state->duration = duration;
             state->type = type;
-            state->r = r;
-            state->g = g;
-            state->b = b;
-            state->a = alpha;
+            state->color.r = r;
+            state->color.g = g;
+            state->color.b = b;
+            state->color.a = alpha;
             state->field_14 = field_14;
             state->field_18 = field_18;
             for (j = 0; j < 3; j++) state->field_38[j] = 0;
@@ -294,8 +294,8 @@ void Radial20_StartStraight(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 typ
 }
 void Radial20_StartYVelocityWave(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 type, u8 r, u8 g, u8 b, u8 alpha,
                                  u8 er, u8 eg, u8 eb, f32 field_18, f32 scale, f32 field_14, s16 duration) {
-    Fragment79RadialState *state;
-    Fragment79RadialNode *node;
+    Radial20 *state;
+    Radial20Node *node;
     s32 i;
     s32 j;
     Vec3f position;
@@ -314,20 +314,20 @@ void Radial20_StartYVelocityWave(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s1
     velocity.x = vx;
     velocity.y = vy;
     velocity.z = vz;
-    state = (Fragment79RadialState *)(D_84187530 + 0x3C8);
+    state = (Radial20 *)(D_84187530 + 0x3C8);
     for (i = 0; i < 10; i++, state++) {
         if (state->active == 0) {
             state->active = 1;
             state->age = 0;
             state->duration = duration;
             state->type = type;
-            state->r = r;
-            state->g = g;
-            state->b = b;
-            state->a = alpha;
-            state->er = er;
-            state->eg = eg;
-            state->eb = eb;
+            state->color.r = r;
+            state->color.g = g;
+            state->color.b = b;
+            state->color.a = alpha;
+            state->environment_color.r = er;
+            state->environment_color.g = eg;
+            state->environment_color.b = eb;
             state->field_14 = field_14;
             state->field_18 = field_18;
             node = state->nodes;
@@ -354,8 +354,8 @@ void Radial20_StartYVelocityWave(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s1
 }
 void Radial20_StartZVelocityWave(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 type, u8 r, u8 g, u8 b, u8 alpha,
                                  u8 er, u8 eg, u8 eb, f32 field_18, f32 scale, f32 field_14, s16 duration) {
-    Fragment79RadialState *state;
-    Fragment79RadialNode *node;
+    Radial20 *state;
+    Radial20Node *node;
     s32 i;
     s32 j;
     Vec3f position;
@@ -374,20 +374,20 @@ void Radial20_StartZVelocityWave(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s1
     velocity.x = vx;
     velocity.y = vy;
     velocity.z = vz;
-    state = (Fragment79RadialState *)(D_84187530 + 0x3C8);
+    state = (Radial20 *)(D_84187530 + 0x3C8);
     for (i = 0; i < 10; i++, state++) {
         if (state->active == 0) {
             state->active = 1;
             state->age = 0;
             state->duration = duration;
             state->type = type;
-            state->r = r;
-            state->g = g;
-            state->b = b;
-            state->a = alpha;
-            state->er = er;
-            state->eg = eg;
-            state->eb = eb;
+            state->color.r = r;
+            state->color.g = g;
+            state->color.b = b;
+            state->color.a = alpha;
+            state->environment_color.r = er;
+            state->environment_color.g = eg;
+            state->environment_color.b = eb;
             state->field_14 = field_14;
             state->field_18 = field_18;
             node = state->nodes;
@@ -414,8 +414,8 @@ void Radial20_StartZVelocityWave(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s1
 }
 void Radial20_StartPositionWaves(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 type, u8 r, u8 g, u8 b, u8 alpha,
                                  f32 field_18, f32 scale, f32 field_14, s16 duration) {
-    Fragment79RadialState *state;
-    Fragment79RadialNode *node;
+    Radial20 *state;
+    Radial20Node *node;
     s32 i;
     s32 j;
     Vec3f position;
@@ -431,7 +431,7 @@ void Radial20_StartPositionWaves(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s1
     velocity.x = vx;
     velocity.y = vy;
     velocity.z = vz;
-    state = (Fragment79RadialState *)(D_84187530 + 0x3C8);
+    state = (Radial20 *)(D_84187530 + 0x3C8);
     for (i = 0; i < 10; i++, state++) {
         if (state->active == 0) {
             node = state->nodes;
@@ -439,9 +439,9 @@ void Radial20_StartPositionWaves(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s1
             state->age = 0;
             state->duration = duration;
             state->type = type;
-            state->r = r;
-            state->g = g;
-            state->b = b;
+            state->color.r = r;
+            state->color.g = g;
+            state->color.b = b;
             state->field_14 = field_14;
             state->field_18 = field_18;
             seed1 = (guRandom() % 20) + 2;
@@ -475,9 +475,9 @@ void Radial20_RotateVertexOffset(f32 arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 a
     guMtxXFMF(sp30, 0.0f, 0.0f, arg3, &arg2[0], &arg2[1], &arg2[2]);
 }
 
-void Radial20_UpdateNodes(Fragment79RadialState *state) {
+void Radial20_UpdateNodes(Radial20 *state) {
     Vec3f *anchor_position;
-    Fragment79RadialNode *node;
+    Radial20Node *node;
     s32 i;
     Vec3f anchor;
 
@@ -572,7 +572,7 @@ extern void func_84169DBC(s16);
 s32 func_8415DAE4(void) {
     s32 i;
     s32 var_s2 = 0;
-    Fragment79RadialState *var_s0 = (Fragment79RadialState *)(D_84187530 + 0x3C8);
+    Radial20 *var_s0 = (Radial20 *)(D_84187530 + 0x3C8);
     for (i = 0; i < 10; i++, var_s0++) {
         if (var_s0->active == 1) {
             var_s0->age++;
@@ -599,12 +599,12 @@ Gfx *Radial20_Draw(Gfx *display_list) {
     s32 x;
     s32 j;
     s32 y;
-    Fragment79RadialRenderState *state;
-    Fragment79RadialNode *node;
+    Radial20 *state;
+    Radial20Node *node;
     Vtx *vertex;
     Vec3f offset;
 
-    state = (Fragment79RadialRenderState *)(D_84187530 + 0x3C8);
+    state = (Radial20 *)(D_84187530 + 0x3C8);
 
     for (slot_index = 0; slot_index < 10; slot_index++) {
         if (state->active == 1) {

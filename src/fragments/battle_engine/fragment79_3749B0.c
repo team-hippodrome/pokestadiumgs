@@ -24,9 +24,9 @@ void func_84105120(void) {
     D_84190184 = 0;
     D_84190190 = 0;
     D_84190188 = 0;
-    *(f32 *)((u8 *)(&D_84190078) + 0x0) = 1.0f;
-    *(f32 *)((u8 *)(&D_84190078) + 0x4) = 1.0f;
-    *(f32 *)((u8 *)(&D_84190078) + 0x8) = 1.0f;
+    D_84190078.x = 1.0f;
+    D_84190078.y = 1.0f;
+    D_84190078.z = 1.0f;
     D_841901A8 = 0;
 #line 26
     c[0] = 0xFF;
@@ -72,7 +72,6 @@ void func_84105250(u16 *arg0, u16 arg1) {
 }
 /* mkdraft:func_841052AC begin */
 extern s32 D_84190188;
-void func_84105250(u16 *, u16);
 
 // Dispatches on D_84190188 for animation ID D_84190180 (see MoveAnimRecord): reads
 // a word from the ID's record and decodes it as described above
@@ -150,53 +149,51 @@ void func_8410545C(void) {
 }
 /* mkdraft:func_8410545C end */
 
-extern void func_84100030(u8 *, s32);
 void func_841054D4(void) {
-    u8 *actor = D_8418C950;
+    Particle *actor = D_8418C950;
     s32 i;
-    u8 *model;
-    u8 *anim;
-    s16 *track;
+    S1_unk_D_86002F58_004_000 *model;
+    unk_Particle_10 *anim;
+    unk_Particle_10_014 *track;
     u32 flags;
     s32 timer;
 
-    for (i = 0; i < PARTICLE_COUNT; i++, actor += sizeof(Particle)) {
-        if (*(s8 *)(actor + 0x98) == 0) {
+    for (i = 0; i < PARTICLE_COUNT; i++, actor++) {
+        if (actor->inUse == 0) {
             continue;
         }
-        flags = *(u32 *)(actor + 0x14);
+        flags = actor->unk_14;
         if (flags & 0x800) {
-            timer = actor[0x81];
+            timer = actor->unk_81;
             if (timer != 0) {
-                timer = --actor[0x81];
+                timer = --actor->unk_81;
             }
             if (timer == 0) {
                 func_84100030(actor, 0x800);
-                model = *(u8 **)(actor + 0xC);
+                model = actor->unk_0C;
                 if (model == NULL) {
                     continue;
                 }
-                anim = *(u8 **)(actor + 0x10);
+                anim = actor->unk_10;
                 if (anim == NULL) {
                     continue;
                 }
-                track = *(s16 **)(anim + 0x14);
-                if (track == NULL || track[0] == 0) {
+                track = anim->unk_14;
+                if (track == NULL || track->unk_00 == 0) {
                     continue;
                 }
-                model[1] |= 1;
-                if ((*(s16 **)(anim + 0x14))[1] != 0) {
-                    (*(u8 **)(actor + 0xC))[2] |= 0x20;
+                model->unk_000.unk_01 |= 1;
+                if (anim->unk_14->unk_02 != 0) {
+                    actor->unk_0C->unk_000.unk_02 |= 0x20;
                 }
             }
         } else if (!(flags & 0x80)) {
-            actor[0x7F]++;
+            actor->unk_7F++;
         }
     }
 }
 
-extern void func_841092B8(u8 *);
-void func_841055D8(u8 *arg0) {
+void func_841055D8(S1_unk_D_86002F34_00C *arg0) {
     func_841054D4();
     func_84105B90(arg0);
     func_841052AC();
@@ -207,12 +204,9 @@ void func_841055D8(u8 *arg0) {
     func_84105CE8();
 }
 extern u32 Gfx_AllocDisplayList(s32);
-extern void func_84103394(void *);
-extern void func_84103478(u8 *);
-extern void func_8410933C(u8 *);
 extern s32 D_84190074;
 
-void func_84105630(u8 *arg0, s32 arg1) {
+void func_84105630(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     // Active scene transform state. Geo_NodePerspective reads the same
     // projection (0x24, 0x28) and camera (0x60) fields.
     //@src/340C0.c
@@ -247,7 +241,7 @@ void func_84105630(u8 *arg0, s32 arg1) {
     }
 }
 
-s32 func_8410580C(s32 arg0, u8 *arg1, s32 arg2) {
+s32 func_8410580C(s32 arg0, S1_unk_D_86002F34_00C *arg1, s32 arg2) {
     switch (arg0) {
     case 0:
         func_84105120();
