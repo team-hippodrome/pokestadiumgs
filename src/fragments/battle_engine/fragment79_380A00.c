@@ -522,19 +522,19 @@ void func_841126C8(ActivePokemon *arg0) {
 }
 
 void func_84112704(ActivePokemon *arg0) {
-    void *temp_v0;
+    unk_D_84193E38 *temp_v0;
 
-    temp_v0 = (*(void **)&arg0->unk_664);
-    (arg0->unk_644) = (f32) (*(f32 *)((u8 *)(temp_v0) + (0x20)));
-    (arg0->unk_640) = (f32) (*(f32 *)((u8 *)(temp_v0) + (0x1C)));
-    (arg0->unk_654) = (f32) (*(f32 *)((u8 *)(temp_v0) + (0xC)));
-    (arg0->unk_64C) = (f32) (*(f32 *)((u8 *)(temp_v0) + (4)));
-    (arg0->unk_650) = (f32) (*(f32 *)((u8 *)(temp_v0) + (8)));
-    (arg0->unk_654) = (f32) (*(f32 *)((u8 *)(temp_v0) + (0xC)));
-    (arg0->unk_634.x) = (f32) (*(f32 *)((u8 *)(temp_v0) + (0x10)));
-    (arg0->unk_634.y) = (f32) (*(f32 *)((u8 *)(temp_v0) + (0x14)));
-    (arg0->unk_634.z) = (f32) (*(f32 *)((u8 *)(temp_v0) + (0x18)));
-    (arg0->unk_648) = (f32) (*(f32 *)((u8 *)(temp_v0) + (0x14)));
+    temp_v0 = arg0->unk_664;
+    arg0->unk_644 = temp_v0->unk_20;
+    arg0->unk_640 = temp_v0->unk_1C;
+    arg0->unk_654 = temp_v0->unk_0C;
+    arg0->unk_64C = temp_v0->unk_04;
+    arg0->unk_650 = temp_v0->unk_08;
+    arg0->unk_654 = temp_v0->unk_0C;
+    arg0->unk_634.x = temp_v0->unk_10;
+    arg0->unk_634.y = temp_v0->unk_14;
+    arg0->unk_634.z = temp_v0->unk_18;
+    arg0->unk_648 = temp_v0->unk_14;
 }
 
 extern u8 *D_841910DC;
@@ -758,7 +758,7 @@ void func_84112FFC(ActivePokemon *arg0, s32 arg1) {
 }
 
 void func_84113004(ActivePokemon *arg0, s32 arg1) {
-    arg0->unk_664 = arg1;
+    arg0->unk_664 = (unk_D_84193E38 *) arg1;
 }
 
 void func_8411300C(ActivePokemon *arg0, s32 arg1) {
@@ -3643,23 +3643,7 @@ void func_8411A544(ActivePokemon *arg0) {
     arg0->unk_5C8[D_841911F4] = D_84183D50;
 }
 
-#ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
-#define M2C_UNK s32
-#define M2C_UNK8 s8
-#define M2C_UNK16 s16
-#define M2C_UNK32 s32
-#define M2C_UNK64 s64
-#define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) 0
-#define M2C_TRAP_IF(cond) ((void)0)
-#define M2C_BREAK() ((void)0)
-#define M2C_SYNC() ((void)0)
-#define M2C_CARRY 0
-#define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
-#endif
-
-s32 func_8411E244(ActivePokemon *, M2C_UNK);                   /* extern */
+s32 func_8411E244(ActivePokemon *, s32);                   /* extern */
 
 void func_8411A620(ActivePokemon *arg0) {
     if ((arg0->unk_7F6 != 3) && (func_841133EC((s32) arg0) == 0)) {
@@ -4191,22 +4175,6 @@ void BattleAnim_Dispatch_177(ActivePokemon *arg0) {
     }
 }
 
-#ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
-#define M2C_UNK s32
-#define M2C_UNK8 s8
-#define M2C_UNK16 s16
-#define M2C_UNK32 s32
-#define M2C_UNK64 s64
-#define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) 0
-#define M2C_TRAP_IF(cond) ((void)0)
-#define M2C_BREAK() ((void)0)
-#define M2C_SYNC() ((void)0)
-#define M2C_CARRY 0
-#define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
-#endif
-
 void func_8411B898(ActivePokemon *arg0) {
     s8 temp_v0;
     u16 temp_v0_2;
@@ -4226,7 +4194,7 @@ void func_8411B898(ActivePokemon *arg0) {
         return;
     case 2:                                         /* switch 1 */
         if (arg0->unk_7E8 == 5) {
-            temp_v0_2 = M2C_FIELD(D_84193DD0, u16 *, 4);
+            temp_v0_2 = *(u16 *)((u8 *)(D_84193DD0) + (4));
             switch (temp_v0_2) {                    /* switch 2; irregular */
             case 45:                                /* switch 2 */
                 func_84112158((s32) arg0, 0xFB);
@@ -4245,7 +4213,7 @@ void func_8411B898(ActivePokemon *arg0) {
         }
         break;
     case 3:                                         /* switch 1 */
-        temp_v0_3 = M2C_FIELD(D_84193DD0, u16 *, 4);
+        temp_v0_3 = *(u16 *)((u8 *)(D_84193DD0) + (4));
         switch (temp_v0_3) {                        /* switch 3; irregular */
         case 45:                                    /* switch 3 */
             if (arg0->unk_7E8 == 0x3C) {
@@ -4495,23 +4463,7 @@ void BattleAnim_Dispatch_169(ActivePokemon *arg0) {
     arg0->unk_5C8[D_841911F4] = D_84183D50;
 }
 
-#ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
-#define M2C_UNK s32
-#define M2C_UNK8 s8
-#define M2C_UNK16 s16
-#define M2C_UNK32 s32
-#define M2C_UNK64 s64
-#define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) 0
-#define M2C_TRAP_IF(cond) ((void)0)
-#define M2C_BREAK() ((void)0)
-#define M2C_SYNC() ((void)0)
-#define M2C_CARRY 0
-#define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
-#endif
-
-M2C_UNK func_8410C544(S1_unk_D_86002F34_00C *, ActivePokemon *, s16);               /* extern */
+s32 func_8410C544(S1_unk_D_86002F34_00C *, ActivePokemon *, s16);               /* extern */
 
 void func_8411C310(ActivePokemon *arg0) {
     func_84112158(D_84191208, 0xFC);
@@ -4635,8 +4587,6 @@ void func_8411C7B8(ActivePokemon *arg0, BattleCameraController *arg1, s32 arg2) 
     }
 }
 
-#define C8_PREFIX(A) func_841125A4(D_8419120C); *(s16 *)((u8 *)(A) + 0x7E8) = 0; *(u8 *)((u8 *)(A) + 0x7F6) = 0; func_8411FEE8(0x320); func_84113560(0x112); func_8410AF1C(); func_84111248(); func_8410C304(*(u8 **)D_841911E0, D_84191208, ((BattleCameraController *)D_841911E0)->unk_98); func_841112C8(); func_8410C304(*(u8 **)D_841911E4, D_8419120C, ((BattleCameraController *)D_841911E4)->unk_98);
-#define C8_STORE(A) *(s32 *)((u8 *)(A) + (D_841911F4 * 4) + 0x5C8) = D_84183D50
 void func_8411C8A0(ActivePokemon *arg0) {
     func_841125A4(D_8419120C);
     arg0->unk_7E8 = 0;
@@ -4714,22 +4664,6 @@ void BattleAnim_Dispatch_239(ActivePokemon *arg0) {
     func_8411FEE8(0x320);
     arg0->unk_5C8[D_841911F4] = D_84183D50;
 }
-
-#ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
-#define M2C_UNK s32
-#define M2C_UNK8 s8
-#define M2C_UNK16 s16
-#define M2C_UNK32 s32
-#define M2C_UNK64 s64
-#define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) 0
-#define M2C_TRAP_IF(cond) ((void)0)
-#define M2C_BREAK() ((void)0)
-#define M2C_SYNC() ((void)0)
-#define M2C_CARRY 0
-#define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
-#endif
 
 void BattleAnim_LoadCameraTrackResource(u8);                     /* extern */
 
@@ -4989,22 +4923,6 @@ void BattleAnim_Dispatch_247(ActivePokemon *arg0) {
         arg0->unk_7E8 = 0;
     }
 }
-
-#ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
-#define M2C_UNK s32
-#define M2C_UNK8 s8
-#define M2C_UNK16 s16
-#define M2C_UNK32 s32
-#define M2C_UNK64 s64
-#define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) 0
-#define M2C_TRAP_IF(cond) ((void)0)
-#define M2C_BREAK() ((void)0)
-#define M2C_SYNC() ((void)0)
-#define M2C_CARRY 0
-#define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
-#endif
 
 s32 BattleSetup_GetModeCode();                                /* extern */
 s32 BattleSetup_GetBattleIndex();                                /* extern */

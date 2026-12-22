@@ -2503,6 +2503,20 @@ struct unk_D_84191210 {
     /* 0x13 */ u8 unk_13;
 }; // size = 0x14
 
+/* Per-side species record read from ROM into D_84193E38 by func_84113014 (size = 0x30). */
+typedef struct unk_D_84193E38 {
+    /* 0x00 */ u8 unk_00[4];
+    /* 0x04 */ f32 unk_04;
+    /* 0x08 */ f32 unk_08;
+    /* 0x0C */ f32 unk_0C;
+    /* 0x10 */ f32 unk_10;
+    /* 0x14 */ f32 unk_14;
+    /* 0x18 */ f32 unk_18;
+    /* 0x1C */ f32 unk_1C;
+    /* 0x20 */ f32 unk_20;
+    /* 0x24 */ u8 unk_24[0xC];
+} unk_D_84193E38; // size = 0x30
+
 /* Per-side species record copied from ROM into D_84193DF8 by func_84113014 (size = 0x20). */
 struct unk_D_84193DF8 {
     /* 0x00 */ f32 unk_00;
@@ -2586,7 +2600,7 @@ struct ActivePokemon {
     /* 0x65E */ u8 unk_65E[0x3];
     /* 0x661 */ u8 unk_661;
     /* 0x662 */ u8 unk_662[0x2];
-    /* 0x664 */ s32 unk_664;
+    /* 0x664 */ unk_D_84193E38 *unk_664;
     /* 0x668 */ s32 unk_668;
     /* 0x66C */ s32 unk_66C;
     /* 0x670 */ s32 unk_670;
