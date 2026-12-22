@@ -2172,7 +2172,7 @@ s32 func_841133EC(ActivePokemon *arg0);
 void func_84113560(s32 arg0);
 void BattleAnim_LoadCameraTrackResource(u8 arg0);
 void BattleAnim_ApplyAnimationRecord(ActivePokemon *arg0, s32 index);
-void BattleAnim_UpdateTimedFinishPhase(s32 object);
+void BattleAnim_UpdateTimedFinishPhase(ActivePokemon *arg0);
 void BattleAnim_UpdateAscentPhase(ActivePokemon *arg0);
 void func_841157D8(ActivePokemon *arg0);
 void func_84115A24(ActivePokemon *arg0);
