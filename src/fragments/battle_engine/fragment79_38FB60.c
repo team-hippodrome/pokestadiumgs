@@ -259,30 +259,17 @@ void func_84120E14(ActivePokemon *arg0) {
 }
 
 void func_84120E7C(ActivePokemon *arg0) {
-    s32 var_s1;
-    u8 *var_s0;
-    u8 *var_s2;
-    u8 *var_s3;
-    u8 *var_s4;
-    var_s0 = arg0;
-    var_s1 = 0;
-    var_s2 = &arg0->afterimages[0].displayObject.unk_024;
-    var_s3 = &arg0->afterimages[0].displayObject.unk_01E;
-    var_s4 = &arg0->afterimages[0].displayObject.unk_030;
-    do {
-        *(s16 *)(var_s0 + 0x444) = 0;
-        var_s0[0x2F5] = 0x80;
-        var_s0[0x2D9] |= 1;
-        func_841202D0((f32 *)var_s2, &arg0->displayObject.unk_024.x);
-        func_841202F0((s16 *)var_s3, &arg0->displayObject.unk_01E.x);
-        func_841202D0((f32 *)var_s4, &arg0->displayObject.unk_030.x);
-        var_s1 += 1;
-        var_s0 += 0x170;
-        var_s2 += 0x170;
-        var_s3 += 0x170;
-        var_s4 += 0x170;
-        *(s16 *)(var_s0 + 0x188) = arg0->displayObject.unk_01E.y;
-    } while (var_s1 != 2);
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        arg0->afterimages[i].unk_16C = 0;
+        arg0->afterimages[i].displayObject.materialAlpha = 0x80;
+        arg0->afterimages[i].displayObject.unk_000.unk_01 |= 1;
+        func_841202D0(&arg0->afterimages[i].displayObject.unk_024.x, &arg0->displayObject.unk_024.x);
+        func_841202F0(&arg0->afterimages[i].displayObject.unk_01E.x, &arg0->displayObject.unk_01E.x);
+        func_841202D0(&arg0->afterimages[i].displayObject.unk_030.x, &arg0->displayObject.unk_030.x);
+        arg0->afterimages[i].displayObject.unk_01E.y = arg0->displayObject.unk_01E.y;
+    }
 }
 
 /* mkdraft:func_84120F5C begin */
@@ -857,7 +844,7 @@ void BattleAnim_InitSignedRotatedMotion(ActivePokemon *arg0) {
     position.z = (f32)func_8411E1D4(arg0) * D_84193F94;
     Vec3f_SetComponentsDuplicate(&arg0->unk_5E4, 0.0f, 0.0f, 0.0f);
     Vec3f_SetComponentsDuplicate(&arg0->unk_5F0, 0.0f, 0.0f, 0.0f);
-    MtxF_SetRotationTranslationF(&matrix, &translation, &rotation);
+    MtxF_SetRotationTranslationF(matrix.mf, &translation, &rotation);
     GalleryCamera_RotateVecByMatrix(&position, &matrix);
     arg0->unk_5E4.x = -position.x;
     arg0->unk_5E4.y = -position.y;
@@ -898,7 +885,7 @@ void BattleAnim_InitRotatedMotion(ActivePokemon *arg0) {
     position.y = 0.0f;
     Vec3f_SetComponentsDuplicate(&arg0->unk_5E4, 0.0f, 0.0f, 0.0f);
     Vec3f_SetComponentsDuplicate(&arg0->unk_5F0, 0.0f, 0.0f, 0.0f);
-    MtxF_SetRotationTranslationF(&matrix, &translation, &rotation);
+    MtxF_SetRotationTranslationF(matrix.mf, &translation, &rotation);
     GalleryCamera_RotateVecByMatrix(&position, &matrix);
     arg0->unk_5E4.x = -position.x;
     arg0->unk_5E4.y = -position.y;
@@ -965,7 +952,7 @@ void BattleAnim_InitAuxiliaryGravityMotion(ActivePokemon *arg0) {
         Vec3f_SetComponentsDuplicate(&arg0->pokeBall.unk_024, (f32)func_8411E1D4(arg0) * D_84189D08, 20.0f, 0.0f);
     }
     ModelAnim_SetFrame(&arg0->pokeBall, 0);
-    MtxF_SetRotationTranslationF(&matrix, &translation, &rotation);
+    MtxF_SetRotationTranslationF(matrix.mf, &translation, &rotation);
     GalleryCamera_RotateVecByMatrix(&position, &matrix);
     arg0->unk_5E4.x = -position.x;
     arg0->unk_5E4.y = -position.y;
