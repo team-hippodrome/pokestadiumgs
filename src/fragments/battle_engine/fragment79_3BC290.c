@@ -25,8 +25,8 @@ void BattleEffects_PlanCalculatedRecovery(void *state, u8 side, u8 move) {
     func_84149D54(&calculation, side, move);
     func_84149D0C(&calculation);
     half = calculation.damage >> 1;
-    if (*(u16 *)(calculation.defender + 0x42) == 0) {
-        missing = *(u16 *)(calculation.attacker + 0x2A) - *(u16 *)(calculation.attacker + 0x28);
+    if (calculation.defender->substituteHp == 0) {
+        missing = calculation.attacker->maxHp - calculation.attacker->hp;
         selected = (u8 *)((u32)state + side * 2 + 4);
         *(u16 *)(selected + 0xA) = calculation.damage;
         if (half < missing) {
@@ -61,7 +61,7 @@ void func_8414CB74(u8 *arg0, u8 arg1, u8 arg2) {
     func_84149D54(&calculation, arg1, arg2);
     func_84149D0C(&calculation);
     amount = calculation.damage;
-    hp = *(u16 *)(calculation.defender + 0x42);
+    hp = calculation.defender->substituteHp;
     view = (Frag79Eval *)((u8 *)arg0 + 4);
     i = *(u8 *)((u8 *)&calculation + 2);
     switch (i) {
@@ -94,7 +94,7 @@ void func_8414CD18(void *state, u8 side, u8 move) {
     func_84149D54(&calculation, side, move);
     func_84149D0C(&calculation);
     amount = calculation.damage;
-    hp = *(u16 *)(calculation.defender + 0x42);
+    hp = calculation.defender->substituteHp;
     count = 2;
     for (i = 0; i < count; i++) {
         if (hp > 0) {
