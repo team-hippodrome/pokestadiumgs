@@ -51,8 +51,8 @@ void func_8414A3E8(void) {
 
 void func_8414A440(unk_D_8419D7C0 *arg0, u8 arg1, u8 arg2) {
     s32 i;
-    u8 *var_s0;
-    u8 *temp_s2;
+    Frag79Entry *var_s0;
+    Frag79Entry *temp_s2;
 
     arg0->unk_10 = 0;
     arg0->unk_14 = 0;
@@ -61,21 +61,21 @@ void func_8414A440(unk_D_8419D7C0 *arg0, u8 arg1, u8 arg2) {
     arg0->unk_1C = 0;
     arg0->unk_20 = 0;
     arg0->unk_24 = 0x80000000;
-    var_s0 = (u8 *)arg0->unk_28;
+    var_s0 = arg0->unk_28;
     i = 0;
     do {
         temp_s2 = var_s0;
-        _bzero(var_s0, 0x40);
+        _bzero(var_s0, sizeof(Frag79Entry));
         i += 0x40;
-        var_s0 += 0x40;
-        temp_s2[arg1 + 6] = arg2;
+        var_s0++;
+        temp_s2->eval.moves[arg1] = arg2;
     } while (i != 0x80);
 }
 
 void func_8414A4E4(unk_D_8419D7C0 *arg0, u8 arg1, u8 arg2, u8 arg3) {
     s32 i;
-    u8 *var_s0;
-    u8 *temp_s2;
+    Frag79Entry *var_s0;
+    Frag79Entry *temp_s2;
 
     arg0->unk_10 = 0;
     arg0->unk_14 = 0;
@@ -84,15 +84,15 @@ void func_8414A4E4(unk_D_8419D7C0 *arg0, u8 arg1, u8 arg2, u8 arg3) {
     arg0->unk_1C = 0;
     arg0->unk_20 = 0;
     arg0->unk_24 = 0x80000000;
-    var_s0 = (u8 *)arg0->unk_28;
+    var_s0 = arg0->unk_28;
     i = 0;
     do {
         temp_s2 = var_s0;
-        _bzero(var_s0, 0x40);
+        _bzero(var_s0, sizeof(Frag79Entry));
         i += 0x40;
-        var_s0 += 0x40;
-        temp_s2[arg1 + 2] = arg2;
-        temp_s2[arg1 + 6] = arg3;
+        var_s0++;
+        temp_s2->unk02[arg1] = arg2;
+        temp_s2->eval.moves[arg1] = arg3;
     } while (i != 0x80);
 }
 
