@@ -5,6 +5,10 @@
 #include "geo.h"
 #include "color_adjustment.h"
 
+typedef struct BattleMon BattleMon;
+typedef struct BattleMonRuntime BattleMonRuntime;
+typedef struct BattleTeam BattleTeam;
+
 typedef struct {
     u8 pad_00[1];
     u8 mode;
@@ -1727,7 +1731,7 @@ void Battle_UpdatePhase(void);
 u8 * BattleSnapshot_GetActiveTextBlock(void);
 u8 * BattleSnapshot_GetActiveDialogue(void);
 void Battle_MainLoop(void);
-void Battle_InitActiveMonFromParty(u8 *arg0, u8 *arg1);
+void Battle_InitActiveMonFromParty(BattleMonRuntime *arg0, BattleMon *arg1);
 void Battle_InitializeSideDisplayStates(void);
 void BattleSnapshot_InitializeBuffer(void);
 u8 Battle_Entry(s32 arg0, s32 arg1);
@@ -2323,7 +2327,7 @@ s32 func_841251CC(u8 arg0);
 void Battle_LoadMoveCommandStream(u8 move_id);
 void func_84125424(u8 arg0);
 void func_84125508(u8 *arg0, u16 arg1, u8 arg2);
-void func_84125650(u8 *arg0, u8 arg1);
+void func_84125650(BattleMonRuntime *arg0, u8 arg1);
 void func_84125734(u8 arg0);
 s32 func_84125778(u8 arg0);
 s32 func_84125B88(u8 arg0, u8 arg1, u8 arg2);
@@ -2394,7 +2398,7 @@ void BattleSnapshot_SetCurrentSideStatus(u8 arg0, s16 arg1, u16 arg2);
 void BattleSnapshot_SetPrevSideStatus(u8 arg0, u16 arg1, u16 arg2);
 void BattleSnapshot_BookmarkWriteSlot(u8 arg0);
 void BattleThread_RequestTurnChoices(u8 arg0, u8 arg1, u8 arg2);
-void BattleHud_InitSideDisplayState(u8 arg0, u8 *arg1);
+void BattleHud_InitSideDisplayState(u8 arg0, BattleMon *arg1);
 s32 BattleReplay_ReadChoice(u8 arg0);
 s32 Battle_HasMoveWithPp(u8 arg0);
 s32 Battle_HasUsableMove(u8 arg0);
@@ -2691,8 +2695,6 @@ typedef struct unk_D_84187330 {
 extern unk_D_84187330 *D_84187330;
 
 extern u8 *D_84193DD0;
-extern u8 *sBattleActiveMons[];
-extern u8 *sBattleActivePartyMons[];
 extern u8 *D_8418CA20[];
 extern u8 *D_841911E4;
 /* Trail pool zeroed with 0x5C90 bytes in fragment79_3C60B0.c. */
@@ -2711,7 +2713,7 @@ extern u8 D_8418C958[];
 /* Party Pokémon record stored in BattleTeam.party[6] and pointed to by sBattleActivePartyMons[side]
    (size = 0x58). Unpacked by GbMon_UnpackGen2Party / Pokemon_UnpackSaveRecord (//@src/615D0.c)
    and populated by BattleParty_InitializeFallbackTeam (//@src/fragments/battle_engine/fragment79_3A4030.c). */
-typedef struct BattleMon {
+struct BattleMon {
     /* 0x00 */ u8 species;
     /* 0x01 */ u8 heldItem;
     /* 0x02 */ u8 moves[4];
@@ -2744,13 +2746,13 @@ typedef struct BattleMon {
     /* 0x40 */ char otName[12];
     /* 0x4C */ u8 rawOtName[11];
     /* 0x57 */ u8 unk_57;
-} BattleMon; // size = 0x58
+}; // size = 0x58
 
 /* Active in-battle Pokémon runtime state embedded at BattleTeam.activeMon (+0x438) and
    pointed to by sBattleActiveMons[side] (size = 0x54). Initialized by Battle_InitActiveMonFromParty
    (//@src/fragments/battle_engine/fragment79_3A4030.c) and Battle_InitializeActivePokemon
    (//@src/fragments/battle_engine/fragment79_393CA0.c). */
-typedef struct BattleMonRuntime {
+struct BattleMonRuntime {
     /* 0x00 */ u8 species;
     /* 0x01 */ u8 type1;
     /* 0x02 */ u8 type2;
@@ -2791,11 +2793,11 @@ typedef struct BattleMonRuntime {
     /* 0x4A */ u16 unk_4A;
     /* 0x4C */ s32 effectCounter; // Bide damage accumulator / multi-hit count
     /* 0x50 */ ColorAdjustment colorAdjustment;
-} BattleMonRuntime; // size = 0x54
+}; // size = 0x54
 
 /* Per-side battle team block pointed to by sBattleTeams[side] (size = 0x4E0 / 1248 bytes).
    Two contiguous BattleTeam blocks form the first 0x9C0 bytes of BattleSetupContext. */
-typedef struct BattleTeam {
+struct BattleTeam {
     /* 0x000 */ u8 selectedCommand;
     /* 0x001 */ u8 unk_001;
     /* 0x002 */ u8 trainerType; // 0 = uninitialized, 1 = single trainer, 2 = tag team
@@ -2814,7 +2816,10 @@ typedef struct BattleTeam {
     /* 0x48C */ char trainerName[14];
     /* 0x49A */ u8 comActive;
     /* 0x49B */ u8 unk_49B[0x45];
-} BattleTeam; // size = 0x4E0
+}; // size = 0x4E0
+extern BattleTeam *sBattleTeams[];
+extern BattleMonRuntime *sBattleActiveMons[];
+extern BattleMon *sBattleActivePartyMons[];
 
 /* Top-level battle session block pointed to by sBattleContext (size = 0x9DC). */
 typedef struct BattleSetupContext {

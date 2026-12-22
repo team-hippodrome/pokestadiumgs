@@ -42,7 +42,6 @@ s32 func_8413E490(u8 arg0) {
 
 
 extern void func_8413E410(u8);
-extern u8 * sBattleTeams;
 void func_8413E514(void) {
     typedef struct {
         u8 prefix[0x1A];
@@ -55,7 +54,7 @@ void func_8413E514(void) {
     u8 value;
 
     // Keep `do {` on this line: as1 orders the two base-address addiu by source line.
-    p = &sBattleTeams; do {
+    p = (u8 **) sBattleTeams; do {
         for (i = 0; i < (*p)[8]; i++) {
             for (j = 0; j < 4; j++) {
                 value = ((Record *)*p)[i].values[j];
@@ -66,7 +65,7 @@ void func_8413E514(void) {
             }
         }
         p++;
-    } while (p != sBattleActivePartyMons);
+    } while (p != (u8 **) sBattleActivePartyMons);
 }
 
 
@@ -104,7 +103,6 @@ void func_8413E728(u8 arg0) {
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C504(s32);
 extern void func_8413E514(void);
-extern u8 *sBattleTeams;
 void func_8413E7A8(u8 arg0) {
     func_8004C4B0(7);
     func_8413E514();
@@ -114,7 +112,7 @@ void func_8413E7A8(u8 arg0) {
     func_8004C4B0(6);
     func_8004C4B0(8);
     func_8004C4B0(0xC);
-    func_8004C4B0(sBattleTeams[0x49B] + 0x4C);
+    func_8004C4B0(sBattleTeams[0]->unk_49B[0] + 0x4C);
     func_8004C4B0(((u8 *)D_841951FC[0])[0x49B] + 0x4C);
     if (arg0 != 0) {
         func_8004C4B0(0x16);
@@ -505,26 +503,26 @@ void func_8413FC34(void)
 }
 
 u8 func_8413FD04(u8 arg0, u8 arg1, u8 arg2) {
-    u8 *entry;
+    BattleTeam *entry;
     s32 slot;
     u8 result;
 
     slot = arg2;
-    entry = (&sBattleTeams)[arg0];
-    if (slot >= entry[8]) {
+    entry = sBattleTeams[arg0];
+    if (slot >= entry->pickedCount) {
         return 0xFF;
     }
-    if (entry[2] == 2) {
+    if (entry->trainerType == 2) {
         if (arg1 == 0) {
-            if (slot >= entry[3]) {
+            if (slot >= entry->partnerSplitIndex) {
                 return 0xFF;
             }
             result = arg2;
         } else {
-            if (slot >= entry[8] - entry[3]) {
+            if (slot >= entry->pickedCount - entry->partnerSplitIndex) {
                 return 0xFF;
             }
-            result = entry[3] + slot;
+            result = entry->partnerSplitIndex + slot;
         }
     } else {
         result = arg2;
@@ -789,7 +787,6 @@ void func_84140CFC(void *arg0) {
 }
 
 /* mkdraft:func_84140D68 begin */
-extern u8 *sBattleTeams;
 void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 
 
@@ -806,12 +803,12 @@ void func_84140D68(u8 *arg0) {
     idx = arg0[1];
     if (((arg0[8] & 1) == 0) && (arg0[0] == 3)) {
         if (idx != 0) {
-            slot = &(&sBattleTeams)[idx];
+            slot = &sBattleTeams[idx];
             party = *slot;
             count = party[8];
             dx = (6 - count) * D_84186BFC;
         } else {
-            slot = &(&sBattleTeams)[idx];
+            slot = &sBattleTeams[idx];
             party = *slot;
             count = party[8];
             dx = 0;
@@ -999,35 +996,35 @@ void func_84141278(void *arg0) {
     if (((u8 *)arg0)[8] & 2) {
         return;
     }
-    if ((&sBattleTeams)[index][8] < 1) {
+    if (sBattleTeams[index]->pickedCount < 1) {
         return;
     }
     ParticleGfx_SetPrimColor_fragment79(D_84186F6C[0], D_84186F6C[1], D_84186F6C[2], 0xFF);
     func_8413F6C0((s16)(((unk_3ADCA0 *)arg0)->unk_12 + D_84186D00), (s16)(((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4), 1);
-    if ((&sBattleTeams)[index][8] < 2) {
+    if (sBattleTeams[index]->pickedCount < 2) {
         return;
     }
     offset += 0x43;
     ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
     func_8413F6C0((s16)(((unk_3ADCA0 *)arg0)->unk_12 + D_84186D00 + offset), (s16)(((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4), 3);
-    if ((&sBattleTeams)[index][8] < 3) {
+    if (sBattleTeams[index]->pickedCount < 3) {
         return;
     }
     offset += 0x43;
     func_8413F6C0((s16)(((unk_3ADCA0 *)arg0)->unk_12 + D_84186D00 + offset), (s16)(((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4), 5);
-    if ((&sBattleTeams)[index][8] < 4) {
+    if (sBattleTeams[index]->pickedCount < 4) {
         return;
     }
     offset = 0;
     ParticleGfx_SetPrimColor_fragment79(D_84186F68[0], D_84186F68[1], D_84186F68[2], 0xFF);
     func_8413F6C0((s16)(((unk_3ADCA0 *)arg0)->unk_12 + D_84186D00), (s16)(((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4 + 0x2E), 0);
-    if ((&sBattleTeams)[index][8] < 5) {
+    if (sBattleTeams[index]->pickedCount < 5) {
         return;
     }
     offset += 0x43;
     ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
     func_8413F6C0((s16)(((unk_3ADCA0 *)arg0)->unk_12 + D_84186D00 + offset), (s16)(((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4 + 0x2E), 2);
-    if ((&sBattleTeams)[index][8] < 6) {
+    if (sBattleTeams[index]->pickedCount < 6) {
         return;
     }
     offset += 0x43;
@@ -1035,7 +1032,6 @@ void func_84141278(void *arg0) {
 }
 
 /* mkdraft:func_84141538 begin */
-extern u8 *sBattleTeams;
 extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 
 
@@ -1045,14 +1041,14 @@ void func_84141538(u8 *arg0) {
     u8 min_count;
     u8 color;
     u8 slot;
-    u8 *state;
+    BattleTeam *state;
 
     alpha = 0xFF;
     min_count = 4;
     slot = arg0[1];
     if (!(arg0[8] & 2)) {
-        state = (&sBattleTeams)[slot];
-        if ((state[2] == 1) && (state[8] >= min_count)) {
+        state = sBattleTeams[slot];
+        if ((state->trainerType == 1) && (state->pickedCount >= min_count)) {
             switch (*(u32 *)(arg0 + 4)) {
             case 0:
                 ParticleGfx_SetPrimColor_fragment79(D_84186F6C[0], D_84186F6C[1], D_84186F6C[2], alpha);
@@ -1083,7 +1079,7 @@ void func_84141538(u8 *arg0) {
             if (arg0[2] == 0) {
                 sprite = *(u32 *)(arg0 + 4);
             } else {
-                sprite = *(u32 *)(arg0 + 4) - state[3];
+                sprite = *(u32 *)(arg0 + 4) - state->partnerSplitIndex;
             }
             ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], alpha);
             switch (sprite) {
@@ -1190,7 +1186,7 @@ void func_84141BE0(u8 *arg0)
     {
       for (i = 0; i < 4; i++)
       {
-        move = sBattleActiveMons[index][i + 5];
+        move = sBattleActiveMons[index]->moves[i];
         if ((move != 0) && (color != 0x12))
         {
           color = Type_IdToChartIndex((u8) Move_GetType((u8) move));
@@ -1208,7 +1204,6 @@ void func_84141BE0(u8 *arg0)
 }
 
 /* mkdraft:func_84141D1C begin */
-extern u8 *sBattleTeams;
 extern s16 D_84186D84;
 extern void func_8413F640(s16, s16, s32);
 extern s32 Move_GetType(u8);
@@ -1229,11 +1224,11 @@ void func_84141D1C(u8 *state)
 
     row_offset = 0;
     side = state[1];
-    pokemon = &((Candidate84141D1CParty *)((u8 **)&sBattleTeams)[side])->mons[((unk_3ADCA0 *)state)->unk_04];
-    if (((unk_3ADCA0 *)state)->unk_04 == ((Candidate84141D1CParty *)((u8 **)&sBattleTeams)[side])->active_slot)
+    pokemon = &((Candidate84141D1CParty *)sBattleTeams[side])->mons[((unk_3ADCA0 *)state)->unk_04];
+    if (((unk_3ADCA0 *)state)->unk_04 == sBattleTeams[side]->activePartyIndex)
     {
-        type[0] = sBattleActiveMons[side][1];
-        type[1] = sBattleActiveMons[side][2];
+        type[0] = sBattleActiveMons[side]->type1;
+        type[1] = sBattleActiveMons[side]->type2;
     }
     else
     {
@@ -1247,9 +1242,9 @@ void func_84141D1C(u8 *state)
     }
     for (i = 0; i != 4; i++)
     {
-        if (((unk_3ADCA0 *)state)->unk_04 == ((Candidate84141D1CParty *)((u8 **)&sBattleTeams)[side])->active_slot)
+        if (((unk_3ADCA0 *)state)->unk_04 == sBattleTeams[side]->activePartyIndex)
         {
-            move = sBattleActiveMons[side][i + 5];
+            move = sBattleActiveMons[side]->moves[i];
         }
         else
         {
@@ -1281,11 +1276,11 @@ void func_84141F20(u8 *arg0)
             case 9:
                 for (i = 0; i < 4; i++)
                 {
-                    if (sBattleActiveMons[index][i + 5] == 0)
+                    if (sBattleActiveMons[index]->moves[i] == 0)
                     {
                         break;
                     }
-                    move = sBattleActiveMons[index][i + 5];
+                    move = sBattleActiveMons[index]->moves[i];
                     func_8413F640(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C44[i],
                                   ((unk_3ADCA0 *)arg0)->unk_0C + D_84186C4C[i],
                                   Move_GetType(move));
@@ -1293,7 +1288,7 @@ void func_84141F20(u8 *arg0)
                 break;
 
             case 10:
-                move = (((unk_3ADCA0 *)arg0)->unk_04 + sBattleActiveMons[index])[5];
+                move = sBattleActiveMons[index]->moves[((unk_3ADCA0 *)arg0)->unk_04];
                 func_8413F640(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C9C,
                               ((unk_3ADCA0 *)arg0)->unk_0C + D_84186CA0,
                               Move_GetType(move));
@@ -1361,7 +1356,7 @@ void func_8414216C(u8 *arg0) {
             if (a0 == 0xFF) {
                 return;
             }
-            m = (Sub58 *)(((u8 **)&sBattleTeams)[side] + (u32)a0 * yoff + 0x18);
+            m = (Sub58 *)((u8 *) sBattleTeams[side] + (u32)a0 * yoff + 0x18);
             if (m->hp > 0) {
                 s0 = (m->cur * D_84186BF0) / m->hp;
                 if (s0 == 0 && m->cur != 0) {
@@ -1374,8 +1369,8 @@ void func_8414216C(u8 *arg0) {
         }
         break;
     case 0xC:
-        for (i = 0; i < ((u8 **)&sBattleTeams)[side][8]; i++) {
-            m = (Sub58 *)((u8 *)(((Mon58 **)&sBattleTeams)[side] + i) + 0x18);
+        for (i = 0; i < sBattleTeams[side]->pickedCount; i++) {
+            m = (Sub58 *)((u8 *)(((Mon58 **)sBattleTeams)[side] + i) + 0x18);
             if (m->hp > 0) {
                 s0 = (m->cur * D_84186BF0) / m->hp;
                 if (s0 == 0 && m->cur != 0) {
@@ -1394,7 +1389,7 @@ void func_8414216C(u8 *arg0) {
     case 0xD:
         yoff = 0x58;
 
-        m = (Sub58 *)(((unk_3ADCA0 *)arg0)->unk_04 * yoff + ((u8 **)&sBattleTeams)[side] + 0x18);
+        m = (Sub58 *)(((unk_3ADCA0 *)arg0)->unk_04 * yoff + (u8 *) sBattleTeams[side] + 0x18);
         if (m->hp > 0) {
             s0 = (m->cur * D_84186BF0) / m->hp;
             if (s0 == 0 && m->cur != 0) {
@@ -1411,7 +1406,6 @@ void func_8414216C(u8 *arg0) {
 /* mkdraft:func_841427DC begin */
 // The two-entry party pointer table. The fragment-wide declaration above types
 // the symbol as one pointer, so the table entries are read through a cast.
-extern u8 *sBattleTeams;
 extern s16 D_84186CFC;
 extern s16 D_84186D64;
 extern s32 func_80064650(u16, u8);
@@ -1464,7 +1458,7 @@ void func_841427DC(u8 *state) {
             for (i = 0; i != 3; i++) {
                 value = func_8413FD04(side, state[2], i);
                 if (value == 0xFF) break;
-                pokemon = &((Party *)((u8 **)&sBattleTeams)[side])->mons[(s32)value];
+                pokemon = &((Party *)sBattleTeams[side])->mons[(s32)value];
                 func_8413F5F4(((unk_3ADCA0 *)state)->unk_12 + D_84186CF8 + column_offset,
                               ((unk_3ADCA0 *)state)->unk_14 + D_84186CFC,
                               func_80064650(pokemon->hp, pokemon->status));
@@ -1473,8 +1467,8 @@ void func_841427DC(u8 *state) {
             break;
         case 12:
             // Three slots per row; the fourth member wraps to the next row.
-            for (i = 0; i < ((Party *)((u8 **)&sBattleTeams)[side])->count; i++) {
-                pokemon = &((Party *)((u8 **)&sBattleTeams)[side])->mons[i];
+            for (i = 0; i < sBattleTeams[side]->pickedCount; i++) {
+                pokemon = &((Party *)sBattleTeams[side])->mons[i];
                 func_8413F5F4(((unk_3ADCA0 *)state)->unk_12 + D_84186CF8 + column_offset,
                               ((unk_3ADCA0 *)state)->unk_14 + D_84186CFC + row_offset,
                               func_80064650(pokemon->hp, pokemon->status));
@@ -1486,7 +1480,7 @@ void func_841427DC(u8 *state) {
             }
             break;
         case 13:
-            pokemon = &((Party *)((u8 **)&sBattleTeams)[side])->mons[((unk_3ADCA0 *)state)->unk_04];
+            pokemon = &((Party *)sBattleTeams[side])->mons[((unk_3ADCA0 *)state)->unk_04];
             func_8413F5F4(((unk_3ADCA0 *)state)->unk_0A + D_84186D60,
                           ((unk_3ADCA0 *)state)->unk_0C + D_84186D64,
                           func_80064650(pokemon->hp, pokemon->status));
@@ -1625,8 +1619,8 @@ void func_8414327C(u8 *arg0) {
     u16 power;
     u8 index;
     index = ((Unk8414327C *)arg0)->index;
-    move = sBattleActiveMons[index][((Unk8414327C *)arg0)->unk4 + 5];
-    pp = sBattleActiveMons[index][((Unk8414327C *)arg0)->unk4 + 9];
+    move = sBattleActiveMons[index]->moves[((Unk8414327C *)arg0)->unk4];
+    pp = sBattleActiveMons[index]->pp[((Unk8414327C *)arg0)->unk4];
 
     y = ((Unk8414327C *)arg0)->unkC + D_84186CA0;
     ParticleGfx_SetPrimColor_fragment79(D_84186F94[0], D_84186F94[1], D_84186F94[2], 0xFF);
@@ -1647,7 +1641,6 @@ void func_8414327C(u8 *arg0) {
 }
 /* mkdraft:func_8414327C end */
 
-extern u8 *sBattleTeams;
 extern u8 func_8413FD04(u8,u8,u8);
 extern void func_8413F32C(s16,s16,u8);
 extern void func_8413F390(s16, s16, s16, u16);
@@ -1665,7 +1658,7 @@ void BattlePanel_DrawPartyLevelHpColumns(u8 *state) {
     for (column = 0; column != 3; column++) {
         slot = func_8413FD04(side, state[2], column);
         if (slot == 255) break;
-        pokemon = (Candidate84141D1CPokemon *)(((u8 **)&sBattleTeams)[side] + slot * 88 + 24);
+        pokemon = (Candidate84141D1CPokemon *)((u8 *) sBattleTeams[side] + slot * 88 + 24);
         y = ((unk_3ADCA0 *)state)->unk_14 + D_84186CFC;
         func_8413F32C(((unk_3ADCA0 *)state)->unk_12 + D_84186D04 + column_offset, y, 11);
         func_8413F390(((unk_3ADCA0 *)state)->unk_12 + D_84186D04 + column_offset + 6, y, 0, pokemon->level);
@@ -1677,7 +1670,6 @@ void BattlePanel_DrawPartyLevelHpColumns(u8 *state) {
     }
 }
 
-extern u8 *sBattleTeams;
 extern s16 D_84186CFC,D_84186D04,D_84186D08,D_84186D0C,D_84186D10,D_84186D14;
 extern void func_8413F32C(s16,s16,u8);
 extern void func_8413F390(s16, s16, s16, u16);
@@ -1692,10 +1684,10 @@ void BattlePanel_DrawPartyLevelHpGrid(u8 *state)
   side = state[1];
   x = 0;
   row = 0;
-  for (party_slot = 0; party_slot < ((Candidate84141D1CParty **) (&sBattleTeams))[side]->count; party_slot++)
+  for (party_slot = 0; party_slot < ((Candidate84141D1CParty **) sBattleTeams)[side]->count; party_slot++)
   {
     u16 y;
-    pokemon = &((Candidate84141D1CParty **) (&sBattleTeams))[side]->mons[party_slot];
+    pokemon = &((Candidate84141D1CParty **) sBattleTeams)[side]->mons[party_slot];
     y = ((*((s16 *) (state + 20))) + D_84186CFC) + row;
     func_8413F32C(((*((s16 *) (state + 18))) + D_84186D04) + x, y, 11);
     func_8413F390((((*((s16 *) (state + 18))) + D_84186D04) + x) + 6, y, 0, pokemon->level);
@@ -1713,7 +1705,6 @@ void BattlePanel_DrawPartyLevelHpGrid(u8 *state)
 
 }
 
-extern u8 *sBattleTeams;
 extern s16 D_84186D54,D_84186D64,D_84186D68,D_84186D6C,D_84186D70,D_84186D74,D_84186D84,D_84186D88,D_84186D8C,D_84186D90;
 extern void func_8413F32C(s16,s16,u8);
 extern void func_8413F390(s16, s16, s16, u16);
@@ -1729,7 +1720,7 @@ void BattlePanel_DrawSelectedLevelHpAndPp(u8 *state) {
     u8 move_pp;
     Candidate84141D1CPokemon *pokemon;
     side = state[1];
-    pokemon = &((Candidate84141D1CParty *)((u8 **)&sBattleTeams)[side])->mons[((unk_3ADCA0 *)state)->unk_04];
+    pokemon = &((Candidate84141D1CParty *)sBattleTeams[side])->mons[((unk_3ADCA0 *)state)->unk_04];
     y = ((unk_3ADCA0 *)state)->unk_0C + D_84186D64;
     row_offset = 0;
     func_8413F32C(((unk_3ADCA0 *)state)->unk_0A + D_84186D54, y, 11);
@@ -1740,9 +1731,9 @@ void BattlePanel_DrawSelectedLevelHpAndPp(u8 *state) {
     func_8413F390(((unk_3ADCA0 *)state)->unk_0A + D_84186D70, y, 0, pokemon->max_hp);
     ParticleGfx_SetPrimColor_fragment79(D_84186F94[0],D_84186F94[1],D_84186F94[2],255);
     for (move_slot = 0; move_slot != 4; move_slot++) {
-        if (((unk_3ADCA0 *)state)->unk_04 == (((u8 **)&sBattleTeams)[side])[10]) {
-            move_id = sBattleActiveMons[side][move_slot + 5];
-            move_pp = sBattleActiveMons[side][move_slot + 9];
+        if (((unk_3ADCA0 *)state)->unk_04 == sBattleTeams[side]->activePartyIndex) {
+            move_id = sBattleActiveMons[side]->moves[move_slot];
+            move_pp = sBattleActiveMons[side]->pp[move_slot];
         } else {
             move_id = pokemon->moves[move_slot];
             move_pp = pokemon->pps[move_slot];
@@ -1876,7 +1867,7 @@ void func_84143FF4(void *arg0) {
         ((unk_3ADCA0 *)arg0)->unk_0A + D_84186BBC,
         ((unk_3ADCA0 *)arg0)->unk_0C + D_84186BC0,
         1,
-        ((u8 **)&sBattleTeams)[sp1F[3]] + 0x48C);
+        (u8 *) sBattleTeams[sp1F[3]] + 0x48C);
     Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
 }
 
@@ -1888,7 +1879,6 @@ void func_841440B4(void *arg0) {
     func_84143E64(((*(s16 *)((u8 *)(arg0) + (0xA))) + D_84186BBC) & 0xFFFF, ((*(s16 *)((u8 *)(arg0) + (0xC))) + D_84186BC0) & 0xFFFF, (*(u8 *)((u8 *)(temp_v0) + (0xF))), (*(u16 *)((u8 *)(temp_v0) + (0xC))), (*(s32 *)((u8 *)(temp_v0) + (0))));
 }
 
-extern u8 *sBattleTeams;
 extern s32 Move_GetName(u8);
 extern u8 *BattleHud_GetSideDisplayState(u8);
 
@@ -1904,12 +1894,12 @@ void func_84144118(u8 *arg0) {
     index = ((unk_3ADCA0 *)arg0)->unk_01;
     slot = BattleHud_GetSideDisplayState(index);
     for (i = 0; i != 4; i++) {
-        move_id = sBattleActiveMons[index][i + 5];
+        move_id = sBattleActiveMons[index]->moves[i];
         if (move_id == 0) {
             break;
         }
-        bit_byte = (u8)((s32)(*(u8 *)(((u8 **)&sBattleTeams)[index] + 0xA)) / 2);
-        bit_offset = (u8)(((s32)(*(u8 *)(((u8 **)&sBattleTeams)[index] + 0xA)) % 2) * 4);
+        bit_byte = (u8)((s32)(sBattleTeams[index]->activePartyIndex) / 2);
+        bit_offset = (u8)(((s32)(sBattleTeams[index]->activePartyIndex) % 2) * 4);
         if ((*(u8 *)((slot + 0x11) + bit_byte)) & (1 << (bit_offset + i))) {
             Font_SetEnvColor(D_84186F90[0], D_84186F90[1], D_84186F90[2], 0xFF);
         } else {
@@ -1930,7 +1920,7 @@ void func_841442BC(void *arg0)
     u8 index;
 
     index = ((u8 *)arg0)[1];
-    id = (((unk_3ADCA0 *)arg0)->unk_04 + sBattleActiveMons[index])[5];
+    id = sBattleActiveMons[index]->moves[((unk_3ADCA0 *)arg0)->unk_04];
     Font_DrawString(D_8419A0B0, ((unk_3ADCA0 *)arg0)->unk_0A + D_84186CB8, ((unk_3ADCA0 *)arg0)->unk_0C + D_84186CBC, Move_GetName(id), 1);
     Font_SetActive(1, 0);
     text = func_8413E490(id);
@@ -1944,7 +1934,6 @@ void func_841442BC(void *arg0)
 
 extern u8 func_8413FD04(u8 arg0, u8 arg1, u8 arg2);
 extern void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4);
-extern u8 * sBattleTeams;
 void BattleUi_DrawNameRow(void *row) {
     s32 i;
     u16 x;
@@ -1956,14 +1945,13 @@ void BattleUi_DrawNameRow(void *row) {
     for (i = 0; i < 3; i++) {
         slot = func_8413FD04(kind, ((u8 *)row)[2], i);
         if (slot == 0xFF) break;
-        entry = ((u8 **)&sBattleTeams)[kind] + slot * 88;
+        entry = (u8 *) sBattleTeams[kind] + slot * 88;
         func_84143E64(*(s16 *)((u8 *)row + 18) + D_84186D18 + x, *(s16 *)((u8 *)row + 20) + D_84186D1C, entry[24], *(u16 *)(entry + 46), (s32)(entry + 76));
         x += 67;
     }
 }
 
 /* mkdraft:func_84144514 begin */
-extern u8 * sBattleTeams;
 extern void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4);
 
 #ifndef M2C_FIELD
@@ -1986,7 +1974,7 @@ void func_84144514(void *arg0) {
     // rotation). 135 -> 0, no code emitted (condition CSEs into the real load).
     if (M2C_FIELD(arg0, u8 *, 1) == 0) {
     }
-    var_t0 = &(&sBattleTeams)[M2C_FIELD(arg0, u8 *, 1)];
+    var_t0 = &sBattleTeams[M2C_FIELD(arg0, u8 *, 1)];
     var_v1 = *var_t0;
     for (var_s2 = 0; var_s2 < (s32) var_v1[8]; var_s2++) {
         func_84143E64((M2C_FIELD(arg0, s16 *, 0x12) + D_84186D18 + var_s3) & 0xFFFF, (M2C_FIELD(arg0, s16 *, 0x14) + D_84186D1C + var_s4) & 0xFFFF, (s32) M2C_FIELD(var_v1, u8 *, var_s2 * 0x58 + 0x18), M2C_FIELD(var_v1, u16 *, var_s2 * 0x58 + 0x2E), (s32) (var_v1 + var_s2 * 0x58 + 0x4C));
@@ -2001,7 +1989,6 @@ void func_84144514(void *arg0) {
 /* mkdraft:func_84144514 end */
 
 /* mkdraft:func_84144634 begin */
-extern u8 *sBattleTeams;
 extern void Font_DrawString(void *, s32, s32, s32, s32);
 extern s32 Move_GetName(u8);
 
@@ -2021,12 +2008,12 @@ void func_84144634(u8 *state) {
     Candidate84141D1CPokemon *pokemon;
 
     side = state[1];
-    pokemon = &((Candidate84141D1CParty *)((u8 **)&sBattleTeams)[side])->mons[((unk_3ADCA0 *)state)->unk_04];
+    pokemon = &((Candidate84141D1CParty *)sBattleTeams[side])->mons[((unk_3ADCA0 *)state)->unk_04];
     row = 0;
     Font_PrintfAligned(((unk_3ADCA0 *)state)->unk_0A + D_84186D98, ((unk_3ADCA0 *)state)->unk_0C + D_84186D9C, 1, (void *)((char *)pokemon + 0x34));
     for (i = 0; i != 4; i++) {
-        if (((unk_3ADCA0 *)state)->unk_04 == ((u8 **)&sBattleTeams)[side][0xA]) {
-            move = sBattleActiveMons[side][i + 5];
+        if (((unk_3ADCA0 *)state)->unk_04 == sBattleTeams[side]->activePartyIndex) {
+            move = sBattleActiveMons[side]->moves[i];
         } else {
             move = pokemon->moves[i];
         }
@@ -2034,8 +2021,8 @@ void func_84144634(u8 *state) {
         row = row + 23;
     }
     Font_SetActive(1, 0);
-    if (((unk_3ADCA0 *)state)->unk_04 == ((u8 **)&sBattleTeams)[side][0xA]) {
-        name = sBattleActiveMons[side][0];
+    if (((unk_3ADCA0 *)state)->unk_04 == sBattleTeams[side]->activePartyIndex) {
+        name = sBattleActiveMons[side]->species;
     } else {
         name = pokemon->unk_00[0];
     }
@@ -2070,7 +2057,7 @@ void func_84144A00(void *arg0) {
     u8 sp20[0x28];
 
     index = ((unk_3ADCA0 *)arg0)->unk_01;
-    func_8004C54C(0x1A, sBattleActivePartyMons[index] + 0x34);
+    func_8004C54C(0x1A, (u8 *) sBattleActivePartyMons[index] + 0x34);
     Text_FormatString(
         sp20 + 4,
         0x28,
@@ -2610,12 +2597,11 @@ void func_841465CC(u8 *arg0) {
     ((unk_3ADCA0 *)arg0)->unk_10 = D_84186C98;
 }
 
-extern u8 * sBattleTeams;
 void func_84146610(u8 *arg0) {
     u8 index = arg0[1];
     u8 subindex = arg0[2];
     *(u16 *)(arg0 + 0xA) = D_84186CD4[index];
-    if (index == 1 && subindex == 0 && ((u8 **)&sBattleTeams)[index][2] == 1) {
+    if (index == 1 && subindex == 0 && sBattleTeams[index]->trainerType == 1) {
         *(u16 *)(arg0 + 0xC) = D_84186CDE;
     } else {
         *(u16 *)(arg0 + 0xC) = D_84186CD8[index * 2 + subindex];
@@ -2686,7 +2672,7 @@ void func_84146884(u8 *arg0) {
     s32 temp_a1_2;
 
     temp_v0 = arg0[1];
-    temp_v1 = &((u8 **)&sBattleTeams)[temp_v0];
+    temp_v1 = &sBattleTeams[temp_v0];
     temp_a1 = temp_v0 * 2;
     if ((*temp_v1)[2] == 1) {
         temp_a1_2 = temp_v0 * 2;
