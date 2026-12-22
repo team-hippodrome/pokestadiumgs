@@ -320,10 +320,6 @@ typedef struct unk_func_84140474 {
     /* 0x10 */ s16 height;
 } unk_func_84140474;
 
-typedef struct { u8 pad0[0x26]; u16 cur; u16 hp; } Sub58;
-
-typedef struct { u8 pad0[0x18]; Sub58 s; u8 pad[0x58 - 0x18 - 0x2A]; } Mon58;
-
 typedef struct {
     u8 kind;
     u8 pad01[7];
