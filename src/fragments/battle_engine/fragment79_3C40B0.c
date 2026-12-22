@@ -79,8 +79,8 @@ void func_84154948(u8 arg0) {
     if (!o) { } // FAKE
     func_841551D4(b + 8, o, sBattleTeams[other]->activePartyIndex);
     // volatile view: retail reloads sBattleContext after the first flag store.
-    sFlags.a = (*(u8 *volatile *)&sBattleContext)[0x9C4];
-    sFlags.b = (*(u8 *volatile *)&sBattleContext)[0x9C5];
+    sFlags.a = (*(BattleSetupContext *volatile *)&sBattleContext)->weather;
+    sFlags.b = (*(BattleSetupContext *volatile *)&sBattleContext)->weatherTurns;
 }
 
 void func_84154AD4(void) {
@@ -251,7 +251,7 @@ s32 func_84154FC4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     u8 *side;
     u8 *state;
 
-    state = (u8 *) sBattleTeams[arg1] + arg2 * 0x58;
+    state = (u8 *) sBattleTeams[arg1] + arg2 * sizeof(BattleMon);
     side = D_8419E780 + (u32)arg1 * 0xCC + (u32)arg2 * 0x14;
 
     arg0->species = state[0x18];
@@ -328,7 +328,7 @@ void func_841551D4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     sp1C = func_841565E0(arg1);
     temp_v0 = func_84156590(arg1, arg2);
     temp_v1 = sBattleActiveMons[arg1];
-    temp_a1 = (u8 *) sBattleTeams[arg1] + arg2 * 0x58 + 0x18;
+    temp_a1 = (u8 *)&sBattleTeams[arg1]->party[arg2];
     arg0->species = temp_v1->species;
     arg0->heldItem = temp_v0[0xB];
     *(s16 *)((u8 *) arg0 + 0x26) = temp_a1[0x24];

@@ -389,7 +389,7 @@ void func_84149294(u8 arg0) {
                 add = 80;
             }
             D_8419D7B0[1] = (D_8419D7B0[1] + add >= 0x100) ? 0xFF : D_8419D7B0[1] + add;
-            func_84156800(D_8419D7B0[0] * 88 + *ptr + 76, 0);
+            func_84156800(D_8419D7B0[0] * sizeof(BattleMon) + *ptr + 76, 0);
         }
     }
 }
@@ -572,6 +572,7 @@ void func_84149928(void *arg0) {
         return;
     }
 }
+
 void func_84149A50(void *arg0) {
     u8 *value;
     value = arg0;

@@ -684,7 +684,7 @@ s32 func_84126064(u8 arg0) {
                 count++;
             }
             i += 0x58;
-        } while (i < ptr->pickedCount * 0x58);
+        } while (i < ptr->pickedCount * (s32)sizeof(BattleMon));
     }
     ptr->unk_009 = count;
     return count;
@@ -2226,7 +2226,7 @@ s32 func_8412A23C(u8 arg0, u8 arg1) {
     s32 result = arg1;
     BattleTeam *ptr = sBattleTeams[arg0];
     u8 *record = ptr;
-    record += (u32)arg1 * 0x58;
+    record += (u32)arg1 * sizeof(BattleMon);
     if (result == ptr->activePartyIndex)
         return 1;
     if (result >= ptr->pickedCount)
@@ -3497,6 +3497,7 @@ void BattleCommand_073(void) {
         BattleRecord_AdvanceWriteSlot();
     }
 }
+
 void BattleCommand_NoOp074(void) {
 }
 
@@ -3755,6 +3756,7 @@ void BattleCommand_083(void) {
         }
     }
 }
+
 void BattleCommand_NoOp084(void) {
 }
 
@@ -4513,7 +4515,7 @@ void BattleCommand_150(void) {
     D_841951CE = sBattleActiveMons[D_841951BD]->unmodifiedDefense;
     D_841951D0 = sBattleTeams[D_841951BC]->party[(u32)slot].level;
     BattleSnapshot_SetCurrentTextMeta(D_841951BC, -1);
-    func_8004C54C(26, (s32)((u8 *)sBattleTeams[D_841951BC] + (u32)slot * 88 + 76));
+    func_8004C54C(26, (s32)((u8 *)sBattleTeams[D_841951BC] + (u32)slot * sizeof(BattleMon) + 76));
     BattleSnapshot_AppendCurrentText(52);
     BattleSnapshot_InitCurrentHeader(D_841951BC, 0);
     if (sBattleActiveMons[D_841951BC]->unk_0F & 0x4) {
@@ -4946,7 +4948,7 @@ void Battle_InitializeActivePokemon(u8 arg0, u8 arg1) {
     BattleTeam *base = (u8 *)sBattleTeams[arg0];
     u8 *rec = (u8 *)sBattleTeams[arg0];
     BattleMonRuntime *out = sBattleActiveMons[arg0];
-    rec += (u32)arg1 * 0x58;
+    rec += (u32)arg1 * sizeof(BattleMon);
     rec += 0x18;
     base->activePartyIndex = arg1;
     sBattleActivePartyMons[arg0] = rec;
@@ -5940,7 +5942,7 @@ void func_8413425C(void) {
     sBattleContext->weatherTurns = 0;
     sBattleContext->winnerSide = 0;
     // Mark every slot of the 12-byte table filled by func_841270D8 as empty (0xFF).
-    HAL_Memset((u8 *)sBattleContext + 0x9C8, 0xFF, 12);
+    HAL_Memset(sBattleContext->faintOrder, 0xFF, 12);
     for (i = 0; i < 2; i++) {
         func_84134170(i);
         func_84126994(i);

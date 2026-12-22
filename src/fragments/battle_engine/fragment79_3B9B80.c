@@ -428,7 +428,7 @@ void func_8414B9D0(void) {
         }
         if (e[0] & 1) {
             if (val == 0x80000000) {
-                val = (i / 4) * 0x58;
+                val = (i / 4) * sizeof(BattleMon);
                 if (e[0] & 2) {
                     mon = (u8 *) party + val; mon += 0x18;
                     party = sBattleTeams[side];

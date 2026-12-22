@@ -1656,7 +1656,7 @@ void BattlePanel_DrawPartyLevelHpColumns(unk_3ADCA0 *state) {
     for (column = 0; column != 3; column++) {
         slot = func_8413FD04(side, state->unk_02[0], column);
         if (slot == 255) break;
-        pokemon = (BattleMon *)((u8 *) sBattleTeams[side] + slot * 88 + 24);
+        pokemon = (BattleMon *)((u8 *)&sBattleTeams[side]->party[slot]);
         y = state->unk_14 + D_84186CFC;
         func_8413F32C(state->unk_12 + D_84186D04 + column_offset, y, 11);
         func_8413F390(state->unk_12 + D_84186D04 + column_offset + 6, y, 0, pokemon->level);
@@ -1941,7 +1941,7 @@ void BattleUi_DrawNameRow(unk_3ADCA0 *row) {
     for (i = 0; i < 3; i++) {
         slot = func_8413FD04(kind, ((u8 *)row)[2], i);
         if (slot == 0xFF) break;
-        entry = (u8 *) sBattleTeams[kind] + slot * 88;
+        entry = (u8 *) sBattleTeams[kind] + slot * sizeof(BattleMon);
         func_84143E64(row->unk_12 + D_84186D18 + x, row->unk_14 + D_84186D1C, entry[24], *(u16 *)(entry + 46), (s32)(entry + 76));
         x += 67;
     }
@@ -1973,7 +1973,7 @@ void func_84144514(void *arg0) {
     var_t0 = &sBattleTeams[M2C_FIELD(arg0, u8 *, 1)];
     var_v1 = *var_t0;
     for (var_s2 = 0; var_s2 < (s32) var_v1[8]; var_s2++) {
-        func_84143E64((M2C_FIELD(arg0, s16 *, 0x12) + D_84186D18 + var_s3) & 0xFFFF, (M2C_FIELD(arg0, s16 *, 0x14) + D_84186D1C + var_s4) & 0xFFFF, (s32) M2C_FIELD(var_v1, u8 *, var_s2 * 0x58 + 0x18), M2C_FIELD(var_v1, u16 *, var_s2 * 0x58 + 0x2E), (s32) (var_v1 + var_s2 * 0x58 + 0x4C));
+        func_84143E64((M2C_FIELD(arg0, s16 *, 0x12) + D_84186D18 + var_s3) & 0xFFFF, (M2C_FIELD(arg0, s16 *, 0x14) + D_84186D1C + var_s4) & 0xFFFF, (s32) M2C_FIELD(var_v1, u8 *, var_s2 * sizeof(BattleMon) + 0x18), M2C_FIELD(var_v1, u16 *, var_s2 * sizeof(BattleMon) + 0x2E), (s32) (var_v1 + var_s2 * sizeof(BattleMon) + 0x4C));
         var_s3 = (var_s3 + 0x43) & 0xFFFF;
         if (var_s2 == 2) {
             var_s3 = 0;
