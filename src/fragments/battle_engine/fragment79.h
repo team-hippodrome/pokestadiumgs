@@ -1,6 +1,7 @@
 #ifndef _FRAGMENT79_H_
 #define _FRAGMENT79_H_
 
+#include "controller.h"
 #include "global.h"
 #include "geo.h"
 #include "color_adjustment.h"
@@ -277,7 +278,7 @@ typedef struct BattleSnapshotQueue {
 } BattleSnapshotQueue; // size = 0x4D84
 
 typedef struct BattleSideSelectionState {
-    /* 0x00 */ u8 *inputs[2];
+    /* 0x00 */ ControllerState *inputs[2];
     /* 0x08 */ u8 rosterRowLatch;
     /* 0x09 */ u8 activeTrainer;
     /* 0x0A */ u8 controllerPort0;
@@ -291,6 +292,8 @@ typedef struct BattleSideSelectionState {
     /* 0x13 */ u8 comStep2Cmd;
     /* 0x14 */ u8 pad_14[4];
 } BattleSideSelectionState; // size = 0x18
+
+extern BattleSideSelectionState sSideSelectionStates[2];
 
 typedef struct BattleTimerState {
     /* 0x00 */ s32 totalTimeLimit;
@@ -1550,8 +1553,8 @@ void BattleSnapshot_InitPrevHeader(u8 arg0, u8 arg1);
 void BattleSnapshot_SetBookmarkedHitTier(u8 arg0, u8 arg1);
 void BattleSnapshot_OrPrevAnimFlags(u8 arg0);
 void BattleSnapshot_OrBookmarkedAnimFlags(u8 arg0, u8 arg1);
-void BattleSnapshot_SetSideFlags(u8 *arg0, u8 arg1, u8 arg2);
-void BattleSnapshot_ClearSideFlags(u8 *arg0, u8 arg1, u8 arg2);
+void BattleSnapshot_SetSideFlags(BattleSnapshot *arg0, u8 arg1, u8 arg2);
+void BattleSnapshot_ClearSideFlags(BattleSnapshot *arg0, u8 arg1, u8 arg2);
 void BattleSnapshot_SetPrevAnimParams(u8 arg0, u8 arg1);
 void BattleSnapshot_SetBookmarkedAnimParams(u8 arg0, u8 arg1, u8 arg2);
 void BattleSnapshot_SetPrevPartyMember(u8 arg0, u8 arg1);
@@ -1583,10 +1586,10 @@ void BattleRecord_AdvanceWriteSlot(void);
 void BattleSnapshot_ClearBookmarks(void);
 void BattleSnapshot_AdvanceSideChanges(void);
 void BattleAnnouncer_DispatchTextId(u8 arg0, u16 arg1);
-void BattleAnnouncer_FlushTextBlock(void *arg0);
-void BattleHud_ShowTrainerDialogue(void *arg0);
+void BattleAnnouncer_FlushTextBlock(BattleSnapshotText *arg0);
+void BattleHud_ShowTrainerDialogue(BattleSnapshotDialogue *arg0);
 void BattleHud_HideTrainerDialogue(void);
-void BattleHud_ShowBattleText(void *arg0);
+void BattleHud_ShowBattleText(BattleSnapshotText *arg0);
 s32 BattleHud_HideBattleText(void);
 void BattleSnapshot_UpdateDisplay(void);
 void BattleSnapshot_ApplySideChanges(BattleSnapshot *arg0);
@@ -2295,23 +2298,23 @@ void BattleSnapshot_SetSideAppearance(void *arg0, u8 arg1);
 void BattleSnapshot_SetCurrentPartyMember(u8 arg0, u8 arg1);
 void BattleSnapshot_QueueIdleCamera(void);
 void BattleSnapshot_DequeueNext(void);
-void BattleSnapshot_AppendText(u8 *snapshot, u16 text_id);
+void BattleSnapshot_AppendText(BattleSnapshot *snapshot, u16 text_id);
 void BattleSnapshot_AppendCurrentText(u16 arg0);
 void BattleSnapshot_AppendPrevText(u16 arg0);
-void BattleSnapshot_SetTrainerDialogue(void *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4);
+void BattleSnapshot_SetTrainerDialogue(BattleSnapshot *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4);
 s32 BattleSnapshot_TryQueueDialogue(void *arg0, u8 arg1, s16 arg2, u16 arg3, s32 arg4, s32 arg5);
 s32 BattleSnapshot_TryQueueCurrentDialogue(u8 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4);
 s32 BattleSnapshot_TryQueuePrevDialogue(u8 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4);
 void BattleDialogue_ArmEvent(u8 arg0, u8 arg1);
 void BattleDialogue_AddEntry(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4);
 void BattleText_CollectEntriesForSide(u8 side);
-void BattleSnapshot_SetTextMetadata(u8 *arg0, u8 arg1, s16 arg2);
+void BattleSnapshot_SetTextMetadata(BattleSnapshot *arg0, u8 arg1, s16 arg2);
 void BattleSnapshot_SetCurrentTextMeta(u8 arg0, s16 arg1);
 void BattleSnapshot_SetPrevTextMeta(u8 arg0, s16 arg1);
 void BattleSnapshot_SetSideChange(BattleSnapshot *arg0, u8 arg1, s16 arg2, s16 arg3, u8 arg4);
 void BattleSnapshot_SetCurrentSideChange(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 void BattleSnapshot_SetPrevSideChange(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
-void BattleSnapshot_SetSideStatus(void *arg0, u8 arg1, s16 arg2, u16 arg3);
+void BattleSnapshot_SetSideStatus(BattleSnapshot *arg0, u8 arg1, s16 arg2, u16 arg3);
 void BattleSnapshot_SetCurrentSideStatus(u8 arg0, s16 arg1, u16 arg2);
 void BattleSnapshot_SetPrevSideStatus(u8 arg0, u16 arg1, u16 arg2);
 void BattleSnapshot_BookmarkWriteSlot(u8 arg0);

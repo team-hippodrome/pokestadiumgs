@@ -495,7 +495,7 @@ s32 func_8414BF94(u8 side, u8 slot) {
     u8 *move;
 
     status = Battle_HasMoveWithPp(side);
-    if (sSide0RootMenuKind[side * 0x18] == 5) {
+    if (sSideSelectionStates[side].rootMenuKind == 5) {
         return 0;
     }
     mon = sBattleActiveMons[side];
@@ -525,7 +525,7 @@ s32 func_8414BF94(u8 side, u8 slot) {
 s32 func_8414C048(u8 arg0, u8 arg1, u8 arg2) {
     BattleTeam *side;
 
-    if (sSide0RootMenuKind[(u32)arg0 * 24] == 2) {
+    if (sSideSelectionStates[arg0].rootMenuKind == 2) {
         return 0;
     }
     side = ((BattleTeam **)sBattleTeams)[arg0];
@@ -538,7 +538,7 @@ s32 func_8414C048(u8 arg0, u8 arg1, u8 arg2) {
     if (side->party[arg1].moves[arg2] == 0) {
         return 0;
     }
-    if (sSide0RootMenuKind[(u32)arg0 * 24] != 5) {
+    if (sSideSelectionStates[arg0].rootMenuKind != 5) {
         /* sBattleActiveMon1 names slot 1 of the two-pointer record table. */
         if ((*(u8 **)((u8 *)sBattleActiveMon1 + -((s32)arg0 * (s32)sizeof(sBattleActiveMon1[0]))))[17] & 0x80) {
             return 0;
@@ -554,7 +554,6 @@ s32 func_8414C048(u8 arg0, u8 arg1, u8 arg2) {
 }
 /* mkdraft:func_8414C048 end */
 
-extern u8 sSideSelectionStates[];
 
 void func_8414C18C(void)
 {
@@ -590,10 +589,10 @@ void func_8414C18C(void)
     {
       flag = 0;
       *p |= 3;
-      if (sSideSelectionStates[(sp48 * row_size) + 0xE] == target_state)
+      if (((u8 *)sSideSelectionStates)[(sp48 * row_size) + 0xE] == target_state)
       {
         *p |= 4;
-        if (sSideSelectionStates[(sp44 * row_size) + 0xE] == target_state)
+        if (((u8 *)sSideSelectionStates)[(sp44 * row_size) + 0xE] == target_state)
         {
           *p |= 8;
         }
@@ -654,7 +653,6 @@ u8 func_8414C3BC(void) {
 /* mkdraft:func_8414C3BC end */
 
 /* mkdraft:func_8414C4AC begin */
-extern u8 sSideSelectionStates[];
 extern s32 func_84156800(s32, s32);
 
 // Chooses this side's command for the turn and stores it in sSideSelectionStates[side].
@@ -682,7 +680,6 @@ void func_8414C4AC(void) {
     u8 *record;
     u8 *entry;
     u8 flag;
-    u8 *command;
     s32 roll;
     num_entries = 24;
     entry_size = 0xA8;
@@ -769,17 +766,15 @@ void func_8414C4AC(void) {
         move_slot = best_index % moves_per_slot;
         func_84156800((s32) Move_GetName(*((u8 *) (((u8 *) ((*((u8 **) (((u8 *) sBattleActiveMons) + side_offset))) + move_slot)) + 5))), 0);
         roll = Math_NextLcg();
-        command = sSideSelectionStates + (side * 0x18);
-        *((s8 *) (((u8 *) command) + 0x12)) = (s8) ((roll & 7) | 0x20);
-        *((s8 *) (((u8 *) command) + 0x13)) = (s8) ((Math_NextLcg() & 7) | (move_slot * 0x10));
+        sSideSelectionStates[side].comStep1Cmd = (s8) ((roll & 7) | 0x20);
+        sSideSelectionStates[side].comStep2Cmd = (s8) ((Math_NextLcg() & 7) | (move_slot * 0x10));
         return;
     }
     func_84156800((s32) ((u8 *) (&((u8 (*)[0x58]) record)[party_slot][0x4C])), 0);
     func_84156800((s32) Move_GetName(((u8 *) (&((u8 (*)[0x58]) (*record_ptr))[party_slot][(best_index % moves_per_slot) + 0x1A]))[0]), 0);
     roll = Math_NextLcg();
-    command = sSideSelectionStates + (side * 0x18);
-    *((s8 *) (((u8 *) command) + 0x12)) = (s8) ((roll & 7) | 0x50);
-    *((s8 *) (((u8 *) command) + 0x13)) = (s8) ((Math_NextLcg() & 7) | (party_slot * 0x10));
+    sSideSelectionStates[side].comStep1Cmd = (s8) ((roll & 7) | 0x50);
+    sSideSelectionStates[side].comStep2Cmd = (s8) ((Math_NextLcg() & 7) | (party_slot * 0x10));
 }
 /* mkdraft:func_8414C4AC end */
 
