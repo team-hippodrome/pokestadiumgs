@@ -144,7 +144,7 @@ void SceneObject_SetMaterialAlpha(S1_unk_D_86002F58_004_000 *arg0, u8 value) { a
 /* Sets display object `arg0`'s environment-map mode (textureMode, 0x1C). GeoRender_SelectEnvMapVariant copies it to the material's textureVariant and
  * GeoRender_EnableTextureGeneration then draws the model with G_TEXTURE_GEN using the 32x32 texture D_1000000 (mode 1) or D_10019D0 (mode 2); 0 is off.
  * The battle engine sets 1 for Harden (move 106) and 2 for Mirror Coat, Metal Claw, Iron Tail and Steel Wing (moves 243, 232, 231, 211)
- * (//@src/fragments/battle_engine/fragment79_380A00.c). Stadium 1 used mode 1 as Harden's gold shine.
+ * (//@src/fragments/battle_engine/fragment79_381170.c). Stadium 1 used mode 1 as Harden's gold shine.
  * //@src/3D630.c
  * pj64 (Dec 20 hunt on a382167): hit during Harden and Iron Tail battle animations, called from BattleAnim_UpdateMoveTimeline. */
 void Model_SetEnvMapMode(S1_unk_D_86002F58_004_000 *arg0, u8 value) { arg0->textureMode = value; }

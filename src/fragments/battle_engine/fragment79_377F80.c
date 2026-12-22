@@ -8,7 +8,7 @@
 // (mode 2) as (move, opponent, attacker), so D_84190198 and D_8419019C swap roles
 // between the modes; D_84190194 ends up as the attacker in both, the participant
 // whose byte at 0x618 holds the move ID.
-//@src/fragments/battle_engine/fragment79_380A00.c
+//@src/fragments/battle_engine/fragment79_381170.c
 void func_841086F0(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2) {
     D_84190180 = arg0;
     D_84190184 = 1;
