@@ -19,14 +19,14 @@ void func_84107D0C(void) {
 }
 
 void func_84107D24(void) {
-    D_84190174 = 0;
+    D_84190174 = NULL;
     D_84190178 = 0;
     D_84190170 += 4;
 }
 
 void func_84107D4C(void) {
-    u8 *ptr = D_84190170;
-    (*(void (**)(s32, s32))(ptr + 4))(*(s32 *)(ptr + 8), *(s32 *)(ptr + 0xC));
+    unk_D_84190170 *ptr = (unk_D_84190170 *)D_84190170;
+    ((void (*)(s32, s32))ptr->unk_04)(ptr->unk_08, ptr->unk_0C);
     D_84190170 += 0x10;
 }
 
@@ -34,10 +34,6 @@ void func_84107D4C(void) {
 // skips whole commands (length from the command's D_8416A218 entry) until it reaches
 // command 3 or the command 10 whose zero-based occurrence number equals D_8416A210.
 void func_84107D90(void) {
-    typedef struct {
-        void (*callback)(void);
-        s32 unk_04;
-    } unk_D_8416A218;
     s32 index;
     u8 cmd;
 
@@ -53,7 +49,7 @@ void func_84107D90(void) {
         } else if (cmd == 3) {
             break;
         }
-        D_84190170 += ((unk_D_8416A218 *)(u8 *)D_8416A218)[cmd].unk_04;
+        D_84190170 += D_8416A218[cmd].size;
     }
 }
 
@@ -73,160 +69,160 @@ void func_84107E20(void) {
         if (cmd == 0) {
             break;
         }
-        D_84190170 += *(s32 *)((u8 *)D_8416A218 + cmd * 8 + 4);
+        D_84190170 += D_8416A218[cmd].size;
     }
 }
 extern s16 D_8416A214;
 void func_84107E70(void) {
-    u8 *ptr;
-    u32 source;
+    unk_D_84190170 *ptr;
+    unk_Particle_10 *source;
 
-    ptr = D_84190170;
-    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
+    ptr = (unk_D_84190170 *)D_84190170;
+    source = Util_ConvertAddrToVirtAddr(ptr->unk_04);
     D_84190174 = func_84105DD0();
-    if (D_84190174 == 0) {
+    if (D_84190174 == NULL) {
         D_84190170 = NULL;
     } else {
-        *(s32 *)((u8 *)(u32)D_84190174 + 0) = source;
-        *(u8 *)((u8 *)(u32)D_84190174 + 4) = *(u8 *)((u8 *)(u32)source + 0);
-        *(u8 *)((u8 *)(u32)D_84190174 + 5) = *(u8 *)((u8 *)(u32)source + 1);
-        *(u8 *)((u8 *)(u32)D_84190174 + 7) = *(u8 *)((u8 *)(u32)source + 2);
-        *(u8 *)((u8 *)(u32)D_84190174 + 9) = 0;
-        *(s16 *)((u8 *)(u32)D_84190174 + 0xA) = D_8416A214;
+        D_84190174->unk_00 = source;
+        D_84190174->unk_04 = source->unk_00;
+        D_84190174->unk_05 = source->unk_01;
+        D_84190174->unk_07 = source->unk_02;
+        D_84190174->unk_09 = 0;
+        D_84190174->unk_0A = D_8416A214;
     }
     D_84190170 += 8;
 }
 
 void func_84107F18(void) {
-    u8 *ptr;
-    u32 source;
+    unk_D_84190170 *ptr;
+    unk_Particle_10 *source;
 
-    ptr = D_84190170;
-    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
+    ptr = (unk_D_84190170 *)D_84190170;
+    source = Util_ConvertAddrToVirtAddr(ptr->unk_04);
     D_84190174 = func_84105DD0();
-    if (D_84190174 == 0) {
+    if (D_84190174 == NULL) {
         D_84190170 = NULL;
     } else {
-        *(s32 *)((u8 *)(u32)D_84190174 + 0) = source;
-        *(u8 *)((u8 *)(u32)D_84190174 + 4) = *(u8 *)((u8 *)(u32)source + 0);
-        *(u8 *)((u8 *)(u32)D_84190174 + 5) = *(u8 *)((u8 *)(u32)source + 1);
-        *(u8 *)((u8 *)(u32)D_84190174 + 7) = *(u8 *)((u8 *)(u32)source + 2);
-        *(u8 *)((u8 *)(u32)D_84190174 + 9) = 1;
-        *(s16 *)((u8 *)(u32)D_84190174 + 0xA) = D_8416A214;
+        D_84190174->unk_00 = source;
+        D_84190174->unk_04 = source->unk_00;
+        D_84190174->unk_05 = source->unk_01;
+        D_84190174->unk_07 = source->unk_02;
+        D_84190174->unk_09 = 1;
+        D_84190174->unk_0A = D_8416A214;
     }
     D_84190170 += 8;
 }
 
 void func_84107FC4(void) {
-    u8 *ptr;
-    u32 source;
+    unk_D_84190170 *ptr;
+    unk_Particle_10 *source;
 
-    ptr = D_84190170;
-    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
+    ptr = (unk_D_84190170 *)D_84190170;
+    source = Util_ConvertAddrToVirtAddr(ptr->unk_04);
     D_84190174 = func_84105DD0();
-    if (D_84190174 == 0) {
+    if (D_84190174 == NULL) {
         D_84190170 = NULL;
     } else {
-        *(s32 *)((u8 *)(u32)D_84190174 + 0) = source;
-        *(u8 *)((u8 *)(u32)D_84190174 + 4) = *(u8 *)((u8 *)(u32)source + 0);
-        *(u8 *)((u8 *)(u32)D_84190174 + 5) = *(u8 *)((u8 *)(u32)source + 1);
-        *(u8 *)((u8 *)(u32)D_84190174 + 7) = *(u8 *)((u8 *)(u32)source + 2);
-        *(u8 *)((u8 *)(u32)D_84190174 + 9) = 7;
+        D_84190174->unk_00 = source;
+        D_84190174->unk_04 = source->unk_00;
+        D_84190174->unk_05 = source->unk_01;
+        D_84190174->unk_07 = source->unk_02;
+        D_84190174->unk_09 = 7;
     }
     D_84190170 += 8;
 }
 
 void func_84108060(void) {
-    u8 *ptr;
-    u32 source;
+    unk_D_84190170 *ptr;
+    unk_Particle_10 *source;
 
-    ptr = D_84190170;
-    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
+    ptr = (unk_D_84190170 *)D_84190170;
+    source = Util_ConvertAddrToVirtAddr(ptr->unk_04);
     D_84190174 = func_84105DD0();
-    if (D_84190174 == 0) {
+    if (D_84190174 == NULL) {
         D_84190170 = NULL;
     } else {
-        *(s32 *)((u8 *)(u32)D_84190174 + 0) = source;
-        *(u8 *)((u8 *)(u32)D_84190174 + 4) = *(u32 *)((u8 *)(u32)source + 0);
-        *(u8 *)((u8 *)(u32)D_84190174 + 5) = 0;
-        *(u8 *)((u8 *)(u32)D_84190174 + 7) = 1;
-        *(u8 *)((u8 *)(u32)D_84190174 + 9) = 2;
+        D_84190174->unk_00 = source;
+        D_84190174->unk_04 = ((unk_func_84100B3C *)source)->unk_00;
+        D_84190174->unk_05 = 0;
+        D_84190174->unk_07 = 1;
+        D_84190174->unk_09 = 2;
     }
     D_84190170 += 8;
 }
 
 void func_841080F8(void) {
-    u8 *ptr;
-    u32 source;
+    unk_D_84190170 *ptr;
+    unk_Particle_10 *source;
 
-    ptr = D_84190170;
-    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
+    ptr = (unk_D_84190170 *)D_84190170;
+    source = Util_ConvertAddrToVirtAddr(ptr->unk_04);
     D_84190174 = func_84105DD0();
-    if (D_84190174 == 0) {
+    if (D_84190174 == NULL) {
         D_84190170 = NULL;
     } else {
-        *(s32 *)((u8 *)(u32)D_84190174 + 0) = source;
-        *(u8 *)((u8 *)(u32)D_84190174 + 4) = *(u32 *)((u8 *)(u32)source + 0);
-        *(u8 *)((u8 *)(u32)D_84190174 + 5) = 0;
-        *(u8 *)((u8 *)(u32)D_84190174 + 7) = 1;
-        *(u8 *)((u8 *)(u32)D_84190174 + 9) = 4;
+        D_84190174->unk_00 = source;
+        D_84190174->unk_04 = ((unk_func_84100B3C *)source)->unk_00;
+        D_84190174->unk_05 = 0;
+        D_84190174->unk_07 = 1;
+        D_84190174->unk_09 = 4;
     }
     D_84190170 += 8;
 }
 
 void func_84108190(void) {
-    u8 *ptr;
-    u32 source;
+    unk_D_84190170 *ptr;
+    unk_Particle_10 *source;
 
-    ptr = D_84190170;
-    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
+    ptr = (unk_D_84190170 *)D_84190170;
+    source = Util_ConvertAddrToVirtAddr(ptr->unk_04);
     D_84190174 = func_84105DD0();
-    if (D_84190174 == 0) {
+    if (D_84190174 == NULL) {
         D_84190170 = NULL;
     } else {
-        *(s32 *)((u8 *)(u32)D_84190174 + 0) = source;
-        *(u8 *)((u8 *)(u32)D_84190174 + 4) = *(u32 *)((u8 *)(u32)source + 0);
-        *(u8 *)((u8 *)(u32)D_84190174 + 5) = 0;
-        *(u8 *)((u8 *)(u32)D_84190174 + 7) = 1;
-        *(u8 *)((u8 *)(u32)D_84190174 + 9) = 8;
+        D_84190174->unk_00 = source;
+        D_84190174->unk_04 = ((unk_func_84100B3C *)source)->unk_00;
+        D_84190174->unk_05 = 0;
+        D_84190174->unk_07 = 1;
+        D_84190174->unk_09 = 8;
     }
     D_84190170 += 8;
 }
 
 void func_84108228(void) {
-    u8 *ptr;
-    u32 source;
+    unk_D_84190170 *ptr;
+    unk_Particle_10 *source;
 
-    ptr = D_84190170;
-    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
+    ptr = (unk_D_84190170 *)D_84190170;
+    source = Util_ConvertAddrToVirtAddr(ptr->unk_04);
     D_84190174 = func_84105DD0();
-    if (D_84190174 == 0) {
+    if (D_84190174 == NULL) {
         D_84190170 = NULL;
     } else {
-        *(s32 *)((u8 *)(u32)D_84190174 + 0) = source;
-        *(u8 *)((u8 *)(u32)D_84190174 + 4) = *(u16 *)((u8 *)(u32)source + 0);
-        *(u8 *)((u8 *)(u32)D_84190174 + 5) = 0;
-        *(u8 *)((u8 *)(u32)D_84190174 + 7) = 1;
-        *(u8 *)((u8 *)(u32)D_84190174 + 9) = 5;
+        D_84190174->unk_00 = source;
+        D_84190174->unk_04 = ((unk_func_84100DE4 *)source)->unk_00;
+        D_84190174->unk_05 = 0;
+        D_84190174->unk_07 = 1;
+        D_84190174->unk_09 = 5;
     }
     D_84190170 += 8;
 }
 
 void func_841082C0(void) {
-    u8 *ptr;
-    u32 source;
+    unk_D_84190170 *ptr;
+    unk_Particle_10 *source;
 
-    ptr = D_84190170;
-    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
+    ptr = (unk_D_84190170 *)D_84190170;
+    source = Util_ConvertAddrToVirtAddr(ptr->unk_04);
     D_84190174 = func_84105DD0();
-    if (D_84190174 == 0) {
+    if (D_84190174 == NULL) {
         D_84190170 = NULL;
     } else {
-        *(s32 *)((u8 *)(u32)D_84190174 + 0) = source;
-        *(u8 *)((u8 *)(u32)D_84190174 + 4) = *(u16 *)((u8 *)(u32)source + 0);
-        *(u8 *)((u8 *)(u32)D_84190174 + 5) = 0;
-        *(u8 *)((u8 *)(u32)D_84190174 + 7) = 1;
-        *(u8 *)((u8 *)(u32)D_84190174 + 9) = 6;
+        D_84190174->unk_00 = source;
+        D_84190174->unk_04 = ((unk_func_84100DE4 *)source)->unk_00;
+        D_84190174->unk_05 = 0;
+        D_84190174->unk_07 = 1;
+        D_84190174->unk_09 = 6;
     }
     D_84190170 += 8;
 }
@@ -311,20 +307,16 @@ void func_84108630(void) {
 }
 
 void func_84108654(u16 arg0, u16 arg1) {
-    typedef struct {
-        void (*callback)(void);
-        s32 unk_04;
-    } unk_D_8416A218;
     u8 *temp_s0;
-    u8 *var_p;
+    ScriptCommand *var_p;
 
     D_84190170 = D_84182154[arg0];
     D_8416A214 = arg1;
     temp_s0 = D_84190170;
-    var_p = (u8 *)D_8416A218;
+    var_p = D_8416A218;
     if (temp_s0 != NULL) {
         do {
-            ((unk_D_8416A218 *)var_p)[*temp_s0].callback();
+            var_p[*temp_s0].callback();
             temp_s0 = D_84190170;
         } while (temp_s0 != NULL);
     }

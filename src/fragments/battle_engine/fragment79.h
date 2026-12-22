@@ -24,30 +24,42 @@ typedef struct unk_D_84193ED8 unk_D_84193ED8;
 typedef struct unk_func_8415541C unk_func_8415541C;
 typedef struct unk_func_84154C10 unk_func_84154C10;
 typedef struct unk_D_8419E780 unk_D_8419E780;
+typedef struct unk_Particle_10_00C unk_Particle_10_00C;
+typedef struct unk_Particle_10_010_000 unk_Particle_10_010_000;
+typedef struct unk_Particle_10_010_004 unk_Particle_10_010_004;
+typedef struct unk_Particle_10_010_004_004 unk_Particle_10_010_004_004;
+typedef struct unk_Particle_10_010_004_008 unk_Particle_10_010_004_008;
+typedef struct unk_Particle_10_010_00C unk_Particle_10_010_00C;
+typedef struct unk_Particle_10_010_00C_000 unk_Particle_10_010_00C_000;
+typedef struct unk_Particle_10_010_00C_000_000_004 unk_Particle_10_010_00C_000_000_004;
+typedef struct unk_Particle_10_010_00C_000_000 unk_Particle_10_010_00C_000_000;
+typedef struct unk_Particle_10_010_00C_000_004 unk_Particle_10_010_00C_000_004;
+typedef struct unk_Particle_10_010_00C_000_008 unk_Particle_10_010_00C_000_008;
+typedef struct unk_Particle_10_010_00C_008 unk_Particle_10_010_00C_008;
+typedef struct unk_Particle_10_010_010 unk_Particle_10_010_010;
+typedef struct unk_Particle_10_010 unk_Particle_10_010;
+typedef struct unk_Particle_10_014 unk_Particle_10_014;
+typedef struct unk_Particle_10_014_00C unk_Particle_10_014_00C;
+typedef struct unk_Particle_10_014_00C_004 unk_Particle_10_014_00C_004;
+typedef struct unk_Particle_10 unk_Particle_10;
+typedef struct unk_D_8418CA20_004 unk_D_8418CA20_004;
+typedef struct unk_D_8418CA20 unk_D_8418CA20;
+typedef struct unk_D_8418D2A0 unk_D_8418D2A0;
+typedef struct unk_D_84190150 unk_D_84190150;
+typedef struct unk_func_84101888 unk_func_84101888;
+typedef struct unk_func_84100688 unk_func_84100688;
+typedef struct unk_func_84100710 unk_func_84100710;
+typedef struct unk_func_84100B3C unk_func_84100B3C;
+typedef struct unk_func_84100DE4 unk_func_84100DE4;
 
+/* Keyframe times read by func_84100688. */
 typedef struct {
-    u8 pad_00[1];
+    u8 unk_00; // 0: one sample per frame; 1: samples are interpolated between keyframes
     u8 mode;
     u8 divisor;
     u8 count;
     s16 *values;
 } Func84100688Table;
-
-typedef struct {
-    Func84100688Table *table;
-    u8 *frames;
-} Anim84100B3C;
-
-typedef struct unk_func_841027B4 {
-    /* 0x00 */ u8 unk_00[0x18];
-    /* 0x18 */ f32 unk_18;
-    /* 0x1C */ f32 unk_1C;
-    /* 0x20 */ Vec3f unk_20;
-    /* 0x2C */ Vec3f unk_2C;
-    /* 0x38 */ Vec3f unk_38;
-    /* 0x44 */ Vec3f unk_44;
-    /* 0x50 */ Vec3f unk_50;
-} unk_func_841027B4;
 
 typedef struct unk_D_84190074 {
     /* 0x0000 */ MtxF unk_0000[0x16D];
@@ -767,7 +779,18 @@ typedef struct {
 } AuxiliaryEffect;
 
 /* Function prototypes */
-void func_84100044(u8 *arg0, s32 arg1);
+S1_Vec3f *GeoRender_FindAnchorPosition(S1_unk_D_86002F58_004_000 *object, s16 id, S1_Vec3f *out);
+
+/* fragment27 (battle_engine_support) */
+void fragment27_main(u32 *arg0, u32 arg1);
+s32 ParticleMath_HasBits(u32 *arg0, s32 arg1);
+s32 ParticleMath_LacksBits(u32 *arg0, u32 arg1);
+s32 ParticleMath_RandomRange(s32 arg0);
+s32 ParticleMath_RandomSigned(s32 arg0);
+
+void func_84100020(Particle *arg0, s32 arg1);
+void func_84100030(Particle *arg0, u32 arg1);
+void func_84100044(Particle *arg0, s32 arg1);
 s32 func_84100054(Particle *arg0, s32 arg1);
 s32 func_84100074(Particle *arg0, s32 arg1);
 void func_84100094(Particle *arg0);
@@ -784,43 +807,43 @@ void Camera_ComputeEyeFromAngles(Vec3f *from, Vec3f *to, f32 dist, s16 pitch, s1
 void func_841003AC(s32 arg0);
 s32 Particle_CountActive(void);
 s16 func_84100688(Func84100688Table *arg0, u32 arg1);
-u8 * func_84100710(u8 *out, Func84100688Table **anim, s32 time);
-u8 * func_84100874(u8 *out, Func84100688Table **anim, s32 time);
-u8 * func_841009D8(u8 *out, Func84100688Table **anim, s32 time);
+u8 * func_84100710(u8 *out, unk_func_84100710 *anim, s32 time);
+u8 * func_84100874(u8 *out, unk_func_84100710 *anim, s32 time);
+u8 * func_841009D8(u8 *out, unk_func_84100710 *anim, s32 time);
 void func_84100B3C(Particle *arg0);
 void func_84100C68(Particle *arg0);
 void func_84100DE4(Particle *arg0);
-void func_84101084(Func84100688Table **arg0, Particle *arg1);
-void func_8410119C(Particle *arg0, u8 *arg1);
+void func_84101084(unk_func_84100688 *arg0, Particle *arg1);
+void func_8410119C(Particle *arg0, unk_Particle_10_010_00C_000_000 *arg1);
 void func_841013F4(Particle *arg0, s16 arg1);
-void func_84101888(s16 *arg0, void *arg1, u8 arg2, s16 *arg3);
-void func_84101A08(f32 *arg0, u8 *arg1, u8 arg2);
-void func_84101AF4(Particle *arg0, u8 *arg1);
-void func_84101C00(Particle *arg0, Func84100688Table **arg1, u8 *arg2);
+void func_84101888(s16 *arg0, unk_func_84101888 *arg1, u8 arg2, s16 *arg3);
+void func_84101A08(f32 *arg0, unk_Particle_10_010_00C_008 *arg1, u8 arg2);
+void func_84101AF4(Particle *arg0, unk_Particle_10 *arg1);
+void func_84101C00(Particle *arg0, unk_func_84100688 *arg1, unk_Particle_10 *arg2);
 void func_84101D54(Particle *arg0);
-void func_84102750(s32 arg0, void *arg1);
-void func_841027B4(u8 *arg0);
+void func_84102750(S1_unk_D_86002F58_004_000 *arg0, unk_Particle_10 *arg1);
+void func_841027B4(Particle *arg0);
 void func_8410291C(Particle *arg0);
 void func_841029DC(void);
-void func_84102B3C(Particle *record, void *matrix, s32 type);
+void func_84102B3C(Particle *record, S1_unk_D_86002F34_00C *matrix, s32 type);
 Gfx * func_84102D38(Gfx *arg0, Gfx **arg1);
 void BattleAnim_RegisterAssetTable(S1_arg1_func_80019420* arg0);
 void func_8410358C(void);
 void func_841036E8(s32 arg0, s16 arg1);
 void func_841037A0(MtxF* arg0);
-void func_841046E0(u8 *arg0);
+void func_841046E0(S1_unk_D_86002F58_004_000 *arg0);
 void func_8410474C(void);
-s32 func_841047A4(u8 *arg0);
+Particle *func_841047A4(S1_unk_D_86002F58_004_000 *arg0);
 S1_unk_D_86002F58_004_000 *func_841047AC(void);
 void func_84104818(S1_unk_D_86002F58_004_000 *arg0);
-void func_8410488C(u8 *arg0);
+void func_8410488C(Particle *arg0);
 void BattleAnim_SetModelAnimFrame(S1_unk_D_86002F58_004_000 *arg0, s16 arg1);
 void BattleAnim_BindModelAnim(S1_unk_D_86002F58_004_000 *arg0, s16 arg1);
 void BattleAnim_BindModelAnimReversed(S1_unk_D_86002F58_004_000 *arg0, s16 arg1);
 void func_841049B4(S1_unk_D_86002F58_004_000 *arg0);
-s32 BattleAnim_IsModelAnimComplete(u8 *arg0);
+s32 BattleAnim_IsModelAnimComplete(S1_unk_D_86002F58_004_000 *arg0);
 void func_84104A00(Particle *arg0);
-S1_unk_D_86002F58_004_000 *func_84104D28(u8 *arg0, Particle *arg1, s32 arg2);
+S1_unk_D_86002F58_004_000 *func_84104D28(unk_D_84190150 *arg0, Particle *arg1, s32 arg2);
 S1_unk_D_86002F58_004_000 *func_84104F54(Particle *arg0);
 s32 func_84104FB0(S1_unk_D_86002F58_004_000 *arg0);
 void func_841050E4(s32 arg0, S1_GraphNode *arg1);
@@ -830,14 +853,14 @@ void func_8410545C(void);
 void func_841054D4(void);
 void func_841055D8(S1_unk_D_86002F34_00C *arg0);
 Vec3f * func_84105880(Vec3f *arg0, Vec3f arg1, Vec3f arg2);
-void func_84105988(u8 *arg0, u8 *arg1);
-void func_84105A0C(u8 *arg0);
-void func_84105A54(u8 *arg0, u8 *arg1);
-void func_84105AD8(u8 *arg0);
-void func_84105B20(u8 *arg0, u8 *arg1);
-void func_84105B44(u8 *arg0);
-void func_84105B58(u8 *arg0, u8 *arg1);
-void func_84105B7C(u8 *arg0);
+void func_84105988(s16 *arg0, s16 *arg1);
+void func_84105A0C(s16 *arg0);
+void func_84105A54(s16 *arg0, s16 *arg1);
+void func_84105AD8(s16 *arg0);
+void func_84105B20(s16 *arg0, s16 *arg1);
+void func_84105B44(s16 *arg0);
+void func_84105B58(s16 *arg0, s16 *arg1);
+void func_84105B7C(s16 *arg0);
 void func_84105B90(S1_unk_D_86002F34_00C *arg0);
 void func_84105CA0(u8 *arg0);
 void func_84105CA8(void);
@@ -852,25 +875,25 @@ void func_84105CE8(void);
 void func_84105CF0(void);
 void func_84105CF8(u8 *arg0);
 void func_84105D00(void);
-u8 * func_84105D40(void);
-u8 *func_84105DD0(void);
+unk_D_84190150 *func_84105D40(void);
+unk_D_84190150 *func_84105DD0(void);
 s16 func_84105E9C(s16 sign, u16 range);
 void func_84105F10(Vec3f *pos, Vec3f velocity, f32 scale);
 void func_84105FC8(f32 *arg0, s16 arg1, ParticleEulerRange range, Particle *arg4);
 void func_841063D8(s16 *rect, s16 mode, RectJitterRange range, s16 keep);
-s16 func_84106540(void *arg0, void *arg1, u16 arg2, unsigned long arg3);
-void func_841065E0(void *arg0, void *arg1, void *arg2, s16 arg3, f32 arg4);
+s16 func_84106540(unk_D_84190150 *arg0, unk_Particle_10 *arg1, u16 arg2, unsigned long arg3);
+void func_841065E0(f32 *arg0, unk_Particle_10_010_00C_008 *arg1, s16 *arg2, s16 arg3, f32 arg4);
 void func_8410668C(Particle *arg0);
-void func_8410679C(Particle *arg0, u8 *arg1, u32 arg2, f32 arg3);
-void func_84106AC4(Particle *arg0, u8 *arg1, s32 arg2, f32 arg3);
-void func_84106F34(Particle *arg0, u8 *arg1);
-void func_84107170(u8 *arg0, Particle *arg1);
-void func_841076B8(u8 *root);
-s32 func_841077E8(u8 *arg0);
-s32 func_84107838(u8 *arg0);
-s32 func_841078B8(u8 *arg0);
-s32 func_84107948(u8 *arg0);
-s32 func_84107998(u8 *arg0);
+void func_8410679C(Particle *arg0, unk_D_84190150 *arg1, u32 arg2, f32 arg3);
+void func_84106AC4(Particle *arg0, unk_Particle_10 *arg1, s32 arg2, f32 arg3);
+void func_84106F34(Particle *arg0, unk_Particle_10 *arg1);
+void func_84107170(unk_D_84190150 *arg0, Particle *arg1);
+void func_841076B8(unk_D_84190150 *arg0);
+s32 func_841077E8(unk_D_84190150 *arg0);
+s32 func_84107838(unk_D_84190150 *arg0);
+s32 func_841078B8(unk_D_84190150 *arg0);
+s32 func_84107948(unk_D_84190150 *arg0);
+s32 func_84107998(unk_D_84190150 *arg0);
 void func_84107B68(void);
 void func_84107CE0(void);
 void func_84107CEC(void);
@@ -892,11 +915,11 @@ void func_84108358(void);
 void func_841083B0(void);
 void func_84108630(void);
 void func_84108974(s32 arg0);
-void func_84108A10(s32 arg0);
+void func_84108A10(ActivePokemon *arg0);
 void func_84108AF8(ActivePokemon *arg0);
-void func_84108CE8(s32 arg0);
-void func_84108E00(s32 arg0, s32 arg1);
-void func_84108F88(s32 arg0, s32 arg1);
+void func_84108CE8(ActivePokemon *arg0);
+void func_84108E00(ActivePokemon *arg0, s32 arg1);
+void func_84108F88(ActivePokemon *arg0, s32 arg1);
 void func_841091CC(void);
 void func_841086F0(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2);
 void func_84108728(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2);
@@ -907,7 +930,7 @@ void func_841088CC(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2);
 void func_841092B8(S1_unk_D_86002F34_00C *arg0);
 void func_8410933C(S1_unk_D_86002F34_00C *arg0);
 void func_84109460(s32 arg0);
-u32 func_841094A4(void);
+S1_unk_D_86002F34_00C *func_841094A4(void);
 s32 BattleAnim_GetSecondaryOwnerSpecies(void);
 void func_841094D4(u32 arg0);
 u32 func_841094E0(void);
@@ -917,8 +940,8 @@ f32 func_84109544(void);
 f32 func_84109590(void);
 f32 func_841095DC(void);
 void func_84109630(ActivePokemon *arg0, Vec3f *pos);
-void func_84109780(void *position);
-s32 func_841097E4(s32 arg0);
+void func_84109780(Vec3f *arg0);
+s32 func_841097E4(Vec3f *arg0);
 void func_84109A18(ActivePokemon *arg0, Vec3f *pos);
 void func_84109B9C(u8 *arg0);
 s32 func_84109BC0(s32 arg0, SceneDirectionalLight *arg1);
@@ -2076,10 +2099,10 @@ void func_8416A160(void);
 
 s16 func_841005E0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 void func_84102E84(u16 arg0, Particle *arg1);
-void func_841031F4(Particle *record, void *arg1, s32 matrix);
-void func_841032F0(Particle *record, s32 matrix);
-void func_84103394(s32 arg0);
-void func_84103478(s32 arg0);
+void func_841031F4(Particle *record, unk_Particle_10 *arg1, S1_unk_D_86002F34_00C *matrix);
+void func_841032F0(Particle *record, S1_unk_D_86002F34_00C *matrix);
+void func_84103394(S1_unk_D_86002F34_00C *arg0);
+void func_84103478(S1_unk_D_86002F34_00C *arg0);
 void func_841035DC(s16 arg0);
 void func_84103640(s32 arg0, s16 arg1);
 void func_84103694(s32 arg0, s16 arg1);
@@ -2098,28 +2121,28 @@ void func_84104270(MtxF* arg0, Vec3f arg1, Vec3f arg2, s16 arg3, f32 arg4);
 void func_841043AC(Vec3f arg0, Vec3s arg1, f32 arg2);
 void func_84104428(Vec3f arg0, Vec3s arg1, f32 arg2);
 void ParticleGfx_PushTransformMatrixXYScaled(Vec3f arg0, Vec3s arg1, f32 arg2, f32 arg3);
-void func_84104528(MtxF *arg0, Vec3f arg1, f32 arg2);
-void func_84104590(MtxF *arg0, Vec3f arg1, f32 arg2, s16 arg3);
-void func_84104600(MtxF *arg0, Vec3f arg1, f32 arg2);
-void func_84104668(MtxF *arg0, Vec3f arg1, f32 arg2, s16 arg3);
+void func_84104528(S1_unk_D_86002F34_00C *arg0, Vec3f arg1, f32 arg2);
+void func_84104590(S1_unk_D_86002F34_00C *arg0, Vec3f arg1, f32 arg2, s16 arg3);
+void func_84104600(S1_unk_D_86002F34_00C *arg0, Vec3f arg1, f32 arg2);
+void func_84104668(S1_unk_D_86002F34_00C *arg0, Vec3f arg1, f32 arg2, s16 arg3);
 void func_841048E0(S1_unk_D_86002F58_004_000 *arg0, s16 arg1);
 Gfx * func_84104FB8(Gfx *gfx, s32 frame);
 s32 func_841051D8(u16 arg0, u16 arg1);
 void func_84105250(u16 *arg0, u16 arg1);
 void func_84105630(S1_unk_D_86002F34_00C *arg0, s32 arg1);
 s32 func_8410580C(s32 arg0, S1_unk_D_86002F34_00C *arg1, s32 arg2);
-void BattleAnim_GetPointAlongCameraRay(u8 *arg0, f32 arg1);
-void func_84105E20(u8 *arg0);
-void func_841072BC(u8 *root, s32 mode, s32 updateFlag);
-void func_8410890C(s32 arg0, s32 arg1);
-void func_84108940(void *arg0, s32 arg1);
+void BattleAnim_GetPointAlongCameraRay(Vec3f *arg0, f32 arg1);
+void func_84105E20(unk_D_84190150 *arg0);
+void func_841072BC(unk_D_84190150 *arg0, s32 mode, s32 updateFlag);
+void func_8410890C(s32 arg0, ActivePokemon *arg1);
+void func_84108940(Vec3f *arg0, s32 arg1);
 void func_84109118(s32 arg0);
 void func_84109394(void);
 void func_841093E8(void);
-void func_84109848(s32 arg0);
-void func_84109884(s32 arg0);
+void func_84109848(Vec3f *arg0);
+void func_84109884(Vec3f *arg0);
 void func_841098FC(Vec3f *arg0);
-void func_84109B1C(s32 arg0);
+void func_84109B1C(Vec3f *arg0);
 u8 * func_84109B88(Vec3f position, u8 kind);
 void func_84109BA4(u8 *particle, Vec3f position);
 s32 func_8410A2C8(u16 arg0);
@@ -2726,7 +2749,7 @@ extern u8 *D_84190418;
 extern unk_D_84190218 D_84190218;
 /* Anchor-position table with 0xC-byte entries (three f32 offsets), read as
    ((f32 (*)[3])D_8418C958)[idx] in fragment79_373F70.c. */
-extern u8 D_8418C958[];
+extern Vec3f D_8418C958[];
 
 /* Party Pokémon record stored in BattleTeam.party[6] and pointed to by sBattleActivePartyMons[side]
    (size = 0x58). Unpacked by GbMon_UnpackGen2Party / Pokemon_UnpackSaveRecord (//@src/615D0.c)
@@ -3020,10 +3043,215 @@ extern unk_3ADCA0 D_841868B8[];
 extern unk_3ADCA0 D_841868E0[];
 extern unk_3ADCA0 D_84186908[];
 
+/* Keyframed s16 samples, read by func_84101084, func_84101C00 and func_8410119C. */
+struct unk_func_84100688 {
+    /* 0x00 */ Func84100688Table *unk_00;
+    /* 0x04 */ s16 *unk_04;
+    /* 0x08 */ s16 unk_08; // random range added to unk_0A
+    /* 0x0A */ s16 unk_0A;
+}; // size = 0xC
+
+/* Keyframed RGBA samples, read by func_84100710, func_84100874 and func_841009D8. */
+struct unk_func_84100710 {
+    /* 0x00 */ Func84100688Table *unk_00;
+    /* 0x04 */ Color_RGBA8 *unk_04;
+    /* 0x08 */ Color_RGBA8 *unk_08;
+}; // size = 0xC
+
+/* Change of one s16 angle over time, run by func_84101888. */
+struct unk_func_84101888 {
+    /* 0x00 */ u16 unk_00; // 0: stop at unk_06; the high byte selects how the step is drawn
+    /* 0x02 */ s16 unk_02; // first frame
+    /* 0x04 */ s16 unk_04; // end frame, 0 for none
+    /* 0x06 */ s16 unk_06; // target
+    /* 0x08 */ s16 unk_08; // random range of the step, 0 for none
+    /* 0x0A */ s16 unk_0A; // step
+}; // size = 0xC
+
+/* Change of Particle.unk_5C over time in hundredths, run by func_8410119C. */
+struct unk_Particle_10_010_00C_000_000_004 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02; // first frame
+    /* 0x04 */ s16 unk_04; // start value
+    /* 0x06 */ s16 unk_06; // target
+    /* 0x08 */ s16 unk_08; // step
+    /* 0x0A */ s16 unk_0A; // random range added to unk_04
+}; // size = 0xC
+
+/* Initial size, rotation, position and alpha of a new particle, read by func_8410679C. */
+struct unk_Particle_10_00C {
+    /* 0x00 */ u16 unk_00; // four 4-bit index modes for func_84106540, one per table below
+    /* 0x04 */ s16 (*unk_04)[4];
+    /* 0x08 */ Vec3s *unk_08;
+    /* 0x0C */ Vec3s *unk_0C;
+    /* 0x10 */ s16 *unk_10;
+}; // size = 0x14
+
+struct unk_Particle_10_010_000 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+}; // size = 0x4
+
+struct unk_Particle_10_010_004_004 {
+    /* 0x00 */ s16 unk_00; // mode passed to func_841063D8
+    /* 0x02 */ RectJitterRange unk_02;
+}; // size = 0x8
+
+struct unk_Particle_10_010_004_008 {
+    /* 0x00 */ s16 unk_00; // mode passed to func_84105FC8
+    /* 0x02 */ ParticleEulerRange unk_02;
+}; // size = 0x8
+
+struct unk_Particle_10_010_004 {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ unk_Particle_10_010_004_004 *unk_04;
+    /* 0x08 */ unk_Particle_10_010_004_008 *unk_08;
+}; // size = 0xC
+
+struct unk_Particle_10_010_00C_000_000 {
+    /* 0x00 */ s16 unk_00; // direction mode passed to func_841013F4
+    /* 0x04 */ unk_Particle_10_010_00C_000_000_004 *unk_04;
+    /* 0x08 */ unk_func_84100688 *unk_08;
+}; // size = 0xC
+
+struct unk_Particle_10_010_00C_000_004 {
+    /* 0x00 */ u8 unk_00; // first frame
+    /* 0x01 */ s8 unk_01; // step of Particle.unk_60
+    /* 0x02 */ u8 unk_02;
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ s16 unk_04; // target of Particle.unk_60
+}; // size = 0x6
+
+struct unk_Particle_10_010_00C_000_008 {
+    /* 0x00 */ s16 unk_00; // first frame
+    /* 0x02 */ s16 unk_02;
+}; // size = 0x4
+
+struct unk_Particle_10_010_00C_000 {
+    /* 0x00 */ unk_Particle_10_010_00C_000_000 *unk_00;
+    /* 0x04 */ unk_Particle_10_010_00C_000_004 *unk_04;
+    /* 0x08 */ unk_Particle_10_010_00C_000_008 *unk_08;
+}; // size = 0xC
+
+/* Start offset and later movement of one axis of Particle.unk_44, read by func_841065E0 and func_84101A08. */
+struct unk_Particle_10_010_00C_008 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02; // first frame
+    /* 0x04 */ s16 unk_04; // end frame, 0 for none
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ s16 unk_08; // target
+    /* 0x0A */ s16 unk_0A; // step
+    /* 0x0C */ u16 unk_0C; // random range
+}; // size = 0xE
+
+struct unk_Particle_10_010_00C {
+    /* 0x00 */ unk_Particle_10_010_00C_000 *unk_00;
+    /* 0x04 */ unk_func_84101888 **unk_04; // x, y and z of Particle.unk_6A
+    /* 0x08 */ unk_Particle_10_010_00C_008 **unk_08; // x, y and z of Particle.unk_44
+    /* 0x0C */ unk_func_84100688 *unk_0C;
+}; // size = 0x10
+
+/* Which entry of D_8418C958 a particle writes (func_84102750) or starts from (func_84104A00). */
+struct unk_Particle_10_010_010 {
+    /* 0x00 */ s16 unk_00; // 0: write, 1: start from
+    /* 0x02 */ s16 unk_02;
+}; // size = 0x4
+
+/* Movement of a particle, read by func_84106AC4 when it starts and by func_84101D54 every frame. */
+struct unk_Particle_10_010 {
+    /* 0x00 */ unk_Particle_10_010_000 *unk_00;
+    /* 0x04 */ unk_Particle_10_010_004 *unk_04;
+    /* 0x08 */ unk_func_84100688 **unk_08;
+    /* 0x0C */ unk_Particle_10_010_00C *unk_0C;
+    /* 0x10 */ unk_Particle_10_010_010 *unk_10;
+}; // size = 0x14
+
+struct unk_Particle_10_014_00C_004 {
+    /* 0x00 */ u8 unk_00; // target alpha
+    /* 0x01 */ u8 unk_01; // step
+    /* 0x02 */ s16 unk_02; // first frame
+}; // size = 0x4
+
+struct unk_Particle_10_014_00C {
+    /* 0x00 */ u8 *unk_00; // start alpha, target alpha, step, first frame
+    /* 0x04 */ unk_Particle_10_014_00C_004 *unk_04;
+}; // size = 0x8
+
+/* Model, duration and color of a particle. */
+struct unk_Particle_10_014 {
+    /* 0x00 */ s16 unk_00; // index into D_8418CA20, 0 for none
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04; // last frame
+    /* 0x06 */ s16 unk_06; // distance passed to BattleAnim_GetPointAlongCameraRay
+    /* 0x08 */ unk_func_84100710 *unk_08;
+    /* 0x0C */ unk_Particle_10_014_00C *unk_0C;
+}; // size = 0x10
+
+/* Particle description that Particle.unk_10 points to. */
+struct unk_Particle_10 {
+    /* 0x00 */ u8 unk_00; // copied to unk_D_84190150.unk_04
+    /* 0x01 */ u8 unk_01; // copied to unk_D_84190150.unk_05
+    /* 0x02 */ u8 unk_02; // copied to unk_D_84190150.unk_07
+    /* 0x03 */ u8 unk_03; // number of particles started by func_841072BC and func_841076B8
+    /* 0x04 */ u32 unk_04; // flags
+    /* 0x08 */ u32 unk_08; // flags
+    /* 0x0C */ unk_Particle_10_00C *unk_0C;
+    /* 0x10 */ unk_Particle_10_010 *unk_10;
+    /* 0x14 */ unk_Particle_10_014 *unk_14;
+}; // size = 0x18
+
+/* What Particle.unk_10 points to in update modes 2, 4 and 8 (func_84100B3C). */
+struct unk_func_84100B3C {
+    /* 0x00 */ u32 unk_00; // copied to unk_D_84190150.unk_04
+    /* 0x04 */ unk_func_84100710 *unk_04;
+}; // size = 0x8
+
+/* What Particle.unk_10 points to in update modes 5 and 6 (func_84100C68, func_84100DE4). */
+struct unk_func_84100DE4 {
+    /* 0x00 */ u16 unk_00; // copied to unk_D_84190150.unk_04
+    /* 0x02 */ u16 unk_02; // frame that sets flags 0x280, 0 for none
+    /* 0x04 */ unk_func_84100710 *unk_04[3]; // only the first is used in mode 5
+}; // size = 0x10
+
+/* One of the 64 particle sources in D_84190150, run by func_84107B68. */
+struct unk_D_84190150 {
+    /* 0x00 */ unk_Particle_10 *unk_00;
+    /* 0x04 */ u8 unk_04; // frames until the next start
+    /* 0x05 */ u8 unk_05; // value unk_04 restarts from
+    /* 0x06 */ s8 unk_06; // starts so far
+    /* 0x07 */ s8 unk_07; // number of starts
+    /* 0x08 */ u8 unk_08; // bit 0: in use
+    /* 0x09 */ u8 unk_09; // copied to Particle.unk_7C
+    /* 0x0A */ u16 unk_0A; // copied to Particle.unk_68
+}; // size = 0xC
+
+extern unk_D_84190150 *D_84190150;
+extern unk_D_84190150 *D_84190174; // last source started by func_84107E64 and the functions after it
+
+/* Camera copy that func_84105B90 makes each frame. */
+typedef struct unk_D_84190098 {
+    /* 0x00 */ MtxF unk_00;
+    /* 0x40 */ Vec3f unk_40; // eye
+    /* 0x4C */ Vec3f unk_4C; // at
+    /* 0x58 */ Vec3f unk_58; // direction from eye to at
+    /* 0x64 */ Vec3f unk_64; // direction from at to eye
+    /* 0x70 */ s16 unk_70; // angles of unk_58
+    /* 0x72 */ s16 unk_72;
+    /* 0x74 */ u8 unk_74[2];
+    /* 0x76 */ s16 unk_76; // angles of unk_64
+    /* 0x78 */ s16 unk_78;
+    /* 0x7A */ u8 unk_7A[2];
+} unk_D_84190098; // size = 0x7C
+
+extern S1_unk_D_86002F34_00C *D_84190090;
+extern Vec3f D_84190078;
+extern unk_D_84190098 D_84190098;
+extern unk_D_84190098 *D_84190114;
+
 /* Battle effect/particle node used across fragment79_36F8B0.c and fragment79_375530.c (size = 0xA0). */
 /*
  * Particle record. func_84100134 allocates PARTICLE_COUNT of them in one pool
- * (D_8418C950, still declared as a byte pointer); func_84100260 claims a free one
+ * (D_8418C950, a pointer to the pool); func_84100260 claims a free one
  * (inUse == 0) round-robin from D_8418C954 and resets it with func_84100174, and
  * func_84100350 unlinks and frees it. func_841029DC updates every record in use
  * according to unk_7C.
@@ -3033,8 +3261,8 @@ struct Particle {
     /* 0x00 */ Particle *prev; // func_84100350 links prev->next = next and next->prev = prev
     /* 0x04 */ Particle *next;
     /* 0x08 */ ActivePokemon *unk_08;
-    /* 0x0C */ u8 *unk_0C; // freed with func_84104818 by func_841003AC
-    /* 0x10 */ u8 *unk_10;
+    /* 0x0C */ S1_unk_D_86002F58_004_000 *unk_0C; // freed with func_84104818 by func_841003AC
+    /* 0x10 */ unk_Particle_10 *unk_10;
     /* 0x14 */ u32 unk_14; // flags; func_84100054/func_84100030/func_84100074 test and set bits
     /* 0x18 */ f32 unk_18; // func_84100174 sets 1.0f
     /* 0x1C */ f32 unk_1C; // func_84100174 sets 1.0f
@@ -3082,6 +3310,33 @@ struct Particle {
     /* 0x99 */ u8 unk_99[3];
 }; // size = 0x9C
 extern Particle *D_8418C950;
+
+/* One display list of a particle model. */
+struct unk_D_8418CA20_004 {
+    /* 0x00 */ s32 unk_00; // passed to func_8100348C
+    /* 0x04 */ u8 unk_04[2];
+    /* 0x06 */ u16 unk_06; // render mode flags for func_84102E84
+    /* 0x08 */ Gfx *unk_08;
+    /* 0x0C */ u8 unk_0C[4];
+}; // size = 0x10
+
+/* Particle model, one of the resources in D_8418CA20. */
+struct unk_D_8418CA20 {
+    /* 0x00 */ u16 unk_00; // draw type passed to func_84102B3C
+    /* 0x02 */ u16 unk_02; // number of entries at unk_04
+    /* 0x04 */ unk_D_8418CA20_004 *unk_04;
+}; // size = 0x8
+
+extern unk_D_8418CA20 *D_8418CB88;
+
+/* Pooled display object for particles, claimed by func_841047AC. */
+struct unk_D_8418D2A0 {
+    /* 0x000 */ S1_unk_D_86002F58_004_000 unk_000;
+    /* 0x168 */ s32 unk_168; // in use
+}; // size = 0x16C
+
+extern unk_D_8418D2A0 D_8418D2A0[32];
+extern Vec3f D_84190020;
 
 #define PARTICLE_COUNT 300
 
@@ -3141,6 +3396,15 @@ typedef void (*MoveAnimEffectDraw)(void);
 // func_84108654 runs script D_84182154[n] through the cursor D_84190170 until a
 // handler sets the cursor to NULL.
 extern u8 *D_84182154[];
+// Commands are 4, 8 or 16 bytes long (D_8416A218[].size), so not every field exists in each of them.
+typedef struct unk_D_84190170 {
+    /* 0x00 */ u8 unk_00; // index into D_8416A218
+    /* 0x01 */ u8 unk_01[3];
+    /* 0x04 */ u32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+} unk_D_84190170;
+
 extern u8 *D_84190170;
 extern MoveAnimIndirectWords D_84182A18[6];
 extern u16 *D_84182A30[11];
@@ -3148,6 +3412,7 @@ extern MoveAnimRecord D_84182A5C[MOVE_ANIM_RECORD_COUNT];
 extern MoveAnimEffectStart D_84183700[MOVE_ANIM_EFFECT_COUNT];
 extern MoveAnimEffectUpdate D_84183778[MOVE_ANIM_EFFECT_COUNT];
 extern MoveAnimEffectDraw D_841837F0[MOVE_ANIM_EFFECT_COUNT];
+extern s8 D_841901B4; // next effect slot
 extern MoveAnimEffectUpdate D_841901C0[MOVE_ANIM_EFFECT_SLOT_COUNT];
 extern MoveAnimEffectDraw D_841901E0[MOVE_ANIM_EFFECT_SLOT_COUNT];
 

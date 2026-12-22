@@ -18,14 +18,7 @@ extern S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32);
 void func_8410358C(void) {
     s32 i;
 
-    i = 0;
-loop:
-    *(s32 *)((u8 *)D_8418CA20 + i * 0x10) = 0;
-    *(s32 *)((u8 *)D_8418CA20 + i * 0x10 + 4) = 0;
-    *(s32 *)((u8 *)D_8418CA20 + i * 0x10 + 8) = 0;
-    *(s32 *)((u8 *)D_8418CA20 + i * 0x10 + 0xC) = 0;
-    i++;
-    if ((u8 *)D_8418D240 != (u8 *)D_8418CA20 + i * 0x10) goto loop;
+    for (i = 0; i < 520; i++) { D_8418CA20[i] = NULL; }
     BattleAnim_RegisterAssetTable(BattleAnim_LoadResourceTable(0));
 }
 void func_841035DC(s16 arg0) {
@@ -442,30 +435,30 @@ void ParticleGfx_PushTransformMatrixXYScaled(Vec3f arg0, Vec3s arg1, f32 arg2, f
     func_841037A0(&sp28);
 }
 
-void func_84104528(MtxF *arg0, Vec3f arg1, f32 arg2) {
+void func_84104528(S1_unk_D_86002F34_00C *arg0, Vec3f arg1, f32 arg2) {
     MtxF mat;
 
-    ParticleGfx_BuildBillboardMatrix(&mat, (MtxF *)((u8 *)arg0 + 0x64), arg1, arg2);
+    ParticleGfx_BuildBillboardMatrix(&mat, &arg0->unk_60.mtxf, arg1, arg2);
     func_841037A0(&mat);
 }
 
-void func_84104590(MtxF *arg0, Vec3f arg1, f32 arg2, s16 arg3) {
+void func_84104590(S1_unk_D_86002F34_00C *arg0, Vec3f arg1, f32 arg2, s16 arg3) {
     MtxF mat;
 
-    ParticleGfx_BuildBillboardRotatedMatrix(&mat, (MtxF *)((u8 *)arg0 + 0x64), arg1, arg2, arg3);
+    ParticleGfx_BuildBillboardRotatedMatrix(&mat, &arg0->unk_60.mtxf, arg1, arg2, arg3);
     func_841037A0(&mat);
 }
 
-void func_84104600(MtxF *arg0, Vec3f arg1, f32 arg2) {
+void func_84104600(S1_unk_D_86002F34_00C *arg0, Vec3f arg1, f32 arg2) {
     MtxF mat;
 
-    ParticleGfx_BuildBillboardMatrixYScaled(&mat, (MtxF *)((u8 *)arg0 + 0x64), arg1, arg2);
+    ParticleGfx_BuildBillboardMatrixYScaled(&mat, &arg0->unk_60.mtxf, arg1, arg2);
     func_841037A0(&mat);
 }
 
-void func_84104668(MtxF *arg0, Vec3f arg1, f32 arg2, s16 arg3) {
+void func_84104668(S1_unk_D_86002F34_00C *arg0, Vec3f arg1, f32 arg2, s16 arg3) {
     MtxF mat;
 
-    ParticleGfx_BuildBillboardRotatedMatrixYScaled(&mat, (MtxF *)((u8 *)arg0 + 0x64), arg1, arg2, arg3);
+    ParticleGfx_BuildBillboardRotatedMatrixYScaled(&mat, &arg0->unk_60.mtxf, arg1, arg2, arg3);
     func_841037A0(&mat);
 }
