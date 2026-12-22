@@ -815,7 +815,7 @@ void func_84152764(Frag79Entry *arg0, u8 arg1)
     state = func_84154B64(arg1);
     table = (void *)(u32)arg1;
     other = func_84154B64((u8)(1 - (u32)table));
-    if (!(state->unk_19 & 0x80) && (*(u8 *)((u8 *)(*(void **)((u8 *)D_841951FC + -(s32)((u32)table << 2))) + 9) >= 2) && (func_841556C4(other, 0x7F) == 0)) {
+    if (!(state->unk_19 & 0x80) && (sBattleTeams[1 - (u32)table]->unk_009 >= 2) && (func_841556C4(other, 0x7F) == 0)) {
         table = func_8414A3A0(arg1);
         amount = func_8414A2AC();
         amount *= table[0x2D];
@@ -989,7 +989,7 @@ void BattlePlan_AddPerishSongBonus(Frag79Entry *plan, u8 side) {
         table = func_8414A3A0(side);
         amount = table->unk_3A * func_8414A2AC();
         base->unk34[side] += amount;
-        if ((*(u8 **)((u32)D_841951FC + -(s32)(index << 2)))[9] == 1) {
+        if (sBattleTeams[1 - index]->unk_009 == 1) {
             base->unk34[side] += amount * 3;
         }
         if (func_841556C4(own, 111) != 0) {

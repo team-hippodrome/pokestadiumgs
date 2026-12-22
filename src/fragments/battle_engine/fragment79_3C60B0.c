@@ -224,11 +224,11 @@ void func_84156E58(void) {
 }
 
 s32 func_84156E8C(void) {
-    (*(s16 *)&D_841A4D4A) = (*(s16 *)&D_841A4D4A) + 1;
-    if (*(s16 *)&D_841A4D4A >= 0xB5) {
+    D_841A4D4A++;
+    if (D_841A4D4A >= 0xB5) {
         return -1;
     }
-    if (*(s16 *)&D_841A4D4A < 0x78 && (*(s16 *)&D_841A4D4A % 7) == 0) {
+    if (D_841A4D4A < 0x78 && (D_841A4D4A % 7) == 0) {
         BattleAnim_StartEffect19Radial20_EmitVariantD();
     }
     return func_8415DAE4();
@@ -348,11 +348,11 @@ void BattleAnim_StartEffect7TexturedRibbonSheet_Init(void) {
 }
 
 s32 BattleAnim_StartEffect7TexturedRibbonSheet_Update(void) {
-    (*(s16 *)&D_841A4D4C) = (*(s16 *)&D_841A4D4C) + 1;
-    if (*(s16 *)&D_841A4D4C >= 0x709) {
+    D_841A4D4C++;
+    if (D_841A4D4C >= 0x709) {
         return -1;
     }
-    if (*(s16 *)&D_841A4D4C < 0x6EA && (*(s16 *)&D_841A4D4C % 3) == 0) {
+    if (D_841A4D4C < 0x6EA && (D_841A4D4C % 3) == 0) {
         BattleAnim_StartEffect7TexturedRibbonSheet_Emit();
     }
     return func_84162C88();
@@ -404,11 +404,11 @@ void BattleAnim_StartEffect33Radial20_Init(void) {
 }
 
 s32 BattleAnim_StartEffect33Radial20_Update(void) {
-    (*(s16 *)&D_841A4D4E) = (*(s16 *)&D_841A4D4E) + 1;
-    if (*(s16 *)&D_841A4D4E >= 0xB5) {
+    D_841A4D4E++;
+    if (D_841A4D4E >= 0xB5) {
         return -1;
     }
-    if (*(s16 *)&D_841A4D4E < 0x78 && (*(s16 *)&D_841A4D4E % 7) == 0) {
+    if (D_841A4D4E < 0x78 && (D_841A4D4E % 7) == 0) {
         BattleAnim_StartEffect33Radial20_Emit();
     }
     return func_8415DAE4();
@@ -515,11 +515,11 @@ void BattleAnim_StartEffect98Radial20_Init(void) {
 }
 
 s32 BattleAnim_StartEffect98Radial20_Update(void) {
-    (*(s16 *)&D_841A4D52) = (*(s16 *)&D_841A4D52) + 1;
-    if (*(s16 *)&D_841A4D52 >= 0xB5) {
+    D_841A4D52++;
+    if (D_841A4D52 >= 0xB5) {
         return -1;
     }
-    if (*(s16 *)&D_841A4D52 < 0x78 && (*(s16 *)&D_841A4D52 % 7) == 0) {
+    if (D_841A4D52 < 0x78 && (D_841A4D52 % 7) == 0) {
         BattleAnim_StartEffect98Radial20_EmitVariantD();
     }
     return func_8415DAE4();
@@ -559,8 +559,8 @@ s32 BattleAnim_StartEffect11Trail50Alt_Update(void) {
     f32 velocity;
     f32 scale;
 
-    *(s16 *)&D_841A4D54 += 1;
-    if ((*(s16 *)&D_841A4D54 & 1) == 0) {
+    D_841A4D54 += 1;
+    if ((D_841A4D54 & 1) == 0) {
         scale = BattleAnim_EffectSecondaryOwnerModelScale();
         BattleAnim_EffectSecondaryOwnerAnchorPosition((f32 *)&anchor);
         jitterX = ((guRandom() % 50) - 25) * scale;
@@ -607,8 +607,8 @@ s32 BattleAnim_StartEffect57Trail50_Update(void) {
     f32 velocity;
     f32 scale;
 
-    *(s16 *)&D_841A4D56 += 1;
-    if ((*(s16 *)&D_841A4D56 & 1) == 0) {
+    D_841A4D56 += 1;
+    if ((D_841A4D56 & 1) == 0) {
         scale = BattleAnim_EffectSecondaryOwnerModelScale();
         BattleAnim_EffectSecondaryOwnerAnchorPosition((f32 *)&anchor);
         jitterX = ((guRandom() % 50) - 25) * scale;
@@ -734,18 +734,18 @@ s32 func_841580C8(void) {
     f32 sp50;
     f32 sp4C;
 
-    *(s16 *)&D_841A4D00 += 1;
-    if (*(s16 *)&D_841A4D00 >= 50) {
+    D_841A4D00 += 1;
+    if (D_841A4D00 >= 50) {
         return -1;
     }
 
-    if (*(s16 *)&D_841A4D00 < 4) {
+    if (D_841A4D00 < 4) {
         BattleAnim_EffectSecondaryOwnerBonePosition((s32)(u32)&sp68);
         sp64 = sp68.x;
         sp60 = sp68.y;
         sp5C = sp68.z;
         sp58 = 1.0f;
-        sp4C = (((*(s16 *)&D_841A4D00 % 3) * M_PI_F) / 3.0) + (f64)DEG_TO_RAD(30);
+        sp4C = (((D_841A4D00 % 3) * M_PI_F) / 3.0) + (f64)DEG_TO_RAD(30);
         sp54 = (f64)__sinf(sp4C);
         sp50 = (f64)__cosf(sp4C);
         Math_NormalizeXYZ(&sp58, &sp54, &sp50);
@@ -759,7 +759,7 @@ s32 func_841580C8(void) {
                               2.0f, 13.0f, 40);
     }
 
-    if (*(s16 *)&D_841A4D00 >= 2) {
+    if (D_841A4D00 >= 2) {
         var_v1 = FourStreamTrail_IsComplete();
     } else {
         var_v1 = 0;
@@ -770,7 +770,7 @@ s32 func_841580C8(void) {
 extern s32 func_84164280(s32);
 extern s32 func_841650A8(s32);
 void BattleAnim_StartEffect45FourStreamTrail_Draw(void) {
-    if (*(s16 *)&D_841A4D00 >= 2) {
+    if (D_841A4D00 >= 2) {
         s32 temp = (s32)D_800D0510;
         D_800D0510++;
         gSPMatrix((Gfx *)(u32)temp, &D_841A4D08, G_MTX_MODELVIEW | G_MTX_LOAD);
@@ -795,16 +795,16 @@ s32 BattleAnim_StartEffect62OwnerLinkedFourStream_Update(void) {
     f32 vy;
     f32 vz;
     f32 angle;
-    *(s16 *)&D_841A4D02 += 1;
-    if ((*(s16 *)&D_841A4D02 >> 2) < 4 && (*(s16 *)&D_841A4D02 & 3) == 0) {
+    D_841A4D02 += 1;
+    if ((D_841A4D02 >> 2) < 4 && (D_841A4D02 & 3) == 0) {
         BattleAnim_CalcVectorAtToDm(&x, &y, &z, &vx, &vy, &vz);
-        angle = (2 - (((*(s16 *)&D_841A4D02 >> 2) + 2) % 3)) * DEG_TO_RAD(30) + 0.34906587f;
+        angle = (2 - (((D_841A4D02 >> 2) + 2) % 3)) * DEG_TO_RAD(30) + 0.34906587f;
         vx *= 7.0f * __cosf(angle);
         vy = __sinf(angle) * 10.0f;
         vz = 0.0f;
         OwnerLinkedFourStream_Start(x, y, z, vx, vy, vz, 208, 255, 255, 128, 0.8f, 2.0f, 4.0f, 40);
     }
-    if (*(s16 *)&D_841A4D02 >= 2) {
+    if (D_841A4D02 >= 2) {
         result = OwnerLinkedFourStream_IsComplete();
     } else {
         result = 0;
@@ -813,7 +813,7 @@ s32 BattleAnim_StartEffect62OwnerLinkedFourStream_Update(void) {
 }
 
 void BattleAnim_StartEffect62OwnerLinkedFourStream_Draw(void) {
-    if (*(s16 *)&D_841A4D02 >= 2) {
+    if (D_841A4D02 >= 2) {
         s32 temp = (s32)D_800D0510;
         D_800D0510++;
         gSPMatrix((Gfx *)(u32)temp, &D_841A4D08, G_MTX_MODELVIEW | G_MTX_LOAD);
@@ -844,8 +844,8 @@ void BattleAnim_StartEffect67OwnerAnchoredFourStream_Init(void) {
 }
 
 s32 BattleAnim_StartEffect67OwnerAnchoredFourStream_Update(void) {
-    (*(s16 *)&D_841A4D04) = (*(s16 *)&D_841A4D04) + 1;
-    if (*(s16 *)&D_841A4D04 >= 0x32) {
+    D_841A4D04++;
+    if (D_841A4D04 >= 0x32) {
         return -1;
     }
     return func_84165C2C();
@@ -882,8 +882,8 @@ void BattleAnim_StartEffect78Radial20_Init(void) {
 }
 
 s32 BattleAnim_StartEffect78Radial20_Update(void) {
-    (*(s16 *)&D_841A4D06) = (*(s16 *)&D_841A4D06) + 1;
-    if (*(s16 *)&D_841A4D06 >= 0xB5) {
+    D_841A4D06++;
+    if (D_841A4D06 >= 0xB5) {
         return -1;
     }
     return func_8415DAE4();
@@ -1008,8 +1008,8 @@ void BattleAnim_StartEffect47SixSlotTrail_Init(void) {
 
 extern s32 func_84169040(void);
 s32 BattleAnim_StartEffect47SixSlotTrail_Update(void) {
-    (*(s16 *)&D_841A4D48) = (*(s16 *)&D_841A4D48) + 1;
-    if ((*(s16 *)&D_841A4D48 % 10) == 0) {
+    D_841A4D48++;
+    if ((D_841A4D48 % 10) == 0) {
         BattleAnim_StartEffect47SixSlotTrail_Emit();
     }
     return func_84169040();
@@ -1240,8 +1240,8 @@ void BattleAnim_StartEffect39CombinedTrail_Init(void) {
 }
 
 void BattleAnim_StartEffect39CombinedTrail_Update(void) {
-    (*(s16 *)&D_841A4D50) = (*(s16 *)&D_841A4D50) + 1;
-    if ((*(s16 *)&D_841A4D50 % 10) == 0) {
+    D_841A4D50++;
+    if ((D_841A4D50 % 10) == 0) {
         BattleAnim_StartEffect39CombinedTrail_EmitSixSlot();
     }
     func_84169040();

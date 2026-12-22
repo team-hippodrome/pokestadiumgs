@@ -535,8 +535,7 @@ s32 func_8414C048(u8 arg0, u8 arg1, u8 arg2) {
         return 0;
     }
     if (sSideSelectionStates[arg0].rootMenuKind != 5) {
-        /* sBattleActiveMon1 names slot 1 of the two-pointer record table. */
-        if ((*(u8 **)((u8 *)sBattleActiveMon1 + -((s32)arg0 * (s32)sizeof(sBattleActiveMon1[0]))))[17] & 0x80) {
+        if (sBattleActiveMons[1 - arg0]->unk_11 & 0x80) {
             return 0;
         }
         if (sBattleActiveMons[arg0]->unk_1B > 0) {

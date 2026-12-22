@@ -250,36 +250,31 @@ void BattleSnapshot_SetBookmarkedAnimParams(u8 arg0, u8 arg1, u8 arg2) {
         }
     }
 }
-#include "color_adjustment.h"
 extern ColorAdjustment Model_ComputeNicknameColorVariant(BattleMon *);
 /* Copies a specific party member's appearance, HP, and status into snapshot->sides[side] (used for Beat Up). */
-void BattleSnapshot_SetPartyMember(u8 *snapshot, u8 side, u8 index) {
-    u8 *party;
-    u8 *dst = (u8 *)&((u8(*)[16])snapshot)[side];
-    party = (u8 *)&sBattleTeams[side]->party[index];
+void BattleSnapshot_SetPartyMember(BattleSnapshot *snapshot, u8 side, u8 index) {
+    BattleMon *party;
+    party = &sBattleTeams[side]->party[index];
     if (index == sBattleTeams[side]->activePartyIndex) {
-        *(u16 *)(dst + 12) = sBattleActiveMons[side]->displaySpecies;
-        *(u16 *)(dst + 20) = sBattleActivePartyMons[side]->dvs;
-        *(ColorAdjustment *)(dst + 24) = ((BattleMonRuntime *)sBattleActiveMons[side])->colorAdjustment;
+        snapshot->sides[side].displaySpecies = sBattleActiveMons[side]->displaySpecies;
+        snapshot->sides[side].dvs = sBattleActivePartyMons[side]->dvs;
+        snapshot->sides[side].color = sBattleActiveMons[side]->colorAdjustment;
     } else {
-        *(u16 *)(dst + 12) = Pokemon_GetDisplaySpecies(party);
-        *(u16 *)(dst + 20) = ((BattleMon *)party)->dvs;
-        *(ColorAdjustment *)(dst + 24) = Model_ComputeNicknameColorVariant(party);
+        snapshot->sides[side].displaySpecies = Pokemon_GetDisplaySpecies(party);
+        snapshot->sides[side].dvs = party->dvs;
+        snapshot->sides[side].color = Model_ComputeNicknameColorVariant(party);
     }
-    *(u16 *)(dst + 14) = ((BattleMon *)party)->hp;
-    *(u16 *)(dst + 16) = ((BattleMon *)party)->statusCondition;
+    snapshot->sides[side].hp = party->hp;
+    snapshot->sides[side].status = party->statusCondition;
 }
 /* Updates only display species, DVs, and ColorAdjustment in snapshot->sides[arg1] from the active battler. */
-void BattleSnapshot_SetSideAppearance(void *arg0, u8 arg1) {
-    struct WordCopy {
-        s32 value;
-    };
-    u8 *dst;
+void BattleSnapshot_SetSideAppearance(BattleSnapshot *arg0, u8 arg1) {
+    struct BattleHeaderSide *dst;
 
-    dst = (u8 *)arg0 + arg1 * 0x10;
-    *(u16 *)(dst + 0xC) = sBattleActiveMons[arg1]->displaySpecies;
-    *(u16 *)(dst + 0x14) = sBattleActivePartyMons[arg1]->dvs;
-    *(struct WordCopy *)(dst + 0x18) = *(struct WordCopy *)&sBattleActiveMons[arg1]->colorAdjustment;
+    dst = &arg0->sides[arg1];
+    dst->displaySpecies = sBattleActiveMons[arg1]->displaySpecies;
+    dst->dvs = sBattleActivePartyMons[arg1]->dvs;
+    dst->color = sBattleActiveMons[arg1]->colorAdjustment;
 }
 
 /* Writes party slot arg1's appearance, HP, and status into the current snapshot write slot. */
@@ -329,7 +324,7 @@ void BattleSnapshot_QueueIdleCamera(void) {
         _bzero(&sBattleSnapshotQueue.active, sizeof(BattleSnapshot));
         if (sIdleCameraStep == 0 && (sBattleActivePartyMons[0]->statusCondition & 0x27))
             sIdleCameraStep++;
-        if (sIdleCameraStep == 1 && (*(u8 *)((u8 *)sBattleActivePartyMon1 + 0x24) & 0x27))
+        if (sIdleCameraStep == 1 && (sBattleActivePartyMons[1]->statusCondition & 0x27))
             sIdleCameraStep++;
         switch (sIdleCameraStep) {
         case 0:
@@ -606,9 +601,9 @@ u8 *BattleDialogue_SelectEntry(u8 arg0, u8 arg1, u8 arg2) {
     u8 *best = 0;
     u8 *entry;
 
-    if (((BattleTrainerDialogueState *)sBattleTrainerDialogue)[arg0].armedMask & (1 << arg1)) {
-        for (; i < 13 && i < ((BattleTrainerDialogueState *)sBattleTrainerDialogue)[arg0].count; i++) {
-            entry = ((BattleTrainerDialogueState *)sBattleTrainerDialogue)[arg0].entries[i];
+    if (sBattleTrainerDialogue[arg0].armedMask & (1 << arg1)) {
+        for (; i < 13 && i < sBattleTrainerDialogue[arg0].count; i++) {
+            entry = sBattleTrainerDialogue[arg0].entries[i];
             if (entry[0] == arg1 && entry[1] != 0 && BattleDialogue_MatchSubParam(arg1, entry[2], arg2)) {
                 if (best == 0) {
                     best = entry;
@@ -617,7 +612,7 @@ u8 *BattleDialogue_SelectEntry(u8 arg0, u8 arg1, u8 arg2) {
                 }
             }
         }
-        ((BattleTrainerDialogueState *)sBattleTrainerDialogue)[arg0].armedMask &= ~(1 << arg1);
+        sBattleTrainerDialogue[arg0].armedMask &= ~(1 << arg1);
     }
     return best;
 }
@@ -692,34 +687,34 @@ s32 BattleSnapshot_TryQueueBookmarkedDialogue(u8 arg0, u8 arg1, s16 arg2, u16 ar
 }
 /* Arms event code arg1 in side arg0's trainer dialogue armedMask if that COM trainer has a matching rule. */
 void BattleDialogue_ArmEvent(u8 arg0, u8 arg1) {
-    BattleTeam *ptr = (u8 *)sBattleTeams[arg0];
-    u32 *base = sBattleTrainerDialogue + arg0 * 0x10;
+    BattleTeam *ptr = sBattleTeams[arg0];
+    BattleTrainerDialogueState *base = &sBattleTrainerDialogue[arg0];
     u32 mask = 1 << arg1;
-    if (ptr->comActive != 0 && ptr->comActive != 0xFF && ptr->unk_00B[6] == 0 && (base[0] & mask) != 0) {
-        base[1] |= mask;
+    if (ptr->comActive != 0 && ptr->comActive != 0xFF && ptr->unk_00B[6] == 0 && (base->availableMask & mask) != 0) {
+        base->armedMask |= mask;
     }
 }
 
 /* Returns non-zero if side arg0 has any registered trainer dialogue rule for event code arg1. */
 s32 BattleDialogue_HasEventRule(u8 arg0, u8 arg1) {
-    u8 *p = (u8 *)(u32)sBattleTrainerDialogue + (arg0 << 6);
-    return (*(u32 *)p & (1 << arg1)) != 0;
+    BattleTrainerDialogueState *p = &sBattleTrainerDialogue[arg0];
+    return (p->availableMask & (1 << arg1)) != 0;
 }
 /* Clears side arg0's armed trainer dialogue event bitmask at the start of each turn. */
-void BattleDialogue_ClearArmedEvents(u8 arg0) { *(u32 *)(sSide0DialogueArmedMask + ((u32)arg0 << 6)) = 0; }
+void BattleDialogue_ClearArmedEvents(u8 arg0) { sBattleTrainerDialogue[arg0].armedMask = 0; }
 
 /* Appends a 4-byte dialogue trigger rule to side arg0 and sets its bit in availableMask. */
 void BattleDialogue_AddEntry(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
-    u8 *p = (u8 *)sBattleTrainerDialogue + (arg0 << 6);
-    u8 *entry = p;
-    entry += p[8] << 2;
-    *(u32 *)p |= 1 << arg1;
+    BattleTrainerDialogueState *p = &sBattleTrainerDialogue[arg0];
+    u8 *entry = (u8 *)p;
+    entry += p->count << 2;
+    p->availableMask |= 1 << arg1;
     entry[9] = arg1;
     entry[10] = arg2;
     entry[11] = arg3;
     entry += 9;
     entry[3] = ((u8 *)&arg4)[3];
-    p[8] = p[8] + 1;
+    p->count = p->count + 1;
 }
 
 /* Registers the 7 standard COM trainer battle-event dialogue entries (codes 1..7 -> text IDs 0xC..0x12). */
@@ -748,13 +743,13 @@ void BattleText_CollectEntriesForSide(u8 side) {
         code = 0;
         Text_GetBattleTriggerTagArgs(&code, &parameter0, &parameter1, Text_GetString(sBattleTeams[side]->unk_49B + 76, text_id));
         if (code > 0) {
-            ((BattleTrainerDialogueState *)sBattleTrainerDialogue)[side].availableMask |= 1 << code;
-            entry = ((BattleTrainerDialogueState *)sBattleTrainerDialogue)[side].entries[((BattleTrainerDialogueState *)sBattleTrainerDialogue)[side].count];
+            sBattleTrainerDialogue[side].availableMask |= 1 << code;
+            entry = sBattleTrainerDialogue[side].entries[sBattleTrainerDialogue[side].count];
             entry[0] = code;
             entry[1] = parameter0;
             entry[2] = parameter1;
             entry[3] = text_id;
-            ((BattleTrainerDialogueState *)sBattleTrainerDialogue)[side].count++;
+            sBattleTrainerDialogue[side].count++;
         }
     }
 }
@@ -763,7 +758,7 @@ void BattleDialogue_InitAllSides(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
         if (sBattleTeams[i]->comActive != 0) {
-            ((BattleTrainerDialogueState *)sBattleTrainerDialogue)[i].availableMask = 0;
+            sBattleTrainerDialogue[i].availableMask = 0;
             BattleDialogue_RegisterDefaultEntries((u8)i);
             BattleText_CollectEntriesForSide((u8)i);
         }
@@ -1123,7 +1118,7 @@ void BattleSnapshot_UpdateDisplay(void) {
             if (func_841484CC(17, 0, 0, 1)) {
                 BattleHud_ShowTrainerDialogue(&sActiveSnapshot.dialogue);
                 BattleAnnouncer_FlushTextBlock(&sActiveSnapshot.text);
-                *(u16 *)sActiveTextDurationAndDialogue = 0;
+                sActiveSnapshot.text.duration = 0;
             }
         } else {
             BattleHud_HideTrainerDialogue();
@@ -1131,7 +1126,7 @@ void BattleSnapshot_UpdateDisplay(void) {
         BattleHud_HideBattleText();
         return;
     }
-    if (*(u16 *)sActiveTextDurationAndDialogue) {
+    if (sActiveSnapshot.text.duration) {
         if (BattleSnapshot_StepDelayTimer(sActiveSnapshotDuration, &sActiveSnapshot.text.startDelay, &sActiveSnapshot.text.duration)) {
             if (func_841484CC(16, 0, 0, 1)) {
                 BattleHud_ShowBattleText(&sActiveSnapshot.text);
@@ -1247,22 +1242,6 @@ void BattleHud_RestoreBattleHpBox(u8 arg0) {
     }
 }
 void Audio_PlayBattleSfx(s32, s32, s32);
-#ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
-#define M2C_UNK s32
-#define M2C_UNK8 s8
-#define M2C_UNK16 s16
-#define M2C_UNK32 s32
-#define M2C_UNK64 s64
-#define M2C_FIELD(expr, type, offset) (*(type)((u8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) 0
-#define M2C_TRAP_IF(cond) ((void)0)
-#define M2C_BREAK() ((void)0)
-#define M2C_SYNC() ((void)0)
-#define M2C_CARRY 0
-#define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
-#endif
-
 /* Flushes queued snapshots to the render thread (opening the screen wipe if leaving selection) and blocks until drained. */
 void BattleSnapshot_FlushAndWait(void) {
     if (sBattleSnapshotQueue.writeIndex != sBattleSnapshotQueue.readIndex) {
@@ -1389,9 +1368,9 @@ void BattleHud_InitSideDisplayState(u8 arg0, BattleMon *arg1) {
 /* Packs side arg0's chosen action (0..15) into the current turn's nibble in the battle replay buffer. */
 void BattleReplay_RecordChoice(u8 arg0, u8 arg1) {
     if (sBattleTurnNumber < 0x67) {
-        u8 field = ((u8 *)sBattleContext->replayBuffer + sBattleTurnNumber)[4];
+        u8 field = sBattleContext->replayBuffer->unk_04[sBattleTurnNumber];
         u8 high = arg1 << 4;
-        ((u8 *)sBattleContext->replayBuffer + sBattleTurnNumber)[4] =
+        sBattleContext->replayBuffer->unk_04[sBattleTurnNumber] =
             arg0 ? ((field & 0xF0) | (arg1 & 0xF)) : ((field & 0xF) | high);
     }
 }
@@ -1403,7 +1382,7 @@ s32 BattleReplay_ReadChoice(u8 arg0) {
     result = sBattleTurnNumber;
     //!bug Falls off the end without returning when turn index >= 0x67.
     if (result < 0x67) {
-        packed = ((u8 *)sBattleContext->replayBuffer)[result + 4];
+        packed = sBattleContext->replayBuffer->unk_04[result];
         if (arg0) {
             selected = (unsigned int)(packed & 0xF);
         } else {
@@ -1649,11 +1628,9 @@ void BattleSelection_ConfirmChoice(u8 side, u8 selection) {
 /* Fallback when no usable moves remain: confirms a 0-PP move slot (or slot 0) so the engine executes Struggle. */
 void BattleSelection_ConfirmStruggle(u8 arg0) {
     s32 i;
-    u8 *p;
 
     for (i = 0; i != 4; i++) {
-        p = (u8 *) sBattleActiveMons[arg0] + i;
-        if ((p[5] != 0) && ((p[9] & 0x3F) == 0)) {
+        if ((sBattleActiveMons[arg0]->moves[i] != 0) && ((sBattleActiveMons[arg0]->pp[i] & 0x3F) == 0)) {
             BattleSelection_ConfirmChoice(arg0, i);
         }
     }
@@ -1737,9 +1714,8 @@ void BattleSelection_HandlePartyChoice(u8 arg0, u8 arg1) {
         BattleSelection_ShowChoiceError(arg0, 5);
         return;
     }
-    /* sBattleActiveMon1 names slot 1 of the two-pointer record table. */
     if (sSideSelectionStates[(u32)arg0].rootMenuKind != 5 &&
-        ((*(u8 **)((u8 *)sBattleActiveMon1 + -((s32)arg0 * (s32)sizeof(sBattleActiveMon1[0]))))[17] & 0x80) != 0) {
+        (sBattleActiveMons[1 - arg0]->unk_11 & 0x80) != 0) {
         BattleSelection_ShowChoiceError(arg0, 4);
         return;
     }
@@ -2294,7 +2270,7 @@ void BattleSelection_ProcessControllerPartitions(u8 arg0) {
 void BattleSelection_HandleRosterInput(s32 arg0) {
     s32 *home = &arg0;
     u8 index = (u8)(*home & 0xFF);
-    BattleTeam *ptr = (u8 *)sBattleTeams[index];
+    BattleTeam *ptr = sBattleTeams[index];
     if (ptr->trainerType == 1) {
         if (ptr->pickedCount >= 4)
             BattleSelection_HandleLargeRosterInput(index);
@@ -2315,7 +2291,7 @@ void Battle_HandleConfirmChoiceInput(u8 arg0) {
             Audio_PlayCue(9);
             sBattleContext->winnerSide = arg0 + 3;
             if (sBattleContext->replayMode == 1 && sBattleTurnNumber < 104) {
-                ((u8 *)sBattleContext->replayBuffer)[107] = sBattleTurnNumber;
+                sBattleContext->replayBuffer->unk_6B = sBattleTurnNumber;
             }
             Battle_StartExitFadeOut(20);
         } else {
@@ -2559,7 +2535,7 @@ void Battle_StartEndSequence(u8 arg0, u16 arg1) {
     func_84147228(1, 1, 0, 4, 1);
     sBattlePhase = 6;
     if ((sBattleContext->replayMode == 1) && (sBattleTurnNumber < 104)) {
-        ((u8 *)sBattleContext->replayBuffer)[0x6B] = sBattleTurnNumber;
+        sBattleContext->replayBuffer->unk_6B = sBattleTurnNumber;
     }
     func_84147228(24, 0, 0, 10, 0);
 }
@@ -2602,7 +2578,7 @@ void Battle_UpdatePhase(void) {
             if (sBattleTurnNumber + 1 >= 256)
                 sBattleTurnNumber = 254;
             sBattleTurnNumber++;
-            if (sBattleContext->replayMode == 2 && sBattleTurnNumber >= ((u8 *)sBattleContext->replayBuffer)[107]) {
+            if (sBattleContext->replayMode == 2 && sBattleTurnNumber >= sBattleContext->replayBuffer->unk_6B) {
                 sBattleTimeLimitReached = 1;
             }
             if (sSideSelectionStates[0].rootMenuKind == 5 || sSideSelectionStates[1].rootMenuKind == 5) {
@@ -2752,7 +2728,7 @@ s32 Battle_UpdateTimers(void) {
 /* Returns a pointer to the active BattleSnapshot's battle narration text block (D_84199DE8). */
 u8 *BattleSnapshot_GetActiveTextBlock(void) { return sActiveSnapshotTextBlock; }
 /* Returns a pointer to the active BattleSnapshot's trainer dialogue string and portrait metadata (D_84199F76). */
-u8 *BattleSnapshot_GetActiveDialogue(void) { return &sActiveTextDurationAndDialogue[2]; }
+BattleSnapshotDialogue *BattleSnapshot_GetActiveDialogue(void) { return &sActiveSnapshot.dialogue; }
 
 /* Returns the controller port (0..3) assigned to side arg0 and trainer sub-slot arg1 for HUD palette coloring. */
 u8 BattleHud_GetSideControllerPort(u8 arg0, u8 arg1) {
@@ -2774,33 +2750,17 @@ void Battle_SignalBattleEnd(u8 arg0) {
 }
 /* Returns side arg0's current smoothly interpolated displayed HP float. */
 f32 BattleHud_GetDisplayedHp(u8 arg0) { return sSideDisplayStates[arg0].displayedHp; }
-#ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
-#define M2C_UNK s32
-#define M2C_UNK8 s8
-#define M2C_UNK16 s16
-#define M2C_UNK32 s32
-#define M2C_UNK64 s64
-#define M2C_FIELD(expr, type, offset) (*(type)((u8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) 0
-#define M2C_TRAP_IF(cond) ((void)0)
-#define M2C_BREAK() ((void)0)
-#define M2C_SYNC() ((void)0)
-#define M2C_CARRY 0
-#define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
-#endif
-
-M2C_UNK BgStage_AdvanceFrame();   /* extern */
-M2C_UNK func_800088DC();   /* extern */
-M2C_UNK Announcer_PlayBattleOpening();   /* extern */
-M2C_UNK Game_ReadInputs();   /* extern */
-M2C_UNK func_8410A608();   /* extern */
-M2C_UNK func_8410A884();   /* extern */
-M2C_UNK func_8410A9B4();   /* extern */
-M2C_UNK Battle_UpdateTimers();   /* extern */
-M2C_UNK func_84145BA0(u8); /* extern */
-M2C_UNK func_8414605C();   /* extern */
-M2C_UNK func_841482BC();   /* extern */
+s32 BgStage_AdvanceFrame();   /* extern */
+s32 func_800088DC();   /* extern */
+s32 Announcer_PlayBattleOpening();   /* extern */
+s32 Game_ReadInputs();   /* extern */
+s32 func_8410A608();   /* extern */
+s32 func_8410A884();   /* extern */
+s32 func_8410A9B4();   /* extern */
+s32 Battle_UpdateTimers();   /* extern */
+s32 func_84145BA0(u8); /* extern */
+s32 func_8414605C();   /* extern */
+s32 func_841482BC();   /* extern */
 
 extern s32 sBattleLoopRunning;
 extern s32 sBattleHudRenderEnabled;
@@ -2875,11 +2835,11 @@ void Battle_MainLoop(void) {
         }
         BgStage_AdvanceFrame();
         if ((*sBattleDemoMode != 0) && (sBattleInputLockoutFrames == 0) && (sBattlePhase != 7) &&
-            (M2C_FIELD(D_80087200, u16 *, 8) & 0xD000)) {
+            (D_80087200->buttonsPressed & 0xD000)) {
             Battle_StartExitFadeOut(0x14U);
         }
         if ((sBattleContext->replayMode == 2) && (sBattleInputLockoutFrames == 0) && (sBattlePhase != 7) &&
-            (M2C_FIELD(D_80087200, u16 *, 8) & 0x1000)) {
+            (D_80087200->buttonsPressed & 0x1000)) {
             Battle_StartExitFadeOut(0x14U);
             sBattleReplayAborted = 1;
         }
@@ -2903,8 +2863,8 @@ void Battle_InitActiveMonFromParty(BattleMonRuntime *arg0, BattleMon *arg1) {
     _bcopy(arg1->moves, arg0->moves, 4);
     _bcopy(arg1->pp, arg0->pp, 4);
     arg0->dvs = arg1->dvs;
-    _bcopy((u8 *) arg1 + 0x2A, (u8 *) arg0 + 0x32, 0xA);
-    _bcopy((u8 *) arg1 + 0x2A, (u8 *) arg0 + 0x3C, 0xA);
+    _bcopy(&arg1->attack, &arg0->unmodifiedAttack, 0xA);
+    _bcopy(&arg1->attack, &arg0->modifiedAttack, 0xA);
     for (i = 0; i < 7; ++i)
         arg0->statStages[i] = 7;
     arg0->colorAdjustment = Model_ComputeNicknameColorVariant(arg1);
@@ -2931,7 +2891,7 @@ void BattleParty_InitializeFallbackTeam(u8 arg0) {
     sBattleTeams[arg0]->unk_009 = 3;
     sBattleTeams[arg0]->partnerSplitIndex = 3;
     for (i = 0; i < 6; i++) {
-        sBattleActivePartyMons[arg0] = (u8 *)&sBattleTeams[arg0]->party[i];
+        sBattleActivePartyMons[arg0] = &sBattleTeams[arg0]->party[i];
         sBattleActivePartyMons[arg0]->species = arg0 * 3 + i + 6;
         for (j = 0; j < 4; j++) {
             sBattleActivePartyMons[arg0]->moves[j] = 251 - arg0 * 24 - i * 4 - j;
@@ -2946,15 +2906,15 @@ void BattleParty_InitializeFallbackTeam(u8 arg0) {
         sBattleActivePartyMons[arg0]->specialStatExp = 0xFFFF;
         sBattleActivePartyMons[arg0]->dvs = Math_NextLcg() & 0xFFFF;
         sBattleActivePartyMons[arg0]->friendship = 255;
-        data = (u8 *)Pokemon_GetSpeciesName(sBattleActivePartyMons[arg0]->species);
-        HAL_Strcpy((s8 *)((u8 *) sBattleActivePartyMons[arg0] + 52), (s8 *)data);
-        *(struct Label7 *)((u8 *) sBattleActivePartyMons[arg0] + 64) = *(struct Label7 *)sFallbackTrainerOtName;
+        data = (BattleTeam *)Pokemon_GetSpeciesName(sBattleActivePartyMons[arg0]->species);
+        HAL_Strcpy((s8 *)sBattleActivePartyMons[arg0]->nickname, (s8 *)data);
+        *(struct Label7 *)sBattleActivePartyMons[arg0]->otName = *(struct Label7 *)sFallbackTrainerOtName;
         Pokemon_RecalcStats(sBattleActivePartyMons[arg0]);
         sBattleActivePartyMons[arg0]->hp = sBattleActivePartyMons[arg0]->maxHp;
     }
-    data = (u8 *)sBattleTeams[arg0];
-    sBattleActivePartyMons[arg0] = (u8 *) data + 24;
-    sBattleActiveMons[arg0] = &((BattleTeam *)data)->activeMon;
+    data = sBattleTeams[arg0];
+    sBattleActivePartyMons[arg0] = data->party;
+    sBattleActiveMons[arg0] = &data->activeMon;
 }
 extern void GbSave_LoadMainSaveBuffer(s32);
 extern u8 *Deck_Open(s32, s32, s32, s32);
@@ -2970,12 +2930,12 @@ void Battle_LoadPlayerDeck(u8 arg0) {
 
     value = arg0;
     sBattleTeams[arg0] = ((struct Team *)sBattleContext)[arg0].bytes;
-    sBattleActivePartyMons[arg0] = (u8 *)sBattleTeams[arg0] + 24;
+    sBattleActivePartyMons[arg0] = sBattleTeams[arg0]->party;
     sBattleActiveMons[arg0] = &sBattleTeams[arg0]->activeMon;
     GbSave_LoadMainSaveBuffer(value);
     handle = Deck_Open(32, value, 0, 0);
     sBattleTeams[arg0]->trainerType = 1;
-    value = Deck_ReadEntries((u8 *)sBattleTeams[arg0] + 24, 6, handle);
+    value = Deck_ReadEntries(sBattleTeams[arg0]->party, 6, handle);
     sBattleTeams[arg0]->broughtCount = value;
     if (sBattleTeams[arg0]->broughtCount == 0) {
         BattleParty_InitializeFallbackTeam(arg0);
@@ -3041,7 +3001,7 @@ void BattleSnapshot_InitializeBuffer(void) {
         sActiveSnapshot.sides[i].hp = 1;
         sActiveSnapshot.sides[i].status = 0;
         sActiveSnapshot.sides[i].dvs = (*right)->dvs;
-        *(ColorAdjustment *)(sActiveSnapshotSide0Color + i * 16) = ((BattleMonRuntime *)*(u32 *)left)->colorAdjustment;
+        sActiveSnapshotSide0Color[i * 4] = ((BattleMonRuntime *)*(u32 *)left)->colorAdjustment;
     }
 }
 extern s32 GbSave_GetPresentPortMask(void);
@@ -3091,7 +3051,7 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
             for (i = 0; i < 2; i++) {
                 sBattleTeams[i] = &((struct Team *)sBattleContext)[i];
                 sBattleTeams[i]->activePartyIndex = 0;
-                sBattleActivePartyMons[i] = (u8 *)sBattleTeams[i] + 24;
+                sBattleActivePartyMons[i] = sBattleTeams[i]->party;
                 sBattleActiveMons[i] = &sBattleTeams[i]->activeMon;
                 sBattleTeams[i]->comActive = 0;
             }
@@ -3147,47 +3107,31 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
         sBattleTimerState[0].turnElapsed = 0;
         sBattleTimerState[0].totalTimeLimitSeconds = sBattleContext->battleTimerMinutes * 60;
         if (sBattleContext->replayMode != 2) {
-            *(u32 *)sBattleContext->replayBuffer = osGetCount();
+            sBattleContext->replayBuffer->unk_00 = osGetCount();
         }
         if (sBattleContext->replayMode == 1) {
-            HAL_Memset((u8 *)sBattleContext->replayBuffer + 4, 0xFF, 103);
+            HAL_Memset(sBattleContext->replayBuffer->unk_04, 0xFF, 103);
         }
         BattleThread_Create();
     }
 }
-#ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
-#define M2C_UNK s32
-#define M2C_UNK8 s8
-#define M2C_UNK16 s16
-#define M2C_UNK32 s32
-#define M2C_UNK64 s64
-#define M2C_FIELD(expr, type, offset) (*(type)((u8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) 0
-#define M2C_TRAP_IF(cond) ((void)0)
-#define M2C_BREAK() ((void)0)
-#define M2C_SYNC() ((void)0)
-#define M2C_CARRY 0
-#define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
-#endif
-
-M2C_UNK Asset_LoadToSegment(u32, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK Gfx_FreeDisplayListBuffers();                            /* extern */
-M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK StageFade_StartFromOpaque(M2C_UNK);                      /* extern */
-s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK StageContext_Activate(s32);                                      /* extern */
-M2C_UNK StageContext_Deactivate();                                         /* extern */
-M2C_UNK Audio_FadeOutAllForStage(M2C_UNK);                                  /* extern */
-M2C_UNK func_80047610();                                         /* extern */
-M2C_UNK ResourceManager_Init(M2C_UNK);                                  /* extern */
-M2C_UNK func_8004C398();                                         /* extern */
-M2C_UNK func_8410AA18(s32, s32, BattleSnapshot *);                           /* extern */
+s32 Asset_LoadToSegment(u32, s32 *, s32 *, s32); /* extern */
+s32 Gfx_FreeDisplayListBuffers();                            /* extern */
+s32 Gfx_InitDisplayListBuffers(s32, s32);            /* extern */
+s32 StageFade_StartFromOpaque(s32);                      /* extern */
+s32 func_800082E0(s32, s32, s32, s32, s32, s32); /* extern */
+s32 StageContext_Activate(s32);                                      /* extern */
+s32 StageContext_Deactivate();                                         /* extern */
+s32 Audio_FadeOutAllForStage(s32);                                  /* extern */
+s32 func_80047610();                                         /* extern */
+s32 ResourceManager_Init(s32);                                  /* extern */
+s32 func_8004C398();                                         /* extern */
+s32 func_8410AA18(s32, s32, BattleSnapshot *);                           /* extern */
 void Battle_InitState(s32, u8 *);                                /* extern */
-M2C_UNK func_8414831C(u8);                                       /* extern */
-extern M2C_UNK D_1000000;
-extern M2C_UNK D_446E30;
-extern M2C_UNK D_447D00;
+s32 func_8414831C(u8);                                       /* extern */
+extern s32 D_1000000;
+extern s32 D_446E30;
+extern s32 D_447D00;
 
 /* Top-level entry point for fragment79 (battle_engine): initializes graphics/archives/battle state, runs Battle_MainLoop, and tears down. */
 u8 Battle_Entry(s32 arg0, s32 arg1) {

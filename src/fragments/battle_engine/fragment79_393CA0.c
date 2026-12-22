@@ -2368,23 +2368,7 @@ void func_8412AFE0(void) {
 }
 
 void _bcopy(void *, void *, s32);
-#ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
-#define M2C_UNK s32
-#define M2C_UNK8 s8
-#define M2C_UNK16 s16
-#define M2C_UNK32 s32
-#define M2C_UNK64 s64
-#define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) 0
-#define M2C_TRAP_IF(cond) ((void)0)
-#define M2C_BREAK() ((void)0)
-#define M2C_SYNC() ((void)0)
-#define M2C_CARRY 0
-#define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
-#endif
-
-M2C_UNK Model_ComputeNicknameColorForSpecies(u8 *, BattleMon *, u8);              /* extern */
+s32 Model_ComputeNicknameColorForSpecies(u8 *, BattleMon *, u8);              /* extern */
 
 void func_8412B1D4(void) {
     u8 var_a1;
@@ -2595,22 +2579,6 @@ s32 func_8412BD3C(void) {
     for (i = 0; i < 4; i++) if (sBattleActiveMons[D_841951BC]->moves[(unsigned long)i] == value) return 0;
     return 1;
 }
-
-#ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
-#define M2C_UNK s32
-#define M2C_UNK8 s8
-#define M2C_UNK16 s16
-#define M2C_UNK32 s32
-#define M2C_UNK64 s64
-#define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) 0
-#define M2C_TRAP_IF(cond) ((void)0)
-#define M2C_BREAK() ((void)0)
-#define M2C_SYNC() ((void)0)
-#define M2C_CARRY 0
-#define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
-#endif
 
 void func_8412BDF0(void) {
     sBattleActiveMons[D_841951BC]->unk_26[0] = 0;
@@ -4296,24 +4264,8 @@ void BattleAnim_Table_84186004_076(void) {
     func_84136CA8();
 }
 
-#ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
-#define M2C_UNK s32
-#define M2C_UNK8 s8
-#define M2C_UNK16 s16
-#define M2C_UNK32 s32
-#define M2C_UNK64 s64
-#define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) 0
-#define M2C_TRAP_IF(cond) ((void)0)
-#define M2C_BREAK() ((void)0)
-#define M2C_SYNC() ((void)0)
-#define M2C_CARRY 0
-#define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
-#endif
-
 s32 func_800630C0(u8);                              /* extern */
-M2C_UNK func_841562BC(u8, u8, M2C_UNK);             /* extern */
+s32 func_841562BC(u8, u8, s32);             /* extern */
 
 void func_84130EA8(void) {
     func_84124798(D_841951BD);
@@ -4369,22 +4321,6 @@ void BattleAnim_Table_84186004_078(void) {
         func_84136CA8();
     }
 }
-
-#ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
-#define M2C_UNK s32
-#define M2C_UNK8 s8
-#define M2C_UNK16 s16
-#define M2C_UNK32 s32
-#define M2C_UNK64 s64
-#define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) 0
-#define M2C_TRAP_IF(cond) ((void)0)
-#define M2C_BREAK() ((void)0)
-#define M2C_SYNC() ((void)0)
-#define M2C_CARRY 0
-#define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
-#endif
 
 void func_84131174(void) {
     s32 temp_v1;
@@ -5459,7 +5395,7 @@ void func_841341D8(void) {
 void func_8413425C(void) {
     u8 i;
 
-    Battle_SeedRandomByteBuffer(*(u32 *) sBattleContext->replayBuffer);
+    Battle_SeedRandomByteBuffer(sBattleContext->replayBuffer->unk_00);
     func_841341D8();
     sBattleContext->isIntroTurn = 1;
     sBattleContext->weather = 0;

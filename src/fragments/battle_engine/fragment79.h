@@ -232,6 +232,7 @@ typedef struct BattleTrainerDialogueState {
     /* 0x09 */ u8 entries[13][4];
     /* 0x3D */ u8 pad_3D[3];
 } BattleTrainerDialogueState; // size = 0x40
+extern BattleTrainerDialogueState sBattleTrainerDialogue[];
 
 /* Per-side HUD display cache (sSideDisplayStates[2]; size = 0x18) updated from queued
    BattleSnapshot changes by BattleSnapshot_UpdateDisplay / BattleSnapshot_ApplySideChanges
@@ -1673,7 +1674,7 @@ void Battle_JudgeTimeUpWinner(void);
 void Battle_RenderBlankFallback(void);
 void Battle_UpdatePhase(void);
 u8 * BattleSnapshot_GetActiveTextBlock(void);
-u8 * BattleSnapshot_GetActiveDialogue(void);
+BattleSnapshotDialogue *BattleSnapshot_GetActiveDialogue(void);
 void Battle_MainLoop(void);
 void Battle_InitActiveMonFromParty(BattleMonRuntime *arg0, BattleMon *arg1);
 void Battle_InitializeSideDisplayStates(void);
@@ -1710,7 +1711,7 @@ void func_8413FB80(s16 arg0, s16 arg1);
 void func_8413FDB0(void *arg0);
 void func_84140270(unk_3ADCA0 *arg0);
 void func_841402FC(unk_3ADCA0 *arg0);
-void func_84140474(void *arg0);
+void func_84140474(unk_3ADCA0 *arg0);
 void func_84140690(unk_3ADCA0 *arg0);
 void func_84140B64(unk_3ADCA0 *arg0);
 void func_84140C8C(unk_3ADCA0 *arg0);
@@ -2347,8 +2348,8 @@ void BattleSnapshot_OrCurrentAnimFlags(u8 arg0);
 void BattleSnapshot_SetCurrentHitTier(s32 arg0);
 void BattleSnapshot_SetCurrentSideFlags(u8 arg0, u8 arg1);
 void BattleSnapshot_ClearCurrentSideFlags(u8 arg0, u8 arg1);
-void BattleSnapshot_SetPartyMember(u8 *snapshot, u8 side, u8 index);
-void BattleSnapshot_SetSideAppearance(void *arg0, u8 arg1);
+void BattleSnapshot_SetPartyMember(BattleSnapshot *snapshot, u8 side, u8 index);
+void BattleSnapshot_SetSideAppearance(BattleSnapshot *arg0, u8 arg1);
 void BattleSnapshot_SetCurrentPartyMember(u8 arg0, u8 arg1);
 void BattleSnapshot_QueueIdleCamera(void);
 void BattleSnapshot_DequeueNext(void);
@@ -2433,7 +2434,7 @@ void func_84142B78(void *arg0);
 void BattlePanel_DrawPartyLevelHpGrid(unk_3ADCA0 *state);
 void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4);
 void func_84144118(unk_3ADCA0 *arg0);
-void func_84144514(void *arg0);
+void func_84144514(unk_3ADCA0 *arg0);
 void func_84144634(unk_3ADCA0 *state);
 u8 * func_841460C0(u8 arg0, u8 arg1, u8 arg2);
 void func_84146B0C(unk_3ADCA0 *arg0, s32 arg1);
@@ -2555,6 +2556,8 @@ extern u8 D_841951E4;
 extern u8 D_841951E5;
 extern BattleSnapshotDisplayState sSideDisplayStates[2];
 extern BattleSnapshot sActiveSnapshot;
+/* sActiveSnapshot.sides[0].color under its own label, stepped by whole sides (4 words) in BattleSnapshot_InitializeBuffer. */
+extern ColorAdjustment sActiveSnapshotSide0Color[];
 extern BattleSnapshotQueue sBattleSnapshotQueue;
 extern u8 sActiveSnapshotFlags;
 extern u8 sIdleCameraStep;
@@ -2779,7 +2782,6 @@ extern BattleCameraController *D_841911E4;
 /* Trail pool zeroed with 0x5C90 bytes in fragment79_3C60B0.c. */
 extern Trail50Effect D_8419F070[];
 /* Pointer table indexed as words in fragment79_3BFC40.c/393CA0.c. */
-extern void *D_841951FC[];
 /* 32x32 GfxImage handles from GfxImage_Allocate (depth buffers attached in
    fragment79_379E90.c). */
 extern GfxImage *D_84190414;
@@ -2883,6 +2885,13 @@ typedef struct BattleMonRuntimeStats {
 
 /* Per-side battle team block pointed to by sBattleTeams[side] (size = 0x4E0 / 1248 bytes).
    Two contiguous BattleTeam blocks form the first 0x9C0 bytes of BattleSetupContext. */
+/* Recorded battle: the RNG seed and one choice nibble per side for each turn. */
+typedef struct unk_BattleContext_9D8 {
+    /* 0x00 */ u32 unk_00; // osGetCount() at battle start, passed to Battle_SeedRandomByteBuffer
+    /* 0x04 */ u8 unk_04[0x67]; // per turn; high nibble side 0, low nibble side 1
+    /* 0x6B */ u8 unk_6B; // sBattleTurnNumber at the end of the recording
+} unk_BattleContext_9D8; // size = 0x6C
+
 /* AI weights of one side, copied to BattleTeam (func_8414A3A0 returns them). */
 typedef struct unk_BattleTeam_49C {
     /* 0x00 */ u32 unk_00;
@@ -2992,7 +3001,7 @@ struct BattleSetupContext {
     /* 0x9C7 */ u8 isIntroTurn;
     /* 0x9C8 */ u8 faintOrder[12];
     /* 0x9D4 */ void *rules;
-    /* 0x9D8 */ void *replayBuffer;
+    /* 0x9D8 */ unk_BattleContext_9D8 *replayBuffer;
 }; // size = 0x9DC
 extern BattleSetupContext *sBattleContext;
 
