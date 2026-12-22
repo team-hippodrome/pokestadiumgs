@@ -243,9 +243,9 @@ LIB_DIRS      := $(foreach f, $(LIBULTRA_DIR), $f)
 
 C_FILES       := $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c))
 ifeq ($(VERSION),jp)
-  # The JP ROM only links main, 21C0 and C1E0 (see yamls/jp/rom.yaml); every
-  # other source in src/ is US code that would pull in asm/us data pins.
-  C_FILES     := src/main.c src/21C0.c src/C1E0.c
+  # Only the C segments of the JP yaml are linked. The other sources do not match
+  # the JP ROM yet; their JP code is assembled from the extracted asm.
+  C_FILES     := $(shell sed -nE 's|^ *- \[0x[0-9A-Fa-f]+, *c, *([^],]+)\].*|src/\1.c|p' yamls/jp/rom.yaml)
 endif
 S_FILES       := $(foreach dir,$(ASM_DIRS) $(SRC_DIRS),$(wildcard $(dir)/*.s))
 BIN_FILES     := $(foreach dir,$(ASSET_DIRS),$(wildcard $(dir)/*.bin))
@@ -389,7 +389,7 @@ $(ROM): $(ELF)
 	$(call print,Building ROM:,$<,$@)
 	$(V)$(OBJCOPY) -O binary --gap-fill=0xFF $< $@
 
-# Only the US build has migrated .bss placements.
+# C-owned .data/.bss placed inside the loaded image or runtime storage.
 DATAMIG_LD := $(if $(wildcard linker_scripts/$(VERSION)/datamig_bss.ld),-T linker_scripts/$(VERSION)/datamig_bss.ld)
 
 # TODO: avoid using auto/undefined
