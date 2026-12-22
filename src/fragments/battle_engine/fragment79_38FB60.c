@@ -169,8 +169,8 @@ void func_84120960(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     f32 f1;
     (arg1->unk_7EA) = 0;
     Vec3f_SetComponentsDuplicate(&arg0->unk_60.up.x, 0.0f, 1.0f, 0.0f);
-    func_8411EF08((u8 *) D_84191208);
-    func_8411EF08((u8 *) D_8419120C);
+    func_8411EF08(D_84191208);
+    func_8411EF08(D_8419120C);
     BattleAnim_InitActorFromActionFlags(D_84191208);
     BattleAnim_InitActorFromActionFlags(D_8419120C);
     if (D_84193DD0->sides[0].flags & BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED) {
@@ -188,8 +188,8 @@ extern s32 func_8411E164(s32 arg0);
 void func_84120A50(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     (arg1->unk_7EA) = 0;
     Vec3f_SetComponentsDuplicate(&arg0->unk_60.up.x, 0.0f, 1.0f, 0.0f);
-    func_8411EF08((u8 *) D_84191208);
-    func_8411EF08((u8 *) D_8419120C);
+    func_8411EF08(D_84191208);
+    func_8411EF08(D_8419120C);
     BattleAnim_InitActorFromActionFlags(func_8411E164((s32) arg1));
     func_8410B578(0.0f);
 }
@@ -199,8 +199,8 @@ void func_84120AC4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     f32 f1;
     (arg1->unk_7EA) = 0;
     Vec3f_SetComponentsDuplicate(&arg0->unk_60.up.x, 0.0f, 1.0f, 0.0f);
-    func_8411EF08((u8 *) D_84191208);
-    func_8411EF08((u8 *) D_8419120C);
+    func_8411EF08(D_84191208);
+    func_8411EF08(D_8419120C);
     BattleAnim_InitActorFromActionFlags(D_84191208);
     BattleAnim_InitActorFromActionFlags(D_8419120C);
     if (D_84193DD0->sides[0].flags & BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED) {
@@ -243,8 +243,8 @@ extern void func_841125F4(ActivePokemon *, s32);
 void func_84120CA4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     (arg1->unk_7EA) = 0;
     Vec3f_SetComponentsDuplicate(&arg0->unk_60.up.x, 0.0f, 1.0f, 0.0f);
-    func_8411EF08((u8 *) D_84191208);
-    func_8411EF08((u8 *) D_8419120C);
+    func_8411EF08(D_84191208);
+    func_8411EF08(D_8419120C);
     BattleAnim_InitActorFromActionFlags(D_84191208);
     BattleAnim_InitActorFromActionFlags(D_8419120C);
     func_841125F4(func_8411E164((s32) arg1), 0);
@@ -261,8 +261,8 @@ void func_84120D34(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1)
   arg1->unk_7EA = 0;
   func_8411EFE4(D_84191208);
   func_8411EFE4(D_8419120C);
-  func_8411EF08((u8 *) D_84191208);
-  func_8411EF08((u8 *) D_8419120C);
+  func_8411EF08(D_84191208);
+  func_8411EF08(D_8419120C);
   temp_v1 = (s32) arg1;
   BattleAnim_InitActorFromActionFlags(D_84191208);
   BattleAnim_InitActorFromActionFlags(D_8419120C);
@@ -348,7 +348,7 @@ void func_84120F5C(ActivePokemon *arg0, s16 step) {
 
     target = step;
     for (i = 0; i < 2; i++) {
-        func_8003F2C4(*(u8 **)&arg0->unk_5C0, &arg0->afterimages[i],
+        func_8003F2C4(arg0->unk_5C0, &arg0->afterimages[i],
                       arg0->displayObject.unk_040.unk_00);
         ModelAnim_SetFrame(&arg0->afterimages[i], (s16)(arg0->displayObject.unk_040.unk_08 >> 16));
         Vec3f_CalculateDistanceAngles(&arg0->displayObject.unk_024, &arg0->afterimages[i].displayObject.unk_024, &distance, &rotationX,
@@ -709,7 +709,7 @@ void func_8412230C(ActivePokemon *arg0) {
         func_841202F0(&arg0->afterimages[i].displayObject.unk_01E.x, &arg0->displayObject.unk_01E.x);
         Vec3f_SetComponentsDuplicate(&arg0->afterimages[i].displayObject.unk_030.x, 1.0f, 1.0f, 1.0f);
         ModelAnim_SetFrame((f32 *) &arg0->afterimages[i], arg0->displayObject.unk_040.unk_08 >> 16);
-        func_8003F2C4(*(u8 **)&arg0->unk_5C0, (f32 *) &arg0->afterimages[i], arg0->displayObject.unk_040.unk_00);
+        func_8003F2C4(arg0->unk_5C0, (f32 *) &arg0->afterimages[i], arg0->displayObject.unk_040.unk_00);
     }
 }
 
