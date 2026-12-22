@@ -106,90 +106,90 @@ s32 BattleAnim_IsModelAnimComplete(u8 *arg0) {
 }
 
 extern s32 func_8003C9B8();
-extern void func_8411DCCC(u8 *arg0, f32 *arg1);
+extern void func_8411DCCC(ActivePokemon *arg0, f32 *arg1);
 extern s32 func_8411E1D4(s32 arg0);
 extern s32 func_8411E1F8(u8 *arg0);
 
 
-void func_84104A00(u8 *arg0) {
+void func_84104A00(Particle *arg0) {
     u8 *obj;
     s32 var;
     s32 index;
 
     // The vector at arg0+0x38 is written and also passed by address; giving it a
     // named f32* local costs one more stack slot and grows the frame.
-    obj = *(u8 **)(arg0 + 0x10);
+    obj = arg0->unk_10;
     if (*(u8 **)(obj + 0x10) != NULL && *(u8 **)(*(u8 **)(obj + 0x10) + 0x10) != NULL && *(s16 *)(*(u8 **)(*(u8 **)(obj + 0x10) + 0x10) + 0) == 1) {
         // Three-float offsets from D_8418C958, indexed by the s16 at +2 of the
         // object reached through obj+0x10 -> +0x10.
-        *(f32 *)(arg0 + 0x38) = ((f32 (*)[3])D_8418C958)[*(s16 *)(*(u8 **)(*(u8 **)(obj + 0x10) + 0x10) + 2)][0];
-        *(f32 *)(arg0 + 0x3C) = ((f32 (*)[3])D_8418C958)[*(s16 *)(*(u8 **)(*(u8 **)(obj + 0x10) + 0x10) + 2)][1];
-        *(f32 *)(arg0 + 0x40) = ((f32 (*)[3])D_8418C958)[*(s16 *)(*(u8 **)(*(u8 **)(obj + 0x10) + 0x10) + 2)][2];
+        arg0->unk_38.x = ((f32 (*)[3])D_8418C958)[*(s16 *)(*(u8 **)(*(u8 **)(obj + 0x10) + 0x10) + 2)][0];
+        arg0->unk_38.y = ((f32 (*)[3])D_8418C958)[*(s16 *)(*(u8 **)(*(u8 **)(obj + 0x10) + 0x10) + 2)][1];
+        arg0->unk_38.z = ((f32 (*)[3])D_8418C958)[*(s16 *)(*(u8 **)(*(u8 **)(obj + 0x10) + 0x10) + 2)][2];
     } else {
         // obj+4 selects this branch chain; obj+8 carries the flags tested
         // further down.
         if (ParticleMath_HasBits((s32 *)(obj + 4), 0x1000000)) {
-            *(f32 *)(arg0 + 0x38) = 0.0f;
-            *(f32 *)(arg0 + 0x3C) = 0.0f;
-            *(f32 *)(arg0 + 0x40) = 0.0f;
+            arg0->unk_38.x = 0.0f;
+            arg0->unk_38.y = 0.0f;
+            arg0->unk_38.z = 0.0f;
         } else if (ParticleMath_HasBits((s32 *)(obj + 4), 0x4000000)) {
-            *(f32 *)(arg0 + 0x38) = func_8411E1D4(*(s32 *)(arg0 + 8)) * -150.0f;
-            *(f32 *)(arg0 + 0x3C) = 0.0f;
-            *(f32 *)(arg0 + 0x40) = 0.0f;
+            arg0->unk_38.x = func_8411E1D4(*(s32 *)((u8 *) &arg0->unk_08)) * -150.0f;
+            arg0->unk_38.y = 0.0f;
+            arg0->unk_38.z = 0.0f;
         } else if (ParticleMath_HasBits((s32 *)(obj + 4), 0x100000)) {
-            func_8411DCCC(*(u8 **)(arg0 + 8), (f32 *)(arg0 + 0x38));
+            func_8411DCCC(arg0->unk_08, &arg0->unk_38.x);
             if (obj != NULL) {
                 if (ParticleMath_HasBits((s32 *)(obj + 4), 0x40000)) {
-                    *(f32 *)(arg0 + 0x3C) = 0.0f;
+                    arg0->unk_38.y = 0.0f;
                 } else if (ParticleMath_HasBits((s32 *)(obj + 4), 0x80000)) {
-                    *(f32 *)(arg0 + 0x3C) = func_8411EF90(*(u8 **)(arg0 + 8));
+                    arg0->unk_38.y = func_8411EF90(arg0->unk_08);
                 }
             }
         } else {
             if (ParticleMath_HasBits((s32 *)(obj + 4), 0x200000)) {
                 var = 100;
             } else {
-                var = *(u8 *)(arg0 + 0x7E);
+                var = arg0->unk_7E;
             }
             // The vector at arg0+0x38 is the third argument (a2) of
             // func_8003C9B8; func_8411DCCC rewrites it when the call returns 0.
-            if (!func_8003C9B8(*(u8 **)(arg0 + 8), (s16)var, (f32 *)(arg0 + 0x38))) {
-                func_8411DCCC(*(u8 **)(arg0 + 8), (f32 *)(arg0 + 0x38));
+            if (!func_8003C9B8(arg0->unk_08, (s16)var, &arg0->unk_38.x)) {
+                func_8411DCCC(arg0->unk_08, &arg0->unk_38.x);
             }
             if (obj != NULL) {
                 if (ParticleMath_HasBits((s32 *)(obj + 4), 0x40000)) {
-                    *(f32 *)(arg0 + 0x3C) = 0.0f;
+                    arg0->unk_38.y = 0.0f;
                 } else if (ParticleMath_HasBits((s32 *)(obj + 4), 0x80000)) {
-                    *(f32 *)(arg0 + 0x3C) = func_8411EF90(*(u8 **)(arg0 + 8));
+                    arg0->unk_38.y = func_8411EF90(arg0->unk_08);
                 }
             }
         }
         // D_84193DD0 holds 16-byte records; bit 2 of the halfword at +0x12
         // enables the block below, which rebuilds the vector from the floats at
         // +0x24, +0x28 and +0x2C of the object at arg0+8.
-        index = func_8411E1F8(*(u8 **)(arg0 + 8));
-        if ((((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_02 & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) {
+        index = func_8411E1F8(arg0->unk_08);
+        if ((D_84193DD0->sides[index].flags & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) {
             if (!ParticleMath_HasBits((s32 *)(obj + 8), 8)) {
                 if (!ParticleMath_HasBits((s32 *)(obj + 4), 0x40000)) {
-                    *(f32 *)(arg0 + 0x38) = *(f32 *)(*(u8 **)(arg0 + 8) + 0x24);
-                    *(f32 *)(arg0 + 0x40) = *(f32 *)(*(u8 **)(arg0 + 8) + 0x2C);
-                    *(f32 *)(arg0 + 0x3C) = *(f32 *)(*(u8 **)(arg0 + 8) + 0x28) + func_8411E1BC(*(u8 **)(arg0 + 8));
-                    if (*(f32 *)(arg0 + 0x3C) >= 30.0f) {
-                        *(f32 *)(arg0 + 0x3C) = 30.0f;
+                    arg0->unk_38.x = (arg0->unk_08)->displayObject.unk_024.x;
+                    arg0->unk_38.z = (arg0->unk_08)->displayObject.unk_024.z;
+                    arg0->unk_38.y = (arg0->unk_08)->displayObject.unk_024.y + func_8411E1BC(arg0->unk_08);
+                    if (arg0->unk_38.y >= 30.0f) {
+                        arg0->unk_38.y = 30.0f;
                     }
                     if (ParticleMath_HasBits((s32 *)(obj + 4), 0x80000)) {
-                        *(f32 *)(arg0 + 0x3C) = 0.0f;
+                        arg0->unk_38.y = 0.0f;
                     }
                 }
             }
         }
         if (ParticleMath_HasBits((s32 *)(obj + 8), 0x20)) {
-            *(f32 *)(arg0 + 0x2C) = 0.0f;
-            *(f32 *)(arg0 + 0x30) = 0.0f;
-            *(f32 *)(arg0 + 0x34) = 0.0f;
-            *(f32 *)(arg0 + 0x38) = *(f32 *)(D_84190020 + 0);
-            *(f32 *)(arg0 + 0x3C) = *(f32 *)(D_84190020 + 4);
-            *(f32 *)(arg0 + 0x40) = *(f32 *)(D_84190020 + 8);
+            arg0->unk_2C.x = 0.0f;
+            arg0->unk_2C.y = 0.0f;
+            arg0->unk_2C.z = 0.0f;
+            arg0->unk_38.x = *(f32 *)(D_84190020 + 0);
+            arg0->unk_38.y = *(f32 *)(D_84190020 + 4);
+            arg0->unk_38.z = *(f32 *)(D_84190020 + 8);
         }
     }
 }
@@ -222,48 +222,48 @@ extern void func_84102750(u8 *, void *);
 // is set, D_84190020 also receives the sum of the first two.
 
 
-u8 *func_84104D28(u8 *arg0, u8 *arg1, s32 arg2) {
+u8 *func_84104D28(u8 *arg0, Particle *arg1, s32 arg2) {
     u8 *obj;
     u8 *state;
     u8 *model;
 
     obj = func_841047AC();
-    state = *(u8 **)(arg1 + 8);
+    state = arg1->unk_08;
     model = *(u8 **)arg0;
     if (obj != NULL) {
         *(u8 **)(obj + 0x14) = arg1;
-        *(u8 **)(arg1 + 0xC) = obj;
-        arg1[0x7E] = arg2;
+        arg1->unk_0C = obj;
+        arg1->unk_7E = arg2;
         if (ParticleMath_HasBits(model + 4, 1)) {
-            BattleAnim_GetPointAlongCameraRay(arg1 + 0x38,
+            BattleAnim_GetPointAlongCameraRay((u8 *) &arg1->unk_38,
                 *(s16 *)(*(u8 **)(model + 0x14) + 6));
         } else {
             func_84104A00(arg1);
         }
-        *(f32 *)(obj + 0x24) = ((Vec3f *)(arg1 + 0x38))->x +
-            ((Vec3f *)(arg1 + 0x2C))->x +
-            ((Vec3f *)(arg1 + 0x44))->x +
-            ((Vec3f *)(arg1 + 0x50))->x;
-        *(f32 *)(obj + 0x28) = ((Vec3f *)(arg1 + 0x38))->y +
-            ((Vec3f *)(arg1 + 0x2C))->y +
-            ((Vec3f *)(arg1 + 0x44))->y +
-            ((Vec3f *)(arg1 + 0x50))->y;
-        *(f32 *)(obj + 0x2C) = ((Vec3f *)(arg1 + 0x38))->z +
-            ((Vec3f *)(arg1 + 0x2C))->z +
-            ((Vec3f *)(arg1 + 0x44))->z +
-            ((Vec3f *)(arg1 + 0x50))->z;
+        *(f32 *)(obj + 0x24) = arg1->unk_38.x +
+            arg1->unk_2C.x +
+            arg1->unk_44.x +
+            arg1->unk_50.x;
+        *(f32 *)(obj + 0x28) = arg1->unk_38.y +
+            arg1->unk_2C.y +
+            arg1->unk_44.y +
+            arg1->unk_50.y;
+        *(f32 *)(obj + 0x2C) = arg1->unk_38.z +
+            arg1->unk_2C.z +
+            arg1->unk_44.z +
+            arg1->unk_50.z;
         if (ParticleMath_HasBits(model + 8, 0x10)) {
             *(f32 *)(D_84190020 + 0) =
-                ((Vec3f *)(arg1 + 0x38))->x +
-                ((Vec3f *)(arg1 + 0x2C))->x;
+                arg1->unk_38.x +
+                arg1->unk_2C.x;
             *(f32 *)(D_84190020 + 4) =
-                ((Vec3f *)(arg1 + 0x38))->y +
-                ((Vec3f *)(arg1 + 0x2C))->y;
+                arg1->unk_38.y +
+                arg1->unk_2C.y;
             *(f32 *)(D_84190020 + 8) =
-                ((Vec3f *)(arg1 + 0x38))->z +
-                ((Vec3f *)(arg1 + 0x2C))->z;
+                arg1->unk_38.z +
+                arg1->unk_2C.z;
         }
-        func_84102750(*(u8 **)(arg1 + 0xC), model);
+        func_84102750(arg1->unk_0C, model);
         if (*(s16 *)(*(u8 **)(model + 0x14))) {
             func_841048E0(obj, *(s16 *)(*(u8 **)(model + 0x14)));
             if (state[2] & 2) {
@@ -285,18 +285,18 @@ u8 *func_84104D28(u8 *arg0, u8 *arg1, s32 arg2) {
                 func_841049B4(obj);
             }
         }
-        obj[0x1D] = arg1[0x87];
+        obj[0x1D] = arg1->unk_87;
     }
     return obj;
 }
 /* mkdraft:func_84104D28 end */
 
-u8 *func_84104F54(u8 *arg0) {
+u8 *func_84104F54(Particle *arg0) {
     u8 *value;
     value = func_841047AC();
     if (value != NULL) {
         *(u8 **)(value + 0x14) = arg0;
-        *(u8 **)(arg0 + 0xC) = value;
+        arg0->unk_0C = value;
         BattleAnim_GetPointAlongCameraRay(value + 0x24, 50.0f);
         func_841048E0(value, 0x130);
     }

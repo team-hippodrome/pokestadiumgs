@@ -150,7 +150,7 @@ void func_8410545C(void) {
 }
 /* mkdraft:func_8410545C end */
 
-extern void func_84100030(u8 *, s32);
+extern void func_84100030(Particle *, s32);
 void func_841054D4(void) {
     u8 *actor = D_8418C950;
     s32 i;

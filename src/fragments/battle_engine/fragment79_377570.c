@@ -239,7 +239,7 @@ void func_84108358(void) {
     s32 index;
 
     index = func_8411E1F8(D_84190194);
-    if (Pokemon_IsShinyDvs(((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04) == 1) {
+    if (Pokemon_IsShinyDvs(D_84193DD0->sides[index].dvs) == 1) {
         D_8416A210 = 1;
     } else {
         D_8416A210 = 0;
@@ -261,7 +261,7 @@ void func_841083B0(void) {
         case 231:
         case 232:
             D_8416A210 = 0;
-            switch (*(s16 *)((u8 *)D_84190194 + 0x1A)) {
+            switch (D_84190194->displayObject.modelId) {
                 case 0x23:
                 case 0x34:
                 case 0x42:
@@ -283,16 +283,16 @@ void func_841083B0(void) {
             }
             break;
         case 217:
-            if (D_84193DD0[9] & 0x40) { D_8416A210 = 1; } else { D_8416A210 = 0; }
+            if (D_84193DD0->animFlags & 0x40) { D_8416A210 = 1; } else { D_8416A210 = 0; }
             break;
         case 168:
-            if (D_84193DD0[9] & 0x20) { D_8416A210 = 1; } else { D_8416A210 = 0; }
+            if (D_84193DD0->animFlags & 0x20) { D_8416A210 = 1; } else { D_8416A210 = 0; }
             break;
         case 173:
             index = func_8411E1F8(D_84190198);
-            if ((((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_00 & 7) == 0) {
+            if ((D_84193DD0->sides[index].status & 7) == 0) {
                 D_8416A210 = 0;
-            } else if ((D_84193DD0[9] & 7) == 1) {
+            } else if ((D_84193DD0->animFlags & 7) == 1) {
                 D_8416A210 = 1;
             } else {
                 D_8416A210 = 2;

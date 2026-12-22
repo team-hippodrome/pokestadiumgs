@@ -6,51 +6,51 @@
 #include "3280.h"
 #include "geo.h"
 
-void func_84100020(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x14) |= arg1;
+void func_84100020(Particle *arg0, s32 arg1) {
+    *(s32 *)((u8 *) &arg0->unk_14) |= arg1;
 }
 
-void func_84100030(u8 *arg0, u32 arg1) {
-    ((Particle *)arg0)->unk_14 &= ~arg1;
+void func_84100030(Particle *arg0, u32 arg1) {
+    arg0->unk_14 &= ~arg1;
 }
 
 void func_84100044(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x14) ^= arg1;
 }
 
-s32 func_84100054(u8 *arg0, s32 arg1) {
+s32 func_84100054(Particle *arg0, s32 arg1) {
     s32 result = 0;
-    if (*(s32 *)(arg0 + 0x14) & arg1) {
+    if ((s32) arg0->unk_14 & arg1) {
         result = 1;
     }
     return result;
 }
 
-s32 func_84100074(u8 *arg0, s32 arg1) {
+s32 func_84100074(Particle *arg0, s32 arg1) {
     s32 result = 0;
-    if ((*(s32 *)(arg0 + 0x14) & arg1) == 0) {
+    if (((s32) arg0->unk_14 & arg1) == 0) {
         result = 1;
     }
     return result;
 }
 
-void func_84100094(u8 *arg0) {
-    arg0[0x92] = 0;
+void func_84100094(Particle *arg0) {
+    arg0->unk_92 = 0;
 }
 
-s32 func_8410009C(u8 *arg0) {
+s32 func_8410009C(Particle *arg0) {
     s32 result;
 
     result = 0;
-    if (arg0[0x92] == 0) {
+    if (arg0->unk_92 == 0) {
         result = 1;
     }
-    if (arg0[0x7F] == 0xFF) {
+    if (arg0->unk_7F == 0xFF) {
         if (func_84100074(arg0, 1) != 0) {
             result = 1;
         }
     }
-    if ((func_84100054(arg0, 0x20000) != 0) && (((Particle *)arg0)->unk_20.y <= 0.0f)) {
+    if ((func_84100054(arg0, 0x20000) != 0) && (arg0->unk_20.y <= 0.0f)) {
         result = 1;
     }
     return result;
@@ -67,73 +67,73 @@ void func_84100134(void) {
 // and 0x1C to 1.0f, and sets byte 0x92, which func_84100094 clears and func_8410009C tests.
 // The statement order matters: IDO starts a new block after 20 loads of arg0, so the copies
 // from 0x4C re-read it, as in the target.
-void func_84100174(u8 *arg0) {
-    arg0[0x92] = 1;
-    arg0[0x95] = 0;
-    *(u32 *)(arg0 + 0x8) = 0;
-    *(u32 *)(arg0 + 0xC) = 0;
-    *(u32 *)(arg0 + 0x0) = 0;
-    *(u32 *)(arg0 + 0x4) = 0;
-    ((Particle *)arg0)->unk_14 = 0;
-    ((Particle *)arg0)->unk_60 = 0;
-    ((Particle *)arg0)->unk_66 = 0;
-    arg0[0x7F] = 0;
-    arg0[0x80] = 0;
-    arg0[0x81] = 0;
-    arg0[0x82] = 0;
-    arg0[0x83] = 0xFF;
-    arg0[0x87] = 0xFF;
-    arg0[0x86] = 0xFF;
-    arg0[0x85] = 0xFF;
-    arg0[0x84] = 0xFF;
-    ((Particle *)arg0)->unk_6A.z = 0;
-    ((Particle *)arg0)->unk_44.z = 0.0f;
-    ((Particle *)arg0)->unk_70.z = 0;
-    ((Particle *)arg0)->unk_44.x = ((Particle *)arg0)->unk_44.y = ((Particle *)arg0)->unk_44.z;
-    ((Particle *)arg0)->unk_6A.x = ((Particle *)arg0)->unk_6A.y = ((Particle *)arg0)->unk_6A.z;
-    ((Particle *)arg0)->unk_70.x = ((Particle *)arg0)->unk_70.y = ((Particle *)arg0)->unk_70.z;
-    arg0[0x8E] = 0xFF;
-    arg0[0x8D] = 0xFF;
-    arg0[0x8C] = 0xFF;
-    arg0[0x8B] = 0xFF;
-    arg0[0x88] = 0xFF;
-    arg0[0x89] = 0;
-    arg0[0x8F] = 0xFF;
-    arg0[0x90] = 0;
-    ((Particle *)arg0)->unk_20.z = 0.0f;
-    ((Particle *)arg0)->unk_20.y = 0.0f;
-    ((Particle *)arg0)->unk_20.x = 0.0f;
-    ((Particle *)arg0)->unk_2C.z = 0.0f;
-    ((Particle *)arg0)->unk_2C.y = 0.0f;
-    ((Particle *)arg0)->unk_2C.x = 0.0f;
-    ((Particle *)arg0)->unk_38.z = 0.0f;
-    ((Particle *)arg0)->unk_38.y = 0.0f;
-    ((Particle *)arg0)->unk_38.x = 0.0f;
-    ((Particle *)arg0)->unk_50.z = 0.0f;
-    ((Particle *)arg0)->unk_50.y = 0.0f;
-    ((Particle *)arg0)->unk_50.x = 0.0f;
-    ((Particle *)arg0)->unk_5C = 0.0f;
-    ((Particle *)arg0)->unk_18 = 1.0f;
-    ((Particle *)arg0)->unk_1C = 1.0f;
+void func_84100174(Particle *arg0) {
+    arg0->unk_92 = 1;
+    arg0->unk_95 = 0;
+    *(u32 *)((u8 *) &arg0->unk_08) = 0;
+    *(u32 *)((u8 *) &arg0->unk_0C) = 0;
+    *(u32 *)((u8 *) arg0 + 0x0) = 0;
+    *(u32 *)((u8 *) &arg0->next) = 0;
+    arg0->unk_14 = 0;
+    arg0->unk_60 = 0;
+    arg0->unk_66 = 0;
+    arg0->unk_7F = 0;
+    arg0->unk_80 = 0;
+    arg0->unk_81 = 0;
+    arg0->unk_82 = 0;
+    arg0->unk_83 = 0xFF;
+    arg0->unk_87 = 0xFF;
+    arg0->unk_86 = 0xFF;
+    arg0->unk_85 = 0xFF;
+    arg0->unk_84 = 0xFF;
+    arg0->unk_6A.z = 0;
+    arg0->unk_44.z = 0.0f;
+    arg0->unk_70.z = 0;
+    arg0->unk_44.x = arg0->unk_44.y = arg0->unk_44.z;
+    arg0->unk_6A.x = arg0->unk_6A.y = arg0->unk_6A.z;
+    arg0->unk_70.x = arg0->unk_70.y = arg0->unk_70.z;
+    arg0->unk_8E = 0xFF;
+    arg0->unk_8D = 0xFF;
+    arg0->unk_8C = 0xFF;
+    arg0->unk_8B = 0xFF;
+    arg0->unk_88 = 0xFF;
+    arg0->unk_89 = 0;
+    arg0->unk_8F = 0xFF;
+    arg0->unk_90 = 0;
+    arg0->unk_20.z = 0.0f;
+    arg0->unk_20.y = 0.0f;
+    arg0->unk_20.x = 0.0f;
+    arg0->unk_2C.z = 0.0f;
+    arg0->unk_2C.y = 0.0f;
+    arg0->unk_2C.x = 0.0f;
+    arg0->unk_38.z = 0.0f;
+    arg0->unk_38.y = 0.0f;
+    arg0->unk_38.x = 0.0f;
+    arg0->unk_50.z = 0.0f;
+    arg0->unk_50.y = 0.0f;
+    arg0->unk_50.x = 0.0f;
+    arg0->unk_5C = 0.0f;
+    arg0->unk_18 = 1.0f;
+    arg0->unk_1C = 1.0f;
 }
 
-u8 *func_84100260(void) {
+Particle *func_84100260(void) {
     s32 var_v1;
     s32 var_v0;
-    u8 *var_a0_2;
+    Particle *var_a0_2;
 
     var_v0 = D_8418C954;
     var_v1 = 0;
-    var_a0_2 = D_8418C950 + var_v0 * sizeof(Particle);
+    var_a0_2 = var_v0 + D_8418C950;
 loop_1:
-    if (*(s8 *)(var_a0_2 + 0x98) != 0) {
+    if (var_a0_2->inUse != 0) {
         var_v0 += 1;
         var_v1 += 1;
         if (var_v0 >= PARTICLE_COUNT) {
             var_v0 = 0;
             var_a0_2 = D_8418C950;
         } else {
-            var_a0_2 += sizeof(Particle);
+            var_a0_2++;
         }
         if (var_v1 != PARTICLE_COUNT) {
             goto loop_1;
@@ -142,7 +142,7 @@ loop_1:
     if (var_v1 == PARTICLE_COUNT) {
         var_a0_2 = NULL;
     } else {
-        *(s8 *)(var_a0_2 + 0x98) = 1;
+        var_a0_2->inUse = 1;
         func_84100174(var_a0_2);
         D_8418C954 = var_v0 + 1;
         if (D_8418C954 >= PARTICLE_COUNT) {
@@ -151,30 +151,30 @@ loop_1:
     }
     return var_a0_2;
 }
-u8 *func_84100328(void) {
+Particle *func_84100328(void) {
     return func_84100260();
 }
 
-void func_84100348(u8 *arg0) {
-    arg0[0x92] = 0;
+void func_84100348(Particle *arg0) {
+    arg0->unk_92 = 0;
 }
 
-void func_84100350(u8 *arg0) {
-    u8 *next;
-    u8 *prev;
-    ((Particle *)arg0)->unk_14 = 0;
+void func_84100350(Particle *arg0) {
+    Particle *next;
+    Particle *prev;
+    arg0->unk_14 = 0;
     func_84100348(arg0);
-    next = ((Particle *)arg0)->next;
+    next = arg0->next;
     if (next != NULL) {
-        *(u8 **)(next + 0x0) = ((Particle *)arg0)->prev;
+        next->prev = arg0->prev;
     }
-    prev = ((Particle *)arg0)->prev;
+    prev = arg0->prev;
     if (prev != NULL) {
-        *(u8 **)(prev + 0x4) = ((Particle *)arg0)->next;
+        prev->next = arg0->next;
     }
-    *(u32 *)(arg0 + 0x4) = 0;
-    *(u32 *)(arg0 + 0x0) = 0;
-    arg0[0x98] = 0;
+    *(u32 *)((u8 *) &arg0->next) = 0;
+    *(u32 *)((u8 *) arg0 + 0x0) = 0;
+    ((u8 *) arg0)[0x98] = 0;
 }
 
 /* mkdraft:func_841003AC begin */
@@ -193,7 +193,7 @@ void func_841003AC(s32 arg0) {
     s32 handle2;
 
     record = D_8418C950;
-    switch (((u8 *)D_84193DD0)[8]) {
+    switch (D_84193DD0->moveId) {
         case 0x27:
             arg0 = 1;
             break;
@@ -251,7 +251,7 @@ void func_841003AC(s32 arg0) {
 s32 Particle_CountActive(void) {
     s32 i;
     s32 var_v1 = 0;
-    Particle *ptr = (Particle *)D_8418C950;
+    Particle *ptr = D_8418C950;
     for (i = 0; i < PARTICLE_COUNT; i++, ptr++) {
         if (ptr->inUse != 0) {
             var_v1++;
@@ -364,7 +364,7 @@ u8 *func_841009D8(u8 *out, Func84100688Table **anim, s32 time) {
     return out;
 }
 
-void func_84100B3C(u8 *arg0) {
+void func_84100B3C(Particle *arg0) {
     u32 mode;
     u8 *result;
     u8 buffer[4];
@@ -373,15 +373,15 @@ void func_84100B3C(u8 *arg0) {
     u32 frame;
     Func84100688Table *table;
 
-    count = arg0[0x7F];
+    count = arg0->unk_7F;
     result = NULL;
-    if (*(Anim84100B3C **)(((Particle *)arg0)->unk_10 + 4) != NULL) {
-        anim_set = *(Anim84100B3C **)(((Particle *)arg0)->unk_10 + 4);
+    if (*(Anim84100B3C **)(arg0->unk_10 + 4) != NULL) {
+        anim_set = *(Anim84100B3C **)(arg0->unk_10 + 4);
         table = anim_set->table;
         if (table != NULL) {
             mode = table->pad_00[0];
             frame = count % table->divisor;
-            if (table->divisor == arg0[0x7F]) {
+            if (arg0->unk_7F == table->divisor) {
                 func_84100094(arg0);
             } else if (anim_set->frames != NULL) {
                 if (mode == 0) {
@@ -394,19 +394,19 @@ void func_84100B3C(u8 *arg0) {
             result = anim_set->frames;
         }
         if (result != NULL) {
-            if (arg0[0x7C] == 2) {
+            if (arg0->unk_7C == 2) {
                 Audio_SetChannelGroupCounts(result[0], result[1], result[2], result[3]);
             } else {
-                arg0[0x8B] = result[0];
-                arg0[0x8C] = result[1];
-                arg0[0x8D] = result[2];
-                arg0[0x8E] = result[3];
+                arg0->unk_8B = result[0];
+                arg0->unk_8C = result[1];
+                arg0->unk_8D = result[2];
+                arg0->unk_8E = result[3];
             }
         }
     }
 }
 
-void func_84100C68(u8 *arg0) {
+void func_84100C68(Particle *arg0) {
     u32 frame;
     u8 *state;
     Func84100688Table **anim;
@@ -420,8 +420,8 @@ void func_84100C68(u8 *arg0) {
     u8 *primTrack;
     u8 *envTrack;
 
-    frame = arg0[0x7F];
-    state = ((Particle *)arg0)->unk_10;
+    frame = arg0->unk_7F;
+    state = arg0->unk_10;
     if (*(Func84100688Table ***)(state + 4) != NULL) {
         anim = *(Func84100688Table ***)(state + 4);
         if (*(u16 *)(state + 2) != 0 && frame == *(u16 *)(state + 2)) {
@@ -456,7 +456,7 @@ void func_84100C68(u8 *arg0) {
 }
 
 /* mkdraft:func_84100DE4 begin */
-extern void func_84100020(u8 *arg0, s32 arg1);
+extern void func_84100020(Particle *arg0, s32 arg1);
 
 // Copies the first three bytes of each active layer's colour entry into
 // D_84190218: layer 0 into bytes 0-2, layer 1 into bytes 4-6, layer 2 into
@@ -464,7 +464,7 @@ extern void func_84100020(u8 *arg0, s32 arg1);
 // count and mode byte, and a layer whose count is already exhausted uses its
 // last entry and leaves `ended` set.
 
-void func_84100DE4(u8 *arg0) {
+void func_84100DE4(Particle *arg0) {
     u16 end_time;
     // Declared second so the retail stack slots line up: end_time 0x5C,
     // index 0x58, ended 0x54, time 0x50, type 0x4C, layer0 0x48, ...,
@@ -484,11 +484,11 @@ void func_84100DE4(u8 *arg0) {
     u8 *color2;
 
     ended = 1;
-    time = arg0[0x7F];
-    layer0 = *(u8 **)(((Particle *)arg0)->unk_10 + 4);
-    layer1 = *(u8 **)(((Particle *)arg0)->unk_10 + 8);
-    layer2 = *(u8 **)(((Particle *)arg0)->unk_10 + 0xC);
-    end_time = *(u16 *)(((Particle *)arg0)->unk_10 + 2);
+    time = arg0->unk_7F;
+    layer0 = *(u8 **)(arg0->unk_10 + 4);
+    layer1 = *(u8 **)(arg0->unk_10 + 8);
+    layer2 = *(u8 **)(arg0->unk_10 + 0xC);
+    end_time = *(u16 *)(arg0->unk_10 + 2);
     if (end_time != 0 && time == end_time) {
         func_84100020(arg0, 0x280);
     }
@@ -556,29 +556,29 @@ void func_84100DE4(u8 *arg0) {
 }
 /* mkdraft:func_84100DE4 end */
 
-void func_84101084(Func84100688Table **arg0, u8 *arg1) {
+void func_84101084(Func84100688Table **arg0, Particle *arg1) {
     Func84100688Table *table;
     s16 index;
     s16 *frames;
 
     table = arg0[0];
     if (table == NULL) {
-        *(s16 *)(arg1 + 0x66) = ((s16 **)arg0)[1][0];
+        arg1->unk_66 = ((s16 **)arg0)[1][0];
         return;
     }
     if (table->pad_00[0] == 0) {
-        *(s16 *)(arg1 + 0x66) = ((s16 **)arg0)[1][arg1[0x7F] % table->divisor];
+        arg1->unk_66 = ((s16 **)arg0)[1][arg1->unk_7F % table->divisor];
         return;
     }
-    index = func_84100688(table, arg1[0x7F]);
+    index = func_84100688(table, arg1->unk_7F);
     table = arg0[0];
     frames = table->values;
     if (index + 1 == table->divisor) {
-        *(s16 *)(arg1 + 0x66) = ((s16 **)arg0)[1][index];
+        arg1->unk_66 = ((s16 **)arg0)[1][index];
         return;
     }
-    *(s16 *)(arg1 + 0x66) = func_841005E0(*(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
-                                          ((s16 **)arg0)[1][index], ((s16 **)arg0)[1][index + 1], arg1[0x7F]);
+    arg1->unk_66 = func_841005E0(*(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
+                                          ((s16 **)arg0)[1][index], ((s16 **)arg0)[1][index + 1], arg1->unk_7F);
 }
 
 extern s32 ParticleMath_RandomRange(s32 arg0);
@@ -591,7 +591,7 @@ extern s32 ParticleMath_RandomRange(s32 arg0);
 // either the table entry itself or a func_841005E0 interpolation of the s16 pair, then
 // scaled by arg0[0x64]. All 0.01f factors convert hundredths to a fraction.
 
-void func_8410119C(u8 *arg0, u8 *arg1) {
+void func_8410119C(Particle *arg0, u8 *arg1) {
     s16 index;
     Func84100688Table *table;
     s16 *frames;
@@ -600,63 +600,63 @@ void func_8410119C(u8 *arg0, u8 *arg1) {
         return;
     }
     if (*(u32 *)(arg1 + 4) != NULL) {
-        if (*(s16 *)(*(u32 *)(arg1 + 4) + 0) == 0 && *(s16 *)(*(u32 *)(arg1 + 4) + 2) == arg0[127]) {
-            ((Particle *)arg0)->unk_5C = *(s16 *)(*(u32 *)(arg1 + 4) + 4) * 0.01f;
+        if (*(s16 *)(*(u32 *)(arg1 + 4) + 0) == 0 && *(s16 *)(*(u32 *)(arg1 + 4) + 2) == ((u8 *) arg0)[127]) {
+            arg0->unk_5C = *(s16 *)(*(u32 *)(arg1 + 4) + 4) * 0.01f;
             if (*(s16 *)(*(u32 *)(arg1 + 4) + 0xA) != 0) {
                 s32 range = *(s16 *)(*(u32 *)(arg1 + 4) + 0xA);
-                ((Particle *)arg0)->unk_5C += 0.01f * (u32)ParticleMath_RandomRange(range);
+                arg0->unk_5C += 0.01f * (u32)ParticleMath_RandomRange(range);
             }
         }
-        if (*(s16 *)(*(u32 *)(arg1 + 4) + 2) < arg0[127] && *(s16 *)(*(u32 *)(arg1 + 4) + 8) != 0) {
+        if (*(s16 *)(*(u32 *)(arg1 + 4) + 2) < arg0->unk_7F && *(s16 *)(*(u32 *)(arg1 + 4) + 8) != 0) {
             f32 target = *(s16 *)(*(u32 *)(arg1 + 4) + 6) * 0.01f;
             f32 step = *(s16 *)(*(u32 *)(arg1 + 4) + 8) * 0.01f;
-            if (((Particle *)arg0)->unk_5C < target) {
-                ((Particle *)arg0)->unk_5C += step;
-                if (target < ((Particle *)arg0)->unk_5C) {
-                    ((Particle *)arg0)->unk_5C = target;
+            if (arg0->unk_5C < target) {
+                arg0->unk_5C += step;
+                if (target < arg0->unk_5C) {
+                    arg0->unk_5C = target;
                 }
             } else {
-                ((Particle *)arg0)->unk_5C -= step;
-                if (((Particle *)arg0)->unk_5C < target) {
-                    ((Particle *)arg0)->unk_5C = target;
+                arg0->unk_5C -= step;
+                if (arg0->unk_5C < target) {
+                    arg0->unk_5C = target;
                 }
             }
         }
         return;
     }
     if (*(u32 *)(arg1 + 8) != NULL) {
-        index = func_84100688(*(Func84100688Table **)(*(u32 *)(arg1 + 8)), arg0[127]);
+        index = func_84100688(*(Func84100688Table **)(*(u32 *)(arg1 + 8)), arg0->unk_7F);
         table = *(Func84100688Table **)(*(u32 *)(arg1 + 8));
         frames = table->values;
         if (index + 1 == table->count) {
-            ((Particle *)arg0)->unk_5C = *(s16 *)(*(u32 *)(*(u32 *)(arg1 + 8) + 4) + index * 2) * 0.01f;
+            arg0->unk_5C = *(s16 *)(*(u32 *)(*(u32 *)(arg1 + 8) + 4) + index * 2) * 0.01f;
         } else {
-            ((Particle *)arg0)->unk_5C = func_841005E0(
+            arg0->unk_5C = func_841005E0(
                 *(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
                 *(s16 *)(*(u32 *)(*(u32 *)(arg1 + 8) + 4) + index * 2),
                 *(s16 *)(*(u32 *)(*(u32 *)(arg1 + 8) + 4) + index * 2 + 2),
-                arg0[127]) * 0.01f;
+                arg0->unk_7F) * 0.01f;
         }
-        ((Particle *)arg0)->unk_5C *= *(u16 *)(arg0 + 0x64) * 0.01f;
+        arg0->unk_5C *= (u16) arg0->unk_64 * 0.01f;
     }
 }
 
 extern Vec3f *ParticleMath_RotateVec3fY(Vec3f *, Vec3f, Vec3s);
 
-extern u32 func_8411E358(s32 arg0, s32 arg1);
-extern u32 func_8411EE54(u8 *arg0);
+extern u32 func_8411E358(ActivePokemon *arg0, s32 arg1);
+extern u32 func_8411EE54(ActivePokemon *arg0);
 
-void func_841013F4(u8 *arg0, s16 arg1) {
+void func_841013F4(Particle *arg0, s16 arg1) {
     Vec3f velocity;
     Vec3f rotated;
     Vec3s angles;
     f32 scale;
     void *obj;
 
-    obj = *(void **)(arg0 + 0x10);
+    obj = arg0->unk_10;
     velocity.x = 0.0f;
     velocity.y = 0.0f;
-    velocity.z = ((Particle *)arg0)->unk_5C;
+    velocity.z = arg0->unk_5C;
     rotated.x = 0.0f;
     rotated.y = 0.0f;
     rotated.z = 0.0f;
@@ -686,42 +686,42 @@ void func_841013F4(u8 *arg0, s16 arg1) {
         rotated.y = -velocity.z;
         break;
     case 6:
-        ParticleMath_RotateVec3fY(&rotated, velocity, ((Particle *)arg0)->unk_6A);
+        ParticleMath_RotateVec3fY(&rotated, velocity, arg0->unk_6A);
         break;
     case 7:
-        rotated.x = (((Particle *)arg0)->unk_5C * D_80088E50[(s32)(*(u16 *)(arg0 + 0x6A)) >> 4]) *
-                   D_80087E50[(s32)(*(u16 *)(arg0 + 0x6C)) >> 4];
-        rotated.y = -((Particle *)arg0)->unk_5C * D_80087E50[(s32)(*(u16 *)(arg0 + 0x6A)) >> 4];
-        rotated.z = (((Particle *)arg0)->unk_5C * D_80088E50[(s32)(*(u16 *)(arg0 + 0x6A)) >> 4]) *
-                   D_80088E50[(s32)(*(u16 *)(arg0 + 0x6C)) >> 4];
+        rotated.x = (arg0->unk_5C * D_80088E50[(s32)((u16) arg0->unk_6A.x) >> 4]) *
+                   D_80087E50[(s32)((u16) arg0->unk_6A.y) >> 4];
+        rotated.y = -arg0->unk_5C * D_80087E50[(s32)((u16) arg0->unk_6A.x) >> 4];
+        rotated.z = (arg0->unk_5C * D_80088E50[(s32)((u16) arg0->unk_6A.x) >> 4]) *
+                   D_80088E50[(s32)((u16) arg0->unk_6A.y) >> 4];
         break;
     case 8:
-        rotated.x = (((Particle *)arg0)->unk_5C * D_80088E50[(s32)(*(u16 *)(arg0 + 0x6A)) >> 4]) *
-                   D_80087E50[(s32)(*(u16 *)(arg0 + 0x6C)) >> 4];
-        rotated.y = -((Particle *)arg0)->unk_5C * D_80087E50[(s32)(*(u16 *)(arg0 + 0x6A)) >> 4];
-        rotated.z = (((Particle *)arg0)->unk_5C * D_80088E50[(s32)(*(u16 *)(arg0 + 0x6A)) >> 4]) *
-                   D_80088E50[(s32)(*(u16 *)(arg0 + 0x6C)) >> 4];
+        rotated.x = (arg0->unk_5C * D_80088E50[(s32)((u16) arg0->unk_6A.x) >> 4]) *
+                   D_80087E50[(s32)((u16) arg0->unk_6A.y) >> 4];
+        rotated.y = -arg0->unk_5C * D_80087E50[(s32)((u16) arg0->unk_6A.x) >> 4];
+        rotated.z = (arg0->unk_5C * D_80088E50[(s32)((u16) arg0->unk_6A.x) >> 4]) *
+                   D_80088E50[(s32)((u16) arg0->unk_6A.y) >> 4];
         break;
     }
     if (func_84100074(arg0, 0x400) != 0) {
         if (*(s32 *)((u8 *)obj + 4) & 8) {
-            scale = func_8411E358(*(s32 *)(arg0 + 8), ((Particle *)arg0)->unk_68);
+            scale = func_8411E358(*(s32 *)((u8 *) &arg0->unk_08), arg0->unk_68);
         } else {
-            scale = func_8411EE54(((Particle *)arg0)->unk_08);
+            scale = func_8411EE54(arg0->unk_08);
         }
         rotated.x *= scale * 0.01f;
         rotated.y *= scale * 0.01f;
         rotated.z *= scale * 0.01f;
     }
     if (arg1 == 8) {
-        ((Particle *)arg0)->unk_44.x = rotated.x;
-        ((Particle *)arg0)->unk_44.y = rotated.y;
-        ((Particle *)arg0)->unk_44.z = rotated.z;
+        arg0->unk_44.x = rotated.x;
+        arg0->unk_44.y = rotated.y;
+        arg0->unk_44.z = rotated.z;
         return;
     }
-    ((Particle *)arg0)->unk_44.x += rotated.x;
-    ((Particle *)arg0)->unk_44.y += rotated.y;
-    ((Particle *)arg0)->unk_44.z += rotated.z;
+    arg0->unk_44.x += rotated.x;
+    arg0->unk_44.y += rotated.y;
+    arg0->unk_44.z += rotated.z;
 }
 
 /* mkdraft:func_84101888 begin */
@@ -805,22 +805,22 @@ void func_84101A08(f32 *arg0, u8 *arg1, u8 arg2) {
     }
 }
 
-extern u32 func_8411E358(s32 arg0, s32 arg1);
-extern u32 func_8411EE54(u8 *arg0);
+extern u32 func_8411E358(ActivePokemon *arg0, s32 arg1);
+extern u32 func_8411EE54(ActivePokemon *arg0);
 extern s32 ParticleMath_LacksBits(void *arg0, s32 arg1);
-void func_84101AF4(u8 *arg0, u8 *arg1) {
+void func_84101AF4(Particle *arg0, u8 *arg1) {
     f32 scale;
 
     scale = 1.0f;
-    if (ParticleMath_LacksBits(arg0 + 0x14, 0x2000) && *(s32 *)(arg0 + 8) != 0 &&
+    if (ParticleMath_LacksBits((u8 *) &arg0->unk_14, 0x2000) && *(s32 *)((u8 *) &arg0->unk_08) != 0 &&
         ParticleMath_LacksBits(arg1 + 4, 0x80) && ParticleMath_LacksBits(arg1 + 4, 0x40)) {
         if (*(s32 *)(arg1 + 4) & 8) {
-            scale = func_8411E358(*(s32 *)(arg0 + 8), ((Particle *)arg0)->unk_68) * 0.01f;
+            scale = func_8411E358(*(s32 *)((u8 *) &arg0->unk_08), arg0->unk_68) * 0.01f;
         } else {
-            scale = func_8411EE54(((Particle *)arg0)->unk_08) * 0.01f;
+            scale = func_8411EE54(arg0->unk_08) * 0.01f;
         }
     }
-    ((Particle *)arg0)->unk_18 = ((Particle *)arg0)->unk_1C * scale;
+    arg0->unk_18 = arg0->unk_1C * scale;
 }
 
 /* mkdraft:func_84101C00 begin */
@@ -837,29 +837,29 @@ void func_84101AF4(u8 *arg0, u8 *arg1) {
 // 0.001f factor twice (retail folds both uses into one load of .late_rodata float
 // D_84188B94). func_84101084 performs the same sampling into s16 0x66 with no scaling.
 
-void func_84101C00(u8 *arg0, Func84100688Table **arg1, u8 *arg2) {
+void func_84101C00(Particle *arg0, Func84100688Table **arg1, u8 *arg2) {
     Func84100688Table *table;
     s16 index;
     s16 *frames;
     s32 phase;
 
     if (arg1 != NULL) {
-        index = func_84100688(arg1[0], arg0[0x7F]);
+        index = func_84100688(arg1[0], arg0->unk_7F);
         table = arg1[0];
         frames = table->values;
         if (table->mode == 0) {
-            phase = arg0[0x7F] % table->divisor;
+            phase = arg0->unk_7F % table->divisor;
         } else {
-            phase = arg0[0x7F];
+            phase = arg0->unk_7F;
         }
         if (index + 1 == table->count) {
-            ((Particle *)arg0)->unk_1C = (f32)((s16 *)((u8 **)arg1)[1])[index];
+            arg0->unk_1C = (f32)((s16 *)((u8 **)arg1)[1])[index];
         } else {
-            ((Particle *)arg0)->unk_1C = (f32)func_841005E0(*(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
+            arg0->unk_1C = (f32)func_841005E0(*(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
                                                        ((s16 **)arg1)[1][index], ((s16 **)arg1)[1][index + 1],
                                                        phase);
         }
-        ((Particle *)arg0)->unk_1C *= (f32)*(u16 *)(arg0 + 0x62) * 0.001f * 0.001f;
+        arg0->unk_1C *= (f32)(u16) arg0->unk_62 * 0.001f * 0.001f;
         func_84101AF4(arg0, arg2);
     }
 }
@@ -869,7 +869,7 @@ extern void fragment27_main(u32 *,u32);
 
 extern s32 ParticleMath_HasBits(void *arg0, s32 arg1);
 
-void func_84101D54(u8 *arg0) {
+void func_84101D54(Particle *arg0) {
     f32 scale;
     u8 *state;
     s32 target;
@@ -895,26 +895,26 @@ void func_84101D54(u8 *arg0) {
     u8 *fade;
     s32 start;
     u8 *fade_out;
-    state = ((Particle *)arg0)->unk_10;
+    state = arg0->unk_10;
     if (state != NULL) {
         if (ParticleMath_HasBits((s32 *)(state + 4), 0x20000))
             func_84104A00(arg0);
         if (ParticleMath_HasBits((s32 *)(state + 4), 1))
-            BattleAnim_GetPointAlongCameraRay(arg0 + 56, (f32) * (s16 *)(*(u8 **)(state + 20) + 6));
+            BattleAnim_GetPointAlongCameraRay((u8 *) &arg0->unk_38, (f32) * (s16 *)(*(u8 **)(state + 20) + 6));
         if (*(u8 ***)(state + 12) && (*(u8 ***)(state + 12))[1]) {
-            size_track = ((s16(*)[4])(*(u8 ***)(state + 12))[1])[arg0[125]];
+            size_track = ((s16(*)[4])(*(u8 ***)(state + 12))[1])[arg0->unk_7D];
             if (size_track && size_track[2]) {
-                if (arg0[127] >= size_track[3]) {
+                if (arg0->unk_7F >= size_track[3]) {
                     step = size_track[2] * 0.001f;
                     end = size_track[1] * 0.001f;
-                    if (((Particle *)arg0)->unk_1C < end) {
-                        ((Particle *)arg0)->unk_1C += step;
-                        if (end < ((Particle *)arg0)->unk_1C)
-                            ((Particle *)arg0)->unk_1C = end;
-                    } else if (end < ((Particle *)arg0)->unk_1C) {
-                        ((Particle *)arg0)->unk_1C -= step;
-                        if (((Particle *)arg0)->unk_1C < end)
-                            ((Particle *)arg0)->unk_1C = end;
+                    if (arg0->unk_1C < end) {
+                        arg0->unk_1C += step;
+                        if (end < arg0->unk_1C)
+                            arg0->unk_1C = end;
+                    } else if (end < arg0->unk_1C) {
+                        arg0->unk_1C -= step;
+                        if (arg0->unk_1C < end)
+                            arg0->unk_1C = end;
                     }
                 }
                 func_84101AF4(arg0, state);
@@ -928,30 +928,30 @@ void func_84101D54(u8 *arg0) {
                 position = (u8 **)motion[2];
                 velocity = (Func84100688Table **)motion[3];
                 if (*(s32 *)(state + 4) & 8)
-                    scale = func_8411E358(*(s32 *)(arg0 + 8), ((Particle *)arg0)->unk_68) * 0.01f;
+                    scale = func_8411E358(*(s32 *)((u8 *) &arg0->unk_08), arg0->unk_68) * 0.01f;
                 else
-                    scale = func_8411EE54(((Particle *)arg0)->unk_08) * 0.01f;
+                    scale = func_8411EE54(arg0->unk_08) * 0.01f;
                 if (rotation) {
                     if (rotation[0])
-                        func_84101888((s16 *)(arg0 + 106), rotation[0], arg0[127], (s16 *)(arg0 + 112));
+                        func_84101888(&arg0->unk_6A.x, rotation[0], arg0->unk_7F, &arg0->unk_70.x);
                     if (rotation[1])
-                        func_84101888((s16 *)(arg0 + 108), rotation[1], arg0[127], (s16 *)(arg0 + 114));
+                        func_84101888(&arg0->unk_6A.y, rotation[1], arg0->unk_7F, &arg0->unk_70.y);
                     if (rotation[2])
-                        func_84101888((s16 *)(arg0 + 110), rotation[2], arg0[127], (s16 *)(arg0 + 116));
+                        func_84101888(&arg0->unk_6A.z, rotation[2], arg0->unk_7F, &arg0->unk_70.z);
                 }
                 if (position) {
                     if (position[0])
-                        func_84101A08((f32 *)(arg0 + 68), position[0], arg0[127]);
+                        func_84101A08(&arg0->unk_44.x, position[0], arg0->unk_7F);
                     if (position[1])
-                        func_84101A08((f32 *)(arg0 + 72), position[1], arg0[127]);
+                        func_84101A08(&arg0->unk_44.y, position[1], arg0->unk_7F);
                     if (position[2])
-                        func_84101A08((f32 *)(arg0 + 76), position[2], arg0[127]);
+                        func_84101A08(&arg0->unk_44.z, position[2], arg0->unk_7F);
                 }
                 if (velocity) {
                     vector.x = vector.y = vector.z = 0.0f;
                     func_84101084(velocity, arg0);
-                    vector.z = ((Particle *)arg0)->unk_66 * scale;
-                    ParticleMath_RotateVec3fY((Vec3f *)(arg0 + 80), vector, ((Particle *)arg0)->unk_6A);
+                    vector.z = arg0->unk_66 * scale;
+                    ParticleMath_RotateVec3fY(&arg0->unk_50, vector, arg0->unk_6A);
                 }
                 if (dynamics) {
                     if (dynamics[0]) {
@@ -959,46 +959,46 @@ void func_84101D54(u8 *arg0) {
                         func_841013F4(arg0, *(s16 *)dynamics[0]);
                     }
                     if (dynamics[1]) {
-                        if (dynamics[1][0] == arg0[127] && *(s8 *)(dynamics[1] + 1) == 0)
-                            ((Particle *)arg0)->unk_60 = *(s16 *)(dynamics[1] + 4);
-                        if (arg0[127] >= dynamics[1][0]) {
+                        if (dynamics[1][0] == ((u8 *) arg0)[127] && *(s8 *)(dynamics[1] + 1) == 0)
+                            arg0->unk_60 = *(s16 *)(dynamics[1] + 4);
+                        if (arg0->unk_7F >= dynamics[1][0]) {
                             if (*(s8 *)(dynamics[1] + 1) > 0) {
-                                ((Particle *)arg0)->unk_60 += *(s8 *)(dynamics[1] + 1);
-                                if (((Particle *)arg0)->unk_60 > *(s16 *)(dynamics[1] + 4))
-                                    ((Particle *)arg0)->unk_60 = *(s16 *)(dynamics[1] + 4);
+                                arg0->unk_60 += *(s8 *)(dynamics[1] + 1);
+                                if (arg0->unk_60 > *(s16 *)(dynamics[1] + 4))
+                                    arg0->unk_60 = *(s16 *)(dynamics[1] + 4);
                             } else if (*(s8 *)(dynamics[1] + 1) < 0) {
-                                ((Particle *)arg0)->unk_60 += *(s8 *)(dynamics[1] + 1);
-                                if (((Particle *)arg0)->unk_60 < *(s16 *)(dynamics[1] + 4))
-                                    ((Particle *)arg0)->unk_60 = *(s16 *)(dynamics[1] + 4);
+                                arg0->unk_60 += *(s8 *)(dynamics[1] + 1);
+                                if (arg0->unk_60 < *(s16 *)(dynamics[1] + 4))
+                                    arg0->unk_60 = *(s16 *)(dynamics[1] + 4);
                             }
-                            if (arg0[151] == 100)
-                                ((Particle *)arg0)->unk_44.y += 0.01f * (((Particle *)arg0)->unk_60) * scale;
+                            if (arg0->unk_96[1] == 100)
+                                arg0->unk_44.y += 0.01f * (arg0->unk_60) * scale;
                             else
-                                ((Particle *)arg0)->unk_44.y +=
-                                    ((u32)arg0[151] / 100.0f) * 0.01f * (((Particle *)arg0)->unk_60) * scale;
+                                arg0->unk_44.y +=
+                                    ((u32)arg0->unk_96[1] / 100.0f) * 0.01f * (arg0->unk_60) * scale;
                         }
                     }
-                    if (dynamics[2] && arg0[127] >= *(s16 *)dynamics[2])
-                        ((Particle *)arg0)->unk_44.y -= 0.01f * (*(s16 *)(dynamics[2] + 2)) * scale;
+                    if (dynamics[2] && arg0->unk_7F >= *(s16 *)dynamics[2])
+                        arg0->unk_44.y -= 0.01f * (*(s16 *)(dynamics[2] + 2)) * scale;
                 }
             }
             if (*(u8 **)(*(u8 **)(state + 16) + 8))
                 func_84101C00(arg0, *(Func84100688Table ***)(*(u8 **)(*(u8 **)(state + 16) + 8)), state);
         }
         if (ParticleMath_HasBits((s32 *)(state + 4), 0x10000))
-            func_84105A0C(arg0 + 108);
+            func_84105A0C((u8 *) &arg0->unk_6A.y);
         if (*(u8 **)(state + 20)) {
             if (ParticleMath_HasBits((s32 *)(state + 4), 2)) {
-                if (*(s16 *)(*(u8 **)(state + 20) + 4) == arg0[127])
+                if (*(s16 *)(*(u8 **)(state + 20) + 4) == ((u8 *) arg0)[127])
                     func_84100020(arg0, 128);
             } else {
-                if (*(s16 *)(*(u8 **)(state + 20) + 4) && *(s16 *)(*(u8 **)(state + 20) + 4) == arg0[127])
+                if (*(s16 *)(*(u8 **)(state + 20) + 4) && *(s16 *)(*(u8 **)(state + 20) + 4) == ((u8 *) arg0)[127])
                     func_84100094(arg0);
             }
             if (*(u8 ***)(*(u8 **)(state + 20) + 8) && **(u8 ***)(*(u8 **)(state + 20) + 8)) {
                 colors = *(Func84100688Table ***)(*(u8 **)(state + 20) + 8);
                 mode = colors[0]->pad_00[0];
-                raw = arg0[127];
+                raw = arg0->unk_7F;
                 if (raw >= colors[0]->divisor)
                     raw = colors[0]->divisor - 1;
                 frame = raw % colors[0]->divisor;
@@ -1007,20 +1007,20 @@ void func_84101D54(u8 *arg0) {
                         prim = (u8 *)colors[1] + frame * 4;
                     else if (colors[0]->pad_00[0] == 1)
                         prim = func_84100874(prim_buf, colors, frame);
-                    arg0[132] = prim[0];
-                    arg0[133] = prim[1];
-                    arg0[134] = prim[2];
-                    arg0[135] = prim[3];
+                    arg0->unk_84 = prim[0];
+                    arg0->unk_85 = prim[1];
+                    arg0->unk_86 = prim[2];
+                    arg0->unk_87 = prim[3];
                 }
                 if (((u8 **)colors)[2]) {
                     if (mode == 0)
                         env = ((u8 **)colors)[2] + frame * 4;
                     else if (colors[0]->pad_00[0] == 1)
                         env = func_841009D8(env_buf, colors, frame);
-                    arg0[139] = env[0];
-                    arg0[140] = env[1];
-                    arg0[141] = env[2];
-                    arg0[142] = env[3];
+                    arg0->unk_8B = env[0];
+                    arg0->unk_8C = env[1];
+                    arg0->unk_8D = env[2];
+                    arg0->unk_8E = env[3];
                 }
             }
             fade_pair = *(u8 **)(*(u8 **)(state + 20) + 12);
@@ -1029,23 +1029,23 @@ void func_84101D54(u8 *arg0) {
                 if (*(u8 **)(fade_pair + 4)) {
                     fade = *(u8 **)(fade_pair + 4);
                     start = 0;
-                    if (((Particle *)arg0)->unk_14 & 0x80000) {
+                    if (arg0->unk_14 & 0x80000) {
                         if (D_841901A4)
                             start = 1;
-                    } else if (((Particle *)arg0)->unk_14 & 1) {
+                    } else if (arg0->unk_14 & 1) {
                         if (func_841094EC()) {
-                            arg0[130]++;
-                            if (arg0[130] >= *(s16 *)(fade + 2))
+                            arg0->unk_82++;
+                            if (arg0->unk_82 >= *(s16 *)(fade + 2))
                                 start = 1;
                         }
-                    } else if (arg0[127] >= *(s16 *)(fade + 2))
+                    } else if (arg0->unk_7F >= *(s16 *)(fade + 2))
                         start = 1;
                     if (start) {
                         changed = 1;
                         if (ParticleMath_LacksBits((s32 *)(state + 4), 512) ||
                             ParticleMath_HasBits((s32 *)(state + 4), 2048))
-                            fragment27_main((u32 *)(arg0 + 20), 16);
-                        current = arg0[135];
+                            fragment27_main(&arg0->unk_14, 16);
+                        current = arg0->unk_87;
                         target = fade[0];
                         if (current < target) {
                             current += fade[1];
@@ -1056,22 +1056,22 @@ void func_84101D54(u8 *arg0) {
                             if (current < target)
                                 current = target;
                         }
-                        arg0[135] = current;
-                        if (ParticleMath_HasBits((s32 *)(state + 4), 0x40000000) && fade[0] == arg0[135])
+                        arg0->unk_87 = current;
+                        if (ParticleMath_HasBits((s32 *)(state + 4), 0x40000000) && fade[0] == ((u8 *) arg0)[135])
                             func_84100094(arg0);
                         if (ParticleMath_HasBits((s32 *)(state + 4), 4096)) {
-                            fragment27_main((u32 *)(arg0 + 20), 32);
-                            arg0[142] = arg0[135];
+                            fragment27_main(&arg0->unk_14, 32);
+                            arg0->unk_8E = arg0->unk_87;
                         }
                     }
                 }
                 if (**(u8 ***)(*(u8 **)(state + 20) + 12) && !changed) {
                     fade_out = **(u8 ***)(*(u8 **)(state + 20) + 12);
-                    if (arg0[127] >= fade_out[3]) {
+                    if (arg0->unk_7F >= fade_out[3]) {
                         if (ParticleMath_LacksBits((s32 *)(state + 4), 512) ||
                             ParticleMath_HasBits((s32 *)(state + 4), 2048))
-                            fragment27_main((u32 *)(arg0 + 20), 16);
-                        current = arg0[135];
+                            fragment27_main(&arg0->unk_14, 16);
+                        current = arg0->unk_87;
                         target = fade_out[1];
                         if (current < target) {
                             current += fade_out[2];
@@ -1082,10 +1082,10 @@ void func_84101D54(u8 *arg0) {
                             if (current < target)
                                 current = target;
                         }
-                        arg0[135] = current;
+                        arg0->unk_87 = current;
                         if (ParticleMath_HasBits((s32 *)(state + 4), 4096)) {
-                            fragment27_main((u32 *)(arg0 + 20), 32);
-                            arg0[142] = arg0[135];
+                            fragment27_main(&arg0->unk_14, 32);
+                            arg0->unk_8E = arg0->unk_87;
                         }
                     }
                 }
@@ -1167,16 +1167,16 @@ void func_841027B4(u8 *arg0) {
 
 extern s32 ParticleMath_LacksBits(void *arg0, s32 arg1);
 extern s32 ParticleMath_HasBits(void *arg0, s32 arg1);
-void func_8410291C(u8 *arg0) {
-    u8 *state = ((Particle *)arg0)->unk_10;
-    if (((Particle *)arg0)->unk_0C == NULL) return;
+void func_8410291C(Particle *arg0) {
+    u8 *state = arg0->unk_10;
+    if (arg0->unk_0C == NULL) return;
     if (state == NULL) return;
-    if (*(u8 **)(((Particle *)arg0)->unk_0C + 0x44) == NULL) return;
-    if ((*(s16 *)*(u8 **)(((Particle *)arg0)->unk_0C + 0x44) & 2) == 0) return;
+    if (*(u8 **)(arg0->unk_0C + 0x44) == NULL) return;
+    if ((*(s16 *)*(u8 **)(arg0->unk_0C + 0x44) & 2) == 0) return;
     if (ParticleMath_LacksBits(state + 4, 0x2000) == 0) return;
     if (ParticleMath_HasBits(state + 4, 0x4000) != 0) {
-        if (*(u8 **)(((Particle *)arg0)->unk_0C + 0x48) == NULL) func_84100094(arg0);
-    } else if (ModelAnim_IsFinished(((Particle *)arg0)->unk_0C) != 0) func_84100094(arg0);
+        if (*(u8 **)(arg0->unk_0C + 0x48) == NULL) func_84100094(arg0);
+    } else if (ModelAnim_IsFinished(arg0->unk_0C) != 0) func_84100094(arg0);
 }
 
 // Updates each active record (nonzero byte 0x98) of the 300 156-byte records at
@@ -1241,28 +1241,28 @@ extern void func_84104668(void *, S1_Vec3f, f32, s16);
 // Passes the record's position (0x20), rotation (0x6A) and scale (0x18) to the
 // handler for type, all defined in fragment79_372DE0.
 //@src/fragments/79/fragment79_372DE0.c
-void func_84102B3C(u8 *record, void *matrix, s32 type) {
+void func_84102B3C(Particle *record, void *matrix, s32 type) {
     switch (type) {
         case 0:
-            func_841043AC(((Particle *)record)->unk_20, ((Particle *)record)->unk_6A, ((Particle *)record)->unk_18);
+            func_841043AC(record->unk_20, record->unk_6A, record->unk_18);
             break;
         case 1:
-            func_84104528(matrix, ((Particle *)record)->unk_20, ((Particle *)record)->unk_18);
+            func_84104528(matrix, record->unk_20, record->unk_18);
             break;
         case 2:
-            func_84104428(((Particle *)record)->unk_20, ((Particle *)record)->unk_6A, ((Particle *)record)->unk_18);
+            func_84104428(record->unk_20, record->unk_6A, record->unk_18);
             break;
         case 3:
-            func_84104668(matrix, ((Particle *)record)->unk_20, ((Particle *)record)->unk_18, ((Particle *)record)->unk_6A.z);
+            func_84104668(matrix, record->unk_20, record->unk_18, record->unk_6A.z);
             break;
         case 4:
-            func_84104590(matrix, ((Particle *)record)->unk_20, ((Particle *)record)->unk_18, ((Particle *)record)->unk_6A.z);
+            func_84104590(matrix, record->unk_20, record->unk_18, record->unk_6A.z);
             break;
         case 5:
-            func_841039AC(((Particle *)record)->unk_20.x, ((Particle *)record)->unk_20.y, ((Particle *)record)->unk_6A.z, ((Particle *)record)->unk_18);
+            func_841039AC(record->unk_20.x, record->unk_20.y, record->unk_6A.z, record->unk_18);
             break;
         case 6:
-            func_841039F4(((Particle *)record)->unk_20.x, ((Particle *)record)->unk_20.y, ((Particle *)record)->unk_6A.z, ((Particle *)record)->unk_18);
+            func_841039F4(record->unk_20.x, record->unk_20.y, record->unk_6A.z, record->unk_18);
             break;
     }
 }
@@ -1289,7 +1289,7 @@ Gfx *func_84102D38(Gfx *arg0, Gfx **arg1) {
 }
 
 /* mkdraft:func_84102E84 begin */
-void func_84102E84(u16 arg0, u8 *arg1) {
+void func_84102E84(u16 arg0, Particle *arg1) {
     u16 flags = arg0;
 
     switch (flags & 0x3F) {
@@ -1349,7 +1349,7 @@ void func_84102E84(u16 arg0, u8 *arg1) {
 }
 /* mkdraft:func_84102E84 end */
 
-void func_841031F4(u8 *record, void *arg1, s32 matrix) {
+void func_841031F4(Particle *record, void *arg1, s32 matrix) {
     s16 *id;
     u8 *entry;
     u8 *model;
@@ -1374,7 +1374,7 @@ void func_841031F4(u8 *record, void *arg1, s32 matrix) {
     }
 }
 
-void func_841032F0(u8 *record, s32 matrix) {
+void func_841032F0(Particle *record, s32 matrix) {
     s32 count_offset = 6;
     s32 dl_offset = 8;
     u8 *model;
@@ -1390,9 +1390,9 @@ void func_841032F0(u8 *record, s32 matrix) {
     gSPDisplayList(D_800D0510++, *(u32 *)(model + dl_offset));
 }
 
-extern void func_841031F4(u8 *, void *, s32);
-extern s32 func_84100054(u8 *arg0, s32 arg1);
-extern s32 func_84100074(u8 *arg0, s32 arg1);
+extern void func_841031F4(Particle *, void *, s32);
+extern s32 func_84100054(Particle *arg0, s32 arg1);
+extern s32 func_84100074(Particle *arg0, s32 arg1);
 void func_84103394(s32 arg0) {
     s32 i;
     s32 result;

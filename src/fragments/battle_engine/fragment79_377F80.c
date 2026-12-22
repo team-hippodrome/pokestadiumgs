@@ -10,8 +10,8 @@
 // whose byte at 0x618 holds the move ID.
 //@src/fragments/battle_engine/fragment79_380A00.c
 void func_841086F0(arg0, arg1, arg2) s32 arg0;
-u8 *arg1;
-u8 *arg2;
+ActivePokemon *arg1;
+ActivePokemon *arg2;
 {
     D_84190180 = arg0;
     D_84190184 = 1;
@@ -48,7 +48,7 @@ void func_8410878C(s32 arg0, s32 arg1, s32 arg2) {
 }
 void func_841089D8(s32 arg0);
 void func_841087B8(s32 arg0, s32 arg1, s32 arg2) {
-    if ((*(u8 *)((u8 *)(D_84193DD0) + (9)) & 7) == 1) {
+    if ((D_84193DD0->animFlags & 7) == 1) {
         switch (arg0) { /* irregular */
         case GROWL:
             func_8410874C(arg0, arg1, arg2);
@@ -153,7 +153,7 @@ void func_84108A10(s32 arg0) {
 /* mkdraft:func_84108AF8 begin */
 extern s32 func_8411E1F8(s32);
 
-void func_84108AF8(u8 *arg0) {
+void func_84108AF8(ActivePokemon *arg0) {
     s32 index;
     u8 *entry;
     u8 *child;
@@ -162,7 +162,7 @@ void func_84108AF8(u8 *arg0) {
 
     entry = D_8418C950;
     for (index = 0; index < PARTICLE_COUNT; index++, entry += sizeof(Particle)) {
-        if ((*(s8 *)(entry + 152) != 0) && (func_84100054(entry, 0x10000) != 0) && (*(u8 **)(entry + 8) == arg0)) {
+        if ((*(s8 *)(entry + 152) != 0) && (func_84100054(entry, 0x10000) != 0) && (*(u8 **)(entry + 8) == (u8 *) arg0)) {
             result = 0;
             // Both locals read entry+0x10. IDO folds the second read into a copy of
             // the first, which keeps the pointer live in a second callee-saved
@@ -172,19 +172,19 @@ void func_84108AF8(u8 *arg0) {
             child = *(u8 **)(entry + 16);
             // D_84193DD0 + 16 is an array of 16-byte species records; element 0 is
             // the flag word tested here.
-            if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_00 & 7) != 0) &&
+            if (((D_84193DD0->sides[func_8411E1F8((s32)arg0)].status & 7) != 0) &&
                 (child != NULL) && (*(u8 **)(child + 20) != NULL)) {
                 // Species 18 in the 7-mask case.
                 if (*(s16 *)(*(u8 **)(child + 20)) == 18) {
                     result = 1;
                 }
             }
-            if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_00 == 0x20) &&
+            if (((D_84193DD0->sides[func_8411E1F8((s32)arg0)].status == 0x20) &&
                  (object != NULL) && (*(u8 **)(object + 20) != NULL)) &&
                 (*(s16 *)(*(u8 **)(object + 20)) == 317)) {
                 result = 1;
             }
-            if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_02 & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) &&
+            if (((D_84193DD0->sides[func_8411E1F8((s32)arg0)].flags & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) &&
                 (object != NULL) && (*(u8 **)(object + 20) != NULL)) {
                 // Species 211 in the 4-mask case.
                 if (*(s16 *)(*(u8 **)(object + 20)) == 211) {
@@ -252,7 +252,7 @@ void func_84108CE8(s32 arg0) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK func_84100020(u8 *, M2C_UNK); /* extern */
+M2C_UNK func_84100020(Particle *, M2C_UNK); /* extern */
 
 void func_84108E00(s32 arg0, s32 arg1) {
     s16 *temp_v1;
@@ -480,12 +480,12 @@ void func_84109460(s32 arg0) {
 }
 extern u32 D_84190090;
 u32 func_841094A4(void) { return D_84190090; }
-extern u8 *D_84190198;
+extern ActivePokemon *D_84190198;
 s32 BattleAnim_GetSecondaryOwnerSpecies(void) { return func_8411EF5C(D_84190198); }
 void func_841094D4(u32 arg0) { D_841901B0 = arg0; }
 u32 func_841094E0(void) { return D_841901B0; }
 u32 func_841094EC(void) { return D_841901B8; }
-extern u32 func_8411EE54(u8 *arg0);
+extern u32 func_8411EE54(ActivePokemon *arg0);
 f32 func_841094F8(void) {
     f32 var_ft1;
     u32 temp_v0;
@@ -510,7 +510,7 @@ f32 func_84109590(void) {
     var_ft1 = (f32)temp_v0;
     return var_ft1 * D_84188E28;
 }
-extern u32 func_8411E358(s32 arg0, s32 arg1);
+extern u32 func_8411E358(ActivePokemon *arg0, s32 arg1);
 f32 func_841095DC(void) {
     f32 var_ft1;
     u32 temp_v0;
@@ -521,21 +521,21 @@ f32 func_841095DC(void) {
 }
 
 extern Vec3f *ParticleMath_RotateVec3fY(Vec3f *, Vec3f, Vec3s);
-void func_84109630(u8 *arg0, Vec3f *pos) {
+void func_84109630(ActivePokemon *arg0, Vec3f *pos) {
     Vec3f offset;
     Vec3f rotated;
 
     offset.x = (s8)func_8411EE5C(arg0);
     offset.y = (s8)func_8411EE64(arg0);
     offset.z = (s8)func_8411EE6C(arg0);
-    ParticleMath_RotateVec3fY(&rotated, offset, *(Vec3s *)(arg0 + 0x1E));
+    ParticleMath_RotateVec3fY(&rotated, offset, *(Vec3s *)((u8 *) &arg0->displayObject.unk_01E));
     pos->x += rotated.x;
     pos->y += rotated.y;
     pos->z += rotated.z;
 }
 s32 GeoRender_FindAnchorPosition(s32, s16, s32);
-s32 func_8411E21C(u8 *arg0);
-extern void func_8411DCCC(s32, s32);
+s32 func_8411E21C(ActivePokemon *arg0);
+extern void func_8411DCCC(ActivePokemon *, s32);
 void func_8410971C(s32 arg0) {
     if (GeoRender_FindAnchorPosition(D_84190194, func_8411E21C((u8 *)D_84190194), arg0) == 0) {
         func_8411DCCC(D_84190194, arg0);
@@ -575,12 +575,12 @@ extern s32 func_8411E1F8(s32);
 
 void func_841098FC(Vec3f *arg0) {
     if (func_8003C9B8(D_8419019C, func_8411E22C(D_8419019C), arg0) == 0) {
-        arg0->x = *(f32 *)(D_8419019C + 0x24);
-        arg0->z = *(f32 *)(D_8419019C + 0x2C);
+        arg0->x = D_8419019C->displayObject.unk_024.x;
+        arg0->z = D_8419019C->displayObject.unk_024.z;
     }
-    arg0->y = *(f32 *)(D_8419019C + 0x28) + func_8411E1BC(D_8419019C);
+    arg0->y = D_8419019C->displayObject.unk_024.y + func_8411E1BC(D_8419019C);
     func_84109630(D_8419019C, arg0);
-    if (((u16(*)[8])D_84193DD0)[func_8411E1F8(D_8419019C)][9] & 4) {
+    if (D_84193DD0->sides[func_8411E1F8(D_8419019C)].flags & 4) {
         arg0->z = 0.0f;
         if (arg0->y >= 30.0f) {
             arg0->y = 30.0f;
@@ -594,17 +594,17 @@ void func_841098FC(Vec3f *arg0) {
 }
 /* mkdraft:func_841098FC end */
 
-extern s32 func_8411E46C(u8 *, s32);
-extern s32 func_8411E580(u8 *, s32);
-extern s32 func_8411ED40(u8 *, s32);
-void func_84109A18(u8 *arg0, Vec3f *pos) {
+extern s32 func_8411E46C(ActivePokemon *, s32);
+extern s32 func_8411E580(ActivePokemon *, s32);
+extern s32 func_8411ED40(ActivePokemon *, s32);
+void func_84109A18(ActivePokemon *arg0, Vec3f *pos) {
     Vec3f offset;
     Vec3f rotated;
 
     offset.x = (s8)func_8411E46C(arg0, D_8419018C);
     offset.y = (s8)func_8411E580(arg0, D_8419018C);
     offset.z = (s8)func_8411ED40(arg0, D_8419018C);
-    ParticleMath_RotateVec3fY(&rotated, offset, *(Vec3s *)(arg0 + 0x1E));
+    ParticleMath_RotateVec3fY(&rotated, offset, *(Vec3s *)((u8 *) &arg0->displayObject.unk_01E));
     pos->x += rotated.x;
     pos->y += rotated.y;
     pos->z += rotated.z;

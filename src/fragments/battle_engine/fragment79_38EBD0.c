@@ -28,12 +28,12 @@ void func_8411F340(u8 *arg0, void *arg1) {
 /* mkdraft:func_8411F340 end */
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-void func_8411F400(s32 arg0, u8 *arg1) {
+void func_8411F400(s32 arg0, ActivePokemon *arg1) {
     u8 *node;
     s32 animation;
     s32 index;
 
-    if ((s32)arg1 == (s32)D_84191208) {
+    if (arg1 == D_84191208) {
         node = D_84193F88;
         animation = 1;
     } else {
@@ -41,21 +41,21 @@ void func_8411F400(s32 arg0, u8 *arg1) {
         animation = 2;
     }
     ModelRenderer_ClearDisplayObject(node);
-    Model_InitDisplayObject(node, animation, ((ActivePokemon *)arg1)->unk_658,
-                  **(void ***)(*(u8 **)(*(u8 **)(arg1 + 0x5C0) + 0x38) + 8));
+    Model_InitDisplayObject(node, animation, arg1->unk_658,
+                  **(void ***)(*(u8 **)(*(u8 **)((u8 *) &arg1->unk_5C0) + 0x38) + 8));
     index = func_8411E1F8(arg1);
-    func_8003F9AC(node, ((ActivePokemon *)arg1)->displayObject.modelId, ((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04);
-    func_8003F2C4(*(void **)(arg1 + 0x5C0), node, 0);
-    ModelAnim_SetFrame(node, *(s16 *)(*(u8 **)(arg1 + 0x668) + 0x10));
+    func_8003F9AC(node, arg1->displayObject.modelId, D_84193DD0->sides[index].dvs);
+    func_8003F2C4(*(void **)((u8 *) &arg1->unk_5C0), node, 0);
+    ModelAnim_SetFrame(node, *(s16 *)(*(u8 **)((u8 *) &arg1->unk_668) + 0x10));
     node[2] &= ~0x40;
     Vec3f_SetComponentsDuplicate((f32 *)(node + 0x24), 0.0f, 0.0f, 0.0f);
 }
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void Camera_ComputeEyeFromAngles(void *, void *, s32, s32, s32);
-void func_8411F4F4(u8 *arg0, u8 *arg1) {
-    Vec3f_SetComponentsDuplicate((f32 *)(arg0 + 0xB4), *(f32 *)(*(u8 **)(arg1 + 0x668) + 8), *(f32 *)(*(u8 **)(arg1 + 0x668) + 0xC), 0.0f);
-    Camera_ComputeEyeFromAngles(arg0 + 0xB4, arg0 + 0xA8, *(s32 *)(*(u8 **)(arg1 + 0x668) + 4), *(s16 *)(*(u8 **)(arg1 + 0x668) + 0), *(s16 *)(*(u8 **)(arg1 + 0x668) + 2));
+void func_8411F4F4(u8 *arg0, ActivePokemon *arg1) {
+    Vec3f_SetComponentsDuplicate((f32 *)(arg0 + 0xB4), *(f32 *)(*(u8 **)((u8 *) &arg1->unk_668) + 8), *(f32 *)(*(u8 **)((u8 *) &arg1->unk_668) + 0xC), 0.0f);
+    Camera_ComputeEyeFromAngles(arg0 + 0xB4, arg0 + 0xA8, *(s32 *)(*(u8 **)((u8 *) &arg1->unk_668) + 4), *(s16 *)(*(u8 **)((u8 *) &arg1->unk_668) + 0), *(s16 *)(*(u8 **)((u8 *) &arg1->unk_668) + 2));
 }
 
 void func_8411F558(u8 *arg0, s32 arg1) {
@@ -72,11 +72,11 @@ void func_8411F598(void) {
 }
 
 void func_8411F5F4(s32 arg0, s32 arg1) {
-    *(s32 *)(D_84193F88 + 0x168) = arg0;
+    *(s32 *)((u8 *) &D_84193F88->camera) = arg0;
     ModelRenderer_AttachDisplayObject(D_84193F88);
     func_8411F400(arg0, D_84191208);
     func_8411F4F4(arg0, D_84191208);
-    *(s32 *)(D_84193F8C + 0x168) = arg1;
+    *(s32 *)((u8 *) &D_84193F8C->camera) = arg1;
     ModelRenderer_AttachDisplayObject(D_84193F8C);
     func_8411F400(arg1, D_8419120C);
     func_8411F4F4(arg1, D_8419120C);

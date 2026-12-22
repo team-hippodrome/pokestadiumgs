@@ -9,7 +9,7 @@ void func_8410A600(void) {
 }
 
 extern void func_8411DBF4(s32);
-extern void func_84111868(s32, u8 *, u8 *);
+extern void func_84111868(s32, S1_unk_D_86002F34_00C *, u8 *);
 extern void func_8411F694(s32, u8 *, u8 *);
 // Defined void in fragment79_38EBD0.c; retail callers here treat it as returning int
 // (as if implicitly declared), which keeps the D_84190420 loads in place.
@@ -29,12 +29,12 @@ void func_8410A608(void) {
 
 void func_8410A6A4(void) {
 
-    D_84193FA4 = func_841242B0(D_80087200, D_84193FA0 + 0x86, D_84193FA0 + 0x88);
-    if (((u16 *)D_80087200)[4] & 0x1000) {
+    D_84193FA4 = func_841242B0(D_80087200, (u8 *) &D_84193FA0->unk_86, (u8 *) &D_84193FA0->unk_88);
+    if (D_80087200->buttonsPressed & 0x1000) {
         D_84190410 = ~D_84190410 + 2;
     }
     if (D_84190410 != 0) {
-        if ((((u16 *)D_80087200)[3] & 0x4000) && D_84193FA4 != 0) {
+        if ((D_80087200->buttonsHeld & 0x4000) && D_84193FA4 != 0) {
             D_84190411 = 1;
         } else {
             D_84190411 = 0;
@@ -80,10 +80,10 @@ void func_8410A884(void) {
         func_8003C6B8(D_84190210);
     }
     if (D_841910E1 & 0x10) {
-        if (((BattleCameraController *)D_841911E4)->unk_9C != 0) {
-            Ui_DrawGradientQuad(0, ((BattleCameraController *)D_841911E4)->unk_9C - 1, 320, 2, &D_84183870, &D_84183874);
+        if (D_841911E4->unk_9C != 0) {
+            Ui_DrawGradientQuad(0, D_841911E4->unk_9C - 1, 320, 2, &D_84183870, &D_84183874);
         } else {
-            Ui_DrawGradientQuad(((BattleCameraController *)D_841911E4)->unk_9A - 1, 0, 2, 240, &D_84183870, &D_84183874);
+            Ui_DrawGradientQuad(D_841911E4->unk_9A - 1, 0, 2, 240, &D_84183870, &D_84183874);
         }
     }
 }
@@ -125,7 +125,7 @@ void SceneLoader_WaitModelLoad(s32);
 void func_8410A524(s32, s32, s32);
 void func_8410A5BC(s32, s32, s32);
 s32 func_8410580C(s32, u8 *, s32);
-void func_84111868(s32, u8 *, u8 *);
+void func_84111868(s32, S1_unk_D_86002F34_00C *, u8 *);
 void func_8411DBF4(s32);
 void func_8411F694(s32, u8 *, u8 *);
 s32 main_pool_alloc(s32, s32);
@@ -178,7 +178,7 @@ void func_8410AA18(void *arg0, s32 arg1, s32 arg2) {
     D_8419051C = func_80041C98(2);
     D_84190518 = func_80041D84(0xFC);
     D_84191208->unk_5BC = 0;
-    func_80041FA0(D_84190518, 0xFC, *(Func80041FA0State *)(((u8 *)D_84191208) + 0x5BC));
+    func_80041FA0(D_84190518, 0xFC, *(Func80041FA0State *)((u8 *) &D_84191208->unk_5BC));
     SceneLoader_WaitModelLoad(D_84190518);
     D_841910DC = BinArchive_Open(RomTable_GetArchiveAddress(0), 0, 1, 1);
     D_84193DD0 = (u8 *)arg2;
@@ -186,8 +186,8 @@ void func_8410AA18(void *arg0, s32 arg1, s32 arg2) {
     func_84111868(3, D_84190428, D_841910E0);
     func_8411F694(3, D_84190230, D_84190320);
     func_8410580C(3, D_84190428, 0);
-    *(s16 *)(D_84193FA0 + 0x82) = 0;
-    *(s16 *)(D_84193FA0 + 0x80) = 0;
+    D_84193FA0->unk_82 = 0;
+    D_84193FA0->unk_80 = 0;
 }
 /* mkdraft:func_8410AA18 end */
 

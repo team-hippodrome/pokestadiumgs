@@ -111,7 +111,7 @@ extern Vec3f *ParticleMath_RotateVec3fY(Vec3f *, Vec3f, Vec3s);
 void func_84105F10(Vec3f *pos, Vec3f velocity, f32 scale) {
     Vec3f rotated;
 
-    ParticleMath_RotateVec3fY(&rotated, velocity, *(Vec3s *)((u8 *)D_84190194 + 0x1E));
+    ParticleMath_RotateVec3fY(&rotated, velocity, *(Vec3s *)((u8 *) &D_84190194->displayObject.unk_01E));
     pos->x += rotated.x * scale;
     pos->y += rotated.y * scale;
     pos->z += rotated.z * scale;
@@ -125,7 +125,7 @@ extern s32 ParticleMath_RandomRange(s32 arg0);
 // three axes (D_80087E50 holds sine, D_80088E50 cosine of angle >> 4), while
 // mode 5 uses the x angle only.
 
-void func_84105FC8(f32 *arg0, s16 arg1, ParticleEulerRange range, u8 *arg4) {
+void func_84105FC8(f32 *arg0, s16 arg1, ParticleEulerRange range, Particle *arg4) {
     f32 temp;
 
     if (arg1 == 0) {
@@ -142,34 +142,34 @@ void func_84105FC8(f32 *arg0, s16 arg1, ParticleEulerRange range, u8 *arg4) {
     }
     if (arg1 == 2) {
         temp = (f32)(u32)(ParticleMath_RandomRange(range.x) + range.y);
-        arg0[0] = (D_80087E50[*(u16 *)(arg4 + 0x6A) >> 4] * D_80088E50[*(u16 *)(arg4 + 0x6C) >> 4] *
-                       D_80087E50[*(u16 *)(arg4 + 0x6E) >> 4] +
-                   D_80088E50[*(u16 *)(arg4 + 0x6A) >> 4] * D_80087E50[*(u16 *)(arg4 + 0x6C) >> 4]) *
+        arg0[0] = (D_80087E50[(u16) arg4->unk_6A.x >> 4] * D_80088E50[(u16) arg4->unk_6A.y >> 4] *
+                       D_80087E50[(u16) arg4->unk_6A.z >> 4] +
+                   D_80088E50[(u16) arg4->unk_6A.x >> 4] * D_80087E50[(u16) arg4->unk_6A.y >> 4]) *
                   temp;
-        arg0[1] = (-temp * D_80087E50[*(u16 *)(arg4 + 0x6A) >> 4]) * D_80088E50[*(u16 *)(arg4 + 0x6E) >> 4];
-        arg0[2] = (D_80088E50[*(u16 *)(arg4 + 0x6A) >> 4] * D_80088E50[*(u16 *)(arg4 + 0x6C) >> 4] -
-                   (D_80087E50[*(u16 *)(arg4 + 0x6A) >> 4] * D_80087E50[*(u16 *)(arg4 + 0x6C) >> 4]) *
-                       D_80087E50[*(u16 *)(arg4 + 0x6E) >> 4]) *
+        arg0[1] = (-temp * D_80087E50[(u16) arg4->unk_6A.x >> 4]) * D_80088E50[(u16) arg4->unk_6A.z >> 4];
+        arg0[2] = (D_80088E50[(u16) arg4->unk_6A.x >> 4] * D_80088E50[(u16) arg4->unk_6A.y >> 4] -
+                   (D_80087E50[(u16) arg4->unk_6A.x >> 4] * D_80087E50[(u16) arg4->unk_6A.y >> 4]) *
+                       D_80087E50[(u16) arg4->unk_6A.z >> 4]) *
                   temp;
         return;
     }
     if (arg1 == 3) {
         temp = (f32)(u32)(ParticleMath_RandomRange(range.x) + range.y);
-        arg0[0] = (D_80087E50[*(u16 *)(arg4 + 0x6A) >> 4] * D_80088E50[*(u16 *)(arg4 + 0x6C) >> 4] *
-                       D_80087E50[*(u16 *)(arg4 + 0x6E) >> 4] +
-                   D_80088E50[*(u16 *)(arg4 + 0x6A) >> 4] * D_80087E50[*(u16 *)(arg4 + 0x6C) >> 4]) *
+        arg0[0] = (D_80087E50[(u16) arg4->unk_6A.x >> 4] * D_80088E50[(u16) arg4->unk_6A.y >> 4] *
+                       D_80087E50[(u16) arg4->unk_6A.z >> 4] +
+                   D_80088E50[(u16) arg4->unk_6A.x >> 4] * D_80087E50[(u16) arg4->unk_6A.y >> 4]) *
                   temp;
-        arg0[1] = (-temp * D_80087E50[*(u16 *)(arg4 + 0x6A) >> 4]) * D_80088E50[*(u16 *)(arg4 + 0x6E) >> 4];
-        arg0[2] = (D_80088E50[*(u16 *)(arg4 + 0x6A) >> 4] * D_80088E50[*(u16 *)(arg4 + 0x6C) >> 4] -
-                   (D_80087E50[*(u16 *)(arg4 + 0x6A) >> 4] * D_80087E50[*(u16 *)(arg4 + 0x6C) >> 4]) *
-                       D_80087E50[*(u16 *)(arg4 + 0x6E) >> 4]) *
+        arg0[1] = (-temp * D_80087E50[(u16) arg4->unk_6A.x >> 4]) * D_80088E50[(u16) arg4->unk_6A.z >> 4];
+        arg0[2] = (D_80088E50[(u16) arg4->unk_6A.x >> 4] * D_80088E50[(u16) arg4->unk_6A.y >> 4] -
+                   (D_80087E50[(u16) arg4->unk_6A.x >> 4] * D_80087E50[(u16) arg4->unk_6A.y >> 4]) *
+                       D_80087E50[(u16) arg4->unk_6A.z >> 4]) *
                   temp;
         return;
     }
     if (arg1 == 5) {
         temp = (f32)(u32)(ParticleMath_RandomRange(range.x) + range.y);
-        arg0[0] = D_80087E50[*(u16 *)(arg4 + 0x6A) >> 4] * temp;
-        arg0[1] = D_80088E50[*(u16 *)(arg4 + 0x6A) >> 4] * temp;
+        arg0[0] = D_80087E50[(u16) arg4->unk_6A.x >> 4] * temp;
+        arg0[1] = D_80088E50[(u16) arg4->unk_6A.x >> 4] * temp;
         arg0[2] = 0.0f;
     }
 }
@@ -243,7 +243,7 @@ void func_841065E0(void *arg0, void *arg1, void *arg2, s16 arg3, f32 arg4) {
     }
 }
 
-void func_8410668C(u8 *arg0) {
+void func_8410668C(Particle *arg0) {
     u8 *record;
     u8 *found;
     s32 i;
@@ -270,15 +270,15 @@ void func_8410668C(u8 *arg0) {
     } while (i != PARTICLE_COUNT);
 
     if (found != NULL) {
-        ((Particle *)arg0)->unk_2C.x += *(f32 *)(found + 0x20);
-        ((Particle *)arg0)->unk_2C.y += *(f32 *)(found + 0x24);
-        ((Particle *)arg0)->unk_2C.z += *(f32 *)(found + 0x28);
+        arg0->unk_2C.x += *(f32 *)(found + 0x20);
+        arg0->unk_2C.y += *(f32 *)(found + 0x24);
+        arg0->unk_2C.z += *(f32 *)(found + 0x28);
     }
 }
 s32 ParticleMath_LacksBits();
 extern void fragment27_main(u32 *, u32);
 
-void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3) {
+void func_8410679C(Particle *arg0, u8 *arg1, u32 arg2, f32 arg3) {
     u8 *root;
     u16 index;
     u16 scale;
@@ -297,12 +297,12 @@ void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3) {
     if (*(u8 **)(*(u8 **)(root + 0xC) + 4) != NULL) {
         index = *(u16 *)(*(u8 **)(root + 0xC)) & 0xF;
         scale = func_84106540(arg1, root, index, arg2);
-        *(u8 *)(arg0 + 0x7D) = scale;
+        arg0->unk_7D = scale;
         do {
         } while (0);
         c0 += (u8)scale * 8;
-        *(s8 *)(arg0 + 0x80) = *(s16 *)(c0 + 6);
-        *(f32 *)(arg0 + 0x1C) = (f32)(*(s16 *)c0) * 0.001f;
+        *(s8 *)(&arg0->unk_80) = *(s16 *)(c0 + 6);
+        arg0->unk_1C = (f32)(*(s16 *)c0) * 0.001f;
     }
 
     c1 = *(u8 **)(*(u8 **)(root + 0xC) + 8);
@@ -310,14 +310,14 @@ void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3) {
         index = (*(u16 *)(*(u8 **)(root + 0xC)) >> 4) & 0xF;
         scale = func_84106540(arg1, root, index, arg2);
         if ((index == 4) || (index == 5)) {
-            *(s16 *)(arg0 + 0x6A) += *(s16 *)c1 * scale;
-            *(s16 *)(arg0 + 0x6C) += *(s16 *)(c1 + 2) * scale;
-            *(s16 *)(arg0 + 0x6E) += *(s16 *)(c1 + 4) * scale;
+            arg0->unk_6A.x += *(s16 *)c1 * scale;
+            arg0->unk_6A.y += *(s16 *)(c1 + 2) * scale;
+            arg0->unk_6A.z += *(s16 *)(c1 + 4) * scale;
         } else {
             c1 += scale * 6;
-            *(s16 *)(arg0 + 0x6A) += *(s16 *)c1;
-            *(s16 *)(arg0 + 0x6C) += *(s16 *)(c1 + 2);
-            *(s16 *)(arg0 + 0x6E) += *(s16 *)(c1 + 4);
+            arg0->unk_6A.x += *(s16 *)c1;
+            arg0->unk_6A.y += *(s16 *)(c1 + 2);
+            arg0->unk_6A.z += *(s16 *)(c1 + 4);
         }
     }
     c2 = *(u8 **)(*(u8 **)(root + 0xC) + 0xC);
@@ -329,10 +329,10 @@ void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3) {
                 vel.x = ((Vec3s *)c2)->x;
                 vel.y = ((Vec3s *)c2)->y;
                 vel.z = ((Vec3s *)c2)->z;
-                func_84105F10((Vec3f *)(arg0 + 0x2C), vel, arg3);
+                func_84105F10(&arg0->unk_2C, vel, arg3);
             } else {
-                *(f32 *)(arg0 + 0x2C) += (f32)((Vec3s *)c2)->x;
-                *(f32 *)(arg0 + 0x30) += (f32)((Vec3s *)c2)->y;
+                arg0->unk_2C.x += (f32)((Vec3s *)c2)->x;
+                arg0->unk_2C.y += (f32)((Vec3s *)c2)->y;
             }
         }
     }
@@ -340,14 +340,14 @@ void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3) {
     if (*(u8 **)(*(u8 **)(root + 0xC) + 0x10) != NULL) {
         index = (*(u16 *)(*(u8 **)(root + 0xC)) >> 12) & 0xF;
         c3 += func_84106540(arg1, root, index, arg2) * 2;
-        *(u8 *)(arg0 + 0x87) = *(s16 *)c3;
+        arg0->unk_87 = *(s16 *)c3;
         if (ParticleMath_LacksBits((u32 *)(root + 4), 0x200) || ParticleMath_HasBits((u32 *)(root + 4), 0x800)) {
-            fragment27_main((u32 *)(arg0 + 0x14), 0x10);
+            fragment27_main(&arg0->unk_14, 0x10);
         }
     }
 }
-void func_84106AC4(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3) {
-    extern void func_84100020(u8 *, s32);
+void func_84106AC4(Particle *arg0, u8 *arg1, s32 arg2, f32 arg3) {
+    extern void func_84100020(Particle *, s32);
     extern s16 D_84190160[2], D_84190164;
     Vec3f velocity;
     u8 *range;
@@ -359,26 +359,26 @@ void func_84106AC4(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3) {
         func_84100020(arg0, 0x800);
         range = **(u8 ***)(arg1 + 16);
         if (*(s16 *)range == 1)
-            arg0[129] = *(s16 *)(range + 2) * arg2 + 1;
+            arg0->unk_81 = *(s16 *)(range + 2) * arg2 + 1;
         else if (*(s16 *)range == 2)
-            arg0[129] = arg2 % *(s16 *)(range + 2) + 1;
+            arg0->unk_81 = arg2 % *(s16 *)(range + 2) + 1;
         else if (*(s16 *)range == 3)
-            arg0[129] = ParticleMath_RandomRange(*(s16 *)(range + 2));
+            arg0->unk_81 = ParticleMath_RandomRange(*(s16 *)(range + 2));
         else
-            arg0[129] = *(s16 *)(range + 2);
+            arg0->unk_81 = *(s16 *)(range + 2);
     }
     {
         u8 *motion_cfg = *(u8 **)(*(u8 **)(arg1 + 16) + 4);
         if (motion_cfg != NULL) {
             u8 *jitter = *(u8 **)(motion_cfg + 4);
             if (jitter != NULL) {
-                func_841063D8((s16 *)(arg0 + 106), *(s16 *)jitter, *(RectJitterRange *)(jitter + 2), arg2);
+                func_841063D8(&arg0->unk_6A.x, *(s16 *)jitter, *(RectJitterRange *)(jitter + 2), arg2);
             }
             {
                 u8 *euler = *(u8 **)(*(u8 **)(*(u8 **)(arg1 + 16) + 4) + 8);
                 if (euler != NULL) {
                     func_84105FC8(&velocity.x, *(s16 *)euler, *(ParticleEulerRange *)(euler + 2), arg0);
-                    func_84105F10((Vec3f *)(arg0 + 44), velocity, arg3);
+                    func_84105F10(&arg0->unk_2C, velocity, arg3);
                 }
             }
         }
@@ -388,9 +388,9 @@ void func_84106AC4(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3) {
         if (lifetime != NULL) {
             if (*(s16 *)(lifetime + 8) != 0) {
                 tmp = *(s16 *)(lifetime + 8);
-                ((Particle *)arg0)->unk_62 = *(s16 *)(lifetime + 10) + ParticleMath_RandomSigned(tmp);
+                arg0->unk_62 = *(s16 *)(lifetime + 10) + ParticleMath_RandomSigned(tmp);
             } else {
-                ((Particle *)arg0)->unk_62 = 1000;
+                arg0->unk_62 = 1000;
             }
         }
     }
@@ -404,24 +404,24 @@ void func_84106AC4(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3) {
                 size_range = *(u8 **)(scale + 8);
                 if (*(s16 *)(size_range + 8) != 0) {
                     tmp = *(s16 *)(size_range + 8);
-                    ((Particle *)arg0)->unk_64 = *(s16 *)(size_range + 10) + ParticleMath_RandomSigned(tmp);
+                    arg0->unk_64 = *(s16 *)(size_range + 10) + ParticleMath_RandomSigned(tmp);
                 } else {
-                    ((Particle *)arg0)->unk_64 = 100;
+                    arg0->unk_64 = 100;
                 }
             } else {
                 if (*(u8 **)(scale + 4) != NULL) {
                     scale = *(u8 **)(scale + 4);
                     tmp = *(s16 *)scale;
                     if (tmp == 1) {
-                        ((Particle *)arg0)->unk_5C = *(s16 *)(scale + 4) * 0.01f;
+                        arg0->unk_5C = *(s16 *)(scale + 4) * 0.01f;
                         if (*(s16 *)(scale + 10) != 0) {
                             tmp = *(s16 *)(scale + 10);
-                            ((Particle *)arg0)->unk_5C += 0.01f * (f32)(u32)ParticleMath_RandomRange(tmp);
+                            arg0->unk_5C += 0.01f * (f32)(u32)ParticleMath_RandomRange(tmp);
                         }
                     } else if (tmp == 2) {
-                        ((Particle *)arg0)->unk_5C = *(s16 *)(scale + 4) * 0.01f;
+                        arg0->unk_5C = *(s16 *)(scale + 4) * 0.01f;
                         if (*(s16 *)(scale + 10) != 0) {
-                            ((Particle *)arg0)->unk_5C += (0.01f * *(s16 *)(scale + 10)) * arg2;
+                            arg0->unk_5C += (0.01f * *(s16 *)(scale + 10)) * arg2;
                         }
                     }
                 }
@@ -432,44 +432,44 @@ void func_84106AC4(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3) {
         u8 *axes;
         if (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 16) + 12) + 8) != NULL) {
             axes = *(u8 **)(*(u8 **)(*(u8 **)(arg1 + 16) + 12) + 8);
-            func_841065E0(arg0 + 68, *(void **)axes, &D_84190160[0], arg2, arg3);
-            func_841065E0(arg0 + 72, *(void **)(axes + 4), &D_84190160[1], arg2, arg3);
-            func_841065E0(arg0 + 76, *(void **)(axes + 8), &D_84190164, arg2, arg3);
+            func_841065E0((u8 *) &arg0->unk_44, *(void **)axes, &D_84190160[0], arg2, arg3);
+            func_841065E0((u8 *) &arg0->unk_44.y, *(void **)(axes + 4), &D_84190160[1], arg2, arg3);
+            func_841065E0((u8 *) &arg0->unk_44.z, *(void **)(axes + 8), &D_84190164, arg2, arg3);
         }
     }
     if (**(u8 ***)(*(u8 **)(arg1 + 16) + 12) != NULL) {
         if (*(u8 **)(**(u8 ***)(*(u8 **)(arg1 + 16) + 12) + 4) != NULL) {
             tmp = (*(u8 **)(**(u8 ***)(*(u8 **)(arg1 + 16) + 12) + 4))[2];
             if (tmp != 0) {
-                arg0[151] = (*(u8 **)(**(u8 ***)(*(u8 **)(arg1 + 16) + 12) + 4))[3] + ParticleMath_RandomSigned(tmp);
+                arg0->unk_96[1] = (*(u8 **)(**(u8 ***)(*(u8 **)(arg1 + 16) + 12) + 4))[3] + ParticleMath_RandomSigned(tmp);
             } else {
-                arg0[151] = 100;
+                arg0->unk_96[1] = 100;
             }
         }
     }
 }
 extern void fragment27_main(u32 *, u32);
 
-void func_84106F34(u8 *arg0, u8 *arg1) {
+void func_84106F34(Particle *arg0, u8 *arg1) {
     if (*(u8 **)(arg1 + 0x14) != NULL) {
         if (*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) != NULL) {
             if (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 4) != NULL) {
-                (arg0 + 0x14)[0x70] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 4))[0];
-                (arg0 + 0x14)[0x71] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 4))[1];
-                (arg0 + 0x14)[0x72] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 4))[2];
-                (arg0 + 0x14)[0x73] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 4))[3];
-                fragment27_main((u32 *)(arg0 + 0x14), 4);
+                arg0->unk_84 = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 4))[0];
+                arg0->unk_85 = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 4))[1];
+                arg0->unk_86 = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 4))[2];
+                arg0->unk_87 = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 4))[3];
+                fragment27_main(&arg0->unk_14, 4);
                 if (ParticleMath_LacksBits((u32 *)(arg1 + 4), 0x200) ||
                     ParticleMath_HasBits((s32 *)(arg1 + 4), 0x800)) {
-                    fragment27_main((u32 *)(arg0 + 0x14), 0x10);
+                    fragment27_main(&arg0->unk_14, 0x10);
                 }
             }
             if (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 8) != NULL) {
-                arg0[0x8B] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 8))[0];
-                arg0[0x8C] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 8))[1];
-                arg0[0x8D] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 8))[2];
-                arg0[0x8E] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 8))[3];
-                fragment27_main((u32 *)(arg0 + 0x14), 0x28);
+                arg0->unk_8B = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 8))[0];
+                arg0->unk_8C = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 8))[1];
+                arg0->unk_8D = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 8))[2];
+                arg0->unk_8E = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 8))[3];
+                fragment27_main(&arg0->unk_14, 0x28);
             }
         }
         if (*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC) == NULL) {
@@ -478,19 +478,19 @@ void func_84106F34(u8 *arg0, u8 *arg1) {
         if (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)) == NULL) {
             return;
         }
-        arg0[0x87] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[0];
-        arg0[0x88] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[1];
-        arg0[0x89] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[2];
-        arg0[0x8A] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[3];
+        arg0->unk_87 = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[0];
+        arg0->unk_88 = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[1];
+        arg0->unk_89 = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[2];
+        arg0->unk_8A = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[3];
         if (ParticleMath_LacksBits((u32 *)(arg1 + 4), 0x200) || ParticleMath_HasBits((s32 *)(arg1 + 4), 0x800)) {
-            fragment27_main((u32 *)(arg0 + 0x14), 0x10);
+            fragment27_main(&arg0->unk_14, 0x10);
         }
         if (ParticleMath_HasBits((s32 *)(arg1 + 4), 0x1000)) {
-            arg0[0x8E] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[0];
-            arg0[0x8F] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[1];
-            arg0[0x90] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[2];
-            arg0[0x91] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[3];
-            fragment27_main((u32 *)(arg0 + 0x14), 0x20);
+            arg0->unk_8E = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[0];
+            arg0->unk_8F = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[1];
+            arg0->unk_90 = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[2];
+            arg0->unk_91 = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[3];
+            fragment27_main(&arg0->unk_14, 0x20);
         }
     }
 }
@@ -510,9 +510,9 @@ void func_84106F34(u8 *arg0, u8 *arg1) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-void func_84100020(u8 *, s32); /* extern */
+void func_84100020(Particle *, s32); /* extern */
 
-void func_84107170(u8 *arg0, u8 *arg1) {
+void func_84107170(u8 *arg0, Particle *arg1) {
     u8 *temp_s1;
 
     temp_s1 = M2C_FIELD(arg0, u8 **, 0);
@@ -554,18 +554,18 @@ void func_84107170(u8 *arg0, u8 *arg1) {
 }
 /* mkdraft:func_841072BC begin */
 extern s32 ParticleMath_LacksBits(void *arg0, s32 arg1);
-extern void func_84100020(u8 *arg0, s32 arg1);
-extern s32 func_84104D28(u8 *arg0, u8 *arg1, s32 arg2);
-void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3);
-extern u32 func_8411E358(s32 arg0, s32 arg1);
-extern s32 func_8411E46C(s32 arg0, s32 arg1);
-extern s32 func_8411E580(s32 arg0, s32 arg1);
-extern s32 func_8411ED40(s32 arg0, s32 arg1);
-extern u32 func_8411EE54(u8 *arg0);
+extern void func_84100020(Particle *arg0, s32 arg1);
+extern s32 func_84104D28(u8 *arg0, Particle *arg1, s32 arg2);
+void func_8410679C(Particle *arg0, u8 *arg1, u32 arg2, f32 arg3);
+extern u32 func_8411E358(ActivePokemon *arg0, s32 arg1);
+extern s32 func_8411E46C(ActivePokemon *arg0, s32 arg1);
+extern s32 func_8411E580(ActivePokemon *arg0, s32 arg1);
+extern s32 func_8411ED40(ActivePokemon *arg0, s32 arg1);
+extern u32 func_8411EE54(ActivePokemon *arg0);
 
 void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
     u8 *child;
-    u8 *node;
+    Particle *node;
     Vec3f offset;
     Vec3f rotated;
     s32 index;
@@ -579,11 +579,11 @@ void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
                 break;
             }
             func_84107170(root, node);
-            node[0x7E] = mode;
+            node->unk_7E = mode;
             if (updateFlag) {
                 func_84100020(node, 2);
             }
-            ((Particle *)node)->unk_6A.y = D_84190194->displayObject.unk_01E.y;
+            node->unk_6A.y = D_84190194->displayObject.unk_01E.y;
             if (*(u32 *)(child + 4) & 0x80) {
                 scale = 1.0f;
             } else if (*(u32 *)(child + 4) & 8) {
@@ -601,14 +601,14 @@ void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
                     offset.y = (f32)(s8)func_8411E580(D_84190194, *(u16 *)(root + 0xA));
                     offset.z = (f32)(s8)func_8411ED40(D_84190194, *(u16 *)(root + 0xA));
                 }
-                ParticleMath_RotateVec3fY(&rotated, offset, *(Vec3s *)((u8 *)D_84190194 + 0x1E));
-                ((Particle *)node)->unk_2C.x += rotated.x;
-                ((Particle *)node)->unk_2C.y += rotated.y;
-                ((Particle *)node)->unk_2C.z += rotated.z;
+                ParticleMath_RotateVec3fY(&rotated, offset, *(Vec3s *)((u8 *) &D_84190194->displayObject.unk_01E));
+                node->unk_2C.x += rotated.x;
+                node->unk_2C.y += rotated.y;
+                node->unk_2C.z += rotated.z;
             }
             func_8410679C(node, root, index, scale);
             func_84106AC4(node, child, index, scale);
-            ((Particle *)node)->unk_18 = ((Particle *)node)->unk_1C * scale;
+            node->unk_18 = node->unk_1C * scale;
             func_84106F34(node, child);
             if (*(u32 *)(child + 0x14) != 0) {
                 if (*(u8 *)(root + 9) == 0) {
@@ -619,9 +619,9 @@ void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
                             func_84100350(node);
                         }
                         if (func_84100054(node, 0x800)) {
-                            *(u8 *)(((Particle *)node)->unk_0C + 1) &= ~1;
+                            *(u8 *)(node->unk_0C + 1) &= ~1;
                             if (*(s16 *)(*(u32 *)(child + 0x14) + 2) != 0) {
-                                *(u8 *)(((Particle *)node)->unk_0C + 2) &= ~0x20;
+                                *(u8 *)(node->unk_0C + 2) &= ~0x20;
                             }
                         }
                     }
@@ -641,7 +641,7 @@ void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
 
 void func_841076B8(u8 *root) {
     u8 *child;
-    u8 *node;
+    Particle *node;
     s32 index;
 
     child = *(u8 **)root;
@@ -655,81 +655,81 @@ void func_841076B8(u8 *root) {
             func_84100020(node, 0x3000);
             func_8410679C(node, root, index, 1.0f);
             func_84106AC4(node, child, index, 1.0f);
-            ((Particle *)node)->unk_44.x = 160.0f;
-            ((Particle *)node)->unk_18 = ((Particle *)node)->unk_1C;
-            ((Particle *)node)->unk_44.y = 120.0f;
-            ((Particle *)node)->unk_20.x += ((Particle *)node)->unk_2C.x + 160.0f;
-            ((Particle *)node)->unk_20.y += ((Particle *)node)->unk_2C.y + 120.0f;
+            node->unk_44.x = 160.0f;
+            node->unk_18 = node->unk_1C;
+            node->unk_44.y = 120.0f;
+            node->unk_20.x += node->unk_2C.x + 160.0f;
+            node->unk_20.y += node->unk_2C.y + 120.0f;
             func_84106F34(node, child);
         }
     }
 }
 
 s32 func_841077E8(u8 *arg0) {
-    u8 *obj;
+    Particle *obj;
 
     if (*(s32 *)arg0 != 0) {
         obj = func_84100328();
         if (obj == NULL) {
             return 0;
         }
-        obj[0x7C] = arg0[9];
-        *(s32 *)(obj + 0x10) = *(s32 *)arg0;
+        obj->unk_7C = arg0[9];
+        *(s32 *)((u8 *) &obj->unk_10) = *(s32 *)arg0;
     }
     return 0;
 }
 
 extern void fragment27_main(u32 *, u32);
 s32 func_84107838(u8 *arg0) {
-    u8 *obj;
+    Particle *obj;
 
     if (*(s32 *)(arg0 + 0) != 0) {
         obj = func_84100328();
         if (obj == NULL) {
             return -1;
         }
-        fragment27_main((u32 *)(obj + 0x14), 8);
-        fragment27_main((u32 *)(obj + 0x14), 0x20);
-        *(s32 *)(obj + 0x10) = *(s32 *)(arg0 + 0);
-        obj[0x7C] = arg0[9];
+        fragment27_main(&obj->unk_14, 8);
+        fragment27_main(&obj->unk_14, 0x20);
+        *(s32 *)((u8 *) &obj->unk_10) = *(s32 *)(arg0 + 0);
+        obj->unk_7C = arg0[9];
         func_84104F54(obj);
     }
     return 0;
 }
 
 s32 func_841078B8(u8 *arg0) {
-    u8 *obj;
+    Particle *obj;
 
     if (*(s32 *)arg0 != 0) {
         obj = func_84100328();
         if (obj == NULL) {
             return -1;
         }
-        fragment27_main((u32 *)(obj + 0x14), 0x7028);
-        *(s32 *)(obj + 0x10) = *(s32 *)arg0;
-        obj[0x7C] = arg0[9];
-        *(f32 *)(obj + 0x44) = 160.0f;
-        *(f32 *)(obj + 0x48) = 120.0f;
-        *(f32 *)(obj + 0x20) = 160.0f;
-        *(f32 *)(obj + 0x24) = 120.0f;
+        fragment27_main(&obj->unk_14, 0x7028);
+        *(s32 *)((u8 *) &obj->unk_10) = *(s32 *)arg0;
+        obj->unk_7C = arg0[9];
+        obj->unk_44.x = 160.0f;
+        obj->unk_44.y = 120.0f;
+        obj->unk_20.x = 160.0f;
+        obj->unk_20.y = 120.0f;
     }
     return 0;
 }
 
 s32 func_84107948(u8 *arg0) {
-    u8 *obj;
+    Particle *obj;
 
     if (*(s32 *)arg0 != 0) {
         obj = func_84100328();
         if (obj == NULL) {
             return 0;
         }
-        obj[0x7C] = arg0[9];
-        *(s32 *)(obj + 0x10) = *(s32 *)arg0;
+        obj->unk_7C = arg0[9];
+        *(s32 *)((u8 *) &obj->unk_10) = *(s32 *)arg0;
     }
     return 0;
 }
-extern s32 func_8411E244(u8 *arg0, s32 arg1);
+extern s32 func_8411E244(ActivePokemon *arg0, s32 arg1);
 
 // Queries an id for arg0 and dispatches it through func_841072BC. The record
 // behind arg0 selects the query: bit 0 of record+8 gates the id lookups, bit 3
@@ -787,7 +787,7 @@ s32 func_84107998(u8 *arg0) {
         i = 0;
         if (count > 0) {
             do {
-                id = *(u16 *)(((u8 *)D_84190194 + 0xA8) + i * 0x10);
+                id = D_84190194->displayObject.anchors[i].id;
                 if ((id != 0xFF) && (id != 0x64)) {
                     func_841072BC(arg0, id, 0);
                 }
