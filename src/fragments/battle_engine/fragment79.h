@@ -2447,6 +2447,20 @@ struct unk_D_84191210 {
     /* 0x13 */ u8 unk_13;
 }; // size = 0x14
 
+/* Per-side record read from ROM into D_84193E98 by func_84113014 (size = 0x20). unk_12, when not 0x200, is the
+   1-based index of the row that replaces the record. */
+typedef struct unk_D_84193E98 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ f32 unk_08;
+    /* 0x0C */ f32 unk_0C;
+    /* 0x10 */ s16 unk_10;
+    /* 0x12 */ s16 unk_12;
+    /* 0x14 */ u8 unk_14[0xC];
+} unk_D_84193E98; // size = 0x20
+extern unk_D_84193E98 D_84193E98[];
+
 /* Per-side species record read from ROM into D_84193E38 by func_84113014 (size = 0x30). */
 typedef struct unk_D_84193E38 {
     /* 0x00 */ u8 unk_00[4];
@@ -2545,7 +2559,7 @@ struct ActivePokemon {
     /* 0x661 */ u8 unk_661;
     /* 0x662 */ u8 unk_662[0x2];
     /* 0x664 */ unk_D_84193E38 *unk_664;
-    /* 0x668 */ s32 unk_668;
+    /* 0x668 */ unk_D_84193E98 *unk_668;
     /* 0x66C */ s32 unk_66C;
     /* 0x670 */ s32 unk_670;
     /* 0x674 */ s32 unk_674;

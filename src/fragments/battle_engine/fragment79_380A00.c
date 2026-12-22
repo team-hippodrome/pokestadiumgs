@@ -762,7 +762,7 @@ void func_84113004(ActivePokemon *arg0, s32 arg1) {
 }
 
 void func_8411300C(ActivePokemon *arg0, s32 arg1) {
-    arg0->unk_668 = arg1;
+    arg0->unk_668 = (unk_D_84193E98 *) arg1;
 }
 
 // Zero-valued absolute symbol in linker_scripts/us/pokegs.ld; the base built from
@@ -798,19 +798,19 @@ void func_84113014(ActivePokemon *arg0) {
         Dma_ReadRomChunks(D_84193DF8 + func_8411E1F8((s32)arg0) * 0x20, p3, p3 + size3, 0);
         Dma_ReadRomChunks(D_84193E38 + func_8411E1F8((s32)arg0) * 0x30, p1, p1 + size1, 0);
         if (arg0->unk_658 != 0xFC) {
-            Dma_ReadRomChunks(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + size2, 0);
+            Dma_ReadRomChunks((u8 *) &D_84193E98[func_8411E1F8((s32)arg0)], p2, p2 + size2, 0);
         }
     } else {
         Dma_ReadRomChunks(D_84193ED8 + func_8411E1F8((s32)arg0) * 0x50, p4, p4 + size4, 0);
         Dma_ReadRomChunks(D_84193DF8 + func_8411E1F8((s32)arg0) * 0x20, p3, p3 + size3, 0);
         Dma_ReadRomChunks(D_84193E38 + func_8411E1F8((s32)arg0) * 0x30, p1, p1 + size1, 0);
         if (arg0->unk_658 != 0xFC) {
-            Dma_ReadRomChunks(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + size2, 0);
-            *(f32 *)(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20 + 8) *= -1.0f;
-            *(s16 *)(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20 + 2) *= -1;
-            if (*(s16 *)(D_84193EAA + func_8411E1F8((s32)arg0) * 0x20) != 0x200) {
-                p2 = (u8 *)((((s32)((*(s16 *)(D_84193EAA + func_8411E1F8((s32)arg0) * 0x20) * 0x20 - 0x40) + &D_5730)) & 0xFFFFFF) + (s32)&D_49B780);
-                Dma_ReadRomChunks(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + size2, 0);
+            Dma_ReadRomChunks((u8 *) &D_84193E98[func_8411E1F8((s32)arg0)], p2, p2 + size2, 0);
+            D_84193E98[func_8411E1F8((s32)arg0)].unk_08 *= -1.0f;
+            D_84193E98[func_8411E1F8((s32)arg0)].unk_02 *= -1;
+            if (D_84193E98[func_8411E1F8((s32)arg0)].unk_12 != 0x200) {
+                p2 = (u8 *)((((s32)((D_84193E98[func_8411E1F8((s32)arg0)].unk_12 * 0x20 - 0x40) + &D_5730)) & 0xFFFFFF) + (s32)&D_49B780);
+                Dma_ReadRomChunks((u8 *) &D_84193E98[func_8411E1F8((s32)arg0)], p2, p2 + size2, 0);
             }
         }
     }
@@ -818,7 +818,7 @@ void func_84113014(ActivePokemon *arg0) {
     func_84112FFC(arg0, (s32)D_84193DF8 + func_8411E1F8((s32)arg0) * 0x20);
     func_84113004(arg0, (s32)D_84193E38 + func_8411E1F8((s32)arg0) * 0x30);
     if (arg0->unk_658 != 0xFC) {
-        func_8411300C(arg0, (s32)D_84193E98 + func_8411E1F8((s32)arg0) * 0x20);
+        func_8411300C(arg0, (s32) &D_84193E98[func_8411E1F8((s32)arg0)]);
     }
 }
 

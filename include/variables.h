@@ -2485,8 +2485,6 @@ extern u8 D_84191210[];
 extern u8 D_84193DD8[];
 extern u8 D_84193DF8[];
 extern u8 D_84193E38[];
-extern u8 D_84193E98[];
-extern u8 D_84193EAA[];
 extern u8 D_84193ED8[];
 extern f32 D_84193F90;
 extern f32 D_84193F94;
