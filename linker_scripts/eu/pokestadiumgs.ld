@@ -5620,7 +5620,6 @@ SECTIONS
         build/src/fragments/battle_engine/fragment79_393BF0.o(.rodata);
         build/asm/eu/data/3F9A10.rodata.o(.rodata);
         build/src/fragments/battle_engine/fragment79_393CA0.o(.rodata);
-        build/asm/eu/data/3FAAF0.rodata.o(.rodata);
         build/src/fragments/battle_engine/fragment79_3A4250.o(.rodata);
         build/asm/eu/data/3FADD0.rodata.o(.rodata);
         build/src/fragments/battle_engine/fragment79_3ADCA0.o(.rodata);

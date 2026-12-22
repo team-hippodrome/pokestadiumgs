@@ -295,6 +295,7 @@ build/src/fragments/trade_machine/fragment34_1C5AA0.o: CC := $(ASM_PROC) $(ASM_P
 build/src/fragments/togepi_game/fragment55_code.o: CC := $(ASM_PROC) $(ASM_PROC_FLAGS) $(CC) -- $(AS) $(ASFLAGS) --
 build/src/fragments/pichu_game/fragment54_code.o: CC := $(ASM_PROC) $(ASM_PROC_FLAGS) $(CC) -- $(AS) $(ASFLAGS) --
 build/src/fragments/debug_model_viewer/fragment69_code.o: CC := $(ASM_PROC) $(ASM_PROC_FLAGS) $(CC) -- $(AS) $(ASFLAGS) --
+build/src/fragments/battle_engine/fragment79_3A4250.o: CC := $(ASM_PROC) $(ASM_PROC_FLAGS) $(CC) -- $(AS) $(ASFLAGS) --
 
 # The JPEG entropy decoder's original lowering is reproduced by stock IDO 5.3.
 # Keep this source-specific; the rest of the game continues to use IDO 7.1.

@@ -253,8 +253,17 @@ void BattleSnapshot_SetPrevSideAppearance(u8 arg0) {
     }
     BattleSnapshot_SetSideAppearance(&sBattleSnapshotQueue.records[idx], arg0);
 }
-/* Empty 8-byte retail stub (`jr $ra; nop`) preserved per style guide. */
-void func_841352DC_padding1(void) {}
+/* Debug dump of the move being executed; the print calls are compiled out, which leaves only their format strings. */
+void func_841352DC_padding1(void) {
+    (void)"mov  idx:%d\n";
+    (void)"    waza:%d\n";
+    (void)" renzoku:%d(%d)\n";
+    (void)"  monsNo:%d,%d\n";
+    (void)"condflag:%d,%d\n";
+    (void)"powerRnd:%04X,%04X\n";
+    (void)" ctrlcol:%08x,%08x\n";
+    (void)"dcd[%d]\n";
+}
 /* Empty 8-byte retail stub (`jr $ra; nop`) preserved per style guide. */
 void func_841352DC_padding2(void) {}
 
@@ -2862,7 +2871,7 @@ void BattleParty_InitializeFallbackTeam(u8 arg0) {
         sBattleActivePartyMons[arg0]->friendship = 255;
         data = (BattleTeam *)Pokemon_GetSpeciesName(sBattleActivePartyMons[arg0]->species);
         HAL_Strcpy((s8 *)sBattleActivePartyMons[arg0]->nickname, (s8 *)data);
-        *(struct Label7 *)sBattleActivePartyMons[arg0]->otName = *(struct Label7 *)sFallbackTrainerOtName;
+        *(struct Label7 *)sBattleActivePartyMons[arg0]->otName = *(struct Label7 *)US_JP("Satoru", "さとる");
         Pokemon_RecalcStats(sBattleActivePartyMons[arg0]);
         sBattleActivePartyMons[arg0]->hp = sBattleActivePartyMons[arg0]->maxHp;
     }
@@ -3009,8 +3018,8 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
                 sBattleActiveMons[i] = &sBattleTeams[i]->activeMon;
                 sBattleTeams[i]->comActive = 0;
             }
-            *(struct BattleName *)sBattleTeams[0]->trainerName = *(struct BattleName *)sDefaultSide0TrainerName;
-            *(struct BattleName *)sBattleTeams[1]->trainerName = *(struct BattleName *)sDefaultSide1TrainerName;
+            *(struct BattleName *)sBattleTeams[0]->trainerName = *(struct BattleName *)US_JP("Pokemon", "ポケスタ");
+            *(struct BattleName *)sBattleTeams[1]->trainerName = *(struct BattleName *)US_JP("Stadium", "キンギン");
             sSideSelectionStates[0].controllerPort0 = 0;
             sSideSelectionStates[1].controllerPort0 = 1;
             sSideSelectionStates[0].controllerPort1 = 2;
