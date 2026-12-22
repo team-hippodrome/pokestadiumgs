@@ -86,7 +86,7 @@ void func_841088CC(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2) {
 
 // Second queue: animation ID arg0 for participant arg1, run by func_8410545C. Its IDs
 // are the non-move records (252 and up).
-void func_8410890C(s32 arg0, s32 arg1) {
+void func_8410890C(s32 arg0, ActivePokemon *arg1) {
     D_8419018C = arg0;
     D_84190190 = 1;
     D_84190194 = arg1;
@@ -95,11 +95,11 @@ void func_8410890C(s32 arg0, s32 arg1) {
     }
 }
 
-void func_84108940(void *arg0, s32 arg1) {
-    u8 *p = (u8 *)&D_8418C958 + arg1 * 0xC;
-    *(f32 *)((u8 *)arg0 + 0x0) = *(f32 *)(p + 0x0);
-    *(f32 *)((u8 *)arg0 + 0x4) = *(f32 *)(p + 0x4);
-    *(f32 *)((u8 *)arg0 + 0x8) = *(f32 *)(p + 0x8);
+void func_84108940(Vec3f *arg0, s32 arg1) {
+    Vec3f *p = &D_8418C958[arg1];
+    arg0->x = p->x;
+    arg0->y = p->y;
+    arg0->z = p->z;
 }
 
 void func_84108974(s32 arg0) {
@@ -109,7 +109,6 @@ void func_84108974(s32 arg0) {
         D_841901A8 = 0;
     }
 }
-extern void func_84105E3C();
 void func_841089D8(s32 arg0) {
     func_84105E3C(arg0);
     func_841003AC(arg0);
@@ -119,24 +118,24 @@ void func_841089D8(s32 arg0) {
 
 /* mkdraft:func_84108A10 begin */
 
-void func_84108A10(s32 arg0) {
+void func_84108A10(ActivePokemon *arg0) {
     s32 i;
-    u8 *record;
-    u8 *obj;
+    Particle *record;
+    S1_unk_D_86002F58_004_000 *obj;
 
     record = D_8418C950;
     for (i = 0; i < PARTICLE_COUNT; i++) {
-        if ((*(s8 *)(record + 0x98) != 0) && (func_84100054(record, 0x10000) != 0) && (arg0 == *(s32 *)(record + 8))) {
+        if ((record->inUse != 0) && (func_84100054(record, 0x10000) != 0) && (arg0 == record->unk_08)) {
             func_84100030(record, 0x10080U);
             if (func_84100054(record, 0x8000) != 0) {
                 func_84100348(record);
-                obj = *(u8 **)(record + 0xC);
+                obj = record->unk_0C;
                 if (obj != NULL) {
-                    obj[1] &= ~1;
+                    obj->unk_000.unk_01 &= ~1;
                 }
             }
         }
-        record += sizeof(Particle);
+        record++;
     }
 }
 /* mkdraft:func_84108A10 end */
@@ -145,39 +144,34 @@ void func_84108A10(s32 arg0) {
 
 void func_84108AF8(ActivePokemon *arg0) {
     s32 index;
-    u8 *entry;
-    u8 *child;
-    u8 *object;
+    Particle *entry;
+    unk_Particle_10 *child;
+    unk_Particle_10 *object;
     u8 result;
 
     entry = D_8418C950;
-    for (index = 0; index < PARTICLE_COUNT; index++, entry += sizeof(Particle)) {
-        if ((*(s8 *)(entry + 152) != 0) && (func_84100054(entry, 0x10000) != 0) && (*(u8 **)(entry + 8) == (u8 *) arg0)) {
+    for (index = 0; index < PARTICLE_COUNT; index++, entry++) {
+        if ((entry->inUse != 0) && (func_84100054(entry, 0x10000) != 0) && (entry->unk_08 == arg0)) {
             result = 0;
-            // Both locals read entry+0x10. IDO folds the second read into a copy of
-            // the first, which keeps the pointer live in a second callee-saved
-            // register across the func_8411E1F8 calls: `object` serves the 0x20 and
-            // 4-mask checks, `child` serves the 7-mask check.
-            object = *(u8 **)(entry + 16);
-            child = *(u8 **)(entry + 16);
-            // D_84193DD0 + 16 is an array of 16-byte species records; element 0 is
-            // the flag word tested here.
+            // IDO folds the second read of unk_10 into a copy of the first, which keeps
+            // the pointer live in a second callee-saved register across the
+            // func_8411E1F8 calls.
+            object = entry->unk_10;
+            child = entry->unk_10;
             if (((D_84193DD0->sides[func_8411E1F8(arg0)].status & 7) != 0) &&
-                (child != NULL) && (*(u8 **)(child + 20) != NULL)) {
-                // Species 18 in the 7-mask case.
-                if (*(s16 *)(*(u8 **)(child + 20)) == 18) {
+                (child != NULL) && (child->unk_14 != NULL)) {
+                if (child->unk_14->unk_00 == 18) {
                     result = 1;
                 }
             }
             if (((D_84193DD0->sides[func_8411E1F8(arg0)].status == 0x20) &&
-                 (object != NULL) && (*(u8 **)(object + 20) != NULL)) &&
-                (*(s16 *)(*(u8 **)(object + 20)) == 317)) {
+                 (object != NULL) && (object->unk_14 != NULL)) &&
+                (object->unk_14->unk_00 == 317)) {
                 result = 1;
             }
             if (((D_84193DD0->sides[func_8411E1F8(arg0)].flags & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) &&
-                (object != NULL) && (*(u8 **)(object + 20) != NULL)) {
-                // Species 211 in the 4-mask case.
-                if (*(s16 *)(*(u8 **)(object + 20)) == 211) {
+                (object != NULL) && (object->unk_14 != NULL)) {
+                if (object->unk_14->unk_00 == 211) {
                     result = 1;
                 }
             }
@@ -185,8 +179,8 @@ void func_84108AF8(ActivePokemon *arg0) {
                 func_84100030(entry, 0x10080);
                 if (func_84100054(entry, 0x8000) != 0) {
                     func_84100348(entry);
-                    if (*(u8 **)(entry + 12) != NULL) {
-                        *(u8 *)(*(u8 **)(entry + 12) + 1) &= ~1;
+                    if (entry->unk_0C != NULL) {
+                        entry->unk_0C->unk_000.unk_01 &= ~1;
                     }
                 }
             }
@@ -197,27 +191,26 @@ void func_84108AF8(ActivePokemon *arg0) {
 
 /* mkdraft:func_84108CE8 begin */
 
-void func_84108CE8(s32 arg0) {
-    s16 *temp_v1;
+void func_84108CE8(ActivePokemon *arg0) {
+    unk_Particle_10_014 *temp_v1;
     s32 var_s1;
-    u8 *var_s0;
-    void *temp_v0;
-    void *temp_v0_2;
+    Particle *var_s0;
+    unk_Particle_10 *temp_v0;
+    S1_unk_D_86002F58_004_000 *temp_v0_2;
 
     var_s0 = D_8418C950;
-    for (var_s1 = 0; var_s1 != PARTICLE_COUNT; var_s0 += sizeof(Particle)) {
-        if ((*(s8 *)((u8 *)var_s0 + 0x98) != 0) && (func_84100054(var_s0, 0x10000) != 0) &&
-            (arg0 == *(s32 *)((u8 *)var_s0 + 8)) &&
-            ((temp_v0 = *(void **)((u8 *)var_s0 + 0x10), (temp_v0 == NULL)) ||
-             (temp_v1 = *(s16 **)((u8 *)temp_v0 + 0x14), (temp_v1 == NULL)) || (*temp_v1 != 0xD3))) {
+    for (var_s1 = 0; var_s1 != PARTICLE_COUNT; var_s0++) {
+        if ((var_s0->inUse != 0) && (func_84100054(var_s0, 0x10000) != 0) && (arg0 == var_s0->unk_08) &&
+            ((temp_v0 = var_s0->unk_10, (temp_v0 == NULL)) || (temp_v1 = temp_v0->unk_14, (temp_v1 == NULL)) ||
+             (temp_v1->unk_00 != 0xD3))) {
             func_84100030(var_s0, 0x10080);
             if (func_84100054(var_s0, 0x8000) != 0) {
                 func_84100348(var_s0);
                 if (0) {
                 } // karodo: empty block after the call; without it IDO colors the 0xC pointer v1 instead of v0
-                temp_v0_2 = *(void **)((u8 *)var_s0 + 0xC);
+                temp_v0_2 = var_s0->unk_0C;
                 if (temp_v0_2 != NULL) {
-                    *(u8 *)((u8 *)temp_v0_2 + 1) = (u8)(*(u8 *)((u8 *)temp_v0_2 + 1) & ~1);
+                    temp_v0_2->unk_000.unk_01 &= ~1;
                 }
             }
         }
@@ -226,70 +219,47 @@ void func_84108CE8(s32 arg0) {
 }
 /* mkdraft:func_84108CE8 end */
 
-#ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
-#define M2C_UNK s32
-#define M2C_UNK8 s8
-#define M2C_UNK16 s16
-#define M2C_UNK32 s32
-#define M2C_UNK64 s64
-#define M2C_FIELD(expr, type, offset) (*(type)((u8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) 0
-#define M2C_TRAP_IF(cond) ((void)0)
-#define M2C_BREAK() ((void)0)
-#define M2C_SYNC() ((void)0)
-#define M2C_CARRY 0
-#define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
-#endif
-
-M2C_UNK func_84100020(Particle *, M2C_UNK); /* extern */
-
-void func_84108E00(s32 arg0, s32 arg1) {
-    s16 *temp_v1;
-    s16 *temp_v1_2;
-    s16 *temp_v1_3;
+void func_84108E00(ActivePokemon *arg0, s32 arg1) {
+    unk_Particle_10_014 *temp_v1;
     s32 var_s1;
-    u8 *temp_v0;
-    u8 *temp_v0_2;
-    u8 *temp_v0_3;
-    u8 *temp_v0_4;
-    u8 *temp_v0_5;
-    u8 *var_s0;
+    unk_Particle_10 *temp_v0;
+    S1_unk_D_86002F58_004_000 *temp_v0_2;
+    Particle *var_s0;
 
     var_s0 = D_8418C950;
     var_s1 = 0;
     do {
-        if ((M2C_FIELD(var_s0, s8 *, 0x98) != 0) && (arg0 == M2C_FIELD(var_s0, s32 *, 8))) {
-            switch (arg1) { /* irregular */
+        if ((var_s0->inUse != 0) && (arg0 == var_s0->unk_08)) {
+            switch (arg1) {
             case 0:
-                temp_v0 = M2C_FIELD(var_s0, u8 **, 0x10);
+                temp_v0 = var_s0->unk_10;
                 if (temp_v0 != NULL) {
-                    temp_v1 = M2C_FIELD(temp_v0, s16 **, 0x14);
-                    if ((temp_v1 != NULL) && (*temp_v1 == 0xD3)) {
-                        temp_v0_2 = M2C_FIELD(var_s0, u8 **, 0xC);
+                    temp_v1 = temp_v0->unk_14;
+                    if ((temp_v1 != NULL) && (temp_v1->unk_00 == 0xD3)) {
+                        temp_v0_2 = var_s0->unk_0C;
                         if (temp_v0_2 != NULL) {
-                            M2C_FIELD(temp_v0_2, u8 *, 1) = (u8)(M2C_FIELD(temp_v0_2, u8 *, 1) & ~1);
+                            temp_v0_2->unk_000.unk_01 &= ~1;
                         }
                     }
                 }
                 break;
             case 1:
-                temp_v0_3 = M2C_FIELD(var_s0, u8 **, 0x10);
-                if (temp_v0_3 != NULL) {
-                    temp_v1_2 = M2C_FIELD(temp_v0_3, s16 **, 0x14);
-                    if ((temp_v1_2 != NULL) && (*temp_v1_2 == 0x13D)) {
-                        temp_v0_4 = M2C_FIELD(var_s0, u8 **, 0xC);
-                        if (temp_v0_4 != NULL) {
-                            M2C_FIELD(temp_v0_4, u8 *, 1) = (u8)(M2C_FIELD(temp_v0_4, u8 *, 1) & ~1);
+                temp_v0 = var_s0->unk_10;
+                if (temp_v0 != NULL) {
+                    temp_v1 = temp_v0->unk_14;
+                    if ((temp_v1 != NULL) && (temp_v1->unk_00 == 0x13D)) {
+                        temp_v0_2 = var_s0->unk_0C;
+                        if (temp_v0_2 != NULL) {
+                            temp_v0_2->unk_000.unk_01 &= ~1;
                         }
                     }
                 }
                 break;
             case 2:
-                temp_v0_5 = M2C_FIELD(var_s0, u8 **, 0x10);
-                if (temp_v0_5 != NULL) {
-                    temp_v1_3 = M2C_FIELD(temp_v0_5, s16 **, 0x14);
-                    if ((temp_v1_3 != NULL) && (*temp_v1_3 == 0x12)) {
+                temp_v0 = var_s0->unk_10;
+                if (temp_v0 != NULL) {
+                    temp_v1 = temp_v0->unk_14;
+                    if ((temp_v1 != NULL) && (temp_v1->unk_00 == 0x12)) {
                         func_84100020(var_s0, 0x100000);
                     }
                 }
@@ -297,13 +267,14 @@ void func_84108E00(s32 arg0, s32 arg1) {
             }
         }
         var_s1 += 1;
-        var_s0 += sizeof(Particle);
+        var_s0++;
     } while (var_s1 != PARTICLE_COUNT);
 }
-void func_84108F88(s32 arg0, s32 arg1) {
-    u8 *record;
-    u8 *temp;
-    s16 *id;
+void func_84108F88(ActivePokemon *arg0, s32 arg1) {
+    Particle *record;
+    unk_Particle_10 *temp;
+    S1_unk_D_86002F58_004_000 *obj;
+    unk_Particle_10_014 *id;
     s32 found;
     s32 i;
 
@@ -311,39 +282,39 @@ void func_84108F88(s32 arg0, s32 arg1) {
     found = 0;
     i = 0;
     do {
-        if ((*(s8 *)(record + 0x98) != 0) && (*(s32 *)(record + 8) == arg0)) {
+        if ((record->inUse != 0) && (record->unk_08 == arg0)) {
             switch (arg1) {
             case 0:
-                temp = *(u8 **)(record + 0x10);
+                temp = record->unk_10;
                 if (temp != NULL) {
-                    id = *(s16 **)(temp + 0x14);
-                    if ((id != NULL) && (*id == 211)) {
-                        temp = *(u8 **)(record + 0xC);
-                        if (temp != NULL) {
-                            temp[1] |= 1;
+                    id = temp->unk_14;
+                    if ((id != NULL) && (id->unk_00 == 211)) {
+                        obj = record->unk_0C;
+                        if (obj != NULL) {
+                            obj->unk_000.unk_01 |= 1;
                             found = 1;
                         }
                     }
                 }
                 break;
             case 1:
-                temp = *(u8 **)(record + 0x10);
+                temp = record->unk_10;
                 if (temp != NULL) {
-                    id = *(s16 **)(temp + 0x14);
-                    if ((id != NULL) && (*id == 317)) {
-                        temp = *(u8 **)(record + 0xC);
-                        if (temp != NULL) {
-                            temp[1] |= 1;
+                    id = temp->unk_14;
+                    if ((id != NULL) && (id->unk_00 == 317)) {
+                        obj = record->unk_0C;
+                        if (obj != NULL) {
+                            obj->unk_000.unk_01 |= 1;
                             found = 1;
                         }
                     }
                 }
                 break;
             case 2:
-                temp = *(u8 **)(record + 0x10);
+                temp = record->unk_10;
                 if (temp != NULL) {
-                    id = *(s16 **)(temp + 0x14);
-                    if ((id != NULL) && (*id == 18)) {
+                    id = temp->unk_14;
+                    if ((id != NULL) && (id->unk_00 == 18)) {
                         func_84100030(record, 0x100000);
                         found = 1;
                     }
@@ -355,12 +326,12 @@ void func_84108F88(s32 arg0, s32 arg1) {
         if (found) {
             return;
         }
-        record += sizeof(Particle);
+        record++;
     } while (i != PARTICLE_COUNT);
 }
 
 void func_84109118(s32 arg0) {
-    u8 *record;
+    Particle *record;
     s32 i;
     s32 flag;
 
@@ -372,12 +343,12 @@ void func_84109118(s32 arg0) {
     }
     flag = 0x40080;
     for (i = 0; i != PARTICLE_COUNT; i++) {
-        if (*(s8 *)(record + 0x98) != 0) {
+        if (record->inUse != 0) {
             if (func_84100054(record, 0x40000) != 0) {
                 func_84100030(record, flag);
             }
         }
-        record += sizeof(Particle);
+        record++;
     }
 }
 
@@ -396,17 +367,17 @@ void func_841091CC(void) {
 
 void func_8410922C(s32 arg0) {
     D_84183700[arg0](arg0);
-    if (*(s8 *)((u8 *)&D_841901B4 + 0) >= 8) {
+    if (D_841901B4 >= 8) {
         D_841901B4 = 0;
     }
     // FAKE: dead address comparison forces IDO to materialize the destination base with `la`
     // (lui+addiu+addu) while the source load stays folded (lui %hi + addu + lw %lo); without
     // this line the store folds too and the function is 34 instructions (score 955).
-    if (&D_841901C0[*(s8 *)((u8 *)&D_841901B4 + 0)] == NULL) {
+    if (&D_841901C0[D_841901B4] == NULL) {
     }
-    D_841901C0[*(s8 *)((u8 *)&D_841901B4 + 0)] = D_84183778[arg0];
-    D_841901E0[*(s8 *)((u8 *)&D_841901B4 + 0)] = D_841837F0[arg0];
-    *(s8 *)((u8 *)&D_841901B4 + 0) += 1;
+    D_841901C0[D_841901B4] = D_84183778[arg0];
+    D_841901E0[D_841901B4] = D_841837F0[arg0];
+    D_841901B4 += 1;
 }
 /* mkdraft:func_8410922C end */
 
@@ -467,9 +438,7 @@ void func_84109460(s32 arg0) {
         func_841093E8();
     }
 }
-extern u32 D_84190090;
-u32 func_841094A4(void) { return D_84190090; }
-extern ActivePokemon *D_84190198;
+S1_unk_D_86002F34_00C *func_841094A4(void) { return D_84190090; }
 s32 BattleAnim_GetSecondaryOwnerSpecies(void) { return func_8411EF5C(D_84190198); }
 void func_841094D4(u32 arg0) { D_841901B0 = arg0; }
 u32 func_841094E0(void) { return D_841901B0; }
@@ -515,50 +484,48 @@ void func_84109630(ActivePokemon *arg0, Vec3f *pos) {
     offset.x = (s8)func_8411EE5C(arg0);
     offset.y = (s8)func_8411EE64(arg0);
     offset.z = (s8)func_8411EE6C(arg0);
-    ParticleMath_RotateVec3fY(&rotated, offset, *(Vec3s *)((u8 *) &arg0->displayObject.unk_01E));
+    ParticleMath_RotateVec3fY(&rotated, offset, arg0->displayObject.unk_01E);
     pos->x += rotated.x;
     pos->y += rotated.y;
     pos->z += rotated.z;
 }
-s32 GeoRender_FindAnchorPosition(s32, s16, s32);
-void func_8410971C(s32 arg0) {
-    if (GeoRender_FindAnchorPosition(D_84190194, func_8411E21C(D_84190194), arg0) == 0) {
+void func_8410971C(Vec3f *arg0) {
+    if (GeoRender_FindAnchorPosition(&D_84190194->displayObject, func_8411E21C(D_84190194), arg0) == NULL) {
         func_8411DCCC(D_84190194, arg0);
     }
     func_84109630(D_84190194, arg0);
 }
-void func_84109780(void *position) {
-    if (GeoRender_FindAnchorPosition(D_84190198, func_8411E21C(D_84190198), (s32)position) == 0) {
-        func_8411DCCC(D_84190198, (s32)position);
+void func_84109780(Vec3f *arg0) {
+    if (GeoRender_FindAnchorPosition(&D_84190198->displayObject, func_8411E21C(D_84190198), arg0) == NULL) {
+        func_8411DCCC(D_84190198, arg0);
     }
-    func_84109630(D_84190198, (s32)position);
+    func_84109630(D_84190198, arg0);
 }
-s32 func_841097E4(s32 arg0) {
-    if (GeoRender_FindAnchorPosition((s32)D_8419019C, func_8411E22C(D_8419019C), arg0) == 0) {
+s32 func_841097E4(Vec3f *arg0) {
+    if (GeoRender_FindAnchorPosition(&D_8419019C->displayObject, func_8411E22C(D_8419019C), arg0) == NULL) {
         func_8411DCCC(D_8419019C, arg0);
     }
     func_84109630(D_8419019C, arg0);
 }
 
-void func_84109848(s32 arg0) {
+void func_84109848(Vec3f *arg0) {
     func_8411DCCC(D_84190194, arg0);
     func_84109630(D_84190194, arg0);
 }
 
-void func_84109884(s32 arg0) {
+void func_84109884(Vec3f *arg0) {
     func_8411DCCC(D_84190198, arg0);
     func_84109630(D_84190198, arg0);
 }
 
-void func_841098C0(s32 arg0) {
+void func_841098C0(Vec3f *arg0) {
     func_8411DCCC(D_8419019C, arg0);
     func_84109630(D_8419019C, arg0);
 }
 /* mkdraft:func_841098FC begin */
-extern s32 func_8003C9B8(u8 *, s16, Vec3f *);
 
 void func_841098FC(Vec3f *arg0) {
-    if (func_8003C9B8(D_8419019C, func_8411E22C(D_8419019C), arg0) == 0) {
+    if (GeoRender_FindAnchorPosition(&D_8419019C->displayObject, func_8411E22C(D_8419019C), arg0) == 0) {
         arg0->x = D_8419019C->displayObject.unk_024.x;
         arg0->z = D_8419019C->displayObject.unk_024.z;
     }
@@ -585,14 +552,14 @@ void func_84109A18(ActivePokemon *arg0, Vec3f *pos) {
     offset.x = (s8)func_8411E46C(arg0, D_8419018C);
     offset.y = (s8)func_8411E580(arg0, D_8419018C);
     offset.z = (s8)func_8411ED40(arg0, D_8419018C);
-    ParticleMath_RotateVec3fY(&rotated, offset, *(Vec3s *)((u8 *) &arg0->displayObject.unk_01E));
+    ParticleMath_RotateVec3fY(&rotated, offset, arg0->displayObject.unk_01E);
     pos->x += rotated.x;
     pos->y += rotated.y;
     pos->z += rotated.z;
 }
 
-void func_84109B1C(s32 arg0) {
-    if (GeoRender_FindAnchorPosition(D_84190194, func_8411E244(D_84190194, D_8419018C), arg0) == 0) {
+void func_84109B1C(Vec3f *arg0) {
+    if (GeoRender_FindAnchorPosition(&D_84190194->displayObject, func_8411E244(D_84190194, D_8419018C), arg0) == NULL) {
         func_8411DCCC(D_84190194, arg0);
     }
     func_84109A18(D_84190194, arg0);

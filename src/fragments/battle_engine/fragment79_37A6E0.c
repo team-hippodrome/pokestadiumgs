@@ -612,7 +612,6 @@ void func_8410CC90(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1, s16 arg2) {
 }
 /* mkdraft:func_8410CC90 end */
 
-
 /* arg2 is an index into the 0x1C-byte camera parameter table at D_8418455C.
    The retail code reads it as a full word (lw at 0x48(sp), no sign extension),
    so the definition takes s32 even though callers pass an s16. */

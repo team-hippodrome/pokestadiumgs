@@ -789,12 +789,10 @@ void func_841265D4(void) {
 
 extern u16 D_841951CC, D_841951CE;
 void func_841265EC(void) {
-    s32 offset = D_841951BC * 4;
-    u8 *src = *(u8 **)((u8 *)sBattleActiveMons + offset);
     sBattleCurrentDamage = 0;
-    D_841951CC = *(u16 *)(src + 0x3C);
-    D_841951CE = *(u16 *)(src + 0x3E);
-    if (((u8 *)*(void **)((u8 *)sBattleTeams + offset))[0xB] & 0x10)
+    D_841951CC = sBattleActiveMons[D_841951BC]->modifiedAttack;
+    D_841951CE = sBattleActiveMons[D_841951BC]->modifiedDefense;
+    if (sBattleTeams[D_841951BC]->unk_00B[0] & 0x10)
         D_841951CE = D_841951CE << 1;
     if (D_841951CC >= 0x100 || D_841951CE >= 0x100) {
         D_841951CC >>= 2;
@@ -805,7 +803,7 @@ void func_841265EC(void) {
             D_841951CE = 1;
     }
     D_841951C2 = 0x28;
-    D_841951D0 = (*(u8 **)((u8 *)sBattleActivePartyMons + offset))[0x1D];
+    D_841951D0 = sBattleActivePartyMons[D_841951BC]->level;
 }
 
 void func_841266C4(void) {
@@ -2399,48 +2397,44 @@ void _bcopy(void *, void *, s32);
 M2C_UNK Model_ComputeNicknameColorForSpecies(u8 *, BattleMon *, u8);              /* extern */
 
 void func_8412B1D4(void) {
-    s32 var_a1;
+    u8 var_a1;
     BattleMonRuntime *temp_v0;
     BattleMonRuntime *temp_v0_2;
-    u8 *temp_v0_3;
     u8 temp_a0;
 
-    M2C_FIELD(sBattleActiveMons[D_841951BC], s8 *, 0x26) = 0;
-    M2C_FIELD(sBattleActiveMons[D_841951BC], s8 *, 0x27) = 0;
+    sBattleActiveMons[D_841951BC]->unk_26[0] = 0;
+    sBattleActiveMons[D_841951BC]->unk_26[1] = 0;
     temp_v0 = sBattleActiveMons[D_841951BD];
-    if ((M2C_FIELD(temp_v0, u8 *, 0x11) & 8) || (M2C_FIELD(temp_v0, u8 *, 0xF) & 0x60)) {
+    if ((temp_v0->unk_11 & 8) || (temp_v0->unk_0F & 0x60)) {
         BattleSnapshot_SetBookmarkedHitTier(0U, 1U);
         BattleSnapshot_SetPrevTextMeta(D_841951BC, -1);
         BattleSnapshot_AppendPrevText(0xB5U);
         return;
     }
     temp_v0_2 = sBattleActiveMons[D_841951BC];
-    M2C_FIELD(temp_v0_2, u8 *, 0x11) = (u8) (M2C_FIELD(temp_v0_2, u8 *, 0x11) | 8);
-    M2C_FIELD(sBattleActiveMons[D_841951BC], s8 *, 0x15) = 0;
-    M2C_FIELD(sBattleActiveMons[D_841951BC], s8 *, 0x25) = 0;
+    temp_v0_2->unk_11 |= 8;
+    sBattleActiveMons[D_841951BC]->unk_13[2] = 0;
+    sBattleActiveMons[D_841951BC]->disabledMove = 0;
     sBattleActiveMons[D_841951BC]->species = sBattleActiveMons[D_841951BD]->species;
-    M2C_FIELD(sBattleActiveMons[D_841951BC], u16 *, 0x2C) = (u16) M2C_FIELD(sBattleActiveMons[D_841951BD], u16 *, 0x2C);
-    M2C_FIELD(sBattleActiveMons[D_841951BC], u16 *, 0x2E) = (u16) M2C_FIELD(sBattleActiveMons[D_841951BD], u16 *, 0x2E);
-    M2C_FIELD(sBattleActiveMons[D_841951BC], u8 *, 0x2A) = (u8) M2C_FIELD(sBattleActiveMons[D_841951BD], u8 *, 0x2A);
+    sBattleActiveMons[D_841951BC]->displaySpecies = sBattleActiveMons[D_841951BD]->displaySpecies;
+    sBattleActiveMons[D_841951BC]->dvs = sBattleActiveMons[D_841951BD]->dvs;
+    sBattleActiveMons[D_841951BC]->minimized = sBattleActiveMons[D_841951BD]->minimized;
     _bcopy(sBattleActiveMons[D_841951BD]->moves, sBattleActiveMons[D_841951BC]->moves, 4);
     _bcopy(&sBattleActiveMons[D_841951BD]->type1, &sBattleActiveMons[D_841951BC]->type1, 2);
     _bcopy(&sBattleActiveMons[D_841951BD]->unmodifiedAttack, &sBattleActiveMons[D_841951BC]->unmodifiedAttack, 0xA);
     _bcopy(&sBattleActiveMons[D_841951BD]->modifiedAttack, &sBattleActiveMons[D_841951BC]->modifiedAttack, 0xA);
-    _bcopy((u8 *) sBattleActiveMons[D_841951BD] + 0x1E, (u8 *) sBattleActiveMons[D_841951BC] + 0x1E, 7);
-    Model_ComputeNicknameColorForSpecies((u8 *) sBattleActiveMons[D_841951BC] + 0x50, sBattleActivePartyMons[D_841951BC], sBattleActiveMons[D_841951BD]->species);
-    var_a1 = 0;
-    do {
-        temp_v0_3 = &((u8 *) sBattleActiveMons[D_841951BC])[var_a1];
-        temp_a0 = M2C_FIELD(temp_v0_3, u8 *, 5);
-        var_a1 = (var_a1 + 1) & 0xFF;
+    _bcopy(sBattleActiveMons[D_841951BD]->statStages, sBattleActiveMons[D_841951BC]->statStages, 7);
+    Model_ComputeNicknameColorForSpecies(&sBattleActiveMons[D_841951BC]->colorAdjustment, sBattleActivePartyMons[D_841951BC], sBattleActiveMons[D_841951BD]->species);
+    for (var_a1 = 0; var_a1 < 4; var_a1++) {
+        temp_a0 = sBattleActiveMons[D_841951BC]->moves[var_a1];
         if (temp_a0 == 0) {
-            M2C_FIELD(temp_v0_3, s8 *, 9) = 0;
+            sBattleActiveMons[D_841951BC]->pp[var_a1] = 0;
         } else if (temp_a0 == 0xA6) {
-            M2C_FIELD(temp_v0_3, s8 *, 9) = 1;
+            sBattleActiveMons[D_841951BC]->pp[var_a1] = 1;
         } else {
-            M2C_FIELD(temp_v0_3, s8 *, 9) = 5;
+            sBattleActiveMons[D_841951BC]->pp[var_a1] = 5;
         }
-    } while (var_a1 < 4);
+    }
     BattleSnapshot_SetPrevTextMeta(D_841951BC, -1);
     BattleSnapshot_AppendPrevText(0x3DU);
     BattleSnapshot_SetPrevSideAppearance(D_841951BC);
@@ -4589,41 +4583,40 @@ extern ColorAdjustment Model_ComputeNicknameColorVariant(BattleMon *);
 extern void _bcopy(void *, void *, s32);
 extern s32 Species_GetName(s32);
 void Battle_InitializeActivePokemon(u8 arg0, u8 arg1) {
-    BattleTeam *base = (u8 *)sBattleTeams[arg0];
-    u8 *rec = (u8 *)sBattleTeams[arg0];
+    BattleTeam *base = sBattleTeams[arg0];
     BattleMonRuntime *out = sBattleActiveMons[arg0];
-    rec += (u32)arg1 * sizeof(BattleMon);
-    rec += 0x18;
+    BattleMon *rec = &sBattleTeams[arg0]->party[arg1];
+
     base->activePartyIndex = arg1;
     sBattleActivePartyMons[arg0] = rec;
-    out->species = rec[0];
+    out->species = rec->species;
     out->displaySpecies = Pokemon_GetDisplaySpecies(rec);
-    out->type1 = Pokemon_GetType1(rec[0]);
-    out->type2 = Pokemon_GetType2(rec[0]);
-    _bcopy(rec + 2, (u8 *) out + 5, 4);
-    _bcopy(rec + 0x18, (u8 *) out + 9, 4);
-    out->dvs = *(u16 *)(rec + 0x16);
-    out->unmodifiedAttack = *(u16 *)(rec + 0x2A);
-    out->unmodifiedDefense = *(u16 *)(rec + 0x2C);
-    out->unmodifiedSpeed = *(u16 *)(rec + 0x2E);
-    out->unmodifiedSpecialAttack = *(u16 *)(rec + 0x30);
-    out->unmodifiedSpecialDefense = *(u16 *)(rec + 0x32);
-    out->modifiedAttack = *(u16 *)(rec + 0x2A);
-    out->modifiedDefense = *(u16 *)(rec + 0x2C);
-    out->modifiedSpeed = *(u16 *)(rec + 0x2E);
-    out->modifiedSpecialAttack = *(u16 *)(rec + 0x30);
-    out->modifiedSpecialDefense = *(u16 *)(rec + 0x32);
-    out->turnStartHp = *(u16 *)(rec + 0x26);
+    out->type1 = Pokemon_GetType1(rec->species);
+    out->type2 = Pokemon_GetType2(rec->species);
+    _bcopy(rec->moves, out->moves, 4);
+    _bcopy(rec->pp, out->pp, 4);
+    out->dvs = rec->dvs;
+    out->unmodifiedAttack = rec->attack;
+    out->unmodifiedDefense = rec->defense;
+    out->unmodifiedSpeed = rec->speed;
+    out->unmodifiedSpecialAttack = rec->specialAttack;
+    out->unmodifiedSpecialDefense = rec->specialDefense;
+    out->modifiedAttack = rec->attack;
+    out->modifiedDefense = rec->defense;
+    out->modifiedSpeed = rec->speed;
+    out->modifiedSpecialAttack = rec->specialAttack;
+    out->modifiedSpecialDefense = rec->specialDefense;
+    out->turnStartHp = rec->hp;
     out->colorAdjustment = Model_ComputeNicknameColorVariant(rec);
-    if (rec[0x24] & 0x40) out->modifiedSpeed >>= 2;
-    if (rec[0x24] & 0x10) out->modifiedAttack >>= 1;
+    if (rec->statusCondition & 0x40) out->modifiedSpeed >>= 2;
+    if (rec->statusCondition & 0x10) out->modifiedAttack >>= 1;
     func_841567B8(arg0, 1);
     BattleMoveState_CopySelectedMoves(arg0);
-    func_8004C54C(0x19, Species_GetName(rec[0]));
-    func_8004C54C(0x1A, (s32)(rec + 0x34));
-    { u8 **opponent = (u8 **)((u8 *)&sBattleActivePartyMon1 + -(arg0 * 4));
-      func_8004C54C(0x1B, Species_GetName((*opponent)[0]));
-      func_8004C54C(0x1C, (s32)(*opponent + 0x34)); }
+    func_8004C54C(0x19, Species_GetName(rec->species));
+    func_8004C54C(0x1A, (s32)rec->nickname);
+    { BattleMon **opponent = (BattleMon **)((u8 *)&sBattleActivePartyMon1 + -(arg0 * 4));
+      func_8004C54C(0x1B, Species_GetName((*opponent)->species));
+      func_8004C54C(0x1C, (s32)(*opponent)->nickname); }
     BattleSnapshot_SetCurrentSideChange(arg0, -1, (s32)arg1, 4);
 }
 

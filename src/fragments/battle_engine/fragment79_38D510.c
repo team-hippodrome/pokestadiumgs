@@ -29,8 +29,6 @@ void func_8411DCCC(ActivePokemon *arg0, f32 *arg1) {
     }
 }
 
-extern s32 func_8003C9B8();
-
 // Old-style (K&R) definition: in the retail build func_8411E084 calls
 // func_8411DD8C() with no arguments (the retail object does not set a0/a1
 // there; //!bug), so the declaration below and this definition cannot be
@@ -48,82 +46,82 @@ void *arg1;
         return;
     }
     if ((arg0->displayObject.modelId) == 0x33) {
-        func_8003C9B8(arg0, 9, arg1);
+        GeoRender_FindAnchorPosition(&arg0->displayObject, 9, arg1);
         return;
     }
     if ((arg0->displayObject.modelId) == 0x49) {
-        func_8003C9B8(arg0, 7, arg1);
+        GeoRender_FindAnchorPosition(&arg0->displayObject, 7, arg1);
         return;
     }
     if ((arg0->displayObject.modelId) == 0x57) {
-        func_8003C9B8(arg0, 7, arg1);
+        GeoRender_FindAnchorPosition(&arg0->displayObject, 7, arg1);
         return;
     }
     if ((arg0->displayObject.modelId) == 0x91) {
-        func_8003C9B8(arg0, 7, arg1);
+        GeoRender_FindAnchorPosition(&arg0->displayObject, 7, arg1);
         return;
     }
     if ((arg0->displayObject.modelId) == 0xB8) {
-        func_8003C9B8(arg0, 9, arg1);
+        GeoRender_FindAnchorPosition(&arg0->displayObject, 9, arg1);
         return;
     }
     if ((arg0->displayObject.modelId) == 0xD9) {
-        func_8003C9B8(arg0, 9, arg1);
+        GeoRender_FindAnchorPosition(&arg0->displayObject, 9, arg1);
         return;
     }
     if ((arg0->displayObject.modelId) == 0xDA) {
-        func_8003C9B8(arg0, 2, arg1);
+        GeoRender_FindAnchorPosition(&arg0->displayObject, 2, arg1);
         return;
     }
     if ((arg0->displayObject.modelId) == 0xE8) {
-        func_8003C9B8(arg0, 8, arg1);
+        GeoRender_FindAnchorPosition(&arg0->displayObject, 8, arg1);
         return;
     }
     if ((arg0->displayObject.modelId) == 0xE9) {
-        func_8003C9B8(arg0, 4, arg1);
+        GeoRender_FindAnchorPosition(&arg0->displayObject, 4, arg1);
         return;
     }
     if ((arg0->displayObject.modelId) == 0xE2) {
-        func_8003C9B8(arg0, 1, arg1);
+        GeoRender_FindAnchorPosition(&arg0->displayObject, 1, arg1);
         return;
     }
     if ((arg0->displayObject.modelId) == 0xF5) {
-        func_8003C9B8(arg0, 9, arg1);
+        GeoRender_FindAnchorPosition(&arg0->displayObject, 9, arg1);
         return;
     }
     if ((arg0->displayObject.modelId) == 0xB2) {
-        func_8003C9B8(arg0, 0xA, arg1);
+        GeoRender_FindAnchorPosition(&arg0->displayObject, 0xA, arg1);
         return;
     }
     if ((arg0->displayObject.modelId) == 0xE9) {
-        func_8003C9B8(arg0, 4, arg1);
+        GeoRender_FindAnchorPosition(&arg0->displayObject, 4, arg1);
         return;
     }
     if ((arg0->displayObject.modelId) == 0xF7) {
-        func_8003C9B8(arg0, 3, arg1);
+        GeoRender_FindAnchorPosition(&arg0->displayObject, 3, arg1);
         return;
     }
     if ((arg0->displayObject.modelId) == 0xF9) {
-        func_8003C9B8(arg0, 9, arg1);
+        GeoRender_FindAnchorPosition(&arg0->displayObject, 9, arg1);
         return;
     }
     if ((arg0->displayObject.modelId) == 0xFA) {
-        func_8003C9B8(arg0, 9, arg1);
+        GeoRender_FindAnchorPosition(&arg0->displayObject, 9, arg1);
         return;
     }
     if ((arg0->displayObject.modelId) == 0xD0) {
-        func_8003C9B8(arg0, 3, arg1);
+        GeoRender_FindAnchorPosition(&arg0->displayObject, 3, arg1);
         return;
     }
     if (func_8411DC80((arg0->displayObject.modelId), &sp24, 4) != 0) {
-        func_8003C9B8(arg0, 9, arg1);
+        GeoRender_FindAnchorPosition(&arg0->displayObject, 9, arg1);
         return;
     }
-    if (func_8003C9B8(arg0, 0x64, arg1) == 0) {
-        func_8003C9B8(arg0, 9, arg1);
+    if (GeoRender_FindAnchorPosition(&arg0->displayObject, 0x64, arg1) == 0) {
+        GeoRender_FindAnchorPosition(&arg0->displayObject, 9, arg1);
         return;
     }
-    func_8003C9B8(arg0, 0x64, arg1);
+    GeoRender_FindAnchorPosition(&arg0->displayObject, 0x64, arg1);
 }
 
 void func_8411E084(ActivePokemon *arg0, f32 *arg1) {

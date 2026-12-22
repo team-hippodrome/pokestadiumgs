@@ -24,9 +24,9 @@ void func_84105120(void) {
     D_84190184 = 0;
     D_84190190 = 0;
     D_84190188 = 0;
-    *(f32 *)((u8 *)(&D_84190078) + 0x0) = 1.0f;
-    *(f32 *)((u8 *)(&D_84190078) + 0x4) = 1.0f;
-    *(f32 *)((u8 *)(&D_84190078) + 0x8) = 1.0f;
+    D_84190078.x = 1.0f;
+    D_84190078.y = 1.0f;
+    D_84190078.z = 1.0f;
     D_841901A8 = 0;
 #line 26
     c[0] = 0xFF;
@@ -149,47 +149,46 @@ void func_8410545C(void) {
 }
 /* mkdraft:func_8410545C end */
 
-extern void func_84100030(Particle *, s32);
 void func_841054D4(void) {
-    u8 *actor = D_8418C950;
+    Particle *actor = D_8418C950;
     s32 i;
-    u8 *model;
-    u8 *anim;
-    s16 *track;
+    S1_unk_D_86002F58_004_000 *model;
+    unk_Particle_10 *anim;
+    unk_Particle_10_014 *track;
     u32 flags;
     s32 timer;
 
-    for (i = 0; i < PARTICLE_COUNT; i++, actor += sizeof(Particle)) {
-        if (*(s8 *)(actor + 0x98) == 0) {
+    for (i = 0; i < PARTICLE_COUNT; i++, actor++) {
+        if (actor->inUse == 0) {
             continue;
         }
-        flags = *(u32 *)(actor + 0x14);
+        flags = actor->unk_14;
         if (flags & 0x800) {
-            timer = actor[0x81];
+            timer = actor->unk_81;
             if (timer != 0) {
-                timer = --actor[0x81];
+                timer = --actor->unk_81;
             }
             if (timer == 0) {
                 func_84100030(actor, 0x800);
-                model = *(u8 **)(actor + 0xC);
+                model = actor->unk_0C;
                 if (model == NULL) {
                     continue;
                 }
-                anim = *(u8 **)(actor + 0x10);
+                anim = actor->unk_10;
                 if (anim == NULL) {
                     continue;
                 }
-                track = *(s16 **)(anim + 0x14);
-                if (track == NULL || track[0] == 0) {
+                track = anim->unk_14;
+                if (track == NULL || track->unk_00 == 0) {
                     continue;
                 }
-                model[1] |= 1;
-                if ((*(s16 **)(anim + 0x14))[1] != 0) {
-                    (*(u8 **)(actor + 0xC))[2] |= 0x20;
+                model->unk_000.unk_01 |= 1;
+                if (anim->unk_14->unk_02 != 0) {
+                    actor->unk_0C->unk_000.unk_02 |= 0x20;
                 }
             }
         } else if (!(flags & 0x80)) {
-            actor[0x7F]++;
+            actor->unk_7F++;
         }
     }
 }
