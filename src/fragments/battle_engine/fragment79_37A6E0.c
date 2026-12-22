@@ -422,7 +422,7 @@ void func_8410BDA0(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
 
 extern void func_8410BDA0(S1_unk_D_86002F34_00C *, s32);
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_84120BB4(S1_unk_D_86002F34_00C *, s32);
+extern void func_84120BB4(S1_unk_D_86002F34_00C *, ActivePokemon *);
 void func_8410C304(S1_unk_D_86002F34_00C *arg0, s32 arg1, s32 arg2) {
     BattleCameraController *temp_v0;
     temp_v0 = func_8410B330(arg0);
@@ -481,7 +481,7 @@ void func_8410C400(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1, f32 arg2, f
 extern u8 D_8418455C;
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern s32 func_8411E140(s32);
-extern void func_84120BB4(S1_unk_D_86002F34_00C *, s32);
+extern void func_84120BB4(S1_unk_D_86002F34_00C *, ActivePokemon *);
 extern void func_8410B974(S1_unk_D_86002F34_00C *, ActivePokemon *, s16, s32, s32);
 extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
@@ -1114,7 +1114,7 @@ void func_8410E878(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
 /* mkdraft:func_8410E8E4 begin */
 
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_84120BB4(S1_unk_D_86002F34_00C *, s32);
+extern void func_84120BB4(S1_unk_D_86002F34_00C *, ActivePokemon *);
 extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
 
 void func_8410E8E4(S1_unk_D_86002F34_00C *arg0, u8 *arg1) {
@@ -1511,7 +1511,7 @@ void BattleAnim_ModelDispatch_170(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     func_841203B4((u8 *) &arg0->unk_24.fovy, 45.0f, 0.02f);
     func_8410E73C(arg0, arg1);
 }
-extern void func_84120960(S1_unk_D_86002F34_00C *, s32);
+extern void func_84120960(S1_unk_D_86002F34_00C *, ActivePokemon *);
 void BattleAnim_ModelDispatch_204(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     arg0->unk_24.fovy = 45.0f;
@@ -1528,7 +1528,7 @@ void BattleAnim_ModelDispatch_204(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     Vec3f_SetComponentsDuplicate(&arg0->unk_60.eye.x, -323.0f, 394.0f, 268.0f);
     D_841911E8->stages[D_841911EC].update = (void (*)(u8 *, s32))D_84184148;
 }
-extern void func_84120960(S1_unk_D_86002F34_00C *, s32);
+extern void func_84120960(S1_unk_D_86002F34_00C *, ActivePokemon *);
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
 void BattleAnim_ModelDispatch_029(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
@@ -1643,7 +1643,7 @@ void func_84110264(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     D_841911E8->stages[D_841911EC].update = (void (*)(u8 *, s32))D_84184148;
 }
 extern void func_8410CC90(S1_unk_D_86002F34_00C *, s32, s16);
-extern void func_84120BB4(S1_unk_D_86002F34_00C *, s32);
+extern void func_84120BB4(S1_unk_D_86002F34_00C *, ActivePokemon *);
 void BattleAnim_ModelDispatch_190(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120BB4(arg0, arg1);
@@ -1666,35 +1666,35 @@ void BattleAnim_ModelDispatch_078(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     *(s32 *)((u8 *) &D_841911E8->stages[D_841911EC].update) = (s32)D_84184148;
 }
 extern void func_8410ED98(S1_unk_D_86002F34_00C *, s32, s32);
-extern void func_84120E14(s32);
+extern void func_84120E14(ActivePokemon *);
 void BattleAnim_ModelDispatch_099(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120E14(arg1);
     func_8410ED98(arg0, arg1, 0);
     *(s32 *)((u8 *) &D_841911E8->stages[D_841911EC].update) = (s32)D_84184148;
 }
-extern void func_84120960(S1_unk_D_86002F34_00C *, s32);
+extern void func_84120960(S1_unk_D_86002F34_00C *, ActivePokemon *);
 void BattleAnim_ModelDispatch_085(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120960(arg0, arg1);
     func_8410C934(arg0, arg1, D_841911E8->unk_98);
     *(s32 *)((u8 *) &D_841911E8->stages[D_841911EC].update) = (s32)D_84184148;
 }
-extern void func_84120A50(S1_unk_D_86002F34_00C *, s32);
+extern void func_84120A50(S1_unk_D_86002F34_00C *, ActivePokemon *);
 void BattleAnim_ModelDispatch_106(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120A50(arg0, arg1);
     func_8410CD3C(arg0, arg1, D_841911E8->unk_98);
     *(s32 *)((u8 *) &D_841911E8->stages[D_841911EC].update) = (s32)D_84184148;
 }
-extern void func_84120CA4(S1_unk_D_86002F34_00C *, s32);
+extern void func_84120CA4(S1_unk_D_86002F34_00C *, ActivePokemon *);
 void BattleAnim_ModelDispatch_036(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120CA4(arg0, arg1);
     func_8410CC90(arg0, arg1, D_841911E8->unk_98);
     *(s32 *)((u8 *) &D_841911E8->stages[D_841911EC].update) = (s32)D_84184148;
 }
-extern void func_84120D34(S1_unk_D_86002F34_00C *, s32);
+extern void func_84120D34(S1_unk_D_86002F34_00C *, ActivePokemon *);
 void BattleAnim_ModelDispatch_043(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120D34(arg0, arg1);

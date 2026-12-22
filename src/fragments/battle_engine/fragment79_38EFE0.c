@@ -72,7 +72,7 @@ void func_8411F94C(void *arg0, void *arg1) {
     func_841125F4(D_84191208, 0);
     func_841125F4(D_8419120C, 0);
     v0 = Math_NextLcg();
-    (*(u16 *)((u8 *) &D_841911E0->unk_98)) = D_84183C60[v0 % 5];
+    (D_841911E0->unk_98) = D_84183C60[v0 % 5];
     func_84111348(func_8411F750((s32) arg0), 0xA);
 }
 
@@ -81,7 +81,7 @@ void func_8411F9D8(s32 arg0, s32 arg1) {
     func_841125F4(D_84191208, 0x1B);
     func_841125F4(D_8419120C, 0x1B);
     func_84112564(func_8411F750(arg0));
-    *(u16 *)((u8 *) &D_841911E0->unk_98) = 0;
+    D_841911E0->unk_98 = 0;
     func_84111348(func_8411F750(arg0), 0x12);
 }
 
