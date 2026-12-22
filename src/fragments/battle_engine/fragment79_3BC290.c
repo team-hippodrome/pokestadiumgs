@@ -4,15 +4,15 @@
 #include "moves.h"
 
 void func_8414CA00(s32 arg0, u8 arg1, u8 arg2) {
-    u8 rec[0x20];
+    Fragment79DamageContext rec;
     u8 pad[8];
 
-    func_84149D54(rec, arg1, arg2);
-    func_84149D0C(rec);
-    if (*(u16 *)(*(u8 **)(rec + 0x14) + 0x42) > 0) {
-        *(u16 *)((u8 *)(u32)arg0 + arg1 * 2 + 0x1A) = *(s32 *)(rec + 0xC);
+    func_84149D54(&rec, arg1, arg2);
+    func_84149D0C(&rec);
+    if (rec.defender->substituteHp > 0) {
+        ((Frag79Eval *)arg0)->unk1A[arg1] = rec.damage;
     } else {
-        *(u16 *)((u8 *)(u32)arg0 + arg1 * 2 + 0xE) = *(s32 *)(rec + 0xC);
+        ((Frag79Eval *)arg0)->unk0E[arg1] = rec.damage;
     }
 }
 
@@ -25,8 +25,8 @@ void BattleEffects_PlanCalculatedRecovery(void *state, u8 side, u8 move) {
     func_84149D54(&calculation, side, move);
     func_84149D0C(&calculation);
     half = calculation.damage >> 1;
-    if (*(u16 *)(calculation.defender + 0x42) == 0) {
-        missing = *(u16 *)(calculation.attacker + 0x2A) - *(u16 *)(calculation.attacker + 0x28);
+    if (calculation.defender->substituteHp == 0) {
+        missing = calculation.attacker->maxHp - calculation.attacker->hp;
         selected = (u8 *)((u32)state + side * 2 + 4);
         *(u16 *)(selected + 0xA) = calculation.damage;
         if (half < missing) {
@@ -43,13 +43,14 @@ void func_8414CB10(void *arg0, u8 arg1, u8 arg2) {
     u8 *selected;
 
     if (sBattleTeams[arg1]->unk_009 == 1) {
-        *(u16 *)((u8 *)(u32)arg0 + arg1 * 2 + 0xE) = 0;
+        ((Frag79Eval *)arg0)->unk0E[arg1] = 0;
     }
     mon = info.mon;
     selected = (u8 *)((u32)arg0 + arg1 * 2 + 4);
     *(u16 *)(selected + 0x1A) = mon->hp;
     *(u16 *)(selected + 0x1E) = mon->hp;
 }
+
 void func_8414CB74(u8 *arg0, u8 arg1, u8 arg2) {
     s32 hp;
     s32 step;
@@ -61,7 +62,7 @@ void func_8414CB74(u8 *arg0, u8 arg1, u8 arg2) {
     func_84149D54(&calculation, arg1, arg2);
     func_84149D0C(&calculation);
     amount = calculation.damage;
-    hp = *(u16 *)(calculation.defender + 0x42);
+    hp = calculation.defender->substituteHp;
     view = (Frag79Eval *)((u8 *)arg0 + 4);
     i = *(u8 *)((u8 *)&calculation + 2);
     switch (i) {
@@ -94,7 +95,7 @@ void func_8414CD18(void *state, u8 side, u8 move) {
     func_84149D54(&calculation, side, move);
     func_84149D0C(&calculation);
     amount = calculation.damage;
-    hp = *(u16 *)(calculation.defender + 0x42);
+    hp = calculation.defender->substituteHp;
     count = 2;
     for (i = 0; i < count; i++) {
         if (hp > 0) {
@@ -155,33 +156,33 @@ void BattleEffects_PlanSharedHP(void *state, u8 side) {
 }
 
 void func_8414CEE0(s32 arg0, u8 arg1, u8 arg2) {
-    u8 rec[0x20];
+    Fragment79DamageContext rec;
     Frag79Eval *value;
 
-    func_84149D54(rec, arg1, arg2);
-    func_84149D0C(rec);
+    func_84149D54(&rec, arg1, arg2);
+    func_84149D0C(&rec);
     value = (Frag79Eval *)((u8 *)(u32)arg0 + arg1 * 2 + 4);
-    if (*(u16 *)(*(u8 **)(rec + 0x14) + 0x42) > 0) {
-        value->unk16[0] = *(s32 *)(rec + 0xC);
+    if (rec.defender->substituteHp > 0) {
+        value->unk16[0] = rec.damage;
     } else {
-        value->unk0A[0] = *(s32 *)(rec + 0xC);
+        value->unk0A[0] = rec.damage;
     }
-    value->unk1E[0] = *(s32 *)(rec + 0xC) >> 3;
+    value->unk1E[0] = rec.damage >> 3;
 }
 
 void func_8414CF74(s32 arg0, u8 arg1, u8 arg2) {
-    u8 rec[0x20];
+    Fragment79DamageContext rec;
     Frag79Eval *value;
 
-    func_84149D54(rec, arg1, arg2);
-    func_84149D0C(rec);
+    func_84149D54(&rec, arg1, arg2);
+    func_84149D0C(&rec);
     value = (Frag79Eval *)((u8 *)(u32)arg0 + arg1 * 2 + 4);
-    if (*(u16 *)(*(u8 **)(rec + 0x14) + 0x42) > 0) {
-        value->unk16[0] = *(s32 *)(rec + 0xC);
+    if (rec.defender->substituteHp > 0) {
+        value->unk16[0] = rec.damage;
     } else {
-        value->unk0A[0] = *(s32 *)(rec + 0xC);
+        value->unk0A[0] = rec.damage;
     }
-    value->unk1A[0] = *(s32 *)(rec + 0xC) >> 2;
+    value->unk1A[0] = rec.damage >> 2;
 }
 extern void func_84154FC4(unk_func_84154C10 *, u8, u8);
 
@@ -382,6 +383,7 @@ void BattleEffects_PlanResidualDamage(void *state, u8 side) {
         view->unk22[side] = mon->hp;
     }
 }
+
 void func_8414D51C(s32 arg0, u8 arg1) {
     unk_func_84154C10 *value;
     u8 move;
@@ -461,6 +463,7 @@ s32 func_8414D680(u8 arg0, u8 arg1) {
     }
     return sp1C;
 }
+
 void func_8414D720(Frag79Entry *arg0, u8 arg1) {
     u8 other;
     u8 value;
@@ -513,6 +516,7 @@ void BattleEffects_CopyOpposingMove(void *state) {
     func_8414D198(state, side);
     func_84153E28(state, side);
 }
+
 void func_8414D9B8(void *state) {
     u8 side;
     u8 other;
@@ -579,6 +583,7 @@ void BattleEffects_AddMoveTypeResponse(Frag79Eval *view, u8 side) {
         }
     }
 }
+
 void func_8414DC58(s32 arg0, u8 arg1) {
     u8 other;
     unk_func_84154C10 *mon;
@@ -777,6 +782,7 @@ void BattleEffects_ClearInsufficientAmount(void *state) {
         }
     }
 }
+
 void BattleEffects_DoubleConditionalScale(void *state) {
     u8 side;
     u8 other;
@@ -796,6 +802,7 @@ void BattleEffects_DoubleConditionalScale(void *state) {
         }
     }
 }
+
 void func_8414E658(s32 arg0) {
     struct LocalState {
         u8 pad[0xA];

@@ -393,8 +393,6 @@ s32 func_84112418(ActivePokemon *arg0) {
 }
 
 void func_84112464(ActivePokemon *arg0) {
-#ifndef CC_CHECK
-#endif
     ActivePokemon *self = arg0;
     if (self->displayObject.modelId == 0xFC) {
         func_84111D64(self, (self->unk_2D4)[251].unk_00);
@@ -417,8 +415,6 @@ void func_84112464(ActivePokemon *arg0) {
     func_84111FEC(arg0);
     self->unk_7F4 |= 2;
 }
-
-#undef CALL_84111FEC
 
 void func_84112564(ActivePokemon *arg0) {
     D_84193DD0->flags |= 1;
@@ -2973,14 +2969,7 @@ void func_84119630(ActivePokemon *arg0) {
 }
 /* mkdraft:func_84119630 end */
 
-#ifdef CC_CHECK
-#define CALL_FUNC_84111C8C(x) ((s32 (*)(u8 *))func_84111C8C)(x)
-#else
-#define CALL_FUNC_84111C8C(x) func_84111C8C(x)
-#endif
 void func_84119908(ActivePokemon *arg0) {
-#ifndef CC_CHECK
-#endif
     struct {
         u8 *saved;
         s32 unused;
@@ -3011,7 +3000,7 @@ void func_84119908(ActivePokemon *arg0) {
     } else {
         func_84111348((s32)arg0, 7);
         func_84112158((s32)arg0, 0xFB);
-        if (CALL_FUNC_84111C8C(arg0)) {
+        if (func_84111C8C(arg0)) {
             func_841120AC(arg0, 0x105, 0x14);
         } else {
             func_84111E50(arg0, *(u8 *) &arg0->unk_2D4[271].unk_01);
@@ -3025,7 +3014,6 @@ void func_84119908(ActivePokemon *arg0) {
     }
     arg0->unk_5C8[D_841911F4] = D_84183D50;
 }
-#undef CALL_FUNC_84111C8C
 
 void BattleAnim_UpdateModelEventSequence(ActivePokemon *arg0) {
     switch (arg0->unk_7F6) {

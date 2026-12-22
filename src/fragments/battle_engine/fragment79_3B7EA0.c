@@ -59,7 +59,7 @@ s32 func_841486B0(u8 arg0, u8 arg1) {
     }
     return v1;
 }
-extern void func_8414A180(void *, u8, u8);
+extern void func_8414A180(unk_func_8414A180 *, u8, u8);
 void func_841487A8(u8 *arg0) {
     u8 side;
     u8 other;
@@ -283,13 +283,13 @@ void func_84148D54(u8 arg0) {
     func_84148A4C(sp68);
     move = sp68[3];
     func_84156800((u8 *)Move_GetName(sp68[3]), 0);
-    func_84149D54(&sp70, other, move);
+    func_84149D54((Fragment79DamageContext *)&sp70, other, move);
     func_84149D0C(&sp70);
     func_841485A4(&r0, sp70.dmg, *(u16 *)(sp70.unk_14 + 0x2A));
     _bzero(sp68, 8);
     sp68[0] = arg0;
     func_84148A4C(sp68);
-    func_84149D54(&sp70, arg0, sp68[3]);
+    func_84149D54((Fragment79DamageContext *)&sp70, arg0, sp68[3]);
     func_84149D0C(&sp70);
     hp = sp70.dmg;
     func_841485A4(&r1, sp70.dmg, *(u16 *)(sp70.unk_14 + 0x2A));
@@ -302,7 +302,7 @@ void func_84148D54(u8 arg0) {
             if (i != own[1]) {
                 m = move + (u8)i * 0; // FAKE: (u8)i * 0 computes the u8 index first
                 func_84154820(arg0, i);
-                func_84149D54(&sp70, other, move);
+                func_84149D54((Fragment79DamageContext *)&sp70, other, move);
                 func_84149D0C(&sp70);
                 dmg = sp70.dmg * 1.5;
                 if (own[3] & 1) {
@@ -312,7 +312,7 @@ void func_84148D54(u8 arg0) {
                 _bzero(sp68, 8);
                 sp68[0] = arg0;
                 func_84148A4C(sp68);
-                func_84149D54(&sp70, arg0, sp68[3]);
+                func_84149D54((Fragment79DamageContext *)&sp70, arg0, sp68[3]);
                 func_84149D0C(&sp70);
                 func_841485A4(&r3, sp70.dmg, *(u16 *)(sp70.unk_14 + 0x2A));
                 if (!(dmg < ent->hp)) {
@@ -389,7 +389,7 @@ void func_84149294(u8 arg0) {
                 add = 80;
             }
             D_8419D7B0[1] = (D_8419D7B0[1] + add >= 0x100) ? 0xFF : D_8419D7B0[1] + add;
-            func_84156800(D_8419D7B0[0] * 88 + *ptr + 76, 0);
+            func_84156800(D_8419D7B0[0] * sizeof(BattleMon) + *ptr + 76, 0);
         }
     }
 }
@@ -421,28 +421,28 @@ u8 func_84149424(void) { return D_8419D7B2; }
 void func_84149430(Fragment79DamageContext *arg0) {
     if (arg0->power != 0) {
         if (arg0->type < 20) {
-            arg0->attack = *(u16 *)(arg0->attacker + 0x36);
-            arg0->defense = *(u16 *)(arg0->defender + 0x38);
-            if (arg0->unk_1C[3] & 0x10) {
+            arg0->attack = arg0->attacker->modifiedAttack;
+            arg0->defense = arg0->defender->modifiedDefense;
+            if (arg0->unk_1C->unk_03 & 0x10) {
                 arg0->defense <<= 1;
             }
-            if (arg0->attacker[1] == 118 && (arg0->attacker[0] == 104 || arg0->attacker[0] == 105)) {
+            if (arg0->attacker->heldItem == 118 && (arg0->attacker->species == 104 || arg0->attacker->species == 105)) {
                 arg0->attack <<= 1;
             }
         } else {
-            arg0->attack = *(u16 *)(arg0->attacker + 0x3C);
-            arg0->defense = *(u16 *)(arg0->defender + 0x3E);
-            if (arg0->unk_1C[3] & 8) {
+            arg0->attack = arg0->attacker->modifiedSpecialAttack;
+            arg0->defense = arg0->defender->modifiedSpecialDefense;
+            if (arg0->unk_1C->unk_03 & 8) {
                 arg0->defense <<= 1;
             }
-            if (arg0->attacker[1] == 163 && arg0->attacker[0] == 25) {
+            if (arg0->attacker->heldItem == 163 && arg0->attacker->species == 25) {
                 arg0->attack <<= 1;
             }
         }
-        if (arg0->defender[1] == 35 && arg0->defender[0] == 132) {
+        if (arg0->defender->heldItem == 35 && arg0->defender->species == 132) {
             arg0->defense += arg0->defense >> 1;
         }
-        arg0->level = arg0->attacker[0xC];
+        arg0->level = arg0->attacker->level;
     }
 }
 
@@ -458,8 +458,8 @@ void MoveDamage_ComputeBase_fragment79(void *arg0) {
             ctx->defense++;
         }
         ctx->damage = (((ctx->level * 2 / 5 + 2) * ctx->power * ctx->attack) / ctx->defense) / 50;
-        if (Item_BoostsType(ctx->attacker[1], ctx->type)) {
-            ctx->damage *= Item_GetEffectParam(ctx->attacker[1]) + 100;
+        if (Item_BoostsType(ctx->attacker->heldItem, ctx->type)) {
+            ctx->damage *= Item_GetEffectParam(ctx->attacker->heldItem) + 100;
             ctx->damage /= 100;
         }
         if (ctx->damage >= 999) {
@@ -476,56 +476,56 @@ void func_841496C0(Fragment79DamageContext *arg0) {
     if (ctx->unk_01 == 0xA5) {
         return;
     }
-    if (ctx->type == ctx->attacker[2] || ctx->type == ctx->attacker[3]) {
+    if (ctx->attacker->type1 == ctx->type || ctx->attacker->type2 == ctx->type) {
         ctx->damage += ctx->damage >> 1;
     }
     func_84124360(&ctx->damage, ctx->unk_06, ctx->type);
     if (ctx->effect == 0x97 && ctx->unk_06 == 1) {
         ctx->damage >>= 1;
     }
-    Type_ApplyEffectiveness(&ctx->damage, ctx->type, ctx->defender[2], ctx->defender[3], (ctx->defender[0x15] & 8) != 0);
+    Type_ApplyEffectiveness(&ctx->damage, ctx->type, ctx->defender->type1, ctx->defender->type2, (ctx->defender->unk_15 & 8) != 0);
 }
 
-void func_8414978C(u8 *arg0) {
-    u8 *ptr;
-    if (arg0[1] == 0xA5) {
+void func_8414978C(Fragment79DamageContext *arg0) {
+    Fragment79DamageContext *ptr;
+    if (arg0->unk_01 == 0xA5) {
         return;
     }
     ptr = arg0;
-    if (Type_GetEffectiveness(ptr[4], (*(u8 **)(ptr + 0x14))[2], (*(u8 **)(ptr + 0x14))[3],
-                       ((*(u8 **)(ptr + 0x14))[0x15] & 8) != 0) == 0) {
-        *(s32 *)(ptr + 0xC) = 0;
+    if (Type_GetEffectiveness(ptr->type, ptr->defender->type1, ptr->defender->type2,
+                       (ptr->defender->unk_15 & 8) != 0) == 0) {
+        ptr->damage = 0;
     }
 }
 
-void func_841497E8(void *arg0) {
-    u8 *state = arg0;
+void func_841497E8(Fragment79DamageContext *arg0) {
+    Fragment79DamageContext *state = arg0;
 
-    switch (state[2]) {
+    switch (state->effect) {
         case 99:
-            state[3] = Audio_LookupScaledRatio_fragment79(*(u16 *)(*(u8 **)(state + 0x10) + 0x28),
-                                                          *(u16 *)(*(u8 **)(state + 0x10) + 0x2A));
+            state->power = Audio_LookupScaledRatio_fragment79(state->attacker->hp,
+                                                          state->attacker->maxHp);
             func_84149430(state);
             break;
         case 121:
             func_84149430(state);
-            state[3] = (*(u8 **)(state + 0x10))[0x14] * 10 / 25;
+            state->power = state->attacker->friendship * 10 / 25;
             break;
         case 122:
             func_84149430(state);
-            state[3] = 52;
+            state->power = 52;
             break;
         case 123:
             func_84149430(state);
-            state[3] = (-(*(u8 **)(state + 0x10))[0x14] * 10 + 2550) / 25;
+            state->power = (-state->attacker->friendship * 10 + 2550) / 25;
             break;
         case 126:
             func_84149430(state);
-            state[3] = 64;
+            state->power = 64;
             break;
         case 135:
-            state[4] = func_84126EDC(*(u16 *)(*(u8 **)(state + 0x10) + 0x40));
-            state[3] = func_84126E88(*(u16 *)(*(u8 **)(state + 0x10) + 0x40));
+            state->type = func_84126EDC(state->attacker->dvs);
+            state->power = func_84126E88(state->attacker->dvs);
             func_84149430(state);
             break;
         default:
@@ -544,12 +544,12 @@ void func_84149928(void *arg0) {
     Fragment79DamageContext *ctx = arg0;
     switch (ctx->effect) {
     case 38:
-        if (ctx->attacker[0xC] >= ctx->defender[0xC]) {
+        if (ctx->attacker->level >= ctx->defender->level) {
             ctx->damage = 65535;
         }
         return;
     case 40:
-        ctx->damage = *(u16 *)(ctx->defender + 0x28) >> 1;
+        ctx->damage = ctx->defender->hp >> 1;
         if (!ctx->damage) {
             ctx->damage++;
         }
@@ -562,23 +562,24 @@ void func_84149928(void *arg0) {
         }
         return;
     case 87:
-        ctx->damage = ctx->attacker[0xC];
+        ctx->damage = ctx->attacker->level;
         return;
     case 88:
-        ctx->damage = ctx->attacker[0xC] * 0.75;
+        ctx->damage = ctx->attacker->level * 0.75;
         return;
     default:
         MoveDamage_ComputeBase_fragment79(ctx);
         return;
     }
 }
-void func_84149A50(void *arg0) {
-    u8 *value;
+
+void func_84149A50(Fragment79DamageContext *arg0) {
+    Fragment79DamageContext *value;
     value = arg0;
-    if (value[0] & 1) {
+    if (value->unk_00 & 1) {
         return;
     }
-    if (value[2] == 0x26 || value[2] == 0x28 || value[2] == 0x29 || value[2] == 0x57 || value[2] == 0x58 || value[2] == 0x94) {
+    if (value->effect == 0x26 || value->effect == 0x28 || value->effect == 0x29 || value->effect == 0x57 || value->effect == 0x58 || value->effect == 0x94) {
         func_8414978C(value);
     } else {
         func_841496C0(value);
@@ -588,61 +589,61 @@ void func_84149A50(void *arg0) {
 /* mkdraft:func_84149AC8 begin */
 
 
-void func_84149AC8(void *arg0) {
+void func_84149AC8(Fragment79DamageContext *arg0) {
     s32 mask;
 
-    if (((u8 *)arg0)[0] & 2) {
+    if (arg0->unk_00 & 2) {
         return;
     }
-    switch (((u8 *)arg0)[2]) {
+    switch (arg0->effect) {
     case 92:
-        if ((*(u16 *)(*(u8 **)(((u8 *)arg0) + 0x10) + 0x26) & 7) == 0) {
-            *(s32 *)(((u8 *)arg0) + 0xC) = 0;
+        if ((arg0->attacker->statusCondition & 7) == 0) {
+            arg0->damage = 0;
         }
         break;
     case 101:
-        if (*(s32 *)(((u8 *)arg0) + 0xC) >= *(u16 *)(*(u8 **)(((u8 *)arg0) + 0x14) + 0x28)) {
-            *(s32 *)(((u8 *)arg0) + 0xC) = *(u16 *)(*(u8 **)(((u8 *)arg0) + 0x14) + 0x28) - 1;
+        if (arg0->damage >= arg0->defender->hp) {
+            arg0->damage = arg0->defender->hp - 1;
         }
         break;
     case 117:
-        mask = (*(u8 *)(*(u8 **)(((u8 *)arg0) + 0x10) + 0x16) & 1) ? 1 : 0;
-        *(s32 *)(((u8 *)arg0) + 0xC) <<= *(u8 *)(*(u8 **)(((u8 *)arg0) + 0x10) + 0x1A) + mask;
-        if (*(s32 *)(((u8 *)arg0) + 0xC) >= 0x10000) {
-            *(s32 *)(((u8 *)arg0) + 0xC) = 0xFFFF;
+        mask = (arg0->attacker->unk_16 & 1) ? 1 : 0;
+        arg0->damage <<= arg0->attacker->unk_1A + mask;
+        if (arg0->damage >= 0x10000) {
+            arg0->damage = 0xFFFF;
         }
         break;
     case 119:
-        if (*(u8 *)(*(u8 **)(((u8 *)arg0) + 0x10) + 0x20) != 0) {
-            *(s32 *)(((u8 *)arg0) + 0xC) <<= *(u8 *)(*(u8 **)(((u8 *)arg0) + 0x10) + 0x20) + 0x1F;
+        if (arg0->attacker->unk_20 != 0) {
+            arg0->damage <<= arg0->attacker->unk_20 + 0x1F;
         }
-        if (*(s32 *)(((u8 *)arg0) + 0xC) >= 0x10000) {
-            *(s32 *)(((u8 *)arg0) + 0xC) = 0xFFFF;
+        if (arg0->damage >= 0x10000) {
+            arg0->damage = 0xFFFF;
         }
         break;
     case 126:
     case 147:
-        if (*(u8 *)(*(u8 **)(((u8 *)arg0) + 0x14) + 0x17) & 0x20) {
-            *(s32 *)(((u8 *)arg0) + 0xC) <<= 1;
-            if (*(s32 *)(((u8 *)arg0) + 0xC) >= 0x10000) {
-                *(s32 *)(((u8 *)arg0) + 0xC) = 0xFFFF;
+        if (arg0->defender->unk_17 & 0x20) {
+            arg0->damage <<= 1;
+            if (arg0->damage >= 0x10000) {
+                arg0->damage = 0xFFFF;
             }
         }
         break;
     case 146:
     case 149:
-        if (*(u8 *)(*(u8 **)(((u8 *)arg0) + 0x14) + 0x17) & 0x40) {
-            *(s32 *)(((u8 *)arg0) + 0xC) <<= 1;
-            if (*(s32 *)(((u8 *)arg0) + 0xC) >= 0x10000) {
-                *(s32 *)(((u8 *)arg0) + 0xC) = 0xFFFF;
+        if (arg0->defender->unk_17 & 0x40) {
+            arg0->damage <<= 1;
+            if (arg0->damage >= 0x10000) {
+                arg0->damage = 0xFFFF;
             }
         }
         break;
     case 150:
-        if (*(s32 *)(*(u8 **)(((u8 *)arg0) + 0x14) + 0x48) != 0) {
-            *(s32 *)(((u8 *)arg0) + 0xC) <<= 1;
-            if (*(s32 *)(((u8 *)arg0) + 0xC) >= 0x10000) {
-                *(s32 *)(((u8 *)arg0) + 0xC) = 0xFFFF;
+        if (arg0->defender->minimized != 0) {
+            arg0->damage <<= 1;
+            if (arg0->damage >= 0x10000) {
+                arg0->damage = 0xFFFF;
             }
         }
         break;
@@ -677,7 +678,7 @@ extern s8 Move_GetPower(u8);
 extern u8 Move_GetType(u8);
 
 
-void func_84149D54(void *arg0, u8 arg1, u8 arg2) {
+void func_84149D54(Fragment79DamageContext *arg0, u8 arg1, u8 arg2) {
     u8 *records;
     s32 *info;
     u8 *defender;
@@ -711,29 +712,29 @@ void func_84149D54(void *arg0, u8 arg1, u8 arg2) {
 }
 /* mkdraft:func_84149D54 end */
 
-u8 func_84149E58(u8 *arg0) {
-    if (arg0[1] == 8) {
-        if ((*(u16 *)(*(u8 **)(arg0 + 8) + 0x26) & 7) == 0) {
+u8 func_84149E58(unk_func_8414A180 *arg0) {
+    if (arg0->effect == 8) {
+        if ((arg0->defender->statusCondition & 7) == 0) {
             return 1;
         }
     }
-    if ((*(u8 **)(arg0 + 8))[0x18] & 0x10) {
-        if (arg0[1] == 3) {
+    if (arg0->defender->unk_18 & 0x10) {
+        if (arg0->effect == 3) {
             return 1;
         }
-        if (arg0[1] == 8) {
+        if (arg0->effect == 8) {
             return 1;
         }
     }
     return 0;
 }
 
-s32 func_84149EC8(u8 *arg0) {
-    u8 *value;
-    value = *(u8 **)(arg0 + 8);
-    if (value[0x19] & 0x20) {
-        if (value[0x17] & 0x40) {
-            if (arg0[0] == 0x59 || arg0[0] == 0x5A || arg0[0] == 0xDE) {
+s32 func_84149EC8(unk_func_8414A180 *arg0) {
+    unk_func_84154C10 *value;
+    value = arg0->defender;
+    if (value->unk_19 & 0x20) {
+        if (value->unk_17 & 0x40) {
+            if (arg0->unk_00 == 0x59 || arg0->unk_00 == 0x5A || arg0->unk_00 == 0xDE) {
                 return 0;
             }
         }
@@ -743,71 +744,71 @@ s32 func_84149EC8(u8 *arg0) {
 }
 void func_84149EC8_padding(void) {}
 
-u8 func_84149F30(u8 *arg0) {
-    if (arg0[0] == 0x57) {
-        if (arg0[3] == 1) {
+u8 func_84149F30(unk_func_8414A180 *arg0) {
+    if (arg0->unk_00 == 0x57) {
+        if (arg0->unk_03 == 1) {
             return 1;
         }
-        if (arg0[3] == 2) {
-            arg0[2] = 0x80;
+        if (arg0->unk_03 == 2) {
+            arg0->accuracy = 0x80;
         }
     }
     return 0;
 }
 
 extern void func_84124410(u8 *, u8, u8, u8 *);
-void func_84149F74(u8 *arg0) {
-    u8 *value = *(u8 **)(arg0 + 8);
-    if (!(value[0x15] & 8)) {
-        func_84124410(arg0 + 2, (*(u8 **)(arg0 + 4))[0x12], value[0x13], arg0);
+void func_84149F74(unk_func_8414A180 *arg0) {
+    unk_func_84154C10 *value = arg0->defender;
+    if (!(value->unk_15 & 8)) {
+        func_84124410(&arg0->accuracy, arg0->attacker->statStages[5], value->statStages[6], arg0);
     }
 }
 
 /* mkdraft:func_84149FB8 begin */
 
 
-void func_84149FB8(u8 *arg0) {
+void func_84149FB8(unk_func_8414A180 *arg0) {
     s32 temp_v0_2;
     s32 temp_v1;
     u8 temp_v1_2;
-    void *temp_v0;
+    unk_func_84154C10 *temp_v0;
 
     if (func_84149E58(arg0) != 0) {
-        arg0[2] = 0;
+        arg0->accuracy = 0;
         return;
     }
     if (func_84149EC8(arg0) != 0) {
-        arg0[2] = 0xFF;
+        arg0->accuracy = 0xFF;
         return;
     }
     if (func_84149F30(arg0) != 0) {
-        arg0[2] = 0xFF;
+        arg0->accuracy = 0xFF;
         return;
     }
-    temp_v0 = *(void **)(arg0 + 4);
-    if (*(u8 *)((u8 *)temp_v0 + 0x18) & 1) {
-        arg0[2] = 0xFF;
+    temp_v0 = arg0->attacker;
+    if (temp_v0->unk_18 & 1) {
+        arg0->accuracy = 0xFF;
         return;
     }
-    temp_v1 = arg0[1];
+    temp_v1 = arg0->effect;
     if (temp_v1 == 0x11) {
-        arg0[2] = 0xFF;
+        arg0->accuracy = 0xFF;
         return;
     }
     if (temp_v1 == 0x5C) {
-        if (!(*(u16 *)((u8 *)temp_v0 + 0x26) & 7)) {
-            arg0[2] = 0;
+        if (!(temp_v0->statusCondition & 7)) {
+            arg0->accuracy = 0;
             return;
         }
     }
     func_84149F74(arg0);
-    if (Item_GetEffect(*(*(u8 **)(arg0 + 8) + 1)) == 0x4D) {
-        temp_v0_2 = Item_GetEffectParam(*(*(u8 **)(arg0 + 8) + 1));
-        temp_v1_2 = arg0[2];
+    if (Item_GetEffect(arg0->defender->heldItem) == 0x4D) {
+        temp_v0_2 = Item_GetEffectParam(arg0->defender->heldItem);
+        temp_v1_2 = arg0->accuracy;
         if ((s32)temp_v1_2 >= temp_v0_2) {
-            arg0[2] = (temp_v1_2 - temp_v0_2) & 0xFF;
+            arg0->accuracy = (temp_v1_2 - temp_v0_2) & 0xFF;
         } else {
-            arg0[2] = 0;
+            arg0->accuracy = 0;
         }
     }
 }
@@ -838,7 +839,7 @@ void func_8414A144(u8 *arg0) {
 extern s8 Move_GetEffect(u8);
 extern s8 Move_GetAccuracy(u8);
 
-void func_8414A180(void *arg0, unsigned char arg1, u8 arg2)
+void func_8414A180(unk_func_8414A180 *arg0, unsigned char arg1, u8 arg2)
 {
   u8 *sp24;
   int new_var2;
