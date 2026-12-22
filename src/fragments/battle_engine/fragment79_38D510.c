@@ -18,11 +18,11 @@ void func_8411DCCC(u8 *arg0, f32 *arg1) {
     arg1[0] = ((ActivePokemon *)arg0)->displayObject.unk_024.x;
     arg1[2] = ((ActivePokemon *)arg0)->displayObject.unk_024.z;
     index = func_8411E1F8((s32)arg0);
-    if ((((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_02 & 2) != 0) {
+    if ((((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_02 & BATTLE_SNAPSHOT_SIDE_FLAG_FLYING) != 0) {
         arg1[1] = ((ActivePokemon *)arg0)->unk_638 + 200.0f;
     } else {
         index = func_8411E1F8((s32)arg0);
-        if ((((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_02 & 4) != 0) {
+        if ((((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_02 & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) {
             arg1[1] = 0.0f;
         } else {
             arg1[1] = ((ActivePokemon *)arg0)->unk_638;
@@ -420,7 +420,7 @@ u8 func_8411E580(void *arg0, s32 arg1) {
         return (((ActivePokemon *)arg0)->unk_67C)[6];
     case 271:
     case 296:
-        if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_02 & 2) {
+        if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_02 & BATTLE_SNAPSHOT_SIDE_FLAG_FLYING) {
             if (((ActivePokemon *)arg0)->displayObject.modelId == 163) {
                 return (u32)(((ActivePokemon *)arg0)->unk_67C)[0xB] + 35.0f;
             } else if (((ActivePokemon *)arg0)->displayObject.modelId == 84) {
@@ -447,7 +447,7 @@ u8 func_8411E580(void *arg0, s32 arg1) {
     case 259:
         return (((ActivePokemon *)arg0)->unk_67C)[0x15];
     case 260:
-        if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_02 & 2) {
+        if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_02 & BATTLE_SNAPSHOT_SIDE_FLAG_FLYING) {
             if (((ActivePokemon *)arg0)->displayObject.modelId == 163) {
                 return (u32)(((ActivePokemon *)arg0)->unk_67C)[0x1A] + 30.0f;
             } else if (((ActivePokemon *)arg0)->displayObject.modelId == 84) {
@@ -473,7 +473,7 @@ u8 func_8411E580(void *arg0, s32 arg1) {
     case 269:
     case 270:
     case 295:
-        if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_02 & 2) {
+        if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_02 & BATTLE_SNAPSHOT_SIDE_FLAG_FLYING) {
             if (((ActivePokemon *)arg0)->displayObject.modelId == 163) {
                 return (u32)(((ActivePokemon *)arg0)->unk_67C)[0x38] + 35.0f;
             } else {

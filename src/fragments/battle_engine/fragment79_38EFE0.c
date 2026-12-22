@@ -15,7 +15,7 @@ s32 func_8411F770(s32 arg0) { if (arg0 == (s32)D_84191208) return 0; return 1; }
 
 extern void func_8411FEE8(u16);
 s32 func_8411F794(s32 arg0) {
-    if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[arg0].unk_02) & 0x2) != 0) {
+    if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[arg0].unk_02) & BATTLE_SNAPSHOT_SIDE_FLAG_FLYING) != 0) {
         func_8411FEE8(0);
         return 1;
     }
@@ -24,7 +24,7 @@ s32 func_8411F794(s32 arg0) {
 
 extern void func_8411FEE8(u16);
 s32 func_8411F7E0(s32 arg0) {
-    if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[arg0].unk_02) & 0x4) != 0) {
+    if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[arg0].unk_02) & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) {
         func_8411FEE8(0);
         return 1;
     }
@@ -229,11 +229,11 @@ void func_8411FF1C(void) {
         break;
     case 91:
         flags = ((unk_D_84193DD0 *)D_84193DD0)->unk_10[((unk_D_84193DD0 *)D_84193DD0)->unk_00].unk_02;
-        if (flags & 0x10) {
+        if (flags & BATTLE_SNAPSHOT_SIDE_FLAG_RAIN) {
             func_84109118(1);
-        } else if (flags & 0x20) {
+        } else if (flags & BATTLE_SNAPSHOT_SIDE_FLAG_SUN) {
             func_84109118(0);
-        } else if (flags & 0x40) {
+        } else if (flags & BATTLE_SNAPSHOT_SIDE_FLAG_SANDSTORM) {
             func_84109118(2);
         }
         func_84112DB8();

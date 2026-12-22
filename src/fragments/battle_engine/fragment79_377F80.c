@@ -185,7 +185,7 @@ void func_84108AF8(u8 *arg0) {
                 (*(s16 *)(*(u8 **)(object + 20)) == 317)) {
                 result = 1;
             }
-            if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_02 & 4) != 0) &&
+            if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_02 & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) &&
                 (object != NULL) && (*(u8 **)(object + 20) != NULL)) {
                 // Species 211 in the 4-mask case.
                 if (*(s16 *)(*(u8 **)(object + 20)) == 211) {

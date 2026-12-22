@@ -148,10 +148,10 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void BattleAnim_InitActorFromActionFlags(u8 *arg0) {
     func_8411EFE4((s32)arg0);
     Vec3f_SetComponentsDuplicate((f32 *)(arg0 + 48), 1.0f, 1.0f, 1.0f);
-    if ((((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_02 & 2) != 0 || (((ActivePokemon *)arg0)->unk_7F4 & 8) != 0) {
+    if ((((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_02 & BATTLE_SNAPSHOT_SIDE_FLAG_FLYING) != 0 || (((ActivePokemon *)arg0)->unk_7F4 & 8) != 0) {
         ((ActivePokemon *)arg0)->displayObject.unk_024.y = ((ActivePokemon *)arg0)->unk_650 + 200.0f;
     }
-    if ((((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_02 & 4) != 0) {
+    if ((((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_02 & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) {
         if (((ActivePokemon *)arg0)->displayObject.modelId != 50 && ((ActivePokemon *)arg0)->displayObject.modelId != 51) func_8411EE74(arg0);
     }
     arg0[28] = 0;
@@ -173,11 +173,11 @@ void func_84120960(void *arg0, void *arg1) {
     func_8411EF08((u8 *) D_8419120C);
     BattleAnim_InitActorFromActionFlags(D_84191208);
     BattleAnim_InitActorFromActionFlags(D_8419120C);
-    if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[0].unk_02 & 8) {
+    if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[0].unk_02 & BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED) {
         Vec3f_SetComponentsDuplicate((f32 *)((u8 *)D_84191208 + 0x30), D_84189C4C, D_84189C4C, D_84189C4C);
     }
     f1 = D_84189C54;
-    if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[1].unk_02 & 8) {
+    if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[1].unk_02 & BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED) {
         Vec3f_SetComponentsDuplicate((f32 *)((u8 *)D_8419120C + 0x30), f1, f1, f1);
     }
     func_8410B578(0.0f);
@@ -203,11 +203,11 @@ void func_84120AC4(void *arg0, void *arg1) {
     func_8411EF08((u8 *) D_8419120C);
     BattleAnim_InitActorFromActionFlags(D_84191208);
     BattleAnim_InitActorFromActionFlags(D_8419120C);
-    if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[0].unk_02 & 8) {
+    if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[0].unk_02 & BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED) {
         Vec3f_SetComponentsDuplicate((f32 *)((u8 *)D_84191208 + 0x30), D_84189C58, D_84189C58, D_84189C58);
     }
     f1 = D_84189C60;
-    if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[1].unk_02 & 8) {
+    if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[1].unk_02 & BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED) {
         Vec3f_SetComponentsDuplicate((f32 *)((u8 *)D_8419120C + 0x30), f1, f1, f1);
     }
     func_8410B578(0.0f);

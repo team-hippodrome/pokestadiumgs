@@ -131,19 +131,19 @@ void BattleSnapshot_BuildHeader(u8 *data, u8 arg1, u8 command) {
         snapshot->sides[side].color = (*display)->color;
         snapshot->sides[side].flags = 0;
         if (((u8 *)*display)[15] & 0x40)
-            snapshot->sides[side].flags |= 0x2;
+            snapshot->sides[side].flags |= BATTLE_SNAPSHOT_SIDE_FLAG_FLYING;
         if (((u8 *)*display)[15] & 0x20)
-            snapshot->sides[side].flags |= 0x4;
+            snapshot->sides[side].flags |= BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND;
         if (((u8 *)*display)[16] & 0x10)
-            snapshot->sides[side].flags |= 0x1;
+            snapshot->sides[side].flags |= BATTLE_SNAPSHOT_SIDE_FLAG_SUBSTITUTE;
         if (((u8 *)*display)[42])
-            snapshot->sides[side].flags |= 0x8;
+            snapshot->sides[side].flags |= BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED;
         if (sBattleContext->weather == 1)
-            snapshot->sides[side].flags |= 0x10;
+            snapshot->sides[side].flags |= BATTLE_SNAPSHOT_SIDE_FLAG_RAIN;
         else if (sBattleContext->weather == 2)
-            snapshot->sides[side].flags |= 0x20;
+            snapshot->sides[side].flags |= BATTLE_SNAPSHOT_SIDE_FLAG_SUN;
         else if (sBattleContext->weather == 3)
-            snapshot->sides[side].flags |= 0x40;
+            snapshot->sides[side].flags |= BATTLE_SNAPSHOT_SIDE_FLAG_SANDSTORM;
         change_base += 24;
         party++;
         side++;

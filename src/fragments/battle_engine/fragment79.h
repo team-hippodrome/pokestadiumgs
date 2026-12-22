@@ -140,6 +140,20 @@ struct BattleHeaderPartyView {
     u16 hp;
 };
 
+/* Visual state flags stored in BattleHeaderSide.flags (BattleSnapshot.sides[side].flags,
+   offsets +0x12 / +0x22). Populated by BattleSnapshot_BuildHeader from BattleMonRuntime
+   and sBattleContext->weather (//@src/fragments/battle_engine/fragment79_3A4030.c) and
+   modified by BattleSnapshot_SetSideFlags / BattleSnapshot_ClearSideFlags. */
+typedef enum BattleSnapshotSideFlags {
+    BATTLE_SNAPSHOT_SIDE_FLAG_SUBSTITUTE  = 0x01, // Active Substitute doll (model 0xFC; BattleMonRuntime +0x10 & 0x10)
+    BATTLE_SNAPSHOT_SIDE_FLAG_FLYING      = 0x02, // Airborne from Fly (BattleMonRuntime +0x0F & 0x40; +200.0f Y offset)
+    BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND = 0x04, // Underground from Dig (BattleMonRuntime +0x0F & 0x20)
+    BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED   = 0x08, // Shrunk from Minimize (BattleMonRuntime +0x2A != 0)
+    BATTLE_SNAPSHOT_SIDE_FLAG_RAIN        = 0x10, // Weather == 1 (Rain Dance)
+    BATTLE_SNAPSHOT_SIDE_FLAG_SUN         = 0x20, // Weather == 2 (Sunny Day)
+    BATTLE_SNAPSHOT_SIDE_FLAG_SANDSTORM   = 0x40  // Weather == 3 (Sandstorm)
+} BattleSnapshotSideFlags;
+
 struct BattleHeaderSide {
     u16 unk_00, hp, status, flags, dvs, unk_0A;
     ColorAdjustment color;

@@ -72,7 +72,7 @@ void func_84124604(u8 arg0, u8 arg1) {
         BattleSnapshot_InitCurrentHeader(arg0, 0xA);
     }
     if (D_841951E6 != 0) {
-        BattleSnapshot_SetCurrentSideFlags(arg0, 1);
+        BattleSnapshot_SetCurrentSideFlags(arg0, BATTLE_SNAPSHOT_SIDE_FLAG_SUBSTITUTE);
     }
 }
 
@@ -92,7 +92,7 @@ void func_841246AC(u8 arg0, u8 arg1) {
         BattleSnapshot_InitCurrentHeader(arg0, 0x11);
     }
     if (D_841951E6 != 0) {
-        BattleSnapshot_SetCurrentSideFlags(arg0, 1);
+        BattleSnapshot_SetCurrentSideFlags(arg0, BATTLE_SNAPSHOT_SIDE_FLAG_SUBSTITUTE);
     }
 }
 
@@ -2024,7 +2024,7 @@ void BattleCommand_019(void) {
         BattleSnapshot_AppendCurrentText(65);
         BattleSnapshot_SetCurrentMoveId(D_841951BF);
         BattleSnapshot_InitCurrentHeader(D_841951BD, 59);
-        BattleSnapshot_ClearCurrentSideFlags(D_841951BD, 6);
+        BattleSnapshot_ClearCurrentSideFlags(D_841951BD, BATTLE_SNAPSHOT_SIDE_FLAG_FLYING | BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND);
         if (BattleSnapshot_TryQueueCurrentDialogue(D_841951BC, -2, 60, 6, 5) == 0) {
             BattleSnapshot_TryQueueCurrentDialogue(D_841951BD, -2, 60, 5, 5);
         }

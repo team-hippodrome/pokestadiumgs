@@ -96,7 +96,7 @@ void BattleAnim_ModelDispatch_009(u8 *arg0, s32 arg1) {
     s32 index;
 
     index = func_8411E1F8(arg1);
-    if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_02) & 2) == 0) {
+    if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_02) & BATTLE_SNAPSHOT_SIDE_FLAG_FLYING) == 0) {
         func_8410DFC4(arg0, (void *)arg1);
     }
     if (func_8411DC80(*(u16 *)((u8 *)(D_841911E8) + 0x98),
