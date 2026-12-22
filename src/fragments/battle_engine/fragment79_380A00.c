@@ -7,6 +7,8 @@
 #include "4420.h"
 #include "638E0.h"
 #include "3280.h"
+#include "3EA20.h"
+#include "3FBE0.h"
 
 void BattleAnim_ModelDispatch_016(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     arg0->unk_24.fovy = 45.0f;
@@ -44,7 +46,7 @@ void func_841112C8(void) {
 }
 
 void func_84111348(ActivePokemon *arg0, s32 arg1) {
-    void (**temp_v0)(u8 *, s32);
+    void (**temp_v0)(S1_unk_D_86002F34_00C *, s32);
 
     temp_v0 = D_8418414C[arg1];
     D_841911E0->stages[0].update = temp_v0[0];
@@ -64,7 +66,7 @@ void func_84111348(ActivePokemon *arg0, s32 arg1) {
 }
 
 void func_841113F8(ActivePokemon *arg0, s32 arg1) {
-    void (**temp_v0)(u8 *, s32);
+    void (**temp_v0)(S1_unk_D_86002F34_00C *, s32);
 
     temp_v0 = D_8418414C[arg1];
     D_841911E4->stages[0].update = temp_v0[0];
@@ -83,6 +85,12 @@ void func_841113F8(ActivePokemon *arg0, s32 arg1) {
     D_841911E4->stages[6].context = arg0;
 }
 
+extern s32 Audio_FadeOutPlayer1Slow(void);
+extern void func_841089D8(s32);
+extern void Audio_PlayVoiceCue(s32, s16, s16, s32, s32);
+extern s32 func_8003F3BC(void *, s32);
+extern void func_8003F9AC(void *, s16, u16);
+extern void func_8003F2C4(s32, void *, s32);
 extern Vec3f D_841839C0;
 extern Vec3f D_841839CC;
 void BattleAnim_UpdateAudioProjections(S1_unk_D_86002F34_00C *arg0, u8 *arg1) {
@@ -251,7 +259,6 @@ void func_84111E50(ActivePokemon *arg0, s32 arg1) {
     }
 }
 
-extern void ModelAnim_SetEventFrame(void *, s16);
 
 void func_84111E80(ActivePokemon *arg0, s32 arg1) {
     if (!((arg0->displayObject.unk_054.unk_02) & 1) && (func_84111CF8(arg0) == 0)) {
@@ -259,7 +266,6 @@ void func_84111E80(ActivePokemon *arg0, s32 arg1) {
     }
 }
 
-extern s32 ModelAnim_IsEventTrackDone();
 void BattleAnim_ClearFinishedEventTrack(ActivePokemon *arg0) {
     u16 flags;
     if ((arg0->displayObject.unk_054.unk_02 & 1) != 0) return;
@@ -274,12 +280,11 @@ void BattleAnim_ClearFinishedEventTrack(ActivePokemon *arg0) {
     }
 }
 
-s32 ModelAnim_IsEventTrackDone();
 s32 func_84111FA4(ActivePokemon *arg0) {
     if ((arg0->displayObject.unk_054.unk_04) == 0) {
         return 1;
     }
-    if (ModelAnim_IsEventTrackDone() != 0) {
+    if (ModelAnim_IsEventTrackDone(arg0) != 0) {
         return 1;
     }
     return 0;
@@ -494,18 +499,18 @@ void func_8411281C(ActivePokemon *arg0) {
 void func_8411283C(ActivePokemon *arg0) {
     s32 index;
     s32 i;
-    u8 *elem;
+    S1_unk_D_86002F58_004_000 *elem;
 
     for (i = 0; i < 2; i++) {
-        elem = &arg0->afterimages[i];
+        elem = &arg0->afterimages[i].displayObject;
         ModelRenderer_AttachDisplayObject(elem);
         ModelRenderer_ClearDisplayObject(elem);
         Model_InitDisplayObject(elem, 0, arg0->unk_658, **(s32 **)(*(s32 *)(arg0->unk_5C0 + 0x38) + 8));
         index = func_8411E1F8(arg0);
         func_8003F9AC(arg0, arg0->displayObject.modelId, D_84193DD0->sides[index].dvs);
         func_8003F2C4(arg0->unk_5C0, (s32)elem, 0);
-        *(u8 *)(elem + 2) &= ~0x40;
-        *(u8 *)(elem + 1) &= ~1;
+        elem->unk_000.unk_02 &= ~0x40;
+        elem->unk_000.unk_01 &= ~1;
     }
 }
 /* mkdraft:func_8411283C end */
@@ -536,18 +541,18 @@ void func_841129E8(ActivePokemon *arg0, s16 arg1, s32 arg2) {
 void func_84112A40(ActivePokemon *arg0) {
     s32 index;
     s32 i;
-    u8 *elem;
+    S1_unk_D_86002F58_004_000 *elem;
 
     for (i = 0; i < 2; i++) {
-        elem = &arg0->afterimages[i];
+        elem = &arg0->afterimages[i].displayObject;
         ModelRenderer_ClearDisplayObject(elem);
         Model_InitDisplayObject(elem, 0, arg0->unk_658, **(s32 **)(*(s32 *)(arg0->unk_5C0 + 0x38) + 8));
         index = func_8411E1F8(arg0);
         func_8003F9AC(elem, arg0->displayObject.modelId, D_84193DD0->sides[index].dvs);
         ModelAnim_SetFrame(elem, 0);
         func_8003F2C4(arg0->unk_5C0, (s32)elem, 0);
-        *(u8 *)(elem + 2) &= ~0x40;
-        *(u8 *)(elem + 1) &= ~1;
+        elem->unk_000.unk_02 &= ~0x40;
+        elem->unk_000.unk_01 &= ~1;
     }
 }
 /* mkdraft:func_84112A40 end */
@@ -723,7 +728,7 @@ void func_84113014(ActivePokemon *arg0) {
     }
 }
 
-s32 func_841133EC(s32 arg0) {
+s32 func_841133EC(ActivePokemon *arg0) {
     return D_84193DDC & 0xD0;
 }
 
@@ -1208,7 +1213,6 @@ void func_84114A04(ActivePokemon *a) {
     a->unk_5C8[D_841911F4] = D_84183D50;
 }
 
-extern void Model_SetEnvMapMode();
 extern void func_84123F60(u8 *, s32);
 extern void func_84124104(u8 *, s32);
 void BattleAnim_UpdateMoveTimeline(ActivePokemon *arg0) {
@@ -1489,7 +1493,7 @@ void func_84115988(ActivePokemon *arg0) {
 
 void func_84115A24(ActivePokemon *arg0)
 {
-  if (ModelAnim_IsFinished() != 0)
+  if (ModelAnim_IsFinished(arg0) != 0)
   {
     arg0->displayObject.unk_000.unk_02 = (u8) ((arg0->displayObject.unk_000.unk_02) & 0xFFFD);
     arg0->unk_7F6 = 3;
