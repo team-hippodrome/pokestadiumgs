@@ -457,6 +457,14 @@ typedef struct {
 } MoveStatSide;
 extern MoveStatSide D_8419EE00[];
 
+/* MoveStatSide from unk_02 on, the selected moves and their stats (func_841565E0). */
+typedef struct {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 moves[4];
+    /* 0x05 */ u8 unk_05;
+    /* 0x06 */ u16 attack, defense, speed, special_attack, special_defense;
+} MoveStatSelected;
+
 typedef struct {
     f32 field_00;
     f32 field_04;

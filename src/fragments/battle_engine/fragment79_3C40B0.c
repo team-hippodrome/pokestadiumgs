@@ -310,10 +310,10 @@ s32 func_84154FC4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
 
 /* mkdraft:func_841551D4 begin */
 extern u8 *func_84156590(u8, u8);
-extern u8 *func_841565E0(u8 arg0);
+extern MoveStatSelected *func_841565E0(u8 arg0);
 
 void func_841551D4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
-    u8 *sp1C;
+    MoveStatSelected *sp1C;
     MoveStatRecord *temp_v0;
     BattleMonRuntime *temp_v1;
     BattleMon *temp_a1;
@@ -327,10 +327,10 @@ void func_841551D4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     arg0->statusCondition = temp_a1->statusCondition;
     arg0->type1 = temp_v1->type1;
     arg0->type2 = temp_v1->type2;
-    arg0->moves[0] = sp1C[1];
-    arg0->moves[1] = sp1C[2];
-    arg0->moves[2] = sp1C[3];
-    arg0->moves[3] = sp1C[4];
+    arg0->moves[0] = sp1C->moves[0];
+    arg0->moves[1] = sp1C->moves[1];
+    arg0->moves[2] = sp1C->moves[2];
+    arg0->moves[3] = sp1C->moves[3];
     arg0->pp[0] = temp_v1->pp[0];
     arg0->pp[1] = temp_v1->pp[1];
     arg0->pp[2] = temp_v1->pp[2];
@@ -343,11 +343,11 @@ void func_841551D4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     arg0->unmodifiedSpeed = temp_v0->speed;
     arg0->unmodifiedSpecialAttack = temp_v0->special_attack;
     arg0->unmodifiedSpecialDefense = temp_v0->special_defense;
-    arg0->modifiedAttack = *(u16 *)(sp1C + 6);
-    arg0->modifiedDefense = *(u16 *)(sp1C + 8);
-    arg0->modifiedSpeed = *(u16 *)(sp1C + 0xA);
-    arg0->modifiedSpecialAttack = *(u16 *)(sp1C + 0xC);
-    arg0->modifiedSpecialDefense = *(u16 *)(sp1C + 0xE);
+    arg0->modifiedAttack = sp1C->attack;
+    arg0->modifiedDefense = sp1C->defense;
+    arg0->modifiedSpeed = sp1C->speed;
+    arg0->modifiedSpecialAttack = sp1C->special_attack;
+    arg0->modifiedSpecialDefense = sp1C->special_defense;
     arg0->statStages[0] = temp_v1->statStages[0];
     arg0->statStages[1] = temp_v1->statStages[1];
     arg0->statStages[2] = temp_v1->statStages[2];

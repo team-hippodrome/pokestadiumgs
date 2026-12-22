@@ -395,7 +395,7 @@ void func_8414B9D0(void) {
     u8 inv;
     u8 hp;
     s32 lo;
-    u8 *mon;
+    BattleMon *mon;
     s32 a;
     u8 b;
 
@@ -425,11 +425,11 @@ void func_8414B9D0(void) {
             if (val == 0x80000000) {
                 val = (i / 4) * sizeof(BattleMon);
                 if (e->unk_00 & 2) {
-                    mon = (u8 *) party + val; mon += 0x18;
+                    mon = (BattleMon *)((u8 *)party + val); mon = (BattleMon *)((u8 *)mon + 0x18);
                     party = sBattleTeams[side];
-                    func_841485A4(&dmg, e->unk_08, *(u16 *)(mon + 0x28));
+                    func_841485A4(&dmg, e->unk_08, mon->maxHp);
                     do {
-                        b = (*(u16 *)(mon + 0x26) * 0xFF) / *(u16 *)(mon + 0x28);
+                        b = (mon->hp * 0xFF) / mon->maxHp;
                         val = func_8414A258();
                     } while (0);
                     val = (best - dmg - inv - 0x7F) * val;

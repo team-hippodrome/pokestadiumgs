@@ -255,8 +255,8 @@ u8 *func_84156590(u8 arg0, u8 arg1) {
     return (u8 *) &D_8419EE00[arg0].records[arg1];
 }
 
-u8 *func_841565E0(u8 arg0) {
-    return &D_8419EE00[arg0].unk_02;
+MoveStatSelected *func_841565E0(u8 arg0) {
+    return (MoveStatSelected *)&D_8419EE00[arg0].unk_02;
 }
 
 s32 func_84156618(u8 arg0, u8 arg1, u8 arg2) {

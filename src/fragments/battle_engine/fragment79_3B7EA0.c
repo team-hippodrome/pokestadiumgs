@@ -168,12 +168,12 @@ void func_84148AC8(u8 *arg0) {
     }
 }
 
-extern u8 *func_841565E0(s32);
+extern MoveStatSelected *func_841565E0(s32);
 void func_84148B40(u8 *arg0) {
     s32 i = 0;
     while (i != 4) {
-        u8 *value = func_841565E0(arg0[0]);
-        arg0[1] = *(value + i + 1);
+        MoveStatSelected *value = func_841565E0(arg0[0]);
+        arg0[1] = value->moves[i];
         if (arg0[1] > 0 && arg0[1] < 0xFC) {
             func_841487A8(arg0);
         }
