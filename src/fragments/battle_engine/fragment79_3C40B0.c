@@ -248,13 +248,13 @@ s32 func_84154FC4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     state = (u8 *) sBattleTeams[arg1] + arg2 * sizeof(BattleMon);
     side = D_8419E780 + (u32)arg1 * 0xCC + (u32)arg2 * 0x14;
 
-    arg0->species = state[0x18];
+    arg0->species = ((BattleTeam *)state)->party[0].species;
     arg0->heldItem = side[0x5C];
     side += 0x54;
     state += 0x18;
-    arg0->statusCondition = state[0x24];
-    arg0->type1 = Pokemon_GetType1(state[0]);
-    arg0->type2 = Pokemon_GetType2(state[0]);
+    arg0->statusCondition = ((BattleMon *)state)->statusCondition;
+    arg0->type1 = Pokemon_GetType1(((BattleMon *)state)->species);
+    arg0->type2 = Pokemon_GetType2(((BattleMon *)state)->species);
     arg0->moves[0] = side[0];
     arg0->moves[1] = side[1];
     arg0->moves[2] = side[2];
@@ -263,9 +263,9 @@ s32 func_84154FC4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     arg0->pp[1] = side[5];
     arg0->pp[2] = side[6];
     arg0->pp[3] = side[7];
-    arg0->level = state[0x1D];
-    arg0->hp = *(u16 *)(state + 0x26);
-    arg0->maxHp = *(u16 *)(state + 0x28);
+    arg0->level = ((BattleMon *)state)->level;
+    arg0->hp = ((BattleMon *)state)->hp;
+    arg0->maxHp = ((BattleMon *)state)->maxHp;
     arg0->unmodifiedAttack = ((unk_func_8415541C *)side)->attack;
     arg0->unmodifiedDefense = ((unk_func_8415541C *)side)->defense;
     arg0->unmodifiedSpeed = ((unk_func_8415541C *)side)->speed;
@@ -284,7 +284,7 @@ s32 func_84154FC4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     arg0->statStages[5] = 7;
     arg0->statStages[6] = 7;
     arg0->friendship = side[9];
-    arg0->dvs = *(u16 *)(state + 0x16);
+    arg0->dvs = ((BattleMon *)state)->dvs;
     arg0->substituteHp = 0;
     arg0->unk_15 = 0;
     arg0->unk_16 = 0;
