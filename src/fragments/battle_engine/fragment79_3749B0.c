@@ -194,7 +194,7 @@ void func_841054D4(void) {
     }
 }
 
-void func_841055D8(u8 *arg0) {
+void func_841055D8(S1_unk_D_86002F34_00C *arg0) {
     func_841054D4();
     func_84105B90(arg0);
     func_841052AC();
@@ -207,7 +207,7 @@ void func_841055D8(u8 *arg0) {
 extern u32 Gfx_AllocDisplayList(s32);
 extern s32 D_84190074;
 
-void func_84105630(u8 *arg0, s32 arg1) {
+void func_84105630(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     // Active scene transform state. Geo_NodePerspective reads the same
     // projection (0x24, 0x28) and camera (0x60) fields.
     //@src/340C0.c
@@ -242,7 +242,7 @@ void func_84105630(u8 *arg0, s32 arg1) {
     }
 }
 
-s32 func_8410580C(s32 arg0, u8 *arg1, s32 arg2) {
+s32 func_8410580C(s32 arg0, S1_unk_D_86002F34_00C *arg1, s32 arg2) {
     switch (arg0) {
     case 0:
         func_84105120();

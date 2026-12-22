@@ -2,8 +2,8 @@
 #include "fragment79.h"
 #include "geo.h"
 
-s32 func_84104FB0(u8 *arg0) {
-    return *(s32 *)(arg0 + 0x14);
+s32 func_84104FB0(S1_unk_D_86002F58_004_000 *arg0) {
+    return *(s32 *)((u8 *) &arg0->unk_000.unk_14);
 }
 
 Gfx *func_84104FB8(Gfx *gfx, s32 frame) {
