@@ -574,7 +574,7 @@ void BattleSnapshot_SetTrainerDialogue(void *arg0, u8 arg1, s16 arg2, u16 arg3, 
     s32 sp28;
     u8 *s0 = (u8 *)arg0 + 0x1F6;
 
-    Text_FormatString(s0, 0x80, sBattleTeams[arg1]->unk_49B[0] + 0x4C, arg4);
+    Text_FormatString(s0, 0x80, sBattleTeams[arg1]->unk_49B + 0x4C, arg4);
     Text_GetFaceTagArgs(&sp2C, &sp28, s0);
     s0[0x80] = arg1;
     s0[0x81] = arg1;
@@ -784,7 +784,7 @@ void BattleText_CollectEntriesForSide(u8 side) {
         parameter1 = 0;
         parameter0 = 0;
         code = 0;
-        Text_GetBattleTriggerTagArgs(&code, &parameter0, &parameter1, Text_GetString(sBattleTeams[side]->unk_49B[0] + 76, text_id));
+        Text_GetBattleTriggerTagArgs(&code, &parameter0, &parameter1, Text_GetString(sBattleTeams[side]->unk_49B + 76, text_id));
         if (code > 0) {
             ((BattleTrainerDialogueState *)sBattleTrainerDialogue)[side].availableMask |= 1 << code;
             entry = ((BattleTrainerDialogueState *)sBattleTrainerDialogue)[side].entries[((BattleTrainerDialogueState *)sBattleTrainerDialogue)[side].count];

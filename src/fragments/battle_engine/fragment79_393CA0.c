@@ -4685,14 +4685,14 @@ void func_84130EA8(void) {
         }
     }
     if ((s16) D_841951E8 > 0) {
-        if (M2C_FIELD(sBattleTeams[D_841951BC], u8 *, 0x49A) != 0) {
+        if (sBattleTeams[D_841951BC]->comActive != 0) {
             if (func_800630C0(D_841951BF) != 0) {
                 func_841562BC(D_841951BD, M2C_FIELD(sBattleTeams[D_841951BD], u8 *, 0xA), 1);
             } else {
                 func_841562BC(D_841951BD, M2C_FIELD(sBattleTeams[D_841951BD], u8 *, 0xA), 4);
             }
         }
-        if (M2C_FIELD(sBattleTeams[D_841951BD], u8 *, 0x49A) != 0) {
+        if (sBattleTeams[D_841951BD]->comActive != 0) {
             if (func_800630C0(D_841951BF) != 0) {
                 func_841562BC(D_841951BC, M2C_FIELD(sBattleTeams[D_841951BC], u8 *, 0xA), 0);
             } else {

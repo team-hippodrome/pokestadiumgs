@@ -2720,7 +2720,8 @@ struct BattleTeam {
     /* 0x438 */ BattleMonRuntime activeMon;
     /* 0x48C */ char trainerName[14];
     /* 0x49A */ u8 comActive;
-    /* 0x49B */ u8 unk_49B[0x45];
+    /* 0x49B */ u8 unk_49B;
+    /* 0x49C */ u8 unk_49C[0x44];
 }; // size = 0x4E0 (JP 0x4B0)
 extern BattleTeam *sBattleTeams[];
 extern BattleMonRuntime *sBattleActiveMons[];

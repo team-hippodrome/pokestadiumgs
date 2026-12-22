@@ -22,29 +22,29 @@ void func_8414A2F0(arg0, arg1)
 
     buf = (u8 *)((u32)scratch & ~7U);
     if (arg1 != 0xFF) {
-        _bzero((u8 *) sBattleTeams[arg0] + 0x49C, 0x44);
+        _bzero(sBattleTeams[arg0]->unk_49C, 0x44);
         if (arg1 != 0) {
             Dma_ReadRomChunks(buf, (end = D_15833A0 + idx * 0x44) - 0x44, end, 0);
-            _bcopy(buf, (u8 *) sBattleTeams[arg0] + 0x49C, 0x44);
+            _bcopy(buf, sBattleTeams[arg0]->unk_49C, 0x44);
         }
     }
 }
 
 u8 *func_8414A3A0(u8 arg0) {
-    return (u8 *) sBattleTeams[arg0] + 0x49C;
+    return sBattleTeams[arg0]->unk_49C;
 }
 
 s32 func_8414A3C0(u8 arg0, u32 arg1) {
-    return (*(u32 *)((u8 *) sBattleTeams[arg0] + 0x49C) & arg1) != 0;
+    return (*(u32 *)(sBattleTeams[arg0]->unk_49C) & arg1) != 0;
 }
 
 void func_8414A3E8(void) {
     s32 i;
-    u8 **p;
+    BattleTeam **p;
     p = sBattleTeams;
     i = 0;
     do {
-        func_8414A2F0(i, (*p)[0x49A]);
+        func_8414A2F0(i, (*p)->comActive);
         i++;
         p++;
     } while (i != 2);
