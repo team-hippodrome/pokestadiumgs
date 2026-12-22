@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION_FLAGS = {
     "us": ["-DVERSION_US=1"],
     "jp": ["-DVERSION_JP=1"],
+    "eu": ["-DVERSION_EU=1"],
 }
 
 

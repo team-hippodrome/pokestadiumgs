@@ -28,8 +28,10 @@ else
 endif
 
 #### Defaults ####
-# Target game version. Currently only the following version is supported:
+# Target game version. Currently the following versions are supported:
 #   us   N64 US (default)
+#   jp   N64 JP
+#   eu   N64 EU (English)
 VERSION ?= us
 # If COMPARE is 1, check the output md5sum after building
 COMPARE ?= 1
@@ -113,8 +115,10 @@ ifeq ($(VERSION),us)
   BUILD_DEFINES   += -DVERSION_US=1
 else ifeq ($(VERSION),jp)
   BUILD_DEFINES   += -DVERSION_JP=1  
+else ifeq ($(VERSION),eu)
+  BUILD_DEFINES   += -DVERSION_EU=1
 else
-$(error Invalid VERSION variable detected. Please use 'us' or jp')
+$(error Invalid VERSION variable detected. Please use 'us', 'jp' or 'eu')
 endif
 
 
