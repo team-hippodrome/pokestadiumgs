@@ -43,6 +43,7 @@ s32 func_8007126C(s32 arg0, s32 arg1, s32 arg2) {
 /*
  * Reads the entry's pad[0] byte as a 1-based index; returns 0 when it is zero, otherwise func_8007126C(arg0, index - 1, value).
  * Called by func_800714E8 (same file).
+ * Unreachable in US: only caller func_800714E8 (same file) has no static callers.
  */
 s32 func_800712DC(s32 arg0, void *arg1) {
     u8 value = ((R *)arg1)->pad[0];
@@ -59,6 +60,7 @@ finish:
 /*
  * Sums the value field of up to six consecutive entries, stopping at an entry whose pad[0] is 0 or at least 0xFC. Returns the sum.
  * Called by func_800714E8 (same file).
+ * Unreachable in US: only caller func_800714E8 (same file) has no static callers.
  */
 s32 func_8007131C(R *arg0){s32 result=0; s32 count=0; s32 i,j,k; R *p=arg0; while(count<6){if(p->pad[0]==0||p->pad[0]>=0xFC)break;result+=p->value;count++;p++;} for(i=0;i<count;i++)for(j=i+1;j<count;j++)for(k=j+1;k<count;k++){s32 v=arg0[i].value+arg0[j].value+arg0[k].value;if(result>=v)result=v;}return result;}
 

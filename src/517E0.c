@@ -933,7 +933,8 @@ extern void Save_ResetTypedRecord(s32,s32); extern void Save_CommitTypedRecord(s
 extern void func_800555B4(s32);
 extern void func_8005565C(s32);
 /* Resets every record of each loaded save bank (0-3) to its blank-save default and commits it (the bank helpers called with 1 use Save_ResetAndCommitTypedRecord),
- * then selects team group 0 (D_800972C0). Called from the Options fragment (//@src/fragments/options/fragment22_14B090.c). */
+ * then selects team group 0 (D_800972C0). Called from the Options fragment (//@src/fragments/options/fragment22_14B090.c).
+ * pj64 (Dec 20 hunt on a382167): hit deleting saved data in Options, called from func_827020F4+0x34. */
 void Save_ResetLoadedBanks(void) {
     u8 *record = (u8 *)&D_801281C0;
     s32 i = 0;
@@ -1267,7 +1268,8 @@ void func_80053A30(void) {
 }
 
 /* Unpacks a stored record 0x1B entry (arg1) into arg0: its name (GbText_DecodeString), word 0x0C and six Pokemon expanded
- * from 0x3C to 0x58 bytes by func_80051830. Called by Deck_ReadSaveEntry. */
+ * from 0x3C to 0x58 bytes by func_80051830. Called by Deck_ReadSaveEntry.
+ * JP Mobile Stadium only: record type 0x1B (27) is only opened by //@src/fragments/mobile_stadium/fragment7_C4C10.c. */
 void func_80053A50(u8 *arg0, u8 *arg1) {
     u8 *destination;
     u8 *source;
@@ -1388,7 +1390,8 @@ s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
 extern void GbMail_ExportRecord(s32,s32); void func_80053DDC(s32 a0,s32 a1){GbMail_ExportRecord(a1,a0);}
 
 /* Packs an in-memory record 0x1B entry (arg0) into its stored layout (arg1); inverse of func_80053A50.
- * Called by Save_WriteRecordEntry. */
+ * Called by Save_WriteRecordEntry.
+ * JP Mobile Stadium only: record type 0x1B (27) is only opened by //@src/fragments/mobile_stadium/fragment7_C4C10.c. */
 void func_80053E08(u8 *arg0, u8 *arg1) {
     u8 *var_s2;
     s32 var_s1;
@@ -1630,10 +1633,10 @@ s32 Save_SetAcademySectionClearFlag(s32 arg0, u8 arg1) {
     return result;
 }
 
-/* Returns byte arg0 (0-2) of the array at 0x48 in save record 0x13. Called by the mini-game select and the
- * Pokemon Quiz (//@src/fragments/pokemon_quiz/fragment45_22FAD0.c).
+/* Returns the Pokemon Quiz best score for difficulty arg0 (0-2) from byte 0x48 + arg0 of save record 0x13. Called by
+ * the mini-game select and the Pokemon Quiz (//@src/fragments/pokemon_quiz/fragment45_22FAD0.c).
  * pj64 (Dec 20 hunt on a382167): hit in scene "minigame 1p quiz", called from func_87E11BA4+0x70. */
-u8 func_80054668(s32 arg0) {
+u8 Save_GetQuizBestScore(s32 arg0) {
     u8 result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[Save_GetRecordBank(0x13, -1)].unk0 & 1) != 0 && arg0 < 3) {
         result = ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_48[arg0];
@@ -1643,9 +1646,10 @@ u8 func_80054668(s32 arg0) {
 
 extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 
-/* Sets byte arg0 (0-2) of the array at 0x48 in save record 0x13 and marks it dirty; returns 1 when it changed.
- * Called by func_8AB0D20C in the Pokemon Quiz (//@src/fragments/pokemon_quiz/fragment45_22FAD0.c). */
-s32 func_800546E0(s32 arg0, u8 arg1) {
+/* Stores a new Pokemon Quiz best score arg1 for difficulty arg0 (0-2) at byte 0x48 + arg0 of save record 0x13 and marks
+ * it dirty; returns 1 when it changed. Called by func_8AB0D20C (//@src/fragments/pokemon_quiz/fragment45_22FAD0.c).
+ * pj64 (Dec 20 hunt on a382167): hit setting a new 1P Quiz high score, called from func_8AB0D20C+0x64. */
+s32 Save_SetQuizBestScore(s32 arg0, u8 arg1) {
     s32 result = 0;
     Func80051780Entry *record;
     record = &((Func80051780Entry *)&D_801281C0)[Save_GetRecordBank(0x13, -1)];
@@ -2354,7 +2358,8 @@ void func_80055DC4(s32 arg0, u8 arg1) {
 extern s32 Save_GetRecordBank(s32 arg0, s32 arg1);
 s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
 extern s32 Save_WriteRecordEntry(s32, s32, s32, u8 *);
-/* Writes arg1 as entry 0x22 + arg0 (arg0 0-35) of save record 0x1E when it differs. Called by func_88B05494 in Mystery Gift. */
+/* Writes arg1 as entry 0x22 + arg0 (arg0 0-35) of save record 0x1E when it differs. Called by func_88B05494 in Mystery Gift.
+ * pj64 (Dec 20 hunt on a382167): hit receiving a Mystery Gift room decoration, called from func_88B05494+0x44. */
 void func_80055E54(s32 arg0, u8 arg1)
 {
     s32 check;

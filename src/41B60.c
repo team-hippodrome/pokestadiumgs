@@ -313,7 +313,8 @@ void SceneLoader_LoadAnimation(void *arg0)
 /* mkdraft:SceneLoader_LoadAnimation end */
 
 /* Loader thread request kind 8: loads file `id` of the image archive (D_80126F28) through its 0xF000-byte
- * buffer into the request's destination; sets data, or NULL. */
+ * buffer into the request's destination; sets data, or NULL.
+ * Unreachable in US: kind-8 image requests are only queued by SceneLoader_RequestImageLoad, which has no static callers. */
 void SceneLoader_LoadImage(void *arg0) {
     s32 temp_v0;
 
@@ -445,7 +446,8 @@ void SceneLoader_OpenImageArchive(void) {
 
 /* Returns 1 if pointer `arg0` points at an entry of the -1-terminated species list D_8009F428
  * (Charmander line, Magmar, Moltres, Koffing, Weezing, Ponyta, Rapidash, Articuno, Vaporeon, Gastly).
- * Compares addresses, not species values. Called by SceneLoader_RequestModelLoad. */
+ * Compares addresses, not species values. Called by SceneLoader_RequestModelLoad.
+ * pj64 (Dec 20 hunt on a382167): hit in Gym Leader Castle, Gold/Crystal trade evolution, and Debug Creating Icon. */
 s32 SceneLoader_IsEffectSpecies(s16 *arg0) {
     s16 *ptr = D_8009F428;
     s32 result = 0;

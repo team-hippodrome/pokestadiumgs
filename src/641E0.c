@@ -27,7 +27,8 @@ s32 *Item_GetName(u8 arg0) {
 }
 
 /* Returns the name of Red/Blue/Yellow item `arg0` from text file 0xA (MASTER BALL, ULTRA BALL, GREAT BALL, POKe BALL, TOWN MAP, ...), or the empty string D_800A5154. Gen 1 counterpart of Item_GetName (text file 8).
- * Called by the Lab support code (//@src/fragments/lab_common_support/fragment39_1DA9F0.c). */
+ * Called by the Lab support code (//@src/fragments/lab_common_support/fragment39_1DA9F0.c).
+ * pj64 (Dec 20 hunt on a382167): hit browsing items in Gen 1 Red Lab PC, called from func_88A00938+0x18. */
 s32 *Item_GetGen1Name(u8 arg0) {
     s32 *temp_v0;
     s32 *var_v1;
@@ -291,6 +292,7 @@ s32 Pokemon_CanLearnGen1Machine(u8 species, u8 machine)
 /**
  * Converts the move id to a Gen 1 machine number (func_80063044) and calls Pokemon_CheckGen1MachineTable on the species, but the function returns void so the result is dropped; Pokemon_CanLearnMoveByGen1Machine is the same lookup returning its result.
  * Called by func_88202FD4 (//@src/fragments/lab_pc/fragment31_175260.c).
+ * pj64 (Dec 20 hunt on a382167): hit checking TM compatibility via Use Item in Gen 1 Red Lab PC, called from func_88202FD4+0xA8.
  */
 void func_80063EE4(u8 arg0, u8 arg1) {
     u8 a = arg0;
@@ -484,6 +486,7 @@ s32 Pokemon_IsMoveLegalGoldSilver(u8 arg0, u8 arg1, u8 arg2) {
  * chain.
  * Called by func_84301838 (//@src/fragments/battle_preview_ai/fragment81_code.c).
  * Mask bits 4 and 8 were checked against pret pokegold and pokecrystal learnsets, so 0x7F takes every version.
+ * pj64 (Dec 20 hunt on a382167): hit in Free Battle Challenge Cup and Event Battle, called from func_84301838+0x2C.
  */
 s32 Pokemon_IsMoveLegalAnyVersion(u8 arg0, u8 arg1, u8 arg2) {
     return func_80064248(arg0, arg1, arg2, 0x7F);
@@ -544,6 +547,9 @@ s32 Unown_GetDisplaySpecies(s32 arg0) {
 }
 
 // ModelPreview_RefreshSelection and Icon_LoadForPokemon use this ID for models and icons.
+// Species 25 with unk_1E bit 1 (set by GbSave Gen 1 unpack for Pokemon Yellow's Partner Pikachu) returns 279 (0x117),
+// selecting the Yellow Pikachu model/cry path (Audio_PlayYellowPikachuCry).
+//@src/254A0.c
 //@src/43700.c
 //@src/4CC20.c
 u16 Pokemon_GetDisplaySpecies(u8 *mon) {
@@ -595,5 +601,6 @@ s32 Pokemon_GetLearnset(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0
  * Same thresholds as pret pokecrystal EggStatsScreen (engine/pokemon/stats_screen.asm), which picks "It's making
  * sounds inside", "It moves around inside", "Wonder what's inside?" or "This EGG needs a lot more time". The caller
  * draws text 38 entry category + 37.
+ * pj64 (Dec 20 hunt on a382167): hit viewing an Egg's status screen in Gold Lab PC, called from func_88801554+0x10B4.
  */
 s32 Pokemon_GetEggHatchCategory(u8 *arg0) { s32 value; if (!(arg0[0x1E] & 1)) return 0; value = arg0[0x1C]; if (value < 6) return 1; if (value < 0xB) return 2; if (value < 0x29) return 3; return 4; }

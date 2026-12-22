@@ -58,7 +58,7 @@ void Audio_PlayObjectSound(u16 arg0, u8 arg1);
 
 void Audio_PlaySoundWithDuration(u16 arg0, u8 arg1);
 void func_800277C4(u16 resource_id, u8 mode);
-void func_80028014(void);
+void Audio_PauseSfxAndMuteMusic(void);
 s32 Audio_GetCurrentBgmId(void);
 void Audio_UnmuteMusic(void);
 void Audio_SuspendSfxAndMusic(void);

@@ -81,6 +81,6 @@ void Minigame_ResetRoundPlayers(u8 *arg0);
 void Game_State10_MiniGames(s32 arg0);
 
 
-void func_80072264(u8 *arg0, u8 *arg1, s32 arg2);
+void Minigame_SetupTiebreakerQuizConfig(u8 *arg0, u8 *arg1, s32 arg2);
 
 #endif // _72C30_H_

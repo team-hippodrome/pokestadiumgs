@@ -248,7 +248,8 @@ void Font_StateSetLineHeight(u8 *arg0, s32 arg1) {
 
 /* Maps a two-byte EUC-JP character code to a glyph index (the 0x7F7F mask turns it into JIS X 0208): ASCII and JIS symbols through D_80126F5C/D_80126F60,
  * full-width digits and Latin letters by offset, hiragana/katakana through D_80126F64; 0x2574 gives 0xFF.
- * Font_GetGlyphIndex uses it when the font table mode byte is 0 (Japanese fonts). Stadium 1 twin: Font_MapGlyphCode (pokestadium src/graphics_textures.c). */
+ * Font_GetGlyphIndex uses it when the font table mode byte is 0 (Japanese fonts). Stadium 1 twin: Font_MapGlyphCode (pokestadium src/graphics_textures.c).
+ * US retail uses ASCII font mode; only reached when D_80126F58[0] == 0 (Japanese JIS font mode). */
 s32 Font_GetJisGlyphIndex(u16 arg0) {
     s32 result;
     s32 index;

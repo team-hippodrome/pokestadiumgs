@@ -402,6 +402,7 @@ void func_80028CA8_padding2(void) {}
 /**
  * Returns the node at position arg1 of a singly linked list (root->next, node fields: a, b = sound candidate list, next), stopping early at the last node. Used by Audio_QueueSoundFromTieredPool to pick a random entry.
  * Called by Audio_QueueSoundFromTieredPool (//@src/290C0.c).
+ * Unreachable in US: only caller is func_80028EA8, which has no callers in US code or data.
  */
 s32 Audio_GetListNode(void *arg0, s32 arg1) {
     struct Node { u32 a; u32 b; struct Node *next; };
@@ -421,7 +422,8 @@ s32 Audio_GetListNode(void *arg0, s32 arg1) {
 
 /* `arg0` is {use count, current node}; nodes are {threshold, candidate list, next}. Queues a sound from a random node among the current one and the zero-threshold nodes after it (Audio_GetListNode, Announcer_QueueLineAvoidingRecent), counts the use, and moves to the next node once the count reaches that node's threshold.
  * Only caller: func_80028EA8 with pool D_80091B90, which has no static caller; that pool's candidate lists (0x80091B14-0x80091B40) hold sound ids 1-0x19 rather than announcer line ids.
- * pj64: never hit in title, menus, a Poke Cup battle turn, minigames or the Lab PC. */
+ * pj64: never hit in title, menus, a Poke Cup battle turn, minigames or the Lab PC.
+ * Unreachable in US: no code or data references to func_80028EA8 exist in the US ROM. */
 void Audio_QueueSoundFromTieredPool(void *arg0) {
     struct Node { u32 a; u32 b; struct Node *next; };
     struct Root { u32 a; struct Node *next; };

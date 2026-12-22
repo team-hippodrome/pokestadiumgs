@@ -853,7 +853,8 @@ void GbAudio_SetLRTracks(u8 arg0) {
 }
 
 /* Stops the GB sound tick (func_800331C8 clears D_800D2B41, which GbAudio_UpdateChannels checks) and stores music id `arg0` in D_800D2B4C, which GbAudio_StartSequenceChannel copies into each channel it loads. Loads no channels and does not restart the tick.
- * Only caller: GbAudio_SetMusicIdOrReset, which has no caller found statically. */
+ * Only caller: GbAudio_SetMusicIdOrReset, which has no caller found statically.
+ * Unreachable in US retail: GB music playback has no static callers (only Pokedex cries via GbAudio_PlayPokemonCry run; 251-species cry sweep did not hit this path). */
 void GbAudio_SetMusicIdAndPause(u16 arg0) {
     func_800331C8();
     D_800D2B4C = arg0;

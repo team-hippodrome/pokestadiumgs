@@ -599,7 +599,8 @@ void GbPak_EnablePullShutdown(u8 arg0) {
 /* Clears the pull-shutdown mark of Transfer Pak port `arg0`. */
 void GbPak_DisablePullShutdown(u8 arg0) { D_80128558 &= ~(1 << arg0); }
 
-/* Clears port `arg0`'s cartridge-ready, polling and pull-shutdown bits. */
+/* Clears port `arg0`'s cartridge-ready, polling and pull-shutdown bits.
+ * pj64 (Dec 20 hunt on a382167): hit validating changed/removed Transfer Pak ports on GB Tower exit, called from GbTower_ValidatePortCartridge+0xE0. */
 void GbPak_ClearPortState(u8 arg0) {
     s32 mask;
     mask = ~(1 << arg0);

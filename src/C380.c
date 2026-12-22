@@ -149,7 +149,8 @@ s32 JpegUtils_ProcessHuffmanTable(u8* dht, JpegHuffmanTable* ht, u8* codesLength
 /* mkdraft:JpegUtils_SetHuffmanTableOld begin */
 
 /* Stores each code and its length in the symbol-indexed lookup arrays of a JpegHuffmanTableOld,
- * using the AC or DC code array depending on isAc. */
+ * using the AC or DC code array depending on isAc.
+ * Unreachable in US: only called by JpegUtils_ProcessHuffmanTableImplOld, which has no callers. */
 void JpegUtils_SetHuffmanTableOld(u8* data, JpegHuffmanTableOld* ht, u8* codesLengths, u16* codes, s16 count, u8 isAc) {
     s16 idx;
     u8 a;

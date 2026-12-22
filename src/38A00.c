@@ -186,7 +186,8 @@ void *GeoNode_CreateLight(S1_MainPoolState *pool, void *storage, s16 pitch, s16 
 /* Turns directional light node arg0 into a point light: sets its position to arg1, the constant, linear and quadratic
  * attenuation bytes that Geo_NodeLight writes into the point light (Light_t kc, kl, kq) to arg2, arg3 and arg4, and sets
  * overrideDirection, which makes Geo_NodeLight emit a point light. GeoLight_SetDirection switches it back. My Room sets
- * its lights of kinds 19-21 with it. */
+ * its lights of kinds 19-21 with it.
+ * pj64 (Dec 20 hunt on a382167): hit entering My Room at 20:15 (evening lamp hours 19:00-21:59), called from func_82405934+0x74. */
 void GeoLight_SetPointLight(SceneDirectionalLight *arg0, S1_Vec3s *arg1, u8 arg2, u8 arg3, u8 arg4) {
     if (arg0 != NULL) {
         arg0->direction = *arg1;
@@ -221,7 +222,8 @@ S1_unk_D_86002F34_alt19* GeoNode_CreateAmbientLight(S1_MainPoolState* arg0, S1_u
     return arg1;
 }
 
-/* Allocates an update-lights node (type 0x1D, drawn by Geo_NodeUpdateLights). */
+/* Allocates an update-lights node (type 0x1D, drawn by Geo_NodeUpdateLights).
+ * pj64 (Dec 20 hunt on a382167): hit in Title Screen attract demo and during Debug Model Viewer 281-model sweep, called from geo_layout_cmd_29+0x10. */
 s32 GeoNode_CreateUpdateLights(s32 arg0, s32 arg1) {
     s32 var_a2;
 
@@ -402,7 +404,8 @@ S1_unk_D_86002F58_004_000 *GeoNode_CreateModelPart(S1_MainPoolState *pool, void 
 
 /* Allocates a display list node with its own matrix (type 0x17), copying
  * `matrix` or using the identity when it is NULL. Same as Stadium 1's
- * GeoNode_CreateDisplayListMatrix. */
+ * GeoNode_CreateDisplayListMatrix.
+ * Unreachable in US: only called by GeoNode_CreateDisplayListMatrixFromTransform, which has no static callers. */
 void *GeoNode_CreateDisplayListMatrix(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     if (arg0 != 0) {
         arg1 = (s32) MainPool_AllocAligned((void *) arg0, sizeof(S1_unk_D_86002F34_alt8), 4);

@@ -86,7 +86,8 @@ void Util_DrawRect(Gfx** dlist, s32 ulx, s32 lrx, u16 color) {
 extern Pool3280 *func_80002DF0(void);
 
 /* Debug overlay: draws the main pool's layout (left and right allocations and
- * free space) as bars, one pixel per 32 KiB. */
+ * free space) as bars, one pixel per 32 KiB.
+ * pj64 (Dec 20 hunt on a382167): verified rendering MEM(4M)/MEM(8M) bars by enabling profiler flags D_80087230 and D_80087234 in RAM. */
 void MainPool_DrawUsageBar(Gfx **dlist) {
     Pool3280 *pool;
     s32 sp58;

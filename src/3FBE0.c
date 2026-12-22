@@ -145,7 +145,8 @@ void SceneObject_SetMaterialAlpha(S1_unk_D_86002F58_004_000 *arg0, u8 value) { a
  * GeoRender_EnableTextureGeneration then draws the model with G_TEXTURE_GEN using the 32x32 texture D_1000000 (mode 1) or D_10019D0 (mode 2); 0 is off.
  * The battle engine sets 1 for Harden (move 106) and 2 for Mirror Coat, Metal Claw, Iron Tail and Steel Wing (moves 243, 232, 231, 211)
  * (//@src/fragments/battle_engine/fragment79_380A00.c). Stadium 1 used mode 1 as Harden's gold shine.
- * //@src/3D630.c */
+ * //@src/3D630.c
+ * pj64 (Dec 20 hunt on a382167): hit during Harden and Iron Tail battle animations, called from BattleAnim_UpdateMoveTimeline. */
 void Model_SetEnvMapMode(S1_unk_D_86002F58_004_000 *arg0, u8 value) { arg0->textureMode = value; }
 
 /* Returns the animation bank record `arg1` of display object `arg0` (D_8009491C when `arg0` is NULL) by calling its asset's getAnimationBank (+0x2C)
@@ -234,7 +235,8 @@ extern char *func_80060F68(char *arg0, char *arg1);
 /* Computes a Pokemon's nickname hue shift like Model_ComputeNicknameColorVariant (sum of OT id, nickname and OT name bytes scaled into the
  * species' nickname hue range), but takes that range from species `arg2` instead of the Pokemon's own species.
  * Returns 0 when the Pokemon (`arg1`) is a Smeargle (0xEB) or its nickname equals its species name. Only the hue (unk_00) is set.
- * The battle engine calls it when Transform copies the target species (//@src/fragments/battle_engine/fragment79_393CA0.c). */
+ * The battle engine calls it when Transform copies the target species (//@src/fragments/battle_engine/fragment79_393CA0.c).
+ * pj64 (Dec 20 hunt on a382167): hit when a nicknamed Ditto used Transform in Free Battle, called from func_8412B1D4+0x2B0. */
 SizeResult Model_ComputeNicknameColorForSpecies(u8 *arg1, s32 arg2)
 {
     char speciesName[16];
@@ -309,6 +311,7 @@ void SceneLoader_PollResourceListRequest(SceneBackgroundRequest *arg0) {
 /*
  * Returns value % 9. Used as a model variant index for entity kind 0xEB by Pokemon_GetSmeargleVariant (same file).
  * Called by Pokemon_GetSmeargleVariant (same file) and ResourceManager_LoadTextureFile (//@src/4CC20.c, through an extern declaration).
+ * pj64 (Dec 20 hunt on a382167): hit in Debug Creating Icon, called from Pokemon_GetSmeargleVariant+0x1C.
  */
 s32 func_8003F954(u16 value) { return value % 9; }
 

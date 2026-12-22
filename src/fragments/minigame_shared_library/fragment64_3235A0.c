@@ -379,7 +379,7 @@ void func_87F019F0(void) {
 
 /* mkdraft:func_87F01A40 begin */
 extern void func_800279C4(s32);
-extern void func_80028014(void);
+extern void Audio_PauseSfxAndMuteMusic(void);
 
 // FAKE: two no-op spellings that shift uopt's colour walk, both semantically
 // identical to the plain forms beside them. `>> 7` is the same test as
@@ -416,7 +416,7 @@ s32 func_87F01A40(void) {
                 *(s32 *)(D_87F0F610 + 0x10) = 1;
                 break;
             }
-            func_80028014();
+            Audio_PauseSfxAndMuteMusic();
             goto end;
         }
         result = 0;
@@ -457,7 +457,7 @@ s32 func_87F01A40(void) {
             if (*(s32 *)(D_87F0F610 + 0x30) == 4) {
                 *(s32 *)(D_87F0F610 + 0x10) = 2;
                 *(s32 *)(D_87F0F610 + 0x30) = 2;
-                func_80028014();
+                Audio_PauseSfxAndMuteMusic();
                 goto end;
             }
             func_87F019A4();

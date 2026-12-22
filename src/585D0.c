@@ -744,7 +744,8 @@ void GbSave_ClearGen1Boxes(s32 arg0)
     }
 }
 
-/* Fills the port's Gold/Silver/Crystal box buffer with 0xFF and sets the Pokemon count of the seven 0x450-byte boxes in each 0x2000-byte half (SRAM banks 2 and 3) to 0. */
+/* Fills the port's Gold/Silver/Crystal box buffer with 0xFF and sets the Pokemon count of the seven 0x450-byte boxes in each 0x2000-byte half (SRAM banks 2 and 3) to 0.
+ * Unreachable for Gen 2: GbSave_LoadBoxData only calls GbSave_ClearBoxBuffers when GbSave_GetCurrentBoxNumber <= 0, but for Gen 2 (versions 5-7) it returns u8 + 1 (1-256). */
 void GbSave_ClearGen2Boxes(s32 arg0)
 {
     s32 i;
@@ -3130,8 +3131,9 @@ extern u8 D_80128570[]; s32 func_8005DF48(s32 index) { return (((GbSavePortView 
 extern u8 D_80128570[]; s32 func_8005DF70(s32 index) { return (((GbSavePortView *)D_80128570)[index].flags & 0x100000) != 0; }
 
 /* Returns the byte at offset 0x5E4 of the port's SRAM bank-0 buffer (SRAM 0xABE4, pokecrystal sBackupMysteryGiftItem)
- * when that buffer is loaded, else 0. Called by func_881024F8 in the Pokemon Lab (//@src/fragments/pokemon_lab/fragment30_16D4F0.c). */
-u8 func_8005DF98(s32 i) {
+ * when that buffer is loaded, else 0. Called by func_881024F8 in the Pokemon Lab (//@src/fragments/pokemon_lab/fragment30_16D4F0.c).
+ * pj64 (Dec 20 hunt on a382167): hit entering Pokemon Lab with a pending Gold Mystery Gift item, called from func_881024F8+0x218. */
+u8 GbSave_GetMysteryGiftItem(s32 i) {
     GbSavePortView *p = &((GbSavePortView *)D_80128570)[i];
     u8 r = 0;
     if (p->flags & 2)
@@ -3775,7 +3777,8 @@ s32 GbSave_SetRelativeRtcTime(u8 port, u16 days, u8 hours, u8 minutes, u8 second
 
 extern s32 GbSave_WriteRtcTime(u8, u16, u8, u8, u8, u8);
 /* Sets the cartridge real-time clock of port arg0 to days arg1, hours arg2, minutes arg3, seconds arg4 (GbSave_WriteRtcTime with subtract_saved_time 0, values written as given).
- * Called by the debug clock editor (//@src/fragments/debug_clock_editor/fragment41_code.c). */
+ * Called by the debug clock editor (//@src/fragments/debug_clock_editor/fragment41_code.c).
+ * pj64 (Dec 20 hunt on a382167): hit pressing Controller 2 Start ('Break the clock') in Debug Clock Editor, called from func_88C00084+0x18C. */
 void GbSave_WriteClock(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     GbSave_WriteRtcTime(arg0 & 0xFF, arg1 & 0xFFFF, arg2 & 0xFF, arg3 & 0xFF, (s32) arg4, 0);
 }
@@ -3822,7 +3825,8 @@ s32 GbSave_TestGiftDecorationFlag(s32 arg0, u8 arg1) {
 }
 
 /* Sets decoration arg1's bit in sMysteryGiftDecorationsReceived (SRAM 0x0BF0) of port arg0's bank 0 buffer (GbSave_AccessGiftDecorationFlag mode 1).
- * Called by Mystery Gift support (//@src/fragments/mystery_gift_support/fragment88_code.c). */
+ * Called by Mystery Gift support (//@src/fragments/mystery_gift_support/fragment88_code.c).
+ * pj64 (Dec 20 hunt on a382167): hit receiving a Mystery Gift room decoration on Gold, called from MysteryGift_ReceiveReward_fragment88+0x68. */
 void GbSave_MarkGiftDecorationReceived(s32 arg0, u8 arg1) {
     GbSave_AccessGiftDecorationFlag(arg0, arg1, 1);
 }
@@ -4109,7 +4113,8 @@ s32 func_80060348(s32 arg0, s32 arg1) {
     return 0;
 }
 
-/* Stub that returns 0. Called by func_8FC00FD0 in the debug Making VS fragment (//@src/fragments/debug_making_vs/fragment84_code.c). */
+/* Stub that returns 0. Called by func_8FC00FD0 in the debug Making VS fragment (//@src/fragments/debug_making_vs/fragment84_code.c).
+ * pj64 (Dec 20 hunt on a382167): hit in Debug Creating VS after carrier cart initialization, called from func_8FC00FD0+0x10. */
 s32 func_80060358(s32 arg0, s32 arg1) {
     return 0;
 }
@@ -4119,7 +4124,8 @@ extern u16 GbData_ReadU16BE(const u8 *arg0);
 /* Returns the Game Corner coin count from the cached save: Red/Blue/Yellow store it as 4 BCD digits at SRAM 0x2850
  * (pokered wPlayerCoins), converted here to binary; Gold/Silver/Crystal as a big-endian word at 0x23E2 (pokegold
  * wCoins) or 0x23E3 (pokecrystal wCoins). Called by func_87E0835C and func_87E1921C in the mini-game select
- * (//@src/fragments/minigame_select/fragment63_30B540.c). */
+ * (//@src/fragments/minigame_select/fragment63_30B540.c).
+ * pj64 (Dec 20 hunt on a382167): hit awarding Game Corner coins after winning Mini-Game Champion with a Crystal Pak (Coin Case), called from func_87E0835C+0x28. */
 s32 GbSave_GetCoins(s32 arg0) {
     u16 result = 0;
     u16 value;
@@ -4145,7 +4151,8 @@ extern u8 func_8005D92C(s32 index);
 extern void GbData_WriteU16BE(u8 *arg0, s32 arg1);
 /* Stores coin count arg1 (clamped to 9999) at the GbSave_GetCoins location (BCD at 0x2850 for Gen 1, wCoins for
  * Gen 2). Returns 0 with no save loaded, else 1. Called by func_87E0835C
- * (//@src/fragments/minigame_select/fragment63_30B540.c). */
+ * (//@src/fragments/minigame_select/fragment63_30B540.c).
+ * pj64 (Dec 20 hunt on a382167): hit awarding Game Corner coins after winning Mini-Game Champion with a Crystal Pak (Coin Case), called from func_87E0835C+0x54. */
 s32 GbSave_SetCoins(s32 arg0, u16 arg1) {
     s32 packed;
     if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) == 0) {
@@ -4181,7 +4188,8 @@ u8 *GbSave_GetEmptyText(u8 *arg0) {
 }
 
 /* Stub that returns 0 for port arg0. Called by func_828014AC in the Transfer Pak select screen
- * (//@src/fragments/transfer_pak_select/fragment10_D5250.c), which therefore never sets that port's bit. */
+ * (//@src/fragments/transfer_pak_select/fragment10_D5250.c), which therefore never sets that port's bit.
+ * JP Mobile Stadium only: transfer_pak_select only calls this when mode bit 0x20000000 is set, which only //@src/fragments/mobile_stadium/fragment7_BA250.c sets. */
 s32 func_800606E8(s32 arg0) {
     return 0;
 }

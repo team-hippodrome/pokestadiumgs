@@ -585,7 +585,8 @@ void Audio_StopSoundEngine(void) {
 /* Resets all 15 event slots and 16 channel records to their defaults. */
 void Audio_ResetSoundSlots(void) { u8 i; u8 j; for (i = 0; i < 15; i++) { D_80090C84[i] = D_80090CFC; } for (j = 0; j < 16; j++) { sSfxChannelRecords[j] = D_80090C78; } }
 
-void func_80028014(void) {
+/* Stops SFX (0xFFD), plays pause cue 0xCF07, and mutes/fades music player 0 (counterpart of Audio_UnmuteMusic). pj64 (Dec 20 hunt on a382167): hit pausing Eager Eevee, called from func_87F01A40+0xCC. */
+void Audio_PauseSfxAndMuteMusic(void) {
     Audio_HandleEngineCommand(0xFFD);
     Audio_PlayDefaultSound(0xCF07);
     if (D_8011F300 == 0x5C) {
@@ -610,8 +611,9 @@ s32 Audio_GetCurrentBgmId(void) {
 }
 
 /* Queues audio command 0xF2 for sequence player 0 (music); AudioThread_ProcessGlobalCmd clears that player's muted flag.
- * Counterpart of the 0xF1 mute queued by func_80028014.
- * //@src/libaudio/thread.c */
+ * Counterpart of the 0xF1 mute queued by Audio_PauseSfxAndMuteMusic.
+ * //@src/libaudio/thread.c
+ * pj64 (Dec 20 hunt on a382167): hit unpausing Eager Eevee, called from func_87F019F0+0x8. */
 void Audio_UnmuteMusic(void) {
     AudioThread_QueueCmdS32(0xF2000000, 0);
 }
@@ -626,7 +628,8 @@ void Audio_SuspendSfxAndMusic(void) {
 
 /* Restarts the sound effect engine (id 0xFFF) and queues command 0x4C for sequence player 0, which fades its volume back over one frame to the value
  * saved by the 0x4B command of Audio_SuspendSfxAndMusic.
- * //@src/libaudio/thread.c */
+ * //@src/libaudio/thread.c
+ * pj64 (Dec 20 hunt on a382167): hit resuming after Eager Eevee Aipom fake-out, called from func_86B03228+0x278. */
 void Audio_ResumeSfxAndMusic(void) {
     Audio_HandleEngineCommand(0xFFF);
     AudioThread_QueueCmdS32(0x4C000000U, 1);

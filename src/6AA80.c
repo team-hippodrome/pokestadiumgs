@@ -217,13 +217,13 @@ s32 BattleSetup_TestFlags(u16 value) { s32 result = 0; if (D_8009DF70 != 0) resu
 /* Returns flag bit 0 of the battle setup. The mode drivers pass it as the round-2 argument of
  * BattleSetup_SetTrainerSet / BattleSetup_GetTrainerSetForRoom (diaulos debug_battle.c calls that lookup with its sRound2
  * for the same argument, and BattleSetup_RestoreSuspendData sets or clears the bit from the suspend data).
- * pj64: 0 in Battle Now on a new save (called from Game_State14_Run). */
+ * pj64: 0 in Battle Now on a new save (called from Game_State14_BattleNow). */
 s32 BattleSetup_IsRound2(void) { s32 result = 0; if (D_8009DF70 != 0 && (((unk_D_8009DF70 *)D_8009DF70)->unk_04 & 1) != 0) result = 1; return result; }
 
 /* Stores mode code arg0 in the battle setup (offset 0x00); BattleSetup_GetModeCode reads it back. Families in the high
  * byte: 0x000 Stadium cups (low byte 0 Little, 1 Poke, 2 Challenge, 3 Prime, as diaulos debug_battle.c's MODE_*),
  * 0x200 Free Battle, 0x300 Gym Leader Castle, 0x400 Academy, 0x500 Battle Now, 0x600 Rival. pj64: Battle Now
- * (Game_State14_Run) stores 0x500 and Castle entry (Game_State09_GymLeaderCastle) 0x300. */
+ * (Game_State14_BattleNow) stores 0x500 and Castle entry (Game_State09_GymLeaderCastle) 0x300. */
 s32 BattleSetup_SetModeCode(u16 arg0) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_8009DF70 *)D_8009DF70)->unk_00 = arg0; result = 1; } return result; }
 
 /* Returns the mode code stored by BattleSetup_SetModeCode (0xFFFF without a setup). pj64: returned 0x500 right after
@@ -663,7 +663,8 @@ s32 BattleSetup_SetSideComHeader(s32 arg0, void *arg1) {
 
 /* Copies the 4-byte trainer header at arg1 into side arg0 of the battle argument (D_8009DF70->unk_1C entry +0x498, the field BattleSetup_SetSideComHeader also writes) and sets
  * that side's byte +0x11 to 1. Only caller: func_82601824 in battle prep (//@src/fragments/battle_prep/fragment20_128B10.c), for side 1. What +0x11 changes is not established.
- * pj64: not called by Poke Cup battle prep. */
+ * pj64: not called by Poke Cup battle prep.
+ * JP Mobile Stadium only: gated on (mode & 0xFF00) == 0x700. */
 s32 func_8006AF28(s32 arg0, void *arg1) {
     unk_D_8009DF70_1C *base;
     s32 result = 0;
@@ -1245,7 +1246,8 @@ void *BattleSetup_BuildBattleArgs(void) {
 
 
 /* Allocates the argument block for the demo scenes fragment (fragment 67) from
- * the battle setup context: its mode, flags and the player's six Pokemon. */
+ * the battle setup context: its mode, flags and the player's six Pokemon.
+ * pj64 (Dec 20 hunt on a382167): hit during the Poke Cup victory trophy parade demo, called from Game_State08_Stadium+0x510. */
 void *BattleSetup_CreateDemoSceneArgs(void) {
     unk_8006C714_result *result;
     s32 i;
@@ -1281,7 +1283,8 @@ void *BattleSetup_CreateDemoSceneArgs(void) {
 
 extern void main_pool_try_free(void);
 /* Frees the block from BattleSetup_CreateDemoSceneArgs and clears the
- * context's pointer to it. */
+ * context's pointer to it.
+ * pj64 (Dec 20 hunt on a382167): hit exiting the Poke Cup victory trophy parade demo, called from Game_State08_Stadium+0x554. */
 void BattleSetup_FreeDemoSceneArgs(void) { main_pool_try_free(); if (D_8009DF70 != 0) ((unk_D_8009DF70 *)D_8009DF70)->unk_38 = NULL; }
 
 /* Allocates and zeroes a 0x440-byte block (two 0x220-byte side records) from the main pool; NULL if allocation fails. The Event Battle state (//@src/68F90.c) gives it to the

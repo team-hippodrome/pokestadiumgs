@@ -14,7 +14,7 @@ typedef struct SceneContext69900 {
 
 
 /* Function prototypes */
-void Game_State14_Run(void);
+void Game_State14_BattleNow(void);
 s32 Game_RunEnding(void);
 void Game_RunPrizeAward(void);
 void Game_State15_Run(void);

@@ -102,7 +102,7 @@ s32 Audio_FindCachedVoiceCueSlot(u32 arg0) ;
 extern s32 D_80090A80;
 extern void Audio_PlayCry(s32, s32);
 
-void func_80024E8C(s32 arg0) ;
+void Audio_PlayYellowPikachuCry(s32 arg0) ;
 
 extern void AudioThread_QueueCmdF32(s32, f32);
 void func_800251F8(s32 arg0) ;
@@ -295,7 +295,7 @@ extern u8 D_8011F300;
 extern void Audio_HandleEngineCommand(u16);
 extern void Audio_PlayDefaultSound(u16);
 
-void func_80028014(void) ;
+void Audio_PauseSfxAndMuteMusic(void) ;
 
 extern u16 D_800D2B44;
 extern s16 D_800D2BA8;

@@ -22,7 +22,8 @@ extern u32 BattleSetup_CreateDemoSceneArgs(void);
 
 
 /* Runs the scene that a title screen command selects (case `arg0`, argument
- * `arg1`), each in its own 'dbug' pool state. */
+ * `arg1`), each in its own 'dbug' pool state.
+ * Only reached when the title screen returns debug-menu mode (low byte == 2). */
 void Title_RunSceneCommand(u32 arg0, s32 arg1) {
     /* FAKE: single-use pointer copy. It claims a 4-byte home in this frame; without it the
        frame shifts and the diff scores 60. */
@@ -164,7 +165,8 @@ s32 Game_RunTitleScreen(void) {
 extern unk_D_8009DEA4 D_8009DEA4;
 
 /* Attract mode battle: builds a battle record with one of six demo team choices
- * (picked by `arg0`) and runs the battle engine with it. */
+ * (picked by `arg0`) and runs the battle engine with it.
+ * pj64 (Dec 20 hunt on a382167): hit during the Title Screen attract demo battle, called from Title_RunAttractDemo+0x28. */
 void Title_RunDemoBattle(u32 arg0) {
     u8 *record;
     u8 *buffer;
@@ -191,7 +193,8 @@ void Title_RunDemoBattle(u32 arg0) {
 }
 
 /* Runs attract demo `arg0`: even numbers run a demo battle, odd numbers a
- * mini-game demo; every third mini-game demo is followed by the boot sequence. */
+ * mini-game demo; every third mini-game demo is followed by the boot sequence.
+ * pj64 (Dec 20 hunt on a382167): hit letting the Title Screen sit idle until the attract demo battle launched. */
 void Title_RunAttractDemo(u32 arg0) {
     s32 temp_v0;
     temp_v0 = arg0 & 1;
