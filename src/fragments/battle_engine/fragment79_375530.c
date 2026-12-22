@@ -432,9 +432,9 @@ void func_84106AC4(Particle *arg0, u8 *arg1, s32 arg2, f32 arg3) {
         u8 *axes;
         if (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 16) + 12) + 8) != NULL) {
             axes = *(u8 **)(*(u8 **)(*(u8 **)(arg1 + 16) + 12) + 8);
-            func_841065E0((u8 *) &arg0->unk_44, *(void **)axes, &D_84190160[0], arg2, arg3);
-            func_841065E0((u8 *) &arg0->unk_44.y, *(void **)(axes + 4), &D_84190160[1], arg2, arg3);
-            func_841065E0((u8 *) &arg0->unk_44.z, *(void **)(axes + 8), &D_84190164, arg2, arg3);
+            func_841065E0(&arg0->unk_44, *(void **)axes, &D_84190160[0], arg2, arg3);
+            func_841065E0(&arg0->unk_44.y, *(void **)(axes + 4), &D_84190160[1], arg2, arg3);
+            func_841065E0(&arg0->unk_44.z, *(void **)(axes + 8), &D_84190164, arg2, arg3);
         }
     }
     if (**(u8 ***)(*(u8 **)(arg1 + 16) + 12) != NULL) {
@@ -582,13 +582,13 @@ void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
             } else if (*(u32 *)(child + 4) & 8) {
                 scale = (f32)func_8411E358(D_84190194, *(u16 *)(root + 0xA)) * 0.01f;
             } else {
-                scale = (f32)func_8411EE54((u8 *)D_84190194) * 0.01f;
+                scale = (f32)func_8411EE54(D_84190194) * 0.01f;
             }
             if (ParticleMath_LacksBits(child + 4, 0x800020)) {
                 if (ParticleMath_LacksBits(child + 4, 8)) {
-                    offset.x = (f32)(s8)func_8411EE5C((u8 *)D_84190194);
-                    offset.y = (f32)(s8)func_8411EE64((u8 *)D_84190194);
-                    offset.z = (f32)(s8)func_8411EE6C((u8 *)D_84190194);
+                    offset.x = (f32)(s8)func_8411EE5C(D_84190194);
+                    offset.y = (f32)(s8)func_8411EE64(D_84190194);
+                    offset.z = (f32)(s8)func_8411EE6C(D_84190194);
                 } else {
                     offset.x = (f32)(s8)func_8411E46C(D_84190194, *(u16 *)(root + 0xA));
                     offset.y = (f32)(s8)func_8411E580(D_84190194, *(u16 *)(root + 0xA));
@@ -743,30 +743,30 @@ s32 func_84107998(u8 *arg0) {
     s16 count;
 
     record = *(u8 **)arg0;
-    if (ParticleMath_LacksBits((u32 *)(record + 8), 1)) {
-        if (ParticleMath_LacksBits((u32 *)(record + 4), 8)) {
+    if (ParticleMath_LacksBits(record + 8, 1)) {
+        if (ParticleMath_LacksBits(record + 4, 8)) {
             if (D_84190178 == 0) {
-                id = func_8411E21C((u8 *)D_84190194);
+                id = func_8411E21C(D_84190194);
                 if ((id ^ 0) != 0xFF) {
                     func_841072BC(arg0, id, 0);
                 }
-                id = func_8411E224((u8 *)D_84190194);
+                id = func_8411E224(D_84190194);
                 if ((id ^ 0) != 0xFF) {
                     func_841072BC(arg0, id, 1);
                 }
-            } else if (ParticleMath_LacksBits((u32 *)(record + 4), 0x2000000)) {
-                id = func_8411E21C((u8 *)D_84190194);
+            } else if (ParticleMath_LacksBits(record + 4, 0x2000000)) {
+                id = func_8411E21C(D_84190194);
                 if ((id ^ 0) != 0xFF) {
                     func_841072BC(arg0, id, 0);
                 }
             } else {
-                id = func_8411E224((u8 *)D_84190194);
+                id = func_8411E224(D_84190194);
                 if ((id ^ 0) != 0xFF) {
                     func_841072BC(arg0, id, 1);
                 }
             }
         } else {
-            id = func_8411E244((u8 *)D_84190194, *(u16 *)(arg0 + 0xA));
+            id = func_8411E244(D_84190194, *(u16 *)(arg0 + 0xA));
             if ((id ^ 0) != 0xFF) {
                 func_841072BC(arg0, id, 0);
             }
