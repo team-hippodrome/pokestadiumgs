@@ -156,7 +156,11 @@ s32 Text_BuildSortKey(u8 *arg0, SortKeyChar *arg1, s32 arg2)
     }
     else
     {
-      switch (value)
+#ifdef VERSION_EU
+      switch ((u8)value)
+#else
+      switch (value) //!bug value is signed, so the cases above 0x7F never match
+#endif
       {
         case 0xE4:
           arg1[i].lower = 1;
@@ -227,7 +231,11 @@ s32 Text_CompareNamesForSort(s8 *str1, s8 *str2) {
     _bzero(buf2, sizeof(buf2));
     Text_BuildSortKey(str2, buf2, 0x80);
 
+#ifdef VERSION_EU
+    for (i = 0; i < 0x80 && buf1[i].base != 0 && buf2[i].base != 0; i++) {
+#else
     for (i = 0; i < 0x80 && buf1[i].base != 0; i++) {
+#endif
         if (buf2[i].base < buf1[i].base) {
             return 1;
         }
@@ -236,11 +244,30 @@ s32 Text_CompareNamesForSort(s8 *str1, s8 *str2) {
         }
     }
 
+#ifdef VERSION_EU
+    if (buf1[i].base == 0) {
+        if (buf2[i].base != 0) {
+            return -1;
+        }
+        return 0;
+    }
+    if (buf2[i].base == 0) {
+        if (buf1[i].base != 0) {
+            return 1;
+        }
+        return 0;
+    }
+#else
     if (buf2[i].base != 0) {
         return 1;
     }
+#endif
 
+#ifdef VERSION_EU
+    for (i = 0; i < 0x80 && buf1[i].base != 0 && buf2[i].base != 0; i++) {
+#else
     for (i = 0; i < 0x80 && buf1[i].base != 0; i++) {
+#endif
         if (buf2[i].accent < buf1[i].accent) {
             return 1;
         }
@@ -249,7 +276,11 @@ s32 Text_CompareNamesForSort(s8 *str1, s8 *str2) {
         }
     }
 
+#ifdef VERSION_EU
+    for (i = 0; i < 0x80 && buf1[i].base != 0 && buf2[i].base != 0; i++) {
+#else
     for (i = 0; i < 0x80 && buf1[i].base != 0; i++) {
+#endif
         if (buf2[i].lower < buf1[i].lower) {
             return 1;
         }

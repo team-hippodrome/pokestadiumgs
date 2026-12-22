@@ -96,6 +96,7 @@ SECTIONS
         build/src/libaudio/playback.o(.text);
         build/src/libaudio/effects.o(.text);
         build/src/libaudio/seqplayer.o(.text);
+        build/src/libaudio/207E0.o(.text);
         build/src/libaudio/bcopy32.o(.text);
         build/src/208A0.o(.text);
         build/src/libgsm/decode.o(.text);
@@ -433,6 +434,8 @@ SECTIONS
         build/src/libaudio/effects.o(.data);
         libaudio_seqplayer = .;
         build/src/libaudio/seqplayer.o(.data);
+        libaudio_207E0 = .;
+        build/src/libaudio/207E0.o(.data);
         libaudio_bcopy32 = .;
         build/src/libaudio/bcopy32.o(.data);
         _208A0 = .;
@@ -635,6 +638,7 @@ SECTIONS
         build/src/libaudio/playback.o(.rodata);
         build/src/libaudio/effects.o(.rodata);
         build/src/libaudio/seqplayer.o(.rodata);
+        build/src/libaudio/207E0.o(.rodata);
         build/src/libaudio/bcopy32.o(.rodata);
         build/src/208A0.o(.rodata);
         build/src/libgsm/decode.o(.rodata);
@@ -778,6 +782,7 @@ SECTIONS
         build/src/libaudio/playback.o(.bss);
         build/src/libaudio/effects.o(.bss);
         build/src/libaudio/seqplayer.o(.bss);
+        build/src/libaudio/207E0.o(.bss);
         build/src/libaudio/bcopy32.o(.bss);
         build/src/208A0.o(.bss);
         build/src/libgsm/decode.o(.bss);

@@ -47,11 +47,15 @@ extern OSViMode osViModeTable[];
 
 void Vi_SelectMode(s8 arg0, s8 arg1) {
     s32 index;
+#ifdef VERSION_EU
+    index = (arg0 << 1) + arg1 + 12;
+#else
     if (osTvType == 2) {
         index = (arg0 << 1) + arg1 + 8;
     } else {
         index = (arg0 << 1) + arg1 + 4;
     }
+#endif
     osViSetMode(&osViModeTable[D_800871D4[index]]);
     osViSetSpecialFeatures(0x40);
     osViSetSpecialFeatures(2);
@@ -232,11 +236,21 @@ void DisplayWorker_ThreadMain(UNUSED void *arg0) {
 void func_80001CA8(void) {
 }
 
+#ifdef VERSION_EU
+// Both empty functions stand before func_80001CB0 in the European ROM.
+void func_80001CD4(void) {
+}
+#endif
 
 s32 func_80001CB0(arg0)
 s32 arg0;
 {
     s32 result = 0;
+#ifdef VERSION_EU
+    if (arg0 == 0) {
+        result = 1;
+    }
+#else
     if (arg0 == 1) {
         goto set_result;
     }
@@ -246,17 +260,20 @@ s32 arg0;
 set_result:
     result = 1;
 done:
+#endif
     return result;
 }
 
+#ifndef VERSION_EU
 /*
  * Empty function. No caller found in code or data statically.
  */
 void func_80001CD4(void) {
 }
+#endif
 
 /* Returns 1 when TV type arg0 is 1 (NTSC) or 2 (MPAL), else 0 (func_80001CB0). Thread5_CreateThread blanks the screen
- * and halts on a PAL console when it returns 0. */
+ * and halts on a PAL console when it returns 0. The European build accepts only TV type 0 (PAL). */
 s32 Display_IsTvTypeSupported(s32 arg0) { return func_80001CB0(arg0); }
 
 extern void Display_ClearFramebufferLine(u16);

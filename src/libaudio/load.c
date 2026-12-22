@@ -1076,7 +1076,11 @@ void AudioLoad_Init(void *heap, s32 heapSize) {
         *audioCtxPtr++ = 0;
     }
 
+#ifdef VERSION_EU
+    switch (OS_TV_PAL) { // FAKE
+#else
     switch (osTvType) {
+#endif
         case OS_TV_PAL:
             gAudioContext.unk_2CF0 = 20.03042f;
             gAudioContext.refreshRate = 50;

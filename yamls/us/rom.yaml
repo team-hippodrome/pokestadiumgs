@@ -54,6 +54,7 @@
     - [0x1A360, c, libaudio/playback]
     - [0x1C2D0, c, libaudio/effects]
     - [0x1CDC0, c, libaudio/seqplayer]
+    - [0x207E0, c, libaudio/207E0]
     - [0x20860, c, libaudio/bcopy32]
     - [0x208A0, c]
     - [0x20C50, c, libgsm/decode]
