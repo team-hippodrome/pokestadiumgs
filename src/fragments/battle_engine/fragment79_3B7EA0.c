@@ -5,7 +5,6 @@
 #include "36300.h"
 extern void _bzero(BattleMonRuntime *, s32);
 
-
 // Not referenced by code or data (debug format strings); they open this file's .rodata.
 const char D_8418B780[] = "maxHitWaza = %11s\n";
 const char D_8418B794[] = "now %11s atk %d dmg %d aph %d dph %d\n";
@@ -208,7 +207,6 @@ u8 func_84148BB4(u8 arg0) {
 
 /* mkdraft:func_84148C74 begin */
 
-
 s32 func_84148C74(u8 arg0) {
     u8 value;
     // Candidate-search record shared with func_841487A8 and the candidate
@@ -358,14 +356,12 @@ void func_84148D54(u8 arg0) {
     }
 }
 
-
 /* mkdraft:func_84149294 begin */
 // The definition takes a u8 battler index (//@src/fragments/79/fragment79_3B9B80.c),
 // but this prototype is s32 so that IDO passes the index through instead of
 // masking it with andi at each call site.
 extern s32 func_8414A3C0(s32, u32);
 extern s32 func_84156800(u8 *, s32);
-
 
 void func_84149294(u8 arg0) {
     // IDO assigns spill slots in declaration order: idx -> 0x20(sp),
@@ -410,7 +406,6 @@ void func_84149400(void) {
 }
 
 u8 func_84149424(void) { return D_8419D7B2; }
-
 
 // Loads the attack and defense stats for the damage formula: types below 20 use the
 // Attack/Defense words at attacker + 0x36 and defender + 0x38, the others the Special
@@ -534,8 +529,6 @@ void func_841497E8(Fragment79DamageContext *arg0) {
     }
 }
 
-
-
 // Same code as fragment80's MoveDamage_ApplyEffect_fragment80; GS reads the level at
 // 0xC and HP at 0x28 of the Pokemon records, and effect 41 deals the move's power only
 // while bit 27 of the word at (sBattleContext + 0x9D4)->0x40 is set (0 damage otherwise).
@@ -587,7 +580,6 @@ void func_84149A50(Fragment79DamageContext *arg0) {
 }
 
 /* mkdraft:func_84149AC8 begin */
-
 
 void func_84149AC8(Fragment79DamageContext *arg0) {
     s32 mask;
@@ -672,15 +664,13 @@ void func_84149D0C(void *arg0) {
 }
 
 /* mkdraft:func_84149D54 begin */
-extern s32 *func_8414A3A0(u8);
 extern s8 Move_GetEffect(u8);
 extern s8 Move_GetPower(u8);
 extern u8 Move_GetType(u8);
 
-
 void func_84149D54(Fragment79DamageContext *arg0, u8 arg1, u8 arg2) {
     u8 *records;
-    s32 *info;
+    unk_BattleTeam_49C *info;
     u8 *defender;
     u8 *attacker;
     s32 record_offset;
@@ -689,7 +679,7 @@ void func_84149D54(Fragment79DamageContext *arg0, u8 arg1, u8 arg2) {
     records = func_84154B0C();
     info = func_8414A3A0(arg1);
     _bzero(arg0, 0x20);
-    if (*info & 1) {
+    if (info->unk_00 & 1) {
         *(u8 *)((u8 *)arg0 + 0) = (u8)(*(u8 *)((u8 *)arg0 + 0) | 1);
     }
     *(u8 *)((u8 *)arg0 + 1) = arg2;
@@ -765,7 +755,6 @@ void func_84149F74(unk_func_8414A180 *arg0) {
 }
 
 /* mkdraft:func_84149FB8 begin */
-
 
 void func_84149FB8(unk_func_8414A180 *arg0) {
     s32 temp_v0_2;

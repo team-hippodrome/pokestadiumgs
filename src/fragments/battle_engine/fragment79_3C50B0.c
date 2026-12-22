@@ -3,24 +3,23 @@
 #include "638E0.h"
 #include "615D0.h"
 
-
 void BattleMoveState_RefreshSelectedStats(u8 side) {
     u8 *stat_base;
     u8 selected_record;
 
     selected_record = sBattleTeams[side]->activePartyIndex;
     stat_base = (u8 *)(D_8419EE00 + side) + selected_record * sizeof(MoveStatRecord);
-    func_84125508((u8 *)&(D_8419EE00 + side)->attack, *(u16 *)(stat_base + 32), sBattleActiveMons[side]->statStages[0]);
-    func_84125508((u8 *)&(D_8419EE00 + side)->defense, *(u16 *)(stat_base + 34), sBattleActiveMons[side]->statStages[1]);
-    func_84125508((u8 *)&(D_8419EE00 + side)->speed, *(u16 *)(stat_base + 36), sBattleActiveMons[side]->statStages[2]);
-    func_84125508((u8 *)&(D_8419EE00 + side)->special_attack, *(u16 *)(stat_base + 38), sBattleActiveMons[side]->statStages[3]);
-    func_84125508((u8 *)&(D_8419EE00 + side)->special_defense, *(u16 *)(stat_base + 40), sBattleActiveMons[side]->statStages[4]);
+    func_84125508((u8 *)&(D_8419EE00 + side)->attack, ((MoveStatSide *)stat_base)->records[0].attack, sBattleActiveMons[side]->statStages[0]);
+    func_84125508((u8 *)&(D_8419EE00 + side)->defense, ((MoveStatSide *)stat_base)->records[0].defense, sBattleActiveMons[side]->statStages[1]);
+    func_84125508((u8 *)&(D_8419EE00 + side)->speed, ((MoveStatSide *)stat_base)->records[0].speed, sBattleActiveMons[side]->statStages[2]);
+    func_84125508((u8 *)&(D_8419EE00 + side)->special_attack, ((MoveStatSide *)stat_base)->records[0].special_attack, sBattleActiveMons[side]->statStages[3]);
+    func_84125508((u8 *)&(D_8419EE00 + side)->special_defense, ((MoveStatSide *)stat_base)->records[0].special_defense, sBattleActiveMons[side]->statStages[4]);
     stat_base = (u8 *)(D_8419EE00 + side);
     if (sBattleActivePartyMons[side]->statusCondition & 0x40) {
-        *(u16 *)(stat_base + 12) >>= 2;
+        ((MoveStatSide *)stat_base)->speed >>= 2;
     }
     if (sBattleActivePartyMons[side]->statusCondition & 0x10) {
-        *(u16 *)(stat_base + 8) >>= 1;
+        ((MoveStatSide *)stat_base)->attack >>= 1;
     }
     D_8419EE00[side].records[sBattleTeams[side]->activePartyIndex].unk_0B = sBattleActivePartyMons[side]->heldItem;
     D_8419EE00[1 - side].records[sBattleTeams[1 - side]->activePartyIndex].unk_0B = sBattleActivePartyMons[1 - side]->heldItem;
@@ -146,27 +145,24 @@ u8 BattleMoveState_FindStrongestMove(u8 side, u8 category) {
     return best_move;
 }
 
-extern u8 *func_8414A3A0(u8);
-
-
 
 void func_84155F28(u8 arg0, u8 arg1) {
     MoveStatRecord *record;
-    u8 *context;
+    unk_BattleTeam_49C *context;
     s32 i;
-    u8 *party;
+    BattleMon *party;
     context = func_8414A3A0(1 - arg0);
-    party = (u8 *)&sBattleTeams[arg0]->party[arg1];
-    if (party[0] == 202) {
+    party = &sBattleTeams[arg0]->party[arg1];
+    if (party->species == 202) {
         record = &D_8419EE00[arg0].records[arg1];
         for (i = 0; i < 4; i++) {
-            record->moves[i] = party[i + 2];
+            record->moves[i] = party->moves[i];
         }
         record->flags |= 0x1E;
     } else if (*(u32 *)context & 0x8000) {
         record = &D_8419EE00[arg0].records[arg1];
         for (i = 0; i < 4; i++) {
-            record->moves[i] = (i == 0 ? (record->flags |= 2, party[i + 2]) : party[i + 2]);
+            record->moves[i] = (i == 0 ? (record->flags |= 2, party->moves[i]) : party->moves[i]);
         }
     } else {
         record = &D_8419EE00[arg0].records[arg1];
@@ -179,13 +175,13 @@ void func_84155F28(u8 arg0, u8 arg1) {
     for (i = 0; i < 6; i++) {
         record->unk_05[i] = 0;
     }
-    record->unk_0B = party[1] ? 255 : 0;
+    record->unk_0B = party->heldItem ? 255 : 0;
     record->unk_0C[0] = 70;
-    record->attack = Pokemon_CalculateStat(1, party[0], ((0U - context[4]) << 8) + 0xFF00, party[29], *(u16 *)(party + 22));
-    record->defense = Pokemon_CalculateStat(2, party[0], ((0U - context[4]) << 8) + 0xFF00, party[29], *(u16 *)(party + 22));
-    record->speed = *(u16 *)(party + 46);
-    record->special_attack = Pokemon_CalculateStat(4, party[0], ((0U - context[4]) << 8) + 0xFF00, party[29], *(u16 *)(party + 22));
-    record->special_defense = Pokemon_CalculateStat(5, party[0], ((0U - context[4]) << 8) + 0xFF00, party[29], *(u16 *)(party + 22));
+    record->attack = Pokemon_CalculateStat(1, party->species, ((0U - context->unk_04) << 8) + 0xFF00, party->level, party->dvs);
+    record->defense = Pokemon_CalculateStat(2, party->species, ((0U - context->unk_04) << 8) + 0xFF00, party->level, party->dvs);
+    record->speed = party->speed;
+    record->special_attack = Pokemon_CalculateStat(4, party->species, ((0U - context->unk_04) << 8) + 0xFF00, party->level, party->dvs);
+    record->special_defense = Pokemon_CalculateStat(5, party->species, ((0U - context->unk_04) << 8) + 0xFF00, party->level, party->dvs);
 }
 
 void BattleMoveState_RefreshSelectedMoves(u8 side) {
@@ -205,24 +201,24 @@ void BattleMoveState_RefreshSelectedMoves(u8 side) {
 }
 
 void BattleMoveState_CopyPartyStatToRecord(u8 side, u8 slot, u8 stat) {
-    u8 *party;
+    BattleMon *party;
 
-    party = (u8 *)&sBattleTeams[side]->party[slot];
+    party = &sBattleTeams[side]->party[slot];
     switch (stat) {
         case 0:
-            D_8419EE00[side].records[slot].attack = *(u16 *)(party + 42);
+            D_8419EE00[side].records[slot].attack = party->attack;
             break;
         case 1:
-            D_8419EE00[side].records[slot].defense = *(u16 *)(party + 44);
+            D_8419EE00[side].records[slot].defense = party->defense;
             break;
         case 2:
-            D_8419EE00[side].records[slot].speed = *(u16 *)(party + 46);
+            D_8419EE00[side].records[slot].speed = party->speed;
             break;
         case 3:
-            D_8419EE00[side].records[slot].special_attack = *(u16 *)(party + 48);
+            D_8419EE00[side].records[slot].special_attack = party->specialAttack;
             break;
         case 4:
-            D_8419EE00[side].records[slot].special_defense = *(u16 *)(party + 50);
+            D_8419EE00[side].records[slot].special_defense = party->specialDefense;
             break;
     }
 }

@@ -1,6 +1,7 @@
 #ifndef _FRAGMENT79_H_
 #define _FRAGMENT79_H_
 
+#include "controller.h"
 #include "global.h"
 #include "geo.h"
 #include "color_adjustment.h"
@@ -119,7 +120,7 @@ typedef struct {
 } BattleCameraStage;
 
 extern BattleCameraStage D_84184144;
-extern void (*D_8418414C[][7])(u8 *, s32); // camera stage update sets, copied by func_84111348 and func_841113F8
+extern void (*D_8418414C[][7])(S1_unk_D_86002F34_00C *, s32); // camera stage update sets, copied by func_84111348 and func_841113F8
 extern void (*D_84183D50)(ActivePokemon *); // value stored into a finished ActivePokemon.unk_5C8 slot
 extern void (*D_84183D54[][7])(ActivePokemon *); // actor callback sets, copied by func_841125F4
 
@@ -289,7 +290,7 @@ typedef struct BattleSnapshotQueue {
 } BattleSnapshotQueue; // size = 0x4D84
 
 typedef struct BattleSideSelectionState {
-    /* 0x00 */ u8 *inputs[2];
+    /* 0x00 */ ControllerState *inputs[2];
     /* 0x08 */ u8 rosterRowLatch;
     /* 0x09 */ u8 activeTrainer;
     /* 0x0A */ u8 controllerPort0;
@@ -303,6 +304,8 @@ typedef struct BattleSideSelectionState {
     /* 0x13 */ u8 comStep2Cmd;
     /* 0x14 */ u8 pad_14[4];
 } BattleSideSelectionState; // size = 0x18
+
+extern BattleSideSelectionState sSideSelectionStates[2];
 
 typedef struct BattleTimerState {
     /* 0x00 */ s32 totalTimeLimit;
@@ -1239,14 +1242,14 @@ s32 func_8411F694(s32 arg0, S1_unk_D_86002F34_00C *arg1, S1_unk_D_86002F34_00C *
 void func_8411F710(void);
 void func_8411F718(void);
 s32 n_alResampleParam(void);
-s32 func_8411F770(s32 arg0);
+s32 func_8411F770(ActivePokemon *arg0);
 s32 func_8411F794(s32 arg0);
 s32 func_8411F7E0(s32 arg0);
 s32 func_8411F82C(s32 arg0);
 s32 func_8411F878(s32 arg0);
 s32 func_8411F8C4(s32 arg0);
 void func_8411F90C(s32 arg0, s32 arg1);
-void func_8411F94C(void *arg0, void *arg1);
+void func_8411F94C(s32 arg0, s32 arg1);
 void func_8411F9D8(s32 arg0, s32 arg1);
 void func_8411FB2C(s32 arg0, s32 arg1);
 void func_8411FB2C_padding(void);
@@ -1573,8 +1576,8 @@ void BattleSnapshot_InitPrevHeader(u8 arg0, u8 arg1);
 void BattleSnapshot_SetBookmarkedHitTier(u8 arg0, u8 arg1);
 void BattleSnapshot_OrPrevAnimFlags(u8 arg0);
 void BattleSnapshot_OrBookmarkedAnimFlags(u8 arg0, u8 arg1);
-void BattleSnapshot_SetSideFlags(u8 *arg0, u8 arg1, u8 arg2);
-void BattleSnapshot_ClearSideFlags(u8 *arg0, u8 arg1, u8 arg2);
+void BattleSnapshot_SetSideFlags(BattleSnapshot *arg0, u8 arg1, u8 arg2);
+void BattleSnapshot_ClearSideFlags(BattleSnapshot *arg0, u8 arg1, u8 arg2);
 void BattleSnapshot_SetPrevAnimParams(u8 arg0, u8 arg1);
 void BattleSnapshot_SetBookmarkedAnimParams(u8 arg0, u8 arg1, u8 arg2);
 void BattleSnapshot_SetPrevPartyMember(u8 arg0, u8 arg1);
@@ -1606,10 +1609,10 @@ void BattleRecord_AdvanceWriteSlot(void);
 void BattleSnapshot_ClearBookmarks(void);
 void BattleSnapshot_AdvanceSideChanges(void);
 void BattleAnnouncer_DispatchTextId(u8 arg0, u16 arg1);
-void BattleAnnouncer_FlushTextBlock(void *arg0);
-void BattleHud_ShowTrainerDialogue(void *arg0);
+void BattleAnnouncer_FlushTextBlock(BattleSnapshotText *arg0);
+void BattleHud_ShowTrainerDialogue(BattleSnapshotDialogue *arg0);
 void BattleHud_HideTrainerDialogue(void);
-void BattleHud_ShowBattleText(void *arg0);
+void BattleHud_ShowBattleText(BattleSnapshotText *arg0);
 s32 BattleHud_HideBattleText(void);
 void BattleSnapshot_UpdateDisplay(void);
 void BattleSnapshot_ApplySideChanges(BattleSnapshot *arg0);
@@ -1859,35 +1862,35 @@ void BattlePlan_ScoreFreeze(Frag79Entry *plan, u8 side, u8 move, u8 chance);
 void BattlePlan_ScoreParalysis(Frag79Entry *plan, u8 side, u8 move, u8 chance);
 void BattlePlan_ScoreHaze(Frag79Entry *plan, u8 side);
 void BattlePlan_AddRampageBonus(Frag79Entry *plan, u8 side);
-void func_8415132C(void *arg0, u8 arg1);
+void func_8415132C(Frag79Entry *arg0, u8 arg1);
 s32 func_84151498(unk_func_84154C10 *arg0);
 u8 BattlePlan_CountResistingMoveSlots(u8 side, u8 target_type);
 void BattlePlan_AddConversionBonus(Frag79Entry *plan, u8 side);
 void BattlePlan_AddFlinchBonus(u8 *plan, u8 side, u8 chance);
 void func_8415178C(void *arg0, u8 arg1, u8 arg2);
-void func_84151838(void *arg0, u8 arg1);
+void func_84151838(Frag79Entry *arg0, u8 arg1);
 void func_841518D0(void *arg0, u8 arg1, u8 arg2);
-void func_84151940(void *arg0, u8 arg1);
-void func_84151A5C(void *arg0, u8 arg1);
-void func_84151AF4(void *arg0, u8 arg1);
-void func_84151CD8(void *arg0, u8 arg1);
-void func_84151D3C(void *arg0, u8 arg1);
-void func_84151DD4(void *arg0, u8 arg1);
+void func_84151940(Frag79Entry *arg0, u8 arg1);
+void func_84151A5C(Frag79Entry *arg0, u8 arg1);
+void func_84151AF4(Frag79Entry *arg0, u8 arg1);
+void func_84151CD8(Frag79Entry *arg0, u8 arg1);
+void func_84151D3C(Frag79Entry *arg0, u8 arg1);
+void func_84151DD4(Frag79Entry *arg0, u8 arg1);
 void BattlePlan_AddMimicBonus(Frag79Entry *plan, u8 side);
-void func_84151F20(void *arg0, u8 arg1);
+void func_84151F20(Frag79Entry *arg0, u8 arg1);
 void BattlePlan_AddLeechSeedBonus(Frag79Entry *plan, u8 side);
-void func_84152088(void *arg0, u8 arg1);
-void func_84152140(void *arg0, u8 arg1);
-void func_8415220C(void *arg0, u8 arg1);
-void func_84152308(void *arg0, u8 arg1);
-void func_841523BC(void *arg0, u8 arg1);
+void func_84152088(Frag79Entry *arg0, u8 arg1);
+void func_84152140(Frag79Entry *arg0, u8 arg1);
+void func_8415220C(Frag79Entry *arg0, u8 arg1);
+void func_84152308(Frag79Entry *arg0, u8 arg1);
+void func_841523BC(Frag79Entry *arg0, u8 arg1);
 void func_84152408(void *arg0, u8 arg1);
 void BattlePlan_AddHealBellBonus(Frag79Entry *plan, u8 side);
 void BattlePlan_AddStealableItemBonus(Frag79Entry *plan, u8 side);
-void func_841526CC(void *arg0, u8 arg1);
-void func_841528C4(void *arg0, u8 arg1);
+void func_841526CC(Frag79Entry *arg0, u8 arg1);
+void func_841528C4(Frag79Entry *arg0, u8 arg1);
 void BattlePlan_ScoreCurse(Frag79Entry *plan, u8 side);
-void func_84152C34(void *arg0, u8 arg1);
+void func_84152C34(Frag79Entry *arg0, u8 arg1);
 s32 BattlePlan_HasOnlyNormalOrFightingMoves(unk_func_84154C10 *state);
 u8 BattlePlan_CountHitObstacles(u8 side);
 void BattlePlan_AddHitObstacleBonus(Frag79Entry *plan, u8 side);
@@ -1895,8 +1898,8 @@ void BattlePlan_AddPerishSongBonus(Frag79Entry *plan, u8 side);
 void BattlePlan_AddSandstormBonus(Frag79Entry *plan, u8 side);
 void BattlePlan_ScoreEndure(Frag79Entry *plan, u8 side);
 void func_84153304(s32 arg0, u8 arg1, u8 arg2);
-void func_8415335C(void *arg0, u8 arg1);
-void func_84153454(void *arg0, u8 arg1);
+void func_8415335C(Frag79Entry *arg0, u8 arg1);
+void func_84153454(Frag79Entry *arg0, u8 arg1);
 void BattlePlan_AddBatonPassBonus(Frag79Entry *plan, u8 side);
 u8 func_84153718(u8 arg0);
 void BattlePlan_AddConditionCountBonus(u8 *state, u8 side);
@@ -2191,11 +2194,11 @@ void func_84112E40(ActivePokemon *arg0);
 void func_84112FFC(ActivePokemon *arg0, s32 arg1);
 void func_84113004(ActivePokemon *arg0, s32 arg1);
 void func_8411300C(ActivePokemon *arg0, s32 arg1);
-s32 func_841133EC(s32 arg0);
+s32 func_841133EC(ActivePokemon *arg0);
 void func_84113560(s32 arg0);
 void BattleAnim_LoadCameraTrackResource(u8 arg0);
 void BattleAnim_ApplyAnimationRecord(ActivePokemon *arg0, s32 index);
-void BattleAnim_UpdateTimedFinishPhase(s32 object);
+void BattleAnim_UpdateTimedFinishPhase(ActivePokemon *arg0);
 void BattleAnim_UpdateAscentPhase(ActivePokemon *arg0);
 void func_841157D8(ActivePokemon *arg0);
 void func_84115A24(ActivePokemon *arg0);
@@ -2243,9 +2246,9 @@ void func_8411F400(s32 arg0, ActivePokemon *arg1);
 void func_8411F4F4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 void func_8411F558(S1_unk_D_86002F34_00C *arg0, s32 arg1);
 void func_8411F5F4(S1_unk_D_86002F34_00C *arg0, S1_unk_D_86002F34_00C *arg1);
-s32 func_8411F750(s32 arg0);
+ActivePokemon *func_8411F750(s32 arg0);
 s32 BattleAnim_StepToS16(s16* arg0, s16 arg1, s16 arg2);
-void BattleAnim_Vec3fSetPolarXZ(void *arg0, f32 arg1, s16 arg2);
+void BattleAnim_Vec3fSetPolarXZ(Vec3f *arg0, f32 arg1, s16 arg2);
 void BattleAnim_InitSwayOffset(ActivePokemon *arg0, f32 arg1, s16 arg2);
 void func_841204BC(ActivePokemon *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
 void func_8412060C(ActivePokemon *arg0);
@@ -2318,23 +2321,23 @@ void BattleSnapshot_SetSideAppearance(void *arg0, u8 arg1);
 void BattleSnapshot_SetCurrentPartyMember(u8 arg0, u8 arg1);
 void BattleSnapshot_QueueIdleCamera(void);
 void BattleSnapshot_DequeueNext(void);
-void BattleSnapshot_AppendText(u8 *snapshot, u16 text_id);
+void BattleSnapshot_AppendText(BattleSnapshot *snapshot, u16 text_id);
 void BattleSnapshot_AppendCurrentText(u16 arg0);
 void BattleSnapshot_AppendPrevText(u16 arg0);
-void BattleSnapshot_SetTrainerDialogue(void *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4);
+void BattleSnapshot_SetTrainerDialogue(BattleSnapshot *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4);
 s32 BattleSnapshot_TryQueueDialogue(void *arg0, u8 arg1, s16 arg2, u16 arg3, s32 arg4, s32 arg5);
 s32 BattleSnapshot_TryQueueCurrentDialogue(u8 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4);
 s32 BattleSnapshot_TryQueuePrevDialogue(u8 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4);
 void BattleDialogue_ArmEvent(u8 arg0, u8 arg1);
 void BattleDialogue_AddEntry(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4);
 void BattleText_CollectEntriesForSide(u8 side);
-void BattleSnapshot_SetTextMetadata(u8 *arg0, u8 arg1, s16 arg2);
+void BattleSnapshot_SetTextMetadata(BattleSnapshot *arg0, u8 arg1, s16 arg2);
 void BattleSnapshot_SetCurrentTextMeta(u8 arg0, s16 arg1);
 void BattleSnapshot_SetPrevTextMeta(u8 arg0, s16 arg1);
 void BattleSnapshot_SetSideChange(BattleSnapshot *arg0, u8 arg1, s16 arg2, s16 arg3, u8 arg4);
 void BattleSnapshot_SetCurrentSideChange(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 void BattleSnapshot_SetPrevSideChange(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
-void BattleSnapshot_SetSideStatus(void *arg0, u8 arg1, s16 arg2, u16 arg3);
+void BattleSnapshot_SetSideStatus(BattleSnapshot *arg0, u8 arg1, s16 arg2, u16 arg3);
 void BattleSnapshot_SetCurrentSideStatus(u8 arg0, s16 arg1, u16 arg2);
 void BattleSnapshot_SetPrevSideStatus(u8 arg0, u16 arg1, u16 arg2);
 void BattleSnapshot_BookmarkWriteSlot(u8 arg0);
@@ -2450,7 +2453,7 @@ void BattlePlan_ScoreStatIncrease(Frag79Entry *plan, u8 side, u8 move, u8 chance
 void BattlePlan_ScoreStatReduction(u8 *plan, u8 side, u8 move, u8 chance, u8 stage, u8 drop);
 s32 func_84151420(unk_func_84154C10 *arg0, u8 arg1);
 void func_84151B8C(s32 arg0, u8 arg1, u8 arg2);
-void func_84152AC0(void *arg0, u8 arg1);
+void func_84152AC0(Frag79Entry *arg0, u8 arg1);
 void func_84154820(u8 arg0, u8 arg1);
 void func_84154948(u8 arg0);
 u8 func_84154B24(void);
@@ -2838,6 +2841,77 @@ struct BattleMonRuntime {
 
 /* Per-side battle team block pointed to by sBattleTeams[side] (size = 0x4E0 / 1248 bytes).
    Two contiguous BattleTeam blocks form the first 0x9C0 bytes of BattleSetupContext. */
+/* AI weights of one side, copied to BattleTeam (func_8414A3A0 returns them). */
+typedef struct unk_BattleTeam_49C {
+    /* 0x00 */ u32 unk_00;
+    /* 0x04 */ u8 unk_04;
+    /* 0x05 */ u8 unk_05;
+    /* 0x06 */ u8 unk_06;
+    /* 0x07 */ u8 unk_07;
+    /* 0x08 */ u8 unk_08;
+    /* 0x09 */ u8 unk_09;
+    /* 0x0A */ u8 unk_0A;
+    /* 0x0B */ u8 unk_0B;
+    /* 0x0C */ u8 unk_0C;
+    /* 0x0D */ u8 unk_0D;
+    /* 0x0E */ u8 unk_0E;
+    /* 0x0F */ u8 unk_0F;
+    /* 0x10 */ u8 unk_10;
+    /* 0x11 */ u8 unk_11;
+    /* 0x12 */ u8 unk_12;
+    /* 0x13 */ u8 unk_13;
+    /* 0x14 */ u8 unk_14;
+    /* 0x15 */ u8 unk_15;
+    /* 0x16 */ u8 unk_16;
+    /* 0x17 */ u8 unk_17;
+    /* 0x18 */ u8 unk_18;
+    /* 0x19 */ u8 unk_19;
+    /* 0x1A */ u8 unk_1A;
+    /* 0x1B */ u8 unk_1B;
+    /* 0x1C */ u8 unk_1C;
+    /* 0x1D */ u8 unk_1D;
+    /* 0x1E */ u8 unk_1E;
+    /* 0x1F */ u8 unk_1F;
+    /* 0x20 */ u8 unk_20;
+    /* 0x21 */ u8 unk_21;
+    /* 0x22 */ u8 unk_22;
+    /* 0x23 */ u8 unk_23;
+    /* 0x24 */ u8 unk_24;
+    /* 0x25 */ u8 unk_25;
+    /* 0x26 */ u8 unk_26;
+    /* 0x27 */ u8 unk_27;
+    /* 0x28 */ u8 unk_28;
+    /* 0x29 */ u8 unk_29;
+    /* 0x2A */ u8 unk_2A;
+    /* 0x2B */ u8 unk_2B;
+    /* 0x2C */ u8 unk_2C;
+    /* 0x2D */ u8 unk_2D;
+    /* 0x2E */ u8 unk_2E;
+    /* 0x2F */ u8 unk_2F;
+    /* 0x30 */ u8 unk_30;
+    /* 0x31 */ u8 unk_31;
+    /* 0x32 */ u8 unk_32;
+    /* 0x33 */ u8 unk_33;
+    /* 0x34 */ u8 unk_34;
+    /* 0x35 */ u8 unk_35;
+    /* 0x36 */ u8 unk_36;
+    /* 0x37 */ u8 unk_37;
+    /* 0x38 */ u8 unk_38;
+    /* 0x39 */ u8 unk_39;
+    /* 0x3A */ u8 unk_3A;
+    /* 0x3B */ u8 unk_3B;
+    /* 0x3C */ u8 unk_3C;
+    /* 0x3D */ u8 unk_3D;
+    /* 0x3E */ u8 unk_3E;
+    /* 0x3F */ u8 unk_3F;
+    /* 0x40 */ u8 unk_40;
+    /* 0x41 */ u8 unk_41;
+    /* 0x42 */ u8 unk_42;
+    /* 0x43 */ u8 unk_43;
+} unk_BattleTeam_49C; // size = 0x44
+
+unk_BattleTeam_49C *func_8414A3A0(u8 arg0);
+
 struct BattleTeam {
     /* 0x000 */ u8 selectedCommand;
     /* 0x001 */ u8 unk_001;
@@ -2857,7 +2931,7 @@ struct BattleTeam {
     /* 0x48C */ char trainerName[14];
     /* 0x49A */ u8 comActive;
     /* 0x49B */ u8 unk_49B;
-    /* 0x49C */ u8 unk_49C[0x44];
+    /* 0x49C */ unk_BattleTeam_49C unk_49C;
 }; // size = 0x4E0 (JP 0x4B0)
 extern BattleTeam *sBattleTeams[];
 extern BattleMonRuntime *sBattleActiveMons[];

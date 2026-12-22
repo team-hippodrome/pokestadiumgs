@@ -3,14 +3,14 @@
 #include "23DA0.h"
 #include "36300.h"
 
-s32 func_8411F750(s32 arg0) {
+ActivePokemon *func_8411F750(s32 arg0) {
     if (arg0 == 0) {
         return D_84191208;
     }
-    return (s32)D_8419120C;
+    return D_8419120C;
 }
 
-s32 func_8411F770(s32 arg0) { if (arg0 == (s32)D_84191208) return 0; return 1; }
+s32 func_8411F770(ActivePokemon *arg0) { if (arg0 == D_84191208) return 0; return 1; }
 
 s32 func_8411F794(s32 arg0) {
     if (((D_84193DD0->sides[arg0].flags) & BATTLE_SNAPSHOT_SIDE_FLAG_FLYING) != 0) {
@@ -58,7 +58,7 @@ void func_8411F90C(s32 arg0, s32 arg1) {
     func_841125F4(func_8411F750(arg0), 0x1F);
 }
 
-void func_8411F94C(void *arg0, void *arg1) {
+void func_8411F94C(s32 arg0, s32 arg1) {
     u32 v0;
 
     func_8411FEE8(0x64);
@@ -66,7 +66,7 @@ void func_8411F94C(void *arg0, void *arg1) {
     func_841125F4(D_8419120C, 0);
     v0 = Math_NextLcg();
     (D_841911E0->unk_98) = D_84183C60[v0 % 5];
-    func_84111348(func_8411F750((s32) arg0), 0xA);
+    func_84111348(func_8411F750(arg0), 0xA);
 }
 
 void func_8411F9D8(s32 arg0, s32 arg1) {
@@ -78,15 +78,15 @@ void func_8411F9D8(s32 arg0, s32 arg1) {
     func_84111348(func_8411F750(arg0), 0x12);
 }
 
-extern void func_841125F4(ActivePokemon *, s32); void func_8411FA50(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 0x16); }
+void func_8411FA50(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 0x16); }
 
-extern void func_841125F4(ActivePokemon *, s32); void func_8411FA7C(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 2); }
+void func_8411FA7C(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 2); }
 
-extern void func_841125F4(ActivePokemon *, s32); void func_8411FAA8(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 8); }
+void func_8411FAA8(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 8); }
 
-extern void func_841125F4(ActivePokemon *, s32); void func_8411FAD4(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 6); }
+void func_8411FAD4(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 6); }
 
-extern void func_841125F4(ActivePokemon *, s32); void func_8411FB00(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 7); }
+void func_8411FB00(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 7); }
 
 void func_8411FB2C(s32 arg0, s32 arg1) {
     func_841125F4(func_8411F750(arg0), 0xF);

@@ -5,18 +5,16 @@
 #include "641E0.h"
 #include "moves.h"
 
-
 extern void *func_84156590(u8);
 extern s32 func_84156618(u8, u8, s32);
 extern void func_8414A180(u8 *, u8, u8);
 extern void func_8414D198(void *, u8);
-extern void * func_8414A3A0(u8);
 void BattlePlan_ScoreSleep(Frag79Entry *plan, u8 side, u8 chance) {
     unk_D_8419E780 *other;
     unk_func_84154C10 *own;
     Frag79Eval *base;
     s32 amount;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     base = &plan->eval;
     other = func_84154B30(1 - side);
     own = func_84154B64(side);
@@ -27,7 +25,7 @@ void BattlePlan_ScoreSleep(Frag79Entry *plan, u8 side, u8 chance) {
     if (func_84154B9C(1 - side, 7) != 0) return;
     base->flags |= 2;
     table = func_8414A3A0(side);
-    amount = table[12] * func_8414A264() * chance / 255;
+    amount = table->unk_0C * func_8414A264() * chance / 255;
     base->unk34[side] += amount;
     if (BattleRecord_HasMove(own, 171) != 0) {
         base->unk34[side] += amount;
@@ -74,13 +72,13 @@ void BattlePlan_ScoreBurn(Frag79Entry *plan, u8 side, u8 move, u8 chance) {
     Frag79Eval *base;
     u8 move_type;
     s32 amount;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     base = &plan->eval;
     other = func_84154B30((1 - (u32)side) & 0xFF);
     own = func_84154B64(side);
     move_type = Move_GetType(move);
     table = func_8414A3A0(side);
-    amount = table[14] * func_8414A264() * chance / 255;
+    amount = table->unk_0E * func_8414A264() * chance / 255;
     if (other->mon.statusCondition != 0) {
         if ((other->mon.statusCondition & 0x20) != 0) {
             base->unk08[(u32)side] = chance;
@@ -129,7 +127,7 @@ void BattlePlan_ScoreFreeze(Frag79Entry *plan, u8 side, u8 move, u8 chance) {
 
 void BattlePlan_ScoreParalysis(Frag79Entry *plan, u8 side, u8 move, u8 chance) {
     unk_D_8419E780 *other;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     u8 move_type;
     Frag79Eval *base;
     u8 amount;
@@ -145,7 +143,7 @@ void BattlePlan_ScoreParalysis(Frag79Entry *plan, u8 side, u8 move, u8 chance) {
     base->unk08[(u32)side] = chance;
     amount = func_8414A264();
     table = func_8414A3A0(side);
-    base->unk34[side] += table[16] * amount * chance / 255;
+    base->unk34[side] += table->unk_10 * amount * chance / 255;
 }
 
 void BattlePlan_ScoreStatIncrease(Frag79Entry *plan, u8 side, u8 move, u8 chance, u8 stage, u8 gain) {
@@ -153,7 +151,7 @@ void BattlePlan_ScoreStatIncrease(Frag79Entry *plan, u8 side, u8 move, u8 chance
     unk_func_84154C10 *own;
     unk_func_84154C10 *other;
     Frag79Eval *base;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     s32 amount;
     own = func_84154B64(side);
     other = func_84154B64(1 - side);
@@ -161,7 +159,7 @@ void BattlePlan_ScoreStatIncrease(Frag79Entry *plan, u8 side, u8 move, u8 chance
     table = func_8414A3A0(side);
     if (move == DEFENSE_CURL && (own->unk_16 & 1) == 0 && BattleRecord_HasMove(own, ROLLOUT) != 0) {
         base->unk08[(u32)side] = chance;
-        base->unk34[side] += table[11] * func_8414A2C4() * chance / 255;
+        base->unk34[side] += table->unk_0B * func_8414A2C4() * chance / 255;
     }
     if (own->statStages[stage] >= 13) return;
     if (stage < 5 && (&own->modifiedAttack)[stage] >= 999) return;
@@ -170,7 +168,7 @@ void BattlePlan_ScoreStatIncrease(Frag79Entry *plan, u8 side, u8 move, u8 chance
         gain = 13 - own->statStages[stage];
     }
     factor = (13 - own->statStages[stage]) * gain;
-    amount = (table + 23)[stage] * func_8414A270(stage) * factor * chance / 255;
+    amount = (&table->unk_17)[stage] * func_8414A270(stage) * factor * chance / 255;
     base->unk34[side] += amount;
     switch (stage) {
     case 0:
@@ -202,7 +200,7 @@ void BattlePlan_ScoreStatReduction(u8 *plan, u8 side, u8 move, u8 chance, u8 sta
     u8 move_type;
     s32 amount;
     Frag79Eval *header;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     own = func_84154B64(side);
     other = func_84154B64(1 - side);
     header = (Frag79Eval *)(plan + 4);
@@ -220,7 +218,7 @@ void BattlePlan_ScoreStatReduction(u8 *plan, u8 side, u8 move, u8 chance, u8 sta
     }
     factor = (other->statStages[stage] - 1) * drop;
     table = func_8414A3A0(side);
-    amount = (table + 30)[stage] * func_8414A270(stage) * factor * chance / 255;
+    amount = (&table->unk_1E)[stage] * func_8414A270(stage) * factor * chance / 255;
     switch (stage) {
     case 0:
         if (BattleMoveState_FindStrongestMove(1 - side, 0) != 0) amount += amount >> 1;
@@ -269,13 +267,12 @@ void BattlePlan_ScoreHaze(Frag79Entry *plan, u8 side) {
     base->flags |= 2;
 }
 
-extern void * func_8414A3A0(u8);
 void BattlePlan_AddRampageBonus(Frag79Entry *plan, u8 side) {
     unk_D_8419E780 *state;
     u8 *sub;
     u8 value;
     Frag79Eval *base;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     u8 amount;
     base = &plan->eval;
     state = func_84154B30(side);
@@ -287,27 +284,26 @@ void BattlePlan_AddRampageBonus(Frag79Entry *plan, u8 side) {
             base->unk08[(u32)side] = 0xFF;
             amount = func_8414A2A0();
             table = func_8414A3A0(side);
-            base->unk34[side] += table[18] * amount;
+            base->unk34[side] += table->unk_12 * amount;
         }
     }
 }
 
-extern void * func_8414A3A0(u8);
-void func_8415132C(void *arg0, u8 arg1) {
+void func_8415132C(Frag79Entry *arg0, u8 arg1) {
     Frag79Eval *base;
     u8 *sub;
     unk_D_8419E780 *state;
     s32 mult;
     u8 var;
-    void *table;
+    unk_BattleTeam_49C *table;
 
-    base = (Frag79Eval *) ((u8 *) arg0 + 4);
+    base = &arg0->eval;
     state = func_84154B30((1 - (u32)arg1) & 0xFF);
     sub = (u8 *) state + 8;
     if (state->unk_02 >= 2) {
         var = 0;
         table = func_8414A3A0(arg1);
-        mult = *(u8 *)((u8 *)table + 0x3F) * func_8414A2AC();
+        mult = table->unk_3F * func_8414A2AC();
         if (sub[0xD] >= 9) {
             var = (sub[0xD] - 7) >> 1;
         }
@@ -330,7 +326,6 @@ s32 func_84151420(unk_func_84154C10 *arg0, u8 arg1) {
     if (func_84155544(arg0, result) != 0) return 0;
     return 1;
 }
-
 
 s32 func_84151498(unk_func_84154C10 *arg0) {
     s32 i;
@@ -366,7 +361,7 @@ void BattlePlan_AddConversionBonus(Frag79Entry *plan, u8 side) {
     u8 other_side;
     u8 move;
     Frag79Eval *base;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     u8 incoming_type;
     u8 count;
     u8 amount;
@@ -382,7 +377,7 @@ void BattlePlan_AddConversionBonus(Frag79Entry *plan, u8 side) {
         table = func_8414A3A0(side);
         incoming_type = Move_GetType(move);
         count = BattlePlan_CountResistingMoveSlots(side, incoming_type);
-        base->unk34[side] += count * table[48] * amount;
+        base->unk34[side] += count * table->unk_30 * amount;
         base->flags |= 2;
     }
 }
@@ -390,7 +385,7 @@ void BattlePlan_AddConversionBonus(Frag79Entry *plan, u8 side) {
 void BattlePlan_AddFlinchBonus(u8 *plan, u8 side, u8 chance) {
     unk_func_84154C10 *other;
     Frag79Eval *base;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     u8 amount;
     base = (void *)(plan + 4);
     other = func_84154B64((1 - (u32)side) & 0xFF);
@@ -399,14 +394,13 @@ void BattlePlan_AddFlinchBonus(u8 *plan, u8 side, u8 chance) {
             base->unk08[side] = chance;
             amount = func_8414A288();
             table = func_8414A3A0(side);
-            base->unk34[side] += table[17] * amount * chance / 255;
+            base->unk34[side] += table->unk_11 * amount * chance / 255;
             base->flags |= 2;
         }
     }
 }
 
 extern s32 func_8414A2DC(void);
-extern void * func_8414A3A0(u8);
 void func_8415178C(void *arg0, u8 arg1, u8 arg2) {
     unk_func_84154C10 *state;
     Frag79Eval *base;
@@ -425,23 +419,21 @@ void func_8415178C(void *arg0, u8 arg1, u8 arg2) {
     }
 }
 
-extern void * func_8414A3A0(u8);
-void func_84151838(void *arg0, u8 arg1) {
+void func_84151838(Frag79Entry *arg0, u8 arg1) {
     Frag79Eval *base;
-    void *table;
+    unk_BattleTeam_49C *table;
     u32 *entry;
     u8 amount;
-    base = (Frag79Eval *) ((u8 *) arg0 + 4);
+    base = &arg0->eval;
     if ((func_84154B30(arg1)->unk_03 & 8) == 0) {
         base->unk08[arg1] = 0xFF;
         amount = func_8414A2AC();
         table = func_8414A3A0(arg1);
         entry = (u32 *)((u8 *)(u32)base + (arg1 << 2) + 0x34);
-        *entry += *(u8 *)((u8 *)table + 0x25) * amount;
+        *entry += table->unk_25 * amount;
         base->flags |= 2;
     }
 }
-
 
 void func_841518D0(void *arg0, u8 arg1, u8 arg2) {
     u8 local = arg2 / 3;
@@ -452,18 +444,17 @@ void func_841518D0(void *arg0, u8 arg1, u8 arg2) {
 }
 
 extern s32 func_841493F4(void);
-extern void * func_8414A3A0(u8);
-void func_84151940(void *arg0, u8 arg1) {
+void func_84151940(Frag79Entry *arg0, u8 arg1) {
     unk_func_84154C10 *state;
     Frag79Eval *base;
     s32 amount;
-    void *table;
+    unk_BattleTeam_49C *table;
     state = func_84154B64((1 - (u32)arg1) & 0xFF);
     if (state->unk_23 > 0) return;
     if (state->unk_18 & 0x10) return;
     table = func_8414A3A0(arg1);
-    base = (Frag79Eval *) ((u8 *) arg0 + 4);
-    amount = *(u8 *)((u8 *)table + 0x2D) * func_8414A2AC();
+    base = &arg0->eval;
+    amount = table->unk_2D * func_8414A2AC();
     base->unk34[arg1] += amount;
     base->unk34[arg1] += (amount * func_841493F4()) / 128;
     if ((state->unk_15 & 0x10) && state->unk_1F >= 2) base->unk34[arg1] += amount;
@@ -471,36 +462,34 @@ void func_84151940(void *arg0, u8 arg1) {
     base->flags |= 2;
 }
 
-extern void * func_8414A3A0(u8);
-void func_84151A5C(void *arg0, u8 arg1) {
+void func_84151A5C(Frag79Entry *arg0, u8 arg1) {
     Frag79Eval *base;
     unk_func_84154C10 *state;
-    void *table;
+    unk_BattleTeam_49C *table;
     u8 amount;
-    base = (Frag79Eval *) ((u8 *) arg0 + 4);
+    base = &arg0->eval;
     state = func_84154B64(arg1);
     if (0 == (state->unk_18 & 2)) {
         base->unk08[(u32)arg1] = 0xFF;
         amount = func_8414A2AC();
         table = func_8414A3A0(arg1);
-        base->unk34[arg1] += *(u8 *)((u8 *)table + 0x26) * amount;
+        base->unk34[arg1] += table->unk_26 * amount;
         base->flags |= 2;
     }
 }
 
-extern void * func_8414A3A0(u8);
-void func_84151AF4(void *arg0, u8 arg1) {
+void func_84151AF4(Frag79Entry *arg0, u8 arg1) {
     Frag79Eval *base;
     unk_func_84154C10 *state;
-    void *table;
+    unk_BattleTeam_49C *table;
     u8 amount;
-    base = (Frag79Eval *) ((u8 *) arg0 + 4);
+    base = &arg0->eval;
     state = func_84154B64(arg1);
     if (0 == (state->unk_18 & 4)) {
         base->unk08[(u32)arg1] = 0xFF;
         amount = func_8414A2AC();
         table = func_8414A3A0(arg1);
-        base->unk34[arg1] += *(u8 *)((u8 *)table + 0x27) * amount;
+        base->unk34[arg1] += table->unk_27 * amount;
         base->flags |= 2;
     }
 }
@@ -511,7 +500,7 @@ void func_84151B8C(s32 arg0, u8 arg1, u8 arg2) {
     unk_func_84154C10 *other;
     Frag79Eval *base;
     s32 amount;
-    void *table;
+    unk_BattleTeam_49C *table;
     s32 unused;
 
     state = func_84154B30((1 - (u32)arg1) & 0xFF);
@@ -524,7 +513,7 @@ void func_84151B8C(s32 arg0, u8 arg1, u8 arg2) {
     if (state->unk_03 & 4) return;
     base->unk08[(u32)arg1] = arg2;
     table = func_8414A3A0(arg1);
-    amount = (*(u8 *)((u8 *)table + 0x12) * func_8414A2A0() * arg2) / 255;
+    amount = (table->unk_12 * func_8414A2A0() * arg2) / 255;
     base->unk34[arg1] += amount;
     if (func_841556C4(other, 0x6F)) {
         base->unk34[arg1] += amount;
@@ -532,37 +521,36 @@ void func_84151B8C(s32 arg0, u8 arg1, u8 arg2) {
     base->flags |= 2;
 }
 
-void func_84151CD8(void *arg0, u8 arg1) {
+void func_84151CD8(Frag79Entry *arg0, u8 arg1) {
     Frag79Eval *base;
-    base = (Frag79Eval *) ((u8 *) arg0 + 4);
+    base = &arg0->eval;
     if ((func_84154B64((1 - arg1) & 0xFF)->unk_19 & 8) == 0) {
         base->unk08[arg1] = 0xFF;
         base->flags |= 2;
     }
 }
 
-extern void *func_8414A3A0(u8);
-void func_84151D3C(void *arg0, u8 arg1) {
+void func_84151D3C(Frag79Entry *arg0, u8 arg1) {
     unk_D_8419E780 *state;
-    void *table;
+    unk_BattleTeam_49C *table;
     Frag79Eval *base;
     u8 value;
     state = func_84154B30(arg1);
-    base = (Frag79Eval *) ((u8 *) arg0 + 4);
+    base = &arg0->eval;
     if ((state->unk_03 & 0x10) == 0) {
         base->unk08[arg1] = 0xFF;
         value = func_8414A2AC();
         table = func_8414A3A0(arg1);
-        *(u32 *)((u8 *)(u32)base + (arg1 << 2) + 0x34) += (*(u8 *)((u8 *)table + 0x28)) * value;
+        base->unk34[arg1] += (table->unk_28) * value;
         base->flags |= 2;
     }
 }
 
-void func_84151DD4(void *arg0, u8 arg1) {
+void func_84151DD4(Frag79Entry *arg0, u8 arg1) {
     unk_func_84154C10 *state;
     Frag79Eval *base;
     state = func_84154B64(arg1);
-    base = (Frag79Eval *) ((u8 *) arg0 + 4);
+    base = &arg0->eval;
     if (((state->unk_18 & 0x10) == 0) &&
         (((s32) state->maxHp >> 2) < (s32) state->hp)) {
         base->unk08[arg1] = 0xFF;
@@ -575,7 +563,7 @@ void BattlePlan_AddMimicBonus(Frag79Entry *plan, u8 side) {
     unk_func_84154C10 *other;
     u8 move;
     s32 i;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     Frag79Eval *base;
     u8 amount;
     base = &plan->eval;
@@ -591,23 +579,22 @@ void BattlePlan_AddMimicBonus(Frag79Entry *plan, u8 side) {
         base->unk08[(u32)side] = 0xFF;
         amount = func_8414A2AC();
         table = func_8414A3A0(side);
-        base->unk34[side] += table[62] * amount;
+        base->unk34[side] += table->unk_3E * amount;
         base->flags |= 2;
     }
 }
 
-extern void * func_8414A3A0(u8);
-void func_84151F20(void *arg0, u8 arg1) {
-    void *table;
+void func_84151F20(Frag79Entry *arg0, u8 arg1) {
+    unk_BattleTeam_49C *table;
     u32 *entry;
     u8 amount;
     Frag79Eval *base;
-    base = (Frag79Eval *) ((u8 *) arg0 + 4);
+    base = &arg0->eval;
     base->unk08[arg1] = 0xFF;
     amount = func_8414A2AC();
     table = func_8414A3A0(arg1);
     entry = (u32 *)((u8 *)(u32)base + (arg1 << 2) + 0x34);
-    *entry += *(u8 *)((u8 *)table + 0x2F) * amount;
+    *entry += table->unk_2F * amount;
     base->flags |= 2;
 }
 
@@ -616,14 +603,14 @@ void BattlePlan_AddLeechSeedBonus(Frag79Entry *plan, u8 side) {
     unk_func_84154C10 *other;
     Frag79Eval *base;
     u32 amount;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     own = func_84154B64(side);
     other = func_84154B64((1 - (u32)side) & 0xFF);
     base = &plan->eval;
     if ((other->unk_18 & 0x90) == 0 && func_84155544(other, 22) == 0) {
         base->unk08[(u32)side] = 0xFF;
         table = func_8414A3A0(side);
-        amount = table[19] * func_8414A2A0();
+        amount = table->unk_13 * func_8414A2A0();
         base->unk34[side] += amount;
         if (func_841556C4(own, 111) != 0) {
             base->unk34[side] += amount;
@@ -632,13 +619,12 @@ void BattlePlan_AddLeechSeedBonus(Frag79Entry *plan, u8 side) {
     }
 }
 
-extern void * func_8414A3A0(u8);
-void func_84152088(void *arg0, u8 arg1) {
+void func_84152088(Frag79Entry *arg0, u8 arg1) {
     Frag79Eval *base;
     unk_func_84154C10 *state;
     u8 flag;
 
-    base = (Frag79Eval *) ((u8 *) arg0 + 4);
+    base = &arg0->eval;
     state = func_84154B64((1 - (u32)arg1) & 0xFF);
     flag = state->unk_24;
     if (flag == 0) {
@@ -651,12 +637,11 @@ void func_84152088(void *arg0, u8 arg1) {
         return;
     }
     base->unk08[(u32)arg1] = 0xFF;
-    base->unk34[arg1] += *(u8 *)((u8 *)func_8414A3A0(arg1) + 0x29) * func_8414A2AC();
+    base->unk34[arg1] += func_8414A3A0(arg1)->unk_29 * func_8414A2AC();
     base->flags |= 2;
 }
 
-extern void * func_8414A3A0(u8);
-void func_84152140(void *arg0, u8 arg1) {
+void func_84152140(Frag79Entry *arg0, u8 arg1) {
     s32 sp18;
     Frag79Eval *base;
     u8 value;
@@ -666,7 +651,7 @@ void func_84152140(void *arg0, u8 arg1) {
     table = func_84154B64((1 - (u32)arg1) & 0xFF);
     value = table->unk_25;
     if ((value != 0) && (value != 0xA5) && (value != 0xE3) && (value != 0x77)) {
-        base = (Frag79Eval *) ((u8 *) arg0 + 4);
+        base = &arg0->eval;
         if (!(table->unk_19 & 0x10)) {
             base->unk08[(u32)arg1] = 0xFF;
             sp18 = base;
@@ -678,8 +663,7 @@ void func_84152140(void *arg0, u8 arg1) {
     }
 }
 
-extern void * func_8414A3A0(u8);
-void func_8415220C(void *arg0, u8 arg1) {
+void func_8415220C(Frag79Entry *arg0, u8 arg1) {
     unk_func_84154C10 *ptr1;
     s32 index;
     Frag79Eval *base;
@@ -688,7 +672,7 @@ void func_8415220C(void *arg0, u8 arg1) {
     s32 mult;
     unk_func_84154C10 *ptr2;
 
-    base = (Frag79Eval *) ((u8 *) arg0 + 4);
+    base = &arg0->eval;
     index = arg1;
     ptr1 = func_84154B64(index);
     ptr2 = func_84154B64((1 - index) & 0xFF);
@@ -700,47 +684,45 @@ void func_8415220C(void *arg0, u8 arg1) {
             ptr2 = func_8414A3A0(index);
             mult = *(u8 *)((u8 *)ptr2 + 0x31) * func_8414A2AC();
             if (Type_GetEffectiveness(val2, ptr1->type1, ptr1->type2, 0) >= 0xB) {
-                *(u32 *)((u8 *)(u32)base + (index << 2) + 0x34) += mult;
+                base->unk34[index] += mult;
             }
             base->flags |= 2;
         }
     }
 }
 
-extern void * func_8414A3A0(u8);
-void func_84152308(void *arg0, u8 arg1) {
+void func_84152308(Frag79Entry *arg0, u8 arg1) {
     unk_func_84154C10 *state;
     Frag79Eval *base;
     s32 amount;
-    void *table;
+    unk_BattleTeam_49C *table;
     
     state = func_84154B64((1 - (u32)arg1) & 0xFF);
     if (state->unk_18 & 0x10) return;
-    base = (Frag79Eval *) ((u8 *) arg0 + 4);
+    base = &arg0->eval;
     if (state->unk_19 & 0x20) return;
     
     base->unk08[(u32)arg1] = 0xFF;
     table = func_8414A3A0(arg1);
     amount = func_8414A2AC();
-    amount *= *(u8 *)((u8 *)table + 0x32);
+    amount *= table->unk_32;
     base->unk34[arg1] += amount;
     base->flags |= 2;
     
 }
 
-void func_841523BC(void *arg0, u8 arg1) {
+void func_841523BC(Frag79Entry *arg0, u8 arg1) {
     Frag79Eval *base;
-    base = (Frag79Eval *) ((u8 *) arg0 + 4);
+    base = &arg0->eval;
     if (sBattleTeams[arg1]->unk_009 >= 2) {
         base->unk08[arg1] = 0xFF;
         base->flags |= 2;
     }
 }
 
-extern void * func_8414A3A0(u8);
 void func_84152408(void *arg0, u8 arg1) {
     u8 scratch[8];
-    void *table;
+    unk_BattleTeam_49C *table;
     Frag79Eval *base;
     u8 mult;
     u8 value;
@@ -751,11 +733,10 @@ void func_84152408(void *arg0, u8 arg1) {
         base->unk08[(u32)arg1] = 0xFF;
         mult = func_8414A2D0();
         table = func_8414A3A0(arg1);
-        *(u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34) += *((u8 *)table + 0x33) * mult;
+        base->unk34[arg1] += table->unk_33 * mult;
         base->flags |= 2;
     }
 }
-
 
 // Counts the side's entries that are active and have hp left.
 u8 func_841524B4(u8 arg0) {
@@ -776,14 +757,14 @@ void BattlePlan_AddHealBellBonus(Frag79Entry *plan, u8 side) {
     unk_func_84154C10 *own;
     Frag79Eval *base;
     u32 amount;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     own = func_84154B64(side);
     base = &plan->eval;
     if (func_84154B9C(side, 0xFF) != 0 || (own->unk_17 & 0x80) != 0) {
         base->flags |= 2;
         base->unk08[(u32)side] = 0xFF;
         table = func_8414A3A0(side);
-        amount = table[52] * func_8414A2AC();
+        amount = table->unk_34 * func_8414A2AC();
         base->unk34[side] += amount * func_841524B4(side);
     }
 }
@@ -792,7 +773,7 @@ void BattlePlan_AddStealableItemBonus(Frag79Entry *plan, u8 side) {
     unk_func_84154C10 *own;
     unk_func_84154C10 *other;
     Frag79Eval *base;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     u8 amount;
     own = func_84154B64(side);
     other = func_84154B64((1 - (u32)side) & 0xFF);
@@ -801,46 +782,44 @@ void BattlePlan_AddStealableItemBonus(Frag79Entry *plan, u8 side) {
         base->unk08[(u32)side] = 0xFF;
         amount = func_8414A2AC();
         table = func_8414A3A0(side);
-        base->unk34[side] += table[53] * amount;
+        base->unk34[side] += table->unk_35 * amount;
         base->flags |= 2;
     }
 }
 
-extern void * func_8414A3A0(u8);
-void func_841526CC(void *arg0, u8 arg1) {
+void func_841526CC(Frag79Entry *arg0, u8 arg1) {
     Frag79Eval *base;
     unk_func_84154C10 *state;
-    void *table;
+    unk_BattleTeam_49C *table;
     u8 amount;
-    base = (Frag79Eval *) ((u8 *) arg0 + 4);
+    base = &arg0->eval;
     state = func_84154B64(arg1);
     if (((state->statusCondition & 7) != 0)) {
         base->unk08[(u32)arg1] = 0xFF;
         amount = func_8414A2AC();
         table = func_8414A3A0(arg1);
-        base->unk34[arg1] += *(u8 *)((u8 *)table + 0x36) * amount;
+        base->unk34[arg1] += table->unk_36 * amount;
         base->flags |= 2;
     }
 }
 
 extern s32 func_841493F4(void);
-extern void * func_8414A3A0(u8);
-void func_84152764(void *arg0, u8 arg1)
+void func_84152764(Frag79Entry *arg0, u8 arg1)
 {
     unk_func_84154C10 *state;
     unk_func_84154C10 *other;
     Frag79Eval *base;
     s32 amount;
-    void *table;
+    u8 *table;
 
-    base = (Frag79Eval *) ((u8 *) arg0 + 4);
+    base = &arg0->eval;
     state = func_84154B64(arg1);
     table = (void *)(u32)arg1;
     other = func_84154B64((u8)(1 - (u32)table));
     if (!(state->unk_19 & 0x80) && (*(u8 *)((u8 *)(*(void **)((u8 *)D_841951FC + -(s32)((u32)table << 2))) + 9) >= 2) && (func_841556C4(other, 0x7F) == 0)) {
         table = func_8414A3A0(arg1);
         amount = func_8414A2AC();
-        amount *= *(u8 *)((u8 *)table + 0x2D);
+        amount *= table[0x2D];
         base->unk34[arg1] += amount;
         base->unk34[arg1] += (amount * func_841493F4()) / 128;
         if ((other->unk_15 & 0x10) && (other->unk_1F >= 2)) {
@@ -851,20 +830,19 @@ void func_84152764(void *arg0, u8 arg1)
     }
 }
 
-extern void * func_8414A3A0(u8);
-void func_841528C4(void *arg0, u8 arg1) {
+void func_841528C4(Frag79Entry *arg0, u8 arg1) {
     Frag79Eval *base;
     unk_func_84154C10 *state;
-    void *table;
+    unk_BattleTeam_49C *table;
 
     state = func_84154B64((1 - (u32)arg1) & 0xFF);
     if (!(state->unk_18 & 0x10)) {
         if (state->statusCondition & 7) {
-            base = (Frag79Eval *) ((u8 *) arg0 + 4);
+            base = &arg0->eval;
             if (!(state->unk_15 & 1)) {
                 base->unk08[(u32)arg1] = 0xFF;
                 table = func_8414A3A0(arg1);
-                base->unk34[arg1] = *(u8 *)((u8 *)table + 0x16) * func_8414A2AC();
+                base->unk34[arg1] = table->unk_16 * func_8414A2AC();
                 base->flags |= 2;
             }
         }
@@ -876,7 +854,7 @@ void BattlePlan_ScoreCurse(Frag79Entry *plan, u8 side) {
     unk_func_84154C10 *other;
     u8 other_side;
     Frag79Eval *base;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     base = &plan->eval;
     own = func_84154B64(side);
     other_side = 1 - side;
@@ -885,7 +863,7 @@ void BattlePlan_ScoreCurse(Frag79Entry *plan, u8 side) {
         if (((other->unk_15 & 2) == 0) && ((other->unk_18 & 0x10) == 0)) {
             base->unk08[(u32)side] = 0xFF;
             table = func_8414A3A0(side);
-            base->unk34[side] = table[22] * func_8414A2AC();
+            base->unk34[side] = table->unk_16 * func_8414A2AC();
             base->flags |= 2;
         }
     } else {
@@ -895,23 +873,21 @@ void BattlePlan_ScoreCurse(Frag79Entry *plan, u8 side) {
     }
 }
 
-extern void * func_8414A3A0(u8);
 
-
-void func_84152AC0(void *arg0, u8 arg1) {
+void func_84152AC0(Frag79Entry *arg0, u8 arg1) {
     u8 chance;
     unk_func_84154C10 *own;
     unk_func_84154C10 *other;
     Frag79Eval *base;
     s32 amount;
-    void *table;
+    unk_BattleTeam_49C *table;
     own = func_84154B64(arg1);
     other = func_84154B64((1 - (u32)arg1) & 0xFF);
-    base = (Frag79Eval *) ((u8 *) arg0 + 4);
+    base = &arg0->eval;
     chance = 0xFF >> own->unk_21;
     base->unk08[(u32)arg1] = chance;
     table = func_8414A3A0(arg1);
-    amount = *(u8 *)((u8 *)table + 0x37) * func_8414A2AC() * chance / 255;
+    amount = table->unk_37 * func_8414A2AC() * chance / 255;
     if (other->unk_17 & 0x10) ((u32 *)(u32)base)[(u32)arg1 + 13] += amount;
     if (other->statusCondition & 0x18) {
         ((u32 *)(u32)base)[(u32)arg1 + 13] += amount >> 1;
@@ -926,19 +902,18 @@ void func_84152AC0(void *arg0, u8 arg1) {
     base->flags |= 2;
 }
 
-extern void * func_8414A3A0(u8);
-void func_84152C34(void *arg0, u8 arg1) {
+void func_84152C34(Frag79Entry *arg0, u8 arg1) {
     Frag79Eval *base;
-    void *table;
+    unk_BattleTeam_49C *table;
     u32 *entry;
     u8 amount;
-    base = (Frag79Eval *) ((u8 *) arg0 + 4);
+    base = &arg0->eval;
     if ((func_84154B30((0x1 - (u32)arg1) & 0xFF)->unk_03 & 1) == 0) {
         base->unk08[(u32)arg1] = 0xFF;
         amount = func_8414A2AC();
         table = func_8414A3A0(arg1);
         entry = (u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34);
-        *entry += *(u8 *)((u8 *)table + 0x38) * amount;
+        *entry += table->unk_38 * amount;
         base->flags |= 2;
     }
 }
@@ -982,7 +957,7 @@ void BattlePlan_AddHitObstacleBonus(Frag79Entry *plan, u8 side) {
     u8 count;
     unk_func_84154C10 *other;
     Frag79Eval *base;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     u32 *score;
     u8 amount;
     func_84154B64(side);
@@ -995,7 +970,7 @@ void BattlePlan_AddHitObstacleBonus(Frag79Entry *plan, u8 side) {
             amount = func_8414A2AC();
             table = func_8414A3A0(side);
             score = (u32 *)((u32)base + ((u32)side << 2));
-            score[13] += count * table[57] * amount;
+            score[13] += count * table->unk_39 * amount;
             base->flags |= 2;
         }
     }
@@ -1006,14 +981,14 @@ void BattlePlan_AddPerishSongBonus(Frag79Entry *plan, u8 side) {
     Frag79Eval *base;
     s32 index;
     u32 amount;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     own = func_84154B64(side);
     index = side;
     base = &plan->eval;
     if ((func_84154B64((1 - index) & 0xFF)->unk_15 & 0x10) == 0 && sBattleTeams[side]->unk_009 >= 2) {
         base->unk08[(u32)side] = 0xFF;
         table = func_8414A3A0(side);
-        amount = table[58] * func_8414A2AC();
+        amount = table->unk_3A * func_8414A2AC();
         base->unk34[side] += amount;
         if ((*(u8 **)((u32)D_841951FC + -(s32)(index << 2)))[9] == 1) {
             base->unk34[side] += amount * 3;
@@ -1030,14 +1005,14 @@ void BattlePlan_AddSandstormBonus(Frag79Entry *plan, u8 side) {
     unk_func_84154C10 *other;
     Frag79Eval *base;
     s32 amount;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     base = &plan->eval;
     own = func_84154B64(side);
     other = func_84154B64((1 - (u32)side) & 0xFF);
     if (func_84154B0C()[408] == 3) return;
     base->unk08[(u32)side] = 0xFF;
     table = func_8414A3A0(side);
-    amount = table[44] * func_8414A2B8();
+    amount = table->unk_2C * func_8414A2B8();
     if (func_84155544(own, 5) != 0 || func_84155544(own, 4) != 0 || func_84155544(own, 9) != 0) {
         base->unk34[side] += amount;
     }
@@ -1056,13 +1031,13 @@ void BattlePlan_ScoreEndure(Frag79Entry *plan, u8 side) {
     unk_func_84154C10 *own;
     Frag79Eval *base;
     s32 amount;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     base = &plan->eval;
     own = func_84154B64(side);
     chance = 0xFF >> own->unk_21;
     plan->eval.unk08[(u32)side] = chance;
     table = func_8414A3A0(side);
-    amount = table[55] * func_8414A2AC() * chance / 255;
+    amount = table->unk_37 * func_8414A2AC() * chance / 255;
     if (func_841556C4(own, 99) != 0) {
         if (own->hp * 48 / own->maxHp >= 6) {
             base->unk34[side] += amount;
@@ -1078,8 +1053,7 @@ void func_84153304(s32 arg0, u8 arg1, u8 arg2) {
 }
 
 extern s32 func_80064474(u8, u16);
-extern void * func_8414A3A0(u8);
-void func_8415335C(void *arg0, u8 arg1) {
+void func_8415335C(Frag79Entry *arg0, u8 arg1) {
     u8 val1;
     unk_func_84154C10 *ptr1, *ptr2;
     s32 index;
@@ -1087,7 +1061,7 @@ void func_8415335C(void *arg0, u8 arg1) {
     u8 amount;
     u8 val2;
 
-    base = (Frag79Eval *) ((u8 *) arg0 + 4);
+    base = &arg0->eval;
     index = arg1;
     ptr1 = func_84154B64(index);
     ptr2 = func_84154B64((1 - index) & 0xFF);
@@ -1098,29 +1072,28 @@ void func_8415335C(void *arg0, u8 arg1) {
             base->unk08[index] = 0xFF;
             amount = func_8414A2A0();
             ptr1 = func_8414A3A0(index);
-            *(u32 *)((u8 *)(u32)base + (index << 2) + 0x34) += ptr1->unk_15 * amount;
+            base->unk34[index] += ptr1->unk_15 * amount;
             base->flags |= 2;
         }
     }
 }
 
-extern void * func_8414A3A0(u8);
-void func_84153454(void *arg0, u8 arg1) {
+void func_84153454(Frag79Entry *arg0, u8 arg1) {
     unk_D_8419E780 *state;
     u8 *sub;
     Frag79Eval *base;
-    void *table;
+    unk_BattleTeam_49C *table;
     s32 unused;
-    base = (Frag79Eval *) ((u8 *) arg0 + 4);
+    base = &arg0->eval;
     state = func_84154B30(arg1);
     sub = (u8 *) state + 8;
     table = func_8414A3A0(arg1);
     if (!(state->unk_03 & 4)) {
         if (func_841556C4(sub, 0x1B) != 0) {
-            base->unk34[arg1] += *(u8 *)((u8 *)table + 0xB) * func_8414A2C4();
+            base->unk34[arg1] += table->unk_0B * func_8414A2C4();
         }
         base->unk08[(u32)arg1] = 0xFF;
-        base->unk34[arg1] += *(u8 *)((u8 *)table + 0x3B) * func_8414A2AC();
+        base->unk34[arg1] += table->unk_3B * func_8414A2AC();
         base->flags |= 2;
     }
 }
@@ -1129,7 +1102,7 @@ void BattlePlan_AddBatonPassBonus(Frag79Entry *plan, u8 side) {
     unk_D_8419E780 *record;
     u8 *sub;
     s32 amount;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     s32 i;
     s32 stage_index;
     Frag79Eval *base;
@@ -1138,7 +1111,7 @@ void BattlePlan_AddBatonPassBonus(Frag79Entry *plan, u8 side) {
     sub = (u8 *) record + 8;
     table = func_8414A3A0(side);
     if (record->unk_02 < 2) return;
-    amount = table[46] * func_8414A2AC();
+    amount = table->unk_2E * func_8414A2AC();
     if (record->unk_01 != sBattleTeams[side]->activePartyIndex) {
         goto mark_plan;
     }
@@ -1154,7 +1127,6 @@ mark_plan:
     base->flags |= 2;
 }
 
-unk_D_8419E780 *func_84154B30(u8);
 u8 func_84153718(u8 arg0) {
     unk_D_8419E780 *state;
     u8 result;
@@ -1190,13 +1162,13 @@ void BattlePlan_AddRainDanceBonus(u8 *plan, u8 side) {
     unk_func_84154C10 *own;
     Frag79Eval *base;
     s32 amount;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     own = func_84154B64(side);
     base = (void *)(plan + 4);
     if (func_84154B0C()[408] != 1) {
         base->unk08[side] = 0xFF;
         table = func_8414A3A0(side);
-        amount = table[43] * func_8414A2B8();
+        amount = table->unk_2B * func_8414A2B8();
         if (BattleRecord_HasPoweredMoveOfType(own, 21) != 0) {
             base->unk34[side] += amount;
         }
@@ -1215,13 +1187,13 @@ void BattlePlan_AddSunnyDayBonus(u8 *plan, u8 side) {
     unk_func_84154C10 *own;
     Frag79Eval *base;
     s32 amount;
-    u8 *table;
+    unk_BattleTeam_49C *table;
     own = func_84154B64(side);
     base = (void *)(plan + 4);
     if (func_84154B0C()[408] != 2) {
         base->unk08[side] = 0xFF;
         table = func_8414A3A0(side);
-        amount = table[42] * func_8414A2B8();
+        amount = table->unk_2A * func_8414A2B8();
         if (BattleRecord_HasPoweredMoveOfType(own, 20) != 0) {
             base->unk34[side] += amount;
         }
@@ -1287,10 +1259,9 @@ void BattlePlan_AddPsychUpBonus(Frag79Entry *plan, u8 side) {
     }
 }
 
-extern void * func_8414A3A0(u8);
 void func_84153D94(void *arg0, u8 arg1) {
     Frag79Eval *base;
-    void *table;
+    unk_BattleTeam_49C *table;
     u8 *entry;
     u8 amount;
 
@@ -1300,12 +1271,10 @@ void func_84153D94(void *arg0, u8 arg1) {
         amount = func_8414A2D0();
         table = func_8414A3A0(arg1);
         entry = table;
-        ((u32 *)((u8 *) base + 0x34))[arg1] += entry[0x3C] * amount;
+        base->unk34[arg1] += entry[0x3C] * amount;
         base->flags |= 2;
     }
 }
-
-
 
 void func_84153E28(void *arg0, u8 arg1) {
     s32 effect;

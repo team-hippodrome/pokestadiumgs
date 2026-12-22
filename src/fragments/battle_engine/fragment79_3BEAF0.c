@@ -3,7 +3,6 @@
 #include "638E0.h"
 #include "moves.h"
 
-
 void func_8414F260(void) {
 }
 
@@ -35,7 +34,6 @@ void func_8414F268(void *arg0) {
 // four bytes at +3 of the u16 selected by the side in the D_8419D7C0 record that
 // func_8414C960 returns; the record is selected by byte 0xA of the side record times 4 plus i.
 // func_8414F268 applies the same scaling to a single level read from a u16 table.
-
 
 void func_8414F2F4(void *arg0) {
     u8 side;
@@ -87,7 +85,6 @@ void func_8414F444(u8 *arg0, u8 arg1) {
 }
 
 /* mkdraft:func_8414F4A0 begin */
-
 
 void func_8414F4A0(s32 arg0, s32 arg1) {
     s32 scale;
@@ -146,10 +143,9 @@ void func_8414F618(void *arg0) {
     }
 }
 
-extern u8 *func_8414A3A0(u8);
 void func_8414F668(u8 *arg0) {
     u8 value = func_84154B24();
-    u8 *ptr = func_8414A3A0(value);
+    unk_BattleTeam_49C *ptr = func_8414A3A0(value);
     if ((*(s32 *)ptr << 15) >= 0) {
         func_8414F444(arg0, 0x11);
         func_8414F444(arg0, 0x5E);
@@ -160,7 +156,7 @@ void func_8414F668(u8 *arg0) {
 
 void func_8414F6D0(void *arg0) {
     u8 value;
-    u8 *ptr;
+    unk_BattleTeam_49C *ptr;
     func_8414F2F4(arg0);
     value = func_84154B24();
     ptr = func_8414A3A0(value);
@@ -178,7 +174,6 @@ void func_8414F6D0(void *arg0) {
 // record (func_8414C960) over the party record at sBattleActiveMons[side], then adds that
 // average to the s32 accumulator at +0x18 of arg0. Move slots run from +5 to +8;
 // a zero slot ends the scan, and slot +0x25 holds a move that is skipped.
-
 
 void func_8414F748(void *arg0) {
     u8 move;
@@ -231,7 +226,6 @@ void func_8414F8B4(s32 arg0) {
 }
 
 /* mkdraft:func_8414F93C begin */
-
 
 void func_8414F93C(void *arg0) {
     u8 temp_s0;
@@ -299,7 +293,6 @@ void func_8414FA3C(void *arg0) {
         func_8414F268(arg0);
     }
 }
-
 
 void func_8414FB24(unk_func_8414FB24 *arg0) {
     switch (Move_GetEffect(arg0->unk_2E[func_84154B24()])) {

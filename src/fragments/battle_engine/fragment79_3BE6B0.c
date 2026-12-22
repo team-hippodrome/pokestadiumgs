@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
 
-
 extern void func_8414FC30(u8 *, u8);
 extern void func_84150268(u8 *, u8);
 extern void func_8414D198(u8 *, u8);
@@ -16,16 +15,10 @@ void func_8414EE20(u8 *arg0, u8 arg1) {
 }
 
 /* mkdraft:func_8414EE88 begin */
-void BattlePlan_ApplyPursuitMultiplier(u8 *, u8);
 u8 func_84148C74(u8);
 u8 func_841493F4(void);
-void func_8414C9AC(u8 *, u8);
 void func_8414ED5C(u8 *);
 void func_84150330(u8 *, u8);
-void func_84154820(u8, u8);
-u8 func_84154B24(void);
-void func_841557B0(void);
-
 
 void func_8414EE88(u8 *arg0) {
     u8 side;
@@ -82,7 +75,6 @@ extern void func_8414EDB4(u8 *arg0);
 extern void func_8414FC30(u8 *arg0, u8 arg1);
 extern void func_84150330(u8 *plan, u8 side);
 extern void func_84153E28(u8 *arg0, u8 arg1);
-
 
 void func_8414EFF0(u8 *arg0) {
     u8 side;
