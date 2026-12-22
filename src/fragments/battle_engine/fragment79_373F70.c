@@ -5,7 +5,6 @@
 #include "38A00.h"
 #include "3EA20.h"
 
-
 extern void GeoNode_CreateModelPart(s32, u8 *, s32, u8 *, u8 *, u8 *);
 extern u8 D_800948E4[];
 void func_841046E0(u8 *arg0) {
@@ -13,7 +12,6 @@ void func_841046E0(u8 *arg0) {
     GraphNode_AppendChild(D_84190030, arg0);
     arg0[1] &= 0xFFFE;
 }
-
 
 void func_8410474C(void) {
     s32 i;
@@ -53,12 +51,11 @@ u8 *func_841047AC(void) {
     return entry;
 }
 
-
-void func_84104818(u8 *arg0) {
+void func_84104818(S1_unk_D_86002F58_004_000 *arg0) {
     s32 i;
 
     for (i = 0; i < 32; i++) {
-        if (arg0 == (u8 *)D_8418D2A0 + i * 0x16C) {
+        if ((u8 *)arg0 == (u8 *)D_8418D2A0 + i * 0x16C) {
             break;
         }
     }
@@ -69,7 +66,6 @@ void func_84104818(u8 *arg0) {
     ((u8 *)D_8418D2A0 + i * 0x16C)[2] &= 0xFFFD;
     ModelRenderer_ClearDisplayObject((u8 *)D_8418D2A0 + i * 0x16C);
 }
-extern void func_84104818(u8 *);
 void func_8410488C(u8 *arg0) {
     u8 *ptr = *(u8 **)(arg0 + 0xC);
     if (ptr != NULL) func_84104818(ptr);
@@ -106,10 +102,6 @@ s32 BattleAnim_IsModelAnimComplete(u8 *arg0) {
 }
 
 extern s32 func_8003C9B8();
-extern void func_8411DCCC(ActivePokemon *arg0, f32 *arg1);
-extern s32 func_8411E1D4(s32 arg0);
-extern s32 func_8411E1F8(u8 *arg0);
-
 
 void func_84104A00(Particle *arg0) {
     u8 *obj;
@@ -206,13 +198,10 @@ void func_84104A00(Particle *arg0) {
 //   func_841047AC, func_841048E0, BattleAnim_BindModelAnim,
 //   BattleAnim_BindModelAnimReversed, func_841049B4.
 
-
 // The four 3-float vectors summed by func_84104D28 at arg1+0x38, +0x2C, +0x44
 // and +0x50. Reading their components through a struct pointer is what makes
 // IDO emit the loads and adds in the retail object's order; the same sum over
 // *(f32 *)(arg1 + n) casts orders the last add's operands differently.
-
-extern void func_84102750(u8 *, void *);
 
 // Allocates an effect object with func_841047AC (an entry of D_8418D2A0),
 // cross-links it with the record arg1 (obj+0x14 = arg1, arg1+0xC = obj) and
@@ -220,7 +209,6 @@ extern void func_84102750(u8 *, void *);
 // obj+0x24, +0x28 and +0x2C become the component-wise sum of the four vectors
 // at arg1+0x38, +0x2C, +0x44 and +0x50; when bit 0x10 of the word at model+8
 // is set, D_84190020 also receives the sum of the first two.
-
 
 u8 *func_84104D28(u8 *arg0, Particle *arg1, s32 arg2) {
     u8 *obj;

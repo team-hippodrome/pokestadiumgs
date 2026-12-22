@@ -4,7 +4,6 @@
 #include "geo.h"
 
 extern unk_D_841833E0 D_841833E0[];
-extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s16 *, s16 *, s16 *);
 
 // Same code as func_82905830 in fragment67_3422F0.c, on this file's tables: copies the
 // first color (bytes 0-2) of the 12-byte D_841833E0 row D_84190208 into node bytes
@@ -113,9 +112,6 @@ s32 func_8410A2A8(s32 arg0, s32 arg1) {
     return 0;
 }
 
-
-
-
 s32 func_8410A2C8(u16 arg0) {
     u8 alpha;
     s32 r;
@@ -135,7 +131,6 @@ s32 func_8410A2C8(u16 arg0) {
 
 extern void GfxImage_ClearDepthRectangle(u8 *, s32, s32, s32, s32);
 extern void GfxImage_FillCurrent(u8 *, s32);
-extern s32 func_8410A2C8(u16);
 void func_8410A444(void) {
     s32 value = D_84190204;
     if (value == 0) {
@@ -152,8 +147,6 @@ void func_8410A444(void) {
 void func_8410A4EC(f32 arg0) { D_80128C54[1] = arg0; }
 
 void Audio_SetChannelGroupCounts(u8 arg0, u8 arg1, u8 arg2, u8 arg3) { volatile u8 *state; state = (volatile u8 *)D_80128C54; state += 8; state[0] = arg0; state[1] = arg1; state[2] = arg2; state[3] = arg3; }
-extern void Audio_SetChannelGroupCounts(u8, u8, u8, u8);
-extern void func_8410A4EC(f32);
 void func_8410A524(s32 arg0, s32 arg1, s32 (*arg2)(s32, s32)) {
     D_84190208 = arg0;
     Audio_SetChannelGroupCounts(0xFF, 0xFF, 0xFF, 0);

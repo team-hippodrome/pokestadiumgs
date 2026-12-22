@@ -3,7 +3,6 @@
 #include "641E0.h"
 #include "3E40.h"
 
-
 // One entry per script command: handler and command length in bytes.
 
 void func_84107CE0(void) {
@@ -62,7 +61,6 @@ void func_84107E08(void) {
     D_84190170 += 4;
 }
 
-
 void func_84107E20(void) {
     u8 cmd;
 
@@ -79,8 +77,6 @@ void func_84107E20(void) {
     }
 }
 extern s16 D_8416A214;
-extern s32 func_8411E1F8(s32);
-extern s32 func_84105DD0(void);
 void func_84107E70(void) {
     u8 *ptr;
     u32 source;

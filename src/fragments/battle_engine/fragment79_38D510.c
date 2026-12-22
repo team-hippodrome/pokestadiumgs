@@ -12,7 +12,6 @@ s32 func_8411DC80(u16 arg0, s32 *arg1, s32 arg2) {
     return 0;
 }
 
-extern s32 func_8411E1F8(s32);
 void func_8411DCCC(ActivePokemon *arg0, f32 *arg1) {
     s32 index;
     arg1[0] = arg0->displayObject.unk_024.x;
@@ -31,7 +30,6 @@ void func_8411DCCC(ActivePokemon *arg0, f32 *arg1) {
 }
 
 extern s32 func_8003C9B8();
-extern void Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 
 // Old-style (K&R) definition: in the retail build func_8411E084 calls
 // func_8411DD8C() with no arguments (the retail object does not set a0/a1
@@ -128,18 +126,8 @@ void *arg1;
     func_8003C9B8(arg0, 0x64, arg1);
 }
 
-#ifdef CC_CHECK
-extern void func_8411DD8C(ActivePokemon *, void *);
-#else
-extern void func_8411DD8C();
-#endif
-#ifdef CC_CHECK
-void func_8411E084(ActivePokemon *arg0, void *arg1) {
+void func_8411E084(ActivePokemon *arg0, f32 *arg1) {
     func_8411DD8C(arg0, arg1);
-#else
-void func_8411E084(void) {
-    func_8411DD8C();
-#endif
 }
 
 void func_8411E0A4(ActivePokemon *arg0, void *arg1, BattleCameraController *arg2) {
@@ -152,19 +140,19 @@ void func_8411E0A4(ActivePokemon *arg0, void *arg1, BattleCameraController *arg2
     *(f32 *)((u8 *)arg1 + 8) += arg2->unk_78 * D_80088E50[(u16) arg0->displayObject.unk_01E.y >> 4];
 }
 
-s32 func_8411E140(s32 arg0) {
-    if (arg0 == (s32)D_84191208) return 0x4000;
+s32 func_8411E140(ActivePokemon *arg0) {
+    if (arg0 == D_84191208) return 0x4000;
     return -0x4000;
 }
 
-s32 func_8411E164(s32 arg0) {
-    if (arg0 == (s32)D_84191208) return (s32)D_8419120C;
-    return (s32)D_84191208;
+ActivePokemon *func_8411E164(ActivePokemon *arg0) {
+    if (arg0 == D_84191208) return D_8419120C;
+    return D_84191208;
 }
 
-s32 func_8411E188(s8 arg0) {
-    if (arg0 == 0) return (s32)D_84191208;
-    return (s32)D_8419120C;
+ActivePokemon *func_8411E188(s8 arg0) {
+    if (arg0 == 0) return D_84191208;
+    return D_8419120C;
 }
 
 f32 func_8411E1B4(ActivePokemon *arg0) {
@@ -179,13 +167,13 @@ f32 func_8411E1CC(ActivePokemon *arg0) {
     return arg0->unk_64C;
 }
 
-s32 func_8411E1D4(s32 arg0) {
-    if (arg0 == (s32)D_84191208) return 1;
+s32 func_8411E1D4(ActivePokemon *arg0) {
+    if (arg0 == D_84191208) return 1;
     return -1;
 }
 
-s32 func_8411E1F8(s32 arg0) {
-    if (arg0 == (s32)D_84191208) return 0;
+s32 func_8411E1F8(ActivePokemon *arg0) {
+    if (arg0 == D_84191208) return 0;
     return 1;
 }
 
@@ -551,7 +539,7 @@ u8 func_8411ED40(ActivePokemon *arg0, s32 arg1) {
     }
 }
 
-s32 func_8411EE54(ActivePokemon *arg0) {
+u32 func_8411EE54(ActivePokemon *arg0) {
     return arg0->unk_661;
 }
 
@@ -567,7 +555,6 @@ s32 func_8411EE6C(ActivePokemon *arg0) {
     return *(u8 *)((u8 *) arg0 + 0x62D);
 }
 
-extern void func_84108E00(u8 *, s32);
 void func_8411EE74(ActivePokemon *arg0) {
     s32 index;
     arg0->displayObject.unk_000.unk_01 &= 0xFFFE;
@@ -593,7 +580,6 @@ void func_8411EF20(ActivePokemon *arg0) {
     arg0->displayObject.animType = 3;
 }
 
-extern s32 func_8411E164(s32);
 void func_8411EF2C(s32 arg0) {
     func_8411EF08((u8 *)arg0);
     func_8411EE74((u8 *)func_8411E164(arg0));
@@ -609,13 +595,10 @@ s32 func_8411EF64(s32 arg0) {
 }
 
 #ifdef CC_CHECK
-extern void func_8411E084(ActivePokemon *, void *);
 #else
-extern void func_8411E084(void);
 #endif
 f32 func_8411EF90(ActivePokemon *arg0) {
 #ifndef CC_CHECK
-    extern void func_8411E084();
 #endif
     f32 values[2];
     f32 temp_fv1;

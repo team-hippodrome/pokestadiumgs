@@ -555,13 +555,6 @@ void func_84107170(u8 *arg0, Particle *arg1) {
 /* mkdraft:func_841072BC begin */
 extern s32 ParticleMath_LacksBits(void *arg0, s32 arg1);
 extern void func_84100020(Particle *arg0, s32 arg1);
-extern s32 func_84104D28(u8 *arg0, Particle *arg1, s32 arg2);
-void func_8410679C(Particle *arg0, u8 *arg1, u32 arg2, f32 arg3);
-extern u32 func_8411E358(ActivePokemon *arg0, s32 arg1);
-extern s32 func_8411E46C(ActivePokemon *arg0, s32 arg1);
-extern s32 func_8411E580(ActivePokemon *arg0, s32 arg1);
-extern s32 func_8411ED40(ActivePokemon *arg0, s32 arg1);
-extern u32 func_8411EE54(ActivePokemon *arg0);
 
 void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
     u8 *child;
@@ -729,7 +722,6 @@ s32 func_84107948(u8 *arg0) {
     }
     return 0;
 }
-extern s32 func_8411E244(ActivePokemon *arg0, s32 arg1);
 
 // Queries an id for arg0 and dispatches it through func_841072BC. The record
 // behind arg0 selects the query: bit 0 of record+8 gates the id lookups, bit 3

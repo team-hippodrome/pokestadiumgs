@@ -2,8 +2,6 @@
 #include "controller.h"
 #include "fragment79.h"
 
-extern void func_841203B4(u8 *, f32, f32);
-
 void BattleAnim_ModelDispatch_093(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
 
     D_841911E8 = func_8410B330(arg0);
@@ -38,7 +36,6 @@ void BattleAnim_ModelDispatch_141(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     D_841911E8->stages[D_841911EC].update = (void (*)(u8 *, s32))D_84184148;
 }
 
-extern void Vec3f_CalculateDistanceAngles(void *, void *, f32 *, s16 *, s16 *);
 void BattleAnim_UpdateCameraWave(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     f32 vertical;
     f32 distance;
@@ -60,7 +57,6 @@ void BattleAnim_UpdateCameraWave(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
 }
 
 extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void BattleAnim_UpdateCameraFromInput(S1_unk_D_86002F34_00C *arg0, u8 *arg1) {
     D_841911E8 = func_8410B330(arg0);
     arg0->unk_24.fovy = 45.0f;
@@ -108,13 +104,11 @@ void BattleAnim_ModelDispatch_009(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     BattleAnim_UpdateCameraWave(arg0, arg1);
 }
 
-extern void func_84108940(u8 *, s32);
 void BattleAnim_ModelDispatch_176(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84108940((u8 *) &arg0->unk_60.at, 0);
 }
 
-extern void func_8411EFE4(ActivePokemon *);
 void BattleAnim_ModelDispatch_022(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120BB4(arg0, arg1);

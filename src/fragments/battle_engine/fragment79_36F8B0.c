@@ -178,7 +178,6 @@ void func_84100350(Particle *arg0) {
 }
 
 /* mkdraft:func_841003AC begin */
-extern void func_84104818(s32 arg0);
 
 // Per-frame particle-system update: picks the audio channel group when the sound state byte at
 // D_84193DD0+8 is one of 0x27/0x2B/0x86/0xB8, silences the 9 channel bytes of D_84190218, and then
@@ -188,9 +187,9 @@ extern void func_84104818(s32 arg0);
 void func_841003AC(s32 arg0) {
     s32 flag;
     s32 i;
-    u8 *record;
-    s32 handle1;
-    s32 handle2;
+    Particle *record;
+    ActivePokemon *handle1;
+    ActivePokemon *handle2;
 
     record = D_8418C950;
     switch (D_84193DD0->moveId) {
@@ -228,18 +227,18 @@ void func_841003AC(s32 arg0) {
         SceneObject_SetMaterialAlpha((u8 *)handle2, 0xFF);
     }
 
-    for (i = 0; i < PARTICLE_COUNT; i++, record += sizeof(Particle)) {
-        if (((Particle *)record)->inUse != 0) {
+    for (i = 0; i < PARTICLE_COUNT; i++, record++) {
+        if (record->inUse != 0) {
             flag = 1;
             // else-if, not a second `if`: the then-branch jumps past the flag&0x10000 test.
-            if ((((Particle *)record)->unk_14 & 1) && (arg0 == 0)) {
+            if ((record->unk_14 & 1) && (arg0 == 0)) {
                 flag = 0;
-            } else if (((Particle *)record)->unk_14 & 0x10000) {
+            } else if (record->unk_14 & 0x10000) {
                 flag = 0;
             }
             if (flag != 0) {
-                if (*(s32 *)(record + 0xC) != 0) {
-                    func_84104818(*(s32 *)(record + 0xC));
+                if (record->unk_0C != NULL) {
+                    func_84104818(record->unk_0C);
                 }
                 func_84100350(record);
             }
@@ -270,7 +269,6 @@ s16 func_841005E0(s16 x0, s16 x1, s16 y0, s16 y1, s16 x) {
     }
     return (y1 - fy0) / (x1 - fx0) * (fx - fx0) + fy0;
 }
-
 
 s16 func_84100688(Func84100688Table *arg0, u32 arg1) {
     s32 i;
@@ -643,9 +641,6 @@ void func_8410119C(Particle *arg0, u8 *arg1) {
 
 extern Vec3f *ParticleMath_RotateVec3fY(Vec3f *, Vec3f, Vec3s);
 
-extern u32 func_8411E358(ActivePokemon *arg0, s32 arg1);
-extern u32 func_8411EE54(ActivePokemon *arg0);
-
 void func_841013F4(Particle *arg0, s16 arg1) {
     Vec3f velocity;
     Vec3f rotated;
@@ -805,8 +800,6 @@ void func_84101A08(f32 *arg0, u8 *arg1, u8 arg2) {
     }
 }
 
-extern u32 func_8411E358(ActivePokemon *arg0, s32 arg1);
-extern u32 func_8411EE54(ActivePokemon *arg0);
 extern s32 ParticleMath_LacksBits(void *arg0, s32 arg1);
 void func_84101AF4(Particle *arg0, u8 *arg1) {
     f32 scale;
@@ -1230,14 +1223,6 @@ void func_841029DC(void) {
     }
 }
 
-extern void func_841039AC(s16, s16, s16, f32);
-extern void func_841039F4(s16, s16, s16, f32);
-extern void func_841043AC(S1_Vec3f, S1_Vec3s, f32);
-extern void func_84104428(S1_Vec3f, S1_Vec3s, f32);
-extern void func_84104528(void *, S1_Vec3f, f32);
-extern void func_84104590(void *, S1_Vec3f, f32, s16);
-extern void func_84104668(void *, S1_Vec3f, f32, s16);
-
 // Passes the record's position (0x20), rotation (0x6A) and scale (0x18) to the
 // handler for type, all defined in fragment79_372DE0.
 //@src/fragments/79/fragment79_372DE0.c
@@ -1267,7 +1252,6 @@ void func_84102B3C(Particle *record, void *matrix, s32 type) {
     }
 }
 
-extern s32 func_8411E164(s32);
 // Load the other player's color buffer as an RGBA16 texture.
 //@src/fragments/79/fragment79_38D510.c
 //@src/7A50.c
@@ -1390,9 +1374,6 @@ void func_841032F0(Particle *record, s32 matrix) {
     gSPDisplayList(D_800D0510++, *(u32 *)(model + dl_offset));
 }
 
-extern void func_841031F4(Particle *, void *, s32);
-extern s32 func_84100054(Particle *arg0, s32 arg1);
-extern s32 func_84100074(Particle *arg0, s32 arg1);
 void func_84103394(s32 arg0) {
     s32 i;
     s32 result;

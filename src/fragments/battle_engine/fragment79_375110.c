@@ -4,7 +4,6 @@
 #include "36300.h"
 #include "BF50.h"
 
-
 extern Vec3f *Vec3f_Normalize(Vec3f *);
 Vec3f *func_84105880(Vec3f *arg0, Vec3f arg1, Vec3f arg2) {
     arg0->x = arg2.x - arg1.x;
@@ -72,7 +71,6 @@ void func_84105B58(u8 *arg0, u8 *arg1) {
 void func_84105B7C(u8 *arg0) {
     *(s16 *)arg0 = *(s16 *)(D_84190114 + 0x72);
 }
-
 
 void func_84105B90(u8 *arg0) {
     u8 *var_s0;
