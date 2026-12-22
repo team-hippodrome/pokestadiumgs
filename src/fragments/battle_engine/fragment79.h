@@ -344,7 +344,17 @@ typedef struct { s64 unk0; u8 pad8[4]; s32 dmg; u8 pad10[4]; u8 *unk_14; } F8414
 
 typedef struct { u8 b[0xCC]; } F84148D54_Rec;
 
-typedef struct Fragment79DamageContext { u8 unk_00, unk_01; u8 effect, power, type, level; u8 unk_06, unk_07; u16 attack, defense; s32 damage; u8 *attacker, *defender; u8 *unk_18; u8 *unk_1C; } Fragment79DamageContext;
+typedef struct Fragment79DamageContext { u8 unk_00, unk_01; u8 effect, power, type, level; u8 unk_06, unk_07; u16 attack, defense; s32 damage; unk_func_84154C10 *attacker, *defender; unk_D_8419E780 *unk_18; unk_D_8419E780 *unk_1C; } Fragment79DamageContext;
+
+/* Context of one accuracy roll, filled by func_8414A180. */
+typedef struct unk_func_8414A180 {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 effect;
+    /* 0x02 */ u8 accuracy;
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ unk_func_84154C10 *attacker;
+    /* 0x08 */ unk_func_84154C10 *defender;
+} unk_func_8414A180; // size = 0x0C
 
 typedef struct unk_D_841951F0_9D4 {
     u8 unk_00[0x40];
@@ -1731,19 +1741,19 @@ u8 func_84149424(void);
 void func_84149430(Fragment79DamageContext *arg0);
 void MoveDamage_ComputeBase_fragment79(void *arg0);
 void func_841496C0(Fragment79DamageContext *arg0);
-void func_8414978C(u8 *arg0);
-void func_841497E8(void *arg0);
+void func_8414978C(Fragment79DamageContext *arg0);
+void func_841497E8(Fragment79DamageContext *arg0);
 void func_84149928(void *arg0);
-void func_84149A50(void *arg0);
-void func_84149AC8(void *arg0);
+void func_84149A50(Fragment79DamageContext *arg0);
+void func_84149AC8(Fragment79DamageContext *arg0);
 void func_84149C70(void *arg0);
 void func_84149D0C(void *arg0);
-u8 func_84149E58(u8 *arg0);
-s32 func_84149EC8(u8 *arg0);
+u8 func_84149E58(unk_func_8414A180 *arg0);
+s32 func_84149EC8(unk_func_8414A180 *arg0);
 void func_84149EC8_padding(void);
-u8 func_84149F30(u8 *arg0);
-void func_84149F74(u8 *arg0);
-void func_84149FB8(u8 *arg0);
+u8 func_84149F30(unk_func_8414A180 *arg0);
+void func_84149F74(unk_func_8414A180 *arg0);
+void func_84149FB8(unk_func_8414A180 *arg0);
 void func_8414A0C8(u8 *arg0);
 void func_8414A144(u8 *arg0);
 u8 func_8414A240(void);
@@ -2383,7 +2393,7 @@ void func_841485A4(u8 *arg0, u16 arg1, u16 arg2);
 void func_84148650(u8 arg0);
 void func_84148D54(u8 arg0);
 void func_84149294(u8 arg0);
-void func_84149D54(void *arg0, u8 arg1, u8 arg2);
+void func_84149D54(Fragment79DamageContext *arg0, u8 arg1, u8 arg2);
 u8 func_8414A270(u8 arg0);
 void func_8414A440(u8 *arg0, u8 arg1, u8 arg2);
 void func_8414A4E4(u8 *arg0, u8 arg1, u8 arg2, u8 arg3);
