@@ -146,8 +146,8 @@ void func_8414A59C(u8 *recp, u8 side) {
         hp[other] = ((A59CMon *)sBattleTeams[other])[ent->idx[other]].hp;
         hq[side] = ((A59CMon *)sBattleTeams[side])[ent->idx[side]].hq;
         hq[other] = ((A59CMon *)sBattleTeams[other])[ent->idx[other]].hq;
-        hr[side] = ((unk_D_84195208 *)sBattleActiveMons[side])->unk_46;
-        hr[other] = ((unk_D_84195208 *)sBattleActiveMons[other])->unk_46;
+        hr[side] = ((BattleMonRuntime *)sBattleActiveMons[side])->substituteHp;
+        hr[other] = ((BattleMonRuntime *)sBattleActiveMons[other])->substituteHp;
 
         hs[side] = ((hp[other] < rec->ent[i].sub.hA[side]) ? hp[other] : sub->hA[side]) + ((hr[other] < sub->h16[side]) ? hr[other] : sub->h16[side]);
         hs[other] = ((hp[side] < sub->hA[other]) ? hp[side] : sub->hA[other]) + ((hr[side] < sub->h16[other]) ? hr[side] : sub->h16[other]);

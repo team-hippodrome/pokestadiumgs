@@ -80,10 +80,10 @@ void func_8410A884(void) {
         func_8003C6B8(D_84190210);
     }
     if (D_841910E1 & 0x10) {
-        if (((unk_D_841911E0 *)D_841911E4)->unk_9C != 0) {
-            Ui_DrawGradientQuad(0, ((unk_D_841911E0 *)D_841911E4)->unk_9C - 1, 320, 2, &D_84183870, &D_84183874);
+        if (((BattleCameraController *)D_841911E4)->unk_9C != 0) {
+            Ui_DrawGradientQuad(0, ((BattleCameraController *)D_841911E4)->unk_9C - 1, 320, 2, &D_84183870, &D_84183874);
         } else {
-            Ui_DrawGradientQuad(((unk_D_841911E0 *)D_841911E4)->unk_9A - 1, 0, 2, 240, &D_84183870, &D_84183874);
+            Ui_DrawGradientQuad(((BattleCameraController *)D_841911E4)->unk_9A - 1, 0, 2, 240, &D_84183870, &D_84183874);
         }
     }
 }

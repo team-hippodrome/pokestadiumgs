@@ -6,73 +6,11 @@
 // src/fragments/battle_engine/battle_engine_356730.c). Its .text starts at 0x84166F60 and its
 // .rodata at the 16-byte-aligned 0x8418C910; the three zero words after func_84166A64's
 // constants in fragment79_3D59C0.c pad up to that boundary.
-typedef struct S1_unk_D_843C2C00_064 S1_unk_D_843C2C00_064;
-typedef struct S1_DoubleTextureTrail S1_DoubleTextureTrail;
-typedef struct S1_unk_D_843C2C00_024 S1_unk_D_843C2C00_024;
-typedef struct S1_unk_D_84389CE0 S1_unk_D_84389CE0;
-typedef struct S1_unk_D_843C2C00_0B0 S1_unk_D_843C2C00_0B0;
-struct S1_unk_D_843C2C00_064 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-};
-struct S1_unk_D_843C2C00_024 {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ s32 unk_18;
-    /* 0x1C */ s32 unk_1C;
-};
-struct S1_unk_D_84389CE0 {
-    /* 0x00 */ Color_RGBA8 unk_00;
-    /* 0x04 */ u8 unk_04;
-};
-struct S1_unk_D_843C2C00_0B0 {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ u8 unk_04;
-    /* 0x08 */ f32 unk_08;
-    /* 0x0C */ f32 unk_0C;
-    /* 0x10 */ S1_Vec3f unk_10;
-    /* 0x1C */ f32 unk_1C;
-    /* 0x20 */ f32 unk_20;
-    /* 0x24 */ f32 unk_24;
-};
-struct S1_DoubleTextureTrail {
-    /* 0x000 */ s16 unk_000;
-    /* 0x002 */ s16 unk_002;
-    /* 0x004 */ s16 unk_004;
-    /* 0x006 */ s16 unk_006;
-    /* 0x008 */ f32 unk_008;
-    /* 0x00C */ f32 unk_00C;
-    /* 0x010 */ f32 unk_010;
-    /* 0x014 */ f32 unk_014;
-    /* 0x018 */ Vtx *unk_018;
-    /* 0x01C */ s32 unk_01C;
-    /* 0x020 */ s32 unk_020;
-    /* 0x024 */ S1_unk_D_843C2C00_024 unk_024;
-    /* 0x044 */ S1_unk_D_843C2C00_024 unk_044;
-    /* 0x064 */ S1_unk_D_843C2C00_064 unk_064;
-    /* 0x070 */ S1_unk_D_843C2C00_064 unk_070;
-    /* 0x07C */ S1_unk_D_84389CE0 unk_07C;
-    /* 0x081 */ S1_unk_D_84389CE0 unk_081;
-    /* 0x086 */ Color_RGBA8 unk_086;
-    /* 0x08C */ f32 unk_08C;
-    /* 0x090 */ f32 unk_090;
-    /* 0x094 */ s16 unk_094;
-    /* 0x096 */ char unk096[0x1A];
-    /* 0x0B0 */ S1_unk_D_843C2C00_0B0 unk_0B0[10];
-};
 void DoubleTextureTrail_InitPool(void) {
     s32 i;
     s32 j;
-    S1_DoubleTextureTrail *var_v0 = (S1_DoubleTextureTrail *)D_84187D40;
-    S1_unk_D_843C2C00_0B0 *var_a0;
+    DoubleTextureTrail *var_v0 = (DoubleTextureTrail *)D_84187D40;
+    DoubleTextureTrailNode *var_a0;
 
     for (i = 0; i < 4; i++, var_v0++) {
         var_v0->unk_000 = 0;
@@ -99,8 +37,8 @@ void DoubleTextureTrail_Spawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, 
                               s16 arg11, s16 arg12, s16 arg13, s16 arg14, s16 arg15, S1_unk_D_843C2C00_024 *arg16,
                               S1_unk_D_843C2C00_024 *arg17, u8 arg18, u8 arg19, u8 arg1A, u8 arg1B, u8 arg1C, u8 arg1D,
                               u8 arg1E, u8 arg1F, u8 arg20, u8 arg21, u8 arg22, u8 arg23, u8 arg24) {
-    S1_DoubleTextureTrail *var_v0;
-    S1_unk_D_843C2C00_0B0 *var_a0;
+    DoubleTextureTrail *var_v0;
+    DoubleTextureTrailNode *var_a0;
     s32 i;
     s32 j;
     S1_Vec3f sp3C;
@@ -114,7 +52,7 @@ void DoubleTextureTrail_Spawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, 
     sp30.y = arg4;
     sp30.z = arg5;
 
-    var_v0 = (S1_DoubleTextureTrail *)D_84187D40;
+    var_v0 = (DoubleTextureTrail *)D_84187D40;
     for (i = 0; i < 4; i++, var_v0++) {
         if (var_v0->unk_000 == 0) {
             var_v0->unk_000 = 1;
@@ -193,8 +131,8 @@ void DoubleTextureTrail_RotateVertexOffset(f32 arg0, f32 *arg1, f32 arg2) {
 }
 // Blend the ten samples between owner anchors, then shrink them in phase 2.
 //@src/fragments/79/fragment79_377F80.c
-void DoubleTextureTrail_Update(S1_DoubleTextureTrail *arg0) {
-    S1_unk_D_843C2C00_0B0 *var_v0;
+void DoubleTextureTrail_Update(DoubleTextureTrail *arg0) {
+    DoubleTextureTrailNode *var_v0;
     s32 i;
     s32 state_flag;
     Vec3f sp58;
@@ -276,7 +214,7 @@ void DoubleTextureTrail_Update(S1_DoubleTextureTrail *arg0) {
 }
 
 s32 DoubleTextureTrail_UpdateAll(void) {
-    S1_DoubleTextureTrail *stream = (S1_DoubleTextureTrail *)D_84187D40;
+    DoubleTextureTrail *stream = (DoubleTextureTrail *)D_84187D40;
     s32 i = 0;
     if (stream->unk_006 == 2 && stream->unk_094 < stream->unk_002) {
         return -1;
@@ -292,7 +230,7 @@ s32 DoubleTextureTrail_UpdateAll(void) {
     return 0;
 }
 // Pass 0 updates alpha; both passes draw nine strips of eight quads each.
-Gfx *DoubleTextureTrail_DrawStrips(Gfx *arg0, S1_DoubleTextureTrail *arg1, s16 arg2, s16 arg3) {
+Gfx *DoubleTextureTrail_DrawStrips(Gfx *arg0, DoubleTextureTrail *arg1, s16 arg2, s16 arg3) {
     s32 i;
     s32 j;
     Vtx *sp44;
@@ -338,7 +276,7 @@ Gfx *DoubleTextureTrail_DrawStrips(Gfx *arg0, S1_DoubleTextureTrail *arg1, s16 a
 
     return arg0;
 }
-Gfx *DoubleTextureTrail_LoadTextures(Gfx *arg0, S1_DoubleTextureTrail *arg1) {
+Gfx *DoubleTextureTrail_LoadTextures(Gfx *arg0, DoubleTextureTrail *arg1) {
     S1_unk_D_843C2C00_064 *ptr;
 
     ptr = &arg1->unk_064;
@@ -364,8 +302,8 @@ Gfx *DoubleTextureTrail_DrawAll(Gfx *gfx) {
     s32 i;
     s32 j;
     s32 k;
-    S1_DoubleTextureTrail *trail;
-    S1_unk_D_843C2C00_0B0 *node;
+    DoubleTextureTrail *trail;
+    DoubleTextureTrailNode *node;
     S1_Vec3f vertex_offset;
     S1_Vec3f first_position;
     S1_Vec3f last_position;
@@ -377,7 +315,7 @@ Gfx *DoubleTextureTrail_DrawAll(Gfx *gfx) {
     f32 vertex_angle;
 
     camera = (TrailCameraView *)func_841094A4();
-    trail = (S1_DoubleTextureTrail *)D_84187D40;
+    trail = (DoubleTextureTrail *)D_84187D40;
 
     for (i = 0; i < 4; i++, trail++) {
         if (trail->unk_000 == 1) {

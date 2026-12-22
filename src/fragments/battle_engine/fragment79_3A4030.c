@@ -286,9 +286,9 @@ void BattleSnapshot_SetPartyMember(u8 *snapshot, u8 side, u8 index) {
     u8 *dst = (u8 *)&((u8(*)[16])snapshot)[side];
     party = (u8 *)sBattleTeams[side] + index * 88 + 24;
     if (index == ((u8 *)sBattleTeams[side])[10]) {
-        *(u16 *)(dst + 12) = ((unk_D_84195208 *)sBattleActiveMons[side])->unk_2C;
+        *(u16 *)(dst + 12) = ((BattleMonRuntime *)sBattleActiveMons[side])->displaySpecies;
         *(u16 *)(dst + 20) = ((unk_D_84195200 *)sBattleActivePartyMons[side])->unk_16;
-        *(ColorAdjustment *)(dst + 24) = ((unk_D_84195208 *)sBattleActiveMons[side])->unk_50;
+        *(ColorAdjustment *)(dst + 24) = ((BattleMonRuntime *)sBattleActiveMons[side])->colorAdjustment;
     } else {
         *(u16 *)(dst + 12) = Pokemon_GetDisplaySpecies(party);
         *(u16 *)(dst + 20) = *(u16 *)(party + 22);
@@ -305,7 +305,7 @@ void BattleSnapshot_SetSideAppearance(void *arg0, u8 arg1) {
     u8 *dst;
 
     dst = (u8 *)arg0 + arg1 * 0x10;
-    *(u16 *)(dst + 0xC) = ((unk_D_84195208 *)sBattleActiveMons[arg1])->unk_2C;
+    *(u16 *)(dst + 0xC) = ((BattleMonRuntime *)sBattleActiveMons[arg1])->displaySpecies;
     *(u16 *)(dst + 0x14) = ((unk_D_84195200 *)sBattleActivePartyMons[arg1])->unk_16;
     *(struct WordCopy *)(dst + 0x18) = *(struct WordCopy *)(sBattleActiveMons[arg1] + 0x50);
 }
@@ -3256,7 +3256,7 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
     if (sBattleContext != NULL) {
         sBattleDemoMode[0] = sBattleContext->demoMode;
         sBattleCompletedTurns = 0;
-        if (sBattleContext->hasPrebuiltTeams == 0) {
+        if (sBattleContext->teams[0].trainerType == 0) {
             if (sBattleDemoMode[0] != 0) {
                 Teams_GenerateLevel100_fragment86(sBattleContext, arg0);
                 sBattleDemoTeamsGenerated = 1;

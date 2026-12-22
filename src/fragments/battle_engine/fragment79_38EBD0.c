@@ -41,10 +41,10 @@ void func_8411F400(s32 arg0, u8 *arg1) {
         animation = 2;
     }
     ModelRenderer_ClearDisplayObject(node);
-    Model_InitDisplayObject(node, animation, ((unk_D_84191200 *)arg1)->unk_658,
+    Model_InitDisplayObject(node, animation, ((ActivePokemon *)arg1)->unk_658,
                   **(void ***)(*(u8 **)(*(u8 **)(arg1 + 0x5C0) + 0x38) + 8));
     index = func_8411E1F8(arg1);
-    func_8003F9AC(node, ((unk_D_84191200 *)arg1)->unk_000.modelId, ((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04);
+    func_8003F9AC(node, ((ActivePokemon *)arg1)->displayObject.modelId, ((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04);
     func_8003F2C4(*(void **)(arg1 + 0x5C0), node, 0);
     ModelAnim_SetFrame(node, *(s16 *)(*(u8 **)(arg1 + 0x668) + 0x10));
     node[2] &= ~0x40;

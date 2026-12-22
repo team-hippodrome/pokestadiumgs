@@ -660,9 +660,9 @@ void func_841013F4(u8 *arg0, s16 arg1) {
     rotated.x = 0.0f;
     rotated.y = 0.0f;
     rotated.z = 0.0f;
-    angles.x = D_84190194->unk_1E;
-    angles.y = D_84190194->unk_20;
-    angles.z = D_84190194->unk_22;
+    angles.x = D_84190194->displayObject.unk_01E.x;
+    angles.y = D_84190194->displayObject.unk_01E.y;
+    angles.z = D_84190194->displayObject.unk_01E.z;
     switch (arg1) {
     case 0:
         ParticleMath_RotateVec3fY(&rotated, velocity, angles);

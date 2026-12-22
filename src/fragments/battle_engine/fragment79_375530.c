@@ -583,7 +583,7 @@ void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
             if (updateFlag) {
                 func_84100020(node, 2);
             }
-            ((Particle *)node)->unk_6A.y = D_84190194->unk_20;
+            ((Particle *)node)->unk_6A.y = D_84190194->displayObject.unk_01E.y;
             if (*(u32 *)(child + 4) & 0x80) {
                 scale = 1.0f;
             } else if (*(u32 *)(child + 4) & 8) {
@@ -780,7 +780,7 @@ s32 func_84107998(u8 *arg0) {
             }
         }
     } else {
-        count = D_84190194->unk_A7;
+        count = D_84190194->displayObject.anchorCount;
         if (count == 0) {
             RETURN_NO_VALUE;
         }

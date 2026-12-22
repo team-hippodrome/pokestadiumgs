@@ -62,17 +62,19 @@ typedef struct unk_D_84190218 {
     /* 0x0A */ u8 b;
 } unk_D_84190218;
 
-typedef struct unk_D_841844D0 {
-    s16 unk0;
-    s16 unk2;
-    f32 unk4;
-    s16 unk8;
-    s16 unkA;
-    f32 unkC;
-    f32 unk10;
-    f32 unk14;
-    f32 unk18;
-} unk_D_841844D0;
+/* Camera preset entry in D_841844D0 / D_8418455C (size = 0x1C), read by func_8410B424,
+   func_8410B884, and func_8410EB50 (//@src/fragments/battle_engine/fragment79_37A6E0.c). */
+typedef struct BattleCameraPreset {
+    /* 0x00 */ s16 rotationX;
+    /* 0x02 */ s16 rotationY;
+    /* 0x04 */ f32 distance;
+    /* 0x08 */ s16 orbitRotationX;
+    /* 0x0A */ s16 orbitRotationY;
+    /* 0x0C */ f32 orbitDistance;
+    /* 0x10 */ f32 verticalFieldOfView;
+    /* 0x14 */ f32 unk_14;
+    /* 0x18 */ f32 unk_18;
+} BattleCameraPreset; // size = 0x1C
 
 typedef struct {
     s32 context;
@@ -103,18 +105,6 @@ typedef struct unk_D_84193DD0_entry {
     /* 0x06 */ u8 unk_06[10];
 } unk_D_84193DD0_entry; // size = 0x10
 
-typedef struct unk_func_841204BC {
-    /* 0x000 */ u8 unk_000[0x20];
-    /* 0x020 */ s16 rotationY;
-    /* 0x024 */ Vec3f unk_024;
-    /* 0x030 */ u8 unk_030[0x5C0];
-    /* 0x5F0 */ Vec3f unk_5F0;
-    /* 0x5FC */ u8 unk_5FC[0xC];
-    /* 0x608 */ f32 launchSpeed;
-    /* 0x60C */ f32 unk_60C;
-    /* 0x610 */ f32 swayDamping;
-} unk_func_841204BC;
-
 typedef struct ActorOscillationStep {
     s16 unk_00;
     s16 unk_02;
@@ -127,10 +117,12 @@ typedef struct {
     f32 v[4];
 } BA_Vec4;
 
-typedef struct AccuracyStageRatio {
-    u8 numerator;
-    u8 denominator;
-} AccuracyStageRatio;
+/* Stage multiplier/divisor pair indexed by D_8418542C in Battle_ApplyAccuracyEvasionStages
+   (//@src/fragments/battle_engine/fragment79_393CA0.c). */
+typedef struct StatStageMultiplier {
+    /* 0x00 */ u8 multiplier;
+    /* 0x01 */ u8 divisor;
+} StatStageMultiplier; // size = 0x02
 
 typedef struct { u32 words[16]; unsigned int :4; unsigned int fixed_damage:1; unsigned int :27; } SpecialDamageBits;
 
@@ -192,6 +184,11 @@ struct BattleSnapshotChangeView {
     /* 0x2C */ struct BattleSnapshotChangeArg changes[2];
 }; // size = 0x5C
 
+/* Per-side HUD display cache (sSideDisplayStates[2]; size = 0x18) updated from queued
+   BattleSnapshot changes by BattleSnapshot_UpdateDisplay / BattleSnapshot_ApplySideChanges
+   (//@src/fragments/battle_engine/fragment79_3A4030.c). Separate from the 3D scene actor
+   (ActivePokemon) and live battle-thread mechanics state (BattleMonRuntime) so HUD HP bars
+   and status icons stay synchronized with snapshot animation playback. */
 typedef struct BattleSnapshotDisplayState {
     /* 0x00 */ u32 name;
     /* 0x04 */ f32 displayedHp;
@@ -664,181 +661,236 @@ typedef struct Strip400State_79 {
     Strip400Node_79 nodes[400];
 } Strip400State_79;
 
-typedef struct Radial20Node_79 { f32 unk_00; u8 unk_04; u8 pad_05[3]; f32 unk_08; f32 unk_0C; f32 unk_10; f32 unk_14; f32 unk_18; f32 unk_1C; f32 unk_20; f32 unk_24; u8 pad_28[0x20]; } Radial20Node_79;
+typedef struct Radial20Node {
+    /* 0x00 */ f32 ordinal;
+    /* 0x04 */ u8 alpha;
+    /* 0x05 */ u8 unk_05[3];
+    /* 0x08 */ f32 scale;
+    /* 0x0C */ f32 angle;
+    /* 0x10 */ Vec3f position;
+    /* 0x1C */ Vec3f velocity;
+    /* 0x28 */ u8 unk_28[0x20];
+} Radial20Node; // size = 0x48
 
-typedef struct Radial20_79 { s16 unk_000; s16 unk_002; s16 unk_004; s16 unk_006; u8 pad_008[0x40]; Radial20Node_79 unk_048[20]; } Radial20_79;
+typedef struct Radial20 {
+    /* 0x000 */ s16 active;
+    /* 0x002 */ s16 resource;
+    /* 0x004 */ s16 age;
+    /* 0x006 */ s16 duration;
+    /* 0x008 */ s16 type;
+    /* 0x00A */ Color_RGBA8 color;
+    /* 0x00E */ Color_RGB8 environment_color;
+    /* 0x011 */ u8 unk_011[3];
+    /* 0x014 */ f32 field_14;
+    /* 0x018 */ f32 field_18;
+    /* 0x01C */ Vtx *vertices;
+    /* 0x020 */ u8 unk_020[0x18];
+    /* 0x038 */ s32 field_38[3];
+    /* 0x044 */ u8 unk_044[4];
+    /* 0x048 */ Radial20Node nodes[20];
+} Radial20; // size = 0x5E8
 
-typedef struct {
-    f32 ordinal;
-    u8 alpha;
-    u8 unknown_05[3];
-    f32 scale;
-    f32 angle;
-    Vec3f position;
-    Vec3f velocity;
-    u8 unknown_28[0x20];
-} Fragment79RadialNode;
+typedef struct Trail40Node {
+    /* 0x00 */ f32 x, y, z;
+    /* 0x0C */ f32 nx, ny, nz;
+    /* 0x18 */ s16 s, t;
+} Trail40Node; // size = 0x1C
 
-typedef struct {
-    s16 active;
-    s16 resource;
-    s16 age;
-    s16 duration;
-    s16 type;
-    u8 r, g, b, a, er, eg, eb;
-    u8 unknown_11[3];
-    f32 field_14;
-    f32 field_18;
-    u8 unknown_1C[0x1C];
-    s32 field_38[3];
-    u8 unknown_44[4];
-    Fragment79RadialNode nodes[20];
-} Fragment79RadialState;
-
-typedef struct Radial20Complete_79 { s16 unk_000; s16 unk_002; s16 unk_004; s16 unk_006; s16 unk_008; u8 pad_00A[0x3E]; Radial20Node_79 unk_048[20]; } Radial20Complete_79;
-
-typedef struct {
-    s16 active, resource, age, duration, type;
-    Color_RGBA8 color;
-    Color_RGB8 environment_color;
-    u8 unknown_11[3];
-    f32 field_14, field_18;
-    Vtx *vertices;
-    u8 unknown_20[40];
-    Fragment79RadialNode nodes[20];
-} Fragment79RadialRenderState;
-
-typedef struct {
-    f32 x, y, z;
-    f32 nx, ny, nz;
-    s16 s, t;
-} Fragment79GridNode;
-
-typedef struct {
-    s16 age, duration, alpha;
-    u8 unknown_06[2];
-    f32 amplitude;
-    Vtx *vertices;
-    Mtx *matrix;
-    Fragment79GridNode nodes[16][16];
-} Fragment79GridState;
-
-typedef struct {
-    u8 unknown_00[44];
-    f32 fovy;
-    u8 unknown_30[120];
-    Vec3f eye, at;
-} Fragment79GridCamera;
-
-typedef struct {
-    f32 x, y, z;
-    f32 nx, ny, nz;
-    s16 s, t;
-    f32 phase;
-} Fragment79PhaseGridNode;
-
-typedef struct {
-    s16 age, duration, alpha;
-    u8 unk_06[2];
-    f32 amplitude;
-    Vtx *vertices;
-    Mtx *matrix;
-    Fragment79PhaseGridNode nodes[16][16];
-} Fragment79PhaseGridState;
+typedef struct Trail40 {
+    /* 0x0000 */ s16 age, duration, alpha;
+    /* 0x0006 */ u8 unk_0006[2];
+    /* 0x0008 */ f32 amplitude;
+    /* 0x000C */ Vtx *vertices;
+    /* 0x0010 */ Mtx *matrix;
+    /* 0x0014 */ Trail40Node nodes[16][16];
+} Trail40; // size = 0x1C14
 
 typedef struct {
     u8 unk_00[44];
     f32 fovy;
     u8 unk_30[120];
     Vec3f eye, at;
-} Fragment79PhaseGridCamera;
+} Fragment79GridCamera;
 
-typedef struct {
-    s16 age, duration, alpha;
-    u8 unk_06[2];
-    f32 amplitude;
-    Vtx *vertices;
-    Mtx *matrix;
-    Fragment79GridNode nodes[16][16];
-} Fragment79FlatGridState;
+typedef struct Trail40VariantNode {
+    /* 0x00 */ f32 x, y, z;
+    /* 0x0C */ f32 nx, ny, nz;
+    /* 0x18 */ s16 s, t;
+    /* 0x1C */ f32 phase;
+} Trail40VariantNode; // size = 0x20
 
-typedef struct {
-    u8 alpha;
-    f32 scale;
-    f32 angle;
-    Vec3f position;
-    Vec3f velocity;
-    f32 previous_scale;
-    f32 previous_angle;
-    Vec3f previous_position;
-    Vec3f previous_velocity;
-} TrailSample;
+typedef struct Trail40Variant {
+    /* 0x0000 */ s16 age, duration, alpha;
+    /* 0x0006 */ u8 unk_0006[2];
+    /* 0x0008 */ f32 amplitude;
+    /* 0x000C */ Vtx *vertices;
+    /* 0x0010 */ Mtx *matrix;
+    /* 0x0014 */ Trail40VariantNode nodes[16][16];
+} Trail40Variant; // size = 0x2014
 
-typedef struct {
-    s16 active;
-    s16 age;
-    s16 lifetime;
-    s16 direction;
-    u8 color[3];
-    f32 scale;
-    f32 scale_limit;
-    f32 angle_step;
-    Vtx *vertices;
-    Vec3f anchor;
-    u8 unk28[12];
-    TrailSample samples[15];
-} TrailStream;
+typedef struct TexturedRibbonSheetNode {
+    /* 0x00 */ f32 unk_00;
+    /* 0x04 */ u8 unk_04;
+    /* 0x08 */ f32 unk_08;
+    /* 0x0C */ Vec3f unk_0C;
+    /* 0x18 */ Vec3f unk_18;
+    /* 0x24 */ Vec3f unk_24;
+    /* 0x30 */ Vtx unk_30[2];
+} TexturedRibbonSheetNode; // size = 0x50
 
-typedef struct {
-    s16 active;
-    s16 age;
-    s16 lifetime;
-    s16 direction;
-    u8 color[3];
-    f32 scale_limit;
-    f32 angle_step;
-    f32 marker_rotation_z;
-    Vtx *vertices;
-    Vec3f anchor;
-    u8 unk28[12];
-    u8 *particle;
-    TrailSample samples[15];
-} OwnerTrailStream;
+typedef struct TexturedRibbonSheet {
+    /* 0x000 */ s16 unk_000;
+    /* 0x002 */ s16 unk_002;
+    /* 0x004 */ s16 unk_004;
+    /* 0x006 */ s16 unk_006;
+    /* 0x008 */ s16 unk_008;
+    /* 0x00A */ Color_RGB8 unk_00A;
+    /* 0x010 */ f32 unk_010;
+    /* 0x014 */ f32 unk_014;
+    /* 0x018 */ Vtx *unk_018;
+    /* 0x01C */ char unk01C[0x1C];
+    /* 0x038 */ TexturedRibbonSheetNode unk_038[10];
+} TexturedRibbonSheet; // size = 0x358
 
-typedef struct {
-    s16 active, age, lifetime, direction;
-    u8 color[3];
-    f32 scale_limit;
-    f32 angle_step;
-    Vtx *vertices;
-    u8 *particle;
-    TrailSample samples[15];
-    f32 marker_scale;
-} AnchorTrailStream;
+typedef struct FourStreamTrailNode {
+    /* 0x00 */ u8 alpha;
+    /* 0x04 */ f32 scale;
+    /* 0x08 */ f32 angle;
+    /* 0x0C */ Vec3f position;
+    /* 0x18 */ Vec3f velocity;
+    /* 0x24 */ f32 previous_scale;
+    /* 0x28 */ f32 previous_angle;
+    /* 0x2C */ Vec3f previous_position;
+    /* 0x38 */ Vec3f previous_velocity;
+} FourStreamTrailNode; // size = 0x44
 
-typedef struct {
-    u8 alpha;
-    f32 scale;
-    f32 angle;
-    f32 unk0C;
-    Vec3f position;
-    Vec3f velocity;
-    Vec3f acceleration;
-    f32 previous_scale;
-    Vec3f previous_position;
-    Vec3f previous_velocity;
-} TrailPoolSample;
+typedef struct FourStreamTrail {
+    /* 0x000 */ s16 active;
+    /* 0x002 */ s16 age;
+    /* 0x004 */ s16 lifetime;
+    /* 0x006 */ s16 direction;
+    /* 0x008 */ u8 color[3];
+    /* 0x00C */ f32 scale;
+    /* 0x010 */ f32 scale_limit;
+    /* 0x014 */ f32 angle_step;
+    /* 0x018 */ Vtx *vertices;
+    /* 0x01C */ Vec3f anchor;
+    /* 0x028 */ u8 unk28[12];
+    /* 0x034 */ FourStreamTrailNode samples[15];
+} FourStreamTrail; // size = 0x430
 
-typedef struct {
-    s16 active, age, unk004, unk006, unk008;
-    u8 color[3];
-    f32 unk010, unk014, unk018;
-    u8 unk01C[4];
-    Vtx *vertices;
-    Vec3f unk024;
-    u8 unk030[16];
-    TrailPoolSample samples[10];
-} TrailPoolRecord;
+typedef struct OwnerLinkedFourStream {
+    /* 0x000 */ s16 active;
+    /* 0x002 */ s16 age;
+    /* 0x004 */ s16 lifetime;
+    /* 0x006 */ s16 direction;
+    /* 0x008 */ u8 color[3];
+    /* 0x00C */ f32 scale_limit;
+    /* 0x010 */ f32 angle_step;
+    /* 0x014 */ f32 marker_rotation_z;
+    /* 0x018 */ Vtx *vertices;
+    /* 0x01C */ Vec3f anchor;
+    /* 0x028 */ u8 unk28[12];
+    /* 0x034 */ u8 *particle;
+    /* 0x038 */ FourStreamTrailNode samples[15];
+} OwnerLinkedFourStream; // size = 0x434
+
+typedef struct OwnerAnchoredFourStream {
+    /* 0x000 */ s16 active, age, lifetime, direction;
+    /* 0x008 */ u8 color[3];
+    /* 0x00C */ f32 scale_limit;
+    /* 0x010 */ f32 angle_step;
+    /* 0x014 */ Vtx *vertices;
+    /* 0x018 */ u8 *particle;
+    /* 0x01C */ FourStreamTrailNode samples[15];
+    /* 0x418 */ f32 marker_scale;
+} OwnerAnchoredFourStream; // size = 0x41C
+
+typedef struct Trail50EffectNode {
+    /* 0x00 */ u8 alpha;
+    /* 0x04 */ f32 scale;
+    /* 0x08 */ f32 angle;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ Vec3f position;
+    /* 0x1C */ Vec3f velocity;
+    /* 0x28 */ Vec3f acceleration;
+    /* 0x34 */ f32 previous_scale;
+    /* 0x38 */ Vec3f previous_position;
+    /* 0x44 */ Vec3f previous_velocity;
+} Trail50EffectNode; // size = 0x50
+
+typedef struct Trail50Effect {
+    /* 0x000 */ s16 active, age, unk004, unk006, unk008;
+    /* 0x00A */ u8 color[3];
+    /* 0x010 */ f32 unk010, unk014, unk018;
+    /* 0x01C */ u8 unk01C[4];
+    /* 0x020 */ Vtx *vertices;
+    /* 0x024 */ Vec3f unk024;
+    /* 0x030 */ u8 unk030[16];
+    /* 0x040 */ Trail50EffectNode samples[10];
+} Trail50Effect; // size = 0x360
+
+typedef struct S1_unk_D_843C2C00_064 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+} S1_unk_D_843C2C00_064; // size = 0x0C
+
+typedef struct S1_unk_D_843C2C00_024 {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+} S1_unk_D_843C2C00_024; // size = 0x20
+
+typedef struct S1_unk_D_84389CE0 {
+    /* 0x00 */ Color_RGBA8 unk_00;
+    /* 0x04 */ u8 unk_04;
+} S1_unk_D_84389CE0; // size = 0x08
+
+typedef struct DoubleTextureTrailNode {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ u8 unk_04;
+    /* 0x08 */ f32 unk_08;
+    /* 0x0C */ f32 unk_0C;
+    /* 0x10 */ S1_Vec3f unk_10;
+    /* 0x1C */ f32 unk_1C;
+    /* 0x20 */ f32 unk_20;
+    /* 0x24 */ f32 unk_24;
+} DoubleTextureTrailNode; // size = 0x28
+
+typedef struct DoubleTextureTrail {
+    /* 0x000 */ s16 unk_000;
+    /* 0x002 */ s16 unk_002;
+    /* 0x004 */ s16 unk_004;
+    /* 0x006 */ s16 unk_006;
+    /* 0x008 */ f32 unk_008;
+    /* 0x00C */ f32 unk_00C;
+    /* 0x010 */ f32 unk_010;
+    /* 0x014 */ f32 unk_014;
+    /* 0x018 */ Vtx *unk_018;
+    /* 0x01C */ s32 unk_01C;
+    /* 0x020 */ s32 unk_020;
+    /* 0x024 */ S1_unk_D_843C2C00_024 unk_024;
+    /* 0x044 */ S1_unk_D_843C2C00_024 unk_044;
+    /* 0x064 */ S1_unk_D_843C2C00_064 unk_064;
+    /* 0x070 */ S1_unk_D_843C2C00_064 unk_070;
+    /* 0x07C */ S1_unk_D_84389CE0 unk_07C;
+    /* 0x081 */ S1_unk_D_84389CE0 unk_081;
+    /* 0x086 */ Color_RGBA8 unk_086;
+    /* 0x08C */ f32 unk_08C;
+    /* 0x090 */ f32 unk_090;
+    /* 0x094 */ s16 unk_094;
+    /* 0x096 */ char unk096[0x1A];
+    /* 0x0B0 */ DoubleTextureTrailNode unk_0B0[10];
+} DoubleTextureTrail; // size = 0x240
 
 typedef struct { u8 pad_00[0xA8]; f32 eye[3]; } unk_func_84168B00;
 
@@ -2074,22 +2126,22 @@ Gfx * Strip400_Draw(Gfx *display_list);
 void func_8415C530(void);
 void Radial20_StartStraight(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 type, u8 r, u8 g, u8 b, u8 alpha, f32 field_18, f32 scale, f32 field_14, s16 duration);
 void Radial20_RotateVertexOffset(f32 arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
-void Radial20_UpdateNodes(Fragment79RadialState *state);
+void Radial20_UpdateNodes(Radial20 *state);
 s32 func_8415DAE4(void);
 Gfx * Radial20_Draw(Gfx *display_list);
 void RippleGrid16_Initialize(s16 duration);
 void RippleGrid16_RecomputeNormal(s32 row, s32 column);
-void RippleGrid16_FillVertex(Fragment79GridNode* node, Vtx* vertex);
+void RippleGrid16_FillVertex(Trail40Node* node, Vtx* vertex);
 s32 RippleGrid16_Update(void);
 void RippleGrid16_BuildViewMatrix(void);
 Gfx* RippleGrid16_Draw(Gfx* display_list);
 void PhaseGrid16_Initialize(s16 duration);
-void PhaseGrid16_FillVertex(Fragment79PhaseGridNode* node, Vtx* vertex);
+void PhaseGrid16_FillVertex(Trail40VariantNode* node, Vtx* vertex);
 s32 PhaseGrid16_Update(void);
 void PhaseGrid16_BuildViewMatrix(void);
 Gfx* PhaseGrid16_Draw(Gfx* display_list);
 void FlatGrid16_Initialize(s16 duration);
-void FlatGrid16_FillVertex(Fragment79GridNode* node, Vtx* vertex);
+void FlatGrid16_FillVertex(Trail40Node* node, Vtx* vertex);
 s32 FlatGrid16_Update(void);
 void FlatGrid16_BuildViewMatrix(void);
 Gfx* FlatGrid16_Draw(Gfx* display_list);
@@ -2099,12 +2151,12 @@ s32 TexturedRibbonSheet_IsComplete(void);
 Gfx* TexturedRibbonSheet_Draw(Gfx* display_list);
 void FourStreamTrail_Init(void);
 void FourStreamTrail_Update(f32 arg0, f32 *arg1, f32 arg2, f32 arg3);
-void FourStreamTrail_UpdateNodeChain(TrailStream *arg0);
+void FourStreamTrail_UpdateNodeChain(FourStreamTrail *arg0);
 s32 FourStreamTrail_IsComplete(void);
 Gfx* FourStreamTrail_Draw(Gfx* arg0);
 void OwnerLinkedFourStream_Init(void);
 void OwnerLinkedFourStream_Update(f32 arg0, f32 *arg1, f32 arg2);
-void OwnerLinkedFourStream_UpdateNodeChain(OwnerTrailStream *arg0);
+void OwnerLinkedFourStream_UpdateNodeChain(OwnerLinkedFourStream *arg0);
 s32 OwnerLinkedFourStream_IsComplete(void);
 void OwnerAnchoredFourStream_Init(void);
 void OwnerAnchoredFourStream_Update(f32 arg0, f32 *arg1, f32 arg2);
@@ -2112,7 +2164,7 @@ void OwnerAnchoredFourStream_UpdateNodeChain(u8 *data);
 s32 func_84165C2C(void);
 void TrailEffectPool_Init(void);
 void func_8416654C(f32 arg0, f32 *arg1, f32 arg2);
-void func_841665D4(TrailPoolRecord *arg0);
+void func_841665D4(Trail50Effect *arg0);
 s32 TrailEffectPool_IsComplete(void);
 void DoubleTextureTrail_InitPool(void);
 void DoubleTextureTrail_RotateVertexOffset(f32 arg0, f32 *arg1, f32 arg2);
@@ -2526,132 +2578,26 @@ extern u8 sActiveSnapshotFlags;
 extern u8 sIdleCameraStep;
 extern BattleTimerState sBattleTimerState[];
 
-/* Accessed through D_84190194 in fragment battle_engine; fields are the offsets those accesses use. */
-typedef struct unk_D_84190194 {
-    /* 0x00 */ char unk_00[0x1E];
-    /* 0x1E */ s16 unk_1E;
-    /* 0x20 */ s16 unk_20;
-    /* 0x22 */ s16 unk_22;
-    /* 0x24 */ char unk_24[0x83];
-    /* 0xA7 */ u8 unk_A7;
-} unk_D_84190194;
-extern unk_D_84190194 *D_84190194;
-
-/* Accessed through D_84187330 in fragment battle_engine; fields are the offsets those accesses use. */
-typedef struct unk_D_84187330 {
-    /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ char unk_0A[0x2];
-    /* 0x0C */ void *unk_0C;
-} unk_D_84187330;
-extern unk_D_84187330 *D_84187330;
-
-extern u8 *D_84193DD0;
-extern u8 *sBattleActiveMons[];
-extern u8 *sBattleActivePartyMons[];
-extern u8 *D_8418CA20[];
-extern u8 *D_841911E4;
-/* Trail pool zeroed with 0x5C90 bytes in fragment79_3C60B0.c. */
-extern TrailPoolRecord D_8419F070[];
-/* Pointer table indexed as words in fragment79_3BFC40.c/393CA0.c. */
-extern void *D_841951FC[];
-/* 32x32 GfxImage handles from GfxImage_Allocate (depth buffers attached in
-   fragment79_379E90.c). */
-extern u8 *D_84190414;
-extern u8 *D_84190418;
-extern unk_D_84190218 D_84190218;
-/* Anchor-position table with 0xC-byte entries (three f32 offsets), read as
-   ((f32 (*)[3])D_8418C958)[idx] in fragment79_373F70.c. */
-extern u8 D_8418C958[];
-/* Accessed through sBattleContext in fragment battle_engine; fields are the offsets those accesses use. */
-typedef struct BattleSetupContext {
-    /* 0x000 */ char unk_00[0x2];
-    /* 0x002 */ u8 hasPrebuiltTeams;
-    /* 0x003 */ char unk_03[0x9BD];
-    /* 0x9C0 */ u8 battleTimerMinutes;
-    /* 0x9C1 */ u8 turnTimerSeconds;
-    /* 0x9C2 */ u8 replayMode;
-    /* 0x9C3 */ u8 demoMode;
-    /* 0x9C4 */ u8 weather;
-    /* 0x9C5 */ u8 weatherTurns;
-    /* 0x9C6 */ u8 winnerSide;
-    /* 0x9C7 */ u8 isIntroTurn;
-    /* 0x9C8 */ u8 faintOrder[12];
-    /* 0x9D4 */ void *rules;
-    /* 0x9D8 */ void *replayBuffer;
-} BattleSetupContext; // size = 0x9DC
-extern BattleSetupContext *sBattleContext;
-
-typedef struct unk_D_841911E0 {
-    /* 0x00 */ S1_unk_D_86002F34_00C *unk_00;
-    /* 0x04 */ BattleCameraStage unk_04[7];
-    /* 0x3C */ s16 unk_3C;
-    /* 0x3E */ s16 unk_3E;
-    /* 0x40 */ f32 unk_40;
-    /* 0x44 */ f32 unk_44;
-    /* 0x48 */ f32 unk_48;
-    /* 0x4C */ f32 unk_4C;
-    /* 0x50 */ f32 unk_50;
-    /* 0x54 */ f32 unk_54;
-    /* 0x58 */ f32 unk_58;
-    /* 0x5C */ f32 unk_5C;
-    /* 0x60 */ f32 unk_60;
-    /* 0x64 */ f32 unk_64;
-    /* 0x68 */ f32 unk_68;
-    /* 0x6C */ f32 unk_6C;
-    /* 0x70 */ f32 unk_70;
-    /* 0x74 */ f32 unk_74;
-    /* 0x78 */ f32 unk_78;
-    /* 0x7C */ f32 unk_7C;
-    /* 0x80 */ f32 unk_80;
-    /* 0x84 */ f32 unk_84;
-    /* 0x88 */ f32 unk_88;
-    /* 0x8C */ f32 unk_8C;
-    /* 0x90 */ s16 unk_90;
-    /* 0x92 */ s16 unk_92;
-    /* 0x94 */ s16 unk_94;
-    /* 0x96 */ s16 unk_96;
-    /* 0x98 */ s16 unk_98;
-    /* 0x9A */ s16 unk_9A;
-    /* 0x9C */ s16 unk_9C;
-    /* 0x9E */ s16 unk_9E;
-    /* 0xA0 */ s16 unk_A0;
-    /* 0xA2 */ s16 unk_A2;
-} unk_D_841911E0; // size = 0xA4
-
-typedef struct unk_D_84193DD0 {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ u8 unk_03;
-    /* 0x04 */ u16 unk_04;
-    /* 0x06 */ u16 unk_06;
-    /* 0x08 */ u8 unk_08;
-    /* 0x09 */ u8 unk_09;
-    /* 0x0A */ u8 unk_0A;
-    /* 0x0B */ u8 unk_0B;
-    /* 0x0C */ u8 unk_0C[4];
-    /* 0x10 */ unk_D_84193DD0_entry unk_10[2];
-} unk_D_84193DD0; // size = 0x30
-
-typedef struct unk_D_84191200_2D8 {
-    /* 0x000 */ S1_unk_D_86002F58_004_000 unk_000;
+/* Afterimage display entry embedded in ActivePokemon.afterimages[2] (size = 0x170). */
+typedef struct PokemonAfterimage {
+    /* 0x000 */ S1_unk_D_86002F58_004_000 displayObject;
     /* 0x168 */ u8 unk_168;
-    /* 0x169 */ u8 unk_169;
+    /* 0x169 */ u8 minimized;
     /* 0x16A */ s16 unk_16A;
     /* 0x16C */ s16 unk_16C;
     /* 0x16E */ u8 unk_16E[2];
-} unk_D_84191200_2D8; // size = 0x170
+} PokemonAfterimage; // size = 0x170
 
-/* Unified side-actor object (D_84191200[0..1], D_84191208, D_8419120C; size = 0x7F8). */
-typedef struct unk_D_84191200 {
-    /* 0x000 */ S1_unk_D_86002F58_004_000 unk_000;
+/* Per-side 3D battle scene actor allocated via main_pool_alloc(0x7F8) into
+   D_84191200[0..1] (D_84191208 = side 0, D_8419120C = side 1, D_84190194 = active
+   effect owner). Holds the Pokémon model, afterimages, Poké Ball display object, and
+   motion/animation state; battle mechanics live in BattleTeam/BattleMonRuntime. */
+typedef struct ActivePokemon {
+    /* 0x000 */ S1_unk_D_86002F58_004_000 displayObject;
     /* 0x168 */ S1_unk_D_86002F58_004_000 unk_168;
     /* 0x2D0 */ u8 unk_2D0[0x4];
     /* 0x2D4 */ u8 *unk_2D4;
-    /* 0x2D8 */ unk_D_84191200_2D8 unk_2D8[2];
+    /* 0x2D8 */ PokemonAfterimage afterimages[2];
     /* 0x5B8 */ u8 unk_5B8[0x4];
     /* 0x5BC */ s32 unk_5BC;
     /* 0x5C0 */ s32 unk_5C0;
@@ -2664,9 +2610,10 @@ typedef struct unk_D_84191200 {
     /* 0x602 */ s16 unk_602;
     /* 0x604 */ s16 unk_604;
     /* 0x606 */ s16 unk_606;
-    /* 0x608 */ f32 unk_608;
+    /* 0x608 */ f32 launchSpeed;
     /* 0x60C */ f32 unk_60C;
-    /* 0x610 */ u8 unk_610[0x6];
+    /* 0x610 */ f32 swayDamping;
+    /* 0x614 */ u8 unk_614[0x2];
     /* 0x616 */ s8 unk_616;
     /* 0x617 */ s8 unk_617;
     /* 0x618 */ u8 unk_618;
@@ -2711,14 +2658,7 @@ typedef struct unk_D_84191200 {
     /* 0x674 */ s32 unk_674;
     /* 0x678 */ u8 *unk_678;
     /* 0x67C */ u8 *unk_67C;
-    /* 0x680 */ u8 unk_680[0x1E];
-    /* 0x69E */ s16 unk_69E;
-    /* 0x6A0 */ s16 unk_6A0;
-    /* 0x6A2 */ s16 unk_6A2;
-    /* 0x6A4 */ f32 unk_6A4;
-    /* 0x6A8 */ f32 unk_6A8;
-    /* 0x6AC */ f32 unk_6AC;
-    /* 0x6B0 */ u8 unk_6B0[0x138];
+    /* 0x680 */ S1_unk_D_86002F58_004_000 pokeBall;
     /* 0x7E8 */ s16 unk_7E8;
     /* 0x7EA */ s16 unk_7EA;
     /* 0x7EC */ u16 unk_7EC;
@@ -2726,16 +2666,232 @@ typedef struct unk_D_84191200 {
     /* 0x7F4 */ u16 unk_7F4;
     /* 0x7F6 */ s8 unk_7F6;
     /* 0x7F7 */ u8 unk_7F7;
-} unk_D_84191200; // size = 0x7F8
+} ActivePokemon; // size = 0x7F8
 
-extern unk_D_84191200 *D_84191208;
-extern unk_D_84191200 *D_8419120C;
+extern ActivePokemon *D_84190194;
+extern ActivePokemon *D_84191208;
+extern ActivePokemon *D_8419120C;
 
-/* Party / battle slot record (sBattleActivePartyMons[side]; size = 0x58). */
+/* Per-side 32x32 portrait thumbnail renderer state allocated via main_pool_alloc(0x19C)
+   into D_84193F80[0..1] / D_84193F88 / D_84193F8C (//@src/fragments/battle_engine/fragment79_38EBD0.c). */
+typedef struct ThumbnailState {
+    /* 0x000 */ S1_unk_D_86002F58_004_000 displayObject;
+    /* 0x168 */ S1_unk_D_86002F34_00C *camera;
+    /* 0x16C */ u8 unk_16C[0x30];
+} ThumbnailState; // size = 0x19C
+
+/* Accessed through D_84187330 in fragment battle_engine; fields are the offsets those accesses use. */
+typedef struct unk_D_84187330 {
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ char unk_0A[0x2];
+    /* 0x0C */ void *unk_0C;
+} unk_D_84187330;
+extern unk_D_84187330 *D_84187330;
+
+extern u8 *D_84193DD0;
+extern u8 *sBattleActiveMons[];
+extern u8 *sBattleActivePartyMons[];
+extern u8 *D_8418CA20[];
+extern u8 *D_841911E4;
+/* Trail pool zeroed with 0x5C90 bytes in fragment79_3C60B0.c. */
+extern Trail50Effect D_8419F070[];
+/* Pointer table indexed as words in fragment79_3BFC40.c/393CA0.c. */
+extern void *D_841951FC[];
+/* 32x32 GfxImage handles from GfxImage_Allocate (depth buffers attached in
+   fragment79_379E90.c). */
+extern u8 *D_84190414;
+extern u8 *D_84190418;
+extern unk_D_84190218 D_84190218;
+/* Anchor-position table with 0xC-byte entries (three f32 offsets), read as
+   ((f32 (*)[3])D_8418C958)[idx] in fragment79_373F70.c. */
+extern u8 D_8418C958[];
+
+/* Party Pokémon record stored in BattleTeam.party[6] and pointed to by sBattleActivePartyMons[side]
+   (size = 0x58). Unpacked by GbMon_UnpackGen2Party / Pokemon_UnpackSaveRecord (//@src/615D0.c)
+   and populated by BattleParty_InitializeFallbackTeam (//@src/fragments/battle_engine/fragment79_3A4030.c). */
+typedef struct BattleMon {
+    /* 0x00 */ u8 species;
+    /* 0x01 */ u8 heldItem;
+    /* 0x02 */ u8 moves[4];
+    /* 0x06 */ u16 otId;
+    /* 0x08 */ u32 experience;
+    /* 0x0C */ u16 hpStatExp;
+    /* 0x0E */ u16 attackStatExp;
+    /* 0x10 */ u16 defenseStatExp;
+    /* 0x12 */ u16 speedStatExp;
+    /* 0x14 */ u16 specialStatExp;
+    /* 0x16 */ u16 dvs;
+    /* 0x18 */ u8 pp[4];
+    /* 0x1C */ u8 friendship;
+    /* 0x1D */ u8 level;
+    /* 0x1E */ u8 flags; // bit 0: Egg, bit 1: alternate display variant (Pokemon_GetDisplaySpecies)
+    /* 0x1F */ u8 pad_1F;
+    /* 0x20 */ u8 pokerus;
+    /* 0x21 */ u8 caughtData[2];
+    /* 0x23 */ u8 pad_23;
+    /* 0x24 */ u8 statusCondition;
+    /* 0x25 */ u8 unk_25;
+    /* 0x26 */ u16 hp;
+    /* 0x28 */ u16 maxHp;
+    /* 0x2A */ u16 attack;
+    /* 0x2C */ u16 defense;
+    /* 0x2E */ u16 speed;
+    /* 0x30 */ u16 specialAttack;
+    /* 0x32 */ u16 specialDefense;
+    /* 0x34 */ char nickname[12];
+    /* 0x40 */ char otName[12];
+    /* 0x4C */ u8 rawOtName[11];
+    /* 0x57 */ u8 unk_57;
+} BattleMon; // size = 0x58
+
+/* Active in-battle Pokémon runtime state embedded at BattleTeam.activeMon (+0x438) and
+   pointed to by sBattleActiveMons[side] (size = 0x54). Initialized by Battle_InitActiveMonFromParty
+   (//@src/fragments/battle_engine/fragment79_3A4030.c) and Battle_InitializeActivePokemon
+   (//@src/fragments/battle_engine/fragment79_393CA0.c). */
+typedef struct BattleMonRuntime {
+    /* 0x00 */ u8 species;
+    /* 0x01 */ u8 type1;
+    /* 0x02 */ u8 type2;
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ u8 selectedMoveSlot;
+    /* 0x05 */ u8 moves[4];
+    /* 0x09 */ u8 pp[4];
+    /* 0x0D */ u8 unk_0D;
+    /* 0x0E */ u8 unk_0E;
+    /* 0x0F */ u8 unk_0F;
+    /* 0x10 */ u8 unk_10;
+    /* 0x11 */ u8 unk_11;
+    /* 0x12 */ u8 unk_12;
+    /* 0x13 */ u8 unk_13[0x8];
+    /* 0x1B */ u8 unk_1B;
+    /* 0x1C */ u8 unk_1C;
+    /* 0x1D */ u8 unk_1D;
+    /* 0x1E */ u8 statStages[7]; // 7 = neutral (Atk, Def, Spd, SpA, SpD, Acc, Eva)
+    /* 0x25 */ u8 disabledMove;
+    /* 0x26 */ u8 unk_26[0x6];
+    /* 0x2C */ u16 displaySpecies;
+    /* 0x2E */ u16 dvs;
+    /* 0x30 */ u16 unk_30;
+    /* 0x32 */ u16 unmodifiedAttack;
+    /* 0x34 */ u16 unmodifiedDefense;
+    /* 0x36 */ u16 unmodifiedSpeed;
+    /* 0x38 */ u16 unmodifiedSpecialAttack;
+    /* 0x3A */ u16 unmodifiedSpecialDefense;
+    /* 0x3C */ u16 modifiedAttack;
+    /* 0x3E */ u16 modifiedDefense;
+    /* 0x40 */ u16 modifiedSpeed;
+    /* 0x42 */ u16 modifiedSpecialAttack;
+    /* 0x44 */ u16 modifiedSpecialDefense;
+    /* 0x46 */ u16 substituteHp;
+    /* 0x48 */ u16 turnStartHp;
+    /* 0x4A */ u16 unk_4A;
+    /* 0x4C */ s32 effectCounter; // Bide damage accumulator / multi-hit count
+    /* 0x50 */ ColorAdjustment colorAdjustment;
+} BattleMonRuntime; // size = 0x54
+
+/* Per-side battle team block pointed to by sBattleTeams[side] (size = 0x4E0 / 1248 bytes).
+   Two contiguous BattleTeam blocks form the first 0x9C0 bytes of BattleSetupContext. */
+typedef struct BattleTeam {
+    /* 0x000 */ u8 selectedCommand;
+    /* 0x001 */ u8 unk_001;
+    /* 0x002 */ u8 trainerType; // 0 = uninitialized, 1 = single trainer, 2 = tag team
+    /* 0x003 */ u8 partnerSplitIndex;
+    /* 0x004 */ u8 controllerPort0;
+    /* 0x005 */ u8 controllerPort1;
+    /* 0x006 */ u8 unk_006;
+    /* 0x007 */ u8 broughtCount;
+    /* 0x008 */ u8 pickedCount;
+    /* 0x009 */ u8 unk_009;
+    /* 0x00A */ u8 activePartyIndex;
+    /* 0x00B */ u8 unk_00B[0xD];
+    /* 0x018 */ BattleMon party[6];
+    /* 0x228 */ u8 unk_228[0x210];
+    /* 0x438 */ BattleMonRuntime activeMon;
+    /* 0x48C */ char trainerName[14];
+    /* 0x49A */ u8 comActive;
+    /* 0x49B */ u8 unk_49B[0x45];
+} BattleTeam; // size = 0x4E0
+
+/* Top-level battle session block pointed to by sBattleContext (size = 0x9DC). */
+typedef struct BattleSetupContext {
+    /* 0x000 */ BattleTeam teams[2];
+    /* 0x9C0 */ u8 battleTimerMinutes;
+    /* 0x9C1 */ u8 turnTimerSeconds;
+    /* 0x9C2 */ u8 replayMode;
+    /* 0x9C3 */ u8 demoMode;
+    /* 0x9C4 */ u8 weather;
+    /* 0x9C5 */ u8 weatherTurns;
+    /* 0x9C6 */ u8 winnerSide;
+    /* 0x9C7 */ u8 isIntroTurn;
+    /* 0x9C8 */ u8 faintOrder[12];
+    /* 0x9D4 */ void *rules;
+    /* 0x9D8 */ void *replayBuffer;
+} BattleSetupContext; // size = 0x9DC
+extern BattleSetupContext *sBattleContext;
+
+/* Per-side camera controller allocated via main_pool_alloc(0xA4) into D_841911E0 / D_841911E4
+   (active pointer in D_841911E8; //@src/fragments/battle_engine/fragment79_37A6E0.c). */
+typedef struct BattleCameraController {
+    /* 0x00 */ S1_unk_D_86002F34_00C *camera;
+    /* 0x04 */ BattleCameraStage stages[7];
+    /* 0x3C */ s16 unk_3C;
+    /* 0x3E */ s16 unk_3E;
+    /* 0x40 */ f32 unk_40;
+    /* 0x44 */ f32 unk_44;
+    /* 0x48 */ f32 unk_48;
+    /* 0x4C */ f32 unk_4C;
+    /* 0x50 */ f32 unk_50;
+    /* 0x54 */ f32 unk_54;
+    /* 0x58 */ f32 unk_58;
+    /* 0x5C */ f32 unk_5C;
+    /* 0x60 */ f32 unk_60;
+    /* 0x64 */ f32 unk_64;
+    /* 0x68 */ f32 unk_68;
+    /* 0x6C */ f32 unk_6C;
+    /* 0x70 */ f32 unk_70;
+    /* 0x74 */ f32 unk_74;
+    /* 0x78 */ f32 unk_78;
+    /* 0x7C */ f32 unk_7C;
+    /* 0x80 */ f32 unk_80;
+    /* 0x84 */ f32 unk_84;
+    /* 0x88 */ f32 unk_88;
+    /* 0x8C */ f32 unk_8C;
+    /* 0x90 */ s16 unk_90;
+    /* 0x92 */ s16 unk_92;
+    /* 0x94 */ s16 unk_94;
+    /* 0x96 */ s16 unk_96;
+    /* 0x98 */ s16 unk_98;
+    /* 0x9A */ s16 unk_9A;
+    /* 0x9C */ s16 unk_9C;
+    /* 0x9E */ s16 unk_9E;
+    /* 0xA0 */ s16 unk_A0;
+    /* 0xA2 */ s16 unk_A2;
+} BattleCameraController; // size = 0xA4
+
+/* Partial header view of the active BattleSnapshot (D_84193DD0 points to sBattleSnapshotQueue.active). */
+typedef struct unk_D_84193DD0 {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ u8 unk_02;
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ u16 unk_04;
+    /* 0x06 */ u16 unk_06;
+    /* 0x08 */ u8 unk_08;
+    /* 0x09 */ u8 unk_09;
+    /* 0x0A */ u8 unk_0A;
+    /* 0x0B */ u8 unk_0B;
+    /* 0x0C */ u8 unk_0C[4];
+    /* 0x10 */ unk_D_84193DD0_entry unk_10[2];
+} unk_D_84193DD0; // size = 0x30
+
+/* Generic 0x58-byte offset view still used as a raw cast on party, runtime, and COM scratch
+   buffers in fragment79_393CA0.c and fragment79_3C40B0.c (prefer BattleMon / BattleMonRuntime). */
 typedef struct unk_D_84195200 {
     /* 0x00 */ u8 unk_00[0x8];
     /* 0x08 */ s32 unk_08;
-    /* 0x0A */ /* note: 0x0A overlaps 0x08 if s32; keep 0x08 as u16[2] or check */
     /* 0x0C */ u16 unk_0C;
     /* 0x0E */ u16 unk_0E;
     /* 0x10 */ u16 unk_10;
@@ -2772,38 +2928,6 @@ typedef struct unk_D_84195200 {
     /* 0x50 */ ColorAdjustment unk_50;
     /* 0x54 */ u8 unk_54[4];
 } unk_D_84195200; // size = 0x58
-
-/* Active side battle state record (sBattleActiveMons[side]; size = 0x58). */
-typedef struct unk_D_84195208 {
-    /* 0x00 */ u8 unk_00[0xF];
-    /* 0x0F */ u8 unk_0F;
-    /* 0x10 */ u8 unk_10;
-    /* 0x11 */ u8 unk_11;
-    /* 0x12 */ u8 unk_12;
-    /* 0x13 */ u8 unk_13[0x8];
-    /* 0x1B */ u8 unk_1B;
-    /* 0x1C */ u8 unk_1C;
-    /* 0x1D */ u8 unk_1D[0xF];
-    /* 0x2C */ u16 unk_2C;
-    /* 0x2E */ u16 unk_2E;
-    /* 0x30 */ u16 unk_30;
-    /* 0x32 */ u16 unk_32;
-    /* 0x34 */ u16 unk_34;
-    /* 0x36 */ u16 unk_36;
-    /* 0x38 */ u16 unk_38;
-    /* 0x3A */ u16 unk_3A;
-    /* 0x3C */ u16 unk_3C;
-    /* 0x3E */ u16 unk_3E;
-    /* 0x40 */ u16 unk_40;
-    /* 0x42 */ u16 unk_42;
-    /* 0x44 */ u16 unk_44;
-    /* 0x46 */ u16 unk_46;
-    /* 0x48 */ u16 unk_48;
-    /* 0x4A */ u16 unk_4A;
-    /* 0x4C */ s32 unk_4C;
-    /* 0x50 */ ColorAdjustment unk_50;
-    /* 0x54 */ u8 unk_54[4];
-} unk_D_84195208; // size = 0x58
 
 /* Widget/state struct used across fragment79_3ADCA0.c (size = 0x30). */
 typedef struct unk_3ADCA0 {

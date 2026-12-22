@@ -4,13 +4,13 @@
 
 void FourStreamTrail_Init(void) {
     f32 scale;
-    TrailStream *stream;
-    TrailSample *sample;
+    FourStreamTrail *stream;
+    FourStreamTrailNode *sample;
     s32 i;
     s32 j;
 
     scale = func_84109544() * 0.75f;
-    stream = (TrailStream *)D_84187A70;
+    stream = (FourStreamTrail *)D_84187A70;
     for (i = 0; i < 4; i++, stream++) {
         stream->active = 0;
         stream->age = 0;
@@ -36,8 +36,8 @@ void FourStreamTrail_Init(void) {
 
 void FourStreamTrail_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9,
                    f32 argA, f32 argB, f32 argC, s16 argD) {
-    TrailStream* var_v1;
-    TrailSample* var_s0;
+    FourStreamTrail* var_v1;
+    FourStreamTrailNode* var_s0;
     s32 i;
     s32 j;
     Vec3f sp64;
@@ -46,7 +46,7 @@ void FourStreamTrail_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32
     sp64.x = arg0;
     sp64.y = arg1;
     sp64.z = arg2;
-    var_v1 = (TrailStream *)D_84187A70;
+    var_v1 = (FourStreamTrail *)D_84187A70;
 
     for (i = 0; i < 4; i++, var_v1++) {
         if (var_v1->active == 0) {
@@ -98,8 +98,8 @@ void FourStreamTrail_Update(f32 arg0, f32 *arg1, f32 arg2, f32 arg3) {
     guMtxXFMF(spB0, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }
 
-void FourStreamTrail_UpdateNodeChain(TrailStream *arg0) {
-    TrailSample* var_v0 = &arg0->samples[0];
+void FourStreamTrail_UpdateNodeChain(FourStreamTrail *arg0) {
+    FourStreamTrailNode* var_v0 = &arg0->samples[0];
     s32 i;
     f32 temp_fa0;
     f32 temp_fa1;
@@ -162,7 +162,7 @@ void FourStreamTrail_UpdateNodeChain(TrailStream *arg0) {
 }
 
 s32 FourStreamTrail_IsComplete(void) {
-    TrailStream *ptr = (TrailStream *)D_84187A70;
+    FourStreamTrail *ptr = (FourStreamTrail *)D_84187A70;
     s32 i = 0;
     while (i != 4) {
         if (ptr->active == 1) {
@@ -184,8 +184,8 @@ Gfx* FourStreamTrail_Draw(Gfx* arg0) {
     s32 i;
     s32 j;
     s32 k;
-    TrailStream* var_s4;
-    TrailSample* temp_s0;
+    FourStreamTrail* var_s4;
+    FourStreamTrailNode* temp_s0;
     Mtx* temp_v0;
     Vec3f sp134;
     Vtx* var_s0;
@@ -198,7 +198,7 @@ Gfx* FourStreamTrail_Draw(Gfx* arg0) {
     gDPLoadTextureBlock_4b(arg0++, D_8418CAB4, G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_WRAP,
                            G_TX_NOMIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
 
-    var_s4 = (TrailStream *)D_84187A70;
+    var_s4 = (FourStreamTrail *)D_84187A70;
     for (i = 0; i < 4; i++, var_s4++) {
         if (var_s4->active == 1) {
             guScale(&spB0, var_s4->scale, var_s4->scale, var_s4->scale);
