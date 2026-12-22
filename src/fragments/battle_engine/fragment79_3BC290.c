@@ -305,7 +305,7 @@ void func_8414D198(void *state, u8 side) {
             func_8414CB74((s32)state, side, move);
             break;
         case 104:
-            func_8414CD18((s32)state, side, move);
+            func_8414CD18(state, side, move);
             break;
         case 32:
             if (move == REST) {
@@ -341,7 +341,7 @@ void func_8414D198(void *state, u8 side) {
             func_8414CF74((s32)state, side, move);
             break;
         case 154:
-            func_8414D008((s32)state, side, move);
+            func_8414D008(state, side, move);
             break;
         }
     }

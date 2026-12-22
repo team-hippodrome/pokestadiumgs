@@ -725,7 +725,7 @@ extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 s32 func_841580C8(void) {
     s32 var_v1;
-    f32 sp68[3];
+    Vec3f sp68;
     f32 sp64;
     f32 sp60;
     f32 sp5C;
@@ -740,10 +740,10 @@ s32 func_841580C8(void) {
     }
 
     if (*(s16 *)&D_841A4D00 < 4) {
-        BattleAnim_EffectSecondaryOwnerBonePosition((s32)(u32)sp68);
-        sp64 = sp68[0];
-        sp60 = sp68[1];
-        sp5C = sp68[2];
+        BattleAnim_EffectSecondaryOwnerBonePosition((s32)(u32)&sp68);
+        sp64 = sp68.x;
+        sp60 = sp68.y;
+        sp5C = sp68.z;
         sp58 = 1.0f;
         sp4C = (((*(s16 *)&D_841A4D00 % 3) * M_PI_F) / 3.0) + (f64)DEG_TO_RAD(30);
         sp54 = (f64)__sinf(sp4C);

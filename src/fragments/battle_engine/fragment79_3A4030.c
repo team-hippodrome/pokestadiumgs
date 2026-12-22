@@ -303,7 +303,7 @@ void BattleSnapshot_SetPrevSideAppearance(u8 arg0) {
     if (idx < 0) {
         idx = 0x1D;
     }
-    BattleSnapshot_SetSideAppearance((u8 *)&sBattleSnapshotQueue.records[idx], arg0);
+    BattleSnapshot_SetSideAppearance(&sBattleSnapshotQueue.records[idx], arg0);
 }
 /* Empty 8-byte retail stub (`jr $ra; nop`) preserved per style guide. */
 void func_841352DC_padding1(void) {}
@@ -884,7 +884,7 @@ void BattleSnapshot_SetSideStatus(void *arg0, u8 arg1, s16 arg2, u16 arg3) {
 
 /* Stages a delayed HUD status-ailment update on the current snapshot write slot. */
 void BattleSnapshot_SetCurrentSideStatus(u8 arg0, s16 arg1, u16 arg2) {
-    BattleSnapshot_SetSideStatus((u8 *)&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, arg1, arg2);
+    BattleSnapshot_SetSideStatus(&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, arg1, arg2);
 }
 
 /* Stages a delayed HUD status-ailment update on the previous snapshot write slot. */
@@ -893,7 +893,7 @@ void BattleSnapshot_SetPrevSideStatus(u8 arg0, u16 arg1, u16 arg2) {
     if (idx < 0) {
         idx = 0x1D;
     }
-    BattleSnapshot_SetSideStatus((u8 *)&sBattleSnapshotQueue.records[idx], arg0, arg1, arg2);
+    BattleSnapshot_SetSideStatus(&sBattleSnapshotQueue.records[idx], arg0, arg1, arg2);
 }
 extern u8 *sBattleSnapshotBookmarks[];
 /* Stages a delayed HUD status-ailment update on a bookmarked snapshot slot (0..3). */
@@ -1196,7 +1196,7 @@ void BattleSnapshot_ApplySideChanges(BattleSnapshot *arg0) {
         }
     }
     if (events->duration > 0) {
-        BattleAnnouncer_FlushTextBlock((u8 *) events);
+        BattleAnnouncer_FlushTextBlock(events);
     }
     arg0->duration = 0;
 }

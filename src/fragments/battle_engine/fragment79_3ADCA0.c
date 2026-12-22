@@ -1930,7 +1930,7 @@ void func_84144634(unk_3ADCA0 *state) {
     side = state->unk_01;
     pokemon = &((BattleTeam *)sBattleTeams[side])->party[state->unk_04];
     row = 0;
-    Font_PrintfAligned(state->unk_0A + D_84186D98, state->unk_0C + D_84186D9C, 1, (void *)((char *)pokemon + 0x34));
+    Font_PrintfAligned(state->unk_0A + D_84186D98, state->unk_0C + D_84186D9C, 1, (char *)pokemon + 0x34);
     for (i = 0; i != 4; i++) {
         if (state->unk_04 == sBattleTeams[side]->activePartyIndex) {
             move = sBattleActiveMons[side]->moves[i];
@@ -2194,13 +2194,13 @@ void func_84145744(unk_3ADCA0 *arg0) {
         temp_v0_2 = arg0->unk_00;
         switch (temp_v0_2) {                        /* irregular */
         case 11:
-            BattlePanel_DrawVerticalBorders((u8 *)arg0);
+            BattlePanel_DrawVerticalBorders(arg0);
             return;
         case 12:
-            BattlePanel_DrawColumnAndRowBorders((u8 *)arg0);
+            BattlePanel_DrawColumnAndRowBorders(arg0);
             return;
         case 13:
-            BattlePanel_DrawGridBorders((u8 *)arg0);
+            BattlePanel_DrawGridBorders(arg0);
             break;
         }
     }
