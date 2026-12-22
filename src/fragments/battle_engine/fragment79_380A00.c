@@ -1513,7 +1513,7 @@ void BattleAnim_Dispatch_051(ActivePokemon *arg0) {
         D_841911E0->unk_98 = 0;
         func_84111348(arg0, 0);
     }
-    func_84112218(arg0, 0xFB, *(u16 *)(((s32) arg0->displayObject.unk_040.unk_04) + 0xA) - 0xF);
+    func_84112218(arg0, 0xFB, (u16) arg0->displayObject.unk_040.unk_04->unk_0A - 0xF);
     Announcer_HandleMoveEvent(func_8411E1F8(arg0) & 0xFF, 0x5B, arg0->displayObject.modelId, 4);
     arg0->unk_5C8[D_841911F4] = D_84183D50;
 }
