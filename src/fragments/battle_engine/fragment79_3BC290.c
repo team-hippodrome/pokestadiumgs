@@ -39,7 +39,7 @@ void BattleEffects_PlanCalculatedRecovery(void *state, u8 side, u8 move) {
 
 void func_8414CB10(void *arg0, u8 arg1, u8 arg2) {
     unk_func_8414CB10 info; //! bug: never filled in before info.mon is read
-    u8 *mon;
+    unk_func_84154C10 *mon;
     u8 *selected;
 
     if (sBattleTeams[arg1]->unk_009 == 1) {
@@ -47,8 +47,8 @@ void func_8414CB10(void *arg0, u8 arg1, u8 arg2) {
     }
     mon = info.mon;
     selected = (u8 *)((u32)arg0 + arg1 * 2 + 4);
-    *(u16 *)(selected + 0x1A) = ((unk_D_84195200 *)mon)->unk_28;
-    *(u16 *)(selected + 0x1E) = ((unk_D_84195200 *)mon)->unk_28;
+    *(u16 *)(selected + 0x1A) = mon->hp;
+    *(u16 *)(selected + 0x1E) = mon->hp;
 }
 void func_8414CB74(u8 *arg0, u8 arg1, u8 arg2) {
     s32 hp;
@@ -107,17 +107,17 @@ void func_8414CD18(void *state, u8 side, u8 move) {
 }
 
 void func_8414CDB8(u8 *arg0, u8 arg1, u8 arg2) {
-    u8 *value;
+    unk_func_84154C10 *value;
     value = func_84154B64(arg1);
     *(u16 *)(arg0 + arg1 * 2 + 0x16) =
-        func_84148560(((unk_D_84195200 *)value)->unk_28, ((unk_D_84195200 *)value)->unk_2A, arg2);
+        func_84148560(value->hp, value->maxHp, arg2);
 }
 
 void BattleEffects_PlanSharedHP(void *state, u8 side) {
     s32 own_hp;
     s32 other_hp;
-    const u8 *opponent;
-    const u8 *mon;
+    unk_func_84154C10 *opponent;
+    unk_func_84154C10 *mon;
     Frag79Eval *view;
     s32 average;
     s32 target;
@@ -127,19 +127,19 @@ void BattleEffects_PlanSharedHP(void *state, u8 side) {
     mon = func_84154B64(side);
     opponent = func_84154B64((u8)(1 - side));
     view = (Frag79Eval *)((u8 *)state + 4);
-    own_hp = ((unk_D_84195200 *)mon)->unk_28;
-    other_hp = ((unk_D_84195200 *)opponent)->unk_28;
+    own_hp = mon->hp;
+    other_hp = opponent->hp;
     average = (own_hp + other_hp) >> 1;
-    if (average < ((unk_D_84195200 *)mon)->unk_2A) {
+    if (average < mon->maxHp) {
         target = average;
     } else {
-        target = ((unk_D_84195200 *)mon)->unk_2A;
+        target = mon->maxHp;
     }
     own_delta = target - own_hp;
-    if (average < ((unk_D_84195200 *)opponent)->unk_2A) {
+    if (average < opponent->maxHp) {
         target = average;
     } else {
-        target = ((unk_D_84195200 *)opponent)->unk_2A;
+        target = opponent->maxHp;
     }
     other_delta = target - other_hp;
     if (own_delta > 0) {
@@ -156,34 +156,34 @@ void BattleEffects_PlanSharedHP(void *state, u8 side) {
 
 void func_8414CEE0(s32 arg0, u8 arg1, u8 arg2) {
     u8 rec[0x20];
-    u8 *value;
+    Frag79Eval *value;
 
     func_84149D54(rec, arg1, arg2);
     func_84149D0C(rec);
-    value = (u8 *)(u32)arg0 + arg1 * 2 + 4;
+    value = (Frag79Eval *)((u8 *)(u32)arg0 + arg1 * 2 + 4);
     if (*(u16 *)(*(u8 **)(rec + 0x14) + 0x42) > 0) {
-        ((unk_D_84195200 *)value)->unk_16 = *(s32 *)(rec + 0xC);
+        value->unk16[0] = *(s32 *)(rec + 0xC);
     } else {
-        *(u16 *)(value + 0xA) = *(s32 *)(rec + 0xC);
+        value->unk0A[0] = *(s32 *)(rec + 0xC);
     }
-    ((unk_D_84195200 *)value)->unk_1E = *(s32 *)(rec + 0xC) >> 3;
+    value->unk1E[0] = *(s32 *)(rec + 0xC) >> 3;
 }
 
 void func_8414CF74(s32 arg0, u8 arg1, u8 arg2) {
     u8 rec[0x20];
-    u8 *value;
+    Frag79Eval *value;
 
     func_84149D54(rec, arg1, arg2);
     func_84149D0C(rec);
-    value = (u8 *)(u32)arg0 + arg1 * 2 + 4;
+    value = (Frag79Eval *)((u8 *)(u32)arg0 + arg1 * 2 + 4);
     if (*(u16 *)(*(u8 **)(rec + 0x14) + 0x42) > 0) {
-        ((unk_D_84195200 *)value)->unk_16 = *(s32 *)(rec + 0xC);
+        value->unk16[0] = *(s32 *)(rec + 0xC);
     } else {
-        *(u16 *)(value + 0xA) = *(s32 *)(rec + 0xC);
+        value->unk0A[0] = *(s32 *)(rec + 0xC);
     }
-    ((unk_D_84195200 *)value)->unk_1A = *(s32 *)(rec + 0xC) >> 2;
+    value->unk1A[0] = *(s32 *)(rec + 0xC) >> 2;
 }
-extern void func_84154FC4(void *, u8, u8);
+extern void func_84154FC4(unk_func_84154C10 *, u8, u8);
 
 void func_8414D008(void *state, u8 side, u8 move) {
     s32 hp;
@@ -348,42 +348,42 @@ void func_8414D198(void *state, u8 side) {
 /* mkdraft:func_8414D198 end */
 
 void BattleEffects_PlanResidualDamage(void *state, u8 side) {
-    const u8 *opponent;
-    const u8 *mon;
+    unk_func_84154C10 *opponent;
+    unk_func_84154C10 *mon;
     s32 status;
     Frag79Eval *view;
 
     mon = func_84154B64(side);
     opponent = func_84154B64((u8)(1 - side));
     view = (Frag79Eval *)((u8 *)state + 4);
-    status = ((unk_D_84195200 *)mon)->unk_26;
+    status = mon->statusCondition;
     if (status & 8) {
-        if (mon[0x19] & 1) {
-            view->unk22[side] += (((unk_D_84195200 *)mon)->unk_2A >> 4) * (mon[0x1C] + 1);
+        if (mon->unk_19 & 1) {
+            view->unk22[side] += (mon->maxHp >> 4) * (mon->unk_1C + 1);
         } else {
-            view->unk22[side] += ((unk_D_84195200 *)mon)->unk_2A >> 3;
+            view->unk22[side] += mon->maxHp >> 3;
         }
     } else if (status & 0x10) {
-        view->unk22[side] += ((unk_D_84195200 *)mon)->unk_2A >> 3;
+        view->unk22[side] += mon->maxHp >> 3;
     }
-    if (mon[0x18] & 0x80) {
-        view->unk22[side] += ((unk_D_84195200 *)mon)->unk_2A >> 3;
+    if (mon->unk_18 & 0x80) {
+        view->unk22[side] += mon->maxHp >> 3;
     }
-    if (opponent[0x18] & 0x80) {
-        view->unk26[side] += ((unk_D_84195200 *)opponent)->unk_2A >> 3;
+    if (opponent->unk_18 & 0x80) {
+        view->unk26[side] += opponent->maxHp >> 3;
     }
-    if (mon[0x15] & 1) {
-        view->unk22[side] += ((unk_D_84195200 *)mon)->unk_2A >> 2;
+    if (mon->unk_15 & 1) {
+        view->unk22[side] += mon->maxHp >> 2;
     }
-    if (mon[0x15] & 2) {
-        view->unk22[side] += ((unk_D_84195200 *)mon)->unk_2A >> 2;
+    if (mon->unk_15 & 2) {
+        view->unk22[side] += mon->maxHp >> 2;
     }
-    if ((mon[0x15] & 0x10) && mon[0x1F] == 1) {
-        view->unk22[side] = ((unk_D_84195200 *)mon)->unk_28;
+    if ((mon->unk_15 & 0x10) && mon->unk_1F == 1) {
+        view->unk22[side] = mon->hp;
     }
 }
 void func_8414D51C(s32 arg0, u8 arg1) {
-    u8 *value;
+    unk_func_84154C10 *value;
     u8 move;
 
     value = func_84154B64(arg1);
@@ -392,23 +392,23 @@ void func_8414D51C(s32 arg0, u8 arg1) {
     case 0x27:
     case 0x4B:
     case 0x97:
-        if (value[0x17] & 0x10) {
-            value[0x17] &= ~0x10;
+        if (value->unk_17 & 0x10) {
+            value->unk_17 &= ~0x10;
         } else {
-            value[0x17] |= 0x10;
+            value->unk_17 |= 0x10;
         }
         break;
     case 0x9B:
-        if (value[0x17] & 0x10) {
-            value[0x17] &= ~0x70;
+        if (value->unk_17 & 0x10) {
+            value->unk_17 &= ~0x70;
         } else {
-            value[0x17] |= 0x10;
+            value->unk_17 |= 0x10;
             switch (move) {
             case FLY:
-                value[0x17] |= 0x40;
+                value->unk_17 |= 0x40;
                 break;
             case DIG:
-                value[0x17] |= 0x20;
+                value->unk_17 |= 0x20;
                 break;
             }
         }
@@ -417,24 +417,24 @@ void func_8414D51C(s32 arg0, u8 arg1) {
 }
 
 void func_8414D610(s32 arg0, u8 arg1) {
-    u8 *value;
+    unk_func_84154C10 *value;
     s32 diff;
 
     value = func_84154B64(arg1);
-    diff = ((unk_D_84195200 *)value)->unk_28 - *(u16 *)((u8 *)(u32)arg0 + arg1 * 2 + 0x26);
+    diff = value->hp - *(u16 *)((u8 *)(u32)arg0 + arg1 * 2 + 0x26);
     if (diff < 0) {
-        ((unk_D_84195200 *)value)->unk_28 = 0;
-    } else if (diff > ((unk_D_84195200 *)value)->unk_2A) {
-        ((unk_D_84195200 *)value)->unk_28 = ((unk_D_84195200 *)value)->unk_2A;
+        value->hp = 0;
+    } else if (diff > value->maxHp) {
+        value->hp = value->maxHp;
     } else {
-        ((unk_D_84195200 *)value)->unk_28 = diff;
+        value->hp = diff;
     }
 }
 s32 func_84156618(u8 arg0, u8 arg1, u8 arg2);
-u8 *func_84154B30(u8 arg0);
+unk_D_8419E780 *func_84154B30(u8 arg0);
 u8 Move_GetEffect(u8 arg0);
 s32 func_84156618(u8 arg0, u8 arg1, u8 arg2);
-u8 *func_84154B30(u8 arg0);
+unk_D_8419E780 *func_84154B30(u8 arg0);
 u8 Move_GetEffect(u8 arg0);
 // Same layout as fragment79_3B9B80.c's Frag79Eval (entry + 4); [2] arrays are
 // indexed by side.
@@ -444,7 +444,7 @@ s32 func_8414D680(u8 arg0, u8 arg1) {
     u8 temp_v0;
 
     sp1C = 0;
-    if (func_84156618(arg0, *(u8 *)((u8 *)(func_84154B30(arg0)) + (1)), 0x10U) != 0) {
+    if (func_84156618(arg0, func_84154B30(arg0)->unk_01, 0x10U) != 0) {
         temp_v0 = Move_GetEffect(arg1);
         switch (temp_v0) { /* irregular */
         case 0x27:
@@ -464,15 +464,15 @@ s32 func_8414D680(u8 arg0, u8 arg1) {
 void func_8414D720(Frag79Entry *arg0, u8 arg1) {
     u8 other;
     u8 value;
-    u8 *mon;
-    u8 *opponent;
+    unk_func_84154C10 *mon;
+    unk_func_84154C10 *opponent;
     Frag79Eval *view;
 
     other = 1 - arg1;
     mon = func_84154B64(arg1);
     opponent = func_84154B64(other);
     view = &arg0->eval;
-    if (view->unk0A[arg1] >= ((unk_D_84195200 *)opponent)->unk_28) {
+    if (view->unk0A[arg1] >= opponent->hp) {
         if (view->unk01 == arg1) {
             if (arg1 != func_84154B24()) {
                 value = (255 - (view->unk04[arg1] * view->unk06[arg1]) / 255) * view->unk04[other] / 255;
@@ -480,11 +480,11 @@ void func_8414D720(Frag79Entry *arg0, u8 arg1) {
                     value++;
                 view->unk04[other] = value;
             }
-            if ((opponent[25] & 0x40) || func_8414D680(other, view->moves[arg1])) {
-                view->unk1A[arg1] = ((unk_D_84195200 *)mon)->unk_28;
+            if ((opponent->unk_19 & 0x40) || func_8414D680(other, view->moves[arg1])) {
+                view->unk1A[arg1] = mon->hp;
             }
-        } else if (func_84156618(other, func_84154B30(other)[1], 16)) {
-            view->unk1A[arg1] = ((unk_D_84195200 *)mon)->unk_28;
+        } else if (func_84156618(other, func_84154B30(other)->unk_01, 16)) {
+            view->unk1A[arg1] = mon->hp;
         }
     }
 }
@@ -495,7 +495,7 @@ extern void func_84153E28(void *, u8);
 void BattleEffects_CopyOpposingMove(void *state) {
     u8 side;
     u8 other;
-    const u8 *mon;
+    unk_func_84154C10 *mon;
     Frag79Eval *view;
 
     side = func_84154B24();
@@ -504,7 +504,7 @@ void BattleEffects_CopyOpposingMove(void *state) {
     view = (Frag79Eval *)((u8 *)state + 4);
 
     if (view->unk01 == side) {
-        view->moves[side] = mon[0x24];
+        view->moves[side] = mon->unk_24;
     } else {
         view->moves[side] = view->moves[other];
     }
@@ -538,7 +538,7 @@ void func_8414D9B8(void *state) {
 void func_8414DA70(void *state) {
     u8 side;
     u8 other;
-    const u8 *mon;
+    unk_func_84154C10 *mon;
     Frag79Eval *view;
 
     side = func_84154B24();
@@ -550,8 +550,8 @@ void func_8414DA70(void *state) {
         Move_GetEffect(*((u8 *)state + other + 6));
     } while (0);
     view->unk1A[side] += view->unk0A[other];
-    if (((unk_D_84195200 *)mon)->unk_28 < view->unk1A[side]) {
-        view->unk1A[side] = ((unk_D_84195200 *)mon)->unk_28;
+    if (mon->hp < view->unk1A[side]) {
+        view->unk1A[side] = mon->hp;
     }
 }
 
@@ -581,8 +581,8 @@ void BattleEffects_AddMoveTypeResponse(Frag79Eval *view, u8 side) {
 }
 void func_8414DC58(s32 arg0, u8 arg1) {
     u8 other;
-    u8 *mon;
-    u8 *opponent;
+    unk_func_84154C10 *mon;
+    unk_func_84154C10 *opponent;
     Frag79Eval *view;
 
     other = (1 - arg1) & 0xFF;
@@ -590,18 +590,18 @@ void func_8414DC58(s32 arg0, u8 arg1) {
     opponent = func_84154B64(other);
     view = (Frag79Eval *)((u8 *)((u32)(arg0 & 0xFFFFFFFFu)) + 4);
 
-    if (*(u16 *)(mon + 0x28) >= *(u16 *)(((u8 *)((u32)arg0) + (other * 2)) + 0xE)) {
+    if (mon->hp >= *(u16 *)(((u8 *)((u32)arg0) + (other * 2)) + 0xE)) {
         switch (Move_GetEffect(view->moves[other])) {
         case 0x27:
         case 0x4B:
         case 0x91:
         case 0x97:
-            if ((arg1 != func_84154B24()) || (opponent[0x17] & 0x10)) {
+            if ((arg1 != func_84154B24()) || (opponent->unk_17 & 0x10)) {
                 BattleEffects_AddMoveTypeResponse(view, arg1);
             }
             break;
         case 0x50:
-            if (!(opponent[0x18] & 0x20)) {
+            if (!(opponent->unk_18 & 0x20)) {
                 BattleEffects_AddMoveTypeResponse(view, arg1);
             }
             break;
@@ -621,7 +621,7 @@ void func_8414DD94(void *state) {
     u8 side;
     u8 other;
     s32 result;
-    const u8 *mon;
+    unk_func_84154C10 *mon;
     Frag79Eval *view;
 
     side = func_84154B24();
@@ -656,7 +656,7 @@ void func_8414DD94(void *state) {
             }
             break;
         case 0x9B:
-            if (mon[0x17] & 0x10) {
+            if (mon->unk_17 & 0x10) {
                 view->unk0A[other] = (u32)((f64)view->unk0A[other] * 0.5);
             }
             break;
@@ -678,7 +678,7 @@ void func_8414DD94(void *state) {
             }
             break;
         case 0x9B:
-            if (!(mon[0x17] & 0x10)) {
+            if (!(mon->unk_17 & 0x10)) {
                 view->unk0A[other] = (u32)((f64)view->unk0A[other] * 0.5);
             }
             break;
@@ -689,8 +689,8 @@ void func_8414DD94(void *state) {
 void BattleEffects_SetOpposingAmountFromHP(void *state) {
     u8 side;
     u8 other;
-    const u8 *mon;
-    const u8 *opponent;
+    unk_func_84154C10 *mon;
+    unk_func_84154C10 *opponent;
     Frag79Eval *view;
 
     side = func_84154B24();
@@ -700,8 +700,8 @@ void BattleEffects_SetOpposingAmountFromHP(void *state) {
     view = (Frag79Eval *)((u8 *)state + 4);
 
     if (view->unk01 == side) {
-        if (((unk_D_84195200 *)mon)->unk_28 < view->unk0A[other]) {
-            view->unk1A[other] = ((unk_D_84195200 *)opponent)->unk_28;
+        if (mon->hp < view->unk0A[other]) {
+            view->unk1A[other] = opponent->hp;
         }
     }
 }
@@ -711,8 +711,8 @@ extern s32 func_800630C0(u8);
 void func_8414E2A8(u8 *arg0, u8 arg1, s32 arg2) {
     u8 other_index;
     u32 record_index;
-    u32 base;
-    u8 *opponent;
+    Frag79Eval *base;
+    unk_func_84154C10 *opponent;
 
     other_index = 1 - arg1;
     record_index = arg1;
@@ -720,42 +720,42 @@ void func_8414E2A8(u8 *arg0, u8 arg1, s32 arg2) {
     opponent = func_84154B64(other_index);
     base = (u32)arg0 + 4;
     if ((u32)other_index == arg0[5]) {
-        if (((unk_D_84195200 *)opponent)->unk_28 < ((u16 *)(arg0 + 0xE))[record_index]) {
+        if (opponent->hp < ((u16 *)(arg0 + 0xE))[record_index]) {
             return;
         }
     }
-    if (opponent[0x19] & 0x10) {
+    if (opponent->unk_19 & 0x10) {
         return;
     }
-    if (func_800630C0(*(u8 *)((u8 *)base + record_index + 2))) {
+    if (func_800630C0(base->moves[record_index])) {
         if (func_84149424() < 0x80 || arg2 != 0 || (arg0[1] & 2)) {
-            if (func_84156618(other_index, func_84154B30(other_index)[1], 4)) {
-                if (*(u8 *)((u8 *)base + other_index + 6) * *(u16 *)((u8 *)base + other_index * 2 + 0xA) <
-                    *(u8 *)((u8 *)base + record_index + 6) * *(u16 *)((u8 *)base + record_index * 2 + 0xA)) {
-                    ((u8 *)base)[1] = record_index;
-                    *(u8 *)((u8 *)base + other_index + 2) = 0x44;
-                    *(u8 *)((u8 *)base + other_index + 8) = 0;
+            if (func_84156618(other_index, func_84154B30(other_index)->unk_01, 4)) {
+                if (base->unk06[other_index] * base->unk0A[other_index] <
+                    base->unk06[record_index] * base->unk0A[record_index]) {
+                    base->unk01 = record_index;
+                    base->moves[other_index] = 0x44;
+                    base->unk08[other_index] = 0;
                 }
             }
-        } else if (*(u8 *)((u8 *)base + other_index + 2) == 0x44) {
-            ((u8 *)base)[1] = record_index;
-            *(u8 *)((u8 *)base + other_index + 2) = 0xF3;
-            *(u8 *)((u8 *)base + other_index + 8) = 0;
+        } else if (base->moves[other_index] == 0x44) {
+            base->unk01 = record_index;
+            base->moves[other_index] = 0xF3;
+            base->unk08[other_index] = 0;
         }
     } else {
         if (func_84149424() >= 0x80 || arg2 != 0 || (arg0[1] & 2)) {
-            if (func_84156618(other_index, func_84154B30(other_index)[1], 8)) {
-                if (*(u8 *)((u8 *)base + other_index + 6) * *(u16 *)((u8 *)base + other_index * 2 + 0xA) <
-                    *(u8 *)((u8 *)base + record_index + 6) * *(u16 *)((u8 *)base + record_index * 2 + 0xA)) {
-                    ((u8 *)base)[1] = record_index;
-                    *(u8 *)((u8 *)base + other_index + 2) = 0xF3;
-                    *(u8 *)((u8 *)base + other_index + 8) = 0;
+            if (func_84156618(other_index, func_84154B30(other_index)->unk_01, 8)) {
+                if (base->unk06[other_index] * base->unk0A[other_index] <
+                    base->unk06[record_index] * base->unk0A[record_index]) {
+                    base->unk01 = record_index;
+                    base->moves[other_index] = 0xF3;
+                    base->unk08[other_index] = 0;
                 }
             }
-        } else if (*(u8 *)((u8 *)base + other_index + 2) == 0xF3) {
-            ((u8 *)base)[1] = record_index;
-            *(u8 *)((u8 *)base + other_index + 2) = 0x44;
-            *(u8 *)((u8 *)base + other_index + 8) = 0;
+        } else if (base->moves[other_index] == 0xF3) {
+            base->unk01 = record_index;
+            base->moves[other_index] = 0x44;
+            base->unk08[other_index] = 0;
         }
     }
 }
@@ -780,7 +780,7 @@ void BattleEffects_ClearInsufficientAmount(void *state) {
 void BattleEffects_DoubleConditionalScale(void *state) {
     u8 side;
     u8 other;
-    const u8 *mon;
+    unk_func_84154C10 *mon;
     Frag79Eval *view;
 
     side = func_84154B24();
@@ -790,7 +790,7 @@ void BattleEffects_DoubleConditionalScale(void *state) {
     view = (Frag79Eval *)((u8 *)state + 4);
 
     if (view->unk01 == side) {
-        if (view->unk12[side] + ((unk_D_84195200 *)mon)->unk_28 < ((unk_D_84195200 *)mon)->unk_2A &&
+        if (view->unk12[side] + mon->hp < mon->maxHp &&
             view->unk0A[other] < view->unk12[side]) {
             view->unk34[side] *= 2;
         }
@@ -803,8 +803,8 @@ void func_8414E658(s32 arg0) {
     };
     u8 current;
     u8 other;
-    u8 *value;
-    u8 *opponent;
+    unk_func_84154C10 *value;
+    unk_func_84154C10 *opponent;
     struct LocalState *state;
     current = func_84154B24();
     other = 1 - current;
@@ -812,12 +812,12 @@ void func_8414E658(s32 arg0) {
     opponent = func_84154B64(other);
     state = (struct LocalState *)((((((u32)arg0 & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) + 4);
     if (current == *((u8 *)((u32)arg0) + 5)) {
-        if (state->amount[other] < *(u16 *)(value + 0x28)) {
+        if (state->amount[other] < value->hp) {
             if (func_841556C4(opponent, 0x6F) == 0) {
                 state->amount[current] *= 3;
             }
         }
-    } else if ((state->amount[other] * 2) < *(u16 *)(value + 0x28)) {
+    } else if ((state->amount[other] * 2) < value->hp) {
         if (func_841556C4(opponent, 0x6F) == 0) {
             state->amount[current] *= 3;
         }
@@ -828,7 +828,7 @@ void func_8414E760(s32 arg0) {
     u8 side;
     u8 other;
     u8 pad[4];
-    u8 *rec;
+    unk_func_84154C10 *rec;
     side = func_84154B24();
     other = 1 - side;
     func_84154B64(side);
@@ -840,7 +840,7 @@ void func_8414E760(s32 arg0) {
 void BattleEffects_DoubleScaleForIncomingAmount(void *state) {
     u8 side;
     u8 other;
-    const u8 *mon;
+    unk_func_84154C10 *mon;
     Frag79Eval *view;
 
     side = func_84154B24();
@@ -849,8 +849,8 @@ void BattleEffects_DoubleScaleForIncomingAmount(void *state) {
     func_84154B64(other);
     view = (Frag79Eval *)((u8 *)state + 4);
 
-    if (((unk_D_84195200 *)mon)->unk_28 < view->unk0A[other] ||
-        (view->unk01 == other && ((unk_D_84195200 *)mon)->unk_28 < view->unk0A[other] * 2)) {
+    if (mon->hp < view->unk0A[other] ||
+        (view->unk01 == other && mon->hp < view->unk0A[other] * 2)) {
         view->unk34[side] *= 2;
     }
 }
@@ -930,7 +930,7 @@ void func_8414EA4C(s32 arg0) {
     u8 side;
     u8 other;
     u8 *entry;
-    u8 *mon;
+    unk_func_84154C10 *mon;
     Frag79Eval *view;
 
     side = func_84154B24();
@@ -947,7 +947,7 @@ void func_8414EA4C(s32 arg0) {
         case EARTHQUAKE:
         case FISSURE:
         case MAGNITUDE:
-            if (*(u8 *)(mon + 0x17) & 0x40) {
+            if (mon->unk_17 & 0x40) {
                 view->unk0A[side] = 0;
             }
             break;
@@ -955,19 +955,19 @@ void func_8414EA4C(s32 arg0) {
         case WHIRLWIND:
         case THUNDER:
         case TWISTER:
-            if (*(u8 *)(mon + 0x17) & 0x20) {
+            if (mon->unk_17 & 0x20) {
                 view->unk0A[side] = 0;
             }
             break;
         default:
-            if (*(u8 *)(mon + 0x17) & 0x10) {
+            if (mon->unk_17 & 0x10) {
                 view->unk0A[side] = 0;
             }
             break;
         }
     } else {
         Move_GetEffect(entry[2]);
-        if (!(*(u8 *)(mon + 0x17) & 0x10)) {
+        if (!(mon->unk_17 & 0x10)) {
             view->unk0A[other] = 0;
         }
     }
@@ -1014,7 +1014,7 @@ void func_8414EC18(s32 arg0) {
 void BattleEffects_HalveAmountsForStatus(void *state) {
     u8 side;
     u8 other;
-    const u8 *opponent;
+    unk_func_84154C10 *opponent;
     Frag79Eval *view;
 
     side = func_84154B24();
@@ -1022,7 +1022,7 @@ void BattleEffects_HalveAmountsForStatus(void *state) {
     func_84154B64(side);
     opponent = func_84154B64(other);
     view = (Frag79Eval *)((u8 *)state + 4);
-    if (((unk_D_84195200 *)opponent)->unk_26 & 0x27) {
+    if (opponent->statusCondition & 0x27) {
         view->unk0A[side] >>= 1;
         view->unk16[side] >>= 1;
     }

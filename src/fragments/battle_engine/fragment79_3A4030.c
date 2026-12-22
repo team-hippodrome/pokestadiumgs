@@ -852,14 +852,14 @@ void BattleSnapshot_SetBookmarkedTextMeta(u8 arg0, u8 arg1, s16 arg2) {
 }
 extern f32 func_8000B770(f32);
 /* Stages an HP drain/heal, HUD shake, switch-in swap, recall hide, or attacker highlight change on a snapshot. */
-void BattleSnapshot_SetSideChange(void *arg0, u8 arg1, s16 arg2, s16 arg3, u8 arg4) {
+void BattleSnapshot_SetSideChange(struct BattleSnapshotChangeView *arg0, u8 arg1, s16 arg2, s16 arg3, u8 arg4) {
     struct BattleSnapshotChangeArg *change;
-    ((struct BattleSnapshotChangeView *)arg0)->changes[arg1].kindValue = arg2;
-    ((struct BattleSnapshotChangeView *)arg0)->changes[arg1].kind = (u8)arg4;
-    change = &((struct BattleSnapshotChangeView *)arg0)->changes[arg1];
+    arg0->changes[arg1].kindValue = arg2;
+    arg0->changes[arg1].kind = (u8)arg4;
+    change = &arg0->changes[arg1];
     switch (arg4) {
     case 0:
-        ((struct BattleSnapshotChangeView *)arg0)->changes[arg1].timer = 0;
+        arg0->changes[arg1].timer = 0;
         break;
 
     case 1:
@@ -895,17 +895,17 @@ void BattleSnapshot_SetSideChange(void *arg0, u8 arg1, s16 arg2, s16 arg3, u8 ar
     case 5:
 
     case 6:
-        ((struct BattleSnapshotChangeView *)arg0)->changes[arg1].timer = 1;
+        arg0->changes[arg1].timer = 1;
         break;
     }
 }
 
-extern void BattleSnapshot_SetSideChange(void *, u8, s16, s16, u8);
+extern void BattleSnapshot_SetSideChange(struct BattleSnapshotChangeView *, u8, s16, s16, u8);
 /* Stages a side HP/HUD change event on the current snapshot write slot. */
 void BattleSnapshot_SetCurrentSideChange(u8 arg0, s16 arg1, s16 arg2, u8 arg3) {
     BattleSnapshot_SetSideChange(&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, arg1, arg2, arg3);
 }
-extern void BattleSnapshot_SetSideChange(void *, u8, s16, s16, u8);
+extern void BattleSnapshot_SetSideChange(struct BattleSnapshotChangeView *, u8, s16, s16, u8);
 /* Stages a side HP/HUD change event on the previous snapshot write slot. */
 void BattleSnapshot_SetPrevSideChange(u8 arg0, s16 arg1, s16 arg2, u8 arg3) {
     s32 var_v0;
@@ -1001,7 +1001,7 @@ void BattleSnapshot_AdvanceSideChanges(void) {
     BattleSideSelectionState *effects;
     u8 i;
     u16 duration = sActiveSnapshotDuration;
-    BattleTeam *party;
+    struct BattleSnapshotParty *party;
     f32 step;
     s32 divisor;
     u16 remaining;
@@ -1034,7 +1034,7 @@ void BattleSnapshot_AdvanceSideChanges(void) {
         case 4:
             if (BattleSnapshot_StepDelayTimer(duration, &snapshot->changes[i].start, &snapshot->changes[i].timer)) {
                 party = (u8 *)sBattleTeams[i];
-                sBattleActivePartyMons[i] = (u8 *)&((struct BattleSnapshotParty *)party)->members[(u16)snapshot->changes[i].delta];
+                sBattleActivePartyMons[i] = (u8 *)&party->members[(u16)snapshot->changes[i].delta];
                 ((BattleSnapshotDisplayState *)sSideDisplayStates)[i].name = snapshot->changes[i].name;
                 ((BattleSnapshotDisplayState *)sSideDisplayStates)[i].displayedHp = (f32)snapshot->changes[i].value;
                 ((BattleSnapshotDisplayState *)sSideDisplayStates)[i].maxHp = snapshot->changes[i].maximum;
@@ -1042,8 +1042,8 @@ void BattleSnapshot_AdvanceSideChanges(void) {
                 ((BattleSnapshotDisplayState *)sSideDisplayStates)[i].dvs = snapshot->changes[i].dvs;
                 ((BattleSnapshotDisplayState *)sSideDisplayStates)[i].species = snapshot->changes[i].species;
                 ((BattleSnapshotDisplayState *)sSideDisplayStates)[i].level = snapshot->changes[i].level;
-                if (party->trainerType == 2) {
-                    if ((u16)snapshot->changes[i].delta < party->partnerSplitIndex)
+                if (party->prefix[2] == 2) {
+                    if ((u16)snapshot->changes[i].delta < party->prefix[3])
                         sSideSelectionStates[i].activeTrainer = 0;
                     else
                         sSideSelectionStates[i].activeTrainer = 1;
@@ -1266,14 +1266,14 @@ void BattleSnapshot_ApplySideChanges(u8 *arg0) {
 
 /* Drains the entire snapshot ring buffer instantaneously via BattleSnapshot_ApplySideChanges. */
 void BattleSnapshot_FlushAllImmediate(void) {
-    u8 *destination = sActiveSnapshot;
+    BattleSnapshotCopy *destination = sActiveSnapshot;
     while (sBattleSnapshotQueue.readIndex != sBattleSnapshotQueue.writeIndex) {
         BattleSnapshot_ApplySideChanges(destination);
         sBattleSnapshotQueue.readIndex++;
         if (sBattleSnapshotQueue.readIndex >= 0x1E) {
             sBattleSnapshotQueue.readIndex = 0;
         }
-        *(BattleSnapshotCopy *)destination = *(BattleSnapshotCopy *)&sBattleSnapshotQueue.records[sBattleSnapshotQueue.readIndex];
+        *destination = *(BattleSnapshotCopy *)&sBattleSnapshotQueue.records[sBattleSnapshotQueue.readIndex];
     }
     BattleSnapshot_ApplySideChanges(destination);
 }
@@ -3093,7 +3093,7 @@ void BattleParty_InitializeFallbackTeam(u8 arg0) {
             sBattleActivePartyMons[arg0]->pp[j] = Move_GetBasePp(sBattleActivePartyMons[arg0]->moves[j]);
         }
         sBattleActivePartyMons[arg0]->level = 100;
-        ((unk_D_84195200 *)sBattleActivePartyMons[arg0])->unk_08 = Pokemon_ExpForLevel(sBattleActivePartyMons[arg0]->species, sBattleActivePartyMons[arg0]->level);
+        sBattleActivePartyMons[arg0]->experience = Pokemon_ExpForLevel(sBattleActivePartyMons[arg0]->species, sBattleActivePartyMons[arg0]->level);
         sBattleActivePartyMons[arg0]->hpStatExp = 0xFFFF;
         sBattleActivePartyMons[arg0]->attackStatExp = 0xFFFF;
         sBattleActivePartyMons[arg0]->defenseStatExp = 0xFFFF;

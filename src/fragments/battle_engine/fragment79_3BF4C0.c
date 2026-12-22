@@ -8,8 +8,8 @@ extern void *func_84156590(u8);
 extern s32 func_84156618(u8, u8, s32);
 void func_8414FC30(u8 *plan, u8 side) {
     u8 *slot;
-    u8 *own;
-    u8 *other;
+    unk_func_84154C10 *own;
+    unk_func_84154C10 *other;
     u8 move;
     u8 a1;
     u8 a3;
@@ -22,27 +22,27 @@ void func_8414FC30(u8 *plan, u8 side) {
     slot += side;
     slot += 4;
     move = slot[2];
-    if (*(u16 *)(own + 0x28) == 0) {
+    if (own->hp == 0) {
         slot[4] = 1;
         return;
     }
-    if (*(u16 *)(other + 0x28) == 0) {
+    if (other->hp == 0) {
         return;
     }
-    if (own[0x18] & 0x20) {
+    if (own->unk_18 & 0x20) {
         return;
     }
-    if (own[0x17] & 8) {
+    if (own->unk_17 & 8) {
         return;
     }
     slot[4] = 0xFF;
-    a1 = *(u16 *)(own + 0x26);
+    a1 = own->statusCondition;
     if (a1 & 0x20) {
         if (move != FLAME_WHEEL && move != SACRED_FIRE) {
             slot[4] = 0x19;
         }
-    } else if (*(u16 *)(own + 0x26) & 7) {
-        a1 = func_84154B30(side)[1];
+    } else if (own->statusCondition & 7) {
+        a1 = func_84154B30(side)->unk_01;
         a3 = ((u8 *)func_84156590(side))[0xD];
         if (func_84156618(side, a1, 0x20) != 0) {
             if (a3 < 2 && move != SLEEP_TALK && move != SNORE) {
@@ -65,13 +65,13 @@ void func_8414FC30(u8 *plan, u8 side) {
             }
         }
     }
-    if (own[0x17] & 0x80) {
+    if (own->unk_17 & 0x80) {
         slot[4] = slot[4] * 0.7;
     }
-    if (own[0x15] & 0x80) {
+    if (own->unk_15 & 0x80) {
         slot[4] = slot[4] * 0.7;
     }
-    if (*(u16 *)(own + 0x26) & 0x40) {
+    if (own->statusCondition & 0x40) {
         slot[4] = slot[4] * 0.8;
     }
     switch (Move_GetEffect(move)) {
@@ -120,14 +120,14 @@ void BattlePlan_ApplyPursuitMultiplier(u8 *state, u8 side) {
 }
 
 void func_84150330(void *plan, u8 side) {
-    s32 base;
-    u8 *mon;
+    Frag79Eval *base;
+    unk_D_8419E780 *mon;
     s16 amount;
 
     mon = func_84154B30(side);
-    if ((mon[3] & 1) == 0) return;
-    if (func_84155544(mon + 8, 2) != 0) return;
+    if ((mon->unk_03 & 1) == 0) return;
+    if (func_84155544((u8 *) mon + 8, 2) != 0) return;
     base = (s32)(u32)plan + 4;
-    amount = func_84148520(*(u16 *)(mon + 0x30), *(u16 *)(mon + 0x32), 3);
-    ((u16 *)(u32)base)[(u32)side + 0x11] += amount;
+    amount = func_84148520(mon->mon.hp, mon->mon.maxHp, 3);
+    base->unk22[(u32)side] += amount;
 }

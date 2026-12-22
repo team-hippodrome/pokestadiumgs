@@ -99,7 +99,7 @@ void func_8414A4E4(u8 *arg0, u8 arg1, u8 arg2, u8 arg3) {
 
 extern u8 *func_8414A3A0(u8);
 #define rec ((A59CRec *)recp)
-void func_8414A59C(u8 *recp, u8 side) {
+void func_8414A59C(A59CRec *recp, u8 side) {
     u8 *fp;
     s32 i;
     Frag79Entry *ent;
@@ -232,7 +232,7 @@ void func_8414A59C(u8 *recp, u8 side) {
         if (ent->unk01 & 1) {
             r1 <<= 2;
         }
-        if (func_84154B64(other)[0x19] & 0x40) {
+        if (func_84154B64(other)->unk_19 & 0x40) {
             r0 >>= 2;
         }
         if ((rec->flags & 2) && !(rec->flags & 4)) {
@@ -276,7 +276,7 @@ void func_8414B574(void)
   s32 temp_v0;
   s32 var_s2;
   u8 *var_s0;
-  u8 *temp_t0;
+  TeamRecord *temp_t0;
   u8 **slot;
   temp_v0 = func_84154B24();
   if (func_8414A3C0((u8) temp_v0, 4) == 0)
@@ -293,7 +293,7 @@ void func_8414B574(void)
     if ((*var_s0) & 1)
     {
       temp_t0 = *slot;
-      if ((var_s2 / 4) == temp_t0[0xA])
+      if ((var_s2 / 4) == temp_t0->unk00[10])
       {
         if ((sBattleActiveMons[temp_v0]->pp[var_s2 % 4] & 0x3F) > 0)
         {
@@ -308,7 +308,7 @@ void func_8414B574(void)
       }
       else
       {
-        func_8414A4E4(var_s0, temp_v0, var_s2 / 4, ((TeamRecord *) temp_t0)[var_s2 / 4].unk00[(var_s2 % 4) + 0x1A]);
+        func_8414A4E4(var_s0, temp_v0, var_s2 / 4, temp_t0[var_s2 / 4].unk00[var_s2 % 4 + 26]);
         if ((func_8414A3C0(temp_v0, 2) == 0) || (func_8414C924(var_s2, 4) != 0))
         {
           func_8414EFF0(var_s0);
@@ -814,9 +814,9 @@ s32 func_8414C7D4(u8 arg0) {
 // ranks each by func_8414C7D4(arg0[6 + index]) and returns 1 when the second ranks below the first,
 // 0 when it ranks above; on a tie, returns whether the second record's unk_42 is below the first's.
 s32 func_8414C858(u8 *arg0) {
-    u8 *records = func_84154B0C();
-    u8 first_index = records[0x19A];
-    u8 second_index = records[0x19B];
+    unk_func_84154B0C *records = func_84154B0C();
+    u8 first_index = records[2].unk_00[2];
+    u8 second_index = records[2].unk_00[3];
     u8 first;
     s32 second; // FAKE: s32 and narrowed only for the second comparison; diff score 120 without it.
 
@@ -828,7 +828,7 @@ s32 func_8414C858(u8 *arg0) {
     if (first < (u8)second) {
         return 0;
     }
-    if (((unk_func_84154B0C *)records)[second_index].unk_42 < ((unk_func_84154B0C *)records)[first_index].unk_42) {
+    if (records[second_index].unk_42 < records[first_index].unk_42) {
         return 1;
     }
     return 0;
@@ -856,6 +856,6 @@ u8 *func_8414C98C(u8 *record) {
 
 void func_8414C9AC(u8 *arg0, u8 arg1) {
     arg0[0] = arg1;
-    arg0[2] = func_84154B30(0)[1];
-    arg0[3] = func_84154B30(1)[1];
+    arg0[2] = func_84154B30(0)->unk_01;
+    arg0[3] = func_84154B30(1)->unk_01;
 }

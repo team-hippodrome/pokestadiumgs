@@ -4968,7 +4968,7 @@ void Battle_InitializeActivePokemon(u8 arg0, u8 arg1) {
     out->modifiedSpecialAttack = *(u16 *)(rec + 0x30);
     out->modifiedSpecialDefense = *(u16 *)(rec + 0x32);
     out->turnStartHp = *(u16 *)(rec + 0x26);
-    ((unk_D_84195200 *)out)->unk_50 = Model_ComputeNicknameColorVariant(rec);
+    out->colorAdjustment = Model_ComputeNicknameColorVariant(rec);
     if (rec[0x24] & 0x40) out->modifiedSpeed >>= 2;
     if (rec[0x24] & 0x10) out->modifiedAttack >>= 1;
     func_841567B8(arg0, 1);
@@ -5171,7 +5171,7 @@ s32 Battle_SelectTurnOrder(void) {
 
 extern void Battle_ResolveOpponentFaint(u8);
 void func_84132300(void) {
-    if ((*(u16 *)((u8 *)(*sBattleActivePartyMons) + (0x26))) == 0) {
+    if (((*sBattleActivePartyMons)->hp) == 0) {
         Battle_ResolveOpponentFaint(1);
     }
     if ((*(u16 *)((u8 *)(sBattleActivePartyMon1) + (0x26))) == 0) {
