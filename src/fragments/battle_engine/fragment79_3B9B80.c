@@ -585,10 +585,10 @@ void func_8414C18C(void)
     {
       flag = 0;
       p->unk_00 |= 3;
-      if (((u8 *)sSideSelectionStates)[(sp48 * row_size) + 0xE] == target_state)
+      if (sSideSelectionStates[sp48].rootMenuKind == target_state)
       {
         p->unk_00 |= 4;
-        if (((u8 *)sSideSelectionStates)[(sp44 * row_size) + 0xE] == target_state)
+        if (sSideSelectionStates[sp44].rootMenuKind == target_state)
         {
           p->unk_00 |= 8;
         }
@@ -672,8 +672,8 @@ void func_8414C4AC(void) {
     s32 best_value_flag10;
     s32 best_index_flag10;
     s32 best_index;
-    u8 **record_ptr;
-    u8 *record;
+    BattleTeam **record_ptr;
+    BattleTeam *record;
     unk_D_8419D7C0 *entry;
     u8 flag;
     s32 roll;
@@ -741,12 +741,12 @@ void func_8414C4AC(void) {
         best_index = best_index_flag10;
     }
     side_offset = side * 4;
-    record_ptr = (u8 **) (((u8 *) sBattleTeams) + side_offset);
+    record_ptr = (BattleTeam **) (((u8 *) sBattleTeams) + side_offset);
     record = *record_ptr;
     party_slot = best_index / moves_per_slot;
-    if (party_slot == (*((u8 *) (((u8 *) record) + 0xA)))) {
+    if (party_slot == record->activePartyIndex) {
         if (func_8414A3C0(side, 0x400U) != 0) {
-            base_index = (*((u8 *) (((u8 *) (*record_ptr)) + 0xA))) * moves_per_slot;
+            base_index = (*record_ptr)->activePartyIndex * moves_per_slot;
             if ((D_8419D7C0[base_index].unk_00 & 1) && (func_84156774(side, 1) == 0)) {
                 best_index = base_index;
                 func_84156730(side, 1);
@@ -760,14 +760,14 @@ void func_8414C4AC(void) {
             best_index = func_8414C3BC();
         }
         move_slot = best_index % moves_per_slot;
-        func_84156800((s32) Move_GetName(*((u8 *) (((u8 *) ((*((u8 **) (((u8 *) sBattleActiveMons) + side_offset))) + move_slot)) + 5))), 0);
+        func_84156800((s32) Move_GetName((*((BattleMonRuntime **) (((u8 *) sBattleActiveMons) + side_offset)))->moves[move_slot]), 0);
         roll = Math_NextLcg();
         sSideSelectionStates[side].comStep1Cmd = (s8) ((roll & 7) | 0x20);
         sSideSelectionStates[side].comStep2Cmd = (s8) ((Math_NextLcg() & 7) | (move_slot * 0x10));
         return;
     }
-    func_84156800((s32) ((u8 *) (&((u8 (*)[0x58]) record)[party_slot][0x4C])), 0);
-    func_84156800((s32) Move_GetName(((u8 *) (&((u8 (*)[0x58]) (*record_ptr))[party_slot][(best_index % moves_per_slot) + 0x1A]))[0]), 0);
+    func_84156800((s32) record->party[party_slot].nickname, 0);
+    func_84156800((s32) Move_GetName((*record_ptr)->party[party_slot].moves[best_index % moves_per_slot]), 0);
     roll = Math_NextLcg();
     sSideSelectionStates[side].comStep1Cmd = (s8) ((roll & 7) | 0x50);
     sSideSelectionStates[side].comStep2Cmd = (s8) ((Math_NextLcg() & 7) | (party_slot * 0x10));
@@ -792,8 +792,6 @@ s32 func_8414C7D4(u8 arg0) {
             return 1;
     }
 }
-
-// 0xCC-byte records at the base returned by func_84154B0C.
 
 // Comparator over the two record indices stored at bytes 0x19A/0x19B of func_84154B0C's base:
 // ranks each by func_8414C7D4(arg0[6 + index]) and returns 1 when the second ranks below the first,
