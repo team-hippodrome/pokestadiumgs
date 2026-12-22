@@ -4,17 +4,17 @@
 #include "global.h"
 
 typedef struct unk_D_8130AEF4_entry {
-    /* 0x000 */ u8 unk_000[0x944];
+    /* 0x000 */ u8 unk_000[US_JP(0x944, 0x8E4)];
     /* 0x944 */ s8 unk_944;
 } unk_D_8130AEF4_entry;
 
 typedef struct unk_D_8130AEF4 {
-    /* 0x00000 */ u8 unk_00000[0x1A148];
+    /* 0x00000 */ u8 unk_00000[US_JP(0x1A148, 0x1A058)];
     /* 0x1A148 */ unk_D_8130AEF4_entry *unk_1A148;
 } unk_D_8130AEF4;
 
 typedef struct unk_D_8130B06C_node {
-    /* 0x0000 */ u8 unk_0000[0x4D94];
+    /* 0x0000 */ u8 unk_0000[US_JP(0x4D94, 0x4D64)];
     /* 0x4D94 */ struct unk_D_8130B06C_node *unk_4D94;
     /* 0x4D98 */ struct unk_D_8130B06C_node *unk_4D98;
     /* 0x4D9C */ u8 unk_4D9C[4];
@@ -26,7 +26,7 @@ typedef struct unk_func_8130B06C {
     /* 0xE8E8 */ unk_D_8130B06C_node *unk_E8E8;
     /* 0xE8EC */ struct unk_D_8130AEF4 *unk_E8EC;
     /* 0xE8F0 */ f32 unk_E8F0;
-    /* 0xE8F4 */ u8 unk_E8F4[0xE8FC - 0xE8F4];
+    /* 0xE8F4 */ u8 unk_E8F4[US_JP(0xE8FC, 0xE86C) - US_JP(0xE8F4, 0xE864)];
     /* 0xE8FC */ f32 unk_E8FC;
     /* 0xE900 */ f32 unk_E900;
     /* 0xE904 */ f32 unk_E904;
@@ -44,11 +44,11 @@ typedef struct { u8 bytes[8]; } B220J4Bytes;
 
 typedef struct unk_D_8131209C { u8 unk_00[3]; } unk_D_8131209C;
 
-typedef struct { u8 pad[0xE8EC]; void *owner; } B220J4Owner;
+typedef struct { u8 pad[US_JP(0xE8EC, 0xE85C)]; void *owner; } B220J4Owner;
 
-typedef struct { u8 pad[0xE8F0]; f32 f0, f1, f2, f3; } B220J4Floats;
+typedef struct { u8 pad[US_JP(0xE8F0, 0xE860)]; f32 f0, f1, f2, f3; } B220J4Floats;
 
-typedef struct { u8 pad[0xE908]; s32 word0, word1; u8 mode, count, state, flag, enabled, last; } B220J4Tail;
+typedef struct { u8 pad[US_JP(0xE908, 0xE878)]; s32 word0, word1; u8 mode, count, state, flag, enabled, last; } B220J4Tail;
 
 typedef struct { u8 a, b, c, d, e, f, g, h; } B220J4Fields;
 
@@ -63,7 +63,7 @@ typedef struct { u8 first[2]; u16 middle; u8 last[4]; } B220J4Mixed;
 typedef struct { u8 bytes[0x24]; } C14CEntry;
 
 typedef struct {
-    u8 pad0[0xE8EC];
+    u8 pad0[US_JP(0xE8EC, 0xE85C)];
     u8 *object;
     u8 pad1[0x10];
     f32 value;
@@ -177,7 +177,7 @@ typedef struct {
 } Frag14EntryExt;
 
 typedef struct {
-    u8 pad00000[0x1A138];
+    u8 pad00000[US_JP(0x1A138, 0x1A048)];
     s32 mode;
     u8 pad1A13C[4];
     u8 active;
@@ -193,7 +193,7 @@ typedef struct {
 } Fragment14SetupState;
 
 typedef struct unk_D_81327800 {
-    /* 0x0000 */ u8 unk_0000[0xA170];
+    /* 0x0000 */ u8 unk_0000[US_JP(0xA170, 0xA080)];
     /* 0xA170 */ u8 *unk_A170;
     /* 0xA174 */ void *unk_A174;
     /* 0xA178 */ s32 unk_A178;
@@ -211,7 +211,7 @@ typedef struct unk_D_81303648_record {
 } unk_D_81303648_record;
 
 typedef struct unk_D_81303648_entry {
-    /* 0x000 */ u8 unk_000[0x900];
+    /* 0x000 */ u8 unk_000[US_JP(0x900, 0x8A0)];
     /* 0x900 */ s8 unk_900[0x40];
     /* 0x940 */ unk_D_81303648_record *unk_940;
 } unk_D_81303648_entry;
@@ -221,9 +221,9 @@ typedef struct unk_D_81303648_owner {
     /* 0x00074 */ u8 unk_00074[0x98 - 0x74];
     /* 0x00098 */ u8 unk_00098[0xD18 - 0x98];
     /* 0x00D18 */ u8 unk_00D18[0xDA8 - 0xD18];
-    /* 0x00DA8 */ u8 unk_00DA8[0x1A142 - 0xDA8];
+    /* 0x00DA8 */ u8 unk_00DA8[US_JP(0x1A142, 0x1A052) - 0xDA8];
     /* 0x1A142 */ s8 unk_1A142;
-    /* 0x1A143 */ u8 unk_1A143[0x1A148 - 0x1A143];
+    /* 0x1A143 */ u8 unk_1A143[US_JP(0x1A148, 0x1A058) - US_JP(0x1A143, 0x1A053)];
     /* 0x1A148 */ unk_D_81303648_entry *unk_1A148;
     /* 0x1A14C */ u8 unk_1A14C[4];
     /* 0x1A150 */ s32 unk_1A150;
@@ -233,7 +233,7 @@ typedef struct unk_D_81302EE4_mon {
     /* 0x00 */ u8 species;
     /* 0x01 */ u8 unk_01;
     /* 0x02 */ u8 unk_02[2];
-    /* 0x04 */ s32 unk_04[0x15];
+    /* 0x04 */ s32 unk_04[US_JP(0x15, 0x14)];
 } unk_D_81302EE4_mon; // size = 0x58
 
 typedef struct unk_D_81302EE4_party {
@@ -252,22 +252,24 @@ typedef struct unk_D_81303648_slot {
     /* 0x011 */ char unk_011[0x20 - 0x11];
     /* 0x020 */ unk_D_81302EE4_mon mon;
     /* 0x078 */ s32 unk_078;
+#ifndef VERSION_JP
     /* 0x07C */ u8 unk_07C[4];
-    /* 0x080 */ u8 unk_080[0xCE8 - 0x80];
+#endif
+    /* 0x080 */ u8 unk_080[US_JP(0xCE8 - 0x80, 0xCE0 - 0x78)];
 } unk_D_81303648_slot; // size = 0xCE8
 
 typedef struct unk_func_81303648 {
     /* 0x0000 */ unk_D_81303648_slot slots[6];
-    /* 0x4D70 */ u8 unk_4D70[0x4D90 - 0x4D70];
+    /* 0x4D70 */ u8 unk_4D70[US_JP(0x4D90, 0x4D60) - US_JP(0x4D70, 0x4D40)];
     /* 0x4D90 */ s16 unk_4D90;
-    /* 0x4D92 */ u8 unk_4D92[0x4DA0 - 0x4D92];
+    /* 0x4D92 */ u8 unk_4D92[US_JP(0x4DA0, 0x4D70) - US_JP(0x4D92, 0x4D62)];
     /* 0x4DA0 */ unk_D_81303648_owner *unk_4DA0;
     /* 0x4DA4 */ f32 unk_4DA4;
-    /* 0x4DA8 */ u8 unk_4DA8[0x4DAC - 0x4DA8];
+    /* 0x4DA8 */ u8 unk_4DA8[US_JP(0x4DAC, 0x4D7C) - US_JP(0x4DA8, 0x4D78)];
     /* 0x4DAC */ s32 unk_4DAC;
     /* 0x4DB0 */ s32 unk_4DB0;
     /* 0x4DB4 */ s32 unk_4DB4;
-    /* 0x4DB8 */ u8 unk_4DB8[0x4DBC - 0x4DB8];
+    /* 0x4DB8 */ u8 unk_4DB8[US_JP(0x4DBC, 0x4D8C) - US_JP(0x4DB8, 0x4D88)];
     /* 0x4DBC */ s8 unk_4DBC;
     /* 0x4DBD */ u8 unk_4DBD;
     /* 0x4DBE */ u8 unk_4DBE[6];
@@ -276,13 +278,13 @@ typedef struct unk_func_81303648 {
 typedef struct unk_func_81304A08_20 {
     /* 0x00 */ u8 unk_00;
     /* 0x01 */ u8 unk_01[3];
-    /* 0x04 */ s32 unk_04[0x15];
+    /* 0x04 */ s32 unk_04[US_JP(0x15, 0x14)];
 } unk_func_81304A08_20; // size = 0x58
 
 typedef struct unk_func_81304A08 {
     /* 0x000 */ u8 unk_000[0x20];
     /* 0x020 */ unk_func_81304A08_20 unk_020;
-    /* 0x078 */ u8 unk_078[0xC70];
+    /* 0x078 */ u8 unk_078[US_JP(0xC70, 0xC6C)];
 } unk_func_81304A08; // size = 0xCE8
 
 typedef struct {
@@ -302,17 +304,17 @@ struct Fragment14GridOrigin {
 };
 
 typedef struct unk_D_81306F74_owner {
-    /* 0x00000 */ u8 unk_00000[0x15370];
+    /* 0x00000 */ u8 unk_00000[US_JP(0x15370, 0x152B0)];
     /* 0x15370 */ u8 unk_15370[1];
 } unk_D_81306F74_owner;
 
 typedef struct unk_func_81306F74 {
     /* 0x00000 */ s16 unk_00000[4];
-    /* 0x00008 */ u8 unk_00008[0x137AC - 0x8];
+    /* 0x00008 */ u8 unk_00008[US_JP(0x137AC, 0x136EC) - 0x8];
     /* 0x137AC */ unk_D_81306F74_owner *unk_137AC;
-    /* 0x137B0 */ u8 unk_137B0[0x137D0 - 0x137B0];
+    /* 0x137B0 */ u8 unk_137B0[US_JP(0x137D0, 0x13710) - US_JP(0x137B0, 0x136F0)];
     /* 0x137D0 */ f32 unk_137D0;
-    /* 0x137D4 */ u8 unk_137D4[0x137EC - 0x137D4];
+    /* 0x137D4 */ u8 unk_137D4[US_JP(0x137EC, 0x1372C) - US_JP(0x137D4, 0x13714)];
     /* 0x137EC */ s32 unk_137EC;
     /* 0x137F0 */ s32 unk_137F0;
     /* 0x137F4 */ u8 unk_137F4;
@@ -326,11 +328,11 @@ typedef struct unk_func_81307128_entry {
 } unk_func_81307128_entry;
 
 typedef struct unk_func_81307128 {
-    /* 0x00000 */ unk_func_81307128_entry entries[0x137B8 / 0x18];
+    /* 0x00000 */ unk_func_81307128_entry entries[US_JP(0x137B8, 0x136F8) / 0x18];
     /* 0x137B8 */ f32 unk_137B8;
-    /* 0x137BC */ u8 unk_137BC[0x137F4 - 0x137BC];
+    /* 0x137BC */ u8 unk_137BC[US_JP(0x137F4, 0x13734) - US_JP(0x137BC, 0x136FC)];
     /* 0x137F4 */ u8 unk_137F4;
-    /* 0x137F5 */ u8 unk_137F5[0x137F9 - 0x137F5];
+    /* 0x137F5 */ u8 unk_137F5[US_JP(0x137F9, 0x13739) - US_JP(0x137F5, 0x13735)];
     /* 0x137F9 */ u8 unk_137F9;
 } unk_func_81307128;
 
@@ -347,10 +349,10 @@ typedef struct F8130785C_State {
 } F8130785C_State;
 
 typedef struct F8130785C_Tail {
-    u8 unk_0000[0x37AC];
+    u8 unk_0000[US_JP(0x37AC, 0x36EC)];
     u8 *unk_137AC;
     u8 *unk_137B0;
-    u8 unk_137B4[0x37F4 - 0x37B4];
+    u8 unk_137B4[US_JP(0x37F4, 0x3734) - US_JP(0x37B4, 0x36F4)];
     u8 unk_137F4;
     u8 unk_137F5[3];
     s8 unk_137F8;
@@ -366,11 +368,11 @@ typedef struct {
     u8 pad2[0x1B];
     u8 level;
     u8 pad1E[0x16];
-    char name[0x2C];
-    u8 icon[0xCE8 - 0x60];
+    char name[US_JP(0x2C, 0x24)];
+    u8 icon[US_JP(0xCE8 - 0x60, 0xCE0 - 0x58)];
 } F14Mon;
 
-typedef struct unk_tail { u8 pad[0x137F5]; u8 state; } unk_tail;
+typedef struct unk_tail { u8 pad[US_JP(0x137F5, 0x13735)]; u8 state; } unk_tail;
 
 typedef struct unk_8130924C_entry {
     u8 pad0[8];
@@ -379,7 +381,7 @@ typedef struct unk_8130924C_entry {
     u8 pad1[0xE];
 } unk_8130924C_entry;
 
-typedef struct F8130A044_State { u8 pad[0x137BC]; f32 unk_137BC; u8 pad2[0x137E4 - 0x137C0]; s32 unk_137E4; } F8130A044_State;
+typedef struct F8130A044_State { u8 pad[US_JP(0x137BC, 0x136FC)]; f32 unk_137BC; u8 pad2[US_JP(0x137E4, 0x13724) - US_JP(0x137C0, 0x13700)]; s32 unk_137E4; } F8130A044_State;
 
 /* Function prototypes */
 void func_8130A5D0(u8 *arg0);

@@ -11,6 +11,16 @@
 #include "items.h"
 
 extern s32 GbTower_CheckPakRemoved(s32, u8);
+#ifdef VERSION_JP
+extern s8 D_jp_80098C34[];
+extern void Save_CommitTypedRecord(s32, s32);
+extern void Save_EnsureBankLoaded(s32);
+extern void Save_FlushBank(s32);
+extern void Save_GetOptions(void *);
+extern void func_800627F0(GbTeam *, u8 *);
+extern void func_800627FC(u8 *, GbTeam *);
+extern void Pokemon_SanitizeImported(void *, s32, s32);
+#endif
 
 
 // GbSave_CacheTrainerInfo refreshes this identity and clears the two bytes at 0x5E.
@@ -30,6 +40,46 @@ void GbSave_WriteU16LittleEndian(u8 *arg0, u16 arg1)
   arg0[1] = (new_var = arg1 >> 8);
 }
 
+#ifdef VERSION_JP
+/* Kin Gin only: returns whether the Pokémon Center or carrier cartridge block at arg0 (arg1 bytes, which include the two
+ * tag bytes) is intact. Its footer arg2 holds the tag bytes 'P' '3', then the 16-bit byte sum, low byte first. */
+s32 func_jp_8005785C(u8 *arg0, u32 arg1, u8 *arg2) {
+    u16 sum = 0;
+
+    while (arg1-- > 0) {
+        sum += *arg0++;
+    }
+    if (((s8 *)arg2)[0] == 'P' && ((s8 *)arg2)[1] == '3' && sum == GbSave_ReadU16LE(arg2 + 2)) {
+        return 1;
+    }
+    return 0;
+}
+
+/* Kin Gin only: returns the 16-bit sum of the arg1 bytes at arg0. */
+u16 func_jp_800578EC(u8 *arg0, u32 arg1) {
+    u16 sum = 0;
+
+    while (arg1-- > 0) {
+        sum += *arg0++;
+    }
+    return sum;
+}
+
+/* Kin Gin only: writes the footer that func_jp_8005785C accepts for the arg1 bytes at arg0. */
+void func_jp_80057928(u8 *arg0, u32 arg1, u8 *arg2) {
+    arg2[0] = 'P';
+    arg2[1] = '3';
+    GbSave_WriteU16LittleEndian(arg2 + 2, func_jp_800578EC(arg0, arg1));
+}
+
+/* Kin Gin only: writes a footer that func_jp_8005785C rejects ('X' 'X' and the inverted sum) for the arg1 bytes at
+ * arg0. */
+void func_jp_80057968(u8 *arg0, u32 arg1, u8 *arg2) {
+    arg2[0] = 'X';
+    arg2[1] = 'X';
+    GbSave_WriteU16LittleEndian(arg2 + 2, func_jp_800578EC(arg0, arg1) ^ 0xFFFF);
+}
+#else
 /* Empty function; nothing calls or references it.
  * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 void func_800579FC(void) {}
@@ -39,6 +89,7 @@ void func_800579FC_padding(void) {}
 void func_800579FC_padding2(void) {}
 /* Empty filler function after func_800579FC; nothing calls or references it. */
 void func_800579FC_padding3(void) {}
+#endif
 
 extern u8 D_80128574[];
 /* Returns 1 when the cartridge on Transfer Pak port arg0 was identified as Gold or Silver (version 5 or 6 from GbSave_IdentifyFormat's 'POKEMON G'/'POKEMON S' title check). */
@@ -107,11 +158,20 @@ loop_1:
     goto loop_1;
 }
 
-/* Returns 1 if one of the 11 bytes at arg0 is the Game Boy string terminator 0x50, else 0. The main-save checks
+/* Returns 1 if one of the 11 bytes (6 in Kin Gin) at arg0 is the Game Boy string terminator 0x50, else 0. The main-save checks
  * run it on the player name (pokered sPlayerName, SRAM 0x2598; pokegold/pokecrystal wPlayerName, SRAM 0x200B) to
  * reject blank or corrupt saves. Called by GbSave_IsGen1ChecksumValid, GbSave_IsGsChecksumValid and
  * GbSave_IsCrystalChecksumValid. */
 s32 GbSave_IsNameTerminated(s8 *arg0) {
+#ifdef VERSION_JP
+    s32 i;
+
+    for (i = 0; i < 6; i++) {
+        if (*arg0++ == 0x50) {
+            return 1;
+        }
+    }
+#else
     s32 i = 0;
     if (*arg0++ == 0x50) return 1;
     i += 1;
@@ -126,6 +186,7 @@ s32 GbSave_IsNameTerminated(s8 *arg0) {
         if (*arg0++ == 0x50) return 1;
         if (*arg0++ == 0x50) return 1;
     }
+#endif
     return 0;
 }
 
@@ -144,7 +205,7 @@ s32 GbSave_IsGen1ChecksumValid(s32 arg0, Arg1_80057F58 arg1) {
     u8 *e;
 
     start = arg1.p + 0x18;
-    last = arg1.p + 0xFA3;
+    last = arg1.p + US_JP(0xFA3, 0x1014);
     p = start;
     e = last;
     if (GbSave_IsNameTerminated((s8 *)start) != 0) {
@@ -170,7 +231,7 @@ s32 GbSave_IsGsChecksumValid(s32 arg0, Arg1_80057F58 arg1) {
     u8 *e;
 
     start = arg1.p + 9;
-    last = arg1.p + 0xD68;
+    last = arg1.p + US_JP(0xD68, 0xC8B);
     p = start;
     e = last;
     if (GbSave_IsNameTerminated((s8 *)(arg1.p + 0xB)) != 0) {
@@ -179,7 +240,7 @@ s32 GbSave_IsGsChecksumValid(s32 arg0, Arg1_80057F58 arg1) {
                 sum += *p++;
             } while (p <= e);
         }
-        result = (u16)(sum & 0xFFFF) == GbSave_ReadU16LE(arg1.p + 0xD69);
+        result = (u16)(sum & 0xFFFF) == GbSave_ReadU16LE(arg1.p + US_JP(0xD69, 0xD0D));
     }
     return result;
 }
@@ -196,7 +257,7 @@ s32 GbSave_IsCrystalChecksumValid(s32 arg0, Arg1_80057F58 arg1) {
     u8 *e;
 
     start = arg1.p + 9;
-    last = arg1.p + 0xB82;
+    last = arg1.p + US_JP(0xB82, 0xAE2);
     p = start;
     e = last;
     if (GbSave_IsNameTerminated((s8 *)(arg1.p + 0xB)) != 0) {
@@ -260,7 +321,7 @@ s32 GbSave_IdentifyFormat(s32 arg0) {
     OSGbpakId id;
     u8 status;
     s32 result = 0;
-    if (GbPak_ReadId(arg0 & 0xFF, &id, &status) == 0 && id.company_code == 0x3031 && id.country_code != 0) {
+    if (GbPak_ReadId(arg0 & 0xFF, &id, &status) == 0 && id.company_code == 0x3031 && US_JP(id.country_code != 0, id.country_code == 0)) {
         id.game_title[7] = 0;
         if (HAL_Strcmp(id.game_title, (const s8 *)"POKEMON") == 0) {
             if (HAL_Strcmp(id.game_title + 8, (const s8 *)"RED") == 0) result = 1;
@@ -277,6 +338,40 @@ s32 GbSave_IdentifyFormat(s32 arg0) {
     return result;
 }
 
+#ifdef VERSION_JP
+/* Kin Gin only: when the cartridge in port arg0 starts with the carrier cartridge's name (which GbSave_FormatCarrierCartridge
+ * wrote), marks the port ready with version 0xD and returns 1. */
+s32 func_jp_800580E4(s32 arg0) {
+    s8 header[0x24];
+    s32 result = 0;
+
+    if (GbPak_ReadCommand(arg0, header, 0x20, 0x20) == 0) {
+        header[0x20] = 0;
+        if (HAL_Strcmp(header, D_jp_80098C34) == 0) {
+            result = 1;
+            ((GbSavePortView *)D_80128570)[arg0].version = 0xD;
+            ((GbSavePortView *)D_80128570)[arg0].state = 0;
+        }
+    }
+    return result;
+}
+
+/* Kin Gin only: copies the first entry of deck group 0x1A to the carrier cartridge in port arg0 and plays cue 2 when that
+ * succeeds. */
+void func_jp_80058164(s32 arg0) {
+    u8 *deck;
+    u8 entry[0x480];
+
+    deck = Deck_Open(0x1A, 0, 0, 0);
+    if (Deck_ReadEntries(entry, 1, deck) > 0) {
+        if (func_80060348(arg0, entry) != 0) {
+            Audio_PlayCue(2);
+        }
+    }
+    Deck_Close(deck);
+}
+#endif
+
 extern s32 GbPak_ReadCommand(s32, u8 *, s32, s32);
 /* Reads the 0xFC0-byte Red/Blue/Yellow main-data block from cartridge SRAM 0x2580 (bank 1 $A580: pokered sPlayerName at 0x2598 through sMainDataCheckSum at 0x3523) into the port's buffer,
  * retrying the checksum test up to three times. The first good read caches the checksum byte in the port view; later reads return whether it still matches,
@@ -290,15 +385,15 @@ s32 GbSave_ReadGen1MainSave(s32 index) {
     rec = &D_80128570[index * 112];
     data = *(Arg1_80057F58 *)(rec + 0x60);
     result = 0;
-    if (GbPak_ReadCommand(index, data.p, 0x2580, 0xFC0) == 0) {
+    if (GbPak_ReadCommand(index, data.p, 0x2580, US_JP(0xFC0, 0x1020)) == 0) {
         for (i = 0; i < 3; i++) {
             result = GbSave_VerifyMainSaveChecksum(index, data);
             if (result != 0) {
                 if (*(u32 *)rec & 0x80000000) {
-                    *(u16 *)(rec + 6) = data.p[0xFA3];
+                    *(u16 *)(rec + 6) = data.p[US_JP(0xFA3, 0x1014)];
                     *(u32 *)rec &= 0x7FFFFFFF;
                 } else {
-                    result = data.p[0xFA3] == *(u16 *)(rec + 6);
+                    result = data.p[US_JP(0xFA3, 0x1014)] == *(u16 *)(rec + 6);
                 }
                 return result;
             }
@@ -309,27 +404,62 @@ s32 GbSave_ReadGen1MainSave(s32 index) {
 
 extern void _bcopy(const void *, void *, s32);
 extern s32 GbPak_ReadCommand(s32, u8 *, s32, s32);
+#ifdef VERSION_JP
+s32 GbSave_ReadGoldSilverMainSave(s32 port) {
+    s32 result = 0;
+    s32 i;
+    Arg1_80057F58 data;
+    data = *(Arg1_80057F58 *)&D_80128570[port * 112 + 96];
+    for (i = 0; i != 3; i++) {
+        if (GbPak_ReadCommand(port, data.p, 0x2000, 0xD20) == 0) {
+            result = GbSave_VerifyMainSaveChecksum(port, data);
+            if (result != 0) {
+                if (*(u32 *)&D_80128570[port * 112] & 0x80000000) {
+                    *(u16 *)&D_80128570[port * 112 + 6] = GbSave_ReadU16LE(data.p + 0xD0D);
+                    *(u32 *)&D_80128570[port * 112] &= 0x7FFFFFFF;
+                } else {
+                    result = *(u16 *)&D_80128570[port * 112 + 6] == GbSave_ReadU16LE(data.p + 0xD0D);
+                }
+                return result;
+            }
+            if (GbPak_ReadCommand(port, data.p, US_JP(0x7200, 0x7200), 0xD20) == 0) {
+                result = GbSave_VerifyMainSaveChecksum(port, data);
+                if (result != 0) {
+                    if (*(u32 *)&D_80128570[port * 112] & 0x80000000) {
+                        *(u16 *)&D_80128570[port * 112 + 6] = GbSave_ReadU16LE(data.p + 0xD0D);
+                        *(u32 *)&D_80128570[port * 112] &= 0x7FFFFFFF;
+                    } else {
+                        result = *(u16 *)&D_80128570[port * 112 + 6] == GbSave_ReadU16LE(data.p + 0xD0D);
+                    }
+                    return result;
+                }
+            }
+        }
+    }
+    return result;
+}
+#else
 s32 GbSave_ReadGoldSilverMainSave(s32 port) {
     s32 result = 0;
     s32 attempt;
     Arg1_80057F58 data;
-    u8 backup_primary[0xBA0];
+    u8 backup_primary[US_JP(0xBA0, 0xD20)];
     u8 backup_secondary[0x1C0];
     u8 backup_metadata[0x60];
     data = *(Arg1_80057F58 *)&D_80128570[port * 112 + 0x60];
     for (attempt = 0; attempt != 3; attempt++) {
-        if (GbPak_ReadCommand(port, data.p, 0x2000, 0xD80) == 0) {
+        if (GbPak_ReadCommand(port, data.p, 0x2000, US_JP(0xD80, 0xD20)) == 0) {
             result = GbSave_VerifyMainSaveChecksum(port, data);
             if (result != 0) {
                 if (*(u32 *)&D_80128570[port * 112] & 0x80000000) {
-                    *(u16 *)&D_80128570[port * 112 + 6] = GbSave_ReadU16LE(data.p + 0xD69);
+                    *(u16 *)&D_80128570[port * 112 + 6] = GbSave_ReadU16LE(data.p + US_JP(0xD69, 0xD0D));
                     *(u32 *)&D_80128570[port * 112] &= 0x7FFFFFFF;
                 } else {
-                    result = *(u16 *)&D_80128570[port * 112 + 6] == GbSave_ReadU16LE(data.p + 0xD69);
+                    result = *(u16 *)&D_80128570[port * 112 + 6] == GbSave_ReadU16LE(data.p + US_JP(0xD69, 0xD0D));
                 }
                 return result;
             }
-            if (GbPak_ReadCommand(port, backup_primary, 0xC60, 0xBA0) == 0 &&
+            if (GbPak_ReadCommand(port, backup_primary, US_JP(0xC60, 0x7200), US_JP(0xBA0, 0xD20)) == 0 &&
                 GbPak_ReadCommand(port, backup_secondary, 0x3D80, 0x1C0) == 0 &&
                 GbPak_ReadCommand(port, backup_metadata, 0x7E20, 0x60) == 0) {
                 _bcopy(backup_primary + 0xB, data.p + 0x3D9, 0x47D);
@@ -339,15 +469,15 @@ s32 GbSave_ReadGoldSilverMainSave(s32 port) {
                 *(GbSaveBackupHeader8 *)data.p = *(GbSaveBackupHeader8 *)(backup_metadata + 0x10);
                 data.p[8] = backup_metadata[0x18];
                 *(GbSaveBackupBlock34 *)(data.p + 0x856) = *(GbSaveBackupBlock34 *)(backup_metadata + 0x19);
-                _bcopy(backup_metadata + 0x4D, data.p + 0xD69, 2);
+                _bcopy(backup_metadata + 0x4D, data.p + US_JP(0xD69, 0xD0D), 2);
                 data.p[0xD6B] = backup_metadata[0x4F];
                 result = GbSave_VerifyMainSaveChecksum(port, data);
                 if (result != 0) {
                     if (*(u32 *)&D_80128570[port * 112] & 0x80000000) {
-                        *(u16 *)&D_80128570[port * 112 + 6] = GbSave_ReadU16LE(data.p + 0xD69);
+                        *(u16 *)&D_80128570[port * 112 + 6] = GbSave_ReadU16LE(data.p + US_JP(0xD69, 0xD0D));
                         *(u32 *)&D_80128570[port * 112] &= 0x7FFFFFFF;
                     } else {
-                        result = *(u16 *)&D_80128570[port * 112 + 6] == GbSave_ReadU16LE(data.p + 0xD69);
+                        result = *(u16 *)&D_80128570[port * 112 + 6] == GbSave_ReadU16LE(data.p + US_JP(0xD69, 0xD0D));
                     }
                     return result;
                 }
@@ -356,6 +486,7 @@ s32 GbSave_ReadGoldSilverMainSave(s32 port) {
     }
     return result;
 }
+#endif
 
 extern s32 GbPak_ReadCommand(s32, u8 *, s32, s32);
 s32 GbSave_ReadCrystalMainSave(s32 port) {
@@ -375,7 +506,7 @@ s32 GbSave_ReadCrystalMainSave(s32 port) {
                 }
                 return result;
             }
-            if (GbPak_ReadCommand(port, data.p, 0x1200, 0xD20) == 0) {
+            if (GbPak_ReadCommand(port, data.p, US_JP(0x1200, 0x7200), 0xD20) == 0) {
                 result = GbSave_VerifyMainSaveChecksum(port, data);
                 if (result != 0) {
                     if (*(u32 *)&D_80128570[port * 112] & 0x80000000) {
@@ -419,7 +550,7 @@ s32 GbSave_ReadMainSave(s32 arg0)
 }
 
 /* Maps a Mystery Gift decoration index (a bit of sMysteryGiftDecorationsReceived) to the Gold/Silver/Crystal event flag that marks that decoration owned:
- * 0x2A4 + index below 41 (EVENT_DECO_BED_1 = 0x2A4 in pokecrystal/pokegold event_flags.asm), 0x2A7 + index from 41 on (skipping the trophy and big Snorlax doll flags).
+ * 0x2A4 + index below 41 (EVENT_DECO_BED_1 = 0x2A4 in pokecrystal/pokegold event_flags[0]sm), 0x2A7 + index from 41 on (skipping the trophy and big Snorlax doll flags).
  * GbSave_ReadGiftDataAndSyncFlags sets the flag for each received decoration 1-42. */
 s32 GbSave_GetDecorationEventFlag(u8 arg0) {
     return (arg0 < 0x29) ? ((arg0 + 0x2A4) & 0xFFFF) : ((arg0 + 0x2A7) & 0xFFFF);
@@ -432,7 +563,7 @@ s32 GbSave_ReadGiftDataAndSyncFlags(s32 index) {
     u8 *buffer = ((unk_D_801285D0 *)D_801285D8)[index].unk_00;
     s32 i;
 
-    result = GbPak_ReadCommand(index, buffer, 0x600, 0x640) == 0;
+    result = GbPak_ReadCommand(index, buffer, 0x600, US_JP(0x640, 0x600)) == 0;
     if (result) {
         for (i = 1; i != 43; i++) {
             if (GbSave_TestGiftDecorationFlag(index, (u8)i)) {
@@ -443,59 +574,155 @@ s32 GbSave_ReadGiftDataAndSyncFlags(s32 index) {
     return result;
 }
 
+#ifdef VERSION_JP
+/* Kin Gin only: reads the 0x180-byte Pokémon Center block at address 0xE000 of port arg0 into its buffer and records
+ * whether its check passes. Returns 1 when the read succeeds. */
+s32 func_jp_8005878C(s32 arg0) {
+    s32 result = 0;
+    s32 pad; // FAKE
+    u8 *data = ((GbSavePortView *)D_80128570)[arg0].unk_6C;
+
+    if (GbPak_ReadCommand(arg0, data, 0xE000, 0x180) == 0) {
+        if (func_jp_8005785C(data + 1, 0x172, data + 0x171) != 0) {
+            D_80128744[arg0] = 1;
+        }
+        result = 1;
+    }
+    return result;
+}
+
+/* Kin Gin only: reads the 0x1000-byte download block at address 0xF000 of port arg0, moves its valid 0x480-byte and
+ * 0x48-byte entries to the front, updates their counts, and copies the block's two unlock bits to the save file. Returns 1
+ * when the read succeeds, even if the block fails its check. */
+s32 func_jp_80058810(s32 arg0) {
+    s32 i;
+    s32 result = 0;
+    s32 count_a = 0;
+    s32 count_b = 0;
+    s32 changed;
+    u16 flags[4];
+
+    if (GbPak_ReadCommand(arg0, (u8 *)D_80128730[arg0], 0xF000, 0x1000) == 0) {
+        if (func_jp_8005785C((u8 *)D_80128730[arg0], 0xFFC, (u8 *)D_80128730[arg0] + 0xFFA) != 0) {
+            for (i = 0; i < 3; i++) {
+                if (func_jp_8005785C((u8 *)((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_004[i].unk_000, 0x47E, ((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_004[i].unk_47C) != 0) {
+                    ((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_004[count_a++] = ((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_004[i];
+                }
+            }
+            for (i = 0; i != 5; i++) {
+                if (func_jp_8005785C((u8 *)((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_D84[i].unk_00.unk_00, 0x46, ((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_D84[i].unk_44) != 0) {
+                    ((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_D84[count_b++] = ((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_D84[i];
+                }
+            }
+            main_pool_push_state(0x646C636B); // 'dlck'
+            Save_EnsureBankLoaded(3);
+            func_8005493C((Pair80054210 *)flags);
+            if ((flags[0] ^ 1) | 2) {
+                changed = 0;
+                if (((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_FE1 & 1) {
+                    flags[0] |= 1;
+                    changed = 1;
+                }
+                if (((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_FE1 & 2) {
+                    flags[0] |= 2;
+                    changed = 1;
+                }
+                if (changed) {
+                    func_80054974((Pair80054210 *)flags);
+                    Save_CommitTypedRecord(0x14, 0);
+                    Save_FlushBank(3);
+                }
+            }
+            main_pool_pop_state(0x646C636B); // 'dlck'
+            D_80128740[arg0] = 1;
+        }
+        result = 1;
+    }
+    ((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_000 = count_a;
+    ((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_001 = count_b;
+    return result;
+}
+#endif
+
 s32 GbSave_WriteGen1SaveBlock(s32 index) {
     Arg1_80057F58 data;
 
     data = ((GbSavePortView *)D_80128570)[index].save_data;
-    GbSave_ComputeChecksum(data.p + 0x18, data.p + 0xFA3);
-    *(u16 *)(&D_80128570[index * 112] + 6) = data.p[0xFA3];
-    return GbPak_WriteVerified(index, (s32)data.p, 0x2580, 0xFC0);
+    GbSave_ComputeChecksum(data.p + 0x18, data.p + US_JP(0xFA3, 0x1014));
+    *(u16 *)(&D_80128570[index * 112] + 6) = data.p[US_JP(0xFA3, 0x1014)];
+    return GbPak_WriteVerified(index, (s32)data.p, 0x2580, US_JP(0xFC0, 0x1020));
 }
 
 extern s32 GbPak_ReadCommand(s32, u8 *, s32, s32);
+#ifdef VERSION_JP
+s32 GbSave_WriteGoldSilverMainSave(s32 port) {
+    Arg1_80057F58 data;
+    s32 result;
+
+    data = ((GbSavePortView *)D_80128570)[port].save_data;
+    GbSave_ComputeChecksumRange(data.p + 9, data.p + 0xC8B, data.p + 0xD0D);
+    *(u16 *)(&D_80128570[port * 112] + 6) = GbSave_ReadU16LE(data.p + 0xD0D);
+    result = GbPak_WriteVerified(port, (s32)data.p, 0x2000, 0xD20);
+    return GbPak_WriteVerified(port, (s32)data.p, 0x7200, 0xD20) & result;
+}
+#else
 s32 GbSave_WriteGoldSilverMainSave(s32 port) {
     Arg1_80057F58 data;
     u8 backup_primary[0xBA0];
     u8 backup_secondary[0x1C0];
     u8 backup_metadata[0x60];
     data = *(Arg1_80057F58 *)&D_80128570[port * 112 + 0x60];
-    GbSave_ComputeChecksumRange(data.p + 9, data.p + 0xD68, data.p + 0xD69);
-    *(u16 *)&D_80128570[port * 112 + 6] = GbSave_ReadU16LE(data.p + 0xD69);
+    GbSave_ComputeChecksumRange(data.p + 9, data.p + 0xD68, data.p + US_JP(0xD69, 0xD0D));
+    *(u16 *)&D_80128570[port * 112 + 6] = GbSave_ReadU16LE(data.p + US_JP(0xD69, 0xD0D));
     if (GbPak_WriteVerified(port, (s32)data.p, 0x2000, 0xD80) != 0) {
-        if (GbPak_ReadCommand(port, backup_primary, 0xC60, 0x20) != 0) return 0;
-        if (GbPak_ReadCommand(port, backup_primary + 0xB80, 0x17E0, 0x20) != 0) return 0;
+        if (GbPak_ReadCommand(port, backup_primary, US_JP(0xC60, 0x7200), US_JP(0x20, 0xD20)) != 0) return 0;
+        if (GbPak_ReadCommand(port, backup_primary + 0xB80, 0x17E0, US_JP(0x20, 0xD20)) != 0) return 0;
         _bcopy(data.p + 0x3D9, backup_primary + 0xB, 0x47D);
         *(GbSaveBackupBlock4DF *)(backup_primary + 0x488) = *(GbSaveBackupBlock4DF *)(data.p + 0x88A);
         _bcopy(data.p + 9, backup_primary + 0x967, 0x226);
-        if (GbPak_ReadCommand(port, backup_secondary, 0x3D80, 0x20) != 0) return 0;
+        if (GbPak_ReadCommand(port, backup_secondary, 0x3D80, US_JP(0x20, 0xD20)) != 0) return 0;
         _bcopy(data.p + 0x22F, backup_secondary + 0x16, 0x1AA);
-        if (GbPak_ReadCommand(port, backup_metadata, 0x7E20, 0x20) != 0) return 0;
+        if (GbPak_ReadCommand(port, backup_metadata, 0x7E20, US_JP(0x20, 0xD20)) != 0) return 0;
         *(GbSaveBackupHeader8 *)(backup_metadata + 0x10) = *(GbSaveBackupHeader8 *)data.p;
         backup_metadata[0x18] = data.p[8];
         *(GbSaveBackupBlock34 *)(backup_metadata + 0x19) = *(GbSaveBackupBlock34 *)(data.p + 0x856);
-        _bcopy(data.p + 0xD69, backup_metadata + 0x4D, 2);
+        _bcopy(data.p + US_JP(0xD69, 0xD0D), backup_metadata + 0x4D, 2);
         backup_metadata[0x4F] = data.p[0xD6B];
-        if (GbPak_WriteVerified(port, (s32)backup_primary, 0xC60, 0xBA0) != 0 &&
+        if (GbPak_WriteVerified(port, (s32)backup_primary, US_JP(0xC60, 0x7200), 0xBA0) != 0 &&
             GbPak_WriteVerified(port, (s32)backup_secondary, 0x3D80, 0x1C0) != 0 &&
             GbPak_WriteVerified(port, (s32)backup_metadata, 0x7E20, 0x60) != 0) return 1;
     }
     return 0;
 }
+#endif
 
 /* Recomputes the Crystal main-data checksum (sum of SRAM 0x2009-0x2B82, pokecrystal sGameData..sGameDataEnd, stored little-endian at 0x2D0D sChecksum), caches it,
  * and writes the 0xD20-byte block from the port's buffer to the cartridge at SRAM 0x2000 (sOptions) and at the backup copy 0x1200 (sBackupOptions). Returns 1 if both writes verify. */
+#ifdef VERSION_JP
+s32 GbSave_WriteCrystalMainSave(s32 port) {
+    Arg1_80057F58 data;
+    s32 result;
+
+    data = ((GbSavePortView *)D_80128570)[port].save_data;
+    GbSave_ComputeChecksumRange(data.p + 9, data.p + 0xAE2, data.p + 0xD0D);
+    *(u16 *)(&D_80128570[port * 112] + 6) = GbSave_ReadU16LE(data.p + 0xD0D);
+    result = GbPak_WriteVerified(port, (s32)data.p, 0x2000, 0xD20);
+    return GbPak_WriteVerified(port, (s32)data.p, 0x7200, 0xD20) & result;
+}
+#else
 s32 GbSave_WriteCrystalMainSave(s32 index) {
     Arg1_80057F58 data;
 
     data = ((GbSavePortView *)D_80128570)[index].save_data;
-    GbSave_ComputeChecksumRange(data.p + 9, data.p + 0xB82, data.p + 0xD0D);
+    GbSave_ComputeChecksumRange(data.p + 9, data.p + US_JP(0xB82, 0xAE2), data.p + 0xD0D);
     *(u16 *)(&D_80128570[index * 112] + 6) = GbSave_ReadU16LE(data.p + 0xD0D);
     if (GbPak_WriteVerified(index, (s32)data.p, 0x2000, 0xD20) != 0 &&
-        GbPak_WriteVerified(index, (s32)data.p, 0x1200, 0xD20) != 0) {
+        GbPak_WriteVerified(index, (s32)data.p, US_JP(0x1200, 0x7200), 0xD20) != 0) {
         return 1;
     }
     return 0;
 }
+#endif
 
 /* Writes the cached main save back to the cartridge on port arg0 with the writer for its version. */
 s32 GbSave_WriteMainSave(s32 arg0)
@@ -522,12 +749,50 @@ s32 GbSave_WriteMainSave(s32 arg0)
 /* Writes the port's cached 0x640-byte SRAM bank 0 block back to cartridge SRAM 0x0600-0x0C3F (buffer to cartridge): pokecrystal/pokegold sPartyMail, sPartyMailBackup,
  * sMailboxCount, sMailboxes and their backups, then sMysteryGiftData (sMysteryGiftItem 0x0BE2 .. sMysteryGiftTrainer, ending at 0x0C30). Returns 1 if the write verifies. */
 s32 GbSave_WriteMailAndGiftBlock(s32 arg0) {
-    return GbPak_WriteVerified(arg0, (s32)((unk_D_801285D0 *)D_801285D8)[arg0].unk_00, 0x600, 0x640);
+    return GbPak_WriteVerified(arg0, (s32)((unk_D_801285D0 *)D_801285D8)[arg0].unk_00, 0x600, US_JP(0x640, 0x600));
 }
+#ifdef VERSION_JP
+/* Kin Gin only: writes the port's 0x180-byte Pokémon Center block to address 0xE000 with a valid footer if D_80128744 marks it
+ * valid, else with an invalid one. */
+s32 func_jp_80058CD4(s32 arg0) {
+    u8 *data = ((GbSavePortView *)D_80128570)[arg0].unk_6C;
+
+    if (D_80128744[arg0] > 0) {
+        func_jp_80057928(data + 1, 0x172, data + 0x171);
+    } else {
+        func_jp_80057968(data + 1, 0x172, data + 0x171);
+    }
+    return GbPak_WriteVerified(arg0, (s32)data, 0xE000, 0x180);
+}
+
+/* Kin Gin only: writes the footers of the port's download block (valid for the counted entries, invalid for the rest) and
+ * writes the 0x1000 bytes to address 0xF000. */
+s32 func_jp_80058D5C(s32 arg0) {
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        if (i < ((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_000) {
+            func_jp_80057928((u8 *)((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_004[i].unk_000, 0x47E, ((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_004[i].unk_47C);
+        } else {
+            func_jp_80057968((u8 *)((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_004[i].unk_000, 0x47E, ((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_004[i].unk_47C);
+        }
+    }
+    for (i = 0; i != 5; i++) {
+        if (i < ((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_001) {
+            func_jp_80057928((u8 *)((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_D84[i].unk_00.unk_00, 0x46, ((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_D84[i].unk_44);
+        } else {
+            func_jp_80057968((u8 *)((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_D84[i].unk_00.unk_00, 0x46, ((GbSaveDownloadBlock **)D_80128730)[arg0]->unk_D84[i].unk_44);
+        }
+    }
+    func_jp_80057928((u8 *)D_80128730[arg0], 0xFFC, (u8 *)D_80128730[arg0] + 0xFFA);
+    return GbPak_WriteVerified(arg0, (s32)D_80128730[arg0], 0xF000, 0x1000);
+}
+#else
 /* Empty filler function after GbSave_WriteMailAndGiftBlock; nothing calls or references it. */
 void func_80058D98_padding(void) {}
 /* Empty filler function after GbSave_WriteMailAndGiftBlock; nothing calls or references it. */
 void func_80058D98_padding2(void) {}
+#endif
 
 /* Recomputes the Red/Blue/Yellow main-data checksum, inverts it (^ 0xFF) and writes the 0x20-byte row holding it to SRAM 0x3520, so pokered sMainDataCheckSum (0x3523)
  * no longer matches and the Game Boy game rejects the save. Called by GbSave_InvalidateMainSaveChecksum (//@src/585D0.c) before a trade's multi-bank writes.
@@ -538,9 +803,9 @@ s32 GbSave_InvalidateGen1Checksum(s32 arg0)
     s64 padding; // FAKE: pads the frame; never accessed
 
     data = ((GbSavePortView *)D_80128570)[arg0].save_data;
-    GbSave_ComputeChecksum(data.p + 0x18, data.p + 0xFA3);
-    data.p[0xFA3] ^= 0xFF;
-    return GbPak_WriteVerified(arg0, (s32)(data.p + 0xFA0), 0x3520, 0x20);
+    GbSave_ComputeChecksum(data.p + 0x18, data.p + US_JP(0xFA3, 0x1014));
+    data.p[US_JP(0xFA3, 0x1014)] ^= 0xFF;
+    return GbPak_WriteVerified(arg0, (s32)(data.p + US_JP(0xFA0, 0x1000)), US_JP(0x3520, 0x3580), 0x20);
 }
 
 /* Recomputes the Gold/Silver main checksum (0x2009-0x2D68, pokegold sChecksum at SRAM 0x2D69), inverts it and writes the 0x20-byte row holding it to SRAM 0x2D00,
@@ -553,8 +818,8 @@ s32 GbSave_InvalidateGoldSilverChecksum(s32 arg0) {
     s64 padding; // FAKE: grows the frame from 0x28 to 0x30 bytes; never accessed
 
     data = ((GbSavePortView *)D_80128570)[arg0].save_data;
-    GbSave_ComputeChecksumRange(data.p + 9, data.p + 0xD68, data.p + 0xD69);
-    *(u16 *)(data.p + 0xD69) ^= 0xFFFF;
+    GbSave_ComputeChecksumRange(data.p + 9, data.p + US_JP(0xD68, 0xC8B), data.p + US_JP(0xD69, 0xD0D));
+    *(u16 *)(data.p + US_JP(0xD69, 0xD0D)) ^= 0xFFFF;
     result = GbPak_WriteVerified(arg0, (s32)(data.p + 0xD00), 0x2D00, 0x20);
     result &= GbPak_WriteVerified(arg0, (s32)(data.p + 0xD00), 0x7F00, 0x20);
     return result;
@@ -569,7 +834,7 @@ s32 GbSave_InvalidateCrystalChecksum(s32 arg0) {
     s64 padding; // FAKE: pads the frame; never accessed
 
     data = ((GbSavePortView *)D_80128570)[arg0].save_data;
-    GbSave_ComputeChecksumRange(data.p + 9, data.p + 0xB82, data.p + 0xD0D);
+    GbSave_ComputeChecksumRange(data.p + 9, data.p + US_JP(0xB82, 0xAE2), data.p + 0xD0D);
     *(u16 *)(data.p + 0xD0D) ^= 0xFFFF;
     result = GbPak_WriteVerified(arg0, (s32)(data.p + 0xD00), 0x2D00, 0x20);
     result &= GbPak_WriteVerified(arg0, (s32)(data.p + 0xD00), 0x7F00, 0x20);
@@ -608,7 +873,7 @@ extern s32 GbSave_WriteGen1BoxBank(s32, s32);
 s32 GbSave_ReadGen1BoxBank(s32 arg0, s32 arg1) {
     s32 base = (s32)((unk_D_801285D0 *)D_801285D4)[arg0].unk_00;
     s32 size = (arg1 == 0) ? 0x4000 : 0x6000;
-    return GbPak_ReadCommand(arg0, base + arg1 * 0x1A60, size, 0x1A60) == 0;
+    return GbPak_ReadCommand(arg0, base + arg1 * US_JP(0x1A60, 0x15A0), size, US_JP(0x1A60, 0x15A0)) == 0;
 }
 
 /* Reads both Red/Blue/Yellow PC box banks (SRAM 0x4000 and 0x6000, 0x1A60 bytes each: pokered sBox1-sBox6 and
@@ -628,7 +893,7 @@ extern s32 GbPak_ReadCommand();
 /* Reads the 0x3E40-byte Gold/Silver/Crystal PC box area at SRAM 0x4000 (banks 2 and 3) into the port's
  * box buffer. Returns 1 on success. */
 s32 GbSave_ReadGen2BoxBanks(s32 arg0) {
-    return GbPak_ReadCommand(arg0, ((unk_D_801285D0 *)D_801285D4)[arg0].unk_00, 0x4000, 0x3E40) == 0;
+    return GbPak_ReadCommand(arg0, ((unk_D_801285D0 *)D_801285D4)[arg0].unk_00, 0x4000, US_JP(0x3E40, 0x2FE0)) == 0;
 }
 
 /* Reads the PC box banks of the cartridge in port arg0, picking the Gen 1 (GbSave_ReadGen1BoxBanks) or Gen 2
@@ -659,7 +924,7 @@ s32 GbSave_ReadBoxBanks(s32 arg0) {
 s32 GbSave_WriteGen1BoxBank(s32 arg0, s32 arg1) {
     s32 base = (s32)((unk_D_801285D0 *)D_801285D4)[arg0].unk_00;
     s32 size = (arg1 == 0) ? 0x4000 : 0x6000;
-    return GbPak_WriteVerified(arg0, base + arg1 * 0x1A60, size, 0x1A60);
+    return GbPak_WriteVerified(arg0, base + arg1 * US_JP(0x1A60, 0x15A0), size, US_JP(0x1A60, 0x15A0));
 }
 
 /* Writes both Red/Blue/Yellow PC box banks back to the cartridge with GbSave_WriteGen1BoxBank; returns 1 only if
@@ -676,7 +941,7 @@ s32 GbSave_WriteGen1BoxBanks(s32 arg0) {
  * (0x4000-0x5E2D) and sBox8-sBox14 (0x6000-0x7E2D). Has no return statement; GbSave_WriteBoxBanks uses whatever
  * GbPak_WriteVerified left in v0. Called by GbSave_WriteBoxBanks. */
 s32 GbSave_WriteGen2BoxBanks(s32 arg0) {
-    GbPak_WriteVerified(arg0, (s32)((unk_D_801285D0 *)D_801285D4)[arg0].unk_00, 0x4000, 0x3E40);
+    GbPak_WriteVerified(arg0, (s32)((unk_D_801285D0 *)D_801285D4)[arg0].unk_00, 0x4000, US_JP(0x3E40, 0x2FE0));
 }
 
 /* Writes the port's cached PC box buffer back to the cartridge (buffer to cartridge): both Red/Blue/Yellow box banks at SRAM 0x4000/0x6000 (GbSave_WriteGen1BoxBanks)
@@ -727,6 +992,14 @@ s32 GbSave_WriteRequestedBuffers(s32 port, u8 flags) {
     if ((flags & 4) && (*(u32 *)(D_80128570 + port * 112) & 4)) {
         result &= GbSave_WriteBoxBanks(port), touched = 1;
     }
+#ifdef VERSION_JP
+    if ((flags & 8) && (*(u32 *)(D_80128570 + port * 112) & 8)) {
+        result &= func_jp_80058CD4(port), touched = 1;
+    }
+    if ((flags & 0x10) && (*(u32 *)(D_80128570 + port * 112) & 0x10)) {
+        result &= func_jp_80058D5C(port), touched = 1;
+    }
+#endif
     result &= GbTower_CheckPakRemoved(port, status);
     return result & touched;
 }
@@ -743,10 +1016,10 @@ void GbSave_ClearGen1Boxes(s32 arg0)
     struct Buffer { u8 *data; } buffer;
 
     buffer = *(struct Buffer *)&((GbSavePortView *)D_80128570)[arg0].unk_64;
-    HAL_Memset(buffer.data, 0xFF, 0x34C0);
-    for (i = 0; i < 6; i++) {
-        buffer.data[i * 0x462] = 0;
-        buffer.data[i * 0x462 + 0x1A60] = 0;
+    HAL_Memset(buffer.data, 0xFF, US_JP(0x34C0, 0x2B40));
+    for (i = 0; i < US_JP(6, 4); i++) {
+        buffer.data[i * US_JP(0x462, 0x566)] = 0;
+        buffer.data[i * US_JP(0x462, 0x566) + US_JP(0x1A60, 0x15A0)] = 0;
     }
 }
 
@@ -754,15 +1027,29 @@ void GbSave_ClearGen1Boxes(s32 arg0)
  * Unreachable for Gen 2: GbSave_LoadBoxData only calls GbSave_ClearBoxBuffers when GbSave_GetCurrentBoxNumber <= 0, but for Gen 2 (versions 5-7) it returns u8 + 1 (1-256). */
 void GbSave_ClearGen2Boxes(s32 arg0)
 {
+#ifndef VERSION_JP
     s32 i;
+#endif
     Batch59578Buffer buffer;
 
     buffer = *(Batch59578Buffer *)&((GbSavePortView *)D_80128570)[arg0].unk_64;
-    HAL_Memset(buffer.data, 0xFF, 0x3E40);
+    HAL_Memset(buffer.data, 0xFF, US_JP(0x3E40, 0x2FE0));
+#ifdef VERSION_JP
+    buffer.data[0] = 0;
+    buffer.data[0x54A] = 0;
+    buffer.data[0xA94] = 0;
+    buffer.data[0xFDE] = 0;
+    buffer.data[0x1528] = 0;
+    buffer.data[0x1A72] = 0;
+    buffer.data[0x2000] = 0;
+    buffer.data[0x254A] = 0;
+    buffer.data[0x2A94] = 0;
+#else
     for (i = 0; i < 7; i++) {
         buffer.data[i * 0x450] = 0;
         buffer.data[i * 0x450 + 0x2000] = 0;
     }
+#endif
 }
 
 extern void GbSave_ClearGen1Boxes(s32 arg0);
@@ -837,7 +1124,7 @@ void GbSave_ClassifySaveLocation(s32 arg0) {
     case 2:
     case 3:
     case 4:
-        b = data.p[0x8A];
+        b = data.p[US_JP(0x8A, 0x80)];
         for (i = 0; i < 12; i++) {
             if (b == D_800972E0[i]) {
                 *(u32 *)&D_80128570[arg0 * 112] |= 0x100;
@@ -847,8 +1134,8 @@ void GbSave_ClassifySaveLocation(s32 arg0) {
         break;
     case 5:
     case 6:
-        b = data.p[0x869];
-        a = data.p[0x868];
+        b = data.p[US_JP(0x869, 0x81D)];
+        a = data.p[US_JP(0x868, 0x81C)];
         if (a == D_8009734C[0] && b == D_8009734C[1]) {
             *(u32 *)&D_80128570[arg0 * 112] |= 0x10000;
         } else if (a == D_80097350[0] && b == D_80097350[1]) {
@@ -863,8 +1150,8 @@ void GbSave_ClassifySaveLocation(s32 arg0) {
         }
         break;
     case 7:
-        b = data.p[0x844];
-        a = data.p[0x843];
+        b = data.p[US_JP(0x844, 0x7F9)];
+        a = data.p[US_JP(0x843, 0x7F8)];
         if (a == D_8009734C[0] && b == D_8009734C[1]) {
             *(u32 *)&D_80128570[arg0 * 112] |= 0x10000;
         } else if (a == D_80097350[0] && b == D_80097350[1]) {
@@ -895,11 +1182,11 @@ s8 GbSave_LoadMainSave(s32 port) {
     case 2:
     case 3:
     case 4:
-        ((GbSavePortView *)D_80128570)[port].save_data.p = (u8 *)main_pool_alloc_with_func(4032, 0, port + 0x44415430, GbSave_OnBufferFreed);
+        ((GbSavePortView *)D_80128570)[port].save_data.p = (u8 *)main_pool_alloc_with_func(US_JP(4032, 4128), 0, port + 0x44415430, GbSave_OnBufferFreed);
         break;
     case 5:
     case 6:
-        ((GbSavePortView *)D_80128570)[port].save_data.p = (u8 *)main_pool_alloc_with_func(3456, 0, port + 0x44415430, GbSave_OnBufferFreed);
+        ((GbSavePortView *)D_80128570)[port].save_data.p = (u8 *)main_pool_alloc_with_func(US_JP(3456, 3360), 0, port + 0x44415430, GbSave_OnBufferFreed);
         break;
     case 7:
         ((GbSavePortView *)D_80128570)[port].save_data.p = (u8 *)main_pool_alloc_with_func(3360, 0, port + 0x44415430, GbSave_OnBufferFreed);
@@ -912,11 +1199,20 @@ s8 GbSave_LoadMainSave(s32 port) {
             main_pool_try_free(((GbSavePortView *)D_80128570)[port].save_data.p);
         }
     }
+#ifdef VERSION_JP
+    if (result != 0) {
+        if (GbSave_IsGen1Cartridge(port) == 0 &&
+            (((GbSavePortView *)D_80128570)[port].save_data.p[8] != 99 || ((GbSavePortView *)D_80128570)[port].save_data.p[0xD0F] != 127)) {
+            return 5;
+        }
+        return 0;
+    }
+#else
     if (result != 0) {
         switch ((u32)func_8005D92C(port)) {
         case 5:
         case 6:
-            if (((GbSavePortView *)D_80128570)[port].save_data.p[8] == 99 && ((GbSavePortView *)D_80128570)[port].save_data.p[3435] == 127) {
+            if (((GbSavePortView *)D_80128570)[port].save_data.p[8] == 99 && ((GbSavePortView *)D_80128570)[port].save_data.p[US_JP(3435, 3343)] == 127) {
                 break;
             }
             return 5;
@@ -928,6 +1224,7 @@ s8 GbSave_LoadMainSave(s32 port) {
         }
         return 0;
     }
+#endif
     return 3;
 }
 
@@ -940,7 +1237,7 @@ extern s32 GbSave_ReadGiftDataAndSyncFlags(s32);
 s32 GbSave_LoadMailAndGiftData(s32 arg0) {
     s32 result = 0;
     if ((((GbSavePortView *)D_80128570)[arg0].flags & 2) != 0) return 1;
-    ((GbSavePortView *)D_80128570)[arg0].unk_68 = (u8 *)main_pool_alloc_with_func(0x640, 0, arg0 + 0x44543230, (s32)GbSave_OnBufferFreed);
+    ((GbSavePortView *)D_80128570)[arg0].unk_68 = (u8 *)main_pool_alloc_with_func(US_JP(0x640, 0x600), 0, arg0 + 0x44543230, (s32)GbSave_OnBufferFreed);
     if (((GbSavePortView *)D_80128570)[arg0].unk_68 != NULL) {
         ((GbSavePortView *)D_80128570)[arg0].flags |= 2;
         result = GbSave_ReadGiftDataAndSyncFlags(arg0);
@@ -948,10 +1245,40 @@ s32 GbSave_LoadMailAndGiftData(s32 arg0) {
     }
     return result;
 }
+#ifdef VERSION_JP
+/* Kin Gin only: allocates the port's 0x180-byte Pokémon Center buffer (main pool tag 'PTP0' + port) and reads the block into it.
+ * Returns 1 if already loaded; frees the buffer on failure. */
+s32 func_jp_80059D94(s32 arg0) {
+    s32 result = 0;
+    if ((((GbSavePortView *)D_80128570)[arg0].flags & 8) != 0) return 1;
+    ((GbSavePortView *)D_80128570)[arg0].unk_6C = (u8 *)main_pool_alloc_with_func(0x180, 0, arg0 + 0x50545030, (s32)GbSave_OnBufferFreed);
+    if (((GbSavePortView *)D_80128570)[arg0].unk_6C != NULL) {
+        ((GbSavePortView *)D_80128570)[arg0].flags |= 8;
+        result = func_jp_8005878C(arg0);
+        if (result == 0) main_pool_try_free(((GbSavePortView *)D_80128570)[arg0].unk_6C);
+    }
+    return result;
+}
+
+/* Kin Gin only: allocates the port's 0x1000-byte download buffer (main pool tag 'DLD0' + port) and reads the block into it.
+ * Returns 1 if already loaded; frees the buffer on failure. */
+s32 func_jp_80059E54(s32 arg0) {
+    s32 result = 0;
+    if ((((GbSavePortView *)D_80128570)[arg0].flags & 0x10) != 0) return 1;
+    D_80128730[arg0] = main_pool_alloc_with_func(0x1000, 0, arg0 + 0x444C4430, (s32)GbSave_OnBufferFreed);
+    if (D_80128730[arg0] != NULL) {
+        ((GbSavePortView *)D_80128570)[arg0].flags |= 0x10;
+        result = func_jp_80058810(arg0);
+        if (result == 0) main_pool_try_free(D_80128730[arg0]);
+    }
+    return result;
+}
+#else
 /* Empty filler function after GbSave_LoadMailAndGiftData; nothing calls or references it. */
 void func_80059D00_padding(void) {}
 /* Empty filler function after GbSave_LoadMailAndGiftData; nothing calls or references it. */
 void func_80059D00_padding2(void) {}
+#endif
 
 extern s32 GbSave_IsGen1Cartridge(s32 arg0);
 /* Allocates the port's PC box buffer (main pool tag 'BOX0' + port; 0x34C0 bytes for Gen 1,
@@ -973,9 +1300,9 @@ s32 GbSave_LoadBoxData(s32 arg0)
         return 1;
     }
     if (GbSave_IsGen1Cartridge(arg0) != 0) {
-        p->unk_64 = (u8 *)main_pool_alloc_with_func(0x34C0, 0, arg0 + 0x424F5830, GbSave_OnBufferFreed);
+        p->unk_64 = (u8 *)main_pool_alloc_with_func(US_JP(0x34C0, 0x2B40), 0, arg0 + 0x424F5830, GbSave_OnBufferFreed);
     } else {
-        p->unk_64 = (u8 *)main_pool_alloc_with_func(0x3E40, 0, arg0 + 0x424F5830, GbSave_OnBufferFreed);
+        p->unk_64 = (u8 *)main_pool_alloc_with_func(US_JP(0x3E40, 0x2FE0), 0, arg0 + 0x424F5830, GbSave_OnBufferFreed);
     }
     if (p->unk_64 != NULL) {
         p->flags |= 4;
@@ -1012,9 +1339,25 @@ s32 GbSave_LoadRequestedBuffers(s32 port, u8 flags) {
         if (flags & 4) {
             result &= GbSave_LoadBoxData(port);
         }
+#ifdef VERSION_JP
+        if (GbSave_IsGen1Cartridge(port) == 0) {
+            if (flags & 2) {
+                result &= GbSave_LoadMailAndGiftData(port);
+            }
+            if (func_80057A5C(port) != 0) {
+                if (flags & 8) {
+                    result &= func_jp_80059D94(port);
+                }
+                if (flags & 0x10) {
+                    result &= func_jp_80059E54(port);
+                }
+            }
+        }
+#else
         if (GbSave_IsGen1Cartridge(port) == 0 && (flags & 2)) {
             result &= GbSave_LoadMailAndGiftData(port);
         }
+#endif
         if (GbTower_CheckPakRemoved(port, status) == 0) {
             Game_ShutdownAndLoadFragment(port, 2);
         }
@@ -1191,22 +1534,22 @@ void GbSave_CollectGen1FeatureFlags(s32 port) {
 
     save_data = ((GbSavePortView *)D_80128570)[port].save_data.p;
     ((GbSavePortView *)D_80128570)[port].unk_48 = GbSave_GetRecordCount(32, port, 0);
-    if (*(s8 *)(save_data + 0x477) & 0x20) {
+    if (*(s8 *)(save_data + US_JP(0x477, 0x46D)) & 0x20) {
         ((GbSavePortView *)D_80128570)[port].flags |= 0x200;
     }
-    if (*(s8 *)(save_data + 0x51D) & 1) {
+    if (*(s8 *)(save_data + US_JP(0x51D, 0x513)) & 1) {
         ((GbSavePortView *)D_80128570)[port].flags |= 0x400;
     }
     item_count = GbSave_GetRecordCount(43, port, 0);
     for (item_index = 0; item_index < item_count; item_index++) {
-        item = save_data[item_index * 2 + 0x4A];
+        item = save_data[item_index * 2 + US_JP(0x4A, 0x45)];
         if (item == RGBY_COIN_CASE) {
             ((GbSavePortView *)D_80128570)[port].flags |= 0x4000;
         }
     }
     item_count = GbSave_GetRecordCount(34, port, 0);
     for (item_index = 0; item_index < item_count; item_index++) {
-        item = save_data[item_index * 2 + 0x267];
+        item = save_data[item_index * 2 + US_JP(0x267, 0x25D)];
         if (item == RGBY_COIN_CASE) {
             ((GbSavePortView *)D_80128570)[port].flags |= 0x4000;
         }
@@ -1254,9 +1597,9 @@ void GbSave_CollectGsFeatureFlags(s32 port) {
     save_data = ((GbSavePortView *)port_state)->save_data.p;
     payload = save_data + 9;
     port_state[72] = GbSave_GetRecordCount(32, port, 0);
-    if (GbPak_ReadCommand(port, command_block, 0xBE0, 32) == 0 && command_block[5] != 255) {
+    if (GbPak_ReadCommand(port, command_block, US_JP(0xBE0, 0xB40), 32) == 0 && command_block[US_JP(5, 0x13)] != 255) {
         *(u32 *)port_state |= 0x1000;
-        if (command_block[4] != 0) {
+        if (command_block[US_JP(4, 0x12)] != 0) {
             *(u32 *)port_state |= 0x2000;
         }
     }
@@ -1266,15 +1609,15 @@ void GbSave_CollectGsFeatureFlags(s32 port) {
     if (GbSave_TestEventFlag(port, 31) != 0) {
         *(u32 *)port_state |= 0x100000;
     }
-    progress = payload[976];
+    progress = payload[US_JP(976, 945)];
     if (progress & 1) {
         *(u32 *)port_state |= 0x200;
     }
-    progress = payload[976];
+    progress = payload[US_JP(976, 945)];
     if (progress & 2) {
         *(u32 *)port_state |= 0x200000;
     }
-    progress = payload[976];
+    progress = payload[US_JP(976, 945)];
     if (progress & 64) {
         *(u32 *)port_state |= 0x80000;
     }
@@ -1284,7 +1627,7 @@ void GbSave_CollectGsFeatureFlags(s32 port) {
     if (item_count > 0) {
         item_cursor = payload;
         do {
-            item = item_cursor[item_index + 1089];
+            item = item_cursor[item_index + US_JP(1089, 1058)];
             if (item == COIN_CASE) {
                 *(u32 *)port_state |= 0x4000;
             }
@@ -1294,7 +1637,7 @@ void GbSave_CollectGsFeatureFlags(s32 port) {
     item_count = GbSave_GetRecordCount(32, port, 0);
     item_index = 0;
     if (item_count > 0) {
-        item_cursor = save_data + 2186;
+        item_cursor = save_data + US_JP(2186, 2110);
         do {
             GbSave_FlagEventMailItem(((u8 (*)[48])(item_cursor + 8))[item_index][1], &flags);
             item_index++;
@@ -1305,7 +1648,7 @@ void GbSave_CollectGsFeatureFlags(s32 port) {
     if (item_count > 0) {
         item_cursor = payload;
         do {
-            GbSave_FlagEventMailItem(((u8 (*)[2])(item_cursor + 1047))[item_index][0], &flags);
+            GbSave_FlagEventMailItem(((u8 (*)[2])(item_cursor + US_JP(1047, 1016)))[item_index][0], &flags);
             item_index++;
         } while (item_index < item_count);
     }
@@ -1314,7 +1657,7 @@ void GbSave_CollectGsFeatureFlags(s32 port) {
     if (item_count > 0) {
         item_cursor = payload;
         do {
-            item = ((u8 (*)[2])(item_cursor + 1142))[item_index][0];
+            item = ((u8 (*)[2])(item_cursor + US_JP(1142, 1111)))[item_index][0];
             if (item == COIN_CASE) {
                 *(u32 *)port_state |= 0x4000;
             }
@@ -1346,6 +1689,32 @@ u8 GbSave_AddCrystalKeyItemFlag(u8 arg0, u8 *arg1) {
     return *arg1;
 }
 
+#ifdef VERSION_JP
+/* Kin Gin only: returns 1 when address 0xE800 of port arg0 holds the complement of the byte at 0x9000 and that byte is not
+ * 0xFF. Also sets option flag 4 in the save file the first time. */
+u8 func_jp_8005AAB8(u8 arg0) {
+    u8 block_a[0x20];
+    u8 block_b[0x20];
+    u8 result = 0;
+    struct { u16 unknown_00; u16 flags; u32 unknown_04[3]; } options;
+
+    if (GbPak_ReadCommand(arg0, block_a, 0x9000, 0x20) == 0 && GbPak_ReadCommand(arg0, block_b, 0xE800, 0x20) == 0) {
+        if ((block_a[0] ^ block_b[0]) == 0xFF && block_a[0] != 0xFF) {
+            result = 1;
+        }
+    }
+    if (result) {
+        Save_GetOptions(&options);
+        if (!(options.flags & 4)) {
+            options.flags |= 4;
+            Save_SetOptions(&options);
+            Save_CommitTypedRecord(0x14, 0);
+        }
+    }
+    return result;
+}
+#endif
+
 extern s32 GbPak_ReadCommand(s32, u8 *, s32, s32);
 void GbSave_ReadAuxiliaryStatus(u8 port) {
     u8 block[32];
@@ -1367,32 +1736,39 @@ void GbSave_CollectCrystalFeatureFlags(s32 port) {
     u8 *port_state;
     s32 item_index;
     u8 command_block[32];
+#ifndef VERSION_JP
     struct { u16 unknown_00; u16 flags; u32 unknown_04[3]; } persistent_status;
+#endif
     port_state = (D_80128570 + port * 112);
     save_data = ((GbSavePortView *)port_state)->save_data.p;
     payload = save_data + 9;
     port_state[72] = GbSave_GetRecordCount(32, port, 0);
-    if (GbPak_ReadCommand(port, command_block, 0xBE0, 32) == 0 && command_block[5] != 255) {
+    if (GbPak_ReadCommand(port, command_block, US_JP(0xBE0, 0xB40), 32) == 0 && command_block[US_JP(5, 0x13)] != 255) {
         *(u32 *)port_state |= 0x1000;
-        if (command_block[4] != 0) {
+        if (command_block[US_JP(4, 0x12)] != 0) {
             *(u32 *)port_state |= 0x2000;
         }
     }
+#ifdef VERSION_JP
+    if (GbPak_ReadCommand(port, command_block, 0xAA20, 0x20) == 0 && (command_block[0x1E] == 1 || command_block[0x1E] == 2)) {
+        *(u32 *)port_state |= 0x40000;
+    }
+#endif
     if (GbSave_TestEventFlag(port, 68) != 0) {
         *(u32 *)port_state |= 0x800;
     }
     if (GbSave_TestEventFlag(port, 31) != 0) {
         *(u32 *)port_state |= 0x100000;
     }
-    progress_flags = payload[977];
+    progress_flags = payload[US_JP(977, 947)];
     if (progress_flags & 1) {
         *(u32 *)port_state |= 0x200;
     }
-    progress_flags = payload[977];
+    progress_flags = payload[US_JP(977, 947)];
     if (progress_flags & 2) {
         *(u32 *)port_state |= 0x200000;
     }
-    progress_flags = payload[977];
+    progress_flags = payload[US_JP(977, 947)];
     if (progress_flags & 64) {
         *(u32 *)port_state |= 0x80000;
     }
@@ -1402,7 +1778,7 @@ void GbSave_CollectCrystalFeatureFlags(s32 port) {
     if (item_count > 0) {
         item_cursor = payload;
         do {
-            current_item = item_cursor[item_index + 1090];
+            current_item = item_cursor[item_index + US_JP(1090, 1060)];
             if (current_item == COIN_CASE) {
                 *(u32 *)port_state |= 0x4000;
             }
@@ -1413,7 +1789,7 @@ void GbSave_CollectCrystalFeatureFlags(s32 port) {
     item_count = GbSave_GetRecordCount(32, port, 0);
     item_index = 0;
     if (item_count > 0) {
-        item_cursor = save_data + 2149;
+        item_cursor = save_data + US_JP(2149, 2074);
         do {
             GbSave_FlagEventMailItem(((u8 (*)[48])(item_cursor + 8))[item_index][1], &((u8 *)&item_and_features)[1]);
             item_index++;
@@ -1424,7 +1800,7 @@ void GbSave_CollectCrystalFeatureFlags(s32 port) {
     if (item_count > 0) {
         item_cursor = payload;
         do {
-            GbSave_FlagEventMailItem(((u8 (*)[2])(item_cursor + 1048))[item_index][0], &((u8 *)&item_and_features)[1]);
+            GbSave_FlagEventMailItem(((u8 (*)[2])(item_cursor + US_JP(1048, 1018)))[item_index][0], &((u8 *)&item_and_features)[1]);
             item_index++;
         } while (item_index < item_count);
     }
@@ -1433,7 +1809,7 @@ void GbSave_CollectCrystalFeatureFlags(s32 port) {
     if (item_count > 0) {
         item_cursor = payload;
         do {
-            current_item = ((u8 (*)[2])(item_cursor + 1143))[item_index][0];
+            current_item = ((u8 (*)[2])(item_cursor + US_JP(1143, 1113)))[item_index][0];
             if (current_item == COIN_CASE) {
                 *(u32 *)port_state |= 0x4000;
             }
@@ -1443,15 +1819,23 @@ void GbSave_CollectCrystalFeatureFlags(s32 port) {
             item_index++;
         } while (item_index < item_count);
     }
+#ifndef VERSION_JP
     Save_GetOptions(&persistent_status);
     if ((persistent_status.flags & 0x100) == 0) {
         persistent_status.flags |= 0x100;
         Save_SetOptions(&persistent_status);
         Save_CommitTypedRecord(20, 0);
     }
+#endif
     if (GbSave_TestEventFlag(port, 0x340) != 0) {
         ((u8 *)&item_and_features)[1] |= 0x10;
     }
+#ifdef VERSION_JP
+    if (func_jp_8005AAB8((u8)port) != 0) {
+        ((u8 *)&item_and_features)[1] |= 0x20;
+        *(u32 *)port_state |= 0x8000;
+    }
+#endif
     GbSave_ReadAuxiliaryStatus((u8)port);
     if (((u8 *)&item_and_features)[1] != Save_GetAcademyItemFlags()) {
         Save_SetAcademyItemFlags(((u8 *)&item_and_features)[1]);
@@ -1539,7 +1923,15 @@ s32 GbSave_ScanAllPorts(void) {
                 if (GbPak_DetectRam(i, entry + 0x28) == 0) {
                     Game_ShutdownAndLoadFragment(i, 2);
                 }
+#ifdef VERSION_JP
+                if (i == 0 && func_jp_800580E4(i) != 0) {
+                    func_jp_80058164(i);
+                } else {
+                    GbSave_LoadPortSave(i);
+                }
+#else
                 GbSave_LoadPortSave(i);
+#endif
             }
             GbTower_CheckPakRemoved(i, 0);
         }
@@ -1566,9 +1958,9 @@ void GbSave_SetGen1HasChangedBoxes(s32 arg0) {
     u16 value;
     if (GbSave_IsGen1Cartridge(arg0) != 0) {
         record = (s32)((unk_D_801285D0 *)D_801285D0)[arg0].unk_00;
-        value = GbData_ReadU16BE((u8 *)(record + 0x2CC));
+        value = GbData_ReadU16BE((u8 *)(record + US_JP(0x2CC, 0x2C2)));
         if ((value & 0x8000) == 0) {
-            GbData_WriteU16BE((u8 *)(record + 0x2CC), value | 0x8000);
+            GbData_WriteU16BE((u8 *)(record + US_JP(0x2CC, 0x2C2)), value | 0x8000);
         }
     }
 }
@@ -1634,15 +2026,54 @@ s32 GbSave_GetGen1BoxBuffer(s32 arg0, s32 arg1) {
     GbSavePortView *record = &((GbSavePortView *)D_80128570)[arg0];
     s32 base = (s32)record->save_data.p;
     s32 field = (s32)record->unk_64;
-    s32 product = arg1 * 0x462;
+    s32 product = arg1 * US_JP(0x462, 0x566);
     if ((s32)state > 0) {
-        if ((u32)(arg1 + 1) == state) result = base + 0xB40;
-        else if (arg1 < 6) result = field + product;
-        else result = field + product + 0x14;
+        if ((u32)(arg1 + 1) == state) result = base + US_JP(0xB40, 0xAAD);
+        else if (arg1 < US_JP(6, 4)) result = field + product;
+        else result = field + product + US_JP(0x14, 0x8);
     }
     return result;
 }
 
+#ifdef VERSION_JP
+u8 *GbSave_GetGen2BoxBuffer(s32 index, s32 box) {
+    u8 *result = 0;
+    s32 state = GbSave_GetCurrentBoxNumber(index);
+    u8 *base = ((unk_D_801285D0 *)D_801285D4)[index].unk_00;
+    if (state > 0) {
+        switch (box) {
+        case 0:
+            result = base;
+            break;
+        case 1:
+            result = base + 0x54A;
+            break;
+        case 2:
+            result = base + 0xA94;
+            break;
+        case 3:
+            result = base + 0xFDE;
+            break;
+        case 4:
+            result = base + 0x1528;
+            break;
+        case 5:
+            result = base + 0x1A72;
+            break;
+        case 6:
+            result = base + 0x2000;
+            break;
+        case 7:
+            result = base + 0x254A;
+            break;
+        case 8:
+            result = base + 0x2A94;
+            break;
+        }
+    }
+    return result;
+}
+#else
 u8 *GbSave_GetGen2BoxBuffer(s32 index, s32 box) {
     u8 *result = 0;
     s32 state = GbSave_GetCurrentBoxNumber(index);
@@ -1657,6 +2088,7 @@ u8 *GbSave_GetGen2BoxBuffer(s32 index, s32 box) {
     }
     return result;
 }
+#endif
 
 extern s32 GbText_IsValid(void *);
 extern void GbText_DecodeTrainerName10(void *, void *);
@@ -1664,10 +2096,10 @@ extern void GbText_DecodeTrainerName10(void *, void *);
  * name is not valid text. */
 void GbSave_ImportName(u8 *arg0, const u8 *arg1, const u8 *arg2)
 {
-    u8 buffer[11];
+    u8 buffer[US_JP(11, 6)];
 
-    _bcopy(arg1, (s32)buffer, 11);
-    buffer[10] = 0x50;
+    _bcopy(arg1, (s32)buffer, US_JP(11, 6));
+    buffer[US_JP(10, 5)] = 0x50;
     if (GbText_IsValid(buffer) != 0) {
         GbText_DecodeTrainerName10((void *)arg0, buffer);
     } else {
@@ -1683,13 +2115,13 @@ void GbSave_ReadGen1PartyPokemon(u8 *out, s32 port, s32 slot) {
     u8 *party;
     u8 *row;
     save = ((GbSavePortView *)D_80128570)[port].save_data.p;
-    party = save + 2476;
-    GbMon_UnpackGen1Party(out, save + 2484 + slot * 44);
+    party = save + US_JP(2476, 2389);
+    GbMon_UnpackGen1Party(out, save + US_JP(2484, 2397) + slot * 44);
     Pokemon_SanitizeImported(out, port, 1);
     row = ((GbSaveBoxName *)party)[slot];
-    bcopy(row + 272, out + 76, 11);
+    bcopy(row + 272, out + 76, US_JP(11, 6));
     row = Species_GetName(out[0]);
-    GbSave_ImportName(out + 52, (((GbSaveBoxName *)party)[slot]) + 338, row);
+    GbSave_ImportName(out + 52, (((GbSaveBoxName *)party)[slot]) + US_JP(338, 308), row);
     GbSave_ImportName(out + 64, (((GbSaveBoxName *)party)[slot]) + 272, ((GbSavePortView *)D_80128570)[port].trainer_name);
     out[30] = 0;
     if (out[0] == 25 && ((GbSavePortView *)D_80128570)[port].version == 4 &&
@@ -1705,13 +2137,13 @@ void GbSave_ReadGsPartyPokemon(u8 *out, s32 port, s32 slot) {
     u8 *party;
     u8 *row;
     save = ((GbSavePortView *)D_80128570)[port].save_data.p;
-    party = save + 2186;
-    GbMon_UnpackGen2Party(out, save + 2194 + slot * 48);
+    party = save + US_JP(2186, 2110);
+    GbMon_UnpackGen2Party(out, save + US_JP(2194, 2118) + slot * 48);
     Pokemon_SanitizeImported(out, port, 1);
     row = ((GbSaveBoxName *)party)[slot];
-    bcopy(row + 296, out + 76, 11);
+    bcopy(row + 296, out + 76, US_JP(11, 6));
     row = Species_GetName(out[0]);
-    GbSave_ImportName(out + 52, (((GbSaveBoxName *)party)[slot]) + 362, row);
+    GbSave_ImportName(out + 52, (((GbSaveBoxName *)party)[slot]) + US_JP(362, 332), row);
     GbSave_ImportName(out + 64, (((GbSaveBoxName *)party)[slot]) + 296, ((GbSavePortView *)D_80128570)[port].trainer_name);
     out[30] = 0;
     if (*(party + slot + 1) == 0xFD) {
@@ -1726,13 +2158,13 @@ void GbSave_ReadCrystalPartyPokemon(u8 *out, s32 port, s32 slot) {
     u8 *party;
     u8 *row;
     save = *(u8 **)(D_80128570 + port * 112 + 96);
-    party = save + 2149;
-    GbMon_UnpackGen2Party(out, save + 2157 + slot * 48);
+    party = save + US_JP(2149, 2074);
+    GbMon_UnpackGen2Party(out, save + US_JP(2157, 2082) + slot * 48);
     Pokemon_SanitizeImported(out, port, 1);
     row = ((GbSaveBoxName *)party)[slot];
-    bcopy(row + 296, out + 76, 11);
+    bcopy(row + 296, out + 76, US_JP(11, 6));
     row = Species_GetName(out[0]);
-    GbSave_ImportName(out + 52, (((GbSaveBoxName *)party)[slot]) + 362, row);
+    GbSave_ImportName(out + 52, (((GbSaveBoxName *)party)[slot]) + US_JP(362, 332), row);
     GbSave_ImportName(out + 64, (((GbSaveBoxName *)party)[slot]) + 296, D_80128570 + port * 112 + 82);
     out[30] = 0;
     if (*(party + slot + 1) == 0xFD) {
@@ -1766,9 +2198,9 @@ void GbSave_WriteGen1PartyPokemon(u8 *mon, s32 port, s32 slot) {
     u8 *base = ((GbSavePortView *)D_80128570)[port].save_data.p;
     GbSaveGen1PartyView *party;
 
-    party = (GbSaveGen1PartyView *)(base + 2476);
+    party = (GbSaveGen1PartyView *)(base + US_JP(2476, 2389));
     GbMon_PackGen1Party(party->pokemon[slot], mon);
-    bcopy(mon + 76, party->trainer_names[slot], 11);
+    bcopy(mon + 76, party->trainer_names[slot], US_JP(11, 6));
     GbText_EncodeTrainerName(party->nicknames[slot], (s8 *)(mon + 52));
     party->species[slot] = party->pokemon[slot][0];
 }
@@ -1784,10 +2216,10 @@ void GbSave_WriteGsPartyPokemon(u8 *arg0, s32 arg1, s32 arg2) {
     s32 base;
     s32 record;
     base = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
-    record = base + 0x88A;
-    GbData_WriteGen2PartyMon((u8 *)base + arg2 * 48 + 0x892, arg0);
-    _bcopy(arg0 + 0x4C, (u8 *)record + arg2 * 11 + 0x128, 11);
-    GbText_EncodeName((u8 *)record + arg2 * 11 + 0x16A, arg0 + 0x34);
+    record = base + US_JP(0x88A, 0x83E);
+    GbData_WriteGen2PartyMon((u8 *)base + arg2 * 48 + US_JP(0x892, 0x846), arg0);
+    _bcopy(arg0 + 0x4C, (u8 *)record + arg2 * US_JP(11, 6) + 0x128, US_JP(11, 6));
+    GbText_EncodeName((u8 *)record + arg2 * US_JP(11, 6) + US_JP(0x16A, 0x14C), arg0 + 0x34);
     if ((arg0[0x1E] & 1) != 0) *(u8 *)(record + arg2 + 1) = 0xFD;
     else *(u8 *)(record + arg2 + 1) = arg0[0];
 }
@@ -1801,10 +2233,10 @@ void GbSave_WriteCrystalPartyPokemon(u8 *arg0, s32 arg1, s32 arg2) {
     s32 base;
     s32 record;
     base = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
-    record = base + 0x865;
-    GbData_WriteGen2PartyMon((u8 *)base + arg2 * 0x30 + 0x86D, arg0);
-    _bcopy(arg0 + 0x4C, (u8 *)record + arg2 * 0xB + 0x128, 0xB);
-    GbText_EncodeName((u8 *)record + arg2 * 0xB + 0x16A, arg0 + 0x34);
+    record = base + US_JP(0x865, 0x81A);
+    GbData_WriteGen2PartyMon((u8 *)base + arg2 * 0x30 + US_JP(0x86D, 0x822), arg0);
+    _bcopy(arg0 + 0x4C, (u8 *)record + arg2 * US_JP(0xB, 6) + 0x128, US_JP(0xB, 6));
+    GbText_EncodeName((u8 *)record + arg2 * US_JP(0xB, 6) + US_JP(0x16A, 0x14C), arg0 + 0x34);
     if ((arg0[0x1E] & 1) != 0) *(u8 *)(record + arg2 + 1) = 0xFD;
     else *(u8 *)(record + arg2 + 1) = arg0[0];
 }
@@ -1839,7 +2271,7 @@ void GbSave_ReadGen1BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot) {
     if (base != 0) {
         GbMon_UnpackGen1Box(mon, base->pokemon[slot]);
         Pokemon_SanitizeImported(mon, port, 2);
-        bcopy(base->trainer_names[slot], mon + 76, 11);
+        bcopy(base->trainer_names[slot], mon + 76, US_JP(11, 6));
         GbSave_ImportName(mon + 52, base->nicknames[slot], (u8 *)Species_GetName(mon[0]));
         GbSave_ImportName(mon + 64, base->trainer_names[slot], ((GbSavePortView *)D_80128570)[port].trainer_name);
         mon[30] = 0;
@@ -1861,7 +2293,7 @@ void GbSave_ReadGen2BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot) {
     if (base != 0) {
         GbMon_UnpackGen2Box(mon, base->pokemon[slot]);
         Pokemon_SanitizeImported(mon, port, 0);
-        bcopy(base->trainer_names[slot], mon + 76, 11);
+        bcopy(base->trainer_names[slot], mon + 76, US_JP(11, 6));
         GbSave_ImportName(mon + 52, base->nicknames[slot], (u8 *)Species_GetName(mon[0]));
         GbSave_ImportName(mon + 64, base->trainer_names[slot], D_80128570 + port * 112 + 0x52);
         mon[30] = 0;
@@ -1892,7 +2324,7 @@ void GbSave_WriteGen1BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot) {
 
     if (base != 0) {
         GbMon_PackGen1Box(base->pokemon[slot], mon);
-        bcopy(mon + 76, base->trainer_names[slot], 11);
+        bcopy(mon + 76, base->trainer_names[slot], US_JP(11, 6));
         GbText_EncodeName(base->nicknames[slot], mon + 52);
         base->species[slot] = base->pokemon[slot][0];
     }
@@ -1909,7 +2341,7 @@ void GbSave_WriteGen2BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot) {
     if (base != 0) {
         GbMon_PackGen2Box(base->pokemon[slot], mon);
         GbText_EncodeName(base->nicknames[slot], mon + 52);
-        bcopy(mon + 76, base->trainer_names[slot], 11);
+        bcopy(mon + 76, base->trainer_names[slot], US_JP(11, 6));
         if (mon[30] & 1) {
             base->species[slot] = 0xFD;
         } else {
@@ -2016,7 +2448,7 @@ void GbSave_GetGen1ItemPair(s32 arg0, s32 arg1, s32 arg2) {
     s32 base = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     if (arg2 >= 0) {
         if (GbSave_GetRecordCount(0x22, arg1, 0) >= arg2) {
-            *(Pair *)arg0 = ((Pair *)(base + 0x267))[arg2];
+            *(Pair *)arg0 = ((Pair *)(base + US_JP(0x267, 0x25D)))[arg2];
         }
     }
 }
@@ -2030,7 +2462,7 @@ void GbSave_GetGsItemPair(s32 arg0, s32 arg1, s32 arg2) {
     base += 9;
     if (arg2 >= 0) {
         if (GbSave_GetRecordCount(0x22, arg1, 0) >= arg2) {
-            typedef struct {u8 a; u8 b;} Pair; *(Pair *)arg0 = ((Pair *)(base + 0x476))[arg2];
+            typedef struct {u8 a; u8 b;} Pair; *(Pair *)arg0 = ((Pair *)(base + US_JP(0x476, 0x457)))[arg2];
         }
     }
 }
@@ -2043,7 +2475,7 @@ void GbSave_GetCrystalItemPair(s32 arg0, s32 arg1, s32 arg2) {
     base += 9;
     if (arg2 >= 0) {
         if (GbSave_GetRecordCount(0x22, arg1, 0) >= arg2) {
-            typedef struct {u8 a; u8 b;} Pair; *(Pair *)arg0 = ((Pair *)(base + 0x477))[arg2];
+            typedef struct {u8 a; u8 b;} Pair; *(Pair *)arg0 = ((Pair *)(base + US_JP(0x477, 0x459)))[arg2];
         }
     }
 }
@@ -2076,7 +2508,7 @@ void GbSave_SetGen1ItemPair(s32 source, s32 port, s32 entry) {
     typedef struct { u8 first; u8 second; } Pair;
     s32 base = (s32)((unk_D_801285D0 *)D_801285D0)[port].unk_00;
     if ((entry >= 0) && (entry < 50)) {
-        ((Pair *)(base + 0x267))[entry] = *(Pair *)source;
+        ((Pair *)(base + US_JP(0x267, 0x25D)))[entry] = *(Pair *)source;
     }
 }
 
@@ -2089,7 +2521,7 @@ void GbSave_SetGsItemPair(s32 arg0, s32 arg1, s32 arg2)
     s32 temp_v0;
     temp_v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00 + 9;
     if ((arg2 >= 0) && (arg2 < 50)) {
-        ((Pair *)(temp_v0 + 0x476))[arg2] = *(Pair *)arg0;
+        ((Pair *)(temp_v0 + US_JP(0x476, 0x457)))[arg2] = *(Pair *)arg0;
     }
 }
 
@@ -2101,7 +2533,7 @@ void GbSave_SetCrystalItemPair(s32 arg0, s32 arg1, s32 arg2)
     s32 temp_v0;
     temp_v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00 + 9;
     if ((arg2 >= 0) && (arg2 < 50)) {
-        ((Pair *)(temp_v0 + 0x477))[arg2] = *(Pair *)arg0;
+        ((Pair *)(temp_v0 + US_JP(0x477, 0x459)))[arg2] = *(Pair *)arg0;
     }
 }
 
@@ -2180,7 +2612,7 @@ extern void _bzero(s32, s32);
 void GbSave_ReadGen1Inventory(s32 arg0, s32 arg1) {
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     _bzero(arg0, 0x98);
-    _bcopy(v0 + 0x49, arg0 + 0x39, 0x2A);
+    _bcopy(v0 + US_JP(0x49, 0x44), arg0 + 0x39, 0x2A);
 }
 
 /* Copies the Gold/Silver bag (0x98 bytes from SRAM 0x23E6: pokegold wTMsHMs, then the item, key item and ball
@@ -2188,14 +2620,14 @@ void GbSave_ReadGen1Inventory(s32 arg0, s32 arg1) {
  * pj64 (Dec 20 hunt on a382167): hit entering Pokemon Lab with a Gold Pak, called from GbSave_ReadInventoryPacket+0x50. */
 void GbSave_ReadGsInventory(s32 arg0, s32 arg1) {
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
-    _bcopy(v0 + 0x3E6, arg0, 0x98);
+    _bcopy(v0 + US_JP(0x3E6, 0x3C7), arg0, 0x98);
 }
 
 /* Crystal version of GbSave_ReadGsInventory: the bag starts at SRAM 0x23E7 (pokecrystal wTMsHMs).
  * Called by GbSave_ReadInventoryPacket. */
 void GbSave_ReadCrystalInventory(s32 arg0, s32 arg1) {
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
-    _bcopy(v0 + 0x3E7, arg0, 0x98);
+    _bcopy(v0 + US_JP(0x3E7, 0x3C9), arg0, 0x98);
 }
 
 /* Reads the bag inventory of port arg1 into packet arg0 for its version, then clamps the packet. */
@@ -2223,7 +2655,7 @@ void GbSave_ReadInventoryPacket(s32 arg0, s32 arg1) {
  * pj64 (Dec 20 hunt on a382167): hit committing Gen 1 Red Lab PC item changes, called from GbSave_WriteInventoryPacket+0x48. */
 void GbSave_WriteGen1Inventory(s32 arg0, s32 arg1) {
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
-    _bcopy(arg0 + 0x39, v0 + 0x49, 0x2A);
+    _bcopy(arg0 + 0x39, v0 + US_JP(0x49, 0x44), 0x2A);
 }
 
 /* Writes bag packet arg0 back to the Gold/Silver bag at SRAM 0x23E6 (pokegold wTMsHMs, 0x98 bytes).
@@ -2231,14 +2663,14 @@ void GbSave_WriteGen1Inventory(s32 arg0, s32 arg1) {
  * pj64 (Dec 20 hunt on a382167): hit committing Gold Lab PC/Gift item changes, called from GbSave_WriteInventoryPacket+0x58. */
 void GbSave_WriteGsInventory(s32 arg0, s32 arg1) {
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
-    _bcopy(arg0, v0 + 0x3E6, 0x98);
+    _bcopy(arg0, v0 + US_JP(0x3E6, 0x3C7), 0x98);
 }
 
 /* Writes bag packet arg0 back to the Crystal bag at SRAM 0x23E7 (pokecrystal wTMsHMs, 0x98 bytes).
  * Called by GbSave_WriteInventoryPacket. */
 void GbSave_WriteCrystalInventory(s32 arg0, s32 arg1) {
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
-    _bcopy(arg0, v0 + 0x3E7, 0x98);
+    _bcopy(arg0, v0 + US_JP(0x3E7, 0x3C9), 0x98);
 }
 
 extern u8 func_8005D92C(s32 index);
@@ -2273,13 +2705,13 @@ void GbSave_ReadMailboxMail(u8 *dest, s32 port, s32 entry) {
     u8 *mail = ((GbSavePortView *)D_80128570)[port].unk_68;
 
 
-    bcopy((((u8 (*)[47])mail)[entry]) + 1069, name, 8);
-    name[7] = 0x50;
+    bcopy((((u8 (*)[US_JP(47, 42)])mail)[entry]) + US_JP(1069, 959), name, US_JP(8, 5));
+    name[US_JP(7, 5)] = 0x50;
     if (GbText_IsValid(name) == 0) {
         GbText_EncodeName(name, ((GbSavePortView *)D_80128570)[port].trainer_name);
-        bcopy(name, (((u8 (*)[47])mail)[entry]) + 1069, 11);
+        bcopy(name, (((u8 (*)[US_JP(47, 42)])mail)[entry]) + US_JP(1069, 959), US_JP(11, 6));
     }
-    GbMail_ImportRecord(dest, (((u8 (*)[47])mail)[entry]) + 1036);
+    GbMail_ImportRecord(dest, (((u8 (*)[US_JP(47, 42)])mail)[entry]) + US_JP(1036, 926));
 }
 
 extern void GbMail_ExportRecord(s32, s32);
@@ -2287,9 +2719,9 @@ extern void GbMail_ExportRecord(s32, s32);
 /* Writes mail message `arg0` into mailbox slot `arg2` of port `arg1` (0x2F-byte mail entries from SRAM
  * 0x0A0C), the slot GbSave_ReadMailboxMail reads. */
 void GbSave_WriteMailboxMail(s32 arg0, s32 arg1, s32 arg2) {
-    s32 offset = arg2 * 47;
+    s32 offset = arg2 * US_JP(47, 42);
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D8)[arg1].unk_00;
-    GbMail_ExportRecord(v0 + offset + 0x40C, arg0);
+    GbMail_ExportRecord(v0 + offset + US_JP(0x40C, 0x39E), arg0);
 }
 
 /* Reads party mail entry arg2 (record type 37) of port arg1 into arg0 from the 'DT20' buffer at +0x11A,
@@ -2300,22 +2732,72 @@ void GbSave_ReadPartyMail(u8 *dest, s32 port, s32 entry) {
     u8 *mail = ((GbSavePortView *)D_80128570)[port].unk_68;
 
 
-    bcopy((((u8 (*)[47])mail)[entry]) + 315, name, 8);
-    name[7] = 0x50;
+    bcopy((((u8 (*)[US_JP(47, 42)])mail)[entry]) + US_JP(315, 285), name, US_JP(8, 5));
+    name[US_JP(7, 5)] = 0x50;
     if (GbText_IsValid(name) == 0) {
         GbText_EncodeName(name, ((GbSavePortView *)D_80128570)[port].trainer_name);
-        bcopy(name, (((u8 (*)[47])mail)[entry]) + 315, 11);
+        bcopy(name, (((u8 (*)[US_JP(47, 42)])mail)[entry]) + US_JP(315, 285), US_JP(11, 6));
     }
-    GbMail_ImportRecord(dest, (((u8 (*)[47])mail)[entry]) + 282);
+    GbMail_ImportRecord(dest, (((u8 (*)[US_JP(47, 42)])mail)[entry]) + US_JP(282, 252));
 }
 
 /* Writes mail message `arg0` into party mail slot `arg2` of port `arg1` (0x2F-byte mail entries from
  * SRAM 0x071A), the slot GbSave_ReadPartyMail reads. */
 void GbSave_WritePartyMail(s32 arg0, s32 arg1, s32 arg2) {
-    s32 offset = arg2 * 47;
+    s32 offset = arg2 * US_JP(47, 42);
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D8)[arg1].unk_00;
-    GbMail_ExportRecord(v0 + offset + 0x11A, arg0);
+    GbMail_ExportRecord(v0 + offset + US_JP(0x11A, 0xFC), arg0);
 }
+
+#ifdef VERSION_JP
+/* Kin Gin only: copies entry arg2 of the port's five 0x44-byte download records to arg0. */
+void func_jp_8005CC74(GbSaveDownloadRecordB *arg0, s32 arg1, s32 arg2) {
+    *arg0 = ((GbSaveDownloadBlock **)D_80128730)[arg1]->unk_D84[arg2].unk_00;
+}
+
+/* Kin Gin only: copies arg0 to entry arg2 of the port's five 0x44-byte download records. */
+void func_jp_8005CCD4(GbSaveDownloadRecordB *arg0, s32 arg1, s32 arg2) {
+    ((GbSaveDownloadBlock **)D_80128730)[arg1]->unk_D84[arg2].unk_00 = *arg0;
+}
+
+/* Kin Gin only: copies entry arg2 of the port's three 0x480-byte download records to arg0. */
+void func_jp_8005CD34(GbSaveDownloadEntryA *arg0, s32 arg1, s32 arg2) {
+    *arg0 = ((GbSaveDownloadBlock **)D_80128730)[arg1]->unk_004[arg2];
+}
+
+/* Kin Gin only: copies arg0 to entry arg2 of the port's three 0x480-byte download records. */
+void func_jp_8005CD88(GbSaveDownloadEntryA *arg0, s32 arg1, s32 arg2) {
+    ((GbSaveDownloadBlock **)D_80128730)[arg1]->unk_004[arg2] = *arg0;
+}
+
+/* Kin Gin only: unpacks the team in the port's Pokémon Center block into arg0, checking its Pokémon and replacing names that
+ * cannot be read. */
+void func_jp_8005CDDC(GbTeam *arg0, s32 arg1) {
+    u8 *data = ((GbSavePortView *)D_80128570)[arg1].unk_6C + 1;
+    s32 i;
+
+    _bzero(arg0, sizeof(GbTeam));
+    func_800627F0(arg0, data);
+    for (i = 0; i < 6; i++) {
+        if (arg0->pokemon[i][0] == 0) {
+            break;
+        }
+        if (arg0->pokemon[i][0x1D] == 5 && *(u16 *)&arg0->pokemon[i][0x26] == 0) {
+            arg0->pokemon[i][0x1E] |= 1;
+        }
+        Pokemon_SanitizeImported(arg0->pokemon[i], arg1, 1);
+        _bcopy(data + 0x2C + i * 6, &arg0->pokemon[i][0x4C], 6);
+        GbSave_ImportName(&arg0->pokemon[i][0x34], data + 8 + i * 6, Species_GetName(arg0->pokemon[i][0]));
+        GbSave_ImportName(&arg0->pokemon[i][0x40], data + 0x2C + i * 6, ((GbSavePortView *)D_80128570)[arg1].trainer_name);
+        GbSave_ImportName((u8 *)arg0->name, data, ((GbSavePortView *)D_80128570)[arg1].trainer_name);
+    }
+}
+
+/* Kin Gin only: packs the team arg0 into the port's Pokémon Center block. */
+void func_jp_8005CF40(GbTeam *arg0, s32 arg1) {
+    func_800627FC(((GbSavePortView *)D_80128570)[arg1].unk_6C + 1, arg0);
+}
+#endif
 
 s32 GbSave_IsRecordTypeAvailable(u8 port, u8 selector) {
     switch (selector) {
@@ -2351,7 +2833,7 @@ s32 GbSave_GetRecordCapacity(s32 selector) {
         result = 6;
         break;
     case 33:
-        result = 20;
+        result = US_JP(20, 30);
         break;
     case 34:
         result = 50;
@@ -2399,9 +2881,9 @@ s32 GbSave_GetRecordListCount(s32 arg0, s32 arg1) {
     switch ((s32)arg1) {
     case 0x21:
         if (GbSave_IsGen1Cartridge(arg0) != 0) {
-            result = 0xC;
+            result = US_JP(0xC, 8);
         } else {
-            result = 0xE;
+            result = US_JP(0xE, 9);
         }
         break;
     case 0x20:
@@ -2422,10 +2904,10 @@ s32 GbSave_GetRecordSize(s32 selector) {
     s32 result = 0;
     switch (selector) {
     case 32:
-        result = 88;
+        result = US_JP(88, 84);
         break;
     case 33:
-        result = 88;
+        result = US_JP(88, 84);
         break;
     case 34:
         result = 2;
@@ -2443,10 +2925,10 @@ s32 GbSave_GetRecordSize(s32 selector) {
         result = 68;
         break;
     case 39:
-        result = 1168;
+        result = US_JP(1168, 1152);
         break;
     case 40:
-        result = 437;
+        result = US_JP(437, 372);
         break;
     }
     return result;
@@ -2463,19 +2945,19 @@ s32 GbSave_GetGen1RecordCount(s32 arg0, s32 arg1, s32 arg2) {
 
     switch (arg0) {
     case 0x20:
-        result = record[0x9AC];
+        result = record[US_JP(0x9AC, 0x955)];
         break;
     case 0x21:
         result = GbSave_GetBoxCount(arg1, arg2);
         break;
     case 0x22:
-        result = record[0x266];
+        result = record[US_JP(0x266, 0x25C)];
         break;
     case 0x23:
         result = 1;
         break;
     case 0x2B:
-        result = record[0x49];
+        result = record[US_JP(0x49, 0x44)];
         break;
     }
 
@@ -2498,19 +2980,19 @@ s32 GbSave_GetGsRecordCount(s32 selector, s32 port, s32 box) {
 
     switch (selector) {
     case 32:
-        result = data[2186];
+        result = data[US_JP(2186, 2110)];
         break;
     case 33:
         result = GbSave_GetBoxCount(port, box);
         break;
     case 34:
-        result = data[1150];
+        result = data[US_JP(1150, 1119)];
         break;
     case 35:
         result = 1;
         break;
     case 36:
-        result = mail[1035];
+        result = mail[US_JP(1035, 925)];
         if (result >= 11) {
             result = 0;
         }
@@ -2522,13 +3004,13 @@ s32 GbSave_GetGsRecordCount(s32 selector, s32 port, s32 box) {
         result = 57;
         break;
     case 43:
-        result = data[1055];
+        result = data[US_JP(1055, 1024)];
         break;
     case 44:
-        result = data[1097];
+        result = data[US_JP(1097, 1066)];
         break;
     case 45:
-        result = data[1124];
+        result = data[US_JP(1124, 1093)];
         break;
     }
     if (result < GbSave_GetRecordCapacity(selector)) {
@@ -2550,19 +3032,19 @@ s32 GbSave_GetCrystalRecordCount(s32 selector, s32 port, s32 box) {
 
     switch (selector) {
     case 32:
-        result = data[2149];
+        result = data[US_JP(2149, 2074)];
         break;
     case 33:
         result = GbSave_GetBoxCount(port, box);
         break;
     case 34:
-        result = data[1151];
+        result = data[US_JP(1151, 1121)];
         break;
     case 35:
         result = 1;
         break;
     case 36:
-        result = mail[1035];
+        result = mail[US_JP(1035, 925)];
         if (result >= 11) {
             result = 0;
         }
@@ -2583,13 +3065,13 @@ s32 GbSave_GetCrystalRecordCount(s32 selector, s32 port, s32 box) {
         result = 57;
         break;
     case 43:
-        result = data[1056];
+        result = data[US_JP(1056, 1026)];
         break;
     case 44:
-        result = data[1098];
+        result = data[US_JP(1098, 1068)];
         break;
     case 45:
-        result = data[1125];
+        result = data[US_JP(1125, 1095)];
         break;
     }
     if (result < GbSave_GetRecordCapacity(selector)) {
@@ -2635,15 +3117,15 @@ void GbSave_TruncateGen1RecordCount(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg3 < GbSave_GetRecordCount(arg0, arg1, arg2)) {
         switch (arg0) {
         case 0x20:
-            record[0x9AC] = arg3;
-            record[arg3 + 0x9AD] = 0xFF;
+            record[US_JP(0x9AC, 0x955)] = arg3;
+            record[arg3 + US_JP(0x9AD, 0x956)] = 0xFF;
             break;
         case 0x21:
             GbSave_SetBoxCount(arg1, arg2, arg3);
             break;
         case 0x22:
-            record[0x266] = arg3;
-            record[arg3 * 2 + 0x267] = 0xFF;
+            record[US_JP(0x266, 0x25C)] = arg3;
+            record[arg3 * 2 + US_JP(0x267, 0x25D)] = 0xFF;
             break;
         case 0x23:
             break;
@@ -2661,16 +3143,16 @@ void GbSave_TruncateGsRecordCount(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg3 < GbSave_GetRecordCount(arg0, arg1, arg2)) {
         switch (arg0) {
         case 0x20:
-            base[0x88A] = arg3;
-            base[arg3 + 0x88B] = 0xFF;
+            base[US_JP(0x88A, 0x83E)] = arg3;
+            base[arg3 + US_JP(0x88B, 0x83F)] = 0xFF;
             break;
         case 0x21:
             GbSave_SetBoxCount(arg1, arg2, arg3);
             break;
         case 0x22:
-            base[0x47E] = arg3;
-            base[arg3 * 2 + 0x47F] = 0xFF;
-            base[arg3 * 2 + 0x480] = 1;
+            base[US_JP(0x47E, 0x45F)] = arg3;
+            base[arg3 * 2 + US_JP(0x47F, 0x460)] = 0xFF;
+            base[arg3 * 2 + US_JP(0x480, 0x461)] = 1;
             break;
         case 0x24:
             data->unk_40B = arg3;
@@ -2687,22 +3169,22 @@ void GbSave_TruncateCrystalRecordCount(s32 selector, s32 port, s32 box, s32 coun
     if (count < GbSave_GetRecordCount(selector, port, box)) {
         switch (selector) {
         case 32:
-            data[2149] = count;
-            data[2150 + count] = 0xFF;
+            data[US_JP(2149, 2074)] = count;
+            data[US_JP(2150, 2075) + count] = 0xFF;
             break;
         case 33:
             GbSave_SetBoxCount(port, box, count);
             break;
         case 34:
-            data[1151] = count;
-            data[1152 + count * 2] = 0xFF;
-            data[1153 + count * 2] = 1;
+            data[US_JP(1151, 1121)] = count;
+            data[US_JP(1152, 1122) + count * 2] = 0xFF;
+            data[US_JP(1153, 1123) + count * 2] = 1;
             break;
         case 35:
         case 37:
             break;
         case 36:
-            mail[1035] = count;
+            mail[US_JP(1035, 925)] = count;
             break;
         case 38:
             ((u8 *)D_80128730[port])[1] = count;
@@ -2757,15 +3239,15 @@ void GbSave_IncrementGen1RecordCount(s32 arg0, s32 arg1, s32 arg2)
         count++;
         switch (arg0) {
             case 0x20:
-                data[0x9AC] = count;
-                data[count + 0x9AD] = 0xFF;
+                data[US_JP(0x9AC, 0x955)] = count;
+                data[count + US_JP(0x9AD, 0x956)] = 0xFF;
                 break;
             case 0x21:
                 GbSave_SetBoxCount(arg1, arg2, count);
                 break;
             case 0x22:
-                data[0x266] = count;
-                data[count * 2 + 0x267] = 0xFF;
+                data[US_JP(0x266, 0x25C)] = count;
+                data[count * 2 + US_JP(0x267, 0x25D)] = 0xFF;
                 break;
             case 0x23:
                 break;
@@ -2786,15 +3268,15 @@ void GbSave_IncrementGsRecordCount(s32 arg0, s32 arg1, s32 arg2) {
         result++;
         switch (arg0) {
         case 0x20:
-            base[0x88A] = result;
-            base[result + 0x88B] = 0xFF;
+            base[US_JP(0x88A, 0x83E)] = result;
+            base[result + US_JP(0x88B, 0x83F)] = 0xFF;
             break;
         case 0x21:
             GbSave_SetBoxCount(arg1, arg2, result);
             break;
         case 0x22:
-            base[0x47E] = result;
-            base[result * 2 + 0x47F] = 0xFF;
+            base[US_JP(0x47E, 0x45F)] = result;
+            base[result * 2 + US_JP(0x47F, 0x460)] = 0xFF;
             break;
         case 0x24:
             data->unk_40B = result;
@@ -2815,21 +3297,21 @@ void GbSave_IncrementCrystalRecordCount(s32 selector, s32 port, s32 box) {
         count++;
         switch (selector) {
         case 32:
-            data[2149] = count;
-            data[2150 + count] = 0xFF;
+            data[US_JP(2149, 2074)] = count;
+            data[US_JP(2150, 2075) + count] = 0xFF;
             break;
         case 33:
             GbSave_SetBoxCount(port, box, count);
             break;
         case 34:
-            data[1151] = count;
-            data[1152 + count * 2] = 0xFF;
+            data[US_JP(1151, 1121)] = count;
+            data[US_JP(1152, 1122) + count * 2] = 0xFF;
             break;
         case 35:
         case 37:
             break;
         case 36:
-            mail[1035] = count;
+            mail[US_JP(1035, 925)] = count;
             break;
         case 38:
             ((u8 *)D_80128730[port])[1] = count;
@@ -2893,8 +3375,18 @@ s32 GbSave_ReadRecord(s32 selector, s32 port, s32 box, s32 slot, s32 output) {
             GbSave_ReadPartyMail((u8 *)output, port, slot);
             break;
         case 38:
+#ifdef VERSION_JP
+            func_jp_8005CC74((GbSaveDownloadRecordB *)output, port, slot);
+            break;
+        case 39:
+            func_jp_8005CD34((GbSaveDownloadEntryA *)output, port, slot);
+            break;
+        case 40:
+            func_jp_8005CDDC((GbTeam *)output, port);
+#else
         case 39:
         case 40:
+#endif
             break;
         }
         result = 1;
@@ -2932,8 +3424,18 @@ s32 GbSave_WriteRecord(s32 selector, s32 port, s32 box, s32 slot, s32 input) {
             GbSave_WritePartyMail(input, port, slot);
             break;
         case 38:
+#ifdef VERSION_JP
+            func_jp_8005CCD4((GbSaveDownloadRecordB *)input, port, slot);
+            break;
+        case 39:
+            func_jp_8005CD88((GbSaveDownloadEntryA *)input, port, slot);
+            break;
+        case 40:
+            func_jp_8005CF40((GbTeam *)input, port);
+#else
         case 39:
         case 40:
+#endif
             break;
         }
         if (slot == count) {
@@ -3003,7 +3505,7 @@ s32 GbSave_GetTrainerId(s32 arg0)
         case 2:
         case 3:
         case 4:
-            return GbData_ReadU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x85);
+            return GbData_ReadU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + US_JP(0x85, 0x7B));
         case 5:
         case 6:
             return GbData_ReadU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 9);
@@ -3022,7 +3524,7 @@ void GbSave_SetTrainerId(s32 arg0, u16 arg1) {
     if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) != 0) {
         switch (func_8005D92C(arg0)) {
             case 1: case 2: case 3: case 4:
-                GbData_WriteU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x85, arg1);
+                GbData_WriteU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + US_JP(0x85, 0x7B), arg1);
                 break;
             case 5: case 6:
                 GbData_WriteU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x9, arg1);
@@ -3048,7 +3550,7 @@ s32 GbSave_GetCurrentBoxNumber(s32 port) {
             case 2:
             case 3:
             case 4:
-                result = GbData_ReadU16BE(((GbSavePortView *)D_80128570)[port].save_data.p + 0x2CC) >> 8;
+                result = GbData_ReadU16BE(((GbSavePortView *)D_80128570)[port].save_data.p + US_JP(0x2CC, 0x2C2)) >> 8;
                 if (result & 0x80) {
                     result = (result & 0x7F) + 1;
                 } else {
@@ -3057,10 +3559,10 @@ s32 GbSave_GetCurrentBoxNumber(s32 port) {
                 break;
             case 5:
             case 6:
-                result = ((GbSavePortView *)D_80128570)[port].save_data.p[0x724] + 1;
+                result = ((GbSavePortView *)D_80128570)[port].save_data.p[US_JP(0x724, 0x705)] + 1;
                 break;
             case 7:
-                result = ((GbSavePortView *)D_80128570)[port].save_data.p[0x700] + 1;
+                result = ((GbSavePortView *)D_80128570)[port].save_data.p[US_JP(0x700, 0x6E2)] + 1;
                 break;
         }
     }
@@ -3197,7 +3699,7 @@ void GbSave_SetMysteryGiftPartnerId(s32 arg0, u8 arg1, u16 arg2) {
     u8 index = arg1;
     u16 value = arg2;
     if ((entry->flags & 2) != 0 && index < 5) {
-        GbData_WriteU16BE(entry->unk_68 + index * 2 + 0x5E6, value);
+        GbData_WriteU16BE(entry->unk_68 + index * 2 + US_JP(0x5E6, 0x554), value);
     }
 }
 
@@ -3213,7 +3715,7 @@ s32 GbSave_IsGiftTrainerUnrecorded(s32 index, u16 value) {
         if (count != 0xFF) {
             result = 1;
             for (i = 0; i < count; i++) {
-                if (value == GbData_ReadU16BE(record->unk_68 + i * 2 + 0x5E6)) {
+                if (value == GbData_ReadU16BE(record->unk_68 + i * 2 + US_JP(0x5E6, 0x554))) {
                     result = 0;
                     break;
                 }
@@ -3239,13 +3741,13 @@ void GbSave_SetTrainerHouseEntry(u8 arg0, void *arg1) {
  * Called by func_81C007A4 (//@src/fragments/mystery_gift_support/fragment88_code.c). */
 void GbSave_GetMysteryGiftTimer(u8 arg0, void *arg1) {
     s32 idx = arg0;
-    _bcopy(((unk_D_801285D0 *)D_801285D8)[idx].unk_00 + 0x5FA, arg1, 3);
+    _bcopy(((unk_D_801285D0 *)D_801285D8)[idx].unk_00 + US_JP(0x5FA, 0x568), arg1, 3);
 }
 
 /* Writes 3 bytes from arg1 back to SRAM 0xABFA (pokegold/pokecrystal sMysteryGiftTimer) in the port's bank-0 buffer.
  * Called by func_81C007A4 (//@src/fragments/mystery_gift_support/fragment88_code.c). */
 void GbSave_SetMysteryGiftTimer(u8 arg0, void *arg1) {
-    _bcopy(arg1, ((unk_D_801285D0 *)D_801285D8)[arg0].unk_00 + 0x5FA, 3);
+    _bcopy(arg1, ((unk_D_801285D0 *)D_801285D8)[arg0].unk_00 + US_JP(0x5FA, 0x568), 3);
 }
 
 /* If the port's main save is loaded, copies its version, cached checksum low byte and trainer ID into arg1 and
@@ -3289,12 +3791,12 @@ void GbSave_BuildGen1SpeciesBitmap(s32 port) {
     u8 *second_bank;
     boxes = ((GbSavePortView *)D_80128570)[port].unk_64;
     save = ((GbSavePortView *)D_80128570)[port].save_data.p;
-    second_bank = ((GbSavePortView *)D_80128570)[port].unk_64 + 6752;
+    second_bank = ((GbSavePortView *)D_80128570)[port].unk_64 + US_JP(6752, 5536);
     bitmap = (s32)((GbSavePortView *)D_80128570)[port].unk_08;
     _bzero(bitmap, 32);
-    GbSave_MarkSpeciesInBitmap(bitmap, save[2476], (s32)(save + 2477), 0);
-    GbSave_MarkSpeciesInBitmap(bitmap, save[2880], (s32)(save + 2881), 0);
-    for (offset = 0; offset != 6732; offset += 1122) {
+    GbSave_MarkSpeciesInBitmap(bitmap, save[US_JP(2476, 2389)], (s32)(save + US_JP(2477, 2390)), 0);
+    GbSave_MarkSpeciesInBitmap(bitmap, save[US_JP(2880, 2733)], (s32)(save + US_JP(2881, 2734)), 0);
+    for (offset = 0; offset != US_JP(6732, 5528); offset += US_JP(1122, 1382)) {
         GbSave_MarkSpeciesInBitmap(bitmap, boxes[offset], (s32)(boxes + offset + 1), 0);
         GbSave_MarkSpeciesInBitmap(bitmap, second_bank[offset], (s32)(second_bank + offset + 1), 0);
     }
@@ -3305,6 +3807,21 @@ extern void GbSave_MarkSpeciesInBitmap(s32, s32, s32, s32);
  * and species list (pokegold/pokecrystal sBoxCount, sBoxSpecies) at buffer offsets 0x450 * k (sBox1-sBox7, SRAM
  * 0x4000) and 0x2000 + 0x450 * k (sBox8-sBox14, SRAM 0x6000). Called by GbSave_BuildGsSpeciesBitmap and
  * GbSave_BuildCrystalSpeciesBitmap. */
+#ifdef VERSION_JP
+void GbSave_AddGen2BoxSpeciesToBitmap(u8 arg0, s32 arg1) {
+    u8 *base = ((unk_D_801285D0 *)D_801285D4)[arg0].unk_00;
+
+    GbSave_MarkSpeciesInBitmap(arg1, base[0], (s32)base + 1, 1);
+    GbSave_MarkSpeciesInBitmap(arg1, base[0x54A], (s32)base + 0x54B, 1);
+    GbSave_MarkSpeciesInBitmap(arg1, base[0xA94], (s32)base + 0xA95, 1);
+    GbSave_MarkSpeciesInBitmap(arg1, base[0xFDE], (s32)base + 0xFDF, 1);
+    GbSave_MarkSpeciesInBitmap(arg1, base[0x1528], (s32)base + 0x1529, 1);
+    GbSave_MarkSpeciesInBitmap(arg1, base[0x1A72], (s32)base + 0x1A73, 1);
+    GbSave_MarkSpeciesInBitmap(arg1, base[0x2000], (s32)base + 0x2001, 1);
+    GbSave_MarkSpeciesInBitmap(arg1, base[0x254A], (s32)base + 0x254B, 1);
+    GbSave_MarkSpeciesInBitmap(arg1, base[0x2A94], (s32)base + 0x2A95, 1);
+}
+#else
 void GbSave_AddGen2BoxSpeciesToBitmap(u8 arg0, s32 arg1) {
     u8 *base;
     s32 offset;
@@ -3327,6 +3844,7 @@ void GbSave_AddGen2BoxSpeciesToBitmap(u8 arg0, s32 arg1) {
         address2 += 0x450;
     } while (offset != limit);
 }
+#endif
 
 extern void _bzero(s32, s32);
 extern void GbSave_MarkSpeciesInBitmap(s32, s32, s32, s32);
@@ -3342,7 +3860,7 @@ void GbSave_BuildGsSpeciesBitmap(s32 arg0) {
     sp20 = ((GbSavePortView *)D_80128570)[arg0].save_data.p;
     sp1C = (s32)((GbSavePortView *)D_80128570)[arg0].unk_08;
     _bzero(sp1C, 0x20);
-    GbSave_MarkSpeciesInBitmap(sp1C, sp20[0x88A], (s32)(sp20 + 0x88B), 1);
+    GbSave_MarkSpeciesInBitmap(sp1C, sp20[US_JP(0x88A, 0x83E)], (s32)(sp20 + US_JP(0x88B, 0x83F)), 1);
     GbSave_AddGen2BoxSpeciesToBitmap((u8)arg0, sp1C);
 }
 
@@ -3355,7 +3873,7 @@ void GbSave_BuildCrystalSpeciesBitmap(s32 arg0) {
     sp20 = ((GbSavePortView *)D_80128570)[arg0].save_data.p;
     sp1C = (s32)((GbSavePortView *)D_80128570)[arg0].unk_08;
     _bzero(sp1C, 0x20);
-    GbSave_MarkSpeciesInBitmap(sp1C, sp20[0x865], (s32)(sp20 + 0x866), 1);
+    GbSave_MarkSpeciesInBitmap(sp1C, sp20[US_JP(0x865, 0x81A)], (s32)(sp20 + US_JP(0x866, 0x81B)), 1);
     GbSave_AddGen2BoxSpeciesToBitmap((u8)arg0, sp1C);
 }
 
@@ -3391,19 +3909,19 @@ s32 GbSave_GetSpeciesProgressLevel(s32 arg0, s32 arg1) {
         case 2:
         case 3:
         case 4:
-            first = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0x23;
-            second = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0x36;
+            first = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + US_JP(0x23, 0x1E);
+            second = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + US_JP(0x36, 0x31);
             limit = 151;
             break;
         case 5:
         case 6:
-            first = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0xA4C;
-            second = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0xA6C;
+            first = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + US_JP(0xA4C, 0x9CE);
+            second = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + US_JP(0xA6C, 0x9EE);
             limit = 251;
             break;
         case 7:
-            first = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0xA27;
-            second = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0xA47;
+            first = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + US_JP(0xA27, 0x9AA);
+            second = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + US_JP(0xA47, 0x9CA);
             limit = 251;
             break;
     }
@@ -3435,23 +3953,23 @@ void GbSave_SetSeenOwnedBits(s32 port, s32 species, u16 dvs, s32 discovery_state
         case 2:
         case 3:
         case 4:
-            owned = *(u8 **)(D_801285D0 + port_record * 112) + 35;
-            seen = *(u8 **)(D_801285D0 + port_record * 112) + 54;
+            owned = *(u8 **)(D_801285D0 + port_record * 112) + US_JP(35, 30);
+            seen = *(u8 **)(D_801285D0 + port_record * 112) + US_JP(54, 49);
             species_limit = 151;
             break;
         case 5:
         case 6:
-            owned = *(u8 **)(D_801285D0 + port_record * 112) + 2636;
-            seen = *(u8 **)(D_801285D0 + port_record * 112) + 2668;
-            unown_forms = *(u8 **)(D_801285D0 + port_record * 112) + 2700;
-            first_unown_form = *(u8 **)(D_801285D0 + port_record * 112) + 2727;
+            owned = *(u8 **)(D_801285D0 + port_record * 112) + US_JP(2636, 2510);
+            seen = *(u8 **)(D_801285D0 + port_record * 112) + US_JP(2668, 2542);
+            unown_forms = *(u8 **)(D_801285D0 + port_record * 112) + US_JP(2700, 2574);
+            first_unown_form = *(u8 **)(D_801285D0 + port_record * 112) + US_JP(2727, 2601);
             species_limit = 251;
             break;
         case 7:
-            owned = *(u8 **)(D_801285D0 + port_record * 112) + 2599;
-            seen = *(u8 **)(D_801285D0 + port_record * 112) + 2631;
-            unown_forms = *(u8 **)(D_801285D0 + port_record * 112) + 2663;
-            first_unown_form = *(u8 **)(D_801285D0 + port_record * 112) + 2690;
+            owned = *(u8 **)(D_801285D0 + port_record * 112) + US_JP(2599, 2474);
+            seen = *(u8 **)(D_801285D0 + port_record * 112) + US_JP(2631, 2506);
+            unown_forms = *(u8 **)(D_801285D0 + port_record * 112) + US_JP(2663, 2538);
+            first_unown_form = *(u8 **)(D_801285D0 + port_record * 112) + US_JP(2690, 2565);
             species_limit = 251;
             break;
     }
@@ -3516,16 +4034,16 @@ s32 GbSave_CountSeenSpecies(s32 arg0) {
     case 2:
     case 3:
     case 4:
-        address = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0x36;
+        address = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + US_JP(0x36, 0x31);
         value = 0x97;
         break;
     case 5:
     case 6:
-        address = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0xA6C;
+        address = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + US_JP(0xA6C, 0x9EE);
         value = 0xFB;
         break;
     case 7:
-        address = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0xA47;
+        address = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + US_JP(0xA47, 0x9CA);
         value = 0xFB;
         break;
     }
@@ -3546,16 +4064,16 @@ s32 GbSave_CountOwnedSpecies(s32 arg0) {
     case 2:
     case 3:
     case 4:
-        address = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0x23;
+        address = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + US_JP(0x23, 0x1E);
         value = 0x97;
         break;
     case 5:
     case 6:
-        address = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0xA4C;
+        address = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + US_JP(0xA4C, 0x9CE);
         value = 0xFB;
         break;
     case 7:
-        address = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0xA27;
+        address = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + US_JP(0xA27, 0x9AA);
         value = 0xFB;
         break;
     }
@@ -3590,10 +4108,10 @@ void *GbSave_GetBoxName(s32 arg0, s32 arg1, void *arg2) {
             break;
         case 5:
         case 6:
-            GbText_DecodeName8(arg2, ((GbSavePortView *)D_80128570)[arg0].save_data.p + arg1 * 9 + 0x727);
+            GbText_DecodeName8(arg2, ((GbSavePortView *)D_80128570)[arg0].save_data.p + arg1 * 9 + US_JP(0x727, 0x708));
             break;
         case 7:
-            GbText_DecodeName8(arg2, ((GbSavePortView *)D_80128570)[arg0].save_data.p + arg1 * 9 + 0x703);
+            GbText_DecodeName8(arg2, ((GbSavePortView *)D_80128570)[arg0].save_data.p + arg1 * 9 + US_JP(0x703, 0x6E5));
             break;
     }
     return arg2;
@@ -3610,11 +4128,11 @@ s32 GbSave_WriteGen2BoxName(s32 port, s32 box, void *text) {
     switch ((u32)func_8005D92C(port)) {
     case 5:
     case 6:
-        GbText_EncodeBoxName(((GbSavePortView *)D_80128570)[port].save_data.p + box * 9 + 1831, text);
+        GbText_EncodeBoxName(((GbSavePortView *)D_80128570)[port].save_data.p + box * 9 + US_JP(1831, 1800), text);
         result = 1;
         break;
     case 7:
-        GbText_EncodeBoxName(((GbSavePortView *)D_80128570)[port].save_data.p + box * 9 + 1795, text);
+        GbText_EncodeBoxName(((GbSavePortView *)D_80128570)[port].save_data.p + box * 9 + US_JP(1795, 1765), text);
         result = 1;
         break;
     }
@@ -3674,10 +4192,10 @@ s32 GbSave_ReadRtcTime(u8 port, u16 *days, u8 *hours, u8 *minutes, u8 *seconds, 
                 } else {
                     if (add_saved_time != 0) {
                         if (((GbSavePortView *)D_80128570)[port].flags & 1) {
-                            days_delta = ((GbSavePortView *)D_80128570)[port].save_data.p[68];
-                            hours_delta = ((GbSavePortView *)D_80128570)[port].save_data.p[69];
-                            minutes_delta = ((GbSavePortView *)D_80128570)[port].save_data.p[70];
-                            seconds_delta = ((GbSavePortView *)D_80128570)[port].save_data.p[71];
+                            days_delta = ((GbSavePortView *)D_80128570)[port].save_data.p[US_JP(68, 43)];
+                            hours_delta = ((GbSavePortView *)D_80128570)[port].save_data.p[US_JP(69, 44)];
+                            minutes_delta = ((GbSavePortView *)D_80128570)[port].save_data.p[US_JP(70, 45)];
+                            seconds_delta = ((GbSavePortView *)D_80128570)[port].save_data.p[US_JP(71, 46)];
                         } else {
                             if (GbPak_ReadCommand(port, block, 0x2020, sizeof(block)) != 0) {
                                 Game_ShutdownAndLoadFragment(port, 2);
@@ -3741,10 +4259,10 @@ s32 GbSave_WriteRtcTime(u8 port, u16 days, u8 hours, u8 minutes, u8 seconds, u8 
             GbSave_RequirePakValid(port);
             if (subtract_saved_time != 0) {
                 if (record->flags & 1) {
-                    days_delta = record->save_data.p[68];
-                    hours_delta = record->save_data.p[69];
-                    minutes_delta = record->save_data.p[70];
-                    seconds_delta = record->save_data.p[71];
+                    days_delta = record->save_data.p[US_JP(68, 43)];
+                    hours_delta = record->save_data.p[US_JP(69, 44)];
+                    minutes_delta = record->save_data.p[US_JP(70, 45)];
+                    seconds_delta = record->save_data.p[US_JP(71, 46)];
                 } else {
                     if (GbPak_ReadCommand(port, block, 0x2020, sizeof(block)) != 0) {
                         Game_ShutdownAndLoadFragment(port, 2);
@@ -3814,7 +4332,7 @@ s32 GbSave_AccessGiftDecorationFlag(s32 arg0, u8 arg1, u8 arg2)
         return 0;
     }
     if (arg1 < 0x50) {
-        ptr = record->unk_68 + (u8)(arg1 / 8) + 0x5F0;
+        ptr = record->unk_68 + (u8)(arg1 / 8) + US_JP(0x5F0, 0x55E);
         switch (arg2) {
         case 0:
             return (*ptr & (1 << (u8)(arg1 % 8))) != 0;
@@ -3864,10 +4382,10 @@ s32 GbSave_AccessEventFlag(s32 index, u16 flag, u8 mode) {
     switch ((u32)func_8005D92C(index)) {
     case 5:
     case 6:
-        base = ((GbSavePortView *)D_80128570)[index].save_data.p + 0x61F;
+        base = ((GbSavePortView *)D_80128570)[index].save_data.p + US_JP(0x61F, 0x600);
         break;
     case 7:
-        base = ((GbSavePortView *)D_80128570)[index].save_data.p + 0x600;
+        base = ((GbSavePortView *)D_80128570)[index].save_data.p + US_JP(0x600, 0x5E2);
         break;
     }
     flag_index = flag;
@@ -3911,10 +4429,10 @@ u8 *GbSave_GetRoomDecorations(s32 index) {
     switch ((u32)func_8005D92C(index)) {
     case 5:
     case 6:
-        result = ((GbSavePortView *)D_80128570)[index].save_data.p + 0x7C1;
+        result = ((GbSavePortView *)D_80128570)[index].save_data.p + US_JP(0x7C1, 0x775);
         break;
     case 7:
-        result = ((GbSavePortView *)D_80128570)[index].save_data.p + 0x79D;
+        result = ((GbSavePortView *)D_80128570)[index].save_data.p + US_JP(0x79D, 0x752);
         break;
     }
     return result;
@@ -3927,9 +4445,9 @@ u8 GbSave_GetSavedMapX(s32 index) {
     switch ((u32)func_8005D92C(index)) {
     case 5:
     case 6:
-        return ((GbSavePortView *)D_80128570)[index].save_data.p[0x86B];
+        return ((GbSavePortView *)D_80128570)[index].save_data.p[US_JP(0x86B, 0x81F)];
     case 7:
-        return ((GbSavePortView *)D_80128570)[index].save_data.p[0x846];
+        return ((GbSavePortView *)D_80128570)[index].save_data.p[US_JP(0x846, 0x7FB)];
     }
 }
 
@@ -3940,9 +4458,9 @@ u8 GbSave_GetSavedMapY(s32 index) {
     switch ((u32)func_8005D92C(index)) {
     case 5:
     case 6:
-        return ((GbSavePortView *)D_80128570)[index].save_data.p[0x86A];
+        return ((GbSavePortView *)D_80128570)[index].save_data.p[US_JP(0x86A, 0x81E)];
     case 7:
-        return ((GbSavePortView *)D_80128570)[index].save_data.p[0x845];
+        return ((GbSavePortView *)D_80128570)[index].save_data.p[US_JP(0x845, 0x7FA)];
     }
 }
 
@@ -3954,12 +4472,12 @@ void GbSave_SetPlayerPosition(s32 arg0, u8 arg1, u8 arg2) {
         switch (func_8005D92C(arg0)) {
         case 5:
         case 6:
-            ((GbSavePortView *)D_80128570)[arg0].save_data.p[0x86B] = arg1;
-            ((GbSavePortView *)D_80128570)[arg0].save_data.p[0x86A] = arg2;
+            ((GbSavePortView *)D_80128570)[arg0].save_data.p[US_JP(0x86B, 0x81F)] = arg1;
+            ((GbSavePortView *)D_80128570)[arg0].save_data.p[US_JP(0x86A, 0x81E)] = arg2;
             break;
         case 7:
-            ((GbSavePortView *)D_80128570)[arg0].save_data.p[0x846] = arg1;
-            ((GbSavePortView *)D_80128570)[arg0].save_data.p[0x845] = arg2;
+            ((GbSavePortView *)D_80128570)[arg0].save_data.p[US_JP(0x846, 0x7FB)] = arg1;
+            ((GbSavePortView *)D_80128570)[arg0].save_data.p[US_JP(0x845, 0x7FA)] = arg2;
             break;
         }
     }
@@ -3970,10 +4488,10 @@ void GbSave_SetRoomMapBlock(s32 index, u8 entry, u8 value) {
         switch ((u32)func_8005D92C(index)) {
         case 5:
         case 6:
-            ((GbSavePortView *)D_80128570)[index].save_data.p[entry + 0x86C] = value;
+            ((GbSavePortView *)D_80128570)[index].save_data.p[entry + US_JP(0x86C, 0x820)] = value;
             break;
         case 7:
-            ((GbSavePortView *)D_80128570)[index].save_data.p[entry + 0x847] = value;
+            ((GbSavePortView *)D_80128570)[index].save_data.p[entry + US_JP(0x847, 0x7FC)] = value;
             break;
         }
     }
@@ -3986,9 +4504,9 @@ u8 *GbSave_GetRoomSpriteIds(s32 index) {
     switch ((u32)func_8005D92C(index)) {
     case 5:
     case 6:
-        return ((GbSavePortView *)D_80128570)[index].save_data.p + 0x3BD;
+        return ((GbSavePortView *)D_80128570)[index].save_data.p + US_JP(0x3BD, 0x39E);
     case 7:
-        return ((GbSavePortView *)D_80128570)[index].save_data.p + 0x3BC;
+        return ((GbSavePortView *)D_80128570)[index].save_data.p + US_JP(0x3BC, 0x39E);
     }
 }
 
@@ -3997,10 +4515,10 @@ void GbSave_SetMapObjectState(s32 index, u8 entry, u8 value) {
         switch ((u32)func_8005D92C(index)) {
         case 5:
         case 6:
-            ((GbSavePortView *)D_80128570)[index].save_data.p[entry + 0x3AD] = value;
+            ((GbSavePortView *)D_80128570)[index].save_data.p[entry + US_JP(0x3AD, 0x38E)] = value;
             break;
         case 7:
-            ((GbSavePortView *)D_80128570)[index].save_data.p[entry + 0x3AC] = value;
+            ((GbSavePortView *)D_80128570)[index].save_data.p[entry + US_JP(0x3AC, 0x38E)] = value;
             break;
         }
     }
@@ -4013,9 +4531,9 @@ u8 *GbSave_GetMapActor(s32 index, u8 entry) {
     switch ((u32)func_8005D92C(index)) {
     case 5:
     case 6:
-        return ((GbSavePortView *)D_80128570)[index].save_data.p + entry * 40 + 0x65;
+        return ((GbSavePortView *)D_80128570)[index].save_data.p + entry * 40 + US_JP(0x65, 0x46);
     case 7:
-        return ((GbSavePortView *)D_80128570)[index].save_data.p + entry * 40 + 0x64;
+        return ((GbSavePortView *)D_80128570)[index].save_data.p + entry * 40 + US_JP(0x64, 0x46);
     }
 }
 
@@ -4026,9 +4544,9 @@ u8 *GbSave_GetMapObject(s32 index, u8 entry) {
     switch ((u32)func_8005D92C(index)) {
     case 5:
     case 6:
-        return ((GbSavePortView *)D_80128570)[index].save_data.p + entry * 16 + 0x2AD;
+        return ((GbSavePortView *)D_80128570)[index].save_data.p + entry * 16 + US_JP(0x2AD, 0x28E);
     case 7:
-        return ((GbSavePortView *)D_80128570)[index].save_data.p + entry * 16 + 0x2AC;
+        return ((GbSavePortView *)D_80128570)[index].save_data.p + entry * 16 + US_JP(0x2AC, 0x28E);
     }
 }
 
@@ -4072,9 +4590,9 @@ s32 GbSave_GetFirstUnownSeen(s32 arg0) {
         case 1: case 2: case 3: case 4:
             return 0;
         case 5: case 6:
-            return ((GbSavePortView *)D_80128570)[arg0].save_data.p[0xAA7];
+            return ((GbSavePortView *)D_80128570)[arg0].save_data.p[US_JP(0xAA7, 0xA29)];
         case 7:
-            return ((GbSavePortView *)D_80128570)[arg0].save_data.p[0xA82];
+            return ((GbSavePortView *)D_80128570)[arg0].save_data.p[US_JP(0xA82, 0xA05)];
     }
 }
 
@@ -4086,9 +4604,9 @@ s32 GbSave_GetUnownDexEntry(s32 index, u8 entry) {
             switch ((u32)func_8005D92C(index)) {
             case 5:
             case 6:
-                return (record->save_data.p + 0xA8C)[entry];
+                return (record->save_data.p + US_JP(0xA8C, 0xA0E))[entry];
             case 7:
-                return (record->save_data.p + 0xA67)[entry];
+                return (record->save_data.p + US_JP(0xA67, 0x9EA))[entry];
             }
         }
     }
@@ -4104,7 +4622,7 @@ extern void _bzero(s32, s32);
 s32 GbSave_FormatCarrierCartridge(s32 port) {
     u8 status;
     s32 ret;
-    u8 buf[0x490];
+    u8 buf[US_JP(0x490, 0x480)];
 
     ret = 0;
     _bzero(buf, sizeof(buf));
@@ -4113,7 +4631,7 @@ s32 GbSave_FormatCarrierCartridge(s32 port) {
             Game_ShutdownAndLoadFragment(port, 2);
         }
         if (GbPak_WriteVerified(port, (s32)D_80097354, 0x20, 0x20) != 0 &&
-            GbPak_WriteVerified(port, (u32)buf, 0x1000, 0x4A0) != 0) {
+            GbPak_WriteVerified(port, (u32)buf, 0x1000, US_JP(0x4A0, 0x480)) != 0) {
             ret = 1;
             (D_80128570 + port * 112)[4] = 13;
         }
@@ -4125,15 +4643,59 @@ s32 GbSave_FormatCarrierCartridge(s32 port) {
 }
 
 /* Stub that returns 0. No caller found in code or data. */
+#ifdef VERSION_JP
+/* Kin Gin only: writes the 0x480-byte deck arg1 to the carrier cartridge in port arg0. Returns 1 on success, 0 when the
+ * port holds no carrier cartridge. */
+s32 func_80060348(s32 arg0, s32 arg1) {
+    u8 status;
+    s32 result = 0;
+
+    if (((GbSavePortView *)D_80128570)[arg0].version == 0xD && (D_80128748 & (1 << arg0))) {
+        if (GbPak_ReadIdAndDetectRam(arg0, &status, &D_80128570[arg0 * 112] + 0x28) == 0) {
+            Game_ShutdownAndLoadFragment(arg0, 2);
+        }
+        if (GbPak_WriteVerified(arg0, arg1, 0x1000, 0x480) != 0) {
+            result = 1;
+        }
+        if (GbTower_CheckPakRemoved(arg0, status) == 0) {
+            Game_ShutdownAndLoadFragment(arg0, 2);
+        }
+    }
+    return result;
+}
+#else
 s32 func_80060348(s32 arg0, s32 arg1) {
     return 0;
 }
+#endif
 
 /* Stub that returns 0. Called by func_8FC00FD0 in the debug Making VS fragment (//@src/fragments/debug_making_vs/fragment84_code.c).
  * pj64 (Dec 20 hunt on a382167): hit in Debug Creating VS after carrier cart initialization, called from func_8FC00FD0+0x10. */
+#ifdef VERSION_JP
+/* Kin Gin only: reads the 0x480-byte deck of the carrier cartridge into arg1 from port arg0. Returns 1 on success, 0 when the
+ * port holds no carrier cartridge. */
+s32 func_80060358(s32 arg0, s32 arg1) {
+    u8 status;
+    s32 result = 0;
+
+    if (((GbSavePortView *)D_80128570)[arg0].version == 0xD && (D_80128748 & (1 << arg0))) {
+        if (GbPak_ReadIdAndDetectRam(arg0, &status, &D_80128570[arg0 * 112] + 0x28) == 0) {
+            Game_ShutdownAndLoadFragment(arg0, 2);
+        }
+        if (GbPak_ReadCommand(arg0, (u8 *)arg1, 0x1000, 0x480) == 0) {
+            result = 1;
+        }
+        if (GbTower_CheckPakRemoved(arg0, status) == 0) {
+            Game_ShutdownAndLoadFragment(arg0, 2);
+        }
+    }
+    return result;
+}
+#else
 s32 func_80060358(s32 arg0, s32 arg1) {
     return 0;
 }
+#endif
 
 extern u8 func_8005D92C(s32 index);
 extern u16 GbData_ReadU16BE(const u8 *arg0);
@@ -4150,14 +4712,14 @@ s32 GbSave_GetCoins(s32 arg0) {
     }
     switch (func_8005D92C(arg0)) {
         case 1: case 2: case 3: case 4:
-            value = GbData_ReadU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x2D0);
+            value = GbData_ReadU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + US_JP(0x2D0, 0x2C6));
             result = ((value & 0xF000) >> 12) % 10 * 1000 + ((value & 0xF00) >> 8) % 10 * 100 + ((value & 0xF0) >> 4) % 10 * 10 + (value & 0xF) % 10;
             break;
         case 5: case 6:
-            result = GbData_ReadU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x3E2);
+            result = GbData_ReadU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + US_JP(0x3E2, 0x3C3));
             break;
         case 7:
-            result = GbData_ReadU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x3E3);
+            result = GbData_ReadU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + US_JP(0x3E3, 0x3C5));
             break;
     }
     return result;
@@ -4186,29 +4748,63 @@ s32 GbSave_SetCoins(s32 arg0, u16 arg1) {
             packed |= (arg1 / 10) << 4;
             arg1 %= 10;
             packed |= arg1;
-            GbData_WriteU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x2D0, packed & 0xFFFF);
+            GbData_WriteU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + US_JP(0x2D0, 0x2C6), packed & 0xFFFF);
             break;
         case 5: case 6:
-            GbData_WriteU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x3E2, arg1);
+            GbData_WriteU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + US_JP(0x3E2, 0x3C3), arg1);
             break;
         case 7:
-            GbData_WriteU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + 0x3E3, arg1);
+            GbData_WriteU16BE(((GbSavePortView *)D_80128570)[arg0].save_data.p + US_JP(0x3E3, 0x3C5), arg1);
             break;
     }
     return 1;
 }
 
 /* Returns an empty string; arg0 is unused. */
+#ifdef VERSION_JP
+u8 *GbSave_GetEmptyText(u8 *arg0) {
+    s32 port = (s32)arg0;
+
+    if ((((GbSavePortView *)D_80128570)[port].flags & 0x10) && D_80128740[port] != 0) {
+        return ((GbSaveDownloadBlock **)D_80128730)[port]->unk_EEC;
+    }
+    return (u8 *)"";
+}
+#else
 u8 *GbSave_GetEmptyText(u8 *arg0) {
     return (u8 *)"";
 }
+#endif
 
 /* Stub that returns 0 for port arg0. Called by func_828014AC in the Transfer Pak select screen
  * (//@src/fragments/transfer_pak_select/fragment10_D5250.c), which therefore never sets that port's bit.
  * JP Mobile Stadium only: transfer_pak_select only calls this when mode bit 0x20000000 is set, which only //@src/fragments/mobile_stadium/fragment7_BA250.c sets. */
+#ifdef VERSION_JP
+s32 func_800606E8(s32 arg0) {
+    s32 result = 0;
+    u8 block[0x20];
+    u8 status;
+
+    if ((D_80128748 & (1 << arg0)) && ((GbSavePortView *)D_80128570)[arg0].state == 0 &&
+        ((GbSavePortView *)D_80128570)[arg0].version == 7) {
+        if (GbPak_ValidateAndRefresh(arg0, &status, &D_80128570[arg0 * 112] + 0x28) == 0) {
+            Game_ShutdownAndLoadFragment(arg0, 2);
+        }
+        if (GbPak_ReadCommand(arg0, block, 0xE000, 0x20) == 0 && block[0] != 1) {
+            block[0] = 1;
+            result = GbPak_WriteVerified(arg0, (s32)block, 0xE000, 0x20);
+        }
+        if (GbTower_CheckPakRemoved(arg0, status) == 0) {
+            Game_ShutdownAndLoadFragment(arg0, 2);
+        }
+    }
+    return result;
+}
+#else
 s32 func_800606E8(s32 arg0) {
     return 0;
 }
+#endif
 
 /* Returns the first byte that GbSave_ReadAuxiliaryStatus cached from cartridge address 0x8000 (port view + 0x49) when port arg0 holds Crystal (version 7), else 0.
  * Team entry, Event Battle, fragment 7 and the Lab PC treat a nonzero value as enabling an extra option; what the byte records is not established.
@@ -4252,8 +4848,8 @@ s32 GbSave_RepairCrystalEggTrainerNames(s32 port) {
     party_count = party_index = GbSave_GetRecordCount(32, port, 0);
     cursor = save + 9;
     for (key_index = 0; key_index < key_count; key_index++) {
-        if (cursor[1090 + key_index] == 129) {
-            cursor = save + 2149;
+        if (cursor[US_JP(1090, 1060) + key_index] == 129) {
+            cursor = save + US_JP(2149, 2074);
             if ((u8)party_index > 0) {
                 party_index = 0;
                 do {
@@ -4261,7 +4857,7 @@ s32 GbSave_RepairCrystalEggTrainerNames(s32 port) {
                         trainer_name = ((GbSaveBoxName *)cursor)[party_index] + 296;
                         GbText_DecodeName(decoded_name, trainer_name);
                         if (HAL_Strcmp(decoded_name, Text_GetString(65, 4)) == 0) {
-                            HAL_Memset(trainer_name, 0x50, 11);
+                            HAL_Memset(trainer_name, 0x50, US_JP(11, 6));
                             changed = 1;
                             GbText_EncodeName(trainer_name, Text_GetString(65, 3));
                         }
@@ -4274,14 +4870,15 @@ s32 GbSave_RepairCrystalEggTrainerNames(s32 port) {
     }
     cursor = save + 9;
     if ((u32)changed != 0) {
-        cursor[1089]--;
+        cursor[US_JP(1089, 1059)]--;
         for (; key_index < key_count; key_index++) {
-            *(cursor + key_index + 1090) = *(cursor + key_index + 1091);
+            *(cursor + key_index + US_JP(1090, 1060)) = *(cursor + key_index + US_JP(1091, 1061));
         }
     }
     return changed;
 }
 
+#ifndef VERSION_JP
 extern u8 func_8005D92C(s32 index);
 s32 GbSave_GetGen2HeaderFlag80(s32 index) {
     s32 result = 0;
@@ -4296,3 +4893,4 @@ s32 GbSave_GetGen2HeaderFlag80(s32 index) {
     }
     return result;
 }
+#endif

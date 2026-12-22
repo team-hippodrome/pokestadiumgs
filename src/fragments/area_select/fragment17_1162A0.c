@@ -453,6 +453,7 @@ extern s32 AreaSelect_MessageWindowSlideCb(s32, void *);
 // Defined in src/fragments/17/fragment17_113A60.c.
 
 /* Initializes phase 1 (Mode Select): reads options save & Round 2 unlock flag, inits fade, allocates 3 offscreen 32x32 gate images, builds main/message/submenu UI trees, binds all 4CC callbacks, collects 'WP00..99' and 'CH00..99' dirty rects, preloads texture banks, and inits mascots, Ditto cursor (Mobile Stadium disabled in US), burst, landing ring, and suspend prompt. */
+extern s32 StageContext_GetFadeMode(void); extern void StageLoader_RunFrames(s32); extern void StageFade_StartFromOpaque(s32); extern void Game_ReadInputs(void); extern void AreaSelect_UpdateLandingEffects(void); extern void AreaSelect_UpdateSuspendPrompt(void); extern void AreaSelect_UpdateMessageWindowAnim(void); extern s32 AreaSelect_StepStateMachine(s32); extern void Save_SetOptions(void *); extern void Save_CommitTypedRecord(s32, s32); extern s32 sInitialRound2Toggle; extern u8 sOptionsSaveData[];
 void AreaSelect_InitScene(void *arg0, s32 arg1) {
     s32 pad0;
     s32 pad1;
@@ -475,8 +476,24 @@ void AreaSelect_InitScene(void *arg0, s32 arg1) {
 
     temp_s0 = (*(void **)((u8 *)(arg0) + 0x20));
     sSceneContext = arg0;
+#ifdef VERSION_JP
+    pad1 = 0;
+#endif
     Save_GetOptions(sOptionsSaveData);
+#ifdef VERSION_JP
+    pad0 = ((*(u16 *)((u8 *)(sOptionsSaveData) + 2)) & 4) != 0;
+    if (pad0 && !(((u8 *)sOptionsSaveData)[5] & 1)) {
+        ((u8 *)sOptionsSaveData)[5] |= 1;
+        Save_SetOptions(sOptionsSaveData);
+        pad1 = 1;
+    }
+    if (pad0 && pad1) {
+        arg1 = 5;
+    }
+    AreaSelect_InitSceneState(arg1, pad0, pad1);
+#else
     AreaSelect_InitSceneState(arg1, 0, 0);
+#endif
     sBattleNowMenuState = 0;
     sRound2Unlocked = Save_IsRivalBeaten(0);
     if ((*(u16 *)((u8 *)(sOptionsSaveData) + 2)) & 1) {
@@ -1006,7 +1023,6 @@ s32 AreaSelect_StepStateMachine(s32 arg0) {
     return state;
 }
 
-extern s32 StageContext_GetFadeMode(void); extern void StageLoader_RunFrames(s32); extern void StageFade_StartFromOpaque(s32); extern void Game_ReadInputs(void); extern void AreaSelect_UpdateLandingEffects(void); extern void AreaSelect_UpdateSuspendPrompt(void); extern void AreaSelect_UpdateMessageWindowAnim(void); extern s32 AreaSelect_StepStateMachine(s32); extern void Save_SetOptions(void *); extern void Save_CommitTypedRecord(s32, s32); extern s32 sInitialRound2Toggle; extern u8 sOptionsSaveData[];
 /* Runs the Mode Select main loop until state 9. On exit, persists any change to the Round 2 toggle bit back into the options save block (slot 0x14). */
 void AreaSelect_RunMainLoop(void) {
     s32 temp_v0;

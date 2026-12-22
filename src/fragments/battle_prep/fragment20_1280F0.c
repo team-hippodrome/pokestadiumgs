@@ -24,7 +24,7 @@ void func_82600020(u8 *arg0) {
 
     archive = BinArchive_Open(RomTable_GetArchiveAddress(0xB), 0, 1, 0);
     flag = 0;
-    _bzero(arg0, 0x920);
+    _bzero(arg0, US_JP(0x920, 0x8C0));
     {
         s16 n = *(s16 *)((u8 *)D_82615324 + 4);
         if (n >= 0) {
@@ -83,9 +83,9 @@ void func_82600020(u8 *arg0) {
             *(u8 *)(desc + 6) =
                 (*(u8 *)((u8 *)D_82615324 + 0x7E) & (1 << off)) != 0;
         }
-        desc += 0x428;
+        desc += US_JP(0x428, 0x3F8);
     }
-    Save_LoadSuspendRecord(arg0 + 0x900, 0);
+    Save_LoadSuspendRecord(arg0 + US_JP(0x900, 0x8A0), 0);
     TrailEffect_Initialize();
 }
 

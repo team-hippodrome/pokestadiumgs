@@ -169,9 +169,9 @@ void func_88C006B8(void) {
     Font_SetEnvColor(0x32, 0x80, 0xFF, 0xFF);
     Font_PrintfAligned(60, 100, 0, D_88C01924);
     Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
-    Font_PrintfAligned(40, 260, 0, D_88C01934);
-    Font_PrintfAligned(40, 290, 0, D_88C01964, D_88C01A60->unk2E);
-    Font_PrintfAligned(40, 320, 0, D_88C01988);
+    Font_PrintfAligned(US_JP(40, 50), 260, 0, D_88C01934);
+    Font_PrintfAligned(US_JP(40, 50), 290, 0, D_88C01964, D_88C01A60->unk2E);
+    Font_PrintfAligned(US_JP(40, 50), 320, 0, D_88C01988);
     Font_SetEnvColor(0xFF, 0x64, 0x64, 0xFF);
     Font_PrintfAligned(50, 360, 0, D_88C019C4);
     Font_PrintfAligned(50, 390, 0, D_88C019F4);

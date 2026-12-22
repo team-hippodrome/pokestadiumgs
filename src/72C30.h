@@ -37,12 +37,12 @@ typedef struct unk_func_800720A8 {
 typedef struct unk_D_801291E0 {
     /* 0x0000 */ u8 pad_0000[0x14];
     /* 0x0014 */ s16 unk_0014;
-    /* 0x0016 */ u8 pad_0016[0x6B8 - 0x16];
+    /* 0x0016 */ u8 pad_0016[US_JP(0x6B8, 0x670) - 0x16];
     /* 0x06B8 */ struct {
         u32 unk_00;
-        u8 pad_04[0x6BC];
+        u8 pad_04[US_JP(0x6BC, 0x674)];
     } unk_06B8[3];
-    /* 0x1AF8 */ u8 pad_1AF8[0x2180 - 0x1AF8];
+    /* 0x1AF8 */ u8 pad_1AF8[US_JP(0x2180 - 0x1AF8, 0x2018 - 0x19D8)];
     /* 0x2180 */ u8 unk_2180;
     /* 0x2181 */ u8 unk_2181;
     /* 0x2182 */ u8 unk_2182;

@@ -9,7 +9,7 @@ extern void _bzero(void *, s32);
 extern s16 func_88A00248(void *, s32 *, u8 **, void *, s32, s8);
 extern void _bcopy(void *, void *, s32);
 
-extern u8 (*D_88A01C38)[0x60];
+extern u8 (*D_88A01C38)[US_JP(0x60, 0x5C)];
 
 void func_882011E0(void *arg0) {
     u32 i;

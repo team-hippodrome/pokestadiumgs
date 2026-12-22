@@ -13,7 +13,7 @@ void func_88232860(void) {
     Audio_PlayCue(0x5E);
     func_8821C298();
     if (D_88234660 != 0) {
-        func_88220AD0(0x17C, 0x11F);
+        func_88220AD0(US_JP(0x17C, 0x178), 0x11F);
         return;
     }
     func_88001900();

@@ -178,6 +178,50 @@ extern s32 D_8F803470, D_8F803474;
 extern void func_8F800020(s32, s32, s32);
 
 
+#ifdef VERSION_JP
+s32 func_8F8006B0(void) {
+    F77EditorState* state = &D_8F809FC0;
+    s32 y;
+    s32 i;
+    s32 j;
+#ifdef VERSION_JP
+    s32 k;
+#endif
+
+    Ui_DrawGradientPanel(state->numeric.geometry[0] - 0x46, state->numeric.geometry[1] - 0xA,
+                         state->numeric.geometry[2] + 0x1E, state->numeric.geometry[3] + 0x14,
+                         (s32)&D_8F803470, (s32)&D_8F803474);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
+    Font_DrawString((u8 *)D_8F809FEC, state->numeric.geometry[0], state->numeric.geometry[1], state->text.buffer, 1);
+    Font_SetActive(4, 0);
+    for (y = 0; y < 9; y++) {
+#ifdef VERSION_JP
+        for (k = 0; k < 15; k++) {
+            Font_DrawChar(state->numeric.geometry[0] + k * 20 + (k / 5) * 5 - 0x3C,
+                          state->numeric.geometry[1] + y * 20 + 0x1E, D_jp_8F803CBC[y][k]);
+#else
+        for (j = 0; j < 15; j++) {
+            Font_DrawChar(state->numeric.geometry[0] + j * 20 + (j / 5) * 5 - 0x3C,
+                          state->numeric.geometry[1] + y * 20 + 0x1E, D_jp_8F803CBC[y][j]);
+#endif
+        }
+    }
+    Font_EndDraw();
+    // Count the characters before the cursor; EUC-JP characters take two bytes.
+    j = 0;
+    for (i = 0; i != state->text.cursor; j++) {
+        if (state->text.buffer[i] & 0x80) {
+            i += 2;
+        } else {
+            i++;
+        }
+    }
+    func_8F800020(state->numeric.geometry[0] + j * 18, state->numeric.geometry[1] + 0x14, 0x14);
+    func_8F800020(state->numeric.geometry[0] + D_8F809FC8 * 20 + (D_8F809FC8 / 5) * 5 - 0x3C,
+                  state->numeric.geometry[1] + D_8F809FCA * 20 + 0x2E, 0x10);
+}
+#else
 s32 func_8F8006B0(void) {
     F77EditorState* state = &D_8F809FC0;
     s32 x;
@@ -196,7 +240,7 @@ s32 func_8F8006B0(void) {
     for (i = 0; state->text.buffer[i] != 0; ) {
         Font_DrawChar(state->numeric.geometry[0] + x, state->numeric.geometry[1],
                       state->text.buffer[i]);
-        x += 11;
+        x += US_JP(11, 6);
         i++;
     }
     Font_SetActive(4, 0);
@@ -210,11 +254,12 @@ s32 func_8F8006B0(void) {
         y++;
     } while (row != end);
     Font_EndDraw();
-    func_8F800020(state->numeric.geometry[0] + D_8F809FCC * 11, state->numeric.geometry[1] + 0x14,
+    func_8F800020(state->numeric.geometry[0] + D_8F809FCC * US_JP(11, 6), state->numeric.geometry[1] + 0x14,
                   0xA);
     func_8F800020(state->numeric.geometry[0] + D_8F809FC8 * 12 + (D_8F809FC8 / 5) * 5 - 0x1E,
                   state->numeric.geometry[1] + D_8F809FCA * 20 + 0x2E, 8);
 }
+#endif
 /* mkdraft:func_8F8006B0 end */
 
 extern s32 D_8F803470, D_8F803474;
@@ -255,7 +300,7 @@ void func_8F800924(void) {
                 switch (D_8F8034CC[D_8F809FB4][0]) {
                 case 1:
                     Font_DrawString((u8 *)D_8F809FEC, state->numeric.geometry[0], state->numeric.geometry[1] + index * 20,
-                                  (char *)&D_8F803E08 + (u32)*(s16 *)((u8 *)state + 0xA) * 0x6F8 + (u32)index * 0x6F8 - 0x14,
+                                  (char *)&D_8F803E08 + (u32)*(s16 *)((u8 *)state + 0xA) * US_JP(0x6F8, 0x9F0) + (u32)index * US_JP(0x6F8, 0x9F0) - 0x14,
                                   1);
                     break;
                 case 2:
@@ -378,9 +423,13 @@ void func_8F8010E4(void) {
     Font_ResetDrawState();
     Font_SetActive(16, 0);
     Font_PrintfAligned(320, 30, 1, D_8F803954);
+#ifdef VERSION_JP
+    Font_SetActive(2, 0);
+    Font_Printf(380, 60, D_jp_8F803F5C);
+#endif
     Font_SetActive(8, 0);
     Font_Printf(100, 400, D_8F803964,
-                  D_8F809F9C ? (char*)&D_8F803E08 + D_8F809F9C * 0x6F8 - 0x14 : D_8F80396C,
+                  D_8F809F9C ? (char*)&D_8F803E08 + D_8F809F9C * US_JP(0x6F8, 0x9F0) - 0x14 : D_8F80396C,
                   D_8F809FA4 + 1);
     Font_Printf(100, 375, D_8F803974, (char*)D_8F803478 + func_8005D92C(D_8F809F98) * 12 - 12);
     if (!GbSave_IsGen1Cartridge(D_8F809F98)) {
@@ -407,15 +456,15 @@ void func_8F8012C0(u8 slot) {
         D_8F809FA8 = &D_8F803BF4;
     } else {
         data = Deck_Open(0x21, D_8F809F98, slot - 1, 0);
-        *((u8*)&D_8F803E08 + slot * 0x6F8 - 0x6F8) =
-            func_80062390((u8*)&D_8F803E08 + slot * 0x6F8 - 0x6F4, 30, data);
-        D_8F809FA0 = *((u8*)&D_8F803E08 + slot * 0x6F8 - 0x6F8);
-        D_8F809FA8 = (u8*)&D_8F803E08 + slot * 0x6F8 - 0x6F4;
+        *((u8*)&D_8F803E08 + slot * US_JP(0x6F8, 0x9F0) - US_JP(0x6F8, 0x9F0)) =
+            func_80062390((u8*)&D_8F803E08 + slot * US_JP(0x6F8, 0x9F0) - US_JP(0x6F4, 0x9EC), 30, data);
+        D_8F809FA0 = *((u8*)&D_8F803E08 + slot * US_JP(0x6F8, 0x9F0) - US_JP(0x6F8, 0x9F0));
+        D_8F809FA8 = (u8*)&D_8F803E08 + slot * US_JP(0x6F8, 0x9F0) - US_JP(0x6F4, 0x9EC);
     }
     Deck_Close(data);
     D_8F809F9C = slot;
     D_8F809FA4 = 0;
-    D_8F809FB0 = D_8F809FA8 + D_8F809FA4 * 0x58;
+    D_8F809FB0 = D_8F809FA8 + D_8F809FA4 * US_JP(0x58, 0x54);
 }
 
 extern s32 D_8F809F98;
@@ -432,8 +481,8 @@ void func_8F8013FC(u8 arg0) {
         GbSave_CommitMainSave(D_8F809F98);
     } else {
         sp1C = Deck_Open(0x21, D_8F809F98, arg0 - 1, 1);
-        func_8006249C((u8 *)&D_8F803E08 + (s32)arg0 * 0x6F8 - 0x6F4,
-                      *(u8 *)((u8 *)&D_8F803E08 + (s32)arg0 * 0x6F8 - 0x6F8),
+        func_8006249C((u8 *)&D_8F803E08 + (s32)arg0 * US_JP(0x6F8, 0x9F0) - US_JP(0x6F4, 0x9EC),
+                      *(u8 *)((u8 *)&D_8F803E08 + (s32)arg0 * US_JP(0x6F8, 0x9F0) - US_JP(0x6F8, 0x9F0)),
                       sp1C);
         GbSave_CommitBoxes(D_8F809F98);
     }
@@ -471,7 +520,7 @@ void func_8F8015A8(void) {
     switch (kind) {
     case 1:
         D_8F809FC0.halfwords[6] = 10;
-        D_8F809FC0.halfwords[7] = 14;
+        D_8F809FC0.halfwords[7] = US_JP(14, 9);
         D_8F809FC0.halfwords[4] = D_8F809F9C;
         D_8F809FC0.halfwords[5] = 0;
         break;
@@ -791,14 +840,110 @@ s32 func_8F8021E8(void) {
 void func_8F8022B4(void) {
     D_8F809FC0.halfwords[0] = 230;
     D_8F809FC0.halfwords[1] = 150;
-    D_8F809FC0.halfwords[2] = 180;
-    D_8F809FC0.halfwords[3] = 170;
+    D_8F809FC0.halfwords[2] = US_JP(180, 300);
+    D_8F809FC0.halfwords[3] = US_JP(170, 210);
     D_8F809FC0.halfwords[16] = D_8F8034D6[D_8F809FB4][0];
     D_8F809FC0.halfwords[4] = 0;
     D_8F809FC0.halfwords[5] = 0;
     func_8F8015A8();
 }
 
+#ifdef VERSION_JP
+void func_8F802324(u16 character) {
+    F77EditorState* state = &D_8F809FC0;
+    u16 previous = (*(u8 *)&state->text.buffer[state->text.cursor - 2] << 8) | *(u8 *)&state->text.buffer[state->text.cursor - 1];
+    s32 index;
+    s32 i;
+#ifdef VERSION_JP
+    s32 k;
+#endif
+
+    switch (character) {
+    case 0x212B:
+        if (state->text.cursor > 0) {
+#ifdef VERSION_JP
+            for (k = 0; k < 40; k++) {
+                if (previous == D_jp_8F803DCC[k]) {
+#else
+            for (i = 0; i < 40; i++) {
+                if (previous == D_jp_8F803DCC[i]) {
+#endif
+                    state->text.buffer[state->text.cursor - 1]++;
+                }
+            }
+        }
+        break;
+    case 0x212C:
+        if (state->text.cursor > 0) {
+#ifdef VERSION_JP
+            for (k = 0; k < 10; k++) {
+                if (previous == D_jp_8F803E1C[k]) {
+#else
+            for (i = 0; i < 10; i++) {
+                if (previous == D_jp_8F803E1C[i]) {
+#endif
+                    state->text.buffer[state->text.cursor - 1] += 2;
+                }
+            }
+        }
+        break;
+    default:
+        if (character >= 0x100) {
+            if (state->text.cursor < state->text.capacity - 1) {
+#ifdef VERSION_JP
+                for (i = state->text.capacity - 4; i >= state->text.cursor; i--) {
+                    state->text.buffer[i + 2] = state->text.buffer[i];
+                }
+                state->text.buffer[state->text.cursor] = (character >> 8) & 0xFF;
+#else
+                for (index = state->text.capacity - 4; index >= state->text.cursor; index--) {
+                    state->text.buffer[index + 2] = state->text.buffer[index];
+                }
+                state->text.buffer[state->text.cursor] = character >> 8;
+#endif
+                state->text.cursor++;
+#ifdef VERSION_JP
+                state->text.buffer[state->text.cursor] = character & 0xFF;
+#else
+                state->text.buffer[state->text.cursor] = character;
+#endif
+                state->text.cursor++;
+            }
+        } else {
+            if (state->text.cursor < state->text.capacity) {
+#ifdef VERSION_JP
+                for (i = state->text.capacity - 3; i >= state->text.cursor; i--) {
+                    state->text.buffer[i + 1] = state->text.buffer[i];
+#else
+                for (index = state->text.capacity - 3; index >= state->text.cursor; index--) {
+                    state->text.buffer[index + 1] = state->text.buffer[index];
+#endif
+                }
+                state->text.buffer[state->text.cursor] = character;
+                state->text.cursor++;
+            }
+        }
+        // End the text after the last whole character that fits.
+#ifdef VERSION_JP
+        for (i = 0, index = 0; i < state->text.capacity - 1 && state->text.buffer[index] != 0; i += 2) {
+#else
+        index = 0;
+        for (i = 0; i < state->text.capacity - 1 && state->text.buffer[index] != 0; i += 2) {
+#endif
+            if (state->text.buffer[index] & 0x80) {
+                index += 2;
+            } else {
+                index++;
+            }
+        }
+        state->text.buffer[index] = 0;
+        if (index < state->text.cursor) {
+            state->text.cursor = index;
+        }
+        break;
+    }
+}
+#else
 void func_8F802324(u8 character) {
     s32 index;
     F77EditorState* state = &D_8F809FC0;
@@ -811,10 +956,173 @@ void func_8F802324(u8 character) {
         state->text.cursor++;
     }
 }
+#endif
 
 F77EditorState D_8F809FC0;
 #define CX (*(s16 *)&st->text.fields[4])
 #define CY (*(s16 *)&st->text.fields[5])
+#ifdef VERSION_JP
+s32 func_8F8023B8(void)
+{
+#ifndef VERSION_JP
+  F77EditorState *st = &D_8F809FC0;
+#endif
+  s32 result = 0;
+  s16 input;
+  s32 raw;
+  u16 ch;
+#ifdef VERSION_JP
+  F77EditorState *st = &D_8F809FC0;
+#else
+  s32 start;
+  s32 buttons;
+#endif
+  s32 i;
+  raw = Input_GetRepeatedDPad();
+  input = raw;
+  if (raw)
+  {
+    Audio_PlayCue(1);
+    switch (input)
+    {
+      case 0x200:
+        CX -= 1;
+        if (CX < 0) CX = 14;
+        break;
+      case 0x100:
+        CX += 1;
+        if (CX >= 15) CX = 0;
+        break;
+      case 0x800:
+        CY -= 1;
+        if (CY < 0) CY = 8;
+        break;
+      case 0x400:
+        CY += 1;
+        if (CY >= 9) CY = 0;
+        break;
+    }
+  }
+#ifdef VERSION_JP
+  if (D_80087200->buttonsPressed & 0x8000)
+#else
+  buttons = D_80087200->buttonsPressed;
+  if (buttons & 0x8000)
+#endif
+  {
+    ch = D_jp_8F803CBC[CY][CX];
+    Audio_PlayCue(2);
+    // L adds a voiced sound mark (the next code), R a semi-voiced one.
+#ifdef VERSION_JP
+    if (D_80087200->buttonsHeld & 0x20)
+#else
+    buttons = D_80087200->buttonsHeld;
+    if (buttons & 0x20)
+#endif
+    {
+      if ((ch >= 0xA4AB && ch < 0xA4C9) || (ch >= 0xA4CF && ch < 0xA4DC) ||
+          (ch >= 0xA5AB && ch < 0xA5C9) || (ch >= 0xA5CF && ch < 0xA5DC))
+      {
+        ch += 1;
+      }
+    }
+#ifdef VERSION_JP
+    else if (D_80087200->buttonsHeld & 0x10)
+#else
+    else if (buttons & 0x10)
+#endif
+    {
+      if ((ch >= 0xA4CF && ch < 0xA4DC) || (ch >= 0xA5CF && ch < 0xA5DC))
+      {
+        ch += 2;
+      }
+    }
+    if (ch != 0x5E)
+    {
+      func_8F802324(ch);
+    }
+    else
+    {
+      result = 1;
+    }
+  }
+#ifdef VERSION_JP
+  else if (D_80087200->buttonsPressed & 0x4000)
+#else
+  else if (buttons & 0x4000)
+#endif
+  {
+    result = 2;
+  }
+#ifdef VERSION_JP
+  else if (D_80087200->buttonsPressed & 0x1000)
+#else
+  else if (buttons & 0x1000)
+#endif
+  {
+    CY = 8;
+    CX = 14;
+  }
+#ifdef VERSION_JP
+  else if (D_80087200->buttonsPressed & 8)
+#else
+  else if (buttons & 8)
+#endif
+  {
+    st->text.buffer[0] = 0;
+    st->text.cursor = 0;
+  }
+#ifdef VERSION_JP
+  else if (D_80087200->buttonsPressed & 4)
+#else
+  else if (buttons & 4)
+#endif
+  {
+    if (st->text.cursor > 0)
+    {
+      if (st->text.buffer[st->text.cursor - 1] & 0x80) st->text.cursor -= 2;
+      else st->text.cursor -= 1;
+      if (st->text.cursor < 0) st->text.cursor = 0;
+    }
+  }
+#ifdef VERSION_JP
+  else if (D_80087200->buttonsPressed & 2)
+#else
+  else if (buttons & 2)
+#endif
+  {
+    if (st->text.cursor > 0)
+    {
+#ifdef VERSION_JP
+      if (st->text.buffer[st->text.cursor - 1] & 0x80) raw = st->text.cursor - 2;
+      else raw = st->text.cursor - 1;
+      if (raw < 0) raw = 0;
+#else
+      if (st->text.buffer[st->text.cursor - 1] & 0x80) start = st->text.cursor - 2;
+      else start = st->text.cursor - 1;
+      if (start < 0) start = 0;
+#endif
+      for (i = 0; i < st->text.capacity - st->text.cursor; i++)
+#ifdef VERSION_JP
+        st->text.buffer[raw + i] = st->text.buffer[st->text.cursor + i];
+      st->text.cursor = raw;
+    }
+  }
+  else if (D_80087200->buttonsPressed & 1)
+#else
+        st->text.buffer[start + i] = st->text.buffer[st->text.cursor + i];
+      st->text.cursor = start;
+    }
+  }
+  else if (buttons & 1)
+#endif
+  {
+    if (st->text.buffer[st->text.cursor] & 0x80) st->text.cursor += 2;
+    else if (st->text.buffer[st->text.cursor] != 0) st->text.cursor += 1;
+  }
+  return result;
+}
+#else
 s32 func_8F8023B8(void)
 {
   F77EditorState *st = &D_8F809FC0;
@@ -896,6 +1204,7 @@ s32 func_8F8023B8(void)
   }
   return result;
 }
+#endif
 
 extern s32 func_8F8023B8(void);
 extern s32 D_8F809FB8;
@@ -1183,14 +1492,14 @@ s32 func_8F802ECC(void) {
                     D_8F809FA4 = 0;
                 }
             }
-            D_8F809FB0 = D_8F809FA8 + D_8F809FA4 * 0x58;
+            D_8F809FB0 = D_8F809FA8 + D_8F809FA4 * US_JP(0x58, 0x54);
         } else if (buttons & 4) {
             Audio_PlayCue(1);
             D_8F809FA4++;
             if (D_8F809FA4 >= D_8F809FA0) {
                 D_8F809FA4 = 0;
             }
-            D_8F809FB0 = D_8F809FA8 + D_8F809FA4 * 0x58;
+            D_8F809FB0 = D_8F809FA8 + D_8F809FA4 * US_JP(0x58, 0x54);
         }
     }
     return result;
@@ -1226,15 +1535,15 @@ void func_8F8031F8(s32 id) {
     D_8F809FA4 = 0;
     D_8F809FA0 = 0;
     D_8F809FA8 = &D_8F803BF4;
-    D_8F809FB0 = D_8F809FA8 + D_8F809FA4 * 0x58;
+    D_8F809FB0 = D_8F809FA8 + D_8F809FA4 * US_JP(0x58, 0x54);
     D_8F809FB8 = 0;
     Input_SetRepeatController(D_80087200);
     GbSave_LoadAllBuffers(D_8F809F98);
     func_8005F37C((u8)D_8F809F98, (s32)&D_8F809FE6, (s32)&D_8F809FE8, (s32)&D_8F809FE9, (s32)&D_8F809FEA);
     D_8F809FE4 = 0;
     func_8F8012C0((u8)D_8F809F9C);
-    for (index = 0; index < 14; index++) {
-        GbSave_GetBoxName(D_8F809F98, index, D_8F8044EC + index * 0x6F8);
+    for (index = 0; index < US_JP(14, 9); index++) {
+        GbSave_GetBoxName(D_8F809F98, index, D_8F8044EC + index * US_JP(0x6F8, 0x9F0));
     }
     D_8F809FF0 = GbSave_GetTrainerId(D_8F809F98);
 }

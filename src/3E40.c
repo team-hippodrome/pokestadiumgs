@@ -49,7 +49,9 @@ void Util_InitMainPools(void) {
 
 extern u32 D_800871F4; u32 func_8000339C(void) { return D_800871F4; }
 
+#ifndef VERSION_JP
 extern u32 D_800871F0; u32 func_800033A8(void) { return D_800871F0; }
+#endif
 
 
 struct MemPool3A00;

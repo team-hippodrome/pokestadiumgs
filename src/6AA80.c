@@ -106,35 +106,35 @@ s32 arg2;
     obj->unk_12 = 0;
     obj->unk_14 = -1;
     obj->unk_1A = 0;
-    obj->unk_1C = main_pool_alloc(0x9DC, 0);
+    obj->unk_1C = main_pool_alloc(US_JP(0x9DC, 0x97C), 0);
     if (obj->unk_1C != NULL)
     {
-      _bzero(obj->unk_1C, 0x9DC);
-      obj->unk_20 = main_pool_alloc(0x490, 0);
+      _bzero(obj->unk_1C, US_JP(0x9DC, 0x97C));
+      obj->unk_20 = main_pool_alloc(US_JP(0x490, 0x480), 0);
       if (obj->unk_20 != NULL)
       {
-        _bzero(obj->unk_20, 0x490);
+        _bzero(obj->unk_20, US_JP(0x490, 0x480));
       }
     }
-    obj->unk_24 = main_pool_alloc(0x958, 0);
+    obj->unk_24 = main_pool_alloc(US_JP(0x958, 0x8F8), 0);
     if (obj->unk_24 != NULL)
     {
-      _bzero(obj->unk_24, 0x958);
+      _bzero(obj->unk_24, US_JP(0x958, 0x8F8));
       obj->unk_24->unk_93C[0] = -1;
       if ((((D_8009DF10 & D_8009DF20) + (D_8009DF10 | D_8009DF20)) + ((D_8009DF30 & D_8009DF40) + (D_8009DF30 | D_8009DF40)))) { }
       obj->unk_24->unk_93C[1] = -1;
       obj->unk_24->unk_93C[2] = -1;
       obj->unk_24->unk_93C[3] = -1;
     }
-    obj->unk_28 = main_pool_alloc(0x8A0, 0);
+    obj->unk_28 = main_pool_alloc(US_JP(0x8A0, 0x840), 0);
     if (obj->unk_28 != NULL)
     {
-      _bzero(obj->unk_28, 0x8A0);
+      _bzero(obj->unk_28, US_JP(0x8A0, 0x840));
     }
-    obj->unk_2C = main_pool_alloc(0x904, 0);
+    obj->unk_2C = main_pool_alloc(US_JP(0x904, 0x8A4), 0);
     if (obj->unk_2C != NULL)
     {
-      _bzero(obj->unk_2C, 0x904);
+      _bzero(obj->unk_2C, US_JP(0x904, 0x8A4));
     }
     obj->unk_30 = NULL;
     obj->unk_34 = NULL;
@@ -162,7 +162,7 @@ void BattleSetup_ResetTeamEntry(void) {
     if (D_8009DF70 != 0) {
         ptr = ((unk_D_8009DF70 *)D_8009DF70)->unk_24;
         if (ptr != NULL) {
-            _bzero(ptr, 0x958);
+            _bzero(ptr, US_JP(0x958, 0x8F8));
             ((unk_D_8009DF70 *)D_8009DF70)->unk_24->unk_93C[0] = -1;
             ((unk_D_8009DF70 *)D_8009DF70)->unk_24->unk_93C[1] = -1;
             ((unk_D_8009DF70 *)D_8009DF70)->unk_24->unk_93C[2] = -1;
@@ -832,7 +832,7 @@ s32 BattleSetup_LoadTeamEntrySides(u8 *arg0, s32 arg1) {
         free_slot = func_8006B07C(((unk_D_8009DF70 *)D_8009DF70)->unk_24->unk_900);
         ((unk_D_8009DF70 *)D_8009DF70)->unk_24->unk_955 = 0;
         for (i = 0; i < 2; i++) {
-            src = (unk_func_8006B428 *)(arg0 + i * 0x220);
+            src = (unk_func_8006B428 *)(arg0 + i * US_JP(0x220, 0x208));
             slot = ((unk_D_8009DF70 *)D_8009DF70)->unk_08[i];
             if (slot == -1) {
                 slot = free_slot;
@@ -997,14 +997,14 @@ void func_8006BA74(u8 *arg0) {
     s32 i;
     u8 *ptr;
     if (arg0 != NULL) {
-        _bzero(arg0, 0x490);
+        _bzero(arg0, US_JP(0x490, 0x480));
         ptr = arg0;
         i = 0;
         do {
             i++;
-            ptr += 0x1DC;
-            ptr[-0x1DC] = 0x50;
-            ptr[-0x1CF] = 0x50;
+            ptr += US_JP(0x1DC, 0x1D4);
+            ptr[-US_JP(0x1DC, 0x1D4)] = 0x50;
+            ptr[-US_JP(0x1CF, 0x1CC)] = 0x50;
         } while (i != 2);
     }
 }
@@ -1098,7 +1098,7 @@ void *BattleSetup_BuildPrepArgs(s32 arg0) {
             func_8006AFE4(slots, (s8 *)((u8 *)(u32)D_8009DF70 + 8));
             freeSlot = func_8006B07C(slots);
             if (arg0 == 0) {
-                _bzero(s3, 0x9DC);
+                _bzero(s3, US_JP(0x9DC, 0x97C));
             }
             for (i = 0; i < 4; i++) {
                 out[i] = *(s8 *)((u8 *)(u32)D_8009DF70 + 8 + i);
@@ -1107,7 +1107,7 @@ void *BattleSetup_BuildPrepArgs(s32 arg0) {
             out[6] = *(s32 *)((u8 *)(u32)D_8009DF70 + 0xC);
             out[7] = 0;
             if (arg0 != 0 && s3 != NULL) {
-                out[7] = s3[0x9C6];
+                out[7] = s3[US_JP(0x9C6, 0x966)];
             }
             *(u16 *)(out + 8) = *(u16 *)(u8 *)(u32)D_8009DF70;
             *(s16 *)(out + 0xA) = *(s16 *)((u8 *)(u32)D_8009DF70 + 2);
@@ -1135,7 +1135,7 @@ void *BattleSetup_BuildPrepArgs(s32 arg0) {
             out[0xF] = (*(u16 *)((u8 *)(u32)D_8009DF70 + 4) & 1) != 0;
             for (i = 0; i < 12; i++) {
                 if (arg0 != 0) {
-                    out[0x10 + i] = (s3 + i)[0x9C8];
+                    out[0x10 + i] = (s3 + i)[US_JP(0x9C8, 0x968)];
                 } else {
                     out[0x10 + i] = 0;
                 }
@@ -1154,7 +1154,7 @@ void *BattleSetup_BuildPrepArgs(s32 arg0) {
                     sel = freeSlot;
                 }
                 if (sel >= 0) {
-                    if ((*(u8 **)((u8 *)(u32)D_8009DF70 + 0x24))[0x955] & (1 << sel)) {
+                    if ((*(u8 **)((u8 *)(u32)D_8009DF70 + 0x24))[US_JP(0x955, 0x8F5)] & (1 << sel)) {
                         out[0x7E] |= 1 << i;
                     }
                 }
@@ -1174,24 +1174,24 @@ void *BattleSetup_BuildPrepArgs(s32 arg0) {
                                 ((S210b *)(out + 0x90))[sel].e[j % 6] = ((Struct58b *)(src + 0x18))[j];
                             } else {
                                 sel = k; sel += j / 6;
-                                _bzero(&((S210b *)(out + 0x90))[sel].e[j % 6], 0x58);
+                                _bzero(&((S210b *)(out + 0x90))[sel].e[j % 6], US_JP(0x58, 0x54));
                             }
                         }
-                        src += 0x4E0;
+                        src += US_JP(0x4E0, 0x4B0);
                     }
                 } else {
                     for (i = 0; i < 2; i++) {
                         for (j = 0; j < 6; j++) {
-                            if (j < (s3 + i * 0x4E0)[8]) {
-                                ((S210b *)(out + 0x90))[i].e[j] = ((Struct58b *)(s3 + i * 0x4E0 + 0x18))[j];
+                            if (j < (s3 + i * US_JP(0x4E0, 0x4B0))[8]) {
+                                ((S210b *)(out + 0x90))[i].e[j] = ((Struct58b *)(s3 + i * US_JP(0x4E0, 0x4B0) + 0x18))[j];
                             } else {
-                                _bzero(&((S210b *)(out + 0x90))[i].e[j], 0x58);
+                                _bzero(&((S210b *)(out + 0x90))[i].e[j], US_JP(0x58, 0x54));
                             }
                         }
                     }
                 }
             } else {
-                for (i = 0; i < 4U; i++) { v = *(s8 *)(*(u8 **)&D_8009DF70 + 8 + i); if (v == -1) { v = freeSlot; } for (j = 0; j < 6; j++) { if (v >= 0) { ((S210b *)(out + 0x90))[i].e[j] = *(Struct58b *)&((S60b (*)[6])*(u8 **)((u8 *)(u32)D_8009DF70 + 0x24))[v][j]; } else { _bzero(&((S210b *)(out + 0x90))[i].e[j], 0x58); } } } } for (j = 0; j < 0x30; j += 0xC) { _bcopy(*(u8 **)((u8 *)(u32)D_8009DF70 + 0x24) + j + 0x904, out + 0x8D0 + j, 0xC); } for (j = 0, i = 0; i < 2; i++) { *(u16 *)(out + 0x900 + i * 2) = 0; } } }
+                for (i = 0; i < 4U; i++) { v = *(s8 *)(*(u8 **)&D_8009DF70 + 8 + i); if (v == -1) { v = freeSlot; } for (j = 0; j < 6; j++) { if (v >= 0) { ((S210b *)(out + 0x90))[i].e[j] = *(Struct58b *)&((S60b (*)[6])*(u8 **)((u8 *)(u32)D_8009DF70 + 0x24))[v][j]; } else { _bzero(&((S210b *)(out + 0x90))[i].e[j], US_JP(0x58, 0x54)); } } } } for (j = 0; j < 0x30; j += 0xC) { _bcopy(*(u8 **)((u8 *)(u32)D_8009DF70 + 0x24) + j + US_JP(0x904, 0x8A4), out + US_JP(0x8D0, 0x870) + j, 0xC); } for (j = 0, i = 0; i < 2; i++) { *(u16 *)(out + US_JP(0x900, 0x8A0) + i * 2) = 0; } } }
     return out;
 }
 
@@ -1233,7 +1233,7 @@ void *BattleSetup_BuildBattleArgs(void) {
         result = state->unk_1C;
         result->unk_9C2 = state->unk_1A;
         state = (unk_D_8009DF70 *)*globalp; linked = state->unk_20;
-        if (linked != NULL) { result->unk_9D8 = (s32)(linked + 0x3B8); state = (unk_D_8009DF70 *)*globalp; }
+        if (linked != NULL) { result->unk_9D8 = (s32)(linked + US_JP(0x3B8, 0x3A8)); state = (unk_D_8009DF70 *)*globalp; }
         kind = state->unk_06;
         if (kind != 0xE) result->unk_9D4 = BattleRules_GetPreset(kind);
         else result->unk_9D4 = (s32)&state->unk_3C;
@@ -1252,9 +1252,9 @@ void *BattleSetup_CreateDemoSceneArgs(void) {
     unk_8006C714_result *result;
     s32 i;
 
-    result = (unk_8006C714_result *)main_pool_alloc(0x218, 0);
+    result = (unk_8006C714_result *)main_pool_alloc(US_JP(0x218, 0x200), 0);
     if (result != NULL) {
-        _bzero(result, 0x218);
+        _bzero(result, US_JP(0x218, 0x200));
         if (D_8009DF70 != 0) {
             ((unk_D_8009DF70 *)D_8009DF70)->unk_38 = result;
             result->unk_00 = ((unk_D_8009DF70 *)D_8009DF70)->unk_00;
@@ -1289,7 +1289,7 @@ void BattleSetup_FreeDemoSceneArgs(void) { main_pool_try_free(); if (D_8009DF70 
 
 /* Allocates and zeroes a 0x440-byte block (two 0x220-byte side records) from the main pool; NULL if allocation fails. The Event Battle state (//@src/68F90.c) gives it to the
  * Event Battle fragment to fill and then passes it to BattleSetup_LoadTeamEntrySides. */
-void *BattleSetup_AllocEventBattleSides(void) { void *result = main_pool_alloc(0x440, 0); if (result != NULL) _bzero(result, 0x440); return result; }
+void *BattleSetup_AllocEventBattleSides(void) { void *result = main_pool_alloc(US_JP(0x440, 0x410), 0); if (result != NULL) _bzero(result, US_JP(0x440, 0x410)); return result; }
 
 extern void main_pool_try_free(void); void func_8006CA34(void) { main_pool_try_free(); }
 
@@ -1393,7 +1393,7 @@ s32 BattleSetup_SaveSuspendData(s32 arg0, s32 arg1) {
     unk_D_8009DF70_60 *src;
     result = 0;
     if (D_8009DF70 != 0) {
-        buffer = Util_Malloc(0x210);
+        buffer = Util_Malloc(US_JP(0x210, 0x1F8));
         result = 1;
         packet.value0 = ((unk_D_8009DF70 *)D_8009DF70)->unk_00;
         packet.value2 = ((unk_D_8009DF70 *)D_8009DF70)->unk_02;
@@ -1444,7 +1444,7 @@ s32 BattleSetup_RestoreSuspendData(u8 *arg0, u8 *arg1) {
         src = (unk_D_8009DF70_58 *)arg1;
         for (i = 0; i != 6; i++) {
             dst = &((unk_D_8009DF70 *)D_8009DF70)->unk_24->unk_000[0][i];
-            _bzero(dst, 0x60);
+            _bzero(dst, US_JP(0x60, 0x5C));
             dst->unk_00 = *src;
             src++;
         }

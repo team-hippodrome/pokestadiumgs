@@ -330,7 +330,7 @@ void func_87F01870(void *arg0) {
     D_87F0F610[0x3D] &= ~0x80; // Clears the bit func_87F00930 returns.
     D_87F0F610[0x3C] = 0;
     func_87F0E390(D_87F0F610, *(void **)(D_87F0F610 + 0xC));
-    switch ((*(u8 **)(D_87F0F610 + 0xC))[0x2180]) {
+    switch ((*(u8 **)(D_87F0F610 + 0xC))[US_JP(0x2180, 0x2018)]) {
         case 0:
             *(s32 *)(D_87F0F610 + 0x10) = 0;
             func_87F014C4(0, 118);
@@ -399,7 +399,7 @@ s32 func_87F01A40(void) {
         result = 2;
         goto end;
     }
-    if ((*(u8 **)(D_87F0F610 + 0xC))[0x2180] == 4) {
+    if ((*(u8 **)(D_87F0F610 + 0xC))[US_JP(0x2180, 0x2018)] == 4) {
         result = 0;
         goto end;
     }
@@ -408,7 +408,7 @@ s32 func_87F01A40(void) {
             func_87F01934();
             result = 1;
             D_87F0F610[0x3D] = (D_87F0F610[0x3D] & 0xFF) | 0x80;
-            switch ((*(u8 **)(D_87F0F610 + 0xC))[0x2180]) {
+            switch ((*(u8 **)(D_87F0F610 + 0xC))[US_JP(0x2180, 0x2018)]) {
             case 0:
                 *(s32 *)(D_87F0F610 + 0x10) = 0;
                 break;

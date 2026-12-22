@@ -211,7 +211,7 @@ void func_86004FDC(void *state, void *resource) {
     ptr = (u8 *)state + 0xAF50;
     func_87F0C650(ptr);
     func_87F0D48C((u8 *)state + 0x74F0, *(void **)((u8 *)state + 0x7580), 0);
-    if (*(u8 *)((u8 *)*(void **)((u8 *)state + 0x7580) + 0x2180) == 4) {
+    if (*(u8 *)((u8 *)*(void **)((u8 *)state + 0x7580) + US_JP(0x2180, 0x2018)) == 4) {
         func_87F0C694(ptr, 0x14);
     }
     *(s32 *)((u8 *)state + 0x75BC) = 0;
@@ -295,7 +295,7 @@ void func_8600520C(s32 arg0) {
     s32 *models;
     s32 *resource_file;
 
-    func_87F029B8(arg0 + 0x74B0, *(u8 *)(*(u8 **)(arg0 + 0x7580) + 0x2182));
+    func_87F029B8(arg0 + 0x74B0, *(u8 *)(*(u8 **)(arg0 + 0x7580) + US_JP(0x2182, 0x201A)));
     func_87F02CB0(arg0 + 0x74D0, 0x63);
     object = arg0;
     offset = 0;
@@ -321,7 +321,7 @@ void func_8600520C(s32 arg0) {
             }
         }
     }
-    if (*(u8 *)(*(u8 **)(arg0 + 0x7580) + 0x2180) == 4) {
+    if (*(u8 *)(*(u8 **)(arg0 + 0x7580) + US_JP(0x2180, 0x2018)) == 4) {
         func_86007648(arg0, 2);
         return;
     }
@@ -462,7 +462,7 @@ s32 func_86005434(s32 arg0) {
         i += 0x1998;
         obj += 0x1998;
     } while ((u32)i != 0x6660u);
-    if (*(u8 *)(*(u8 **)(arg0 + 0x7580) + 0x2180) == 4) {
+    if (*(u8 *)(*(u8 **)(arg0 + 0x7580) + US_JP(0x2180, 0x2018)) == 4) {
         *(u8 *)(arg0 + 0x75C0) = (*(u8 *)(arg0 + 0x75C0) & 0xFF) | 0x80; // FAKE: the 0xFF mask is an arithmetic nop on a value already zero-extended to u8.
     } else {
         func_86007648(arg0, 4);
@@ -1014,7 +1014,7 @@ void func_86006964(s32 state) {
     }
     if (((Fragment47Mode4Flags *)((u8 *)state + 0x75C0))->bit_27) {
         if (Fragment64_UpdateBounceAndConfirm((u8 *)state + 0x751C)) {
-            if ((*(u8 **)((u8 *)state + 0x7580))[0x2180] == 1) {
+            if ((*(u8 **)((u8 *)state + 0x7580))[US_JP(0x2180, 0x2018)] == 1) {
                 ((Fragment47Mode4Flags *)((u8 *)state + 0x75C0))->bit_31 = 1;
                 ((Fragment47Mode4Flags *)((u8 *)state + 0x75C0))->bit_29 = 0;
             } else {
@@ -1108,7 +1108,7 @@ void func_86006D64(s32 state) {
     refresh_rate = Display_GetRefreshRate();
     *(f64 *)((u8 *)state + 0x6890) = ((f64)value / (f64)refresh_rate) * D_8600DE38;
     (*(s32 *)((u8 *)state + 0x75BC))++;
-    if (func_860062E0(*(u8 *)(*(u8 **)((u8 *)state + 0x7580) + 0x2182), 0x20)) {
+    if (func_860062E0(*(u8 *)(*(u8 **)((u8 *)state + 0x7580) + US_JP(0x2182, 0x201A)), 0x20)) {
         value = ((Fragment47DispatchFlags *)((u8 *)state + 0x75C0))->bit_30;
         value = !value;
         ((Fragment47DispatchFlags *)((u8 *)state + 0x75C0))->bit_30 = value;
@@ -1191,9 +1191,9 @@ void func_86006F20(u8 *arg0) {
         }
         func_8003C6B8(*(s32 *)(arg0 + 0x6660));
         i = 0;
-        if ((*(u8 *)(*(u8 **)(arg0 + 0x7580) + 0x2180) == 4) == 0) {
+        if ((*(u8 *)(*(u8 **)(arg0 + 0x7580) + US_JP(0x2180, 0x2018)) == 4) == 0) {
             for (i = 0; i < 4; i++) {
-                func_8600AB6C(i, (*(u8 *)(*(u8 **)(arg0 + 0x7580) + 0x2182) & (1 << i)) == 0, arg0 + 0x74F0);
+                func_8600AB6C(i, (*(u8 *)(*(u8 **)(arg0 + 0x7580) + US_JP(0x2182, 0x201A)) & (1 << i)) == 0, arg0 + 0x74F0);
             }
             for (i = 0; i < 4; i++) {
                 func_8600AE6C(arg0 + i * 0x1998);
@@ -1213,7 +1213,7 @@ void func_86006F20(u8 *arg0) {
         for (i = 0; i < 4; i++) {
             func_86000CCC(arg0 + 0x189C + i * 0x1998);
         }
-        if ((*(u8 *)(*(u8 **)(arg0 + 0x7580) + 0x2180) == 4) == 0) {
+        if ((*(u8 *)(*(u8 **)(arg0 + 0x7580) + US_JP(0x2180, 0x2018)) == 4) == 0) {
             delta = (s32)((f64)D_8600E03C - *(f64 *)(arg0 + 0x6888));
             if (delta != ((struct { u8 pad[0xAF5C]; s32 x; } *)arg0)->x) {
                 if (delta != 0) {
@@ -1324,8 +1324,8 @@ void func_86007428(s32 arg0) {
     offset = 0;
     for (i = 0; i < 4; i++) {
         node = *(void **)(arg0 + 0x7580);
-        callback = (*(u8 *)((u8 *)node + 0x2182) & (1 << i) &&
-                    (*(u8 *)((u8 *)node + 0x2180) == 4) == 0) ? NULL : &func_8600062C;
+        callback = (*(u8 *)((u8 *)node + US_JP(0x2182, 0x201A)) & (1 << i) &&
+                    (*(u8 *)((u8 *)node + US_JP(0x2180, 0x2018)) == 4) == 0) ? NULL : &func_8600062C;
         func_860021C4(arg0 + offset, i, (f32)*(f64 *)(D_8600DE30 + 0xF8), callback, arg0);
         offset += 0x1998;
     }
@@ -1429,7 +1429,7 @@ void func_860076EC(s32 arg0) {
         }
     }
     for (j = 0; j < n; j++) {
-        *(void **)(list[j] + 0x1894) = (void *)&D_8600D2CC[*(s8 *)(*(u8 **)((u8 *)arg0 + 0x7580) + 0x2181)][*(s32 *)((u8 *)D_8600D800 + (n - 1) * 16 + j * 4)];
+        *(void **)(list[j] + 0x1894) = (void *)&D_8600D2CC[*(s8 *)(*(u8 **)((u8 *)arg0 + 0x7580) + US_JP(0x2181, 0x2019))][*(s32 *)((u8 *)D_8600D800 + (n - 1) * 16 + j * 4)];
     }
 }
 /* mkdraft:func_860076EC end */

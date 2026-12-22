@@ -59,11 +59,11 @@ typedef struct Fragment81MovePoolsPrefix {
 } Fragment81MovePoolsPrefix;
 
 typedef struct Fragment81PokemonRecord {
-    u32 words[22];
+    u32 words[US_JP(22, 21)];
 } Fragment81PokemonRecord;
 
 typedef struct {
-    u8 name[5];
+    u8 name[US_JP(5, 9)];
 } Fragment81PokemonName;
 
 

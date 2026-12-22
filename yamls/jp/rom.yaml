@@ -21,15 +21,16 @@
     - [0x1060, asm, pre_main] # what is this? this isnt code?
     - [0x2060, c, main]
     - [0x21B0, pad]
-    - [0x21C0, asm, dp_intro]
+    - [0x21C0, c, dp_intro]
     - [0x2C90, c, 2CA0]
     - [0x3270, c, 3280]
     - [0x39F0, c, 3A00]
-    - [0x3E30, asm, 3E40]
+    - [0x3E30, c, 3E40]
     - [0x4400, c, 4420]
     - [0x57A0, c, 57C0]
     - [0x62C0, c, 62E0]
-    - [0x6650, asm, 6670]
+    - [0x6650, c, 6670]
+    - [0x7050, pad]
     - [0x7060, c, 7140]
     - [0x77F0, c, 78D0]
     - [0x7970, c, 7A50]
@@ -53,25 +54,27 @@
     - [0x1A280, c, libaudio/playback]
     - [0x1C1F0, c, libaudio/effects]
     - [0x1CCE0, c, libaudio/seqplayer]
+    - [0x20700, c, libaudio/207E0]
     - [0x20780, c, libaudio/bcopy32]
     - [0x207C0, c, 208A0]
     - [0x20B70, c, libgsm/decode]
     - [0x21FE0, hasm, ../../src/libgsm/libgsm]
-    - [0x225E0, asm, 226C0]
+    - [0x225E0, c, 226C0]
     - [0x22900, c, 229E0]
-    - [0x231E0, asm, audio_cue_dispatch]
+    - [0x231E0, c, audio_cue_dispatch]
     - [0x23C30, c, 23D10]
-    - [0x23CC0, asm, 23DA0]
-    - [0x24530, asm, 24610]
-    - [0x24FA0, asm, 25080]
-    - [0x253C0, asm, 254A0]
-    - [0x25A40, asm, 25B20]
+    - [0x23CC0, c, 23DA0]
+    - [0x24530, c, 24610]
+    - [0x24FA0, c, 25080]
+    - [0x253C0, c, 254A0]
+    - [0x25A40, c, 25B20]
     - [0x26770, c, 26850]
     - [0x268D0, c, 269B0]
-    - [0x26BE0, asm, 26CC0]
-    - [0x274B0, asm, 27590]
+    - [0x26BE0, c, 26CC0]
+    - [0x274B0, c, 27590]
+    - [0x28C50, pad]
     - [0x28C60, c, 28D40]
-    - [0x28FE0, asm, 290C0]
+    - [0x28FE0, c, 290C0]
     - [0x324C0, c, 325D0]
     - [0x33930, c, 33A40]
     - [0x33FB0, c, 340C0]
@@ -92,43 +95,49 @@
     - [0x43600, c, 43700]
     - [0x44200, c, 44300]
     - [0x44D70, c, 44E70]
-    - [0x47480, asm, 47580]
+    - [0x47480, c, 47580]
     - [0x4A920, c, 4AAD0]
     - [0x4AA60, c, 4AC10]
     - [0x4C130, c, 4C2E0]
     - [0x4CA70, c, 4CC20]
     - [0x4ECA0, c, 4EE50]
-    - [0x4F650, asm, 4F800]
-    - [0x51640, asm, 517E0]
-    - [0x56E00, asm, 56F90]
-    - [0x58430, asm, 585D0]
+    - [0x4F650, c, 4F800]
+    - [0x51150, pad]
+    - [0x51160, c, 51300]
+    - [0x51640, c, 517E0]
+    - [0x56E00, c, 56F90]
+    - [0x58430, c, 585D0]
+    - [0x61E20, asm, 615D0]
     - [0x64350, c, 638E0]
     - [0x64760, c, 63CF0]
     - [0x64C50, c, 641E0]
     - [0x65F10, c, 654A0]
-    - [0x66280, asm, 65820]
-    - [0x66880, asm, 65E20]
-    - [0x672B0, asm, 667B0]
+    - [0x66280, c, 65820]
+    - [0x66880, c, 65E20]
+    - [0x67220, c, 66720]
+    - [0x672B0, c, 667B0]
     - [0x674A0, c, 66990]
     - [0x67660, c, 66B50]
     - [0x67900, c, 66DF0]
     - [0x67E00, c, 672F0]
     - [0x67FD0, c, 674C0]
-    - [0x67FE0, asm, 674D0]
-    - [0x69B10, asm, 68F90]
-    - [0x6A1D0, asm, 69650]
+    - [0x67FE0, c, 674D0]
+    - [0x68A10, c, 67F00]
+    - [0x69B10, c, 68F90]
+    - [0x6A1D0, c, 69650]
     - [0x6AAF0, c, 69F70]
-    - [0x6B590, asm, 6AA80_pre]
-    - [0x6C2E0, asm, 6AA80]
+    - [0x6B590, c, 6AA10]
+    - [0x6C2E0, c, 6AA80]
     - [0x6F5A0, c, 6DDA0]
     - [0x6F6C0, c, 6DEC0]
     - [0x70050, c, 6E850]
-    - [0x73610, asm, 71E10]
+    - [0x73610, c, 71E10]
     - [0x73D40, c, 72540]
-    - [0x73F20, asm, 72720]
-    - [0x740C0, asm, 728D0]
-    - [0x74420, asm, 72C30]
-    - [0x75830, asm, 74020]
+    - [0x73F20, c, 72720]
+    - [0x740C0, c, 728D0]
+    - [0x74420, c, 72C30]
+    - [0x75470, c, 73C80]
+    - [0x75830, c, 74020]
     - [0x75FA0, lib, libultra, sendmesg]
     - [0x760F0, lib, libultra, stopthread]
     - [0x761B0, lib, libultra, recvmesg]
@@ -319,6 +328,8 @@
     - [0x91F50, .data, libaudio/load]
     - [0x91F60, .data, libaudio/thread]
     - [0x91F80, data]
+    - [0x997B0, .data, 56F90]
+    - [0x997C0, data]
     - [0xA2510, lib, libultra, exceptasm, .data]
     - [0xA2550, lib, libultra, thread, .data]
     - [0xA2570, lib, libultra, controller, .data]
@@ -367,25 +378,45 @@
     - [0xA43C0, .rodata, libaudio/effects]
     - [0xA4410, .rodata, libaudio/seqplayer]
     - [0xA4AA0, rodata]
+    - [0xA4AB0, .rodata, audio_cue_dispatch]
+    - [0xA5000, .rodata, 23DA0]
+    - [0xA5410, .rodata, 24610]
+    - [0xA5650, .rodata, 25080]
+    - [0xA56C0, .rodata, 254A0]
+    - [0xA5700, .rodata, 25B20]
+    - [0xA5BE0, .rodata, 26CC0]
+    - [0xA5DD0, .rodata, 27590]
+    - [0xA5EA0, .rodata, 290C0]
     - [0xA66B0, .rodata, 325D0]
     - [0xA66C0, .rodata, 33A40]
     - [0xA66E0, rodata]
     - [0xA6700, .rodata, 43700]
-    - [0xA6720, rodata]
+    - [0xA6720, .rodata, 47580]
+    - [0xA6960, rodata]
     - [0xA6970, .rodata, 4EE50]
-    - [0xA69F0, rodata]
+    - [0xA69F0, .rodata, 517E0]
+    - [0xA6DF0, rodata]
+    - [0xA6E50, .rodata, 585D0]
+    - [0xA7450, rodata]
     - [0xA74A0, .rodata, 63CF0]
     - [0xA7560, .rodata, 641E0]
     - [0xA76B0, .rodata, 654A0]
-    - [0xA77E0, rodata]
+    - [0xA77E0, .rodata, 65820]
+    - [0xA7830, .rodata, 65E20]
+    - [0xA7880, .rodata, 667B0]
     - [0xA78A0, .rodata, 66990]
     - [0xA78D0, .rodata, 66DF0]
-    - [0xA78F0, rodata]
+    - [0xA78F0, .rodata, 674D0]
+    - [0xA7930, .rodata, 67F00]
+    - [0xA7A00, .rodata, 68F90]
+    - [0xA7A20, .rodata, 69650]
     - [0xA7A80, .rodata, 69F70]
-    - [0xA7AC0, rodata]
+    - [0xA7AC0, .rodata, 6AA10]
+    - [0xA7B20, .rodata, 6AA80]
     - [0xA7D50, .rodata, 6DEC0]
     - [0xA7D70, .rodata, 6E850]
     - [0xA7E70, rodata]
+    - [0xA7F70, .rodata, 72C30]
     - [0xA7FC0, lib, libultra, setintmask, .rodata]
     - [0xA8068, lib, libultra, sinf, .rodata]
     - [0xA8090, lib, libultra, exceptasm, .rodata]
@@ -406,11 +437,16 @@
     - [0xAA1E0]
 
     - {vram: 0x800A95E0, type: .bss, name: main}
-    - {vram: 0x800AC140, type:  bss, name: unk_bss_800AC140}
+    - {vram: 0x800AC140, type: .bss, name: dp_intro}
+    - {vram: 0x800ACC00, type:  bss, name: unk_bss_800ACC00}
+    - {vram: 0x800CF7C0, type: .bss, name: 6670}
+    - {vram: 0x800CF860, type:  bss, name: unk_bss_800CF860}
     - {vram: 0x800D1BF0, type: .bss, name: 7140}
     - {vram: 0x800D1C70, type:  bss, name: unk_bss_800D1C70}
     - {vram: 0x800D1D10, type: .bss, name: 9E00}
     - {vram: 0x800D26F0, type:  bss, name: unk_bss_800D26F0}
+    - {vram: 0x800D31F0, type: .bss, name: 290C0}
+    - {vram: 0x800D3D30, type:  bss, name: unk_bss_800D3D30}
     - {vram: 0x80126400, type: .bss, name: 36220}
     - {vram: 0x80126450, type:  bss, name: unk_bss_80126450}
 
@@ -476,7 +512,7 @@
     vram: 0x81A00000 # unk vram
     subsegments:
     - [0xAF400, textbin, fragments/minigame_shared_math/fragment3_header]
-    - [0xAF420, asm, fragments/minigame_shared_math/fragment3_code]
+    - [0xAF420, c, fragments/minigame_shared_math/fragment3_code]
     - [0xAFD00, data, fragments/minigame_shared_math/fragment3_data_AFD00]
 
   - name: fragment4
@@ -525,9 +561,12 @@
     vram: 0x83000000 # unk vram
     subsegments:
     - [0xBB960, textbin, fragments/mobile_stadium/fragment7_header]
-    - [0xBB980, asm, fragments/mobile_stadium/fragment7_BA250]
-    - [0xC61B0, asm, fragments/mobile_stadium/fragment7_C4C10]
+    - [0xBB980, c, fragments/mobile_stadium/fragment7_BA250]
+    - [0xC61B0, c, fragments/mobile_stadium/fragment7_C4C10]
     - [0xC7120, data, fragments/mobile_stadium/fragment7_data_C7120]
+    - [0xCB050, .data, fragments/mobile_stadium/fragment7_BA250]
+    - [0xCB0D0, .rodata, fragments/mobile_stadium/fragment7_BA250]
+    - [0xCB440, rodata, fragments/mobile_stadium/fragment7_data_CB440]
 
   - name: fragment8
     type: code
@@ -536,8 +575,10 @@
     vram: 0x82F00000 # unk vram
     subsegments:
     - [0xCDC00, textbin, fragments/move_relearner_select/fragment8_header]
-    - [0xCDC20, asm, fragments/move_relearner_select/fragment8_code]
+    - [0xCDC20, c, fragments/move_relearner_select/fragment8_code]
     - [0xCFBB0, data, fragments/move_relearner_select/fragment8_data_CFBB0]
+    - [0xD0DD0, .rodata, fragments/move_relearner_select/fragment8_code]
+    - [0xD0EC0, rodata, fragments/move_relearner_select/fragment8_data_D0EC0]
 
   - name: fragment9
     type: code
@@ -546,8 +587,10 @@
     vram: 0x8FB00000 # unk vram
     subsegments:
     - [0xD19D0, textbin, fragments/debug_registered_pokemon_editor/fragment9_header]
-    - [0xD19F0, asm, fragments/debug_registered_pokemon_editor/fragment9_code]
+    - [0xD19F0, c, fragments/debug_registered_pokemon_editor/fragment9_code]
     - [0xD4E60, data, fragments/debug_registered_pokemon_editor/fragment9_data_D4E60]
+    - [0xD52A0, .rodata, fragments/debug_registered_pokemon_editor/fragment9_code]
+    - [0xD57B0, rodata, fragments/debug_registered_pokemon_editor/fragment9_data_D57B0]
 
   - name: fragment10
     type: code
@@ -570,14 +613,15 @@
     subsegments:
     - [0xD90F0, textbin, fragments/menu_widget_library/fragment11_header]
     - [0xD9110, c, fragments/menu_widget_library/fragment11_D7BC0]
-    - [0xDAA70, asm, fragments/menu_widget_library/fragment11_D9520]
+    - [0xDAA70, c, fragments/menu_widget_library/fragment11_D9520]
     - [0xDB330, c, fragments/menu_widget_library/fragment11_D9DE0]
-    - [0xE3360, asm, fragments/menu_widget_library/fragment11_E1E10]
+    - [0xE3360, c, fragments/menu_widget_library/fragment11_E1E10]
     - [0xE4AC0, c, fragments/menu_widget_library/fragment11_E35C0]
     - [0xE4D50, c, fragments/menu_widget_library/fragment11_E3850]
     - [0xE4DA0, data, fragments/menu_widget_library/fragment11_data_E4DA0]
     - [0xE4EF0, .data, fragments/menu_widget_library/fragment11_D9DE0]
     - [0xE4F00, data, fragments/menu_widget_library/fragment11_data_E4F00]
+    - [0xE50B0, .rodata, fragments/menu_widget_library/fragment11_D9520]
     - [0xE5160, .rodata, fragments/menu_widget_library/fragment11_D9DE0]
     - [0xE5380, rodata, fragments/menu_widget_library/fragment11_data_E5380]
 
@@ -588,9 +632,15 @@
     vram: 0x81400000 # unk vram
     subsegments:
     - [0xE6810, textbin, fragments/battle_order_select/fragment12_header]
-    - [0xE6830, asm, fragments/battle_order_select/fragment12_E5330]
-    - [0xE9090, asm, fragments/battle_order_select/fragment12_E7C00]
+    - [0xE6830, c, fragments/battle_order_select/fragment12_E5330]
+    - [0xE9090, c, fragments/battle_order_select/fragment12_E7C00]
     - [0xEDF40, data, fragments/battle_order_select/fragment12_data_EDF40]
+    - [0xEE010, .data, fragments/battle_order_select/fragment12_E5330]
+    - [0xEE040, .data, fragments/battle_order_select/fragment12_E7C00]
+    - [0xEE050, data, fragments/battle_order_select/fragment12_data_EE050]
+    - [0xEE070, .rodata, fragments/battle_order_select/fragment12_E5330]
+    - [0xEE0E0, .rodata, fragments/battle_order_select/fragment12_E7C00]
+    - [0xEE340, rodata, fragments/battle_order_select/fragment12_data_EE340]
 
   - name: fragment13
     type: code
@@ -601,8 +651,10 @@
     - [0xEF4F0, textbin, fragments/my_room/fragment13_header]
     - [0xEF510, c, fragments/my_room/fragment13_EE0A0]
     - [0xEFA20, c, fragments/my_room/fragment13_EE5B0]
-    - [0xF00C0, asm, fragments/my_room/fragment13_EEC50]
+    - [0xF00C0, c, fragments/my_room/fragment13_EEC50]
     - [0xF67D0, data, fragments/my_room/fragment13_data_F67D0]
+    - [0xF8380, .rodata, fragments/my_room/fragment13_EEC50]
+    - [0xF8520, rodata, fragments/my_room/fragment13_data_F8520]
 
   - name: fragment14
     type: code
@@ -611,19 +663,30 @@
     vram: 0x81300000 # unk vram
     subsegments:
     - [0xF9590, textbin, fragments/team_entry/fragment14_header]
-    - [0xF95B0, asm, fragments/team_entry/fragment14_F81B0]
-    - [0xFB980, asm, fragments/team_entry/fragment14_FA520]
-    - [0xFE140, asm, fragments/team_entry/fragment14_FCD40]
+    - [0xF95B0, c, fragments/team_entry/fragment14_F81B0]
+    - [0xFB980, c, fragments/team_entry/fragment14_FA520]
+    - [0xFC1A0, c, fragments/team_entry/fragment14_FAD40]
+    - [0xFE140, c, fragments/team_entry/fragment14_FCD40]
     - [0xFEB70, c, fragments/team_entry/fragment14_FD770]
-    - [0x100470, asm, fragments/team_entry/fragment14_FF070]
-    - [0x106350, asm, fragments/team_entry/fragment14_104FC0]
+    - [0x100470, c, fragments/team_entry/fragment14_FF070]
+    - [0x103E10, c, fragments/team_entry/fragment14_102A70]
+    - [0x106350, c, fragments/team_entry/fragment14_104FC0]
     - [0x108B30, c, fragments/team_entry/fragment14_1077C0]
     - [0x10A5F0, c, fragments/team_entry/fragment14_109280]
     - [0x10B230, data, fragments/team_entry/fragment14_data_10B230]
+    - [0x10B480, .data, fragments/team_entry/fragment14_FF070]
+    - [0x10B490, data, fragments/team_entry/fragment14_data_10B490]
+    - [0x10B5B0, .data, fragments/team_entry/fragment14_104FC0]
     - [0x10B5E0, .data, fragments/team_entry/fragment14_1077C0]
     - [0x10B670, data, fragments/team_entry/fragment14_data_10B670]
+    - [0x10B680, .rodata, fragments/team_entry/fragment14_F81B0]
+    - [0x10B7A0, .rodata, fragments/team_entry/fragment14_FA520]
+    - [0x10B7B0, .rodata, fragments/team_entry/fragment14_FAD40]
+    - [0x10B970, .rodata, fragments/team_entry/fragment14_FCD40]
     - [0x10B9D0, .rodata, fragments/team_entry/fragment14_FD770]
-    - [0x10BA40, rodata, fragments/team_entry/fragment14_data_10BA40]
+    - [0x10BA40, .rodata, fragments/team_entry/fragment14_FF070]
+    - [0x10BAD0, .rodata, fragments/team_entry/fragment14_102A70]
+    - [0x10BC10, .rodata, fragments/team_entry/fragment14_104FC0]
     - [0x10BD60, .rodata, fragments/team_entry/fragment14_1077C0]
     - [0x10BEE0, .rodata, fragments/team_entry/fragment14_109280]
     - [0x10BF20, rodata, fragments/team_entry/fragment14_data_10BF20]
@@ -635,7 +698,7 @@
     vram: 0x83F00000 # unk vram
     subsegments:
     - [0x10E2C0, textbin, fragments/n64_logo/fragment15_header]
-    - [0x10E2E0, asm, fragments/n64_logo/fragment15_code]
+    - [0x10E2E0, c, fragments/n64_logo/fragment15_code]
     - [0x10E6B0, data, fragments/n64_logo/fragment15_data_10E6B0]
 
   - name: fragment16
@@ -645,8 +708,11 @@
     vram: 0x82000000 # unk vram
     subsegments:
     - [0x10E7C0, textbin, fragments/title_screen/fragment16_header]
-    - [0x10E7E0, asm, fragments/title_screen/fragment16_code]
-    - [0x110330, data, fragments/title_screen/fragment16_data_110330]
+    - [0x10E7E0, c, fragments/title_screen/fragment16_code]
+    - [0x110330, .data, fragments/title_screen/fragment16_code]
+    - [0x110430, data, fragments/title_screen/fragment16_data_110430]
+    - [0x110450, .rodata, fragments/title_screen/fragment16_code]
+    - [0x110470, rodata, fragments/title_screen/fragment16_data_110470]
 
   - name: fragment17
     type: code
@@ -656,7 +722,7 @@
     subsegments:
     - [0x110C50, textbin, fragments/area_select/fragment17_header]
     - [0x110C70, c, fragments/area_select/fragment17_10F9E0]
-    - [0x111250, asm, fragments/area_select/fragment17_10FFC0]
+    - [0x111250, c, fragments/area_select/fragment17_10FFC0]
     - [0x114BB0, c, fragments/area_select/fragment17_113A60]
     - [0x116610, c, fragments/area_select/fragment17_1154C0]
     - [0x1173F0, asm, fragments/area_select/fragment17_1162A0]
@@ -667,6 +733,8 @@
     - [0x11E2E0, data, fragments/area_select/fragment17_data_11E2E0]
     - [0x11EBF0, .rodata, fragments/area_select/fragment17_10F9E0]
     - [0x11EC30, rodata, fragments/area_select/fragment17_data_11EC30]
+    - [0x11EC40, .rodata, fragments/area_select/fragment17_10FFC0]
+    - [0x11EC80, rodata, fragments/area_select/fragment17_data_11EC80]
     - [0x11ECD0, .rodata, fragments/area_select/fragment17_118870]
     - [0x11ED20, .rodata, fragments/area_select/fragment17_11A7F0]
     - [0x11ED30, rodata, fragments/area_select/fragment17_data_11ED30]
@@ -703,14 +771,17 @@
     vram: 0x82600000 # unk vram
     subsegments:
     - [0x129230, textbin, fragments/battle_prep/fragment20_header]
-    - [0x129250, asm, fragments/battle_prep/fragment20_1280F0]
+    - [0x129250, c, fragments/battle_prep/fragment20_1280F0]
     - [0x129820, c, fragments/battle_prep/fragment20_1286C0]
-    - [0x129C70, asm, fragments/battle_prep/fragment20_128B10]
+    - [0x129C70, c, fragments/battle_prep/fragment20_128B10]
     - [0x12CC80, c, fragments/battle_prep/fragment20_12BB60]
-    - [0x12D580, asm, fragments/battle_prep/fragment20_12C460]
+    - [0x12D580, c, fragments/battle_prep/fragment20_12C460]
     - [0x13E4F0, data, fragments/battle_prep/fragment20_data_13E4F0]
     - [0x13E500, .data, fragments/battle_prep/fragment20_1286C0]
     - [0x13E510, data, fragments/battle_prep/fragment20_data_13E510]
+    - [0x13E590, .data, fragments/battle_prep/fragment20_12C460]
+    - [0x13E9B0, .rodata, fragments/battle_prep/fragment20_12C460]
+    - [0x13EC50, rodata, fragments/battle_prep/fragment20_data_13EC50]
 
   - name: fragment21
     type: code
@@ -753,8 +824,10 @@
     vram: 0x82A00000 # unk vram
     subsegments:
     - [0x14F030, textbin, fragments/transfer_pak_error/fragment23_header]
-    - [0x14F050, asm, fragments/transfer_pak_error/fragment23_code]
+    - [0x14F050, c, fragments/transfer_pak_error/fragment23_code]
     - [0x1507C0, data, fragments/transfer_pak_error/fragment23_data_1507C0]
+    - [0x1508E0, .rodata, fragments/transfer_pak_error/fragment23_code]
+    - [0x150900, rodata, fragments/transfer_pak_error/fragment23_data_150900]
 
   - name: fragment24
     type: code
@@ -763,9 +836,13 @@
     vram: 0x82B00000 # unk vram
     subsegments:
     - [0x150E20, textbin, fragments/event_battle/fragment24_header]
-    - [0x150E40, asm, fragments/event_battle/fragment24_14FE20]
-    - [0x151C20, asm, fragments/event_battle/fragment24_150C10]
+    - [0x150E40, c, fragments/event_battle/fragment24_14FE20]
+    - [0x151C20, c, fragments/event_battle/fragment24_150C10]
     - [0x159320, data, fragments/event_battle/fragment24_data_159320]
+    - [0x159450, .data, fragments/event_battle/fragment24_150C10]
+    - [0x159470, .rodata, fragments/event_battle/fragment24_14FE20]
+    - [0x159490, .rodata, fragments/event_battle/fragment24_150C10]
+    - [0x1595C0, rodata, fragments/event_battle/fragment24_data_1595C0]
 
   - name: fragment25
     type: code
@@ -852,9 +929,9 @@
     vram: 0x88100000 # unk vram
     subsegments:
     - [0x16E4D0, textbin, fragments/pokemon_lab/fragment30_header]
-    - [0x16E4F0, asm, fragments/pokemon_lab/fragment30_16D4F0]
+    - [0x16E4F0, c, fragments/pokemon_lab/fragment30_16D4F0]
     - [0x1713F0, c, fragments/pokemon_lab/fragment30_170430]
-    - [0x171D30, asm, fragments/pokemon_lab/fragment30_170D70]
+    - [0x171D30, c, fragments/pokemon_lab/fragment30_170D70]
     - [0x173200, data, fragments/pokemon_lab/fragment30_data_173200]
 
   - name: fragment31
@@ -865,34 +942,36 @@
     subsegments:
     - [0x174240, textbin, fragments/lab_pc/fragment31_header]
     - [0x174260, c, fragments/lab_pc/fragment31_1732A0]
-    - [0x1746B0, asm, fragments/lab_pc/fragment31_1736F0]
-    - [0x175420, asm, fragments/lab_pc/fragment31_174460]
-    - [0x176220, asm, fragments/lab_pc/fragment31_175260]
+    - [0x1746B0, c, fragments/lab_pc/fragment31_1736F0]
+    - [0x175420, c, fragments/lab_pc/fragment31_174460]
+    - [0x176220, c, fragments/lab_pc/fragment31_175260]
     - [0x1778B0, c, fragments/lab_pc/fragment31_1768F0]
     - [0x1783F0, c, fragments/lab_pc/fragment31_177430]
     - [0x179FF0, c, fragments/lab_pc/fragment31_179030]
-    - [0x17C110, asm, fragments/lab_pc/fragment31_17B150]
+    - [0x17C110, c, fragments/lab_pc/fragment31_17B150]
     - [0x180240, c, fragments/lab_pc/fragment31_17F280]
     - [0x1846C0, c, fragments/lab_pc/fragment31_183700]
-    - [0x187650, asm, fragments/lab_pc/fragment31_186690]
-    - [0x18A6E0, asm, fragments/lab_pc/fragment31_189760]
-    - [0x18F5A0, asm, fragments/lab_pc/fragment31_18E660]
+    - [0x187650, c, fragments/lab_pc/fragment31_186690]
+    - [0x18A6E0, c, fragments/lab_pc/fragment31_189760]
+    - [0x18F5A0, c, fragments/lab_pc/fragment31_18E660]
     - [0x190610, c, fragments/lab_pc/fragment31_18F6D0]
-    - [0x191000, asm, fragments/lab_pc/fragment31_1900C0]
-    - [0x191AA0, asm, fragments/lab_pc/fragment31_190BB0]
-    - [0x194C40, asm, fragments/lab_pc/fragment31_193D50]
-    - [0x195320, asm, fragments/lab_pc/fragment31_194450]
+    - [0x191000, c, fragments/lab_pc/fragment31_1900C0]
+    - [0x191AA0, c, fragments/lab_pc/fragment31_190BB0]
+    - [0x194C40, c, fragments/lab_pc/fragment31_193D50]
+    - [0x195090, c, fragments/lab_pc/fragment31_1941C0]
+    - [0x195320, c, fragments/lab_pc/fragment31_194450]
     - [0x195B00, c, fragments/lab_pc/fragment31_194C30]
-    - [0x1967E0, asm, fragments/lab_pc/fragment31_195910]
-    - [0x197470, asm, fragments/lab_pc/fragment31_1965A0]
-    - [0x198510, asm, fragments/lab_pc/fragment31_197640]
+    - [0x1967E0, c, fragments/lab_pc/fragment31_195910]
+    - [0x197470, c, fragments/lab_pc/fragment31_1965A0]
+    - [0x198510, c, fragments/lab_pc/fragment31_197640]
     - [0x19CB70, c, fragments/lab_pc/fragment31_19BCA0]
     - [0x19CED0, c, fragments/lab_pc/fragment31_19C000]
     - [0x19D260, c, fragments/lab_pc/fragment31_19C390]
     - [0x19DC30, c, fragments/lab_pc/fragment31_19CD60]
-    - [0x19E030, asm, fragments/lab_pc/fragment31_19D160]
-    - [0x19EB70, asm, fragments/lab_pc/fragment31_19DCA0]
-    - [0x19F6D0, asm, fragments/lab_pc/fragment31_19E800]
+    - [0x19E030, c, fragments/lab_pc/fragment31_19D160]
+    - [0x19EB70, c, fragments/lab_pc/fragment31_19DCA0]
+    - [0x19EE90, c, fragments/lab_pc/fragment31_19DFC0]
+    - [0x19F6D0, c, fragments/lab_pc/fragment31_19E800]
     - [0x1A0440, c, fragments/lab_pc/fragment31_19F570]
     - [0x1A1290, c, fragments/lab_pc/fragment31_1A03C0]
     - [0x1A29C0, c, fragments/lab_pc/fragment31_1A1AF0]
@@ -900,29 +979,40 @@
     - [0x1A4410, c, fragments/lab_pc/fragment31_1A3540]
     - [0x1A4600, c, fragments/lab_pc/fragment31_1A3730]
     - [0x1A4830, c, fragments/lab_pc/fragment31_1A3960]
-    - [0x1A5030, asm, fragments/lab_pc/fragment31_1A4160]
+    - [0x1A5030, c, fragments/lab_pc/fragment31_1A4160]
     - [0x1A52C0, c, fragments/lab_pc/fragment31_1A43F0]
     - [0x1A5580, c, fragments/lab_pc/fragment31_1A46B0]
     - [0x1A5A40, c, fragments/lab_pc/fragment31_1A4B70]
     - [0x1A5EC0, c, fragments/lab_pc/fragment31_1A4FF0]
     - [0x1A60B0, c, fragments/lab_pc/fragment31_1A51E0]
     - [0x1A6280, c, fragments/lab_pc/fragment31_1A53B0]
-    - [0x1A69B0, asm, fragments/lab_pc/fragment31_1A5AE0]
+    - [0x1A69B0, c, fragments/lab_pc/fragment31_1A5AE0]
     - [0x1A6CE0, c, fragments/lab_pc/fragment31_1A5E10]
     - [0x1A6FC0, c, fragments/lab_pc/fragment31_1A60F0]
     - [0x1A7230, c, fragments/lab_pc/fragment31_1A6360]
     - [0x1A7850, data, fragments/lab_pc/fragment31_data_1A7850]
+    - [0x1A7CD0, .rodata, fragments/lab_pc/fragment31_1736F0]
+    - [0x1A7D30, .rodata, fragments/lab_pc/fragment31_175260]
+    - [0x1A7EC0, rodata, fragments/lab_pc/fragment31_data_1A7EC0]
     - [0x1A7F60, .rodata, fragments/lab_pc/fragment31_177430]
-    - [0x1A7FF0, rodata, fragments/lab_pc/fragment31_data_1A7FF0]
+    - [0x1A7FF0, .rodata, fragments/lab_pc/fragment31_17B150]
     - [0x1A80A0, .rodata, fragments/lab_pc/fragment31_17F280]
     - [0x1A80B0, .rodata, fragments/lab_pc/fragment31_183700]
-    - [0x1A80D0, rodata, fragments/lab_pc/fragment31_data_1A80D0]
+    - [0x1A80D0, .rodata, fragments/lab_pc/fragment31_186690]
+    - [0x1A8140, .rodata, fragments/lab_pc/fragment31_189760]
+    - [0x1A81A0, .rodata, fragments/lab_pc/fragment31_18E660]
     - [0x1A8220, .rodata, fragments/lab_pc/fragment31_18F6D0]
-    - [0x1A82A0, rodata, fragments/lab_pc/fragment31_data_1A82A0]
+    - [0x1A82A0, .rodata, fragments/lab_pc/fragment31_1900C0]
+    - [0x1A82E0, .rodata, fragments/lab_pc/fragment31_190BB0]
+    - [0x1A8460, .rodata, fragments/lab_pc/fragment31_194450]
     - [0x1A8490, .rodata, fragments/lab_pc/fragment31_194C30]
-    - [0x1A84E0, rodata, fragments/lab_pc/fragment31_data_1A84E0]
+    - [0x1A84E0, .rodata, fragments/lab_pc/fragment31_195910]
+    - [0x1A84F0, .rodata, fragments/lab_pc/fragment31_1965A0]
+    - [0x1A8500, .rodata, fragments/lab_pc/fragment31_197640]
     - [0x1A8530, .rodata, fragments/lab_pc/fragment31_19C390]
-    - [0x1A8570, rodata, fragments/lab_pc/fragment31_data_1A8570]
+    - [0x1A8570, .rodata, fragments/lab_pc/fragment31_19DFC0]
+    - [0x1A8640, rodata, fragments/lab_pc/fragment31_data_1A8640]
+    - [0x1A8650, .rodata, fragments/lab_pc/fragment31_19E800]
     - [0x1A8680, .rodata, fragments/lab_pc/fragment31_19F570]
     - [0x1A8690, rodata, fragments/lab_pc/fragment31_data_1A8690]
     - [0x1A86A0, .rodata, fragments/lab_pc/fragment31_1A1BD0]
@@ -935,14 +1025,16 @@
     vram: 0x88300000 # unk vram
     subsegments:
     - [0x1B2190, textbin, fragments/pokedex/fragment32_header]
-    - [0x1B21B0, asm, fragments/pokedex/fragment32_1B1330]
+    - [0x1B21B0, c, fragments/pokedex/fragment32_1B1330]
     - [0x1B7CB0, c, fragments/pokedex/fragment32_1B6E40]
     - [0x1B8E80, c, fragments/pokedex/fragment32_1B8010]
     - [0x1B9C50, c, fragments/pokedex/fragment32_1B8DE0]
     - [0x1BA130, c, fragments/pokedex/fragment32_1B92C0]
-    - [0x1BA200, asm, fragments/pokedex/fragment32_1B9390]
+    - [0x1BA200, c, fragments/pokedex/fragment32_1B9390]
     - [0x1BA6B0, c, fragments/pokedex/fragment32_1B9840]
     - [0x1BA8C0, data, fragments/pokedex/fragment32_data_1BA8C0]
+    - [0x1BAA70, .rodata, fragments/pokedex/fragment32_1B1330]
+    - [0x1BAAA0, rodata, fragments/pokedex/fragment32_data_1BAAA0]
 
   - name: fragment33
     type: code
@@ -951,7 +1043,7 @@
     vram: 0x88400000 # unk vram
     subsegments:
     - [0x1BCA20, textbin, fragments/pokedex_model_viewer/fragment33_header]
-    - [0x1BCA40, asm, fragments/pokedex_model_viewer/fragment33_code]
+    - [0x1BCA40, c, fragments/pokedex_model_viewer/fragment33_code]
     - [0x1BE160, data, fragments/pokedex_model_viewer/fragment33_data_1BE160]
 
   - name: fragment34
@@ -961,14 +1053,22 @@
     vram: 0x88500000 # unk vram
     subsegments:
     - [0x1BE470, textbin, fragments/trade_machine/fragment34_header]
-    - [0x1BE490, asm, fragments/trade_machine/fragment34_1BD630]
+    - [0x1BE490, c, fragments/trade_machine/fragment34_1BD630]
     - [0x1BF140, asm, fragments/trade_machine/fragment34_1BE300]
     - [0x1C2980, c, fragments/trade_machine/fragment34_1C1BC0]
-    - [0x1C4D60, asm, fragments/trade_machine/fragment34_1C3FA0]
-    - [0x1C6860, asm, fragments/trade_machine/fragment34_1C5AA0]
+    - [0x1C4D60, c, fragments/trade_machine/fragment34_1C3FA0]
+    - [0x1C6860, c, fragments/trade_machine/fragment34_1C5AA0]
     - [0x1CB450, data, fragments/trade_machine/fragment34_data_1CB450]
+    - [0x1CB6A0, .data, fragments/trade_machine/fragment34_1C3FA0]
+    - [0x1CB6B0, data, fragments/trade_machine/fragment34_data_1CB6B0]
+    - [0x1CB740, .data, fragments/trade_machine/fragment34_1C5AA0]
+    - [0x1CB750, data, fragments/trade_machine/fragment34_data_1CB750]
+    - [0x1CB780, .rodata, fragments/trade_machine/fragment34_1BD630]
+    - [0x1CB820, rodata, fragments/trade_machine/fragment34_data_1CB820]
     - [0x1CB850, .rodata, fragments/trade_machine/fragment34_1C1BC0]
-    - [0x1CB8E0, rodata, fragments/trade_machine/fragment34_data_1CB8E0]
+    - [0x1CB8E0, .rodata, fragments/trade_machine/fragment34_1C3FA0]
+    - [0x1CB900, .rodata, fragments/trade_machine/fragment34_1C5AA0]
+    - [0x1CBA40, rodata, fragments/trade_machine/fragment34_data_1CBA40]
 
   - name: fragment35
     type: code
@@ -991,8 +1091,8 @@
     vram: 0x88700000 # unk vram
     subsegments:
     - [0x1CF7B0, textbin, fragments/lab_pc_support/fragment36_header]
-    - [0x1CF7D0, asm, fragments/lab_pc_support/fragment36_code]
-    - [0x1D10A0, data, fragments/lab_pc_support/fragment36_data_1D10A0]
+    - [0x1CF7D0, c, fragments/lab_pc_support/fragment36_code]
+    - [0x1D1220, data, fragments/lab_pc_support/fragment36_data_1D1220]
 
   - name: fragment37
     type: code
@@ -1013,10 +1113,11 @@
     vram: 0x88900000 # unk vram
     subsegments:
     - [0x1D6190, textbin, fragments/lab_widget_tree/fragment38_header]
-    - [0x1D61B0, asm, fragments/lab_widget_tree/fragment38_1D5610]
+    - [0x1D61B0, c, fragments/lab_widget_tree/fragment38_1D5610]
     - [0x1D8CF0, c, fragments/lab_widget_tree/fragment38_1D8160]
     - [0x1D9520, c, fragments/lab_widget_tree/fragment38_1D8990]
     - [0x1D9F90, data, fragments/lab_widget_tree/fragment38_data_1D9F90]
+    - [0x1D9FE0, .rodata, fragments/lab_widget_tree/fragment38_1D5610]
     - [0x1DA160, .rodata, fragments/lab_widget_tree/fragment38_1D8160]
     - [0x1DA2F0, rodata, fragments/lab_widget_tree/fragment38_data_1DA2F0]
 
@@ -1027,7 +1128,7 @@
     vram: 0x88A00000 # unk vram
     subsegments:
     - [0x1DAE70, textbin, fragments/lab_common_support/fragment39_header]
-    - [0x1DAE90, asm, fragments/lab_common_support/fragment39_1DA300]
+    - [0x1DAE90, c, fragments/lab_common_support/fragment39_1DA300]
     - [0x1DB580, c, fragments/lab_common_support/fragment39_1DA9F0]
     - [0x1DC9E0, data, fragments/lab_common_support/fragment39_data_1DC9E0]
 
@@ -1049,7 +1150,7 @@
     vram: 0x88C00000 # unk vram
     subsegments:
     - [0x1E39E0, textbin, fragments/debug_clock_editor/fragment41_header]
-    - [0x1E3A00, asm, fragments/debug_clock_editor/fragment41_code]
+    - [0x1E3A00, c, fragments/debug_clock_editor/fragment41_code]
     - [0x1E5210, data, fragments/debug_clock_editor/fragment41_data_1E5210]
 
   - name: fragment42
@@ -1083,7 +1184,7 @@
     vram: 0x8AF00000 # unk vram
     subsegments:
     - [0x1EEDF0, textbin, fragments/earls_pokemon_academy/fragment44_header]
-    - [0x1EEE10, asm, fragments/earls_pokemon_academy/fragment44_1EE290]
+    - [0x1EEE10, c, fragments/earls_pokemon_academy/fragment44_1EE290]
     - [0x1F11A0, c, fragments/earls_pokemon_academy/fragment44_1F0680]
     - [0x1F2370, c, fragments/earls_pokemon_academy/fragment44_1F1850]
     - [0x1F5EF0, c, fragments/earls_pokemon_academy/fragment44_1F53D0]
@@ -1092,14 +1193,15 @@
     - [0x1F6A40, c, fragments/earls_pokemon_academy/fragment44_1F5F20]
     - [0x1F7710, c, fragments/earls_pokemon_academy/fragment44_1F6BF0]
     - [0x1F88F0, c, fragments/earls_pokemon_academy/fragment44_1F7DD0]
-    - [0x1F90D0, asm, fragments/earls_pokemon_academy/fragment44_1F85B0]
-    - [0x1FA840, asm, fragments/earls_pokemon_academy/fragment44_1F9DB0]
+    - [0x1F90D0, c, fragments/earls_pokemon_academy/fragment44_1F85B0]
+    - [0x1FA840, c, fragments/earls_pokemon_academy/fragment44_1F9DB0]
     - [0x1FDB40, asm, fragments/earls_pokemon_academy/fragment44_1FD260]
-    - [0x202640, asm, fragments/earls_pokemon_academy/fragment44_201DA0]
+    - [0x202640, c, fragments/earls_pokemon_academy/fragment44_201DA0]
     - [0x203820, c, fragments/earls_pokemon_academy/fragment44_2030B0]
     - [0x2050C0, c, fragments/earls_pokemon_academy/fragment44_204950]
-    - [0x2063A0, asm, fragments/earls_pokemon_academy/fragment44_205C30]
-    - [0x2081E0, asm, fragments/earls_pokemon_academy/fragment44_207AF0]
+    - [0x2063A0, c, fragments/earls_pokemon_academy/fragment44_205C30]
+    - [0x2081E0, c, fragments/earls_pokemon_academy/fragment44_207AF0]
+    - [0x209DD0, c, fragments/earls_pokemon_academy/fragment44_209740]
     - [0x20A260, c, fragments/earls_pokemon_academy/fragment44_209BD0]
     - [0x20ACA0, c, fragments/earls_pokemon_academy/fragment44_20A610]
     - [0x20C440, c, fragments/earls_pokemon_academy/fragment44_20BDB0]
@@ -1107,24 +1209,29 @@
     - [0x20D280, c, fragments/earls_pokemon_academy/fragment44_20CBF0]
     - [0x20DA30, c, fragments/earls_pokemon_academy/fragment44_20D3A0]
     - [0x20F250, c, fragments/earls_pokemon_academy/fragment44_20EBC0]
-    - [0x20F7D0, asm, fragments/earls_pokemon_academy/fragment44_20F140]
+    - [0x20F7D0, c, fragments/earls_pokemon_academy/fragment44_20F140]
     - [0x212DD0, c, fragments/earls_pokemon_academy/fragment44_212740]
     - [0x214CC0, data, fragments/earls_pokemon_academy/fragment44_data_214CC0]
     - [0x214E80, .data, fragments/earls_pokemon_academy/fragment44_1F5F20]
     - [0x214EA0, data, fragments/earls_pokemon_academy/fragment44_data_214EA0]
     - [0x215A50, .data, fragments/earls_pokemon_academy/fragment44_204950]
     - [0x215A70, data, fragments/earls_pokemon_academy/fragment44_data_215A70]
+    - [0x217060, .rodata, fragments/earls_pokemon_academy/fragment44_1EE290]
+    - [0x217240, rodata, fragments/earls_pokemon_academy/fragment44_data_217240]
     - [0x217650, .rodata, fragments/earls_pokemon_academy/fragment44_1F1850]
     - [0x2177D0, rodata, fragments/earls_pokemon_academy/fragment44_data_2177D0]
     - [0x217970, .rodata, fragments/earls_pokemon_academy/fragment44_1F5F20]
     - [0x2179D0, .rodata, fragments/earls_pokemon_academy/fragment44_1F6BF0]
-    - [0x217A10, rodata, fragments/earls_pokemon_academy/fragment44_data_217A10]
+    - [0x217A10, .rodata, fragments/earls_pokemon_academy/fragment44_1F85B0]
+    - [0x217B10, rodata, fragments/earls_pokemon_academy/fragment44_data_217B10]
     - [0x218090, .rodata, fragments/earls_pokemon_academy/fragment44_2030B0]
     - [0x218140, rodata, fragments/earls_pokemon_academy/fragment44_data_218140]
+    - [0x218200, .rodata, fragments/earls_pokemon_academy/fragment44_205C30]
+    - [0x218470, rodata, fragments/earls_pokemon_academy/fragment44_data_218470]
     - [0x218720, .rodata, fragments/earls_pokemon_academy/fragment44_20A610]
     - [0x218780, rodata, fragments/earls_pokemon_academy/fragment44_data_218780]
     - [0x218880, .rodata, fragments/earls_pokemon_academy/fragment44_20D3A0]
-    - [0x2189B0, rodata, fragments/earls_pokemon_academy/fragment44_data_2189B0]
+    - [0x2189B0, .rodata, fragments/earls_pokemon_academy/fragment44_20F140]
     - [0x218D40, .rodata, fragments/earls_pokemon_academy/fragment44_212740]
     - [0x218E50, rodata, fragments/earls_pokemon_academy/fragment44_data_218E50]
 
@@ -1136,12 +1243,18 @@
     subsegments:
     - [0x225660, textbin, fragments/pokemon_quiz/fragment45_header]
     - [0x225680, asm, fragments/pokemon_quiz/fragment45_2251A0]
-    - [0x22B000, asm, fragments/pokemon_quiz/fragment45_22AB80]
-    - [0x22D650, asm, fragments/pokemon_quiz/fragment45_22D220]
-    - [0x22FE80, asm, fragments/pokemon_quiz/fragment45_22FAD0]
-    - [0x2327B0, asm, fragments/pokemon_quiz/fragment45_2324B0]
-    - [0x234B50, asm, fragments/pokemon_quiz/fragment45_2348E0]
+    - [0x22B000, c, fragments/pokemon_quiz/fragment45_22AB80]
+    - [0x22D650, c, fragments/pokemon_quiz/fragment45_22D220]
+    - [0x22FE80, c, fragments/pokemon_quiz/fragment45_22FAD0]
+    - [0x2327B0, c, fragments/pokemon_quiz/fragment45_2324B0]
+    - [0x234B50, c, fragments/pokemon_quiz/fragment45_2348E0]
     - [0x2363D0, data, fragments/pokemon_quiz/fragment45_data_2363D0]
+    - [0x236B10, .rodata, fragments/pokemon_quiz/fragment45_22AB80]
+    - [0x236D00, .rodata, fragments/pokemon_quiz/fragment45_22D220]
+    - [0x236D80, .rodata, fragments/pokemon_quiz/fragment45_22FAD0]
+    - [0x236EC0, .rodata, fragments/pokemon_quiz/fragment45_2324B0]
+    - [0x236F90, .rodata, fragments/pokemon_quiz/fragment45_2348E0]
+    - [0x237000, rodata, fragments/pokemon_quiz/fragment45_data_237000]
 
   - name: fragment46
     type: code
@@ -1164,11 +1277,11 @@
     - [0x246750, textbin, fragments/hitmontop_game/fragment47_header]
     - [0x246770, c, fragments/hitmontop_game/fragment47_246640]
     - [0x247300, c, fragments/hitmontop_game/fragment47_2471D0]
-    - [0x24AF90, asm, fragments/hitmontop_game/fragment47_24AE60]
+    - [0x24AF90, c, fragments/hitmontop_game/fragment47_24AE60]
     - [0x24E1D0, c, fragments/hitmontop_game/fragment47_24E0A0]
     - [0x250910, c, fragments/hitmontop_game/fragment47_2507E0]
     - [0x251D60, c, fragments/hitmontop_game/fragment47_251C30]
-    - [0x253520, asm, fragments/hitmontop_game/fragment47_2533F0]
+    - [0x253520, c, fragments/hitmontop_game/fragment47_2533F0]
     - [0x2538A0, .data, fragments/hitmontop_game/fragment47_246640]
     - [0x2538F0, data, fragments/hitmontop_game/fragment47_data_2538F0]
     - [0x253B40, .data, fragments/hitmontop_game/fragment47_2507E0]
@@ -1176,6 +1289,7 @@
     - [0x253C20, .rodata, fragments/hitmontop_game/fragment47_246640]
     - [0x253C90, .rodata, fragments/hitmontop_game/fragment47_2471D0]
     - [0x253E70, rodata, fragments/hitmontop_game/fragment47_data_253E70]
+    - [0x254020, .rodata, fragments/hitmontop_game/fragment47_24AE60]
     - [0x2540A0, .rodata, fragments/hitmontop_game/fragment47_24E0A0]
     - [0x2540C0, rodata, fragments/hitmontop_game/fragment47_data_2540C0]
     - [0x2540E0, .rodata, fragments/hitmontop_game/fragment47_2507E0]
@@ -1206,8 +1320,10 @@
     vram: 0x86100000 # unk vram
     subsegments:
     - [0x25A7A0, textbin, fragments/golbat_game/fragment49_header]
-    - [0x25A7C0, asm, fragments/golbat_game/fragment49_code]
+    - [0x25A7C0, c, fragments/golbat_game/fragment49_code]
     - [0x264840, data, fragments/golbat_game/fragment49_data_264840]
+    - [0x2651B0, .rodata, fragments/golbat_game/fragment49_code]
+    - [0x265490, rodata, fragments/golbat_game/fragment49_data_265490]
 
   - name: fragment50
     type: code
@@ -1216,13 +1332,16 @@
     vram: 0x86200000 # unk vram
     subsegments:
     - [0x266B70, textbin, fragments/furret_game/fragment50_header]
-    - [0x266B90, asm, fragments/furret_game/fragment50_266A60]
-    - [0x26C070, asm, fragments/furret_game/fragment50_26BF40]
-    - [0x26D310, asm, fragments/furret_game/fragment50_26D1D0]
+    - [0x266B90, c, fragments/furret_game/fragment50_266A60]
+    - [0x26C070, c, fragments/furret_game/fragment50_26BF40]
+    - [0x26D310, c, fragments/furret_game/fragment50_26D1D0]
     - [0x26DE00, c, fragments/furret_game/fragment50_26DCC0]
     - [0x26E1D0, c, fragments/furret_game/fragment50_26E090]
     - [0x26E600, c, fragments/furret_game/fragment50_26E4C0]
     - [0x26EBB0, data, fragments/furret_game/fragment50_data_26EBB0]
+    - [0x274B20, .rodata, fragments/furret_game/fragment50_266A60]
+    - [0x274C80, .rodata, fragments/furret_game/fragment50_26BF40]
+    - [0x274CB0, .rodata, fragments/furret_game/fragment50_26D1D0]
     - [0x274CC0, .rodata, fragments/furret_game/fragment50_26DCC0]
     - [0x274CD0, rodata, fragments/furret_game/fragment50_data_274CD0]
 
@@ -1233,7 +1352,7 @@
     vram: 0x86300000 # unk vram
     subsegments:
     - [0x275F60, textbin, fragments/mrmime_game/fragment51_header]
-    - [0x275F80, asm, fragments/mrmime_game/fragment51_275E40]
+    - [0x275F80, c, fragments/mrmime_game/fragment51_275E40]
     - [0x279B60, c, fragments/mrmime_game/fragment51_279A20]
     - [0x279EB0, c, fragments/mrmime_game/fragment51_279D70]
     - [0x27A580, c, fragments/mrmime_game/fragment51_27A440]
@@ -1241,6 +1360,8 @@
     - [0x27AD50, c, fragments/mrmime_game/fragment51_27AC10]
     - [0x27BB20, c, fragments/mrmime_game/fragment51_27B9E0]
     - [0x27CE00, data, fragments/mrmime_game/fragment51_data_27CE00]
+    - [0x27D3F0, .rodata, fragments/mrmime_game/fragment51_275E40]
+    - [0x27D470, rodata, fragments/mrmime_game/fragment51_data_27D470]
     - [0x27D4B0, .rodata, fragments/mrmime_game/fragment51_27A440]
     - [0x27D4C0, .rodata, fragments/mrmime_game/fragment51_27AC10]
     - [0x27D4E0, rodata, fragments/mrmime_game/fragment51_data_27D4E0]
@@ -1252,18 +1373,20 @@
     vram: 0x86400000 # unk vram
     subsegments:
     - [0x27E600, textbin, fragments/donphan_game/fragment52_header]
-    - [0x27E620, asm, fragments/donphan_game/fragment52_27E4E0]
+    - [0x27E620, c, fragments/donphan_game/fragment52_27E4E0]
     - [0x2854F0, c, fragments/donphan_game/fragment52_2853B0]
     - [0x285890, c, fragments/donphan_game/fragment52_285750]
     - [0x2860A0, c, fragments/donphan_game/fragment52_285F60]
-    - [0x286400, asm, fragments/donphan_game/fragment52_2862C0]
+    - [0x286400, c, fragments/donphan_game/fragment52_2862C0]
     - [0x2871E0, c, fragments/donphan_game/fragment52_2870A0]
     - [0x287300, c, fragments/donphan_game/fragment52_2871C0]
     - [0x287BD0, data, fragments/donphan_game/fragment52_data_287BD0]
+    - [0x287F90, .rodata, fragments/donphan_game/fragment52_27E4E0]
     - [0x2881B0, .rodata, fragments/donphan_game/fragment52_2853B0]
     - [0x2881C0, rodata, fragments/donphan_game/fragment52_data_2881C0]
     - [0x288240, .rodata, fragments/donphan_game/fragment52_285F60]
-    - [0x288260, rodata, fragments/donphan_game/fragment52_data_288260]
+    - [0x288260, .rodata, fragments/donphan_game/fragment52_2862C0]
+    - [0x288270, rodata, fragments/donphan_game/fragment52_data_288270]
 
   - name: fragment53
     type: code
@@ -1282,8 +1405,11 @@
     vram: 0x86600000 # unk vram
     subsegments:
     - [0x299A70, textbin, fragments/pichu_game/fragment54_header]
-    - [0x299A90, asm, fragments/pichu_game/fragment54_code]
+    - [0x299A90, c, fragments/pichu_game/fragment54_code]
     - [0x29FF90, data, fragments/pichu_game/fragment54_data_29FF90]
+    - [0x2A0160, .data, fragments/pichu_game/fragment54_code]
+    - [0x2A0950, .rodata, fragments/pichu_game/fragment54_code]
+    - [0x2A0C10, rodata, fragments/pichu_game/fragment54_data_2A0C10]
 
   - name: fragment55
     type: code
@@ -1292,8 +1418,11 @@
     vram: 0x86700000 # unk vram
     subsegments:
     - [0x2A2630, textbin, fragments/togepi_game/fragment55_header]
-    - [0x2A2650, asm, fragments/togepi_game/fragment55_code]
+    - [0x2A2650, c, fragments/togepi_game/fragment55_code]
     - [0x2AD190, data, fragments/togepi_game/fragment55_data_2AD190]
+    - [0x2AE3F0, .data, fragments/togepi_game/fragment55_code]
+    - [0x2AE740, .rodata, fragments/togepi_game/fragment55_code]
+    - [0x2AED00, rodata, fragments/togepi_game/fragment55_data_2AED00]
 
   - name: fragment56
     type: code
@@ -1302,8 +1431,10 @@
     vram: 0x86800000 # unk vram
     subsegments:
     - [0x2B1690, textbin, fragments/chansey_game/fragment56_header]
-    - [0x2B16B0, asm, fragments/chansey_game/fragment56_code]
-    - [0x2B8B50, data, fragments/chansey_game/fragment56_data_2B8B50]
+    - [0x2B16B0, c, fragments/chansey_game/fragment56_code]
+    - [0x2B8B50, .data, fragments/chansey_game/fragment56_code]
+    - [0x2B9710, .rodata, fragments/chansey_game/fragment56_code]
+    - [0x2B9B60, rodata, fragments/chansey_game/fragment56_data_2B9B60]
 
   - name: fragment57
     type: code
@@ -1312,8 +1443,11 @@
     vram: 0x83300000 # unk vram
     subsegments:
     - [0x2BB980, textbin, fragments/move_relearner_scene/fragment57_header]
-    - [0x2BB9A0, asm, fragments/move_relearner_scene/fragment57_code]
+    - [0x2BB9A0, c, fragments/move_relearner_scene/fragment57_code]
     - [0x2C40E0, data, fragments/move_relearner_scene/fragment57_data_2C40E0]
+    - [0x2C4B70, .data, fragments/move_relearner_scene/fragment57_code]
+    - [0x2C4BB0, .rodata, fragments/move_relearner_scene/fragment57_code]
+    - [0x2C5BC0, rodata, fragments/move_relearner_scene/fragment57_data_2C5BC0]
 
   - name: fragment58
     type: code
@@ -1322,8 +1456,12 @@
     vram: 0x83400000 # unk vram
     subsegments:
     - [0x2C8560, textbin, fragments/prize_pokemon_award/fragment58_header]
-    - [0x2C8580, asm, fragments/prize_pokemon_award/fragment58_code]
+    - [0x2C8580, c, fragments/prize_pokemon_award/fragment58_code]
     - [0x2CBDA0, data, fragments/prize_pokemon_award/fragment58_data_2CBDA0]
+    - [0x2CC520, .data, fragments/prize_pokemon_award/fragment58_code]
+    - [0x2CC560, data, fragments/prize_pokemon_award/fragment58_data_2CC560]
+    - [0x2CC570, .rodata, fragments/prize_pokemon_award/fragment58_code]
+    - [0x2CC750, rodata, fragments/prize_pokemon_award/fragment58_data_2CC750]
 
   - name: fragment59
     type: code
@@ -1332,8 +1470,11 @@
     vram: 0x86900000 # unk vram
     subsegments:
     - [0x2CD5F0, textbin, fragments/cleffa_game/fragment59_header]
-    - [0x2CD610, asm, fragments/cleffa_game/fragment59_code]
-    - [0x2DB6A0, data, fragments/cleffa_game/fragment59_data_2DB6A0]
+    - [0x2CD610, c, fragments/cleffa_game/fragment59_code]
+    - [0x2DB6A0, .data, fragments/cleffa_game/fragment59_code]
+    - [0x2DB7C0, data, fragments/cleffa_game/fragment59_data_2DB7C0]
+    - [0x2DC5B0, .rodata, fragments/cleffa_game/fragment59_code]
+    - [0x2DCF00, rodata, fragments/cleffa_game/fragment59_data_2DCF00]
 
   - name: fragment60
     type: code
@@ -1342,8 +1483,10 @@
     vram: 0x86A00000 # unk vram
     subsegments:
     - [0x2E12C0, textbin, fragments/delibird_game/fragment60_header]
-    - [0x2E12E0, asm, fragments/delibird_game/fragment60_code]
+    - [0x2E12E0, c, fragments/delibird_game/fragment60_code]
     - [0x2EE790, data, fragments/delibird_game/fragment60_data_2EE790]
+    - [0x2F0670, .rodata, fragments/delibird_game/fragment60_code]
+    - [0x2F0B40, rodata, fragments/delibird_game/fragment60_data_2F0B40]
 
   - name: fragment61
     type: code
@@ -1352,8 +1495,10 @@
     vram: 0x86B00000 # unk vram
     subsegments:
     - [0x2F3190, textbin, fragments/eevee_game/fragment61_header]
-    - [0x2F31B0, asm, fragments/eevee_game/fragment61_code]
+    - [0x2F31B0, c, fragments/eevee_game/fragment61_code]
     - [0x3002F0, data, fragments/eevee_game/fragment61_data_3002F0]
+    - [0x300DC0, .rodata, fragments/eevee_game/fragment61_code]
+    - [0x301200, rodata, fragments/eevee_game/fragment61_data_301200]
 
   - name: fragment62
     type: code
@@ -1372,24 +1517,37 @@
     vram: 0x87E00000 # unk vram
     subsegments:
     - [0x303BB0, textbin, fragments/minigame_select/fragment63_header]
-    - [0x303BD0, asm, fragments/minigame_select/fragment63_303990]
-    - [0x3052D0, asm, fragments/minigame_select/fragment63_305090]
-    - [0x307FA0, asm, fragments/minigame_select/fragment63_307D60]
-    - [0x308FB0, asm, fragments/minigame_select/fragment63_308D70]
-    - [0x30B780, asm, fragments/minigame_select/fragment63_30B540]
+    - [0x303BD0, c, fragments/minigame_select/fragment63_303990]
+    - [0x3052D0, c, fragments/minigame_select/fragment63_305090]
+    - [0x306390, c, fragments/minigame_select/fragment63_306150]
+    - [0x307FA0, c, fragments/minigame_select/fragment63_307D60]
+    - [0x308FB0, c, fragments/minigame_select/fragment63_308D70]
+    - [0x30B780, c, fragments/minigame_select/fragment63_30B540]
     - [0x30E410, c, fragments/minigame_select/fragment63_30E370]
-    - [0x30F110, asm, fragments/minigame_select/fragment63_30F070]
-    - [0x312B80, asm, fragments/minigame_select/fragment63_312AE0]
-    - [0x315B40, asm, fragments/minigame_select/fragment63_315A90]
+    - [0x30F110, c, fragments/minigame_select/fragment63_30F070]
+    - [0x310310, c, fragments/minigame_select/fragment63_310270]
+    - [0x312B80, c, fragments/minigame_select/fragment63_312AE0]
+    - [0x3156E0, c, fragments/minigame_select/fragment63_315630]
+    - [0x315B40, c, fragments/minigame_select/fragment63_315A90]
     - [0x3167A0, c, fragments/minigame_select/fragment63_3166F0]
     - [0x317110, c, fragments/minigame_select/fragment63_317060]
-    - [0x3190C0, asm, fragments/minigame_select/fragment63_319010]
+    - [0x3190C0, c, fragments/minigame_select/fragment63_319010]
     - [0x31BE30, c, fragments/minigame_select/fragment63_31BD80]
-    - [0x31CBD0, asm, fragments/minigame_select/fragment63_31CB20]
+    - [0x31CBD0, c, fragments/minigame_select/fragment63_31CB20]
     - [0x31D0A0, data, fragments/minigame_select/fragment63_data_31D0A0]
+    - [0x31EE30, .rodata, fragments/minigame_select/fragment63_303990]
+    - [0x31EEB0, .rodata, fragments/minigame_select/fragment63_306150]
+    - [0x31EF10, .rodata, fragments/minigame_select/fragment63_308D70]
+    - [0x31EF30, .rodata, fragments/minigame_select/fragment63_30B540]
+    - [0x31F040, rodata, fragments/minigame_select/fragment63_data_31F040]
+    - [0x31F050, .rodata, fragments/minigame_select/fragment63_30F070]
+    - [0x31F060, .rodata, fragments/minigame_select/fragment63_310270]
+    - [0x31F090, .rodata, fragments/minigame_select/fragment63_312AE0]
+    - [0x31F190, .rodata, fragments/minigame_select/fragment63_315A90]
     - [0x31F200, .rodata, fragments/minigame_select/fragment63_3166F0]
     - [0x31F210, .rodata, fragments/minigame_select/fragment63_317060]
-    - [0x31F280, rodata, fragments/minigame_select/fragment63_data_31F280]
+    - [0x31F280, .rodata, fragments/minigame_select/fragment63_319010]
+    - [0x31F330, rodata, fragments/minigame_select/fragment63_data_31F330]
 
   - name: fragment64
     type: code
@@ -1399,8 +1557,8 @@
     subsegments:
     - [0x322C20, textbin, fragments/minigame_shared_library/fragment64_header]
     - [0x322C40, c, fragments/minigame_shared_library/fragment64_322C90]
-    - [0x323550, asm, fragments/minigame_shared_library/fragment64_3235A0]
-    - [0x3249C0, asm, fragments/minigame_shared_library/fragment64_324A10]
+    - [0x323550, c, fragments/minigame_shared_library/fragment64_3235A0]
+    - [0x3249C0, c, fragments/minigame_shared_library/fragment64_324A10]
     - [0x324F60, c, fragments/minigame_shared_library/fragment64_324FB0]
     - [0x3258D0, c, fragments/minigame_shared_library/fragment64_325920]
     - [0x326110, c, fragments/minigame_shared_library/fragment64_326160]
@@ -1408,23 +1566,30 @@
     - [0x326E80, c, fragments/minigame_shared_library/fragment64_326ED0]
     - [0x328BD0, c, fragments/minigame_shared_library/fragment64_328C20]
     - [0x328DF0, c, fragments/minigame_shared_library/fragment64_328E40]
-    - [0x329050, asm, fragments/minigame_shared_library/fragment64_3290A0]
+    - [0x329050, c, fragments/minigame_shared_library/fragment64_3290A0]
     - [0x32AEA0, c, fragments/minigame_shared_library/fragment64_32AEF0]
     - [0x32BBC0, c, fragments/minigame_shared_library/fragment64_32BC10]
-    - [0x32C3D0, asm, fragments/minigame_shared_library/fragment64_32C420]
+    - [0x32C3D0, c, fragments/minigame_shared_library/fragment64_32C420]
     - [0x32D220, c, fragments/minigame_shared_library/fragment64_32D260]
-    - [0x32D790, asm, fragments/minigame_shared_library/fragment64_32D7D0]
+    - [0x32D790, c, fragments/minigame_shared_library/fragment64_32D7D0]
+    - [0x32DA30, c, fragments/minigame_shared_library/fragment64_32DA50]
     - [0x32DC20, c, fragments/minigame_shared_library/fragment64_32DC40]
     - [0x32EC50, c, fragments/minigame_shared_library/fragment64_32EC70]
-    - [0x32F2A0, asm, fragments/minigame_shared_library/fragment64_32F2C0]
+    - [0x32F2A0, c, fragments/minigame_shared_library/fragment64_32F2C0]
     - [0x32F4E0, c, fragments/minigame_shared_library/fragment64_32F5F0]
-    - [0x32FD00, asm, fragments/minigame_shared_library/fragment64_32FE10]
+    - [0x32FD00, c, fragments/minigame_shared_library/fragment64_32FE10]
     - [0x330740, c, fragments/minigame_shared_library/fragment64_330850]
-    - [0x330EF0, asm, fragments/minigame_shared_library/fragment64_331000]
-    - [0x3310C0, asm, fragments/minigame_shared_library/fragment64_3312D0]
+    - [0x330EF0, c, fragments/minigame_shared_library/fragment64_331000]
+    - [0x3310C0, c, fragments/minigame_shared_library/fragment64_3312D0]
+    - [0x331F10, c, fragments/minigame_shared_library/fragment64_3320F0]
     - [0x331FC0, data, fragments/minigame_shared_library/fragment64_data_331FC0]
+    - [0x332090, .data, fragments/minigame_shared_library/fragment64_3235A0]
+    - [0x3320B0, data, fragments/minigame_shared_library/fragment64_data_3320B0]
     - [0x333F10, .rodata, fragments/minigame_shared_library/fragment64_326ED0]
     - [0x333FB0, rodata, fragments/minigame_shared_library/fragment64_data_333FB0]
+    - [0x333FC0, .rodata, fragments/minigame_shared_library/fragment64_3290A0]
+    - [0x334120, .rodata, fragments/minigame_shared_library/fragment64_32C420]
+    - [0x334150, rodata, fragments/minigame_shared_library/fragment64_data_334150]
 
   - name: fragment65
     type: code
@@ -1443,8 +1608,10 @@
     vram: 0x82E00000 # unk vram
     subsegments:
     - [0x3363A0, textbin, fragments/credits/fragment66_header]
-    - [0x3363C0, asm, fragments/credits/fragment66_code]
-    - [0x33B090, data, fragments/credits/fragment66_data_33B090]
+    - [0x3363C0, c, fragments/credits/fragment66_code]
+    - [0x33B090, .data, fragments/credits/fragment66_code]
+    - [0x33B780, .rodata, fragments/credits/fragment66_code]
+    - [0x33B830, rodata, fragments/credits/fragment66_data_33B830]
 
   - name: fragment67
     type: code
@@ -1454,22 +1621,28 @@
     subsegments:
     - [0x33C6F0, textbin, fragments/demo_scenes/fragment67_header]
     - [0x33C710, c, fragments/demo_scenes/fragment67_33CB20]
-    - [0x33D290, asm, fragments/demo_scenes/fragment67_33D6A0]
+    - [0x33D290, c, fragments/demo_scenes/fragment67_33D6A0]
     - [0x33EEF0, c, fragments/demo_scenes/fragment67_33F420]
-    - [0x33F5B0, asm, fragments/demo_scenes/fragment67_33FAE0]
+    - [0x33F5B0, c, fragments/demo_scenes/fragment67_33FAE0]
     - [0x341DC0, c, fragments/demo_scenes/fragment67_3422F0]
     - [0x342880, c, fragments/demo_scenes/fragment67_342DB0]
     - [0x342FE0, c, fragments/demo_scenes/fragment67_343510]
-    - [0x344840, asm, fragments/demo_scenes/fragment67_344D70]
+    - [0x344840, c, fragments/demo_scenes/fragment67_344D70]
     - [0x34A070, c, fragments/demo_scenes/fragment67_34AB40]
     - [0x34A620, c, fragments/demo_scenes/fragment67_34B0F0]
-    - [0x34BDE0, asm, fragments/demo_scenes/fragment67_34C8B0]
+    - [0x34BDE0, c, fragments/demo_scenes/fragment67_34C8B0]
     - [0x34DB50, data, fragments/demo_scenes/fragment67_data_34DB50]
     - [0x353400, .rodata, fragments/demo_scenes/fragment67_33CB20]
     - [0x353420, rodata, fragments/demo_scenes/fragment67_data_353420]
+    - [0x353430, .rodata, fragments/demo_scenes/fragment67_33D6A0]
+    - [0x353480, rodata, fragments/demo_scenes/fragment67_data_353480]
+    - [0x353490, .rodata, fragments/demo_scenes/fragment67_33FAE0]
+    - [0x353520, rodata, fragments/demo_scenes/fragment67_data_353520]
+    - [0x353550, .rodata, fragments/demo_scenes/fragment67_344D70]
     - [0x353740, .rodata, fragments/demo_scenes/fragment67_34AB40]
     - [0x353750, .rodata, fragments/demo_scenes/fragment67_34B0F0]
-    - [0x3537D0, rodata, fragments/demo_scenes/fragment67_data_3537D0]
+    - [0x3537D0, .rodata, fragments/demo_scenes/fragment67_34C8B0]
+    - [0x353800, rodata, fragments/demo_scenes/fragment67_data_353800]
 
   - name: fragment68
     type: code
@@ -1498,7 +1671,7 @@
     vram: 0x8F200000 # unk vram
     subsegments:
     - [0x35CAB0, textbin, fragments/debug_screen_viewer/fragment70_header]
-    - [0x35CAD0, asm, fragments/debug_screen_viewer/fragment70_code]
+    - [0x35CAD0, c, fragments/debug_screen_viewer/fragment70_code]
     - [0x35D280, data, fragments/debug_screen_viewer/fragment70_data_35D280]
 
   - name: fragment71
@@ -1577,8 +1750,10 @@
     vram: 0x8F800000 # unk vram
     subsegments:
     - [0x367CD0, textbin, fragments/debug_pokemon_editor/fragment77_header]
-    - [0x367CF0, asm, fragments/debug_pokemon_editor/fragment77_code]
+    - [0x367CF0, c, fragments/debug_pokemon_editor/fragment77_code]
     - [0x36B620, data, fragments/debug_pokemon_editor/fragment77_data_36B620]
+    - [0x36BC90, .rodata, fragments/debug_pokemon_editor/fragment77_code]
+    - [0x36BEE0, rodata, fragments/debug_pokemon_editor/fragment77_data_36BEE0]
 
   - name: fragment78
     type: code
@@ -1587,8 +1762,10 @@
     vram: 0x8F900000 # unk vram
     subsegments:
     - [0x36D110, textbin, fragments/debug_gb_sram_editor/fragment78_header]
-    - [0x36D130, asm, fragments/debug_gb_sram_editor/fragment78_code]
+    - [0x36D130, c, fragments/debug_gb_sram_editor/fragment78_code]
     - [0x36E640, data, fragments/debug_gb_sram_editor/fragment78_data_36E640]
+    - [0x36E6C0, .rodata, fragments/debug_gb_sram_editor/fragment78_code]
+    - [0x36E730, rodata, fragments/debug_gb_sram_editor/fragment78_data_36E730]
 
   - name: fragment79
     type: code
@@ -1685,12 +1862,14 @@
     - [0x4182C0, textbin, fragments/battle_order_select_support/fragment80_header]
     - [0x4182E0, c, fragments/battle_order_select_support/fragment80_4194A0]
     - [0x419430, c, fragments/battle_order_select_support/fragment80_41A5F0]
-    - [0x419A90, asm, fragments/battle_order_select_support/fragment80_41AC50]
+    - [0x419A90, c, fragments/battle_order_select_support/fragment80_41AC50]
+    - [0x41B780, c, fragments/battle_order_select_support/fragment80_41C8C0]
     - [0x41B7F0, c, fragments/battle_order_select_support/fragment80_41C930]
     - [0x41B800, data, fragments/battle_order_select_support/fragment80_data_41B800]
     - [0x41B860, .rodata, fragments/battle_order_select_support/fragment80_4194A0]
     - [0x41BAD0, .rodata, fragments/battle_order_select_support/fragment80_41A5F0]
-    - [0x41BBD0, rodata, fragments/battle_order_select_support/fragment80_data_41BBD0]
+    - [0x41BBD0, .rodata, fragments/battle_order_select_support/fragment80_41AC50]
+    - [0x41BD80, rodata, fragments/battle_order_select_support/fragment80_data_41BD80]
 
   - name: fragment81
     type: code
@@ -1699,8 +1878,10 @@
     vram: 0x84300000 # unk vram
     subsegments:
     - [0x41C610, textbin, fragments/battle_preview_ai/fragment81_header]
-    - [0x41C630, asm, fragments/battle_preview_ai/fragment81_code]
+    - [0x41C630, c, fragments/battle_preview_ai/fragment81_code]
     - [0x41E8A0, data, fragments/battle_preview_ai/fragment81_data_41E8A0]
+    - [0x41F0A0, .rodata, fragments/battle_preview_ai/fragment81_code]
+    - [0x41F290, rodata, fragments/battle_preview_ai/fragment81_data_41F290]
 
   - name: fragment82
     type: code
@@ -1709,9 +1890,13 @@
     vram: 0x82D00000 # unk vram
     subsegments:
     - [0x41FD40, textbin, fragments/custom_rules_editor/fragment82_header]
-    - [0x41FD60, asm, fragments/custom_rules_editor/fragment82_420EA0]
-    - [0x4227C0, asm, fragments/custom_rules_editor/fragment82_4238F0]
+    - [0x41FD60, c, fragments/custom_rules_editor/fragment82_420EA0]
+    - [0x4227C0, c, fragments/custom_rules_editor/fragment82_4238F0]
     - [0x426CD0, data, fragments/custom_rules_editor/fragment82_data_426CD0]
+    - [0x426FE0, .rodata, fragments/custom_rules_editor/fragment82_420EA0]
+    - [0x427060, rodata, fragments/custom_rules_editor/fragment82_data_427060]
+    - [0x427080, .rodata, fragments/custom_rules_editor/fragment82_4238F0]
+    - [0x427170, rodata, fragments/custom_rules_editor/fragment82_data_427170]
 
   - name: fragment83
     type: code
@@ -1720,8 +1905,10 @@
     vram: 0x82C00000 # unk vram
     subsegments:
     - [0x428720, textbin, fragments/battle_rules_viewer/fragment83_header]
-    - [0x428740, asm, fragments/battle_rules_viewer/fragment83_code]
+    - [0x428740, c, fragments/battle_rules_viewer/fragment83_code]
     - [0x42CFD0, data, fragments/battle_rules_viewer/fragment83_data_42CFD0]
+    - [0x42D0F0, .rodata, fragments/battle_rules_viewer/fragment83_code]
+    - [0x42D300, rodata, fragments/battle_rules_viewer/fragment83_data_42D300]
 
   - name: fragment84
     type: code
@@ -1730,8 +1917,10 @@
     vram: 0x8FC00000 # unk vram
     subsegments:
     - [0x42DFE0, textbin, fragments/debug_making_vs/fragment84_header]
-    - [0x42E000, asm, fragments/debug_making_vs/fragment84_code]
+    - [0x42E000, c, fragments/debug_making_vs/fragment84_code]
     - [0x430410, data, fragments/debug_making_vs/fragment84_data_430410]
+    - [0x4307B0, .rodata, fragments/debug_making_vs/fragment84_code]
+    - [0x430810, rodata, fragments/debug_making_vs/fragment84_data_430810]
 
   - name: fragment85
     type: code
@@ -1740,8 +1929,10 @@
     vram: 0x8FD00000 # unk vram
     subsegments:
     - [0x430F40, textbin, fragments/debug_message_debug/fragment85_header]
-    - [0x430F60, asm, fragments/debug_message_debug/fragment85_code]
+    - [0x430F60, c, fragments/debug_message_debug/fragment85_code]
     - [0x432EC0, data, fragments/debug_message_debug/fragment85_data_432EC0]
+    - [0x433030, .rodata, fragments/debug_message_debug/fragment85_code]
+    - [0x4330C0, rodata, fragments/debug_message_debug/fragment85_data_4330C0]
 
   - name: fragment86
     type: code
@@ -1750,8 +1941,10 @@
     vram: 0x84400000 # unk vram
     subsegments:
     - [0x4335A0, textbin, fragments/demo_battle_driver/fragment86_header]
-    - [0x4335C0, asm, fragments/demo_battle_driver/fragment86_code]
+    - [0x4335C0, c, fragments/demo_battle_driver/fragment86_code]
     - [0x433FC0, data, fragments/demo_battle_driver/fragment86_data_433FC0]
+    - [0x4341E0, .rodata, fragments/demo_battle_driver/fragment86_code]
+    - [0x4344D0, rodata, fragments/demo_battle_driver/fragment86_data_4344D0]
 
   - name: fragment87
     type: code
@@ -1760,8 +1953,10 @@
     vram: 0x81B00000 # unk vram
     subsegments:
     - [0x4348F0, textbin, fragments/my_room_decor/fragment87_header]
-    - [0x434910, asm, fragments/my_room_decor/fragment87_code]
+    - [0x434910, c, fragments/my_room_decor/fragment87_code]
     - [0x435870, data, fragments/my_room_decor/fragment87_data_435870]
+    - [0x435970, .rodata, fragments/my_room_decor/fragment87_code]
+    - [0x435990, rodata, fragments/my_room_decor/fragment87_data_435990]
 
   - name: fragment88
     type: code
@@ -1770,7 +1965,7 @@
     vram: 0x81C00000 # unk vram
     subsegments:
     - [0x435A70, textbin, fragments/mystery_gift_support/fragment88_header]
-    - [0x435A90, asm, fragments/mystery_gift_support/fragment88_code]
+    - [0x435A90, c, fragments/mystery_gift_support/fragment88_code]
     - [0x4362A0, data, fragments/mystery_gift_support/fragment88_data_4362A0]
 
   - [0x436460, bin]
@@ -1782,7 +1977,8 @@
     vram: 0x81500000
     subsegments:
     - [0x14B5130, textbin, fragments/gb_tower_emulator/gb_tower_emulator_header]
-    - [0x14B5150, asm, fragments/gb_tower_emulator/gb_tower_emulator_15877C0]
+    - [0x14B5150, c, fragments/gb_tower_emulator/gb_tower_emulator_15877C0]
+    - [0x14BE670, asm, fragments/gb_tower_emulator/gb_tower_emulator_15953C0_pre]
     - [0x14C2A80, c, fragments/gb_tower_emulator/gb_tower_emulator_15953C0]
     - [0x14C2E00, c, fragments/gb_tower_emulator/gb_tower_emulator_1595740]
     - [0x14C2E80, c, fragments/gb_tower_emulator/gb_tower_emulator_15957C0]
@@ -1790,6 +1986,7 @@
     - [0x14C7410, .data, fragments/gb_tower_emulator/gb_tower_emulator_1595740]
     - [0x14C7420, .data, fragments/gb_tower_emulator/gb_tower_emulator_15957C0]
     - [0x14E1070, data, fragments/gb_tower_emulator/gb_tower_emulator_data_14E1070]
+    - [0x14E32B0, .rodata, fragments/gb_tower_emulator/gb_tower_emulator_15877C0]
     - [0x14E3550, .rodata, fragments/gb_tower_emulator/gb_tower_emulator_15953C0]
     - [0x14E3560, .rodata, fragments/gb_tower_emulator/gb_tower_emulator_15957C0]
     - [0x14E37C0, rodata, fragments/gb_tower_emulator/gb_tower_emulator_data_14E37C0]

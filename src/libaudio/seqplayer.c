@@ -2239,5 +2239,3 @@ void AudioScript_InitSequencePlayers(void) {
     player->skipTicks = 0;
 }
 /* mkdraft:AudioScript_InitSequencePlayers end */
-
-#pragma GLOBAL_ASM("hand_asm/1CDC0/func_8001FBE0.s")

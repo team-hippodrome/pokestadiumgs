@@ -163,10 +163,10 @@ void func_88222CBC(void) {
     s16 idx;
 
     gSPDisplayList(D_800D0510++, D_80094DE0);
-    func_880008B0(178, 179, 247);
+    func_880008B0(US_JP(178, 170), 179, 247);
     Font_ResetDrawState();
     Font_SetActive(4, 1);
-    Font_DrawString(D_8800687C, 178, 157, Text_GetString(0x25, 0x30), 1);
+    Font_DrawString(D_8800687C, US_JP(178, 170), 157, Text_GetString(0x25, 0x30), 1);
     Font_SetLetterSpacing(0);
     Font_DrawString(D_8800687C, D_88234840->unk_0A, 197,
                   Text_GetString(0x25, 0x31), 1);
@@ -180,7 +180,7 @@ void func_88222CBC(void) {
         Font_DrawChar(((s16 *)((u8 *)D_88234840 + 0x12))[i], 195, buf[i] + 0x30);
     }
     for (i = 0, n = 195; i < 2; i++, n += 0x24) {
-        Font_DrawAlignedText(379, n, 1, Text_GetString(0x25, i + 0x32));
+        Font_DrawAlignedText(US_JP(379, 371), n, 1, Text_GetString(0x25, i + 0x32));
         if (func_8821B778() == 0) {
             Font_SetEnvColor(0xFF, 0xFF, 0xFF, 100);
         }
@@ -190,11 +190,11 @@ void func_88222CBC(void) {
     func_88002BA0(0xFF, 0xFF, 0xFF);
     Texture_LoadMultiBlock(D_8800ECC8, 0x100, 2);
     for (i = 0, n = 190; i < 2; i++, n += 0x24) {
-        func_88002EC0(336, n, 87, 30, 2);
+        func_88002EC0(US_JP(336, 328), n, 87, 30, 2);
     }
     idx = D_88234840->unk_18;
     if (idx == 6) {
-        Ui_DrawGoldCorners(333, D_88234840->unk_1A * 0x24 + 0xBB, 93, 0x24);
+        Ui_DrawGoldCorners(US_JP(333, 325), D_88234840->unk_1A * 0x24 + 0xBB, 93, 0x24);
     } else {
         y = (s8)(D_80087E50[(D_88234840->unk_1C) >> 4] * 2);
         if (idx >= 0 && idx < 3) {
@@ -233,13 +233,13 @@ void func_88223120(void) {
     s16 y;
 
     D_88234840 = Util_Malloc(0x20);
-    *(void **) D_88234840 = (void *) ((u8 *)D_8800ED50 + func_88004804(NULL, 3, 167, 146, 0, 1, 220, 220, 180, &func_882226F0, &func_88222CBC, (s32 *) func_88222690, (s32 *) func_882226B4, 2, 0) * 0x4C);
+    *(void **) D_88234840 = (void *) ((u8 *)D_8800ED50 + func_88004804(NULL, 3, US_JP(167, 159), 146, 0, 1, 220, 220, 180, &func_882226F0, &func_88222CBC, (s32 *) func_88222690, (s32 *) func_882226B4, 2, 0) * 0x4C);
     *(s16 *) ((u8 *) *(void **) ((u8 *)D_88234840) + 0x10) = 272;
     *(s16 *) ((u8 *) *(void **) ((u8 *)D_88234840) + 0x12) = 126;
     D_88234840->unk_04 = D_88234758[2];
     D_88234840->unk_06 = D_88234758[3];
     D_88234840->unk_08 = Font_MeasureString(8, 0, D_88234390);
-    for (i = 2, y = 182; i >= 0; i--) {
+    for (i = 2, y = US_JP(182, 174); i >= 0; i--) {
         *(s16 *) (((u8 *)D_88234840) + i * 2 + 0xC) = y;
         y += D_88234840->unk_08 + 1;
     }

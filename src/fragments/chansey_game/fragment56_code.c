@@ -997,7 +997,7 @@ void func_86802740(void) {
     s32 pad1; // FAKE: retail frame slot
 
     best = -1;
-    if (SAVE[0x2180] == 4) {
+    if (SAVE[US_JP(0x2180, 0x2018)] == 4) {
         func_87F0C650(D_86808630);
         func_87F0C694(D_86808630, 0x14);
     }
@@ -1023,22 +1023,22 @@ void func_86802740(void) {
     *(s32 *)(STATE + 0x3C) = 3;
     *(s32 *)(STATE + 0x4C) = 3;
     for (i = 0; i < 4; i++) {
-        if (SAVE[0x2182] & (1 << i)) {
+        if (SAVE[US_JP(0x2182, 0x201A)] & (1 << i)) {
             *(s32 *)(GROUP(i) + 8) = 0;
             *(s32 *)(GROUP(i) + 0x3C) = i + 5;
         } else {
             r = guRandom() % 100;
-            *(s32 *)(STATE + 0x3C) = 4 - (s8)SAVE[0x2181];
+            *(s32 *)(STATE + 0x3C) = 4 - (s8)SAVE[US_JP(0x2181, 0x2019)];
             if (best < r) {
                 *(s32 *)(STATE + 0x38) = i;
                 best = r;
             }
             *(s32 *)(STATE + 0x4C) = 0;
-            *(s32 *)(GROUP(i) + 8) = 4 - (s8)SAVE[0x2181];
+            *(s32 *)(GROUP(i) + 8) = 4 - (s8)SAVE[US_JP(0x2181, 0x2019)];
             *(s32 *)(GROUP(i) + 0x3C) = i + 1;
         }
-        if (SAVE[0x2180] == 4) {
-            *(s32 *)(GROUP(i) + 8) = 4 - (s8)SAVE[0x2181];
+        if (SAVE[US_JP(0x2180, 0x2018)] == 4) {
+            *(s32 *)(GROUP(i) + 8) = 4 - (s8)SAVE[US_JP(0x2181, 0x2019)];
         }
     }
     D_86807C70 = D_86807E28[*(s32 *)(STATE + 0x3C)];
@@ -2829,7 +2829,7 @@ extern s32 D_8682CD00[];
 extern s32 D_8682F2A8;
 void Fragment56_RunSceneLoop(void) {
     s32 i;
-    if (*((u8 *)D_86808590 + 0x2180) == 4) {
+    if (*((u8 *)D_86808590 + US_JP(0x2180, 0x2018)) == 4) {
         func_86800A7C();
         i = 0;
         do {

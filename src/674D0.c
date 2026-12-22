@@ -201,7 +201,7 @@ void Game_State08_Stadium(void) {
     UNUSED s32 pad294;
     s32 sp290;
     u8 sp270[0x20];
-    u8 sp60[0x210];
+    u8 sp60[US_JP(0x210, 0x1F8)];
     SceneConfig674D0 config;
 
     sp29C = 2;

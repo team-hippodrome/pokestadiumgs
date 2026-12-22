@@ -51,6 +51,12 @@ extern void *D_8AB17254, *D_8AB17258;
 extern void *D_8AB17360, *D_8AB17364, *D_8AB17368, *D_8AB1736C, *D_8AB17370, *D_8AB17374, *D_8AB17378, *D_8AB1737C;
 extern void *D_8AB17414, *D_8AB1741C, *D_8AB17420, *D_8AB17424, *D_8AB17418;
 extern void *D_8AB17428, *D_8AB1742C, *D_8AB17430, *D_8AB17434;
+#ifdef VERSION_EU
+// Layout nodes that only the European quiz layout has: "fki2", "WP01" and "WP02".
+extern unk_D_8AB1740C *D_eu_8AB175A8;
+extern unk_D_8AB1740C *D_eu_8AB175AC;
+extern unk_D_8AB1740C *D_eu_8AB175B0;
+#endif
 extern s32 UiScript_Load(s32);
 extern void UiScript_LoadResources(s32, s32);
 extern s32 func_80040E80(s32, void *);
@@ -62,8 +68,8 @@ extern void func_8AC03D24();
 extern s32 TextLabel_DrawCallback(s32, void *);
 void *func_8AB0F87C(void) {
     s32 temp_v0;
-    s32 temp_v0_2;
     s32 i;
+    s32 temp_v0_2;
     // Retail stores "scor" through ap, reloads it for the flag clear, and
     // reloads "mond" through bp; plain globals let IDO reuse the stored value.
     void **ap = &D_8AB17424;
@@ -101,6 +107,14 @@ void *func_8AB0F87C(void) {
     UiNode_SetCallback(D_8AB17404, func_8AB0F760, NULL);
     D_8AB1740C = func_8AC06D8C(D_8AB17250, 0x666B6931);
     D_8AB1740C->unk_02 &= 0xFFFD;
+#ifdef VERSION_EU
+    D_eu_8AB175A8 = func_8AC06D8C(D_8AB17250, 0x666B6932);
+    D_eu_8AB175AC = func_8AC06D8C(D_8AB17250, 0x57503031);
+    D_eu_8AB175B0 = func_8AC06D8C(D_8AB17250, 0x57503032);
+    D_eu_8AB175A8->unk_02 |= 2;
+    D_eu_8AB175AC->unk_02 |= 2;
+    D_eu_8AB175B0->unk_02 |= 2;
+#endif
     D_8AB17414 = func_8AC06D8C(D_8AB17250, 0x7175736E);
     *(u16 *)((u8 *)D_8AB17414 + 2) &= 0xFFFD;
     D_8AB17428 = func_8AC06D8C(D_8AB17250, 0x73656E31);
@@ -403,7 +417,7 @@ s32 func_8AB104FC(s32 mode) {
             D_8AB17444 = 0;
             _bzero(D_8AB17260, 256);
             D_8AB12694++;
-            if (D_8AB12694 >= 269) {
+            if (D_8AB12694 >= US_JP(269, 274)) {
                 D_8AB12694 = 0;
             }
             for (i = 0; i < 4; i++) {
@@ -412,6 +426,11 @@ s32 func_8AB104FC(s32 mode) {
             D_8AB1725C->unk_02 |= 1;
             *(u16 *)((u8 *)D_8AB11D00 + 2) &= ~1;
             func_8AB04AE4();
+#ifdef VERSION_EU
+            D_eu_8AB175A8->unk_02 |= 2;
+            D_eu_8AB175AC->unk_02 |= 2;
+            D_eu_8AB175B0->unk_02 |= 2;
+#endif
             func_8004C594(2, D_8AB12694);
             break;
         case 1:
@@ -461,13 +480,25 @@ s32 func_8AB1075C(s32 arg0) {
     s32 result;
     s16 handled;
     s16 parameter;
+#ifdef VERSION_JP
+    s32 *frames = &D_8AB17448;
+#endif
 
     result = 67;
     switch (arg0) {
     case 0:
         TextPanels_UpdateVisibility();
         D_8AB1269C = 20;
+#ifdef VERSION_EU
+        D_eu_8AB175A8->unk_02 &= 0xFFFD;
+        D_eu_8AB175AC->unk_02 &= 0xFFFD;
+        D_eu_8AB175B0->unk_02 &= 0xFFFD;
+#endif
+#ifdef VERSION_JP
+        *frames = 0;
+#else
         D_8AB17448 = 0;
+#endif
         break;
     case 1:
         // 0 while no choice row was taken this frame, 1 once a row was taken or the
@@ -512,11 +543,19 @@ s32 func_8AB1075C(s32 arg0) {
         }
         TextHighlight_AnimateScales();
         func_8AB04038();
+#ifdef VERSION_JP
+        // *frames counts frames and Display_GetRefreshRate returns the refresh rate (60 or
+#else
         // D_8AB17448 counts frames and Display_GetRefreshRate returns the refresh rate (60 or
+#endif
         // 50), so this ticks the countdown four times a second. func_8AB09BD8 runs the
         // same countdown.
         //@src/fragments/45/fragment45_22AB80.c
+#ifdef VERSION_JP
+        if ((*frames % (60 / 4)) == 0) {
+#else
         if ((D_8AB17448 % (Display_GetRefreshRate() / 4)) == 0) {
+#endif
             D_8AB1269C -= 1;
             if (D_8AB1269C < 0) {
                 D_8AB1269C = 0;
@@ -535,7 +574,11 @@ s32 func_8AB1075C(s32 arg0) {
                 handled = 1;
             }
         }
+#ifdef VERSION_JP
+        if ((*frames % ((60 / 4) * 2)) == 0) {
+#else
         if ((D_8AB17448 % ((Display_GetRefreshRate() / 4) * 2)) == 0) {
+#endif
             parameter = D_8AB1269C / 2 + 1;
             if (handled == 0) {
                 func_8AB00BA4(0x65, parameter, 0);
@@ -544,7 +587,11 @@ s32 func_8AB1075C(s32 arg0) {
         if (handled == 1) {
             result = func_8AB10AD0(0);
         }
+#ifdef VERSION_JP
+        *frames += 1;
+#else
         D_8AB17448 += 1;
+#endif
         break;
     case 2:
         break;
@@ -615,11 +662,20 @@ s32 func_8AB10AD0(s32 arg0) {
             *(s32 *)(D_8AB12CB0 + 0x84) = 0x1E82FF80;
             *(u16 *)(D_8AB12CB0 + 0x3E) = 1;
         }
+#ifdef VERSION_EU
+        D_eu_8AB175A8->unk_02 |= 2;
+        D_eu_8AB175AC->unk_02 |= 2;
+        D_eu_8AB175B0->unk_02 |= 2;
+#endif
         break;
     case 1:
         *counter += 1;
         TextHighlight_AnimateScales();
+#ifdef VERSION_JP
+        if (*counter == 60 / 4) {
+#else
         if (*counter == Display_GetRefreshRate() / 4) {
+#endif
             func_8AB00BA4(0x66, 0, 0);
         }
         if (*counter >= 0x1F) {
@@ -710,6 +766,11 @@ s32 func_8AB10F14(s32 arg0) {
         }
         *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
         func_8AB04AE4();
+#ifdef VERSION_EU
+        D_eu_8AB175A8->unk_02 |= 2;
+        D_eu_8AB175AC->unk_02 |= 2;
+        D_eu_8AB175B0->unk_02 |= 2;
+#endif
         Audio_PlayMusic(7);
         D_8AB17380->unk_02 |= 1;
         func_8AC06400(D_8AB17388, D_8AB17380);

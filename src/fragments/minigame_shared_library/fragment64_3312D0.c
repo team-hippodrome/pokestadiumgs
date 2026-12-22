@@ -28,7 +28,7 @@ s32 func_87F0E6B8(u8 *arg0, s8 arg1, u8 *arg2, s32 arg3, u8 arg4) {
     s32 found = 0;
     s32 i;
 
-    for (i = 0; i < arg3; i++, arg2 += 0x58) {
+    for (i = 0; i < arg3; i++, arg2 += US_JP(0x58, 0x54)) {
         s32 ok = 0;
 
         if (arg2[0x1E] & 1) {
@@ -47,7 +47,7 @@ s32 func_87F0E6B8(u8 *arg0, s8 arg1, u8 *arg2, s32 arg3, u8 arg4) {
             if (ok) {
                 arg0[0] = i + 1;
                 arg0[1] = arg1;
-                _bcopy(arg2, arg0 + 4, 0x58);
+                _bcopy(arg2, arg0 + 4, US_JP(0x58, 0x54));
                 found = 1;
             }
             break;
@@ -69,7 +69,7 @@ s32 func_87F0E790(void *arg0, void *arg1, u8 arg2) {
 
     result = 0;
     count = func_8005CAA4(0x20);
-    block = (void *)main_pool_alloc(count * 0x58, 0);
+    block = (void *)main_pool_alloc(count * US_JP(0x58, 0x54), 0);
     handle = Deck_Open(0x20, (s32)arg0, 0, 0);
     if (handle != NULL) {
         if (func_87F0E6B8(arg1, -1, block,
@@ -102,7 +102,7 @@ s32 func_87F0E84C(void *arg0, void *arg1, u8 arg2) {
     for (i = 0; i < count; i++) {
         if (res == 0) {
             cap = GbSave_GetRecordCapacity(0x21);
-            block = main_pool_alloc(cap * 0x58, 0);
+            block = main_pool_alloc(cap * US_JP(0x58, 0x54), 0);
             handle = Deck_Open(0x21, (s32) arg0, i, 0);
             if (handle != 0) {
                 read = Deck_ReadEntries((u8 *) block, cap, handle);
@@ -297,7 +297,7 @@ void func_87F0EE0C(unk_func_87F0EE0C *arg0) {
     entry = (u8 *)(arg0 + 4);
     for (i = 0; i < 18; i++) {
         func_87F0E978(entry, i);
-        entry += 92;
+        entry += US_JP(92, 88);
     }
 }
 
@@ -309,16 +309,16 @@ void func_87F0EEFC(void *arg0, s32 arg1) {
     s32 i;
     s32 index;
 
-    base = (u8 *)arg0 + arg1 * 0x6C0;
-    *((u8 *)arg0 + (u32)arg1 * 0x6C0 + 0x6B8) &= 0xFF7F; // FAKE: recomputes base; 0xFF7F on a byte clears bit 7
+    base = (u8 *)arg0 + arg1 * US_JP(0x6C0, 0x678);
+    *((u8 *)arg0 + (u32)arg1 * US_JP(0x6C0, 0x678) + US_JP(0x6B8, 0x670)) &= 0xFF7F; // FAKE: recomputes base; 0xFF7F on a byte clears bit 7
     index = arg1 & -1 & -1 & -1; // FAKE: arithmetic no-op that keeps arg1 in another register
-    i = 0x6A8; // FAKE: the offset goes through the loop counter
+    i = US_JP(0x6A8, 0x660); // FAKE: the offset goes through the loop counter
     GbSave_GetTrainerIdAndName(arg1, base + i);
-    base = (u8 *)arg0 + index * 0x6C0;
+    base = (u8 *)arg0 + index * US_JP(0x6C0, 0x678);
     ptr = base + 0x30;
     for (i = 0; i < 18; i++) {
         func_87F0E978(ptr, i);
-        ptr += 0x5C;
+        ptr += US_JP(0x5C, 0x58);
     }
 }
 
@@ -336,7 +336,7 @@ void func_87F0EFA0(unk_func_87F0EFA0 *arg0, u8 arg1, s32 arg2) {
 
     osGetTime();
     main_pool_push_state(0x6D47426D);
-    for (i = 0, port = (u8 *)arg0; i < 4; i++, port += 0x6C0) {
+    for (i = 0, port = (u8 *)arg0; i < 4; i++, port += US_JP(0x6C0, 0x678)) {
         if (((unk_func_87F0EFA0 *)port)->unk_6B8_6) {
             continue;
         }
@@ -352,7 +352,7 @@ void func_87F0EFA0(unk_func_87F0EFA0 *arg0, u8 arg1, s32 arg2) {
             s32 j;
             u8 *entry;
 
-            for (j = 0, entry = (u8 *)arg0 + i * 0x6C0 + 0x30; j < 18; j++, entry += 0x5C) {
+            for (j = 0, entry = (u8 *)arg0 + i * US_JP(0x6C0, 0x678) + 0x30; j < 18; j++, entry += US_JP(0x5C, 0x58)) {
                 func_87F0E9D8(entry, (void *)i, j);
             }
         } else {
@@ -378,7 +378,7 @@ void func_87F0F118(void) {
 extern s32 func_8005A364();
 extern void func_87F0EEFC(void *, s32);
 void func_87F0F158(void *arg0, s32 arg1) {
-    if (((*(u32 *)((u8 *)arg0 + arg1 * 0x6C0 + 0x6B8) >> 31) != 0) &&
+    if (((*(u32 *)((u8 *)arg0 + arg1 * US_JP(0x6C0, 0x678) + US_JP(0x6B8, 0x670)) >> 31) != 0) &&
         (func_8005A364(arg1) == 0)) {
         func_87F0EEFC(arg0, arg1);
     }
@@ -388,7 +388,7 @@ extern s32 GbSave_LoadMainSaveAndBoxSpecies(s32);
 extern void func_87F0EEFC(void *, s32);
 void func_87F0F1C0(void *arg0, s32 arg1) {
     func_87F0F3E4(arg0);
-    if (((*(u32 *)((u8 *)arg0 + arg1 * 0x6C0 + 0x6B8) >> 31) != 0) &&
+    if (((*(u32 *)((u8 *)arg0 + arg1 * US_JP(0x6C0, 0x678) + US_JP(0x6B8, 0x670)) >> 31) != 0) &&
         (GbSave_LoadMainSaveAndBoxSpecies(arg1) == 0)) {
         func_87F0EEFC(arg0, arg1);
     }
@@ -449,13 +449,13 @@ void func_87F0F390(void *arg0) {
         GbPak_DisablePullShutdown(var_s0 & 0xFF);
         var_s0 += 1;
     } while (var_s0 != 4);
-    (*(s8 *)((u8 *)(arg0) + (0x2178))) = GbTower_SetPollMask(0);
+    (*(s8 *)((u8 *)(arg0) + (US_JP(0x2178, 0x2010)))) = GbTower_SetPollMask(0);
 }
 
 extern void func_87F0F158(void *, s32);
 void func_87F0F3E4(void *arg0) {
     s32 i;
-    GbTower_SetPollMask(*(u8 *)((u8 *)arg0 + 0x2178));
+    GbTower_SetPollMask(*(u8 *)((u8 *)arg0 + US_JP(0x2178, 0x2010)));
     func_87F0F118();
     i = 0;
     do {

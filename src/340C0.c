@@ -870,6 +870,12 @@ void GbAudio_StartSequence(u16 sequence, u16 parameter, u16 volume)
   saved = osSetIntMask(0x00000001);
   func_800331C8();
   osSetIntMask(saved);
+#ifdef VERSION_EU
+  if (osTvType == 0)
+  {
+    volume = (volume * 5.0f) / 6.0f;
+  }
+#endif
   GbAudio_QueueRegisterWrite(0xFF26, 0x8F, 0);
   header = D_80094454[sequence];
   count = ((GbAudio_ReadByte(header) >> 6) & 3) + 1;
@@ -925,8 +931,19 @@ u8 GbAudio_StartSequenceChannel(const u8 *command) {
     record = (GbAudioStreamRecord *)&D_800D2B78 + channel;
     record->flags_03 &= ~1;
     GbAudio_ClearChannel(channel);
+#ifdef VERSION_EU
+    // FAKE: the same assignment in both branches
+    if (osTvType == 0) {
+        record = (GbAudioStreamRecord *)&D_800D2B78 + channel;
+        record->unk_22 = 0xD5; // 0x100 * 5 / 6
+    } else {
+        record = (GbAudioStreamRecord *)&D_800D2B78 + channel;
+        record->unk_22 = 0x100;
+    }
+#else
     record = (GbAudioStreamRecord *)&D_800D2B78 + channel;
     record->unk_22 = 0x100;
+#endif
     record->unk_36 = 1;
     record->unk_08 = ((const unk_func_80034CA0 *)command)->unk_04;
     record->unk_00 = D_800D2B4C;

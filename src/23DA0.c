@@ -73,7 +73,7 @@ void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2) {
     D_80090A54 = 0;
     if (key != D_8009022C || D_80090B80 != 2) {
         AudioThread_QueueCmdS32(0x82010000 | ((key & 0xFF) << 8), 0);
-        AudioThread_QueueCmdF32(0x41010000, 0.585f);
+        AudioThread_QueueCmdF32(0x41010000, US_JP(0.585f, 0.65f));
         AudioThread_ScheduleProcessCmds();
         AudioThread_QueueCmdS32(0xF8000000, 0);
         AudioThread_QueueCmdS32(0xF8000000, 0);
@@ -248,7 +248,7 @@ void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2) {
             sel = 0;
             break;
         case 5:
-            AudioThread_QueueCmdF32(0x41010000, 0.413595f);
+            AudioThread_QueueCmdF32(0x41010000, US_JP(0.413595f, 0.45955f));
             return;
         case 10:
             if ((arg0 - 1) != 0xB8) {

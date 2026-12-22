@@ -771,7 +771,7 @@ u8 LabPC_OpenEvolutionView(s32 kind, u8 *pokemon, s8 slot, s32 context,
         D_88904190->unk_148 = 2;
         D_88904190->unk_14C = 3;
     } else {
-        D_88904190->unk_12D = 8;
+        D_88904190->unk_12D = US_JP(8, 0);
         D_88904190->unk_12E = 0;
         Color_SetRGB((Color_RGBA8 *)(((u8 *)D_88904190) + 297), 220, 220, 180);
         D_88904190->unk_148 = 71;

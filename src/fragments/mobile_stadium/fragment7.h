@@ -5,20 +5,20 @@
 
 typedef struct { void *record; u8 reason; u8 flags[3]; } Fragment7CheckResult;
 
-typedef struct { u8 header[16]; u8 entries[6][88]; } Fragment7RuleDeck;
+typedef struct { u8 header[16]; u8 entries[6][US_JP(88, 84)]; } Fragment7RuleDeck;
 
 typedef struct { u8 bytes[8200]; } Fragment7TeamVisualSlot;
 
 typedef struct {
-    u8 unk_00[11];
+    u8 unk_00[US_JP(11, 6)];
     u8 resource;
     u8 entry;
-    u8 unk_0D[476 - 13];
+    u8 unk_0D[US_JP(476 - 13, 468 - 8)];
 } Fragment7TeamRecordPart;
 
 typedef struct {
     Fragment7TeamRecordPart parts[2];
-    u8 unk_3B8[1168 - 952];
+    u8 unk_3B8[US_JP(1168, 1152) - US_JP(952, 936)];
 } Fragment7TeamVisualRecord;
 
 typedef struct {
@@ -31,7 +31,7 @@ typedef struct {
 typedef struct {
     u8 unk_00[96];
     Fragment7TeamVisualSlot visuals[2][6][2];
-    u8 unk_30120[0x3A290 - 96 - 2 * 6 * 2 * 8200];
+    u8 unk_30120[US_JP(0x3A290, 0x3A050) - 96 - 2 * 6 * 2 * 8200];
     Fragment7TeamVisualBank teams[2];
 } Fragment7TeamVisualState;
 
@@ -40,7 +40,7 @@ typedef struct {
     u8 unk_01[29];
     u8 flags;
     u8 unk_1F;
-    u32 payload[14];
+    u32 payload[US_JP(14, 13)];
 } Fragment7DeckEntry;
 
 typedef struct { u8 bytes[3200]; } Fragment7DeckVisual;
@@ -48,13 +48,13 @@ typedef struct { u8 bytes[3200]; } Fragment7DeckVisual;
 typedef struct {
     u8 unk_00000[60];
     u8 controller;
-    u8 unk_0003D[0x3FB60 - 61];
+    u8 unk_0003D[US_JP(0x3FB60, 0x3F6E0) - 61];
     Fragment7DeckEntry entries[6];
-    u8 unk_3FD70[0x3FF08 - 0x3FD70];
+    u8 unk_3FD70[US_JP(0x3FF08, 0x3FA70) - US_JP(0x3FD70, 0x3F8D8)];
     u8 identity[16];
-    u8 unk_3FF18[0x3FF30 - 0x3FF18];
+    u8 unk_3FF18[US_JP(0x3FF30, 0x3FA98) - US_JP(0x3FF18, 0x3FA80)];
     s32 panel_open;
-    u8 unk_3FF34[0x49538 - 0x3FF34];
+    u8 unk_3FF34[US_JP(0x49538, 0x490A0) - US_JP(0x3FF34, 0x3FA9C)];
     Fragment7DeckVisual visuals[6];
 } Fragment7DeckReadState;
 
@@ -78,7 +78,7 @@ typedef struct {
     u8 unk_0004C[11];
     u8 current;
     u8 target;
-    u8 unk_00059[0x4E03C - 89];
+    u8 unk_00059[US_JP(0x4E03C, 0x4DBA4) - 89];
     f32 progress;
 } Fragment7GridScrollState;
 
@@ -95,9 +95,9 @@ typedef struct {
     u8 selection;
     u8 unk_53[87 - 83];
     u8 scroll, target_scroll;
-    u8 unk_59[0x3BDF4 - 89];
+    u8 unk_59[US_JP(0x3BDF4, 0x3BB54) - 89];
     Fragment7TeamVisualBank bank;
-    u8 unk_3D958[0x4E03C - 0x3D958];
+    u8 unk_3D958[US_JP(0x4E03C, 0x4DBA4) - US_JP(0x3D958, 0x3D658)];
     f32 progress;
 } Fragment7SecondTeamPanelState;
 
@@ -110,13 +110,13 @@ typedef struct {
 typedef struct {
     u8 unk_00[81];
     u8 selection;
-    u8 unk_52[0x3A06D - 82];
+    u8 unk_52[US_JP(0x3A06D, 0x39E2D) - 82];
     u8 saved_count;
     u8 unk_3A06E[2];
     Fragment7RuleDrawRecord saved[8];
-    u8 unk_3A290[0x3FD74 - 0x3A290];
+    u8 unk_3A290[US_JP(0x3FD74, 0x3F8DC) - US_JP(0x3A290, 0x3A050)];
     Fragment7RuleDrawRecord fixed[4];
-    u8 unk_3FE84[0x3FED0 - 0x3FE84];
+    u8 unk_3FE84[US_JP(0x3FED0, 0x3FA38) - US_JP(0x3FE84, 0x3F9EC)];
     s32 fixed_status[4];
     s32 saved_status[8];
 } Fragment7RuleDrawState;
@@ -131,17 +131,17 @@ typedef struct { u8 name[12]; u16 trainer_id; u8 unk_0E[2]; Fragment7DeckEntry e
 
 typedef struct { u8 capacity, count; u16 flags; Fragment7ProfileDisplayRecord records[8]; } Fragment7ProfileDisplayBank;
 
-typedef struct { u8 unk_00[31]; u8 mode; u8 unk_20[31]; u8 bank; u8 unk_40[0x3D958-64]; Fragment7ProfileDisplayBank banks[2]; } Fragment7ProfileDisplayState;
+typedef struct { u8 unk_00[31]; u8 mode; u8 unk_20[31]; u8 bank; u8 unk_40[US_JP(0x3D958, 0x3D658)-64]; Fragment7ProfileDisplayBank banks[2]; } Fragment7ProfileDisplayState;
 
 typedef struct { s32 value; s8 unk4[4]; } F7TextSlot;
 
-typedef struct { u8 b[0x490]; } T490;
+typedef struct { u8 b[US_JP(0x490, 0x480)]; } T490;
 
-typedef struct { u8 b[0x1B64]; } T1B64;
+typedef struct { u8 b[US_JP(0x1B64, 0x1B04)]; } T1B64;
 
 typedef struct { u8 b[0x4010]; } T4010;
 
-typedef struct { u8 b[0x1DC]; } T1DC;
+typedef struct { u8 b[US_JP(0x1DC, 0x1D4)]; } T1DC;
 
 typedef struct { u8 b[0x4B00]; } T4B00;
 
@@ -149,12 +149,20 @@ typedef struct { u8 b[0xC80]; } TC80;
 
 typedef struct { u8 species; u8 item; u8 pad2[0x1B]; u8 level; u8 pad1E[6]; char name[0x18]; } F7Mon;
 
-typedef struct { u8 hdr[0x24]; u16 u24; u8 pad26[2]; F7Mon mons[6]; u8 rest[0x4C]; } F7Slot;
+typedef struct {
+    u8 hdr[US_JP(0x24, 0x1E)];
+    u16 u24;
+#ifndef VERSION_JP
+    u8 pad26[2];
+#endif
+    F7Mon mons[6];
+    u8 rest[0x4C];
+} F7Slot;
 
 typedef struct {
     u8 capacity, count;
     u16 flags;
-    u8 records[6][1168];
+    u8 records[6][US_JP(1168, 1152)];
 } Fragment7TeamRenderBank;
 
 typedef struct {
@@ -166,9 +174,9 @@ typedef struct {
     u8 scroll, target_scroll;
     u8 unk_5B[96 - 91];
     Fragment7TeamVisualSlot visuals[2][6][2];
-    u8 unk_30120[0x3A290 - 0x30120];
+    u8 unk_30120[US_JP(0x3A290, 0x3A050) - 0x30120];
     Fragment7TeamRenderBank banks[2];
-    u8 unk_3D958[0x4E03C - 0x3D958];
+    u8 unk_3D958[US_JP(0x4E03C, 0x4DBA4) - US_JP(0x3D958, 0x3D658)];
     f32 scroll_progress;
 } Fragment7TeamRenderState;
 
@@ -181,7 +189,7 @@ typedef struct {
     u8 row;
     u8 unk_00044[13];
     u8 selection;
-    u8 unk_00052[0x3A06D - 82];
+    u8 unk_00052[US_JP(0x3A06D, 0x39E2D) - 82];
     u8 saved_count;
 } Fragment7RecordComparisonState;
 
@@ -198,7 +206,7 @@ typedef struct {
     u8 profile_target;
     u8 unk_51[87 - 81];
     u8 scroll;
-    u8 unk_58[0x4E040 - 88];
+    u8 unk_58[US_JP(0x4E040, 0x4DBA8) - 88];
     s32 validation_status;
 } Fragment7BankTransferState;
 
@@ -217,21 +225,21 @@ typedef struct {
     u8 other_row;
     u8 unk_00044[21];
     u8 record_scroll;
-    u8 unk_0005A[0x3FF00 - 90];
+    u8 unk_0005A[US_JP(0x3FF00, 0x3FA68) - 90];
     Fragment7PanelNode *panel;
-    u8 unk_3FF04[0x3FF30 - 0x3FF04];
+    u8 unk_3FF04[US_JP(0x3FF30, 0x3FA98) - US_JP(0x3FF04, 0x3FA6C)];
     s32 panel_open;
 } Fragment7PanelOpenState;
 
 typedef struct { u32 words[17]; } Fragment7ActionRule;
 
-typedef struct { u32 words[119]; } Fragment7SwapPart;
+typedef struct { u32 words[US_JP(119, 117)]; } Fragment7SwapPart;
 
 typedef struct {
     Fragment7SwapPart parts[2];
-    u8 unk_3B8[0x424 - 952];
+    u8 unk_3B8[US_JP(0x424, 0x414) - US_JP(952, 936)];
     Fragment7ActionRule rule;
-    u8 unk_468[1168 - 0x468];
+    u8 unk_468[US_JP(1168, 1152) - US_JP(0x468, 0x458)];
 } Fragment7ActionTeam;
 
 typedef struct { u8 header[4]; Fragment7ActionTeam teams[6]; } Fragment7ActionBank;
@@ -255,9 +263,9 @@ typedef struct {
     u8 side;
     u8 unk_4F[89 - 79];
     u8 scroll;
-    u8 unk_5A[0x3A290 - 90];
+    u8 unk_5A[US_JP(0x3A290, 0x3A050) - 90];
     Fragment7ActionBank banks[2];
-    u8 unk_3D958[0x3FE84 - 0x3D958];
+    u8 unk_3D958[US_JP(0x3FE84, 0x3F9EC) - US_JP(0x3D958, 0x3D658)];
     Fragment7ActionRule edit_rule;
     s32 rule_flags;
     u8 rule_pending;
@@ -267,12 +275,14 @@ typedef struct {
 typedef struct { u8 species; u8 unk_01[59]; } Fragment7ExportEntry;
 
 typedef struct {
-    u8 name[11];
+    u8 name[US_JP(11, 6)];
     u8 flags;
     u8 active;
-    u8 label[23];
+    u8 label[US_JP(23, 22)];
     u16 trainer_id;
+#ifndef VERSION_JP
     u8 unk_26[2];
+#endif
     Fragment7ExportEntry entries[6];
 } Fragment7ExportTeam;
 
@@ -283,16 +293,16 @@ typedef Fragment7ActionTeam Fragment7SwapTeam;
 typedef struct {
     u8 unk_00000[79];
     u8 record_group;
-    u8 unk_00050[0x3FF00 - 80];
+    u8 unk_00050[US_JP(0x3FF00, 0x3FA68) - 80];
     s16 *panel;
-    u8 unk_3FF04[0x4E038 - 0x3FF04];
+    u8 unk_3FF04[US_JP(0x4E038, 0x4DBA0) - US_JP(0x3FF04, 0x3FA6C)];
     u8 current;
     u8 target;
     u8 unk_4E03A[2];
     f32 progress;
 } Fragment7PanelPositionState;
 
-typedef struct { u32 words[292]; } Fragment7TeamRecord;
+typedef struct { u32 words[US_JP(292, 288)]; } Fragment7TeamRecord;
 
 typedef struct {
     u8 unk_00000[22];
@@ -312,17 +322,17 @@ typedef struct {
     u8 target_team_scroll;
     u8 record_scroll;
     u8 target_record_scroll;
-    u8 unk_0005B[0x3FF1C - 91];
+    u8 unk_0005B[US_JP(0x3FF1C, 0x3FA84) - 91];
     u8 message_selector;
-    u8 unk_3FF1D[0x4E03C - 0x3FF1D];
+    u8 unk_3FF1D[US_JP(0x4E03C, 0x4DBA4) - US_JP(0x3FF1D, 0x3FA85)];
     f32 scroll_progress;
 } Fragment7NavigationState;
 
-typedef struct { u32 words[22]; } Fragment7RuleRow;
+typedef struct { u32 words[US_JP(22, 21)]; } Fragment7RuleRow;
 
 typedef struct { u8 header[16]; Fragment7RuleRow rows[6]; } Fragment7RuleDeckView;
 
-typedef struct { u8 unk_00000[0x3FB60]; Fragment7RuleRow rows[6]; } Fragment7RuleCheckView;
+typedef struct { u8 unk_00000[US_JP(0x3FB60, 0x3F6E0)]; Fragment7RuleRow rows[6]; } Fragment7RuleCheckView;
 
 typedef struct { u8 value; } Fragment7RuleByte;
 
@@ -353,13 +363,13 @@ typedef struct {
     u8 record;
     u8 unk_44[81 - 68];
     u8 selection;
-    u8 unk_52[0x3A070 - 82];
+    u8 unk_52[US_JP(0x3A070, 0x39E30) - 82];
     Fragment7ActionRule saved_rules[8];
-    u8 unk_3A290[0x3D958 - 0x3A290];
+    u8 unk_3A290[US_JP(0x3D958, 0x3D658) - US_JP(0x3A290, 0x3A050)];
     Fragment7ActionOtherBank banks[2];
-    u8 unk_3FB60[0x3FD74 - 0x3FB60];
+    u8 unk_3FB60[US_JP(0x3FD74, 0x3F8DC) - US_JP(0x3FB60, 0x3F6E0)];
     Fragment7ActionRule fixed_rules[4];
-    u8 unk_3FE84[0x3FECD - 0x3FE84];
+    u8 unk_3FE84[US_JP(0x3FECD, 0x3FA35) - US_JP(0x3FE84, 0x3F9EC)];
     u8 team_pending;
 } Fragment7OtherActionState;
 
@@ -375,9 +385,9 @@ typedef struct {
 typedef struct {
     u8 unk_00000[30];
     u8 mode;
-    u8 unk_0001F[0x39E48 - 31];
+    u8 unk_0001F[US_JP(0x39E48, 0x39C08) - 31];
     Fragment7SavedRecordList lists[2];
-    u8 unk_3A290[0x3FE84 - 0x3A290];
+    u8 unk_3A290[US_JP(0x3FE84, 0x3F9EC) - US_JP(0x3A290, 0x3A050)];
     Fragment7ActionRule selected_record;
     s32 action;
     u8 active;
@@ -388,7 +398,7 @@ typedef struct {
     u8 source_bank;
     u8 unk_0003F[26];
     u8 scroll;
-    u8 unk_0005A[0x3BDF4 - 90];
+    u8 unk_0005A[US_JP(0x3BDF4, 0x3BB54) - 90];
     u8 header0;
     u8 count;
 } Fragment7ListIndicatorState;
@@ -417,7 +427,7 @@ typedef struct {
     u8 unk_0003D[0x34130 - 61];
     Fragment7RecordCollections snapshot;
     Fragment7RecordCollections collections;
-    u8 unk_3FB60[0x3FD70 - 0x3FB60];
+    u8 unk_3FB60[US_JP(0x3FD70, 0x3F8D8) - US_JP(0x3FB60, 0x3F6E0)];
     u8 *title;
 } Fragment7RecordInitializeState;
 
@@ -442,11 +452,11 @@ typedef struct {
     u8 unk_00[28]; u8 previous_mode, target_mode, mode, mode_selector;
     u8 unk_20[24]; Fragment7ResumePanel *panel;
     Fragment7PanelSavedSettings settings;
-    u8 unk_5B[0x3FD74-91]; Fragment7ActionRule fixed_rules[4];
-    u8 unk_3FE84[0x3FECC-0x3FE84]; u8 rule_pending, team_pending;
-    u8 unk_3FECE[0x3FF2C-0x3FECE]; s32 pending;
-    u8 unk_3FF30[0x4E03C-0x3FF30]; f32 scroll_progress;
-    u8 unk_4E040[0x4E060-0x4E040]; s32 invalid_controller; u32 controller_flags; u32 controller_mask, result_mask;
+    u8 unk_5B[US_JP(0x3FD74, 0x3F8DC)-91]; Fragment7ActionRule fixed_rules[4];
+    u8 unk_3FE84[US_JP(0x3FECC, 0x3FA34)-US_JP(0x3FE84, 0x3F9EC)]; u8 rule_pending, team_pending;
+    u8 unk_3FECE[US_JP(0x3FF2C, 0x3FA94)-US_JP(0x3FECE, 0x3FA36)]; s32 pending;
+    u8 unk_3FF30[US_JP(0x4E03C, 0x4DBA4)-US_JP(0x3FF30, 0x3FA98)]; f32 scroll_progress;
+    u8 unk_4E040[US_JP(0x4E060, 0x4DBC8)-US_JP(0x4E040, 0x4DBA8)]; s32 invalid_controller; u32 controller_flags; u32 controller_mask, result_mask;
 } Fragment7PanelInitializeState;
 
 typedef struct {
@@ -459,7 +469,7 @@ typedef struct {
 } Fragment7WidgetState;
 
 typedef struct {
-    u8 pad_0000[0xE040];
+    u8 pad_0000[US_JP(0xE040, 0xDBA8)];
     s32 unk_E040;
     u8 pad_E044[8];
     s32 unk_E04C;
@@ -477,7 +487,7 @@ typedef struct {
     u8 species;
     u8 unk_01[28];
     u8 level, flags, unk_1F;
-    u32 payload[14];
+    u32 payload[US_JP(14, 13)];
 } Fragment7ProfilePokemon;
 
 typedef struct {

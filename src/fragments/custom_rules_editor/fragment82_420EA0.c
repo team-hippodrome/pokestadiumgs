@@ -227,7 +227,14 @@ void DeckEntry_InitDefaults_fragment82(Fragment82DeckEntry *entry) {
 s32 MenuName_HasNonspace_fragment82(char *text) {
     char *cursor = text;
     while (*cursor != 0) {
+#ifdef VERSION_JP
+        if (*cursor++ != 0xA1) {
+            return 1;
+        }
+        if (*cursor++ != 0xA1) {
+#else
         if (*cursor++ != ' ') {
+#endif
             return 1;
         }
     }
@@ -517,9 +524,14 @@ void func_82D0125C(void)
     }
   }
   else
+#ifdef VERSION_JP
+    if ((mask & 0x400) && ((*((s8 *) (D_82D07428 + 0xD))) < 0x29) && (((*((s8 *) (D_82D07428 + 0xD))) != 0x28) || ((*((s8 *) (D_82D07428 + 0xC))) < 5)))
+#else
     if ((mask & 0x400) && ((*((s8 *) (D_82D07428 + 0xD))) < 0x29))
+#endif
   {
     ++(*((s8 *) (D_82D07428 + 0xD)));
+#ifndef VERSION_JP
     if ((*((s8 *) (D_82D07428 + 0xD))) == 0x29)
     {
       if ((*((s8 *) (D_82D07428 + 0xC))) == 5)
@@ -527,6 +539,7 @@ void func_82D0125C(void)
         --(*((s8 *) (D_82D07428 + 0xC)));
       }
     }
+#endif
     Audio_PlayCue(1);
   }
   if (D_82D23D8A & 0x200)

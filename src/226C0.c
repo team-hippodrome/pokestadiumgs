@@ -18,8 +18,8 @@ void Audio_InitPlayers(s32 arg0, s32 arg1) {
         /* intentionally empty */
     }
     AudioLoad_Init();
-    AudioThread_QueueCmdF32(0x41010000, 0.63f);
-    AudioThread_QueueCmdF32(0x41000000, 0.81f);
+    AudioThread_QueueCmdF32(0x41010000, US_JP(0.63f, 0.7f));
+    AudioThread_QueueCmdF32(0x41000000, US_JP(0.81f, 0.9f));
 }
 
 extern void Audio_InitPlayers(s32, s32);
@@ -65,31 +65,45 @@ void Audio_Update(void) {
     s32 desired;
     s32 first;
     s32 second_value;
+#ifdef VERSION_EU
+    if (osTvType) {} // karodo
+#endif
     if (D_80090094 != 0) {
         AudioThread_QueueCmdS32(0x82010000, 0);
         D_80090B80 = 1;
         AudioThread_QueueCmdS32(0x82020600, 0);
-        AudioThread_QueueCmdF32(0x41020000, 0.648f);
+        AudioThread_QueueCmdF32(0x41020000, US_JP(0.648f, 0.72f));
         D_80090094 = 0;
     }
-    switch ((u32)D_80094570) {
-    default:
-        goto default_value;
-    case 1:
-    case 2:
-        goto one_or_two_steps;
-    case 3:
-        goto three_steps;
+#ifdef VERSION_EU
+    // 5/6 of the 60 Hz values.
+    if (osTvType == 0) {
+        switch ((u32)D_80094570) {
+            case 1:
+            case 2:
+                desired = 187;
+                break;
+            case 3:
+                desired = 125;
+                break;
+            default:
+                desired = 94;
+        }
+    } else
+#endif
+    {
+        switch ((u32)D_80094570) {
+            case 1:
+            case 2:
+                desired = 225;
+                break;
+            case 3:
+                desired = 150;
+                break;
+            default:
+                desired = 113;
+        }
     }
-one_or_two_steps:
-    desired = 225;
-    goto value_selected;
-three_steps:
-    desired = 150;
-    goto value_selected;
-default_value:
-    desired = 113;
-value_selected:
     if (desired != D_80090098) {
         first = D_80090220;
         if (first >= 3 || first == 0) {

@@ -583,7 +583,7 @@ extern u8 D_80128560[];
 extern u8 D_801285D0[];
 extern u8 D_801285D4[];
 extern u8 D_801285D8[];
-extern s32 D_80128730[];
+extern void *D_80128730[];
 extern u8 D_80128740[];
 extern u8 D_80128744[];
 extern s32 D_80128748;

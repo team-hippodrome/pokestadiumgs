@@ -36,7 +36,7 @@ typedef struct Unk88A00248Slot {
 typedef struct Unk88A00248Entry {
     /* 0x00 */ s32 unk0;
     /* 0x04 */ s8 unk4;
-    /* 0x05 */ u8 unk5[0x5B];
+    /* 0x05 */ u8 unk5[US_JP(0x5B, 0x57)];
 } Unk88A00248Entry; // size = 0x60
 
 

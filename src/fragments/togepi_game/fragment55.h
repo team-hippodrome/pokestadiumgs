@@ -195,7 +195,7 @@ extern State86703DF4 D_86728408[];
 
 /* Accessed through D_8670FEB0 in fragment togepi_game; fields are the offsets those accesses use. */
 typedef struct unk_D_8670FEB0 {
-    /* 0x00 */ char unk_00[0x2180];
+    /* 0x00 */ char unk_00[US_JP(0x2180, 0x2018)];
     /* 0x2180 */ u8 unk_2180;
     /* 0x2181 */ s8 unk_2181;
     /* 0x2182 */ u8 unk_2182;

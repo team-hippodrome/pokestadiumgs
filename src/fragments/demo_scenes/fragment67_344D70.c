@@ -464,6 +464,7 @@ void func_829092AC(void)
   {
  var_s5 = 0; do { temp_s2 = *((s16 *) ((((u8 *) D_82913210) + (D_8291A7C0.unk_1068 * 0x22)) + var_s5)); temp_s0 = (var_s1 << 6) + ((u8 *)D_8291B880); if (temp_s2 > 0) { switch (*((u8 *) temp_s0)) { case 0:
             var_b862 = 1;
+#ifndef VERSION_JP
             if (Display_GetRefreshRate() == 0x32)
           {
             if (D_8291B862 == ((s32) (((f32) (*((s16 *) ((((u8 *) (&D_82916EB8)) + (temp_s2 * 4)) - 4)))) * 0.8f)))
@@ -476,6 +477,7 @@ void func_829092AC(void)
             }
           }
           else
+#endif
             if (D_8291B862 == (*((s16 *) ((((u8 *) (&D_82916EB8)) + (temp_s2 * 4)) - 4))))
           {
             *((u8 *) temp_s0) = var_b862;
@@ -864,6 +866,11 @@ void func_8290AF50(void) {
 
     // Display_GetRefreshRate returns the refresh rate (50 or 60); the start values are (record + 3) times
     // the 24- or 30-frame step that func_8290B478 compares against record 0's unk_1A0 counter.
+#ifdef VERSION_JP
+    D_8291A7C0.records[0].unk_1A0 = 90;
+    D_8291A7C0.records[1].unk_1A0 = 120;
+    D_8291A7C0.records[2].unk_1A0 = 150;
+#else
     if (Display_GetRefreshRate() == 50) {
         D_8291A7C0.records[0].unk_1A0 = 72;
         D_8291A7C0.records[1].unk_1A0 = 96;
@@ -873,6 +880,7 @@ void func_8290AF50(void) {
         D_8291A7C0.records[1].unk_1A0 = 120;
         D_8291A7C0.records[2].unk_1A0 = 150;
     }
+#endif
     *(s32 *)(&D_8291B838 + D_8291B858 * 4) = D_82912F80;
 }
 
@@ -943,19 +951,29 @@ void func_8290B220(void) {
 }
 
 void func_8290B264(void) {
+#ifndef VERSION_JP
     s32 frame;
+#endif
     s32 i;
 
     func_829092AC();
+#ifdef VERSION_JP
+    if (D_8291B862 == D_82916E64[D_8291A7C0.unk_1068]) {
+#else
     if (Display_GetRefreshRate() == 60) {
         frame = D_82916E64[D_8291A7C0.unk_1068];
     } else {
         frame = D_82916E64[D_8291A7C0.unk_1068] * 0.83f;
     }
     if (frame == D_8291B862) {
+#endif
         StageFade_StartFromTransparent(8);
     }
+#ifdef VERSION_JP
+    if (D_8291B862 == D_82916E64[D_8291A7C0.unk_1068] + 12) {
+#else
     if (frame + 12 == D_8291B862) {
+#endif
         D_8291A7C0.unk_106A++;
         D_8291A7C0.unk_1068 = D_82913178[D_8291A7C0.unk_106A];
         func_8290A2FC();
@@ -999,9 +1017,11 @@ void func_8290B478(void) {
     unk_D_8291A7C0_000 *actor;
 
     step = 0x1E;
+#ifndef VERSION_JP
     if (Display_GetRefreshRate() == 0x32) {
         step = 0x18;
     }
+#endif
     D_8291A7C0.records[0].unk_1A0++;
     for (i = 0; i < 3; i++) {
         threshold = (i + 1) * step;
@@ -1028,11 +1048,15 @@ void Scene67_UpdateSpinningMotionNegativeX(void) {
         if (record->active == 1) {
             record->model.unk_002 &= ~0x20;
             record->rotation[2] += DEG_TO_BINANG(10);
+#ifdef VERSION_JP
+            record->position[0] -= 1.5f;
+#else
             if (Display_GetRefreshRate() == 50) {
                 record->position[0] -= 1.8000001f;
             } else {
                 record->position[0] -= 1.5f;
             }
+#endif
             Scene67_UpdateRecordTransform(i);
             if (record->position[0] <= -80.0f) {
                 record->active = 0;
@@ -1056,11 +1080,15 @@ void Scene67_UpdateSpinningMotionPositiveX(void) {
         if (record->active == 1) {
             record->model.unk_002 &= ~0x20;
             record->rotation[2] -= DEG_TO_BINANG(10);
+#ifdef VERSION_JP
+            record->position[0] += 1.5f;
+#else
             if (Display_GetRefreshRate() == 50) {
                 record->position[0] += 1.8000001f;
             } else {
                 record->position[0] += 1.5f;
             }
+#endif
             Scene67_UpdateRecordTransform(i);
             if (record->position[0] >= 80.0f) {
                 record->active = 0;
@@ -1082,11 +1110,15 @@ void Scene67_UpdateModelMotionPositiveX(void) {
     for (i = 0; i < 3; i++) {
         record = &D_8291A7C0.records[i];
         if (record->active == 1) {
+#ifdef VERSION_JP
+            record->position[0] += 1.2f;
+#else
             if (Display_GetRefreshRate() == 50) {
                 record->position[0] += 1.44f;
             } else {
                 record->position[0] += 1.2f;
             }
+#endif
             Scene67_UpdateRecordTransform(i);
             if (record->position[0] >= 70.0f) {
                 record->active = 0;
@@ -1107,11 +1139,15 @@ void Scene67_UpdateModelMotionNegativeX(void) {
     for (i = 0; i < 3; i++) {
         record = &D_8291A7C0.records[i];
         if (record->active == 1) {
+#ifdef VERSION_JP
+            record->position[0] -= 1.2f;
+#else
             if (Display_GetRefreshRate() == 50) {
                 record->position[0] -= 1.44f;
             } else {
                 record->position[0] -= 1.2f;
             }
+#endif
             Scene67_UpdateRecordTransform(i);
             if (record->position[0] <= -70.0f) {
                 record->active = 0;
@@ -1147,6 +1183,9 @@ void func_8290BCF0(void) {
                 func_8290BC84(p + i * 0x1A4 + 4, 0x2A);
             }
             step = 3.6000001f;
+#ifdef VERSION_JP
+            if (D_8291B862 < 0x29) {
+#else
             if (Display_GetRefreshRate() == 0x32) {
                 if (D_8291B862 < 0x22) {
                     if ((i & 1) == 0) {
@@ -1156,6 +1195,7 @@ void func_8290BCF0(void) {
                     }
                 }
             } else if (D_8291B862 < 0x29) {
+#endif
                 if ((i & 1) == 0) {
                     *(f32 *)((u8 *)&D_8291A7C0 + i * 0x1A4 + 0x16C) -= 3.0f;
                 } else {
@@ -1189,12 +1229,16 @@ void Scene67_UpdateAlternatingAnimationMotion(void) {
         if (D_8291A7C0.records[i].active == 1) {
             model = (u8 *)&D_8291A7C0.records[i].model;
             if (D_8291B862 == 0) func_8290BC84(model, 42);
+#ifdef VERSION_JP
+            if (D_8291B862 < 41) {
+#else
             if (Display_GetRefreshRate() == 50) {
                 if (D_8291B862 < 34) {
                     if ((i & 1) == 0) D_8291A7C0.records[i].position[0] += 3.6000001f;
                     else D_8291A7C0.records[i].position[0] -= 3.6000001f;
                 }
             } else if (D_8291B862 < 41) {
+#endif
                 if ((i & 1) == 0) D_8291A7C0.records[i].position[0] += 3.0f;
                 else D_8291A7C0.records[i].position[0] -= 3.0f;
             }
@@ -1219,11 +1263,15 @@ void Scene67_UpdateSpinningMotionPositiveY(void) {
     for (i = 0; i < 4; i++) {
         record = &D_8291A7C0.records[i];
         if (record->active == 1) {
+#ifdef VERSION_JP
+            record->position[1] += 2.0f;
+#else
             if (Display_GetRefreshRate() == 50) {
                 record->position[1] += 2.4f;
             } else {
                 record->position[1] += 2.0f;
             }
+#endif
             record->rotation[1] += DEG_TO_BINANG(10);
             Scene67_UpdateRecordTransform(i);
             if (record->position[1] >= 65.0f) {
@@ -1245,11 +1293,15 @@ void Scene67_UpdateSpinningMotionNegativeY(void) {
     for (i = 0; i < 4; i++) {
         record = &D_8291A7C0.records[i];
         if (record->active == 1) {
+#ifdef VERSION_JP
+            record->position[1] -= 2.0f;
+#else
             if (Display_GetRefreshRate() == 50) {
                 record->position[1] -= 2.4f;
             } else {
                 record->position[1] -= 2.0f;
             }
+#endif
             record->rotation[1] -= DEG_TO_BINANG(10);
             Scene67_UpdateRecordTransform(i);
             if (record->position[1] <= -70.0f) {
@@ -1271,8 +1323,12 @@ void Scene67_UpdateDepthMotion(void) {
     for (i = 0; i < 4; i++) {
         record = &D_8291A7C0.records[i];
         if (record->active == 1) {
+#ifdef VERSION_JP
+            record->position[2] += 3.0f;
+#else
             if (Display_GetRefreshRate() == 50) record->position[2] += 3.6000001f;
             else record->position[2] += 3.0f;
+#endif
             if (record->model.modelId == 0x78) {
                 record->rotation[1] += DEG_TO_BINANG(20);
                 record->model.unk_002 &= 0xFFDF;
@@ -1301,8 +1357,12 @@ void Scene67_UpdateHeadingMotion(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
         if (D_8291A7C0.records[i].active == 1) {
+#ifdef VERSION_JP
+            func_800371B4(D_8291A7C0.records[i].position, position, 3.0f, 0, D_8291A7C0.records[i].rotation[1]);
+#else
             if (Display_GetRefreshRate() == 50) func_800371B4(D_8291A7C0.records[i].position, position, 3.6000001f, 0, D_8291A7C0.records[i].rotation[1]);
             else func_800371B4(D_8291A7C0.records[i].position, position, 3.0f, 0, D_8291A7C0.records[i].rotation[1]);
+#endif
             Vec3f_SetComponentsDuplicate(D_8291A7C0.records[i].position, position[0], position[1], position[2]);
             Scene67_UpdateRecordTransform(i);
             if (D_8291A7C0.records[i].model.modelId == 0x92 || D_8291A7C0.records[i].model.modelId == 0x90 || D_8291A7C0.records[i].model.modelId == 0xA4) func_8003F2C4(D_8291A7C0.records[i].loadContext, (u8 *)&D_8291A7C0.records[i].model, 9);
@@ -1327,8 +1387,12 @@ void Scene67_UpdateSpinningHeadingMotion(void) {
         if (D_8291A7C0.records[i].active == 1) {
             D_8291A7C0.records[i].model.unk_002 &= ~0x20;
             D_8291A7C0.records[i].model.alpha = Math_StepToS32(D_8291A7C0.records[i].model.alpha, 255, 40, 40);
+#ifdef VERSION_JP
+            func_800371B4(D_8291A7C0.records[i].position, position, 9.0f, D_8291A7C0.records[i].rotation[0], D_8291A7C0.records[i].rotation[1]);
+#else
             if (Display_GetRefreshRate() == 50) func_800371B4(D_8291A7C0.records[i].position, position, 10.8f, D_8291A7C0.records[i].rotation[0], D_8291A7C0.records[i].rotation[1]);
             else func_800371B4(D_8291A7C0.records[i].position, position, 9.0f, D_8291A7C0.records[i].rotation[0], D_8291A7C0.records[i].rotation[1]);
+#endif
             Vec3f_SetComponentsDuplicate(D_8291A7C0.records[i].position, position[0], position[1], position[2]);
             D_8291A7C0.records[i].rotation[2] -= DEG_TO_BINANG(10);
             Scene67_UpdateRecordTransform(i);
@@ -1350,10 +1414,17 @@ void Scene67_UpdateCountdownFade(void) {
     s32 i;
     unk_D_8291A7C0_000 *record;
     s32 threshold = 90;
+#ifndef VERSION_JP
     if (Display_GetRefreshRate() == 50) threshold = 72;
+#endif
     for (i = 0; i < 3; i++) {
         record = &D_8291A7C0.records[i];
         if (record->active == 1) {
+#ifdef VERSION_JP
+            if (record->unk_1A0 > 0) record->unk_1A0--;
+            if (record->unk_1A0 < 9) record->model.alpha = Math_StepToS32(record->model.alpha, 0, 40, 40);
+            else if (record->unk_1A0 <= threshold) record->model.alpha = Math_StepToS32(record->model.alpha, 255, 40, 40);
+#else
             if (Display_GetRefreshRate() == 50) {
                 if (record->unk_1A0 > 0) record->unk_1A0--;
                 if (record->unk_1A0 < 7) record->model.alpha = Math_StepToS32(record->model.alpha, 0, 48, 48);
@@ -1363,10 +1434,15 @@ void Scene67_UpdateCountdownFade(void) {
                 if (record->unk_1A0 < 9) record->model.alpha = Math_StepToS32(record->model.alpha, 0, 40, 40);
                 else if (record->unk_1A0 <= threshold) record->model.alpha = Math_StepToS32(record->model.alpha, 255, 40, 40);
             }
+#endif
             Scene67_UpdateRecordTransform(i);
             if (record->unk_1A0 == 0) {
                 record->active = 0;
+#ifdef VERSION_JP
+                record->model.unk_001 &= ~1;
+#else
                 record->model.unk_001 &= 0xFFFE;
+#endif
                 if (((u16 (*)[17])D_82913210)[D_8291A7C0.unk_1068][D_8291A7C0.unk_1071] != 0 && func_8290B3BC() == 0) {
                     func_8290A358(i, ((u16 (*)[17])D_82913210)[D_8291A7C0.unk_1068][D_8291A7C0.unk_1071]);
                 }
@@ -1399,6 +1475,17 @@ void Scene67_UpdateStaggeredAnimations(void) {
             Scene67_UpdateRecordTransform(i);
         }
     }
+#ifdef VERSION_JP
+    if (D_8291A7C0.records[0].unk_1A0 == *(u16 *)(config + 4)) {
+        D_8291A7C0.records[1].active = 1;
+        D_8291A7C0.records[1].unk_1A0 = 0;
+        D_8291A7C0.records[1].model.unk_001 |= 1;
+    }
+    if (D_8291A7C0.records[0].unk_1A0 == *(u16 *)(config + 6)) {
+        D_8291A7C0.records[2].active = 1;
+        D_8291A7C0.records[2].unk_1A0 = 0;
+        D_8291A7C0.records[2].model.unk_001 |= 1;
+#else
     if (Display_GetRefreshRate() == 50) {
         if ((f32)(u32)D_8291A7C0.records[0].unk_1A0 == (f32)(u32)*(u16 *)(config + 4) * 0.8f) {
             D_8291A7C0.records[1].active = 1;
@@ -1421,6 +1508,7 @@ void Scene67_UpdateStaggeredAnimations(void) {
             D_8291A7C0.records[2].unk_1A0 = 0;
             D_8291A7C0.records[2].model.unk_001 |= 1;
         }
+#endif
     }
     func_8290B264();
 }
@@ -1502,6 +1590,10 @@ void Scene67_UpdateDirectionalMotion(void) {
     for (i = 0; i < 3; i++) {
         if (D_8291A7C0.records[i].active == 1) {
             D_8291A7C0.records[i].model.unk_002 &= 0xFFDF;
+#ifdef VERSION_JP
+            D_8291A7C0.records[i].position[0] += 6.0f * D_80087E50[D_829137E0[D_8291A7C0.records[i].unk_1A3].angle >> 4];
+            D_8291A7C0.records[i].position[1] += 6.0f * D_80088E50[D_829137E0[D_8291A7C0.records[i].unk_1A3].angle >> 4];
+#else
             if (Display_GetRefreshRate() == 50) {
                 D_8291A7C0.records[i].position[0] += 7.2000003f * D_80087E50[D_829137E0[D_8291A7C0.records[i].unk_1A3].angle >> 4];
                 D_8291A7C0.records[i].position[1] += 7.2000003f * D_80088E50[D_829137E0[D_8291A7C0.records[i].unk_1A3].angle >> 4];
@@ -1509,6 +1601,7 @@ void Scene67_UpdateDirectionalMotion(void) {
                 D_8291A7C0.records[i].position[0] += 6.0f * D_80087E50[D_829137E0[D_8291A7C0.records[i].unk_1A3].angle >> 4];
                 D_8291A7C0.records[i].position[1] += 6.0f * D_80088E50[D_829137E0[D_8291A7C0.records[i].unk_1A3].angle >> 4];
             }
+#endif
             D_8291A7C0.records[i].rotation[1] -= 0x1554;
             Scene67_UpdateRecordTransform(i);
             switch (D_8291A7C0.records[i].unk_1A3) {

@@ -16,7 +16,7 @@ typedef struct {
     s8 owners[2];
     u8 unk_04[2];
     u8 flag;
-    u8 unk_07[0x421];
+    u8 unk_07[US_JP(0x421, 0x3F1)];
 } Func826002BCDescriptor;
 
 typedef struct {
@@ -42,7 +42,7 @@ typedef struct {
     u8 unk_1E[8];
     u16 current_hp;
     u16 maximum_hp;
-    u8 unk_2A[46];
+    u8 unk_2A[US_JP(46, 42)];
 } RecordSelectionWorkingEntry;
 
 typedef struct {
@@ -57,9 +57,9 @@ typedef struct {
     RecordSelectionWorkingEntry groups[4][6];
 } RecordSelectionWorkingGrid;
 
-typedef char RecordSelectionWorkingEntrySize[sizeof(RecordSelectionWorkingEntry) == 88 ? 1 : -1];
+typedef char RecordSelectionWorkingEntrySize[sizeof(RecordSelectionWorkingEntry) == US_JP(88, 84) ? 1 : -1];
 
-typedef char RecordSelectionWorkingGridSize[sizeof(RecordSelectionWorkingGrid) == 2256 ? 1 : -1];
+typedef char RecordSelectionWorkingGridSize[sizeof(RecordSelectionWorkingGrid) == US_JP(2256, 2160) ? 1 : -1];
 
 typedef struct {
     u8 bytes[24];
@@ -82,7 +82,7 @@ typedef struct {
     RecordSelectionWorkingEntry entries[12];
 } RecordSelectionPartyDescriptor;
 
-typedef char RecordSelectionPartyDescriptorSize[sizeof(RecordSelectionPartyDescriptor) == 1064 ? 1 : -1];
+typedef char RecordSelectionPartyDescriptorSize[sizeof(RecordSelectionPartyDescriptor) == US_JP(1064, 1016) ? 1 : -1];
 
 typedef struct {
     s8 owners[4];
@@ -111,7 +111,7 @@ typedef struct {
 typedef struct {
     u8 unk_00[52];
     s8 text[12];
-    u8 unk_40[24];
+    u8 unk_40[US_JP(24, 20)];
 } RecordTextEntry88;
 
 typedef struct {
@@ -119,9 +119,9 @@ typedef struct {
     RecordTextEntry88 groups[4][6];
 } RecordTextGridState;
 
-typedef char RecordTextEntrySizeCheck[sizeof(RecordTextEntry88) == 88 ? 1 : -1];
+typedef char RecordTextEntrySizeCheck[sizeof(RecordTextEntry88) == US_JP(88, 84) ? 1 : -1];
 
-typedef char RecordTextGridSizeCheck[sizeof(RecordTextGridState) == 2256 ? 1 : -1];
+typedef char RecordTextGridSizeCheck[sizeof(RecordTextGridState) == US_JP(2256, 2160) ? 1 : -1];
 
 typedef struct PokeIconList44300 PokeIconList44300Extern;
 
@@ -138,7 +138,7 @@ typedef struct {
 typedef struct Mon_82602FE8 {
     /* 0x00 */ u8 unk_00[0x2E];
     /* 0x2E */ u16 hp;
-    /* 0x30 */ u8 unk_30[0x28];
+    /* 0x30 */ u8 unk_30[US_JP(0x28, 0x24)];
 } Mon_82602FE8; // size = 0x58
 
 typedef struct Hdr_82602FE8 {
@@ -253,7 +253,7 @@ typedef struct {
 
 typedef struct { u8 pad[0x1C]; u8 q[4][0x16]; } QT;    /* state + 0x1C, 4 x 0x16 */
 
-typedef struct { u8 pad[0xB0]; u8 r[4][0x428]; } RT;   /* root + 0xB0, 4 x 0x428 */
+typedef struct { u8 pad[0xB0]; u8 r[4][US_JP(0x428, 0x3F8)]; } RT;   /* root + 0xB0, 4 x 0x428, JP 0x3F8 */
 
 typedef struct { u8 pad[4]; u8 e[8][0x98]; } VT;       /* tbl + 4, 8 x 0x98 */
 
@@ -263,7 +263,7 @@ typedef struct { u8 pad[0x74]; s8 f[4]; } ST;          /* state + 0x74, 4 x s8 *
 
 typedef struct { s8 f[4]; } ZT;                        /* state + 0, 4 x s8 */
 
-typedef struct { u8 pad[0x8D0]; u8 m[4][12]; } MT;     /* state + 0x8D0, 4 x 12 */
+typedef struct { u8 pad[US_JP(0x8D0, 0x870)]; u8 m[4][12]; } MT;     /* state + 0x8D0, 4 x 12 */
 
 typedef struct {
   s16 unk_00;
@@ -383,7 +383,7 @@ typedef struct Sub826 {
     /* 0x06 */ u8 unk6;
     /* 0x07 */ u8 pad7;
     /* 0x08 */ u8 unk8;
-    /* 0x09 */ u8 pad9[0x58 - 0x9];
+    /* 0x09 */ u8 pad9[US_JP(0x58, 0x54) - 0x9];
 } Sub826; // size = 0x58
 
 typedef struct Rec826 {

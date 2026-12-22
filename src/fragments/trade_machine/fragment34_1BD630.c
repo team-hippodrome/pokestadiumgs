@@ -39,7 +39,7 @@ void func_88500020(void) {
         ok = 1;
         flags = items[i][0x1E];
         if (flags & 2) {
-            kind = D_8850D678[D_8850D6D8[i * 0xA960] * 20 + 1];
+            kind = D_8850D678[D_8850D6D8[i * US_JP(0xA960, 0xA258)] * 20 + 1];
             if (kind == 4 || kind == 5 || kind == 6 || kind == 7) {
                 ok = 0;
             }
@@ -216,7 +216,7 @@ s32 func_8850052C(void) {
                 }
                 break;
             case 4:
-                if (D_8850D6D9[D_8850D6C8 * 0xA960] != 0) {
+                if (D_8850D6D9[D_8850D6C8 * US_JP(0xA960, 0xA258)] != 0) {
                     if (D_8850D6C8 == 0) {
                         func_88500460(19);
                     } else {

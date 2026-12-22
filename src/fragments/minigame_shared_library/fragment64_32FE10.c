@@ -122,7 +122,7 @@ void func_87F0D600(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
     s32 var_v0;
     u8 *temp_v0;
 
-    if (((u32)*(s32 *)(*(u8 **)arg0 + (arg1 * 0x18) + 0x21A4) << 18) >> 31) {
+    if (((u32)*(s32 *)(*(u8 **)arg0 + (arg1 * 0x18) + US_JP(0x21A4, 0x203C)) << 18) >> 31) {
         temp_v0 = func_87F0D1A0(arg0);
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0x00504340, 0);
@@ -206,7 +206,7 @@ void func_87F0DA08(s32 arg0, s32 arg1) {
     node = state->unk_000.unk_14;
     // FAKE: the shift pair is how the bit 13 test keeps the block's temporaries in the
     // target's registers; diff score 260 with `<< 18 < 0`.
-    if (((*(s32 *)(*(u8 **)node->unk_08 + node->unk_00 * 0x18 + 0x21A4) << 18) >> 31) != 0) {
+    if (((*(s32 *)(*(u8 **)node->unk_08 + node->unk_00 * 0x18 + US_JP(0x21A4, 0x203C)) << 18) >> 31) != 0) {
         gDPSetCombine(D_800D0510++, 0xFCFF9BFF, 0xFFFEFE38);
         gDPSetEnvColor(D_800D0510++, state->unk_03C.r, state->unk_03C.g, state->unk_03C.b, state->unk_03C.a);
         gSPSegment(D_800D0510++, 0xF, Texture_GetData((u8 *)ResourceManager_GetTexture(0x174, 0)));

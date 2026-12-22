@@ -1298,7 +1298,7 @@ void func_86602828(void) {
     D_86607408 = ModelLibrary_BuildFirstModel(pool, 0xBE);
     MainPool_FinalizeAllocation(pool);
     for (i = 0; i < 4; i++) {
-        *(s32 *)(D_8660A990 + i * 0x58 + 0x50) = *(u8 *)(*(s32 *)((u8 *)D_86607230 + i * 0x6C0 + 0x14) + 4);
+        *(s32 *)(D_8660A990 + i * 0x58 + 0x50) = *(u8 *)(*(s32 *)((u8 *)D_86607230 + i * US_JP(0x6C0, 0x678) + 0x14) + 4);
         if (*(s32 *)(D_8660A990 + i * 0x58 + 0x50) == 0x19) {
             *(s32 *)(D_8660A990 + i * 0x58 + 0x50) = 0xC9;
         } else {
@@ -1599,7 +1599,7 @@ void func_86603604(void) {
     h = 1024.0f;
     off = (0.7 - (f64)scale) / 2; // FAKE
     for (i = 0; i < 4; i++) {
-        if (*(u8 *)((u8 *)D_86607224.panel + 0x2180) != 4) {
+        if (*(u8 *)((u8 *)D_86607224.panel + US_JP(0x2180, 0x2018)) != 4) {
             g = D_800D0510++; g->words.w0 = _SHIFTL(G_DL, 24, 8) | _SHIFTL(G_DL_PUSH, 16, 8) | _SHIFTL(0, 0, 16); g->words.w1 = (unsigned int)(D_80094E38);
             g = D_800D0510++; g->words.w0 = (_SHIFTL(G_SETPRIMCOLOR, 24, 8) | _SHIFTL(0, 8, 8) | _SHIFTL(0, 0, 8)); g->words.w1 = (_SHIFTL(0xFF, 24, 8) | _SHIFTL(0xFF, 16, 8) | _SHIFTL(0xFF, 8, 8) | (D_86607224.alpha & 0xFF));
             g = D_800D0510++; g->words.w0 = _SHIFTL(G_SETCOMBINE, 24, 8) | _SHIFTL(0xFF97FF, 0, 24); g->words.w1 = (unsigned int)(0xFF2CFE7F);

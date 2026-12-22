@@ -10,13 +10,15 @@
 #include "728D0.h"
 #include "audio_cue_dispatch.h"
 #include "controller.h"
+#include "641E0.h"
+#include "74020.h"
 
 
 extern u8 D_8009F860;
 
 s32 func_81306EE0(u8 *arg0, s32 arg1) {
     u8 v1 = D_8009F860;
-    if (arg1 == arg0[0x137FB]) {
+    if (arg1 == arg0[US_JP(0x137FB, 0x1373B)]) {
         if (v1 == 1) {
             return 4;
         }
@@ -28,7 +30,7 @@ s32 func_81306EE0(u8 *arg0, s32 arg1) {
 extern f32 (*D_8160BD1C)(f32);
 
 s32 func_81306F20(void *arg0) {
-    struct S { u8 pad[0x137D0]; f32 value; };
+    struct S { u8 pad[US_JP(0x137D0, 0x13710)]; f32 value; };
     return (s32)(D_8160BD1C((16 - ((struct S *)arg0)->value) / 16) * 23.0f);
 }
 // The 0x15370-offset block func_81306F74 passes to func_81302BB0.
@@ -61,7 +63,7 @@ f32 func_81306F74(unk_func_81306F74 *arg0, s16 *arg1) {
 extern f32 func_81306F74(unk_func_81306F74 *, s16 *);
 extern void func_81609A90(s16 *, s16 *);
 void func_8130707C(void *arg0, s32 arg1) {
-    struct S { u8 pad[0x137D0]; f32 value; };
+    struct S { u8 pad[US_JP(0x137D0, 0x13710)]; f32 value; };
     s16 sp30[4];
     s16 sp28[4];
     f32 sp24;
@@ -97,7 +99,7 @@ void func_813071FC(void) {
 
 void *func_81307204(void *arg0, s32 arg1) {
     while (arg1-- > 0) {
-        arg0 = *(void **)((u8 *)arg0 + 0x33A0);
+        arg0 = *(void **)((u8 *)arg0 + US_JP(0x33A0, 0x3380));
     }
     return arg0;
 }
@@ -154,30 +156,30 @@ void func_8130728C(arg0, arg1, arg2, arg3, arg4)
     s32 arg3;
     s32 arg4;
 {
-  struct S { u8 pad[0x137C0]; f32 x; u8 pad4[4]; f32 y; };
+  struct S { u8 pad[US_JP(0x137C0, 0x13700)]; f32 x; u8 pad4[4]; f32 y; };
   if ((func_81307228(arg0) != 0) && (func_81600DA8(arg1, (void *) 0x54455854) != 0))
   {
-    func_81600F0C(*((s32 *) (((u8 *) (*((s32 *) (((u8 *) arg0) + 0x137AC)))) + 0x1A150)), (s16) (arg2 - 0x2F), (s16) (arg3 - 0x37), 0x280, 0x10);
-    func_816078C4(arg2 + 0x111, arg3 - 0x37, (*((u8 *) (((u8 *) arg0) + 0x137F5))) != 0xB, func_81306EE0(arg0, *((u8 *) (((u8 *) arg0) + 0x137F4))), *((u8 *) (((u8 *) arg0) + 0x137F4)), *((u8 *) (((u8 *) arg0) + 0x137FB)));
+    func_81600F0C(*((s32 *) (((u8 *) (*((s32 *) (((u8 *) arg0) + US_JP(0x137AC, 0x136EC))))) + US_JP(0x1A150, 0x1A060))), (s16) (arg2 - 0x2F), (s16) (arg3 - 0x37), 0x280, 0x10);
+    func_816078C4(arg2 + 0x111, arg3 - 0x37, (*((u8 *) (((u8 *) arg0) + US_JP(0x137F5, 0x13735)))) != 0xB, func_81306EE0(arg0, *((u8 *) (((u8 *) arg0) + US_JP(0x137F4, 0x13734)))), *((u8 *) (((u8 *) arg0) + US_JP(0x137F4, 0x13734))), *((u8 *) (((u8 *) arg0) + US_JP(0x137FB, 0x1373B))));
   }
   if (func_81600DA8(arg1, (void *) 0x424F5853) != 0)
   {
-    if ((*((s32 *) (((u8 *) arg0) + 0x137E8))) != 0)
+    if ((*((s32 *) (((u8 *) arg0) + US_JP(0x137E8, 0x13728)))) != 0)
     {
-      func_81606B5C(arg2 + 0x30, arg3 - 0x20, *((u16 *) (((u8 *) arg0) + 0x137D8)), *((u8 *) (((u8 *) arg0) + 0x137FB)));
+      func_81606B5C(arg2 + 0x30, arg3 - 0x20, *((u16 *) (((u8 *) arg0) + US_JP(0x137D8, 0x13718))), *((u8 *) (((u8 *) arg0) + US_JP(0x137FB, 0x1373B))));
     }
     else
     {
-      func_816068C0(arg2 + 0x57, (func_81306F20(arg0) + arg3) - 0x20, *((u16 *) (((u8 *) arg0) + 0x137D8)), *((u8 *) (((u8 *) arg0) + 0x137FB)));
+      func_816068C0(arg2 + 0x57, (func_81306F20(arg0) + arg3) - 0x20, *((u16 *) (((u8 *) arg0) + US_JP(0x137D8, 0x13718))), *((u8 *) (((u8 *) arg0) + US_JP(0x137FB, 0x1373B))));
     }
   }
   if (func_81600DA8(arg1, (void *) 0x4C5F4254) != 0)
   {
-    func_8160710C((s32) (((f32) (arg2 + (arg4 = ((*((s32 *) (((u8 *) arg0) + 0x137E8)) != 0) ? 7 : 46)))) - (((struct S *) arg0)->x)), (func_81306F20(arg0) + arg3) - 0x23, arg4);
+    func_8160710C((s32) (((f32) (arg2 + (arg4 = ((*((s32 *) (((u8 *) arg0) + US_JP(0x137E8, 0x13728))) != 0) ? 7 : 46)))) - (((struct S *) arg0)->x)), (func_81306F20(arg0) + arg3) - 0x23, arg4);
   }
   if (func_81600DA8(arg1, (void *) 0x525F4254) != 0)
   {
-    func_816071AC((s32) (((f32) (arg2 + (arg4 = ((*((s32 *) (((u8 *) arg0) + 0x137E8)) != 0) ? 0x1F9 : 0x1D4)))) + (((struct S *) arg0)->y)), (func_81306F20(arg0) + arg3) - 0x23, arg4);
+    func_816071AC((s32) (((f32) (arg2 + (arg4 = ((*((s32 *) (((u8 *) arg0) + US_JP(0x137E8, 0x13728))) != 0) ? 0x1F9 : 0x1D4)))) + (((struct S *) arg0)->y)), (func_81306F20(arg0) + arg3) - 0x23, arg4);
   }
 }
 /* mkdraft:func_8130728C end */
@@ -185,19 +187,19 @@ void func_8130728C(arg0, arg1, arg2, arg3, arg4)
 extern s32 func_81600DA8(void *, void *);
 void func_813074E4(void *arg0, void *arg1, s32 arg2, s32 arg3)
 {
-  arg2 += ((*((s32 *) (((u8 *) arg0) + 0x137E8))) != 0) ? (0x30) : (0x57);
+  arg2 += ((*((s32 *) (((u8 *) arg0) + US_JP(0x137E8, 0x13728)))) != 0) ? (0x30) : (0x57);
   arg3 += func_81306F20(arg0) - 0x20;
   if (func_81600DA8(arg1, (void *) 0x494E4449) != 0)
   {
-    func_81606F88(arg2, arg3, *((s32 *) (((u8 *) arg0) + 0x137BC)), *((s32 *) (((u8 *) arg0) + 0x137E8)));
+    func_81606F88(arg2, arg3, *((s32 *) (((u8 *) arg0) + US_JP(0x137BC, 0x136FC))), *((s32 *) (((u8 *) arg0) + US_JP(0x137E8, 0x13728))));
   }
 }
 
 extern s32 func_81600DA8(void *, void *);
 extern void func_81606FE0(s32, s32, s32, s32);
 void func_81307570(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-    s32 offset = (*(s32 *)((u8 *)arg0 + 0x137E8) != 0) ? 0x30 : 0x57;
-    if (*(f32 *)((u8 *)arg0 + 0x137D0) < 16.0f) {
+    s32 offset = (*(s32 *)((u8 *)arg0 + US_JP(0x137E8, 0x13728)) != 0) ? 0x30 : 0x57;
+    if (*(f32 *)((u8 *)arg0 + US_JP(0x137D0, 0x13710)) < 16.0f) {
         return;
     }
     arg2 += offset;
@@ -205,12 +207,14 @@ void func_81307570(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     if (func_81600DA8(arg1, arg0) == 0) {
         return;
     }
-    func_81606FE0(arg2, arg3, *(s32 *)((u8 *)arg0 + 0x137BC), *(s32 *)((u8 *)arg0 + 0x137E8));
+    func_81606FE0(arg2, arg3, *(s32 *)((u8 *)arg0 + US_JP(0x137BC, 0x136FC)), *(s32 *)((u8 *)arg0 + US_JP(0x137E8, 0x13728)));
 }
 
 // Deck loading debug strings. No retail code references them.
+#ifndef VERSION_JP
 const char D_81312540[] = "Loading %d\n";
 const char D_8131254C[] = "Loaded.\n";
+#endif
 
 /* mkdraft:func_81307600 begin */
 
@@ -229,15 +233,15 @@ s32 func_81307600(void *arg0p, s32 arg1)
   {
     u8 unk_00000[8];
     unk_81307600_record records[16];
-    u8 unk_00188[0x37AC - 0x188];
+    u8 unk_00188[US_JP(0x37AC, 0x36EC) - 0x188];
     u8 *unk_137AC;
     u8 *unk_137B0;
-    u8 unk_137B4[0x37F8 - 0x37B4];
+    u8 unk_137B4[US_JP(0x37F8, 0x3738) - US_JP(0x37B4, 0x36F4)];
     s8 unk_137F8;
-    u8 unk_137F9[0x137FB - 0x137F9];
+    u8 unk_137F9[US_JP(0x137FB, 0x1373B) - US_JP(0x137F9, 0x13739)];
     u8 unk_137FB;
   } unk_81307600_state;
-  u8 buffer[0x58];
+  u8 buffer[US_JP(0x58, 0x54)];
   u8 *deck;
   s32 j;
   s32 mode;
@@ -269,14 +273,18 @@ s32 func_81307600(void *arg0p, s32 arg1)
     {
       handle = 0;
     }
+#ifdef VERSION_JP
+    if ((((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8 < 4) && (((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8 >= 0))
+#else
     if ((((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8 < 4) && (((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8 >= 0) && (GbSave_GetRecordListCount(((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8, 0x21) >= arg1))
+#endif
     {
       deck = Deck_Open(mode, ((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8, handle, 0);
       if (deck != 0)
       {
         while (Deck_ReadEntries(buffer, 1, deck) != 0)
         {
-            if ((!(buffer[0x1E] & 1)) && (func_8007126C(*((s32 *) ((*((u8 **) (((u8 *) ((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137AC) + 0x1A148))) + 0x940)), buffer[0] - 1, buffer[0x1D]) != 0))
+            if ((!(buffer[0x1E] & 1)) && (func_8007126C(*((s32 *) ((*((u8 **) (((u8 *) ((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137AC) + US_JP(0x1A148, 0x1A058)))) + US_JP(0x940, 0x8E0))), buffer[0] - 1, buffer[0x1D]) != 0))
             {
               record->unk_04[0][record->unk_00] = buffer[0];
               for (k = 1; k < 5; k++)
@@ -310,7 +318,7 @@ s32 func_81307600(void *arg0p, s32 arg1)
 
 extern void Icon_LoadForPokemon(u8 *, s32, u8 *);
 #define ST ((F8130785C_Tail *)((u8 *)arg0 + 0x10000))
-#define ENTRY(n) (((u8 (*)[0xCE8])arg1)[n])
+#define ENTRY(n) (((u8 (*)[US_JP(0xCE8, 0xCE0)])arg1)[n])
 
 // Loads page arg2 of the current deck into arg1's four entries.
 s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
@@ -323,16 +331,20 @@ s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
     F8130785C_Record *rec2;
     s32 i;
 
-    *(s16 *)((u8 *)arg1 + 0x33A8) = ST->unk_137F8;
-    *(s16 *)((u8 *)arg1 + 0x33AA) = ST->unk_137F4;
+    *(s16 *)((u8 *)arg1 + US_JP(0x33A8, 0x3388)) = ST->unk_137F8;
+    *(s16 *)((u8 *)arg1 + US_JP(0x33AA, 0x338A)) = ST->unk_137F4;
     count = 0;
     for (i = 0; i < 4; i++) {
         ENTRY(i)[0] = 0;
-        *(s32 *)(ENTRY(i) + 0x58) = 0;
+        *(s32 *)(ENTRY(i) + US_JP(0x58, 0x54)) = 0;
     }
     if (ST->unk_137F4 < ST->unk_137FB) {
         record = &((F8130785C_State *)arg0)->records[ST->unk_137F4];
+#ifdef VERSION_JP
+        if (ST->unk_137F8 < 4 && ST->unk_137F8 >= 0) {
+#else
         if (ST->unk_137F8 < 4 && ST->unk_137F8 >= 0 && GbSave_GetRecordListCount(ST->unk_137F8, 0x21) >= ST->unk_137F4) {
+#endif
             if (ST->unk_137F4 == 0) {
                 deck = Deck_Open(0x20, ST->unk_137F8, 0, 0);
             } else {
@@ -346,10 +358,15 @@ s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
                         buf[count] = record->items[idx][i];
                         if (Deck_SetCursor(deck, buf[count]) != 0) {
                             count += Deck_ReadEntries(ENTRY(k), 1, deck);
+#ifdef VERSION_JP
+                            Pokemon_HealFully(ENTRY(k));
+#endif
                             if (ST->unk_137F4 == 0) {
                                 Pokemon_RecalcStats(ENTRY(k));
                             }
+#ifndef VERSION_JP
                             Pokemon_HealFully(ENTRY(k));
+#endif
                         }
                         i++;
                     }
@@ -372,17 +389,17 @@ s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
         }
     }
     for (i = 0; i < count; i++) {
-        Icon_LoadForPokemon(ENTRY(i) + 0x60, 0, ENTRY(i));
+        Icon_LoadForPokemon(ENTRY(i) + US_JP(0x60, 0x58), 0, ENTRY(i));
         if (ST->unk_137F4 >= ST->unk_137FB) {
-            ENTRY(i)[0x58] = 5;
+            ENTRY(i)[US_JP(0x58, 0x54)] = 5;
         } else {
-            ENTRY(i)[0x58] = ST->unk_137F8 + 1;
+            ENTRY(i)[US_JP(0x58, 0x54)] = ST->unk_137F8 + 1;
         }
-        ENTRY(i)[0x5A] = buf[i];
-        ENTRY(i)[0x59] = ST->unk_137F4;
-        ENTRY(i)[0x5B] = ENTRY(i)[0];
+        ENTRY(i)[US_JP(0x5A, 0x56)] = buf[i];
+        ENTRY(i)[US_JP(0x59, 0x55)] = ST->unk_137F4;
+        ENTRY(i)[US_JP(0x5B, 0x57)] = ENTRY(i)[0];
     }
-    if (!((F8130785C_Flags *)(*(u8 **)(*(u8 **)(ST->unk_137AC + 0x1A148) + 0x940) + 0x40))->bit26) {
+    if (!((F8130785C_Flags *)(*(u8 **)(*(u8 **)(ST->unk_137AC + US_JP(0x1A148, 0x1A058)) + US_JP(0x940, 0x8E0)) + 0x40))->bit26) {
         for (i = 0; i < count; i++) {
             ENTRY(i)[1] = 0;
         }
@@ -397,12 +414,12 @@ void func_81307C94(void *arg0) {
     s32 var_s0;
     void *var_s1;
 
-    var_s1 = (*(void **)((u8 *)(arg0) + (0x137A8)));
+    var_s1 = (*(void **)((u8 *)(arg0) + (US_JP(0x137A8, 0x136E8))));
     var_s0 = 0;
     do {
-        func_8130785C(arg0, var_s1, (*(u8 *)((u8 *)(arg0) + (0x137F9))) + var_s0);
+        func_8130785C(arg0, var_s1, (*(u8 *)((u8 *)(arg0) + (US_JP(0x137F9, 0x13739)))) + var_s0);
         var_s0 += 1;
-        var_s1 = (*(void **)((u8 *)(var_s1) + (0x33A0)));
+        var_s1 = (*(void **)((u8 *)(var_s1) + (US_JP(0x33A0, 0x3380))));
     } while (var_s0 != 3);
 }
 
@@ -413,14 +430,14 @@ void func_81307D08(void *arg0) {
     s32 j;
     s32 step;
 
-    for (i = 0; i < ((u8 *)arg0)[0x137FB] + 1; i++) {
-        if (i != ((u8 *)arg0)[0x137FB]) {
+    for (i = 0; i < ((u8 *)arg0)[US_JP(0x137FB, 0x1373B)] + 1; i++) {
+        if (i != ((u8 *)arg0)[US_JP(0x137FB, 0x1373B)]) {
             step = 0x1E;
         } else {
             step = 0xFE;
         }
         for (j = 0; j < 5; j++) {
-            *(u8 **)((u8 *)arg0 + 0xC + i * 0x18 + j * 4) = (u8 *)arg0 + 0x137FC + offset;
+            *(u8 **)((u8 *)arg0 + 0xC + i * 0x18 + j * 4) = (u8 *)arg0 + US_JP(0x137FC, 0x1373C) + offset;
             offset += step;
         }
     }
@@ -429,7 +446,7 @@ void func_81307D08(void *arg0) {
 void func_81307DC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     u8 *p;
     struct State {
-    u8 pad0[0x137A8];
+    u8 pad0[US_JP(0x137A8, 0x136E8)];
     void * fA8;
     s32 fAC;
     void * fB0;
@@ -451,7 +468,11 @@ void func_81307DC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     u8 fF5;
     u8 pad137F6[0x1];
     u8 fF7;
+#ifdef VERSION_JP
+    s8 fF8;
+#else
     u8 fF8;
+#endif
     u8 fF9;
     u8 fFA;
     u8 fFB;
@@ -478,15 +499,19 @@ void func_81307DC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     ((struct State *)arg0)->fCC = 0.0f;
     ((struct State *)arg0)->fD8 = 0;
     ((struct State *)arg0)->fFA = 0;
+#ifdef VERSION_JP
+    ((struct State *)arg0)->fE8 = ((struct State *)arg0)->fF8 >= 0 && ((struct State *)arg0)->fF8 < 4 && GbSave_GetRecordListCount(((struct State *)arg0)->fF8, 0x21) >= 12;
+#else
     ((struct State *)arg0)->fE8 = 1;
+#endif
     p = (u8 *)arg0;
-    if (*(s32 *)(p + 0x137E8)) ((struct State *)arg0)->fFB = 15;
+    if (*(s32 *)(p + US_JP(0x137E8, 0x13728))) ((struct State *)arg0)->fFB = 15;
     else ((struct State *)arg0)->fFB = 10;
     q = p;
     for (i = 0; i < 6; i++) {
-        *(void **)(q + 0x33B0 + 0x178) = p + 0x188 + ((i + 1) % 6) * 0x33B0;
-        *(void **)(q + 0x33B0 + 0x17C) = p + 0x188 + ((i + 5) % 6) * 0x33B0;
-        q += 0x33B0;
+        *(void **)(q + US_JP(0x33B0, 0x3390) + 0x178) = p + 0x188 + ((i + 1) % 6) * US_JP(0x33B0, 0x3390);
+        *(void **)(q + US_JP(0x33B0, 0x3390) + 0x17C) = p + 0x188 + ((i + 5) % 6) * US_JP(0x33B0, 0x3390);
+        q += US_JP(0x33B0, 0x3390);
     }
     func_81307D08(arg0);
     for (i = 15; i >= 0; i--) {
@@ -529,8 +554,8 @@ extern void func_81608550(s32, s32, s32, s32, f32);
 extern void func_8160324C(f32 alpha);
 extern void func_81603984(s32 arg0, s32 arg1);
 extern void func_8160852C(void);
-#define SCALE (*(f32 *)(arg0 + 0x137D0))
-#define OWNER (*(u8 **)(arg0 + 0x137AC) + 0x15370)
+#define SCALE (*(f32 *)(arg0 + US_JP(0x137D0, 0x13710)))
+#define OWNER (*(u8 **)(arg0 + US_JP(0x137AC, 0x136EC)) + US_JP(0x15370, 0x152B0))
 #define sx (x0 + i * 0x80)
 // Draws one page (four Pokemon) of the list at (x0, y), clipped to the list frame at (x1, y1).
 void func_81308078(u8 *arg0, s16 x0, s16 y, s16 x1, s16 y1, F14Mon *arg5) {
@@ -543,7 +568,7 @@ void func_81308078(u8 *arg0, s16 x0, s16 y, s16 x1, s16 y1, F14Mon *arg5) {
         return;
     }
     func_81605950();
-    func_8160771C(*(u16 *)((u8 *)arg5 + 0x33AA), *(u16 *)(arg0 + 0x137D8), arg0[0x137FB]);
+    func_8160771C(*(u16 *)((u8 *)arg5 + US_JP(0x33AA, 0x338A)), *(u16 *)(arg0 + US_JP(0x137D8, 0x13718)), arg0[US_JP(0x137FB, 0x1373B)]);
     col[0] = 0;
     col[1] = 0;
     col[2] = 0;
@@ -551,7 +576,7 @@ void func_81308078(u8 *arg0, s16 x0, s16 y, s16 x1, s16 y1, F14Mon *arg5) {
     for (i = 0; i < 4; i++) {
         if (sx > x1 + 0x224 || sx + 0x80 < x1) continue;
         if (arg5[i].species == 0) continue;
-        if (func_81304678(OWNER, (u8 *)arg5 + i * 0xCE8) || !func_8130456C(OWNER, &arg5[i])) {
+        if (func_81304678(OWNER, (u8 *)arg5 + i * US_JP(0xCE8, 0xCE0)) || !func_8130456C(OWNER, &arg5[i])) {
             col[3] = 0x32;
         } else {
             col[3] = 0x64;
@@ -573,7 +598,7 @@ void func_81308078(u8 *arg0, s16 x0, s16 y, s16 x1, s16 y1, F14Mon *arg5) {
     for (i = 0; i < 4; i++) {
         if (sx <= x1 + 0x224 && sx + 0x80 >= x1) {
             if (arg5[i].species != 0) {
-                if (func_81304678(OWNER, (u8 *)arg5 + i * 0xCE8)) {
+                if (func_81304678(OWNER, (u8 *)arg5 + i * US_JP(0xCE8, 0xCE0))) {
                     // FAKE: empty then-branch (retail branch layout)
                 } else {
                     if (func_8130456C(OWNER, &arg5[i])) {
@@ -649,14 +674,14 @@ void func_8130881C(u8 *arg0, void *arg1) {
     func_813074E4(arg0, arg1, pos[0], pos[1]);
     func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
     func_816048E0(pos[0], pos[1], 0x224, 0x9F, 0.0f);
-    r = D_8160BD00((f32)*(s16 *)(arg0 + 0x137D4) / (f32)*(s16 *)(arg0 + 0x137D6));
-    if (*(s16 *)(arg0 + 0x137D6) < 0) {
+    r = D_8160BD00((f32)*(s16 *)(arg0 + US_JP(0x137D4, 0x13714)) / (f32)*(s16 *)(arg0 + US_JP(0x137D6, 0x13716)));
+    if (*(s16 *)(arg0 + US_JP(0x137D6, 0x13716)) < 0) {
         r = -r;
     }
-    sx = arg0[0x137F5];
+    sx = arg0[US_JP(0x137F5, 0x13735)];
     switch (sx) {
     case 7:
-        sx = (*(s16 *)(arg0 + 0x137D6) > 0) ? 0x1FB : -0x1FB;
+        sx = (*(s16 *)(arg0 + US_JP(0x137D6, 0x13716)) > 0) ? 0x1FB : -0x1FB;
         func_80006F70(&D_800D0510, (s16)x, (s16)y, 0x1F5, 0x86);
         gfx = D_800D0510++;
         gfx->words.w0 = 0xDE000000; gfx->words.w1 = (u32)D_80094D90;
@@ -667,16 +692,16 @@ void func_8130881C(u8 *arg0, void *arg1) {
         if (D_800D0510 + 1) {} // FAKE
         if ((s16)y) {} // FAKE
         t1 = sx - (0 - (s16)(s32)((f32)x - 501.0f * r));
-        for (i = 0, s1 = y, s2 = *(u8 **)(arg0 + 0x137A8); i < 0x8D; i += 0x2F) {
+        for (i = 0, s1 = y, s2 = *(u8 **)(arg0 + US_JP(0x137A8, 0x136E8)); i < 0x8D; i += 0x2F) {
             func_81308078(arg0, t1, (s16)s1, pos[0], pos[1], (F14Mon *)s2);
             s1 += 0x2F;
-            s2 = *(u8 **)(s2 + 0x33A0);
+            s2 = *(u8 **)(s2 + US_JP(0x33A0, 0x3380));
         }
 
         for (i = 0, s1 = y; i != 0x8D; i += 0x2F) {
             func_81308078(arg0, (s16)(s32)((f32)x - 501.0f * r), (s16)s1, pos[0], pos[1], (F14Mon *)s2);
             s1 += 0x2F;
-            s2 = *(u8 **)(s2 + 0x33A0);
+            s2 = *(u8 **)(s2 + US_JP(0x33A0, 0x3380));
         }
         func_81607408();
         func_81307128((unk_func_81307128 *)arg0, pos[0], pos[1]);
@@ -684,19 +709,19 @@ void func_8130881C(u8 *arg0, void *arg1) {
     case 8:
 
         func_80006F70(&D_800D0510, (s16)x, (s16)y, 0x1F5, 0x86);
-        if (*(s16 *)(arg0 + 0x137D6) > 0) {
-            s2 = *(u8 **)(*(u8 **)(arg0 + 0x137A8) + 0x33A4);
+        if (*(s16 *)(arg0 + US_JP(0x137D6, 0x13716)) > 0) {
+            s2 = *(u8 **)(*(u8 **)(arg0 + US_JP(0x137A8, 0x136E8)) + US_JP(0x33A4, 0x3384));
             s1 = (s16)(s32)((f32)y - 47.0f * r);
             for (i = 0; i != 0xBC; i += 0x2F) {
                 func_81308078(arg0, (s16)x, (s16)(s1 + i), pos[0], pos[1], (F14Mon *)s2);
-                s2 = *(u8 **)(s2 + 0x33A0);
+                s2 = *(u8 **)(s2 + US_JP(0x33A0, 0x3380));
             }
         } else {
-            s2 = *(u8 **)(arg0 + 0x137A8);
+            s2 = *(u8 **)(arg0 + US_JP(0x137A8, 0x136E8));
             s1 = (s16)(s32)((f32)y - 47.0f * r);
             for (i = 0; i != 0xBCU; i += 0x2F) {
                 func_81308078(arg0, (s16)x, (s16)(s1 + i - 0x2F), pos[0], pos[1], (F14Mon *)s2);
-                s2 = *(u8 **)(s2 + 0x33A0);
+                s2 = *(u8 **)(s2 + US_JP(0x33A0, 0x3380));
             }
         }
         func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
@@ -704,23 +729,23 @@ void func_8130881C(u8 *arg0, void *arg1) {
         break;
     default:
         if ((s16)x) {} // FAKE
-        s2 = *(u8 **)(arg0 + 0x137A8);
+        s2 = *(u8 **)(arg0 + US_JP(0x137A8, 0x136E8));
         for (i = 0, s1 = y; i != 0x8DU; i += 0x2F) {
             func_81308078(arg0, (s16)x, (s16)s1, pos[0], pos[1], (F14Mon *)s2);
             s1 += 0x2F;
-            s2 = *(u8 **)(s2 + 0x33A0);
+            s2 = *(u8 **)(s2 + US_JP(0x33A0, 0x3380));
         }
         func_81307128((unk_func_81307128 *)arg0, pos[0], pos[1]);
         break;
     }
-    fx = (f32)(*(s16 *)(arg0 + 0x137B4) * 128 + x);
-    fy = (f32)(*(s16 *)(arg0 + 0x137B6) * 47 + y);
-    if (arg0[0x137F5] == 10) {
+    fx = (f32)(*(s16 *)(arg0 + US_JP(0x137B4, 0x136F4)) * 128 + x);
+    fy = (f32)(*(s16 *)(arg0 + US_JP(0x137B6, 0x136F6)) * 47 + y);
+    if (arg0[US_JP(0x137F5, 0x13735)] == 10) {
         k = (0.0f < r) ? -1.0f : 1.0f; fy += (r + k) * 47.0f;
-    } else if (arg0[0x137F5] == 9) {
+    } else if (arg0[US_JP(0x137F5, 0x13735)] == 9) {
         k = (0.0f < r) ? -1.0f : 1.0f; fx += (r + k) * 128.0f;
     }
-    switch (arg0[0x137F5]) {
+    switch (arg0[US_JP(0x137F5, 0x13735)]) {
     case 3:
     case 7:
     case 8:
@@ -741,7 +766,7 @@ void func_81308E3C(void *arg0)
 {
   struct W
   {
-    u8 pad[0x137E4];
+    u8 pad[US_JP(0x137E4, 0x13724)];
     s32 dirty;
     u8 gap[0xD];
     u8 state;
@@ -751,17 +776,17 @@ void func_81308E3C(void *arg0)
   void *record;
   s32 result;
   u8 unused[8];
-  result = func_8130F578(*((void **) (((u8 *) arg0) + 0x137AC)), &value);
+  result = func_8130F578(*((void **) (((u8 *) arg0) + US_JP(0x137AC, 0x136EC))), &value);
   status = result;
   if (result > 0)
   {
-    func_81307204(*((void **) (((u8 *) arg0) + 0x137A8)), *((s16 *) (((u8 *) arg0) + 0x137B6)));
+    func_81307204(*((void **) (((u8 *) arg0) + US_JP(0x137A8, 0x136E8))), *((s16 *) (((u8 *) arg0) + US_JP(0x137B6, 0x136F6))));
     ((struct W *) arg0)->state = 3;
   }
   if (status == 1)
   {
     ;
-    if (func_81304444(((u8 *) (*((void **) (((u8 *) arg0) + 0x137AC)))) + 0x15370, ((*((s16 *) (((u8 *) arg0) + 0x137B4))) * 0xCE8) + ((u8 *) func_81307204(*((void **) (((u8 *) arg0) + 0x137A8)), *((s16 *) (((u8 *) arg0) + 0x137B6)))), value) != 0)
+    if (func_81304444(((u8 *) (*((void **) (((u8 *) arg0) + US_JP(0x137AC, 0x136EC))))) + US_JP(0x15370, 0x152B0), ((*((s16 *) (((u8 *) arg0) + US_JP(0x137B4, 0x136F4)))) * US_JP(0xCE8, 0xCE0)) + ((u8 *) func_81307204(*((void **) (((u8 *) arg0) + US_JP(0x137A8, 0x136E8))), *((s16 *) (((u8 *) arg0) + US_JP(0x137B6, 0x136F6))))), value) != 0)
     {
       ((struct W *) arg0)->dirty = 1;
       ((struct W *) arg0)->state = 4;
@@ -790,24 +815,24 @@ void func_81308F54(void *arg0) {
     s16 rect[4];
     s16 position[4];
 
-    table = func_81307204(*(u8 **)((u8 *)arg0 + 0x137A8), *(s16 *)((u8 *)arg0 + 0x137B6));
+    table = func_81307204(*(u8 **)((u8 *)arg0 + US_JP(0x137A8, 0x136E8)), *(s16 *)((u8 *)arg0 + US_JP(0x137B6, 0x136F6)));
     if (func_8130456C(
-            *(u8 **)((u8 *)arg0 + 0x137AC) + 0x15370,
-            ((u8 (*)[3304])table)[*(s16 *)((u8 *)arg0 + 0x137B4)]) != 0) {
+            *(u8 **)((u8 *)arg0 + US_JP(0x137AC, 0x136EC)) + US_JP(0x15370, 0x152B0),
+            ((u8 (*)[US_JP(3304, 3296)])table)[*(s16 *)((u8 *)arg0 + US_JP(0x137B4, 0x136F4))]) != 0) {
         func_81306F74(arg0, offset);
-        rect[0] = *(s16 *)((u8 *)arg0 + 0x137B4) * 128 + offset[0] + 31;
-        rect[1] = *(s16 *)((u8 *)arg0 + 0x137B6) * 47 + offset[1] + 11;
+        rect[0] = *(s16 *)((u8 *)arg0 + US_JP(0x137B4, 0x136F4)) * 128 + offset[0] + 31;
+        rect[1] = *(s16 *)((u8 *)arg0 + US_JP(0x137B6, 0x136F6)) * 47 + offset[1] + 11;
         rect[2] = 117;
         rect[3] = 40;
-        func_813049AC(*(u8 **)((u8 *)arg0 + 0x137AC) + 0x15370, position);
+        func_813049AC(*(u8 **)((u8 *)arg0 + US_JP(0x137AC, 0x136EC)) + US_JP(0x15370, 0x152B0), position);
         func_81304788(
-            *(u8 **)((u8 *)arg0 + 0x137AC) + 0x15370,
-            flags, func_8160A920(*(u8 **)((u8 *)arg0 + 0x137AC) + 0x15370));
-        mode = func_81302BB0(*(u8 **)((u8 *)arg0 + 0x137AC) + 0x15370) ? 0x98 : 0x92;
+            *(u8 **)((u8 *)arg0 + US_JP(0x137AC, 0x136EC)) + US_JP(0x15370, 0x152B0),
+            flags, func_8160A920(*(u8 **)((u8 *)arg0 + US_JP(0x137AC, 0x136EC)) + US_JP(0x15370, 0x152B0)));
+        mode = func_81302BB0(*(u8 **)((u8 *)arg0 + US_JP(0x137AC, 0x136EC)) + US_JP(0x15370, 0x152B0)) ? 0x98 : 0x92;
         func_8130EB04(
-            *(u8 **)((u8 *)arg0 + 0x137AC),
-            *(u8 *)((u8 *)arg0 + 0x137F7),
-            ((u8 (*)[3304])table)[*(s16 *)((u8 *)arg0 + 0x137B4)], 0, flags, rect, position, mode);
+            *(u8 **)((u8 *)arg0 + US_JP(0x137AC, 0x136EC)),
+            *(u8 *)((u8 *)arg0 + US_JP(0x137F7, 0x13737)),
+            ((u8 (*)[US_JP(3304, 3296)])table)[*(s16 *)((u8 *)arg0 + US_JP(0x137B4, 0x136F4))], 0, flags, rect, position, mode);
         Audio_PlayCue(144);
         ((struct unk_tail *)arg0)->state = 11;
     } else {
@@ -819,9 +844,9 @@ void func_81308F54(void *arg0) {
 extern s32 func_8130437C(s32 arg0);
 // B: take back the last pick, or leave the list when the party is empty.
 void func_8130911C(void *arg0) {
-    struct S { u8 pad0[0x137AC]; s32 value; u8 gap0[0x20]; f32 fvalue; u8 gap1[0x10]; s32 flag; u8 gap2[0x8]; s32 flag2; u8 gap3[1]; u8 state; };
+    struct S { u8 pad0[US_JP(0x137AC, 0x136EC)]; s32 value; u8 gap0[0x20]; f32 fvalue; u8 gap1[0x10]; s32 flag; u8 gap2[0x8]; s32 flag2; u8 gap3[1]; u8 state; };
     struct S *s = arg0;
-    s32 result = func_8130437C(s->value + 0x15370);
+    s32 result = func_8130437C(s->value + US_JP(0x15370, 0x152B0));
     if (result == -1) {
         goto neg1;
     }
@@ -845,9 +870,9 @@ end:
 extern s32 func_813042E4(s32, void *);
 // Start: confirm the party.
 void func_813091E0(void *arg0) {
-    struct S { u8 pad0[0x137AC]; s32 value; u8 gap[0x34]; s32 flag; u8 gap1[0xD]; u8 state; };
+    struct S { u8 pad0[US_JP(0x137AC, 0x136EC)]; s32 value; u8 gap[0x34]; s32 flag; u8 gap1[0xD]; u8 state; };
     struct S *s = arg0;
-    if (func_813042E4(s->value + 0x15370, s) != 0) {
+    if (func_813042E4(s->value + US_JP(0x15370, 0x152B0), s) != 0) {
         s->flag = 1;
         s->state = 4;
         Audio_PlayCue(2);
@@ -860,7 +885,7 @@ void func_813091E0(void *arg0) {
 // R: the next deck that has rentable Pokemon. Each row remembers its scroll position in unk_01.
 void func_8130924C(void *arg0) {
     struct S {
-        u8 pad0[0x137A8];
+        u8 pad0[US_JP(0x137A8, 0x136E8)];
         void *resource;
         u8 gap0[0x28];
         s16 timer;
@@ -911,7 +936,7 @@ void func_8130924C(void *arg0) {
 
 void func_81309394(void *arg0) {
     struct S {
-        u8 pad0[0x137A8];
+        u8 pad0[US_JP(0x137A8, 0x136E8)];
         void *resource;
         u8 gap0[0x28];
         s16 timer;
@@ -957,7 +982,7 @@ void func_81309394(void *arg0) {
 extern f32 func_816092FC(void);
 // Left.
 void func_813094E0(void *arg0) {
-    struct S { u8 pad0[0x137B4]; s16 count; u8 gap0[0x1E]; s16 x; s16 y; u8 gap1[0x1D]; u8 state; };
+    struct S { u8 pad0[US_JP(0x137B4, 0x136F4)]; s16 count; u8 gap0[0x1E]; s16 x; s16 y; u8 gap1[0x1D]; u8 state; };
     struct S *s = arg0;
     s16 temp_v0;
 
@@ -973,7 +998,7 @@ void func_813094E0(void *arg0) {
 
 // Right.
 void func_81309550(void *arg0) {
-    struct S { u8 pad0[0x137B4]; s16 count; u8 gap0[0x1E]; s16 x; s16 y; u8 gap1[0x1D]; u8 state; };
+    struct S { u8 pad0[US_JP(0x137B4, 0x136F4)]; s16 count; u8 gap0[0x1E]; s16 x; s16 y; u8 gap1[0x1D]; u8 state; };
     struct S *s = arg0;
     s16 temp_v0;
 
@@ -997,23 +1022,23 @@ void func_81309550(void *arg0) {
 
 void func_813095C4(void *arg0, u16 arg1, s32 arg2) {
     typedef struct {
-        u8 pad0[0x137A8];
+        u8 pad0[US_JP(0x137A8, 0x136E8)];
         u8 *data;
-        u8 pad1[0x137D4 - 0x137AC];
+        u8 pad1[US_JP(0x137D4, 0x13714) - US_JP(0x137AC, 0x136EC)];
         s16 value;
         s16 flag;
-        u8 pad2[0x137F5 - 0x137D8];
+        u8 pad2[US_JP(0x137F5, 0x13735) - US_JP(0x137D8, 0x13718)];
         u8 mode;
-        u8 pad3[0x137F9 - 0x137F6];
+        u8 pad3[US_JP(0x137F9, 0x13739) - US_JP(0x137F6, 0x13736)];
         u8 count;
     } State;
     State *s = arg0;
 
     if (s->count > 0) {
-        if (func_8130785C(arg0, *(void **)(s->data + 0x33A4), s->count - 1)) {
+        if (func_8130785C(arg0, *(void **)(s->data + US_JP(0x33A4, 0x3384)), s->count - 1)) {
             Audio_PlayCue(1);
             s->count--;
-            s->data = *(void **)(s->data + 0x33A4);
+            s->data = *(void **)(s->data + US_JP(0x33A4, 0x3384));
             if (arg2 != 0) {
                 s->value += arg1;
             } else {
@@ -1027,7 +1052,7 @@ void func_813095C4(void *arg0, u16 arg1, s32 arg2) {
 
 // Up: the cursor, or the pages once it is at the top.
 void func_813096B4(void *arg0) {
-    struct S { u8 pad0[0x137B6]; s16 count; u8 gap0[0x1C]; s16 x; s16 y; u8 gap1[0x1D]; u8 state; };
+    struct S { u8 pad0[US_JP(0x137B6, 0x136F6)]; s16 count; u8 gap0[0x1C]; s16 x; s16 y; u8 gap1[0x1D]; u8 state; };
     struct S *s = arg0;
     s16 temp_v0;
 
@@ -1049,7 +1074,7 @@ void func_813096B4(void *arg0) {
 // Scrolls the pages down one.
 void func_81309740(void *arg0, s32 arg1, s32 arg2) {
     typedef struct {
-        u8 pad[0x137A8];
+        u8 pad[US_JP(0x137A8, 0x136E8)];
         void *value;
         u8 gap0[0x28];
         s16 timer;
@@ -1063,7 +1088,7 @@ void func_81309740(void *arg0, s32 arg1, s32 arg2) {
     if (func_8130785C(((u8 *)arg0), func_81307204(state->value, 3), (s32)(state->count + 3)) != 0) {
         Audio_PlayCue(1);
         state->count++;
-        state->value = *(void **)((u8 *)state->value + 0x33A0);
+        state->value = *(void **)((u8 *)state->value + US_JP(0x33A0, 0x3380));
         state->timer = (arg2 != 0) ? (state->timer - (u16)arg1) : 0;
         state->delay = (u16)arg1;
         state->flag = 8;
@@ -1074,7 +1099,7 @@ void func_81309740(void *arg0, s32 arg1, s32 arg2) {
 // Down: the cursor, or the pages once it is at the bottom.
 void func_81309820(void *arg0) {
     struct unk_func_81309820 {
-        u8 unk_00000[79798];
+        u8 unk_00000[US_JP(79798, 79606)];
         s16 unk_137B6;
         u8 unk_137B8[28];
         s16 unk_137D4;
@@ -1098,7 +1123,7 @@ void func_81309820(void *arg0) {
 
 // C-right: cycles the sort order and goes back to the top.
 void func_813098B0(void *arg0) {
-    struct S { u8 pad0[0x137B4]; s16 count; s16 count2; u8 gap[0x41]; u8 value; };
+    struct S { u8 pad0[US_JP(0x137B4, 0x136F4)]; s16 count; s16 count2; u8 gap[0x41]; u8 value; };
     struct S *s = arg0;
 
     D_8009F860 += 1;
@@ -1115,7 +1140,7 @@ void func_813098B0(void *arg0) {
 
 // State 3: input.
 void func_81309928(struct State *arg0) {
-    struct State { u8 pad[0x137D0]; f32 value; u8 gap[0x10]; s32 dirty; u8 gap2[0xF]; u8 idx; };
+    struct State { u8 pad[US_JP(0x137D0, 0x13710)]; f32 value; u8 gap[0x10]; s32 dirty; u8 gap2[0xF]; u8 idx; };
     u8 *record;
     u16 a1;
     s32 v1;
@@ -1139,7 +1164,7 @@ void func_81309928(struct State *arg0) {
 }
 
 void func_81309ACC(u8 *arg0) {
-    *(f32 *)(arg0 + 0x137D0) = 0.0f;
+    *(f32 *)(arg0 + US_JP(0x137D0, 0x13710)) = 0.0f;
 }
 
 extern f32 func_816092FC(void);
@@ -1147,7 +1172,7 @@ extern f32 func_816092FC(void);
 // States 7-10: run the slide; when it ends, keep going if the button is still held.
 void func_81309AE0(void *arg0) {
     struct State {
-        u8 pad0[0x137D4];
+        u8 pad0[US_JP(0x137D4, 0x13714)];
         s16 current;
         s16 target;
         u8 padD8[0xC];
@@ -1206,12 +1231,12 @@ void func_81309D00(u32 arg0)
 {
     int new_var;
     u8 *p = (u8 *)((u32)arg0);
-    u8 v = p[0x137FA];
+    u8 v = p[US_JP(0x137FA, 0x1373A)];
 
     if (v)
     {
-        p[0x137F5] = v;
-        new_var = 0x137FA;
+        p[US_JP(0x137F5, 0x13735)] = v;
+        new_var = US_JP(0x137FA, 0x1373A);
         if (0) { }
         p[new_var] = 0;
     }
@@ -1220,9 +1245,9 @@ void func_81309D00(u32 arg0)
 extern f32 func_816092FC(void);
 // State 5: open.
 void func_81309D34(void *arg0) {
-    struct S { u8 pad[0x137D0]; f32 value; };
-    struct T { u8 pad[0x137F5]; u8 state; };
-    struct U { u8 pad[0x137E4]; s32 flag; };
+    struct S { u8 pad[US_JP(0x137D0, 0x13710)]; f32 value; };
+    struct T { u8 pad[US_JP(0x137F5, 0x13735)]; u8 state; };
+    struct U { u8 pad[US_JP(0x137E4, 0x13724)]; s32 flag; };
     struct S *s = (struct S *)arg0;
     s->value += func_816092FC();
     if (s->value <= 0.0f) s->value = 0.0f;
@@ -1233,7 +1258,7 @@ void func_81309D34(void *arg0) {
 extern f32 func_816092FC(void);
 // State 6: close.
 void func_81309DD8(void *arg0) {
-    struct S { u8 pad0[0x137D0]; f32 value; u8 gap0[0x10]; s32 status; u8 gap1[0xD]; u8 state; };
+    struct S { u8 pad0[US_JP(0x137D0, 0x13710)]; f32 value; u8 gap0[0x10]; s32 status; u8 gap1[0xD]; u8 state; };
     struct S *s = arg0;
     f32 temp_fv1;
 
@@ -1261,7 +1286,7 @@ f32 func_81309E80(f32 arg0) {
 extern f32 func_816092FC(void);
 // Eases the deck arrows out (x: left, y: right) after a deck change and back in.
 void func_81309EB0(void *arg0) {
-    struct S { u8 pad[0x137C0]; f32 x; u8 pad4[4]; f32 y; u8 pad10[0x10]; s32 fy; s32 fx; };
+    struct S { u8 pad[US_JP(0x137C0, 0x13700)]; f32 x; u8 pad4[4]; f32 y; u8 pad10[0x10]; s32 fy; s32 fx; };
     struct S *s = arg0;
     f32 dummy, tx, ty, step;
     tx = s->fx ? D_81311F90 : 0.0f;
@@ -1303,8 +1328,8 @@ void func_8130A044(void *arg0, void *arg1) {
 
     dirty = 0;
     prev = D_8009F860;
-    mode = ST(u8, 0x137F5);
-    switch (ST(u8, 0x137F5)) {
+    mode = ST(u8, US_JP(0x137F5, 0x13735));
+    switch (ST(u8, US_JP(0x137F5, 0x13735))) {
         case 1:
         case 2:
             func_81309ACC(arg0);
@@ -1336,7 +1361,7 @@ void func_8130A044(void *arg0, void *arg1) {
             break;
     }
     func_81309EB0(arg0);
-    if (dirty == 0 && ST(s32, 0x137E4) != 0) {
+    if (dirty == 0 && ST(s32, US_JP(0x137E4, 0x13724)) != 0) {
         dirty = 1;
         ((F8130A044_State *)arg0)->unk_137E4 = 0;
     }
@@ -1344,14 +1369,147 @@ void func_8130A044(void *arg0, void *arg1) {
     x = pos[0];
     y = pos[1];
     if (func_81307228(arg0) != 0) {
-        func_81600A34(arg1, (void *)0x54455854, ST(u8, 0x137F5) == 7 || prev != D_8009F860 || mode != ST(u8, 0x137F5), x - 0x2F, y - 0x37, 0x280, 0x10);
+        func_81600A34(arg1, (void *)0x54455854, ST(u8, US_JP(0x137F5, 0x13735)) == 7 || prev != D_8009F860 || mode != ST(u8, US_JP(0x137F5, 0x13735)), x - 0x2F, y - 0x37, 0x280, 0x10);
     }
-    func_81600A34(arg1, (void *)0x424F5853, 0, ((ST(s32, 0x137E8) != 0) ? 0x30 : 0x57) + x, func_81306F20(arg0) + y - 0x20, (ST(s32, 0x137E8) != 0) ? 0x1C4 : 0x178, 0x17);
-    func_81600A34(arg1, (void *)0x4C5F4254, 0, (s32)((f32)(((ST(s32, 0x137E8) != 0) ? 7 : 0x2E) + x) - ST(f32, 0x137C0)), func_81306F20(arg0) + y - 0x23, 0x20, 0x18);
-    func_81600A34(arg1, (void *)0x525F4254, 0, (s32)(ST(f32, 0x137C8) + (f32)(((ST(s32, 0x137E8) != 0) ? 0x1F9 : 0x1D4) + x)), func_81306F20(arg0) + y - 0x23, 0x20, 0x18);
-    ((F8130A044_State *)arg0)->unk_137BC = ST(f32, 0x137BC) + ((f32)ST(u8, 0x137F4) - ST(f32, 0x137BC)) * 0.4f;
-    func_81606E84(rect, ((ST(s32, 0x137E8) != 0) ? 0x30 : 0x57) + x, func_81306F20(arg0) + y - 0x20, ST(f32, 0x137BC), ST(s32, 0x137E8));
+    func_81600A34(arg1, (void *)0x424F5853, 0, ((ST(s32, US_JP(0x137E8, 0x13728)) != 0) ? 0x30 : 0x57) + x, func_81306F20(arg0) + y - 0x20, (ST(s32, US_JP(0x137E8, 0x13728)) != 0) ? 0x1C4 : 0x178, 0x17);
+    func_81600A34(arg1, (void *)0x4C5F4254, 0, (s32)((f32)(((ST(s32, US_JP(0x137E8, 0x13728)) != 0) ? 7 : 0x2E) + x) - ST(f32, US_JP(0x137C0, 0x13700))), func_81306F20(arg0) + y - 0x23, 0x20, 0x18);
+    func_81600A34(arg1, (void *)0x525F4254, 0, (s32)(ST(f32, US_JP(0x137C8, 0x13708)) + (f32)(((ST(s32, US_JP(0x137E8, 0x13728)) != 0) ? 0x1F9 : 0x1D4) + x)), func_81306F20(arg0) + y - 0x23, 0x20, 0x18);
+    ((F8130A044_State *)arg0)->unk_137BC = ST(f32, US_JP(0x137BC, 0x136FC)) + ((f32)ST(u8, US_JP(0x137F4, 0x13734)) - ST(f32, US_JP(0x137BC, 0x136FC))) * 0.4f;
+    func_81606E84(rect, ((ST(s32, US_JP(0x137E8, 0x13728)) != 0) ? 0x30 : 0x57) + x, func_81306F20(arg0) + y - 0x20, ST(f32, US_JP(0x137BC, 0x136FC)), ST(s32, US_JP(0x137E8, 0x13728)));
     func_81600A34(arg1, (void *)0x494E4449, 0, rect[0], rect[1], rect[2], rect[3]);
     func_81600A34(arg1, arg0, dirty, x, y, 0x224, 0x9F);
 }
 #undef ST
+
+// Opens the rental list from the rectangle arg3.
+s32 func_8130A460(void *arg0, s32 arg1, s32 arg2, void *arg3) {
+    struct Copy { u8 bytes[8]; };
+    struct State {
+        u8 pad0[US_JP(0x137B8, 0x136F8)];
+        f32 b8;
+        f32 bc;
+        f32 c0;
+        f32 c4;
+        f32 c8;
+        f32 cc;
+        f32 d0;
+        u8 padD4[8];
+        s32 dc;
+        s32 e0;
+        u8 padE4[8];
+        s32 ec;
+        s32 f0;
+        u8 f4;
+        u8 f5;
+    };
+
+    ((struct State *)arg0)->f5 = 5;
+    ((struct State *)arg0)->d0 = 0.0f;
+    ((struct State *)arg0)->b8 = 0.0f;
+    ((struct State *)arg0)->bc = (f32)(u32)((struct State *)arg0)->f4;
+    ((struct State *)arg0)->c0 = 0.0f;
+    ((struct State *)arg0)->c8 = 0.0f;
+    ((struct State *)arg0)->c4 = 0.0f;
+    ((struct State *)arg0)->cc = 0.0f;
+    ((struct State *)arg0)->dc = 0;
+    ((struct State *)arg0)->e0 = 0;
+    *(struct Copy *)arg0 = *(struct Copy *)arg3;
+    ((struct State *)arg0)->ec = arg1;
+    ((struct State *)arg0)->f0 = arg2;
+    func_81307C94(arg0);
+    func_8130707C(arg0, 1);
+    return 1;
+}
+
+// Closes the rental list (from state 4).
+s32 func_8130A570(void *arg0, s32 arg1) {
+    struct S { u8 pad0[US_JP(0x137F0, 0x13730)]; s32 value; u8 gap0; u8 state; u8 gap1[4]; u8 mode; };
+    struct S *s = arg0;
+
+    if (s->state != 4) {
+        return 0;
+    }
+    s->value = arg1;
+    s->mode = 6;
+    func_8130707C(arg0, 0);
+    return 1;
+}
+
+void func_8130A5D0(u8 *arg0) {
+    *(s32 *)(arg0 + US_JP(0x137E4, 0x13724)) = 1;
+}
+
+extern s32 func_8130456C(void *, void *);
+void func_8130A5E4(arg0)
+void *arg0;
+{
+    struct S { u8 pad[US_JP(0x137A8, 0x136E8)]; void *list; s32 base; u8 gap[4]; s16 index; s16 row; };
+    struct S *s;
+    s32 count;
+    for (count = 0; count != 12; count++) {
+        void *item = func_81307204(((struct S *)arg0)->list, ((struct S *)arg0)->row);
+        if (func_8130456C((u8 *)((struct S *)arg0)->base + US_JP(0x15370, 0x152B0), (u8 *)item + ((struct S *)arg0)->index * US_JP(0xCE8, 0xCE0)) != 0) break;
+        ((struct S *)arg0)->index += 1;
+        if (((struct S *)arg0)->index == 4) { ((struct S *)arg0)->index = 0; ((struct S *)arg0)->row = (((struct S *)arg0)->row + 1) % 3; }
+    }
+}
+
+// Back to input after a pick (from state 4).
+s32 func_8130A708(u8 *arg0) {
+  u8 *new_var;
+  int new_var2;
+  u8 *state = arg0 + US_JP(0x137F5, 0x13735);
+  int new_var3;
+  new_var3 = US_JP(0x137FA, 0x1373A);
+  new_var = state;
+  if ((*new_var) == 4) {
+    func_8130A5E4();
+    arg0[new_var3] = 3;
+    new_var2 = 1;
+    return new_var2;
+  }
+  return 0;
+}
+
+s32 func_8130A760(const u8 *arg0) {
+    return ((arg0[US_JP(0x137F5, 0x13735)] ^ 2) == 0);
+}
+
+/* mkdraft:func_8130A778 begin */
+
+
+// Sorts sort order arg1 of a row by callback(species): a bubble sort that permutes items[arg1].
+void func_8130A778(u8 *arg0, s32 arg1, u8 (*callback)(u8)) {
+    u8 buffer[0x100];
+    s32 i;
+    s32 j;
+    u8 value;
+    u8 tmp;
+
+    for (i = 0; i < arg0[0]; i++) {
+        buffer[i] = callback(((u8 **) (arg0 + 4))[0][i]);
+    }
+    for (i = 0; i < arg0[0]; i++) {
+        for (j = arg0[0] - 1; j > 0; j--) {
+            if (buffer[j] < buffer[j - 1]) {
+                tmp = buffer[j];
+                value = ((u8 **) (arg0 + 4))[arg1][j];
+                buffer[j] = buffer[j - 1];
+                ((u8 **) (arg0 + 4))[arg1][j] = ((u8 **) (arg0 + 4))[arg1][j - 1];
+                buffer[j - 1] = tmp;
+                ((u8 **) (arg0 + 4))[arg1][j - 1] = value;
+            }
+        }
+    }
+}
+/* mkdraft:func_8130A778 end */
+
+u8 func_8130A880(u8 arg0) {
+    return arg0;
+}
+
+void func_8130A88C(u8 *arg0) {
+    func_8130A778(arg0, 2, func_8130A880);
+    func_8130A778(arg0, 3, Pokemon_GetJohtoDexNumber);
+    func_8130A778(arg0, 4, Species_GetNameRank);
+}
