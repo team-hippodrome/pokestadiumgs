@@ -436,8 +436,8 @@ extern void StageFade_StartFromTransparent(u8);
 /* Starts the battle exit fade-out over arg0 frames and enters battle phase 7. */
 void Battle_StartExitFadeOut(u8 arg0) {
     StageFade_StartFromTransparent(arg0);
-    func_84147228(0x1D, 0U, 0, 0xA, (s32)arg0);
-    func_84147228(0x1D, 0U, 0, 4, 4);
+    func_84147228(US_JP(0x1D, 0x1C), 0U, 0, 0xA, (s32)arg0);
+    func_84147228(US_JP(0x1D, 0x1C), 0U, 0, 4, 4);
     sBattlePhase = 7;
 }
 
@@ -1012,8 +1012,8 @@ void BattleSnapshot_AdvanceSideChanges(void) {
                 func_84147228(14, i, 0, 3, 0);
                 func_84147228(15, i, 0, 8, effects->activeTrainer);
                 func_84147228(15, i, 0, 3, 0);
-                func_84147228(28, i, 0, 8, effects->activeTrainer);
-                func_84147228(28, i, 0, 3, 0);
+                func_84147228(US_JP(28, 27), i, 0, 8, effects->activeTrainer);
+                func_84147228(US_JP(28, 27), i, 0, 3, 0);
             }
             break;
         case 5:
@@ -2621,8 +2621,8 @@ void Battle_UpdatePhase(void) {
             Battle_StartEndSequence(sBattleContext->winnerSide, 104);
         } else {
             if (sSideSelectionStates[0].menuPhase == 12 && sSideSelectionStates[1].menuPhase == 12) {
-                func_84147228(29, 0, 0, 10, 120);
-                func_84147228(29, 0, 0, 4, 4);
+                func_84147228(US_JP(29, 28), 0, 0, 10, 120);
+                func_84147228(US_JP(29, 28), 0, 0, 4, 4);
             }
             sBattlePhase = 5;
         }
@@ -2981,8 +2981,8 @@ void Battle_InitializeSideDisplayStates(void) {
         func_84147228(14, side, 0, 3, 0);
         func_84147228(15, side, 0, 8, state[9]);
         func_84147228(15, side, 0, 3, 0);
-        func_84147228(28, side, 0, 8, state[9]);
-        func_84147228(28, side, 0, 3, 0);
+        func_84147228(US_JP(28, 27), side, 0, 8, state[9]);
+        func_84147228(US_JP(28, 27), side, 0, 3, 0);
     }
 }
 #include "color_adjustment.h"
@@ -3012,10 +3012,10 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
     u8 i;
     u8 j;
     struct BattleName {
-        u8 bytes[8];
+        u8 bytes[US_JP(8, 9)];
     };
     struct PartyRow {
-        u8 bytes[88];
+        u8 bytes[US_JP(88, 84)];
     };
     struct Team {
         u8 header[24];
