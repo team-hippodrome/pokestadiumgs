@@ -55,12 +55,12 @@ void func_841203B4(f32 *arg0, f32 arg1, f32 arg2) {
     }
 }
 
-void BattleAnim_Vec3fSetPolarXZ(void *arg0, f32 arg1, s16 arg2) {
+void BattleAnim_Vec3fSetPolarXZ(Vec3f *arg0, f32 arg1, s16 arg2) {
     s32 index;
 
     index = ((u16) arg2) >> 4;
-    (*(f32 *)((u8 *)(arg0) + (0))) = D_80088E50[index] * arg1;
-    (*(f32 *)((u8 *)(arg0) + (8))) = D_80087E50[index] * arg1;
+    arg0->x = D_80088E50[index] * arg1;
+    arg0->z = D_80087E50[index] * arg1;
 }
 
 void BattleAnim_InitSwayOffset(ActivePokemon *arg0, f32 arg1, s16 arg2) {
@@ -594,7 +594,7 @@ void func_84121DE8(ActivePokemon *arg0) {
     Vec3f sp5C;
     f32 sp4C[4];
 
-    *(Vec3f *)&sp5C = *(Vec3f *)D_84183CC0;
+    sp5C = D_84183CC0;
     *(BA_Vec4_L *)sp4C = *(BA_Vec4_L *)D_84183CCC;
     for (i = 0; i < 2; i++) {
         arg0->afterimages[i].displayObject.materialAlpha = Math_StepToS32(arg0->afterimages[i].displayObject.materialAlpha, 0x80, 0xF, 0xF);
@@ -650,7 +650,7 @@ void func_84122448(ActivePokemon *arg0) {
     s16 angle;
     s16 fangle;
 
-    *(Vec3f *)&sp64 = *(Vec3f *)D_84183CE4;
+    sp64 = D_84183CE4;
     *(BA_Vec4 *)sp54 = *(BA_Vec4 *)D_84183CF0;
     for (i = 0; i < 2; i++) {
         arg0->afterimages[i].displayObject.materialAlpha = Math_StepToS32(arg0->afterimages[i].displayObject.materialAlpha, 0x80, 0xF, 0xF);
@@ -1042,12 +1042,10 @@ void func_841239E0(ActivePokemon *arg0) {}
 void func_841239E8(ActivePokemon *arg0)
 {
   f32 sp1C;
-  int new_var;
   sp1C = (1.0f - func_8415BCD8()) * D_84189D2C;
   func_841203B4(&arg0->displayObject.unk_030.x, 1.0f - sp1C, 0.5f);
   func_841203B4(&arg0->displayObject.unk_030.y, 1.0f + sp1C, 0.5f);
-  new_var = 0x38;
-  func_841203B4((f32 *) (((u8 *) arg0) + new_var), 1.f - sp1C, 0.5f);
+  func_841203B4(&arg0->displayObject.unk_030.z, 1.f - sp1C, 0.5f);
 }
 
 void func_84123A90(ActivePokemon *arg0) {

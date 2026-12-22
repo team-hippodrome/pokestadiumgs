@@ -2225,7 +2225,7 @@ void func_8411F558(S1_unk_D_86002F34_00C *arg0, s32 arg1);
 void func_8411F5F4(S1_unk_D_86002F34_00C *arg0, S1_unk_D_86002F34_00C *arg1);
 ActivePokemon *func_8411F750(s32 arg0);
 s32 BattleAnim_StepToS16(s16* arg0, s16 arg1, s16 arg2);
-void BattleAnim_Vec3fSetPolarXZ(void *arg0, f32 arg1, s16 arg2);
+void BattleAnim_Vec3fSetPolarXZ(Vec3f *arg0, f32 arg1, s16 arg2);
 void BattleAnim_InitSwayOffset(ActivePokemon *arg0, f32 arg1, s16 arg2);
 void func_841204BC(ActivePokemon *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
 void func_8412060C(ActivePokemon *arg0);
