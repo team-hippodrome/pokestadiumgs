@@ -117,11 +117,11 @@ void func_84124798(u8 arg0) {
         BattleDialogue_ArmEvent(arg0, 4);
         BattleDialogue_ArmEvent(other, 3);
         if (BattleSnapshot_TryQueueCurrentDialogue(other, -1, 60, 3, 0) == 0) {
-            func_8004C54C(26, (s32)((u8 *) sBattleActivePartyMons[arg0] + 0x34));
-            func_8004C54C(28, (s32)((u8 *) sBattleActivePartyMons[other] + 0x34));
+            func_8004C54C(26, sBattleActivePartyMons[arg0]->nickname);
+            func_8004C54C(28, sBattleActivePartyMons[other]->nickname);
             BattleSnapshot_TryQueueCurrentDialogue(arg0, -1, 60, 4, 0);
-            func_8004C54C(26, (s32)((u8 *) sBattleActivePartyMons[other] + 0x34));
-            func_8004C54C(28, (s32)((u8 *) sBattleActivePartyMons[arg0] + 0x34));
+            func_8004C54C(26, sBattleActivePartyMons[other]->nickname);
+            func_8004C54C(28, sBattleActivePartyMons[arg0]->nickname);
         }
         break;
     case 2:
@@ -264,10 +264,10 @@ void func_84124E44(u8 arg0) {
     u8 other;
 
     func_8004C54C(0x19, Species_GetName(sBattleActiveMons[arg0]->species));
-    func_8004C54C(0x1A, (s32)((u8 *) sBattleActivePartyMons[arg0] + 0x34));
+    func_8004C54C(0x1A, sBattleActivePartyMons[arg0]->nickname);
     other = 1 - arg0;
     func_8004C54C(0x1B, Species_GetName(sBattleActiveMons[other]->species));
-    func_8004C54C(0x1C, (s32)((u8 *) sBattleActivePartyMons[other] + 0x34));
+    func_8004C54C(0x1C, sBattleActivePartyMons[other]->nickname);
 }
 
 s32 func_84124EFC(u8 arg0, u8 *arg1) {
@@ -1735,8 +1735,8 @@ void func_84128B4C(void) {
     if (sBattleActivePartyMons[D_841951BD]->hp <= 0) {
         if (sBattleActiveMons[D_841951BD]->unk_11 & 0x40) {
             if (sBattleActivePartyMons[D_841951BC]->hp > 0) {
-                func_8004C54C(0x1A, (u8 *) sBattleActivePartyMons[D_841951BC] + 0x34);
-                func_8004C54C(0x1C, (u8 *) sBattleActivePartyMons[D_841951BD] + 0x34);
+                func_8004C54C(0x1A, sBattleActivePartyMons[D_841951BC]->nickname);
+                func_8004C54C(0x1C, sBattleActivePartyMons[D_841951BD]->nickname);
                 BattleSnapshot_SetCurrentSideChange(D_841951BC, -1, -(s32)sBattleActivePartyMons[D_841951BC]->hp, 2);
                 BattleSnapshot_SetCurrentTextMeta(D_841951BD, -1);
                 BattleSnapshot_AppendCurrentText(0x83);
@@ -2265,7 +2265,7 @@ void BattleAnim_Table_84185F10_004(void) {
             func_84136CA8();
             func_84133984(D_841951BD, value);
             BattleSnapshot_SetCurrentTextMeta(D_841951BD, -1);
-            func_8004C54C(0x1C, (u8 *) sBattleActivePartyMons[D_841951BD] + 0x34);
+            func_8004C54C(0x1C, sBattleActivePartyMons[D_841951BD]->nickname);
             BattleSnapshot_AppendCurrentText(0x45);
             if (sBattleActivePartyMons[D_841951BD]->statusCondition & 7)
                 BattleSnapshot_InitCurrentHeader(D_841951BD, 0x2F);
@@ -2593,10 +2593,10 @@ void func_8412B1D4(void) {
     M2C_FIELD(sBattleActiveMons[D_841951BC], u16 *, 0x2C) = (u16) M2C_FIELD(sBattleActiveMons[D_841951BD], u16 *, 0x2C);
     M2C_FIELD(sBattleActiveMons[D_841951BC], u16 *, 0x2E) = (u16) M2C_FIELD(sBattleActiveMons[D_841951BD], u16 *, 0x2E);
     M2C_FIELD(sBattleActiveMons[D_841951BC], u8 *, 0x2A) = (u8) M2C_FIELD(sBattleActiveMons[D_841951BD], u8 *, 0x2A);
-    _bcopy((u8 *) sBattleActiveMons[D_841951BD] + 5, (u8 *) sBattleActiveMons[D_841951BC] + 5, 4);
-    _bcopy((u8 *) sBattleActiveMons[D_841951BD] + 1, (u8 *) sBattleActiveMons[D_841951BC] + 1, 2);
-    _bcopy((u8 *) sBattleActiveMons[D_841951BD] + 0x32, (u8 *) sBattleActiveMons[D_841951BC] + 0x32, 0xA);
-    _bcopy((u8 *) sBattleActiveMons[D_841951BD] + 0x3C, (u8 *) sBattleActiveMons[D_841951BC] + 0x3C, 0xA);
+    _bcopy(sBattleActiveMons[D_841951BD]->moves, sBattleActiveMons[D_841951BC]->moves, 4);
+    _bcopy(&sBattleActiveMons[D_841951BD]->type1, &sBattleActiveMons[D_841951BC]->type1, 2);
+    _bcopy(&sBattleActiveMons[D_841951BD]->unmodifiedAttack, &sBattleActiveMons[D_841951BC]->unmodifiedAttack, 0xA);
+    _bcopy(&sBattleActiveMons[D_841951BD]->modifiedAttack, &sBattleActiveMons[D_841951BC]->modifiedAttack, 0xA);
     _bcopy((u8 *) sBattleActiveMons[D_841951BD] + 0x1E, (u8 *) sBattleActiveMons[D_841951BC] + 0x1E, 7);
     Model_ComputeNicknameColorForSpecies((u8 *) sBattleActiveMons[D_841951BC] + 0x50, sBattleActivePartyMons[D_841951BC], sBattleActiveMons[D_841951BD]->species);
     var_a1 = 0;
@@ -3539,9 +3539,9 @@ void BattleCommand_075(void) {
         if (D_841951D8 == 0) {
             BattleSnapshot_SetCurrentTextMeta(D_841951BC, -1);
             func_84126FA0((u8)(D_841951D9 & 0xF));
-            func_8004C54C(28, (s32)((u8 *) sBattleActivePartyMons[D_841951BC] + 52));
+            func_8004C54C(28, sBattleActivePartyMons[D_841951BC]->nickname);
             BattleSnapshot_AppendCurrentText(141);
-            func_8004C54C(28, (s32)((u8 *) sBattleActivePartyMons[D_841951BD] + 52));
+            func_8004C54C(28, sBattleActivePartyMons[D_841951BD]->nickname);
             changed = 1;
         }
         D_841951D2 = 0;
@@ -3869,10 +3869,10 @@ void BattleEffect_ApplyPresent(void) {
             BattleSnapshot_AppendCurrentText(154);
         } else {
             BattleSnapshot_SetCurrentSideChange(D_841951BD, -1, (s16)func_84126850(D_841951BD, (u16)func_841267B4(D_841951BD, 2)), 1);
-            func_8004C54C(26, (s32)((u8 *) sBattleActivePartyMons[D_841951BD] + 52));
+            func_8004C54C(26, sBattleActivePartyMons[D_841951BD]->nickname);
             BattleSnapshot_SetCurrentTextMeta(D_841951BD, -1);
             BattleSnapshot_AppendCurrentText(80);
-            func_8004C54C(26, (s32)((u8 *) sBattleActivePartyMons[D_841951BC] + 52));
+            func_8004C54C(26, sBattleActivePartyMons[D_841951BC]->nickname);
         }
         BattleSnapshot_SetCurrentHitTier(5);
         func_84124604(D_841951BD, D_841951BF);
@@ -4303,9 +4303,9 @@ void func_841300D0(void) {
     D_841951BC = 1 - D_841951BC;
     D_841951BD = 1 - D_841951BD;
     func_8004C54C(0x19, Species_GetName(sBattleActiveMons[D_841951BC]->species));
-    func_8004C54C(0x1A, (s32)((u8 *) sBattleActivePartyMons[D_841951BC] + 0x34));
+    func_8004C54C(0x1A, sBattleActivePartyMons[D_841951BC]->nickname);
     func_8004C54C(0x1B, Species_GetName(sBattleActiveMons[D_841951BD]->species));
-    func_8004C54C(0x1C, (s32)((u8 *) sBattleActivePartyMons[D_841951BD] + 0x34));
+    func_8004C54C(0x1C, sBattleActivePartyMons[D_841951BD]->nickname);
 }
 
 void BattleAnim_Table_84186004_052(void) {
@@ -4925,10 +4925,10 @@ void func_84131760(void) {
             D_841951D3 = 0;
             BattleStats_ApplyGuardedStageChange(t, 0, 2, 0);
             BattleSnapshot_SetCurrentTextMeta(t, -1);
-            func_8004C54C(26, (u8 *) sBattleActivePartyMons[i] + 0x34);
+            func_8004C54C(26, sBattleActivePartyMons[i]->nickname);
             func_8004C54C(42, Text_GetString(8, 151));
             BattleSnapshot_AppendCurrentText(151);
-            func_8004C54C(28, (u8 *) sBattleActivePartyMons[i] + 0x34);
+            func_8004C54C(28, sBattleActivePartyMons[i]->nickname);
             BattleSnapshot_AppendCurrentText(94);
             BattleSnapshot_InitCurrentHeader(t, 65);
             func_84136CA8();
@@ -5073,7 +5073,7 @@ void func_84131EAC(u8 arg0) {
 
     if (sBattleTeams[arg0]->unk_00B[0] & 1) {
         if (func_84126390(arg0, 2) == 0) {
-            func_8004C54C(0x1A, (u8 *) sBattleActivePartyMons[arg0] + 0x34);
+            func_8004C54C(0x1A, sBattleActivePartyMons[arg0]->nickname);
             BattleSnapshot_SetCurrentTextMeta(arg0, -1);
             BattleSnapshot_AppendCurrentText(0x71);
             BattleSnapshot_InitCurrentHeader(arg0, 0x46);
@@ -5196,7 +5196,7 @@ void Battle_ResolveFutureSight(void) {
                 if (sBattleActivePartyMons[D_841951BD]->hp > 0) {
                     saved = sBattleTeams[side]->unk_001;
                     sBattleTeams[side]->unk_001 = 248;
-                    func_8004C54C(28, (s32)((u8 *) sBattleActivePartyMons[D_841951BD] + 52));
+                    func_8004C54C(28, sBattleActivePartyMons[D_841951BD]->nickname);
                     func_841266C4();
                     D_841951D2 = 0;
                     D_841951D5 = 10;
@@ -5253,7 +5253,7 @@ void func_841324EC(void) {
                         func_84126390((u8)i, 9) == 0) {
                         BattleSnapshot_SetCurrentSideChange((u8)i, -1, (s16)(-func_84126804((u8)i, func_8412676C((u8)i, 3))), 1);
                         BattleSnapshot_SetCurrentTextMeta((u8)i, -1);
-                        func_8004C54C(0x1A, (u8 *) sBattleActivePartyMons[i] + 0x34);
+                        func_8004C54C(0x1A, sBattleActivePartyMons[i]->nickname);
                         BattleSnapshot_AppendCurrentText(0xB3);
                         BattleSnapshot_InitCurrentHeader((u8)i, 0x48);
                         func_84136CA8();
@@ -5337,7 +5337,7 @@ void func_8413293C(void) {
         id = i;
         if (sBattleActiveMons[i]->unk_0D & 0x10) {
             BattleSnapshot_SetCurrentTextMeta(id, -1);
-            func_8004C54C(0x1A, (s32)((u8 *) sBattleActivePartyMons[i] + 0x34));
+            func_8004C54C(0x1A, sBattleActivePartyMons[i]->nickname);
             sBattleActiveMons[i]->unk_13[4]--;
             if (sBattleActiveMons[i]->unk_13[4] == 0) {
                 sBattleActiveMons[i]->unk_0D &= ~0x10;
@@ -5386,7 +5386,7 @@ void func_84132A94(void) {
         }
         BattleSnapshot_SetCurrentSideChange(player, -1, (s16)func_84126850(player, (u16)func_841267B4(player, 4)), 1);
         BattleSnapshot_SetCurrentTextMeta(player, -1);
-        func_8004C54C(0x1C, (s32)((u8 *) sBattleActivePartyMons[i] + 0x34));
+        func_8004C54C(0x1C, sBattleActivePartyMons[i]->nickname);
         func_8004C54C(0x2A, Item_GetName(sBattleActivePartyMons[i]->heldItem));
         BattleSnapshot_AppendCurrentText(0x40);
         BattleSnapshot_InitCurrentHeader(player, 0x4A);
@@ -5415,7 +5415,7 @@ void Battle_ProcessPpRestoringHeldItems(void) {
                         else sBattleActivePartyMons[side]->pp[slot] += 5;
                     }
                     BattleSnapshot_SetCurrentTextMeta(side, -1);
-                    func_8004C54C(26, (s32)((u8 *) sBattleActivePartyMons[side] + 52));
+                    func_8004C54C(26, sBattleActivePartyMons[side]->nickname);
                     func_8004C54C(42, (s32)Item_GetName(sBattleActivePartyMons[side]->heldItem));
                     BattleSnapshot_AppendCurrentText(153);
                     BattleSnapshot_InitCurrentHeader(side, 77);
@@ -5441,7 +5441,7 @@ void func_84132D44(void) {
             if (sBattleActiveMons[count]->unk_26[2] == 0) {
                 if (func_84125080() < 0x19) {
                     BattleSnapshot_SetCurrentTextMeta(count, -1);
-                    func_8004C54C(0x1C, (u8 *) sBattleActivePartyMons[count] + 0x34);
+                    func_8004C54C(0x1C, sBattleActivePartyMons[count]->nickname);
                     BattleSnapshot_SetCurrentSideStatus(count, -1, 0);
                     BattleSnapshot_AppendCurrentText(0x77);
                     BattleSnapshot_InitCurrentHeader(count, 0x2C);
@@ -5467,7 +5467,7 @@ void func_84132E40(void) {
             if (sBattleTeams[i]->unk_00B[1] == 0) {
                 sBattleTeams[i]->unk_00B[0] &= ~4;
                 BattleSnapshot_SetCurrentTextMeta(i, -1);
-                func_8004C54C(0x1A, (s32)((u8 *) sBattleActivePartyMons[i] + 0x34));
+                func_8004C54C(0x1A, sBattleActivePartyMons[i]->nickname);
                 BattleSnapshot_AppendCurrentText(0x59);
                 func_84124594(i);
                 func_84136CA8();
@@ -5487,7 +5487,7 @@ void func_84132F34(void) {
             if ((*record)[0xD] == 0) {
                 (*record)[0xB] &= ~8;
                 BattleSnapshot_SetCurrentTextMeta(i, -1);
-                func_8004C54C(26, (u8 *) sBattleActivePartyMons[i] + 0x34);
+                func_8004C54C(26, sBattleActivePartyMons[i]->nickname);
                 BattleSnapshot_AppendCurrentText(74);
                 func_84124594(i);
                 BattleRecord_AdvanceWriteSlot();
@@ -5498,7 +5498,7 @@ void func_84132F34(void) {
             if ((*record)[0xE] == 0) {
                 (*record)[0xB] &= ~0x10;
                 BattleSnapshot_SetCurrentTextMeta(i, -1);
-                func_8004C54C(26, (u8 *) sBattleActivePartyMons[i] + 0x34);
+                func_8004C54C(26, sBattleActivePartyMons[i]->nickname);
                 BattleSnapshot_AppendCurrentText(155);
                 func_84124594(i);
                 BattleRecord_AdvanceWriteSlot();
@@ -5554,7 +5554,7 @@ void func_841331F8(void) {
                 !(sBattleActiveMons[i]->pp[sBattleActiveMons[i]->selectedMoveSlot] & 0x3F)) {
                 sBattleActiveMons[i]->unk_11 &= ~0x10;
                 BattleSnapshot_SetCurrentTextMeta(i, -1);
-                func_8004C54C(0x1C, (s32)((u8 *) sBattleActivePartyMons[i] + 0x34));
+                func_8004C54C(0x1C, sBattleActivePartyMons[i]->nickname);
                 BattleSnapshot_AppendCurrentText(0x31);
                 func_84124594(i);
                 func_84136CA8();
@@ -5625,7 +5625,7 @@ void Battle_QueueHpLossFeedback(u8 side) {
     func_84133304(side);
     BattleSnapshot_SetCurrentTextMeta(side, -1);
     func_8004C54C(25, Species_GetName(sBattleActiveMons[(unsigned int)side]->species));
-    func_8004C54C(26, (s32)((u8 *) sBattleActivePartyMons[(unsigned int)side] + 52));
+    func_8004C54C(26, sBattleActivePartyMons[(unsigned int)side]->nickname);
     opponent_side = 1 - side;
     hp_loss_percent =
         (sBattleActiveMons[opponent_side]->turnStartHp -
@@ -5679,7 +5679,7 @@ void Battle_QueueSwitchInHpMessage(u8 arg0, s32 arg1, s32 arg2) {
 
     BattleSnapshot_SetCurrentTextMeta(arg0, -1);
     func_8004C54C(25, Species_GetName(sBattleActiveMons[arg0]->species));
-    func_8004C54C(26, (s32)((u8 *) sBattleActivePartyMons[arg0] + 52));
+    func_8004C54C(26, sBattleActivePartyMons[arg0]->nickname);
     if (sBattleContext->isIntroTurn) {
         animation = 3;
         message = 22;
