@@ -442,7 +442,7 @@ SECTIONS
      * remain in the data blob at these same runtime addresses. */
     .fragment79_snapshot_pointers_data 0x84186160 (NOLOAD) : SUBALIGN(4)
     {
-        build/src/fragments/battle_engine/fragment79_3A4030.o(.data)
+        build/src/fragments/battle_engine/fragment79_3A4250.o(.data)
     }
     /* Four compacted nonzero values, cleared with the fragment's runtime
      * block after relocation metadata has been consumed. */

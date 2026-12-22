@@ -211,7 +211,7 @@ A proposal, not a record of decisions: no file has been renamed. It covers all 4
 | `fragment79_379E90.c` | `battle_engine_scene.c` | medium | Per-frame scene update and draw, called by the battle main loop |
 | `fragment79_37A6E0.c` | `battle_engine_move_cameras.c` | high | Per-move camera handlers (`BattleAnim_ModelDispatch_*`) |
 | `fragment79_380210.c` | `battle_engine_move_camera_dispatch.c` | medium | Remaining camera handlers and camera input |
-| `fragment79_380A00.c` | `battle_engine_actor_animation.c` | medium | Largest animation file: actor models, stage callbacks, model loading |
+| `fragment79_381170.c` | `battle_engine_actor_animation.c` | medium | Largest animation file: actor models, stage callbacks, model loading |
 | `fragment79_38D510.c` | `battle_engine_actor_state.c` | medium | Per-side species, model and position getters |
 | `fragment79_38EBD0.c` | `battle_engine_actor_portrait.c` | low | Renders a second copy of an actor model into its own image; use on screen not confirmed |
 | `fragment79_38EFA0.c` | `battle_engine_stubs_38EFA0.c` | high | Three empty or constant functions |
@@ -220,7 +220,7 @@ A proposal, not a record of decisions: no file has been renamed. It covers all 4
 | `fragment79_393B40.c` | `battle_engine_idle_callbacks.c` | low | Two empty callbacks and their dispatcher |
 | `fragment79_393BF0.c` | `battle_engine_type_table_check.c` | low | One lookup in a 3-byte (a, b, value) table that looks like the type chart |
 | `fragment79_393CA0.c` | `battle_engine_battle_mechanics.c` | high | `BattleCommand_*`, accuracy, damage and faint resolution |
-| `fragment79_3A4030.c` | `battle_engine_battle_main.c` | high | `Battle_UpdatePhase`, battle thread, command menus; see PR #2841 |
+| `fragment79_3A4250.c` | `battle_engine_battle_main.c` | high | `Battle_UpdatePhase`, battle thread, command menus; see PR #2841 |
 | `fragment79_3ADCA0.c` | `battle_engine_hud.c` | high | `BattlePanel_*`, `BattleUi_DrawNameRow` |
 | `fragment79_3B7DB0.c` | `battle_engine_com_ratio.c` | medium | Clamped ratio helpers next to the COM AI |
 | `fragment79_3B7EA0.c` | `battle_engine_com_damage_estimate.c` | high | `MoveDamage_ComputeBase` |
