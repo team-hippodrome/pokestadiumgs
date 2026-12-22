@@ -20,19 +20,19 @@ void BattleEffects_PlanCalculatedRecovery(void *state, u8 side, u8 move) {
     s32 half;
     s32 missing;
     Fragment79DamageContext calculation;
-    u8 *selected;
+    Frag79Eval *selected;
 
     func_84149D54(&calculation, side, move);
     func_84149D0C(&calculation);
     half = calculation.damage >> 1;
     if (calculation.defender->substituteHp == 0) {
         missing = calculation.attacker->maxHp - calculation.attacker->hp;
-        selected = (u8 *)((u32)state + side * 2 + 4);
-        ((Frag79Eval *)selected)->unk0A[0] = calculation.damage;
+        selected = (Frag79Eval *)((u32)state + side * 2 + 4);
+        selected->unk0A[0] = calculation.damage;
         if (half < missing) {
-            ((Frag79Eval *)selected)->unk12[0] = half;
+            selected->unk12[0] = half;
         } else {
-            ((Frag79Eval *)selected)->unk12[0] = missing;
+            selected->unk12[0] = missing;
         }
     }
 }
@@ -40,15 +40,15 @@ void BattleEffects_PlanCalculatedRecovery(void *state, u8 side, u8 move) {
 void func_8414CB10(void *arg0, u8 arg1, u8 arg2) {
     unk_func_8414CB10 info; //! bug: never filled in before info.mon is read
     unk_func_84154C10 *mon;
-    u8 *selected;
+    Frag79Eval *selected;
 
     if (sBattleTeams[arg1]->unk_009 == 1) {
         ((Frag79Eval *)arg0)->unk0E[arg1] = 0;
     }
     mon = info.mon;
-    selected = (u8 *)((u32)arg0 + arg1 * 2 + 4);
-    ((Frag79Eval *)selected)->unk1A[0] = mon->hp;
-    ((Frag79Eval *)selected)->unk1E[0] = mon->hp;
+    selected = (Frag79Eval *)((u32)arg0 + arg1 * 2 + 4);
+    selected->unk1A[0] = mon->hp;
+    selected->unk1E[0] = mon->hp;
 }
 
 void func_8414CB74(u8 *arg0, u8 arg1, u8 arg2) {
