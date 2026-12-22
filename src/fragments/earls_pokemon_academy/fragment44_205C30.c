@@ -259,9 +259,13 @@ void func_8AF181F4(void) {
     // FAKE: no instruction reads this local; the only C read is the copy-propagated
     // D_8AF34FF0 assignment below. Its named-local home slot moves the compiler's $a1
     // spill from 0x24(sp) to the retail 0x20(sp); diff score 8 without it.
+#ifndef VERSION_JP
     s32 temp_v0_3;
+#endif
     void *temp_v0;
+#ifndef VERSION_JP
     s32 d_8af34fcc_val;
+#endif
 
     func_8004C4B0(8);
     func_8004C4B0(0xA);
@@ -269,15 +273,21 @@ void func_8AF181F4(void) {
     func_8004C4B0(0xB);
     func_8004C4B0(7);
     ResourceManager_LoadTextureFile(0x37U);
+#ifndef VERSION_JP
     ResourceManager_LoadTextureFile(0x143U);
+#endif
     Font_ClearItemGroups(&D_8AF35030, 2);
     Font_SetItemGroups((s32) &D_8AF35030, 2);
     Font_SetItemGroupAsset(0, ResourceManager_GetTexture(0x37, 0), 0, 0);
+#ifdef VERSION_JP
+    Font_SetItemGroupAsset(1, ResourceManager_GetTexture(0x37, 1), 0, 0);
+#else
     if (func_8AF00020() != 0) {
         Font_SetItemGroupAsset(1, ResourceManager_GetTexture(0x37, 1), 0, 0);
     } else {
         Font_SetItemGroupAsset(1, ResourceManager_GetTexture(0x143, 0), 0, 0);
     }
+#endif
     func_8AF00504(0x78);
     func_8AF00504(0x35);
     temp_v0 = func_8AF003A8(0x78);
@@ -286,6 +296,7 @@ void func_8AF181F4(void) {
     D_8AF34FC4 = func_8AC06D8C((s32) temp_v0, 0x6B6F6B61);
     D_8AF34FC8 = func_8AC06D8C((s32) temp_v0, 0x616B615F);
     D_8AF34FCC = func_8AC06D8C((s32) temp_v0, 0x6B696E5F);
+#ifndef VERSION_JP
     if (func_8AF00020() != 0) {
         d_8af34fcc_val = D_8AF34FCC;
         *(s16 *)((u8 *)(d_8af34fcc_val) + 0x24) = 0xB1;
@@ -295,6 +306,7 @@ void func_8AF181F4(void) {
         *(s16 *)((u8 *)(d_8af34fcc_val) + 0x24) = 0x143;
         *(s16 *)((u8 *)(d_8af34fcc_val) + 0x26) = 1;
     }
+#endif
     func_8AC05E40((s32) temp_v0, 0x6E616D65, (s32) &D_8AF34D78);
     func_8AC05E40((s32) temp_v0, 0x6B6F6B61, (s32) &D_8AF34DF0);
     func_8AC05E40((s32) temp_v0, 0x616B615F, (s32) &D_8AF34E68);
@@ -328,8 +340,12 @@ void func_8AF181F4(void) {
     UiNode_SetCallback(D_8AF35024, (s32 *) func_8AF179C0, NULL);
     UiNode_SetCallback(D_8AF3502C, (s32 *) func_8AF17A5C, NULL);
     temp_v0_2 = func_8AF003A8(0x35);
+#ifdef VERSION_JP
+    D_8AF34FF0 = func_8AC06D8C(temp_v0_2, 0x7469746C);
+#else
     temp_v0_3 = func_8AC06D8C(temp_v0_2, 0x7469746C);
     D_8AF34FF0 = temp_v0_3;
+#endif
     D_8AF34FF0->unk_30 = 0x36;
     D_8AF34FF0->unk_32 = 0x10;
     func_8AC02C80(temp_v0_2, 0x74697431, 0x74697432, &D_8AF34F80);

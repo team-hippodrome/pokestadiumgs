@@ -74,7 +74,7 @@ extern void func_800088DC(void);
 
 void func_8F900284(void)
 {
-  static const char D_8F9015B0[12] = "SRAM Editor";
+  static const char D_8F9015B0[12] = US_JP("SRAM Editor", "SRAM\xA4\xA4\xA4\xB8\xA4\xEA");
   static const char D_8F9015BC[8] = "0x%04X";
   static const char D_8F9015C4[4] = "+%d";
   static const char D_8F9015C8[8] = "0x%04X";

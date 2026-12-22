@@ -211,9 +211,9 @@ void func_88300640(void) {
     Font_SetActive(8, 1);
     Font_DrawAlignedText(157, 74, 1, D_8800686D);
     Font_SetActive(4, 2);
-    Font_DrawString(D_8800687C, 115, 100, Text_GetString(13, 9), 1);
+    Font_DrawString(D_8800687C, US_JP(115, 103), 100, Text_GetString(13, 9), 1);
     Font_SetLetterSpacing(0);
-    Font_PrintfAligned(151, 100, 0, D_88308894, D_8800686A);
+    Font_PrintfAligned(US_JP(151, 139), 100, 0, D_88308894, D_8800686A);
     // FAKE: the empty statements select $v0 for D_88601890; diff score 25 without them.
     if (1) {} if (1) {} if (1) {} if (1) {}
     if (*(s32 *)D_88601890 >= 4) {
@@ -628,11 +628,17 @@ void func_88300B48(void) {
                 }
             }
         }
+#ifdef VERSION_JP
+        func_8830700C();
+        if (D_88308EA0 == 0) {
+            func_88307DA4();
+#else
         if (D_88308930 == 3) {
             func_8830700C();
             if (D_88308EA0 == 0) {
                 func_88307DA4();
             }
+#endif
         }
         goto end;
     }
@@ -947,8 +953,8 @@ void func_88301C00(s32 arg0) {
                     if (u0 >= 0xFE) {
                         u0 = 0xC9;
                     }
-                    func_88000EC0(buf218, (s16)u0, 1); s2 = 0x153;
-                    for (s7 = 2; s7 >= 0; s7--, s2 += 0xD) {
+                    func_88000EC0(buf218, (s16)u0, 1); s2 = US_JP(0x153, 0x150);
+                    for (s7 = 2; s7 >= 0; s7--, s2 += US_JP(0xD, 0x10)) {
                         Font_DrawChar(s2, s4, buf218[s7] + 0x30);
                     }
                 }

@@ -15,10 +15,10 @@ void Fragment64_IncrementMatchingCounters(u8 *root, s32 slot) {
     u8 value;
     u8 *cursor;
     for (row = 0, cursor = root; row < 4; row++, cursor += 24) {
-        if ((*(u16 *)(cursor + 0x21A6) >> 15) != 0) {
+        if ((*(u16 *)(cursor + US_JP(0x21A6, 0x203E)) >> 15) != 0) {
             for (kind = 0; kind < 18; kind++) {
                 if (D_87F113D0[kind] == (*(u8 **)(((Fragment64ModelSpan *)root)[row].bytes + slot * 4))[4]) {
-                    counter = &((Fragment64CounterRow *)(root + 0x2194))[row].counts[kind];
+                    counter = &((Fragment64CounterRow *)(root + US_JP(0x2194, 0x202C)))[row].counts[kind];
                     break;
                 }
             }
@@ -181,7 +181,7 @@ extern void Audio_PlayMusic(s32);
 void Fragment64_StartPlayerPanel(Fragment64PanelState *state, u8 *root, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     s32 count;
     u8 enabled;
-    enabled = root[0x2182];
+    enabled = root[US_JP(0x2182, 0x201A)];
     if (!(state->flags & 1)) {
         s32 active[4];
         s32 ids[4];
@@ -234,11 +234,11 @@ void Fragment64_StartPlayerPanel(Fragment64PanelState *state, u8 *root, s32 arg2
         state->elapsed_frames = 0;
         state->y = -240.0f;
         state->velocity = 0.0f;
-        if (root[0x2180] == 1) {
-            ((Fragment64CounterRow *)(root + 0x2194))[0].state.enabled = (arg3 != 0);
-            ((Fragment64CounterRow *)(root + 0x2194))[1].state.enabled = (arg4 != 0);
-            ((Fragment64CounterRow *)(root + 0x2194))[2].state.enabled = (arg5 != 0);
-            ((Fragment64CounterRow *)(root + 0x2194))[3].state.enabled = (arg6 != 0);
+        if (root[US_JP(0x2180, 0x2018)] == 1) {
+            ((Fragment64CounterRow *)(root + US_JP(0x2194, 0x202C)))[0].state.enabled = (arg3 != 0);
+            ((Fragment64CounterRow *)(root + US_JP(0x2194, 0x202C)))[1].state.enabled = (arg4 != 0);
+            ((Fragment64CounterRow *)(root + US_JP(0x2194, 0x202C)))[2].state.enabled = (arg5 != 0);
+            ((Fragment64CounterRow *)(root + US_JP(0x2194, 0x202C)))[3].state.enabled = (arg6 != 0);
         }
         if (state->model != state->default_model) {
             Audio_PlayMusic(55);
@@ -247,7 +247,7 @@ void Fragment64_StartPlayerPanel(Fragment64PanelState *state, u8 *root, s32 arg2
             Audio_PlayMusic(56);
             Audio_PlaySoundWithDuration(0x1E09, 40);
         }
-        if ((root[0x2180] == 1) && (count != 1)) {
+        if ((root[US_JP(0x2180, 0x2018)] == 1) && (count != 1)) {
             state->flags |= 4;
             func_87F09870((s32 *)&state->panel);
         }

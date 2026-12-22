@@ -78,7 +78,7 @@ void func_82B00098(void) {
         entry->unk_03 = func_8005DDD4(i);
         entry->connected = j;
         entry->unk_08 = buffer.id;
-        HAL_Strcpy(D_82B087CA + i * 0x4D30, buffer.name);
+        HAL_Strcpy(D_82B087CA + i * US_JP(0x4D30, 0x4D18), buffer.name);
         entry->status = func_82B00020((u8 *)entry);
         entry->unk_06 = func_800606F4(i);
     }
@@ -88,12 +88,12 @@ void func_82B00098(void) {
             handle = Deck_Open(0x20, i, 0, 0);
             Deck_ReadEntries(entry->unk_1C, entry->unk_02, handle);
             for (j = 0; j < entry->unk_02; j++) {
-                Pokemon_HealFully(entry->unk_1C + j * 0x58);
+                Pokemon_HealFully(entry->unk_1C + j * US_JP(0x58, 0x54));
             }
             Deck_Close(handle);
             for (k = 0; k < entry->unk_02; k++) {
                 Icon_LoadForPokemon(entry->unk_230 + k * 0xC80, 0,
-                              entry->unk_1C + k * 0x58);
+                              entry->unk_1C + k * US_JP(0x58, 0x54));
             }
         }
         switch (entry->status) {
@@ -139,7 +139,7 @@ void func_82B002B8(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_8004C4B0(27);
     func_8004C4B0(42);
     ResourceManager_LoadTextureFile(338);
-    _bzero(D_82B087C0, 40080);
+    _bzero(D_82B087C0, US_JP(40080, 40032));
     func_82B00098();
     handle = Deck_Open(24, 0, 0, 0);
     deck = D_82B12228; end = (u8 *)&D_82B12448;
@@ -159,7 +159,7 @@ void func_82B002B8(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         func_81700C70(0);
         func_81700C70(1);
     }
-    func_82B05654(D_82B08520, arg0, D_82B12224, (u8 *)D_82B087C0 + 39528, arg2, arg3);
+    func_82B05654(D_82B08520, arg0, D_82B12224, (u8 *)D_82B087C0 + US_JP(39528, 39480), arg2, arg3);
     for (i = 0; i < 2; i++) {
         func_82B05E98(i, D_82B087C0[i].name, D_82B087C0[i].unk_08, D_82B087C0[i].unk_02,
                       D_82B087C0[i].unk_1C, D_82B087C0[i].unk_230, D_82B087C0[i].status);
@@ -204,7 +204,7 @@ s32 func_82B0052C(void) {
     if (id != 0x110) {
         D_82B12448 = BattleRules_GetPreset(BattleSetup_GetRulesForRoom(id, 1, 0));
     } else {
-        D_82B12448 = (u8 *)(D_82B08528 * 0x44 + 0x9A68 + (s32)&D_82B087C0);
+        D_82B12448 = (u8 *)(D_82B08528 * 0x44 + US_JP(0x9A68, 0x9A38) + (s32)&D_82B087C0);
     }
     if (mode & 0x100) {
         D_82B0852C = func_82B084FC();
@@ -220,7 +220,7 @@ out:
 }
 
 typedef struct Target82BState Target82BState;
-struct Target82BState { u8 pad_0000[0x1A60]; s16 value; };
+struct Target82BState { u8 pad_0000[US_JP(0x1A60, 0x1A30)]; s16 value; };
 extern Target82BState D_82B107C0;
 s32 func_82B0069C(void) {
     s32 result = 1;
@@ -365,7 +365,7 @@ typedef struct StagePhotoFlags StagePhotoFlags;
 // runs from the entry base, landing on byte 1 of the current record.
 struct StagePhotoBlob {
     u8 unk_00[4];
-    u32 unk_04[21];
+    u32 unk_04[US_JP(21, 20)];
 };
 
 // One upload destination: 0x10 of header then six records, for 0x220 bytes.
@@ -380,7 +380,7 @@ struct StageUploadEntry {
 };
 
 // The 68-byte block that sub-mode 4 copies over the descriptor at D_82B08520,
-// from the table at ((u8 *) D_82B087C0) + 39528, indexed by D_82B08528.
+// from the table at ((u8 *) D_82B087C0) + US_JP(39528, 39480), indexed by D_82B08528.
 struct StageUploadChunk {
     u32 data[17];
 };
@@ -446,12 +446,12 @@ s32 func_82B00914(s32 arg0)
             _bcopy(header, entry->unk_04, 12);
             entry->unk_02 = set->unk_08;
             entry->count = set->unk_02;
-            for (j = 0; j < entry->count; j++) { entry->photos[j] = ((StagePhotoBlob *) D_82B087C0[i].unk_1C)[j]; if (((*pp) != 0) && (!(*pp)->unk_40_005)) { entry->photos[j].unk_00[1] = 0; } } set++; off += 544;
-            header += 19760;
+            for (j = 0; j < entry->count; j++) { entry->photos[j] = ((StagePhotoBlob *) D_82B087C0[i].unk_1C)[j]; if (((*pp) != 0) && (!(*pp)->unk_40_005)) { entry->photos[j].unk_00[1] = 0; } } set++; off += US_JP(544, 520);
+            header += US_JP(19760, 19736);
         }
         // Sub-mode 4 also overwrites the descriptor's first 68 bytes.
         if (D_82B08524 == 4) {
-            *((StageUploadChunk *) (D_82B08520 + 12)) = *((StageUploadChunk *) ((((u8 *) D_82B087C0) + 39528) + (D_82B08528 * 68)));
+            *((StageUploadChunk *) (D_82B08520 + 12)) = *((StageUploadChunk *) ((((u8 *) D_82B087C0) + US_JP(39528, 39480)) + (D_82B08528 * 68)));
         }
     }
 

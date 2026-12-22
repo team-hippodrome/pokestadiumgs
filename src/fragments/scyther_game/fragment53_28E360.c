@@ -272,7 +272,7 @@ void func_865059A0(void) {
     s32 i;
     u8 *pool;
 
-    if (*((u8 *)D_8650DB10 + 0x2180) == 4) {
+    if (*((u8 *)D_8650DB10 + US_JP(0x2180, 0x2018)) == 4) {
         func_87F0C650(D_8650DA60);
         func_87F0C694(D_8650DA60, 0x14);
     }
@@ -302,7 +302,7 @@ void func_865059A0(void) {
     D_8650DB38[0] = func_80040E80(pool, (void *)D_8650DB18);
     MainPool_FinalizeAllocation(pool);
     for (i = 0; i < 4; i++) {
-        D_86511698[i].kind = *(u8 *)(*(u8 **)((u8 *)D_8650DB10 + i * 0x6C0 + 8) + 4);
+        D_86511698[i].kind = *(u8 *)(*(u8 **)((u8 *)D_8650DB10 + i * US_JP(0x6C0, 0x678) + 8) + 4);
         if (D_86511698[i].kind == 0x7F) {
             D_86511698[i].kind = 0x37;
         } else if (D_86511698[i].kind == 0x7B) {
@@ -317,22 +317,22 @@ void func_865059A0(void) {
     }
     *(s32 *)((u8 *)&D_8650C5E0 + 0x54) = 0;
     for (i = 0; i < 4; i++) {
-        if (*((u8 *)D_8650DB10 + 0x2182) & (1 << i)) {
+        if (*((u8 *)D_8650DB10 + US_JP(0x2182, 0x201A)) & (1 << i)) {
             D_8650C45C[i] = 0;
             *(s32 *)((u8 *)&D_86511698[i] + 0x4C) = i + 5;
         } else {
-            D_8650C45C[i] = 4 - *((s8 *)D_8650DB10 + 0x2181);
+            D_8650C45C[i] = 4 - *((s8 *)D_8650DB10 + US_JP(0x2181, 0x2019));
             *(s32 *)((u8 *)&D_86511698[i] + 0x4C) = i + 1;
             *(s32 *)((u8 *)&D_8650C5E0 + 0x54) = D_8650C45C[i];
         }
     }
-    if (*((u8 *)D_8650DB10 + 0x2180) == 4) {
+    if (*((u8 *)D_8650DB10 + US_JP(0x2180, 0x2018)) == 4) {
         // FAKE: D_8650C45C written through this file's .data symbol D_8650D1B0
         // (0xD54 bytes below it). Retail shares one `lui at` across the stores
         // to D_8650C460-D_8650C468, which as1 only does for an object defined
         // in this file (an extern gets a lui per store). The address is the same.
         for (i = 0; i < 4; i++) {
-            (&D_8650D1B0 - (0xD1B0 - 0xC45C) / 4)[i] = 4 - *((s8 *)D_8650DB10 + 0x2181);
+            (&D_8650D1B0 - (0xD1B0 - 0xC45C) / 4)[i] = 4 - *((s8 *)D_8650DB10 + US_JP(0x2181, 0x2019));
         }
     }
     *(f32 *)((u8 *)&D_8650C5E0 + 0x2C) = 760.0f;
@@ -823,13 +823,13 @@ void func_86507AFC(void) {
     for (i = 0; i < 4; i++) {
         tex = ResourceManager_GetTexture(0x1B2, D_8650C434[F53_ACTOR(i, 0x4C)]);
         Texture_LoadBlock(tex);
-        if (*((u8 *)D_8650DB10 + 0x2180) != 4) {
+        if (*((u8 *)D_8650DB10 + US_JP(0x2180, 0x2018)) != 4) {
             GfxRect_DrawTextured(D_8650D2EC[i], 0xB6, F53_ROUND(*(u16 *)tex * 0.8f),
                                  F53_ROUND(*(u16 *)(tex + 2) * 0.8f), 0, 0, 0x500, 0x500, 0);
         }
     }
     for (i = 0; i < 4; i++) {
-        if (*((u8 *)D_8650DB10 + 0x2180) != 4) {
+        if (*((u8 *)D_8650DB10 + US_JP(0x2180, 0x2018)) != 4) {
             func_87F0D600(D_8650DA38, i, D_8650D2EC[i], 0xB6, 0.8f, 0.8f);
         }
     }
@@ -873,7 +873,7 @@ void func_86507AFC(void) {
                     Audio_PlayObjectSound(0x1F0B, i);
                 } else {
                     if (D_8650C4B0 < 5 || F53_ACTOR(i, 0x8) == 0x14) {
-                        if (*((u8 *)D_8650DB10 + 0x2180) != 4) {
+                        if (*((u8 *)D_8650DB10 + US_JP(0x2180, 0x2018)) != 4) {
                             func_86502D80(i);
                             func_86506B2C(i);
                         }
@@ -1934,7 +1934,7 @@ s32 Fragment53_RunScene(s32 arg0, void *context) {
     if (Display_GetRefreshRate() == 60) {
         D_8650C508 = 1.0f;
     } else {
-        D_8650C508 = 1.2f;
+        D_8650C508 = US_JP(1.2f, 1.3f);
     }
     D_8650DB10 = context;
     if (D_8650DB10->unk_2180 == 4) {

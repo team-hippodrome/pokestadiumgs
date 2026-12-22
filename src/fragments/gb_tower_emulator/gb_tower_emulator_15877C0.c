@@ -689,14 +689,21 @@ s32 func_81500F7C(GbEmuContext* emu, u8* dst, s32 bank) {
     s32 count;
     s32 j;
 
+#ifdef VERSION_JP
+    if (D_8152FC8B == 0) {
+        return 0;
+    }
+#endif
     if (bank == 0) {
         return bank;
+#ifndef VERSION_JP
     }
     if (D_8152FC8B == 0) {
         count = bank / 8 + 8;
         if ((D_8152FC8E == 0) || !(D_81530F70[count] & (1 << (bank & 7)))) {
             return 0;
         }
+#endif
     }
 
     entry = D_81530F6C[bank];
@@ -1755,7 +1762,7 @@ void func_81503F90(s32 tvType, s32 port, OSId thread_id, s32 thread_priority, OS
         D_8152E954 = GfxImage_Allocate(0, 2, 320, 288, 1);
         D_8152EA60 = 0x180000;
         do {
-            D_8152EA6C = (u8*)main_pool_alloc(D_8152EA60 + 0x191AF0, 0);
+            D_8152EA6C = (u8*)main_pool_alloc(D_8152EA60 + US_JP(0x191AF0, 0x1918D0), 0);
             if (D_8152EA6C != NULL) {
                 break;
             }
@@ -1878,12 +1885,14 @@ void func_81503F90(s32 tvType, s32 port, OSId thread_id, s32 thread_priority, OS
     func_8000B6C0(D_8152EA38[0], D_8152EA38[1]);
     D_81530F5C = (u8*)(((u32)D_8152EA64 + 0xF) & ~0xF);
     D_8152EA64 += 0x810;
+#ifndef VERSION_JP
     D_81530F70 = D_8152EA64;
     D_8152EA64 += 0x220;
+#endif
     D_81530F6C = (u16*)(((u32)D_8152EA64 + 0xF) & ~0xF);
     D_8152EA64 += 0x430;
 
-    while (D_8152EA60 + 0x191AF0 != (D_8152EA64 - D_8152EA6C)) {}
+    while (D_8152EA60 + US_JP(0x191AF0, 0x1918D0) != (D_8152EA64 - D_8152EA6C)) {}
 
     osWritebackDCacheAll();
 
@@ -2833,6 +2842,7 @@ void func_8150690C(GbEmuContext* emu) {
 extern s32 D_8151052C[]; // per cartridge type: 8 = has clock, 4 = has RAM
 extern s32 D_8151094C[6]; // RAM size in bytes per header RAM size code
 
+#ifndef VERSION_JP
 s32 func_81506968(GbEmuContext* emu, s32 count) {
     u8* tail;
     u8* rec;
@@ -2919,6 +2929,7 @@ s32 func_81506968(GbEmuContext* emu, s32 count) {
     D_81530F6C[i + 0x80] = 0;
     return 0;
 }
+#endif
 
 
 void Cont_StartReadInputs(void);
@@ -2959,8 +2970,17 @@ s32 func_81506D9C(s32 emu_index) {
     s32 count;
     u8* entry;
     s32 pressed;
+#ifdef VERSION_JP
+    u8* tail;
+#endif
     s32 j;
     s32 total;
+#ifdef VERSION_JP
+    s32 crc;
+    s32 flags;
+    s32 ram_size;
+    s32 n;
+#endif
 
     switch (D_8152FC54) {
         case 1:
@@ -3166,6 +3186,7 @@ s32 func_81506D9C(s32 emu_index) {
                     emu->gbAddress = emu->unk_53A0 - 0x4000;
                 } else {
                     emu->gbAddress -= 0x4000;
+#ifndef VERSION_JP
                     emu->transferBuffer = func_8150D444(emu, emu->gbAddress >> 14);
                     if (func_81500F7C(emu, emu->transferBuffer, emu->gbAddress >> 14)) {
                         sum = 0;
@@ -3175,10 +3196,15 @@ s32 func_81506D9C(s32 emu_index) {
                         emu->romChecksum += sum;
                         goto check_present;
                     }
+#endif
                 }
                 if (emu->gbAddress == 0) {
                     emu->romChecksum -= (emu->cartridgeId.sum / 256) + (emu->cartridgeId.sum & 0xFF);
                     if ((emu->romChecksum & 0xFFFF) != emu->cartridgeId.sum) {
+#ifdef VERSION_JP
+                        osSyncPrintf("pak: checksum (0x%x) differs from 0x%x\n", emu->romChecksum,
+                                     emu->cartridgeId.sum);
+#endif
                         D_8152EA74 = 1;
                         goto shutdown;
                     }
@@ -3297,23 +3323,88 @@ s32 func_81506D9C(s32 emu_index) {
                 }
             }
             if (i == count) {
+#ifdef VERSION_JP
+                if (D_8152FC8C != 0) {
+                    goto start_transfer;
+                }
+                n = 0x3FF8 - (emu->unk_53A0 >> 14) * 4;
+#endif
                 emu->unk_5D47 = 1;
+#ifdef VERSION_JP
+                emu->transferBuffer = (u8*)D_81530F6C - (n & 0x1F) + 0x218;
+                emu->transferSize = (n & 0x1F) - n + 0x4000;
+                emu->gbAddress = emu->unk_53A0 - emu->transferSize;
+                D_81530F58 = emu->gbAddress >> 14;
+#else
                 emu->transferBuffer = D_81530F70;
                 emu->transferSize = 0x220;
                 emu->gbAddress = emu->unk_53A0 - 0x220;
                 D_81530F58 = (emu->unk_53A0 - 0x220) >> 14;
+#endif
                 osSendMesg(&D_8152FC38, emu, OS_MESG_BLOCK);
                 while (emu->unk_5D48 != 0) {}
                 if (emu->unk_5D4A == 0) {
                     D_8152EA74 = 1;
                     goto shutdown;
                 }
+#ifdef VERSION_JP
+                tail = emu->transferBuffer + (n & 0x1F);
+                if ((tail[0] != 'N') || (tail[1] != '6') || (tail[2] != '4') || (tail[3] != 'P') || (tail[4] != 'S') ||
+                    (tail[5] != '3')) {
+#else
                 if (func_81506968(emu, count) == 1) {
+#endif
                     goto start_transfer;
                 }
+#ifdef VERSION_JP
+                crc = 0xFEFE;
+                for (i = 0; i < (emu->unk_53A0 >> 14) * 4; i++) {
+                    crc = func_81506444(0xC387, crc, tail[i + 8]);
+                }
+                if (crc != (tail[6] << 8) + tail[7]) {
+#else
                 if (D_8152FC8C != 0) {
+#endif
                     goto start_transfer;
                 }
+#ifdef VERSION_JP
+                n = 0;
+                for (i = 0; i < (emu->unk_53A0 >> 14) * 2; i++) {
+                    n += D_81530F6C[i + 0x110] - 0xFEFE;
+                }
+                n += tail[6];
+                n += tail[7];
+                n += D_81530F6C[i + 0x10F] >> 8;
+                n += D_81530F6C[i + 0x10F] & 0xFF;
+                if ((u16)n != emu->cartridgeId.sum) {
+                    goto start_transfer;
+                }
+                D_81530F6C[0x80] = 0;
+                D_81530F6C[0x81] = 1;
+                i = 2;
+                flags = D_8151052C[emu->cartridgeId.cart_type];
+                if (flags & 8) {
+                    D_81530F6C[0x82] = 0xFEFE;
+                    i = 3;
+                }
+                if ((flags & 4) && (emu->cartridgeId.ram_size < (sizeof(D_8151094C) / sizeof(D_8151094C[0])))) {
+                    ram_size = D_8151094C[emu->cartridgeId.ram_size];
+                    for (n = ram_size / 0x2000; n > 0; n--) {
+                        D_81530F6C[i + 0x80] = (n - 1) | 0x8000;
+                        i++;
+                    }
+                } else {
+                    ram_size = 0;
+                }
+                if (emu->unk_53A0 > 0x10000) {
+                    D_81530F6C[i++ + 0x80] = 2;
+                    if (ram_size <= 0x8000) {
+                        D_81530F6C[i++ + 0x80] = 3;
+                        D_81530F6C[i++ + 0x80] = 4;
+                    }
+                }
+                D_81530F6C[i + 0x80] = 0;
+#endif
             } else {
                 func_81509328(*(s32*)(entry + 0x18), D_81530F6C, 0x420);
                 D_8152FC8B = 1;
@@ -3753,6 +3844,9 @@ void func_815093F8(u8* dst) {
 }
 
 void func_81509440(GbEmuClient* client) {
+#ifdef VERSION_JP
+    D_81530F74 = &D_81511088;
+#else
     switch (Game_GetLanguageMode()) {
         case 1:
             D_81530F74 = &D_8151109C;
@@ -3774,6 +3868,7 @@ void func_81509440(GbEmuClient* client) {
             D_81530F74 = &D_81511088;
             break;
     }
+#endif
     D_8152FC80 = 0;
     D_8152FC8C = client->unk_220C;
     switch (client->unk_220A) {
@@ -3804,8 +3899,8 @@ void func_81509440(GbEmuClient* client) {
         D_81531084 = D_8153107C + 0x100;
         D_81531088 = D_81531080 + 0x100;
     } else {
-        D_81531084 = D_8153107C + 0xB0;
-        D_81531088 = D_81531080 + 0xB0;
+        D_81531084 = D_8153107C + US_JP(0xB0, 0x90);
+        D_81531088 = D_81531080 + US_JP(0xB0, 0x90);
     }
     func_81506360();
     func_81503F90(osTvType, GbSave_GetActivePort(), 5, 0x50, &D_800CE100, client->partyIcons);

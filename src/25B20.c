@@ -77,7 +77,7 @@ void func_800251F8(s32 arg0) {
     switch (arg0) {
     case 0:
         AudioThread_QueueCmdS32(0x82040700U, 0);
-        AudioThread_QueueCmdF32(0x41040000, 0.63f);
+        AudioThread_QueueCmdF32(0x41040000, US_JP(0.63f, 0.7f));
         return;
     case 1:
         AudioThread_QueueCmdS32(0x83040000U, 0);
@@ -85,7 +85,7 @@ void func_800251F8(s32 arg0) {
     case 2:
         AudioThread_QueueCmdS32(0x83040000U, 0);
         AudioThread_QueueCmdS32(0x82040700U, 0);
-        AudioThread_QueueCmdF32(0x41040000, 0.63f);
+        AudioThread_QueueCmdF32(0x41040000, US_JP(0.63f, 0.7f));
         return;
     default:
         return;

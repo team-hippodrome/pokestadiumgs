@@ -572,7 +572,11 @@ s32 func_8AB06D78(s32 arg0) {
         }
         TextHighlight_AnimateScales();
         func_8AB04038();
+#ifdef VERSION_JP
+        if (((s32) D_8AB16A24 % (s32) (60 / 4)) == 0) {
+#else
         if (((s32) D_8AB16A24 % (s32) (Display_GetRefreshRate() / 4)) == 0) {
+#endif
             D_8AB1269C -= 1;
             if (D_8AB1269C < 0) {
                 D_8AB1269C = 0;
@@ -593,7 +597,11 @@ s32 func_8AB06D78(s32 arg0) {
                 }
             }
         }
+#ifdef VERSION_JP
+        if (((s32) D_8AB16A24 % (s32) ((60 / 4) * 2)) == 0) {
+#else
         if (((s32) D_8AB16A24 % (s32) ((Display_GetRefreshRate() / 4) * 2)) == 0) {
+#endif
             level = D_8AB1269C / 2 + 1;
             if (sp1E_arr[1] == 0) {
                 func_8AB00BA4(0x65, level, 0);
@@ -697,10 +705,20 @@ s32 func_8AB072EC(s32 arg0)
                     func_8AB00B98(*ptr, -1U);
                     ptr++;
                 } while (ptr != end);
+#ifdef VERSION_JP
+                D_8AB12694 += 1;
+#endif
                 if (D_8AB1269E == 0) {
+#ifdef VERSION_JP
+                    if (D_8AB12694 >= 0x112) {
+                        D_8AB12694 = 0;
+                    }
+#endif
                     result = func_8AB0699C(0);
                 } else {
+#ifndef VERSION_JP
                     D_8AB12694 += 1;
+#endif
                     if (D_8AB12694 >= 0xA) {
                         result = func_8AB073F4(0);
                     } else {

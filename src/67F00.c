@@ -72,7 +72,7 @@ void MoveRelearner_InitPartySelection(struct Func800675A0Source *arg0, void *arg
     for (i = 0; i < 6; i++) {
         ((Func80067454Copy *)arg0)[i] = ((Func80067454Copy *)src)[i];
     }
-    ((u8 *)arg0)[0x240] = 0;
+    ((u8 *)arg0)[US_JP(0x240, 0x228)] = 0;
 }
 
 
@@ -100,8 +100,8 @@ void GymLeaderCastle_RunMoveRelearner(void *arg0) {
 
     sp24 = 0;
     main_pool_push_state(0x777A7063);
-    sp2C = main_pool_alloc(0x248, 0);
-    sp28 = main_pool_alloc(0x64, 0);
+    sp2C = main_pool_alloc(US_JP(0x248, 0x230), 0);
+    sp28 = main_pool_alloc(US_JP(0x64, 0x60), 0);
     func_800354B4(0xA, 0, 0);
     main_pool_push_state(0x77617A61);
     MoveRelearner_InitPartySelection(sp2C, arg0);
@@ -376,7 +376,7 @@ void Game_State09_GymLeaderCastle(void) {
     s32 sp2B4;
     s32 sp2B0;
     u8 sp288[0x28];
-    u8 sp78[0x210];
+    u8 sp78[US_JP(0x210, 0x1F8)];
     s32 sp74;
     u16 sp72;
     SceneConfig67B8C config;

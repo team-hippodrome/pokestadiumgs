@@ -265,7 +265,7 @@ void Audio_StopBattleSfx(u32 arg0, s32 arg1) {
 }
 
 extern struct {
-    u8 pad[0x9C4];
+    u8 pad[US_JP(0x9C4, 0x964)];
     u8 unk_9C4;
 } *D_800D1B70;
 extern f32 __cosf(f32);

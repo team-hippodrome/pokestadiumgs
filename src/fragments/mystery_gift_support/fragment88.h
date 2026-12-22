@@ -11,7 +11,7 @@ typedef struct Fragment88GiftPokemon {
 } Fragment88GiftPokemon;
 
 typedef struct Fragment88GiftTeam {
-    u8 name[11];
+    u8 name[US_JP(11, 6)];
     u8 version;
     Fragment88GiftPokemon pokemon[6];
     u8 marker;

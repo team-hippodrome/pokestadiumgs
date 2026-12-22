@@ -831,7 +831,9 @@ scale:
         D_8AF300B8->unk_48 = 120.0f;
         D_8AF300B8->unk_4C = 180.0f;
     }
+#ifndef VERSION_JP
     func_8AC0080C(4);
+#endif
 }
 
 void func_8AF11358(f32 *arg0, f32 arg1, f32 arg2) {
@@ -1439,11 +1441,11 @@ void func_8AF12A4C(u8 *record) {
     D_8AF31D78 = func_8AF129F8(id);
     if (D_8AF31D78 >= 0) {
         D_8AF3118C->unk_32 = D_8AF31D78 + 0xA8;
-        D_8AF3118C->unk_02 |= 1;
-        D_8AF31190->unk_02 |= 1;
+        D_8AF3118C->unk_02 |= US_JP(1, 2);
+        D_8AF31190->unk_02 |= US_JP(1, 2);
     } else {
-        D_8AF3118C->unk_02 &= ~1;
-        D_8AF31190->unk_02 &= ~1;
+        D_8AF3118C->unk_02 &= ~US_JP(1, 2);
+        D_8AF31190->unk_02 &= ~US_JP(1, 2);
     }
     if (record[2] != 0) {
         D_8AF31180->unk_32 = 0xA2;
@@ -1631,6 +1633,9 @@ s32 func_8AF133C0(void) {
     } else if (pressed & 0x4000) {
         func_8AF00130(3);
         result = 13;
+#ifdef VERSION_JP
+        func_8AC0080C(4);
+#endif
     } else {
         repeat = ((struct MenuInputState *)D_8AF263C0)->repeat;
         if ((repeat & 0x100) && D_8AF316A4 < 3) {
@@ -1702,8 +1707,10 @@ void func_8AF13718(void) {
     x2 = *(s16 *)((u8 *)D_8AF31184 + 0xC) + *(s16 *)((u8 *)D_8AF31184 + 8);
     y2 = *(s16 *)((u8 *)D_8AF31184 + 0xE) + *(s16 *)((u8 *)D_8AF31184 + 0xA);
     func_8AC0077C(x, y, x2, y2);
+#ifndef VERSION_JP
     D_8AF3118C->unk_02 &= 0xFFFD;
     D_8AF31190->unk_02 &= 0xFFFD;
+#endif
     Font_ResetDrawState();
     Font_SetActive(4, 0);
     entry = D_8AF316C8;
@@ -1730,15 +1737,21 @@ void func_8AF13718(void) {
                     }
                     color = &D_8AC081B0[entry->palette];
                     Font_SetEnvColor(color->r, color->g, color->b, alpha);
+#ifdef VERSION_JP
+                    if (col == D_8AF316A4 && row == D_8AF316A6) {
+#else
                     if (col == D_8AF316A4 && row == D_8AF316A6 && (D_8AF3118C->unk_02 & 1)) {
+#endif
                         p = &tmp;
                         *p = *color;
                         tmp.a = 0xFF;
                         *(F8AF13718_Word *)((u8 *)D_8AF3118C + 0x28) = *(F8AF13718_Word *)p;
                         *(F8AF13718_Word *)((u8 *)D_8AF3118C + 0x2C) = *(F8AF13718_Word *)p;
                         *(F8AF13718_Word *)((u8 *)D_8AF31190 + 0x2C) = *(F8AF13718_Word *)p;
+#ifndef VERSION_JP
                         D_8AF3118C->unk_02 |= 2;
                         D_8AF31190->unk_02 |= 2;
+#endif
                     }
                     Font_Printf(px, py, Text_GetString(6, kind - 1));
                 }

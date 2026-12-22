@@ -22,7 +22,9 @@ void func_87F0C650(void *arg0) {
     state->active = 0;
     state->pending = 0;
     ResourceManager_LoadTextureFile(0x139);
+#ifndef VERSION_JP
     func_8004C4B0(0x16);
+#endif
 }
 
 void func_87F0C694(void *arg0, s32 arg1) {
@@ -59,6 +61,7 @@ s32 func_87F0C6F4(FadeTimer* timer) {
     return result;
 }
 
+#ifndef VERSION_JP
 void func_87F0C7B0(FadeTimer* unused) {
     static s32 scrollPosition = 0xA0;
     const char* text;
@@ -76,12 +79,15 @@ void func_87F0C7B0(FadeTimer* unused) {
         Font_EndDraw();
     }
 }
+#endif
 void func_87F0C88C(FadeTimer* timer) {
     if ((*(u32*)((u8*)timer + 8) >> 31)) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         Texture_Draw(0xC7, 0xB6, ResourceManager_GetTexture(0x139, 0), 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
+#ifndef VERSION_JP
         func_87F0C7B0(timer);
+#endif
     }
 }
 

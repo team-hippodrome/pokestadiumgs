@@ -27,7 +27,7 @@ typedef struct Fragment12Rows {
     /* 0xCB0 */ s8 unk_CB0;
 } Fragment12Rows;
 
-typedef struct Fragment12SelectionEntry { s32 words[22]; } Fragment12SelectionEntry;
+typedef struct Fragment12SelectionEntry { s32 words[US_JP(22, 21)]; } Fragment12SelectionEntry;
 
 typedef struct Fragment12SelectionPayloads {
     /* 0x0000 */ u8 header[0x40];
@@ -36,13 +36,13 @@ typedef struct Fragment12SelectionPayloads {
 } Fragment12SelectionPayloads;
 
 typedef struct {
-  u8 padding[0x18F58];
+  u8 padding[US_JP(0x18F58, 0x18EF8)];
   s32 finished;
   s32 activated;
 } F81406AACStoreView;
 
 typedef struct {
-  u8 padding[0xF48];
+  u8 padding[US_JP(0xF48, 0xEE8)];
   s32 active[4];
   s32 finished;
   s32 activated;

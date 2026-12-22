@@ -19,14 +19,20 @@ const char D_84302AD4[] = "SetWaza4\n";
 const char D_84302AE0[] = "SetItem\n";
 const char D_84302AEC[] = "SetupLearnWaza\n";
 const char D_84302AFC[] = "ShuffleWaza\n";
+#ifndef VERSION_JP
 const char D_84302B0C[] = "SetPP\n";
+#endif
 const char D_84302B14[] = "ShufflePokeMon\n";
 const char D_84302B24[] = "SetPokeMonData\n";
 // The five-byte species name template func_84301DEC copies into each party record. Its
 // nonmatchings .s carried these bytes in its .rodata section; this definition keeps the
 // object's .rodata (the [0x4201D0, .rodata, fragments/81/fragment81_code] subsegment)
 // byte-identical now that the function is C.
+#ifdef VERSION_JP
+const u8 D_84302B34[] = "\xA4\xC0\xA4\xA4\xA4\xCF\xA4\xC1";
+#else
 const u8 D_84302B34[] = "DAI8";
+#endif
 
 u8 HeldItem_ForSpecies_fragment81(u8 species) {
     u8 item = 0;
@@ -293,7 +299,7 @@ u8 func_843007BC(u8 arg0, u8 arg1) {
         if (p[0] != 0 && p[1] == arg1) {
             return 1;
         }
-        p += 0x58;
+        p += US_JP(0x58, 0x54);
     }
     return 0;
 }
@@ -309,7 +315,7 @@ s32 func_84300858(u8 arg0) {
             return 0;
         }
         i++;
-        p += 0x58;
+        p += US_JP(0x58, 0x54);
     }
     return 1;
 }
@@ -344,7 +350,7 @@ s32 func_84300928(u8 arg0) {
             q++;
         }
         i++;
-        p += 0x58;
+        p += US_JP(0x58, 0x54);
     }
     return 1;
 }
@@ -648,7 +654,11 @@ u8 func_843016CC(u8 *arg0) {
     return item;
 }
 
+#ifdef VERSION_JP
+extern s32 Pokemon_IsMoveLegalAnyVersion(s32, s32, s32);
+#else
 extern s32 Pokemon_IsMoveLegalAnyVersion(u8, u8, u8);
+#endif
 extern s32 Pokemon_IsMoveLegalGoldSilver(u8, u8, u8);
 s32 func_84301838(u8 arg0, u8 arg1, u8 arg2) {
     if (D_84302C8C != 0) {
@@ -777,16 +787,29 @@ void func_84301C58(u8 *arg0) {
 }
 
 void TeamRoster_Shuffle_fragment81(void) {
+#ifndef VERSION_JP
     u32 value;
+#endif
     u8 index;
-    Fragment81PokemonRecord saved;
+#ifdef VERSION_JP
     s32 i;
+#endif
+    Fragment81PokemonRecord saved;
+#ifndef VERSION_JP
+    s32 i;
+#endif
 
     i = 10;
     while (i-- > 0) {
+#ifdef VERSION_JP
+        index = Math_NextLcg() % 6;
+#else
         value = Math_NextLcg();
+#endif
         saved = ((Fragment81PokemonRecord *)D_84302C80)[0];
+#ifndef VERSION_JP
         index = value % 6;
+#endif
         ((Fragment81PokemonRecord *)D_84302C80)[0] = ((Fragment81PokemonRecord *)D_84302C80)[index];
         ((Fragment81PokemonRecord *)D_84302C80)[index] = saved;
     }
@@ -850,7 +873,7 @@ void func_84301DEC(void *arg0) {
         *(Fragment81PokemonName *)(((u8 *)arg0) + 0x40) = *(Fragment81PokemonName *)D_84302B34;
         GbText_EncodeName(((u8 *)arg0) + 0x4C, ((u8 *)arg0) + 0x40);
         Text_CopySpeciesName((s32)(((u8 *)arg0) + 0x34), ((u8 *)arg0)[0]);
-        arg0 = ((u8 *)arg0) + 0x58;
+        arg0 = ((u8 *)arg0) + US_JP(0x58, 0x54);
         D_84302C88.count = D_84302C88.count + 1;
         D_84302C88.unk_0C = D_84302C88.unk_0C + D_84302CA0.base_stat_total;
         D_84302C88.stat_limit = (s32)D_84302C88.unk_0C / (s32)D_84302C88.count;
@@ -878,6 +901,9 @@ extern Fragment81RulePrefix D_84302A44[];
 void func_84302148(u8 *arg0, u8 arg1, s32 arg2) {
     D_84302C80 = arg0;
     if (D_84302C80 != NULL) {
+#ifdef VERSION_JP
+        func_8004C4B0(6);
+#endif
         _bzero(&D_84302C88, 24);
         Math_SeedLcg(osGetCount());
         D_84302C88.selector = BattleSetup_GetRoom() - 1;
@@ -895,5 +921,8 @@ void func_84302148(u8 *arg0, u8 arg1, s32 arg2) {
             D_84302C88.rules = &D_84302A44[Math_NextLcg() % 6];
         }
         func_84301DEC(arg0);
+#ifdef VERSION_JP
+        func_8004C504(6);
+#endif
     }
 }

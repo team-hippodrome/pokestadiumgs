@@ -670,4 +670,12 @@
 #define ABC_ZUBAT 252
 #define ABC_PKMN_252 253
 
+/* A team with the trainer's name and ID in front of its six Pokemon. */
+typedef struct GbTeam {
+    /* 0x000 */ s8 name[12];
+    /* 0x00C */ u16 trainerId;
+    /* 0x00E */ u8 pad_00E[2];
+    /* 0x010 */ u8 pokemon[6][US_JP(0x58, 0x54)];
+} GbTeam;
+
 #endif /* POKEMON_H */

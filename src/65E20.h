@@ -11,7 +11,7 @@ typedef struct unk_D_8009DEA4 {
 } unk_D_8009DEA4;
 
 typedef struct unk_func_80065220 {
-    /* 0x000 */ u8 pad_000[0x9C3];
+    /* 0x000 */ u8 pad_000[US_JP(0x9C3, 0x963)];
     /* 0x9C3 */ u8 unk_9C3;
     /* 0x9C4 */ u8 pad_9C4[0x10];
     /* 0x9D4 */ s32 unk_9D4;

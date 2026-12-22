@@ -341,6 +341,7 @@ void func_82901A6C(void) {
     }
 }
 
+#ifndef VERSION_JP
 /* mkdraft:func_82901AE0 begin */
 extern void *Text_GetString(s32 arg0, s32 arg1);
 extern s32 Font_MeasureTextExtent(s32 font, s32 flags, const char *format, ...);
@@ -376,6 +377,7 @@ void func_82901AE0(void) {
     }
 }
 /* mkdraft:func_82901AE0 end */
+#endif
 
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillRectangle(void *, s32, s32, s32, s32, s32);
@@ -387,13 +389,17 @@ void func_82901BA8(void) {
     } else {
         GfxImage_FillRectangle(&D_800D0510, D_829188B0[3], D_829188B0[4], D_829188B0[1], D_829188B0[2], 1);
     }
+#ifndef VERSION_JP
     if ((func_800061EC() & 1) == 0) {
         GfxImage_FillRectangle(&D_800D0510, 0, 0x190, 0x280, 0x1C, 1);
     }
+#endif
     GeoRender_AdvanceFrameCounter();
     func_82901A6C();
     func_829016B0();
+#ifndef VERSION_JP
     func_82901AE0();
+#endif
     BgStage_AdvanceFrame();
 }
 
@@ -765,11 +771,15 @@ s32 func_82902808(s32 arg0, M2C_UNK arg1) {
     main_pool_push_state(0x4F50454E);
     Gfx_InitDisplayListBuffers(0x14000, 0);
     sp24 = func_800082E0(1, 0, 2, 1, 2, 1);
-    ResourceManager_Init(3);
-    func_8004C4B0(0x16);
+    ResourceManager_Init(US_JP(3, 1));
+#ifndef VERSION_JP
+    func_8004C4B0(US_JP(0x16, 0x158));
+#endif
     ResourceManager_LoadTextureFile(0x158);
     func_82902920();
+#ifndef VERSION_JP
     Font_Init(0x10, 0);
+#endif
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_8290277C();
     StageContext_Activate(sp24);

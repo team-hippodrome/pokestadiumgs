@@ -70,7 +70,11 @@ void TextMode8_InitCpuAnswerSettings(void) {
     row = (TextMode8AnswerRow *)D_8AB12CB0;
     for (i = 0; i < 4; i++) {
         delay_draw = func_8AB023EC(upper_delay - lower_delay + 1);
+#ifdef VERSION_JP
+        row->delay_frames = (60 / 2) * (delay_draw + lower_delay);
+#else
         row->delay_frames = (Display_GetRefreshRate() / 2) * (lower_delay + delay_draw);
+#endif
         row->correct_chance = func_8AB023EC(upper_chance - lower_chance + 1) + lower_chance;
         row++;
     }
@@ -592,7 +596,11 @@ s32 TextMode8_RevealPromptText(void) {
         }
     }
     *cursor = 0;
+#ifdef VERSION_JP
+    if ((D_8AB1268C % 3) == 0) {
+#else
     if ((D_8AB1268C & 1) == 0) {
+#endif
         if (HAL_Strcmp((s8 *)last, D_8AB112C4) == 0) {
             func_8AB00BA4(0x1000D, 0, 0);
         } else {
@@ -782,16 +790,27 @@ s32 func_8AB0EF44(s32 arg0) {
 s32 func_8AB0F0A8(s32 arg0) {
     s16 n;
     s32 result;
+#ifdef VERSION_JP
+    s32 *frames = &D_8AB17240;
+#endif
     result = 0x29;
     switch (arg0) {
     case 0:
         D_8AB1269C = 0x14;
+#ifdef VERSION_JP
+        *frames = 0;
+#else
         D_8AB17240 = 0;
+#endif
         break;
     case 1:
         func_8AB01728();
         TextMode8_HandleAnswerInput();
+#ifdef VERSION_JP
+        if (*frames % (60 / 4) == 0) {
+#else
         if (D_8AB17240 % (Display_GetRefreshRate() / 4) == 0) {
+#endif
             D_8AB1269C--;
             if (D_8AB1269C < 0) {
                 D_8AB1269C = 0;
@@ -801,7 +820,11 @@ s32 func_8AB0F0A8(s32 arg0) {
                 D_8AB17230 = 1;
             }
         }
+#ifdef VERSION_JP
+        if (*frames % ((60 / 4) * 2) == 0) {
+#else
         if (D_8AB17240 % ((Display_GetRefreshRate() / 4) * 2) == 0) {
+#endif
             n = D_8AB1269C / 2 + 1;
             if (D_8AB17230 == 0) {
                 func_8AB00BA4(0x65, n, 0);
@@ -811,7 +834,11 @@ s32 func_8AB0F0A8(s32 arg0) {
             result = TextMode8_HandleRowCleanupState(0);
         }
         result = func_8AB0EED8(result);
+#ifdef VERSION_JP
+        (*frames)++;
+#else
         D_8AB17240++;
+#endif
         break;
     case 2:
         break;
@@ -867,7 +894,11 @@ s32 TextMode8_HandleRowCleanupState(s32 phase) {
     case 1:
         *counter += 1;
         TextHighlight_AnimateScales();
+#ifdef VERSION_JP
+        if (*counter == 60 / 4) {
+#else
         if (*counter == Display_GetRefreshRate() / 4) {
+#endif
             func_8AB00BA4(102, 0, 0);
         }
         if (*counter >= 31) {

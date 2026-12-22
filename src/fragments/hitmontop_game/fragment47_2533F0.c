@@ -44,7 +44,7 @@ s32 func_8600CE80(s32 arg0) {
             if (StageContext_GetFadeMode() == 0) {
                 if (((Fragment47StageFlags *)(D_8600E110 + 0x75C0))->active) {
                     result = 1;
-                    if ((*(u8 **)(D_8600E110 + 0x7580))[0x2180] == 4) {
+                    if ((*(u8 **)(D_8600E110 + 0x7580))[US_JP(0x2180, 0x2018)] == 4) {
                         if (!((Fragment47StageFlags *)(D_8600E110 + 0x75C0))->skip) {
                             func_87F0C930(D_86019060);
                         }
@@ -100,7 +100,7 @@ s32 func_8600CFDC(s32 arg0, void *arg1) {
     s32 temp_v0;
     s32 sp20;
 
-    if ((*(u8 *)((u8 *)arg1 + 0x2180)) == 4) {
+    if ((*(u8 *)((u8 *)arg1 + US_JP(0x2180, 0x2018))) == 4) {
         Audio_HandleEngineCommand(0xFFF);
     }
     main_pool_push_state(0x4D474B50);
@@ -125,7 +125,7 @@ s32 func_8600CFDC(s32 arg0, void *arg1) {
     // (diff score 35, 7 lines).
     if (1) {
     }
-    temp_v0 = (*(u8 **)(D_8600E110 + 0x7580))[0x2180];
+    temp_v0 = (*(u8 **)(D_8600E110 + 0x7580))[US_JP(0x2180, 0x2018)];
     if (temp_v0 == 4) {
         return 3;
     }

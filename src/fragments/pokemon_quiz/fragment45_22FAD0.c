@@ -326,7 +326,11 @@ s32 func_8AB0B54C(s32 arg0) {
 }
 
 s32 func_8AB0B5E0(s32 arg0) {
+#ifdef VERSION_JP
+    if ((D_8AB16F6C >= 0) && (((u32) D_8AB1268C % (u32) (60 / 2)) == 0)) {
+#else
     if ((D_8AB16F6C >= 0) && (((u32) D_8AB1268C % (u32) (Display_GetRefreshRate() / 2)) == 0)) {
+#endif
         D_8AB16F6C -= 1;
         if (D_8AB16F6C < 0) {
             D_8AB16F6C = 0;
@@ -601,7 +605,11 @@ s32 func_8AB0BE4C(void) {
         }
     }
     *cursor = 0;
+#ifdef VERSION_JP
+    if ((D_8AB1268C % 3) == 0) {
+#else
     if ((D_8AB1268C & 1) == 0) {
+#endif
         if (HAL_Strcmp((s8 *)last, D_8AB112BC) == 0) {
             func_8AB00BA4(65549, 0, 0);
         } else {
@@ -718,7 +726,7 @@ void func_8AB0BF80(void) {
                 *(s16 *)((u8 *)D_8AB16F48[3] + 0x26) = i + 6;
                 func_8AB00B98(D_8AB12668[3], 0xFFFF00FFU);
             }
-            if (*(s32 *)(row + 12) == 0 && *(s16 *)(row + 2) >= 0x8D) {
+            if (*(s32 *)(row + 12) == 0 && *(s16 *)(row + 2) >= US_JP(0x8D, 0x92)) {
                 D_8AB112A0 = 1;
                 *(s32 *)(row + 8) = 1;
             }
@@ -802,16 +810,27 @@ s32 func_8AB0C414(s32 arg0) {
 s32 func_8AB0C5CC(s32 arg0) {
     s16 n;
     s32 result;
+#ifdef VERSION_JP
+    s32 *frames = &D_8AB16F8C;
+#endif
     result = 0x35;
     switch (arg0) {
     case 0:
         D_8AB1269C = 0x14;
+#ifdef VERSION_JP
+        *frames = 0;
+#else
         D_8AB16F8C = 0;
+#endif
         break;
     case 1:
         func_8AB01728();
         func_8AB0BF80();
+#ifdef VERSION_JP
+        if (*frames % (60 / 4) == 0) {
+#else
         if (D_8AB16F8C % (Display_GetRefreshRate() / 4) == 0) {
+#endif
             D_8AB1269C--;
             if (D_8AB1269C < 0) {
                 D_8AB1269C = 0;
@@ -821,7 +840,11 @@ s32 func_8AB0C5CC(s32 arg0) {
                 D_8AB16F86 = 1;
             }
         }
+#ifdef VERSION_JP
+        if (*frames % ((60 / 4) * 2) == 0) {
+#else
         if (D_8AB16F8C % ((Display_GetRefreshRate() / 4) * 2) == 0) {
+#endif
             n = D_8AB1269C / 2 + 1;
             if (D_8AB16F86 == 0) {
                 func_8AB00BA4(0x65, n, 0);
@@ -831,7 +854,11 @@ s32 func_8AB0C5CC(s32 arg0) {
             result = func_8AB0C7FC(0);
         }
         result = func_8AB0B5E0(result);
+#ifdef VERSION_JP
+        (*frames)++;
+#else
         D_8AB16F8C++;
+#endif
         break;
     case 2:
         break;
@@ -897,7 +924,11 @@ s32 func_8AB0C7FC(s32 arg0) {
     case 1:
         *counter += 1;
         TextHighlight_AnimateScales();
+#ifdef VERSION_JP
+        if (*counter == 60 / 4) {
+#else
         if (*counter == Display_GetRefreshRate() / 4) {
+#endif
             func_8AB00BA4(0x66, 0, 0);
         }
         if (*counter >= 0x1F) {

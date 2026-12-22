@@ -233,7 +233,7 @@ legacy:
 scratch.bank = &D_800901B4;
 if (D_80090B80 != 1) {
 AudioThread_QueueCmdS32(0x82010000, 0);
-AudioThread_QueueCmdF32(0x41010000, 0.63f);
+AudioThread_QueueCmdF32(0x41010000, US_JP(0.63f, 0.7f));
 AudioThread_ScheduleProcessCmds();
 AudioThread_QueueCmdS32(0xF8000000, 0);
 AudioThread_QueueCmdS32(0xF8000000, 0);

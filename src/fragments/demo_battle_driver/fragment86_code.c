@@ -8,7 +8,7 @@
 #include "36300.h"
 #include "4C2E0.h"
 
-const char D_84400C40[] = "SATORU";
+const char D_84400C40[] = US_JP("SATORU", "\xA4\xB5\xA4\xC8\xA4\xEB");
 
 // Seven bytes copied from the original trainer-name string "SATORU".
 
@@ -355,23 +355,23 @@ void Teams_GenerateLevel100_fragment86(u8 *teams, u32 selector) {
     D_84400F30 = 0;
     func_84400090(D_84401138);
     for (i = 0; i < 2; i++) {
-        team = teams + i * 1248;
+        team = teams + i * US_JP(1248, 1200);
         team[2] = 1;
         team[7] = 3;
         team[8] = 3;
         team[9] = 3;
         team[3] = 3;
         for (j = 0; j < 3; j++) {
-            Pokemon_GenerateLevel100_fragment86(team + 24 + j * 88, group);
+            Pokemon_GenerateLevel100_fragment86(team + 24 + j * US_JP(88, 84), group);
         }
     }
     team = teams;
-    other = teams + 1272;
+    other = teams + US_JP(1272, 1224);
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 3; j++) {
-            MoveSelection_AssignThree_fragment86(team + 24 + j * 88, other + j * 88);
+            MoveSelection_AssignThree_fragment86(team + 24 + j * US_JP(88, 84), other + j * US_JP(88, 84));
         }
-        team += 1248;
-        other -= 1248;
+        team += US_JP(1248, 1200);
+        other -= US_JP(1248, 1200);
     }
 }

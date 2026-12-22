@@ -26,15 +26,15 @@
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/mobile_stadium/fragment7_BA250/D_8300F954.s")
 
 
-void func_83000020(s32 arg0) { struct State { u8 pad[0x4E038]; u8 f0; u8 f1; u8 pad2[2]; f32 f2; }; struct State *p0 = (struct State *)(u32)arg0; struct State *p1 = (struct State *)(u32)arg0; p0->f1 = 0; p1->f0 = p1->f1; p0->f2 = 0.0f; }
+void func_83000020(s32 arg0) { struct State { u8 pad[US_JP(0x4E038, 0x4DBA0)]; u8 f0; u8 f1; u8 pad2[2]; f32 f2; }; struct State *p0 = (struct State *)(u32)arg0; struct State *p1 = (struct State *)(u32)arg0; p0->f1 = 0; p1->f0 = p1->f1; p0->f2 = 0.0f; }
 
-s32 func_83000058(void *arg0) { struct Record { u8 pad[0x1D]; u8 value; u8 tail[0x3A]; }; s32 best = 0; s32 count = 0; s32 i; s32 j; s32 k; struct Record *p = (struct Record *)arg0; while (count < 6) { if (p->pad[0] == 0) break; best += p->value; count++; p++; } for (i = 0; i < count; i++) for (j = i + 1; j < count; j++) for (k = j + 1; k < count; k++) { struct Record *q = (struct Record *)arg0; s32 sum = q[i].value + q[j].value + q[k].value; if (best >= sum) best = sum; } return best; }
+s32 func_83000058(void *arg0) { struct Record { u8 pad[0x1D]; u8 value; u8 tail[US_JP(0x3A, 0x36)]; }; s32 best = 0; s32 count = 0; s32 i; s32 j; s32 k; struct Record *p = (struct Record *)arg0; while (count < 6) { if (p->pad[0] == 0) break; best += p->value; count++; p++; } for (i = 0; i < count; i++) for (j = i + 1; j < count; j++) for (k = j + 1; k < count; k++) { struct Record *q = (struct Record *)arg0; s32 sum = q[i].value + q[j].value + q[k].value; if (best >= sum) best = sum; } return best; }
 
 extern void _bzero(void *, s32);
 void func_8300021C(s32 arg0) {
-    _bzero((u8 *)(u32)arg0 + 0x3FF18, 8);
-    _bzero((u8 *)(u32)arg0 + 0x3FF20, 8);
-    *(s32 *)((u8 *)(u32)arg0 + 0x3FF28) = 0;
+    _bzero((u8 *)(u32)arg0 + US_JP(0x3FF18, 0x3FA80), 8);
+    _bzero((u8 *)(u32)arg0 + US_JP(0x3FF20, 0x3FA88), 8);
+    *(s32 *)((u8 *)(u32)arg0 + US_JP(0x3FF28, 0x3FA90)) = 0;
 }
 
 /* mkdraft:func_83000274 begin */
@@ -90,7 +90,7 @@ s32 func_83000274(void *arg0, void *arg1, void *arg2)
       break;
     }
     st.total += *((u8 *) (record + 0x1D));
-    record += 0x58;
+    record += US_JP(0x58, 0x54);
     n++;
   }
 
@@ -110,7 +110,7 @@ s32 func_83000274(void *arg0, void *arg1, void *arg2)
     conflict = 0;
     for (i = 0; i < n; i++)
     {
-      record = ((u8 *) arg2) + (i * 0x58);
+      record = ((u8 *) arg2) + (i * US_JP(0x58, 0x54));
       if ((*((u8 *) (record + 1))) == 0)
       {
         continue;
@@ -121,7 +121,7 @@ s32 func_83000274(void *arg0, void *arg1, void *arg2)
       }
       for (j = i + 1; j < n; j++)
       {
-        other = ((u8 *) arg2) + (j * 0x58);
+        other = ((u8 *) arg2) + (j * US_JP(0x58, 0x54));
         if ((*((u8 *) (other + 1))) == 0)
         {
           continue;
@@ -152,7 +152,7 @@ s32 func_83000274(void *arg0, void *arg1, void *arg2)
     {
       for (j = i + 1; j < n; j++)
       {
-        if ((*(((u8 *) arg2) + (i * 0x58))) == (*((u8 *) (((u8 *) arg2) + (j * 0x58)))))
+        if ((*(((u8 *) arg2) + (i * US_JP(0x58, 0x54)))) == (*((u8 *) (((u8 *) arg2) + (j * US_JP(0x58, 0x54))))))
         {
           *((u8 *) (((u8 *) arg0) + 5)) |= (1 << i) | (1 << j);
           duplicate = 1;
@@ -168,7 +168,7 @@ s32 func_83000274(void *arg0, void *arg1, void *arg2)
   }
   for (i = 0; i < n; i++)
   {
-    if (((*((u8 *) ((((u8 *) arg2) + (i * 0x58)) + 0x1D))) < (*((u8 *) (((u8 *) arg1) + 0x36)))) || ((*((u8 *) (((u8 *) arg1) + 0x37))) < (*((u8 *) ((((u8 *) arg2) + (i * 0x58)) + 0x1D)))))
+    if (((*((u8 *) ((((u8 *) arg2) + (i * US_JP(0x58, 0x54))) + 0x1D))) < (*((u8 *) (((u8 *) arg1) + 0x36)))) || ((*((u8 *) (((u8 *) arg1) + 0x37))) < (*((u8 *) ((((u8 *) arg2) + (i * US_JP(0x58, 0x54))) + 0x1D)))))
     {
       *((u8 *) (((u8 *) arg0) + 4)) = 3;
       *((u8 *) (((u8 *) arg0) + 7)) |= 1 << i;
@@ -177,7 +177,7 @@ s32 func_83000274(void *arg0, void *arg1, void *arg2)
 
   for (i = 0; i < n; i++)
   {
-    if (BitArray_Test((s32) (((u8 *) arg1) + 0x14), (*((u8 *) (((u8 *) arg2) + (i * 0x58)))) - 1) == 0)
+    if (BitArray_Test((s32) (((u8 *) arg1) + 0x14), (*((u8 *) (((u8 *) arg2) + (i * US_JP(0x58, 0x54))))) - 1) == 0)
     {
       *((u8 *) (((u8 *) arg0) + 4)) = 4;
       *((u8 *) (((u8 *) arg0) + 5)) |= 1 << i;
@@ -186,7 +186,7 @@ s32 func_83000274(void *arg0, void *arg1, void *arg2)
 
   for (i = 0; i < n; i++)
   {
-    record = ((u8 *) arg2) + (i * 0x58);
+    record = ((u8 *) arg2) + (i * US_JP(0x58, 0x54));
     if ((((*((u8 *) (record + 0x1E))) & 1) != 0) || ((*((u8 *) record)) >= 0xFC))
     {
       *((u8 *) (((u8 *) arg0) + 4)) = 4;
@@ -227,8 +227,8 @@ void func_830009D8(s32 arg0, void *arg1, void *arg2) {
         u8 pad5[3];
     } SubState;
     typedef struct {
-        u8 pad_00[0x3FB60];
-        u8 unk_3FB60[0x3B8];
+        u8 pad_00[US_JP(0x3FB60, 0x3F6E0)];
+        u8 unk_3FB60[US_JP(0x3B8, 0x3A0)];
         SubState unk_3FF18;
         SubState unk_3FF20;
         s32 unk_3FF28;
@@ -302,15 +302,15 @@ s32 func_83000BC0(u8 arg0, u8 arg1) {
 
 typedef struct { u8 bytes[68]; } Fragment7RuleRecord;
 typedef struct {
-    u8 unk_00000[0x3A06D];
+    u8 unk_00000[US_JP(0x3A06D, 0x39E2D)];
     u8 saved_count;
     u8 unk_3A06E[2];
     Fragment7RuleRecord saved[8];
-    u8 unk_3A290[0x3FB60 - 0x3A290];
-    u8 entries[6][88];
+    u8 unk_3A290[US_JP(0x3FB60, 0x3F6E0) - US_JP(0x3A290, 0x3A050)];
+    u8 entries[6][US_JP(88, 84)];
     u8 unk_3FD70[4];
     Fragment7RuleRecord fixed[4];
-    u8 unk_3FE84[0x3FED0 - 0x3FE84];
+    u8 unk_3FE84[US_JP(0x3FED0, 0x3FA38) - US_JP(0x3FE84, 0x3F9EC)];
     s32 fixed_status[4];
     s32 saved_status[8];
 } Fragment7RuleCheckState;
@@ -341,10 +341,10 @@ extern u8 *Icon_LoadForPokemon(u8 *, s32, u8 *);
 void func_83000E40(s32 arg0, s32 arg1)
 {
   struct Record { u8 data[0x3C]; };
-  struct Group { u8 pad[0x28]; struct Record records[6]; u8 tail[0x4C]; };
+  struct Group { u8 pad[US_JP(0x28, 0x20)]; struct Record records[6]; u8 tail[0x4C]; };
   struct Slot { u8 data[0xC80]; };
-  struct State { u8 pad[0x3FF38]; struct Slot slots[6]; };
-  u8 buffer[0x64];
+  struct State { u8 pad[US_JP(0x3FF38, 0x3FAA0)]; struct Slot slots[6]; };
+  u8 buffer[US_JP(0x64, 0x60)];
   struct Group *a;
   struct State *b;
  a = (struct Group *)(u32)arg0; b = (struct State *)(u32)arg1; arg0 = 0; do { arg1 = 0; do { func_80051830(buffer, &a->records[arg1]);
@@ -359,9 +359,9 @@ void func_83000E40(s32 arg0, s32 arg1)
 
 void func_83000F04(s32 arg0, s32 arg1, s32 arg2)
 {
-    struct Source { u8 pad[0x10]; u8 data[0x48]; };
+    struct Source { u8 pad[0x10]; u8 data[US_JP(0x48, 0x44)]; };
     struct Slot { u8 data[0xC80]; };
-    struct State { u8 pad[0x3FF38]; struct Slot slots[6]; };
+    struct State { u8 pad[US_JP(0x3FF38, 0x3FAA0)]; struct Slot slots[6]; };
     struct Source *p;
     struct State *q;
     q = (struct State *)((u32)arg1); arg2 = 0; p = (struct Source *)((u32)arg0); do {
@@ -380,7 +380,7 @@ void func_83000F98(s32 arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         Fragment7_RefreshCollectionCompatibility(arg0, arg1);
     } else {
-        _bzero((u8 *)(u32)arg0 + 0x3FF20, 8);
+        _bzero((u8 *)(u32)arg0 + US_JP(0x3FF20, 0x3FA88), 8);
     }
 }
 
@@ -426,8 +426,12 @@ void Fragment7_LoadControllerDeck(Fragment7DeckReadState *state) {
         while (count < 6 && Deck_ReadEntries((u8 *)&entry, 1, handle) != 0) {
             Pokemon_HealFully((u8 *)&entry);
             if ((entry.flags & 1) == 0 && entry.species > 0 && entry.species < 252) {
-                *(Fragment7DeckEntry *)((s32)state + count * sizeof(Fragment7DeckEntry) + 0x3FB60) = entry;
+#ifdef VERSION_JP
+                *(Fragment7DeckEntry *)((s32)state + count * sizeof(Fragment7DeckEntry) + US_JP(0x3FB60, 0x3F6E0)) = entry; count++;
+#else
+                *(Fragment7DeckEntry *)((s32)state + count * sizeof(Fragment7DeckEntry) + US_JP(0x3FB60, 0x3F6E0)) = entry;
                 count++;
+#endif
             }
         }
         loaded = count;
@@ -437,14 +441,22 @@ void Fragment7_LoadControllerDeck(Fragment7DeckReadState *state) {
         state->entries[count].species = 0;
     }
     if (state->panel_open != 0 && loaded > 0) {
+#ifdef VERSION_JP
+        u8 *record = (u8 *)state->entries; visual = state->visuals; do {
+#else
         u8 *record = (u8 *)state->entries, *end =
-            (u8 *)(loaded * sizeof(Fragment7DeckVisual) + (u32)state + 0x49538);
+            (u8 *)(loaded * sizeof(Fragment7DeckVisual) + (u32)state + US_JP(0x49538, 0x490A0));
         visual = state->visuals;
         do {
+#endif
             Icon_LoadForPokemon(visual->bytes, 0, record);
             visual++;
             record += sizeof(Fragment7DeckEntry);
+#ifdef VERSION_JP
+        } while ((u8 *)visual != (u8 *)(loaded * sizeof(Fragment7DeckVisual) + (u32)state + 0x490A0));
+#else
         } while ((u8 *)visual != end);
+#endif
     }
     if (controller >= 0 && controller < 4) {
         GbSave_GetTrainerIdAndName(controller, state->identity);
@@ -542,7 +554,7 @@ void Fragment7_DrawModeHeader(s32 definition, u8 *state, Vec2s *origin) {
     WidgetText_DrawRecordWithSetup(&record, origin, weight, 0);
 }
 
-void func_830016BC(void *arg0, s32 arg1) { u8 *p = (u8 *)arg0; s32 *status; if (arg1 == -1) { p[0x1E] = 0x23; Audio_PlayCue(3); } else if (arg1 > 0) { if (arg1 < (s32)p[0x39E49] + 1) { if (p[0x46] == 1) { status = (s32 *)(p + 0x4E040); *status = func_8300AED8(p + 0x3A06C); status = (s32 *)(p + 0x4E040); if (*status != 0) p[0x1E] = 0x28; else p[0x1E] = 0x29; Audio_PlayCue(0x90); } } else { Audio_PlayCue(5); } } }
+void func_830016BC(void *arg0, s32 arg1) { u8 *p = (u8 *)arg0; s32 *status; if (arg1 == -1) { p[0x1E] = 0x23; Audio_PlayCue(3); } else if (arg1 > 0) { if (arg1 < (s32)p[US_JP(0x39E49, 0x39C09)] + 1) { if (p[0x46] == 1) { status = (s32 *)(p + US_JP(0x4E040, 0x4DBA8)); *status = func_8300AED8(p + US_JP(0x3A06C, 0x39E2C)); status = (s32 *)(p + US_JP(0x4E040, 0x4DBA8)); if (*status != 0) p[0x1E] = 0x28; else p[0x1E] = 0x29; Audio_PlayCue(0x90); } } else { Audio_PlayCue(5); } } }
 
 extern void func_8300AC8C(void *, s32, s32, void *);
 extern void func_8300B728(void *, s32, s32, void *);
@@ -556,7 +568,7 @@ void func_83001788(void *arg0, s32 arg1) {
         return;
     }
     if (arg1 > 0) {
-        if (arg1 < ((s32)*(u8 *)((u8 *)(u32)arg0 + 0x3A06D) + 1)) {
+        if (arg1 < ((s32)*(u8 *)((u8 *)(u32)arg0 + US_JP(0x3A06D, 0x39E2D)) + 1)) {
             temp_v0 = *(u8 *)((u8 *)arg0 + 0x46);
             switch (temp_v0) {
             case 1:
@@ -570,7 +582,7 @@ void func_83001788(void *arg0, s32 arg1) {
                     Audio_PlayCue(0x90);
                     return;
                 }
-                func_8300AC8C((u8 *)(u32)arg0 + 0x3A06C, temp_v0_2 - 1, arg1 - 1, arg0);
+                func_8300AC8C((u8 *)(u32)arg0 + US_JP(0x3A06C, 0x39E2C), temp_v0_2 - 1, arg1 - 1, arg0);
                 *(u8 *)((u8 *)arg0 + 0x52) = 0;
                 *(u8 *)((u8 *)arg0 + 0x1E) = 0x23;
                 Audio_PlayCue(0x44);
@@ -619,7 +631,7 @@ void Fragment7_DrawFirstRecordListPanel(s32 definition, void *memory, Vec2s *ori
     weight = func_818055E0((void *)definition, state);
     WidgetResources_DrawRecords(definition, (s32)state, (s32)origin);
     if (weight > 0.01f) {
-        Fragment7_DrawSavedRecordList(state + 0x39E48, origin->x, origin->y, weight);
+        Fragment7_DrawSavedRecordList(state + US_JP(0x39E48, 0x39C08), origin->x, origin->y, weight);
     }
     rect = D_8300C0F4;
     if (state[70] == 1 && (state[31] == 40 || state[31] == 41)) {
@@ -639,7 +651,7 @@ void Fragment7_DrawSecondRecordListPanel(s32 definition, void *memory, Vec2s *or
 
     weight = func_818055E0((void *)definition, state);
     WidgetResources_DrawRecords(definition, (s32)state, (s32)origin);
-    if (weight > 0.01f) Fragment7_DrawSavedRecordList(state + 0x3A06C, origin->x, origin->y, weight);
+    if (weight > 0.01f) Fragment7_DrawSavedRecordList(state + US_JP(0x3A06C, 0x39E2C), origin->x, origin->y, weight);
     rect = D_8300C0FC;
     if (state[82] > 0) {
         rect = *(Fragment7ListRect *)(D_8300C01C + state[82] * 24 - 18);
@@ -647,7 +659,7 @@ void Fragment7_DrawSecondRecordListPanel(s32 definition, void *memory, Vec2s *or
     if (state[31] == 41 && state[70] == 4) {
         rect = *(Fragment7ListRect *)(D_8300C01C + state[77] * 24 - 18);
     }
-    if (state[31] == 41 && state[70] == 1 && func_8300AED8(state + 0x3A06C)) {
+    if (state[31] == 41 && state[70] == 1 && func_8300AED8(state + US_JP(0x3A06C, 0x39E2C))) {
         rect = *(Fragment7ListRect *)(D_8300C01C + state[77] * 24 - 18);
     }
     if (weight > 0.99f && rect.width > 0) {
@@ -657,7 +669,7 @@ void Fragment7_DrawSecondRecordListPanel(s32 definition, void *memory, Vec2s *or
     func_8180567C(definition, state, origin);
 }
 
-void func_83001DAC(void *arg0, s32 arg1) { u8 *p = (u8 *)arg0; s32 *status; if (arg1 == -1) { p[0x1E] = 0x14; Audio_PlayCue(3); } else if (arg1 > 0) { if (arg1 < (s32)((u8 *)(u32)arg0)[0x3A291] + 1) { if (p[0x46] == 1) { status = (s32 *)(p + 0x4E040); *status = func_8300B31C((u8 *)(u32)arg0 + 0x3BDF4); status = (s32 *)((u8 *)(u32)arg0 + 0x4E040); if (*status != 0) p[0x1E] = 0x19; else p[0x1E] = 0x1A; Audio_PlayCue(0x90); } } else { Audio_PlayCue(5); } } }
+void func_83001DAC(void *arg0, s32 arg1) { u8 *p = (u8 *)arg0; s32 *status; if (arg1 == -1) { p[0x1E] = 0x14; Audio_PlayCue(3); } else if (arg1 > 0) { if (arg1 < (s32)((u8 *)(u32)arg0)[US_JP(0x3A291, 0x3A051)] + 1) { if (p[0x46] == 1) { status = (s32 *)(p + US_JP(0x4E040, 0x4DBA8)); *status = func_8300B31C((u8 *)(u32)arg0 + US_JP(0x3BDF4, 0x3BB54)); status = (s32 *)((u8 *)(u32)arg0 + US_JP(0x4E040, 0x4DBA8)); if (*status != 0) p[0x1E] = 0x19; else p[0x1E] = 0x1A; Audio_PlayCue(0x90); } } else { Audio_PlayCue(5); } } }
 
 extern void func_8300B0DC(void *, s32, s32, void *);
 void func_83001E78(void *arg0, s32 arg1) {
@@ -671,7 +683,7 @@ void func_83001E78(void *arg0, s32 arg1) {
     }
     if (arg1 > 0) {
         arg1 += *(u8 *)((u8 *)arg0 + 0x57);
-        if (arg1 < ((s32)*(u8 *)((u8 *)(u32)arg0 + 0x3BDF5) + 1)) {
+        if (arg1 < ((s32)*(u8 *)((u8 *)(u32)arg0 + US_JP(0x3BDF5, 0x3BB55)) + 1)) {
             temp_v0 = *(u8 *)((u8 *)arg0 + 0x46);
             switch (temp_v0) {
             case 1:
@@ -685,7 +697,7 @@ void func_83001E78(void *arg0, s32 arg1) {
                     Audio_PlayCue(0x90);
                     return;
                 }
-                func_8300B0DC((u8 *)(u32)arg0 + 0x3BDF4, arg1 - 1, temp_v0_2 - 1, arg0);
+                func_8300B0DC((u8 *)(u32)arg0 + US_JP(0x3BDF4, 0x3BB54), arg1 - 1, temp_v0_2 - 1, arg0);
                 *(u8 *)((u8 *)arg0 + 0x52) = 0;
                 *(u8 *)((u8 *)arg0 + 0x1E) = 0x14;
                 Audio_PlayCue(0x44);
@@ -710,7 +722,7 @@ void func_83001FA4(void *arg0, s32 arg1) {
         return;
     }
     if (arg1 > 0) {
-        if (arg1 < ((s32)*(u8 *)((u8 *)(u32)arg0 + 0x3EA5D) + 1)) {
+        if (arg1 < ((s32)*(u8 *)((u8 *)(u32)arg0 + US_JP(0x3EA5D, 0x3E69D)) + 1)) {
             temp_v0 = *(u8 *)((u8 *)arg0 + 0x46);
             switch (temp_v0) {
             case 1:
@@ -724,7 +736,7 @@ void func_83001FA4(void *arg0, s32 arg1) {
                     return;
                 }
                 Audio_PlayCue(0x44);
-                func_8300B728((u8 *)(u32)arg0 + 0x3EA5C, arg1 - 1, (s32)*(u8 *)((u8 *)arg0 + 0x52) - 1, arg0);
+                func_8300B728((u8 *)(u32)arg0 + US_JP(0x3EA5C, 0x3E69C), arg1 - 1, (s32)*(u8 *)((u8 *)arg0 + 0x52) - 1, arg0);
                 *(u8 *)((u8 *)arg0 + 0x52) = 0;
                 *(u8 *)((u8 *)arg0 + 0x1E) = 0x1C;
                 return;
@@ -748,13 +760,13 @@ void func_830020CC(void *arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     Font_ResetDrawState();
     for (i = start; i < start + 4; i++) {
         if (i >= ((u8 *)arg0)[1]) break;
-        record = (u8 *)arg0 + i * 0x490 + 4;
+        record = (u8 *)arg0 + i * US_JP(0x490, 0x480) + 4;
         func_8180351C(D_8300F86C);
-        Font_PrintfAligned(arg2 + 0x7E, (s32)((f32)(arg3 + 0x32) + 71.0f * (i - arg1)), D_8300F86C[0], record + 0x468);
+        Font_PrintfAligned(arg2 + 0x7E, (s32)((f32)(arg3 + 0x32) + 71.0f * (i - arg1)), D_8300F86C[0], record + US_JP(0x468, 0x458));
         func_8180351C(D_8300F874);
-        Font_PrintfAligned(arg2 + 0x13, (s32)((f32)(arg3 + 0x48) + 71.0f * (i - arg1)), D_8300F874[0], record + 0xD);
+        Font_PrintfAligned(arg2 + 0x13, (s32)((f32)(arg3 + 0x48) + 71.0f * (i - arg1)), D_8300F874[0], record + US_JP(0xD, 0x8));
         func_8180351C(D_8300F87C);
-        Font_PrintfAligned(arg2 + 0xE9, (s32)((f32)(arg3 + 0x48) + 71.0f * (i - arg1)), D_8300F87C[0], record + 0x1E9);
+        Font_PrintfAligned(arg2 + 0xE9, (s32)((f32)(arg3 + 0x48) + 71.0f * (i - arg1)), D_8300F87C[0], record + US_JP(0x1E9, 0x1DC));
         func_8180351C(D_8300F884);
         Font_PrintfAligned(arg2 + 0x7E, (s32)((f32)(arg3 + 0x50) + 71.0f * (i - arg1)), D_8300F884[0], func_81802168(D_8300F88C));
     }
@@ -799,7 +811,7 @@ void func_83002424(s32 arg0, void *arg1, void *arg2) {
     func_818057D0(arg0, state, arg2);
     func_818006FC(((s16 *)arg2)[0] + 0xD, ((s16 *)arg2)[1] + 0x25, 0xE2, alpha);
     if (alpha > 0.01f) {
-        func_830020CC((u8 *)state + 0x3A290, 0.0f, ((s16 *)arg2)[0], ((s16 *)arg2)[1], alpha);
+        func_830020CC((u8 *)state + US_JP(0x3A290, 0x3A050), 0.0f, ((s16 *)arg2)[0], ((s16 *)arg2)[1], alpha);
     }
     rect = D_8300C3EC;
     if (((u8 *)state)[0x46] == 1 && (((u8 *)state)[0x1F] == 0x19 || ((u8 *)state)[0x1F] == 0x1A)) {
@@ -881,8 +893,8 @@ void Fragment7_DrawRecordSummary(void *definition, u8 *state, Vec2s *origin) {
     entry = NULL;
     func_81805644((s32)definition, (s32)state, (s32)origin);
     func_818006FC(origin->x + 13, origin->y + 37, 226, weight);
-    if (state[0x3D959] > 0) {
-        entry = state + 0x3D95C;
+    if (state[US_JP(0x3D959, 0x3D659)] > 0) {
+        entry = state + US_JP(0x3D95C, 0x3D65C);
     }
     if (entry != NULL) {
         Font_ResetDrawState();
@@ -916,19 +928,19 @@ void func_83002ADC(s32 arg0, void *arg1, Vec2s *arg2) {
     WidgetResources_DrawRecords(arg0, (s32)state, (s32)arg2);
     func_818017A8();
     func_818006FC(arg2->x + 13, arg2->y + 37, 226, scale);
-    if (state[0x3EA5D] <= 0) {
+    if (state[US_JP(0x3EA5D, 0x3E69D)] <= 0) {
         return;
     }
     if (scale > 0.01f) {
         Font_ResetDrawState();
         func_8180351C(&D_8300F898);
         Font_SetEnvColor(255, 255, 255, (s32)(255.0f * scale));
-        for (i = 0; i < state[0x3EA5D]; i++) {
+        for (i = 0; i < state[US_JP(0x3EA5D, 0x3E69D)]; i++) {
             Font_PrintfAligned(arg2->x + (i % 2) * 122 + 65, arg2->y + (i / 2) * 53 + 50,
-                D_8300F898, state + 0x3EA60 + i * 544);
+                D_8300F898, state + US_JP(0x3EA60, 0x3E6A0) + i * US_JP(544, 520));
         }
         Font_EndDraw();
-        for (i = 0; i < state[0x3EA5D]; i++) {
+        for (i = 0; i < state[US_JP(0x3EA5D, 0x3E69D)]; i++) {
             rect2 = *arg2;
             rect2.x += (i % 2) * 122 + 34;
             rect2.y += (i / 2) * 53 + 76;
@@ -940,9 +952,9 @@ void func_83002ADC(s32 arg0, void *arg1, Vec2s *arg2) {
             if ((!arg2->x) && (!arg2->x)) {
             }
         }
-        for (i = 0; i < state[0x3EA5D]; i++) {
+        for (i = 0; i < state[US_JP(0x3EA5D, 0x3E69D)]; i++) {
             func_81800C18((i % 2) * 122 + arg2->x + 53, (i / 2) * 53 + arg2->y + 76, 5,
-                *(u16 *)(state + 0x3EA6C + i * 544));
+                *(u16 *)(state + US_JP(0x3EA6C, 0x3E6AC) + i * US_JP(544, 520)));
         }
     }
     rect = D_8300C45C;
@@ -952,7 +964,7 @@ void func_83002ADC(s32 arg0, void *arg1, Vec2s *arg2) {
     if (state[0x1F] == 33 && state[0x46] == 4) {
         rect = *(Rect02424 *)(D_8300C314 + state[0x50] * 24 - ((0, 18)));
     }
-    if (state[0x1F] == 33 && state[0x46] == 1 && func_8300B988(state + 0x3EA5C)) {
+    if (state[0x1F] == 33 && state[0x46] == 1 && func_8300B988(state + US_JP(0x3EA5C, 0x3E69C))) {
         rect = *(Rect02424 *)(D_8300C314 + state[0x50] * 24 - ((0, 18)));
     }
     if (scale > 0.99f && rect.w > 0) {
@@ -980,7 +992,7 @@ void func_83002F50(void *arg0, s32 arg1) {
             return;
         }
     } else if (arg1 > 0) {
-        if (*(s32 *)((u8 *)(u32)temp_a2 + (arg1 * 4) + 0x3FECC) != 0) {
+        if (*(s32 *)((u8 *)(u32)temp_a2 + (arg1 * 4) + US_JP(0x3FECC, 0x3FA34)) != 0) {
             *(u8 *)((u8 *)temp_a2 + 0x1E) = 0x13;
             Audio_PlayCue(0x8D);
             return;
@@ -1043,11 +1055,11 @@ void func_83003320(void *arg0, void *arg1) {
         u16 flags;
         u8 pad16[0x51 - 0x16];
         u8 selection;
-        u8 pad52[0x3A06D - 0x52];
+        u8 pad52[US_JP(0x3A06D, 0x39E2D) - 0x52];
         u8 count;
         u8 pad3A06E[2];
         struct Record records[1];
-        u8 pad3A0B4[0x3FD74 - 0x3A0B4];
+        u8 pad3A0B4[US_JP(0x3FD74, 0x3F8DC) - US_JP(0x3A0B4, 0x39E74)];
         struct Record fixed[4];
         struct Record selected;
         s32 state;
@@ -1085,9 +1097,9 @@ extern f32 func_818014A8(void);
 extern void Icon_Draw(s32, s32, u8 *, s32, s32);
 extern u8 D_8300F8A0[], D_8300F8A8[], D_8300CEC0[], D_8300CEE0[], D_8300CF20[], D_8300F82C[];
 extern u8 *WidgetTexture_GetDescriptor(void *);
-#define ENT(o) (record + j * 0x58)[o]
+#define ENT(o) (record + j * US_JP(0x58, 0x54))[o]
 void func_830034C8(u8 *state, u8 *record, Vec2s *origin, f32 weight) {
-    u8 *flags = state + 0x3FF20;
+    u8 *flags = state + US_JP(0x3FF20, 0x3FA88);
     s32 j;
 
     if (weight < 0.01) {
@@ -1140,7 +1152,7 @@ void func_830034C8(u8 *state, u8 *record, Vec2s *origin, f32 weight) {
                 f *= func_818014A8();
             }
             gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255.0f * f);
-            Icon_Draw(x0, y0, state + 0x3FF38 + j * 0xC80, 0, 1);
+            Icon_Draw(x0, y0, state + US_JP(0x3FF38, 0x3FAA0) + j * 0xC80, 0, 1);
             if (flags[7] & (1 << j)) {
                 gDPSetEnvColor(D_800D0510++, 255, 255, 0, func_818014A8() * (255.0f * weight));
             } else {
@@ -1185,7 +1197,7 @@ void func_830034C8(u8 *state, u8 *record, Vec2s *origin, f32 weight) {
             } else {
                 Font_SetEnvColor(255, 255, 255, 255.0f * weight);
             }
-            Font_Printf(x, y, (char *)(record + 0x44 + j * 0x58));
+            Font_Printf(x, y, (char *)(record + 0x44 + j * US_JP(0x58, 0x54)));
         }
     }
     Font_EndDraw();
@@ -1205,7 +1217,7 @@ void Fragment7_DrawProfileRecordRow(Fragment7ProfileRowDefinition *definition, v
     Fragment7ProfileDisplayRecord *record;
     weight = func_818055E0(definition, (u8 *)state);
     row = definition - (Fragment7ProfileRowDefinition *)D_8300CD00 + 1;
-    record = (Fragment7ProfileDisplayRecord *)((u8 *)state + state->bank * sizeof(Fragment7ProfileDisplayBank) + row * sizeof(Fragment7ProfileDisplayRecord) + 0x3C638);
+    record = (Fragment7ProfileDisplayRecord *)((u8 *)state + state->bank * sizeof(Fragment7ProfileDisplayBank) + row * sizeof(Fragment7ProfileDisplayRecord) + US_JP(0x3C638, 0x3C410));
     WidgetResources_DrawRecords((s32)definition, (s32)state, (s32)origin);
     if (row <= state->banks[state->bank - 1].count) {
         if (state->mode < 17) {
@@ -1281,11 +1293,11 @@ void func_830043F0(void *state, void *team, void *visual, Vec2s *origin, f32 wei
     Font_ResetDrawState();
     Font_SetEnvColor(255, 255, 255, 255.0f * weight);
     func_8180351C(&D_8300F8D8);
-    Font_PrintfAligned(origin->x + 213, origin->y + 11, D_8300F8D8.value, (u8 *)team + 0x468);
+    Font_PrintfAligned(origin->x + 213, origin->y + 11, D_8300F8D8.value, (u8 *)team + US_JP(0x468, 0x458));
     func_8180351C(&D_8300F8E0);
-    Font_PrintfAligned(origin->x + 73, origin->y + 35, D_8300F8E0.value, (u8 *)team + 0xD);
+    Font_PrintfAligned(origin->x + 73, origin->y + 35, D_8300F8E0.value, (u8 *)team + US_JP(0xD, 0x8));
     func_8180351C(&D_8300F8E8);
-    Font_PrintfAligned(origin->x + 352, origin->y + 35, D_8300F8E8.value, (u8 *)team + 0x1E9);
+    Font_PrintfAligned(origin->x + 352, origin->y + 35, D_8300F8E8.value, (u8 *)team + US_JP(0x1E9, 0x1DC));
     Font_EndDraw();
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255.0f * weight);
@@ -1330,13 +1342,13 @@ void func_830043F0(void *state, void *team, void *visual, Vec2s *origin, f32 wei
                 } else if (((F7Slot *)team)[i].mons[j].level < 100) {
                     digits = 2;
                 }
-                Icon_Draw(x0, y0, ((T4B00 *)state)[i].b + j * 0xC80 + 0x3FF38, 0, 1);
+                Icon_Draw(x0, y0, ((T4B00 *)state)[i].b + j * 0xC80 + US_JP(0x3FF38, 0x3FAA0), 0, 1);
                 func_81800C18(x1, y1, digits, ((F7Slot *)team)[i].mons[j].level);
             }
         }
     }
     if (compact == 0) {} // FAKE
-    if (((F7TeamFlagsA *)((u8 *)team + 0x464))->flag) {
+    if (((F7TeamFlagsA *)((u8 *)team + US_JP(0x464, 0x454)))->flag) {
         F7DescA *desc;
         desc = (F7DescA *)WidgetTexture_GetDescriptor(D_8300F82C);
         Texture_LoadBlock((u8 *)desc);
@@ -1429,8 +1441,8 @@ void func_83004FC0(s32 definition, void *memory, Vec2s *origin) {
     if (i == 0) {} // FAKE
 
     weight = func_818055E0((void *)definition, state);
-    bank = ((T1B64 *)state)[state[0x3E]].b + 0x3872C;
-    team = ((T490 *)((T490 *)bank)[state[0x40]].b)[state[0x59]].b - 0x48C;
+    bank = ((T1B64 *)state)[state[0x3E]].b + US_JP(0x3872C, 0x3854C);
+    team = ((T490 *)((T490 *)bank)[state[0x40]].b)[state[0x59]].b - US_JP(0x48C, 0x47C);
     slot = state[0x4E] - 1;
     WidgetResources_DrawRecords(definition, (s32)state, (s32)origin);
     if (weight < 0.01) {
@@ -1446,7 +1458,7 @@ void func_83004FC0(s32 definition, void *memory, Vec2s *origin) {
     for (i = 0; i < 6; i++) {
     if (state == 0) {} // FAKE
         rect2 = *origin;
-        if (*((u8 *)SL + 0x28 + i * 0x3C) != 0) { // species, read as raw bytes for the IV shape
+        if (*((u8 *)SL + US_JP(0x28, 0x20) + i * 0x3C) != 0) { // species, read as raw bytes for the IV shape
             rect2.x += (i % 2) * 82 + 52;
             rect2.y += (i / 2) * 59 + 109;
             WidgetTexture_DrawRecord(D_8300CEE0, (u8 *)&rect2, weight, 0);
@@ -1469,11 +1481,11 @@ void func_83004FC0(s32 definition, void *memory, Vec2s *origin) {
             } else if (M.level < 100) {
                 digits = 2;
             }
-            Icon_Draw(x0, y0, ((T4B00 *)state)[slot].b + i * 0xC80 + 0x3FF38, 0, 1);
+            Icon_Draw(x0, y0, ((T4B00 *)state)[slot].b + i * 0xC80 + US_JP(0x3FF38, 0x3FAA0), 0, 1);
             func_81800C18(x, y, digits, M.level);
         }
     }
-    if (((F7TeamFlagsA *)(team + 0x464))->flag) {
+    if (((F7TeamFlagsA *)(team + US_JP(0x464, 0x454)))->flag) {
         desc = (F7DescA *)WidgetTexture_GetDescriptor(D_8300F82C);
         Texture_LoadBlock((u8 *)desc);
         for (i = 0; i < 6; i++) {
@@ -1515,13 +1527,13 @@ void func_83004FC0(s32 definition, void *memory, Vec2s *origin) {
 extern f32 func_818014A8(void);
 extern u8 D_8300CF20[];
 /* Byte `o` of party entry i in the 0x58-stride table at state + 0x38000. */
-#define ENTRY(o) (state + 0x38000 + i * 0x58)[o]
+#define ENTRY(o) (state + 0x38000 + i * US_JP(0x58, 0x54))[o]
 void func_83005740(s32 definition, void *memory, Vec2s *origin) {
     s32 pad; // FAKE: frame slot
     static F7TextSlot D_8300F908 = { 3, {0x08,0xFF,0x1A,0x00} };
     static F7TextSlot D_8300F910 = { 0, {0x04,0xFF,0x1A,0x00} };
     u8 *state = memory;
-    u8 *flags = state + 0x3FF18;
+    u8 *flags = state + US_JP(0x3FF18, 0x3FA80);
     F7DescA *desc;
     s32 i;
     f32 weight;
@@ -1534,7 +1546,7 @@ void func_83005740(s32 definition, void *memory, Vec2s *origin) {
     if (weight < 0.01) {
         return;
     }
-    if (state[0x3FB60] == 0) {
+    if (state[US_JP(0x3FB60, 0x3F6E0)] == 0) {
         return;
     }
     rect = *origin;
@@ -1543,7 +1555,7 @@ void func_83005740(s32 definition, void *memory, Vec2s *origin) {
     WidgetTexture_DrawRecord(D_8300BCC0, (u8 *)&rect, weight, 0);
     for (i = 0; i < 6; i++) {
         rect2 = *origin;
-        if (ENTRY(0x7B60) != 0) {
+        if (ENTRY(US_JP(0x7B60, 0x76E0)) != 0) {
             rect2.x += (i % 2) * 82 + 52;
             rect2.y += (i / 2) * 59 + 109;
             if (flags[7] & (1 << i)) {
@@ -1556,7 +1568,7 @@ void func_83005740(s32 definition, void *memory, Vec2s *origin) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255.0f * weight);
     func_818011EC(origin->x + 11, origin->y + 15, 56, 56, state + 0x30120);
-    func_81800C18(origin->x + 109, origin->y + 51, 5, *(u16 *)(state + 0x3FF08));
+    func_81800C18(origin->x + 109, origin->y + 51, 5, *(u16 *)(state + US_JP(0x3FF08, 0x3FA70)));
     for (i = 0; i < 6; i++) {
         s32 x0 = (i % 2) * 82 + origin->x + 11;
         s32 y0 = (i / 2) * 59 + origin->y + 83;
@@ -1565,23 +1577,23 @@ void func_83005740(s32 definition, void *memory, Vec2s *origin) {
         s32 pad2; // FAKE: frame slot
         s32 digits = 3;
         f32 f = weight;
-        if (ENTRY(0x7B60) != 0) {
-            if (ENTRY(0x7B7D) < 10) {
+        if (ENTRY(US_JP(0x7B60, 0x76E0)) != 0) {
+            if (ENTRY(US_JP(0x7B7D, 0x76FD)) < 10) {
                 digits = 1;
-            } else if (ENTRY(0x7B7D) < 100) {
+            } else if (ENTRY(US_JP(0x7B7D, 0x76FD)) < 100) {
                 digits = 2;
             }
             if (flags[5] & (1 << i)) {
                 f *= func_818014A8();
             }
             gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255.0f * f);
-            Icon_Draw(x0, y0, state + 0x49538 + i * 0xC80, 0, 1);
+            Icon_Draw(x0, y0, state + US_JP(0x49538, 0x490A0) + i * 0xC80, 0, 1);
             if (flags[7] & (1 << i)) {
                 gDPSetEnvColor(D_800D0510++, 255, 255, 0, func_818014A8() * 255.0f * weight);
             } else {
                 gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255.0f * weight);
             }
-            func_81800C18(x, y, digits, ENTRY(0x7B7D));
+            func_81800C18(x, y, digits, ENTRY(US_JP(0x7B7D, 0x76FD)));
         }
     }
     if (*(u8 **)flags == NULL || ((F7TeamFlagsA *)(*(u8 **)flags + 0x40))->flag) {
@@ -1591,11 +1603,11 @@ void func_83005740(s32 definition, void *memory, Vec2s *origin) {
             f32 f = weight;
             s32 x = (i % 2) * 82 + origin->x + 71;
             s32 y = (i / 2) * 59 + origin->y + 91;
-            if (ENTRY(0x7B61) != 0) {
+            if (ENTRY(US_JP(0x7B61, 0x76E1)) != 0) {
                 if (flags[6] & (1 << i)) {
                     f *= func_818014A8();
                 }
-                if (func_83000BC0(ENTRY(0x7B61), ENTRY(0x7B60))) {
+                if (func_83000BC0(ENTRY(US_JP(0x7B61, 0x76E1)), ENTRY(US_JP(0x7B60, 0x76E0)))) {
                     gDPSetEnvColor(D_800D0510++, 255, 170, 0, 255.0f * f);
                 } else {
                     gDPSetEnvColor(D_800D0510++, 130, 130, 130, 255.0f * f);
@@ -1608,19 +1620,19 @@ void func_83005740(s32 definition, void *memory, Vec2s *origin) {
     Font_ResetDrawState();
     Font_SetEnvColor(255, 255, 255, 255.0f * weight);
     func_8180351C(&D_8300F908);
-    Font_PrintfAligned(origin->x + 121, origin->y + 23, D_8300F908.value, state + 0x3FF0A);
+    Font_PrintfAligned(origin->x + 121, origin->y + 23, D_8300F908.value, state + US_JP(0x3FF0A, 0x3FA72));
     func_8180351C(&D_8300F910);
     if (weight == 0) {} // FAKE
     for (i = 0; i < 6; i++) {
         s32 x = (i % 2) * 82 + origin->x + 11;
         s32 y = (i / 2) * 59 + origin->y + 124;
-        if (ENTRY(0x7B60) != 0) {
+        if (ENTRY(US_JP(0x7B60, 0x76E0)) != 0) {
             if (flags[5] & (1 << i)) {
                 Font_SetEnvColor(255, 255, 0, func_818014A8() * (255.0f * weight));
             } else {
                 Font_SetEnvColor(255, 255, 255, 255.0f * weight);
             }
-            Font_Printf(x, y, (char *)(state + 0x3FB94 + i * 0x58));
+            Font_Printf(x, y, (char *)(state + US_JP(0x3FB94, 0x3F714) + i * US_JP(0x58, 0x54)));
         }
     }
     Font_EndDraw();
@@ -1639,23 +1651,23 @@ void Fragment7_RefreshRecordCompatibility(s32 definition, void *memory) {
         return;
     }
     if (state->selection >= 5) {
-        record = (u8 *)state + state->selection * 68 + 0x39F1C;
+        record = (u8 *)state + state->selection * 68 + US_JP(0x39F1C, 0x39CDC);
         if (state->bank == 2) {
             row = state->row - 1;
         } else {
             row = 0;
         }
         func_830009D8((s32)state, record,
-            (u8 *)state + state->bank * 4356 + row * 544 + 0x3C858);
+            (u8 *)state + state->bank * US_JP(4356, 4164) + row * US_JP(544, 520) + US_JP(0x3C858, 0x3C618));
     } else {
-        record = (u8 *)state + state->selection * 68 + 0x3FD30;
+        record = (u8 *)state + state->selection * 68 + US_JP(0x3FD30, 0x3F898);
         if (state->bank == 2) {
             row = state->row - 1;
         } else {
             row = 0;
         }
         func_830009D8((s32)state, record,
-            (u8 *)state + state->bank * 4356 + row * 544 + 0x3C858);
+            (u8 *)state + state->bank * US_JP(4356, 4164) + row * US_JP(544, 520) + US_JP(0x3C858, 0x3C618));
     }
 }
 
@@ -1686,7 +1698,7 @@ void func_83006330(void *arg0, s32 arg1) {
     case 1:
         switch (state[0x45]) {
         case 1:
-            if (state[0x3A291] <= 0) {
+            if (state[US_JP(0x3A291, 0x3A051)] <= 0) {
                 state[0x1E] = 21;
                 Audio_PlayCue(5);
             } else {
@@ -1695,21 +1707,21 @@ void func_83006330(void *arg0, s32 arg1) {
             }
             break;
         case 2:
-            if (state[0x3D959] <= 0) {
+            if (state[US_JP(0x3D959, 0x3D659)] <= 0) {
                 state[0x1E] = 29;
                 Audio_PlayCue(5);
             } else {
-                status = (s32 *)(state + 0x4E040);
-                *status = func_8300B988(state + 0x3EA5C);
+                status = (s32 *)(state + US_JP(0x4E040, 0x4DBA8));
+                *status = func_8300B988(state + US_JP(0x3EA5C, 0x3E69C));
                 // FAKE: the repeated assignment forces a reload of the status word;
                 // written once, IDO reuses the stored pointer and the score is 340.
-                status = (s32 *)(state + 0x4E040);
+                status = (s32 *)(state + US_JP(0x4E040, 0x4DBA8));
                 state[0x1E] = *status != 0 ? 32 : 33;
                 Audio_PlayCue(2);
             }
             break;
         case 3:
-            if (state[0x39E49] <= 0) {
+            if (state[US_JP(0x39E49, 0x39C09)] <= 0) {
                 state[0x1E] = 36;
                 Audio_PlayCue(5);
             } else {
@@ -1722,7 +1734,7 @@ void func_83006330(void *arg0, s32 arg1) {
     case 2:
         switch (state[0x45]) {
         case 1:
-            if (state[0x3A291] + state[0x3BDF5] > 0) {
+            if (state[US_JP(0x3A291, 0x3A051)] + state[US_JP(0x3BDF5, 0x3BB55)] > 0) {
                 state[0x1E] = 22;
                 Audio_PlayCue(2);
             } else {
@@ -1731,7 +1743,7 @@ void func_83006330(void *arg0, s32 arg1) {
             }
             break;
         case 2:
-            if (state[0x3D959] + state[0x3EA5D] > 0) {
+            if (state[US_JP(0x3D959, 0x3D659)] + state[US_JP(0x3EA5D, 0x3E69D)] > 0) {
                 state[0x1E] = 30;
                 Audio_PlayCue(2);
             } else {
@@ -1740,7 +1752,7 @@ void func_83006330(void *arg0, s32 arg1) {
             }
             break;
         case 3:
-            if (state[0x39E49] + state[0x3A06D] > 0) {
+            if (state[US_JP(0x39E49, 0x39C09)] + state[US_JP(0x3A06D, 0x39E2D)] > 0) {
                 state[0x1E] = 37;
                 Audio_PlayCue(2);
             } else {
@@ -1753,7 +1765,7 @@ void func_83006330(void *arg0, s32 arg1) {
     case 3:
         switch (state[0x45]) {
         case 1:
-            if (state[0x3BDF5] >= 2) {
+            if (state[US_JP(0x3BDF5, 0x3BB55)] >= 2) {
                 state[0x1E] = 25;
                 state[0x52] = 0;
                 Audio_PlayCue(2);
@@ -1763,7 +1775,7 @@ void func_83006330(void *arg0, s32 arg1) {
             }
             break;
         case 2:
-            if (state[0x3EA5D] >= 2) {
+            if (state[US_JP(0x3EA5D, 0x3E69D)] >= 2) {
                 state[0x1E] = 32;
                 state[0x52] = 0;
                 Audio_PlayCue(2);
@@ -1773,7 +1785,7 @@ void func_83006330(void *arg0, s32 arg1) {
             }
             break;
         case 3:
-            if (state[0x3A06D] >= 2) {
+            if (state[US_JP(0x3A06D, 0x39E2D)] >= 2) {
                 state[0x1E] = 40;
                 state[0x52] = 0;
                 Audio_PlayCue(2);
@@ -1787,7 +1799,7 @@ void func_83006330(void *arg0, s32 arg1) {
     case 4:
         switch (state[0x45]) {
         case 1:
-            if (state[0x3BDF5] > 0) {
+            if (state[US_JP(0x3BDF5, 0x3BB55)] > 0) {
                 state[0x1E] = 25;
                 Audio_PlayCue(2);
             } else {
@@ -1796,7 +1808,7 @@ void func_83006330(void *arg0, s32 arg1) {
             }
             break;
         case 2:
-            if (state[0x3EA5D] > 0) {
+            if (state[US_JP(0x3EA5D, 0x3E69D)] > 0) {
                 state[0x1E] = 32;
                 Audio_PlayCue(2);
             } else {
@@ -1805,7 +1817,7 @@ void func_83006330(void *arg0, s32 arg1) {
             }
             break;
         case 3:
-            if (state[0x3A06D] > 0) {
+            if (state[US_JP(0x3A06D, 0x39E2D)] > 0) {
                 state[0x1E] = 40;
                 Audio_PlayCue(2);
             } else {
@@ -1838,27 +1850,27 @@ void func_83006798(s32 definition, u8 *state, s32 origin) {
         switch (state[0x1F]) {
     case 26:
         *(F7Head4 *)&record = tab[state[0x45]][state[0x46] + 19];
-        if (state[0x46] == 1 && *(s32 *)(state + 0x4E040) != 0) {
+        if (state[0x46] == 1 && *(s32 *)(state + US_JP(0x4E040, 0x4DBA8)) != 0) {
             record.entry = 0x53;
         }
         record.blend = 1;
         break;
     case 33:
         *(F7Head4 *)&record = tab[state[0x45]][state[0x46] + 19];
-        if (state[0x46] == 1 && *(s32 *)(state + 0x4E040) != 0) {
+        if (state[0x46] == 1 && *(s32 *)(state + US_JP(0x4E040, 0x4DBA8)) != 0) {
             record.entry = 0x53;
         }
         record.blend = 1;
         break;
     case 41:
         *(F7Head4 *)&record = tab[state[0x45]][state[0x46] + 19];
-        if (state[0x46] == 1 && *(s32 *)(state + 0x4E040) != 0) {
+        if (state[0x46] == 1 && *(s32 *)(state + US_JP(0x4E040, 0x4DBA8)) != 0) {
             record.entry = 0x53;
         }
         record.blend = 1;
         break;
     case 21:
-        if (state[0x46] == 1 && !(state[0x3A291] > 0)) {
+        if (state[0x46] == 1 && !(state[US_JP(0x3A291, 0x3A051)] > 0)) {
             record.entry = 0x33;
         } else {
             *(F7Head4 *)&record = tab[state[0x45]][state[0x46] + 7];
@@ -1866,7 +1878,7 @@ void func_83006798(s32 definition, u8 *state, s32 origin) {
         record.blend = 1;
         break;
     case 29:
-        if (state[0x46] == 1 && !(state[0x3D959] > 0)) {
+        if (state[0x46] == 1 && !(state[US_JP(0x3D959, 0x3D659)] > 0)) {
             record.entry = 0x33;
         } else {
             *(F7Head4 *)&record = tab[state[0x45]][state[0x46] + 7];
@@ -1874,7 +1886,7 @@ void func_83006798(s32 definition, u8 *state, s32 origin) {
         record.blend = 1;
         break;
     case 36:
-        if (state[0x46] == 1 && !(state[0x39E49] > 0)) {
+        if (state[0x46] == 1 && !(state[US_JP(0x39E49, 0x39C09)] > 0)) {
             record.entry = 0x33;
         } else {
             *(F7Head4 *)&record = tab[state[0x45]][state[0x46] + 7];
@@ -1930,18 +1942,18 @@ void Fragment7_HandleBankTransferActions(void *memory, s32 event) {
                     Audio_PlayCue(68);
                     break;
                 }
-                team_record = (u8 *)state + state->team_source * 1168 + 0x39E04;
-                destination = (u8 *)state + 0x3BDF4;
+                team_record = (u8 *)state + state->team_source * US_JP(1168, 1152) + US_JP(0x39E04, 0x39BD4);
+                destination = (u8 *)state + US_JP(0x3BDF4, 0x3BB54);
                 if (func_8300B31C(destination)) {
                     func_8300AFD8(destination, team_record, state->team_target + state->scroll - 1);
                 } else {
                     func_8300AF68(destination, team_record);
                 }
-                func_8300B038((u8 *)state + 0x3A290, state->team_source - 1);
+                func_8300B038((u8 *)state + US_JP(0x3A290, 0x3A050), state->team_source - 1);
                 Audio_PlayCue(68);
                 break;
             case 4:
-                func_8300B038((u8 *)state + 0x3BDF4, state->team_target + state->scroll - 1);
+                func_8300B038((u8 *)state + US_JP(0x3BDF4, 0x3BB54), state->team_target + state->scroll - 1);
                 Audio_PlayCue(67);
                 break;
             }
@@ -1952,22 +1964,22 @@ void Fragment7_HandleBankTransferActions(void *memory, s32 event) {
         if (event == 1) {
             switch (state->operation) {
             case 1:
-                destination = (u8 *)state + 0x3EA5C;
+                destination = (u8 *)state + US_JP(0x3EA5C, 0x3E69C);
                 if (state->validation_status != 0) {
                     state->target_mode = 34;
                     Audio_PlayCue(68);
                     break;
                 }
                 if (func_8300B988(destination)) {
-                    func_8300B410(destination, (u8 *)state + 0x3D95C, state->profile_target - 1);
+                    func_8300B410(destination, (u8 *)state + US_JP(0x3D95C, 0x3D65C), state->profile_target - 1);
                 } else {
-                    func_8300B3A8(destination, (u8 *)state + 0x3D95C);
+                    func_8300B3A8(destination, (u8 *)state + US_JP(0x3D95C, 0x3D65C));
                 }
-                func_8300B468((u8 *)state + 0x3D958, 0);
+                func_8300B468((u8 *)state + US_JP(0x3D958, 0x3D658), 0);
                 Audio_PlayCue(68);
                 break;
             case 4:
-                func_8300B468((u8 *)state + 0x3EA5C, state->profile_target - 1);
+                func_8300B468((u8 *)state + US_JP(0x3EA5C, 0x3E69C), state->profile_target - 1);
                 Audio_PlayCue(67);
                 break;
             }
@@ -1983,18 +1995,18 @@ void Fragment7_HandleBankTransferActions(void *memory, s32 event) {
                     Audio_PlayCue(68);
                     break;
                 }
-                rule_record = (u8 *)state + state->rule_source * 68 + 0x39E08;
-                destination = (u8 *)state + 0x3A06C;
+                rule_record = (u8 *)state + state->rule_source * 68 + US_JP(0x39E08, 0x39BC8);
+                destination = (u8 *)state + US_JP(0x3A06C, 0x39E2C);
                 if (func_8300AED8(destination)) {
                     func_8300AB58(destination, rule_record, state->rule_target - 1);
                 } else {
                     func_8300AAD4(destination, rule_record);
                 }
-                func_8300ABCC((u8 *)state + 0x39E48, state->rule_source - 1);
+                func_8300ABCC((u8 *)state + US_JP(0x39E48, 0x39C08), state->rule_source - 1);
                 Audio_PlayCue(68);
                 break;
             case 4:
-                func_8300ABCC((u8 *)state + 0x3A06C, state->rule_target - 1);
+                func_8300ABCC((u8 *)state + US_JP(0x3A06C, 0x39E2C), state->rule_target - 1);
                 Audio_PlayCue(67);
                 break;
             }
@@ -2054,7 +2066,7 @@ void func_83006FDC(s32 arg0, s32 arg1, s32 arg2) {
 void func_83007044(void *arg0, s32 arg1) {
     switch (arg1) {
         case -1:
-            *(u8 *)((u8 *)(u32)arg0 + 0x3FECD) = 1;
+            *(u8 *)((u8 *)(u32)arg0 + US_JP(0x3FECD, 0x3FA35)) = 1;
             *(u8 *)((u8 *)(u32)arg0 + 0x1E) = 0;
             Audio_PlayCue(3);
             return;
@@ -2092,7 +2104,7 @@ void func_83007160(void *arg0, s32 arg1) {
     s32 a = 10;
     s32 b = 6;
     switch (arg1) { case -1: p[0x1E] = 1; Audio_PlayCue(3); return; case 1: case 2:
-        if ((s32)((u8 *)arg0 + arg1 * 0x1B64)[0x3872D] > 0) { p[0x1E] = a; Audio_PlayCue(0xA3); return; }
+        if ((s32)((u8 *)arg0 + arg1 * US_JP(0x1B64, 0x1B04))[US_JP(0x3872D, 0x3854D)] > 0) { p[0x1E] = a; Audio_PlayCue(0xA3); return; }
         p[0x1E] = b; Audio_PlayCue(5); return; }
 }
 
@@ -2104,9 +2116,9 @@ void func_83007218(void *arg0, s32 arg1) {
         Audio_PlayCue(3);
         break;
     case 1:
-        if ((s32)((u8 *)arg0)[0x3D959] > 0) {
+        if ((s32)((u8 *)arg0)[US_JP(0x3D959, 0x3D659)] > 0) {
             ((u8 *)arg0)[0x1E] = 0x11;
-            q = (u8 *)arg0 + 0x3D95C;
+            q = (u8 *)arg0 + US_JP(0x3D95C, 0x3D65C);
             Fragment7_RefreshCollectionCompatibility(arg0, q);
             ((u8 *)arg0)[0x43] = 1;
             func_83000F98((s32)arg0, q, 0);
@@ -2117,7 +2129,7 @@ void func_83007218(void *arg0, s32 arg1) {
         }
         break;
     case 2:
-        if ((s32)((u8 *)arg0)[0x3EA5D] > 0) {
+        if ((s32)((u8 *)arg0)[US_JP(0x3EA5D, 0x3E69D)] > 0) {
             ((u8 *)arg0)[0x1E] = 0x10;
             Audio_PlayCue(0xA3);
         } else {
@@ -2129,11 +2141,11 @@ void func_83007218(void *arg0, s32 arg1) {
 }
 
 extern s32 _bcmp(void *, void *, s32);
-void func_83007318(void *arg0, s32 arg1) { switch (arg1) { case -1: if (_bcmp((u8 *)(u32)arg0 + 0x39E48, (u8 *)(u32)arg0 + 0x34130, 0x5D18) != 0) { *(u8 *)((u8 *)(u32)arg0 + 0x1E) = 7; Audio_PlayCue(3); return; } *(u8 *)((u8 *)(u32)arg0 + 0x1E) = 1; Audio_PlayCue(3); return; case 1: *(u8 *)((u8 *)(u32)arg0 + 0x1E) = 0x14; Audio_PlayCue(0xA3); return; case 2: *(u8 *)((u8 *)(u32)arg0 + 0x1E) = 0x1C; Audio_PlayCue(0xA3); return; case 3: *(u8 *)((u8 *)(u32)arg0 + 0x1E) = 0x23; Audio_PlayCue(0xA3); return; } }
+void func_83007318(void *arg0, s32 arg1) { switch (arg1) { case -1: if (_bcmp((u8 *)(u32)arg0 + US_JP(0x39E48, 0x39C08), (u8 *)(u32)arg0 + 0x34130, US_JP(0x5D18, 0x5AD8)) != 0) { *(u8 *)((u8 *)(u32)arg0 + 0x1E) = 7; Audio_PlayCue(3); return; } *(u8 *)((u8 *)(u32)arg0 + 0x1E) = 1; Audio_PlayCue(3); return; case 1: *(u8 *)((u8 *)(u32)arg0 + 0x1E) = 0x14; Audio_PlayCue(0xA3); return; case 2: *(u8 *)((u8 *)(u32)arg0 + 0x1E) = 0x1C; Audio_PlayCue(0xA3); return; case 3: *(u8 *)((u8 *)(u32)arg0 + 0x1E) = 0x23; Audio_PlayCue(0xA3); return; } }
 
 void func_830073F8(void *arg0, s32 arg1) {
     struct Buffer {
-        s32 data[0x5D18 / 4];
+        s32 data[US_JP(0x5D18, 0x5AD8) / 4];
     };
     struct State {
         u8 pad0[0x1E];
@@ -2291,7 +2303,7 @@ void func_83007BE4(void *arg0, s32 arg1) {
     case 1:
     case 2:
     case 3:
-        (*(u8 *)((u8 *)(u32)temp_a2 + 0x3FECD)) = 1;
+        (*(u8 *)((u8 *)(u32)temp_a2 + US_JP(0x3FECD, 0x3FA35))) = 1;
         Audio_PlayCue(2);
         return;
     }
@@ -2306,7 +2318,7 @@ void func_83007C5C(s32 arg0, void *arg1, void *arg2) {
     Font_SetActive(8, 1);
     Font_SetEnvColor(0xFF, 0xFF, 0xFF, (s32) (255.0f * sp1C));
     Font_SetLineHeight(0x1A);
-    Font_Printf((*(s16 *)((u8 *)(arg2) + (0))) + 0x11, (*(s16 *)((u8 *)(arg2) + (2))) + 0xB, (*(s32 **)((u8 *)(arg1) + (0x3FD70))));
+    Font_Printf((*(s16 *)((u8 *)(arg2) + (0))) + 0x11, (*(s16 *)((u8 *)(arg2) + (2))) + 0xB, (*(s32 **)((u8 *)(arg1) + (US_JP(0x3FD70, 0x3F8D8)))));
     Font_EndDraw();
 }
 
@@ -2345,7 +2357,7 @@ void Fragment7_DrawSlidingRecordPanel(s32 definition, void *memory, void *origin
 }
 
 s32 func_83007ECC(s32 arg0, void *arg1) {
-    struct State { u8 pad[0x4E038]; u8 current; u8 target; u8 pad2[2]; f32 scroll_progress; };
+    struct State { u8 pad[US_JP(0x4E038, 0x4DBA0)]; u8 current; u8 target; u8 pad2[2]; f32 scroll_progress; };
     s32 limit;
     func_81805524((void *)arg0, arg1);
     if (((struct State *)arg1)->current != ((struct State *)arg1)->target) {
@@ -2385,7 +2397,7 @@ void func_83008070(void *arg0, s32 arg1) {
     }
 }
 
-void func_830080AC(s32 arg0, void *arg1, void *arg2) { struct Locals { void *ptr; u32 pad; f32 value; }; struct Locals local; void *base = arg1; u8 index; local.value = func_818055E0((void *)arg0, (u8 *)arg1); index = *((u8 *)base + 0x48); if (index >= 2) local.ptr = (u8 *)base + index * 0x220 + 0x3E620; else local.ptr = (u8 *)base + 0x3D95C; func_818057D0(arg0, base, arg2); func_830034C8(base, local.ptr, arg2, local.value); }
+void func_830080AC(s32 arg0, void *arg1, void *arg2) { struct Locals { void *ptr; u32 pad; f32 value; }; struct Locals local; void *base = arg1; u8 index; local.value = func_818055E0((void *)arg0, (u8 *)arg1); index = *((u8 *)base + 0x48); if (index >= 2) local.ptr = (u8 *)base + index * US_JP(0x220, 0x208) + US_JP(0x3E620, 0x3E290); else local.ptr = (u8 *)base + US_JP(0x3D95C, 0x3D65C); func_818057D0(arg0, base, arg2); func_830034C8(base, local.ptr, arg2, local.value); }
 
 void func_8300814C(void *arg0, s32 arg1) {
     if ((arg1 == -1) || (arg1 == 1)) {
@@ -2404,11 +2416,11 @@ void Fragment7_DrawSelectedRecordView(void *definition, u8 *state, void *origin)
     if (state[71] >= 4) {
         index = state[71];
         index += state[87];
-        records = (void *)((s32)state + index * 1168 + 0x3ABB8);
+        records = (void *)((s32)state + index * US_JP(1168, 1152) + US_JP(0x3ABB8, 0x3A958));
         data = (void *)((s32)state + index * 16400 + 0x8080);
     } else {
         index = state[71];
-        records = (void *)((s32)state + index * 1168 + 0x39E04);
+        records = (void *)((s32)state + index * US_JP(1168, 1152) + US_JP(0x39E04, 0x39BD4));
         data = (void *)((s32)state + index * 16400 - 0x3FB0);
     }
     WidgetResources_DrawRecords((s32)definition, (s32)state, (s32)origin);
@@ -2529,8 +2541,8 @@ void func_830088A0(s32 arg0, void *arg1, u8 *arg2) {
     u8 *state = arg1;
     u8 *first;
     s32 unused;
-    first = table.data[func_83008844(state[0x1C], state[0x3FF1C])];
-    second = table.data[func_83008844(state[0x1D], state[0x3FF1C])];
+    first = table.data[func_83008844(state[0x1C], state[US_JP(0x3FF1C, 0x3FA84)])];
+    second = table.data[func_83008844(state[0x1D], state[US_JP(0x3FF1C, 0x3FA84)])];
     func_81801CB8(arg2, first, second, *(s32 *)(state + 0x2C));
 }
 
@@ -2541,9 +2553,9 @@ void func_83008960(void *arg0, s32 arg1) {
         return;
     }
     if (arg1 == 1) {
-        if (*((u8 *)arg0 + 0x3D959) > 0) {
+        if (*((u8 *)arg0 + US_JP(0x3D959, 0x3D659)) > 0) {
             *((u8 *)arg0 + 0x1E) = 0x1F;
-            func_83000F98((s32)arg0, (s32)((u8 *)arg0 + 0x3D95C), 0);
+            func_83000F98((s32)arg0, (s32)((u8 *)arg0 + US_JP(0x3D95C, 0x3D65C)), 0);
             Audio_PlayCue(0x90);
             return;
         }
@@ -2552,9 +2564,9 @@ void func_83008960(void *arg0, s32 arg1) {
     }
     if (arg1 >= 2) {
         arg1 -= 2;
-        if (arg1 < *((u8 *)arg0 + 0x3EA5D)) {
+        if (arg1 < *((u8 *)arg0 + US_JP(0x3EA5D, 0x3E69D))) {
             *((u8 *)arg0 + 0x1E) = 0x1F;
-            func_83000F98((s32)arg0, (s32)((u8 *)arg0 + arg1 * 0x220 + 0x3EA60), 0);
+            func_83000F98((s32)arg0, (s32)((u8 *)arg0 + arg1 * US_JP(0x220, 0x208) + US_JP(0x3EA60, 0x3E6A0)), 0);
             Audio_PlayCue(0x90);
             return;
         }
@@ -2568,8 +2580,8 @@ void Fragment7_SelectTeamRecord(Fragment7NavigationState *state, s32 selected) {
         state->mode = 20;
         Audio_PlayCue(3);
     } else if (selected >= 4) {
-        if (selected + state->team_scroll < ((u8 *)state)[0x3BDF5] + 4) {
-            func_83000E40((s32)((u8 *)(((Fragment7TeamRecord *)((u8 *)state + 0x3BDF8) + (selected - 4)) + state->team_scroll)), (s32)state);
+        if (selected + state->team_scroll < ((u8 *)state)[US_JP(0x3BDF5, 0x3BB55)] + 4) {
+            func_83000E40((s32)((u8 *)(((Fragment7TeamRecord *)((u8 *)state + US_JP(0x3BDF8, 0x3BB58)) + (selected - 4)) + state->team_scroll)), (s32)state);
             Fragment7_LoadTeamVisualResources(state);
             state->mode = 23;
             Audio_PlayCue(144);
@@ -2577,8 +2589,8 @@ void Fragment7_SelectTeamRecord(Fragment7NavigationState *state, s32 selected) {
             Audio_PlayCue(5);
         }
     } else if (selected > 0) {
-        if (selected < ((u8 *)state)[0x3A291] + 1) {
-            func_83000E40((s32)(((Fragment7TeamRecord *)((u8 *)state + 0x3A294) + (selected - 1))), (s32)state);
+        if (selected < ((u8 *)state)[US_JP(0x3A291, 0x3A051)] + 1) {
+            func_83000E40((s32)(((Fragment7TeamRecord *)((u8 *)state + US_JP(0x3A294, 0x3A054)) + (selected - 1))), (s32)state);
             Fragment7_LoadTeamVisualResources(state);
             Audio_PlayCue(2);
             state->mode = 23;
@@ -2666,11 +2678,11 @@ void func_83008F84(void *arg0, s32 arg1)
     case 1:
     case 2:
     case 3:
-      if ((arg1 + p[0x59]) < (((u8 (*)[0x1B64])(p + 0x3872D))[p[0x3E]][0] + 1))
+      if ((arg1 + p[0x59]) < (((u8 (*)[US_JP(0x1B64, 0x1B04)])(p + US_JP(0x3872D, 0x3854D)))[p[0x3E]][0] + 1))
       {
         Audio_PlayCue(0x90);
         p[0x1E] = 0xB;
-        func_83000E40((((p + (((s32) p[0x3E]) * 0x1B64)) + (((s32) p[0x40]) * 0x490)) + (((u32) p[0x59]) * 0x490)) + ((0, 0x382A0)), arg0);
+        func_83000E40((((p + (((s32) p[0x3E]) * US_JP(0x1B64, 0x1B04))) + (((s32) p[0x40]) * US_JP(0x490, 0x480))) + (((u32) p[0x59]) * US_JP(0x490, 0x480))) + ((0, US_JP(0x382A0, 0x380D0))), arg0);
         return;
       }
       Audio_PlayCue(5);
@@ -2682,7 +2694,7 @@ s32 Fragment7_HandleRecordListScroll(void *definition, void *memory) {
     Fragment7NavigationState *state = memory;
     s32 limit;
 
-    limit = (s32)((u8 *)state)[state->source_bank * 7012 + 0x3872C] - 3;
+    limit = (s32)((u8 *)state)[state->source_bank * US_JP(7012, 6916) + US_JP(0x3872C, 0x3854C)] - 3;
     if (limit < state->record_scroll) {
         state->target_record_scroll = limit;
         state->record_scroll = limit;
@@ -2714,7 +2726,7 @@ void Fragment7_DrawRecordListIndicators(s32 definition, void *memory, void *orig
     weight = func_818055E0((void *)definition, (u8 *)state);
     WidgetResources_DrawRecords(definition, (s32)state, (s32)origin);
     WidgetResources_DrawSelection(definition, (s32)state, (s32)origin);
-    if (((u8 *)state)[state->source_bank * 7012 + 0x3872C] >= 4) {
+    if (((u8 *)state)[state->source_bank * US_JP(7012, 6916) + US_JP(0x3872C, 0x3854C)] >= 4) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetEnvColor(D_800D0510++, 255, 255, 255, (u32)(255.0f * weight));
         func_81800C18(0x1D3, 0x6D, 1, state->count);
@@ -2724,7 +2736,7 @@ void Fragment7_DrawRecordListIndicators(s32 definition, void *memory, void *orig
     if (state->scroll > 0) {
         WidgetTexture_DrawRecord(D_8300F360, origin, weight, 0);
     }
-    if (state->scroll < ((u8 *)state)[state->source_bank * 7012 + 0x3872C] - 3) {
+    if (state->scroll < ((u8 *)state)[state->source_bank * US_JP(7012, 6916) + US_JP(0x3872C, 0x3854C)] - 3) {
         WidgetTexture_DrawRecord(D_8300F380, origin, weight, 0);
     }
 }
@@ -2740,8 +2752,8 @@ void func_830094C8(void *arg0, s32 arg1) {
             return;
         case 1:
         case 2:
-            q = (((p + ((s32)p[0x3E] * 0x1B64)) + ((s32)p[0x40] * 0x490)) + ((u32)p[0x59] * 0x490)) + (0, 0x382A0);
-            func_830009D8((s32)arg0, q + 0x424, 0);
+            q = (((p + ((s32)p[0x3E] * US_JP(0x1B64, 0x1B04))) + ((s32)p[0x40] * US_JP(0x490, 0x480))) + ((u32)p[0x59] * US_JP(0x490, 0x480))) + (0, US_JP(0x382A0, 0x380D0));
+            func_830009D8((s32)arg0, q + US_JP(0x424, 0x414), 0);
             p[0x1E] = 0xD;
             Audio_PlayCue(2);
             return;
@@ -2765,8 +2777,8 @@ void Fragment7_SelectOtherRecord(void *memory, s32 selected) {
     case 6:
     case 7:
     case 8:
-        if (selected <= ((Fragment7OtherRecordList *)((u8 *)state + 0x3D958))[state->other_bank - 1].count) {
-            record = &((Fragment7OtherRecordList *)((u8 *)state + 0x3D958))[state->other_bank - 1].records[selected - 1];
+        if (selected <= ((Fragment7OtherRecordList *)((u8 *)state + US_JP(0x3D958, 0x3D658)))[state->other_bank - 1].count) {
+            record = &((Fragment7OtherRecordList *)((u8 *)state + US_JP(0x3D958, 0x3D658)))[state->other_bank - 1].records[selected - 1];
             Fragment7_LoadControllerDeck((s32)state);
             func_83000F98((s32)state, (s32)record, 1);
             state->mode = 17;
@@ -2891,7 +2903,7 @@ void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *state, s32 resource_id) 
     ResourceManager_LoadTextureFile(0xFE);
     ResourceManager_LoadTextureFile(0x9A);
     ResourceManager_LoadTextureFile(0xF0);
-    sync = (u8 *)state + 0x4E044;
+    sync = (u8 *)state + US_JP(0x4E044, 0x4DBAC);
     fragment3_main(sync);
     func_81A005F0(sync);
     func_81801F60(D_8300F84C);
@@ -2901,16 +2913,16 @@ void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *state, s32 resource_id) 
     ResourceManager_LoadTrainerImage((u8 *)state + 0x32128, 0x40, 1);
     switch (state->mode) {
     case 13:
-        func_830009D8((s32)state, (s32)((u8 *)state + state->source_bank * 7012 + state->source_row * 1168 + state->record_scroll * 1168 + 0x386C4), 0);
+        func_830009D8((s32)state, (s32)((u8 *)state + state->source_bank * US_JP(7012, 6916) + state->source_row * US_JP(1168, 1152) + state->record_scroll * US_JP(1168, 1152) + US_JP(0x386C4, 0x384E4)), 0);
     case 10:
     case 11:
     case 12:
-        func_83000E40((s32)((u8 *)state + state->source_bank * 7012 + state->source_row * 1168 + state->record_scroll * 1168 + 0x382A0), (s32)state);
+        func_83000E40((s32)((u8 *)state + state->source_bank * US_JP(7012, 6916) + state->source_row * US_JP(1168, 1152) + state->record_scroll * US_JP(1168, 1152) + US_JP(0x382A0, 0x380D0)), (s32)state);
         break;
     case 16:
     case 18:
     case 19:
-        func_83000F98((s32)state, (s32)((u8 *)state + state->other_bank * 4356 + state->other_row * 544 + 0x3C638), 1);
+        func_83000F98((s32)state, (s32)((u8 *)state + state->other_bank * US_JP(4356, 4164) + state->other_row * US_JP(544, 520) + US_JP(0x3C638, 0x3C410)), 1);
         break;
     }
     {
@@ -2933,22 +2945,22 @@ extern void func_8300ADA4(void *);
 extern void func_8300B818(void *);
 extern void Save_CommitTypedRecord(s32, s32);
 void func_83009EC4(void *arg0) {
-    typedef struct { u32 words[0x1B64 / 4]; } Large;
+    typedef struct { u32 words[US_JP(0x1B64, 0x1B04) / 4]; } Large;
     typedef struct { u32 words[0x224 / 4]; } Small;
-    typedef struct { u32 words[0x1104 / 4]; } Medium;
+    typedef struct { u32 words[US_JP(0x1104, 0x1044) / 4]; } Medium;
     s32 i;
     s32 changed;
     s32 slot = *((u8 *)arg0 + 0x3C);
     for (i = 0; i < 2; i++) {
-    Large *a = &((Large *)((u8 *)arg0 + 0x3A290))[i];
+    Large *a = &((Large *)((u8 *)arg0 + US_JP(0x3A290, 0x3A050)))[i];
     Large *b = &((Large *)((u8 *)arg0 + 0x34578))[i];
-    Small *c = &((Small *)((u8 *)arg0 + 0x39E48))[i];
+    Small *c = &((Small *)((u8 *)arg0 + US_JP(0x39E48, 0x39C08)))[i];
     Small *d = &((Small *)((u8 *)arg0 + 0x34130))[i];
-    Medium *e = &((Medium *)((u8 *)arg0 + 0x3D958))[i];
-    Medium *f = &((Medium *)((u8 *)arg0 + 0x37C40))[i];
+    Medium *e = &((Medium *)((u8 *)arg0 + US_JP(0x3D958, 0x3D658)))[i];
+    Medium *f = &((Medium *)((u8 *)arg0 + US_JP(0x37C40, 0x37B80)))[i];
 
         changed = 0;
-        if (_bcmp(a, b, 0x1B64) != 0) {
+        if (_bcmp(a, b, US_JP(0x1B64, 0x1B04)) != 0) {
             func_8300B1CC(a);
             changed = 1;
             if (i == 1) Save_CommitTypedRecord(0x19, 0);
@@ -2958,7 +2970,7 @@ void func_83009EC4(void *arg0) {
             changed = 1;
             if (i == 1) Save_CommitTypedRecord(0x18, 0);
         }
-        if (_bcmp(e, f, 0x1104) != 0) {
+        if (_bcmp(e, f, US_JP(0x1104, 0x1044)) != 0) {
             func_8300B818(e);
             changed = 1;
             if (i == 1) Save_CommitTypedRecord(0x1B, 0);
@@ -2970,15 +2982,15 @@ void func_83009EC4(void *arg0) {
                 *f = *e;
                 *b = *a;
             } else if ((slot >= 0) && (slot < 4)) {
-                if (!func_81A00074((u8 *)arg0 + 0x4E044, slot)) break;
+                if (!func_81A00074((u8 *)arg0 + US_JP(0x4E044, 0x4DBAC), slot)) break;
                 *d = *c;
                 *f = *e;
                 *b = *a;
             }
         }
     }
-    if (_bcmp((u8 *)arg0 + 0x39E48, (u8 *)arg0 + 0x34130, 0x5D18) == 0)
-        *(s32 *)((u8 *)arg0 + 0x3FF2C) = 0;
+    if (_bcmp((u8 *)arg0 + US_JP(0x39E48, 0x39C08), (u8 *)arg0 + 0x34130, US_JP(0x5D18, 0x5AD8)) == 0)
+        *(s32 *)((u8 *)arg0 + US_JP(0x3FF2C, 0x3FA94)) = 0;
 }
 
 extern u8 fragment83_ROM_START[];
@@ -2993,7 +3005,7 @@ void func_8300A208(void) {
     extern void func_8004C398(void);
     extern void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *, s32);
     extern void StageLoader_EmitSegments(void);
-    struct State { u8 pad[0xFEC8]; s32 argument; u8 gap[0x64]; s32 clear; };
+    struct State { u8 pad[US_JP(0xFEC8, 0xFA30)]; s32 argument; u8 gap[0x64]; s32 clear; };
     struct State *p;
     BgStage_DrawFrame();
     func_818017A8();

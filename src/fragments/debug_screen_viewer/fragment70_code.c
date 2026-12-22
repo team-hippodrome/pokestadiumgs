@@ -107,11 +107,15 @@ void func_8F200258(void) {
     Font_EnableTwoCycleTexturing();
     Font_SetEnvColor(255, 255, 255, 255);
     Font_SetPrimColor(0, 0, 255, 255);
+#ifdef VERSION_JP
+    Font_PrintfAligned(x, y, 1, D_8F200880);
+#else
     if (Game_GetLanguageMode() == 0) {
         Font_PrintfAligned(x, y, 1, D_8F200880);
     } else {
         Font_PrintfAligned(x, y, 1, D_8F200898);
     }
+#endif
     Font_DisableTwoCycleTexturing();
     x = 40;
     y = 400;
@@ -119,22 +123,30 @@ void func_8F200258(void) {
         x = 20;
         y = 200;
     }
+#ifdef VERSION_JP
+    Font_Printf(x, y, D_8F2008A8, D_8F200904);
+#else
     if (Game_GetLanguageMode() == 0) {
         Font_Printf(x, y, D_8F2008A8, D_8F200904);
     } else {
         Font_Printf(x, y, D_8F2008C0, D_8F200904);
     }
+#endif
     x = 40;
     y = 430;
     if (D_8F200870 == 0) {
         x = 20;
         y = 215;
     }
+#ifdef VERSION_JP
+    Font_Printf(x, y, D_8F2008D0, *(s16*)((u8*)(u32)D_8F20090C + 8), *(s16*)((u8*)(u32)D_8F20090C + 0xA));
+#else
     if (Game_GetLanguageMode() == 0) {
         Font_Printf(x, y, D_8F2008D0, *(s16*)((u8*)(u32)D_8F20090C + 8), *(s16*)((u8*)(u32)D_8F20090C + 0xA));
     } else {
         Font_Printf(x, y, D_8F2008E4, *(s16*)((u8*)(u32)D_8F20090C + 8), *(s16*)((u8*)(u32)D_8F20090C + 0xA));
     }
+#endif
     Font_EndDraw();
 }
 
