@@ -8,6 +8,7 @@
 typedef struct BattleMon BattleMon;
 typedef struct BattleMonRuntime BattleMonRuntime;
 typedef struct BattleTeam BattleTeam;
+typedef struct unk_func_8415541C unk_func_8415541C;
 typedef struct unk_func_84154C10 unk_func_84154C10;
 typedef struct unk_D_8419E780 unk_D_8419E780;
 
@@ -2393,8 +2394,8 @@ unk_func_84154C10 *func_84154B64(u8 arg0);
 s32 func_84154B9C(u8 arg0, u16 arg1);
 void func_84154C10(unk_func_84154C10 *arg0, u8 arg1);
 void func_841551D4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2);
-void func_8415541C(u8 *arg0, u8 arg1, u8 arg2);
-void func_841554B4(u8 *arg0, u8 arg1, u8 arg2);
+void func_8415541C(unk_func_8415541C *arg0, u8 arg1, u8 arg2);
+void func_841554B4(unk_func_8415541C *arg0, u8 arg1, u8 arg2);
 s32 func_84155544(unk_func_84154C10 *arg0, u8 arg1);
 s32 BattleRecord_HasPoweredMoveOfType(unk_func_84154C10 *record, u8 type);
 s32 BattleRecord_HasMove(unk_func_84154C10 *record, u8 move);
@@ -2818,7 +2819,7 @@ struct unk_func_84154C10 {
 }; // size = 0x4C
 
 /* Per-party-slot entry of unk_D_8419E780. */
-typedef struct unk_func_8415541C {
+struct unk_func_8415541C {
     /* 0x00 */ u8 moves[4];
     /* 0x04 */ u8 pp[4];
     /* 0x08 */ u8 heldItem;
@@ -2828,7 +2829,7 @@ typedef struct unk_func_8415541C {
     /* 0x0E */ u16 speed;
     /* 0x10 */ u16 specialAttack;
     /* 0x12 */ u16 specialDefense;
-} unk_func_8415541C; // size = 0x14
+}; // size = 0x14
 
 /* One of the two 0xCC-byte records in D_8419E780 (func_84154B30). */
 struct unk_D_8419E780 {

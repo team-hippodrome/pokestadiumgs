@@ -47,8 +47,8 @@ void func_8414CB10(void *arg0, u8 arg1, u8 arg2) {
     }
     mon = info.mon;
     selected = (u8 *)((u32)arg0 + arg1 * 2 + 4);
-    *(u16 *)(selected + 0x1A) = ((unk_D_84195200 *)mon)->unk_28;
-    *(u16 *)(selected + 0x1E) = ((unk_D_84195200 *)mon)->unk_28;
+    *(u16 *)(selected + 0x1A) = ((unk_func_84154C10 *)mon)->hp;
+    *(u16 *)(selected + 0x1E) = ((unk_func_84154C10 *)mon)->hp;
 }
 void func_8414CB74(u8 *arg0, u8 arg1, u8 arg2) {
     s32 hp;
@@ -156,32 +156,32 @@ void BattleEffects_PlanSharedHP(void *state, u8 side) {
 
 void func_8414CEE0(s32 arg0, u8 arg1, u8 arg2) {
     u8 rec[0x20];
-    u8 *value;
+    Frag79Eval *value;
 
     func_84149D54(rec, arg1, arg2);
     func_84149D0C(rec);
-    value = (u8 *)(u32)arg0 + arg1 * 2 + 4;
+    value = (Frag79Eval *)((u8 *)(u32)arg0 + arg1 * 2 + 4);
     if (*(u16 *)(*(u8 **)(rec + 0x14) + 0x42) > 0) {
-        ((unk_D_84195200 *)value)->unk_16 = *(s32 *)(rec + 0xC);
+        value->unk16[0] = *(s32 *)(rec + 0xC);
     } else {
-        *(u16 *)(value + 0xA) = *(s32 *)(rec + 0xC);
+        value->unk0A[0] = *(s32 *)(rec + 0xC);
     }
-    ((unk_D_84195200 *)value)->unk_1E = *(s32 *)(rec + 0xC) >> 3;
+    value->unk1E[0] = *(s32 *)(rec + 0xC) >> 3;
 }
 
 void func_8414CF74(s32 arg0, u8 arg1, u8 arg2) {
     u8 rec[0x20];
-    u8 *value;
+    Frag79Eval *value;
 
     func_84149D54(rec, arg1, arg2);
     func_84149D0C(rec);
-    value = (u8 *)(u32)arg0 + arg1 * 2 + 4;
+    value = (Frag79Eval *)((u8 *)(u32)arg0 + arg1 * 2 + 4);
     if (*(u16 *)(*(u8 **)(rec + 0x14) + 0x42) > 0) {
-        ((unk_D_84195200 *)value)->unk_16 = *(s32 *)(rec + 0xC);
+        value->unk16[0] = *(s32 *)(rec + 0xC);
     } else {
-        *(u16 *)(value + 0xA) = *(s32 *)(rec + 0xC);
+        value->unk0A[0] = *(s32 *)(rec + 0xC);
     }
-    ((unk_D_84195200 *)value)->unk_1A = *(s32 *)(rec + 0xC) >> 2;
+    value->unk1A[0] = *(s32 *)(rec + 0xC) >> 2;
 }
 extern void func_84154FC4(unk_func_84154C10 *, u8, u8);
 

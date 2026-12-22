@@ -3093,7 +3093,7 @@ void BattleParty_InitializeFallbackTeam(u8 arg0) {
             sBattleActivePartyMons[arg0]->pp[j] = Move_GetBasePp(sBattleActivePartyMons[arg0]->moves[j]);
         }
         sBattleActivePartyMons[arg0]->level = 100;
-        ((unk_D_84195200 *)sBattleActivePartyMons[arg0])->unk_08 = Pokemon_ExpForLevel(sBattleActivePartyMons[arg0]->species, sBattleActivePartyMons[arg0]->level);
+        sBattleActivePartyMons[arg0]->experience = Pokemon_ExpForLevel(sBattleActivePartyMons[arg0]->species, sBattleActivePartyMons[arg0]->level);
         sBattleActivePartyMons[arg0]->hpStatExp = 0xFFFF;
         sBattleActivePartyMons[arg0]->attackStatExp = 0xFFFF;
         sBattleActivePartyMons[arg0]->defenseStatExp = 0xFFFF;

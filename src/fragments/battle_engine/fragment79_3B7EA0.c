@@ -259,7 +259,7 @@ void func_84148D54(u8 arg0) {
     u8 **pp;
     u8 **slotp;
     s32 best_idx;
-    u8 *ent;
+    BattleMon *ent;
     s32 best_score;
     s32 i;
     s32 score;
@@ -296,8 +296,8 @@ void func_84148D54(u8 arg0) {
     func_84156800((u8 *) sBattleActivePartyMons[arg0] + 0x34, 0);
     if (arg0 * 4) {} // FAKE: orders the arg0 * 4 spill slot
     for (i = 0; i < sBattleTeams[arg0]->pickedCount; i++) {
-        ent = (u8 *) sBattleTeams[arg0] + i * 0x58 + 0x18;
-        if (((unk_D_84195200 *)ent)->unk_26 != 0) {
+        ent = &sBattleTeams[arg0]->party[i];
+        if (ent->hp != 0) {
             score = 0;
             if (i != own[1]) {
                 m = move + (u8)i * 0; // FAKE: (u8)i * 0 computes the u8 index first
@@ -306,16 +306,16 @@ void func_84148D54(u8 arg0) {
                 func_84149D0C(&sp70);
                 dmg = sp70.dmg * 1.5;
                 if (own[3] & 1) {
-                    dmg += ((unk_D_84195200 *)ent)->unk_28 >> 3;
+                    dmg += ent->maxHp >> 3;
                 }
-                func_841485A4(&r2, dmg, ((unk_D_84195200 *)ent)->unk_28);
+                func_841485A4(&r2, dmg, ent->maxHp);
                 _bzero(sp68, 8);
                 sp68[0] = arg0;
                 func_84148A4C(sp68);
                 func_84149D54(&sp70, arg0, sp68[3]);
                 func_84149D0C(&sp70);
                 func_841485A4(&r3, sp70.dmg, *(u16 *)(sp70.unk_14 + 0x2A));
-                if (!(dmg < ((unk_D_84195200 *)ent)->unk_26)) {
+                if (!(dmg < ent->hp)) {
                     score = -200;
                 }
                 if (m != 0 && r0 > 0 && dmg == 0) {
@@ -324,7 +324,7 @@ void func_84148D54(u8 arg0) {
                 if (r3 >= 0xB3 && r1 < 0x80) {
                     score += Math_NextLcg() % 41;
                     score += 10;
-                    if (*(u16 *)(opp + 0x42) < ((unk_D_84195200 *)ent)->unk_2E) {
+                    if (*(u16 *)(opp + 0x42) < ent->speed) {
                         score += 20;
                     }
                 }
@@ -341,7 +341,7 @@ void func_84148D54(u8 arg0) {
                     best_idx = i;
                     best_score = score;
                 }
-                func_84156800(ent + 0x34, 0);
+                func_84156800((u8 *) ent + 0x34, 0);
             }
         }
     }

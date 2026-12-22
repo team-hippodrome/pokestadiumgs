@@ -176,7 +176,7 @@ void func_84154C10(unk_func_84154C10 *arg0, u8 arg1) {
     arg0->unk_23 = value->unk_1B;
     arg0->unk_24 = value->unk_26[0];
     arg0->unk_25 = value->unk_26[1];
-    arg0->unk_44 = ((unk_D_84195200 *)value)->unk_4C;
+    arg0->unk_44 = value->effectCounter;
 
     arg0->unk_22 = value->unk_13[7];
     arg0->unk_46 = value->unk_30;
@@ -185,34 +185,34 @@ void func_84154C10(unk_func_84154C10 *arg0, u8 arg1) {
 
 
 void func_84154DF8(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
-    u8 *p;
-    p = (u8 *) sBattleTeams[arg1] + arg2 * 88 + 0x18;
-    arg0->species = p[0];
-    arg0->heldItem = p[1];
-    arg0->statusCondition = p[0x24];
-    arg0->type1 = Pokemon_GetType1(p[0]);
-    arg0->type2 = Pokemon_GetType2(p[0]);
-    arg0->moves[0] = p[2];
-    arg0->moves[1] = p[3];
-    arg0->moves[2] = p[4];
-    arg0->moves[3] = p[5];
-    arg0->pp[0] = p[0x18];
-    arg0->pp[1] = p[0x19];
-    arg0->pp[2] = p[0x1A];
-    arg0->pp[3] = p[0x1B];
-    arg0->level = p[0x1D];
-    arg0->hp = ((unk_D_84195200 *)p)->unk_26;
-    arg0->maxHp = ((unk_D_84195200 *)p)->unk_28;
-    arg0->unmodifiedAttack = ((unk_D_84195200 *)p)->unk_2A;
-    arg0->unmodifiedDefense = ((unk_D_84195200 *)p)->unk_2C;
-    arg0->unmodifiedSpeed = ((unk_D_84195200 *)p)->unk_2E;
-    arg0->unmodifiedSpecialAttack = ((unk_D_84195200 *)p)->unk_30;
-    arg0->unmodifiedSpecialDefense = ((unk_D_84195200 *)p)->unk_32;
-    arg0->modifiedAttack = ((unk_D_84195200 *)p)->unk_2A;
-    arg0->modifiedDefense = ((unk_D_84195200 *)p)->unk_2C;
-    arg0->modifiedSpeed = ((unk_D_84195200 *)p)->unk_2E;
-    arg0->modifiedSpecialAttack = ((unk_D_84195200 *)p)->unk_30;
-    arg0->modifiedSpecialDefense = ((unk_D_84195200 *)p)->unk_32;
+    BattleMon *p;
+    p = &sBattleTeams[arg1]->party[arg2];
+    arg0->species = p->species;
+    arg0->heldItem = p->heldItem;
+    arg0->statusCondition = p->statusCondition;
+    arg0->type1 = Pokemon_GetType1(p->species);
+    arg0->type2 = Pokemon_GetType2(p->species);
+    arg0->moves[0] = p->moves[0];
+    arg0->moves[1] = p->moves[1];
+    arg0->moves[2] = p->moves[2];
+    arg0->moves[3] = p->moves[3];
+    arg0->pp[0] = p->pp[0];
+    arg0->pp[1] = p->pp[1];
+    arg0->pp[2] = p->pp[2];
+    arg0->pp[3] = p->pp[3];
+    arg0->level = p->level;
+    arg0->hp = p->hp;
+    arg0->maxHp = p->maxHp;
+    arg0->unmodifiedAttack = p->attack;
+    arg0->unmodifiedDefense = p->defense;
+    arg0->unmodifiedSpeed = p->speed;
+    arg0->unmodifiedSpecialAttack = p->specialAttack;
+    arg0->unmodifiedSpecialDefense = p->specialDefense;
+    arg0->modifiedAttack = p->attack;
+    arg0->modifiedDefense = p->defense;
+    arg0->modifiedSpeed = p->speed;
+    arg0->modifiedSpecialAttack = p->specialAttack;
+    arg0->modifiedSpecialDefense = p->specialDefense;
     arg0->statStages[0] = 7;
     arg0->statStages[1] = 7;
     arg0->statStages[2] = 7;
@@ -220,8 +220,8 @@ void func_84154DF8(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     arg0->statStages[4] = 7;
     arg0->statStages[5] = 7;
     arg0->statStages[6] = 7;
-    arg0->friendship = p[0x1C];
-    arg0->dvs = ((unk_D_84195200 *)p)->unk_16;
+    arg0->friendship = p->friendship;
+    arg0->dvs = p->dvs;
     arg0->substituteHp = 0;
     arg0->unk_15 = 0;
     arg0->unk_16 = 0;
@@ -388,38 +388,38 @@ void func_841551D4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
 }
 /* mkdraft:func_841551D4 end */
 
-void func_8415541C(u8 *arg0, u8 arg1, u8 arg2) {
-    u8 *value;
-    value = (u8 *) sBattleTeams[arg1] + arg2 * 0x58;
-    arg0[0] = value[0x1A];
-    value += 0x18;
-    arg0[1] = value[3];
-    arg0[2] = value[4];
-    arg0[3] = value[5];
-    arg0[8] = value[1];
-    arg0[9] = value[0x1C];
-    *(u16 *)(arg0 + 0xA) = ((unk_D_84195200 *)value)->unk_2A;
-    ((unk_D_84195200 *)arg0)->unk_0C = ((unk_D_84195200 *)value)->unk_2C;
-    ((unk_D_84195200 *)arg0)->unk_0E = ((unk_D_84195200 *)value)->unk_2E;
-    ((unk_D_84195200 *)arg0)->unk_10 = ((unk_D_84195200 *)value)->unk_30;
-    ((unk_D_84195200 *)arg0)->unk_12 = ((unk_D_84195200 *)value)->unk_32;
+void func_8415541C(unk_func_8415541C *arg0, u8 arg1, u8 arg2) {
+    BattleMon *mon;
+
+    mon = &sBattleTeams[arg1]->party[arg2];
+    arg0->moves[0] = mon->moves[0];
+    arg0->moves[1] = mon->moves[1];
+    arg0->moves[2] = mon->moves[2];
+    arg0->moves[3] = mon->moves[3];
+    arg0->heldItem = mon->heldItem;
+    arg0->friendship = mon->friendship;
+    arg0->attack = mon->attack;
+    arg0->defense = mon->defense;
+    arg0->speed = mon->speed;
+    arg0->specialAttack = mon->specialAttack;
+    arg0->specialDefense = mon->specialDefense;
 }
 
 extern u8 *func_84156590(u8, u8);
-void func_841554B4(u8 *arg0, u8 arg1, u8 arg2) {
-    u8 *value;
+void func_841554B4(unk_func_8415541C *arg0, u8 arg1, u8 arg2) {
+    MoveStatRecord *value;
     value = func_84156590(arg1, arg2);
-    arg0[0] = value[1];
-    arg0[1] = value[2];
-    arg0[2] = value[3];
-    arg0[3] = value[4];
-    arg0[8] = value[0xB];
-    arg0[9] = value[0xC];
-    *(u16 *)(arg0 + 0xA) = ((unk_D_84195200 *)value)->unk_0E;
-    ((unk_D_84195200 *)arg0)->unk_0C = ((unk_D_84195200 *)value)->unk_10;
-    ((unk_D_84195200 *)arg0)->unk_0E = ((unk_D_84195200 *)value)->unk_12;
-    ((unk_D_84195200 *)arg0)->unk_10 = ((unk_D_84195200 *)value)->unk_14;
-    ((unk_D_84195200 *)arg0)->unk_12 = ((unk_D_84195200 *)value)->unk_16;
+    arg0->moves[0] = value->moves[0];
+    arg0->moves[1] = value->moves[1];
+    arg0->moves[2] = value->moves[2];
+    arg0->moves[3] = value->moves[3];
+    arg0->heldItem = value->unk_0B;
+    arg0->friendship = value->unk_0C[0];
+    arg0->attack = value->attack;
+    arg0->defense = value->defense;
+    arg0->speed = value->speed;
+    arg0->specialAttack = value->special_attack;
+    arg0->specialDefense = value->special_defense;
 }
 
 s32 func_84155544(unk_func_84154C10 *arg0, u8 arg1) {
