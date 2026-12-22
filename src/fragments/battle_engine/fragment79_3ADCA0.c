@@ -940,16 +940,16 @@ void func_84141020(void *arg0) {
 }
 
 void func_841410A0(void *arg0) {
-    u8 *p = arg0;
-    if ((p[8] & 1) == 0) {
-        switch (p[0]) {
+    unk_3ADCA0 *p = arg0;
+    if ((p->unk_08 & 1) == 0) {
+        switch (p->unk_00) {
         case 4:
         case 5:
         case 6:
         case 7:
         case 8:
-            ParticleGfx_SetPrimColor_fragment79(p[0x22], p[0x23], p[0x24], p[0x25]);
-            func_8413F224(((unk_3ADCA0 *)p)->unk_0A, ((unk_3ADCA0 *)p)->unk_0C);
+            ParticleGfx_SetPrimColor_fragment79(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
+            func_8413F224(p->unk_0A, p->unk_0C);
             break;
         }
     }
@@ -1104,54 +1104,54 @@ extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 
 
 void func_84141768(void *arg0) {
-    u8 *p = arg0;
-    u32 flags = p[8];
+    unk_3ADCA0 *p = arg0;
+    u32 flags = p->unk_08;
     if (flags & 1) {
         return;
     }
-    switch (p[0]) {
+    switch (p->unk_00) {
     case 4:
-        ParticleGfx_SetPrimColor_fragment79(p[0x22], p[0x23], p[0x24], p[0x25]);
-        func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + D_84186C10), (s16)(((unk_3ADCA0 *)p)->unk_0C + D_84186C14), 0);
+        ParticleGfx_SetPrimColor_fragment79(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
+        func_8413F6C0((s16)(p->unk_0A + D_84186C10), (s16)(p->unk_0C + D_84186C14), 0);
         return;
     case 5:
-        ParticleGfx_SetPrimColor_fragment79(p[0x22], p[0x23], p[0x24], p[0x25]);
-        func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + D_84186C10), (s16)(((unk_3ADCA0 *)p)->unk_0C + D_84186C14), 1);
+        ParticleGfx_SetPrimColor_fragment79(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
+        func_8413F6C0((s16)(p->unk_0A + D_84186C10), (s16)(p->unk_0C + D_84186C14), 1);
         return;
     case 6:
-        ParticleGfx_SetPrimColor_fragment79(p[0x22], p[0x23], p[0x24], p[0x25]);
-        func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + D_84186C10), (s16)(((unk_3ADCA0 *)p)->unk_0C + D_84186C14), 8);
+        ParticleGfx_SetPrimColor_fragment79(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
+        func_8413F6C0((s16)(p->unk_0A + D_84186C10), (s16)(p->unk_0C + D_84186C14), 8);
         return;
     case 7:
-        ParticleGfx_SetPrimColor_fragment79(p[0x22], p[0x23], p[0x24], p[0x25]);
-        func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + D_84186C18), (s16)(((unk_3ADCA0 *)p)->unk_0C + D_84186C1C), 6);
+        ParticleGfx_SetPrimColor_fragment79(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
+        func_8413F6C0((s16)(p->unk_0A + D_84186C18), (s16)(p->unk_0C + D_84186C1C), 6);
         return;
     case 8:
-        ParticleGfx_SetPrimColor_fragment79(p[0x22], p[0x23], p[0x24], p[0x25]);
-        func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + D_84186C18), (s16)(((unk_3ADCA0 *)p)->unk_0C + D_84186C1C), 7);
+        ParticleGfx_SetPrimColor_fragment79(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
+        func_8413F6C0((s16)(p->unk_0A + D_84186C18), (s16)(p->unk_0C + D_84186C1C), 7);
         return;
     case 9:
         ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
-        func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + *(s16 *)&D_84186C54), (s16)(((unk_3ADCA0 *)p)->unk_0C + *(s16 *)&D_84186C5C), 5);
-        func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + *(s16 *)&D_84186C56), (s16)(((unk_3ADCA0 *)p)->unk_0C + *(s16 *)&D_84186C5E), 4);
-        func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + *(s16 *)&D_84186C58), (s16)(((unk_3ADCA0 *)p)->unk_0C + *(s16 *)&D_84186C60), 2);
-        func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + *(s16 *)&D_84186C5A), (s16)(((unk_3ADCA0 *)p)->unk_0C + *(s16 *)&D_84186C62), 3);
+        func_8413F6C0((s16)(p->unk_0A + *(s16 *)&D_84186C54), (s16)(p->unk_0C + *(s16 *)&D_84186C5C), 5);
+        func_8413F6C0((s16)(p->unk_0A + *(s16 *)&D_84186C56), (s16)(p->unk_0C + *(s16 *)&D_84186C5E), 4);
+        func_8413F6C0((s16)(p->unk_0A + *(s16 *)&D_84186C58), (s16)(p->unk_0C + *(s16 *)&D_84186C60), 2);
+        func_8413F6C0((s16)(p->unk_0A + *(s16 *)&D_84186C5A), (s16)(p->unk_0C + *(s16 *)&D_84186C62), 3);
         return;
     case 10:
         if (!(flags & 2)) {
             ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
-            switch (((unk_3ADCA0 *)p)->unk_04) {
+            switch (p->unk_04) {
             case 0:
-                func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + D_84186CC8), (s16)(((unk_3ADCA0 *)p)->unk_0C + D_84186CC4), 5);
+                func_8413F6C0((s16)(p->unk_0A + D_84186CC8), (s16)(p->unk_0C + D_84186CC4), 5);
                 return;
             case 1:
-                func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + D_84186CC8), (s16)(((unk_3ADCA0 *)p)->unk_0C + D_84186CC4), 4);
+                func_8413F6C0((s16)(p->unk_0A + D_84186CC8), (s16)(p->unk_0C + D_84186CC4), 4);
                 return;
             case 2:
-                func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + D_84186CC8), (s16)(((unk_3ADCA0 *)p)->unk_0C + D_84186CC4), 2);
+                func_8413F6C0((s16)(p->unk_0A + D_84186CC8), (s16)(p->unk_0C + D_84186CC4), 2);
                 return;
             case 3:
-                func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + D_84186CC8), (s16)(((unk_3ADCA0 *)p)->unk_0C + D_84186CC4), 3);
+                func_8413F6C0((s16)(p->unk_0A + D_84186CC8), (s16)(p->unk_0C + D_84186CC4), 3);
                 return;
             }
         }
@@ -1913,22 +1913,22 @@ void func_84144118(u8 *arg0) {
 extern s32 Move_GetName(u8);
 extern s32 func_8413E490(u8);
 extern void Font_DrawString(void *, s32, s32, s32, s32);
-void func_841442BC(void *arg0)
+void func_841442BC(unk_3ADCA0 *arg0)
 {
     u8 id;
     s32 text;
     u8 index;
 
-    index = ((u8 *)arg0)[1];
-    id = sBattleActiveMons[index]->moves[((unk_3ADCA0 *)arg0)->unk_04];
-    Font_DrawString(D_8419A0B0, ((unk_3ADCA0 *)arg0)->unk_0A + D_84186CB8, ((unk_3ADCA0 *)arg0)->unk_0C + D_84186CBC, Move_GetName(id), 1);
+    index = arg0->unk_01;
+    id = sBattleActiveMons[index]->moves[arg0->unk_04];
+    Font_DrawString(D_8419A0B0, arg0->unk_0A + D_84186CB8, arg0->unk_0C + D_84186CBC, Move_GetName(id), 1);
     Font_SetActive(1, 0);
     text = func_8413E490(id);
     Font_SetLineHeight(D_84186CD0);
     Font_SetEnvColor(20, 20, 20, 255);
-    Font_DrawString(D_8419A0B0, ((unk_3ADCA0 *)arg0)->unk_0A + D_84186CC8 + 1, ((unk_3ADCA0 *)arg0)->unk_0C + D_84186CCC + 1, text, 1);
+    Font_DrawString(D_8419A0B0, arg0->unk_0A + D_84186CC8 + 1, arg0->unk_0C + D_84186CCC + 1, text, 1);
     Font_SetEnvColor(255, 255, 255, 255);
-    Font_DrawString(D_8419A0B0, ((unk_3ADCA0 *)arg0)->unk_0A + D_84186CC8, ((unk_3ADCA0 *)arg0)->unk_0C + D_84186CCC, text, 1);
+    Font_DrawString(D_8419A0B0, arg0->unk_0A + D_84186CC8, arg0->unk_0C + D_84186CCC, text, 1);
     Font_SetActive(2, -1);
 }
 

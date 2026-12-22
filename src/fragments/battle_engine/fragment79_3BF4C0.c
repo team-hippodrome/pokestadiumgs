@@ -120,7 +120,7 @@ void BattlePlan_ApplyPursuitMultiplier(u8 *state, u8 side) {
 }
 
 void func_84150330(void *plan, u8 side) {
-    s32 base;
+    Frag79Eval *base;
     unk_D_8419E780 *mon;
     s16 amount;
 
@@ -129,5 +129,5 @@ void func_84150330(void *plan, u8 side) {
     if (func_84155544((u8 *) mon + 8, 2) != 0) return;
     base = (s32)(u32)plan + 4;
     amount = func_84148520(mon->mon.hp, mon->mon.maxHp, 3);
-    ((u16 *)(u32)base)[(u32)side + 0x11] += amount;
+    base->unk22[(u32)side] += amount;
 }

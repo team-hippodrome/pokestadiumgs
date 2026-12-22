@@ -39,7 +39,7 @@ void BattleEffects_PlanCalculatedRecovery(void *state, u8 side, u8 move) {
 
 void func_8414CB10(void *arg0, u8 arg1, u8 arg2) {
     unk_func_8414CB10 info; //! bug: never filled in before info.mon is read
-    u8 *mon;
+    unk_func_84154C10 *mon;
     u8 *selected;
 
     if (sBattleTeams[arg1]->unk_009 == 1) {
@@ -47,8 +47,8 @@ void func_8414CB10(void *arg0, u8 arg1, u8 arg2) {
     }
     mon = info.mon;
     selected = (u8 *)((u32)arg0 + arg1 * 2 + 4);
-    *(u16 *)(selected + 0x1A) = ((unk_func_84154C10 *)mon)->hp;
-    *(u16 *)(selected + 0x1E) = ((unk_func_84154C10 *)mon)->hp;
+    *(u16 *)(selected + 0x1A) = mon->hp;
+    *(u16 *)(selected + 0x1E) = mon->hp;
 }
 void func_8414CB74(u8 *arg0, u8 arg1, u8 arg2) {
     s32 hp;
@@ -711,7 +711,7 @@ extern s32 func_800630C0(u8);
 void func_8414E2A8(u8 *arg0, u8 arg1, s32 arg2) {
     u8 other_index;
     u32 record_index;
-    u32 base;
+    Frag79Eval *base;
     unk_func_84154C10 *opponent;
 
     other_index = 1 - arg1;
@@ -727,35 +727,35 @@ void func_8414E2A8(u8 *arg0, u8 arg1, s32 arg2) {
     if (opponent->unk_19 & 0x10) {
         return;
     }
-    if (func_800630C0(*(u8 *)((u8 *)base + record_index + 2))) {
+    if (func_800630C0(base->moves[record_index])) {
         if (func_84149424() < 0x80 || arg2 != 0 || (arg0[1] & 2)) {
             if (func_84156618(other_index, func_84154B30(other_index)->unk_01, 4)) {
-                if (*(u8 *)((u8 *)base + other_index + 6) * *(u16 *)((u8 *)base + other_index * 2 + 0xA) <
-                    *(u8 *)((u8 *)base + record_index + 6) * *(u16 *)((u8 *)base + record_index * 2 + 0xA)) {
-                    ((u8 *)base)[1] = record_index;
-                    *(u8 *)((u8 *)base + other_index + 2) = 0x44;
-                    *(u8 *)((u8 *)base + other_index + 8) = 0;
+                if (base->unk06[other_index] * base->unk0A[other_index] <
+                    base->unk06[record_index] * base->unk0A[record_index]) {
+                    base->unk01 = record_index;
+                    base->moves[other_index] = 0x44;
+                    base->unk08[other_index] = 0;
                 }
             }
-        } else if (*(u8 *)((u8 *)base + other_index + 2) == 0x44) {
-            ((u8 *)base)[1] = record_index;
-            *(u8 *)((u8 *)base + other_index + 2) = 0xF3;
-            *(u8 *)((u8 *)base + other_index + 8) = 0;
+        } else if (base->moves[other_index] == 0x44) {
+            base->unk01 = record_index;
+            base->moves[other_index] = 0xF3;
+            base->unk08[other_index] = 0;
         }
     } else {
         if (func_84149424() >= 0x80 || arg2 != 0 || (arg0[1] & 2)) {
             if (func_84156618(other_index, func_84154B30(other_index)->unk_01, 8)) {
-                if (*(u8 *)((u8 *)base + other_index + 6) * *(u16 *)((u8 *)base + other_index * 2 + 0xA) <
-                    *(u8 *)((u8 *)base + record_index + 6) * *(u16 *)((u8 *)base + record_index * 2 + 0xA)) {
-                    ((u8 *)base)[1] = record_index;
-                    *(u8 *)((u8 *)base + other_index + 2) = 0xF3;
-                    *(u8 *)((u8 *)base + other_index + 8) = 0;
+                if (base->unk06[other_index] * base->unk0A[other_index] <
+                    base->unk06[record_index] * base->unk0A[record_index]) {
+                    base->unk01 = record_index;
+                    base->moves[other_index] = 0xF3;
+                    base->unk08[other_index] = 0;
                 }
             }
-        } else if (*(u8 *)((u8 *)base + other_index + 2) == 0xF3) {
-            ((u8 *)base)[1] = record_index;
-            *(u8 *)((u8 *)base + other_index + 2) = 0x44;
-            *(u8 *)((u8 *)base + other_index + 8) = 0;
+        } else if (base->moves[other_index] == 0xF3) {
+            base->unk01 = record_index;
+            base->moves[other_index] = 0x44;
+            base->unk08[other_index] = 0;
         }
     }
 }
