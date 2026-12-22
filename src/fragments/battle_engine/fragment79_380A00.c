@@ -620,8 +620,7 @@ void func_84112DB8(void) {
 void func_84112E40(ActivePokemon *arg0) {
     s32 index;
 
-    index = func_8411F750(D_84193DD0->kind);
-    index = func_8411E1F8(index);
+    index = func_8411E1F8(func_8411F750(D_84193DD0->kind));
     if ((D_84193DD0->sides[index].flags & BATTLE_SNAPSHOT_SIDE_FLAG_SUBSTITUTE) != 0) {
         BattleAnim_LoadSpecialModel(arg0);
         return;
@@ -1212,8 +1211,8 @@ void func_84114A04(ActivePokemon *a) {
     a->unk_5C8[D_841911F4] = D_84183D50;
 }
 
-extern void func_84123F60(u8 *, s32);
-extern void func_84124104(u8 *, s32);
+extern void func_84123F60(ActivePokemon *, s32);
+extern void func_84124104(ActivePokemon *, s32);
 void BattleAnim_UpdateMoveTimeline(ActivePokemon *arg0) {
     if (arg0->unk_7E8 == 0) {
         Announcer_HandleMoveEvent((u8)func_8411E1F8(arg0), arg0->unk_618, arg0->displayObject.modelId, 0);

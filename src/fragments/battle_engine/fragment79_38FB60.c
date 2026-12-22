@@ -304,9 +304,9 @@ void func_84120F5C(ActivePokemon *arg0, s16 step) {
 
     target = step;
     for (i = 0; i < 2; i++) {
-        func_8003F2C4(arg0->unk_5C0, &arg0->afterimages[i],
+        func_8003F2C4(arg0->unk_5C0, &arg0->afterimages[i].displayObject,
                       arg0->displayObject.unk_040.unk_00);
-        ModelAnim_SetFrame(&arg0->afterimages[i], (s16)(arg0->displayObject.unk_040.unk_08 >> 16));
+        ModelAnim_SetFrame(&arg0->afterimages[i].displayObject, (s16)(arg0->displayObject.unk_040.unk_08 >> 16));
         Vec3f_CalculateDistanceAngles(&arg0->displayObject.unk_024, &arg0->afterimages[i].displayObject.unk_024, &distance, &rotationX,
                       &rotationY);
         Camera_ComputeEyeFromAngles(&arg0->displayObject.unk_024, &arg0->afterimages[i].displayObject.unk_024, distance * ((f32 *)&ratio)[i],
@@ -387,16 +387,14 @@ void BattleAnim_UpdateStagedTurn(ActivePokemon *arg0) {
 }
 
 void func_8412142C(ActivePokemon *arg0) {
-    f32 *temp_a0;
 
     arg0->unk_5FE = 0;
     arg0->unk_5FC = 0;
     arg0->unk_623 = 0;
     arg0->unk_624 = 0;
     arg0->unk_604 = (s16) arg0->displayObject.unk_01E.y;
-    temp_a0 = &arg0->unk_5E4;
-    *(f32 *)((u8 *)(temp_a0) + (0x28)) = (f32) (arg0->displayObject.unk_030.y * D_84189C70);
-    Vec3f_SetComponentsDuplicate(temp_a0, 0.0f, 0.0f, 0.0f);
+    arg0->unk_60C = arg0->displayObject.unk_030.y * D_84189C70;
+    Vec3f_SetComponentsDuplicate(&arg0->unk_5E4, 0.0f, 0.0f, 0.0f);
     Vec3f_SetComponentsDuplicate(&arg0->unk_5F0, 0.0f, 0.0f, 0.0f);
     BattleAnim_InitSwayOffset(arg0, 1.0f, 0x4000);
 }
@@ -595,7 +593,7 @@ void func_84121CAC(ActivePokemon *arg0) {
         func_841202F0(&arg0->afterimages[i].displayObject.unk_01E.x, &arg0->displayObject.unk_01E.x);
         Vec3f_SetComponentsDuplicate(&arg0->afterimages[i].displayObject.unk_030, 1.0f, 1.0f, 1.0f);
         ModelAnim_SetFrame(&arg0->afterimages[i].displayObject.unk_000.unk_00, (s16)((arg0->displayObject.unk_040.unk_08) >> 16));
-        func_8003F2C4(arg0->unk_5C0, &arg0->afterimages[i], arg0->displayObject.unk_040.unk_00);
+        func_8003F2C4(arg0->unk_5C0, &arg0->afterimages[i].displayObject, arg0->displayObject.unk_040.unk_00);
     }
 }
 
@@ -620,7 +618,7 @@ void func_84121DE8(ActivePokemon *arg0) {
         arg0->afterimages[i].displayObject.unk_024.x = arg0->displayObject.unk_024.x + sp5C.x;
         arg0->afterimages[i].displayObject.unk_024.y = arg0->displayObject.unk_024.y + sp5C.y;
         arg0->afterimages[i].displayObject.unk_024.z = arg0->displayObject.unk_024.z + sp5C.z;
-        ModelAnim_SetFrame(&arg0->afterimages[i], arg0->displayObject.unk_040.unk_08 >> 0x10);
+        ModelAnim_SetFrame(&arg0->afterimages[i].displayObject, arg0->displayObject.unk_040.unk_08 >> 0x10);
         func_8003F2C4(*(void **)&arg0->unk_5C0, &arg0->afterimages[i], arg0->displayObject.unk_040.unk_00);
     }
 
@@ -652,8 +650,8 @@ void func_8412230C(ActivePokemon *arg0) {
         func_841202D0(&arg0->afterimages[i].displayObject.unk_024.x, &arg0->displayObject.unk_024.x);
         func_841202F0(&arg0->afterimages[i].displayObject.unk_01E.x, &arg0->displayObject.unk_01E.x);
         Vec3f_SetComponentsDuplicate(&arg0->afterimages[i].displayObject.unk_030, 1.0f, 1.0f, 1.0f);
-        ModelAnim_SetFrame(&arg0->afterimages[i], arg0->displayObject.unk_040.unk_08 >> 16);
-        func_8003F2C4(arg0->unk_5C0, &arg0->afterimages[i], arg0->displayObject.unk_040.unk_00);
+        ModelAnim_SetFrame(&arg0->afterimages[i].displayObject, arg0->displayObject.unk_040.unk_08 >> 16);
+        func_8003F2C4(arg0->unk_5C0, &arg0->afterimages[i].displayObject, arg0->displayObject.unk_040.unk_00);
     }
 }
 
@@ -681,7 +679,7 @@ void func_84122448(ActivePokemon *arg0) {
         arg0->afterimages[i].displayObject.unk_024.x = arg0->displayObject.unk_024.x + sp64.x;
         arg0->afterimages[i].displayObject.unk_024.y = arg0->displayObject.unk_024.y + sp64.y;
         arg0->afterimages[i].displayObject.unk_024.z = arg0->displayObject.unk_024.z + sp64.z;
-        ModelAnim_SetFrame(&arg0->afterimages[i], arg0->displayObject.unk_040.unk_08 >> 0x10);
+        ModelAnim_SetFrame(&arg0->afterimages[i].displayObject, arg0->displayObject.unk_040.unk_08 >> 0x10);
         func_8003F2C4(*(void **)&arg0->unk_5C0, &arg0->afterimages[i], arg0->displayObject.unk_040.unk_00);
     }
 
