@@ -2529,14 +2529,18 @@ void BattleAnim_Dispatch_064(ActivePokemon *arg0) {
     func_84111C44();
     func_8411FEE8(0x50);
     arg0->unk_7E8 = 0;
+#ifndef VERSION_JP
     arg0->unk_7F6 = 1;
+#endif
     arg0->unk_5C8[D_841911F4] = D_84183D50;
 }
 
 void BattleAnim_DispatchCategoryRecord(ActivePokemon *arg0) {
     func_8411FEE8(80);
+#ifndef VERSION_JP
     if (arg0->unk_7E8 < 2) return;
     arg0->unk_7F6 = 2;
+#endif
     switch (D_84193DD0->command) {
         case 65: func_84113560(252); break;
         case 78: func_84113560(272); break;
@@ -2568,7 +2572,9 @@ void BattleAnim_DispatchCategoryRecord(ActivePokemon *arg0) {
 void BattleAnim_RefreshCategoryCamera(ActivePokemon *arg0) {
     s16 previous;
     BattleCameraController *camera;
+#ifndef VERSION_JP
     if (arg0->unk_7F6 == 1) return;
+#endif
     if (func_84113430(arg0) == 0) return;
     func_84112EAC(arg0);
     arg0->unk_7E8 = 0;
@@ -2630,7 +2636,9 @@ void BattleAnim_RefreshCategoryCamera(ActivePokemon *arg0) {
 }
 
 void BattleAnim_UpdateCategoryActionTimeline(ActivePokemon *arg0) {
+#ifndef VERSION_JP
     if (arg0->unk_7F6 == 1) return;
+#endif
     if (func_841133EC(arg0) != 0) return;
     if (arg0->unk_7E8 == 2) {
         func_84112564(arg0);
@@ -2766,6 +2774,7 @@ void BattleAnim_UpdateCategoryActionTimeline(ActivePokemon *arg0) {
     }
 }
 
+#ifndef VERSION_JP
 void BattleAnim_Dispatch_197(ActivePokemon *arg0) {
     func_84111C44();
     func_8411FEE8(0x50);
@@ -2773,10 +2782,15 @@ void BattleAnim_Dispatch_197(ActivePokemon *arg0) {
     arg0->unk_7F6 = 1;
     arg0->unk_5C8[D_841911F4] = D_84183D50;
 }
+#endif
 
 void BattleAnim_DispatchDelayedCategory(ActivePokemon *arg0) {
+#ifdef VERSION_JP
+    func_84111C44();
+#else
     if (arg0->unk_7E8 < 2) return;
     arg0->unk_7F6 = 2;
+#endif
     func_8411FEE8(80);
     switch (D_84193DD0->command) {
     case 49: func_84113560(262); break;
@@ -2805,7 +2819,9 @@ void BattleAnim_DispatchDelayedCategory(ActivePokemon *arg0) {
 }
 
 void BattleAnim_Dispatch_199(ActivePokemon *arg0) {
+#ifndef VERSION_JP
     if (arg0->unk_7F6 != 1) {
+#endif
         if (func_84113430(arg0) != 0) {
             arg0->unk_7E8 = 0;
             func_8411FEE8(0x64);
@@ -2818,15 +2834,19 @@ void BattleAnim_Dispatch_199(ActivePokemon *arg0) {
             }
             arg0->unk_5C8[D_841911F4] = D_84183D50;
         }
+#ifndef VERSION_JP
     }
+#endif
 }
 
 /* mkdraft:func_84119630 begin */
 
 void func_84119630(ActivePokemon *arg0) {
+#ifndef VERSION_JP
     if (arg0->unk_7F6 == 1) {
         return;
     }
+#endif
     if (func_841133EC(arg0) != 0) {
         return;
     }
@@ -3219,6 +3239,21 @@ void func_8411A3D4(ActivePokemon *arg0) {
     }
 }
 
+#ifdef VERSION_JP
+void BattleAnim_Dispatch_036(ActivePokemon *arg0) {
+    func_8411FEE8(0x258);
+    func_84111C44();
+    func_84108A10(arg0);
+    if (func_8411DC80((u16) arg0->displayObject.modelId, D_84183A5C, 0x32)) {
+        func_84113560(0x11A);
+    } else {
+        func_84113560(0x11A);
+    }
+    arg0->unk_7E8 = 0;
+    arg0->unk_7F6 = 5;
+    arg0->unk_5C8[D_841911F4] = D_84183D50;
+}
+#else
 void BattleAnim_Dispatch_036(ActivePokemon *arg0) {
 
     func_8411FEE8(0x258);
@@ -3243,9 +3278,12 @@ void BattleAnim_Dispatch_037(ActivePokemon *arg0) {
         arg0->unk_5C8[D_841911F4] = D_84183D50;
     }
 }
+#endif
 
 void func_8411A544(ActivePokemon *arg0) {
+#ifndef VERSION_JP
     if (arg0->unk_7F6 == 3) return;
+#endif
     if (func_84113430(arg0) == 0) return;
     func_841126C8(arg0);
     arg0->unk_7F4 = 0;
@@ -3264,7 +3302,11 @@ void func_8411A544(ActivePokemon *arg0) {
 }
 
 void func_8411A620(ActivePokemon *arg0) {
+#ifdef VERSION_JP
+    if (func_841133EC(arg0) == 0) {
+#else
     if ((arg0->unk_7F6 != 3) && (func_841133EC(arg0) == 0)) {
+#endif
         if (arg0->unk_7F6 == 0) {
             if (arg0->unk_7E8 == (u8)arg0->unk_619) {
                 if (func_8411E244(arg0, 0x119) != 0xFF) {
@@ -3891,7 +3933,9 @@ void BattleAnim_UpdateCategoryCameraSequence(ActivePokemon *arg0) {
                 func_84112464(arg0);
                 break;
             case 35: case 42: case 57:
+#ifndef VERSION_JP
                 ModelAnim_ResumeEventTrack(&arg0->displayObject);
+#endif
                 func_84112324(arg0);
                 break;
             }
