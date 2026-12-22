@@ -1338,13 +1338,13 @@ void func_8414216C(unk_3ADCA0 *arg0) {
     side = arg0->unk_01;
     switch (arg0->unk_00) {
     case 1:
-        if (*(u16 *)((sSideDisplayStates + side * 0x18) + 8) > 0) {
-            a0 = (*(f32 *)((sSideDisplayStates + side * 0x18) + 4) > 1.0) ? (s32)(u16)*(f32 *)((sSideDisplayStates + side * 0x18) + 4) : (*(f32 *)((sSideDisplayStates + side * 0x18) + 4) > 0.0) ? 1 : 0;
-            s0 = (u16)((*(f32 *)((sSideDisplayStates + side * 0x18) + 4) * D_84186BF0) / *(u16 *)((sSideDisplayStates + side * 0x18) + 8));
-            if (s0 == 0 && *(f32 *)((sSideDisplayStates + side * 0x18) + 4) != 0.0) {
+        if (sSideDisplayStates[side].maxHp > 0) {
+            a0 = (sSideDisplayStates[side].displayedHp > 1.0) ? (s32)(u16)sSideDisplayStates[side].displayedHp : (sSideDisplayStates[side].displayedHp > 0.0) ? 1 : 0;
+            s0 = (u16)((sSideDisplayStates[side].displayedHp * D_84186BF0) / sSideDisplayStates[side].maxHp);
+            if (s0 == 0 && sSideDisplayStates[side].displayedHp != 0.0) {
                 s0++;
             }
-            func_8413F988(a0, *(u16 *)((sSideDisplayStates + side * 0x18) + 8));
+            func_8413F988(a0, sSideDisplayStates[side].maxHp);
             func_8413F858(arg0->unk_0A + D_84186BD4, arg0->unk_0C + D_84186BD0, D_84186BF0, s0);
         }
         break;
@@ -1450,8 +1450,8 @@ void func_841427DC(unk_3ADCA0 *state) {
         case 1:
             func_8413F5F4(state->unk_0A + D_84186BD8,
                           state->unk_0C + D_84186BDC,
-                          func_80064650((u16)((BattleSnapshotDisplay *)sSideDisplayStates)[side].value,
-                                        ((BattleSnapshotDisplay *)sSideDisplayStates)[side].status));
+                          func_80064650((u16)sSideDisplayStates[side].displayedHp,
+                                        sSideDisplayStates[side].status));
             break;
         case 11:
             // At most three slots are listed; 0xFF ends the list early.
@@ -1550,20 +1550,19 @@ void func_84142EB0(void *arg0) {
     }
 }
 
-extern u8 *BattleHud_GetSideDisplayState(u8);
 extern void func_8413F390(s16, s16, s16, u16);
 void func_84142F0C(unk_3ADCA0 *arg0) {
     s32 var_s0;
-    u8 *sp20;
+    BattleSnapshotDisplayState *sp20;
 
     sp20 = BattleHud_GetSideDisplayState(arg0->unk_01);
     var_s0 = arg0->unk_0C + D_84186BDC;
     func_8413F32C(arg0->unk_0A + D_84186BCC, var_s0, 11);
-    func_8413F390(arg0->unk_0A + D_84186BCC + 6, var_s0, 0, *(u8 *)(sp20 + 0xE));
+    func_8413F390(arg0->unk_0A + D_84186BCC + 6, var_s0, 0, sp20->level);
     var_s0 = arg0->unk_0C + D_84186BEC;
-    func_8413F498(arg0->unk_0A + D_84186BE0, var_s0, 0, *(f32 *)(sp20 + 4));
+    func_8413F498(arg0->unk_0A + D_84186BE0, var_s0, 0, sp20->displayedHp);
     func_8413F32C(arg0->unk_0A + D_84186BE4, var_s0, 10);
-    func_8413F390(arg0->unk_0A + D_84186BE8, var_s0, 0, *(u16 *)(sp20 + 8));
+    func_8413F390(arg0->unk_0A + D_84186BE8, var_s0, 0, sp20->maxHp);
 }
 
 extern u8 Move_GetMaxPp(u8, u8);
@@ -1849,16 +1848,15 @@ void BattleUi_DrawNameLabel(u16 x, u16 y, u8 kind, u16 id, char *name) {
     }
 }
 
-extern u8 *BattleHud_GetSideDisplayState(u8);
 void func_84143FF4(unk_3ADCA0 *arg0) {
     u8 sp1F[4];
     u8 temp_a0;
-    u8 *temp_v0;
+    BattleSnapshotDisplayState *temp_v0;
 
     temp_a0 = arg0->unk_01;
     sp1F[3] = temp_a0;
     temp_v0 = BattleHud_GetSideDisplayState(temp_a0);
-    if (temp_v0[0x10] != 0) {
+    if (temp_v0->hasIllegalMove != 0) {
         Font_SetEnvColor(D_84186F90[0], D_84186F90[1], D_84186F90[2], 0xFF);
     } else {
         Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
@@ -1867,20 +1865,19 @@ void func_84143FF4(unk_3ADCA0 *arg0) {
         arg0->unk_0A + D_84186BBC,
         arg0->unk_0C + D_84186BC0,
         1,
-        (u8 *) sBattleTeams[sp1F[3]] + 0x48C);
+        sBattleTeams[sp1F[3]]->trainerName);
     Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
 }
 
 extern void func_84143E64(u16, u16, s32, u16, s32);
 void func_841440B4(void *arg0) {
-    u8 *temp_v0;
+    BattleSnapshotDisplayState *temp_v0;
 
     temp_v0 = BattleHud_GetSideDisplayState((*(u8 *)((u8 *)(arg0) + (1))));
-    func_84143E64(((*(s16 *)((u8 *)(arg0) + (0xA))) + D_84186BBC) & 0xFFFF, ((*(s16 *)((u8 *)(arg0) + (0xC))) + D_84186BC0) & 0xFFFF, (*(u8 *)((u8 *)(temp_v0) + (0xF))), (*(u16 *)((u8 *)(temp_v0) + (0xC))), (*(s32 *)((u8 *)(temp_v0) + (0))));
+    func_84143E64(((*(s16 *)((u8 *)(arg0) + (0xA))) + D_84186BBC) & 0xFFFF, ((*(s16 *)((u8 *)(arg0) + (0xC))) + D_84186BC0) & 0xFFFF, temp_v0->species, temp_v0->dvs, temp_v0->name);
 }
 
 extern s32 Move_GetName(u8);
-extern u8 *BattleHud_GetSideDisplayState(u8);
 
 
 void func_84144118(unk_3ADCA0 *arg0) {
@@ -1889,7 +1886,7 @@ void func_84144118(unk_3ADCA0 *arg0) {
     u8 move_id;
     u8 bit_byte;
     u8 bit_offset;
-    u8 *slot;
+    BattleSnapshotDisplayState *slot;
 
     index = arg0->unk_01;
     slot = BattleHud_GetSideDisplayState(index);
@@ -1900,7 +1897,7 @@ void func_84144118(unk_3ADCA0 *arg0) {
         }
         bit_byte = (u8)((s32)(sBattleTeams[index]->activePartyIndex) / 2);
         bit_offset = (u8)(((s32)(sBattleTeams[index]->activePartyIndex) % 2) * 4);
-        if ((*(u8 *)((slot + 0x11) + bit_byte)) & (1 << (bit_offset + i))) {
+        if (slot->illegalMoveMasks[bit_byte] & (1 << (bit_offset + i))) {
             Font_SetEnvColor(D_84186F90[0], D_84186F90[1], D_84186F90[2], 0xFF);
         } else {
             Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
