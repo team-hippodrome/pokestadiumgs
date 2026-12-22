@@ -2606,6 +2606,8 @@ extern u8 *D_84193F88;
 extern u8 *D_84193F8C;
 extern u8 *D_84193FA0;
 extern ActivePokemon *D_84190194;
+extern u8 *D_8419019C;
+extern u8 *D_84190198;
 extern ActivePokemon *D_84191208;
 extern ActivePokemon *D_8419120C;
 

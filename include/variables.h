@@ -2463,7 +2463,6 @@ extern s32 D_84190180;
 extern s32 D_84190184;
 extern s32 D_8419018C;
 extern s32 D_84190190;
-extern u8* D_8419019C;
 extern s32 D_841901A4;
 extern s32 D_841901AC;
 extern u32 D_841901B0;
