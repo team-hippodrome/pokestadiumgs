@@ -1080,7 +1080,11 @@ void *func_81607680(u16 arg0, u16 arg1, u16 arg2) {
         return (arg1 & 1) ? &D_8160BE6C : &D_8160BE64;
     }
     if (arg0 >= arg2) {
+#ifdef VERSION_EU
+        return (arg1 & (1 << arg2)) ? &D_8160BE68 : &D_8160BE64;
+#else
         return (arg1 & 0x400) ? &D_8160BE68 : &D_8160BE64;
+#endif
     }
     return (arg1 & (1 << arg0)) ? &D_8160BE60 : &D_8160BE64;
 }
@@ -1090,7 +1094,11 @@ void *func_8160771C(u16 arg0, u16 arg1, u16 arg2) {
         return (arg1 & 1) ? &D_8160BE7C : &D_8160BE74;
     }
     if (arg0 >= arg2) {
+#ifdef VERSION_EU
+        return (arg1 & (1 << arg2)) ? &D_8160BE78 : &D_8160BE74;
+#else
         return (arg1 & 0x400) ? &D_8160BE78 : &D_8160BE74;
+#endif
     }
     return (arg1 & (1 << arg0)) ? &D_8160BE70 : &D_8160BE74;
 }
