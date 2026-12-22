@@ -99,6 +99,11 @@ typedef struct {
     void (*update)(S1_unk_D_86002F34_00C *, s32);
 } BattleCameraStage;
 
+extern BattleCameraStage D_84184144;
+extern void (*D_8418414C[][7])(u8 *, s32); // camera stage update sets, copied by func_84111348 and func_841113F8
+extern void (*D_84183D50)(ActivePokemon *); // value stored into a finished ActivePokemon.unk_5C8 slot
+extern void (*D_84183D54[][7])(ActivePokemon *); // actor callback sets, copied by func_841125F4
+
 typedef struct {
     s16 unk_00;
     s16 unk_02;
@@ -1076,7 +1081,7 @@ void BattleAnim_Dispatch_001(ActivePokemon *arg0);
 void BattleAnim_Dispatch_190(ActivePokemon *arg0);
 void BattleAnim_Dispatch_002(ActivePokemon *arg0);
 void func_84113D38(ActivePokemon *arg0);
-void BattleAnim_Dispatch_218(u8 *arg0);
+void BattleAnim_Dispatch_218(ActivePokemon *arg0);
 void BattleAnim_ConfigureGuardedCategoryCamera(ActivePokemon *arg0);
 void func_84114600(ActivePokemon *arg0);
 void func_84114678(ActivePokemon *arg0);
