@@ -416,7 +416,7 @@ typedef struct {
     u8 unk0[0x3E];
     u16 hp;
     u16 hq;
-    u8 unk42[0x16];
+    u8 unk42[US_JP(0x16, 0x12)];
 } A59CMon;
 
 typedef struct {
@@ -466,7 +466,7 @@ typedef struct unk_D_8419D7C0 {
 
 extern unk_D_8419D7C0 D_8419D7C0[];
 
-typedef struct { u8 unk00[0x58]; } TeamRecord;
+typedef struct { u8 unk00[US_JP(0x58, 0x54)]; } TeamRecord;
 
 typedef struct unk_func_8414CB10 {
     /* 0x00 */ u8 *mon;
