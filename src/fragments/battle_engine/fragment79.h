@@ -5,6 +5,21 @@
 #include "geo.h"
 #include "color_adjustment.h"
 
+/* Types used by the prototypes below; the definitions follow them. */
+typedef struct ActivePokemon ActivePokemon;
+typedef struct ThumbnailState ThumbnailState;
+typedef struct BattleCameraController BattleCameraController;
+typedef struct Particle Particle;
+typedef struct BattleTeam BattleTeam;
+typedef struct BattleMon BattleMon;
+typedef struct BattleMonRuntime BattleMonRuntime;
+typedef struct unk_3ADCA0 unk_3ADCA0;
+typedef struct BattleSetupContext BattleSetupContext;
+typedef struct unk_D_84193FA0 unk_D_84193FA0;
+typedef struct unk_D_84191210 unk_D_84191210;
+typedef struct unk_D_84193DF8 unk_D_84193DF8;
+typedef struct unk_D_84193ED8 unk_D_84193ED8;
+
 typedef struct {
     u8 pad_00[1];
     u8 mode;
@@ -2587,11 +2602,9 @@ typedef struct PokemonAfterimage {
     /* 0x16E */ u8 unk_16E[2];
 } PokemonAfterimage; // size = 0x170
 
-typedef struct ActivePokemon ActivePokemon;
-
 /* Animation cue record. Each side has 280 of them in D_84191210, indexed by moveId - 1 and then by
    fixed cues such as 254 (size = 0x14). */
-typedef struct unk_D_84191210 {
+struct unk_D_84191210 {
     /* 0x00 */ u8 unk_00; // resource animation index, passed to func_84111D64
     /* 0x01 */ s8 unk_01; // passed to func_84111E50
     /* 0x02 */ u8 unk_02;
@@ -2607,10 +2620,10 @@ typedef struct unk_D_84191210 {
     /* 0x11 */ u8 unk_11;
     /* 0x12 */ u8 unk_12;
     /* 0x13 */ u8 unk_13;
-} unk_D_84191210; // size = 0x14
+}; // size = 0x14
 
 /* Per-side species record copied from ROM into D_84193DF8 by func_84113014 (size = 0x20). */
-typedef struct unk_D_84193DF8 {
+struct unk_D_84193DF8 {
     /* 0x00 */ f32 unk_00;
     /* 0x04 */ f32 unk_04;
     /* 0x08 */ f32 unk_08;
@@ -2618,17 +2631,17 @@ typedef struct unk_D_84193DF8 {
     /* 0x10 */ s16 unk_10;
     /* 0x12 */ s16 unk_12;
     /* 0x14 */ u8 unk_14[0xC];
-} unk_D_84193DF8; // size = 0x20
+}; // size = 0x20
 
 /* Entry of the 16-entry per-side species record copied from ROM into D_84193ED8 by func_84113014
    (record size = 0x50). */
-typedef struct unk_D_84193ED8 {
+struct unk_D_84193ED8 {
     /* 0x00 */ u8 unk_00;
     /* 0x01 */ u8 unk_01;
     /* 0x02 */ u8 unk_02;
     /* 0x03 */ u8 unk_03;
     /* 0x04 */ u8 unk_04;
-} unk_D_84193ED8; // size = 0x05
+}; // size = 0x05
 
 /* Per-side 3D battle scene actor allocated via main_pool_alloc(0x7F8) into
    D_84191200[0..1] (D_84191208 = side 0, D_8419120C = side 1, D_84190194 = active
@@ -2711,12 +2724,17 @@ struct ActivePokemon {
     /* 0x7F7 */ u8 unk_7F7;
 }; // size = 0x7F8
 
+extern u8 *D_84191200[];
+extern u8 *D_84193F80[2];
+extern u8 *D_84193F88;
+extern u8 *D_84193F8C;
+extern u8 *D_84193FA0;
 extern ActivePokemon *D_84190194;
 extern ActivePokemon *D_84191208;
 extern ActivePokemon *D_8419120C;
 
 /* Battle scene state allocated via main_pool_alloc(0x94) into D_84193FA0. */
-typedef struct unk_D_84193FA0 {
+struct unk_D_84193FA0 {
     /* 0x00 */ u8 unk_00[0x34];
     /* 0x34 */ u8 unk_34;
     /* 0x35 */ u8 unk_35[0xC];
@@ -2735,15 +2753,15 @@ typedef struct unk_D_84193FA0 {
     /* 0x8A */ u8 unk_8A[0x6];
     /* 0x90 */ s16 unk_90;
     /* 0x92 */ u8 unk_92[0x2];
-} unk_D_84193FA0; // size = 0x94
+}; // size = 0x94
 
 /* Per-side 32x32 portrait thumbnail renderer state allocated via main_pool_alloc(0x19C)
    into D_84193F80[0..1] / D_84193F88 / D_84193F8C (//@src/fragments/battle_engine/fragment79_38EBD0.c). */
-typedef struct ThumbnailState {
+struct ThumbnailState {
     /* 0x000 */ S1_unk_D_86002F58_004_000 displayObject;
     /* 0x168 */ S1_unk_D_86002F34_00C *camera;
     /* 0x16C */ u8 unk_16C[0x30];
-} ThumbnailState; // size = 0x19C
+}; // size = 0x19C
 
 /* Accessed through D_84187330 in fragment battle_engine; fields are the offsets those accesses use. */
 typedef struct unk_D_84187330 {
@@ -2777,7 +2795,7 @@ extern u8 D_8418C958[];
 /* Party Pokémon record stored in BattleTeam.party[6] and pointed to by sBattleActivePartyMons[side]
    (size = 0x58). Unpacked by GbMon_UnpackGen2Party / Pokemon_UnpackSaveRecord (//@src/615D0.c)
    and populated by BattleParty_InitializeFallbackTeam (//@src/fragments/battle_engine/fragment79_3A4030.c). */
-typedef struct BattleMon {
+struct BattleMon {
     /* 0x00 */ u8 species;
     /* 0x01 */ u8 heldItem;
     /* 0x02 */ u8 moves[4];
@@ -2810,13 +2828,13 @@ typedef struct BattleMon {
     /* 0x40 */ char otName[12];
     /* 0x4C */ u8 rawOtName[11];
     /* 0x57 */ u8 unk_57;
-} BattleMon; // size = 0x58
+}; // size = 0x58
 
 /* Active in-battle Pokémon runtime state embedded at BattleTeam.activeMon (+0x438) and
    pointed to by sBattleActiveMons[side] (size = 0x54). Initialized by Battle_InitActiveMonFromParty
    (//@src/fragments/battle_engine/fragment79_3A4030.c) and Battle_InitializeActivePokemon
    (//@src/fragments/battle_engine/fragment79_393CA0.c). */
-typedef struct BattleMonRuntime {
+struct BattleMonRuntime {
     /* 0x00 */ u8 species;
     /* 0x01 */ u8 type1;
     /* 0x02 */ u8 type2;
@@ -2857,11 +2875,11 @@ typedef struct BattleMonRuntime {
     /* 0x4A */ u16 unk_4A;
     /* 0x4C */ s32 effectCounter; // Bide damage accumulator / multi-hit count
     /* 0x50 */ ColorAdjustment colorAdjustment;
-} BattleMonRuntime; // size = 0x54
+}; // size = 0x54
 
 /* Per-side battle team block pointed to by sBattleTeams[side] (size = 0x4E0 / 1248 bytes).
    Two contiguous BattleTeam blocks form the first 0x9C0 bytes of BattleSetupContext. */
-typedef struct BattleTeam {
+struct BattleTeam {
     /* 0x000 */ u8 selectedCommand;
     /* 0x001 */ u8 unk_001;
     /* 0x002 */ u8 trainerType; // 0 = uninitialized, 1 = single trainer, 2 = tag team
@@ -2880,10 +2898,10 @@ typedef struct BattleTeam {
     /* 0x48C */ char trainerName[14];
     /* 0x49A */ u8 comActive;
     /* 0x49B */ u8 unk_49B[0x45];
-} BattleTeam; // size = 0x4E0
+}; // size = 0x4E0
 
 /* Top-level battle session block pointed to by sBattleContext (size = 0x9DC). */
-typedef struct BattleSetupContext {
+struct BattleSetupContext {
     /* 0x000 */ BattleTeam teams[2];
     /* 0x9C0 */ u8 battleTimerMinutes;
     /* 0x9C1 */ u8 turnTimerSeconds;
@@ -2896,12 +2914,12 @@ typedef struct BattleSetupContext {
     /* 0x9C8 */ u8 faintOrder[12];
     /* 0x9D4 */ void *rules;
     /* 0x9D8 */ void *replayBuffer;
-} BattleSetupContext; // size = 0x9DC
+}; // size = 0x9DC
 extern BattleSetupContext *sBattleContext;
 
 /* Per-side camera controller allocated via main_pool_alloc(0xA4) into D_841911E0 / D_841911E4
    (active pointer in D_841911E8; //@src/fragments/battle_engine/fragment79_37A6E0.c). */
-typedef struct BattleCameraController {
+struct BattleCameraController {
     /* 0x00 */ S1_unk_D_86002F34_00C *camera;
     /* 0x04 */ BattleCameraStage stages[7];
     /* 0x3C */ s16 unk_3C;
@@ -2936,7 +2954,7 @@ typedef struct BattleCameraController {
     /* 0x9E */ s16 unk_9E;
     /* 0xA0 */ s16 unk_A0;
     /* 0xA2 */ s16 unk_A2;
-} BattleCameraController; // size = 0xA4
+}; // size = 0xA4
 
 /* Partial header view of the active BattleSnapshot (D_84193DD0 points to sBattleSnapshotQueue.active). */
 typedef struct unk_D_84193DD0 {
@@ -2997,7 +3015,7 @@ typedef struct unk_D_84195200 {
 } unk_D_84195200; // size = 0x58
 
 /* Widget/state struct used across fragment79_3ADCA0.c (size = 0x30). */
-typedef struct unk_3ADCA0 {
+struct unk_3ADCA0 {
     /* 0x00 */ u8 unk_00;
     /* 0x01 */ u8 unk_01;
     /* 0x02 */ u8 unk_02[2];
@@ -3021,7 +3039,7 @@ typedef struct unk_3ADCA0 {
     /* 0x24 */ u8 unk_24;
     /* 0x25 */ u8 unk_25;
     /* 0x26 */ u8 unk_26[0x2];
-} unk_3ADCA0; // size = 0x28
+}; // size = 0x28
 
 /* Battle effect/particle node used across fragment79_36F8B0.c and fragment79_375530.c (size = 0xA0). */
 /*
@@ -3032,7 +3050,7 @@ typedef struct unk_3ADCA0 {
  * according to unk_7C.
  */
 //@src/fragments/battle_engine/fragment79_36F8B0.c
-typedef struct Particle {
+struct Particle {
     /* 0x00 */ u8 *prev; // func_84100350 links prev->next = next and next->prev = prev
     /* 0x04 */ u8 *next;
     /* 0x08 */ u8 *unk_08;
@@ -3084,7 +3102,7 @@ typedef struct Particle {
     /* 0x96 */ u8 unk_96[2];
     /* 0x98 */ s8 inUse; // set by func_84100260 when claimed, cleared by func_84100350
     /* 0x99 */ u8 unk_99[3];
-} Particle; // size = 0x9C
+}; // size = 0x9C
 
 #define PARTICLE_COUNT 300
 
