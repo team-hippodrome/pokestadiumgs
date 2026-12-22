@@ -795,11 +795,11 @@ s32 func_8414C7D4(u8 arg0) {
 
 // Comparator over the two record indices stored at bytes 0x19A/0x19B of func_84154B0C's base:
 // ranks each by func_8414C7D4(arg0[6 + index]) and returns 1 when the second ranks below the first,
-// 0 when it ranks above; on a tie, returns whether the second record's unk_42 is below the first's.
+// 0 when it ranks above; on a tie, returns whether the second record's speed is below the first's.
 s32 func_8414C858(u8 *arg0) {
     unk_func_84154B0C *records = func_84154B0C();
-    u8 first_index = records[2].unk_00[2];
-    u8 second_index = records[2].unk_00[3];
+    u8 first_index = records->unk_19A;
+    u8 second_index = records->unk_19B;
     u8 first;
     s32 second; // FAKE: s32 and narrowed only for the second comparison; diff score 120 without it.
 
@@ -811,7 +811,7 @@ s32 func_8414C858(u8 *arg0) {
     if (first < (u8)second) {
         return 0;
     }
-    if (records[second_index].unk_42 < records[first_index].unk_42) {
+    if (records->sides[second_index].mon.modifiedSpeed < records->sides[first_index].mon.modifiedSpeed) {
         return 1;
     }
     return 0;

@@ -320,7 +320,7 @@ void func_8414D198(void *state, u8 side) {
             // Byte 408 of the func_84154B0C() base; the BattlePlan_AddRainDanceBonus and
             // BattlePlan_AddSunnyDayBonus planners read it as 1 (rain) and 2 (sun).
             //@src/fragments/79/fragment79_3BF4C0.c
-            weather = ((u8 *)func_84154B0C())[408];
+            weather = func_84154B0C()->unk_198;
             if (weather != 1) {
                 if (weather == 2) {
                     func_8414CDB8((u8 *)state, side, 0);

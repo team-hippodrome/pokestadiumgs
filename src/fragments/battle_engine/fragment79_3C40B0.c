@@ -86,8 +86,8 @@ void func_84154AD4(void) {
     _bzero(D_8419E920, 0x4D8);
 }
 
-u8 *func_84154B0C(void) {
-    return D_8419E780;
+unk_func_84154B0C *func_84154B0C(void) {
+    return (unk_func_84154B0C *)D_8419E780;
 }
 
 u8 func_84154B18(void) {

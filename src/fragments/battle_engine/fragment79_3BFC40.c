@@ -114,7 +114,7 @@ void BattlePlan_ScoreFreeze(Frag79Entry *plan, u8 side, u8 move, u8 chance) {
     if ((other->unk_03 & 4) != 0) return;
     if ((other->mon.unk_18 & 0x10) != 0) return;
     if (Item_GetEffect(other->mon.heldItem) == 22) return;
-    if (func_84154B0C()[408] == 2) return;
+    if (func_84154B0C()->unk_198 == 2) return;
     cursor = &other->mon;
     if (func_84155544(cursor, move_type) != 0) return;
     if (func_84155574(cursor, move_type) == 0) return;
@@ -1009,7 +1009,7 @@ void BattlePlan_AddSandstormBonus(Frag79Entry *plan, u8 side) {
     base = &plan->eval;
     own = func_84154B64(side);
     other = func_84154B64((1 - (u32)side) & 0xFF);
-    if (func_84154B0C()[408] == 3) return;
+    if (func_84154B0C()->unk_198 == 3) return;
     base->unk08[(u32)side] = 0xFF;
     table = func_8414A3A0(side);
     amount = table->unk_2C * func_8414A2B8();
@@ -1165,7 +1165,7 @@ void BattlePlan_AddRainDanceBonus(u8 *plan, u8 side) {
     unk_BattleTeam_49C *table;
     own = func_84154B64(side);
     base = (void *)(plan + 4);
-    if (func_84154B0C()[408] != 1) {
+    if (func_84154B0C()->unk_198 != 1) {
         base->unk08[side] = 0xFF;
         table = func_8414A3A0(side);
         amount = table->unk_2B * func_8414A2B8();
@@ -1190,7 +1190,7 @@ void BattlePlan_AddSunnyDayBonus(u8 *plan, u8 side) {
     unk_BattleTeam_49C *table;
     own = func_84154B64(side);
     base = (void *)(plan + 4);
-    if (func_84154B0C()[408] != 2) {
+    if (func_84154B0C()->unk_198 != 2) {
         base->unk08[side] = 0xFF;
         table = func_8414A3A0(side);
         amount = table->unk_2A * func_8414A2B8();

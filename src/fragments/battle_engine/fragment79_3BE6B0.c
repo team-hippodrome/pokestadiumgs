@@ -122,7 +122,7 @@ void func_8414EFF0(unk_D_8419D7C0 *arg0) {
         other_slot = (u8 *)((u32)(state = func_8414C98C(arg0)) + (u32)other);
     }
     if (sBattleContext->weatherTurns == 1) {
-        ((u8 *)func_84154B0C())[0x198] = 0;
+        func_84154B0C()->unk_198 = 0;
     }
     if (func_84154B64(other)->hp == 0) {
         m3 = func_841493E8();

@@ -25,6 +25,7 @@ typedef struct unk_D_84193ED8 unk_D_84193ED8;
 typedef struct unk_func_8415541C unk_func_8415541C;
 typedef struct unk_func_84154C10 unk_func_84154C10;
 typedef struct unk_D_8419E780 unk_D_8419E780;
+typedef struct unk_func_84154B0C unk_func_84154B0C;
 
 typedef struct {
     u8 pad_00[1];
@@ -350,11 +351,11 @@ typedef struct Unk8414327C {
     /* 0x0C */ s16 unkC;
 } Unk8414327C;
 
-typedef struct { s64 unk0; u8 pad8[4]; s32 dmg; u8 pad10[4]; u8 *unk_14; } F84148D54_Ctx;
-
-typedef struct { u8 b[0xCC]; } F84148D54_Rec;
-
 typedef struct Fragment79DamageContext { u8 unk_00, unk_01; u8 effect, power, type, level; u8 unk_06, unk_07; u16 attack, defense; s32 damage; unk_func_84154C10 *attacker, *defender; unk_D_8419E780 *unk_18; unk_D_8419E780 *unk_1C; } Fragment79DamageContext;
+
+// Prefix view of Fragment79DamageContext that func_84148D54 keeps on its stack: it is 8 bytes
+// shorter than the full struct, and the full struct does not fit that function's frame.
+typedef struct { s64 unk_00; u8 unk_08[4]; s32 damage; u8 unk_10[4]; unk_func_84154C10 *defender; } F84148D54_Ctx;
 
 /* Context of one accuracy roll, filled by func_8414A180. */
 typedef struct unk_func_8414A180 {
@@ -427,12 +428,6 @@ typedef struct unk_D_8419D7C0 {
 extern unk_D_8419D7C0 D_8419D7C0[];
 
 typedef struct { u8 unk00[0x58]; } TeamRecord;
-
-typedef struct unk_func_84154B0C {
-    /* 0x00 */ u8 unk_00[0x42];
-    /* 0x42 */ u16 unk_42;
-    /* 0x44 */ u8 unk_44[0x88];
-} unk_func_84154B0C; // size = 0xCC
 
 typedef struct unk_func_8414CB10 {
     /* 0x00 */ u8 *mon;
@@ -1884,7 +1879,7 @@ s32 BattlePlan_HasUnfavorableStages(u8 *plan, u8 side);
 void BattlePlan_AddPsychUpBonus(Frag79Entry *plan, u8 side);
 void func_841548CC(u8 arg0);
 void func_84154AD4(void);
-u8 * func_84154B0C(void);
+unk_func_84154B0C *func_84154B0C(void);
 u8 func_84154B18(void);
 void func_84154DF8(unk_func_84154C10 *arg0, u8 arg1, u8 arg2);
 void BattleState_PushSnapshot(void);
@@ -3052,6 +3047,15 @@ struct unk_D_8419E780 {
     /* 0x08 */ unk_func_84154C10 mon;
     /* 0x54 */ unk_func_8415541C party[6];
 }; // size = 0xCC
+
+/* The whole of D_8419E780 (func_84154B0C). */
+struct unk_func_84154B0C {
+    /* 0x000 */ unk_D_8419E780 sides[2];
+    /* 0x198 */ u8 unk_198;
+    /* 0x199 */ u8 unk_199;
+    /* 0x19A */ u8 unk_19A;
+    /* 0x19B */ u8 unk_19B;
+}; // size = 0x19C
 
 /* Widget/state struct used across fragment79_3ADCA0.c (size = 0x30). */
 struct unk_3ADCA0 {

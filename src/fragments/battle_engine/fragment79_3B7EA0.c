@@ -124,7 +124,7 @@ void func_841487A8(u8 *arg0) {
             calc.damage = calc.damage * 0.4;
             break;
         case 0x97:
-            if (func_84154B0C()[0x198] != 2) {
+            if (func_84154B0C()->unk_198 != 2) {
                 calc.damage = calc.damage * 0.4;
             }
             break;
@@ -184,22 +184,22 @@ void func_84148B40(u8 *arg0) {
 u8 func_84148BB4(u8 arg0) {
     u8 index;
     s32 result;
-    u8 *entry;
-    u8 *ptr;
-    entry = func_84154B0C() + arg0 * 0xCC;
+    unk_D_8419E780 *entry;
+    unk_func_84154C10 *ptr;
+    entry = &func_84154B0C()->sides[arg0];
     index = arg0;
-    ptr = entry + 8;
-    if (entry[0x21] & 0x10) {
-        return ptr[0x25];
+    ptr = &entry->mon;
+    if (entry->mon.unk_19 & 0x10) {
+        return ptr->unk_25;
     }
-    result = ptr[0x17];
+    result = ptr->unk_17;
     if (result & 1) {
         return 0x75;
     }
-    if (ptr[0x18] & 0x20) {
+    if (ptr->unk_18 & 0x20) {
         return 0;
     }
-    if ((result & 0x12) || (ptr[0x15] & 0x20)) {
+    if ((result & 0x12) || (ptr->unk_15 & 0x20)) {
         return sBattleTeams[index]->unk_001;
     }
     return 0xFF;
@@ -253,7 +253,7 @@ void func_84148D54(u8 arg0) {
     u8 r0;
     u8 move;
     u16 hp;
-    F84148D54_Rec *recs;
+    unk_func_84154B0C *recs;
     u8 **pp;
     u8 **slotp;
     s32 best_idx;
@@ -261,8 +261,8 @@ void func_84148D54(u8 arg0) {
     s32 best_score;
     s32 i;
     s32 score;
-    u8 *opp;
-    u8 *own;
+    unk_D_8419E780 *opp;
+    unk_D_8419E780 *own;
     u16 dmg;
     u8 other;
     F84148D54_Ctx sp70;
@@ -272,9 +272,9 @@ void func_84148D54(u8 arg0) {
     best_idx = -1;
     best_score = 0x80000000;
     other = 1 - arg0;
-    recs = (F84148D54_Rec *)func_84154B0C();
-    opp = recs[other].b;
-    own = recs[arg0].b;
+    recs = func_84154B0C();
+    opp = &recs->sides[other];
+    own = &recs->sides[arg0];
     BattleState_PushSnapshot();
     _bzero(sp68, 8);
     sp68[0] = other;
@@ -283,27 +283,27 @@ void func_84148D54(u8 arg0) {
     func_84156800((u8 *)Move_GetName(sp68[3]), 0);
     func_84149D54((Fragment79DamageContext *)&sp70, other, move);
     func_84149D0C(&sp70);
-    func_841485A4(&r0, sp70.dmg, *(u16 *)(sp70.unk_14 + 0x2A));
+    func_841485A4(&r0, sp70.damage, sp70.defender->maxHp);
     _bzero(sp68, 8);
     sp68[0] = arg0;
     func_84148A4C(sp68);
     func_84149D54((Fragment79DamageContext *)&sp70, arg0, sp68[3]);
     func_84149D0C(&sp70);
-    hp = sp70.dmg;
-    func_841485A4(&r1, sp70.dmg, *(u16 *)(sp70.unk_14 + 0x2A));
+    hp = sp70.damage;
+    func_841485A4(&r1, sp70.damage, sp70.defender->maxHp);
     func_84156800((u8 *) sBattleActivePartyMons[arg0] + 0x34, 0);
     if (arg0 * 4) {} // FAKE: orders the arg0 * 4 spill slot
     for (i = 0; i < sBattleTeams[arg0]->pickedCount; i++) {
         ent = &sBattleTeams[arg0]->party[i];
         if (ent->hp != 0) {
             score = 0;
-            if (i != own[1]) {
+            if (i != own->unk_01) {
                 m = move + (u8)i * 0; // FAKE: (u8)i * 0 computes the u8 index first
                 func_84154820(arg0, i);
                 func_84149D54((Fragment79DamageContext *)&sp70, other, move);
                 func_84149D0C(&sp70);
-                dmg = sp70.dmg * 1.5;
-                if (own[3] & 1) {
+                dmg = sp70.damage * 1.5;
+                if (own->unk_03 & 1) {
                     dmg += ent->maxHp >> 3;
                 }
                 func_841485A4(&r2, dmg, ent->maxHp);
@@ -312,7 +312,7 @@ void func_84148D54(u8 arg0) {
                 func_84148A4C(sp68);
                 func_84149D54((Fragment79DamageContext *)&sp70, arg0, sp68[3]);
                 func_84149D0C(&sp70);
-                func_841485A4(&r3, sp70.dmg, *(u16 *)(sp70.unk_14 + 0x2A));
+                func_841485A4(&r3, sp70.damage, sp70.defender->maxHp);
                 if (!(dmg < ent->hp)) {
                     score = -200;
                 }
@@ -322,7 +322,7 @@ void func_84148D54(u8 arg0) {
                 if (r3 >= 0xB3 && r1 < 0x80) {
                     score += Math_NextLcg() % 41;
                     score += 10;
-                    if (*(u16 *)(opp + 0x42) < ent->speed) {
+                    if (opp->mon.modifiedSpeed < ent->speed) {
                         score += 20;
                     }
                 }
@@ -669,10 +669,10 @@ extern s8 Move_GetPower(u8);
 extern u8 Move_GetType(u8);
 
 void func_84149D54(Fragment79DamageContext *arg0, u8 arg1, u8 arg2) {
-    u8 *records;
+    unk_func_84154B0C *records;
     unk_BattleTeam_49C *info;
     u8 *defender;
-    u8 *attacker;
+    unk_D_8419E780 *attacker;
     s32 record_offset;
     s32 negated_offset;
 
@@ -680,25 +680,25 @@ void func_84149D54(Fragment79DamageContext *arg0, u8 arg1, u8 arg2) {
     info = func_8414A3A0(arg1);
     _bzero(arg0, 0x20);
     if (info->unk_00 & 1) {
-        *(u8 *)((u8 *)arg0 + 0) = (u8)(*(u8 *)((u8 *)arg0 + 0) | 1);
+        arg0->unk_00 |= 1;
     }
-    *(u8 *)((u8 *)arg0 + 1) = arg2;
-    *(s8 *)((u8 *)arg0 + 2) = Move_GetEffect(arg2);
-    *(s8 *)((u8 *)arg0 + 3) = Move_GetPower(arg2);
-    *(u8 *)((u8 *)arg0 + 4) = Move_GetType(arg2);
-    *(u8 *)((u8 *)arg0 + 6) = *(u8 *)(records + 0x198);
+    arg0->unk_01 = arg2;
+    arg0->effect = Move_GetEffect(arg2);
+    arg0->power = Move_GetPower(arg2);
+    arg0->type = Move_GetType(arg2);
+    arg0->unk_06 = records->unk_198;
     // One 0xCC-byte record per side: the attacker at arg1, the defender at
     // 1 - arg1, i.e. -(arg1 * 0xCC) + 0xCC from the base. The typed index gives
     // the attacker pointer a multiply chain separate from the negated one.
-    attacker = ((u8 (*)[0xCC])records)[arg1];
+    attacker = &records->sides[arg1];
     record_offset = arg1 * 0xCC;
     negated_offset = record_offset * -1;
-    defender = &records[negated_offset];
-    defender += 0xCC;
-    *(u8 **)((u8 *)arg0 + 0x18) = attacker;
-    *(u8 **)((u8 *)arg0 + 0x1C) = defender;
-    *(u8 **)((u8 *)arg0 + 0x10) = attacker + 8;
-    *(u8 **)((u8 *)arg0 + 0x14) = defender + 8;
+    defender = (u8 *)records + negated_offset;
+    defender += sizeof(unk_D_8419E780);
+    arg0->unk_18 = attacker;
+    arg0->unk_1C = (unk_D_8419E780 *)defender;
+    arg0->attacker = &attacker->mon;
+    arg0->defender = &((unk_D_8419E780 *)defender)->mon;
 }
 /* mkdraft:func_84149D54 end */
 
@@ -830,19 +830,19 @@ extern s8 Move_GetAccuracy(u8);
 
 void func_8414A180(unk_func_8414A180 *arg0, unsigned char arg1, u8 arg2)
 {
-  u8 *sp24;
+  unk_func_84154B0C *sp24;
   int new_var2;
   unsigned char new_var;
   sp24 = func_84154B0C();
   _bzero(arg0, 0xC);
-  *((u8 *) (((u8 *) arg0) + 0)) = arg2;
+  arg0->unk_00 = arg2;
   new_var = arg1;
-  *((s8 *) (((u8 *) arg0) + 1)) = Move_GetEffect(arg2);
-  *((s8 *) (((u8 *) arg0) + 2)) = Move_GetAccuracy(arg2);
-  *((u8 *) (((u8 *) arg0) + 3)) = sp24[0x198];
+  arg0->effect = Move_GetEffect(arg2);
+  arg0->accuracy = Move_GetAccuracy(arg2);
+  arg0->unk_03 = sp24->unk_198;
   new_var2 = new_var * 0xCC;
-  *((void **) (((u8 *) arg0) + 4)) = (&sp24[new_var2]) + 8;
-  *((void **) (((u8 *) arg0) + 8)) = (&sp24[((s32) arg1) * (-((0, 0xCC)))]) + ((0, 0xD4));
+  arg0->attacker = (unk_func_84154C10 *)(((u8 *)sp24 + new_var2) + 8);
+  arg0->defender = (unk_func_84154C10 *)(((u8 *)sp24 + ((s32) arg1) * (-((0, 0xCC)))) + ((0, 0xD4)));
 }
 /* mkdraft:func_8414A180 end */
 
