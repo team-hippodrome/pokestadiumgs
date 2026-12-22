@@ -26,6 +26,7 @@ typedef struct unk_D_84193ED8 unk_D_84193ED8;
 typedef struct unk_func_8415541C unk_func_8415541C;
 typedef struct unk_func_84154C10 unk_func_84154C10;
 typedef struct unk_D_8419E780 unk_D_8419E780;
+typedef struct unk_func_84154B0C unk_func_84154B0C;
 typedef struct unk_Particle_10_00C unk_Particle_10_00C;
 typedef struct unk_Particle_10_010_000 unk_Particle_10_010_000;
 typedef struct unk_Particle_10_010_004 unk_Particle_10_010_004;
@@ -353,10 +354,6 @@ typedef struct unk_func_84140474 {
     /* 0x10 */ s16 height;
 } unk_func_84140474;
 
-typedef struct { u8 pad0[0x26]; u16 cur; u16 hp; } Sub58;
-
-typedef struct { u8 pad0[0x18]; Sub58 s; u8 pad[0x58 - 0x18 - 0x2A]; } Mon58;
-
 typedef struct {
     u8 kind;
     u8 pad01[7];
@@ -384,11 +381,11 @@ typedef struct Unk8414327C {
     /* 0x0C */ s16 unkC;
 } Unk8414327C;
 
-typedef struct { s64 unk0; u8 pad8[4]; s32 dmg; u8 pad10[4]; u8 *unk_14; } F84148D54_Ctx;
-
-typedef struct { u8 b[0xCC]; } F84148D54_Rec;
-
 typedef struct Fragment79DamageContext { u8 unk_00, unk_01; u8 effect, power, type, level; u8 unk_06, unk_07; u16 attack, defense; s32 damage; unk_func_84154C10 *attacker, *defender; unk_D_8419E780 *unk_18; unk_D_8419E780 *unk_1C; } Fragment79DamageContext;
+
+// Prefix view of Fragment79DamageContext that func_84148D54 keeps on its stack: it is 8 bytes
+// shorter than the full struct, and the full struct does not fit that function's frame.
+typedef struct { s64 unk_00; u8 unk_08[4]; s32 damage; u8 unk_10[4]; unk_func_84154C10 *defender; } F84148D54_Ctx;
 
 /* Context of one accuracy roll, filled by func_8414A180. */
 typedef struct unk_func_8414A180 {
@@ -440,40 +437,32 @@ typedef struct {
     /* 0x04 */ Frag79Eval eval;
 } Frag79Entry; // size 0x40
 
-typedef struct {
-    u8 flags;
-    u8 count;
-    u16 u2;
-    u16 u4;
-    u16 u6;
-    u16 u8_;
-    u8 padA[6];
-    s32 w10;
-    s32 w14;
-    s32 w18;
-    s32 w1C;
-    s32 w20;
-    s32 w24;
-    Frag79Entry ent[2];
-} A59CRec;
+/* One of the 24 move records of D_8419D7C0 (func_8414C960): four moves for each party slot. */
+typedef struct unk_D_8419D7C0 {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ u16 unk_02[2];
+    /* 0x06 */ u16 unk_06;
+    /* 0x08 */ u16 unk_08;
+    /* 0x0A */ u16 unk_0A;
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ s32 unk_20;
+    /* 0x24 */ s32 unk_24;
+    /* 0x28 */ Frag79Entry unk_28[2];
+} unk_D_8419D7C0; // size = 0xA8
+
+extern unk_D_8419D7C0 D_8419D7C0[];
 
 typedef struct { u8 unk00[0x58]; } TeamRecord;
-
-typedef struct unk_func_84154B0C {
-    /* 0x00 */ u8 unk_00[0x42];
-    /* 0x42 */ u16 unk_42;
-    /* 0x44 */ u8 unk_44[0x88];
-} unk_func_84154B0C; // size = 0xCC
 
 typedef struct unk_func_8414CB10 {
     /* 0x00 */ u8 *mon;
     /* 0x04 */ u8 unk_04[12];
 } unk_func_8414CB10; // size = 0x10
-
-typedef struct unk_func_8414FB24 {
-    /* 0x00 */ u8 unk_00[0x2E];
-    /* 0x2E */ u8 unk_2E[2];
-} unk_func_8414FB24;
 
 typedef struct {
     u8 unk_00[13];
@@ -497,6 +486,14 @@ typedef struct {
     MoveStatRecord records[12];
 } MoveStatSide;
 extern MoveStatSide D_8419EE00[];
+
+/* MoveStatSide from unk_02 on, the selected moves and their stats (func_841565E0). */
+typedef struct {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 moves[4];
+    /* 0x05 */ u8 unk_05;
+    /* 0x06 */ u16 attack, defense, speed, special_attack, special_defense;
+} MoveStatSelected;
 
 typedef struct {
     f32 field_00;
@@ -1838,7 +1835,7 @@ u8 func_8414C3BC(void);
 void func_8414C4AC(void);
 s32 func_8414C7D4(u8 arg0);
 s32 func_8414C858(u8 *arg0);
-u8 * func_8414C98C(u8 *record);
+u8 *func_8414C98C(unk_D_8419D7C0 *record);
 void func_8414CA00(s32 arg0, u8 arg1, u8 arg2);
 void BattleEffects_PlanCalculatedRecovery(void *state, u8 side, u8 move);
 void func_8414CB10(void *arg0, u8 arg1, u8 arg2);
@@ -1862,23 +1859,23 @@ void func_8414E760(s32 arg0);
 void BattleEffects_DoubleScaleForIncomingAmount(void *state);
 void BattleEffects_HalveAmountsForStatus(void *state);
 void func_8414EE20(u8 *arg0, u8 arg1);
-void func_8414EE88(u8 *arg0);
-void func_8414EFD0(u8 *arg0);
-void func_8414EFF0(u8 *arg0);
+void func_8414EE88(unk_D_8419D7C0 *arg0);
+void func_8414EFD0(unk_D_8419D7C0 *arg0);
+void func_8414EFF0(unk_D_8419D7C0 *arg0);
 void func_8414F260(void);
-void func_8414F268(void *arg0);
-void func_8414F2F4(void *arg0);
-void func_8414F3FC(void *arg0);
-void func_8414F5F0(void *arg0);
-void func_8414F618(void *arg0);
-void func_8414F668(u8 *arg0);
-void func_8414F6D0(void *arg0);
-void func_8414F748(void *arg0);
-void func_8414F894(s32 arg0);
-void func_8414F8B4(s32 arg0);
-void func_8414F93C(void *arg0);
-void func_8414FA3C(void *arg0);
-void func_8414FB24(unk_func_8414FB24 *arg0);
+void func_8414F268(unk_D_8419D7C0 *arg0);
+void func_8414F2F4(unk_D_8419D7C0 *arg0);
+void func_8414F3FC(unk_D_8419D7C0 *arg0);
+void func_8414F5F0(unk_D_8419D7C0 *arg0);
+void func_8414F618(unk_D_8419D7C0 *arg0);
+void func_8414F668(unk_D_8419D7C0 *arg0);
+void func_8414F6D0(unk_D_8419D7C0 *arg0);
+void func_8414F748(unk_D_8419D7C0 *arg0);
+void func_8414F894(unk_D_8419D7C0 *arg0);
+void func_8414F8B4(unk_D_8419D7C0 *arg0);
+void func_8414F93C(unk_D_8419D7C0 *arg0);
+void func_8414FA3C(unk_D_8419D7C0 *arg0);
+void func_8414FB24(unk_D_8419D7C0 *arg0);
 void BattlePlan_UpdateMoveAccuracy(u8 *plan, u8 side);
 void BattlePlan_ScoreSleep(Frag79Entry *plan, u8 side, u8 chance);
 void BattlePlan_ScorePoison(Frag79Entry *plan, u8 side, u8 move, u8 chance);
@@ -1934,7 +1931,7 @@ s32 BattlePlan_HasUnfavorableStages(u8 *plan, u8 side);
 void BattlePlan_AddPsychUpBonus(Frag79Entry *plan, u8 side);
 void func_841548CC(u8 arg0);
 void func_84154AD4(void);
-u8 * func_84154B0C(void);
+unk_func_84154B0C *func_84154B0C(void);
 u8 func_84154B18(void);
 void func_84154DF8(unk_func_84154C10 *arg0, u8 arg1, u8 arg2);
 void BattleState_PushSnapshot(void);
@@ -2453,16 +2450,16 @@ void func_84148D54(u8 arg0);
 void func_84149294(u8 arg0);
 void func_84149D54(Fragment79DamageContext *arg0, u8 arg1, u8 arg2);
 u8 func_8414A270(u8 arg0);
-void func_8414A440(u8 *arg0, u8 arg1, u8 arg2);
-void func_8414A4E4(u8 *arg0, u8 arg1, u8 arg2, u8 arg3);
-void func_8414A59C(A59CRec *recp, u8 side);
+void func_8414A440(unk_D_8419D7C0 *arg0, u8 arg1, u8 arg2);
+void func_8414A4E4(unk_D_8419D7C0 *arg0, u8 arg1, u8 arg2, u8 arg3);
+void func_8414A59C(unk_D_8419D7C0 *recp, u8 side);
 void func_8414B574(void);
 s32 func_8414BF10(u8 arg0, u8 arg1);
 s32 func_8414BF94(u8 side, u8 slot);
 s32 func_8414C048(u8 arg0, u8 arg1, u8 arg2);
 void func_8414C18C(void);
 s32 func_8414C924(u8 arg0, u8 arg1);
-u8 * func_8414C960(u8 arg0);
+unk_D_8419D7C0 *func_8414C960(u8 arg0);
 void func_8414C9AC(u8 *arg0, u8 arg1);
 void func_8414D720(Frag79Entry *arg0, u8 arg1);
 void BattleEffects_AddMoveTypeResponse(Frag79Eval *view, u8 side);
@@ -2471,8 +2468,8 @@ void func_8414E880(s32 arg0);
 void func_8414EA4C(s32 arg0);
 void BattleEffects_ApplyOpposingByteWeight(s32 state);
 void func_8414EC18(s32 arg0);
-void func_8414F444(u8 *arg0, u8 arg1);
-void func_8414F4A0(s32 arg0, s32 arg1);
+void func_8414F444(unk_D_8419D7C0 *arg0, u8 arg1);
+void func_8414F4A0(unk_D_8419D7C0 *arg0, s32 arg1);
 void BattlePlan_ApplyPursuitMultiplier(u8 *state, u8 side);
 void BattlePlan_ScoreStatIncrease(Frag79Entry *plan, u8 side, u8 move, u8 chance, u8 stage, u8 gain);
 void BattlePlan_ScoreStatReduction(u8 *plan, u8 side, u8 move, u8 chance, u8 stage, u8 drop);
@@ -3102,6 +3099,15 @@ struct unk_D_8419E780 {
     /* 0x08 */ unk_func_84154C10 mon;
     /* 0x54 */ unk_func_8415541C party[6];
 }; // size = 0xCC
+
+/* The whole of D_8419E780 (func_84154B0C). */
+struct unk_func_84154B0C {
+    /* 0x000 */ unk_D_8419E780 sides[2];
+    /* 0x198 */ u8 unk_198;
+    /* 0x199 */ u8 unk_199;
+    /* 0x19A */ u8 unk_19A;
+    /* 0x19B */ u8 unk_19B;
+}; // size = 0x19C
 
 /* Widget/state struct used across fragment79_3ADCA0.c (size = 0x30). */
 struct unk_3ADCA0 {

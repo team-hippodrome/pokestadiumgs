@@ -2538,7 +2538,6 @@ extern s16 D_8419D7A6;
 extern u8 D_8419D7B0[];
 extern u8 D_8419D7B1;
 extern u8 D_8419D7B2;
-extern u8 D_8419D7C0[];
 extern u8 D_8419E780[];
 extern u8 D_8419E84C[];
 extern u8 D_8419E918;

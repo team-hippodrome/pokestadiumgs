@@ -6,12 +6,12 @@
 void func_8414F260(void) {
 }
 
-void func_8414F268(void *arg0) {
+void func_8414F268(unk_D_8419D7C0 *arg0) {
     s32 value;
     s32 amount;
 
-    value = ((u16 *)((u8 *)arg0 + 2))[(u8)(1 - func_84154B24())];
-    amount = *(s32 *)((u8 *)arg0 + 0x14);
+    value = arg0->unk_02[(u8)(1 - func_84154B24())];
+    amount = arg0->unk_14;
     if (value != 0) {
         if (amount < 0) {
             amount = -amount;
@@ -20,9 +20,9 @@ void func_8414F268(void *arg0) {
         // karodo: empty check on the magnitude; the original keeps its branch.
         if (!amount) {
         }
-            *(s32 *)((u8 *)arg0 + 0x18) = (value + 10) * -amount / 255;
+            arg0->unk_18 = (value + 10) * -amount / 255;
         } else {
-            *(s32 *)((u8 *)arg0 + 0x18) = -amount;
+            arg0->unk_18 = -amount;
         }
     }
 }
@@ -35,7 +35,7 @@ void func_8414F268(void *arg0) {
 // func_8414C960 returns; the record is selected by byte 0xA of the side record times 4 plus i.
 // func_8414F268 applies the same scaling to a single level read from a u16 table.
 
-void func_8414F2F4(void *arg0) {
+void func_8414F2F4(unk_D_8419D7C0 *arg0) {
     u8 side;
     s32 amount;
     s32 i;
@@ -47,7 +47,7 @@ void func_8414F2F4(void *arg0) {
     // FAKE: func_84154B24 returns u8, so the mask is a no-op; without it IDO drops the
     // andi (diff score 110).
     side = func_84154B24() & 0xFF;
-    amount = *(s32 *)((u8 *)arg0 + 0x14);
+    amount = arg0->unk_14;
     entry = &sBattleTeams[side];
     side_offset = side * 2;
     max = 0;
@@ -62,31 +62,31 @@ void func_8414F2F4(void *arg0) {
             amount = -amount;
         }
         if (max < 0x80) {
-            *(s32 *)((u8 *)arg0 + 0x18) = -amount * (max + 10) / 255;
+            arg0->unk_18 = -amount * (max + 10) / 255;
             return;
         }
-        *(s32 *)((u8 *)arg0 + 0x18) = -amount;
+        arg0->unk_18 = -amount;
     }
 }
 /* mkdraft:func_8414F2F4 end */
 
-void func_8414F3FC(void *arg0) {
+void func_8414F3FC(unk_D_8419D7C0 *arg0) {
     u8 value = func_84154B24();
-    if (*(u16 *)((u8 *)arg0 + value * 2 + 2) < 0xB2) {
-        *(u8 *)arg0 |= 0x10;
+    if (arg0->unk_02[value] < 0xB2) {
+        arg0->unk_00 |= 0x10;
     }
 }
 
-void func_8414F444(u8 *arg0, u8 arg1) {
+void func_8414F444(unk_D_8419D7C0 *arg0, u8 arg1) {
     u8 value = func_84154B24();
     if (func_841556C4(func_84154B64(1 - value), arg1) != 0) {
-        *(s32 *)(arg0 + 0x18) = *(s32 *)(arg0 + 0x18) - *(s32 *)(arg0 + 0x14);
+        arg0->unk_18 = arg0->unk_18 - arg0->unk_14;
     }
 }
 
 /* mkdraft:func_8414F4A0 begin */
 
-void func_8414F4A0(s32 arg0, s32 arg1) {
+void func_8414F4A0(unk_D_8419D7C0 *arg0, s32 arg1) {
     s32 scale;
     s32 moves_per_slot;
     s32 sp34;
@@ -105,11 +105,11 @@ void func_8414F4A0(s32 arg0, s32 arg1) {
     temp_v0 = func_84154B24();
     temp_s4 = temp_v0 & 0xFF;
     temp_a0 = (1 - temp_v0) & 0xFF;
-    sp34 = *(s32 *)(arg0 + 0x14);
+    sp34 = arg0->unk_14;
     temp_s1 = func_84154B64(temp_a0);
     var_s2 = 0;
     for (var_s0 = 0; var_s0 != 4;) {
-        temp_v1 = *(u16 *)(func_8414C960(((sBattleTeams[temp_s4]->activePartyIndex * moves_per_slot) + var_s0) & 0xFF) + 6);
+        temp_v1 = func_8414C960(((sBattleTeams[temp_s4]->activePartyIndex * moves_per_slot) + var_s0) & 0xFF)->unk_06;
         var_s0 += 1;
         if ((s32)temp_v1 < (s32)temp_s1->hp) {
             var_v0 = temp_v1;
@@ -122,17 +122,17 @@ void func_8414F4A0(s32 arg0, s32 arg1) {
         }
     }
     if ((s32)(u8)arg1 < var_s2) {
-        *(s32 *)(arg0 + 0x18) = *(s32 *)(arg0 + 0x18) - sp34;
+        arg0->unk_18 = arg0->unk_18 - sp34;
     }
 }
 /* mkdraft:func_8414F4A0 end */
 
-void func_8414F5F0(void *arg0) {
+void func_8414F5F0(unk_D_8419D7C0 *arg0) {
     func_8414F268(arg0);
     func_8414F2F4(arg0);
 }
 
-void func_8414F618(void *arg0) {
+void func_8414F618(unk_D_8419D7C0 *arg0) {
     u8 value;
     unk_func_84154C10 *ptr;
     func_8414F5F0(arg0);
@@ -143,7 +143,7 @@ void func_8414F618(void *arg0) {
     }
 }
 
-void func_8414F668(u8 *arg0) {
+void func_8414F668(unk_D_8419D7C0 *arg0) {
     u8 value = func_84154B24();
     unk_BattleTeam_49C *ptr = func_8414A3A0(value);
     if ((*(s32 *)ptr << 15) >= 0) {
@@ -154,7 +154,7 @@ void func_8414F668(u8 *arg0) {
     }
 }
 
-void func_8414F6D0(void *arg0) {
+void func_8414F6D0(unk_D_8419D7C0 *arg0) {
     u8 value;
     unk_BattleTeam_49C *ptr;
     func_8414F2F4(arg0);
@@ -175,13 +175,13 @@ void func_8414F6D0(void *arg0) {
 // average to the s32 accumulator at +0x18 of arg0. Move slots run from +5 to +8;
 // a zero slot ends the scan, and slot +0x25 holds a move that is skipped.
 
-void func_8414F748(void *arg0) {
+void func_8414F748(unk_D_8419D7C0 *arg0) {
     u8 move;
     u8 side;
     s32 record_base;
     s32 total;
     s32 i;
-    u8 *record;
+    unk_D_8419D7C0 *record;
 
     side = func_84154B24();
     total = 0;
@@ -193,8 +193,8 @@ void func_8414F748(void *arg0) {
         }
         if (func_84126440(move) == 0 && move != SLEEP_TALK && move != sBattleActiveMons[side]->disabledMove) {
             record = func_8414C960(record_base + i);
-            total += *(s32 *)(record + 0x1C);
-            total += *(s32 *)(record + 0x20);
+            total += record->unk_1C;
+            total += record->unk_20;
         }
     }
     if (i >= 2) {
@@ -203,37 +203,37 @@ void func_8414F748(void *arg0) {
     if (total < 0) {
         total = 1;
     }
-    *(s32 *)((u8 *)arg0 + 0x18) += total;
+    arg0->unk_18 += total;
 }
 /* mkdraft:func_8414F748 end */
 
-void func_8414F894(s32 arg0) {
+void func_8414F894(unk_D_8419D7C0 *arg0) {
     func_8414F4A0(arg0, 83);
 }
 
-void func_8414F8B4(s32 arg0) {
+void func_8414F8B4(unk_D_8419D7C0 *arg0) {
     u8 temp_v0;
     u8 temp_t7;
 
     temp_v0 = func_84154B24();
     temp_t7 = 1 - temp_v0;
-    func_8414F2F4((void *)arg0);
-    if (*(u16 *)((u8 *)arg0 + temp_t7 * 2 + 2) == 0) {
-        *(s32 *)((u8 *)arg0 + 0x18) = -*(s32 *)((u8 *)arg0 + 0x14);
+    func_8414F2F4(arg0);
+    if (arg0->unk_02[temp_t7] == 0) {
+        arg0->unk_18 = -arg0->unk_14;
     } else {
-        *(s32 *)((u8 *)arg0 + 0x18) += *(s32 *)((u8 *)arg0 + 0x14) * *(u16 *)((u8 *)arg0 + temp_t7 * 2 + 2) / 128;
+        arg0->unk_18 += arg0->unk_14 * arg0->unk_02[temp_t7] / 128;
     }
 }
 
 /* mkdraft:func_8414F93C begin */
 
-void func_8414F93C(void *arg0) {
+void func_8414F93C(unk_D_8419D7C0 *arg0) {
     u8 temp_s0;
     s32 temp_s1;
     s32 var_s2;
     s32 var_s3;
     s32 var_s4;
-    u8 *temp_v0;
+    unk_D_8419D7C0 *temp_v0;
 
     var_s3 = 0x80000000;
     var_s4 = 0x80000000;
@@ -245,7 +245,7 @@ void func_8414F93C(void *arg0) {
         if (func_8414C924(temp_s0, 1U) != 0) {
             temp_v0 = func_8414C960(temp_s0);
             if (temp_v0 != arg0) {
-                temp_s1 = *(s32 *)(temp_v0 + 0x14) + *(s32 *)(temp_v0 + 0xC) + *(s32 *)(temp_v0 + 0x10);
+                temp_s1 = temp_v0->unk_10 + temp_v0->unk_14 + temp_v0->unk_0C;
                 if (func_8414C924(temp_s0, 2U) != 0) {
                     if (var_s4 < temp_s1) {
                         var_s4 = temp_s1;
@@ -258,12 +258,12 @@ void func_8414F93C(void *arg0) {
         var_s2 += 1;
     } while (var_s2 != 0x18);
     if (var_s3 < var_s4) {
-        *(s32 *)((u8 *)arg0 + 0x18) = *(s32 *)((u8 *)arg0 + 0x18) - *(s32 *)((u8 *)arg0 + 0x14);
+        arg0->unk_18 = arg0->unk_18 - arg0->unk_14;
     }
 }
 /* mkdraft:func_8414F93C end */
 
-void func_8414FA3C(void *arg0) {
+void func_8414FA3C(unk_D_8419D7C0 *arg0) {
     u8 side = func_84154B24();
     u8 other = 1 - side;
     u8 ok = 1;
@@ -294,8 +294,8 @@ void func_8414FA3C(void *arg0) {
     }
 }
 
-void func_8414FB24(unk_func_8414FB24 *arg0) {
-    switch (Move_GetEffect(arg0->unk_2E[func_84154B24()])) {
+void func_8414FB24(unk_D_8419D7C0 *arg0) {
+    switch (Move_GetEffect(arg0->unk_28[0].eval.moves[func_84154B24()])) {
         case 5:
         case 6:
         case 31:

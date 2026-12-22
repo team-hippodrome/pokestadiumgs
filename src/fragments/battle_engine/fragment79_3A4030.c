@@ -263,11 +263,11 @@ void BattleSnapshot_SetPartyMember(u8 *snapshot, u8 side, u8 index) {
         *(ColorAdjustment *)(dst + 24) = ((BattleMonRuntime *)sBattleActiveMons[side])->colorAdjustment;
     } else {
         *(u16 *)(dst + 12) = Pokemon_GetDisplaySpecies(party);
-        *(u16 *)(dst + 20) = *(u16 *)(party + 22);
+        *(u16 *)(dst + 20) = ((BattleMon *)party)->dvs;
         *(ColorAdjustment *)(dst + 24) = Model_ComputeNicknameColorVariant(party);
     }
-    *(u16 *)(dst + 14) = *(u16 *)(party + 38);
-    *(u16 *)(dst + 16) = party[36];
+    *(u16 *)(dst + 14) = ((BattleMon *)party)->hp;
+    *(u16 *)(dst + 16) = ((BattleMon *)party)->statusCondition;
 }
 /* Updates only display species, DVs, and ColorAdjustment in snapshot->sides[arg1] from the active battler. */
 void BattleSnapshot_SetSideAppearance(void *arg0, u8 arg1) {
@@ -279,7 +279,7 @@ void BattleSnapshot_SetSideAppearance(void *arg0, u8 arg1) {
     dst = (u8 *)arg0 + arg1 * 0x10;
     *(u16 *)(dst + 0xC) = sBattleActiveMons[arg1]->displaySpecies;
     *(u16 *)(dst + 0x14) = sBattleActivePartyMons[arg1]->dvs;
-    *(struct WordCopy *)(dst + 0x18) = *(struct WordCopy *)((u8 *) sBattleActiveMons[arg1] + 0x50);
+    *(struct WordCopy *)(dst + 0x18) = *(struct WordCopy *)&sBattleActiveMons[arg1]->colorAdjustment;
 }
 
 /* Writes party slot arg1's appearance, HP, and status into the current snapshot write slot. */
@@ -2517,12 +2517,12 @@ void Battle_JudgeTimeUpWinner(void) {
         sum[i] = 0.0f;
         if (sBattleTeams[i]->pickedCount > 0) {
             for (j = 0; j < sBattleTeams[i]->pickedCount; j++) {
-                u8 *r = (u8 *)&sBattleTeams[i]->party[j];
-                if (r[0] != 0) {
-                    if (*(u16 *)(r + 0x26) > 0) {
+                BattleMon *r = &sBattleTeams[i]->party[j];
+                if (r->species != 0) {
+                    if (r->hp > 0) {
                         cnt[i]++;
                     }
-                    sum[i] += (f32)(u32) * (u16 *)(r + 0x26) / (f32)(u32) * (u16 *)(r + 0x28);
+                    sum[i] += (f32)(u32)r->hp / (f32)(u32)r->maxHp;
                 }
             }
             sum[i] /= (f32)(u32)sBattleTeams[i]->pickedCount;
@@ -2900,14 +2900,14 @@ void Battle_InitActiveMonFromParty(BattleMonRuntime *arg0, BattleMon *arg1) {
     arg0->displaySpecies = func_80064728(arg1);
     arg0->type1 = Pokemon_GetType1(arg0->species);
     arg0->type2 = Pokemon_GetType2(arg0->species);
-    _bcopy((u8 *) arg1 + 2, (u8 *) arg0 + 5, 4);
-    _bcopy((u8 *) arg1 + 0x18, (u8 *) arg0 + 9, 4);
+    _bcopy(arg1->moves, arg0->moves, 4);
+    _bcopy(arg1->pp, arg0->pp, 4);
     arg0->dvs = arg1->dvs;
     _bcopy((u8 *) arg1 + 0x2A, (u8 *) arg0 + 0x32, 0xA);
     _bcopy((u8 *) arg1 + 0x2A, (u8 *) arg0 + 0x3C, 0xA);
     for (i = 0; i < 7; ++i)
         arg0->statStages[i] = 7;
-    *(ColorAdjustment *)((u8 *) arg0 + 0x50) = Model_ComputeNicknameColorVariant(arg1);
+    arg0->colorAdjustment = Model_ComputeNicknameColorVariant(arg1);
 }
 
 extern u8 Move_GetBasePp(u8);

@@ -49,55 +49,54 @@ void func_8414A3E8(void) {
     } while (i != 2);
 }
 
-void func_8414A440(u8 *arg0, u8 arg1, u8 arg2) {
+void func_8414A440(unk_D_8419D7C0 *arg0, u8 arg1, u8 arg2) {
     s32 i;
-    u8 *var_s0;
-    u8 *temp_s2;
+    Frag79Entry *var_s0;
+    Frag79Entry *temp_s2;
 
-    *(s32 *)(arg0 + 0x10) = 0;
-    *(s32 *)(arg0 + 0x14) = 0;
-    *(s32 *)(arg0 + 0x18) = 0;
-    *(s32 *)(arg0 + 0x0C) = 0;
-    *(s32 *)(arg0 + 0x1C) = 0;
-    *(s32 *)(arg0 + 0x20) = 0;
-    *(s32 *)(arg0 + 0x24) = 0x80000000;
-    var_s0 = arg0 + 0x28;
+    arg0->unk_10 = 0;
+    arg0->unk_14 = 0;
+    arg0->unk_18 = 0;
+    arg0->unk_0C = 0;
+    arg0->unk_1C = 0;
+    arg0->unk_20 = 0;
+    arg0->unk_24 = 0x80000000;
+    var_s0 = arg0->unk_28;
     i = 0;
     do {
         temp_s2 = var_s0;
-        _bzero(var_s0, 0x40);
+        _bzero(var_s0, sizeof(Frag79Entry));
         i += 0x40;
-        var_s0 += 0x40;
-        temp_s2[arg1 + 6] = arg2;
+        var_s0++;
+        temp_s2->eval.moves[arg1] = arg2;
     } while (i != 0x80);
 }
 
-void func_8414A4E4(u8 *arg0, u8 arg1, u8 arg2, u8 arg3) {
+void func_8414A4E4(unk_D_8419D7C0 *arg0, u8 arg1, u8 arg2, u8 arg3) {
     s32 i;
-    u8 *var_s0;
-    u8 *temp_s2;
+    Frag79Entry *var_s0;
+    Frag79Entry *temp_s2;
 
-    *(s32 *)(arg0 + 0x10) = 0;
-    *(s32 *)(arg0 + 0x14) = 0;
-    *(s32 *)(arg0 + 0x18) = 0;
-    *(s32 *)(arg0 + 0x0C) = 0;
-    *(s32 *)(arg0 + 0x1C) = 0;
-    *(s32 *)(arg0 + 0x20) = 0;
-    *(s32 *)(arg0 + 0x24) = 0x80000000;
-    var_s0 = arg0 + 0x28;
+    arg0->unk_10 = 0;
+    arg0->unk_14 = 0;
+    arg0->unk_18 = 0;
+    arg0->unk_0C = 0;
+    arg0->unk_1C = 0;
+    arg0->unk_20 = 0;
+    arg0->unk_24 = 0x80000000;
+    var_s0 = arg0->unk_28;
     i = 0;
     do {
         temp_s2 = var_s0;
-        _bzero(var_s0, 0x40);
+        _bzero(var_s0, sizeof(Frag79Entry));
         i += 0x40;
-        var_s0 += 0x40;
-        temp_s2[arg1 + 2] = arg2;
-        temp_s2[arg1 + 6] = arg3;
+        var_s0++;
+        temp_s2->unk02[arg1] = arg2;
+        temp_s2->eval.moves[arg1] = arg3;
     } while (i != 0x80);
 }
 
-#define rec ((A59CRec *)recp)
-void func_8414A59C(A59CRec *recp, u8 side) {
+void func_8414A59C(unk_D_8419D7C0 *rec, u8 side) {
     unk_BattleTeam_49C *fp;
     s32 i;
     Frag79Entry *ent;
@@ -126,17 +125,17 @@ void func_8414A59C(A59CRec *recp, u8 side) {
     s32 pad2[3];
 
     fp = func_8414A3A0(side);
-    rec->w10 = 0;
-    rec->w14 = 0;
-    rec->u2 = 0;
-    rec->u4 = 0;
+    rec->unk_10 = 0;
+    rec->unk_14 = 0;
+    rec->unk_02[0] = 0;
+    rec->unk_02[1] = 0;
     sum160 = 0;
     sum15C = 0;
     flag = 0;
     adj = (fp->unk_05 - 0x80) * 0.6;
     other = 1 - side;
-    for (i = 0; i < rec->count; i++) {
-        ent = &rec->ent[i];
+    for (i = 0; i < rec->unk_01; i++) {
+        ent = &rec->unk_28[i];
         sub = &ent->eval;
         hp[side] = sBattleTeams[side]->party[ent->unk02[side]].hp;
         hp[other] = sBattleTeams[other]->party[ent->unk02[other]].hp;
@@ -145,7 +144,7 @@ void func_8414A59C(A59CRec *recp, u8 side) {
         hr[side] = sBattleActiveMons[side]->substituteHp;
         hr[other] = sBattleActiveMons[other]->substituteHp;
 
-        hs[side] = ((hp[other] < rec->ent[i].eval.unk0A[side]) ? hp[other] : sub->unk0A[side]) + ((hr[other] < sub->unk16[side]) ? hr[other] : sub->unk16[side]);
+        hs[side] = ((hp[other] < rec->unk_28[i].eval.unk0A[side]) ? hp[other] : sub->unk0A[side]) + ((hr[other] < sub->unk16[side]) ? hr[other] : sub->unk16[side]);
         hs[other] = ((hp[side] < sub->unk0A[other]) ? hp[side] : sub->unk0A[other]) + ((hr[side] < sub->unk16[other]) ? hr[side] : sub->unk16[other]);
 
         func_841485A4(&a144[side], hs[side], hp[other]);
@@ -179,16 +178,16 @@ void func_8414A59C(A59CRec *recp, u8 side) {
         B[1] = sub->unk06[1] / 255.0f;
 
         if (sub->unk0A[0] >= hp[1]) {
-            rec->u2 = A[0] * sub->unk06[0] * f;
+            rec->unk_02[0] = A[0] * sub->unk06[0] * f;
         }
         if (sub->unk0A[1] >= hp[0]) {
-            rec->u4 = A[1] * sub->unk06[1] * f;
+            rec->unk_02[1] = A[1] * sub->unk06[1] * f;
         }
         if (Move_GetEffect(sub->moves[0]) == 7) {
-            rec->u4 = 0xFF;
+            rec->unk_02[1] = 0xFF;
         }
         if (Move_GetEffect(sub->moves[1]) == 7) {
-            rec->u2 = 0xFF;
+            rec->unk_02[0] = 0xFF;
         }
 
         if (!(ent->unk01 & 4) && sub->unk04[side] > 0) {
@@ -233,34 +232,33 @@ void func_8414A59C(A59CRec *recp, u8 side) {
         if (func_84154B64(other)->unk_19 & 0x40) {
             r0 >>= 2;
         }
-        if ((rec->flags & 2) && !(rec->flags & 4)) {
+        if ((rec->unk_00 & 2) && !(rec->unk_00 & 4)) {
             r0 = r0 * sBattleActivePartyMons[side]->hp / sBattleActivePartyMons[side]->maxHp;
             r2 = r2 * sBattleActivePartyMons[side]->hp / sBattleActivePartyMons[side]->maxHp;
         }
         sub->unk2C[side] = r0;
         sub->unk2C[other] = r1;
-        rec->w10 += r0 * f * fp->unk_08 + sub->unk0A[side] + sub->unk16[side];
-        rec->w10 -= r1 * f * fp->unk_09;
-        rec->w1C += r2 * f * fp->unk_08 + sub->unk0A[side] + sub->unk16[side];
-        rec->w1C -= r3 * f * fp->unk_09;
+        rec->unk_10 += r0 * f * fp->unk_08 + sub->unk0A[side] + sub->unk16[side];
+        rec->unk_10 -= r1 * f * fp->unk_09;
+        rec->unk_1C += r2 * f * fp->unk_08 + sub->unk0A[side] + sub->unk16[side];
+        rec->unk_1C -= r3 * f * fp->unk_09;
 
         v1 = sub->unk34[side] * f;
-        if (rec->flags & 2) {
+        if (rec->unk_00 & 2) {
             v1 = fp->unk_07 * v1 / 0x9F6;
         }
         v0 = v1;
         v1 = (v1 * A[side]) * B[side];
         v0 = B[side] * v0;
-        rec->w14 += v1 * fp->unk_0A;
-        rec->w20 += v0 * fp->unk_0A;
+        rec->unk_14 += v1 * fp->unk_0A;
+        rec->unk_20 += v0 * fp->unk_0A;
     }
-    rec->u6 = sum160 / 255;
-    rec->u8_ = sum15C / 255;
+    rec->unk_06 = sum160 / 255;
+    rec->unk_08 = sum15C / 255;
     if (flag == 0) {
-        rec->flags |= 0x10;
+        rec->unk_00 |= 0x10;
     }
 }
-#undef rec
 
 /* mkdraft:func_8414B574 begin */
 extern s32 func_8414A3C0(u8, u32);
@@ -272,7 +270,7 @@ void func_8414B574(void)
 {
   s32 temp_v0;
   s32 var_s2;
-  u8 *var_s0;
+  unk_D_8419D7C0 *var_s0;
   TeamRecord *temp_t0;
   u8 **slot;
   temp_v0 = func_84154B24();
@@ -285,9 +283,9 @@ void func_8414B574(void)
   // Comma init/incr keeps both walkers in one for-clause; this is what lets the
   // loop-invariant &sBattleTeams / &sBattleActiveMons bases materialize before the
   // var_s0 / var_s2 initializations in the target's prologue.
-  for (var_s0 = D_8419D7C0, var_s2 = 0; var_s2 != 0x18; var_s2++, var_s0 += 0xA8)
+  for (var_s0 = D_8419D7C0, var_s2 = 0; var_s2 != 0x18; var_s2++, var_s0++)
   {
-    if ((*var_s0) & 1)
+    if (var_s0->unk_00 & 1)
     {
       temp_t0 = *slot;
       if ((var_s2 / 4) == temp_t0->unk00[10])
@@ -321,13 +319,13 @@ void func_8414B574(void)
 void func_8414B73C(void) {
     s32 var_s1;
     s32 i;
-    u8 *entry;
+    unk_D_8419D7C0 *entry;
 
     var_s1 = func_84154B24();
     for (i = 0; i < 24; i++) {
-        entry = &D_8419D7C0[i * 0xA8];
-        if (entry[0] & 1) {
-            if (!(entry[0] & 2) || func_8414A3C0(var_s1, 2) == 0) {
+        entry = &D_8419D7C0[i];
+        if (entry->unk_00 & 1) {
+            if (!(entry->unk_00 & 2) || func_8414A3C0(var_s1, 2) == 0) {
                 func_8414FB24(entry);
             }
         }
@@ -389,7 +387,7 @@ s32 func_8414B958(u8 arg0) {
 void func_8414B9D0(void) {
     s32 side;
     BattleTeam *party;
-    u8 *e;
+    unk_D_8419D7C0 *e;
     s32 i;
     s32 val;
     u8 dmg;
@@ -397,7 +395,7 @@ void func_8414B9D0(void) {
     u8 inv;
     u8 hp;
     s32 lo;
-    u8 *mon;
+    BattleMon *mon;
     s32 a;
     u8 b;
 
@@ -407,31 +405,31 @@ void func_8414B9D0(void) {
     party = sBattleTeams[side];
     lo = party->activePartyIndex * 4;
     for (i = lo; i < lo + 4; i++) {
-        e = &D_8419D7C0[i * 0xA8];
-        if (e[0] & 1) {
-            func_841485A4(&dmg, *(u16 *)(e + 8), sBattleActivePartyMons[side]->maxHp);
+        e = &D_8419D7C0[i];
+        if (e->unk_00 & 1) {
+            func_841485A4(&dmg, e->unk_08, sBattleActivePartyMons[side]->maxHp);
             if (dmg < best) {
                 best = dmg;
             }
-            *(s32 *)(e + 0xC) += (inv * *(u16 *)(e + side * 2 + 2) * (s32)func_8414A258()) / 0xFF;
+            e->unk_0C += (inv * e->unk_02[side] * (s32)func_8414A258()) / 0xFF;
         }
     }
     party = sBattleTeams[side];
     hp = (sBattleActivePartyMons[side]->hp * 0xFF) / sBattleActivePartyMons[side]->maxHp;
     for (i = 0; i < party->pickedCount * 4; i++) {
-        e = &D_8419D7C0[i * 0xA8];
+        e = &D_8419D7C0[i];
         if ((i & 3) == 0) {
             val = 0x80000000;
         }
-        if (e[0] & 1) {
+        if (e->unk_00 & 1) {
             if (val == 0x80000000) {
                 val = (i / 4) * sizeof(BattleMon);
-                if (e[0] & 2) {
-                    mon = (u8 *) party + val; mon += 0x18;
+                if (e->unk_00 & 2) {
+                    mon = (BattleMon *)((u8 *)party + val); mon = (BattleMon *)((u8 *)mon + 0x18);
                     party = sBattleTeams[side];
-                    func_841485A4(&dmg, *(u16 *)(e + 8), *(u16 *)(mon + 0x28));
+                    func_841485A4(&dmg, e->unk_08, mon->maxHp);
                     do {
-                        b = (*(u16 *)(mon + 0x26) * 0xFF) / *(u16 *)(mon + 0x28);
+                        b = (mon->hp * 0xFF) / mon->maxHp;
                         val = func_8414A258();
                     } while (0);
                     val = (best - dmg - inv - 0x7F) * val;
@@ -446,21 +444,20 @@ void func_8414B9D0(void) {
                 }
 
             }
-            *(s32 *)(e + 0xC) += val;
+            e->unk_0C += val;
         }
     }
 }
 
 void func_8414BDA0(void) {
     s32 i;
-    u8 *entry;
+    unk_D_8419D7C0 *entry;
 
     func_8414A3A0(func_84154B24());
     for (i = 0; i < 24; i++) {
-        entry = D_8419D7C0 + i * 168;
-        if (entry[0] & 1) {
-            *(u32 *)(entry + 36) = *(u32 *)(entry + 20) + *(u32 *)(entry + 12) +
-                                   *(u32 *)(entry + 24) + *(u32 *)(entry + 16);
+        entry = &D_8419D7C0[i];
+        if (entry->unk_00 & 1) {
+            entry->unk_24 = entry->unk_10 + entry->unk_14 + entry->unk_0C + entry->unk_18;
         }
     }
 }
@@ -473,7 +470,7 @@ void func_8414BEB0(void) {
 }
 
 void func_8414BEE8(void) {
-    _bzero(D_8419D7C0, 0xFC0);
+    _bzero(D_8419D7C0, 24 * sizeof(unk_D_8419D7C0));
 }
 
 s32 func_8414BF10(u8 arg0, u8 arg1) {
@@ -564,7 +561,7 @@ void func_8414C18C(void)
   s32 i;
   s32 flag;
   s32 idx;
-  u8 *p;
+  unk_D_8419D7C0 *p;
   target_state = 5;
   num_moves = 4;
   row_size = 24;
@@ -572,28 +569,28 @@ void func_8414C18C(void)
   sp44 = 1 - sp48;
   flag = 1;
   for (i = 0; i < 0x18; i++) {
-    p = D_8419D7C0 + i * 0xA8;
-    *p = 0;
+    p = &D_8419D7C0[i];
+    p->unk_00 = 0;
     idx = i / num_moves;
     if (idx == sBattleTeams[sp48]->activePartyIndex)
     {
       if (func_8414BF94(sp48, i % num_moves) && func_8414BF10(sp48, i % num_moves))
       {
         flag = 0;
-        *p |= 1;
+        p->unk_00 |= 1;
       }
     }
     else
       if (func_8414C048(sp48, idx, i % num_moves))
     {
       flag = 0;
-      *p |= 3;
-      if (((u8 *)sSideSelectionStates)[(sp48 * row_size) + 0xE] == target_state)
+      p->unk_00 |= 3;
+      if (sSideSelectionStates[sp48].rootMenuKind == target_state)
       {
-        *p |= 4;
-        if (((u8 *)sSideSelectionStates)[(sp44 * row_size) + 0xE] == target_state)
+        p->unk_00 |= 4;
+        if (sSideSelectionStates[sp44].rootMenuKind == target_state)
         {
-          *p |= 8;
+          p->unk_00 |= 8;
         }
       }
     }
@@ -606,8 +603,8 @@ void func_8414C18C(void)
       idx = i / num_moves;
       if ((idx == sBattleTeams[sp48]->activePartyIndex) && func_8414BF94(sp48, i % num_moves))
       {
-        p = D_8419D7C0 + i * 0xA8;
-        *p |= 1;
+        p = &D_8419D7C0[i];
+        p->unk_00 |= 1;
       }
     }
   }
@@ -619,13 +616,13 @@ u8 func_8414C3BC(void) {
     s32 i;
     s32 best;
     u32 bestVal;
-    u8 *entry;
+    unk_D_8419D7C0 *entry;
 
     best = -1;
     bestVal = 0;
     entry = D_8419D7C0;
-    for (i = 0; i != 24; i++, entry += 0xA8) {
-        u8 flag = *entry;
+    for (i = 0; i != 24; i++, entry++) {
+        u8 flag = entry->unk_00;
         if ((flag & 1) != 0 && (flag & 2) == 0) {
             if ((flag & 0x10) == 0) {
                 u32 val = Math_NextLcg();
@@ -675,9 +672,9 @@ void func_8414C4AC(void) {
     s32 best_value_flag10;
     s32 best_index_flag10;
     s32 best_index;
-    u8 **record_ptr;
-    u8 *record;
-    u8 *entry;
+    BattleTeam **record_ptr;
+    BattleTeam *record;
+    unk_D_8419D7C0 *entry;
     u8 flag;
     s32 roll;
     num_entries = 24;
@@ -693,13 +690,13 @@ void func_8414C4AC(void) {
     entry = D_8419D7C0;
     i = 0;
     for (;;) {
-        flag = *((u8 *) (((u8 *) entry) + 0));
+        flag = entry->unk_00;
         if (flag & 1) {
             if (flag & 0x10) {
-                if (best_value_flag10 < (*((s32 *) (((u8 *) entry) + 0x24)))) {
+                if (best_value_flag10 < entry->unk_24) {
                     goto accept_entry_flag10;
                 }
-                if (best_value_flag10 != (*((s32 *) (((u8 *) entry) + 0x24)))) {
+                if (best_value_flag10 != entry->unk_24) {
                     goto skip_entry_flag10;
                 }
                 if (best_index_flag10 == no_index) {
@@ -709,16 +706,16 @@ void func_8414C4AC(void) {
                     goto skip_entry_flag10;
                 }
                 accept_entry_flag10:
-                best_value_flag10 = *((s32 *) (((u8 *) entry) + 0x24));
+                best_value_flag10 = entry->unk_24;
 
                 best_index_flag10 = i;
                 skip_entry_flag10:
                 ;
             } else {
-                if (best_value < (*((s32 *) (((u8 *) entry) + 0x24)))) {
+                if (best_value < entry->unk_24) {
                     goto accept_entry;
                 }
-                if (best_value != (*((s32 *) (((u8 *) entry) + 0x24)))) {
+                if (best_value != entry->unk_24) {
                     goto skip_entry;
                 }
                 if (best_index == no_index) {
@@ -728,7 +725,7 @@ void func_8414C4AC(void) {
                     goto skip_entry;
                 }
                 accept_entry:
-                best_value = *((s32 *) (((u8 *) entry) + 0x24));
+                best_value = entry->unk_24;
 
                 best_index = i;
                 skip_entry:
@@ -736,7 +733,7 @@ void func_8414C4AC(void) {
             }
         }
         i += 1;
-        entry += entry_size;
+        entry++;
         if (i < num_entries) { continue; }
         break;
     }
@@ -744,13 +741,13 @@ void func_8414C4AC(void) {
         best_index = best_index_flag10;
     }
     side_offset = side * 4;
-    record_ptr = (u8 **) (((u8 *) sBattleTeams) + side_offset);
+    record_ptr = (BattleTeam **) (((u8 *) sBattleTeams) + side_offset);
     record = *record_ptr;
     party_slot = best_index / moves_per_slot;
-    if (party_slot == (*((u8 *) (((u8 *) record) + 0xA)))) {
+    if (party_slot == record->activePartyIndex) {
         if (func_8414A3C0(side, 0x400U) != 0) {
-            base_index = (*((u8 *) (((u8 *) (*record_ptr)) + 0xA))) * moves_per_slot;
-            if (((*((u8 *) (((u8 *) D_8419D7C0) + (base_index * entry_size)))) & 1) && (func_84156774(side, 1) == 0)) {
+            base_index = (*record_ptr)->activePartyIndex * moves_per_slot;
+            if ((D_8419D7C0[base_index].unk_00 & 1) && (func_84156774(side, 1) == 0)) {
                 best_index = base_index;
                 func_84156730(side, 1);
             }
@@ -763,14 +760,14 @@ void func_8414C4AC(void) {
             best_index = func_8414C3BC();
         }
         move_slot = best_index % moves_per_slot;
-        func_84156800((s32) Move_GetName(*((u8 *) (((u8 *) ((*((u8 **) (((u8 *) sBattleActiveMons) + side_offset))) + move_slot)) + 5))), 0);
+        func_84156800((s32) Move_GetName((*((BattleMonRuntime **) (((u8 *) sBattleActiveMons) + side_offset)))->moves[move_slot]), 0);
         roll = Math_NextLcg();
         sSideSelectionStates[side].comStep1Cmd = (s8) ((roll & 7) | 0x20);
         sSideSelectionStates[side].comStep2Cmd = (s8) ((Math_NextLcg() & 7) | (move_slot * 0x10));
         return;
     }
-    func_84156800((s32) ((u8 *) (&((u8 (*)[0x58]) record)[party_slot][0x4C])), 0);
-    func_84156800((s32) Move_GetName(((u8 *) (&((u8 (*)[0x58]) (*record_ptr))[party_slot][(best_index % moves_per_slot) + 0x1A]))[0]), 0);
+    func_84156800((s32) record->party[party_slot].nickname, 0);
+    func_84156800((s32) Move_GetName((*record_ptr)->party[party_slot].moves[best_index % moves_per_slot]), 0);
     roll = Math_NextLcg();
     sSideSelectionStates[side].comStep1Cmd = (s8) ((roll & 7) | 0x50);
     sSideSelectionStates[side].comStep2Cmd = (s8) ((Math_NextLcg() & 7) | (party_slot * 0x10));
@@ -796,15 +793,13 @@ s32 func_8414C7D4(u8 arg0) {
     }
 }
 
-// 0xCC-byte records at the base returned by func_84154B0C.
-
 // Comparator over the two record indices stored at bytes 0x19A/0x19B of func_84154B0C's base:
 // ranks each by func_8414C7D4(arg0[6 + index]) and returns 1 when the second ranks below the first,
-// 0 when it ranks above; on a tie, returns whether the second record's unk_42 is below the first's.
+// 0 when it ranks above; on a tie, returns whether the second record's speed is below the first's.
 s32 func_8414C858(u8 *arg0) {
     unk_func_84154B0C *records = func_84154B0C();
-    u8 first_index = records[2].unk_00[2];
-    u8 second_index = records[2].unk_00[3];
+    u8 first_index = records->unk_19A;
+    u8 second_index = records->unk_19B;
     u8 first;
     s32 second; // FAKE: s32 and narrowed only for the second comparison; diff score 120 without it.
 
@@ -816,28 +811,26 @@ s32 func_8414C858(u8 *arg0) {
     if (first < (u8)second) {
         return 0;
     }
-    if (records[second_index].unk_42 < records[first_index].unk_42) {
+    if (records->sides[second_index].mon.modifiedSpeed < records->sides[first_index].mon.modifiedSpeed) {
         return 1;
     }
     return 0;
 }
 
 s32 func_8414C924(u8 arg0, u8 arg1) {
-    return (D_8419D7C0[arg0 * 0xA8] & arg1) != 0;
+    return (D_8419D7C0[arg0].unk_00 & arg1) != 0;
 }
 
-u8 *func_8414C960(u8 arg0) {
-    return D_8419D7C0 + arg0 * 0xA8;
+unk_D_8419D7C0 *func_8414C960(u8 arg0) {
+    return &D_8419D7C0[arg0];
 }
 
 // Returns the next free 0x40-byte slot of the array at +0x28 in a 0xA8-byte
 // D_8419D7C0 record and increments the record's slot count at +1.
-u8 *func_8414C98C(u8 *record) {
-    u8 *slot = record;
+u8 *func_8414C98C(unk_D_8419D7C0 *record) {
+    u8 *slot = (u8 *)&record->unk_28[record->unk_01];
 
-    slot += record[1] * 0x40;
-    slot += 0x28;
-    record[1]++;
+    record->unk_01++;
     if (0) {} // FAKE: diff score 200 without it.
     return slot;
 }

@@ -801,9 +801,9 @@ void func_84140D68(unk_3ADCA0 *arg0) {
             do {
                 u8 *record = party + offset;
                 record += 0x18;
-                if (*(u16 *)(record + 0x26) == 0) {
+                if (((BattleMon *)record)->hp == 0) {
                     func_8413FB80((s16)x, arg0->unk_0C);
-                } else if (record[0x24] == 0) {
+                } else if (((BattleMon *)record)->statusCondition == 0) {
                     func_8413FB3C((s16)x, arg0->unk_0C);
                 } else {
                     ParticleGfx_SetPrimColor_fragment79(D_84186F8C[0], D_84186F8C[1], D_84186F8C[2], 0xFF);
@@ -1167,7 +1167,7 @@ void func_84141BE0(unk_3ADCA0 *arg0)
         }
         rgb = &D_84186F98[color * 3];
         ParticleGfx_SetPrimColor_fragment79(rgb[0], rgb[1], rgb[2], arg0->unk_25);
-        func_8413F2A8((arg0->unk_0A) + (*((s16 *) ((u8 *)arg0 + (i * 4) + 0x12))), (arg0->unk_0C) + (*((s16 *) ((u8 *)arg0 + (i * 4) + 0x14))));
+        func_8413F2A8((arg0->unk_0A) + (&arg0->unk_12)[i * 2], (arg0->unk_0C) + (&arg0->unk_14)[i * 2]);
       }
     }
   }
@@ -1294,7 +1294,7 @@ void func_8414216C(unk_3ADCA0 *arg0) {
     u16 a0;
     s32 yoff = 0;
     s32 i;
-    Sub58 *m;
+    BattleMon *m;
 
     if ((arg0->unk_08 & 1) || (arg0->unk_08 & 2) || (arg0->unk_08 & 0x10)) {
         return;
@@ -1313,20 +1313,20 @@ void func_8414216C(unk_3ADCA0 *arg0) {
         }
         break;
     case 0xB:
-        yoff = 0x58;
+        yoff = sizeof(BattleMon);
 
         for (i = 0; i < 3; i++) {
             a0 = func_8413FD04(side, arg0->unk_02[0], i);
             if (a0 == 0xFF) {
                 return;
             }
-            m = (Sub58 *)((u8 *) sBattleTeams[side] + (u32)a0 * yoff + 0x18);
-            if (m->hp > 0) {
-                s0 = (m->cur * D_84186BF0) / m->hp;
-                if (s0 == 0 && m->cur != 0) {
+            m = (BattleMon *)((u8 *) sBattleTeams[side] + (u32)a0 * yoff + 0x18);
+            if (m->maxHp > 0) {
+                s0 = (m->hp * D_84186BF0) / m->maxHp;
+                if (s0 == 0 && m->hp != 0) {
                     s0++;
                 }
-                func_8413F988(m->cur, m->hp);
+                func_8413F988(m->hp, m->maxHp);
                 func_8413F858(arg0->unk_12 + D_84186CF0 + xoff, arg0->unk_14 + D_84186CF4, D_84186BF0, s0);
             }
             xoff += 0x43;
@@ -1334,13 +1334,13 @@ void func_8414216C(unk_3ADCA0 *arg0) {
         break;
     case 0xC:
         for (i = 0; i < sBattleTeams[side]->pickedCount; i++) {
-            m = (Sub58 *)((u8 *)(((Mon58 **)sBattleTeams)[side] + i) + 0x18);
-            if (m->hp > 0) {
-                s0 = (m->cur * D_84186BF0) / m->hp;
-                if (s0 == 0 && m->cur != 0) {
+            m = (BattleMon *)((u8 *)sBattleTeams[side] + i * sizeof(BattleMon) + 0x18);
+            if (m->maxHp > 0) {
+                s0 = (m->hp * D_84186BF0) / m->maxHp;
+                if (s0 == 0 && m->hp != 0) {
                     s0++;
                 }
-                func_8413F988(m->cur, m->hp);
+                func_8413F988(m->hp, m->maxHp);
                 func_8413F858(arg0->unk_12 + D_84186CF0 + xoff, arg0->unk_14 + D_84186CF4 + (yoff << 0), D_84186BF0, s0);
             }
             xoff += 0x43;
@@ -1351,15 +1351,15 @@ void func_8414216C(unk_3ADCA0 *arg0) {
         }
         break;
     case 0xD:
-        yoff = 0x58;
+        yoff = sizeof(BattleMon);
 
-        m = (Sub58 *)(arg0->unk_04 * yoff + (u8 *) sBattleTeams[side] + 0x18);
-        if (m->hp > 0) {
-            s0 = (m->cur * D_84186BF0) / m->hp;
-            if (s0 == 0 && m->cur != 0) {
+        m = (BattleMon *)(arg0->unk_04 * yoff + (u8 *) sBattleTeams[side] + 0x18);
+        if (m->maxHp > 0) {
+            s0 = (m->hp * D_84186BF0) / m->maxHp;
+            if (s0 == 0 && m->hp != 0) {
                 s0++;
             }
-            func_8413F988(m->cur, m->hp);
+            func_8413F988(m->hp, m->maxHp);
             func_8413F858(arg0->unk_0A + D_84186D5C, arg0->unk_0C + D_84186D58, D_84186BF0, s0);
         }
         break;
@@ -1866,10 +1866,10 @@ void BattleUi_DrawNameRow(unk_3ADCA0 *row) {
     x = 0;
     kind = row->unk_01;
     for (i = 0; i < 3; i++) {
-        slot = func_8413FD04(kind, ((u8 *)row)[2], i);
+        slot = func_8413FD04(kind, row->unk_02[0], i);
         if (slot == 0xFF) break;
         entry = (u8 *) sBattleTeams[kind] + slot * sizeof(BattleMon);
-        func_84143E64(row->unk_12 + D_84186D18 + x, row->unk_14 + D_84186D1C, entry[24], *(u16 *)(entry + 46), (s32)(entry + 76));
+        func_84143E64(row->unk_12 + D_84186D18 + x, row->unk_14 + D_84186D1C, ((BattleTeam *)entry)->party[0].species, ((BattleTeam *)entry)->party[0].dvs, (s32)((BattleTeam *)entry)->party[0].nickname);
         x += 67;
     }
 }
@@ -1930,7 +1930,7 @@ void func_84144634(unk_3ADCA0 *state) {
     side = state->unk_01;
     pokemon = &((BattleTeam *)sBattleTeams[side])->party[state->unk_04];
     row = 0;
-    Font_PrintfAligned(state->unk_0A + D_84186D98, state->unk_0C + D_84186D9C, 1, (char *)pokemon + 0x34);
+    Font_PrintfAligned(state->unk_0A + D_84186D98, state->unk_0C + D_84186D9C, 1, pokemon->nickname);
     for (i = 0; i != 4; i++) {
         if (state->unk_04 == sBattleTeams[side]->activePartyIndex) {
             move = sBattleActiveMons[side]->moves[i];
@@ -1977,7 +1977,7 @@ void func_84144A00(unk_3ADCA0 *arg0) {
     u8 sp20[0x28];
 
     index = arg0->unk_01;
-    func_8004C54C(0x1A, (u8 *) sBattleActivePartyMons[index] + 0x34);
+    func_8004C54C(0x1A, (u8 *) sBattleActivePartyMons[index]->nickname);
     Text_FormatString(
         sp20 + 4,
         0x28,
@@ -3296,7 +3296,7 @@ void func_84147FF4(unk_3ADCA0 *arg0) {
 }
 
 void func_84148054(unk_3ADCA0 *arg0) {
-    switch (*(u8 *)arg0) {
+    switch (arg0->unk_00) {
     case 4:
     case 5:
     case 6:
@@ -3319,7 +3319,7 @@ void func_841480C0(unk_3ADCA0 *arg0) {
 void func_84148128(unk_3ADCA0 *arg0) {
     s32 temp_v1;
 
-    temp_v1 = BattleHud_GetSideControllerPort(arg0->unk_01, (*(u8 *)((u8 *)(arg0) + (2)))) & 0xFF;
+    temp_v1 = BattleHud_GetSideControllerPort(arg0->unk_01, arg0->unk_02[0]) & 0xFF;
     if (arg0->unk_00 == 1) {
         if (((s32) arg0->unk_09 / 4) & 1) {
             func_84146D98(arg0, D_84186F3C);
