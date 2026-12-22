@@ -145,11 +145,10 @@ u8 BattleMoveState_FindStrongestMove(u8 side, u8 category) {
     return best_move;
 }
 
-extern u8 *func_8414A3A0(u8);
 
 void func_84155F28(u8 arg0, u8 arg1) {
     MoveStatRecord *record;
-    u8 *context;
+    unk_BattleTeam_49C *context;
     s32 i;
     u8 *party;
     context = func_8414A3A0(1 - arg0);
@@ -178,11 +177,11 @@ void func_84155F28(u8 arg0, u8 arg1) {
     }
     record->unk_0B = party[1] ? 255 : 0;
     record->unk_0C[0] = 70;
-    record->attack = Pokemon_CalculateStat(1, party[0], ((0U - context[4]) << 8) + 0xFF00, party[29], *(u16 *)(party + 22));
-    record->defense = Pokemon_CalculateStat(2, party[0], ((0U - context[4]) << 8) + 0xFF00, party[29], *(u16 *)(party + 22));
+    record->attack = Pokemon_CalculateStat(1, party[0], ((0U - context->unk_04) << 8) + 0xFF00, party[29], *(u16 *)(party + 22));
+    record->defense = Pokemon_CalculateStat(2, party[0], ((0U - context->unk_04) << 8) + 0xFF00, party[29], *(u16 *)(party + 22));
     record->speed = *(u16 *)(party + 46);
-    record->special_attack = Pokemon_CalculateStat(4, party[0], ((0U - context[4]) << 8) + 0xFF00, party[29], *(u16 *)(party + 22));
-    record->special_defense = Pokemon_CalculateStat(5, party[0], ((0U - context[4]) << 8) + 0xFF00, party[29], *(u16 *)(party + 22));
+    record->special_attack = Pokemon_CalculateStat(4, party[0], ((0U - context->unk_04) << 8) + 0xFF00, party[29], *(u16 *)(party + 22));
+    record->special_defense = Pokemon_CalculateStat(5, party[0], ((0U - context->unk_04) << 8) + 0xFF00, party[29], *(u16 *)(party + 22));
 }
 
 void BattleMoveState_RefreshSelectedMoves(u8 side) {

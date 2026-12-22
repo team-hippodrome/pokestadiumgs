@@ -143,10 +143,9 @@ void func_8414F618(void *arg0) {
     }
 }
 
-extern u8 *func_8414A3A0(u8);
 void func_8414F668(u8 *arg0) {
     u8 value = func_84154B24();
-    u8 *ptr = func_8414A3A0(value);
+    unk_BattleTeam_49C *ptr = func_8414A3A0(value);
     if ((*(s32 *)ptr << 15) >= 0) {
         func_8414F444(arg0, 0x11);
         func_8414F444(arg0, 0x5E);
@@ -157,7 +156,7 @@ void func_8414F668(u8 *arg0) {
 
 void func_8414F6D0(void *arg0) {
     u8 value;
-    u8 *ptr;
+    unk_BattleTeam_49C *ptr;
     func_8414F2F4(arg0);
     value = func_84154B24();
     ptr = func_8414A3A0(value);
