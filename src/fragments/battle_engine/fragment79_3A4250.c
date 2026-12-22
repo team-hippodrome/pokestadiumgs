@@ -3019,7 +3019,7 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
                 sBattleTeams[i]->comActive = 0;
             }
             *(struct BattleName *)sBattleTeams[0]->trainerName = *(struct BattleName *)US_JP("Pokemon", "ポケスタ");
-            *(struct BattleName *)sBattleTeams[1]->trainerName = *(struct BattleName *)US_JP("Stadium", "キンギン");
+            *(struct BattleName *)sBattleTeams[1]->trainerName = *(struct BattleName *)US_JP("Stadium", "きんぎん");
             sSideSelectionStates[0].controllerPort0 = 0;
             sSideSelectionStates[1].controllerPort0 = 1;
             sSideSelectionStates[0].controllerPort1 = 2;
