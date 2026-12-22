@@ -156,18 +156,18 @@ extern void BattleSnapshot_BuildHeader(u8 *, u8, u8);
 extern void BattleSnapshot_SetPartyMember(u8 *, u8, u8);
 /* Initializes the header of the current write slot in the 30-slot battle snapshot ring buffer. */
 void BattleSnapshot_InitCurrentHeader(u8 arg0, u8 command) {
-    BattleSnapshot_BuildHeader(&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280], arg0, command);
+    BattleSnapshot_BuildHeader((u8 *)&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, command);
 }
 /* Returns the 16-bit animation/camera command ID of the current snapshot write slot. */
-s32 BattleSnapshot_GetCurrentCommand(void) { return *(u16 *)(&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280 + 4]); }
+s32 BattleSnapshot_GetCurrentCommand(void) { return sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex].command; }
 
 /* Initializes the header of the previous write slot ((writeIndex - 1 + 30) % 30) in the snapshot ring. */
 void BattleSnapshot_InitPrevHeader(u8 arg0, u8 arg1) {
-    s32 idx = sBattleSnapshotQueue[0x4D81] - 1;
+    s32 idx = sBattleSnapshotQueue.writeIndex - 1;
     if (idx < 0) {
         idx = 0x1D;
     }
-    BattleSnapshot_BuildHeader(sBattleSnapshotQueue + idx * 0x280, arg0, arg1);
+    BattleSnapshot_BuildHeader((u8 *)&sBattleSnapshotQueue.records[idx], arg0, arg1);
 }
 
 extern u8 *sBattleSnapshotBookmarks[];
@@ -182,16 +182,16 @@ void BattleSnapshot_InitBookmarkedHeader(u8 arg0, u8 arg1, u8 arg2) {
     }
 }
 /* Sets the move ID / sub-command byte (+0x08) on the current snapshot write slot. */
-void BattleSnapshot_SetCurrentMoveId(u8 arg0) { sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280 + 8] = arg0; }
+void BattleSnapshot_SetCurrentMoveId(u8 arg0) { sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex].moveId = arg0; }
 /* ORs animation flag bits into byte +0x09 of the current snapshot write slot. */
-void BattleSnapshot_OrCurrentAnimFlags(u8 arg0) { sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280 + 9] |= arg0; }
+void BattleSnapshot_OrCurrentAnimFlags(u8 arg0) { sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex].animFlags |= arg0; }
 
 /* Replaces the low 3 bits (hit/effectiveness tier 0..5) of byte +0x09 on the current snapshot write slot. */
 void BattleSnapshot_SetCurrentHitTier(s32 arg0) {
     s32 *home;
     home = &arg0;
-    sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280 + 9] &= 0xFFF8;
-    sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280 + 9] |= arg0;
+    sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex].animFlags &= 0xFFF8;
+    sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex].animFlags |= arg0;
 }
 extern u8 *sBattleSnapshotBookmarks[];
 /* Replaces the low 3 bits (hit/effectiveness tier) of byte +0x09 on a bookmarked snapshot slot (0..3). */
@@ -210,11 +210,11 @@ void BattleSnapshot_SetBookmarkedHitTier(u8 arg0, u8 arg1) {
 void BattleSnapshot_OrPrevAnimFlags(u8 arg0) {
     s32 index;
     u8 *record;
-    index = sBattleSnapshotQueue[0x4D81] - 1;
+    index = sBattleSnapshotQueue.writeIndex - 1;
     if (index < 0) {
         index = 0x1D;
     }
-    record = sBattleSnapshotQueue + index * 0x280;
+    record = (u8 *)&sBattleSnapshotQueue.records[index];
     record[9] |= arg0;
 }
 extern u8 *sBattleSnapshotBookmarks[];
@@ -235,7 +235,7 @@ void BattleSnapshot_SetSideFlags(u8 *arg0, u8 arg1, u8 arg2) {
 
 /* ORs visual state flag bits into sides[arg0].flags of the current snapshot write slot. */
 void BattleSnapshot_SetCurrentSideFlags(u8 arg0, u8 arg1) {
-    BattleSnapshot_SetSideFlags(&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280], arg0, arg1);
+    BattleSnapshot_SetSideFlags((u8 *)&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, arg1);
 }
 
 /* Clears flag bits from sides[arg1].flags (+0x12 / +0x22) of a given BattleSnapshot. */
@@ -245,12 +245,12 @@ void BattleSnapshot_ClearSideFlags(u8 *arg0, u8 arg1, u8 arg2) {
 
 /* Clears visual state flag bits from sides[arg0].flags of the current snapshot write slot. */
 void BattleSnapshot_ClearCurrentSideFlags(u8 arg0, u8 arg1) {
-    BattleSnapshot_ClearSideFlags(&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280], arg0, arg1);
+    BattleSnapshot_ClearSideFlags((u8 *)&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, arg1);
 }
 
 /* Sets the two auxiliary animation parameter bytes (+0x0A, +0x0B) on the current snapshot write slot. */
 void BattleSnapshot_SetCurrentAnimParams(u8 arg0, u8 arg1) {
-    u8 *ptr = &sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280];
+    u8 *ptr = (u8 *)&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex];
     ptr += 8;
     ptr[2] = arg0;
     ptr[3] = arg1;
@@ -258,12 +258,12 @@ void BattleSnapshot_SetCurrentAnimParams(u8 arg0, u8 arg1) {
 
 /* Sets the two auxiliary animation parameter bytes (+0x0A, +0x0B) on the previous snapshot write slot. */
 void BattleSnapshot_SetPrevAnimParams(u8 arg0, u8 arg1) {
-    s32 idx = sBattleSnapshotQueue[0x4D81] - 1;
+    s32 idx = sBattleSnapshotQueue.writeIndex - 1;
     if (idx < 0) {
         idx = 0x1D;
     }
-    sBattleSnapshotQueue[idx * 0x280 + 0xA] = arg0;
-    sBattleSnapshotQueue[idx * 0x280 + 0xB] = arg1;
+    sBattleSnapshotQueue.records[idx].animParam0 = arg0;
+    sBattleSnapshotQueue.records[idx].animParam1 = arg1;
 }
 
 /* Sets the two auxiliary animation parameter bytes (+0x0A, +0x0B) on a bookmarked snapshot slot (0..3). */
@@ -312,27 +312,27 @@ void BattleSnapshot_SetSideAppearance(void *arg0, u8 arg1) {
 
 /* Writes party slot arg1's appearance, HP, and status into the current snapshot write slot. */
 void BattleSnapshot_SetCurrentPartyMember(u8 arg0, u8 arg1) {
-    BattleSnapshot_SetPartyMember(&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280], arg0, arg1);
+    BattleSnapshot_SetPartyMember((u8 *)&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, arg1);
 }
 
 extern void BattleSnapshot_SetPartyMember(u8 *, u8, u8);
 /* Writes party slot arg1's appearance, HP, and status into the previous snapshot write slot. */
 void BattleSnapshot_SetPrevPartyMember(u8 arg0, u8 arg1) {
-    s32 idx = sBattleSnapshotQueue[0x4D81] - 1;
+    s32 idx = sBattleSnapshotQueue.writeIndex - 1;
     if (idx < 0) {
         idx = 0x1D;
     }
-    BattleSnapshot_SetPartyMember(sBattleSnapshotQueue + idx * 0x280, arg0, arg1);
+    BattleSnapshot_SetPartyMember((u8 *)&sBattleSnapshotQueue.records[idx], arg0, arg1);
 }
 
 extern void BattleSnapshot_SetSideAppearance(void *, u8);
 /* Updates sides[arg0] display species, DVs, and ColorAdjustment on the previous snapshot write slot. */
 void BattleSnapshot_SetPrevSideAppearance(u8 arg0) {
-    s32 idx = sBattleSnapshotQueue[0x4D81] - 1;
+    s32 idx = sBattleSnapshotQueue.writeIndex - 1;
     if (idx < 0) {
         idx = 0x1D;
     }
-    BattleSnapshot_SetSideAppearance(sBattleSnapshotQueue + idx * 0x280, arg0);
+    BattleSnapshot_SetSideAppearance((u8 *)&sBattleSnapshotQueue.records[idx], arg0);
 }
 /* Empty 8-byte retail stub (`jr $ra; nop`) preserved per style guide. */
 void func_841352DC_padding1(void) {}
@@ -413,10 +413,10 @@ void BattleSnapshot_QueueIdleCamera(void) {
 
 /* Returns 1 when both sides' active snapshot HP/switch change timers have reached 0. */
 s32 BattleSnapshot_AreSideChangesDone(void) {
-    if (*(u16 *)(sBattleSnapshotQueue + 0x4B36) != 0) {
+    if (sBattleSnapshotQueue.active.changes[0].timer != 0) {
         return 0;
     }
-    if (*(u16 *)(sBattleSnapshotQueue + 0x4B4E) != 0) {
+    if (sBattleSnapshotQueue.active.changes[1].timer != 0) {
         return 0;
     }
     return 1;
@@ -436,10 +436,10 @@ s32 BattleSnapshot_IsReadyToDequeue(void) {
     if ((u8)sIdleCameraActive != 0) {
         return 1;
     }
-    if (*(u16 *)(sBattleSnapshotQueue + 0x4B06) != 0) {
+    if (sBattleSnapshotQueue.active.duration != 0) {
         return 0;
     }
-    if (sBattleSnapshotQueue[0x4B02] != 0) {
+    if (sBattleSnapshotQueue.active.enabled != 0) {
         return 0;
     }
     if (BattleSnapshot_AreSideChangesDone() == 0) {
@@ -486,7 +486,7 @@ extern s32 sBattleHudRenderEnabled;
 // that index, wrapping at 30. When the two indexes are equal there is nothing to copy.
 /* Dequeues the next BattleSnapshot into the active slot, or wakes the battle thread ('MVED') / fades out when empty. */
 void BattleSnapshot_DequeueNext(void) {
-    if (sBattleSnapshotQueue[0x4D81] == sBattleSnapshotQueue[0x4D80]) {
+    if (sBattleSnapshotQueue.readIndex == sBattleSnapshotQueue.writeIndex) {
         if (sBattlePhase != 6) {
             BattleThread_SendSyncMessage((OSMesg)0x4D564544);
         } else {
@@ -494,11 +494,11 @@ void BattleSnapshot_DequeueNext(void) {
             Battle_StartExitFadeOut(20);
         }
     } else {
-        *(BattleSnapshotCopy *)sActiveSnapshot = ((BattleSnapshotCopy *)sBattleSnapshotQueue)[sBattleSnapshotQueue[0x4D80]];
+        *(BattleSnapshotCopy *)sActiveSnapshot = ((BattleSnapshotCopy *)sBattleSnapshotQueue.records)[sBattleSnapshotQueue.readIndex];
         BattleSnapshot_CheckSwitchInReset(sActiveSnapshot);
-        sBattleSnapshotQueue[0x4D80]++;
-        if (sBattleSnapshotQueue[0x4D80] >= 30) {
-            sBattleSnapshotQueue[0x4D80] = 0;
+        sBattleSnapshotQueue.readIndex++;
+        if (sBattleSnapshotQueue.readIndex >= 30) {
+            sBattleSnapshotQueue.readIndex = 0;
         }
         sWaitTrainerDialogueAfterText = 0;
     }
@@ -551,16 +551,16 @@ void BattleSnapshot_AppendText(u8 *snapshot, u16 text_id) {
 extern void BattleSnapshot_AppendText(u8 *, u16);
 /* Appends a battle narration text ID (bank 0x10) to the current snapshot write slot. */
 void BattleSnapshot_AppendCurrentText(u16 arg0) {
-    BattleSnapshot_AppendText(&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280], arg0);
+    BattleSnapshot_AppendText((u8 *)&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0);
 }
 
 /* Appends a battle narration text ID (bank 0x10) to the previous snapshot write slot. */
 void BattleSnapshot_AppendPrevText(u16 arg0) {
-    s32 index = sBattleSnapshotQueue[0x4D81] - 1;
+    s32 index = sBattleSnapshotQueue.writeIndex - 1;
     if (index < 0) {
         index = 0x1D;
     }
-    BattleSnapshot_AppendText(sBattleSnapshotQueue + index * 0x280, arg0);
+    BattleSnapshot_AppendText((u8 *)&sBattleSnapshotQueue.records[index], arg0);
 }
 
 extern u8 *sBattleSnapshotBookmarks[];
@@ -594,18 +594,18 @@ void BattleSnapshot_SetTrainerDialogue(void *arg0, u8 arg1, s16 arg2, u16 arg3, 
 extern void BattleSnapshot_SetTrainerDialogue(void *, u8, s16, u16, u16);
 /* Writes a direct trainer dialogue entry ID into the current snapshot write slot. */
 void BattleSnapshot_SetCurrentDialogue(u8 arg0, s16 arg1, u16 arg2, u16 arg3) {
-    BattleSnapshot_SetTrainerDialogue(&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280], arg0, arg1, arg2, arg3);
+    BattleSnapshot_SetTrainerDialogue(&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, arg1, arg2, arg3);
 }
 extern void BattleSnapshot_SetTrainerDialogue(void *, u8, s16, u16, u16);
 /* Writes a direct trainer dialogue entry ID into the previous snapshot write slot. */
 void BattleSnapshot_SetPrevDialogue(u8 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 var_v0;
 
-    var_v0 = *(u8 *)((u8 *)(sBattleSnapshotQueue) + (0x4D81)) - 1;
+    var_v0 = sBattleSnapshotQueue.writeIndex - 1;
     if (var_v0 < 0) {
         var_v0 = 0x1D;
     }
-    BattleSnapshot_SetTrainerDialogue(sBattleSnapshotQueue + (var_v0 * 0x280), arg0, arg1, arg2, (s32)arg3);
+    BattleSnapshot_SetTrainerDialogue(&sBattleSnapshotQueue.records[var_v0], arg0, arg1, arg2, (s32)arg3);
 }
 
 extern u32 Math_NextLcg(void);
@@ -709,18 +709,18 @@ s32 BattleSnapshot_TryQueueDialogue(void *arg0, u8 arg1, s16 arg2, u16 arg3, s32
 extern s32 BattleSnapshot_TryQueueDialogue(void *, u8, s16, u16, s32, s32);
 /* Attempts to queue a conditional COM trainer quote on the current snapshot write slot. */
 s32 BattleSnapshot_TryQueueCurrentDialogue(u8 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4) {
-    return BattleSnapshot_TryQueueDialogue(&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280], arg0, arg1, arg2, arg3, arg4);
+    return BattleSnapshot_TryQueueDialogue(&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, arg1, arg2, arg3, arg4);
 }
 extern s32 BattleSnapshot_TryQueueDialogue(void *, u8, s16, u16, s32, s32);
 /* Attempts to queue a conditional COM trainer quote on the previous snapshot write slot. */
 s32 BattleSnapshot_TryQueuePrevDialogue(u8 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4) {
     s32 var_v0;
 
-    var_v0 = *(u8 *)((u8 *)(sBattleSnapshotQueue) + (0x4D81)) - 1;
+    var_v0 = sBattleSnapshotQueue.writeIndex - 1;
     if (var_v0 < 0) {
         var_v0 = 0x1D;
     }
-    return BattleSnapshot_TryQueueDialogue(sBattleSnapshotQueue + (var_v0 * 0x280), arg0, arg1, arg2, (s32)arg3, (s32)arg4);
+    return BattleSnapshot_TryQueueDialogue(&sBattleSnapshotQueue.records[var_v0], arg0, arg1, arg2, (s32)arg3, (s32)arg4);
 }
 extern s32 BattleSnapshot_TryQueueDialogue(void *, u8, s16, u16, s32, s32);
 extern u8 *sBattleSnapshotBookmarks[];
@@ -836,18 +836,18 @@ void BattleSnapshot_SetTextMetadata(u8 *arg0, u8 arg1, s16 arg2) {
 extern void BattleSnapshot_SetTextMetadata(u8 *, u8, s16);
 /* Sets battle text box side, color slot, and start delay on the current snapshot write slot. */
 void BattleSnapshot_SetCurrentTextMeta(u8 arg0, s16 arg1) {
-    BattleSnapshot_SetTextMetadata(&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280], arg0, arg1);
+    BattleSnapshot_SetTextMetadata((u8 *)&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, arg1);
 }
 
 /* Sets battle text box side, color slot, and start delay on the previous snapshot write slot. */
 void BattleSnapshot_SetPrevTextMeta(u8 arg0, s16 arg1) {
     s32 var_v0;
 
-    var_v0 = sBattleSnapshotQueue[19841] - 1;
+    var_v0 = sBattleSnapshotQueue.writeIndex - 1;
     if (var_v0 < 0) {
         var_v0 = 29;
     }
-    BattleSnapshot_SetTextMetadata(sBattleSnapshotQueue + (var_v0 * 640), arg0, arg1);
+    BattleSnapshot_SetTextMetadata((u8 *)&sBattleSnapshotQueue.records[var_v0], arg0, arg1);
 }
 extern void BattleSnapshot_SetTextMetadata(u8 *, u8, s16);
 extern u8 *sBattleSnapshotBookmarks[];
@@ -913,18 +913,18 @@ void BattleSnapshot_SetSideChange(void *arg0, u8 arg1, s16 arg2, s16 arg3, u8 ar
 extern void BattleSnapshot_SetSideChange(void *, u8, s16, s16, u8);
 /* Stages a side HP/HUD change event on the current snapshot write slot. */
 void BattleSnapshot_SetCurrentSideChange(u8 arg0, s16 arg1, s16 arg2, u8 arg3) {
-    BattleSnapshot_SetSideChange(&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280], arg0, arg1, arg2, arg3);
+    BattleSnapshot_SetSideChange(&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, arg1, arg2, arg3);
 }
 extern void BattleSnapshot_SetSideChange(void *, u8, s16, s16, u8);
 /* Stages a side HP/HUD change event on the previous snapshot write slot. */
 void BattleSnapshot_SetPrevSideChange(u8 arg0, s16 arg1, s16 arg2, u8 arg3) {
     s32 var_v0;
 
-    var_v0 = *(u8 *)((u8 *)(sBattleSnapshotQueue) + (0x4D81)) - 1;
+    var_v0 = sBattleSnapshotQueue.writeIndex - 1;
     if (var_v0 < 0) {
         var_v0 = 0x1D;
     }
-    BattleSnapshot_SetSideChange(sBattleSnapshotQueue + (var_v0 * 0x280), arg0, arg1, arg2, (s32)arg3);
+    BattleSnapshot_SetSideChange(&sBattleSnapshotQueue.records[var_v0], arg0, arg1, arg2, (s32)arg3);
 }
 
 /* Stages a delayed HUD status-ailment update on a BattleSnapshot (statuses[arg1] at +0x5C/+0x62). */
@@ -938,17 +938,17 @@ void BattleSnapshot_SetSideStatus(void *arg0, u8 arg1, s16 arg2, u16 arg3) {
 extern void BattleSnapshot_SetSideStatus(void *, u8, s16, u16);
 /* Stages a delayed HUD status-ailment update on the current snapshot write slot. */
 void BattleSnapshot_SetCurrentSideStatus(u8 arg0, s16 arg1, u16 arg2) {
-    BattleSnapshot_SetSideStatus(&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280], arg0, arg1, arg2);
+    BattleSnapshot_SetSideStatus((u8 *)&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], arg0, arg1, arg2);
 }
 
 extern void BattleSnapshot_SetSideStatus(void *, u8, s16, u16);
 /* Stages a delayed HUD status-ailment update on the previous snapshot write slot. */
 void BattleSnapshot_SetPrevSideStatus(u8 arg0, u16 arg1, u16 arg2) {
-    s32 idx = sBattleSnapshotQueue[0x4D81] - 1;
+    s32 idx = sBattleSnapshotQueue.writeIndex - 1;
     if (idx < 0) {
         idx = 0x1D;
     }
-    BattleSnapshot_SetSideStatus(sBattleSnapshotQueue + idx * 0x280, arg0, arg1, arg2);
+    BattleSnapshot_SetSideStatus((u8 *)&sBattleSnapshotQueue.records[idx], arg0, arg1, arg2);
 }
 extern void BattleSnapshot_SetSideStatus(void *, u8, s16, u16);
 extern u8 *sBattleSnapshotBookmarks[];
@@ -967,25 +967,23 @@ void BattleSnapshot_SetBookmarkedSideStatus(u8 arg0, u8 arg1, s32 arg2, u16 arg3
 
 /* Commits the current snapshot write slot, advances writeIndex mod 30, and zeroes the next slot. */
 void BattleRecord_AdvanceWriteSlot(void) {
-    sBattleSnapshotQueue[19841] += 1;
-    if (sBattleSnapshotQueue[19841] >= 30) {
-        sBattleSnapshotQueue[19841] = 0;
+    sBattleSnapshotQueue.writeIndex += 1;
+    if (sBattleSnapshotQueue.writeIndex >= 30) {
+        sBattleSnapshotQueue.writeIndex = 0;
     }
-    _bzero(&sBattleSnapshotQueue[sBattleSnapshotQueue[19841] * 640], 640);
+    _bzero(&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex], sizeof(BattleSnapshot));
 }
-extern u8 sBattleSnapshotQueue[];
 /* Returns a pointer to the current read slot in the 30-slot snapshot ring buffer. */
-u8 *BattleSnapshot_GetReadSlot(void) { return &sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D80] * 0x280]; }
+u8 *BattleSnapshot_GetReadSlot(void) { return (u8 *)&sBattleSnapshotQueue.records[sBattleSnapshotQueue.readIndex]; }
 
-extern u8 sBattleSnapshotQueue[];
 /* Returns a pointer to the current write slot in the 30-slot snapshot ring buffer. */
-u8 *BattleSnapshot_GetWriteSlot(void) { return &sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280]; }
+u8 *BattleSnapshot_GetWriteSlot(void) { return (u8 *)&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex]; }
 
 /* Saves a pointer to the current snapshot write slot into bookmark slot arg0 (0..3). */
 void BattleSnapshot_BookmarkWriteSlot(u8 arg0) {
     extern u8 *sBattleSnapshotBookmarks[];
     if (arg0 < 4) {
-        sBattleSnapshotBookmarks[arg0] = &sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280];
+        sBattleSnapshotBookmarks[arg0] = (u8 *)&sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex];
     }
 }
 extern u8 *sBattleSnapshotBookmark1, *sBattleSnapshotBookmark2, *sBattleSnapshotBookmark3;
@@ -1280,13 +1278,13 @@ void BattleSnapshot_ApplySideChanges(u8 *arg0) {
 /* Drains the entire snapshot ring buffer instantaneously via BattleSnapshot_ApplySideChanges. */
 void BattleSnapshot_FlushAllImmediate(void) {
     u8 *destination = sActiveSnapshot;
-    while (sBattleSnapshotQueue[0x4D81] != sBattleSnapshotQueue[0x4D80]) {
+    while (sBattleSnapshotQueue.readIndex != sBattleSnapshotQueue.writeIndex) {
         BattleSnapshot_ApplySideChanges(destination);
-        sBattleSnapshotQueue[0x4D80]++;
-        if (sBattleSnapshotQueue[0x4D80] >= 0x1E) {
-            sBattleSnapshotQueue[0x4D80] = 0;
+        sBattleSnapshotQueue.readIndex++;
+        if (sBattleSnapshotQueue.readIndex >= 0x1E) {
+            sBattleSnapshotQueue.readIndex = 0;
         }
-        *(BattleSnapshotCopy *)destination = *(BattleSnapshotCopy *)&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D80] * 0x280];
+        *(BattleSnapshotCopy *)destination = *(BattleSnapshotCopy *)&sBattleSnapshotQueue.records[sBattleSnapshotQueue.readIndex];
     }
     BattleSnapshot_ApplySideChanges(destination);
 }
@@ -1346,7 +1344,7 @@ extern BattleSideSelectionState sSideSelectionStates[2];
 
 /* Flushes queued snapshots to the render thread (opening the screen wipe if leaving selection) and blocks until drained. */
 void BattleSnapshot_FlushAndWait(void) {
-    if (M2C_FIELD(sBattleSnapshotQueue, u8 *, 0x4D80) != M2C_FIELD(sBattleSnapshotQueue, u8 *, 0x4D81)) {
+    if (sBattleSnapshotQueue.writeIndex != sBattleSnapshotQueue.readIndex) {
         if (sBattlePhase == 3) {
             BattleHud_RestoreBattleHpBox(0U);
             BattleHud_RestoreBattleHpBox(1U);
@@ -2741,13 +2739,13 @@ extern void GfxImage_FillCurrent(s32 *, s32);
 /* Clears the framebuffer to black and fakes a 45-frame snapshot timer when 3D scene rendering is disabled. */
 void Battle_RenderBlankFallback(void) {
     GfxImage_FillCurrent(&D_800D0510, 1);
-    if (*(u8 *)((u8 *)(sBattleSnapshotQueue) + (0x4B02)) != 0) {
-        *(u16 *)((u8 *)(sBattleSnapshotQueue) + (0x4B06)) = 0x2DU;
-        *(u8 *)((u8 *)(sBattleSnapshotQueue) + (0x4B02)) = 0U;
-        *(s8 *)((u8 *)(sBattleSnapshotQueue) + (0x4B01)) = 5;
+    if (sBattleSnapshotQueue.active.enabled != 0) {
+        sBattleSnapshotQueue.active.duration = 0x2DU;
+        sBattleSnapshotQueue.active.enabled = 0U;
+        sBattleSnapshotQueue.active.flags = 5;
     }
-    if ((s32)(*(u16 *)((u8 *)(sBattleSnapshotQueue) + (0x4B06))) > 0) {
-        *(u16 *)((u8 *)(sBattleSnapshotQueue) + (0x4B06)) = (u16)(*(u16 *)((u8 *)(sBattleSnapshotQueue) + (0x4B06)) - 1);
+    if ((s32)sBattleSnapshotQueue.active.duration > 0) {
+        sBattleSnapshotQueue.active.duration = (u16)(sBattleSnapshotQueue.active.duration - 1);
     }
 }
 extern s32 sBattleLoopRunning, sBattleTurnTimerExpired, sBattleTimeLimitReached;
@@ -2832,8 +2830,8 @@ void Battle_UpdatePhase(void) {
             break;
         sBattleCompletedTurns++;
         Announcer_UpdateBattleState(0);
-        *(u16 *)(sBattleSnapshotQueue + 19206) = 0;
-        sBattleSnapshotQueue[19202] = 0;
+        sBattleSnapshotQueue.active.duration = 0;
+        sBattleSnapshotQueue.active.enabled = 0;
         if (sIdleCameraStep < 2)
             sIdleCameraStep = 2;
         BattleThread_SendSyncMessage((OSMesg)0x4B495054);
@@ -3001,7 +2999,7 @@ void Battle_MainLoop(void) {
     if (*sBattleDemoMode != 0) {
         sBattlePhase = 1;
     } else {
-        M2C_FIELD((sBattleSnapshotQueue + (M2C_FIELD(sBattleSnapshotQueue, u8 *, 0x4D81) * 0x280)), s8 *, -0x27E) = 0;
+        sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex - 1].enabled = 0;
     }
     func_84147228(1, 0U, 0, 0xF, 0);
     func_84147228(1, 1U, 0, 0xF, 0);
@@ -3211,7 +3209,7 @@ void Battle_InitializeSideDisplayStates(void) {
 void BattleSnapshot_InitializeBuffer(void) {
     s32 i;
 
-    _bzero(sBattleSnapshotQueue, 0x4D84);
+    _bzero(&sBattleSnapshotQueue, sizeof(sBattleSnapshotQueue));
     for (i = 0; i < 2; i++) {
         u8 **left = &sBattleActiveMons[i];
         u8 **right = &sBattleActivePartyMons[i];

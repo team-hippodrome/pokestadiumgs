@@ -255,7 +255,7 @@ typedef struct BattleSnapshot {
     /* 0x003 */ u8 unk_03;
     /* 0x004 */ u16 command;
     /* 0x006 */ u16 duration;
-    /* 0x008 */ u8 animVariant;
+    /* 0x008 */ u8 moveId;
     /* 0x009 */ u8 animFlags;
     /* 0x00A */ u8 animParam0;
     /* 0x00B */ u8 animParam1;
@@ -2521,7 +2521,7 @@ extern u8 D_841951D2;
 extern u8 D_841951E4;
 extern u8 D_841951E5;
 extern u8 sSideDisplayStates[];
-extern u8 sBattleSnapshotQueue[];
+extern BattleSnapshotQueue sBattleSnapshotQueue;
 extern u8 sActiveSnapshotFlags;
 extern u8 sIdleCameraStep;
 extern BattleTimerState sBattleTimerState[];
