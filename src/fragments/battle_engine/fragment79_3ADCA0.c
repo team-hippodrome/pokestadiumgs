@@ -1208,14 +1208,14 @@ extern s16 D_84186D84;
 extern void func_8413F640(s16, s16, s32);
 extern s32 Move_GetType(u8);
 
-// Layout of the Candidate84141D1CParty/Candidate84141D1CPokemon typedefs declared later in
+// Layout of the BattleTeam/BattleMon typedefs declared later in
 // this file for BattlePanel_DrawPartyLevelHpColumns; that block is not in scope
 // here.
 
 
 void func_84141D1C(u8 *state)
 {
-    Candidate84141D1CPokemon *pokemon;
+    BattleMon *pokemon;
     u8 move;
     u8 type[2];
     s32 i;
@@ -1224,7 +1224,7 @@ void func_84141D1C(u8 *state)
 
     row_offset = 0;
     side = state[1];
-    pokemon = &((Candidate84141D1CParty *)sBattleTeams[side])->mons[((unk_3ADCA0 *)state)->unk_04];
+    pokemon = &((BattleTeam *)sBattleTeams[side])->party[((unk_3ADCA0 *)state)->unk_04];
     if (((unk_3ADCA0 *)state)->unk_04 == sBattleTeams[side]->activePartyIndex)
     {
         type[0] = sBattleActiveMons[side]->type1;
@@ -1232,8 +1232,8 @@ void func_84141D1C(u8 *state)
     }
     else
     {
-        type[0] = Pokemon_GetType1(pokemon->unk_00[0]);
-        type[1] = Pokemon_GetType2(pokemon->unk_00[0]);
+        type[0] = Pokemon_GetType1(pokemon->species);
+        type[1] = Pokemon_GetType2(pokemon->species);
     }
     func_8413F640(((unk_3ADCA0 *)state)->unk_0A + D_84186D78[0], ((unk_3ADCA0 *)state)->unk_0C + D_84186D7C, type[0]);
     if (type[0] != type[1])
@@ -1418,12 +1418,12 @@ extern void func_8413F5F4(s16, s16, s32);
 // passes the status byte at 0xB to func_80064650.
 //@{src/fragments/79/fragment79_3A4030.c}
 
-// Party member (0x58 bytes), reached from offset 0x18 of the party record.
+// BattleTeam member (0x58 bytes), reached from offset 0x18 of the party record.
 // status (0x24) and hp (0x26) are the two arguments func_80064650 turns into
-// an icon; the hp/status offsets match Candidate84141D1CPokemon further down this file.
+// an icon; the hp/status offsets match BattleMon further down this file.
 
-// Party record: member count at 0x8, members from 0x18, as in the
-// Candidate84141D1CParty view declared further down this file.
+// BattleTeam record: member count at 0x8, members from 0x18, as in the
+// BattleTeam view declared further down this file.
 
 // Draw the battle-snapshot readouts for one side: the stat change (case 1), the
 // three resolved party-list slots (case 11), the party grid (case 12) and a
@@ -1440,7 +1440,7 @@ void func_841427DC(u8 *state) {
     u16 row_offset;
     u8 value;
     s32 i;
-    PartyMon *pokemon;
+    BattleMon *pokemon;
 
     column_offset = 0;
     row_offset = 0;
@@ -1458,20 +1458,20 @@ void func_841427DC(u8 *state) {
             for (i = 0; i != 3; i++) {
                 value = func_8413FD04(side, state[2], i);
                 if (value == 0xFF) break;
-                pokemon = &((Party *)sBattleTeams[side])->mons[(s32)value];
+                pokemon = &((BattleTeam *)sBattleTeams[side])->party[(s32)value];
                 func_8413F5F4(((unk_3ADCA0 *)state)->unk_12 + D_84186CF8 + column_offset,
                               ((unk_3ADCA0 *)state)->unk_14 + D_84186CFC,
-                              func_80064650(pokemon->hp, pokemon->status));
+                              func_80064650(pokemon->hp, pokemon->statusCondition));
                 column_offset += 67;
             }
             break;
         case 12:
             // Three slots per row; the fourth member wraps to the next row.
             for (i = 0; i < sBattleTeams[side]->pickedCount; i++) {
-                pokemon = &((Party *)sBattleTeams[side])->mons[i];
+                pokemon = &((BattleTeam *)sBattleTeams[side])->party[i];
                 func_8413F5F4(((unk_3ADCA0 *)state)->unk_12 + D_84186CF8 + column_offset,
                               ((unk_3ADCA0 *)state)->unk_14 + D_84186CFC + row_offset,
-                              func_80064650(pokemon->hp, pokemon->status));
+                              func_80064650(pokemon->hp, pokemon->statusCondition));
                 column_offset += 67;
                 if (i == 2) {
                     column_offset = 0;
@@ -1480,10 +1480,10 @@ void func_841427DC(u8 *state) {
             }
             break;
         case 13:
-            pokemon = &((Party *)sBattleTeams[side])->mons[((unk_3ADCA0 *)state)->unk_04];
+            pokemon = &((BattleTeam *)sBattleTeams[side])->party[((unk_3ADCA0 *)state)->unk_04];
             func_8413F5F4(((unk_3ADCA0 *)state)->unk_0A + D_84186D60,
                           ((unk_3ADCA0 *)state)->unk_0C + D_84186D64,
-                          func_80064650(pokemon->hp, pokemon->status));
+                          func_80064650(pokemon->hp, pokemon->statusCondition));
             break;
         default:
             break;
@@ -1651,21 +1651,21 @@ void BattlePanel_DrawPartyLevelHpColumns(u8 *state) {
     u16 column_offset;
     u8 side;
     s32 slot;
-    Candidate84141D1CPokemon *pokemon;
+    BattleMon *pokemon;
     u16 y;
     column_offset = 0;
     side = state[1];
     for (column = 0; column != 3; column++) {
         slot = func_8413FD04(side, state[2], column);
         if (slot == 255) break;
-        pokemon = (Candidate84141D1CPokemon *)((u8 *) sBattleTeams[side] + slot * 88 + 24);
+        pokemon = (BattleMon *)((u8 *) sBattleTeams[side] + slot * 88 + 24);
         y = ((unk_3ADCA0 *)state)->unk_14 + D_84186CFC;
         func_8413F32C(((unk_3ADCA0 *)state)->unk_12 + D_84186D04 + column_offset, y, 11);
         func_8413F390(((unk_3ADCA0 *)state)->unk_12 + D_84186D04 + column_offset + 6, y, 0, pokemon->level);
         y = ((unk_3ADCA0 *)state)->unk_14 + D_84186D14;
         func_8413F498(((unk_3ADCA0 *)state)->unk_12 + D_84186D08 + column_offset, y, 0, pokemon->hp);
         func_8413F32C(((unk_3ADCA0 *)state)->unk_12 + D_84186D0C + column_offset, y, 10);
-        func_8413F390(((unk_3ADCA0 *)state)->unk_12 + D_84186D10 + column_offset, y, 0, pokemon->max_hp);
+        func_8413F390(((unk_3ADCA0 *)state)->unk_12 + D_84186D10 + column_offset, y, 0, pokemon->maxHp);
         column_offset = column_offset + 67;
     }
 }
@@ -1680,21 +1680,21 @@ void BattlePanel_DrawPartyLevelHpGrid(u8 *state)
   u16 x;
   u16 row;
   s32 party_slot;
-  Candidate84141D1CPokemon *pokemon;
+  BattleMon *pokemon;
   side = state[1];
   x = 0;
   row = 0;
-  for (party_slot = 0; party_slot < ((Candidate84141D1CParty **) sBattleTeams)[side]->count; party_slot++)
+  for (party_slot = 0; party_slot < ((BattleTeam **) sBattleTeams)[side]->pickedCount; party_slot++)
   {
     u16 y;
-    pokemon = &((Candidate84141D1CParty **) sBattleTeams)[side]->mons[party_slot];
+    pokemon = &((BattleTeam **) sBattleTeams)[side]->party[party_slot];
     y = ((*((s16 *) (state + 20))) + D_84186CFC) + row;
     func_8413F32C(((*((s16 *) (state + 18))) + D_84186D04) + x, y, 11);
     func_8413F390((((*((s16 *) (state + 18))) + D_84186D04) + x) + 6, y, 0, pokemon->level);
     y = ((*((s16 *) (state + 20))) + D_84186D14) + row;
     func_8413F498(((*((s16 *) (state + 18))) + D_84186D08) + x, y, 0, pokemon->hp);
     func_8413F32C(((*((s16 *) (state + 18))) + D_84186D0C) + x, y, 10);
-    func_8413F390(((*((s16 *) (state + 18))) + D_84186D10) + x, y, 0, pokemon->max_hp);
+    func_8413F390(((*((s16 *) (state + 18))) + D_84186D10) + x, y, 0, pokemon->maxHp);
     x += 67;
     if (party_slot == 2)
     {
@@ -1718,9 +1718,9 @@ void BattlePanel_DrawSelectedLevelHpAndPp(u8 *state) {
     u16 row_offset;
     u8 move_id;
     u8 move_pp;
-    Candidate84141D1CPokemon *pokemon;
+    BattleMon *pokemon;
     side = state[1];
-    pokemon = &((Candidate84141D1CParty *)sBattleTeams[side])->mons[((unk_3ADCA0 *)state)->unk_04];
+    pokemon = &((BattleTeam *)sBattleTeams[side])->party[((unk_3ADCA0 *)state)->unk_04];
     y = ((unk_3ADCA0 *)state)->unk_0C + D_84186D64;
     row_offset = 0;
     func_8413F32C(((unk_3ADCA0 *)state)->unk_0A + D_84186D54, y, 11);
@@ -1728,7 +1728,7 @@ void BattlePanel_DrawSelectedLevelHpAndPp(u8 *state) {
     y = ((unk_3ADCA0 *)state)->unk_0C + D_84186D74;
     func_8413F498(((unk_3ADCA0 *)state)->unk_0A + D_84186D68, y, 0, pokemon->hp);
     func_8413F32C(((unk_3ADCA0 *)state)->unk_0A + D_84186D6C, y, 10);
-    func_8413F390(((unk_3ADCA0 *)state)->unk_0A + D_84186D70, y, 0, pokemon->max_hp);
+    func_8413F390(((unk_3ADCA0 *)state)->unk_0A + D_84186D70, y, 0, pokemon->maxHp);
     ParticleGfx_SetPrimColor_fragment79(D_84186F94[0],D_84186F94[1],D_84186F94[2],255);
     for (move_slot = 0; move_slot != 4; move_slot++) {
         if (((unk_3ADCA0 *)state)->unk_04 == sBattleTeams[side]->activePartyIndex) {
@@ -1736,7 +1736,7 @@ void BattlePanel_DrawSelectedLevelHpAndPp(u8 *state) {
             move_pp = sBattleActiveMons[side]->pp[move_slot];
         } else {
             move_id = pokemon->moves[move_slot];
-            move_pp = pokemon->pps[move_slot];
+            move_pp = pokemon->pp[move_slot];
         }
         if (move_id == 0) break;
         y = ((unk_3ADCA0 *)state)->unk_0C + D_84186D84 + row_offset;
@@ -2005,10 +2005,10 @@ void func_84144634(u8 *state) {
     u8 move;
     u8 name;
     s32 *image;
-    Candidate84141D1CPokemon *pokemon;
+    BattleMon *pokemon;
 
     side = state[1];
-    pokemon = &((Candidate84141D1CParty *)sBattleTeams[side])->mons[((unk_3ADCA0 *)state)->unk_04];
+    pokemon = &((BattleTeam *)sBattleTeams[side])->party[((unk_3ADCA0 *)state)->unk_04];
     row = 0;
     Font_PrintfAligned(((unk_3ADCA0 *)state)->unk_0A + D_84186D98, ((unk_3ADCA0 *)state)->unk_0C + D_84186D9C, 1, (void *)((char *)pokemon + 0x34));
     for (i = 0; i != 4; i++) {
@@ -2024,18 +2024,18 @@ void func_84144634(u8 *state) {
     if (((unk_3ADCA0 *)state)->unk_04 == sBattleTeams[side]->activePartyIndex) {
         name = sBattleActiveMons[side]->species;
     } else {
-        name = pokemon->unk_00[0];
+        name = pokemon->species;
     }
-    image = Item_GetName(pokemon->unk_00[1]);
+    image = Item_GetName(pokemon->heldItem);
     Font_SetEnvColor(20, 20, 20, 255);
     BattleUi_DrawNameLabel((((unk_3ADCA0 *)state)->unk_0A + D_84186DA0 + 1) & 0xFFFF,
                            (((unk_3ADCA0 *)state)->unk_0C + D_84186DA4 + 1) & 0xFFFF,
-                           pokemon->unk_00[0], *(u16 *)((u8 *)pokemon + 0x16), (char *)Pokemon_GetSpeciesName(name));
+                           pokemon->species, *(u16 *)((u8 *)pokemon + 0x16), (char *)Pokemon_GetSpeciesName(name));
     Font_PrintfAligned(((unk_3ADCA0 *)state)->unk_0A + D_84186DB0 + 1, ((unk_3ADCA0 *)state)->unk_0C + D_84186DB4 + 1, 1, (void *)image);
     Font_SetEnvColor(255, 255, 255, 255);
     BattleUi_DrawNameLabel((((unk_3ADCA0 *)state)->unk_0A + D_84186DA0) & 0xFFFF,
                            (((unk_3ADCA0 *)state)->unk_0C + D_84186DA4) & 0xFFFF,
-                           pokemon->unk_00[0], *(u16 *)((u8 *)pokemon + 0x16), (char *)Pokemon_GetSpeciesName(name));
+                           pokemon->species, *(u16 *)((u8 *)pokemon + 0x16), (char *)Pokemon_GetSpeciesName(name));
     Font_PrintfAligned(((unk_3ADCA0 *)state)->unk_0A + D_84186DB0, ((unk_3ADCA0 *)state)->unk_0C + D_84186DB4, 1, (void *)image);
     Font_SetActive(2, -1);
 }

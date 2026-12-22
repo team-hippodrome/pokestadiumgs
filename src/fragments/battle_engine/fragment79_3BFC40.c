@@ -201,11 +201,11 @@ void BattlePlan_ScoreStatReduction(u8 *plan, u8 side, u8 move, u8 chance, u8 sta
     u8 *other;
     u8 move_type;
     s32 amount;
-    BattlePlanScoreHeader *header;
+    Frag79Eval *header;
     u8 *table;
     own = func_84154B64(side);
     other = func_84154B64(1 - side);
-    header = (BattlePlanScoreHeader *)(plan + 4);
+    header = (Frag79Eval *)(plan + 4);
     if ((other[24] & 0x10) != 0) return;
     if ((other[24] & 2) != 0) return;
     if (((BattlePlanStageRecord *)other)->stages[stage] < 2) return;
@@ -214,7 +214,7 @@ void BattlePlan_ScoreStatReduction(u8 *plan, u8 side, u8 move, u8 chance, u8 sta
         move_type = Move_GetType(move);
         if (func_84155574(other, move_type) == 0) return;
     }
-    header->selected[side] = chance;
+    header->unk08[side] = chance;
     if (((BattlePlanStageRecord *)other)->stages[stage] - drop <= 0) {
         drop = ((BattlePlanStageRecord *)other)->stages[stage] - 1;
     }
@@ -238,7 +238,7 @@ void BattlePlan_ScoreStatReduction(u8 *plan, u8 side, u8 move, u8 chance, u8 sta
         if (BattleMoveState_FindStrongestMove(side, 1) != 0) amount += amount >> 1;
         break;
     }
-    header->score[side] += amount;
+    header->unk34[side] += amount;
     header->flags |= 2;
 }
 
@@ -389,17 +389,17 @@ void BattlePlan_AddConversionBonus(u8 *plan, u8 side) {
 
 void BattlePlan_AddFlinchBonus(u8 *plan, u8 side, u8 chance) {
     u8 *other;
-    BattlePlanScoreHeader *base;
+    Frag79Eval *base;
     u8 *table;
     u8 amount;
     base = (void *)(plan + 4);
     other = func_84154B64((1 - (u32)side) & 0xFF);
     if (((other[24] & 0x10) == 0) && ((*(u16 *)(other + 38) & 0x27) == 0)) {
         if (func_8414C858(plan) != 0) {
-            base->selected[side] = chance;
+            base->unk08[side] = chance;
             amount = func_8414A288();
             table = func_8414A3A0(side);
-            base->score[side] += table[17] * amount * chance / 255;
+            base->unk34[side] += table[17] * amount * chance / 255;
             base->flags |= 2;
         }
     }
@@ -761,11 +761,11 @@ void func_84152408(void *arg0, u8 arg1) {
 u8 func_841524B4(u8 arg0) {
     u8 count = 0;
     s32 i;
-    B0Ent841524B4 *e;
+    BattleMon *e;
 
-    for (i = 0; i < ((B0Side841524B4 **)sBattleTeams)[arg0]->count; i++) {
-        e = &((B0Side841524B4 **)sBattleTeams)[arg0]->ents[i];
-        if (e->hp > 0 && e->active) {
+    for (i = 0; i < ((BattleTeam **)sBattleTeams)[arg0]->pickedCount; i++) {
+        e = &((BattleTeam **)sBattleTeams)[arg0]->party[i];
+        if (e->hp > 0 && e->statusCondition) {
             count++;
         }
     }
@@ -1188,50 +1188,50 @@ void BattlePlan_AddConditionCountBonus(u8 *state, u8 side) {
 extern u8 func_84148C74(u8);
 void BattlePlan_AddRainDanceBonus(u8 *plan, u8 side) {
     u8 *own;
-    BattlePlanScoreHeader *base;
+    Frag79Eval *base;
     s32 amount;
     u8 *table;
     own = func_84154B64(side);
     base = (void *)(plan + 4);
     if (func_84154B0C()[408] != 1) {
-        base->selected[side] = 0xFF;
+        base->unk08[side] = 0xFF;
         table = func_8414A3A0(side);
         amount = table[43] * func_8414A2B8();
         if (BattleRecord_HasPoweredMoveOfType(own, 21) != 0) {
-            base->score[side] += amount;
+            base->unk34[side] += amount;
         }
         if (Move_GetType(func_84148C74((1 - (u32)side) & 0xFF)) == 20) {
-            base->score[side] += amount;
+            base->unk34[side] += amount;
         }
         if (BattleRecord_HasMove(own, 87) != 0) {
-            base->score[side] += amount;
+            base->unk34[side] += amount;
         }
-        base->score[side] += amount / 2;
+        base->unk34[side] += amount / 2;
         base->flags |= 2;
     }
 }
 
 void BattlePlan_AddSunnyDayBonus(u8 *plan, u8 side) {
     u8 *own;
-    BattlePlanScoreHeader *base;
+    Frag79Eval *base;
     s32 amount;
     u8 *table;
     own = func_84154B64(side);
     base = (void *)(plan + 4);
     if (func_84154B0C()[408] != 2) {
-        base->selected[side] = 0xFF;
+        base->unk08[side] = 0xFF;
         table = func_8414A3A0(side);
         amount = table[42] * func_8414A2B8();
         if (BattleRecord_HasPoweredMoveOfType(own, 20) != 0) {
-            base->score[side] += amount;
+            base->unk34[side] += amount;
         }
         if (Move_GetType(func_84148C74((1 - (u32)side) & 0xFF)) == 21) {
-            base->score[side] += amount;
+            base->unk34[side] += amount;
         }
         if (BattleRecord_HasMove(own, 76) != 0) {
-            base->score[side] += amount;
+            base->unk34[side] += amount;
         }
-        base->score[side] += amount / 2;
+        base->unk34[side] += amount / 2;
         base->flags |= 2;
     }
 }

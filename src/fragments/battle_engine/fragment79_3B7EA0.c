@@ -64,7 +64,7 @@ void func_841487A8(u8 *arg0) {
     u8 side;
     u8 other;
     u8 move;
-    Calc_841487A8 calc;
+    Fragment79DamageContext calc;
     u8 info[0xC];
     u8 *rec;
     u8 *otherRec;
@@ -107,7 +107,7 @@ void func_841487A8(u8 *arg0) {
             if ((((unk_D_84195200 *)rec)->unk_26 & 7) && !BattleRecord_HasMove(rec, 0xD6)) {
                 return;
             }
-            if (calc.unk_03 == 0) {
+            if (calc.power == 0) {
                 return;
             }
             break;
@@ -122,22 +122,22 @@ void func_841487A8(u8 *arg0) {
         case 0x4B:
         case 0x50:
         case 0x91:
-            calc.amount = calc.amount * 0.4;
+            calc.damage = calc.damage * 0.4;
             break;
         case 0x97:
             if (func_84154B0C()[0x198] != 2) {
-                calc.amount = calc.amount * 0.4;
+                calc.damage = calc.damage * 0.4;
             }
             break;
         case 0x9B:
-            calc.amount = calc.amount * 0.65;
+            calc.damage = calc.damage * 0.65;
             break;
     }
-    if (*(u16 *)(arg0 + 4) < calc.amount) {
+    if (*(u16 *)(arg0 + 4) < calc.damage) {
         arg0[2] = move;
-        *(u16 *)(arg0 + 4) = calc.amount;
+        *(u16 *)(arg0 + 4) = calc.damage;
     }
-    v = info[2] * calc.amount / 255;
+    v = info[2] * calc.damage / 255;
     if (arg0 == 0) {} // FAKE
     if (*(u16 *)(arg0 + 6) < v) {
         arg0[3] = move;

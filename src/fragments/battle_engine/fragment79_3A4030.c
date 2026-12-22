@@ -2195,7 +2195,7 @@ extern void func_84147228(u8, u8, u8, u8, s32);
 extern BattleSideSelectionState sSideSelectionStates[2];
 /* Opens or updates the party Pokémon detail card (widget 13, phase 7) for a 2-player co-op partition. */
 void BattleSelection_ShowCoopMonDetail(u8 arg0, u8 arg1, u8 arg2) {
-    /* Party records use an unsigned byte index and an 88-byte stride. */
+    /* BattleTeam records use an unsigned byte index and an 88-byte stride. */
     if (sBattleTeams[arg0]->party[(u32)arg2].species != 0) {
         switch (sSideSelectionStates[arg0].menuPhase) {
         case 5:

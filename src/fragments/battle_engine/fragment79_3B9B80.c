@@ -102,8 +102,8 @@ extern u8 *func_8414A3A0(u8);
 void func_8414A59C(u8 *recp, u8 side) {
     u8 *fp;
     s32 i;
-    A59CEnt *ent;
-    A59CSub *sub;
+    Frag79Entry *ent;
+    Frag79Eval *sub;
     u8 other;
     s32 v;
     s32 v0, v1;
@@ -139,65 +139,65 @@ void func_8414A59C(u8 *recp, u8 side) {
     other = 1 - side;
     for (i = 0; i < rec->count; i++) {
         ent = &rec->ent[i];
-        sub = &ent->sub;
-        hp[side] = sBattleTeams[side]->party[ent->idx[side]].hp;
-        hp[other] = sBattleTeams[other]->party[ent->idx[other]].hp;
-        hq[side] = sBattleTeams[side]->party[ent->idx[side]].maxHp;
-        hq[other] = sBattleTeams[other]->party[ent->idx[other]].maxHp;
+        sub = &ent->eval;
+        hp[side] = sBattleTeams[side]->party[ent->unk02[side]].hp;
+        hp[other] = sBattleTeams[other]->party[ent->unk02[other]].hp;
+        hq[side] = sBattleTeams[side]->party[ent->unk02[side]].maxHp;
+        hq[other] = sBattleTeams[other]->party[ent->unk02[other]].maxHp;
         hr[side] = sBattleActiveMons[side]->substituteHp;
         hr[other] = sBattleActiveMons[other]->substituteHp;
 
-        hs[side] = ((hp[other] < rec->ent[i].sub.hA[side]) ? hp[other] : sub->hA[side]) + ((hr[other] < sub->h16[side]) ? hr[other] : sub->h16[side]);
-        hs[other] = ((hp[side] < sub->hA[other]) ? hp[side] : sub->hA[other]) + ((hr[side] < sub->h16[other]) ? hr[side] : sub->h16[other]);
+        hs[side] = ((hp[other] < rec->ent[i].eval.unk0A[side]) ? hp[other] : sub->unk0A[side]) + ((hr[other] < sub->unk16[side]) ? hr[other] : sub->unk16[side]);
+        hs[other] = ((hp[side] < sub->unk0A[other]) ? hp[side] : sub->unk0A[other]) + ((hr[side] < sub->unk16[other]) ? hr[side] : sub->unk16[other]);
 
         func_841485A4(&a144[side], hs[side], hp[other]);
         func_841485A4(&a144[other], hs[other], hq[side]);
-        func_841485A4(&a140[side], sub->h12[side], hq[side]);
-        func_841485A4(&a140[other], sub->h12[other], hq[other]);
-        func_841485A4(&a13C[side], sub->h1A[side], hp[side]);
-        func_841485A4(&a13C[other], sub->h1A[other], hp[other]);
-        func_841485A4(&a138[side], sub->h1E[side], hp[side]);
-        func_841485A4(&a138[other], sub->h1E[other], hp[other]);
-        func_841485A4(&a134[side], sub->h22[side], hp[side]);
-        func_841485A4(&a134[other], sub->h22[other], hp[other]);
+        func_841485A4(&a140[side], sub->unk12[side], hq[side]);
+        func_841485A4(&a140[other], sub->unk12[other], hq[other]);
+        func_841485A4(&a13C[side], sub->unk1A[side], hp[side]);
+        func_841485A4(&a13C[other], sub->unk1A[other], hp[other]);
+        func_841485A4(&a138[side], sub->unk1E[side], hp[side]);
+        func_841485A4(&a138[other], sub->unk1E[other], hp[other]);
+        func_841485A4(&a134[side], sub->unk22[side], hp[side]);
+        func_841485A4(&a134[other], sub->unk22[other], hp[other]);
 
-        if (sub->c6[side] + adj > 255) {
-            sub->c6[side] = 255;
+        if (sub->unk06[side] + adj > 255) {
+            sub->unk06[side] = 255;
         }
-        if (sub->c6[side] + adj < 0) {
-            sub->c6[side] = 0;
+        if (sub->unk06[side] + adj < 0) {
+            sub->unk06[side] = 0;
         }
-        if (sub->c6[other] - adj > 255) {
-            sub->c6[other] = 255;
+        if (sub->unk06[other] - adj > 255) {
+            sub->unk06[other] = 255;
         }
-        if (sub->c6[other] - adj < 0) {
-            sub->c6[other] = 0;
+        if (sub->unk06[other] - adj < 0) {
+            sub->unk06[other] = 0;
         }
 
-        f = ent->b0 / 255.0f;
-        A[0] = sub->c4[0] / 255.0f;
-        A[1] = sub->c4[1] / 255.0f;
-        B[0] = sub->c6[0] / 255.0f;
-        B[1] = sub->c6[1] / 255.0f;
+        f = ent->unk00 / 255.0f;
+        A[0] = sub->unk04[0] / 255.0f;
+        A[1] = sub->unk04[1] / 255.0f;
+        B[0] = sub->unk06[0] / 255.0f;
+        B[1] = sub->unk06[1] / 255.0f;
 
-        if (sub->hA[0] >= hp[1]) {
-            rec->u2 = A[0] * sub->c6[0] * f;
+        if (sub->unk0A[0] >= hp[1]) {
+            rec->u2 = A[0] * sub->unk06[0] * f;
         }
-        if (sub->hA[1] >= hp[0]) {
-            rec->u4 = A[1] * sub->c6[1] * f;
+        if (sub->unk0A[1] >= hp[0]) {
+            rec->u4 = A[1] * sub->unk06[1] * f;
         }
-        if (Move_GetEffect(sub->b2[0]) == 7) {
+        if (Move_GetEffect(sub->moves[0]) == 7) {
             rec->u4 = 0xFF;
         }
-        if (Move_GetEffect(sub->b2[1]) == 7) {
+        if (Move_GetEffect(sub->moves[1]) == 7) {
             rec->u2 = 0xFF;
         }
 
-        if (!(ent->flags & 4) && sub->c4[side] > 0) {
-            if (sub->hA[side] > 0) {
+        if (!(ent->unk01 & 4) && sub->unk04[side] > 0) {
+            if (sub->unk0A[side] > 0) {
                 flag = 1;
             }
-            if (sub->h16[side] > 0) {
+            if (sub->unk16[side] > 0) {
                 flag = 1;
             }
             if (sub->flags & 2) {
@@ -205,8 +205,8 @@ void func_8414A59C(u8 *recp, u8 side) {
             }
         }
 
-        v0 = ((sub->hA[side] + sub->h16[side]) * A[side]) * sub->c6[side];
-        v1 = ((sub->hA[other] + sub->h16[other]) * A[other]) * sub->c6[other];
+        v0 = ((sub->unk0A[side] + sub->unk16[side]) * A[side]) * sub->unk06[side];
+        v1 = ((sub->unk0A[other] + sub->unk16[other]) * A[other]) * sub->unk06[other];
         sum160 += v0 * f;
         sum15C += v1 * f;
 
@@ -229,7 +229,7 @@ void func_8414A59C(u8 *recp, u8 side) {
         r1 *= func_8414A24C();
         r2 *= func_8414A240();
         r3 *= func_8414A24C();
-        if (ent->flags & 1) {
+        if (ent->unk01 & 1) {
             r1 <<= 2;
         }
         if (func_84154B64(other)[0x19] & 0x40) {
@@ -239,14 +239,14 @@ void func_8414A59C(u8 *recp, u8 side) {
             r0 = r0 * sBattleActivePartyMons[side]->hp / sBattleActivePartyMons[side]->maxHp;
             r2 = r2 * sBattleActivePartyMons[side]->hp / sBattleActivePartyMons[side]->maxHp;
         }
-        sub->w2C[side] = r0;
-        sub->w2C[other] = r1;
-        rec->w10 += r0 * f * fp[8] + sub->hA[side] + sub->h16[side];
+        sub->unk2C[side] = r0;
+        sub->unk2C[other] = r1;
+        rec->w10 += r0 * f * fp[8] + sub->unk0A[side] + sub->unk16[side];
         rec->w10 -= r1 * f * fp[9];
-        rec->w1C += r2 * f * fp[8] + sub->hA[side] + sub->h16[side];
+        rec->w1C += r2 * f * fp[8] + sub->unk0A[side] + sub->unk16[side];
         rec->w1C -= r3 * f * fp[9];
 
-        v1 = sub->w34[side] * f;
+        v1 = sub->unk34[side] * f;
         if (rec->flags & 2) {
             v1 = fp[7] * v1 / 0x9F6;
         }
@@ -526,19 +526,19 @@ s32 func_8414BF94(u8 side, u8 slot) {
 
 
 s32 func_8414C048(u8 arg0, u8 arg1, u8 arg2) {
-    B0Side841524B4 *side;
+    BattleTeam *side;
 
     if (sSide0RootMenuKind[(u32)arg0 * 24] == 2) {
         return 0;
     }
-    side = ((B0Side841524B4 **)sBattleTeams)[arg0];
-    if (arg1 >= side->count) {
+    side = ((BattleTeam **)sBattleTeams)[arg0];
+    if (arg1 >= side->pickedCount) {
         return 0;
     }
-    if (side->ents[arg1].hp == 0) {
+    if (side->party[arg1].hp == 0) {
         return 0;
     }
-    if (side->ents[arg1].unk_00[2 + arg2] == 0) {
+    if (side->party[arg1].moves[arg2] == 0) {
         return 0;
     }
     if (sSide0RootMenuKind[(u32)arg0 * 24] != 5) {
