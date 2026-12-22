@@ -4,13 +4,9 @@
 #include "geo.h"
 // ControllerState (//@include/controller.h) read as halfwords: [3] buttonsHeld, [4] buttonsPressed.
 
-
 void func_8410A600(void) {
 }
 
-extern void func_8411DBF4(s32);
-extern void func_84111868(s32, u8 *, u8 *);
-extern void func_8411F694(s32, u8 *, u8 *);
 // Defined void in fragment79_38EBD0.c; retail callers here treat it as returning int
 // (as if implicitly declared), which keeps the D_84190420 loads in place.
 extern s32 func_8411F340(u32, u32);
@@ -18,23 +14,23 @@ void func_8410A608(void) {
     D_84190410 = 0;
     D_84190411 = 0;
     func_8411DBF4(2);
-    func_84111868(2, D_84190428, D_841910E0);
-    func_8411F694(2, D_84190230, D_84190320);
+    func_84111868(2, &D_84190428, &D_841910E0);
+    func_8411F694(2, &D_84190230, &D_84190320);
     func_8411F340(D_8419041C, D_84190414);
     func_8411F340(D_84190420, D_84190418);
-    func_8410580C(2, D_84190428, 0);
+    func_8410580C(2, &D_84190428, 0);
 }
 
 // ControllerState (//@include/controller.h) read as halfwords: [3] buttonsHeld, [4] buttonsPressed.
 
 void func_8410A6A4(void) {
 
-    D_84193FA4 = func_841242B0(D_80087200, D_84193FA0 + 0x86, D_84193FA0 + 0x88);
-    if (((u16 *)D_80087200)[4] & 0x1000) {
+    D_84193FA4 = func_841242B0(D_80087200, (u8 *) &D_84193FA0->unk_86, (u8 *) &D_84193FA0->unk_88);
+    if (D_80087200->buttonsPressed & 0x1000) {
         D_84190410 = ~D_84190410 + 2;
     }
     if (D_84190410 != 0) {
-        if ((((u16 *)D_80087200)[3] & 0x4000) && D_84193FA4 != 0) {
+        if ((D_80087200->buttonsHeld & 0x4000) && D_84193FA4 != 0) {
             D_84190411 = 1;
         } else {
             D_84190411 = 0;
@@ -42,16 +38,16 @@ void func_8410A6A4(void) {
     }
     if (D_84190410 == 0) {
         func_8411DBF4(30);
-        func_84111868(2, D_84190428, D_841910E0);
-        func_8411F694(2, D_84190230, D_84190320);
+        func_84111868(2, &D_84190428, &D_841910E0);
+        func_8411F694(2, &D_84190230, &D_84190320);
         func_8411F340(D_8419041C, D_84190414);
         func_8411F340(D_84190420, D_84190418);
-        func_8410580C(2, D_84190428, 0);
+        func_8410580C(2, &D_84190428, 0);
     } else {
         func_8411DBF4(30);
-        func_84111868(2, D_84190428, D_841910E0);
+        func_84111868(2, &D_84190428, &D_841910E0);
         if (D_84190411 != 0) {
-            func_8411F694(2, D_84190230, D_84190320);
+            func_8411F694(2, &D_84190230, &D_84190320);
         }
         if (D_84190411 != 0) {
             func_8411F340(D_8419041C, D_84190414);
@@ -60,7 +56,7 @@ void func_8410A6A4(void) {
             func_8411F340(D_84190420, D_84190418);
         }
         if (D_84190411 != 0) {
-            func_8410580C(2, D_84190428, 0);
+            func_8410580C(2, &D_84190428, 0);
         }
     }
 }
@@ -75,28 +71,26 @@ void func_8410A884(void) {
     if (D_84190429 & 0x10) {
         func_8003C6B8(D_8419020C);
     }
-    func_8410580C(5, D_84190428, 4);
+    func_8410580C(5, &D_84190428, 4);
     if (D_841910E1 & 0x10) {
         func_8003C6B8(D_84190210);
     }
     if (D_841910E1 & 0x10) {
-        if (((BattleCameraController *)D_841911E4)->unk_9C != 0) {
-            Ui_DrawGradientQuad(0, ((BattleCameraController *)D_841911E4)->unk_9C - 1, 320, 2, &D_84183870, &D_84183874);
+        if (D_841911E4->unk_9C != 0) {
+            Ui_DrawGradientQuad(0, D_841911E4->unk_9C - 1, 320, 2, &D_84183870, &D_84183874);
         } else {
-            Ui_DrawGradientQuad(((BattleCameraController *)D_841911E4)->unk_9A - 1, 0, 2, 240, &D_84183870, &D_84183874);
+            Ui_DrawGradientQuad(D_841911E4->unk_9A - 1, 0, 2, 240, &D_84183870, &D_84183874);
         }
     }
 }
 
-extern void func_8411DBF4(s32 arg0);
 void func_8410A9B4(void) {
     func_8411DBF4(5);
 }
 
-extern s32 func_8410580C(s32, u8 *, s32);
 s32 func_8410A9D4(s32 arg0, S1_GraphNode *arg1) {
     if (arg0 == 2) {
-        func_8410580C(5, D_84190428, ((s32)arg1->unk_14));
+        func_8410580C(5, &D_84190428, ((s32)arg1->unk_14));
     }
     return 0;
 }
@@ -106,7 +100,6 @@ void func_8410A9D4_tail_void(void) {
 /* mkdraft:func_8410AA18 begin */
 
 s32 BinArchive_Open(s32, s32, s32, s32);
-void GeoCamera_SetPerspective(u8 *, f32, f32, f32);
 void GfxImage_AttachDepthBuffer(u32, s32);
 void GfxImage_Initialize(s32, s32, s32, s32, s32, s32);
 s32 MainPool_AllocState(s32, s32);
@@ -122,16 +115,9 @@ s32 func_80041D84(s32);
 void func_80041E2C(void);
 void func_80041FA0(s32, u16, Func80041FA0State);
 void SceneLoader_WaitModelLoad(s32);
-void func_8410A524(s32, s32, s32);
-void func_8410A5BC(s32, s32, s32);
-s32 func_8410580C(s32, u8 *, s32);
-void func_84111868(s32, u8 *, u8 *);
-void func_8411DBF4(s32);
-void func_8411F694(s32, u8 *, u8 *);
 s32 main_pool_alloc(s32, s32);
 s32 main_pool_get_available(void);
 extern s32 D_841910DC;
-
 
 void func_8410AA18(void *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
@@ -149,16 +135,16 @@ void func_8410AA18(void *arg0, s32 arg1, s32 arg2) {
     D_84190418 = GfxImage_Allocate(0, 2, 0x20, 0x20, 0);
     GfxImage_AttachDepthBuffer(D_84190414, sp30);
     GfxImage_AttachDepthBuffer(D_84190418, sp30);
-    func_80037F40(0, D_84190428, 0, 0x14, 0x140, 0x64);
-    func_80037F40(0, D_841910E0, 0, 0x78, 0x140, 0x64);
-    func_80037F40(0, D_84190428, 0, 0, 0x140, 0xF0);
-    func_80037F40(0, D_84190230, 0x1E, -0x50, 0x20, 0x20);
-    func_80037F40(0, D_84190320, 0x104, -0x50, 0x20, 0x20);
-    GeoCamera_SetPerspective(D_84190428, 45.0f, 20.0f, 6400.0f);
-    GeoCamera_SetPerspective(D_841910E0, 45.0f, 20.0f, 6400.0f);
-    GeoCamera_SetPerspective(D_84190230, 10.0f, 10.0f, 1280.0f);
-    GeoCamera_SetPerspective(D_84190320, 10.0f, 10.0f, 1280.0f);
-    D_841910E0[1] = D_841910E0[1] & 0xFFEF;
+    func_80037F40(0, &D_84190428, 0, 0x14, 0x140, 0x64);
+    func_80037F40(0, &D_841910E0, 0, 0x78, 0x140, 0x64);
+    func_80037F40(0, &D_84190428, 0, 0, 0x140, 0xF0);
+    func_80037F40(0, &D_84190230, 0x1E, -0x50, 0x20, 0x20);
+    func_80037F40(0, &D_84190320, 0x104, -0x50, 0x20, 0x20);
+    GeoCamera_SetPerspective(&D_84190428, 45.0f, 20.0f, 6400.0f);
+    GeoCamera_SetPerspective(&D_841910E0, 45.0f, 20.0f, 6400.0f);
+    GeoCamera_SetPerspective(&D_84190230, 10.0f, 10.0f, 1280.0f);
+    GeoCamera_SetPerspective(&D_84190320, 10.0f, 10.0f, 1280.0f);
+    D_841910E0.unk_00.unk_01 = D_841910E0.unk_00.unk_01 & 0xFFEF;
     ModelRenderer_InitDisplayRoots();
     func_80041E2C();
     sp24 = BinArchive_GetFile(BinArchive_Open(RomTable_GetArchiveAddress(0x10), 0, 1, 1), arg1);
@@ -170,24 +156,24 @@ void func_8410AA18(void *arg0, s32 arg1, s32 arg2) {
     D_84190420 = func_80040E80(sp2C, D_841838D4);
     MainPool_FinalizeAllocation(sp2C);
     func_8411DBF4(0);
-    func_84111868(0, D_84190428, D_841910E0);
-    func_8411F694(0, D_84190230, D_84190320);
-    func_8410580C(0, D_84190428, 0);
+    func_84111868(0, &D_84190428, &D_841910E0);
+    func_8411F694(0, &D_84190230, &D_84190320);
+    func_8410580C(0, &D_84190428, 0);
     D_84191208->unk_5C0 = func_80041C98(5);
     D_8419120C->unk_5C0 = func_80041C98(5);
     D_8419051C = func_80041C98(2);
     D_84190518 = func_80041D84(0xFC);
-    D_84191208->unk_5BC = 0;
-    func_80041FA0(D_84190518, 0xFC, *(Func80041FA0State *)(((u8 *)D_84191208) + 0x5BC));
+    D_84191208->unk_5BC.word = 0;
+    func_80041FA0(D_84190518, 0xFC, D_84191208->unk_5BC);
     SceneLoader_WaitModelLoad(D_84190518);
     D_841910DC = BinArchive_Open(RomTable_GetArchiveAddress(0), 0, 1, 1);
-    D_84193DD0 = (u8 *)arg2;
+    D_84193DD0 = arg2;
     func_8411DBF4(3);
-    func_84111868(3, D_84190428, D_841910E0);
-    func_8411F694(3, D_84190230, D_84190320);
-    func_8410580C(3, D_84190428, 0);
-    *(s16 *)(D_84193FA0 + 0x82) = 0;
-    *(s16 *)(D_84193FA0 + 0x80) = 0;
+    func_84111868(3, &D_84190428, &D_841910E0);
+    func_8411F694(3, &D_84190230, &D_84190320);
+    func_8410580C(3, &D_84190428, 0);
+    D_84193FA0->unk_82 = 0;
+    D_84193FA0->unk_80 = 0;
 }
 /* mkdraft:func_8410AA18 end */
 

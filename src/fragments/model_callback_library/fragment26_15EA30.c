@@ -388,7 +388,6 @@ void func_810020E0(Gfx *gfx, ParticleCombineFields26 *values, s32 mode, u8 selec
                     _SHIFTL(values->alphaB1, 3, 3) | _SHIFTL(values->alphaD1, 0, 3);
 }
 
-extern s32 func_84100054(u8 *, s32);
 s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2) {
     s32 result = 0;
     Func810023ACRangeA *range = *(Func810023ACRangeA **)((u8 *)arg0 + 4);
@@ -396,7 +395,7 @@ s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2
         s16 denominator = range->second;
         s16 selector = range->first;
         if (denominator == 0) {
-            if (arg1 != NULL && func_84100054(arg1, 0x100) != 0) {
+            if (arg1 != NULL && func_84100054((Particle *) arg1, 0x100) != 0) {
                 result = ((Func810023ACInputA *)arg1)->value / selector;
             } else {
                 result = ParticleGfx_GetFrameDivisor(selector);
@@ -452,13 +451,13 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
                         } else {
                             gDPSetPrimColor(gfx++, 0, primary->color->prim->lod, primary->color->prim->r, primary->color->prim->g, primary->color->prim->b, primary->color->prim->a);
                         }
-                    } else if (func_84100054((u8 *)object, 4)) {
-                        if (func_84100054((u8 *)object, 0x10)) {
+                    } else if (func_84100054((Particle *) object, 4)) {
+                        if (func_84100054((Particle *) object, 0x10)) {
                             gDPSetPrimColor(gfx++, 0, primary->color->prim->lod, object->pr, object->pg, object->pb, object->pa);
                         } else {
                             gDPSetPrimColor(gfx++, 0, primary->color->prim->lod, object->pr, object->pg, object->pb, primary->color->prim->a);
                         }
-                    } else if (func_84100054((u8 *)object, 0x10)) {
+                    } else if (func_84100054((Particle *) object, 0x10)) {
                         gDPSetPrimColor(gfx++, 0, primary->color->prim->lod, primary->color->prim->r, primary->color->prim->g, primary->color->prim->b, object->pa);
                     } else {
                         gDPSetPrimColor(gfx++, 0, primary->color->prim->lod, primary->color->prim->r, primary->color->prim->g, primary->color->prim->b, primary->color->prim->a);
@@ -467,13 +466,13 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
                 if (primary->color->env != NULL) {
                     if (object == NULL) {
                         gDPSetEnvColor(gfx++, primary->color->env->r, primary->color->env->g, primary->color->env->b, primary->color->env->a);
-                    } else if (func_84100054((u8 *)object, 8)) {
-                        if (func_84100054((u8 *)object, 0x20)) {
+                    } else if (func_84100054((Particle *) object, 8)) {
+                        if (func_84100054((Particle *) object, 0x20)) {
                             gDPSetEnvColor(gfx++, object->er, object->eg, object->eb, object->ea);
                         } else {
                             gDPSetEnvColor(gfx++, object->er, object->eg, object->eb, primary->color->env->a);
                         }
-                    } else if (func_84100054((u8 *)object, 0x20)) {
+                    } else if (func_84100054((Particle *) object, 0x20)) {
                         gDPSetEnvColor(gfx++, primary->color->env->r, primary->color->env->g, primary->color->env->b, object->ea);
                     } else {
                         gDPSetEnvColor(gfx++, primary->color->env->r, primary->color->env->g, primary->color->env->b, primary->color->env->a);
@@ -519,14 +518,14 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
                         } else {
                             gDPSetPrimColor(gfx++, 0, prim->lod, prim->r, prim->g, prim->b, prim->a);
                         }
-                    } else if (func_84100054((u8 *)object, 4)) {
-                        if (func_84100054((u8 *)object, 0x10)) {
+                    } else if (func_84100054((Particle *) object, 4)) {
+                        if (func_84100054((Particle *) object, 0x10)) {
                             gDPSetPrimColor(gfx++, 0, prim->lod, object->pr, object->pg, object->pb, object->pa);
                         } else {
                             gDPSetPrimColor(gfx++, 0, prim->lod, object->pr, object->pg, object->pb, prim->a);
                         }
-                    } else if (func_84100054((u8 *)object, 0x10)) {
-                        if (func_84100054((u8 *)object, 0x40)) {
+                    } else if (func_84100054((Particle *) object, 0x10)) {
+                        if (func_84100054((Particle *) object, 0x40)) {
                             alpha = (object->pa * prim->a) / 255;
                             gDPSetPrimColor(gfx++, 0, prim->lod, prim->r, prim->g, prim->b, alpha);
                         } else {
@@ -544,14 +543,14 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
                     else if (track->type == 2) { env = (DispatchEnv26 *)func_8100107C(envBuffer, (ParticleSplineColors26 *)track, index); }
                     if (object == NULL) {
                         gDPSetEnvColor(gfx++, env->r, env->g, env->b, env->a);
-                    } else if (func_84100054((u8 *)object, 8)) {
-                        if (func_84100054((u8 *)object, 0x20)) {
+                    } else if (func_84100054((Particle *) object, 8)) {
+                        if (func_84100054((Particle *) object, 0x20)) {
                             gDPSetEnvColor(gfx++, object->er, object->eg, object->eb, object->ea);
                         } else {
                             gDPSetEnvColor(gfx++, object->er, object->eg, object->eb, env->a);
                         }
-                    } else if (func_84100054((u8 *)object, 0x20)) {
-                        if (func_84100054((u8 *)object, 0x40)) {
+                    } else if (func_84100054((Particle *) object, 0x20)) {
+                        if (func_84100054((Particle *) object, 0x40)) {
                             alpha = (object->ea * env->a) / 255;
                             gDPSetEnvColor(gfx++, env->r, env->g, env->b, alpha);
                         } else {
@@ -706,7 +705,6 @@ void func_81003750(u8 *arg0, s32 arg1) {}
 void func_8100375C(u8 *arg0, s32 arg1) {}
 
 extern f32 D_80128C58;
-extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 extern void Model_SetFogBlendColorAlt(s32, s32, s32, s32, u8);
 s32 func_81003768(s32 event, S1_unk_D_86002F58_004_000 *node) {
     if (event == 2) {

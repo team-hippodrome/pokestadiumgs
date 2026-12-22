@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
 
-
 extern void func_8414FC30(u8 *, u8);
 extern void func_84150268(u8 *, u8);
 extern void func_8414D198(u8 *, u8);
@@ -16,18 +15,12 @@ void func_8414EE20(u8 *arg0, u8 arg1) {
 }
 
 /* mkdraft:func_8414EE88 begin */
-void BattlePlan_ApplyPursuitMultiplier(u8 *, u8);
 u8 func_84148C74(u8);
 u8 func_841493F4(void);
-void func_8414C9AC(u8 *, u8);
 void func_8414ED5C(u8 *);
 void func_84150330(u8 *, u8);
-void func_84154820(u8, u8);
-u8 func_84154B24(void);
-void func_841557B0(void);
 
-
-void func_8414EE88(u8 *arg0) {
+void func_8414EE88(unk_D_8419D7C0 *arg0) {
     u8 side;
     u8 other_side;
     u8 count;
@@ -67,8 +60,8 @@ void func_8414EE88(u8 *arg0) {
 }
 /* mkdraft:func_8414EE88 end */
 
-void func_8414EFD0(u8 *arg0) {
-    arg0[1] = 0;
+void func_8414EFD0(unk_D_8419D7C0 *arg0) {
+    arg0->unk_01 = 0;
     func_8414EE88(arg0);
 }
 
@@ -83,8 +76,7 @@ extern void func_8414FC30(u8 *arg0, u8 arg1);
 extern void func_84150330(u8 *plan, u8 side);
 extern void func_84153E28(u8 *arg0, u8 arg1);
 
-
-void func_8414EFF0(u8 *arg0) {
+void func_8414EFF0(unk_D_8419D7C0 *arg0) {
     u8 side;
     u8 other;
     u8 *state;
@@ -97,11 +89,11 @@ void func_8414EFF0(u8 *arg0) {
 
     side = func_84154B24();
     other = (1 - side) & 0xFF;
-    arg0[1] = 0;
+    arg0->unk_01 = 0;
     BattleState_PushSnapshot();
-    if (arg0[0] & 4) {
+    if (arg0->unk_00 & 4) {
         state = func_8414C98C(arg0);
-        if (*(u16 *)(func_84154B64(other) + 0x28) == 0) {
+        if (func_84154B64(other)->hp == 0) {
             m1 = func_841493E8();
             *(u8 *)((u32)state + (u32)other + 2) = m1;
             m2 = func_841493E8();
@@ -130,9 +122,9 @@ void func_8414EFF0(u8 *arg0) {
         other_slot = (u8 *)((u32)(state = func_8414C98C(arg0)) + (u32)other);
     }
     if (sBattleContext->weatherTurns == 1) {
-        ((u8 *)func_84154B0C())[0x198] = 0;
+        func_84154B0C()->unk_198 = 0;
     }
-    if (*(u16 *)(func_84154B64(other) + 0x28) == 0) {
+    if (func_84154B64(other)->hp == 0) {
         m3 = func_841493E8();
         other_slot[2] = m3;
         m4 = func_841493E8();

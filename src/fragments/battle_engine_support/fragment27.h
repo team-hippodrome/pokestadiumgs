@@ -11,7 +11,7 @@ typedef union { u32 bits; f32 value; } Frag27FloatBits;
 void fragment27_main(u32 *arg0, u32 arg1);
 void func_81100030(u32 *arg0, u32 arg1);
 void func_81100044(u32 *arg0, u32 arg1);
-s32 ParticleMath_HasBits(s32 *arg0, s32 arg1);
+s32 ParticleMath_HasBits(u32 *arg0, s32 arg1);
 s32 ParticleMath_LacksBits(u32 *arg0, u32 arg1);
 s32 ParticleMath_RandomRange(s32 arg0);
 s32 ParticleMath_RandomSigned(s32 arg0);

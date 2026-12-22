@@ -7,8 +7,6 @@
 #include "615D0.h"
 #include "C180.h"
 
-
-
 // The 48 name slots at D_8419C0C0 (the table ends at D_8419D7A0); func_8413E490 searches them by tag.
 
 // Returns if a slot already has tag arg0; otherwise claims the first empty slot (tag 0) and copies
@@ -28,7 +26,6 @@ void func_8413E410(u8 arg0) {
     }
 }
 
-
 s32 func_8413E490(u8 arg0) {
     s32 i;
 
@@ -40,9 +37,6 @@ s32 func_8413E490(u8 arg0) {
     return (s32)&D_8418B1C0;
 }
 
-
-extern void func_8413E410(u8);
-extern u8 * sBattleTeams;
 void func_8413E514(void) {
     typedef struct {
         u8 prefix[0x1A];
@@ -55,7 +49,7 @@ void func_8413E514(void) {
     u8 value;
 
     // Keep `do {` on this line: as1 orders the two base-address addiu by source line.
-    p = &sBattleTeams; do {
+    p = (u8 **) sBattleTeams; do {
         for (i = 0; i < (*p)[8]; i++) {
             for (j = 0; j < 4; j++) {
                 value = ((Record *)*p)[i].values[j];
@@ -66,9 +60,8 @@ void func_8413E514(void) {
             }
         }
         p++;
-    } while (p != sBattleActivePartyMons);
+    } while (p != (u8 **) sBattleActivePartyMons);
 }
-
 
 void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a) {
     gDPSetPrimColor(D_800D0510++, 0, 0, r, g, b, a);
@@ -103,8 +96,6 @@ void func_8413E728(u8 arg0) {
 
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C504(s32);
-extern void func_8413E514(void);
-extern u8 *sBattleTeams;
 void func_8413E7A8(u8 arg0) {
     func_8004C4B0(7);
     func_8413E514();
@@ -114,8 +105,8 @@ void func_8413E7A8(u8 arg0) {
     func_8004C4B0(6);
     func_8004C4B0(8);
     func_8004C4B0(0xC);
-    func_8004C4B0(sBattleTeams[0x49B] + 0x4C);
-    func_8004C4B0(((u8 *)D_841951FC[0])[0x49B] + 0x4C);
+    func_8004C4B0(sBattleTeams[0]->unk_49B + 0x4C);
+    func_8004C4B0(sBattleTeams[1]->unk_49B + 0x4C);
     if (arg0 != 0) {
         func_8004C4B0(0x16);
     }
@@ -138,10 +129,8 @@ s32 func_8413E890(f32 arg0) { s32 low = ((s32)arg0) & 0x1F; return ((low << 10) 
 void func_8413E8DC(void) {
 }
 
-extern s32 func_8413E890(f32);
 extern void Gfx_LoadTextureBlock(s32 image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette,
                           s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
-
 
 void func_8413E8E4(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7,
                    s32 arg8, s32 arg9) {
@@ -238,13 +227,13 @@ void func_8413EC88(s16 arg0, s16 arg1, u16 arg2, u16 arg3, void *arg4) {
 extern u8 *ResourceManager_LoadTrainerImage(u8 *, s32, s32);
 
 void func_8413ED28(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
-    u8 *res;
+    BattleSnapshotDialogue *res;
     u8 unk82;
     u8 unk83;
 
     res = BattleSnapshot_GetActiveDialogue();
-    unk82 = res[0x82];
-    unk83 = res[0x83];
+    unk82 = res->faceId;
+    unk83 = res->expression;
     if (unk82 != D_84186180 || unk83 != D_84186184) {
         if (ResourceManager_LoadTrainerImage(D_8419A0B8, unk82, unk83) == 0) {
             return;
@@ -353,7 +342,6 @@ void func_8413F390(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
     }
 }
 
-extern void func_8413F32C(s16 arg0, s16 arg1, u8 arg2);
 void func_8413F498(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
     do {
         arg0 -= 6;
@@ -371,12 +359,10 @@ void func_8413F5A8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 }
 /* mkdraft:func_8413F5A8 end */
 
-extern void func_8413F5A8(s16,s16,u16,u16);
 void func_8413F5F4(s16 arg0, s16 arg1, s32 arg2) {
     func_8413F5A8(arg0, arg1, 0x23, D_84186FE0[arg2]);
 }
 
-extern void func_8413F5A8(s16,s16,u16,u16);
 extern s32 Type_IdToChartIndex(s32);
 void func_8413F640(s16 arg0, s16 arg1, s32 arg2) {
     s32 temp_v0;
@@ -391,7 +377,6 @@ void func_8413F640(s16 arg0, s16 arg1, s32 arg2) {
     }
 }
 
-extern void func_8413F5A8(s16, s16, u16, u16);
 void func_8413F6C0(s16 arg0, s16 arg1, u16 arg3) {
     func_8413F5A8(arg0, arg1, 0x1E, (u16)(s32)arg3);
 }
@@ -477,10 +462,10 @@ void func_8413FB80(s16 arg0, s16 arg1) {
 }
 
 void func_8413FBC4(s16 arg0, s16 arg1, u8 arg2) {
-    void *v0;
+    GfxImage *v0;
 
     v0 = arg2 ? D_84190418 : D_84190414;
-    Gfx_DrawTextureRgba16(arg0, arg1, 0x20, 0x20, *(u8 **)((u8 *)v0 + 8), *(u16 *)((u8 *)v0 + 4), 0);
+    Gfx_DrawTextureRgba16(arg0, arg1, 0x20, 0x20, v0->img_p, v0->width, 0);
 }
 
 void func_8413FC34(void)
@@ -505,26 +490,26 @@ void func_8413FC34(void)
 }
 
 u8 func_8413FD04(u8 arg0, u8 arg1, u8 arg2) {
-    u8 *entry;
+    BattleTeam *entry;
     s32 slot;
     u8 result;
 
     slot = arg2;
-    entry = (&sBattleTeams)[arg0];
-    if (slot >= entry[8]) {
+    entry = sBattleTeams[arg0];
+    if (slot >= entry->pickedCount) {
         return 0xFF;
     }
-    if (entry[2] == 2) {
+    if (entry->trainerType == 2) {
         if (arg1 == 0) {
-            if (slot >= entry[3]) {
+            if (slot >= entry->partnerSplitIndex) {
                 return 0xFF;
             }
             result = arg2;
         } else {
-            if (slot >= entry[8] - entry[3]) {
+            if (slot >= entry->pickedCount - entry->partnerSplitIndex) {
                 return 0xFF;
             }
-            result = entry[3] + slot;
+            result = entry->partnerSplitIndex + slot;
         }
     } else {
         result = arg2;
@@ -562,19 +547,18 @@ void func_8413FDB0(void *arg0) {
         gDPScisFillRectangle(D_800D0510++, s->x, s->y + s->dy, s->x + s->dx, 0xF0);
 }
 
-extern void func_8413EC88(s16, s16, u16, u16, void *);
-void func_84140270(void *arg0) {
+void func_84140270(unk_3ADCA0 *arg0) {
     gSPDisplayList(D_800D0510++, D_841869E0);
     ParticleGfx_SetPrimColor_fragment79(
-        ((unk_3ADCA0 *)arg0)->unk_22,
-        ((unk_3ADCA0 *)arg0)->unk_23,
-        ((unk_3ADCA0 *)arg0)->unk_24,
-        ((unk_3ADCA0 *)arg0)->unk_25);
+        arg0->unk_22,
+        arg0->unk_23,
+        arg0->unk_24,
+        arg0->unk_25);
     func_8413EC88(
-        ((unk_3ADCA0 *)arg0)->unk_0A,
-        ((unk_3ADCA0 *)arg0)->unk_0C,
-        ((unk_3ADCA0 *)arg0)->unk_0E,
-        ((unk_3ADCA0 *)arg0)->unk_10,
+        arg0->unk_0A,
+        arg0->unk_0C,
+        arg0->unk_0E,
+        arg0->unk_10,
         ResourceManager_GetTexture(0x157, 0));
     func_8413FDB0(arg0);
 }
@@ -582,7 +566,7 @@ void func_84140270(void *arg0) {
 // Draws texture (0x157, 1) as two 64-pixel-wide rectangles at the left and right
 // edges of the box at arg0 + 0xA (x, y, width, height); the right one starts at
 // s = 0x800.
-void func_841402FC(void *arg0) {
+void func_841402FC(unk_3ADCA0 *arg0) {
     u8 *asset;
     s32 width;
     s32 height;
@@ -597,13 +581,13 @@ void func_841402FC(void *arg0) {
     format = Texture_GetFormat(asset);
     size = Texture_GetSize(asset);
     gSPDisplayList(D_800D0510++, D_841869E0);
-    ParticleGfx_SetPrimColor_fragment79(((unk_3ADCA0 *)arg0)->unk_22, ((unk_3ADCA0 *)arg0)->unk_23,
-                                        ((unk_3ADCA0 *)arg0)->unk_24, ((unk_3ADCA0 *)arg0)->unk_25);
+    ParticleGfx_SetPrimColor_fragment79(arg0->unk_22, arg0->unk_23,
+                                        arg0->unk_24, arg0->unk_25);
     Gfx_LoadTextureBlock(texture, format, size, width, height, 1, 0, 1, 1, 6, 6, 0, 0);
-    GfxRect_DrawTextured(((unk_3ADCA0 *)arg0)->unk_0A, ((unk_3ADCA0 *)arg0)->unk_0C, 64,
-                         (s16)((unk_3ADCA0 *)arg0)->unk_10, 0, 0, 0x400, 0, 0);
-    GfxRect_DrawTextured((s16)(((unk_3ADCA0 *)arg0)->unk_0A + (s16)((unk_3ADCA0 *)arg0)->unk_0E - 64),
-                         ((unk_3ADCA0 *)arg0)->unk_0C, 64, (s16)((unk_3ADCA0 *)arg0)->unk_10, 0x800, 0, 0x400, 0, 0);
+    GfxRect_DrawTextured(arg0->unk_0A, arg0->unk_0C, 64,
+                         (s16)arg0->unk_10, 0, 0, 0x400, 0, 0);
+    GfxRect_DrawTextured((s16)(arg0->unk_0A + (s16)arg0->unk_0E - 64),
+                         arg0->unk_0C, 64, (s16)arg0->unk_10, 0x800, 0, 0x400, 0, 0);
     func_8413FDB0(arg0);
 }
 
@@ -616,7 +600,7 @@ void func_841402FC(void *arg0) {
 // s = 0, the second rows y + height - 0x40 to y + height with s = 0x800. Box
 // coordinates are 10.2 fixed point, hence the << 2 on each one.
 
-void func_84140474(void *arg0) {
+void func_84140474(unk_3ADCA0 *arg0) {
     u8 *asset;
     s32 width;
     s32 height;
@@ -631,8 +615,8 @@ void func_84140474(void *arg0) {
     format = Texture_GetFormat(asset);
     size = Texture_GetSize(asset);
     gSPDisplayList(D_800D0510++, D_841869E0);
-    ParticleGfx_SetPrimColor_fragment79(((unk_3ADCA0 *)arg0)->unk_22, ((unk_3ADCA0 *)arg0)->unk_23,
-                                        ((unk_3ADCA0 *)arg0)->unk_24, ((unk_3ADCA0 *)arg0)->unk_25);
+    ParticleGfx_SetPrimColor_fragment79(arg0->unk_22, arg0->unk_23,
+                                        arg0->unk_24, arg0->unk_25);
     Gfx_LoadTextureBlock(texture, format, size, width, height, 1, 0, 1, 1, 6, 6, 0, 0);
     gSPTextureRectangleFlip(D_800D0510++, 0, ((unk_func_84140474 *)arg0)->y << 2,
                             (((unk_func_84140474 *)arg0)->width - 1) << 2,
@@ -646,11 +630,11 @@ void func_84140474(void *arg0) {
 }
 /* mkdraft:func_84140474 end */
 
-void func_84140690(void *arg0) {
+void func_84140690(unk_3ADCA0 *arg0) {
     s32 temp_v0;
 
-    if (!((*(u8 *)((u8 *)(arg0) + (8))) & 1) && ((*(u8 *)((u8 *)(arg0) + (0))) == 0x17)) {
-        temp_v0 = (*(s32 *)((u8 *)(arg0) + (4)));
+    if (!(arg0->unk_08 & 1) && (arg0->unk_00 == 0x17)) {
+        temp_v0 = arg0->unk_04;
         switch (temp_v0) {                          /* irregular */
         case 0:
             func_84140270(arg0);
@@ -665,7 +649,7 @@ void func_84140690(void *arg0) {
     }
 }
 
-void func_84140718(void *arg0) {
+void func_84140718(unk_3ADCA0 *arg0) {
     extern Gfx D_84186B20[];
     s32 stage;
     u8 *asset;
@@ -681,62 +665,61 @@ void func_84140718(void *arg0) {
     format = Texture_GetFormat(asset);
     size = Texture_GetSize(asset);
     gSPDisplayList(D_800D0510++,D_841869E0);
-    stage = ((unk_3ADCA0 *)arg0)->unk_09;
+    stage = arg0->unk_09;
     if (stage >= 8) {
         u8 step;
         u8 rows;
-        step = 20 - ((unk_3ADCA0 *)arg0)->unk_09;
-        if (((unk_3ADCA0 *)arg0)->unk_09 < 21) {
+        step = 20 - arg0->unk_09;
+        if (arg0->unk_09 < 21) {
             ParticleGfx_SetPrimColor_fragment79(255,245,195,255);
             rows = step * 2;
-            func_8413E8E4(((unk_3ADCA0 *)arg0)->unk_0A,((unk_3ADCA0 *)arg0)->unk_0C,width,rows,width,rows,texture,format,size,1);
+            func_8413E8E4(arg0->unk_0A,arg0->unk_0C,width,rows,width,rows,texture,format,size,1);
             texture += width * rows;
             gSPDisplayList(D_800D0510++,D_84186B20);
             ParticleGfx_SetPrimColor_fragment79(255,0,0,200);
-            func_8413E8E4(((unk_3ADCA0 *)arg0)->unk_0A,(s16)(((unk_3ADCA0 *)arg0)->unk_0C+rows-1),width,1,width,3,texture,format,size,1);
+            func_8413E8E4(arg0->unk_0A,(s16)(arg0->unk_0C+rows-1),width,1,width,3,texture,format,size,1);
             ParticleGfx_SetPrimColor_fragment79(255,128,128,255);
-            func_8413E8E4(((unk_3ADCA0 *)arg0)->unk_0A,(s16)(((unk_3ADCA0 *)arg0)->unk_0C+rows),width,1,width,1,texture,format,size,1);
+            func_8413E8E4(arg0->unk_0A,(s16)(arg0->unk_0C+rows),width,1,width,1,texture,format,size,1);
         }
     } else {
         ParticleGfx_SetPrimColor_fragment79(255,235,195,255);
-        func_8413EC88(((unk_3ADCA0 *)arg0)->unk_0A,((unk_3ADCA0 *)arg0)->unk_0C,width,height,asset);
-        if (((unk_3ADCA0 *)arg0)->unk_09 < 8 && ((unk_3ADCA0 *)arg0)->unk_09 >= 3) {
+        func_8413EC88(arg0->unk_0A,arg0->unk_0C,width,height,asset);
+        if (arg0->unk_09 < 8 && arg0->unk_09 >= 3) {
             u8 pulse;
             u8 spread;
             u8 dy;
-            pulse = 8 - ((unk_3ADCA0 *)arg0)->unk_09;
+            pulse = 8 - arg0->unk_09;
             gSPDisplayList(D_800D0510++,D_84186B20);
-            ParticleGfx_SetPrimColor_fragment79(255,255,255,(u8)(((unk_3ADCA0 *)arg0)->unk_09 * 51 - 102));
+            ParticleGfx_SetPrimColor_fragment79(255,255,255,(u8)(arg0->unk_09 * 51 - 102));
             spread = (pulse * 2) * pulse;
             dy = pulse * 2;
-            func_8413EC88((s16)(((unk_3ADCA0 *)arg0)->unk_0A-spread),(s16)(((unk_3ADCA0 *)arg0)->unk_0C+dy),(u16)(width+spread*2),(u16)(height-dy*2),asset);
+            func_8413EC88((s16)(arg0->unk_0A-spread),(s16)(arg0->unk_0C+dy),(u16)(width+spread*2),(u16)(height-dy*2),asset);
             gSPDisplayList(D_800D0510++,D_841869E0);
         }
-        if (((unk_3ADCA0 *)arg0)->unk_09 < 6 && ((unk_3ADCA0 *)arg0)->unk_09 > 0) {
+        if (arg0->unk_09 < 6 && arg0->unk_09 > 0) {
             u8 pulse;
             u8 half;
             s16 spread;
-            pulse = 6 - ((unk_3ADCA0 *)arg0)->unk_09;
-            ParticleGfx_SetPrimColor_fragment79(255,235,195,(u8)(((unk_3ADCA0 *)arg0)->unk_09*36));
+            pulse = 6 - arg0->unk_09;
+            ParticleGfx_SetPrimColor_fragment79(255,235,195,(u8)(arg0->unk_09*36));
             spread = (u8)((pulse * 4) * pulse);
             format = spread;
             size = format;
             half = spread / 2;
-            func_8413EC88((s16)(((unk_3ADCA0 *)arg0)->unk_0A-format),(s16)(((unk_3ADCA0 *)arg0)->unk_0C-half),(u16)(width+size*2),(u16)(height+half*2),asset);
+            func_8413EC88((s16)(arg0->unk_0A-format),(s16)(arg0->unk_0C-half),(u16)(width+size*2),(u16)(height+half*2),asset);
         }
-        if (((unk_3ADCA0 *)arg0)->unk_09 == 1) {
-            ((unk_3ADCA0 *)arg0)->unk_09 = 61;
-            ((unk_3ADCA0 *)arg0)->unk_04 = 2;
+        if (arg0->unk_09 == 1) {
+            arg0->unk_09 = 61;
+            arg0->unk_04 = 2;
         }
     }
 }
 
-extern void func_8413F5A8(s16,s16,u16,u16);
-void func_84140B64(void *arg0) {
+void func_84140B64(unk_3ADCA0 *arg0) {
     u8 sp27;
     s32 temp_v0;
 
-    temp_v0 = ((unk_3ADCA0 *)arg0)->unk_09;
+    temp_v0 = arg0->unk_09;
     if (temp_v0 >= 31) {
         sp27 = 0x177 - temp_v0 * 4;
     } else if (temp_v0 >= 16) {
@@ -744,24 +727,23 @@ void func_84140B64(void *arg0) {
     } else {
         sp27 = temp_v0 * 4 + 0xC3;
         if (temp_v0 == 1) {
-            ((unk_3ADCA0 *)arg0)->unk_09 = 0x2E;
+            arg0->unk_09 = 0x2E;
         }
     }
     gSPDisplayList(D_800D0510++, D_841869E0);
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xEB, 0xC3, 0xFF);
-    func_8413F5A8(((unk_3ADCA0 *)arg0)->unk_0A, ((unk_3ADCA0 *)arg0)->unk_0C, 0x131, 0);
+    func_8413F5A8(arg0->unk_0A, arg0->unk_0C, 0x131, 0);
     gSPDisplayList(D_800D0510++, D_84186B60);
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, sp27);
     func_8413E6B8(0xFF, 0xC8, 0, 0xFF);
-    func_8413F5A8(((unk_3ADCA0 *)arg0)->unk_0A, ((unk_3ADCA0 *)arg0)->unk_0C, 0x131, 1);
+    func_8413F5A8(arg0->unk_0A, arg0->unk_0C, 0x131, 1);
 }
 
-extern void func_84140718();
-void func_84140C8C(void *arg0) {
+void func_84140C8C(unk_3ADCA0 *arg0) {
     s32 temp_v0;
 
-    if (!((*(u8 *)((u8 *)(arg0) + (8))) & 1) && ((*(u8 *)((u8 *)(arg0) + (0))) == 0x18)) {
-        temp_v0 = (*(s32 *)((u8 *)(arg0) + (4)));
+    if (!(arg0->unk_08 & 1) && (arg0->unk_00 == 0x18)) {
+        temp_v0 = arg0->unk_04;
         switch (temp_v0) {                          /* irregular */
         case 1:
             func_84140718(arg0);
@@ -773,27 +755,23 @@ void func_84140C8C(void *arg0) {
     }
 }
 
-extern void func_8413FBC4(s16, s16, u8);
-void func_84140CFC(void *arg0) {
+void func_84140CFC(unk_3ADCA0 *arg0) {
     u8 temp_v0;
     u8 temp_a2;
 
-    temp_v0 = ((unk_3ADCA0 *)arg0)->unk_08;
-    temp_a2 = ((unk_3ADCA0 *)arg0)->unk_01;
-    if (!(temp_v0 & 1) && !(temp_v0 & 0x10) && (((unk_3ADCA0 *)arg0)->unk_00 == 2)) {
+    temp_v0 = arg0->unk_08;
+    temp_a2 = arg0->unk_01;
+    if (!(temp_v0 & 1) && !(temp_v0 & 0x10) && (arg0->unk_00 == 2)) {
         func_8413FBC4(
-            (s16)(((unk_3ADCA0 *)arg0)->unk_0A + 2),
-            (s16)(((unk_3ADCA0 *)arg0)->unk_0C + 2),
+            (s16)(arg0->unk_0A + 2),
+            (s16)(arg0->unk_0C + 2),
             temp_a2);
     }
 }
 
 /* mkdraft:func_84140D68 begin */
-extern u8 *sBattleTeams;
-void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 
-
-void func_84140D68(u8 *arg0) {
+void func_84140D68(unk_3ADCA0 *arg0) {
     u8 idx;
     u8 count;
     s32 i;
@@ -803,33 +781,33 @@ void func_84140D68(u8 *arg0) {
     u8 **slot;
     u16 x;
 
-    idx = arg0[1];
-    if (((arg0[8] & 1) == 0) && (arg0[0] == 3)) {
+    idx = arg0->unk_01;
+    if (((arg0->unk_08 & 1) == 0) && (arg0->unk_00 == 3)) {
         if (idx != 0) {
-            slot = &(&sBattleTeams)[idx];
+            slot = &sBattleTeams[idx];
             party = *slot;
             count = party[8];
             dx = (6 - count) * D_84186BFC;
         } else {
-            slot = &(&sBattleTeams)[idx];
+            slot = &sBattleTeams[idx];
             party = *slot;
             count = party[8];
             dx = 0;
         }
-        x = (u16)(((unk_3ADCA0 *)arg0)->unk_0A + dx);
+        x = (u16)(arg0->unk_0A + dx);
         i = 0;
         offset = 0;
         if ((count = party[8]) > 0) {
             do {
                 u8 *record = party + offset;
                 record += 0x18;
-                if (*(u16 *)(record + 0x26) == 0) {
-                    func_8413FB80((s16)x, ((unk_3ADCA0 *)arg0)->unk_0C);
-                } else if (record[0x24] == 0) {
-                    func_8413FB3C((s16)x, ((unk_3ADCA0 *)arg0)->unk_0C);
+                if (((BattleMon *)record)->hp == 0) {
+                    func_8413FB80((s16)x, arg0->unk_0C);
+                } else if (((BattleMon *)record)->statusCondition == 0) {
+                    func_8413FB3C((s16)x, arg0->unk_0C);
                 } else {
                     ParticleGfx_SetPrimColor_fragment79(D_84186F8C[0], D_84186F8C[1], D_84186F8C[2], 0xFF);
-                    func_8413FB3C((s16)x, ((unk_3ADCA0 *)arg0)->unk_0C);
+                    func_8413FB3C((s16)x, arg0->unk_0C);
                     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
                 }
                 party = *slot;
@@ -847,22 +825,21 @@ void func_84140D68(u8 *arg0) {
 }
 /* mkdraft:func_84140D68 end */
 
-extern void func_8413F12C(s16, s16, u16, u16);
-void func_84140F1C(void *arg0) {
+void func_84140F1C(unk_3ADCA0 *arg0) {
     u8 temp_v0;
     u8 temp_v0_2;
 
-    temp_v0 = (*(u8 *)((u8 *)(arg0) + (8)));
-    if (!(temp_v0 & 1) && (temp_v0 & 0x10) && ((temp_v0_2 = (*(u8 *)((u8 *)(arg0) + (0))), (temp_v0_2 == 1)) || (temp_v0_2 == 2))) {
-        ParticleGfx_SetPrimColor_fragment79((*(u8 *)((u8 *)(arg0) + (0x22))), (*(u8 *)((u8 *)(arg0) + (0x23))), (*(u8 *)((u8 *)(arg0) + (0x24))), 0xA8U);
-        func_8413F12C((*(s16 *)((u8 *)(arg0) + (0xA))), (*(s16 *)((u8 *)(arg0) + (0xC))), (*(u16 *)((u8 *)(arg0) + (0xE))), (*(u16 *)((u8 *)(arg0) + (0x10))));
+    temp_v0 = arg0->unk_08;
+    if (!(temp_v0 & 1) && (temp_v0 & 0x10) && ((temp_v0_2 = arg0->unk_00, (temp_v0_2 == 1)) || (temp_v0_2 == 2))) {
+        ParticleGfx_SetPrimColor_fragment79(arg0->unk_22, arg0->unk_23, arg0->unk_24, 0xA8U);
+        func_8413F12C(arg0->unk_0A, arg0->unk_0C, arg0->unk_0E, arg0->unk_10);
     }
 }
 
-void func_84140F98(void *arg0) {
-    u8 flags = ((unk_3ADCA0 *)arg0)->unk_08;
+void func_84140F98(unk_3ADCA0 *arg0) {
+    u8 flags = arg0->unk_08;
     if (!(flags & 1) && !(flags & 0x10)) {
-        switch (((unk_3ADCA0 *)arg0)->unk_00) {
+        switch (arg0->unk_00) {
         case 0:
         case 1:
         case 10:
@@ -878,8 +855,8 @@ void func_84140F98(void *arg0) {
         case 21:
         case 22:
         case 28:
-            ParticleGfx_SetPrimColor_fragment79(((unk_3ADCA0 *)arg0)->unk_22, ((unk_3ADCA0 *)arg0)->unk_23, ((unk_3ADCA0 *)arg0)->unk_24, ((unk_3ADCA0 *)arg0)->unk_25);
-            func_8413F060(((unk_3ADCA0 *)arg0)->unk_0A, ((unk_3ADCA0 *)arg0)->unk_0C, ((unk_3ADCA0 *)arg0)->unk_0E, ((unk_3ADCA0 *)arg0)->unk_10);
+            ParticleGfx_SetPrimColor_fragment79(arg0->unk_22, arg0->unk_23, arg0->unk_24, arg0->unk_25);
+            func_8413F060(arg0->unk_0A, arg0->unk_0C, arg0->unk_0E, arg0->unk_10);
             break;
         case 2:
         case 3:
@@ -900,10 +877,10 @@ void func_84140F98(void *arg0) {
     }
 }
 
-void func_84141020(void *arg0) {
-    u8 *p = (u8 *)arg0;
-    if (!(p[8] & 1)) {
-        switch (p[0]) {
+void func_84141020(unk_3ADCA0 *arg0) {
+    unk_3ADCA0 *p = arg0;
+    if (!(p->unk_08 & 1)) {
+        switch (p->unk_00) {
         case 0:
         case 1:
         case 2:
@@ -920,8 +897,8 @@ void func_84141020(void *arg0) {
         case 21:
         case 22:
         case 28:
-            ParticleGfx_SetPrimColor_fragment79(p[0x22], p[0x23], p[0x24], p[0x25]);
-            BattleUi_DrawTexturedBorder(((unk_3ADCA0 *)p)->unk_0A, ((unk_3ADCA0 *)p)->unk_0C, ((unk_3ADCA0 *)p)->unk_0E, ((unk_3ADCA0 *)p)->unk_10);
+            ParticleGfx_SetPrimColor_fragment79(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
+            BattleUi_DrawTexturedBorder(p->unk_0A, p->unk_0C, p->unk_0E, p->unk_10);
             break;
         case 3:
         case 4:
@@ -943,16 +920,16 @@ void func_84141020(void *arg0) {
 }
 
 void func_841410A0(void *arg0) {
-    u8 *p = arg0;
-    if ((p[8] & 1) == 0) {
-        switch (p[0]) {
+    unk_3ADCA0 *p = arg0;
+    if ((p->unk_08 & 1) == 0) {
+        switch (p->unk_00) {
         case 4:
         case 5:
         case 6:
         case 7:
         case 8:
-            ParticleGfx_SetPrimColor_fragment79(p[0x22], p[0x23], p[0x24], p[0x25]);
-            func_8413F224(((unk_3ADCA0 *)p)->unk_0A, ((unk_3ADCA0 *)p)->unk_0C);
+            ParticleGfx_SetPrimColor_fragment79(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
+            func_8413F224(p->unk_0A, p->unk_0C);
             break;
         }
     }
@@ -964,22 +941,21 @@ void func_841410A0(void *arg0) {
 // (arg0[0x12] + D_84186D00, arg0[0x14] + D_84186CF4). The first coordinate is
 // stepped by 0x43 for each further layer that func_8413FD04 reports present.
 
-
-void func_8414111C(u8 *arg0) {
+void func_8414111C(unk_3ADCA0 *arg0) {
     u8 index;
     u16 offset = 0;
 
-    index = arg0[1];
-    if (!(arg0[8] & 2)) {
-        if (func_8413FD04(index, arg0[2], 0) != 0xFF) {
+    index = arg0->unk_01;
+    if (!(arg0->unk_08 & 2)) {
+        if (func_8413FD04(index, arg0->unk_02[0], 0) != 0xFF) {
             ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
-            func_8413F6C0((s16)(((unk_3ADCA0 *)arg0)->unk_12 + D_84186D00), (s16)(((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4), 3);
-            if (func_8413FD04(index, arg0[2], 1) != 0xFF) {
+            func_8413F6C0((s16)(arg0->unk_12 + D_84186D00), (s16)(arg0->unk_14 + D_84186CF4), 3);
+            if (func_8413FD04(index, arg0->unk_02[0], 1) != 0xFF) {
                 offset += 0x43;
-                func_8413F6C0((s16)(((unk_3ADCA0 *)arg0)->unk_12 + D_84186D00 + offset), (s16)(((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4), 5);
-                if (func_8413FD04(index, arg0[2], 2) != 0xFF) {
+                func_8413F6C0((s16)(arg0->unk_12 + D_84186D00 + offset), (s16)(arg0->unk_14 + D_84186CF4), 5);
+                if (func_8413FD04(index, arg0->unk_02[0], 2) != 0xFF) {
                     offset += 0x43;
-                    func_8413F6C0((s16)(((unk_3ADCA0 *)arg0)->unk_12 + D_84186D00 + offset), (s16)(((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4), 4);
+                    func_8413F6C0((s16)(arg0->unk_12 + D_84186D00 + offset), (s16)(arg0->unk_14 + D_84186CF4), 4);
                 }
             }
         }
@@ -987,73 +963,66 @@ void func_8414111C(u8 *arg0) {
 }
 /* mkdraft:func_8414111C end */
 
-
-extern void ParticleGfx_SetPrimColor_fragment79(u8,u8,u8,u8);
-
-
-void func_84141278(void *arg0) {
+void func_84141278(unk_3ADCA0 *arg0) {
     u8 index;
     u16 offset = 0;
 
-    index = ((u8 *)arg0)[1];
-    if (((u8 *)arg0)[8] & 2) {
+    index = arg0->unk_01;
+    if (arg0->unk_08 & 2) {
         return;
     }
-    if ((&sBattleTeams)[index][8] < 1) {
+    if (sBattleTeams[index]->pickedCount < 1) {
         return;
     }
     ParticleGfx_SetPrimColor_fragment79(D_84186F6C[0], D_84186F6C[1], D_84186F6C[2], 0xFF);
-    func_8413F6C0((s16)(((unk_3ADCA0 *)arg0)->unk_12 + D_84186D00), (s16)(((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4), 1);
-    if ((&sBattleTeams)[index][8] < 2) {
+    func_8413F6C0((s16)(arg0->unk_12 + D_84186D00), (s16)(arg0->unk_14 + D_84186CF4), 1);
+    if (sBattleTeams[index]->pickedCount < 2) {
         return;
     }
     offset += 0x43;
     ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
-    func_8413F6C0((s16)(((unk_3ADCA0 *)arg0)->unk_12 + D_84186D00 + offset), (s16)(((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4), 3);
-    if ((&sBattleTeams)[index][8] < 3) {
+    func_8413F6C0((s16)(arg0->unk_12 + D_84186D00 + offset), (s16)(arg0->unk_14 + D_84186CF4), 3);
+    if (sBattleTeams[index]->pickedCount < 3) {
         return;
     }
     offset += 0x43;
-    func_8413F6C0((s16)(((unk_3ADCA0 *)arg0)->unk_12 + D_84186D00 + offset), (s16)(((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4), 5);
-    if ((&sBattleTeams)[index][8] < 4) {
+    func_8413F6C0((s16)(arg0->unk_12 + D_84186D00 + offset), (s16)(arg0->unk_14 + D_84186CF4), 5);
+    if (sBattleTeams[index]->pickedCount < 4) {
         return;
     }
     offset = 0;
     ParticleGfx_SetPrimColor_fragment79(D_84186F68[0], D_84186F68[1], D_84186F68[2], 0xFF);
-    func_8413F6C0((s16)(((unk_3ADCA0 *)arg0)->unk_12 + D_84186D00), (s16)(((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4 + 0x2E), 0);
-    if ((&sBattleTeams)[index][8] < 5) {
+    func_8413F6C0((s16)(arg0->unk_12 + D_84186D00), (s16)(arg0->unk_14 + D_84186CF4 + 0x2E), 0);
+    if (sBattleTeams[index]->pickedCount < 5) {
         return;
     }
     offset += 0x43;
     ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
-    func_8413F6C0((s16)(((unk_3ADCA0 *)arg0)->unk_12 + D_84186D00 + offset), (s16)(((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4 + 0x2E), 2);
-    if ((&sBattleTeams)[index][8] < 6) {
+    func_8413F6C0((s16)(arg0->unk_12 + D_84186D00 + offset), (s16)(arg0->unk_14 + D_84186CF4 + 0x2E), 2);
+    if (sBattleTeams[index]->pickedCount < 6) {
         return;
     }
     offset += 0x43;
-    func_8413F6C0((s16)(((unk_3ADCA0 *)arg0)->unk_12 + D_84186D00 + offset), (s16)(((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4 + 0x2E), 4);
+    func_8413F6C0((s16)(arg0->unk_12 + D_84186D00 + offset), (s16)(arg0->unk_14 + D_84186CF4 + 0x2E), 4);
 }
 
 /* mkdraft:func_84141538 begin */
-extern u8 *sBattleTeams;
-extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 
-
-void func_84141538(u8 *arg0) {
+void func_84141538(unk_3ADCA0 *arg0) {
     u32 sprite;
     u8 alpha;
     u8 min_count;
     u8 color;
     u8 slot;
-    u8 *state;
+    BattleTeam *state;
 
     alpha = 0xFF;
     min_count = 4;
-    slot = arg0[1];
-    if (!(arg0[8] & 2)) {
-        state = (&sBattleTeams)[slot];
-        if ((state[2] == 1) && (state[8] >= min_count)) {
-            switch (*(u32 *)(arg0 + 4)) {
+    slot = arg0->unk_01;
+    if (!(arg0->unk_08 & 2)) {
+        state = sBattleTeams[slot];
+        if ((state->trainerType == 1) && (state->pickedCount >= min_count)) {
+            switch (arg0->unk_04) {
             case 0:
                 ParticleGfx_SetPrimColor_fragment79(D_84186F6C[0], D_84186F6C[1], D_84186F6C[2], alpha);
                 color = 1;
@@ -1080,10 +1049,10 @@ void func_84141538(u8 *arg0) {
                 break;
             }
         } else {
-            if (arg0[2] == 0) {
-                sprite = *(u32 *)(arg0 + 4);
+            if (arg0->unk_02[0] == 0) {
+                sprite = arg0->unk_04;
             } else {
-                sprite = *(u32 *)(arg0 + 4) - state[3];
+                sprite = arg0->unk_04 - state->partnerSplitIndex;
             }
             ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], alpha);
             switch (sprite) {
@@ -1098,64 +1067,62 @@ void func_84141538(u8 *arg0) {
                 break;
             }
         }
-        func_8413F6C0((s16) (((unk_3ADCA0 *)arg0)->unk_0A + D_84186D4C), (s16) (((unk_3ADCA0 *)arg0)->unk_0C + D_84186D50), color);
+        func_8413F6C0((s16) (arg0->unk_0A + D_84186D4C), (s16) (arg0->unk_0C + D_84186D50), color);
     }
 }
 /* mkdraft:func_84141538 end */
 
 extern s16 D_84186CC4;
-extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
-
 
 void func_84141768(void *arg0) {
-    u8 *p = arg0;
-    u32 flags = p[8];
+    unk_3ADCA0 *p = arg0;
+    u32 flags = p->unk_08;
     if (flags & 1) {
         return;
     }
-    switch (p[0]) {
+    switch (p->unk_00) {
     case 4:
-        ParticleGfx_SetPrimColor_fragment79(p[0x22], p[0x23], p[0x24], p[0x25]);
-        func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + D_84186C10), (s16)(((unk_3ADCA0 *)p)->unk_0C + D_84186C14), 0);
+        ParticleGfx_SetPrimColor_fragment79(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
+        func_8413F6C0((s16)(p->unk_0A + D_84186C10), (s16)(p->unk_0C + D_84186C14), 0);
         return;
     case 5:
-        ParticleGfx_SetPrimColor_fragment79(p[0x22], p[0x23], p[0x24], p[0x25]);
-        func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + D_84186C10), (s16)(((unk_3ADCA0 *)p)->unk_0C + D_84186C14), 1);
+        ParticleGfx_SetPrimColor_fragment79(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
+        func_8413F6C0((s16)(p->unk_0A + D_84186C10), (s16)(p->unk_0C + D_84186C14), 1);
         return;
     case 6:
-        ParticleGfx_SetPrimColor_fragment79(p[0x22], p[0x23], p[0x24], p[0x25]);
-        func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + D_84186C10), (s16)(((unk_3ADCA0 *)p)->unk_0C + D_84186C14), 8);
+        ParticleGfx_SetPrimColor_fragment79(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
+        func_8413F6C0((s16)(p->unk_0A + D_84186C10), (s16)(p->unk_0C + D_84186C14), 8);
         return;
     case 7:
-        ParticleGfx_SetPrimColor_fragment79(p[0x22], p[0x23], p[0x24], p[0x25]);
-        func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + D_84186C18), (s16)(((unk_3ADCA0 *)p)->unk_0C + D_84186C1C), 6);
+        ParticleGfx_SetPrimColor_fragment79(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
+        func_8413F6C0((s16)(p->unk_0A + D_84186C18), (s16)(p->unk_0C + D_84186C1C), 6);
         return;
     case 8:
-        ParticleGfx_SetPrimColor_fragment79(p[0x22], p[0x23], p[0x24], p[0x25]);
-        func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + D_84186C18), (s16)(((unk_3ADCA0 *)p)->unk_0C + D_84186C1C), 7);
+        ParticleGfx_SetPrimColor_fragment79(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
+        func_8413F6C0((s16)(p->unk_0A + D_84186C18), (s16)(p->unk_0C + D_84186C1C), 7);
         return;
     case 9:
         ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
-        func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + *(s16 *)&D_84186C54), (s16)(((unk_3ADCA0 *)p)->unk_0C + *(s16 *)&D_84186C5C), 5);
-        func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + *(s16 *)&D_84186C56), (s16)(((unk_3ADCA0 *)p)->unk_0C + *(s16 *)&D_84186C5E), 4);
-        func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + *(s16 *)&D_84186C58), (s16)(((unk_3ADCA0 *)p)->unk_0C + *(s16 *)&D_84186C60), 2);
-        func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + *(s16 *)&D_84186C5A), (s16)(((unk_3ADCA0 *)p)->unk_0C + *(s16 *)&D_84186C62), 3);
+        func_8413F6C0((s16)(p->unk_0A + *(s16 *)&D_84186C54), (s16)(p->unk_0C + *(s16 *)&D_84186C5C), 5);
+        func_8413F6C0((s16)(p->unk_0A + *(s16 *)&D_84186C56), (s16)(p->unk_0C + *(s16 *)&D_84186C5E), 4);
+        func_8413F6C0((s16)(p->unk_0A + *(s16 *)&D_84186C58), (s16)(p->unk_0C + *(s16 *)&D_84186C60), 2);
+        func_8413F6C0((s16)(p->unk_0A + *(s16 *)&D_84186C5A), (s16)(p->unk_0C + *(s16 *)&D_84186C62), 3);
         return;
     case 10:
         if (!(flags & 2)) {
             ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
-            switch (((unk_3ADCA0 *)p)->unk_04) {
+            switch (p->unk_04) {
             case 0:
-                func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + D_84186CC8), (s16)(((unk_3ADCA0 *)p)->unk_0C + D_84186CC4), 5);
+                func_8413F6C0((s16)(p->unk_0A + D_84186CC8), (s16)(p->unk_0C + D_84186CC4), 5);
                 return;
             case 1:
-                func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + D_84186CC8), (s16)(((unk_3ADCA0 *)p)->unk_0C + D_84186CC4), 4);
+                func_8413F6C0((s16)(p->unk_0A + D_84186CC8), (s16)(p->unk_0C + D_84186CC4), 4);
                 return;
             case 2:
-                func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + D_84186CC8), (s16)(((unk_3ADCA0 *)p)->unk_0C + D_84186CC4), 2);
+                func_8413F6C0((s16)(p->unk_0A + D_84186CC8), (s16)(p->unk_0C + D_84186CC4), 2);
                 return;
             case 3:
-                func_8413F6C0((s16)(((unk_3ADCA0 *)p)->unk_0A + D_84186CC8), (s16)(((unk_3ADCA0 *)p)->unk_0C + D_84186CC4), 3);
+                func_8413F6C0((s16)(p->unk_0A + D_84186CC8), (s16)(p->unk_0C + D_84186CC4), 3);
                 return;
             }
         }
@@ -1173,9 +1140,8 @@ void func_84141768(void *arg0) {
 }
 
 extern s32 Move_GetType(u8);
-extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 extern s32 Type_IdToChartIndex(s32);
-void func_84141BE0(u8 *arg0)
+void func_84141BE0(unk_3ADCA0 *arg0)
 {
   s32 color;
   s32 i;
@@ -1183,14 +1149,14 @@ void func_84141BE0(u8 *arg0)
   int move;
   u8 *rgb;
   color = 0;
-  index = arg0[1];
-  if (!(arg0[8] & 1))
+  index = arg0->unk_01;
+  if (!(arg0->unk_08 & 1))
   {
-    if (arg0[0] == 9)
+    if (arg0->unk_00 == 9)
     {
       for (i = 0; i < 4; i++)
       {
-        move = sBattleActiveMons[index][i + 5];
+        move = sBattleActiveMons[index]->moves[i];
         if ((move != 0) && (color != 0x12))
         {
           color = Type_IdToChartIndex((u8) Move_GetType((u8) move));
@@ -1200,27 +1166,24 @@ void func_84141BE0(u8 *arg0)
           color = 0x12;
         }
         rgb = &D_84186F98[color * 3];
-        ParticleGfx_SetPrimColor_fragment79(rgb[0], rgb[1], rgb[2], arg0[0x25]);
-        func_8413F2A8((*((s16 *) (arg0 + 0xA))) + (*((s16 *) ((arg0 + (i * 4)) + 0x12))), (*((s16 *) (arg0 + 0xC))) + (*((s16 *) ((arg0 + (i * 4)) + 0x14))));
+        ParticleGfx_SetPrimColor_fragment79(rgb[0], rgb[1], rgb[2], arg0->unk_25);
+        func_8413F2A8((arg0->unk_0A) + (&arg0->unk_12)[i * 2], (arg0->unk_0C) + (&arg0->unk_14)[i * 2]);
       }
     }
   }
 }
 
 /* mkdraft:func_84141D1C begin */
-extern u8 *sBattleTeams;
 extern s16 D_84186D84;
-extern void func_8413F640(s16, s16, s32);
 extern s32 Move_GetType(u8);
 
-// Layout of the Candidate84141D1CParty/Candidate84141D1CPokemon typedefs declared later in
+// Layout of the BattleTeam/BattleMon typedefs declared later in
 // this file for BattlePanel_DrawPartyLevelHpColumns; that block is not in scope
 // here.
 
-
-void func_84141D1C(u8 *state)
+void func_84141D1C(unk_3ADCA0 *state)
 {
-    Candidate84141D1CPokemon *pokemon;
+    BattleMon *pokemon;
     u8 move;
     u8 type[2];
     s32 i;
@@ -1228,74 +1191,72 @@ void func_84141D1C(u8 *state)
     u8 side;
 
     row_offset = 0;
-    side = state[1];
-    pokemon = &((Candidate84141D1CParty *)((u8 **)&sBattleTeams)[side])->mons[((unk_3ADCA0 *)state)->unk_04];
-    if (((unk_3ADCA0 *)state)->unk_04 == ((Candidate84141D1CParty *)((u8 **)&sBattleTeams)[side])->active_slot)
+    side = state->unk_01;
+    pokemon = &((BattleTeam *)sBattleTeams[side])->party[state->unk_04];
+    if (state->unk_04 == sBattleTeams[side]->activePartyIndex)
     {
-        type[0] = sBattleActiveMons[side][1];
-        type[1] = sBattleActiveMons[side][2];
+        type[0] = sBattleActiveMons[side]->type1;
+        type[1] = sBattleActiveMons[side]->type2;
     }
     else
     {
-        type[0] = Pokemon_GetType1(pokemon->unk_00[0]);
-        type[1] = Pokemon_GetType2(pokemon->unk_00[0]);
+        type[0] = Pokemon_GetType1(pokemon->species);
+        type[1] = Pokemon_GetType2(pokemon->species);
     }
-    func_8413F640(((unk_3ADCA0 *)state)->unk_0A + D_84186D78[0], ((unk_3ADCA0 *)state)->unk_0C + D_84186D7C, type[0]);
+    func_8413F640(state->unk_0A + D_84186D78[0], state->unk_0C + D_84186D7C, type[0]);
     if (type[0] != type[1])
     {
-        func_8413F640(((unk_3ADCA0 *)state)->unk_0A + D_84186D78[1], ((unk_3ADCA0 *)state)->unk_0C + D_84186D7C, type[1]);
+        func_8413F640(state->unk_0A + D_84186D78[1], state->unk_0C + D_84186D7C, type[1]);
     }
     for (i = 0; i != 4; i++)
     {
-        if (((unk_3ADCA0 *)state)->unk_04 == ((Candidate84141D1CParty *)((u8 **)&sBattleTeams)[side])->active_slot)
+        if (state->unk_04 == sBattleTeams[side]->activePartyIndex)
         {
-            move = sBattleActiveMons[side][i + 5];
+            move = sBattleActiveMons[side]->moves[i];
         }
         else
         {
             move = pokemon->moves[i];
         }
         if (move == 0) break;
-        func_8413F640(((unk_3ADCA0 *)state)->unk_0A + D_84186D80, ((unk_3ADCA0 *)state)->unk_0C + D_84186D84 + row_offset, Move_GetType(move));
+        func_8413F640(state->unk_0A + D_84186D80, state->unk_0C + D_84186D84 + row_offset, Move_GetType(move));
         row_offset = row_offset + 23;
     }
 }
 /* mkdraft:func_84141D1C end */
 
 /* mkdraft:func_84141F20 begin */
-extern void func_84141D1C(u8 *);
 extern s32 Move_GetType(u8);
 
-
-void func_84141F20(u8 *arg0)
+void func_84141F20(unk_3ADCA0 *arg0)
 {
     u8 index;
     s32 i;
     s32 move;
 
-    index = arg0[1];
-    if ((arg0[8] & 1) == 0 && (arg0[8] & 2) == 0)
+    index = arg0->unk_01;
+    if ((arg0->unk_08 & 1) == 0 && (arg0->unk_08 & 2) == 0)
     {
-        switch (arg0[0])
+        switch (arg0->unk_00)
         {
             case 9:
                 for (i = 0; i < 4; i++)
                 {
-                    if (sBattleActiveMons[index][i + 5] == 0)
+                    if (sBattleActiveMons[index]->moves[i] == 0)
                     {
                         break;
                     }
-                    move = sBattleActiveMons[index][i + 5];
-                    func_8413F640(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C44[i],
-                                  ((unk_3ADCA0 *)arg0)->unk_0C + D_84186C4C[i],
+                    move = sBattleActiveMons[index]->moves[i];
+                    func_8413F640(arg0->unk_0A + D_84186C44[i],
+                                  arg0->unk_0C + D_84186C4C[i],
                                   Move_GetType(move));
                 }
                 break;
 
             case 10:
-                move = (((unk_3ADCA0 *)arg0)->unk_04 + sBattleActiveMons[index])[5];
-                func_8413F640(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C9C,
-                              ((unk_3ADCA0 *)arg0)->unk_0C + D_84186CA0,
+                move = sBattleActiveMons[index]->moves[arg0->unk_04];
+                func_8413F640(arg0->unk_0A + D_84186C9C,
+                              arg0->unk_0C + D_84186CA0,
                               Move_GetType(move));
                 break;
 
@@ -1308,81 +1269,79 @@ void func_84141F20(u8 *arg0)
 /* mkdraft:func_84141F20 end */
 
 extern s16 D_84186D54;
-void func_841420A4(void *arg0) {
+void func_841420A4(unk_3ADCA0 *arg0) {
     u8 temp_v0;
     u8 temp_v0_2;
 
-    temp_v0 = (*(u8 *)((u8 *)(arg0) + (8)));
+    temp_v0 = arg0->unk_08;
     if (!(temp_v0 & 1) && !(temp_v0 & 2) && !(temp_v0 & 0x10)) {
-        temp_v0_2 = (*(u8 *)((u8 *)(arg0) + (0)));
+        temp_v0_2 = arg0->unk_00;
         switch (temp_v0_2) {                        /* irregular */
         case 1:
-            func_8413FA60((s16) ((*(s16 *)((u8 *)(arg0) + (0xA))) + D_84186BCC), (s16) ((*(s16 *)((u8 *)(arg0) + (0xC))) + D_84186BD0));
+            func_8413FA60((s16) (arg0->unk_0A + D_84186BCC), (s16) (arg0->unk_0C + D_84186BD0));
             return;
         case 13:
-            func_8413FA60((s16) ((*(s16 *)((u8 *)(arg0) + (0xA))) + D_84186D54), (s16) ((*(s16 *)((u8 *)(arg0) + (0xC))) + D_84186D58));
+            func_8413FA60((s16) (arg0->unk_0A + D_84186D54), (s16) (arg0->unk_0C + D_84186D58));
             break;
         }
     }
 }
 
-extern void func_8413F858(s16, s16, u16, u16);
-extern u8 func_8413FD04(u8, u8, u8);
-void func_8414216C(u8 *arg0) {
+void func_8414216C(unk_3ADCA0 *arg0) {
     u8 side;
     u16 xoff = 0;
     u16 s0;
     u16 a0;
     s32 yoff = 0;
     s32 i;
-    Sub58 *m;
+    BattleMon *m;
 
-    if ((arg0[8] & 1) || (arg0[8] & 2) || (arg0[8] & 0x10)) {
+    if ((arg0->unk_08 & 1) || (arg0->unk_08 & 2) || (arg0->unk_08 & 0x10)) {
         return;
     }
-    side = arg0[1];
-    switch (arg0[0]) {
+    side = arg0->unk_01;
+    switch (arg0->unk_00) {
     case 1:
-        if (*(u16 *)((sSideDisplayStates + side * 0x18) + 8) > 0) {
-            a0 = (*(f32 *)((sSideDisplayStates + side * 0x18) + 4) > 1.0) ? (s32)(u16)*(f32 *)((sSideDisplayStates + side * 0x18) + 4) : (*(f32 *)((sSideDisplayStates + side * 0x18) + 4) > 0.0) ? 1 : 0;
-            s0 = (u16)((*(f32 *)((sSideDisplayStates + side * 0x18) + 4) * D_84186BF0) / *(u16 *)((sSideDisplayStates + side * 0x18) + 8));
-            if (s0 == 0 && *(f32 *)((sSideDisplayStates + side * 0x18) + 4) != 0.0) {
+        if (sSideDisplayStates[side].maxHp > 0) {
+            a0 = (sSideDisplayStates[side].displayedHp > 1.0) ? (s32)(u16)sSideDisplayStates[side].displayedHp : (sSideDisplayStates[side].displayedHp > 0.0) ? 1 : 0;
+            s0 = (u16)((sSideDisplayStates[side].displayedHp * D_84186BF0) / sSideDisplayStates[side].maxHp);
+            if (s0 == 0 && sSideDisplayStates[side].displayedHp != 0.0) {
                 s0++;
             }
-            func_8413F988(a0, *(u16 *)((sSideDisplayStates + side * 0x18) + 8));
-            func_8413F858(((unk_3ADCA0 *)arg0)->unk_0A + D_84186BD4, ((unk_3ADCA0 *)arg0)->unk_0C + D_84186BD0, D_84186BF0, s0);
+            func_8413F988(a0, sSideDisplayStates[side].maxHp);
+            func_8413F858(arg0->unk_0A + D_84186BD4, arg0->unk_0C + D_84186BD0, D_84186BF0, s0);
         }
         break;
     case 0xB:
-        yoff = 0x58;
+        yoff = sizeof(BattleMon);
 
         for (i = 0; i < 3; i++) {
-            a0 = func_8413FD04(side, arg0[2], i);
+            a0 = func_8413FD04(side, arg0->unk_02[0], i);
             if (a0 == 0xFF) {
                 return;
             }
-            m = (Sub58 *)(((u8 **)&sBattleTeams)[side] + (u32)a0 * yoff + 0x18);
-            if (m->hp > 0) {
-                s0 = (m->cur * D_84186BF0) / m->hp;
-                if (s0 == 0 && m->cur != 0) {
+            m = (BattleMon *)((u8 *) sBattleTeams[side] + (u32)a0 * yoff + 0x18);
+            if (m->maxHp > 0) {
+                s0 = (m->hp * D_84186BF0) / m->maxHp;
+                if (s0 == 0 && m->hp != 0) {
                     s0++;
                 }
-                func_8413F988(m->cur, m->hp);
-                func_8413F858(((unk_3ADCA0 *)arg0)->unk_12 + D_84186CF0 + xoff, ((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4, D_84186BF0, s0);
+                func_8413F988(m->hp, m->maxHp);
+                func_8413F858(arg0->unk_12 + D_84186CF0 + xoff, arg0->unk_14 + D_84186CF4, D_84186BF0, s0);
             }
             xoff += 0x43;
         }
         break;
     case 0xC:
-        for (i = 0; i < ((u8 **)&sBattleTeams)[side][8]; i++) {
-            m = (Sub58 *)((u8 *)(((Mon58 **)&sBattleTeams)[side] + i) + 0x18);
-            if (m->hp > 0) {
-                s0 = (m->cur * D_84186BF0) / m->hp;
-                if (s0 == 0 && m->cur != 0) {
+        for (i = 0; i < sBattleTeams[side]->pickedCount; i++) {
+            m = &sBattleTeams[side]->party[i];
+            if (m->maxHp > 0) {
+                s0 = (m->hp * D_84186BF0) / m->maxHp;
+                if (s0 == 0 && m->hp != 0) {
                     s0++;
                 }
-                func_8413F988(m->cur, m->hp);
-                func_8413F858(((unk_3ADCA0 *)arg0)->unk_12 + D_84186CF0 + xoff, ((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4 + (yoff << 0), D_84186BF0, s0);
+                func_8413F988(m->hp, m->maxHp);
+                func_8413F858(arg0->unk_12 + D_84186CF0 + xoff, arg0->unk_14 + D_84186CF4 + (yoff << 0), D_84186BF0, s0);
             }
             xoff += 0x43;
             if (i == 2) {
@@ -1392,31 +1351,27 @@ void func_8414216C(u8 *arg0) {
         }
         break;
     case 0xD:
-        yoff = 0x58;
+        yoff = sizeof(BattleMon);
 
-        m = (Sub58 *)(((unk_3ADCA0 *)arg0)->unk_04 * yoff + ((u8 **)&sBattleTeams)[side] + 0x18);
-        if (m->hp > 0) {
-            s0 = (m->cur * D_84186BF0) / m->hp;
-            if (s0 == 0 && m->cur != 0) {
+        m = &sBattleTeams[side]->party[arg0->unk_04];
+        if (m->maxHp > 0) {
+            s0 = (m->hp * D_84186BF0) / m->maxHp;
+            if (s0 == 0 && m->hp != 0) {
                 s0++;
             }
-            func_8413F988(m->cur, m->hp);
-            func_8413F858(((unk_3ADCA0 *)arg0)->unk_0A + D_84186D5C, ((unk_3ADCA0 *)arg0)->unk_0C + D_84186D58, D_84186BF0, s0);
+            func_8413F988(m->hp, m->maxHp);
+            func_8413F858(arg0->unk_0A + D_84186D5C, arg0->unk_0C + D_84186D58, D_84186BF0, s0);
         }
         break;
     }
 }
 
-
 /* mkdraft:func_841427DC begin */
 // The two-entry party pointer table. The fragment-wide declaration above types
 // the symbol as one pointer, so the table entries are read through a cast.
-extern u8 *sBattleTeams;
 extern s16 D_84186CFC;
 extern s16 D_84186D64;
 extern s32 func_80064650(u16, u8);
-extern u8 func_8413FD04(u8, u8, u8);
-extern void func_8413F5F4(s16, s16, s32);
 
 // One 24-byte battle-snapshot display record per side. name (0x0) and value
 // (0x4) agree with struct BattleSnapshotDisplayState in the fragment 79
@@ -1424,20 +1379,19 @@ extern void func_8413F5F4(s16, s16, s32);
 // passes the status byte at 0xB to func_80064650.
 //@{src/fragments/79/fragment79_3A4030.c}
 
-// Party member (0x58 bytes), reached from offset 0x18 of the party record.
+// BattleTeam member (0x58 bytes), reached from offset 0x18 of the party record.
 // status (0x24) and hp (0x26) are the two arguments func_80064650 turns into
-// an icon; the hp/status offsets match Candidate84141D1CPokemon further down this file.
+// an icon; the hp/status offsets match BattleMon further down this file.
 
-// Party record: member count at 0x8, members from 0x18, as in the
-// Candidate84141D1CParty view declared further down this file.
+// BattleTeam record: member count at 0x8, members from 0x18, as in the
+// BattleTeam view declared further down this file.
 
 // Draw the battle-snapshot readouts for one side: the stat change (case 1), the
 // three resolved party-list slots (case 11), the party grid (case 12) and a
 // single changed party member (case 13). state[8] gates all four cases; state[0]
 // selects the case and state[1] the side.
 
-
-void func_841427DC(u8 *state) {
+void func_841427DC(unk_3ADCA0 *state) {
     // Declaration order matters for the match: IDO assigns stack slots by live
     // range, so reordering these declarations changes where the case-12 index
     // spills (0x44 in the retail frame, 0x40 for most other orders).
@@ -1446,38 +1400,38 @@ void func_841427DC(u8 *state) {
     u16 row_offset;
     u8 value;
     s32 i;
-    PartyMon *pokemon;
+    BattleMon *pokemon;
 
     column_offset = 0;
     row_offset = 0;
-    if (!(state[8] & 1) && !(state[8] & 2) && !(state[8] & 0x10)) {
-        side = state[1];
-        switch (state[0]) {
+    if (!(state->unk_08 & 1) && !(state->unk_08 & 2) && !(state->unk_08 & 0x10)) {
+        side = state->unk_01;
+        switch (state->unk_00) {
         case 1:
-            func_8413F5F4(((unk_3ADCA0 *)state)->unk_0A + D_84186BD8,
-                          ((unk_3ADCA0 *)state)->unk_0C + D_84186BDC,
-                          func_80064650((u16)((BattleSnapshotDisplay *)sSideDisplayStates)[side].value,
-                                        ((BattleSnapshotDisplay *)sSideDisplayStates)[side].status));
+            func_8413F5F4(state->unk_0A + D_84186BD8,
+                          state->unk_0C + D_84186BDC,
+                          func_80064650((u16)sSideDisplayStates[side].displayedHp,
+                                        sSideDisplayStates[side].status));
             break;
         case 11:
             // At most three slots are listed; 0xFF ends the list early.
             for (i = 0; i != 3; i++) {
-                value = func_8413FD04(side, state[2], i);
+                value = func_8413FD04(side, state->unk_02[0], i);
                 if (value == 0xFF) break;
-                pokemon = &((Party *)((u8 **)&sBattleTeams)[side])->mons[(s32)value];
-                func_8413F5F4(((unk_3ADCA0 *)state)->unk_12 + D_84186CF8 + column_offset,
-                              ((unk_3ADCA0 *)state)->unk_14 + D_84186CFC,
-                              func_80064650(pokemon->hp, pokemon->status));
+                pokemon = &((BattleTeam *)sBattleTeams[side])->party[(s32)value];
+                func_8413F5F4(state->unk_12 + D_84186CF8 + column_offset,
+                              state->unk_14 + D_84186CFC,
+                              func_80064650(pokemon->hp, pokemon->statusCondition));
                 column_offset += 67;
             }
             break;
         case 12:
             // Three slots per row; the fourth member wraps to the next row.
-            for (i = 0; i < ((Party *)((u8 **)&sBattleTeams)[side])->count; i++) {
-                pokemon = &((Party *)((u8 **)&sBattleTeams)[side])->mons[i];
-                func_8413F5F4(((unk_3ADCA0 *)state)->unk_12 + D_84186CF8 + column_offset,
-                              ((unk_3ADCA0 *)state)->unk_14 + D_84186CFC + row_offset,
-                              func_80064650(pokemon->hp, pokemon->status));
+            for (i = 0; i < sBattleTeams[side]->pickedCount; i++) {
+                pokemon = &((BattleTeam *)sBattleTeams[side])->party[i];
+                func_8413F5F4(state->unk_12 + D_84186CF8 + column_offset,
+                              state->unk_14 + D_84186CFC + row_offset,
+                              func_80064650(pokemon->hp, pokemon->statusCondition));
                 column_offset += 67;
                 if (i == 2) {
                     column_offset = 0;
@@ -1486,10 +1440,10 @@ void func_841427DC(u8 *state) {
             }
             break;
         case 13:
-            pokemon = &((Party *)((u8 **)&sBattleTeams)[side])->mons[((unk_3ADCA0 *)state)->unk_04];
-            func_8413F5F4(((unk_3ADCA0 *)state)->unk_0A + D_84186D60,
-                          ((unk_3ADCA0 *)state)->unk_0C + D_84186D64,
-                          func_80064650(pokemon->hp, pokemon->status));
+            pokemon = &((BattleTeam *)sBattleTeams[side])->party[state->unk_04];
+            func_8413F5F4(state->unk_0A + D_84186D60,
+                          state->unk_0C + D_84186D64,
+                          func_80064650(pokemon->hp, pokemon->statusCondition));
             break;
         default:
             break;
@@ -1500,8 +1454,6 @@ void func_841427DC(u8 *state) {
 
 extern s16 D_84186CC0, D_84186CC4;
 extern s16 D_84186EB4, D_84186EB8, D_84186EBC, D_84186EC0;
-extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
-extern void func_8413F5A8(s16,s16,u16,u16);
 void func_84142B78(void *arg0)
 {
     Candidate84142B78Record *p = arg0;
@@ -1532,52 +1484,45 @@ void func_84142B78(void *arg0)
     }
 }
 
-void func_84142DCC(void *arg0) {
-    u8 *base = (u8 *)arg0;
-    u8 index = base[7];
-    u8 *entry = base;
+void func_84142DCC(unk_3ADCA0 *arg0) {
+    u8 index = (u8)arg0->unk_04;
+    u8 *entry = (u8 *)arg0;
     entry += index << 2;
-    if ((base[8] & 1) == 0 && (base[8] & 2) == 0 && base[0] == 14) {
-        func_8413FAE4(*(s16 *)(base + 10) + *(s16 *)(entry + 18), *(s16 *)(base + 12) + *(s16 *)(entry + 20));
+    if ((arg0->unk_08 & 1) == 0 && (arg0->unk_08 & 2) == 0 && arg0->unk_00 == 14) {
+        func_8413FAE4(arg0->unk_0A + *(s16 *)(entry + 18), arg0->unk_0C + *(s16 *)(entry + 20));
     }
 }
 
-void func_84142E44(void *arg0) {
-    if (!((*(u8 *)((u8 *)(arg0) + (8))) & 1) && ((*(u8 *)((u8 *)(arg0) + (0))) == 0x19)) {
-        ParticleGfx_SetPrimColor_fragment79((*(u8 *)((u8 *)(arg0) + (0x22))), (*(u8 *)((u8 *)(arg0) + (0x23))), (*(u8 *)((u8 *)(arg0) + (0x24))), (*(u8 *)((u8 *)(arg0) + (0x25))));
-        func_8413F5A8((s32) (*(s16 *)((u8 *)(arg0) + (0xA))), (s32) (*(s16 *)((u8 *)(arg0) + (0xC))), 0x21, 2);
+void func_84142E44(unk_3ADCA0 *arg0) {
+    if (!(arg0->unk_08 & 1) && (arg0->unk_00 == 0x19)) {
+        ParticleGfx_SetPrimColor_fragment79(arg0->unk_22, arg0->unk_23, arg0->unk_24, arg0->unk_25);
+        func_8413F5A8((s32) arg0->unk_0A, (s32) arg0->unk_0C, 0x21, 2);
     }
 }
 
-void func_84142EB0(void *arg0) {
-    if ((*(u8 *)((u8 *)(arg0) + (0))) == 0x1A) {
-        ParticleGfx_SetPrimColor_fragment79((*(u8 *)((u8 *)(arg0) + (0x22))), (*(u8 *)((u8 *)(arg0) + (0x23))), (*(u8 *)((u8 *)(arg0) + (0x24))), (*(u8 *)((u8 *)(arg0) + (0x25))));
-        func_8413F5A8((s32) (*(s16 *)((u8 *)(arg0) + (0xA))), (s32) (*(s16 *)((u8 *)(arg0) + (0xC))), 0x139, 0);
+void func_84142EB0(unk_3ADCA0 *arg0) {
+    if (arg0->unk_00 == 0x1A) {
+        ParticleGfx_SetPrimColor_fragment79(arg0->unk_22, arg0->unk_23, arg0->unk_24, arg0->unk_25);
+        func_8413F5A8((s32) arg0->unk_0A, (s32) arg0->unk_0C, 0x139, 0);
     }
 }
 
-extern u8 *BattleHud_GetSideDisplayState(u8);
-extern void func_8413F390(s16, s16, s16, u16);
-void func_84142F0C(u8 *arg0) {
+void func_84142F0C(unk_3ADCA0 *arg0) {
     s32 var_s0;
-    u8 *sp20;
+    BattleSnapshotDisplayState *sp20;
 
-    sp20 = BattleHud_GetSideDisplayState(((unk_3ADCA0 *)arg0)->unk_01);
-    var_s0 = ((unk_3ADCA0 *)arg0)->unk_0C + D_84186BDC;
-    func_8413F32C(((unk_3ADCA0 *)arg0)->unk_0A + D_84186BCC, var_s0, 11);
-    func_8413F390(((unk_3ADCA0 *)arg0)->unk_0A + D_84186BCC + 6, var_s0, 0, *(u8 *)(sp20 + 0xE));
-    var_s0 = ((unk_3ADCA0 *)arg0)->unk_0C + D_84186BEC;
-    func_8413F498(((unk_3ADCA0 *)arg0)->unk_0A + D_84186BE0, var_s0, 0, *(f32 *)(sp20 + 4));
-    func_8413F32C(((unk_3ADCA0 *)arg0)->unk_0A + D_84186BE4, var_s0, 10);
-    func_8413F390(((unk_3ADCA0 *)arg0)->unk_0A + D_84186BE8, var_s0, 0, *(u16 *)(sp20 + 8));
+    sp20 = BattleHud_GetSideDisplayState(arg0->unk_01);
+    var_s0 = arg0->unk_0C + D_84186BDC;
+    func_8413F32C(arg0->unk_0A + D_84186BCC, var_s0, 11);
+    func_8413F390(arg0->unk_0A + D_84186BCC + 6, var_s0, 0, sp20->level);
+    var_s0 = arg0->unk_0C + D_84186BEC;
+    func_8413F498(arg0->unk_0A + D_84186BE0, var_s0, 0, sp20->displayedHp);
+    func_8413F32C(arg0->unk_0A + D_84186BE4, var_s0, 10);
+    func_8413F390(arg0->unk_0A + D_84186BE8, var_s0, 0, sp20->maxHp);
 }
 
 extern u8 Move_GetMaxPp(u8, u8);
-extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
-extern void func_8413F32C(s16 arg0, s16 arg1, u8 arg2);
-extern void func_8413F390(s16, s16, s16, u16);
-extern void func_8413F498(s16 arg0, s16 arg1, s16 arg2, u16 arg3);
-void func_841430D0(u8 *arg0) {
+void func_841430D0(unk_3ADCA0 *arg0) {
     u8 **table;
     u8 index;
     s32 i;
@@ -1587,20 +1532,20 @@ void func_841430D0(u8 *arg0) {
     s16 *x1;
     s16 *x2;
     s16 *x3;
-    index = arg0[1];
+    index = arg0->unk_01;
     table = &sBattleActiveMons[index];
     i = 0; do {
         color = (*table)[i + 5];
         if (color == 0) break;
-        y = ((unk_3ADCA0 *)arg0)->unk_0C + D_84186C4C[i];
+        y = arg0->unk_0C + D_84186C4C[i];
         x1 = &D_84186C64[i];
         x2 = &D_84186C6C[i];
         x3 = &D_84186C74[i];
         ParticleGfx_SetPrimColor_fragment79(D_84186F94[0], D_84186F94[1], D_84186F94[2], 0xFF);
         sy = y;
-        func_8413F498((s16)(((unk_3ADCA0 *)arg0)->unk_0A + *x1), sy, 0, (*table)[i + 9] & 0x3F);
-        func_8413F32C((s16)(((unk_3ADCA0 *)arg0)->unk_0A + *x2), sy, 0xA);
-        func_8413F390((s16)(((unk_3ADCA0 *)arg0)->unk_0A + *x3), sy, 0, Move_GetMaxPp(color, (*table)[i + 9]) & 0x3F);
+        func_8413F498((s16)(arg0->unk_0A + *x1), sy, 0, (*table)[i + 9] & 0x3F);
+        func_8413F32C((s16)(arg0->unk_0A + *x2), sy, 0xA);
+        func_8413F390((s16)(arg0->unk_0A + *x3), sy, 0, Move_GetMaxPp(color, (*table)[i + 9]) & 0x3F);
         ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
         i++;
     } while (i != 4);
@@ -1610,99 +1555,84 @@ void func_841430D0(u8 *arg0) {
 extern u8 Move_GetPower(u8);
 extern u8 Move_GetAccuracy(u8);
 extern u8 Move_GetMaxPp(u8, u8);
-extern void ParticleGfx_SetPrimColor_fragment79(u8, u8, u8, u8);
-extern void func_8413F32C(s16, s16, u8);
-extern void func_8413F390(s16, s16, s16, u16);
-extern void func_8413F498(s16, s16, s16, u16);
-extern s32 func_8413E840(f32);
 
-
-void func_8414327C(u8 *arg0) {
+void func_8414327C(Unk8414327C *arg0) {
     u8 move;
     u8 pp;
     u16 x;
     u16 y;
     u16 power;
     u8 index;
-    index = ((Unk8414327C *)arg0)->index;
-    move = sBattleActiveMons[index][((Unk8414327C *)arg0)->unk4 + 5];
-    pp = sBattleActiveMons[index][((Unk8414327C *)arg0)->unk4 + 9];
+    index = arg0->index;
+    move = sBattleActiveMons[index]->moves[arg0->unk4];
+    pp = sBattleActiveMons[index]->pp[arg0->unk4];
 
-    y = ((Unk8414327C *)arg0)->unkC + D_84186CA0;
+    y = arg0->unkC + D_84186CA0;
     ParticleGfx_SetPrimColor_fragment79(D_84186F94[0], D_84186F94[1], D_84186F94[2], 0xFF);
-    func_8413F498(((Unk8414327C *)arg0)->unkA + D_84186CA4, y, 0, pp & 0x3F);
-    func_8413F32C(((Unk8414327C *)arg0)->unkA + D_84186CA8, y, 10);
-    func_8413F390(((Unk8414327C *)arg0)->unkA + D_84186CAC, y, 0, Move_GetMaxPp(move, pp) & 0x3F);
+    func_8413F498(arg0->unkA + D_84186CA4, y, 0, pp & 0x3F);
+    func_8413F32C(arg0->unkA + D_84186CA8, y, 10);
+    func_8413F390(arg0->unkA + D_84186CAC, y, 0, Move_GetMaxPp(move, pp) & 0x3F);
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
-    x = ((Unk8414327C *)arg0)->unkA + D_84186CB0;
+    x = arg0->unkA + D_84186CB0;
     power = Move_GetPower(move);
     if (power < 2) {
-        func_8413F32C(x - 18, ((Unk8414327C *)arg0)->unkC + D_84186CB4, 12);
-        func_8413F32C(x - 12, ((Unk8414327C *)arg0)->unkC + D_84186CB4, 12);
-        func_8413F32C(x - 6, ((Unk8414327C *)arg0)->unkC + D_84186CB4, 12);
+        func_8413F32C(x - 18, arg0->unkC + D_84186CB4, 12);
+        func_8413F32C(x - 12, arg0->unkC + D_84186CB4, 12);
+        func_8413F32C(x - 6, arg0->unkC + D_84186CB4, 12);
     } else {
-        func_8413F498(x, ((Unk8414327C *)arg0)->unkC + D_84186CB4, 0, power);
+        func_8413F498(x, arg0->unkC + D_84186CB4, 0, power);
     }
     func_8413F498((s16)x, y, 0, func_8413E840((f32)Move_GetAccuracy(move) * 100.0f / 255.0f));
 }
 /* mkdraft:func_8414327C end */
 
-extern u8 *sBattleTeams;
-extern u8 func_8413FD04(u8,u8,u8);
-extern void func_8413F32C(s16,s16,u8);
-extern void func_8413F390(s16, s16, s16, u16);
-extern void func_8413F498(s16,s16,s16,u16);
 extern s16 D_84186CFC,D_84186D04,D_84186D08,D_84186D0C,D_84186D10,D_84186D14;
-void BattlePanel_DrawPartyLevelHpColumns(u8 *state) {
+void BattlePanel_DrawPartyLevelHpColumns(unk_3ADCA0 *state) {
     s32 column;
     u16 column_offset;
     u8 side;
     s32 slot;
-    Candidate84141D1CPokemon *pokemon;
+    BattleMon *pokemon;
     u16 y;
     column_offset = 0;
-    side = state[1];
+    side = state->unk_01;
     for (column = 0; column != 3; column++) {
-        slot = func_8413FD04(side, state[2], column);
+        slot = func_8413FD04(side, state->unk_02[0], column);
         if (slot == 255) break;
-        pokemon = (Candidate84141D1CPokemon *)(((u8 **)&sBattleTeams)[side] + slot * 88 + 24);
-        y = ((unk_3ADCA0 *)state)->unk_14 + D_84186CFC;
-        func_8413F32C(((unk_3ADCA0 *)state)->unk_12 + D_84186D04 + column_offset, y, 11);
-        func_8413F390(((unk_3ADCA0 *)state)->unk_12 + D_84186D04 + column_offset + 6, y, 0, pokemon->level);
-        y = ((unk_3ADCA0 *)state)->unk_14 + D_84186D14;
-        func_8413F498(((unk_3ADCA0 *)state)->unk_12 + D_84186D08 + column_offset, y, 0, pokemon->hp);
-        func_8413F32C(((unk_3ADCA0 *)state)->unk_12 + D_84186D0C + column_offset, y, 10);
-        func_8413F390(((unk_3ADCA0 *)state)->unk_12 + D_84186D10 + column_offset, y, 0, pokemon->max_hp);
+        pokemon = &sBattleTeams[side]->party[slot];
+        y = state->unk_14 + D_84186CFC;
+        func_8413F32C(state->unk_12 + D_84186D04 + column_offset, y, 11);
+        func_8413F390(state->unk_12 + D_84186D04 + column_offset + 6, y, 0, pokemon->level);
+        y = state->unk_14 + D_84186D14;
+        func_8413F498(state->unk_12 + D_84186D08 + column_offset, y, 0, pokemon->hp);
+        func_8413F32C(state->unk_12 + D_84186D0C + column_offset, y, 10);
+        func_8413F390(state->unk_12 + D_84186D10 + column_offset, y, 0, pokemon->maxHp);
         column_offset = column_offset + 67;
     }
 }
 
-extern u8 *sBattleTeams;
 extern s16 D_84186CFC,D_84186D04,D_84186D08,D_84186D0C,D_84186D10,D_84186D14;
-extern void func_8413F32C(s16,s16,u8);
-extern void func_8413F390(s16, s16, s16, u16);
-extern void func_8413F498(s16,s16,s16,u16);
-void BattlePanel_DrawPartyLevelHpGrid(u8 *state)
+void BattlePanel_DrawPartyLevelHpGrid(unk_3ADCA0 *state)
 {
   u8 side;
   u16 x;
   u16 row;
   s32 party_slot;
-  Candidate84141D1CPokemon *pokemon;
-  side = state[1];
+  BattleMon *pokemon;
+  side = state->unk_01;
   x = 0;
   row = 0;
-  for (party_slot = 0; party_slot < ((Candidate84141D1CParty **) (&sBattleTeams))[side]->count; party_slot++)
+  for (party_slot = 0; party_slot < ((BattleTeam **) sBattleTeams)[side]->pickedCount; party_slot++)
   {
     u16 y;
-    pokemon = &((Candidate84141D1CParty **) (&sBattleTeams))[side]->mons[party_slot];
-    y = ((*((s16 *) (state + 20))) + D_84186CFC) + row;
-    func_8413F32C(((*((s16 *) (state + 18))) + D_84186D04) + x, y, 11);
-    func_8413F390((((*((s16 *) (state + 18))) + D_84186D04) + x) + 6, y, 0, pokemon->level);
-    y = ((*((s16 *) (state + 20))) + D_84186D14) + row;
-    func_8413F498(((*((s16 *) (state + 18))) + D_84186D08) + x, y, 0, pokemon->hp);
-    func_8413F32C(((*((s16 *) (state + 18))) + D_84186D0C) + x, y, 10);
-    func_8413F390(((*((s16 *) (state + 18))) + D_84186D10) + x, y, 0, pokemon->max_hp);
+    pokemon = &((BattleTeam **) sBattleTeams)[side]->party[party_slot];
+    y = ((state->unk_14) + D_84186CFC) + row;
+    func_8413F32C(((state->unk_12) + D_84186D04) + x, y, 11);
+    func_8413F390((((state->unk_12) + D_84186D04) + x) + 6, y, 0, pokemon->level);
+    y = ((state->unk_14) + D_84186D14) + row;
+    func_8413F498(((state->unk_12) + D_84186D08) + x, y, 0, pokemon->hp);
+    func_8413F32C(((state->unk_12) + D_84186D0C) + x, y, 10);
+    func_8413F390(((state->unk_12) + D_84186D10) + x, y, 0, pokemon->maxHp);
     x += 67;
     if (party_slot == 2)
     {
@@ -1713,92 +1643,83 @@ void BattlePanel_DrawPartyLevelHpGrid(u8 *state)
 
 }
 
-extern u8 *sBattleTeams;
 extern s16 D_84186D54,D_84186D64,D_84186D68,D_84186D6C,D_84186D70,D_84186D74,D_84186D84,D_84186D88,D_84186D8C,D_84186D90;
-extern void func_8413F32C(s16,s16,u8);
-extern void func_8413F390(s16, s16, s16, u16);
-extern void func_8413F498(s16,s16,s16,u16);
-extern void ParticleGfx_SetPrimColor_fragment79(u8,u8,u8,u8);
 extern u8 Move_GetMaxPp(u8,u8);
-void BattlePanel_DrawSelectedLevelHpAndPp(u8 *state) {
+void BattlePanel_DrawSelectedLevelHpAndPp(unk_3ADCA0 *state) {
     u8 side;
     u16 y;
     s32 move_slot;
     u16 row_offset;
     u8 move_id;
     u8 move_pp;
-    Candidate84141D1CPokemon *pokemon;
-    side = state[1];
-    pokemon = &((Candidate84141D1CParty *)((u8 **)&sBattleTeams)[side])->mons[((unk_3ADCA0 *)state)->unk_04];
-    y = ((unk_3ADCA0 *)state)->unk_0C + D_84186D64;
+    BattleMon *pokemon;
+    side = state->unk_01;
+    pokemon = &((BattleTeam *)sBattleTeams[side])->party[state->unk_04];
+    y = state->unk_0C + D_84186D64;
     row_offset = 0;
-    func_8413F32C(((unk_3ADCA0 *)state)->unk_0A + D_84186D54, y, 11);
-    func_8413F390(((unk_3ADCA0 *)state)->unk_0A + D_84186D54 + 6, y, 0, pokemon->level);
-    y = ((unk_3ADCA0 *)state)->unk_0C + D_84186D74;
-    func_8413F498(((unk_3ADCA0 *)state)->unk_0A + D_84186D68, y, 0, pokemon->hp);
-    func_8413F32C(((unk_3ADCA0 *)state)->unk_0A + D_84186D6C, y, 10);
-    func_8413F390(((unk_3ADCA0 *)state)->unk_0A + D_84186D70, y, 0, pokemon->max_hp);
+    func_8413F32C(state->unk_0A + D_84186D54, y, 11);
+    func_8413F390(state->unk_0A + D_84186D54 + 6, y, 0, pokemon->level);
+    y = state->unk_0C + D_84186D74;
+    func_8413F498(state->unk_0A + D_84186D68, y, 0, pokemon->hp);
+    func_8413F32C(state->unk_0A + D_84186D6C, y, 10);
+    func_8413F390(state->unk_0A + D_84186D70, y, 0, pokemon->maxHp);
     ParticleGfx_SetPrimColor_fragment79(D_84186F94[0],D_84186F94[1],D_84186F94[2],255);
     for (move_slot = 0; move_slot != 4; move_slot++) {
-        if (((unk_3ADCA0 *)state)->unk_04 == (((u8 **)&sBattleTeams)[side])[10]) {
-            move_id = sBattleActiveMons[side][move_slot + 5];
-            move_pp = sBattleActiveMons[side][move_slot + 9];
+        if (state->unk_04 == sBattleTeams[side]->activePartyIndex) {
+            move_id = sBattleActiveMons[side]->moves[move_slot];
+            move_pp = sBattleActiveMons[side]->pp[move_slot];
         } else {
             move_id = pokemon->moves[move_slot];
-            move_pp = pokemon->pps[move_slot];
+            move_pp = pokemon->pp[move_slot];
         }
         if (move_id == 0) break;
-        y = ((unk_3ADCA0 *)state)->unk_0C + D_84186D84 + row_offset;
-        func_8413F498(((unk_3ADCA0 *)state)->unk_0A + D_84186D88, y, 0, move_pp & 63);
-        func_8413F32C(((unk_3ADCA0 *)state)->unk_0A + D_84186D8C, y, 10);
-        func_8413F390(((unk_3ADCA0 *)state)->unk_0A + D_84186D90, y, 0, Move_GetMaxPp(move_id,move_pp) & 63);
+        y = state->unk_0C + D_84186D84 + row_offset;
+        func_8413F498(state->unk_0A + D_84186D88, y, 0, move_pp & 63);
+        func_8413F32C(state->unk_0A + D_84186D8C, y, 10);
+        func_8413F390(state->unk_0A + D_84186D90, y, 0, Move_GetMaxPp(move_id,move_pp) & 63);
         row_offset = row_offset + 23;
     }
     ParticleGfx_SetPrimColor_fragment79(255,255,255,255);
 }
 
-extern void func_8413F390(s16, s16, s16, u16);
-void func_84143BF4(void *arg0) {
+void func_84143BF4(unk_3ADCA0 *arg0) {
     u16 sp26;
 
-    sp26 = (u16)((u32)*(u32 *)((u8 *)arg0 + 4) / 100U);
-    ParticleGfx_SetPrimColor_fragment79(0xFFU, 0xFFU, 0xFFU, ((unk_3ADCA0 *)arg0)->unk_25);
+    sp26 = (u16)((u32)arg0->unk_04 / 100U);
+    ParticleGfx_SetPrimColor_fragment79(0xFFU, 0xFFU, 0xFFU, arg0->unk_25);
     func_8413F390(
-        (s16)(((unk_3ADCA0 *)arg0)->unk_0A + D_84186EC4),
-        (s16)(((unk_3ADCA0 *)arg0)->unk_0C + D_84186ECC),
+        (s16)(arg0->unk_0A + D_84186EC4),
+        (s16)(arg0->unk_0C + D_84186ECC),
         2,
         (u16)((s32)sp26 / 60) & 0xFFFF);
     func_8413F390(
-        (s16)(((unk_3ADCA0 *)arg0)->unk_0A + D_84186EC8),
-        (s16)(((unk_3ADCA0 *)arg0)->unk_0C + D_84186ECC),
+        (s16)(arg0->unk_0A + D_84186EC8),
+        (s16)(arg0->unk_0C + D_84186ECC),
         2,
         (u16)((s32)sp26 % 60) & 0xFFFF);
     ParticleGfx_SetPrimColor_fragment79(0xFFU, 0xFFU, 0xFFU, 0xFFU);
 }
 
-extern void func_8413F390(s16, s16, s16, u16);
-void func_84143CF0(void *arg0) {
+void func_84143CF0(unk_3ADCA0 *arg0) {
     u16 sp1E;
 
-    sp1E = (u16) ((u32) (*(u32 *)((u8 *)(arg0) + (4))) / 100U);
-    ParticleGfx_SetPrimColor_fragment79(0xFFU, 0xFFU, 0xFFU, (*(u8 *)((u8 *)(arg0) + (0x25))));
-    func_8413F390((s16) ((*(s16 *)((u8 *)(arg0) + (0xA))) + D_84186E9C), (s16) ((*(s16 *)((u8 *)(arg0) + (0xC))) + D_84186EA0), 2, sp1E);
+    sp1E = (u16) ((u32) arg0->unk_04 / 100U);
+    ParticleGfx_SetPrimColor_fragment79(0xFFU, 0xFFU, 0xFFU, arg0->unk_25);
+    func_8413F390((s16) (arg0->unk_0A + D_84186E9C), (s16) (arg0->unk_0C + D_84186EA0), 2, sp1E);
     ParticleGfx_SetPrimColor_fragment79(0xFFU, 0xFFU, 0xFFU, 0xFFU);
 }
 
-extern void BattlePanel_DrawPartyLevelHpGrid(u8 *);
-
-void func_84143D8C(u8 *arg0) {
-    if (arg0[8] & 1) {
+void func_84143D8C(unk_3ADCA0 *arg0) {
+    if (arg0->unk_08 & 1) {
         return;
     }
-    if (arg0[8] & 2) {
+    if (arg0->unk_08 & 2) {
         return;
     }
-    if (arg0[8] & 0x10) {
+    if (arg0->unk_08 & 0x10) {
         return;
     }
-    switch (arg0[0]) {
+    switch (arg0->unk_00) {
         case 1:
             func_84142F0C(arg0);
             break;
@@ -1858,125 +1779,109 @@ void BattleUi_DrawNameLabel(u16 x, u16 y, u8 kind, u16 id, char *name) {
     }
 }
 
-extern u8 *BattleHud_GetSideDisplayState(u8);
-void func_84143FF4(void *arg0) {
+void func_84143FF4(unk_3ADCA0 *arg0) {
     u8 sp1F[4];
     u8 temp_a0;
-    u8 *temp_v0;
+    BattleSnapshotDisplayState *temp_v0;
 
-    temp_a0 = ((unk_3ADCA0 *)arg0)->unk_01;
+    temp_a0 = arg0->unk_01;
     sp1F[3] = temp_a0;
     temp_v0 = BattleHud_GetSideDisplayState(temp_a0);
-    if (temp_v0[0x10] != 0) {
+    if (temp_v0->hasIllegalMove != 0) {
         Font_SetEnvColor(D_84186F90[0], D_84186F90[1], D_84186F90[2], 0xFF);
     } else {
         Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     }
     Font_PrintfAligned(
-        ((unk_3ADCA0 *)arg0)->unk_0A + D_84186BBC,
-        ((unk_3ADCA0 *)arg0)->unk_0C + D_84186BC0,
+        arg0->unk_0A + D_84186BBC,
+        arg0->unk_0C + D_84186BC0,
         1,
-        ((u8 **)&sBattleTeams)[sp1F[3]] + 0x48C);
+        sBattleTeams[sp1F[3]]->trainerName);
     Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
 }
 
-extern void func_84143E64(u16, u16, s32, u16, s32);
-void func_841440B4(void *arg0) {
-    u8 *temp_v0;
+void func_841440B4(unk_3ADCA0 *arg0) {
+    BattleSnapshotDisplayState *temp_v0;
 
-    temp_v0 = BattleHud_GetSideDisplayState((*(u8 *)((u8 *)(arg0) + (1))));
-    func_84143E64(((*(s16 *)((u8 *)(arg0) + (0xA))) + D_84186BBC) & 0xFFFF, ((*(s16 *)((u8 *)(arg0) + (0xC))) + D_84186BC0) & 0xFFFF, (*(u8 *)((u8 *)(temp_v0) + (0xF))), (*(u16 *)((u8 *)(temp_v0) + (0xC))), (*(s32 *)((u8 *)(temp_v0) + (0))));
+    temp_v0 = BattleHud_GetSideDisplayState(arg0->unk_01);
+    func_84143E64((arg0->unk_0A + D_84186BBC) & 0xFFFF, (arg0->unk_0C + D_84186BC0) & 0xFFFF, temp_v0->species, temp_v0->dvs, temp_v0->name);
 }
 
-extern u8 *sBattleTeams;
 extern s32 Move_GetName(u8);
-extern u8 *BattleHud_GetSideDisplayState(u8);
 
-
-void func_84144118(u8 *arg0) {
+void func_84144118(unk_3ADCA0 *arg0) {
     s32 i;
     u8 index;
     u8 move_id;
     u8 bit_byte;
     u8 bit_offset;
-    u8 *slot;
+    BattleSnapshotDisplayState *slot;
 
-    index = ((unk_3ADCA0 *)arg0)->unk_01;
+    index = arg0->unk_01;
     slot = BattleHud_GetSideDisplayState(index);
     for (i = 0; i != 4; i++) {
-        move_id = sBattleActiveMons[index][i + 5];
+        move_id = sBattleActiveMons[index]->moves[i];
         if (move_id == 0) {
             break;
         }
-        bit_byte = (u8)((s32)(*(u8 *)(((u8 **)&sBattleTeams)[index] + 0xA)) / 2);
-        bit_offset = (u8)(((s32)(*(u8 *)(((u8 **)&sBattleTeams)[index] + 0xA)) % 2) * 4);
-        if ((*(u8 *)((slot + 0x11) + bit_byte)) & (1 << (bit_offset + i))) {
+        bit_byte = (u8)((s32)(sBattleTeams[index]->activePartyIndex) / 2);
+        bit_offset = (u8)(((s32)(sBattleTeams[index]->activePartyIndex) % 2) * 4);
+        if (slot->illegalMoveMasks[bit_byte] & (1 << (bit_offset + i))) {
             Font_SetEnvColor(D_84186F90[0], D_84186F90[1], D_84186F90[2], 0xFF);
         } else {
             Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         }
-        Font_PrintfAligned(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C7C[i], ((unk_3ADCA0 *)arg0)->unk_0C + D_84186C84[i], 1, Move_GetName(move_id));
+        Font_PrintfAligned(arg0->unk_0A + D_84186C7C[i], arg0->unk_0C + D_84186C84[i], 1, Move_GetName(move_id));
     }
     Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
 }
 
 extern s32 Move_GetName(u8);
-extern s32 func_8413E490(u8);
 extern void Font_DrawString(void *, s32, s32, s32, s32);
-void func_841442BC(void *arg0)
+void func_841442BC(unk_3ADCA0 *arg0)
 {
     u8 id;
     s32 text;
     u8 index;
 
-    index = ((u8 *)arg0)[1];
-    id = (((unk_3ADCA0 *)arg0)->unk_04 + sBattleActiveMons[index])[5];
-    Font_DrawString(D_8419A0B0, ((unk_3ADCA0 *)arg0)->unk_0A + D_84186CB8, ((unk_3ADCA0 *)arg0)->unk_0C + D_84186CBC, Move_GetName(id), 1);
+    index = arg0->unk_01;
+    id = sBattleActiveMons[index]->moves[arg0->unk_04];
+    Font_DrawString(D_8419A0B0, arg0->unk_0A + D_84186CB8, arg0->unk_0C + D_84186CBC, Move_GetName(id), 1);
     Font_SetActive(1, 0);
     text = func_8413E490(id);
     Font_SetLineHeight(D_84186CD0);
     Font_SetEnvColor(20, 20, 20, 255);
-    Font_DrawString(D_8419A0B0, ((unk_3ADCA0 *)arg0)->unk_0A + D_84186CC8 + 1, ((unk_3ADCA0 *)arg0)->unk_0C + D_84186CCC + 1, text, 1);
+    Font_DrawString(D_8419A0B0, arg0->unk_0A + D_84186CC8 + 1, arg0->unk_0C + D_84186CCC + 1, text, 1);
     Font_SetEnvColor(255, 255, 255, 255);
-    Font_DrawString(D_8419A0B0, ((unk_3ADCA0 *)arg0)->unk_0A + D_84186CC8, ((unk_3ADCA0 *)arg0)->unk_0C + D_84186CCC, text, 1);
+    Font_DrawString(D_8419A0B0, arg0->unk_0A + D_84186CC8, arg0->unk_0C + D_84186CCC, text, 1);
     Font_SetActive(2, -1);
 }
 
-extern u8 func_8413FD04(u8 arg0, u8 arg1, u8 arg2);
-extern void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4);
-extern u8 * sBattleTeams;
-void BattleUi_DrawNameRow(void *row) {
+void BattleUi_DrawNameRow(unk_3ADCA0 *row) {
     s32 i;
     u16 x;
     u8 kind;
     s32 slot;
-    u8 *entry;
+    BattleMon *mon;
     x = 0;
-    kind = ((u8 *)row)[1];
+    kind = row->unk_01;
     for (i = 0; i < 3; i++) {
-        slot = func_8413FD04(kind, ((u8 *)row)[2], i);
+        slot = func_8413FD04(kind, row->unk_02[0], i);
         if (slot == 0xFF) break;
-        entry = ((u8 **)&sBattleTeams)[kind] + slot * 88;
-        func_84143E64(*(s16 *)((u8 *)row + 18) + D_84186D18 + x, *(s16 *)((u8 *)row + 20) + D_84186D1C, entry[24], *(u16 *)(entry + 46), (s32)(entry + 76));
+        mon = &sBattleTeams[kind]->party[slot];
+        func_84143E64(row->unk_12 + D_84186D18 + x, row->unk_14 + D_84186D1C, mon->species, mon->dvs, (s32)mon->nickname);
         x += 67;
     }
 }
 
 /* mkdraft:func_84144514 begin */
-extern u8 * sBattleTeams;
-extern void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4);
 
-#ifndef M2C_FIELD
-#define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
-#endif
-
-
-void func_84144514(void *arg0) {
+void func_84144514(unk_3ADCA0 *arg0) {
     s32 var_s2;
     u16 var_s3;
     s32 var_s4;
-    u8 *var_v1;
-    u8 **var_t0;
+    BattleTeam *var_v1;
+    BattleTeam **var_t0;
 
     var_s3 = 0;
     var_s4 = 0;
@@ -1984,12 +1889,12 @@ void func_84144514(void *arg0) {
     // value web (lbu arg0+1) is colored ahead of the table-base computation, so the
     // entry webs land on v0/t6/t7 and the loop-body webs shift one slot (ring
     // rotation). 135 -> 0, no code emitted (condition CSEs into the real load).
-    if (M2C_FIELD(arg0, u8 *, 1) == 0) {
+    if (arg0->unk_01 == 0) {
     }
-    var_t0 = &(&sBattleTeams)[M2C_FIELD(arg0, u8 *, 1)];
+    var_t0 = &sBattleTeams[arg0->unk_01];
     var_v1 = *var_t0;
-    for (var_s2 = 0; var_s2 < (s32) var_v1[8]; var_s2++) {
-        func_84143E64((M2C_FIELD(arg0, s16 *, 0x12) + D_84186D18 + var_s3) & 0xFFFF, (M2C_FIELD(arg0, s16 *, 0x14) + D_84186D1C + var_s4) & 0xFFFF, (s32) M2C_FIELD(var_v1, u8 *, var_s2 * 0x58 + 0x18), M2C_FIELD(var_v1, u16 *, var_s2 * 0x58 + 0x2E), (s32) (var_v1 + var_s2 * 0x58 + 0x4C));
+    for (var_s2 = 0; var_s2 < (s32) var_v1->pickedCount; var_s2++) {
+        func_84143E64((arg0->unk_12 + D_84186D18 + var_s3) & 0xFFFF, (arg0->unk_14 + D_84186D1C + var_s4) & 0xFFFF, var_v1->party[var_s2].species, var_v1->party[var_s2].dvs, (s32)var_v1->party[var_s2].nickname);
         var_s3 = (var_s3 + 0x43) & 0xFFFF;
         if (var_s2 == 2) {
             var_s3 = 0;
@@ -2001,7 +1906,6 @@ void func_84144514(void *arg0) {
 /* mkdraft:func_84144514 end */
 
 /* mkdraft:func_84144634 begin */
-extern u8 *sBattleTeams;
 extern void Font_DrawString(void *, s32, s32, s32, s32);
 extern s32 Move_GetName(u8);
 
@@ -2010,46 +1914,45 @@ extern s32 Move_GetName(u8);
 // again at the origin in white. Move ids come from sBattleActiveMons when the selected
 // slot is the active battler, and from the party record otherwise.
 
-
-void func_84144634(u8 *state) {
+void func_84144634(unk_3ADCA0 *state) {
     u8 side;
     u16 row;
     s32 i;
     u8 move;
     u8 name;
     s32 *image;
-    Candidate84141D1CPokemon *pokemon;
+    BattleMon *pokemon;
 
-    side = state[1];
-    pokemon = &((Candidate84141D1CParty *)((u8 **)&sBattleTeams)[side])->mons[((unk_3ADCA0 *)state)->unk_04];
+    side = state->unk_01;
+    pokemon = &((BattleTeam *)sBattleTeams[side])->party[state->unk_04];
     row = 0;
-    Font_PrintfAligned(((unk_3ADCA0 *)state)->unk_0A + D_84186D98, ((unk_3ADCA0 *)state)->unk_0C + D_84186D9C, 1, (void *)((char *)pokemon + 0x34));
+    Font_PrintfAligned(state->unk_0A + D_84186D98, state->unk_0C + D_84186D9C, 1, pokemon->nickname);
     for (i = 0; i != 4; i++) {
-        if (((unk_3ADCA0 *)state)->unk_04 == ((u8 **)&sBattleTeams)[side][0xA]) {
-            move = sBattleActiveMons[side][i + 5];
+        if (state->unk_04 == sBattleTeams[side]->activePartyIndex) {
+            move = sBattleActiveMons[side]->moves[i];
         } else {
             move = pokemon->moves[i];
         }
-        Font_DrawString(D_8419A0B0, ((unk_3ADCA0 *)state)->unk_0A + D_84186DA8, ((unk_3ADCA0 *)state)->unk_0C + D_84186DAC + row, Move_GetName(move), 1);
+        Font_DrawString(D_8419A0B0, state->unk_0A + D_84186DA8, state->unk_0C + D_84186DAC + row, Move_GetName(move), 1);
         row = row + 23;
     }
     Font_SetActive(1, 0);
-    if (((unk_3ADCA0 *)state)->unk_04 == ((u8 **)&sBattleTeams)[side][0xA]) {
-        name = sBattleActiveMons[side][0];
+    if (state->unk_04 == sBattleTeams[side]->activePartyIndex) {
+        name = sBattleActiveMons[side]->species;
     } else {
-        name = pokemon->unk_00[0];
+        name = pokemon->species;
     }
-    image = Item_GetName(pokemon->unk_00[1]);
+    image = Item_GetName(pokemon->heldItem);
     Font_SetEnvColor(20, 20, 20, 255);
-    BattleUi_DrawNameLabel((((unk_3ADCA0 *)state)->unk_0A + D_84186DA0 + 1) & 0xFFFF,
-                           (((unk_3ADCA0 *)state)->unk_0C + D_84186DA4 + 1) & 0xFFFF,
-                           pokemon->unk_00[0], *(u16 *)((u8 *)pokemon + 0x16), (char *)Pokemon_GetSpeciesName(name));
-    Font_PrintfAligned(((unk_3ADCA0 *)state)->unk_0A + D_84186DB0 + 1, ((unk_3ADCA0 *)state)->unk_0C + D_84186DB4 + 1, 1, (void *)image);
+    BattleUi_DrawNameLabel((state->unk_0A + D_84186DA0 + 1) & 0xFFFF,
+                           (state->unk_0C + D_84186DA4 + 1) & 0xFFFF,
+                           pokemon->species, pokemon->dvs, (char *)Pokemon_GetSpeciesName(name));
+    Font_PrintfAligned(state->unk_0A + D_84186DB0 + 1, state->unk_0C + D_84186DB4 + 1, 1, (void *)image);
     Font_SetEnvColor(255, 255, 255, 255);
-    BattleUi_DrawNameLabel((((unk_3ADCA0 *)state)->unk_0A + D_84186DA0) & 0xFFFF,
-                           (((unk_3ADCA0 *)state)->unk_0C + D_84186DA4) & 0xFFFF,
-                           pokemon->unk_00[0], *(u16 *)((u8 *)pokemon + 0x16), (char *)Pokemon_GetSpeciesName(name));
-    Font_PrintfAligned(((unk_3ADCA0 *)state)->unk_0A + D_84186DB0, ((unk_3ADCA0 *)state)->unk_0C + D_84186DB4, 1, (void *)image);
+    BattleUi_DrawNameLabel((state->unk_0A + D_84186DA0) & 0xFFFF,
+                           (state->unk_0C + D_84186DA4) & 0xFFFF,
+                           pokemon->species, pokemon->dvs, (char *)Pokemon_GetSpeciesName(name));
+    Font_PrintfAligned(state->unk_0A + D_84186DB0, state->unk_0C + D_84186DB4, 1, (void *)image);
     Font_SetActive(2, -1);
 }
 /* mkdraft:func_84144634 end */
@@ -2065,20 +1968,20 @@ void func_8414491C(struct R { u8 pad[10]; s16 x; s16 y; } *arg0) {
     Font_DrawString(D_8419A0B0, (s32)D_8419D7A6 + arg0->x, arg0->y + D_84186DF8, image, 1);
 }
 
-void func_84144A00(void *arg0) {
+void func_84144A00(unk_3ADCA0 *arg0) {
     u8 index;
     u8 sp20[0x28];
 
-    index = ((unk_3ADCA0 *)arg0)->unk_01;
-    func_8004C54C(0x1A, sBattleActivePartyMons[index] + 0x34);
+    index = arg0->unk_01;
+    func_8004C54C(0x1A, (u8 *) sBattleActivePartyMons[index]->nickname);
     Text_FormatString(
         sp20 + 4,
         0x28,
         0x10,
-        D_84186FFC[*(u32 *)((u8 *)arg0 + 4)]);
+        D_84186FFC[arg0->unk_04]);
     Font_PrintfAligned(
-        ((unk_3ADCA0 *)arg0)->unk_0A + D_84186DF0,
-        ((unk_3ADCA0 *)arg0)->unk_0C + D_84186DFC,
+        arg0->unk_0A + D_84186DF0,
+        arg0->unk_0C + D_84186DFC,
         1,
         sp20 + 4);
 }
@@ -2086,9 +1989,8 @@ void func_84144A00(void *arg0) {
 /* mkdraft:func_84144A90 begin */
 extern s16 D_84186E10, D_84186E14;
 
-
-void func_84144A90(void *arg0) {
-    u8 *pool;
+void func_84144A90(unk_3ADCA0 *arg0) {
+    BattleSnapshotText *pool;
     u32 acc;
     s32 cnt;
     s32 i;
@@ -2099,52 +2001,48 @@ void func_84144A90(void *arg0) {
     cnt = 0;
     pool = BattleSnapshot_GetActiveTextBlock();
     Font_SetLineHeight(D_84186E18);
-    for (; i < *(u8 *)(pool + 0x182); acc += ret, i++) {
-        ret = Text_CountLines(((u8 (*)[0x80])pool)[i]);
+    for (; i < pool->entryCount; acc += ret, i++) {
+        ret = Text_CountLines(pool->lines[i]);
         cnt += ret;
         if (cnt < 4) {
-            Font_Printf(((unk_3ADCA0 *)arg0)->unk_0A + D_84186E10,
-                          ((unk_3ADCA0 *)arg0)->unk_0C + D_84186E14 + acc * D_84186E18,
-                          (s32 *)((u8 (*)[0x80])pool)[i]);
+            Font_Printf(arg0->unk_0A + D_84186E10,
+                          arg0->unk_0C + D_84186E14 + acc * D_84186E18,
+                          (s32 *)pool->lines[i]);
         }
     }
 }
 /* mkdraft:func_84144A90 end */
 
 extern s16 D_84186E10, D_84186E14;
-void func_84144B98(void *arg0) {
+void func_84144B98(unk_3ADCA0 *arg0) {
     struct S {
-        s32 *resource;
+        BattleSnapshotDialogue *resource;
         s32 pad;
     } local;
 
     local.resource = BattleSnapshot_GetActiveDialogue();
     Font_SetLineHeight(D_84186E18);
-    Font_Printf(((unk_3ADCA0 *)arg0)->unk_0A + D_84186E10, ((unk_3ADCA0 *)arg0)->unk_0C + D_84186E14, local.resource);
+    Font_Printf(arg0->unk_0A + D_84186E10, arg0->unk_0C + D_84186E14, local.resource->text);
 }
 
-void func_84144BF4(void *arg0) {
+void func_84144BF4(unk_3ADCA0 *arg0) {
     s32 resource = Text_GetString(0x16, 0);
-    ((unk_3ADCA0 *)arg0)->unk_0A = ((unk_3ADCA0 *)arg0)->unk_0A - 1;
-    if (((unk_3ADCA0 *)arg0)->unk_0A < -(s32)D_8419D7A0) {
-        ((unk_3ADCA0 *)arg0)->unk_0A = 0;
+    arg0->unk_0A = arg0->unk_0A - 1;
+    if (arg0->unk_0A < -(s32)D_8419D7A0) {
+        arg0->unk_0A = 0;
     }
-    Font_Printf(((unk_3ADCA0 *)arg0)->unk_0A, ((unk_3ADCA0 *)arg0)->unk_0C, (s32 *)resource);
-    Font_Printf(((unk_3ADCA0 *)arg0)->unk_0A + D_8419D7A0, ((unk_3ADCA0 *)arg0)->unk_0C, (s32 *)resource);
+    Font_Printf(arg0->unk_0A, arg0->unk_0C, (s32 *)resource);
+    Font_Printf(arg0->unk_0A + D_8419D7A0, arg0->unk_0C, (s32 *)resource);
 }
 
 /* mkdraft:func_84144C88 begin */
-extern void func_84144118();
-extern void func_84144514();
-extern void func_84144634();
 
-
-void func_84144C88(void *arg0) {
+void func_84144C88(unk_3ADCA0 *arg0) {
     u8 flags;
 
-    flags = ((unk_3ADCA0 *)arg0)->unk_08;
+    flags = arg0->unk_08;
     if ((flags & 1) == 0 && (flags & 2) == 0 && (flags & 0x10) == 0) {
-        switch (((unk_3ADCA0 *)arg0)->unk_00) {
+        switch (arg0->unk_00) {
         case 0:
             func_84143FF4(arg0);
             break;
@@ -2152,28 +2050,28 @@ void func_84144C88(void *arg0) {
             func_841440B4(arg0);
             break;
         case 4:
-            Font_Printf(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C20,
-                          ((unk_3ADCA0 *)arg0)->unk_0C + D_84186C28,
+            Font_Printf(arg0->unk_0A + D_84186C20,
+                          arg0->unk_0C + D_84186C28,
                           Text_GetString(0x10, 0));
             break;
         case 5:
-            Font_Printf(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C20,
-                          ((unk_3ADCA0 *)arg0)->unk_0C + D_84186C28,
+            Font_Printf(arg0->unk_0A + D_84186C20,
+                          arg0->unk_0C + D_84186C28,
                           Text_GetString(0x10, 4));
             break;
         case 6:
-            Font_Printf(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C20,
-                          ((unk_3ADCA0 *)arg0)->unk_0C + D_84186C28,
+            Font_Printf(arg0->unk_0A + D_84186C20,
+                          arg0->unk_0C + D_84186C28,
                           Text_GetString(0x10, 3));
             break;
         case 7:
-            Font_Printf(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C24,
-                          ((unk_3ADCA0 *)arg0)->unk_0C + D_84186C28,
+            Font_Printf(arg0->unk_0A + D_84186C24,
+                          arg0->unk_0C + D_84186C28,
                           Text_GetString(0x10, 1));
             break;
         case 8:
-            Font_Printf(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C24,
-                          ((unk_3ADCA0 *)arg0)->unk_0C + D_84186C28,
+            Font_Printf(arg0->unk_0A + D_84186C24,
+                          arg0->unk_0C + D_84186C28,
                           Text_GetString(0x10, 2));
             break;
         case 9:
@@ -2212,36 +2110,36 @@ void func_84144C88(void *arg0) {
 /* mkdraft:func_84144C88 end */
 
 extern s16 D_84186D20, D_84186D24, D_84186D28;
-void BattlePanel_DrawVerticalBorders(u8 *state) {
+void BattlePanel_DrawVerticalBorders(unk_3ADCA0 *state) {
     u16 x;
     u16 y;
-    x = ((unk_3ADCA0 *)state)->unk_12 + D_84186D20;
-    y = ((unk_3ADCA0 *)state)->unk_14 + D_84186D24;
+    x = state->unk_12 + D_84186D20;
+    y = state->unk_14 + D_84186D24;
     func_8413E63C(0, 0, 0, 1);
     gDPFillRectangle(D_800D0510++, x, y, x, y + D_84186D28 - 1);
     gDPFillRectangle(D_800D0510++, x + 67, y, x + 67, y + D_84186D28 - 1);
-    func_8413E63C(state[34], state[35], state[36], 1);
+    func_8413E63C(state->unk_22, state->unk_23, state->unk_24, 1);
     x++;
     gDPFillRectangle(D_800D0510++, x, y, x, y + D_84186D28 - 1);
     gDPFillRectangle(D_800D0510++, x + 67, y, x + 67, y + D_84186D28 - 1);
 }
 
 extern s16 D_84186D20, D_84186D24, D_84186D2C, D_84186D30, D_84186D34, D_84186D38;
-void BattlePanel_DrawColumnAndRowBorders(u8 *state) {
+void BattlePanel_DrawColumnAndRowBorders(unk_3ADCA0 *state) {
     u16 x;
     u16 horizontal_x;
     u16 y;
     u16 horizontal_y;
 
-    x = ((unk_3ADCA0 *)state)->unk_12 + D_84186D20;
-    y = ((unk_3ADCA0 *)state)->unk_14 + D_84186D24;
-    horizontal_x = ((unk_3ADCA0 *)state)->unk_12 + D_84186D30;
-    horizontal_y = ((unk_3ADCA0 *)state)->unk_14 + D_84186D34;
+    x = state->unk_12 + D_84186D20;
+    y = state->unk_14 + D_84186D24;
+    horizontal_x = state->unk_12 + D_84186D30;
+    horizontal_y = state->unk_14 + D_84186D34;
     func_8413E63C(0, 0, 0, 1);
     gDPFillRectangle(D_800D0510++, x, y, x, y + D_84186D2C - 1);
     gDPFillRectangle(D_800D0510++, x + 67, y, x + 67, y + D_84186D2C - 1);
     gDPFillRectangle(D_800D0510++, horizontal_x, horizontal_y, horizontal_x + D_84186D38 - 1, horizontal_y);
-    func_8413E63C(state[34], state[35], state[36], 1);
+    func_8413E63C(state->unk_22, state->unk_23, state->unk_24, 1);
     x++;
     horizontal_y++;
     gDPFillRectangle(D_800D0510++, x, y, x, y + D_84186D2C - 1);
@@ -2250,15 +2148,15 @@ void BattlePanel_DrawColumnAndRowBorders(u8 *state) {
 }
 
 extern s16 D_84186DB8, D_84186DBC, D_84186DC0, D_84186DC4, D_84186DC8, D_84186DCC, D_84186DD0, D_84186DD4;
-void BattlePanel_DrawGridBorders(u8 *state) {
+void BattlePanel_DrawGridBorders(unk_3ADCA0 *state) {
     enum { VERTICAL_Y, FIRST_ROW_Y, SECOND_ROW_Y, THIRD_ROW_Y, VERTICAL_X, HORIZONTAL_X };
     u16 coordinates[6];
-    coordinates[VERTICAL_X] = ((unk_3ADCA0 *)state)->unk_0A + D_84186DB8;
-    coordinates[VERTICAL_Y] = ((unk_3ADCA0 *)state)->unk_0C + D_84186DBC;
-    coordinates[HORIZONTAL_X] = ((unk_3ADCA0 *)state)->unk_0A + D_84186DC4;
-    coordinates[FIRST_ROW_Y] = ((unk_3ADCA0 *)state)->unk_0C + D_84186DC8;
-    coordinates[SECOND_ROW_Y] = ((unk_3ADCA0 *)state)->unk_0C + D_84186DCC;
-    coordinates[THIRD_ROW_Y] = ((unk_3ADCA0 *)state)->unk_0C + D_84186DD0;
+    coordinates[VERTICAL_X] = state->unk_0A + D_84186DB8;
+    coordinates[VERTICAL_Y] = state->unk_0C + D_84186DBC;
+    coordinates[HORIZONTAL_X] = state->unk_0A + D_84186DC4;
+    coordinates[FIRST_ROW_Y] = state->unk_0C + D_84186DC8;
+    coordinates[SECOND_ROW_Y] = state->unk_0C + D_84186DCC;
+    coordinates[THIRD_ROW_Y] = state->unk_0C + D_84186DD0;
     func_8413E63C(0, 0, 0, 1);
     gDPFillRectangle(D_800D0510++, coordinates[VERTICAL_X], coordinates[VERTICAL_Y],
                      coordinates[VERTICAL_X], coordinates[VERTICAL_Y] + D_84186DC0 - 1);
@@ -2268,7 +2166,7 @@ void BattlePanel_DrawGridBorders(u8 *state) {
                      coordinates[HORIZONTAL_X] + D_84186DD4 - 1, coordinates[SECOND_ROW_Y]);
     gDPFillRectangle(D_800D0510++, coordinates[HORIZONTAL_X], coordinates[THIRD_ROW_Y],
                      coordinates[HORIZONTAL_X] + D_84186DD4 - 1, coordinates[THIRD_ROW_Y]);
-    func_8413E63C(state[34], state[35], state[36], 1);
+    func_8413E63C(state->unk_22, state->unk_23, state->unk_24, 1);
     coordinates[VERTICAL_X]++;
     coordinates[FIRST_ROW_Y]++;
     coordinates[SECOND_ROW_Y]++;
@@ -2283,32 +2181,31 @@ void BattlePanel_DrawGridBorders(u8 *state) {
                      coordinates[HORIZONTAL_X] + D_84186DD4 - 1, coordinates[THIRD_ROW_Y]);
 }
 
-void func_84145744(void *arg0) {
+void func_84145744(unk_3ADCA0 *arg0) {
     u8 temp_v0;
     u8 temp_v0_2;
 
-    temp_v0 = (*(u8 *)((u8 *)(arg0) + (8)));
+    temp_v0 = arg0->unk_08;
     if (!(temp_v0 & 1) && !(temp_v0 & 2)) {
-        temp_v0_2 = (*(u8 *)((u8 *)(arg0) + (0)));
+        temp_v0_2 = arg0->unk_00;
         switch (temp_v0_2) {                        /* irregular */
         case 11:
-            BattlePanel_DrawVerticalBorders((u8 *)arg0);
+            BattlePanel_DrawVerticalBorders(arg0);
             return;
         case 12:
-            BattlePanel_DrawColumnAndRowBorders((u8 *)arg0);
+            BattlePanel_DrawColumnAndRowBorders(arg0);
             return;
         case 13:
-            BattlePanel_DrawGridBorders((u8 *)arg0);
+            BattlePanel_DrawGridBorders(arg0);
             break;
         }
     }
 }
 
-extern void func_8413ED28(s16, s16, u16, u16);
-void func_841457C4(void *arg0) {
-    if (!((*(u8 *)((u8 *)(arg0) + (8))) & 1) && ((*(u8 *)((u8 *)(arg0) + (0))) == 0x12)) {
-        ParticleGfx_SetPrimColor_fragment79((*(u8 *)((u8 *)(arg0) + (0x22))), (*(u8 *)((u8 *)(arg0) + (0x23))), (*(u8 *)((u8 *)(arg0) + (0x24))), (*(u8 *)((u8 *)(arg0) + (0x25))));
-        func_8413ED28((*(s16 *)((u8 *)(arg0) + (0xA))), (*(s16 *)((u8 *)(arg0) + (0xC))), (*(u16 *)((u8 *)(arg0) + (0xE))), (*(u16 *)((u8 *)(arg0) + (0x10))));
+void func_841457C4(unk_3ADCA0 *arg0) {
+    if (!(arg0->unk_08 & 1) && (arg0->unk_00 == 0x12)) {
+        ParticleGfx_SetPrimColor_fragment79(arg0->unk_22, arg0->unk_23, arg0->unk_24, arg0->unk_25);
+        func_8413ED28(arg0->unk_0A, arg0->unk_0C, arg0->unk_0E, arg0->unk_10);
     }
 }
 
@@ -2369,9 +2266,9 @@ void func_84145AB4(arg0) void *arg0;
 void func_84145B24(void) {
 }
 
-void func_84145B2C(void *arg0) {
-    if (((u8 *)arg0)[8] & 1) return;
-    switch (((u8 *)arg0)[0]) {
+void func_84145B2C(unk_3ADCA0 *arg0) {
+    if (arg0->unk_08 & 1) return;
+    switch (arg0->unk_00) {
     case 0:
     case 1:
     case 2:
@@ -2401,10 +2298,6 @@ void func_84145B2C(void *arg0) {
 
 /* mkdraft:func_84145BA0 begin */
 
-extern void func_84141F20(u8 *arg0);
-extern void func_84142B78(void *);
-
-
 void func_84145BA0(u8 arg0) {
     s32 i;
 
@@ -2423,63 +2316,63 @@ void func_84145BA0(u8 arg0) {
     func_84140CFC(D_84186200);
     gSPDisplayList(D_800D0510++, D_84186A20);
     for (i = 0; i < 52; i++) {
-        func_84140F1C(D_84186188 + i * 0x28);
+        func_84140F1C(&D_84186188[i]);
     }
     gSPDisplayList(D_800D0510++, D_841869E0);
     func_8413F034();
     for (i = 0; i < 52; i++) {
-        func_84140F98(D_84186188 + i * 0x28);
+        func_84140F98(&D_84186188[i]);
     }
     func_8413EDCC();
     for (i = 0; i < 52; i++) {
-        func_84141020(D_84186188 + i * 0x28);
+        func_84141020(&D_84186188[i]);
     }
     func_8413F1F8();
     for (i = 0; i < 52; i++) {
-        func_841410A0(D_84186188 + i * 0x28);
+        func_841410A0(&D_84186188[i]);
     }
     func_8413F27C();
     for (i = 0; i < 52; i++) {
-        func_84141BE0(D_84186188 + i * 0x28);
+        func_84141BE0(&D_84186188[i]);
     }
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
     for (i = 0; i < 52; i++) {
-        func_84141F20(D_84186188 + i * 0x28);
+        func_84141F20(&D_84186188[i]);
     }
     for (i = 0; i < 52; i++) {
-        func_84141768(D_84186188 + i * 0x28);
+        func_84141768(&D_84186188[i]);
     }
     func_8413F82C();
     for (i = 0; i < 52; i++) {
-        func_8414216C(D_84186188 + i * 0x28);
+        func_8414216C(&D_84186188[i]);
     }
     func_8413FA34();
     for (i = 0; i < 52; i++) {
-        func_841420A4(D_84186188 + i * 0x28);
+        func_841420A4(&D_84186188[i]);
     }
     for (i = 0; i < 52; i++) {
-        func_841427DC(D_84186188 + i * 0x28);
+        func_841427DC(&D_84186188[i]);
     }
     for (i = 0; i < 52; i++) {
-        func_84142B78(D_84186188 + i * 0x28);
+        func_84142B78(&D_84186188[i]);
     }
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
     func_8413FAB8();
     for (i = 0; i < 52; i++) {
-        func_84142DCC(D_84186188 + i * 0x28);
+        func_84142DCC(&D_84186188[i]);
     }
     func_84142E44(D_841868B8);
     func_8413F300();
     for (i = 0; i < 52; i++) {
-        func_84143D8C(D_84186188 + i * 0x28);
+        func_84143D8C(&D_84186188[i]);
     }
     func_8413E63C(0, 0, 0, 0);
     for (i = 0; i < 52; i++) {
-        func_84145B2C(D_84186188 + i * 0x28);
+        func_84145B2C(&D_84186188[i]);
     }
     gSPDisplayList(D_800D0510++, D_80094DE0);
     for (i = 0; i < 52; i++) {
-        func_84145744(D_84186188 + i * 0x28);
+        func_84145744(&D_84186188[i]);
     }
     gSPDisplayList(D_800D0510++, D_84186A60);
     func_84140D68(D_84186278);
@@ -2488,7 +2381,7 @@ void func_84145BA0(u8 arg0) {
     Font_ResetDrawState();
     Font_SetActive(2, -1);
     for (i = 0; i < 52; i++) {
-        func_84144C88(D_84186188 + i * 0x28);
+        func_84144C88(&D_84186188[i]);
     }
     Font_EndDraw();
 }
@@ -2503,7 +2396,6 @@ void func_8414605C(void) {
 
 /* mkdraft:func_841460C0 begin */
 
-
 u8 *func_841460C0(u8 arg0, u8 arg1, u8 arg2) {
     u8 *result = NULL;
 
@@ -2513,261 +2405,258 @@ u8 *func_841460C0(u8 arg0, u8 arg1, u8 arg2) {
     // cases 16-29 return fixed tables outside the blob. Unlisted areas return NULL.
     switch (arg0) {
     case 0:
-        result = &D_84186188[arg1 * 5 * sizeof(unk_3ADCA0)];
+        result = &D_84186188[arg1 * 5];
         break;
     case 1:
-        result = &D_84186188[(arg1 * 3 * sizeof(unk_3ADCA0)) + 0x28];
+        result = &D_84186188[arg1 * 3 + 1];
         break;
-    case 2: result = &D_84186188[(arg1 * 0x28) + 0x50]; break;
-    case 3: result = &D_84186188[(arg1 * 0x28) + 0xF0]; break;
-    case 4: result = &D_84186188[(arg1 * 0x28) + 0x140]; break;
-    case 5: result = &D_84186188[(arg1 * 0x28) + 0x190]; break;
-    case 6: result = &D_84186188[(arg1 * 0x28) + 0x1E0]; break;
-    case 7: result = &D_84186188[(arg1 * 0x28) + 0x230]; break;
-    case 8: result = &D_84186188[(arg1 * 0x28) + 0x280]; break;
-    case 9: result = &D_84186188[(arg1 * 0x28) + 0x2D0]; break;
-    case 10: result = &D_84186188[(arg1 * 0x28) + 0x320]; break;
+    case 2: result = &D_84186188[arg1 + 2]; break;
+    case 3: result = &D_84186188[arg1 + 6]; break;
+    case 4: result = &D_84186188[arg1 + 8]; break;
+    case 5: result = &D_84186188[arg1 + 10]; break;
+    case 6: result = &D_84186188[arg1 + 12]; break;
+    case 7: result = &D_84186188[arg1 + 14]; break;
+    case 8: result = &D_84186188[arg1 + 16]; break;
+    case 9: result = &D_84186188[arg1 + 18]; break;
+    case 10: result = &D_84186188[arg1 + 20]; break;
     case 11:
-        result = &D_84186188[(arg1 * 0x28) + (arg2 * 2 * sizeof(unk_3ADCA0)) + 0x370];
+        result = &D_84186188[arg1 + arg2 * 2 + 22];
         break;
-    case 12: result = &D_84186188[(arg1 * 0x28) + 0x410]; break;
-    case 13: result = &D_84186188[(arg1 * 0x28) + 0x460]; break;
-    case 14: result = &D_84186188[(arg1 * 0x28) + 0x4B0]; break;
-    case 15: result = &D_84186188[(arg1 * 0x28) + 0x500]; break;
+    case 12: result = &D_84186188[arg1 + 26]; break;
+    case 13: result = &D_84186188[arg1 + 28]; break;
+    case 14: result = &D_84186188[arg1 + 30]; break;
+    case 15: result = &D_84186188[arg1 + 32]; break;
     case 16: result = D_841866D8; break;
     case 17: result = D_84186700; break;
     case 18: result = D_84186728; break;
-    case 19: result = &D_84186188[(arg1 * 0x28) + 0x5C8]; break;
-    case 20: result = &D_84186188[(arg1 * 0x28) + 0x618]; break;
+    case 19: result = &D_84186188[arg1 + 37]; break;
+    case 20: result = &D_84186188[arg1 + 39]; break;
     case 21: result = D_841867F0; break;
-    case 22: result = &D_84186188[(arg1 * 0x28) + 0x690]; break;
+    case 22: result = &D_84186188[arg1 + 42]; break;
     case 23: result = D_84186868; break;
     case 24: result = D_84186890; break;
     case 25: result = D_841868B8; break;
     case 27: result = D_84186908; break;
     case 29: result = D_84186930; break;
-    case 28: result = &D_84186188[(arg1 * 0x28) + 0x7D0]; break;
+    case 28: result = &D_84186188[arg1 + 50]; break;
     }
     return result;
 }
 /* mkdraft:func_841460C0 end */
 
-void func_8414640C(u8 *arg0) {
-    u8 index = arg0[1];
-    *(u16 *)(arg0 + 0xA) = D_84186BAC[index];
-    *(u16 *)(arg0 + 0xC) = D_84186BB0[index];
-    ((unk_3ADCA0 *)arg0)->unk_0E = D_84186BB4;
-    ((unk_3ADCA0 *)arg0)->unk_10 = D_84186BB8;
+void func_8414640C(unk_3ADCA0 *arg0) {
+    u8 index = arg0->unk_01;
+    arg0->unk_0A = D_84186BAC[index];
+    arg0->unk_0C = D_84186BB0[index];
+    arg0->unk_0E = D_84186BB4;
+    arg0->unk_10 = D_84186BB8;
 }
 
-void func_84146450(u8 *arg0) {
-    u8 index = arg0[1];
-    *(u16 *)(arg0 + 0xA) = D_84186BAC[index];
-    *(u16 *)(arg0 + 0xC) = D_84186BC4[index];
-    ((unk_3ADCA0 *)arg0)->unk_0E = D_84186BB4;
-    ((unk_3ADCA0 *)arg0)->unk_10 = D_84186BC8;
+void func_84146450(unk_3ADCA0 *arg0) {
+    u8 index = arg0->unk_01;
+    arg0->unk_0A = D_84186BAC[index];
+    arg0->unk_0C = D_84186BC4[index];
+    arg0->unk_0E = D_84186BB4;
+    arg0->unk_10 = D_84186BC8;
 }
 
-void func_84146494(u8 *arg0) {
-    u8 index = arg0[1];
-    *(u16 *)(arg0 + 0xA) = D_84186BA0[index];
-    *(u16 *)(arg0 + 0xC) = D_84186BA4[index];
-    ((unk_3ADCA0 *)arg0)->unk_0E = D_84186BA8;
-    ((unk_3ADCA0 *)arg0)->unk_10 = D_84186BA8;
+void func_84146494(unk_3ADCA0 *arg0) {
+    u8 index = arg0->unk_01;
+    arg0->unk_0A = D_84186BA0[index];
+    arg0->unk_0C = D_84186BA4[index];
+    arg0->unk_0E = D_84186BA8;
+    arg0->unk_10 = D_84186BA8;
 }
 
-void func_841464D8(u8 *arg0) {
-    u8 index = arg0[1];
-    *(u16 *)(arg0 + 0xA) = D_84186BF4[index];
-    *(u16 *)(arg0 + 0xC) = D_84186BF8[index];
+void func_841464D8(unk_3ADCA0 *arg0) {
+    u8 index = arg0->unk_01;
+    arg0->unk_0A = D_84186BF4[index];
+    arg0->unk_0C = D_84186BF8[index];
 }
 
-void func_84146504(u8 *arg0, u8 arg1) {
-    u8 index = arg0[1];
-    *(u16 *)(arg0 + 0xA) = *(u16 *)((u8 *)D_84186C00 + (arg1 << 2) + (index << 1));
-    *(u16 *)(arg0 + 0xC) = *(u16 *)((u8 *)D_84186C0C + (index << 1));
+void func_84146504(unk_3ADCA0 *arg0, u8 arg1) {
+    u8 index = arg0->unk_01;
+    arg0->unk_0A = D_84186C00[arg1][index];
+    arg0->unk_0C = D_84186C0C[index];
 }
 
-void func_84146540(u8 *arg0) {
-    u8 index = arg0[1];
-    *(u16 *)(arg0 + 0xA) = D_84186C2C[index];
-    *(u16 *)(arg0 + 0xC) = D_84186C30[index];
-    *(u16 *)(arg0 + 0x12) = D_84186C34;
-    *(u16 *)(arg0 + 0x14) = D_84186C3C;
-    ((unk_3ADCA0 *)arg0)->unk_16 = D_84186C36;
-    ((unk_3ADCA0 *)arg0)->unk_18 = D_84186C3E;
-    ((unk_3ADCA0 *)arg0)->unk_1A = D_84186C38;
-    ((unk_3ADCA0 *)arg0)->unk_1C = D_84186C40;
-    ((unk_3ADCA0 *)arg0)->unk_1E = D_84186C3A;
-    ((unk_3ADCA0 *)arg0)->unk_20 = D_84186C42;
+void func_84146540(unk_3ADCA0 *arg0) {
+    u8 index = arg0->unk_01;
+    arg0->unk_0A = D_84186C2C[index];
+    arg0->unk_0C = D_84186C30[index];
+    arg0->unk_12 = D_84186C34;
+    arg0->unk_14 = D_84186C3C;
+    arg0->unk_16 = D_84186C36;
+    arg0->unk_18 = D_84186C3E;
+    arg0->unk_1A = D_84186C38;
+    arg0->unk_1C = D_84186C40;
+    arg0->unk_1E = D_84186C3A;
+    arg0->unk_20 = D_84186C42;
 }
 
-void func_841465CC(u8 *arg0) {
-    u8 index = arg0[1];
-    *(u16 *)(arg0 + 0xA) = D_84186C8C[index];
-    *(u16 *)(arg0 + 0xC) = D_84186C90[index];
-    ((unk_3ADCA0 *)arg0)->unk_0E = D_84186C94;
-    ((unk_3ADCA0 *)arg0)->unk_10 = D_84186C98;
+void func_841465CC(unk_3ADCA0 *arg0) {
+    u8 index = arg0->unk_01;
+    arg0->unk_0A = D_84186C8C[index];
+    arg0->unk_0C = D_84186C90[index];
+    arg0->unk_0E = D_84186C94;
+    arg0->unk_10 = D_84186C98;
 }
 
-extern u8 * sBattleTeams;
-void func_84146610(u8 *arg0) {
-    u8 index = arg0[1];
-    u8 subindex = arg0[2];
-    *(u16 *)(arg0 + 0xA) = D_84186CD4[index];
-    if (index == 1 && subindex == 0 && ((u8 **)&sBattleTeams)[index][2] == 1) {
-        *(u16 *)(arg0 + 0xC) = D_84186CDE;
+void func_84146610(unk_3ADCA0 *arg0) {
+    u8 index = arg0->unk_01;
+    u8 subindex = arg0->unk_02[0];
+    arg0->unk_0A = D_84186CD4[index];
+    if (index == 1 && subindex == 0 && sBattleTeams[index]->trainerType == 1) {
+        arg0->unk_0C = D_84186CDE;
     } else {
-        *(u16 *)(arg0 + 0xC) = D_84186CD8[index * 2 + subindex];
+        arg0->unk_0C = D_84186CD8[index * 2 + subindex];
     }
-    ((unk_3ADCA0 *)arg0)->unk_12 = ((unk_3ADCA0 *)arg0)->unk_0A;
-    ((unk_3ADCA0 *)arg0)->unk_14 = ((unk_3ADCA0 *)arg0)->unk_0C;
-    ((unk_3ADCA0 *)arg0)->unk_0E = D_84186CE4;
-    ((unk_3ADCA0 *)arg0)->unk_10 = D_84186CE8;
+    arg0->unk_12 = arg0->unk_0A;
+    arg0->unk_14 = arg0->unk_0C;
+    arg0->unk_0E = D_84186CE4;
+    arg0->unk_10 = D_84186CE8;
 }
 
-void func_841466B0(void *arg0) {
+void func_841466B0(unk_3ADCA0 *arg0) {
     s32 index;
-    s32 offset;
 
-    index = ((unk_3ADCA0 *)arg0)->unk_01;
-    offset = index << 1;
-    *(u16 *)((u8 *)arg0 + 0xA) = *(u16 *)((u8 *)D_84186CD4 + offset);
-    *(u16 *)((u8 *)arg0 + 0xC) = *(u16 *)((u8 *)D_84186CE0 + offset);
-    ((unk_3ADCA0 *)arg0)->unk_0E = D_84186CE4;
-    ((unk_3ADCA0 *)arg0)->unk_10 = D_84186CEC;
-    ((unk_3ADCA0 *)arg0)->unk_12 = ((unk_3ADCA0 *)arg0)->unk_0A;
-    ((unk_3ADCA0 *)arg0)->unk_14 = ((unk_3ADCA0 *)arg0)->unk_0C;
+    index = arg0->unk_01;
+    arg0->unk_0A = D_84186CD4[index];
+    arg0->unk_0C = D_84186CE0[index];
+    arg0->unk_0E = D_84186CE4;
+    arg0->unk_10 = D_84186CEC;
+    arg0->unk_12 = arg0->unk_0A;
+    arg0->unk_14 = arg0->unk_0C;
 }
 
-void func_84146704(u8 *arg0) {
-    u8 index = arg0[1];
-    *(u16 *)(arg0 + 0xA) = D_84186D3C[index];
-    *(u16 *)(arg0 + 0xC) = D_84186D40[index];
-    ((unk_3ADCA0 *)arg0)->unk_0E = D_84186D44;
-    ((unk_3ADCA0 *)arg0)->unk_10 = D_84186D48;
+void func_84146704(unk_3ADCA0 *arg0) {
+    u8 index = arg0->unk_01;
+    arg0->unk_0A = D_84186D3C[index];
+    arg0->unk_0C = D_84186D40[index];
+    arg0->unk_0E = D_84186D44;
+    arg0->unk_10 = D_84186D48;
 }
 
-void func_84146748(u8 *arg0) {
-    u8 index = arg0[1];
-    *(u16 *)(arg0 + 0xA) = D_84186DD8[index];
-    *(u16 *)(arg0 + 0xC) = D_84186DDC[index];
-    ((unk_3ADCA0 *)arg0)->unk_0E = D_84186DE0;
-    ((unk_3ADCA0 *)arg0)->unk_10 = D_84186DE4;
-    *(u16 *)(arg0 + 0x12) = D_8419D7A4[0] - D_84186DEC;
-    *(u16 *)(arg0 + 0x14) = D_84186DF8;
-    ((unk_3ADCA0 *)arg0)->unk_16 = D_8419D7A4[1] - D_84186DEC;
-    ((unk_3ADCA0 *)arg0)->unk_18 = D_84186DF8;
+void func_84146748(unk_3ADCA0 *arg0) {
+    u8 index = arg0->unk_01;
+    arg0->unk_0A = D_84186DD8[index];
+    arg0->unk_0C = D_84186DDC[index];
+    arg0->unk_0E = D_84186DE0;
+    arg0->unk_10 = D_84186DE4;
+    arg0->unk_12 = D_8419D7A4[0] - D_84186DEC;
+    arg0->unk_14 = D_84186DF8;
+    arg0->unk_16 = D_8419D7A4[1] - D_84186DEC;
+    arg0->unk_18 = D_84186DF8;
 }
 
-void func_841467D4(u8 *arg0) {
-    *(u16 *)(arg0 + 0xA) = D_84186E00;
-    *(u16 *)(arg0 + 0xC) = D_84186E04;
-    ((unk_3ADCA0 *)arg0)->unk_0E = D_84186E08;
-    ((unk_3ADCA0 *)arg0)->unk_10 = D_84186E0C;
+void func_841467D4(unk_3ADCA0 *arg0) {
+    arg0->unk_0A = D_84186E00;
+    arg0->unk_0C = D_84186E04;
+    arg0->unk_0E = D_84186E08;
+    arg0->unk_10 = D_84186E0C;
 }
 
-void func_84146808(u8 *arg0) {
-    u8 index = arg0[1];
-    *(u16 *)(arg0 + 0xA) = D_84186E2C[index];
-    *(u16 *)(arg0 + 0xC) = D_84186E30[index];
-    ((unk_3ADCA0 *)arg0)->unk_0E = D_84186E34;
-    ((unk_3ADCA0 *)arg0)->unk_10 = D_84186E38;
-    *(u16 *)(arg0 + 0x12) = D_84186E3C;
-    *(u16 *)(arg0 + 0x14) = D_84186E40[index];
-    ((unk_3ADCA0 *)arg0)->unk_16 = D_84186E44;
-    ((unk_3ADCA0 *)arg0)->unk_18 = D_84186E48[index];
+void func_84146808(unk_3ADCA0 *arg0) {
+    u8 index = arg0->unk_01;
+    arg0->unk_0A = D_84186E2C[index];
+    arg0->unk_0C = D_84186E30[index];
+    arg0->unk_0E = D_84186E34;
+    arg0->unk_10 = D_84186E38;
+    arg0->unk_12 = D_84186E3C;
+    arg0->unk_14 = D_84186E40[index];
+    arg0->unk_16 = D_84186E44;
+    arg0->unk_18 = D_84186E48[index];
 }
 
-void func_84146884(u8 *arg0) {
+void func_84146884(unk_3ADCA0 *arg0) {
     u8 temp_v0;
-    u8 **temp_v1;
+    BattleTeam **temp_v1;
     s32 temp_a1;
     s32 temp_a1_2;
 
-    temp_v0 = arg0[1];
-    temp_v1 = &((u8 **)&sBattleTeams)[temp_v0];
+    temp_v0 = arg0->unk_01;
+    temp_v1 = &sBattleTeams[temp_v0];
     temp_a1 = temp_v0 * 2;
-    if ((*temp_v1)[2] == 1) {
+    if ((*temp_v1)->trainerType == 1) {
         temp_a1_2 = temp_v0 * 2;
-        *(u16 *)(arg0 + 0xA) = *(u16 *)((u8 *)D_84186E4C + temp_a1_2);
-        if ((*temp_v1)[8] < 4) {
-            *(u16 *)(arg0 + 0xC) = *(u16 *)((u8 *)D_84186E50 + temp_a1_2);
+        arg0->unk_0A = D_84186E4C[temp_v0];
+        if ((*temp_v1)->pickedCount < 4) {
+            arg0->unk_0C = D_84186E50[temp_v0];
         } else {
-            *(u16 *)(arg0 + 0xC) = *(u16 *)((u8 *)D_84186E54 + temp_a1_2);
+            arg0->unk_0C = D_84186E54[temp_v0];
         }
-        ((unk_3ADCA0 *)arg0)->unk_0E = D_84186E60;
-        ((unk_3ADCA0 *)arg0)->unk_10 = D_84186E38;
-        ((unk_3ADCA0 *)arg0)->unk_12 = D_84186E6C;
-        ((unk_3ADCA0 *)arg0)->unk_14 = *(s16 *)((u8 *)D_84186E70 + temp_a1_2);
-        *(s16 *)(arg0 + 0x16) = D_84186E74;
-        *(s16 *)(arg0 + 0x18) = *(s16 *)((u8 *)D_84186E78 + temp_a1_2);
+        arg0->unk_0E = D_84186E60;
+        arg0->unk_10 = D_84186E38;
+        arg0->unk_12 = D_84186E6C;
+        arg0->unk_14 = D_84186E70[temp_v0];
+        arg0->unk_16 = D_84186E74;
+        arg0->unk_18 = D_84186E78[temp_v0];
         return;
     }
-    *(u16 *)(arg0 + 0xA) = *(u16 *)((u8 *)D_84186E58 + temp_a1);
-    *(u16 *)(arg0 + 0xC) = *(u16 *)((u8 *)D_84186E5C + temp_a1);
-    ((unk_3ADCA0 *)arg0)->unk_0E = D_84186E64;
-    ((unk_3ADCA0 *)arg0)->unk_10 = D_84186E68;
-    ((unk_3ADCA0 *)arg0)->unk_12 = D_84186E7C;
-    ((unk_3ADCA0 *)arg0)->unk_14 = D_84186E80;
-    *(s16 *)(arg0 + 0x16) = D_84186E84;
-    *(s16 *)(arg0 + 0x18) = D_84186E88;
+    arg0->unk_0A = D_84186E58[temp_v0];
+    arg0->unk_0C = D_84186E5C[temp_v0];
+    arg0->unk_0E = D_84186E64;
+    arg0->unk_10 = D_84186E68;
+    arg0->unk_12 = D_84186E7C;
+    arg0->unk_14 = D_84186E80;
+    arg0->unk_16 = D_84186E84;
+    arg0->unk_18 = D_84186E88;
 }
 
-void func_841469BC(u8 *arg0) {
-    u8 index = arg0[1];
-    *(u16 *)(arg0 + 0xA) = D_84186E8C[index];
-    *(u16 *)(arg0 + 0xC) = D_84186E90[index];
-    ((unk_3ADCA0 *)arg0)->unk_0E = D_84186E94;
-    ((unk_3ADCA0 *)arg0)->unk_10 = D_84186E98;
+void func_841469BC(unk_3ADCA0 *arg0) {
+    u8 index = arg0->unk_01;
+    arg0->unk_0A = D_84186E8C[index];
+    arg0->unk_0C = D_84186E90[index];
+    arg0->unk_0E = D_84186E94;
+    arg0->unk_10 = D_84186E98;
 }
 
-void func_84146A00(u8 *arg0) {
-    *(u16 *)(arg0 + 0xA) = D_84186EA4;
-    *(u16 *)(arg0 + 0xC) = D_84186EA8;
-    ((unk_3ADCA0 *)arg0)->unk_0E = D_84186EAC;
-    ((unk_3ADCA0 *)arg0)->unk_10 = D_84186EB0;
+void func_84146A00(unk_3ADCA0 *arg0) {
+    arg0->unk_0A = D_84186EA4;
+    arg0->unk_0C = D_84186EA8;
+    arg0->unk_0E = D_84186EAC;
+    arg0->unk_10 = D_84186EB0;
 }
 
-void func_84146A34(u8 *arg0) {
-    u8 index = arg0[1];
-    *(u16 *)(arg0 + 0xA) = D_84186E1C[index];
-    *(u16 *)(arg0 + 0xC) = D_84186E20;
-    ((unk_3ADCA0 *)arg0)->unk_0E = D_84186E24;
-    ((unk_3ADCA0 *)arg0)->unk_10 = D_84186E28;
+void func_84146A34(unk_3ADCA0 *arg0) {
+    u8 index = arg0->unk_01;
+    arg0->unk_0A = D_84186E1C[index];
+    arg0->unk_0C = D_84186E20;
+    arg0->unk_0E = D_84186E24;
+    arg0->unk_10 = D_84186E28;
 }
 
-void func_84146A74(u8 *arg0) {
-    u8 index = arg0[1];
-    *(u16 *)(arg0 + 0xA) = D_84186EF0[index];
-    *(u16 *)(arg0 + 0xC) = D_84186EF4[index];
-    ((unk_3ADCA0 *)arg0)->unk_0E = D_84186EF8;
-    ((unk_3ADCA0 *)arg0)->unk_10 = D_84186EFC;
+void func_84146A74(unk_3ADCA0 *arg0) {
+    u8 index = arg0->unk_01;
+    arg0->unk_0A = D_84186EF0[index];
+    arg0->unk_0C = D_84186EF4[index];
+    arg0->unk_0E = D_84186EF8;
+    arg0->unk_10 = D_84186EFC;
 }
 
 extern u16 D_84186ED8, D_84186EDC;
 
-void func_84146AB8(u8 *arg0) {
-    *(u16 *)(arg0 + 0xA) = D_84186ED8;
-    *(u16 *)(arg0 + 0xC) = D_84186EDC;
+void func_84146AB8(unk_3ADCA0 *arg0) {
+    arg0->unk_0A = D_84186ED8;
+    arg0->unk_0C = D_84186EDC;
 }
 
 extern u16 D_84186EE0, D_84186EE4;
 
-void func_84146AD4(u8 *arg0) {
-    *(u16 *)(arg0 + 0xA) = D_84186EE0;
-    *(u16 *)(arg0 + 0xC) = D_84186EE4;
+void func_84146AD4(unk_3ADCA0 *arg0) {
+    arg0->unk_0A = D_84186EE0;
+    arg0->unk_0C = D_84186EE4;
 }
 
 extern u16 D_84186EE8, D_84186EEC;
 
-void func_84146AF0(u8 *arg0) {
-    *(u16 *)(arg0 + 0xA) = D_84186EE8;
-    *(u16 *)(arg0 + 0xC) = D_84186EEC;
+void func_84146AF0(unk_3ADCA0 *arg0) {
+    arg0->unk_0A = D_84186EE8;
+    arg0->unk_0C = D_84186EEC;
 }
 
-void func_84146B0C(u8 *arg0, s32 arg1) {
-    switch (arg0[0]) {
+void func_84146B0C(unk_3ADCA0 *arg0, s32 arg1) {
+    switch (arg0->unk_00) {
     case 0: func_8414640C(arg0); break;
     case 1: func_84146450(arg0); break;
     case 2: func_84146494(arg0); break;
@@ -2775,8 +2664,8 @@ void func_84146B0C(u8 *arg0, s32 arg1) {
     case 4: func_84146504(arg0, 0); break;
     case 5: func_84146504(arg0, 1); break;
     case 6: func_84146504(arg0, 2); break;
-    case 7: func_84146504(arg0, arg0[1]); break;
-    case 8: func_84146504(arg0, arg0[1] ? 2 : (arg1 ? 0 : 1)); break;
+    case 7: func_84146504(arg0, arg0->unk_01); break;
+    case 8: func_84146504(arg0, arg0->unk_01 ? 2 : (arg1 ? 0 : 1)); break;
     case 9: func_84146540(arg0); break;
     case 10: func_841465CC(arg0); break;
     case 11: func_84146610(arg0); break;
@@ -2802,16 +2691,16 @@ void func_84146B0C(u8 *arg0, s32 arg1) {
     }
 }
 
-void func_84146CF8(u8 *arg0) {
-    u8 index = arg0[1];
-    *(u16 *)(arg0 + 0xA) = D_84186BAC[index];
-    *(u16 *)(arg0 + 0xC) = D_84186BB0[0];
-    ((unk_3ADCA0 *)arg0)->unk_0E = D_84186BB4;
-    ((unk_3ADCA0 *)arg0)->unk_10 = D_84186BC8;
+void func_84146CF8(unk_3ADCA0 *arg0) {
+    u8 index = arg0->unk_01;
+    arg0->unk_0A = D_84186BAC[index];
+    arg0->unk_0C = D_84186BB0[0];
+    arg0->unk_0E = D_84186BB4;
+    arg0->unk_10 = D_84186BC8;
 }
 
-void func_84146D38(u8 *arg0) {
-    switch (arg0[0]) {
+void func_84146D38(unk_3ADCA0 *arg0) {
+    switch (arg0->unk_00) {
         case 1:
             func_84146CF8(arg0);
             break;
@@ -2826,18 +2715,17 @@ void func_84146D38(u8 *arg0) {
     }
 }
 
-void func_84146D98(u8 *arg0, u8 *arg1) {
-    arg0[0x22] = arg1[0];
-    arg0[0x23] = arg1[1];
-    arg0[0x24] = arg1[2];
-    arg0[0x25] = 0xFF;
+void func_84146D98(unk_3ADCA0 *arg0, u8 *arg1) {
+    arg0->unk_22 = arg1[0];
+    arg0->unk_23 = arg1[1];
+    arg0->unk_24 = arg1[2];
+    arg0->unk_25 = 0xFF;
 }
 
-extern u8 BattleHud_GetSideControllerPort(u8, u8);
-void BattleUi_UpdateElementColor(u8 *element, s32 palette_index) {
-    switch (element[0]) {
+void BattleUi_UpdateElementColor(unk_3ADCA0 *element, s32 palette_index) {
+    switch (element->unk_00) {
     case 0:
-        func_84146D98(element, D_84186F44 + BattleHud_GetSideControllerPort(element[1], element[2]) * 3);
+        func_84146D98(element, D_84186F44 + BattleHud_GetSideControllerPort(element->unk_01, element->unk_02[0]) * 3);
         break;
     case 1:
     case 2:
@@ -2849,11 +2737,11 @@ void BattleUi_UpdateElementColor(u8 *element, s32 palette_index) {
     case 14:
     case 15:
     case 28:
-        func_84146D98(element, D_84186F50 + BattleHud_GetSideControllerPort(element[1], element[2]) * 3);
+        func_84146D98(element, D_84186F50 + BattleHud_GetSideControllerPort(element->unk_01, element->unk_02[0]) * 3);
         break;
     case 16:
     case 17:
-        func_84146D98(element, D_84186F50 + element[2] * 3);
+        func_84146D98(element, D_84186F50 + element->unk_02[0] * 3);
         break;
     case 4:
         func_84146D98(element, D_84186F68);
@@ -2882,42 +2770,41 @@ void BattleUi_UpdateElementColor(u8 *element, s32 palette_index) {
     }
 }
 
-void func_84146F24(u8 *arg0, s32 arg1, u8 arg2) {
-    switch (arg0[0]) {
+void func_84146F24(unk_3ADCA0 *arg0, s32 arg1, u8 arg2) {
+    switch (arg0->unk_00) {
         case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 18: case 19:
-            arg0[9] = D_84186F00 + arg1 - arg0[9];
+            arg0->unk_09 = D_84186F00 + arg1 - arg0->unk_09;
             break;
         case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 20:
-            arg0[9] = D_84186F08 + arg1 - arg0[9] + 1;
+            arg0->unk_09 = D_84186F08 + arg1 - arg0->unk_09 + 1;
             if (arg2 == 10) {
-                if (D_84186F08 < arg0[9]) {
-                    arg0[9] = D_84186F08;
+                if (D_84186F08 < arg0->unk_09) {
+                    arg0->unk_09 = D_84186F08;
                 }
-            } else if (D_84186F04 < arg0[9]) {
-                arg0[9] = D_84186F04;
+            } else if (D_84186F04 < arg0->unk_09) {
+                arg0->unk_09 = D_84186F04;
             }
             break;
         case 23:
-            arg0[9] = D_84186F34 + arg1;
+            arg0->unk_09 = D_84186F34 + arg1;
             break;
         case 24:
-            arg0[9] = 32;
+            arg0->unk_09 = 32;
             break;
         default:
-            arg0[9] = D_84186F00 + arg1;
+            arg0->unk_09 = D_84186F00 + arg1;
             break;
     }
-    arg0[3] = arg2;
+    arg0->unk_02[1] = arg2;
 }
 
-
-void func_84147008(u8 *arg0, u8 arg1) {
+void func_84147008(unk_3ADCA0 *arg0, u8 arg1) {
     s32 var0;
     s32 var1;
 
     var0 = (arg1 == 0xF) ? 1 : -1;
-    var1 = (arg0[1] != 0) ? 1 : -1;
-    switch (arg0[0]) {
+    var1 = (arg0->unk_01 != 0) ? 1 : -1;
+    switch (arg0->unk_00) {
     case 0:
     case 1:
     case 2:
@@ -2925,22 +2812,19 @@ void func_84147008(u8 *arg0, u8 arg1) {
     case 16:
     case 17:
     case 18:
-        ((unk_3ADCA0 *)arg0)->unk_0A += D_84186F0C * var0 * var1;
+        arg0->unk_0A += D_84186F0C * var0 * var1;
         break;
     case 4:
     case 5:
     case 6:
     case 7:
     case 8:
-        ((unk_3ADCA0 *)arg0)->unk_0C += D_84186F10 * var0 * var1;
+        arg0->unk_0C += D_84186F10 * var0 * var1;
         break;
     }
 }
 
-extern void BattleUi_UpdateElementColor(u8 * , s32);
-extern void func_84146F24(u8 * , s32, u8);
-extern void func_84147008(u8 * , u8);
-void func_841470C4(u8 * arg0, u8 arg1, u32 arg2) {
+void func_841470C4(unk_3ADCA0 *arg0, u8 arg1, u32 arg2) {
   if (arg0 == NULL) return;
   switch (arg1) {
   case 1:
@@ -2953,33 +2837,33 @@ void func_841470C4(u8 * arg0, u8 arg1, u32 arg2) {
     BattleUi_UpdateElementColor(arg0, arg2);
     break;
   case 4:
-    arg0[8] |= arg2;
+    arg0->unk_08 |= arg2;
     break;
   case 5:
-    arg0[8] &= ~arg2;
+    arg0->unk_08 &= ~arg2;
     break;
   case 6:
-    arg0[1] = arg2;
+    arg0->unk_01 = arg2;
     break;
   case 7:
-    ((unk_3ADCA0 *)arg0)->unk_04 = arg2;
+    arg0->unk_04 = arg2;
     break;
   case 8:
-    arg0[2] = arg2;
+    arg0->unk_02[0] = arg2;
     break;
   case 9:
-    arg0[9] = 0;
-    arg0[3] = 0;
+    arg0->unk_09 = 0;
+    arg0->unk_02[1] = 0;
     break;
   case 10:
   case 13:
     func_84146F24(arg0, arg2, arg1);
-    arg0[8] &= 0xFFF7;
+    arg0->unk_08 &= 0xFFF7;
     break;
   case 11:
   case 12:
     func_84146F24(arg0, arg2, arg1);
-    arg0[8] |= 8;
+    arg0->unk_08 |= 8;
     break;
   case 14:
     func_84147008(arg0, arg1);
@@ -2988,43 +2872,40 @@ void func_841470C4(u8 * arg0, u8 arg1, u32 arg2) {
     func_84147008(arg0, arg1);
     break;
   case 16:
-    arg0[3] = arg1;
-    if (arg2 >= 8) arg0[9] = 7;
-    else arg0[9] = arg2;
+    arg0->unk_02[1] = arg1;
+    if (arg2 >= 8) arg0->unk_09 = 7;
+    else arg0->unk_09 = arg2;
     break;
   case 17:
-    arg0[3] = arg1;
-    arg0[9] = D_84186F38;
+    arg0->unk_02[1] = arg1;
+    arg0->unk_09 = D_84186F38;
     break;
   default:
     break;
   }
 }
 
-extern u8 *func_841460C0(u8, u8, u8);
-extern void func_841470C4(u8 *, u8, u32);
 void func_84147228(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     func_841470C4(func_841460C0(arg0, arg1, arg2), arg3, arg4);
 }
 
-void func_84147270(u8 *arg0, u8 arg1, s16 arg2) {
+void func_84147270(unk_3ADCA0 *arg0, u8 arg1, s16 arg2) {
     if (arg2 > 0) {
-        arg0[0x25] = ((arg1 - arg0[9]) * 0xFF + 0xFF) / arg1;
-        if (arg2 == arg0[9]) arg0[8] &= ~2;
+        arg0->unk_25 = ((arg1 - arg0->unk_09) * 0xFF + 0xFF) / arg1;
+        if (arg2 == arg0->unk_09) arg0->unk_08 &= ~2;
     } else if (arg2 < 0) {
-        arg0[0x25] = (arg0[9] * 0xFF) / arg1;
-        if (-arg2 == arg0[9]) arg0[8] |= 2;
-    } else arg0[8] &= ~2;
+        arg0->unk_25 = (arg0->unk_09 * 0xFF) / arg1;
+        if (arg0->unk_09 == -arg2) arg0->unk_08 |= 2;
+    } else arg0->unk_08 &= ~2;
 }
 
-extern void func_84147270(u8 *arg0, u8 arg1, s16 arg2);
-void func_8414735C(u8 *arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4)
+void func_8414735C(unk_3ADCA0 *arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4)
 {
     s32 direction;
     s32 sign;
     s32 value;
 
-    value = arg0[1];
+    value = arg0->unk_01;
     direction = value ? -1 : 1;
     if (arg1 > 0) {
         sign = 1;
@@ -3032,14 +2913,14 @@ void func_8414735C(u8 *arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4)
         sign = -1;
     }
     value = arg3;
-    if (value >= arg0[9]) {
-        arg0[8] &= ~1;
+    if (value >= arg0->unk_09) {
+        arg0->unk_08 &= ~1;
         if (arg2 < 0) {
-            ((unk_3ADCA0 *)arg0)->unk_0A += sign * direction * D_84186F13[arg0[9]];
+            arg0->unk_0A += sign * direction * D_84186F13[arg0->unk_09];
         } else if (arg2 > 0) {
-            ((unk_3ADCA0 *)arg0)->unk_0A += sign * direction * D_84186F14[value + arg0[9] * -1];
+            arg0->unk_0A += sign * direction * D_84186F14[value + arg0->unk_09 * -1];
         } else {
-            ((unk_3ADCA0 *)arg0)->unk_0A += arg1 * direction / value;
+            arg0->unk_0A += arg1 * direction / value;
         }
         func_84147270(arg0, arg3, arg4);
     }
@@ -3047,13 +2928,13 @@ void func_8414735C(u8 *arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4)
 
 /* mkdraft:func_841474B4 begin */
 
-void func_841474B4(u8 *arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4)
+void func_841474B4(unk_3ADCA0 *arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4)
 {
     s32 direction;
     s32 sign;
     s32 value;
 
-    value = arg0[1];
+    value = arg0->unk_01;
     direction = value ? -1 : 1;
     if (arg1 > 0) {
         sign = 1;
@@ -3061,59 +2942,56 @@ void func_841474B4(u8 *arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4)
         sign = -1;
     }
     value = arg3;
-    if (value >= arg0[9]) {
-        arg0[8] &= ~1;
+    if (value >= arg0->unk_09) {
+        arg0->unk_08 &= ~1;
         if (arg2 < 0) {
-            ((unk_3ADCA0 *)arg0)->unk_0C += sign * direction * D_84186F1B[arg0[9]];
+            arg0->unk_0C += sign * direction * D_84186F1B[arg0->unk_09];
         } else if (arg2 > 0) {
-            ((unk_3ADCA0 *)arg0)->unk_0C += sign * direction * D_84186F1C[value + arg0[9] * -1];
+            arg0->unk_0C += sign * direction * D_84186F1C[value + arg0->unk_09 * -1];
         } else {
-            ((unk_3ADCA0 *)arg0)->unk_0C += arg1 * direction / value;
+            arg0->unk_0C += arg1 * direction / value;
         }
         func_84147270(arg0, arg3, arg4);
     }
 }
 /* mkdraft:func_841474B4 end */
 
-void func_8414760C(void *arg0, s16 arg1, u8 arg2, s16 arg3) {
+void func_8414760C(unk_3ADCA0 *arg0, s16 arg1, u8 arg2, s16 arg3) {
     u8 index;
-    if (arg2 < ((u8 *)arg0)[9]) return;
-    index = (arg1 > 0) ? (arg2 - ((u8 *)arg0)[9]) : (((u8 *)arg0)[9] - 1);
-    ((unk_3ADCA0 *)arg0)->unk_12 = D_84186C34 + D_84186F2C[index];
-    *(s16 *)((u8 *)arg0 + 0x18) = ((s16 *)&D_84186C3C)[1] + D_84186F24[index];
-    *(s16 *)((u8 *)arg0 + 0x1A) = ((s16 *)&D_84186C34)[2] - D_84186F2C[index];
-    *(s16 *)((u8 *)arg0 + 0x20) = ((s16 *)&D_84186C3C)[3] - D_84186F24[index];
-    ((u8 *)arg0)[8] &= 0xFFFE;
+    if (arg2 < arg0->unk_09) return;
+    index = (arg1 > 0) ? (arg2 - arg0->unk_09) : (arg0->unk_09 - 1);
+    arg0->unk_12 = D_84186C34 + D_84186F2C[index];
+    arg0->unk_18 = ((s16 *)&D_84186C3C)[1] + D_84186F24[index];
+    arg0->unk_1A = ((s16 *)&D_84186C34)[2] - D_84186F2C[index];
+    arg0->unk_20 = ((s16 *)&D_84186C3C)[3] - D_84186F24[index];
+    arg0->unk_08 &= 0xFFFE;
     func_84147270(arg0, arg2, arg3);
 }
 
 /* mkdraft:func_841476E0 begin */
-extern void func_84146B0C(u8 *, s32);
-extern void func_84147270(u8 *, u8, s16);
 
-
-void func_841476E0(u8 *arg0, s16 arg1, u8 arg2, u8 arg3, s32 arg4) {
-    if (arg3 >= arg0[9]) {
+void func_841476E0(unk_3ADCA0 *arg0, s16 arg1, u8 arg2, u8 arg3, s32 arg4) {
+    if (arg3 >= arg0->unk_09) {
         s16 divisor = 30;
         s16 x_step;
         s16 y_step;
         u8 step_count;
 
         func_84146B0C(arg0, 0);
-        x_step = *(s16 *)(arg0 + 14) / divisor;
-        y_step = *(s16 *)(arg0 + 16) / divisor;
-        if (arg2 < arg0[9]) {
+        x_step = *(s16 *)&arg0->unk_0E / divisor;
+        y_step = *(s16 *)&arg0->unk_10 / divisor;
+        if (arg2 < arg0->unk_09) {
             if (arg1 > 0) {
-                step_count = arg0[9] - arg2;
+                step_count = arg0->unk_09 - arg2;
             } else {
-                step_count = arg3 - arg0[9] + 1;
+                step_count = arg3 - arg0->unk_09 + 1;
             }
-            ((unk_3ADCA0 *)arg0)->unk_0A += x_step * step_count;
-            ((unk_3ADCA0 *)arg0)->unk_0C += y_step * step_count;
-            *(s16 *)(arg0 + 14) -= x_step * step_count * 2;
-            *(s16 *)(arg0 + 16) -= y_step * step_count * 2;
+            arg0->unk_0A += x_step * step_count;
+            arg0->unk_0C += y_step * step_count;
+            *(s16 *)&arg0->unk_0E -= x_step * step_count * 2;
+            *(s16 *)&arg0->unk_10 -= y_step * step_count * 2;
         }
-        arg0[8] &= ~1;
+        arg0->unk_08 &= ~1;
         func_84147270(arg0, arg3, arg4);
     }
 }
@@ -3126,7 +3004,7 @@ void func_841476E0(u8 *arg0, s16 arg1, u8 arg2, u8 arg3, s32 arg4) {
 // modulo 32, so a step of 2 or more scales by 2^(step - 2). The width is multiplied by arg2
 // (func_84147A9C and func_84147B20 pass 1.33f) and the rectangle is centered on the 320x240
 // screen.
-void func_8414782C(void *arg0, s16 arg1, f32 arg2) {
+void func_8414782C(unk_3ADCA0 *arg0, s16 arg1, f32 arg2) {
     u8 step;
     u16 *image;
     u16 width;
@@ -3134,9 +3012,9 @@ void func_8414782C(void *arg0, s16 arg1, f32 arg2) {
     s32 scaledWidth;
 
     if (arg1 > 0) {
-        step = ((u8 *)arg0)[9] - 1;
+        step = arg0->unk_09 - 1;
     } else {
-        step = D_84186F34 - ((u8 *)arg0)[9];
+        step = D_84186F34 - arg0->unk_09;
     }
     image = ResourceManager_GetTexture(343, 0);
     width = Texture_GetWidth(image);
@@ -3146,67 +3024,64 @@ void func_8414782C(void *arg0, s16 arg1, f32 arg2) {
     } else {
         scaledWidth = 0;
     }
-    *(s16 *)((u8 *)arg0 + 0xE) = (f32)scaledWidth * arg2;
+    *(s16 *)&arg0->unk_0E = (f32)scaledWidth * arg2;
     if (step > 0) {
-        *(s16 *)((u8 *)arg0 + 0x10) = (u16)height << (step + 30);
+        *(s16 *)&arg0->unk_10 = (u16)height << (step + 30);
     } else {
-        *(s16 *)((u8 *)arg0 + 0x10) = 0;
+        *(s16 *)&arg0->unk_10 = 0;
     }
-    ((u8 *)arg0)[0x25] = 0xFF;
-    ((u8 *)arg0)[0x22] = 0;
-    ((u8 *)arg0)[0x23] = 0;
-    ((u8 *)arg0)[0x24] = 0;
-    ((u8 *)arg0)[8] &= ~3;
-    ((unk_3ADCA0 *)arg0)->unk_0A = (320 - *(s16 *)((u8 *)arg0 + 0xE)) / 2;
-    ((unk_3ADCA0 *)arg0)->unk_0C = (240 - *(s16 *)((u8 *)arg0 + 0x10)) / 2;
+    arg0->unk_25 = 0xFF;
+    arg0->unk_22 = 0;
+    arg0->unk_23 = 0;
+    arg0->unk_24 = 0;
+    arg0->unk_08 &= ~3;
+    arg0->unk_0A = (320 - *(s16 *)&arg0->unk_0E) / 2;
+    arg0->unk_0C = (240 - *(s16 *)&arg0->unk_10) / 2;
 }
 
-void func_84147968(void *arg0, s16 arg1) {
+void func_84147968(unk_3ADCA0 *arg0, s16 arg1) {
     s32 var_v0;
 
     if (arg1 > 0) {
-        var_v0 = D_84186F34 - ((unk_3ADCA0 *)arg0)->unk_09;
+        var_v0 = D_84186F34 - arg0->unk_09;
     } else {
-        var_v0 = ((unk_3ADCA0 *)arg0)->unk_09 - 1;
+        var_v0 = arg0->unk_09 - 1;
     }
-    ((unk_3ADCA0 *)arg0)->unk_0A = (s16) ((var_v0 * 0xC5) / 6 - 0x25);
-    ((unk_3ADCA0 *)arg0)->unk_0C = 0;
-    *(s16 *)((u8 *)arg0 + 0xE) = (s16) (0x140 - (((unk_3ADCA0 *)arg0)->unk_0A << 1));
-    *(s16 *)((u8 *)arg0 + 0x10) = 0xF0;
-    ((unk_3ADCA0 *)arg0)->unk_22 = 0;
-    ((unk_3ADCA0 *)arg0)->unk_23 = 0;
-    ((unk_3ADCA0 *)arg0)->unk_24 = 0;
-    ((unk_3ADCA0 *)arg0)->unk_25 = 0xFF;
-    ((unk_3ADCA0 *)arg0)->unk_08 = ((unk_3ADCA0 *)arg0)->unk_08 & 0xFFFC;
+    arg0->unk_0A = (s16) ((var_v0 * 0xC5) / 6 - 0x25);
+    arg0->unk_0C = 0;
+    *(s16 *)&arg0->unk_0E = (s16) (0x140 - (arg0->unk_0A << 1));
+    *(s16 *)&arg0->unk_10 = 0xF0;
+    arg0->unk_22 = 0;
+    arg0->unk_23 = 0;
+    arg0->unk_24 = 0;
+    arg0->unk_25 = 0xFF;
+    arg0->unk_08 = arg0->unk_08 & 0xFFFC;
 }
 
-void func_84147A04(void *arg0, s16 arg1) {
+void func_84147A04(unk_3ADCA0 *arg0, s16 arg1) {
     s32 var_v0;
 
     if (arg1 > 0) {
-        var_v0 = D_84186F34 - ((unk_3ADCA0 *)arg0)->unk_09;
+        var_v0 = D_84186F34 - arg0->unk_09;
     } else {
-        var_v0 = ((unk_3ADCA0 *)arg0)->unk_09 - 1;
+        var_v0 = arg0->unk_09 - 1;
     }
-    ((unk_3ADCA0 *)arg0)->unk_0C = (s16) ((var_v0 * 0xB8) / 6 - 0x1E);
-    ((unk_3ADCA0 *)arg0)->unk_0A = 0;
-    *(s16 *)((u8 *)arg0 + 0xE) = 0x140;
-    *(s16 *)((u8 *)arg0 + 0x10) = (s16) (0xF0 - (((unk_3ADCA0 *)arg0)->unk_0C << 1));
-    ((unk_3ADCA0 *)arg0)->unk_22 = 0;
-    ((unk_3ADCA0 *)arg0)->unk_23 = 0;
-    ((unk_3ADCA0 *)arg0)->unk_24 = 0;
-    ((unk_3ADCA0 *)arg0)->unk_25 = 0xFF;
-    ((unk_3ADCA0 *)arg0)->unk_08 = ((unk_3ADCA0 *)arg0)->unk_08 & 0xFFFC;
+    arg0->unk_0C = (s16) ((var_v0 * 0xB8) / 6 - 0x1E);
+    arg0->unk_0A = 0;
+    *(s16 *)&arg0->unk_0E = 0x140;
+    *(s16 *)&arg0->unk_10 = (s16) (0xF0 - (arg0->unk_0C << 1));
+    arg0->unk_22 = 0;
+    arg0->unk_23 = 0;
+    arg0->unk_24 = 0;
+    arg0->unk_25 = 0xFF;
+    arg0->unk_08 = arg0->unk_08 & 0xFFFC;
 }
 
-extern void func_8414782C(void *, s16, f32);
-extern void func_84147968(void *, s16);
-extern void func_84147A04(void *, s16);
-void func_84147A9C(void *arg0) {
+void func_84147A9C(unk_3ADCA0 *arg0) {
     s32 temp_v0;
 
-    if (D_84186F34 >= ((unk_3ADCA0 *)arg0)->unk_09) {
-        temp_v0 = ((unk_3ADCA0 *)arg0)->unk_04;
+    if (D_84186F34 >= arg0->unk_09) {
+        temp_v0 = arg0->unk_04;
         switch (temp_v0) {
         case 0:
             func_8414782C(arg0, 1, 1.33f);
@@ -3221,14 +3096,11 @@ void func_84147A9C(void *arg0) {
     }
 }
 
-extern void func_8414782C(void *, s16, f32);
-extern void func_84147968(void *, s16);
-extern void func_84147A04(void *, s16);
-void func_84147B20(void *arg0) {
+void func_84147B20(unk_3ADCA0 *arg0) {
     s32 temp_v0;
 
-    if (D_84186F34 >= ((unk_3ADCA0 *)arg0)->unk_09) {
-        temp_v0 = ((unk_3ADCA0 *)arg0)->unk_04;
+    if (D_84186F34 >= arg0->unk_09) {
+        temp_v0 = arg0->unk_04;
         switch (temp_v0) {
         case 0:
             func_8414782C(arg0, -1, 1.33f);
@@ -3259,8 +3131,7 @@ void func_84147B20(void *arg0) {
 //!bug: the clamp value 10 is one s16 past the ten copied entries, so those writes read the
 // stack word above the copy instead of entry 10 of D_84187004 (which is 0 in the retail data).
 
-
-void func_84147BA4(u8 *arg0) {
+void func_84147BA4(unk_3ADCA0 *arg0) {
     union SavedTable {
         s32 words[5];
         s16 entries[10];
@@ -3271,10 +3142,10 @@ void func_84147BA4(u8 *arg0) {
     s32 value;
     s32 entry;
 
-    *(u16 *)(arg0 + 0xA) = D_84186ED0;
-    *(u16 *)(arg0 + 0xC) = D_84186ED4;
+    arg0->unk_0A = D_84186ED0;
+    arg0->unk_0C = D_84186ED4;
     for (offset = 12, index = 0; index != 12; index += 6, offset -= 8) {
-        value = arg0[9] + index;
+        value = arg0->unk_09 + index;
         if (value >= 32) {
             entry = 10;
         } else if (value >= 22) {
@@ -3282,8 +3153,8 @@ void func_84147BA4(u8 *arg0) {
         } else {
             entry = 0;
         }
-        *(s16 *)(arg0 + offset + 0x12) = saved_table.entries[entry];
-        value = arg0[9] + index;
+        *(s16 *)((u8 *)arg0 + offset + 0x12) = saved_table.entries[entry];
+        value = arg0->unk_09 + index;
         if (value >= 29) {
             entry = 10;
         } else if (value >= 19) {
@@ -3291,19 +3162,17 @@ void func_84147BA4(u8 *arg0) {
         } else {
             entry = 0;
         }
-        *(s16 *)(arg0 + offset + 0xE) = saved_table.entries[entry];
+        *(s16 *)((u8 *)arg0 + offset + 0xE) = saved_table.entries[entry];
     }
 
-    arg0[8] &= ~1;
+    arg0->unk_08 &= ~1;
 }
 /* mkdraft:func_84147BA4 end */
 
 /* mkdraft:func_84147C9C begin */
-extern void func_841476E0(u8 *, s16, u8, u8, s32);
 
-
-void func_84147C9C(u8 *arg0) {
-    switch (arg0[0]) {
+void func_84147C9C(unk_3ADCA0 *arg0) {
+    switch (arg0->unk_00) {
     case 0:
     case 1:
     case 2:
@@ -3336,16 +3205,16 @@ void func_84147C9C(u8 *arg0) {
         func_841476E0(arg0, 1, D_84186F08 - D_84186F04, D_84186F08, D_84186F08);
         break;
     case 19:
-        arg0[8] &= ~1;
+        arg0->unk_08 &= ~1;
         func_84147270(arg0, D_84186F00, 1);
         break;
     case 21:
     case 22:
-        arg0[8] &= ~1;
+        arg0->unk_08 &= ~1;
         func_84147270(arg0, D_84186F00, (s16)D_84186F00);
         break;
     case 20:
-        arg0[8] &= ~1;
+        arg0->unk_08 &= ~1;
         func_84147270(arg0, D_84186F08, 1);
         break;
     case 23:
@@ -3358,10 +3227,8 @@ void func_84147C9C(u8 *arg0) {
 }
 /* mkdraft:func_84147C9C end */
 
-extern void func_841476E0(u8 *, s16, u8, u8, s32);
-
-void func_84147E50(u8 *arg0) {
-    switch (arg0[0]) {
+void func_84147E50(unk_3ADCA0 *arg0) {
+    switch (arg0->unk_00) {
     case 0:
     case 1:
     case 2:
@@ -3392,16 +3259,16 @@ void func_84147E50(u8 *arg0) {
         func_841476E0(arg0, -1, 0, D_84186F04, -D_84186F04);
         break;
     case 19:
-        arg0[8] &= ~1;
+        arg0->unk_08 &= ~1;
         func_84147270(arg0, D_84186F00, -D_84186F00);
         break;
     case 21:
     case 22:
-        arg0[8] &= ~1;
+        arg0->unk_08 &= ~1;
         func_84147270(arg0, D_84186F00, -1);
         break;
     case 20:
-        arg0[8] &= ~1;
+        arg0->unk_08 &= ~1;
         func_84147270(arg0, D_84186F04, -D_84186F04);
         break;
     case 23:
@@ -3410,10 +3277,8 @@ void func_84147E50(u8 *arg0) {
     }
 }
 
-extern void func_841474B4(u8 *, s16, s16, u8, s16);
-
-void func_84147FF4(u8 *arg0) {
-    switch (arg0[0]) {
+void func_84147FF4(unk_3ADCA0 *arg0) {
+    switch (arg0->unk_00) {
     case 4:
     case 5:
     case 6:
@@ -3424,10 +3289,8 @@ void func_84147FF4(u8 *arg0) {
     }
 }
 
-extern void func_841474B4(u8 *, s16, s16, u8, s16);
-
-void func_84148054(void *arg0) {
-    switch (*(u8 *)arg0) {
+void func_84148054(unk_3ADCA0 *arg0) {
+    switch (arg0->unk_00) {
     case 4:
     case 5:
     case 6:
@@ -3437,22 +3300,22 @@ void func_84148054(void *arg0) {
     }
 }
 
-void func_841480C0(u8 *arg0) {
-    u8 value = arg0[9];
-    if (arg0[0] == 1) {
+void func_841480C0(unk_3ADCA0 *arg0) {
+    u8 value = arg0->unk_09;
+    if (arg0->unk_00 == 1) {
         func_84146D38(arg0);
         if (value >= 2) {
-            ((unk_3ADCA0 *)arg0)->unk_0A += value * (((value & 1) << 1) - 1);
+            arg0->unk_0A += value * (((value & 1) << 1) - 1);
         }
     }
 }
 
-void func_84148128(u8 *arg0) {
+void func_84148128(unk_3ADCA0 *arg0) {
     s32 temp_v1;
 
-    temp_v1 = BattleHud_GetSideControllerPort((*(u8 *)((u8 *)(arg0) + (1))), (*(u8 *)((u8 *)(arg0) + (2)))) & 0xFF;
-    if ((*(u8 *)((u8 *)(arg0) + (0))) == 1) {
-        if (((s32) (*(u8 *)((u8 *)(arg0) + (9))) / 4) & 1) {
+    temp_v1 = BattleHud_GetSideControllerPort(arg0->unk_01, arg0->unk_02[0]) & 0xFF;
+    if (arg0->unk_00 == 1) {
+        if (((s32) arg0->unk_09 / 4) & 1) {
             func_84146D98(arg0, D_84186F3C);
             return;
         }
@@ -3460,7 +3323,6 @@ void func_84148128(u8 *arg0) {
     }
 }
 
-extern void BattleSelection_SetSideUiReady(u8, s32);
 void func_841481BC(void *arg0) {
     u8 *state = arg0;
 
@@ -3499,7 +3361,6 @@ void func_841481BC(void *arg0) {
     }
 }
 
-extern void BattleSelection_SetSideUiReady(u8 arg0, s32 arg1);
 void func_841482BC(void) {
     u8 *p;
     u8 *end;
@@ -3517,20 +3378,20 @@ void func_8414831C(u8 arg0) {
     func_8413E7A8(arg0);
     func_8413E728(arg0);
     func_8413FC34();
-    // For each of the 52 0x28-byte entries at D_84186188: func_84146B0C,
-    // BattleUi_UpdateElementColor, then set bits 0 and 1 of byte 8.
+    // For each of the 52 entries at D_84186188: func_84146B0C,
+    // BattleUi_UpdateElementColor, then set bits 0 and 1 of unk_08.
     offset = 0;
     do {
         func_84146B0C(&D_84186188[offset], 0);
         BattleUi_UpdateElementColor(&D_84186188[offset], 0);
-        offset += 0x28;
-        D_84186188[offset - 0x20] |= 1;
-        D_84186188[offset - 0x20] |= 2;
-    } while (offset != 52 * 0x28); // D_841869A8 ends the array
+        offset++;
+        D_84186188[offset - 1].unk_08 |= 1;
+        D_84186188[offset - 1].unk_08 |= 2;
+    } while (offset != 52); // D_841869A8 ends the array
     if (arg0 != 0 && func_800061EC() == 0) {
         D_8419D7A0 = Font_MeasureTextExtent(2, -1, Text_GetString(22, 0)) + 80;
-        D_84186188[0x788] &= ~1;
-        D_84186188[0x788] &= ~2;
+        D_84186188[48].unk_08 &= ~1;
+        D_84186188[48].unk_08 &= ~2;
     }
 }
 
@@ -3550,7 +3411,6 @@ u8 func_84148470(u8 arg0) {
     return D_841865EA[arg0 * 40];
 }
 
-extern u8 *func_841460C0(u8, u8, u8);
 s32 func_84148494(u8 arg0, u8 arg1, u8 arg2) {
     return *(s32 *)(func_841460C0(arg0, arg1, arg2) + 4);
 }
