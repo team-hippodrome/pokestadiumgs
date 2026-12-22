@@ -126,20 +126,6 @@ typedef struct StatStageMultiplier {
 
 typedef struct { u32 words[16]; unsigned int :4; unsigned int fixed_damage:1; unsigned int :27; } SpecialDamageBits;
 
-struct BattleHeaderDisplayView {
-    u8 unk_00[44];
-    u16 unk_2C;
-    u8 unk_2E[34];
-    ColorAdjustment color;
-};
-
-struct BattleHeaderPartyView {
-    u8 unk_00[36];
-    u8 status;
-    u8 unk_25;
-    u16 hp;
-};
-
 /* Visual state flags stored in BattleHeaderSide.flags (BattleSnapshot.sides[side].flags,
    offsets +0x12 / +0x22). Populated by BattleSnapshot_BuildHeader from BattleMonRuntime
    and sBattleContext->weather (//@src/fragments/battle_engine/fragment79_3A4030.c) and
@@ -148,23 +134,22 @@ typedef enum BattleSnapshotSideFlags {
     BATTLE_SNAPSHOT_SIDE_FLAG_SUBSTITUTE  = 0x01, // Active Substitute doll (model 0xFC; BattleMonRuntime +0x10 & 0x10)
     BATTLE_SNAPSHOT_SIDE_FLAG_FLYING      = 0x02, // Airborne from Fly (BattleMonRuntime +0x0F & 0x40; +200.0f Y offset)
     BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND = 0x04, // Underground from Dig (BattleMonRuntime +0x0F & 0x20)
-    BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED   = 0x08, // Shrunk from Minimize (BattleMonRuntime +0x2A != 0)
+    BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED   = 0x08, // Shrunk from Minimize (BattleMonRuntime.minimized != 0)
     BATTLE_SNAPSHOT_SIDE_FLAG_RAIN        = 0x10, // Weather == 1 (Rain Dance)
     BATTLE_SNAPSHOT_SIDE_FLAG_SUN         = 0x20, // Weather == 2 (Sunny Day)
     BATTLE_SNAPSHOT_SIDE_FLAG_SANDSTORM   = 0x40  // Weather == 3 (Sandstorm)
 } BattleSnapshotSideFlags;
 
+/* Frozen per-side visual state embedded in BattleSnapshot.sides[2] (size = 0x10). */
 struct BattleHeaderSide {
-    u16 unk_00, hp, status, flags, dvs, unk_0A;
-    ColorAdjustment color;
-};
-
-struct BattleHeaderView {
-    u8 unk_00, unk_01, enabled, unk_03;
-    u16 command;
-    u8 unk_06[6];
-    struct BattleHeaderSide sides[2];
-};
+    /* 0x00 */ u16 displaySpecies;
+    /* 0x02 */ u16 hp;
+    /* 0x04 */ u16 status;
+    /* 0x06 */ u16 flags;
+    /* 0x08 */ u16 dvs;
+    /* 0x0A */ u16 unk_0A;
+    /* 0x0C */ ColorAdjustment color;
+}; // size = 0x10
 
 typedef struct BattleSnapshotCopy {
     /* 0x000 */ u32 words[0xA0];
@@ -2785,7 +2770,9 @@ typedef struct BattleMonRuntime {
     /* 0x1D */ u8 unk_1D;
     /* 0x1E */ u8 statStages[7]; // 7 = neutral (Atk, Def, Spd, SpA, SpD, Acc, Eva)
     /* 0x25 */ u8 disabledMove;
-    /* 0x26 */ u8 unk_26[0x6];
+    /* 0x26 */ u8 unk_26[0x4];
+    /* 0x2A */ u8 minimized;
+    /* 0x2B */ u8 unk_2B;
     /* 0x2C */ u16 displaySpecies;
     /* 0x2E */ u16 dvs;
     /* 0x30 */ u16 unk_30;

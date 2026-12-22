@@ -109,34 +109,34 @@ s32 BattleSnapshot_StepDelayTimer(u16 duration, s16 *start, u16 *timer) {
 /* Populates a 0x280-byte BattleSnapshot header with both sides' current visual state (species, pre-change HP, status, DVs, color, flags); called for every battle event and idle camera cut. */
 void BattleSnapshot_BuildHeader(u8 *data, u8 arg1, u8 command) {
     s32 side;
-    struct BattleHeaderDisplayView **display;
-    struct BattleHeaderPartyView **party;
+    BattleMonRuntime **display;
+    BattleMon **party;
     u8 *change_base;
-    struct BattleHeaderPartyView **end;
-    struct BattleHeaderView *snapshot = (struct BattleHeaderView *)data;
-    snapshot->unk_00 = arg1;
+    BattleMon **end;
+    BattleSnapshot *snapshot = (BattleSnapshot *)data;
+    snapshot->kind = arg1;
     snapshot->enabled = 1;
     snapshot->command = command;
     /* IDO schedules this prologue from the shared initializer/loop-entry line. */
     /* clang-format off */
-    side = 0; display = (struct BattleHeaderDisplayView **)sBattleActiveMons; change_base = data; party = (struct BattleHeaderPartyView **)sBattleActivePartyMons; do {
+    side = 0; display = (BattleMonRuntime **)sBattleActiveMons; change_base = data; party = (BattleMon **)sBattleActivePartyMons; do {
         /* clang-format on */
-        snapshot->sides[side].unk_00 = (*display)->unk_2C;
-        if (change_base[66] > 0 && change_base[66] < 4)
-            snapshot->sides[side].hp = (u16)((*party)->hp - *(f32 *)(change_base + 56));
+        snapshot->sides[side].displaySpecies = (*display)->displaySpecies;
+        if (((BattleSnapshot *)change_base)->changes[0].kind > 0 && ((BattleSnapshot *)change_base)->changes[0].kind < 4)
+            snapshot->sides[side].hp = (u16)((*party)->hp - ((BattleSnapshot *)change_base)->changes[0].delta);
         else
             snapshot->sides[side].hp = (*party)->hp;
-        snapshot->sides[side].status = (*party)->status;
-        snapshot->sides[side].dvs = *(u16 *)((u8 *)*party + 22);
-        snapshot->sides[side].color = (*display)->color;
+        snapshot->sides[side].status = (*party)->statusCondition;
+        snapshot->sides[side].dvs = (*party)->dvs;
+        snapshot->sides[side].color = (*display)->colorAdjustment;
         snapshot->sides[side].flags = 0;
-        if (((u8 *)*display)[15] & 0x40)
+        if ((*display)->unk_0F & 0x40)
             snapshot->sides[side].flags |= BATTLE_SNAPSHOT_SIDE_FLAG_FLYING;
-        if (((u8 *)*display)[15] & 0x20)
+        if ((*display)->unk_0F & 0x20)
             snapshot->sides[side].flags |= BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND;
-        if (((u8 *)*display)[16] & 0x10)
+        if ((*display)->unk_10 & 0x10)
             snapshot->sides[side].flags |= BATTLE_SNAPSHOT_SIDE_FLAG_SUBSTITUTE;
-        if (((u8 *)*display)[42])
+        if ((*display)->minimized)
             snapshot->sides[side].flags |= BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED;
         if (sBattleContext->weather == 1)
             snapshot->sides[side].flags |= BATTLE_SNAPSHOT_SIDE_FLAG_RAIN;
@@ -144,11 +144,11 @@ void BattleSnapshot_BuildHeader(u8 *data, u8 arg1, u8 command) {
             snapshot->sides[side].flags |= BATTLE_SNAPSHOT_SIDE_FLAG_SUN;
         else if (sBattleContext->weather == 3)
             snapshot->sides[side].flags |= BATTLE_SNAPSHOT_SIDE_FLAG_SANDSTORM;
-        change_base += 24;
+        change_base += sizeof(struct BattleSnapshotSideChange);
         party++;
         side++;
         display++;
-        end = (struct BattleHeaderPartyView **)sBattleActivePartyMons + 2;
+        end = (BattleMon **)sBattleActivePartyMons + 2;
     } while (party != end);
 }
 
