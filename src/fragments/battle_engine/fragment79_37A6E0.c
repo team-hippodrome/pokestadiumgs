@@ -1589,3 +1589,8 @@ void BattleAnim_ModelDispatch_184(S1_unk_D_86002F34_00C *arg0, ActivePokemon *ar
     func_8410DFC4(arg0, arg1);
     func_8410C840(arg0, arg1, D_841911E8, &arg0->unk_60.at);
 }
+
+#ifdef VERSION_JP
+/* In the JP version these two files are one object: its .rodata has no break between them. */
+#include "fragment79_380210.c"
+#endif
