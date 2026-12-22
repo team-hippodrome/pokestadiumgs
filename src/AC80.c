@@ -123,7 +123,10 @@ void draw_reference_profiler_bars(void) {
 }
 
 
-void func_8000A730(void) {
+/* Profiler mode 1: draws one bar per recorded CPU, audio and graphics task
+ * duration of the last frame. Same as Stadium 1's draw_profiler_mode_1.
+ * pj64 (Dec 20 hunt on a382167): verified rendering profiler bar mode 1 via D_80087230 in RAM. */
+void draw_profiler_mode_1(void) {
     s32 i;
     ProfilerFrameDataAC80 *profiler =
         &((ProfilerStateAC80 *)&D_800D0F90)->data[(((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 == 0) ? 2 : ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 - 1];
@@ -154,7 +157,10 @@ void func_8000A730(void) {
     draw_reference_profiler_bars();
 }
 
-void func_8000AA2C(void) {
+/* Profiler mode 0: draws the game, render, RSP and RDP durations of the last
+ * frame as overlapping bars. Same as Stadium 1's draw_profiler_mode_0.
+ * pj64 (Dec 20 hunt on a382167): verified rendering profiler bar mode 0 via D_80087230 in RAM. */
+void draw_profiler_mode_0(void) {
     s32 i;
     ProfilerFrameDataAC80 *profiler =
         &((ProfilerStateAC80 *)&D_800D0F90)->data[(((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 == 0) ? 2 : ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 - 1];
@@ -238,9 +244,9 @@ void draw_profiler(s32 profiler_mode) {
     gDPFillRectangle(D_800D0510++, ulx, uly, ulx + ulx_off, uly + uly_off);
 
     if (profiler_mode == 0) {
-        func_8000AA2C();
+        draw_profiler_mode_0();
     } else {
-        func_8000A730();
+        draw_profiler_mode_1();
     }
 }
 
@@ -250,7 +256,8 @@ void draw_profiler(s32 profiler_mode) {
 
 // Same code as Pokemon Stadium's print_profiler_metrics (src/profiler.c); GS first
 // prints the OSTime at D_80087E30 as "MAXA" on the line above.
-void func_8000B0F0(void) {
+/* pj64 (Dec 20 hunt on a382167): verified rendering MAXA/CPU/RCP readouts by enabling profiler flag D_80087230 in RAM. */
+void print_profiler_metrics(void) {
     // FAKE: pad and pad2 place the spilled profiler pointer and index like the original;
     // diff score 20 without pad and 18 without pad2.
     s32 pad[2];
@@ -274,6 +281,9 @@ void clear_profiler_data(void) {
 
 /* mkdraft:func_8000B28C begin */
 
+/*
+ * Sets the OSTime at D_80087E30 to 0. No caller found in code or data statically.
+ */
 void func_8000B28C(void) {
     *(OSTime *)&D_80087E30 = 0;
 }
@@ -281,7 +291,10 @@ void func_8000B28C(void) {
 
 s16 D_80087E30 = 0;
 s16 D_80087E34 = 0;
-u32 func_8000B2A4(s32 arg0) {
+/* Mode 1 stores the current time; mode 2 returns the microseconds since then.
+ * Same as Stadium 1's set_get_time_diff.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
+u32 set_get_time_diff(s32 arg0) {
     u32 ret = 0;
     static OSTime sBackupTime = 0ULL;
 

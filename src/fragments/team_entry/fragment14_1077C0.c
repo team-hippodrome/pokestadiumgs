@@ -179,7 +179,7 @@ void func_8130FA0C(u8 *arg0) {
         arg0[0x8C + i] = status;
         switch (status) {
             case 0:
-                func_8005D9E0(i, &entry);
+                GbSave_GetTrainerIdAndName(i, &entry);
                 HAL_Strcpy(arg0 + 0x54 + i * 12, entry.name);
                 *(u16 *)(arg0 + 0x84 + i * 2) = entry.id;
             case 6:
@@ -273,7 +273,7 @@ void func_8130FD10(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u
     *(s32 *)(arg0 + 0x48) = arg2;
     func_8130FBC0(arg0);
     if (arg5 != 0) {
-        func_800226C0(0xA5);
+        Audio_PlayCue(0xA5);
     }
     switch (arg0[0x38]) {
         case 0:
@@ -481,7 +481,7 @@ s32 func_8131058C(u8 *arg0) {
     entry = (u8 *)D_800CE060 + arg0[0x39] * 0x28;
     *(f32 *)(arg0 + 0x30) = 16.0f;
     if (*(s32 *)(arg0 + 0xA8) == 0) {
-        func_800226C0(5);
+        Audio_PlayCue(5);
         arg0[0x38] = 2;
         *(s32 *)(arg0 + 0x48) = -1;
         return 1;
@@ -508,7 +508,7 @@ s32 func_8131058C(u8 *arg0) {
             *(s32 *)(arg0 + 0x48) = index;
         }
         if (old != index) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
     } else {
         *(s32 *)(arg0 + 0x48) = 0;
@@ -520,7 +520,7 @@ s32 func_8131058C(u8 *arg0) {
             // Written base first: `arg0[index + 0x8C]` makes IDO emit `addu $t9,$a1,$a3`.
             switch (*(u8 *)(arg0 + 0x8C + index)) {
             case 0:
-                func_800226C0(0x8F);
+                Audio_PlayCue(0x8F);
                 arg0[0x38] = 4;
                 func_8130F8B4(arg0, 0);
                 break;
@@ -530,7 +530,7 @@ s32 func_8131058C(u8 *arg0) {
                 break;
             }
         } else {
-            func_800226C0(0x8F);
+            Audio_PlayCue(0x8F);
             arg0[0x38] = 4;
             func_8130F8B4(arg0, 0);
         }
@@ -538,7 +538,7 @@ s32 func_8131058C(u8 *arg0) {
         arg0[0x38] = 4;
         func_8130F8B4(arg0, 0);
         *(s32 *)(arg0 + 0x48) = -1;
-        func_800226C0(3);
+        Audio_PlayCue(3);
     }
     return 1;
 }
@@ -643,11 +643,11 @@ void func_81310A14(u8 *arg0) {
         func_81605D24(rect[0] - 6, rect[1] - 9, 289, 40, D_8131215C[*(s8 *)(arg0 + 0xA5)]);
         func_81605F94(rect[0] - 1, rect[1] - 18, *(s8 *)(arg0 + 0xA4), D_81312154, 1.0f);
     }
-    func_800498C4();
-    func_800496A4(16, 1);
-    func_8004972C(255, 255, 255, 255.0f * scale);
-    func_800495F8(rect[0] + 235, rect[1] + 17, 1, func_8004C874(15, *(s32 *)(arg0 + 0x3C) ? 52 : 51));
-    func_800499EC();
+    Font_ResetDrawState();
+    Font_SetActive(16, 1);
+    Font_SetEnvColor(255, 255, 255, 255.0f * scale);
+    Font_PrintfAligned(rect[0] + 235, rect[1] + 17, 1, Text_GetString(15, *(s32 *)(arg0 + 0x3C) ? 52 : 51));
+    Font_EndDraw();
 }
 
 
@@ -692,16 +692,16 @@ void func_81310BF8(s32 arg0) {
             func_81603598(a, b, value, i, alpha);
         }
     }
-    func_800498C4();
+    Font_ResetDrawState();
     if (((u8 *)arg0)[0x38] == 5) {
         if (*(s32 *)((u8 *)arg0 + 0x48) < 4 && *(s32 *)((u8 *)arg0 + 0x48) >= 0) {
-            func_800496A4(16, 1);
-            func_800495F8(0x140, 0x169, 1, func_8004C874(15, 0x5E));
+            Font_SetActive(16, 1);
+            Font_PrintfAligned(0x140, 0x169, 1, Text_GetString(15, 0x5E));
         }
     }
-    func_8004989C(0x18);
-    func_800496A4(8, 1);
-    func_8004972C(0xFF, 0xFF, 0xFF, (s32)(255.0f * alpha));
+    Font_SetLineHeight(0x18);
+    Font_SetActive(8, 1);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, (s32)(255.0f * alpha));
     for (i = 0; i != 7; i++) {
         // Slot label coordinates; they shadow the cursor x/y used after the loop.
         s16 number = R143[i][3];
@@ -712,31 +712,31 @@ void func_81310BF8(s32 arg0) {
                 if (number == 0x37 && *(s32 *)((u8 *)arg0 + 0x3C) != 0) {
                     number = 0x38;
                 }
-                func_800496A4(8, 1);
-                func_800495F8(x, y, 3, func_8004C874(15, number));
+                Font_SetActive(8, 1);
+                Font_PrintfAligned(x, y, 3, Text_GetString(15, number));
             } else if (i < 4) {
                 if (((u8 *)arg0)[i + 0x8C] == 0) {
-                    func_800496A4(8, 1);
-                    func_800495F8(x, y, 1, (u8 *)arg0 + i * 12 + 0x54);
-                    func_800496A4(4, 0);
-                    func_800495F8(x, y + 0x18, 1, "%s %05d", func_8004C874(13, 9),
+                    Font_SetActive(8, 1);
+                    Font_PrintfAligned(x, y, 1, (u8 *)arg0 + i * 12 + 0x54);
+                    Font_SetActive(4, 0);
+                    Font_PrintfAligned(x, y + 0x18, 1, "%s %05d", Text_GetString(13, 9),
                                   *(u16 *)((u8 *)arg0 + i * 2 + 0x84));
                 } else if (((u8 *)arg0)[i + 0x8C] == 6) {
-                    func_800496A4(8, 1);
-                    func_800495F8(x, y, 1, func_8004C874(23, 0x40));
-                    func_800496A4(4, 0);
-                    func_800495F8(x, y + 0x18, 1, "%s %s", func_8004C874(13, 9),
-                                  func_8004C874(23, 0x41));
+                    Font_SetActive(8, 1);
+                    Font_PrintfAligned(x, y, 1, Text_GetString(23, 0x40));
+                    Font_SetActive(4, 0);
+                    Font_PrintfAligned(x, y + 0x18, 1, "%s %s", Text_GetString(13, 9),
+                                  Text_GetString(23, 0x41));
                 }
             }
         }
     }
     if (func_8130F970((u8 *)arg0, 4) != 0) {
         func_8004C594(4, *(s32 *)((u8 *)arg0 + 0xA0));
-        func_800496A4(4, 0);
-        func_800495F8(0xDD, 0x16D, 2, func_8004C8A0(buffer, 0x100, 15, 0x5C));
+        Font_SetActive(4, 0);
+        Font_PrintfAligned(0xDD, 0x16D, 2, Text_FormatString(buffer, 0x100, 15, 0x5C));
     }
-    func_800499EC();
+    Font_EndDraw();
     if (scale > 0.98f && *(s32 *)((u8 *)arg0 + 0xA8) != 0) {
         if (*(s32 *)((u8 *)arg0 + 0x48) >= 0 && *(s32 *)((u8 *)arg0 + 0x48) < 7) {
             x = rect[0] + R143[*(s32 *)((u8 *)arg0 + 0x48)][0];

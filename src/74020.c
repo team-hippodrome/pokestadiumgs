@@ -5,19 +5,34 @@ extern void _bzero(void *dst, s32 size);
 
 // Name orders: D_8009F87F holds the Pokemon in name order ([rank] = species, rank 1 first; 253 ranks: the 251
 // Pokemon, "???" (252) last and the Egg (253) where its name falls), D_8009F97F each species' rank. Moves
-// (D_8009FA7F / D_8009FB7B) and items (D_8009FC77 / D_8009FD73) follow; D_8009FE6F / D_8009FF6B is another order of
-// 250 ids that no code reads. Each language's build has its own tables.
+// (D_8009FA7F / D_8009FB7B) and items (D_8009FC77 / D_8009FD73) follow; D_8009FE6F / D_8009FF6B is a second order of
+// 250 ids (rank -> id and id -> rank, Item_GetByAlternateRank / Item_GetAlternateRank) that the Lab PC item sort selects as an alternate key. Each language's build has its own tables.
 
-// The species at name rank arg0
-u8 func_80073420(u8 arg0) { extern u8 D_8009F87F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F87F[arg0]; return 0; }
+/**
+ * Returns the species at name rank arg0 (1..0xFD; the order includes the Egg and the ??? entry), or 0 when out of
+ * range. Table D_8009F87F.
+ * Called by 7 functions: func_883064C8 in //@src/fragments/pokedex/; func_8F1008EC, func_8F102D98 in
+ * //@src/fragments/debug_model_viewer/; func_8F800924, func_8F801988 in //@src/fragments/debug_pokemon_editor/;
+ * func_8FB00E40, func_8FB011DC in //@src/fragments/debug_registered_pokemon_editor/.
+ * Checked in pj64 RAM against pret pokecrystal species names: ranks 1-253 give ABRA, AERODACTYL, AIPOM ... ZAPDOS,
+ * ZUBAT, then ???, in alphabetical order with EGG at rank 0x32.
+ */
+u8 Species_GetByNameRank(u8 arg0) { extern u8 D_8009F87F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F87F[arg0]; return 0; }
 
-// The name rank of species arg0
-u8 func_80073450(u8 arg0) { extern u8 D_8009F97F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F97F[arg0]; return 0; }
+/**
+ * Returns the name rank of species arg0 (1..0xFD), or 0 when out of range. Table D_8009F97F.
+ * Checked in pj64 RAM: the exact inverse of Species_GetByNameRank for all 253 ranks.
+ */
+u8 Species_GetNameRank(u8 arg0) { extern u8 D_8009F97F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F97F[arg0]; return 0; }
 
 // The species at name rank arg0 in the order without the Egg (the rules panel's and rule editor's species grids);
 // 0x32 is the Egg's rank in the US tables.
 extern u8 D_8009F87F[]; extern u8 D_8009F880[];
-u8 func_80073480(u8 arg0) {
+/* Returns the species at name rank arg0 (1-251) in the alphabetical Pokemon name order without the Egg: D_8009F87F is
+ * the name order (rank 1 Abra, 2 Aerodactyl, ...) and holds the Egg (0xFD) at rank 0x32 in the US table, so ranks from
+ * 0x32 on read one entry further. The rules viewer and rules editor build their species grids with it.
+ * pj64 (Dec 20 hunt on a382167): hit sorting Qualifying Pokemon A-Z in Free Battle Rules Viewer, called from func_82C02834+0xD4. */
+u8 NameOrder_SpeciesAtRankWithoutEgg(u8 arg0) {
     s32 index = arg0;
     if (arg0 > 0) {
         if (index < 0x32) return D_8009F87F[index];
@@ -29,6 +44,7 @@ u8 func_80073480(u8 arg0) {
 // The name rank of species arg0 in the order without the Egg (ranks after the Egg's US rank 0x32 move up one).
 extern u8 D_8009F87F[];
 extern u8 D_8009F880[];
+// No caller in the US build: no C, asm or ROM-table reference (static scan of a382167).
 u8 func_800734CC(u8 arg0) {
     s32 index = arg0;
     u8 result = 0;
@@ -39,20 +55,73 @@ u8 func_800734CC(u8 arg0) {
     return result;
 }
 
-u8 func_80073510(u8 arg0) { extern u8 D_8009FA7F[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009FA7F[arg0]; return 0; }
+/**
+ * Returns the move at name rank arg0 (1..0xFB), or 0 when out of range. Table D_8009FA7F.
+ * Called by 5 functions: func_882254B8 in //@src/fragments/lab_pc/; func_8F800924, func_8F801988 in
+ * //@src/fragments/debug_pokemon_editor/; func_8FB00E40, func_8FB011DC in
+ * //@src/fragments/debug_registered_pokemon_editor/.
+ * Checked in pj64 RAM against pret pokecrystal move names: ranks 1-251 give ABSORB, ACID, ACID ARMOR ... WRAP, ZAP
+ * CANNON in exact alphabetical order.
+ */
+u8 Move_GetByNameRank(u8 arg0) { extern u8 D_8009FA7F[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009FA7F[arg0]; return 0; }
 
-u8 func_80073540(u8 arg0) { extern u8 D_8009FB7B[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009FB7B[arg0]; return 0; }
+/**
+ * Returns the name rank of move arg0 (1..0xFB), or 0 when out of range. Table D_8009FB7B; inverse of
+ * Move_GetByNameRank.
+ * Called by func_8F8015A8 (//@src/fragments/debug_pokemon_editor/fragment77_code.c), func_8FB00C1C
+ * (//@src/fragments/debug_registered_pokemon_editor/fragment9_code.c).
+ * Checked in pj64 RAM: the exact inverse of Move_GetByNameRank for all 251 ranks.
+ */
+u8 Move_GetNameRank(u8 arg0) { extern u8 D_8009FB7B[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009FB7B[arg0]; return 0; }
 
-u8 func_80073570(u8 arg0) { extern u8 D_8009FC77[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FC77[arg0]; return 0; }
+/**
+ * Returns the item at name rank arg0 (1..0xFA), or 0 when out of range. Table D_8009FC77.
+ * Called by 4 functions: func_8F800924, func_8F801988 in //@src/fragments/debug_pokemon_editor/; func_8FB00E40,
+ * func_8FB011DC in //@src/fragments/debug_registered_pokemon_editor/.
+ * Checked in pj64 RAM against pret pokecrystal item names: ranks give AMULET COIN, ANTIDOTE, AWAKENING, BASEMENT KEY,
+ * BERRY ... in alphabetical order, with the TERU-SAMA placeholder ids last.
+ */
+u8 Item_GetByNameRank(u8 arg0) { extern u8 D_8009FC77[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FC77[arg0]; return 0; }
 
-u8 func_800735A0(u8 arg0) { extern u8 D_8009FD73[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FD73[arg0]; return 0; }
+/**
+ * Returns the name rank of item arg0 (1..0xFA), or 0 when out of range. Table D_8009FD73; inverse of
+ * Item_GetByNameRank. Also the sort key function the Lab PC installs for item sorting
+ * (//@src/fragments/lab_pc/fragment31_1A03C0.c).
+ * Called by func_8821CC0C (//@src/fragments/lab_pc/fragment31_18F6D0.c), func_8F8015A8
+ * (//@src/fragments/debug_pokemon_editor/fragment77_code.c), func_8FB00C1C
+ * (//@src/fragments/debug_registered_pokemon_editor/fragment9_code.c). Address taken by LabPC_ApplyBytePairSortOrder
+ * (//@src/fragments/lab_pc/fragment31_1A03C0.c:119), func_88220050 (//@src/fragments/lab_pc/fragment31_190BB0.c:824).
+ * Checked in pj64 RAM: the exact inverse of Item_GetByNameRank for all 250 ranks.
+ */
+u8 Item_GetNameRank(u8 arg0) { extern u8 D_8009FD73[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FD73[arg0]; return 0; }
 
-u8 func_800735D0(u8 arg0) { extern u8 D_8009FE6F[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FE6F[arg0]; return 0; }
+/**
+ * Returns the id at rank arg0 (1..0xFA) in the second 250-entry order, table D_8009FE6F; inverse of
+ * Item_GetAlternateRank.
+ * No caller in code or data found statically.
+ * Checked in pj64 RAM: a permutation of the item ids (ICE HEAL, FULL RESTORE, TERU-SAMA ...), not the English
+ * alphabetical order. What the order is based on is not known.
+ */
+u8 Item_GetByAlternateRank(u8 arg0) { extern u8 D_8009FE6F[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FE6F[arg0]; return 0; }
 
-u8 func_80073600(u8 arg0) {
+/**
+ * Returns the rank of id arg0 (1..0xFA) in the second 250-entry order, table D_8009FF6B. The Lab PC uses it in place
+ * of Item_GetNameRank as the sort key function (//@src/fragments/lab_pc/fragment31_1A03C0.c, func_88220050 in
+ * //@src/fragments/lab_pc/fragment31_190BB0.c).
+ * Address taken by LabPC_ApplyBytePairSortOrder (//@src/fragments/lab_pc/fragment31_1A03C0.c:119), func_88220050
+ * (//@src/fragments/lab_pc/fragment31_190BB0.c:822).
+ * Checked in pj64 RAM: the exact inverse of Item_GetByAlternateRank for all 250 ids. What the order is based on is not
+ * known.
+ * pj64 (Dec 20 hunt on a382167): hit sorting items in Gen 1 Red Lab PC, called from func_8821FFB4+0x20.
+ */
+u8 Item_GetAlternateRank(u8 arg0) {
     if (arg0 > 0 && arg0 < 0xFB) return D_8009FF6B[arg0];
     return 0;
 }
+/**
+ * Empty function that pads the gap after Item_GetAlternateRank; no references.
+ * No caller in code or data found statically.
+ */
 void func_80073600_padding(void) {}
 
 
@@ -68,7 +137,11 @@ extern SortKeyChar D_800A0070;
 extern SortKeyChar D_800A0074;
 extern SortKeyChar D_800A0078;
 
-s32 func_80073638(u8 *arg0, SortKeyChar *arg1, s32 arg2)
+/* Converts string arg0 into at most arg2 sort-key characters at arg1: lowercase letters become uppercase with the
+ * lowercase bit set, umlauted letters become their base letter with accent 5, and 0xBC/0xBD/0xDF expand to two entries
+ * from D_800A0068-D_800A0078. Text_CompareNamesForSort compares names with these keys. Operation fully determined by the
+ * body. */
+s32 Text_BuildSortKey(u8 *arg0, SortKeyChar *arg1, s32 arg2)
 {
   s32 i = 0;
   s8 value = arg0[0];
@@ -138,17 +211,21 @@ s32 func_80073638(u8 *arg0, SortKeyChar *arg1, s32 arg2)
   }
 }
 
-s32 func_80073638(u8 *arg0, SortKeyChar *arg1, s32 arg2);
+s32 Text_BuildSortKey(u8 *arg0, SortKeyChar *arg1, s32 arg2);
 
-s32 func_80073828(s8 *str1, s8 *str2) {
+/**
+ * Compares two names for sorting: expands each into per-character sort keys with Text_BuildSortKey (letters folded to uppercase, umlauts and ligature characters expanded), then orders by base characters first, then accents, then lowercase flags. Returns 1 if the second name sorts first, -1 if the first does, 0 if equal.
+ * Called by func_8821CAFC (//@src/fragments/lab_pc/fragment31_18F6D0.c), func_8821CB48 (//@src/fragments/lab_pc/fragment31_18F6D0.c). Address taken by func_8821CB48 (//@src/fragments/lab_pc/fragment31_18F6D0.c:262).
+ */
+s32 Text_CompareNamesForSort(s8 *str1, s8 *str2) {
     s32 i;
     SortKeyChar buf1[0x80];
     SortKeyChar buf2[0x80];
 
     _bzero(buf1, sizeof(buf1));
-    func_80073638(str1, buf1, 0x80);
+    Text_BuildSortKey(str1, buf1, 0x80);
     _bzero(buf2, sizeof(buf2));
-    func_80073638(str2, buf2, 0x80);
+    Text_BuildSortKey(str2, buf2, 0x80);
 
     for (i = 0; i < 0x80 && buf1[i].base != 0; i++) {
         if (buf2[i].base < buf1[i].base) {
@@ -184,14 +261,16 @@ s32 func_80073828(s8 *str1, s8 *str2) {
     return 0;
 }
 
-/* mkdraft:func_800739EC begin */
+/* mkdraft:Text_EucToShiftJis begin */
 
 // Converts one EUC/JIS byte pair to Shift-JIS into arg1 (or D_8012B410 when arg1
 // is NULL) and returns arg1. Bytes below 0x80 are copied through; a lead byte
 // >= 0x80 with a zero trail byte ends the output.
 
 
-s8 *func_800739EC(u8 *arg0, s8 *arg1) {
+/* Converts the EUC-JP string arg0 to Shift-JIS in arg1 (D_8012B410 when NULL) and returns arg1. Bytes below 0x80 copy
+ * through; a lead byte followed by a zero byte ends the output. Operation fully determined by the body. No static caller. */
+s8 *Text_EucToShiftJis(u8 *arg0, s8 *arg1) {
     s8 *p;
     u8 c;
     u8 d;
@@ -235,5 +314,5 @@ s8 *func_800739EC(u8 *arg0, s8 *arg1) {
     *p = 0;
     return arg1;
 }
-/* mkdraft:func_800739EC end */
+/* mkdraft:Text_EucToShiftJis end */
 

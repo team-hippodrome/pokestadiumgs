@@ -26,9 +26,9 @@ void func_87F00030(void) {
     var_v0 = MainPool_AllocState(main_pool_get_available(), 0);
     *(void **)((u8 *)D_87F11768 + 448) = process_geo_layout(var_v0, D_87F0F5B8);
     MainPool_FinalizeAllocation(var_v0);
-    func_8004C8C0(360);
-    *(s32 *)((u8 *)D_87F11768 + 24) = func_87F08E3C((void *)func_8004C990(360, 0), 0x0F000000);
-    *(s32 *)((u8 *)D_87F11768 + 28) = func_87F08E3C((void *)func_8004C990(360, 3), 0x0F000000);
+    ResourceManager_LoadTextureFile(360);
+    *(s32 *)((u8 *)D_87F11768 + 24) = func_87F08E3C((void *)ResourceManager_GetTexture(360, 0), 0x0F000000);
+    *(s32 *)((u8 *)D_87F11768 + 28) = func_87F08E3C((void *)ResourceManager_GetTexture(360, 3), 0x0F000000);
     func_80037E9C(NULL, D_87F11750);
     func_87F0252C(D_87F11750, (u8 *)D_87F11768 + 32, (u8 *)D_87F11768 + 52, 1);
 }
@@ -111,12 +111,12 @@ void func_87F003F8(s32 arg0, s32 arg1) {
             } else {
                 display_list = *(u8 **)(state + 0x18);
             }
-            handle = func_8004C990(360, D_87F0F5EC[*(s32 *)(state + 0x10)]);
+            handle = ResourceManager_GetTexture(360, D_87F0F5EC[*(s32 *)(state + 0x10)]);
             gDPPipeSync(D_800D0510++);
             gDPSetPrimColor(D_800D0510++, 0, 0, 255, 150, 240, 255);
             gDPSetEnvColor(D_800D0510++, 30, 0, 25, 255);
             gDPSetCombine(D_800D0510++, 0x30FFFF, 0x5FFEF238);
-            gSPSegment(D_800D0510++, 15, func_8004CA60((u8 *)handle));
+            gSPSegment(D_800D0510++, 15, Texture_GetData((u8 *)handle));
             gSPDisplayList(D_800D0510++, display_list);
             func_8003CD84();
         }
@@ -126,17 +126,17 @@ void func_87F003F8(s32 arg0, s32 arg1) {
 
 extern void func_87F026E8(void *, void *);
 extern u8 *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(u8 *, s16, s16, void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 void func_87F00534(f32 arg0, f32 arg1) {
     u8 *obj;
 
     func_87F026E8((u8 *)D_87F11768 + 0x20, (u8 *)D_87F11768 + 0x34);
     obj = func_87F025B8((u8 *)D_87F11768 + 0x20, func_87F00138);
     if (obj != NULL) {
-        func_80037E3C(obj + 0x24, NULL, obj);
-        func_8003F1DC(obj + 0x24);
-        func_8003F114(obj + 0x24, 0, -1, *(void **)((u8 *)D_87F11768 + 0x1C0));
+        GeoNode_SetCallback(obj + 0x24, NULL, obj);
+        ModelRenderer_ClearDisplayObject(obj + 0x24);
+        Model_InitDisplayObject(obj + 0x24, 0, -1, *(void **)((u8 *)D_87F11768 + 0x1C0));
         *(f32 *)(obj + 0x48) = arg0;
         *(f32 *)(obj + 0x4C) = arg1;
         *(f32 *)(obj + 0x54) = 0.0f;
@@ -206,10 +206,10 @@ s32 func_87F006BC(void) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK func_800495BC(M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
-M2C_UNK func_800496A4(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_8004972C(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK func_800498C4();                            /* extern */
+M2C_UNK Font_Printf(M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
+M2C_UNK Font_SetActive(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK Font_SetEnvColor(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK Font_ResetDrawState();                            /* extern */
 extern M2C_UNK D_87F11430;
 extern M2C_UNK D_87F11434;
 
@@ -217,14 +217,14 @@ void func_87F0085C(void) {
     s32 temp_a3;
 
     if (!(M2C_FIELD(D_87F11768, s32 *, 8) & 1) && (M2C_FIELD(D_87F11768, s32 *, 0x10) < 4)) {
-        func_800498C4();
-        func_800496A4(8, 0);
-        func_8004972C(0xFF, 0xFF, 0, (s32) (M2C_FIELD(D_87F11768, f32 *, 0x14) * 255.0f));
+        Font_ResetDrawState();
+        Font_SetActive(8, 0);
+        Font_SetEnvColor(0xFF, 0xFF, 0, (s32) (M2C_FIELD(D_87F11768, f32 *, 0x14) * 255.0f));
         temp_a3 = M2C_FIELD(D_87F11768, s32 *, 0x10);
         if (temp_a3 == 0) {
-            func_800495BC(0x80, 0x6E, &D_87F11430, temp_a3);
+            Font_Printf(0x80, 0x6E, &D_87F11430, temp_a3);
             return;
         }
-        func_800495BC(0x90, 0x6E, &D_87F11434, temp_a3);
+        Font_Printf(0x90, 0x6E, &D_87F11434, temp_a3);
     }
 }

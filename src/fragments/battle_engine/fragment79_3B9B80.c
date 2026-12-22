@@ -25,7 +25,7 @@ void func_8414A2F0(arg0, arg1)
     if (arg1 != 0xFF) {
         _bzero(sBattleTeams[arg0] + 0x49C, 0x44);
         if (arg1 != 0) {
-            func_80003F74(buf, (end = D_15833A0 + idx * 0x44) - 0x44, end, 0);
+            Dma_ReadRomChunks(buf, (end = D_15833A0 + idx * 0x44) - 0x44, end, 0);
             _bcopy(buf, sBattleTeams[arg0] + 0x49C, 0x44);
         }
     }
@@ -188,10 +188,10 @@ void func_8414A59C(u8 *recp, u8 side) {
         if (sub->hA[1] >= hp[0]) {
             rec->u4 = A[1] * sub->c6[1] * f;
         }
-        if (func_80062D20(sub->b2[0]) == 7) {
+        if (Move_GetEffect(sub->b2[0]) == 7) {
             rec->u4 = 0xFF;
         }
-        if (func_80062D20(sub->b2[1]) == 7) {
+        if (Move_GetEffect(sub->b2[1]) == 7) {
             rec->u2 = 0xFF;
         }
 
@@ -485,7 +485,7 @@ void func_8414BEE8(void) {
 s32 func_8414BF10(u8 arg0, u8 arg1) {
     u8 temp_v0;
 
-    temp_v0 = func_80062D20(arg1);
+    temp_v0 = Move_GetEffect(arg1);
     if (sBattleTeams[arg0][9] < 2) {
         if (temp_v0 == 7) return 0;
         if (temp_v0 == 0x62) return 0;
@@ -638,12 +638,12 @@ u8 func_8414C3BC(void) {
         u8 flag = *entry;
         if ((flag & 1) != 0 && (flag & 2) == 0) {
             if ((flag & 0x10) == 0) {
-                u32 val = func_8003570C();
+                u32 val = Math_NextLcg();
                 if (bestVal < val) {
                     bestVal = val;
                     best = i;
                 } else if (bestVal == val) {
-                    if (best == -1 || (func_8003570C() & 1) != 0) {
+                    if (best == -1 || (Math_NextLcg() & 1) != 0) {
                         best = i;
                     }
                 }
@@ -718,7 +718,7 @@ void func_8414C4AC(void) {
                 if (best_index_flag10 == no_index) {
                     goto accept_entry_flag10;
                 }
-                if (!(func_8003570C() & 1)) {
+                if (!(Math_NextLcg() & 1)) {
                     goto skip_entry_flag10;
                 }
                 accept_entry_flag10:
@@ -737,7 +737,7 @@ void func_8414C4AC(void) {
                 if (best_index == no_index) {
                     goto accept_entry;
                 }
-                if (!(func_8003570C() & 1)) {
+                if (!(Math_NextLcg() & 1)) {
                     goto skip_entry;
                 }
                 accept_entry:
@@ -776,24 +776,24 @@ void func_8414C4AC(void) {
             best_index = func_8414C3BC();
         }
         move_slot = best_index % moves_per_slot;
-        func_84156800((s32) func_80062CE0(*((u8 *) (((u8 *) ((*((u8 **) (((u8 *) sBattleActiveMons) + side_offset))) + move_slot)) + 5))), 0);
-        roll = func_8003570C();
+        func_84156800((s32) Move_GetName(*((u8 *) (((u8 *) ((*((u8 **) (((u8 *) sBattleActiveMons) + side_offset))) + move_slot)) + 5))), 0);
+        roll = Math_NextLcg();
         command = sSideSelectionStates + (side * 0x18);
         *((s8 *) (((u8 *) command) + 0x12)) = (s8) ((roll & 7) | 0x20);
-        *((s8 *) (((u8 *) command) + 0x13)) = (s8) ((func_8003570C() & 7) | (move_slot * 0x10));
+        *((s8 *) (((u8 *) command) + 0x13)) = (s8) ((Math_NextLcg() & 7) | (move_slot * 0x10));
         return;
     }
     func_84156800((s32) ((u8 *) (&((u8 (*)[0x58]) record)[party_slot][0x4C])), 0);
-    func_84156800((s32) func_80062CE0(((u8 *) (&((u8 (*)[0x58]) (*record_ptr))[party_slot][(best_index % moves_per_slot) + 0x1A]))[0]), 0);
-    roll = func_8003570C();
+    func_84156800((s32) Move_GetName(((u8 *) (&((u8 (*)[0x58]) (*record_ptr))[party_slot][(best_index % moves_per_slot) + 0x1A]))[0]), 0);
+    roll = Math_NextLcg();
     command = sSideSelectionStates + (side * 0x18);
     *((s8 *) (((u8 *) command) + 0x12)) = (s8) ((roll & 7) | 0x50);
-    *((s8 *) (((u8 *) command) + 0x13)) = (s8) ((func_8003570C() & 7) | (party_slot * 0x10));
+    *((s8 *) (((u8 *) command) + 0x13)) = (s8) ((Math_NextLcg() & 7) | (party_slot * 0x10));
 }
 /* mkdraft:func_8414C4AC end */
 
 s32 func_8414C7D4(u8 arg0) {
-    switch (func_80062D20(arg0)) {
+    switch (Move_GetEffect(arg0)) {
         case 111:
         case 116:
             return 3;

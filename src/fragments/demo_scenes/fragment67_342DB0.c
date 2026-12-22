@@ -120,7 +120,7 @@ void func_82906808(void) {
     u8 *entry;
     s32 i;
 
-    texture = func_8004CA60(func_8004C990(0x93, 0));
+    texture = Texture_GetData(ResourceManager_GetTexture(0x93, 0));
     func_829000CC();
     gSPTexture(D_800D0510++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
     gDPSetTextureImage(D_800D0510++, G_IM_FMT_IA, G_IM_SIZ_16b, 1, texture);

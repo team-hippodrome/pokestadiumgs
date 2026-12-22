@@ -3,7 +3,10 @@
 #include "290C0.h"
 
 
-void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
+/* Plays the sound of move `arg0` (1..251) used by species `arg1` with sound
+ * kind `arg2`, after letting the announcer comment on the move. Unown forms
+ * map to Unown. */
+void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2) {
     u8 flag;
     u8 v;
     s32 key;
@@ -25,7 +28,7 @@ void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
         return;
     }
     if ((arg2 == 0 || arg2 == 2) && D_80090B60 != 4 && flag == 0) {
-        func_8003121C(D_80091B00, arg0, arg1);
+        Announcer_CommentOnMove(D_80091B00, arg0, arg1);
     }
     if (D_80091B00 == 1) {
         if (arg2 == 0 || arg2 == 2) {
@@ -69,31 +72,31 @@ void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
     key += 10;
     D_80090A54 = 0;
     if (key != D_8009022C || D_80090B80 != 2) {
-        func_80018728(0x82010000 | ((key & 0xFF) << 8), 0);
-        func_80018704(0x41010000, 0.585f);
-        func_800187AC();
-        func_80018728(0xF8000000, 0);
-        func_80018728(0xF8000000, 0);
-        func_80018728(0xF8000000, 0);
+        AudioThread_QueueCmdS32(0x82010000 | ((key & 0xFF) << 8), 0);
+        AudioThread_QueueCmdF32(0x41010000, 0.585f);
+        AudioThread_ScheduleProcessCmds();
+        AudioThread_QueueCmdS32(0xF8000000, 0);
+        AudioThread_QueueCmdS32(0xF8000000, 0);
+        AudioThread_QueueCmdS32(0xF8000000, 0);
         D_8009022C = key;
     }
     D_80090B80 = 2;
     switch (arg2) {
         case 0:
             if (Audio_GetSpeciesMaskBit(arg0) == 0) {
-                func_80024D10(0x14);
+                Audio_FadeOutVoiceCue(0x14);
             }
             switch (arg0) {
                 case 0x2D:
                 case 0x2E:
                     if (arg1 != 0x12C) {
-                        func_80024480(arg1, 0);
+                        Audio_PlayCry(arg1, 0);
                     }
                     v = vol + 1;
                     sel = 0;
                     break;
                 case 0x85:
-                    func_80023A3C(0x28, 0, 0);
+                    Audio_PlayBattleSfx(0x28, 0, 0);
                     return;
                 case 0x7A:
                     if (arg1 == 0x2A || arg1 == 0x5A || arg1 == 0x5C || arg1 == 0x5E || arg1 == 0xAD) {
@@ -132,35 +135,35 @@ void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
                 case 0xB5:
                 case 0xC4:
                 case 0xF3:
-                    func_800239B4(0x28, 0xB4);
+                    Audio_ScheduleMoveSfxFadeOut(0x28, 0xB4);
                     goto common;
                 case 0xAD:
                 case 0xE5:
-                    func_800239B4(0x14, 0xB4);
+                    Audio_ScheduleMoveSfxFadeOut(0x14, 0xB4);
                     goto common;
                 case 0xB4:
-                    func_800239B4(0x5A, 0xB4);
+                    Audio_ScheduleMoveSfxFadeOut(0x5A, 0xB4);
                     goto common;
                 case 0xEF:
                 case 0xFA:
-                    func_800239B4(0x37, 0xB4);
+                    Audio_ScheduleMoveSfxFadeOut(0x37, 0xB4);
                     goto common;
                 case 0x12:
                 case 0xC1:
-                    func_800239B4(0x3C, 0xB4);
+                    Audio_ScheduleMoveSfxFadeOut(0x3C, 0xB4);
                     goto common;
                 case 0x2B:
                 case 0x86:
                 case 0xB8:
-                    func_8002390C(0x5A);
+                    Audio_FadeOutPlayer1(0x5A);
                     return;
                 case 0x30:
                 case 0x5F:
                 case 0x67:
-                    func_8002390C(0xB4);
+                    Audio_FadeOutPlayer1(0xB4);
                     return;
                 default:
-                    func_80023954();
+                    Audio_SetMoveSfxChannel0Port5();
                 case 0xB:
                 case 0xC:
                 case 0x2E:
@@ -192,19 +195,19 @@ void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
             break;
         case 2:
             if (Audio_GetSpeciesMaskBit(arg0) == 0) {
-                func_80024D10(0x14);
+                Audio_FadeOutVoiceCue(0x14);
             }
             switch (arg0) {
                 case 0x2D:
                 case 0x2E:
                     if (arg1 != 0x12C) {
-                        func_80024480(arg1, 0);
+                        Audio_PlayCry(arg1, 0);
                     }
                     v = vol + 1;
                     sel = 0;
                     break;
                 case 0x85:
-                    func_80023A3C(0x28, 0, 0);
+                    Audio_PlayBattleSfx(0x28, 0, 0);
                     return;
                 case 0x7A:
                     if (arg1 == 0x2A || arg1 == 0x5A || arg1 == 0x5C || arg1 == 0x5E || arg1 == 0xAD) {
@@ -225,27 +228,27 @@ void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
             }
             break;
         case 15:
-            func_80024D10(0x14);
+            Audio_FadeOutVoiceCue(0x14);
             v = vol + 6;
             sel = 0;
             break;
         case 16:
-            func_80024D10(0x14);
+            Audio_FadeOutVoiceCue(0x14);
             v = vol + 7;
             sel = 0;
             break;
         case 3:
-            func_80024D10(0x14);
+            Audio_FadeOutVoiceCue(0x14);
             v = vol + 2;
             sel = 0;
             break;
         case 4:
-            func_80024D10(0x14);
+            Audio_FadeOutVoiceCue(0x14);
             v = vol + 3;
             sel = 0;
             break;
         case 5:
-            func_80018704(0x41010000, 0.413595f);
+            AudioThread_QueueCmdF32(0x41010000, 0.413595f);
             return;
         case 10:
             if ((arg0 - 1) != 0xB8) {
@@ -265,27 +268,34 @@ void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
             return;
     }
     D_80090220 = 1;
-    func_8001874C(((sel & 0xFF) << 8) | 0x06010000, (s8)v);
+    AudioThread_QueueCmdS8(((sel & 0xFF) << 8) | 0x06010000, (s8)v);
 }
 
-void func_800238C4(void) {
+/* In audio mode 2, fades out sequence player 1 over 180 frames and forgets its
+ * sequence. */
+void Audio_FadeOutPlayer1Slow(void) {
     if (D_80090B80 == 2) {
         D_80090220 = 0;
-        func_80018728(0x83010000U, 0xB4);
+        AudioThread_QueueCmdS32(0x83010000U, 0xB4);
         D_8009022C = -1;
     }
 }
 
-void func_8002390C(s32 arg0) {
+/* In audio mode 2, fades out sequence player 1 over `arg0` frames and forgets
+ * its sequence. */
+void Audio_FadeOutPlayer1(s32 arg0) {
     if (D_80090B80 == 2) {
         D_80090220 = 0;
-        func_80018728(0x83010000U, arg0);
+        AudioThread_QueueCmdS32(0x83010000U, arg0);
         D_8009022C = -1;
     }
 }
 
-void func_80023954(void) {
-    func_8001874C(0x06010005, 1);
+/* Writes 1 to IO port 5 of channel 0 on sequence player 1 (command 0x06010005). Its only caller, Audio_PlayMoveSound,
+ * sends it for the user-side sounds (arg2 1) of moves without their own case, after it has started that move's sound
+ * sequence (10 + (move - 1) / 10, sound font 1) on player 1. Seen at runtime during a Free Battle turn (hits.tsv). */
+void Audio_SetMoveSfxChannel0Port5(void) {
+    AudioThread_QueueCmdS8(0x06010005, 1);
 }
 
 u8 Audio_GetSpeciesMaskBit(u32 species) {
@@ -299,16 +309,22 @@ u8 Audio_GetSpeciesMaskBit(u32 species) {
     return value;
 }
 
-void func_800239B4(s32 arg0, s32 arg1) {
+/* Arms the move-sound fade timer: after arg0 audio updates, Audio_UpdateMoveSfxFadeOutTimer fades sequence player 1
+ * (where Audio_PlayMoveSound starts the move sound sequences) out over arg1 frames. D_80090224 = delay, D_80090228 = fade.
+ * Only Audio_PlayMoveSound calls it, with delays 0x14-0x5A and fade 0xB4 for moves whose user-side sound lingers. */
+void Audio_ScheduleMoveSfxFadeOut(s32 arg0, s32 arg1) {
     D_80090224 = arg0;
     D_80090228 = arg1;
 }
 
-void func_800239C8(void) {
+/* Per-update countdown of the timer armed by Audio_ScheduleMoveSfxFadeOut: when D_80090224 drops below 0 it fades
+ * sequence player 1 out over D_80090228 frames (Audio_FadeOutPlayer1, command 0x83010000) and clears D_80090228. Called on
+ * every audio update by Audio_Update (src/226C0.c), which Audio_UpdateFrame runs each frame. */
+void Audio_UpdateMoveSfxFadeOutTimer(void) {
     if (D_80090224 >= 0) {
         D_80090224--;
         if (D_80090224 < 0) {
-            func_8002390C(D_80090228);
+            Audio_FadeOutPlayer1(D_80090228);
             D_80090228 = 0;
         }
     }

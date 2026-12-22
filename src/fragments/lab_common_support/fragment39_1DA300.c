@@ -33,7 +33,7 @@ u16 func_88A00020(void *arg0, void *arg1, void *arg2, u8 arg3)
     rec = (u8 *)arg2;
     for (; i < arg3; i++, p += 0x14) {
         for (j = 0; j < p[0x10]; j++, q += 0x18) {
-            handle = func_8006218C(*(s32 *)p, *(s32 *)(p + 4), j, 0);
+            handle = Deck_Open(*(s32 *)p, *(s32 *)(p + 4), j, 0);
             if (handle != NULL) {
                 entries = *(u8 ***)(q + 0x10);
                 q[0x15] = 0;
@@ -44,7 +44,7 @@ u16 func_88A00020(void *arg0, void *arg1, void *arg2, u8 arg3)
                     }
                     k = 0;
                     if (rec[0x27]) {
-                        if (i != 2 || rec[0x27] <= 0 || func_80053230(0x17) < rec[0x27] || D_88A01C40[rec[0x27] - 1] != 0) {
+                        if (i != 2 || rec[0x27] <= 0 || Save_GetRecordCapacity(0x17) < rec[0x27] || D_88A01C40[rec[0x27] - 1] != 0) {
                             rec[0x27] = 0;
                         } else {
                             D_88A01C40[rec[0x27] - 1] = 1;
@@ -56,7 +56,7 @@ u16 func_88A00020(void *arg0, void *arg1, void *arg2, u8 arg3)
                             break;
                         }
                         if (*mp == 0xA5 || *mp >= 0xFC) {
-                            func_8004B7A4(rec[8]);
+                            Species_GetName(rec[8]);
                             *mp = 0xFC;
                         }
                     }
@@ -67,7 +67,7 @@ u16 func_88A00020(void *arg0, void *arg1, void *arg2, u8 arg3)
                     count++;
                     rec += 0x60;
                 } while (1);
-                func_8006229C(handle);
+                Deck_CloseAndInvalidate(handle);
             }
         }
     }
@@ -92,10 +92,10 @@ void func_88A00248(void *pool, Unk88A00248Rec **arg1, Unk88A00248Slot **arg2, Un
 
     for (i = 0; i < n; i++) {
         if (i == 2) {
-            counts[i] = func_800532C4(D_88A01B70[i]);
-            caps[i] = func_80053230(D_88A01B70[i]);
+            counts[i] = Save_GetRecordListCount(D_88A01B70[i]);
+            caps[i] = Save_GetRecordCapacity(D_88A01B70[i]);
         } else {
-            counts[i] = func_8005CB38(arg5, D_88A01B70[i]);
+            counts[i] = GbSave_GetRecordListCount(arg5, D_88A01B70[i]);
             caps[i] = GbSave_GetRecordCapacity(D_88A01B70[i]);
         }
     }
@@ -169,7 +169,7 @@ void func_88A0057C(void) {
         table = (u8 **)*(u32 *)(record + 0xC);
         for (j = 0; j < record[0x10]; j++) {
             if (*(s32 *)((u8 *)table[0] + 0xC) != 0) {
-                handle = func_8006218C(*(s32 *)record, *(s32 *)(record + 4), j, 1);
+                handle = Deck_Open(*(s32 *)record, *(s32 *)(record + 4), j, 1);
                 if (handle != NULL) {
                     subtable = *(u8 ***)((u8 *)table[0] + 0x10);
                     for (k = 0; k < ((u8 *)table[0])[0x15]; k++) {
@@ -181,7 +181,7 @@ void func_88A0057C(void) {
                         }
                         subtable++;
                     }
-                    func_8006229C(handle);
+                    Deck_CloseAndInvalidate(handle);
                 }
                 *(s32 *)((u8 *)table[0] + 0xC) = 0;
             }

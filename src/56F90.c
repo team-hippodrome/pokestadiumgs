@@ -227,7 +227,9 @@ void GbTower_PowerOffAllPaks(void) {
     }
 }
 
-s32 func_80056BA4(u8 *arg0) {
+/* Returns 1 if the Game Boy cartridge header title is one of the seven Pokemon
+ * games (Red, Green, Blue, Yellow, Gold, Silver, Crystal). */
+s32 GbPak_IsPokemonCartridge(u8 *arg0) {
     s8 *name;
     arg0[0x3D] = 0;
     name = (s8 *)(arg0 + 0x34);
@@ -280,7 +282,7 @@ s32 GbPak_InitializePorts(void) {
             if ((status & OS_GBPAK_RSTB_STATUS) == 0) {
                 Game_ShutdownAndLoadFragment(port, 2);
             }
-            if (func_80056BA4((u8 *)&id) != 0) {
+            if (GbPak_IsPokemonCartridge((u8 *)&id) != 0) {
                 if (osGbpakCheckConnector((OSPfs *)&D_801283B0 + port, &status) == 0) {
                     u8 *state;
 
@@ -375,7 +377,10 @@ s32 GbPak_WriteCommand(s32 arg0, u8 *arg1, s32 arg2, s32 arg3) {
     return result;
 }
 
-s32 func_8005718C(s32 arg0, u8 *arg1, u16 arg2, u16 arg3) {
+/* Reads arg3 bytes at Game Boy cartridge address arg2 of the Transfer Pak in port arg0 into arg1 (osGbpakReadWrite
+ * with OS_READ) when the port's usable bit in D_80128555 is set; returns 1 otherwise. Direction fixed by the OS_READ
+ * flag. */
+s32 GbPak_RawRead(s32 arg0, u8 *arg1, u16 arg2, u16 arg3) {
     s32 result;
     result = 1;
     if (D_80128555 & (1 << arg0)) {
@@ -384,7 +389,10 @@ s32 func_8005718C(s32 arg0, u8 *arg1, u16 arg2, u16 arg3) {
     return result;
 }
 
-s32 func_80057210(s32 arg0, u8 *arg1, u16 arg2, u16 arg3) {
+/* Writes arg3 bytes from arg1 to Game Boy cartridge address arg2 of the Transfer Pak in port arg0 (osGbpakReadWrite
+ * with OS_WRITE) when the port's usable bit in D_80128555 is set; returns 1 otherwise. The clock helpers use it for the
+ * cartridge's control registers (0x0000 RAM enable, 0x4000 register select). */
+s32 GbPak_RawWrite(s32 arg0, u8 *arg1, u16 arg2, u16 arg3) {
     s32 result;
     result = 1;
     if (D_80128555 & (1 << arg0)) {
@@ -393,50 +401,60 @@ s32 func_80057210(s32 arg0, u8 *arg1, u16 arg2, u16 arg3) {
     return result;
 }
 
-void func_80057294(u8 arg0, OSGbpakId *arg1, u8 *arg2) {
+/* Reads the cartridge header of the Game Boy cartridge in Transfer Pak port arg0 into arg1 with osGbpakReadId, and its
+ * status byte into arg2. Operation fully determined by the body. Called at boot with a cartridge inserted (hits.tsv). */
+void GbPak_ReadId(u8 arg0, OSGbpakId *arg1, u8 *arg2) {
     osGbpakReadId((arg0 * 0x68) + &D_801283B0, arg1, arg2);
 }
 
-s32 func_800572D8(u8 arg0) {
+/* Writes 0x0A to cartridge address 0x0000, enabling the cartridge RAM and
+ * clock registers. */
+s32 GbPak_EnableCartRam(u8 arg0) {
     u8 data[32];
     s32 result;
 
     HAL_Memset((char *)data, 10, 32);
-    result = func_80057210(arg0, data, 0, 32);
+    result = GbPak_RawWrite(arg0, data, 0, 32);
     return result;
 }
 
-s32 func_80057318(u8 arg0) {
+/* Meant to latch the MBC3 clock so its registers can be read: reads the latch state, writes 0 when it is
+ * already 1, then writes 1.
+ * //!bug It uses GB address 0x2000 (the ROM bank register) instead of the MBC3 latch register 0x6000,
+ * so the reads and writes select ROM bank 1 and the clock is never latched. */
+s32 GbPak_LatchClock(u8 arg0) {
     u8 data[0x20];
     s32 result;
-    result = func_8005718C(arg0, data, 0x2000, 0x20);
+    result = GbPak_RawRead(arg0, data, 0x2000, 0x20);
     if (result != 0) {
         return result;
     }
     if (data[0] == 1) {
         _bzero(data, 0x20);
-        result = func_80057210(arg0, data, 0x2000, 0x20);
+        result = GbPak_RawWrite(arg0, data, 0x2000, 0x20);
         if (result != 0) {
             return result;
         }
     }
     HAL_Memset((char *)data, 1, 0x20);
-    result = func_80057210(arg0, data, 0x2000, 0x20);
+    result = GbPak_RawWrite(arg0, data, 0x2000, 0x20);
     if (result != 0) {
         return result;
     }
     //!bug: The successful path reaches the end without a C return.
 }
 
-s32 func_800573C4(u8 arg0, u8 *arg1, u8 arg2) {
+/* Selects clock register `arg2` (8 seconds .. 12 day high) at 0x4000 and reads
+ * its value from 0xA000 into `arg1`. */
+s32 GbPak_ReadClockRegister(u8 arg0, u8 *arg1, u8 arg2) {
     u8 data[0x20];
     s32 result;
     HAL_Memset((char *)data, arg2, 0x20);
-    result = func_80057210(arg0, data, 0x4000, 0x20);
+    result = GbPak_RawWrite(arg0, data, 0x4000, 0x20);
     if (result != 0) {
         return result;
     }
-    result = func_8005718C(arg0, data, 0xA000, 0x20);
+    result = GbPak_RawRead(arg0, data, 0xA000, 0x20);
     if (result != 0) {
         return result;
     }
@@ -444,16 +462,18 @@ s32 func_800573C4(u8 arg0, u8 *arg1, u8 arg2) {
     return result;
 }
 
-s32 func_80057450(u8 arg0, u8 arg1, u8 arg2) {
+/* Selects clock register `arg2` (8 seconds .. 12 day high) at 0x4000 and writes
+ * `arg1` to it at 0xA000. */
+s32 GbPak_WriteClockRegister(u8 arg0, u8 arg1, u8 arg2) {
     u8 data[0x20];
     s32 result;
     HAL_Memset((char *)data, arg2, 0x20);
-    result = func_80057210(arg0, data, 0x4000, 0x20);
+    result = GbPak_RawWrite(arg0, data, 0x4000, 0x20);
     if (result != 0) {
         return result;
     }
     HAL_Memset((char *)data, arg1, 0x20);
-    result = func_80057210(arg0, data, 0xA000, 0x20);
+    result = GbPak_RawWrite(arg0, data, 0xA000, 0x20);
     if (result != 0) {
         return result;
     }
@@ -465,34 +485,34 @@ s32 GbPak_ReadClock(u8 port, u16 *days, u8 *hours, u8 *minutes, u8 *seconds) {
     u8 high;
     s32 result;
 
-    result = func_800572D8(port);
+    result = GbPak_EnableCartRam(port);
     if (result != 0) {
         return result;
     }
-    result = func_80057318(port);
+    result = GbPak_LatchClock(port);
     if (result != 0) {
         return result;
     }
-    result = func_800573C4(port, seconds, 8);
+    result = GbPak_ReadClockRegister(port, seconds, 8);
     if (result != 0) {
         return result;
     }
     *seconds &= 0x3F;
-    result = func_800573C4(port, minutes, 9);
+    result = GbPak_ReadClockRegister(port, minutes, 9);
     if (result != 0) {
         return result;
     }
     *minutes &= 0x3F;
-    result = func_800573C4(port, hours, 10);
+    result = GbPak_ReadClockRegister(port, hours, 10);
     if (result != 0) {
         return result;
     }
     *hours &= 0x3F;
-    result = func_800573C4(port, &high, 12);
+    result = GbPak_ReadClockRegister(port, &high, 12);
     if (result != 0) {
         return result;
     }
-    result = func_800573C4(port, &low, 11);
+    result = GbPak_ReadClockRegister(port, &low, 11);
     if (result != 0) {
         return result;
     }
@@ -506,29 +526,29 @@ s32 GbPak_WriteClock(u8 port, u16 days, u8 hours, u8 minutes, u8 seconds) {
     s32 result;
     s32 day_value;
 
-    result = func_800572D8(port);
+    result = GbPak_EnableCartRam(port);
     if (result != 0) {
         return result;
     }
-    result = func_80057450(port, seconds & 0x3F, 8);
+    result = GbPak_WriteClockRegister(port, seconds & 0x3F, 8);
     if (result != 0) {
         return result;
     }
     minutes &= 0x3F;
-    result = func_80057450(port, minutes, 9);
+    result = GbPak_WriteClockRegister(port, minutes, 9);
     if (result != 0) {
         return result;
     }
-    result = func_80057450(port, hours & 0x1F, 10);
+    result = GbPak_WriteClockRegister(port, hours & 0x1F, 10);
     if (result != 0) {
         return result;
     }
     day_value = days;
-    result = func_80057450(port, day_value & 0xFF, 11);
+    result = GbPak_WriteClockRegister(port, day_value & 0xFF, 11);
     if (result != 0) {
         return result;
     }
-    result = func_80057450(port, (day_value >> 8) & 1, 12);
+    result = GbPak_WriteClockRegister(port, (day_value >> 8) & 1, 12);
     if (result != 0) {
         return result;
     }
@@ -558,9 +578,9 @@ void GbPak_PollConnection(void) {
                 D_80128555 &= ~(1 << s_poll_port);
                 if ((status & OS_GBPAK_GBCART_PULL) == 0) {
                     D_80128554 &= ~(1 << s_poll_port);
-                    func_8005F04C((u8)s_poll_port);
+                    GbSave_ClearPortPakState((u8)s_poll_port);
                 }
-                func_8005F0B8((u8)s_poll_port);
+                GbSave_ClearPortCartridgeState((u8)s_poll_port);
                 GbSave_ResetPortState((u8)s_poll_port);
             }
         }
@@ -568,15 +588,20 @@ void GbPak_PollConnection(void) {
     s_poll_port = (s_poll_port + 1) & 3;
 }
 
-void func_80057908(u8 arg0) {
+/* Marks Transfer Pak port `arg0` so that pulling its cartridge shuts the game
+ * down (Game_ShutdownAndLoadFragment), if a cartridge is ready there. */
+void GbPak_EnablePullShutdown(u8 arg0) {
     if (D_80128555 & (1 << arg0)) {
         D_80128558 |= 1 << arg0;
     }
 }
 
-void func_80057944(u8 arg0) { D_80128558 &= ~(1 << arg0); }
+/* Clears the pull-shutdown mark of Transfer Pak port `arg0`. */
+void GbPak_DisablePullShutdown(u8 arg0) { D_80128558 &= ~(1 << arg0); }
 
-void func_80057970(u8 arg0) {
+/* Clears port `arg0`'s cartridge-ready, polling and pull-shutdown bits.
+ * pj64 (Dec 20 hunt on a382167): hit validating changed/removed Transfer Pak ports on GB Tower exit, called from GbTower_ValidatePortCartridge+0xE0. */
+void GbPak_ClearPortState(u8 arg0) {
     s32 mask;
     mask = ~(1 << arg0);
     D_80128555 &= mask;

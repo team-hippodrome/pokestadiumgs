@@ -19,7 +19,7 @@ extern unk_D_8291BC50 D_8291BC50;
 // File-scope bss, pinned at 0x8291BC68 by linker_scripts/us/datamig_bss.ld.
 static unk_D_8291BC68 D_8291BC68;
 
-extern void *func_8004C874(s32, s32);
+extern void *Text_GetString(s32, s32);
 void func_8290E5F0(void) {
     s32 i;
 
@@ -39,7 +39,7 @@ void func_8290E5F0(void) {
         D_8291BC68.text[i] = 0;
     }
     for (i = 0; i < 255; i++) D_8291BC68.revealed[i] = 0;
-    sprintf(D_8291BC68.text, func_8004C874(0x30, 0));
+    sprintf(D_8291BC68.text, Text_GetString(0x30, 0));
 }
 
 
@@ -121,7 +121,7 @@ s32 func_8290E81C(void) {
     if (D_8291BC68.text[D_8291BC68.index] == 0) {
         return 1;
     }
-    func_800226C0(295);
+    Audio_PlayCue(295);
     D_8291BC68.revealed[D_8291BC68.index] = D_8291BC68.text[D_8291BC68.index];
     D_8291BC68.index++;
     return 0;
@@ -134,8 +134,8 @@ void func_8290E8D8(void) {
         case 0:
             if (D_8291BC50.unk_04++ == 20) {
                 D_8291BC50.unk_08 = 1;
-                func_800226C0(166);
-                func_800226C0(165);
+                Audio_PlayCue(166);
+                Audio_PlayCue(165);
             }
             break;
         case 1:
@@ -174,7 +174,7 @@ void func_8290E8D8(void) {
             if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
                 D_8291BC40 = 0;
                 D_8291BC44 = 1;
-                func_800226C0(140);
+                Audio_PlayCue(140);
             }
             break;
     }
@@ -265,7 +265,7 @@ void func_8290EFA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5, u
     Mtx *sp7C;
     Vp *sp78;
 
-    temp_s1 = func_8000731C();
+    temp_s1 = GfxImage_GetCurrent();
     temp_s2 = Gfx_AllocDisplayList(sizeof(Vtx) * 4);
     sp7C = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
     sp78 = Gfx_AllocDisplayList(sizeof(Vp) * 1);
@@ -312,8 +312,8 @@ void func_8290F36C(void) {
 #endif
 
 M2C_UNK GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_800459AC(s32, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
-s32 func_8004CA60(u8 *);                          /* extern */
+M2C_UNK Gfx_LoadTextureBlock(s32, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
+s32 Texture_GetData(u8 *);                          /* extern */
 
 void func_8290F374(arg0, arg1, arg2, arg3, arg4)
     s16 arg0;
@@ -323,39 +323,39 @@ void func_8290F374(arg0, arg1, arg2, arg3, arg4)
     u8 *arg4;
 {
     if (arg4 != NULL) {
-        func_800459AC(func_8004CA60(arg4), M2C_FIELD(arg4, u8 *, 4), M2C_FIELD(arg4, u8 *, 5), M2C_FIELD(arg4, u16 *, 0), (s32) M2C_FIELD(arg4, u16 *, 2), 1, 0, 2, 2, 0, 0, 0, 0);
+        Gfx_LoadTextureBlock(Texture_GetData(arg4), M2C_FIELD(arg4, u8 *, 4), M2C_FIELD(arg4, u8 *, 5), M2C_FIELD(arg4, u16 *, 0), (s32) M2C_FIELD(arg4, u16 *, 2), 1, 0, 2, 2, 0, 0, 0, 0);
     }
     GfxRect_DrawTextured(arg0, arg1, arg2, arg3, 0, 0, 0x400, 0x400, 0);
 }
 
-extern void func_800468A0(s32);
-extern void *func_8004C990(s32, s32);
-extern void func_8004D19C(s32, s32, void *, s32, s32);
+extern void Gfx_DrawScreenBackground(s32);
+extern void *ResourceManager_GetTexture(s32, s32);
+extern void Texture_Draw(s32, s32, void *, s32, s32);
 
 void func_8290F42C(void) {
     s32 w;
     Gfx *gfx;
 
     if (D_8291BC44 != 0) {
-        func_800468A0(D_8291BC48);
+        Gfx_DrawScreenBackground(D_8291BC48);
     } else {
         func_8290EAC0(D_8291BC48, 0x12C, 0x32, 0x154, 0x1AE);
         func_8290EAC0(D_8291BC48, 0, 0xF0, 0x118, 0xD0);
     }
     gfx = D_800D0510++;
     gSPDisplayList(gfx, (u32)D_80094E38);
-    func_8004D19C(D_8291BC50.unk_00, D_8291BC50.unk_02, func_8004C990(0x1C6, 0), 0, 0);
+    Texture_Draw(D_8291BC50.unk_00, D_8291BC50.unk_02, ResourceManager_GetTexture(0x1C6, 0), 0, 0);
     switch (D_8291BC50.unk_10) {
         case 1:
         case 4:
-            func_8004D19C(D_8291BC50.unk_00 + 0x6C, D_8291BC50.unk_02 + 0x59, func_8004C990(0x1C6, 3), 0, 0);
+            Texture_Draw(D_8291BC50.unk_00 + 0x6C, D_8291BC50.unk_02 + 0x59, ResourceManager_GetTexture(0x1C6, 3), 0, 0);
             if (D_8291BC50.unk_00) {} // FAKE
-            func_8004D19C(D_8291BC50.unk_00 + 0x8F, D_8291BC50.unk_02 + 0x5F, func_8004C990(0x1C6, 1), 0, 0);
+            Texture_Draw(D_8291BC50.unk_00 + 0x8F, D_8291BC50.unk_02 + 0x5F, ResourceManager_GetTexture(0x1C6, 1), 0, 0);
             break;
         case 2:
         case 3:
-            func_8004D19C(D_8291BC50.unk_00 + 0x6C, D_8291BC52 + 0x59, func_8004C990(0x1C6, 4), 0, 0);
-            func_8004D19C(D_8291BC50.unk_00 + 0x8F, D_8291BC52 + 0x5F, func_8004C990(0x1C6, 2), 0, 0);
+            Texture_Draw(D_8291BC50.unk_00 + 0x6C, D_8291BC52 + 0x59, ResourceManager_GetTexture(0x1C6, 4), 0, 0);
+            Texture_Draw(D_8291BC50.unk_00 + 0x8F, D_8291BC52 + 0x5F, ResourceManager_GetTexture(0x1C6, 2), 0, 0);
             break;
         case 0:
         case 5:
@@ -364,11 +364,11 @@ void func_8290F42C(void) {
     switch (D_8291BC50.unk_12) {
         case 1:
         case 4:
-            func_8004D19C(D_8291BC50.unk_00 + 0x82, D_8291BC50.unk_02 + 0x7A, func_8004C990(0x1C6, 5), 0, 0);
+            Texture_Draw(D_8291BC50.unk_00 + 0x82, D_8291BC50.unk_02 + 0x7A, ResourceManager_GetTexture(0x1C6, 5), 0, 0);
             break;
         case 0:
         case 5:
-            func_8004D19C(D_8291BC50.unk_00 + 0x82, D_8291BC50.unk_02 + 0x7A, func_8004C990(0x1C6, 6), 0, 0);
+            Texture_Draw(D_8291BC50.unk_00 + 0x82, D_8291BC50.unk_02 + 0x7A, ResourceManager_GetTexture(0x1C6, 6), 0, 0);
             break;
         case 2:
         case 3:
@@ -380,39 +380,39 @@ void func_8290F42C(void) {
     D_800D0510 = (Gfx *)w + 1;
     gfx->words.w0 = 0xDE000000;
     gfx->words.w1 = (u32)D_80094E38;
-    func_8290F374(D_8291BC68.unk_00, D_8291BC68.unk_02, 0x1C3, 0x70, func_8004C990(0x150, 1));
-    func_8290F374(D_8291BC68.unk_00, D_8291BC68.unk_02 + 0x70, 0x1C3, 0x18, func_8004C990(0x150, 0));
-    func_8290F374(D_8291BC68.unk_00 + 0x1C3, D_8291BC68.unk_02, 0x18, 0x70, func_8004C990(0x150, 3));
-    func_8004D19C(D_8291BC68.unk_00 + 0x1C3, D_8291BC68.unk_02 + 0x70, func_8004C990(0x150, 2), 0, 0);
-    w = func_80049148(0x10, 0, func_8004C874(0x30, 0));
-    func_800498C4();
-    func_800496A4(0x10, 0);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_8004989C(0x20);
-    func_800495BC(0x138 - w / 2, 0x137, "%s", D_8291BD6F);
-    func_800499EC();
-    func_800498C4();
-    func_800496A4(4, 0);
-    w = func_80049148(4, 0, func_8004C874(0x30, 1));
-    func_800495BC(D_8291BC68.unk_00 - w + 0x1B8, D_8291BC68.unk_02 + 0x89, "%s", func_8004C874(0x30, 1));
-    func_800499EC();
+    func_8290F374(D_8291BC68.unk_00, D_8291BC68.unk_02, 0x1C3, 0x70, ResourceManager_GetTexture(0x150, 1));
+    func_8290F374(D_8291BC68.unk_00, D_8291BC68.unk_02 + 0x70, 0x1C3, 0x18, ResourceManager_GetTexture(0x150, 0));
+    func_8290F374(D_8291BC68.unk_00 + 0x1C3, D_8291BC68.unk_02, 0x18, 0x70, ResourceManager_GetTexture(0x150, 3));
+    Texture_Draw(D_8291BC68.unk_00 + 0x1C3, D_8291BC68.unk_02 + 0x70, ResourceManager_GetTexture(0x150, 2), 0, 0);
+    w = Font_MeasureTextExtent(0x10, 0, Text_GetString(0x30, 0));
+    Font_ResetDrawState();
+    Font_SetActive(0x10, 0);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetLineHeight(0x20);
+    Font_Printf(0x138 - w / 2, 0x137, "%s", D_8291BD6F);
+    Font_EndDraw();
+    Font_ResetDrawState();
+    Font_SetActive(4, 0);
+    w = Font_MeasureTextExtent(4, 0, Text_GetString(0x30, 1));
+    Font_Printf(D_8291BC68.unk_00 - w + 0x1B8, D_8291BC68.unk_02 + 0x89, "%s", Text_GetString(0x30, 1));
+    Font_EndDraw();
     gfx = D_800D0510++;
     gSPDisplayList(gfx, (u32)D_80094E38);
-    func_8004D19C(D_8291BC68.unk_00 - w + 0x19A, D_8291BC68.unk_02 + 0x85, func_8004C990(0x32, 1), 0, 0);
+    Texture_Draw(D_8291BC68.unk_00 - w + 0x19A, D_8291BC68.unk_02 + 0x85, ResourceManager_GetTexture(0x32, 1), 0, 0);
     if (D_8291BC58 == 4) {
         if (D_8291BE6F == 0) {
-            func_8004D19C(0x1EB, 0x176, func_8004C990(0x35, 0), 0, 0);
+            Texture_Draw(0x1EB, 0x176, ResourceManager_GetTexture(0x35, 0), 0, 0);
         }
         if (D_8291BE6F == 1) {
-            func_8004D19C(0x1EB, 0x176, func_8004C990(0x35, 1), 0, 0);
+            Texture_Draw(0x1EB, 0x176, ResourceManager_GetTexture(0x35, 1), 0, 0);
         }
         if (D_8291BC58) {} // FAKE
         if (D_8291BE6F == 2) {
-            func_8004D19C(0x1EB, 0x176, func_8004C990(0x35, 2), 0, 0);
+            Texture_Draw(0x1EB, 0x176, ResourceManager_GetTexture(0x35, 2), 0, 0);
         }
         if (D_8291BC58) {} // FAKE
         if (D_8291BE6F == 3) {
-            func_8004D19C(0x1EB, 0x176, func_8004C990(0x35, 1), 0, 0);
+            Texture_Draw(0x1EB, 0x176, ResourceManager_GetTexture(0x35, 1), 0, 0);
         }
     }
 }
@@ -421,10 +421,10 @@ void func_8290F42C(void) {
 void func_8290FA00(void) {
     BgStage_DrawFrame();
     func_8290F42C();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 void func_8290FA30(void) {
     s32 var_s0;
 
@@ -436,21 +436,21 @@ void func_8290FA30(void) {
         func_8290FA00();
         var_s0 += 1;
     } while (var_s0 != 0xE);
-    func_80021ED8(0x3F);
+    Audio_PlayMusic(0x3F);
     D_8291BC44 = 0;
 }
 
 void func_8290FA9C(void) {
-    func_80064D28();
+    Game_ReadInputs();
     func_8290E8D8();
     func_8290FA00();
 }
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 void func_8290FACC(void) {
     s32 var_s0;
 
-    func_800225C4(0x10);
+    Audio_FadeOutMusic(0x10);
     StageFade_StartFromTransparent(0x10);
     var_s0 = 0;
     do {
@@ -467,11 +467,11 @@ void func_8290FB1C(void) {
 extern s32 Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern s32 func_80047610(void);
-extern s32 func_8004C09C(s32);
+extern s32 ResourceManager_Init(s32);
 extern s32 func_8004C398(void);
 extern s32 func_8004C4B0(s32);
-extern s32 func_8004C8C0(s32);
-extern s32 func_8004D690(s32);
+extern s32 ResourceManager_LoadTextureFile(s32);
+extern s32 ResourceManager_LoadImage(s32);
 extern s32 D_1000000;
 extern s32 D_446E30;
 extern s32 D_447D00;
@@ -488,21 +488,21 @@ s32 func_8290FB3C(s32 arg0, s32 arg1) {
 
     var_s0 = 1;
     var_s1 = 0;
-    temp_s6 = func_800718B8(0xB);
+    temp_s6 = BattleRules_GetPreset(0xB);
     main_pool_push_state(0x524149);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     temp_s2 = func_800082E0(1, 0, 2, 0, 2, 1);
-    func_80047588(0x1C, 0);
-    func_8004C09C(7);
-    D_8291BC48 = func_8004D690(0x19);
-    func_8004C8C0(0x1C6);
-    func_8004C8C0(0x150);
-    func_8004C8C0(0x35);
-    func_8004C8C0(0x32);
+    Font_Init(0x1C, 0);
+    ResourceManager_Init(7);
+    D_8291BC48 = ResourceManager_LoadImage(0x19);
+    ResourceManager_LoadTextureFile(0x1C6);
+    ResourceManager_LoadTextureFile(0x150);
+    ResourceManager_LoadTextureFile(0x35);
+    ResourceManager_LoadTextureFile(0x32);
     func_8004C4B0(0x30);
     func_8290FB1C();
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
-    func_80008514(temp_s2);
+    StageContext_Activate(temp_s2);
     func_8290FA30();
     do {
         main_pool_push_state(0x6C6F6F70);
@@ -514,7 +514,7 @@ s32 func_8290FB3C(s32 arg0, s32 arg1) {
             }
             if ((D_8291BC58 == 4) && (*(u16 *) ((u8 *)D_80087200 + 8) & 0x10)) {
                 var_s0 = 2;
-                func_800226C0(0xD2);
+                Audio_PlayCue(0xD2);
             }
             if (var_s1 < 5) {
                 var_s1 += 1;
@@ -533,7 +533,7 @@ s32 func_8290FB3C(s32 arg0, s32 arg1) {
         main_pool_pop_state(0x6C6F6F70);
     } while (var_s0 != 0);
     func_8290FACC();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     Gfx_FreeDisplayListBuffers();
     func_8004C398();

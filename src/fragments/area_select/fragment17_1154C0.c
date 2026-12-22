@@ -194,7 +194,7 @@ s32 AreaSelect_GateNodeCb(s32 arg0, u8 *arg1) {
                 }
             }
         }
-        func_800504BC(coords);
+        UiTree_GetDrawOrigin(coords);
         coords[0] += *(s16 *)(arg1 + 8);
         coords[1] += *(s16 *)(arg1 + 0xA);
         if (AreaSelect_IsSuspendPromptInteractive() == 0 && *counter < 10) {
@@ -374,7 +374,7 @@ s32 AreaSelect_DifficultyIconNodeCb(s32 arg0, void *arg1) {
             show = 1;
         }
         if (show != 0) {
-            texture = (u16 *)func_8004C990(*(u16 *)((u8 *)arg1 + 0x24),
+            texture = (u16 *)ResourceManager_GetTexture(*(u16 *)((u8 *)arg1 + 0x24),
                                            func_80050640(*(u8 **)((u8 *)arg1 + 0x34)));
             scale = sDifficultyIconScales[index];
             if ((texture != NULL) && (scale > 0.0f)) {
@@ -384,7 +384,7 @@ s32 AreaSelect_DifficultyIconNodeCb(s32 arg0, void *arg1) {
                 x = (s32)(texture[0] - draw_width) / 2;
                 y = (s32)(texture[1] - draw_height) / 2;
                 gSPDisplayList(D_800D0510++, D_80094E38);
-                func_8004D1FC((u8 *)texture);
+                Texture_LoadBlock((u8 *)texture);
                 step = 1024.0f / scale;
                 GfxRect_DrawTextured((s16)(*(s16 *)((u8 *)arg1 + 8) + x),
                                      (s16)(*(s16 *)((u8 *)arg1 + 0xA) + y),
@@ -425,7 +425,7 @@ void AreaSelect_MobileFlashNodeCb(s32 arg0) {
 
 // Clears the scene record, then stores arg0 and arg1/arg2. +0x10 stays zero when
 // both arg1 and arg2 are set.
-/* Clears the 0x18-byte scene header, stores initial area index, Mobile Stadium visibility/flash flags (both 0 in US), and loads the suspended-battle save header via func_80054CC4. */
+/* Clears the 0x18-byte scene header, stores initial area index, Mobile Stadium visibility/flash flags (both 0 in US), and loads the suspended-battle save header via Save_LoadSuspendRecord. */
 void AreaSelect_InitSceneState(s32 arg0, s32 arg1, s32 arg2) {
     /* The 0x18-byte scene record at 0x8220EB80 that this function clears; the other
      * functions reach its fields through sSceneFlags, sPromptTextNode and sMobileStadiumVisible.
@@ -443,7 +443,7 @@ void AreaSelect_InitSceneState(s32 arg0, s32 arg1, s32 arg2) {
     if ((arg1 != 0) && (arg2 != 0)) {
         sMobileUnlockFlags.unk_00 = 0;
     }
-    func_80054CC4((u8 *)sSceneContext->unk_20 + 8, NULL);
+    Save_LoadSuspendRecord((u8 *)sSceneContext->unk_20 + 8, NULL);
 }
 
 

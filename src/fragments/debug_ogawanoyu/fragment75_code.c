@@ -21,9 +21,9 @@
 extern S1_unk_D_86002F58_004_000 D_8FA01D40[];
 
 
-extern s32 func_8004CA10(u8 *);
-extern s32 func_8004CA24(u8 *);
-extern void func_80045DB4(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 Texture_GetWidth(u8 *);
+extern s32 Texture_GetHeight(u8 *);
+extern void Gfx_LoadMultiBlock(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_8FA00020(s16 x, s16 y, s16 w, s16 h) {
     static s16 D_8FA0208A;
@@ -37,11 +37,11 @@ void func_8FA00020(s16 x, s16 y, s16 w, s16 h) {
     s16 size;
     s16 fmt;
 
-    img = func_8004CA60(tex);
-    width = func_8004CA10(tex);
-    height = func_8004CA24(tex);
-    size = func_8004CA4C(tex);
-    fmt = func_8004CA38(tex);
+    img = Texture_GetData(tex);
+    width = Texture_GetWidth(tex);
+    height = Texture_GetHeight(tex);
+    size = Texture_GetSize(tex);
+    fmt = Texture_GetFormat(tex);
 
     gSPDisplayList(D_800D0510++, D_8FA01A38);
     gDPSetPrimColor(D_800D0510++, 0, 0x37, 0, 0, 0xFF, 0xFF);
@@ -51,15 +51,15 @@ void func_8FA00020(s16 x, s16 y, s16 w, s16 h) {
     D_8FA0208E -= 3;
     D_8FA02090 += 1;
     // The (s16)(u16) casts make IDO load each value once for both calls, as retail does.
-    func_80045DB4(img, 0, 0, fmt, (s16)(u16)size, (s16)(u16)width, (s16)(u16)height, 1, 0, 0, 0, 5, 5, 0xE, 0);
-    func_80045DB4(img, 0x100, 1, 4, (s16)(u16)size, (s16)(u16)width, (s16)(u16)height, 1, 0, 0, 0, 5, 5, 0xF, 0);
+    Gfx_LoadMultiBlock(img, 0, 0, fmt, (s16)(u16)size, (s16)(u16)width, (s16)(u16)height, 1, 0, 0, 0, 5, 5, 0xE, 0);
+    Gfx_LoadMultiBlock(img, 0x100, 1, 4, (s16)(u16)size, (s16)(u16)width, (s16)(u16)height, 1, 0, 0, 0, 5, 5, 0xF, 0);
     gDPSetTileSize(D_800D0510++, 0, D_8FA0208A, D_8FA0208C, D_8FA0208A + width - 1, D_8FA0208C + height - 1);
     gDPSetTileSize(D_800D0510++, 1, D_8FA0208E, D_8FA02090, D_8FA0208E + width - 1, D_8FA02090 + height - 1);
     gSPTextureRectangle(D_800D0510++, x << 2, y << 2, (x + w) << 2, (y + h) << 2, 0, 0, 0, 0x200, 0x400);
 }
 
 /* mkdraft:func_8FA00380 begin */
-u8 func_8005453C(s32);
+u8 Save_GetAcademySectionClearFlag(s32);
 u8 func_80054794();
 s32 func_800547F4(u8);
 
@@ -76,15 +76,15 @@ void func_8FA00380(void) {
     u8 sp1F;
     u8 temp_v0;
 
-    sp27 = func_8005453C(0);
-    sp26 = func_8005453C(1);
-    sp25 = func_8005453C(2);
-    sp24 = func_8005453C(3);
-    sp23 = func_8005453C(4);
-    sp22 = func_8005453C(5);
-    sp21 = func_8005453C(6);
-    sp20 = func_8005453C(7);
-    sp1F = func_8005453C(8);
+    sp27 = Save_GetAcademySectionClearFlag(0);
+    sp26 = Save_GetAcademySectionClearFlag(1);
+    sp25 = Save_GetAcademySectionClearFlag(2);
+    sp24 = Save_GetAcademySectionClearFlag(3);
+    sp23 = Save_GetAcademySectionClearFlag(4);
+    sp22 = Save_GetAcademySectionClearFlag(5);
+    sp21 = Save_GetAcademySectionClearFlag(6);
+    sp20 = Save_GetAcademySectionClearFlag(7);
+    sp1F = Save_GetAcademySectionClearFlag(8);
     temp_v0 = func_80054794();
     D_8FA01990 = temp_v0;
     if ((sp24 == 1) && (sp27 == 1) && (sp21 == 1)) {
@@ -106,14 +106,14 @@ void func_8FA00380(void) {
 }
 /* mkdraft:func_8FA00380 end */
 
-extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+extern void Vec3f_CalculateDistanceAngles(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
 s32 func_8FA004CC(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
         arg1->pitch = (s16)(sp26 + DEG_TO_BINANG(45));
         arg1->yaw = (s16)(sp24 - DEG_TO_BINANG(45));
     }
@@ -126,7 +126,7 @@ s32 func_8FA00534(s32 arg0, SceneDirectionalLight *arg1) {
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        Vec3f_CalculateDistanceAngles(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
         arg1->pitch = (s16)(-DEG_TO_BINANG(45) - sp26);
         arg1->yaw = (s16)(sp24 + DEG_TO_BINANG(135));
     }
@@ -135,7 +135,7 @@ s32 func_8FA00534(s32 arg0, SceneDirectionalLight *arg1) {
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_800371B4(f32 *, s32 *, f32, s16, s32);
-extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
+extern void GeoCamera_SetEyeAtUp(s32, s32, s32, s32, f32, f32, f32, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 void func_8FA005A0(f32 arg0, void *arg1) {
     f32 position[3];
@@ -143,13 +143,13 @@ void func_8FA005A0(f32 arg0, void *arg1) {
 
     Vec3f_SetComponentsDuplicate(position, 0.0f, 250.0f / arg0, 0.0f);
     func_800371B4(position, output, 1650.0f / arg0, *(s16 *)((u8 *)arg1 + 0), *(s16 *)((u8 *)arg1 + 2));
-    func_80038E14(*(s32 *)((u8 *)(u32)D_8FA01D38 + 0xC), output[0], output[1], output[2], position[0], position[1], position[2], 0);
+    GeoCamera_SetEyeAtUp(*(s32 *)((u8 *)(u32)D_8FA01D38 + 0xC), output[0], output[1], output[2], position[0], position[1], position[2], 0);
     GeoCamera_SetPerspective((void *)(u32)*(s32 *)((u8 *)(u32)D_8FA01D38 + 0xC), 30.0f, 100.0f / arg0, 12800.0f / arg0);
 }
 
 void func_8FA00694_padding(void) {}
 
-extern u8* func_8004D878(u8*, s32, u8*);
+extern u8* Icon_LoadForPokemon(u8*, s32, u8*);
 extern s32 D_8FA01950[], D_8FA01958[];
 void func_8FA0069C(void) {
     s32* asset;
@@ -157,7 +157,7 @@ void func_8FA0069C(void) {
     D_8FA020A0 = (u8*)main_pool_alloc(0x1900, 0);
     /* Keep this loop and its initialization on one physical line: IDO's
      * source-line scheduling otherwise delays the end-table address load. */
-    asset = D_8FA01950; offset = 0; do { func_8004D878(offset + D_8FA020A0, *asset, 0); asset++; offset += 0xC80; } while (asset != D_8FA01958); }
+    asset = D_8FA01950; offset = 0; do { Icon_LoadForPokemon(offset + D_8FA020A0, *asset, 0); asset++; offset += 0xC80; } while (asset != D_8FA01958); }
 
 void func_8FA0071C(void) {
 }
@@ -170,7 +170,7 @@ extern void func_8FA005A0(f32, void *);
 extern void func_80041E2C(void);
 extern s32 func_80041C98(s32);
 extern void func_80041FA0(s32, u16, F75Arg4);
-extern void func_800428F8(s32);
+extern void SceneLoader_WaitModelLoad(s32);
 extern void func_8003F2C4(s32, s32, s32);
 extern void func_8003F3BC(s32, s32);
 extern F75Arg4 D_8FA02040;
@@ -223,25 +223,25 @@ void func_8FA00724(void) {
     for (i = 0; i < 2; i++) {
         D_8FA02010 = (s32)&D_8FA01D40[i];
         D_8FA02034 = D_8FA01950[i];
-        func_8003F018((void *)D_8FA02010);
+        ModelRenderer_AttachDisplayObject((void *)D_8FA02010);
         *(f32 *)(D_8FA02010 + 0x24) = (i - 1) * 50.0f;
         *(f32 *)(D_8FA02010 + 0x28) = 0.0f;
         *(f32 *)(D_8FA02010 + 0x2C) = 0.0f;
         D_8FA02014 = D_8FA01D30[i] = func_80041C98(1);
         func_80041FA0(D_8FA02014, D_8FA02034, D_8FA02040);
-        func_800428F8(D_8FA02014);
+        SceneLoader_WaitModelLoad(D_8FA02014);
         D_8FA02038 = 0;
         // Reading D_8FA02038 back raises its uopt priority so its address gets s3.
         D_8FA0203C = D_8FA02038;
-        func_8003F1DC(D_8FA02010);
-        func_8003F114(D_8FA02010, 0, D_8FA02034, **(s32 **)(*(s32 *)(D_8FA02014 + 0x38) + 8));
+        ModelRenderer_ClearDisplayObject(D_8FA02010);
+        Model_InitDisplayObject(D_8FA02010, 0, D_8FA02034, **(s32 **)(*(s32 *)(D_8FA02014 + 0x38) + 8));
         func_8003F2C4(D_8FA02014, D_8FA02010, D_8FA02038);
         func_8003F3BC(D_8FA02010, 0);
     }
     func_8FA0069C();
     func_8FA00380();
-    func_800476A0(D_8FA02058, 2);
-    func_800476FC(D_8FA02058, 2);
+    Font_ClearItemGroups(D_8FA02058, 2);
+    Font_SetItemGroups(D_8FA02058, 2);
 }
 
 
@@ -249,8 +249,8 @@ void func_8FA00AC0(void) {
 }
 
 extern s32 func_80054410(s32);
-extern u8 func_8005453C(s32);
-extern u8 func_8005431C(void);
+extern u8 Save_GetAcademySectionClearFlag(s32);
+extern u8 Save_GetAcademyItemFlags(void);
 void func_8FA00AC8(void) {
     s32 pad; // FAKE
     u8 b5C[16];
@@ -258,13 +258,13 @@ void func_8FA00AC8(void) {
     s32 i;
 
     D_8FA02014 = D_8FA01D30[0];
-    func_800498C4();
-    func_800496A4(2, 0);
-    func_8004972C(255, 255, 255, 255);
+    Font_ResetDrawState();
+    Font_SetActive(2, 0);
+    Font_SetEnvColor(255, 255, 255, 255);
     // "モデル %dK" in EUC-JP (asm-processor no longer runs on this file to convert it).
-    func_800495BC(30, 190, "\xA5\xE2\xA5\xC7\xA5\xEB %dK", (u32)(*(s32 *)(D_8FA02014 + 0x2C) + 0x3FF) >> 10);
+    Font_Printf(30, 190, "\xA5\xE2\xA5\xC7\xA5\xEB %dK", (u32)(*(s32 *)(D_8FA02014 + 0x2C) + 0x3FF) >> 10);
     // "アニメ %dK" in EUC-JP.
-    func_800495BC(30, 210, "\xA5\xA2\xA5\xCB\xA5\xE1 %dK", (u32)(*(s32 *)(D_8FA02014 + 0x34) + 0x3FF) >> 10);
+    Font_Printf(30, 210, "\xA5\xA2\xA5\xCB\xA5\xE1 %dK", (u32)(*(s32 *)(D_8FA02014 + 0x34) + 0x3FF) >> 10);
     {
         u8 *p;
         for (i = 0, p = b5C; i < 16; i++) {
@@ -272,11 +272,11 @@ void func_8FA00AC8(void) {
             p++;
         }
         for (i = 0, p = b4C; i < 9; i++) {
-            *p = func_8005453C(i);
+            *p = Save_GetAcademySectionClearFlag(i);
             p++;
         }
     }
-    HAL_Printf(D_8FA01988 + 10, D_8FA0198C, "Item flag = 0x%02X", func_8005431C());
+    HAL_Printf(D_8FA01988 + 10, D_8FA0198C, "Item flag = 0x%02X", Save_GetAcademyItemFlags());
     HAL_Printf(D_8FA01988 + 10, D_8FA0198C + 10, "Battle 1 = %02X %02X %02X %02X %02X %02X %02X", b5C[0], b5C[1], b5C[2], b5C[3], b5C[4], b5C[5], b5C[6]);
     HAL_Printf(D_8FA01988 + 10, D_8FA0198C + 20, "Battle 2 = %02X %02X %02X %02X %02X", b5C[7], b5C[8], b5C[9], b5C[10], b5C[11]);
     HAL_Printf(D_8FA01988 + 10, D_8FA0198C + 30, "Battle 3 = %02X %02X %02X %02X", b5C[12], b5C[13], b5C[14], b5C[15]);
@@ -285,7 +285,7 @@ void func_8FA00AC8(void) {
     HAL_Printf(D_8FA01988 + 10, D_8FA0198C + 60, "Ohanashi 0x%02X, 0x%02X, 0x%02X", D_8FA02020[0], D_8FA02021[0], D_8FA02022[0]);
     HAL_Printf(D_8FA01988 + 10, D_8FA0198C + 70, "MEDAL 0x%02X", D_8FA01990);
     HAL_Printf(D_8FA01988, D_8FA0198C + D_8FA01984 * 10, ">");
-    func_800499EC();
+    Font_EndDraw();
 }
 
 // Not referenced by code or data (debug format strings); they follow func_8FA00AC8's strings in .rodata.
@@ -324,7 +324,7 @@ void func_8FA00E2C(void) {
                         // gives entry s1 and anim s0 instead of entry s0 and anim s1 (score 70).
     func_800088DC();
     GfxImage_FillCurrent(&D_800D0510, 0x5295);
-    func_8006D2C0();
+    FrameCounter_Update();
     anim = D_8FA01D40; entry = D_8FA01D30; end = &D_8FA01D38; do {
         D_8FA02014 = *entry;
         D_8FA02010 = (s32)anim;
@@ -342,7 +342,7 @@ void func_8FA00E2C(void) {
     func_8003C6B8(D_8FA01D38);
     func_8FA00020(0xC8, 0x8C, 0x40, 0x40);
     func_8FA00AC8();
-    func_80008648();
+    BgStage_AdvanceFrame();
     D_8FA02024 += 1;
 }
 
@@ -402,7 +402,7 @@ void func_8FA00F4C(void)
 }
 /* mkdraft:func_8FA00F4C end */
 
-u8 func_800542B0(s32);
+u8 Save_GetAcademyEntry(s32);
 extern void func_800542E4(s16, s32);
 void func_8FA010B0(s16 arg0, s16 arg1, u8 arg2) {
     s32 temp_a0;
@@ -410,7 +410,7 @@ void func_8FA010B0(s16 arg0, s16 arg1, u8 arg2) {
     s32 var_a1;
 
     temp_v1 = (1 << arg0) & 0xFF;
-    temp_a0 = func_800542B0(arg1) & ~temp_v1;
+    temp_a0 = Save_GetAcademyEntry(arg1) & ~temp_v1;
     var_a1 = temp_a0 & 0xFF;
     if (arg2 != 0) {
         var_a1 = (temp_a0 | temp_v1) & 0xFF;
@@ -419,11 +419,11 @@ void func_8FA010B0(s16 arg0, s16 arg1, u8 arg2) {
 }
 
 /* mkdraft:func_8FA01110 begin */
-extern u8 func_800542B0(s32);
-extern s32 func_800545B4(s32, u8);
+extern u8 Save_GetAcademyEntry(s32);
+extern s32 Save_SetAcademySectionClearFlag(s32, u8);
 
 // Store 1 in saved-block byte 6 + arg0 when bit arg0 of every progress byte
-// returned by func_800542B0(i) is set, otherwise store 0. Mode 0 covers 20
+// returned by Save_GetAcademyEntry(i) is set, otherwise store 0. Mode 0 covers 20
 // progress bytes; modes 1 and 2 cover 11.
 //!bug: an arg0 outside 0..2 uses the uninitialized count.
 //@src/517E0.c
@@ -441,30 +441,30 @@ void func_8FA01110(s16 arg0) {
     }
     all = 1;
     for (i = 0; i < count; i++) {
-        all &= (u8)((func_800542B0(i) >> arg0) & 1);
+        all &= (u8)((Save_GetAcademyEntry(i) >> arg0) & 1);
     }
     if (all == 1) {
         switch (arg0) {
-        case 0: func_800545B4(6, 1); break;
-        case 1: func_800545B4(7, 1); break;
-        case 2: func_800545B4(8, 1); break;
+        case 0: Save_SetAcademySectionClearFlag(6, 1); break;
+        case 1: Save_SetAcademySectionClearFlag(7, 1); break;
+        case 2: Save_SetAcademySectionClearFlag(8, 1); break;
         }
     } else {
         switch (arg0) {
-        case 0: func_800545B4(6, 0); break;
-        case 1: func_800545B4(7, 0); break;
-        case 2: func_800545B4(8, 0); break;
+        case 0: Save_SetAcademySectionClearFlag(6, 0); break;
+        case 1: Save_SetAcademySectionClearFlag(7, 0); break;
+        case 2: Save_SetAcademySectionClearFlag(8, 0); break;
         }
     }
 }
 /* mkdraft:func_8FA01110 end */
 
 /* mkdraft:func_8FA0125C begin */
-extern u8 func_8005431C(void);
-extern s32 func_8005437C(u8 arg0);
+extern u8 Save_GetAcademyItemFlags(void);
+extern s32 Save_SetAcademyItemFlags(u8 arg0);
 extern s32 func_80054488(s32 arg0, u8 arg1);
-extern u8 func_8005453C(s32 arg0);
-extern s32 func_800545B4(s32 arg0, u8 arg1);
+extern u8 Save_GetAcademySectionClearFlag(s32 arg0);
+extern s32 Save_SetAcademySectionClearFlag(s32 arg0, u8 arg1);
 extern void func_8FA01110(s16 arg0);
 
 
@@ -500,10 +500,10 @@ s32 func_8FA0125C(void) {
     if ((*(u16 *)(input + 8) & 0x8000) != 0) {
         switch (D_8FA01984) {
         case 0:
-            if (!func_8005431C()) {
-                func_8005437C(0xFF);
+            if (!Save_GetAcademyItemFlags()) {
+                Save_SetAcademyItemFlags(0xFF);
             } else {
-                func_8005437C(0);
+                Save_SetAcademyItemFlags(0);
             }
             break;
         case 1:
@@ -515,9 +515,9 @@ s32 func_8FA0125C(void) {
                 func_80054488(i, (D_8FA02050[0] >> i) & 1);
             }
             if (D_8FA02050[0] == 0x7F) {
-                func_800545B4(0, 1);
+                Save_SetAcademySectionClearFlag(0, 1);
             } else {
-                func_800545B4(0, 0);
+                Save_SetAcademySectionClearFlag(0, 0);
             }
             func_8FA00380();
             break;
@@ -530,9 +530,9 @@ s32 func_8FA0125C(void) {
                 func_80054488(i + 7, (D_8FA02050[1] >> i) & 1);
             }
             if (D_8FA02050[1] == 0x1F) {
-                func_800545B4(1, 1);
+                Save_SetAcademySectionClearFlag(1, 1);
             } else {
-                func_800545B4(1, 0);
+                Save_SetAcademySectionClearFlag(1, 0);
             }
             func_8FA00380();
             break;
@@ -545,18 +545,18 @@ s32 func_8FA0125C(void) {
                 func_80054488(i + 12, (D_8FA02050[2] >> i) & 1);
             }
             if (D_8FA02050[2] == 0xF) {
-                func_800545B4(2, 1);
+                Save_SetAcademySectionClearFlag(2, 1);
             } else {
-                func_800545B4(2, 0);
+                Save_SetAcademySectionClearFlag(2, 0);
             }
             func_8FA00380();
             break;
         case 4:
             break;
         case 5:
-            flag1 = func_8005453C(3);
-            flag2 = func_8005453C(4);
-            flag3 = func_8005453C(5);
+            flag1 = Save_GetAcademySectionClearFlag(3);
+            flag2 = Save_GetAcademySectionClearFlag(4);
+            flag3 = Save_GetAcademySectionClearFlag(5);
             if (flag1 == 0 && flag2 == 0 && flag3 == 0) {
                 flag1 = 1;
             } else if (flag1 == 1 && flag2 == 0 && flag3 == 0) {
@@ -568,9 +568,9 @@ s32 func_8FA0125C(void) {
                 flag2 = 0;
                 flag3 = 0;
             }
-            func_800545B4(3, flag1);
-            func_800545B4(4, flag2);
-            func_800545B4(5, flag3);
+            Save_SetAcademySectionClearFlag(3, flag1);
+            Save_SetAcademySectionClearFlag(4, flag2);
+            Save_SetAcademySectionClearFlag(5, flag3);
             func_8FA00380();
             break;
         case 6:
@@ -638,17 +638,17 @@ void func_8FA017B0(void) {
 
 extern void func_8FA00F4C(void);
 extern s32 func_8FA01718(s32);
-extern s32 func_80055948(s32);
-extern s32 func_80054E48(s32);
+extern s32 Save_EnsureBankLoaded(s32);
+extern s32 Save_FlushBank(s32);
 extern u8 D_1000000[],D_446E30[],D_447D00[];
-extern void func_80051D64(s32,s32);
+extern void Save_CommitTypedRecord(s32,s32);
 extern void func_80047610(void);
 void func_8FA017B8(void) {
     s32 state = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         if (state == 1) {
             func_8FA00F4C();
         }
@@ -660,20 +660,20 @@ void func_8FA017B8(void) {
 s32 fragment75_main(s32 arg0, s32 arg1) {
     s32 configuration;
     main_pool_push_state(0x4D444C56);
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     configuration = StageContext_Allocate(0, 1, 3, 1, 3, 1);
-    func_8004C09C(9);
-    func_8004C8C0(0x99);
-    D_8FA02028 = func_8004C990(0x99, 2);
-    func_80047588(3, 0);
+    ResourceManager_Init(9);
+    ResourceManager_LoadTextureFile(0x99);
+    D_8FA02028 = ResourceManager_GetTexture(0x99, 2);
+    Font_Init(3, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8FA00724();
-    func_80008514(configuration);
+    StageContext_Activate(configuration);
     func_8FA017B8();
-    func_80008574();
-    func_80051D64(0x13, 0);
-    func_80054E48(3);
+    StageContext_Deactivate();
+    Save_CommitTypedRecord(0x13, 0);
+    Save_FlushBank(3);
     func_80047610();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4D444C56);

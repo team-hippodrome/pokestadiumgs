@@ -1,6 +1,6 @@
 #include "global.h"
-#include "10BB0.h"
-#include "1CDC0.h"
+#include "libaudio/heap.h"
+#include "libaudio/seqplayer.h"
 
 // Reverb buffer sample header, laid out like Majora's Mask Sample
 // (include/audio/soundfont.h).
@@ -10,8 +10,8 @@
 
 // Reverb state, laid out like Majora's Mask SynthesisReverb
 // (include/audio/reverb.h); D_8011BE90 + 0x18 holds an array of these.
-// src/CE80.c declares the synthesis-side view of the same records.
-//@src/CE80.c
+// src/libaudio/synthesis.c declares the synthesis-side view of the same records.
+//@src/libaudio/synthesis.c
 
 // Bit 4 of a note's ADSR action byte (playback state + 0x30) requests release.
 
@@ -83,8 +83,8 @@ void AudioHeap_ResetLoadStatus(void) {
     }
 }
 
-extern void func_80019D80(u8* note);
-extern void func_8001ADB4(u8* list_item);
+extern void AudioPlayback_NoteDisable(u8* note);
+extern void AudioList_Remove(u8* list_item);
 // Same code as Majora's Mask AudioHeap_DiscardFont (src/audio/lib/heap.c).
 /* Stops and frees every active note owned by font_id, marking its sequence layer disabled and finished.
  * Matches Majora's Mask AudioHeap_DiscardFont. */
@@ -100,9 +100,9 @@ void AudioHeap_DiscardFont(s32 font_id) {
                 ((AudioNote*)note)->layer->finished = 1;
             }
 
-            func_80019D80(note);
-            func_8001ADB4(note);
-            func_8001CB1C(&D_80121F04, note);
+            AudioPlayback_NoteDisable(note);
+            AudioList_Remove(note);
+            AudioList_PushBack(&D_80121F04, note);
         }
     }
 }
@@ -145,18 +145,18 @@ void AudioHeap_DiscardSequence(s32 seq_id) {
     }
 }
 
-extern void func_80019580(s32);
-/* Flushes the data cache range via func_80019580 (osWritebackDCache wrapper) and returns
- * the KSEG1 uncached alias (addr + 0x20000000) for safe DMA access. //@src/1A140.c */
+extern void Audio_WritebackDCache(s32);
+/* Flushes the data cache range via Audio_WritebackDCache (osWritebackDCache wrapper) and returns
+ * the KSEG1 uncached alias (addr + 0x20000000) for safe DMA access. //@src/libaudio/os.c */
 #ifdef CC_CHECK
 s32 AudioHeap_WritebackAndUncache(s32 addr, s32 size) {
-    func_80019580(addr);
+    Audio_WritebackDCache(addr);
     addr += 0x20000000;
     return addr;
 }
 #else
 s32 AudioHeap_WritebackAndUncache(s32 addr) {
-    func_80019580(addr);
+    Audio_WritebackDCache(addr);
     addr += 0x20000000;
     return addr;
 }
@@ -368,7 +368,7 @@ extern u8 D_8011EBE0;
 
 // Same code as Majora's Mask AudioHeap_InitMainPool.
 /* Splits the raw audio heap into initPool (0x8011EBE0) and sessionPool (0x8011EBC0) and clears
- * externalPool.startAddr. Called once during audio driver startup. //@src/14640.c */
+ * externalPool.startAddr. Called once during audio driver startup. //@src/libaudio/load.c */
 void AudioHeap_InitMainPool(s32 init_pool_size) {
     AudioHeap_InitPool(&D_8011EBE0, D_8011F2F0, init_pool_size);
     AudioHeap_InitPool(&D_8011EBC0, (s32)gAudioContext.audioHeap + init_pool_size,
@@ -443,7 +443,7 @@ void AudioHeap_InitTemporaryPoolsAndCaches(void* split) {
 // note's sample state (note + 0xD0).
 
 extern u8* D_8011F2F8;
-extern void func_800142F8(s32 font_id, s32 status);
+extern void AudioLoad_SetFontLoadStatus(s32 font_id, s32 status);
 
 // Same code as Majora's Mask AudioHeap_AllocCached (src/audio/lib/heap.c).
 // table_type: 0 = sequence, 1 = font, 2 = sample bank. cache: 0 = temporary,
@@ -504,7 +504,7 @@ void* AudioHeap_AllocCached(s32 table_type, s32 size, s32 cache, s32 id) {
                 }
 
                 if (i == D_8011EAB8) {
-                    func_800142F8(temporary_cache->entries[0].id, 3);
+                    AudioLoad_SetFontLoadStatus(temporary_cache->entries[0].id, 3);
                     load_status_entry0 = 3;
                 }
             }
@@ -518,7 +518,7 @@ void* AudioHeap_AllocCached(s32 table_type, s32 size, s32 cache, s32 id) {
                 }
 
                 if (i == D_8011EAB8) {
-                    func_800142F8(temporary_cache->entries[1].id, 3);
+                    AudioLoad_SetFontLoadStatus(temporary_cache->entries[1].id, 3);
                     load_status_entry1 = 3;
                 }
             }
@@ -966,7 +966,7 @@ s32 AudioHeap_ResetStep(void) {
     switch (gAudioContext.resetStatus) {
         case 5:
             for (i = 0; i < gAudioContext.numSequencePlayers; i++) {
-                func_8001CA14(gAudioContext.seqPlayers[i]);
+                AudioScript_SequencePlayerDisableAsFinished(gAudioContext.seqPlayers[i]);
             }
             gAudioContext.audioResetFadeOutFramesLeft = 2 / count;
             gAudioContext.resetStatus--;
@@ -1031,17 +1031,17 @@ s32 AudioHeap_ResetStep(void) {
 
 extern AudioSpec gAudioSpecs[];
 
-void AudioVoicePool_Init(void);
-void ResourcePool_InitLists(void);
-void func_8001FA80(void);
-void AudioSequence_AllocateChannels(s32 player_index);
-void func_8001F7F0(void* seq_player);
+void AudioPlayback_NoteInitAll(void);
+void AudioList_InitNoteFreeList(void);
+void AudioScript_InitSequencePlayers(void);
+void AudioScript_InitSequencePlayerChannels(s32 player_index);
+void AudioScript_ResetSequencePlayer(void* seq_player);
 void func_8000C614(u32 arg0);
-void func_80013EF8(s32 num_notes);
-void func_80015E58(void);
-void func_80017A90(void);
-void GbApu_ResetSlotFlags(void);
-void func_80017874(void);
+void AudioLoad_InitSampleDmaBuffers(s32 num_notes);
+void AudioLoad_InitSlowLoads(void);
+void AudioLoad_InitScriptLoads(void);
+void AudioLoad_InitAsyncLoads(void);
+void AudioLoad_LoadPermanentSamples(void);
 
 // Same code as Majora's Mask AudioHeap_ResetLoad (src/audio/lib/heap.c).
 /* Reconfigures the audio engine for gAudioSpecs[gAudioContext.specId]: sets AI sample rate, frame
@@ -1142,8 +1142,8 @@ void AudioHeap_ResetLoad(void) {
     AudioHeap_ResetLoadStatus();
 
     gAudioContext.notes = AudioHeap_AllocZeroed(&D_8011EBF0, gAudioContext.numNotes * 0x100);
-    AudioVoicePool_Init();
-    ResourcePool_InitLists();
+    AudioPlayback_NoteInitAll();
+    AudioList_InitNoteFreeList();
     gAudioContext.sampleStateList =
         (void*)AudioHeap_AllocZeroed(&D_8011EBF0, gAudioContext.updatesPerFrame * gAudioContext.numNotes * 0x20);
 
@@ -1163,22 +1163,22 @@ void AudioHeap_ResetLoad(void) {
         AudioHeap_InitReverb(j, &spec->reverbSettings[j], 1);
     }
 
-    func_8001FA80();
+    AudioScript_InitSequencePlayers();
 
     for (i = 0; i < gAudioContext.numSequencePlayers; i++) {
-        AudioSequence_AllocateChannels(i);
-        func_8001F7F0(gAudioContext.seqPlayers[i]);
+        AudioScript_InitSequencePlayerChannels(i);
+        AudioScript_ResetSequencePlayer(gAudioContext.seqPlayers[i]);
     }
 
     AudioHeap_InitSampleCaches(spec->persistentSampleCacheSize, spec->temporarySampleCacheSize);
     func_8000C614(spec->unk_07 & 7);
-    func_80013EF8(gAudioContext.numNotes);
+    AudioLoad_InitSampleDmaBuffers(gAudioContext.numNotes);
     gAudioContext.preloadSampleStackTop = 0;
-    func_80015E58();
-    func_80017A90();
-    GbApu_ResetSlotFlags();
+    AudioLoad_InitSlowLoads();
+    AudioLoad_InitScriptLoads();
+    AudioLoad_InitAsyncLoads();
     gAudioContext.unk_0004 = 0x1000;
-    func_80017874();
+    AudioLoad_LoadPermanentSamples();
 
     int_mask = osSetIntMask(OS_IM_NONE);
     osWritebackDCacheAll();
@@ -1380,9 +1380,9 @@ u8* AudioHeap_AllocTemporarySampleCacheEntry(u32 size) {
     return (u8*)entry;
 }
 
-extern u8* func_8001A308(s32 font_id, s32 inst_id);
-extern u8* func_8001A3DC(s32 font_id, s32 drum_id);
-extern u8* func_8001A4C0(s32 font_id, s32 sfx_id);
+extern u8* AudioPlayback_GetInstrumentInner(s32 font_id, s32 inst_id);
+extern u8* AudioPlayback_GetDrum(s32 font_id, s32 drum_id);
+extern u8* AudioPlayback_GetSoundEffect(s32 font_id, s32 sfx_id);
 // Same code as Majora's Mask AudioHeap_UnapplySampleCacheForFont (src/audio/lib/heap.c).
 // Instruments: range low/high at +1/+2, sample pointers at +8 (low), +0x10 (normal),
 // +0x18 (high). Drums keep their sample at +4, sound effects at +0.
@@ -1397,7 +1397,7 @@ void AudioHeap_UnapplySampleCacheForFont(u8* entry, s32 font_id) {
     s32 sfx_id;
 
     for (inst_id = 0; inst_id < gAudioContext.soundFonts[font_id].numInstruments; inst_id++) {
-        inst = func_8001A308(font_id, inst_id);
+        inst = AudioPlayback_GetInstrumentInner(font_id, inst_id);
         if (inst != NULL) {
             if (inst[1] != 0) {
                 AudioHeap_UnapplySampleCache(entry, ((InstrumentSampleView*)inst)->lowPitchSample);
@@ -1410,21 +1410,21 @@ void AudioHeap_UnapplySampleCacheForFont(u8* entry, s32 font_id) {
     }
 
     for (drum_id = 0; drum_id < gAudioContext.soundFonts[font_id].numDrums; drum_id++) {
-        drum = func_8001A3DC(font_id, drum_id);
+        drum = AudioPlayback_GetDrum(font_id, drum_id);
         if (drum != NULL) {
             AudioHeap_UnapplySampleCache(entry, ((DrumSampleView*)drum)->sample);
         }
     }
 
     for (sfx_id = 0; sfx_id < gAudioContext.soundFonts[font_id].numSfx; sfx_id++) {
-        sound_effect = func_8001A4C0(font_id, sfx_id);
+        sound_effect = AudioPlayback_GetSoundEffect(font_id, sfx_id);
         if (sound_effect != NULL) {
             AudioHeap_UnapplySampleCache(entry, ((SfxSampleView*)sound_effect)->sample);
         }
     }
 }
 
-extern s32 func_80014190(s32 font_id);
+extern s32 AudioLoad_IsFontLoadComplete(s32 font_id);
 // Same code as Majora's Mask AudioHeap_DiscardSampleCacheEntry (src/audio/lib/heap.c).
 // entry + 2 holds the sample bank id; the font table pointer is at D_8011BE90 + 0x2BC4.
 /* Scans all loaded fonts matching entry's sample bank ID and reverts cached sample pointers.
@@ -1444,7 +1444,7 @@ void AudioHeap_DiscardSampleCacheEntry(u8* entry) {
             if (AudioHeap_SearchCaches(1, 2, font_id) == 0) {
                 continue;
             }
-            if (func_80014190(font_id) != 0) {
+            if (AudioLoad_IsFontLoadComplete(font_id) != 0) {
                 AudioHeap_UnapplySampleCacheForFont(entry, font_id);
             }
         }
@@ -1517,7 +1517,7 @@ void AudioHeap_DiscardSampleCaches(void) {
         if ((sample_bank_id1 == 0xFF) && (sample_bank_id2 == 0xFF)) {
             continue;
         }
-        if ((AudioHeap_SearchCaches(1, 3, font_id) == 0) || !func_80014190(font_id)) {
+        if ((AudioHeap_SearchCaches(1, 3, font_id) == 0) || !AudioLoad_IsFontLoadComplete(font_id)) {
             continue;
         }
 
@@ -1626,7 +1626,7 @@ void AudioHeap_ApplySampleBankCacheInternal(s32 apply, s32 sample_bank_id) {
         sample_bank_id1 = gAudioContext.soundFonts[font_id].sampleBankId1;
         sample_bank_id2 = gAudioContext.soundFonts[font_id].sampleBankId2;
         if ((sample_bank_id1 != 0xFF) || (sample_bank_id2 != 0xFF)) {
-            if (!func_80014190(font_id) || AudioHeap_SearchCaches(1, 2, font_id) == 0) {
+            if (!AudioLoad_IsFontLoadComplete(font_id) || AudioHeap_SearchCaches(1, 2, font_id) == 0) {
                 continue;
             }
 
@@ -1637,7 +1637,7 @@ void AudioHeap_ApplySampleBankCacheInternal(s32 apply, s32 sample_bank_id) {
             }
 
             for (inst_id = 0; inst_id < gAudioContext.soundFonts[font_id].numInstruments; inst_id++) {
-                inst = func_8001A308(font_id, inst_id);
+                inst = AudioPlayback_GetInstrumentInner(font_id, inst_id);
                 if (inst != NULL) {
                     if (inst[1] != 0) {
                         AudioHeap_ChangeStorage(&change, ((InstrumentSampleView*)inst)->lowPitchSample);
@@ -1650,14 +1650,14 @@ void AudioHeap_ApplySampleBankCacheInternal(s32 apply, s32 sample_bank_id) {
             }
 
             for (drum_id = 0; drum_id < gAudioContext.soundFonts[font_id].numDrums; drum_id++) {
-                drum = func_8001A3DC(font_id, drum_id);
+                drum = AudioPlayback_GetDrum(font_id, drum_id);
                 if (drum != NULL) {
                     AudioHeap_ChangeStorage(&change, ((DrumSampleView*)drum)->sample);
                 }
             }
 
             for (sfx_id = 0; sfx_id < gAudioContext.soundFonts[font_id].numSfx; sfx_id++) {
-                sound_effect = func_8001A4C0(font_id, sfx_id);
+                sound_effect = AudioPlayback_GetSoundEffect(font_id, sfx_id);
                 if (sound_effect != NULL) {
                     AudioHeap_ChangeStorage(&change, ((SfxSampleView*)sound_effect)->sample);
                 }

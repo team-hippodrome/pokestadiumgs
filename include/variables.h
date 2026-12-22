@@ -14,12 +14,12 @@
 // Display-list write cursor: commands are emitted as gSPDisplayList(D_800D0510++, ...).
 extern Gfx *D_800D0510;
 
-// 4096-entry trigonometric tables indexed by (u16 angle) >> 4: func_80038E14 builds its up vector as
+// 4096-entry trigonometric tables indexed by (u16 angle) >> 4: GeoCamera_SetEyeAtUp builds its up vector as
 // (D_80087E50[a] * sz, D_80088E50[a], -D_80087E50[a] * sx).
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 
-/* Core scene-graph object passed to GeoNode_CreateContainer (//@src/3FBE0.c) and func_8003F03C/func_86109F78/func_87F0252C; every use is address-only. */
+/* Core scene-graph object passed to GeoNode_CreateContainer (//@src/3FBE0.c) and ModelRenderer_AttachDisplayObjectTo/func_86109F78/func_87F0252C; every use is address-only. */
 extern u8 D_80126420[];
 
 // Shared display lists in the 906A0 data block, drawn with gSPDisplayList.
@@ -189,10 +189,10 @@ extern u16 D_80087E00[];
 extern f32 D_80088014;
 extern f32 D_80089014;
 extern s16 D_8008CE50[0x401];
-extern u8 sLowPassFilterData[]; // 16 x 8-tap FIR low-pass kernels (entry 0 is identity); //@src/10BB0.c
-extern u8 sHighPassFilterData[]; // 15 x 8-tap FIR high-pass kernels; //@src/10BB0.c
-extern s16 sBandStopFilterData[]; // 105 x 8-tap FIR band-stop kernels; //@src/10BB0.c
-extern s16 sBandPassFilterData[]; // 105 x 8-tap FIR band-pass kernels; //@src/10BB0.c
+extern u8 sLowPassFilterData[]; // 16 x 8-tap FIR low-pass kernels (entry 0 is identity); //@src/libaudio/heap.c
+extern u8 sHighPassFilterData[]; // 15 x 8-tap FIR high-pass kernels; //@src/libaudio/heap.c
+extern s16 sBandStopFilterData[]; // 105 x 8-tap FIR band-stop kernels; //@src/libaudio/heap.c
+extern s16 sBandPassFilterData[]; // 105 x 8-tap FIR band-pass kernels; //@src/libaudio/heap.c
 extern s16* D_8008E778;
 extern f32 D_8008E794[];
 extern f32 D_8008E994[];
@@ -215,12 +215,12 @@ extern u32 D_8008FA50;
 extern u32 D_8008FA54;
 extern u32 D_8008FA58;
 extern u8 D_8008FAA0;
-extern s16 D_8008FAA4[];
-extern u8 D_8008FAB8;
-extern u8 D_8008FB28;
+extern s16 sAudioDiskZoneBlockSizes[]; /* D_8008FAA4: 64DD bytes/LBA per density zone (LEOBYTE_TBL2) */
+extern u8 sAudioDiskZoneSizeIndexTable; /* D_8008FAB8: 64DD s8[7][16] vzone -> density index */
+extern u8 sAudioDiskZoneLbaTable; /* D_8008FB28: 64DD s16[7][17] user-area vzone LBA boundaries */
 extern u8 D_8008FB90[];
-extern void* D_8008FC18;
-extern void* D_8008FC1C;
+extern void* sAudioDiskZoneLbaStarts; /* D_8008FC18: active disk type row in sAudioDiskZoneLbaTable */
+extern void* sAudioDiskZoneSizeIndices; /* D_8008FC1C: active disk type row in sAudioDiskZoneSizeIndexTable */
 extern u8 D_8008FC20[];
 extern u8 D_8008FC90[];
 extern s32 D_80090090;
@@ -394,7 +394,7 @@ extern f32 D_800A1CF8;
 extern f32 D_800A1CFC;
 extern f32 D_800A2660;
 extern f32 D_800A2664;
-extern s16 sAudioTicksPerBeat; // 48 ticks per quarter note; //@src/10BB0.c
+extern s16 sAudioTicksPerBeat; // 48 ticks per quarter note; //@src/libaudio/heap.c
 extern char D_800A4520[];
 extern s8 D_800A49B0[];
 extern s8 D_800A49BC[];
@@ -474,11 +474,11 @@ extern u8 D_800D2D1F;
 extern u8 D_800D2D80[];
 extern s16* D_8011BEA0;
 extern u8 D_8011C990[];
-/* Audio note pool (PoolNode in //@src/1A360.c), passed decayed to func_8001Bxxx and by
-   address to func_8001CB1C in //@src/10BB0.c. */
+/* Audio note pool (PoolNode in //@src/libaudio/playback.c), passed decayed to func_8001Bxxx and by
+   address to AudioList_PushBack in //@src/libaudio/heap.c. */
 extern u8 D_80121F04[];
-/* Sound-font table (struct SoundFont in //@src/14640.h) indexed in //@src/14640.c and cast
-   to ResourceCatalog * in //@src/1A360.c. */
+/* Sound-font table (struct SoundFont in //@src/14640.h) indexed in //@src/libaudio/load.c and cast
+   to ResourceCatalog * in //@src/libaudio/playback.c. */
 extern struct SoundFont *D_8011EA68;
 extern OSMesgQueue D_8011DE50;
 extern OSMesgQueue D_8011DFC0;
@@ -1108,55 +1108,55 @@ extern s16 sSuspendDeleteSelection;
 extern s32 sSuspendBattleData;
 extern u8 sSuspendPanels;
 extern u8 D_82300000[];
-extern s8* D_82305A70;
-extern u8 D_82305B04[];
-extern u32 D_82305B34[];
-extern s32 D_82305B94;
-extern s32 D_82305B98;
-extern s16 D_82305B9C;
-extern s16 D_82305BB0[][2];
-extern u8 D_82305BC0[];
-extern u8 D_82305BCC[];
-extern u8 D_82305BD0[];
-extern s16 D_82305BD8[][2];
-extern u8 D_82305BE8[];
-extern u8 D_82305BF4[];
-extern u8 D_82305C08[];
-extern s32 D_82305C10;
-extern s32 D_82305C14;
-extern s32 D_82305C18;
-extern Gfx D_82305C20[];
-extern Gfx D_82305C40[];
-extern s32 D_82305C60;
-extern s32 D_82305C64;
-extern u8 D_82305C70[];
-extern u8 D_82305CA4[];
-extern u8 D_82305CD8[];
-extern u8 D_82305D70[];
-extern u32 D_82305D88;
-extern s16 D_82305E6A;
-extern s16 D_82305E6C;
-extern s16 D_82305E6E;
-extern s16 D_82305E70;
-extern u16 D_82305E72;
-extern u16 D_82305E84[];
-extern u8 D_82305E8C[];
-extern u8 D_82305E90[];
-extern s32 D_82305E94;
-extern s32 D_82305E98;
-extern s32 D_82305EA0;
-extern s32 D_82305EA4;
-extern s16 D_82305EB4;
-extern s16 D_82305EB6;
-extern s16 D_82305EB8;
-extern s16 D_82305EBA;
+extern s8* sCupSelectParams;
+extern u8 sCupLabelBars[];
+extern u32 sCupSelectGeoLayout[];
+extern s32 sInfoWindowOpenFrames;
+extern s32 sInfoWindowCloseFrames;
+extern s16 sCursorBobPhase;
+extern s16 sBannerLabelTextureIds[][2];
+extern u8 sPokeCupBannerPlateColors[];
+extern u8 sPokeCupBannerLabelColor[];
+extern u8 sPokeCupHighlightColors[];
+extern s16 sBannerBasePositions[][2];
+extern u8 sChallengeCupBannerPlateColors[];
+extern u8 sChallengeCupBannerLabelColor[];
+extern u8 sChallengeCupHighlightColors[];
+extern s32 sBannerSlideInFrames;
+extern s32 sBannerSlideOutFrames;
+extern s32 sBannerConfirmExitFrames;
+extern Gfx sBannerSpriteSetupDlist[];
+extern Gfx sCursorGlowSetupDlist[];
+extern s32 sBannerSlideInStaggerFrames;
+extern s32 sBannerSlideOutStaggerFrames;
+extern u8 sBannerPlateGeoLayout[];
+extern u8 sBannerLabelGeoLayout[];
+extern u8 sBannerCursorGeoLayout[];
+extern u8 sStadiumSaveRecord[];
+extern u32 sTrophyGlints;
+extern s16 sCursorCup;
+extern s16 sConfirmedCup;
+extern s16 sCursorDivision;
+extern s16 sConfirmedDivision;
+extern u16 sUiFlags;
+extern u16 sUnlockedDivisions[];
+extern u8 sClearedCupMasks[];
+extern u8 sClearedPrimeAndChallengeMasks[];
+extern s32 sBaseBgImage;
+extern s32 sCupBgImage;
+extern s32 sUiTreeRoot;
+extern s32 sInfoWindowColorNode;
+extern s16 sCupLabelSlideState;
+extern s16 sCupLabelSlideStartedCount;
+extern s16 sCupLabelSlideFrameCounter;
+extern s16 sCupLabelSlideXOffsets;
 extern s16 D_82305EBC;
 extern s16 D_82305EBE;
 extern s16 D_82305EC0;
 extern s16 D_82305EC2;
 extern s16 D_82305EC4;
 extern s16 D_82305EC6;
-extern s16 D_82305EC8;
+extern s16 sCupLabelSlideTimer3;
 extern s16 D_82305ECA;
 extern s16 D_82305ECC;
 extern s16 D_82305ECE;
@@ -1165,27 +1165,27 @@ extern s16 D_82305ED2;
 extern s16 D_82305ED4;
 extern s16 D_82305ED6;
 extern s16 D_82305ED8;
-extern s16 D_82305EDC;
-extern s16 D_82305EDE;
-extern f32 D_82305EE0;
-extern s16 D_82305EE4;
+extern s16 sInfoWindowState;
+extern s16 sInfoWindowTimer;
+extern f32 sInfoWindowScale;
+extern s16 sBgWipeStateVal;
 extern s16 D_82305EE6;
-extern s16 D_82305EE8;
-extern s16 D_82306850[];
-extern u8* D_82306854;
-extern u8* D_823068A4;
-extern s16 D_82306910[][2];
-extern s16 D_82306950[][2];
-extern s16 D_82306970[][2];
-extern u8 D_82306980[];
-extern u8* D_82306AE8;
-extern u16 D_82306AEC;
-extern u8 D_82306AF8[];
-extern s16 D_82306AFA;
-extern s16 D_82306AFC;
-extern u8 D_82306DD0[];
-extern u8 D_82306DD4[];
-extern s16 D_82306DDA[];
+extern s16 sBgWipeReverse;
+extern s16 sLittleCupTrophy[];
+extern u8* sLittleCupTrophyFlagsPtr;
+extern u8* sPrimeCupTrophyFlagsPtr;
+extern s16 sCupNameBasePos[][2];
+extern s16 sCupLevelBasePos[][2];
+extern s16 sCursorHandBasePos[][2];
+extern u8 sBannerCursorModel[];
+extern u8* sBannerCursorTexture;
+extern u16 sBannerPulseFrame;
+extern u8 sBannerState[];
+extern s16 sBannerAnimState;
+extern s16 sBannerStyle;
+extern u8 sDivisionBanner0Texture[];
+extern u8 sDivisionBanner0State[];
+extern s16 sDivisionBanner0RotZ[];
 extern u8 D_82400000[];
 extern s32 D_82407550;
 extern s32 D_82407554;
@@ -1565,7 +1565,7 @@ extern f32 D_82919CE4;
 extern f32 D_82919CE8;
 extern f32 D_82919CF0[];
 extern u8 D_82919D10;
-// Archive opened by BinArchive_Open(func_800356CC(0x10), 0, 1, 1); read through func_80004B4C.
+// Archive opened by BinArchive_Open(RomTable_GetArchiveAddress(0x10), 0, 1, 1); read through BinArchive_GetFile.
 extern s32 sBinArchive;
 extern void* D_82919D18;
 extern s32 D_82919D1C;
@@ -1608,7 +1608,7 @@ extern s32 D_8291B858;
 extern s16 D_8291B862;
 extern s32 D_8291B864;
 /* Hall of Fame scene (fragment 67; scene observed at runtime in the Diaulos PC port): geo root rendered by Geo_RenderRootNode, model blob of
- * archive-8 file 166, and the texture func_8004C990(0xC1, 0) returns for func_8004D19C. */
+ * archive-8 file 166, and the texture ResourceManager_GetTexture(0xC1, 0) returns for Texture_Draw. */
 extern s32 sHofRoot;
 extern s32 sHofModelBlob;
 extern s32 sHofTexture;
@@ -4815,7 +4815,7 @@ extern u8 D_8AE0A0B8;
 extern s32 D_8AE0A158;
 extern s16 D_8AE0A15C;
 extern s16 D_8AE0A15E;
-// 0xC80-byte buffer func_8004D878 fills with the Pokemon image for id D_8AE0A15E.
+// 0xC80-byte buffer Icon_LoadForPokemon fills with the Pokemon image for id D_8AE0A15E.
 extern s32 sMonTextures;
 extern u8 D_8AF00000[];
 extern s16 D_8AF263C4[];

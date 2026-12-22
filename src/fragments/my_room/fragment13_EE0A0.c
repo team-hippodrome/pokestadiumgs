@@ -31,7 +31,7 @@ void func_82400108(s32 arg0) {
     var_s0 = 0;
     var_s1 = arg0;
     do {
-        func_8003F018(var_s1);
+        ModelRenderer_AttachDisplayObject(var_s1);
         var_s0 += 0x168;
         var_s1 += 0x168;
     } while (var_s0 != 0xB40);
@@ -41,7 +41,7 @@ void func_82400154(u8 *arg0, s32 arg1, void *arg2, f32 arg3, s32 arg4, s16 arg5)
     struct Transform { u8 pad[0x24]; f32 v[6]; };
     Vec3f *src = (Vec3f *)arg2;
     struct Transform *dst = (struct Transform *)arg0;
-    func_8003F114(arg0, arg5, -1, arg1);
+    Model_InitDisplayObject(arg0, arg5, -1, arg1);
     dst->v[0] = src->x;
     dst->v[1] = src->y;
     dst->v[2] = src->z;
@@ -69,11 +69,11 @@ void func_824001C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     local = *(Unk12 *)D_82408BC0;
 
     for (i = 0; i < 8; i++) {
-        func_8003F1DC(arg0 + i * 0x168);
+        ModelRenderer_ClearDisplayObject(arg0 + i * 0x168);
     }
     ca8 = *(u8 **)(arg0 + 0xCA8);
     if (ca8 != 0) {
-        func_8003F1DC(ca8);
+        ModelRenderer_ClearDisplayObject(ca8);
     }
 
     scale = 1.0f;

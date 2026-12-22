@@ -52,7 +52,10 @@ void Gfx_ApplyScissorRect(void **arg0) { Gfx *cmd; if (D_80087220 != 0) { cmd = 
 
 void GfxImage_Initialize(GfxImage *arg0, s32 fmt, s32 size, s32 width, s32 height, u32 img_p) { arg0->fmt = fmt; arg0->size = size; arg0->width = width; arg0->height = height; arg0->img_p = (u8 *)((img_p + 0x3F) & ~0x3F); arg0->depth_p = NULL; }
 
-void *func_800071A4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { void *result; s32 bytes; u32 doubled; doubled = (arg2 * arg3) * 2; switch (arg1) { case 0: bytes = (arg2 * arg3 + 1) / 2; break; case 1: bytes = arg2 * arg3; break; case 2: bytes = doubled; break; case 3: bytes = arg2 * arg3 * 4; break; } result = main_pool_alloc(bytes + 0x50, arg4); if (result != NULL) GfxImage_Initialize(result, arg0, arg1, arg2, arg3, (u32)((u8 *)result + 0x10)); return result; }
+/* Allocates a GfxImage header and pixel buffer for a `arg2` x `arg3` image of
+ * pixel size `arg1` (4, 8, 16 or 32 bits). Same as Stadium 1's
+ * GfxImage_Allocate. */
+void *GfxImage_Allocate(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { void *result; s32 bytes; u32 doubled; doubled = (arg2 * arg3) * 2; switch (arg1) { case 0: bytes = (arg2 * arg3 + 1) / 2; break; case 1: bytes = arg2 * arg3; break; case 2: bytes = doubled; break; case 3: bytes = arg2 * arg3 * 4; break; } result = main_pool_alloc(bytes + 0x50, arg4); if (result != NULL) GfxImage_Initialize(result, arg0, arg1, arg2, arg3, (u32)((u8 *)result + 0x10)); return result; }
 
 void GfxImage_AttachDepthBuffer(u8 *arg0, u8 *arg1) { if (((GfxImage *)arg1)->size == 2) { if (((GfxImage *)arg0)->width == ((GfxImage *)arg1)->width) { if (((GfxImage *)arg0)->height == ((GfxImage *)arg1)->height) ((GfxImage *)arg0)->depth_p = (GfxImage *)arg1; } } }
 
@@ -61,7 +64,9 @@ void GfxImage_ResetCurrent(void) {
     GfxRect_SetBounds(&D_800D0530, 0, 0, 0, 0);
 }
 
-s32 func_8000731C(void) {
+/* Returns the current render target image, or NULL. Same as Stadium 1's
+ * GfxImage_GetCurrent. */
+s32 GfxImage_GetCurrent(void) {
     return (s32)D_80087220;
 }
 

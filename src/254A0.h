@@ -4,6 +4,6 @@
 #include "global.h"
 
 
-void func_800248A0(void);
+void Audio_LoadVoiceCueTable(void);
 
 #endif // _254A0_H_

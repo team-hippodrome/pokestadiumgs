@@ -59,7 +59,7 @@ s32 func_8130251C() {
     for (i = 0; i < 4; i++) {
         ((F14SelectionByte *)(D_81327800.unk_A17C + 0x904 + i * 0xC))[0] = *(F14SelectionByte *)D_813122A0;
     }
-    D_81327800.unk_A180 = BinArchive_Open(func_800356CC(0xB), 0, 1, 0);
+    D_81327800.unk_A180 = BinArchive_Open(RomTable_GetArchiveAddress(0xB), 0, 1, 0);
     D_81327800.unk_A178 = func_80071B20(D_81327800.unk_A180, func_80071914(*(s32 *)(D_81327800.unk_A17C + 0x940)));
     blk = MainPool_AllocState(main_pool_get_available(), 0);
     D_81327800.unk_A174 = func_81600E28(blk, 1, 0x1C);
@@ -74,19 +74,19 @@ void func_81302634(void) {
     BgStage_DrawFrame();
     func_81302438(D_81331974);
     Fragment14_DrawSelectionState(D_81317800, D_81331974);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
-extern s32 func_8006CBB8(s32);
+extern s32 BattleSetup_GetCastleRegion(s32);
 void func_8130267C(u8 *arg0) {
     if (*(s16 *)(*(u8 **)(arg0 + 0x940) + 0x34) == 6) {
-        s32 result = func_8006CBB8(*(u16 *)(arg0 + 0x952));
+        s32 result = BattleSetup_GetCastleRegion(*(u16 *)(arg0 + 0x952));
         if (result == 0 || result == 1 || result == 2)
             StageContext_SetClearColor(1);
     }
 }
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern s32 func_81300B50(void *);
 extern s32 D_81311D60;
 
@@ -106,7 +106,7 @@ s32 func_813026D0(s32 arg0) {
     case 1:
         switch (func_81300B50(D_81317800)) {
         case -1:
-            func_800225C4(10);
+            Audio_FadeOutMusic(10);
             D_81331984 = 1;
             func_81700D44(0);
             func_81700D44(1);
@@ -127,7 +127,7 @@ s32 func_813026D0(s32 arg0) {
             tmp = D_8133197C;
             func_8130267C((u8 *)tmp);
             StageFade_StartFromTransparent(5);
-            func_800225C4(10);
+            Audio_FadeOutMusic(10);
             func_81700D44(0);
             func_81700D44(1);
             D_81331984 = 0;
@@ -165,11 +165,11 @@ void func_81302854(void) {
     s32 state = 0;
 
     if (StageContext_GetFadeMode() != 0) {
-        func_800086A4(2);
+        StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(1);
     }
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_816018CC(1);
         func_81600954(D_81327800.unk_A174);
         func_81302390(D_81327800.unk_A174);
@@ -187,7 +187,7 @@ void Fragment14_PreloadSelectionResource(u8 *arg0) {
     message = *(u16 *)(metadata + 0x3A);
     switch (*(s16 *)(metadata + 0x34)) {
     case 6:
-        switch (func_8006CBB8(*(u16 *)(arg0 + 0x952))) {
+        switch (BattleSetup_GetCastleRegion(*(u16 *)(arg0 + 0x952))) {
         case 0:
             message = 0x1A;
             break;
@@ -211,13 +211,13 @@ void Fragment14_PreloadSelectionResource(u8 *arg0) {
         message = 0x2E;
         break;
     }
-    func_8004D690(message);
+    ResourceManager_LoadImage(message);
 }
 
 /* mkdraft:func_813029F0 begin */
 s32 _bzero(s32 *, s32);
 s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-s32 func_80008624();
+s32 StageLoader_EmitSegments();
 s32 func_8004C398();
 s32 func_81302920(s32);
 extern s32 D_1000000;
@@ -231,27 +231,27 @@ s32 func_813029F0(s32 arg0, s32 arg1) {
     _bzero(&D_81317800, 0x1A188);
     D_8133197C = arg1;
     main_pool_push_state(0x50504B50);
-    temp_v0 = func_80008494();
+    temp_v0 = StageContext_GetCurrent();
     D_81311D50 = temp_v0 == 0;
     sp24 = temp_v0;
     if (D_81311D50 != 0) {
         Gfx_InitDisplayListBuffers(0x1D800, 0);
         sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
     }
-    func_8004C09C(0xF);
+    ResourceManager_Init(0xF);
     D_81331970 = func_81302920(D_8133197C);
-    func_80047588(0x1C, 0);
+    Font_Init(0x1C, 0);
     func_816031F4();
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_8130251C();
     if (D_81311D50 != 0) {
-        func_80008514(sp24);
+        StageContext_Activate(sp24);
     } else {
-        func_80008624();
+        StageLoader_EmitSegments();
     }
     func_81302854();
     if (D_81311D50 != 0) {
-        func_80008574();
+        StageContext_Deactivate();
     } else {
         StageLoader_WaitForRetrace();
     }

@@ -12,9 +12,9 @@ extern void _bzero(void *, s32);
 
 
 extern s32 func_886000F0(u16);
-extern u8 *func_8006218C(s32, s32, s32, s32);
+extern u8 *Deck_Open(s32, s32, s32, s32);
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern void func_80062304(u8 *);
+extern void Deck_Close(u8 *);
 // Build species flags and Unown form flags for D_88601890. Saved dex entries
 // mark forms with 2; species-201 records in the selector-32/33 archives mark 3.
 void func_88308080(void) {
@@ -31,12 +31,12 @@ void func_88308080(void) {
     s32 capacity;
     s32 count;
 
-    func_8005E6B8(D_88006868);
+    GbSave_BuildSpeciesBitmap(D_88006868);
     for (i = 0; i < 251; i++) {
-        D_88601890[628 + i] = func_8005E728(D_88006868, i + 1);
+        D_88601890[628 + i] = GbSave_GetSpeciesProgressLevel(D_88006868, i + 1);
     }
     for (i = 1; i < 252; i++) {
-        if (func_886000F0(func_80063804(i)) != 0) {
+        if (func_886000F0(Pokemon_GetSpeciesByJohtoDexNumber(i)) != 0) {
             D_88601890[905] = i;
         }
         if (func_886000F0(i) != 0) {
@@ -48,9 +48,9 @@ void func_88308080(void) {
     } else {
         sPokedexResultCount = D_88601890[905];
     }
-    D_88601890[907] = func_8005ECA4(D_88006868);
-    D_88601890[908] = func_8005ED78(D_88006868);
-    D_88601890[909] = func_8005EE4C(D_88006868);
+    D_88601890[907] = GbSave_CountSeenSpecies(D_88006868);
+    D_88601890[908] = GbSave_CountOwnedSpecies(D_88006868);
+    D_88601890[909] = GbSave_CountSpeciesInPartyAndBoxes(D_88006868);
     _bzero(D_88601890 + 879, 26);
     D_88601890[911] = 0;
     D_88601890[910] = D_88601890[911];
@@ -67,27 +67,27 @@ void func_88308080(void) {
         pool = (void *)mem_pool_try_init(0x8000, 0);
         first_capacity = GbSave_GetRecordCapacity(32);
         box_capacity = GbSave_GetRecordCapacity(33);
-        boxes = func_8005CB38(D_88006868, 33);
+        boxes = GbSave_GetRecordListCount(D_88006868, 33);
         total = 0;
         records = mem_pool_alloc(pool, (boxes * box_capacity + first_capacity) * 88);
         for (i = 0, record = records; i < boxes + 1; i++) {
             if (i == 0) {
-                handle = func_8006218C(32, D_88006868, 0, 0);
+                handle = Deck_Open(32, D_88006868, 0, 0);
                 capacity = first_capacity;
             } else {
-                handle = func_8006218C(33, D_88006868, i - 1, 0);
+                handle = Deck_Open(33, D_88006868, i - 1, 0);
                 capacity = box_capacity;
             }
             if (handle != NULL) {
                 count = Deck_ReadEntries(record, capacity, handle);
                 total += count;
                 record += count * 88;
-                func_80062304(handle);
+                Deck_Close(handle);
             }
         }
         for (i = 0, record = records; i != total; i++, record += 88) {
             if (record[0] == 201) {
-                D_88601890[878 + func_80064520(*(u16 *)(record + 22))] = 3;
+                D_88601890[878 + Unown_GetLetter(*(u16 *)(record + 22))] = 3;
             }
         }
         for (i = 0; i != 26; i++) {

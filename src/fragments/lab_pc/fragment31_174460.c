@@ -18,7 +18,7 @@ void func_882011E0(void *arg0) {
     _bcopy(D_88A01C40, D_882345F8, 30);
     _bzero(D_88234618, 6);
     for (i = 0; i < ((u8 *)D_88A01C34)[0x15]; i++) {
-        if (func_80063754(D_88A01C38[i][9]) != 0) {
+        if (Item_IsMail(D_88A01C38[i][9]) != 0) {
             D_88234618[i] = 1;
         }
     }
@@ -96,7 +96,7 @@ void func_88201420(s32 arg0, s32 arg1) {
     u8 *dest;
 
     state = *(u8 **)arg0;
-    if (arg1 != 0 && func_80063754(*(u8 *)(arg0 + 9)) != 0) {
+    if (arg1 != 0 && Item_IsMail(*(u8 *)(arg0 + 9)) != 0) {
         func_88203A58(func_8820137C((void *)arg0));
     }
     state[0x15] = state[0x15] - 1;
@@ -243,7 +243,7 @@ void func_882017F8(u8 *arg0, u8 *arg1, s8 arg2) {
         _bzero(p, 0x76);
         ((LabPCStorageList *)D_88234630)->changed = 1;
     }
-    if (func_80063754(arg0[9]) != 0) {
+    if (Item_IsMail(arg0[9]) != 0) {
         func_8820172C(arg0, arg1, arg2);
     }
     arg1[0x15] = arg1[0x15] + 1;
@@ -277,14 +277,14 @@ void func_88201A74(u8 *a, u8 *b) {
     slotA = (*listA)[8];
     slotB = (*listB)[8];
 
-    if (func_80063754(a[9]) && func_80063754(b[9])) {
+    if (Item_IsMail(a[9]) && Item_IsMail(b[9])) {
         first = func_8820137C(a);
         func_88200320(first, func_8820137C(b));
         *(s32 *)((u8 *)D_88234630 + slotB * 12 + 8) = 1;
         *(s32 *)((u8 *)D_88234630 + slotA * 12 + 8) = 1;
-    } else if (func_80063754(a[9])) {
+    } else if (Item_IsMail(a[9])) {
         func_88201628(a, b);
-    } else if (func_80063754(b[9])) {
+    } else if (Item_IsMail(b[9])) {
         func_88201628(b, a);
     }
 }
@@ -303,7 +303,7 @@ void func_88201B74(void *arg0, void *arg1) {
     slotA = (*listA)[8];
     slotB = (*listB)[8];
 
-    if (func_80063754(((u8 *)arg0)[9]) && func_80063754(((u8 *)arg1)[9])) {
+    if (Item_IsMail(((u8 *)arg0)[9]) && Item_IsMail(((u8 *)arg1)[9])) {
         if (slotA == 2 && slotB == 2) {
             return;
         }
@@ -314,9 +314,9 @@ void func_88201B74(void *arg0, void *arg1) {
         if ((slotA == 2 && slotB == 0) || (slotA == 0 && slotB == 2)) {
             func_882002F8((u8 *)arg0 + 0x27, (u8 *)arg1 + 0x27);
         }
-    } else if (func_80063754(((u8 *)arg0)[9])) {
+    } else if (Item_IsMail(((u8 *)arg0)[9])) {
         func_8820172C(arg0, listB, (s8)(s32)func_882012E4(arg1));
-    } else if (func_80063754(((u8 *)arg1)[9])) {
+    } else if (Item_IsMail(((u8 *)arg1)[9])) {
         func_8820172C(arg1, listA, (s8)(s32)func_882012E4(arg0));
     }
 }

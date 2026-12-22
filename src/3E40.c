@@ -8,7 +8,9 @@
 u32 Memmap_GetFragmentVaddr(u32);
 u32 Memmap_GetSegmentVaddr(u32);
 u32 func_8000339C(void);
-u32 func_80003240(u32 arg0) {
+/* Converts a physical, KSEG0/KSEG1 or fragment address to its virtual address;
+ * 0 for an invalid one. Same as Stadium 1's Util_ConvertAddrToVirtAddr. */
+u32 Util_ConvertAddrToVirtAddr(u32 arg0) {
     u32 sp18;
     u32 var_v1;
 
@@ -83,7 +85,10 @@ void Util_DrawRect(Gfx** dlist, s32 ulx, s32 lrx, u16 color) {
 
 extern Pool3280 *func_80002DF0(void);
 
-void func_800034E4(Gfx **dlist) {
+/* Debug overlay: draws the main pool's layout (left and right allocations and
+ * free space) as bars, one pixel per 32 KiB.
+ * pj64 (Dec 20 hunt on a382167): verified rendering MEM(4M)/MEM(8M) bars by enabling profiler flags D_80087230 and D_80087234 in RAM. */
+void MainPool_DrawUsageBar(Gfx **dlist) {
     Pool3280 *pool;
     s32 sp58;
     s32 sp54;

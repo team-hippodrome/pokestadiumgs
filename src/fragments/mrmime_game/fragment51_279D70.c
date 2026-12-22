@@ -6,8 +6,8 @@
 
 
 /* mkdraft:func_86303F50 begin */
-extern s32 func_8004C990(s32, s32, Gfx **, u8 *);
-extern s32 func_8004CA60(s32);
+extern s32 ResourceManager_GetTexture(s32, s32, Gfx **, u8 *);
+extern s32 Texture_GetData(s32);
 extern void func_8003CD84(void);
 
 
@@ -16,11 +16,11 @@ void func_86303F50(s32 arg0, s32 arg1) {
 
     if (arg0 == 5) {
         context = D_8009491C;
-        // src/4CC20.c defines func_8004C990 as s32 (s32, s32); the four-parameter
+        // src/4CC20.c defines ResourceManager_GetTexture as s32 (s32, s32); the four-parameter
         // declaration shared with func_863040C4 is what the call uses. $a2/$a3
         // already hold the Gfx cursor and the node at this point, so the two extra
         // arguments add no instructions.
-        gSPSegment(D_800D0510++, 0xF, func_8004CA60(func_8004C990(0x97, 0, &D_800D0510, context)));
+        gSPSegment(D_800D0510++, 0xF, Texture_GetData(ResourceManager_GetTexture(0x97, 0, &D_800D0510, context)));
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0x309BFF, 0x5FFEFE38);
         gDPSetPrimColor(D_800D0510++, context->materialAlpha, context->materialAlpha, context->unk_0A0.r, context->unk_0A0.g, context->unk_0A0.b, context->unk_0A0.a);
@@ -32,8 +32,8 @@ void func_86303F50(s32 arg0, s32 arg1) {
 /* mkdraft:func_86303F50 end */
 
 /* mkdraft:func_863040C4 begin */
-extern s32 func_8004C990(s32, s32, Gfx **, u8 *);
-extern s32 func_8004CA60(s32);
+extern s32 ResourceManager_GetTexture(s32, s32, Gfx **, u8 *);
+extern s32 Texture_GetData(s32);
 extern void func_8003CD84(void);
 
 
@@ -42,7 +42,7 @@ void func_863040C4(s32 arg0, s32 arg1) {
 
     if (arg0 == 5) {
         node = D_8009491C;
-        gSPSegment(D_800D0510++, 0xF, func_8004CA60(func_8004C990(0x97, 0, &D_800D0510, node)));
+        gSPSegment(D_800D0510++, 0xF, Texture_GetData(ResourceManager_GetTexture(0x97, 0, &D_800D0510, node)));
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0x371BFF, 0x5FFEFE38);
         gDPSetPrimColor(D_800D0510++, node->materialAlpha, node->materialAlpha, node->unk_0A0.r, node->unk_0A0.g, node->unk_0A0.b, node->unk_0A0.a);
@@ -77,8 +77,8 @@ void func_86304318(f32 x, f32 y, f32 z, f32 scale, u8 kind) {
     object = func_87F025B8(((u8 *)D_863075D8) + 0x1F84, func_8630421C);
     if (object != NULL) {
         base = object + 0x24;
-        func_8003F1DC(base);
-        func_8003F114(base, 0, -1, D_863075D8->unk_128);
+        ModelRenderer_ClearDisplayObject(base);
+        Model_InitDisplayObject(base, 0, -1, D_863075D8->unk_128);
         *(f32 *)(object + 0x48) = x;
         *(f32 *)(object + 0x4C) = y;
         *(f32 *)(object + 0x50) = z;
@@ -146,8 +146,8 @@ void func_86304544(u8 *parent) {
         f32 scale;
         u8 *owner;
 
-        func_8003F1DC(object + 0x24);
-        func_8003F114(object + 0x24, 0, -1, D_863075D8->unk_124);
+        ModelRenderer_ClearDisplayObject(object + 0x24);
+        Model_InitDisplayObject(object + 0x24, 0, -1, D_863075D8->unk_124);
         scale = D_86307548;
         owner = *(u8 **)(parent + 0x20);
         *(u8 **)(object + 0x38) = parent;

@@ -30,7 +30,7 @@ void func_88229B44(void) {
     buttons = D_80087200->buttonsPressed;
     menu = (u8 *)(((u8 *)D_882348C0) + 32);
     if (buttons & 0x4000) {
-        func_800226C0(72);
+        Audio_PlayCue(72);
         func_88004990(**(u8 **)D_882348C0, 0);
         D_880068B8 = 1;
     } else if (buttons & 0x8000) {
@@ -39,12 +39,12 @@ void func_88229B44(void) {
         case 0:
         case 1:
         case 2:
-            func_800226C0(92);
+            Audio_PlayCue(92);
             D_8823476C = *(s16 *)(menu + 40);
             func_8821B980(0x200, 1);
             break;
         case 3:
-            func_800226C0(311);
+            Audio_PlayCue(311);
             func_8821B980(0x200, 0);
             break;
         }
@@ -62,7 +62,7 @@ void func_88229C88(void) {
     func_8821D930((((u8 *)D_882348C0) + 4));
 }
 
-extern s32 func_8004C874(s32, s32);
+extern s32 Text_GetString(s32, s32);
 extern s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern s32 func_8821B924(u8);
@@ -86,7 +86,7 @@ void func_88229CB0(void) {
 
     D_882348C0 = (u32)Util_Malloc(0x68);
     for (i = 0; i < 4U; i++) {
-        ((s32 *)((u8 *)D_882348C0 + 0x54))[i] = func_8004C874(0x25, i + 0x3B);
+        ((s32 *)((u8 *)D_882348C0 + 0x54))[i] = Text_GetString(0x25, i + 0x3B);
     }
     for (i = 0; i < 3; i++) {
         ((u8 *)D_882348C0)[i + 0x64] = func_8821B924((u8)i) ? 1 : 0;
@@ -99,7 +99,7 @@ void func_88229CB0(void) {
     options.count = 1;
     options.data = (u8 *)D_882348C0 + 0x64;
     func_88002AA8((u8 *)D_882348C0 + 0x20, 0, (u8 *)D_882348C0 + 0x54, 4, 8, 1, 6, 0, 0, 0, 0, 0, 0, &options);
-    *(s32 *)((u8 *)D_882348C0 + 0xC) = func_8004C874(0x25, 0x3A);
+    *(s32 *)((u8 *)D_882348C0 + 0xC) = Text_GetString(0x25, 0x3A);
     *(s32 *)((u8 *)D_882348C0 + 8) = 0;
     *(s32 *)((u8 *)D_882348C0 + 0x10) = 4;
     *(s16 *)((u8 *)D_882348C0 + 0x14) = 1;

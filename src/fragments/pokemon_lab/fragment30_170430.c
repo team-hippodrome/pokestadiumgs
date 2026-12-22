@@ -16,11 +16,11 @@ extern void _bzero(void *, s32);
 
 extern void func_88A017B4(u8, s16);
 extern void func_88A01990(void);
-extern void func_8005DFD4(s32, s32);
-extern s32 func_8005B120(s32);
+extern void GbSave_SetMysteryGiftItem(s32, s32);
+extern s32 GbSave_CommitAll(s32);
 extern void GbSave_RequirePakPresent(s32);
 extern void GbTower_StartPortSession(s8);
-extern void func_80054E48(s32);
+extern void Save_FlushBank(s32);
 
 s32 func_88102F60(void) {
     s32 result;
@@ -28,9 +28,9 @@ s32 func_88102F60(void) {
     if (D_88104E90->unk_CC != 0) {
         func_88A017B4(D_88104E90->unk_C7, D_88104E90->unk_2C);
         func_88A01990();
-        func_8005DFD4(D_88006868, 0);
+        GbSave_SetMysteryGiftItem(D_88006868, 0);
     }
-    result = func_8005B120(D_88006868);
+    result = GbSave_CommitAll(D_88006868);
     if (D_88104E90->unk_CC == 0) {
         GbSave_RequirePakPresent(D_88006868);
     }
@@ -39,8 +39,8 @@ s32 func_88102F60(void) {
     }
     if ((D_88104E90->unk_CC != 0) &&
         (D_88104E90->unk_2C == 2)) {
-        func_80052ECC(3);
-        func_80054E48(3);
+        Save_CommitBankRecords(3);
+        Save_FlushBank(3);
     }
     if (result != 0) {
         func_881000B8();
@@ -76,7 +76,7 @@ extern s32 func_8005A228(s8);
 // 0 -> 1 -> 2 and then runs the sequence held in the s8 at +0xD1: 1 runs the func_8005A228
 // checks on port D_88006868 and stores 1 or 3 in the result byte +0xD3, while a result of 2
 // moves +0xD1 to 2 and loads the countdown +0xD2 with 3; 2 counts +0xD2 down and plays
-// func_800226C0(330) on its last frame, or clears +0xD1 and +0xD2 when it reaches 0; 0 calls
+// Audio_PlayCue(330) on its last frame, or clears +0xD1 and +0xD2 when it reaches 0; 0 calls
 // func_88102F60 and either finishes with +0xD3 = -1 or restarts with +0xD3 = 2.
 // While +0xD0 is 0, a set +0xC8 flag (set below by A_BUTTON) is cleared by any button in
 // 0xCF00; otherwise B_BUTTON closes the port session through func_881030BC and A_BUTTON sets
@@ -109,7 +109,7 @@ void func_881030F4(void) {
             if (D_88104E90->unk_D1 == 2) {
                 D_88104E90->unk_D2 -= 1;
                 if (D_88104E90->unk_D2 == 1) {
-                    func_800226C0(330);
+                    Audio_PlayCue(330);
                 } else if (D_88104E90->unk_D2 <= 0) {
                     D_88104E90->unk_D1 = 0;
                     D_88104E90->unk_D2 = 0;
@@ -117,12 +117,12 @@ void func_881030F4(void) {
             }
             if (D_88104E90->unk_D1 == 0) {
                 if (func_88102F60() != 0) {
-                    func_800226C0(17);
+                    Audio_PlayCue(17);
                     func_881030BC();
                     D_88104E90->unk_D3 = -1;
                 } else {
                     D_88104E90->unk_D1 = 1;
-                    func_800226C0(5);
+                    Audio_PlayCue(5);
                     D_88104E90->unk_D3 = 2;
                     switch (func_8005A228(D_88006868)) {
                         case 1:
@@ -139,16 +139,16 @@ void func_881030F4(void) {
         }
     } else if (D_88104E90->unk_C8 != 0) {
         if (D_80087200->buttonsPressed & 0xCF00) {
-            func_800226C0(330);
+            Audio_PlayCue(330);
             D_88104E90->unk_C8 = 0;
             D_88104E90->unk_D0 = 1;
         }
     } else {
         if (D_80087200->buttonsPressed & B_BUTTON) {
-            func_800226C0(3);
+            Audio_PlayCue(3);
             func_881030BC();
         } else if (D_80087200->buttonsPressed & A_BUTTON) {
-            func_800226C0(333);
+            Audio_PlayCue(333);
             D_88104E90->unk_C8 = 1;
         } else {
             func_88002720((u8 *)D_88104E90 + 0x2C, D_88104E90->unk_10,
@@ -163,7 +163,7 @@ void func_881030F4(void) {
 /* mkdraft:func_881030F4 end */
 
 
-extern s32 func_80048E30(s32, s32, s32, void *, s32);
+extern s32 Font_DrawString(s32, s32, s32, void *, s32);
 extern void func_88002820(s32, s32, s32, s32, s32, s32, void *);
 
 void func_881033FC(void) {
@@ -180,30 +180,30 @@ void func_881033FC(void) {
     struct { u8 pad[8]; u8 data[0x100]; } sp38;
     s32 sp34;
 
-    func_800498C4();
-    func_800496A4(8, 1);
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
     if (((State *)D_88104E90)->d0 != 0) {
-        func_80049064(0x13F, 0xCB, 1, (s32)func_8004C874(0x1E, 0x1B));
-        func_800499EC();
+        Font_DrawAlignedText(0x13F, 0xCB, 1, (s32)Text_GetString(0x1E, 0x1B));
+        Font_EndDraw();
         return;
     }
     if (((State *)D_88104E90)->c8 != 0) {
-        sp34 = (func_800472E0((s32)func_8004C874(0x1E, 0x14)) * 0x1A) - 6;
-        func_8004989C(0x1A);
-        func_8004C54C(0x2A, (s32)func_800635E0(D_88104E90->unk_C7));
+        sp34 = (Text_CountLines((s32)Text_GetString(0x1E, 0x14)) * 0x1A) - 6;
+        Font_SetLineHeight(0x1A);
+        func_8004C54C(0x2A, (s32)Item_GetName(D_88104E90->unk_C7));
         func_8004C54C(0x4A, ((TableState *)D_88104E90)->entries[D_88104E90->unk_2C]);
-        func_80049064(0x13F, 0xD5 - (sp34 >> 1), 1,
-                       (s32)func_8004C8A0(sp38.data, 0x100, 0x1E, 0x14));
-        func_800499EC();
+        Font_DrawAlignedText(0x13F, 0xD5 - (sp34 >> 1), 1,
+                       (s32)Text_FormatString(sp38.data, 0x100, 0x1E, 0x14));
+        Font_EndDraw();
         return;
     }
-    func_80048E30(D_8800687C, 0x65, 0x9D, (u8 *)D_88104E90 + 0x38, 1);
+    Font_DrawString(D_8800687C, 0x65, 0x9D, (u8 *)D_88104E90 + 0x38, 1);
     func_88002820(0x8B, 0xC5, 0,
                    D_88104E90->unk_0C,
                    D_88104E90->unk_10,
                    D_88104E90->unk_1A,
                    (u8 *)D_88104E90 + 0x30);
-    func_800499EC();
+    Font_EndDraw();
     Ui_DrawAnimatedTextureMarker(0x65,
                    (s16)(D_88104E90->unk_2C * 0x1A + 0xC5));
 }
@@ -224,12 +224,12 @@ s32 func_881035C0(u8 arg0) {
 
     D_88104E90 = Util_Malloc(212);
     *((u8 *)D_88104E90 + 199) = arg0;
-    func_8004C54C(42, (s32)func_800635E0(arg0));
-    func_8004C8A0((u8 *)D_88104E90 + 56, 64, 30, 16);
-    D_88104E90->unk_B8 = func_8004C874(30, 17);
+    func_8004C54C(42, (s32)Item_GetName(arg0));
+    Text_FormatString((u8 *)D_88104E90 + 56, 64, 30, 16);
+    D_88104E90->unk_B8 = Text_GetString(30, 17);
     func_8004C54C(21, (s32)D_8800686D);
-    D_88104E90->unk_BC = func_8004C8A0((u8 *)D_88104E90 + 120, 64, 30, 18);
-    D_88104E90->unk_C0 = func_8004C874(30, 19);
+    D_88104E90->unk_BC = Text_FormatString((u8 *)D_88104E90 + 120, 64, 30, 18);
+    D_88104E90->unk_C0 = Text_GetString(30, 19);
     mask.flags = (u8 *)D_88104E90 + 196;
     _bzero(mask.flags, 3);
     for (i = 0; i < 3; i++) {

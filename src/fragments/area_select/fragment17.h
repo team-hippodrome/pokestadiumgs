@@ -61,7 +61,7 @@ typedef struct AreaSelectGbPortEntry {
     /* 0x03 */ u8 savedAtPokemonCenter; // func_8005DDD4(port)
     /* 0x04 */ u8 connected; // bit `port` of func_800060E8's controller bits
     /* 0x05 */ u8 status; // AreaSelect_GetGbPortStatus(entry)
-    /* 0x06 */ u16 trainerId; // first halfword of func_8005D9E0's buffer
+    /* 0x06 */ u16 trainerId; // first halfword of GbSave_GetTrainerIdAndName's buffer
     /* 0x08 */ s8 name[12]; // trainer name string after ID
 } AreaSelectGbPortEntry;
 

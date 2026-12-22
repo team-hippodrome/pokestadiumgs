@@ -10,7 +10,7 @@
 #include "3E40.h"
 #include "fragment30_globals.h"
 
-// The "9" digit string that func_88223120 measures with func_80049290. The function's
+// The "9" digit string that func_88223120 measures with Font_MeasureString. The function's
 // nonmatchings .s carried these bytes in its .rodata section; this definition now
 // supplies the object's whole 16-byte .rodata (the [0x1A7610, .rodata,
 // fragments/31/fragment31_195910] subsegment).
@@ -50,12 +50,12 @@ void func_882226F0(void) {
         ((unk_func_882226F0 *)D_88234840)->unk_1C = ((unk_func_882226F0 *)D_88234840)->unk_1C + 0x2000;
     }
     if (D_80087200->buttonsPressed & 0x4000) {
-        func_800226C0(72);
+        Audio_PlayCue(72);
         func_88004990(**(u8 **)D_88234840, 0);
         D_880068B8 = 1;
     } else if (D_80087200->buttonsPressed & 0x8000) {
         if (((unk_func_882226F0 *)D_88234840)->unk_18 == 6 && ((unk_func_882226F0 *)D_88234840)->unk_1A == 0) {
-            func_800226C0(92);
+            Audio_PlayCue(92);
             func_8821C2F4();
             D_88234758[2] = ((unk_func_882226F0 *)D_88234840)->unk_04;
             D_88234758[3] = ((unk_func_882226F0 *)D_88234840)->unk_06;
@@ -67,7 +67,7 @@ void func_882226F0(void) {
             func_88004990(**(u8 **)D_88234840, 0);
             D_880068B8 = 1;
         } else if (((unk_func_882226F0 *)D_88234840)->unk_18 == 6 && ((unk_func_882226F0 *)D_88234840)->unk_1A == 1) {
-            func_800226C0(311);
+            Audio_PlayCue(311);
             func_8821C2F4();
             D_88234758[2] = 1;
             D_88234758[3] = 100;
@@ -125,7 +125,7 @@ void func_882226F0(void) {
             case 0x400:
             case 0x800:
                 if (!(D_80087200->buttonsHeld & 0x300)) {
-                    func_800226C0(70);
+                    Audio_PlayCue(70);
                     switch (direction) {
                     case 0x800: step = 1; break;
                     case 0x400: step = -1; break;
@@ -143,15 +143,15 @@ void func_882226F0(void) {
                 break;
             }
         }
-        { s32 option = old[1]; if (old[0] != *(s16 *)((u8 *)D_88234840 + 24) || option != ((unk_func_882226F0 *)D_88234840)->unk_1A) func_800226C0(70); }
+        { s32 option = old[1]; if (old[0] != *(s16 *)((u8 *)D_88234840 + 24) || option != ((unk_func_882226F0 *)D_88234840)->unk_1A) Audio_PlayCue(70); }
     }
 }
 /* mkdraft:func_88222CBC begin */
 
 
 
-extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
-extern void func_80049668(s32);
+extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
+extern void Font_SetLetterSpacing(s32);
 extern s32 func_8821B778(void);
 
 void func_88222CBC(void) {
@@ -164,37 +164,37 @@ void func_88222CBC(void) {
 
     gSPDisplayList(D_800D0510++, D_80094DE0);
     func_880008B0(178, 179, 247);
-    func_800498C4();
-    func_800496A4(4, 1);
-    func_80048E30(D_8800687C, 178, 157, func_8004C874(0x25, 0x30), 1);
-    func_80049668(0);
-    func_80048E30(D_8800687C, D_88234840->unk_0A, 197,
-                  func_8004C874(0x25, 0x31), 1);
-    func_800496A4(8, 1);
+    Font_ResetDrawState();
+    Font_SetActive(4, 1);
+    Font_DrawString(D_8800687C, 178, 157, Text_GetString(0x25, 0x30), 1);
+    Font_SetLetterSpacing(0);
+    Font_DrawString(D_8800687C, D_88234840->unk_0A, 197,
+                  Text_GetString(0x25, 0x31), 1);
+    Font_SetActive(8, 1);
     func_88000EC0(buf, D_88234840->unk_04, 1);
     for (i = 2; i >= 0; i--) {
-        func_80049628(((s16 *)((u8 *)D_88234840 + 0xC))[i], 195, buf[i] + 0x30);
+        Font_DrawChar(((s16 *)((u8 *)D_88234840 + 0xC))[i], 195, buf[i] + 0x30);
     }
     func_88000EC0(buf, D_88234840->unk_06, 1);
     for (i = 2; i >= 0; i--) {
-        func_80049628(((s16 *)((u8 *)D_88234840 + 0x12))[i], 195, buf[i] + 0x30);
+        Font_DrawChar(((s16 *)((u8 *)D_88234840 + 0x12))[i], 195, buf[i] + 0x30);
     }
     for (i = 0, n = 195; i < 2; i++, n += 0x24) {
-        func_80049064(379, n, 1, func_8004C874(0x25, i + 0x32));
+        Font_DrawAlignedText(379, n, 1, Text_GetString(0x25, i + 0x32));
         if (func_8821B778() == 0) {
-            func_8004972C(0xFF, 0xFF, 0xFF, 100);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 100);
         }
     }
-    func_800499EC();
+    Font_EndDraw();
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_88002BA0(0xFF, 0xFF, 0xFF);
-    func_8004D27C(D_8800ECC8, 0x100, 2);
+    Texture_LoadMultiBlock(D_8800ECC8, 0x100, 2);
     for (i = 0, n = 190; i < 2; i++, n += 0x24) {
         func_88002EC0(336, n, 87, 30, 2);
     }
     idx = D_88234840->unk_18;
     if (idx == 6) {
-        func_8004B314(333, D_88234840->unk_1A * 0x24 + 0xBB, 93, 0x24);
+        Ui_DrawGoldCorners(333, D_88234840->unk_1A * 0x24 + 0xBB, 93, 0x24);
     } else {
         y = (s8)(D_80087E50[(D_88234840->unk_1C) >> 4] * 2);
         if (idx >= 0 && idx < 3) {
@@ -204,7 +204,7 @@ void func_88222CBC(void) {
         }
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0x00, 0xFF);
-        func_8004D1FC(D_882345D0);
+        Texture_LoadBlock(D_882345D0);
         GfxRect_DrawTextured(x, y + 0xB9, D_882345D0->unk_00,
                              *(s16 *)((u8 *)D_882345D0 + 2), 0, 0, 0x400, 0x400, 0);
         GfxRect_DrawTextured(x, 0xD8 - y, D_882345D0->unk_00,
@@ -219,7 +219,7 @@ void func_88222CBC(void) {
 
 extern u8 D_88234758[];
 extern const char D_88234390[];
-extern s32 func_80049290(s32 font, s32 flags, const char *text);
+extern s32 Font_MeasureString(s32 font, s32 flags, const char *text);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 
 // Allocates a 0x20-byte object at D_88234840 whose first word points at entry
@@ -238,13 +238,13 @@ void func_88223120(void) {
     *(s16 *) ((u8 *) *(void **) ((u8 *)D_88234840) + 0x12) = 126;
     D_88234840->unk_04 = D_88234758[2];
     D_88234840->unk_06 = D_88234758[3];
-    D_88234840->unk_08 = func_80049290(8, 0, D_88234390);
+    D_88234840->unk_08 = Font_MeasureString(8, 0, D_88234390);
     for (i = 2, y = 182; i >= 0; i--) {
         *(s16 *) (((u8 *)D_88234840) + i * 2 + 0xC) = y;
         y += D_88234840->unk_08 + 1;
     }
     D_88234840->unk_0A = y + 3;
-    y = D_88234840->unk_0A + func_80049290(4, 0, func_8004C874(37, 49)) + 4;
+    y = D_88234840->unk_0A + Font_MeasureString(4, 0, Text_GetString(37, 49)) + 4;
     for (i = 2; i >= 0; i--) {
         *(s16 *) (((u8 *)D_88234840) + i * 2 + 0x12) = y;
         y += D_88234840->unk_08 + 1;

@@ -23,12 +23,12 @@ typedef struct Pool3280 {
 /* Function prototypes */
 void Util_InitMainPools(void);
 void Util_DrawRect(Gfx** dlist, s32 ulx, s32 lrx, u16 color);
-void func_800034E4(Gfx **dlist);
+void MainPool_DrawUsageBar(Gfx **dlist);
 void Util_Memclear(u64 *dest, u32 size);
 s32 Util_CheckStubMemArea(u64 *ptr);
 
 
-u32 func_80003240(u32 arg0);
+u32 Util_ConvertAddrToVirtAddr(u32 arg0);
 void * Util_Malloc(s32 arg0);
 void Util_Free(s32 arg0);
 

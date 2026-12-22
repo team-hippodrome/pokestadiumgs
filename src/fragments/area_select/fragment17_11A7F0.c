@@ -96,7 +96,7 @@ void AreaSelect_DrawConfirmBurst(void) {
             gSPDisplayList(D_800D0510++, &sConfirmBurstSetupDL);
             gDPSetColor(D_800D0510++, 0xFA, _SHIFTL(sConfirmBurstPrimColor[1], 16, 8) | _SHIFTL(sConfirmBurstPrimColor[2], 8, 8) | _SHIFTL(sConfirmBurstPrimColor[0], 24, 8) | _SHIFTL(sConfirmBurstAlpha, 0, 8));
             gDPSetColor(D_800D0510++, 0xFB, _SHIFTL(sConfirmBurstEnvColor[1], 16, 8) | _SHIFTL(sConfirmBurstEnvColor[2], 8, 8) | _SHIFTL(sConfirmBurstEnvColor[0], 24, 8) | _SHIFTL(255, 0, 8));
-            func_8004D1FC((u8 *)texture);
+            Texture_LoadBlock((u8 *)texture);
             i = 0;
             do {
                 dims = (f32 *)((u8 *)slot + 8);
@@ -122,12 +122,12 @@ void AreaSelect_DrawConfirmBurst(void) {
 }
 /* mkdraft:AreaSelect_DrawConfirmBurst end */
 
-s32 func_8004C990(s32, s32);
+s32 ResourceManager_GetTexture(s32, s32);
 
 /* Deactivates the confirm burst overlay and caches its star texture from archive 0x93 (147) entry 0. */
 void AreaSelect_InitConfirmBurst(void) {
     sConfirmBurstState = 0;
-    sConfirmBurstTexture = func_8004C990(0x93, 0);
+    sConfirmBurstTexture = ResourceManager_GetTexture(0x93, 0);
 }
 
 // Starts the overlay when it is idle: stores the position and the two colors

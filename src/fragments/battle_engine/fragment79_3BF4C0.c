@@ -74,7 +74,7 @@ void func_8414FC30(u8 *plan, u8 side) {
     if (*(u16 *)(own + 0x26) & 0x40) {
         slot[4] = slot[4] * 0.8;
     }
-    switch (func_80062D20(move)) {
+    switch (Move_GetEffect(move)) {
         case 0x27:
         case 0x4B:
         case 0x91:

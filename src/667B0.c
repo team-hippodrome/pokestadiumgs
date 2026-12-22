@@ -17,13 +17,13 @@ void Game_State02_Run(void) {
     Unk667B0 sp30;
 
     for (i = 0; i < 4; i++) {
-        func_80057944(i);
+        GbPak_DisablePullShutdown(i);
     }
 
     main_pool_push_state(0x67626368);
     func_8006CC0C();
     Fragment_Load               ((((u32)D_81600000 & 0x0FF00000) >> 20) - 0x10, fragment11_ROM_START, fragment12_ROM_START);
-    if (func_80064E38() == 1) {
+    if (Game_GetPreviousState() == 1) {
         D_8009DEB0 = 0;
     }
     ret = Fragment_LoadAndCall((((u32)D_82200000 & 0x0FF00000) >> 20) - 0x10, fragment17_ROM_START, fragment18_ROM_START, D_8009DEB0, &sp30);
@@ -38,7 +38,7 @@ void Game_State02_Run(void) {
             break;
         case 2:
             Game_SetState(3);
-            func_80065D90(1);
+            StadiumSelect_SetLastDestination(1);
             break;
         case 3:
             Game_SetState(13);

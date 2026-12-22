@@ -66,7 +66,7 @@ Gfx *func_84163380(Gfx *arg0, Vec3f *arg1, Vec3f *arg2, Vec3f *arg3, f32 arg4, u
     Vec3f_CrossProductComponents(a2_x - a1_x, a2_y - a1_y, a2_z - a1_z, a1_x - a3_x, a1_y - a3_y, a1_z - a3_z, &sp130,
                                  &sp12C, &sp128);
     if ((SQ(sp130) + SQ(sp12C) + SQ(sp128)) > 0.0f) {
-        func_80070C14(&sp130, &sp12C, &sp128);
+        Math_NormalizeXYZ(&sp130, &sp12C, &sp128);
     }
 
     gSPDisplayList(arg0++, D_84187940);

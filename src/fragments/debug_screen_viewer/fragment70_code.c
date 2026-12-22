@@ -54,9 +54,9 @@ s32 func_8F200020(s32 kind, TargetGraphNode* node) {
     return 0;
 }
 
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(u8*, s32*);
-extern void func_8004E308(TargetGraphNode*, s32 (*)(s32, TargetGraphNode*), void*);
+extern s32 UiScript_Load(s32);
+extern void UiScript_LoadResources(u8*, s32*);
+extern void UiNode_SetCallback(TargetGraphNode*, s32 (*)(s32, TargetGraphNode*), void*);
 
 void func_8F20015C(void) {
     s32 allocation;
@@ -65,12 +65,12 @@ void func_8F20015C(void) {
     if (D_8F200904 != D_8F200908) {
         main_pool_pop_state(0x73636C64);
         main_pool_push_state(0x73636C64);
-        script = func_8004DC6C(D_8F200908 = D_8F200904);
-        func_8004DCFC((u8*)(u32)script, NULL);
+        script = UiScript_Load(D_8F200908 = D_8F200904);
+        UiScript_LoadResources((u8*)(u32)script, NULL);
         allocation = MainPool_AllocState(main_pool_get_available(), 0);
-        D_8F20090C = func_8004EB58(allocation, script);
+        D_8F20090C = UiScript_Build(allocation, script);
         MainPool_FinalizeAllocation(allocation);
-        func_8004E308((TargetGraphNode*)(u32)D_8F20090C, func_8F200020, NULL);
+        UiNode_SetCallback((TargetGraphNode*)(u32)D_8F20090C, func_8F200020, NULL);
     }
 }
 
@@ -94,7 +94,7 @@ void func_8F200258(void) {
     s32 y;
     s32 font;
 
-    func_800498C4();
+    Font_ResetDrawState();
     font = 16;
     x = 320;
     y = 40;
@@ -103,14 +103,14 @@ void func_8F200258(void) {
         x = 160;
         y = 20;
     }
-    func_800496A4(font, 0);
+    Font_SetActive(font, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(255, 255, 255, 255);
-    func_800497E4(0, 0, 255, 255);
-    if (func_8003514C() == 0) {
-        func_800495F8(x, y, 1, D_8F200880);
+    Font_SetEnvColor(255, 255, 255, 255);
+    Font_SetPrimColor(0, 0, 255, 255);
+    if (Game_GetLanguageMode() == 0) {
+        Font_PrintfAligned(x, y, 1, D_8F200880);
     } else {
-        func_800495F8(x, y, 1, D_8F200898);
+        Font_PrintfAligned(x, y, 1, D_8F200898);
     }
     Font_DisableTwoCycleTexturing();
     x = 40;
@@ -119,10 +119,10 @@ void func_8F200258(void) {
         x = 20;
         y = 200;
     }
-    if (func_8003514C() == 0) {
-        func_800495BC(x, y, D_8F2008A8, D_8F200904);
+    if (Game_GetLanguageMode() == 0) {
+        Font_Printf(x, y, D_8F2008A8, D_8F200904);
     } else {
-        func_800495BC(x, y, D_8F2008C0, D_8F200904);
+        Font_Printf(x, y, D_8F2008C0, D_8F200904);
     }
     x = 40;
     y = 430;
@@ -130,12 +130,12 @@ void func_8F200258(void) {
         x = 20;
         y = 215;
     }
-    if (func_8003514C() == 0) {
-        func_800495BC(x, y, D_8F2008D0, *(s16*)((u8*)(u32)D_8F20090C + 8), *(s16*)((u8*)(u32)D_8F20090C + 0xA));
+    if (Game_GetLanguageMode() == 0) {
+        Font_Printf(x, y, D_8F2008D0, *(s16*)((u8*)(u32)D_8F20090C + 8), *(s16*)((u8*)(u32)D_8F20090C + 0xA));
     } else {
-        func_800495BC(x, y, D_8F2008E4, *(s16*)((u8*)(u32)D_8F20090C + 8), *(s16*)((u8*)(u32)D_8F20090C + 0xA));
+        Font_Printf(x, y, D_8F2008E4, *(s16*)((u8*)(u32)D_8F20090C + 8), *(s16*)((u8*)(u32)D_8F20090C + 0xA));
     }
-    func_800499EC();
+    Font_EndDraw();
 }
 
 void func_8F200424(void) {
@@ -144,13 +144,13 @@ void func_8F200424(void) {
     GfxImage_FillCurrent(&D_800D0510, 0x5295);
     value = (u8 *)D_8F20090C;
     if (value != NULL) {
-        func_800503A4(value);
+        UiTree_Draw(value);
     }
     func_8F200250();
     if (D_8F200874 != 0) {
         func_8F200258();
     }
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 
@@ -220,8 +220,8 @@ void func_8F20063C(void) {
     do {
         main_pool_push_state(0x7265736F);
         /* The original configuration reads the signed low byte of this halfword. */
-        func_80008514(StageContext_Allocate(*((s8*)&D_8F200870 + 1), 0, 2, 0, 2, 1));
-        func_800086A4(2);
+        StageContext_Activate(StageContext_Allocate(*((s8*)&D_8F200870 + 1), 0, 2, 0, 2, 1));
+        StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);
         main_pool_push_state(0x73636C64);
         do {
@@ -229,7 +229,7 @@ void func_8F20063C(void) {
                 D_8F200910 = 0;
                 func_8F20015C();
             }
-            func_80064D28();
+            Game_ReadInputs();
             func_8F200424();
             state = func_8F200588(state);
             /* Preserve this case layout and the two independent loop flags. */
@@ -251,7 +251,7 @@ void func_8F20063C(void) {
                 break;
             }
         } while (frames);
-        func_80008574();
+        StageContext_Deactivate();
         main_pool_pop_state(0x7265736F);
         if (D_8F200870 == 1) {
             D_8F200870 = 0;
@@ -269,8 +269,8 @@ extern void func_8004C398(void);
 s32 fragment70_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x53435256);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    D_8F200900 = func_8004C09C(0x113);
-    func_80047588(0x3F, 0);
+    D_8F200900 = ResourceManager_Init(0x113);
+    Font_Init(0x3F, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8F200214();
     func_8F20063C();

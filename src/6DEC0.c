@@ -10,7 +10,7 @@
 // counter D_80094904 (advanced by GeoRender_AdvanceFrameCounter) instead of
 // incrementing its own word, then derives the same masks, shifts and mod/div-3 values.
 //@src/229E0.c
-void func_8006D2C0(void) {
+void FrameCounter_Update(void) {
     D_80128C00 = D_80094904;
     D_80128C04 = D_80128C00 & 0x3F;
     D_80128C08 = D_80128C00 & 0x1F;
@@ -35,10 +35,19 @@ void func_8006D2C0(void) {
     *(u32 *)&D_80128C54 = D_80128C38 & 1;
 }
 
+/*
+ * Returns the s32 global D_80128C00. No caller found in code or data statically.
+ */
 s32 func_8006D424(void) { return D_80128C00; }
 
+/*
+ * Empty function. Called by Model_InitDisplayObject (//@src/3FBE0.c).
+ */
 void func_8006D430(s32 arg0) {}
 
+/*
+ * Empty function. Called by ModelRenderer_ClearDisplayObject (//@src/3FBE0.c).
+ */
 void func_8006D438(s32 arg0) {}
 
 
@@ -46,7 +55,7 @@ extern u8 D_81600000[]; extern u8 D_81800000[]; extern u8 D_82800000[]; extern u
 extern u8 fragment4_ROM_START[]; extern u8 fragment5_ROM_START[]; extern u8 fragment10_ROM_START[]; extern u8 fragment11_ROM_START[]; extern u8 fragment12_ROM_START[];
 extern u8 fragment29_ROM_START[]; extern u8 fragment30_ROM_START[]; extern u8 fragment40_ROM_START[]; extern u8 fragment41_ROM_START[]; extern u8 fragment88_ROM_START[];
 void main_pool_push_state(s32); void main_pool_pop_state(s32); void Fragment_Load(s32, void *, void *);
-s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *); void func_80064C94(s32); s32 func_80064C88(void);
+s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *); void GbSave_SetActivePort(s32); s32 GbSave_GetActivePort(void);
 
 
 extern u8 fragment30_ROM_START[];
@@ -58,7 +67,10 @@ extern void func_80041E2C(void);
 extern s32 func_80041C98(s32);
 extern s32 func_8005D92C(s32);
 
-void func_8006D440(void) {
+/* Game state 5: runs the 'CSEL' hub whose screens load the Pokemon Lab,
+ * Pokedex, trade machine, Earl's Pokemon Academy and related fragments, then
+ * returns to state 3. */
+void Game_State05_Run(void) {
     LocalState sp;
     s32 result;
     u16 var_s3;
@@ -71,15 +83,15 @@ void func_8006D440(void) {
     main_pool_pop_state(0x4353454C);
 
     if (result != -1) {
-        func_80064C94(result);
+        GbSave_SetActivePort(result);
         D_80128C60 = 7;
         main_pool_push_state(0x4C414243);
         Fragment_Load((((u32)D_88000000 & 0x0FF00000) >> 20) - 0x10, fragment29_ROM_START, fragment30_ROM_START);
         func_80041E2C();
-        sp.controller = func_80064C88();
+        sp.controller = GbSave_GetActivePort();
         main_pool_push_state(0x47424D4F);
-        func_80057908(sp.controller);
-        func_8005A0F4(sp.controller);
+        GbPak_EnablePullShutdown(sp.controller);
+        GbSave_LoadAllAndBoxSpecies(sp.controller);
 
         if (D_80128C60 != 8) {
             do {
@@ -142,7 +154,7 @@ void func_8006D440(void) {
                     Fragment_Load((((u32)D_81800000 & 0x0FF00000) >> 20) - 0x10, fragment4_ROM_START, fragment5_ROM_START);
                     result = Fragment_LoadAndCall((((u32)D_82800000 & 0x0FF00000) >> 20) - 0x10, fragment10_ROM_START, fragment11_ROM_START, sp.controller, (void *)(s32)result);
                     if (result != -1) {
-                        func_80064C94(result);
+                        GbSave_SetActivePort(result);
                     }
                     D_80128C60 = 7;
                     break;
@@ -150,17 +162,17 @@ void func_8006D440(void) {
                     break;
                 }
                 main_pool_pop_state(0x4C414250);
-                if (func_80064C88() != sp.controller) {
-                    func_80057944(sp.controller);
+                if (GbSave_GetActivePort() != sp.controller) {
+                    GbPak_DisablePullShutdown(sp.controller);
                     main_pool_pop_state(0x47424D4F);
-                    sp.controller = func_80064C88();
+                    sp.controller = GbSave_GetActivePort();
                     main_pool_push_state(0x47424D4F);
-                    func_80057908(sp.controller);
-                    func_8005A0F4(sp.controller);
+                    GbPak_EnablePullShutdown(sp.controller);
+                    GbSave_LoadAllAndBoxSpecies(sp.controller);
                 }
             } while (D_80128C60 != 8);
         }
-        func_80057944(sp.controller);
+        GbPak_DisablePullShutdown(sp.controller);
         main_pool_pop_state(0x47424D4F);
         main_pool_pop_state(0x4C414243);
     }
@@ -175,11 +187,11 @@ void Game_State19_Run(void) {
     result = Fragment_LoadAndCall((((u32)D_82800000 & 0x0FF00000) >> 20) - 0x10, fragment10_ROM_START, fragment11_ROM_START, -1, D_8009DFB0);
     main_pool_pop_state(0x4353454C);
     if (result != -1) {
-        func_80064C94(result);
+        GbSave_SetActivePort(result);
         main_pool_push_state(0x4C414243);
         Fragment_Load((((u32)D_81C00000 & 0x0FF00000) >> 20) - 0x10, fragment88_ROM_START, D_437610);
         Fragment_Load((((u32)D_88000000 & 0x0FF00000) >> 20) - 0x10, fragment29_ROM_START, fragment30_ROM_START);
-        Fragment_LoadAndCall((((u32)D_88B00000 & 0x0FF00000) >> 20) - 0x10, fragment40_ROM_START, fragment41_ROM_START, func_80064C88(), 0);
+        Fragment_LoadAndCall((((u32)D_88B00000 & 0x0FF00000) >> 20) - 0x10, fragment40_ROM_START, fragment41_ROM_START, GbSave_GetActivePort(), 0);
         main_pool_pop_state(0x4C414243);
     }
 }

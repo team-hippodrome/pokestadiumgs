@@ -97,8 +97,8 @@ void func_8AF07AAC(s32 arg0)
   D_8AF2BE84 = arg0;
   func_8AF05C10(D_8AF26560);
   *((s32 *) D_8AF26560) = 4;
-  func_8004C8C0(0xAB);
-  D_8AF2BDCC = func_8004C990(0xAB, 2);
+  ResourceManager_LoadTextureFile(0xAB);
+  D_8AF2BDCC = ResourceManager_GetTexture(0xAB, 2);
   if (D_8AF26564 != 0)
   {
     object = D_8AF26560;

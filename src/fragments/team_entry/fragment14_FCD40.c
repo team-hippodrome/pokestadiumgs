@@ -123,37 +123,37 @@ s32 Fragment14_UpdatePanelInput(u8 *arg0) {
         switch (arg0[0x18]) {
         case 0:
             if (func_81302290(*(void **)arg0) >= 10) {
-                func_800226C0(5);
+                Audio_PlayCue(5);
                 arg0[0x1A] = 3;
                 break;
             }
             /* fall through */
         case 1:
         case 2:
-            func_800226C0(0xA3);
+            Audio_PlayCue(0xA3);
             arg0[0x1A] = 4;
             func_81304BB0(arg0, 0);
             break;
         case 3:
-            func_800226C0(3);
+            Audio_PlayCue(3);
             arg0[0x1A] = 4;
             func_81304BB0(arg0, 0);
             break;
         }
     } else if (pressed & 0x4000) {
         arg0[0x18] = 3;
-        func_800226C0(3);
+        Audio_PlayCue(3);
         arg0[0x1A] = 4;
         func_81304BB0(arg0, 0);
     } else if (pressed & 0x400) {
         if (arg0[0x18] < 3) {
             arg0[0x18]++;
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
     } else if (pressed & 0x800) {
         if (arg0[0x18] > 0) {
             arg0[0x18]--;
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
     }
     return 1;
@@ -233,21 +233,21 @@ void Fragment14_DrawPanelContents(Fragment14PanelRect *rectangle, f32 arg1, s32 
     gSPDisplayList(D_800D0510++, D_80094D90);
     Gfx_FillRectRgb(rectangle->x + 7, lower_y, rectangle->width - 17, lower_height, 120, 160, 255);
     func_81603598(106, 185, 9, -1, arg1);
-    func_800498C4();
-    func_800496A4(8, 1);
-    func_8004989C(28);
-    func_8004972C(255, 255, 255, (s32)(255.0f * arg1));
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
+    Font_SetLineHeight(28);
+    Font_SetEnvColor(255, 255, 255, (s32)(255.0f * arg1));
     if (header_height >= 4) {
-        func_800495BC(rectangle->x + 20, (s32)(rectangle->y + 14 - ((1.0f - arg1) * 34.0f)), func_8004C874(15, 0x4B));
-        func_800495F8(rectangle->x + rectangle->width - 24, (s32)(rectangle->y + 14 - ((1.0f - arg1) * 34.0f)), 2,
-            func_8004C874(15, *(s16 *)((u8 *)arg4 + 0x3E)));
-        func_800495BC(rectangle->x + 53, lower_y + 12, func_8004C874(15, 0x4A));
+        Font_Printf(rectangle->x + 20, (s32)(rectangle->y + 14 - ((1.0f - arg1) * 34.0f)), Text_GetString(15, 0x4B));
+        Font_PrintfAligned(rectangle->x + rectangle->width - 24, (s32)(rectangle->y + 14 - ((1.0f - arg1) * 34.0f)), 2,
+            Text_GetString(15, *(s16 *)((u8 *)arg4 + 0x3E)));
+        Font_Printf(rectangle->x + 53, lower_y + 12, Text_GetString(15, 0x4A));
     }
-    func_800496A4(16, 1);
+    Font_SetActive(16, 1);
     for (index = 0; index < 4; index++) {
-        func_800495BC(text_x, rectangle->y + index * 32 + 53, func_8004C874(15, index + 0x46));
+        Font_Printf(text_x, rectangle->y + index * 32 + 53, Text_GetString(15, index + 0x46));
     }
-    func_800499EC();
+    Font_EndDraw();
     if (arg1 > 0.99f && arg2 >= 0 && arg2 < 4) {
         func_81608918(text_x - 40, rectangle->y + arg2 * 32 + 53, arg3);
     }

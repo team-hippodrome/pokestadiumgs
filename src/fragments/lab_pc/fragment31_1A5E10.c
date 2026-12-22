@@ -60,7 +60,7 @@ void LabPC_DrawRecordTransferEntries(void) {
             }
         }
     }
-    func_8004972C(255, 255, 255, alpha);
+    Font_SetEnvColor(255, 255, 255, alpha);
     for (i = 0; i != 2; i++) {
         if (motion->rows[i] != -1 && motion->entries[i] != NULL) {
             x = motion->columns[i] * 311 + 58;

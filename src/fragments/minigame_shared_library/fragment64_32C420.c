@@ -99,8 +99,8 @@ void Fragment64_DrawExpandingPanel(Fragment64MotionState *state) {
     F64TextureExtent *texture;
     if (state->mode != 0) {
         gSPDisplayList(D_800D0510++, D_80094E38);
-        texture = (F64TextureExtent *)func_8004C990(444, 0);
-        func_8004D1FC((u8 *)texture);
+        texture = (F64TextureExtent *)ResourceManager_GetTexture(444, 0);
+        Texture_LoadBlock((u8 *)texture);
         GfxRect_DrawTextured(
             ((state->x >= 20.0f) ? (s32)(((state->x - 20.0f)) + 0.5f) : (s32)(((state->x - 20.0f)) - 0.5f)),
             ((state->y >= 0.0f) ? (s32)((state->y) + 0.5f) : (s32)((state->y) - 0.5f)),
@@ -117,14 +117,14 @@ void Fragment64_DrawExpandingPanel(Fragment64MotionState *state) {
         gDPSetCombineLERP(D_800D0510++, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0,
                                       0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0);
         gDPSetPrimColor(D_800D0510++, 0, 0, state->color.r, state->color.g, state->color.b, state->color.a);
-        func_8004D19C(70, 115, func_8004C990(445, 0), 0, 0);
+        Texture_Draw(70, 115, ResourceManager_GetTexture(445, 0), 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
     }
 }
 
 extern void func_87F0E390(u8 *, s32);
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(u8 *, s32 *);
+extern s32 UiScript_Load(s32);
+extern void UiScript_LoadResources(u8 *, s32 *);
 
 void func_87F09EBC(u8 *arg0, s32 arg1) {
     u8 *sp2C;
@@ -132,40 +132,40 @@ void func_87F09EBC(u8 *arg0, s32 arg1) {
     void *var_v1;
 
     func_87F0E390(arg0 + 0x58, arg1);
-    *(s32 *)(arg0 + 0) = func_8004DC6C(0x5D);
+    *(s32 *)(arg0 + 0) = UiScript_Load(0x5D);
     if (*(s32 *)(arg0 + 0) != 0) {
         sp2C = MainPool_AllocState(main_pool_get_available(), 0);
-        *(s32 *)(arg0 + 0x10) = func_8004EB58((s32)sp2C, *(s32 *)(arg0 + 0));
+        *(s32 *)(arg0 + 0x10) = UiScript_Build((s32)sp2C, *(s32 *)(arg0 + 0));
         MainPool_FinalizeAllocation(sp2C);
     }
-    *(s32 *)(arg0 + 4) = func_8004DC6C(0x5E);
+    *(s32 *)(arg0 + 4) = UiScript_Load(0x5E);
     if (*(s32 *)(arg0 + 4) != 0) {
         sp2C = MainPool_AllocState(main_pool_get_available(), 0);
-        *(s32 *)(arg0 + 0x14) = func_8004EB58((s32)sp2C, *(s32 *)(arg0 + 4));
+        *(s32 *)(arg0 + 0x14) = UiScript_Build((s32)sp2C, *(s32 *)(arg0 + 4));
         MainPool_FinalizeAllocation(sp2C);
     }
-    *(s32 *)(arg0 + 8) = func_8004DC6C(0x5F);
+    *(s32 *)(arg0 + 8) = UiScript_Load(0x5F);
     if (*(s32 *)(arg0 + 8) != 0) {
         sp2C = MainPool_AllocState(main_pool_get_available(), 0);
-        *(s32 *)(arg0 + 0x18) = func_8004EB58((s32)sp2C, *(s32 *)(arg0 + 8));
+        *(s32 *)(arg0 + 0x18) = UiScript_Build((s32)sp2C, *(s32 *)(arg0 + 8));
         MainPool_FinalizeAllocation(sp2C);
     }
-    *(s32 *)(arg0 + 0xC) = func_8004DC6C(0x60);
+    *(s32 *)(arg0 + 0xC) = UiScript_Load(0x60);
     if (*(s32 *)(arg0 + 0xC) != 0) {
         sp2C = MainPool_AllocState(main_pool_get_available(), 0);
-        *(s32 *)(arg0 + 0x1C) = func_8004EB58((s32)sp2C, *(s32 *)(arg0 + 0xC));
+        *(s32 *)(arg0 + 0x1C) = UiScript_Build((s32)sp2C, *(s32 *)(arg0 + 0xC));
         MainPool_FinalizeAllocation(sp2C);
     }
-    func_8004DCFC((u8 *)*(s32 *)(arg0 + 0), &sp28);
+    UiScript_LoadResources((u8 *)*(s32 *)(arg0 + 0), &sp28);
     *(s32 *)(arg0 + 0x20) |= sp28;
-    func_8004DCFC((u8 *)*(s32 *)(arg0 + 4), &sp28);
+    UiScript_LoadResources((u8 *)*(s32 *)(arg0 + 4), &sp28);
     *(s32 *)(arg0 + 0x20) |= sp28;
-    func_8004DCFC((u8 *)*(s32 *)(arg0 + 8), &sp28);
+    UiScript_LoadResources((u8 *)*(s32 *)(arg0 + 8), &sp28);
     *(s32 *)(arg0 + 0x20) |= sp28;
-    func_8004DCFC((u8 *)*(s32 *)(arg0 + 0xC), &sp28);
+    UiScript_LoadResources((u8 *)*(s32 *)(arg0 + 0xC), &sp28);
     *(s32 *)(arg0 + 0x20) |= sp28;
-    func_8004C8C0(444);
-    func_8004C8C0(445);
+    ResourceManager_LoadTextureFile(444);
+    ResourceManager_LoadTextureFile(445);
     var_v1 = *(void **)(arg0 + 0x10);
     *(s32 *)(arg0 + 0x38) = 0;
     *(void **)(arg0 + 0x24) = var_v1;
@@ -176,8 +176,8 @@ void func_87F09EBC(u8 *arg0, s32 arg1) {
     *(f32 *)(arg0 + 0x2C) = 0.0f;
 }
 extern void func_87F0A688(TreeNode_80050428 *, s32, s32);
-extern void func_80027774(u16, u8);
-extern void func_80021ED8(s32);
+extern void Audio_PlaySoundWithDuration(u16, u8);
+extern void Audio_PlayMusic(s32);
 void Fragment64_StartPlayerPanel(Fragment64PanelState *state, u8 *root, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     s32 count;
     u8 enabled;
@@ -241,11 +241,11 @@ void Fragment64_StartPlayerPanel(Fragment64PanelState *state, u8 *root, s32 arg2
             ((Fragment64CounterRow *)(root + 0x2194))[3].state.enabled = (arg6 != 0);
         }
         if (state->model != state->default_model) {
-            func_80021ED8(55);
-            func_80027774(0xCA0F, 36);
+            Audio_PlayMusic(55);
+            Audio_PlaySoundWithDuration(0xCA0F, 36);
         } else {
-            func_80021ED8(56);
-            func_80027774(0x1E09, 40);
+            Audio_PlayMusic(56);
+            Audio_PlaySoundWithDuration(0x1E09, 40);
         }
         if ((root[0x2180] == 1) && (count != 1)) {
             state->flags |= 4;
@@ -260,9 +260,9 @@ s32 Fragment64_UpdateBounceAndConfirm(Fragment64PanelState *state) {
     u16 buttons;
 
     done = 0;
-    buttons = func_87F0E610(state->input, (u8 *)func_80001FF0());
+    buttons = func_87F0E610(state->input, (u8 *)Display_GetRefreshRate());
     if (state->flags & 1) {
-        state->velocity += 58.80000305f / (f32)func_80001FF0();
+        state->velocity += 58.80000305f / (f32)Display_GetRefreshRate();
         state->y += state->velocity;
         if (state->y > 0.0f) {
             state->y = 0.0f;
@@ -281,7 +281,7 @@ s32 Fragment64_UpdateBounceAndConfirm(Fragment64PanelState *state) {
         }
         if (state->flags & 2) {
             state->elapsed_frames++;
-            if (state->elapsed_frames == 120) func_80021ED8(80);
+            if (state->elapsed_frames == 120) Audio_PlayMusic(80);
             state->wait_frames++;
             if (state->wait_frames >= 61) {
                 state->wait_frames = 60;
@@ -291,7 +291,7 @@ s32 Fragment64_UpdateBounceAndConfirm(Fragment64PanelState *state) {
                 }
                 if (done == 1) {
                     Audio_PlayDefaultSound(0xCF02);
-                    if (state->elapsed_frames < 120) func_80021ED8(80);
+                    if (state->elapsed_frames < 120) Audio_PlayMusic(80);
                 }
             }
         }
@@ -300,8 +300,8 @@ s32 Fragment64_UpdateBounceAndConfirm(Fragment64PanelState *state) {
     return done;
 }
 
-extern void func_800503A4(s32);
+extern void UiTree_Draw(s32);
 void func_87F0A5BC(void *arg0) {
-    func_800503A4(*(s32 *)((u8 *)arg0 + 0x24));
+    UiTree_Draw(*(s32 *)((u8 *)arg0 + 0x24));
     Fragment64_DrawExpandingPanel((Fragment64MotionState *)((u8 *)arg0 + 0x3C));
 }

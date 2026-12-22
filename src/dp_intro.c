@@ -31,7 +31,9 @@ void DisplayTask_Initialize(S1_UnkStruct80001380* arg0) {
 
 
 extern void Sched_SubmitTask(void *, s32);
-void func_80001684(void *arg0, void *arg1, s32 arg2) {
+/* Sets display task arg0's display list pointer and size from frame request arg1 (+0x04, +0x08) and submits it with
+ * Sched_SubmitTask(arg0, arg2). Operation fully determined by the body. */
+void DisplayTask_Submit(void *arg0, void *arg1, s32 arg2) {
     S1_UnkStruct80001380 *task = (S1_UnkStruct80001380 *)arg0;
     unk_func_80001FA8 *req = (unk_func_80001FA8 *)arg1;
 
@@ -61,7 +63,10 @@ void Vi_SelectMode(s8 arg0, s8 arg1) {
 }
 
 
-void func_8000177C(unk_func_80001FA8 *req) {
+/* Copies a frame request (display list, framebuffer, resolution, anti-alias,
+ * retraces per frame) into the display thread's pending frame; NULL clears the
+ * request. Same as Stadium 1's DisplayWorker_SetBufferConfig. */
+void DisplayWorker_SetBufferConfig(unk_func_80001FA8 *req) {
     if (req == NULL) {
         D_800AA9E0.unk_A90.unk_04 = 0;
         D_800AA9E0.unk_A90.unk_08 = 0;
@@ -82,12 +87,15 @@ void func_8000177C(unk_func_80001FA8 *req) {
 
 
 extern s32 D_800871D0;
-extern void func_80004BEC(void *);
-extern s32 func_80004F34(void *);
+extern void Sched_WaitForTaskMessage(void *);
+extern s32 Sched_WaitClientQueue(void *);
 extern s32 Sched_TryReceiveClientQueue(void *);
 
 
-s32 func_800017F8(void) {
+/* Runs one display frame: submits the pending display list, swaps the
+ * framebuffer and returns the number of retraces it took. Same as Stadium 1's
+ * DisplayWorker_ProcessFrame. */
+s32 DisplayWorker_ProcessFrame(void) {
     s32 index;
     s32 retraceCount;
     s32 pendingStateCopied;
@@ -96,18 +104,18 @@ s32 func_800017F8(void) {
     pendingStateCopied = 0;
 
     if (D_800AA9E0.unk_AA0.unk_04 != 0) {
-        func_80004BEC(&D_800AA9E0.unk_A20);
+        Sched_WaitForTaskMessage(&D_800AA9E0.unk_A20);
     }
 
     if ((D_800AA9E0.unk_A90.unk_04 != 0) &&
         (D_800AA9E0.unk_AB0.unk_0C != D_800AA9E0.unk_A90.unk_0C) &&
         (D_800AA9E0.unk_AB0.unk_03 != D_800AA9E0.unk_A90.unk_03)) {
-        func_80001684(&D_800AA9E0.unk_A20, &D_800AA9E0.unk_A90, 1);
+        DisplayTask_Submit(&D_800AA9E0.unk_A20, &D_800AA9E0.unk_A90, 1);
         pendingStateCopied = 1;
     }
 
     for (index = 1; index < (s32)D_800AA9E0.unk_AB0.unk_00; index++) {
-        if (func_80004F34(&D_800AA9E0) == 0x56545245) {
+        if (Sched_WaitClientQueue(&D_800AA9E0) == 0x56545245) {
             retraceCount++;
         }
     }
@@ -137,7 +145,7 @@ s32 func_800017F8(void) {
             osViSetYScale(D_800AA9E0.unk_A8C);
         }
 
-        func_80009EB4(D_800AA9E0.unk_AA0.unk_0C->unk8, D_800AA9E0.unk_AA0.unk_0C->unk4, 0x10);
+        crash_screen_set_framebuffer(D_800AA9E0.unk_AA0.unk_0C->unk8, D_800AA9E0.unk_AA0.unk_0C->unk4, 0x10);
     } else {
         if (((Display_GetFramebufferClearColor() | 1) & 0xFFFF) != 1) {
             osViRepeatLine(1);
@@ -155,7 +163,7 @@ s32 func_800017F8(void) {
     }
 
     if ((pendingStateCopied == 0) && (D_800AA9E0.unk_A90.unk_04 != 0)) {
-        func_80001684(&D_800AA9E0.unk_A20, &D_800AA9E0.unk_A90, 0);
+        DisplayTask_Submit(&D_800AA9E0.unk_A20, &D_800AA9E0.unk_A90, 0);
     }
 
     D_800AA9E0.unk_AB0 = D_800AA9E0.unk_AA0;
@@ -163,7 +171,7 @@ s32 func_800017F8(void) {
 
     profiler_log_worker_time(3);
 
-    if (func_80004F34(&D_800AA9E0) == 0x56545245) {
+    if (Sched_WaitClientQueue(&D_800AA9E0) == 0x56545245) {
         retraceCount++;
     }
 
@@ -172,30 +180,33 @@ s32 func_800017F8(void) {
 
 
 
-extern s32 func_80004F34(void *);
+extern s32 Sched_WaitClientQueue(void *);
 extern s32 Sched_TryReceiveClientQueue(void *);
 
 void DisplayWorker_DrainEvents(void) {
-    func_80004F34(&D_800AA9E0);
+    Sched_WaitClientQueue(&D_800AA9E0);
     if (D_800AA9E0.client.queue.validCount > 0) {
         do {
             Sched_TryReceiveClientQueue(&D_800AA9E0);
         } while (D_800AA9E0.client.queue.validCount > 0);
     }
-    func_80004F34(&D_800AA9E0);
+    Sched_WaitClientQueue(&D_800AA9E0);
 }
 
 extern void Sched_InitClientQueue(void *, s32, s32);
-extern void func_80005568(void *);
+extern void Sched_AddClient(void *);
 
-void func_80001B20(UNUSED void *arg0) {
+/* Display thread entry: sets up the frame configs and scheduler queue, then
+ * processes frames and requests forever. Same as Stadium 1's
+ * DisplayWorker_ThreadMain. */
+void DisplayWorker_ThreadMain(UNUSED void *arg0) {
     OSMesg msg;
 
     __osSetFpcCsr(0x1000C01);
-    func_80001FA8(&D_800AA9E0.unk_AB0, 0, 1, 2, 0xFF, 0, 0, 0);
-    func_80001FA8(&D_800AA9E0.unk_AA0, 0, 1, 2, 0xFF, 0, 0, 0);
+    Display_SetBufferConfig(&D_800AA9E0.unk_AB0, 0, 1, 2, 0xFF, 0, 0, 0);
+    Display_SetBufferConfig(&D_800AA9E0.unk_AA0, 0, 1, 2, 0xFF, 0, 0, 0);
     Sched_InitClientQueue(&D_800AA9E0, 0, 4);
-    func_80005568(&D_800AA9E0);
+    Sched_AddClient(&D_800AA9E0);
     DisplayTask_Initialize(&D_800AA9E0.unk_A20);
 
     while (1) {
@@ -208,13 +219,16 @@ void func_80001B20(UNUSED void *arg0) {
             D_800AA9E0.unk_A8A = 0;
             profiler_log_worker_time(1);
             profiler_log_worker_time(2);
-            func_8000177C(msg);
-            D_800AA9E0.unk_A8B = func_800017F8();
+            DisplayWorker_SetBufferConfig(msg);
+            D_800AA9E0.unk_A8B = DisplayWorker_ProcessFrame();
             osSendMesg(&D_800AA9E0.unk_A04, (OSMesg)0x444F4E45, 0);
         }
     }
 }
 
+/*
+ * Empty function. No caller found in code or data statically.
+ */
 void func_80001CA8(void) {
 }
 
@@ -235,20 +249,25 @@ done:
     return result;
 }
 
+/*
+ * Empty function. No caller found in code or data statically.
+ */
 void func_80001CD4(void) {
 }
 
-s32 func_80001CDC(s32 arg0) { return func_80001CB0(arg0); }
+/* Returns 1 when TV type arg0 is 1 (NTSC) or 2 (MPAL), else 0 (func_80001CB0). Thread5_CreateThread blanks the screen
+ * and halts on a PAL console when it returns 0. */
+s32 Display_IsTvTypeSupported(s32 arg0) { return func_80001CB0(arg0); }
 
 extern void Display_ClearFramebufferLine(u16);
 void Thread5_CreateThread(void) {
     OSThread *thread = &D_800AA9E0.client.thread;
-    if (func_80001CDC(osTvType) == 0) {
+    if (Display_IsTvTypeSupported(osTvType) == 0) {
         osViBlack(1);
         osViSetYScale(1.0f);
         while (1) {}
     }
-    osCreateThread(thread, 5, func_80001B20, NULL, &D_800AA9E0.unk_9E0, 0x28);
+    osCreateThread(thread, 5, DisplayWorker_ThreadMain, NULL, &D_800AA9E0.unk_9E0, 0x28);
     osStartThread(thread);
     osCreateMesgQueue(&D_800AA9E0.unk_9EC, &D_800AA9E0.unk_9E4, 1);
     osCreateMesgQueue(&D_800AA9E0.unk_A04, &D_800AA9E0.unk_9E8, 1);
@@ -256,14 +275,18 @@ void Thread5_CreateThread(void) {
     D_800AA9E0.unk_A8A = 0;
     D_800AA9E0.unk_A8B = 0;
     D_800AA9E0.unk_A8C = 1.0f;
-    D_800AA9E0.unk_9E0 = (FramebufferInfo *)func_800071A4(0, 2, 0x280, 1, 1);
+    D_800AA9E0.unk_9E0 = (FramebufferInfo *)GfxImage_Allocate(0, 2, 0x280, 1, 1);
     Display_ClearFramebufferLine(1);
-    func_80003F74(D_800AB4A0, (u8 *)0xB0000B70, (u8 *)0xB0000C70, 0);
+    Dma_ReadRomChunks(D_800AB4A0, (u8 *)0xB0000B70, (u8 *)0xB0000C70, 0);
 }
 
 void Display_ClearFramebufferLine(u16 color) { s32 width = 640; u16 *buf = (u16 *)D_800AA9E0.unk_9E0->unk8; while (width-- > 0) { *buf++ = color; } osWritebackDCache(D_800AA9E0.unk_9E0->unk8, 0x500); }
 
 
+/*
+ * Returns 1 when all 0x280 u16 pixels of the framebuffer at D_800AA9E0.unk_9E0->unk8 equal the first pixel (a uniform fill), otherwise 0.
+ * No caller found in code or data statically.
+ */
 s32 func_80001E70(void) {
     s32 result = 1;
     u16 *ptr = (u16 *)D_800AA9E0.unk_9E0->unk8;
@@ -297,7 +320,10 @@ void Display_WaitForFrames(s32 arg0) {
     }
 }
 
-void func_80001FA8(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6, s32 arg7) {
+/* Fills frame request arg0: bytes +0x01, +0x02, +0x00 and +0x03 from arg1-arg4 (+0x00 is the buffer mode), display
+ * list arg5, its size arg6 and framebuffer info arg7. Operation fully determined by the body; DisplayTask_Submit sends
+ * the display list from it. */
+void Display_SetBufferConfig(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6, s32 arg7) {
     unk_func_80001FA8 *req = (unk_func_80001FA8 *)arg0;
 
     req->unk_01 = arg1;
@@ -309,29 +335,48 @@ void func_80001FA8(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5, s32 a
     req->unk_0C = (FramebufferInfo *)arg7;
 }
 
+/*
+ * Returns D_800AA9E0.unk_AB0.unk_0C as s32.
+ * Called by SoftReset_ThreadMain (//@src/62E0.c).
+ * pj64 (Dec 20 hunt on a382167): hit in scene "soft reset prenmi", called from SoftReset_ThreadMain+0x78. */
 s32 func_80001FE4(void) {
     return (s32)D_800AA9E0.unk_AB0.unk_0C;
 }
 
-s32 func_80001FF0(void) { extern s32 osTvType; return osTvType == 0 ? 0x32 : 0x3C; }
+/* Returns the TV refresh rate: 50 for PAL (osTvType 0), else 60. */
+s32 Display_GetRefreshRate(void) { extern s32 osTvType; return osTvType == 0 ? 0x32 : 0x3C; }
 
+/*
+ * Returns the u8 field D_800AA9E0.unk_A8B.
+ * Called by StageContext_Activate, StageContext_Deactivate, BgStage_AdvanceFrame and StageLoader_RunFrames (//@src/8470.c) and func_8413CE84
+ * (//@src/fragments/battle_engine/fragment79_3A4030.c).
+ * PC port note (xcheck.c): this value is the retrace count of the last game frame, 2 on the port.
+ */
 u8 func_80002014(void) {
     return D_800AA9E0.unk_A8B;
 }
 
 void Display_ApplyPendingVideoMode(void) { Vi_SelectMode((s8)D_800AA9E0.unk_AB0.unk_01, (s8)D_800AA9E0.unk_AB0.unk_02); }
 
-s32 func_8000204C(void) { s32 ready = 1; if (D_800AA9E0.unk_AA0.unk_04 != 0) ready = D_800AA9E0.unk_A20.queue.validCount > 0; return ready; }
+/* Returns 1 when the display thread can take a new frame (always, while no
+ * display list is pending). StageLoader_WaitForRetrace spins on it. Same as
+ * Stadium 1's Display_IsFrameReady. */
+s32 Display_IsFrameReady(void) { s32 ready = 1; if (D_800AA9E0.unk_AA0.unk_04 != 0) ready = D_800AA9E0.unk_A20.queue.validCount > 0; return ready; }
 
 extern s32 D_800871D0;
 void Display_EnableBlackout(void) {
     D_800871D0 = 1;
 }
 
-void func_80002084(void) {
+/* Clears D_800871D0, the flag the VI swap path above tests (dp_intro.c, after Vi_SelectMode): while it is nonzero
+ * each swap calls osViBlack(1) and osViSetYScale(1.0), so the screen stays black; when 0 it calls osViBlack(0) and
+ * restores the Y scale. Display_EnableBlackout (same file) sets it to 1. No caller found in code or data statically. */
+void Display_DisableBlackout(void) {
     D_800871D0 = 0;
 }
 
-f32 func_80002090(void) {
+/* Returns the VI Y scale D_800AA9E0.unk_A8C (1.0, or D_800A17F0 after Vi_SelectMode on a PAL console). The crash
+ * screen reapplies it with osViSetYScale. Operation fully determined by the body. */
+f32 Display_GetViYScale(void) {
     return D_800AA9E0.unk_A8C;
 }

@@ -71,10 +71,10 @@ void func_86000CCC(Fragment47TrailBuffer *arg0) {
     Fragment47TrailRecord *outer_record;
 
     records = arg0->records;
-    resource = func_8004C990(151, 0);
+    resource = ResourceManager_GetTexture(151, 0);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
-    func_8004D1FC((u8 *)resource);
+    Texture_LoadBlock((u8 *)resource);
     gSPTexture(D_800D0510++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
     gDPSetTexturePersp(D_800D0510++, G_TP_NONE);
     gDPSetDepthSource(D_800D0510++, G_ZS_PRIM);
@@ -156,7 +156,7 @@ extern void func_87C03B60(u8 *, f32 *, s8 *);
 // Converts the f64 position at arg0 to f32, passes it through func_87C03B60
 // with *(arg0 + 0x1870) + 0x8150 to fill the s8 pair at 0x1890, then scales that
 // pair by 1.33 and clamps it to [-127, 127]. Callers in this file
-// then pass the pair at 0x1890 to the sound-event functions func_8002781C and
+// then pass the pair at 0x1890 to the sound-event functions Audio_PlaySoundForPlayer and
 // func_800278C0.
 //@src/229E0.c
 void func_86001924(void *arg0) {
@@ -189,15 +189,15 @@ void func_86001A58(u8 *arg0, s32 arg1) {
 
 
 extern void func_87C01888(void *, void *, void *);
-extern void func_80037E3C(void *, void (*)(s32, u8 *), void *);
+extern void GeoNode_SetCallback(void *, void (*)(s32, u8 *), void *);
 extern void func_86001B1C(u8 *);
 void func_86001A60(u8 *arg0, s32 *arg1) {
     u8 *temp_s0 = arg0 + 4;
-    func_8003F03C(temp_s0, D_87F15B70);
-    func_8003F1DC(temp_s0);
-    func_8003F114(temp_s0, 0, -1, arg1[*(s32 *)arg0]);
+    ModelRenderer_AttachDisplayObjectTo(temp_s0, D_87F15B70);
+    ModelRenderer_ClearDisplayObject(temp_s0);
+    Model_InitDisplayObject(temp_s0, 0, -1, arg1[*(s32 *)arg0]);
     func_87C01888(arg0 + 0x16C, temp_s0, D_8600D540);
-    func_80037E3C(temp_s0, func_86001838, arg0);
+    GeoNode_SetCallback(temp_s0, func_86001838, arg0);
     func_86001B1C(arg0);
 }
 
@@ -398,7 +398,7 @@ void func_86002234(u8 *arg0, s32 arg1, f32 arg2, void *arg3, void *arg4) {
     func_86002070(arg0, arg1, arg2, arg3, arg4);
 }
 
-extern void func_8002781C(s32, u8, void *);
+extern void Audio_PlaySoundForPlayer(s32, u8, void *);
 extern void func_87C01DB8();
 extern f64 D_8600DEF0;
 
@@ -407,7 +407,7 @@ s32 func_860022F8(u8 *arg0) {
         *(s32 *)(arg0 + 0x1828) == 3 && *(f64 *)(arg0 + 0x17D0) <= 0.0) {
         *(f64 *)(arg0 + 0x17E0) = D_8600DEF0;
         func_86001924(arg0);
-        func_8002781C(0x4F02, arg0[0x1813], arg0 + 0x1890);
+        Audio_PlaySoundForPlayer(0x4F02, arg0[0x1813], arg0 + 0x1890);
         func_87C01DB8(arg0 + 0x17A0, 1, 0, arg0);
         return 1;
     }
@@ -455,15 +455,15 @@ void func_86002470(u8 *object, s32 resource_file, s32 *models) {
     func_86007BE4(object, *(s32 *)(object + 0x1810));
     func_86001FCC(object);
     main_model = object + 0x120;
-    func_8003F018((s32)main_model);
+    ModelRenderer_AttachDisplayObject((s32)main_model);
     secondary = object + 0x288;
-    func_8003F018((s32)secondary);
+    ModelRenderer_AttachDisplayObject((s32)secondary);
     effect = object + 0x14D0;
-    func_8003F018((s32)effect);
+    ModelRenderer_AttachDisplayObject((s32)effect);
     overlay = object + 0x1638;
-    func_8003F018((s32)overlay);
-    func_8003F114(main_model, 0, -1, models[*(s32 *)(object + 0x1810)]);
-    func_8003F114(secondary, 0, -1, func_80071ADC(resource_file, 79));
+    ModelRenderer_AttachDisplayObject((s32)overlay);
+    Model_InitDisplayObject(main_model, 0, -1, models[*(s32 *)(object + 0x1810)]);
+    Model_InitDisplayObject(secondary, 0, -1, func_80071ADC(resource_file, 79));
     resource_id = 0;
     switch (*(s32 *)(object + 0x1810)) {
         case 0:
@@ -479,7 +479,7 @@ void func_86002470(u8 *object, s32 resource_file, s32 *models) {
             resource_id = 196;
             break;
     }
-    func_8003F114(effect, 0, -1, func_80071ADC(resource_file, resource_id));
+    Model_InitDisplayObject(effect, 0, -1, func_80071ADC(resource_file, resource_id));
     switch (*(s32 *)(object + 0x1810)) {
         case 0:
             resource_id = 191;
@@ -494,7 +494,7 @@ void func_86002470(u8 *object, s32 resource_file, s32 *models) {
             resource_id = 193;
             break;
     }
-    func_8003F114(overlay, 0, -1, func_80071ADC(resource_file, resource_id));
+    Model_InitDisplayObject(overlay, 0, -1, func_80071ADC(resource_file, resource_id));
     object[0x14D2] |= 0x10;
     object[0x163A] |= 0x10;
     object[0x122] |= 0x10;
@@ -509,8 +509,8 @@ void func_86002470(u8 *object, s32 resource_file, s32 *models) {
     *(f32 *)(object + 0x2B8) = base_scale;
     *(f32 *)(object + 0x2BC) = base_scale;
     *(f32 *)(object + 0x2C0) = base_scale;
-    func_80037E3C(main_model, (void (*)(s32, u8 *))func_86002780, object);
-    func_80037E3C(secondary, (void (*)(s32, u8 *))func_8600297C, object);
+    GeoNode_SetCallback(main_model, (void (*)(s32, u8 *))func_86002780, object);
+    GeoNode_SetCallback(secondary, (void (*)(s32, u8 *))func_8600297C, object);
 
     // Reuse the setup pointers for position, scene-scale, and color records.
     node_slot = (u8 **)(*(s32 *)(object + 0x1810) * 24 + *(u8 **)(*(u8 **)(object + 0x1870) + 0x74C8));
@@ -956,7 +956,7 @@ void func_860037D8(u8 *arg0, u8 *arg1, s32 *arg2, f64 *arg3) {
     }
 }
 
-extern void func_800277F0(u16, void *);
+extern void Audio_PlaySoundWithPan(u16, void *);
 
 void func_86003868(u8 *first, u8 *second, void *sound_context, f64 impact) {
     s32 next_index_first;
@@ -974,11 +974,11 @@ void func_86003868(u8 *first, u8 *second, void *sound_context, f64 impact) {
     func_860037D8(second, first, &next_index_second, &next_timer_second);
 
     if (*(f64 *)(D_8600DE30 + 0x2A0) < impact && special_pair) {
-        func_800277F0(20228, sound_context);
+        Audio_PlaySoundWithPan(20228, sound_context);
     } else if (*(f64 *)(D_8600DE30 + 0x298) < impact) {
-        func_800277F0(20231, sound_context);
+        Audio_PlaySoundWithPan(20231, sound_context);
     } else if (*(f64 *)(D_8600DE30 + 0x290) < impact) {
-        func_800277F0(20227, sound_context);
+        Audio_PlaySoundWithPan(20227, sound_context);
     }
 
     *(s32 *)(first + 0x1818) = next_index_first;
@@ -1008,23 +1008,23 @@ void func_86003A0C(u8 *arg0) {
     func_87C01E98((u8 *)arg0 + 0x17A0, MathUtil_Random_ZeroOne(), MathUtil_Random_ZeroOne());
 }
 
-extern void func_8002781C(s32, u8, void *);
+extern void Audio_PlaySoundForPlayer(s32, u8, void *);
 extern void func_87C01E30(void *, void *, s32);
 extern f64 MathUtil_Atan2d_fragment48(f64, f64);
 void func_86003A98(u8 *arg0) {
     *(s32 *)(arg0 + 0x1868) = 0;
     *(s32 *)(arg0 + 0x186C) = 0;
     func_86001924(arg0);
-    func_8002781C(0x4F06, arg0[0x1813], arg0 + 0x1890);
+    Audio_PlaySoundForPlayer(0x4F06, arg0[0x1813], arg0 + 0x1890);
     func_87C01E30(arg0 + 0x17A0, D_8600D5F0, 0);
     *(f64 *)(arg0 + 0x17D0) = D_8600E020;
     *(f64 *)(arg0 + 0x17D8) = MathUtil_Atan2d_fragment48(*(f64 *)arg0, *(f64 *)(arg0 + 0x10));
     func_86001FCC(arg0);
 }
 
-extern void func_80027A28(u16, u8);
+extern void Audio_PlayObjectSound(u16, u8);
 extern f64 MathUtil_Atan2d_fragment48(f64,f64);
-extern void func_8002781C(s32, u8, void *);
+extern void Audio_PlaySoundForPlayer(s32, u8, void *);
 void func_86003B10(u8 *arg0) {
     s32 index;
     s32 offset;
@@ -1034,7 +1034,7 @@ void func_86003B10(u8 *arg0) {
     *(s32 *)(arg0 + 0x186C) = 0;
     *(s32 *)(arg0 + 0x1820) += 1;
     func_86001924(arg0);
-    func_8002781C(0x4F05, arg0[0x1813], arg0 + 0x1890);
+    Audio_PlaySoundForPlayer(0x4F05, arg0[0x1813], arg0 + 0x1890);
     *(f64 *)(arg0 + 0x17D8) = MathUtil_Atan2d_fragment48(-*(f64 *)arg0, -*(f64 *)(arg0 + 0x10));
     index = 0;
     offset = 0;
@@ -1046,7 +1046,7 @@ void func_86003B10(u8 *arg0) {
                 record[0x1990 + *(s32 *)(record + 0x1814)] = (u8)*(s32 *)(arg0 + 0x1810);
                 record = *(u8 **)(arg0 + 0x1870) + offset;
                 *(s32 *)(record + 0x1814) += 1;
-                func_80027A28(0xF04, (u8)index);
+                Audio_PlayObjectSound(0xF04, (u8)index);
             }
             index++;
             offset += 0x1998;

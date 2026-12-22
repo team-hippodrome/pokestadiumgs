@@ -10,15 +10,15 @@
 extern void func_8003F210(u8 *, s16);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_862055F0(u8 *, s32, s32);
-extern s32 func_8002781C(s32, u8, u8 *);
+extern s32 Audio_PlaySoundForPlayer(s32, u8, u8 *);
 extern s32 ModelAnim_IsFinished(u8 *);
-extern s32 func_8003EC54(u8 *);
+extern s32 ModelAnim_GetFrame(u8 *);
 extern void func_87F02684(s32);
 extern s32 func_8620581C(s32, u8 *, u8 *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(u8 *, s16, s16, void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 extern s32 ModelAnim_HasCrossedFrame(u8 *, s16);
-extern void func_800277F0(u16, void *);
+extern void Audio_PlaySoundWithPan(u16, void *);
 extern u8 *func_87F025B8(u8 *, void (*)(void));
 
 void SceneModel_InitPlayerAttachment(u8 *source, s32 player_index) {
@@ -165,7 +165,7 @@ s32 func_8620581C(s32 arg0, u8 *arg1, u8 *arg2) {
             normal = &D_86208F28[*(s32 *)(model + 4)].directions[hit - 1][0];
             func_8620573C((f32 *)(metadata + 0x24), normal);
             SceneMotion_RemoveInwardVelocity(arg2, normal);
-            func_8002781C(0xBF01, (u8)arg0, metadata + 0x38);
+            Audio_PlaySoundForPlayer(0xBF01, (u8)arg0, metadata + 0x38);
         } else {
             dot = *(f32 *)(arg2 + 0x18) * delta[2] + (*(f32 *)(arg2 + 0x14) * delta[1] + delta[0] * *(f32 *)(arg2 + 0x10));
             *(f32 *)(metadata + 0x24) += -delta[0] * dot;
@@ -223,7 +223,7 @@ void SceneModel_StartPlayerAction(s32 player_index) {
                 if (*(s32 *)(metadata + 8) != *(s32 *)(metadata + 4)) {
                     func_862055F0(model, player_index, *(s32 *)(metadata + 4));
                 }
-                func_8002781C(48896, (u8)player_index, metadata + 24);
+                Audio_PlaySoundForPlayer(48896, (u8)player_index, metadata + 24);
             }
         }
     }
@@ -270,7 +270,7 @@ void SceneModel_UpdateAnimationState(u8 *metadata) {
         }
         break;
     case 2:
-        if (func_8003EC54(((u8 *)D_87F119DC) + 36) == 4) {
+        if (ModelAnim_GetFrame(((u8 *)D_87F119DC) + 36) == 4) {
             func_8003F210(((u8 *)D_87F119DC) + 36, 1);
         }
         if (ModelAnim_IsFinished(((u8 *)D_87F119DC) + 36)) {
@@ -301,8 +301,8 @@ void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
 
     if (*(u32 *)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 24 + 474044) & 0x80000000) {
         if (D_87F119DC->unk_64 != 3) {
-            func_8003F1DC(((u8 *)D_87F119DC) + 36);
-            func_8003F114(((u8 *)D_87F119DC) + 36, 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
+            ModelRenderer_ClearDisplayObject(((u8 *)D_87F119DC) + 36);
+            Model_InitDisplayObject(((u8 *)D_87F119DC) + 36, 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
             func_8003F210(((u8 *)D_87F119DC) + 36, 3);
             *(s16 *)(((u8 *)D_87F119DC->unk_68) + 6) = 66;
             return;
@@ -312,7 +312,7 @@ void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
             ticks = D_8620E198->unk_3C;
             if ((s32)counter < ticks * 2) {
                 if ((s32)counter % ticks == 0) {
-                    func_800277F0(48901, metadata + 24);
+                    Audio_PlaySoundWithPan(48901, metadata + 24);
                 }
                 metadata[26]++;
             }
@@ -329,8 +329,8 @@ void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
             return;
         }
         if (D_87F119DC->unk_64 != 4) {
-            func_8003F1DC(((u8 *)D_87F119DC) + 36);
-            func_8003F114(((u8 *)D_87F119DC) + 36, 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
+            ModelRenderer_ClearDisplayObject(((u8 *)D_87F119DC) + 36);
+            Model_InitDisplayObject(((u8 *)D_87F119DC) + 36, 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
             func_8003F210(((u8 *)D_87F119DC) + 36, 4);
             *(s16 *)(((u8 *)D_87F119DC->unk_68) + 6) = 116;
         }
@@ -384,8 +384,8 @@ void SceneModel_InitPlayers(void) {
         model = func_87F025B8((u8 *)D_8620E198 + 467556, callback);
         if (model != NULL) {
             work = model + 36;
-            func_8003F1DC(work);
-            func_8003F114(work, 0, -1, *(void **)((u8 *)D_8620E198 + player_index * 8 + 332));
+            ModelRenderer_ClearDisplayObject(work);
+            Model_InitDisplayObject(work, 0, -1, *(void **)((u8 *)D_8620E198 + player_index * 8 + 332));
             func_8003F210(work, 0);
             work = *(u8 **)(model + 32);
             scale = D_8620E198->unk_D8 * 0.31f;
@@ -427,8 +427,8 @@ void SceneModel_InitPlayers(void) {
 #include "3280.h"
 #include "4CC20.h"
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
-extern s32 func_8004E018(void *, s32, s32, ColorAdjustment);
-extern s32 func_8004DFEC(void *, s32, ColorAdjustment);
+extern s32 ModelLibrary_BuildTintedModel(void *, s32, s32, ColorAdjustment);
+extern s32 ModelLibrary_BuildFirstTintedModel(void *, s32, ColorAdjustment);
 extern void func_87F024F4(void *, void *, s32);
 
 #define SCENE ((u8 *)D_8620E198)
@@ -442,17 +442,17 @@ void func_86206508(void) {
     for (i = 0; i < 4; i++) {
         switch ((*(u8 **)(*(u8 **)(SCENE + 0xF4) + i * 0x6C0 + 0xC))[4]) {
             case 0xA2:
-                func_8004DDF4(0x8E);
+                ModelLibrary_Load(0x8E);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 for (j = 0; j < 2; j++) {
-                    ((s32 (*)[2])(SCENE + 0x14C))[i][j] = func_8004E018(pool, 0x8E, j, func_87F0AD50(*(s32 *)(SCENE + 0xF4), 3, i));
+                    ((s32 (*)[2])(SCENE + 0x14C))[i][j] = ModelLibrary_BuildTintedModel(pool, 0x8E, j, func_87F0AD50(*(s32 *)(SCENE + 0xF4), 3, i));
                 }
                 MainPool_FinalizeAllocation(pool);
                 break;
             case 0xCB:
-                func_8004DDF4(0xDF);
+                ModelLibrary_Load(0xDF);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
-                ((s32 (*)[2])(SCENE + 0x14C))[i][0] = func_8004DFEC(pool, 0xDF, func_87F0AD50(*(s32 *)(SCENE + 0xF4), 3, i));
+                ((s32 (*)[2])(SCENE + 0x14C))[i][0] = ModelLibrary_BuildFirstTintedModel(pool, 0xDF, func_87F0AD50(*(s32 *)(SCENE + 0xF4), 3, i));
                 ((s32 (*)[2])(SCENE + 0x14C))[i][1] = ((s32 (*)[2])(SCENE + 0x14C))[i][0];
                 MainPool_FinalizeAllocation(pool);
                 break;

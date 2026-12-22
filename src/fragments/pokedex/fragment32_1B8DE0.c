@@ -45,9 +45,9 @@ s32 func_88307BCC(s32 arg0, u8 arg1) {
     s32 result;
 
     if (value == -1) {
-        result = (s32)func_8004C874(0x28, 0x24);
+        result = (s32)Text_GetString(0x28, 0x24);
     } else {
-        result = func_80063270(narrowed);
+        result = Type_GetName(narrowed);
     }
     return result;
 }
@@ -65,8 +65,8 @@ void func_88307C2C(void)
   f32 var_fv0_2;
   f32 new_var2;
   int new_var3;
-  sp30 = func_80001FF0();
-  if ((1800.0f / ((f32) func_80001FF0())) > 0.0f)
+  sp30 = Display_GetRefreshRate();
+  if ((1800.0f / ((f32) Display_GetRefreshRate())) > 0.0f)
   {
     var_fv0 = 0.5f;
   }
@@ -76,8 +76,8 @@ void func_88307C2C(void)
   }
   new_var4 = 1800.0f / ((f32) sp30);
   func_880024FC(&D_88308ED0, &D_88601894, 0x11, 0x8C, (s32) (var_fv0 + new_var4), 0xA, 0x300, 0xE, 0x4B);
-  sp30 = func_80001FF0();
-  if (new_var3 = (1800.0f / (new_var2 = (f32) func_80001FF0())) > 0.0f)
+  sp30 = Display_GetRefreshRate();
+  if (new_var3 = (1800.0f / (new_var2 = (f32) Display_GetRefreshRate())) > 0.0f)
   {
     var_fv0_2 = 0.5f;
   }
@@ -121,8 +121,8 @@ void func_88307DE8(void) {
         count = (node->unk_16 == 0) ? 1 : 2;
         for (j = 0, x = 461; j != count; j++, x += 140) {
             func_88000510(color, func_88307AD0(i, j));
-            func_8004972C(color[0], color[1], color[2], 255);
-            func_80049064(x - node->unk_16, y, 1, func_88307BCC(i, j));
+            Font_SetEnvColor(color[0], color[1], color[2], 255);
+            Font_DrawAlignedText(x - node->unk_16, y, 1, func_88307BCC(i, j));
         }
     }
     func_80006F70(&D_800D0510, 0, 0, 640, 480);

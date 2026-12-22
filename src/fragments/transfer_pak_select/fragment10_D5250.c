@@ -21,7 +21,7 @@ void func_82800620(s32 arg0, s32 arg1, f32 arg2) {
         gDPSetPrimColor(D_800D0510++, 0xFF, 0xFF, 0x64, 0xFF, 0x64, (u32)(255.0f * arg2));
         gDPSetEnvColor(D_800D0510++, 0x0A, 0x40, 0x0A, 0);
     }
-    func_8004D19C(D_82802890[arg1][arg0][0], D_82802890[arg1][arg0][1], func_8004C990(0x36, 0), 0, 0);
+    Texture_Draw(D_82802890[arg1][arg0][0], D_82802890[arg1][arg0][1], ResourceManager_GetTexture(0x36, 0), 0, 0);
 }
 void func_82800864(f32 arg0, s16* arg1) {
     extern f32 D_82802830;
@@ -61,7 +61,7 @@ void func_82800984(s32 arg0, f32 arg1) {
     } else {
         mode = 2;
     }
-    func_8004D150(pairs[arg0][0], pairs[arg0][1], func_8004C990(54, mode), 0, (arg0 >= 2) ? 1 : 0, 0);
+    Texture_DrawFlipped(pairs[arg0][0], pairs[arg0][1], ResourceManager_GetTexture(54, mode), 0, (arg0 >= 2) ? 1 : 0, 0);
 }
 
 extern void func_82800864(f32, s16 *);
@@ -72,7 +72,7 @@ void func_82800AE0(u8 *arg0) {
     gDPPipeSync(D_800D0510++);
     gDPSetPrimColor(D_800D0510++, 0xFF, 0xFF, 0xFF, 0x64, 0x64, 0xFF);
     gDPSetEnvColor(D_800D0510++, 0x40, 0x0A, 0x0A, 0);
-    func_8004D19C(coords[0] - 4, coords[1] - 4, func_8004C990(0x36, 0), 0, 0);
+    Texture_Draw(coords[0] - 4, coords[1] - 4, ResourceManager_GetTexture(0x36, 0), 0, 0);
 }
 
 s32 func_82800B94(u8 *arg0) {
@@ -84,7 +84,7 @@ s32 func_82800BB4(u8 *arg0) {
 }
 
 /* mkdraft:func_82800BC8 begin */
-extern s32 func_8004CA10(s32);
+extern s32 Texture_GetWidth(s32);
 
 // Draws the selectable-entry panel: a bordered fill with the entry texture on
 // its left and two stacked label rows on its right. arg0 selects which row is
@@ -103,51 +103,51 @@ void func_82800BC8(s32 arg0, f32 arg1) {
     s32 cursor;
     s32 max_width;
 
-    texture = func_8004C990(0x33, 5);
-    label_a = func_8004C874(0x19, 9);
-    label_b = func_8004C874(0x19, 0xA);
-    label_c = func_8004C874(0x19, 0xB);
-    width_a = func_80049148(8, 1, label_a);
-    width_b = func_80049148(8, 1, label_b);
-    width_c = func_80049148(8, 1, label_c);
+    texture = ResourceManager_GetTexture(0x33, 5);
+    label_a = Text_GetString(0x19, 9);
+    label_b = Text_GetString(0x19, 0xA);
+    label_c = Text_GetString(0x19, 0xB);
+    width_a = Font_MeasureTextExtent(8, 1, label_a);
+    width_b = Font_MeasureTextExtent(8, 1, label_b);
+    width_c = Font_MeasureTextExtent(8, 1, label_c);
     // Retail issues these two measurement calls and discards the results.
-    func_80049148(4, 1, label_b);
-    func_80049148(4, 1, label_c);
+    Font_MeasureTextExtent(4, 1, label_b);
+    Font_MeasureTextExtent(4, 1, label_c);
     // The label block is as wide as its widest column.
     max_width = (width_c < width_b) ? width_b : width_c;
     // Panel interior width: entry texture plus the leading label column plus
     // the widest optional column.
-    total_width = func_8004CA10(texture) + width_a + max_width;
+    total_width = Texture_GetWidth(texture) + width_a + max_width;
     // Text cursor sits 19 px inside the panel's left edge; the panel fill below
     // receives that edge (cursor - 19), while later text calls use the cursor.
     cursor = (s32)((f32)((0x231 - total_width) / 2 - 0x280) * arg1 + 640.0f) + 0x13;
     Fragment11_DrawBorderedPanelFill(cursor - 0x13, 0x14E, total_width + 0x4F, 0x40, 1, D_82802834);
     gSPDisplayList(D_800D0510++, D_80094E38);
-    func_8004D19C(cursor, 0x160, texture, 0, 0);
+    Texture_Draw(cursor, 0x160, texture, 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
     // Advance past the entry texture plus 6 px of spacing. The compound
     // assignment keeps the accumulator as the left operand of the addu.
-    cursor += func_8004CA10(texture) + 6;
-    func_800498C4();
-    func_800496A4(8, 1);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495BC(cursor, 0x162, label_a);
+    cursor += Texture_GetWidth(texture) + 6;
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_Printf(cursor, 0x162, label_a);
     cursor = cursor + width_a + 0x1E;
     // The selected row is drawn white first; the other row is dimmed to 0xAA.
     if (arg0 != 0) {
-        func_800496A4(8, 1);
-        func_800495BC(cursor, 0x157, label_b);
-        func_8004972C(0xAA, 0xAA, 0xAA, 0xAA);
-        func_800496A4(4, 1);
-        func_800495BC(cursor, 0x171, label_c);
+        Font_SetActive(8, 1);
+        Font_Printf(cursor, 0x157, label_b);
+        Font_SetEnvColor(0xAA, 0xAA, 0xAA, 0xAA);
+        Font_SetActive(4, 1);
+        Font_Printf(cursor, 0x171, label_c);
     } else {
-        func_800496A4(8, 1);
-        func_800495BC(cursor, 0x16D, label_c);
-        func_8004972C(0xAA, 0xAA, 0xAA, 0xAA);
-        func_800496A4(4, 1);
-        func_800495BC(cursor, 0x157, label_b);
+        Font_SetActive(8, 1);
+        Font_Printf(cursor, 0x16D, label_c);
+        Font_SetEnvColor(0xAA, 0xAA, 0xAA, 0xAA);
+        Font_SetActive(4, 1);
+        Font_Printf(cursor, 0x157, label_b);
     }
-    func_800499EC();
+    Font_EndDraw();
 }
 /* mkdraft:func_82800BC8 end */
 
@@ -196,16 +196,16 @@ void func_82801144(void) {
     s32 result1;
     s32 result2;
 
-    result1 = func_8004C874(0x19, 0xE);
-    result2 = func_8004C874(0x19, 0x12);
+    result1 = Text_GetString(0x19, 0xE);
+    result2 = Text_GetString(0x19, 0x12);
     Fragment11_DrawBorderedPanelFill(0x63, 0xDC, 0x1BC, 0x92, 1, D_82802838);
-    func_800498C4();
-    func_800496A4(0x10, 1);
-    func_8004989C(0x20);
-    func_800495BC(0x70, 0xE7, result1);
-    func_800496A4(8, 1);
-    func_800495F8(0x20E, 0x14B, 2, result2);
-    func_800499EC();
+    Font_ResetDrawState();
+    Font_SetActive(0x10, 1);
+    Font_SetLineHeight(0x20);
+    Font_Printf(0x70, 0xE7, result1);
+    Font_SetActive(8, 1);
+    Font_PrintfAligned(0x20E, 0x14B, 2, result2);
+    Font_EndDraw();
 }
 
 s32 func_828011F8(s32 arg0) {
@@ -291,11 +291,11 @@ void func_82801278(u8 *arg0, s32 arg1)
       if (arg0[0x18 + i] == 6)
       {
         *((s32 *) ((arg0 + 0x54) + (i * 4))) = -2;
-        HAL_Strcpy((char *) name, (const char *) func_8004C874(0x17, 0x40));
+        HAL_Strcpy((char *) name, (const char *) Text_GetString(0x17, 0x40));
       }
       else
       {
-        func_8005D9E0(i, &entry);
+        GbSave_GetTrainerIdAndName(i, &entry);
         HAL_Strcpy((char *) name, entry.name);
         *((s32 *) ((arg0 + 0x54) + (i * 4))) = entry.id;
         // The shift is evaluated here, not in the call's argument list below:
@@ -331,7 +331,7 @@ void func_82801278(u8 *arg0, s32 arg1)
 
       case 5:
         *((s32 *) ((arg0 + 0x54) + (i * 4))) = -2;
-        HAL_Strcpy((char *) ((arg0 + 0x1C) + (i * 12)), (const char *) func_8004C874(0x17, 0x40));
+        HAL_Strcpy((char *) ((arg0 + 0x1C) + (i * 12)), (const char *) Text_GetString(0x17, 0x40));
         break;
 
     }
@@ -354,12 +354,12 @@ loop:
 
 /* mkdraft:func_82801510 begin */
 extern void _bzero(void *, s32);
-extern s32 func_80055948(s32);
+extern s32 Save_EnsureBankLoaded(s32);
 void func_82801278(u8 *arg0, s32 arg1);
 
-// Mode bits of the word at arg0+0x0: 0x20000 gates the func_80055948/func_80054210
+// Mode bits of the word at arg0+0x0: 0x20000 gates the Save_EnsureBankLoaded/Save_GetGbTowerSettings
 // setup, 0x20000000 gates the func_828014AC slot scan, and 0x200000 suppresses the
-// func_80057908 branch for the slot named by arg2. func_82800020 passes state+0xC
+// GbPak_EnablePullShutdown branch for the slot named by arg2. func_82800020 passes state+0xC
 // as arg0 and a word read from the sprite parameter block as arg3.
 //@{src/fragments/10/fragment10_D4C50.c}
 
@@ -368,7 +368,7 @@ void func_82801510(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 i;
 
     _bzero(arg0, 168);
-    func_8004C8C0(54);
+    ResourceManager_LoadTextureFile(54);
     arg0[0xD] = (u8)arg1;
     *(s32 *)(arg0 + 0x00) = arg3;
     *(s32 *)(arg0 + 0x14) = arg4;
@@ -391,8 +391,8 @@ void func_82801510(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         *(s32 *)(arg0 + 0x10) = arg2;
     }
     if (*(s32 *)arg0 & 0x20000) {
-        func_80055948(3);
-        func_80054210(arg0 + 0x4C);
+        Save_EnsureBankLoaded(3);
+        Save_GetGbTowerSettings(arg0 + 0x4C);
         *(s32 *)(arg0 + 0x84) = (arg0[0x4E] & 1) != 0;
     }
     if (*(s32 *)arg0 & 0x20000000) {
@@ -400,9 +400,9 @@ void func_82801510(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     for (i = 0; i < 4; i++) {
         if ((i == arg2) && !(*(s32 *)arg0 & 0x200000)) {
-            func_80057908(i);
+            GbPak_EnablePullShutdown(i);
         } else {
-            func_80057944(i);
+            GbPak_DisablePullShutdown(i);
         }
     }
     *(f32 *)(arg0 + 0x94) = (f32)*(s32 *)(arg0 + 0x10);
@@ -475,7 +475,7 @@ s32 func_82801774(u8 *arg0) {
         if (*(u16 *)(record + 8) & 0x200) {
             next = func_82801718(arg0, *(s32 *)(arg0 + 0x10), -1);
             if (next < *(s32 *)(arg0 + 0x10)) {
-                func_800226C0(1);
+                Audio_PlayCue(1);
                 *(s32 *)(arg0 + 0x10) = next;
                 return 1;
             }
@@ -483,7 +483,7 @@ s32 func_82801774(u8 *arg0) {
         if (*(u16 *)(record + 8) & 0x100) {
             next = func_82801718(arg0, *(s32 *)(arg0 + 0x10), 1);
             if (*(s32 *)(arg0 + 0x10) < next) {
-                func_800226C0(1);
+                Audio_PlayCue(1);
                 *(s32 *)(arg0 + 0x10) = next;
                 return 1;
             }
@@ -493,7 +493,7 @@ s32 func_82801774(u8 *arg0) {
     // addressing form: it puts the base in the first addu operand, where a pointer sum
     // puts the index there.
     if (*(u16 *)(record + 8) & 0x4000) {
-        func_800226C0(3);
+        Audio_PlayCue(3);
         *(s32 *)(arg0 + 0x10) = -1;
         arg0[0xC] = 3;
     } else if (*(u16 *)(record + 8) & 0x8000) {
@@ -501,25 +501,25 @@ s32 func_82801774(u8 *arg0) {
             // FAKE: the enclosing `else if` already tested this bit; the ROM repeats the
             // test (diff score 380 without the repetition).
             if (*(u16 *)(record + 8) & 0x8000) {
-                func_800226C0(2);
+                Audio_PlayCue(2);
                 arg0[0x90] = 0;
             }
         } else if ((*(u8 (*)[4])(arg0 + 0x18))[*(s32 *)(arg0 + 0x10)] == 0) {
-            func_800226C0(0xF);
+            Audio_PlayCue(0xF);
             index = *(s32 *)(arg0 + 0x10);
             arg0[0xC] = 3;
             if (index >= 0 && index < 4 && *(u8 *)(arg0 + 0x18 + index) == 0) {
-                func_80057908(index);
+                GbPak_EnablePullShutdown(index);
             }
         } else if (*(s32 *)(arg0 + 0x8C) != 0 && (*(s32 *)(arg0) & 0x20000000)) {
-            func_800226C0(0xF);
+            Audio_PlayCue(0xF);
             arg0[0xC] = 3;
         } else {
-            func_800226C0(5);
+            Audio_PlayCue(5);
         }
     } else if (func_82800B94(arg0) != 0 && (*(u16 *)(record + 8) & 1) && (*(s32 *)(arg0) & 0x20000)) {
         *(s32 *)(arg0 + 0x84) = !*(s32 *)(arg0 + 0x84);
-        func_800226C0(0x12);
+        Audio_PlayCue(0x12);
     }
     return 1;
 }
@@ -656,9 +656,9 @@ void func_82801D7C(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *color;
     s32 start;
 
-    text = func_8004C874(0x19, func_82800B94(arg0) != 0 ? 0 : 0xC);
-    width = func_80049148(0x10, 1, text) + 0x16;
-    lines = func_800472E0(text);
+    text = Text_GetString(0x19, func_82800B94(arg0) != 0 ? 0 : 0xC);
+    width = Font_MeasureTextExtent(0x10, 1, text) + 0x16;
+    lines = Text_CountLines(text);
     height = lines * 0x18 + 0x12;
     if (func_82800BB4(arg0) != 0) {
         ratio = 1.0f;
@@ -673,11 +673,11 @@ void func_82801D7C(u8 *arg0, s32 arg1, s32 arg2) {
     start = -width;
     Fragment11_DrawBorderedPanelFill((s16)((f32)(arg1 - width / 2 - start) * ratio + (f32)start), (s16)arg2, (s16)(f32)width, (s16)(f32)height, 1, D_82802A60 = color);
     if (ratio > 0.99f) {
-        func_800498C4();
-        func_800496A4(0x10, 1);
-        func_8004989C(0x14);
-        func_800495F8(arg1, (s16)arg2 + 7, 1, text);
-        func_800499EC();
+        Font_ResetDrawState();
+        Font_SetActive(0x10, 1);
+        Font_SetLineHeight(0x14);
+        Font_PrintfAligned(arg1, (s16)arg2 + 7, 1, text);
+        Font_EndDraw();
     }
     func_81607408();
 }
@@ -688,8 +688,8 @@ void func_82801D7C(u8 *arg0, s32 arg1, s32 arg2) {
 // (line count * 20) + 14 tall, at the position func_8280105C computes for the entry,
 // filled with D_8280284C[flag] where flag is the entry's byte at 0x18. The entry's
 // font string is drawn into it once the scale factor (entry + 4 over 12) passes 0.99.
-// func_8004C874 returns a pointer to that font string; this file's prototypes carry
-// these strings as s32 (see the func_800495BC declaration above), and the s32 text
+// Text_GetString returns a pointer to that font string; this file's prototypes carry
+// these strings as s32 (see the Font_Printf declaration above), and the s32 text
 // local follows them.
 //@src/47580.c
 
@@ -702,19 +702,19 @@ void func_82801F88(u8 *arg0, s32 arg1) {
     s16 position[2];
 
     if (((s32 *)(arg0 + 0x74))[arg1] >= 0) {
-        text = func_8004C874(0x19, ((s32 *)(arg0 + 0x74))[arg1]);
-        lines = func_800472E0(text);
+        text = Text_GetString(0x19, ((s32 *)(arg0 + 0x74))[arg1]);
+        lines = Text_CountLines(text);
         height = (lines * 20) + 14;
         ratio = D_8160BD08(*(f32 *)(arg0 + 4) / 12.0f);
         func_8280105C(arg0, position, arg1);
         Fragment11_DrawBorderedPanelFill(position[0], position[1], 122, height, 1,
             D_8280284C[*(u8 *)(arg0 + arg1 + 0x18) == 0]);
         if (ratio > 0.99f) {
-            func_800498C4();
-            func_800496A4(4, 1);
-            func_8004989C(20);
-            func_800495BC(position[0] + 7, position[1] + 7, text);
-            func_800499EC();
+            Font_ResetDrawState();
+            Font_SetActive(4, 1);
+            Font_SetLineHeight(20);
+            Font_Printf(position[0] + 7, position[1] + 7, text);
+            Font_EndDraw();
         }
         func_81607408();
     }
@@ -850,23 +850,23 @@ void func_82802224(u8 *arg0, void *arg1) {
             }
             if ((scale > 0.99f && kind[24] != 2) ||
                 ((arg0[12] == 3 || arg0[12] == 0) && i == *(s32 *)(arg0 + 16))) {
-                func_800498C4();
-                func_800496A4(8, 1);
+                Font_ResetDrawState();
+                Font_SetActive(8, 1);
                 if (arg0[144] & (1 << i)) {
                     scale = func_818014A8();
                     value = 128.0f * scale + 127.0f;
-                    func_8004972C(value, value, 127, 255);
+                    Font_SetEnvColor(value, value, 127, 255);
                 }
-                func_800495F8(rect[2] / 2 + rect[0], rect[1] + 7, 1, (s32)(arg0 + 28 + i * 12));
-                func_800496A4(4, 0);
+                Font_PrintfAligned(rect[2] / 2 + rect[0], rect[1] + 7, 1, (s32)(arg0 + 28 + i * 12));
+                Font_SetActive(4, 0);
                 if (((s32 *)(arg0 + 84))[i] >= 0) {
-                    value = func_8004C874(13, 9);
-                    func_800495F8(rect[2] / 2 + rect[0], rect[1] + 31, 1, D_82802918, value, ((s32 *)(arg0 + 84))[i]);
+                    value = Text_GetString(13, 9);
+                    Font_PrintfAligned(rect[2] / 2 + rect[0], rect[1] + 31, 1, D_82802918, value, ((s32 *)(arg0 + 84))[i]);
                 } else if (((s32 *)(arg0 + 84))[i] == -2) {
-                    value = func_8004C874(13, 9);
-                    func_800495F8(rect[2] / 2 + rect[0], rect[1] + 31, 1, "%s %s", value, func_8004C874(23, 65));
+                    value = Text_GetString(13, 9);
+                    Font_PrintfAligned(rect[2] / 2 + rect[0], rect[1] + 31, 1, "%s %s", value, Text_GetString(23, 65));
                 }
-                func_800499EC();
+                Font_EndDraw();
             }
             if (!func_82800BB4(arg0) || kind[24] != 2) {
                 func_82801F88(arg0, i);
@@ -891,8 +891,8 @@ s32 func_8280276C(u8 *arg0) {
     return *(s32 *)(arg0 + 0x10);
 }
 
-extern void func_80051D64(s32, s32);
-extern void func_80054E48(s32);
+extern void Save_CommitTypedRecord(s32, s32);
+extern void Save_FlushBank(s32);
 void func_828027C0(u8 *arg0) {
     if ((*(s32 *)arg0 << 14) >= 0) {
         return;
@@ -902,7 +902,7 @@ void func_828027C0(u8 *arg0) {
     } else {
         arg0[0x4E] &= 0xFFFE;
     }
-    func_80054248(arg0 + 0x4C);
-    func_80051D64(0x14, 0);
-    func_80054E48(3);
+    Save_SetGbTowerSettings(arg0 + 0x4C);
+    Save_CommitTypedRecord(0x14, 0);
+    Save_FlushBank(3);
 }

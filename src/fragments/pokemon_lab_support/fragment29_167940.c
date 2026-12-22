@@ -36,7 +36,7 @@ s16 func_8800191C(void *arg0) {
                 at_bound = 0;
             }
             if (at_bound == 0) {
-                func_800226C0(*(s32 *)((u8 *)arg0 + 40));
+                Audio_PlayCue(*(s32 *)((u8 *)arg0 + 40));
             }
         } else {
             if (*(u16 *)((u8 *)arg0 + 12) == *(s16 *)((u8 *)arg0 + 8) + 1) {
@@ -45,7 +45,7 @@ s16 func_8800191C(void *arg0) {
                 at_bound = 0;
             }
             if (at_bound == 0) {
-                func_800226C0(*(s32 *)((u8 *)arg0 + 40));
+                Audio_PlayCue(*(s32 *)((u8 *)arg0 + 40));
             }
         }
     } else {
@@ -82,7 +82,7 @@ s16 func_8800191C(void *arg0) {
                             at_bound = 0;
                         }
                         if (at_bound == 0) {
-                            func_800226C0(*(s32 *)((u8 *)arg0 + 40));
+                            Audio_PlayCue(*(s32 *)((u8 *)arg0 + 40));
                         }
                     }
                 }

@@ -107,5 +107,5 @@ void func_88600170(s32 x, s32 y, s8 type) {
         texture_index = 3;
         break;
     }
-    func_8004D19C(x, y, func_8004C990(332, texture_index), 0, 0);
+    Texture_Draw(x, y, ResourceManager_GetTexture(332, texture_index), 0, 0);
 }

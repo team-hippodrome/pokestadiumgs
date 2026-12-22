@@ -15,7 +15,9 @@ extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
 extern void *func_8006C58C(void);
 extern void *func_8006C644(void);
 extern u8 fragment27_ROM_START[];
-void func_800661F0(void) {
+/* Game state 6: Earl's Pokemon Academy, with its shared library (fragment 43)
+ * and the academy fragment. */
+void Game_State06_Academy(void) {
     u32 state;
     u32 mode;
     SceneContext661F0 *context;
@@ -32,8 +34,8 @@ void func_800661F0(void) {
     main_pool_push_state(0x706D7063);
     context = BattleScene_ResetParticipantModelFlags(0);
     func_8006A1FC((s32)work);
-    func_8006A3B8(1024);
-    func_8006ACCC(1);
+    BattleSetup_SetModeCode(1024);
+    BattleSetup_SetBattleCount(1);
     do {
         main_pool_push_state(0x706D6C70);
         switch (state) {
@@ -48,15 +50,15 @@ void func_800661F0(void) {
             case 1:
                 state = 2;
                 mode = 1;
-                func_8006A444(12);
-                func_8006A400(context->unk_30->unk_00 + 25);
-                fragment_b = func_8006A3E0() & 0xFFFF;
-                fragment_a = func_8006A424();
-                func_8006AB8C((u16)fragment_b, fragment_a, func_8006A388());
-                func_8006AC4C(context->unk_30->unk_01);
+                BattleSetup_SetRules(12);
+                BattleSetup_SetRoom(context->unk_30->unk_00 + 25);
+                fragment_b = BattleSetup_GetModeCode() & 0xFFFF;
+                fragment_a = BattleSetup_GetRoom();
+                BattleSetup_SetTrainerSet((u16)fragment_b, fragment_a, BattleSetup_IsRound2());
+                BattleSetup_SetBattleIndex(context->unk_30->unk_01);
                 func_8006ABD8(&config);
                 func_8006AC28(0);
-                func_8006AE90(27);
+                BattleSetup_SetStage(27);
                 break;
             case 2:
                 state = 6;
@@ -74,11 +76,11 @@ void func_800661F0(void) {
                 Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 16,
                                      fragment20_ROM_START, fragment20_ROM_END, 1, (u32)context->unk_2C);
                 state = 3;
-                func_8006B0B8();
+                BattleSetup_ApplyPrepTeams();
             }
             break;
         case 3: {
-            void *selected = func_8006BAC4();
+            void *selected = BattleSetup_BuildOrderSelectArgs();
             if (selected != NULL) {
                 fragment_a = (((u32)D_84200000 & 0x0FF00000) >> 20) - 16;
                 fragment_b = (((u32)D_81600000 & 0x0FF00000) >> 20) - 16;
@@ -98,13 +100,13 @@ void func_800661F0(void) {
         case 4:
             fragment_a = (((u32)D_81100000 & 0x0FF00000) >> 20) - 16;
             fragment_b = (((u32)D_84100000 & 0x0FF00000) >> 20) - 16;
-            func_80026938((u16)func_8006AEB4());
+            Audio_SelectStageAudioConfig((u16)BattleSetup_GetStage());
             state = 5;
             Audio_SetModeBlocking(8, 18, 0);
             func_800355E4(90);
             Fragment_Load(fragment_a, fragment27_ROM_START, fragment27_ROM_END);
-            value = func_8006AEB4();
-            Fragment_LoadAndCall(fragment_b, fragment79_ROM_START, fragment79_ROM_END, value, (u32)func_8006C664());
+            value = BattleSetup_GetStage();
+            Fragment_LoadAndCall(fragment_b, fragment79_ROM_START, fragment79_ROM_END, value, (u32)BattleSetup_BuildBattleArgs());
             break;
         case 5:
             Audio_SetModeBlocking(10, 0, 0);

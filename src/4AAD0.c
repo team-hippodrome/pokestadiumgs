@@ -2,6 +2,9 @@
 #include "4AAD0.h"
 
 
+/*
+ * Empty function. Called by Game_ReadInputs (//@src/65820.c).
+ */
 void func_80049ED0(void) {
 }
 

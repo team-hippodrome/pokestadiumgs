@@ -35,7 +35,7 @@ typedef struct F17TransitionRecord {
 } F17TransitionRecord;
 extern s16 sCursorPosX, sCursorPosY;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_800503A4(s32);
+extern void UiTree_Draw(s32);
 /* mkdraft:AreaSelect_InitFadeState begin */
 extern s32 StageContext_GetFadeMode(void);
 
@@ -44,7 +44,7 @@ void AreaSelect_InitFadeState(void) {
     s16 *alpha = &sBackdropFadeState.alpha;
     s16 *timer = &sBackdropFadeState.timer;
     _bzero((u8 *)&sBackdropFadeStateAlias, sizeof(sBackdropFadeState));
-    sBackdropFadeStateAlias = func_8004D690(7);
+    sBackdropFadeStateAlias = ResourceManager_LoadImage(7);
     sBackdropRedrawCountdown = -1;
     if (StageContext_GetFadeMode() == 0) {
         *alpha = 255;
@@ -74,7 +74,7 @@ s32 AreaSelect_StepBackdropFade(void) {
 }
 
 /* While cross-fade alpha > 0, draws the darker previous backdrop (image 6) over the scene with env color #FFFFFF and alpha. */
-void AreaSelect_DrawBackdropFadeOverlay(void) { s16 *count_ptr = &sBackdropFadeAlpha; if (*count_ptr > 0) { gSPDisplayList(D_800D0510++, sFadeOverlayGfx); gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, *count_ptr); func_80046634(((s32 *)sSceneContext)[1]); } }
+void AreaSelect_DrawBackdropFadeOverlay(void) { s16 *count_ptr = &sBackdropFadeAlpha; if (*count_ptr > 0) { gSPDisplayList(D_800D0510++, sFadeOverlayGfx); gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, *count_ptr); Gfx_DrawTiledBackground(((s32 *)sSceneContext)[1]); } }
 
 /* mkdraft:AreaSelect_DrawBackdrop begin */
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
@@ -92,7 +92,7 @@ void AreaSelect_DrawBackdrop(void) {
     // A count and 100 four-halfword rectangles give each buffer a 0x322-byte stride.
     var_s4 = ((u8 (*)[802])base)[(((s16 *)base)[5])] + 0xC;
     if (((s16 *)base)[4] != 0) {
-        func_800468A0(*(s32 *)base);
+        Gfx_DrawScreenBackground(*(s32 *)base);
     } else {
         var_s2 = 0;
         var_s0 = var_s4;
@@ -120,7 +120,7 @@ s32 AreaSelect_CalcTextureStripHeight(s32 arg0) {
 }
 
 extern Gfx *Gfx_AllocDisplayList(s32);
-extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 /* Allocates strip_count * 4 white vertices, binds sStrippedQuadGfx, and renders a textured quad in horizontal TMEM strips using gSPVertex and gSP2Triangles. */
 void AreaSelect_DrawStrippedTextureQuad(s32 x, s32 y, s32 width, s32 remaining_height, u8 *image,
                    s32 format, s32 size, s32 rows_per_strip, s32 strip_count, s32 swapped) {
@@ -160,7 +160,7 @@ void AreaSelect_DrawStrippedTextureQuad(s32 x, s32 y, s32 width, s32 remaining_h
                                     (s16)offset, 255, 255, 255, 255);
             Gfx_SetVertexAttributes(vertices + 3, (s16)right_x, (s16)y, 0, (s16)(width << 5), 0,
                                     255, 255, 255, 255);
-            func_800459AC((s32)strip_image, format, size, width, strip_height, swapped,
+            Gfx_LoadTextureBlock((s32)strip_image, format, size, width, strip_height, swapped,
                           0, 2, 2, 0, 0, 0, 0);
             gSPVertex(D_800D0510++, vertices, 4, 0);
             gSP2Triangles(D_800D0510++, 0, 1, 2, 0, 0, 2, 3, 0);
@@ -217,14 +217,14 @@ s32 AreaSelect_SlowkingPartDrawCb(s32 mode, S1_GraphNode *node)
       if (asset < 0)
     {
       record = &sSlowkingPartRecords[index];
-      record->texture = (AreaSelectTextureHeader *) func_8004C990(0, 0);
+      record->texture = (AreaSelectTextureHeader *) ResourceManager_GetTexture(0, 0);
       record->tile_height = 5;
       record->tile_count = 1;
     }
     else
     {
       record = &sSlowkingPartRecords[index];
-      record->texture = (AreaSelectTextureHeader *) func_8004C990(1, asset);
+      record->texture = (AreaSelectTextureHeader *) ResourceManager_GetTexture(1, asset);
       record->tile_height = AreaSelect_CalcTextureStripHeight(record->texture->width);
       record->tile_count = AreaSelect_DivCeil(record->texture->height, record->tile_height);
     }
@@ -257,7 +257,7 @@ s32 AreaSelect_SlowkingPartDrawCb(s32 mode, S1_GraphNode *node)
 
     }
 
-      AreaSelect_DrawStrippedTextureQuad(((s16 *) (((s32) sSlowkingPartOffsets) + offset))[0], y, texture->width, texture->height, func_8004CA60((u8 *) texture), texture->format, texture->size, record->tile_height, record->tile_count, 1);
+      AreaSelect_DrawStrippedTextureQuad(((s16 *) (((s32) sSlowkingPartOffsets) + offset))[0], y, texture->width, texture->height, Texture_GetData((u8 *) texture), texture->format, texture->size, record->tile_height, record->tile_count, 1);
       func_8003CD84();
       break;
 
@@ -312,14 +312,14 @@ s32 AreaSelect_MarillPartDrawCb(s32 mode, S1_GraphNode *node) {
     switch (mode) {
     case 0:
         record = &sMarillPartRecords[index];
-        record->texture = (AreaSelectTextureHeader *)func_8004C990(1, asset);
+        record->texture = (AreaSelectTextureHeader *)ResourceManager_GetTexture(1, asset);
         record->tile_height = AreaSelect_CalcTextureStripHeight(record->texture->width);
         record->tile_count = AreaSelect_DivCeil(record->texture->height, record->tile_height);
         break;
     case 5:
         record = &sMarillPartRecords[index];
         texture = record->texture;
-        pixels = func_8004CA60((u8 *)texture);
+        pixels = Texture_GetData((u8 *)texture);
         AreaSelect_DrawStrippedTextureQuad(((s16 *)((s32)sMarillPartOffsets + offset))[0],
                      ((s16 *)((s32)sMarillPartOffsets + offset))[1],
                      texture->width, texture->height, pixels, texture->format,
@@ -378,14 +378,14 @@ s32 AreaSelect_SentretPartDrawCb(s32 mode, S1_GraphNode *node) {
     switch (mode) {
     case 0:
         record = &sSentretPartRecords[index];
-        record->texture = (AreaSelectTextureHeader *)func_8004C990(1, asset);
+        record->texture = (AreaSelectTextureHeader *)ResourceManager_GetTexture(1, asset);
         record->tile_height = AreaSelect_CalcTextureStripHeight(record->texture->width);
         record->tile_count = AreaSelect_DivCeil(record->texture->height, record->tile_height);
         break;
     case 5:
         record = &sSentretPartRecords[index];
         texture = record->texture;
-        pixels = func_8004CA60((u8 *)texture);
+        pixels = Texture_GetData((u8 *)texture);
         AreaSelect_DrawStrippedTextureQuad(((s16 *)((s32)sSentretPartOffsets + offset))[0],
                      ((s16 *)((s32)sSentretPartOffsets + offset))[1],
                      texture->width, texture->height, pixels, texture->format,
@@ -422,31 +422,31 @@ void AreaSelect_InitMascotSpriteGroups(s32 arg0) {
     MainPool_FinalizeAllocation(pool);
     for (index = 0; index < 5; index++) {
         record = &sSlowkingPartRecords[index];
-        func_8003F018((s32)record->model);
-        func_80037E3C(record->model, AreaSelect_SlowkingPartGeoCb, (void *)index);
-        func_8003F114(record->model, 0, -1, record->layout);
+        ModelRenderer_AttachDisplayObject((s32)record->model);
+        GeoNode_SetCallback(record->model, AreaSelect_SlowkingPartGeoCb, (void *)index);
+        Model_InitDisplayObject(record->model, 0, -1, record->layout);
     }
     for (index = 0; index < 4; index++) {
         record = &sMarillPartRecords[index];
-        func_8003F018((s32)record->model);
-        func_80037E3C(record->model, AreaSelect_MarillPartGeoCb, (void *)index);
-        func_8003F114(record->model, 0, -1, record->layout);
+        ModelRenderer_AttachDisplayObject((s32)record->model);
+        GeoNode_SetCallback(record->model, AreaSelect_MarillPartGeoCb, (void *)index);
+        Model_InitDisplayObject(record->model, 0, -1, record->layout);
     }
     for (index = 0; index < 4; index++) {
         record = &sSentretPartRecords[index];
-        func_8003F018((s32)record->model);
-        func_80037E3C(record->model, AreaSelect_SentretPartGeoCb, (void *)index);
-        func_8003F114(record->model, 0, -1, record->layout);
+        ModelRenderer_AttachDisplayObject((s32)record->model);
+        GeoNode_SetCallback(record->model, AreaSelect_SentretPartGeoCb, (void *)index);
+        Model_InitDisplayObject(record->model, 0, -1, record->layout);
     }
 }
 
-extern void func_8005487C(u8 *);
-extern s32 func_800562B8(s32);
+extern void Save_GetOptions(u8 *);
+extern s32 Save_IsRivalBeaten(s32);
 extern void AreaSelect_InitFadeState(void);
-extern s32 func_8005049C(s32, s32);
-extern void func_8004E308(s32, s32 (*)(s32, void *), s32);
-extern void func_8005053C(s32, u8 *);
-extern void func_80050578(s32, void *);
+extern s32 UiTree_FindNode(s32, s32);
+extern void UiNode_SetCallback(s32, s32 (*)(s32, void *), s32);
+extern void UiImageNode_SetAnimationCursor(s32, u8 *);
+extern void UiImageNode_PlayAnimation(s32, void *);
 extern s32 AreaSelect_OptionTextColorCb(s32, void *);
 extern s32 AreaSelect_MessageWindowSlideCb(s32, void *);
 
@@ -475,10 +475,10 @@ void AreaSelect_InitScene(void *arg0, s32 arg1) {
 
     temp_s0 = (*(void **)((u8 *)(arg0) + 0x20));
     sSceneContext = arg0;
-    func_8005487C(sOptionsSaveData);
+    Save_GetOptions(sOptionsSaveData);
     AreaSelect_InitSceneState(arg1, 0, 0);
     sBattleNowMenuState = 0;
-    sRound2Unlocked = func_800562B8(0);
+    sRound2Unlocked = Save_IsRivalBeaten(0);
     if ((*(u16 *)((u8 *)(sOptionsSaveData) + 2)) & 1) {
         (*(s16 *)((u8 *)(temp_s0) + 0)) = 1;
     } else {
@@ -492,7 +492,7 @@ void AreaSelect_InitScene(void *arg0, s32 arg1) {
     var_s2_2 = (u8 *)&sGatePanelStates, var_s2 = sGatePanelStatesEnd;
     do {
         temp_s0_2 = var_s2_2;
-        (*(s32 *)((u8 *)(temp_s0_2) + 4)) = func_800071A4(0, 2, 0x20, 0x20, 1);
+        (*(s32 *)((u8 *)(temp_s0_2) + 4)) = GfxImage_Allocate(0, 2, 0x20, 0x20, 1);
         (*(f32 *)((u8 *)(temp_s0_2) + 0xC)) = 0.0f;
         (*(f32 *)((u8 *)(temp_s0_2) + 8)) = 0.0f;
         (*(f32 *)((u8 *)(temp_s0_2) + 0x14)) = 0.0f;
@@ -500,65 +500,65 @@ void AreaSelect_InitScene(void *arg0, s32 arg1) {
         var_s2_2 += 0x18;
     } while ((u32) var_s2_2 < (u32) var_s2);
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
-    sAreaSelectMainUiTree = func_8004EB58(temp_v0, (sSceneContext->unk_10));
-    sMessageWindowUiTree = func_8004EB58(temp_v0, (sSceneContext->unk_14));
-    sSubMenuUiTree = func_8004EB58(temp_v0, (sSceneContext->unk_18));
+    sAreaSelectMainUiTree = UiScript_Build(temp_v0, (sSceneContext->unk_10));
+    sMessageWindowUiTree = UiScript_Build(temp_v0, (sSceneContext->unk_14));
+    sSubMenuUiTree = UiScript_Build(temp_v0, (sSceneContext->unk_18));
     MainPool_FinalizeAllocation((struct S1_MemoryBlock *) temp_v0);
     for (var_s1 = 0; var_s1 < 3; var_s1++) {
-        func_8004E308(func_8005049C(sAreaSelectMainUiTree, var_s1 + 0x47544530), AreaSelect_GateNodeCb, var_s1);
+        UiNode_SetCallback(UiTree_FindNode(sAreaSelectMainUiTree, var_s1 + 0x47544530), AreaSelect_GateNodeCb, var_s1);
     }
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x6572616E), AreaSelect_TitleTextNodeCb, 0);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x635F725F), AreaSelect_RoundToggleIconNodeCb, 0);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x73745F6D), AreaSelect_RoundToggleTextNodeCb, 0);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x66757369), AreaSelect_OptionPanelColorCb, 3);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x6F70746E), AreaSelect_OptionPanelColorCb, 4);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x636F6D69), AreaSelect_OptionPanelColorCb, 5);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x66755F6D), AreaSelect_OptionTextColorCb, 3);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x6F705F6D), AreaSelect_OptionTextColorCb, 4);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x636F5F6D), AreaSelect_OptionTextColorCb, 5);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x63617274), (s32 (*)(s32, void *)) AreaSelect_MobileIconNodeCb, 0);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x6D6F5F6C), (s32 (*)(s32, void *)) AreaSelect_MobileFlashNodeCb, 0);
-    func_8004E308(sMessageWindowUiTree, AreaSelect_MessageWindowSlideCb, 0);
-    func_8004E308(func_8005049C(sMessageWindowUiTree, 0x4D57494E), AreaSelect_MessageWindowPanelCb, 0);
-    func_8004E308(func_8005049C(sMessageWindowUiTree, 0x4D534731), AreaSelect_MessageTextCb, 0);
+    UiNode_SetCallback(UiTree_FindNode(sAreaSelectMainUiTree, 0x6572616E), AreaSelect_TitleTextNodeCb, 0);
+    UiNode_SetCallback(UiTree_FindNode(sAreaSelectMainUiTree, 0x635F725F), AreaSelect_RoundToggleIconNodeCb, 0);
+    UiNode_SetCallback(UiTree_FindNode(sAreaSelectMainUiTree, 0x73745F6D), AreaSelect_RoundToggleTextNodeCb, 0);
+    UiNode_SetCallback(UiTree_FindNode(sAreaSelectMainUiTree, 0x66757369), AreaSelect_OptionPanelColorCb, 3);
+    UiNode_SetCallback(UiTree_FindNode(sAreaSelectMainUiTree, 0x6F70746E), AreaSelect_OptionPanelColorCb, 4);
+    UiNode_SetCallback(UiTree_FindNode(sAreaSelectMainUiTree, 0x636F6D69), AreaSelect_OptionPanelColorCb, 5);
+    UiNode_SetCallback(UiTree_FindNode(sAreaSelectMainUiTree, 0x66755F6D), AreaSelect_OptionTextColorCb, 3);
+    UiNode_SetCallback(UiTree_FindNode(sAreaSelectMainUiTree, 0x6F705F6D), AreaSelect_OptionTextColorCb, 4);
+    UiNode_SetCallback(UiTree_FindNode(sAreaSelectMainUiTree, 0x636F5F6D), AreaSelect_OptionTextColorCb, 5);
+    UiNode_SetCallback(UiTree_FindNode(sAreaSelectMainUiTree, 0x63617274), (s32 (*)(s32, void *)) AreaSelect_MobileIconNodeCb, 0);
+    UiNode_SetCallback(UiTree_FindNode(sAreaSelectMainUiTree, 0x6D6F5F6C), (s32 (*)(s32, void *)) AreaSelect_MobileFlashNodeCb, 0);
+    UiNode_SetCallback(sMessageWindowUiTree, AreaSelect_MessageWindowSlideCb, 0);
+    UiNode_SetCallback(UiTree_FindNode(sMessageWindowUiTree, 0x4D57494E), AreaSelect_MessageWindowPanelCb, 0);
+    UiNode_SetCallback(UiTree_FindNode(sMessageWindowUiTree, 0x4D534731), AreaSelect_MessageTextCb, 0);
     for (var_s1 = 0; var_s1 != 2; var_s1++) {
-        func_8004E308(func_8005049C(sSubMenuUiTree, var_s1 + 0x736C6630), AreaSelect_SubmenuPageNodeCb, var_s1);
+        UiNode_SetCallback(UiTree_FindNode(sSubMenuUiTree, var_s1 + 0x736C6630), AreaSelect_SubmenuPageNodeCb, var_s1);
     }
-    func_8004E308(func_8005049C(sSubMenuUiTree, 0x31703170), AreaSelect_PlayerModeTextNodeCb, 0);
-    func_8004E308(func_8005049C(sSubMenuUiTree, 0x32703270), AreaSelect_PlayerModeTextNodeCb, 1);
-    func_8004E308(func_8005049C(sSubMenuUiTree, 0x796F7761), AreaSelect_DifficultyTextNodeCb, 0);
-    func_8004E308(func_8005049C(sSubMenuUiTree, 0x66757475), AreaSelect_DifficultyTextNodeCb, 1);
-    func_8004E308(func_8005049C(sSubMenuUiTree, 0x7475796F), AreaSelect_DifficultyTextNodeCb, 2);
-    node = func_8005049C(sSubMenuUiTree, 0x31705F6D);
-    func_8004E308(node, AreaSelect_PlayerModeIconNodeCb, 0);
-    func_8005053C(node, &sSubMenuIconCursor0);
-    func_80050578(node, &sSubMenuIconAnimDesc);
-    node = func_8005049C(sSubMenuUiTree, 0x3270306D);
-    func_8004E308(node, AreaSelect_PlayerModeIconNodeCb, 1);
-    func_8005053C(node, &sSubMenuIconCursor1);
-    func_80050578(node, &sSubMenuIconAnimDesc);
-    node = func_8005049C(sSubMenuUiTree, 0x3270316D);
-    func_8004E308(node, AreaSelect_PlayerModeIconNodeCb, 1);
-    func_8005053C(node, &sSubMenuIconCursor2);
-    func_80050578(node, &sSubMenuIconAnimDesc);
-    node = func_8005049C(sSubMenuUiTree, 0x6D615F30);
-    func_8004E308(node, AreaSelect_DifficultyIconNodeCb, 0);
-    func_8005053C(node, &sSubMenuIconCursor3);
-    func_80050578(node, &sSubMenuIconAnimDesc);
-    node = func_8005049C(sSubMenuUiTree, 0x6D615F31);
-    func_8004E308(node, AreaSelect_DifficultyIconNodeCb, 1);
-    func_8005053C(node, &sSubMenuIconCursor4);
-    func_80050578(node, &sSubMenuIconAnimDesc);
-    node = func_8005049C(sSubMenuUiTree, 0x6D615F32);
-    func_8004E308(node, AreaSelect_DifficultyIconNodeCb, 2);
-    func_8005053C(node, sSubMenuIconCursor5);
+    UiNode_SetCallback(UiTree_FindNode(sSubMenuUiTree, 0x31703170), AreaSelect_PlayerModeTextNodeCb, 0);
+    UiNode_SetCallback(UiTree_FindNode(sSubMenuUiTree, 0x32703270), AreaSelect_PlayerModeTextNodeCb, 1);
+    UiNode_SetCallback(UiTree_FindNode(sSubMenuUiTree, 0x796F7761), AreaSelect_DifficultyTextNodeCb, 0);
+    UiNode_SetCallback(UiTree_FindNode(sSubMenuUiTree, 0x66757475), AreaSelect_DifficultyTextNodeCb, 1);
+    UiNode_SetCallback(UiTree_FindNode(sSubMenuUiTree, 0x7475796F), AreaSelect_DifficultyTextNodeCb, 2);
+    node = UiTree_FindNode(sSubMenuUiTree, 0x31705F6D);
+    UiNode_SetCallback(node, AreaSelect_PlayerModeIconNodeCb, 0);
+    UiImageNode_SetAnimationCursor(node, &sSubMenuIconCursor0);
+    UiImageNode_PlayAnimation(node, &sSubMenuIconAnimDesc);
+    node = UiTree_FindNode(sSubMenuUiTree, 0x3270306D);
+    UiNode_SetCallback(node, AreaSelect_PlayerModeIconNodeCb, 1);
+    UiImageNode_SetAnimationCursor(node, &sSubMenuIconCursor1);
+    UiImageNode_PlayAnimation(node, &sSubMenuIconAnimDesc);
+    node = UiTree_FindNode(sSubMenuUiTree, 0x3270316D);
+    UiNode_SetCallback(node, AreaSelect_PlayerModeIconNodeCb, 1);
+    UiImageNode_SetAnimationCursor(node, &sSubMenuIconCursor2);
+    UiImageNode_PlayAnimation(node, &sSubMenuIconAnimDesc);
+    node = UiTree_FindNode(sSubMenuUiTree, 0x6D615F30);
+    UiNode_SetCallback(node, AreaSelect_DifficultyIconNodeCb, 0);
+    UiImageNode_SetAnimationCursor(node, &sSubMenuIconCursor3);
+    UiImageNode_PlayAnimation(node, &sSubMenuIconAnimDesc);
+    node = UiTree_FindNode(sSubMenuUiTree, 0x6D615F31);
+    UiNode_SetCallback(node, AreaSelect_DifficultyIconNodeCb, 1);
+    UiImageNode_SetAnimationCursor(node, &sSubMenuIconCursor4);
+    UiImageNode_PlayAnimation(node, &sSubMenuIconAnimDesc);
+    node = UiTree_FindNode(sSubMenuUiTree, 0x6D615F32);
+    UiNode_SetCallback(node, AreaSelect_DifficultyIconNodeCb, 2);
+    UiImageNode_SetAnimationCursor(node, sSubMenuIconCursor5);
     // Layout is load-bearing for IDO 7.1 here: the head statements below stay on
     // one source line, and the `do { ... } while (0)` keeps the row-pointer setup
     // as one statement; splitting either changes the register allocation.
     // The byte offset is added with `+=` on a pointer copy because
     // `temp_v1 + off` emits `addu idx,base`, while the increment emits
     // `addu base,idx`.
-    func_80050578(node, &sSubMenuIconAnimDesc); var_s2_2 = sOptionsSaveData + 0x18; do { (*(s16 *)((u8 *)(var_s2_2) + 0xC)) = 0; var_s1 = 0; loop_11: if (var_s2_2 == (u8 *)&sBackdropFadeStateAlias) {
+    UiImageNode_PlayAnimation(node, &sSubMenuIconAnimDesc); var_s2_2 = sOptionsSaveData + 0x18; do { (*(s16 *)((u8 *)(var_s2_2) + 0xC)) = 0; var_s1 = 0; loop_11: if (var_s2_2 == (u8 *)&sBackdropFadeStateAlias) {
             tag = 0x57503030;
         } else {
             tag = 0x43483030;
@@ -566,7 +566,7 @@ void AreaSelect_InitScene(void *arg0, s32 arg1) {
         sprintf(sp5C, "%02d", var_s1);
         digits = (sp5C[0] << 8) | sp5C[1];
         tag = (tag & 0xFFFF0000) | (digits & 0xFFFF);
-        node = func_8005049C(sAreaSelectMainUiTree, tag);
+        node = UiTree_FindNode(sAreaSelectMainUiTree, tag);
         var_s1 += 1;
         if (node != 0) {
             do { temp_v1 = var_s2_2 + 0xC; } while (0);
@@ -584,83 +584,83 @@ void AreaSelect_InitScene(void *arg0, s32 arg1) {
         }
         var_s2_2 += 0x322;
     } while (var_s2_2 != sBackdropClipBuffersEnd);
-    func_8004C8C0(1);
-    func_8004C8C0(0);
-    func_8004C8C0(8);
-    func_8004C8C0(9);
-    func_8004C8C0(2);
-    func_8004C8C0(3);
-    func_8004C8C0(0xC5);
-    func_8004C8C0(0xC6);
-    func_8004C8C0(0x93);
+    ResourceManager_LoadTextureFile(1);
+    ResourceManager_LoadTextureFile(0);
+    ResourceManager_LoadTextureFile(8);
+    ResourceManager_LoadTextureFile(9);
+    ResourceManager_LoadTextureFile(2);
+    ResourceManager_LoadTextureFile(3);
+    ResourceManager_LoadTextureFile(0xC5);
+    ResourceManager_LoadTextureFile(0xC6);
+    ResourceManager_LoadTextureFile(0x93);
     ModelRenderer_InitDisplayRoots();
     AreaSelect_InitMascotSpriteGroups(arg1);
     AreaSelect_InitCursor(arg1, 0);
-    node = func_8005049C(sAreaSelectMainUiTree, 0x6B6E5F74);
+    node = UiTree_FindNode(sAreaSelectMainUiTree, 0x6B6E5F74);
     if (node != 0) {
         AreaSelect_GetAreaCursorPosition(0, sp80);
         sp80[0] = (*(s16 *)((u8 *)(node) + 8)) - sp80[0];
         sp80[1] = (*(s16 *)((u8 *)(node) + 0xA)) - sp80[1];
         AreaSelect_SetAreaCursorOffset(0, sp80);
     }
-    node = func_8005049C(sAreaSelectMainUiTree, 0x6B6E5F77);
+    node = UiTree_FindNode(sAreaSelectMainUiTree, 0x6B6E5F77);
     if (node != 0) {
         AreaSelect_GetAreaCursorPosition(1, sp80);
         sp80[0] = (*(s16 *)((u8 *)(node) + 8)) - sp80[0];
         sp80[1] = (*(s16 *)((u8 *)(node) + 0xA)) - sp80[1];
         AreaSelect_SetAreaCursorOffset(1, sp80);
     }
-    node = func_8005049C(sAreaSelectMainUiTree, 0x6B6E5F65);
+    node = UiTree_FindNode(sAreaSelectMainUiTree, 0x6B6E5F65);
     if (node != 0) {
         AreaSelect_GetAreaCursorPosition(2, sp80);
         sp80[0] = (*(s16 *)((u8 *)(node) + 8)) - sp80[0];
         sp80[1] = (*(s16 *)((u8 *)(node) + 0xA)) - sp80[1];
         AreaSelect_SetAreaCursorOffset(2, sp80);
     }
-    node = func_8005049C(sAreaSelectMainUiTree, 0x6D745F66);
+    node = UiTree_FindNode(sAreaSelectMainUiTree, 0x6D745F66);
     if (node != 0) {
         sp80[0] = (*(s16 *)((u8 *)(node) + 8));
         sp80[1] = (*(s16 *)((u8 *)(node) + 0xA));
         AreaSelect_SetAreaCursorPosition(3, sp80);
-        node = func_8005049C(sAreaSelectMainUiTree, 0x6B6E5F66);
+        node = UiTree_FindNode(sAreaSelectMainUiTree, 0x6B6E5F66);
         if (node != 0) {
             sp80[0] = (*(s16 *)((u8 *)(node) + 8)) - sp80[0];
             sp80[1] = (*(s16 *)((u8 *)(node) + 0xA)) - sp80[1];
             AreaSelect_SetAreaCursorOffset(3, sp80);
         }
     }
-    node = func_8005049C(sAreaSelectMainUiTree, 0x6D745F6F);
+    node = UiTree_FindNode(sAreaSelectMainUiTree, 0x6D745F6F);
     if (node != 0) {
         sp80[0] = (*(s16 *)((u8 *)(node) + 8));
         sp80[1] = (*(s16 *)((u8 *)(node) + 0xA));
         AreaSelect_SetAreaCursorPosition(4, sp80);
-        node = func_8005049C(sAreaSelectMainUiTree, 0x6B6E5F6F);
+        node = UiTree_FindNode(sAreaSelectMainUiTree, 0x6B6E5F6F);
         if (node != 0) {
             sp80[0] = (*(s16 *)((u8 *)(node) + 8)) - sp80[0];
             sp80[1] = (*(s16 *)((u8 *)(node) + 0xA)) - sp80[1];
             AreaSelect_SetAreaCursorOffset(4, sp80);
         }
     }
-    node = func_8005049C(sAreaSelectMainUiTree, 0x6D745F63);
+    node = UiTree_FindNode(sAreaSelectMainUiTree, 0x6D745F63);
     if (node != 0) {
         sp80[0] = (*(s16 *)((u8 *)(node) + 8));
         sp80[1] = (*(s16 *)((u8 *)(node) + 0xA));
         AreaSelect_SetAreaCursorPosition(5, sp80);
-        node = func_8005049C(sAreaSelectMainUiTree, 0x6B6E5F63);
+        node = UiTree_FindNode(sAreaSelectMainUiTree, 0x6B6E5F63);
         if (node != 0) {
             sp80[0] = (*(s16 *)((u8 *)(node) + 8)) - sp80[0];
             sp80[1] = (*(s16 *)((u8 *)(node) + 0xA)) - sp80[1];
             AreaSelect_SetAreaCursorOffset(5, sp80);
         }
     }
-    AreaSelect_InitMessageWindowAnim(func_8005049C(sMessageWindowUiTree, 0x4D57494E));
+    AreaSelect_InitMessageWindowAnim(UiTree_FindNode(sMessageWindowUiTree, 0x4D57494E));
     AreaSelect_InitConfirmBurst();
     AreaSelect_InitLandingEffectPool();
     AreaSelect_InitSuspendPrompt((((s32)sSceneContext->unk_20)) + 8);
 }
 
 /* mkdraft:AreaSelect_DrawPromptTextNode begin */
-extern u8 func_80050518(u8);
+extern u8 UiText_GetAlignment(u8);
 
 /* Manually draws the saved 'eran' ('Please Select') text node above the rest of the scene, supporting two-cycle gradient colors when primary != secondary. */
 void AreaSelect_DrawPromptTextNode(void) {
@@ -675,62 +675,62 @@ void AreaSelect_DrawPromptTextNode(void) {
     // shifts the 0x30/0x34 slots (score 16).
     s32 junk;
     first_rect = obj + 0x28;
-    result = func_8004C874(*(u16 *)(obj + 0x30), *(u16 *)(obj + 0x32));
+    result = Text_GetString(*(u16 *)(obj + 0x30), *(u16 *)(obj + 0x32));
     position = first_rect;
     second_rect = obj + 0x2C;
     same = 0;
-    func_800498C4();
-    func_800496A4(*(u16 *)(obj + 0x24), 0);
-    func_8004972C(position[0], position[1], position[2], position[3]);
+    Font_ResetDrawState();
+    Font_SetActive(*(u16 *)(obj + 0x24), 0);
+    Font_SetEnvColor(position[0], position[1], position[2], position[3]);
     if (*(u32 *)second_rect != *(u32 *)position) {
         same = 1;
         Font_EnableTwoCycleTexturing();
-        func_800497E4(second_rect[0], second_rect[1], second_rect[2], second_rect[3]);
+        Font_SetPrimColor(second_rect[0], second_rect[1], second_rect[2], second_rect[3]);
     }
 
     if (result) {
-        switch (func_80050518(obj[0x27])) {
+        switch (UiText_GetAlignment(obj[0x27])) {
             case 2:
-                func_800495BC(*(s16 *)(obj + 8), *(s16 *)(obj + 0xA), result);
+                Font_Printf(*(s16 *)(obj + 8), *(s16 *)(obj + 0xA), result);
                 break;
             case 0:
-                func_800495F8(*(s16 *)(obj + 8), *(s16 *)(obj + 0xA), 1, result);
+                Font_PrintfAligned(*(s16 *)(obj + 8), *(s16 *)(obj + 0xA), 1, result);
                 break;
             case 1:
-                func_800495F8(*(s16 *)(obj + 8), *(s16 *)(obj + 0xA), 2, result);
+                Font_PrintfAligned(*(s16 *)(obj + 8), *(s16 *)(obj + 0xA), 2, result);
                 break;
         }
     }
     if (same) {
         Font_DisableTwoCycleTexturing();
     }
-    func_800496A4(8, 0);
-    func_8004972C(0, 0xFF, 0xFF, 0xFF);
-    func_800499EC();
+    Font_SetActive(8, 0);
+    Font_SetEnvColor(0, 0xFF, 0xFF, 0xFF);
+    Font_EndDraw();
 }
 /* mkdraft:AreaSelect_DrawPromptTextNode end */
 
-extern void func_80008648();
+extern void BgStage_AdvanceFrame();
 extern void BgStage_DrawFrame();
 /* Draws a complete Mode Select frame in layer order: backdrop, main UI, mascot geo root, cross-fade overlay, message/submenu UI, landing ring, 16-star confirm burst, 'Please Select' text, Maiko, and suspend prompt; advances mascot oscillation angles. */
 void AreaSelect_DrawScene(void) {
     BgStage_DrawFrame();
     AreaSelect_DrawBackdrop();
-    func_800503A4(sAreaSelectMainUiTree);
+    UiTree_Draw(sAreaSelectMainUiTree);
     Geo_RenderRootNode(sSceneRootGeoNode);
     AreaSelect_DrawBackdropFadeOverlay();
     AreaSelect_DrawMessageAndSubmenu();
     AreaSelect_DrawLandingEffects();
     AreaSelect_DrawConfirmBurst();
     AreaSelect_DrawPromptTextNode();
-    func_800503A4((*(s32 *)((u8 *)sSceneContext + 0x1C)));
+    UiTree_Draw((*(s32 *)((u8 *)sSceneContext + 0x1C)));
     AreaSelect_DrawSuspendPrompt();
     if (sSceneFlags & 1) {
         sSlowkingAnimAngle += 0x200;
         sMarillAnimAngle += 0x400;
         sSentretAnimAngle += 0x400;
     }
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 /* Waits for the backdrop cross-fade to hit alpha 0, enables menu animations (flags |= 1), launches the Ditto cursor drop-in, triggers the Mobile Stadium flash if pending, and plays entry SFX 52. */
@@ -746,7 +746,7 @@ s32 AreaSelect_UpdateFadeIn(void) {
             AreaSelect_StartMobileFlash();
         }
         if ((*(s16 *)var_v1 == -1) || (AreaSelect_GetAreaGateFlag(*(s16 *)var_v1) != 0)) {
-            func_800226C0(52);
+            Audio_PlayCue(52);
         }
     }
     return var_v0;
@@ -759,7 +759,7 @@ extern u32 func_800060E8(void);
 // Selection update for the two modes of this fragment's menu, dispatched on sBattleNowMenuState.
 // Mode 1 clamps the s16 cursor at node + 0x2, mode 2 the one at node + 0x4, where "node" is
 // the object at sSceneContext + 0x20. Every test reads the input halfword at D_80087200 + 8
-// afresh; the pointer itself is re-materialized after each func_800226C0 call. flags[] holds
+// afresh; the pointer itself is re-materialized after each Audio_PlayCue call. flags[] holds
 // whether
 // bit 0 and bit 1 of func_800060E8's low byte are set, i.e. whether cursor entry 0 or 1 may
 // be confirmed. Confirming cursor 0 in mode 1 switches to mode 2 (sBattleNowMenuState = 2) with that
@@ -797,23 +797,23 @@ s32 AreaSelect_UpdateBattleNowSubMenu(void) {
             }
         }
         if (old_cursor != *(s16 *)(node + 2)) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
         if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
             if (flags[*(s16 *)(node + 2)] != 0) {
                 if (*(s16 *)(node + 2) == 0) {
                     sBattleNowMenuState = 2;
                     *(s16 *)(node + 4) = 1;
-                    func_800226C0(144);
+                    Audio_PlayCue(144);
                 } else {
                     result = 1;
                 }
             } else {
-                func_800226C0(5);
+                Audio_PlayCue(5);
             }
         } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
             result = -1;
-            func_800226C0(3);
+            Audio_PlayCue(3);
         }
         break;
     case 2:
@@ -831,13 +831,13 @@ s32 AreaSelect_UpdateBattleNowSubMenu(void) {
             }
         }
         if (old_cursor != *(s16 *)(node + 4)) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
         if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
             result = 1;
         } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
             sBattleNowMenuState = 1;
-            func_800226C0(3);
+            Audio_PlayCue(3);
         }
         break;
     }
@@ -869,8 +869,8 @@ void AreaSelect_TriggerConfirmBurst(s32 arg0) {
 /* Counts frames between the confirm burst and fade-out to white: 15 frames if the suspend prompt is active, else 30 frames. */
 s32 AreaSelect_UpdateExitDelay(void) { s32 result = 0; s32 limit; if (AreaSelect_IsSuspendPromptActive()) limit = 15; else limit = 30; sSceneHeaderAlias[2] = sSceneHeaderAlias[2] + 1; if (sSceneHeaderAlias[2] >= limit) result = 1; return result; }
 
-extern s32 func_80054E10(s32);
-extern void func_800225C4(s32);
+extern s32 Save_SuspendHeaderIsValid(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void StageContext_SetClearColor(u16);
 extern s32 StageFade_StartFromTransparent(s32);
 /* Drives Mode Select states 0..9: fade-in, browse (including C-Right Round 2 toggle with SFX 0x12 when unlocked), Battle Now! submenu (3-4), suspend prompt (6), exit delay (7), fade-out to white/black (8), and exit (9). */
@@ -897,7 +897,7 @@ s32 AreaSelect_StepStateMachine(s32 arg0) {
         if (AreaSelect_IsCursorIdle() != 0 && sRound2Unlocked != 0 && (*(u16 *)((u8 *)D_80087200 + 8) & 1)) {
             s16 *p = ((s16 *)sSceneContext->unk_20);
             *p ^= 1;
-            func_800226C0(0x12);
+            Audio_PlayCue(0x12);
         }
         v = AreaSelect_GetCursorResult();
         switch (v) {
@@ -910,7 +910,7 @@ s32 AreaSelect_StepStateMachine(s32 arg0) {
             break;
         case 1:
             *(s32 *)sSceneContext = v;
-            if (func_80054E10(((s32)sSceneContext->unk_20) + 8) != 0) {
+            if (Save_SuspendHeaderIsValid(((s32)sSceneContext->unk_20) + 8) != 0) {
                 state = 6;
                 AreaSelect_OpenSuspendPrompt();
                 sSceneContext->unk_26 = 1;
@@ -932,7 +932,7 @@ s32 AreaSelect_StepStateMachine(s32 arg0) {
             state = 8;
             StageContext_SetClearColor(1);
             StageFade_StartFromTransparent(5);
-            func_80035424(0xF);
+            Audio_FadeOutAllForStage(0xF);
             break;
         }
         switch (state) {
@@ -984,14 +984,14 @@ s32 AreaSelect_StepStateMachine(s32 arg0) {
             StageFade_StartFromTransparent(5);
             arg0 = (s32)(sAreaConfigs + *(s32 *)sSceneContext * 52);
             if (sSceneContext->unk_24 != 0) {
-                func_80035424(5);
+                Audio_FadeOutAllForStage(5);
             } else {
                 switch (*(s16 *)arg0) {
                 case 1:
-                    func_80035424(5);
+                    Audio_FadeOutAllForStage(5);
                     break;
                 case 2:
-                    func_800225C4(10);
+                    Audio_FadeOutMusic(10);
                     break;
                 }
             }
@@ -1006,7 +1006,7 @@ s32 AreaSelect_StepStateMachine(s32 arg0) {
     return state;
 }
 
-extern s32 StageContext_GetFadeMode(void); extern void func_800086A4(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void AreaSelect_UpdateLandingEffects(void); extern void AreaSelect_UpdateSuspendPrompt(void); extern void AreaSelect_UpdateMessageWindowAnim(void); extern s32 AreaSelect_StepStateMachine(s32); extern void func_800548C4(void *); extern void func_80051D64(s32, s32); extern s32 sInitialRound2Toggle; extern u8 sOptionsSaveData[];
+extern s32 StageContext_GetFadeMode(void); extern void StageLoader_RunFrames(s32); extern void StageFade_StartFromOpaque(s32); extern void Game_ReadInputs(void); extern void AreaSelect_UpdateLandingEffects(void); extern void AreaSelect_UpdateSuspendPrompt(void); extern void AreaSelect_UpdateMessageWindowAnim(void); extern s32 AreaSelect_StepStateMachine(s32); extern void Save_SetOptions(void *); extern void Save_CommitTypedRecord(s32, s32); extern s32 sInitialRound2Toggle; extern u8 sOptionsSaveData[];
 /* Runs the Mode Select main loop until state 9. On exit, persists any change to the Round 2 toggle bit back into the options save block (slot 0x14). */
 void AreaSelect_RunMainLoop(void) {
     s32 temp_v0;
@@ -1019,12 +1019,12 @@ void AreaSelect_RunMainLoop(void) {
     new_var = StageContext_GetFadeMode();
     if (new_var != 0) {
         var_s0 = 0;
-        func_800086A4(2);
+        StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);
     }
     var_s1 = 9;
     do {
-        func_80064D28();
+        Game_ReadInputs();
         AreaSelect_UpdateLandingEffects();
         AreaSelect_UpdateSuspendPrompt();
         AreaSelect_UpdateMessageWindowAnim();
@@ -1039,8 +1039,8 @@ void AreaSelect_RunMainLoop(void) {
         } else {
             *((u16 *) (sOptionsSaveData + 2)) |= 1;
         }
-        func_800548C4((void *) sOptionsSaveData);
+        Save_SetOptions((void *) sOptionsSaveData);
     }
-    func_80051D64(0x14, 0);
+    Save_CommitTypedRecord(0x14, 0);
 }
 

@@ -36,7 +36,7 @@ loop:
     return 0;
 }
 
-extern s32 func_88902B70(u8 *); extern u8 func_80062E10(u8); void func_88902BE0(u8 *arg0, u8 arg1) { s32 i = func_88902B70(arg0); if (i < 4) i &= 0xff; else i = (u8)D_889041A0; *(u8 *)(arg0 + i + 2) = arg1; *(u8 *)(arg0 + i + 0x18) = func_80062E10(arg1); }
+extern s32 func_88902B70(u8 *); extern u8 Move_GetBasePp(u8); void func_88902BE0(u8 *arg0, u8 arg1) { s32 i = func_88902B70(arg0); if (i < 4) i &= 0xff; else i = (u8)D_889041A0; *(u8 *)(arg0 + i + 2) = arg1; *(u8 *)(arg0 + i + 0x18) = Move_GetBasePp(arg1); }
 
 // The type-color helper writes three RGB bytes and returns their destination.
 //@src/fragments/29/fragment29_166060.c
@@ -44,9 +44,9 @@ const char D_88903FE0[] = "<COL1,PUSH,%d,%d,%d,255>%s<COL1,POP>";
 char *LabPC_FormatColoredMoveName(char *output, u8 move) {
     LabPCMoveNameColor color;
 
-    func_88000510(&color, move == 252 ? 0 : func_80062D98(move));
+    func_88000510(&color, move == 252 ? 0 : Move_GetType(move));
     sprintf(output, D_88903FE0, color.red, color.green, color.blue,
-        move == 252 ? func_8004C874(69, 19) : (const char *)func_80062CE0(move));
+        move == 252 ? Text_GetString(69, 19) : (const char *)Move_GetName(move));
     return output;
 }
 
@@ -105,7 +105,7 @@ s32 func_88902CF0(void *arg0, u8 *arg1, s8 arg2) {
 }
 
 s32 func_88902E4C(u32 *cursor, u8 *pokemon, s8 slot) {
-    *cursor = func_80064800(pokemon[0]);
+    *cursor = Pokemon_GetLearnset(pokemon[0]);
     return func_88902CF0(cursor, pokemon, slot);
 }
 
@@ -118,7 +118,7 @@ s32 LabPC_FindLevelUpEvolution(u8 *pokemon, s32 use_clock) {
     u8 minute;
     u8 second;
 
-    rule = (u8 *)func_80063BB8(pokemon[0]);
+    rule = (u8 *)Pokemon_GetEvolutions(pokemon[0]);
     if (rule != NULL && pokemon[1] != EVERSTONE) {
         while (rule[0] != 0) {
             switch (rule[0]) {

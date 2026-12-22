@@ -49,7 +49,7 @@ typedef struct SceneContext69650 {
 void func_80068A50(void *arg0, void *arg1);
 void func_80068AB0(u32 arg0);
 void func_80068B78(Unk68B78 *arg0);
-s32 func_80068CBC(void *arg0);
-void func_80068E14(void);
+s32 FreeBattle_RunRules(void *arg0);
+void Game_State16_FreeBattle(void);
 
 #endif // _69650_H_

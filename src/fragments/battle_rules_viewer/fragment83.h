@@ -42,9 +42,9 @@ typedef struct unk_D_82C04C38 {
 typedef struct Fragment83GridPage {
     /* 0x0000 */ u32 used;      // zero: the page's cell images and labels are skipped
     /* 0x0004 */ u8 mask;       // bit n set: column n uses fill color D_82C04918 (if slot[n] != 0)
-    /* 0x0005 */ u8 slot[6];    // passed to func_800647C8 for each column's label
+    /* 0x0005 */ u8 slot[6];    // passed to Pokemon_GetSpeciesName for each column's label
     /* 0x000B */ u8 unk_00B;
-    /* 0x000C */ u16 ids[6];    // per-column image id, loaded into tex[n] by func_8004D878
+    /* 0x000C */ u16 ids[6];    // per-column image id, loaded into tex[n] by Icon_LoadForPokemon
     /* 0x0018 */ u16 loaded[6]; // id currently held in tex[n]
     /* 0x0024 */ u8 unk_024[4];
     /* 0x0028 */ u8 tex[6][0xC80];

@@ -9,11 +9,11 @@ void func_83F00020(void) {
 }
 
 extern void func_800088DC(void);
-extern void func_80008648(void);
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+extern void BgStage_AdvanceFrame(void);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern s32 Texture_Draw(s32, s32, s32, s32, s32);
 void func_83F0002C(void) {
-    u16 *image = (u16 *)func_8004C990(0xED, 0);
+    u16 *image = (u16 *)ResourceManager_GetTexture(0xED, 0);
 
     func_800088DC();
     GfxImage_FillCurrent(&D_800D0510, 1);
@@ -23,10 +23,10 @@ void func_83F0002C(void) {
 
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
-        func_8004D19C(x, y, (s32)image, 0, 0);
+        Texture_Draw(x, y, (s32)image, 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
     }
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 // The loader clears the relocation-table prefix for this runtime timestamp.
@@ -60,7 +60,7 @@ s32 func_83F001A8(s32 arg0) {
             if ((u32)++D_83F003F0 >= 2) {
                 state = 2;
                 D_83F00400 = osGetTime();
-                func_80064F54();
+                Game_InitSavesOnce();
             }
             break;
         case 2:
@@ -85,10 +85,10 @@ void func_83F00298(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(0xA);
+    StageLoader_RunFrames(0xA);
     StageFade_StartFromOpaque(1);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_83F0002C();
         temp_v0 = func_83F001A8(var_s0);
         var_s0 = temp_v0;
@@ -115,13 +115,13 @@ M2C_UNK Asset_LoadToSegment(u32, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80008514(s32);                         /* extern */
-M2C_UNK func_80008574();                            /* extern */
-M2C_UNK func_80047588(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK StageContext_Activate(s32);                         /* extern */
+M2C_UNK StageContext_Deactivate();                            /* extern */
+M2C_UNK Font_Init(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80047610();                            /* extern */
-M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
+M2C_UNK ResourceManager_Init(M2C_UNK);                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
-M2C_UNK func_8004C8C0(M2C_UNK);                     /* extern */
+M2C_UNK ResourceManager_LoadTextureFile(M2C_UNK);                     /* extern */
 M2C_UNK main_pool_pop_state(M2C_UNK);               /* extern */
 M2C_UNK main_pool_push_state(M2C_UNK);              /* extern */
 extern M2C_UNK D_1000000;
@@ -134,14 +134,14 @@ s32 func_83F002F4(s32 arg0, M2C_UNK arg1) {
     main_pool_push_state(0x4C475657);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
-    func_8004C09C(3);
-    func_8004C8C0(0xED);
-    func_80047588(0x18, 0);
+    ResourceManager_Init(3);
+    ResourceManager_LoadTextureFile(0xED);
+    Font_Init(0x18, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_83F00020();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_83F00298();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

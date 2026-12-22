@@ -46,8 +46,14 @@ func_818057D0 = WidgetResources_DrawRecords;
 func_81803C9C = WidgetSelection_ResetToDefault;
 func_81805428 = WidgetSelection_ResetFlaggedVariant;
 func_8180567C = WidgetResources_DrawSelection;
-/* func_800195C0 reads and writes this same byte in the original assembly. */
+/* Audio_AiSetNextBuffer reads and writes this byte (src/libaudio/os.c). */
 Audio_AiHdwrBugFlag = D_8008FAA0;
+/* Unused 64DD disk zone tables in src/libaudio/os.c (matches libleo leo_tbl.c and MM aisetnextbuf.c). */
+sAudioDiskZoneBlockSizes = D_8008FAA4;
+sAudioDiskZoneSizeIndexTable = D_8008FAB8;
+sAudioDiskZoneLbaTable = D_8008FB28;
+sAudioDiskZoneLbaStarts = D_8008FC18;
+sAudioDiskZoneSizeIndices = D_8008FC1C;
 /* Preserve address-keyed rectangle calls alongside the verified narrow API. */
 func_80044270 = GfxRect_DrawTextured;
 /* JPEG byte-stuffing state occupies the second byte of the existing flag slot. */
@@ -295,7 +301,7 @@ func_8003C848 = Geo_ProcessCallbacks;
 func_8003B48C = Geo_NodeCullDistance;
 func_8003B534 = Geo_NodeSwitchCase;
 func_800382E4 = GeoNode_CreateLight;
-func_8003A370 = Geo_PrepareShadowChildren;
+func_8003A370 = Geo_PrepareChildren;
 func_8003AC8C = Geo_NodeFog;
 func_8003ADA4 = Geo_NodeLight;
 func_8003B6D8 = Geo_NodeAnimatedPart;
@@ -568,6 +574,9 @@ func_80056C98 = GbPak_InitializePorts;
 func_8005655C = GbPak_ReadWriteRam;
 func_8005777C = GbPak_PollConnection;
 func_80002178 = Memmap_SetSegments;
+/* Segment (16 * 8 bytes) and fragment (240 * 8 bytes) memory maps in src/2CA0.c. */
+gSegments = D_800CC5B0;
+gFragments = D_800CC630;
 func_84165510 = OwnerAnchoredFourStream_Init;
 func_84165670 = OwnerAnchoredFourStream_Start;
 func_841659A0 = OwnerAnchoredFourStream_UpdateNodeChain;
@@ -741,8 +750,8 @@ func_84153B10 = BattlePlan_HasUnfavorableStages;
    references against origin's still-asm definitions. */
 func_800052C4 = Sched_HandleRspEvent;
 func_8000A080 = profiler_log_worker_time;
-func_800162D0 = GbApu_InitSlowCopySlot;
-func_8001644C = GbApu_ResetSlotFlags;
+func_800162D0 = AudioLoad_DmaSlowCopy;
+func_8001644C = AudioLoad_InitAsyncLoads;
 func_8004A858 = Ui_DrawGradientQuad;
 func_800630F0 = Type_IdToChartIndex;
 func_800631B4 = Type_ChartIndexToId;
@@ -947,62 +956,62 @@ func_81005524 = Particle31_DisplayListCallback;
 
 func_81004818 = Particle31_DrawAndUpdateSpeciesEffect;
 
-func_80016890 = BackgroundCopy_ServiceRequest;
+func_80016890 = AudioLoad_ProcessAsyncLoad;
 
-func_8001A5B4 = ResourceCatalog_SetEntry;
+func_8001A5B4 = AudioPlayback_SetFontInstrument;
 
-func_8001AFE0 = AudioVoice_SetPendingRequest;
+func_8001AFE0 = AudioPlayback_NoteReleaseAndTakeOwnership;
 
-func_8001AA34 = ResourcePool_InitLists;
+func_8001AA34 = AudioList_InitNoteFreeList;
 
-func_8001AC38 = ResourcePool_AcquireEntries;
+func_8001AC38 = AudioList_FillNotePool;
 
-func_8001B59C = AudioVoicePool_Init;
+func_8001B59C = AudioPlayback_NoteInitAll;
 
-func_8001B218 = AudioVoice_AcquireForRequest;
+func_8001B218 = AudioPlayback_AllocNote;
 
-func_8001AAD8 = AudioNotePool_Clear;
+func_8001AAD8 = AudioList_ClearNotePool;
 
-func_80019C08 = AudioNote_SetResamplingRate;
+func_80019C08 = AudioPlayback_NoteSetResamplingRate;
 
-func_8001B8D0 = AudioSequence_Update;
+func_8001B8D0 = AudioScript_SequencePlayerProcessSound;
 
-func_8001BD00 = AudioVibrato_Init;
+func_8001BD00 = AudioEffects_InitVibrato;
 
-func_8001B6D0 = AudioChannel_Update;
+func_8001B6D0 = AudioScript_SequenceChannelProcessSound;
 
-func_8001BABC = AudioVibrato_Update;
+func_8001BABC = AudioEffects_UpdateVibrato;
 
-func_8001BE44 = AudioAdsr_Update;
+func_8001BE44 = AudioEffects_UpdateAdsr;
 
-func_8001A6F8 = AudioLayer_DecayRelease;
+func_8001A6F8 = AudioPlayback_SeqLayerDecayRelease;
 
-func_80019760 = AudioNote_UpdateSynthesisParameters;
+func_80019760 = AudioPlayback_InitSampleState;
 
-func_8001C97C = AudioChannel_StartScript;
+func_8001C97C = AudioScript_SequenceChannelEnable;
 
-func_8001DEB0 = AudioChannel_ResolveInstrument;
+func_8001DEB0 = AudioScript_GetInstrument;
 
-func_8001DF24 = AudioChannel_SetProgram;
+func_8001DF24 = AudioScript_SetInstrument;
 
-func_8001F6D4 = Audio_UpdateSequencesAndNotes;
+func_8001F6D4 = AudioScript_ProcessSequences;
 
 D_827032B0 = fragments_22_fragment22_14B090;
 D_827032B4 = fragments_22_fragment22_14B090 + 4;
 
-func_8001C6C8 = AudioLayer_Disable;
+func_8001C6C8 = AudioScript_SeqLayerDisable;
 
-func_8001CB9C = AudioLayerPool_Init;
+func_8001CB9C = AudioScript_InitLayerFreelist;
 
-func_8001CA3C = AudioSequence_Disable;
+func_8001CA3C = AudioScript_SequencePlayerDisable;
 
-func_8001CCC8 = AudioLayer_UpdateScript;
+func_8001CCC8 = AudioScript_SeqLayerProcessScript;
 
-func_8001CDE4 = AudioLayer_PrepareNote;
+func_8001CDE4 = AudioScript_SeqLayerProcessScriptStep1;
 
-func_8001C570 = AudioChannel_AllocateLayer;
+func_8001C570 = AudioScript_SeqChannelSetLayer;
 
-func_8001F8C0 = AudioSequence_AllocateChannels;
+func_8001F8C0 = AudioScript_InitSequencePlayerChannels;
 
 func_86300FE4 = Fragment51_CloneScaledActor;
 
@@ -1060,7 +1069,7 @@ func_82505758 = Fragment21_DrawTexturedBorder;
 
 // Interior slot-coordinate pair named by re-extracted data.
 D_8600D9B8 = D_8600D9B0 + 8;
-/* Audio context (Ocarina of Time / Majora's Mask gAudioContext); src/14640.c reads it typed. */
+/* Audio context (Ocarina of Time / Majora's Mask gAudioContext); src/libaudio/load.c reads it typed. */
 gAudioContext = D_8011BE90;
 
 // Interior labels of the command/event queues and selection state (src/2C1B0.c)
@@ -1621,7 +1630,7 @@ sUiRoot = D_8AE09948;
 sMonTextures = D_8AE0A164;
 
 /* Audio heap filter tables, AudioSpec presets, tempo ticks per beat, and sample-bank
- * cache direction flag (src/10BB0.c); kept as aliases while the data stays split by address. */
+ * cache direction flag (src/libaudio/heap.c); kept as aliases while the data stays split by address. */
 sLowPassFilterData = D_8008D660;
 sHighPassFilterData = D_8008D760;
 sBandStopFilterData = D_8008D850;
@@ -1833,6 +1842,291 @@ sSuspendPromptSelection = D_82210C3A;
 sSuspendDeleteSelection = D_82210C3C;
 sSuspendBattleData = D_82210C40;
 sSuspendPanels = D_82210C44;
+func_80057C74 = GbSave_IsNameTerminated;
+func_80057D74 = GbSave_IsGen1ChecksumValid;
+func_80057E08 = GbSave_IsGsChecksumValid;
+func_80057EB0 = GbSave_IsCrystalChecksumValid;
+func_80058FD0 = GbSave_InvalidateMainSaveChecksum;
+func_800590CC = GbSave_ReadGen1BoxBanks;
+func_8005914C = GbSave_ReadBoxBanks;
+func_800591BC = GbSave_WriteGen1BoxBank;
+func_80059234 = GbSave_WriteGen1BoxBanks;
+func_80059274 = GbSave_WriteGen2BoxBanks;
+func_80059670 = GbSave_ClearBoxBuffers;
+func_8005AFF4 = GbSave_SetGen1HasChangedBoxes;
+func_8005B848 = GbSave_WriteGsPartyPokemon;
+func_8005B924 = GbSave_WriteCrystalPartyPokemon;
+func_8005C0B0 = GbSave_GetGen1ItemPair;
+func_8005C12C = GbSave_GetGsItemPair;
+func_8005C1AC = GbSave_GetCrystalItemPair;
+func_8005C2FC = GbSave_SetGsItemPair;
+func_8005C348 = GbSave_SetCrystalItemPair;
+func_8005C52C = GbSave_ReadGen1Inventory;
+func_8005C584 = GbSave_ReadGsInventory;
+func_8005C5CC = GbSave_ReadCrystalInventory;
+func_8005C694 = GbSave_WriteGen1Inventory;
+func_8005C6D8 = GbSave_WriteGsInventory;
+func_8005C714 = GbSave_WriteCrystalInventory;
+func_8005CB38 = GbSave_GetRecordListCount;
+func_8005CFE8 = GbSave_TruncateGen1RecordCount;
+func_8005D0B0 = GbSave_TruncateGsRecordCount;
+func_8005DAC8 = GbSave_SetTrainerId;
+func_8005E278 = GbSave_GetMysteryGiftTimer;
+func_8005E2BC = GbSave_SetMysteryGiftTimer;
+func_8005E524 = GbSave_AddGen2BoxSpeciesToBitmap;
+func_8005E5D8 = GbSave_BuildGsSpeciesBitmap;
+func_8005E648 = GbSave_BuildCrystalSpeciesBitmap;
+func_8005EE88 = GbSave_GetBoxName;
+func_8005F668 = GbSave_AccessGiftDecorationFlag;
+func_8005F7E0 = GbSave_ClearGiftDecorationFlag;
+func_80060110 = GbSave_GetFirstUnownSeen;
+func_80060368 = GbSave_GetCoins;
+func_80060538 = GbSave_SetCoins;
+func_80050CAC = Save_GetBankBuffer;
+func_80050D20 = Save_GetRecordBank;
+func_80050DE4 = Save_GetRecordSize;
+func_80053230 = Save_GetRecordCapacity;
+func_800532C4 = Save_GetRecordListCount;
+func_800532F0 = Save_GetRecordEntrySize;
+func_80053584 = Save_SetBoxName;
+func_80053808 = Save_SetRecordEntryCount;
+func_80053908 = Save_IncrementRecordEntryCount;
+func_80054210 = Save_GetGbTowerSettings;
+func_80054248 = Save_SetGbTowerSettings;
+func_80054AA0 = Save_IsStageUnlocked;
+func_80054AF4 = Save_UnlockStage;
+func_80055A74 = Save_SelectTeamGroup;
+func_80055A9C = Save_ReadTeam;
+func_80055B14 = Save_WriteTeam;
+func_80056024 = Save_GetCastleRoomClearBit;
+func_800560F0 = Save_IsRivalUnlocked;
+func_80056184 = Save_AreAllCupsCleared;
+func_800561E4 = Save_GetGbTowerUnlockTier;
+func_8006A35C = BattleSetup_TestFlags;
+func_8006A388 = BattleSetup_IsRound2;
+func_8006A3B8 = BattleSetup_SetModeCode;
+func_8006A3E0 = BattleSetup_GetModeCode;
+func_8006A400 = BattleSetup_SetRoom;
+func_8006A444 = BattleSetup_SetRules;
+func_8006A73C = BattleSetup_GetTrainerSetForRoom;
+func_8006AB8C = BattleSetup_SetTrainerSet;
+func_8006AC4C = BattleSetup_SetBattleIndex;
+func_8006ACCC = BattleSetup_SetBattleCount;
+func_8006AD10 = BattleSetup_GetStageForRoom;
+func_8006AE90 = BattleSetup_SetStage;
+func_8006AFB4 = BattleSetup_IsAcademyTrainerSet;
+func_8006B7FC = BattleSetup_GetModeForTeamGroup;
+func_8006B854 = BattleSetup_GetTeamGroupForMode;
+func_8006CBA0 = BattleSetup_IsLastBattleIndex;
+func_8006CDA0 = BattleSetup_RestoreSuspendData;
+func_80054B7C = Save_WriteSuspendData;
+func_8004B754 = SpeciesTable_GetIndex;
+func_8004B920 = SpeciesTable_GetNicknameHueLimit;
+func_8004B98C = SpeciesTable_GetShinyModelVariant;
+func_8004B9E0 = SpeciesTable_GetShinyColorAdjustment;
+func_8004BDB0 = SpeciesTable_SetNicknameHueLimit;
+func_8004BE18 = SpeciesTable_SetShinyColorAdjustment;
+func_8004C3B0 = BinArchive_GetLoadedFile;
+func_8004CA74 = Texture_GetPixelDataSize;
+func_8004CB28 = Texture_GetPalette;
+func_800339EC = GbAudio_UpdateChannelEffects;
+func_80033F20 = GbAudio_CmdReturn;
+func_80033F74 = GbAudio_CmdLoop;
+func_8003428C = GbAudio_CmdDutyCyclePattern;
+func_80034348 = GbAudio_CmdToggleSfx;
+func_80034464 = GbAudio_CmdNoteType;
+func_80034518 = GbAudio_CmdDutyCycle;
+func_8003455C = GbAudio_CmdVolumeEnvelope;
+func_8003459C = GbAudio_CmdTempo;
+func_800345E8 = GbAudio_CmdOctave;
+func_80034614 = GbAudio_CmdTranspose;
+func_80034654 = GbAudio_CmdStereoPanning;
+func_800346A4 = GbAudio_CmdForceStereoPanning;
+func_80034738 = GbAudio_CmdTempoRelative;
+func_800347A4 = GbAudio_CmdSfxPriorityOn;
+func_800347BC = GbAudio_CmdSfxPriorityOff;
+func_8003492C = GbAudio_SetGroupTempo;
+func_80034A50 = GbAudio_SetLRTracks;
+func_80034D98 = GbAudio_LoadStreamByte;
+func_80034EA4 = GbAudio_SetMasterVolumeMax;
+func_80034EF0 = GbAudio_RunTicks;
+func_80046AC0 = Font_StackSetFont;
+func_80046B14 = Font_StackPopFont;
+func_80046B2C = Font_SelectLoadedFont;
+func_80046BB4 = Font_StackSetEnvColor;
+func_80046D70 = Font_StackSetPrimColor;
+func_80046F2C = Font_StateSetLineHeight;
+func_800470B8 = Font_GetGlyphIndex;
+func_80047104 = Font_IdToSlot;
+func_80047158 = Font_SizeToId;
+func_800471D8 = Font_GetGlyphAdvance;
+func_80047244 = Font_GetFontHeight;
+func_80047348 = Font_OnStateFreed;
+func_80047558 = Font_GetFontAsset;
+func_80047634 = Font_SetFlags;
+func_80047670 = Font_EnableGlyphClipping;
+func_80047790 = Font_IsTagSeparator;
+func_800477C4 = Font_NextTagToken;
+func_80047BD4 = Font_ParseTagInt;
+func_80047D24 = Font_TagFont;
+func_80047DC4 = Font_TagEnvColor;
+func_80048188 = Font_TagLineHeight;
+func_800481C0 = Font_StateSetLetterSpacing;
+func_800481FC = Font_TagLetterSpacing;
+func_80048344 = Text_ParseStatusTriggerTagArg;
+func_80049064 = Font_DrawAlignedText;
+func_800493B0 = Font_DrawFormattedV;
+func_800496D8 = Font_SelectFont;
+func_80049770 = Font_SetEnvColorMode;
+func_80049828 = Font_SetPrimColorMode;
+func_8006DC50 = Model_GetAnimVertexOffset;
+func_8006DE08 = Model_GetVertexBlendWeightIndex;
+func_8006DE74 = Model_GetVertexMatrixIndex;
+func_8006E7DC = Model_TransformVertexPosition;
+func_8006E858 = Model_BlendVertexPosition;
+func_8006E944 = Model_AccumulateVertexOffset;
+func_8006EFF0 = Model_ApplyLinkSpring;
+func_8006F438 = Model_ApplyVertexLinks;
+func_8006F548 = Model_ApplyVertexLinksWithOffset;
+func_8007074C = ModelRenderer_ResetModelState;
+func_80070FDC = Model_StripMatrixRotation;
+func_80071068 = Model_ApplyCameraBillboard;
+func_80060AAC = GbText_DecodeChar;
+func_80060C08 = GbText_DecodeString;
+func_80060E88 = GbText_DecodeTrainerName10;
+func_80060EF8 = GbText_DecodeName8;
+func_80060F88 = GbData_GetDefaultFriendship;
+func_80060F90 = GbData_GetDefaultPokerus;
+func_80060F98 = GbData_ConvertCatchRateToItem;
+func_80061248 = Pokemon_UnpackSaveRecord;
+func_800615D0 = Pokemon_PackSaveRecord;
+func_800616BC = GbData_WriteGen2PartyMon;
+func_80062008 = Species_FromInternalIndex;
+func_80062030 = GbData_ValidateSpeciesId;
+func_8006236C = Deck_SetCursor;
+func_8006276C = GbMail_ExportRecord;
+func_80062C30 = GbMail_SetNationalityForLanguage;
+func_800637C0 = Pokemon_GetJohtoDexNumber;
+func_80063804 = Pokemon_GetSpeciesByJohtoDexNumber;
+func_80063A04 = Pokemon_GetGrowthRate;
+func_80063A48 = Pokemon_GetEggGroups;
+func_80063B7C = Pokemon_GetPreEvolution;
+func_80063BF4 = Pokemon_CanLearnGen2Machine;
+func_80063C90 = Pokemon_CanLearnGen2MachineMove;
+func_80064070 = Pokemon_CanLearnByLevelAnyVersion;
+func_800640B4 = Pokemon_CanLearnByLevelGoldSilver;
+func_80064404 = Pokemon_IsMoveLegalGoldSilver;
+func_8006443C = Pokemon_IsMoveLegalAnyVersion;
+func_80064590 = HpBar_GetColorClass;
+func_800646C8 = Pokemon_GetStatusText;
+func_8006483C = Pokemon_GetEggHatchCategory;
+func_80073420 = Species_GetByNameRank;
+func_80073450 = Species_GetNameRank;
+func_80073510 = Move_GetByNameRank;
+func_80073540 = Move_GetNameRank;
+func_80073570 = Item_GetByNameRank;
+func_800735A0 = Item_GetNameRank;
+func_800735D0 = Item_GetByAlternateRank;
+func_80073600 = Item_GetAlternateRank;
+func_80073828 = Text_CompareNamesForSort;
+func_80043950 = PokeIcon_SetSlotSubject;
+func_80043A0C = PokeIcon_SetSlotSpecies;
+func_80043A30 = PokeIcon_SetSlotPokemon;
+func_80043A54 = PokeIcon_SetSlotRotationY;
+func_80043AA0 = PokeIcon_SetSlotAnimFrame;
+func_80043AEC = PokeIcon_SetSlotPosition;
+func_80043B48 = PokeIcon_SetSlotScale;
+func_80043B8C = PokeIcon_SetSlotFillColor;
+func_80043BD4 = PokeIcon_SetSlotBackdropCallback;
+func_8004410C = PokeIcon_GetImage;
+func_8004418C = PokeIcon_SetSlotPose;
+func_80028CE8 = Audio_GetListNode;
+func_80028E60 = Audio_TestAndSetMoveUsed;
+func_80031530 = Audio_QueueDelay;
+func_80031880 = Announcer_QueueLineWithBank;
+func_8003F4DC = SceneObject_SetMaterialAlpha;
+func_80003F54 = Flash_EraseSector;
+func_800464F8 = Math_CeilDivide;
+func_8000B5B0 = String_Append;
+func_80002084 = Display_DisableBlackout;
+
+/* cup_select (fragment 19) function aliases referenced from asm data */
+func_823049A8 = CupSelect_DrawBannerPlateCallback;
+func_82304C88 = CupSelect_DrawBannerLabelCallback;
+func_823052FC = CupSelect_DrawBannerCursorCallback;
+
+/* cup_select (fragment 19) data & runtime BSS aliases */
+sBannerLabelTextureIds = D_82305BB0;
+sPokeCupBannerPlateColors = D_82305BC0;
+sPokeCupBannerLabelColor = D_82305BCC;
+sPokeCupHighlightColors = D_82305BD0;
+sBannerBasePositions = D_82305BD8;
+sChallengeCupBannerPlateColors = D_82305BE8;
+sChallengeCupBannerLabelColor = D_82305BF4;
+sChallengeCupHighlightColors = D_82305C08;
+sBannerSlideInFrames = D_82305C10;
+sBannerSlideOutFrames = D_82305C14;
+sBannerConfirmExitFrames = D_82305C18;
+sBannerSpriteSetupDlist = D_82305C20;
+sCursorGlowSetupDlist = D_82305C40;
+sBannerSlideInStaggerFrames = D_82305C60;
+sBannerSlideOutStaggerFrames = D_82305C64;
+sBannerPlateGeoLayout = D_82305C70;
+sBannerLabelGeoLayout = D_82305CA4;
+sBannerCursorGeoLayout = D_82305CD8;
+sStadiumSaveRecord = D_82305D70;
+sTrophyGlints = D_82305D88;
+sCupSelectStateWords = D_82305E68;
+sCursorCup = D_82305E6A;
+sConfirmedCup = D_82305E6C;
+sCursorDivision = D_82305E6E;
+sConfirmedDivision = D_82305E70;
+sUiFlags = D_82305E72;
+sUnlockedDivisions = D_82305E84;
+sClearedCupMasks = D_82305E8C;
+sClearedPrimeAndChallengeMasks = D_82305E90;
+sBaseBgImage = D_82305E94;
+sCupBgImage = D_82305E98;
+sUiLayoutScript = D_82305E9C;
+sUiTreeRoot = D_82305EA0;
+sInfoWindowColorNode = D_82305EA4;
+sSelectedRulesData = D_82305EA8;
+sGeoRootNode = D_82305EAC;
+sCupLabelSlideState = D_82305EB4;
+sCupLabelSlideStartedCount = D_82305EB6;
+sCupLabelSlideFrameCounter = D_82305EB8;
+sCupLabelSlideXOffsets = D_82305EBA;
+sCupLabelSlideTimer3 = D_82305EC8;
+sInfoWindowState = D_82305EDC;
+sInfoWindowTimer = D_82305EDE;
+sInfoWindowScale = D_82305EE0;
+sBgWipeStateVal = D_82305EE4;
+sBgWipeReverse = D_82305EE8;
+sLittleCupTrophy = D_82306850;
+sLittleCupTrophyFlagsPtr = D_82306854;
+sPokeCupTrophies = D_82306860;
+sPrimeCupTrophy = D_823068A0;
+sPrimeCupTrophyFlagsPtr = D_823068A4;
+sChallengeCupTrophies = D_823068B0;
+sCupNameSavedColor1 = D_823068F0;
+sCupNameSavedColor2 = D_82306900;
+sCupNameBasePos = D_82306910;
+sCupLevelSavedColor1 = D_82306930;
+sCupLevelSavedColor2 = D_82306940;
+sCupLevelBasePos = D_82306950;
+sCursorHandBasePos = D_82306970;
+sBannerCursorModel = D_82306980;
+sBannerCursorTexture = D_82306AE8;
+sBannerPulseFrame = D_82306AEC;
+sBannerCursorOffset = D_82306AF0;
+sSelectedBannerPos = D_82306AF4;
+sBannerState = D_82306AF8;
+sBannerAnimState = D_82306AFA;
+sBannerStyle = D_82306AFC;
+sDivisionBanners = D_82306B00;
+sDivisionBanner0Texture = D_82306DD0;
+sDivisionBanner0State = D_82306DD4;
+sDivisionBanner0RotZ = D_82306DDA;
 
 /* fragment79_3A4030 (battle_engine) function and variable aliases */
 func_841347A0 = BattleThread_MainLoop;

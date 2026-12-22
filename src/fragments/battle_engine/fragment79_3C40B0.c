@@ -191,8 +191,8 @@ void func_84154DF8(u8 *arg0, u8 arg1, u8 arg2) {
     arg0[0] = p[0];
     arg0[1] = p[1];
     ((unk_D_84195200 *)arg0)->unk_26 = p[0x24];
-    arg0[2] = func_8006397C(p[0]);
-    arg0[3] = func_800639C0(p[0]);
+    arg0[2] = Pokemon_GetType1(p[0]);
+    arg0[3] = Pokemon_GetType2(p[0]);
     arg0[4] = p[2];
     arg0[5] = p[3];
     arg0[6] = p[4];
@@ -261,8 +261,8 @@ s32 func_84154FC4(u8 *arg0, u8 arg1, u8 arg2) {
     side += 0x54;
     state += 0x18;
     ((unk_D_84195200 *)arg0)->unk_26 = state[0x24];
-    arg0[2] = func_8006397C(state[0]);
-    arg0[3] = func_800639C0(state[0]);
+    arg0[2] = Pokemon_GetType1(state[0]);
+    arg0[3] = Pokemon_GetType2(state[0]);
     arg0[4] = side[0];
     arg0[5] = side[1];
     arg0[6] = side[2];
@@ -434,7 +434,7 @@ s32 func_84155544(u8 *arg0, u8 arg1) {
 }
 
 void func_84155574(u8 *arg0, u8 arg1) {
-    func_80063454(arg1, arg0[2], arg0[3], (arg0[0x15] & 8) != 0);
+    Type_GetEffectiveness(arg1, arg0[2], arg0[3], (arg0[0x15] & 8) != 0);
 }
 
 extern void _bcopy(void *source, u8 *destination, s32 size);
@@ -450,7 +450,7 @@ s32 BattleRecord_HasPoweredMoveOfType(u8 *record, u8 type) {
         if (move == 0) {
             return 0;
         }
-        if (type == func_80062D98((u8)move) && func_80062D5C((u8)move) >= 2) {
+        if (type == Move_GetType((u8)move) && Move_GetPower((u8)move) >= 2) {
             return 1;
         }
     }
@@ -487,7 +487,7 @@ s32 func_841556C4(u8 *arg0, u8 arg1)
 loop_1:
     temp_a0 = var_s1[4];
     if (temp_a0 != var_s4) {
-        if (var_s3 == func_80062D20(temp_a0)) {
+        if (var_s3 == Move_GetEffect(temp_a0)) {
             return 1;
         }
         var_s0 += 1;

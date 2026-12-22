@@ -46,10 +46,10 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern Gfx *Gfx_AllocDisplayList(s32);
 
 extern s32 StageContext_GetFadeMode(void);
-extern s32 StageContext_GetFadeMode(void); extern void func_800086A4(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void AreaSelect_UpdateLandingEffects(void); extern void AreaSelect_UpdateSuspendPrompt(void); extern void AreaSelect_UpdateMessageWindowAnim(void); extern s32 AreaSelect_StepStateMachine(s32); extern void func_800548C4(void *); extern void func_80051D64(s32, s32); extern s32 sInitialRound2Toggle; extern u8 sOptionsSaveData[];
+extern s32 StageContext_GetFadeMode(void); extern void StageLoader_RunFrames(s32); extern void StageFade_StartFromOpaque(s32); extern void Game_ReadInputs(void); extern void AreaSelect_UpdateLandingEffects(void); extern void AreaSelect_UpdateSuspendPrompt(void); extern void AreaSelect_UpdateMessageWindowAnim(void); extern s32 AreaSelect_StepStateMachine(s32); extern void Save_SetOptions(void *); extern void Save_CommitTypedRecord(s32, s32); extern s32 sInitialRound2Toggle; extern u8 sOptionsSaveData[];
 extern s32 StageFade_StartFromTransparent(s32);
-extern s32 func_80054E10(s32);
-extern s32 func_800562B8(s32);
+extern s32 Save_SuspendHeaderIsValid(s32);
+extern s32 Save_IsRivalBeaten(s32);
 extern s32 AreaSelect_OptionTextColorCb(s32, void *);
 extern s32 AreaSelect_MessageWindowSlideCb(s32, void *);
 extern u32 func_800060E8(void);
@@ -57,12 +57,12 @@ extern u32 func_800060E8(void);
 extern void BgStage_DrawFrame();
 extern void StageContext_SetClearColor(u16);
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
-extern void func_80008648();
-extern void func_800225C4(s32);
+extern void BgStage_AdvanceFrame();
+extern void Audio_FadeOutMusic(s32);
 extern void func_8003CD84(void);
-extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_8004E308(s32, s32 (*)(s32, void *), s32);
-extern void func_8005487C(u8 *);
+extern void Gfx_LoadTextureBlock(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void UiNode_SetCallback(s32, s32 (*)(s32, void *), s32);
+extern void Save_GetOptions(u8 *);
 extern void func_81600F0C(void *, s32, s32, s32, s32);
 extern void AreaSelect_InitFadeState(void);
 extern void AreaSelect_StartConfirmBurst(s16, s16, u8 *, u8 *);
@@ -102,7 +102,7 @@ s32 AreaSelect_InitCursorModel(void *arg0) {
         rec->unk_20 = 0;
         rec->unk_22 = 0;
     }
-    *(s32 *)((u8 *)arg0 + 0x16C) = func_8004C990(sCursorTextureIds[idx][0], sCursorTextureIds[idx][1]);
+    *(s32 *)((u8 *)arg0 + 0x16C) = ResourceManager_GetTexture(sCursorTextureIds[idx][0], sCursorTextureIds[idx][1]);
 }
 
 // Moves the menu selection (sCursorState.unk_08) in direction arg0 and starts the
@@ -154,9 +154,9 @@ void AreaSelect_MoveCursorSelection(s32 arg0) {
         }
         *(unk_func_8220AC64_pair *)&sCursorLerpStart = *(unk_func_8220AC64_pair *)&sCursorPosX;
         if (cur->isGate != 0 || nw->isGate != 0) {
-            func_800226C0(0x34);
+            Audio_PlayCue(0x34);
         } else {
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
     }
 }
@@ -209,7 +209,7 @@ void AreaSelect_UpdateCursorDropIn(void) {
         transition->state = 2;
         transition->unk_02 = 0;
         AreaSelect_SpawnLandingEffect(record->unk_1C, record->unk_1E);
-        func_800226C0(0x36);
+        Audio_PlayCue(0x36);
     }
 }
 
@@ -295,19 +295,19 @@ void AreaSelect_UpdateCursorIdle(void) {
             switch (rec->unk_08) {
                 case 0:
                     *(s16 *)&rec->unk_0A[0] = rec->unk_08;
-                    func_800226C0(0xA3);
+                    Audio_PlayCue(0xA3);
                     break;
                 case 1:
                     sel = 1;
-                    func_800226C0(0x37);
+                    Audio_PlayCue(0x37);
                     break;
                 case 2:
                     sel = 1;
-                    func_800226C0(0x38);
+                    Audio_PlayCue(0x38);
                     break;
                 default:
                     sel = 1;
-                    func_800226C0(0x37);
+                    Audio_PlayCue(0x37);
                     break;
             }
             if (sel) {
@@ -319,7 +319,7 @@ void AreaSelect_UpdateCursorIdle(void) {
             }
         } else if (btn & 0x4000) {
             *(s16 *)&rec->unk_0A[0] = -2;
-            func_800226C0(3);
+            Audio_PlayCue(3);
         } else if (*(u16 *)((u8 *)D_80087200 + 0xC) & 0x800) {
             AreaSelect_MoveCursorSelection(0);
         } else if (*(u16 *)((u8 *)D_80087200 + 0xC) & 0x400) {
@@ -563,7 +563,7 @@ void AreaSelect_DrawCursorShadowSprite(s32 texture) {
     width = ((AreaSelectTextureHeader *)texture)->width;
     remaining_height = ((AreaSelectTextureHeader *)texture)->height;
     y = remaining_height / 2;
-    image = func_8004CA60((u8 *)texture);
+    image = Texture_GetData((u8 *)texture);
     if (vertices != NULL) {
         fade = 1.0f - (f32)(320 - sCursorPosY) / 200.0f;
         if (fade < 0.001f) {
@@ -595,7 +595,7 @@ void AreaSelect_DrawCursorShadowSprite(s32 texture) {
             Gfx_SetVertexAttributes(vertices + 1, (s16)left_x, bottom_y, 0, 0, strip_height << 5, 255, 255, 255, 255);
             Gfx_SetVertexAttributes(vertices + 2, (s16)right_x, bottom_y, 0, (s16)(width << 5), texture_t, 255, 255, 255, 255);
             Gfx_SetVertexAttributes(vertices + 3, (s16)right_x, (s16)y, 0, (s16)(width << 5), 0, 255, 255, 255, 255);
-            func_800459AC((s32)(image + pixel_offset), ((AreaSelectTextureHeader *)texture)->format,
+            Gfx_LoadTextureBlock((s32)(image + pixel_offset), ((AreaSelectTextureHeader *)texture)->format,
                           ((AreaSelectTextureHeader *)texture)->size, width, strip_height,
                           1, 0, 2, 2, 0, 0, 0, 0);
             gSPVertex(D_800D0510++, vertices, 4, 0);
@@ -638,7 +638,7 @@ void AreaSelect_DrawCursorSprite(s32 texture) {
     width = ((AreaSelectTextureHeader *)texture)->width;
     remaining_height = ((AreaSelectTextureHeader *)texture)->height;
     y = remaining_height / 2;
-    image = func_8004CA60((u8 *)texture);
+    image = Texture_GetData((u8 *)texture);
     if (vertices != NULL) {
         fade = 1.0f - (f32)(320 - sCursorPosY) / 360.0f;
         if (fade < 0.001f) {
@@ -669,7 +669,7 @@ void AreaSelect_DrawCursorSprite(s32 texture) {
             Gfx_SetVertexAttributes(vertices + 1, (s16)left_x, bottom_y, 0, 0, strip_height << 5, 255, 255, 255, 255);
             Gfx_SetVertexAttributes(vertices + 2, (s16)right_x, bottom_y, 0, (s16)(width << 5), texture_t, 255, 255, 255, 255);
             Gfx_SetVertexAttributes(vertices + 3, (s16)right_x, (s16)y, 0, (s16)(width << 5), 0, 255, 255, 255, 255);
-            func_800459AC((s32)(image + index * (width * 48)), ((AreaSelectTextureHeader *)texture)->format,
+            Gfx_LoadTextureBlock((s32)(image + index * (width * 48)), ((AreaSelectTextureHeader *)texture)->format,
                           ((AreaSelectTextureHeader *)texture)->size, width, strip_height,
                           1, 0, 2, 2, 0, 0, 0, 0);
             gSPVertex(D_800D0510++, vertices, 4, 0);
@@ -727,9 +727,9 @@ void AreaSelect_InitCursor(s32 arg0, s32 arg1) {
     MainPool_FinalizeAllocation(pool);
     for (index = 0; index < 2; index++) {
         record = &sCursorModels[index];
-        func_8003F018((s32)record->model);
-        func_80037E3C(record->model, AreaSelect_CursorGeoCb, (void *)index);
-        func_8003F114(record->model, 0, -1, record->layout);
+        ModelRenderer_AttachDisplayObject((s32)record->model);
+        GeoNode_SetCallback(record->model, AreaSelect_CursorGeoCb, (void *)index);
+        Model_InitDisplayObject(record->model, 0, -1, record->layout);
     }
 }
 
@@ -760,7 +760,7 @@ s32 AreaSelect_StartCursorConfirm(void) {
         sCursorScaleX = 0.75f;
         sCursorScaleY = 0.75f;
         sCursorResult = -1;
-        func_800226C0(57);
+        Audio_PlayCue(57);
         result = 1;
     }
     return result;

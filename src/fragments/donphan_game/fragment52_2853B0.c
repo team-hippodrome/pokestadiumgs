@@ -9,7 +9,7 @@
 /* mkdraft:func_86406EF0 begin */
 #include "fragment64_shared.h"
 extern void func_8003F210(void *, s32);
-extern void func_8002781C(s32, u8, void *);
+extern void Audio_PlaySoundForPlayer(s32, u8, void *);
 
 
 void func_86406EF0(void) {
@@ -22,7 +22,7 @@ void func_86406EF0(void) {
     case 2:
         if (D_87F119DC->unk_64 != 1) {
             func_8003F210(((u8 *)D_87F119DC) + 0x24, 1);
-            ModelAnim_SetFrame(((u8 *)D_87F119DC) + 0x24, (s16)(func_8003570C() % 7U));
+            ModelAnim_SetFrame(((u8 *)D_87F119DC) + 0x24, (s16)(Math_NextLcg() % 7U));
         }
         *(f32 *)(node + 0x18) += 3.5f;
         D_87F119DC->unk_48.x += D_87F119DC->unk_10.x * *(f32 *)(node + 0x18);
@@ -30,7 +30,7 @@ void func_86406EF0(void) {
         D_87F119DC->unk_48.z += D_87F119DC->unk_10.z * *(f32 *)(node + 0x18);
         if (ModelAnim_HasCrossedFrame(((u8 *)D_87F119DC) + 0x24, 1) != 0) {
             func_87C03B60((u8 *)D_86416C00 + 0xCEC8, ((u8 *)D_87F119DC) + 0x48, node + 0x58);
-            func_8002781C(0x5F00, *(u8 *)(node + 3), node + 0x58);
+            Audio_PlaySoundForPlayer(0x5F00, *(u8 *)(node + 3), node + 0x58);
         }
         break;
     }
@@ -58,10 +58,10 @@ void func_8640708C(void) {
     for (i = 0; i < *(s32 *)((u8 *)D_86416C00 + 0xE0); i++) {
         node = func_87F025B8((u8 *)D_86416C00 + 0xE0, func_86406EF0);
         if (node != NULL) {
-            func_8003F1DC(node + 0x24);
-            func_8003F114(node + 0x24, 0, -1, *(void **)((u8 *)D_86416C00 + 0x788 + i * 4));
+            ModelRenderer_ClearDisplayObject(node + 0x24);
+            Model_InitDisplayObject(node + 0x24, 0, -1, *(void **)((u8 *)D_86416C00 + 0x788 + i * 4));
             func_8003F210(node + 0x24, 0);
-            ModelAnim_SetFrame(node + 0x24, (s16)(func_8003570C() & 0xF));
+            ModelAnim_SetFrame(node + 0x24, (s16)(Math_NextLcg() & 0xF));
             rec = (u8 *)D_86416C00 + 0xCB8C + i * 0x5C;
             *(u8 **)(node + 0x20) = rec;
             func_87F06430(node + 0x48, i);
@@ -73,7 +73,7 @@ void func_8640708C(void) {
             *(f32 *)(node + 0x10) = 0.0f - D_80088014 / D_80089014 * 1000.0f * 1.3333334f * -0.465625f;
             *(f32 *)(node + 0x14) = -100.0f - *(f32 *)(node + 0x4C);
             *(f32 *)(node + 0x18) = 1000.0f - *(f32 *)(node + 0x50);
-            func_80035A10((void *)(node + 0x10));
+            Vec3f_Normalize((void *)(node + 0x10));
             *(f32 *)(rec + 0x18) = 0.0f;
         }
     }

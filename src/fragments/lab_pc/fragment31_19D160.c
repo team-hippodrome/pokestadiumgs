@@ -59,7 +59,7 @@ s32 func_88229FB0(void) {
 
     state = (u8 *)D_882348D0 + 0x28;
     if (D_80087200->buttonsPressed & 0x4000) {
-        func_800226C0(0x48);
+        Audio_PlayCue(0x48);
         if (D_882348D0->unk_98 != 0) {
             D_882348D0->unk_98 = 0;
             *(s32 *)(state + 0x24) = 1;
@@ -71,19 +71,19 @@ s32 func_88229FB0(void) {
             if (CACHE->count == 0 ||
                 (CACHE->count == 1 && (*(u16 *)D_88234758 & 0x20) &&
                  *(s32 *)(FLAGS + 0x18) == 3)) {
-                func_800226C0(0x49);
+                Audio_PlayCue(0x49);
             } else {
-                func_800226C0(0x47);
+                Audio_PlayCue(0x47);
                 D_882348D0->unk_98 = 1;
                 *(s32 *)(state + 0x24) = 2;
             }
         } else {
             func_8821C2F4();
             if (*(s16 *)(state + 0x28) == 4) {
-                func_800226C0(0x137);
+                Audio_PlayCue(0x137);
                 func_8821B980(0x20, 0);
             } else {
-                func_800226C0(0x5C);
+                Audio_PlayCue(0x5C);
                 if (*(s16 *)(state + 0x28) == 3) {
                     *(s32 *)(FLAGS + 0x18) = D_882348D0->unk_9C + 3;
                     *(u8 *)(FLAGS + 0x1C) =
@@ -123,7 +123,7 @@ s32 func_88229FB0(void) {
 }
 
 /* mkdraft:func_8822A2B4 begin */
-extern void func_80048E30(u8 *, s32, s32, const char *, s32);
+extern void Font_DrawString(u8 *, s32, s32, const char *, s32);
 extern void func_88002820(s32, s32, s32, s32, s32, s32, s32);
 extern void func_8821D930(s32);
 
@@ -140,39 +140,39 @@ void func_8822A2B4(void) {
     s16 x;
     s16 y;
 
-    func_800498C4();
-    func_800496A4(4, 1);
+    Font_ResetDrawState();
+    Font_SetActive(4, 1);
     // unk_50: 3 selects the screen whose title bar and deck-name caption are drawn.
     if (D_882348D0->unk_50 == 3) {
         x = *(s16 *)(((u8 *)D_882348D0->unk_04) + 0xC) + 0x13;
         if (D_882347C4[0xC] == 0) {
-            func_8004989C(0x14);
-            func_80048E30(D_8800687C, x, 0x90, func_8004C874(0x25, 0x57), 1);
+            Font_SetLineHeight(0x14);
+            Font_DrawString(D_8800687C, x, 0x90, Text_GetString(0x25, 0x57), 1);
         } else {
             func_88002820(x, 0x90, 0, ((u8 *)D_882348D0) + 0x78, D_882347C4[0xC], 4, ((u8 *)D_882348D0) + 0xA0);
         }
     }
-    func_80048E30(D_8800687C, 0xB2, 0x142, func_8004C874(0x25, 0x56), 1);
-    func_800496A4(8, 1);
+    Font_DrawString(D_8800687C, 0xB2, 0x142, Text_GetString(0x25, 0x56), 1);
+    Font_SetActive(8, 1);
     // Rows 1 and 2 tint the label text; row 0 keeps the color left by the previous screen.
     for (row = 0, y = 0x15A; row < 3U; row++, y += 0x1A) {
         switch (row) {
         case 1:
-            func_8004972C(D_8823370C[0], D_8823370C[1], D_8823370C[2], 0xFF);
+            Font_SetEnvColor(D_8823370C[0], D_8823370C[1], D_8823370C[2], 0xFF);
             break;
         case 2:
-            func_8004972C(D_8823370C[3], D_8823370C[4], D_8823370C[5], 0xFF);
+            Font_SetEnvColor(D_8823370C[3], D_8823370C[4], D_8823370C[5], 0xFF);
             break;
         }
-        func_80048E30(D_8800687C, 0xB6, y, func_8004C874(0x25, row + 0x50), 1);
+        Font_DrawString(D_8800687C, 0xB6, y, Text_GetString(0x25, row + 0x50), 1);
     }
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     for (row = 0, y = 0x15A; row != 3; y += 0x1A, row++) {
-        func_80048E30(D_8800687C, 0x100, y, func_8004C874(0x25, row + 0x53), 1);
+        Font_DrawString(D_8800687C, 0x100, y, Text_GetString(0x25, row + 0x53), 1);
     }
     func_8821D930(((u8 *)D_882348D0) + 0xC);
     if (D_882348D0->unk_98 != 0) {
-        func_8004B314(x - 6, D_882348D0->unk_9C * 0x14 + 0x8A, *(u16 *)(((u8 *)D_882348D0->unk_04) + 0x10) - 0x1D, 0x1C);
+        Ui_DrawGoldCorners(x - 6, D_882348D0->unk_9C * 0x14 + 0x8A, *(u16 *)(((u8 *)D_882348D0->unk_04) + 0x10) - 0x1D, 0x1C);
     }
 }
 /* mkdraft:func_8822A2B4 end */
@@ -180,7 +180,7 @@ void func_8822A2B4(void) {
 
 extern u8 D_88234758[];
 extern u8 *D_882347C4;
-extern s32 func_80049290(s32 font, s32 flags, s32 text);
+extern s32 Font_MeasureString(s32 font, s32 flags, s32 text);
 extern s32 func_88002958();
 extern s32 func_88002AA8();
 extern s32 func_88004804();
@@ -193,7 +193,7 @@ void func_8822A534(void) {
 
     D_882348D0 = (s32)Util_Malloc(0xB0);
     for (i = 0; i < 5; i++) {
-        *(s32 *)((u8 *)D_882348D0 + i * 4 + 0x5C) = func_8004C874(0x25, i + 0x4B);
+        *(s32 *)((u8 *)D_882348D0 + i * 4 + 0x5C) = Text_GetString(0x25, i + 0x4B);
     }
 
     i = 0;
@@ -231,7 +231,7 @@ void func_8822A534(void) {
     }
 
     func_88002AA8((u8 *)D_882348D0 + 0x28, 0, (u8 *)D_882348D0 + 0x5C, 5, 8, 1, 6, 0, 0, 0, 0, 0, 0, &state);
-    *(s32 *)((u8 *)D_882348D0 + 0x14) = func_8004C874(0x25, 0x4A);
+    *(s32 *)((u8 *)D_882348D0 + 0x14) = Text_GetString(0x25, 0x4A);
     *(s32 *)((u8 *)D_882348D0 + 0x10) = 0;
     *(s32 *)((u8 *)D_882348D0 + 0x18) = 4;
     *(s16 *)((u8 *)D_882348D0 + 0x1C) = 1;
@@ -246,7 +246,7 @@ void func_8822A534(void) {
 
     if (D_882347C4[0xC] == 0) {
         *(s16 *)((u8 *)((s32)D_882348D0->unk_04) + 0x10) =
-            func_80049290(4, 1, func_8004C874(0x25, 0x57));
+            Font_MeasureString(4, 1, Text_GetString(0x25, 0x57));
     } else {
         *(s16 *)((u8 *)((s32)D_882348D0->unk_04) + 0x10) =
             func_88002958((u8 *)D_882348D0 + 0x78, D_882347C4[0xC], 4, 1);

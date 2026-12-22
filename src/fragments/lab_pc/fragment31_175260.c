@@ -186,14 +186,14 @@ s32 func_882025B4(u32 mode, u8 slot) {
     return result;
 }
 
-extern s32 func_80063754(s32);
+extern s32 Item_IsMail(s32);
 extern u8 *func_8820137C(u8 *);
 extern void func_88A017B4(u8, s16);
 
 void func_882026A4(u8 *arg0, s32 arg1) {
     u8 *obj = NULL;
 
-    if (func_80063754(arg0[9])) {
+    if (Item_IsMail(arg0[9])) {
         obj = func_8820137C(arg0);
         if (arg1 == 2 || arg1 == 3 || arg1 == 4) {
             func_88203A58(obj);
@@ -203,7 +203,7 @@ void func_882026A4(u8 *arg0, s32 arg1) {
         case 0:
         case 1:
             if (obj != NULL) {
-                if (!func_80063754(obj[0x75])) {
+                if (!Item_IsMail(obj[0x75])) {
                     obj[0x75] = arg0[9];
                 }
                 func_88203ED8(obj, (arg1 == 0) ? 1 : 3);
@@ -233,15 +233,15 @@ void func_882026A4(u8 *arg0, s32 arg1) {
 //@src/fragments/31/fragment31_189760.c
 
 extern s32 func_88A008CC(u8 *);
-extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
+extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
 
 
 
 // Draws the three-part readout for one record `arg0`: its first byte is a species id,
 // which func_88201FE0 resolves to the six-byte-stride table index used by the
 // func_80062D5x accessors. Rows are "%s%d" at (arg5, arg1), "%s%s" or "%s%d" at
-// (arg3, arg2), the 0-100 scaled func_80062DD4 byte at (arg6, arg2), then two icon
-// strings via func_80048E30.
+// (arg3, arg2), the 0-100 scaled Move_GetAccuracy byte at (arg6, arg2), then two icon
+// strings via Font_DrawString.
 //@src/fragments/31/fragment31_175260.c
 
 
@@ -249,7 +249,7 @@ void func_882027F0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
     // Stack slots follow the target with locals declared in this order: named slots
     // fill downward from 0x47, and the first free word after sp2C is 0x24 (0x28 stays
     // a hole). Declaring any further local takes 0x24 and moves the sp46 spill (the
-    // func_80062D5C result across the else-branch func_8004C874 call) to 0x20.
+    // Move_GetPower result across the else-branch Text_GetString call) to 0x20.
     u8 sp47;
     u8 sp46;
     s8 sp45;
@@ -263,40 +263,40 @@ void func_882027F0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
     sp47 = func_88201FE0(arg0);
     func_880006E0(&D_88005FA0);
     if (sp47 != 0) {
-        sp46 = func_80062D5C(sp47);
-        sp45 = func_80062D98(sp47);
-        sp30 = (s32) func_8004C874(0x1F, 0xB);
-        sp37 = func_80062E10(sp47);
-        func_800495F8(arg5, arg1, 0, "%s%d", sp30, sp37);
+        sp46 = Move_GetPower(sp47);
+        sp45 = Move_GetType(sp47);
+        sp30 = (s32) Text_GetString(0x1F, 0xB);
+        sp37 = Move_GetBasePp(sp47);
+        Font_PrintfAligned(arg5, arg1, 0, "%s%d", sp30, sp37);
         if ((sp46 == 0) || (sp46 == 1)) {
-            sp2C = (s32) func_8004C874(0x1F, 0xC);
-            func_800495F8(arg3, arg2, 0, "%s%s", sp2C, func_8004C874(0x1F, 0xE));
+            sp2C = (s32) Text_GetString(0x1F, 0xC);
+            Font_PrintfAligned(arg3, arg2, 0, "%s%s", sp2C, Text_GetString(0x1F, 0xE));
         } else {
-            func_800495F8(arg3, arg2, 0, "%s%d", func_8004C874(0x1F, 0xC), sp46);
+            Font_PrintfAligned(arg3, arg2, 0, "%s%d", Text_GetString(0x1F, 0xC), sp46);
         }
-        sp30 = (s32) func_8004C874(0x1F, 0xD);
-        sp37 = func_80062DD4(sp47);
+        sp30 = (s32) Text_GetString(0x1F, 0xD);
+        sp37 = Move_GetAccuracy(sp47);
         // Both rounding operands are named f32 locals. uopt commutes add.s only when
         // one side is an interior expression node; with two leaves source order decides,
         // giving the bias first (add.s $ft2,$fv0,$ft1) as in the target.
-        if (((f32) (func_80062DD4(sp47) * 0x64) / 255.0f) > 0.0f) {
+        if (((f32) (Move_GetAccuracy(sp47) * 0x64) / 255.0f) > 0.0f) {
             var_fv0 = 0.5f;
         } else {
             var_fv0 = -0.5f;
         }
         var_fv1 = (f32) (sp37 * 0x64) / 255.0f;
-        func_800495F8(arg6, arg2, 0, "%s%d", sp30, (s32) (var_fv0 + var_fv1));
+        Font_PrintfAligned(arg6, arg2, 0, "%s%d", sp30, (s32) (var_fv0 + var_fv1));
         func_880006E0(func_88000510(&sp40, sp45));
-        func_80048E30((u8 *) D_8800687C, arg3, arg1, (const char *) func_80062CE0(sp47), 1);
-        func_80048E30((u8 *) D_8800687C, arg4, arg1, (const char *) func_80063270(sp45), 1);
+        Font_DrawString((u8 *) D_8800687C, arg3, arg1, (const char *) Move_GetName(sp47), 1);
+        Font_DrawString((u8 *) D_8800687C, arg4, arg1, (const char *) Type_GetName(sp45), 1);
         func_880006E0(&D_88005FA0);
         return;
     }
     // The mode select stays inline: naming it would take a stack slot and make the tail
     // call result spill instead of staying in $v0 for the beqz/or pair.
-    sp30 = (s32) func_8004C874(func_88A008CC(arg0) != 0 ? 0xB : 9, *arg0 - 1);
+    sp30 = (s32) Text_GetString(func_88A008CC(arg0) != 0 ? 0xB : 9, *arg0 - 1);
     if (sp30 != 0) {
-        func_80048E30((u8 *) D_8800687C, arg3, arg1, (const char *) sp30, 1);
+        Font_DrawString((u8 *) D_8800687C, arg3, arg1, (const char *) sp30, 1);
     }
 }
 /* mkdraft:func_882027F0 end */
@@ -410,9 +410,9 @@ void func_88202FA0(void *a0, u8 *a1) {
 // They are declared s32 here because the target tail-returns their v0, and
 // the second parameter must be u8 for the target's register allocation
 // (declaring it s32 scores 505).
-extern s32 func_80063C90(u8 arg0, u8 arg1);
+extern s32 Pokemon_CanLearnGen2MachineMove(u8 arg0, u8 arg1);
 extern s32 func_80063EE4(u8 arg0, u8 arg1);
-extern s32 func_80063F18(u8 arg0, u8 arg1);
+extern s32 Pokemon_CanLearnMoveByGen1Machine(u8 arg0, u8 arg1);
 
 
 s32 func_88202FD4(u8 *arg0, u8 *arg1) {
@@ -439,9 +439,9 @@ s32 func_88202FD4(u8 *arg0, u8 *arg1) {
         case 3:
             return func_80063EE4(p[8], value);
         case 4:
-            return func_80063F18(p[8], value);
+            return Pokemon_CanLearnMoveByGen1Machine(p[8], value);
         default:
-            return func_80063C90(p[8], value);
+            return Pokemon_CanLearnGen2MachineMove(p[8], value);
         }
     }
 
@@ -517,7 +517,7 @@ void func_882033B0(u8 *arg0, u8 *arg1) {
         }
     } else if (func_88202158(arg1, 8)) {
         arg0[0x25] += 1;
-        *(s32 *)(arg0 + 0x10) = func_80061B88(arg0[8], arg0[0x25]);
+        *(s32 *)(arg0 + 0x10) = Pokemon_ExpForLevel(arg0[8], arg0[0x25]);
         type = 2;
     } else if (func_88202158(arg1, 0x10)) {
         if ((*(u16 *)(arg0 + 0x14) += 0xA00) >= 0x6401) {

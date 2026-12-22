@@ -12,16 +12,18 @@
 
 extern void Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
-extern void func_80055948(s32);
+extern void Save_EnsureBankLoaded(s32);
 extern void Display_ClearFramebufferLine(s32);
 extern void func_8005777C(void);
 extern void func_8005ADD8(s32);
 extern void func_8005A364(s32);
-extern void func_80051D64(s32, s32);
-extern void func_80054E48(s32);
+extern void Save_CommitTypedRecord(s32, s32);
+extern void Save_FlushBank(s32);
 
 
-void func_80065F50(void) {
+/* Game state 4: GB Tower. Runs the Transfer Pak select screen, then starts the
+ * Game Boy emulator for the chosen port and stops it when the player leaves. */
+void Game_State04_GbTower(void) {
     Struct_80065F50_sp40 sp40;
     Struct_80065F50_sp38 sp38;
     Struct_80065F50_sp30 sp30;
@@ -39,12 +41,12 @@ void func_80065F50(void) {
     main_pool_pop_state(0x656D736C);
 
     if (s0 >= 0 && s0 < 4) {
-        func_80064C94(s0);
+        GbSave_SetActivePort(s0);
         Audio_EnableModeFlag();
         Audio_ResetRequestId();
         main_pool_push_state(0x656D626B);
-        func_80055948(3);
-        func_80054210(&sp38);
+        Save_EnsureBankLoaded(3);
+        Save_GetGbTowerSettings(&sp38);
 
         sp40.unk2 = sp38.unk0;
         sp40.unk3 = sp38.unk1;
@@ -57,15 +59,15 @@ void func_80065F50(void) {
         Display_ClearFramebufferLine(1);
         Display_WaitForFrames(3);
         Audio_SetProcessingEnabled(1);
-        func_80050994(&sp40);
+        GbTower_Start(&sp40);
         s0 = GbTower_RecvExitMesg();
-        func_80050B40(&sp40);
+        GbTower_Stop(&sp40);
         Display_ClearFramebufferLine(1);
         Display_WaitForFrames(3);
         Audio_SetProcessingEnabled(0);
 
         if (s0 != 0) {
-            Game_ShutdownAndLoadFragment(func_80064C88(), s0);
+            Game_ShutdownAndLoadFragment(GbSave_GetActivePort(), s0);
         }
         main_pool_pop_state(0x656D756C);
         main_pool_push_state(0x656D626B);
@@ -75,23 +77,23 @@ void func_80065F50(void) {
         }
 
         for (s0 = 0; s0 < 4; s0++) {
-            if (func_80064C88() == s0) {
-                func_8005ADD8(func_80064C88());
+            if (GbSave_GetActivePort() == s0) {
+                func_8005ADD8(GbSave_GetActivePort());
             } else {
                 func_8005A364(s0);
             }
         }
 
-        func_80055948(3);
-        func_80054210(&sp38);
+        Save_EnsureBankLoaded(3);
+        Save_GetGbTowerSettings(&sp38);
 
         sp38.unk0 = sp40.unk2;
         sp38.unk1 = sp40.unk3;
         sp38.unk4 = sp40.unk0;
-        func_80054248(&sp38);
+        Save_SetGbTowerSettings(&sp38);
 
-        func_80051D64(0x14, 0);
-        func_80054E48(3);
+        Save_CommitTypedRecord(0x14, 0);
+        Save_FlushBank(3);
         main_pool_pop_state(0x656D626B);
     }
 

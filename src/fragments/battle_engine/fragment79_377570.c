@@ -86,7 +86,7 @@ void func_84107E70(void) {
     u32 source;
 
     ptr = D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
         D_84190170 = NULL;
@@ -106,7 +106,7 @@ void func_84107F18(void) {
     u32 source;
 
     ptr = D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
         D_84190170 = NULL;
@@ -126,7 +126,7 @@ void func_84107FC4(void) {
     u32 source;
 
     ptr = D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
         D_84190170 = NULL;
@@ -145,7 +145,7 @@ void func_84108060(void) {
     u32 source;
 
     ptr = D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
         D_84190170 = NULL;
@@ -164,7 +164,7 @@ void func_841080F8(void) {
     u32 source;
 
     ptr = D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
         D_84190170 = NULL;
@@ -183,7 +183,7 @@ void func_84108190(void) {
     u32 source;
 
     ptr = D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
         D_84190170 = NULL;
@@ -202,7 +202,7 @@ void func_84108228(void) {
     u32 source;
 
     ptr = D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
         D_84190170 = NULL;
@@ -221,7 +221,7 @@ void func_841082C0(void) {
     u32 source;
 
     ptr = D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
         D_84190170 = NULL;
@@ -239,7 +239,7 @@ void func_84108358(void) {
     s32 index;
 
     index = func_8411E1F8(D_84190194);
-    if (func_8006456C(((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04) == 1) {
+    if (Pokemon_IsShinyDvs(((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04) == 1) {
         D_8416A210 = 1;
     } else {
         D_8416A210 = 0;

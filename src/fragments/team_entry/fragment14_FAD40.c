@@ -167,7 +167,7 @@ void func_81302E58(void *arg0, s32 arg1) {
 /* mkdraft:func_81302EE4 begin */
 extern void func_8160A994(u8 *arg0);
 extern void func_8160B8A8(u8 *arg0, s32 arg1, s32 arg2);
-extern u8 *func_8004D878(u8 *arg0, s32 arg1, u8 *arg2);
+extern u8 *Icon_LoadForPokemon(u8 *arg0, s32 arg1, u8 *arg2);
 
 
 void func_81302EE4(unk_func_81303648 *arg0, u8 *arg1, const u8 *arg2, s32 arg3, unk_D_81302EE4_party *arg4, s32 arg5) {
@@ -193,7 +193,7 @@ void func_81302EE4(unk_func_81303648 *arg0, u8 *arg1, const u8 *arg2, s32 arg3, 
                 // claim is what colours the load $t3 and the following li's
                 // $t4/$t5/$t6; the plain word assignment scores 40 (load in $t2).
                 *(MonWord *)&slot->unk_078 = *(MonWord *)&party->unk_58;
-                func_8004D878(slot->unk_080, 0, (u8 *)&slot->mon);
+                Icon_LoadForPokemon(slot->unk_080, 0, (u8 *)&slot->mon);
             } else {
                 slot->mon.species = 0;
             }
@@ -487,7 +487,7 @@ void func_813038D0(unk_func_81303648 *arg0) {
     }
     if (order >= 0) {
         arg0->slots[index].mon.unk_01 = order;
-        func_800226C0(2);
+        Audio_PlayCue(2);
         index++;
         if (index >= 6 || arg0->slots[index].mon.species == 0) {
             arg0->unk_4DBD = 4;
@@ -497,7 +497,7 @@ void func_813038D0(unk_func_81303648 *arg0) {
         }
     } else {
         arg0->slots[index].mon.unk_01 = 0;
-        func_800226C0(3);
+        Audio_PlayCue(3);
         index--;
         if (index < 0) {
             arg0->unk_4DBD = 4;
@@ -542,7 +542,7 @@ void func_81303A88(unk_func_81303648 *arg0) {
         if (arg0->slots[func_8160A920((u8 *)arg0)].mon.species == 0) {
             return;
         }
-        func_800226C0(2);
+        Audio_PlayCue(2);
         func_81311C18((s32)arg0->unk_4DA0->unk_00074);
         arg0->unk_4DBD = 9;
     } else if (held & 0x4000) {
@@ -552,11 +552,11 @@ void func_81303A88(unk_func_81303648 *arg0) {
                 last = 0;
             }
             arg0->slots[0].unk_008 = last;
-            func_800226C0(3);
+            Audio_PlayCue(3);
             arg0->unk_4DBD = 12;
             func_81311C18((s32)arg0->unk_4DA0->unk_00074);
         } else {
-            func_800226C0(3);
+            Audio_PlayCue(3);
             arg0->unk_4DBD = 4;
             func_81311C18((s32)arg0->unk_4DA0->unk_00074);
         }
@@ -892,7 +892,7 @@ s32 func_8130456C(u8 *arg0, u8 *arg1) {
         base = arg0 + i;
         if (base[0x20] != 0) {
             entry = base + 0x20;
-            if (func_80071210(*(s32 *)(*(u8 **)(*(u8 **)(arg0 + 0x4DA0) + 0x1A148) + 0x940)) != 0) {
+            if (Rules_AllowsDuplicateSpecies(*(s32 *)(*(u8 **)(*(u8 **)(arg0 + 0x4DA0) + 0x1A148) + 0x940)) != 0) {
                 if (*(s32 *)(arg1 + 0x58) == *(s32 *)(entry + 0x58)) {
                     return 0;
                 }
@@ -933,7 +933,7 @@ void func_81304788(u8 *arg0, s32 *arg1, s32 arg2) {
     s32 i;
     u8 *record;
     func_81601A38(arg1, 0);
-    if (func_80071230(*(void **)(*(u8 **)((u8 *)(*(s32 *)(arg0 + 0x4DA0) + 0x20000) - 0x5EB8) + 0x940)) != 0) return;
+    if (Rules_AllowsDuplicateItems(*(void **)(*(u8 **)((u8 *)(*(s32 *)(arg0 + 0x4DA0) + 0x20000) - 0x5EB8) + 0x940)) != 0) return;
     if (arg2 >= 0 && arg2 < 6) {
         i = arg2 * 0xCE8;
         record = arg0 + i;
@@ -952,7 +952,7 @@ void func_81304788(u8 *arg0, s32 *arg1, s32 arg2) {
     }
 }
 
-s32 func_81304884(u8 *arg0, s32 arg1) { u8 *record; s32 count; record = arg0 + 0x20; if (func_80071230(*(u8 **)(*(u8 **)((u8 *)(u32)(*(s32 *)(arg0 + 0x4DA0) + 0x20000) - 0x5EB8) + 0x940)) != 0) return 0; count = 6; do { if (record[0] != 0 && record[1] == arg1) return 1; record += 0xCE8; count--; } while (count != 0); return 0; }
+s32 func_81304884(u8 *arg0, s32 arg1) { u8 *record; s32 count; record = arg0 + 0x20; if (Rules_AllowsDuplicateItems(*(u8 **)(*(u8 **)((u8 *)(u32)(*(s32 *)(arg0 + 0x4DA0) + 0x20000) - 0x5EB8) + 0x940)) != 0) return 0; count = 6; do { if (record[0] != 0 && record[1] == arg1) return 1; record += 0xCE8; count--; } while (count != 0); return 0; }
 
 extern void func_8160B5BC(void *arg0, s16 *arg1);
 void func_813049AC(u8 *arg0, s16 *arg1) {

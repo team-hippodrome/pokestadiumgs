@@ -50,7 +50,7 @@ extern unk_func_87F0277C *D_87F119DC;
 extern void *D_87F119D8;
 
 
-/* Byte buffer in fragment 64's overlay that fragments 47-61 pass to func_8003F03C/func_87F0252C
+/* Byte buffer in fragment 64's overlay that fragments 47-61 pass to ModelRenderer_AttachDisplayObjectTo/func_87F0252C
  * (every use is address-only). */
 extern u8 D_87F15B70[];
 

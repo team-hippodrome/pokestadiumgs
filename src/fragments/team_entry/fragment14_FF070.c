@@ -269,9 +269,9 @@ s32 func_81307600(void *arg0p, s32 arg1)
     {
       handle = 0;
     }
-    if ((((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8 < 4) && (((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8 >= 0) && (func_8005CB38(((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8, 0x21) >= arg1))
+    if ((((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8 < 4) && (((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8 >= 0) && (GbSave_GetRecordListCount(((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8, 0x21) >= arg1))
     {
-      deck = func_8006218C(mode, ((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8, handle, 0);
+      deck = Deck_Open(mode, ((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8, handle, 0);
       if (deck != 0)
       {
         while (Deck_ReadEntries(buffer, 1, deck) != 0)
@@ -287,7 +287,7 @@ s32 func_81307600(void *arg0p, s32 arg1)
             }
           i++;
         }
-        func_80062304(deck);
+        Deck_Close(deck);
       }
     }
   }
@@ -308,7 +308,7 @@ s32 func_81307600(void *arg0p, s32 arg1)
 }
 /* mkdraft:func_81307600 end */
 
-extern void func_8004D878(u8 *, s32, u8 *);
+extern void Icon_LoadForPokemon(u8 *, s32, u8 *);
 #define ST ((F8130785C_Tail *)((u8 *)arg0 + 0x10000))
 #define ENTRY(n) (((u8 (*)[0xCE8])arg1)[n])
 
@@ -332,11 +332,11 @@ s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
     }
     if (ST->unk_137F4 < ST->unk_137FB) {
         record = &((F8130785C_State *)arg0)->records[ST->unk_137F4];
-        if (ST->unk_137F8 < 4 && ST->unk_137F8 >= 0 && func_8005CB38(ST->unk_137F8, 0x21) >= ST->unk_137F4) {
+        if (ST->unk_137F8 < 4 && ST->unk_137F8 >= 0 && GbSave_GetRecordListCount(ST->unk_137F8, 0x21) >= ST->unk_137F4) {
             if (ST->unk_137F4 == 0) {
-                deck = func_8006218C(0x20, ST->unk_137F8, 0, 0);
+                deck = Deck_Open(0x20, ST->unk_137F8, 0, 0);
             } else {
-                deck = func_8006218C(0x21, ST->unk_137F8, ST->unk_137F4 - 1, 0);
+                deck = Deck_Open(0x21, ST->unk_137F8, ST->unk_137F4 - 1, 0);
             }
             if (deck != NULL) {
                 i = arg2 * 4;
@@ -344,17 +344,17 @@ s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
                     if (i < record->count) {
                         idx = func_81306EE0(arg0, ST->unk_137F4);
                         buf[count] = record->items[idx][i];
-                        if (func_8006236C(deck, buf[count]) != 0) {
+                        if (Deck_SetCursor(deck, buf[count]) != 0) {
                             count += Deck_ReadEntries(ENTRY(k), 1, deck);
                             if (ST->unk_137F4 == 0) {
-                                func_800619E8(ENTRY(k));
+                                Pokemon_RecalcStats(ENTRY(k));
                             }
-                            func_80061F44(ENTRY(k));
+                            Pokemon_HealFully(ENTRY(k));
                         }
                         i++;
                     }
                 }
-                func_80062304(deck);
+                Deck_Close(deck);
             }
         }
     } else if (ST->unk_137B0 != NULL) {
@@ -364,7 +364,7 @@ s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
             if (i < ST->unk_137B0[0]) {
                 idx = func_81306EE0(arg0, ST->unk_137F4);
                 buf[count] = rec2->items[idx][i];
-                func_80071E48(ENTRY(count), ((u8 (*)[0x18])ST->unk_137B0)[buf[count]] + 4);
+                Pokemon_FromPresetRecord(ENTRY(count), ((u8 (*)[0x18])ST->unk_137B0)[buf[count]] + 4);
                 i++;
                 ENTRY(count)[0x1E] |= 4;
                 count++;
@@ -372,7 +372,7 @@ s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
         }
     }
     for (i = 0; i < count; i++) {
-        func_8004D878(ENTRY(i) + 0x60, 0, ENTRY(i));
+        Icon_LoadForPokemon(ENTRY(i) + 0x60, 0, ENTRY(i));
         if (ST->unk_137F4 >= ST->unk_137FB) {
             ENTRY(i)[0x58] = 5;
         } else {
@@ -523,7 +523,7 @@ extern void func_81605950(void);
 extern void *func_8160771C(u16 arg0, u16 arg1, u16 arg2);
 extern void func_816059CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *color);
 extern s32 func_8130456C(void *, void *);
-extern void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);
+extern void Icon_Draw(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);
 extern s32 func_81601EAC(u8, u8);
 extern void func_81608550(s32, s32, s32, s32, f32);
 extern void func_8160324C(f32 alpha);
@@ -563,13 +563,13 @@ void func_81308078(u8 *arg0, s16 x0, s16 y, s16 x1, s16 y1, F14Mon *arg5) {
     for (i = 0; i < 4; i++) {
         if (sx <= x1 + 0x224 && sx + 0x80 >= x1) {
             if (arg5[i].species != 0) {
-                func_8004D998(sx + 2, y + 2, arg5[i].icon, 0, 1);
+                Icon_Draw(sx + 2, y + 2, arg5[i].icon, 0, 1);
             }
         }
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
-    func_800496A4(4, 1);
+    Font_ResetDrawState();
+    Font_SetActive(4, 1);
     for (i = 0; i < 4; i++) {
         if (sx <= x1 + 0x224 && sx + 0x80 >= x1) {
             if (arg5[i].species != 0) {
@@ -577,20 +577,20 @@ void func_81308078(u8 *arg0, s16 x0, s16 y, s16 x1, s16 y1, F14Mon *arg5) {
                     // FAKE: empty then-branch (retail branch layout)
                 } else {
                     if (func_8130456C(OWNER, &arg5[i])) {
-                        func_8004972C(0xFF, 0xFF, 0xFF, (s32)(SCALE * 255.00f / 16));
+                        Font_SetEnvColor(0xFF, 0xFF, 0xFF, (s32)(SCALE * 255.00f / 16));
                     } else {
-                        func_8004972C(0x96, 0x96, 0x96, (s32)(SCALE * 255.000f / 16));
+                        Font_SetEnvColor(0x96, 0x96, 0x96, (s32)(SCALE * 255.000f / 16));
                     }
-                    func_800496A4(4, 1);
-                    func_800495BC(sx + 0x29, y + 2, arg5[i].name);
-                    func_800496A4(4, -1);
-                    sprintf(buf, "%s %d", func_8004C874(0xD, 0x15), arg5[i].level);
-                    func_800495BC(sx + 0x29, y + 0x16, buf);
+                    Font_SetActive(4, 1);
+                    Font_Printf(sx + 0x29, y + 2, arg5[i].name);
+                    Font_SetActive(4, -1);
+                    sprintf(buf, "%s %d", Text_GetString(0xD, 0x15), arg5[i].level);
+                    Font_Printf(sx + 0x29, y + 0x16, buf);
                 }
             }
         }
     }
-    func_800499EC();
+    Font_EndDraw();
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, SCALE * 255.0000f / 16);
     func_8160852C();
@@ -726,7 +726,7 @@ void func_8130881C(u8 *arg0, void *arg1) {
     case 8:
     case 9:
     case 10:
-        func_8004B314((s32)fx, (s32)fy, 0x75, 0x28);
+        Ui_DrawGoldCorners((s32)fx, (s32)fy, 0x75, 0x28);
         break;
     default:
         break;
@@ -808,10 +808,10 @@ void func_81308F54(void *arg0) {
             *(u8 **)((u8 *)arg0 + 0x137AC),
             *(u8 *)((u8 *)arg0 + 0x137F7),
             ((u8 (*)[3304])table)[*(s16 *)((u8 *)arg0 + 0x137B4)], 0, flags, rect, position, mode);
-        func_800226C0(144);
+        Audio_PlayCue(144);
         ((struct unk_tail *)arg0)->state = 11;
     } else {
-        func_800226C0(5);
+        Audio_PlayCue(5);
     }
 }
 /* mkdraft:func_81308F54 end */
@@ -830,14 +830,14 @@ void func_8130911C(void *arg0) {
     }
     s->flag = 1;
     s->state = 4;
-    func_800226C0(3);
+    Audio_PlayCue(3);
     goto end;
 neg1:
     s->flag2 = 0;
     s->flag = 1;
     s->fvalue = 16.0f;
     s->state = 6;
-    func_800226C0(3);
+    Audio_PlayCue(3);
 end:
     ;
 }
@@ -850,7 +850,7 @@ void func_813091E0(void *arg0) {
     if (func_813042E4(s->value + 0x15370, s) != 0) {
         s->flag = 1;
         s->state = 4;
-        func_800226C0(2);
+        Audio_PlayCue(2);
     }
 }
 
@@ -892,7 +892,7 @@ void func_8130924C(void *arg0) {
         ((struct S *)arg0)->resource = func_81307204(((struct S *)arg0)->resource, 3);
         ((unk_8130924C_entry *)arg0)[start].data = ((struct S *)arg0)->current;
         ((struct S *)arg0)->current = ((unk_8130924C_entry *)arg0)[index].data;
-        func_800226C0(10);
+        Audio_PlayCue(10);
         func_81307C94(arg0);
         ((struct S *)arg0)->timer = 0;
         ((struct S *)arg0)->state = 0x12;
@@ -941,7 +941,7 @@ void func_81309394(void *arg0) {
 
     if (next != start) {
         ((struct S *)arg0)->index = next;
-        func_800226C0(10);
+        Audio_PlayCue(10);
         ((struct S *)arg0)->resource = func_81307204(((struct S *)arg0)->resource, 3);
         ((unk_8130924C_entry *)arg0)[start].data = ((struct S *)arg0)->current;
         ((struct S *)arg0)->current = ((unk_8130924C_entry *)arg0)[next].data;
@@ -967,7 +967,7 @@ void func_813094E0(void *arg0) {
         s->x = -1;
         s->y = -7;
         s->state = 9;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
 }
 
@@ -983,7 +983,7 @@ void func_81309550(void *arg0) {
         s->x = 1;
         s->y = 7;
         s->state = 9;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
 }
 
@@ -1011,7 +1011,7 @@ void func_813095C4(void *arg0, u16 arg1, s32 arg2) {
 
     if (s->count > 0) {
         if (func_8130785C(arg0, *(void **)(s->data + 0x33A4), s->count - 1)) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
             s->count--;
             s->data = *(void **)(s->data + 0x33A4);
             if (arg2 != 0) {
@@ -1037,7 +1037,7 @@ void func_813096B4(void *arg0) {
         s->x = -1;
         s->y = -2;
         s->state = 10;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     } else {
         func_813095C4(arg0, 8, 0);
     }
@@ -1061,7 +1061,7 @@ void func_81309740(void *arg0, s32 arg1, s32 arg2) {
     } State;
     State *state = (State *)((u8 *)arg0);
     if (func_8130785C(((u8 *)arg0), func_81307204(state->value, 3), (s32)(state->count + 3)) != 0) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
         state->count++;
         state->value = *(void **)((u8 *)state->value + 0x33A0);
         state->timer = (arg2 != 0) ? (state->timer - (u16)arg1) : 0;
@@ -1090,7 +1090,7 @@ void func_81309820(void *arg0) {
         var_a3->unk_137D4 = 1;
         var_a3->unk_137D6 = 2;
         var_a3->unk_137F5 = 10;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     } else {
         func_81309740(arg0, 8, 0);
     }
@@ -1109,7 +1109,7 @@ void func_813098B0(void *arg0) {
         D_8009F860 = 1;
     }
     func_81307C94(arg0);
-    func_800226C0(0x12);
+    Audio_PlayCue(0x12);
 }
 
 

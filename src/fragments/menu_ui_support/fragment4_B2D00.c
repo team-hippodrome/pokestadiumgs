@@ -48,8 +48,8 @@ void func_818047E0(s32 arg0) {
                 var_s0 += 8;
             } while (*(s16 *)((u8 *)(u32)var_s0) >= 0);
         }
-        func_8004C8C0(0x1B);
-        func_8004C8C0(0x79);
+        ResourceManager_LoadTextureFile(0x1B);
+        ResourceManager_LoadTextureFile(0x79);
     }
 }
 
@@ -231,28 +231,28 @@ void WidgetState_RefreshTransitionStatus(void *arg0) {
         list++;
     }
     if (flags.enter_left != 0) {
-        func_800226C0(165);
+        Audio_PlayCue(165);
     }
     if (flags.enter_right != 0) {
-        func_800226C0(166);
+        Audio_PlayCue(166);
     }
     if (flags.enter_other != 0) {
-        func_800226C0(169);
+        Audio_PlayCue(169);
     }
     if (flags.leave_left != 0) {
-        func_800226C0(167);
+        Audio_PlayCue(167);
     }
     if (flags.leave_right != 0) {
-        func_800226C0(168);
+        Audio_PlayCue(168);
     }
     if (flags.leave_other != 0) {
-        func_800226C0(170);
+        Audio_PlayCue(170);
     }
     if (flags.grow != 0) {
-        func_800226C0(172);
+        Audio_PlayCue(172);
     }
     if (flags.shrink != 0) {
-        func_800226C0(171);
+        Audio_PlayCue(171);
     }
     state->unk_2C = saved_weight;
     state->unk_34 = weighted;
@@ -538,13 +538,13 @@ void WidgetResources_DrawRecords(s32 arg0, s32 arg1, s32 arg2) {
         func_81801E3C((u8 *)arg2, (u8 *)resource->unk_1C + 72);
     }
     if (first != NULL) {
-        func_800498C4();
-        func_8004972C(255, 255, 255, (s32)(255.0f * weight));
+        Font_ResetDrawState();
+        Font_SetEnvColor(255, 255, 255, (s32)(255.0f * weight));
         while (*(s16 *)first >= 0) {
             func_81803558(first, (u8 *)arg2, weight, 0);
             first += 32;
         }
-        func_800499EC();
+        Font_EndDraw();
     }
     if (second != NULL) {
         while (*(s16 *)second >= 0) {

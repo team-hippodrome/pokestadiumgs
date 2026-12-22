@@ -10,7 +10,7 @@ void func_8821C298(void);
 void func_88001900(void);
 
 void func_88232860(void) {
-    func_800226C0(0x5E);
+    Audio_PlayCue(0x5E);
     func_8821C298();
     if (D_88234660 != 0) {
         func_88220AD0(0x17C, 0x11F);
@@ -25,7 +25,7 @@ void func_88232860(void) {
 
 
 extern void func_88201A74(void *, void *);
-extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
+extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
 
 void LabPC_DrawFieldSwapHighlights(void) {
     s32 i;
@@ -57,7 +57,7 @@ void LabPC_DrawFieldSwapLabels(void) {
     x = func_88216D98(3, 5);
     motion = (D_8800EF50.data);
     func_88230D80(&half, &alpha);
-    func_800496A4(4, 1);
+    Font_SetActive(4, 1);
     if (half >= D_8800EF50.count) {
         alpha *= -1;
         if (half == D_8800EF50.count) {
@@ -67,13 +67,13 @@ void LabPC_DrawFieldSwapLabels(void) {
             *(s32 *)(*(u8 **)motion->entries[0] + 12) = *(s32 *)(*(u8 **)motion->entries[1] + 12);
         }
     }
-    func_8004972C(255, 255, 255, alpha);
+    Font_SetEnvColor(255, 255, 255, alpha);
     for (i = 0; i != 2; i++) {
         if (motion->rows[i] != -1) {
             field = motion->entries[i][9];
             if ((motion->entries[i][38] & 1) == 0 && field != 0) {
-                func_80048E30(D_8800687C, x + 5, motion->rows[i] * 20 + 149,
-                    (const char *)func_800635E0(field), 1);
+                Font_DrawString(D_8800687C, x + 5, motion->rows[i] * 20 + 149,
+                    (const char *)Item_GetName(field), 1);
             }
         }
     }

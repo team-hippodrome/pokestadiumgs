@@ -9,11 +9,11 @@
 #include "26850.h"
 #include "4AC10.h"
 
-extern void func_80051D64(s32, s32);
+extern void Save_CommitTypedRecord(s32, s32);
 extern void func_82701300(void *, u8 *, s32);
 
 extern Fragment22RowOptionCounts D_82703280;
-extern void func_8002A7E8(s32);
+extern void Announcer_SetEnabled(s32);
 
 s32 func_82700DD0(s32 value) {
     OSIntMask old_mask;
@@ -213,19 +213,19 @@ void func_82701300(void *arg0, u8 *arg1, s32 arg2) {
             case 0:
                 *(s16 *)((u8 *)entry + 0x20) = arg1[0];
                 if (arg2 != 0) {
-                    func_80025C50((u32)func_80035160(arg1[0]));
+                    Audio_SetSoundMode((u32)func_80035160(arg1[0]));
                 }
                 break;
             case 1:
                 if (arg1[1] & 1) {
                     *(s16 *)((u8 *)entry + 0x20) = 0;
                     if (arg2 != 0) {
-                        func_8002A7E8(one);
+                        Announcer_SetEnabled(one);
                     }
                 } else {
                     *(s16 *)((u8 *)entry + 0x20) = 1;
                     if (arg2 != 0) {
-                        func_8002A7E8(0);
+                        Announcer_SetEnabled(0);
                     }
                 }
                 break;
@@ -249,7 +249,7 @@ s32 func_827013F0(Quad800548C4 *arg0, void *arg1) {
     s32 z = 0; // FAKE: zero index for the arg1 home store below
 
     _bzero(&D_827034E0, 0x2B4);
-    if (func_8004C8C0(0xF7) != 0) {
+    if (ResourceManager_LoadTextureFile(0xF7) != 0) {
         zp->state = 0;
         zp->unk_0a = -2;
         zp->flags |= 1;
@@ -440,7 +440,7 @@ void func_82701978(Fragment22Menu *menu) {
         }
     }
     if (previous != menu->unk_04) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     if (D_80087200->buttonsPressed & 0x8000) {
         entry = func_82700E70(2, menu->unk_04, table, 16);
@@ -451,8 +451,8 @@ void func_82701978(Fragment22Menu *menu) {
         }
         switch ((u16)(menu->unk_04 = func_82700DD0(menu->unk_04))) {
         case 0:
-            func_80025C50(func_80035160(choice->selection));
-            func_800226C0(21);
+            Audio_SetSoundMode(func_80035160(choice->selection));
+            Audio_PlayCue(21);
             break;
         case 1:
             if (choice->selection == 0) {
@@ -460,8 +460,8 @@ void func_82701978(Fragment22Menu *menu) {
             } else {
                 enabled = 0;
             }
-            func_8002A7E8(enabled);
-            func_800226C0(18);
+            Announcer_SetEnabled(enabled);
+            Audio_PlayCue(18);
             break;
         case 3:
             menu->state = 3;
@@ -471,7 +471,7 @@ void func_82701978(Fragment22Menu *menu) {
             menu->unk_10 = 0;
             menu->flags &= ~2;
             func_82701820(2, 4);
-            func_800226C0(16);
+            Audio_PlayCue(16);
             break;
         case 2:
             save_requested = 1;
@@ -489,7 +489,7 @@ void func_82701978(Fragment22Menu *menu) {
                 }
                 i++;
             } while (i != 5);
-            func_800226C0(16);
+            Audio_PlayCue(16);
             break;
         case 4:
             close_requested = 1;
@@ -511,10 +511,10 @@ void func_82701978(Fragment22Menu *menu) {
             menu->flags &= ~2;
             func_82701820(2, 3);
             func_82701820(2, 4);
-            func_800226C0(16);
+            Audio_PlayCue(16);
         } else {
             menu->unk_0a = 4;
-            func_800226C0(3);
+            Audio_PlayCue(3);
         }
     }
 }
@@ -587,19 +587,19 @@ void func_82701DF4(Fragment22Menu *menu) {
         }
     }
     if (previous != menu->selection) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     if (D_80087200->buttonsPressed & 0x8000) {
         confirmed = 1;
         if (menu->selection == 0) {
-            func_800226C0(16);
+            Audio_PlayCue(16);
         } else {
-            func_800226C0(3);
+            Audio_PlayCue(3);
         }
     } else if (D_80087200->buttonsPressed & 0x4000) {
         menu->selection = 1;
         confirmed = 1;
-        func_800226C0(3);
+        Audio_PlayCue(3);
     }
     if (confirmed) {
         if (menu->selection == 0) {
@@ -641,19 +641,19 @@ void func_82701F7C(Fragment22Menu *menu) {
         }
     }
     if (previous != menu->selection) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     if (D_80087200->buttonsPressed & 0x8000) {
         confirmed = 1;
         if (menu->selection == 0) {
-            func_800226C0(67);
+            Audio_PlayCue(67);
         } else {
-            func_800226C0(3);
+            Audio_PlayCue(3);
         }
     } else if (D_80087200->buttonsPressed & 0x4000) {
         menu->selection = 1;
         confirmed = 1;
-        func_800226C0(3);
+        Audio_PlayCue(3);
     }
     if (confirmed) {
         if (menu->selection == 0) {
@@ -684,9 +684,9 @@ void func_827020F4(void *arg0)
   temp_v0 = *((s16 *) (((u8 *) arg0) + 0xE));
   if (temp_v0 == 2)
   {
-    func_8005314C();
-    func_80055028();
-    func_8005487C(*((s32 *) (((u8 *) arg0) + 0x20)));
+    Save_ResetLoadedBanks();
+    Save_FlushDirtyBanks();
+    Save_GetOptions(*((s32 *) (((u8 *) arg0) + 0x20)));
     func_82701300(arg0, *((s32 *) (((u8 *) arg0) + 0x20)), 1);
     *((s16 *) (((u8 *) arg0) + 0xA)) = 3;
   }
@@ -785,7 +785,7 @@ void func_82702364(Fragment22Menu *menu) {
         }
     }
     if (previous != menu->unk_08) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     if (D_80087200->buttonsPressed & 0x8000) {
         confirmed = 1;
@@ -799,15 +799,15 @@ void func_82702364(Fragment22Menu *menu) {
             menu->state = 12;
             menu->row_counter = 0;
             menu->unk_0a = 100;
-            func_800548C4(menu->settings);
-            func_80051D64(20, 0);
-            func_800226C0(17);
+            Save_SetOptions(menu->settings);
+            Save_CommitTypedRecord(20, 0);
+            Audio_PlayCue(17);
             break;
         case 1:
             menu->state = 12;
             menu->row_counter = 0;
             menu->unk_0a = 4;
-            func_800226C0(20);
+            Audio_PlayCue(20);
             func_82701300(menu, (u8 *)&menu->settings_backup, 1);
             break;
         default:
@@ -819,7 +819,7 @@ void func_82702364(Fragment22Menu *menu) {
             }
             func_827015A4(2, 3);
             func_827015A4(2, 4);
-            func_800226C0(3);
+            Audio_PlayCue(3);
             break;
         }
     }
@@ -928,10 +928,10 @@ s32 func_82702658(void) {
     return (D_827034EC & 1U) != 0;
 }
 
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern s32 Texture_Draw(s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern void func_8004972C(s32, s32, s32, s32);
+extern void Font_SetEnvColor(s32, s32, s32, s32);
 
 void func_82702810(Fragment22RowEntry *entry) {
     TextureRenderHeader *texture;
@@ -942,13 +942,13 @@ void func_82702810(Fragment22RowEntry *entry) {
     } *color;
     s32 alpha;
 
-    texture = (TextureRenderHeader *)func_8004C990(247, 0);
+    texture = (TextureRenderHeader *)ResourceManager_GetTexture(247, 0);
     alpha = entry->alpha * 160 / 255;
     color = (struct RowColor *)&D_827032C0[entry->kind * 3];
     if (texture != NULL) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetEnvColor(D_800D0510++, color->red, color->green, color->blue, alpha);
-        func_8004D19C(entry->position.x, entry->position.y, (s32)texture, 0, 0);
+        Texture_Draw(entry->position.x, entry->position.y, (s32)texture, 0, 0);
         func_80044270(entry->position.x + texture->width, entry->position.y,
                      entry->width - texture->width, (s16)texture->height,
                      (texture->width - 1) << 5, 0, 0, 1024, 0);
@@ -959,16 +959,16 @@ void func_82702954(void *record, s32 selected) {
     const char *text;
     s32 alpha;
 
-    text = func_8004C874(26, 4);
+    text = Text_GetString(26, 4);
     alpha = (*(s16 *)((u8 *)record + 12) * 255) / 255;
-    func_800498C4();
-    func_8004972C(255, 255, 255, alpha);
+    Font_ResetDrawState();
+    Font_SetEnvColor(255, 255, 255, alpha);
     if (text != NULL) {
-        func_800496A4(8, 0);
-        func_800495F8(*(s16 *)((u8 *)record + 18) + 30,
+        Font_SetActive(8, 0);
+        Font_PrintfAligned(*(s16 *)((u8 *)record + 18) + 30,
                      *(s16 *)((u8 *)record + 20) + 6, 0, text);
     }
-    func_800499EC();
+    Font_EndDraw();
 }
 
 /* mkdraft:func_82702A2C begin */
@@ -993,25 +993,25 @@ void func_82702A2C(void *arg0, s32 arg1) {
         sp34 = D_827032D4;
     }
     panel = (struct Panel *)((u8 *)arg0 + 0x20);
-    func_800498C4();
-    func_8004972C(sp34[0], sp34[1], sp34[2], sp30);
+    Font_ResetDrawState();
+    Font_SetEnvColor(sp34[0], sp34[1], sp34[2], sp30);
     if (((s16 *)&sp38)[*(s16 *)((u8 *)arg0 + 2)] >= 0) {
-        func_800496A4(0x10, 0);
-        func_800495F8(
+        Font_SetActive(0x10, 0);
+        Font_PrintfAligned(
             *(s16 *)((u8 *)arg0 + 0x12) + 0x40,
             *(s16 *)((u8 *)arg0 + 0x14) + 4,
             0,
-            func_8004C874(0x1A, ((s16 *)&sp38)[*(s16 *)((u8 *)arg0 + 2)]));
+            Text_GetString(0x1A, ((s16 *)&sp38)[*(s16 *)((u8 *)arg0 + 2)]));
     }
     if (panel->data != 0 && ((s16 *)panel->data)[panel->index] >= 0) {
-        func_800496A4(0x10, 0);
-        func_800495F8(
+        Font_SetActive(0x10, 0);
+        Font_PrintfAligned(
             *(s16 *)((u8 *)arg0 + 0x12) + 0x126,
             *(s16 *)((u8 *)arg0 + 0x14) + 4,
             2,
-            func_8004C874(0x1A, ((s16 *)panel->data)[panel->index]));
+            Text_GetString(0x1A, ((s16 *)panel->data)[panel->index]));
     }
-    func_800499EC();
+    Font_EndDraw();
 }
 /* mkdraft:func_82702A2C end */
 
@@ -1031,17 +1031,17 @@ s32 arg1;
     } else {
         sp24 = D_827032D4;
     }
-    func_800498C4();
-    func_8004972C(sp24[0], sp24[1], sp24[2], sp28);
+    Font_ResetDrawState();
+    Font_SetEnvColor(sp24[0], sp24[1], sp24[2], sp28);
     if (((s16 *)&sp2C)[*(s16 *)((u8 *)arg0 + 2)] >= 0) {
-        func_800496A4(0x10, 0);
-        func_800495F8(
+        Font_SetActive(0x10, 0);
+        Font_PrintfAligned(
             *(s16 *)((u8 *)arg0 + 0x12) + 0x40,
             *(s16 *)((u8 *)arg0 + 0x14) + 4,
             0,
-            func_8004C874(0x1A, ((s16 *)&sp2C)[*(s16 *)((u8 *)arg0 + 2)]));
+            Text_GetString(0x1A, ((s16 *)&sp2C)[*(s16 *)((u8 *)arg0 + 2)]));
     }
-    func_800499EC();
+    Font_EndDraw();
 }
 
 extern struct IDs { s16 a, b, c; } D_827032E8;
@@ -1058,17 +1058,17 @@ void func_82702CD8(arg0, arg1) void *arg0; s32 arg1; {
     } else {
         sp28 = D_827032D4;
     }
-    func_800498C4();
-    func_8004972C(sp28[0], sp28[1], sp28[2], sp2C);
+    Font_ResetDrawState();
+    Font_SetEnvColor(sp28[0], sp28[1], sp28[2], sp2C);
     if (((s16 *)&sp30)[*(s16 *)((u8 *)arg0 + 2)] >= 0) {
-        func_800496A4(0x10, 0);
-        func_800495F8(
+        Font_SetActive(0x10, 0);
+        Font_PrintfAligned(
             *(s16 *)((u8 *)arg0 + 0x12) + 0x40,
             *(s16 *)((u8 *)arg0 + 0x14) + 4,
             0,
-            func_8004C874(0x1A, ((s16 *)&sp30)[*(s16 *)((u8 *)arg0 + 2)]));
+            Text_GetString(0x1A, ((s16 *)&sp30)[*(s16 *)((u8 *)arg0 + 2)]));
     }
-    func_800499EC();
+    Font_EndDraw();
 }
 
 extern void func_82702954(void *, s32);
@@ -1101,24 +1101,24 @@ void func_82702E78(void *record) {
     Fragment22Menu *menu = record;
     s32 alpha;
 
-    func_800498C4();
-    func_800496A4(8, 0);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
     alpha = menu->unk_12;
     if (alpha > 0) {
-        func_8004972C(255, 255, 0, alpha);
-        func_8004989C(26);
+        Font_SetEnvColor(255, 255, 0, alpha);
+        Font_SetLineHeight(26);
         if (menu->unk_10 == 1) {
-            func_800495F8(581, 300, 2, func_8004C874(26, 18));
+            Font_PrintfAligned(581, 300, 2, Text_GetString(26, 18));
         } else {
-            func_800495F8(581, 300, 2, func_8004C874(26, 9));
+            Font_PrintfAligned(581, 300, 2, Text_GetString(26, 9));
         }
     }
     alpha = menu->alpha;
     if (alpha > 0) {
-        func_8004972C(255, 255, 0, alpha);
-        func_800495F8(581, 282, 2, func_8004C874(26, 19));
+        Font_SetEnvColor(255, 255, 0, alpha);
+        Font_PrintfAligned(581, 282, 2, Text_GetString(26, 19));
     }
-    func_800499EC();
+    Font_EndDraw();
 }
 
 /* mkdraft:func_82702F70 begin */
