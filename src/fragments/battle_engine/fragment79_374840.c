@@ -2,16 +2,16 @@
 #include "fragment79.h"
 #include "geo.h"
 
-s32 func_84104FB0(S1_unk_D_86002F58_004_000 *arg0) {
-    return *(s32 *)((u8 *) &arg0->unk_000.unk_14);
+Particle *func_84104FB0(S1_unk_D_86002F58_004_000 *arg0) {
+    return arg0->unk_000.unk_14;
 }
 
 Gfx *func_84104FB8(Gfx *gfx, s32 frame) {
-    u8 *tex = (u8 *)func_8411EF64(*(s32 *)(func_84104FB0(D_8009491C) + 8));
-    u32 width = *(u16 *)(tex + 4);
-    u32 height = *(u16 *)(tex + 6);
+    GfxImage *tex = func_8411EF64(func_84104FB0(D_8009491C)->unk_08);
+    u32 width = tex->width;
+    u32 height = tex->height;
 
-    gDPLoadTextureTile(gfx++, *(u16 **)(tex + 8) + frame * width * height, G_IM_FMT_RGBA, G_IM_SIZ_16b, width,
+    gDPLoadTextureTile(gfx++, (u16 *)tex->img_p + frame * width * height, G_IM_FMT_RGBA, G_IM_SIZ_16b, width,
                        height, 0, 0, width - 1, height - 1, 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK,
                        G_TX_NOLOD, G_TX_NOLOD);
     return gfx;

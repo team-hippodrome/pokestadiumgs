@@ -223,8 +223,8 @@ void func_841003AC(s32 arg0) {
         Audio_SetChannelGroupCounts(0xFF, 0xFF, 0xFF, 0);
         Model_SetFogBlendColor(handle1, 0xFF, 0xFF, 0xFF, 0);
         Model_SetFogBlendColor(handle2, 0xFF, 0xFF, 0xFF, 0);
-        SceneObject_SetMaterialAlpha((u8 *)handle1, 0xFF);
-        SceneObject_SetMaterialAlpha((u8 *)handle2, 0xFF);
+        SceneObject_SetMaterialAlpha(handle1, 0xFF);
+        SceneObject_SetMaterialAlpha(handle2, 0xFF);
     }
 
     for (i = 0; i < PARTICLE_COUNT; i++, record++) {
@@ -298,13 +298,13 @@ u8 *func_84100710(u8 *out, unk_func_84100710 *anim, s32 time) {
         out[2] = anim->unk_04[index].b;
         out[3] = anim->unk_04[index].a;
     } else {
-        out[0] = func_841005E0(*(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
+        out[0] = func_841005E0(((unk_Func84100688Table_04 *)&frames[index])->unk_00, ((unk_Func84100688Table_04 *)&frames[index])->unk_02,
                                anim->unk_04[index].r, anim->unk_04[index + 1].r, time);
-        out[1] = func_841005E0(*(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
+        out[1] = func_841005E0(((unk_Func84100688Table_04 *)&frames[index])->unk_00, ((unk_Func84100688Table_04 *)&frames[index])->unk_02,
                                anim->unk_04[index].g, anim->unk_04[index + 1].g, time);
-        out[2] = func_841005E0(*(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
+        out[2] = func_841005E0(((unk_Func84100688Table_04 *)&frames[index])->unk_00, ((unk_Func84100688Table_04 *)&frames[index])->unk_02,
                                anim->unk_04[index].b, anim->unk_04[index + 1].b, time);
-        out[3] = func_841005E0(*(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
+        out[3] = func_841005E0(((unk_Func84100688Table_04 *)&frames[index])->unk_00, ((unk_Func84100688Table_04 *)&frames[index])->unk_02,
                                anim->unk_04[index].a, anim->unk_04[index + 1].a, time);
     }
     return out;
@@ -324,13 +324,13 @@ u8 *func_84100874(u8 *out, unk_func_84100710 *anim, s32 time) {
         out[2] = anim->unk_04[index].b;
         out[3] = anim->unk_04[index].a;
     } else {
-        out[0] = func_841005E0(*(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
+        out[0] = func_841005E0(((unk_Func84100688Table_04 *)&frames[index])->unk_00, ((unk_Func84100688Table_04 *)&frames[index])->unk_02,
                                anim->unk_04[index].r, anim->unk_04[index + 1].r, time);
-        out[1] = func_841005E0(*(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
+        out[1] = func_841005E0(((unk_Func84100688Table_04 *)&frames[index])->unk_00, ((unk_Func84100688Table_04 *)&frames[index])->unk_02,
                                anim->unk_04[index].g, anim->unk_04[index + 1].g, time);
-        out[2] = func_841005E0(*(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
+        out[2] = func_841005E0(((unk_Func84100688Table_04 *)&frames[index])->unk_00, ((unk_Func84100688Table_04 *)&frames[index])->unk_02,
                                anim->unk_04[index].b, anim->unk_04[index + 1].b, time);
-        out[3] = func_841005E0(*(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
+        out[3] = func_841005E0(((unk_Func84100688Table_04 *)&frames[index])->unk_00, ((unk_Func84100688Table_04 *)&frames[index])->unk_02,
                                anim->unk_04[index].a, anim->unk_04[index + 1].a, time);
     }
     return out;
@@ -350,13 +350,13 @@ u8 *func_841009D8(u8 *out, unk_func_84100710 *anim, s32 time) {
         out[2] = anim->unk_08[index].b;
         out[3] = anim->unk_08[index].a;
     } else {
-        out[0] = func_841005E0(*(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
+        out[0] = func_841005E0(((unk_Func84100688Table_04 *)&frames[index])->unk_00, ((unk_Func84100688Table_04 *)&frames[index])->unk_02,
                                anim->unk_08[index].r, anim->unk_08[index + 1].r, time);
-        out[1] = func_841005E0(*(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
+        out[1] = func_841005E0(((unk_Func84100688Table_04 *)&frames[index])->unk_00, ((unk_Func84100688Table_04 *)&frames[index])->unk_02,
                                anim->unk_08[index].g, anim->unk_08[index + 1].g, time);
-        out[2] = func_841005E0(*(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
+        out[2] = func_841005E0(((unk_Func84100688Table_04 *)&frames[index])->unk_00, ((unk_Func84100688Table_04 *)&frames[index])->unk_02,
                                anim->unk_08[index].b, anim->unk_08[index + 1].b, time);
-        out[3] = func_841005E0(*(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
+        out[3] = func_841005E0(((unk_Func84100688Table_04 *)&frames[index])->unk_00, ((unk_Func84100688Table_04 *)&frames[index])->unk_02,
                                anim->unk_08[index].a, anim->unk_08[index + 1].a, time);
     }
     return out;
@@ -574,7 +574,7 @@ void func_84101084(unk_func_84100688 *arg0, Particle *arg1) {
         arg1->unk_66 = arg0->unk_04[index];
         return;
     }
-    arg1->unk_66 = func_841005E0(*(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
+    arg1->unk_66 = func_841005E0(((unk_Func84100688Table_04 *)&frames[index])->unk_00, ((unk_Func84100688Table_04 *)&frames[index])->unk_02,
                                   arg0->unk_04[index], arg0->unk_04[index + 1], arg1->unk_7F);
 }
 
@@ -627,7 +627,7 @@ void func_8410119C(Particle *arg0, unk_Particle_10_010_00C_000_000 *arg1) {
             arg0->unk_5C = arg1->unk_08->unk_04[index] * 0.01f;
         } else {
             arg0->unk_5C = func_841005E0(
-                *(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
+                ((unk_Func84100688Table_04 *)&frames[index])->unk_00, ((unk_Func84100688Table_04 *)&frames[index])->unk_02,
                 arg1->unk_08->unk_04[index],
                 arg1->unk_08->unk_04[index + 1],
                 arg0->unk_7F) * 0.01f;
@@ -836,7 +836,7 @@ void func_84101C00(Particle *arg0, unk_func_84100688 *arg1, unk_Particle_10 *arg
         if (index + 1 == table->count) {
             arg0->unk_1C = (f32)arg1->unk_04[index];
         } else {
-            arg0->unk_1C = (f32)func_841005E0(*(s16 *)(index * 2 + (u8 *)frames), *(s16 *)(index * 2 + (u8 *)frames + 2),
+            arg0->unk_1C = (f32)func_841005E0(((unk_Func84100688Table_04 *)&frames[index])->unk_00, ((unk_Func84100688Table_04 *)&frames[index])->unk_02,
                                                        arg1->unk_04[index], arg1->unk_04[index + 1],
                                                        phase);
         }
@@ -1214,12 +1214,12 @@ void func_84102B3C(Particle *record, S1_unk_D_86002F34_00C *matrix, s32 type) {
 // Load the other player's color buffer as an RGBA16 texture.
 //@src/fragments/79/fragment79_38D510.c
 //@src/7A50.c
-Gfx *func_84102D38(Gfx *arg0, Gfx **arg1) {
+Gfx *func_84102D38(Gfx *arg0, Particle *arg1) {
     GfxImage *image;
     u32 width;
     u32 height;
 
-    image = (GfxImage *)func_8411EF64(func_8411E164((s32)arg1[2]));
+    image = func_8411EF64(func_8411E164(arg1->unk_08));
     width = image->width;
     height = image->height;
     gDPSetCombineMode(arg0++, G_CC_MODULATEI_PRIM, G_CC_PASS2);
@@ -1237,7 +1237,7 @@ void func_84102E84(u16 arg0, Particle *arg1) {
 
     switch (flags & 0x3F) {
     case 0x3F:
-        D_800D0510 = func_84102D38(D_800D0510, (Gfx **)arg1);
+        D_800D0510 = func_84102D38(D_800D0510, arg1);
         return;
     case 1:
         switch (((flags & 0x40) >> 6) + ((flags & 0x80) >> 6)) {

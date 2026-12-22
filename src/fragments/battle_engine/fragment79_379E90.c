@@ -100,7 +100,6 @@ void func_8410A9D4_tail_void(void) {
 /* mkdraft:func_8410AA18 begin */
 
 s32 BinArchive_Open(s32, s32, s32, s32);
-void GeoCamera_SetPerspective(u8 *, f32, f32, f32);
 void GfxImage_AttachDepthBuffer(u32, s32);
 void GfxImage_Initialize(s32, s32, s32, s32, s32, s32);
 s32 MainPool_AllocState(s32, s32);

@@ -54,7 +54,7 @@ void func_8411F4F4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     Camera_ComputeEyeFromAngles(&arg0->unk_60.at, &arg0->unk_60.eye, arg1->unk_668->unk_04, arg1->unk_668->unk_00, arg1->unk_668->unk_02);
 }
 
-void func_8411F558(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
+void func_8411F558(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     func_8411F400(arg0, arg1);
     func_8411F4F4(arg0, arg1);
     arg0->unk_00.unk_01 |= 0x10;

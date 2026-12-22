@@ -462,10 +462,10 @@ void func_8413FB80(s16 arg0, s16 arg1) {
 }
 
 void func_8413FBC4(s16 arg0, s16 arg1, u8 arg2) {
-    void *v0;
+    GfxImage *v0;
 
     v0 = arg2 ? D_84190418 : D_84190414;
-    Gfx_DrawTextureRgba16(arg0, arg1, 0x20, 0x20, *(u8 **)((u8 *)v0 + 8), *(u16 *)((u8 *)v0 + 4), 0);
+    Gfx_DrawTextureRgba16(arg0, arg1, 0x20, 0x20, v0->img_p, v0->width, 0);
 }
 
 void func_8413FC34(void)

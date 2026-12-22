@@ -1,13 +1,13 @@
 #include "global.h"
 #include "fragment79.h"
 
-s32 func_8411DC80(u16 arg0, s32 *arg1, s32 arg2) {
+s32 func_8411DC80(u16 arg0, u16 *arg1, s32 arg2) {
     arg2 >>= 1;
     while (arg2--) {
-        if (arg0 == *(u16 *)arg1) {
+        if (arg0 == *arg1) {
             return 1;
         }
-        arg1 = (s32 *)((u8 *)arg1 + 2);
+        arg1++;
     }
     return 0;
 }
@@ -124,7 +124,7 @@ Vec3f *arg1;
     GeoRender_FindAnchorPosition(&arg0->displayObject, 0x64, arg1);
 }
 
-void func_8411E084(ActivePokemon *arg0, f32 *arg1) {
+void func_8411E084(ActivePokemon *arg0, Vec3f *arg1) {
     func_8411DD8C(arg0, arg1);
 }
 
@@ -539,15 +539,15 @@ u32 func_8411EE54(ActivePokemon *arg0) {
 }
 
 s32 func_8411EE5C(ActivePokemon *arg0) {
-    return *(u8 *)((u8 *) arg0 + 0x629);
+    return (u8)arg0->unk_628;
 }
 
 s32 func_8411EE64(ActivePokemon *arg0) {
-    return *(u8 *)((u8 *) arg0 + 0x62B);
+    return (u8)arg0->unk_62A;
 }
 
 s32 func_8411EE6C(ActivePokemon *arg0) {
-    return *(u8 *)((u8 *) arg0 + 0x62D);
+    return (u8)arg0->unk_62C;
 }
 
 void func_8411EE74(ActivePokemon *arg0) {
@@ -575,8 +575,8 @@ void func_8411EF20(ActivePokemon *arg0) {
     arg0->displayObject.animType = 3;
 }
 
-void func_8411EF2C(s32 arg0) {
-    func_8411EF08((u8 *)arg0);
+void func_8411EF2C(ActivePokemon *arg0) {
+    func_8411EF08(arg0);
     func_8411EE74(func_8411E164(arg0));
 }
 
@@ -584,8 +584,8 @@ s32 func_8411EF5C(ActivePokemon *arg0) {
     return (u16) arg0->displayObject.modelId;
 }
 
-s32 func_8411EF64(s32 arg0) {
-    if (arg0 == (s32)D_84191208) return D_84190414;
+GfxImage *func_8411EF64(ActivePokemon *arg0) {
+    if (arg0 == D_84191208) return D_84190414;
     return D_84190418;
 }
 

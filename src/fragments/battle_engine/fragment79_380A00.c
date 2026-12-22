@@ -10,7 +10,7 @@
 #include "3EA20.h"
 #include "3FBE0.h"
 
-void BattleAnim_ModelDispatch_016(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
+void BattleAnim_ModelDispatch_016(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     arg0->unk_24.fovy = 45.0f;
     func_8410D088(arg0, arg1);
     func_8410E878(arg0, arg1);
@@ -21,7 +21,7 @@ void BattleAnim_ModelDispatch_044(S1_unk_D_86002F34_00C *arg0, ActivePokemon *ar
     func_8410E73C(arg0, arg1);
 }
 
-void BattleAnim_ModelDispatch_071(S1_unk_D_86002F34_00C *arg0, void *arg1) {
+void BattleAnim_ModelDispatch_071(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_8410EA58(arg0, arg1, D_841911E8->unk_98);
     D_841911E8->stages[D_841911EC].update = D_84184148;
@@ -229,7 +229,7 @@ s32 func_84111CF8(ActivePokemon *arg0) {
 
     v0 = arg0->displayObject.unk_000.unk_0C;
     result = ((u8 *(*)(s32, s32)) *(u8 **)(v0 + 0x2C))(0, 0);
-    if ((result[5] - 1 < 0) || (func_8411DC80((u16) arg0->displayObject.modelId, (s32 *)D_84183A3C, 0x12) != 0)) {
+    if ((result[5] - 1 < 0) || (func_8411DC80((u16) arg0->displayObject.modelId, D_84183A3C, 0x12) != 0)) {
         return 1;
     }
     return 0;
@@ -3239,7 +3239,7 @@ void BattleAnim_Dispatch_037(ActivePokemon *arg0) {
     if (arg0->unk_7E8 >= 2) {
         arg0->unk_7F6 = 5;
         func_8411FEE8(0x258);
-        if (func_8411DC80((u16) arg0->displayObject.modelId, &D_84183A5C, 0x32)) {
+        if (func_8411DC80((u16) arg0->displayObject.modelId, D_84183A5C, 0x32)) {
             func_84113560(0x11A);
             arg0->unk_7E8 = 0;
         } else {
