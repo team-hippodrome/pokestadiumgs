@@ -2538,7 +2538,6 @@ extern u8 sSide1MenuPhase;
 extern u8 sBattlePhase;
 extern u8 D_84195279;
 extern s32 sBattleTurnNumber;
-extern u8 sActiveSnapshot[];
 extern u8 sActiveSnapshotSide0Color[];
 extern u8 D_84199DB8[];
 extern u8 sActiveSnapshotTextBlock[];
