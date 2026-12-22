@@ -805,7 +805,7 @@ void func_84101AF4(Particle *arg0, u8 *arg1) {
     f32 scale;
 
     scale = 1.0f;
-    if (ParticleMath_LacksBits((u8 *) &arg0->unk_14, 0x2000) && *(s32 *)((u8 *) &arg0->unk_08) != 0 &&
+    if (ParticleMath_LacksBits(&arg0->unk_14, 0x2000) && *(s32 *)((u8 *) &arg0->unk_08) != 0 &&
         ParticleMath_LacksBits(arg1 + 4, 0x80) && ParticleMath_LacksBits(arg1 + 4, 0x40)) {
         if (*(s32 *)(arg1 + 4) & 8) {
             scale = func_8411E358(*(s32 *)((u8 *) &arg0->unk_08), arg0->unk_68) * 0.01f;
@@ -890,9 +890,9 @@ void func_84101D54(Particle *arg0) {
     u8 *fade_out;
     state = arg0->unk_10;
     if (state != NULL) {
-        if (ParticleMath_HasBits((s32 *)(state + 4), 0x20000))
+        if (ParticleMath_HasBits(state + 4, 0x20000))
             func_84104A00(arg0);
-        if (ParticleMath_HasBits((s32 *)(state + 4), 1))
+        if (ParticleMath_HasBits(state + 4, 1))
             BattleAnim_GetPointAlongCameraRay((u8 *) &arg0->unk_38, (f32) * (s16 *)(*(u8 **)(state + 20) + 6));
         if (*(u8 ***)(state + 12) && (*(u8 ***)(state + 12))[1]) {
             size_track = ((s16(*)[4])(*(u8 ***)(state + 12))[1])[arg0->unk_7D];
@@ -948,7 +948,7 @@ void func_84101D54(Particle *arg0) {
                 }
                 if (dynamics) {
                     if (dynamics[0]) {
-                        func_8410119C(arg0, (Func84100688Table **)dynamics[0]);
+                        func_8410119C(arg0, dynamics[0]);
                         func_841013F4(arg0, *(s16 *)dynamics[0]);
                     }
                     if (dynamics[1]) {
@@ -978,10 +978,10 @@ void func_84101D54(Particle *arg0) {
             if (*(u8 **)(*(u8 **)(state + 16) + 8))
                 func_84101C00(arg0, *(Func84100688Table ***)(*(u8 **)(*(u8 **)(state + 16) + 8)), state);
         }
-        if (ParticleMath_HasBits((s32 *)(state + 4), 0x10000))
+        if (ParticleMath_HasBits(state + 4, 0x10000))
             func_84105A0C((u8 *) &arg0->unk_6A.y);
         if (*(u8 **)(state + 20)) {
-            if (ParticleMath_HasBits((s32 *)(state + 4), 2)) {
+            if (ParticleMath_HasBits(state + 4, 2)) {
                 if (*(s16 *)(*(u8 **)(state + 20) + 4) == ((u8 *) arg0)[127])
                     func_84100020(arg0, 128);
             } else {
@@ -1035,8 +1035,8 @@ void func_84101D54(Particle *arg0) {
                         start = 1;
                     if (start) {
                         changed = 1;
-                        if (ParticleMath_LacksBits((s32 *)(state + 4), 512) ||
-                            ParticleMath_HasBits((s32 *)(state + 4), 2048))
+                        if (ParticleMath_LacksBits(state + 4, 512) ||
+                            ParticleMath_HasBits(state + 4, 2048))
                             fragment27_main(&arg0->unk_14, 16);
                         current = arg0->unk_87;
                         target = fade[0];
@@ -1050,9 +1050,9 @@ void func_84101D54(Particle *arg0) {
                                 current = target;
                         }
                         arg0->unk_87 = current;
-                        if (ParticleMath_HasBits((s32 *)(state + 4), 0x40000000) && fade[0] == ((u8 *) arg0)[135])
+                        if (ParticleMath_HasBits(state + 4, 0x40000000) && fade[0] == ((u8 *) arg0)[135])
                             func_84100094(arg0);
-                        if (ParticleMath_HasBits((s32 *)(state + 4), 4096)) {
+                        if (ParticleMath_HasBits(state + 4, 4096)) {
                             fragment27_main(&arg0->unk_14, 32);
                             arg0->unk_8E = arg0->unk_87;
                         }
@@ -1061,8 +1061,8 @@ void func_84101D54(Particle *arg0) {
                 if (**(u8 ***)(*(u8 **)(state + 20) + 12) && !changed) {
                     fade_out = **(u8 ***)(*(u8 **)(state + 20) + 12);
                     if (arg0->unk_7F >= fade_out[3]) {
-                        if (ParticleMath_LacksBits((s32 *)(state + 4), 512) ||
-                            ParticleMath_HasBits((s32 *)(state + 4), 2048))
+                        if (ParticleMath_LacksBits(state + 4, 512) ||
+                            ParticleMath_HasBits(state + 4, 2048))
                             fragment27_main(&arg0->unk_14, 16);
                         current = arg0->unk_87;
                         target = fade_out[1];
@@ -1076,7 +1076,7 @@ void func_84101D54(Particle *arg0) {
                                 current = target;
                         }
                         arg0->unk_87 = current;
-                        if (ParticleMath_HasBits((s32 *)(state + 4), 4096)) {
+                        if (ParticleMath_HasBits(state + 4, 4096)) {
                             fragment27_main(&arg0->unk_14, 32);
                             arg0->unk_8E = arg0->unk_87;
                         }

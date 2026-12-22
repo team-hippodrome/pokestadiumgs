@@ -162,19 +162,19 @@ void func_84108AF8(ActivePokemon *arg0) {
             child = *(u8 **)(entry + 16);
             // D_84193DD0 + 16 is an array of 16-byte species records; element 0 is
             // the flag word tested here.
-            if (((D_84193DD0->sides[func_8411E1F8((s32)arg0)].status & 7) != 0) &&
+            if (((D_84193DD0->sides[func_8411E1F8(arg0)].status & 7) != 0) &&
                 (child != NULL) && (*(u8 **)(child + 20) != NULL)) {
                 // Species 18 in the 7-mask case.
                 if (*(s16 *)(*(u8 **)(child + 20)) == 18) {
                     result = 1;
                 }
             }
-            if (((D_84193DD0->sides[func_8411E1F8((s32)arg0)].status == 0x20) &&
+            if (((D_84193DD0->sides[func_8411E1F8(arg0)].status == 0x20) &&
                  (object != NULL) && (*(u8 **)(object + 20) != NULL)) &&
                 (*(s16 *)(*(u8 **)(object + 20)) == 317)) {
                 result = 1;
             }
-            if (((D_84193DD0->sides[func_8411E1F8((s32)arg0)].flags & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) &&
+            if (((D_84193DD0->sides[func_8411E1F8(arg0)].flags & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) &&
                 (object != NULL) && (*(u8 **)(object + 20) != NULL)) {
                 // Species 211 in the 4-mask case.
                 if (*(s16 *)(*(u8 **)(object + 20)) == 211) {
@@ -478,7 +478,7 @@ f32 func_841094F8(void) {
     f32 var_ft1;
     u32 temp_v0;
 
-    temp_v0 = func_8411EE54((u8 *)D_84190194);
+    temp_v0 = func_8411EE54(D_84190194);
     var_ft1 = (f32)temp_v0;
     return var_ft1 * D_84188E20;
 }
@@ -522,22 +522,22 @@ void func_84109630(ActivePokemon *arg0, Vec3f *pos) {
 }
 s32 GeoRender_FindAnchorPosition(s32, s16, s32);
 void func_8410971C(s32 arg0) {
-    if (GeoRender_FindAnchorPosition(D_84190194, func_8411E21C((u8 *)D_84190194), arg0) == 0) {
+    if (GeoRender_FindAnchorPosition(D_84190194, func_8411E21C(D_84190194), arg0) == 0) {
         func_8411DCCC(D_84190194, arg0);
     }
     func_84109630(D_84190194, arg0);
 }
 void func_84109780(void *position) {
     if (GeoRender_FindAnchorPosition(D_84190198, func_8411E21C(D_84190198), (s32)position) == 0) {
-        func_8411DCCC((s32)D_84190198, (s32)position);
+        func_8411DCCC(D_84190198, (s32)position);
     }
-    func_84109630((s32)D_84190198, (s32)position);
+    func_84109630(D_84190198, (s32)position);
 }
 s32 func_841097E4(s32 arg0) {
     if (GeoRender_FindAnchorPosition((s32)D_8419019C, func_8411E22C(D_8419019C), arg0) == 0) {
-        func_8411DCCC((s32)D_8419019C, arg0);
+        func_8411DCCC(D_8419019C, arg0);
     }
-    func_84109630((s32)D_8419019C, arg0);
+    func_84109630(D_8419019C, arg0);
 }
 
 void func_84109848(s32 arg0) {
