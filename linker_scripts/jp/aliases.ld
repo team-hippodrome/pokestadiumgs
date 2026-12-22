@@ -106,3 +106,5 @@ func_889033FC = LabPC_DrawSelectableTextList;
 func_88903C50 = LabPC_OpenMessageDialog;
 func_8AC01160 = Fragment43_DrawDarkOverlayRect;
 func_8AF02C28 = Fragment44_InitializeScrollList;
+sBattleActiveMons = D_84195208;
+sBattleTeams = D_841951F8;
