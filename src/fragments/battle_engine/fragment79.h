@@ -2309,7 +2309,7 @@ void Battle_RefreshSideAfterSwitch(u8 side);
 void Battle_ApplySwitchInState(u8 arg0);
 void Battle_ResolveOpponentFaint(u8 side);
 s32 Battle_ResolveSideAfterCommands(u8 side);
-void BattleSnapshot_InitializeHeader(u8 *data, u8 arg1, u8 command);
+void BattleSnapshot_BuildHeader(u8 *data, u8 arg1, u8 command);
 void BattleSnapshot_InitCurrentHeader(u8 arg0, u8 arg1);
 void BattleSnapshot_InitBookmarkedHeader(u8 arg0, u8 arg1, u8 arg2);
 void BattleSnapshot_SetCurrentMoveId(u8 arg0);

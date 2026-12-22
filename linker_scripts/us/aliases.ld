@@ -1451,7 +1451,7 @@ func_84136D9C = BattleSnapshot_AdvanceSideChanges;
 
 func_84138EA4 = BattleSelection_ConfirmChoice;
 
-func_84134A6C = BattleSnapshot_InitializeHeader;
+func_84134A6C = BattleSnapshot_BuildHeader;
 
 BattleAnim_StopOwnerCategoryParticles = BattleMove_IsSleepTalkEffectExcluded;
 

@@ -106,8 +106,8 @@ s32 BattleSnapshot_StepDelayTimer(u16 arg0, s16 *arg1, u16 *arg2) {
 
 /* The prefix used here; the full snapshot occupies 640 bytes. */
 
-/* Initializes a 0x280-byte BattleSnapshot header and captures both sides' visual state (species, pre-change HP, status, DVs, color, flags). */
-void BattleSnapshot_InitializeHeader(u8 *data, u8 arg1, u8 command) {
+/* Populates a 0x280-byte BattleSnapshot header with both sides' current visual state (species, pre-change HP, status, DVs, color, flags); called for every battle event and idle camera cut. */
+void BattleSnapshot_BuildHeader(u8 *data, u8 arg1, u8 command) {
     s32 side;
     struct BattleHeaderDisplayView **display;
     struct BattleHeaderPartyView **party;
@@ -152,11 +152,11 @@ void BattleSnapshot_InitializeHeader(u8 *data, u8 arg1, u8 command) {
     } while (party != end);
 }
 
-extern void BattleSnapshot_InitializeHeader(u8 *, u8, u8);
+extern void BattleSnapshot_BuildHeader(u8 *, u8, u8);
 extern void BattleSnapshot_SetPartyMember(u8 *, u8, u8);
 /* Initializes the header of the current write slot in the 30-slot battle snapshot ring buffer. */
 void BattleSnapshot_InitCurrentHeader(u8 arg0, u8 arg1) {
-    BattleSnapshot_InitializeHeader(&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280], arg0, arg1);
+    BattleSnapshot_BuildHeader(&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280], arg0, arg1);
 }
 /* Returns the 16-bit animation/camera command ID of the current snapshot write slot. */
 s32 BattleSnapshot_GetCurrentCommand(void) { return *(u16 *)(&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280 + 4]); }
@@ -167,17 +167,17 @@ void BattleSnapshot_InitPrevHeader(u8 arg0, u8 arg1) {
     if (idx < 0) {
         idx = 0x1D;
     }
-    BattleSnapshot_InitializeHeader(sBattleSnapshotQueue + idx * 0x280, arg0, arg1);
+    BattleSnapshot_BuildHeader(sBattleSnapshotQueue + idx * 0x280, arg0, arg1);
 }
 
 extern u8 *sBattleSnapshotBookmarks[];
-extern void BattleSnapshot_InitializeHeader(u8 *, u8, u8);
+extern void BattleSnapshot_BuildHeader(u8 *, u8, u8);
 /* Initializes the header of a bookmarked snapshot slot (0..3) if non-NULL. */
 void BattleSnapshot_InitBookmarkedHeader(u8 arg0, u8 arg1, u8 arg2) {
     if (arg0 < 4) {
         u8 *ptr = sBattleSnapshotBookmarks[arg0];
         if (ptr != NULL) {
-            BattleSnapshot_InitializeHeader(ptr, arg1, arg2);
+            BattleSnapshot_BuildHeader(ptr, arg1, arg2);
         }
     }
 }
@@ -354,7 +354,7 @@ void BattleHud_SlideOutSidePanels(u8 arg0) {
 extern u16 sActiveSnapshotDuration;
 extern u8 sBattleMidTurnSwitchFlag, sIdleCameraStep, sIdleCameraUseEntryShot, sActiveSnapshotEnabled;
 extern void _bzero(void *, s32);
-extern void BattleSnapshot_InitializeHeader(u8 *, u8, u8);
+extern void BattleSnapshot_BuildHeader(u8 *, u8, u8);
 /* Queues the next idle camera/pose snapshot during command selection when the active snapshot timer expires. */
 void BattleSnapshot_QueueIdleCamera(void) {
     if (sActiveSnapshotDuration == 0 && sBattleMidTurnSwitchFlag == 0) {
@@ -365,40 +365,40 @@ void BattleSnapshot_QueueIdleCamera(void) {
             sIdleCameraStep++;
         switch (sIdleCameraStep) {
         case 0:
-            BattleSnapshot_InitializeHeader(sActiveSnapshot, 0, 0x62);
+            BattleSnapshot_BuildHeader(sActiveSnapshot, 0, 0x62);
             break;
         case 1:
-            BattleSnapshot_InitializeHeader(sActiveSnapshot, 1, 0x62);
+            BattleSnapshot_BuildHeader(sActiveSnapshot, 1, 0x62);
             break;
         case 2:
-            BattleSnapshot_InitializeHeader(sActiveSnapshot, 0, 0x5C);
+            BattleSnapshot_BuildHeader(sActiveSnapshot, 0, 0x5C);
             break;
         case 3:
-            BattleSnapshot_InitializeHeader(sActiveSnapshot, 0, 0x5D);
+            BattleSnapshot_BuildHeader(sActiveSnapshot, 0, 0x5D);
             break;
         case 4:
-            BattleSnapshot_InitializeHeader(sActiveSnapshot, 0, 0x60);
+            BattleSnapshot_BuildHeader(sActiveSnapshot, 0, 0x60);
             break;
         case 5:
-            BattleSnapshot_InitializeHeader(sActiveSnapshot, 0, 0x61);
+            BattleSnapshot_BuildHeader(sActiveSnapshot, 0, 0x61);
             break;
         case 6:
-            BattleSnapshot_InitializeHeader(sActiveSnapshot, 1, 0x60);
+            BattleSnapshot_BuildHeader(sActiveSnapshot, 1, 0x60);
             break;
         case 7:
-            BattleSnapshot_InitializeHeader(sActiveSnapshot, 1, 0x61);
+            BattleSnapshot_BuildHeader(sActiveSnapshot, 1, 0x61);
             break;
         case 8:
-            BattleSnapshot_InitializeHeader(sActiveSnapshot, 0, 0x5E);
+            BattleSnapshot_BuildHeader(sActiveSnapshot, 0, 0x5E);
             break;
         case 9:
-            BattleSnapshot_InitializeHeader(sActiveSnapshot, 0, 0x64);
+            BattleSnapshot_BuildHeader(sActiveSnapshot, 0, 0x64);
             break;
         case 10:
-            BattleSnapshot_InitializeHeader(sActiveSnapshot, 0, sIdleCameraUseEntryShot ? 0x63 : 0x5F);
+            BattleSnapshot_BuildHeader(sActiveSnapshot, 0, sIdleCameraUseEntryShot ? 0x63 : 0x5F);
             break;
         case 11:
-            BattleSnapshot_InitializeHeader(sActiveSnapshot, 1, sIdleCameraUseEntryShot ? 0x63 : 0x5F);
+            BattleSnapshot_BuildHeader(sActiveSnapshot, 1, sIdleCameraUseEntryShot ? 0x63 : 0x5F);
             break;
         }
         sIdleCameraStep++;
