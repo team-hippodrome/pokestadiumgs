@@ -163,11 +163,11 @@ void func_8410AA18(void *arg0, s32 arg1, s32 arg2) {
     D_8419120C->unk_5C0 = func_80041C98(5);
     D_8419051C = func_80041C98(2);
     D_84190518 = func_80041D84(0xFC);
-    D_84191208->unk_5BC = 0;
-    func_80041FA0(D_84190518, 0xFC, *(Func80041FA0State *)((u8 *) &D_84191208->unk_5BC));
+    D_84191208->unk_5BC.word = 0;
+    func_80041FA0(D_84190518, 0xFC, D_84191208->unk_5BC);
     SceneLoader_WaitModelLoad(D_84190518);
     D_841910DC = BinArchive_Open(RomTable_GetArchiveAddress(0), 0, 1, 1);
-    D_84193DD0 = (u8 *)arg2;
+    D_84193DD0 = arg2;
     func_8411DBF4(3);
     func_84111868(3, &D_84190428, &D_841910E0);
     func_8411F694(3, &D_84190230, &D_84190320);

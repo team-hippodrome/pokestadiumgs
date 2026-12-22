@@ -569,7 +569,8 @@ typedef struct {
     u32 unknown00;
     u8 transformCount;
     u8 eventCount;
-    u8 unknown06[6];
+    u8 unknown06[2];
+    void **unknown08; // [0] is the model that Model_InitDisplayObject takes
     void **transformTracks;
     void **eventTracks;
     void *unknown14;

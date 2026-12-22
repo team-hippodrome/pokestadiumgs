@@ -132,6 +132,14 @@ typedef struct unk_D_84185258 {
 
 extern unk_D_84185258 D_84185258[];
 
+/* Camera presets (BattleAnim_SelectCameraPreset) of each move, indexed by move ID - 1. */
+typedef struct unk_D_841849BC {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+} unk_D_841849BC; // size = 0x8
+
+extern unk_D_841849BC D_841849BC[];
+
 extern BattleCameraPreset D_841844D0[];
 extern BattleCameraPreset D_8418455C[];
 extern BattleCameraPreset D_84184968; // D_8418455C[37]
@@ -802,6 +810,7 @@ typedef struct {
 
 /* Function prototypes */
 S1_Vec3f *GeoRender_FindAnchorPosition(S1_unk_D_86002F58_004_000 *object, s16 id, S1_Vec3f *out);
+s32 ModelAnim_SetResourceAnimation(SceneLoadContext *resource, S1_unk_D_86002F58_004_000 *object, s32 animation);
 
 void GeoCamera_SetViewport(S1_unk_D_86002F34_00C *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 void GeoCamera_SetPerspective(S1_unk_D_86002F34_00C *arg0, f32 arg1, f32 arg2, f32 arg3);
@@ -1088,14 +1097,14 @@ void BattleAnim_LoadModelResource(ActivePokemon *arg0);
 void func_8411281C(ActivePokemon *arg0);
 void func_8411283C(ActivePokemon *arg0);
 void func_8411293C(ActivePokemon *arg0, ActivePokemon *arg1, s16 arg2);
-void func_841129E8(ActivePokemon *arg0, s16 arg1, s32 arg2);
+void func_841129E8(ActivePokemon *arg0, s16 arg1, void *arg2);
 void func_84112A40(ActivePokemon *arg0);
 void func_84112B44(ActivePokemon *arg0);
 void BattleAnim_LoadSpecialModel(ActivePokemon *arg0);
 void func_84112DB8(void);
 void func_84112EAC(ActivePokemon *arg0);
 void func_84112EDC(ActivePokemon *arg0);
-void func_84112FD0(u8 *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3);
+void func_84112FD0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3);
 void func_84113014(ActivePokemon *arg0);
 s32 func_84113400(ActivePokemon *arg0);
 s32 func_84113430(ActivePokemon *arg0);
@@ -2213,9 +2222,9 @@ void func_841125A4(ActivePokemon *arg0);
 void func_841125F4(ActivePokemon *arg0, s32 arg1);
 void BattleAnim_RefreshSpeciesModel(ActivePokemon *arg0);
 void func_84112E40(ActivePokemon *arg0);
-void func_84112FFC(ActivePokemon *arg0, s32 arg1);
-void func_84113004(ActivePokemon *arg0, s32 arg1);
-void func_8411300C(ActivePokemon *arg0, s32 arg1);
+void func_84112FFC(ActivePokemon *arg0, unk_D_84193DF8 *arg1);
+void func_84113004(ActivePokemon *arg0, unk_D_84193E38 *arg1);
+void func_8411300C(ActivePokemon *arg0, unk_D_84193E98 *arg1);
 s32 func_841133EC(ActivePokemon *arg0);
 void func_84113560(s32 arg0);
 void BattleAnim_LoadCameraTrackResource(u8 arg0);
@@ -2264,7 +2273,7 @@ GfxImage *func_8411EF64(ActivePokemon *arg0);
 f32 func_8411EF90(ActivePokemon *arg0);
 void func_8411EFE4(ActivePokemon *arg0);
 void func_8411F1AC(ActivePokemon *arg0, f32 *arg1);
-void func_8411F400(s32 arg0, ActivePokemon *arg1);
+void func_8411F400(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 void func_8411F4F4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 void func_8411F558(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 void func_8411F5F4(S1_unk_D_86002F34_00C *arg0, S1_unk_D_86002F34_00C *arg1);
@@ -2527,7 +2536,8 @@ extern u8 D_84190411;
 extern S1_unk_D_86002F34_00C D_84190428;
 extern S1_unk_D_86002F34_00C D_84190230;
 extern S1_unk_D_86002F34_00C D_84190320;
-extern s32 D_84190518;
+extern SceneLoadContext *D_84190518;
+extern SceneLoadContext *D_8419051C;
 extern S1_unk_D_86002F34_00C D_841910E0;
 extern BattleCameraController *D_841911E0;
 extern BattleCameraController *D_841911E8;
@@ -2607,6 +2617,7 @@ struct unk_D_84193E38 {
     /* 0x20 */ f32 unk_20;
     /* 0x24 */ u8 unk_24[0xC];
 }; // size = 0x30
+extern unk_D_84193E38 D_84193E38[];
 
 /* Per-side species record copied from ROM into D_84193DF8 by func_84113014 (size = 0x20). */
 struct unk_D_84193DF8 {
@@ -2618,6 +2629,7 @@ struct unk_D_84193DF8 {
     /* 0x12 */ s16 unk_12;
     /* 0x14 */ u8 unk_14[0xC];
 }; // size = 0x20
+extern unk_D_84193DF8 D_84193DF8[];
 
 /* Entry of the 16-entry per-side species record copied from ROM into D_84193ED8 by func_84113014
    (record size = 0x50). */
@@ -2628,6 +2640,7 @@ struct unk_D_84193ED8 {
     /* 0x03 */ u8 unk_03;
     /* 0x04 */ u8 unk_04;
 }; // size = 0x05
+extern unk_D_84193ED8 D_84193ED8[][16];
 
 /* Per-side 3D battle scene actor allocated via main_pool_alloc(0x7F8) into
    D_84191200[0..1] (D_84191208 = side 0, D_8419120C = side 1, D_84190194 = active
@@ -2640,8 +2653,8 @@ struct ActivePokemon {
     /* 0x2D4 */ unk_D_84191210 *unk_2D4;
     /* 0x2D8 */ PokemonAfterimage afterimages[2];
     /* 0x5B8 */ u8 unk_5B8[0x4];
-    /* 0x5BC */ s32 unk_5BC;
-    /* 0x5C0 */ s32 unk_5C0;
+    /* 0x5BC */ Func80041FA0State unk_5BC;
+    /* 0x5C0 */ SceneLoadContext *unk_5C0;
     /* 0x5C4 */ u8 unk_5C4[0x4];
     /* 0x5C8 */ void (*unk_5C8[7])(ActivePokemon *); // run in order by BattleAnim_RunObjectCallbacks
     /* 0x5E4 */ Vec3f unk_5E4;
@@ -2693,9 +2706,9 @@ struct ActivePokemon {
     /* 0x662 */ u8 unk_662[0x2];
     /* 0x664 */ unk_D_84193E38 *unk_664;
     /* 0x668 */ unk_D_84193E98 *unk_668;
-    /* 0x66C */ s32 unk_66C;
-    /* 0x670 */ s32 unk_670;
-    /* 0x674 */ s32 unk_674;
+    /* 0x66C */ BattleMonRuntime *unk_66C;
+    /* 0x670 */ BattleTeam *unk_670;
+    /* 0x674 */ BattleMon *unk_674;
     /* 0x678 */ unk_D_84193DF8 *unk_678;
     /* 0x67C */ unk_D_84193ED8 *unk_67C;
     /* 0x680 */ S1_unk_D_86002F58_004_000 pokeBall;
