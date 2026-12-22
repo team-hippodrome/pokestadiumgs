@@ -2818,6 +2818,77 @@ struct BattleMonRuntime {
 
 /* Per-side battle team block pointed to by sBattleTeams[side] (size = 0x4E0 / 1248 bytes).
    Two contiguous BattleTeam blocks form the first 0x9C0 bytes of BattleSetupContext. */
+/* AI weights of one side, copied to BattleTeam (func_8414A3A0 returns them). */
+typedef struct unk_BattleTeam_49C {
+    /* 0x00 */ u32 unk_00;
+    /* 0x04 */ u8 unk_04;
+    /* 0x05 */ u8 unk_05;
+    /* 0x06 */ u8 unk_06;
+    /* 0x07 */ u8 unk_07;
+    /* 0x08 */ u8 unk_08;
+    /* 0x09 */ u8 unk_09;
+    /* 0x0A */ u8 unk_0A;
+    /* 0x0B */ u8 unk_0B;
+    /* 0x0C */ u8 unk_0C;
+    /* 0x0D */ u8 unk_0D;
+    /* 0x0E */ u8 unk_0E;
+    /* 0x0F */ u8 unk_0F;
+    /* 0x10 */ u8 unk_10;
+    /* 0x11 */ u8 unk_11;
+    /* 0x12 */ u8 unk_12;
+    /* 0x13 */ u8 unk_13;
+    /* 0x14 */ u8 unk_14;
+    /* 0x15 */ u8 unk_15;
+    /* 0x16 */ u8 unk_16;
+    /* 0x17 */ u8 unk_17;
+    /* 0x18 */ u8 unk_18;
+    /* 0x19 */ u8 unk_19;
+    /* 0x1A */ u8 unk_1A;
+    /* 0x1B */ u8 unk_1B;
+    /* 0x1C */ u8 unk_1C;
+    /* 0x1D */ u8 unk_1D;
+    /* 0x1E */ u8 unk_1E;
+    /* 0x1F */ u8 unk_1F;
+    /* 0x20 */ u8 unk_20;
+    /* 0x21 */ u8 unk_21;
+    /* 0x22 */ u8 unk_22;
+    /* 0x23 */ u8 unk_23;
+    /* 0x24 */ u8 unk_24;
+    /* 0x25 */ u8 unk_25;
+    /* 0x26 */ u8 unk_26;
+    /* 0x27 */ u8 unk_27;
+    /* 0x28 */ u8 unk_28;
+    /* 0x29 */ u8 unk_29;
+    /* 0x2A */ u8 unk_2A;
+    /* 0x2B */ u8 unk_2B;
+    /* 0x2C */ u8 unk_2C;
+    /* 0x2D */ u8 unk_2D;
+    /* 0x2E */ u8 unk_2E;
+    /* 0x2F */ u8 unk_2F;
+    /* 0x30 */ u8 unk_30;
+    /* 0x31 */ u8 unk_31;
+    /* 0x32 */ u8 unk_32;
+    /* 0x33 */ u8 unk_33;
+    /* 0x34 */ u8 unk_34;
+    /* 0x35 */ u8 unk_35;
+    /* 0x36 */ u8 unk_36;
+    /* 0x37 */ u8 unk_37;
+    /* 0x38 */ u8 unk_38;
+    /* 0x39 */ u8 unk_39;
+    /* 0x3A */ u8 unk_3A;
+    /* 0x3B */ u8 unk_3B;
+    /* 0x3C */ u8 unk_3C;
+    /* 0x3D */ u8 unk_3D;
+    /* 0x3E */ u8 unk_3E;
+    /* 0x3F */ u8 unk_3F;
+    /* 0x40 */ u8 unk_40;
+    /* 0x41 */ u8 unk_41;
+    /* 0x42 */ u8 unk_42;
+    /* 0x43 */ u8 unk_43;
+} unk_BattleTeam_49C; // size = 0x44
+
+unk_BattleTeam_49C *func_8414A3A0(u8 arg0);
+
 struct BattleTeam {
     /* 0x000 */ u8 selectedCommand;
     /* 0x001 */ u8 unk_001;
@@ -2837,7 +2908,7 @@ struct BattleTeam {
     /* 0x48C */ char trainerName[14];
     /* 0x49A */ u8 comActive;
     /* 0x49B */ u8 unk_49B;
-    /* 0x49C */ u8 unk_49C[0x44];
+    /* 0x49C */ unk_BattleTeam_49C unk_49C;
 }; // size = 0x4E0 (JP 0x4B0)
 extern BattleTeam *sBattleTeams[];
 extern BattleMonRuntime *sBattleActiveMons[];

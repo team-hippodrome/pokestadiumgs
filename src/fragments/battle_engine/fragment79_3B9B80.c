@@ -21,20 +21,20 @@ void func_8414A2F0(arg0, arg1)
 
     buf = (u8 *)((u32)scratch & ~7U);
     if (arg1 != 0xFF) {
-        _bzero(sBattleTeams[arg0]->unk_49C, 0x44);
+        _bzero(&sBattleTeams[arg0]->unk_49C, 0x44);
         if (arg1 != 0) {
             Dma_ReadRomChunks(buf, (end = D_15833A0 + idx * 0x44) - 0x44, end, 0);
-            _bcopy(buf, sBattleTeams[arg0]->unk_49C, 0x44);
+            _bcopy(buf, &sBattleTeams[arg0]->unk_49C, 0x44);
         }
     }
 }
 
-u8 *func_8414A3A0(u8 arg0) {
-    return sBattleTeams[arg0]->unk_49C;
+unk_BattleTeam_49C *func_8414A3A0(u8 arg0) {
+    return &sBattleTeams[arg0]->unk_49C;
 }
 
 s32 func_8414A3C0(u8 arg0, u32 arg1) {
-    return (*(u32 *)(sBattleTeams[arg0]->unk_49C) & arg1) != 0;
+    return (sBattleTeams[arg0]->unk_49C.unk_00 & arg1) != 0;
 }
 
 void func_8414A3E8(void) {
@@ -96,10 +96,9 @@ void func_8414A4E4(u8 *arg0, u8 arg1, u8 arg2, u8 arg3) {
     } while (i != 0x80);
 }
 
-extern u8 *func_8414A3A0(u8);
 #define rec ((A59CRec *)recp)
 void func_8414A59C(A59CRec *recp, u8 side) {
-    u8 *fp;
+    unk_BattleTeam_49C *fp;
     s32 i;
     Frag79Entry *ent;
     Frag79Eval *sub;
@@ -134,7 +133,7 @@ void func_8414A59C(A59CRec *recp, u8 side) {
     sum160 = 0;
     sum15C = 0;
     flag = 0;
-    adj = (fp[5] - 0x80) * 0.6;
+    adj = (fp->unk_05 - 0x80) * 0.6;
     other = 1 - side;
     for (i = 0; i < rec->count; i++) {
         ent = &rec->ent[i];
@@ -240,20 +239,20 @@ void func_8414A59C(A59CRec *recp, u8 side) {
         }
         sub->unk2C[side] = r0;
         sub->unk2C[other] = r1;
-        rec->w10 += r0 * f * fp[8] + sub->unk0A[side] + sub->unk16[side];
-        rec->w10 -= r1 * f * fp[9];
-        rec->w1C += r2 * f * fp[8] + sub->unk0A[side] + sub->unk16[side];
-        rec->w1C -= r3 * f * fp[9];
+        rec->w10 += r0 * f * fp->unk_08 + sub->unk0A[side] + sub->unk16[side];
+        rec->w10 -= r1 * f * fp->unk_09;
+        rec->w1C += r2 * f * fp->unk_08 + sub->unk0A[side] + sub->unk16[side];
+        rec->w1C -= r3 * f * fp->unk_09;
 
         v1 = sub->unk34[side] * f;
         if (rec->flags & 2) {
-            v1 = fp[7] * v1 / 0x9F6;
+            v1 = fp->unk_07 * v1 / 0x9F6;
         }
         v0 = v1;
         v1 = (v1 * A[side]) * B[side];
         v0 = B[side] * v0;
-        rec->w14 += v1 * fp[10];
-        rec->w20 += v0 * fp[10];
+        rec->w14 += v1 * fp->unk_0A;
+        rec->w20 += v0 * fp->unk_0A;
     }
     rec->u6 = sum160 / 255;
     rec->u8_ = sum15C / 255;
@@ -404,7 +403,7 @@ void func_8414B9D0(void) {
 
     side = func_84154B24();
     best = 0xFF;
-    inv = 0xFF - func_8414A3A0(side)[6];
+    inv = 0xFF - func_8414A3A0(side)->unk_06;
     party = sBattleTeams[side];
     lo = party->activePartyIndex * 4;
     for (i = lo; i < lo + 4; i++) {

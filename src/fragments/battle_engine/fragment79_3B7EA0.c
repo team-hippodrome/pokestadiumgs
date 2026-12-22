@@ -664,14 +664,13 @@ void func_84149D0C(void *arg0) {
 }
 
 /* mkdraft:func_84149D54 begin */
-extern s32 *func_8414A3A0(u8);
 extern s8 Move_GetEffect(u8);
 extern s8 Move_GetPower(u8);
 extern u8 Move_GetType(u8);
 
 void func_84149D54(Fragment79DamageContext *arg0, u8 arg1, u8 arg2) {
     u8 *records;
-    s32 *info;
+    unk_BattleTeam_49C *info;
     u8 *defender;
     u8 *attacker;
     s32 record_offset;
@@ -680,7 +679,7 @@ void func_84149D54(Fragment79DamageContext *arg0, u8 arg1, u8 arg2) {
     records = func_84154B0C();
     info = func_8414A3A0(arg1);
     _bzero(arg0, 0x20);
-    if (*info & 1) {
+    if (info->unk_00 & 1) {
         *(u8 *)((u8 *)arg0 + 0) = (u8)(*(u8 *)((u8 *)arg0 + 0) | 1);
     }
     *(u8 *)((u8 *)arg0 + 1) = arg2;
