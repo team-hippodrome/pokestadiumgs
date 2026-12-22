@@ -79,24 +79,24 @@ void BattleThread_SendSyncMessage(OSMesg arg0) {
     osSendMesg(&sBattleThreadSyncQueue, arg0, 0);
 }
 /* Rounds a non-negative f32 value to the nearest integer (half-up) for HUD HP snapping. */
-s32 Battle_RoundFloatHalfUp(f32 arg0) {
-    s32 value = (s32)arg0;
-    f64 fraction = (f64)(arg0 - (f32)value);
+s32 Battle_RoundFloatHalfUp(f32 float_value) {
+    s32 value = (s32)float_value;
+    f64 fraction = (f64)(float_value - (f32)value);
     return fraction >= 0.5 ? value + 1 : value;
 }
 
 /* Steps a delayed event timer: counts start delay down to 0, then decrements duration and returns 1. */
-s32 BattleSnapshot_StepDelayTimer(u16 arg0, s16 *arg1, u16 *arg2) {
-    if (arg0 == 0xFFFF) {
+s32 BattleSnapshot_StepDelayTimer(u16 duration, s16 *start, u16 *timer) {
+    if (duration == 0xFFFF) {
         return 0;
     }
-    if (*arg2 > 0) {
-        if (*arg1 == 0) {
-            *arg2 = *arg2 - 1;
+    if (*timer > 0) {
+        if (*start == 0) {
+            *timer = *timer - 1;
             return 1;
         }
-        if (*arg1 > 0) {
-            *arg1 = *arg1 - 1;
+        if (*start > 0) {
+            *start = *start - 1;
         }
     }
     return 0;
@@ -155,8 +155,8 @@ void BattleSnapshot_BuildHeader(u8 *data, u8 arg1, u8 command) {
 extern void BattleSnapshot_BuildHeader(u8 *, u8, u8);
 extern void BattleSnapshot_SetPartyMember(u8 *, u8, u8);
 /* Initializes the header of the current write slot in the 30-slot battle snapshot ring buffer. */
-void BattleSnapshot_InitCurrentHeader(u8 arg0, u8 arg1) {
-    BattleSnapshot_BuildHeader(&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280], arg0, arg1);
+void BattleSnapshot_InitCurrentHeader(u8 arg0, u8 command) {
+    BattleSnapshot_BuildHeader(&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280], arg0, command);
 }
 /* Returns the 16-bit animation/camera command ID of the current snapshot write slot. */
 s32 BattleSnapshot_GetCurrentCommand(void) { return *(u16 *)(&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D81] * 0x280 + 4]); }
