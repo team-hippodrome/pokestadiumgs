@@ -644,11 +644,11 @@ void func_84140474(void *arg0) {
 }
 /* mkdraft:func_84140474 end */
 
-void func_84140690(void *arg0) {
+void func_84140690(unk_3ADCA0 *arg0) {
     s32 temp_v0;
 
-    if (!((*(u8 *)((u8 *)(arg0) + (8))) & 1) && ((*(u8 *)((u8 *)(arg0) + (0))) == 0x17)) {
-        temp_v0 = (*(s32 *)((u8 *)(arg0) + (4)));
+    if (!(arg0->unk_08 & 1) && (arg0->unk_00 == 0x17)) {
+        temp_v0 = arg0->unk_04;
         switch (temp_v0) {                          /* irregular */
         case 0:
             func_84140270(arg0);
@@ -755,11 +755,11 @@ void func_84140B64(unk_3ADCA0 *arg0) {
 }
 
 extern void func_84140718();
-void func_84140C8C(void *arg0) {
+void func_84140C8C(unk_3ADCA0 *arg0) {
     s32 temp_v0;
 
-    if (!((*(u8 *)((u8 *)(arg0) + (8))) & 1) && ((*(u8 *)((u8 *)(arg0) + (0))) == 0x18)) {
-        temp_v0 = (*(s32 *)((u8 *)(arg0) + (4)));
+    if (!(arg0->unk_08 & 1) && (arg0->unk_00 == 0x18)) {
+        temp_v0 = arg0->unk_04;
         switch (temp_v0) {                          /* irregular */
         case 1:
             func_84140718(arg0);
@@ -845,14 +845,14 @@ void func_84140D68(unk_3ADCA0 *arg0) {
 /* mkdraft:func_84140D68 end */
 
 extern void func_8413F12C(s16, s16, u16, u16);
-void func_84140F1C(void *arg0) {
+void func_84140F1C(unk_3ADCA0 *arg0) {
     u8 temp_v0;
     u8 temp_v0_2;
 
-    temp_v0 = (*(u8 *)((u8 *)(arg0) + (8)));
-    if (!(temp_v0 & 1) && (temp_v0 & 0x10) && ((temp_v0_2 = (*(u8 *)((u8 *)(arg0) + (0))), (temp_v0_2 == 1)) || (temp_v0_2 == 2))) {
-        ParticleGfx_SetPrimColor_fragment79((*(u8 *)((u8 *)(arg0) + (0x22))), (*(u8 *)((u8 *)(arg0) + (0x23))), (*(u8 *)((u8 *)(arg0) + (0x24))), 0xA8U);
-        func_8413F12C((*(s16 *)((u8 *)(arg0) + (0xA))), (*(s16 *)((u8 *)(arg0) + (0xC))), (*(u16 *)((u8 *)(arg0) + (0xE))), (*(u16 *)((u8 *)(arg0) + (0x10))));
+    temp_v0 = arg0->unk_08;
+    if (!(temp_v0 & 1) && (temp_v0 & 0x10) && ((temp_v0_2 = arg0->unk_00, (temp_v0_2 == 1)) || (temp_v0_2 == 2))) {
+        ParticleGfx_SetPrimColor_fragment79(arg0->unk_22, arg0->unk_23, arg0->unk_24, 0xA8U);
+        func_8413F12C(arg0->unk_0A, arg0->unk_0C, arg0->unk_0E, arg0->unk_10);
     }
 }
 
@@ -897,7 +897,7 @@ void func_84140F98(unk_3ADCA0 *arg0) {
     }
 }
 
-void func_84141020(void *arg0) {
+void func_84141020(unk_3ADCA0 *arg0) {
     unk_3ADCA0 *p = (u8 *)arg0;
     if (!(p->unk_08 & 1)) {
         switch (p->unk_00) {
@@ -1049,7 +1049,7 @@ void func_84141538(unk_3ADCA0 *arg0) {
     if (!(arg0->unk_08 & 2)) {
         state = sBattleTeams[slot];
         if ((state->trainerType == 1) && (state->pickedCount >= min_count)) {
-            switch (*(u32 *)((u8 *) arg0 + 4)) {
+            switch (arg0->unk_04) {
             case 0:
                 ParticleGfx_SetPrimColor_fragment79(D_84186F6C[0], D_84186F6C[1], D_84186F6C[2], alpha);
                 color = 1;
@@ -1077,9 +1077,9 @@ void func_84141538(unk_3ADCA0 *arg0) {
             }
         } else {
             if (arg0->unk_02[0] == 0) {
-                sprite = *(u32 *)((u8 *) arg0 + 4);
+                sprite = arg0->unk_04;
             } else {
-                sprite = *(u32 *)((u8 *) arg0 + 4) - state->partnerSplitIndex;
+                sprite = arg0->unk_04 - state->partnerSplitIndex;
             }
             ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], alpha);
             switch (sprite) {
@@ -1171,7 +1171,7 @@ void func_84141768(void *arg0) {
 extern s32 Move_GetType(u8);
 extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 extern s32 Type_IdToChartIndex(s32);
-void func_84141BE0(u8 *arg0)
+void func_84141BE0(unk_3ADCA0 *arg0)
 {
   s32 color;
   s32 i;
@@ -1179,10 +1179,10 @@ void func_84141BE0(u8 *arg0)
   int move;
   u8 *rgb;
   color = 0;
-  index = arg0[1];
-  if (!(arg0[8] & 1))
+  index = arg0->unk_01;
+  if (!(arg0->unk_08 & 1))
   {
-    if (arg0[0] == 9)
+    if (arg0->unk_00 == 9)
     {
       for (i = 0; i < 4; i++)
       {
@@ -1196,8 +1196,8 @@ void func_84141BE0(u8 *arg0)
           color = 0x12;
         }
         rgb = &D_84186F98[color * 3];
-        ParticleGfx_SetPrimColor_fragment79(rgb[0], rgb[1], rgb[2], arg0[0x25]);
-        func_8413F2A8((*((s16 *) (arg0 + 0xA))) + (*((s16 *) ((arg0 + (i * 4)) + 0x12))), (*((s16 *) (arg0 + 0xC))) + (*((s16 *) ((arg0 + (i * 4)) + 0x14))));
+        ParticleGfx_SetPrimColor_fragment79(rgb[0], rgb[1], rgb[2], arg0->unk_25);
+        func_8413F2A8((arg0->unk_0A) + (*((s16 *) ((u8 *)arg0 + (i * 4) + 0x12))), (arg0->unk_0C) + (*((s16 *) ((u8 *)arg0 + (i * 4) + 0x14))));
       }
     }
   }
@@ -1303,19 +1303,19 @@ void func_84141F20(unk_3ADCA0 *arg0)
 /* mkdraft:func_84141F20 end */
 
 extern s16 D_84186D54;
-void func_841420A4(void *arg0) {
+void func_841420A4(unk_3ADCA0 *arg0) {
     u8 temp_v0;
     u8 temp_v0_2;
 
-    temp_v0 = (*(u8 *)((u8 *)(arg0) + (8)));
+    temp_v0 = arg0->unk_08;
     if (!(temp_v0 & 1) && !(temp_v0 & 2) && !(temp_v0 & 0x10)) {
-        temp_v0_2 = (*(u8 *)((u8 *)(arg0) + (0)));
+        temp_v0_2 = arg0->unk_00;
         switch (temp_v0_2) {                        /* irregular */
         case 1:
-            func_8413FA60((s16) ((*(s16 *)((u8 *)(arg0) + (0xA))) + D_84186BCC), (s16) ((*(s16 *)((u8 *)(arg0) + (0xC))) + D_84186BD0));
+            func_8413FA60((s16) (arg0->unk_0A + D_84186BCC), (s16) (arg0->unk_0C + D_84186BD0));
             return;
         case 13:
-            func_8413FA60((s16) ((*(s16 *)((u8 *)(arg0) + (0xA))) + D_84186D54), (s16) ((*(s16 *)((u8 *)(arg0) + (0xC))) + D_84186D58));
+            func_8413FA60((s16) (arg0->unk_0A + D_84186D54), (s16) (arg0->unk_0C + D_84186D58));
             break;
         }
     }
@@ -1526,7 +1526,7 @@ void func_84142B78(void *arg0)
     }
 }
 
-void func_84142DCC(void *arg0) {
+void func_84142DCC(unk_3ADCA0 *arg0) {
     Frag79Eval *base = (u8 *)arg0;
     u8 index = base->unk06[1];
     u8 *entry = base;
@@ -1536,17 +1536,17 @@ void func_84142DCC(void *arg0) {
     }
 }
 
-void func_84142E44(void *arg0) {
-    if (!((*(u8 *)((u8 *)(arg0) + (8))) & 1) && ((*(u8 *)((u8 *)(arg0) + (0))) == 0x19)) {
-        ParticleGfx_SetPrimColor_fragment79((*(u8 *)((u8 *)(arg0) + (0x22))), (*(u8 *)((u8 *)(arg0) + (0x23))), (*(u8 *)((u8 *)(arg0) + (0x24))), (*(u8 *)((u8 *)(arg0) + (0x25))));
-        func_8413F5A8((s32) (*(s16 *)((u8 *)(arg0) + (0xA))), (s32) (*(s16 *)((u8 *)(arg0) + (0xC))), 0x21, 2);
+void func_84142E44(unk_3ADCA0 *arg0) {
+    if (!(arg0->unk_08 & 1) && (arg0->unk_00 == 0x19)) {
+        ParticleGfx_SetPrimColor_fragment79(arg0->unk_22, arg0->unk_23, arg0->unk_24, arg0->unk_25);
+        func_8413F5A8((s32) arg0->unk_0A, (s32) arg0->unk_0C, 0x21, 2);
     }
 }
 
-void func_84142EB0(void *arg0) {
-    if ((*(u8 *)((u8 *)(arg0) + (0))) == 0x1A) {
-        ParticleGfx_SetPrimColor_fragment79((*(u8 *)((u8 *)(arg0) + (0x22))), (*(u8 *)((u8 *)(arg0) + (0x23))), (*(u8 *)((u8 *)(arg0) + (0x24))), (*(u8 *)((u8 *)(arg0) + (0x25))));
-        func_8413F5A8((s32) (*(s16 *)((u8 *)(arg0) + (0xA))), (s32) (*(s16 *)((u8 *)(arg0) + (0xC))), 0x139, 0);
+void func_84142EB0(unk_3ADCA0 *arg0) {
+    if (arg0->unk_00 == 0x1A) {
+        ParticleGfx_SetPrimColor_fragment79(arg0->unk_22, arg0->unk_23, arg0->unk_24, arg0->unk_25);
+        func_8413F5A8((s32) arg0->unk_0A, (s32) arg0->unk_0C, 0x139, 0);
     }
 }
 
@@ -1673,27 +1673,27 @@ extern s16 D_84186CFC,D_84186D04,D_84186D08,D_84186D0C,D_84186D10,D_84186D14;
 extern void func_8413F32C(s16,s16,u8);
 extern void func_8413F390(s16, s16, s16, u16);
 extern void func_8413F498(s16,s16,s16,u16);
-void BattlePanel_DrawPartyLevelHpGrid(u8 *state)
+void BattlePanel_DrawPartyLevelHpGrid(unk_3ADCA0 *state)
 {
   u8 side;
   u16 x;
   u16 row;
   s32 party_slot;
   BattleMon *pokemon;
-  side = state[1];
+  side = state->unk_01;
   x = 0;
   row = 0;
   for (party_slot = 0; party_slot < ((BattleTeam **) sBattleTeams)[side]->pickedCount; party_slot++)
   {
     u16 y;
     pokemon = &((BattleTeam **) sBattleTeams)[side]->party[party_slot];
-    y = ((*((s16 *) (state + 20))) + D_84186CFC) + row;
-    func_8413F32C(((*((s16 *) (state + 18))) + D_84186D04) + x, y, 11);
-    func_8413F390((((*((s16 *) (state + 18))) + D_84186D04) + x) + 6, y, 0, pokemon->level);
-    y = ((*((s16 *) (state + 20))) + D_84186D14) + row;
-    func_8413F498(((*((s16 *) (state + 18))) + D_84186D08) + x, y, 0, pokemon->hp);
-    func_8413F32C(((*((s16 *) (state + 18))) + D_84186D0C) + x, y, 10);
-    func_8413F390(((*((s16 *) (state + 18))) + D_84186D10) + x, y, 0, pokemon->maxHp);
+    y = ((state->unk_14) + D_84186CFC) + row;
+    func_8413F32C(((state->unk_12) + D_84186D04) + x, y, 11);
+    func_8413F390((((state->unk_12) + D_84186D04) + x) + 6, y, 0, pokemon->level);
+    y = ((state->unk_14) + D_84186D14) + row;
+    func_8413F498(((state->unk_12) + D_84186D08) + x, y, 0, pokemon->hp);
+    func_8413F32C(((state->unk_12) + D_84186D0C) + x, y, 10);
+    func_8413F390(((state->unk_12) + D_84186D10) + x, y, 0, pokemon->maxHp);
     x += 67;
     if (party_slot == 2)
     {
@@ -1751,7 +1751,7 @@ extern void func_8413F390(s16, s16, s16, u16);
 void func_84143BF4(unk_3ADCA0 *arg0) {
     u16 sp26;
 
-    sp26 = (u16)((u32)*(u32 *)((u8 *)arg0 + 4) / 100U);
+    sp26 = (u16)((u32)arg0->unk_04 / 100U);
     ParticleGfx_SetPrimColor_fragment79(0xFFU, 0xFFU, 0xFFU, arg0->unk_25);
     func_8413F390(
         (s16)(arg0->unk_0A + D_84186EC4),
@@ -1767,28 +1767,28 @@ void func_84143BF4(unk_3ADCA0 *arg0) {
 }
 
 extern void func_8413F390(s16, s16, s16, u16);
-void func_84143CF0(void *arg0) {
+void func_84143CF0(unk_3ADCA0 *arg0) {
     u16 sp1E;
 
-    sp1E = (u16) ((u32) (*(u32 *)((u8 *)(arg0) + (4))) / 100U);
-    ParticleGfx_SetPrimColor_fragment79(0xFFU, 0xFFU, 0xFFU, (*(u8 *)((u8 *)(arg0) + (0x25))));
-    func_8413F390((s16) ((*(s16 *)((u8 *)(arg0) + (0xA))) + D_84186E9C), (s16) ((*(s16 *)((u8 *)(arg0) + (0xC))) + D_84186EA0), 2, sp1E);
+    sp1E = (u16) ((u32) arg0->unk_04 / 100U);
+    ParticleGfx_SetPrimColor_fragment79(0xFFU, 0xFFU, 0xFFU, arg0->unk_25);
+    func_8413F390((s16) (arg0->unk_0A + D_84186E9C), (s16) (arg0->unk_0C + D_84186EA0), 2, sp1E);
     ParticleGfx_SetPrimColor_fragment79(0xFFU, 0xFFU, 0xFFU, 0xFFU);
 }
 
-extern void BattlePanel_DrawPartyLevelHpGrid(u8 *);
+extern void BattlePanel_DrawPartyLevelHpGrid(unk_3ADCA0 *);
 
-void func_84143D8C(u8 *arg0) {
-    if (arg0[8] & 1) {
+void func_84143D8C(unk_3ADCA0 *arg0) {
+    if (arg0->unk_08 & 1) {
         return;
     }
-    if (arg0[8] & 2) {
+    if (arg0->unk_08 & 2) {
         return;
     }
-    if (arg0[8] & 0x10) {
+    if (arg0->unk_08 & 0x10) {
         return;
     }
-    switch (arg0[0]) {
+    switch (arg0->unk_00) {
         case 1:
             func_84142F0C(arg0);
             break;
@@ -1870,11 +1870,11 @@ void func_84143FF4(unk_3ADCA0 *arg0) {
 }
 
 extern void func_84143E64(u16, u16, s32, u16, s32);
-void func_841440B4(void *arg0) {
+void func_841440B4(unk_3ADCA0 *arg0) {
     BattleSnapshotDisplayState *temp_v0;
 
-    temp_v0 = BattleHud_GetSideDisplayState((*(u8 *)((u8 *)(arg0) + (1))));
-    func_84143E64(((*(s16 *)((u8 *)(arg0) + (0xA))) + D_84186BBC) & 0xFFFF, ((*(s16 *)((u8 *)(arg0) + (0xC))) + D_84186BC0) & 0xFFFF, temp_v0->species, temp_v0->dvs, temp_v0->name);
+    temp_v0 = BattleHud_GetSideDisplayState(arg0->unk_01);
+    func_84143E64((arg0->unk_0A + D_84186BBC) & 0xFFFF, (arg0->unk_0C + D_84186BC0) & 0xFFFF, temp_v0->species, temp_v0->dvs, temp_v0->name);
 }
 
 extern s32 Move_GetName(u8);
@@ -1931,19 +1931,19 @@ void func_841442BC(unk_3ADCA0 *arg0)
 
 extern u8 func_8413FD04(u8 arg0, u8 arg1, u8 arg2);
 extern void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4);
-void BattleUi_DrawNameRow(void *row) {
+void BattleUi_DrawNameRow(unk_3ADCA0 *row) {
     s32 i;
     u16 x;
     u8 kind;
     s32 slot;
     u8 *entry;
     x = 0;
-    kind = ((u8 *)row)[1];
+    kind = row->unk_01;
     for (i = 0; i < 3; i++) {
         slot = func_8413FD04(kind, ((u8 *)row)[2], i);
         if (slot == 0xFF) break;
         entry = (u8 *) sBattleTeams[kind] + slot * 88;
-        func_84143E64(*(s16 *)((u8 *)row + 18) + D_84186D18 + x, *(s16 *)((u8 *)row + 20) + D_84186D1C, entry[24], *(u16 *)(entry + 46), (s32)(entry + 76));
+        func_84143E64(row->unk_12 + D_84186D18 + x, row->unk_14 + D_84186D1C, entry[24], *(u16 *)(entry + 46), (s32)(entry + 76));
         x += 67;
     }
 }
@@ -2059,7 +2059,7 @@ void func_84144A00(unk_3ADCA0 *arg0) {
         sp20 + 4,
         0x28,
         0x10,
-        D_84186FFC[*(u32 *)((u8 *)arg0 + 4)]);
+        D_84186FFC[arg0->unk_04]);
     Font_PrintfAligned(
         arg0->unk_0A + D_84186DF0,
         arg0->unk_0C + D_84186DFC,
@@ -2267,13 +2267,13 @@ void BattlePanel_DrawGridBorders(unk_3ADCA0 *state) {
                      coordinates[HORIZONTAL_X] + D_84186DD4 - 1, coordinates[THIRD_ROW_Y]);
 }
 
-void func_84145744(void *arg0) {
+void func_84145744(unk_3ADCA0 *arg0) {
     u8 temp_v0;
     u8 temp_v0_2;
 
-    temp_v0 = (*(u8 *)((u8 *)(arg0) + (8)));
+    temp_v0 = arg0->unk_08;
     if (!(temp_v0 & 1) && !(temp_v0 & 2)) {
-        temp_v0_2 = (*(u8 *)((u8 *)(arg0) + (0)));
+        temp_v0_2 = arg0->unk_00;
         switch (temp_v0_2) {                        /* irregular */
         case 11:
             BattlePanel_DrawVerticalBorders((u8 *)arg0);
@@ -2289,10 +2289,10 @@ void func_84145744(void *arg0) {
 }
 
 extern void func_8413ED28(s16, s16, u16, u16);
-void func_841457C4(void *arg0) {
-    if (!((*(u8 *)((u8 *)(arg0) + (8))) & 1) && ((*(u8 *)((u8 *)(arg0) + (0))) == 0x12)) {
-        ParticleGfx_SetPrimColor_fragment79((*(u8 *)((u8 *)(arg0) + (0x22))), (*(u8 *)((u8 *)(arg0) + (0x23))), (*(u8 *)((u8 *)(arg0) + (0x24))), (*(u8 *)((u8 *)(arg0) + (0x25))));
-        func_8413ED28((*(s16 *)((u8 *)(arg0) + (0xA))), (*(s16 *)((u8 *)(arg0) + (0xC))), (*(u16 *)((u8 *)(arg0) + (0xE))), (*(u16 *)((u8 *)(arg0) + (0x10))));
+void func_841457C4(unk_3ADCA0 *arg0) {
+    if (!(arg0->unk_08 & 1) && (arg0->unk_00 == 0x12)) {
+        ParticleGfx_SetPrimColor_fragment79(arg0->unk_22, arg0->unk_23, arg0->unk_24, arg0->unk_25);
+        func_8413ED28(arg0->unk_0A, arg0->unk_0C, arg0->unk_0E, arg0->unk_10);
     }
 }
 
@@ -2353,9 +2353,9 @@ void func_84145AB4(arg0) void *arg0;
 void func_84145B24(void) {
 }
 
-void func_84145B2C(void *arg0) {
-    if (((u8 *)arg0)[8] & 1) return;
-    switch (((u8 *)arg0)[0]) {
+void func_84145B2C(unk_3ADCA0 *arg0) {
+    if (arg0->unk_08 & 1) return;
+    switch (arg0->unk_00) {
     case 0:
     case 1:
     case 2:
@@ -2407,63 +2407,63 @@ void func_84145BA0(u8 arg0) {
     func_84140CFC(D_84186200);
     gSPDisplayList(D_800D0510++, D_84186A20);
     for (i = 0; i < 52; i++) {
-        func_84140F1C(D_84186188 + i * 0x28);
+        func_84140F1C(&D_84186188[i]);
     }
     gSPDisplayList(D_800D0510++, D_841869E0);
     func_8413F034();
     for (i = 0; i < 52; i++) {
-        func_84140F98(D_84186188 + i * 0x28);
+        func_84140F98(&D_84186188[i]);
     }
     func_8413EDCC();
     for (i = 0; i < 52; i++) {
-        func_84141020(D_84186188 + i * 0x28);
+        func_84141020(&D_84186188[i]);
     }
     func_8413F1F8();
     for (i = 0; i < 52; i++) {
-        func_841410A0(D_84186188 + i * 0x28);
+        func_841410A0(&D_84186188[i]);
     }
     func_8413F27C();
     for (i = 0; i < 52; i++) {
-        func_84141BE0(D_84186188 + i * 0x28);
+        func_84141BE0(&D_84186188[i]);
     }
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
     for (i = 0; i < 52; i++) {
-        func_84141F20(D_84186188 + i * 0x28);
+        func_84141F20(&D_84186188[i]);
     }
     for (i = 0; i < 52; i++) {
-        func_84141768(D_84186188 + i * 0x28);
+        func_84141768(&D_84186188[i]);
     }
     func_8413F82C();
     for (i = 0; i < 52; i++) {
-        func_8414216C(D_84186188 + i * 0x28);
+        func_8414216C(&D_84186188[i]);
     }
     func_8413FA34();
     for (i = 0; i < 52; i++) {
-        func_841420A4(D_84186188 + i * 0x28);
+        func_841420A4(&D_84186188[i]);
     }
     for (i = 0; i < 52; i++) {
-        func_841427DC(D_84186188 + i * 0x28);
+        func_841427DC(&D_84186188[i]);
     }
     for (i = 0; i < 52; i++) {
-        func_84142B78(D_84186188 + i * 0x28);
+        func_84142B78(&D_84186188[i]);
     }
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
     func_8413FAB8();
     for (i = 0; i < 52; i++) {
-        func_84142DCC(D_84186188 + i * 0x28);
+        func_84142DCC(&D_84186188[i]);
     }
     func_84142E44(D_841868B8);
     func_8413F300();
     for (i = 0; i < 52; i++) {
-        func_84143D8C(D_84186188 + i * 0x28);
+        func_84143D8C(&D_84186188[i]);
     }
     func_8413E63C(0, 0, 0, 0);
     for (i = 0; i < 52; i++) {
-        func_84145B2C(D_84186188 + i * 0x28);
+        func_84145B2C(&D_84186188[i]);
     }
     gSPDisplayList(D_800D0510++, D_80094DE0);
     for (i = 0; i < 52; i++) {
-        func_84145744(D_84186188 + i * 0x28);
+        func_84145744(&D_84186188[i]);
     }
     gSPDisplayList(D_800D0510++, D_84186A60);
     func_84140D68(D_84186278);
@@ -2472,7 +2472,7 @@ void func_84145BA0(u8 arg0) {
     Font_ResetDrawState();
     Font_SetActive(2, -1);
     for (i = 0; i < 52; i++) {
-        func_84144C88(D_84186188 + i * 0x28);
+        func_84144C88(&D_84186188[i]);
     }
     Font_EndDraw();
 }
@@ -2497,40 +2497,40 @@ u8 *func_841460C0(u8 arg0, u8 arg1, u8 arg2) {
     // cases 16-29 return fixed tables outside the blob. Unlisted areas return NULL.
     switch (arg0) {
     case 0:
-        result = &D_84186188[arg1 * 5 * sizeof(unk_3ADCA0)];
+        result = &D_84186188[arg1 * 5];
         break;
     case 1:
-        result = &D_84186188[(arg1 * 3 * sizeof(unk_3ADCA0)) + 0x28];
+        result = &D_84186188[arg1 * 3 + 1];
         break;
-    case 2: result = &D_84186188[(arg1 * 0x28) + 0x50]; break;
-    case 3: result = &D_84186188[(arg1 * 0x28) + 0xF0]; break;
-    case 4: result = &D_84186188[(arg1 * 0x28) + 0x140]; break;
-    case 5: result = &D_84186188[(arg1 * 0x28) + 0x190]; break;
-    case 6: result = &D_84186188[(arg1 * 0x28) + 0x1E0]; break;
-    case 7: result = &D_84186188[(arg1 * 0x28) + 0x230]; break;
-    case 8: result = &D_84186188[(arg1 * 0x28) + 0x280]; break;
-    case 9: result = &D_84186188[(arg1 * 0x28) + 0x2D0]; break;
-    case 10: result = &D_84186188[(arg1 * 0x28) + 0x320]; break;
+    case 2: result = &D_84186188[arg1 + 2]; break;
+    case 3: result = &D_84186188[arg1 + 6]; break;
+    case 4: result = &D_84186188[arg1 + 8]; break;
+    case 5: result = &D_84186188[arg1 + 10]; break;
+    case 6: result = &D_84186188[arg1 + 12]; break;
+    case 7: result = &D_84186188[arg1 + 14]; break;
+    case 8: result = &D_84186188[arg1 + 16]; break;
+    case 9: result = &D_84186188[arg1 + 18]; break;
+    case 10: result = &D_84186188[arg1 + 20]; break;
     case 11:
-        result = &D_84186188[(arg1 * 0x28) + (arg2 * 2 * sizeof(unk_3ADCA0)) + 0x370];
+        result = &D_84186188[arg1 + arg2 * 2 + 22];
         break;
-    case 12: result = &D_84186188[(arg1 * 0x28) + 0x410]; break;
-    case 13: result = &D_84186188[(arg1 * 0x28) + 0x460]; break;
-    case 14: result = &D_84186188[(arg1 * 0x28) + 0x4B0]; break;
-    case 15: result = &D_84186188[(arg1 * 0x28) + 0x500]; break;
+    case 12: result = &D_84186188[arg1 + 26]; break;
+    case 13: result = &D_84186188[arg1 + 28]; break;
+    case 14: result = &D_84186188[arg1 + 30]; break;
+    case 15: result = &D_84186188[arg1 + 32]; break;
     case 16: result = D_841866D8; break;
     case 17: result = D_84186700; break;
     case 18: result = D_84186728; break;
-    case 19: result = &D_84186188[(arg1 * 0x28) + 0x5C8]; break;
-    case 20: result = &D_84186188[(arg1 * 0x28) + 0x618]; break;
+    case 19: result = &D_84186188[arg1 + 37]; break;
+    case 20: result = &D_84186188[arg1 + 39]; break;
     case 21: result = D_841867F0; break;
-    case 22: result = &D_84186188[(arg1 * 0x28) + 0x690]; break;
+    case 22: result = &D_84186188[arg1 + 42]; break;
     case 23: result = D_84186868; break;
     case 24: result = D_84186890; break;
     case 25: result = D_841868B8; break;
     case 27: result = D_84186908; break;
     case 29: result = D_84186930; break;
-    case 28: result = &D_84186188[(arg1 * 0x28) + 0x7D0]; break;
+    case 28: result = &D_84186188[arg1 + 50]; break;
     }
     return result;
 }
@@ -2538,32 +2538,32 @@ u8 *func_841460C0(u8 arg0, u8 arg1, u8 arg2) {
 
 void func_8414640C(unk_3ADCA0 *arg0) {
     u8 index = arg0->unk_01;
-    *(u16 *)((u8 *) arg0 + 0xA) = D_84186BAC[index];
-    *(u16 *)((u8 *) arg0 + 0xC) = D_84186BB0[index];
+    arg0->unk_0A = D_84186BAC[index];
+    arg0->unk_0C = D_84186BB0[index];
     arg0->unk_0E = D_84186BB4;
     arg0->unk_10 = D_84186BB8;
 }
 
 void func_84146450(unk_3ADCA0 *arg0) {
     u8 index = arg0->unk_01;
-    *(u16 *)((u8 *) arg0 + 0xA) = D_84186BAC[index];
-    *(u16 *)((u8 *) arg0 + 0xC) = D_84186BC4[index];
+    arg0->unk_0A = D_84186BAC[index];
+    arg0->unk_0C = D_84186BC4[index];
     arg0->unk_0E = D_84186BB4;
     arg0->unk_10 = D_84186BC8;
 }
 
 void func_84146494(unk_3ADCA0 *arg0) {
     u8 index = arg0->unk_01;
-    *(u16 *)((u8 *) arg0 + 0xA) = D_84186BA0[index];
-    *(u16 *)((u8 *) arg0 + 0xC) = D_84186BA4[index];
+    arg0->unk_0A = D_84186BA0[index];
+    arg0->unk_0C = D_84186BA4[index];
     arg0->unk_0E = D_84186BA8;
     arg0->unk_10 = D_84186BA8;
 }
 
-void func_841464D8(u8 *arg0) {
-    u8 index = arg0[1];
-    *(u16 *)(arg0 + 0xA) = D_84186BF4[index];
-    *(u16 *)(arg0 + 0xC) = D_84186BF8[index];
+void func_841464D8(unk_3ADCA0 *arg0) {
+    u8 index = arg0->unk_01;
+    arg0->unk_0A = D_84186BF4[index];
+    arg0->unk_0C = D_84186BF8[index];
 }
 
 void func_84146504(u8 *arg0, u8 arg1) {
@@ -2574,10 +2574,10 @@ void func_84146504(u8 *arg0, u8 arg1) {
 
 void func_84146540(unk_3ADCA0 *arg0) {
     u8 index = arg0->unk_01;
-    *(u16 *)((u8 *) arg0 + 0xA) = D_84186C2C[index];
-    *(u16 *)((u8 *) arg0 + 0xC) = D_84186C30[index];
-    *(u16 *)((u8 *) arg0 + 0x12) = D_84186C34;
-    *(u16 *)((u8 *) arg0 + 0x14) = D_84186C3C;
+    arg0->unk_0A = D_84186C2C[index];
+    arg0->unk_0C = D_84186C30[index];
+    arg0->unk_12 = D_84186C34;
+    arg0->unk_14 = D_84186C3C;
     arg0->unk_16 = D_84186C36;
     arg0->unk_18 = D_84186C3E;
     arg0->unk_1A = D_84186C38;
@@ -2588,8 +2588,8 @@ void func_84146540(unk_3ADCA0 *arg0) {
 
 void func_841465CC(unk_3ADCA0 *arg0) {
     u8 index = arg0->unk_01;
-    *(u16 *)((u8 *) arg0 + 0xA) = D_84186C8C[index];
-    *(u16 *)((u8 *) arg0 + 0xC) = D_84186C90[index];
+    arg0->unk_0A = D_84186C8C[index];
+    arg0->unk_0C = D_84186C90[index];
     arg0->unk_0E = D_84186C94;
     arg0->unk_10 = D_84186C98;
 }
@@ -2597,11 +2597,11 @@ void func_841465CC(unk_3ADCA0 *arg0) {
 void func_84146610(unk_3ADCA0 *arg0) {
     u8 index = arg0->unk_01;
     u8 subindex = arg0->unk_02[0];
-    *(u16 *)((u8 *) arg0 + 0xA) = D_84186CD4[index];
+    arg0->unk_0A = D_84186CD4[index];
     if (index == 1 && subindex == 0 && sBattleTeams[index]->trainerType == 1) {
-        *(u16 *)((u8 *) arg0 + 0xC) = D_84186CDE;
+        arg0->unk_0C = D_84186CDE;
     } else {
-        *(u16 *)((u8 *) arg0 + 0xC) = D_84186CD8[index * 2 + subindex];
+        arg0->unk_0C = D_84186CD8[index * 2 + subindex];
     }
     arg0->unk_12 = arg0->unk_0A;
     arg0->unk_14 = arg0->unk_0C;
@@ -2615,8 +2615,8 @@ void func_841466B0(unk_3ADCA0 *arg0) {
 
     index = arg0->unk_01;
     offset = index << 1;
-    *(u16 *)((u8 *)arg0 + 0xA) = *(u16 *)((u8 *)D_84186CD4 + offset);
-    *(u16 *)((u8 *)arg0 + 0xC) = *(u16 *)((u8 *)D_84186CE0 + offset);
+    arg0->unk_0A = *(u16 *)((u8 *)D_84186CD4 + offset);
+    arg0->unk_0C = *(u16 *)((u8 *)D_84186CE0 + offset);
     arg0->unk_0E = D_84186CE4;
     arg0->unk_10 = D_84186CEC;
     arg0->unk_12 = arg0->unk_0A;
@@ -2625,39 +2625,39 @@ void func_841466B0(unk_3ADCA0 *arg0) {
 
 void func_84146704(unk_3ADCA0 *arg0) {
     u8 index = arg0->unk_01;
-    *(u16 *)((u8 *) arg0 + 0xA) = D_84186D3C[index];
-    *(u16 *)((u8 *) arg0 + 0xC) = D_84186D40[index];
+    arg0->unk_0A = D_84186D3C[index];
+    arg0->unk_0C = D_84186D40[index];
     arg0->unk_0E = D_84186D44;
     arg0->unk_10 = D_84186D48;
 }
 
 void func_84146748(unk_3ADCA0 *arg0) {
     u8 index = arg0->unk_01;
-    *(u16 *)((u8 *) arg0 + 0xA) = D_84186DD8[index];
-    *(u16 *)((u8 *) arg0 + 0xC) = D_84186DDC[index];
+    arg0->unk_0A = D_84186DD8[index];
+    arg0->unk_0C = D_84186DDC[index];
     arg0->unk_0E = D_84186DE0;
     arg0->unk_10 = D_84186DE4;
-    *(u16 *)((u8 *) arg0 + 0x12) = D_8419D7A4[0] - D_84186DEC;
-    *(u16 *)((u8 *) arg0 + 0x14) = D_84186DF8;
+    arg0->unk_12 = D_8419D7A4[0] - D_84186DEC;
+    arg0->unk_14 = D_84186DF8;
     arg0->unk_16 = D_8419D7A4[1] - D_84186DEC;
     arg0->unk_18 = D_84186DF8;
 }
 
 void func_841467D4(unk_3ADCA0 *arg0) {
-    *(u16 *)((u8 *) arg0 + 0xA) = D_84186E00;
-    *(u16 *)((u8 *) arg0 + 0xC) = D_84186E04;
+    arg0->unk_0A = D_84186E00;
+    arg0->unk_0C = D_84186E04;
     arg0->unk_0E = D_84186E08;
     arg0->unk_10 = D_84186E0C;
 }
 
 void func_84146808(unk_3ADCA0 *arg0) {
     u8 index = arg0->unk_01;
-    *(u16 *)((u8 *) arg0 + 0xA) = D_84186E2C[index];
-    *(u16 *)((u8 *) arg0 + 0xC) = D_84186E30[index];
+    arg0->unk_0A = D_84186E2C[index];
+    arg0->unk_0C = D_84186E30[index];
     arg0->unk_0E = D_84186E34;
     arg0->unk_10 = D_84186E38;
-    *(u16 *)((u8 *) arg0 + 0x12) = D_84186E3C;
-    *(u16 *)((u8 *) arg0 + 0x14) = D_84186E40[index];
+    arg0->unk_12 = D_84186E3C;
+    arg0->unk_14 = D_84186E40[index];
     arg0->unk_16 = D_84186E44;
     arg0->unk_18 = D_84186E48[index];
 }
@@ -2673,57 +2673,57 @@ void func_84146884(unk_3ADCA0 *arg0) {
     temp_a1 = temp_v0 * 2;
     if ((*temp_v1)[2] == 1) {
         temp_a1_2 = temp_v0 * 2;
-        *(u16 *)((u8 *) arg0 + 0xA) = *(u16 *)((u8 *)D_84186E4C + temp_a1_2);
+        arg0->unk_0A = *(u16 *)((u8 *)D_84186E4C + temp_a1_2);
         if ((*temp_v1)[8] < 4) {
-            *(u16 *)((u8 *) arg0 + 0xC) = *(u16 *)((u8 *)D_84186E50 + temp_a1_2);
+            arg0->unk_0C = *(u16 *)((u8 *)D_84186E50 + temp_a1_2);
         } else {
-            *(u16 *)((u8 *) arg0 + 0xC) = *(u16 *)((u8 *)D_84186E54 + temp_a1_2);
+            arg0->unk_0C = *(u16 *)((u8 *)D_84186E54 + temp_a1_2);
         }
         arg0->unk_0E = D_84186E60;
         arg0->unk_10 = D_84186E38;
         arg0->unk_12 = D_84186E6C;
         arg0->unk_14 = *(s16 *)((u8 *)D_84186E70 + temp_a1_2);
-        *(s16 *)((u8 *) arg0 + 0x16) = D_84186E74;
-        *(s16 *)((u8 *) arg0 + 0x18) = *(s16 *)((u8 *)D_84186E78 + temp_a1_2);
+        arg0->unk_16 = D_84186E74;
+        arg0->unk_18 = *(s16 *)((u8 *)D_84186E78 + temp_a1_2);
         return;
     }
-    *(u16 *)((u8 *) arg0 + 0xA) = *(u16 *)((u8 *)D_84186E58 + temp_a1);
-    *(u16 *)((u8 *) arg0 + 0xC) = *(u16 *)((u8 *)D_84186E5C + temp_a1);
+    arg0->unk_0A = *(u16 *)((u8 *)D_84186E58 + temp_a1);
+    arg0->unk_0C = *(u16 *)((u8 *)D_84186E5C + temp_a1);
     arg0->unk_0E = D_84186E64;
     arg0->unk_10 = D_84186E68;
     arg0->unk_12 = D_84186E7C;
     arg0->unk_14 = D_84186E80;
-    *(s16 *)((u8 *) arg0 + 0x16) = D_84186E84;
-    *(s16 *)((u8 *) arg0 + 0x18) = D_84186E88;
+    arg0->unk_16 = D_84186E84;
+    arg0->unk_18 = D_84186E88;
 }
 
 void func_841469BC(unk_3ADCA0 *arg0) {
     u8 index = arg0->unk_01;
-    *(u16 *)((u8 *) arg0 + 0xA) = D_84186E8C[index];
-    *(u16 *)((u8 *) arg0 + 0xC) = D_84186E90[index];
+    arg0->unk_0A = D_84186E8C[index];
+    arg0->unk_0C = D_84186E90[index];
     arg0->unk_0E = D_84186E94;
     arg0->unk_10 = D_84186E98;
 }
 
 void func_84146A00(unk_3ADCA0 *arg0) {
-    *(u16 *)((u8 *) arg0 + 0xA) = D_84186EA4;
-    *(u16 *)((u8 *) arg0 + 0xC) = D_84186EA8;
+    arg0->unk_0A = D_84186EA4;
+    arg0->unk_0C = D_84186EA8;
     arg0->unk_0E = D_84186EAC;
     arg0->unk_10 = D_84186EB0;
 }
 
 void func_84146A34(unk_3ADCA0 *arg0) {
     u8 index = arg0->unk_01;
-    *(u16 *)((u8 *) arg0 + 0xA) = D_84186E1C[index];
-    *(u16 *)((u8 *) arg0 + 0xC) = D_84186E20;
+    arg0->unk_0A = D_84186E1C[index];
+    arg0->unk_0C = D_84186E20;
     arg0->unk_0E = D_84186E24;
     arg0->unk_10 = D_84186E28;
 }
 
 void func_84146A74(unk_3ADCA0 *arg0) {
     u8 index = arg0->unk_01;
-    *(u16 *)((u8 *) arg0 + 0xA) = D_84186EF0[index];
-    *(u16 *)((u8 *) arg0 + 0xC) = D_84186EF4[index];
+    arg0->unk_0A = D_84186EF0[index];
+    arg0->unk_0C = D_84186EF4[index];
     arg0->unk_0E = D_84186EF8;
     arg0->unk_10 = D_84186EFC;
 }
@@ -2787,14 +2787,14 @@ void func_84146B0C(u8 *arg0, s32 arg1) {
 
 void func_84146CF8(unk_3ADCA0 *arg0) {
     u8 index = arg0->unk_01;
-    *(u16 *)((u8 *) arg0 + 0xA) = D_84186BAC[index];
-    *(u16 *)((u8 *) arg0 + 0xC) = D_84186BB0[0];
+    arg0->unk_0A = D_84186BAC[index];
+    arg0->unk_0C = D_84186BB0[0];
     arg0->unk_0E = D_84186BB4;
     arg0->unk_10 = D_84186BC8;
 }
 
-void func_84146D38(u8 *arg0) {
-    switch (arg0[0]) {
+void func_84146D38(unk_3ADCA0 *arg0) {
+    switch (arg0->unk_00) {
         case 1:
             func_84146CF8(arg0);
             break;
@@ -3243,7 +3243,7 @@ void func_84147B20(unk_3ADCA0 *arg0) {
 // stack word above the copy instead of entry 10 of D_84187004 (which is 0 in the retail data).
 
 
-void func_84147BA4(u8 *arg0) {
+void func_84147BA4(unk_3ADCA0 *arg0) {
     union SavedTable {
         s32 words[5];
         s16 entries[10];
@@ -3254,10 +3254,10 @@ void func_84147BA4(u8 *arg0) {
     s32 value;
     s32 entry;
 
-    *(u16 *)(arg0 + 0xA) = D_84186ED0;
-    *(u16 *)(arg0 + 0xC) = D_84186ED4;
+    arg0->unk_0A = D_84186ED0;
+    arg0->unk_0C = D_84186ED4;
     for (offset = 12, index = 0; index != 12; index += 6, offset -= 8) {
-        value = arg0[9] + index;
+        value = arg0->unk_09 + index;
         if (value >= 32) {
             entry = 10;
         } else if (value >= 22) {
@@ -3265,8 +3265,8 @@ void func_84147BA4(u8 *arg0) {
         } else {
             entry = 0;
         }
-        *(s16 *)(arg0 + offset + 0x12) = saved_table.entries[entry];
-        value = arg0[9] + index;
+        *(s16 *)((u8 *)arg0 + offset + 0x12) = saved_table.entries[entry];
+        value = arg0->unk_09 + index;
         if (value >= 29) {
             entry = 10;
         } else if (value >= 19) {
@@ -3274,10 +3274,10 @@ void func_84147BA4(u8 *arg0) {
         } else {
             entry = 0;
         }
-        *(s16 *)(arg0 + offset + 0xE) = saved_table.entries[entry];
+        *(s16 *)((u8 *)arg0 + offset + 0xE) = saved_table.entries[entry];
     }
 
-    arg0[8] &= ~1;
+    arg0->unk_08 &= ~1;
 }
 /* mkdraft:func_84147BA4 end */
 
@@ -3285,8 +3285,8 @@ void func_84147BA4(u8 *arg0) {
 extern void func_841476E0(unk_3ADCA0 *, s16, u8, u8, s32);
 
 
-void func_84147C9C(u8 *arg0) {
-    switch (arg0[0]) {
+void func_84147C9C(unk_3ADCA0 *arg0) {
+    switch (arg0->unk_00) {
     case 0:
     case 1:
     case 2:
@@ -3319,16 +3319,16 @@ void func_84147C9C(u8 *arg0) {
         func_841476E0(arg0, 1, D_84186F08 - D_84186F04, D_84186F08, D_84186F08);
         break;
     case 19:
-        arg0[8] &= ~1;
+        arg0->unk_08 &= ~1;
         func_84147270(arg0, D_84186F00, 1);
         break;
     case 21:
     case 22:
-        arg0[8] &= ~1;
+        arg0->unk_08 &= ~1;
         func_84147270(arg0, D_84186F00, (s16)D_84186F00);
         break;
     case 20:
-        arg0[8] &= ~1;
+        arg0->unk_08 &= ~1;
         func_84147270(arg0, D_84186F08, 1);
         break;
     case 23:
@@ -3343,8 +3343,8 @@ void func_84147C9C(u8 *arg0) {
 
 extern void func_841476E0(unk_3ADCA0 *, s16, u8, u8, s32);
 
-void func_84147E50(u8 *arg0) {
-    switch (arg0[0]) {
+void func_84147E50(unk_3ADCA0 *arg0) {
+    switch (arg0->unk_00) {
     case 0:
     case 1:
     case 2:
@@ -3375,16 +3375,16 @@ void func_84147E50(u8 *arg0) {
         func_841476E0(arg0, -1, 0, D_84186F04, -D_84186F04);
         break;
     case 19:
-        arg0[8] &= ~1;
+        arg0->unk_08 &= ~1;
         func_84147270(arg0, D_84186F00, -D_84186F00);
         break;
     case 21:
     case 22:
-        arg0[8] &= ~1;
+        arg0->unk_08 &= ~1;
         func_84147270(arg0, D_84186F00, -1);
         break;
     case 20:
-        arg0[8] &= ~1;
+        arg0->unk_08 &= ~1;
         func_84147270(arg0, D_84186F04, -D_84186F04);
         break;
     case 23:
@@ -3395,8 +3395,8 @@ void func_84147E50(u8 *arg0) {
 
 extern void func_841474B4(unk_3ADCA0 *, s16, s16, u8, s16);
 
-void func_84147FF4(u8 *arg0) {
-    switch (arg0[0]) {
+void func_84147FF4(unk_3ADCA0 *arg0) {
+    switch (arg0->unk_00) {
     case 4:
     case 5:
     case 6:
@@ -3409,7 +3409,7 @@ void func_84147FF4(u8 *arg0) {
 
 extern void func_841474B4(unk_3ADCA0 *, s16, s16, u8, s16);
 
-void func_84148054(void *arg0) {
+void func_84148054(unk_3ADCA0 *arg0) {
     switch (*(u8 *)arg0) {
     case 4:
     case 5:
@@ -3430,12 +3430,12 @@ void func_841480C0(unk_3ADCA0 *arg0) {
     }
 }
 
-void func_84148128(u8 *arg0) {
+void func_84148128(unk_3ADCA0 *arg0) {
     s32 temp_v1;
 
-    temp_v1 = BattleHud_GetSideControllerPort((*(u8 *)((u8 *)(arg0) + (1))), (*(u8 *)((u8 *)(arg0) + (2)))) & 0xFF;
-    if ((*(u8 *)((u8 *)(arg0) + (0))) == 1) {
-        if (((s32) (*(u8 *)((u8 *)(arg0) + (9))) / 4) & 1) {
+    temp_v1 = BattleHud_GetSideControllerPort(arg0->unk_01, (*(u8 *)((u8 *)(arg0) + (2)))) & 0xFF;
+    if (arg0->unk_00 == 1) {
+        if (((s32) arg0->unk_09 / 4) & 1) {
             func_84146D98(arg0, D_84186F3C);
             return;
         }
@@ -3500,20 +3500,20 @@ void func_8414831C(u8 arg0) {
     func_8413E7A8(arg0);
     func_8413E728(arg0);
     func_8413FC34();
-    // For each of the 52 0x28-byte entries at D_84186188: func_84146B0C,
-    // BattleUi_UpdateElementColor, then set bits 0 and 1 of byte 8.
+    // For each of the 52 entries at D_84186188: func_84146B0C,
+    // BattleUi_UpdateElementColor, then set bits 0 and 1 of unk_08.
     offset = 0;
     do {
         func_84146B0C(&D_84186188[offset], 0);
         BattleUi_UpdateElementColor(&D_84186188[offset], 0);
-        offset += 0x28;
-        D_84186188[offset - 0x20] |= 1;
-        D_84186188[offset - 0x20] |= 2;
-    } while (offset != 52 * 0x28); // D_841869A8 ends the array
+        offset++;
+        D_84186188[offset - 1].unk_08 |= 1;
+        D_84186188[offset - 1].unk_08 |= 2;
+    } while (offset != 52); // D_841869A8 ends the array
     if (arg0 != 0 && func_800061EC() == 0) {
         D_8419D7A0 = Font_MeasureTextExtent(2, -1, Text_GetString(22, 0)) + 80;
-        D_84186188[0x788] &= ~1;
-        D_84186188[0x788] &= ~2;
+        D_84186188[48].unk_08 &= ~1;
+        D_84186188[48].unk_08 &= ~2;
     }
 }
 
