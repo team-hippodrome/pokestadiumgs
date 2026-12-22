@@ -1167,7 +1167,7 @@ void func_84141BE0(unk_3ADCA0 *arg0)
         }
         rgb = &D_84186F98[color * 3];
         ParticleGfx_SetPrimColor_fragment79(rgb[0], rgb[1], rgb[2], arg0->unk_25);
-        func_8413F2A8((arg0->unk_0A) + (*((s16 *) ((u8 *)arg0 + (i * 4) + 0x12))), (arg0->unk_0C) + (*((s16 *) ((u8 *)arg0 + (i * 4) + 0x14))));
+        func_8413F2A8((arg0->unk_0A) + (&arg0->unk_12)[i * 2], (arg0->unk_0C) + (&arg0->unk_14)[i * 2]);
       }
     }
   }
