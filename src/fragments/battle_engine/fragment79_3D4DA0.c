@@ -4,12 +4,13 @@
 // Four 0x41C-byte streams, each retaining fifteen current/previous samples.
 // GS adds a live scalar at 0x0C before the pool node's position.
 //@src/fragments/79/fragment79_3C60B0.c
-extern s16 D_841A4DB4, D_841A4DB2;
+extern s16 sLeafTrailPoolPhase, sLeafTrailPoolFrameCount;
 
+/* Initializes the 4-slot OwnerAnchoredFourStream pool (Poison Sting, Twineedle, Pin Missile) with default 0.16 marker scale. */
 void OwnerAnchoredFourStream_Init(void) {
     s32 i;
     s32 j;
-    OwnerAnchoredFourStream* var_v0 = (OwnerAnchoredFourStream *)D_84187BD0;
+    OwnerAnchoredFourStream* var_v0 = (OwnerAnchoredFourStream *)sStingerStreamPoolPtr;
     FourStreamTrailNode* var_a0;
 
     for (i = 0; i < 4; i++, var_v0++) {
@@ -33,6 +34,7 @@ void OwnerAnchoredFourStream_Init(void) {
     }
 }
 
+/* Activates one free stinger stream slot, halving scale when the user is Weedle (species 13). */
 void OwnerAnchoredFourStream_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9,
                    f32 argA, f32 argB, f32 argC, s16 argD) {
     s32 i;
@@ -49,7 +51,7 @@ void OwnerAnchoredFourStream_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 a
     sp58.y = arg4;
     sp58.z = arg5;
 
-    var_v1 = (OwnerAnchoredFourStream *)D_84187BD0;
+    var_v1 = (OwnerAnchoredFourStream *)sStingerStreamPoolPtr;
     for (i = 0; i < 4; i++, var_v1++) {
         if (var_v1->active == 0) {
             var_v1->active = 1;
@@ -88,6 +90,7 @@ void OwnerAnchoredFourStream_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 a
     }
 }
 
+/* Computes an X-axis-rotated cross-section offset vector for an OwnerAnchoredFourStream ribbon vertex. */
 void OwnerAnchoredFourStream_Update(f32 arg0, f32 *arg1, f32 arg2) {
     UNUSED f32 pad[16]; // FAKE: inherited unused matrix-sized storage.
     f32 sp30[4][4];
@@ -97,6 +100,7 @@ void OwnerAnchoredFourStream_Update(f32 arg0, f32 *arg1, f32 arg2) {
     guMtxXFMF(sp30, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }
 
+/* Advances the stinger head with horizontal acceleration and shifts samples 1..14 along the trail chain. */
 void OwnerAnchoredFourStream_UpdateNodeChain(u8 *data) {
     OwnerAnchoredFourStream *arg0 = (OwnerAnchoredFourStream *)data;
     s32 i;
@@ -148,8 +152,9 @@ void OwnerAnchoredFourStream_UpdateNodeChain(u8 *data) {
     }
 }
 
-s32 func_84165C2C(void) {
-    u8 *ptr = D_84187BD0;
+/* Ticks all 4 OwnerAnchoredFourStream slots, deactivating expired streams and updating active node chains. */
+s32 OwnerAnchoredFourStream_IsComplete(void) {
+    u8 *ptr = sStingerStreamPoolPtr;
     s32 i = 0;
     do {
         if (*(s16 *)ptr == 1) {
@@ -171,7 +176,7 @@ extern void func_8007D454(void *, f32, f32, f32);
 // Draws each active owner-anchored stream: a marker_scale-scaled marker at the head sample,
 // then a 30-vertex strip from the 15 samples. Same body as Pokemon Stadium 1
 // OwnerAnchoredFourStream_Draw (src/fragments/battle_engine/battle_engine_3540B0.c there).
-Gfx *func_84165CC0(Gfx *arg0) {
+Gfx *OwnerAnchoredFourStream_Draw(Gfx *arg0) {
     s32 i;
     s32 j;
     s32 k;
@@ -185,7 +190,7 @@ Gfx *func_84165CC0(Gfx *arg0) {
     Mtx spC0;
     s16 var_s3;
 
-    var_s5 = (OwnerAnchoredFourStream *)D_84187BD0;
+    var_s5 = (OwnerAnchoredFourStream *)sStingerStreamPoolPtr;
     for (i = 0; i < 4; i++, var_s5++) {
         if (var_s5->active == 1) {
             temp_s0 = &var_s5->samples[0];
@@ -199,7 +204,7 @@ Gfx *func_84165CC0(Gfx *arg0) {
                 guMtxCatL(&spC0, temp_v0, temp_v0);
 
                 gSPMatrix(arg0++, temp_v0, G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-                gSPDisplayList(arg0++, D_84188A70);
+                gSPDisplayList(arg0++, sSpikeStingerHeadMeshDL);
                 gSPPopMatrix(arg0++, G_MTX_MODELVIEW);
             }
 
@@ -244,7 +249,7 @@ Gfx *func_84165CC0(Gfx *arg0) {
 
             var_s0 = var_s5->vertices;
 
-            gSPDisplayList(arg0++, D_84187BD8);
+            gSPDisplayList(arg0++, sStingerTrailSetupDL);
 
             for (k = 0; k < 14; k++) {
                 gSPVertex(arg0++, var_s0, 4, 0);

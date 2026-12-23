@@ -55,7 +55,7 @@ void func_829001E4(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 // The caller func_82901554 supplies both rectangles' bounds: the box from its
 // arguments and the window from D_829188B0 (corner at [3]/[4], size at [1]/[2]).
 //@src/fragments/67/fragment67_33D6A0.c
-// func_8413FDB0 draws the same ring against the fixed screen bounds
+// BattleUi_DrawWipeMaskBorder draws the same ring against the fixed screen bounds
 // (0, 0, 0x140, 0xF0); its top strip starts at y = 0 while this one's starts at
 // the literal 30, so the top strip ignores arg5.
 //@src/fragments/79/fragment79_3ADCA0.c

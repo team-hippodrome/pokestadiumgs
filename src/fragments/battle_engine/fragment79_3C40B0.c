@@ -4,50 +4,52 @@
 #include "641E0.h"
 #include "63CF0.h"
 
-/* mkdraft:func_84154820 begin */
-extern s32 func_84154FC4(unk_func_84154C10 *, u8, u8);
+/* mkdraft:BattleCom_SimSwitchSideActiveMon begin */
+extern s32 BattleCom_LoadSimSwitchInMon(unk_func_84154C10 *, u8, u8);
 
-// D_8419E780 is an array of 0xCC-byte side records (func_84154B30 returns
-// D_8419E780 + arg0 * 0xCC for the same array), so a record pointer makes an
-// entry index scale by 0xCC without a source-level multiply. D_8419E84C is the
-// next record (D_8419E780 + 0xCC), so 8 - arg0 * 0xCC below addresses record
+// sComSimBattleState is an array of 0xCC-byte side records (BattleCom_GetSimSideState returns
+// sComSimBattleState + arg0 * 0xCC for the same array), so a record pointer makes an
+// entry index scale by 0xCC without a source-level multiply. sComSimSide1State is the
+// next record (sComSimBattleState + 0xCC), so 8 - arg0 * 0xCC below addresses record
 // 1 - arg0 at byte 0x1D. Writing that address as base + (8 - arg0 * 0xCC)
 // computes the product a second time; reusing the entry-block product instead
-// makes IDO keep the product in a word spill across the func_84154FC4 call,
+// makes IDO keep the product in a word spill across the BattleCom_LoadSimSwitchInMon call,
 // while the target spills only the u8 parameter (sb/lbu of its home-slot byte
 // at 0x1B).
 //@src/fragments/79/fragment79_3C40B0.c
 
-// func_84154FC4 reads a0, a1 and a2 (its asm masks a1 and a2 and stores all
+// BattleCom_LoadSimSwitchInMon reads a0, a1 and a2 (its asm masks a1 and a2 and stores all
 // three to their home slots), so it takes three arguments. Passing arg1 as the
 // third one keeps arg1's masked value in a2 up to the call, which leaves a3 for
 // the masked arg0 that survives the call.
 
-void func_84154820(u8 arg0, u8 arg1) {
-    u8 *p = (u8 *)((struct unk_D_8419E780 *)D_8419E780 + arg0);
+/* Switches a side's active Pokemon in the COM simulation state and clears opposing Attract. */
+void BattleCom_SimSwitchSideActiveMon(u8 arg0, u8 arg1) {
+    u8 *p = (u8 *)((struct unk_D_8419E780 *)sComSimBattleState + arg0);
     if (p[0] != arg1) {
         p[1] = arg1;
-        func_84154FC4(p + 8, arg0, arg1);
-        ((unk_func_84154C10 *)((u32)D_8419E84C + (8 - arg0 * 0xCC)))->unk_15 &= ~0x80;
+        BattleCom_LoadSimSwitchInMon(p + 8, arg0, arg1);
+        ((unk_func_84154C10 *)((u32)sComSimSide1State + (8 - arg0 * 0xCC)))->unk_15 &= ~0x80;
     }
 }
-/* mkdraft:func_84154820 end */
+/* mkdraft:BattleCom_SimSwitchSideActiveMon end */
 
-void func_841548CC(u8 arg0) {
-    D_8419E780[arg0 * 0xCC] = sBattleTeams[arg0]->pickedCount;
-    D_8419E780[arg0 * 0xCC + 1] = sBattleTeams[arg0]->activePartyIndex;
-    D_8419E780[arg0 * 0xCC + 2] = sBattleTeams[arg0]->unk_009;
-    D_8419E780[arg0 * 0xCC + 3] = sBattleTeams[arg0]->unk_00B[0];
-    D_8419E780[arg0 * 0xCC + 4] = sBattleTeams[arg0]->unk_00B[1];
-    D_8419E780[arg0 * 0xCC + 5] = sBattleTeams[arg0]->unk_00B[2];
-    D_8419E780[arg0 * 0xCC + 6] = sBattleTeams[arg0]->unk_00B[3];
+/* Copies team-level header fields (picked count, active slot, alive count, side flags) into sComSimBattleState. */
+void BattleCom_CopySimSideHeader(u8 arg0) {
+    sComSimBattleState[arg0 * 0xCC] = sBattleTeams[arg0]->pickedCount;
+    sComSimBattleState[arg0 * 0xCC + 1] = sBattleTeams[arg0]->activePartyIndex;
+    sComSimBattleState[arg0 * 0xCC + 2] = sBattleTeams[arg0]->unk_009;
+    sComSimBattleState[arg0 * 0xCC + 3] = sBattleTeams[arg0]->unk_00B[0];
+    sComSimBattleState[arg0 * 0xCC + 4] = sBattleTeams[arg0]->unk_00B[1];
+    sComSimBattleState[arg0 * 0xCC + 5] = sBattleTeams[arg0]->unk_00B[2];
+    sComSimBattleState[arg0 * 0xCC + 6] = sBattleTeams[arg0]->unk_00B[3];
 }
 
-extern void func_84156550(void);
-/* Side flags at 0x8419E918 (read back by the getters below as D_8419E918..B).
+extern void BattleCom_GetTrackedMemoryArray(void);
+/* Side flags at 0x8419E918 (read back by the getters below as sComSimWeather..B).
  * A function-scope static so as1 shares the `lui $at` for its stores; the TU's
  * .bss is pinned there by datamig_bss.ld. */
-void func_84154948(u8 arg0) {
+void BattleCom_InitSimStateForSide(u8 arg0) {
     u32 self;
     static F79Flags sFlags;
     u8 o;
@@ -57,56 +59,63 @@ void func_84154948(u8 arg0) {
     s32 other;
     s32 i;
 
-    func_84156550();
-    _bzero(D_8419E780, 0x19C);
+    BattleCom_GetTrackedMemoryArray();
+    _bzero(sComSimBattleState, 0x19C);
     self = arg0;
     sFlags.c = arg0;
     other = 1 - arg0;
     sFlags.d = o = other;
     self = self * 0xCC;
-    func_841548CC(0);
-    func_841548CC(1);
-    a = D_8419E780 + self;
-    b = D_8419E780 + other * 0xCC;
+    BattleCom_CopySimSideHeader(0);
+    BattleCom_CopySimSideHeader(1);
+    a = sComSimBattleState + self;
+    b = sComSimBattleState + other * 0xCC;
     for (i = 0; i < 6; i++) {
         j = i;
-        func_8415541C(a + 0x54 + i * 0x14, arg0, j);
-        func_841554B4(b + 0x54 + i * 0x14, o, j);
+        BattleCom_CacheOwnPartySlot(a + 0x54 + i * 0x14, arg0, j);
+        BattleCom_CacheOppPartySlot(b + 0x54 + i * 0x14, o, j);
     }
-    func_84154C10(a + 8, arg0);
+    BattleCom_LoadSimOwnActiveMon(a + 8, arg0);
     if (!o) { } // FAKE
-    func_841551D4(b + 8, o, sBattleTeams[other]->activePartyIndex);
+    BattleCom_LoadSimOppActiveMon(b + 8, o, sBattleTeams[other]->activePartyIndex);
     // volatile view: retail reloads sBattleContext after the first flag store.
     sFlags.a = (*(BattleSetupContext *volatile *)&sBattleContext)->weather;
     sFlags.b = (*(BattleSetupContext *volatile *)&sBattleContext)->weatherTurns;
 }
 
-void func_84154AD4(void) {
-    _bzero(D_8419E780, 0x19C);
-    _bzero(D_8419E920, 0x4D8);
+/* Zeroes both the COM simulation state sComSimBattleState and its snapshot stack sComSimSnapshotStack. */
+void BattleCom_ClearSimStateAndStack(void) {
+    _bzero(sComSimBattleState, 0x19C);
+    _bzero(sComSimSnapshotStack, 0x4D8);
 }
 
-unk_func_84154B0C *func_84154B0C(void) {
-    return (unk_func_84154B0C *)D_8419E780;
+/* Returns pointer to the root COM simulated battle state sComSimBattleState. */
+unk_func_84154B0C *BattleCom_GetSimBattleState(void) {
+    return (unk_func_84154B0C *)sComSimBattleState;
 }
 
-u8 func_84154B18(void) {
-    return D_8419E918;
+/* Returns the simulated current weather byte stored at sComSimWeather. */
+u8 BattleCom_GetSimWeather(void) {
+    return sComSimWeather;
 }
 
-u8 func_84154B24(void) {
-    return D_8419E91A;
+/* Returns the battle side index (0 or 1) currently making a COM decision from sComSimDecidingSide. */
+u8 BattleCom_GetDecidingSide(void) {
+    return sComSimDecidingSide;
 }
 
-unk_D_8419E780 *func_84154B30(u8 arg0) {
-    return D_8419E780 + arg0 * 0xCC;
+/* Returns pointer to side arg0's 0xCC-byte simulated side state in sComSimBattleState. */
+unk_D_8419E780 *BattleCom_GetSimSideState(u8 arg0) {
+    return sComSimBattleState + arg0 * 0xCC;
 }
 
-unk_func_84154C10 *func_84154B64(u8 arg0) {
-    return D_8419E780 + arg0 * 0xCC + 8;
+/* Returns pointer to side arg0's simulated active Pokemon record in sComSimBattleState. */
+unk_func_84154C10 *BattleCom_GetSimActiveMon(u8 arg0) {
+    return sComSimBattleState + arg0 * 0xCC + 8;
 }
 
-s32 func_84154B9C(u8 arg0, u16 arg1) {
+/* Checks whether any alive picked Pokemon on side arg0 has a status matching bitmask arg1. */
+s32 BattleCom_TeamHasAliveStatusMask(u8 arg0, u16 arg1) {
     s32 i = 0;
     BattleTeam *record = sBattleTeams[arg0];
 
@@ -118,7 +127,8 @@ s32 func_84154B9C(u8 arg0, u16 arg1) {
     return 0;
 }
 
-void func_84154C10(unk_func_84154C10 *arg0, u8 arg1) {
+/* Loads COM's own active Pokemon's full live runtime and party fields into a simulated mon record. */
+void BattleCom_LoadSimOwnActiveMon(unk_func_84154C10 *arg0, u8 arg1) {
     BattleMonRuntime *value = sBattleActiveMons[arg1];
     BattleMon *aux = sBattleActivePartyMons[arg1];
     arg0->species = value->species;
@@ -180,7 +190,8 @@ void func_84154C10(unk_func_84154C10 *arg0, u8 arg1) {
     arg0->minimized = value->minimized;
 }
 
-void func_84154DF8(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
+/* Populates a simulated Pokemon record directly from sBattleTeams[side]->party[slot] with neutral stages. */
+void BattleCom_LoadSimPartyMonDirect(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     BattleMon *p;
     p = &sBattleTeams[arg1]->party[arg2];
     arg0->species = p->species;
@@ -241,12 +252,13 @@ void func_84154DF8(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     arg0->minimized = 0;
 }
 
-s32 func_84154FC4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
+/* Populates a simulated Pokemon record on switch-in from party data and the COM side's cached party-slot knowledge. */
+s32 BattleCom_LoadSimSwitchInMon(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     u8 *side;
     u8 *state;
 
     state = (u8 *) sBattleTeams[arg1] + arg2 * sizeof(BattleMon);
-    side = D_8419E780 + (u32)arg1 * 0xCC + (u32)arg2 * 0x14;
+    side = sComSimBattleState + (u32)arg1 * 0xCC + (u32)arg2 * 0x14;
 
     arg0->species = ((BattleTeam *)state)->party[0].species;
     arg0->heldItem = side[0x5C];
@@ -308,18 +320,19 @@ s32 func_84154FC4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     arg0->minimized = 0;
 }
 
-/* mkdraft:func_841551D4 begin */
-extern MoveStatRecord *func_84156590(u8, u8);
-extern MoveStatSelected *func_841565E0(u8 arg0);
+/* mkdraft:BattleCom_LoadSimOppActiveMon begin */
+extern MoveStatRecord *BattleCom_GetMonTrackedRecord(u8, u8);
+extern MoveStatSelected *BattleCom_GetActiveTrackedMoves(u8 arg0);
 
-void func_841551D4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
+/* Populates the opposing active Pokemon's simulated record using COM's tracked opponent knowledge plus public battle state. */
+void BattleCom_LoadSimOppActiveMon(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     MoveStatSelected *sp1C;
     MoveStatRecord *temp_v0;
     BattleMonRuntime *temp_v1;
     BattleMon *temp_a1;
 
-    sp1C = func_841565E0(arg1);
-    temp_v0 = func_84156590(arg1, arg2);
+    sp1C = BattleCom_GetActiveTrackedMoves(arg1);
+    temp_v0 = BattleCom_GetMonTrackedRecord(arg1, arg2);
     temp_v1 = sBattleActiveMons[arg1];
     temp_a1 = &sBattleTeams[arg1]->party[arg2];
     arg0->species = temp_v1->species;
@@ -379,9 +392,10 @@ void func_841551D4(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     arg0->unk_46 = temp_v1->unk_30;
     arg0->minimized = temp_v1->minimized;
 }
-/* mkdraft:func_841551D4 end */
+/* mkdraft:BattleCom_LoadSimOppActiveMon end */
 
-void func_8415541C(unk_func_8415541C *arg0, u8 arg1, u8 arg2) {
+/* Copies a COM party Pokemon's true moves, held item, friendship, and stats into the simulation party cache. */
+void BattleCom_CacheOwnPartySlot(unk_func_8415541C *arg0, u8 arg1, u8 arg2) {
     BattleMon *mon;
 
     mon = &sBattleTeams[arg1]->party[arg2];
@@ -398,10 +412,11 @@ void func_8415541C(unk_func_8415541C *arg0, u8 arg1, u8 arg2) {
     arg0->specialDefense = mon->specialDefense;
 }
 
-extern MoveStatRecord *func_84156590(u8, u8);
-void func_841554B4(unk_func_8415541C *arg0, u8 arg1, u8 arg2) {
+extern MoveStatRecord *BattleCom_GetMonTrackedRecord(u8, u8);
+/* Copies an opposing party Pokemon's tracked moves, item, friendship, and estimated stats into the simulation party cache. */
+void BattleCom_CacheOppPartySlot(unk_func_8415541C *arg0, u8 arg1, u8 arg2) {
     MoveStatRecord *value;
-    value = func_84156590(arg1, arg2);
+    value = BattleCom_GetMonTrackedRecord(arg1, arg2);
     arg0->moves[0] = value->moves[0];
     arg0->moves[1] = value->moves[1];
     arg0->moves[2] = value->moves[2];
@@ -415,7 +430,8 @@ void func_841554B4(unk_func_8415541C *arg0, u8 arg1, u8 arg2) {
     arg0->specialDefense = value->special_defense;
 }
 
-s32 func_84155544(unk_func_84154C10 *arg0, u8 arg1) {
+/* Returns 1 if the simulated Pokemon's type1 or type2 equals arg1. */
+s32 BattleCom_SimMonHasType(unk_func_84154C10 *arg0, u8 arg1) {
     s32 result;
     result = (arg0->type1 == arg1);
     if (result == 0) {
@@ -424,11 +440,13 @@ s32 func_84155544(unk_func_84154C10 *arg0, u8 arg1) {
     return result;
 }
 
-void func_84155574(unk_func_84154C10 *arg0, u8 arg1) {
+/* Computes type effectiveness of move type arg1 against simulated defender arg0 (respecting Foresight). */
+void BattleCom_GetSimTypeEffectiveness(unk_func_84154C10 *arg0, u8 arg1) {
     Type_GetEffectiveness(arg1, arg0->type1, arg0->type2, (arg0->unk_15 & 8) != 0);
 }
 
 extern void _bcopy(void *source, u8 *destination, s32 size);
+/* Checks whether a simulated Pokemon knows a damaging move (power >= 2) of the specified type. */
 s32 BattleRecord_HasPoweredMoveOfType(unk_func_84154C10 *record, u8 type) {
     s32 i;
     const u8 *cursor;
@@ -448,6 +466,7 @@ s32 BattleRecord_HasPoweredMoveOfType(unk_func_84154C10 *record, u8 type) {
     return 0;
 }
 
+/* Checks whether a simulated Pokemon's moves[0..3] contains the given move ID. */
 s32 BattleRecord_HasMove(unk_func_84154C10 *record, u8 move) {
     s32 i;
     u8 current;
@@ -461,7 +480,8 @@ s32 BattleRecord_HasMove(unk_func_84154C10 *record, u8 move) {
     return 0;
 }
 
-s32 func_841556C4(unk_func_84154C10 *arg0, u8 arg1)
+/* Checks whether a simulated Pokemon has any known move (stopping at 0xFF) with move effect arg1. */
+s32 BattleCom_SimMonHasMoveEffect(unk_func_84154C10 *arg0, u8 arg1)
 {
     s32 var_s0;
     u8 *var_s1;
@@ -492,13 +512,15 @@ block_5:
     return 0;
 }
 
+/* Pushes a 0x19C-byte copy of COM simulation state sComSimBattleState onto snapshot stack sComSimSnapshotStack. */
 void BattleState_PushSnapshot(void) {
-    _bcopy(D_8419E780, &D_8419E920[D_8419E920[0]++ * 0x19C + 4], 0x19C);
+    _bcopy(sComSimBattleState, &sComSimSnapshotStack[sComSimSnapshotStack[0]++ * 0x19C + 4], 0x19C);
 }
 
-void func_841557B0(void)
+/* Pops and restores the top 0x19C-byte COM simulation snapshot from sComSimSnapshotStack into sComSimBattleState. */
+void BattleCom_PopSimSnapshot(void)
 {
   u8 temp_v0;
-  temp_v0 = ((*D_8419E920) - 1) & 0xFF;
- *D_8419E920 = temp_v0; _bcopy((D_8419E920 + (temp_v0 * 0x19C)) + 4, D_8419E780, 0x19C);
+  temp_v0 = ((*sComSimSnapshotStack) - 1) & 0xFF;
+ *sComSimSnapshotStack = temp_v0; _bcopy((sComSimSnapshotStack + (temp_v0 * 0x19C)) + 4, sComSimBattleState, 0x19C);
 }

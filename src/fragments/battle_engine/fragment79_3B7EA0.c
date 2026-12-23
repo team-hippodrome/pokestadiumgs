@@ -10,56 +10,61 @@ const char D_8418B780[] = "maxHitWaza = %11s\n";
 const char D_8418B794[] = "now %11s atk %d dmg %d aph %d dph %d\n";
 const char D_8418B7BC[] = "candidate %11s atk %d dmg %d maph %d mdph %d val %d\n";
 const char D_8418B7F4[] = "change to %11s %3d\n";
-void func_84148610(void) {
-    func_84149400();
-    func_8414C18C();
-    func_8414BEB0();
+/* Runs the full COM turn-decision sequence from RNG seed to command selection. */
+void BattleCom_ExecuteTurnPipeline(void) {
+    BattleCom_RollTurnRandomByte();
+    BattleCom_MarkValidCandidates();
+    BattleCom_EvaluateAllCandidates();
     func_84156814();
-    func_8414C4AC();
+    BattleCom_CommitBestCommand();
 }
 
-void func_84148650(u8 arg0) {
-    func_84155A1C();
-    func_84154948(arg0);
-    func_84148610();
+/* Entry point that snapshots battle state and selects a COM side's turn command. */
+void BattleCom_DecideSideTurn(u8 arg0) {
+    BattleCom_RefreshAllTrackedStats();
+    BattleCom_InitSimStateForSide(arg0);
+    BattleCom_ExecuteTurnPipeline();
 }
 
-void func_84148680(void) {
-    func_84154AD4();
-    func_84156510();
-    func_8414BEE8();
+/* Initializes COM simulation state, tracked move/stat memory, and candidate table at battle start. */
+void BattleCom_InitBattleState(void) {
+    BattleCom_ClearSimStateAndStack();
+    BattleCom_InitAllTrackedMemory();
+    BattleCom_ClearCandidatePlans();
 }
 
-extern s32 func_84156618(u8, u8, u8);
+extern s32 BattleCom_HasMonTrackedFlag(u8, u8, u8);
 extern s32 func_800630C0(u8);
 
-s32 func_841486B0(u8 arg0, u8 arg1) {
+/* Checks whether a move should be avoided in threat search due to opposing Counter or Mirror Coat knowledge. */
+s32 BattleCom_ShouldAvoidCounterMove(u8 arg0, u8 arg1) {
     s32 v1;
     s32 p;
     s32 q;
     s32 x;
 
-    p = func_84156618(arg0, func_84154B30(arg0)->unk_01, 0x4);
-    q = func_84156618(arg0, func_84154B30(arg0)->unk_01, 0x8);
+    p = BattleCom_HasMonTrackedFlag(arg0, BattleCom_GetSimSideState(arg0)->unk_01, 0x4);
+    q = BattleCom_HasMonTrackedFlag(arg0, BattleCom_GetSimSideState(arg0)->unk_01, 0x8);
     x = func_800630C0(arg1);
 
     if (p != 0 && q != 0) {
-        if (func_84149424() & 1) {
+        if (BattleCom_GetTurnRandomByte() & 1) {
             v1 = x;
         } else {
             v1 = x == 0;
         }
     } else if (p != 0) {
-        v1 = x && (func_84149424() & 1);
+        v1 = x && (BattleCom_GetTurnRandomByte() & 1);
     } else if (q != 0) {
-        v1 = (x == 0) && (func_84149424() & 1);
+        v1 = (x == 0) && (BattleCom_GetTurnRandomByte() & 1);
     } else {
         v1 = 0;
     }
     return v1;
 }
-extern void func_8414A180(unk_func_8414A180 *, u8, u8);
-void func_841487A8(u8 *arg0) {
+extern void BattleCom_InitAccuracyContext(unk_func_8414A180 *, u8, u8);
+/* Evaluates a single candidate attack move and updates best raw and accuracy-weighted expected damage. */
+void BattleCom_EvalThreatMoveCandidate(u8 *arg0) {
     u8 side;
     u8 other;
     u8 move;
@@ -72,14 +77,14 @@ void func_841487A8(u8 *arg0) {
     side = arg0[0];
     move = arg0[1];
     other = 1 - side;
-    rec = func_84154B64(side);
-    otherRec = func_84154B64(other);
+    rec = BattleCom_GetSimActiveMon(side);
+    otherRec = BattleCom_GetSimActiveMon(other);
 
     if (arg0[1] == 0) {
         return;
     }
-    func_84149D54(&calc, side, move);
-    func_8414A180(info, side, move);
+    BattleCom_InitDamageContext(&calc, side, move);
+    BattleCom_InitAccuracyContext(info, side, move);
     switch (calc.effect) {
         case 0x07:
             return;
@@ -111,11 +116,11 @@ void func_841487A8(u8 *arg0) {
             }
             break;
     }
-    if (func_841486B0(other, arg0[1]) != 0) {
+    if (BattleCom_ShouldAvoidCounterMove(other, arg0[1]) != 0) {
         return;
     }
-    func_84149D0C(&calc);
-    func_8414A144(info);
+    BattleCom_EstimateMoveDamage(&calc);
+    BattleCom_EvaluateMoveAccuracy(info);
     switch (calc.effect) {
         case 0x27:
         case 0x4B:
@@ -124,7 +129,7 @@ void func_841487A8(u8 *arg0) {
             calc.damage = calc.damage * 0.4;
             break;
         case 0x97:
-            if (func_84154B0C()->unk_198 != 2) {
+            if (BattleCom_GetSimBattleState()->unk_198 != 2) {
                 calc.damage = calc.damage * 0.4;
             }
             break;
@@ -144,49 +149,53 @@ void func_841487A8(u8 *arg0) {
     }
 }
 
-void func_84148A4C(u8 *arg0) {
+/* Scans all moves 1..251 legal for a species and level to find its highest-threat attack. */
+void BattleCom_ScanLegalThreatMoves(u8 *arg0) {
     s32 i;
     unk_func_84154C10 *value;
 
-    value = func_84154B64(arg0[0]);
+    value = BattleCom_GetSimActiveMon(arg0[0]);
     i = 1;
     do {
         arg0[1] = (u8)i;
         if (Pokemon_IsMoveLegal(value->species, i & 0xFF, value->level) != 0) {
-            func_841487A8(arg0);
+            BattleCom_EvalThreatMoveCandidate(arg0);
         }
         i += 1;
     } while (i != 0xFC);
 }
 
-void func_84148AC8(u8 *arg0) {
+/* Evaluates all four active runtime moves of a side to find its highest-threat attack. */
+void BattleCom_ScanActiveThreatMoves(u8 *arg0) {
     s32 i;
 
     for (i = 0; i != 4; i++) {
         arg0[1] = sBattleActiveMons[arg0[0]]->moves[i];
-        func_841487A8(arg0);
+        BattleCom_EvalThreatMoveCandidate(arg0);
     }
 }
 
-extern MoveStatSelected *func_841565E0(s32);
-void func_84148B40(u8 *arg0) {
+extern MoveStatSelected *BattleCom_GetActiveTrackedMoves(s32);
+/* Evaluates the four observed/tracked moves of a side to find its highest-threat attack. */
+void BattleCom_ScanKnownThreatMoves(u8 *arg0) {
     s32 i = 0;
     while (i != 4) {
-        MoveStatSelected *value = func_841565E0(arg0[0]);
+        MoveStatSelected *value = BattleCom_GetActiveTrackedMoves(arg0[0]);
         arg0[1] = value->moves[i];
         if (arg0[1] > 0 && arg0[1] < 0xFC) {
-            func_841487A8(arg0);
+            BattleCom_EvalThreatMoveCandidate(arg0);
         }
         i += 1;
     }
 }
 
-u8 func_84148BB4(u8 arg0) {
+/* Returns a side's forced move if locked by Encore, Bide, recharge, rampage, charging, or Rollout, else 0xFF. */
+u8 BattleCom_GetForcedLockedMove(u8 arg0) {
     u8 index;
     s32 result;
     unk_D_8419E780 *entry;
     unk_func_84154C10 *ptr;
-    entry = &func_84154B0C()->sides[arg0];
+    entry = &BattleCom_GetSimBattleState()->sides[arg0];
     index = arg0;
     ptr = &entry->mon;
     if (entry->mon.unk_19 & 0x10) {
@@ -205,47 +214,49 @@ u8 func_84148BB4(u8 arg0) {
     return 0xFF;
 }
 
-/* mkdraft:func_84148C74 begin */
+/* mkdraft:BattleCom_PredictBestAttackMove begin */
 
-s32 func_84148C74(u8 arg0) {
+/* mkdraft:BattleCom_SimulateStayBranches begin */
+s32 BattleCom_PredictBestAttackMove(u8 arg0) {
     u8 value;
-    // Candidate-search record shared with func_841487A8 and the candidate
+    // Candidate-search record shared with BattleCom_EvalThreatMoveCandidate and the candidate
     // enumerators above: bytes[0] is the current species and bytes[1] the
-    // candidate being tried; func_841487A8 records its selections in
+    // candidate being tried; BattleCom_EvalThreatMoveCandidate records its selections in
     // bytes[2] and bytes[3], with comparison values in bytes[4] and
     // bytes[6] (u16).
     u8 record[8];
 
-    value = func_84148BB4(arg0);
+    value = BattleCom_GetForcedLockedMove(arg0);
     if (value != 0xFF) {
         return value;
     }
 
     _bzero(record, 8);
     record[0] = arg0;
-    value = func_84155D5C(
+    value = BattleCom_GetRecordedMatchupMove(
         arg0,
-        func_84154B30(arg0)->unk_01,
-        func_84154B30((1 - (u32)arg0) & 0xFF)->unk_01
+        BattleCom_GetSimSideState(arg0)->unk_01,
+        BattleCom_GetSimSideState((1 - (u32)arg0) & 0xFF)->unk_01
     );
     record[1] = value;
     if (value != 0) {
-        func_841487A8(record);
-        func_84148B40(record);
+        BattleCom_EvalThreatMoveCandidate(record);
+        BattleCom_ScanKnownThreatMoves(record);
         return record[3];
     }
-    if (func_84156618(arg0, func_84154B30(arg0)->unk_01, 2) != 0) {
-        func_84148AC8(record);
+    if (BattleCom_HasMonTrackedFlag(arg0, BattleCom_GetSimSideState(arg0)->unk_01, 2) != 0) {
+        BattleCom_ScanActiveThreatMoves(record);
         return record[3];
     }
-    func_84148A4C(record);
+    BattleCom_ScanLegalThreatMoves(record);
     return record[3];
 }
-/* mkdraft:func_84148C74 end */
+/* mkdraft:BattleCom_PredictBestAttackMove end */
 
 extern u8 Move_GetName(u8);
-extern s32 func_84156800(u8 *, s32);
-void func_84148D54(u8 arg0) {
+extern s32 BattleCom_PassDebugNameStub(u8 *, s32);
+/* Evaluates alive bench Pokemon for a side and stores the best switch index and switch score in sComPredictedSwitchPair. */
+void BattleCom_EvalOpponentSwitchTarget(u8 arg0) {
     u8 m;
     u8 r3;
     u8 r2;
@@ -272,26 +283,26 @@ void func_84148D54(u8 arg0) {
     best_idx = -1;
     best_score = 0x80000000;
     other = 1 - arg0;
-    recs = func_84154B0C();
+    recs = BattleCom_GetSimBattleState();
     opp = &recs->sides[other];
     own = &recs->sides[arg0];
     BattleState_PushSnapshot();
     _bzero(sp68, 8);
     sp68[0] = other;
-    func_84148A4C(sp68);
+    BattleCom_ScanLegalThreatMoves(sp68);
     move = sp68[3];
-    func_84156800((u8 *)Move_GetName(sp68[3]), 0);
-    func_84149D54((Fragment79DamageContext *)&sp70, other, move);
-    func_84149D0C(&sp70);
-    func_841485A4(&r0, sp70.damage, sp70.defender->maxHp);
+    BattleCom_PassDebugNameStub((u8 *)Move_GetName(sp68[3]), 0);
+    BattleCom_InitDamageContext((Fragment79DamageContext *)&sp70, other, move);
+    BattleCom_EstimateMoveDamage(&sp70);
+    BattleCom_CalcScaledRatioByte(&r0, sp70.damage, sp70.defender->maxHp);
     _bzero(sp68, 8);
     sp68[0] = arg0;
-    func_84148A4C(sp68);
-    func_84149D54((Fragment79DamageContext *)&sp70, arg0, sp68[3]);
-    func_84149D0C(&sp70);
+    BattleCom_ScanLegalThreatMoves(sp68);
+    BattleCom_InitDamageContext((Fragment79DamageContext *)&sp70, arg0, sp68[3]);
+    BattleCom_EstimateMoveDamage(&sp70);
     hp = sp70.damage;
-    func_841485A4(&r1, sp70.damage, sp70.defender->maxHp);
-    func_84156800((u8 *) sBattleActivePartyMons[arg0] + 0x34, 0);
+    BattleCom_CalcScaledRatioByte(&r1, sp70.damage, sp70.defender->maxHp);
+    BattleCom_PassDebugNameStub((u8 *) sBattleActivePartyMons[arg0] + 0x34, 0);
     if (arg0 * 4) {} // FAKE: orders the arg0 * 4 spill slot
     for (i = 0; i < sBattleTeams[arg0]->pickedCount; i++) {
         ent = &sBattleTeams[arg0]->party[i];
@@ -299,20 +310,20 @@ void func_84148D54(u8 arg0) {
             score = 0;
             if (i != own->unk_01) {
                 m = move + (u8)i * 0; // FAKE: (u8)i * 0 computes the u8 index first
-                func_84154820(arg0, i);
-                func_84149D54((Fragment79DamageContext *)&sp70, other, move);
-                func_84149D0C(&sp70);
+                BattleCom_SimSwitchSideActiveMon(arg0, i);
+                BattleCom_InitDamageContext((Fragment79DamageContext *)&sp70, other, move);
+                BattleCom_EstimateMoveDamage(&sp70);
                 dmg = sp70.damage * 1.5;
                 if (own->unk_03 & 1) {
                     dmg += ent->maxHp >> 3;
                 }
-                func_841485A4(&r2, dmg, ent->maxHp);
+                BattleCom_CalcScaledRatioByte(&r2, dmg, ent->maxHp);
                 _bzero(sp68, 8);
                 sp68[0] = arg0;
-                func_84148A4C(sp68);
-                func_84149D54((Fragment79DamageContext *)&sp70, arg0, sp68[3]);
-                func_84149D0C(&sp70);
-                func_841485A4(&r3, sp70.damage, sp70.defender->maxHp);
+                BattleCom_ScanLegalThreatMoves(sp68);
+                BattleCom_InitDamageContext((Fragment79DamageContext *)&sp70, arg0, sp68[3]);
+                BattleCom_EstimateMoveDamage(&sp70);
+                BattleCom_CalcScaledRatioByte(&r3, sp70.damage, sp70.defender->maxHp);
                 if (!(dmg < ent->hp)) {
                     score = -200;
                 }
@@ -339,11 +350,11 @@ void func_84148D54(u8 arg0) {
                     best_idx = i;
                     best_score = score;
                 }
-                func_84156800((u8 *) ent + 0x34, 0);
+                BattleCom_PassDebugNameStub((u8 *) ent + 0x34, 0);
             }
         }
     }
-    func_841557B0();
+    BattleCom_PopSimSnapshot();
     if (best_idx != -1) {
         if (best_score < 0) {
             best_score = 0;
@@ -351,19 +362,20 @@ void func_84148D54(u8 arg0) {
         if (best_score >= 0xDA) {
             best_score = 0xD9;
         }
-        D_8419D7B0[0] = best_idx;
-        D_8419D7B0[1] = best_score;
+        sComPredictedSwitchPair[0] = best_idx;
+        sComPredictedSwitchPair[1] = best_score;
     }
 }
 
-/* mkdraft:func_84149294 begin */
+/* mkdraft:BattleCom_PredictOpponentSwitch begin */
 // The definition takes a u8 battler index (//@src/fragments/79/fragment79_3B9B80.c),
 // but this prototype is s32 so that IDO passes the index through instead of
 // masking it with andi at each call site.
-extern s32 func_8414A3C0(s32, u32);
-extern s32 func_84156800(u8 *, s32);
+extern s32 BattleCom_HasTrainerProfileFlag(s32, u32);
+extern s32 BattleCom_PassDebugNameStub(u8 *, s32);
 
-void func_84149294(u8 arg0) {
+/* Predicts whether the opposing side will switch out this turn and caches target index and likelihood. */
+void BattleCom_PredictOpponentSwitch(u8 arg0) {
     // IDO assigns spill slots in declaration order: idx -> 0x20(sp),
     // add -> 0x28(sp), ptr -> 0x1c(sp). Declaring add after ptr moves it to
     // 0x24(sp) and no longer matches.
@@ -372,40 +384,45 @@ void func_84149294(u8 arg0) {
     u8 **ptr;
 
     // (1 - arg0) selects the other battler's entry; sBattleTeams is a
-    // two-element table (func_8414A3E8 walks both entries).
+    // two-element table (BattleCom_LoadBothTrainerProfiles walks both entries).
     idx = (1 - arg0) & 0xFF;
     add = 0;
-    D_8419D7B0[0] = 0;
-    D_8419D7B0[1] = 0;
-    if (func_8414A3C0(idx, 4) == 0) {
+    sComPredictedSwitchPair[0] = 0;
+    sComPredictedSwitchPair[1] = 0;
+    if (BattleCom_HasTrainerProfileFlag(idx, 4) == 0) {
         ptr = &sBattleTeams[arg0];
         if (!(sBattleActiveMons[idx]->unk_11 & 0x80) && ((*ptr)[9] >= 2)) {
-            func_84148D54(arg0);
+            BattleCom_EvalOpponentSwitchTarget(arg0);
             if ((sBattleActiveMons[arg0]->unk_0D & 0x10) && (sBattleActiveMons[arg0]->unk_13[4] == 1)) {
                 add = 80;
             }
-            D_8419D7B0[1] = (D_8419D7B0[1] + add >= 0x100) ? 0xFF : D_8419D7B0[1] + add;
-            func_84156800(D_8419D7B0[0] * sizeof(BattleMon) + *ptr + 76, 0);
+            sComPredictedSwitchPair[1] = (sComPredictedSwitchPair[1] + add >= 0x100) ? 0xFF : sComPredictedSwitchPair[1] + add;
+            BattleCom_PassDebugNameStub(sComPredictedSwitchPair[0] * sizeof(BattleMon) + *ptr + 76, 0);
         }
     }
 }
-/* mkdraft:func_84149294 end */
+/* mkdraft:BattleCom_PredictOpponentSwitch end */
 
-u8 *func_841493DC(void) {
-    return D_8419D7B0;
+/* Returns pointer to the cached predicted-switch result pair sComPredictedSwitchPair. */
+u8 *BattleCom_GetPredictedSwitchPair(void) {
+    return sComPredictedSwitchPair;
 }
 
-u8 func_841493E8(void) {
-    return D_8419D7B0[0];
+/* Returns the predicted opposing switch-in party slot index from sComPredictedSwitchPair[0]. */
+u8 BattleCom_GetPredictedSwitchSlot(void) {
+    return sComPredictedSwitchPair[0];
 }
 
-u8 func_841493F4(void) { return D_8419D7B1; }
+/* Returns the predicted opposing switch likelihood score (0..255) from sComPredictedSwitchScore. */
+u8 BattleCom_GetPredictedSwitchScore(void) { return sComPredictedSwitchScore; }
 
-void func_84149400(void) {
-    D_8419D7B2 = Math_NextLcg();
+/* Rolls and caches a fresh LCG random byte in sComTurnRandomByte for the current COM turn. */
+void BattleCom_RollTurnRandomByte(void) {
+    sComTurnRandomByte = Math_NextLcg();
 }
 
-u8 func_84149424(void) { return D_8419D7B2; }
+/* Returns the cached per-turn COM random byte sComTurnRandomByte. */
+u8 BattleCom_GetTurnRandomByte(void) { return sComTurnRandomByte; }
 
 // Loads the attack and defense stats for the damage formula: types below 20 use the
 // Attack/Defense words at attacker + 0x36 and defender + 0x38, the others the Special
@@ -413,7 +430,7 @@ u8 func_84149424(void) { return D_8419D7B2; }
 // and applies the held-item doublers checked by species/item byte pairs: Cubone (104) or
 // Marowak (105) with Thick Club (118), Pikachu (25) with Light Ball (163), and Ditto (132)
 // with Metal Powder (35), which raises defense by half.
-void func_84149430(Fragment79DamageContext *arg0) {
+void BattleCom_LoadDamageCalcStats(Fragment79DamageContext *arg0) {
     if (arg0->power != 0) {
         if (arg0->type < 20) {
             arg0->attack = arg0->attacker->modifiedAttack;
@@ -443,6 +460,7 @@ void func_84149430(Fragment79DamageContext *arg0) {
 
 /* mkdraft:MoveDamage_ComputeBase_fragment79 begin */
 
+/* Computes base Gen 2 move damage from level, power, attack, defense, and type-boosting held items. */
 void MoveDamage_ComputeBase_fragment79(void *arg0) {
     Fragment79DamageContext *ctx = arg0;
     if (ctx->power != 0) {
@@ -465,7 +483,8 @@ void MoveDamage_ComputeBase_fragment79(void *arg0) {
 }
 /* mkdraft:MoveDamage_ComputeBase_fragment79 end */
 
-void func_841496C0(Fragment79DamageContext *arg0) {
+/* Applies STAB, weather multiplier, SolarBeam rain penalty, and type effectiveness to estimated damage. */
+void BattleCom_ApplyStabWeatherAndType(Fragment79DamageContext *arg0) {
     Fragment79DamageContext *ctx = arg0;
 
     if (ctx->unk_01 == 0xA5) {
@@ -474,14 +493,15 @@ void func_841496C0(Fragment79DamageContext *arg0) {
     if (ctx->attacker->type1 == ctx->type || ctx->attacker->type2 == ctx->type) {
         ctx->damage += ctx->damage >> 1;
     }
-    func_84124360(&ctx->damage, ctx->unk_06, ctx->type);
+    BattleDamage_ApplyWeatherModifier(&ctx->damage, ctx->unk_06, ctx->type);
     if (ctx->effect == 0x97 && ctx->unk_06 == 1) {
         ctx->damage >>= 1;
     }
     Type_ApplyEffectiveness(&ctx->damage, ctx->type, ctx->defender->type1, ctx->defender->type2, (ctx->defender->unk_15 & 8) != 0);
 }
 
-void func_8414978C(Fragment79DamageContext *arg0) {
+/* Zeroes damage if the defender is type-immune to a fixed-damage, OHKO, or Future Sight move. */
+void BattleCom_ApplyFixedMoveImmunity(Fragment79DamageContext *arg0) {
     Fragment79DamageContext *ptr;
     if (arg0->unk_01 == 0xA5) {
         return;
@@ -493,38 +513,39 @@ void func_8414978C(Fragment79DamageContext *arg0) {
     }
 }
 
-void func_841497E8(Fragment79DamageContext *arg0) {
+/* Resolves variable move power/type (Flail, Reversal, Return, Frustration, Present, Magnitude, Hidden Power) and loads stats. */
+void BattleCom_ResolveDynamicMovePower(Fragment79DamageContext *arg0) {
     Fragment79DamageContext *state = arg0;
 
     switch (state->effect) {
         case 99:
-            state->power = Audio_LookupScaledRatio_fragment79(state->attacker->hp,
+            state->power = BattleDamage_ComputeFlailReversalPower(state->attacker->hp,
                                                           state->attacker->maxHp);
-            func_84149430(state);
+            BattleCom_LoadDamageCalcStats(state);
             break;
         case 121:
-            func_84149430(state);
+            BattleCom_LoadDamageCalcStats(state);
             state->power = state->attacker->friendship * 10 / 25;
             break;
         case 122:
-            func_84149430(state);
+            BattleCom_LoadDamageCalcStats(state);
             state->power = 52;
             break;
         case 123:
-            func_84149430(state);
+            BattleCom_LoadDamageCalcStats(state);
             state->power = (-state->attacker->friendship * 10 + 2550) / 25;
             break;
         case 126:
-            func_84149430(state);
+            BattleCom_LoadDamageCalcStats(state);
             state->power = 64;
             break;
         case 135:
-            state->type = func_84126EDC(state->attacker->dvs);
-            state->power = func_84126E88(state->attacker->dvs);
-            func_84149430(state);
+            state->type = BattleDamage_CalcHiddenPowerType(state->attacker->dvs);
+            state->power = BattleDamage_CalcHiddenPowerPower(state->attacker->dvs);
+            BattleCom_LoadDamageCalcStats(state);
             break;
         default:
-            func_84149430(state);
+            BattleCom_LoadDamageCalcStats(state);
             break;
     }
 }
@@ -533,7 +554,7 @@ void func_841497E8(Fragment79DamageContext *arg0) {
 // 0xC and HP at 0x28 of the Pokemon records, and effect 41 deals the move's power only
 // while bit 27 of the word at (sBattleContext + 0x9D4)->0x40 is set (0 damage otherwise).
 //@src/fragments/80/fragment80_41A5F0.c
-void func_84149928(void *arg0) {
+void BattleCom_ComputeEffectDamage(void *arg0) {
     Fragment79DamageContext *ctx = arg0;
     switch (ctx->effect) {
     case 38:
@@ -566,22 +587,24 @@ void func_84149928(void *arg0) {
     }
 }
 
-void func_84149A50(Fragment79DamageContext *arg0) {
+/* Applies type-chart and STAB/weather modifiers unless disabled by COM profile flag unk_00 & 1. */
+void BattleCom_ApplyDamageTypeModifiers(Fragment79DamageContext *arg0) {
     Fragment79DamageContext *value;
     value = arg0;
     if (value->unk_00 & 1) {
         return;
     }
     if (value->effect == 0x26 || value->effect == 0x28 || value->effect == 0x29 || value->effect == 0x57 || value->effect == 0x58 || value->effect == 0x94) {
-        func_8414978C(value);
+        BattleCom_ApplyFixedMoveImmunity(value);
     } else {
-        func_841496C0(value);
+        BattleCom_ApplyStabWeatherAndType(value);
     }
 }
 
-/* mkdraft:func_84149AC8 begin */
+/* mkdraft:BattleCom_ApplyPostDamageEffects begin */
 
-void func_84149AC8(Fragment79DamageContext *arg0) {
+/* Applies move-specific post-damage adjustments (Snore, False Swipe, Rollout, Fury Cutter, Fly/Dig/Minimize 2x). */
+void BattleCom_ApplyPostDamageEffects(Fragment79DamageContext *arg0) {
     s32 mask;
 
     if (arg0->unk_00 & 2) {
@@ -641,9 +664,10 @@ void func_84149AC8(Fragment79DamageContext *arg0) {
         break;
     }
 }
-/* mkdraft:func_84149AC8 end */
+/* mkdraft:BattleCom_ApplyPostDamageEffects end */
 
-void func_84149C70(void *arg0) {
+/* Scales estimated damage by 0.93 (average Gen 2 random factor) except for fixed-damage and high-crit moves. */
+void BattleCom_ApplyAverageDamageRoll(void *arg0) {
     u8 *value;
     value = arg0;
     if (value[2] == 0x26 || value[2] == 0x28 || value[2] == 0x29 || value[2] == 0x57 || value[2] == 0x58) {
@@ -655,20 +679,22 @@ void func_84149C70(void *arg0) {
     *(s32 *)(value + 0xC) = (s32)((f64)*(s32 *)(value + 0xC) * D_8418B9A0);
 }
 
-void func_84149D0C(void *arg0) {
-    func_841497E8(arg0);
-    func_84149928(arg0);
-    func_84149A50(arg0);
-    func_84149C70(arg0);
-    func_84149AC8(arg0);
+/* Runs the full COM damage estimation pipeline on an initialized Fragment79DamageContext. */
+void BattleCom_EstimateMoveDamage(void *arg0) {
+    BattleCom_ResolveDynamicMovePower(arg0);
+    BattleCom_ComputeEffectDamage(arg0);
+    BattleCom_ApplyDamageTypeModifiers(arg0);
+    BattleCom_ApplyAverageDamageRoll(arg0);
+    BattleCom_ApplyPostDamageEffects(arg0);
 }
 
-/* mkdraft:func_84149D54 begin */
+/* mkdraft:BattleCom_InitDamageContext begin */
 extern s8 Move_GetEffect(u8);
 extern s8 Move_GetPower(u8);
 extern u8 Move_GetType(u8);
 
-void func_84149D54(Fragment79DamageContext *arg0, u8 arg1, u8 arg2) {
+/* Initializes a Fragment79DamageContext for an attacking side and move ID from simulated battle state. */
+void BattleCom_InitDamageContext(Fragment79DamageContext *arg0, u8 arg1, u8 arg2) {
     unk_func_84154B0C *records;
     unk_BattleTeam_49C *info;
     u8 *defender;
@@ -676,8 +702,8 @@ void func_84149D54(Fragment79DamageContext *arg0, u8 arg1, u8 arg2) {
     s32 record_offset;
     s32 negated_offset;
 
-    records = func_84154B0C();
-    info = func_8414A3A0(arg1);
+    records = BattleCom_GetSimBattleState();
+    info = BattleCom_GetTrainerProfile(arg1);
     _bzero(arg0, 0x20);
     if (info->unk_00 & 1) {
         arg0->unk_00 |= 1;
@@ -700,9 +726,10 @@ void func_84149D54(Fragment79DamageContext *arg0, u8 arg1, u8 arg2) {
     arg0->attacker = &attacker->mon;
     arg0->defender = &((unk_D_8419E780 *)defender)->mon;
 }
-/* mkdraft:func_84149D54 end */
+/* mkdraft:BattleCom_InitDamageContext end */
 
-u8 func_84149E58(unk_func_8414A180 *arg0) {
+/* Checks if a move automatically fails against the defender (Dream Eater on awake target or drain vs Substitute). */
+u8 BattleCom_CheckAutoMissCondition(unk_func_8414A180 *arg0) {
     if (arg0->effect == 8) {
         if ((arg0->defender->statusCondition & 7) == 0) {
             return 1;
@@ -719,7 +746,8 @@ u8 func_84149E58(unk_func_8414A180 *arg0) {
     return 0;
 }
 
-s32 func_84149EC8(unk_func_8414A180 *arg0) {
+/* Checks whether Lock-On/Mind Reader grants guaranteed hit on the defender, excluding ground moves vs Fly. */
+s32 BattleCom_CheckLockOnAutoHit(unk_func_8414A180 *arg0) {
     unk_func_84154C10 *value;
     value = arg0->defender;
     if (value->unk_19 & 0x20) {
@@ -732,9 +760,11 @@ s32 func_84149EC8(unk_func_8414A180 *arg0) {
     }
     return 0;
 }
+/* Empty padding stub immediately following BattleCom_CheckLockOnAutoHit. */
 void func_84149EC8_padding(void) {}
 
-u8 func_84149F30(unk_func_8414A180 *arg0) {
+/* Applies Rain (auto-hit) and Sun (50% accuracy) overrides for Thunder (0x57). */
+u8 BattleCom_ApplyThunderWeatherAcc(unk_func_8414A180 *arg0) {
     if (arg0->unk_00 == 0x57) {
         if (arg0->unk_03 == 1) {
             return 1;
@@ -747,30 +777,32 @@ u8 func_84149F30(unk_func_8414A180 *arg0) {
 }
 
 extern void func_84124410(u8 *, u8, u8, u8 *);
-void func_84149F74(unk_func_8414A180 *arg0) {
+/* Applies attacker accuracy stage and defender evasion stage multipliers unless defender is Foresighted. */
+void BattleCom_ApplyAccuracyStages(unk_func_8414A180 *arg0) {
     unk_func_84154C10 *value = arg0->defender;
     if (!(value->unk_15 & 8)) {
         func_84124410(&arg0->accuracy, arg0->attacker->statStages[5], value->statStages[6], arg0);
     }
 }
 
-/* mkdraft:func_84149FB8 begin */
+/* mkdraft:BattleCom_ComputeEffectiveAccuracy begin */
 
-void func_84149FB8(unk_func_8414A180 *arg0) {
+/* Computes final effective move accuracy including auto-miss, Lock-On, Thunder weather, Swift, Snore, stages, and BrightPowder. */
+void BattleCom_ComputeEffectiveAccuracy(unk_func_8414A180 *arg0) {
     s32 temp_v0_2;
     s32 temp_v1;
     u8 temp_v1_2;
     unk_func_84154C10 *temp_v0;
 
-    if (func_84149E58(arg0) != 0) {
+    if (BattleCom_CheckAutoMissCondition(arg0) != 0) {
         arg0->accuracy = 0;
         return;
     }
-    if (func_84149EC8(arg0) != 0) {
+    if (BattleCom_CheckLockOnAutoHit(arg0) != 0) {
         arg0->accuracy = 0xFF;
         return;
     }
-    if (func_84149F30(arg0) != 0) {
+    if (BattleCom_ApplyThunderWeatherAcc(arg0) != 0) {
         arg0->accuracy = 0xFF;
         return;
     }
@@ -790,7 +822,7 @@ void func_84149FB8(unk_func_8414A180 *arg0) {
             return;
         }
     }
-    func_84149F74(arg0);
+    BattleCom_ApplyAccuracyStages(arg0);
     if (Item_GetEffect(arg0->defender->heldItem) == 0x4D) {
         temp_v0_2 = Item_GetEffectParam(arg0->defender->heldItem);
         temp_v1_2 = arg0->accuracy;
@@ -801,15 +833,16 @@ void func_84149FB8(unk_func_8414A180 *arg0) {
         }
     }
 }
-/* mkdraft:func_84149FB8 end */
+/* mkdraft:BattleCom_ComputeEffectiveAccuracy end */
 
 extern u8 Move_GetType(u8);
-extern s32 func_84155574(unk_func_84154C10 *, u8);
-void func_8414A0C8(u8 *arg0) {
+extern s32 BattleCom_GetSimTypeEffectiveness(unk_func_84154C10 *, u8);
+/* Computes OHKO move accuracy from level difference and type immunity. */
+void BattleCom_CalcOhkoMoveAccuracy(u8 *arg0) {
     s32 difference;
     s32 result;
     difference = (*(u8 **)(arg0 + 4))[0xC] - (*(u8 **)(arg0 + 8))[0xC];
-    result = func_84155574(*(u8 **)(arg0 + 8), Move_GetType(arg0[0]));
+    result = BattleCom_GetSimTypeEffectiveness(*(u8 **)(arg0 + 8), Move_GetType(arg0[0]));
     if (result != 0 && difference >= 0) {
         arg0[2] += difference * 2;
     } else {
@@ -817,23 +850,25 @@ void func_8414A0C8(u8 *arg0) {
     }
 }
 
-void func_8414A144(u8 *arg0) {
+/* Runs full COM move accuracy evaluation, applying OHKO level scaling before general accuracy modifiers. */
+void BattleCom_EvaluateMoveAccuracy(u8 *arg0) {
     if (arg0[1] == 0x26) {
-        func_8414A0C8(arg0);
+        BattleCom_CalcOhkoMoveAccuracy(arg0);
     }
-    func_84149FB8(arg0);
+    BattleCom_ComputeEffectiveAccuracy(arg0);
 }
 
-/* mkdraft:func_8414A180 begin */
+/* mkdraft:BattleCom_InitAccuracyContext begin */
 extern s8 Move_GetEffect(u8);
 extern s8 Move_GetAccuracy(u8);
 
-void func_8414A180(unk_func_8414A180 *arg0, unsigned char arg1, u8 arg2)
+/* Initializes a COM accuracy-calculation context for an attacking side and move ID. */
+void BattleCom_InitAccuracyContext(unk_func_8414A180 *arg0, unsigned char arg1, u8 arg2)
 {
   unk_func_84154B0C *sp24;
   int new_var2;
   unsigned char new_var;
-  sp24 = func_84154B0C();
+  sp24 = BattleCom_GetSimBattleState();
   _bzero(arg0, 0xC);
   arg0->unk_00 = arg2;
   new_var = arg1;
@@ -844,52 +879,65 @@ void func_8414A180(unk_func_8414A180 *arg0, unsigned char arg1, u8 arg2)
   arg0->attacker = (unk_func_84154C10 *)(((u8 *)sp24 + new_var2) + 8);
   arg0->defender = (unk_func_84154C10 *)(((u8 *)sp24 + ((s32) arg1) * (-((0, 0xCC)))) + ((0, 0xD4)));
 }
-/* mkdraft:func_8414A180 end */
+/* mkdraft:BattleCom_InitAccuracyContext end */
 
-u8 func_8414A240(void) { return D_84187030; }
+/* Returns COM offensive damage-benefit scoring weight sComOffenseScoreWeight (0x62). */
+u8 BattleCom_GetOffenseScoreWeight(void) { return sComOffenseScoreWeight; }
 
-u8 func_8414A24C(void) {
-    return D_84187034;
+/* Returns COM incoming-damage penalty scoring weight sComDefenseScoreWeight (0x3A). */
+u8 BattleCom_GetDefenseScoreWeight(void) {
+    return sComDefenseScoreWeight;
 }
 
-u16 func_8414A258(void) { return D_84187038; }
+/* mkdraft:BattleCom_CalcEvasionStayBonus begin */
+u16 BattleCom_GetSwitchBaseWeight(void) { return sComSwitchBaseWeight; }
 
-u8 func_8414A264(void) {
-    return D_84187040;
+/* Returns COM primary status-infliction scoring weight sComMajorStatusWeight (0x26). */
+u8 BattleCom_GetMajorStatusWeight(void) {
+    return sComMajorStatusWeight;
 }
 
-u8 func_8414A270(u8 arg0) {
-    return D_84187044[arg0];
+/* Returns COM stat-stage scoring weight sComStatStageWeights[stage] ({3,3,2,3,3,5,5}). */
+u8 BattleCom_GetStatStageWeight(u8 arg0) {
+    return sComStatStageWeights[arg0];
 }
 
-u8 func_8414A288(void) {
-    return D_8418704C;
+/* Returns COM flinch-effect scoring weight sComFlinchScoreWeight (0x24). */
+u8 BattleCom_GetFlinchScoreWeight(void) {
+    return sComFlinchScoreWeight;
 }
 
+/* Returns unused COM scoring weight constant sComUnusedScoreWeight (0x30); unreferenced by any caller. */
 u8 func_8414A294(void) {
-    return D_84187054;
+    return sComUnusedScoreWeight;
 }
 
-u8 func_8414A2A0(void) {
-    return D_84187058;
+/* Returns COM volatile-status scoring weight sComVolatileStatusWeight (0x30). */
+u8 BattleCom_GetVolatileStatusWeight(void) {
+    return sComVolatileStatusWeight;
 }
 
-u8 func_8414A2AC(void) {
-    return D_84187050;
+/* Returns COM secondary/field utility effect scoring weight sComUtilityEffectWeight (0x30). */
+u8 BattleCom_GetUtilityEffectWeight(void) {
+    return sComUtilityEffectWeight;
 }
 
-u8 func_8414A2B8(void) {
-    return D_8418705C;
+/* Returns COM weather-move scoring weight sComWeatherScoreWeight (0x26). */
+u8 BattleCom_GetWeatherScoreWeight(void) {
+    return sComWeatherScoreWeight;
 }
 
-u8 func_8414A2C4(void) {
-    return D_8418703C;
+/* Returns COM move-synergy combo bonus weight sComMoveComboWeight (0x14). */
+u8 BattleCom_GetMoveComboWeight(void) {
+    return sComMoveComboWeight;
 }
 
-u8 func_8414A2D0(void) {
-    return D_84187060;
+/* Returns COM Spite/Future Sight effect scoring weight sComDelayedMoveWeight (0x12). */
+u8 BattleCom_GetDelayedMoveWeight(void) {
+    return sComDelayedMoveWeight;
 }
 
-u8 func_8414A2DC(void) {
-    return D_84187064;
+/* Returns COM HP-recovery move bonus weight sComRecoveryBonusWeight (0x0A). */
+u8 BattleCom_GetRecoveryBonusWeight(void) {
+    return sComRecoveryBonusWeight;
 }

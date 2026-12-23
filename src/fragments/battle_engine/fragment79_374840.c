@@ -2,12 +2,14 @@
 #include "fragment79.h"
 #include "geo.h"
 
-Particle *func_84104FB0(S1_unk_D_86002F58_004_000 *arg0) {
+/* Returns the Particle record stored in a display object's node callback argument. */
+Particle *BattleAnim_GetDisplayObjectParticle(S1_unk_D_86002F58_004_000 *arg0) {
     return arg0->unk_000.unk_14;
 }
 
-Gfx *func_84104FB8(Gfx *gfx, s32 frame) {
-    GfxImage *tex = func_8411EF64(func_84104FB0(D_8009491C)->unk_08);
+/* Emits a gDPLoadTextureTile command loading frame index frame of the active particle owner's RGBA16 offscreen portrait GfxImage. */
+Gfx *BattleAnim_LoadOwnerPortraitTexture(Gfx *gfx, s32 frame) {
+    GfxImage *tex = BattleActor_GetThumbnailImage(BattleAnim_GetDisplayObjectParticle(D_8009491C)->unk_08);
     u32 width = tex->width;
     u32 height = tex->height;
 
@@ -17,8 +19,9 @@ Gfx *func_84104FB8(Gfx *gfx, s32 frame) {
     return gfx;
 }
 
-void func_841050E4(s32 arg0, S1_GraphNode *arg1) {
+/* Geo layout render callback that loads the owning Pokemon's RGBA16 portrait texture tile on render event 5. */
+void BattleAnim_OwnerPortraitGeoCallback(s32 arg0, S1_GraphNode *arg1) {
     if (arg0 == 5) {
-        D_800D0510 = func_84104FB8(D_800D0510, ((s32)arg1->unk_14));
+        D_800D0510 = BattleAnim_LoadOwnerPortraitTexture(D_800D0510, ((s32)arg1->unk_14));
     }
 }

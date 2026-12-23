@@ -137,7 +137,7 @@ void Model_SetFogBlendColorAlt(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) 
  * Geo_RenderRootNode passes it to GeoRender_SetMaterialParams, the renderers put it in the LOD-fraction blend factor
  * of gDPSetPrimColor (//@src/39C70.c, ModelRenderer_SetupSlotColors //@src/6E850.c), the trade machine as env-color alpha
  * and the donphan game as prim/env alpha, and fragment26's combiner switches to its translucent form when it is not 0xFF.
- * Called by func_841003AC (resets two models to 0xFF) and func_84100C68 (sets the alpha byte env[3] of an animated
+ * Called by Particle_ClearActiveForMoveEnd (resets two models to 0xFF) and Particle_UpdateOwnerModelTint (sets the alpha byte env[3] of an animated
  * env color) in //@src/fragments/battle_engine/fragment79_36F8B0.c. */
 void SceneObject_SetMaterialAlpha(S1_unk_D_86002F58_004_000 *arg0, u8 value) { arg0->materialAlpha = value; }
 
@@ -229,14 +229,14 @@ ColorAdjustment *Model_ComputeNicknameColorVariant(ColorAdjustment *arg0, unk_fu
 extern char *func_80060F68(char *arg0, char *arg1);
 
 
-// The same icon tint as Model_ComputeNicknameColorVariant, with the species given separately: Transform (func_8412B1D4) recolours the
+// The same icon tint as Model_ComputeNicknameColorVariant, with the species given separately: Transform (BattleEffect_ApplyTransform) recolours the
 // user's form with the target's species and the user's own nickname and trainer. Returns the struct by value like
 // Model_ComputeNicknameColorVariant (IDO passed the result through a hidden pointer in a0; was typed SizeResult).
 /* Computes a Pokemon's nickname hue shift like Model_ComputeNicknameColorVariant (sum of OT id, nickname and OT name bytes scaled into the
  * species' nickname hue range), but takes that range from species `arg2` instead of the Pokemon's own species.
  * Returns 0 when the Pokemon (`arg1`) is a Smeargle (0xEB) or its nickname equals its species name. Only the hue (unk_00) is set.
  * The battle engine calls it when Transform copies the target species (//@src/fragments/battle_engine/fragment79_393CA0.c).
- * pj64 (Dec 20 hunt on a382167): hit when a nicknamed Ditto used Transform in Free Battle, called from func_8412B1D4+0x2B0. */
+ * pj64 (Dec 20 hunt on a382167): hit when a nicknamed Ditto used Transform in Free Battle, called from BattleEffect_ApplyTransform+0x2B0. */
 SizeResult Model_ComputeNicknameColorForSpecies(u8 *arg1, s32 arg2)
 {
     char speciesName[16];
@@ -277,13 +277,13 @@ void SceneLoader_InitResourceListRequest(SceneBackgroundRequest *arg0, SceneLoad
 /*
  * Queues a SceneBackgroundRequest: sets flag 0x80, stores value1 in source and value2 in background.
  * PokeIcon_RequestBackgroundForObject (same file) acts on a request once flag 0x80 is set.
- * Called by func_84103640, func_84103694 and func_841036E8 (//@src/fragments/battle_engine/fragment79_372DE0.c).
+ * Called by BattleAnim_RequestMoveResourcesDefault, BattleAnim_RequestMoveResources and BattleAnim_RequestMoveResourcesAlt (//@src/fragments/battle_engine/fragment79_372DE0.c).
  */
 void func_8003F84C(SceneBackgroundRequest *arg0, u32 value1, u32 value2) { arg0->flags |= 0x80; arg0->source = value1; arg0->background = value2; }
 
 /*
  * Clears flag 0x10 of a SceneBackgroundRequest. PokeIcon_RequestBackgroundForObject (same file) also clears it.
- * Called by func_8410373C (//@src/fragments/battle_engine/fragment79_372DE0.c).
+ * Called by BattleAnim_RegisterAllAssetTables (//@src/fragments/battle_engine/fragment79_372DE0.c).
  */
 void func_8003F864(SceneBackgroundRequest *arg0) { arg0->flags = (u8)(arg0->flags & ~0x10); }
 

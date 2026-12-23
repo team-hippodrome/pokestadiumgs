@@ -4,12 +4,12 @@
 
 // Translation unit for the double-texture trails (Stadium 1 counterpart:
 // src/fragments/battle_engine/battle_engine_356730.c). Its .text starts at 0x84166F60 and its
-// .rodata at the 16-byte-aligned 0x8418C910; the three zero words after func_84166A64's
+// .rodata at the 16-byte-aligned 0x8418C910; the three zero words after TrailEffectPool_Draw's
 // constants in fragment79_3D59C0.c pad up to that boundary.
 void DoubleTextureTrail_InitPool(void) {
     s32 i;
     s32 j;
-    DoubleTextureTrail *var_v0 = (DoubleTextureTrail *)D_84187D40;
+    DoubleTextureTrail *var_v0 = (DoubleTextureTrail *)sDoubleTextureTrailPoolPtr;
     DoubleTextureTrailNode *var_a0;
 
     for (i = 0; i < 4; i++, var_v0++) {
@@ -32,6 +32,7 @@ void DoubleTextureTrail_InitPool(void) {
         }
     }
 }
+/* Allocates one DoubleTextureTrail beam tube slot with dual texture scroll rates, combiner modes, and prim/env/core colors. */
 void DoubleTextureTrail_Spawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8,
                               f32 arg9, f32 argA, s16 argB, s32 argC, s32 argD, s16 argE, s16 argF, s16 arg10,
                               s16 arg11, s16 arg12, s16 arg13, s16 arg14, s16 arg15, S1_unk_D_843C2C00_024 *arg16,
@@ -52,7 +53,7 @@ void DoubleTextureTrail_Spawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, 
     sp30.y = arg4;
     sp30.z = arg5;
 
-    var_v0 = (DoubleTextureTrail *)D_84187D40;
+    var_v0 = (DoubleTextureTrail *)sDoubleTextureTrailPoolPtr;
     for (i = 0; i < 4; i++, var_v0++) {
         if (var_v0->unk_000 == 0) {
             var_v0->unk_000 = 1;
@@ -121,6 +122,7 @@ void DoubleTextureTrail_Spawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, 
     }
 }
 
+/* Rotates a radial ring vertex offset vector of radius arg2 around the X axis by angle arg0 radians. */
 void DoubleTextureTrail_RotateVertexOffset(f32 arg0, f32 *arg1, f32 arg2) {
     UNUSED f32 pad[16]; // FAKE: inherited unused matrix-sized storage.
     f32 sp30[4][4];
@@ -142,13 +144,13 @@ void DoubleTextureTrail_Update(DoubleTextureTrail *arg0) {
     f32 var_fv0;
     f32 var_fv1;
 
-    func_84109780(&sp58);
-    func_841098FC(&sp4C);
+    BattleAnim_GetSecondaryOwnerAnchorPos(&sp58);
+    BattleAnim_GetTertiaryOwnerTargetPos(&sp4C);
     if (sp4C.y > 200.0f) {
         sp4C.y = 200.0f;
     }
 
-    state_flag = func_841094EC();
+    state_flag = BattleAnim_GetImpactPhaseFlag();
     if (state_flag == 1 && arg0->unk_006 == 0) {
         arg0->unk_006 = 1;
         arg0->unk_094 = arg0->unk_002 + 30;
@@ -213,8 +215,9 @@ void DoubleTextureTrail_Update(DoubleTextureTrail *arg0) {
     }
 }
 
+/* Ticks all 4 active DoubleTextureTrail beam slots and returns -1 once the fade-out timer completes. */
 s32 DoubleTextureTrail_UpdateAll(void) {
-    DoubleTextureTrail *stream = (DoubleTextureTrail *)D_84187D40;
+    DoubleTextureTrail *stream = (DoubleTextureTrail *)sDoubleTextureTrailPoolPtr;
     s32 i = 0;
     if (stream->unk_006 == 2 && stream->unk_094 < stream->unk_002) {
         return -1;
@@ -241,7 +244,7 @@ Gfx *DoubleTextureTrail_DrawStrips(Gfx *arg0, DoubleTextureTrail *arg1, s16 arg2
     s16 tmp;
 
     if (arg3 == 0) {
-        if (func_841094E0() == 1) {
+        if (BattleAnim_GetEffectStateFlag() == 1) {
             if (arg1->unk_094 >= arg1->unk_002) {
                 arg1->unk_002 = arg1->unk_094 + 1;
             }
@@ -276,16 +279,17 @@ Gfx *DoubleTextureTrail_DrawStrips(Gfx *arg0, DoubleTextureTrail *arg1, s16 arg2
 
     return arg0;
 }
+/* Loads both 4-bit I scrolling textures and tile sizes for one DoubleTextureTrail beam tube. */
 Gfx *DoubleTextureTrail_LoadTextures(Gfx *arg0, DoubleTextureTrail *arg1) {
     S1_unk_D_843C2C00_064 *ptr;
 
     ptr = &arg1->unk_064;
-    gDPLoadTextureTile_4b(arg0++, D_8418CA20[arg1->unk_01C], G_IM_FMT_I, 32, 0, 0, 0, 31, 31, 0,
+    gDPLoadTextureTile_4b(arg0++, sBattleAnimAssetPointers[arg1->unk_01C], G_IM_FMT_I, 32, 0, 0, 0, 31, 31, 0,
                           G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 5, ptr->unk_08, ptr->unk_0A);
     gDPSetTileSize(arg0++, G_TX_RENDERTILE, ptr->unk_00, ptr->unk_02, (ptr->unk_00 + 31) << 2, (ptr->unk_02 + 31) << 2);
 
     ptr = &arg1->unk_070;
-    gDPLoadMultiTile_4b(arg0++, D_8418CA20[arg1->unk_020], 0x0100, 1, G_IM_FMT_I, 32, 0, 0, 0, 31, 31, 0,
+    gDPLoadMultiTile_4b(arg0++, sBattleAnimAssetPointers[arg1->unk_020], 0x0100, 1, G_IM_FMT_I, 32, 0, 0, 0, 31, 31, 0,
                         G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 5, ptr->unk_08, ptr->unk_0A);
     gDPSetTileSize(arg0++, 1, ptr->unk_00, ptr->unk_02, (ptr->unk_00 + 31) << 2, (ptr->unk_02 + 31) << 2);
 
@@ -314,8 +318,8 @@ Gfx *DoubleTextureTrail_DrawAll(Gfx *gfx) {
     u32 vertex_buffer_address;
     f32 vertex_angle;
 
-    camera = (TrailCameraView *)func_841094A4();
-    trail = (DoubleTextureTrail *)D_84187D40;
+    camera = (TrailCameraView *)BattleAnim_GetCameraContext();
+    trail = (DoubleTextureTrail *)sDoubleTextureTrailPoolPtr;
 
     for (i = 0; i < 4; i++, trail++) {
         if (trail->unk_000 == 1) {
@@ -359,11 +363,11 @@ Gfx *DoubleTextureTrail_DrawAll(Gfx *gfx) {
                 camera_eye.x = camera->eye.x;
                 camera_eye.y = camera->eye.y;
                 camera_eye.z = camera->eye.z;
-                gfx = func_84163380(gfx, &first_position, &last_position, &camera_eye, 20.0f, trail->unk_086.r,
+                gfx = Gfx_DrawThickLine(gfx, &first_position, &last_position, &camera_eye, 20.0f, trail->unk_086.r,
                                     trail->unk_086.g, trail->unk_086.b, trail->unk_086.a * trail->unk_08C);
             }
 
-            gSPDisplayList(gfx++, D_84187D48);
+            gSPDisplayList(gfx++, sDoubleTextureTrailSetupDL);
 
             Gfx_SetCombineMode(
                 gfx++, trail->unk_024.unk_00, trail->unk_024.unk_04, trail->unk_024.unk_08, trail->unk_024.unk_0C,

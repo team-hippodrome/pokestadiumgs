@@ -509,7 +509,7 @@ s32 Pokemon_IsShinyDvs(s32 arg0) { s32 *value = &arg0; if (((*value) & 0x2FFF) =
 /**
  * Classifies an HP bar color from current HP (arg0) and max HP (arg1): scales to a 48-pixel bar; 0 HP gives 3, 24 or
  * more pixels gives 0, 10 or more gives 1, otherwise 2. Matches the Game Boy bar thresholds (green, yellow, red).
- * Called by func_8260BEF4 (//@src/fragments/battle_prep/fragment20_12C460.c), func_8413E514
+ * Called by func_8260BEF4 (//@src/fragments/battle_prep/fragment20_12C460.c), BattleUi_PreloadTeamMoveDescriptions
  * (//@src/fragments/battle_engine/fragment79_3ADCA0.c).
  * Same thresholds as pret pokecrystal GetHPPal (home/tilemap.asm, 48-pixel bar). Seen at runtime called from the
  * battle engine.

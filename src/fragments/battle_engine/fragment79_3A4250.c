@@ -3,8 +3,8 @@
 
 /* Exact declarations visible before this split in the original translation unit. */
 extern void func_84136CA8(void);
-extern u8 D_8418548C[];
-extern void (*D_84185EB0[])(void);
+extern u8 sMetronomeExcludedMoves[];
+extern void (*sBattleCommandHandlers[])(void);
 extern void *Text_GetString(s32, s32);
 
 extern void func_84126CD0(void);
@@ -269,14 +269,14 @@ void func_841352DC_padding2(void) {}
 
 /* Slides out HUD widgets 0..3 (nameplate, HP box, 3D portrait, Poké Balls) for one side with staggered delays. */
 void BattleHud_SlideOutSidePanels(u8 arg0) {
-    func_84147228(0, arg0, 0, 0xB, 3);
-    func_84147228(1, arg0, 0, 0xB, 2);
-    func_84147228(2, arg0, 0, 0xB, 1);
-    func_84147228(3, arg0, 0, 0xB, 0);
-    func_84147228(0, arg0, 0, 4, 4);
-    func_84147228(1, arg0, 0, 4, 4);
-    func_84147228(2, arg0, 0, 4, 4);
-    func_84147228(3, arg0, 0, 4, 4);
+    BattleHud_SendWidgetCommand(0, arg0, 0, 0xB, 3);
+    BattleHud_SendWidgetCommand(1, arg0, 0, 0xB, 2);
+    BattleHud_SendWidgetCommand(2, arg0, 0, 0xB, 1);
+    BattleHud_SendWidgetCommand(3, arg0, 0, 0xB, 0);
+    BattleHud_SendWidgetCommand(0, arg0, 0, 4, 4);
+    BattleHud_SendWidgetCommand(1, arg0, 0, 4, 4);
+    BattleHud_SendWidgetCommand(2, arg0, 0, 4, 4);
+    BattleHud_SendWidgetCommand(3, arg0, 0, 4, 4);
 }
 extern u16 sActiveSnapshotDuration;
 extern u8 sBattleMidTurnSwitchFlag, sIdleCameraStep, sIdleCameraUseEntryShot, sActiveSnapshotEnabled;
@@ -399,8 +399,8 @@ extern void StageFade_StartFromTransparent(u8);
 /* Starts the battle exit fade-out over arg0 frames and enters battle phase 7. */
 void Battle_StartExitFadeOut(u8 arg0) {
     StageFade_StartFromTransparent(arg0);
-    func_84147228(US_JP(0x1D, 0x1C), 0U, 0, 0xA, (s32)arg0);
-    func_84147228(US_JP(0x1D, 0x1C), 0U, 0, 4, 4);
+    BattleHud_SendWidgetCommand(US_JP(0x1D, 0x1C), 0U, 0, 0xA, (s32)arg0);
+    BattleHud_SendWidgetCommand(US_JP(0x1D, 0x1C), 0U, 0, 4, 4);
     sBattlePhase = 7;
 }
 
@@ -927,7 +927,7 @@ void BattleSnapshot_AdvanceSideChanges(void) {
         case 3:
             if (BattleSnapshot_StepDelayTimer(duration, &snapshot->changes[i].start, &snapshot->changes[i].timer)) {
                 if (snapshot->changes[i].kind == 2) {
-                    func_84147228(1, i, 0, 16, snapshot->changes[i].timer);
+                    BattleHud_SendWidgetCommand(1, i, 0, 16, snapshot->changes[i].timer);
                     snapshot->changes[i].kind = 1;
                 }
                 remaining = snapshot->changes[i].timer;
@@ -958,34 +958,34 @@ void BattleSnapshot_AdvanceSideChanges(void) {
                         sSideSelectionStates[i].activeTrainer = 1;
                 }
                 effects = &sSideSelectionStates[i];
-                func_84147228(1, i, 0, 5, 16);
-                func_84147228(2, i, 0, 5, 16);
-                func_84147228(1, i, 0, 8, effects->activeTrainer);
-                func_84147228(1, i, 0, 3, 0);
-                func_84147228(1, i, 0, 2, 0);
-                func_84147228(1, i, 0, 15, 0);
-                func_84147228(1, i, 0, 10, 0);
-                func_84147228(0, i, 0, 8, effects->activeTrainer);
-                func_84147228(0, i, 0, 3, 0);
-                func_84147228(2, i, 0, 8, effects->activeTrainer);
-                func_84147228(2, i, 0, 3, 0);
-                func_84147228(10, i, 0, 8, effects->activeTrainer);
-                func_84147228(10, i, 0, 3, 0);
-                func_84147228(14, i, 0, 8, effects->activeTrainer);
-                func_84147228(14, i, 0, 3, 0);
-                func_84147228(15, i, 0, 8, effects->activeTrainer);
-                func_84147228(15, i, 0, 3, 0);
-                func_84147228(US_JP(28, 27), i, 0, 8, effects->activeTrainer);
-                func_84147228(US_JP(28, 27), i, 0, 3, 0);
+                BattleHud_SendWidgetCommand(1, i, 0, 5, 16);
+                BattleHud_SendWidgetCommand(2, i, 0, 5, 16);
+                BattleHud_SendWidgetCommand(1, i, 0, 8, effects->activeTrainer);
+                BattleHud_SendWidgetCommand(1, i, 0, 3, 0);
+                BattleHud_SendWidgetCommand(1, i, 0, 2, 0);
+                BattleHud_SendWidgetCommand(1, i, 0, 15, 0);
+                BattleHud_SendWidgetCommand(1, i, 0, 10, 0);
+                BattleHud_SendWidgetCommand(0, i, 0, 8, effects->activeTrainer);
+                BattleHud_SendWidgetCommand(0, i, 0, 3, 0);
+                BattleHud_SendWidgetCommand(2, i, 0, 8, effects->activeTrainer);
+                BattleHud_SendWidgetCommand(2, i, 0, 3, 0);
+                BattleHud_SendWidgetCommand(10, i, 0, 8, effects->activeTrainer);
+                BattleHud_SendWidgetCommand(10, i, 0, 3, 0);
+                BattleHud_SendWidgetCommand(14, i, 0, 8, effects->activeTrainer);
+                BattleHud_SendWidgetCommand(14, i, 0, 3, 0);
+                BattleHud_SendWidgetCommand(15, i, 0, 8, effects->activeTrainer);
+                BattleHud_SendWidgetCommand(15, i, 0, 3, 0);
+                BattleHud_SendWidgetCommand(US_JP(28, 27), i, 0, 8, effects->activeTrainer);
+                BattleHud_SendWidgetCommand(US_JP(28, 27), i, 0, 3, 0);
             }
             break;
         case 5:
             if (BattleSnapshot_StepDelayTimer(duration, &snapshot->changes[i].start, &snapshot->changes[i].timer))
-                func_84147228(1, i, 0, 11, 0);
+                BattleHud_SendWidgetCommand(1, i, 0, 11, 0);
             break;
         case 6:
             if (BattleSnapshot_StepDelayTimer(duration, &snapshot->changes[i].start, &snapshot->changes[i].timer))
-                func_84147228(1, i, 0, 17, 0);
+                BattleHud_SendWidgetCommand(1, i, 0, 17, 0);
             break;
         }
     }
@@ -1033,36 +1033,36 @@ void BattleAnnouncer_FlushTextBlock(BattleSnapshotText *arg0) {
 }
 /* Opens the trainer dialogue text box (widget 17) and trainer portrait box (widget 18) for the speaking side. */
 void BattleHud_ShowTrainerDialogue(BattleSnapshotDialogue *arg0) {
-    func_84147228(0x11, 0U, 0, 6, (s32)arg0->side);
-    func_84147228(0x11, 0U, 0, 8, (s32)arg0->portraitSide);
-    func_84147228(0x11, 0U, 0, 3, 0);
-    func_84147228(0x11, 0U, 0, 0xA, 0);
-    func_84147228(0x12, 0U, 0, 6, (s32)arg0->side);
-    func_84147228(0x12, 0U, 0, 3, 0);
-    func_84147228(0x12, 0U, 0, 1, 0);
-    func_84147228(0x12, 0U, 0, 0xF, 0);
-    func_84147228(0x12, 0U, 0, 0xA, 0);
+    BattleHud_SendWidgetCommand(0x11, 0U, 0, 6, (s32)arg0->side);
+    BattleHud_SendWidgetCommand(0x11, 0U, 0, 8, (s32)arg0->portraitSide);
+    BattleHud_SendWidgetCommand(0x11, 0U, 0, 3, 0);
+    BattleHud_SendWidgetCommand(0x11, 0U, 0, 0xA, 0);
+    BattleHud_SendWidgetCommand(0x12, 0U, 0, 6, (s32)arg0->side);
+    BattleHud_SendWidgetCommand(0x12, 0U, 0, 3, 0);
+    BattleHud_SendWidgetCommand(0x12, 0U, 0, 1, 0);
+    BattleHud_SendWidgetCommand(0x12, 0U, 0, 0xF, 0);
+    BattleHud_SendWidgetCommand(0x12, 0U, 0, 0xA, 0);
 }
 
 /* Hides the trainer dialogue box (widget 17) and portrait (widget 18) if currently visible. */
 void BattleHud_HideTrainerDialogue(void) {
-    if (func_841484CC(0x11, 0, 0, 1) == 0) {
-        func_84147228(0x11, 0U, 0, 4, 3);
-        func_84147228(0x12, 0U, 0, 4, 3);
+    if (BattleHud_TestWidgetFlags(0x11, 0, 0, 1) == 0) {
+        BattleHud_SendWidgetCommand(0x11, 0U, 0, 4, 3);
+        BattleHud_SendWidgetCommand(0x12, 0U, 0, 4, 3);
     }
 }
 /* Opens the main battle narration text box (widget 16) tinted to the acting trainer's color slot. */
 void BattleHud_ShowBattleText(BattleSnapshotText *arg0) {
-    func_84147228(0x10, 0U, 0, 8, (s32)arg0->colorSlot);
-    func_84147228(0x10, 0U, 0, 3, 0);
-    func_84147228(0x10, 0U, 0, 0xA, 0);
+    BattleHud_SendWidgetCommand(0x10, 0U, 0, 8, (s32)arg0->colorSlot);
+    BattleHud_SendWidgetCommand(0x10, 0U, 0, 3, 0);
+    BattleHud_SendWidgetCommand(0x10, 0U, 0, 0xA, 0);
 }
 
 /* Hides the main battle narration text box (widget 16) if currently visible, returning 1 if it just closed. */
 s32 BattleHud_HideBattleText(void) {
     s32 result = 0;
-    if (func_841484CC(0x10, 0, 0, 1) == 0) {
-        func_84147228(0x10, 0U, 0, 4, 3);
+    if (BattleHud_TestWidgetFlags(0x10, 0, 0, 1) == 0) {
+        BattleHud_SendWidgetCommand(0x10, 0U, 0, 4, 3);
         result = 1;
     }
     return result;
@@ -1078,7 +1078,7 @@ void BattleSnapshot_UpdateDisplay(void) {
     }
     if (sActiveDialogueDuration != 0 && sActiveTextLineCount < 2 && sActiveDialogueStartDelay != -2) {
         if (BattleSnapshot_StepDelayTimer(sActiveSnapshotDuration, &sActiveSnapshot.dialogue.startDelay, &sActiveSnapshot.dialogue.duration)) {
-            if (func_841484CC(17, 0, 0, 1)) {
+            if (BattleHud_TestWidgetFlags(17, 0, 0, 1)) {
                 BattleHud_ShowTrainerDialogue(&sActiveSnapshot.dialogue);
                 BattleAnnouncer_FlushTextBlock(&sActiveSnapshot.text);
                 sActiveSnapshot.text.duration = 0;
@@ -1091,7 +1091,7 @@ void BattleSnapshot_UpdateDisplay(void) {
     }
     if (sActiveSnapshot.text.duration) {
         if (BattleSnapshot_StepDelayTimer(sActiveSnapshotDuration, &sActiveSnapshot.text.startDelay, &sActiveSnapshot.text.duration)) {
-            if (func_841484CC(16, 0, 0, 1)) {
+            if (BattleHud_TestWidgetFlags(16, 0, 0, 1)) {
                 BattleHud_ShowBattleText(&sActiveSnapshot.text);
                 BattleAnnouncer_FlushTextBlock(&sActiveSnapshot.text);
                 if (sActiveDialogueStartDelay >= -1)
@@ -1171,7 +1171,7 @@ void BattleSnapshot_FlushAllImmediate(void) {
     BattleSnapshot_ApplySideChanges(destination);
 }
 extern u8 sActiveSnapshotFlags;
-extern u8 D_8418548C[];
+extern u8 sMetronomeExcludedMoves[];
 /* Clears one-frame animation pulse bits (0x01, 0x02, 0x04) from sActiveSnapshotFlags at end of frame. */
 void BattleSnapshot_ClearFrameFlags(void) {
     u8 *addr = &sActiveSnapshotFlags;
@@ -1197,10 +1197,10 @@ void BattleSnapshot_ClearFrameFlags(void) {
 /* Repositions and slides in side arg0's battle-mode HP box (widget 1) when leaving command selection. */
 void BattleHud_RestoreBattleHpBox(u8 arg0) {
     if (sSideDisplayStates[arg0].displayedHp > 0.0f) {
-        func_84147228(1, arg0, 0, 2, 0);
-        func_84147228(1, arg0, 0, 0xF, 0);
+        BattleHud_SendWidgetCommand(1, arg0, 0, 2, 0);
+        BattleHud_SendWidgetCommand(1, arg0, 0, 0xF, 0);
         if (sBattleMidTurnSwitchFlag == 0 || sSideSelectionStates[arg0].rootMenuKind != 5) {
-            func_84147228(1, arg0, 0, 0xA, 0);
+            BattleHud_SendWidgetCommand(1, arg0, 0, 0xA, 0);
         }
     }
 }
@@ -1212,13 +1212,13 @@ void BattleSnapshot_FlushAndWait(void) {
             BattleHud_RestoreBattleHpBox(0U);
             BattleHud_RestoreBattleHpBox(1U);
             if ((sSideSelectionStates[0].rootMenuKind == 5) || (sSideSelectionStates[1].rootMenuKind == 5)) {
-                func_84147228(0x17, 0U, 0, 7, 1);
-                func_84147228(0x17, 0U, 0, 0xB, 4);
+                BattleHud_SendWidgetCommand(0x17, 0U, 0, 7, 1);
+                BattleHud_SendWidgetCommand(0x17, 0U, 0, 0xB, 4);
             } else {
-                func_84147228(0x17, 0U, 0, 7, 0);
-                func_84147228(0x17, 0U, 0, 0xB, 2);
+                BattleHud_SendWidgetCommand(0x17, 0U, 0, 7, 0);
+                BattleHud_SendWidgetCommand(0x17, 0U, 0, 0xB, 2);
             }
-            func_84147228(0x17, 0U, 0, 4, 4);
+            BattleHud_SendWidgetCommand(0x17, 0U, 0, 4, 4);
             Audio_PlayBattleSfx(0x27, 0, 0);
         }
         sBattlePhase = 2;
@@ -1228,61 +1228,61 @@ void BattleSnapshot_FlushAndWait(void) {
 
 /* Slides in all command-selection HUD panels and action buttons (widgets 0..8) for side arg0. */
 void BattleHud_ShowSelectionMenu(u8 arg0) {
-    func_84147228(0, arg0, 0, 1, 0);
-    func_84147228(1, arg0, 0, 1, 0);
-    func_84147228(2, arg0, 0, 1, 0);
-    func_84147228(3, arg0, 0, 1, 0);
-    func_84147228(4, arg0, 0, 1, 0);
-    func_84147228(5, arg0, 0, 1, 0);
-    func_84147228(6, arg0, 0, 1, 0);
-    func_84147228(7, arg0, 0, 1, 0);
-    func_84147228(8, arg0, 0, 1, sSideSelectionStates[arg0].rootMenuKind != 1);
-    func_84147228(0, arg0, 0, 0xF, 0);
-    func_84147228(1, arg0, 0, 0xF, 0);
-    func_84147228(2, arg0, 0, 0xF, 0);
-    func_84147228(3, arg0, 0, 0xF, 0);
-    func_84147228(4, arg0, 0, 0xF, 0);
-    func_84147228(5, arg0, 0, 0xF, 0);
-    func_84147228(6, arg0, 0, 0xF, 0);
-    func_84147228(7, arg0, 0, 0xF, 0);
-    func_84147228(8, arg0, 0, 0xF, 0);
-    func_84147228(0, arg0, 0, 0xA, 0);
-    func_84147228(1, arg0, 0, 0xA, 1);
-    func_84147228(2, arg0, 0, 0xA, 2);
-    func_84147228(3, arg0, 0, 0xA, 3);
-    func_84147228(0, arg0, 0, 4, 4);
-    func_84147228(1, arg0, 0, 4, 4);
-    func_84147228(2, arg0, 0, 4, 4);
-    func_84147228(3, arg0, 0, 4, 4);
+    BattleHud_SendWidgetCommand(0, arg0, 0, 1, 0);
+    BattleHud_SendWidgetCommand(1, arg0, 0, 1, 0);
+    BattleHud_SendWidgetCommand(2, arg0, 0, 1, 0);
+    BattleHud_SendWidgetCommand(3, arg0, 0, 1, 0);
+    BattleHud_SendWidgetCommand(4, arg0, 0, 1, 0);
+    BattleHud_SendWidgetCommand(5, arg0, 0, 1, 0);
+    BattleHud_SendWidgetCommand(6, arg0, 0, 1, 0);
+    BattleHud_SendWidgetCommand(7, arg0, 0, 1, 0);
+    BattleHud_SendWidgetCommand(8, arg0, 0, 1, sSideSelectionStates[arg0].rootMenuKind != 1);
+    BattleHud_SendWidgetCommand(0, arg0, 0, 0xF, 0);
+    BattleHud_SendWidgetCommand(1, arg0, 0, 0xF, 0);
+    BattleHud_SendWidgetCommand(2, arg0, 0, 0xF, 0);
+    BattleHud_SendWidgetCommand(3, arg0, 0, 0xF, 0);
+    BattleHud_SendWidgetCommand(4, arg0, 0, 0xF, 0);
+    BattleHud_SendWidgetCommand(5, arg0, 0, 0xF, 0);
+    BattleHud_SendWidgetCommand(6, arg0, 0, 0xF, 0);
+    BattleHud_SendWidgetCommand(7, arg0, 0, 0xF, 0);
+    BattleHud_SendWidgetCommand(8, arg0, 0, 0xF, 0);
+    BattleHud_SendWidgetCommand(0, arg0, 0, 0xA, 0);
+    BattleHud_SendWidgetCommand(1, arg0, 0, 0xA, 1);
+    BattleHud_SendWidgetCommand(2, arg0, 0, 0xA, 2);
+    BattleHud_SendWidgetCommand(3, arg0, 0, 0xA, 3);
+    BattleHud_SendWidgetCommand(0, arg0, 0, 4, 4);
+    BattleHud_SendWidgetCommand(1, arg0, 0, 4, 4);
+    BattleHud_SendWidgetCommand(2, arg0, 0, 4, 4);
+    BattleHud_SendWidgetCommand(3, arg0, 0, 4, 4);
     switch (sSideSelectionStates[arg0].rootMenuKind) {
     case 1:
-        func_84147228(4, arg0, 0, 0xA, 0);
-        func_84147228(5, arg0, 0, 0xA, 0);
-        func_84147228(6, arg0, 0, 0xA, 0);
-        func_84147228(4, arg0, 0, 4, 4);
-        func_84147228(5, arg0, 0, 4, 4);
-        func_84147228(6, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(4, arg0, 0, 0xA, 0);
+        BattleHud_SendWidgetCommand(5, arg0, 0, 0xA, 0);
+        BattleHud_SendWidgetCommand(6, arg0, 0, 0xA, 0);
+        BattleHud_SendWidgetCommand(4, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(5, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(6, arg0, 0, 4, 4);
         break;
     case 2:
     case 5:
-        func_84147228(7, arg0, 0, 0xB, 0);
-        func_84147228(8, arg0, 0, 0xA, 0);
-        func_84147228(8, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 0xB, 0);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 0xA, 0);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 4, 4);
         break;
     }
     if (sSideDisplayStates[arg0].displayedHp > 0.0f) {
-        func_84147228(1, arg0, 0, 5, 0x10);
-        func_84147228(2, arg0, 0, 5, 0x10);
+        BattleHud_SendWidgetCommand(1, arg0, 0, 5, 0x10);
+        BattleHud_SendWidgetCommand(2, arg0, 0, 5, 0x10);
     } else {
-        func_84147228(1, arg0, 0, 4, 0x10);
-        func_84147228(2, arg0, 0, 4, 0x10);
+        BattleHud_SendWidgetCommand(1, arg0, 0, 4, 0x10);
+        BattleHud_SendWidgetCommand(2, arg0, 0, 4, 0x10);
     }
 }
 
 /* Slides out side arg0's battle-phase HP box (widget 1) before entering command selection. */
 void BattleHud_SlideOutBattleHpBox(u8 arg0) {
-    func_84147228(1, arg0, 0, 0xB, 0);
-    func_84147228(1, arg0, 0, 4, 4);
+    BattleHud_SendWidgetCommand(1, arg0, 0, 0xB, 0);
+    BattleHud_SendWidgetCommand(1, arg0, 0, 4, 4);
 }
 extern s32 sBattleSceneRenderEnabled;
 extern void Announcer_SetBattleTimerProgress(u16, u16);
@@ -1307,11 +1307,11 @@ void BattleThread_RequestTurnChoices(u8 arg0, u8 arg1, u8 arg2) {
     } while (i != 2);
     if ((sBattleDemoMode[0] == 0 || sBattleCompletedTurns != 0) && arg2 == 0) {
         if (sSideSelectionStates[0].rootMenuKind == 5 || sSideSelectionStates[1].rootMenuKind == 5)
-            func_84147228(0x17, 0, 0, 7, 2);
+            BattleHud_SendWidgetCommand(0x17, 0, 0, 7, 2);
         else
-            func_84147228(0x17, 0, 0, 7, 0);
-        func_84147228(0x17, 0, 0, 10, 0);
-        func_84147228(0x17, 0, 0, 4, 4);
+            BattleHud_SendWidgetCommand(0x17, 0, 0, 7, 0);
+        BattleHud_SendWidgetCommand(0x17, 0, 0, 10, 0);
+        BattleHud_SendWidgetCommand(0x17, 0, 0, 4, 4);
         Audio_PlayBattleSfx(0x26, 0, 0);
     }
     BattleThread_WaitSyncMessage();
@@ -1466,60 +1466,60 @@ void BattleSelection_ShowChoiceError(u8 arg0, u8 arg1) {
     switch (sSideSelectionStates[arg0].menuPhase) {
     case 2:
     case 5:
-        func_84147228(7, arg0, 0, 11, 0);
-        func_84147228(8, arg0, 0, 11, 0);
-        func_84147228(7, arg0, 0, 4, 4);
-        func_84147228(8, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 4, 4);
         break;
     case 3:
-        func_84147228(9, arg0, 0, 11, 0);
-        func_84147228(19, arg0, 0, 11, 0);
-        func_84147228(9, arg0, 0, 4, 4);
-        func_84147228(19, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(9, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(19, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(9, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(19, arg0, 0, 4, 4);
         break;
     case 4:
-        func_84147228(10, arg0, 0, 11, 0);
-        func_84147228(10, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(10, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(10, arg0, 0, 4, 4);
         break;
     case 6:
         if (sBattleTeams[arg0]->trainerType == 1) {
             if (sBattleTeams[arg0]->pickedCount >= 4) {
-                func_84147228(12, arg0, 0, 11, 0);
-                func_84147228(12, arg0, 0, 4, 4);
+                BattleHud_SendWidgetCommand(12, arg0, 0, 11, 0);
+                BattleHud_SendWidgetCommand(12, arg0, 0, 4, 4);
             } else {
-                func_84147228(11, arg0, 0, 11, 0);
-                func_84147228(11, arg0, 0, 4, 4);
+                BattleHud_SendWidgetCommand(11, arg0, 0, 11, 0);
+                BattleHud_SendWidgetCommand(11, arg0, 0, 4, 4);
             }
         } else {
-            func_84147228(11, arg0, 0, 11, 0);
-            func_84147228(11, arg0, 0, 4, 4);
-            func_84147228(11, arg0, 1, 11, 0);
-            func_84147228(11, arg0, 1, 4, 4);
+            BattleHud_SendWidgetCommand(11, arg0, 0, 11, 0);
+            BattleHud_SendWidgetCommand(11, arg0, 0, 4, 4);
+            BattleHud_SendWidgetCommand(11, arg0, 1, 11, 0);
+            BattleHud_SendWidgetCommand(11, arg0, 1, 4, 4);
         }
-        func_84147228(20, arg0, 0, 11, 0);
-        func_84147228(20, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(20, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(20, arg0, 0, 4, 4);
         break;
     case 7:
-        func_84147228(13, arg0, 0, 11, 0);
-        func_84147228(13, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(13, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(13, arg0, 0, 4, 4);
         break;
     }
-    func_84147228(15, arg0, 0, 7, arg1);
-    func_84147228(15, arg0, 0, 10, 0);
-    func_84147228(15, arg0, 0, 4, 4);
+    BattleHud_SendWidgetCommand(15, arg0, 0, 7, arg1);
+    BattleHud_SendWidgetCommand(15, arg0, 0, 10, 0);
+    BattleHud_SendWidgetCommand(15, arg0, 0, 4, 4);
     Audio_PlayCue(5);
     sSideSelectionStates[arg0].menuPhase = 9;
 }
 
 /* Closes the choice error dialog (widget 15), restores CANCEL/CHECK buttons, and returns to phase 2 or 5. */
 void BattleSelection_DismissChoiceError(u8 arg0) {
-    func_84147228(7, arg0, 0, 10, 0);
-    func_84147228(8, arg0, 0, 10, 0);
-    func_84147228(7, arg0, 0, 4, 4);
-    func_84147228(8, arg0, 0, 4, 4);
-    func_84147228(0xF, arg0, 0, 0xB, 0);
-    func_84147228(0xF, arg0, 0, 4, 4);
-    switch (func_84148494(0xF, arg0, 0)) {
+    BattleHud_SendWidgetCommand(7, arg0, 0, 10, 0);
+    BattleHud_SendWidgetCommand(8, arg0, 0, 10, 0);
+    BattleHud_SendWidgetCommand(7, arg0, 0, 4, 4);
+    BattleHud_SendWidgetCommand(8, arg0, 0, 4, 4);
+    BattleHud_SendWidgetCommand(0xF, arg0, 0, 0xB, 0);
+    BattleHud_SendWidgetCommand(0xF, arg0, 0, 4, 4);
+    switch (BattleHud_GetWidgetValue(0xF, arg0, 0)) {
     case 0:
     case 1:
         sSideSelectionStates[arg0].menuPhase = 2;
@@ -1538,47 +1538,47 @@ void BattleSelection_ConfirmChoice(u8 side, u8 selection) {
     switch (sSideSelectionStates[side].menuPhase) {
     case 2:
     case 5:
-        func_84147228(7, side, 0, 11, 0);
-        func_84147228(8, side, 0, 11, 0);
-        func_84147228(7, side, 0, 4, 4);
-        func_84147228(8, side, 0, 4, 4);
+        BattleHud_SendWidgetCommand(7, side, 0, 11, 0);
+        BattleHud_SendWidgetCommand(8, side, 0, 11, 0);
+        BattleHud_SendWidgetCommand(7, side, 0, 4, 4);
+        BattleHud_SendWidgetCommand(8, side, 0, 4, 4);
         break;
     case 3:
-        func_84147228(9, side, 0, 11, 0);
-        func_84147228(19, side, 0, 11, 0);
-        func_84147228(9, side, 0, 4, 4);
-        func_84147228(19, side, 0, 4, 4);
+        BattleHud_SendWidgetCommand(9, side, 0, 11, 0);
+        BattleHud_SendWidgetCommand(19, side, 0, 11, 0);
+        BattleHud_SendWidgetCommand(9, side, 0, 4, 4);
+        BattleHud_SendWidgetCommand(19, side, 0, 4, 4);
         break;
     case 4:
-        func_84147228(10, side, 0, 11, 0);
-        func_84147228(10, side, 0, 4, 4);
+        BattleHud_SendWidgetCommand(10, side, 0, 11, 0);
+        BattleHud_SendWidgetCommand(10, side, 0, 4, 4);
         break;
     case 6:
         if (sBattleTeams[side]->trainerType == 1) {
             if (sBattleTeams[side]->pickedCount >= 4) {
-                func_84147228(12, side, 0, 11, 0);
-                func_84147228(12, side, 0, 4, 4);
+                BattleHud_SendWidgetCommand(12, side, 0, 11, 0);
+                BattleHud_SendWidgetCommand(12, side, 0, 4, 4);
             } else {
-                func_84147228(11, side, 0, 11, 0);
-                func_84147228(11, side, 0, 4, 4);
+                BattleHud_SendWidgetCommand(11, side, 0, 11, 0);
+                BattleHud_SendWidgetCommand(11, side, 0, 4, 4);
             }
         } else {
-            func_84147228(11, side, 0, 11, 0);
-            func_84147228(11, side, 0, 4, 4);
-            func_84147228(11, side, 1, 11, 0);
-            func_84147228(11, side, 1, 4, 4);
+            BattleHud_SendWidgetCommand(11, side, 0, 11, 0);
+            BattleHud_SendWidgetCommand(11, side, 0, 4, 4);
+            BattleHud_SendWidgetCommand(11, side, 1, 11, 0);
+            BattleHud_SendWidgetCommand(11, side, 1, 4, 4);
         }
-        func_84147228(20, side, 0, 11, 0);
-        func_84147228(20, side, 0, 4, 4);
+        BattleHud_SendWidgetCommand(20, side, 0, 11, 0);
+        BattleHud_SendWidgetCommand(20, side, 0, 4, 4);
         break;
     case 7:
-        func_84147228(13, side, 0, 11, 0);
-        func_84147228(13, side, 0, 4, 4);
+        BattleHud_SendWidgetCommand(13, side, 0, 11, 0);
+        BattleHud_SendWidgetCommand(13, side, 0, 4, 4);
         break;
     }
-    if (func_841484CC(22, side, 0, 1) == 0) {
-        func_84147228(22, side, 0, 11, 0);
-        func_84147228(22, side, 0, 4, 4);
+    if (BattleHud_TestWidgetFlags(22, side, 0, 1) == 0) {
+        BattleHud_SendWidgetCommand(22, side, 0, 11, 0);
+        BattleHud_SendWidgetCommand(22, side, 0, 4, 4);
     }
     if (sBattleDemoMode[0] == 0) {
         Audio_PlayCue(2);
@@ -1619,24 +1619,24 @@ extern void Audio_PlayCue(s32);
 void BattleSelection_CancelConfirmedChoice(u8 arg0) {
     switch (sSideSelectionStates[arg0].rootMenuKind) {
     case 1:
-        func_84147228(4, arg0, 0, 13, 0);
-        func_84147228(5, arg0, 0, 13, 0);
-        func_84147228(6, arg0, 0, 13, 0);
-        func_84147228(4, arg0, 0, 4, 4);
-        func_84147228(5, arg0, 0, 4, 4);
-        func_84147228(6, arg0, 0, 4, 4);
-        func_84147228(7, arg0, 0, 1, 0);
-        func_84147228(8, arg0, 0, 1, 0);
-        func_84147228(7, arg0, 0, 15, 0);
-        func_84147228(8, arg0, 0, 15, 0);
+        BattleHud_SendWidgetCommand(4, arg0, 0, 13, 0);
+        BattleHud_SendWidgetCommand(5, arg0, 0, 13, 0);
+        BattleHud_SendWidgetCommand(6, arg0, 0, 13, 0);
+        BattleHud_SendWidgetCommand(4, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(5, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(6, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 1, 0);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 1, 0);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 15, 0);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 15, 0);
         break;
     default:
-        func_84147228(8, arg0, 0, 10, 0);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 10, 0);
         break;
     }
     if (sBattleTimerFlags & 2) {
-        func_84147228(22, arg0, 0, 10, 0);
-        func_84147228(22, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(22, arg0, 0, 10, 0);
+        BattleHud_SendWidgetCommand(22, arg0, 0, 4, 4);
     }
     sSideSelectionStates[arg0].menuPhase = sSideSelectionStates[arg0].rootMenuKind;
     Audio_PlayCue(3);
@@ -1711,59 +1711,59 @@ void BattleSelection_EnterSubMenu(u8 arg0, u8 arg1) {
     u8 index = arg0;
     Audio_PlayCue(2);
     sSideSelectionStates[index].menuPhase = arg1;
-    func_84147228(4, index, 0, 0xC, 0);
-    func_84147228(5, index, 0, 0xC, 0);
-    func_84147228(6, index, 0, 0xC, 0);
-    func_84147228(7, index, 0, 0xA, 2);
-    func_84147228(8, index, 0, 0xA, 2);
-    func_84147228(4, index, 0, 4, 4);
-    func_84147228(5, index, 0, 4, 4);
-    func_84147228(6, index, 0, 4, 4);
-    func_84147228(7, index, 0, 4, 4);
-    func_84147228(8, index, 0, 4, 4);
+    BattleHud_SendWidgetCommand(4, index, 0, 0xC, 0);
+    BattleHud_SendWidgetCommand(5, index, 0, 0xC, 0);
+    BattleHud_SendWidgetCommand(6, index, 0, 0xC, 0);
+    BattleHud_SendWidgetCommand(7, index, 0, 0xA, 2);
+    BattleHud_SendWidgetCommand(8, index, 0, 0xA, 2);
+    BattleHud_SendWidgetCommand(4, index, 0, 4, 4);
+    BattleHud_SendWidgetCommand(5, index, 0, 4, 4);
+    BattleHud_SendWidgetCommand(6, index, 0, 4, 4);
+    BattleHud_SendWidgetCommand(7, index, 0, 4, 4);
+    BattleHud_SendWidgetCommand(8, index, 0, 4, 4);
 }
 /* Closes the active Fight/Pokémon submenu (phases 2..7) and slides the main A/B/Start buttons back in. */
 void BattleSelection_ReturnToMainMenu(u8 arg0, u8 arg1) {
     switch (sSideSelectionStates[arg0].menuPhase) {
     case 2:
     case 5:
-        func_84147228(7, arg0, 0, 11, 0);
-        func_84147228(8, arg0, 0, 11, 0);
-        func_84147228(7, arg0, 0, 4, 4);
-        func_84147228(8, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 4, 4);
         break;
     case 3:
-        func_84147228(9, arg0, 0, 11, 0);
-        func_84147228(9, arg0, 0, 4, 4);
-        func_84147228(19, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(9, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(9, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(19, arg0, 0, 11, 0);
         break;
     case 4:
-        func_84147228(10, arg0, 0, 11, 0);
-        func_84147228(10, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(10, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(10, arg0, 0, 4, 4);
         break;
     case 6:
         if (sBattleTeams[arg0]->trainerType == 1) {
             if (sBattleTeams[arg0]->pickedCount >= 4) {
-                func_84147228(12, arg0, 0, 11, 0);
+                BattleHud_SendWidgetCommand(12, arg0, 0, 11, 0);
             } else {
-                func_84147228(11, arg0, 0, 11, 0);
+                BattleHud_SendWidgetCommand(11, arg0, 0, 11, 0);
             }
         } else {
-            func_84147228(11, arg0, 0, 11, 0);
-            func_84147228(11, arg0, 1, 11, 0);
+            BattleHud_SendWidgetCommand(11, arg0, 0, 11, 0);
+            BattleHud_SendWidgetCommand(11, arg0, 1, 11, 0);
         }
-        func_84147228(20, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(20, arg0, 0, 11, 0);
         break;
     case 7:
-        func_84147228(13, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(13, arg0, 0, 11, 0);
         break;
     }
-    func_84147228(4, arg0, 0, 13, 2);
-    func_84147228(5, arg0, 0, 13, 2);
-    func_84147228(6, arg0, 0, 13, 2);
-    func_84147228(4, arg0, 0, 4, 4);
-    func_84147228(5, arg0, 0, 4, 4);
-    func_84147228(6, arg0, 0, 4, 4);
+    BattleHud_SendWidgetCommand(4, arg0, 0, 13, 2);
+    BattleHud_SendWidgetCommand(5, arg0, 0, 13, 2);
+    BattleHud_SendWidgetCommand(6, arg0, 0, 13, 2);
+    BattleHud_SendWidgetCommand(4, arg0, 0, 4, 4);
+    BattleHud_SendWidgetCommand(5, arg0, 0, 4, 4);
+    BattleHud_SendWidgetCommand(6, arg0, 0, 4, 4);
     Audio_PlayCue(3);
     sSideSelectionStates[arg0].menuPhase = arg1;
 }
@@ -1774,14 +1774,14 @@ void BattleSelection_OpenQuitDialog(u8 arg0) {
     if (*(&sSide1MenuPhase + -(arg0 * 24)) != 8) {
         sSideSelectionStates[(u32)arg0].menuPhase = 8;
         Audio_PlayCue(2);
-        func_84147228(4, arg0, 0, 0xB, 0);
-        func_84147228(5, arg0, 0, 0xB, 0);
-        func_84147228(6, arg0, 0, 0xB, 0);
-        func_84147228(4, arg0, 0, 4, 4);
-        func_84147228(5, arg0, 0, 4, 4);
-        func_84147228(6, arg0, 0, 4, 4);
-        func_84147228(0xE, arg0, 0, 0xA, 0);
-        func_84147228(0xE, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(4, arg0, 0, 0xB, 0);
+        BattleHud_SendWidgetCommand(5, arg0, 0, 0xB, 0);
+        BattleHud_SendWidgetCommand(6, arg0, 0, 0xB, 0);
+        BattleHud_SendWidgetCommand(4, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(5, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(6, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(0xE, arg0, 0, 0xA, 0);
+        BattleHud_SendWidgetCommand(0xE, arg0, 0, 4, 4);
     }
 }
 
@@ -1791,14 +1791,14 @@ void BattleSelection_CloseQuitDialog(u8 arg0) {
     u8 index = arg0;
     sSideSelectionStates[index].menuPhase = 1;
     Audio_PlayCue(3);
-    func_84147228(4, index, 0, 0xA, 0);
-    func_84147228(5, index, 0, 0xA, 0);
-    func_84147228(6, index, 0, 0xA, 0);
-    func_84147228(4, index, 0, 4, 4);
-    func_84147228(5, index, 0, 4, 4);
-    func_84147228(6, index, 0, 4, 4);
-    func_84147228(0xE, index, 0, 0xB, 0);
-    func_84147228(0xE, index, 0, 4, 4);
+    BattleHud_SendWidgetCommand(4, index, 0, 0xA, 0);
+    BattleHud_SendWidgetCommand(5, index, 0, 0xA, 0);
+    BattleHud_SendWidgetCommand(6, index, 0, 0xA, 0);
+    BattleHud_SendWidgetCommand(4, index, 0, 4, 4);
+    BattleHud_SendWidgetCommand(5, index, 0, 4, 4);
+    BattleHud_SendWidgetCommand(6, index, 0, 4, 4);
+    BattleHud_SendWidgetCommand(0xE, index, 0, 0xB, 0);
+    BattleHud_SendWidgetCommand(0xE, index, 0, 4, 4);
 }
 /* Handles top-level command menu input (phase 1): A -> Fight, B -> Pokémon, Start -> Quit. */
 void BattleSelection_HandleMainMenuInput(s32 arg0) {
@@ -1820,23 +1820,23 @@ extern void Audio_PlayCue(s32);
 void BattleSelection_ShowMoveOverlay(u8 arg0) {
     switch (sSideSelectionStates[arg0].menuPhase) {
     case 2:
-        func_84147228(7, arg0, 0, 11, 0);
-        func_84147228(8, arg0, 0, 11, 0);
-        func_84147228(7, arg0, 0, 5, 4);
-        func_84147228(8, arg0, 0, 5, 4);
-        func_84147228(9, arg0, 0, 10, 0);
-        func_84147228(9, arg0, 0, 5, 6);
-        func_84147228(19, arg0, 0, 10, 0);
-        func_84147228(19, arg0, 0, 5, 6);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 5, 4);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 5, 4);
+        BattleHud_SendWidgetCommand(9, arg0, 0, 10, 0);
+        BattleHud_SendWidgetCommand(9, arg0, 0, 5, 6);
+        BattleHud_SendWidgetCommand(19, arg0, 0, 10, 0);
+        BattleHud_SendWidgetCommand(19, arg0, 0, 5, 6);
         Audio_PlayCue(8);
         break;
     case 4:
-        func_84147228(10, arg0, 0, 4, 1);
-        func_84147228(9, arg0, 0, 1, 0);
-        func_84147228(9, arg0, 0, 3, 0);
-        func_84147228(9, arg0, 0, 5, 3);
-        func_84147228(19, arg0, 0, 3, 0);
-        func_84147228(19, arg0, 0, 5, 3);
+        BattleHud_SendWidgetCommand(10, arg0, 0, 4, 1);
+        BattleHud_SendWidgetCommand(9, arg0, 0, 1, 0);
+        BattleHud_SendWidgetCommand(9, arg0, 0, 3, 0);
+        BattleHud_SendWidgetCommand(9, arg0, 0, 5, 3);
+        BattleHud_SendWidgetCommand(19, arg0, 0, 3, 0);
+        BattleHud_SendWidgetCommand(19, arg0, 0, 5, 3);
         break;
     }
     sSideSelectionStates[arg0].menuPhase = 3;
@@ -1848,49 +1848,49 @@ void BattleSelection_ShowMoveDetail(u8 arg0, u8 arg1) {
     }
     switch (sSideSelectionStates[arg0].menuPhase) {
     case 2:
-        func_84147228(7, arg0, 0, 11, 0);
-        func_84147228(8, arg0, 0, 11, 0);
-        func_84147228(7, arg0, 0, 4, 4);
-        func_84147228(8, arg0, 0, 4, 4);
-        func_84147228(10, arg0, 0, 10, 0);
-        func_84147228(10, arg0, 0, 4, 6);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(10, arg0, 0, 10, 0);
+        BattleHud_SendWidgetCommand(10, arg0, 0, 4, 6);
         Audio_PlayCue(8);
         break;
     case 3:
-        func_84147228(9, arg0, 0, 4, 3);
-        func_84147228(9, arg0, 0, 9, 0);
-        func_84147228(19, arg0, 0, 4, 3);
-        func_84147228(19, arg0, 0, 9, 0);
-        func_84147228(10, arg0, 0, 1, 0);
-        func_84147228(10, arg0, 0, 3, 0);
-        func_84147228(10, arg0, 0, 5, 3);
+        BattleHud_SendWidgetCommand(9, arg0, 0, 4, 3);
+        BattleHud_SendWidgetCommand(9, arg0, 0, 9, 0);
+        BattleHud_SendWidgetCommand(19, arg0, 0, 4, 3);
+        BattleHud_SendWidgetCommand(19, arg0, 0, 9, 0);
+        BattleHud_SendWidgetCommand(10, arg0, 0, 1, 0);
+        BattleHud_SendWidgetCommand(10, arg0, 0, 3, 0);
+        BattleHud_SendWidgetCommand(10, arg0, 0, 5, 3);
         Audio_PlayCue(8);
         break;
     }
     sSideSelectionStates[arg0].menuPhase = 4;
-    func_84147228(10, arg0, 0, 7, arg1);
+    BattleHud_SendWidgetCommand(10, arg0, 0, 7, arg1);
 }
 /* Closes the 4-move overview (phase 3) or move detail popup (phase 4) and returns to bare Fight prompt (phase 2). */
 void BattleSelection_CloseMoveInspect(u8 arg0) {
     switch (sSideSelectionStates[arg0].menuPhase) {
     case 3:
-        func_84147228(7, arg0, 0, 10, 0);
-        func_84147228(8, arg0, 0, 10, 0);
-        func_84147228(7, arg0, 0, 5, 4);
-        func_84147228(8, arg0, 0, 5, 4);
-        func_84147228(9, arg0, 0, 11, 0);
-        func_84147228(9, arg0, 0, 5, 4);
-        func_84147228(9, arg0, 0, 4, 2);
-        func_84147228(19, arg0, 0, 11, 0);
-        func_84147228(19, arg0, 0, 5, 4);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 10, 0);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 10, 0);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 5, 4);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 5, 4);
+        BattleHud_SendWidgetCommand(9, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(9, arg0, 0, 5, 4);
+        BattleHud_SendWidgetCommand(9, arg0, 0, 4, 2);
+        BattleHud_SendWidgetCommand(19, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(19, arg0, 0, 5, 4);
         break;
     case 4:
-        func_84147228(7, arg0, 0, 10, 0);
-        func_84147228(8, arg0, 0, 10, 0);
-        func_84147228(7, arg0, 0, 4, 4);
-        func_84147228(8, arg0, 0, 4, 4);
-        func_84147228(10, arg0, 0, 11, 0);
-        func_84147228(10, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 10, 0);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 10, 0);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 4, 4);
+        BattleHud_SendWidgetCommand(10, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(10, arg0, 0, 4, 4);
         break;
     }
     sSideSelectionStates[arg0].menuPhase = 2;
@@ -1927,23 +1927,23 @@ void BattleSelection_HandleMoveInput(u8 arg0) {
 void BattleSelection_ShowRosterOverlay(u8 side, u8 partition, u8 element) {
     switch (sSideSelectionStates[side].menuPhase) {
     case 5:
-        func_84147228(7, side, 0, 11, 0);
-        func_84147228(8, side, 0, 11, 0);
-        func_84147228(7, side, 0, 5, 4);
-        func_84147228(8, side, 0, 5, 4);
-        func_84147228(element, side, partition, 10, 0);
-        func_84147228(element, side, partition, 5, 6);
-        func_84147228(20, side, 0, 10, 0);
-        func_84147228(20, side, 0, 5, 6);
+        BattleHud_SendWidgetCommand(7, side, 0, 11, 0);
+        BattleHud_SendWidgetCommand(8, side, 0, 11, 0);
+        BattleHud_SendWidgetCommand(7, side, 0, 5, 4);
+        BattleHud_SendWidgetCommand(8, side, 0, 5, 4);
+        BattleHud_SendWidgetCommand(element, side, partition, 10, 0);
+        BattleHud_SendWidgetCommand(element, side, partition, 5, 6);
+        BattleHud_SendWidgetCommand(20, side, 0, 10, 0);
+        BattleHud_SendWidgetCommand(20, side, 0, 5, 6);
         Audio_PlayCue(8);
         break;
     case 7:
-        func_84147228(13, side, partition, 4, 1);
-        func_84147228(element, side, partition, 1, 0);
-        func_84147228(element, side, partition, 3, 0);
-        func_84147228(element, side, partition, 5, 3);
-        func_84147228(20, side, 0, 5, 3);
-        func_84147228(20, side, 0, 3, 0);
+        BattleHud_SendWidgetCommand(13, side, partition, 4, 1);
+        BattleHud_SendWidgetCommand(element, side, partition, 1, 0);
+        BattleHud_SendWidgetCommand(element, side, partition, 3, 0);
+        BattleHud_SendWidgetCommand(element, side, partition, 5, 3);
+        BattleHud_SendWidgetCommand(20, side, 0, 5, 3);
+        BattleHud_SendWidgetCommand(20, side, 0, 3, 0);
         break;
     }
     sSideSelectionStates[side].menuPhase = 6;
@@ -1952,28 +1952,28 @@ void BattleSelection_ShowRosterOverlay(u8 side, u8 partition, u8 element) {
 void BattleSelection_ShowDualRosterOverlay(u8 arg0) {
     switch (sSideSelectionStates[arg0].menuPhase) {
     case 5:
-        func_84147228(7, arg0, 0, 11, 0);
-        func_84147228(8, arg0, 0, 11, 0);
-        func_84147228(7, arg0, 0, 5, 4);
-        func_84147228(8, arg0, 0, 5, 4);
-        func_84147228(11, arg0, 0, 10, 0);
-        func_84147228(11, arg0, 0, 5, 6);
-        func_84147228(11, arg0, 1, 10, 0);
-        func_84147228(11, arg0, 1, 5, 6);
-        func_84147228(20, arg0, 0, 10, 0);
-        func_84147228(20, arg0, 0, 5, 6);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 5, 4);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 5, 4);
+        BattleHud_SendWidgetCommand(11, arg0, 0, 10, 0);
+        BattleHud_SendWidgetCommand(11, arg0, 0, 5, 6);
+        BattleHud_SendWidgetCommand(11, arg0, 1, 10, 0);
+        BattleHud_SendWidgetCommand(11, arg0, 1, 5, 6);
+        BattleHud_SendWidgetCommand(20, arg0, 0, 10, 0);
+        BattleHud_SendWidgetCommand(20, arg0, 0, 5, 6);
         Audio_PlayCue(8);
         break;
     case 7:
-        func_84147228(13, arg0, 0, 4, 1);
-        func_84147228(11, arg0, 0, 1, 0);
-        func_84147228(11, arg0, 0, 3, 0);
-        func_84147228(11, arg0, 0, 5, 3);
-        func_84147228(11, arg0, 1, 1, 0);
-        func_84147228(11, arg0, 1, 3, 0);
-        func_84147228(11, arg0, 1, 5, 3);
-        func_84147228(20, arg0, 0, 5, 3);
-        func_84147228(20, arg0, 0, 3, 0);
+        BattleHud_SendWidgetCommand(13, arg0, 0, 4, 1);
+        BattleHud_SendWidgetCommand(11, arg0, 0, 1, 0);
+        BattleHud_SendWidgetCommand(11, arg0, 0, 3, 0);
+        BattleHud_SendWidgetCommand(11, arg0, 0, 5, 3);
+        BattleHud_SendWidgetCommand(11, arg0, 1, 1, 0);
+        BattleHud_SendWidgetCommand(11, arg0, 1, 3, 0);
+        BattleHud_SendWidgetCommand(11, arg0, 1, 5, 3);
+        BattleHud_SendWidgetCommand(20, arg0, 0, 5, 3);
+        BattleHud_SendWidgetCommand(20, arg0, 0, 3, 0);
         break;
     }
     sSideSelectionStates[arg0].menuPhase = 6;
@@ -1991,30 +1991,30 @@ void BattleSelection_ShowPartyMonDetail(arg0, arg1, arg2, arg3)
     if ((u8)arg2 < sBattleTeams[arg0]->pickedCount) {
         switch (sSideSelectionStates[arg0].menuPhase) {
         case 5:
-            func_84147228(7, arg0, 0, 11, 0);
-            func_84147228(8, arg0, 0, 11, 0);
-            func_84147228(7, arg0, 0, 4, 4);
-            func_84147228(8, arg0, 0, 4, 4);
-            func_84147228(13, arg0, 0, 8, arg1);
-            func_84147228(13, arg0, 0, 3, 0);
-            func_84147228(13, arg0, 0, 10, 0);
-            func_84147228(13, arg0, 0, 4, 6);
+            BattleHud_SendWidgetCommand(7, arg0, 0, 11, 0);
+            BattleHud_SendWidgetCommand(8, arg0, 0, 11, 0);
+            BattleHud_SendWidgetCommand(7, arg0, 0, 4, 4);
+            BattleHud_SendWidgetCommand(8, arg0, 0, 4, 4);
+            BattleHud_SendWidgetCommand(13, arg0, 0, 8, arg1);
+            BattleHud_SendWidgetCommand(13, arg0, 0, 3, 0);
+            BattleHud_SendWidgetCommand(13, arg0, 0, 10, 0);
+            BattleHud_SendWidgetCommand(13, arg0, 0, 4, 6);
             Audio_PlayCue(8);
             break;
         case 6:
-            func_84147228(arg3, arg0, 0, 4, 1);
-            func_84147228(arg3, arg0, 0, 9, 0);
-            func_84147228(20, arg0, 0, 4, 3);
-            func_84147228(20, arg0, 0, 9, 0);
-            func_84147228(13, arg0, 0, 8, arg1);
-            func_84147228(13, arg0, 0, 1, 0);
-            func_84147228(13, arg0, 0, 3, 0);
-            func_84147228(13, arg0, 0, 5, 3);
+            BattleHud_SendWidgetCommand(arg3, arg0, 0, 4, 1);
+            BattleHud_SendWidgetCommand(arg3, arg0, 0, 9, 0);
+            BattleHud_SendWidgetCommand(20, arg0, 0, 4, 3);
+            BattleHud_SendWidgetCommand(20, arg0, 0, 9, 0);
+            BattleHud_SendWidgetCommand(13, arg0, 0, 8, arg1);
+            BattleHud_SendWidgetCommand(13, arg0, 0, 1, 0);
+            BattleHud_SendWidgetCommand(13, arg0, 0, 3, 0);
+            BattleHud_SendWidgetCommand(13, arg0, 0, 5, 3);
             Audio_PlayCue(8);
             break;
         }
         sSideSelectionStates[arg0].menuPhase = 7;
-        func_84147228(13, arg0, 0, 7, *(u8 *)&arg2);
+        BattleHud_SendWidgetCommand(13, arg0, 0, 7, *(u8 *)&arg2);
     }
 }
 extern void Audio_PlayCue(s32);
@@ -2024,36 +2024,36 @@ void BattleSelection_ShowCoopMonDetail(u8 arg0, u8 arg1, u8 arg2) {
     if (sBattleTeams[arg0]->party[(u32)arg2].species != 0) {
         switch (sSideSelectionStates[arg0].menuPhase) {
         case 5:
-            func_84147228(7, arg0, 0, 11, 0);
-            func_84147228(8, arg0, 0, 11, 0);
-            func_84147228(7, arg0, 0, 4, 4);
-            func_84147228(8, arg0, 0, 4, 4);
-            func_84147228(13, arg0, 0, 8, arg1);
-            func_84147228(13, arg0, 0, 3, 0);
-            func_84147228(13, arg0, 0, 10, 0);
-            func_84147228(13, arg0, 0, 4, 6);
+            BattleHud_SendWidgetCommand(7, arg0, 0, 11, 0);
+            BattleHud_SendWidgetCommand(8, arg0, 0, 11, 0);
+            BattleHud_SendWidgetCommand(7, arg0, 0, 4, 4);
+            BattleHud_SendWidgetCommand(8, arg0, 0, 4, 4);
+            BattleHud_SendWidgetCommand(13, arg0, 0, 8, arg1);
+            BattleHud_SendWidgetCommand(13, arg0, 0, 3, 0);
+            BattleHud_SendWidgetCommand(13, arg0, 0, 10, 0);
+            BattleHud_SendWidgetCommand(13, arg0, 0, 4, 6);
             Audio_PlayCue(8);
             break;
         case 6:
-            func_84147228(11, arg0, 0, 4, 1);
-            func_84147228(11, arg0, 1, 4, 1);
-            func_84147228(11, arg0, 0, 9, 0);
-            func_84147228(11, arg0, 1, 9, 0);
-            func_84147228(20, arg0, 0, 4, 3);
-            func_84147228(20, arg0, 0, 9, 0);
-            func_84147228(13, arg0, 0, 8, arg1);
-            func_84147228(13, arg0, 0, 1, 0);
-            func_84147228(13, arg0, 0, 3, 0);
-            func_84147228(13, arg0, 0, 5, 3);
+            BattleHud_SendWidgetCommand(11, arg0, 0, 4, 1);
+            BattleHud_SendWidgetCommand(11, arg0, 1, 4, 1);
+            BattleHud_SendWidgetCommand(11, arg0, 0, 9, 0);
+            BattleHud_SendWidgetCommand(11, arg0, 1, 9, 0);
+            BattleHud_SendWidgetCommand(20, arg0, 0, 4, 3);
+            BattleHud_SendWidgetCommand(20, arg0, 0, 9, 0);
+            BattleHud_SendWidgetCommand(13, arg0, 0, 8, arg1);
+            BattleHud_SendWidgetCommand(13, arg0, 0, 1, 0);
+            BattleHud_SendWidgetCommand(13, arg0, 0, 3, 0);
+            BattleHud_SendWidgetCommand(13, arg0, 0, 5, 3);
             Audio_PlayCue(8);
             break;
         case 7:
-            func_84147228(13, arg0, 0, 8, arg1);
-            func_84147228(13, arg0, 0, 3, 0);
+            BattleHud_SendWidgetCommand(13, arg0, 0, 8, arg1);
+            BattleHud_SendWidgetCommand(13, arg0, 0, 3, 0);
             break;
         }
         sSideSelectionStates[arg0].menuPhase = 7;
-        func_84147228(13, arg0, 0, 7, arg2);
+        BattleHud_SendWidgetCommand(13, arg0, 0, 7, arg2);
     }
 }
 /* Closes the single-controller roster panel (widget 11/12) or detail card (widget 13) and returns to phase 5. */
@@ -2063,21 +2063,21 @@ void BattleSelection_CloseRosterInspect(arg0, arg1)
 {
     switch (sSideSelectionStates[arg0].menuPhase) {
     case 6:
-        func_84147228(7, arg0, 0, 10, 0);
-        func_84147228(8, arg0, 0, 10, 0);
-        func_84147228(7, arg0, 0, 5, 4);
-        func_84147228(8, arg0, 0, 5, 4);
-        func_84147228(arg1, arg0, 0, 11, 0);
-        func_84147228(arg1, arg0, 0, 5, 4);
-        func_84147228(arg1, arg0, 0, 4, 2);
-        func_84147228(20, arg0, 0, 11, 0);
-        func_84147228(20, arg0, 0, 5, 4);
-        func_84147228(20, arg0, 0, 4, 2);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 10, 0);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 10, 0);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 5, 4);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 5, 4);
+        BattleHud_SendWidgetCommand(arg1, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(arg1, arg0, 0, 5, 4);
+        BattleHud_SendWidgetCommand(arg1, arg0, 0, 4, 2);
+        BattleHud_SendWidgetCommand(20, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(20, arg0, 0, 5, 4);
+        BattleHud_SendWidgetCommand(20, arg0, 0, 4, 2);
         break;
     case 7:
-        func_84147228(7, arg0, 0, 10, 0);
-        func_84147228(8, arg0, 0, 10, 0);
-        func_84147228(13, arg0, 0, 11, 0);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 10, 0);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 10, 0);
+        BattleHud_SendWidgetCommand(13, arg0, 0, 11, 0);
         break;
     }
     sSideSelectionStates[arg0].menuPhase = 5;
@@ -2087,24 +2087,24 @@ void BattleSelection_CloseRosterInspect(arg0, arg1)
 void BattleSelection_CloseDualRosterInspect(u8 arg0) {
     switch (sSideSelectionStates[arg0].menuPhase) {
     case 6:
-        func_84147228(7, arg0, 0, 0xA, 0);
-        func_84147228(8, arg0, 0, 0xA, 0);
-        func_84147228(7, arg0, 0, 5, 4);
-        func_84147228(8, arg0, 0, 5, 4);
-        func_84147228(0xB, arg0, 0, 0xB, 0);
-        func_84147228(0xB, arg0, 0, 5, 4);
-        func_84147228(0xB, arg0, 0, 4, 2);
-        func_84147228(0xB, arg0, 1, 0xB, 0);
-        func_84147228(0xB, arg0, 1, 5, 4);
-        func_84147228(0xB, arg0, 1, 4, 2);
-        func_84147228(0x14, arg0, 0, 0xB, 0);
-        func_84147228(0x14, arg0, 0, 5, 4);
-        func_84147228(0x14, arg0, 0, 4, 2);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 0xA, 0);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 0xA, 0);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 5, 4);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 5, 4);
+        BattleHud_SendWidgetCommand(0xB, arg0, 0, 0xB, 0);
+        BattleHud_SendWidgetCommand(0xB, arg0, 0, 5, 4);
+        BattleHud_SendWidgetCommand(0xB, arg0, 0, 4, 2);
+        BattleHud_SendWidgetCommand(0xB, arg0, 1, 0xB, 0);
+        BattleHud_SendWidgetCommand(0xB, arg0, 1, 5, 4);
+        BattleHud_SendWidgetCommand(0xB, arg0, 1, 4, 2);
+        BattleHud_SendWidgetCommand(0x14, arg0, 0, 0xB, 0);
+        BattleHud_SendWidgetCommand(0x14, arg0, 0, 5, 4);
+        BattleHud_SendWidgetCommand(0x14, arg0, 0, 4, 2);
         break;
     case 7:
-        func_84147228(7, arg0, 0, 0xA, 0);
-        func_84147228(8, arg0, 0, 0xA, 0);
-        func_84147228(0xD, arg0, 0, 0xB, 0);
+        BattleHud_SendWidgetCommand(7, arg0, 0, 0xA, 0);
+        BattleHud_SendWidgetCommand(8, arg0, 0, 0xA, 0);
+        BattleHud_SendWidgetCommand(0xD, arg0, 0, 0xB, 0);
         break;
     }
     sSideSelectionStates[arg0].menuPhase = 5;
@@ -2186,7 +2186,7 @@ void BattleSelection_HandleCoopRosterInput(u8 arg0) {
     u8 offsets[2];
     u8 index;
 
-    index = func_84148470(arg0);
+    index = BattleHud_GetDetailPartnerSlot(arg0);
     records[index] = sSideSelectionStates[arg0].inputs[0];
     records[(1 - index)] = sSideSelectionStates[arg0].inputs[1];
     offsets[index] = 0;
@@ -2248,7 +2248,7 @@ void BattleSelection_HandleQuitDialogInput(u8 arg0) {
     ControllerState *controller;
     u8 current;
     controller = sSideSelectionStates[arg0].inputs[sSideSelectionStates[arg0].activeTrainer];
-    current = func_84148494(14, arg0, 0);
+    current = BattleHud_GetWidgetValue(14, arg0, 0);
     if (controller->buttonsPressed & 0x8000) {
         if (current != 0) {
             Audio_PlayCue(9);
@@ -2263,7 +2263,7 @@ void BattleSelection_HandleQuitDialogInput(u8 arg0) {
     } else if (controller->buttonsPressed & 0x300) {
         Audio_PlayCue(1);
         current = (current + 1) & 0x1;
-        func_84147228(14, arg0, 0, 7, current);
+        BattleHud_SendWidgetCommand(14, arg0, 0, 7, current);
     }
 }
 /* Allows a side in confirmed-waiting state (phase 11) to press L to undo its locked choice. */
@@ -2481,7 +2481,7 @@ void Battle_JudgeTimeUpWinner(void) {
 }
 /* Starts battle-end presentation (phase 6): frees HUD textures, queues end snapshot, and launches the END BATTLE banner. */
 void Battle_StartEndSequence(u8 arg0, u16 arg1) {
-    func_84148410();
+    BattleHud_SwapToEndBannerTextures();
     switch (arg0) {
     case 0:
         BattleSnapshot_BuildCurrentHeader(0, arg1);
@@ -2494,13 +2494,13 @@ void Battle_StartEndSequence(u8 arg0, u16 arg1) {
         break;
     }
     BattleSnapshot_AdvanceWriteSlot();
-    func_84147228(1, 0, 0, 4, 1);
-    func_84147228(1, 1, 0, 4, 1);
+    BattleHud_SendWidgetCommand(1, 0, 0, 4, 1);
+    BattleHud_SendWidgetCommand(1, 1, 0, 4, 1);
     sBattlePhase = 6;
     if ((sBattleContext->replayMode == 1) && (sBattleTurnNumber < 104)) {
         sBattleContext->replayBuffer->unk_6B = sBattleTurnNumber;
     }
-    func_84147228(24, 0, 0, 10, 0);
+    BattleHud_SendWidgetCommand(24, 0, 0, 10, 0);
 }
 extern void GfxImage_FillCurrent(s32 *, s32);
 /* Clears the framebuffer to black and fakes a 45-frame snapshot timer when 3D scene rendering is disabled. */
@@ -2529,8 +2529,8 @@ void Battle_UpdatePhase(void) {
             BattleHud_SlideOutSidePanels(0);
             BattleHud_SlideOutSidePanels(1);
             if (sBattleTimerState[0].flags & 1) {
-                func_84147228(21, 0, 0, 11, 0);
-                func_84147228(21, 0, 0, 4, 4);
+                BattleHud_SendWidgetCommand(21, 0, 0, 11, 0);
+                BattleHud_SendWidgetCommand(21, 0, 0, 4, 4);
             }
             if (sBattleContext->replayMode == 1) {
                 if (sSideSelectionStates[0].rootMenuKind != 12)
@@ -2545,12 +2545,12 @@ void Battle_UpdatePhase(void) {
                 sBattleTimeLimitReached = 1;
             }
             if (sSideSelectionStates[0].rootMenuKind == 5 || sSideSelectionStates[1].rootMenuKind == 5) {
-                func_84147228(23, 0, 0, 7, 2);
+                BattleHud_SendWidgetCommand(23, 0, 0, 7, 2);
             } else {
-                func_84147228(23, 0, 0, 7, 0);
+                BattleHud_SendWidgetCommand(23, 0, 0, 7, 0);
             }
-            func_84147228(23, 0, 0, 10, 0);
-            func_84147228(23, 0, 0, 4, 4);
+            BattleHud_SendWidgetCommand(23, 0, 0, 10, 0);
+            BattleHud_SendWidgetCommand(23, 0, 0, 4, 4);
             Audio_PlayBattleSfx(38, 0, 0);
             sBattlePhase = 3;
         } else {
@@ -2567,15 +2567,15 @@ void Battle_UpdatePhase(void) {
         BattleHud_ShowSelectionMenu(0);
         BattleHud_ShowSelectionMenu(1);
         sIdleCameraUseEntryShot = 1;
-        if (func_841484CC(23, 0, 0, 1) == 0) {
+        if (BattleHud_TestWidgetFlags(23, 0, 0, 1) == 0) {
             if (sSideSelectionStates[0].rootMenuKind == 5 || sSideSelectionStates[1].rootMenuKind == 5) {
-                func_84147228(23, 0, 0, 7, 1);
-                func_84147228(23, 0, 0, 11, 4);
+                BattleHud_SendWidgetCommand(23, 0, 0, 7, 1);
+                BattleHud_SendWidgetCommand(23, 0, 0, 11, 4);
             } else {
-                func_84147228(23, 0, 0, 7, 0);
-                func_84147228(23, 0, 0, 11, 2);
+                BattleHud_SendWidgetCommand(23, 0, 0, 7, 0);
+                BattleHud_SendWidgetCommand(23, 0, 0, 11, 2);
             }
-            func_84147228(23, 0, 0, 4, 4);
+            BattleHud_SendWidgetCommand(23, 0, 0, 4, 4);
         }
         if (sBattleTimeLimitReached != 0) {
             Announcer_UpdateBattleState(0);
@@ -2584,8 +2584,8 @@ void Battle_UpdatePhase(void) {
             Battle_StartEndSequence(sBattleContext->winnerSide, 104);
         } else {
             if (sSideSelectionStates[0].menuPhase == 12 && sSideSelectionStates[1].menuPhase == 12) {
-                func_84147228(US_JP(29, 28), 0, 0, 10, 120);
-                func_84147228(US_JP(29, 28), 0, 0, 4, 4);
+                BattleHud_SendWidgetCommand(US_JP(29, 28), 0, 0, 10, 120);
+                BattleHud_SendWidgetCommand(US_JP(29, 28), 0, 0, 4, 4);
             }
             sBattlePhase = 5;
         }
@@ -2603,22 +2603,22 @@ void Battle_UpdatePhase(void) {
         break;
     case 5:
         if (sSideSelectionStates[0].menuPhase < 11 && sBattleTeams[0]->comActive != 0 && sBattleComControlEnabled[0] != 0)
-            func_84148650(0);
+            BattleCom_DecideSideTurn(0);
         if (sSideSelectionStates[1].menuPhase < 11 && sBattleTeams[1]->comActive != 0 && sBattleComControlEnabled[1] != 0)
-            func_84148650(1);
+            BattleCom_DecideSideTurn(1);
         if (sBattleTimerState[0].flags & 2) {
             sBattleTurnTimerExpired = 0;
             sBattleTimerState[0].turnElapsed = sBattleTimerState[0].elapsed % Display_GetRefreshRate();
             for (i = 0; i != 2; i++) {
                 if (sSideSelectionStates[i].menuPhase < 11) {
-                    func_84147228(22, (u8)i, 0, 10, 0);
-                    func_84147228(22, (u8)i, 0, 4, 4);
+                    BattleHud_SendWidgetCommand(22, (u8)i, 0, 10, 0);
+                    BattleHud_SendWidgetCommand(22, (u8)i, 0, 4, 4);
                 }
             }
         }
         if (sBattleTimerState[0].flags & 1) {
-            func_84147228(21, 0, 0, 10, 0);
-            func_84147228(21, 0, 0, 4, 4);
+            BattleHud_SendWidgetCommand(21, 0, 0, 10, 0);
+            BattleHud_SendWidgetCommand(21, 0, 0, 4, 4);
         }
         Audio_PlayBattleSfx(39, 0, 0);
         sBattlePhase = 1;
@@ -2628,7 +2628,7 @@ void Battle_UpdatePhase(void) {
             sBattleLoopRunning = 0;
         break;
     case 8:
-        func_8410A6A4();
+        BattleScene_UpdateDebugStepFrame();
         break;
     }
 }
@@ -2653,14 +2653,14 @@ s32 Battle_UpdateTimers(void) {
             sBattleTimeLimitReached = 1;
         }
         if ((Display_GetRefreshRate() * 0xA) < sp28) {
-            func_84147228(0x16, 0U, 0, 3, 0);
-            func_84147228(0x16, 1U, 0, 3, 0);
+            BattleHud_SendWidgetCommand(0x16, 0U, 0, 3, 0);
+            BattleHud_SendWidgetCommand(0x16, 1U, 0, 3, 0);
         } else if ((Display_GetRefreshRate() * 3) < sp28) {
-            func_84147228(0x16, 0U, 0, 3, 1);
-            func_84147228(0x16, 1U, 0, 3, 1);
+            BattleHud_SendWidgetCommand(0x16, 0U, 0, 3, 1);
+            BattleHud_SendWidgetCommand(0x16, 1U, 0, 3, 1);
         } else {
-            func_84147228(0x16, 0U, 0, 3, 2);
-            func_84147228(0x16, 1U, 0, 3, 2);
+            BattleHud_SendWidgetCommand(0x16, 0U, 0, 3, 2);
+            BattleHud_SendWidgetCommand(0x16, 1U, 0, 3, 2);
         }
         if (sp28 < 0) {
             sp28 = 0;
@@ -2672,25 +2672,25 @@ s32 Battle_UpdateTimers(void) {
         sp24 = ((s32)(sp2C * 0x64) / Display_GetRefreshRate()) + 0x63;
         sp20 = ((s32)(sp28 * 0x64) / Display_GetRefreshRate()) + 0x63;
         if (*sBattleDemoMode == 0) {
-            if ((func_841484CC(0x15, 0, 0, 1) == 0) && ((sp24 / 100) != (func_84148494(0x15, 0, 0) / 100U))) {
+            if ((BattleHud_TestWidgetFlags(0x15, 0, 0, 1) == 0) && ((sp24 / 100) != (BattleHud_GetWidgetValue(0x15, 0, 0) / 100U))) {
                 Audio_PlayBattleSfx(0x32, 0, 0);
             }
-            if (((func_841484CC(0x16, 0, 0, 1) == 0) || (func_841484CC(0x16, 1, 0, 1) == 0)) &&
-                (func_84148494(0x16, 0, 0) != 0)) {
-                if ((sp20 / 100) != (func_84148494(0x16, 0, 0) / 100U)) {
+            if (((BattleHud_TestWidgetFlags(0x16, 0, 0, 1) == 0) || (BattleHud_TestWidgetFlags(0x16, 1, 0, 1) == 0)) &&
+                (BattleHud_GetWidgetValue(0x16, 0, 0) != 0)) {
+                if ((sp20 / 100) != (BattleHud_GetWidgetValue(0x16, 0, 0) / 100U)) {
                     Audio_PlayBattleSfx(0x33, sp20 / 100, 0);
                 }
             }
         }
         sBattleElapsedSeconds = (s16)((u32)sBattleElapsedFrames / Display_GetRefreshRate());
-        func_84147228(0x15, 0U, 0, 7, sp24);
-        func_84147228(0x16, 0U, 0, 7, sp20);
-        func_84147228(0x16, 1U, 0, 7, sp20);
+        BattleHud_SendWidgetCommand(0x15, 0U, 0, 7, sp24);
+        BattleHud_SendWidgetCommand(0x16, 0U, 0, 7, sp20);
+        BattleHud_SendWidgetCommand(0x16, 1U, 0, 7, sp20);
     }
 }
-/* Returns a pointer to the active BattleSnapshot's battle narration text block (D_84199DE8). */
+/* Returns a pointer to the active BattleSnapshot's battle narration text block (sActiveSnapshotTextBlock). */
 u8 *BattleSnapshot_GetActiveTextBlock(void) { return sActiveSnapshotTextBlock; }
-/* Returns a pointer to the active BattleSnapshot's trainer dialogue string and portrait metadata (D_84199F76). */
+/* Returns a pointer to the active BattleSnapshot's trainer dialogue string and portrait metadata (sActiveSnapshotDialogue). */
 BattleSnapshotDialogue *BattleSnapshot_GetActiveDialogue(void) { return &sActiveSnapshot.dialogue; }
 
 /* Returns the controller port (0..3) assigned to side arg0 and trainer sub-slot arg1 for HUD palette coloring. */
@@ -2717,13 +2717,13 @@ s32 BgStage_AdvanceFrame();   /* extern */
 s32 func_800088DC();   /* extern */
 s32 Announcer_PlayBattleOpening();   /* extern */
 s32 Game_ReadInputs();   /* extern */
-s32 func_8410A608();   /* extern */
-s32 func_8410A884();   /* extern */
-s32 func_8410A9B4();   /* extern */
+s32 BattleScene_UpdateFrame();   /* extern */
+s32 BattleScene_RenderFrame();   /* extern */
+s32 BattleScene_DispatchDebugDraw();   /* extern */
 s32 Battle_UpdateTimers();   /* extern */
-s32 func_84145BA0(u8); /* extern */
-s32 func_8414605C();   /* extern */
-s32 func_841482BC();   /* extern */
+s32 BattleHud_Render(u8); /* extern */
+s32 BattleHud_RenderEndOverlay();   /* extern */
+s32 BattleHud_UpdateAllWidgets();   /* extern */
 
 extern s32 sBattleLoopRunning;
 extern s32 sBattleHudRenderEnabled;
@@ -2734,37 +2734,37 @@ void Battle_MainLoop(void) {
 
     var_s7 = 0;
     if (sBattleContext->replayMode == 2) {
-        func_84147228(0x19, 0U, 0, 5, 3);
+        BattleHud_SendWidgetCommand(0x19, 0U, 0, 5, 3);
     }
     if (*sBattleDemoMode != 0) {
-        func_84147228(0x1A, 0U, 0, 5, 3);
+        BattleHud_SendWidgetCommand(0x1A, 0U, 0, 5, 3);
     } else {
         BattleSnapshot_BuildCurrentHeader(0U, 0x65U);
         func_84136CA8();
     }
-    func_84147228(0x18, 0U, 0, 7, 1);
+    BattleHud_SendWidgetCommand(0x18, 0U, 0, 7, 1);
     BattleThread_Start();
     if (*sBattleDemoMode != 0) {
         sBattlePhase = 1;
     } else {
         sBattleSnapshotQueue.records[sBattleSnapshotQueue.writeIndex - 1].enabled = 0;
     }
-    func_84147228(1, 0U, 0, 0xF, 0);
-    func_84147228(1, 1U, 0, 0xF, 0);
+    BattleHud_SendWidgetCommand(1, 0U, 0, 0xF, 0);
+    BattleHud_SendWidgetCommand(1, 1U, 0, 0xF, 0);
     do {
         Game_ReadInputs();
         Battle_UpdateTimers();
         if ((s32)sBattleInputLockoutFrames > 0) {
             sBattleInputLockoutFrames -= 1;
         }
-        func_841482BC();
+        BattleHud_UpdateAllWidgets();
         Battle_UpdatePhase();
         if (var_s7 == 0) {
             var_s7 = 1;
             Announcer_PlayBattleOpening();
         }
         if ((sBattlePhase != 8) && (sBattleSceneRenderEnabled != 0)) {
-            func_8410A608();
+            BattleScene_UpdateFrame();
         }
         if (sBattlePhase != 8) {
             BattleSnapshot_UpdatePump();
@@ -2774,13 +2774,13 @@ void Battle_MainLoop(void) {
         BattleSnapshot_ClearFrameFlags();
         func_800088DC();
         if (sBattleSceneRenderEnabled != 0) {
-            func_8410A884();
+            BattleScene_RenderFrame();
         } else {
             Battle_RenderBlankFallback();
         }
         switch (sBattlePhase) {
         case 8:
-            func_8410A9B4();
+            BattleScene_DispatchDebugDraw();
             break;
         case 1:
         case 2:
@@ -2789,11 +2789,11 @@ void Battle_MainLoop(void) {
         case 5:
         case 7:
             if (sBattleHudRenderEnabled != 0) {
-                func_84145BA0(*sBattleDemoMode);
+                BattleHud_Render(*sBattleDemoMode);
             }
             break;
         case 6:
-            func_8414605C();
+            BattleHud_RenderEndOverlay();
             break;
         }
         BgStage_AdvanceFrame();
@@ -2932,20 +2932,20 @@ void BattleSelection_InitSideStates(void) {
             state[9] = 0;
         }
         side = i;
-        func_84147228(1, side, 0, 8, state[9]);
-        func_84147228(1, side, 0, 3, 0);
-        func_84147228(0, side, 0, 8, state[9]);
-        func_84147228(0, side, 0, 3, 0);
-        func_84147228(2, side, 0, 8, state[9]);
-        func_84147228(2, side, 0, 3, 0);
-        func_84147228(10, side, 0, 8, state[9]);
-        func_84147228(10, side, 0, 3, 0);
-        func_84147228(14, side, 0, 8, state[9]);
-        func_84147228(14, side, 0, 3, 0);
-        func_84147228(15, side, 0, 8, state[9]);
-        func_84147228(15, side, 0, 3, 0);
-        func_84147228(US_JP(28, 27), side, 0, 8, state[9]);
-        func_84147228(US_JP(28, 27), side, 0, 3, 0);
+        BattleHud_SendWidgetCommand(1, side, 0, 8, state[9]);
+        BattleHud_SendWidgetCommand(1, side, 0, 3, 0);
+        BattleHud_SendWidgetCommand(0, side, 0, 8, state[9]);
+        BattleHud_SendWidgetCommand(0, side, 0, 3, 0);
+        BattleHud_SendWidgetCommand(2, side, 0, 8, state[9]);
+        BattleHud_SendWidgetCommand(2, side, 0, 3, 0);
+        BattleHud_SendWidgetCommand(10, side, 0, 8, state[9]);
+        BattleHud_SendWidgetCommand(10, side, 0, 3, 0);
+        BattleHud_SendWidgetCommand(14, side, 0, 8, state[9]);
+        BattleHud_SendWidgetCommand(14, side, 0, 3, 0);
+        BattleHud_SendWidgetCommand(15, side, 0, 8, state[9]);
+        BattleHud_SendWidgetCommand(15, side, 0, 3, 0);
+        BattleHud_SendWidgetCommand(US_JP(28, 27), side, 0, 8, state[9]);
+        BattleHud_SendWidgetCommand(US_JP(28, 27), side, 0, 3, 0);
     }
 }
 #include "color_adjustment.h"
@@ -3052,7 +3052,7 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
         sBattleComControlEnabled[0] = 1;
         sBattleComControlEnabled[1] = 1;
         sIdleCameraActive = 0;
-        func_84148680();
+        BattleCom_InitBattleState();
         if (sBattleDemoMode[0] != 0) {
             sBattleContext->battleTimerMinutes = 7;
             sBattleContext->turnTimerSeconds = 7;
@@ -3089,9 +3089,9 @@ s32 Audio_FadeOutAllForStage(s32);                                  /* extern */
 s32 func_80047610();                                         /* extern */
 s32 ResourceManager_Init(s32);                                  /* extern */
 s32 func_8004C398();                                         /* extern */
-s32 func_8410AA18(s32, s32, BattleSnapshot *);                           /* extern */
+s32 BattleScene_Init(s32, s32, BattleSnapshot *);                           /* extern */
 void Battle_InitState(s32, u8 *);                                /* extern */
-s32 func_8414831C(u8);                                       /* extern */
+s32 BattleHud_Init(u8);                                       /* extern */
 extern s32 D_1000000;
 extern s32 D_446E30;
 extern s32 D_447D00;
@@ -3106,8 +3106,8 @@ u8 Battle_Entry(s32 arg0, s32 arg1) {
     Asset_LoadToSegment((u32)((s32)&D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     ResourceManager_Init(0x43);
     Battle_InitState(arg0, arg1);
-    func_8410AA18(sp24, arg0, &sActiveSnapshot);
-    func_8414831C(*sBattleDemoMode);
+    BattleScene_Init(sp24, arg0, &sActiveSnapshot);
+    BattleHud_Init(*sBattleDemoMode);
     BattleDialogue_InitAllSides();
     StageContext_Activate(sp24);
     StageFade_StartFromOpaque(0xA);
