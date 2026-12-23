@@ -107,7 +107,7 @@
     - [0x51640, c, 517E0]
     - [0x56E00, c, 56F90]
     - [0x58430, c, 585D0]
-    - [0x61E20, asm, 615D0]
+    - [0x61E20, c, 615D0]
     - [0x64350, c, 638E0]
     - [0x64760, c, 63CF0]
     - [0x64C50, c, 641E0]
@@ -397,7 +397,8 @@
     - [0xA69F0, .rodata, 517E0]
     - [0xA6DF0, rodata]
     - [0xA6E50, .rodata, 585D0]
-    - [0xA7450, rodata]
+    - [0xA7450, .rodata, 615D0]
+    - [0xA7490, rodata]
     - [0xA74A0, .rodata, 63CF0]
     - [0xA7560, .rodata, 641E0]
     - [0xA76B0, .rodata, 654A0]
@@ -725,7 +726,7 @@
     - [0x111250, c, fragments/area_select/fragment17_10FFC0]
     - [0x114BB0, c, fragments/area_select/fragment17_113A60]
     - [0x116610, c, fragments/area_select/fragment17_1154C0]
-    - [0x1173F0, asm, fragments/area_select/fragment17_1162A0]
+    - [0x1173F0, c, fragments/area_select/fragment17_1162A0]
     - [0x119A20, c, fragments/area_select/fragment17_118870]
     - [0x11B9A0, c, fragments/area_select/fragment17_11A7F0]
     - [0x11C3C0, c, fragments/area_select/fragment17_11B210]
@@ -734,7 +735,7 @@
     - [0x11EBF0, .rodata, fragments/area_select/fragment17_10F9E0]
     - [0x11EC30, rodata, fragments/area_select/fragment17_data_11EC30]
     - [0x11EC40, .rodata, fragments/area_select/fragment17_10FFC0]
-    - [0x11EC80, rodata, fragments/area_select/fragment17_data_11EC80]
+    - [0x11EC80, .rodata, fragments/area_select/fragment17_1162A0]
     - [0x11ECD0, .rodata, fragments/area_select/fragment17_118870]
     - [0x11ED20, .rodata, fragments/area_select/fragment17_11A7F0]
     - [0x11ED30, rodata, fragments/area_select/fragment17_data_11ED30]
@@ -1054,7 +1055,7 @@
     subsegments:
     - [0x1BE470, textbin, fragments/trade_machine/fragment34_header]
     - [0x1BE490, c, fragments/trade_machine/fragment34_1BD630]
-    - [0x1BF140, asm, fragments/trade_machine/fragment34_1BE300]
+    - [0x1BF140, c, fragments/trade_machine/fragment34_1BE300]
     - [0x1C2980, c, fragments/trade_machine/fragment34_1C1BC0]
     - [0x1C4D60, c, fragments/trade_machine/fragment34_1C3FA0]
     - [0x1C6860, c, fragments/trade_machine/fragment34_1C5AA0]
@@ -1064,7 +1065,7 @@
     - [0x1CB740, .data, fragments/trade_machine/fragment34_1C5AA0]
     - [0x1CB750, data, fragments/trade_machine/fragment34_data_1CB750]
     - [0x1CB780, .rodata, fragments/trade_machine/fragment34_1BD630]
-    - [0x1CB820, rodata, fragments/trade_machine/fragment34_data_1CB820]
+    - [0x1CB820, .rodata, fragments/trade_machine/fragment34_1BE300]
     - [0x1CB850, .rodata, fragments/trade_machine/fragment34_1C1BC0]
     - [0x1CB8E0, .rodata, fragments/trade_machine/fragment34_1C3FA0]
     - [0x1CB900, .rodata, fragments/trade_machine/fragment34_1C5AA0]
@@ -1139,9 +1140,11 @@
     vram: 0x88B00000 # unk vram
     subsegments:
     - [0x1DCD60, textbin, fragments/mystery_gift/fragment40_header]
-    - [0x1DCD80, asm, fragments/mystery_gift/fragment40_1DC1F0]
+    - [0x1DCD80, c, fragments/mystery_gift/fragment40_1DC1F0]
     - [0x1E10B0, c, fragments/mystery_gift/fragment40_1E0550]
     - [0x1E2540, data, fragments/mystery_gift/fragment40_data_1E2540]
+    - [0x1E2AA0, .rodata, fragments/mystery_gift/fragment40_1DC1F0]
+    - [0x1E2BC0, rodata, fragments/mystery_gift/fragment40_data_1E2BC0]
 
   - name: fragment41
     type: code
@@ -1195,7 +1198,8 @@
     - [0x1F88F0, c, fragments/earls_pokemon_academy/fragment44_1F7DD0]
     - [0x1F90D0, c, fragments/earls_pokemon_academy/fragment44_1F85B0]
     - [0x1FA840, c, fragments/earls_pokemon_academy/fragment44_1F9DB0]
-    - [0x1FDB40, asm, fragments/earls_pokemon_academy/fragment44_1FD260]
+    - [0x1FDB40, c, fragments/earls_pokemon_academy/fragment44_1FD260]
+    - [0x200F10, c, fragments/earls_pokemon_academy/fragment44_200630]
     - [0x202640, c, fragments/earls_pokemon_academy/fragment44_201DA0]
     - [0x203820, c, fragments/earls_pokemon_academy/fragment44_2030B0]
     - [0x2050C0, c, fragments/earls_pokemon_academy/fragment44_204950]
@@ -1224,6 +1228,8 @@
     - [0x2179D0, .rodata, fragments/earls_pokemon_academy/fragment44_1F6BF0]
     - [0x217A10, .rodata, fragments/earls_pokemon_academy/fragment44_1F85B0]
     - [0x217B10, rodata, fragments/earls_pokemon_academy/fragment44_data_217B10]
+    - [0x217DB0, .rodata, fragments/earls_pokemon_academy/fragment44_1FD260]
+    - [0x217F90, rodata, fragments/earls_pokemon_academy/fragment44_data_217F90]
     - [0x218090, .rodata, fragments/earls_pokemon_academy/fragment44_2030B0]
     - [0x218140, rodata, fragments/earls_pokemon_academy/fragment44_data_218140]
     - [0x218200, .rodata, fragments/earls_pokemon_academy/fragment44_205C30]
@@ -1242,13 +1248,14 @@
     vram: 0x8AB00000 # unk vram
     subsegments:
     - [0x225660, textbin, fragments/pokemon_quiz/fragment45_header]
-    - [0x225680, asm, fragments/pokemon_quiz/fragment45_2251A0]
+    - [0x225680, c, fragments/pokemon_quiz/fragment45_2251A0]
     - [0x22B000, c, fragments/pokemon_quiz/fragment45_22AB80]
     - [0x22D650, c, fragments/pokemon_quiz/fragment45_22D220]
     - [0x22FE80, c, fragments/pokemon_quiz/fragment45_22FAD0]
     - [0x2327B0, c, fragments/pokemon_quiz/fragment45_2324B0]
     - [0x234B50, c, fragments/pokemon_quiz/fragment45_2348E0]
     - [0x2363D0, data, fragments/pokemon_quiz/fragment45_data_2363D0]
+    - [0x236960, .rodata, fragments/pokemon_quiz/fragment45_2251A0]
     - [0x236B10, .rodata, fragments/pokemon_quiz/fragment45_22AB80]
     - [0x236D00, .rodata, fragments/pokemon_quiz/fragment45_22D220]
     - [0x236D80, .rodata, fragments/pokemon_quiz/fragment45_22FAD0]
@@ -1661,8 +1668,11 @@
     vram: 0x8F100000 # unk vram
     subsegments:
     - [0x357C00, textbin, fragments/debug_model_viewer/fragment69_header]
-    - [0x357C20, asm, fragments/debug_model_viewer/fragment69_code]
-    - [0x35B210, data, fragments/debug_model_viewer/fragment69_data_35B210]
+    - [0x357C20, c, fragments/debug_model_viewer/fragment69_code]
+    - [0x35B210, .data, fragments/debug_model_viewer/fragment69_code]
+    - [0x35B370, data, fragments/debug_model_viewer/fragment69_data_35B370]
+    - [0x35B500, .rodata, fragments/debug_model_viewer/fragment69_code]
+    - [0x35B7A0, rodata, fragments/debug_model_viewer/fragment69_data_35B7A0]
 
   - name: fragment70
     type: code
@@ -1797,6 +1807,7 @@
     - [0x3ACE50, asm, fragments/battle_engine/fragment79_3ADCA0]
     - [0x3B6D50, c, fragments/battle_engine/fragment79_3B7DB0]
     - [0x3B6E40, asm, fragments/battle_engine/fragment79_3B7EA0]
+    - [0x3B8B20, asm, fragments/battle_engine/fragment79_3B9B80]
     - [0x3BB230, asm, fragments/battle_engine/fragment79_3BC290]
     - [0x3BD650, asm, fragments/battle_engine/fragment79_3BE6B0]
     - [0x3BDA90, c, fragments/battle_engine/fragment79_3BEAF0]

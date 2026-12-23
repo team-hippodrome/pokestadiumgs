@@ -52,6 +52,11 @@ SECTIONS
         build/src/fragments/area_select/fragment17_1154C0.o(.bss)
     }
 
+    .fragment17_1162A0_bss 0x8220EB10 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/area_select/fragment17_1162A0.o(.bss)
+    }
+
     .fragment17_118870_bss 0x82210580 (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/area_select/fragment17_118870.o(.bss)
@@ -187,6 +192,16 @@ SECTIONS
         build/src/fragments/earls_pokemon_academy/fragment44_212740.o(.bss)
     }
 
+    .fragment45_2251A0_data 0x8AB12968 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/pokemon_quiz/fragment45_2251A0.o(.data)
+    }
+
+    .fragment45_2251A0_bss 0x8AB161F0 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/pokemon_quiz/fragment45_2251A0.o(.bss)
+    }
+
     .fragment45_22AB80_bss 0x8AB16676 (NOLOAD) : SUBALIGN(2)
     {
         build/src/fragments/pokemon_quiz/fragment45_22AB80.o(.bss)
@@ -245,6 +260,11 @@ SECTIONS
     .fragment67_34B0F0_bss 0x8291B588 (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/demo_scenes/fragment67_34B0F0.o(.bss)
+    }
+
+    .fragment69_code_bss 0x8F1DE968 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/debug_model_viewer/fragment69_code.o(.bss)
     }
 
     .fragment72_code_bss 0x8F4020C0 (NOLOAD) : SUBALIGN(4)

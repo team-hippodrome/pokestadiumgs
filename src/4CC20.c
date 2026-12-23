@@ -1035,8 +1035,8 @@ s32 func_8004DE84(s32 arg0, s32 arg1) {
 
 /* Returns entry 0 of the layout table of model library file `arg0` (func_8004DE84 calls the loaded file to get its descriptor). Before the model is built this entry is the geo layout that ModelLibrary_BuildModel passes to process_geo_layout; ModelLibrary_BuildModel then stores the built node in the same slot when the index is below the descriptor's count byte.
  * Declared void here; the value stays in v0. Called by func_80071984 (//@src/72540.c) and the Scyther mini-game. */
-void ModelLibrary_GetFirstLayout(s32 arg0) {
-    func_8004DE84(arg0, 0);
+s32 ModelLibrary_GetFirstLayout(s32 arg0) {
+    return func_8004DE84(arg0, 0);
 }
 
 extern u8* ModelLibrary_BuildModel(s32, s32, s32);

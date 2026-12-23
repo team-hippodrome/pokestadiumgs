@@ -1321,7 +1321,7 @@ extern void *Text_GetString(s32, s32);
 extern s32 func_8004C54C(s32, s32);
 extern void *Text_FormatString(void *, s32, s32, s32);
 static F45Row sRows[4] = { 0 };
-static u8 sRowsTail[0x14670 - 0x12F00] = { 0 };
+static u8 sRowsTail[US_JP(0x14670 - 0x12F00, 0x14318 - 0x12BB8)] = { 0 };
 void func_8AB03394(void) {
     u16 *s0;
     u16 v;
@@ -1367,6 +1367,7 @@ void func_8AB03394(void) {
     *(s32 *)D_8AB14218 = 0;
     D_8AB14678 = 0;
     while (1) {
+        do {} while (0); // FAKE: block boundary; only the JP registers need it (diff score 9 without it).
         v = *s0++;
         if (v == 0xFFFFU) {
             break;
