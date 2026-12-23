@@ -1402,8 +1402,12 @@
     vram: 0x86500000 # unk vram
     subsegments:
     - [0x2895F0, textbin, fragments/scyther_game/fragment53_header]
-    - [0x289610, asm, fragments/scyther_game/fragment53_code]
+    - [0x289610, c, fragments/scyther_game/fragment53_code]
     - [0x293BE0, data, fragments/scyther_game/fragment53_data_293BE0]
+    - [0x296730, .data, fragments/scyther_game/fragment53_code]
+    - [0x296A30, data, fragments/scyther_game/fragment53_data_296A30]
+    - [0x296C80, .rodata, fragments/scyther_game/fragment53_code]
+    - [0x296FA0, rodata, fragments/scyther_game/fragment53_data_296FA0]
 
   - name: fragment54
     type: code

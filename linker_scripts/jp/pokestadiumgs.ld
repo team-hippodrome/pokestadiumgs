@@ -4080,21 +4080,24 @@ SECTIONS
         FILL(0x00000000);
         fragment53_TEXT_START = .;
         build/asm/jp/data/fragments/scyther_game/fragment53_header.o(.text);
-        build/asm/jp/fragments/scyther_game/fragment53_code.o(.text);
+        build/src/fragments/scyther_game/fragment53_code.o(.text);
         fragment53_TEXT_END = .;
         fragment53_TEXT_SIZE = ABSOLUTE(fragment53_TEXT_END - fragment53_TEXT_START);
         fragment53_DATA_START = .;
         fragments_scyther_game_fragment53_header = .;
         build/asm/jp/data/fragments/scyther_game/fragment53_header.o(.data);
-        fragments_scyther_game_fragment53_code = .;
-        build/asm/jp/fragments/scyther_game/fragment53_code.o(.data);
         fragments_scyther_game_fragment53_data_293BE0_data = .;
         build/asm/jp/data/fragments/scyther_game/fragment53_data_293BE0.data.o(.data);
+        fragments_scyther_game_fragment53_code = .;
+        build/src/fragments/scyther_game/fragment53_code.o(.data);
+        fragments_scyther_game_fragment53_data_296A30_data = .;
+        build/asm/jp/data/fragments/scyther_game/fragment53_data_296A30.data.o(.data);
         fragment53_DATA_END = .;
         fragment53_DATA_SIZE = ABSOLUTE(fragment53_DATA_END - fragment53_DATA_START);
         fragment53_RODATA_START = .;
         build/asm/jp/data/fragments/scyther_game/fragment53_header.o(.rodata);
-        build/asm/jp/fragments/scyther_game/fragment53_code.o(.rodata);
+        build/src/fragments/scyther_game/fragment53_code.o(.rodata);
+        build/asm/jp/data/fragments/scyther_game/fragment53_data_296FA0.rodata.o(.rodata);
         fragment53_RODATA_END = .;
         fragment53_RODATA_SIZE = ABSOLUTE(fragment53_RODATA_END - fragment53_RODATA_START);
     }
@@ -4104,7 +4107,7 @@ SECTIONS
         FILL(0x00000000);
         fragment53_BSS_START = .;
         build/asm/jp/data/fragments/scyther_game/fragment53_header.o(.bss);
-        build/asm/jp/fragments/scyther_game/fragment53_code.o(.bss);
+        build/src/fragments/scyther_game/fragment53_code.o(.bss);
         fragment53_BSS_END = .;
         fragment53_BSS_SIZE = ABSOLUTE(fragment53_BSS_END - fragment53_BSS_START);
     }

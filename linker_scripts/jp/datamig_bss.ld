@@ -207,6 +207,11 @@ SECTIONS
         build/src/fragments/pokemon_quiz/fragment45_22AB80.o(.bss)
     }
 
+    .fragment53_code_bss 0x8650D440 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/scyther_game/fragment53_code.o(.bss)
+    }
+
     .fragment54_code_bss 0x86607410 (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/pichu_game/fragment54_code.o(.bss)

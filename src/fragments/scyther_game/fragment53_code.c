@@ -602,8 +602,9 @@ void func_865020D8(void) {
 // lui between the +0x34/+0x30 stores, which only a section-relative static
 // gives; datamig_bss.ld pins this object's .bss at 0x86510010.
 #ifdef VERSION_JP
-// Global here: it must be defined in this file to share a lui, but a static
-// would be allocated before func_8650515C's D_8650D9D0 in .bss.
+// Global here: it must be defined in this file to share a lui, but in the ROM
+// it comes after func_8650515C's static D_8650D9D0. undefined_syms.ld gives its
+// address, and datamig_bss.ld places .bss so that D_8650D9D0 lands on its own.
 S1_unk_D_86002F58_004_000 D_86510010[4];
 #else
 static S1_unk_D_86002F58_004_000 D_86510010[4];

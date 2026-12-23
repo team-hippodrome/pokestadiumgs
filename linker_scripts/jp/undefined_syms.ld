@@ -25,6 +25,7 @@ D_50F7E0 = 0x5240A0;
 
 /* Addresses inside a larger object, second names for a labelled
  * address, and data words that only look like code pointers. */
+D_86510010 = 0x86510020;
 D_8008FAA0 = 0x80091380;
 D_80097354 = 0x80098C34;
 D_800CC5B0 = 0x800CDD10;
