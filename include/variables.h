@@ -2513,7 +2513,7 @@ extern u32 sBattleElapsedFrames;
 extern s16 sBattleElapsedSeconds;
 extern u8 sBattleTimerFlags;
 extern u8 sBattleDemoMode[];
-extern u8 sBattleCompletedTurns;
+extern u8 sBattleCompletedSelections; // Selection phases handed to the battle thread: turn choices plus faint and Baton Pass replacements
 extern u8 sBattleReplayAborted;
 extern u8 sBattleInputLockoutFrames;
 extern void* sBattleHudFontHandle;

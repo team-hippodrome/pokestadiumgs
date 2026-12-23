@@ -1305,7 +1305,7 @@ void BattleThread_RequestTurnChoices(u8 arg0, u8 arg1, u8 arg2) {
         BattleHud_SlideOutBattleHpBox((u8)i);
         i++;
     } while (i != 2);
-    if ((sBattleDemoMode[0] == 0 || sBattleCompletedTurns != 0) && arg2 == 0) {
+    if ((sBattleDemoMode[0] == 0 || sBattleCompletedSelections != 0) && arg2 == 0) {
         if (sSideSelectionStates[0].rootMenuKind == 5 || sSideSelectionStates[1].rootMenuKind == 5)
             BattleHud_SendWidgetCommand(0x17, 0, 0, 7, 2);
         else
@@ -2393,12 +2393,12 @@ void BattleSelection_UpdateReplayDriver(u8 arg0) {
 }
 
 extern s32 sBattleTurnTimerExpired;
-/* Drives scripted 2-turn attract-mode demo battles and triggers fade-out after turn 2. */
+/* Drives scripted attract-mode demo battles and triggers fade-out after 2 selection phases (a faint replacement counts as one). */
 void BattleSelection_UpdateDemoDriver(u8 arg0) {
-    s32 index = sBattleCompletedTurns & 0xFF;
+    s32 index = sBattleCompletedSelections & 0xFF;
 
     if (sBattleTurnTimerExpired != 0) {
-        if (sBattleCompletedTurns < 2) {
+        if (sBattleCompletedSelections < 2) {
             if (sSideSelectionStates[arg0].menuPhase < 11) {
                 if (sBattleActivePartyMons[arg0]->hp > 0) {
                     if (sBattleActiveMons[arg0]->subStatus5 & SUBSTATUS5_TRANSFORMED) {
@@ -2593,7 +2593,7 @@ void Battle_UpdatePhase(void) {
     case 3:
         if (sSideSelectionStates[0].uiReady == 0 || sSideSelectionStates[1].uiReady == 0)
             break;
-        sBattleCompletedTurns++;
+        sBattleCompletedSelections++;
         Announcer_UpdateBattleState(0);
         sBattleSnapshotQueue.active.duration = 0;
         sBattleSnapshotQueue.active.enabled = 0;
@@ -2995,7 +2995,7 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
     sBattleContext = (void *)arg1;
     if (sBattleContext != NULL) {
         sBattleDemoMode[0] = sBattleContext->demoMode;
-        sBattleCompletedTurns = 0;
+        sBattleCompletedSelections = 0;
         if (sBattleContext->teams[0].trainerType == 0) {
             if (sBattleDemoMode[0] != 0) {
                 Teams_GenerateLevel100_fragment86(sBattleContext, arg0);

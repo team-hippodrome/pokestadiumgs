@@ -2323,7 +2323,7 @@ sBattleTimerFlags = D_8419A01A;
 sBattleTrainerDialogue = D_8419A020;
 sSide0DialogueArmedMask = D_8419A024;
 sBattleDemoMode = D_8419A0A0;
-sBattleCompletedTurns = D_8419A0A1;
+sBattleCompletedSelections = D_8419A0A1;
 sBattleReplayAborted = D_8419A0A2;
 sBattleInputLockoutFrames = D_8419A0A3;
 
