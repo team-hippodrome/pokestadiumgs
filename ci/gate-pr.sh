@@ -10,10 +10,17 @@ set -euo pipefail
 
 usage() {
     echo "usage: $(basename "$0") <checkout-dir> [coverage-output-dir]" >&2
+    echo "       VERSION=us|jp|eu selects the ROM (default us); the image must be built for it" >&2
     exit 2
 }
 
 [ "$#" -ge 1 ] && [ "$#" -le 2 ] || usage
+
+version="${VERSION:-us}"
+case "$version" in
+    us|jp|eu) ;;
+    *) usage ;;
+esac
 
 checkout_dir="$1"
 coverage_output_dir="${2:-}"
@@ -42,6 +49,7 @@ docker_args=(
     --cap-drop=ALL
     --security-opt=no-new-privileges
     --pids-limit=2048
+    -e VERSION="$version"
     -v "$checkout_dir:/src:ro"
 )
 if [ -n "$coverage_output_dir" ]; then
@@ -55,6 +63,19 @@ docker "${docker_args[@]}" \
     "$image" \
     -c '
 set -euo pipefail
+
+# Fails fast when the image was baked for another version.
+if [ ! -f "/work/baseroms/$VERSION/baserom.z64" ]; then
+    echo "gate-pr.sh: this image has no $VERSION baserom" >&2
+    exit 3
+fi
+
+# Some C files include data from asm/us in every version, so a JP or EU build
+# also needs the US extraction.
+extract_versions=us
+if [ "$VERSION" != us ]; then
+    extract_versions="us $VERSION"
+fi
 
 # Overlay all tracked inputs that can affect the public root build. Never
 # overlay baseroms: the baseline image owns the known retail reference.
@@ -135,7 +156,7 @@ if [ -d /src/hand_asm ]; then
 fi
 if sync_tree /src/include /work/include; then headers_changed=1; fi
 if sync_tree /src/tools /work/tools --exclude=__pycache__ --exclude=vtxdis; then tools_changed=1; fi
-# yamls/us/header.yaml symbol_addrs_path lists these files as direct splat
+# yamls/*/header.yaml symbol_addrs_path lists these files as direct splat
 # extraction inputs (address->name resolution baked into asm/ at extract
 # time), same as the yamls themselves -- but they live under linker_scripts/,
 # so a lone rename/add/remove here must also trigger make extract below, not
@@ -145,12 +166,14 @@ if sync_tree /src/tools /work/tools --exclude=__pycache__ --exclude=vtxdis; then
 # the sibling pokestadium repo, which hit this for real via a plain
 # symbol_addrs_code.txt rename (PR #106/#109 there).
 symbol_addrs_changed=0
-for f in /src/linker_scripts/us/symbol_addrs*.txt; do
-    [ -e "$f" ] || continue
-    rel="${f#/src/}"
-    if ! cmp -s "$f" "/work/$rel" 2>/dev/null; then
-        symbol_addrs_changed=1
-    fi
+for v in $extract_versions; do
+    for f in /src/linker_scripts/"$v"/symbol_addrs*.txt; do
+        [ -e "$f" ] || continue
+        rel="${f#/src/}"
+        if ! cmp -s "$f" "/work/$rel" 2>/dev/null; then
+            symbol_addrs_changed=1
+        fi
+    done
 done
 if sync_tree /src/linker_scripts /work/linker_scripts --exclude=auto; then linker_changed=1; fi
 if sync_tree /src/lib /work/lib --exclude=build --exclude=extracted; then library_changed=1; fi
@@ -179,8 +202,10 @@ fi
 if sync_tree /src/yamls /work/yamls || [ "${symbol_addrs_changed}" -eq 1 ]; then
     split_changed=1
     echo "gate-pr.sh: split inputs changed; re-running extraction" >&2
-    make extract
-    # extract regenerates linker_scripts/us/*.ld from whatever /work/asm the
+    for v in $extract_versions; do
+        make extract VERSION="$v"
+    done
+    # extract regenerates linker_scripts/<version>/*.ld from whatever /work/asm the
     # baked image already had, which can predate this split and disagree
     # with the linker script already synced from /src above and already
     # verified with a real build. Re-sync on top so that already-verified
@@ -201,23 +226,24 @@ fi
 # GLOBAL_ASM owners, and can leave a failed-link map with shifted addresses.
 if [ "${split_changed}" -eq 1 ]; then
     saved_map="$(mktemp /tmp/pokestadiumgs-linked-map.XXXXXX)"
-    if [ -f /work/build/pokestadiumgs-us.map ]; then
-        cp /work/build/pokestadiumgs-us.map "$saved_map"
+    if [ -f "/work/build/pokestadiumgs-$VERSION.map" ]; then
+        cp "/work/build/pokestadiumgs-$VERSION.map" "$saved_map"
     fi
     rm -rf /work/build
     if [ -s "$saved_map" ]; then
         mkdir -p /work/build
-        cp "$saved_map" /work/build/pokestadiumgs-us.map
+        cp "$saved_map" "/work/build/pokestadiumgs-$VERSION.map"
     fi
     rm -f "$saved_map"
 elif [ "${linker_changed}" -eq 1 ]; then
-    rm -f /work/build/pokestadiumgs-us.elf \
-        /work/build/pokestadiumgs-us.z64
+    rm -f "/work/build/pokestadiumgs-$VERSION.elf" \
+        "/work/build/pokestadiumgs-$VERSION.z64"
 fi
 
 # Produce the proposed coverage snapshot even when the ROM build later
 # fails, so reviewers can inspect the exact PR delta in the artifact.
-if [ -d /out ]; then
+# Coverage is measured on the US build only.
+if [ -d /out ] && [ "$VERSION" = us ]; then
     python3 /src/ci/update_coverage.py \
         --repo-root /src \
         --asm-root /work/asm/us/nonmatchings \
@@ -259,12 +285,12 @@ if [ "${split_changed}" -eq 1 ] || [ "${headers_changed}" -eq 1 ] || [ "${tools_
 fi
 if [ "${full_build}" -eq 1 ]; then
     echo "gate-pr.sh: forcing a full rebuild because split, header, tool, linker-script, or Makefile inputs changed"
-    make -B COMPARE=0 -j"${build_jobs}" rom
+    make -B VERSION="$VERSION" COMPARE=0 -j"${build_jobs}" rom
 else
     echo "gate-pr.sh: reusing cached objects and rebuilding changed source inputs"
-    make COMPARE=0 -j"${build_jobs}" rom
+    make VERSION="$VERSION" COMPARE=0 -j"${build_jobs}" rom
 fi
-md5sum -c baseroms/us/checksum.md5
+md5sum -c "baseroms/$VERSION/checksum.md5"
 ' >"$log_file" 2>&1
 status=$?
 set -e
@@ -299,9 +325,9 @@ fi
 # md5sum's result. The md5sum exit status above is authoritative; this check
 # is only a readable-log sanity check and therefore must not require the line
 # to start at column zero.
-if ! grep -q 'build/pokestadiumgs-us\.z64: OK' "$log_file"; then
+if ! grep -q "build/pokestadiumgs-$version\.z64: OK" "$log_file"; then
     echo "gate-pr.sh: FAIL -- expected checksum acceptance line was absent" >&2
     exit 1
 fi
 
-echo "gate-pr.sh: PASS -- build/pokestadiumgs-us.z64: OK" >&2
+echo "gate-pr.sh: PASS -- build/pokestadiumgs-$version.z64: OK" >&2

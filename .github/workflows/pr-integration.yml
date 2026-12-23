@@ -64,12 +64,13 @@ jobs:
               core.info('The failed run is stale, external, or untrusted; no PR comment will be written.');
             }
 
-      - name: Download the failed gate artifact as data
+      - name: Download the failed gate artifacts as data
         if: steps.metadata.outputs.eligible == 'true'
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
-          name: public-pr-rom-gate-${{ github.event.workflow_run.pull_requests[0].number }}
+          # One artifact per ROM version, each in a directory of its own.
+          pattern: public-pr-rom-gate-${{ github.event.workflow_run.pull_requests[0].number }}*
           path: ${{ runner.temp }}/pokestadiumgs-failure-artifact
           github-token: ${{ github.token }}
           repository: ${{ github.repository }}
@@ -107,7 +108,7 @@ jobs:
           PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
           EXPECTED_HEAD_SHA: ${{ github.event.workflow_run.pull_requests[0].head.sha }}
           RUN_URL: ${{ github.event.workflow_run.html_url }}
-          GATE_LOG: ${{ runner.temp }}/pokestadiumgs-failure-artifact/gate.log
+          GATE_ARTIFACTS: ${{ runner.temp }}/pokestadiumgs-failure-artifact
         with:
           github-token: ${{ steps.app-token.outputs.token }}
           script: |
@@ -131,9 +132,21 @@ jobs:
               .replace(/\/Users\/[^\s:]+/g, '<runner-path>')
               .replace(/\/home\/runner\/[^\s:]+/g, '<runner-path>')
               .trim();
-            const lines = fs.existsSync(process.env.GATE_LOG)
-              ? fs.readFileSync(process.env.GATE_LOG, 'utf8').split(/\r?\n/).map(scrub)
-              : [];
+            // US has no artifact suffix; JP and EU have -jp and -eu.
+            const failed = [['US', ''], ['JP', '-jp'], ['EU', '-eu']]
+              .map(([version, suffix]) => ({
+                version,
+                path: `${process.env.GATE_ARTIFACTS}/public-pr-rom-gate-${number}${suffix}/gate.log`,
+              }))
+              .filter(({ path }) => fs.existsSync(path))
+              .map(({ version, path }) => ({
+                version,
+                lines: fs.readFileSync(path, 'utf8').split(/\r?\n/).map(scrub),
+              }))
+              .filter(({ version, lines }) =>
+                !lines.some((line) => line.endsWith(`build/pokestadiumgs-${version.toLowerCase()}.z64: OK`)));
+            // The diagnostic below is the first failing version's.
+            const lines = failed.length > 0 ? failed[0].lines : [];
             const errorIndex = lines.findIndex((line) => /(?:fatal )?error:/.test(line));
             const linkerIndex = lines.findIndex((line) => /undefined reference to/.test(line));
             const checksumIndex = lines.findIndex((line) => /\.z64: FAILED|md5sum:.*FAILED/.test(line));
@@ -167,6 +180,9 @@ jobs:
               '',
               details,
               '',
+              ...(failed.length > 0
+                ? [`ROM versions that failed: ${failed.map(({ version }) => version).join(', ')} (the diagnostic is from ${failed[0].version})`, '']
+                : []),
               `Validated head: \`${expectedHead.slice(0, 12)}\``,
               `Full log and coverage artifact: ${process.env.RUN_URL}`,
               '',
