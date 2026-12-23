@@ -1,10 +1,21 @@
 #include "global.h"
 #include "36300.h"
 #include "3EA20.h"
+#ifdef VERSION_JP
+// fragment53_28E360.c (included at the end) declares these with its own types.
+extern void ModelRenderer_AttachDisplayObject(void *);
+extern void ModelRenderer_AttachDisplayObjectTo(void *, void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void ModelRenderer_InitDisplayRoots(void);
+extern void Model_InitDisplayObject(void *, s32, s32, s32);
+#else
 #include "3FBE0.h"
+#endif
+#include "fragment53.h"
 #include "27590.h"
 #include "4CC20.h"
 #include "8470.h"
+#include "fragments/minigame_shared_graphics/fragment2.h"
 #include "3D630.h"
 #include "fragment53.h"
 #include "geo.h"
@@ -19,7 +30,7 @@ extern struct Fragment53Model D_8650E120[];
 
 extern void *Gfx_AllocDisplayList(s32 arg0);
 extern void func_8003CD84(void);
-extern s32 D_8650C5E0;
+extern Ctrl5E0 D_8650C5E0;
 
 
 void func_86500020(s32 arg0, void *arg1)
@@ -278,7 +289,7 @@ s32 func_8650123C(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-extern s32 D_8650C5E0;
+extern Ctrl5E0 D_8650C5E0;
 // Words of the per-player actor records, addressed through D_86511698 so that
 // IDO knows the stores do not alias the score globals.
 #define ACT_F18(i) (*(s32 *)((u8 *)&D_86511698[i] + 0x18))
@@ -428,7 +439,7 @@ s32 func_86501280(void) {
             }
             break;
         }
-        if (D_8650C5E0 >= 4) {
+        if (D_8650C5E0.f00 >= 4) {
             if (ACT_F18(i) + func_8650123C(ACT_F1C(i), i) <= 0) {
                 if (ACT_F1C(i) < D_8650D9D4) {
                     ACT_F1C(i) = D_8650D9D4 + D_8650C4DC - (Math_NextLcg() & 3) - 1;
@@ -529,7 +540,7 @@ extern S1_unk_D_86002F58_004_000 D_8650F200[];
 
 // F53Model: view of the 0x168-byte model records (D_8650DB80; D_8650F200 is record 16).
 extern F53Course D_8650C50C[];
-extern s32 D_8650C5E0;
+extern Ctrl5E0 D_8650C5E0;
 extern s32 D_8650D9D4;
 extern void Fragment53_CountTrajectorySamplesInRange(void);
 extern void Fragment53_UpdateTrajectoryPosition(void);
@@ -549,8 +560,8 @@ void func_865020D8(void) {
         D_8650C4B4 = D_8650C498 - D_8650C4CC - 10;
         break;
     case 1:
-        c = &D_8650C50C[D_8650C5E0];
-        POS[0].unk34 = D_8650C50C[D_8650C5E0].scale;
+        c = &D_8650C50C[D_8650C5E0.f00];
+        POS[0].unk34 = D_8650C50C[D_8650C5E0.f00].scale;
         D_8650C4C4 = c->speed;
         D_8650C4AC = c->top;
         (*dist) = c->height;
@@ -590,7 +601,13 @@ void func_865020D8(void) {
 // Four loader-cleared 0x168-byte models (scale at +0x30). Retail shares one
 // lui between the +0x34/+0x30 stores, which only a section-relative static
 // gives; datamig_bss.ld pins this object's .bss at 0x86510010.
+#ifdef VERSION_JP
+// Global here: it must be defined in this file to share a lui, but a static
+// would be allocated before func_8650515C's D_8650D9D0 in .bss.
+S1_unk_D_86002F58_004_000 D_86510010[4];
+#else
 static S1_unk_D_86002F58_004_000 D_86510010[4];
+#endif
 extern f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 void func_86502524(void) {
@@ -632,7 +649,7 @@ extern f32 D_8650D0A0;
 extern f32 D_8650D09C;
 extern f32 D_8650D094;
 extern f32 D_8650D098;
-extern s32 D_8650C5E0;
+extern Ctrl5E0 D_8650C5E0;
 extern s32 D_8650D9D8;
 extern u8 D_8650D9F8[];
 extern S1_unk_D_86002F58_004_000 D_8650F200[];
@@ -706,7 +723,7 @@ void Fragment53_InitRoundState(void) {
 }
 
 extern s32 D_8650C49C[];
-extern s32 D_8650C5E0;
+extern Ctrl5E0 D_8650C5E0;
 extern void func_87F034CC(void *);
 void Fragment53_InitActorStateAndOrder(void) {
     s32 i;
@@ -753,10 +770,9 @@ void Fragment53_InitActorStateAndOrder(void) {
     Fragment53_InitRoundState();
 }
 
-extern s32 D_8650C5E0;
+extern Ctrl5E0 D_8650C5E0;
 extern void func_87F0C930(void *);
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
-extern void func_81900164(s32, s32, f32, f32, s32);
 
 
 void func_86502B88(void)
@@ -807,7 +823,7 @@ void func_86502B88(void)
   {
     if (D_86511698[i].score == 100)
     {
-      func_81900164(*((s32 *) D_865118F8), *((s32 *) (((u8 *) (&D_8650E120[i])) + 0x24)), (*((f32 *) (((u8 *) (&D_8650E120[i])) + 0x28))) - 26.0f, 3.1f, i);
+      func_81900164(*((s32 *) D_865118F8), *((f32 *) (((u8 *) (&D_8650E120[i])) + 0x24)), (*((f32 *) (((u8 *) (&D_8650E120[i])) + 0x28))) - 26.0f, 3.1f, i);
     }
   }
 
@@ -985,7 +1001,7 @@ void Fragment53_ApplyPendingPrimaryAnimation(s32 arg0) {
     }
 }
 
-extern s32 D_8650C5E0;
+extern Ctrl5E0 D_8650C5E0;
 extern void ModelAnim_SetAnimation(void *, s32);
 void Fragment53_UpdatePrimaryAnimationState(s32 arg0) {
     s32 index;
@@ -1018,7 +1034,7 @@ void Fragment53_UpdatePrimaryAnimationState(s32 arg0) {
         D_86511698[index].animation = 0;
         break;
     case 6:
-        if (D_8650C5E0 != D_8650C4B0) {
+        if (D_8650C5E0.f00 != D_8650C4B0) {
             D_86511698[index].pending = 1;
             D_86511698[index].animation = 0;
         }
@@ -1167,7 +1183,7 @@ void func_86503B98_padding(void) {}
 // not referenced.
 s32 D_8650D130 = 20;
 
-extern s32 D_8650C5E0;
+extern Ctrl5E0 D_8650C5E0;
 extern s32 D_8650C49C[4];
 extern s32 D_8650C4A0, D_8650C4A4, D_8650C4A8;
 extern s32 D_8650D13C[];
@@ -1315,9 +1331,9 @@ s32 D_8650D13C[23] = {
 extern s32 D_8650C49C[];
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
-typedef struct { u8 pad[0x14]; s32 idx; } F53Obj;
+typedef struct { u8 pad[0x14]; s32 idx; } F53SlotRef;
 #define ACT4740(i, o) (*(s32 *)((u8 *)&D_86511698[i] + (o)))
-void func_86504740(s32 arg0, F53Obj *arg1) {
+void func_86504740(s32 arg0, F53SlotRef *arg1) {
     s32 v;
     static s32 D_8650D198 = 100;
     static f32 D_8650D19C = 60.0f;
@@ -1374,3 +1390,9 @@ void func_86504740(s32 arg0, F53Obj *arg1) {
         break;
     }
 }
+
+// In the JP ROM this file and fragment53_28E360.c are one translation unit.
+#ifdef VERSION_JP
+s32 D_8650D1AC = 0; // unreferenced word ahead of D_8650D1B0
+#include "fragment53_28E360.c"
+#endif

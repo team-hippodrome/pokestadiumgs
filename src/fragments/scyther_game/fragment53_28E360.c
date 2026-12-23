@@ -384,7 +384,9 @@ extern void GeoNode_SetCallback(void *, void *, s32);
 extern void func_86502958(void);
 extern void func_86503B98(s32, S1_unk_D_86002F58_004_000 *);
 extern void func_8650455C(s32, void *);
+#ifndef VERSION_JP
 extern void func_86504740(s32, void *);
+#endif
 
 void func_86505EA8(void) {
     s32 count;
@@ -795,9 +797,13 @@ s32 D_8650D348[37] = {
 
 extern Ctrl5E0 D_8650C5E0;
 extern s32 D_8650D3E4[];
+#ifndef VERSION_JP
 extern u8 *D_8650D9D8;
+#endif
 extern void func_87F0D600(u8 *, s32, s32, s32, f32, f32);
+#ifndef VERSION_JP
 extern s32 Texture_Draw(s32, u8 *, void *, s32, s32);
+#endif
 extern void func_87F061F0(void);
 extern void func_86502D80(s32);
 extern void func_86506B2C(s32);
@@ -1917,10 +1923,14 @@ extern u8 D_446E30[];
 extern u8 D_447D00[];
 extern void Audio_HandleEngineCommand(s32);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+#ifndef VERSION_JP
 extern void ResourceManager_Init(s32);
+#endif
 extern void func_87F06EAC(s32, void *, void *);
 extern s32 ModelLibrary_Load(s32);
+#ifndef VERSION_JP
 extern void ResourceManager_LoadTextureFile(s32);
+#endif
 extern s32 ModelLibrary_GetFirstLayout(s32);
 extern s32 ResourceManager_LoadImage(s32);
 extern void func_87F00030(void);
