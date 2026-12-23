@@ -8,13 +8,19 @@
 # committed linker script, build, and require the retail checksum. It runs
 # natively on x86-64, with no emulation.
 #
-# The US baserom is never committed. The rebuild workflow copies it into the
+# VERSION selects the ROM the image is baked for: us, jp or eu. build/ is shared
+# between versions, so each version gets its own image. JP and EU images also
+# hold the US baserom, because some C files include data from asm/us.
+#
+# The baseroms are never committed. The rebuild workflow copies them into the
 # build context from the private ghcr.io/team-hippodrome/pokestadiumgs-baserom
 # image, and the resulting image is pushed only to the private
 # ghcr.io/team-hippodrome/pokestadiumgs-ci package. Neither package may be
 # made public.
 
 FROM debian:bookworm-slim
+
+ARG VERSION=us
 
 ENV DEBIAN_FRONTEND=noninteractive \
     MIPS_BINUTILS_PREFIX=mips-linux-gnu- \
@@ -53,17 +59,21 @@ RUN make venv \
 COPY baseroms ./baseroms
 
 # Same sequence as ci/build-baseline.sh. `make extract` regenerates
-# linker_scripts/us/pokestadiumgs.ld, but the committed one is the
+# linker_scripts/<version>/pokestadiumgs.ld, but the committed one is the
 # authority, so put it back before building.
-RUN cp linker_scripts/us/pokestadiumgs.ld /tmp/pokestadiumgs.ld \
-    && make extract \
-    && cp /tmp/pokestadiumgs.ld linker_scripts/us/pokestadiumgs.ld \
-    && rm /tmp/pokestadiumgs.ld \
-    && make COMPARE=0 -j"$(nproc)" rom \
-    && md5sum -c baseroms/us/checksum.md5
+RUN set -e; \
+    versions=us; \
+    if [ "$VERSION" != us ]; then versions="us $VERSION"; fi; \
+    for v in $versions; do \
+        cp "linker_scripts/$v/pokestadiumgs.ld" /tmp/pokestadiumgs.ld; \
+        make extract VERSION="$v"; \
+        mv /tmp/pokestadiumgs.ld "linker_scripts/$v/pokestadiumgs.ld"; \
+    done; \
+    make VERSION="$VERSION" COMPARE=0 -j"$(nproc)" rom; \
+    md5sum -c "baseroms/$VERSION/checksum.md5"
 
 # As in ci/Dockerfile: swap the final ROM for the raw retail dump so the
 # gate can never mistake this baked seed for an already-verified build of
 # the PR's source.
-RUN cp baseroms/us/baserom.z64 build/pokestadiumgs-us.z64 \
-    && md5sum build/pokestadiumgs-us.z64 baseroms/us/baserom.z64
+RUN cp "baseroms/$VERSION/baserom.z64" "build/pokestadiumgs-$VERSION.z64" \
+    && md5sum "build/pokestadiumgs-$VERSION.z64" "baseroms/$VERSION/baserom.z64"

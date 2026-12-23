@@ -13,12 +13,19 @@ name: Rebuild CI baseline image
 #
 # This runs on a GitHub-hosted ubuntu runner and pushes the image to the
 # private ghcr.io/team-hippodrome/pokestadiumgs-ci package, which
-# pr-rom-gate.yml and refresh-coverage.yml pull. There is no persistent
+# pr-rom-gate.yml and refresh-coverage.yml pull. US is tagged `latest`; JP and
+# EU have their own images, tagged `jp` and `eu`. There is no persistent
 # checkout here, so ci/Dockerfile.hosted builds from scratch inside the
 # image (natively on x86-64). ci/Dockerfile and ci/build-baseline.sh remain
 # for building the same image locally.
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: ROM version whose image to rebuild
+        type: choice
+        options: [all, us, jp, eu]
+        default: all
   push:
     branches:
       - master
@@ -40,14 +47,27 @@ permissions:
   packages: write
 
 env:
-  GS_DECOMP_AGENT_IMAGE: ghcr.io/team-hippodrome/pokestadiumgs-ci:latest
-  # FROM scratch image holding only /baserom.z64. Pushed once by hand; it
-  # must stay private, like the CI image built from it.
-  BASEROM_IMAGE: ghcr.io/team-hippodrome/pokestadiumgs-baserom:us
+  # FROM scratch images holding only /baserom.z64, tagged us, jp and eu. Pushed
+  # once by hand (see docs/PR_GATE.md); the package must stay private, like the
+  # CI images built from it.
+  BASEROM_PACKAGE: ghcr.io/team-hippodrome/pokestadiumgs-baserom
 
 jobs:
   rebuild:
-    name: Rebuild the baked CI image from current master
+    name: Rebuild the baked ${{ matrix.version }} CI image from current master
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: us
+            image_tag: latest
+          - version: jp
+            image_tag: jp
+          - version: eu
+            image_tag: eu
+    env:
+      VERSION: ${{ matrix.version }}
+      GS_DECOMP_AGENT_IMAGE: ghcr.io/team-hippodrome/pokestadiumgs-ci:${{ matrix.image_tag }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -62,21 +82,43 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: echo "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
-      - name: Copy the retail baserom out of its private image
+      # Every version needs the US baserom: some C files include data from
+      # asm/us. A JP or EU baserom that has not been uploaded yet skips that
+      # version with a warning; any other pull error fails the job.
+      - name: Copy the retail baseroms out of their private images
+        id: baseroms
+        # Every later step runs only if this one sets available=true.
+        if: github.event_name != 'workflow_dispatch' || inputs.version == 'all' || inputs.version == matrix.version
         shell: bash
         run: |
           set -euo pipefail
-          docker pull --quiet --platform linux/amd64 "$BASEROM_IMAGE"
-          cid="$(docker create --platform linux/amd64 "$BASEROM_IMAGE" /none)"
-          trap 'docker rm -f "$cid" >/dev/null' EXIT
-          docker cp "$cid:/baserom.z64" baseroms/us/baserom.z64
-          echo "$(cut -d' ' -f1 baseroms/us/checksum.md5)  baseroms/us/baserom.z64" | md5sum -c -
+          versions=us
+          if [ "$VERSION" != us ]; then versions="us $VERSION"; fi
+          pull_log="$RUNNER_TEMP/baserom-pull.log"
+          for v in $versions; do
+            image="$BASEROM_PACKAGE:$v"
+            if ! docker pull --quiet --platform linux/amd64 "$image" 2>&1 | tee "$pull_log"; then
+              if [ "$v" != us ] && grep -qiE 'manifest unknown|not found' "$pull_log"; then
+                echo "::warning title=${v^^} image not built::$image does not exist yet. Upload it as described in docs/PR_GATE.md, then run this workflow again."
+                echo "available=false" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              exit 1
+            fi
+            cid="$(docker create --platform linux/amd64 "$image" /none)"
+            docker cp "$cid:/baserom.z64" "baseroms/$v/baserom.z64"
+            docker rm "$cid" >/dev/null
+            echo "$(cut -d' ' -f1 "baseroms/$v/checksum.md5")  baseroms/$v/baserom.z64" | md5sum -c -
+          done
+          echo "available=true" >> "$GITHUB_OUTPUT"
 
       - name: Build the baseline image
+        if: steps.baseroms.outputs.available == 'true'
         shell: bash
         run: |
           set -euo pipefail
           docker build \
+            --build-arg "VERSION=$VERSION" \
             --platform linux/amd64 \
             --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
             --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
@@ -84,9 +126,10 @@ jobs:
             --tag "$GS_DECOMP_AGENT_IMAGE" \
             --file ci/Dockerfile.hosted \
             .
-          rm -f baseroms/us/baserom.z64
+          rm -f baseroms/*/baserom.z64
 
       - name: Confirm the image's yamls/ now match this commit
+        if: steps.baseroms.outputs.available == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -101,6 +144,7 @@ jobs:
           echo "gate-pr.sh's own sync_tree will see 0 yaml drift against $GITHUB_SHA until master moves again."
 
       - name: Push the image
+        if: steps.baseroms.outputs.available == 'true'
         shell: bash
         run: docker push --quiet "$GS_DECOMP_AGENT_IMAGE"
 

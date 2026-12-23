@@ -20,18 +20,36 @@ permissions:
   contents: read
   packages: read
 
-env:
-  # Built and pushed by rebuild-baseline-image.yml. Private: it contains
-  # the retail baserom.
-  GS_DECOMP_AGENT_IMAGE: ghcr.io/team-hippodrome/pokestadiumgs-ci:latest
-
 concurrency:
   group: public-pr-rom-gate-${{ github.event.pull_request.number || inputs.pr_number || inputs.ref || github.run_id }}
   cancel-in-progress: true
 
 jobs:
   gate:
-    name: Validate ROM against master
+    name: ${{ matrix.name }}
+    # One job per ROM version, in parallel. Branch protection refers to the US
+    # job by its exact name, so do not rename it.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: us
+            name: Validate ROM against master
+            image_tag: latest
+            artifact_suffix: ""
+          - version: jp
+            name: Validate JP ROM against master
+            image_tag: jp
+            artifact_suffix: -jp
+          - version: eu
+            name: Validate EU ROM against master
+            image_tag: eu
+            artifact_suffix: -eu
+    env:
+      VERSION: ${{ matrix.version }}
+      # Built and pushed by rebuild-baseline-image.yml. Private: it contains
+      # the retail baserom.
+      GS_DECOMP_AGENT_IMAGE: ghcr.io/team-hippodrome/pokestadiumgs-ci:${{ matrix.image_tag }}
     # Required status checks can never be satisfied by a direct push to
     # master (see refresh-coverage.yml), so that job opens a PR instead.
     # Its bot has author_association NONE like any GitHub App, so trust it
@@ -49,14 +67,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # The JP and EU images exist only once their baseroms have been uploaded
+      # (see docs/PR_GATE.md). Until then those two jobs pass with a warning so
+      # they cannot block a PR. Any other pull error still fails the job.
       - name: Pull the CI baseline image
+        id: image
         shell: bash
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           echo "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          docker pull --quiet --platform linux/amd64 "$GS_DECOMP_AGENT_IMAGE"
+          pull_log="$RUNNER_TEMP/image-pull.log"
+          available=true
+          if ! docker pull --quiet --platform linux/amd64 "$GS_DECOMP_AGENT_IMAGE" 2>&1 | tee "$pull_log"; then
+            if [ "$VERSION" != us ] && grep -qiE 'manifest unknown|not found' "$pull_log"; then
+              available=false
+              echo "::warning title=${VERSION^^} ROM not checked::There is no $VERSION CI image yet. Upload the $VERSION baserom and run the 'Rebuild CI baseline image' workflow; see docs/PR_GATE.md."
+            else
+              exit 1
+            fi
+          fi
+          echo "available=$available" >> "$GITHUB_OUTPUT"
           docker logout ghcr.io
 
       - name: Checkout the PR merge ref or selected branch
@@ -93,7 +125,7 @@ jobs:
           fi
 
       - name: Build and compare against the retail checksum
-        if: steps.coverage-only.outputs.skip != 'true'
+        if: steps.image.outputs.available == 'true' && steps.coverage-only.outputs.skip != 'true'
         shell: bash
         # The container runs as root with every capability dropped, so it
         # cannot write into a runner-owned directory; make /out writable.
@@ -128,7 +160,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: public-pr-rom-gate-${{ github.event.pull_request.number || inputs.pr_number || github.run_id }}
+          name: public-pr-rom-gate-${{ github.event.pull_request.number || inputs.pr_number || github.run_id }}${{ matrix.artifact_suffix }}
           path: ${{ runner.temp }}/pokestadiumgs-gate-upload/
-          if-no-files-found: warn
+          if-no-files-found: ignore
           retention-days: 14

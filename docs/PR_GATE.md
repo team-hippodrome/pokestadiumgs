@@ -1,8 +1,9 @@
 # Public pull-request gate
 
 The public repository uses a root-layout ROM gate. It validates the proposed
-pull-request merge tree by rebuilding the US ROM and requiring the exact
-checksum acceptance line:
+pull-request merge tree by rebuilding the US, JP and EU (European English)
+ROMs in three parallel jobs. Each job requires the exact checksum acceptance
+line for its version:
 
 ```text
 build/pokestadiumgs-us.z64: OK
@@ -14,7 +15,23 @@ build/pokestadiumgs-us.z64: OK
 on a GitHub-hosted ubuntu runner and pushes it to the private
 `ghcr.io/team-hippodrome/pokestadiumgs-ci:latest` package. The gate and
 `refresh-coverage.yml` pull it from there. The image contains the retail ROM,
-so the package must stay private.
+so the package must stay private. The JP and EU jobs use separate images,
+tagged `jp` and `eu`, because `build/` is shared between versions.
+
+The rebuild workflow reads the retail ROMs from the private
+`ghcr.io/team-hippodrome/pokestadiumgs-baserom` package, tagged `us`, `jp` and
+`eu`. Someone with write access to that package uploads each ROM once:
+
+```bash
+# In an empty directory holding the ROM as baserom.z64; jp shown here.
+printf 'FROM scratch\nCOPY baserom.z64 /baserom.z64\n' > Dockerfile
+docker build --platform linux/amd64 -t ghcr.io/team-hippodrome/pokestadiumgs-baserom:jp .
+docker push ghcr.io/team-hippodrome/pokestadiumgs-baserom:jp
+```
+
+Then run **Actions → Rebuild CI baseline image → Run workflow**. While a JP or
+EU image does not exist, that version's job passes with a "ROM not checked"
+warning. A missing US image fails the gate.
 
 To build the same image on a local Mac instead, use a clean public checkout.
 Keep the retail ROM outside Git and either place a local ignored copy at
@@ -32,7 +49,7 @@ gs-decomp-agent-pokestadiumgs:latest
 
 ## Gate behavior
 
-`ci/gate-pr.sh <checkout>` mounts the checkout read-only into a disposable
+`VERSION=us|jp|eu ci/gate-pr.sh <checkout>` (default `us`) mounts the checkout read-only into a disposable
 `linux/amd64` container on the GitHub-hosted runner. The container has no
 network, no Docker socket, and no repository write access. It overlays the
 PR's tracked `src`, `include`, `tools`, `lib`, `linker_scripts`, `yamls`, and
