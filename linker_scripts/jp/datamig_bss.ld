@@ -207,6 +207,11 @@ SECTIONS
         build/src/fragments/pokemon_quiz/fragment45_22AB80.o(.bss)
     }
 
+    .fragment53_code_bss 0x8650D440 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/scyther_game/fragment53_code.o(.bss)
+    }
+
     .fragment54_code_bss 0x86607410 (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/pichu_game/fragment54_code.o(.bss)
@@ -290,6 +295,21 @@ SECTIONS
     .fragment77_code_bss 0x8F809D9C (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/debug_pokemon_editor/fragment77_code.o(.bss)
+    }
+
+    .fragment79_393CA0_bss 0x84194D38 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/battle_engine/fragment79_393CA0.o(.bss)
+    }
+
+    .fragment79_3A4250_data 0x84185D80 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/battle_engine/fragment79_3A4250.o(.data)
+    }
+
+    .fragment79_3C40B0_bss 0x8419E4C8 (NOLOAD) : SUBALIGN(4)
+    {
+        build/src/fragments/battle_engine/fragment79_3C40B0.o(.bss)
     }
 
     .fragment82_420EA0_data 0x82D07438 (NOLOAD) : SUBALIGN(4)

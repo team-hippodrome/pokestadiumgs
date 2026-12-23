@@ -1055,6 +1055,12 @@ f32 func_8410EB50(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
         D_841844D0[D_841911E8->unk_98].orbitRotationY;
     D_841911E8->unk_40 =
         D_841844D0[D_841911E8->unk_98].orbitDistance * 50.0f;
+#ifdef VERSION_JP
+    D_841911E8->unk_4C =
+        D_841844D0[D_841911E8->unk_98].unk_14;
+    D_841911E8->unk_48 =
+        D_841844D0[D_841911E8->unk_98].unk_18;
+#else
     if (Display_GetRefreshRate() == 0x32) {
         D_841911E8->unk_4C =
             D_841844D0[D_841911E8->unk_98].unk_14 * 1.1f;
@@ -1066,6 +1072,7 @@ f32 func_8410EB50(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
         D_841911E8->unk_48 =
             D_841844D0[D_841911E8->unk_98].unk_18;
     }
+#endif
     func_841203B4(&D_841911E8->unk_44, D_841911E8->unk_4C, D_841911E8->unk_48);
     Camera_ComputeEyeFromAngles(&arg0->unk_60.at, &target, D_841911E8->unk_40,
                   D_841911E8->unk_3C, D_841911E8->unk_3E);
@@ -1258,9 +1265,11 @@ void func_8410F3E8(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
         Vec3f_CalculateDistanceAngles(&sp40, &D_841911E8->unk_50, &sp3C, &sp38, &sp3A);
         Camera_ComputeEyeFromAngles(&sp40, &arg0->unk_60.at, sp3C * D_841911E8->unk_44, sp38, sp3A);
         func_8410B884(arg0, arg1, D_841911E8, sp36);
+#ifndef VERSION_JP
         if (Display_GetRefreshRate() == 0x32) {
             D_841911E8->unk_48 *= 1.3f;
         }
+#endif
         if (D_84193DD0->sides[func_8411E1F8(arg1)].flags & BATTLE_SNAPSHOT_SIDE_FLAG_FLYING) {
             D_841911E8->unk_40 *= 1.3f;
             D_841911E8->unk_3E = sp34 * 0x1555;
@@ -1580,3 +1589,8 @@ void BattleAnim_ModelDispatch_184(S1_unk_D_86002F34_00C *arg0, ActivePokemon *ar
     func_8410DFC4(arg0, arg1);
     func_8410C840(arg0, arg1, D_841911E8, &arg0->unk_60.at);
 }
+
+#ifdef VERSION_JP
+/* In the JP version these two files are one object: its .rodata has no break between them. */
+#include "fragment79_380210.c"
+#endif

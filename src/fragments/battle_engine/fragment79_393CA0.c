@@ -640,7 +640,7 @@ s32 func_84126064(u8 arg0) {
             if (*(u16 *)((u8 *) ptr + i + 0x3E) > 0) {
                 count++;
             }
-            i += 0x58;
+            i += US_JP(0x58, 0x54);
         } while (i < ptr->pickedCount * (s32)sizeof(BattleMon));
     }
     ptr->unk_009 = count;
@@ -790,7 +790,7 @@ void func_841265EC(void) {
     sBattleCurrentDamage = 0;
     D_841951CC = sBattleActiveMons[D_841951BC]->modifiedAttack;
     D_841951CE = sBattleActiveMons[D_841951BC]->modifiedDefense;
-    if (sBattleTeams[D_841951BC]->unk_00B[0] & 0x10)
+    if (sBattleTeams[US_JP(D_841951BC, D_841951BD)]->unk_00B[0] & 0x10)
         D_841951CE = D_841951CE << 1;
     if (D_841951CC >= 0x100 || D_841951CE >= 0x100) {
         D_841951CC >>= 2;
@@ -4915,7 +4915,7 @@ void Battle_ProcessPpRestoringHeldItems(void) {
         if (Item_GetEffect(sBattleActivePartyMons[side]->heldItem) == 6) {
             for (slot = 0; slot < 4; slot = (u8)(slot + 1)) {
                 if (sBattleActiveMons[side]->moves[slot] == 0) break;
-                if ((sBattleActiveMons[side]->pp[slot] & 0x3F) == 0) {
+                if (US_JP(sBattleActiveMons[side]->pp[slot] & 0x3F, sBattleActiveMons[side]->pp[slot]) == 0) {
                     if (sBattleActiveMons[side]->moves[slot] == 166) sBattleActiveMons[side]->pp[slot] += 1;
                     else sBattleActiveMons[side]->pp[slot] += 5;
                     if (sBattleActivePartyMons[side]->moves[slot] == sBattleActiveMons[side]->moves[slot] && !(sBattleActiveMons[side]->unk_11 & 8)) {
@@ -5511,4 +5511,51 @@ void func_841343FC(void) {
         BattleSnapshot_FlushAndWait();
         break;
     }
+}
+
+/* Battle simulation thread entry point: runs initial send-out, then loops turn selection, execution, and end-of-turn resolution. */
+void BattleThread_MainLoop(void *arg0) {
+    u8 v;
+    func_8413425C();
+    BattleSnapshot_FlushAndWait();
+    sBattleContext->isIntroTurn = (u8)0;
+    do {
+        sBattleActiveMons[0]->unk_26[2] = (u8)0;
+        sBattleActiveMons[1]->unk_26[2] = (u8)0;
+        sBattleTeams[0]->unk_00B[5] = (u8)0;
+        sBattleTeams[1]->unk_00B[5] = (u8)0;
+        sBattleCurrentDamage = 0;
+        BattleDialogue_ClearArmedEvents((u8)0);
+        BattleDialogue_ClearArmedEvents((u8)1);
+        func_84131760();
+        BattleSnapshot_FlushAndWait();
+        v = (u8)func_84134098((u8)0);
+        BattleThread_RequestTurnChoices((u8)v, (u8)func_84134098((u8)1), (u8)0);
+        func_84126CD0();
+        BattleSnapshot_BuildCurrentHeader((u8)0, (u8)0x5A);
+        func_84136CA8();
+        func_841343FC();
+        func_84133440();
+        BattleSnapshot_FlushAndWait();
+    } while (sBattleThreadStopRequested == 0);
+}
+
+/* Creates the 1-slot battle sync message queue and initializes the battle simulation OSThread (ID 0xC, priority 0x19). */
+void BattleThread_Create(void) {
+    osCreateMesgQueue(&sBattleThreadSyncQueue, &sBattleThreadSyncMesg, 1);
+    osCreateThread(&sBattleThread, 0xC, BattleThread_MainLoop, NULL, &sBattleThreadSyncMesg, 0x19);
+}
+
+/* Starts the battle simulation OSThread. */
+void BattleThread_Start(void) { extern OSThread sBattleThread; osStartThread(&sBattleThread); }
+
+/* Destroys the battle simulation OSThread during battle teardown. */
+void BattleThread_Destroy(void) { extern OSThread sBattleThread; osDestroyThread(&sBattleThread); }
+
+/* Blocks the battle simulation thread until the render thread sends a sync message ('MVED' or 'KIPT'). */
+s32 BattleThread_WaitSyncMessage(void) { extern OSMesgQueue sBattleThreadSyncQueue; return osRecvMesg(&sBattleThreadSyncQueue, NULL, 1); }
+
+/* Sends a non-blocking sync message ('MVED' or 'KIPT') to wake the battle simulation thread. */
+void BattleThread_SendSyncMessage(OSMesg arg0) {
+    osSendMesg(&sBattleThreadSyncQueue, arg0, 0);
 }

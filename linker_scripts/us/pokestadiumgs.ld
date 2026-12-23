@@ -5445,7 +5445,7 @@ SECTIONS
         build/src/fragments/battle_engine/fragment79_379E90.o(.text);
         build/src/fragments/battle_engine/fragment79_37A6E0.o(.text);
         build/src/fragments/battle_engine/fragment79_380210.o(.text);
-        build/src/fragments/battle_engine/fragment79_380A00.o(.text);
+        build/src/fragments/battle_engine/fragment79_381170.o(.text);
         build/src/fragments/battle_engine/fragment79_38D510.o(.text);
         build/src/fragments/battle_engine/fragment79_38EBD0.o(.text);
         build/src/fragments/battle_engine/fragment79_38EFA0.o(.text);
@@ -5454,8 +5454,9 @@ SECTIONS
         build/src/fragments/battle_engine/fragment79_393B40.o(.text);
         build/src/fragments/battle_engine/fragment79_393BF0.o(.text);
         build/src/fragments/battle_engine/fragment79_393CA0.o(.text);
-        build/src/fragments/battle_engine/fragment79_3A4030.o(.text);
+        build/src/fragments/battle_engine/fragment79_3A4250.o(.text);
         build/src/fragments/battle_engine/fragment79_3ADCA0.o(.text);
+        build/src/fragments/battle_engine/fragment79_3B7DA0.o(.text);
         build/src/fragments/battle_engine/fragment79_3B7DB0.o(.text);
         build/src/fragments/battle_engine/fragment79_3B7EA0.o(.text);
         build/src/fragments/battle_engine/fragment79_3B9B80.o(.text);
@@ -5509,8 +5510,8 @@ SECTIONS
         build/src/fragments/battle_engine/fragment79_37A6E0.o(.data);
         fragments_battle_engine_fragment79_380210 = .;
         build/src/fragments/battle_engine/fragment79_380210.o(.data);
-        fragments_battle_engine_fragment79_380A00 = .;
-        build/src/fragments/battle_engine/fragment79_380A00.o(.data);
+        fragments_battle_engine_fragment79_381170 = .;
+        build/src/fragments/battle_engine/fragment79_381170.o(.data);
         fragments_battle_engine_fragment79_38D510 = .;
         build/src/fragments/battle_engine/fragment79_38D510.o(.data);
         fragments_battle_engine_fragment79_38EBD0 = .;
@@ -5527,11 +5528,13 @@ SECTIONS
         build/src/fragments/battle_engine/fragment79_393BF0.o(.data);
         fragments_battle_engine_fragment79_393CA0 = .;
         build/src/fragments/battle_engine/fragment79_393CA0.o(.data);
-        fragments_battle_engine_fragment79_3A4030 = .;
-        build/src/fragments/battle_engine/fragment79_3A4030.o(.data);
+        fragments_battle_engine_fragment79_3A4250 = .;
+        build/src/fragments/battle_engine/fragment79_3A4250.o(.data);
         fragments_battle_engine_fragment79_3ADCA0 = .;
         build/src/fragments/battle_engine/fragment79_3ADCA0.o(.data);
+        fragments_battle_engine_fragment79_3B7DA0 = .;
         fragments_battle_engine_fragment79_3B7DB0 = .;
+        build/src/fragments/battle_engine/fragment79_3B7DA0.o(.data);
         build/src/fragments/battle_engine/fragment79_3B7DB0.o(.data);
         fragments_battle_engine_fragment79_3B7EA0 = .;
         build/src/fragments/battle_engine/fragment79_3B7EA0.o(.data);
@@ -5603,7 +5606,7 @@ SECTIONS
         build/asm/us/data/3F86B0.rodata.o(.rodata);
         build/src/fragments/battle_engine/fragment79_37A6E0.o(.rodata);
         build/src/fragments/battle_engine/fragment79_380210.o(.rodata);
-        build/src/fragments/battle_engine/fragment79_380A00.o(.rodata);
+        build/src/fragments/battle_engine/fragment79_381170.o(.rodata);
         build/src/fragments/battle_engine/fragment79_38D510.o(.rodata);
         build/src/fragments/battle_engine/fragment79_38EBD0.o(.rodata);
         build/src/fragments/battle_engine/fragment79_38EFA0.o(.rodata);
@@ -5615,10 +5618,10 @@ SECTIONS
         build/src/fragments/battle_engine/fragment79_393BF0.o(.rodata);
         build/asm/us/data/3F9690.rodata.o(.rodata);
         build/src/fragments/battle_engine/fragment79_393CA0.o(.rodata);
-        build/asm/us/data/3FA770.rodata.o(.rodata);
-        build/src/fragments/battle_engine/fragment79_3A4030.o(.rodata);
+        build/src/fragments/battle_engine/fragment79_3A4250.o(.rodata);
         build/asm/us/data/3FAA50.rodata.o(.rodata);
         build/src/fragments/battle_engine/fragment79_3ADCA0.o(.rodata);
+        build/src/fragments/battle_engine/fragment79_3B7DA0.o(.rodata);
         build/src/fragments/battle_engine/fragment79_3B7DB0.o(.rodata);
         build/src/fragments/battle_engine/fragment79_3B7EA0.o(.rodata);
         build/asm/us/data/3FB230.rodata.o(.rodata);
@@ -5670,7 +5673,7 @@ SECTIONS
         build/src/fragments/battle_engine/fragment79_379E90.o(.bss);
         build/src/fragments/battle_engine/fragment79_37A6E0.o(.bss);
         build/src/fragments/battle_engine/fragment79_380210.o(.bss);
-        build/src/fragments/battle_engine/fragment79_380A00.o(.bss);
+        build/src/fragments/battle_engine/fragment79_381170.o(.bss);
         build/src/fragments/battle_engine/fragment79_38D510.o(.bss);
         build/src/fragments/battle_engine/fragment79_38EBD0.o(.bss);
         build/src/fragments/battle_engine/fragment79_38EFA0.o(.bss);
@@ -5679,8 +5682,9 @@ SECTIONS
         build/src/fragments/battle_engine/fragment79_393B40.o(.bss);
         build/src/fragments/battle_engine/fragment79_393BF0.o(.bss);
         build/src/fragments/battle_engine/fragment79_393CA0.o(.bss);
-        build/src/fragments/battle_engine/fragment79_3A4030.o(.bss);
+        build/src/fragments/battle_engine/fragment79_3A4250.o(.bss);
         build/src/fragments/battle_engine/fragment79_3ADCA0.o(.bss);
+        build/src/fragments/battle_engine/fragment79_3B7DA0.o(.bss);
         build/src/fragments/battle_engine/fragment79_3B7DB0.o(.bss);
         build/src/fragments/battle_engine/fragment79_3B7EA0.o(.bss);
         build/src/fragments/battle_engine/fragment79_3B9B80.o(.bss);

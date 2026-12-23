@@ -1387,7 +1387,7 @@ void Announcer_CommentOnBattleEnd(void) {
     Audio_QueueCommand(8358);
 }
 /* Clears D_80091A18, refreshes the announcer battle state (Announcer_UpdateBattleState(0)), plays jingle 3 and queues line 0x2226 ("Time's up! The battle is over!").
- * Battle animation command 104 calls it (//@src/fragments/battle_engine/fragment79_380A00.c) where command 105 calls Announcer_CommentOnBattleEnd. */
+ * Battle animation command 104 calls it (//@src/fragments/battle_engine/fragment79_381170.c) where command 105 calls Announcer_CommentOnBattleEnd. */
 void Announcer_CommentOnTimeUp(void) {
     D_80091A18 = 0;
     Announcer_UpdateBattleState(0);
@@ -1395,7 +1395,7 @@ void Announcer_CommentOnTimeUp(void) {
     Audio_QueueCommand(0x2226);
 }
 
-/* Stores the battle timer's elapsed value `arg0` and limit `arg1` (words +0xE and +0x10 of D_8419A008, passed by func_841383B4 in //@src/fragments/battle_engine/fragment79_3A4030.c) in D_80091B08/D_80091B0C.
+/* Stores the battle timer's elapsed value `arg0` and limit `arg1` (words +0xE and +0x10 of D_8419A008, passed by func_841383B4 in //@src/fragments/battle_engine/fragment79_3A4250.c) in D_80091B08/D_80091B0C.
  * Announcer_CommentOnSituation queues 0x2223 ("There's still plenty of time."), 0x2224 ("We've still got half the time left.") and 0x2225 ("We're almost out of time!") once each when elapsed / limit is in 0.1-0.3, 0.5-0.55 and 0.85-0.98. */
 void Announcer_SetBattleTimerProgress(s32 arg0, s32 arg1) {
     D_80091B08 = arg0;
@@ -1669,7 +1669,7 @@ void Announcer_CommentOnFaint(u8 arg0) {
 }
 
 /* Appends battle event id `arg0` to gAudioQueuedState.event_queue (10 slots; when full the last slot is overwritten).
- * Announcer_CommentOnTurnResult switches on the queued ids to pick commentary. func_84137404 (//@src/fragments/battle_engine/fragment79_3A4030.c) sends the events that have no dedicated announcer call (send-out, removal). */
+ * Announcer_CommentOnTurnResult switches on the queued ids to pick commentary. func_84137404 (//@src/fragments/battle_engine/fragment79_3A4250.c) sends the events that have no dedicated announcer call (send-out, removal). */
 void Announcer_QueueTurnEvent(unsigned short arg0)
 {
   gAudioQueuedState.event_queue[D_80091A2C] = arg0;

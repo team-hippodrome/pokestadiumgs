@@ -9,52 +9,6 @@ extern void *Text_GetString(s32, s32);
 
 extern void func_84126CD0(void);
 extern void func_84136CA8(void);
-/* Battle simulation thread entry point: runs initial send-out, then loops turn selection, execution, and end-of-turn resolution. */
-void BattleThread_MainLoop(void *arg0) {
-    u8 v;
-    func_8413425C();
-    BattleSnapshot_FlushAndWait();
-    sBattleContext->isIntroTurn = (u8)0;
-    do {
-        sBattleActiveMons[0]->unk_26[2] = (u8)0;
-        sBattleActiveMons[1]->unk_26[2] = (u8)0;
-        sBattleTeams[0]->unk_00B[5] = (u8)0;
-        sBattleTeams[1]->unk_00B[5] = (u8)0;
-        sBattleCurrentDamage = 0;
-        BattleDialogue_ClearArmedEvents((u8)0);
-        BattleDialogue_ClearArmedEvents((u8)1);
-        func_84131760();
-        BattleSnapshot_FlushAndWait();
-        v = (u8)func_84134098((u8)0);
-        BattleThread_RequestTurnChoices((u8)v, (u8)func_84134098((u8)1), (u8)0);
-        func_84126CD0();
-        BattleSnapshot_BuildCurrentHeader((u8)0, (u8)0x5A);
-        func_84136CA8();
-        func_841343FC();
-        func_84133440();
-        BattleSnapshot_FlushAndWait();
-    } while (sBattleThreadStopRequested == 0);
-}
-
-/* Creates the 1-slot battle sync message queue and initializes the battle simulation OSThread (ID 0xC, priority 0x19). */
-void BattleThread_Create(void) {
-    osCreateMesgQueue(&sBattleThreadSyncQueue, &sBattleThreadSyncMesg, 1);
-    osCreateThread(&sBattleThread, 0xC, BattleThread_MainLoop, NULL, &sBattleThreadSyncMesg, 0x19);
-}
-
-/* Starts the battle simulation OSThread. */
-void BattleThread_Start(void) { extern OSThread sBattleThread; osStartThread(&sBattleThread); }
-
-/* Destroys the battle simulation OSThread during battle teardown. */
-void BattleThread_Destroy(void) { extern OSThread sBattleThread; osDestroyThread(&sBattleThread); }
-
-/* Blocks the battle simulation thread until the render thread sends a sync message ('MVED' or 'KIPT'). */
-s32 BattleThread_WaitSyncMessage(void) { extern OSMesgQueue sBattleThreadSyncQueue; return osRecvMesg(&sBattleThreadSyncQueue, NULL, 1); }
-
-/* Sends a non-blocking sync message ('MVED' or 'KIPT') to wake the battle simulation thread. */
-void BattleThread_SendSyncMessage(OSMesg arg0) {
-    osSendMesg(&sBattleThreadSyncQueue, arg0, 0);
-}
 /* Rounds a non-negative f32 value to the nearest integer (half-up) for HUD HP snapping. */
 s32 Battle_RoundFloatHalfUp(f32 float_value) {
     s32 value = (s32)float_value;
@@ -299,8 +253,17 @@ void BattleSnapshot_SetPrevSideAppearance(u8 arg0) {
     }
     BattleSnapshot_SetSideAppearance(&sBattleSnapshotQueue.records[idx], arg0);
 }
-/* Empty 8-byte retail stub (`jr $ra; nop`) preserved per style guide. */
-void func_841352DC_padding1(void) {}
+/* Debug dump of the move being executed; the print calls are compiled out, which leaves only their format strings. */
+void func_841352DC_padding1(void) {
+    (void)"mov  idx:%d\n";
+    (void)"    waza:%d\n";
+    (void)" renzoku:%d(%d)\n";
+    (void)"  monsNo:%d,%d\n";
+    (void)"condflag:%d,%d\n";
+    (void)"powerRnd:%04X,%04X\n";
+    (void)" ctrlcol:%08x,%08x\n";
+    (void)"dcd[%d]\n";
+}
 /* Empty 8-byte retail stub (`jr $ra; nop`) preserved per style guide. */
 void func_841352DC_padding2(void) {}
 
@@ -436,8 +399,8 @@ extern void StageFade_StartFromTransparent(u8);
 /* Starts the battle exit fade-out over arg0 frames and enters battle phase 7. */
 void Battle_StartExitFadeOut(u8 arg0) {
     StageFade_StartFromTransparent(arg0);
-    func_84147228(0x1D, 0U, 0, 0xA, (s32)arg0);
-    func_84147228(0x1D, 0U, 0, 4, 4);
+    func_84147228(US_JP(0x1D, 0x1C), 0U, 0, 0xA, (s32)arg0);
+    func_84147228(US_JP(0x1D, 0x1C), 0U, 0, 4, 4);
     sBattlePhase = 7;
 }
 
@@ -1012,8 +975,8 @@ void BattleSnapshot_AdvanceSideChanges(void) {
                 func_84147228(14, i, 0, 3, 0);
                 func_84147228(15, i, 0, 8, effects->activeTrainer);
                 func_84147228(15, i, 0, 3, 0);
-                func_84147228(28, i, 0, 8, effects->activeTrainer);
-                func_84147228(28, i, 0, 3, 0);
+                func_84147228(US_JP(28, 27), i, 0, 8, effects->activeTrainer);
+                func_84147228(US_JP(28, 27), i, 0, 3, 0);
             }
             break;
         case 5:
@@ -2621,8 +2584,8 @@ void Battle_UpdatePhase(void) {
             Battle_StartEndSequence(sBattleContext->winnerSide, 104);
         } else {
             if (sSideSelectionStates[0].menuPhase == 12 && sSideSelectionStates[1].menuPhase == 12) {
-                func_84147228(29, 0, 0, 10, 120);
-                func_84147228(29, 0, 0, 4, 4);
+                func_84147228(US_JP(29, 28), 0, 0, 10, 120);
+                func_84147228(US_JP(29, 28), 0, 0, 4, 4);
             }
             sBattlePhase = 5;
         }
@@ -2908,7 +2871,7 @@ void BattleParty_InitializeFallbackTeam(u8 arg0) {
         sBattleActivePartyMons[arg0]->friendship = 255;
         data = (BattleTeam *)Pokemon_GetSpeciesName(sBattleActivePartyMons[arg0]->species);
         HAL_Strcpy((s8 *)sBattleActivePartyMons[arg0]->nickname, (s8 *)data);
-        *(struct Label7 *)sBattleActivePartyMons[arg0]->otName = *(struct Label7 *)sFallbackTrainerOtName;
+        *(struct Label7 *)sBattleActivePartyMons[arg0]->otName = *(struct Label7 *)US_JP("Satoru", "さとる");
         Pokemon_RecalcStats(sBattleActivePartyMons[arg0]);
         sBattleActivePartyMons[arg0]->hp = sBattleActivePartyMons[arg0]->maxHp;
     }
@@ -2981,8 +2944,8 @@ void BattleSelection_InitSideStates(void) {
         func_84147228(14, side, 0, 3, 0);
         func_84147228(15, side, 0, 8, state[9]);
         func_84147228(15, side, 0, 3, 0);
-        func_84147228(28, side, 0, 8, state[9]);
-        func_84147228(28, side, 0, 3, 0);
+        func_84147228(US_JP(28, 27), side, 0, 8, state[9]);
+        func_84147228(US_JP(28, 27), side, 0, 3, 0);
     }
 }
 #include "color_adjustment.h"
@@ -3012,10 +2975,10 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
     u8 i;
     u8 j;
     struct BattleName {
-        u8 bytes[8];
+        u8 bytes[US_JP(8, 9)];
     };
     struct PartyRow {
-        u8 bytes[88];
+        u8 bytes[US_JP(88, 84)];
     };
     struct Team {
         u8 header[24];
@@ -3055,8 +3018,8 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
                 sBattleActiveMons[i] = &sBattleTeams[i]->activeMon;
                 sBattleTeams[i]->comActive = 0;
             }
-            *(struct BattleName *)sBattleTeams[0]->trainerName = *(struct BattleName *)sDefaultSide0TrainerName;
-            *(struct BattleName *)sBattleTeams[1]->trainerName = *(struct BattleName *)sDefaultSide1TrainerName;
+            *(struct BattleName *)sBattleTeams[0]->trainerName = *(struct BattleName *)US_JP("Pokemon", "ポケスタ");
+            *(struct BattleName *)sBattleTeams[1]->trainerName = *(struct BattleName *)US_JP("Stadium", "きんぎん");
             sSideSelectionStates[0].controllerPort0 = 0;
             sSideSelectionStates[1].controllerPort0 = 1;
             sSideSelectionStates[0].controllerPort1 = 2;

@@ -1856,7 +1856,7 @@
     - [0x37A210, c,       fragments/battle_engine/fragment79_379E90]
     - [0x37AA60, c,       fragments/battle_engine/fragment79_37A6E0]
     - [0x380590, c,       fragments/battle_engine/fragment79_380210]
-    - [0x380D80, c,       fragments/battle_engine/fragment79_380A00]
+    - [0x3814F0, c,       fragments/battle_engine/fragment79_381170]
     - [0x38D890, c,       fragments/battle_engine/fragment79_38D510]
     - [0x38EF50, c,       fragments/battle_engine/fragment79_38EBD0]
     - [0x38F320, c,       fragments/battle_engine/fragment79_38EFA0]
@@ -1865,8 +1865,9 @@
     - [0x393EC0, c,       fragments/battle_engine/fragment79_393B40]
     - [0x393F70, c,       fragments/battle_engine/fragment79_393BF0]
     - [0x394020, c,       fragments/battle_engine/fragment79_393CA0]
-    - [0x3A43B0, c,       fragments/battle_engine/fragment79_3A4030] # Aligned boundary after early command dispatcher tables.
+    - [0x3A45D0, c,       fragments/battle_engine/fragment79_3A4250] # Aligned boundary after early command dispatcher tables.
     - [0x3AE020, c,       fragments/battle_engine/fragment79_3ADCA0]
+    - [0x3B8120, c,       fragments/battle_engine/fragment79_3B7DA0]
     - [0x3B8130, c,       fragments/battle_engine/fragment79_3B7DB0]
     - [0x3B8220, c,       fragments/battle_engine/fragment79_3B7EA0]
     - [0x3B9F00, c,       fragments/battle_engine/fragment79_3B9B80]
@@ -1902,7 +1903,7 @@
     - [0x3F8A30, rodata]
     - [0x3F8A40, .rodata, fragments/battle_engine/fragment79_37A6E0]
     - [0x3F8BB0, .rodata, fragments/battle_engine/fragment79_380210]
-    - [0x3F8BD0, .rodata, fragments/battle_engine/fragment79_380A00]
+    - [0x3F8BD0, .rodata, fragments/battle_engine/fragment79_381170]
     - [0x3F9060, .rodata, fragments/battle_engine/fragment79_38D510] # Jump tables, float literals.
     - [0x3F9430, rodata]
     - [0x3F9690, .rodata, fragments/battle_engine/fragment79_38EFE0] # jtbl_84189A80 (func_8411FF1C's switch).
@@ -1910,8 +1911,7 @@
     - [0x3F9950, .rodata, fragments/battle_engine/fragment79_38FB60] # Movement setup/update dispatch tables, 192 bytes.
     - [0x3F9A10, rodata]
     - [0x3FA990, .rodata, fragments/battle_engine/fragment79_393CA0] # Existing SendFightThread literal, then AD94/ADAC/ADCC/AECC tables.
-    - [0x3FAAF0, rodata]
-    - [0x3FAB90, .rodata, fragments/battle_engine/fragment79_3A4030] # jtbl_8418AF80, jtbl_8418AFB0, jtbl_8418AFEC, jtbl_8418B008, jtbl_8418B020, jtbl_8418B0C0, jtbl_8418B0D8, jtbl_8418B0F4, jtbl_8418B10C, jtbl_8418B124, jtbl_8418B150, jtbl_8418B174, jtbl_8418B194
+    - [0x3FAAF0, .rodata, fragments/battle_engine/fragment79_3A4250] # Debug strings and default trainer names, then jtbl_8418AF80, jtbl_8418AFB0, jtbl_8418AFEC, jtbl_8418B008, jtbl_8418B020, jtbl_8418B0C0, jtbl_8418B0D8, jtbl_8418B0F4, jtbl_8418B10C, jtbl_8418B124, jtbl_8418B150, jtbl_8418B174, jtbl_8418B194
     - [0x3FADD0, rodata]
     - [0x3FADE0, .rodata, fragments/battle_engine/fragment79_3ADCA0] # jtbl_8418B1D0 (+13 more, incl. jtbl_8418B738/jtbl_8418B74C)
     - [0x3FB390, .rodata, fragments/battle_engine/fragment79_3B7EA0] # Strings, jump tables, double literals.

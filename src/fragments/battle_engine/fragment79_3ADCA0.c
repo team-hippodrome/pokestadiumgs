@@ -7,6 +7,10 @@
 #include "615D0.h"
 #include "C180.h"
 
+#ifdef VERSION_JP
+#define func_84143E64 BattleUi_DrawNameLabel
+#endif
+
 // The 48 name slots at D_8419C0C0 (the table ends at D_8419D7A0); func_8413E490 searches them by tag.
 
 // Returns if a slot already has tag arg0; otherwise claims the first empty slot (tag 0) and copies
@@ -20,7 +24,11 @@ void func_8413E410(u8 arg0) {
         }
         if (((unk_D_8419C0C0 *)&D_8419C0C0)[i].tag == 0) {
             ((unk_D_8419C0C0 *)&D_8419C0C0)[i].tag = arg0;
+#ifdef VERSION_JP
+            HAL_Strcpy(((unk_D_8419C0C0 *)&D_8419C0C0)[i].name, (char *)Text_GetString(7, arg0 - 1));
+#else
             sprintf(((unk_D_8419C0C0 *)&D_8419C0C0)[i].name, (char *)Text_GetString(7, arg0 - 1));
+#endif
             return;
         }
     }
@@ -34,14 +42,18 @@ s32 func_8413E490(u8 arg0) {
             return (s32)((unk_D_8419C0C0 *)&D_8419C0C0)[i].name;
         }
     }
+#ifdef VERSION_JP
+    return (s32)"";
+#else
     return (s32)&D_8418B1C0;
+#endif
 }
 
 void func_8413E514(void) {
     typedef struct {
         u8 prefix[0x1A];
         u8 values[4];
-        u8 suffix[0x3A];
+        u8 suffix[US_JP(0x3A, 0x36)];
     } Record;
     s32 j;
     s32 i;
@@ -107,9 +119,11 @@ void func_8413E7A8(u8 arg0) {
     func_8004C4B0(0xC);
     func_8004C4B0(sBattleTeams[0]->unk_49B + 0x4C);
     func_8004C4B0(sBattleTeams[1]->unk_49B + 0x4C);
+#ifndef VERSION_JP
     if (arg0 != 0) {
         func_8004C4B0(0x16);
     }
+#endif
 }
 
 s32 func_8413E840(f32 arg0) {
@@ -124,7 +138,11 @@ s32 func_8413E840(f32 arg0) {
     return temp_v1;
 }
 
+#ifdef VERSION_JP
+s32 func_8413E890(f32 arg0) { s32 low = ((s32)arg0) & 0x1F; return ((low << 10) + (s32)((arg0 - (f32)low + 0.000488f) * 1024.0f)) & 0xFFFF; }
+#else
 s32 func_8413E890(f32 arg0) { s32 low = ((s32)arg0) & 0x1F; return ((low << 10) + (s32)((arg0 - (f32)low + D_8418B1CC) * 1024.0f)) & 0xFFFF; }
+#endif
 
 void func_8413E8DC(void) {
 }
@@ -812,7 +830,7 @@ void func_84140D68(unk_3ADCA0 *arg0) {
                 }
                 party = *slot;
                 i++;
-                offset += 0x58;
+                offset += US_JP(0x58, 0x54);
                 x = (u16)(x + D_84186BFC) & 0xFFFF;
                 /* FAKE: the 16-bit mask leaves the zero-extended party-byte count unchanged.
                  * It is load-bearing for register colors: masked, the late count is its own
@@ -854,7 +872,7 @@ void func_84140F98(unk_3ADCA0 *arg0) {
         case 20:
         case 21:
         case 22:
-        case 28:
+        case US_JP(28, 27):
             ParticleGfx_SetPrimColor_fragment79(arg0->unk_22, arg0->unk_23, arg0->unk_24, arg0->unk_25);
             func_8413F060(arg0->unk_0A, arg0->unk_0C, arg0->unk_0E, arg0->unk_10);
             break;
@@ -871,7 +889,9 @@ void func_84140F98(unk_3ADCA0 *arg0) {
         case 24:
         case 25:
         case 26:
+#ifndef VERSION_JP
         case 27:
+#endif
             break;
         }
     }
@@ -896,7 +916,7 @@ void func_84141020(unk_3ADCA0 *arg0) {
         case 20:
         case 21:
         case 22:
-        case 28:
+        case US_JP(28, 27):
             ParticleGfx_SetPrimColor_fragment79(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
             BattleUi_DrawTexturedBorder(p->unk_0A, p->unk_0C, p->unk_0E, p->unk_10);
             break;
@@ -912,7 +932,9 @@ void func_84141020(unk_3ADCA0 *arg0) {
         case 24:
         case 25:
         case 26:
+#ifndef VERSION_JP
         case 27:
+#endif
         default:
             break;
         }
@@ -1749,6 +1771,7 @@ void func_84143D8C(unk_3ADCA0 *arg0) {
 
 extern s32 func_80064474(u8, u16);
 extern void _bcopy(const void *, void *, s32);
+#ifndef VERSION_JP
 void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4) {
     u8 color;
     char buf[12];
@@ -1762,6 +1785,7 @@ void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4) {
         }
     }
 }
+#endif
 
 extern s32 func_80064474(u8, u16);
 void BattleUi_DrawNameLabel(u16 x, u16 y, u8 kind, u16 id, char *name) {
@@ -1775,7 +1799,11 @@ void BattleUi_DrawNameLabel(u16 x, u16 y, u8 kind, u16 id, char *name) {
                 return;
             }
         }
+#ifdef VERSION_JP
+        Font_PrintfAligned(x, y, 1, "%s%s", name, color == 1 ? "$" : color == 2 ? "@" : "");
+#else
         Font_PrintfAligned(x, y, 1, D_8418B1C4, name, color == 1 ? 169 : color == 2 ? 190 : 0);
+#endif
     }
 }
 
@@ -2025,6 +2053,7 @@ void func_84144B98(unk_3ADCA0 *arg0) {
     Font_Printf(arg0->unk_0A + D_84186E10, arg0->unk_0C + D_84186E14, local.resource->text);
 }
 
+#ifndef VERSION_JP
 void func_84144BF4(unk_3ADCA0 *arg0) {
     s32 resource = Text_GetString(0x16, 0);
     arg0->unk_0A = arg0->unk_0A - 1;
@@ -2034,6 +2063,7 @@ void func_84144BF4(unk_3ADCA0 *arg0) {
     Font_Printf(arg0->unk_0A, arg0->unk_0C, (s32 *)resource);
     Font_Printf(arg0->unk_0A + D_8419D7A0, arg0->unk_0C, (s32 *)resource);
 }
+#endif
 
 /* mkdraft:func_84144C88 begin */
 
@@ -2101,9 +2131,11 @@ void func_84144C88(unk_3ADCA0 *arg0) {
         case 17:
             func_84144B98(arg0);
             break;
+#ifndef VERSION_JP
         case 27:
             func_84144BF4(arg0);
             break;
+#endif
         }
     }
 }
@@ -2305,73 +2337,75 @@ void func_84145BA0(u8 arg0) {
     if (arg0) {
         gSPDisplayList(D_800D0510++, D_84186A60);
         func_84142EB0(D_841868E0);
+#ifndef VERSION_JP
         Font_ResetDrawState();
         Font_SetActive(2, -1);
         func_84144C88(D_84186908);
         Font_EndDraw();
+#endif
         return;
     }
     gSPDisplayList(D_800D0510++, D_841869A8);
     func_84140CFC(D_841861D8);
     func_84140CFC(D_84186200);
     gSPDisplayList(D_800D0510++, D_84186A20);
-    for (i = 0; i < 52; i++) {
+    for (i = 0; i < US_JP(52, 51); i++) {
         func_84140F1C(&D_84186188[i]);
     }
     gSPDisplayList(D_800D0510++, D_841869E0);
     func_8413F034();
-    for (i = 0; i < 52; i++) {
+    for (i = 0; i < US_JP(52, 51); i++) {
         func_84140F98(&D_84186188[i]);
     }
     func_8413EDCC();
-    for (i = 0; i < 52; i++) {
+    for (i = 0; i < US_JP(52, 51); i++) {
         func_84141020(&D_84186188[i]);
     }
     func_8413F1F8();
-    for (i = 0; i < 52; i++) {
+    for (i = 0; i < US_JP(52, 51); i++) {
         func_841410A0(&D_84186188[i]);
     }
     func_8413F27C();
-    for (i = 0; i < 52; i++) {
+    for (i = 0; i < US_JP(52, 51); i++) {
         func_84141BE0(&D_84186188[i]);
     }
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
-    for (i = 0; i < 52; i++) {
+    for (i = 0; i < US_JP(52, 51); i++) {
         func_84141F20(&D_84186188[i]);
     }
-    for (i = 0; i < 52; i++) {
+    for (i = 0; i < US_JP(52, 51); i++) {
         func_84141768(&D_84186188[i]);
     }
     func_8413F82C();
-    for (i = 0; i < 52; i++) {
+    for (i = 0; i < US_JP(52, 51); i++) {
         func_8414216C(&D_84186188[i]);
     }
     func_8413FA34();
-    for (i = 0; i < 52; i++) {
+    for (i = 0; i < US_JP(52, 51); i++) {
         func_841420A4(&D_84186188[i]);
     }
-    for (i = 0; i < 52; i++) {
+    for (i = 0; i < US_JP(52, 51); i++) {
         func_841427DC(&D_84186188[i]);
     }
-    for (i = 0; i < 52; i++) {
+    for (i = 0; i < US_JP(52, 51); i++) {
         func_84142B78(&D_84186188[i]);
     }
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
     func_8413FAB8();
-    for (i = 0; i < 52; i++) {
+    for (i = 0; i < US_JP(52, 51); i++) {
         func_84142DCC(&D_84186188[i]);
     }
     func_84142E44(D_841868B8);
     func_8413F300();
-    for (i = 0; i < 52; i++) {
+    for (i = 0; i < US_JP(52, 51); i++) {
         func_84143D8C(&D_84186188[i]);
     }
     func_8413E63C(0, 0, 0, 0);
-    for (i = 0; i < 52; i++) {
+    for (i = 0; i < US_JP(52, 51); i++) {
         func_84145B2C(&D_84186188[i]);
     }
     gSPDisplayList(D_800D0510++, D_80094DE0);
-    for (i = 0; i < 52; i++) {
+    for (i = 0; i < US_JP(52, 51); i++) {
         func_84145744(&D_84186188[i]);
     }
     gSPDisplayList(D_800D0510++, D_84186A60);
@@ -2380,7 +2414,7 @@ void func_84145BA0(u8 arg0) {
     func_841457C4(D_84186728);
     Font_ResetDrawState();
     Font_SetActive(2, -1);
-    for (i = 0; i < 52; i++) {
+    for (i = 0; i < US_JP(52, 51); i++) {
         func_84144C88(&D_84186188[i]);
     }
     Font_EndDraw();
@@ -2436,9 +2470,11 @@ u8 *func_841460C0(u8 arg0, u8 arg1, u8 arg2) {
     case 23: result = D_84186868; break;
     case 24: result = D_84186890; break;
     case 25: result = D_841868B8; break;
+#ifndef VERSION_JP
     case 27: result = D_84186908; break;
-    case 29: result = D_84186930; break;
-    case 28: result = &D_84186188[arg1 + 50]; break;
+#endif
+    case US_JP(29, 28): result = D_84186930; break;
+    case US_JP(28, 27): result = &D_84186188[arg1 + US_JP(50, 49)]; break;
     }
     return result;
 }
@@ -2650,10 +2686,12 @@ void func_84146AD4(unk_3ADCA0 *arg0) {
 
 extern u16 D_84186EE8, D_84186EEC;
 
+#ifndef VERSION_JP
 void func_84146AF0(unk_3ADCA0 *arg0) {
     arg0->unk_0A = D_84186EE8;
     arg0->unk_0C = D_84186EEC;
 }
+#endif
 
 void func_84146B0C(unk_3ADCA0 *arg0, s32 arg1) {
     switch (arg0->unk_00) {
@@ -2684,10 +2722,12 @@ void func_84146B0C(unk_3ADCA0 *arg0, s32 arg1) {
     case 21: func_84146A00(arg0); break;
     case 22: func_841469BC(arg0); break;
     case 18: func_84146A34(arg0); break;
-    case 28: func_84146A74(arg0); break;
+    case US_JP(28, 27): func_84146A74(arg0); break;
     case 25: func_84146AB8(arg0); break;
     case 26: func_84146AD4(arg0); break;
+#ifndef VERSION_JP
     case 27: func_84146AF0(arg0); break;
+#endif
     }
 }
 
@@ -2736,7 +2776,7 @@ void BattleUi_UpdateElementColor(unk_3ADCA0 *element, s32 palette_index) {
     case 13:
     case 14:
     case 15:
-    case 28:
+    case US_JP(28, 27):
         func_84146D98(element, D_84186F50 + BattleHud_GetSideControllerPort(element->unk_01, element->unk_02[0]) * 3);
         break;
     case 16:
@@ -3387,12 +3427,14 @@ void func_8414831C(u8 arg0) {
         offset++;
         D_84186188[offset - 1].unk_08 |= 1;
         D_84186188[offset - 1].unk_08 |= 2;
-    } while (offset != 52); // D_841869A8 ends the array
+    } while (offset != US_JP(52, 51)); // D_841869A8 ends the array
+#ifndef VERSION_JP
     if (arg0 != 0 && func_800061EC() == 0) {
         D_8419D7A0 = Font_MeasureTextExtent(2, -1, Text_GetString(22, 0)) + 80;
         D_84186188[48].unk_08 &= ~1;
         D_84186188[48].unk_08 &= ~2;
     }
+#endif
 }
 
 void func_84148410(void) {
@@ -3419,8 +3461,4 @@ s32 func_841484CC(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
     u8 *value;
     value = func_841460C0(arg0, arg1, arg2);
     return (value[8] & arg3) != 0;
-}
-
-s32 func_84148510(u8 *arg0) {
-    return 0;
 }

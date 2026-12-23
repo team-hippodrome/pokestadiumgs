@@ -228,7 +228,7 @@ s32 BattleSetup_SetModeCode(u16 arg0) { s32 result = 0; if (D_8009DF70 != 0) { (
 
 /* Returns the mode code stored by BattleSetup_SetModeCode (0xFFFF without a setup). pj64: returned 0x500 right after
  * Battle Now stored it. Called by the mode drivers and the battle engine
- * (//@src/fragments/battle_engine/fragment79_380A00.c). */
+ * (//@src/fragments/battle_engine/fragment79_381170.c). */
 s32 BattleSetup_GetModeCode(void) { s32 result = 0xFFFF; if (D_8009DF70 != 0) result = ((unk_D_8009DF70 *)D_8009DF70)->unk_00; return result; }
 
 /* Stores room arg0 (cup division, Castle room 5-24, Academy class 25-27; diaulos debug_battle.c CASTLE_FIRST_GYM and

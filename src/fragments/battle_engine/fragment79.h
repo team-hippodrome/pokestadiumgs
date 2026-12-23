@@ -202,7 +202,7 @@ typedef struct { u32 words[16]; unsigned int :4; unsigned int fixed_damage:1; un
 
 /* Visual state flags stored in BattleHeaderSide.flags (BattleSnapshot.sides[side].flags,
    offsets +0x12 / +0x22). Populated by BattleSnapshot_BuildHeader from BattleMonRuntime
-   and sBattleContext->weather (//@src/fragments/battle_engine/fragment79_3A4030.c) and
+   and sBattleContext->weather (//@src/fragments/battle_engine/fragment79_3A4250.c) and
    modified by BattleSnapshot_SetSideFlags / BattleSnapshot_ClearSideFlags. */
 typedef enum BattleSnapshotSideFlags {
     BATTLE_SNAPSHOT_SIDE_FLAG_SUBSTITUTE  = 0x01, // Active Substitute doll (model 0xFC; BattleMonRuntime +0x10 & 0x10)
@@ -236,7 +236,7 @@ extern BattleTrainerDialogueState sBattleTrainerDialogue[];
 
 /* Per-side HUD display cache (sSideDisplayStates[2]; size = 0x18) updated from queued
    BattleSnapshot changes by BattleSnapshot_UpdateDisplay / BattleSnapshot_ApplySideChanges
-   (//@src/fragments/battle_engine/fragment79_3A4030.c). Separate from the 3D scene actor
+   (//@src/fragments/battle_engine/fragment79_3A4250.c). Separate from the 3D scene actor
    (ActivePokemon) and live battle-thread mechanics state (BattleMonRuntime) so HUD HP bars
    and status icons stay synchronized with snapshot animation playback. */
 typedef struct BattleSnapshotDisplayState {
@@ -416,7 +416,7 @@ typedef struct {
     u8 unk0[0x3E];
     u16 hp;
     u16 hq;
-    u8 unk42[0x16];
+    u8 unk42[US_JP(0x16, 0x12)];
 } A59CMon;
 
 typedef struct {
@@ -466,7 +466,7 @@ typedef struct unk_D_8419D7C0 {
 
 extern unk_D_8419D7C0 D_8419D7C0[];
 
-typedef struct { u8 unk00[0x58]; } TeamRecord;
+typedef struct { u8 unk00[US_JP(0x58, 0x54)]; } TeamRecord;
 
 typedef struct unk_func_8414CB10 {
     /* 0x00 */ u8 *mon;
@@ -2793,7 +2793,7 @@ extern Vec3f D_8418C958[];
 
 /* Party Pokémon record stored in BattleTeam.party[6] and pointed to by sBattleActivePartyMons[side]
    (size = 0x58). Unpacked by GbMon_UnpackGen2Party / Pokemon_UnpackSaveRecord (//@src/615D0.c)
-   and populated by BattleParty_InitializeFallbackTeam (//@src/fragments/battle_engine/fragment79_3A4030.c). */
+   and populated by BattleParty_InitializeFallbackTeam (//@src/fragments/battle_engine/fragment79_3A4250.c). */
 struct BattleMon {
     /* 0x00 */ u8 species;
     /* 0x01 */ u8 heldItem;
@@ -2831,7 +2831,7 @@ struct BattleMon {
 
 /* Active in-battle Pokémon runtime state embedded at BattleTeam.activeMon (+0x438) and
    pointed to by sBattleActiveMons[side] (size = 0x54). Initialized by Battle_InitActiveMonFromParty
-   (//@src/fragments/battle_engine/fragment79_3A4030.c) and Battle_InitializeActivePokemon
+   (//@src/fragments/battle_engine/fragment79_3A4250.c) and Battle_InitializeActivePokemon
    (//@src/fragments/battle_engine/fragment79_393CA0.c). */
 struct BattleMonRuntime {
     /* 0x00 */ u8 species;
@@ -3497,7 +3497,7 @@ extern Vec3f D_84190020;
 /*
  * One record per animation ID, 304 in all: IDs 0-251 are move IDs (moves.h),
  * IDs 252-303 are animations queued by func_8410890C (for example 252-254,
- * 256, 284-287 and 300-301 from fragment79_380A00.c and fragment79_377F80.c).
+ * 256, 284-287 and 300-301 from fragment79_381170.c and fragment79_377F80.c).
  */
 //@src/fragments/battle_engine/fragment79_3749B0.c
 typedef struct MoveAnimRecord {
