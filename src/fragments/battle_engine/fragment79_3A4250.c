@@ -38,14 +38,14 @@ s32 BattleSnapshot_StepDelayTimer(u16 duration, s16 *start, u16 *timer) {
 /* The prefix used here; the full snapshot occupies 640 bytes. */
 
 /* Populates a 0x280-byte BattleSnapshot header with both sides' current visual state (species, pre-change HP, status, DVs, color, flags); called for every battle event and idle camera cut. */
-void BattleSnapshot_BuildHeader(BattleSnapshot *data, u8 arg1, u8 command) {
+void BattleSnapshot_BuildHeader(BattleSnapshot *data, u8 originating_side, u8 command) {
     s32 side;
     BattleMonRuntime **display;
     BattleMon **party;
     BattleSnapshot *change_base;
     BattleMon **end;
     BattleSnapshot *snapshot = data; // FAKE: local alias preserves IDO register allocation
-    snapshot->actorSide = arg1;
+    snapshot->actorSide = originating_side;
     snapshot->enabled = 1;
     snapshot->command = command;
     /* IDO schedules this prologue from the shared initializer/loop-entry line. */
