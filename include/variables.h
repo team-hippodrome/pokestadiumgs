@@ -2499,7 +2499,7 @@ extern u8 sSide0RootMenuKind[];
 extern u8 sSide1MenuPhase;
 extern u8 sBattlePhase;
 extern u8 D_84195279;
-extern s32 sBattleTurnNumber;
+extern s32 sBattleSelectionCount; // Completed selection phases: turn choices plus faint and Baton Pass replacements
 extern u8 D_84199DB8[];
 extern u8 sActiveSnapshotTextBlock[];
 extern u8 sActiveTextLineCount;

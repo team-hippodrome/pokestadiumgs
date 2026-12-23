@@ -609,7 +609,7 @@ s32 BattleSnapshot_TryQueueDialogue(void *arg0, u8 arg1, s16 arg2, u16 arg3, s32
     s32 result = 0;
     u8 *ptr;
 
-    if (sBattleTeams[arg1]->comActive == 0) {
+    if (sBattleTeams[arg1]->comProfileId == 0) {
         return result;
     }
     ptr = BattleDialogue_SelectEntry(arg1, (u8)arg4, (u8)arg5);
@@ -653,7 +653,7 @@ void BattleDialogue_ArmEvent(u8 arg0, u8 arg1) {
     BattleTeam *ptr = sBattleTeams[arg0];
     BattleTrainerDialogueState *base = &sBattleTrainerDialogue[arg0];
     u32 mask = 1 << arg1;
-    if (ptr->comActive != 0 && ptr->comActive != 0xFF && ptr->unk_011 == 0 && (base->availableMask & mask) != 0) {
+    if (ptr->comProfileId != 0 && ptr->comProfileId != 0xFF && ptr->unk_011 == 0 && (base->availableMask & mask) != 0) {
         base->armedMask |= mask;
     }
 }
@@ -720,7 +720,7 @@ void BattleDialogue_CollectEntriesForSide(u8 side) {
 void BattleDialogue_InitAllSides(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        if (sBattleTeams[i]->comActive != 0) {
+        if (sBattleTeams[i]->comProfileId != 0) {
             sBattleTrainerDialogue[i].availableMask = 0;
             BattleDialogue_RegisterDefaultEntries((u8)i);
             BattleDialogue_CollectEntriesForSide((u8)i);
@@ -1328,22 +1328,22 @@ void BattleHud_InitSideDisplayState(u8 arg0, BattleMon *arg1) {
     record->level = arg1->level;
 }
 
-/* Packs side arg0's chosen action (0..15) into the current turn's nibble in the battle replay buffer. */
+/* Packs side arg0's chosen action (0..15) into the current selection phase's nibble in the battle replay buffer. */
 void BattleReplay_RecordChoice(u8 arg0, u8 arg1) {
-    if (sBattleTurnNumber < 0x67) {
-        u8 field = sBattleContext->replayBuffer->unk_04[sBattleTurnNumber];
+    if (sBattleSelectionCount < 0x67) {
+        u8 field = sBattleContext->replayBuffer->unk_04[sBattleSelectionCount];
         u8 high = arg1 << 4;
-        sBattleContext->replayBuffer->unk_04[sBattleTurnNumber] =
+        sBattleContext->replayBuffer->unk_04[sBattleSelectionCount] =
             arg0 ? ((field & 0xF0) | (arg1 & 0xF)) : ((field & 0xF) | high);
     }
 }
-/* Unpacks side arg0's recorded action nibble for the current turn from the battle replay buffer. */
+/* Unpacks side arg0's recorded action nibble for the current selection phase from the battle replay buffer. */
 s32 BattleReplay_ReadChoice(u8 arg0) {
     s32 selected;
     s32 result;
     u8 packed;
-    result = sBattleTurnNumber;
-    //!bug Falls off the end without returning when turn index >= 0x67.
+    result = sBattleSelectionCount;
+    //!bug Falls off the end without returning when the selection index >= 0x67.
     if (result < 0x67) {
         packed = sBattleContext->replayBuffer->unk_04[result];
         if (arg0) {
@@ -2253,8 +2253,8 @@ void BattleSelection_HandleQuitDialogInput(u8 arg0) {
         if (current != 0) {
             Audio_PlayCue(9);
             sBattleContext->winnerSide = arg0 + 3;
-            if (sBattleContext->replayMode == 1 && sBattleTurnNumber < 104) {
-                sBattleContext->replayBuffer->unk_6B = sBattleTurnNumber;
+            if (sBattleContext->replayMode == 1 && sBattleSelectionCount < 104) {
+                sBattleContext->replayBuffer->unk_6B = sBattleSelectionCount;
             }
             Battle_StartExitFadeOut(20);
         } else {
@@ -2429,7 +2429,7 @@ void BattleSelection_UpdateAllSides(void) {
             if (sSideSelectionStates[i].uiReady != 0) {
                 active = sBattleComControlEnabled[i] != 0;
                 if (active)
-                    active = sBattleTeams[i]->comActive != 0;
+                    active = sBattleTeams[i]->comProfileId != 0;
                 if (mode)
                     BattleSelection_UpdateReplayDriver((u8)i);
                 else if (sBattleDemoMode[0] != 0)
@@ -2497,8 +2497,8 @@ void Battle_StartEndSequence(u8 arg0, u16 arg1) {
     BattleHud_SendWidgetCommand(1, 0, 0, 4, 1);
     BattleHud_SendWidgetCommand(1, 1, 0, 4, 1);
     sBattlePhase = 6;
-    if ((sBattleContext->replayMode == 1) && (sBattleTurnNumber < 104)) {
-        sBattleContext->replayBuffer->unk_6B = sBattleTurnNumber;
+    if ((sBattleContext->replayMode == 1) && (sBattleSelectionCount < 104)) {
+        sBattleContext->replayBuffer->unk_6B = sBattleSelectionCount;
     }
     BattleHud_SendWidgetCommand(24, 0, 0, 10, 0);
 }
@@ -2538,10 +2538,10 @@ void Battle_UpdatePhase(void) {
                 if (sSideSelectionStates[1].rootMenuKind != 12)
                     BattleReplay_RecordChoice(1, sBattleTeams[1]->selectedCommand);
             }
-            if (sBattleTurnNumber + 1 >= 256)
-                sBattleTurnNumber = 254;
-            sBattleTurnNumber++;
-            if (sBattleContext->replayMode == 2 && sBattleTurnNumber >= sBattleContext->replayBuffer->unk_6B) {
+            if (sBattleSelectionCount + 1 >= 256)
+                sBattleSelectionCount = 254;
+            sBattleSelectionCount++;
+            if (sBattleContext->replayMode == 2 && sBattleSelectionCount >= sBattleContext->replayBuffer->unk_6B) {
                 sBattleTimeLimitReached = 1;
             }
             if (sSideSelectionStates[0].rootMenuKind == 5 || sSideSelectionStates[1].rootMenuKind == 5) {
@@ -2602,9 +2602,9 @@ void Battle_UpdatePhase(void) {
         BattleThread_SendSyncMessage((OSMesg)0x4B495054);
         break;
     case 5:
-        if (sSideSelectionStates[0].menuPhase < 11 && sBattleTeams[0]->comActive != 0 && sBattleComControlEnabled[0] != 0)
+        if (sSideSelectionStates[0].menuPhase < 11 && sBattleTeams[0]->comProfileId != 0 && sBattleComControlEnabled[0] != 0)
             BattleCom_DecideSideTurn(0);
-        if (sSideSelectionStates[1].menuPhase < 11 && sBattleTeams[1]->comActive != 0 && sBattleComControlEnabled[1] != 0)
+        if (sSideSelectionStates[1].menuPhase < 11 && sBattleTeams[1]->comProfileId != 0 && sBattleComControlEnabled[1] != 0)
             BattleCom_DecideSideTurn(1);
         if (sBattleTimerState[0].flags & 2) {
             sBattleTurnTimerExpired = 0;
@@ -2989,7 +2989,7 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
     sBattlePhase = 2;
     D_84195279 = 2;
     sIdleCameraStep = 2;
-    sBattleTurnNumber = 0;
+    sBattleSelectionCount = 0;
     sBattleDemoTeamsGenerated = 0;
     sBattleReplayAborted = 0;
     sBattleContext = (void *)arg1;
@@ -3016,7 +3016,7 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
                 sBattleTeams[i]->activePartyIndex = 0;
                 sBattleActivePartyMons[i] = sBattleTeams[i]->party;
                 sBattleActiveMons[i] = &sBattleTeams[i]->activeMon;
-                sBattleTeams[i]->comActive = 0;
+                sBattleTeams[i]->comProfileId = 0;
             }
             *(struct BattleName *)sBattleTeams[0]->trainerName = *(struct BattleName *)US_JP("Pokemon", "ポケスタ");
             *(struct BattleName *)sBattleTeams[1]->trainerName = *(struct BattleName *)US_JP("Stadium", "きんぎん");

@@ -2871,7 +2871,7 @@ struct BattleMonRuntime {
     /* 0x42 */ u16 modifiedSpecialAttack;
     /* 0x44 */ u16 modifiedSpecialDefense;
     /* 0x46 */ u16 substituteHp;
-    /* 0x48 */ u16 turnStartHp;
+    /* 0x48 */ u16 hpAtLastSwitchIn; // HP when this Pokemon came in; refreshed when the opponent sends one in (Battle_QueueSwitchInHpMessage), not each turn
     /* 0x4A */ u16 unk_4A;
     /* 0x4C */ s32 effectCounter; // Bide damage accumulator / multi-hit count
     /* 0x50 */ ColorAdjustment colorAdjustment;
@@ -2886,11 +2886,11 @@ typedef struct BattleMonRuntimeStats {
 
 /* Per-side battle team block pointed to by sBattleTeams[side] (size = 0x4E0 / 1248 bytes).
    Two contiguous BattleTeam blocks form the first 0x9C0 bytes of BattleSetupContext. */
-/* Recorded battle: the RNG seed and one choice nibble per side for each turn. */
+/* Recorded battle: the RNG seed and one choice nibble per side for each selection phase (turns, faint replacements and Baton Pass). */
 typedef struct unk_BattleContext_9D8 {
     /* 0x00 */ u32 unk_00; // osGetCount() at battle start, passed to Battle_SeedRandomByteBuffer
-    /* 0x04 */ u8 unk_04[0x67]; // per turn; high nibble side 0, low nibble side 1
-    /* 0x6B */ u8 unk_6B; // sBattleTurnNumber at the end of the recording
+    /* 0x04 */ u8 unk_04[0x67]; // per selection phase; high nibble side 0, low nibble side 1
+    /* 0x6B */ u8 unk_6B; // sBattleSelectionCount at the end of the recording
 } unk_BattleContext_9D8; // size = 0x6C
 
 /* AI weights of one side, copied to BattleTeam (BattleCom_GetTrainerProfile returns them). */
@@ -2989,7 +2989,7 @@ struct BattleTeam {
     /* 0x228 */ u8 unk_228[US_JP(0x210, 0x1F8)];
     /* 0x438 */ BattleMonRuntime activeMon;
     /* 0x48C */ char trainerName[14];
-    /* 0x49A */ u8 comActive;
+    /* 0x49A */ u8 comProfileId; // 0 = human, 1.. = 1-based record of the COM profile table D_15833A0, 0xFF = profile not loaded and no trainer dialogue
     /* 0x49B */ u8 unk_49B;
     /* 0x49C */ unk_BattleTeam_49C unk_49C;
 }; // size = 0x4E0 (JP 0x4B0)

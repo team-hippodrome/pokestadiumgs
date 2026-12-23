@@ -1146,9 +1146,9 @@ void BattleContext_RecordFaintOrder(u8 arg0, u8 arg1) {
     sBattleContext->faintOrder[slot] = ((arg0 & 1) << 4) | (arg1 & 0xF);
 }
 
-/* Returns 1 if the side is controlled by a valid COM trainer (0 < comActive < 0xFF) and trainer speech is not suppressed (unk_011 == 0). */
+/* Returns 1 if the side is controlled by a valid COM trainer (0 < comProfileId < 0xFF) and trainer speech is not suppressed (unk_011 == 0). */
 s32 BattleDialogue_CanComSpeak(u8 arg0) {
-    u8 x = sBattleTeams[arg0]->comActive;
+    u8 x = sBattleTeams[arg0]->comProfileId;
 
     if (sBattleTeams[arg0]->unk_011 != 0) {
         return 0;
@@ -4539,14 +4539,14 @@ void BattleCommand_EmitStandardImpact(void) {
         }
     }
     if ((s16) sBattleLastAppliedDamage > 0) {
-        if (sBattleTeams[sBattleAttackerSide]->comActive != 0) {
+        if (sBattleTeams[sBattleAttackerSide]->comProfileId != 0) {
             if (func_800630C0(sBattleCurrentMoveId) != 0) {
                 func_841562BC(sBattleDefenderSide, sBattleTeams[sBattleDefenderSide]->activePartyIndex, 1);
             } else {
                 func_841562BC(sBattleDefenderSide, sBattleTeams[sBattleDefenderSide]->activePartyIndex, 4);
             }
         }
-        if (sBattleTeams[sBattleDefenderSide]->comActive != 0) {
+        if (sBattleTeams[sBattleDefenderSide]->comProfileId != 0) {
             if (func_800630C0(sBattleCurrentMoveId) != 0) {
                 func_841562BC(sBattleAttackerSide, sBattleTeams[sBattleAttackerSide]->activePartyIndex, 0);
             } else {
@@ -4794,7 +4794,7 @@ void Battle_InitializeActivePokemon(u8 arg0, u8 arg1) {
     out->modifiedSpeed = rec->speed;
     out->modifiedSpecialAttack = rec->specialAttack;
     out->modifiedSpecialDefense = rec->specialDefense;
-    out->turnStartHp = rec->hp;
+    out->hpAtLastSwitchIn = rec->hp;
     out->colorAdjustment = Model_ComputeNicknameColorVariant(rec);
     if (rec->statusCondition & STATUS_PARALYSIS) out->modifiedSpeed >>= 2;
     if (rec->statusCondition & STATUS_BURN) out->modifiedAttack >>= 1;
@@ -5403,7 +5403,7 @@ void Battle_QueueHpLossFeedback(u8 side) {
     func_8004C54C(26, sBattleActivePartyMons[(unsigned int)side]->nickname);
     opponent_side = 1 - side;
     hp_loss_percent =
-        (sBattleActiveMons[opponent_side]->turnStartHp -
+        (sBattleActiveMons[opponent_side]->hpAtLastSwitchIn -
          sBattleActivePartyMons[opponent_side]->hp) *
         100 / sBattleActivePartyMons[opponent_side]->maxHp;
     if (hp_loss_percent <= 0) {
@@ -5461,9 +5461,9 @@ void Battle_QueueSwitchInHpMessage(u8 arg0, s32 arg1, s32 arg2) {
         message = 22;
         BattleSnapshot_BuildCurrentHeader(arg0, 34);
     } else {
-        sBattleActiveMons[1 - arg0]->turnStartHp = sBattleActivePartyMons[1 - arg0]->hp;
-        if (sBattleActiveMons[arg0]->turnStartHp == 0) {
-            sBattleActiveMons[arg0]->turnStartHp = sBattleActivePartyMons[arg0]->hp;
+        sBattleActiveMons[1 - arg0]->hpAtLastSwitchIn = sBattleActivePartyMons[1 - arg0]->hp;
+        if (sBattleActiveMons[arg0]->hpAtLastSwitchIn == 0) {
+            sBattleActiveMons[arg0]->hpAtLastSwitchIn = sBattleActivePartyMons[arg0]->hp;
         }
         ratio = sBattleActivePartyMons[1 - arg0]->hp * 25 / (sBattleActivePartyMons[1 - arg0]->maxHp >> 2);
         if (ratio >= 70 || sBattleActivePartyMons[1 - arg0]->hp == 0) {
@@ -5710,7 +5710,7 @@ void Battle_InitializeBattleState(void) {
         sBattleActiveMons[i]->unk_13[5] = 0;
         sBattleActiveMons[i]->unk_13[6] = 0;
         sBattleActiveMons[i]->unk_13[7] = 0;
-        sBattleActiveMons[i]->turnStartHp = sBattleActivePartyMons[i]->hp;
+        sBattleActiveMons[i]->hpAtLastSwitchIn = sBattleActivePartyMons[i]->hp;
         BattleStats_ResetSideStages(i);
     }
     if (sBattleContext->demoMode == 0) {

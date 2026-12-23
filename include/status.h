@@ -80,7 +80,7 @@
 /* 0x08: unused in fragment79. */
 #define SUBSTATUS4_SUBSTITUTE 0x10   /* Set by BattleEffect_ApplySubstitute; redirects damage to substituteHp and blocks status moves. */
 #define SUBSTATUS4_RECHARGE 0x20     /* Set by BattleEffect_SetRechargeFlag (Hyper Beam); skips next action in BattleTurn_CheckMoveStatus. */
-#define SUBSTATUS4_RAGE 0x40         /* Set by BattleCommand_SetRageFlag; raises Attack when hit in BattleEffect_BuildTargetRage. */
+#define SUBSTATUS4_RAGE 0x40         /* Set by BattleCommand_SetRageFlag; each hit taken raises the Rage counter (unk_1D) in BattleEffect_BuildTargetRage, and BattleCommand_ScaleRageDamage multiplies damage by counter + 1. Attack is not raised. */
 #define SUBSTATUS4_LEECH_SEED 0x80   /* Set by BattleEffect_ApplyLeechSeed; drains 1/8 max HP per turn and cleared by Rapid Spin. */
 
 /*

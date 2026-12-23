@@ -39,14 +39,14 @@ s32 BattleCom_HasTrainerProfileFlag(u8 arg0, u32 arg1) {
     return (sBattleTeams[arg0]->unk_49C.unk_00 & arg1) != 0;
 }
 
-/* Loads COM trainer profiles for both battle sides using each team's comActive ID. */
+/* Loads COM trainer profiles for both battle sides using each team's comProfileId. */
 void BattleCom_LoadBothTrainerProfiles(void) {
     s32 i;
     BattleTeam **p;
     p = sBattleTeams;
     i = 0;
     do {
-        BattleCom_LoadTrainerProfile(i, (*p)->comActive);
+        BattleCom_LoadTrainerProfile(i, (*p)->comProfileId);
         i++;
         p++;
     } while (i != 2);
