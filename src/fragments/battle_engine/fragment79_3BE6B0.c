@@ -1,82 +1,86 @@
 #include "global.h"
 #include "fragment79.h"
 
-extern void func_8414FC30(u8 *, u8);
+extern void BattleCom_CalcMoveExecutionChance(u8 *, u8);
 extern void func_84150268(u8 *, u8);
-extern void func_8414D198(u8 *, u8);
-extern void func_84153E28(u8 *, u8);
+extern void BattleCom_PlanMoveDamageAndHeal(u8 *, u8);
+extern void BattleCom_ScoreMoveSecondaryEffect(u8 *, u8);
 extern void func_8414D348(u8 *, u8);
-void func_8414EE20(u8 *arg0, u8 arg1) {
-    func_8414FC30(arg0, (u8)arg1);
+/* Evaluates one side's execution chance, accuracy, damage/recovery, secondary effects, and residual damage for a branch. */
+void BattleCom_EvalSideTurnStep(u8 *arg0, u8 arg1) {
+    BattleCom_CalcMoveExecutionChance(arg0, (u8)arg1);
     func_84150268(arg0, (u8)arg1);
-    func_8414D198(arg0, (u8)arg1);
-    func_84153E28(arg0, (u8)arg1);
+    BattleCom_PlanMoveDamageAndHeal(arg0, (u8)arg1);
+    BattleCom_ScoreMoveSecondaryEffect(arg0, (u8)arg1);
     func_8414D348(arg0, (u8)arg1);
 }
 
-/* mkdraft:func_8414EE88 begin */
-u8 func_84148C74(u8);
-u8 func_841493F4(void);
-void func_8414ED5C(u8 *);
-void func_84150330(u8 *, u8);
+/* mkdraft:BattleCom_SimulateStayBranches begin */
+u8 BattleCom_PredictBestAttackMove(u8);
+u8 BattleCom_GetPredictedSwitchScore(void);
+void BattleCom_ResolveStayTurnEffects(u8 *);
+void BattleCom_ApplySpikesSwitchDamage(u8 *, u8);
 
-void func_8414EE88(unk_D_8419D7C0 *arg0) {
+/* Simulates a stay-in candidate across opponent-stay and (if likely) opponent-switch probability branches. */
+void BattleCom_SimulateStayBranches(unk_D_8419D7C0 *arg0) {
     u8 side;
     u8 other_side;
     u8 count;
     u8 *plan;
     u8 amount;
     s32 count_word;
-    side = func_84154B24();
+    side = BattleCom_GetDecidingSide();
     other_side = (1 - side) & 0xFF;
-    count = func_841493F4();
+    count = BattleCom_GetPredictedSwitchScore();
     BattleState_PushSnapshot();
-    plan = func_8414C98C(arg0);
+    plan = BattleCom_AllocPlanBranch(arg0);
     count_word = count;
-    func_8414C9AC(plan, (0xFF - count) & 0xFF);
-    *(u8 *)((u32)plan + (u32)other_side + 6) = func_84148C74(other_side);
-    if (func_8414C858(plan) != 0) {
+    BattleCom_InitPlanBranchHeader(plan, (0xFF - count) & 0xFF);
+    *(u8 *)((u32)plan + (u32)other_side + 6) = BattleCom_PredictBestAttackMove(other_side);
+    if (BattleCom_DoesComActFirst(plan) != 0) {
         plan[5] = side;
     } else {
         plan[5] = other_side;
     }
-    func_8414EE20(plan, side);
-    func_8414EE20(plan, other_side);
-    func_8414ED5C(plan);
-    func_841557B0();
+    BattleCom_EvalSideTurnStep(plan, side);
+    BattleCom_EvalSideTurnStep(plan, other_side);
+    BattleCom_ResolveStayTurnEffects(plan);
+    BattleCom_PopSimSnapshot();
     if (count_word > 0) {
         BattleState_PushSnapshot();
-        plan = func_8414C98C(arg0);
+        plan = BattleCom_AllocPlanBranch(arg0);
         plan[1] = plan[1] | 4;
-        func_8414C9AC(plan, count);
+        BattleCom_InitPlanBranchHeader(plan, count);
         BattlePlan_ApplyPursuitMultiplier(plan, side);
-        *(u8 *)((u32)plan + (u32)other_side + 2) = func_841493E8();
-        amount = func_841493E8();
-        func_84154820(other_side, amount);
-        func_84150330(plan, other_side);
-        func_8414EE20(plan, side);
-        func_841557B0();
+        *(u8 *)((u32)plan + (u32)other_side + 2) = BattleCom_GetPredictedSwitchSlot();
+        amount = BattleCom_GetPredictedSwitchSlot();
+        BattleCom_SimSwitchSideActiveMon(other_side, amount);
+        BattleCom_ApplySpikesSwitchDamage(plan, other_side);
+        BattleCom_EvalSideTurnStep(plan, side);
+        BattleCom_PopSimSnapshot();
     }
 }
-/* mkdraft:func_8414EE88 end */
+/* mkdraft:BattleCom_SimulateStayBranches end */
 
-void func_8414EFD0(unk_D_8419D7C0 *arg0) {
+/* Resets branch count and runs stay-in turn simulation for a candidate move plan. */
+void BattleCom_SimulateStayCandidate(unk_D_8419D7C0 *arg0) {
     arg0->unk_01 = 0;
-    func_8414EE88(arg0);
+    BattleCom_SimulateStayBranches(arg0);
 }
 
-/* mkdraft:func_8414EFF0 begin */
+/* mkdraft:BattleCom_SimulateSwitchCandidate begin */
 extern void BattleEffects_PlanResidualDamage(u8 *state, u8 side);
-extern u8 func_84148C74(u8);
-extern void func_8414D198(u8 *arg0, u8 arg1);
-extern void func_8414D51C(u8 *arg0, u8 arg1);
-extern void func_8414D610(u8 *arg0, u8 arg1);
-extern void func_8414EDB4(u8 *arg0);
-extern void func_8414FC30(u8 *arg0, u8 arg1);
-extern void func_84150330(u8 *plan, u8 side);
-extern void func_84153E28(u8 *arg0, u8 arg1);
+extern u8 BattleCom_PredictBestAttackMove(u8);
+extern void BattleCom_PlanMoveDamageAndHeal(u8 *arg0, u8 arg1);
+extern void BattleCom_ToggleChargeTurnFlags(u8 *arg0, u8 arg1);
+extern void BattleCom_ApplyResidualDamageToHp(u8 *arg0, u8 arg1);
+extern void BattleCom_ResolveSwitchTurnEffects(u8 *arg0);
+extern void BattleCom_CalcMoveExecutionChance(u8 *arg0, u8 arg1);
+extern void BattleCom_ApplySpikesSwitchDamage(u8 *plan, u8 side);
+extern void BattleCom_ScoreMoveSecondaryEffect(u8 *arg0, u8 arg1);
 
-void func_8414EFF0(unk_D_8419D7C0 *arg0) {
+/* Simulates a switch-in candidate including forced-switch handling, voluntary switch incoming hit, Pursuit, Spikes, and next-turn exchange. */
+void BattleCom_SimulateSwitchCandidate(unk_D_8419D7C0 *arg0) {
     u8 side;
     u8 other;
     u8 *state;
@@ -87,61 +91,61 @@ void func_8414EFF0(unk_D_8419D7C0 *arg0) {
     u8 *other_slot;
     u8 m5;
 
-    side = func_84154B24();
+    side = BattleCom_GetDecidingSide();
     other = (1 - side) & 0xFF;
     arg0->unk_01 = 0;
     BattleState_PushSnapshot();
     if (arg0->unk_00 & 4) {
-        state = func_8414C98C(arg0);
-        if (func_84154B64(other)->hp == 0) {
-            m1 = func_841493E8();
+        state = BattleCom_AllocPlanBranch(arg0);
+        if (BattleCom_GetSimActiveMon(other)->hp == 0) {
+            m1 = BattleCom_GetPredictedSwitchSlot();
             *(u8 *)((u32)state + (u32)other + 2) = m1;
-            m2 = func_841493E8();
-            func_84154820(other, m2);
-            func_84150330(state, other);
+            m2 = BattleCom_GetPredictedSwitchSlot();
+            BattleCom_SimSwitchSideActiveMon(other, m2);
+            BattleCom_ApplySpikesSwitchDamage(state, other);
         }
         m5 = *(u8 *)((u32)state + (u32)side + 2);
         other_slot = (u8 *)((u32)state + (u32)other);
-        func_84154820(side, m5);
-        func_84150330(state, side);
+        BattleCom_SimSwitchSideActiveMon(side, m5);
+        BattleCom_ApplySpikesSwitchDamage(state, side);
     } else {
-        state = func_8414C98C(arg0);
+        state = BattleCom_AllocPlanBranch(arg0);
         state[1] = state[1] | 3;
-        *(u8 *)((u32)state + (u32)other + 6) = func_84148C74(other);
+        *(u8 *)((u32)state + (u32)other + 6) = BattleCom_PredictBestAttackMove(other);
         BattlePlan_ApplyPursuitMultiplier(state, other);
-        func_84154820(side, *(u8 *)((u32)state + (u32)side + 2));
-        func_84150330(state, side);
-        func_8414C9AC(state, 0xFF);
-        func_8414FC30(state, other);
+        BattleCom_SimSwitchSideActiveMon(side, *(u8 *)((u32)state + (u32)side + 2));
+        BattleCom_ApplySpikesSwitchDamage(state, side);
+        BattleCom_InitPlanBranchHeader(state, 0xFF);
+        BattleCom_CalcMoveExecutionChance(state, other);
         BattlePlan_UpdateMoveAccuracy(state, other);
-        func_8414D198(state, other);
-        func_84153E28(state, other);
-        func_8414D51C(state, other);
+        BattleCom_PlanMoveDamageAndHeal(state, other);
+        BattleCom_ScoreMoveSecondaryEffect(state, other);
+        BattleCom_ToggleChargeTurnFlags(state, other);
         BattleEffects_PlanResidualDamage(state, other);
-        func_8414D610(state, other);
-        other_slot = (u8 *)((u32)(state = func_8414C98C(arg0)) + (u32)other);
+        BattleCom_ApplyResidualDamageToHp(state, other);
+        other_slot = (u8 *)((u32)(state = BattleCom_AllocPlanBranch(arg0)) + (u32)other);
     }
     if (sBattleContext->weatherTurns == 1) {
-        func_84154B0C()->unk_198 = 0;
+        BattleCom_GetSimBattleState()->unk_198 = 0;
     }
-    if (func_84154B64(other)->hp == 0) {
-        m3 = func_841493E8();
+    if (BattleCom_GetSimActiveMon(other)->hp == 0) {
+        m3 = BattleCom_GetPredictedSwitchSlot();
         other_slot[2] = m3;
-        m4 = func_841493E8();
-        func_84154820(other, m4);
-        func_84150330(state, other);
+        m4 = BattleCom_GetPredictedSwitchSlot();
+        BattleCom_SimSwitchSideActiveMon(other, m4);
+        BattleCom_ApplySpikesSwitchDamage(state, other);
     }
     state[1] = state[1] | 2;
-    func_8414C9AC(state, 0xFF);
-    other_slot[6] = func_84148C74(other);
-    if (func_8414C858(state) != 0) {
+    BattleCom_InitPlanBranchHeader(state, 0xFF);
+    other_slot[6] = BattleCom_PredictBestAttackMove(other);
+    if (BattleCom_DoesComActFirst(state) != 0) {
         state[5] = side;
     } else {
         state[5] = other;
     }
-    func_8414EE20(state, side);
-    func_8414EE20(state, other);
-    func_8414EDB4(state);
-    func_841557B0();
+    BattleCom_EvalSideTurnStep(state, side);
+    BattleCom_EvalSideTurnStep(state, other);
+    BattleCom_ResolveSwitchTurnEffects(state);
+    BattleCom_PopSimSnapshot();
 }
-/* mkdraft:func_8414EFF0 end */
+/* mkdraft:BattleCom_SimulateSwitchCandidate end */

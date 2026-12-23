@@ -4,20 +4,23 @@
 #include "3EA20.h"
 #include "36300.h"
 
-f32 *func_841202D0(f32 *arg0, f32 *arg1) {
+/* Copies a three-float vector from arg1 to arg0 and returns arg0. */
+f32 *BattleAnim_Vec3fCopy(f32 *arg0, f32 *arg1) {
     arg0[0] = arg1[0];
     arg0[1] = arg1[1];
     arg0[2] = arg1[2];
     return arg0;
 }
 
-s16 *func_841202F0(s16 *arg0, s16 *arg1) {
+/* Copies a three-s16 vector from arg1 to arg0 and returns arg0. */
+s16 *BattleAnim_Vec3sCopy(s16 *arg0, s16 *arg1) {
     arg0[0] = arg1[0];
     arg0[1] = arg1[1];
     arg0[2] = arg1[2];
     return arg0;
 }
 
+/* Steps signed 16-bit value *arg0 toward target arg1 by at most abs(arg2), returning 0 when equal or 1 while still moving. */
 s32 BattleAnim_StepToS16(s16* arg0, s16 arg1, s16 arg2) {
     s16 temp_v0 = arg1 - *arg0;
 
@@ -48,13 +51,15 @@ s32 BattleAnim_StepToS16(s16* arg0, s16 arg1, s16 arg2) {
     return 1;
 }
 
-void func_841203B4(f32 *arg0, f32 arg1, f32 arg2) {
+/* Exponentially interpolates *arg0 toward arg1 by fraction arg2 and snaps values within +-0.001 to 0.0f. */
+void BattleAnim_ApproachF(f32 *arg0, f32 arg1, f32 arg2) {
     *arg0 = *arg0 + (arg1 - *arg0) * arg2;
     if (*arg0 < D_84189C30 && *arg0 > D_84189C38) {
         *arg0 = 0.0f;
     }
 }
 
+/* Sets arg0->x and arg0->z from polar radius arg1 and binary angle arg2 using cosine for X and sine for Z. */
 void BattleAnim_Vec3fSetPolarXZ(Vec3f *arg0, f32 arg1, s16 arg2) {
     s32 index;
 
@@ -63,6 +68,7 @@ void BattleAnim_Vec3fSetPolarXZ(Vec3f *arg0, f32 arg1, s16 arg2) {
     arg0->z = D_80087E50[index] * arg1;
 }
 
+/* Initializes an actor's sway-physics launch speed, planar/vertical velocity components from angle arg2, and damping (0.01). */
 void BattleAnim_InitSwayOffset(ActivePokemon *arg0, f32 arg1, s16 arg2) {
     (arg0->launchSpeed) = arg1;
     (arg0->unk_5F0.z) = D_80088E50[(u16) arg2 >> 4] * arg1;
@@ -75,7 +81,7 @@ void BattleAnim_InitSwayOffset(ActivePokemon *arg0, f32 arg1, s16 arg2) {
 // The callers in this file declare arg1 (target speed) and arg2 (step) as s32 and pass
 // IEEE float bit patterns, so both are read back here as f32.
 // Field names follow the Pokemon Stadium twin's BattlePlayerEntity (launchSpeed, swayDamping).
-void func_841204BC(ActivePokemon *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
+void BattleAnim_UpdateSwayPhysics(ActivePokemon *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     f32 sp54;
     f32 sp50;
     UNUSED f32 sp4C;
@@ -111,7 +117,8 @@ void func_841204BC(ActivePokemon *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) 
     Vec3f_AddInPlace(&arg0->displayObject.unk_024, &sp3C);
 }
 
-void func_8412060C(ActivePokemon *arg0) {
+/* Hides both afterimage display objects attached to actor arg0 by clearing their visibility bit 0. */
+void BattleAnim_HideActorAfterimages(ActivePokemon *arg0) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
@@ -119,175 +126,188 @@ void func_8412060C(ActivePokemon *arg0) {
     }
 }
 
-void func_8412063C(ActivePokemon *arg0) {
-    func_8411EFE4(arg0);
-    Vec3f_SetComponentsDuplicate(&(D_841911E0->camera)->unk_60.up, 0.0f, 1.0f, 0.0f);
+/* Resets actor position, scale, texture mode, transform ID, afterimages, and restores the main camera up vector to (0, 1, 0). */
+void BattleAnim_ResetActorAndCameraUp(ActivePokemon *arg0) {
+    BattleActor_ResetStagePosition(arg0);
+    Vec3f_SetComponentsDuplicate(&(sMainCamController->camera)->unk_60.up, 0.0f, 1.0f, 0.0f);
     Vec3f_SetComponentsDuplicate(&arg0->displayObject.unk_030, 1.0f, 1.0f, 1.0f);
     (arg0->displayObject.unk_000.unk_02) &= 0xFFFD;
-    func_8412060C(arg0);
+    BattleAnim_HideActorAfterimages(arg0);
     (arg0->displayObject.textureMode) = 0;
     (arg0->unk_61F) = 0xFF;
 }
 
-void func_841206D0(ActivePokemon *arg0)
+/* Clears an actor's active movement transform type (0xFF), clears transform render flag bit 1, and hides its afterimages. */
+void BattleAnim_ClearActorTransformState(ActivePokemon *arg0)
 {
   arg0->displayObject.unk_000.unk_02 = (u8) ((arg0->displayObject.unk_000.unk_02) & 0xFFFD);
   arg0->unk_61F = 0xFF;
-  func_8412060C(arg0);
+  BattleAnim_HideActorAfterimages(arg0);
 }
 
+/* Repositions an actor and reconciles its visibility, flying altitude, underground hiding, fainted hiding, and sleep/freeze status VFX with snapshot flags. */
 void BattleAnim_InitActorFromActionFlags(ActivePokemon *arg0) {
-    func_8411EFE4(arg0);
+    BattleActor_ResetStagePosition(arg0);
     Vec3f_SetComponentsDuplicate(&arg0->displayObject.unk_030, 1.0f, 1.0f, 1.0f);
-    if ((D_84193DD0->sides[func_8411E1F8(arg0)].flags & BATTLE_SNAPSHOT_SIDE_FLAG_FLYING) != 0 || (arg0->unk_7F4 & 8) != 0) {
+    if ((sActiveSnapshotPtr->sides[BattleActor_GetSideIndex(arg0)].flags & BATTLE_SNAPSHOT_SIDE_FLAG_FLYING) != 0 || (arg0->unk_7F4 & 8) != 0) {
         arg0->displayObject.unk_024.y = arg0->unk_650 + 200.0f;
     }
-    if ((D_84193DD0->sides[func_8411E1F8(arg0)].flags & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) {
-        if (arg0->displayObject.modelId != 50 && arg0->displayObject.modelId != 51) func_8411EE74(arg0);
+    if ((sActiveSnapshotPtr->sides[BattleActor_GetSideIndex(arg0)].flags & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) {
+        if (arg0->displayObject.modelId != 50 && arg0->displayObject.modelId != 51) BattleActor_HideAndPauseStatusVfx(arg0);
     }
     arg0->displayObject.textureMode = 0;
-    if ((D_84193DD0->sides[func_8411E1F8(arg0)].status & 7) != 0 && arg0->displayObject.modelId != 252) func_84108F88(arg0, 2);
-    if (D_84193DD0->sides[func_8411E1F8(arg0)].status == 32 && arg0->displayObject.modelId != 252) func_84108F88(arg0, 1);
-    if ((arg0->unk_7F4 & 4) != 0) func_8411EE74(arg0);
-    if ((arg0->displayObject.unk_054.unk_02 & 1) != 0 && (arg0->unk_7F4 & 2) == 0 && (arg0->unk_7F4 & 1) == 0) func_84112290(arg0);
-    if (D_84193DD0->sides[func_8411E1F8(arg0)].hp == 0) func_8411EE74(arg0);
-    if ((D_84193DD0->sides[func_8411E1F8(arg0)].status & 7) != 0 && (arg0->displayObject.unk_000.unk_01 & 1) == 0) func_84108E00(arg0, 2);
-    if (D_84193DD0->sides[func_8411E1F8(arg0)].status == 32 && (arg0->displayObject.unk_000.unk_01 & 1) == 0) func_84108E00(arg0, 1);
+    if ((sActiveSnapshotPtr->sides[BattleActor_GetSideIndex(arg0)].status & 7) != 0 && arg0->displayObject.modelId != 252) BattleAnim_ShowOwnerStatusEffect(arg0, 2);
+    if (sActiveSnapshotPtr->sides[BattleActor_GetSideIndex(arg0)].status == 32 && arg0->displayObject.modelId != 252) BattleAnim_ShowOwnerStatusEffect(arg0, 1);
+    if ((arg0->unk_7F4 & 4) != 0) BattleActor_HideAndPauseStatusVfx(arg0);
+    if ((arg0->displayObject.unk_054.unk_02 & 1) != 0 && (arg0->unk_7F4 & 2) == 0 && (arg0->unk_7F4 & 1) == 0) BattleAnim_ResumeActorAnimation(arg0);
+    if (sActiveSnapshotPtr->sides[BattleActor_GetSideIndex(arg0)].hp == 0) BattleActor_HideAndPauseStatusVfx(arg0);
+    if ((sActiveSnapshotPtr->sides[BattleActor_GetSideIndex(arg0)].status & 7) != 0 && (arg0->displayObject.unk_000.unk_01 & 1) == 0) BattleAnim_HideOwnerStatusEffect(arg0, 2);
+    if (sActiveSnapshotPtr->sides[BattleActor_GetSideIndex(arg0)].status == 32 && (arg0->displayObject.unk_000.unk_01 & 1) == 0) BattleAnim_HideOwnerStatusEffect(arg0, 1);
 }
 
-void func_84120960(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
+/* Prepares both active Pokemon for a wide camera cut by resetting camera up/shake, showing both actors, syncing action flags, and applying 0.8x Minimize scale. */
+void BattleAnim_PrepareBothActorsForCamera(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     f32 f1;
     (arg1->unk_7EA) = 0;
     Vec3f_SetComponentsDuplicate(&arg0->unk_60.up, 0.0f, 1.0f, 0.0f);
-    func_8411EF08(D_84191208);
-    func_8411EF08(D_8419120C);
-    BattleAnim_InitActorFromActionFlags(D_84191208);
-    BattleAnim_InitActorFromActionFlags(D_8419120C);
-    if (D_84193DD0->sides[0].flags & BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED) {
-        Vec3f_SetComponentsDuplicate(&D_84191208->displayObject.unk_030, D_84189C4C, D_84189C4C, D_84189C4C);
+    BattleActor_ShowModel(sSide0BattleActor);
+    BattleActor_ShowModel(sSide1BattleActor);
+    BattleAnim_InitActorFromActionFlags(sSide0BattleActor);
+    BattleAnim_InitActorFromActionFlags(sSide1BattleActor);
+    if (sActiveSnapshotPtr->sides[0].flags & BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED) {
+        Vec3f_SetComponentsDuplicate(&sSide0BattleActor->displayObject.unk_030, D_84189C4C, D_84189C4C, D_84189C4C);
     }
     f1 = D_84189C54;
-    if (D_84193DD0->sides[1].flags & BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED) {
-        Vec3f_SetComponentsDuplicate(&D_8419120C->displayObject.unk_030, f1, f1, f1);
+    if (sActiveSnapshotPtr->sides[1].flags & BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED) {
+        Vec3f_SetComponentsDuplicate(&sSide1BattleActor->displayObject.unk_030, f1, f1, f1);
     }
-    func_8410B578(0.0f);
+    BattleCam_SetShakeAmplitude(0.0f);
 }
 
-void func_84120A50(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
+/* Prepares a camera cut focused on the actor while keeping its pose intact and resetting only the opponent from snapshot action flags. */
+void BattleAnim_PrepareOpponentForCamera(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     (arg1->unk_7EA) = 0;
     Vec3f_SetComponentsDuplicate(&arg0->unk_60.up, 0.0f, 1.0f, 0.0f);
-    func_8411EF08(D_84191208);
-    func_8411EF08(D_8419120C);
-    BattleAnim_InitActorFromActionFlags(func_8411E164(arg1));
-    func_8410B578(0.0f);
+    BattleActor_ShowModel(sSide0BattleActor);
+    BattleActor_ShowModel(sSide1BattleActor);
+    BattleAnim_InitActorFromActionFlags(BattleActor_GetOpponent(arg1));
+    BattleCam_SetShakeAmplitude(0.0f);
 }
 
-void func_84120AC4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
+/* Prepares both active Pokemon for an arena preset camera cut, syncing action flags and applying 0.8x Minimize scale. */
+void BattleAnim_PrepareArenaActorsForCamera(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     f32 f1;
     (arg1->unk_7EA) = 0;
     Vec3f_SetComponentsDuplicate(&arg0->unk_60.up, 0.0f, 1.0f, 0.0f);
-    func_8411EF08(D_84191208);
-    func_8411EF08(D_8419120C);
-    BattleAnim_InitActorFromActionFlags(D_84191208);
-    BattleAnim_InitActorFromActionFlags(D_8419120C);
-    if (D_84193DD0->sides[0].flags & BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED) {
-        Vec3f_SetComponentsDuplicate(&D_84191208->displayObject.unk_030, D_84189C58, D_84189C58, D_84189C58);
+    BattleActor_ShowModel(sSide0BattleActor);
+    BattleActor_ShowModel(sSide1BattleActor);
+    BattleAnim_InitActorFromActionFlags(sSide0BattleActor);
+    BattleAnim_InitActorFromActionFlags(sSide1BattleActor);
+    if (sActiveSnapshotPtr->sides[0].flags & BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED) {
+        Vec3f_SetComponentsDuplicate(&sSide0BattleActor->displayObject.unk_030, D_84189C58, D_84189C58, D_84189C58);
     }
     f1 = D_84189C60;
-    if (D_84193DD0->sides[1].flags & BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED) {
-        Vec3f_SetComponentsDuplicate(&D_8419120C->displayObject.unk_030, f1, f1, f1);
+    if (sActiveSnapshotPtr->sides[1].flags & BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED) {
+        Vec3f_SetComponentsDuplicate(&sSide1BattleActor->displayObject.unk_030, f1, f1, f1);
     }
-    func_8410B578(0.0f);
+    BattleCam_SetShakeAmplitude(0.0f);
 }
 
-void func_84120BB4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
+/* Prepares a single-actor close-up camera cut by showing actor arg1, hiding its opponent, syncing both from action flags, and resetting camera up/shake. */
+void BattleAnim_PrepareSoloActorForCamera(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     (arg1->unk_7EA) = 0;
     Vec3f_SetComponentsDuplicate(&arg0->unk_60.up, 0.0f, 1.0f, 0.0f);
-    func_8411EF2C(arg1);
-    BattleAnim_InitActorFromActionFlags(D_84191208);
-    BattleAnim_InitActorFromActionFlags(D_8419120C);
-    func_8410B578(0.0f);
+    BattleActor_ShowSelfHideOpponent(arg1);
+    BattleAnim_InitActorFromActionFlags(sSide0BattleActor);
+    BattleAnim_InitActorFromActionFlags(sSide1BattleActor);
+    BattleCam_SetShakeAmplitude(0.0f);
 }
 
-void func_84120C20(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
+/* Prepares a solo close-up camera cut by resetting actor arg1 to base pose/scale/textureMode 0, hiding its opponent, and resetting camera up/shake. */
+void BattleAnim_ResetSoloActorForCamera(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     (arg1->unk_7EA) = 0;
     Vec3f_SetComponentsDuplicate(&arg0->unk_60.up, 0.0f, 1.0f, 0.0f);
-    func_8411EFE4(arg1);
+    BattleActor_ResetStagePosition(arg1);
     Vec3f_SetComponentsDuplicate(&arg1->displayObject.unk_030, 1.0f, 1.0f, 1.0f);
-    func_8411EF2C(arg1);
+    BattleActor_ShowSelfHideOpponent(arg1);
     (arg1->displayObject.textureMode) = 0;
-    func_8410B578(0.0f);
+    BattleCam_SetShakeAmplitude(0.0f);
 }
 
-void func_84120CA4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
+/* Prepares both actors for a Fly ascent camera cut, syncing both from action flags and setting the opponent to idle callback row 0. */
+void BattleAnim_PrepareFlyCameraActors(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     (arg1->unk_7EA) = 0;
     Vec3f_SetComponentsDuplicate(&arg0->unk_60.up, 0.0f, 1.0f, 0.0f);
-    func_8411EF08(D_84191208);
-    func_8411EF08(D_8419120C);
-    BattleAnim_InitActorFromActionFlags(D_84191208);
-    BattleAnim_InitActorFromActionFlags(D_8419120C);
-    func_841125F4(func_8411E164(arg1), 0);
-    func_8410B578(0.0f);
+    BattleActor_ShowModel(sSide0BattleActor);
+    BattleActor_ShowModel(sSide1BattleActor);
+    BattleAnim_InitActorFromActionFlags(sSide0BattleActor);
+    BattleAnim_InitActorFromActionFlags(sSide1BattleActor);
+    BattleAnim_SetActorCallbackSet(BattleActor_GetOpponent(arg1), 0);
+    BattleCam_SetShakeAmplitude(0.0f);
 }
 
-void func_84120D34(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1)
+/* Prepares both actors for a Dig emerge camera cut, syncing both, idling the opponent, and staging non-Diglett/Dugtrio actors hidden at Y = 30.0. */
+void BattleAnim_PrepareDigEmergeCameraActors(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1)
 {
   arg1->unk_7EA = 0;
-  func_8411EFE4(D_84191208);
-  func_8411EFE4(D_8419120C);
-  func_8411EF08(D_84191208);
-  func_8411EF08(D_8419120C);
-  BattleAnim_InitActorFromActionFlags(D_84191208);
-  BattleAnim_InitActorFromActionFlags(D_8419120C);
-  func_841125F4(func_8411E164(arg1), 0);
+  BattleActor_ResetStagePosition(sSide0BattleActor);
+  BattleActor_ResetStagePosition(sSide1BattleActor);
+  BattleActor_ShowModel(sSide0BattleActor);
+  BattleActor_ShowModel(sSide1BattleActor);
+  BattleAnim_InitActorFromActionFlags(sSide0BattleActor);
+  BattleAnim_InitActorFromActionFlags(sSide1BattleActor);
+  BattleAnim_SetActorCallbackSet(BattleActor_GetOpponent(arg1), 0);
   Vec3f_SetComponentsDuplicate(&arg0->unk_60.up, 0.0f, 1.0f, 0.0f);
   if ((arg1->displayObject.modelId != DIGLETT) && (arg1->displayObject.modelId != DUGTRIO))
   {
     arg1->displayObject.unk_000.unk_01 &= 0xFFFE;
     arg1->displayObject.unk_024.y = 30.0f;
   }
-  func_8410B578(0.0f);
+  BattleCam_SetShakeAmplitude(0.0f);
 }
 
-void func_84120E14(ActivePokemon *arg0) {
+/* Prepares a defender-focused camera cut by hiding actor arg0, showing and syncing its opponent, and clearing camera shake. */
+void BattleAnim_HideActorAndShowOpponent(ActivePokemon *arg0) {
     (arg0->unk_7EA) = 0;
-    func_8411EFE4(func_8411E164(arg0));
-    func_8411EE74(arg0);
-    func_8411EF08(func_8411E164(arg0));
-    BattleAnim_InitActorFromActionFlags(func_8411E164(arg0));
-    func_8410B578(0.0f);
+    BattleActor_ResetStagePosition(BattleActor_GetOpponent(arg0));
+    BattleActor_HideAndPauseStatusVfx(arg0);
+    BattleActor_ShowModel(BattleActor_GetOpponent(arg0));
+    BattleAnim_InitActorFromActionFlags(BattleActor_GetOpponent(arg0));
+    BattleCam_SetShakeAmplitude(0.0f);
 }
 
-void func_84120E7C(ActivePokemon *arg0) {
+/* Shows both semi-transparent afterimage display objects (alpha 0x80) at the actor's current position, rotation, and scale. */
+void BattleAnim_ShowActorAfterimages(ActivePokemon *arg0) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
         arg0->afterimages[i].unk_16C = 0;
         arg0->afterimages[i].displayObject.materialAlpha = 0x80;
         arg0->afterimages[i].displayObject.unk_000.unk_01 |= 1;
-        func_841202D0(&arg0->afterimages[i].displayObject.unk_024.x, &arg0->displayObject.unk_024.x);
-        func_841202F0(&arg0->afterimages[i].displayObject.unk_01E.x, &arg0->displayObject.unk_01E.x);
-        func_841202D0(&arg0->afterimages[i].displayObject.unk_030.x, &arg0->displayObject.unk_030.x);
+        BattleAnim_Vec3fCopy(&arg0->afterimages[i].displayObject.unk_024.x, &arg0->displayObject.unk_024.x);
+        BattleAnim_Vec3sCopy(&arg0->afterimages[i].displayObject.unk_01E.x, &arg0->displayObject.unk_01E.x);
+        BattleAnim_Vec3fCopy(&arg0->afterimages[i].displayObject.unk_030.x, &arg0->displayObject.unk_030.x);
         arg0->afterimages[i].displayObject.unk_01E.y = arg0->displayObject.unk_01E.y;
     }
 }
 
-/* mkdraft:func_84120F5C begin */
-extern Vec3f D_84183C98;
-extern Vec3s D_84183CA4;
+/* mkdraft:BattleAnim_UpdateAfterimageTrails begin */
+extern Vec3f sAfterimageTrailRatios;
+extern Vec3s sAfterimageRotationYStepLag;
 
 // Places each of the two attached objects on the line from arg0->unk_024 to its own
 // unk_024, at a fraction of that distance, and steps its unk_020 rotation toward
 // arg0->unk_020 by the caller's step minus that object's reduction.
 
-void func_84120F5C(ActivePokemon *arg0, s16 step) {
+/* Updates both afterimage display objects to trail behind the actor along interpolated positions and stepped rotationY angles. */
+void BattleAnim_UpdateAfterimageTrails(ActivePokemon *arg0, s16 step) {
     s32 i;
     f32 distance;
     s16 rotationX;
     s16 rotationY;
     s16 target;
-    Vec3f ratio = D_84183C98;
-    Vec3s reduction = D_84183CA4;
+    Vec3f ratio = sAfterimageTrailRatios;
+    Vec3s reduction = sAfterimageRotationYStepLag;
 
     target = step;
     for (i = 0; i < 2; i++) {
@@ -302,28 +322,31 @@ void func_84120F5C(ActivePokemon *arg0, s16 step) {
                              target - ((s16 *)&reduction)[i]);
     }
 }
-/* mkdraft:func_84120F5C end */
+/* mkdraft:BattleAnim_UpdateAfterimageTrails end */
 
-void func_841210CC(ActivePokemon *arg0) {
+/* Initializes movement transform type 3 (Fly ascent) by zeroing velocity vectors and starting upward sway physics at angle 0x4000. */
+void BattleAnim_InitFlyAscentMotion(ActivePokemon *arg0) {
     Vec3f_SetComponentsDuplicate(&arg0->unk_5E4, 0.0f, 0.0f, 0.0f);
     Vec3f_SetComponentsDuplicate(&arg0->unk_5F0, 0.0f, 0.0f, 0.0f);
-    BattleAnim_InitSwayOffset(arg0, D_84183C90, 0x4000);
+    BattleAnim_InitSwayOffset(arg0, sSwayLaunchSpeedDefault, 0x4000);
 }
 
-void func_84121130(ActivePokemon *arg0) {
+/* Updates movement transform type 3 (Fly ascent), accelerating the actor upward via sway physics and clamping height at +200.0 units. */
+void BattleAnim_UpdateFlyAscentMotion(ActivePokemon *arg0) {
     f32 d = arg0->displayObject.unk_024.y - arg0->unk_650;
     if (((arg0->displayObject.unk_024.y - arg0->unk_650)) >= 200.0f) {
         arg0->displayObject.unk_024.y = arg0->unk_650 + 200.0f;
         return;
     }
-    func_841204BC(arg0, 0x3FB9999A, 0x3C75C28F, 0x4000, 18.0f);
+    BattleAnim_UpdateSwayPhysics(arg0, 0x3FB9999A, 0x3C75C28F, 0x4000, 18.0f);
     if (((arg0->displayObject.unk_024.y - arg0->unk_650)) >= 200.0f) {
         arg0->displayObject.unk_024.y = arg0->unk_650 + 200.0f;
     }
 }
 
-s32 func_841211CC(ActivePokemon *arg0, s16 arg1, s16 arg2) {
-    if (arg0 != D_84191208) {
+/* Subtracts angular step arg1 from actor rotationY accumulator unk_604 and returns 1 when crossing side-signed target angle arg2. */
+s32 BattleAnim_StepRotationYAndCheckTarget(ActivePokemon *arg0, s16 arg1, s16 arg2) {
+    if (arg0 != sSide0BattleActor) {
         arg2 = -arg2;
     }
     arg0->unk_604 -= arg1;
@@ -339,22 +362,24 @@ s32 func_841211CC(ActivePokemon *arg0, s16 arg1, s16 arg2) {
     return 0;
 }
 
-void func_84121260(ActivePokemon *arg0) {
+/* Initializes movement transform type 4 (Submission spin) by resetting spin counters, capturing rotationY, and seeding sway offset. */
+void BattleAnim_InitSubmissionSpin(ActivePokemon *arg0) {
     (arg0->unk_5FE) = 0;
     (arg0->unk_5FC) = 0;
     (arg0->unk_623) = 0;
     (arg0->unk_624) = 0;
     (arg0->unk_604) = (s16) (arg0->displayObject.unk_01E.y);
-    BattleAnim_InitSwayOffset(arg0, D_84183C90, 0x4000);
+    BattleAnim_InitSwayOffset(arg0, sSwayLaunchSpeedDefault, 0x4000);
 }
 
+/* Updates movement transform type 4 (Submission spin), accelerating through three full rotationY turns before easing back to facing. */
 void BattleAnim_UpdateStagedTurn(ActivePokemon *arg0) {
     f32 remaining;
     f32 fraction;
     s16 step;
     if (arg0->unk_623 < 3) {
         arg0->unk_5FE = Math_StepToS32(arg0->unk_5FE, 13104, 364, 364);
-        if (func_841211CC(arg0, arg0->unk_5FE, (s16)(func_8411E1D4(arg0) * 16384)) != 0) {
+        if (BattleAnim_StepRotationYAndCheckTarget(arg0, arg0->unk_5FE, (s16)(BattleActor_GetSideSign(arg0) * 16384)) != 0) {
             arg0->unk_623 += 1;
         }
     }
@@ -364,16 +389,17 @@ void BattleAnim_UpdateStagedTurn(ActivePokemon *arg0) {
         if (fraction >= 1.0f) fraction -= 1.0f;
         step = (s16)(arg0->unk_5FE * fraction * D_84189C68);
         if (step < 3640) step = 3640;
-        arg0->unk_624 = func_841211CC(arg0, step, (s16)(func_8411E1D4(arg0) * 16384));
+        arg0->unk_624 = BattleAnim_StepRotationYAndCheckTarget(arg0, step, (s16)(BattleActor_GetSideSign(arg0) * 16384));
         if (arg0->unk_624 != 0) {
-            if (arg0 == D_84191208) arg0->unk_604 = 16384;
+            if (arg0 == sSide0BattleActor) arg0->unk_604 = 16384;
             else arg0->unk_604 = -16384;
         }
     }
     arg0->displayObject.unk_01E.y = arg0->unk_604;
 }
 
-void func_8412142C(ActivePokemon *arg0) {
+/* Initializes movement transform type 19 (Rapid Spin) by resetting spin counters, setting 1.3x target Y scale, and seeding upward sway physics. */
+void BattleAnim_InitRapidSpinMotion(ActivePokemon *arg0) {
 
     arg0->unk_5FE = 0;
     arg0->unk_5FC = 0;
@@ -385,29 +411,30 @@ void func_8412142C(ActivePokemon *arg0) {
     Vec3f_SetComponentsDuplicate(&arg0->unk_5F0, 0.0f, 0.0f, 0.0f);
     BattleAnim_InitSwayOffset(arg0, 1.0f, 0x4000);
 }
-/* mkdraft:func_841214C0 begin */
+/* mkdraft:BattleAnim_UpdateRapidSpinMotion begin */
 
-void func_841214C0(ActivePokemon *arg0) {
+/* Updates movement transform type 19 (Rapid Spin): spins rapidly for 13 revolutions while lifting and stretching Y to 1.3x, then eases back to facing and normal scale. */
+void BattleAnim_UpdateRapidSpinMotion(ActivePokemon *arg0) {
     f32 remaining;
     f32 fraction;
     s16 step;
     if (arg0->unk_623 >= 4) {
-        func_841204BC(arg0, 0x3F9EB852, 0x3C1374BC, 0x4000, 18.0f);
+        BattleAnim_UpdateSwayPhysics(arg0, 0x3F9EB852, 0x3C1374BC, 0x4000, 18.0f);
         if (arg0->unk_650 > arg0->displayObject.unk_024.y) {
             arg0->displayObject.unk_024.y = arg0->unk_650;
         }
     }
     if (arg0->unk_623 < 13) {
         if (arg0->unk_623 >= 4) {
-            func_841203B4(&arg0->displayObject.unk_030.y, arg0->unk_60C, 0.2f);
+            BattleAnim_ApproachF(&arg0->displayObject.unk_030.y, arg0->unk_60C, 0.2f);
         }
         arg0->unk_5FE = Math_StepToS32(arg0->unk_5FE, 0x3A4C, 0x2D8, 0x2D8);
-        if (func_841211CC(arg0, -(s16)arg0->unk_5FE, (s16)(func_8411E1D4(arg0) << 14)) != 0) {
+        if (BattleAnim_StepRotationYAndCheckTarget(arg0, -(s16)arg0->unk_5FE, (s16)(BattleActor_GetSideSign(arg0) << 14)) != 0) {
             arg0->unk_623 += 1;
         }
     }
     if (arg0->unk_623 >= 13 && arg0->unk_624 == 0) {
-        func_841203B4(&arg0->displayObject.unk_030.y, arg0->unk_60C / D_84189C74, 0.2f);
+        BattleAnim_ApproachF(&arg0->displayObject.unk_030.y, arg0->unk_60C / D_84189C74, 0.2f);
         remaining = 16384 - arg0->unk_604;
         fraction = (131072.0 - remaining) / 131072.0;
         if (fraction >= 1.0f) {
@@ -417,9 +444,9 @@ void func_841214C0(ActivePokemon *arg0) {
         if (step < 0x1554) {
             step = 0x1554;
         }
-        arg0->unk_624 = func_841211CC(arg0, -step, (s16)(func_8411E1D4(arg0) << 14));
+        arg0->unk_624 = BattleAnim_StepRotationYAndCheckTarget(arg0, -step, (s16)(BattleActor_GetSideSign(arg0) << 14));
         if (arg0->unk_624 != 0) {
-            if (arg0 == D_84191208) {
+            if (arg0 == sSide0BattleActor) {
                 arg0->unk_604 = 0x4000;
             } else {
                 arg0->unk_604 = -0x4000;
@@ -429,9 +456,10 @@ void func_841214C0(ActivePokemon *arg0) {
     }
     arg0->displayObject.unk_01E.y = arg0->unk_604;
 }
-/* mkdraft:func_841214C0 end */
+/* mkdraft:BattleAnim_UpdateRapidSpinMotion end */
 
-void func_84121708(ActivePokemon *arg0) {
+/* Initializes movement transform type 20 by resetting angular velocity/state counters and capturing the actor's current rotationY. */
+void BattleAnim_InitFaceAwayTurn(ActivePokemon *arg0) {
     arg0->unk_5FE = 0;
     arg0->unk_5FC = 0;
     arg0->unk_623 = 0;
@@ -439,20 +467,22 @@ void func_84121708(ActivePokemon *arg0) {
     arg0->unk_604 = arg0->displayObject.unk_01E.y;
 }
 
-void func_84121724(ActivePokemon *arg0) {
+/* Updates movement transform type 20 by accelerating a rotationY turn until the actor faces the opposite side (facing * -0x4000) and locking there. */
+void BattleAnim_UpdateFaceAwayTurn(ActivePokemon *arg0) {
     if ((arg0->unk_623) == 0) {
         (arg0->unk_5FE) = Math_StepToS32((s32) (arg0->unk_5FE), 0x2C14, 0xB6, 0xB6);
-        if (func_841211CC(arg0, (arg0->unk_5FE), (s16) (func_8411E1D4(arg0) * -0x4000)) != 0) {
+        if (BattleAnim_StepRotationYAndCheckTarget(arg0, (arg0->unk_5FE), (s16) (BattleActor_GetSideSign(arg0) * -0x4000)) != 0) {
             (arg0->unk_623) = (s8) ((arg0->unk_623) + 1);
         }
     }
     if ((arg0->unk_623) == 1) {
-        (arg0->unk_604) = (s16) (func_8411E1D4(arg0) * -0x4000);
+        (arg0->unk_604) = (s16) (BattleActor_GetSideSign(arg0) * -0x4000);
     }
     (arg0->displayObject.unk_01E.y) = (s16) (arg0->unk_604);
 }
 
-void func_841217C8(ActivePokemon *arg0) {
+/* Initializes movement transform type 5 (Dig burrow spin) by clearing spin counters and capturing the actor's current rotationY. */
+void BattleAnim_InitDigSpinMotion(ActivePokemon *arg0) {
     arg0->unk_5FE = 0;
     arg0->unk_5FC = 0;
     arg0->unk_623 = 0;
@@ -460,62 +490,66 @@ void func_841217C8(ActivePokemon *arg0) {
     arg0->unk_604 = arg0->displayObject.unk_01E.y;
 }
 
-void func_841217E4(ActivePokemon *arg0) {
+/* Updates movement transform type 5 (Dig burrow spin): accelerates through three rotationY revolutions, then continues spinning while sinking to -3.5x model height. */
+void BattleAnim_UpdateDigSpinMotion(ActivePokemon *arg0) {
     if (arg0->unk_623 < 3) {
         arg0->unk_5FE = Math_StepToS32(arg0->unk_5FE, 0x3FFC, 0x16C, 0x16C);
-        if (func_841211CC(arg0, arg0->unk_5FE, (s16)(func_8411E1D4(arg0) << 14)) != 0) {
+        if (BattleAnim_StepRotationYAndCheckTarget(arg0, arg0->unk_5FE, (s16)(BattleActor_GetSideSign(arg0) << 14)) != 0) {
             arg0->unk_623 = arg0->unk_623 + 1;
         }
     }
     if (arg0->unk_623 >= 3) {
-        func_841211CC(arg0, arg0->unk_5FE, (s16)(func_8411E1D4(arg0) << 14));
-        arg0->displayObject.unk_024.y = (f32)Math_StepToS32(arg0->displayObject.unk_024.y, (s32)((f64)(-func_8411E1B4(arg0)) * 3.5), 5, 5);
+        BattleAnim_StepRotationYAndCheckTarget(arg0, arg0->unk_5FE, (s16)(BattleActor_GetSideSign(arg0) << 14));
+        arg0->displayObject.unk_024.y = (f32)Math_StepToS32(arg0->displayObject.unk_024.y, (s32)((f64)(-BattleActor_GetModelHeight(arg0)) * 3.5), 5, 5);
     }
     arg0->displayObject.unk_01E.y = arg0->unk_604;
 }
 
-void func_841218EC(ActivePokemon *arg0) {
+/* Initializes movement transform type 6 (Agility dash) by clearing oscillation state and showing both afterimage display objects. */
+void BattleAnim_InitAgilityOscillation(ActivePokemon *arg0) {
     arg0->unk_5FE = 0;
     arg0->unk_5FC = 0;
     arg0->unk_623 = 0;
     arg0->unk_624 = 0;
     arg0->unk_60C = 0.0f;
-    func_84120E7C(arg0);
+    BattleAnim_ShowActorAfterimages(arg0);
 }
 
-extern Vec3f D_84183CAC;
-extern Vec3f D_84183D3C;
+extern Vec3f sAgilityOffsetInit;
+extern Vec3f sParalysisShiverOffsetInit;
 
+/* Updates movement transform type 6 (Agility dash): ramps sinusoidal lateral sway to 50.0 units and decays back to center while trailing afterimages. */
 void BattleAnim_UpdateWideOscillation(ActivePokemon *arg0) {
     f32 distance;
-    Vec3f offset = D_84183CAC;
+    Vec3f offset = sAgilityOffsetInit;
     switch (arg0->unk_624) {
     case 0:
-        func_841203B4(&arg0->unk_60C, 50.0f, 0.1f);
+        BattleAnim_ApproachF(&arg0->unk_60C, 50.0f, 0.1f);
         arg0->unk_5FE += 3640;
         distance = arg0->unk_60C * D_80087E50[(u16)arg0->unk_5FE >> 4];
         BattleAnim_Vec3fSetPolarXZ(&offset, distance, arg0->displayObject.unk_01E.y);
-        func_8411EFE4(arg0);
+        BattleActor_ResetStagePosition(arg0);
         Vec3f_AddInPlace(&arg0->displayObject.unk_024, &offset);
         if (arg0->unk_60C > 49.0f) arg0->unk_624 = 1;
-        func_84120F5C(arg0, 0);
+        BattleAnim_UpdateAfterimageTrails(arg0, 0);
         break;
     case 1:
-        func_841203B4(&arg0->unk_60C, 0.0f, 0.1f);
+        BattleAnim_ApproachF(&arg0->unk_60C, 0.0f, 0.1f);
         arg0->unk_5FE += 3640;
         distance = arg0->unk_60C * D_80087E50[(u16)arg0->unk_5FE >> 4];
         BattleAnim_Vec3fSetPolarXZ(&offset, distance, arg0->displayObject.unk_01E.y);
-        func_8411EFE4(arg0);
+        BattleActor_ResetStagePosition(arg0);
         Vec3f_AddInPlace(&arg0->displayObject.unk_024, &offset);
-        if (arg0->unk_60C <= 0.5f) func_8411EFE4(arg0);
-        func_84120F5C(arg0, 0);
+        if (arg0->unk_60C <= 0.5f) BattleActor_ResetStagePosition(arg0);
+        BattleAnim_UpdateAfterimageTrails(arg0, 0);
         break;
     }
 
 }
 
-void func_84121AB8(ActivePokemon *arg0) {
-    Vec3f_SetComponentsDuplicate(&(D_841911E0->camera)->unk_60.up, 0.0f, 1.0f, 0.0f);
+/* Initializes movement transform type 8 (Seismic Toss camera flip) by resetting camera up to (0, 1, 0) and clearing flip angles. */
+void BattleAnim_InitSeismicTossFlip(ActivePokemon *arg0) {
+    Vec3f_SetComponentsDuplicate(&(sMainCamController->camera)->unk_60.up, 0.0f, 1.0f, 0.0f);
     (arg0->unk_5FE) = 0;
     (arg0->unk_600) = 0;
     (arg0->unk_5FC) = 0;
@@ -523,16 +557,17 @@ void func_84121AB8(ActivePokemon *arg0) {
     (arg0->unk_60C) = 0.0f;
 }
 
-/* mkdraft:func_84121B18 begin */
+/* mkdraft:BattleAnim_UpdateSeismicTossFlip begin */
 
 #define COSS(x) D_80088E50[(u16)(x) >> 4]
 #define SINS(x) D_80087E50[(u16)(x) >> 4]
 
 // Rotates the camera up axis at 0xC0 by the facing angle at 0x600 about the axis
-// perpendicular to the eye(0xA8)->look-at(0xB4) view direction (func_84105A54 takes the
+// perpendicular to the eye(0xA8)->look-at(0xB4) view direction (BattleAnim_GetCameraLookAngles takes the
 // view yaw from the same 0xB4 - 0xA8 difference).
 
-void func_84121B18(ActivePokemon *arg0) {
+/* Updates movement transform type 8 (Seismic Toss camera flip), rotating the main camera up vector around the view axis to -0x8000 (upside down). */
+void BattleAnim_UpdateSeismicTossFlip(ActivePokemon *arg0) {
     f32 dx;
     f32 dy;
     f32 dz;
@@ -545,9 +580,9 @@ void func_84121B18(ActivePokemon *arg0) {
     BattleAnim_StepToS16(&arg0->unk_5FC, 0x5B0, 0x3C);
     BattleAnim_StepToS16(&arg0->unk_600, -0x8000, arg0->unk_5FC);
 
-    dx = D_841911E0->camera->unk_60.at.x - D_841911E0->camera->unk_60.eye.x;
-    dy = D_841911E0->camera->unk_60.at.y - D_841911E0->camera->unk_60.eye.y;
-    dz = D_841911E0->camera->unk_60.at.z - D_841911E0->camera->unk_60.eye.z;
+    dx = sMainCamController->camera->unk_60.at.x - sMainCamController->camera->unk_60.eye.x;
+    dy = sMainCamController->camera->unk_60.at.y - sMainCamController->camera->unk_60.eye.y;
+    dz = sMainCamController->camera->unk_60.at.z - sMainCamController->camera->unk_60.eye.z;
 
     distance = sqrtf(dx * dx + dy * dy + dz * dz);
 
@@ -557,34 +592,36 @@ void func_84121B18(ActivePokemon *arg0) {
 
     oneMinusCos = 1.0 - COSS((u16) arg0->unk_600);
 
-    D_841911E0->camera->unk_60.up.x = (oneMinusCos * dirX * dirY) - (SINS((u16) arg0->unk_600) * dirZ);
-    D_841911E0->camera->unk_60.up.y = COSS((u16) arg0->unk_600) + ((oneMinusCos * dirY) * dirY);
-    D_841911E0->camera->unk_60.up.z = (SINS((u16) arg0->unk_600) * dirX) + ((oneMinusCos * dirY) * dirZ);
+    sMainCamController->camera->unk_60.up.x = (oneMinusCos * dirX * dirY) - (SINS((u16) arg0->unk_600) * dirZ);
+    sMainCamController->camera->unk_60.up.y = COSS((u16) arg0->unk_600) + ((oneMinusCos * dirY) * dirY);
+    sMainCamController->camera->unk_60.up.z = (SINS((u16) arg0->unk_600) * dirX) + ((oneMinusCos * dirY) * dirZ);
     if (arg0->displayObject.unk_024.y < 0.0f) {
         arg0->displayObject.unk_024.y = 0.0f;
     }
 }
-/* mkdraft:func_84121B18 end */
+/* mkdraft:BattleAnim_UpdateSeismicTossFlip end */
 
-extern ActorOscillationStep D_84183CB8;
+extern ActorOscillationStep sDoubleTeamInitPhases;
 
-void func_84121CAC(ActivePokemon *arg0) {
+/* Initializes movement transform type 7 (Double Team clones) by enabling both afterimages at initial orbit phases sDoubleTeamInitPhases and syncing their pose. */
+void BattleAnim_InitDoubleTeamClones(ActivePokemon *arg0) {
     s32 i;
-    ActorOscillationStep angles = D_84183CB8;
+    ActorOscillationStep angles = sDoubleTeamInitPhases;
     for (i = 0; i < 2; i++) {
         arg0->afterimages[i].unk_16C = 0;
         arg0->afterimages[i].unk_16A = ((s16 *)(&angles))[i];
         arg0->afterimages[i].displayObject.materialAlpha = 0;
         arg0->afterimages[i].displayObject.unk_000.unk_01 |= 1;
-        func_841202D0(&arg0->afterimages[i].displayObject.unk_024.x, &arg0->displayObject.unk_024.x);
-        func_841202F0(&arg0->afterimages[i].displayObject.unk_01E.x, &arg0->displayObject.unk_01E.x);
+        BattleAnim_Vec3fCopy(&arg0->afterimages[i].displayObject.unk_024.x, &arg0->displayObject.unk_024.x);
+        BattleAnim_Vec3sCopy(&arg0->afterimages[i].displayObject.unk_01E.x, &arg0->displayObject.unk_01E.x);
         Vec3f_SetComponentsDuplicate(&arg0->afterimages[i].displayObject.unk_030, 1.0f, 1.0f, 1.0f);
         ModelAnim_SetFrame(&arg0->afterimages[i].displayObject.unk_000.unk_00, (s16)((arg0->displayObject.unk_040.unk_08) >> 16));
         func_8003F2C4(arg0->unk_5C0, &arg0->afterimages[i].displayObject, arg0->displayObject.unk_040.unk_00);
     }
 }
 
-void func_84121DE8(ActivePokemon *arg0) {
+/* Updates movement transform type 7 (Double Team clones): oscillates both afterimages laterally around the actor while pulsing main model alpha. */
+void BattleAnim_UpdateDoubleTeamClones(ActivePokemon *arg0) {
     typedef struct {
         f32 v[4];
     } BA_Vec4_L;
@@ -594,8 +631,8 @@ void func_84121DE8(ActivePokemon *arg0) {
     Vec3f sp5C;
     f32 sp4C[4];
 
-    sp5C = D_84183CC0;
-    *(BA_Vec4_L *)sp4C = *(BA_Vec4_L *)D_84183CCC;
+    sp5C = sDoubleTeamOffsetInit;
+    *(BA_Vec4_L *)sp4C = *(BA_Vec4_L *)sDoubleTeamCloneSigns;
     for (i = 0; i < 2; i++) {
         arg0->afterimages[i].displayObject.materialAlpha = Math_StepToS32(arg0->afterimages[i].displayObject.materialAlpha, 0x80, 0xF, 0xF);
         arg0->afterimages[i].unk_16C = Math_StepToS32(arg0->afterimages[i].unk_16C, 0x222, 0x64, 0x64);
@@ -624,25 +661,27 @@ void func_84121DE8(ActivePokemon *arg0) {
 }
 // Three-angle rotation table copied from the fragment data blob; the retail
 // function copies all six bytes to a stack local before the record loop.
-extern AfterimageRotation D_84183CDC;
+extern AfterimageRotation sFaintAttackInitPhases;
 
-void func_8412230C(ActivePokemon *arg0) {
+/* Initializes movement transform type 25 (Faint Attack) by enabling both afterimages at initial phases sFaintAttackInitPhases and syncing their animation frame. */
+void BattleAnim_InitFaintAttackClones(ActivePokemon *arg0) {
     s32 i;
-    AfterimageRotation rotations = D_84183CDC;
+    AfterimageRotation rotations = sFaintAttackInitPhases;
     for (i = 0; i < 2; i++) {
         arg0->afterimages[i].unk_16C = 0;
         arg0->afterimages[i].unk_16A = rotations.v[i];
         arg0->afterimages[i].displayObject.materialAlpha = 0;
         arg0->afterimages[i].displayObject.unk_000.unk_01 |= 1;
-        func_841202D0(&arg0->afterimages[i].displayObject.unk_024.x, &arg0->displayObject.unk_024.x);
-        func_841202F0(&arg0->afterimages[i].displayObject.unk_01E.x, &arg0->displayObject.unk_01E.x);
+        BattleAnim_Vec3fCopy(&arg0->afterimages[i].displayObject.unk_024.x, &arg0->displayObject.unk_024.x);
+        BattleAnim_Vec3sCopy(&arg0->afterimages[i].displayObject.unk_01E.x, &arg0->displayObject.unk_01E.x);
         Vec3f_SetComponentsDuplicate(&arg0->afterimages[i].displayObject.unk_030, 1.0f, 1.0f, 1.0f);
         ModelAnim_SetFrame(&arg0->afterimages[i].displayObject, arg0->displayObject.unk_040.unk_08 >> 16);
         func_8003F2C4(arg0->unk_5C0, &arg0->afterimages[i].displayObject, arg0->displayObject.unk_040.unk_00);
     }
 }
 
-void func_84122448(ActivePokemon *arg0) {
+/* Updates movement transform type 25 (Faint Attack): splits both afterimages laterally up to 90 degrees (0x3F46) while fading the main actor alpha. */
+void BattleAnim_UpdateFaintAttackClones(ActivePokemon *arg0) {
     s32 i;
     f32 tmp;
     Vec3f sp64;
@@ -650,8 +689,8 @@ void func_84122448(ActivePokemon *arg0) {
     s16 angle;
     s16 fangle;
 
-    sp64 = D_84183CE4;
-    *(BA_Vec4 *)sp54 = *(BA_Vec4 *)D_84183CF0;
+    sp64 = sFaintAttackOffsetInit;
+    *(BA_Vec4 *)sp54 = *(BA_Vec4 *)sFaintAttackCloneSigns;
     for (i = 0; i < 2; i++) {
         arg0->afterimages[i].displayObject.materialAlpha = Math_StepToS32(arg0->afterimages[i].displayObject.materialAlpha, 0x80, 0xF, 0xF);
         arg0->afterimages[i].unk_16C = Math_StepToS32(arg0->afterimages[i].unk_16C, 0x222, 0x64, 0x64);
@@ -685,9 +724,11 @@ void func_84122448(ActivePokemon *arg0) {
     }
 }
 
+/* Empty init stub for movement transform type 9 (Minimize). */
 void func_84122990(ActivePokemon *arg0) {}
 
-void func_84122998(ActivePokemon *arg0) {
+/* Updates movement transform type 9 (Minimize), uniformly stepping actor XYZ scale toward 0.8 at 0.01 per frame. */
+void BattleAnim_UpdateMinimizeShrink(ActivePokemon *arg0) {
     f32 rate;
     f32 result;
     if (D_84189CA8 == arg0->displayObject.unk_030.y) {
@@ -700,17 +741,20 @@ void func_84122998(ActivePokemon *arg0) {
     arg0->displayObject.unk_030.z = result;
 }
 
-void func_84122A04(ActivePokemon *arg0) {
+/* Initializes movement transform type 10 (Surf wave ride) by resetting state counter unk_623. */
+void BattleAnim_InitSurfTerrainRide(ActivePokemon *arg0) {
     arg0->unk_623 = 0;
 }
 
+/* Updates movement transform type 10 (Surf wave ride), setting actor Y height and rotationX from the dynamic Surf wave grid. */
 void BattleAnim_UpdateTerrainPose(ActivePokemon *arg0) {
     f32 slope;
     arg0->displayObject.unk_024.y = arg0->unk_650 + BattleAnim_SampleTerrainHeightAndSlope(arg0->displayObject.unk_024.x, arg0->displayObject.unk_024.z, &slope);
     arg0->displayObject.unk_01E.x = (s16)slope * 182;
 }
 
-void func_84122A78(ActivePokemon *arg0) {
+/* Initializes movement transform type 13 (Meditate stretch) with phase speed 0x16C, amplitude 0.4, and baseline scale. */
+void BattleAnim_InitMeditateStretch(ActivePokemon *arg0) {
     (arg0->unk_5FC) = 0x16C;
     (arg0->unk_5FE) = 0;
     (arg0->unk_600) = 0;
@@ -722,9 +766,10 @@ void func_84122A78(ActivePokemon *arg0) {
     (arg0->unk_624) = 0;
 }
 
-/* mkdraft:func_84122AB8 begin */
+/* mkdraft:BattleAnim_UpdateMeditateStretch begin */
 
-void func_84122AB8(ActivePokemon *arg0) {
+/* Updates movement transform type 13 (Meditate stretch): stretches Y while narrowing X/Z, then oscillates with 0.8x amplitude damping until settling. */
+void BattleAnim_UpdateMeditateStretch(ActivePokemon *arg0) {
     f32 distance;
     f32 base;
     f32 limit;
@@ -766,9 +811,10 @@ void func_84122AB8(ActivePokemon *arg0) {
         break;
     }
 }
-/* mkdraft:func_84122AB8 end */
+/* mkdraft:BattleAnim_UpdateMeditateStretch end */
 
-void func_84122C94(ActivePokemon *arg0) {
+/* Initializes movement transform type 26 (Belly Drum scale bounce) with velocity 0xAAA, amplitude 0.2, and baseline scale. */
+void BattleAnim_InitBellyDrumBounce(ActivePokemon *arg0) {
     f32 temp_fv0;
 
     (arg0->unk_5FE) = 0;
@@ -781,7 +827,8 @@ void func_84122C94(ActivePokemon *arg0) {
     (arg0->unk_5F0.z) = (f32) (arg0->displayObject.unk_030.z);
 }
 
-void func_84122CCC(ActivePokemon *arg0)
+/* Updates movement transform type 26 (Belly Drum scale bounce), applying accelerating damped squash-and-stretch until amplitude <= 0.01. */
+void BattleAnim_UpdateBellyDrumBounce(ActivePokemon *arg0)
 {
   f32 *sample;
   f32 base;
@@ -798,23 +845,26 @@ void func_84122CCC(ActivePokemon *arg0)
   }
 }
 
-void func_84122D74(ActivePokemon *arg0) {
+/* Initializes movement transform type 14 (Waterfall climb) by zeroing velocity vectors and starting upward sway physics at angle 0x4000. */
+void BattleAnim_InitWaterfallClimb(ActivePokemon *arg0) {
     Vec3f_SetComponentsDuplicate(&arg0->unk_5E4, 0.0f, 0.0f, 0.0f);
     Vec3f_SetComponentsDuplicate(&arg0->unk_5F0, 0.0f, 0.0f, 0.0f);
-    BattleAnim_InitSwayOffset(arg0, D_84183C90, 0x4000);
+    BattleAnim_InitSwayOffset(arg0, sSwayLaunchSpeedDefault, 0x4000);
 }
 
-void func_84122DD8(ActivePokemon *arg0) {
+/* Updates movement transform type 14 (Waterfall climb), accelerating the actor upward via sway physics and clamping height at +90.0 units. */
+void BattleAnim_UpdateWaterfallClimb(ActivePokemon *arg0) {
     if (arg0->displayObject.unk_024.y - arg0->unk_650 >= 90.0f) {
         arg0->displayObject.unk_024.y = arg0->unk_650 + 90.0f;
         return;
     }
-    func_841204BC(arg0, 0x40000000, 0x3B03126F, 0x4000, 18.0f);
+    BattleAnim_UpdateSwayPhysics(arg0, 0x40000000, 0x3B03126F, 0x4000, 18.0f);
     if (arg0->displayObject.unk_024.y - arg0->unk_650 >= 90.0f) {
         arg0->displayObject.unk_024.y = arg0->unk_650 + 90.0f;
     }
 }
 
+/* Multiplies 3D vector arg0 in place by the upper-left 3x3 rotation submatrix of MtxF arg1. */
 void GalleryCamera_RotateVecByMatrix(S1_Vec3f* arg0, MtxF* arg1) {
     f32 x = (arg1->mf[0][0] * arg0->x) + (arg1->mf[0][1] * arg0->y) + (arg1->mf[0][2] * arg0->z);
     f32 y = (arg1->mf[1][0] * arg0->x) + (arg1->mf[1][1] * arg0->y) + (arg1->mf[1][2] * arg0->z);
@@ -825,23 +875,24 @@ void GalleryCamera_RotateVecByMatrix(S1_Vec3f* arg0, MtxF* arg1) {
     arg0->z = z;
 }
 
-extern S1_Vec3f D_84183D00;
-extern S1_Vec3f D_84183D14;
-extern Vec3s D_84183D0C;
-extern Vec3s D_84183D20;
+extern S1_Vec3f sSignedMotionTransInit;
+extern S1_Vec3f sBlowAwayTransInit;
+extern Vec3s sSignedMotionRotationInit;
+extern Vec3s sBlowAwayRotationInit;
+/* Initializes movement transform type 11 with a side-signed 29.5-unit Z impulse rotated by the actor's rotationY. */
 void BattleAnim_InitSignedRotatedMotion(ActivePokemon *arg0) {
     MtxF matrix;
-    S1_Vec3f translation = D_84183D00;
-    Vec3s rotation = D_84183D0C;
+    S1_Vec3f translation = sSignedMotionTransInit;
+    Vec3s rotation = sSignedMotionRotationInit;
     S1_Vec3f position;
-    D_84193F90 = D_84189CD0;
-    D_84193F94 = 29.5f;
-    D_84193F98 = D_84189CD4;
-    D_84193F9C = 0.75f;
+    sMotionPreVelDamping = D_84189CD0;
+    sMotionLaunchImpulse = 29.5f;
+    sMotionPostVelDrag = D_84189CD4;
+    sMotionTimeScaleFactor = 0.75f;
     rotation.y = arg0->displayObject.unk_01E.y;
     position.x = 0.0f;
     position.y = 0.0f;
-    position.z = (f32)func_8411E1D4(arg0) * D_84193F94;
+    position.z = (f32)BattleActor_GetSideSign(arg0) * sMotionLaunchImpulse;
     Vec3f_SetComponentsDuplicate(&arg0->unk_5E4, 0.0f, 0.0f, 0.0f);
     Vec3f_SetComponentsDuplicate(&arg0->unk_5F0, 0.0f, 0.0f, 0.0f);
     MtxF_SetRotationTranslationF(matrix.mf, &translation, &rotation);
@@ -851,36 +902,38 @@ void BattleAnim_InitSignedRotatedMotion(ActivePokemon *arg0) {
     arg0->unk_5E4.z = -position.z;
 }
 
-void func_84123034(ActivePokemon *arg0) {
-    arg0->unk_5F0.x *= D_84193F90;
-    arg0->unk_5F0.z *= D_84193F90;
-    arg0->unk_5E4.x *= D_84193F9C;
-    arg0->unk_5E4.y *= D_84193F9C;
-    arg0->unk_5E4.z *= D_84193F9C;
+/* Updates movement transform type 11 by integrating damped XZ velocity and adding it to the actor's world position. */
+void BattleAnim_UpdateSignedRotatedMotion(ActivePokemon *arg0) {
+    arg0->unk_5F0.x *= sMotionPreVelDamping;
+    arg0->unk_5F0.z *= sMotionPreVelDamping;
+    arg0->unk_5E4.x *= sMotionTimeScaleFactor;
+    arg0->unk_5E4.y *= sMotionTimeScaleFactor;
+    arg0->unk_5E4.z *= sMotionTimeScaleFactor;
     arg0->unk_5F0.x += arg0->unk_5E4.x;
     arg0->unk_5F0.y += arg0->unk_5E4.y;
     arg0->unk_5F0.z += arg0->unk_5E4.z;
-    arg0->unk_5F0.x *= D_84193F98;
-    arg0->unk_5F0.y *= D_84193F98;
-    arg0->unk_5F0.z *= D_84193F98;
-    arg0->unk_5F0.x *= D_84193F9C;
-    arg0->unk_5F0.y *= D_84193F9C;
-    arg0->unk_5F0.z *= D_84193F9C;
+    arg0->unk_5F0.x *= sMotionPostVelDrag;
+    arg0->unk_5F0.y *= sMotionPostVelDrag;
+    arg0->unk_5F0.z *= sMotionPostVelDrag;
+    arg0->unk_5F0.x *= sMotionTimeScaleFactor;
+    arg0->unk_5F0.y *= sMotionTimeScaleFactor;
+    arg0->unk_5F0.z *= sMotionTimeScaleFactor;
     arg0->displayObject.unk_024.x += arg0->unk_5F0.x;
     arg0->displayObject.unk_024.z += arg0->unk_5F0.z;
 }
 
+/* Initializes movement transform type 21 (Whirlwind/Roar blow-away) with a -50.0-unit Z impulse rotated by the actor's rotationY. */
 void BattleAnim_InitRotatedMotion(ActivePokemon *arg0) {
     MtxF matrix;
-    S1_Vec3f translation = D_84183D14;
-    Vec3s rotation = D_84183D20;
+    S1_Vec3f translation = sBlowAwayTransInit;
+    Vec3s rotation = sBlowAwayRotationInit;
     S1_Vec3f position;
-    D_84193F90 = 0.5f;
-    D_84193F94 = 50.0f;
-    D_84193F98 = D_84189CD8;
-    D_84193F9C = D_84189CDC;
+    sMotionPreVelDamping = 0.5f;
+    sMotionLaunchImpulse = 50.0f;
+    sMotionPostVelDrag = D_84189CD8;
+    sMotionTimeScaleFactor = D_84189CDC;
     rotation.y = arg0->displayObject.unk_01E.y;
-    position.z = -D_84193F94;
+    position.z = -sMotionLaunchImpulse;
     position.x = 0.0f;
     position.y = 0.0f;
     Vec3f_SetComponentsDuplicate(&arg0->unk_5E4, 0.0f, 0.0f, 0.0f);
@@ -893,24 +946,25 @@ void BattleAnim_InitRotatedMotion(ActivePokemon *arg0) {
     arg0->unk_623 = 0;
 }
 
+/* Updates movement transform type 21 (Whirlwind/Roar blow-away), translating the actor backward while shrinking XYZ scale toward 0.01 after 5 frames. */
 void BattleAnim_UpdateRotatedMotion(ActivePokemon *arg0) {
     f32 step;
     f32 result;
-    arg0->unk_5F0.x *= D_84193F90;
-    arg0->unk_5F0.y *= D_84193F90;
-    arg0->unk_5F0.z *= D_84193F90;
-    arg0->unk_5E4.x *= D_84193F9C;
-    arg0->unk_5E4.y *= D_84193F9C;
-    arg0->unk_5E4.z *= D_84193F9C;
+    arg0->unk_5F0.x *= sMotionPreVelDamping;
+    arg0->unk_5F0.y *= sMotionPreVelDamping;
+    arg0->unk_5F0.z *= sMotionPreVelDamping;
+    arg0->unk_5E4.x *= sMotionTimeScaleFactor;
+    arg0->unk_5E4.y *= sMotionTimeScaleFactor;
+    arg0->unk_5E4.z *= sMotionTimeScaleFactor;
     arg0->unk_5F0.x += arg0->unk_5E4.x;
     arg0->unk_5F0.y += arg0->unk_5E4.y;
     arg0->unk_5F0.z += arg0->unk_5E4.z;
-    arg0->unk_5F0.x *= D_84193F98;
-    arg0->unk_5F0.y *= D_84193F98;
-    arg0->unk_5F0.z *= D_84193F98;
-    arg0->unk_5F0.x *= D_84193F9C;
-    arg0->unk_5F0.y *= D_84193F9C;
-    arg0->unk_5F0.z *= D_84193F9C;
+    arg0->unk_5F0.x *= sMotionPostVelDrag;
+    arg0->unk_5F0.y *= sMotionPostVelDrag;
+    arg0->unk_5F0.z *= sMotionPostVelDrag;
+    arg0->unk_5F0.x *= sMotionTimeScaleFactor;
+    arg0->unk_5F0.y *= sMotionTimeScaleFactor;
+    arg0->unk_5F0.z *= sMotionTimeScaleFactor;
     (arg0->unk_623)++;
     arg0->displayObject.unk_024.x += arg0->unk_5F0.x;
     arg0->displayObject.unk_024.z += arg0->unk_5F0.z;
@@ -928,28 +982,29 @@ void BattleAnim_UpdateRotatedMotion(ActivePokemon *arg0) {
     }
 }
 
-extern S1_Vec3f D_84183D28;
-extern Vec3s D_84183D34;
+extern S1_Vec3f sPokeBallThrowTransInit;
+extern Vec3s sPokeBallThrowRotationInit;
+/* Initializes movement transform type 22 (Poké Ball throw) by placing the actor's Poké Ball off-arena at X = +-710, Y = 20 and setting its launch impulse. */
 void BattleAnim_InitAuxiliaryGravityMotion(ActivePokemon *arg0) {
     MtxF matrix;
-    S1_Vec3f translation = D_84183D28;
-    Vec3s rotation = D_84183D34;
+    S1_Vec3f translation = sPokeBallThrowTransInit;
+    Vec3s rotation = sPokeBallThrowRotationInit;
     S1_Vec3f position;
-    D_84193F90 = 0.5f;
-    D_84193F94 = D_84189CF8;
-    D_84193F98 = D_84189CFC;
-    D_84193F9C = D_84189D00;
-    rotation.y *= func_8411E1D4(arg0);
+    sMotionPreVelDamping = 0.5f;
+    sMotionLaunchImpulse = D_84189CF8;
+    sMotionPostVelDrag = D_84189CFC;
+    sMotionTimeScaleFactor = D_84189D00;
+    rotation.y *= BattleActor_GetSideSign(arg0);
     position.x = 0.0f;
     position.y = 0.0f;
-    position.z = D_84193F94;
+    position.z = sMotionLaunchImpulse;
     Vec3f_SetComponentsDuplicate(&arg0->unk_5E4, 0.0f, 0.0f, 0.0f);
     Vec3f_SetComponentsDuplicate(&arg0->unk_5F0, 0.0f, 0.0f, 0.0f);
-    Vec3s_SetComponents(&arg0->pokeBall.unk_01E.x, 0, (s16)(func_8411E1D4(arg0) * 16384), 0);
-    if (arg0 == D_84191208) {
-        Vec3f_SetComponentsDuplicate(&arg0->pokeBall.unk_024, (f32)func_8411E1D4(arg0) * D_84189D04, 20.0f, 0.0f);
+    Vec3s_SetComponents(&arg0->pokeBall.unk_01E.x, 0, (s16)(BattleActor_GetSideSign(arg0) * 16384), 0);
+    if (arg0 == sSide0BattleActor) {
+        Vec3f_SetComponentsDuplicate(&arg0->pokeBall.unk_024, (f32)BattleActor_GetSideSign(arg0) * D_84189D04, 20.0f, 0.0f);
     } else {
-        Vec3f_SetComponentsDuplicate(&arg0->pokeBall.unk_024, (f32)func_8411E1D4(arg0) * D_84189D08, 20.0f, 0.0f);
+        Vec3f_SetComponentsDuplicate(&arg0->pokeBall.unk_024, (f32)BattleActor_GetSideSign(arg0) * D_84189D08, 20.0f, 0.0f);
     }
     ModelAnim_SetFrame(&arg0->pokeBall, 0);
     MtxF_SetRotationTranslationF(matrix.mf, &translation, &rotation);
@@ -960,20 +1015,21 @@ void BattleAnim_InitAuxiliaryGravityMotion(ActivePokemon *arg0) {
     arg0->unk_5F0.y = 50.0f;
 }
 
+/* Updates movement transform type 22 (Poké Ball throw), stepping ballistic trajectory and tumbling rotations until landing at Y = 5.0. */
 void BattleAnim_UpdateAuxiliaryGravityMotion(ActivePokemon *arg0) {
     arg0->unk_5E4.y = -1.0f;
-    arg0->unk_5E4.x *= D_84193F9C;
-    arg0->unk_5E4.y *= D_84193F9C;
-    arg0->unk_5E4.z *= D_84193F9C;
+    arg0->unk_5E4.x *= sMotionTimeScaleFactor;
+    arg0->unk_5E4.y *= sMotionTimeScaleFactor;
+    arg0->unk_5E4.z *= sMotionTimeScaleFactor;
     arg0->unk_5F0.x += arg0->unk_5E4.x;
     arg0->unk_5F0.y += arg0->unk_5E4.y;
     arg0->unk_5F0.z += arg0->unk_5E4.z;
-    arg0->unk_5F0.x *= D_84193F98;
-    arg0->unk_5F0.y *= D_84193F98;
-    arg0->unk_5F0.z *= D_84193F98;
-    arg0->unk_5F0.x *= D_84193F9C;
-    arg0->unk_5F0.y *= D_84193F9C;
-    arg0->unk_5F0.z *= D_84193F9C;
+    arg0->unk_5F0.x *= sMotionPostVelDrag;
+    arg0->unk_5F0.y *= sMotionPostVelDrag;
+    arg0->unk_5F0.z *= sMotionPostVelDrag;
+    arg0->unk_5F0.x *= sMotionTimeScaleFactor;
+    arg0->unk_5F0.y *= sMotionTimeScaleFactor;
+    arg0->unk_5F0.z *= sMotionTimeScaleFactor;
     arg0->pokeBall.unk_024.x += arg0->unk_5F0.x;
     arg0->pokeBall.unk_024.y += arg0->unk_5F0.y;
     arg0->pokeBall.unk_024.z += arg0->unk_5F0.z;
@@ -989,7 +1045,8 @@ void BattleAnim_UpdateAuxiliaryGravityMotion(ActivePokemon *arg0) {
     }
 }
 
-void func_84123828(ActivePokemon *arg0) {
+/* Initializes movement transform type 15 (Stomp/Body Slam squish reaction) with angular phase 0x71C, amplitude 0.4, and baseline scale. */
+void BattleAnim_InitSquishHitReaction(ActivePokemon *arg0) {
     (arg0->unk_600) = 0x71C;
     (arg0->unk_60C) = (f32) D_84189D0C;
     (arg0->unk_5F0.x) = (f32) (arg0->displayObject.unk_030.x);
@@ -997,9 +1054,10 @@ void func_84123828(ActivePokemon *arg0) {
     (arg0->unk_5F0.z) = (f32) (arg0->displayObject.unk_030.z);
 }
 
-/* mkdraft:func_84123858 begin */
+/* mkdraft:BattleAnim_UpdateSquishHitReaction begin */
 
-void func_84123858(ActivePokemon *arg0) {
+/* Updates movement transform type 15 (Stomp/Body Slam squish reaction), squashing Y and widening X/Z via decaying negative sine waves. */
+void BattleAnim_UpdateSquishHitReaction(ActivePokemon *arg0) {
     s16 angle;
     f32 rate;
 
@@ -1014,11 +1072,13 @@ void func_84123858(ActivePokemon *arg0) {
     arg0->displayObject.unk_030.y = (arg0->unk_60C * D_80087E50[((u16)angle) >> 4]) + 1.0f;
     arg0->displayObject.unk_030.z = 1.0f - (arg0->unk_60C * D_80087E50[((u16)angle) >> 4]);
 }
-/* mkdraft:func_84123858 end */
+/* mkdraft:BattleAnim_UpdateSquishHitReaction end */
 
+/* Empty init stub for movement transform type 12 (Withdraw shrink). */
 void func_84123914(ActivePokemon *arg0) {}
 
-void func_8412391C(ActivePokemon *arg0) {
+/* Updates movement transform type 12 (Withdraw shrink for non-shell species), shrinking XYZ scale toward 0 by 0.05 per frame and clamping to 0.001 at <= 0.1. */
+void BattleAnim_UpdateWithdrawShrink(ActivePokemon *arg0) {
     extern f32 D_84189D14, D_84189D18, D_84189D1C, D_84189D28;
     extern f64 D_84189D20;
     f32 step;
@@ -1037,18 +1097,21 @@ void func_8412391C(ActivePokemon *arg0) {
     }
 }
 
+/* Empty init stub for movement transform type 16 (Lasso hit squeeze). */
 void func_841239E0(ActivePokemon *arg0) {}
 
-void func_841239E8(ActivePokemon *arg0)
+/* Updates movement transform type 16 (Lasso hit squeeze), compressing X/Z and stretching Y proportionally to the ribbon fade ratio from Strip400_GetTailFadeRatio. */
+void BattleAnim_UpdateLassoHitSqueeze(ActivePokemon *arg0)
 {
   f32 sp1C;
-  sp1C = (1.0f - func_8415BCD8()) * D_84189D2C;
-  func_841203B4(&arg0->displayObject.unk_030.x, 1.0f - sp1C, 0.5f);
-  func_841203B4(&arg0->displayObject.unk_030.y, 1.0f + sp1C, 0.5f);
-  func_841203B4(&arg0->displayObject.unk_030.z, 1.f - sp1C, 0.5f);
+  sp1C = (1.0f - Strip400_GetTailFadeRatio()) * D_84189D2C;
+  BattleAnim_ApproachF(&arg0->displayObject.unk_030.x, 1.0f - sp1C, 0.5f);
+  BattleAnim_ApproachF(&arg0->displayObject.unk_030.y, 1.0f + sp1C, 0.5f);
+  BattleAnim_ApproachF(&arg0->displayObject.unk_030.z, 1.f - sp1C, 0.5f);
 }
 
-void func_84123A90(ActivePokemon *arg0) {
+/* Initializes movement transform type 18 (Rollout hit reaction) by resetting sway/tilt counters and starting sway physics at speed 0.9. */
+void BattleAnim_InitRolloutHitReaction(ActivePokemon *arg0) {
     Vec3f_SetComponentsDuplicate(&arg0->unk_5E4, 0.0f, 0.0f, 0.0f);
     Vec3f_SetComponentsDuplicate(&arg0->unk_5F0, 0.0f, 0.0f, 0.0f);
     BattleAnim_InitSwayOffset(arg0, 0.9f, 0x4000);
@@ -1057,9 +1120,10 @@ void func_84123A90(ActivePokemon *arg0) {
     (arg0->unk_623) = 0;
 }
 
-/* mkdraft:func_84123B08 begin */
+/* mkdraft:BattleAnim_UpdateRolloutHitReaction begin */
 
-void func_84123B08(ActivePokemon *arg0) {
+/* Updates movement transform type 18 (Rollout hit reaction): after 19 frames flattens Z scale to 0.2, tilts rotationX to -0x4000, and floats/sways sideways. */
+void BattleAnim_UpdateRolloutHitReaction(ActivePokemon *arg0) {
     f32 sp44[3];
     f32 temp_fv0;
     f32 temp_fv0_2;
@@ -1073,16 +1137,16 @@ void func_84123B08(ActivePokemon *arg0) {
     angle_step = DEG_TO_BINANG(10);
     arg0->unk_623 += 1;
     if (arg0->unk_623 >= 0x13) {
-        func_841203B4(&arg0->displayObject.unk_030.z, 0.2f, 0.5f);
+        BattleAnim_ApproachF(&arg0->displayObject.unk_030.z, 0.2f, 0.5f);
         BattleAnim_StepToS16(&arg0->unk_606, -0x4000, 0xAAA);
         if (arg0->unk_606 == -0x4000) {
-            Vec3f_CalculateDistanceAngles(&(D_841911E0->camera)->unk_60.at, &(D_841911E0->camera)->unk_60.eye, &sp34, &sp2E, &sp2C);
-            func_8411F1AC(arg0, sp44);
+            Vec3f_CalculateDistanceAngles(&(sMainCamController->camera)->unk_60.at, &(sMainCamController->camera)->unk_60.eye, &sp34, &sp2E, &sp2C);
+            BattleActor_GetDefaultStagePosition(arg0, sp44);
             arg0->unk_602 = arg0->unk_602 + angle_step;
             temp_fv0 = D_80087E50[((u16)arg0->unk_602) >> 4] * radius;
             arg0->displayObject.unk_024.x = sp44[0] + D_80087E50[((u16)(sp2C + 0x4000)) >> 4] * temp_fv0;
             arg0->displayObject.unk_024.z = sp44[2] + D_80088E50[((u16)(sp2C + 0x4000)) >> 4] * temp_fv0;
-            func_841204BC(arg0, 0x3F71EB85, 0x3CCCCCCD, 0x4000, D_84189D30);
+            BattleAnim_UpdateSwayPhysics(arg0, 0x3F71EB85, 0x3CCCCCCD, 0x4000, D_84189D30);
             sp2E = (s16)(s32)(D_80087E50[((u16)arg0->unk_602) >> 4] * radius * 262.0f);
             temp_fv0_2 = arg0->unk_650 + 2.0f;
             if (arg0->displayObject.unk_024.y < temp_fv0_2) {
@@ -1093,9 +1157,10 @@ void func_84123B08(ActivePokemon *arg0) {
         }
     }
 }
-/* mkdraft:func_84123B08 end */
+/* mkdraft:BattleAnim_UpdateRolloutHitReaction end */
 
-void func_84123CD8(ActivePokemon *arg0) {
+/* Initializes movement transform type 23 (full-paralysis shiver) by clearing oscillation phase, amplitude, and frame counters. */
+void BattleAnim_InitParalysisShiver(ActivePokemon *arg0) {
     arg0->unk_5FE = 0;
     arg0->unk_5FC = 0;
     arg0->unk_623 = 0;
@@ -1103,34 +1168,36 @@ void func_84123CD8(ActivePokemon *arg0) {
     arg0->unk_60C = 0.0f;
 }
 
+/* Updates movement transform type 23 (full-paralysis shiver): shakes the actor rapidly at 0.6-unit amplitude for 31 frames then decays to rest. */
 void BattleAnim_UpdateTimedOscillation(ActivePokemon *arg0) {
     f32 distance;
-    Vec3f offset = D_84183D3C;
+    Vec3f offset = sParalysisShiverOffsetInit;
     switch (arg0->unk_624) {
     case 0:
         arg0->unk_623 += 1;
-        func_841203B4(&arg0->unk_60C, 0.6f, 0.4f);
+        BattleAnim_ApproachF(&arg0->unk_60C, 0.6f, 0.4f);
         arg0->unk_5FE += 25486;
         distance = arg0->unk_60C * D_80087E50[(u16)arg0->unk_5FE >> 4];
         BattleAnim_Vec3fSetPolarXZ(&offset, distance, arg0->displayObject.unk_01E.y);
-        func_8411EFE4(arg0);
+        BattleActor_ResetStagePosition(arg0);
         Vec3f_AddInPlace(&arg0->displayObject.unk_024, &offset);
         if (arg0->unk_623 >= 31) arg0->unk_624 = 1;
         break;
     case 1:
-        func_841203B4(&arg0->unk_60C, 0.0f, 0.1f);
+        BattleAnim_ApproachF(&arg0->unk_60C, 0.0f, 0.1f);
         arg0->unk_5FE += 16384;
         distance = arg0->unk_60C * D_80087E50[(u16)arg0->unk_5FE >> 4];
         BattleAnim_Vec3fSetPolarXZ(&offset, distance, arg0->displayObject.unk_01E.y);
-        func_8411EFE4(arg0);
+        BattleActor_ResetStagePosition(arg0);
         Vec3f_AddInPlace(&arg0->displayObject.unk_024, &offset);
-        if (arg0->unk_60C <= 0.5f) func_8411EFE4(arg0);
+        if (arg0->unk_60C <= 0.5f) BattleActor_ResetStagePosition(arg0);
         break;
     }
 
 }
 
-void func_84123E74(ActivePokemon *arg0) {
+/* Initializes movement transform type 24 (Destiny Bond stretch) with target scale (0.3x, 2.0y, 0.3z) and resets delay/speed counters. */
+void BattleAnim_InitDestinyBondStretch(ActivePokemon *arg0) {
     f32 v = arg0->displayObject.unk_030.y;
     f32 s = D_84189D34;
     arg0->unk_5E4.y = v + v;
@@ -1140,7 +1207,8 @@ void func_84123E74(ActivePokemon *arg0) {
     arg0->unk_60C = 0.0f;
 }
 
-void func_84123EB0(ActivePokemon *arg0) {
+/* Updates movement transform type 24 (Destiny Bond stretch): after a 15-frame delay accelerates scaling X/Z to 0.3x and Y to 2.0x. */
+void BattleAnim_UpdateDestinyBondStretch(ActivePokemon *arg0) {
     arg0->unk_623 = arg0->unk_623 + 1;
     if (arg0->unk_623 >= 0xF) {
         f32 limit = D_84189D38;
@@ -1159,40 +1227,41 @@ void func_84123EB0(ActivePokemon *arg0) {
     }
 }
 
+/* Dispatches initialization for per-move actor model movement transforms (types 3 through 26, excluding 17). */
 void BattleAnim_InitMovementByType(ActivePokemon *arg0, s32 arg1) {
     switch (arg1) {
         case 3:
-            func_841210CC(arg0);
+            BattleAnim_InitFlyAscentMotion(arg0);
             break;
         case 4:
-            func_84121260(arg0);
+            BattleAnim_InitSubmissionSpin(arg0);
             break;
         case 5:
-            func_841217C8(arg0);
+            BattleAnim_InitDigSpinMotion(arg0);
             break;
         case 6:
-            func_841218EC(arg0);
+            BattleAnim_InitAgilityOscillation(arg0);
             break;
         case 7:
-            func_84121CAC(arg0);
+            BattleAnim_InitDoubleTeamClones(arg0);
             break;
         case 8:
-            func_84121AB8(arg0);
+            BattleAnim_InitSeismicTossFlip(arg0);
             break;
         case 9:
             func_84122990(arg0);
             break;
         case 10:
-            func_84122A04(arg0);
+            BattleAnim_InitSurfTerrainRide(arg0);
             break;
         case 13:
-            func_84122A78(arg0);
+            BattleAnim_InitMeditateStretch(arg0);
             break;
         case 14:
-            func_84122D74(arg0);
+            BattleAnim_InitWaterfallClimb(arg0);
             break;
         case 15:
-            func_84123828(arg0);
+            BattleAnim_InitSquishHitReaction(arg0);
             break;
         case 12:
             func_84123914(arg0);
@@ -1201,13 +1270,13 @@ void BattleAnim_InitMovementByType(ActivePokemon *arg0, s32 arg1) {
             func_841239E0(arg0);
             break;
         case 18:
-            func_84123A90(arg0);
+            BattleAnim_InitRolloutHitReaction(arg0);
             break;
         case 19:
-            func_8412142C(arg0);
+            BattleAnim_InitRapidSpinMotion(arg0);
             break;
         case 20:
-            func_84121708(arg0);
+            BattleAnim_InitFaceAwayTurn(arg0);
             break;
         case 11:
             BattleAnim_InitSignedRotatedMotion(arg0);
@@ -1219,72 +1288,73 @@ void BattleAnim_InitMovementByType(ActivePokemon *arg0, s32 arg1) {
             BattleAnim_InitAuxiliaryGravityMotion(arg0);
             break;
         case 23:
-            func_84123CD8(arg0);
+            BattleAnim_InitParalysisShiver(arg0);
             break;
         case 24:
-            func_84123E74(arg0);
+            BattleAnim_InitDestinyBondStretch(arg0);
             break;
         case 25:
-            func_8412230C(arg0);
+            BattleAnim_InitFaintAttackClones(arg0);
             break;
         case 26:
-            func_84122C94(arg0);
+            BattleAnim_InitBellyDrumBounce(arg0);
             break;
     }
 }
 
+/* Dispatches per-frame updates for per-move actor model movement transforms (types 3 through 26, excluding 17). */
 void BattleAnim_UpdateMovementByType(ActivePokemon *arg0, s32 arg1) {
     switch (arg1) {
         case 3:
-            func_84121130(arg0);
+            BattleAnim_UpdateFlyAscentMotion(arg0);
             break;
         case 4:
             BattleAnim_UpdateStagedTurn(arg0);
             break;
         case 5:
-            func_841217E4(arg0);
+            BattleAnim_UpdateDigSpinMotion(arg0);
             break;
         case 6:
             BattleAnim_UpdateWideOscillation(arg0);
             break;
         case 7:
-            func_84121DE8(arg0);
+            BattleAnim_UpdateDoubleTeamClones(arg0);
             break;
         case 8:
-            func_84121B18(arg0);
+            BattleAnim_UpdateSeismicTossFlip(arg0);
             break;
         case 9:
-            func_84122998(arg0);
+            BattleAnim_UpdateMinimizeShrink(arg0);
             break;
         case 10:
             BattleAnim_UpdateTerrainPose(arg0);
             break;
         case 13:
-            func_84122AB8(arg0);
+            BattleAnim_UpdateMeditateStretch(arg0);
             break;
         case 14:
-            func_84122DD8(arg0);
+            BattleAnim_UpdateWaterfallClimb(arg0);
             break;
         case 15:
-            func_84123858(arg0);
+            BattleAnim_UpdateSquishHitReaction(arg0);
             break;
         case 12:
-            func_8412391C(arg0);
+            BattleAnim_UpdateWithdrawShrink(arg0);
             break;
         case 16:
-            func_841239E8(arg0);
+            BattleAnim_UpdateLassoHitSqueeze(arg0);
             break;
         case 18:
-            func_84123B08(arg0);
+            BattleAnim_UpdateRolloutHitReaction(arg0);
             break;
         case 19:
-            func_841214C0(arg0);
+            BattleAnim_UpdateRapidSpinMotion(arg0);
             break;
         case 20:
-            func_84121724(arg0);
+            BattleAnim_UpdateFaceAwayTurn(arg0);
             break;
         case 11:
-            func_84123034(arg0);
+            BattleAnim_UpdateSignedRotatedMotion(arg0);
             break;
         case 21:
             BattleAnim_UpdateRotatedMotion(arg0);
@@ -1296,13 +1366,13 @@ void BattleAnim_UpdateMovementByType(ActivePokemon *arg0, s32 arg1) {
             BattleAnim_UpdateTimedOscillation(arg0);
             break;
         case 24:
-            func_84123EB0(arg0);
+            BattleAnim_UpdateDestinyBondStretch(arg0);
             break;
         case 25:
-            func_84122448(arg0);
+            BattleAnim_UpdateFaintAttackClones(arg0);
             break;
         case 26:
-            func_84122CCC(arg0);
+            BattleAnim_UpdateBellyDrumBounce(arg0);
             break;
     }
 }

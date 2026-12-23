@@ -2,13 +2,13 @@
 #include "fragment79.h"
 #include "geo.h"
 
-/* mkdraft:func_84105120 begin */
-extern s32 D_84190188;
-extern s32 D_841901A8;
+/* mkdraft:BattleAnim_Initialize begin */
+extern s32 sPrimaryAnimPhaseMode;
+extern s32 sDigMoundEventPending;
 
 // as1 orders the independent instructions of one block by the .loc line of the
 // statement each came from, and statements on equal lines keep ugen order. ugen
-// emits the `sw $zero, D_841901A8` store before the 0xFF `li`, so the li takes
+// emits the `sw $zero, sDigMoundEventPending` store before the 0xFF `li`, so the li takes
 // retail's position (after the byte pointer's address add, before that store)
 // only when its line is later than the pointer's and no later than the store's.
 // These directives pin those line numbers to this text instead of to the file
@@ -17,17 +17,18 @@ extern s32 D_841901A8;
 //@{matching_notes/IDO_TRICKS.md}
 #line 21
 
-void func_84105120(void) {
-    u8 *c = (u8 *)(&D_84190218);
+/* Resets battle animation queue, scale, and stage-tint globals and initializes the asset table, effect display pool, emitter pool, particle pool, and effect callbacks. */
+void BattleAnim_Initialize(void) {
+    u8 *c = (u8 *)(&sBattleStageLightTints);
 
-    D_84190180 = 0;
-    D_84190184 = 0;
-    D_84190190 = 0;
-    D_84190188 = 0;
-    D_84190078.x = 1.0f;
-    D_84190078.y = 1.0f;
-    D_84190078.z = 1.0f;
-    D_841901A8 = 0;
+    sPrimaryAnimQueuedId = 0;
+    sPrimaryAnimPending = 0;
+    sSecondaryAnimPending = 0;
+    sPrimaryAnimPhaseMode = 0;
+    sBattleAnimDefaultScale.x = 1.0f;
+    sBattleAnimDefaultScale.y = 1.0f;
+    sBattleAnimDefaultScale.z = 1.0f;
+    sDigMoundEventPending = 0;
 #line 26
     c[0] = 0xFF;
     c[1] = c[0]; // FAKE: nine literal 0xFF stores score diff 80
@@ -38,119 +39,123 @@ void func_84105120(void) {
     c[8] = c[6];
     c[9] = c[8] & 0xFFFF;  // FAKE: diff 50 without the truncation
     c[10] = c[9] & 0xFFFF; // FAKE: diff 50 without the truncation
-    func_8410358C();
-    func_8410474C();
-    func_84105D00();
-    func_84100134();
-    func_841091CC();
+    BattleAnim_ResetAssetTable();
+    BattleAnim_InitEffectDisplayPool();
+    ParticleEmitter_InitPool();
+    Particle_InitPool();
+    BattleAnim_InitEffectCallbackSlots();
     func_84105CA8();
 }
-/* mkdraft:func_84105120 end */
+/* mkdraft:BattleAnim_Initialize end */
 
-extern s32 func_84108654(u16, u16);
-extern s32 func_8410922C(s32, u16);
-s32 func_841051D8(u16 arg0, u16 arg1) {
+extern s32 BattleAnimScript_Run(u16, u16);
+extern s32 BattleAnim_StartProceduralEffect(s32, u16);
+/* Dispatches a decoded 16-bit move animation word either to the bytecode script runner (below 0x2000) or to a procedural effect (0x2000+), setting persistence from bit 0x1000. */
+s32 BattleAnim_DispatchAnimWord(u16 arg0, u16 arg1) {
     if (arg0 < MOVE_ANIM_WORD_EFFECT) {
-        return func_84108654(arg0, arg1);
+        return BattleAnimScript_Run(arg0, arg1);
     }
     if (arg0 & MOVE_ANIM_WORD_EFFECT_PERSIST) {
-        D_841901AC = 1;
-        return func_8410922C(arg0 - (MOVE_ANIM_WORD_EFFECT | MOVE_ANIM_WORD_EFFECT_PERSIST), arg1);
+        sProceduralEffectPersist = 1;
+        return BattleAnim_StartProceduralEffect(arg0 - (MOVE_ANIM_WORD_EFFECT | MOVE_ANIM_WORD_EFFECT_PERSIST), arg1);
     }
-    D_841901AC = 0;
-    return func_8410922C(arg0 - MOVE_ANIM_WORD_EFFECT, arg1);
+    sProceduralEffectPersist = 0;
+    return BattleAnim_StartProceduralEffect(arg0 - MOVE_ANIM_WORD_EFFECT, arg1);
 }
 
-void func_84105250(u16 *arg0, u16 arg1) {
+/* Dispatches every 16-bit word in a zero-terminated move animation word list via BattleAnim_DispatchAnimWord. */
+void BattleAnim_DispatchAnimWordList(u16 *arg0, u16 arg1) {
     u16 value;
     value = *arg0;
     while (value != 0) {
-        func_841051D8(value, arg1);
+        BattleAnim_DispatchAnimWord(value, arg1);
         arg0++;
         value = *arg0;
     }
 }
-/* mkdraft:func_841052AC begin */
-extern s32 D_84190188;
+/* mkdraft:BattleAnim_ProcessPrimaryQueue begin */
+extern s32 sPrimaryAnimPhaseMode;
 
-// Dispatches on D_84190188 for animation ID D_84190180 (see MoveAnimRecord): reads
+// Dispatches on sPrimaryAnimPhaseMode for animation ID sPrimaryAnimQueuedId (see MoveAnimRecord): reads
 // a word from the ID's record and decodes it as described above
-// MOVE_ANIM_WORD_LIST, then clears D_84190184. Mode 0 uses animWord and follows
+// MOVE_ANIM_WORD_LIST, then clears sPrimaryAnimPending. Mode 0 uses animWord and follows
 // MOVE_ANIM_WORD_INDIRECT to mode0Word; mode 1 always treats animWord as an
 // indirect word and uses mode1Word; mode 2 uses mode2Word. Case 1 leaves its
 // index load unnamed, so uopt keeps it as a one-use expression temporary in a
 // `t` register (t5 in the retail body); naming it in a local puts it in a global
 // web register instead (score 130).
 
-void func_841052AC(void) {
+/* Processes the pending primary move animation request sPrimaryAnimQueuedId according to phase mode sPrimaryAnimPhaseMode (0 attack, 1 charge, 2 impact), resolving list and indirect words. */
+void BattleAnim_ProcessPrimaryQueue(void) {
     s32 index;
     s32 flag;
     s32 value;
 
-    if (D_84190184 == 0)
+    if (sPrimaryAnimPending == 0)
         return;
-    switch (D_84190188) {
+    switch (sPrimaryAnimPhaseMode) {
     case 0:
-        index = D_84190180;
-        flag = D_84182A5C[index].animWord;
+        index = sPrimaryAnimQueuedId;
+        flag = sMoveAnimRecords[index].animWord;
         if (flag & MOVE_ANIM_WORD_LIST) {
-            func_84105250(D_84182A30[flag - MOVE_ANIM_WORD_LIST], index);
+            BattleAnim_DispatchAnimWordList(sMoveAnimWordLists[flag - MOVE_ANIM_WORD_LIST], index);
         } else if (flag & MOVE_ANIM_WORD_INDIRECT) {
-            value = D_84182A18[flag - MOVE_ANIM_WORD_INDIRECT].mode0Word;
+            value = sMoveAnimIndirectWords[flag - MOVE_ANIM_WORD_INDIRECT].mode0Word;
             if (value & MOVE_ANIM_WORD_LIST) {
-                func_84105250(D_84182A30[value - MOVE_ANIM_WORD_LIST], index);
+                BattleAnim_DispatchAnimWordList(sMoveAnimWordLists[value - MOVE_ANIM_WORD_LIST], index);
             } else {
-                func_841051D8(D_84182A18[flag - MOVE_ANIM_WORD_INDIRECT].mode0Word, index);
+                BattleAnim_DispatchAnimWord(sMoveAnimIndirectWords[flag - MOVE_ANIM_WORD_INDIRECT].mode0Word, index);
             }
         } else {
-            func_841051D8(D_84182A5C[index].animWord, index);
+            BattleAnim_DispatchAnimWord(sMoveAnimRecords[index].animWord, index);
         }
         break;
     case 1:
-        index = D_84190180;
-        value = D_84182A18[D_84182A5C[index].animWord - MOVE_ANIM_WORD_INDIRECT].mode1Word;
+        index = sPrimaryAnimQueuedId;
+        value = sMoveAnimIndirectWords[sMoveAnimRecords[index].animWord - MOVE_ANIM_WORD_INDIRECT].mode1Word;
         if (value & MOVE_ANIM_WORD_LIST) {
-            func_84105250(D_84182A30[value - MOVE_ANIM_WORD_LIST], index);
+            BattleAnim_DispatchAnimWordList(sMoveAnimWordLists[value - MOVE_ANIM_WORD_LIST], index);
         } else {
-            func_841051D8(D_84182A18[D_84182A5C[index].animWord - MOVE_ANIM_WORD_INDIRECT].mode1Word, index);
+            BattleAnim_DispatchAnimWord(sMoveAnimIndirectWords[sMoveAnimRecords[index].animWord - MOVE_ANIM_WORD_INDIRECT].mode1Word, index);
         }
         break;
     case 2:
-        index = D_84190180;
-        value = D_84182A5C[index].mode2Word;
+        index = sPrimaryAnimQueuedId;
+        value = sMoveAnimRecords[index].mode2Word;
         if (value & MOVE_ANIM_WORD_LIST) {
-            func_84105250(D_84182A30[value - MOVE_ANIM_WORD_LIST], index);
+            BattleAnim_DispatchAnimWordList(sMoveAnimWordLists[value - MOVE_ANIM_WORD_LIST], index);
         } else {
-            func_841051D8(D_84182A5C[index].mode2Word, index);
+            BattleAnim_DispatchAnimWord(sMoveAnimRecords[index].mode2Word, index);
         }
         break;
     }
-    D_84190184 = 0;
+    sPrimaryAnimPending = 0;
 }
-/* mkdraft:func_841052AC end */
+/* mkdraft:BattleAnim_ProcessPrimaryQueue end */
 
-/* mkdraft:func_8410545C begin */
+/* mkdraft:BattleAnim_ProcessSecondaryQueue begin */
 
-// Runs the animWord of the second queue's animation ID D_8419018C (func_8410890C).
-void func_8410545C(void) {
+// Runs the animWord of the second queue's animation ID sSecondaryAnimQueuedId (BattleAnim_QueueEventAnim).
+void BattleAnim_ProcessSecondaryQueue(void) {
     s32 idx;
     s32 value;
 
-    if (D_84190190 != 0) {
-        idx = D_8419018C;
-        value = D_84182A5C[idx].animWord;
+    if (sSecondaryAnimPending != 0) {
+        idx = sSecondaryAnimQueuedId;
+        value = sMoveAnimRecords[idx].animWord;
         if (value & MOVE_ANIM_WORD_LIST) {
-            func_84105250(D_84182A30[value - MOVE_ANIM_WORD_LIST], idx);
+            BattleAnim_DispatchAnimWordList(sMoveAnimWordLists[value - MOVE_ANIM_WORD_LIST], idx);
         } else {
-            func_841051D8(D_84182A5C[idx].animWord, idx);
+            BattleAnim_DispatchAnimWord(sMoveAnimRecords[idx].animWord, idx);
         }
-        D_84190190 = 0;
+        sSecondaryAnimPending = 0;
     }
 }
-/* mkdraft:func_8410545C end */
+/* mkdraft:BattleAnim_ProcessSecondaryQueue end */
 
-void func_841054D4(void) {
-    Particle *actor = D_8418C950;
+/* Advances per-frame delay timers for waiting particles (unhiding models when ready) and increments frame age unk_7F for active unpaused particles. */
+void Particle_TickFrameCounters(void) {
+    Particle *actor = sParticlePool;
     s32 i;
     S1_unk_D_86002F58_004_000 *model;
     unk_Particle_10 *anim;
@@ -169,7 +174,7 @@ void func_841054D4(void) {
                 timer = --actor->unk_81;
             }
             if (timer == 0) {
-                func_84100030(actor, 0x800);
+                Particle_ClearFlags(actor, 0x800);
                 model = actor->unk_0C;
                 if (model == NULL) {
                     continue;
@@ -193,20 +198,22 @@ void func_841054D4(void) {
     }
 }
 
-void func_841055D8(S1_unk_D_86002F34_00C *arg0) {
-    func_841054D4();
-    func_84105B90(arg0);
-    func_841052AC();
-    func_8410545C();
-    func_84107B68();
-    func_841029DC();
-    func_841092B8(arg0);
+/* Executes one full battle animation simulation frame: particle timers, camera snapshot, primary/secondary queues, emitters, particles, and procedural effects. */
+void BattleAnim_UpdateFrame(S1_unk_D_86002F34_00C *arg0) {
+    Particle_TickFrameCounters();
+    BattleAnim_UpdateCamera(arg0);
+    BattleAnim_ProcessPrimaryQueue();
+    BattleAnim_ProcessSecondaryQueue();
+    ParticleEmitter_TickAll();
+    Particle_UpdatePool();
+    BattleAnim_UpdateEffectCallbacks(arg0);
     func_84105CE8();
 }
 extern u32 Gfx_AllocDisplayList(s32);
-extern s32 D_84190074;
+extern s32 sParticleMatrixPool;
 
-void func_84105630(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
+/* Handles battle animation render sub-passes: allocates the 0x5BE0-byte matrix pool on pass 0, renders procedural effects plus 3D and 2D ortho particles on pass 3, and calls post-pass stub on pass 4. */
+void BattleAnim_RenderPass(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     // Active scene transform state. Geo_NodePerspective reads the same
     // projection (0x24, 0x28) and camera (0x60) fields.
     //@src/340C0.c
@@ -214,26 +221,26 @@ void func_84105630(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
 
     switch (arg1) {
     case 0:
-        D_84190074 = Gfx_AllocDisplayList(0x5BE0);
-        D_84190070 = 0;
+        sParticleMatrixPool = Gfx_AllocDisplayList(0x5BE0);
+        sParticleMatrixPoolIndex = 0;
         break;
     case 1:
         break;
     case 2:
         break;
     case 3:
-        func_8410933C(arg0);
+        BattleAnim_DrawEffectCallbacks(arg0);
         gSPPerspNormalize(D_800D0510++, scene->unk_24.perspNorm);
         gSPMatrix(D_800D0510++, (u32)scene->unk_24.mtx, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
         gSPMatrix(D_800D0510++, (u32)scene->unk_60.p_mtxf, G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
-        gSPDisplayList(D_800D0510++, D_8416A1C0);
-        func_84103394(scene);
-        gSPDisplayList(D_800D0510++, D_8416A170);
+        gSPDisplayList(D_800D0510++, sParticleRenderSetupDL);
+        Particle_RenderWorld(scene);
+        gSPDisplayList(D_800D0510++, sParticleRenderCleanupDL);
         // Projection matrix occupies the last 0x60 bytes of the 0x5BE0-byte buffer.
-        guOrtho((Mtx *)(D_84190074 + 0x5B80), 0.0f, 320.0f, 0.0f, 240.0f, -2.0f, 2.0f, 1.0f);
-        gSPMatrix(D_800D0510++, (D_84190074 + 0x5B80) & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-        func_84103478(arg0);
-        gSPDisplayList(D_800D0510++, D_8416A170);
+        guOrtho((Mtx *)(sParticleMatrixPool + 0x5B80), 0.0f, 320.0f, 0.0f, 240.0f, -2.0f, 2.0f, 1.0f);
+        gSPMatrix(D_800D0510++, (sParticleMatrixPool + 0x5B80) & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+        Particle_RenderOrtho(arg0);
+        gSPDisplayList(D_800D0510++, sParticleRenderCleanupDL);
         break;
     case 4:
         func_84105CF0();
@@ -241,16 +248,17 @@ void func_84105630(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
     }
 }
 
-s32 func_8410580C(s32 arg0, S1_unk_D_86002F34_00C *arg1, s32 arg2) {
+/* Top-level battle animation presentation event dispatcher routing init (0), per-frame update (2), and render passes (5). */
+s32 BattleAnim_DispatchPresentation(s32 arg0, S1_unk_D_86002F34_00C *arg1, s32 arg2) {
     switch (arg0) {
     case 0:
-        func_84105120();
+        BattleAnim_Initialize();
         break;
     case 2:
-        func_841055D8(arg1);
+        BattleAnim_UpdateFrame(arg1);
         break;
     case 5:
-        func_84105630(arg1, arg2);
+        BattleAnim_RenderPass(arg1, arg2);
         break;
     }
     return 0;

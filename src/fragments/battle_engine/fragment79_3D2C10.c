@@ -6,7 +6,8 @@
 // Returns a graphics-buffer address, or zero when space is exhausted.
 //@src/78D0.c
 extern u32 Gfx_AllocDisplayList(s32);
-Gfx *func_84163380(Gfx *arg0, Vec3f *arg1, Vec3f *arg2, Vec3f *arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8) {
+/* Draws a 10-vertex camera-facing translucent thick beam line quad strip between two 3D points with RGBA color. */
+Gfx *Gfx_DrawThickLine(Gfx *arg0, Vec3f *arg1, Vec3f *arg2, Vec3f *arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8) {
     s32 i;
     Vtx *sp1E8;
     s32 pad[2];
@@ -41,7 +42,7 @@ Gfx *func_84163380(Gfx *arg0, Vec3f *arg1, Vec3f *arg2, Vec3f *arg3, f32 arg4, u
     sp1E8 = (Vtx *)Gfx_AllocDisplayList(sizeof(Vtx) * 10);
 
     temp_v1 = sp1E8;
-    var_a1 = &D_841879D0[0];
+    var_a1 = &sThickLineTemplateVtx[0];
     for (i = 0; i < 10; i++) {
         *temp_v1 = *var_a1++;
         if ((i == 4) || (i == 5)) {
@@ -69,7 +70,7 @@ Gfx *func_84163380(Gfx *arg0, Vec3f *arg1, Vec3f *arg2, Vec3f *arg3, f32 arg4, u
         Math_NormalizeXYZ(&sp130, &sp12C, &sp128);
     }
 
-    gSPDisplayList(arg0++, D_84187940);
+    gSPDisplayList(arg0++, sThickLineSetupDL);
     gDPPipeSync(arg0++);
     gDPSetEnvColor(arg0++, arg5, arg6, arg7, arg8);
 

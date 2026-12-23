@@ -2,6 +2,7 @@
 #include "fragment79.h"
 
 
+/* Initializes the 4-slot FourStreamTrail pool (Sonic Boom) with 15 trail samples per slot and owner-derived scale. */
 void FourStreamTrail_Init(void) {
     f32 scale;
     FourStreamTrail *stream;
@@ -9,8 +10,8 @@ void FourStreamTrail_Init(void) {
     s32 i;
     s32 j;
 
-    scale = func_84109544() * 0.75f;
-    stream = (FourStreamTrail *)D_84187A70;
+    scale = BattleAnim_GetSecondaryOwnerScale() * 0.75f;
+    stream = (FourStreamTrail *)sFourStreamTrailPoolPtr;
     for (i = 0; i < 4; i++, stream++) {
         stream->active = 0;
         stream->age = 0;
@@ -34,6 +35,7 @@ void FourStreamTrail_Init(void) {
     }
 }
 
+/* Activates one free FourStreamTrail slot at the given position, velocity, RGB color, angular spin, and lifetime. */
 void FourStreamTrail_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9,
                    f32 argA, f32 argB, f32 argC, s16 argD) {
     FourStreamTrail* var_v1;
@@ -46,7 +48,7 @@ void FourStreamTrail_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32
     sp64.x = arg0;
     sp64.y = arg1;
     sp64.z = arg2;
-    var_v1 = (FourStreamTrail *)D_84187A70;
+    var_v1 = (FourStreamTrail *)sFourStreamTrailPoolPtr;
 
     for (i = 0; i < 4; i++, var_v1++) {
         if (var_v1->active == 0) {
@@ -86,6 +88,7 @@ void FourStreamTrail_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32
     }
 }
 
+/* Computes a scaled and X-axis-rotated ribbon offset vector for a FourStreamTrail cross-section vertex. */
 void FourStreamTrail_Update(f32 arg0, f32 *arg1, f32 arg2, f32 arg3) {
     f32 spB0[4][4];
     f32 sp70[4][4];
@@ -98,6 +101,7 @@ void FourStreamTrail_Update(f32 arg0, f32 *arg1, f32 arg2, f32 arg3) {
     guMtxXFMF(spB0, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }
 
+/* Advances the head sample with X acceleration and spring pull toward the anchor YZ plane, shifting samples 1..14 behind it. */
 void FourStreamTrail_UpdateNodeChain(FourStreamTrail *arg0) {
     FourStreamTrailNode* var_v0 = &arg0->samples[0];
     s32 i;
@@ -161,8 +165,9 @@ void FourStreamTrail_UpdateNodeChain(FourStreamTrail *arg0) {
     }
 }
 
+/* Increments age on all 4 FourStreamTrail slots, deactivates expired streams, and updates active node chains. */
 s32 FourStreamTrail_IsComplete(void) {
-    FourStreamTrail *ptr = (FourStreamTrail *)D_84187A70;
+    FourStreamTrail *ptr = (FourStreamTrail *)sFourStreamTrailPoolPtr;
     s32 i = 0;
     while (i != 4) {
         if (ptr->active == 1) {
@@ -180,6 +185,7 @@ s32 FourStreamTrail_IsComplete(void) {
 }
 
 extern void *Gfx_AllocDisplayList(s32);
+/* Renders each active Sonic Boom head mesh sSonicBoomHeadMeshDL and its 15-sample 30-vertex ribbon strip sSonicBoomTrailStripSetupDL. */
 Gfx* FourStreamTrail_Draw(Gfx* arg0) {
     s32 i;
     s32 j;
@@ -195,10 +201,10 @@ Gfx* FourStreamTrail_Draw(Gfx* arg0) {
     Gfx *strip_display_list;
 
     gDPPipeSync(arg0++);
-    gDPLoadTextureBlock_4b(arg0++, D_8418CAB4, G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_WRAP,
+    gDPLoadTextureBlock_4b(arg0++, sBattleAnimFourStreamTexture, G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_WRAP,
                            G_TX_NOMIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
 
-    var_s4 = (FourStreamTrail *)D_84187A70;
+    var_s4 = (FourStreamTrail *)sFourStreamTrailPoolPtr;
     for (i = 0; i < 4; i++, var_s4++) {
         if (var_s4->active == 1) {
             guScale(&spB0, var_s4->scale, var_s4->scale, var_s4->scale);
@@ -213,7 +219,7 @@ Gfx* FourStreamTrail_Draw(Gfx* arg0) {
                 guMtxCatL(&spB0, temp_v0, temp_v0);
 
                 gSPMatrix(arg0++, temp_v0, G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-                gSPDisplayList(arg0++, D_84187AB8);
+                gSPDisplayList(arg0++, sSonicBoomHeadMeshDL);
                 gSPPopMatrix(arg0++, G_MTX_MODELVIEW);
             }
 
@@ -256,7 +262,7 @@ Gfx* FourStreamTrail_Draw(Gfx* arg0) {
 
             var_s0 = var_s4->vertices;
 
-            strip_display_list = D_84187B20;
+            strip_display_list = sSonicBoomTrailStripSetupDL;
             gSPDisplayList(arg0++, strip_display_list);
 
             for (k = 0; k < 14; k++) {

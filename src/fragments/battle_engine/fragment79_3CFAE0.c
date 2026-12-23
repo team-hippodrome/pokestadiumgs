@@ -2,12 +2,13 @@
 #include "fragment79.h"
 #include "6E850.h"
 
-extern Trail40Variant *D_841876E0;
+extern Trail40Variant *sPhaseGrid16Ptr;
 extern void *Gfx_AllocDisplayList(s32);
 extern f32 sqrtf(f32);
 extern f32 __sinf(f32);
+/* Adds an inverse-distance phase contribution centered at one grid cell to all 256 nodes of PhaseGrid16. */
 void PhaseGrid16_AddRipple(s16 origin_column, s16 origin_row) {
-    Trail40VariantNode* node = &D_841876E0->nodes[0][0];
+    Trail40VariantNode* node = &sPhaseGrid16Ptr->nodes[0][0];
     s32 row;
     s32 column;
 
@@ -28,6 +29,7 @@ void PhaseGrid16_AddRipple(s16 origin_column, s16 origin_row) {
     }
 }
 
+/* Initializes the 16x16 PhaseGrid16 overlay mesh for Sing and Perish Song with a center ripple and 10 random ripples. */
 void PhaseGrid16_Initialize(s16 duration) {
     s32 row;
     s32 column;
@@ -38,12 +40,12 @@ void PhaseGrid16_Initialize(s16 duration) {
     s16 texture_column;
     Trail40VariantNode* node;
 
-    D_841876E0->age = 0;
-    D_841876E0->duration = duration;
-    D_841876E0->alpha = 0;
-    D_841876E0->amplitude = 0.01f;
-    D_841A4D80 = 0;
-    node = &D_841876E0->nodes[0][0];
+    sPhaseGrid16Ptr->age = 0;
+    sPhaseGrid16Ptr->duration = duration;
+    sPhaseGrid16Ptr->alpha = 0;
+    sPhaseGrid16Ptr->amplitude = 0.01f;
+    sPhaseGrid16FadeOutFlag = 0;
+    node = &sPhaseGrid16Ptr->nodes[0][0];
 
     for (row = 0; row < 16; row++) {
         for (column = 0; column < 16; column++) {
@@ -73,7 +75,7 @@ void PhaseGrid16_Initialize(s16 duration) {
         PhaseGrid16_AddRipple(random_column, random_row);
     }
 
-    node = &D_841876E0->nodes[0][0];
+    node = &sPhaseGrid16Ptr->nodes[0][0];
     for (row = 0; row < 16; row++) {
         for (column = 0; column < 16; column++) {
             node->y = (__sinf(node->phase) * 0.5) + 1.0;
@@ -82,6 +84,7 @@ void PhaseGrid16_Initialize(s16 duration) {
     }
 }
 
+/* Recomputes the averaged unit surface normal at one node of the 16x16 PhaseGrid16 mesh. */
 void PhaseGrid16_RecomputeNormal(s32 row, s32 column) {
     f32 sum_x;
     f32 sum_y;
@@ -101,7 +104,7 @@ void PhaseGrid16_RecomputeNormal(s32 row, s32 column) {
     Trail40VariantNode *node;
     s16 contribution_count;
 
-    node = &D_841876E0->nodes[row][column];
+    node = &sPhaseGrid16Ptr->nodes[row][column];
     center_x = node->x;
     center_y = node->y;
     center_z = node->z;
@@ -111,12 +114,12 @@ void PhaseGrid16_RecomputeNormal(s32 row, s32 column) {
     contribution_count = 0;
 
     if ((row > 0) && (column >= 1)) {
-        node = &D_841876E0->nodes[row - 1][column];
+        node = &sPhaseGrid16Ptr->nodes[row - 1][column];
         first_x = node->x - center_x;
         first_y = node->y - center_y;
         first_z = node->z - center_z;
         Math_NormalizeXYZ(&first_x, &first_y, &first_z);
-        node = &D_841876E0->nodes[row][column - 1];
+        node = &sPhaseGrid16Ptr->nodes[row][column - 1];
         second_x = node->x - center_x;
         second_y = node->y - center_y;
         second_z = node->z - center_z;
@@ -130,12 +133,12 @@ void PhaseGrid16_RecomputeNormal(s32 row, s32 column) {
     }
 
     if ((0 < row) && (column < 15)) {
-        node = &D_841876E0->nodes[row - 1][column];
+        node = &sPhaseGrid16Ptr->nodes[row - 1][column];
         first_x = node->x - center_x;
         first_y = node->y - center_y;
         first_z = node->z - center_z;
         Math_NormalizeXYZ(&first_x, &first_y, &first_z);
-        node = &D_841876E0->nodes[row][column + 1];
+        node = &sPhaseGrid16Ptr->nodes[row][column + 1];
         second_x = node->x - center_x;
         second_y = node->y - center_y;
         second_z = node->z - center_z;
@@ -149,12 +152,12 @@ void PhaseGrid16_RecomputeNormal(s32 row, s32 column) {
     }
 
     if ((row < 15) && (column >= 1)) {
-        node = &D_841876E0->nodes[row + 1][column];
+        node = &sPhaseGrid16Ptr->nodes[row + 1][column];
         first_x = node->x - center_x;
         first_y = node->y - center_y;
         first_z = node->z - center_z;
         Math_NormalizeXYZ(&first_x, &first_y, &first_z);
-        node = &D_841876E0->nodes[row][column - 1];
+        node = &sPhaseGrid16Ptr->nodes[row][column - 1];
         second_x = node->x - center_x;
         second_y = node->y - center_y;
         second_z = node->z - center_z;
@@ -168,12 +171,12 @@ void PhaseGrid16_RecomputeNormal(s32 row, s32 column) {
     }
 
     if ((row < 15) && (column < 15)) {
-        node = &D_841876E0->nodes[row + 1][column];
+        node = &sPhaseGrid16Ptr->nodes[row + 1][column];
         first_x = node->x - center_x;
         first_y = node->y - center_y;
         first_z = node->z - center_z;
         Math_NormalizeXYZ(&first_x, &first_y, &first_z);
-        node = &D_841876E0->nodes[row][column + 1];
+        node = &sPhaseGrid16Ptr->nodes[row][column + 1];
         second_x = node->x - center_x;
         second_y = node->y - center_y;
         second_z = node->z - center_z;
@@ -192,13 +195,14 @@ void PhaseGrid16_RecomputeNormal(s32 row, s32 column) {
         } else {
             Math_NormalizeXYZ(&sum_x, &sum_y, &sum_z);
         }
-        node = &D_841876E0->nodes[row][column];
+        node = &sPhaseGrid16Ptr->nodes[row][column];
         node->nx = sum_x;
         node->ny = sum_y;
         node->nz = sum_z;
     }
 }
 
+/* Copies one PhaseGrid16 node position, UVs, scaled normal, and alpha into an N64 Vtx. */
 void PhaseGrid16_FillVertex(Trail40VariantNode* node, Vtx* vertex) {
     f32 normal_x;
     f32 normal_y;
@@ -218,42 +222,43 @@ void PhaseGrid16_FillVertex(Trail40VariantNode* node, Vtx* vertex) {
     vertex->v.cn[0] = (s32)(normal_x * 120.0);
     vertex->v.cn[1] = (s32)(normal_y * 120.0);
     vertex->v.cn[2] = (s32)(normal_z * 120.0);
-    vertex->v.cn[3] = D_841876E0->alpha;
+    vertex->v.cn[3] = sPhaseGrid16Ptr->alpha;
 }
 
+/* Updates fade alpha, advances each node phase by 0.1 radians, updates sine heights, and recomputes PhaseGrid16 normals. */
 s32 PhaseGrid16_Update(void) {
     Trail40VariantNode* node;
     s32 row;
     s32 column;
     s32 status;
 
-    D_841876E0->age++;
-    status = (s32)func_841094EC();
-    if ((status == 1) && (D_841A4D80 == 0)) {
-        D_841876E0->age = 0;
-        D_841876E0->duration = 25;
-        D_841A4D80 = 1;
+    sPhaseGrid16Ptr->age++;
+    status = (s32)BattleAnim_GetImpactPhaseFlag();
+    if ((status == 1) && (sPhaseGrid16FadeOutFlag == 0)) {
+        sPhaseGrid16Ptr->age = 0;
+        sPhaseGrid16Ptr->duration = 25;
+        sPhaseGrid16FadeOutFlag = 1;
     }
-    if (D_841876E0->duration < D_841876E0->age) {
+    if (sPhaseGrid16Ptr->duration < sPhaseGrid16Ptr->age) {
         return -1;
     }
-    if (D_841A4D80 == 0) {
-        D_841876E0->alpha += 10;
-        if (D_841876E0->alpha >= 129) {
-            D_841876E0->alpha = 128;
+    if (sPhaseGrid16FadeOutFlag == 0) {
+        sPhaseGrid16Ptr->alpha += 10;
+        if (sPhaseGrid16Ptr->alpha >= 129) {
+            sPhaseGrid16Ptr->alpha = 128;
         }
-    } else if (D_841876E0->age >= 16) {
-        D_841876E0->alpha -= 12;
-        if (D_841876E0->alpha < 0) {
-            D_841876E0->alpha = 0;
+    } else if (sPhaseGrid16Ptr->age >= 16) {
+        sPhaseGrid16Ptr->alpha -= 12;
+        if (sPhaseGrid16Ptr->alpha < 0) {
+            sPhaseGrid16Ptr->alpha = 0;
         }
     }
 
-    if (D_841876E0->amplitude < 0.5) {
-        D_841876E0->amplitude += 0.05;
+    if (sPhaseGrid16Ptr->amplitude < 0.5) {
+        sPhaseGrid16Ptr->amplitude += 0.05;
     }
 
-    node = &D_841876E0->nodes[0][0];
+    node = &sPhaseGrid16Ptr->nodes[0][0];
     for (row = 0; row < 16; row++) {
         for (column = 0; column < 16; column++) {
             node->y = (__sinf(node->phase) * 0.5) + 1.0;
@@ -272,6 +277,7 @@ s32 PhaseGrid16_Update(void) {
     return 0;
 }
 
+/* Builds the camera-aligned model matrix placing the PhaseGrid16 mesh 105 units in front of the active camera. */
 void PhaseGrid16_BuildViewMatrix(void) {
     Fragment79GridCamera * camera;
     f32 eye_x;
@@ -289,8 +295,8 @@ void PhaseGrid16_BuildViewMatrix(void) {
     f32 perspective_scale;
     f32 offset_x;
 
-    D_841876E0->matrix = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
-    camera = (Fragment79GridCamera *)func_841094A4();
+    sPhaseGrid16Ptr->matrix = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
+    camera = (Fragment79GridCamera *)BattleAnim_GetCameraContext();
 
     at_x = camera->at.x;
     at_y = camera->at.y;
@@ -320,10 +326,11 @@ void PhaseGrid16_BuildViewMatrix(void) {
     eye_y += offset_y;
     eye_z += offset_z;
 
-    Mtx_BuildTranslatedDirectionRotation(D_841876E0->matrix, eye_x, eye_y, eye_z, at_x, at_y, at_z);
+    Mtx_BuildTranslatedDirectionRotation(sPhaseGrid16Ptr->matrix, eye_x, eye_y, eye_z, at_x, at_y, at_z);
 }
 
 extern void * Gfx_AllocDisplayList(s32);
+/* Populates 256 vertices, binds RGBA16 texture sBattleAnimFlatGridTexture, and renders the 15x15 PhaseGrid16 mesh. */
 Gfx* PhaseGrid16_Draw(Gfx* display_list) {
     s32 row;
     s32 column;
@@ -333,10 +340,10 @@ Gfx* PhaseGrid16_Draw(Gfx* display_list) {
     s32 index;
 
     triangle_parity = 0;
-    D_841876E0->vertices = Gfx_AllocDisplayList(sizeof(Vtx) * 16 * 16);
+    sPhaseGrid16Ptr->vertices = Gfx_AllocDisplayList(sizeof(Vtx) * 16 * 16);
 
-    vertex = D_841876E0->vertices;
-    node = &D_841876E0->nodes[0][0];
+    vertex = sPhaseGrid16Ptr->vertices;
+    node = &sPhaseGrid16Ptr->nodes[0][0];
     for (row = 0; row < 16; row++) {
         for (column = 0; column < 16; column++) {
             PhaseGrid16_FillVertex(node, vertex);
@@ -347,13 +354,13 @@ Gfx* PhaseGrid16_Draw(Gfx* display_list) {
 
     PhaseGrid16_BuildViewMatrix();
 
-    gDPLoadTextureBlock(display_list++, D_8418CAB0, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_NOMIRROR | G_TX_WRAP,
+    gDPLoadTextureBlock(display_list++, sBattleAnimFlatGridTexture, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_NOMIRROR | G_TX_WRAP,
                         G_TX_NOMIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
-    gSPDisplayList(display_list++, D_84187710);
-    gDPSetPrimColor(display_list++, 0, 0, 255, 255, 255, D_841876E0->alpha);
-    gSPMatrix(display_list++, D_841876E0->matrix, G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+    gSPDisplayList(display_list++, sPhaseGrid16SetupDL);
+    gDPSetPrimColor(display_list++, 0, 0, 255, 255, 255, sPhaseGrid16Ptr->alpha);
+    gSPMatrix(display_list++, sPhaseGrid16Ptr->matrix, G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 
-    vertex = D_841876E0->vertices;
+    vertex = sPhaseGrid16Ptr->vertices;
     for (row = 0; row < 15; row++) {
         for (column = 0; column < 15; column++) {
             index = row * 16 + column;

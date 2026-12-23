@@ -312,7 +312,7 @@ s32 arg0;
 }
 
 /* Frees cached file arg0 of the texture archive (D_80097120 offset 0x04) through ResourceManager_FreeFile; returns 1 when it was
- * loaded. Called by func_8413E514 in the battle engine (//@src/fragments/battle_engine/fragment79_3ADCA0.c) and
+ * loaded. Called by BattleUi_PreloadTeamMoveDescriptions in the battle engine (//@src/fragments/battle_engine/fragment79_3ADCA0.c) and
  * func_883051E4 in the Pokedex (//@src/fragments/pokedex/fragment32_1B1330.c). */
 s32 func_8004C948(s32 arg0) {
     s32 temp_a0;

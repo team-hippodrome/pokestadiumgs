@@ -2,8 +2,9 @@
 #include "fragment79.h"
 #include "6E850.h"
 
-extern Trail40 *D_84187630;
+extern Trail40 *sRippleGrid16Ptr;
 extern void *Gfx_AllocDisplayList(s32);
+/* Initializes the 16x16 concentric ripple screen-space mesh grid sRippleGrid16Ptr for Hypnosis, Screech, and Snore. */
 void RippleGrid16_Initialize(s16 duration) {
     s32 row;
     s32 column;
@@ -11,12 +12,12 @@ void RippleGrid16_Initialize(s16 duration) {
     s16 column_uv;
     Trail40Node* node;
 
-    D_84187630->age = 0;
-    D_84187630->duration = duration;
-    D_84187630->alpha = 0;
-    D_84187630->amplitude = 0.01f;
-    D_841A4D70 = 0;
-    node = &D_84187630->nodes[0][0];
+    sRippleGrid16Ptr->age = 0;
+    sRippleGrid16Ptr->duration = duration;
+    sRippleGrid16Ptr->alpha = 0;
+    sRippleGrid16Ptr->amplitude = 0.01f;
+    sRippleGrid16FadeOutFlag = 0;
+    node = &sRippleGrid16Ptr->nodes[0][0];
 
     for (row = 0; row < 16; row++) {
         for (column = 0; column < 16; column++) {
@@ -35,6 +36,7 @@ void RippleGrid16_Initialize(s16 duration) {
     }
 }
 
+/* Recomputes the averaged unit surface normal at one node of the 16x16 RippleGrid16 mesh from up to four adjacent quads. */
 void RippleGrid16_RecomputeNormal(s32 row, s32 column) {
     f32 sum_x;
     f32 sum_y;
@@ -54,7 +56,7 @@ void RippleGrid16_RecomputeNormal(s32 row, s32 column) {
     Trail40Node *node;
     s16 contribution_count;
 
-    node = &D_84187630->nodes[row][column];
+    node = &sRippleGrid16Ptr->nodes[row][column];
     center_x = node->x;
     center_y = node->y;
     center_z = node->z;
@@ -64,12 +66,12 @@ void RippleGrid16_RecomputeNormal(s32 row, s32 column) {
     contribution_count = 0;
 
     if ((row > 0) && (column >= 1)) {
-        node = &D_84187630->nodes[row - 1][column];
+        node = &sRippleGrid16Ptr->nodes[row - 1][column];
         first_x = node->x - center_x;
         first_y = node->y - center_y;
         first_z = node->z - center_z;
         Math_NormalizeXYZ(&first_x, &first_y, &first_z);
-        node = &D_84187630->nodes[row][column - 1];
+        node = &sRippleGrid16Ptr->nodes[row][column - 1];
         second_x = node->x - center_x;
         second_y = node->y - center_y;
         second_z = node->z - center_z;
@@ -83,12 +85,12 @@ void RippleGrid16_RecomputeNormal(s32 row, s32 column) {
     }
 
     if ((0 < row) && (column < 15)) {
-        node = &D_84187630->nodes[row - 1][column];
+        node = &sRippleGrid16Ptr->nodes[row - 1][column];
         first_x = node->x - center_x;
         first_y = node->y - center_y;
         first_z = node->z - center_z;
         Math_NormalizeXYZ(&first_x, &first_y, &first_z);
-        node = &D_84187630->nodes[row][column + 1];
+        node = &sRippleGrid16Ptr->nodes[row][column + 1];
         second_x = node->x - center_x;
         second_y = node->y - center_y;
         second_z = node->z - center_z;
@@ -102,12 +104,12 @@ void RippleGrid16_RecomputeNormal(s32 row, s32 column) {
     }
 
     if ((row < 15) && (column >= 1)) {
-        node = &D_84187630->nodes[row + 1][column];
+        node = &sRippleGrid16Ptr->nodes[row + 1][column];
         first_x = node->x - center_x;
         first_y = node->y - center_y;
         first_z = node->z - center_z;
         Math_NormalizeXYZ(&first_x, &first_y, &first_z);
-        node = &D_84187630->nodes[row][column - 1];
+        node = &sRippleGrid16Ptr->nodes[row][column - 1];
         second_x = node->x - center_x;
         second_y = node->y - center_y;
         second_z = node->z - center_z;
@@ -121,12 +123,12 @@ void RippleGrid16_RecomputeNormal(s32 row, s32 column) {
     }
 
     if ((row < 15) && (column < 15)) {
-        node = &D_84187630->nodes[row + 1][column];
+        node = &sRippleGrid16Ptr->nodes[row + 1][column];
         first_x = node->x - center_x;
         first_y = node->y - center_y;
         first_z = node->z - center_z;
         Math_NormalizeXYZ(&first_x, &first_y, &first_z);
-        node = &D_84187630->nodes[row][column + 1];
+        node = &sRippleGrid16Ptr->nodes[row][column + 1];
         second_x = node->x - center_x;
         second_y = node->y - center_y;
         second_z = node->z - center_z;
@@ -145,13 +147,14 @@ void RippleGrid16_RecomputeNormal(s32 row, s32 column) {
         } else {
             Math_NormalizeXYZ(&sum_x, &sum_y, &sum_z);
         }
-        node = &D_84187630->nodes[row][column];
+        node = &sRippleGrid16Ptr->nodes[row][column];
         node->nx = sum_x;
         node->ny = sum_y;
         node->nz = sum_z;
     }
 }
 
+/* Copies one RippleGrid16 node position, UVs, scaled lighting normal, and grid alpha into an N64 Vtx. */
 void RippleGrid16_FillVertex(Trail40Node* node, Vtx* vertex) {
     f32 normal_x;
     f32 normal_y;
@@ -171,11 +174,12 @@ void RippleGrid16_FillVertex(Trail40Node* node, Vtx* vertex) {
     vertex->v.cn[0] = (s32)(normal_x * 120.0);
     vertex->v.cn[1] = (s32)(normal_y * 120.0);
     vertex->v.cn[2] = (s32)(normal_z * 120.0);
-    vertex->v.cn[3] = D_84187630->alpha;
+    vertex->v.cn[3] = sRippleGrid16Ptr->alpha;
 }
 
 extern f32 sqrtf(f32);
 extern f32 __sinf(f32);
+/* Updates alpha fade, concentric radial sine-wave heights, and per-vertex normals for the RippleGrid16 overlay. */
 s32 RippleGrid16_Update(void) {
     Trail40Node* node;
     s32 row;
@@ -184,38 +188,38 @@ s32 RippleGrid16_Update(void) {
     f32 falloff;
     f32 height;
 
-    D_84187630->age++;
-    status = (s32)func_841094EC();
-    if ((status == 1) && (D_841A4D70 == 0)) {
-        D_84187630->age = 0;
-        D_84187630->duration = 25;
-        D_841A4D70 = 1;
+    sRippleGrid16Ptr->age++;
+    status = (s32)BattleAnim_GetImpactPhaseFlag();
+    if ((status == 1) && (sRippleGrid16FadeOutFlag == 0)) {
+        sRippleGrid16Ptr->age = 0;
+        sRippleGrid16Ptr->duration = 25;
+        sRippleGrid16FadeOutFlag = 1;
     }
-    if (D_84187630->duration < D_84187630->age) {
+    if (sRippleGrid16Ptr->duration < sRippleGrid16Ptr->age) {
         return -1;
     }
-    if (D_841A4D70 == 0) {
-        D_84187630->alpha += 10;
-        if (D_84187630->alpha >= 129) {
-            D_84187630->alpha = 128;
+    if (sRippleGrid16FadeOutFlag == 0) {
+        sRippleGrid16Ptr->alpha += 10;
+        if (sRippleGrid16Ptr->alpha >= 129) {
+            sRippleGrid16Ptr->alpha = 128;
         }
-    } else if (D_84187630->age >= 16) {
-        D_84187630->alpha -= 12;
-        if (D_84187630->alpha < 0) {
-            D_84187630->alpha = 0;
+    } else if (sRippleGrid16Ptr->age >= 16) {
+        sRippleGrid16Ptr->alpha -= 12;
+        if (sRippleGrid16Ptr->alpha < 0) {
+            sRippleGrid16Ptr->alpha = 0;
         }
     }
 
-    if (D_84187630->amplitude < 1.0) {
-        D_84187630->amplitude += 0.05;
+    if (sRippleGrid16Ptr->amplitude < 1.0) {
+        sRippleGrid16Ptr->amplitude += 0.05;
     }
 
-    node = &D_84187630->nodes[0][0];
+    node = &sRippleGrid16Ptr->nodes[0][0];
     for (row = 0; row < 16; row++) {
         for (column = 0; column < 16; column++, node++) {
             falloff = 1.0 - (sqrtf(node->x * node->x + node->z * node->z) / 76.3667984f);
-            height = __sinf((((f32)(D_84187630->age % 20) / 20.0) + (3.0 * falloff)) * (f64)TWO_PI_F) *
-                  ((f64)D_84187630->amplitude * falloff);
+            height = __sinf((((f32)(sRippleGrid16Ptr->age % 20) / 20.0) + (3.0 * falloff)) * (f64)TWO_PI_F) *
+                  ((f64)sRippleGrid16Ptr->amplitude * falloff);
             node->y = height;
         }
     }
@@ -229,6 +233,7 @@ s32 RippleGrid16_Update(void) {
     return 0;
 }
 
+/* Builds the camera-aligned model matrix placing the RippleGrid16 mesh 105 units in front of the active camera. */
 void RippleGrid16_BuildViewMatrix(void) {
     Fragment79GridCamera * camera;
     f32 eye_x;
@@ -246,8 +251,8 @@ void RippleGrid16_BuildViewMatrix(void) {
     f32 perspective_scale;
     f32 offset_x;
 
-    D_84187630->matrix = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
-    camera = (Fragment79GridCamera *)func_841094A4();
+    sRippleGrid16Ptr->matrix = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
+    camera = (Fragment79GridCamera *)BattleAnim_GetCameraContext();
 
     at_x = camera->at.x;
     at_y = camera->at.y;
@@ -277,10 +282,11 @@ void RippleGrid16_BuildViewMatrix(void) {
     eye_y += offset_y;
     eye_z += offset_z;
 
-    Mtx_BuildTranslatedDirectionRotation(D_84187630->matrix, eye_x, eye_y, eye_z, at_x, at_y, at_z);
+    Mtx_BuildTranslatedDirectionRotation(sRippleGrid16Ptr->matrix, eye_x, eye_y, eye_z, at_x, at_y, at_z);
 }
 
 extern void * Gfx_AllocDisplayList(s32);
+/* Populates 256 vertices, binds the RGBA16 ripple texture sBattleAnimRippleGridTexture, and renders the 15x15 RippleGrid16 mesh. */
 Gfx* RippleGrid16_Draw(Gfx* display_list) {
     s32 row;
     s32 column;
@@ -290,10 +296,10 @@ Gfx* RippleGrid16_Draw(Gfx* display_list) {
     s32 index;
 
     triangle_parity = 0;
-    D_84187630->vertices = Gfx_AllocDisplayList(sizeof(Vtx) * 16 * 16);
+    sRippleGrid16Ptr->vertices = Gfx_AllocDisplayList(sizeof(Vtx) * 16 * 16);
 
-    vertex = D_84187630->vertices;
-    node = &D_84187630->nodes[0][0];
+    vertex = sRippleGrid16Ptr->vertices;
+    node = &sRippleGrid16Ptr->nodes[0][0];
     for (row = 0; row < 16; row++) {
         for (column = 0; column < 16; column++) {
             RippleGrid16_FillVertex(node, vertex);
@@ -304,13 +310,13 @@ Gfx* RippleGrid16_Draw(Gfx* display_list) {
 
     RippleGrid16_BuildViewMatrix();
 
-    gDPLoadTextureBlock(display_list++, D_8418CAB8, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_NOMIRROR | G_TX_WRAP,
+    gDPLoadTextureBlock(display_list++, sBattleAnimRippleGridTexture, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_NOMIRROR | G_TX_WRAP,
                         G_TX_NOMIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
-    gSPDisplayList(display_list++, D_84187660);
-    gDPSetPrimColor(display_list++, 0, 0, 255, 255, 255, D_84187630->alpha);
-    gSPMatrix(display_list++, D_84187630->matrix, G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+    gSPDisplayList(display_list++, sRippleGrid16SetupDL);
+    gDPSetPrimColor(display_list++, 0, 0, 255, 255, 255, sRippleGrid16Ptr->alpha);
+    gSPMatrix(display_list++, sRippleGrid16Ptr->matrix, G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 
-    vertex = D_84187630->vertices;
+    vertex = sRippleGrid16Ptr->vertices;
     for (row = 0; row < 15; row++) {
         for (column = 0; column < 15; column++) {
             index = row * 16 + column;

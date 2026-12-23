@@ -411,7 +411,7 @@ void ModelAnim_SetEventFrame(S1_unk_D_86002F58_004_000 *arg0, s16 value) { arg0-
 
 /*
  * Sets bit 0 of the byte at unk_054.unk_02 in a scene object (S1_unk_D_86002F58_004_000).
- * Called by battle_engine fragment79_380A00.c (func_84111FEC) and by minigame fragments:
+ * Called by battle_engine fragment79_380A00.c (BattleAnim_PauseActorEventTrack) and by minigame fragments:
  * pichu_game, togepi_game, cleffa_game (several), and eevee_game (func_86B03628).
  */
 void func_8003EF60(S1_unk_D_86002F58_004_000 *arg0) { arg0->unk_054.unk_02 |= 1; }
