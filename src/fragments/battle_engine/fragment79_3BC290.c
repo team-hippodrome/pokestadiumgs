@@ -376,33 +376,33 @@ void BattleEffects_PlanResidualDamage(void *state, u8 side) {
     opponent = BattleCom_GetSimActiveMon((u8)(1 - side));
     view = &((Frag79Entry *)state)->eval;
     status = mon->statusCondition;
-    if (status & 8) {
-        if (mon->unk_19 & 1) {
+    if (status & STATUS_POISON) {
+        if (mon->subStatus5 & SUBSTATUS5_TOXIC) {
             view->unk22[side] += (mon->maxHp >> 4) * (mon->unk_1C + 1);
         } else {
             view->unk22[side] += mon->maxHp >> 3;
         }
-    } else if (status & 0x10) {
+    } else if (status & STATUS_BURN) {
         view->unk22[side] += mon->maxHp >> 3;
     }
-    if (mon->unk_18 & 0x80) {
+    if (mon->subStatus4 & SUBSTATUS4_LEECH_SEED) {
         view->unk22[side] += mon->maxHp >> 3;
     }
-    if (opponent->unk_18 & 0x80) {
+    if (opponent->subStatus4 & SUBSTATUS4_LEECH_SEED) {
         view->unk26[side] += opponent->maxHp >> 3;
     }
-    if (mon->unk_15 & 1) {
+    if (mon->subStatus1 & SUBSTATUS1_NIGHTMARE) {
         view->unk22[side] += mon->maxHp >> 2;
     }
-    if (mon->unk_15 & 2) {
+    if (mon->subStatus1 & SUBSTATUS1_CURSE) {
         view->unk22[side] += mon->maxHp >> 2;
     }
-    if ((mon->unk_15 & 0x10) && mon->unk_1F == 1) {
+    if ((mon->subStatus1 & SUBSTATUS1_PERISH_SONG) && mon->unk_1F == 1) {
         view->unk22[side] = mon->hp;
     }
 }
 
-/* Toggles simulated two-turn charging and semi-invulnerable Fly/Dig flags in mon->unk_17. */
+/* Toggles simulated two-turn charging and semi-invulnerable Fly/Dig flags in mon->subStatus3. */
 void BattleCom_ToggleChargeTurnFlags(s32 arg0, u8 arg1) {
     unk_func_84154C10 *value;
     u8 move;
@@ -413,23 +413,23 @@ void BattleCom_ToggleChargeTurnFlags(s32 arg0, u8 arg1) {
     case 0x27:
     case 0x4B:
     case 0x97:
-        if (value->unk_17 & 0x10) {
-            value->unk_17 &= ~0x10;
+        if (value->subStatus3 & SUBSTATUS3_CHARGED) {
+            value->subStatus3 &= ~SUBSTATUS3_CHARGED;
         } else {
-            value->unk_17 |= 0x10;
+            value->subStatus3 |= SUBSTATUS3_CHARGED;
         }
         break;
     case 0x9B:
-        if (value->unk_17 & 0x10) {
-            value->unk_17 &= ~0x70;
+        if (value->subStatus3 & SUBSTATUS3_CHARGED) {
+            value->subStatus3 &= ~(SUBSTATUS3_CHARGED | SUBSTATUS3_SEMI_INVULNERABLE);
         } else {
-            value->unk_17 |= 0x10;
+            value->subStatus3 |= SUBSTATUS3_CHARGED;
             switch (move) {
             case FLY:
-                value->unk_17 |= 0x40;
+                value->subStatus3 |= SUBSTATUS3_FLYING;
                 break;
             case DIG:
-                value->unk_17 |= 0x20;
+                value->subStatus3 |= SUBSTATUS3_UNDERGROUND;
                 break;
             }
         }
@@ -501,7 +501,7 @@ void BattleCom_ApplyTurnOrderKoEffects(Frag79Entry *arg0, u8 arg1) {
                     value++;
                 view->unk04[other] = value;
             }
-            if ((opponent->unk_19 & 0x40) || BattleCom_IsChargingIntoDestinyBond(other, view->moves[arg1])) {
+            if ((opponent->subStatus5 & SUBSTATUS5_DESTINY_BOND) || BattleCom_IsChargingIntoDestinyBond(other, view->moves[arg1])) {
                 view->unk1A[arg1] = mon->hp;
             }
         } else if (BattleCom_HasMonTrackedFlag(other, BattleCom_GetSimSideState(other)->unk_01, 16)) {
@@ -624,12 +624,12 @@ void BattleCom_EvalCounterMirrorCoat(s32 arg0, u8 arg1) {
         case 0x4B:
         case 0x91:
         case 0x97:
-            if ((arg1 != BattleCom_GetDecidingSide()) || (opponent->unk_17 & 0x10)) {
+            if ((arg1 != BattleCom_GetDecidingSide()) || (opponent->subStatus3 & SUBSTATUS3_CHARGED)) {
                 BattleEffects_AddMoveTypeResponse(view, arg1);
             }
             break;
         case 0x50:
-            if (!(opponent->unk_18 & 0x20)) {
+            if (!(opponent->subStatus4 & SUBSTATUS4_RECHARGE)) {
                 BattleEffects_AddMoveTypeResponse(view, arg1);
             }
             break;
@@ -683,7 +683,7 @@ void BattleCom_AdjustFlyDigTurnDamage(void *state) {
             }
             break;
         case 0x9B:
-            if (mon->unk_17 & 0x10) {
+            if (mon->subStatus3 & SUBSTATUS3_CHARGED) {
                 view->unk0A[other] = (u32)((f64)view->unk0A[other] * 0.5);
             }
             break;
@@ -705,7 +705,7 @@ void BattleCom_AdjustFlyDigTurnDamage(void *state) {
             }
             break;
         case 0x9B:
-            if (!(mon->unk_17 & 0x10)) {
+            if (!(mon->subStatus3 & SUBSTATUS3_CHARGED)) {
                 view->unk0A[other] = (u32)((f64)view->unk0A[other] * 0.5);
             }
             break;
@@ -753,7 +753,7 @@ void BattleCom_PredictCounterRetaliation(u8 *arg0, u8 arg1, s32 arg2) {
             return;
         }
     }
-    if (opponent->unk_19 & 0x10) {
+    if (opponent->subStatus5 & SUBSTATUS5_ENCORED) {
         return;
     }
     if (func_800630C0(base->moves[record_index])) {
@@ -985,7 +985,7 @@ void BattleCom_ApplyOppFlyDigImmunity(s32 arg0) {
         case EARTHQUAKE:
         case FISSURE:
         case MAGNITUDE:
-            if (mon->unk_17 & 0x40) {
+            if (mon->subStatus3 & SUBSTATUS3_FLYING) {
                 view->unk0A[side] = 0;
             }
             break;
@@ -993,19 +993,19 @@ void BattleCom_ApplyOppFlyDigImmunity(s32 arg0) {
         case WHIRLWIND:
         case THUNDER:
         case TWISTER:
-            if (mon->unk_17 & 0x20) {
+            if (mon->subStatus3 & SUBSTATUS3_UNDERGROUND) {
                 view->unk0A[side] = 0;
             }
             break;
         default:
-            if (mon->unk_17 & 0x10) {
+            if (mon->subStatus3 & SUBSTATUS3_CHARGED) {
                 view->unk0A[side] = 0;
             }
             break;
         }
     } else {
         Move_GetEffect(entry[2]);
-        if (!(mon->unk_17 & 0x10)) {
+        if (!(mon->subStatus3 & SUBSTATUS3_CHARGED)) {
             view->unk0A[other] = 0;
         }
     }
@@ -1063,7 +1063,7 @@ void BattleEffects_HalveAmountsForStatus(void *state) {
     BattleCom_GetSimActiveMon(side);
     opponent = BattleCom_GetSimActiveMon(other);
     view = &((Frag79Entry *)state)->eval;
-    if (opponent->statusCondition & 0x27) {
+    if (opponent->statusCondition & (STATUS_SLEEP_MASK | STATUS_FREEZE)) {
         view->unk0A[side] >>= 1;
         view->unk16[side] >>= 1;
     }

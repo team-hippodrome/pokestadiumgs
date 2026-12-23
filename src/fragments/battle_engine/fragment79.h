@@ -5,6 +5,7 @@
 #include "global.h"
 #include "geo.h"
 #include "color_adjustment.h"
+#include "status.h"
 
 /* Types used by the prototypes below; the definitions follow them. */
 typedef struct ActivePokemon ActivePokemon;
@@ -205,9 +206,9 @@ typedef struct { u32 words[16]; unsigned int :4; unsigned int fixed_damage:1; un
    and sBattleContext->weather (//@src/fragments/battle_engine/fragment79_3A4250.c) and
    modified by BattleSnapshot_SetSideFlags / BattleSnapshot_ClearSideFlags. */
 typedef enum BattleSnapshotSideFlags {
-    BATTLE_SNAPSHOT_SIDE_FLAG_SUBSTITUTE  = 0x01, // Active Substitute doll (model 0xFC; BattleMonRuntime +0x10 & 0x10)
-    BATTLE_SNAPSHOT_SIDE_FLAG_FLYING      = 0x02, // Airborne from Fly (BattleMonRuntime +0x0F & 0x40; +200.0f Y offset)
-    BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND = 0x04, // Underground from Dig (BattleMonRuntime +0x0F & 0x20)
+    BATTLE_SNAPSHOT_SIDE_FLAG_SUBSTITUTE  = 0x01, // Active Substitute doll (model 0xFC; subStatus4 & SUBSTATUS4_SUBSTITUTE)
+    BATTLE_SNAPSHOT_SIDE_FLAG_FLYING      = 0x02, // Airborne from Fly (subStatus3 & SUBSTATUS3_FLYING; +200.0f Y offset)
+    BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND = 0x04, // Underground from Dig (subStatus3 & SUBSTATUS3_UNDERGROUND)
     BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED   = 0x08, // Shrunk from Minimize (BattleMonRuntime.minimized != 0)
     BATTLE_SNAPSHOT_SIDE_FLAG_RAIN        = 0x10, // Weather == 1 (Rain Dance)
     BATTLE_SNAPSHOT_SIDE_FLAG_SUN         = 0x20, // Weather == 2 (Sunny Day)
@@ -2841,11 +2842,11 @@ struct BattleMonRuntime {
     /* 0x04 */ u8 selectedMoveSlot;
     /* 0x05 */ u8 moves[4];
     /* 0x09 */ u8 pp[4];
-    /* 0x0D */ u8 unk_0D;
-    /* 0x0E */ u8 unk_0E;
-    /* 0x0F */ u8 unk_0F;
-    /* 0x10 */ u8 unk_10;
-    /* 0x11 */ u8 unk_11;
+    /* 0x0D */ u8 subStatus1; // SUBSTATUS1_* flags (//@include/status.h)
+    /* 0x0E */ u8 subStatus2; // SUBSTATUS2_* flags (//@include/status.h)
+    /* 0x0F */ u8 subStatus3; // SUBSTATUS3_* flags (//@include/status.h)
+    /* 0x10 */ u8 subStatus4; // SUBSTATUS4_* flags (//@include/status.h)
+    /* 0x11 */ u8 subStatus5; // SUBSTATUS5_* flags (//@include/status.h)
     /* 0x12 */ u8 unk_12;
     /* 0x13 */ u8 unk_13[0x8];
     /* 0x1B */ u8 unk_1B;
@@ -2975,7 +2976,15 @@ struct BattleTeam {
     /* 0x008 */ u8 pickedCount;
     /* 0x009 */ u8 unk_009;
     /* 0x00A */ u8 activePartyIndex;
-    /* 0x00B */ u8 unk_00B[0xD];
+    /* 0x00B */ u8 sideScreens; // SIDE_SCREEN_* flags (//@include/status.h)
+    /* 0x00C */ u8 safeguardTurns;
+    /* 0x00D */ u8 lightScreenTurns;
+    /* 0x00E */ u8 reflectTurns;
+    /* 0x00F */ u8 unk_00F;
+    /* 0x010 */ u8 unk_010; // Set to 1 during manual switch for Pursuit check
+    /* 0x011 */ u8 unk_011; // Nonzero suppresses COM trainer dialogue
+    /* 0x012 */ u8 unk_012; // Nonzero enables tag-team partner split in alive-count checks
+    /* 0x013 */ u8 unk_013[0x5];
     /* 0x018 */ BattleMon party[6];
     /* 0x228 */ u8 unk_228[US_JP(0x210, 0x1F8)];
     /* 0x438 */ BattleMonRuntime activeMon;
@@ -3068,11 +3077,11 @@ struct unk_func_84154C10 {
     /* 0x0C */ u8 level;
     /* 0x0D */ u8 statStages[7];
     /* 0x14 */ u8 friendship;
-    /* 0x15 */ u8 unk_15;
-    /* 0x16 */ u8 unk_16;
-    /* 0x17 */ u8 unk_17;
-    /* 0x18 */ u8 unk_18;
-    /* 0x19 */ u8 unk_19;
+    /* 0x15 */ u8 subStatus1; // Mirror of BattleMonRuntime.subStatus1 (SUBSTATUS1_*)
+    /* 0x16 */ u8 subStatus2; // Mirror of BattleMonRuntime.subStatus2 (SUBSTATUS2_*)
+    /* 0x17 */ u8 subStatus3; // Mirror of BattleMonRuntime.subStatus3 (SUBSTATUS3_*)
+    /* 0x18 */ u8 subStatus4; // Mirror of BattleMonRuntime.subStatus4 (SUBSTATUS4_*)
+    /* 0x19 */ u8 subStatus5; // Mirror of BattleMonRuntime.subStatus5 (SUBSTATUS5_*)
     /* 0x1A */ u8 unk_1A;
     /* 0x1B */ u8 unk_1B;
     /* 0x1C */ u8 unk_1C;

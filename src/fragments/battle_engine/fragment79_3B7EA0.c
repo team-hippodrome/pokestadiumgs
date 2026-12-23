@@ -89,26 +89,26 @@ void BattleCom_EvalThreatMoveCandidate(u8 *arg0) {
         case 0x07:
             return;
         case 0x26:
-            if (!(otherRec->unk_19 & 0x20)) {
+            if (!(otherRec->subStatus5 & SUBSTATUS5_LOCK_ON)) {
                 return;
             }
             break;
         case 0x5C:
-            if (rec->statusCondition & 0x20) {
+            if (rec->statusCondition & STATUS_FREEZE) {
                 return;
             }
             break;
         case 0x6C:
         case 0x7D:
-            if ((rec->statusCondition & 7) && !BattleRecord_HasMove(rec, 0xD6)) {
+            if ((rec->statusCondition & STATUS_SLEEP_MASK) && !BattleRecord_HasMove(rec, 0xD6)) {
                 return;
             }
             break;
         default:
-            if (rec->statusCondition & 0x20) {
+            if (rec->statusCondition & STATUS_FREEZE) {
                 return;
             }
-            if ((rec->statusCondition & 7) && !BattleRecord_HasMove(rec, 0xD6)) {
+            if ((rec->statusCondition & STATUS_SLEEP_MASK) && !BattleRecord_HasMove(rec, 0xD6)) {
                 return;
             }
             if (calc.power == 0) {
@@ -198,17 +198,17 @@ u8 BattleCom_GetForcedLockedMove(u8 arg0) {
     entry = &BattleCom_GetSimBattleState()->sides[arg0];
     index = arg0;
     ptr = &entry->mon;
-    if (entry->mon.unk_19 & 0x10) {
+    if (entry->mon.subStatus5 & SUBSTATUS5_ENCORED) {
         return ptr->unk_25;
     }
-    result = ptr->unk_17;
+    result = ptr->subStatus3;
     if (result & 1) {
         return 0x75;
     }
-    if (ptr->unk_18 & 0x20) {
+    if (ptr->subStatus4 & SUBSTATUS4_RECHARGE) {
         return 0;
     }
-    if ((result & 0x12) || (ptr->unk_15 & 0x20)) {
+    if ((result & SUBSTATUS3_ACTION_LOCKED) || (ptr->subStatus1 & SUBSTATUS1_ENDURE)) {
         return sBattleTeams[index]->unk_001;
     }
     return 0xFF;
@@ -391,9 +391,9 @@ void BattleCom_PredictOpponentSwitch(u8 arg0) {
     sComPredictedSwitchPair[1] = 0;
     if (BattleCom_HasTrainerProfileFlag(idx, 4) == 0) {
         ptr = &sBattleTeams[arg0];
-        if (!(sBattleActiveMons[idx]->unk_11 & 0x80) && ((*ptr)[9] >= 2)) {
+        if (!(sBattleActiveMons[idx]->subStatus5 & SUBSTATUS5_CANT_ESCAPE) && ((*ptr)[9] >= 2)) {
             BattleCom_EvalOpponentSwitchTarget(arg0);
-            if ((sBattleActiveMons[arg0]->unk_0D & 0x10) && (sBattleActiveMons[arg0]->unk_13[4] == 1)) {
+            if ((sBattleActiveMons[arg0]->subStatus1 & SUBSTATUS1_PERISH_SONG) && (sBattleActiveMons[arg0]->unk_13[4] == 1)) {
                 add = 80;
             }
             sComPredictedSwitchPair[1] = (sComPredictedSwitchPair[1] + add >= 0x100) ? 0xFF : sComPredictedSwitchPair[1] + add;
@@ -497,7 +497,7 @@ void BattleCom_ApplyStabWeatherAndType(Fragment79DamageContext *arg0) {
     if (ctx->effect == 0x97 && ctx->unk_06 == 1) {
         ctx->damage >>= 1;
     }
-    Type_ApplyEffectiveness(&ctx->damage, ctx->type, ctx->defender->type1, ctx->defender->type2, (ctx->defender->unk_15 & 8) != 0);
+    Type_ApplyEffectiveness(&ctx->damage, ctx->type, ctx->defender->type1, ctx->defender->type2, (ctx->defender->subStatus1 & SUBSTATUS1_IDENTIFIED) != 0);
 }
 
 /* Zeroes damage if the defender is type-immune to a fixed-damage, OHKO, or Future Sight move. */
@@ -508,7 +508,7 @@ void BattleCom_ApplyFixedMoveImmunity(Fragment79DamageContext *arg0) {
     }
     ptr = arg0;
     if (Type_GetEffectiveness(ptr->type, ptr->defender->type1, ptr->defender->type2,
-                       (ptr->defender->unk_15 & 8) != 0) == 0) {
+                       (ptr->defender->subStatus1 & SUBSTATUS1_IDENTIFIED) != 0) == 0) {
         ptr->damage = 0;
     }
 }
@@ -612,7 +612,7 @@ void BattleCom_ApplyPostDamageEffects(Fragment79DamageContext *arg0) {
     }
     switch (arg0->effect) {
     case 92:
-        if ((arg0->attacker->statusCondition & 7) == 0) {
+        if ((arg0->attacker->statusCondition & STATUS_SLEEP_MASK) == 0) {
             arg0->damage = 0;
         }
         break;
@@ -622,7 +622,7 @@ void BattleCom_ApplyPostDamageEffects(Fragment79DamageContext *arg0) {
         }
         break;
     case 117:
-        mask = (arg0->attacker->unk_16 & 1) ? 1 : 0;
+        mask = (arg0->attacker->subStatus2 & SUBSTATUS2_CURLED) ? 1 : 0;
         arg0->damage <<= arg0->attacker->unk_1A + mask;
         if (arg0->damage >= 0x10000) {
             arg0->damage = 0xFFFF;
@@ -638,7 +638,7 @@ void BattleCom_ApplyPostDamageEffects(Fragment79DamageContext *arg0) {
         break;
     case 126:
     case 147:
-        if (arg0->defender->unk_17 & 0x20) {
+        if (arg0->defender->subStatus3 & SUBSTATUS3_UNDERGROUND) {
             arg0->damage <<= 1;
             if (arg0->damage >= 0x10000) {
                 arg0->damage = 0xFFFF;
@@ -647,7 +647,7 @@ void BattleCom_ApplyPostDamageEffects(Fragment79DamageContext *arg0) {
         break;
     case 146:
     case 149:
-        if (arg0->defender->unk_17 & 0x40) {
+        if (arg0->defender->subStatus3 & SUBSTATUS3_FLYING) {
             arg0->damage <<= 1;
             if (arg0->damage >= 0x10000) {
                 arg0->damage = 0xFFFF;
@@ -731,11 +731,11 @@ void BattleCom_InitDamageContext(Fragment79DamageContext *arg0, u8 arg1, u8 arg2
 /* Checks if a move automatically fails against the defender (Dream Eater on awake target or drain vs Substitute). */
 u8 BattleCom_CheckAutoMissCondition(unk_func_8414A180 *arg0) {
     if (arg0->effect == 8) {
-        if ((arg0->defender->statusCondition & 7) == 0) {
+        if ((arg0->defender->statusCondition & STATUS_SLEEP_MASK) == 0) {
             return 1;
         }
     }
-    if (arg0->defender->unk_18 & 0x10) {
+    if (arg0->defender->subStatus4 & SUBSTATUS4_SUBSTITUTE) {
         if (arg0->effect == 3) {
             return 1;
         }
@@ -750,8 +750,8 @@ u8 BattleCom_CheckAutoMissCondition(unk_func_8414A180 *arg0) {
 s32 BattleCom_CheckLockOnAutoHit(unk_func_8414A180 *arg0) {
     unk_func_84154C10 *value;
     value = arg0->defender;
-    if (value->unk_19 & 0x20) {
-        if (value->unk_17 & 0x40) {
+    if (value->subStatus5 & SUBSTATUS5_LOCK_ON) {
+        if (value->subStatus3 & SUBSTATUS3_FLYING) {
             if (arg0->unk_00 == 0x59 || arg0->unk_00 == 0x5A || arg0->unk_00 == 0xDE) {
                 return 0;
             }
@@ -780,7 +780,7 @@ extern void func_84124410(u8 *, u8, u8, u8 *);
 /* Applies attacker accuracy stage and defender evasion stage multipliers unless defender is Foresighted. */
 void BattleCom_ApplyAccuracyStages(unk_func_8414A180 *arg0) {
     unk_func_84154C10 *value = arg0->defender;
-    if (!(value->unk_15 & 8)) {
+    if (!(value->subStatus1 & SUBSTATUS1_IDENTIFIED)) {
         func_84124410(&arg0->accuracy, arg0->attacker->statStages[5], value->statStages[6], arg0);
     }
 }
@@ -807,7 +807,7 @@ void BattleCom_ComputeEffectiveAccuracy(unk_func_8414A180 *arg0) {
         return;
     }
     temp_v0 = arg0->attacker;
-    if (temp_v0->unk_18 & 1) {
+    if (temp_v0->subStatus4 & SUBSTATUS4_X_ACCURACY) {
         arg0->accuracy = 0xFF;
         return;
     }
@@ -817,7 +817,7 @@ void BattleCom_ComputeEffectiveAccuracy(unk_func_8414A180 *arg0) {
         return;
     }
     if (temp_v1 == 0x5C) {
-        if (!(temp_v0->statusCondition & 7)) {
+        if (!(temp_v0->statusCondition & STATUS_SLEEP_MASK)) {
             arg0->accuracy = 0;
             return;
         }

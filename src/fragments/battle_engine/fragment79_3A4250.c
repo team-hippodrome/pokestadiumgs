@@ -61,11 +61,11 @@ void BattleSnapshot_BuildHeader(BattleSnapshot *data, u8 originating_side, u8 co
         snapshot->sides[side].dvs = (*party)->dvs;
         snapshot->sides[side].color = (*display)->colorAdjustment;
         snapshot->sides[side].flags = 0;
-        if ((*display)->unk_0F & 0x40)
+        if ((*display)->subStatus3 & SUBSTATUS3_FLYING)
             snapshot->sides[side].flags |= BATTLE_SNAPSHOT_SIDE_FLAG_FLYING;
-        if ((*display)->unk_0F & 0x20)
+        if ((*display)->subStatus3 & SUBSTATUS3_UNDERGROUND)
             snapshot->sides[side].flags |= BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND;
-        if ((*display)->unk_10 & 0x10)
+        if ((*display)->subStatus4 & SUBSTATUS4_SUBSTITUTE)
             snapshot->sides[side].flags |= BATTLE_SNAPSHOT_SIDE_FLAG_SUBSTITUTE;
         if ((*display)->minimized)
             snapshot->sides[side].flags |= BATTLE_SNAPSHOT_SIDE_FLAG_MINIMIZED;
@@ -285,9 +285,9 @@ extern void _bzero(BattleMonRuntime *, s32);
 void BattleSnapshot_QueueIdleCamera(void) {
     if (sActiveSnapshotDuration == 0 && sBattleMidTurnSwitchFlag == 0) {
         _bzero(&sBattleSnapshotQueue.active, sizeof(BattleSnapshot));
-        if (sIdleCameraStep == 0 && (sBattleActivePartyMons[0]->statusCondition & 0x27))
+        if (sIdleCameraStep == 0 && (sBattleActivePartyMons[0]->statusCondition & (STATUS_SLEEP_MASK | STATUS_FREEZE)))
             sIdleCameraStep++;
-        if (sIdleCameraStep == 1 && (sBattleActivePartyMons[1]->statusCondition & 0x27))
+        if (sIdleCameraStep == 1 && (sBattleActivePartyMons[1]->statusCondition & (STATUS_SLEEP_MASK | STATUS_FREEZE)))
             sIdleCameraStep++;
         switch (sIdleCameraStep) {
         case 0:
@@ -653,7 +653,7 @@ void BattleDialogue_ArmEvent(u8 arg0, u8 arg1) {
     BattleTeam *ptr = sBattleTeams[arg0];
     BattleTrainerDialogueState *base = &sBattleTrainerDialogue[arg0];
     u32 mask = 1 << arg1;
-    if (ptr->comActive != 0 && ptr->comActive != 0xFF && ptr->unk_00B[6] == 0 && (base->availableMask & mask) != 0) {
+    if (ptr->comActive != 0 && ptr->comActive != 0xFF && ptr->unk_011 == 0 && (base->availableMask & mask) != 0) {
         base->armedMask |= mask;
     }
 }
@@ -1402,7 +1402,7 @@ void Battle_ScanIllegalPartyMoves(void) {
 s32 BattleSelection_IsAllowedPartnerSlot(u8 arg0, u8 arg1) {
     BattleTeam *ptr = sBattleTeams[arg0];
 
-    if (ptr->unk_00B[7] != 0) {
+    if (ptr->unk_012 != 0) {
         if (ptr->activePartyIndex < ptr->partnerSplitIndex) {
             return arg1 >= ptr->partnerSplitIndex;
         }
@@ -1678,7 +1678,7 @@ void BattleSelection_HandlePartyChoice(u8 arg0, u8 arg1) {
         return;
     }
     if (sSideSelectionStates[(u32)arg0].rootMenuKind != 5 &&
-        (sBattleActiveMons[1 - arg0]->unk_11 & 0x80) != 0) {
+        (sBattleActiveMons[1 - arg0]->subStatus5 & SUBSTATUS5_CANT_ESCAPE) != 0) {
         BattleSelection_ShowChoiceError(arg0, 4);
         return;
     }
@@ -2401,7 +2401,7 @@ void BattleSelection_UpdateDemoDriver(u8 arg0) {
         if (sBattleCompletedTurns < 2) {
             if (sSideSelectionStates[arg0].menuPhase < 11) {
                 if (sBattleActivePartyMons[arg0]->hp > 0) {
-                    if (sBattleActiveMons[arg0]->unk_11 & 8) {
+                    if (sBattleActiveMons[arg0]->subStatus5 & SUBSTATUS5_TRANSFORMED) {
                         index = (u8)(index + 1);
                     }
                     if (sBattleActiveMons[arg0]->moves[index] == 0) {

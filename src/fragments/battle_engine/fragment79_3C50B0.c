@@ -16,10 +16,10 @@ void BattleMoveState_RefreshSelectedStats(u8 side) {
     BattleStats_ApplyStageMultiplier(&(sComTrackedMoveMemory + side)->special_attack, ((MoveStatSide *)stat_base)->records[0].special_attack, sBattleActiveMons[side]->statStages[3]);
     BattleStats_ApplyStageMultiplier(&(sComTrackedMoveMemory + side)->special_defense, ((MoveStatSide *)stat_base)->records[0].special_defense, sBattleActiveMons[side]->statStages[4]);
     stat_base = (u8 *)(sComTrackedMoveMemory + side);
-    if (sBattleActivePartyMons[side]->statusCondition & 0x40) {
+    if (sBattleActivePartyMons[side]->statusCondition & STATUS_PARALYSIS) {
         ((MoveStatSide *)stat_base)->speed >>= 2;
     }
-    if (sBattleActivePartyMons[side]->statusCondition & 0x10) {
+    if (sBattleActivePartyMons[side]->statusCondition & STATUS_BURN) {
         ((MoveStatSide *)stat_base)->attack >>= 1;
     }
     sComTrackedMoveMemory[side].records[sBattleTeams[side]->activePartyIndex].unk_0B = sBattleActivePartyMons[side]->heldItem;

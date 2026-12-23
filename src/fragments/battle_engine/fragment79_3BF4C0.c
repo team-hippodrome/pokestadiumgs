@@ -29,19 +29,19 @@ void BattleCom_CalcMoveExecutionChance(u8 *plan, u8 side) {
     if (other->hp == 0) {
         return;
     }
-    if (own->unk_18 & 0x20) {
+    if (own->subStatus4 & SUBSTATUS4_RECHARGE) {
         return;
     }
-    if (own->unk_17 & 8) {
+    if (own->subStatus3 & SUBSTATUS3_FLINCHED) {
         return;
     }
     slot[4] = 0xFF;
     a1 = own->statusCondition;
-    if (a1 & 0x20) {
+    if (a1 & STATUS_FREEZE) {
         if (move != FLAME_WHEEL && move != SACRED_FIRE) {
             slot[4] = 0x19;
         }
-    } else if (own->statusCondition & 7) {
+    } else if (own->statusCondition & STATUS_SLEEP_MASK) {
         a1 = BattleCom_GetSimSideState(side)->unk_01;
         a3 = BattleCom_GetMonTrackedRecord(side)->unk_0C[1];
         if (BattleCom_HasMonTrackedFlag(side, a1, 0x20) != 0) {
@@ -65,13 +65,13 @@ void BattleCom_CalcMoveExecutionChance(u8 *plan, u8 side) {
             }
         }
     }
-    if (own->unk_17 & 0x80) {
+    if (own->subStatus3 & SUBSTATUS3_CONFUSED) {
         slot[4] = slot[4] * 0.7;
     }
-    if (own->unk_15 & 0x80) {
+    if (own->subStatus1 & SUBSTATUS1_IN_LOVE) {
         slot[4] = slot[4] * 0.7;
     }
-    if (own->statusCondition & 0x40) {
+    if (own->statusCondition & STATUS_PARALYSIS) {
         slot[4] = slot[4] * 0.8;
     }
     switch (Move_GetEffect(move)) {

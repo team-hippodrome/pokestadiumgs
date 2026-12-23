@@ -146,7 +146,7 @@ void BattleCom_AdjustBurnMoveVsFrozen(unk_D_8419D7C0 *arg0) {
     BattleCom_PenalizeEffectOnEitherKo(arg0);
     value = BattleCom_GetDecidingSide();
     ptr = BattleCom_GetSimActiveMon(1 - value);
-    if (ptr->statusCondition & 0x20) {
+    if (ptr->statusCondition & STATUS_FREEZE) {
         BattleCom_DeprioritizeNonKoMove(arg0);
     }
 }

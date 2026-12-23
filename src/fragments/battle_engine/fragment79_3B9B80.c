@@ -235,7 +235,7 @@ void BattleCom_AggregatePlanBranches(unk_D_8419D7C0 *rec, u8 side) {
         if (ent->unk01 & 1) {
             r1 <<= 2;
         }
-        if (BattleCom_GetSimActiveMon(other)->unk_19 & 0x40) {
+        if (BattleCom_GetSimActiveMon(other)->subStatus5 & SUBSTATUS5_DESTINY_BOND) {
             r0 >>= 2;
         }
         if ((rec->unk_00 & 2) && !(rec->unk_00 & 4)) {
@@ -345,12 +345,12 @@ s32 BattleCom_CalcStatusStayBias(u8 side) {
     s32 result;
 
     result = 0;
-    if (sBattleActivePartyMons[side]->statusCondition & 0x20) {
+    if (sBattleActivePartyMons[side]->statusCondition & STATUS_FREEZE) {
         result = BattleCom_GetSwitchBaseWeight() * 255;
-    } else if (sBattleActivePartyMons[side]->statusCondition & 7) {
+    } else if (sBattleActivePartyMons[side]->statusCondition & STATUS_SLEEP_MASK) {
         result = BattleCom_GetSwitchBaseWeight() * 128;
-    } else if (sBattleActivePartyMons[side]->statusCondition & 8) {
-        if (sBattleActiveMons[side]->unk_11 & 1) {
+    } else if (sBattleActivePartyMons[side]->statusCondition & STATUS_POISON) {
+        if (sBattleActiveMons[side]->subStatus5 & SUBSTATUS5_TOXIC) {
             result = -(sBattleActiveMons[side]->unk_13[1] * BattleCom_GetSwitchBaseWeight() * 32);
         }
     }
@@ -363,8 +363,8 @@ s32 BattleCom_CalcPerishSongStayBias(u8 side) {
     u8 other;
     s32 result = 0;
 
-    if (sBattleActiveMons[side]->unk_0D & 0x10) {
-        if ((sBattleActiveMons[side]->unk_11 & 0x80) && (sBattleActiveMons[other = 1 - side]->unk_0D & 0x10)) {
+    if (sBattleActiveMons[side]->subStatus1 & SUBSTATUS1_PERISH_SONG) {
+        if ((sBattleActiveMons[side]->subStatus5 & SUBSTATUS5_CANT_ESCAPE) && (sBattleActiveMons[other = 1 - side]->subStatus1 & SUBSTATUS1_PERISH_SONG)) {
             if (sBattleActiveMons[side]->unk_13[4] == 1) {
                 result = -(BattleCom_GetSwitchBaseWeight() << 9);
             } else {
@@ -552,7 +552,7 @@ s32 BattleCom_IsSwitchCandidateSelectable(u8 arg0, u8 arg1, u8 arg2) {
         return 0;
     }
     if (sSideSelectionStates[arg0].rootMenuKind != 5) {
-        if (sBattleActiveMons[1 - arg0]->unk_11 & 0x80) {
+        if (sBattleActiveMons[1 - arg0]->subStatus5 & SUBSTATUS5_CANT_ESCAPE) {
             return 0;
         }
         if (sBattleActiveMons[arg0]->unk_1B > 0) {

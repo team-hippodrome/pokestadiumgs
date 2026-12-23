@@ -50,9 +50,9 @@ u8 BattleDamage_ComputeFlailReversalPower(u16 numerator, u16 denominator) {
 
 /* Builds a status-aware snapshot header for a user-side idle or failed action (command 4 sleep, 2 frozen, 3 normal). */
 void BattleSnapshot_BuildUserActionFailHeader(u8 arg0) {
-    if (sBattleActivePartyMons[arg0]->statusCondition & 7) {
+    if (sBattleActivePartyMons[arg0]->statusCondition & STATUS_SLEEP_MASK) {
         BattleSnapshot_BuildCurrentHeader(arg0, 4);
-    } else if (sBattleActivePartyMons[arg0]->statusCondition & 0x20) {
+    } else if (sBattleActivePartyMons[arg0]->statusCondition & STATUS_FREEZE) {
         BattleSnapshot_BuildCurrentHeader(arg0, 2);
     } else {
         BattleSnapshot_BuildCurrentHeader(arg0, 3);
@@ -62,9 +62,9 @@ void BattleSnapshot_BuildUserActionFailHeader(u8 arg0) {
 /* Sets move ID and builds a status-aware target hit-reaction header (0xB sleep, 0xD frozen, 0xA normal), flagging Substitute if sBattleSubstituteHitState is nonzero. */
 void BattleSnapshot_BuildTargetHitHeader(u8 arg0, u8 arg1) {
     BattleSnapshot_SetCurrentMoveId(arg1);
-    if (sBattleActivePartyMons[arg0]->statusCondition & 7) {
+    if (sBattleActivePartyMons[arg0]->statusCondition & STATUS_SLEEP_MASK) {
         BattleSnapshot_BuildCurrentHeader(arg0, 0xB);
-    } else if (sBattleActivePartyMons[arg0]->statusCondition & 0x20) {
+    } else if (sBattleActivePartyMons[arg0]->statusCondition & STATUS_FREEZE) {
         BattleSnapshot_BuildCurrentHeader(arg0, 0xD);
     } else {
         BattleSnapshot_BuildCurrentHeader(arg0, 0xA);
@@ -79,9 +79,9 @@ void BattleSnapshot_BuildTargetMissHeader(u8 arg0, u8 arg1) {
     BattleSnapshot_SetCurrentMoveId(arg1);
     BattleSnapshot_SetCurrentHitResult(1);
     BattleSnapshot_SetBookmarkedHitResult(0, 1);
-    if (sBattleActivePartyMons[arg0]->statusCondition & 7) {
+    if (sBattleActivePartyMons[arg0]->statusCondition & STATUS_SLEEP_MASK) {
         BattleSnapshot_BuildCurrentHeader(arg0, 0x13);
-    } else if (sBattleActivePartyMons[arg0]->statusCondition & 0x20) {
+    } else if (sBattleActivePartyMons[arg0]->statusCondition & STATUS_FREEZE) {
         BattleSnapshot_BuildCurrentHeader(arg0, 0x12);
     } else {
         BattleSnapshot_BuildCurrentHeader(arg0, 0x11);
@@ -183,9 +183,9 @@ void BattleSnapshot_UpdateCurrentHitResult(void) {
 
 /* Builds a status-aware snapshot header when transitioning to a side's turn (command 8 sleep, 9 frozen, 7 normal). */
 void BattleSnapshot_BuildTurnStartHeader(u8 arg0) {
-    if (sBattleActivePartyMons[arg0]->statusCondition & 7) {
+    if (sBattleActivePartyMons[arg0]->statusCondition & STATUS_SLEEP_MASK) {
         BattleSnapshot_BuildCurrentHeader(arg0, 8);
-    } else if (sBattleActivePartyMons[arg0]->statusCondition & 0x20) {
+    } else if (sBattleActivePartyMons[arg0]->statusCondition & STATUS_FREEZE) {
         BattleSnapshot_BuildCurrentHeader(arg0, 9);
     } else {
         BattleSnapshot_BuildCurrentHeader(arg0, 7);
@@ -197,9 +197,9 @@ void BattleSnapshot_BuildSwitchOutHeader(u8 arg0) {
     BattleMon *ptr = sBattleActivePartyMons[arg0];
     if (ptr->hp == 0) {
         BattleSnapshot_BuildCurrentHeader(arg0, 0x37);
-    } else if (ptr->statusCondition & 7) {
+    } else if (ptr->statusCondition & STATUS_SLEEP_MASK) {
         BattleSnapshot_BuildCurrentHeader(arg0, 0x1F);
-    } else if (ptr->statusCondition & 0x20) {
+    } else if (ptr->statusCondition & STATUS_FREEZE) {
         BattleSnapshot_BuildCurrentHeader(arg0, 0x20);
     } else {
         BattleSnapshot_BuildCurrentHeader(arg0, 0x1E);
@@ -210,25 +210,25 @@ void BattleSnapshot_BuildSwitchOutHeader(u8 arg0) {
 /* Builds a status-aware switch-in snapshot header for post-faint (0x29..0x2B), Baton Pass (0x38..0x3A), or normal (0x21/0x23/0x24) send-out. */
 void BattleSnapshot_BuildSwitchInHeader(u8 arg0, s32 arg1, s32 arg2) {
     if (arg1 != 0) {
-        if (sBattleActivePartyMons[arg0]->statusCondition & 7) {
+        if (sBattleActivePartyMons[arg0]->statusCondition & STATUS_SLEEP_MASK) {
             BattleSnapshot_BuildCurrentHeader(arg0, 0x2A);
-        } else if (sBattleActivePartyMons[arg0]->statusCondition & 0x20) {
+        } else if (sBattleActivePartyMons[arg0]->statusCondition & STATUS_FREEZE) {
             BattleSnapshot_BuildCurrentHeader(arg0, 0x2B);
         } else {
             BattleSnapshot_BuildCurrentHeader(arg0, 0x29);
         }
     } else if (arg2 != 0) {
-        if (sBattleActivePartyMons[arg0]->statusCondition & 7) {
+        if (sBattleActivePartyMons[arg0]->statusCondition & STATUS_SLEEP_MASK) {
             BattleSnapshot_BuildCurrentHeader(arg0, 0x39);
-        } else if (sBattleActivePartyMons[arg0]->statusCondition & 0x20) {
+        } else if (sBattleActivePartyMons[arg0]->statusCondition & STATUS_FREEZE) {
             BattleSnapshot_BuildCurrentHeader(arg0, 0x3A);
         } else {
             BattleSnapshot_BuildCurrentHeader(arg0, 0x38);
         }
     } else {
-        if (sBattleActivePartyMons[arg0]->statusCondition & 7) {
+        if (sBattleActivePartyMons[arg0]->statusCondition & STATUS_SLEEP_MASK) {
             BattleSnapshot_BuildCurrentHeader(arg0, 0x23);
-        } else if (sBattleActivePartyMons[arg0]->statusCondition & 0x20) {
+        } else if (sBattleActivePartyMons[arg0]->statusCondition & STATUS_FREEZE) {
             BattleSnapshot_BuildCurrentHeader(arg0, 0x24);
         } else {
             BattleSnapshot_BuildCurrentHeader(arg0, 0x21);
@@ -445,10 +445,10 @@ void BattleStats_RecalculateAllModified(BattleMonRuntime *arg0, u8 arg1) {
     flags = *(u16 *)((u8 *)&arg1 - 1);
     if (!arg0) {
     }
-    if (flags & 0x40) {
+    if (flags & STATUS_PARALYSIS) {
         arg0->modifiedSpeed >>= 2;
     }
-    if (flags & 0x10) {
+    if (flags & STATUS_BURN) {
         arg0->modifiedAttack >>= 1;
     }
 }
@@ -475,32 +475,32 @@ s32 BattleItem_TryCureMajorStatus(u8 arg0) {
     flags = sBattleActivePartyMons[arg0]->statusCondition;
     switch (kind) {
     case 10:
-        if ((flags & 0x8) == 0) {
+        if ((flags & STATUS_POISON) == 0) {
             return 0;
         }
         break;
     case 11:
-        if ((flags & 0x20) == 0) {
+        if ((flags & STATUS_FREEZE) == 0) {
             return 0;
         }
         break;
     case 12:
-        if ((flags & 0x10) == 0) {
+        if ((flags & STATUS_BURN) == 0) {
             return 0;
         }
         break;
     case 13:
-        if ((flags & 0x7) == 0) {
+        if ((flags & STATUS_SLEEP_MASK) == 0) {
             return 0;
         }
         break;
     case 14:
-        if ((flags & 0x40) == 0) {
+        if ((flags & STATUS_PARALYSIS) == 0) {
             return 0;
         }
         break;
     case 15:
-        if ((flags & 0x7F) == 0) {
+        if ((flags & (STATUS_SLEEP_MASK | STATUS_POISON | STATUS_BURN | STATUS_FREEZE | STATUS_PARALYSIS)) == 0) {
             return 0;
         }
         break;
@@ -522,10 +522,10 @@ s32 BattleItem_TryCureMajorStatus(u8 arg0) {
     BattleSnapshot_AdvanceWriteSlot();
     sBattleActivePartyMons[arg0]->statusCondition = 0;
     sBattleActiveMons[arg0]->unk_13[1] = 0;
-    sBattleActiveMons[arg0]->unk_11 &= 0xFFFE;
-    sBattleActiveMons[arg0]->unk_0D &= 0xFFFE;
+    sBattleActiveMons[arg0]->subStatus5 &= (0xFFFF & ~SUBSTATUS5_TOXIC);
+    sBattleActiveMons[arg0]->subStatus1 &= (0xFFFF & ~SUBSTATUS1_NIGHTMARE);
     if (kind == 15) {
-        sBattleActiveMons[arg0]->unk_0F &= 0xFF7F;
+        sBattleActiveMons[arg0]->subStatus3 &= (0xFFFF & ~SUBSTATUS3_CONFUSED);
     }
     BattleStats_RecalculateSideStats(arg0);
     if (BattleItem_IsConsumableHeldItem(sBattleActivePartyMons[arg0]->heldItem)) {
@@ -534,14 +534,14 @@ s32 BattleItem_TryCureMajorStatus(u8 arg0) {
     return 1;
 }
 
-/* Checks whether a confused active Pokemon holds Bitter Berry (effect 16) or MiracleBerry (effect 15), clears confusion (unk_0F & 0x80), queues cure text (95), and consumes the item. */
+/* Checks whether a confused active Pokemon holds Bitter Berry (effect 16) or MiracleBerry (effect 15), clears confusion (subStatus3 & 0x80), queues cure text (95), and consumes the item. */
 void BattleItem_TryCureConfusion(u8 arg0) {
     s32 result;
 
-    if (sBattleActiveMons[arg0]->unk_0F & 0x80) {
+    if (sBattleActiveMons[arg0]->subStatus3 & SUBSTATUS3_CONFUSED) {
         result = Item_GetEffect(sBattleActivePartyMons[arg0]->heldItem);
         if (result == 16 || result == 15) {
-            sBattleActiveMons[arg0]->unk_0F &= ~0x80;
+            sBattleActiveMons[arg0]->subStatus3 &= ~SUBSTATUS3_CONFUSED;
             BattleSnapshot_SetCurrentTextMeta(arg0, -1);
             func_8004C54C(28, (s32)sBattleActivePartyMons[arg0]->nickname);
             func_8004C54C(42, Item_GetName(sBattleActivePartyMons[arg0]->heldItem));
@@ -553,25 +553,25 @@ void BattleItem_TryCureConfusion(u8 arg0) {
     }
 }
 
-/* Returns 1 if the current move effect is a stat-lowering effect (0x12..0x18, 0x3A..0x40, 0x44..0x4A) and the target side has Mist active (unk_10 & 2). */
+/* Returns 1 if the current move effect is a stat-lowering effect (0x12..0x18, 0x3A..0x40, 0x44..0x4A) and the target side has Mist active (subStatus4 & 2). */
 s32 BattleStats_IsBlockedByMist(u8 arg0) {
     if ((s32) sBattleCurrentMoveEffect < 0x12) {
         return 0;
     }
     if ((s32) sBattleCurrentMoveEffect < 0x19) {
-        return ((sBattleActiveMons[arg0]->unk_10) & 2) != 0;
+        return ((sBattleActiveMons[arg0]->subStatus4) & SUBSTATUS4_MIST) != 0;
     }
     if ((s32) sBattleCurrentMoveEffect < 0x3A) {
         return 0;
     }
     if ((s32) sBattleCurrentMoveEffect < 0x41) {
-        return ((sBattleActiveMons[arg0]->unk_10) & 2) != 0;
+        return ((sBattleActiveMons[arg0]->subStatus4) & SUBSTATUS4_MIST) != 0;
     }
     if ((s32) sBattleCurrentMoveEffect < 0x44) {
         return 0;
     }
     if ((s32) sBattleCurrentMoveEffect < 0x4B) {
-        return ((sBattleActiveMons[arg0]->unk_10) & 2) != 0;
+        return ((sBattleActiveMons[arg0]->subStatus4) & SUBSTATUS4_MIST) != 0;
     }
     return 0;
 }
@@ -597,10 +597,10 @@ s32 BattleStats_CanApplyTargetStageChange(u8 arg0, u8 arg1) {
         return 0;
     }
     if (arg1 == 1) {
-        if (sBattleActiveMons[arg0]->unk_10 & 0x10) {
+        if (sBattleActiveMons[arg0]->subStatus4 & SUBSTATUS4_SUBSTITUTE) {
             return 0;
         }
-        if (sBattleActiveMons[arg0]->unk_0F & 0x60) {
+        if (sBattleActiveMons[arg0]->subStatus3 & SUBSTATUS3_SEMI_INVULNERABLE) {
             return 0;
         }
     }
@@ -728,7 +728,7 @@ s32 BattleParty_CountPartnerTrainerAlive(u8 arg0) {
 
 /* Returns 1 if the side has at least one other healthy party Pokemon available to switch in (partner slice in tag mode, or >= 2 alive otherwise). */
 s32 BattleParty_HasSwitchableMon(u8 arg0) {
-    if (sBattleTeams[arg0]->unk_00B[7] != 0) {
+    if (sBattleTeams[arg0]->unk_012 != 0) {
         return 0 < BattleParty_CountPartnerTrainerAlive(arg0);
     } else {
         return BattleParty_CountAliveMons(arg0) >= 2;
@@ -736,9 +736,9 @@ s32 BattleParty_HasSwitchableMon(u8 arg0) {
 }
 
 extern void BattleSnapshot_SetCurrentHitResult(s32); extern u8 sActiveSnapshotFlags; extern u8 sMetronomeExcludedMoves[];
-/* Returns the count of healthy Pokemon on the active trainer's side, accounting for tag-team splits via unk_00B[7]. */
+/* Returns the count of healthy Pokemon on the active trainer's side, accounting for tag-team splits via unk_012. */
 s32 BattleParty_CountActiveSideAlive(u8 arg0) {
-    if (sBattleTeams[arg0]->unk_00B[7] != 0) {
+    if (sBattleTeams[arg0]->unk_012 != 0) {
         BattleParty_CountActiveTrainerAlive(arg0);
     } else {
         return BattleParty_CountAliveMons(arg0);
@@ -811,24 +811,24 @@ s32 BattleMove_IsSleepTalkEffectExcluded(u8 move) {
 
 /* Clears multi-turn move flags (Rollout, Bide, Thrash/Outrage, two-turn charge, Fly/Dig semi-invulnerability, and Fury Cutter streak) when a turn is interrupted. */
 void BattleMove_ClearMultiTurnState(u8 arg0) {
-    sBattleActiveMons[arg0]->unk_0D &= 0xFFBF;
-    sBattleActiveMons[arg0]->unk_0F &= 0xFFEC;
+    sBattleActiveMons[arg0]->subStatus1 &= (0xFFFF & ~SUBSTATUS1_ROLLOUT);
+    sBattleActiveMons[arg0]->subStatus3 &= (0xFFFF & ~SUBSTATUS3_MULTI_TURN_LOCKED);
     if (sBattleTeams[arg0]->unk_001 == 0x13 || sBattleTeams[arg0]->unk_001 == 0x5B) {
-        sBattleActiveMons[arg0]->unk_0F &= 0xFF9F;
+        sBattleActiveMons[arg0]->subStatus3 &= (0xFFFF & ~SUBSTATUS3_SEMI_INVULNERABLE);
     }
     sBattleActiveMons[arg0]->unk_13[5] = 0;
 }
 
-/* Returns 1 if the active Pokemon is locked into recharge (unk_10 & 0x20), Bide/rampage/charge (unk_0F & 0x13), or Rollout (unk_0D & 0x40). */
+/* Returns 1 if the active Pokemon is locked into recharge (subStatus4 & 0x20), Bide/rampage/charge (subStatus3 & 0x13), or Rollout (subStatus1 & 0x40). */
 s32 BattleMove_IsLockedInMultiTurn(u8 arg0) {
     BattleMonRuntime *ptr = sBattleActiveMons[arg0];
-    if (ptr->unk_10 & 0x20) {
+    if (ptr->subStatus4 & SUBSTATUS4_RECHARGE) {
         return 1;
     }
-    if (ptr->unk_0F & 0x13) {
+    if (ptr->subStatus3 & SUBSTATUS3_MULTI_TURN_LOCKED) {
         return 1;
     }
-    if (ptr->unk_0D & 0x40) {
+    if (ptr->subStatus1 & SUBSTATUS1_ROLLOUT) {
         return 1;
     }
     return 0;
@@ -846,7 +846,7 @@ void BattleDamage_PrepareConfusionSelfHit(void) {
     sBattleCurrentDamage = 0;
     sBattleCalcAttackStat = sBattleActiveMons[sBattleAttackerSide]->modifiedAttack;
     sBattleCalcDefenseStat = sBattleActiveMons[sBattleAttackerSide]->modifiedDefense;
-    if (sBattleTeams[US_JP(sBattleAttackerSide, sBattleDefenderSide)]->unk_00B[0] & 0x10)
+    if (sBattleTeams[US_JP(sBattleAttackerSide, sBattleDefenderSide)]->sideScreens & SIDE_SCREEN_REFLECT)
         sBattleCalcDefenseStat = sBattleCalcDefenseStat << 1;
     if (sBattleCalcAttackStat >= 0x100 || sBattleCalcDefenseStat >= 0x100) {
         sBattleCalcAttackStat >>= 2;
@@ -953,11 +953,11 @@ void BattleMon_ClearVolatileState(u8 arg0) {
     BattleMonRuntime **other;
     sBattleActiveMons[arg0]->unk_26[0] = 0;
     sBattleActiveMons[arg0]->unk_26[1] = 0;
-    sBattleActiveMons[arg0]->unk_0D = 0;
-    sBattleActiveMons[arg0]->unk_0E = 0;
-    sBattleActiveMons[arg0]->unk_0F = 0;
-    sBattleActiveMons[arg0]->unk_10 = 0;
-    sBattleActiveMons[arg0]->unk_11 = 0;
+    sBattleActiveMons[arg0]->subStatus1 = 0;
+    sBattleActiveMons[arg0]->subStatus2 = 0;
+    sBattleActiveMons[arg0]->subStatus3 = 0;
+    sBattleActiveMons[arg0]->subStatus4 = 0;
+    sBattleActiveMons[arg0]->subStatus5 = 0;
     sBattleActiveMons[arg0]->unk_13[2] = 0;
     other = &sBattleActiveMons[1 - arg0];
     sBattleActiveMons[arg0]->unk_13[5] = 0;
@@ -968,21 +968,21 @@ void BattleMon_ClearVolatileState(u8 arg0) {
     sBattleActiveMons[arg0]->unk_1B = 0;
     (*other)->unk_26[0] = 0;
     (*other)->unk_1B = 0;
-    (*other)->unk_11 &= 0xFF7F;
+    (*other)->subStatus5 &= (0xFFFF & ~SUBSTATUS5_CANT_ESCAPE);
     sBattleTeams[arg0]->unk_006 = 0;
 }
 
-/* Clears the Attract infatuation flag (unk_0D & 0x80) on both active Pokemon. */
+/* Clears the Attract infatuation flag (subStatus1 & 0x80) on both active Pokemon. */
 void BattleMon_ClearBothInfatuation(void) {
-    sBattleActiveMons[0]->unk_0D &= 0xFF7F;
-    sBattleActiveMons[1]->unk_0D &= 0xFF7F;
+    sBattleActiveMons[0]->subStatus1 &= (0xFFFF & ~SUBSTATUS1_IN_LOVE);
+    sBattleActiveMons[1]->subStatus1 &= (0xFFFF & ~SUBSTATUS1_IN_LOVE);
 }
 
 extern void func_84136CA8(void);
 /* Queues target-protected (0xA5) or no-effect (0xA4) text with a target miss header and advances the snapshot queue. */
 void BattleSnapshot_QueueMoveNoEffect(u8 arg0, u8 arg1, u8 arg2) {
     BattleSnapshot_SetCurrentTextMeta(arg0, -1);
-    if ((arg2 != 0) && (sBattleActiveMons[arg1]->unk_0D & 4)) {
+    if ((arg2 != 0) && (sBattleActiveMons[arg1]->subStatus1 & SUBSTATUS1_PROTECT)) {
         BattleSnapshot_AppendCurrentText(0xA5);
     } else {
         BattleSnapshot_AppendCurrentText(0xA4);
@@ -994,7 +994,7 @@ void BattleSnapshot_QueueMoveNoEffect(u8 arg0, u8 arg1, u8 arg2) {
 /* Queues target-protected (0x56) or missed (0x55) text with a target miss header and advances the snapshot queue. */
 void BattleSnapshot_QueueMoveMissed(u8 arg0, u8 arg1, u8 arg2) {
     BattleSnapshot_SetCurrentTextMeta(arg0, -1);
-    if ((arg2 != 0) && (sBattleActiveMons[arg1]->unk_0D & 4)) {
+    if ((arg2 != 0) && (sBattleActiveMons[arg1]->subStatus1 & SUBSTATUS1_PROTECT)) {
         BattleSnapshot_AppendCurrentText(0x56);
     } else {
         BattleSnapshot_AppendCurrentText(0x55);
@@ -1023,7 +1023,7 @@ extern void func_84136CA8(void);
 /* Queues target-protected (0xB6) if defender used Protect/Detect, or generic failure text (0xB5), with a target miss header and advances the snapshot queue. */
 void BattleSnapshot_QueueMoveFailedOrProtected(u8 arg0) {
     BattleSnapshot_SetCurrentTextMeta(arg0, -1);
-    if (sBattleActiveMons[1 - arg0]->unk_0D & 4) {
+    if (sBattleActiveMons[1 - arg0]->subStatus1 & SUBSTATUS1_PROTECT) {
         BattleSnapshot_AppendCurrentText(0xB6);
     } else {
         BattleSnapshot_AppendCurrentText(0xB5);
@@ -1040,9 +1040,9 @@ void BattleMove_ResolveSelectedMoves(void) {
     for (side = 0; side < 2; side = (u8)(side + 1)) {
         if (sBattleTeams[side]->selectedCommand != 255) {
             if (sBattleTeams[side]->selectedCommand < 4) {
-                if (sBattleActiveMons[side]->unk_11 & 0x10) {
+                if (sBattleActiveMons[side]->subStatus5 & SUBSTATUS5_ENCORED) {
                     sBattleTeams[side]->unk_001 = sBattleActiveMons[side]->unk_26[1];
-                } else if (sBattleActiveMons[side]->unk_0F & 1) {
+                } else if (sBattleActiveMons[side]->subStatus3 & SUBSTATUS3_BIDE) {
                     sBattleTeams[side]->unk_001 = 117;
                 } else if ((sBattleActiveMons[side]->pp[sBattleTeams[side]->selectedCommand] & 0x3F) > 0) {
                     sBattleTeams[side]->unk_001 = sBattleActiveMons[side]->moves[sBattleTeams[side]->selectedCommand];
@@ -1057,7 +1057,7 @@ void BattleMove_ResolveSelectedMoves(void) {
         effect = Move_GetEffect(sBattleTeams[side]->unk_001);
         if (effect != 119) sBattleActiveMons[side]->unk_13[5] = 0;
         if ((u8)effect != 81) {
-            sBattleActiveMons[side]->unk_10 &= ~0x40;
+            sBattleActiveMons[side]->subStatus4 &= ~SUBSTATUS4_RAGE;
             sBattleActiveMons[side]->unk_1D = 0;
         }
         if ((u8)effect != 111 && (u8)effect != 116) sBattleActiveMons[side]->unk_13[6] = 0;
@@ -1146,11 +1146,11 @@ void BattleContext_RecordFaintOrder(u8 arg0, u8 arg1) {
     sBattleContext->faintOrder[slot] = ((arg0 & 1) << 4) | (arg1 & 0xF);
 }
 
-/* Returns 1 if the side is controlled by a valid COM trainer (0 < comActive < 0xFF) and trainer speech is not suppressed (unk_00B[6] == 0). */
+/* Returns 1 if the side is controlled by a valid COM trainer (0 < comActive < 0xFF) and trainer speech is not suppressed (unk_011 == 0). */
 s32 BattleDialogue_CanComSpeak(u8 arg0) {
     u8 x = sBattleTeams[arg0]->comActive;
 
-    if (sBattleTeams[arg0]->unk_00B[6] != 0) {
+    if (sBattleTeams[arg0]->unk_011 != 0) {
         return 0;
     }
     if (x > 0 && x < 0xFF) {
@@ -1176,8 +1176,8 @@ void BattleTurn_CheckMoveStatus(void) {
     sBattleSurvivalTrigger = 0;
     sBattleLastAppliedDamage = 0;
     D_841951EA = 0;
-    if (sBattleActiveMons[sBattleAttackerSide]->unk_10 & 0x20) {
-        sBattleActiveMons[sBattleAttackerSide]->unk_10 &= ~0x20;
+    if (sBattleActiveMons[sBattleAttackerSide]->subStatus4 & SUBSTATUS4_RECHARGE) {
+        sBattleActiveMons[sBattleAttackerSide]->subStatus4 &= ~SUBSTATUS4_RECHARGE;
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(84);
         BattleSnapshot_AdvanceWriteSlot();
@@ -1187,7 +1187,7 @@ void BattleTurn_CheckMoveStatus(void) {
         BattleTurn_AbortMoveExecution();
         return;
     }
-    if (sBattleActivePartyMons[sBattleAttackerSide]->statusCondition & 7) {
+    if (sBattleActivePartyMons[sBattleAttackerSide]->statusCondition & STATUS_SLEEP_MASK) {
         BattleCom_GetMonTrackedRecord(sBattleAttackerSide, sBattleTeams[sBattleAttackerSide]->activePartyIndex)->unk_0C[1]++;
         sBattleActivePartyMons[sBattleAttackerSide]->statusCondition--;
         if (sBattleActivePartyMons[sBattleAttackerSide]->statusCondition > 0) {
@@ -1208,11 +1208,11 @@ void BattleTurn_CheckMoveStatus(void) {
             BattleSnapshot_SetCurrentSideStatus(sBattleAttackerSide, -1, 0);
             BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 29);
             BattleMove_ClearMultiTurnState(sBattleAttackerSide);
-            sBattleActiveMons[sBattleAttackerSide]->unk_0D &= ~1;
+            sBattleActiveMons[sBattleAttackerSide]->subStatus1 &= ~SUBSTATUS1_NIGHTMARE;
             BattleCom_ClearMonTrackedFlag(sBattleAttackerSide, sBattleTeams[sBattleAttackerSide]->activePartyIndex, 0x20);
         }
     }
-    if (sBattleActivePartyMons[sBattleAttackerSide]->statusCondition & 0x20) {
+    if (sBattleActivePartyMons[sBattleAttackerSide]->statusCondition & STATUS_FREEZE) {
         BattleSnapshot_AdvanceWriteSlot();
         if (sBattleTeams[sBattleAttackerSide]->unk_001 != 172 && sBattleTeams[sBattleAttackerSide]->unk_001 != 221) {
             BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
@@ -1227,10 +1227,10 @@ void BattleTurn_CheckMoveStatus(void) {
             BattleSnapshot_SetCurrentSideStatus(sBattleAttackerSide, -1, 0);
             BattleSnapshot_AppendCurrentText(77);
             BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 44);
-            sBattleActivePartyMons[sBattleAttackerSide]->statusCondition &= ~0x20;
+            sBattleActivePartyMons[sBattleAttackerSide]->statusCondition &= ~STATUS_FREEZE;
         }
     }
-    if (sBattleActiveMons[sBattleAttackerSide]->unk_0F & 8) {
+    if (sBattleActiveMons[sBattleAttackerSide]->subStatus3 & SUBSTATUS3_FLINCHED) {
         BattleSnapshot_AdvanceWriteSlot();
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(90);
@@ -1239,7 +1239,7 @@ void BattleTurn_CheckMoveStatus(void) {
         BattleSnapshot_TryQueueCurrentDialogue(sBattleDefenderSide, -2, 60, 6, 7);
         BattleSnapshot_BuildUserActionFailHeader(sBattleAttackerSide);
         BattleSnapshot_AdvanceWriteSlot();
-        sBattleActiveMons[sBattleAttackerSide]->unk_0F &= ~8;
+        sBattleActiveMons[sBattleAttackerSide]->subStatus3 &= ~SUBSTATUS3_FLINCHED;
         BattleMove_ClearMultiTurnState(sBattleAttackerSide);
         BattleTurn_AbortMoveExecution();
         return;
@@ -1253,11 +1253,11 @@ void BattleTurn_CheckMoveStatus(void) {
             BattleSnapshot_AppendCurrentText(159);
         }
     }
-    if (sBattleActiveMons[sBattleAttackerSide]->unk_0F & 0x80) {
+    if (sBattleActiveMons[sBattleAttackerSide]->subStatus3 & SUBSTATUS3_CONFUSED) {
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         sBattleActiveMons[sBattleAttackerSide]->unk_13[0]--;
         if (sBattleActiveMons[sBattleAttackerSide]->unk_13[0] == 0) {
-            sBattleActiveMons[sBattleAttackerSide]->unk_0F &= ~0x80;
+            sBattleActiveMons[sBattleAttackerSide]->subStatus3 &= ~SUBSTATUS3_CONFUSED;
             BattleSnapshot_AppendCurrentText(93);
         } else {
             BattleSnapshot_AppendCurrentText(91);
@@ -1265,7 +1265,7 @@ void BattleTurn_CheckMoveStatus(void) {
             BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 38);
             if (BattleRng_NextByte() < 128) {
                 BattleSnapshot_AdvanceWriteSlot();
-                sBattleActiveMons[sBattleAttackerSide]->unk_0F &= 0x80;
+                sBattleActiveMons[sBattleAttackerSide]->subStatus3 &= SUBSTATUS3_CONFUSED;
                 BattleTurn_ApplyConfusionSelfDamage();
                 BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 16);
                 BattleSnapshot_AdvanceWriteSlot();
@@ -1275,7 +1275,7 @@ void BattleTurn_CheckMoveStatus(void) {
             }
         }
     }
-    if (sBattleActiveMons[sBattleAttackerSide]->unk_0D & 0x80) {
+    if (sBattleActiveMons[sBattleAttackerSide]->subStatus1 & SUBSTATUS1_IN_LOVE) {
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(120);
         BattleSnapshot_AdvanceWriteSlot();
@@ -1292,7 +1292,7 @@ void BattleTurn_CheckMoveStatus(void) {
         }
     }
     if (sBattleTeams[sBattleAttackerSide]->unk_001 != 0 && sBattleTeams[sBattleAttackerSide]->unk_001 == sBattleActiveMons[sBattleAttackerSide]->disabledMove) {
-        sBattleActiveMons[sBattleAttackerSide]->unk_0F &= ~0x10;
+        sBattleActiveMons[sBattleAttackerSide]->subStatus3 &= ~SUBSTATUS3_CHARGED;
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         func_8004C54C(29, (s32)Move_GetName(sBattleTeams[sBattleAttackerSide]->unk_001));
         BattleSnapshot_AppendCurrentText(42);
@@ -1303,7 +1303,7 @@ void BattleTurn_CheckMoveStatus(void) {
         BattleSnapshot_AdvanceWriteSlot();
         return;
     }
-    if (sBattleActivePartyMons[sBattleAttackerSide]->statusCondition & 0x40) {
+    if (sBattleActivePartyMons[sBattleAttackerSide]->statusCondition & STATUS_PARALYSIS) {
         if (BattleRng_NextByte() < 63) {
             BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
             BattleSnapshot_AppendCurrentText(109);
@@ -1353,12 +1353,12 @@ void BattleMove_DeductActiveMovePp(void) {
     if (sBattleCurrentMoveId == 0xA5) {
         return;
     }
-    if (sBattleActiveMons[sBattleAttackerSide]->unk_0F & 7) {
+    if (sBattleActiveMons[sBattleAttackerSide]->subStatus3 & SUBSTATUS3_NO_PP_DEDUCT) {
         return;
     }
     if ((sBattleActiveMons[sBattleAttackerSide]->pp[sBattleCurrentMoveSlot] & 0x3F) > 0) {
         sBattleActiveMons[sBattleAttackerSide]->pp[sBattleCurrentMoveSlot]--;
-        if (sBattleActiveMons[sBattleAttackerSide]->unk_11 & 8) {
+        if (sBattleActiveMons[sBattleAttackerSide]->subStatus5 & SUBSTATUS5_TRANSFORMED) {
             return;
         }
         if (sBattleActivePartyMons[sBattleAttackerSide]->moves[sBattleCurrentMoveSlot] == 0x66) {
@@ -1400,7 +1400,7 @@ void BattleDamage_RollCriticalHit(void) {
             }
             break;
         default:
-            if (sBattleActiveMons[sBattleAttackerSide]->unk_10 & 4) {
+            if (sBattleActiveMons[sBattleAttackerSide]->subStatus4 & SUBSTATUS4_FOCUS_ENERGY) {
                 stage = 1;
             }
             if (BattleUtil_IsByteInTerminatedList(sBattleCurrentMoveId, sHighCritMoves)) {
@@ -1426,7 +1426,7 @@ void BattleDamage_PrepareAttackDefense(void) {
         if (BattleDamage_ShouldUseModifiedStats(0)) {
             sBattleCalcAttackStat = sBattleActiveMons[sBattleAttackerSide]->modifiedAttack;
             sBattleCalcDefenseStat = sBattleActiveMons[sBattleDefenderSide]->modifiedDefense;
-            if (sBattleTeams[sBattleDefenderSide]->unk_00B[0] & 16) sBattleCalcDefenseStat <<= 1;
+            if (sBattleTeams[sBattleDefenderSide]->sideScreens & SIDE_SCREEN_REFLECT) sBattleCalcDefenseStat <<= 1;
         } else {
             sBattleCalcAttackStat = sBattleActiveMons[sBattleAttackerSide]->unmodifiedAttack;
             sBattleCalcDefenseStat = sBattleActiveMons[sBattleDefenderSide]->unmodifiedDefense;
@@ -1436,7 +1436,7 @@ void BattleDamage_PrepareAttackDefense(void) {
         if (BattleDamage_ShouldUseModifiedStats(1)) {
             sBattleCalcAttackStat = sBattleActiveMons[sBattleAttackerSide]->modifiedSpecialAttack;
             sBattleCalcDefenseStat = sBattleActiveMons[sBattleDefenderSide]->modifiedSpecialDefense;
-            if (sBattleTeams[sBattleDefenderSide]->unk_00B[0] & 8) sBattleCalcDefenseStat <<= 1;
+            if (sBattleTeams[sBattleDefenderSide]->sideScreens & SIDE_SCREEN_LIGHT_SCREEN) sBattleCalcDefenseStat <<= 1;
         } else {
             sBattleCalcAttackStat = sBattleActiveMons[sBattleAttackerSide]->unmodifiedSpecialAttack;
             sBattleCalcDefenseStat = sBattleActiveMons[sBattleDefenderSide]->unmodifiedSpecialDefense;
@@ -1472,7 +1472,7 @@ void BattleDamage_ApplyTypeAndWeather(void) {
         if (sBattleCurrentMoveEffect == 151 && sBattleContext->weather == 1) {
             sBattleCurrentDamage >>= 1;
         }
-        result = Type_ApplyEffectiveness(&sBattleCurrentDamage, sBattleCurrentMoveType, sBattleActiveMons[sBattleDefenderSide]->type1, sBattleActiveMons[sBattleDefenderSide]->type2, (sBattleActiveMons[sBattleDefenderSide]->unk_0D & 8) != 0);
+        result = Type_ApplyEffectiveness(&sBattleCurrentDamage, sBattleCurrentMoveType, sBattleActiveMons[sBattleDefenderSide]->type1, sBattleActiveMons[sBattleDefenderSide]->type2, (sBattleActiveMons[sBattleDefenderSide]->subStatus1 & SUBSTATUS1_IDENTIFIED) != 0);
         if (result == 0) sBattleMoveFailed = 1;
         sBattleTypeModifier = (sBattleTypeModifier & 0x80) | result;
     }
@@ -1499,16 +1499,16 @@ extern u8 sBattleCurrentMoveEffect; extern u8 sBattleMoveFailed;
 /* Sets the move-failed/missed flag sBattleMoveFailed to 1 and zeroes sBattleCurrentDamage except for Jump Kick / Hi Jump Kick (effect 0x2D) which keep damage for crash recoil. */
 void BattleMove_MarkMissed(void) { if (sBattleCurrentMoveEffect != 0x2D) sBattleCurrentDamage = 0; sBattleMoveFailed = 1; }
 
-/* Clears the defender's Lock-On/Mind Reader flag (unk_11 & 0x20) and returns 1 to bypass accuracy checks unless using Ground moves against a Flying target. */
+/* Clears the defender's Lock-On/Mind Reader flag (subStatus5 & 0x20) and returns 1 to bypass accuracy checks unless using Ground moves against a Flying target. */
 s32 BattleMove_ConsumeLockOnGuarantee(void)
 {
   BattleMonRuntime *temp_v0;
   u8 temp_v1;
   temp_v0 = sBattleActiveMons[sBattleDefenderSide];
-  if ((temp_v0->unk_11) & 0x20)
+  if ((temp_v0->subStatus5) & SUBSTATUS5_LOCK_ON)
   {
-    temp_v0->unk_11 = (u8) ((temp_v0->unk_11) & 0xFFDF);
-    if (((sBattleActiveMons[sBattleDefenderSide]->unk_0F) & 0x40) && (((sBattleCurrentMoveId == 0x59) || (sBattleCurrentMoveId == 0x5A)) || (sBattleCurrentMoveId == 0xDE)))
+    temp_v0->subStatus5 = (u8) ((temp_v0->subStatus5) & (0xFFFF & ~SUBSTATUS5_LOCK_ON));
+    if (((sBattleActiveMons[sBattleDefenderSide]->subStatus3) & SUBSTATUS3_FLYING) && (((sBattleCurrentMoveId == 0x59) || (sBattleCurrentMoveId == 0x5A)) || (sBattleCurrentMoveId == 0xDE)))
     {
       return 0;
     }
@@ -1517,14 +1517,14 @@ s32 BattleMove_ConsumeLockOnGuarantee(void)
   return 0;
 }
 
-/* Returns 1 if the target is airborne (Fly, unk_0F & 0x40) or underground (Dig, unk_0F & 0x20) and the current move cannot hit that state. */
+/* Returns 1 if the target is airborne (Fly, subStatus3 & 0x40) or underground (Dig, subStatus3 & 0x20) and the current move cannot hit that state. */
 s32 BattleMove_IsBlockedBySemiInvulnerable(void) {
     s32 state;
-    state = sBattleActiveMons[sBattleDefenderSide]->unk_0F;
-    if ((state & 0x60) == 0) {
+    state = sBattleActiveMons[sBattleDefenderSide]->subStatus3;
+    if ((state & SUBSTATUS3_SEMI_INVULNERABLE) == 0) {
         return 0;
     }
-    if (state & 0x40) {
+    if (state & SUBSTATUS3_FLYING) {
         if (sBattleCurrentMoveId == 0x10 || sBattleCurrentMoveId == 0x12 || sBattleCurrentMoveId == 0x57 || sBattleCurrentMoveId == 0xEF) {
             return 0;
         }
@@ -1544,11 +1544,11 @@ s32 BattleMove_IsThunderInRain(void) {
     return 0;
 }
 
-/* Applies attacker accuracy and defender evasion stage multipliers to sBattleCurrentMoveAccuracy unless the defender is identified by Foresight (unk_0D & 8). */
+/* Applies attacker accuracy and defender evasion stage multipliers to sBattleCurrentMoveAccuracy unless the defender is identified by Foresight (subStatus1 & 8). */
 void BattleMove_ApplyAccuracyModifiers(void) {
     BattleMonRuntime *temp_v0;
     temp_v0 = sBattleActiveMons[sBattleDefenderSide];
-    if (!(temp_v0->unk_0D & 8)) {
+    if (!(temp_v0->subStatus1 & SUBSTATUS1_IDENTIFIED)) {
         Battle_ApplyAccuracyEvasionStages(&sBattleCurrentMoveAccuracy, sBattleActiveMons[sBattleAttackerSide]->statStages[5], temp_v0->statStages[6]);
     }
 }
@@ -1556,8 +1556,8 @@ void BattleMove_ApplyAccuracyModifiers(void) {
 /* Evaluates full move hit checks: Dream Eater sleep requirement, Protect, Substitute, Lock-On, Fly/Dig, Thunder in rain, Swift/always-hit, stages, BrightPowder, and RNG roll. */
 void BattleMove_CheckHitAccuracy(void) {
     unsigned short value;
-    if ((sBattleCurrentMoveEffect == 8 && !(sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & 7)) || (sBattleActiveMons[sBattleDefenderSide]->unk_0D & 4) ||
-        ((sBattleActiveMons[sBattleDefenderSide]->unk_10 & 0x10) && (sBattleCurrentMoveEffect == 3 || sBattleCurrentMoveEffect == 8))) {
+    if ((sBattleCurrentMoveEffect == 8 && !(sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & STATUS_SLEEP_MASK)) || (sBattleActiveMons[sBattleDefenderSide]->subStatus1 & SUBSTATUS1_PROTECT) ||
+        ((sBattleActiveMons[sBattleDefenderSide]->subStatus4 & SUBSTATUS4_SUBSTITUTE) && (sBattleCurrentMoveEffect == 3 || sBattleCurrentMoveEffect == 8))) {
         BattleMove_MarkMissed();
         return;
     }
@@ -1567,7 +1567,7 @@ void BattleMove_CheckHitAccuracy(void) {
         BattleMove_MarkMissed();
         return;
     }
-    if (BattleMove_IsThunderInRain() != 0 || (sBattleActiveMons[sBattleAttackerSide]->unk_10 & 1) || sBattleCurrentMoveEffect == 0x11 || sBattleDemoTeamsGenerated != 0)
+    if (BattleMove_IsThunderInRain() != 0 || (sBattleActiveMons[sBattleAttackerSide]->subStatus4 & SUBSTATUS4_X_ACCURACY) || sBattleCurrentMoveEffect == 0x11 || sBattleDemoTeamsGenerated != 0)
         return;
     BattleMove_ApplyAccuracyModifiers();
     if (Item_GetEffect(sBattleDefenderHeldItem) == 0x4D) {
@@ -1589,10 +1589,10 @@ void BattleEffect_HandleMoveFailure(void) {
             BattleSnapshot_AppendCurrentText(102);
         } else if (sBattleCurrentMoveEffect == 148) {
             BattleSnapshot_AppendCurrentText(129);
-            if (sBattleActiveMons[sBattleDefenderSide]->unk_0D & 0x4) BattleSnapshot_AppendCurrentText(182);
+            if (sBattleActiveMons[sBattleDefenderSide]->subStatus1 & SUBSTATUS1_PROTECT) BattleSnapshot_AppendCurrentText(182);
             else BattleSnapshot_AppendCurrentText(181);
         } else if (sBattleCritFlag != 255) {
-            if (sBattleActiveMons[sBattleDefenderSide]->unk_0D & 0x4) BattleSnapshot_AppendCurrentText(86);
+            if (sBattleActiveMons[sBattleDefenderSide]->subStatus1 & SUBSTATUS1_PROTECT) BattleSnapshot_AppendCurrentText(86);
             else BattleSnapshot_AppendCurrentText(85);
         } else {
             BattleSnapshot_AppendCurrentText(191);
@@ -1614,7 +1614,7 @@ void BattleEffect_HandleMoveFailure(void) {
             BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 40);
             BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
             BattleSnapshot_AdvanceWriteSlot();
-            sBattleActiveMons[sBattleAttackerSide]->unk_0F &= 0xFFFB;
+            sBattleActiveMons[sBattleAttackerSide]->subStatus3 &= (0xFFFF & ~SUBSTATUS3_IN_LOOP);
         }
         BattleCommand_TerminateStream();
     }
@@ -1625,7 +1625,7 @@ void BattleEffect_AccumulateBideDamage(void) {
     BattleMonRuntime *temp_v0;
 
     temp_v0 = sBattleActiveMons[sBattleDefenderSide];
-    if (!((temp_v0->unk_10) & 0x10)) {
+    if (!((temp_v0->subStatus4) & SUBSTATUS4_SUBSTITUTE)) {
         temp_v0->effectCounter += sBattleCurrentDamage;
         temp_v0 = sBattleActiveMons[sBattleDefenderSide];
         if ((u32)(temp_v0->effectCounter) >= 0x10000U) {
@@ -1635,12 +1635,12 @@ void BattleEffect_AccumulateBideDamage(void) {
 }
 
 extern void func_8412D8C8(void);
-/* Checks Endure (unk_0D & 0x20) and Focus Band (item effect 0x4F), accumulates Bide damage, and deducts sBattleCurrentDamage from defender Substitute or HP. */
+/* Checks Endure (subStatus1 & 0x20) and Focus Band (item effect 0x4F), accumulates Bide damage, and deducts sBattleCurrentDamage from defender Substitute or HP. */
 void BattleDamage_ApplyDamageToTarget(void) {
     u8 chance;
 
     sBattleSurvivalTrigger = 0;
-    if (sBattleActiveMons[sBattleDefenderSide]->unk_0D & 0x20) {
+    if (sBattleActiveMons[sBattleDefenderSide]->subStatus1 & SUBSTATUS1_ENDURE) {
         func_8412D8C8();
         if (sBattleLethalDamageClamped == 1) {
             sBattleSurvivalTrigger = 1;
@@ -1657,10 +1657,10 @@ void BattleDamage_ApplyDamageToTarget(void) {
     BattleEffect_AccumulateBideDamage();
     if (sBattleCurrentDamage != 0) {
         sBattleSubstituteHitState = 0;
-        if (sBattleActiveMons[sBattleDefenderSide]->unk_10 & 0x10) {
+        if (sBattleActiveMons[sBattleDefenderSide]->subStatus4 & SUBSTATUS4_SUBSTITUTE) {
             sBattleSubstituteHitState = 1;
             if (sBattleCurrentDamage >= sBattleActiveMons[sBattleDefenderSide]->substituteHp) {
-                sBattleActiveMons[sBattleDefenderSide]->unk_10 &= ~0x10;
+                sBattleActiveMons[sBattleDefenderSide]->subStatus4 &= ~SUBSTATUS4_SUBSTITUTE;
                 sBattleActiveMons[sBattleDefenderSide]->substituteHp = 0;
                 sBattleSubstituteHitState = 2;
             } else {
@@ -1710,12 +1710,12 @@ void BattleDamage_CacheEffectiveness(void) {
 /* mkdraft:BattleDamage_CacheEffectiveness end */
 
 extern void func_84136CA8(void);
-/* Checks whether the defender fainted (HP <= 0), triggers Destiny Bond (unk_11 & 0x40) to KO the attacker, cleans up Beat Up (0xFB), and halts the command stream. */
+/* Checks whether the defender fainted (HP <= 0), triggers Destiny Bond (subStatus5 & 0x40) to KO the attacker, cleans up Beat Up (0xFB), and halts the command stream. */
 void BattleEffect_CheckTargetFaintAndDestinyBond(void) {
     s16 *status = &D_841951EC;
     *status = 0;
     if (sBattleActivePartyMons[sBattleDefenderSide]->hp <= 0) {
-        if (sBattleActiveMons[sBattleDefenderSide]->unk_11 & 0x40) {
+        if (sBattleActiveMons[sBattleDefenderSide]->subStatus5 & SUBSTATUS5_DESTINY_BOND) {
             if (sBattleActivePartyMons[sBattleAttackerSide]->hp > 0) {
                 func_8004C54C(0x1A, sBattleActivePartyMons[sBattleAttackerSide]->nickname);
                 func_8004C54C(0x1C, sBattleActivePartyMons[sBattleDefenderSide]->nickname);
@@ -1737,11 +1737,11 @@ void BattleEffect_CheckTargetFaintAndDestinyBond(void) {
 }
 
 extern void func_84136CA8(void);
-/* Increments the defender's Rage counter (unk_1D up to 255) and queues Rage-building text (0x43) and header 0x41 when hit while Rage (unk_10 & 0x40) is active. */
+/* Increments the defender's Rage counter (unk_1D up to 255) and queues Rage-building text (0x43) and header 0x41 when hit while Rage (subStatus4 & 0x40) is active. */
 void BattleEffect_BuildTargetRage(void) {
     if (sBattleMoveFailed == 0) {
         BattleMonRuntime *ptr = sBattleActiveMons[sBattleDefenderSide];
-        if (ptr->unk_10 & 0x40) {
+        if (ptr->subStatus4 & SUBSTATUS4_RAGE) {
             if (ptr->unk_1D < 0xFF) {
                 ptr->unk_1D++;
                 BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
@@ -1755,7 +1755,7 @@ void BattleEffect_BuildTargetRage(void) {
 
 /* Inflicts secondary poison (status bit 0x08) on the defender unless blocked by Substitute, existing status, immunity, Poison type (3), item effect 20, or Safeguard. */
 void BattleEffect_ApplySecondaryPoison(void) {
-    if ((sBattleActiveMons[sBattleDefenderSide]->unk_10 & 0x10) != 0) {
+    if ((sBattleActiveMons[sBattleDefenderSide]->subStatus4 & SUBSTATUS4_SUBSTITUTE) != 0) {
         return;
     }
     if (sBattleActivePartyMons[sBattleDefenderSide]->statusCondition != 0) {
@@ -1773,10 +1773,10 @@ void BattleEffect_ApplySecondaryPoison(void) {
     if (sBattleSecondaryEffectBlocked != 0) {
         return;
     }
-    if ((sBattleTeams[sBattleDefenderSide]->unk_00B[0] & 0x4) != 0) {
+    if ((sBattleTeams[sBattleDefenderSide]->sideScreens & SIDE_SCREEN_SAFEGUARD) != 0) {
         return;
     }
-    sBattleActivePartyMons[sBattleDefenderSide]->statusCondition |= 0x8;
+    sBattleActivePartyMons[sBattleDefenderSide]->statusCondition |= STATUS_POISON;
     BattleSnapshot_SetPrevSideStatus(sBattleDefenderSide, 0xFFFF, 0x8);
     BattleDialogue_ArmEvent(sBattleAttackerSide, 6);
     BattleDialogue_ArmEvent(sBattleDefenderSide, 5);
@@ -1801,15 +1801,15 @@ void BattleEffect_ApplySleep(void) {
         BattleSnapshot_AdvanceWriteSlot();
         return;
     }
-    if (sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & 7) {
+    if (sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & STATUS_SLEEP_MASK) {
         BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
         BattleSnapshot_AppendCurrentText(32);
         BattleSnapshot_BuildTargetMissHeader(sBattleDefenderSide, sBattleCurrentMoveId);
         BattleSnapshot_AdvanceWriteSlot();
         return;
     }
-    if (sBattleActivePartyMons[sBattleDefenderSide]->statusCondition || BattleParty_HasAliveMonWithStatus(sBattleDefenderSide, 7) ||
-        (sBattleActiveMons[sBattleDefenderSide]->unk_10 & 0x10)) {
+    if (sBattleActivePartyMons[sBattleDefenderSide]->statusCondition || BattleParty_HasAliveMonWithStatus(sBattleDefenderSide, STATUS_SLEEP_MASK) ||
+        (sBattleActiveMons[sBattleDefenderSide]->subStatus4 & SUBSTATUS4_SUBSTITUTE)) {
         BattleSnapshot_QueueMoveNoEffect(sBattleAttackerSide, sBattleDefenderSide, 0);
         return;
     }
@@ -1894,9 +1894,9 @@ void BattleEffect_ApplyDreamEaterDrain(void) {
 
 /* Thaws a frozen defender if hit by a burn-effect move, or inflicts secondary burn (0x10), halving defender Attack unless blocked by type, status, Substitute, item 21, or Safeguard. */
 void BattleEffect_ApplySecondaryBurn(void) {
-    if ((sBattleActiveMons[sBattleDefenderSide]->unk_10 & 0x10) == 0) {
+    if ((sBattleActiveMons[sBattleDefenderSide]->subStatus4 & SUBSTATUS4_SUBSTITUTE) == 0) {
         if (sBattleActivePartyMons[sBattleDefenderSide]->statusCondition != 0) {
-            if ((sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & 0x20) != 0) {
+            if ((sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & STATUS_FREEZE) != 0) {
                 BattleSnapshot_SetPrevSideStatus(sBattleDefenderSide, 0xFFFF, 0);
                 BattleSnapshot_SetPrevTextMeta(sBattleDefenderSide, -1);
                 BattleSnapshot_AppendPrevText(119);
@@ -1908,9 +1908,9 @@ void BattleEffect_ApplySecondaryBurn(void) {
                 ((u8)sBattleCurrentMoveType == 0 || BattleMon_HasType(sBattleDefenderSide, (u8)sBattleCurrentMoveType) == 0) &&
                 Item_GetEffect(sBattleDefenderHeldItem) != 21 &&
                 sBattleSecondaryEffectBlocked == 0 &&
-                (sBattleTeams[sBattleDefenderSide]->unk_00B[0] & 0x4) == 0) {
+                (sBattleTeams[sBattleDefenderSide]->sideScreens & SIDE_SCREEN_SAFEGUARD) == 0) {
                 sBattleActiveMons[sBattleDefenderSide]->modifiedAttack >>= 1;
-                sBattleActivePartyMons[sBattleDefenderSide]->statusCondition |= 0x10;
+                sBattleActivePartyMons[sBattleDefenderSide]->statusCondition |= STATUS_BURN;
                 BattleSnapshot_SetPrevSideStatus(sBattleDefenderSide, 0xFFFF, 0x10);
                 BattleSnapshot_SetPrevTextMeta(sBattleDefenderSide, -1);
                 BattleSnapshot_AppendPrevText(188);
@@ -1929,7 +1929,7 @@ void BattleEffect_ApplySecondaryBurn(void) {
 void BattleEffect_ApplySecondaryFreeze(void) {
     u16 saved;
 
-    if ((sBattleActiveMons[sBattleDefenderSide]->unk_10 & 0x10) != 0) {
+    if ((sBattleActiveMons[sBattleDefenderSide]->subStatus4 & SUBSTATUS4_SUBSTITUTE) != 0) {
         return;
     }
     if (sBattleActivePartyMons[sBattleDefenderSide]->statusCondition != 0) {
@@ -1950,13 +1950,13 @@ void BattleEffect_ApplySecondaryFreeze(void) {
     if (sBattleSecondaryEffectBlocked != 0) {
         return;
     }
-    if (BattleParty_HasAliveMonWithStatus(sBattleDefenderSide, 0x20) != 0) {
+    if (BattleParty_HasAliveMonWithStatus(sBattleDefenderSide, STATUS_FREEZE) != 0) {
         return;
     }
-    if (sBattleTeams[sBattleDefenderSide]->unk_00B[0] & 4) {
+    if (sBattleTeams[sBattleDefenderSide]->sideScreens & SIDE_SCREEN_SAFEGUARD) {
         return;
     }
-    sBattleActivePartyMons[sBattleDefenderSide]->statusCondition |= 0x20;
+    sBattleActivePartyMons[sBattleDefenderSide]->statusCondition |= STATUS_FREEZE;
     BattleDialogue_ArmEvent(sBattleAttackerSide, 6);
     BattleDialogue_ArmEvent(sBattleDefenderSide, 5);
     if (sBattleSubstituteHitState == 2) {
@@ -1980,13 +1980,13 @@ void BattleEffect_ApplySecondaryFreeze(void) {
         }
     }
     if (BattleItem_TryCureMajorStatus(sBattleDefenderSide) == 0) {
-        sBattleActiveMons[sBattleDefenderSide]->unk_0D &= ~0x20;
-        sBattleActiveMons[sBattleDefenderSide]->unk_0F &= ~0x13;
+        sBattleActiveMons[sBattleDefenderSide]->subStatus1 &= ~SUBSTATUS1_ENDURE;
+        sBattleActiveMons[sBattleDefenderSide]->subStatus3 &= ~SUBSTATUS3_MULTI_TURN_LOCKED;
         sBattleActiveMons[sBattleDefenderSide]->unk_13[5] = 0;
         if (sBattleActiveMons[sBattleDefenderSide]->unk_03 == 19 || sBattleActiveMons[sBattleDefenderSide]->unk_03 == 91) {
-            sBattleActiveMons[sBattleDefenderSide]->unk_0F &= ~0x60;
+            sBattleActiveMons[sBattleDefenderSide]->subStatus3 &= ~SUBSTATUS3_SEMI_INVULNERABLE;
         }
-        sBattleActiveMons[sBattleDefenderSide]->unk_10 &= ~0x20;
+        sBattleActiveMons[sBattleDefenderSide]->subStatus4 &= ~SUBSTATUS4_RECHARGE;
         sBattleActiveMons[sBattleDefenderSide]->unk_26[2] = 1;
     }
     if (sBattleSubstituteHitState == 2 && (sBattleActiveMons[sBattleDefenderSide]->unk_03 == 19 || sBattleActiveMons[sBattleDefenderSide]->unk_03 == 91)) {
@@ -1999,13 +1999,13 @@ void BattleEffect_ApplySecondaryFreeze(void) {
 
 /* Inflicts secondary paralysis (0x40) on the defender, quartering its modifiedSpeed unless blocked by Substitute, status, immunity, item 24, or Safeguard. */
 void BattleEffect_ApplySecondaryParalyze(void) {
-    if ((sBattleActiveMons[sBattleDefenderSide]->unk_10 & 0x10) == 0 &&
+    if ((sBattleActiveMons[sBattleDefenderSide]->subStatus4 & SUBSTATUS4_SUBSTITUTE) == 0 &&
         sBattleActivePartyMons[sBattleDefenderSide]->statusCondition == 0 &&
         (sBattleTypeModifier & 0x7F) != 0 &&
         Item_GetEffect(sBattleDefenderHeldItem) != 24 &&
         sBattleSecondaryEffectBlocked == 0 &&
-        (sBattleTeams[sBattleDefenderSide]->unk_00B[0] & 0x4) == 0) {
-        sBattleActivePartyMons[sBattleDefenderSide]->statusCondition |= 0x40;
+        (sBattleTeams[sBattleDefenderSide]->sideScreens & SIDE_SCREEN_SAFEGUARD) == 0) {
+        sBattleActivePartyMons[sBattleDefenderSide]->statusCondition |= STATUS_PARALYSIS;
         BattleSnapshot_SetPrevSideStatus(sBattleDefenderSide, 0xFFFF, 0x40);
         BattleSnapshot_SetPrevTextMeta(sBattleDefenderSide, -1);
         BattleSnapshot_AppendPrevText(108);
@@ -2025,8 +2025,8 @@ void BattleEffect_ApplyBoomSelfKo(void) {
     BattleSnapshot_SetCurrentSideStatus(sBattleAttackerSide, -1, 0);
     sBattleActivePartyMons[sBattleAttackerSide]->statusCondition = 0;
     sBattleActivePartyMons[sBattleAttackerSide]->hp = 0;
-    sBattleActiveMons[sBattleAttackerSide]->unk_10 &= 0xFF7F;
-    sBattleActiveMons[sBattleAttackerSide]->unk_11 &= 0xFFBF;
+    sBattleActiveMons[sBattleAttackerSide]->subStatus4 &= (0xFFFF & ~SUBSTATUS4_LEECH_SEED);
+    sBattleActiveMons[sBattleAttackerSide]->subStatus5 &= (0xFFFF & ~SUBSTATUS5_DESTINY_BOND);
 }
 
 extern void func_84136CA8(void);
@@ -2128,7 +2128,7 @@ void BattleEffect_ApplyHaze(void) {
 extern void func_84136CA8(void);
 /* Decrements the Bide turn counter (unk_12): while > 0 queues storing-energy text (0x35) and stops; at 0 unleashes 2x effectCounter damage (capped at 0xFFFF) and seeks to opcode 0x1B. */
 void BattleEffect_UpdateOrUnleashBide(void) {
-    if (sBattleActiveMons[sBattleAttackerSide]->unk_0F & 1) {
+    if (sBattleActiveMons[sBattleAttackerSide]->subStatus3 & SUBSTATUS3_BIDE) {
         sBattleActiveMons[sBattleAttackerSide]->unk_12--;
         if (sBattleActiveMons[sBattleAttackerSide]->unk_12 > 0) {
             BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
@@ -2137,7 +2137,7 @@ void BattleEffect_UpdateOrUnleashBide(void) {
             func_84136CA8();
             BattleCommand_TerminateStream();
         } else {
-            sBattleActiveMons[sBattleAttackerSide]->unk_0F &= ~1;
+            sBattleActiveMons[sBattleAttackerSide]->subStatus3 &= ~SUBSTATUS3_BIDE;
             BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
             BattleSnapshot_AppendCurrentText(0x36);
             *(u8 *)&sBattleCurrentMovePower = 1;
@@ -2156,11 +2156,11 @@ void BattleEffect_UpdateOrUnleashBide(void) {
     }
 }
 
-/* Starts Bide by setting active flag unk_0F */
+/* Starts Bide by setting active flag subStatus3 */
 void BattleEffect_StartBide(void) {
     u8 *temp_v0;
 
-    sBattleActiveMons[sBattleAttackerSide]->unk_0F |= 1;
+    sBattleActiveMons[sBattleAttackerSide]->subStatus3 |= SUBSTATUS3_BIDE;
     sBattleActiveMons[sBattleAttackerSide]->effectCounter = 0;
     sBattleActiveMons[sBattleAttackerSide]->unk_12 = (BattleRng_NextByte() & 1) + 2;
     BattleCommand_TerminateStream();
@@ -2189,7 +2189,7 @@ s32 BattleEffect_IsInvalidForceSwitchSlot(u8 arg0, u8 arg1) {
         return 1;
     if (*(u16 *)(record + 0x3E) == 0)
         return 1;
-    if (ptr->unk_00B[7] != 0) {
+    if (ptr->unk_012 != 0) {
         if (ptr->activePartyIndex < ptr->partnerSplitIndex) {
             if (result < ptr->partnerSplitIndex)
                 return 1;
@@ -2216,9 +2216,9 @@ void BattleEffect_ForceSwitchOut(void) {
             BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
             func_8004C54C(0x1C, sBattleActivePartyMons[sBattleDefenderSide]->nickname);
             BattleSnapshot_AppendCurrentText(0x45);
-            if (sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & 7)
+            if (sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & STATUS_SLEEP_MASK)
                 BattleSnapshot_BuildCurrentHeader(sBattleDefenderSide, 0x2F);
-            else if (sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & 0x20)
+            else if (sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & STATUS_FREEZE)
                 BattleSnapshot_BuildCurrentHeader(sBattleDefenderSide, 0x2E);
             else
                 BattleSnapshot_BuildCurrentHeader(sBattleDefenderSide, 0x2D);
@@ -2234,10 +2234,10 @@ extern void func_84136CA8(void);
 void BattleEffect_AdvanceMultiHitLoop(void) {
     u8 choice;
     u8 timer;
-    if (sBattleActiveMons[sBattleAttackerSide]->unk_0F & 4) {
+    if (sBattleActiveMons[sBattleAttackerSide]->subStatus3 & SUBSTATUS3_IN_LOOP) {
         sBattleActiveMons[sBattleAttackerSide]->unk_12--;
         if (sBattleActiveMons[sBattleAttackerSide]->unk_12 != 0) goto update;
-        sBattleActiveMons[sBattleAttackerSide]->unk_0F &= ~4;
+        sBattleActiveMons[sBattleAttackerSide]->subStatus3 &= ~SUBSTATUS3_IN_LOOP;
         sBattleActiveMons[sBattleAttackerSide]->effectCounter = 0;
         if (sBattleCurrentMoveId == 0xFB) {
             BattleSnapshot_SetPrevAnimParams(0, 0);
@@ -2247,7 +2247,7 @@ void BattleEffect_AdvanceMultiHitLoop(void) {
         }
         return;
     }
-    sBattleActiveMons[sBattleAttackerSide]->unk_0F |= 4;
+    sBattleActiveMons[sBattleAttackerSide]->subStatus3 |= SUBSTATUS3_IN_LOOP;
     switch (sBattleCurrentMoveEffect) {
     case 0x2C:
     case 0x4D:
@@ -2262,7 +2262,7 @@ void BattleEffect_AdvanceMultiHitLoop(void) {
             choice = (u8)(choice + 1);
             sBattleActiveMons[sBattleAttackerSide]->effectCounter = choice;
         } else {
-            sBattleActiveMons[sBattleAttackerSide]->unk_0F &= ~4;
+            sBattleActiveMons[sBattleAttackerSide]->subStatus3 &= ~SUBSTATUS3_IN_LOOP;
             sBattleActiveMons[sBattleAttackerSide]->effectCounter = 1;
             BattleSnapshot_SetBookmarkedAnimParams(1, 0, 0);
             return;
@@ -2270,7 +2270,7 @@ void BattleEffect_AdvanceMultiHitLoop(void) {
         break;
     case 0x9A:
         if (sBattleTeams[sBattleAttackerSide]->pickedCount < 2) {
-            sBattleActiveMons[sBattleAttackerSide]->unk_0F &= ~4;
+            sBattleActiveMons[sBattleAttackerSide]->subStatus3 &= ~SUBSTATUS3_IN_LOOP;
             BattleSnapshot_SetPrevAnimParams(0, 0);
             BattleCommand_BeatUpFailText();
             BattleCommand_TerminateStream();
@@ -2291,14 +2291,14 @@ update:
     BattleCommand_SeekBackwardToOpcode(3);
 }
 
-/* Sets the defender's flinch flag (unk_0F */
+/* Sets the defender's flinch flag (subStatus3 */
 void BattleEffect_ApplyFlinch(void) {
-    if (!(sBattleActiveMons[sBattleDefenderSide]->unk_10 & 0x10) &&
-        !(sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & 0x27) &&
+    if (!(sBattleActiveMons[sBattleDefenderSide]->subStatus4 & SUBSTATUS4_SUBSTITUTE) &&
+        !(sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & (STATUS_SLEEP_MASK | STATUS_FREEZE)) &&
         (BattleTurn_IsActingFirst() != 0) &&
         (sBattleSecondaryEffectBlocked == 0)) {
-        sBattleActiveMons[sBattleDefenderSide]->unk_0F |= 8;
-        sBattleActiveMons[sBattleDefenderSide]->unk_10 &= 0xFFDF;
+        sBattleActiveMons[sBattleDefenderSide]->subStatus3 |= SUBSTATUS3_FLINCHED;
+        sBattleActiveMons[sBattleDefenderSide]->subStatus4 &= (0xFFFF & ~SUBSTATUS4_RECHARGE);
     }
 }
 
@@ -2344,35 +2344,35 @@ void BattleEffect_ApplyRecoilDamage(void) {
     }
 }
 
-/* Sets the attacker's Mist flag (unk_10 */
+/* Sets the attacker's Mist flag (subStatus4 */
 void BattleEffect_ApplyMist(void) {
     BattleMonRuntime *ptr = sBattleActiveMons[sBattleAttackerSide];
-    if (ptr->unk_10 & 2) {
+    if (ptr->subStatus4 & SUBSTATUS4_MIST) {
         BattleSnapshot_SetPrevTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendPrevText(0xB5);
     } else {
-        ptr->unk_10 |= 2;
+        ptr->subStatus4 |= SUBSTATUS4_MIST;
         BattleSnapshot_SetPrevTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendPrevText(0x2F);
     }
 }
 
 extern void func_84136CA8(void);
-/* Sets the attacker's Focus Energy flag (unk_10 */
+/* Sets the attacker's Focus Energy flag (subStatus4 */
 void BattleEffect_ApplyFocusEnergy(void) {
     BattleMonRuntime *ptr = sBattleActiveMons[sBattleAttackerSide];
-    if (ptr->unk_10 & 4) {
+    if (ptr->subStatus4 & SUBSTATUS4_FOCUS_ENERGY) {
         BattleSnapshot_QueueUserMoveFailed(sBattleAttackerSide);
         return;
     }
-    ptr->unk_10 |= 4;
+    ptr->subStatus4 |= SUBSTATUS4_FOCUS_ENERGY;
     BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
     BattleSnapshot_AppendCurrentText(0x58);
     BattleSnapshot_BuildUserActionFailHeader(sBattleAttackerSide);
     func_84136CA8();
 }
 
-/* Inflicts primary confusion (2..5 turns, unk_0F */
+/* Inflicts primary confusion (2..5 turns, subStatus3 */
 void BattleEffect_ApplyConfusion(void) {
     u8 type;
     if (Item_GetEffect(sBattleDefenderHeldItem) == 25) {
@@ -2381,12 +2381,12 @@ void BattleEffect_ApplyConfusion(void) {
         BattleSnapshot_BuildTargetMissHeader(sBattleDefenderSide, sBattleCurrentMoveId);
         BattleSnapshot_AdvanceWriteSlot();
     } else {
-        if ((sBattleActiveMons[sBattleDefenderSide]->unk_0F & 0x80) != 0) {
+        if ((sBattleActiveMons[sBattleDefenderSide]->subStatus3 & SUBSTATUS3_CONFUSED) != 0) {
             BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
             BattleSnapshot_AppendCurrentText(96);
             BattleSnapshot_BuildTargetMissHeader(sBattleDefenderSide, sBattleCurrentMoveId);
             BattleSnapshot_AdvanceWriteSlot();
-        } else if ((sBattleActiveMons[sBattleDefenderSide]->unk_10 & 0x10) != 0) {
+        } else if ((sBattleActiveMons[sBattleDefenderSide]->subStatus4 & SUBSTATUS4_SUBSTITUTE) != 0) {
             if (sBattleCurrentMoveEffect != 76 && sBattleCurrentMoveEffect != 92 && sBattleCurrentMoveEffect != 118) {
                 BattleSnapshot_QueueMoveNoEffect(sBattleAttackerSide, sBattleDefenderSide, 1);
             }
@@ -2396,7 +2396,7 @@ void BattleEffect_ApplyConfusion(void) {
             }
         } else {
             sBattleActiveMons[sBattleDefenderSide]->unk_13[0] = (BattleRng_NextByte() & 0x3) + 2;
-            sBattleActiveMons[sBattleDefenderSide]->unk_0F |= 0x80;
+            sBattleActiveMons[sBattleDefenderSide]->subStatus3 |= SUBSTATUS3_CONFUSED;
             BattleDialogue_ArmEvent(sBattleAttackerSide, 6);
             BattleDialogue_ArmEvent(sBattleDefenderSide, 5);
             BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
@@ -2415,7 +2415,7 @@ void BattleEffect_ApplyConfusion(void) {
             if (type == 15 || type == 16) {
                 sBattleActivePartyMons[sBattleDefenderSide]->heldItem = 0;
                 sBattleDefenderHeldItem = 0;
-                sBattleActiveMons[sBattleDefenderSide]->unk_0F &= ~0x80;
+                sBattleActiveMons[sBattleDefenderSide]->subStatus3 &= ~SUBSTATUS3_CONFUSED;
                 BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
                 BattleSnapshot_AppendCurrentText(95);
                 BattleSnapshot_BuildCurrentHeader(sBattleDefenderSide, 86);
@@ -2429,9 +2429,9 @@ void BattleEffect_ApplyConfusion(void) {
 /* Inflicts secondary confusion (2..5 turns) on the defender unless blocked by item 25, secondary block, Safeguard, Substitute, or existing confusion, and triggers Bitter/Miracle Berry cure. */
 void BattleEffect_ApplySecondaryConfusion(void) {
     u8 type;
-    if (Item_GetEffect(sBattleDefenderHeldItem) != 25 && sBattleSecondaryEffectBlocked == 0 && !(sBattleTeams[sBattleDefenderSide]->unk_00B[0] & 4) && !(sBattleActiveMons[sBattleDefenderSide]->unk_10 & 16) && !(sBattleActiveMons[sBattleDefenderSide]->unk_0F & 0x80)) {
+    if (Item_GetEffect(sBattleDefenderHeldItem) != 25 && sBattleSecondaryEffectBlocked == 0 && !(sBattleTeams[sBattleDefenderSide]->sideScreens & SIDE_SCREEN_SAFEGUARD) && !(sBattleActiveMons[sBattleDefenderSide]->subStatus4 & SUBSTATUS4_SUBSTITUTE) && !(sBattleActiveMons[sBattleDefenderSide]->subStatus3 & SUBSTATUS3_CONFUSED)) {
         sBattleActiveMons[sBattleDefenderSide]->unk_13[0] = (BattleRng_NextByte() & 3) + 2;
-        sBattleActiveMons[sBattleDefenderSide]->unk_0F |= 0x80;
+        sBattleActiveMons[sBattleDefenderSide]->subStatus3 |= SUBSTATUS3_CONFUSED;
         BattleDialogue_ArmEvent(sBattleAttackerSide, 6);
         BattleDialogue_ArmEvent(sBattleDefenderSide, 5);
         BattleSnapshot_SetPrevTextMeta(sBattleDefenderSide, -1);
@@ -2443,7 +2443,7 @@ void BattleEffect_ApplySecondaryConfusion(void) {
         if (type == 15 || type == 16) {
             sBattleActivePartyMons[sBattleDefenderSide]->heldItem = 0;
             sBattleDefenderHeldItem = 0;
-            sBattleActiveMons[sBattleDefenderSide]->unk_0F &= ~0x80;
+            sBattleActiveMons[sBattleDefenderSide]->subStatus3 &= ~SUBSTATUS3_CONFUSED;
             BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
             BattleSnapshot_AppendCurrentText(95);
             BattleSnapshot_BuildCurrentHeader(sBattleDefenderSide, 86);
@@ -2467,7 +2467,7 @@ void BattleEffect_ApplyRecoveryOrRest(void) {
     }
     BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
     if (sBattleCurrentMoveId == 0x9C) {
-        sBattleActiveMons[sBattleAttackerSide]->unk_11 &= 0xFFFE;
+        sBattleActiveMons[sBattleAttackerSide]->subStatus5 &= (0xFFFF & ~SUBSTATUS5_TOXIC);
         BattleCom_SetMonTrackedFlag(sBattleAttackerSide, sBattleTeams[sBattleAttackerSide]->activePartyIndex, 0x20);
         BattleCom_GetMonTrackedRecord(sBattleAttackerSide, sBattleTeams[sBattleAttackerSide]->activePartyIndex)->unk_0C[1] = 0;
         if (sBattleActivePartyMons[sBattleAttackerSide]->statusCondition != 0) {
@@ -2491,7 +2491,7 @@ void BattleEffect_ApplyRecoveryOrRest(void) {
 void _bcopy(void *, void *, s32);
 s32 Model_ComputeNicknameColorForSpecies(u8 *, BattleMon *, u8);              /* extern */
 
-/* Copies the defender's species, DVs, minimized state, moves (5 PP each, 1 PP for Sketch 0xA6), types, stats, stat stages, and nickname color onto the attacker, setting unk_11 */
+/* Copies the defender's species, DVs, minimized state, moves (5 PP each, 1 PP for Sketch 0xA6), types, stats, stat stages, and nickname color onto the attacker, setting subStatus5 */
 void BattleEffect_ApplyTransform(void) {
     u8 var_a1;
     BattleMonRuntime *temp_v0;
@@ -2501,14 +2501,14 @@ void BattleEffect_ApplyTransform(void) {
     sBattleActiveMons[sBattleAttackerSide]->unk_26[0] = 0;
     sBattleActiveMons[sBattleAttackerSide]->unk_26[1] = 0;
     temp_v0 = sBattleActiveMons[sBattleDefenderSide];
-    if ((temp_v0->unk_11 & 8) || (temp_v0->unk_0F & 0x60)) {
+    if ((temp_v0->subStatus5 & SUBSTATUS5_TRANSFORMED) || (temp_v0->subStatus3 & SUBSTATUS3_SEMI_INVULNERABLE)) {
         BattleSnapshot_SetBookmarkedHitResult(0U, 1U);
         BattleSnapshot_SetPrevTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendPrevText(0xB5U);
         return;
     }
     temp_v0_2 = sBattleActiveMons[sBattleAttackerSide];
-    temp_v0_2->unk_11 |= 8;
+    temp_v0_2->subStatus5 |= SUBSTATUS5_TRANSFORMED;
     sBattleActiveMons[sBattleAttackerSide]->unk_13[2] = 0;
     sBattleActiveMons[sBattleAttackerSide]->disabledMove = 0;
     sBattleActiveMons[sBattleAttackerSide]->species = sBattleActiveMons[sBattleDefenderSide]->species;
@@ -2543,26 +2543,26 @@ void BattleEffect_ApplyScreen(void) {
     u8 flags;
     if (sBattleCurrentMoveEffect == 0x23) {
         ptr = sBattleTeams[sBattleAttackerSide];
-        flags = ptr->unk_00B[0];
-        if (flags & 8) {
+        flags = ptr->sideScreens;
+        if (flags & SIDE_SCREEN_LIGHT_SCREEN) {
             BattleSnapshot_QueueUserMoveFailed(sBattleAttackerSide);
             return;
         }
-        ptr->unk_00B[0] = flags | 8;
-        sBattleTeams[sBattleAttackerSide]->unk_00B[2] = 5;
+        ptr->sideScreens = flags | SIDE_SCREEN_LIGHT_SCREEN;
+        sBattleTeams[sBattleAttackerSide]->lightScreenTurns = 5;
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(0x4B);
         BattleSnapshot_BuildUserActionFailHeader(sBattleAttackerSide);
         func_84136CA8();
     } else if (sBattleCurrentMoveEffect == 0x41) {
         ptr = sBattleTeams[sBattleAttackerSide];
-        flags = ptr->unk_00B[0];
-        if (flags & 0x10) {
+        flags = ptr->sideScreens;
+        if (flags & SIDE_SCREEN_REFLECT) {
             BattleSnapshot_QueueUserMoveFailed(sBattleAttackerSide);
             return;
         }
-        ptr->unk_00B[0] = flags | 0x10;
-        sBattleTeams[sBattleAttackerSide]->unk_00B[3] = 5;
+        ptr->sideScreens = flags | SIDE_SCREEN_REFLECT;
+        sBattleTeams[sBattleAttackerSide]->reflectTurns = 5;
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(0x4C);
         BattleSnapshot_BuildUserActionFailHeader(sBattleAttackerSide);
@@ -2570,14 +2570,14 @@ void BattleEffect_ApplyScreen(void) {
     }
 }
 
-/* Inflicts primary Poison (0x08) or Toxic bad poison (effect 33, unk_11 */
+/* Inflicts primary Poison (0x08) or Toxic bad poison (effect 33, subStatus5 */
 void BattleEffect_ApplyPoisonOrToxic(void) {
     if ((sBattleTypeModifier & 0x7F) == 0 || BattleMon_HasType(sBattleDefenderSide, 3) != 0) {
         BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
         BattleSnapshot_AppendCurrentText(102);
         BattleSnapshot_BuildTargetMissHeader(sBattleDefenderSide, sBattleCurrentMoveId);
         BattleSnapshot_AdvanceWriteSlot();
-    } else if ((sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & 0x8) != 0) {
+    } else if ((sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & STATUS_POISON) != 0) {
         BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
         BattleSnapshot_AppendCurrentText(150);
         BattleSnapshot_BuildTargetMissHeader(sBattleDefenderSide, sBattleCurrentMoveId);
@@ -2588,17 +2588,17 @@ void BattleEffect_ApplyPoisonOrToxic(void) {
         BattleSnapshot_BuildTargetMissHeader(sBattleDefenderSide, sBattleCurrentMoveId);
         BattleSnapshot_AdvanceWriteSlot();
     } else {
-        if (sBattleActivePartyMons[sBattleDefenderSide]->statusCondition != 0 || (sBattleActiveMons[sBattleDefenderSide]->unk_10 & 0x10) != 0) {
+        if (sBattleActivePartyMons[sBattleDefenderSide]->statusCondition != 0 || (sBattleActiveMons[sBattleDefenderSide]->subStatus4 & SUBSTATUS4_SUBSTITUTE) != 0) {
             BattleSnapshot_QueueMoveNoEffect(sBattleAttackerSide, sBattleDefenderSide, 0);
         } else if (sBattleMoveFailed != 0) {
             BattleSnapshot_QueueMoveMissed(sBattleAttackerSide, sBattleDefenderSide, 1);
         } else {
-            sBattleActivePartyMons[sBattleDefenderSide]->statusCondition = sBattleActivePartyMons[sBattleDefenderSide]->statusCondition | 0x8;
+            sBattleActivePartyMons[sBattleDefenderSide]->statusCondition = sBattleActivePartyMons[sBattleDefenderSide]->statusCondition | STATUS_POISON;
             BattleSnapshot_SetCurrentSideStatus(sBattleDefenderSide, -1, 0x8);
             BattleDialogue_ArmEvent(sBattleAttackerSide, 6);
             BattleDialogue_ArmEvent(sBattleDefenderSide, 5);
             if (sBattleCurrentMoveEffect == 33) {
-                sBattleActiveMons[sBattleDefenderSide]->unk_11 |= 0x1;
+                sBattleActiveMons[sBattleDefenderSide]->subStatus5 |= SUBSTATUS5_TOXIC;
                 sBattleActiveMons[sBattleDefenderSide]->unk_13[1] = 0;
                 BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
                 BattleSnapshot_AppendCurrentText(149);
@@ -2626,7 +2626,7 @@ void BattleEffect_ApplyParalyze(void) {
         BattleSnapshot_AppendCurrentText(102);
         BattleSnapshot_BuildTargetMissHeader(sBattleDefenderSide, sBattleCurrentMoveId);
         BattleSnapshot_AdvanceWriteSlot();
-    } else if ((sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & 0x40) != 0) {
+    } else if ((sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & STATUS_PARALYSIS) != 0) {
         BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
         BattleSnapshot_AppendCurrentText(110);
         BattleSnapshot_BuildTargetMissHeader(sBattleDefenderSide, sBattleCurrentMoveId);
@@ -2637,12 +2637,12 @@ void BattleEffect_ApplyParalyze(void) {
         BattleSnapshot_BuildTargetMissHeader(sBattleDefenderSide, sBattleCurrentMoveId);
         BattleSnapshot_AdvanceWriteSlot();
     } else {
-        if (sBattleActivePartyMons[sBattleDefenderSide]->statusCondition != 0 || (sBattleActiveMons[sBattleDefenderSide]->unk_10 & 0x10) != 0) {
+        if (sBattleActivePartyMons[sBattleDefenderSide]->statusCondition != 0 || (sBattleActiveMons[sBattleDefenderSide]->subStatus4 & SUBSTATUS4_SUBSTITUTE) != 0) {
             BattleSnapshot_QueueMoveNoEffect(sBattleAttackerSide, sBattleDefenderSide, 0);
         } else if (sBattleMoveFailed != 0) {
             BattleSnapshot_QueueMoveMissed(sBattleAttackerSide, sBattleDefenderSide, 1);
         } else {
-            sBattleActivePartyMons[sBattleDefenderSide]->statusCondition = sBattleActivePartyMons[sBattleDefenderSide]->statusCondition | 0x40;
+            sBattleActivePartyMons[sBattleDefenderSide]->statusCondition = sBattleActivePartyMons[sBattleDefenderSide]->statusCondition | STATUS_PARALYSIS;
             BattleStats_RecalculateSideStats(sBattleDefenderSide);
             BattleSnapshot_SetCurrentSideStatus(sBattleDefenderSide, -1, 0x40);
             BattleDialogue_ArmEvent(sBattleAttackerSide, 6);
@@ -2660,13 +2660,13 @@ void BattleEffect_ApplyParalyze(void) {
 }
 
 extern void func_84136CA8(void);
-/* Creates a Substitute doll (unk_10 */
+/* Creates a Substitute doll (subStatus4 */
 void BattleEffect_ApplySubstitute(void) {
     BattleMon *resource;
     u8 flags;
     u16 value;
-    flags = sBattleActiveMons[sBattleAttackerSide]->unk_10;
-    if (0x10 & flags) {
+    flags = sBattleActiveMons[sBattleAttackerSide]->subStatus4;
+    if (SUBSTATUS4_SUBSTITUTE & flags) {
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(0x7E);
         BattleSnapshot_BuildUserActionFailHeader(sBattleAttackerSide);
@@ -2681,7 +2681,7 @@ void BattleEffect_ApplySubstitute(void) {
         func_84136CA8();
         return;
     }
-    sBattleActiveMons[sBattleAttackerSide]->unk_10 = flags | 0x10;
+    sBattleActiveMons[sBattleAttackerSide]->subStatus4 = flags | SUBSTATUS4_SUBSTITUTE;
     value = (u8)BattleMon_CalcClampedHpFractionLoss(sBattleAttackerSide, 2);
     sBattleActiveMons[sBattleAttackerSide]->substituteHp = value;
     sBattleActiveMons[sBattleAttackerSide]->unk_1B = 0;
@@ -2694,14 +2694,14 @@ void BattleEffect_ApplySubstitute(void) {
     func_84136CA8();
 }
 
-/* Sets the attacker's must-recharge flag (unk_10 */
-extern u8 sBattleAttackerSide;  void BattleEffect_SetRechargeFlag(void) { sBattleActiveMons[sBattleAttackerSide]->unk_10 |= 0x20; }
+/* Sets the attacker's must-recharge flag (subStatus4 */
+extern u8 sBattleAttackerSide;  void BattleEffect_SetRechargeFlag(void) { sBattleActiveMons[sBattleAttackerSide]->subStatus4 |= SUBSTATUS4_RECHARGE; }
 
 /* Returns 1 if the defender's last used move can be copied by Mimic (move hit, target not Fly/Dig, last move nonzero and not Struggle 0xA5, and not already known). */
 s32 BattleEffect_CanMimicTargetMove(void) {
     u8 value; u8 i;
     if (sBattleMoveFailed != 0) return 0;
-    if ((sBattleActiveMons[sBattleDefenderSide]->unk_0F & 0x60) != 0) return 0;
+    if ((sBattleActiveMons[sBattleDefenderSide]->subStatus3 & SUBSTATUS3_SEMI_INVULNERABLE) != 0) return 0;
     value = sBattleActiveMons[sBattleDefenderSide]->unk_26[0];
     if (value == 0 || value == 0xA5) return 0;
     for (i = 0; i < 4; i++) if (sBattleActiveMons[sBattleAttackerSide]->moves[(unsigned long)i] == value) return 0;
@@ -2720,7 +2720,7 @@ void BattleEffect_ApplyMimic(void) {
         BattleSnapshot_AppendCurrentText(0x85U);
     } else {
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
-        if (sBattleActiveMons[sBattleDefenderSide]->unk_0D & 4) {
+        if (sBattleActiveMons[sBattleDefenderSide]->subStatus1 & SUBSTATUS1_PROTECT) {
             BattleSnapshot_AppendCurrentText(0xB6U);
         } else {
             BattleSnapshot_AppendCurrentText(0xB5U);
@@ -2765,7 +2765,7 @@ void BattleEffect_ApplyMetronome(void) {
 
 /* mkdraft:BattleEffect_ApplyLeechSeed begin */
 
-/* Plants Leech Seed (unk_10 */
+/* Plants Leech Seed (subStatus4 */
 void BattleEffect_ApplyLeechSeed(void) {
     s32 id;
 
@@ -2776,7 +2776,7 @@ void BattleEffect_ApplyLeechSeed(void) {
         func_84136CA8();
     } else {
         id = sBattleDefenderSide;
-        if ((sBattleActiveMons[id]->unk_10 & 0x10) || (sBattleActiveMons[id]->unk_10 & 0x80)) {
+        if ((sBattleActiveMons[id]->subStatus4 & SUBSTATUS4_SUBSTITUTE) || (sBattleActiveMons[id]->subStatus4 & SUBSTATUS4_LEECH_SEED)) {
             BattleSnapshot_SetCurrentTextMeta(id, -1);
             BattleSnapshot_AppendCurrentText(87);
             BattleSnapshot_BuildTargetMissHeader(sBattleDefenderSide, sBattleCurrentMoveId);
@@ -2784,7 +2784,7 @@ void BattleEffect_ApplyLeechSeed(void) {
         } else if (sBattleMoveFailed != 0) {
             BattleSnapshot_QueueMoveMissed(sBattleAttackerSide, id, 1);
         } else {
-            sBattleActiveMons[id]->unk_10 |= 0x80;
+            sBattleActiveMons[id]->subStatus4 |= SUBSTATUS4_LEECH_SEED;
             BattleDialogue_ArmEvent(sBattleAttackerSide, 6);
             BattleDialogue_ArmEvent(sBattleDefenderSide, 5);
             BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
@@ -2840,9 +2840,9 @@ void BattleEffect_ApplyDisable(void) {
 }
 
 extern void func_84136CA8(void);
-/* Executes the charge turn for Razor Wind (0xD), SolarBeam (0x4C), Skull Bash (0x82), Sky Attack (0x8F), Fly (0x13), and Dig (0x5B), setting unk_0F charge/invulnerability bits and failing if asleep. */
+/* Executes the charge turn for Razor Wind (0xD), SolarBeam (0x4C), Skull Bash (0x82), Sky Attack (0x8F), Fly (0x13), and Dig (0x5B), setting subStatus3 charge/invulnerability bits and failing if asleep. */
 void BattleEffect_ApplyTwoTurnCharge(void) {
-    if (sBattleActivePartyMons[sBattleAttackerSide]->statusCondition & 7) {
+    if (sBattleActivePartyMons[sBattleAttackerSide]->statusCondition & STATUS_SLEEP_MASK) {
         BattleSnapshot_QueueTargetMoveFailed(sBattleAttackerSide);
         BattleCommand_TerminateStream();
         return;
@@ -2881,13 +2881,13 @@ void BattleEffect_ApplyTwoTurnCharge(void) {
             BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0x1B);
             break;
     }
-    sBattleActiveMons[sBattleAttackerSide]->unk_0F |= 0x10;
+    sBattleActiveMons[sBattleAttackerSide]->subStatus3 |= SUBSTATUS3_CHARGED;
     switch (sBattleCurrentMoveId) {
         case 0x13:
-            sBattleActiveMons[sBattleAttackerSide]->unk_0F |= 0x40;
+            sBattleActiveMons[sBattleAttackerSide]->subStatus3 |= SUBSTATUS3_FLYING;
             break;
         case 0x5B:
-            sBattleActiveMons[sBattleAttackerSide]->unk_0F |= 0x20;
+            sBattleActiveMons[sBattleAttackerSide]->subStatus3 |= SUBSTATUS3_UNDERGROUND;
             break;
     }
     func_84136CA8();
@@ -2900,8 +2900,8 @@ void BattleEffect_ApplyTwoTurnCharge(void) {
 /* Clears charging/Fly/Dig flags on turn two of a two-turn move and skips past the charge command (cmd 0x31). */
 void BattleCommand_CheckChargeTurn(void) {
     BattleMonRuntime *rec = sBattleActiveMons[sBattleAttackerSide];
-    if (rec->unk_0F & 0x10) {
-        rec->unk_0F &= 0xFF8F;
+    if (rec->subStatus3 & SUBSTATUS3_CHARGED) {
+        rec->subStatus3 &= (0xFFFF & ~(SUBSTATUS3_CHARGED | SUBSTATUS3_SEMI_INVULNERABLE));
         BattleCommand_SeekForwardToOpcode(0x31);
     }
 }
@@ -2910,34 +2910,34 @@ void BattleCommand_CheckChargeTurn(void) {
 void BattleCommand_ApplyTrapTarget(void) {
     BattleMonRuntime *temp_v0;
     temp_v0 = sBattleActiveMons[sBattleDefenderSide];
-    if ((temp_v0->unk_1B <= 0) && !(temp_v0->unk_10 & 0x10)) {
+    if ((temp_v0->unk_1B <= 0) && !(temp_v0->subStatus4 & SUBSTATUS4_SUBSTITUTE)) {
         sBattleActiveMons[sBattleDefenderSide]->unk_1B =
             (BattleRng_NextByte() & 3) + 3;
         sBattleActiveMons[sBattleDefenderSide]->unk_1C = sBattleCurrentMoveId;
     }
 }
 
-/* Starts a 2-3 turn rampage lock (sets bit 0x02 in unk_0F, unk_12 = 1..2) when the user is awake. */
+/* Starts a 2-3 turn rampage lock (sets bit 0x02 in subStatus3, unk_12 = 1..2) when the user is awake. */
 void BattleCommand_StartRampage(void) {
     BattleMonRuntime *temp_v0;
 
-    if (!((sBattleActivePartyMons[sBattleAttackerSide]->statusCondition) & 7)) {
+    if (!((sBattleActivePartyMons[sBattleAttackerSide]->statusCondition) & STATUS_SLEEP_MASK)) {
         temp_v0 = sBattleActiveMons[sBattleAttackerSide];
-        (temp_v0->unk_0F) = (u8) ((temp_v0->unk_0F) | 2);
+        (temp_v0->subStatus3) = (u8) ((temp_v0->subStatus3) | SUBSTATUS3_RAMPAGE);
         sBattleActiveMons[sBattleAttackerSide]->unk_12 = (s8) ((BattleRng_NextByte() & 1) + 1);
     }
 }
 
 /* Decrements the active rampage counter, confuses the user upon expiry unless Safeguard is active, and skips rampage setup (cmd 0x34). */
 void BattleCommand_CheckRampage(void) {
-    if ((sBattleActiveMons[sBattleAttackerSide]->unk_0F & 2) == 0) {
+    if ((sBattleActiveMons[sBattleAttackerSide]->subStatus3 & SUBSTATUS3_RAMPAGE) == 0) {
         return;
     }
     sBattleActiveMons[sBattleAttackerSide]->unk_12--;
     if (sBattleActiveMons[sBattleAttackerSide]->unk_12 == 0) {
-        sBattleActiveMons[sBattleAttackerSide]->unk_0F &= 0xFFFD;
-        if ((sBattleTeams[sBattleAttackerSide]->unk_00B[0] & 4) == 0) {
-            sBattleActiveMons[sBattleAttackerSide]->unk_0F |= 0x80;
+        sBattleActiveMons[sBattleAttackerSide]->subStatus3 &= (0xFFFF & ~SUBSTATUS3_RAMPAGE);
+        if ((sBattleTeams[sBattleAttackerSide]->sideScreens & SIDE_SCREEN_SAFEGUARD) == 0) {
+            sBattleActiveMons[sBattleAttackerSide]->subStatus3 |= SUBSTATUS3_CONFUSED;
             sBattleActiveMons[sBattleAttackerSide]->unk_13[0] = (BattleRng_NextByte() & 1) + 2;
         }
     }
@@ -2991,7 +2991,7 @@ void BattleCommand_Counter(void) {
     sBattleMoveFailed = 1;
     if (field != 0 && field != 0x44) {
         if (Type_GetEffectiveness(0, sBattleActiveMons[sBattleDefenderSide]->type1, sBattleActiveMons[sBattleDefenderSide]->type2,
-                          (sBattleActiveMons[sBattleDefenderSide]->unk_0D & 8) != 0) == 0) {
+                          (sBattleActiveMons[sBattleDefenderSide]->subStatus1 & SUBSTATUS1_IDENTIFIED) != 0) == 0) {
             sBattleTypeModifier = 0;
             sBattleDisplayEffectiveness = 0;
             return;
@@ -3015,7 +3015,7 @@ void BattleEffect_ApplyEncore(void) {
     move = sBattleActiveMons[sBattleDefenderSide]->unk_26[1];
     raw_slot = BattleMon_FindMoveSlotOneBased(sBattleDefenderSide, move);
     slot = raw_slot;
-    if (move == 0 || move == 165 || move == 227 || move == 119 || raw_slot == 0 || (sBattleActiveMons[sBattleDefenderSide]->moves[raw_slot + 3] & 63) == 0 || (sBattleActiveMons[sBattleDefenderSide]->unk_11 & 16)) {
+    if (move == 0 || move == 165 || move == 227 || move == 119 || raw_slot == 0 || (sBattleActiveMons[sBattleDefenderSide]->moves[raw_slot + 3] & 63) == 0 || (sBattleActiveMons[sBattleDefenderSide]->subStatus5 & SUBSTATUS5_ENCORED)) {
         BattleSnapshot_QueueMoveNoEffect(sBattleAttackerSide, sBattleDefenderSide, 0);
         return;
     }
@@ -3023,7 +3023,7 @@ void BattleEffect_ApplyEncore(void) {
         BattleSnapshot_QueueMoveMissed(sBattleAttackerSide, sBattleDefenderSide, 1);
         return;
     }
-    sBattleActiveMons[sBattleDefenderSide]->unk_11 |= 16;
+    sBattleActiveMons[sBattleDefenderSide]->subStatus5 |= SUBSTATUS5_ENCORED;
     sBattleActiveMons[sBattleDefenderSide]->unk_13[3] = (BattleRng_NextByte() & 3) + 3;
     if (BattleTurn_IsActingFirst() != 0) {
         sBattleTeams[sBattleDefenderSide]->unk_001 = move;
@@ -3042,7 +3042,7 @@ void BattleEffect_ApplyPainSplit(void) {
     u16 average;
     s32 changes[2];
     s32 capped;
-    if (sBattleActiveMons[sBattleDefenderSide]->unk_10 & 16) {
+    if (sBattleActiveMons[sBattleDefenderSide]->subStatus4 & SUBSTATUS4_SUBSTITUTE) {
         BattleSnapshot_QueueMoveNoEffect(sBattleAttackerSide, sBattleDefenderSide, 0);
         return;
     }
@@ -3070,7 +3070,7 @@ void BattleEffect_ApplyPainSplit(void) {
 
 /* Fails Snore and aborts the command stream if the attacker is not currently asleep. */
 void BattleCommand_CheckSnoreSleep(void) {
-    if (!((sBattleActivePartyMons[sBattleAttackerSide]->statusCondition) & 7)) {
+    if (!((sBattleActivePartyMons[sBattleAttackerSide]->statusCondition) & STATUS_SLEEP_MASK)) {
         sBattleCurrentDamage = 0;
         sBattleMoveFailed = 1;
         BattleSnapshot_QueueMoveFailedOrProtected(sBattleAttackerSide);
@@ -3082,7 +3082,7 @@ void BattleCommand_CheckSnoreSleep(void) {
 s32 BattleEffect_IsConversion2TypeValid(u8 arg0, u8 arg1) {
     u8 value = arg1;
     if ((value < 10) || ((value >= 20) && (value < 28))) {
-        if (Type_GetEffectiveness(arg0, value, value, (sBattleActiveMons[sBattleDefenderSide]->unk_0D & 8) != 0) < 10) {
+        if (Type_GetEffectiveness(arg0, value, value, (sBattleActiveMons[sBattleDefenderSide]->subStatus1 & SUBSTATUS1_IDENTIFIED) != 0) < 10) {
             return 1;
         }
     }
@@ -3095,13 +3095,13 @@ void BattleCommand_Conversion2(void) {
     u8 result = Move_GetType(status);
     if (status == 0 || result == 0x13) {
         BattleSnapshot_SetPrevTextMeta(sBattleAttackerSide, -1);
-        if (sBattleActiveMons[sBattleDefenderSide]->unk_0D & 4) BattleSnapshot_AppendPrevText(0xB6);
+        if (sBattleActiveMons[sBattleDefenderSide]->subStatus1 & SUBSTATUS1_PROTECT) BattleSnapshot_AppendPrevText(0xB6);
         else BattleSnapshot_AppendPrevText(0xB5);
         return;
     }
     if (sBattleMoveFailed != 0) {
         BattleSnapshot_SetPrevTextMeta(sBattleAttackerSide, -1);
-        if (sBattleActiveMons[sBattleDefenderSide]->unk_0D & 4) BattleSnapshot_AppendPrevText(0x56);
+        if (sBattleActiveMons[sBattleDefenderSide]->subStatus1 & SUBSTATUS1_PROTECT) BattleSnapshot_AppendPrevText(0x56);
         else BattleSnapshot_AppendPrevText(0x55);
         return;
     }
@@ -3119,15 +3119,15 @@ void BattleCommand_Conversion2(void) {
 }
 
 extern void func_84136CA8(void);
-/* Sets the Lock-On/Mind Reader flag (bit 0x20 in unk_11) on the defender unless blocked by Substitute or a miss. */
+/* Sets the Lock-On/Mind Reader flag (bit 0x20 in subStatus5) on the defender unless blocked by Substitute or a miss. */
 void BattleCommand_LockOn(void) {
     BattleMonRuntime *ptr = sBattleActiveMons[sBattleDefenderSide];
-    if (ptr->unk_10 & 0x10) {
+    if (ptr->subStatus4 & SUBSTATUS4_SUBSTITUTE) {
         BattleSnapshot_QueueMoveNoEffect(sBattleAttackerSide, sBattleDefenderSide, 0);
     } else if (sBattleMoveFailed != 0) {
         BattleSnapshot_QueueMoveMissed(sBattleAttackerSide, sBattleDefenderSide, 1);
     } else {
-        ptr->unk_11 |= 0x20;
+        ptr->subStatus5 |= SUBSTATUS5_LOCK_ON;
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(0x6A);
         BattleSnapshot_BuildTargetHitHeader(sBattleDefenderSide, sBattleCurrentMoveId);
@@ -3152,7 +3152,7 @@ void BattleCommand_DefrostOpponent(void) {
     BattleMon *temp_v0;
 
     temp_v0 = sBattleActivePartyMons[sBattleDefenderSide];
-    if ((temp_v0->statusCondition) & 0x20) {
+    if ((temp_v0->statusCondition) & STATUS_FREEZE) {
         (temp_v0->statusCondition) = 0U;
     }
 }
@@ -3161,7 +3161,7 @@ void BattleCommand_DefrostOpponent(void) {
 s32 BattleMove_HasSleepTalkChoice(void) {
     s32 slot;
     if (sBattleMoveFailed != 0) return 0;
-    if ((sBattleActivePartyMons[sBattleAttackerSide]->statusCondition & 7) == 0) return 0;
+    if ((sBattleActivePartyMons[sBattleAttackerSide]->statusCondition & STATUS_SLEEP_MASK) == 0) return 0;
     for (slot = 0; slot < 4; slot = (u8)(slot + 1)) {
         sBattleCurrentMoveId = sBattleActiveMons[sBattleAttackerSide]->moves[slot];
         if (sBattleCurrentMoveId == 0) return 0;
@@ -3195,13 +3195,13 @@ void BattleCommand_SleepTalk(void) {
     }
 }
 
-/* Arms Destiny Bond (bit 0x40 in unk_11) if the user's side has at least two unfainted Pokemon, failing on the last Pokemon. */
+/* Arms Destiny Bond (bit 0x40 in subStatus5) if the user's side has at least two unfainted Pokemon, failing on the last Pokemon. */
 void BattleCommand_DestinyBond(void) {
     BattleMonRuntime *temp_v0;
 
     if (BattleParty_CountActiveSideAlive(sBattleAttackerSide) >= 2) {
         temp_v0 = sBattleActiveMons[sBattleAttackerSide];
-        (temp_v0->unk_11) = (u8) ((temp_v0->unk_11) | 0x40);
+        (temp_v0->subStatus5) = (u8) ((temp_v0->subStatus5) | SUBSTATUS5_DESTINY_BOND);
         BattleSnapshot_SetPrevTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendPrevText(0x82);
         return;
@@ -3239,7 +3239,7 @@ void BattleCommand_Spite(void) {
     }
     sBattleActiveMons[sBattleDefenderSide]->pp[slot] -= amount;
     func_8004C594(1, amount);
-    if (!(sBattleActiveMons[sBattleDefenderSide]->unk_11 & 8)) {
+    if (!(sBattleActiveMons[sBattleDefenderSide]->subStatus5 & SUBSTATUS5_TRANSFORMED)) {
         sBattleActivePartyMons[sBattleDefenderSide]->pp[slot] -= amount;
     }
     BattleSnapshot_AppendCurrentText(0x98);
@@ -3275,7 +3275,7 @@ void BattleEffect_ClearPartyStatus(void) {
     BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
     BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0);
     BattleSnapshot_AdvanceWriteSlot();
-    sBattleActiveMons[sBattleAttackerSide]->unk_0D &= ~1;
+    sBattleActiveMons[sBattleAttackerSide]->subStatus1 &= ~SUBSTATUS1_NIGHTMARE;
     pokemon = sBattleActivePartyMons[sBattleAttackerSide];
     previous_status = pokemon->statusCondition;
     pokemon->statusCondition = 0;
@@ -3306,11 +3306,11 @@ void BattleCommand_ApplyHeldFlinch(void) {
     u8 limit;
     if ((sBattleMoveFailed == 0) &&
         (Item_GetEffect(sBattleAttackerHeldItem) == 0x4B) &&
-        !(sBattleActiveMons[sBattleDefenderSide]->unk_10 & 0x10)) {
+        !(sBattleActiveMons[sBattleDefenderSide]->subStatus4 & SUBSTATUS4_SUBSTITUTE)) {
         limit = Item_GetEffectParam(sBattleAttackerHeldItem);
         if (BattleRng_NextByte() < limit) {
-            sBattleActiveMons[sBattleDefenderSide]->unk_10 &= 0xFFDF;
-            sBattleActiveMons[sBattleDefenderSide]->unk_0F |= 8;
+            sBattleActiveMons[sBattleDefenderSide]->subStatus4 &= (0xFFFF & ~SUBSTATUS4_RECHARGE);
+            sBattleActiveMons[sBattleDefenderSide]->subStatus3 |= SUBSTATUS3_FLINCHED;
         }
     }
 }
@@ -3345,12 +3345,12 @@ void BattleCommand_Thief(void) {
 }
 
 extern void func_84136CA8(void);
-/* Sets the escape-prevention trap flag (bit 0x80 in unk_11) unless the target is Flying/Underground or the trap is already active. */
+/* Sets the escape-prevention trap flag (bit 0x80 in subStatus5) unless the target is Flying/Underground or the trap is already active. */
 void BattleCommand_ApplyMeanLook(void) {
-    if ((sBattleActiveMons[sBattleDefenderSide]->unk_0F & 0x60) != 0 || (sBattleActiveMons[sBattleAttackerSide]->unk_11 & 0x80) != 0) {
+    if ((sBattleActiveMons[sBattleDefenderSide]->subStatus3 & SUBSTATUS3_SEMI_INVULNERABLE) != 0 || (sBattleActiveMons[sBattleAttackerSide]->subStatus5 & SUBSTATUS5_CANT_ESCAPE) != 0) {
         BattleSnapshot_QueueTargetMoveFailed(sBattleAttackerSide);
     } else {
-        sBattleActiveMons[sBattleAttackerSide]->unk_11 |= 0x80;
+        sBattleActiveMons[sBattleAttackerSide]->subStatus5 |= SUBSTATUS5_CANT_ESCAPE;
         BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
         BattleSnapshot_AppendCurrentText(0xAE);
         BattleSnapshot_BuildTargetHitHeader(sBattleDefenderSide, sBattleCurrentMoveId);
@@ -3358,13 +3358,13 @@ void BattleCommand_ApplyMeanLook(void) {
     }
 }
 
-/* Inflicts Nightmare (bit 0x01 in unk_0D) on a sleeping defender without Substitute, Flying, Underground, or existing Nightmare. */
+/* Inflicts Nightmare (bit 0x01 in subStatus1) on a sleeping defender without Substitute, Flying, Underground, or existing Nightmare. */
 void BattleCommand_Nightmare(void) {
     BattleMonRuntime *ptr = sBattleActiveMons[sBattleDefenderSide];
-    if ((ptr->unk_0F & 0x60) || (ptr->unk_10 & 0x10) || !(sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & 7) || (ptr->unk_0D & 1)) {
+    if ((ptr->subStatus3 & SUBSTATUS3_SEMI_INVULNERABLE) || (ptr->subStatus4 & SUBSTATUS4_SUBSTITUTE) || !(sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & STATUS_SLEEP_MASK) || (ptr->subStatus1 & SUBSTATUS1_NIGHTMARE)) {
         BattleSnapshot_QueueTargetMoveFailed(sBattleAttackerSide);
     } else {
-        ptr->unk_0D |= 1;
+        ptr->subStatus1 |= SUBSTATUS1_NIGHTMARE;
         BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
         BattleSnapshot_AppendCurrentText(30);
         BattleSnapshot_SetCurrentHitResult(5);
@@ -3379,19 +3379,19 @@ void BattleCommand_NoOp074(void) {
 
 extern void BattleCommand_RaiseUserAttack(void);
 extern void BattleCommand_RaiseUserDefense(void);
-/* Executes Curse: Ghost users sacrifice half max HP to curse the target (bit 0x02 in unk_0D); non-Ghost users lower Speed and raise Attack and Defense. */
+/* Executes Curse: Ghost users sacrifice half max HP to curse the target (bit 0x02 in subStatus1); non-Ghost users lower Speed and raise Attack and Defense. */
 void BattleCommand_Curse(void) {
     u16 amount;
     u32 damage;
     u8 changed;
     if (BattleMon_HasType(sBattleAttackerSide, 8) != 0) {
-        if ((sBattleActiveMons[sBattleDefenderSide]->unk_0F & 0x60) != 0 ||
-            (sBattleActiveMons[sBattleDefenderSide]->unk_10 & 0x10) != 0 ||
-            (sBattleActiveMons[sBattleDefenderSide]->unk_0D & 0x2) != 0) {
+        if ((sBattleActiveMons[sBattleDefenderSide]->subStatus3 & SUBSTATUS3_SEMI_INVULNERABLE) != 0 ||
+            (sBattleActiveMons[sBattleDefenderSide]->subStatus4 & SUBSTATUS4_SUBSTITUTE) != 0 ||
+            (sBattleActiveMons[sBattleDefenderSide]->subStatus1 & SUBSTATUS1_CURSE) != 0) {
             BattleSnapshot_QueueTargetMoveFailed(sBattleAttackerSide);
         } else {
             BattleCommand_EmitMoveUseAnim();
-            sBattleActiveMons[sBattleDefenderSide]->unk_0D |= 0x2;
+            sBattleActiveMons[sBattleDefenderSide]->subStatus1 |= SUBSTATUS1_CURSE;
             amount = BattleMon_CalcClampedHpFractionLoss(sBattleAttackerSide, 1);
             damage = BattleMon_DeductHp(sBattleAttackerSide, amount);
             BattleSnapshot_SetPrevSideChange(sBattleAttackerSide, -1, (s16)(-damage), 1);
@@ -3458,7 +3458,7 @@ s32 BattleEffect_RollProtectChance(void) {
     s32 count;
     u8 value;
     if (BattleTurn_IsActingFirst() != 0) {
-        if (!(sBattleActiveMons[sBattleAttackerSide]->unk_10 & 0x10)) {
+        if (!(sBattleActiveMons[sBattleAttackerSide]->subStatus4 & SUBSTATUS4_SUBSTITUTE)) {
             count = (0xFF >> sBattleActiveMons[sBattleAttackerSide]->unk_13[6]) & 0xFF;
             if (count > 0) {
                 do {
@@ -3477,13 +3477,13 @@ s32 BattleEffect_RollProtectChance(void) {
     return 0;
 }
 
-/* Rolls consecutive protection odds and sets the Protect/Detect flag (bit 0x04 in unk_0D) on the user for the turn. */
+/* Rolls consecutive protection odds and sets the Protect/Detect flag (bit 0x04 in subStatus1) on the user for the turn. */
 void BattleCommand_Protect(void) {
     BattleMonRuntime *temp_v0;
 
     if (BattleEffect_RollProtectChance() != 0) {
         temp_v0 = sBattleActiveMons[sBattleAttackerSide];
-        (temp_v0->unk_0D) = (u8) ((temp_v0->unk_0D) | 4);
+        (temp_v0->subStatus1) = (u8) ((temp_v0->subStatus1) | SUBSTATUS1_PROTECT);
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(0x74U);
         BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0U);
@@ -3493,14 +3493,14 @@ void BattleCommand_Protect(void) {
 }
 
 extern void func_84136CA8(void);
-/* Lays Spikes (bit 0x01 in unk_00B[0]) on the defender's side, failing if Spikes are already set. */
+/* Lays Spikes (bit 0x01 in sideScreens) on the defender's side, failing if Spikes are already set. */
 void BattleCommand_Spikes(void) {
     BattleTeam *ptr = sBattleTeams[sBattleDefenderSide];
-    if (ptr->unk_00B[0] & 1) {
+    if (ptr->sideScreens & SIDE_SCREEN_SPIKES) {
         BattleSnapshot_QueueMoveFailedOrProtected(sBattleAttackerSide);
         return;
     }
-    ptr->unk_00B[0] |= 1;
+    ptr->sideScreens |= SIDE_SCREEN_SPIKES;
     BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
     BattleSnapshot_AppendCurrentText(0x70);
     BattleSnapshot_SetCurrentHitResult(5);
@@ -3509,17 +3509,17 @@ void BattleCommand_Spikes(void) {
 }
 
 extern void func_84136CA8(void);
-/* Identifies the defender (bit 0x08 in unk_0D) so Ghost immunities and evasion boosts are bypassed, unless Flying/Underground or already identified. */
+/* Identifies the defender (bit 0x08 in subStatus1) so Ghost immunities and evasion boosts are bypassed, unless Flying/Underground or already identified. */
 void BattleCommand_Foresight(void) {
     BattleMonRuntime *ptr;
 
     ptr = sBattleActiveMons[sBattleDefenderSide];
-    if ((ptr->unk_0F & 0x60) || (ptr->unk_0D & 8)) {
+    if ((ptr->subStatus3 & SUBSTATUS3_SEMI_INVULNERABLE) || (ptr->subStatus1 & SUBSTATUS1_IDENTIFIED)) {
         BattleSnapshot_QueueMoveFailedOrProtected(sBattleAttackerSide);
     } else if (sBattleMoveFailed != 0) {
         BattleSnapshot_QueueMoveMissed(sBattleAttackerSide, sBattleDefenderSide, 1);
     } else {
-        ptr->unk_0D |= 8;
+        ptr->subStatus1 |= SUBSTATUS1_IDENTIFIED;
         BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0);
         BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
         func_84136CA8();
@@ -3531,18 +3531,18 @@ void BattleCommand_Foresight(void) {
     }
 }
 
-/* Starts the 3-turn Perish Song countdown (bit 0x10 in unk_0D, unk_13[4] = 4) on unaffected active Pokemon, failing if both have it or user has under 2 alive Pokemon. */
+/* Starts the 3-turn Perish Song countdown (bit 0x10 in subStatus1, unk_13[4] = 4) on unaffected active Pokemon, failing if both have it or user has under 2 alive Pokemon. */
 void BattleCommand_PerishSong(void) {
-    if (((sBattleActiveMons[sBattleAttackerSide]->unk_0D & 0x10) && (sBattleActiveMons[sBattleDefenderSide]->unk_0D & 0x10)) || BattleParty_CountActiveSideAlive(sBattleAttackerSide) < 2) {
+    if (((sBattleActiveMons[sBattleAttackerSide]->subStatus1 & SUBSTATUS1_PERISH_SONG) && (sBattleActiveMons[sBattleDefenderSide]->subStatus1 & SUBSTATUS1_PERISH_SONG)) || BattleParty_CountActiveSideAlive(sBattleAttackerSide) < 2) {
         BattleSnapshot_QueueUserMoveFailed(sBattleAttackerSide);
         return;
     }
-    if ((sBattleActiveMons[sBattleAttackerSide]->unk_0D & 0x10) == 0) {
-        sBattleActiveMons[sBattleAttackerSide]->unk_0D |= 0x10;
+    if ((sBattleActiveMons[sBattleAttackerSide]->subStatus1 & SUBSTATUS1_PERISH_SONG) == 0) {
+        sBattleActiveMons[sBattleAttackerSide]->subStatus1 |= SUBSTATUS1_PERISH_SONG;
         sBattleActiveMons[sBattleAttackerSide]->unk_13[4] = 4;
     }
-    if ((sBattleActiveMons[sBattleDefenderSide]->unk_0D & 0x10) == 0) {
-        sBattleActiveMons[sBattleDefenderSide]->unk_0D |= 0x10;
+    if ((sBattleActiveMons[sBattleDefenderSide]->subStatus1 & SUBSTATUS1_PERISH_SONG) == 0) {
+        sBattleActiveMons[sBattleDefenderSide]->subStatus1 |= SUBSTATUS1_PERISH_SONG;
         sBattleActiveMons[sBattleDefenderSide]->unk_13[4] = 4;
     }
     BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
@@ -3571,13 +3571,13 @@ void BattleCommand_StartSandstorm(void) {
     }
 }
 
-/* Rolls consecutive protection odds and sets the Endure flag (bit 0x20 in unk_0D) on the user for the turn. */
+/* Rolls consecutive protection odds and sets the Endure flag (bit 0x20 in subStatus1) on the user for the turn. */
 void BattleCommand_Endure(void) {
     BattleMonRuntime *temp_v0;
 
     if (BattleEffect_RollProtectChance() != 0) {
         temp_v0 = sBattleActiveMons[sBattleAttackerSide];
-        (temp_v0->unk_0D) = (u8) ((temp_v0->unk_0D) | 0x20);
+        (temp_v0->subStatus1) = (u8) ((temp_v0->subStatus1) | SUBSTATUS1_ENDURE);
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(0x61U);
         BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
@@ -3591,7 +3591,7 @@ void BattleCommand_CheckRollout(void) {
     BattleMonRuntime *temp_v0;
 
     temp_v0 = sBattleActiveMons[sBattleAttackerSide];
-    if ((temp_v0->unk_0D) & 0x40) {
+    if ((temp_v0->subStatus1) & SUBSTATUS1_ROLLOUT) {
         BattleCommand_SeekForwardToOpcode(2);
         return;
     }
@@ -3602,22 +3602,22 @@ void BattleCommand_CheckRollout(void) {
 void BattleCommand_RolloutPower(void) {
     BattleMonRuntime *ptr;
     s32 bit;
-    if (!(sBattleActivePartyMons[sBattleAttackerSide]->statusCondition & 7)) {
+    if (!(sBattleActivePartyMons[sBattleAttackerSide]->statusCondition & STATUS_SLEEP_MASK)) {
         if (sBattleMoveFailed) {
             ptr = sBattleActiveMons[sBattleAttackerSide];
-            ptr->unk_0D &= 0xFFBF;
+            ptr->subStatus1 &= (0xFFFF & ~SUBSTATUS1_ROLLOUT);
             return;
         }
         ptr = sBattleActiveMons[sBattleAttackerSide];
         ptr->unk_12++;
         ptr = sBattleActiveMons[sBattleAttackerSide];
         if (ptr->unk_12 >= 5) {
-            ptr->unk_0D &= 0xFFBF;
+            ptr->subStatus1 &= (0xFFFF & ~SUBSTATUS1_ROLLOUT);
         } else {
-            ptr->unk_0D |= 0x40;
+            ptr->subStatus1 |= SUBSTATUS1_ROLLOUT;
         }
         ptr = sBattleActiveMons[sBattleAttackerSide];
-        if (ptr->unk_0E & 1) {
+        if (ptr->subStatus2 & SUBSTATUS2_CURLED) {
             bit = 1;
         } else {
             bit = 0;
@@ -3654,10 +3654,10 @@ s32 BattleEffect_CanApplyAttract(void) {
     if (sBattleMoveFailed != 0) {
         return 0;
     }
-    if ((sBattleActiveMons[sBattleDefenderSide]->unk_0F & 0x60) != 0) {
+    if ((sBattleActiveMons[sBattleDefenderSide]->subStatus3 & SUBSTATUS3_SEMI_INVULNERABLE) != 0) {
         return 0;
     }
-    if (sBattleActiveMons[sBattleDefenderSide]->unk_0D & 0x80) {
+    if (sBattleActiveMons[sBattleDefenderSide]->subStatus1 & SUBSTATUS1_IN_LOVE) {
         return 0;
     }
     first_value = func_80064474(sBattleActivePartyMons[sBattleAttackerSide]->species, sBattleActivePartyMons[sBattleAttackerSide]->dvs);
@@ -3668,10 +3668,10 @@ s32 BattleEffect_CanApplyAttract(void) {
     return 1;
 }
 
-/* Infatuates the defender (bit 0x80 in unk_0D) when gender and targeting checks pass, queuing text 122 and trainer dialogue. */
+/* Infatuates the defender (bit 0x80 in subStatus1) when gender and targeting checks pass, queuing text 122 and trainer dialogue. */
 void BattleCommand_Attract(void) {
     if (BattleEffect_CanApplyAttract() != 0) {
-        sBattleActiveMons[sBattleDefenderSide]->unk_0D |= 0x80;
+        sBattleActiveMons[sBattleDefenderSide]->subStatus1 |= SUBSTATUS1_IN_LOVE;
         BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
         BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0);
         BattleSnapshot_AdvanceWriteSlot();
@@ -3703,7 +3703,7 @@ void BattleEffect_ApplyPresent(void) {
     int effectiveness;
     table = (u8 (*)[2])sPresentOutcomeTable;
     if (sBattleMoveFailed != 0) return;
-    effectiveness = Type_GetEffectiveness((u8)sBattleCurrentMoveType, sBattleActiveMons[sBattleDefenderSide]->type1, sBattleActiveMons[sBattleDefenderSide]->type2, (sBattleActiveMons[sBattleDefenderSide]->unk_0D & 8) != 0);
+    effectiveness = Type_GetEffectiveness((u8)sBattleCurrentMoveType, sBattleActiveMons[sBattleDefenderSide]->type1, sBattleActiveMons[sBattleDefenderSide]->type2, (sBattleActiveMons[sBattleDefenderSide]->subStatus1 & SUBSTATUS1_IDENTIFIED) != 0);
     if (effectiveness != 0) {
         random = BattleRng_NextByte();
         bucket = 0;
@@ -3764,14 +3764,14 @@ void BattleCommand_FrustrationPower(void) {
 }
 
 extern void func_84136CA8(void);
-/* Activates Safeguard on the user's side for 5 turns (sets bit 0x04 in unk_00B[0], unk_00B[1] = 5), failing if already active. */
+/* Activates Safeguard on the user's side for 5 turns (sets bit 0x04 in sideScreens, safeguardTurns = 5), failing if already active. */
 void BattleCommand_Safeguard(void) {
-    if ((sBattleTeams[sBattleAttackerSide]->unk_00B[0] & 4) != 0) {
+    if ((sBattleTeams[sBattleAttackerSide]->sideScreens & SIDE_SCREEN_SAFEGUARD) != 0) {
         BattleSnapshot_QueueUserMoveFailed(sBattleAttackerSide);
         return;
     }
-    sBattleTeams[sBattleAttackerSide]->unk_00B[0] = sBattleTeams[sBattleAttackerSide]->unk_00B[0] | 4;
-    sBattleTeams[sBattleAttackerSide]->unk_00B[1] = 5;
+    sBattleTeams[sBattleAttackerSide]->sideScreens = sBattleTeams[sBattleAttackerSide]->sideScreens | SIDE_SCREEN_SAFEGUARD;
+    sBattleTeams[sBattleAttackerSide]->safeguardTurns = 5;
     BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
     BattleSnapshot_AppendCurrentText(0xA3);
     BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
@@ -3780,9 +3780,9 @@ void BattleCommand_Safeguard(void) {
 }
 
 extern void func_84136CA8(void);
-/* Blocks incoming status moves if the defender's side has Safeguard active (unk_00B[0] & 4), queuing text 0x73 and aborting the stream. */
+/* Blocks incoming status moves if the defender's side has Safeguard active (sideScreens & 4), queuing text 0x73 and aborting the stream. */
 void BattleCommand_CheckSafeguard(void) {
-    if (sBattleTeams[sBattleDefenderSide]->unk_00B[0] & 4) {
+    if (sBattleTeams[sBattleDefenderSide]->sideScreens & SIDE_SCREEN_SAFEGUARD) {
         sBattleMoveFailed = 1;
         BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
         BattleSnapshot_AppendCurrentText(0x73);
@@ -3827,15 +3827,15 @@ void BattleCommand_BatonPass(void) {
         BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0);
         func_84136CA8();
         Battle_ApplySwitchInState(sBattleAttackerSide);
-        if ((sBattleActivePartyMons[sBattleAttackerSide]->statusCondition & 7) == 0) {
+        if ((sBattleActivePartyMons[sBattleAttackerSide]->statusCondition & STATUS_SLEEP_MASK) == 0) {
             record = sBattleActiveMons[sBattleAttackerSide];
-            record->unk_0D &= 0xFFFE;
+            record->subStatus1 &= (0xFFFF & ~SUBSTATUS1_NIGHTMARE);
         }
         sBattleActiveMons[sBattleAttackerSide]->unk_13[2] = 0;
         sBattleActiveMons[sBattleAttackerSide]->disabledMove = 0;
         BattleMon_ClearBothInfatuation();
         record = sBattleActiveMons[sBattleAttackerSide];
-        record->unk_11 &= 0xFFE7;
+        record->subStatus5 &= (0xFFFF & ~(SUBSTATUS5_TRANSFORMED | SUBSTATUS5_ENCORED));
         sBattleActiveMons[sBattleAttackerSide]->unk_26[1] = 0;
         sBattleActiveMons[sBattleAttackerSide]->unk_1B = 0;
         sBattleActiveMons[sBattleDefenderSide]->unk_1B = 0;
@@ -3844,10 +3844,10 @@ void BattleCommand_BatonPass(void) {
     }
 }
 
-/* Doubles damage (clamped to 0xFFFF) when targeting a switching-out opponent (unk_00B[5] != 0) and clears the switch flag. */
+/* Doubles damage (clamped to 0xFFFF) when targeting a switching-out opponent (unk_010 != 0) and clears the switch flag. */
 void BattleCommand_PursuitDouble(void) {
     BattleTeam *rec = sBattleTeams[sBattleDefenderSide];
-    u8 *flag = &rec->unk_00B[5];
+    u8 *flag = &rec->unk_010;
     if (*flag != 0) {
         sBattleCurrentDamage = sBattleCurrentDamage << 1;
         if (sBattleCurrentDamage >= 0x10000) {
@@ -3857,15 +3857,15 @@ void BattleCommand_PursuitDouble(void) {
     *flag = 0;
 }
 
-/* Clears Leech Seed (unk_10 & 0x80), Spikes (unk_00B[0] & 1), and binding traps (unk_1B) from the user's side for Rapid Spin. */
+/* Clears Leech Seed (subStatus4 & 0x80), Spikes (sideScreens & 1), and binding traps (unk_1B) from the user's side for Rapid Spin. */
 void BattleCommand_ClearHazards(void) {
-    if (sBattleActiveMons[sBattleAttackerSide]->unk_10 & 0x80) {
-        sBattleActiveMons[sBattleAttackerSide]->unk_10 &= 0xFF7F;
+    if (sBattleActiveMons[sBattleAttackerSide]->subStatus4 & SUBSTATUS4_LEECH_SEED) {
+        sBattleActiveMons[sBattleAttackerSide]->subStatus4 &= (0xFFFF & ~SUBSTATUS4_LEECH_SEED);
         BattleSnapshot_SetBookmarkedTextMeta(0, sBattleAttackerSide, -1);
         BattleSnapshot_AppendBookmarkedText(0, 0xAC);
     }
-    if (sBattleTeams[sBattleAttackerSide]->unk_00B[0] & 1) {
-        sBattleTeams[sBattleAttackerSide]->unk_00B[0] &= 0xFFFE;
+    if (sBattleTeams[sBattleAttackerSide]->sideScreens & SIDE_SCREEN_SPIKES) {
+        sBattleTeams[sBattleAttackerSide]->sideScreens &= (0xFFFF & ~SIDE_SCREEN_SPIKES);
         BattleSnapshot_SetBookmarkedTextMeta(0, sBattleAttackerSide, -1);
         BattleSnapshot_AppendBookmarkedText(0, 0xAD);
     }
@@ -4162,7 +4162,7 @@ void BattleCommand_RollEffectChance(void) {
     u8 value;
 
     sBattleSecondaryEffectBlocked = 0;
-    if ((sBattleActiveMons[sBattleDefenderSide]->unk_10 & 0x10) ||
+    if ((sBattleActiveMons[sBattleDefenderSide]->subStatus4 & SUBSTATUS4_SUBSTITUTE) ||
         (value = Move_GetEffectChance(sBattleCurrentMoveId), BattleRng_NextByte() >= value)) {
         sBattleSecondaryEffectBlocked = 1;
     }
@@ -4179,17 +4179,17 @@ void BattleCommand_SwapAttackerDefender(void) {
     func_8004C54C(0x1C, sBattleActivePartyMons[sBattleDefenderSide]->nickname);
 }
 
-/* Flinches the defender (bit 0x08 in unk_0F) if moving first against a non-Substituted, awake, unfrozen target; otherwise sets sBattleMoveFailed = 1. */
+/* Flinches the defender (bit 0x08 in subStatus3) if moving first against a non-Substituted, awake, unfrozen target; otherwise sets sBattleMoveFailed = 1. */
 void BattleCommand_ApplyGuaranteedFlinch(void) {
     if (sBattleMoveFailed == 0) {
-        if ((sBattleActiveMons[sBattleDefenderSide]->unk_10 & 0x10) ||
-            (sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & 0x27) ||
+        if ((sBattleActiveMons[sBattleDefenderSide]->subStatus4 & SUBSTATUS4_SUBSTITUTE) ||
+            (sBattleActivePartyMons[sBattleDefenderSide]->statusCondition & (STATUS_SLEEP_MASK | STATUS_FREEZE)) ||
             (BattleTurn_IsActingFirst() == 0)) {
             sBattleMoveFailed = 1;
             return;
         }
-        sBattleActiveMons[sBattleDefenderSide]->unk_0F |= 8;
-        sBattleActiveMons[sBattleDefenderSide]->unk_10 &= 0xFFDF;
+        sBattleActiveMons[sBattleDefenderSide]->subStatus3 |= SUBSTATUS3_FLINCHED;
+        sBattleActiveMons[sBattleDefenderSide]->subStatus4 &= (0xFFFF & ~SUBSTATUS4_RECHARGE);
     }
 }
 
@@ -4240,12 +4240,12 @@ void BattleCommand_PsychUp(void) {
 }
 /* mkdraft:BattleCommand_PsychUp end */
 
-/* Sets the Rage active flag (bit 0x40 in unk_10) on the attacker so taking damage builds Rage power. */
-extern u8 sBattleAttackerSide;  void BattleCommand_SetRageFlag(void) { sBattleActiveMons[sBattleAttackerSide]->unk_10 |= 0x40; }
+/* Sets the Rage active flag (bit 0x40 in subStatus4) on the attacker so taking damage builds Rage power. */
+extern u8 sBattleAttackerSide;  void BattleCommand_SetRageFlag(void) { sBattleActiveMons[sBattleAttackerSide]->subStatus4 |= SUBSTATUS4_RAGE; }
 
-/* Doubles current damage (clamped to 0xFFFF) if the defender is semi-invulnerable from Fly (unk_0F & 0x40). */
+/* Doubles current damage (clamped to 0xFFFF) if the defender is semi-invulnerable from Fly (subStatus3 & 0x40). */
 void BattleCommand_DoubleFlyingDamage(void) {
-    if (sBattleActiveMons[sBattleDefenderSide]->unk_0F & 0x40) {
+    if (sBattleActiveMons[sBattleDefenderSide]->subStatus3 & SUBSTATUS3_FLYING) {
         sBattleCurrentDamage = sBattleCurrentDamage << 1;
         if (sBattleCurrentDamage >= 0x10000) {
             sBattleCurrentDamage = 0xFFFF;
@@ -4253,9 +4253,9 @@ void BattleCommand_DoubleFlyingDamage(void) {
     }
 }
 
-/* Doubles current damage (clamped to 0xFFFF) if the defender is semi-invulnerable from Dig (unk_0F & 0x20). */
+/* Doubles current damage (clamped to 0xFFFF) if the defender is semi-invulnerable from Dig (subStatus3 & 0x20). */
 void BattleCommand_DoubleUndergroundDamage(void) {
-    if (sBattleActiveMons[sBattleDefenderSide]->unk_0F & 0x20) {
+    if (sBattleActiveMons[sBattleDefenderSide]->subStatus3 & SUBSTATUS3_UNDERGROUND) {
         sBattleCurrentDamage = sBattleCurrentDamage << 1;
         if (sBattleCurrentDamage >= 0x10000) {
             sBattleCurrentDamage = 0xFFFF;
@@ -4274,7 +4274,7 @@ void BattleCommand_MirrorCoat(void) {
     if (field == 0 || field == 0xF3) {
         return;
     }
-    if (Type_GetEffectiveness(0x18, rec->type1, rec->type2, (rec->unk_0D & 8) != 0) == 0) {
+    if (Type_GetEffectiveness(0x18, rec->type1, rec->type2, (rec->subStatus1 & SUBSTATUS1_IDENTIFIED) != 0) == 0) {
         sBattleTypeModifier = 0;
         sBattleDisplayEffectiveness = 0;
         return;
@@ -4369,7 +4369,7 @@ void BattleCommand_Teleport(void) {
 void BattleCommand_BeatUp(void) {
     u8 slot;
     sBattleCurrentDamage = 0;
-    if ((sBattleActiveMons[sBattleAttackerSide]->unk_0F & 0x4) == 0) {
+    if ((sBattleActiveMons[sBattleAttackerSide]->subStatus3 & SUBSTATUS3_IN_LOOP) == 0) {
         sBattleActiveMons[sBattleAttackerSide]->unk_12 = 0;
         sBattleBeatUpDidHit = 0;
     }
@@ -4386,7 +4386,7 @@ void BattleCommand_BeatUp(void) {
     func_8004C54C(26, (s32)sBattleTeams[sBattleAttackerSide]->party[(u32)slot].nickname);
     BattleSnapshot_AppendCurrentText(52);
     BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0);
-    if (sBattleActiveMons[sBattleAttackerSide]->unk_0F & 0x4) {
+    if (sBattleActiveMons[sBattleAttackerSide]->subStatus3 & SUBSTATUS3_IN_LOOP) {
         BattleSnapshot_SetCurrentAnimParams((u8)(sBattleActiveMons[sBattleAttackerSide]->effectCounter - slot), (u8)(sBattleActiveMons[sBattleAttackerSide]->effectCounter - 1));
     } else {
         BattleSnapshot_SetCurrentAnimParams(0, 1);
@@ -4412,7 +4412,7 @@ void BattleCommand_CheckFixedDmgImmunity(void) {
     if (Type_GetEffectiveness(sBattleCurrentMoveType,
                       temp_v0->type1,
                       temp_v0->type2,
-                      ((temp_v0->unk_0D & 8) != 0)) == 0) {
+                      ((temp_v0->subStatus1 & SUBSTATUS1_IDENTIFIED) != 0)) == 0) {
         sBattleCurrentDamage = 0;
         sBattleTypeModifier = 0;
         sBattleDisplayEffectiveness = 0;
@@ -4488,9 +4488,9 @@ void BattleCommand_ApplyTriAttackStatus(void) {
     }
 }
 
-/* Copies type effectiveness to sBattleDisplayEffectiveness via BattleDamage_CacheEffectiveness on the initial hit of a multi-hit move before the loop flag (unk_0F & 4) is set. */
+/* Copies type effectiveness to sBattleDisplayEffectiveness via BattleDamage_CacheEffectiveness on the initial hit of a multi-hit move before the loop flag (subStatus3 & 4) is set. */
 void BattleCommand_SyncFirstHitEff(void) {
-    if (!((sBattleActiveMons[sBattleAttackerSide]->unk_0F) & 4)) {
+    if (!((sBattleActiveMons[sBattleAttackerSide]->subStatus3) & SUBSTATUS3_IN_LOOP)) {
         BattleDamage_CacheEffectiveness();
     }
 }
@@ -4498,15 +4498,15 @@ void BattleCommand_SyncFirstHitEff(void) {
 /* Resets the attacker's multi-hit / Beat Up loop counter unk_12 to 0 before entering the hit loop. */
 extern u8 sBattleAttackerSide;  void BattleCommand_ResetLoopCounter(void) { sBattleActiveMons[sBattleAttackerSide]->unk_12 = 0; }
 
-/* Sets the Defense Curl flag (bit 0x01 in unk_0E) on the attacker so subsequent Rollout hits deal double damage. */
-void BattleCommand_SetDefenseCurlFlag(void) { sBattleActiveMons[sBattleAttackerSide]->unk_0E |= 1; }
+/* Sets the Defense Curl flag (bit 0x01 in subStatus2) on the attacker so subsequent Rollout hits deal double damage. */
+void BattleCommand_SetDefenseCurlFlag(void) { sBattleActiveMons[sBattleAttackerSide]->subStatus2 |= SUBSTATUS2_CURLED; }
 
 /* Emits the attacker's move-use animation snapshot, setting hit result 1 on miss, handling awake Snore (0xAD), and bookmarking slot 0. */
 void BattleCommand_EmitMoveUseAnim(void) {
     if (sBattleMoveFailed != 0) {
         BattleSnapshot_SetCurrentHitResult(1);
     }
-    if ((sBattleCurrentMoveId == 0xAD) && !((sBattleActivePartyMons[sBattleAttackerSide]->statusCondition) & 7)) {
+    if ((sBattleCurrentMoveId == 0xAD) && !((sBattleActivePartyMons[sBattleAttackerSide]->statusCondition) & STATUS_SLEEP_MASK)) {
         BattleSnapshot_BuildUserActionFailHeader(sBattleAttackerSide);
     } else {
         BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0U);
@@ -4561,12 +4561,12 @@ void BattleCommand_EmitStandardImpact(void) {
 }
 
 void BattleSnapshot_SetCurrentAnimParams(u8 arg0, u8 arg1);
-/* Emits per-kick attacker animation snapshots on continuation hits (unk_0F & 4) of Triple Kick with hit index anim params. */
+/* Emits per-kick attacker animation snapshots on continuation hits (subStatus3 & 4) of Triple Kick with hit index anim params. */
 void BattleCommand_EmitTripleKickAnim(void) {
     s32 temp_v1;
     BattleMonRuntime *temp_v0;
 
-    if ((sBattleActiveMons[sBattleAttackerSide]->unk_0F) & 4) {
+    if ((sBattleActiveMons[sBattleAttackerSide]->subStatus3) & SUBSTATUS3_IN_LOOP) {
         BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0U);
         BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
         temp_v0 = sBattleActiveMons[sBattleAttackerSide];
@@ -4585,7 +4585,7 @@ void BattleCommand_EmitMultiHitImpact(void) {
     BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
     BattleSnapshot_AppendCritOrOhkoMessage(sBattleDefenderSide);
     var_v0 = sBattleActiveMons[sBattleAttackerSide];
-    if (!(var_v0->unk_0F & 4)) {
+    if (!(var_v0->subStatus3 & SUBSTATUS3_IN_LOOP)) {
         BattleSnapshot_AppendEffectivenessMessage(sBattleDefenderSide);
         BattleSnapshot_SetCurrentAnimParams(0U, 1U);
         BattleSnapshot_BookmarkWriteSlot(1U);
@@ -4619,7 +4619,7 @@ void BattleCommand_EmitTrappingImpact(void) {
     BattleSnapshot_AppendEffectivenessMessage(sBattleDefenderSide);
     BattleSnapshot_AppendEndureOrBandMessage(sBattleDefenderSide);
     BattleSnapshot_AppendSubstituteHitMessage(sBattleDefenderSide);
-    if (sBattleActiveMons[sBattleDefenderSide]->unk_1B == 0 || !(sBattleActiveMons[sBattleDefenderSide]->unk_10 & 0x10) ||
+    if (sBattleActiveMons[sBattleDefenderSide]->unk_1B == 0 || !(sBattleActiveMons[sBattleDefenderSide]->subStatus4 & SUBSTATUS4_SUBSTITUTE) ||
         *(s16 *)&sBattleLastAppliedDamage < sBattleActivePartyMons[sBattleDefenderSide]->hp) {
         BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
         switch (sBattleCurrentMoveId) {
@@ -4718,7 +4718,7 @@ void BattleCommand_RunSequence(void) {
 
 /* Runs a side's move turn if not switching out: sets attacker/defender globals, checks status blocks, loads the move stream, and executes commands. */
 void Battle_RunSideCommandSequence(u8 arg0) {
-    if (sBattleTeams[arg0]->unk_00B[5] == 0) {
+    if (sBattleTeams[arg0]->unk_010 == 0) {
         sBattleAttackerSide = arg0;
         sBattleDefenderSide = 1 - arg0;
         sBattleAttackerHeldItem = sBattleActivePartyMons[sBattleAttackerSide]->heldItem;
@@ -4746,7 +4746,7 @@ void Battle_ProcessBerserkGene(void) {
     for (i = 0; i != 2; i++) {
         if (sBattleActivePartyMons[i]->heldItem == 152) {
             sBattleActivePartyMons[i]->heldItem = 0;
-            sBattleActiveMons[i]->unk_0F |= 0x80;
+            sBattleActiveMons[i]->subStatus3 |= SUBSTATUS3_CONFUSED;
             ret = BattleRng_NextByte();
             t = i;
             sBattleActiveMons[i]->unk_13[0] = (ret & 3) + 2;
@@ -4796,8 +4796,8 @@ void Battle_InitializeActivePokemon(u8 arg0, u8 arg1) {
     out->modifiedSpecialDefense = rec->specialDefense;
     out->turnStartHp = rec->hp;
     out->colorAdjustment = Model_ComputeNicknameColorVariant(rec);
-    if (rec->statusCondition & 0x40) out->modifiedSpeed >>= 2;
-    if (rec->statusCondition & 0x10) out->modifiedAttack >>= 1;
+    if (rec->statusCondition & STATUS_PARALYSIS) out->modifiedSpeed >>= 2;
+    if (rec->statusCondition & STATUS_BURN) out->modifiedAttack >>= 1;
     BattleCom_ClearSideTrackedFlag(arg0, 1);
     BattleMoveState_CopySelectedMoves(arg0);
     func_8004C54C(0x19, Species_GetName(rec->species));
@@ -4818,10 +4818,10 @@ s32 Battle_ApplyResidualStatusDamage(u8 side) {
     u16 amount;
     if (sBattleActivePartyMons[side]->hp == 0) return 0;
     BattleText_BindActiveMonNames(side);
-    if (sBattleActivePartyMons[side]->statusCondition & 8) {
+    if (sBattleActivePartyMons[side]->statusCondition & STATUS_POISON) {
         BattleSnapshot_SetCurrentTextMeta(side, -1);
         BattleSnapshot_AppendCurrentText(44);
-        if (sBattleActiveMons[side]->unk_11 & 1) {
+        if (sBattleActiveMons[side]->subStatus5 & SUBSTATUS5_TOXIC) {
             sBattleActiveMons[side]->unk_13[1]++;
             amount = (sBattleActivePartyMons[side]->maxHp >> 4) * sBattleActiveMons[side]->unk_13[1];
             BattleSnapshot_BuildCurrentHeader(side, 61);
@@ -4832,7 +4832,7 @@ s32 Battle_ApplyResidualStatusDamage(u8 side) {
         amount = BattleMon_DeductHp(side, amount);
         BattleSnapshot_SetCurrentSideChange(side, -1, (s16)-amount, 1);
         BattleSnapshot_AdvanceWriteSlot();
-    } else if (sBattleActivePartyMons[side]->statusCondition & 16) {
+    } else if (sBattleActivePartyMons[side]->statusCondition & STATUS_BURN) {
         BattleSnapshot_SetCurrentTextMeta(side, -1);
         BattleSnapshot_AppendCurrentText(189);
         amount = BattleMon_CalcClampedHpFractionLoss(side, 3);
@@ -4842,7 +4842,7 @@ s32 Battle_ApplyResidualStatusDamage(u8 side) {
         BattleSnapshot_AdvanceWriteSlot();
     }
     if (sBattleActivePartyMons[side]->hp == 0) return 0;
-    if (sBattleActiveMons[side]->unk_10 & 128) {
+    if (sBattleActiveMons[side]->subStatus4 & SUBSTATUS4_LEECH_SEED) {
         amount = BattleMon_CalcClampedHpFractionLoss(side, 3);
         amount = BattleMon_DeductHp(side, amount);
         BattleSnapshot_SetCurrentSideChange(side, -1, (s16)-amount, 1);
@@ -4854,7 +4854,7 @@ s32 Battle_ApplyResidualStatusDamage(u8 side) {
         BattleSnapshot_AdvanceWriteSlot();
     }
     if (sBattleActivePartyMons[side]->hp == 0) return 0;
-    if (sBattleActiveMons[side]->unk_0D & 1) {
+    if (sBattleActiveMons[side]->subStatus1 & SUBSTATUS1_NIGHTMARE) {
         amount = BattleMon_CalcClampedHpFractionLoss(side, 2);
         amount = BattleMon_DeductHp(side, amount);
         BattleSnapshot_SetCurrentSideChange(side, -1, (s16)-amount, 1);
@@ -4864,7 +4864,7 @@ s32 Battle_ApplyResidualStatusDamage(u8 side) {
         BattleSnapshot_AdvanceWriteSlot();
     }
     if (sBattleActivePartyMons[side]->hp == 0) return 0;
-    if (sBattleActiveMons[side]->unk_0D & 2) {
+    if (sBattleActiveMons[side]->subStatus1 & SUBSTATUS1_CURSE) {
         amount = BattleMon_CalcClampedHpFractionLoss(side, 2);
         amount = BattleMon_DeductHp(side, amount);
         BattleSnapshot_SetCurrentSideChange(side, -1, (s16)-amount, 1);
@@ -4878,12 +4878,12 @@ s32 Battle_ApplyResidualStatusDamage(u8 side) {
 }
 
 extern void func_84136CA8(void);
-/* Deals 1/8 max HP Spikes damage on switch-in to a non-Flying Pokemon when Spikes (unk_00B[0] & 1) are set on its side. */
+/* Deals 1/8 max HP Spikes damage on switch-in to a non-Flying Pokemon when Spikes (sideScreens & 1) are set on its side. */
 void Battle_ApplySpikesDamage(u8 arg0) {
     u16 v0;
     s16 result;
 
-    if (sBattleTeams[arg0]->unk_00B[0] & 1) {
+    if (sBattleTeams[arg0]->sideScreens & SIDE_SCREEN_SPIKES) {
         if (BattleMon_HasType(arg0, 2) == 0) {
             func_8004C54C(0x1A, sBattleActivePartyMons[arg0]->nickname);
             BattleSnapshot_SetCurrentTextMeta(arg0, -1);
@@ -5057,7 +5057,7 @@ void Battle_StepWeatherEffects(void) {
             func_84136CA8();
             if (sBattleContext->weather == 3) {
                 for (i = 0; i < 2; ++i) {
-                    if (!(sBattleActiveMons[i]->unk_0F & 0x20) && BattleMon_HasType((u8)i, 5) == 0 && BattleMon_HasType((u8)i, 4) == 0 &&
+                    if (!(sBattleActiveMons[i]->subStatus3 & SUBSTATUS3_UNDERGROUND) && BattleMon_HasType((u8)i, 5) == 0 && BattleMon_HasType((u8)i, 4) == 0 &&
                         BattleMon_HasType((u8)i, 9) == 0) {
                         BattleSnapshot_SetCurrentSideChange((u8)i, -1, (s16)(-BattleMon_DeductHp((u8)i, BattleMon_CalcClampedHpFractionLoss((u8)i, 3))), 1);
                         BattleSnapshot_SetCurrentTextMeta((u8)i, -1);
@@ -5095,7 +5095,7 @@ void Battle_ApplyTrappingDamage(void) {
     s32 i;
     u8 side;
     for (i = 0; i < 2; i++) {
-        if (sBattleActiveMons[i]->unk_1B > 0 && !(sBattleActiveMons[i]->unk_10 & 16)) {
+        if (sBattleActiveMons[i]->unk_1B > 0 && !(sBattleActiveMons[i]->subStatus4 & SUBSTATUS4_SUBSTITUTE)) {
             side = i;
             BattleText_BindActiveMonNames(side);
             BattleSnapshot_SetCurrentTextMeta(side, -1);
@@ -5130,12 +5130,12 @@ void Battle_StepPerishSongCounters(void) {
 
     for (i = 0; i != 2; i++) {
         id = i;
-        if (sBattleActiveMons[i]->unk_0D & 0x10) {
+        if (sBattleActiveMons[i]->subStatus1 & SUBSTATUS1_PERISH_SONG) {
             BattleSnapshot_SetCurrentTextMeta(id, -1);
             func_8004C54C(0x1A, sBattleActivePartyMons[i]->nickname);
             sBattleActiveMons[i]->unk_13[4]--;
             if (sBattleActiveMons[i]->unk_13[4] == 0) {
-                sBattleActiveMons[i]->unk_0D &= ~0x10;
+                sBattleActiveMons[i]->subStatus1 &= ~SUBSTATUS1_PERISH_SONG;
                 func_8004C594(1, sBattleActiveMons[i]->unk_13[4]);
                 BattleSnapshot_AppendCurrentText(0x28);
                 BattleSnapshot_SetCurrentSideChange(id, -1, -sBattleActivePartyMons[i]->hp, 1);
@@ -5194,7 +5194,7 @@ void Battle_ProcessPpRestoringHeldItems(void) {
                 if (US_JP(sBattleActiveMons[side]->pp[slot] & 0x3F, sBattleActiveMons[side]->pp[slot]) == 0) {
                     if (sBattleActiveMons[side]->moves[slot] == 166) sBattleActiveMons[side]->pp[slot] += 1;
                     else sBattleActiveMons[side]->pp[slot] += 5;
-                    if (sBattleActivePartyMons[side]->moves[slot] == sBattleActiveMons[side]->moves[slot] && !(sBattleActiveMons[side]->unk_11 & 8)) {
+                    if (sBattleActivePartyMons[side]->moves[slot] == sBattleActiveMons[side]->moves[slot] && !(sBattleActiveMons[side]->subStatus5 & SUBSTATUS5_TRANSFORMED)) {
                         if (sBattleActiveMons[side]->moves[slot] == 166) sBattleActivePartyMons[side]->pp[slot] += 1;
                         else sBattleActivePartyMons[side]->pp[slot] += 5;
                     }
@@ -5217,7 +5217,7 @@ void Battle_RollFreezeThaw(void) {
     s32 count;
     s32 offset = 0;
     for (count = 0; count != 2; count++) {
-        if ((sBattleActivePartyMons[count]->statusCondition & 0x20) != 0) {
+        if ((sBattleActivePartyMons[count]->statusCondition & STATUS_FREEZE) != 0) {
             if (sBattleActiveMons[count]->unk_26[2] == 0) {
                 if (BattleRng_NextByte() < 0x19) {
                     BattleSnapshot_SetCurrentTextMeta(count, -1);
@@ -5235,15 +5235,15 @@ void Battle_RollFreezeThaw(void) {
 }
 
 extern void func_84136CA8(void);
-/* Decrements each side's Safeguard timer (unk_00B[1]) and clears Safeguard with fade message 0x59 when it expires. */
+/* Decrements each side's Safeguard timer (safeguardTurns) and clears Safeguard with fade message 0x59 when it expires. */
 void Battle_StepSafeguardTimers(void) {
     s32 i;
 
     for (i = 0; i != 2; i++) {
-        if (sBattleTeams[i]->unk_00B[0] & 4) {
-            sBattleTeams[i]->unk_00B[1]--;
-            if (sBattleTeams[i]->unk_00B[1] == 0) {
-                sBattleTeams[i]->unk_00B[0] &= ~4;
+        if (sBattleTeams[i]->sideScreens & SIDE_SCREEN_SAFEGUARD) {
+            sBattleTeams[i]->safeguardTurns--;
+            if (sBattleTeams[i]->safeguardTurns == 0) {
+                sBattleTeams[i]->sideScreens &= ~SIDE_SCREEN_SAFEGUARD;
                 BattleSnapshot_SetCurrentTextMeta(i, -1);
                 func_8004C54C(0x1A, sBattleActivePartyMons[i]->nickname);
                 BattleSnapshot_AppendCurrentText(0x59);
@@ -5254,17 +5254,17 @@ void Battle_StepSafeguardTimers(void) {
     }
 }
 
-/* Decrements each side's Light Screen (unk_00B[2], text 74) and Reflect (unk_00B[3], text 155) timers, clearing each screen on expiry. */
+/* Decrements each side's Light Screen (lightScreenTurns, text 74) and Reflect (reflectTurns, text 155) timers, clearing each screen on expiry. */
 void Battle_StepScreenTimers(void) {
     s32 i;
     BattleTeam **record;
 
     for (i = 0; i < 2; i++) {
         record = &sBattleTeams[i];
-        if ((*record)->unk_00B[0] & 8) {
-            (*record)->unk_00B[2]--;
-            if ((*record)->unk_00B[2] == 0) {
-                (*record)->unk_00B[0] &= ~8;
+        if ((*record)->sideScreens & SIDE_SCREEN_LIGHT_SCREEN) {
+            (*record)->lightScreenTurns--;
+            if ((*record)->lightScreenTurns == 0) {
+                (*record)->sideScreens &= ~SIDE_SCREEN_LIGHT_SCREEN;
                 BattleSnapshot_SetCurrentTextMeta(i, -1);
                 func_8004C54C(26, sBattleActivePartyMons[i]->nickname);
                 BattleSnapshot_AppendCurrentText(74);
@@ -5272,10 +5272,10 @@ void Battle_StepScreenTimers(void) {
                 BattleSnapshot_AdvanceWriteSlot();
             }
         }
-        if ((*record)->unk_00B[0] & 0x10) {
-            (*record)->unk_00B[3]--;
-            if ((*record)->unk_00B[3] == 0) {
-                (*record)->unk_00B[0] &= ~0x10;
+        if ((*record)->sideScreens & SIDE_SCREEN_REFLECT) {
+            (*record)->reflectTurns--;
+            if ((*record)->reflectTurns == 0) {
+                (*record)->sideScreens &= ~SIDE_SCREEN_REFLECT;
                 BattleSnapshot_SetCurrentTextMeta(i, -1);
                 func_8004C54C(26, sBattleActivePartyMons[i]->nickname);
                 BattleSnapshot_AppendCurrentText(155);
@@ -5328,11 +5328,11 @@ void Battle_StepEncoreTimers(void) {
     s32 i;
 
     for (i = 0; i != 2; i++) {
-        if (sBattleActiveMons[i]->unk_11 & 0x10) {
+        if (sBattleActiveMons[i]->subStatus5 & SUBSTATUS5_ENCORED) {
             sBattleActiveMons[i]->unk_13[3]--;
             if (sBattleActiveMons[i]->unk_13[3] == 0 ||
                 !(sBattleActiveMons[i]->pp[sBattleActiveMons[i]->selectedMoveSlot] & 0x3F)) {
-                sBattleActiveMons[i]->unk_11 &= ~0x10;
+                sBattleActiveMons[i]->subStatus5 &= ~SUBSTATUS5_ENCORED;
                 BattleSnapshot_SetCurrentTextMeta(i, -1);
                 func_8004C54C(0x1C, sBattleActivePartyMons[i]->nickname);
                 BattleSnapshot_AppendCurrentText(0x31);
@@ -5509,7 +5509,7 @@ void Battle_ApplyForcedSwitchIn(u8 arg0, u8 arg1) {
 /* Completes a normal or post-faint switch-in: switches active Pokemon, resets stat stages and volatiles, queues send-out message, and applies Spikes. */
 void Battle_RefreshSideAfterSwitch(u8 side) {
     s32 fainted;
-    sBattleActiveMons[side]->unk_10 &= ~0x40;
+    sBattleActiveMons[side]->subStatus4 &= ~SUBSTATUS4_RAGE;
     fainted = 0;
     if (sBattleActivePartyMons[side]->hp == 0) fainted = 1;
     Battle_SwitchToSelectedPokemon(side);
@@ -5526,9 +5526,9 @@ void Battle_RefreshSideAfterSwitch(u8 side) {
     Battle_ApplySpikesDamage(side);
 }
 
-/* Executes a player/COM manual switch by arming the Pursuit switch flag (unk_00B[5] = 1), running recall/Pursuit feedback, and refreshing the side. */
+/* Executes a player/COM manual switch by arming the Pursuit switch flag (unk_010 = 1), running recall/Pursuit feedback, and refreshing the side. */
 void Battle_ExecuteManualSwitch(u8 arg0) {
-    sBattleTeams[arg0]->unk_00B[5] = 1;
+    sBattleTeams[arg0]->unk_010 = 1;
     Battle_QueueHpLossFeedback(arg0);
     Battle_RefreshSideAfterSwitch(arg0);
 }
@@ -5557,7 +5557,7 @@ void Battle_ResolveOpponentFaint(u8 side) {
     s32 remaining[2];
     u8 peer;
     peer = 1 - side;
-    sBattleActiveMons[side]->unk_0F &= 0xFFFB;
+    sBattleActiveMons[side]->subStatus3 &= (0xFFFF & ~SUBSTATUS3_IN_LOOP);
     sBattleActiveMons[peer]->effectCounter = 0;
     BattleMon_ClearVolatileState(peer);
     BattleContext_RecordFaintOrder(peer, sBattleTeams[peer]->activePartyIndex);
@@ -5571,7 +5571,7 @@ void Battle_ResolveOpponentFaint(u8 side) {
     Battle_QueueHpLossFeedback(peer);
     remaining[peer] = BattleParty_CountActiveSideAlive(peer) > 0;
     if (sBattleActivePartyMons[side]->hp == 0) {
-        sBattleActiveMons[peer]->unk_0F &= 0xFFFB;
+        sBattleActiveMons[peer]->subStatus3 &= (0xFFFF & ~SUBSTATUS3_IN_LOOP);
         sBattleActiveMons[side]->effectCounter = 0;
         BattleMon_ClearVolatileState(side);
         BattleText_BindActiveMonNames(side);
@@ -5609,11 +5609,11 @@ void Battle_ResolveOpponentFaint(u8 side) {
 /* Runs one side's command sequence, clears opponent Protect/Endure/Destiny Bond flags, checks for faints, and applies post-action residual status damage. */
 s32 Battle_ResolveSideAfterCommands(u8 side) {
     u8 peer;
-    sBattleActiveMons[side]->unk_11 &= 0xFFBF;
+    sBattleActiveMons[side]->subStatus5 &= (0xFFFF & ~SUBSTATUS5_DESTINY_BOND);
     Battle_RunSideCommandSequence(side);
     peer = 1 - side;
-    sBattleActiveMons[peer]->unk_0D &= 0xFFDB;
-    sBattleActiveMons[peer]->unk_11 &= 0xFFBF;
+    sBattleActiveMons[peer]->subStatus1 &= (0xFFFF & ~(SUBSTATUS1_PROTECT | SUBSTATUS1_ENDURE));
+    sBattleActiveMons[peer]->subStatus5 &= (0xFFFF & ~SUBSTATUS5_DESTINY_BOND);
     if (sBattleActivePartyMons[peer]->hp == 0) {
         Battle_ResolveOpponentFaint(side);
         return 1;
@@ -5631,10 +5631,10 @@ s32 Battle_ResolveSideAfterCommands(u8 side) {
 
 /* Clears Flinch and returns 1 if the side can choose a new turn command, or 0 if locked by Recharge, Charge, Rampage, or Rollout. */
 s32 Battle_CanSelectTurnAction(u8 arg0) {
-    if (sBattleActiveMons[arg0]->unk_10 & 0x20) return 0;
-    sBattleActiveMons[arg0]->unk_0F &= 0xFFF7;
-    if (sBattleActiveMons[arg0]->unk_0F & 0x12) return 0;
-    if (sBattleActiveMons[arg0]->unk_0D & 0x40) return 0;
+    if (sBattleActiveMons[arg0]->subStatus4 & SUBSTATUS4_RECHARGE) return 0;
+    sBattleActiveMons[arg0]->subStatus3 &= (0xFFFF & ~SUBSTATUS3_FLINCHED);
+    if (sBattleActiveMons[arg0]->subStatus3 & SUBSTATUS3_ACTION_LOCKED) return 0;
+    if (sBattleActiveMons[arg0]->subStatus1 & SUBSTATUS1_ROLLOUT) return 0;
     return 1;
 }
 
@@ -5646,43 +5646,43 @@ u8 Battle_GetTurnChoicePromptMode(u8 arg0) {
     index = arg0 * 4;
     sBattleTeams[arg0]->selectedCommand = 0xFF;
     if (Battle_CanSelectTurnAction(arg0)) {
-        if (sBattleActiveMons[arg0]->unk_0F & 1) {
+        if (sBattleActiveMons[arg0]->subStatus3 & SUBSTATUS3_BIDE) {
             sBattleActiveMons[arg0]->unk_13[5] = 0;
             sBattleActiveMons[arg0]->unk_13[6] = 0;
             sBattleActiveMons[arg0]->unk_1D = 0;
-            sBattleActiveMons[arg0]->unk_10 &= 0xFFBF;
+            sBattleActiveMons[arg0]->subStatus4 &= (0xFFFF & ~SUBSTATUS4_RAGE);
         }
     } else {
         result = 0xC;
         sBattleActiveMons[arg0]->unk_13[5] = 0;
         sBattleActiveMons[arg0]->unk_13[6] = 0;
         sBattleActiveMons[arg0]->unk_1D = 0;
-        sBattleActiveMons[arg0]->unk_10 &= 0xFFBF;
+        sBattleActiveMons[arg0]->subStatus4 &= (0xFFFF & ~SUBSTATUS4_RAGE);
     }
     return result;
 }
 
-/* Resets a BattleTeam's selectedCommand, selected move, turn count, and side condition/timer bytes (unk_00B[0..5]) at battle start. */
+/* Resets a BattleTeam's selectedCommand, selected move, turn count, sideScreens, screen timers, and unk_00F..unk_010 at battle start. */
 void Battle_ResetTeamTurnState(u8 arg0) {
     BattleTeam **ptr = &sBattleTeams[arg0];
     (*ptr)->selectedCommand = 0xFF;
     (*ptr)->unk_001 = 0;
     (*ptr)->unk_006 = 0;
-    (*ptr)->unk_00B[0] = 0;
-    (*ptr)->unk_00B[1] = 0;
-    (*ptr)->unk_00B[2] = 0;
-    (*ptr)->unk_00B[3] = 0;
-    (*ptr)->unk_00B[4] = 0;
-    (*ptr)->unk_00B[5] = 0;
+    (*ptr)->sideScreens = 0;
+    (*ptr)->safeguardTurns = 0;
+    (*ptr)->lightScreenTurns = 0;
+    (*ptr)->reflectTurns = 0;
+    (*ptr)->unk_00F = 0;
+    (*ptr)->unk_010 = 0;
 }
 
-/* Sets each team's partner-split flag (unk_00B[7]) when trainerType == 2 and rules != 5 to control tag-battle alive-count queries. */
+/* Sets each team's partner-split flag (unk_012) when trainerType == 2 and rules != 5 to control tag-battle alive-count queries. */
 void Battle_InitPartnerSplitFlags(void) {
     s32 i; s32 flag;
     for (i = 0; i < 2; i++) {
         flag = sBattleTeams[i]->trainerType == 2;
         if (flag != 0) flag = BattleSetup_GetRules() != 5;
-        sBattleTeams[i]->unk_00B[7] = flag;
+        sBattleTeams[i]->unk_012 = flag;
     }
 }
 
@@ -5818,8 +5818,8 @@ void BattleThread_MainLoop(void *arg0) {
     do {
         sBattleActiveMons[0]->unk_26[2] = (u8)0;
         sBattleActiveMons[1]->unk_26[2] = (u8)0;
-        sBattleTeams[0]->unk_00B[5] = (u8)0;
-        sBattleTeams[1]->unk_00B[5] = (u8)0;
+        sBattleTeams[0]->unk_010 = (u8)0;
+        sBattleTeams[1]->unk_010 = (u8)0;
         sBattleCurrentDamage = 0;
         BattleDialogue_ClearArmedEvents((u8)0);
         BattleDialogue_ClearArmedEvents((u8)1);

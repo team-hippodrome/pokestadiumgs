@@ -29,7 +29,7 @@ void BattleCom_SimSwitchSideActiveMon(u8 arg0, u8 arg1) {
     if (p[0] != arg1) {
         p[1] = arg1;
         BattleCom_LoadSimSwitchInMon(p + 8, arg0, arg1);
-        ((unk_func_84154C10 *)((u32)sComSimSide1State + (8 - arg0 * 0xCC)))->unk_15 &= ~0x80;
+        ((unk_func_84154C10 *)((u32)sComSimSide1State + (8 - arg0 * 0xCC)))->subStatus1 &= ~SUBSTATUS1_IN_LOVE;
     }
 }
 /* mkdraft:BattleCom_SimSwitchSideActiveMon end */
@@ -39,10 +39,10 @@ void BattleCom_CopySimSideHeader(u8 arg0) {
     sComSimBattleState[arg0 * 0xCC] = sBattleTeams[arg0]->pickedCount;
     sComSimBattleState[arg0 * 0xCC + 1] = sBattleTeams[arg0]->activePartyIndex;
     sComSimBattleState[arg0 * 0xCC + 2] = sBattleTeams[arg0]->unk_009;
-    sComSimBattleState[arg0 * 0xCC + 3] = sBattleTeams[arg0]->unk_00B[0];
-    sComSimBattleState[arg0 * 0xCC + 4] = sBattleTeams[arg0]->unk_00B[1];
-    sComSimBattleState[arg0 * 0xCC + 5] = sBattleTeams[arg0]->unk_00B[2];
-    sComSimBattleState[arg0 * 0xCC + 6] = sBattleTeams[arg0]->unk_00B[3];
+    sComSimBattleState[arg0 * 0xCC + 3] = sBattleTeams[arg0]->sideScreens;
+    sComSimBattleState[arg0 * 0xCC + 4] = sBattleTeams[arg0]->safeguardTurns;
+    sComSimBattleState[arg0 * 0xCC + 5] = sBattleTeams[arg0]->lightScreenTurns;
+    sComSimBattleState[arg0 * 0xCC + 6] = sBattleTeams[arg0]->reflectTurns;
 }
 
 extern void BattleCom_GetTrackedMemoryArray(void);
@@ -167,11 +167,11 @@ void BattleCom_LoadSimOwnActiveMon(unk_func_84154C10 *arg0, u8 arg1) {
     arg0->friendship = aux->friendship;
     arg0->dvs = value->dvs;
     arg0->substituteHp = value->substituteHp;
-    arg0->unk_15 = value->unk_0D;
-    arg0->unk_16 = value->unk_0E;
-    arg0->unk_17 = value->unk_0F;
-    arg0->unk_18 = value->unk_10;
-    arg0->unk_19 = value->unk_11;
+    arg0->subStatus1 = value->subStatus1;
+    arg0->subStatus2 = value->subStatus2;
+    arg0->subStatus3 = value->subStatus3;
+    arg0->subStatus4 = value->subStatus4;
+    arg0->subStatus5 = value->subStatus5;
     arg0->unk_1A = value->unk_12;
     arg0->unk_1B = value->unk_13[0];
     arg0->unk_1C = value->unk_13[1];
@@ -230,11 +230,11 @@ void BattleCom_LoadSimPartyMonDirect(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) 
     arg0->friendship = p->friendship;
     arg0->dvs = p->dvs;
     arg0->substituteHp = 0;
-    arg0->unk_15 = 0;
-    arg0->unk_16 = 0;
-    arg0->unk_17 = 0;
-    arg0->unk_18 = 0;
-    arg0->unk_19 = 0;
+    arg0->subStatus1 = 0;
+    arg0->subStatus2 = 0;
+    arg0->subStatus3 = 0;
+    arg0->subStatus4 = 0;
+    arg0->subStatus5 = 0;
     arg0->unk_1A = 0;
     arg0->unk_1B = 0;
     arg0->unk_1C = 0;
@@ -298,11 +298,11 @@ s32 BattleCom_LoadSimSwitchInMon(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     arg0->friendship = side[9];
     arg0->dvs = ((BattleMon *)state)->dvs;
     arg0->substituteHp = 0;
-    arg0->unk_15 = 0;
-    arg0->unk_16 = 0;
-    arg0->unk_17 = 0;
-    arg0->unk_18 = 0;
-    arg0->unk_19 = 0;
+    arg0->subStatus1 = 0;
+    arg0->subStatus2 = 0;
+    arg0->subStatus3 = 0;
+    arg0->subStatus4 = 0;
+    arg0->subStatus5 = 0;
     arg0->unk_1A = 0;
     arg0->unk_1B = 0;
     arg0->unk_1C = 0;
@@ -371,11 +371,11 @@ void BattleCom_LoadSimOppActiveMon(unk_func_84154C10 *arg0, u8 arg1, u8 arg2) {
     arg0->friendship = temp_v0->unk_0C[0];
     arg0->dvs = temp_a1->dvs;
     arg0->substituteHp = temp_v1->substituteHp;
-    arg0->unk_15 = temp_v1->unk_0D;
-    arg0->unk_16 = temp_v1->unk_0E;
-    arg0->unk_17 = temp_v1->unk_0F;
-    arg0->unk_18 = temp_v1->unk_10;
-    arg0->unk_19 = temp_v1->unk_11;
+    arg0->subStatus1 = temp_v1->subStatus1;
+    arg0->subStatus2 = temp_v1->subStatus2;
+    arg0->subStatus3 = temp_v1->subStatus3;
+    arg0->subStatus4 = temp_v1->subStatus4;
+    arg0->subStatus5 = temp_v1->subStatus5;
     arg0->unk_1A = temp_v1->unk_12;
     arg0->unk_1B = temp_v1->unk_13[0];
     arg0->unk_1C = temp_v1->unk_13[1];
@@ -442,7 +442,7 @@ s32 BattleCom_SimMonHasType(unk_func_84154C10 *arg0, u8 arg1) {
 
 /* Computes type effectiveness of move type arg1 against simulated defender arg0 (respecting Foresight). */
 void BattleCom_GetSimTypeEffectiveness(unk_func_84154C10 *arg0, u8 arg1) {
-    Type_GetEffectiveness(arg1, arg0->type1, arg0->type2, (arg0->unk_15 & 8) != 0);
+    Type_GetEffectiveness(arg1, arg0->type1, arg0->type2, (arg0->subStatus1 & SUBSTATUS1_IDENTIFIED) != 0);
 }
 
 extern void _bcopy(void *source, u8 *destination, s32 size);
