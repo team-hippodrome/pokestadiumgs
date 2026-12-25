@@ -8,14 +8,14 @@ void func_83F00020(void) {
     D_83F003F0 = 0;
 }
 
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern void BgStage_AdvanceFrame(void);
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern s32 Texture_Draw(s32, s32, s32, s32, s32);
 void func_83F0002C(void) {
     u16 *image = (u16 *)ResourceManager_GetTexture(0xED, 0);
 
-    func_800088DC();
+    BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 1);
     if (image != NULL) {
         s32 x = (640 - image[0]) / 2;
@@ -43,7 +43,7 @@ s32 func_83F0012C(void) {
 }
 
 extern u8 StageContext_GetFadeMode(void);
-extern void func_8002596C(s32);
+extern void Audio_ApplyCommandPreset(s32);
 extern void StageContext_SetClearColor(s32);
 extern s32 StageFade_StartFromTransparent(s32);
 s32 func_83F001A8(s32 arg0) {
@@ -53,7 +53,7 @@ s32 func_83F001A8(s32 arg0) {
         case 0:
             if (StageContext_GetFadeMode() == 0) {
                 state = 1;
-                func_8002596C(10);
+                Audio_ApplyCommandPreset(10);
             }
             break;
         case 1:
@@ -114,7 +114,7 @@ void func_83F00298(void) {
 M2C_UNK Asset_LoadToSegment(u32, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
-s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+s32 StageContext_Allocate(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK StageContext_Activate(s32);                         /* extern */
 M2C_UNK StageContext_Deactivate();                            /* extern */
 M2C_UNK Font_Init(M2C_UNK, M2C_UNK);            /* extern */
@@ -133,7 +133,7 @@ s32 func_83F002F4(s32 arg0, M2C_UNK arg1) {
 
     main_pool_push_state(0x4C475657);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
+    sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     ResourceManager_Init(3);
     ResourceManager_LoadTextureFile(0xED);
     Font_Init(0x18, 0);

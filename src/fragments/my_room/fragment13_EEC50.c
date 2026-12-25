@@ -402,7 +402,7 @@ void Fragment13_DrawScrollIndicatorPanel(void *arg0, void *list, f32 selection, 
 }
 
 extern Color_RGB8 D_82407870;
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 void Fragment13_DrawScrollingLabelPanel(s32 context, void *list, f32 selection, s16 group, f32 amount, s32 base_y, s32 show, s32 direction) {
     s32 y;
     s32 x;
@@ -425,7 +425,7 @@ void Fragment13_DrawScrollingLabelPanel(s32 context, void *list, f32 selection, 
             clip_height = 222 - y;
             if (clip_y < 240 && clip_height >= 2) {
                 Fragment13_DrawColoredPanelFill(92, clip_y, 134, 16, D_82407874);
-                func_80006F70(&D_800D0510, 92, clip_y, 134, clip_height);
+                Gfx_SetScissorRect(&D_800D0510, 92, clip_y, 134, clip_height);
                 Font_ResetDrawState();
                 Font_SetActive(2, 1);
                 text_y = y + 4;
@@ -434,7 +434,7 @@ void Fragment13_DrawScrollingLabelPanel(s32 context, void *list, f32 selection, 
                     Font_PrintfAligned((s32)((1.0f - fraction) * 140.0f + 160.0f), text_y, 1, (const char *)(u32)Fragment13_GetGroupedItemLabel(list, group, (s16)(index + 1)));
                 }
                 Font_EndDraw();
-                func_80006F70(&D_800D0510, 0, 0, 320, 240);
+                Gfx_SetScissorRect(&D_800D0510, 0, 0, 320, 240);
             }
         }
         if (show) {
@@ -537,7 +537,7 @@ void func_82403624(s32 arg0, void *arg1, s32 group, f32 amount, s32 end, s32 sta
    if (height > 0) {
     func_82401198(41,y,242,74);
     Fragment13_DrawColoredPanelFill(43,y+2,236,height,D_82407880);
-    func_80006F70(&D_800D0510,43,y+4,236,height);
+    Gfx_SetScissorRect(&D_800D0510,43,y+4,236,height);
     base_y = y + 11;
     for (col=0;col<5;col++) {
      for (row=page-1;row<(s32)position+2;row++) {
@@ -553,7 +553,7 @@ void func_82403624(s32 arg0, void *arg1, s32 group, f32 amount, s32 end, s32 sta
      }
     }
     Fragment13_DrawPanelCorners(53.0f+((f32)(end%5-start%5)*progress+(f32)(start%5))*44.0f,base_y,40,40);
-    func_80006F70(&D_800D0510,0,0,320,240);
+    Gfx_SetScissorRect(&D_800D0510,0,0,320,240);
    }
   }
   gSPDisplayList(D_800D0510++,D_80094E38);
@@ -802,7 +802,6 @@ void Fragment13_UpdateConfirmationDialog(u8 *arg0, void *arg1) {
     }
 }
 
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 void Fragment13_DrawConfirmationDialog(struct Fragment13DialogView *arg0, void *arg1) {
     s32 x;
     s32 y;
@@ -817,7 +816,7 @@ void Fragment13_DrawConfirmationDialog(struct Fragment13DialogView *arg0, void *
         if (func_81600DA8(arg1, arg0)) {
             func_82401198(x, y, width, height);
             Fragment13_DrawColoredPanelFill(x + 2, y + 2, width - 6, height - 6, D_82408BB0);
-            func_80006F70(&D_800D0510, x + 2, y + 2, width - 6, height);
+            Gfx_SetScissorRect(&D_800D0510, x + 2, y + 2, width - 6, height);
             gSPDisplayList(D_800D0510++, D_80094E38);
             Texture_Draw(x + 25, y + 54, arg0->selected == 0 ? arg0->leftImage : arg0->rightImage, 0, 0);
             Texture_Draw(x + 102, y + 54, arg0->selected == 0 ? arg0->rightImage : arg0->leftImage, 0, 0);
@@ -829,7 +828,7 @@ void Fragment13_DrawConfirmationDialog(struct Fragment13DialogView *arg0, void *
             Font_Printf(x + 43, y + 56, arg0->leftLabel);
             Font_Printf(x + 120, y + 56, arg0->rightLabel);
             Font_EndDraw();
-            func_80006F70(&D_800D0510, 0, 0, 320, 240);
+            Gfx_SetScissorRect(&D_800D0510, 0, 0, 320, 240);
         }
     }
 }
@@ -912,7 +911,7 @@ s32 Fragment13_HasSelectionChanges(struct Fragment13GroupSelection *arg0) {
     return 0;
 }
 
-extern u8 func_8005FFB4(s32, u8);
+extern u8 GbSave_GetRoomDecoration(s32, u8);
 
 void Fragment13_LoadGroupSelections(struct Fragment13GroupSelection *arg0) {
     s32 group;
@@ -920,7 +919,7 @@ void Fragment13_LoadGroupSelections(struct Fragment13GroupSelection *arg0) {
     u8 value;
 
     for (group = 0; group < 8; group++) {
-        value = func_8005FFB4(arg0->handle, D_82408F38[group]);
+        value = GbSave_GetRoomDecoration(arg0->handle, D_82408F38[group]);
         arg0->current[group] = -1;
         for (item = 0; item < arg0->list.counts[group]; item++) {
             if (D_824073A4[group].items[arg0->list.entries[arg0->list.starts[group] + item]].value == value) {
@@ -931,7 +930,7 @@ void Fragment13_LoadGroupSelections(struct Fragment13GroupSelection *arg0) {
     }
 }
 
-extern void func_81B00E58(u8, u8, u8);
+extern void RoomDecor_SetByCategory_fragment87(u8, u8, u8);
 
 void Fragment13_ApplyGroupSelections(struct Fragment13GroupSelection *arg0) {
     s32 group;
@@ -955,7 +954,7 @@ void Fragment13_ApplyGroupSelections(struct Fragment13GroupSelection *arg0) {
                 value = entry->value;
             }
         }
-        func_81B00E58(*((u8 *)arg0 + 0x193), (u8)key, (u8)value);
+        RoomDecor_SetByCategory_fragment87(*((u8 *)arg0 + 0x193), (u8)key, (u8)value);
     }
     func_81B00F78(*((u8 *)arg0 + 0x193));
     GbPak_DisablePullShutdown(*((u8 *)arg0 + 0x193));
@@ -1499,7 +1498,7 @@ void func_8240641C(void *arg0) {
     if (*buttons & 0x4000) {
         state->state = 0;
         Cont_ResetInputModes();
-        func_82405C0C(arg0);
+        Fragment13_ResetGroupCamera(arg0);
         Audio_PlayCue(3);
 #ifndef VERSION_JP
         updated = 1;
@@ -1544,7 +1543,7 @@ void func_8240641C(void *arg0) {
             }
         }
     }
-    func_82404E50(arg0);
+    Fragment13_UpdateGroupTransition(arg0);
 }
 /* mkdraft:func_8240641C end */
 
@@ -1676,7 +1675,7 @@ void func_82406560(void *arg0)
       }
     }
   }
-  func_82404E50(state);
+  Fragment13_UpdateGroupTransition(state);
 }
 
 extern void Fragment13_DrawScrollIndicatorPanel(void *, void *, f32, s16, f32, s32, s32, s32);
@@ -1776,7 +1775,7 @@ extern void Fragment13_DrawScrollingLabelPanel(s32, void *, f32, s16, f32, s32, 
 extern void func_82403624(s32, void *, s32, f32, s32, s32, f32);
 void func_82406CDC(void *arg0, s32 arg1) { f32 scale; s32 state; scale = D_8160BD08(*(f32 *)((u8 *)arg0 + 0x204) / 10.0f); state = *(s32 *)((u8 *)arg0 + 0x1EC); switch (state) { case 0: return; case 1: Fragment13_DrawScrollingLabelPanel(arg1, (u8 *)arg0 + 0x54, func_82407088(arg0), -1, scale, 0xB8, 1, *(s32 *)((u8 *)arg0 + 0x1E0) < *(s32 *)((u8 *)arg0 + 0x1DC)); return; case 2: func_82403624(arg1, arg0, *(s32 *)((u8 *)arg0 + 0x1DC), scale, *(s32 *)((u8 *)arg0 + 0x1D4), *(s32 *)((u8 *)arg0 + 0x1D8), *(f32 *)((u8 *)arg0 + 0x208) / 6.0f); Fragment13_DrawScrollingLabelPanel(arg1, (u8 *)arg0 + 0x54, Fragment13_GetInterpolatedListPosition(arg0), (s16)*(s32 *)((u8 *)arg0 + 0x1DC), scale, 0x9A, 0, *(s32 *)((u8 *)arg0 + 0x1E0) < *(s32 *)((u8 *)arg0 + 0x1DC)); return; } }
 
-extern void func_8000766C(Gfx **, s32, s32, s32, s32);
+extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 void Fragment13_DrawGroupScene(u8 *arg0, void *arg1) {
     s32 full;
 
@@ -1822,10 +1821,10 @@ void Fragment13_DrawGroupScene(u8 *arg0, void *arg1) {
         func_82404150();
     }
     if (func_81600DA8(arg1, *(void **)(arg0 + 0x214))) {
-        func_8000766C(&D_800D0510, 13, 39, 294, 161);
-        func_80006F70(&D_800D0510, 13, 39, 294, 161);
+        GfxImage_ClearDepthRectangle(&D_800D0510, 13, 39, 294, 161);
+        Gfx_SetScissorRect(&D_800D0510, 13, 39, 294, 161);
         Geo_RenderRootNode(*(s32 *)(arg0 + 0x214));
-        func_80006F70(&D_800D0510, 0, 0, 320, 240);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 320, 240);
         func_82401198(11, 37, 300, 167);
     }
     func_82406CDC(arg0, (s32)arg1);

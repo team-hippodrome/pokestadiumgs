@@ -63,8 +63,8 @@ extern u8 fragment36_ROM_START[];
 extern u8 fragment37_ROM_START[];
 extern u8 fragment40_ROM_START[];
 
-extern void func_80041E2C(void);
-extern s32 func_80041C98(s32);
+extern void PokeIcon_InitResourceArchives(void);
+extern s32 PokeIcon_AllocLoadContext(s32);
 extern s32 func_8005D92C(s32);
 
 /* Game state 5: runs the 'CSEL' hub whose screens load the Pokemon Lab,
@@ -87,7 +87,7 @@ void Game_State05_Run(void) {
         D_80128C60 = 7;
         main_pool_push_state(0x4C414243);
         Fragment_Load((((u32)D_88000000 & 0x0FF00000) >> 20) - 0x10, fragment29_ROM_START, fragment30_ROM_START);
-        func_80041E2C();
+        PokeIcon_InitResourceArchives();
         sp.controller = GbSave_GetActivePort();
         main_pool_push_state(0x47424D4F);
         GbPak_EnablePullShutdown(sp.controller);
@@ -116,7 +116,7 @@ void Game_State05_Run(void) {
                     temp = 0x98;
                     var_s3 = 0;
                     Fragment_Load((((u32)D_88600000 & 0x0FF00000) >> 20) - 0x10, fragment35_ROM_START, fragment36_ROM_START);
-                    D_80128C64 = (void *)func_80041C98(5);
+                    D_80128C64 = (void *)PokeIcon_AllocLoadContext(5);
                     sp.state = D_80128C60;
                     if (D_80128C60 == 1) {
                         do {

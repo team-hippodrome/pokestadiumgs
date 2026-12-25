@@ -71,7 +71,7 @@ u8 *func_87F0AEC0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
 #endif
 
 M2C_UNK func_80007328(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_800088DC();                            /* extern */
+M2C_UNK BgStage_DrawFrame();                            /* extern */
 // Draws every in-use slot's picture: the colour image becomes the picture, then the slot's draw callback runs.
 void func_87F0AF4C(u8 *arg0) {
     M2C_UNK (*temp_v0)(u8 *);
@@ -90,5 +90,5 @@ void func_87F0AF4C(u8 *arg0) {
             var_s1 = M2C_FIELD(var_s1, u8 **, 4);
         } while (var_s1 != NULL);
     }
-    func_800088DC();
+    BgStage_DrawFrame();
 }

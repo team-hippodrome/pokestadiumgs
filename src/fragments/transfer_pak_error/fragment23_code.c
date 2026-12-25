@@ -39,7 +39,7 @@ void func_82A00020(void)
     p90 = D_82A01990;
     pb = &D_82A018B0;
 
-    for (node = (struct unk_D_82A019C8 *)D_82A019C8, angle = *pa, index = 0, count = 4; index != count; index++, node++)
+    for (node = (struct unk_D_82A019C8 *)sControllerNodes, angle = *pa, index = 0, count = 4; index != count; index++, node++)
     {
         s32 sin_index = ((u16)angle) >> 4;
 
@@ -73,7 +73,7 @@ void func_82A00020(void)
 
 s32 func_82A00178(s32 arg0, u8 *arg1) {
     if ((arg0 != 0) && (arg0 == 1) && (UiImageNode_IsAnimationOnLastFrame(arg1) != 0)) {
-        UiImageNode_PlayAnimation(arg1, D_82A01898[guRandom() & 3]);
+        UiImageNode_PlayAnimation(arg1, sEyeAnimations[guRandom() & 3]);
     }
     return 0;
 }
@@ -132,10 +132,10 @@ void func_82A001DC(x0, y0, x1, y1)
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
 
-// One 0x10-byte record per D_82A01990 slot in D_82A019C8.
+// One 0x10-byte record per D_82A01990 slot in sControllerNodes.
 
 // Widget callback for slot arg1+0x20. Mode 0 saves the widget position into the slot's
-// D_82A019C8 record (angle = slot << 14). Mode 1 moves the widget to the record position plus
+// sControllerNodes record (angle = slot << 14). Mode 1 moves the widget to the record position plus
 // its offset when the slot's D_82A01A0A byte is set, draws a band from it to the slot's
 // D_82A01990 point, and for the selected slot (D_82A01990 word 0) centers the 0x74 image on
 // it in D_82A01998/D_82A0199A; otherwise it clears flag 0x2 at arg1+2.
@@ -148,7 +148,7 @@ s32 func_82A005D8(s32 arg0, u8 *arg1) {
     u16 *cursorImage;
     s32 offset;
 
-    node = &((Node_82A005D8 *)D_82A019C8)[slot];
+    node = &((Node_82A005D8 *)sControllerNodes)[slot];
     switch (arg0) {
         case 0:
             node->angle = slot << 14;
@@ -212,7 +212,7 @@ s32 func_82A0083C(s32 arg0, void *arg1) {
         break;
     case 1:
         if (D_82A01A0A[index * 4] != 0) {
-            entry = D_82A019C8 + index * 0x10;
+            entry = sControllerNodes + index * 0x10;
             *(s16 *)((u8 *)arg1 + 8) = *(s16 *)(entry + 8) + *(s16 *)(entry + 4);
         } else {
             *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD;
@@ -362,7 +362,7 @@ s32 func_82A00ABC(s32 arg0, u8 *arg1) {
 #else
             *(s16 *)(arg1 + 0x26) = func_82A00A04(*(&D_82A01A09 + index * 4), var_a1);
 #endif
-            entry = D_82A019C8 + index * 0x10;
+            entry = sControllerNodes + index * 0x10;
             // FAKE: dead test that splits the case-0 block; IDO then schedules the
             // case-1 index*4 shift into the beq delay slot. Diff score 160 without it.
             if (!entry) {
@@ -373,7 +373,7 @@ s32 func_82A00ABC(s32 arg0, u8 *arg1) {
         case 1:
             if (func_82A00A90(&D_82A01A08 + index * 4) != 0) {
                 *(u16 *)(arg1 + 2) |= 2;
-                entry = D_82A019C8 + index * 0x10;
+                entry = sControllerNodes + index * 0x10;
                 dx = *(s16 *)(entry + 0xC) - *(s16 *)(entry + 4);
                 dy = *(s16 *)(entry + 0xE) - *(s16 *)(entry + 6);
                 *(s16 *)(arg1 + 8) = *(s16 *)(entry + 8) + *(s16 *)(entry + 4) + dx;
@@ -454,7 +454,7 @@ void func_82A00C84(s32 arg0, s32 arg1) {
     node = UiTree_FindNode(sState.sceneB, 0x45594553); // 'EYES'
     UiNode_SetCallback(node, func_82A00178, 0);
     UiImageNode_SetAnimationCursor(node, D_82A01A18);
-    UiImageNode_PlayAnimation((u8 *)node, D_82A01898[0]);
+    UiImageNode_PlayAnimation((u8 *)node, sEyeAnimations[0]);
     for (i = 0; i < 4; i++) {
         UiNode_SetCallback(UiTree_FindNode(sState.sceneC, 0x504C4731 + i), func_82A007A0, i); // 'PLG1'
         UiNode_SetCallback(UiTree_FindNode(sState.sceneC, 0x434E5431 + i), func_82A005D8, i); // 'CNT1'

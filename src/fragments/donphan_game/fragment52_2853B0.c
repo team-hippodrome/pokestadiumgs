@@ -8,7 +8,7 @@
 
 /* mkdraft:func_86406EF0 begin */
 #include "fragment64_shared.h"
-extern void func_8003F210(void *, s32);
+extern void ModelAnim_SetAnimation(void *, s32);
 extern void Audio_PlaySoundForPlayer(s32, u8, void *);
 
 
@@ -21,7 +21,7 @@ void func_86406EF0(void) {
         break;
     case 2:
         if (D_87F119DC->unk_64 != 1) {
-            func_8003F210(((u8 *)D_87F119DC) + 0x24, 1);
+            ModelAnim_SetAnimation(((u8 *)D_87F119DC) + 0x24, 1);
             ModelAnim_SetFrame(((u8 *)D_87F119DC) + 0x24, (s16)(Math_NextLcg() % 7U));
         }
         *(f32 *)(node + 0x18) += 3.5f;
@@ -60,7 +60,7 @@ void func_8640708C(void) {
         if (node != NULL) {
             ModelRenderer_ClearDisplayObject(node + 0x24);
             Model_InitDisplayObject(node + 0x24, 0, -1, *(void **)((u8 *)D_86416C00 + 0x788 + i * 4));
-            func_8003F210(node + 0x24, 0);
+            ModelAnim_SetAnimation(node + 0x24, 0);
             ModelAnim_SetFrame(node + 0x24, (s16)(Math_NextLcg() & 0xF));
             rec = (u8 *)D_86416C00 + 0xCB8C + i * 0x5C;
             *(u8 **)(node + 0x20) = rec;

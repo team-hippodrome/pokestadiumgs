@@ -222,7 +222,7 @@ extern s32 D_87F0F640[];
 extern s32 D_87F0F650[];
 extern Gfx D_87F0F6C0[];
 extern s32 ResourceManager_GetTexture(s32, s32);
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 
 
 s32 func_87F02878(s32 arg0, s32 arg1) {
@@ -254,7 +254,7 @@ s32 func_87F02878(s32 arg0, s32 arg1) {
             segment->words.w0 = 0xFB000000;
             segment->words.w1 = _SHIFTL(tex[0x13], 16, 8) | _SHIFTL(tex[0x14], 8, 8) | _SHIFTL(tex[0x15], 0, 8) | _SHIFTL(tex[0x12], 24, 8); }
             gSPDisplayList(D_800D0510++, D_87F0F6C0);
-            func_8003CD84();
+            GeoRender_ApplyMaterialState();
         }
     }
     return 1;
@@ -265,7 +265,7 @@ void func_87F029B8(s32 arg0, u8 arg1) {
     func_87F029EC(&D_87F119C0, (u8 *)arg0, arg1);
 }
 
-extern void *func_80040E80(void *, void *);
+extern void *process_geo_layout(void *, void *);
 extern void GeoNode_SetCallback(void *, s32 (*)(s32, u8 *), void *);
 extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
@@ -280,7 +280,7 @@ void func_87F029EC(void *arg0, u8 *arg1, u8 arg2) {
     pool = MainPool_AllocState(main_pool_get_available(), 0);
     *(u8 **)(arg1 + 20) = (u8 *)MainPool_AllocAligned(pool, 1584, 4);
     *(u8 **)(arg1 + 24) = (u8 *)MainPool_AllocAligned(pool, 96, 4);
-    *(void **)(arg1 + 28) = func_80040E80(pool, D_87F0F728);
+    *(void **)(arg1 + 28) = process_geo_layout(pool, D_87F0F728);
     MainPool_FinalizeAllocation(pool);
     ResourceManager_LoadTextureFile(434);
     func_87F0252C(arg0, (F2684State *)arg1, *(u8 **)(arg1 + 20), 4);

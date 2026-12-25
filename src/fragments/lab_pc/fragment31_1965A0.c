@@ -197,7 +197,7 @@ void func_882235CC(void) {
 
 
 
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern void Font_DrawString(void *, s32, s32, s32, s32);
 #define ST ((u8 *)D_88234850)
 #define F(o, t) (*(t *)(ST + (o)))
@@ -284,7 +284,7 @@ void func_88223850(void) {
     func_88002EC0(US_JP(0x126, 0x11E), 0x19F, 0x69, 0x11, 2);
     func_88000C2C((F(0xE, s16) == 0 && F(0x26, s16) == 0) ? 0 : 1, US_JP(0x141, 0x139), 0xC4, US_JP(0x153, 0x14B), 0xC4,
                   ((u16)F(0x10, u16) - F(0x12, u8) == F(0xE, s16)) ? 0 : 1, US_JP(0x153, 0x14B), 0x1A3, US_JP(0x167, 0x15F), 0x1A3);
-    func_80006F70(&D_800D0510, US_JP(0x126, 0x11E), 0xD1, 0x69, 0xCE);
+    Gfx_SetScissorRect(&D_800D0510, US_JP(0x126, 0x11E), 0xD1, 0x69, 0xCE);
     g = D_800D0510++;
     g->words.w1 = 0;
     g->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8);
@@ -304,7 +304,7 @@ void func_88223850(void) {
         func_880006E0(func_88000510(buf, c));
         Font_DrawString(D_8800687C, US_JP(0x145, 0x13D), y, Type_GetName(c), 1);
     }
-    func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
+    Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
     Font_SetActive(4, 1);
     func_880006E0(&D_88005FA0);
     Font_DrawString(D_8800687C, US_JP(0xB2, 0xAA), 0x9D, Text_GetString(0x25, 0x34), 1);

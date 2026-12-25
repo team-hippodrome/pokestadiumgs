@@ -25,7 +25,7 @@ void func_87E12120(void) {
     }
 }
 
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 
 void func_87E121AC(s32 arg0, s32 arg1) {
     S1_unk_D_86002F58_004_000 *var_v0;
@@ -60,7 +60,7 @@ void func_87E121AC(s32 arg0, s32 arg1) {
         }
         gSPSegment(D_800D0510++, 15, Texture_GetData(*(void **)(var_a3 + 4)));
         gSPDisplayList(D_800D0510++, *(Gfx **)(var_a3 + 8));
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
 }
 extern void *func_87F025B8(void *, void (*)(void));

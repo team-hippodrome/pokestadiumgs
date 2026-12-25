@@ -166,9 +166,9 @@ void func_88221C54(void) {
     }
 }
 
-extern void func_889033FC(void *, void *);
+extern void LabPC_DrawSelectableTextList(void *, void *);
 void func_88221F28(void) {
-    func_889033FC(*(void **)D_88234830, (u8 *)D_88234830 + 4);
+    LabPC_DrawSelectableTextList(*(void **)D_88234830, (u8 *)D_88234830 + 4);
 }
 
 typedef struct {

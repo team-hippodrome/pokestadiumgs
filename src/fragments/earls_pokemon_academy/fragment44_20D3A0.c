@@ -8,7 +8,7 @@ extern void _bzero(s32 *, s32);
 extern void _bzero(s32 *, s32);
 
 
-extern void func_8AC01160(s16, s16, s16, s16);
+extern void Fragment43_DrawDarkOverlayRect(s16, s16, s16, s16);
 s32 func_8AF1F130(s32 arg0, Func8AF1F130Arg *arg1) {
     struct { s32 pad[2]; s16 angles[2]; } scratch;
     s32 type;
@@ -30,7 +30,7 @@ s32 func_8AF1F130(s32 arg0, Func8AF1F130Arg *arg1) {
                 s16 y;
                 x = scratch.angles[0] + arg1->x;
                 y = scratch.angles[1] + arg1->y;
-                func_8AC01160(x, y, arg1->z, arg1->w);
+                Fragment43_DrawDarkOverlayRect(x, y, arg1->z, arg1->w);
             }
         }
     }

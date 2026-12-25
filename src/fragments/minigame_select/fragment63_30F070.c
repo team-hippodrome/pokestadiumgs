@@ -448,7 +448,7 @@ s32 func_87E0C664(s32 *arg0) {
 }
 
 /* mkdraft:func_87E0C6CC begin */
-extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
+extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 
 
 void func_87E0C6CC(void *arg0) {
@@ -459,7 +459,7 @@ void func_87E0C6CC(void *arg0) {
     s32 var_s0;
 
     temp_s1 = *(void **)((u8 *)arg0 + 0xC);
-    func_80007444(&D_800D0510, 0, 0, 0x7C, 0x1C, 0xFFFE);
+    GfxImage_FillRectangle(&D_800D0510, 0, 0, 0x7C, 0x1C, 0xFFFE);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetTextureFilter(D_800D0510++, G_TF_POINT);
     gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0);

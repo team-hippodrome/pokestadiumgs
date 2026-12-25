@@ -33,7 +33,7 @@ void func_88229138(void) {
 /* mkdraft:func_882291A4 begin */
 
 
-extern s32 func_8005A228(s8);
+extern s32 GbTower_PollPortState(s8);
 extern s32 Text_FormatString(void *, s32, s32, s32);
 extern s32 Text_GetString(s32, s32);
 extern s32 Envelope_Advance(void *);
@@ -50,7 +50,7 @@ void func_882291A4(void) {
     if (((unk_D_882348B0 *)D_882348B0)->unk_1AE != 0) {
         if (((unk_D_882348B0 *)D_882348B0)->unk_1AE == (((unk_D_882348B0 *)D_882348B0)->unk_1AD + 2)) {
             if (((unk_D_882348B0 *)D_882348B0)->unk_1AF == 1) {
-                switch (func_8005A228(D_88006868)) {
+                switch (GbTower_PollPortState(D_88006868)) {
                 case 1:
                     ((unk_D_882348B0 *)D_882348B0)->unk_1B1 = 1;
                     break;
@@ -84,7 +84,7 @@ void func_882291A4(void) {
                     ((unk_D_882348B0 *)D_882348B0)->unk_1AF = 1;
                     Audio_PlayCue(0x61);
                     ((unk_D_882348B0 *)D_882348B0)->unk_1B1 = 2;
-                    switch (func_8005A228(D_88006868)) {
+                    switch (GbTower_PollPortState(D_88006868)) {
                     case 1:
                         ((unk_D_882348B0 *)D_882348B0)->unk_1B1 = 1;
                         break;

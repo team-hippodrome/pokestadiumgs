@@ -1006,7 +1006,7 @@ void BattleAnim_ConfigureGuardedCategoryCamera(ActivePokemon *arg0) {
         if (BattleDispatch_IsSideSleeping(BattleActor_GetSideIndex(arg0)) != 0) blocked = 1;
         if (BattleDispatch_IsSideFrozen(BattleActor_GetSideIndex(arg0)) != 0) blocked = 1;
         if (blocked == 0) {
-            func_84113658(arg0);
+            BattleAnim_LoadSpeciesCameraPreset(arg0);
             BattleSnapshot_SetDuration(50);
             sMainCamController->unk_98 = 39;
             BattleAnim_SetMainCameraStageSet(arg0, 12);
@@ -1146,8 +1146,8 @@ void BattleAnim_BeginMoveExecution(ActivePokemon *a) {
     a->unk_5C8[sActiveActorCallbackSlot] = sActorCallbackNoop;
 }
 
-extern void func_84123F60(ActivePokemon *, s32);
-extern void func_84124104(ActivePokemon *, s32);
+extern void BattleAnim_InitMovementByType(ActivePokemon *, s32);
+extern void BattleAnim_UpdateMovementByType(ActivePokemon *, s32);
 /* Advances a standard move's timeline: starts anim/announcer, triggers critical flash, VFX, camera shake, metallic env-map, movement transform, and completion. */
 void BattleAnim_UpdateMoveTimeline(ActivePokemon *arg0) {
     if (arg0->unk_7E8 == 0) {
@@ -1156,7 +1156,7 @@ void BattleAnim_UpdateMoveTimeline(ActivePokemon *arg0) {
         BattleAnim_SetActorEventTrack(arg0, arg0->unk_617);
         BattleAnim_SetActorEventFrame(arg0, arg0->unk_61B);
         BattleAnim_SetActorFrameWithVoice(arg0, arg0->unk_61B);
-        if (arg0->unk_618 == 185) func_84123F60(arg0, arg0->unk_61F);
+        if (arg0->unk_618 == 185) BattleAnim_InitMovementByType(arg0, arg0->unk_61F);
         if (arg0->unk_618 == 173 && (sActiveSnapshotPtr->sides[BattleActor_GetSideIndex(arg0)].status & 7) != 0) BattleAnim_ApplySleepPose(arg0);
     }
     if (arg0->unk_620 == arg0->unk_7E8 && (sActiveSnapshotPtr->animFlags & 8) != 0) {
@@ -1170,7 +1170,7 @@ void BattleAnim_UpdateMoveTimeline(ActivePokemon *arg0) {
             BattleAnim_ResumeActorAnimation(arg0);
             BattleAnim_ReleaseOwnerPersistentEffects(arg0);
         }
-        if (arg0->unk_618 != 185 && arg0->unk_618 != 187) func_84123F60(arg0, arg0->unk_61F);
+        if (arg0->unk_618 != 185 && arg0->unk_618 != 187) BattleAnim_InitMovementByType(arg0, arg0->unk_61F);
         BattleCam_SetShakeAmplitude(0.0f);
         if (arg0->unk_618 == 89 || arg0->unk_618 == 90) BattleCam_SetShakeAmplitude(45.0f);
         if (arg0->unk_618 == 222 || arg0->unk_618 == 175 || arg0->unk_618 == 218 || arg0->unk_618 == 216) BattleCam_SetShakeAmplitude(55.0f);
@@ -1249,12 +1249,12 @@ void BattleAnim_UpdateMoveTimeline(ActivePokemon *arg0) {
         }
     }
     if (arg0->unk_618 == 185) {
-        if (arg0->unk_7E8 > 0) func_84124104(arg0, arg0->unk_61F);
+        if (arg0->unk_7E8 > 0) BattleAnim_UpdateMovementByType(arg0, arg0->unk_61F);
     } else if (arg0->unk_618 == 187) {
-        if (arg0->unk_7E8 == arg0->unk_619 + 51) func_84123F60(arg0, arg0->unk_61F);
-        if (arg0->unk_7E8 >= arg0->unk_619 + 51) func_84124104(arg0, arg0->unk_61F);
+        if (arg0->unk_7E8 == arg0->unk_619 + 51) BattleAnim_InitMovementByType(arg0, arg0->unk_61F);
+        if (arg0->unk_7E8 >= arg0->unk_619 + 51) BattleAnim_UpdateMovementByType(arg0, arg0->unk_61F);
     } else {
-        if (arg0->unk_7E8 >= arg0->unk_619) func_84124104(arg0, arg0->unk_61F);
+        if (arg0->unk_7E8 >= arg0->unk_619) BattleAnim_UpdateMovementByType(arg0, arg0->unk_61F);
     }
 }
 
@@ -1348,11 +1348,11 @@ void BattleAnim_UpdateAscentPhase(ActivePokemon *arg0) {
         BattleAnim_SignalPrimaryEventFlag(arg0);
         BattleAnim_QueueMoveCharge(a->unk_618, a, BattleActor_GetOpponent(arg0));
         Audio_PlayMoveSound(sActiveSnapshotPtr->moveId, a->unk_658, 4);
-        func_84123F60(a, a->unk_61F);
+        BattleAnim_InitMovementByType(a, a->unk_61F);
     }
     trigger = (u8) a->unk_619;
     elapsed = a->unk_7E8;
-    if (elapsed >= trigger) func_84124104(a, a->unk_61F);
+    if (elapsed >= trigger) BattleAnim_UpdateMovementByType(a, a->unk_61F);
     if (a->displayObject.unk_024.y - a->unk_650 >= 200.0f) {
         BattleAnim_SignalPrimaryEventFlag(arg0);
         a->displayObject.unk_024.y = a->unk_650 + 200.0f;
@@ -1476,7 +1476,7 @@ void BattleAnim_UpdateBurrowTransition(ActivePokemon *arg0) {
         break;
     case 1:
         if (!(arg0->displayObject.modelId == 50 || arg0->displayObject.modelId == 51)) {
-            func_84123F60(arg0, arg0->unk_61F);
+            BattleAnim_InitMovementByType(arg0, arg0->unk_61F);
             BattleAnim_QueueMoveCharge(arg0->unk_618, arg0, BattleActor_GetOpponent(arg0));
         }
         if (sMainCamController->unk_98 != 33) {
@@ -1493,7 +1493,7 @@ void BattleAnim_UpdateBurrowTransition(ActivePokemon *arg0) {
         arg0->unk_7F4 |= 16;
         break;
     case 2:
-        if (!(arg0->displayObject.modelId == 50 || arg0->displayObject.modelId == 51)) func_84124104(arg0, arg0->unk_61F);
+        if (!(arg0->displayObject.modelId == 50 || arg0->displayObject.modelId == 51)) BattleAnim_UpdateMovementByType(arg0, arg0->unk_61F);
         if ((arg0->displayObject.modelId == 50 || arg0->displayObject.modelId == 51)) BattleAnim_UpdateDiglettBurrowFinish(arg0);
         else BattleAnim_UpdateDigSinkDepth(arg0);
         break;
@@ -1988,14 +1988,14 @@ void BattleAnim_BeginMoveAnimation(ActivePokemon *arg0) {
     arg0->unk_5C8[sActiveActorCallbackSlot] = sActorCallbackNoop;
 }
 
-extern void func_84116BC0(ActivePokemon *);
+extern void BattleAnim_ConfigureAnimationCamera(ActivePokemon *);
 /* Polls hit resources and initializes the target's hit-reaction animation, duration, camera, and announcer call based on snapshot command. */
 void BattleAnim_InitializeCategoryAction(ActivePokemon *arg0) {
     s16 duration;
     if (BattleAnim_TryCommitLoadedResources(arg0) == 0) return;
     if (sActiveSnapshotPtr->command != 16 && sActiveSnapshotPtr->command != 20 && sActiveSnapshotPtr->command != 75) BattleAnim_SyncActiveSubstituteModel(arg0);
     BattleAnim_PlayActorCueRecord(BattleActor_GetOpponent(arg0), 251);
-    func_84116BC0(arg0);
+    BattleAnim_ConfigureAnimationCamera(arg0);
     arg0->unk_7F6 = 0;
     arg0->unk_7E8 = 0;
     switch (sActiveSnapshotPtr->command) {
@@ -2250,7 +2250,7 @@ void BattleAnim_UpdateUndergroundHitReaction(ActivePokemon *arg0) {
         if (BattleScene_U16ArrayContains(arg0->unk_618, sLassoSqueezeHitMoves, 10) == 0) {
             BattleAnim_QueueMoveImpactChecked(arg0->unk_618, BattleActor_GetOpponent(arg0), arg0);
         }
-        func_84123F60(arg0, arg0->unk_61F);
+        BattleAnim_InitMovementByType(arg0, arg0->unk_61F);
         BattleAnim_DispatchActionFeedback(arg0);
     }
     BattleAnim_ApplyHitCameraShake(arg0);
@@ -2273,7 +2273,7 @@ void BattleAnim_UpdateFlyingHitReaction(ActivePokemon *arg0) {
     }
     if (BattleAnim_ShouldTriggerHitEffect(arg0)) {
         BattleAnim_QueueMoveImpactChecked(arg0->unk_618, BattleActor_GetOpponent(arg0), arg0);
-        func_84123F60(arg0, arg0->unk_61F);
+        BattleAnim_InitMovementByType(arg0, arg0->unk_61F);
         BattleAnim_DispatchActionFeedback(arg0);
     }
     BattleAnim_ApplyHitCameraShake(arg0);
@@ -2310,7 +2310,7 @@ void BattleAnim_UpdateTimedMoveEvents(ActivePokemon *arg0) {
     BattleAnim_TriggerCriticalHitVfx(arg0);
     if (BattleAnim_ShouldTriggerHitEffect(arg0) != 0) {
         BattleAnim_QueueMoveImpactChecked(arg0->unk_618, BattleActor_GetOpponent(arg0), arg0);
-        func_84123F60(arg0, arg0->unk_61F);
+        BattleAnim_InitMovementByType(arg0, arg0->unk_61F);
         switch (sActiveSnapshotPtr->command) {
         case 16: Audio_PlayBattleSfx(17, 0, 0); break;
         case 20: Audio_PlayBattleSfx(18, 0, 0); break;
@@ -2330,7 +2330,7 @@ void BattleAnim_UpdateTimedMoveEvents(ActivePokemon *arg0) {
         }
     }
     if (arg0->unk_7E8 >= arg0->unk_619) {
-        func_84124104(arg0, arg0->unk_61F);
+        BattleAnim_UpdateMovementByType(arg0, arg0->unk_61F);
     }
     if (arg0->unk_7E8 == arg0->unk_619 + 10) BattleAnim_SignalSecondaryEventFlag(arg0);
     if (ModelAnim_IsFinished(&arg0->displayObject) != 0) {
@@ -2409,14 +2409,14 @@ void BattleAnim_UpdateFrozenTargetHit(ActivePokemon *arg0) {
         BattleAnim_QueueMoveImpactChecked(arg0->unk_618, BattleActor_GetOpponent(arg0), arg0);
         BattleAnim_DispatchActionFeedback(arg0);
         if (arg0->unk_618 != 0xCD) {
-            func_84123F60(arg0, arg0->unk_61F);
+            BattleAnim_InitMovementByType(arg0, arg0->unk_61F);
         }
     }
     BattleAnim_ApplyHitCameraShake(arg0);
     BattleAnim_TriggerLockOnHitCamera(arg0);
     BattleAnim_SignalHitCompletionTiming(arg0);
     if ((arg0->unk_618 != 0xCD) && (arg0->unk_7E8 >= arg0->unk_619)) {
-        func_84124104(arg0, arg0->unk_61F);
+        BattleAnim_UpdateMovementByType(arg0, arg0->unk_61F);
     }
     if (arg0->unk_7E8 == arg0->unk_619 + 10) {
         BattleAnim_SignalSecondaryEventFlag(arg0);
@@ -2656,7 +2656,7 @@ void BattleAnim_UpdateCategoryActionTimeline(ActivePokemon *arg0) {
             if ((sActiveSnapshotPtr->sides[BattleActor_GetSideIndex(arg0)].flags & 4) == 0) {
                 BattleAnim_QueueEventAnim(261, arg0);
                 Audio_PlayBattleSfx(30, 0, 0);
-                func_84123F60(arg0, 16);
+                BattleAnim_InitMovementByType(arg0, 16);
             }
             break;
         case 72:
@@ -2767,7 +2767,7 @@ void BattleAnim_UpdateCategoryActionTimeline(ActivePokemon *arg0) {
             break;
         }
     }
-    if (sActiveSnapshotPtr->command == 69 && arg0->unk_7E8 >= 2) func_84124104(arg0, 16);
+    if (sActiveSnapshotPtr->command == 69 && arg0->unk_7E8 >= 2) BattleAnim_UpdateMovementByType(arg0, 16);
     BattleAnim_ResetActorToIdlePose(arg0);
     if ((sActiveSnapshotPtr->sides[BattleActor_GetSideIndex(arg0)].status & 7) != 0) BattleAnim_LoopFullSleepAnim(arg0);
     if (arg0->unk_7E8 == 71) {
@@ -2841,7 +2841,7 @@ void BattleAnim_WaitWeatherOrParalysisLoad(ActivePokemon *arg0) {
                 BattleAnim_ResetActorToIdlePose(arg0);
                 sMainCamController->unk_98 = 0;
                 BattleAnim_SetMainCameraStageSet(arg0, 0);
-                func_84123F60(arg0, 0x17);
+                BattleAnim_InitMovementByType(arg0, 0x17);
             }
             arg0->unk_5C8[sActiveActorCallbackSlot] = sActorCallbackNoop;
         }
@@ -2897,7 +2897,7 @@ void BattleAnim_UpdateWeatherOrParalysis(ActivePokemon *arg0) {
         }
     }
     if (sActiveSnapshotPtr->command == 0x36) {
-        func_84124104(arg0, 0x17);
+        BattleAnim_UpdateMovementByType(arg0, 0x17);
     }
     switch (sActiveSnapshotPtr->command) {
         case 0x30:
@@ -3659,7 +3659,7 @@ void BattleAnim_UpdateTransformSequence(ActivePokemon *arg0) {
         BattleAnim_UpdateTransformCast(arg0);
         break;
     case 2:
-        func_8411AE08(arg0);
+        BattleAnim_RequestTransformModelLoad(arg0);
         break;
     case 3:
         BattleAnim_PollTransformModelLoad(arg0);

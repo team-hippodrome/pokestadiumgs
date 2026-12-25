@@ -14,7 +14,7 @@
 #include "36300.h"
 #include "fragment30_globals.h"
 extern void _bzero(void *, s32);
-extern void func_80006F70(Gfx **,s16,s16,s16,s16);
+extern void Gfx_SetScissorRect(Gfx **,s16,s16,s16,s16);
 extern void *func_88A00938(void *);
 extern s32 Font_DrawString(u8 *,s32,s32,const char *,s32);
 extern void func_882027F0(void *,s16,s16,s16,s32,s32,s32);
@@ -695,7 +695,7 @@ void func_8821F01C(void) {
         title=Text_FormatString(buffer,256,35,35);
         Font_DrawString(D_8800687C,x,y,title,1);break;
     }
-    func_80006F70(&D_800D0510,left,top,303,height);
+    Gfx_SetScissorRect(&D_800D0510,left,top,303,height);
     switch(D_882347F0->unk_00) {
     case 0:case 1:case 2:case 3:
         entry=(*(s16 *)(((u8 *)D_882347F0->unk_10) + 10))+(*(u8 ***)((u8 *)D_882347F0->unk_0C));
@@ -733,7 +733,7 @@ void func_8821F01C(void) {
             text=(void *)Item_GetName((*entry)[9]);Font_DrawString(D_8800687C,D_882347F0->text_x3,y,text,1);
         }break;
     }
-    func_80006F70(&D_800D0510,0,0,640,480);
+    Gfx_SetScissorRect(&D_800D0510,0,0,640,480);
     Font_EndDraw();
     func_880009A8(*(s32 *)(((u8 *)D_882347F0->unk_08)+44),left,(*(s16 *)(((u8 *)D_882347F0->unk_10) + 16)),303,D_882347F0->row_height,3,3);
     if(D_882347F0->delay!=0) {

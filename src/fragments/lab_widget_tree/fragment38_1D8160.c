@@ -109,7 +109,7 @@ s32 func_88902E4C(u32 *cursor, u8 *pokemon, s8 slot) {
     return func_88902CF0(cursor, pokemon, slot);
 }
 
-extern void func_8005F37C(s32, s32, s32, s32, s32);
+extern void GbSave_ReadRtcTimeWithSavedOffset(s32, s32, s32, s32, s32);
 
 s32 LabPC_FindLevelUpEvolution(u8 *pokemon, s32 use_clock) {
     u8 *rule;
@@ -136,7 +136,7 @@ s32 LabPC_FindLevelUpEvolution(u8 *pokemon, s32 use_clock) {
                         return rule[2];
                     }
                     if (use_clock != 0) {
-                        func_8005F37C((u8)D_88006868, (s32)&days, (s32)&hour, (s32)&minute, (s32)&second);
+                        GbSave_ReadRtcTimeWithSavedOffset((u8)D_88006868, (s32)&days, (s32)&hour, (s32)&minute, (s32)&second);
                         if (hour >= 4 && hour < 18) {
                             return ESPEON;
                         }

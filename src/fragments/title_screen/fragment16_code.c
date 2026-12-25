@@ -533,8 +533,8 @@ void func_82001304(void) {
     Font_EndDraw();
 }
 
-extern void func_80007444(void *, s32, s32, s32, s32, s32);
-extern void func_80006F70(void *, s32, s32, s32, s32);
+extern void GfxImage_FillRectangle(void *, s32, s32, s32, s32, s32);
+extern void Gfx_SetScissorRect(void *, s32, s32, s32, s32);
 // Scrolling ticker text: drawn twice side by side, moving left 2 px per frame
 // and wrapping once a full copy has scrolled off.
 void func_82001344(void) {
@@ -556,9 +556,9 @@ void func_82001344(void) {
     x = sTickerX;
     flag = 0;
     if (D_82001EBC > 0 && D_82001EBE > 0) {
-        func_80007444(&D_800D0510, *(s16 *)&D_82001EB8, *(s16 *)(&D_82001EB8 + 2), D_82001EBC, D_82001EBE, 1);
+        GfxImage_FillRectangle(&D_800D0510, *(s16 *)&D_82001EB8, *(s16 *)(&D_82001EB8 + 2), D_82001EBC, D_82001EBE, 1);
         flag = 1;
-        func_80006F70(&D_800D0510, *(s16 *)&D_82001EB8, *(s16 *)(&D_82001EB8 + 2), D_82001EBC, D_82001EBE);
+        Gfx_SetScissorRect(&D_800D0510, *(s16 *)&D_82001EB8, *(s16 *)(&D_82001EB8 + 2), D_82001EBC, D_82001EBE);
     }
     Font_ResetDrawState();
     Font_SetActive(0x10, 0);
@@ -571,7 +571,7 @@ void func_82001344(void) {
         sTickerX += w + 0x78;
     }
     if (flag != 0) {
-        func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
     }
 }
 
@@ -682,15 +682,11 @@ s32 func_8200180C(void) {
 // (func_82000098/func_8200180C, entering mode 2 on completion), mode 2 runs
 // the list/selection input handlers (case 4's body sits before case 3's in the
 // source because IDO lays case bodies out in source order and retail has
-// func_82001590's body at 0x8200193C, before func_82001590-of-D_82001EA0's
+// Fragment16_HandleSelectionInput's body at 0x8200193C, before Fragment16_HandleSelectionInput-of-D_82001EA0's
 // check at 0x82001988), and modes 3/5 finish the sequence through the fade.
 // Case numbers are the jump-table targets of jtbl_82001D30.
-// func_820016EC / func_82001590 are the linker aliases of
-// Fragment16_HandleListInput / Fragment16_HandleSelectionInput
-// (linker_scripts/us/aliases.ld); the alias spelling is used because the
-// retail relocation symbols carry those names.
-extern s32 func_820016EC();
-extern s32 func_82001590();
+extern s32 Fragment16_HandleListInput();
+extern s32 Fragment16_HandleSelectionInput();
 
 s32 func_8200182C(s32 arg0) {
     s32 var_s0;
@@ -716,7 +712,7 @@ s32 func_8200182C(s32 arg0) {
             }
             break;
         case 2:
-            switch (func_820016EC()) {
+            switch (Fragment16_HandleListInput()) {
                 case 1:
                     temp_v0_3 = (u8 *)(&D_82001C38) + (D_82001EAC << 3);
                     var_s0 = (*(s32 *)((u8 *)(temp_v0_3) + (4)));
@@ -739,7 +735,7 @@ s32 func_8200182C(s32 arg0) {
             }
             break;
         case 4:
-            temp_v0 = func_82001590();
+            temp_v0 = Fragment16_HandleSelectionInput();
             if (temp_v0 == 1) {
                 var_s0 = 5;
                 StageContext_SetClearColor(1);

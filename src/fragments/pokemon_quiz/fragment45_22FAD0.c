@@ -21,7 +21,7 @@ const char D_8AB11A80[] = "\n";
 
 extern s32 UiScript_Load(s32);
 extern void UiScript_LoadResources(s32, s32);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern void *func_8AC06D8C();
 extern void func_8AB01378(s32, void *, s16);
 extern s32 func_8AB00548(void);
@@ -39,7 +39,7 @@ extern s32 func_8AB01C04(s32, void *);
 //    when bit i of D_8AB11D0C[0xE] is set mark the record active (*(s16 *)slot
 //    = 1) and bump D_8AB12690.
 // 3. Allocate the menu object (D_8AB16CF0) from the main pool via
-//    UiScript_Build, stash func_80040E80's result in D_8AB16F78, and mark the
+//    UiScript_Build, stash process_geo_layout's result in D_8AB16F78, and mark the
 //    object with bits 0x1/0x2 of its 16-bit header field at +2.
 // 4. Create the four per-player children ("pli1".."pli4",
 //    D_8AB16CF8[0..3]) and for each one clear header bit 0, set it back when
@@ -93,7 +93,7 @@ void *func_8AB0A950(void) {
     UiScript_LoadResources(temp_v0, 0);
     temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
     D_8AB16CF0 = UiScript_Build(temp_v0_2, temp_v0);
-    D_8AB16F78 = func_80040E80(temp_v0_2, &D_8AB112A4);
+    D_8AB16F78 = process_geo_layout(temp_v0_2, &D_8AB112A4);
     MainPool_FinalizeAllocation(temp_v0_2);
     func_8AC06E98(D_8AB16CF0);
     D_8AB16CF0->unk_02 |= 1;
@@ -945,7 +945,7 @@ s32 func_8AB0C9B0(void) {
     return 0x37;
 }
 
-extern void func_8AB03ED4(void);
+extern void TextHighlight_AnimateScales(void);
 s32 func_8AB0C9B8(s32 arg0) {
     s32 result = 0x38;
     s16 *p;
@@ -958,7 +958,7 @@ s32 func_8AB0C9B8(s32 arg0) {
         break;
     case 1:
         *p += 1;
-        func_8AB03ED4();
+        TextHighlight_AnimateScales();
         if (*p >= 0xB) {
             func_8AB012A4();
             result = func_8AB0BACC(0);

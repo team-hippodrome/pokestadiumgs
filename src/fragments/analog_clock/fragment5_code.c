@@ -103,11 +103,11 @@ void func_83200484(void *arg0, u8 *arg1, void *arg2) {
 }
 /* mkdraft:func_83200484 end */
 
-extern void func_81804954(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4);
+extern void WidgetState_Initialize(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4);
 extern void WidgetTree_OpenMessagePanel_fragment4(void *arg0);
 void func_83200744(Frag5Resource *arg0, s32 arg1) {
     _bzero(arg0, 0x48);
-    func_81804954(arg0, 0, 2, D_83200D38, arg1);
+    WidgetState_Initialize(arg0, 0, 2, D_83200D38, arg1);
     WidgetTree_OpenMessagePanel_fragment4(arg0);
     arg0->active = 1;
     arg0->resource0 = ResourceManager_LoadImage(0x18);
@@ -118,7 +118,7 @@ void func_83200744(Frag5Resource *arg0, s32 arg1) {
     arg0->flags = 0;
 }
 
-extern void func_81804FD0(u8 *);
+extern void WidgetState_Update(u8 *);
 extern s32 func_81804A20(u8 *);
 extern void Audio_FadeOutMusic(s32);
 s32 func_832007D4(s32 arg0) {
@@ -133,7 +133,7 @@ s32 func_832007D4(s32 arg0) {
         }
         break;
     case 2:
-        func_81804FD0(D_83200DB0);
+        WidgetState_Update(D_83200DB0);
         if (((func_81804A20(D_83200DB0) != 0) &&
              ((D_80087200->buttonsPressed & 0x1000) != 0)) ||
             ((D_83200DB0[0x1D] == 0) &&
@@ -156,11 +156,11 @@ s32 func_832007D4(s32 arg0) {
 }
 
 extern void func_818017A8(void);
-extern void func_81805308(void *);
+extern void WidgetDefinitions_Draw(void *);
 void func_832008F0(s32 arg0) {
     BgStage_DrawFrame();
     func_818017A8();
-    func_81805308(D_83200DB0);
+    WidgetDefinitions_Draw(D_83200DB0);
     BgStage_AdvanceFrame();
 }
 

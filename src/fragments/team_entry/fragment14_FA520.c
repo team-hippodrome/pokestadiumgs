@@ -49,7 +49,7 @@ void func_81302438(void *arg0) {
 extern void func_8000612C(void);
 extern s32 BinArchive_Open(s32, s32, s32, s32);
 extern void func_81300830(void *, s32, u8 *, u8 *);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 s32 func_8130251C() {
     s32 pad[2]; // FAKE
     void *blk;
@@ -65,7 +65,7 @@ s32 func_8130251C() {
     D_81327800.unk_A174 = func_81600E28(blk, 1, 0x1C);
     MainPool_FinalizeAllocation(blk);
     func_81300830(D_81317800, D_81327800.unk_A178, D_81327800.unk_A17C, D_81327800.unk_A170);
-    func_800355E4(0x1B);
+    Audio_RequestIfChanged(0x1B);
 }
 
 
@@ -87,7 +87,7 @@ void func_8130267C(u8 *arg0) {
 }
 
 extern void Audio_FadeOutMusic(s32);
-extern s32 func_81300B50(void *);
+extern s32 Fragment14_GetSelectionExitStatus(void *);
 extern s32 D_81311D60;
 
 
@@ -104,7 +104,7 @@ s32 func_813026D0(s32 arg0) {
         }
         break;
     case 1:
-        switch (func_81300B50(D_81317800)) {
+        switch (Fragment14_GetSelectionExitStatus(D_81317800)) {
         case -1:
             Audio_FadeOutMusic(10);
             D_81331984 = 1;

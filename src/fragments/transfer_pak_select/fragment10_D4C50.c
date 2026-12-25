@@ -31,7 +31,7 @@ void func_82800020(u8 *arg0, s16 *arg1, s32 arg2) {
 void func_828000CC(u8 *arg0) {
     s32 flags;
 
-    func_800088DC();
+    BgStage_DrawFrame();
     func_81607408();
     // Word at +4 of the s16 parameter block that func_82800020 stores at +0xB8.
     flags = *(s32 *)(*(u8 **)(arg0 + 0xB8) + 4);
@@ -170,7 +170,7 @@ s32 func_828001FC(u8 *arg0)
 }
 
 /* mkdraft:fragment10_main begin */
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern void StageContext_Activate(s32);
 extern void StageLoader_EmitSegments(void);
@@ -187,7 +187,7 @@ s32 fragment10_main(s32 arg0, s16 *arg1) {
     main_pool_push_state(0x43535050);
     if ((*(s32 *)(arg1 + 2) << 5) >= 0) {
         Gfx_InitDisplayListBuffers(0x10000, 0);
-        configuration = func_800082E0(1, 0, 2, 0, 2, 1);
+        configuration = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     }
     ResourceManager_Init(0x107);
     func_816031AC();

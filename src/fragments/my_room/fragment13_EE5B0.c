@@ -186,10 +186,10 @@ void func_824009AC(void) {
         }
         func_816018CC(0);
         func_81600954(D_8240AA68);
-        func_82406A78(D_824090A0, D_8240AA68);
+        Fragment13_UpdateGroupScene(D_824090A0, D_8240AA68);
         func_81600B30(D_8240AA68);
         func_82400438(&D_82409308);
-        func_82407228(D_824090A0, &D_82409308, D_82409FC0);
+        Fragment13_SyncSceneSelections(D_824090A0, &D_82409308, D_82409FC0);
         func_82400880();
         state = func_824008C4(state);
     } while (state != 3);

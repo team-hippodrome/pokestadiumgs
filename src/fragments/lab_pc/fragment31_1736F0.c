@@ -473,7 +473,7 @@ void func_88200EDC(void) {
 /* mkdraft:func_88201048 begin */
 extern s8 D_88006868;
 extern s32 GbSave_CommitAll(s32);
-extern void func_8005ADD8(s32);
+extern void GbTower_StartPortSession(s32);
 extern void GbSave_RequirePakPresent(s32);
 extern void Save_FlushBank(s32);
 
@@ -482,7 +482,7 @@ extern void Save_FlushBank(s32);
 // D_88233750 is zero, re-reading the byte after every probe because the probe can
 // clear its own field. When any field's low bit is set (0x55) it also services the
 // GB Tower port D_88006868 through GbSave_CommitAll, GbSave_RequirePakPresent and
-// func_8005ADD8, then walks the three mask bytes at D_88233754 and passes slot+1
+// GbTower_StartPortSession, then walks the three mask bytes at D_88233754 and passes slot+1
 // to Save_CommitBankRecords and Save_FlushBank for each byte with a bit in common with the
 // state byte. Returns 1 when D_882345E0 is zero or the port query succeeded; on
 // success the state byte and D_88233750 are cleared, otherwise D_88233750 is set.
@@ -526,7 +526,7 @@ s32 func_88201048(void) {
                 GbSave_RequirePakPresent(D_88006868);
             }
             if (ret != 0) {
-                func_8005ADD8(D_88006868);
+                GbTower_StartPortSession(D_88006868);
             }
         }
         var_s2 = &D_88233754;

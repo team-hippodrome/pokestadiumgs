@@ -223,7 +223,7 @@ s32 func_jp_8006AD50(s32 arg0, unk_D_8009DF70 *arg1, s8 (*arg2)[EVENT_NAME_LENGT
         sides[i] = main_pool_alloc(0x208, 0);
     }
     Audio_SetModeBlocking(7, 0, 0);
-    func_800355E4(0x41);
+    Audio_RequestIfChanged(0x41);
     Fragment_Load((((u32)D_81A00000 & 0x0FF00000) >> 20) - 0x10, fragment3_ROM_START, fragment3_ROM_END);
     Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 0x10, fragment11_ROM_START, fragment12_ROM_START);
     Fragment_Load((((u32)D_81800000 & 0x0FF00000) >> 20) - 0x10, fragment4_ROM_START, fragment5_ROM_START);
@@ -384,7 +384,7 @@ void Game_State18_Run(void) {
             case 6:
                 Audio_SelectStageAudioConfig(BattleSetup_GetStage());
                 Audio_SetModeBlocking(8, func_8006A51C(BattleSetup_GetRules()), 0xB);
-                func_800355E4(0x5A);
+                Audio_RequestIfChanged(0x5A);
                 Fragment_Load((((u32)D_81100000 & 0x0FF00000) >> 20) - 0x10, fragment27_ROM_START,
                               fragment28_ROM_START);
                 if (Fragment_LoadAndCall((((u32)D_84100000 & 0x0FF00000) >> 20) - 0x10, fragment79_ROM_START,

@@ -180,7 +180,7 @@ extern void *BattleSetup_BuildOrderSelectArgs(void);
 extern s32 BattleSetup_GetStage(void);
 extern s32 BattleSetup_GetRules(void);
 extern s32 func_8006A51C(s32);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern void *BattleSetup_BuildBattleArgs(void);
 extern u8 *func_8006C644(void);
 extern s32 func_8006A328(u16);
@@ -276,7 +276,7 @@ void Game_State16_FreeBattle(void) {
             Audio_SelectStageAudioConfig(BattleSetup_GetStage());
             state = 8;
             Audio_SetModeBlocking(8, func_8006A51C(BattleSetup_GetRules()), 0xA);
-            func_800355E4(0x5A);
+            Audio_RequestIfChanged(0x5A);
             Fragment_Load((((u32)D_81100000 & 0x0FF00000) >> 20) - 0x10, fragment27_ROM_START, fragment28_ROM_START);
             temp_s0 = BattleSetup_GetStage();
             Fragment_LoadAndCall((((u32)D_84100000 & 0x0FF00000) >> 20) - 0x10, fragment79_ROM_START, fragment80_ROM_START, temp_s0, BattleSetup_BuildBattleArgs());

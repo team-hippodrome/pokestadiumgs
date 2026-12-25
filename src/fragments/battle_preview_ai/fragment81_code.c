@@ -242,13 +242,13 @@ s32 MoveRules_MatchesEffect_fragment81(u8 move) {
     return 0;
 }
 
-extern u8 func_80063838(u8, u8);
+extern u8 Pokemon_GetBaseStat(u8, u8);
 s32 func_84300648(u8 arg0) {
     u16 result = 0;
     s32 index;
 
     for (index = 0; index < 6; index++) {
-        result += func_80063838(arg0, index);
+        result += Pokemon_GetBaseStat(arg0, index);
     }
     return result;
 }
@@ -561,7 +561,6 @@ u8 func_843013A4(u8 *arg0) {
     return result;
 }
 
-extern u8 Pokemon_GetBaseStat(u8, u8);
 u8 MoveSelection_ChooseFourth_fragment81(u8 *mon) {
     s32 i;
     u8 species;

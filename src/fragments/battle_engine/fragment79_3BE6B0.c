@@ -2,17 +2,17 @@
 #include "fragment79.h"
 
 extern void BattleCom_CalcMoveExecutionChance(u8 *, u8);
-extern void func_84150268(u8 *, u8);
+extern void BattlePlan_UpdateMoveAccuracy(u8 *, u8);
 extern void BattleCom_PlanMoveDamageAndHeal(u8 *, u8);
 extern void BattleCom_ScoreMoveSecondaryEffect(u8 *, u8);
-extern void func_8414D348(u8 *, u8);
+extern void BattleEffects_PlanResidualDamage(u8 *, u8);
 /* Evaluates one side's execution chance, accuracy, damage/recovery, secondary effects, and residual damage for a branch. */
 void BattleCom_EvalSideTurnStep(u8 *arg0, u8 arg1) {
     BattleCom_CalcMoveExecutionChance(arg0, (u8)arg1);
-    func_84150268(arg0, (u8)arg1);
+    BattlePlan_UpdateMoveAccuracy(arg0, (u8)arg1);
     BattleCom_PlanMoveDamageAndHeal(arg0, (u8)arg1);
     BattleCom_ScoreMoveSecondaryEffect(arg0, (u8)arg1);
-    func_8414D348(arg0, (u8)arg1);
+    BattleEffects_PlanResidualDamage(arg0, (u8)arg1);
 }
 
 /* mkdraft:BattleCom_SimulateStayBranches begin */

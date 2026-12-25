@@ -5,11 +5,11 @@
 extern void _bzero(void *, s32);
 
 
-extern void func_8005FC7C(s32, u8, u8);
-extern u8 * func_8005FA1C(s32);
+extern void GbSave_SetRoomMapBlock(s32, u8, u8);
+extern u8 * GbSave_GetRoomDecorations(s32);
 extern u8 func_800648A0(u8);
 // Selected-decoration fields 0..3 are bed, carpet, plant, and poster.
-// func_8005FA1C selects these save bytes; func_8005FC7C writes saved room-map blocks.
+// GbSave_GetRoomDecorations selects these save bytes; GbSave_SetRoomMapBlock writes saved room-map blocks.
 //@src/585D0.c
 void RoomDecor_SetBed_fragment87(u8 slot, u8 decoration, s32 update_map) {
     u8 *decorations;
@@ -17,7 +17,7 @@ void RoomDecor_SetBed_fragment87(u8 slot, u8 decoration, s32 update_map) {
     s32 save_index;
 
     save_index = slot;
-    decorations = func_8005FA1C(save_index);
+    decorations = GbSave_GetRoomDecorations(save_index);
     if (decoration < 2 || decoration >= 6) {
         decoration = 0;
     }
@@ -28,7 +28,7 @@ void RoomDecor_SetBed_fragment87(u8 slot, u8 decoration, s32 update_map) {
         } else {
             block_id = func_800648A0(1);
         }
-        func_8005FC7C(save_index, 19, block_id);
+        GbSave_SetRoomMapBlock(save_index, 19, block_id);
     }
 }
 
@@ -38,7 +38,7 @@ void RoomDecor_SetCarpet_fragment87(u8 slot, u8 decoration, s32 update_map) {
     s32 save_index;
 
     save_index = slot;
-    decorations = func_8005FA1C(save_index);
+    decorations = GbSave_GetRoomDecorations(save_index);
     if (decoration < 7 || decoration >= 11) {
         decoration = 0;
     }
@@ -49,10 +49,10 @@ void RoomDecor_SetCarpet_fragment87(u8 slot, u8 decoration, s32 update_map) {
         } else {
             block_id = func_800648A0(6);
         }
-        func_8005FC7C(save_index, 7, block_id);
-        func_8005FC7C(save_index, 13, block_id + 1);
-        func_8005FC7C(save_index, 14, block_id + 2);
-        func_8005FC7C(save_index, 15, block_id + 1);
+        GbSave_SetRoomMapBlock(save_index, 7, block_id);
+        GbSave_SetRoomMapBlock(save_index, 13, block_id + 1);
+        GbSave_SetRoomMapBlock(save_index, 14, block_id + 2);
+        GbSave_SetRoomMapBlock(save_index, 15, block_id + 1);
     }
 }
 
@@ -62,7 +62,7 @@ void RoomDecor_SetPlant_fragment87(u8 slot, u8 decoration, s32 update_map) {
     s32 save_index;
 
     save_index = slot;
-    decorations = func_8005FA1C(save_index);
+    decorations = GbSave_GetRoomDecorations(save_index);
     if (decoration < 12 || decoration >= 15) {
         decoration = 0;
     }
@@ -73,7 +73,7 @@ void RoomDecor_SetPlant_fragment87(u8 slot, u8 decoration, s32 update_map) {
         } else {
             block_id = func_800648A0(11);
         }
-        func_8005FC7C(save_index, 22, block_id);
+        GbSave_SetRoomMapBlock(save_index, 22, block_id);
     }
 }
 
@@ -83,7 +83,7 @@ void RoomDecor_SetPoster_fragment87(u8 slot, u8 decoration, s32 update_map) {
     s32 save_index;
 
     save_index = slot;
-    decorations = func_8005FA1C(save_index);
+    decorations = GbSave_GetRoomDecorations(save_index);
     if (decoration >= 16 && decoration < 20) {
         GbSave_SetEventFlag(save_index, 716);
     } else {
@@ -97,11 +97,11 @@ void RoomDecor_SetPoster_fragment87(u8 slot, u8 decoration, s32 update_map) {
         } else {
             block_id = func_800648A0(15);
         }
-        func_8005FC7C(save_index, 10, block_id);
+        GbSave_SetRoomMapBlock(save_index, 10, block_id);
     }
 }
 
-extern u8 *func_8005FD24(s32);
+extern u8 *GbSave_GetRoomSpriteIds(s32);
 extern u8 func_8005D92C(s32);
 extern void func_8005FDB0(s32, s32, s32);
 void func_81B002EC(u8 arg0, u8 arg1, s32 arg2) {
@@ -111,8 +111,8 @@ void func_81B002EC(u8 arg0, u8 arg1, s32 arg2) {
     s32 temp_s0;
 
     temp_s0 = arg0;
-    sp2C = func_8005FA1C(temp_s0);
-    sp28 = func_8005FD24(temp_s0);
+    sp2C = GbSave_GetRoomDecorations(temp_s0);
+    sp28 = GbSave_GetRoomSpriteIds(temp_s0);
     if (func_8005D92C(temp_s0) == 7) {
         sp27 = 1;
     } else {
@@ -142,8 +142,8 @@ void func_81B003EC(u8 arg0, u8 arg1, s32 arg2) {
     s32 temp_s0;
 
     temp_s0 = arg0;
-    sp2C = func_8005FA1C(temp_s0);
-    sp28 = func_8005FD24(temp_s0);
+    sp2C = GbSave_GetRoomDecorations(temp_s0);
+    sp28 = GbSave_GetRoomSpriteIds(temp_s0);
     if (func_8005D92C(temp_s0) == 7) {
         sp27 = 2;
     } else {
@@ -173,8 +173,8 @@ void func_81B004EC(u8 arg0, u8 arg1, s32 arg2) {
     s32 temp_s0;
 
     temp_s0 = arg0;
-    sp2C = func_8005FA1C(temp_s0);
-    sp28 = func_8005FD24(temp_s0);
+    sp2C = GbSave_GetRoomDecorations(temp_s0);
+    sp28 = GbSave_GetRoomSpriteIds(temp_s0);
     if (func_8005D92C(temp_s0) == 7) {
         sp27 = 3;
     } else {
@@ -204,8 +204,8 @@ void func_81B005EC(u8 arg0, u8 arg1, s32 arg2) {
     s32 temp_s0;
 
     temp_s0 = arg0;
-    sp2C = func_8005FA1C(temp_s0);
-    sp28 = func_8005FD24(temp_s0);
+    sp2C = GbSave_GetRoomDecorations(temp_s0);
+    sp28 = GbSave_GetRoomSpriteIds(temp_s0);
     if (func_8005D92C(temp_s0) == 7) {
         sp27 = 4;
     } else {
@@ -258,7 +258,7 @@ s32 func_81B00764(u8 arg0) {
 extern Fragment87MapObjectTemplate D_81B00FB0, D_81B00FC0, D_81B00FD0, D_81B00FE0;
 extern Fragment87ActorTemplate D_81B00FF0, D_81B01018, D_81B01040, D_81B01068;
 extern u8 *GbSave_GetMapObjectPtr(s32, u8);
-extern u8 * func_8005FE58(s32, u8);
+extern u8 * GbSave_GetMapActor(s32, u8);
 void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     u8 *decorations;
     u8 *sprites;
@@ -270,8 +270,8 @@ void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     u8 *map_objects;
 
     save_index = slot;
-    decorations = func_8005FA1C(save_index);
-    sprites = func_8005FD24(save_index);
+    decorations = GbSave_GetRoomDecorations(save_index);
+    sprites = GbSave_GetRoomSpriteIds(save_index);
     is_crystal = func_8005D92C(save_index) == 7;
     next_object = 1;
     if (is_crystal) {
@@ -279,7 +279,7 @@ void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     } else {
         map_slot = 2;
     }
-    actors = func_8005FE58(save_index, 1);
+    actors = GbSave_GetMapActor(save_index, 1);
     map_objects = GbSave_GetMapObjectPtr(save_index, map_slot);
     _bzero(actors, 160);
     RoomDecor_ClearSpriteList();
@@ -368,9 +368,9 @@ void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     }
 }
 
-extern u8 func_8005FAB4(s32);
-extern u8 func_8005FB40(s32);
-extern u8 func_8005FFB4(s32, u8);
+extern u8 GbSave_GetSavedMapX(s32);
+extern u8 GbSave_GetSavedMapY(s32);
+extern u8 GbSave_GetRoomDecoration(s32, u8);
 // Restore the saved 30-block room view and player object, then reapply all decorations.
 void RoomDecor_RestoreSavedView_fragment87(u8 slot) {
     s32 i;
@@ -380,26 +380,26 @@ void RoomDecor_RestoreSavedView_fragment87(u8 slot) {
     s32 save_index;
 
     save_index = slot;
-    saved_x = func_8005FAB4(save_index);
-    saved_y = func_8005FB40(save_index);
-    player_object = func_8005FE58(save_index, 0);
+    saved_x = GbSave_GetSavedMapX(save_index);
+    saved_y = GbSave_GetSavedMapY(save_index);
+    player_object = GbSave_GetMapActor(save_index, 0);
     if (saved_x != 2 || saved_y != 2) {
         GbSave_SetPlayerPosition(save_index, 2, 2);
         for (i = 0; i < 30; i++) {
-            func_8005FC7C(save_index, i, D_81B01090[i]);
+            GbSave_SetRoomMapBlock(save_index, i, D_81B01090[i]);
         }
         player_object[16] = 6;
         player_object[17] = 6;
         player_object[18] = 6;
         player_object[19] = 6;
-        RoomDecor_SetBed_fragment87(slot, func_8005FFB4(save_index, 0), 1);
-        RoomDecor_SetCarpet_fragment87(slot, func_8005FFB4(save_index, 1), 1);
-        RoomDecor_SetPlant_fragment87(slot, func_8005FFB4(save_index, 2), 1);
-        RoomDecor_SetPoster_fragment87(slot, func_8005FFB4(save_index, 3), 1);
-        func_81B002EC(slot, func_8005FFB4(save_index, 4), 1);
-        func_81B003EC(slot, func_8005FFB4(save_index, 5), 1);
-        func_81B004EC(slot, func_8005FFB4(save_index, 6), 1);
-        func_81B005EC(slot, func_8005FFB4(save_index, 7), 1);
+        RoomDecor_SetBed_fragment87(slot, GbSave_GetRoomDecoration(save_index, 0), 1);
+        RoomDecor_SetCarpet_fragment87(slot, GbSave_GetRoomDecoration(save_index, 1), 1);
+        RoomDecor_SetPlant_fragment87(slot, GbSave_GetRoomDecoration(save_index, 2), 1);
+        RoomDecor_SetPoster_fragment87(slot, GbSave_GetRoomDecoration(save_index, 3), 1);
+        func_81B002EC(slot, GbSave_GetRoomDecoration(save_index, 4), 1);
+        func_81B003EC(slot, GbSave_GetRoomDecoration(save_index, 5), 1);
+        func_81B004EC(slot, GbSave_GetRoomDecoration(save_index, 6), 1);
+        func_81B005EC(slot, GbSave_GetRoomDecoration(save_index, 7), 1);
         RoomDecor_RebuildObjects_fragment87(slot);
     }
 }

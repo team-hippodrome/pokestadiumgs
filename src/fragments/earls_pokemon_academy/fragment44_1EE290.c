@@ -809,7 +809,7 @@ void func_8AF017A4(void) {
         func_8AF0282C(&D_8AF2BE10, 2);
     }
 }
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern s32 func_8AC00840(void);
 extern void func_8AC00F04(s32);
 extern void func_8AC005D8(void);
@@ -818,7 +818,7 @@ void func_8AF01910(void) {
     func_8AF10540();
     func_8AF0BB04();
     func_8AF017A4();
-    func_800088DC();
+    BgStage_DrawFrame();
     if (func_8AC00840() != 0) {
         if (D_8AF2BACC != 0) {
             Font_EndTexturedTextRendering_fragment44();
@@ -990,7 +990,7 @@ void func_8AF01EAC(void) {
     } while (temp_v0 != 4);
 }
 extern void Fragment43_CopyMenuColors(void);
-extern void func_80041E2C(void);
+extern void PokeIcon_InitResourceArchives(void);
 extern void func_8AC0011C(u8 *bias);
 extern void func_8AF258B4(s16 arg0, s16 arg1);
 
@@ -1013,7 +1013,7 @@ void func_8AF01FFC(void) {
     void *temp_v1;
 
     bias = 0x14141400;
-    func_80041E2C();
+    PokeIcon_InitResourceArchives();
     D_8AF2BA68 = 0;
     D_8AF2BA74 = 0;
     D_8AF2BAC8 = 0;
@@ -1081,7 +1081,7 @@ void func_8AF01FFC(void) {
 
 /* mkdraft:func_8AF02208 begin */
 extern void func_8AC00FEC(void);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern s32 Save_EnsureBankLoaded(s32);
 extern void Save_GetOptions();
 extern u8 *BinArchive_Open(u8 *, u8 *, s32, s32);
@@ -1106,7 +1106,7 @@ s32 func_8AF02208(s32 arg0, s32 arg1) {
     func_8AC00FEC();
     main_pool_push_state(0x504D4C43);
     Gfx_InitDisplayListBuffers(0x14000, 0);
-    configuration = func_800082E0(1, 0, 2, 0, 2, 1);
+    configuration = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     ResourceManager_Init(0x15F);
     Save_EnsureBankLoaded(3);
 #ifndef VERSION_JP

@@ -154,17 +154,17 @@ void GbAudio_UpdateChannels(void) {
                 REC(i).flags_14 = 0;
             }
         }
-        func_800319D0(0xFF24, D_800D2B49, 0);
-        func_800319D0(0xFF25, D_800D2B4A, 0);
+        GbAudio_QueueRegisterWrite(0xFF24, D_800D2B49, 0);
+        GbAudio_QueueRegisterWrite(0xFF25, D_800D2B4A, 0);
     }
 }
 /* mkdraft:GbAudio_UpdateChannels end */
 
 /* mkdraft:GbAudio_WriteChannelRegisters begin */
-extern void func_80033488(u8 arg0);
-extern void func_800334C0(u8 arg0);
-extern void func_80033670(u8 arg0);
-extern void func_80033890(u8 arg0);
+extern void GbAudio_UpdateChannelIfEnabled(u8 arg0);
+extern void GbAudio_UpdateSquare1Registers(u8 arg0);
+extern void GbAudio_UpdateSquare2Registers(u8 arg0);
+extern void GbAudio_UpdateNoiseRegisters(u8 arg0);
 extern void GbAudio_UpdateChannel2(u8 arg0);
 extern void func_800337D8(u8 arg0);
 extern void func_80033864(u8 arg0);
@@ -186,14 +186,14 @@ void GbAudio_WriteChannelRegisters(u8 arg0) {
     u8 v;
     v = arg0 & 7;
     switch (v) {
-    case 0: func_80033488(v); break;
+    case 0: GbAudio_UpdateChannelIfEnabled(v); break;
     case 1: GbAudio_UpdateChannel2(v); break;
     case 2: func_800337D8(v); break;
     case 3: GbAudio_UpdateChannel4(v); break;
-    case 4: func_800334C0(v); break;
-    case 5: func_80033670(v); break;
+    case 4: GbAudio_UpdateSquare1Registers(v); break;
+    case 5: GbAudio_UpdateSquare2Registers(v); break;
     case 6: func_80033864(v); break;
-    case 7: func_80033890(v); break;
+    case 7: GbAudio_UpdateNoiseRegisters(v); break;
     }
 }
 /* mkdraft:GbAudio_WriteChannelRegisters end */

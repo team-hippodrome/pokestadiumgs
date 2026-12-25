@@ -103,7 +103,7 @@ void func_88307DA4(void) {
 }
 
 
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern void func_88000510(u8 *, s8);
 extern s32 func_88307AD0(s32, s8);
 void func_88307DE8(void) {
@@ -115,7 +115,7 @@ void func_88307DE8(void) {
     unk_D_88308ED0 *node;
     u8 color[4];
 
-    func_80006F70(&D_800D0510, 391, 0, 140, 480);
+    Gfx_SetScissorRect(&D_800D0510, 391, 0, 140, 480);
     for (i = 0, y = 96; i < 2; i++, y += 56) {
         node = &((unk_D_88308ED0 *)&D_88308ED0)[i];
         count = (node->unk_16 == 0) ? 1 : 2;
@@ -125,7 +125,7 @@ void func_88307DE8(void) {
             Font_DrawAlignedText(x - node->unk_16, y, 1, func_88307BCC(i, j));
         }
     }
-    func_80006F70(&D_800D0510, 0, 0, 640, 480);
+    Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
 }
 
 s32 func_88307F28(void) {

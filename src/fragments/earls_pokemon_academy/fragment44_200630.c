@@ -330,7 +330,7 @@ void func_8AF12E7C(void) {
 }
 
 extern void func_8004C4B0(s32);
-extern s32 func_8AC039A4(s32, void *);
+extern s32 Fragment43_FillRectangleCallback(s32, void *);
 extern void func_8AC06400(void *, void *);
 extern void func_8AC0651C(void *, s16, s16, s16, s16);
 extern void func_8AC05ED4(s32, s32, s32);
@@ -381,12 +381,12 @@ void func_8AF12EB8(void) {
     fourth = func_8AC06D8C(page, 0x65727334);
     fifth = func_8AC06D8C(page, 0x65727335);
     sixth = func_8AC06D8C(page, 0x65727336);
-    UiNode_SetCallback(first, (void *)func_8AC039A4, (s32 *)0xFFF1);
-    UiNode_SetCallback(second, (void *)func_8AC039A4, (s32 *)0xFFF1);
-    UiNode_SetCallback(third, (void *)func_8AC039A4, (s32 *)0xFFF1);
-    UiNode_SetCallback(fourth, (void *)func_8AC039A4, (s32 *)0xFFF1);
-    UiNode_SetCallback(fifth, (void *)func_8AC039A4, (s32 *)0xFFF1);
-    UiNode_SetCallback(sixth, (void *)func_8AC039A4, (s32 *)0xFFF1);
+    UiNode_SetCallback(first, (void *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
+    UiNode_SetCallback(second, (void *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
+    UiNode_SetCallback(third, (void *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
+    UiNode_SetCallback(fourth, (void *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
+    UiNode_SetCallback(fifth, (void *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
+    UiNode_SetCallback(sixth, (void *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
     D_8AF31188 = (void *)func_8AC06D8C(page, 0x7469746C);
     D_8AF31188->unk_30 = 0x3B;
     D_8AF31188->unk_32 = 0x9F;

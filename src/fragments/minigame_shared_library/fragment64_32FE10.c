@@ -60,7 +60,7 @@ void func_87F0D44C(u8 *arg0) {
 
 
 extern s32 func_87F08E3C(void *, s32);
-extern void *func_80040E80(void *, void *);
+extern void *process_geo_layout(void *, void *);
 extern void func_87F0252C(void *, void *, u8 *, s32);
 
 void func_87F0D48C(u8 *arg0, void *arg1, void *arg2) {
@@ -77,7 +77,7 @@ void func_87F0D48C(u8 *arg0, void *arg1, void *arg2) {
     if (arg2 != NULL) {
         *(s32 *)(arg0 + 36) = func_87F08E3C((void *)ResourceManager_GetTexture(372, 0), 0x0F000000);
         pool = MainPool_AllocState(main_pool_get_available(), 0);
-        *(void **)(arg0 + 32) = func_80040E80(pool, D_87F112C0);
+        *(void **)(arg0 + 32) = process_geo_layout(pool, D_87F112C0);
         MainPool_FinalizeAllocation(pool);
         objects = (u8 *)main_pool_alloc(1584, 0);
         data = (unk_func_87F0D48C *)main_pool_alloc(48, 0);
@@ -183,14 +183,14 @@ s32 func_87F0D96C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
 }
 
 /* mkdraft:func_87F0DA08 begin */
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 
 // Color byte view of unk_3C, whose four bytes gDPSetEnvColor takes as separate
 // r/g/b/a arguments.
 // FAKE: the named-member struct cast; diff score 1080 with the union's rgba[] array.
 
 // Emits the RDP combine and env-color packets, segment 0xF from the main-pool object at
-// 0x174, and the display list at node->unk_08 + 0x24, then calls func_8003CD84. Runs
+// 0x174, and the display list at node->unk_08 + 0x24, then calls GeoRender_ApplyMaterialState. Runs
 // only when arg0 is 5 and bit 13 of the word at node->unk_08 + node->unk_00 * 0x18
 // + 0x21A4 is set.
 
@@ -211,7 +211,7 @@ void func_87F0DA08(s32 arg0, s32 arg1) {
         gDPSetEnvColor(D_800D0510++, state->unk_03C.r, state->unk_03C.g, state->unk_03C.b, state->unk_03C.a);
         gSPSegment(D_800D0510++, 0xF, Texture_GetData((u8 *)ResourceManager_GetTexture(0x174, 0)));
         gSPDisplayList(D_800D0510++, *(void **)(node->unk_08 + 0x24));
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
 }
 /* mkdraft:func_87F0DA08 end */

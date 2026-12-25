@@ -2,13 +2,12 @@
 #include "fragment79.h"
 
 /* Exact declarations visible before this split in the original translation unit. */
-extern void func_84136CA8(void);
+extern void BattleSnapshot_AdvanceWriteSlot(void);
 extern u8 sMetronomeExcludedMoves[];
 extern void (*sBattleCommandHandlers[])(void);
 extern void *Text_GetString(s32, s32);
 
-extern void func_84126CD0(void);
-extern void func_84136CA8(void);
+extern void BattleMove_ResolveSelectedMoves(void);
 /* Rounds a non-negative f32 value to the nearest integer (half-up) for HUD HP snapping. */
 s32 Battle_RoundFloatHalfUp(f32 float_value) {
     s32 value = (s32)float_value;
@@ -991,7 +990,7 @@ void BattleSnapshot_AdvanceSideChanges(void) {
     }
 }
 extern void Announcer_CommentOnSendOut(u8, u32);
-extern void func_8002B490(u8);
+extern void Audio_RequestSlot(u8);
 extern void Announcer_CommentOnFaint(u8);
 extern void Announcer_QueueTurnEvent(u16);
 
@@ -1011,7 +1010,7 @@ void BattleAnnouncer_DispatchTextId(u8 arg0, u16 arg1) {
     case 19:
     case 20:
     case 21:
-        func_8002B490(arg0);
+        Audio_RequestSlot(arg0);
         break;
     case 111:
         Announcer_CommentOnFaint(arg0);
@@ -2714,7 +2713,7 @@ void Battle_SignalBattleEnd(u8 arg0) {
 /* Returns side arg0's current smoothly interpolated displayed HP float. */
 f32 BattleHud_GetDisplayedHp(u8 arg0) { return sSideDisplayStates[arg0].displayedHp; }
 s32 BgStage_AdvanceFrame();   /* extern */
-s32 func_800088DC();   /* extern */
+s32 BgStage_DrawFrame();   /* extern */
 s32 Announcer_PlayBattleOpening();   /* extern */
 s32 Game_ReadInputs();   /* extern */
 s32 BattleScene_UpdateFrame();   /* extern */
@@ -2740,7 +2739,7 @@ void Battle_MainLoop(void) {
         BattleHud_SendWidgetCommand(0x1A, 0U, 0, 5, 3);
     } else {
         BattleSnapshot_BuildCurrentHeader(0U, 0x65U);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
     }
     BattleHud_SendWidgetCommand(0x18, 0U, 0, 7, 1);
     BattleThread_Start();
@@ -2772,7 +2771,7 @@ void Battle_MainLoop(void) {
         BattleSnapshot_UpdateDisplay();
         BattleSnapshot_AdvanceSideChanges();
         BattleSnapshot_ClearFrameFlags();
-        func_800088DC();
+        BgStage_DrawFrame();
         if (sBattleSceneRenderEnabled != 0) {
             BattleScene_RenderFrame();
         } else {
@@ -3082,7 +3081,7 @@ s32 Asset_LoadToSegment(u32, s32 *, s32 *, s32); /* extern */
 s32 Gfx_FreeDisplayListBuffers();                            /* extern */
 s32 Gfx_InitDisplayListBuffers(s32, s32);            /* extern */
 s32 StageFade_StartFromOpaque(s32);                      /* extern */
-s32 func_800082E0(s32, s32, s32, s32, s32, s32); /* extern */
+s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32); /* extern */
 s32 StageContext_Activate(s32);                                      /* extern */
 s32 StageContext_Deactivate();                                         /* extern */
 s32 Audio_FadeOutAllForStage(s32);                                  /* extern */
@@ -3102,7 +3101,7 @@ u8 Battle_Entry(s32 arg0, s32 arg1) {
 
     main_pool_push_state(0x504D4254);
     Gfx_InitDisplayListBuffers(0x20000, 0);
-    sp24 = func_800082E0(0, 1, 3, 1, 2, 1);
+    sp24 = StageContext_Allocate(0, 1, 3, 1, 2, 1);
     Asset_LoadToSegment((u32)((s32)&D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     ResourceManager_Init(0x43);
     Battle_InitState(arg0, arg1);

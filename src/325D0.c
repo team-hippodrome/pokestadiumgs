@@ -37,9 +37,9 @@ void GbAudio_InitSynth(s32 arg0, void *arg1)
   }
   D_800D2B24 = arg1;
   D_800D2B28 = ((u8 *) arg1) + 0x100;
-  func_80035068(((u32) D_154F190) + 8, D_800D2B30, 8);
+  Audio_ReadRomBlocking(((u32) D_154F190) + 8, D_800D2B30, 8);
   *((u32 *) (&D_800D2B30[4])) += (u32) D_154F190;
-  func_80035068(*((u32 *) (&D_800D2B30[4])), D_800D2B24, 0x100);
+  Audio_ReadRomBlocking(*((u32 *) (&D_800D2B30[4])), D_800D2B24, 0x100);
   for (i = 0; ((i - 1) + 1) <= (0x100 - 1); i += 8)
   {
     *((u32 *) (D_800D2B24 + i)) += *((u32 *) (&D_800D2B30[4]));
@@ -575,7 +575,7 @@ s16 GbAudio_RenderNoise(void) {
         if (id != D_800D2730.sampleId) {
             D_800D2730.sampleId = id;
             ent = (GbNoiseSample *)((u32 *)D_800D2B24 + (D_800D2730.sampleId << 1));
-            func_80035068(ent->rom, D_800D2B28, ent->size);
+            Audio_ReadRomBlocking(ent->rom, D_800D2B28, ent->size);
         }
         nr42 = GB_REG(0x11);
         D_800D2730.pos = 0;

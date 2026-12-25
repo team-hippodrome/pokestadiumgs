@@ -247,7 +247,7 @@ extern void Texture_LoadBlock();
 extern void Texture_LoadMultiBlock();
 extern void func_88002EC0(s16, s16, u16, u16, u8);
 extern void func_88000C2C(u16, s16, s16, s16, s16, u16, s16, s16, s16, s16);
-extern void func_80006F70();
+extern void Gfx_SetScissorRect();
 extern void func_880006BC();
 extern void *func_88000510(void *, s8);
 extern void func_880006E0();
@@ -349,7 +349,7 @@ void func_8822497C(void) {
     func_88000C2C((MENU->top == 0 && MENU->scroll == 0) ? 0 : 1, US_JP(0x196, 0x18E), 0xAE, US_JP(0x1A8, 0x1A0), 0xAE,
                   (MENU->top == MENU->count - MENU->visible) ? 0 : 1, US_JP(0x1A8, 0x1A0), 0x1A4, US_JP(0x1BC, 0x1B4), 0x1A4);
 
-    func_80006F70(&D_800D0510, US_JP(0x15F, 0x157), 0xBB, 0xA2, 0xE5);
+    Gfx_SetScissorRect(&D_800D0510, US_JP(0x15F, 0x157), 0xBB, 0xA2, 0xE5);
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255);
     TextureFont_Begin(0xEF, 0);
@@ -380,7 +380,7 @@ void func_8822497C(void) {
         }
         Font_DrawString(D_8800687C, US_JP(0x187, 0x17F), y, Move_GetName(entry), 1);
     }
-    func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
+    Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
 
     Font_SetActive(4, 1);
     gDPPipeSync(D_800D0510++);
@@ -1282,13 +1282,13 @@ void func_88227924(void) {
 }
 
 extern void *Text_GetString(s32, void *);
-extern s32 func_88903C50();
+extern s32 LabPC_OpenMessageDialog();
 extern void func_88903B00();
 void func_88227974(void *arg0) {
     void *temp;
 
     temp = Text_GetString(0x1F, arg0);
-    func_88903C50(temp, US_JP(0x17C, 0x178), 0x11F, 4, 0xFF, 0xAA, 0x8C, 2, 1, *(u8 **)D_88234880 + 0x2C, 0, func_88903B00, D_88000E4C);
+    LabPC_OpenMessageDialog(temp, US_JP(0x17C, 0x178), 0x11F, 4, 0xFF, 0xAA, 0x8C, 2, 1, *(u8 **)D_88234880 + 0x2C, 0, func_88903B00, D_88000E4C);
 }
 
 extern void func_882017F8(s32, void *, s8);

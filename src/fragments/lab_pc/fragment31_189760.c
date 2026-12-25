@@ -705,9 +705,9 @@ void func_8821811C(void) {
                 }
             } }
         if (D_889041B4 == 3) {
-            func_80006F70(&D_800D0510, US_JP(0xA8, 0xA0), 0x93, US_JP(0x55, 0x5D), 0x118);
+            Gfx_SetScissorRect(&D_800D0510, US_JP(0xA8, 0xA0), 0x93, US_JP(0x55, 0x5D), 0x118);
         } else {
-            func_80006F70(&D_800D0510, US_JP(0xA8, 0xA0), 0x93, US_JP(0x1A8, 0x1B0), 0x118);
+            Gfx_SetScissorRect(&D_800D0510, US_JP(0xA8, 0xA0), 0x93, US_JP(0x1A8, 0x1B0), 0x118);
         } gDPPipeSync(D_800D0510++);
             gDPSetFillColor(D_800D0510++, (FILLCOL(D_88233B60 + 12) << 16) | FILLCOL(D_88233B60 + 12));
             y = 0x93 - (*(s16 *)(D_88006880 + 0x22));
@@ -745,7 +745,7 @@ void func_8821811C(void) {
                     if ((s2 & 1) && (((*(s16 *)(D_88006880 + 0xA)) + i) & 1)) { func_88001144(s3, y, *s4, 0x14, 0x300000);
                     } s3 += *s4; }
             }
-        func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0); if (D_889041B4 == 1) {
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0); if (D_889041B4 == 1) {
             s3 = func_88216D98(3, 5);
             for (i = 0; i < 2; i++) {
                 s16 row;
@@ -776,27 +776,27 @@ void func_8821811C(void) {
             Texture_LoadMultiBlock(D_8800ECC0, 0x80, 1);
             Texture_LoadMultiBlock(D_8800ECC8, 0x100, 2); func_88002C2C(0xDC, 0xDC, 0xB4); if (D_8823474C != 0 || D_8823474D != 0) {
                 if (D_8823474D != 0) {
-                    func_80006F70(&D_800D0510, 0x223, 0x4F, SB->pA0[0], (u16)SB->pA0[1]);
+                    Gfx_SetScissorRect(&D_800D0510, 0x223, 0x4F, SB->pA0[0], (u16)SB->pA0[1]);
                 }
                 GfxRect_DrawTextured(0x2D, 0x4D, 0x226, 0x1C, 0, 0, RND2(550.0f), 0, 0);
                 if (D_8823474D != 0) {
-                    func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
+                    Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
                 } } GfxRect_DrawTextured(0x32, 0x6E, US_JP(0x73, 0x6B), 0xD, 0, 0, RND2(US_JP(115.0f, 107.0f)), 0, 0);
             GfxRect_DrawTextured(US_JP(0xA9, 0xA1), 0x6E, US_JP(0x1A5, 0x1AD), 0xD, 0, 0, RND2(US_JP(421.0f, 429.0f)), 0, 0);
             GfxRect_DrawTextured(0x32, 0x1AD, US_JP(0x73, 0x6B), 0xD, 0, 0, RND2(US_JP(115.0f, 107.0f)), 0, 0);
             if (D_889041B4 == 3) {
-                func_80006F70(&D_800D0510, US_JP(0xA7, 0x9F), 0x1AB, US_JP(0x56, 0x5E), 0x11); }
+                Gfx_SetScissorRect(&D_800D0510, US_JP(0xA7, 0x9F), 0x1AB, US_JP(0x56, 0x5E), 0x11); }
             GfxRect_DrawTextured(US_JP(0xA9, 0xA1), 0x1AD, US_JP(0x1A5, 0x1AD), 0xD, 0, 0, RND2(US_JP(421.0f, 429.0f)), 0, 0);
             if (D_889041B4 == 3) {
-                func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
+                Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
             } func_88002BA0(0xDC, 0xDC, 0xB4);
             func_88002CB8(0x28, 0x48, 0x233, 0x17F);
             func_88002EC0(0x2D, 0x69, 0x226, 0x156, 3); func_88002EC0(0x30, 0x6C, US_JP(0x77, 0x6F), 0x11, 2);
             func_88002EC0(US_JP(0xA7, 0x9F), 0x6C, US_JP(0x1A9, 0x1B1), 0x11, 2);
             func_88002EC0(0x30, 0x1AB, US_JP(0x77, 0x6F), 0x11, 2); if (D_889041B4 == 3) {
-                func_80006F70(&D_800D0510, US_JP(0xA7, 0x9F), 0x1AB, US_JP(0x56, 0x5E), 0x11); }
+                Gfx_SetScissorRect(&D_800D0510, US_JP(0xA7, 0x9F), 0x1AB, US_JP(0x56, 0x5E), 0x11); }
             func_88002EC0(US_JP(0xA7, 0x9F), 0x1AB, US_JP(0x1A9, 0x1B1), 0x11, 2);
-            if (D_889041B4 == 3) { func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
+            if (D_889041B4 == 3) { Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
                 func_88002CB8(0xFD, 0x7C, 0x156, 0x146);
             }
             gDPPipeSync(D_800D0510++); gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255);
@@ -844,20 +844,20 @@ void func_8821811C(void) {
         }
         Font_SetActive(4, 1); if (D_889041B4 != 4) {
             Font_DrawAlignedText(US_JP(0x7A, 0x76), 0x7F, 1, Text_GetString(0x25, 3));
-            s3 = US_JP(0xA8, 0xA0); if (D_889041B4 == 3) { func_80006F70(&D_800D0510, 0x30, 0x7D, 0xCD, 0x12E);
+            s3 = US_JP(0xA8, 0xA0); if (D_889041B4 == 3) { Gfx_SetScissorRect(&D_800D0510, 0x30, 0x7D, 0xCD, 0x12E);
             } s4 = SB->widths[D_88234746];
             for (s2 = 0; s2 < D_882338A0[D_88234746]; s2++, s4++) { Font_DrawAlignedText((*s4 >> 1) + s3, 0x7F, 1, SB->vals[D_88234746][s2]);
                 s3 += *s4;
             }
         }
         switch (D_889041B4) {
-        case 3: func_80006F70(&D_800D0510, 0x30, 0x93, 0xCD, 0x118);
+        case 3: Gfx_SetScissorRect(&D_800D0510, 0x30, 0x93, 0xCD, 0x118);
             break;
         case 4:
-            func_80006F70(&D_800D0510, US_JP(0xA8, 0xA0), 0x93, US_JP(0x1A8, 0x1B0), 0x118);
+            Gfx_SetScissorRect(&D_800D0510, US_JP(0xA8, 0xA0), 0x93, US_JP(0x1A8, 0x1B0), 0x118);
             break;
         default:
-            func_80006F70(&D_800D0510, 0x30, 0x93, 0x220, 0x118);
+            Gfx_SetScissorRect(&D_800D0510, 0x30, 0x93, 0x220, 0x118);
             break;
         } if ((u32)n >= D_88234744) {
             n = D_88234744;
@@ -1016,7 +1016,7 @@ void func_8821811C(void) {
                 }
             }
         }
-        func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0); if (D_889041B4 != 4) {
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0); if (D_889041B4 != 4) {
             GfxRect_DrawTextured(0x168, 0x6D, 8, 0xE, (D_88234746 * 8 + 8) << 5, 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured(0x172, 0x6D, 8, 0xE, 0xA00, 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured(0x17C, 0x6D, 8, 0xE, 0x400, 0, 0x400, 0x400, 0);

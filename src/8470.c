@@ -109,14 +109,14 @@ void Gfx_SetDefaultGeometryState(void) {
 
 extern s32 func_8000339C(void);
 extern void Memmap_SetSegmentMap(s32, s32, s32);
-extern void func_80002178(void *);
+extern void Memmap_SetSegments(void *);
 /* Resets the current image, segment 0 and the segment table, then emits the
  * default render and geometry state. Same as Stadium 1's
  * StageLoader_ResetGraphicsState. */
 void StageLoader_ResetGraphicsState(void) {
     GfxImage_ResetCurrent();
     Memmap_SetSegmentMap(0, 0x80000000, func_8000339C());
-    func_80002178(&D_800D0510);
+    Memmap_SetSegments(&D_800D0510);
     Gfx_SetDefaultRenderState();
     Gfx_SetDefaultGeometryState();
 }
@@ -294,7 +294,7 @@ void StageLoader_WaitForRetrace(void) {
 
 /* Emits the segment table into the current display list, like Stadium 1's
  * StageLoader_UpdateSegments (that name is taken by a minigame fragment's copy). */
-void StageLoader_EmitSegments(void) { func_80002178(&D_800D0510); }
+void StageLoader_EmitSegments(void) { Memmap_SetSegments(&D_800D0510); }
 
 /* Sends the frame's display list, waits for it and starts the next one.
  * Returns the stage's display status. Same as Stadium 1's BgStage_AdvanceFrame. */

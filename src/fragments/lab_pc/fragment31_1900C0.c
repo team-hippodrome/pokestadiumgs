@@ -20,10 +20,10 @@ extern s32 Font_ClearItemGroups(s32 *, s32);
 extern s32 Font_SetItemGroups(s32 *, s32);
 extern s32 Font_SetItemGroupAsset(s32, s32, s32, s32);
 extern void Save_GetOptions(Quad8821CE40 *);
-extern s32 func_80041C98(s32);
+extern s32 PokeIcon_AllocLoadContext(s32);
 extern void func_88200020(s32);
-extern void func_800371B4(s32, s32, s32, s32, s32);
-extern s32 func_8003F2C4(void *, s32, s32);
+extern void Camera_ComputeEyeFromAngles(s32, s32, s32, s32, s32);
+extern s32 ModelAnim_SetResourceAnimation(void *, s32, s32);
 
 extern s32 D_88234568;
 extern s32 D_8823457C;
@@ -110,7 +110,7 @@ void func_8821CE40(s32 arg0) {
             *(&D_88234568 + i) = Text_GetString(0x1F, i + 1);
         }
 
-        D_80128C64 = (void *)func_80041C98(1);
+        D_80128C64 = (void *)PokeIcon_AllocLoadContext(1);
         func_882041F0();
     } else {
         func_882041E0();
@@ -131,21 +131,21 @@ void func_8821CE40(s32 arg0) {
         ModelPreview_SetClearColor(D_882347E0, 0);
         ModelPreview_SetSpecies(D_882347E0, 0xAC);
         tv = *(s32 *)(*(u8 **)(D_882347E0 + 0x18) + 0xC);
-        func_800371B4(tv + 0xB4, tv + 0xA8, 0x449C4000, 0x71C, 0);
-        func_8003F2C4(D_80128C64, *(s32 *)(D_882347E0 + 0x1C), 7);
+        Camera_ComputeEyeFromAngles(tv + 0xB4, tv + 0xA8, 0x449C4000, 0x71C, 0);
+        ModelAnim_SetResourceAnimation(D_80128C64, *(s32 *)(D_882347E0 + 0x1C), 7);
         return;
     }
     D_882345D4 = 0;
 }
 
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 void func_8821D308(void) {
     if (func_88205D7C()) {
-        func_80006F70(&D_800D0510, 50, 68, 590, 349);
+        Gfx_SetScissorRect(&D_800D0510, 50, 68, 590, 349);
     }
     func_882001E8();
     if (func_88205D7C()) {
-        func_80006F70(&D_800D0510, 0, 0, 640, 480);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
     }
     func_882052F8();
     if (D_882345D4 != 0 && func_88205D7C()) {
@@ -154,7 +154,7 @@ void func_8821D308(void) {
     }
 }
 
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern void BgStage_AdvanceFrame(void);
 void func_8821D3FC(void) {
     u8 *anim;
@@ -167,7 +167,7 @@ void func_8821D3FC(void) {
         *(f32 *)(D_882347E0 + 0x10) = SpeciesModel_GetScale(0xAC) * (f32)*(s8 *)(D_88234564 + 0x20) / (f32)D_8800EF18;
         D_882347E4 = ModelPreview_Render(D_882347E0);
     }
-    func_800088DC();
+    BgStage_DrawFrame();
     switch (D_88234560) {
     case 5:
     case 6:
@@ -280,7 +280,7 @@ void func_8821D74C(void) {
 M2C_UNK Font_DisableGlyphClipping();                     /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
-s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+s32 StageContext_Allocate(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK StageContext_Activate(s32);                         /* extern */
 M2C_UNK StageContext_Deactivate();                            /* extern */
 s32 Font_Init(M2C_UNK, M2C_UNK);                /* extern */
@@ -297,7 +297,7 @@ s32 func_8821D848(s32 arg0, M2C_UNK arg1) {
 
     main_pool_push_state(0x50435445);
     Gfx_InitDisplayListBuffers(0x1A000, 0);
-    sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
+    sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     ResourceManager_Init(0xB);
     D_8800687C = Font_Init(0x1C, 0);
     Font_DisableGlyphClipping();

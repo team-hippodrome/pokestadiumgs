@@ -337,9 +337,9 @@ extern void func_8004C4B0(s32);
 
 extern s32 UiScript_Load(s32);
 
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 
-extern void func_80037E9C(s32, void *);
+extern void GeoNode_CreateContainer(s32, void *);
 
 extern void UiScript_LoadResources(s32, u32 *);
 
@@ -369,8 +369,8 @@ func_8004C4B0(68);
 *(s32 *)arg1 = UiScript_Load(arg0);
 if (*(s32 *)arg1 != 0) {
 state = MainPool_AllocState(main_pool_get_available(), 0);
-*(s32 *)(arg1 + 12) = func_80040E80(state, D_87F10D00);
-func_80037E9C(0, D_87F15B70);
+*(s32 *)(arg1 + 12) = process_geo_layout(state, D_87F10D00);
+GeoNode_CreateContainer(0, D_87F15B70);
 *(s32 *)(arg1 + 4) = UiScript_Build(state, *(s32 *)arg1);
 MainPool_FinalizeAllocation(state);
 UiScript_LoadResources(*(s32 *)arg1, (u32 *)(arg1 + 8));
@@ -607,14 +607,14 @@ void func_87F0785C(u8 *arg0) {
 }
 
 /* mkdraft:func_87F07FE8 begin */
-extern void func_8000766C(void **, s32, s32, s32, s32);
+extern void GfxImage_ClearDepthRectangle(void **, s32, s32, s32, s32);
 extern void UiTree_Draw(s32);
-extern void func_8003C6B8(s32);
+extern void Geo_RenderRootNode(s32);
 
 void func_87F07FE8(u8 *arg0) {
     D_87F15B88 = arg0;
     *(s32 *)(D_87F15B88 + 0x28) = *(s32 *)(D_87F15B88 + 0x28) + 1;
-    func_8000766C((void **)&D_800D0510, 0, 0, 0x140, 0xF0);
+    GfxImage_ClearDepthRectangle((void **)&D_800D0510, 0, 0, 0x140, 0xF0);
     UiTree_Draw(*(s32 *)(arg0 + 4));
     gSPDisplayList(D_800D0510++, D_80094DE0);
     gDPPipeSync(D_800D0510++);
@@ -632,7 +632,7 @@ void func_87F07FE8(u8 *arg0) {
     gDPFillRectangle(D_800D0510++, 22, 16, 297, 16); gDPFillRectangle(D_800D0510++, 22, 221, 297, 221);
     gDPFillRectangle(D_800D0510++, 22, 16, 22, 221);
     gDPFillRectangle(D_800D0510++, 297, 16, 297, 221);
-    func_8003C6B8(*(s32 *)(arg0 + 0xC));
+    Geo_RenderRootNode(*(s32 *)(arg0 + 0xC));
     func_87F0785C(arg0);
 }
 /* mkdraft:func_87F07FE8 end */

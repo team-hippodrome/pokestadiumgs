@@ -311,7 +311,7 @@ void BattleAnim_UpdateAfterimageTrails(ActivePokemon *arg0, s16 step) {
 
     target = step;
     for (i = 0; i < 2; i++) {
-        func_8003F2C4(arg0->unk_5C0, &arg0->afterimages[i].displayObject,
+        ModelAnim_SetResourceAnimation(arg0->unk_5C0, &arg0->afterimages[i].displayObject,
                       arg0->displayObject.unk_040.unk_00);
         ModelAnim_SetFrame(&arg0->afterimages[i].displayObject, (s16)(arg0->displayObject.unk_040.unk_08 >> 16));
         Vec3f_CalculateDistanceAngles(&arg0->displayObject.unk_024, &arg0->afterimages[i].displayObject.unk_024, &distance, &rotationX,
@@ -616,7 +616,7 @@ void BattleAnim_InitDoubleTeamClones(ActivePokemon *arg0) {
         BattleAnim_Vec3sCopy(&arg0->afterimages[i].displayObject.unk_01E.x, &arg0->displayObject.unk_01E.x);
         Vec3f_SetComponentsDuplicate(&arg0->afterimages[i].displayObject.unk_030, 1.0f, 1.0f, 1.0f);
         ModelAnim_SetFrame(&arg0->afterimages[i].displayObject.unk_000.unk_00, (s16)((arg0->displayObject.unk_040.unk_08) >> 16));
-        func_8003F2C4(arg0->unk_5C0, &arg0->afterimages[i].displayObject, arg0->displayObject.unk_040.unk_00);
+        ModelAnim_SetResourceAnimation(arg0->unk_5C0, &arg0->afterimages[i].displayObject, arg0->displayObject.unk_040.unk_00);
     }
 }
 
@@ -643,7 +643,7 @@ void BattleAnim_UpdateDoubleTeamClones(ActivePokemon *arg0) {
         arg0->afterimages[i].displayObject.unk_024.y = arg0->displayObject.unk_024.y + sp5C.y;
         arg0->afterimages[i].displayObject.unk_024.z = arg0->displayObject.unk_024.z + sp5C.z;
         ModelAnim_SetFrame(&arg0->afterimages[i].displayObject, arg0->displayObject.unk_040.unk_08 >> 0x10);
-        func_8003F2C4(*(void **)&arg0->unk_5C0, &arg0->afterimages[i], arg0->displayObject.unk_040.unk_00);
+        ModelAnim_SetResourceAnimation(*(void **)&arg0->unk_5C0, &arg0->afterimages[i], arg0->displayObject.unk_040.unk_00);
     }
 
     if (arg0->afterimages[0].unk_16A >= 0 && arg0->afterimages[0].unk_16A < 0x4000) {
@@ -676,7 +676,7 @@ void BattleAnim_InitFaintAttackClones(ActivePokemon *arg0) {
         BattleAnim_Vec3sCopy(&arg0->afterimages[i].displayObject.unk_01E.x, &arg0->displayObject.unk_01E.x);
         Vec3f_SetComponentsDuplicate(&arg0->afterimages[i].displayObject.unk_030, 1.0f, 1.0f, 1.0f);
         ModelAnim_SetFrame(&arg0->afterimages[i].displayObject, arg0->displayObject.unk_040.unk_08 >> 16);
-        func_8003F2C4(arg0->unk_5C0, &arg0->afterimages[i].displayObject, arg0->displayObject.unk_040.unk_00);
+        ModelAnim_SetResourceAnimation(arg0->unk_5C0, &arg0->afterimages[i].displayObject, arg0->displayObject.unk_040.unk_00);
     }
 }
 
@@ -706,7 +706,7 @@ void BattleAnim_UpdateFaintAttackClones(ActivePokemon *arg0) {
         arg0->afterimages[i].displayObject.unk_024.y = arg0->displayObject.unk_024.y + sp64.y;
         arg0->afterimages[i].displayObject.unk_024.z = arg0->displayObject.unk_024.z + sp64.z;
         ModelAnim_SetFrame(&arg0->afterimages[i].displayObject, arg0->displayObject.unk_040.unk_08 >> 0x10);
-        func_8003F2C4(*(void **)&arg0->unk_5C0, &arg0->afterimages[i], arg0->displayObject.unk_040.unk_00);
+        ModelAnim_SetResourceAnimation(*(void **)&arg0->unk_5C0, &arg0->afterimages[i], arg0->displayObject.unk_040.unk_00);
     }
 
     fangle = arg0->afterimages[0].unk_16A;

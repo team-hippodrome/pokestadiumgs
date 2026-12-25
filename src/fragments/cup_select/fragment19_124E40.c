@@ -274,7 +274,7 @@ extern s16 sBannerStyle;
 extern s32 CupSelect_GetDivisionCursor(void);
 extern s32 CupSelect_ComputeHighlightPulse(u32);
 extern void CupSelect_DrawBannerSprite(s32, s32, void *, u8 *, u8 *, s32);
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 
 
 /* Geo display-list callback drawing a division banner's circular plate (0x49, 2) with cup-themed palette and highlight pulse. */
@@ -314,7 +314,7 @@ s32 CupSelect_DrawBannerPlateCallback(s32 arg0, s32 arg1) {
                       (s32)*(u16 *)((u8 *)sprite + 2) / 2,
                       sprite, color, shade,
                       D_8009491C->materialAlpha);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
     return 0;
 }
@@ -367,7 +367,7 @@ s32 CupSelect_DrawBannerLabelCallback(s32 arg0, s32 arg1) {
         sp28[1] = env[4] * weight / max;
         sp28[2] = env[5] * weight / max;
         CupSelect_DrawBannerSprite(-((s32)coords[0] / 2), (s32)coords[1] / 2 - 7, coords, sp2C, sp28, D_8009491C->materialAlpha);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
     return 0;
 }
@@ -463,7 +463,7 @@ s32 CupSelect_DrawBannerCursorCallback(s32 arg0, s32 arg1) {
     return 0;
 }
 
-extern void *func_80040E80(void *, void *);
+extern void *process_geo_layout(void *, void *);
 extern void GeoNode_SetCallback(void *, void *, s32);
 extern u8 sBannerPlateGeoLayout[];
 extern u8 sBannerLabelGeoLayout[];
@@ -495,9 +495,9 @@ void CupSelect_InitBanners(void) {
     sBannerStateHeader.state = 0;
     sBannerStateHeader.style = 0;
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    sp4C = func_80040E80(pool, sBannerPlateGeoLayout);
-    sp48 = func_80040E80(pool, sBannerLabelGeoLayout);
-    sp44 = func_80040E80(pool, sBannerCursorGeoLayout);
+    sp4C = process_geo_layout(pool, sBannerPlateGeoLayout);
+    sp48 = process_geo_layout(pool, sBannerLabelGeoLayout);
+    sp44 = process_geo_layout(pool, sBannerCursorGeoLayout);
     MainPool_FinalizeAllocation(pool);
     for (i = 0; i < 4; i++) {
         bb = sBannerLabelTextureIds[i];

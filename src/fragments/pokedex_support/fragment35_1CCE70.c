@@ -280,7 +280,7 @@ void func_88600D64(s32 translucent) {
     }
 }
 
-extern void func_80044270(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_886013BC(s32 arg0, s32 arg1) {
     Func886013BCRecord *ptr = (Func886013BCRecord *)((u32)arg0);
     f32 temp_fa0;
@@ -306,7 +306,7 @@ void func_886013BC(s32 arg0, s32 arg1) {
     } else {
         var_fv1 = -0.5f;
     }
-    func_80044270(0, 0, temp_a2, temp_a3, -0x10, -0x10,
+    GfxRect_DrawTextured(0, 0, temp_a2, temp_a3, -0x10, -0x10,
         (s32)(var_fa1 + temp_fa0), (s32)(var_fv1 + temp_fv0), 0x100000);
 }
 

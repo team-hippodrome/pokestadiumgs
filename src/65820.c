@@ -189,7 +189,7 @@ void Game_InitSavesOnce(void) {
 }
 
 extern void func_800354B4(s32, s32, s32);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 void Game_Thread(s32 arg0) {
     s32 state;
 
@@ -199,23 +199,23 @@ loop:
     switch (state) {
     case 17: func_800354B4(0, 0, 0); Game_State17_Boot(); break;
     case 1: Game_State01_TitleLoop(); break;
-    case 2: func_800354B4(2, 0, 0); func_800355E4(0x25); Game_State02_Run(); break;
-    case 3: func_800354B4(2, 0, 0); func_800355E4(0x25); Game_State03_StadiumSelect(); break;
+    case 2: func_800354B4(2, 0, 0); Audio_RequestIfChanged(0x25); Game_State02_Run(); break;
+    case 3: func_800354B4(2, 0, 0); Audio_RequestIfChanged(0x25); Game_State03_StadiumSelect(); break;
     case 4: Game_State04_GbTower(); break;
-    case 5: func_800354B4(3, 0, 0); func_800355E4(8); Game_State05_Run(); Game_SetState(3); break;
+    case 5: func_800354B4(3, 0, 0); Audio_RequestIfChanged(8); Game_State05_Run(); Game_SetState(3); break;
     case 6: Game_State06_Academy(); break;
-    case 7: func_800354B4(5, 0, 0); func_800355E4(0x29); Game_State07_MyRoom(); break;
+    case 7: func_800354B4(5, 0, 0); Audio_RequestIfChanged(0x29); Game_State07_MyRoom(); break;
     case 8: Game_State08_Stadium(); break;
     case 9: Game_State09_GymLeaderCastle(); break;
     case 10: func_800354B4(6, 0, 0); Game_State10_MiniGames(0); Game_SetState(3); Audio_ResetRequestId(); break;
-    case 11: func_800354B4(2, 0, 0); func_800355E4(0x2A); Game_State11_Options(); break;
+    case 11: func_800354B4(2, 0, 0); Audio_RequestIfChanged(0x2A); Game_State11_Options(); break;
     case 12: func_800354B4(0x1E, 0, 0); Game_State12_Nop(); break;
     case 13: Game_State13_EventBattle(); break;
     case 14: Game_State14_BattleNow(); break;
     case 15: Game_State15_Run(); break;
     case 16: Game_State16_FreeBattle(); break;
     case 18: Game_State18_Run(); break;
-    case 19: func_800355E4(0x44); Game_State19_Run(); Game_SetState(2); break;
+    case 19: Audio_RequestIfChanged(0x44); Game_State19_Run(); Game_SetState(2); break;
     default: break;
     }
     goto loop;

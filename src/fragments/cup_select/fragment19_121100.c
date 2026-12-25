@@ -1104,7 +1104,7 @@ extern s32 UiScript_Load(s32);
 extern void UiScript_LoadResources(u8 *, s32 *);
 extern void UiNode_SetCallback(void *, void *, void *);
 extern s32 func_8004C4B0(s32);
-extern void *func_80040E80(void *, void *);
+extern void *process_geo_layout(void *, void *);
 extern s32 sSelectedRulesData, sGeoRootNode;
 extern Color_RGB8 sHeaderBarColorPrimary;
 extern Color_RGB8 sHeaderBarColorSecondary;
@@ -1182,7 +1182,7 @@ void CupSelect_InitScreen(s32 arg0, s32 arg1) {
     func_8004C4B0(0x2E);
     node = MainPool_AllocState((s32)main_pool_get_available(), 0);
     setup->uiTreeRoot = UiScript_Build((s32)node, setup->uiLayoutScript);
-    sGeoRootNode = (s32)func_80040E80(node, (u8 *)sCupSelectGeoLayout);
+    sGeoRootNode = (s32)process_geo_layout(node, (u8 *)sCupSelectGeoLayout);
     MainPool_FinalizeAllocation(node);
     UiNode_SetCallback(UiTree_FindNode((void *)setup->uiTreeRoot, 0x42414259), CupSelect_StadiumDetailNodeCallback, 0);
     UiNode_SetCallback(UiTree_FindNode((void *)setup->uiTreeRoot, 0x4E494E54), CupSelect_StadiumDetailNodeCallback, 0);

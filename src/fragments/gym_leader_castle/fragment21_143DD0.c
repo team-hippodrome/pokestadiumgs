@@ -12,7 +12,7 @@
 #include "8470.h"
 #include "fragments/battle_setup_ui_support/fragment18.h"
 #include "controller.h"
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 
 extern void func_8004C4B0();
 void func_82502854(s32 arg0);
@@ -217,7 +217,7 @@ end:
 extern void func_8004C4B0();
 extern void func_8004C398();
 extern void StageLoader_EmitSegments();
-extern void func_825075B0();
+extern void Fragment21_UpdateContextAndRecords();
 s32 func_825043AC(s32 arg0, s32 arg1) {
     s32 state = 0;
     s32 result;
@@ -234,7 +234,7 @@ s32 func_825043AC(s32 arg0, s32 arg1) {
     }
     do {
         Game_ReadInputs();
-        func_825075B0();
+        Fragment21_UpdateContextAndRecords();
         func_8170024C();
         func_8250202C();
         func_82503840();
@@ -313,7 +313,6 @@ extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern void Save_EnsureBankLoaded(s32);
 extern void func_80047610(void);
 
-extern void func_800355E4(s32);
 
 void func_82504628(s32 arg0, u8 *arg1) {
     s32 state;
@@ -343,7 +342,7 @@ void func_82504628(s32 arg0, u8 *arg1) {
         main_pool_push_state(0x6C6F6F70); // 'loop'
         switch (state) {
             case 0:
-                func_800355E4(62);
+                Audio_RequestIfChanged(62);
                 prev = state;
                 state = func_82504BA0(&D_82508D00, state);
                 break;

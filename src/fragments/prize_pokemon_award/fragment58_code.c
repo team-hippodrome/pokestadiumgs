@@ -243,14 +243,14 @@ s32 func_83400AFC(s32 arg0, u8 *arg1) {
 extern F58Blob D_83404808;
 extern F58Blob D_83404828;
 extern Func80041FA0State D_83403EFC;
-extern void *func_80037E9C(void *, void *);
+extern void *GeoNode_CreateContainer(void *, void *);
 extern void _bzero(void *, s32);
 extern s32 BinArchive_Open(s32, s32, s32, s32);
-extern s32 func_80041C98(s32);
-extern s32 func_80040E80(void *, void *);
+extern s32 PokeIcon_AllocLoadContext(s32);
+extern s32 process_geo_layout(void *, void *);
 extern s32 ModelLibrary_BuildFirstModel(void *, s32);
 extern void ModelLibrary_Load(s32);
-extern void func_80041E2C(void);
+extern void PokeIcon_InitResourceArchives(void);
 extern void func_87F024CC(void);
 extern void func_87F02CE0(void *, void *, s32);
 #define B250 (&D_83404250)
@@ -277,20 +277,20 @@ void func_83400B98(void) {
     new_var = &D_83404130;
     ModelLibrary_Load(0xD9);
     block = MainPool_AllocState(main_pool_get_available(), 0);
-    D_83404248 = func_80040E80(block, D_83403E20);
+    D_83404248 = process_geo_layout(block, D_83403E20);
     D_834047F8 = ModelLibrary_BuildFirstModel(block, 0xDE);
     D_83404800 = ModelLibrary_BuildFirstModel(block, 0xD9);
     MainPool_FinalizeAllocation(block);
     ModelRenderer_InitDisplayRoots();
-    func_80041E2C();
-    func_80037E9C(NULL, new_var);
-    func_80037E9C(NULL, D_83404148);
+    PokeIcon_InitResourceArchives();
+    GeoNode_CreateContainer(NULL, new_var);
+    GeoNode_CreateContainer(NULL, D_83404148);
     if (!D_834047F0) {} // FAKE
     func_87F024CC();
     func_87F02CE0(new_var, &D_83404808, 200);
     func_87F02CE0(D_83404148, &D_83404828, 99);
     for (i = 0; i < 1; i++) {
-        if (((&D_8340424C)[i] = func_80041C98(1)) == 0) {
+        if (((&D_8340424C)[i] = PokeIcon_AllocLoadContext(1)) == 0) {
             break;
         }
     }
@@ -303,7 +303,7 @@ void func_83400B98(void) {
         OF(B250 + i * 0x168, 0x30) = 4.0f;
         OF(B250 + i * 0x168, 0x38) = 4.0f;
         OF(B250 + i * 0x168, 0x34) = 4.0f;
-        (&D_8340424C)[i] = func_80041C98(1);
+        (&D_8340424C)[i] = PokeIcon_AllocLoadContext(1);
         func_80041FA0((&D_8340424C)[i], *(u16 *)((u8 *)&D_834047F0 + 2), D_83403EFC);
         SceneLoader_WaitModelLoad((&D_8340424C)[i]);
         D_83404168 = main_pool_alloc(0x7F8, 0);
@@ -881,7 +881,7 @@ void func_83401E64(void) {
 
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern s32 Texture_Draw(s32, s32, s32, s32, s32);
-extern void func_80025B54(u8);
+extern void Audio_SetPreset(u8);
 
 // Records copied wholesale by the stage setup cases below: D_83404848 gets
 // 0x40 bytes from D_83403D8C and D_83404188 gets 0xA4 bytes from D_83403CC4.
@@ -974,7 +974,7 @@ void func_834022F8(void) {
         STATE58(0xF) = 0xFF;
         STATE58(0x10) = 0x5A;
         D_83403F38 = 1;
-        func_80025B54(0xC);
+        Audio_SetPreset(0xC);
     }
     if (count == 1 && D_83403F34 >= 4) {
         if (D_83403F38 == 1) {
@@ -1214,10 +1214,9 @@ void func_83402F08(void) {
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromOpaque(s32);
 extern s32 StageFade_StartFromTransparent(s32);
-extern void func_80025B54(u8);
 extern void Audio_PlayMusic(s32);
 extern void Audio_FadeOutMusic(s32);
-extern void func_8003F210(u8 *, s16);
+extern void ModelAnim_SetAnimation(u8 *, s16);
 extern void func_87F0DBFC(u8 *arg0, s32 arg1, u8 arg2, s32 arg3);
 extern void func_87F0DC3C(u8 *arg0);
 extern void func_87F0DC4C(u8 *arg0);
@@ -1271,7 +1270,7 @@ s32 func_83402FE8(s32 arg0) {
         D_83404888 = D_83403DCC;
         *(s32 *)((u8 *)&D_83404188 + 0x10) = 1;
         Model_InitDisplayObject(&D_834043B8, 0, -1, (void *)D_834047F8);
-        func_8003F210(&D_834043B8, 0);
+        ModelAnim_SetAnimation(&D_834043B8, 0);
         ModelAnim_SetFrame(&D_834043B8, 0);
         *(s32 *)((u8 *)&D_83404188 + 0xC) = 0;
         D_83404188.state = 4;
@@ -1286,7 +1285,7 @@ s32 func_83402FE8(s32 arg0) {
         switch (*(s32 *)((u8 *)&D_83404188 + 0x48)) {
         case 0:
             if (frame == (s32)(7.0f / D_83403C78)) {
-                func_80025B54(1);
+                Audio_SetPreset(1);
                 *(s32 *)((u8 *)&D_83404188 + 0x48) = 1;
             }
             break;
@@ -1426,7 +1425,7 @@ u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32); /* extern */
 void Gfx_FreeDisplayListBuffers(void);          /* extern */
 void Gfx_InitDisplayListBuffers(s32, s32);      /* extern */
 s32 Display_GetRefreshRate(void);                        /* extern */
-s32 func_800082E0(s32, s32, s32, s32, s32, s32); /* extern */
+s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32); /* extern */
 void StageContext_Activate(s32);                        /* extern */
 void StageContext_Deactivate(void);                       /* extern */
 s32 Font_Init(s32, s32);                    /* extern */
@@ -1467,7 +1466,7 @@ s32 func_83403560(s32 arg0, s16 *arg1) {
     D_8340416C = arg1;
     main_pool_push_state(0x504D5052);
     Gfx_InitDisplayListBuffers(0x20000, 0);
-    sp4C = func_800082E0(0, 1, 2, 1, 2, 1);
+    sp4C = StageContext_Allocate(0, 1, 2, 1, 2, 1);
     ResourceManager_Init(0x127);
     D_83404244 = ResourceManager_LoadImage(0x18);
     func_8004C4B0(0);

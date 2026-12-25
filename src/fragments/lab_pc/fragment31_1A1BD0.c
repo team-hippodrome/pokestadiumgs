@@ -32,7 +32,7 @@ u8 **Util_Malloc(M2C_UNK);                          /* extern */
 M2C_UNK ResourceManager_LoadTextureFile(M2C_UNK);                     /* extern */
 s32 ResourceManager_GetTexture(M2C_UNK, M2C_UNK);                /* extern */
 s8 Save_GetRecordListCount(M2C_UNK);                          /* extern */
-s32 func_8005CAA4(M2C_UNK);                         /* extern */
+s32 GbSave_GetRecordCapacity(M2C_UNK);                         /* extern */
 s32 main_pool_get_available();                      /* extern */
 M2C_UNK main_pool_push_state(M2C_UNK);              /* extern */
 
@@ -43,9 +43,9 @@ void func_8822E950(void) {
 
     main_pool_push_state(0x50495550);
     D_88234970 = Util_Malloc(0x30);
-    sp20 = func_8005CAA4(0x21);
+    sp20 = GbSave_GetRecordCapacity(0x21);
     if (Save_GetRecordListCount(0x11) < sp20) {
-        M2C_FIELD(D_88234970, s8 *, 0x1C) = func_8005CAA4(0x21);
+        M2C_FIELD(D_88234970, s8 *, 0x1C) = GbSave_GetRecordCapacity(0x21);
     } else {
         M2C_FIELD(D_88234970, s8 *, 0x1C) = Save_GetRecordListCount(0x11);
     }

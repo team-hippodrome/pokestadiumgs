@@ -818,7 +818,7 @@ void func_83101D74(void *arg0) {
 }
 
 extern void func_818017A8(void);
-extern void func_81805308(void *);
+extern void WidgetDefinitions_Draw(void *);
 extern void func_8004C398();
 extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
 extern void StageLoader_EmitSegments(void);
@@ -827,7 +827,7 @@ extern u8 fragment84_ROM_START[];
 void func_83101EB0(void) {
     BgStage_DrawFrame();
     func_818017A8();
-    func_81805308(D_831039B0);
+    WidgetDefinitions_Draw(D_831039B0);
     BgStage_AdvanceFrame();
     StageLoader_WaitForRetrace();
     func_8004C398();
@@ -838,7 +838,7 @@ void func_83101EB0(void) {
     D_83103A14 = 0;
 }
 
-extern void func_81804FD0(u8 *);
+extern void WidgetState_Update(u8 *);
 extern s32 func_81801388(s32, s32);
 s32 func_83101F5C(s32 arg0) {
     s32 var_s1;
@@ -851,7 +851,7 @@ s32 func_83101F5C(s32 arg0) {
     }
     func_831001A8(D_831039B0);
     if (var_s1 == 0) {
-        func_81804FD0(D_831039B0);
+        WidgetState_Update(D_831039B0);
     } else {
         var_s1 = func_81801388(5, 1);
     }
@@ -866,13 +866,12 @@ s32 func_83101F5C(s32 arg0) {
 
 extern void func_818017A8(void);
 extern void func_8004C594(s32, s32);
-extern void func_81805308(void *);
 void func_83101FFC(s32 arg0) {
     BgStage_DrawFrame();
     func_818017A8();
     func_8004C594(1, D_831039B0[0x40] + D_831039B0[0x43] - 1);
     func_8004C594(2, D_83103A7B);
-    func_81805308(D_831039B0);
+    WidgetDefinitions_Draw(D_831039B0);
     BgStage_AdvanceFrame();
     if (D_83103A14 > 0) {
         func_83101EB0();
@@ -894,7 +893,7 @@ void func_83102080(s32 arg0, s32 arg1) {
 
 extern void Save_EnsureBankLoaded(s32);
 extern void func_81801794(void);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern u8 D_1000000;
 extern u8 D_446E30;
 extern u8 D_447D00[];
@@ -916,7 +915,7 @@ void func_831020D0(s32 arg0, s32 arg1) {
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     func_81801794();
-    func_800355E4(0x40);
+    Audio_RequestIfChanged(0x40);
 }
 
 extern void func_80047610();

@@ -7,7 +7,7 @@
 
 /* The first 24 bytes of the per-player model metadata. */
 
-extern void func_8003F210(u8 *, s16);
+extern void ModelAnim_SetAnimation(u8 *, s16);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_862055F0(u8 *, s32, s32);
 extern s32 Audio_PlaySoundForPlayer(s32, u8, u8 *);
@@ -218,7 +218,7 @@ void SceneModel_StartPlayerAction(s32 player_index) {
             if (*(s32 *)(model + 28) > 6 * *(s32 *)((u8 *)(u32)((u8 *)D_8620E198) + 60) + 3 * *(s32 *)((u8 *)(u32)((u8 *)D_8620E198) + 60)) {
                 *(s32 *)(model + 28) = 0;
                 *(u32 *)(model + 12) |= 0x20000000;
-                func_8003F210(model + 36, 2);
+                ModelAnim_SetAnimation(model + 36, 2);
                 ModelAnim_SetFrame(model + 36, 5);
                 if (*(s32 *)(metadata + 8) != *(s32 *)(metadata + 4)) {
                     func_862055F0(model, player_index, *(s32 *)(metadata + 4));
@@ -240,14 +240,14 @@ void SceneModel_SelectPlayerDirection(s32 player_index, s32 choice_index) {
             if (!(*(u32 *)(model + 12) & 0x40000000) && (*(s32 *)(model + 108) >> 16) < 2 * D_8620E198->unk_3C) {
                 *(s32 *)(metadata + 4) = choice_index;
                 func_862055F0(model, player_index, choice_index);
-                func_8003F210(model + 36, 2);
+                ModelAnim_SetAnimation(model + 36, 2);
                 ModelAnim_SetFrame(model + 36, 5);
                 *(u32 *)(model + 12) |= 0x40000000;
             }
         } else {
             *(s32 *)(metadata + 8) = choice_index;
             if (*(s16 *)(model + 100) != 5) {
-                func_8003F210(model + 36, 5);
+                ModelAnim_SetAnimation(model + 36, 5);
             }
         }
     }
@@ -261,20 +261,20 @@ void SceneModel_UpdateAnimationState(u8 *metadata) {
         if (ModelAnim_IsFinished(((u8 *)D_87F119DC) + 36)) {
             *(s32 *)(metadata + 4) = *(s32 *)(metadata + 8);
             func_862055F0(D_87F119DC, *(s32 *)metadata, *(s32 *)(metadata + 8));
-            func_8003F210(((u8 *)D_87F119DC) + 36, 6);
+            ModelAnim_SetAnimation(((u8 *)D_87F119DC) + 36, 6);
         }
         break;
     case 0:
         if (ModelAnim_IsFinished(((u8 *)D_87F119DC) + 36)) {
-            func_8003F210(((u8 *)D_87F119DC) + 36, 2);
+            ModelAnim_SetAnimation(((u8 *)D_87F119DC) + 36, 2);
         }
         break;
     case 2:
         if (ModelAnim_GetFrame(((u8 *)D_87F119DC) + 36) == 4) {
-            func_8003F210(((u8 *)D_87F119DC) + 36, 1);
+            ModelAnim_SetAnimation(((u8 *)D_87F119DC) + 36, 1);
         }
         if (ModelAnim_IsFinished(((u8 *)D_87F119DC) + 36)) {
-            func_8003F210(((u8 *)D_87F119DC) + 36, 1);
+            ModelAnim_SetAnimation(((u8 *)D_87F119DC) + 36, 1);
         }
         ticks = D_8620E198->unk_3C;
         if (D_87F119DC->unk_1C > 3 * ticks + 6 * ticks) {
@@ -283,7 +283,7 @@ void SceneModel_UpdateAnimationState(u8 *metadata) {
         break;
     case 6:
         if (ModelAnim_IsFinished(((u8 *)D_87F119DC) + 36)) {
-            func_8003F210(((u8 *)D_87F119DC) + 36, 1);
+            ModelAnim_SetAnimation(((u8 *)D_87F119DC) + 36, 1);
         }
         break;
     case 1:
@@ -303,7 +303,7 @@ void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
         if (D_87F119DC->unk_64 != 3) {
             ModelRenderer_ClearDisplayObject(((u8 *)D_87F119DC) + 36);
             Model_InitDisplayObject(((u8 *)D_87F119DC) + 36, 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
-            func_8003F210(((u8 *)D_87F119DC) + 36, 3);
+            ModelAnim_SetAnimation(((u8 *)D_87F119DC) + 36, 3);
             *(s16 *)(((u8 *)D_87F119DC->unk_68) + 6) = 66;
             return;
         }
@@ -331,7 +331,7 @@ void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
         if (D_87F119DC->unk_64 != 4) {
             ModelRenderer_ClearDisplayObject(((u8 *)D_87F119DC) + 36);
             Model_InitDisplayObject(((u8 *)D_87F119DC) + 36, 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
-            func_8003F210(((u8 *)D_87F119DC) + 36, 4);
+            ModelAnim_SetAnimation(((u8 *)D_87F119DC) + 36, 4);
             *(s16 *)(((u8 *)D_87F119DC->unk_68) + 6) = 116;
         }
     }
@@ -386,7 +386,7 @@ void SceneModel_InitPlayers(void) {
             work = model + 36;
             ModelRenderer_ClearDisplayObject(work);
             Model_InitDisplayObject(work, 0, -1, *(void **)((u8 *)D_8620E198 + player_index * 8 + 332));
-            func_8003F210(work, 0);
+            ModelAnim_SetAnimation(work, 0);
             work = *(u8 **)(model + 32);
             scale = D_8620E198->unk_D8 * 0.31f;
             *(u32 *)(model + 12) |= 0x80000000;

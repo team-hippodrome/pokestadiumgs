@@ -70,12 +70,12 @@ void func_87E028D8(void *arg0) {
     s32 i;
 
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    *(void **)(((u8 *)arg0) + 0x1F4) = func_80040E80(pool, &D_87E198E4);
+    *(void **)(((u8 *)arg0) + 0x1F4) = process_geo_layout(pool, &D_87E198E4);
     sp28 = MainPool_AllocAligned(pool, 0x318, 4);
     sp24 = MainPool_AllocAligned(pool, 0x630, 4);
     temp_s1 = MainPool_AllocAligned(pool, 0x630, 4);
     MainPool_FinalizeAllocation(pool);
-    func_80037E9C(0, D_87E1EB60);
+    GeoNode_CreateContainer(0, D_87E1EB60);
     // Pointer tables for three groups of 0x18C-byte records: 2 sources 0x98 apart,
     // 4 sources 0x14 apart, 4 sources 0xC apart.
     for (i = 0; i < 2; i++) {
@@ -104,9 +104,9 @@ void func_87E02A70(void *arg0) {
     u8 *record;
 
     state = MainPool_AllocState(main_pool_get_available(), 0);
-    *(s32 *)((u8 *)arg0 + 0x1F8) = func_80040E80(state, D_87E19848);
-    *(s32 *)((u8 *)arg0 + 0x1FC) = func_80040E80(state, D_87E1987C);
-    *(s32 *)((u8 *)arg0 + 0x200) = func_80040E80(state, D_87E198B0);
+    *(s32 *)((u8 *)arg0 + 0x1F8) = process_geo_layout(state, D_87E19848);
+    *(s32 *)((u8 *)arg0 + 0x1FC) = process_geo_layout(state, D_87E1987C);
+    *(s32 *)((u8 *)arg0 + 0x200) = process_geo_layout(state, D_87E198B0);
     MainPool_FinalizeAllocation(state);
     unk = func_87F08E7C(156, 51, 0, 2, 0xF000000);
     record = (u8 *)arg0 + 0x1C;
@@ -237,9 +237,9 @@ void func_87E030F0(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_87E031C0 begin */
-extern void func_80007328(Gfx **, s32);
-extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
-extern void func_8003C6B8(s32);
+extern void GfxImage_SetRenderTarget(Gfx **, s32);
+extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
+extern void Geo_RenderRootNode(s32);
 // The frame helpers forward the texture address returned by ResourceManager_GetTexture.
 //@src/fragments/63/fragment63_305090.c
 // The record pointer arrives in $a0 (retail `lw $s3, 0x14($a0)` at 0x306B5C and
@@ -256,8 +256,8 @@ void func_87E031C0(void *arg0) {
     if (node != NULL) {
         do {
             sub = *(u8 **)(node + 0x20);
-            func_80007328(&D_800D0510, *(s32 *)(sub + 0xC));
-            func_80007444(&D_800D0510, 0, 0, 156, 51, 0xFFFE);
+            GfxImage_SetRenderTarget(&D_800D0510, *(s32 *)(sub + 0xC));
+            GfxImage_FillRectangle(&D_800D0510, 0, 0, 156, 51, 0xFFFE);
             gSPDisplayList(D_800D0510++, D_80094E38);
             gDPSetTextureFilter(D_800D0510++, G_TF_POINT);
             gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0);
@@ -270,7 +270,7 @@ void func_87E031C0(void *arg0) {
                     texture = ResourceManager_GetTexture(424, 7);
                 }
                 Texture_Draw(0, 0, texture, 0, 0);
-                func_8003C6B8(*(s32 *)((u8 *)arg0 + 0x1F4));
+                Geo_RenderRootNode(*(s32 *)((u8 *)arg0 + 0x1F4));
                 break;
             case 1:
                 switch (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x204) + US_JP(0x2180, 0x2018))) {
@@ -699,7 +699,7 @@ void func_87E04048(void *arg0) {
 }
 
 /* mkdraft:func_87E04114 begin */
-extern s32 func_800279C4(s32);
+extern s32 Audio_PlayDefaultSound(s32);
 extern void func_87E0168C(s32 arg0, u8 arg1, s32 arg2);
 extern void func_87F0277C(void *arg0);
 extern s32 func_87F0E610(u8 *arg0, u8 *arg1);
@@ -741,10 +741,10 @@ s32 func_87E04114(u8 *arg0) {
                     bit = (1 << i) & 0xFF;
                     if ((*((u8 *) (p + US_JP(0x2182, 0x201A)))) & bit) {
                         *((u8 *) (p + US_JP(0x2182, 0x201A))) &= ~bit;
-                        func_800279C4(0xCF02);
+                        Audio_PlayDefaultSound(0xCF02);
                     } else {
                         *((u8 *) (p + US_JP(0x2182, 0x201A))) |= bit;
-                        func_800279C4(0xCF02);
+                        Audio_PlayDefaultSound(0xCF02);
                     }
                 }
             }
@@ -757,7 +757,7 @@ s32 func_87E04114(u8 *arg0) {
                 func_87E03D80(arg0);
                 *((s32 *) arg0) = 2;
                 func_87E134E8();
-                func_800279C4(0xCF02);
+                Audio_PlayDefaultSound(0xCF02);
                 func_87E0168C(3, 0x8C, 0xE);
             }
             break;
@@ -784,7 +784,7 @@ s32 func_87E04114(u8 *arg0) {
                 *((s32 *) (arg0 + 4)) = 0;
             }
             if (flags & 0xC00) {
-                func_800279C4(0xCF01);
+                Audio_PlayDefaultSound(0xCF01);
             }
         }
         if ((flags & 0x4000) && (func_87E13688() != 0)) {

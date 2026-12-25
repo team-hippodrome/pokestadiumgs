@@ -43,7 +43,7 @@ void func_82900C04(s32 arg0) {
 extern void func_80041FA0(s32, u16, Func80041FA0State);
 extern void SceneLoader_WaitModelLoad(s32 arg0);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_8003F2C4(s32, s32, s32);
+extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
 
 
 void func_82900C40(s32 arg0) {
@@ -59,7 +59,7 @@ void func_82900C40(s32 arg0) {
                   *(s16 *)((u8 *)D_82911C60 + (D_82918858 * 0x14)),
                   *(s32 *)((u8 *)*(s32 **)((u8 *)*(s32 **)((u8 *)*(void **)(void *)arg0 + 0x38) + 8)));
     *(u8 *)((u8 *)((void *)arg0) + 6) &= 0xFFBF;
-    func_8003F2C4(*(s32 *)((void *)arg0), frame.temp, 0);
+    ModelAnim_SetResourceAnimation(*(s32 *)((void *)arg0), frame.temp, 0);
     Vec3f_SetComponentsDuplicate(
         (f32 *)((u8 *)((void *)arg0) + 0x28),
         0.0f, *(f32 *)((u8 *)&D_82911B94 + (D_82918858 * 0x1C)), 0.0f);
@@ -147,7 +147,6 @@ void func_82900FDC(void) {
     func_8290299C(D_82918859);
 }
 
-extern void func_8003F2C4(s32, s32, s32);
 extern void func_8003F3BC(s32, s32);
 
 
@@ -163,7 +162,7 @@ void func_8290102C(void) {
                            (s16)((D_82911C6A[D_82918858 * 0x14] / frame + 1) * frame - D_82911C6A[D_82918858 * 0x14]));
     }
     if (D_829188C8 == D_82911C60[D_82918858 * 0x14 + 0xA]) {
-        func_8003F2C4(*(s32 *)D_8291889C, (s32)(D_8291889C + 4), D_82911C60[D_82918858 * 0x14 + 9]);
+        ModelAnim_SetResourceAnimation(*(s32 *)D_8291889C, (s32)(D_8291889C + 4), D_82911C60[D_82918858 * 0x14 + 9]);
         ModelAnim_SetFrame((s32)(D_8291889C + 4), D_82911C6B[D_82918858 * 0x14]);
         func_8003F3BC((s32)(D_8291889C + 4), D_82911C68[D_82918858 * 0x14]);
         D_829188C8 = D_82911C6B[D_82918858 * 0x14];
@@ -174,16 +173,15 @@ void func_8290102C(void) {
 }
 
 extern s32 ModelAnim_IsAnimationDone(s32);
-extern void func_8003F2C4(s32, s32, s32);
 extern void func_8003F3BC(s32, s32);
 
 // D_8291889C points at a model record: word 0 is passed with the record's
-// +4 animation state to func_8003F2C4, and byte 0x1A2 gates the update.
+// +4 animation state to ModelAnim_SetResourceAnimation, and byte 0x1A2 gates the update.
 // Switch on D_82918858 (its table jtbl_829173E0 is in this object's .rodata).
 void func_829011D0(void) {
     if (*(u8 *)((u8 *)D_8291889C + 0x1A2) != 0) {
         if (ModelAnim_IsAnimationDone(D_8291889C + 4) != 0) {
-            func_8003F2C4(*(s32 *)D_8291889C, D_8291889C + 4, 0);
+            ModelAnim_SetResourceAnimation(*(s32 *)D_8291889C, D_8291889C + 4, 0);
             ModelAnim_SetFrame(D_8291889C + 4, 0);
         }
         switch (D_82918858) {
@@ -561,7 +559,7 @@ void func_82902268(void) {
 }
 
 /* mkdraft:func_829022E8 begin */
-extern void func_8002596C(s32);
+extern void Audio_ApplyCommandPreset(s32);
 
 
 void func_829022E8(s32 arg0) {
@@ -573,7 +571,7 @@ void func_829022E8(s32 arg0) {
         D_82918868[0x32] = ((u8 *)&((Record *)D_82911C60)[(u8)arg0])[0xE];
         *(u16 *)(D_829177F0 + 0x106A) = 1;
         func_8290102C();
-        func_8002596C(*(s32 *)((u8 *)&((Record *)D_82911C60)[(u8)arg0] + 4));
+        Audio_ApplyCommandPreset(*(s32 *)((u8 *)&((Record *)D_82911C60)[(u8)arg0] + 4));
         break;
     case 1:
         func_8290102C();
@@ -712,13 +710,13 @@ void func_82902714(void) {
 }
 
 /* mkdraft:func_8290277C begin */
-extern s32 func_80040E80(u8 *, void *);
+extern s32 process_geo_layout(u8 *, void *);
 
 s32 func_8290277C(void) {
     u8 *state;
 
     state = MainPool_AllocState(main_pool_get_available(), 0);
-    D_829188A4 = func_80040E80(state, D_82911DB0);
+    D_829188A4 = process_geo_layout(state, D_82911DB0);
     MainPool_FinalizeAllocation(state);
     ModelRenderer_InitDisplayRoots();
     (*(s16 *)(D_829177F0 + 0x1068)) = 0;
@@ -749,7 +747,7 @@ s32 func_8290277C(void) {
 M2C_UNK Asset_LoadToSegment(u32, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
-s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+s32 StageContext_Allocate(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK StageContext_Activate(s32);                         /* extern */
 M2C_UNK StageContext_Deactivate();                            /* extern */
 M2C_UNK Font_Init(M2C_UNK, M2C_UNK);            /* extern */
@@ -770,7 +768,7 @@ s32 func_82902808(s32 arg0, M2C_UNK arg1) {
 
     main_pool_push_state(0x4F50454E);
     Gfx_InitDisplayListBuffers(0x14000, 0);
-    sp24 = func_800082E0(1, 0, 2, 1, 2, 1);
+    sp24 = StageContext_Allocate(1, 0, 2, 1, 2, 1);
     ResourceManager_Init(US_JP(3, 1));
 #ifndef VERSION_JP
     func_8004C4B0(US_JP(0x16, 0x158));

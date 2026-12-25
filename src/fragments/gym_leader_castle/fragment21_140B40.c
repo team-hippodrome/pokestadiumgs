@@ -346,7 +346,7 @@ finished:
 /* mkdraft:func_82501490 end */
 
 extern void func_825085E4(void);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 void func_825015D8(u16 arg0)
 {
     u16 *new_var;
@@ -366,33 +366,33 @@ void func_825015D8(u16 arg0)
     func_825085E4();
     switch (arg0) {
         case 0x100:
-            func_800355E4(0x45);
+            Audio_RequestIfChanged(0x45);
             flags = D_82508F8A;
             flags |= 2;
             D_82508F8A = *new_var;
             break;
         case 0x101:
-            func_800355E4(0x55);
+            Audio_RequestIfChanged(0x55);
             flags = D_82508F8A;
             flags &= 0xFFFD;
             flags |= 8;
             D_82508F8A = *new_var;
             break;
         case 0x200:
-            func_800355E4(0x5B);
+            Audio_RequestIfChanged(0x5B);
             flags = D_82508F8A;
             flags |= 2;
             flags |= 4;
             D_82508F8A = *new_var;
             break;
         case 0x201:
-            func_800355E4(0x5C);
+            Audio_RequestIfChanged(0x5C);
             flags = D_82508F8A;
             flags |= 2;
             D_82508F8A = *new_var;
             break;
         case 0x300:
-            func_800355E4(0x54);
+            Audio_RequestIfChanged(0x54);
             flags = D_82508F8A;
             flags |= 2;
             flags |= 8;
@@ -400,14 +400,14 @@ void func_825015D8(u16 arg0)
             D_82508F8A = *new_var;
             break;
         case 0x301:
-            func_800355E4(0x5D);
+            Audio_RequestIfChanged(0x5D);
             flags = D_82508F8A;
             flags |= 2;
             flags |= 4;
             D_82508F8A = *new_var;
             break;
         default:
-            func_800355E4(0x45);
+            Audio_RequestIfChanged(0x45);
             break;
     }
 }
@@ -624,7 +624,7 @@ void func_82501D18(Fragment21Fade *fade) {
         fade->timer = 0;
         fade->state = 0;
         if (fade->flags & 0x10) {
-            func_800355E4(*(s32 *)D_82508F84);
+            Audio_RequestIfChanged(*(s32 *)D_82508F84);
         }
         break;
     }
@@ -645,8 +645,8 @@ void func_8250202C(void) {
     }
 }
 
-extern void func_8250850C(void);
-void func_825020A8(void) { u32 index; if (D_82508F8C != 0) { func_8250850C(); if (func_8250865C() != 0) { index = D_82508F88 & 0xFF; UiTree_Draw(D_82508F9C[index]); } } }
+extern void CellularTransition_Draw(void);
+void func_825020A8(void) { u32 index; if (D_82508F8C != 0) { CellularTransition_Draw(); if (func_8250865C() != 0) { index = D_82508F88 & 0xFF; UiTree_Draw(D_82508F9C[index]); } } }
 
 s32 func_82502104(void) {
     return D_82508F8C == 0;
@@ -1072,7 +1072,6 @@ s32 func_82502E60(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4) {
 extern void func_82500780();
 extern s32 ResourceManager_LoadImage(s32);
 extern void ResourceManager_LoadTextureFile(s32);
-extern void func_800355E4(s32);
 extern void UiScript_LoadResources(u8 *, s32 *);
 extern void *Text_GetString(s32, s32);
 /* Runtime storage between func_82502854's record (0x82508D08) and
@@ -1252,7 +1251,7 @@ void func_82502EBC(s32 arg0, s32 arg1) {
         }
     }
     if (arg1 == 0 && v4C != -1) {
-        func_800355E4(v4C);
+        Audio_RequestIfChanged(v4C);
     }
     UiNode_SetCallback(UiTree_FindNode((void *)*dlp, 0x725F6274), func_82500020, 0);
     UiNode_SetCallback(UiTree_FindNode((void *)*dlp, 0x72756C65), func_82500020, 0);

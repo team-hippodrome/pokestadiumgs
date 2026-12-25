@@ -134,7 +134,7 @@ s32 func_8FA00534(s32 arg0, SceneDirectionalLight *arg1) {
 }
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_800371B4(f32 *, s32 *, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(f32 *, s32 *, f32, s16, s32);
 extern void GeoCamera_SetEyeAtUp(s32, s32, s32, s32, f32, f32, f32, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 void func_8FA005A0(f32 arg0, void *arg1) {
@@ -142,7 +142,7 @@ void func_8FA005A0(f32 arg0, void *arg1) {
     s32 output[3];
 
     Vec3f_SetComponentsDuplicate(position, 0.0f, 250.0f / arg0, 0.0f);
-    func_800371B4(position, output, 1650.0f / arg0, *(s16 *)((u8 *)arg1 + 0), *(s16 *)((u8 *)arg1 + 2));
+    Camera_ComputeEyeFromAngles(position, output, 1650.0f / arg0, *(s16 *)((u8 *)arg1 + 0), *(s16 *)((u8 *)arg1 + 2));
     GeoCamera_SetEyeAtUp(*(s32 *)((u8 *)(u32)D_8FA01D38 + 0xC), output[0], output[1], output[2], position[0], position[1], position[2], 0);
     GeoCamera_SetPerspective((void *)(u32)*(s32 *)((u8 *)(u32)D_8FA01D38 + 0xC), 30.0f, 100.0f / arg0, 12800.0f / arg0);
 }
@@ -165,13 +165,13 @@ void func_8FA0071C(void) {
 extern s32 func_80054410(s32);
 extern void func_8FA010B0(s16, s16, u8);
 extern void func_8FA01110(s16);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern void func_8FA005A0(f32, void *);
-extern void func_80041E2C(void);
-extern s32 func_80041C98(s32);
+extern void PokeIcon_InitResourceArchives(void);
+extern s32 PokeIcon_AllocLoadContext(s32);
 extern void func_80041FA0(s32, u16, F75Arg4);
 extern void SceneLoader_WaitModelLoad(s32);
-extern void func_8003F2C4(s32, s32, s32);
+extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
 extern void func_8003F3BC(s32, s32);
 extern F75Arg4 D_8FA02040;
 extern f32 D_8FA02044[1];
@@ -207,7 +207,7 @@ void func_8FA00724(void) {
         func_8FA01110(i);
     }
     func_8FA00380();
-    D_8FA01D38 = func_80040E80(alloc, D_8FA01994);
+    D_8FA01D38 = process_geo_layout(alloc, D_8FA01994);
     MainPool_FinalizeAllocation(alloc);
     D_8FA0202C = 4;
     D_8FA02030 = 0;
@@ -219,7 +219,7 @@ void func_8FA00724(void) {
     D_8FA02048 = D_800948DC;
     func_8FA005A0(D_8FA02044[0], &D_8FA02048);
     ModelRenderer_InitDisplayRoots();
-    func_80041E2C();
+    PokeIcon_InitResourceArchives();
     for (i = 0; i < 2; i++) {
         D_8FA02010 = (s32)&D_8FA01D40[i];
         D_8FA02034 = D_8FA01950[i];
@@ -227,7 +227,7 @@ void func_8FA00724(void) {
         *(f32 *)(D_8FA02010 + 0x24) = (i - 1) * 50.0f;
         *(f32 *)(D_8FA02010 + 0x28) = 0.0f;
         *(f32 *)(D_8FA02010 + 0x2C) = 0.0f;
-        D_8FA02014 = D_8FA01D30[i] = func_80041C98(1);
+        D_8FA02014 = D_8FA01D30[i] = PokeIcon_AllocLoadContext(1);
         func_80041FA0(D_8FA02014, D_8FA02034, D_8FA02040);
         SceneLoader_WaitModelLoad(D_8FA02014);
         D_8FA02038 = 0;
@@ -235,7 +235,7 @@ void func_8FA00724(void) {
         D_8FA0203C = D_8FA02038;
         ModelRenderer_ClearDisplayObject(D_8FA02010);
         Model_InitDisplayObject(D_8FA02010, 0, D_8FA02034, **(s32 **)(*(s32 *)(D_8FA02014 + 0x38) + 8));
-        func_8003F2C4(D_8FA02014, D_8FA02010, D_8FA02038);
+        ModelAnim_SetResourceAnimation(D_8FA02014, D_8FA02010, D_8FA02038);
         func_8003F3BC(D_8FA02010, 0);
     }
     func_8FA0069C();
@@ -300,9 +300,8 @@ const char D_8FA01CC0[] = "TAPE_WK_TYPE\t%d * %d = %d\n";
 const char D_8FA01CDC[] = "--- Ogawa No Yu   GameProc() start ---\n";
 
 
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern void func_8003C6B8(s32);
-extern void func_8003F2C4(s32, s32, s32);
 extern void func_8FA00020(s16, s16, s16, s16);
 extern void func_8FA00AC8(void);
 
@@ -322,7 +321,7 @@ void func_8FA00E2C(void) {
 
     entry = D_8FA01D30; // FAKE: dead store, re-initialised after the three calls. Without it IDO
                         // gives entry s1 and anim s0 instead of entry s0 and anim s1 (score 70).
-    func_800088DC();
+    BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 0x5295);
     FrameCounter_Update();
     anim = D_8FA01D40; entry = D_8FA01D30; end = &D_8FA01D38; do {
@@ -332,7 +331,7 @@ void func_8FA00E2C(void) {
             D_8FA02038 = 0;
             if (D_8FA02038 == 0) { } // FAKE: empty block. Needed together with the one below to
                                      // color the three globals s2/s3/s4 (score 40 without this).
-            func_8003F2C4(D_8FA02014, D_8FA02010, 0);
+            ModelAnim_SetResourceAnimation(D_8FA02014, D_8FA02010, 0);
         }
         if (D_8FA02010 == 0) { } // FAKE: empty block (score 60 without it; without both, 60).
         entry++;

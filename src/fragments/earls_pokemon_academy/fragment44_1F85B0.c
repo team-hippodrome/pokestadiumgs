@@ -305,7 +305,7 @@ extern void func_8AC06E98(s32);
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8AC05E40(s32, s32, void *);
 extern void func_8AC06400(void *, s32);
-extern s32 func_80041C98(s32);
+extern s32 PokeIcon_AllocLoadContext(s32);
 extern s32 D_8AF2BA88;
 extern u16 *D_8AF2BA84;
 extern void func_8AF013D8();
@@ -432,7 +432,7 @@ void func_8AF0ACDC(void) {
     }
     func_8AF0AAF8();
     D_8AF2D3CC = (void *)func_8AC06D8C(page, 0x706F6B65);
-    D_8AF2BA88 = func_80041C98(1);
+    D_8AF2BA88 = PokeIcon_AllocLoadContext(1);
     D_8AF2BA84 = ModelPreview_Create(D_8AF2BA88, 0x60, 0x70);
     UiNode_SetCallback((s32)D_8AF2D3CC, func_8AF0A850, 0);
     ModelPreview_SetBackgroundCallback(D_8AF2BA84, func_8AF0A800);

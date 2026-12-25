@@ -53,7 +53,7 @@ void AreaSelect_UpdateLandingEffects(void) {
     } while (cursor != end);
 }
 
-extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 /* Draws every active landing-effect slot centered at its spawn point with doubled scale (scale * 2.0) and white env color plus fading alpha. */
 void AreaSelect_DrawLandingEffects(void) {
@@ -84,7 +84,7 @@ void AreaSelect_DrawLandingEffects(void) {
                 Texture_LoadBlock((u8 *)texture);
                 gDPPipeSync(D_800D0510++);
                 gDPSetEnvColor(D_800D0510++, 255, 255, 255, slot->unk_04);
-                func_80044270((s16)(s32)((f32)slot->unk_0C - width / 2),
+                GfxRect_DrawTextured((s16)(s32)((f32)slot->unk_0C - width / 2),
                               (s16)(s32)((f32)slot->unk_0E - height / 2),
                               draw_width, (s32)(bias + height), 0, 0,
                               (s32)(1024.0f / scale_x), (s32)(1024.0f / scale_y), 0);
@@ -457,7 +457,7 @@ void AreaSelect_DrawSuspendPanelBackground(AreaSelectSuspendPanel *panel) {
         x = panel->offset.x + panel->pos.x;
         y = panel->offset.y + panel->pos.y;
         bias = (step > 0.0f) ? 0.5f : -0.5f;
-        func_80044270(x + 5, y + 5, panel->size.x - 10, panel->size.y - 10, 0, 0, (s32)(bias + step), 1024, 0);
+        GfxRect_DrawTextured(x + 5, y + 5, panel->size.x - 10, panel->size.y - 10, 0, 0, (s32)(bias + step), 1024, 0);
     }
 }
 
@@ -536,21 +536,21 @@ void AreaSelect_DrawSuspendInnerFrame(s32 x, s32 y, s32 width, s32 height) {
     tile_width = ((u16 *)resource)[0];
     tile_height = ((u16 *)resource)[1];
     tile_width /= 4;
-    func_80044270(x, y, tile_width, tile_height, 0, 0, 1024, 1024, 0);
-    func_80044270(x + tile_width, y, width - tile_width * 2, tile_height,
+    GfxRect_DrawTextured(x, y, tile_width, tile_height, 0, 0, 1024, 1024, 0);
+    GfxRect_DrawTextured(x + tile_width, y, width - tile_width * 2, tile_height,
                   tile_width << 5, 0, 0, 1024, 0);
-    func_80044270(x + width - tile_width, y, tile_width, tile_height,
+    GfxRect_DrawTextured(x + width - tile_width, y, tile_width, tile_height,
                   tile_width << 5, 0, 1024, 1024, 0);
-    func_80044270(x, y + tile_height, tile_width, height - tile_height * 2,
+    GfxRect_DrawTextured(x, y + tile_height, tile_width, height - tile_height * 2,
                   (tile_width * 2) << 5, 0, 1024, 0, 0);
-    func_80044270(x, y + height - tile_height, tile_width, tile_height,
+    GfxRect_DrawTextured(x, y + height - tile_height, tile_width, tile_height,
                   (tile_width * 2) << 5, 0, 1024, 1024, 0);
-    func_80044270(x + tile_width, y + height - tile_height,
+    GfxRect_DrawTextured(x + tile_width, y + height - tile_height,
                   width - tile_width * 2, tile_height,
                   (tile_width * 3) << 5, 0, 0, 1024, 0);
-    func_80044270(x + width - tile_width, y + height - tile_height,
+    GfxRect_DrawTextured(x + width - tile_width, y + height - tile_height,
                   tile_width, tile_height, (tile_width * 3) << 5, 0, 1024, 1024, 0);
-    func_80044270(x + width - tile_width, y + tile_height,
+    GfxRect_DrawTextured(x + width - tile_width, y + tile_height,
                   tile_width, height - tile_height * 2,
                   (tile_width * 3) << 5, 0, 1024, 0, 0);
 }

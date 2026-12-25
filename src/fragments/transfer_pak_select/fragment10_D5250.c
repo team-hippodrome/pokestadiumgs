@@ -804,7 +804,7 @@ void func_828020C4(u8 *arg0)
 }
 /* mkdraft:func_828020C4 end */
 
-extern void func_80006F70(Gfx **, s32, s32, s32, s32);
+extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
 extern f32 func_818014A8(void);
 extern void func_82801F88(u8 *, s32);
 extern void func_82800BC8(s32, f32);
@@ -839,7 +839,7 @@ void func_82802224(u8 *arg0, void *arg1) {
                 }
             }
             if (kind[24] != 2) {
-                func_80006F70(&D_800D0510, 0, 0, 640, 145);
+                Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 145);
                 func_81603598(x, y - 73, ((s32 *)(arg0 + 100))[i], i, 1.0f);
                 func_81607408();
             }

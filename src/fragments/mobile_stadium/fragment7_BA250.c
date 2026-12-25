@@ -465,9 +465,9 @@ void Fragment7_LoadControllerDeck(Fragment7DeckReadState *state) {
     }
 }
 
-extern void func_81801FE8(void *, s32, s32, s32);
+extern void WidgetTexture_TileViewport(void *, s32, s32, s32);
 void func_8300136C(s32 arg0, s32 arg1, s32 arg2) {
-    func_81801FE8(D_8300F84C, 0x6E, 0x8C, 0xD2);
+    WidgetTexture_TileViewport(D_8300F84C, 0x6E, 0x8C, 0xD2);
   }
 
 extern Fragment7TextRecord D_8300BEBC;
@@ -752,7 +752,7 @@ void func_83001FA4(void *arg0, s32 arg1) {
 }
 
 extern void func_8180351C(void *);
-extern char *func_81802168(void *);
+extern char *WidgetText_GetString(void *);
 void func_830020CC(void *arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     s32 start = (s32)arg1;
     s32 i;
@@ -768,7 +768,7 @@ void func_830020CC(void *arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4) {
         func_8180351C(D_8300F87C);
         Font_PrintfAligned(arg2 + 0xE9, (s32)((f32)(arg3 + 0x48) + 71.0f * (i - arg1)), D_8300F87C[0], record + US_JP(0x1E9, 0x1DC));
         func_8180351C(D_8300F884);
-        Font_PrintfAligned(arg2 + 0x7E, (s32)((f32)(arg3 + 0x50) + 71.0f * (i - arg1)), D_8300F884[0], func_81802168(D_8300F88C));
+        Font_PrintfAligned(arg2 + 0x7E, (s32)((f32)(arg3 + 0x50) + 71.0f * (i - arg1)), D_8300F884[0], WidgetText_GetString(D_8300F88C));
     }
     Font_EndDraw();
 }
@@ -1917,11 +1917,11 @@ void func_83006AF0(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 extern void func_8300AB58(void *, void *, s32);
-extern void func_8300ABCC(void *, s32);
+extern void Fragment7_RemoveRuleRecord(void *, s32);
 extern void func_8300AFD8(void *, void *, s32);
-extern void func_8300B038(void *, s32);
+extern void Fragment7_RemoveTeamRecord(void *, s32);
 extern void func_8300B410(void *, void *, s32);
-extern void func_8300B468(void *, s32);
+extern void Fragment7_RemoveProfileRecord(void *, s32);
 void Fragment7_HandleBankTransferActions(void *memory, s32 event) {
     Fragment7BankTransferState *state = memory;
     void *team_record;
@@ -1949,11 +1949,11 @@ void Fragment7_HandleBankTransferActions(void *memory, s32 event) {
                 } else {
                     func_8300AF68(destination, team_record);
                 }
-                func_8300B038((u8 *)state + US_JP(0x3A290, 0x3A050), state->team_source - 1);
+                Fragment7_RemoveTeamRecord((u8 *)state + US_JP(0x3A290, 0x3A050), state->team_source - 1);
                 Audio_PlayCue(68);
                 break;
             case 4:
-                func_8300B038((u8 *)state + US_JP(0x3BDF4, 0x3BB54), state->team_target + state->scroll - 1);
+                Fragment7_RemoveTeamRecord((u8 *)state + US_JP(0x3BDF4, 0x3BB54), state->team_target + state->scroll - 1);
                 Audio_PlayCue(67);
                 break;
             }
@@ -1975,11 +1975,11 @@ void Fragment7_HandleBankTransferActions(void *memory, s32 event) {
                 } else {
                     func_8300B3A8(destination, (u8 *)state + US_JP(0x3D95C, 0x3D65C));
                 }
-                func_8300B468((u8 *)state + US_JP(0x3D958, 0x3D658), 0);
+                Fragment7_RemoveProfileRecord((u8 *)state + US_JP(0x3D958, 0x3D658), 0);
                 Audio_PlayCue(68);
                 break;
             case 4:
-                func_8300B468((u8 *)state + US_JP(0x3EA5C, 0x3E69C), state->profile_target - 1);
+                Fragment7_RemoveProfileRecord((u8 *)state + US_JP(0x3EA5C, 0x3E69C), state->profile_target - 1);
                 Audio_PlayCue(67);
                 break;
             }
@@ -2002,11 +2002,11 @@ void Fragment7_HandleBankTransferActions(void *memory, s32 event) {
                 } else {
                     func_8300AAD4(destination, rule_record);
                 }
-                func_8300ABCC((u8 *)state + US_JP(0x39E48, 0x39C08), state->rule_source - 1);
+                Fragment7_RemoveRuleRecord((u8 *)state + US_JP(0x39E48, 0x39C08), state->rule_source - 1);
                 Audio_PlayCue(68);
                 break;
             case 4:
-                func_8300ABCC((u8 *)state + US_JP(0x3A06C, 0x39E2C), state->rule_target - 1);
+                Fragment7_RemoveRuleRecord((u8 *)state + US_JP(0x3A06C, 0x39E2C), state->rule_target - 1);
                 Audio_PlayCue(67);
                 break;
             }
@@ -2796,12 +2796,12 @@ extern void GbSave_LoadRequestedBuffersFlag08(s32);
 extern u8 func_8005D92C(s32);
 extern u8 *GbSave_GetEmptyText(u8 *);
 extern u8 func_800606F4(s32);
-extern void func_8300AEEC(void *, s32, s32);
-extern void func_8300B284(void *);
-extern void func_8300AA58(void *, s32, s32);
-extern void func_8300AE40(void *);
-extern void func_8300B330(void *, s32, s32);
-extern void func_8300B8AC(void *);
+extern void Fragment7_InitializeTeamBank(void *, s32, s32);
+extern void Fragment7_LoadTeamBank(void *);
+extern void Fragment7_InitializeRuleBank(void *, s32, s32);
+extern void Fragment7_LoadRuleBank(void *);
+extern void Fragment7_InitializeProfileBank(void *, s32, s32);
+extern void Fragment7_LoadProfileBank(void *);
 void Fragment7_InitializeRecordCollections(Fragment7RecordInitializeState *state) {
     s32 controller;
     void *first;
@@ -2824,19 +2824,19 @@ void Fragment7_InitializeRecordCollections(Fragment7RecordInitializeState *state
         }
     }
     first = &state->collections.teams[0];
-    func_8300AEEC(first, 0, controller);
-    func_8300AEEC(&state->collections.teams[1], 1, 0);
-    func_8300B284(first);
-    func_8300B284(&state->collections.teams[1]);
+    Fragment7_InitializeTeamBank(first, 0, controller);
+    Fragment7_InitializeTeamBank(&state->collections.teams[1], 1, 0);
+    Fragment7_LoadTeamBank(first);
+    Fragment7_LoadTeamBank(&state->collections.teams[1]);
     first = &state->collections.saved[0];
-    func_8300AA58(first, 0, controller);
-    func_8300AA58(&state->collections.saved[1], 1, 0);
-    func_8300AE40(first);
-    func_8300AE40(&state->collections.saved[1]);
-    func_8300B330(&state->collections.other[0], 0, controller);
-    func_8300B330(&state->collections.other[1], 1, 0);
-    func_8300B8AC(&state->collections.other[0]);
-    func_8300B8AC(&state->collections.other[1]);
+    Fragment7_InitializeRuleBank(first, 0, controller);
+    Fragment7_InitializeRuleBank(&state->collections.saved[1], 1, 0);
+    Fragment7_LoadRuleBank(first);
+    Fragment7_LoadRuleBank(&state->collections.saved[1]);
+    Fragment7_InitializeProfileBank(&state->collections.other[0], 0, controller);
+    Fragment7_InitializeProfileBank(&state->collections.other[1], 1, 0);
+    Fragment7_LoadProfileBank(&state->collections.other[0]);
+    Fragment7_LoadProfileBank(&state->collections.other[1]);
     state->snapshot = *(Fragment7RecordCollections *)first;
     Fragment7_LoadControllerDeck((s32)state);
 }
@@ -2940,9 +2940,9 @@ void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *state, s32 resource_id) 
     func_83000020((s32)state);
 }
 
-extern void func_8300B1CC(void *);
-extern void func_8300ADA4(void *);
-extern void func_8300B818(void *);
+extern void Fragment7_SaveTeamBank(void *);
+extern void Fragment7_SaveRuleBank(void *);
+extern void Fragment7_SaveProfileBank(void *);
 extern void Save_CommitTypedRecord(s32, s32);
 void func_83009EC4(void *arg0) {
     typedef struct { u32 words[US_JP(0x1B64, 0x1B04) / 4]; } Large;
@@ -2961,17 +2961,17 @@ void func_83009EC4(void *arg0) {
 
         changed = 0;
         if (_bcmp(a, b, US_JP(0x1B64, 0x1B04)) != 0) {
-            func_8300B1CC(a);
+            Fragment7_SaveTeamBank(a);
             changed = 1;
             if (i == 1) Save_CommitTypedRecord(0x19, 0);
         }
         if (_bcmp(c, d, 0x224) != 0) {
-            func_8300ADA4(c);
+            Fragment7_SaveRuleBank(c);
             changed = 1;
             if (i == 1) Save_CommitTypedRecord(0x18, 0);
         }
         if (_bcmp(e, f, US_JP(0x1104, 0x1044)) != 0) {
-            func_8300B818(e);
+            Fragment7_SaveProfileBank(e);
             changed = 1;
             if (i == 1) Save_CommitTypedRecord(0x1B, 0);
         }
@@ -2998,10 +2998,10 @@ extern u8 fragment84_ROM_START[];
 s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
 extern void func_818017A8();
-extern void func_81805308(s32 *);
+extern void WidgetDefinitions_Draw(s32 *);
 void func_8300A208(void) {
     extern void func_818017A8();
-    extern void func_81805308(s32 *);
+    extern void WidgetDefinitions_Draw(s32 *);
     extern void func_8004C398(void);
     extern void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *, s32);
     extern void StageLoader_EmitSegments(void);
@@ -3009,7 +3009,7 @@ void func_8300A208(void) {
     struct State *p;
     BgStage_DrawFrame();
     func_818017A8();
-    func_81805308((s32 *)&D_8300FD00);
+    WidgetDefinitions_Draw((s32 *)&D_8300FD00);
     BgStage_AdvanceFrame();
     StageLoader_WaitForRetrace();
     func_8004C398();
@@ -3101,7 +3101,7 @@ extern void func_8300A208();
 void func_8300A45C(s32 arg0) {
     BgStage_DrawFrame();
     func_818017A8();
-    func_81805308(&D_8300FD00);
+    WidgetDefinitions_Draw(&D_8300FD00);
     func_81A0022C(&D_8305DD44);
     BgStage_AdvanceFrame();
     if ((s32) D_8304FBCC > 0) {

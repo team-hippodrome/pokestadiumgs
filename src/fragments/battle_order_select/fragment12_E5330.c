@@ -261,7 +261,7 @@ void func_814005B0(void) {
     Font_SetItemGroupAsset(0, ResourceManager_GetTexture(0x31, 0), 0, 0);
 }
 void Fragment11_DrawThickPanelFrame(s32, s32, s32, s32);
-void func_80006F70(Gfx **, s16, s16, s16, s16);
+void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 void Font_ResetDrawState(void);
 void Font_EndDraw(void);
 void Font_SetActive(s32, s32);
@@ -289,7 +289,7 @@ void Fragment12_DrawChoicePanel(s32 x, s32 y, s32 width, s32 height, f32 transit
                          transition, D_81407834, D_81407837);
     }
     if (!(transition > 0.1f)) {
-        func_80006F70(&D_800D0510, (s16) inner_x, (s16) inner_y, (s16) inner_width, (s16) inner_height);
+        Gfx_SetScissorRect(&D_800D0510, (s16) inner_x, (s16) inner_y, (s16) inner_width, (s16) inner_height);
         Font_ResetDrawState();
         Font_SetActive(16, 1);
         label_text = Text_GetString(17, 5);
@@ -302,7 +302,7 @@ void Fragment12_DrawChoicePanel(s32 x, s32 y, s32 width, s32 height, f32 transit
         // Reuse Y for the selected row offset before advancing the cursor phase.
         inner_y = selected_row * 30;
         func_81608918(x + 31, y + inner_y + 48, cursor_phase);
-        func_80006F70(&D_800D0510, 0, 0, 640, 480);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
     }
 }
 
@@ -326,7 +326,7 @@ void Fragment12_DrawCompactChoicePanel(s32 x, s32 y, s32 width, s32 height, f32 
                          transition, D_81407844, D_81407847);
     }
     if (!(transition > 0.1f)) {
-        func_80006F70(&D_800D0510, (s16) inner_x, (s16) inner_y, (s16) inner_width, (s16) inner_height);
+        Gfx_SetScissorRect(&D_800D0510, (s16) inner_x, (s16) inner_y, (s16) inner_width, (s16) inner_height);
         Font_ResetDrawState();
         Font_SetActive(8, 1);
         label_text = Text_GetString(17, 5);
@@ -339,7 +339,7 @@ void Fragment12_DrawCompactChoicePanel(s32 x, s32 y, s32 width, s32 height, f32 
         // Reuse Y for the selected row offset before advancing the cursor phase.
         inner_y = selected_row * 26;
         func_81608918(x + 31, y + inner_y + 40, cursor_phase);
-        func_80006F70(&D_800D0510, 0, 0, 640, 480);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
     }
 }
 
@@ -373,7 +373,7 @@ void Fragment12_DrawMessagePanel(s32 x, s32 y, s32 width, s32 height, f32 transi
                          transition, D_81407854, D_81407857);
     }
     if (!(transition > 0.1f)) {
-        func_80006F70(&D_800D0510, (s16)(x + 8), (s16)(y + 8), (s16)(width - 19), (s16)(height - 19));
+        Gfx_SetScissorRect(&D_800D0510, (s16)(x + 8), (s16)(y + 8), (s16)(width - 19), (s16)(height - 19));
         Font_ResetDrawState();
         Font_SetActive(16, 1);
         Font_SetLineHeight(30);
@@ -383,7 +383,7 @@ void Fragment12_DrawMessagePanel(s32 x, s32 y, s32 width, s32 height, f32 transi
         Font_PrintfAligned(x + 85, y + line_offset + 16, 3, (const char *)message);
 #endif
         Font_EndDraw();
-        func_80006F70(&D_800D0510, 0, 0, 640, 480);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
     }
 }
 
@@ -404,13 +404,13 @@ void Fragment12_DrawValueMessagePanel(s32 x, s32 y, s32 width, s32 height, s32 v
     if (!(transition > 0.1f)) {
         func_8004C594(3, value);
         Text_FormatString(formatted_text, 128, 17, 7);
-        func_80006F70(&D_800D0510, (s16)(x + 8), (s16)(y + 8), (s16)(width - 19), (s16)(height - 19));
+        Gfx_SetScissorRect(&D_800D0510, (s16)(x + 8), (s16)(y + 8), (s16)(width - 19), (s16)(height - 19));
         Font_ResetDrawState();
         Font_SetActive(16, 1);
         Font_SetLineHeight(30);
         Font_PrintfAligned(x + 129, y + 16, 3, formatted_text);
         Font_EndDraw();
-        func_80006F70(&D_800D0510, 0, 0, 640, 480);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
     }
 }
 
@@ -431,13 +431,13 @@ void Fragment12_DrawCompactValueMessagePanel(s32 x, s32 y, s32 width, s32 height
     if (!(transition > 0.1f)) {
         func_8004C594(3, value);
         Text_FormatString(formatted_text, 128, 17, 7);
-        func_80006F70(&D_800D0510, (s16)(x + 8), (s16)(y + 8), (s16)(width - 19), (s16)(height - 19));
+        Gfx_SetScissorRect(&D_800D0510, (s16)(x + 8), (s16)(y + 8), (s16)(width - 19), (s16)(height - 19));
         Font_ResetDrawState();
         Font_SetActive(8, 1);
         Font_SetLineHeight(26);
         Font_PrintfAligned((width / 2) + x, y + 14, 3, formatted_text);
         Font_EndDraw();
-        func_80006F70(&D_800D0510, 0, 0, 640, 480);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
     }
 }
 
@@ -737,7 +737,7 @@ void Fragment12_DrawScrollingFooter(s32 single_copy, s32 include_suffix) {
     Font_SetActive(8, 1);
     Font_Printf(80, 425, Text_GetString(17, 2));
     Font_Printf(172, 425, Text_GetString(17, 3));
-    func_80006F70(&D_800D0510, 261, 425, 286, 20);
+    Gfx_SetScissorRect(&D_800D0510, 261, 425, 286, 20);
 #ifdef VERSION_JP
     Font_EnableGlyphClipping();
     do {
@@ -753,7 +753,7 @@ void Fragment12_DrawScrollingFooter(s32 single_copy, s32 include_suffix) {
     }
 #endif
     Font_EndDraw();
-    func_80006F70(&D_800D0510, 0, 0, 640, 480);
+    Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
 }
 
 // Existing initialized word after the footer state; its consumer is unknown.

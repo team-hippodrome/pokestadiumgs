@@ -163,7 +163,7 @@ s32 func_88C00084(void) {
 }
 
 void func_88C006B8(void) {
-    func_80007444(&D_800D0510, 50, 90, 293, 155, 0x7C67);
+    GfxImage_FillRectangle(&D_800D0510, 50, 90, 293, 155, 0x7C67);
     Font_ResetDrawState();
     Font_SetActive(16, 2);
     Font_SetEnvColor(0x32, 0x80, 0xFF, 0xFF);
@@ -346,7 +346,7 @@ void func_88C00CE4(f32 arg0, s32 arg1) {
 }
 /* mkdraft:func_88C00CE4 end */
 
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 
 extern Color_RGB8 D_88C01890[7];
 extern Color_RGB8 D_88C018A8[7];
@@ -359,7 +359,7 @@ void func_88C0107C(s32 arg0) {
     state = (Frag41_Input *)D_88C01A60;
     index = state->unk00 % 7;
     func_88C00AB0(arg0);
-    func_800088DC();
+    BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 1);
     gSPDisplayList(D_800D0510++, D_80094E38);
     Texture_Draw(0x1C3, 0x2D, ResourceManager_GetTexture(0x1C3, 0), 0, 0);

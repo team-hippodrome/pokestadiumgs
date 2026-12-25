@@ -17,7 +17,7 @@ extern u8 fragment67_ROM_START;
 extern u8 fragment68_ROM_START;
 extern SceneFragmentEntry Fragment_Load(s32, u8 *, u8 *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern u32 BattleSetup_CreateDemoSceneArgs(void);
 
 
@@ -43,7 +43,7 @@ void Title_RunSceneCommand(u32 arg0, s32 arg1) {
     case 1:
         Audio_SelectStageAudioConfig((u16) arg1);
         Audio_SetModeBlocking(8, 0, 1);
-        func_800355E4(3);
+        Audio_RequestIfChanged(3);
         sp38 = main_pool_alloc(US_JP(0x9DC, 0x97C), 0);
         _bzero((void *) sp38, US_JP(0x9DC, 0x97C));
         sp34 = main_pool_alloc(US_JP(0x490, 0x480), 0);
@@ -159,7 +159,6 @@ void Title_RunSceneCommand(u32 arg0, s32 arg1) {
 /* mkdraft:Title_RunSceneCommand end */
 
 extern void func_800354B4(s32, s32, s32);
-extern void func_800355E4(s32);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
 extern u8 fragment17_ROM_START;
 /* Sets audio mode 1, then loads and runs the title screen (fragment 16, src/fragments/title_screen) and returns its
@@ -167,7 +166,7 @@ extern u8 fragment17_ROM_START;
  * (Game_State01_TitleLoop). */
 s32 Game_RunTitleScreen(void) {
     func_800354B4(1, 0, 0);
-    func_800355E4(0x24);
+    Audio_RequestIfChanged(0x24);
     return Fragment_LoadAndCall(((u32)((s32)&D_82000000 & 0x0FF00000) >> 20) - 0x10,
         &fragment16_ROM_START, &fragment17_ROM_START, 0, 0);
 }
@@ -193,7 +192,7 @@ void Title_RunDemoBattle(u32 arg0) {
     selection = choices.values[arg0 % 6U];
     Audio_SelectStageAudioConfig(selection);
     Audio_SetModeBlocking(8, 19, 0);
-    func_800355E4(90);
+    Audio_RequestIfChanged(90);
     Fragment_Load(((u32)((s32)D_81100000 & 0x0FF00000) >> 20) - 16,
         fragment27_ROM_START, fragment28_ROM_START);
     Fragment_Load(((u32)((s32)D_84400000 & 0x0FF00000) >> 20) - 16,

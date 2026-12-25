@@ -493,7 +493,7 @@ void Fragment51_UpdatePlayerAnimations(void *arg0) {
 
 extern s32 ModelAnim_IsFinished();
 extern void ModelAnim_SetAnimation();
-extern void func_8003F3BC();
+extern void ModelAnim_SetEventTrack();
 void Fragment51_UpdateResultAnimations(void *arg0) {
     u8 *selection;
     s32 animation;
@@ -517,7 +517,7 @@ void Fragment51_UpdateResultAnimations(void *arg0) {
         Model_InitDisplayObject((void *)((u8 *)D_87F119DC + 0x24), 0, -1,
                      ((Func86301250ResourceGrid *)D_863075D8)->resources[*(s32 *)arg0][selection[0]]);
         ModelAnim_SetAnimation((void *)((u8 *)D_87F119DC + 0x24), selection[1]);
-        func_8003F3BC((void *)((u8 *)D_87F119DC + 0x24), 0);
+        ModelAnim_SetEventTrack((void *)((u8 *)D_87F119DC + 0x24), 0);
         *(s16 *)((u8 *)D_87F119DC->unk_68 + 6) = speed;
         ModelAnim_SetAnimation((void *)((u8 *)*(void **)((u8 *)arg0 + 0x40) + 0x24), animation);
         *(s16 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)arg0 + 0x40) + 0x68) + 6) = speed;
@@ -939,8 +939,8 @@ void func_86302404(void) {
 
 extern Fragment51PlayerRecord D_863072F8[4];
 extern void func_87F0C930(void *);
-extern void func_87F0A098(void *, void *, s32, s32, s32, s32, s32);
-extern s32 func_87F0A3E8(void *);
+extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
+extern s32 Fragment64_UpdateBounceAndConfirm(void *);
 void Fragment51_UpdateResults(void) {
     s32 top_score;
     ((Fragment51ResultFrameContext *)D_863075D8)->result_frame = ((Fragment51ResultFrameContext *)D_863075D8)->result_frame + 1;
@@ -949,7 +949,7 @@ void Fragment51_UpdateResults(void) {
             if ((*(u8 *)((u8 *)D_863075D8->unk_0C + US_JP(0x2180, 0x2018))) == 4) {
                 func_87F0C930((u8 *)D_863075D8 + 0x38);
             } else {
-                func_87F0A098((u8 *)D_863075D8 + 0x7C, D_863075D8->unk_0C, 4,
+                Fragment64_StartPlayerPanel((u8 *)D_863075D8 + 0x7C, D_863075D8->unk_0C, 4,
                               top_score == ((Fragment51PlayerRecord *)D_863072F8)[0].score,
                               top_score == ((Fragment51PlayerRecord *)D_863072F8)[1].score,
                               top_score == ((Fragment51PlayerRecord *)D_863072F8)[2].score,
@@ -959,11 +959,11 @@ void Fragment51_UpdateResults(void) {
             if ((*(u8 *)((u8 *)D_863075D8->unk_0C + US_JP(0x2180, 0x2018))) == 4) {
                 func_87F0C930((u8 *)D_863075D8 + 0x38);
             } else {
-                func_87F0A098((u8 *)D_863075D8 + 0x7C, D_863075D8->unk_0C, 4, 0, 0, 0, 0);
+                Fragment64_StartPlayerPanel((u8 *)D_863075D8 + 0x7C, D_863075D8->unk_0C, 4, 0, 0, 0, 0);
             }
         }
     }
-    if (func_87F0A3E8((u8 *)D_863075D8 + 0x7C) != 0) {
+    if (Fragment64_UpdateBounceAndConfirm((u8 *)D_863075D8 + 0x7C) != 0) {
         if ((*(u8 *)((u8 *)D_863075D8->unk_0C + US_JP(0x2180, 0x2018))) == 1) {
             func_86300020(2);
         } else {
@@ -1123,8 +1123,8 @@ void func_8630271C(void) {
 }
 /* mkdraft:func_8630271C end */
 
-extern void func_800088DC(void);
-extern void func_8000766C(Gfx **, s32, s32, s32, s32);
+extern void BgStage_DrawFrame(void);
+extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void func_8003C6B8(void *);
 extern void func_87F0A5BC(void *);
 extern void func_87F07FE8(void *);
@@ -1134,9 +1134,9 @@ extern void func_87F0C88C(void *);
 extern s32 BgStage_AdvanceFrame(void);
 extern u32 func_87F00930(void);
 void Fragment51_DrawSceneFrame(void) {
-    func_800088DC();
+    BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 0xA655);
-    func_8000766C(&D_800D0510, 0, 0, 320, 240);
+    GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 320, 240);
     if (func_87F00930() == 0) {
         GeoRender_AdvanceFrameCounter();
     }
@@ -1411,7 +1411,7 @@ extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
 extern void Audio_HandleEngineCommand(u16);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_87F09EBC(void *, void *);
 extern void func_87F06EAC(s32, void *, void *);
 extern void func_87F061D0(void);
@@ -1434,7 +1434,7 @@ s32 Fragment51_Run(s32 arg0, void *arg1) {
     }
     if (*(u8 *)((u8 *)D_863075D8->unk_0C + US_JP(0x2180, 0x2018)) == 4) Audio_HandleEngineCommand(0xFFF);
     Gfx_InitDisplayListBuffers(0x20000, 0);
-    display = func_800082E0(0, 0, 2, 1, 2, 1);
+    display = StageContext_Allocate(0, 0, 2, 1, 2, 1);
     ResourceManager_Init(291);
     func_87F09EBC((u8 *)D_863075D8 + 0x7C, D_863075D8->unk_0C);
     func_87F06EAC(153, (u8 *)D_863075D8 + 0x44, D_863075D8->unk_0C);

@@ -176,7 +176,7 @@ void func_82910258(void) {
     }
 }
 
-extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_82910510(F67DisplayRecord* state, s16 x, s16 y, s32 width, s32 height) {
     struct {
         u16* texture;
@@ -209,7 +209,7 @@ void func_82910510(F67DisplayRecord* state, s16 x, s16 y, s32 width, s32 height)
             }
             work.drawX = x + 5;
             work.drawY = y + 5;
-            func_80044270((s16)work.drawX, (s16)work.drawY, (s16)(width - work.heightWork), (s16)(height - work.heightWork), 0, 0, (s32)(work.bias + work.derivative), 1024, 0);
+            GfxRect_DrawTextured((s16)work.drawX, (s16)work.drawY, (s16)(width - work.heightWork), (s16)(height - work.heightWork), 0, 0, (s32)(work.bias + work.derivative), 1024, 0);
         }
     }
 }
@@ -231,14 +231,14 @@ void func_82910740(F67DisplayRecord* state, s32 x, s32 y, s32 width, s32 height)
         gDPSetColor(D_800D0510++, G_SETENVCOLOR, (_SHIFTL(state->background[1], 16, 8) | _SHIFTL(state->background[2], 8, 8) | _SHIFTL(state->background[0], 24, 8) | _SHIFTL(255, 0, 8)));
         originX = (s16)x;
         originY = (s16)y;
-        func_80044270((s16)originX, (s16)originY, (s16)stripWidth, (s16)textureHeight, 0, 0, 1024, 1024, 0);
-        func_80044270((s16)(originX + stripWidth), (s16)originY, (s16)(width - stripWidth * 2), (s16)textureHeight, (s16)(stripWidth << 5), 0, 0, 1024, 0);
-        func_80044270((s16)(originX + width - stripWidth), (s16)originY, (s16)stripWidth, (s16)textureHeight, (s16)(stripWidth << 5), 0, 1024, 1024, 0);
-        func_80044270((s16)originX, (s16)(originY + textureHeight), (s16)stripWidth, (s16)(height - textureHeight * 2), (s16)((stripWidth * 2) << 5), 0, 1024, 0, 0);
-        func_80044270((s16)originX, (s16)(originY + height - textureHeight), (s16)stripWidth, (s16)textureHeight, (s16)((stripWidth * 2) << 5), 0, 1024, 1024, 0);
-        func_80044270((s16)(originX + stripWidth), (s16)(originY + height - textureHeight), (s16)(width - stripWidth * 2), (s16)textureHeight, (s16)((stripWidth * 3) << 5), 0, 0, 1024, 0);
-        func_80044270((s16)(originX + width - stripWidth), (s16)(originY + height - textureHeight), (s16)stripWidth, (s16)textureHeight, (s16)((stripWidth * 3) << 5), 0, 1024, 1024, 0);
-        func_80044270((s16)(originX + width - stripWidth), (s16)(originY + textureHeight), (s16)stripWidth, (s16)(height - textureHeight * 2), (s16)((stripWidth * 3) << 5), 0, 1024, 0, 0);
+        GfxRect_DrawTextured((s16)originX, (s16)originY, (s16)stripWidth, (s16)textureHeight, 0, 0, 1024, 1024, 0);
+        GfxRect_DrawTextured((s16)(originX + stripWidth), (s16)originY, (s16)(width - stripWidth * 2), (s16)textureHeight, (s16)(stripWidth << 5), 0, 0, 1024, 0);
+        GfxRect_DrawTextured((s16)(originX + width - stripWidth), (s16)originY, (s16)stripWidth, (s16)textureHeight, (s16)(stripWidth << 5), 0, 1024, 1024, 0);
+        GfxRect_DrawTextured((s16)originX, (s16)(originY + textureHeight), (s16)stripWidth, (s16)(height - textureHeight * 2), (s16)((stripWidth * 2) << 5), 0, 1024, 0, 0);
+        GfxRect_DrawTextured((s16)originX, (s16)(originY + height - textureHeight), (s16)stripWidth, (s16)textureHeight, (s16)((stripWidth * 2) << 5), 0, 1024, 1024, 0);
+        GfxRect_DrawTextured((s16)(originX + stripWidth), (s16)(originY + height - textureHeight), (s16)(width - stripWidth * 2), (s16)textureHeight, (s16)((stripWidth * 3) << 5), 0, 0, 1024, 0);
+        GfxRect_DrawTextured((s16)(originX + width - stripWidth), (s16)(originY + height - textureHeight), (s16)stripWidth, (s16)textureHeight, (s16)((stripWidth * 3) << 5), 0, 1024, 1024, 0);
+        GfxRect_DrawTextured((s16)(originX + width - stripWidth), (s16)(originY + textureHeight), (s16)stripWidth, (s16)(height - textureHeight * 2), (s16)((stripWidth * 3) << 5), 0, 1024, 0, 0);
     }
 }
 
@@ -265,14 +265,14 @@ void func_82910B30(void) {
         gDPPipeSync(D_800D0510++);
         gDPSetColor(D_800D0510++, G_SETPRIMCOLOR, (_SHIFTL(D_8291BE80.foreground[1], 16, 8) | _SHIFTL(D_8291BE80.foreground[2], 8, 8) | _SHIFTL(D_8291BE80.foreground[0], 24, 8) | _SHIFTL(255, 0, 8)));
         gDPSetColor(D_800D0510++, G_SETENVCOLOR, (_SHIFTL(D_8291BE80.background[1], 16, 8) | _SHIFTL(D_8291BE80.background[2], 8, 8) | _SHIFTL(D_8291BE80.background[0], 24, 8) | _SHIFTL(255, 0, 8)));
-        func_80044270((s16)originX, (s16)originY, (s16)stripWidth, (s16)textureHeight, 0, 0, 1024, 1024, 0);
-        func_80044270((s16)(originX + stripWidth), (s16)originY, (s16)(width - stripWidth * 2), (s16)textureHeight, (s16)(stripWidth << 5), 0, 0, 1024, 0);
-        func_80044270((s16)(originX + width - stripWidth), (s16)originY, (s16)stripWidth, (s16)textureHeight, (s16)(stripWidth << 5), 0, 1024, 1024, 0);
-        func_80044270((s16)originX, (s16)(originY + textureHeight), (s16)stripWidth, (s16)(height - textureHeight * 2), (s16)((stripWidth * 2) << 5), 0, 1024, 0, 0);
-        func_80044270((s16)originX, (s16)(originY + height - textureHeight), (s16)stripWidth, (s16)textureHeight, (s16)((stripWidth * 2) << 5), 0, 1024, 1024, 0);
-        func_80044270((s16)(originX + stripWidth), (s16)(originY + height - textureHeight), (s16)(width - stripWidth * 2), (s16)textureHeight, (s16)((stripWidth * 3) << 5), 0, 0, 1024, 0);
-        func_80044270((s16)(originX + width - stripWidth), (s16)(originY + height - textureHeight), (s16)stripWidth, (s16)textureHeight, (s16)((stripWidth * 3) << 5), 0, 1024, 1024, 0);
-        func_80044270((s16)(originX + width - stripWidth), (s16)(originY + textureHeight), (s16)stripWidth, (s16)(height - textureHeight * 2), (s16)((stripWidth * 3) << 5), 0, 1024, 0, 0);
+        GfxRect_DrawTextured((s16)originX, (s16)originY, (s16)stripWidth, (s16)textureHeight, 0, 0, 1024, 1024, 0);
+        GfxRect_DrawTextured((s16)(originX + stripWidth), (s16)originY, (s16)(width - stripWidth * 2), (s16)textureHeight, (s16)(stripWidth << 5), 0, 0, 1024, 0);
+        GfxRect_DrawTextured((s16)(originX + width - stripWidth), (s16)originY, (s16)stripWidth, (s16)textureHeight, (s16)(stripWidth << 5), 0, 1024, 1024, 0);
+        GfxRect_DrawTextured((s16)originX, (s16)(originY + textureHeight), (s16)stripWidth, (s16)(height - textureHeight * 2), (s16)((stripWidth * 2) << 5), 0, 1024, 0, 0);
+        GfxRect_DrawTextured((s16)originX, (s16)(originY + height - textureHeight), (s16)stripWidth, (s16)textureHeight, (s16)((stripWidth * 2) << 5), 0, 1024, 1024, 0);
+        GfxRect_DrawTextured((s16)(originX + stripWidth), (s16)(originY + height - textureHeight), (s16)(width - stripWidth * 2), (s16)textureHeight, (s16)((stripWidth * 3) << 5), 0, 0, 1024, 0);
+        GfxRect_DrawTextured((s16)(originX + width - stripWidth), (s16)(originY + height - textureHeight), (s16)stripWidth, (s16)textureHeight, (s16)((stripWidth * 3) << 5), 0, 1024, 1024, 0);
+        GfxRect_DrawTextured((s16)(originX + width - stripWidth), (s16)(originY + textureHeight), (s16)stripWidth, (s16)(height - textureHeight * 2), (s16)((stripWidth * 3) << 5), 0, 1024, 0, 0);
     }
 }
 
@@ -296,14 +296,14 @@ void func_82910FC8(void) {
         gDPPipeSync(D_800D0510++);
         gDPSetColor(D_800D0510++, G_SETPRIMCOLOR, (_SHIFTL(D_8291BE80.foreground[1], 16, 8) | _SHIFTL(D_8291BE80.foreground[2], 8, 8) | _SHIFTL(D_8291BE80.foreground[0], 24, 8) | _SHIFTL(255, 0, 8)));
         gDPSetColor(D_800D0510++, G_SETENVCOLOR, (_SHIFTL(D_8291BE80.background[1], 16, 8) | _SHIFTL(D_8291BE80.background[2], 8, 8) | _SHIFTL(D_8291BE80.background[0], 24, 8) | _SHIFTL(255, 0, 8)));
-        func_80044270((s16)originX, (s16)originY, (s16)stripWidth, (s16)textureHeight, 0, 0, 1024, 1024, 0);
-        func_80044270((s16)(originX + stripWidth), (s16)originY, (s16)(width - stripWidth * 2), (s16)textureHeight, (s16)(stripWidth << 5), 0, 0, 1024, 0);
-        func_80044270((s16)(originX + width - stripWidth), (s16)originY, (s16)stripWidth, (s16)textureHeight, (s16)(stripWidth << 5), 0, 1024, 1024, 0);
-        func_80044270((s16)originX, (s16)(originY + textureHeight), (s16)stripWidth, (s16)(height - textureHeight * 2), (s16)((stripWidth * 2) << 5), 0, 1024, 0, 0);
-        func_80044270((s16)originX, (s16)(originY + height - textureHeight), (s16)stripWidth, (s16)textureHeight, (s16)((stripWidth * 2) << 5), 0, 1024, 1024, 0);
-        func_80044270((s16)(originX + stripWidth), (s16)(originY + height - textureHeight), (s16)(width - stripWidth * 2), (s16)textureHeight, (s16)((stripWidth * 3) << 5), 0, 0, 1024, 0);
-        func_80044270((s16)(originX + width - stripWidth), (s16)(originY + height - textureHeight), (s16)stripWidth, (s16)textureHeight, (s16)((stripWidth * 3) << 5), 0, 1024, 1024, 0);
-        func_80044270((s16)(originX + width - stripWidth), (s16)(originY + textureHeight), (s16)stripWidth, (s16)(height - textureHeight * 2), (s16)((stripWidth * 3) << 5), 0, 1024, 0, 0);
+        GfxRect_DrawTextured((s16)originX, (s16)originY, (s16)stripWidth, (s16)textureHeight, 0, 0, 1024, 1024, 0);
+        GfxRect_DrawTextured((s16)(originX + stripWidth), (s16)originY, (s16)(width - stripWidth * 2), (s16)textureHeight, (s16)(stripWidth << 5), 0, 0, 1024, 0);
+        GfxRect_DrawTextured((s16)(originX + width - stripWidth), (s16)originY, (s16)stripWidth, (s16)textureHeight, (s16)(stripWidth << 5), 0, 1024, 1024, 0);
+        GfxRect_DrawTextured((s16)originX, (s16)(originY + textureHeight), (s16)stripWidth, (s16)(height - textureHeight * 2), (s16)((stripWidth * 2) << 5), 0, 1024, 0, 0);
+        GfxRect_DrawTextured((s16)originX, (s16)(originY + height - textureHeight), (s16)stripWidth, (s16)textureHeight, (s16)((stripWidth * 2) << 5), 0, 1024, 1024, 0);
+        GfxRect_DrawTextured((s16)(originX + stripWidth), (s16)(originY + height - textureHeight), (s16)(width - stripWidth * 2), (s16)textureHeight, (s16)((stripWidth * 3) << 5), 0, 0, 1024, 0);
+        GfxRect_DrawTextured((s16)(originX + width - stripWidth), (s16)(originY + height - textureHeight), (s16)stripWidth, (s16)textureHeight, (s16)((stripWidth * 3) << 5), 0, 1024, 1024, 0);
+        GfxRect_DrawTextured((s16)(originX + width - stripWidth), (s16)(originY + textureHeight), (s16)stripWidth, (s16)(height - textureHeight * 2), (s16)((stripWidth * 3) << 5), 0, 1024, 0, 0);
     }
 }
 

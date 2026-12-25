@@ -223,7 +223,7 @@ void func_87E0AF44(void *arg0) {
 
 extern s32 func_87F0E610(u8 *, u8 *);
 extern s32 func_87F0E630(u8 *, u8 *);
-extern s32 func_800279C4(s32);
+extern s32 Audio_PlayDefaultSound(s32);
 extern void func_87F0277C(s32);
 
 s32 func_87E0B0EC(u8 *arg0) {
@@ -252,13 +252,13 @@ s32 func_87E0B0EC(u8 *arg0) {
             *(s32 *)((u8 *)*(void **)(arg0 + 8) + 0) = *(s32 *)(arg0 + 0x10);
         }
         if (first_value != *(s32 *)((u8 *)*(void **)(arg0 + 8) + 0)) {
-            func_800279C4(0xCF03);
+            Audio_PlayDefaultSound(0xCF03);
         }
         if (flags & 0x8000) {
             func_87E0AE64(arg0);
             *(s32 *)arg0 = 2;
             func_87E134E8();
-            func_800279C4(0xCF02);
+            Audio_PlayDefaultSound(0xCF02);
             func_87E0168C(3, 0x8C, 0xE);
         } else if (flags & 0x4000) {
             func_87E0AF44(arg0);
@@ -285,7 +285,7 @@ s32 func_87E0B0EC(u8 *arg0) {
 }
 
 /* mkdraft:func_87E0B2CC begin */
-extern void func_80007444(Gfx **, s32, s32, s32, s32, u16);
+extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
 extern void func_87F061F0(void);
 extern void func_87F06240(s32, s32, f32, f32, s32);
 
@@ -311,7 +311,7 @@ void func_87E0B2CC(void *arg0) {
         var_v0 = (s32)(fv0 - 0.5f);
     }
     temp_fs0 = D_80087E50[(s32)(var_v0 & 0xFFFF) >> 4];
-    func_80007444(&D_800D0510, 0, 0, 208, 86, 0xFFFEU);
+    GfxImage_FillRectangle(&D_800D0510, 0, 0, 208, 86, 0xFFFEU);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetTextureFilter(D_800D0510++, G_TF_POINT);
     gDPSetRenderMode(D_800D0510++, 0, 0x0F0A7008);

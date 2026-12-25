@@ -930,7 +930,7 @@ s32 func_82702658(void) {
 
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern s32 Texture_Draw(s32, s32, s32, s32, s32);
-extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern void Font_SetEnvColor(s32, s32, s32, s32);
 
 void func_82702810(Fragment22RowEntry *entry) {
@@ -949,7 +949,7 @@ void func_82702810(Fragment22RowEntry *entry) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetEnvColor(D_800D0510++, color->red, color->green, color->blue, alpha);
         Texture_Draw(entry->position.x, entry->position.y, (s32)texture, 0, 0);
-        func_80044270(entry->position.x + texture->width, entry->position.y,
+        GfxRect_DrawTextured(entry->position.x + texture->width, entry->position.y,
                      entry->width - texture->width, (s16)texture->height,
                      (texture->width - 1) << 5, 0, 0, 1024, 0);
     }

@@ -107,7 +107,7 @@ extern void func_8004C4B0();
 extern s32 ResourceManager_LoadTextureFile(s32);
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern s32 func_8AC00FAC(u8);
-extern s32 func_80041C98(s32);
+extern s32 PokeIcon_AllocLoadContext(s32);
 extern s32 PokeIcon_CreateRenderList(void *, s32, s32, s32);
 extern void PokeIcon_SetSlotSpecies(s32, s32, s32);
 extern s32 PokeIcon_SetSlotBackdropCallback(s32, s32, s32 (*)(void *));
@@ -182,7 +182,7 @@ void func_8AF0F2EC(void) {
     D_8AF2FA08[4] = (R2Obj *)func_8AC06D8C(root, 0x77695F35);
     D_8AF2FA08[5] = (R2Obj *)func_8AC06D8C(root, 0x77695F36);
     func_8AC02C80(root, 0x725F6C5F, 0x725F725F, D_8AF2F9A0);
-    D_8AF2BA88 = (void *)func_80041C98(1);
+    D_8AF2BA88 = (void *)PokeIcon_AllocLoadContext(1);
 
     switch (D_8AF2F9CE) {
     case 0:

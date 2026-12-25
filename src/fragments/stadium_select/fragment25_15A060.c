@@ -390,7 +390,7 @@ s32 func_82100D9C(void *arg0) {
 /* mkdraft:func_82100F68 begin */
 extern s32 Gfx_DrawScreenBackground(s32);
 extern s32 UiTree_Draw(s32);
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern void func_81801420(void);
 extern s32 func_82100764(f32);
 extern s32 func_821023F4(s32);
@@ -401,7 +401,7 @@ extern void BgStage_AdvanceFrame(void);
 void func_82100F68(void *arg0) {
     u8 temp_v0;
 
-    func_800088DC();
+    BgStage_DrawFrame();
     Gfx_DrawScreenBackground(*(s32 *)((u8 *)arg0 + 0xC));
     func_82101A30(*(void **)((u8 *)arg0 + 0x1C));
     UiTree_Draw(*(s32 *)((u8 *)arg0 + 0x14));
@@ -587,7 +587,7 @@ extern u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
 extern s32 Fragment_LoadAndCall(s32 arg0, u8 *romStart, u8 *romEnd, u32 arg3, u32 arg4);
 extern void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1);
 extern s32 StageFade_StartFromOpaque(s32 duration);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void StageContext_Activate(s32 arg0);
 extern void StageLoader_RunFrames(s32 frames);
 extern u8 *Font_Init(s32 flags, s32 side);
@@ -631,7 +631,7 @@ void func_8210144C(u8 *arg0, s32 arg1) {
     Asset_LoadToSegment((s32) ((u32) ((s32) D_1000000 & 0x0F000000) >> 0x18), D_446E30, D_447D00, 0);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     Font_Init(8, 0);
-    StageContext_Activate(func_800082E0(1, 0, 2, 0, 2, 1));
+    StageContext_Activate(StageContext_Allocate(1, 0, 2, 0, 2, 1));
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(8);
     func_82101094(arg0, arg1, 1);

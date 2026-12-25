@@ -5,7 +5,7 @@
 /* Reads the address of the voice cue bank table from its ROM header (8 bytes at
  * D_154F190 + 4) and makes it absolute. */
 void Audio_LoadVoiceCueTable(void) {
-    func_80035068((u32)D_154F190 + 4, (u8 *)&D_800D1900, 8);
+    Audio_ReadRomBlocking((u32)D_154F190 + 4, (u8 *)&D_800D1900, 8);
     D_800D1900 += (u32)D_154F190;
 }
 
@@ -83,9 +83,9 @@ load:
     found = Audio_FindCachedVoiceCueSlot(arg1 + 1);
     if (found < 0) {
         found = Audio_GetOrCacheResourceId(arg1 + 1);
-        func_80035068(D_800D1900 + 4 + arg1 * 8, (u8 *)(u32)&D_800D1908, 8); // FAKE: the (u32) step keeps uopt from giving the address an a1 param hint, so it can take v1 like retail
+        Audio_ReadRomBlocking(D_800D1900 + 4 + arg1 * 8, (u8 *)(u32)&D_800D1908, 8); // FAKE: the (u32) step keeps uopt from giving the address an a1 param hint, so it can take v1 like retail
         D_800D1908.rom += D_800D1900;
-        func_80035068(D_800D1908.rom, D_800D17C0[found], D_800D1908.size);
+        Audio_ReadRomBlocking(D_800D1908.rom, D_800D17C0[found], D_800D1908.size);
     }
     entry = D_800D17C0[found];
     if (entry[0] == 0 || arg2 >= entry[0]) {

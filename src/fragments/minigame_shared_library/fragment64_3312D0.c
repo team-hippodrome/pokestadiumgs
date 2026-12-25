@@ -56,7 +56,7 @@ s32 func_87F0E6B8(u8 *arg0, s8 arg1, u8 *arg2, s32 arg3, u8 arg4) {
     return found;
 }
 
-extern s32 func_8005CAA4(s32);
+extern s32 GbSave_GetRecordCapacity(s32);
 extern u8 *Deck_Open(s32, s32, s32, s32);
 extern s8 func_80062390(void *, s32, u8 *);
 extern s32 Deck_Close(u8 *);
@@ -68,7 +68,7 @@ s32 func_87F0E790(void *arg0, void *arg1, u8 arg2) {
     s32 result;
 
     result = 0;
-    count = func_8005CAA4(0x20);
+    count = GbSave_GetRecordCapacity(0x20);
     block = (void *)main_pool_alloc(count * US_JP(0x58, 0x54), 0);
     handle = Deck_Open(0x20, (s32)arg0, 0, 0);
     if (handle != NULL) {
@@ -363,23 +363,23 @@ void func_87F0EFA0(unk_func_87F0EFA0 *arg0, u8 arg1, s32 arg2) {
     main_pool_pop_state(0x6D47426D);
 }
 
-extern void func_8005777C();
+extern void GbPak_PollConnection();
 
 void func_87F0F118(void) {
     s32 var_s0;
 
     var_s0 = 0;
     do {
-        func_8005777C();
+        GbPak_PollConnection();
         var_s0 += 1;
     } while (var_s0 != 0x10);
 }
 
-extern s32 func_8005A364();
+extern s32 GbTower_ValidatePortCartridge();
 extern void func_87F0EEFC(void *, s32);
 void func_87F0F158(void *arg0, s32 arg1) {
     if (((*(u32 *)((u8 *)arg0 + arg1 * US_JP(0x6C0, 0x678) + US_JP(0x6B8, 0x670)) >> 31) != 0) &&
-        (func_8005A364(arg1) == 0)) {
+        (GbTower_ValidatePortCartridge(arg1) == 0)) {
         func_87F0EEFC(arg0, arg1);
     }
 }
@@ -396,7 +396,7 @@ void func_87F0F1C0(void *arg0, s32 arg1) {
 }
 
 extern s32 Deck_SetCursor(u8 *, s32);
-extern void func_8006249C(void *, s32, u8 *);
+extern void Deck_WriteEntries(void *, s32, u8 *);
 void func_87F0F234(s32 arg0, s8 *arg1) {
     struct { u8 *handle; u32 unused[2]; } scratch;
     s32 type;
@@ -412,7 +412,7 @@ void func_87F0F234(s32 arg0, s8 *arg1) {
     scratch.handle = Deck_Open(type, arg0, slot, 2);
     if (scratch.handle != NULL) {
         Deck_SetCursor(scratch.handle, arg1[0] - 1);
-        func_8006249C(arg1 + 4, 1, scratch.handle);
+        Deck_WriteEntries(arg1 + 4, 1, scratch.handle);
         Deck_Close(scratch.handle);
     }
 }

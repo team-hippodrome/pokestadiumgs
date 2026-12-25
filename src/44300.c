@@ -358,7 +358,7 @@ void PokeIcon_RenderSlot(PokeIconList44300 *arg0, s32 arg1) {
 /* mkdraft:PokeIcon_RenderSlot end */
 
 
-extern u16 func_80037B08(u16, Func80041FA0State);
+extern u16 Color_AdjustRGB5551(u16, Func80041FA0State);
 extern s32 SceneLoader_PollModelLoad(s32);
 extern s32 SceneLoader_WaitModelLoad(s32);
 extern s32 SceneLoader_RequestModelLoad(s32, u16, Func80041FA0State, s32);
@@ -398,7 +398,7 @@ s32 PokeIcon_UpdateListLoads(u8 *arg0, s32 arg1) {
                     u16 *pixels = (u16 *)image->img_p;
 
                     for (i = 0; i < total; i++, pixels++) {
-                        *pixels = func_80037B08(*pixels, adjustment);
+                        *pixels = Color_AdjustRGB5551(*pixels, adjustment);
                     }
                 }
             }

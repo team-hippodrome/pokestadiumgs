@@ -880,7 +880,7 @@ s32 ListSlots_UpdateState(u8 *state) {
     return result;
 }
 
-extern void func_80007444(Gfx **, s32, s32, s32, s32, u16);
+extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
 extern void func_87F0BD48(void *);
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 
@@ -917,7 +917,7 @@ void ListSlots_DrawPanel(void *context) {
         rounded = (s32)(angle - 0.5f);
     }
     pulse = 1.0f - D_80088E50[(u16)rounded >> 4];
-    func_80007444(&D_800D0510, 0, 0, 320, 36, 0xFFFE);
+    GfxImage_FillRectangle(&D_800D0510, 0, 0, 320, 36, 0xFFFE);
     func_87F0BD48(&entry->background);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetTextureFilter(D_800D0510++, G_TF_POINT);

@@ -1737,7 +1737,7 @@ void func_8AB04038(void) {
     *(f32 *)(p3 + 0x48) = *(f32 *)(p3 + 0x50) - (*(s16 *)(p3 + 0x58) * 0.1f) * D_80088E50[sPanelPhase[3] >> 4];
 }
 
-extern void func_80041E2C(void);
+extern void PokeIcon_InitResourceArchives(void);
 extern u32 osGetCount(void);
 extern void _bzero(void *, s32);
 extern void *func_8AC06D8C(void *, u32, ...);
@@ -1759,7 +1759,7 @@ void func_8AB04210(void) {
     s32 i;
     u32 tag;
 
-    func_80041E2C();
+    PokeIcon_InitResourceArchives();
     func_8AC07A8C();
     {
         u32 c = osGetCount();
@@ -1957,7 +1957,7 @@ void func_8AB04ED8(void) {}
 void func_8AB04ED8_padding(void) {}
 
 /* mkdraft:func_8AB04EE8 begin */
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern void func_8AB00858(s32, s32);
 extern void func_8AB009E0(s32, s32);
 extern void func_8AB0234C(void);
@@ -1973,7 +1973,7 @@ void func_8AB04EE8(s32 arg0) {
     s32 state;
     u32 obj;
 
-    func_800088DC();
+    BgStage_DrawFrame();
     if (D_8AB1418E > 0) {
         D_8AB1418E -= 1;
         if (D_8AB1418E == 0) {

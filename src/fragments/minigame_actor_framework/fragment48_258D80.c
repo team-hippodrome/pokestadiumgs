@@ -145,18 +145,18 @@ void *func_87C03370(s32 arg0, s32 arg1) {
     extern u8 D_87C04270[];
     extern u8 D_87C03D00[];
     extern struct Block32 D_87C040C8[];
-    extern void func_80037E9C(s32, void *);
-    extern void *func_80040E80(s32, void *);
+    extern void GeoNode_CreateContainer(s32, void *);
+    extern void *process_geo_layout(s32, void *);
     s32 i;
     u8 *obj;
     f64 vec[3];
 
-    func_80037E9C(0, D_87C04288);
-    func_80037E9C(0, D_87C04270);
+    GeoNode_CreateContainer(0, D_87C04288);
+    GeoNode_CreateContainer(0, D_87C04270);
     obj = MainPool_AllocAligned(arg0, 1360, 4);
     func_8004DE3C(arg0, 152);
     *(s32 *)(obj + 4) = ModelLibrary_BuildFirstModel(arg0, 152);
-    *(void **)obj = func_80040E80(arg0, D_87C03D00);
+    *(void **)obj = process_geo_layout(arg0, D_87C03D00);
     *(s32 *)(obj + 8) = *(s32 *)(*(u8 **)obj + 12);
     func_87C00120(vec, 500.0, 500.0, 500.0);
     func_87C02080(obj + 16, 10.0, (u8 *)vec);

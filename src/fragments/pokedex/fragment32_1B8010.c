@@ -230,9 +230,9 @@ void func_8830780C(unk_func_8830780C *arg0, s8 arg1) {
 }
 /* mkdraft:func_8830780C end */
 
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 // Tiles texture 6 of archive 264 over the rectangle (x, y, width, height),
-// with func_80006F70 clipping to (clip_x, clip_y, clip_width, clip_height); the calls in
+// with Gfx_SetScissorRect clipping to (clip_x, clip_y, clip_width, clip_height); the calls in
 // func_88301C00 pass the same rectangle for both. The texture header holds its
 // width and height in the first two u16s.
 void func_88307938(s32 x, s32 y, s32 width, s32 height, s16 clip_x, s16 clip_y, s16 clip_width,
@@ -245,12 +245,12 @@ void func_88307938(s32 x, s32 y, s32 width, s32 height, s16 clip_x, s16 clip_y, 
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 0x64, 0x6E, 0x78, 0xFF);
     Texture_LoadBlock((u8 *)texture);
-    func_80006F70(&D_800D0510, clip_x, clip_y, clip_width, clip_height);
+    Gfx_SetScissorRect(&D_800D0510, clip_x, clip_y, clip_width, clip_height);
     //!bug The row loop starts at x instead of y.
     for (row = x; row < y + height; row += texture[1]) {
         for (column = x; column < x + width; column += texture[0]) {
             GfxRect_DrawTextured(column, row, texture[0], texture[1], 0, 0, 0x400, 0x400, 0);
         }
     }
-    func_80006F70(&D_800D0510, 0, 0, 640, 480);
+    Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
 }

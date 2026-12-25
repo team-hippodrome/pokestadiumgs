@@ -596,13 +596,13 @@ void func_87E14F98(s32 arg0) {
 }
 
 extern void func_87F0C094(void *, f32, f32, f32, f32, s32, s32);
-extern s32 func_80040E80(s32, void *);
-extern void *func_80037E9C(s32, void *);
-extern void func_80041E2C(void);
+extern s32 process_geo_layout(s32, void *);
+extern void *GeoNode_CreateContainer(s32, void *);
+extern void PokeIcon_InitResourceArchives(void);
 extern void func_87E11E48(void *, u8 *, s32);
 extern s32 func_87F08E3C(s32, s32);
 extern void func_87F0252C(void *, u8 *, u8 *, s32);
-extern s32 func_80041C98(s32);
+extern s32 PokeIcon_AllocLoadContext(s32);
 void func_87E14FF4(u8 *arg0, s32 arg1) {
     Unk87E14FF4D *dd;
     Unk87E14FF4E *e;
@@ -621,15 +621,15 @@ void func_87E14FF4(u8 *arg0, s32 arg1) {
     *(f32 *)(arg0 + 0x16C) = 0.0f;
     func_87F0C094(&D_87E1EC10, 0.0f, 45.0f, 0.0f, 900.0f, -0x11C7, 0);
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    *(s32 *)(arg0 + 0x170) = func_80040E80(pool, D_87E1B1B0);
+    *(s32 *)(arg0 + 0x170) = process_geo_layout(pool, D_87E1B1B0);
     MainPool_FinalizeAllocation(pool);
-    func_80037E9C(0, D_87E1EBE0);
-    func_80037E9C(0, D_87E1EBF8);
+    GeoNode_CreateContainer(0, D_87E1EBE0);
+    GeoNode_CreateContainer(0, D_87E1EBF8);
     for (i = 0; i < 0x12; i++) {
         *(s32 *)(arg0 + i * 0xC + 0x88) = 0;
         *(u8 *)(arg0 + i * 0xC + 0x90) &= 0xFF7F;
     }
-    func_80041E2C();
+    PokeIcon_InitResourceArchives();
     ModelLibrary_Load(0xDC);
     ModelLibrary_Load(0xDD);
     func_87E11E48(D_87E1EBE0, arg0 + 0x64, 9);
@@ -640,8 +640,8 @@ void func_87E14FF4(u8 *arg0, s32 arg1) {
     a = (Unk87E14FF4Elem *)MainPool_AllocAligned(pool, 0x330C, 4);
     b = (Unk87E14FF4Elem *)MainPool_AllocAligned(pool, 0x18C, 4);
     c = (Unk87E14FF4Elem *)MainPool_AllocAligned(pool, 0x318, 4);
-    *(s32 *)(arg0 + 0x54) = func_80040E80(pool, D_87E1ACE0);
-    *(s32 *)(arg0 + 0x58) = func_80040E80(pool, D_87E1AD14);
+    *(s32 *)(arg0 + 0x54) = process_geo_layout(pool, D_87E1ACE0);
+    *(s32 *)(arg0 + 0x58) = process_geo_layout(pool, D_87E1AD14);
     *(s32 *)(arg0 + 0x5C) = ModelLibrary_BuildFirstModel(pool, 0xDC);
     *(s32 *)(arg0 + 0x60) = ModelLibrary_BuildFirstModel(pool, 0xDD);
     dd = (Unk87E14FF4D *)MainPool_AllocAligned(pool, 0x108, 4);
@@ -658,7 +658,7 @@ void func_87E14FF4(u8 *arg0, s32 arg1) {
     }
     for (i = 0; i < 1; i++) {
         b[i].unk20 = (u8 *)&e[i];
-        e[i].id = func_80041C98(5);
+        e[i].id = PokeIcon_AllocLoadContext(5);
         e[i].owner = arg0;
         e[i].unk8 = 0;
     }

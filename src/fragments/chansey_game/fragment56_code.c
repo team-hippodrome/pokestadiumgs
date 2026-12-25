@@ -35,7 +35,7 @@ extern s32 D_8680863C;
 extern s32 D_8682F2A8;
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern u8 *Texture_GetData(u8 *);
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 void Fragment56_TextureFadeCallback(s32 event, void *arg1) {
     s32 alpha;
     s32 asset;
@@ -61,7 +61,7 @@ void Fragment56_TextureFadeCallback(s32 event, void *arg1) {
         gDPSetCombine(D_800D0510++, 0xFF97FF, 0xFFFCFE38);
         gSPSegment(D_800D0510++, 15, Texture_GetData((u8 *)asset));
         gSPDisplayList(D_800D0510++, D_8680863C);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
         if (*(s32 *)((u8 *)&D_8682F2A8 + 0xC) == 0 && D_8682F2A8 < 9) {
             (*(u32 *)((u8 *)node + 0x14))++;
         }
@@ -274,7 +274,6 @@ s32 D_86807CC4 = 25;
 f32 D_86807CC8 = 1.2f;
 s32 D_86807CCC[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 };
 
-extern void func_8003CD84(void);
 void Fragment56_AnimatedTextureCallback(s32 event, void *node) {
     s32 asset;
     static s32 frame_counter = 0;
@@ -292,7 +291,7 @@ void Fragment56_AnimatedTextureCallback(s32 event, void *node) {
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
         gSPSegment(D_800D0510++, 15, Texture_GetData((u8 *)D_86808644));
         gSPDisplayList(D_800D0510++, D_86808640);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
 }
 
@@ -941,8 +940,8 @@ else ModelAnim_SetSpeed(model, 0x10000);
 
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
-extern void *func_80037E9C(void *, void *);
-extern s32 func_80040E80(void *, void *);
+extern void *GeoNode_CreateContainer(void *, void *);
+extern s32 process_geo_layout(void *, void *);
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 extern s32 ModelLibrary_BuildFirstTintedModel(void *, s32, ColorAdjustment);
 extern void ModelRenderer_InitDisplayRoots(void);
@@ -952,7 +951,7 @@ extern void func_87F03700(void *, s32);
 extern void func_87F034F0(void *, u8 *, s32);
 extern void func_87F01870(void *);
 extern void func_87F09EBC(u8 *, void *);
-extern void func_80041E2C(void);
+extern void PokeIcon_InitResourceArchives(void);
 extern void func_87F024CC(void);
 extern void ModelRenderer_AttachDisplayObjectTo(void *, void *);
 extern void func_87F06430(f32 *, s32);
@@ -1001,16 +1000,16 @@ void func_86802740(void) {
         func_87F0C650(D_86808630);
         func_87F0C694(D_86808630, 0x14);
     }
-    func_80037E9C(NULL, D_868084D0);
+    GeoNode_CreateContainer(NULL, D_868084D0);
     D_8682CCF8 = 0x90;
     ModelLibrary_Load(D_8682CCF8);
     ModelLibrary_Load(0x91);
     ModelLibrary_Load(0xB9);
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    D_868086C4 = func_80040E80(pool, D_86807D08);
+    D_868086C4 = process_geo_layout(pool, D_86807D08);
     D_8682CD10 = (void *)ModelLibrary_BuildFirstModel((s32)pool, 0x91);
-    D_8682CD14 = (void *)func_80040E80(pool, D_86807B70);
-    D_8682CCFC = (void *)func_80040E80(pool, D_86807BA4);
+    D_8682CD14 = (void *)process_geo_layout(pool, D_86807B70);
+    D_8682CCFC = (void *)process_geo_layout(pool, D_86807BA4);
     MainPool_FinalizeAllocation(pool);
     for (i = 0; i < 4; i++) {
         *(s32 *)(GROUP(i) + 0x2C) = 0x90;
@@ -1050,12 +1049,12 @@ void func_86802740(void) {
     func_87F034F0(D_87F15B70, D_868085E8, 0x28);
     func_87F01870(SAVE);
     func_87F09EBC(D_868084F0, SAVE);
-    func_80041E2C();
+    PokeIcon_InitResourceArchives();
     func_87F024CC();
     Fragment56_InitStateRecords();
     D_8682F2FC = D_86807C54 / D_86807C50;
     D_8682F304 = D_8682F2FC * 7.0 + D_86807C4C;
-    func_80037E9C(NULL, D_868084D0);
+    GeoNode_CreateContainer(NULL, D_868084D0);
     func_81900020(D_8682F308);
     // A variable bound: retail compares against a stack copy of 4 (slt, not slti).
     count = 4;
@@ -1402,8 +1401,8 @@ void func_86803EA4(void) {
     }
 }
 
-extern void func_800088DC(void);
-extern void func_8000766C(Gfx **, s32, s32, s32, s32);
+extern void BgStage_DrawFrame(void);
+extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void func_8003C6B8(s32);
 extern void func_87F07FE8(void *);
 extern void func_87F0A5BC(u8 *);
@@ -1411,8 +1410,8 @@ extern void func_87F022F0(void);
 extern void func_87F0C88C(u8 *);
 extern void BgStage_AdvanceFrame(void);
 void func_86803ED8(void) {
-    func_800088DC();
-    func_8000766C(&D_800D0510, 0, 0, 0x140, 0xF0);
+    BgStage_DrawFrame();
+    GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 0x140, 0xF0);
     Gfx_DrawScreenBackground(D_868086C0[0]);
     if (D_8682F2B4 == 0) {
         GeoRender_AdvanceFrameCounter();
@@ -2755,7 +2754,7 @@ s32 func_86806E94(s32 arg0) {
         break;
     case 7:
         func_81900214(D_8682F308);
-        func_86806CD8();
+        Fragment56_UpdateModelAnimations();
         if (Fragment64_UpdateBounceAndConfirm(D_868084F0) != 0) {
             if (D_86808590->unk_2180 == 1) {
                 D_8682F2B0 = 2;
@@ -2782,15 +2781,15 @@ s32 func_86806E94(s32 arg0) {
         break;
     case 1:
         func_8680660C();
-        func_868058C0();
+        Fragment56_UpdatePoolCompletion();
         break;
     case 6:
-        func_86806CD8();
+        Fragment56_UpdateModelAnimations();
         func_86805C88();
         break;
     case 12:
         if (StageContext_GetFadeMode() == 1) {
-            func_86805AA4();
+            Fragment56_InitModelGroups();
             D_8682F2A8 = 11;
             StageFade_StartFromOpaque(10);
         }

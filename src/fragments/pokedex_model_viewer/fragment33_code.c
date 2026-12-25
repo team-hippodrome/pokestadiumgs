@@ -185,13 +185,13 @@ void func_88400610(void) {
     s32 species;
     s32 name_id;
     func_884001CC((u8 *)D_884017E0);
-    func_800088DC();
+    BgStage_DrawFrame();
     func_88400284(0);
     gDPPipeSync(D_800D0510++);
     gDPSetTexturePersp(D_800D0510++, G_TP_PERSP);
-    func_8000766C(&D_800D0510, 0, 0, 320, 240);
+    GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 320, 240);
     GeoRender_AdvanceFrameCounter();
-    func_8003C6B8(D_884017E0->layout);
+    Geo_RenderRootNode(D_884017E0->layout);
     if (func_886000F0(D_884017E0->species) == 1) func_88400284(1);
     gSPDisplayList(D_800D0510++, D_80094DE0);
     gDPSetFillColor(D_800D0510++, 0x67FF67FF);

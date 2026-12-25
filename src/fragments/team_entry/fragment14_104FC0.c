@@ -328,7 +328,7 @@ void func_8130DA04(u8 *arg0, void *arg1) {
 }
 /* mkdraft:func_8130DA04 end */
 
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern s32 D_813120C4, D_813120C8, D_813120CC, D_813120D0, D_813120D4;
 extern const s32 D_813127C0[4];
 extern const s32 D_813127D0[];
@@ -364,7 +364,7 @@ void func_8130DEB8(u8 *arg0, void *arg1) {
             }
         }
         func_816048E0(rect.unk_00, rect.unk_02, rect.unk_04, rect.unk_06, fade);
-        func_80006F70(&D_800D0510, rect.unk_00 + 8, rect.unk_02 + 8, rect.unk_04 - 0x13, rect.unk_06 - 0x13);
+        Gfx_SetScissorRect(&D_800D0510, rect.unk_00 + 8, rect.unk_02 + 8, rect.unk_04 - 0x13, rect.unk_06 - 0x13);
 #ifdef VERSION_JP
         if (fade <= 0.1f) {
 #else

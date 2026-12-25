@@ -742,7 +742,7 @@ s32 func_8820E580(void) {
     return result;
 }
 
-extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_8820E6A4(void) {
     s32 category;
     u8* texture;
@@ -757,14 +757,14 @@ void func_8820E6A4(void) {
         } else {
             gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255);
         }
-        func_80044270(63, 402, *(s16*)texture, *(s16*)(texture + 2), -16, -16, 1024, 1024, 0);
+        GfxRect_DrawTextured(63, 402, *(s16*)texture, *(s16*)(texture + 2), -16, -16, 1024, 1024, 0);
         gDPPipeSync(D_800D0510++);
         if (category == 2) {
             gDPSetEnvColor(D_800D0510++, 240, 130, 10, 255);
         } else {
             gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255);
         }
-        func_80044270(89, 402, (s16)(*(u16*)texture), *(s16*)(texture + 2), (*(u16*)texture) * 32 - 16, -16, -1024, 1024, 0);
+        GfxRect_DrawTextured(89, 402, (s16)(*(u16*)texture), *(s16*)(texture + 2), (*(u16*)texture) * 32 - 16, -16, -1024, 1024, 0);
         gDPPipeSync(D_800D0510++);
         if (category == 3) {
             gDPSetEnvColor(D_800D0510++, 255, 70, 140, 255);
@@ -1216,7 +1216,7 @@ void func_8820F7EC(u8 slot, u8 limit) {
     }
 }
 
-extern s32 func_8005CAA4(s32);
+extern s32 GbSave_GetRecordCapacity(s32);
 void func_8820FC78(u8 slot) {
     s32 x;
     u16 limit;
@@ -1230,7 +1230,7 @@ void func_8820FC78(u8 slot) {
         limit = 20;
         break;
     case 1:
-        limit = func_8005CAA4(0x22);
+        limit = GbSave_GetRecordCapacity(0x22);
         break;
     default:
         limit = Save_GetRecordCapacity(0x12);
@@ -1258,7 +1258,7 @@ extern void func_88002C2C(u8, u8, u8);
 extern void func_88206714(u8 *, u8);
 extern void func_88207D14(s32);
 extern void func_88206CC0(u8 *, s32, s32, s32, s32, s32, void *);
-extern void func_80006F70(Gfx **, s32, s32, s32, s32);
+extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
 extern void func_882027F0(u8 *, s32, s32, s32, s32, s32, s32);
 extern void func_88207D80(u8, s32, s16, u8 *, u8 *, s32);
 
@@ -1355,11 +1355,11 @@ void func_8820FDF8(void) {
         }
         j++;
     }
-    func_80006F70(&D_800D0510, 0x34, 0x7D, 0xDF, 0xD7);
+    Gfx_SetScissorRect(&D_800D0510, 0x34, 0x7D, 0xDF, 0xD7);
     func_8820F7EC(0, types[0]);
-    func_80006F70(&D_800D0510, 0x16B, 0x7D, 0xDF, 0xD7);
+    Gfx_SetScissorRect(&D_800D0510, 0x16B, 0x7D, 0xDF, 0xD7);
     func_8820F7EC(1, types[1]);
-    func_80006F70(&D_800D0510, 0x2C, 0x48, 0x229, 0x17F);
+    Gfx_SetScissorRect(&D_800D0510, 0x2C, 0x48, 0x229, 0x17F);
     func_880006E0(&D_88005FA0);
     if (D_88234710->unk_04 != 0) {
         func_8820FD80();

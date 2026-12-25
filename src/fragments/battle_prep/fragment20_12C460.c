@@ -3200,7 +3200,7 @@ void func_8260CC24(u8 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern void func_80006F70(Gfx **, s16, s16, s16, s32);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s32);
 extern s32 StageContext_GetCurrent(void);
 extern void func_8004D1C4(s32, s32, s32, s32, u8 *, s32, s32);
 
@@ -3298,12 +3298,12 @@ void func_8260CF84(u8 *arg0, s32 arg1)
         {
           flag = 1;
           ypos = (y + yoff) + (ystride * row);
-          func_80006F70(&D_800D0510, xpos, ypos, *((s16 *) tex), *((u16 *) (tex + 2)));
+          Gfx_SetScissorRect(&D_800D0510, xpos, ypos, *((s16 *) tex), *((u16 *) (tex + 2)));
         }
         else
         {
           flag = 0;
-          func_80006F70(&D_800D0510, 0, 0, *((s16 *) (ctx + 0)), *((s16 *) (ctx + 2)));
+          Gfx_SetScissorRect(&D_800D0510, 0, 0, *((s16 *) (ctx + 0)), *((s16 *) (ctx + 2)));
           ypos = (y + yoff) + (ystride * row);
         }
         func_8004D1C4(xpos, ypos - dy, 0xA, 0, tex, 0, 0);
@@ -3314,7 +3314,7 @@ void func_8260CF84(u8 *arg0, s32 arg1)
   }
   if (flag != 0)
   {
-    func_80006F70(&D_800D0510, 0, 0, *((s16 *) (ctx + 0)), *((s16 *) (ctx + 2)));
+    Gfx_SetScissorRect(&D_800D0510, 0, 0, *((s16 *) (ctx + 0)), *((s16 *) (ctx + 2)));
   }
 }
 
@@ -3332,7 +3332,6 @@ s32 func_8260D3F4(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 /* mkdraft:func_8260D440 begin */
-extern void func_80006F70(Gfx **, s16, s16, s16, s32);
 extern void func_8004D1C4(s32, s32, s32, s32, u8 *, s32, s32);
 extern s32 StageContext_GetCurrent(void);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
@@ -3394,10 +3393,10 @@ void func_8260D440(void *arg0, s32 arg1) {
                 if (*(s16 *)(walker + 0x208) < 0xFF) {
                     flag = 1;
                     ypos = pos.y + yofs + dy * (i / 3);
-                    func_80006F70(&D_800D0510, xpos, ypos, tex[0], *(u16 *)((u8 *)tex + 2));
+                    Gfx_SetScissorRect(&D_800D0510, xpos, ypos, tex[0], *(u16 *)((u8 *)tex + 2));
                 } else {
                     flag = 0;
-                    func_80006F70(&D_800D0510, 0, 0, img[0], img[1]);
+                    Gfx_SetScissorRect(&D_800D0510, 0, 0, img[0], img[1]);
                     ypos = pos.y + yofs + dy * (i / 3);
                 }
                 func_8004D1C4(xpos, ypos - sub, 0xA, 0, (s32)tex, 0, 0);
@@ -3407,7 +3406,7 @@ void func_8260D440(void *arg0, s32 arg1) {
         } while (i < *(s16 *)(base + 6));
     }
     if (flag != 0) {
-        func_80006F70(&D_800D0510, 0, 0, img[0], img[1]);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, img[0], img[1]);
     }
 }
 /* mkdraft:func_8260D440 end */
@@ -3415,7 +3414,6 @@ void func_8260D440(void *arg0, s32 arg1) {
 /* mkdraft:func_8260D820 begin */
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
-extern void func_80006F70(Gfx **, s16, s16, s16, s32);
 extern s32 Texture_Draw(s32, s32, s32, s32, s32);
 extern s32 StageContext_GetCurrent(void);
 
@@ -3463,10 +3461,10 @@ void func_8260D820(u8 *arg0, s32 arg1) {
         if (*(s16 *)(base + 0xA + i * 2) > 0) {
             if (*(s16 *)(base + 0xA + i * 2) < 0xFF) {
                 flag = 1;
-                func_80006F70(&D_800D0510, (s16)(x + i * 0x86 + 0xB), (s16)(y + 9), 0x80, 0x80);
+                Gfx_SetScissorRect(&D_800D0510, (s16)(x + i * 0x86 + 0xB), (s16)(y + 9), 0x80, 0x80);
             } else {
                 flag = 0;
-                func_80006F70(&D_800D0510, 0, 0, *(s16 *)screen, *(s16 *)(screen + 2));
+                Gfx_SetScissorRect(&D_800D0510, 0, 0, *(s16 *)screen, *(s16 *)(screen + 2));
             }
             {
                 for (j = 0; j < *(s16 *)(base + 0x1A + i * 2); j++) {
@@ -3478,7 +3476,7 @@ void func_8260D820(u8 *arg0, s32 arg1) {
         }
         i++;
     } while (i < *(s16 *)(base + 4));
-    flag != 0 && (func_80006F70(&D_800D0510, 0, 0, *(s16 *)screen, *(s16 *)(screen + 2)), 1);
+    flag != 0 && (Gfx_SetScissorRect(&D_800D0510, 0, 0, *(s16 *)screen, *(s16 *)(screen + 2)), 1);
 }
 /* mkdraft:func_8260D820 end */
 
@@ -4175,7 +4173,7 @@ void func_8260F4E4(void *arg0) {
 }
 
 extern s32 Pokemon_IsShinyDvs(s32);
-extern s32 func_80064728(void *);
+extern s32 Pokemon_GetDisplaySpecies(void *);
 extern s32 Pokemon_GetSmeargleVariant(s32, u16);
 s32 func_8260F6C8(void *arg0, void **arg1, s32 arg2) {
     struct ResultSlot {
@@ -4194,7 +4192,7 @@ s32 func_8260F6C8(void *arg0, void **arg1, s32 arg2) {
 
     result.value = -1;
     temp_s5 = Pokemon_IsShinyDvs(*(u16 *)((u8 *)arg0 + 0x16));
-    temp_s6 = func_80064728(arg0);
+    temp_s6 = Pokemon_GetDisplaySpecies(arg0);
     temp_s7 = Pokemon_GetSmeargleVariant(*(u8 *)arg0, *(u16 *)((u8 *)arg0 + 0x16));
     i = 0;
     if (arg2 > 0) {
@@ -4202,7 +4200,7 @@ s32 func_8260F6C8(void *arg0, void **arg1, s32 arg2) {
 loop_2:
         entry = *ptr;
         temp_s2 = Pokemon_IsShinyDvs(*(u16 *)((u8 *)entry + 0x16));
-        temp_s3 = func_80064728(entry);
+        temp_s3 = Pokemon_GetDisplaySpecies(entry);
         temp_v0 = Pokemon_GetSmeargleVariant(*(u8 *)entry, *(u16 *)((u8 *)entry + 0x16));
         if ((temp_s6 == temp_s3) && (temp_s5 == temp_s2) && (temp_s7 == temp_v0)) {
             result.value = i;
@@ -5946,7 +5944,7 @@ void func_826131A4(u8 *arg0) {
     }
 }
 
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 void func_826132D8(void *arg0) {
     u8 *first;
     u8 *second;
@@ -5970,7 +5968,7 @@ void func_826132D8(void *arg0) {
                 func_8260675C(second);
                 kind = *(u16 *)(**(u8 ***)((u8 *)arg0 + 0x110) + 8) & 0xFF00;
                 if (kind == 0x300 || kind == 0x600) {
-                    func_800355E4(83);
+                    Audio_RequestIfChanged(83);
                 }
                 break;
             case 2:

@@ -135,13 +135,13 @@ void DeckMenu_LoadEntries_fragment82(void) {
 }
 
 extern u8 *Deck_Open(s32, s32, s32, s32);
-extern void func_8006249C(void *, s32, u8 *);
+extern void Deck_WriteEntries(void *, s32, u8 *);
 extern void Deck_Close(u8 *);
 void func_82D00444(void) {
     u8 *sp1C;
 
     sp1C = Deck_Open(0x18, 0, 0, 1);
-    func_8006249C(D_82D2393C, D_82D23938, sp1C);
+    Deck_WriteEntries(D_82D2393C, D_82D23938, sp1C);
     Deck_Close(sp1C);
 }
 void func_82D00444_padding(void) {}

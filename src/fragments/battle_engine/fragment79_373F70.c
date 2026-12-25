@@ -18,7 +18,7 @@ void BattleAnim_AttachEffectDisplayObject(S1_unk_D_86002F58_004_000 *arg0) {
 void BattleAnim_InitEffectDisplayPool(void) {
     s32 i;
 
-    func_80037E9C(0, sEffectDisplayRootNode);
+    GeoNode_CreateContainer(0, sEffectDisplayRootNode);
     for (i = 0; i < 32; i++) {
         BattleAnim_AttachEffectDisplayObject(&sEffectDisplayPool[i].unk_000);
         sEffectDisplayPool[i].unk_168 = 0;

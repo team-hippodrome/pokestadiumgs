@@ -219,7 +219,7 @@ Gfx *Strip400_Draw(Gfx *display_list) {
     return display_list;
 }
 extern u8 *sRadial20PoolBasePtr;
-extern s16 func_84169BA8(void);
+extern s16 AuxiliaryEffect_Alloc(void);
 /* Allocates an auxiliary sparkle slot and clears all 10 Radial20 ribbon/beam records and their 20 nodes. */
 void Radial20_ResetPool(void) {
     s16 temp_v0;
@@ -227,7 +227,7 @@ void Radial20_ResetPool(void) {
     s32 j;
     Radial20 *var_a2;
     Radial20Node *var_v1;
-    temp_v0 = func_84169BA8();
+    temp_v0 = AuxiliaryEffect_Alloc();
     var_a2 = (Radial20 *)(sRadial20PoolBasePtr + 0x3C8);
     for (i = 0; i < 10; i++) {
         var_a2->active = 0;
@@ -579,7 +579,7 @@ void Radial20_UpdateNodes(Radial20 *state) {
         break;
     }
 }
-extern void func_84169DBC(s16);
+extern void AuxiliaryEffect_Update(s16);
 /* Ticks all 10 Radial20 slots and their auxiliary sparkles, returning 0 while any slot remains active or -1 when finished. */
 s32 Radial20_IsComplete(void) {
     s32 i;
@@ -596,7 +596,7 @@ s32 Radial20_IsComplete(void) {
                 Radial20_UpdateNodes(var_s0);
                 var_s2++;
             }
-            func_84169DBC(var_s0->resource);
+            AuxiliaryEffect_Update(var_s0->resource);
         }
     }
     if (var_s2 > 0)

@@ -507,9 +507,9 @@ void func_88801138(void) {
 }
 
 extern s32 D_8800ECDC, D_8800ECF0, D_8800ECD8;
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern void func_88002C2C(u8, u8, u8);
-extern void func_80006F70(Gfx **, s32, s32, s32, s32);
+extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
 extern s32 Texture_GetWidth(u8 *);
 extern void func_88002BA0(s32, s32, s32);
 extern s32 func_88005CC0(s32, s8 *);
@@ -548,17 +548,17 @@ void func_88801554(void) {
 
     str = Text_GetString(38, 43);
     DS32(0xC) = ModelPreview_Render(DS32(8));
-    func_800088DC();
+    BgStage_DrawFrame();
     gSPDisplayList(D_800D0510++, D_80094E38);
     if (DU8(0x10) == 0) {
         Texture_LoadBlock(D_8800ECC4);
         func_88002C2C(DU8(0x34A), DU8(0x34B), DU8(0x34C));
         if (DS32(0x14) == 0) {
-            func_80006F70(&D_800D0510, 66, 244, 262, 129);
+            Gfx_SetScissorRect(&D_800D0510, 66, 244, 262, 129);
         }
         GfxRect_DrawTextured(66, 244, 507, 129, 0, 0, SCALE((f32)Texture_GetWidth(D_8800ECC4), (f32)Texture_GetWidth(D_8800ECC4), 507.0f), 0, 0);
         if (DS32(0x14) == 0) {
-            func_80006F70(&D_800D0510, 0, 0, 640, 480);
+            Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
         }
         if (DU8(0x11) != 0) {
             GfxRect_DrawTextured(66, 407, 507, 32, 0, 0, SCALE((f32)Texture_GetWidth(D_8800ECC4), (f32)Texture_GetWidth(D_8800ECC4), 507.0f), 0, 0);

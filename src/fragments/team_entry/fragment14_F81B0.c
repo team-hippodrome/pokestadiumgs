@@ -280,8 +280,8 @@ void Fragment14_AdvanceSelectionSlot(void *arg0, s32 arg1) {
 }
 
 extern u8 D_8009F860[];
-extern void func_80041E2C(void);
-extern s32 func_80041C98(s32);
+extern void PokeIcon_InitResourceArchives(void);
+extern s32 PokeIcon_AllocLoadContext(s32);
 extern s32 ModelPreview_Create(s32, s32, s32);
 extern s32 Icon_LoadForPokemon(u8 *, s32, u8 *);
 extern s32 Save_EnsureBankLoaded(s32);
@@ -290,7 +290,6 @@ extern void Deck_CompactRegisteredTeams(void);
 extern u8 func_8005D8CC(s32);
 extern void *func_81609530(s32);
 extern void func_8130E99C(u8 *, s32, s32, u8 *);
-extern void func_81300730(void *, s32);
 extern void func_81311CFC(void *);
 
 
@@ -328,8 +327,8 @@ void func_81300830(void *arg0, void *arg1, void *arg2, s32 arg3) {
     } else if (D_8009F860[0] <= 0) {
         D_8009F860[0] = 1;
     }
-    func_80041E2C();
-    resource = func_80041C98(1);
+    PokeIcon_InitResourceArchives();
+    resource = PokeIcon_AllocLoadContext(1);
     model = (void *)ModelPreview_Create(resource, 0x38, 0x38);
     Icon_LoadForPokemon((u8 *)arg0 + 0x98, 0x84, NULL);
     ((State *)arg0)->data = (u8 *)arg2;
@@ -374,7 +373,7 @@ void func_81300830(void *arg0, void *arg1, void *arg2, s32 arg3) {
         i--;
     } while (i >= 0);
     ((State *)arg0)->slot = -1;
-    func_81300730(arg0, 1);
+    Fragment14_AdvanceSelectionSlot(arg0, 1);
     func_81311CFC((u8 *)arg0 + 0x74);
     func_81300570(arg0);
     main_pool_push_state(0x50504354);
@@ -460,7 +459,7 @@ void func_81300BE8(void *arg0, void *arg1, s32 arg2) {
     }
 }
 /* mkdraft:func_81300E34 begin */
-extern void func_8130015C(void *, s32);
+extern void Fragment14_UpdateTitleText(void *, s32);
 extern void func_8130FC80(void *, s32, s32, void *, s32);
 extern void func_8130FD10(void *, s32, s32, s32, s32, s32, void *, void *, s32, s32);
 extern void *func_81609530(s32);
@@ -481,7 +480,7 @@ void func_81300E34(void *arg0) {
 
     func_81300350();
     ((Fragment14SetupState *)arg0)->status = 0;
-    func_8130015C(arg0, 0);
+    Fragment14_UpdateTitleText(arg0, 0);
     func_8130FC80((u8 *)arg0 + US_JP(0xF64C, 0xF5BC), *(s8 *)(((Fragment14SetupState *)arg0)->data + US_JP(0x944, 0x8E4)) >= 0,
                   *(s16 *)(*(u8 **)(((Fragment14SetupState *)arg0)->data + US_JP(0x940, 0x8E0)) + 0x34) != 14,
                   (u8 *)arg0 + US_JP(0x1A144, 0x1A054), *(s32 *)((u8 *)arg0 + US_JP(0x1A150, 0x1A060)));
@@ -501,7 +500,6 @@ void func_81300E34(void *arg0) {
 }
 /* mkdraft:func_81300E34 end */
 
-extern void Fragment14_UpdateTitleText(void *, s32);
 extern void Fragment14_ConfigureControllerSelection(void *, s32, s32, s32, s32, s32, s32);
 // Phase 1: the rental list.
 void Fragment14_InitSelectionAdvance(void *arg0) {
@@ -678,7 +676,6 @@ void Fragment14_UpdateSlotDialog(void *arg0, s32 arg1) {
     }
 }
 
-extern void func_81300730(void *, s32);
 extern void func_81300BE8(void *, void *, s32);
 extern void func_8130F2C4(void *, s32);
 extern s32 func_81304AD0(void *);
@@ -703,7 +700,7 @@ void func_81301648(Fragment14SetupState *arg0, s32 arg1) {
     }
     if (result > 0) {
         func_81300BE8(arg0, (u8 *)arg0 + US_JP(0x15370, 0x152B0), arg0->slot);
-        func_81300730(arg0, 1);
+        Fragment14_AdvanceSelectionSlot(arg0, 1);
     } else if (result < 0) {
         _bzero(arg0->data + arg0->slot * US_JP(0x240, 0x228), US_JP(0x240, 0x228));
         *(s8 *)(arg0->data + arg0->slot + US_JP(0x93C, 0x8DC)) = -1;
@@ -952,36 +949,36 @@ extern void func_81301648(Fragment14SetupState *, s32);
 extern void func_81609CB8(void);
 /* Renamed callees invoked through their func_ address symbols so the jal
  * relocations keep the retail spelling (Fragment14_UpdateSlotDialog is
- * func_81301548, etc.). */
-extern void func_81301F64(void *, s32);
-extern void func_81301548(void *, s32);
-extern void func_8130176C(void *, s32);
-extern void func_8130183C(void *, s32);
-extern void func_813018FC(void *, s32);
-extern void func_813019C8(void *, s32);
+ * Fragment14_UpdateSlotDialog, etc.). */
+extern void Fragment14_EnterSelectionState(void *, s32);
+extern void Fragment14_UpdateSlotDialog(void *, s32);
+extern void Fragment14_UpdateSelectionPreview(void *, s32);
+extern void Fragment14_UpdateSelectionPage(void *, s32);
+extern void Fragment14_UpdateControllerDialog(void *, s32);
+extern void Fragment14_UpdateSelectionCommit(void *, s32);
 
 void func_8130209C(void *arg0, s32 arg1) {
     if (*(s32 *)(((u8 *)arg0 + 0x18000) + US_JP(0x216C, 0x207C)) != 0) {
-        func_81301F64(arg0, *(s8 *)(((u8 *)arg0 + 0x18000) + US_JP(0x2141, 0x2051)));
+        Fragment14_EnterSelectionState(arg0, *(s8 *)(((u8 *)arg0 + 0x18000) + US_JP(0x2141, 0x2051)));
     }
     switch (*(u8 *)(((u8 *)arg0 + 0x18000) + US_JP(0x2140, 0x2050))) {
     case 0:
-        func_81301548(arg0, arg1);
+        Fragment14_UpdateSlotDialog(arg0, arg1);
         break;
     case 1:
         func_81301648(arg0, arg1);
         break;
     case 2:
-        func_8130176C(arg0, arg1);
+        Fragment14_UpdateSelectionPreview(arg0, arg1);
         break;
     case 3:
-        func_813018FC(arg0, arg1);
+        Fragment14_UpdateControllerDialog(arg0, arg1);
         break;
     case 4:
-        func_8130183C(arg0, arg1);
+        Fragment14_UpdateSelectionPage(arg0, arg1);
         break;
     case 5:
-        func_813019C8(arg0, arg1);
+        Fragment14_UpdateSelectionCommit(arg0, arg1);
         break;
     case 6:
         func_81301BDC((s32)arg0, arg1);

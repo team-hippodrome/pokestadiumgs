@@ -619,7 +619,7 @@ void func_8F8015A8(void) {
 extern s32 D_8F809FB4, D_8F809F98, D_8F809FD4;
 extern u16 D_8F8034CC[][17], D_8F809FD6, D_8F809FF0;
 extern s32 Pokemon_GetSpeciesName(u8);
-extern u16 func_80061ADC(s32, s32, u16, u16, u16);
+extern u16 Pokemon_StatExpForTarget(s32, s32, u16, u16, u16);
 extern s16 func_8006183C(s32, s32, s32, s32, s32);
 extern void func_8F8012C0(u8);
 void func_8F801988(void) {
@@ -679,37 +679,37 @@ void func_8F801988(void) {
         }
         break;
     case 25:
-        D_8F809FB0->unk_0C = func_80061ADC(0, D_8F809FB0->unk_00, D_8F809FD6, D_8F809FB0->unk_1D,
+        D_8F809FB0->unk_0C = Pokemon_StatExpForTarget(0, D_8F809FB0->unk_00, D_8F809FD6, D_8F809FB0->unk_1D,
                                                D_8F809FB0->unk_16);
         D_8F809FB0->unk_28 = func_8006183C(0, D_8F809FB0->unk_00, D_8F809FB0->unk_0C,
                                                D_8F809FB0->unk_1D, D_8F809FB0->unk_16);
         break;
     case 26:
-        D_8F809FB0->unk_0E = func_80061ADC(1, D_8F809FB0->unk_00, D_8F809FD6, D_8F809FB0->unk_1D,
+        D_8F809FB0->unk_0E = Pokemon_StatExpForTarget(1, D_8F809FB0->unk_00, D_8F809FD6, D_8F809FB0->unk_1D,
                                                D_8F809FB0->unk_16);
         D_8F809FB0->unk_2A = func_8006183C(1, D_8F809FB0->unk_00, D_8F809FB0->unk_0E,
                                                D_8F809FB0->unk_1D, D_8F809FB0->unk_16);
         break;
     case 27:
-        D_8F809FB0->unk_10 = func_80061ADC(2, D_8F809FB0->unk_00, D_8F809FD6, D_8F809FB0->unk_1D,
+        D_8F809FB0->unk_10 = Pokemon_StatExpForTarget(2, D_8F809FB0->unk_00, D_8F809FD6, D_8F809FB0->unk_1D,
                                                D_8F809FB0->unk_16);
         D_8F809FB0->unk_2C = func_8006183C(2, D_8F809FB0->unk_00, D_8F809FB0->unk_10,
                                                D_8F809FB0->unk_1D, D_8F809FB0->unk_16);
         break;
     case 28:
-        D_8F809FB0->unk_12 = func_80061ADC(3, D_8F809FB0->unk_00, D_8F809FD6, D_8F809FB0->unk_1D,
+        D_8F809FB0->unk_12 = Pokemon_StatExpForTarget(3, D_8F809FB0->unk_00, D_8F809FD6, D_8F809FB0->unk_1D,
                                                D_8F809FB0->unk_16);
         D_8F809FB0->unk_2E = func_8006183C(3, D_8F809FB0->unk_00, D_8F809FB0->unk_12,
                                                D_8F809FB0->unk_1D, D_8F809FB0->unk_16);
         break;
     case 29:
-        D_8F809FB0->unk_14 = func_80061ADC(4, D_8F809FB0->unk_00, D_8F809FD6, D_8F809FB0->unk_1D,
+        D_8F809FB0->unk_14 = Pokemon_StatExpForTarget(4, D_8F809FB0->unk_00, D_8F809FD6, D_8F809FB0->unk_1D,
                                                D_8F809FB0->unk_16);
         D_8F809FB0->unk_30 = func_8006183C(4, D_8F809FB0->unk_00, D_8F809FB0->unk_14,
                                                D_8F809FB0->unk_1D, D_8F809FB0->unk_16);
         break;
     case 30:
-        D_8F809FB0->unk_14 = func_80061ADC(5, D_8F809FB0->unk_00, D_8F809FD6, D_8F809FB0->unk_1D,
+        D_8F809FB0->unk_14 = Pokemon_StatExpForTarget(5, D_8F809FB0->unk_00, D_8F809FD6, D_8F809FB0->unk_1D,
                                                D_8F809FB0->unk_16);
         D_8F809FB0->unk_32 = func_8006183C(5, D_8F809FB0->unk_00, D_8F809FB0->unk_14,
                                                D_8F809FB0->unk_1D, D_8F809FB0->unk_16);

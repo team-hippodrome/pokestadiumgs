@@ -137,16 +137,16 @@ extern s32 D_86A0D4D0;
 extern s32 D_86A0D4D4;
 extern u8 D_86A0F8E8[];
 extern void Audio_FadeOutMusic(s32);
-extern void func_800279C4(u16);
+extern void Audio_PlayDefaultSound(u16);
 extern s32 ModelAnim_GetFrame(u8 *);
-extern s32 func_8003F210(u8 *, s32);
+extern s32 ModelAnim_SetAnimation(u8 *, s32);
 extern s32 func_87F08208(u8 *);
 void func_86A003A8(void) {
     u8 *model;
 
     // FAKE: same-line statement and loop head order the address setup; diff score 215 without it.
     model = D_86A43E50; do {
-        func_8003F210(model, 11);
+        ModelAnim_SetAnimation(model, 11);
         if (ModelAnim_GetFrame(model) > 0) {
             ModelAnim_SetFrame(model, 0);
             ModelAnim_SetSpeed(model, 98304); // 1.5 times the 0x10000 speed passed elsewhere
@@ -160,7 +160,7 @@ void func_86A003A8(void) {
             StageFade_StartFromTransparent(20);
             *(s32 *)D_86A46548 = 2;
             Audio_FadeOutMusic(40);
-            func_800279C4(53003);
+            Audio_PlayDefaultSound(53003);
             D_86A0D4D0 = 0;
             break;
         case 2:
@@ -205,7 +205,7 @@ extern void Save_EnsureBankLoaded(s32);
 extern void func_8005493C(u16 *);
 extern void func_87F0C650(u8 *);
 extern void func_87F0C694(u8 *, s32);
-extern s32 func_80040E80(void *, void *);
+extern s32 process_geo_layout(void *, void *);
 extern void func_87F024CC(void);
 extern void func_87F01870(u8 *);
 extern void func_87F01F34(u8 *);
@@ -277,11 +277,11 @@ void func_86A004B4(void) {
         func_87F0C694(D_86A46548 + 0x1C, 20);
     }
     state = MainPool_AllocState(main_pool_get_available(), 0);
-    *(s32 *)(D_86A46548 + 8) = func_80040E80(state, D_86A0F184);
+    *(s32 *)(D_86A46548 + 8) = process_geo_layout(state, D_86A0F184);
     D_86A0FD00 = ModelLibrary_BuildFirstModel(state, 0x67);
     D_86A0FD04 = ModelLibrary_BuildFirstModel(state, 0x52);
-    D_86A104E8 = func_80040E80(state, D_86A0D4F8);
-    D_86A11180 = func_80040E80(state, D_86A0D52C);
+    D_86A104E8 = process_geo_layout(state, D_86A0D4F8);
+    D_86A11180 = process_geo_layout(state, D_86A0D52C);
     D_86A0FD08 = ModelLibrary_BuildFirstModel(state, 0x5C);
     D_86A0FD0C = ModelLibrary_BuildFirstModel(state, 0x60);
     D_86A0FD10 = ModelLibrary_BuildFirstModel(state, 0xAF);
@@ -301,8 +301,8 @@ void func_86A004B4(void) {
     func_87F01870(*(u8 **)(D_86A46548 + 0xC));
     func_87F01F34(*(u8 **)(D_86A46548 + 0xC));
     func_87F00030();
-    func_80037E9C(0, (void *)D_86A0F880);
-    func_80037E9C(0, (void *)D_86A0F898);
+    GeoNode_CreateContainer(0, (void *)D_86A0F880);
+    GeoNode_CreateContainer(0, (void *)D_86A0F898);
     func_87F0252C(D_86A0F880, D_86A0F9B0, D_86A0F9C8, 1);
     func_87F0252C(D_86A0F898, D_86A0FB58, D_86A0FB70, 1);
     obj = func_87F025B8(D_86A0F9B0, 0);
@@ -330,7 +330,7 @@ void func_86A004B4(void) {
     func_87F024F4(&D_86A1AAD0, D_86A1AAE8, 0xC6);
     func_87F024F4(&D_86A2DD40, D_86A2DD58, 0xC6);
     func_87F024F4(&D_86A40FA0, D_86A40FB8, 3);
-    func_80037E9C(0, (void *)D_86A0F8C8);
+    GeoNode_CreateContainer(0, (void *)D_86A0F8C8);
     func_87F0252C(D_86A0F8C8, &D_86A10B38, D_86A10B50, 4);
     func_87F03BB0(D_86A41460, 0x63);
     ResourceManager_LoadTextureFile(0x17D);
@@ -415,7 +415,7 @@ void func_86A004B4(void) {
         *(f32 *)(model + 0x30) = scale;
         *(f32 *)((u8 *)&MDL[i] + 0x28) = 50.0f;
         Model_InitDisplayObject(model, 0, -1, ((s32 *)D_86A42D50)[i]);
-        func_8003F210(model, 0);
+        ModelAnim_SetAnimation(model, 0);
         ModelAnim_SetFrame(model, guRandom() % 24);
         ModelAnim_SetSpeed(model, 0x18000);
     }
@@ -428,7 +428,7 @@ void func_86A004B4(void) {
         *(f32 *)(model + 0x30) = scale;
         *(f32 *)(model + 0x28) = 50.0f;
         Model_InitDisplayObject(model, 0, -1, D_86A42D60[i % 4]);
-        func_8003F210(model, 0xB);
+        ModelAnim_SetAnimation(model, 0xB);
         ModelAnim_SetFrame(model, 0);
         ModelAnim_SetSpeed(model, 0x18000);
     }
@@ -450,7 +450,7 @@ void func_86A004B4(void) {
     ResourceManager_LoadTextureFile(0x133);
     D_86A104EC = func_87F08DF8(ResourceManager_GetTexture(0x133, 0), 0.0f, 0.0f, 0x0F000000);
     func_87F024F4(&D_86A104F0, D_86A10508, 4);
-    func_80037E9C(0, (void *)D_86A0F8B0);
+    GeoNode_CreateContainer(0, (void *)D_86A0F8B0);
     func_87F0252C(D_86A0F8B0, &D_86A0FEA0, D_86A0FEB8, 4);
     func_87F029B8(&D_86A46578, (*(u8 **)(D_86A46548 + 0xC))[US_JP(0x2182, 0x201A)]);
     for (i = 0; i < 4; i++) {
@@ -501,23 +501,23 @@ void func_86A004B4(void) {
     }
 }
 
-extern void func_800088DC(void);
-extern void func_8000766C(Gfx **, s32, s32, s32, s32);
+extern void BgStage_DrawFrame(void);
+extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern s32 func_87F00930(void);
-extern void func_8003C6B8(u8 *);
+extern void Geo_RenderRootNode(u8 *);
 extern void func_87F07FE8(u8 *);
 extern void func_87F022F0(void);
 extern void func_87F0A5BC(u8 *);
 extern void func_87F01D44(void);
 extern void func_87F0C88C(u8 *);
 void func_86A012D4(void) {
-    func_800088DC();
+    BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 1);
-    func_8000766C(&D_800D0510, 0, 0, 0x140, 0xF0);
+    GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 0x140, 0xF0);
     if (func_87F00930() == 0) {
         GeoRender_AdvanceFrameCounter();
     }
-    func_8003C6B8(*(u8 **)(D_86A46548 + 8));
+    Geo_RenderRootNode(*(u8 **)(D_86A46548 + 8));
     func_86A095A0();
     switch (*(u32 *)D_86A46548) {
     case 0:
@@ -577,16 +577,16 @@ void StageCountdown_UpdateAndCheckExit(void) {
         Audio_RequestTempoRamp(8);
     }
     if (D_86A443F0.unk_0000 == D_86A0F8E4 * 3) {
-        func_800279C4(0xCF00);
+        Audio_PlayDefaultSound(0xCF00);
     }
     if (D_86A443F0.unk_0000 == D_86A0F8E4 * 2) {
-        func_800279C4(0xCF00);
+        Audio_PlayDefaultSound(0xCF00);
     }
     if (D_86A0F8E4 == D_86A443F0.unk_0000) {
-        func_800279C4(0xCF00);
+        Audio_PlayDefaultSound(0xCF00);
     }
     if (D_86A443F0.unk_0000 == 0) {
-        func_800279C4(0xCF06);
+        Audio_PlayDefaultSound(0xCF06);
     }
     if (D_86A443F0.unk_0000 > 0) {
         D_86A443F0.unk_0000--;
@@ -637,7 +637,7 @@ void func_86A0167C(void) {
             ModelRenderer_ClearDisplayObject(&D_86A43310[i]);
         }
         for (i = 0; i < 4; i++) {
-            func_8003F210(&D_86A43E50[i], 0xB);
+            ModelAnim_SetAnimation(&D_86A43E50[i], 0xB);
             if (ModelAnim_GetFrame(&D_86A43E50[i]) > 0) {
                 ModelAnim_SetFrame(&D_86A43E50[i], 0);
                 ModelAnim_SetSpeed(&D_86A43E50[i], 0x18000);
@@ -658,11 +658,11 @@ void func_86A0167C(void) {
         case 0:
         case 2:
             if (func_87F006AC() == 1) {
-                func_800279C4(0x2F00);
+                Audio_PlayDefaultSound(0x2F00);
             }
             if (func_87F006AC() == 2) {
                 func_87F0277C((s32 *)D_86A0F9B0);
-                func_800279C4(0x2F01);
+                Audio_PlayDefaultSound(0x2F01);
                 Audio_PlayMusic(0x34);
                 *(s32 *)D_86A46548 = 4;
             }
@@ -728,7 +728,7 @@ void func_86A0167C(void) {
                 *(f32 *)(M(i) + 0x30) = 0.06666667f;
                 *(f32 *)(M(i) + 0x28) = 50.0f;
                 Model_InitDisplayObject(M(i), 0, -1, ((s32 *)D_86A42D50)[i]);
-                func_8003F210(M(i), 0);
+                ModelAnim_SetAnimation(M(i), 0);
                 ModelAnim_SetFrame(M(i), (s16)(guRandom() % 24));
                 ModelAnim_SetSpeed(M(i), 0x18000);
             }
@@ -740,7 +740,7 @@ void func_86A0167C(void) {
                 *(f32 *)(M(i) + 0x30) = 0.06666667f;
                 *(f32 *)(M(i) + 0x28) = 50.0f;
                 Model_InitDisplayObject(M(i), 0, -1, D_86A42D60[i % 4]);
-                func_8003F210(M(i), 0xB);
+                ModelAnim_SetAnimation(M(i), 0xB);
                 ModelAnim_SetFrame(M(i), (s16)(guRandom() % 24));
                 ModelAnim_SetSpeed(M(i), 0x18000);
             }
@@ -797,7 +797,7 @@ s32 func_86A01CC4(s32 arg0, s32 arg1) {
         Audio_HandleEngineCommand(0xFFF);
     }
     Gfx_InitDisplayListBuffers(0x20000, 0);
-    stage = func_800082E0(0, 0, 2, 1, 2, 1);
+    stage = StageContext_Allocate(0, 0, 2, 1, 2, 1);
     ResourceManager_Init(303);
     func_87F06EAC(111, D_86A0F8E8, *(u8 **)(D_86A46548 + 0xC));
     func_87F09EBC(D_86A0F920, *(u8 **)(D_86A46548 + 0xC));
@@ -862,11 +862,11 @@ s32 func_86A01EF0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
                 if (player < 4) {
                     switch (D_86A443F0.unk_0024[player]) {
                         case 0:
-                            func_8003F210(&D_86A42D70[player], 0);
+                            ModelAnim_SetAnimation(&D_86A42D70[player], 0);
                             break;
                         case 1:
                             model = &D_86A42D70[player];
-                            func_8003F210(model, 1);
+                            ModelAnim_SetAnimation(model, 1);
                             if (ModelAnim_GetFrame(model) == 3 || ModelAnim_GetFrame(model) == 7) {
                                 if (D_86A443F0.unk_00E8[player] < 4) {
                                     Audio_PlaySoundForPlayer(0x8F0C, (u8)player, D_86A443F0.unk_0E48[player]);
@@ -875,7 +875,7 @@ s32 func_86A01EF0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
                             break;
                         case 2:
                             model = &D_86A42D70[player];
-                            func_8003F210(model, 2);
+                            ModelAnim_SetAnimation(model, 2);
                             if (ModelAnim_GetFrame(model) == 5 || ModelAnim_GetFrame(model) == 10) {
                                 if (D_86A443F0.unk_00E8[player] < 4) {
                                     Audio_PlaySoundForPlayer(0x8F0C, (u8)player, D_86A443F0.unk_0E48[player]);
@@ -884,7 +884,7 @@ s32 func_86A01EF0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
                             break;
                         case 3:
                             model = &D_86A42D70[player];
-                            func_8003F210(model, 3);
+                            ModelAnim_SetAnimation(model, 3);
                             if (ModelAnim_GetFrame(model) == 5 || ModelAnim_GetFrame(model) == 14) {
                                 if (D_86A443F0.unk_00E8[player] < 4) {
                                     Audio_PlaySoundForPlayer(0x8F0C, (u8)player, D_86A443F0.unk_0E48[player]);
@@ -893,7 +893,7 @@ s32 func_86A01EF0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
                             break;
                         case 4:
                             model = &D_86A42D70[player];
-                            func_8003F210(model, 4);
+                            ModelAnim_SetAnimation(model, 4);
                             if (ModelAnim_GetFrame(model) == 10 || ModelAnim_GetFrame(model) == 23) {
                                 if (D_86A443F0.unk_00E8[player] < 4) {
                                     Audio_PlaySoundForPlayer(0x8F0C, (u8)player, D_86A443F0.unk_0E48[player]);
@@ -902,7 +902,7 @@ s32 func_86A01EF0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
                             break;
                         case 5:
                             model = &D_86A42D70[player];
-                            func_8003F210(model, 5);
+                            ModelAnim_SetAnimation(model, 5);
                             if (ModelAnim_GetFrame(model) == 15 || ModelAnim_GetFrame(model) == 35) {
                                 if (D_86A443F0.unk_00E8[player] < 4) {
                                     Audio_PlaySoundForPlayer(0x8F0C, (u8)player, D_86A443F0.unk_0E48[player]);
@@ -911,35 +911,35 @@ s32 func_86A01EF0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
                             break;
                         case 6:
                             model = &D_86A42D70[player];
-                            func_8003F210(model, 6);
+                            ModelAnim_SetAnimation(model, 6);
                             if (ModelAnim_IsFinished(model)) {
                                 ModelAnim_SetFrame(model, 9);
                             }
                             break;
                         case 7:
                             model = &D_86A42D70[player];
-                            func_8003F210(model, 7);
+                            ModelAnim_SetAnimation(model, 7);
                             if (ModelAnim_IsFinished(model)) {
                                 ModelAnim_SetFrame(model, 42);
                             }
                             break;
                         case 8:
                             model = &D_86A42D70[player];
-                            func_8003F210(model, 8);
+                            ModelAnim_SetAnimation(model, 8);
                             if (ModelAnim_IsFinished(model)) {
                                 ModelAnim_SetFrame(model, 0);
                             }
                             break;
                         case 9:
                             model = &D_86A42D70[player];
-                            func_8003F210(model, 9);
+                            ModelAnim_SetAnimation(model, 9);
                             if (ModelAnim_IsFinished(model)) {
                                 ModelAnim_SetFrame(model, 0);
                             }
                             break;
                         case 10:
                             model = &D_86A42D70[player];
-                            func_8003F210(model, 10);
+                            ModelAnim_SetAnimation(model, 10);
                             if (ModelAnim_IsFinished(model)) {
                                 ModelAnim_SetFrame(model, 0);
                             }
@@ -974,7 +974,7 @@ s32 func_86A01EF0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
                                 case 5: frame = 56; break;
                             }
                             model = &D_86A42D70[player];
-                            func_8003F210(model, 11);
+                            ModelAnim_SetAnimation(model, 11);
                             if (frame < ModelAnim_GetFrame(model)) {
                                 ModelAnim_SetFrame(model, frame - 1);
                             }
@@ -1000,7 +1000,7 @@ s32 func_86A01EF0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
                                     break;
                             }
                             model = &D_86A42D70[player];
-                            func_8003F210(model, 11);
+                            ModelAnim_SetAnimation(model, 11);
                             if (frame < ModelAnim_GetFrame(model)) {
                                 ModelAnim_SetFrame(model, frame - 1);
                             }
@@ -1015,21 +1015,21 @@ s32 func_86A01EF0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
                                 case 5: frame = 56; break;
                             }
                             model = &D_86A42D70[player];
-                            func_8003F210(model, 11);
+                            ModelAnim_SetAnimation(model, 11);
                             ModelAnim_SetSpeed(model, -0x19249);
                             if (ModelAnim_GetFrame(model) < frame - 11) {
                                 ModelAnim_SetFrame(model, frame - 1);
                             }
                             break;
                         case 6:
-                            func_8003F210(&D_86A42D70[player], 13);
+                            ModelAnim_SetAnimation(&D_86A42D70[player], 13);
                             break;
                         case 7:
-                            func_8003F210(&D_86A42D70[player], 14);
+                            ModelAnim_SetAnimation(&D_86A42D70[player], 14);
                             break;
                         case 10:
                             model = &D_86A42D70[player];
-                            func_8003F210(model, 12);
+                            ModelAnim_SetAnimation(model, 12);
                             if (ModelAnim_IsFinished(model)) {
                                 ModelAnim_SetFrame(model, 0);
                             }
@@ -1208,7 +1208,6 @@ void func_86A02A9C(void) {
 
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F3BC(void *, s32);
-extern void func_800279C4(u16);
 extern s32 D_86A0FD10;
 extern s32 D_86A0FD14;
 extern s32 D_86A0FD18;
@@ -1313,11 +1312,11 @@ void func_86A03234(void) {
         case 0:
             Model_InitDisplayObject(anim, 0, -1, D_86A0FD10);
             func_8003F3BC(anim, 0);
-            func_800279C4(0x8F14);
+            Audio_PlayDefaultSound(0x8F14);
             break;
         case 1:
             Model_InitDisplayObject(anim, 0, -1, D_86A0FD14);
-            func_800279C4(0x8F15);
+            Audio_PlayDefaultSound(0x8F15);
             break;
         case 2:
             Model_InitDisplayObject(anim, 0, -1, D_86A0FD18);
@@ -1867,10 +1866,10 @@ void func_86A046A4(void) {
     ModelRenderer_ClearDisplayObject(sp1C);
     if (sp2C != 0) {
         Model_InitDisplayObject(sp1C, 0, -1, D_86A0FD00);
-        func_8003F210(sp1C, 0);
+        ModelAnim_SetAnimation(sp1C, 0);
     } else {
         Model_InitDisplayObject(sp1C, 0, -1, D_86A0FD04);
-        func_8003F210(sp1C, 0);
+        ModelAnim_SetAnimation(sp1C, 0);
     }
     *(u8 *)(sp28 + 0x26) |= 8;
 }
@@ -2784,7 +2783,7 @@ void func_86A06E14(void) {
     if (old < 10) {
         model = &D_86A438B0;
         for (i = 0; i < 4; i++) {
-            func_8003F210(model, 1);
+            ModelAnim_SetAnimation(model, 1);
             *(f32 *)(model + 0x24) = *(f32 *)(model + 0x24) + (2.5 + 0.3 * (1 - i));
             *(f32 *)(model + 0x28) = *(f32 *)(model + 0x28) - 3.3;
             *(f32 *)(model + 0x2C) = *(f32 *)(model + 0x2C) + 30.0;
@@ -2792,7 +2791,7 @@ void func_86A06E14(void) {
         }
         model = (u8 *)&D_86A43E50;
         for (i = 4; i < 8; i++) {
-            func_8003F210(model, 0xB);
+            ModelAnim_SetAnimation(model, 0xB);
             if (ModelAnim_GetFrame(model) > 0) {
                 ModelAnim_SetFrame(model, 0);
             }
@@ -2803,7 +2802,7 @@ void func_86A06E14(void) {
         }
     } else {
         model = &D_86A438B0; do {
-            func_8003F210(model, 8);
+            ModelAnim_SetAnimation(model, 8);
             ModelAnim_SetSpeed(model, 0x20000);
             model += 360;
         } while (model != (u8 *)&D_86A43E50);
@@ -2852,12 +2851,12 @@ void func_86A07124(void) {
                 D_86A443F0.unk_00C4[i] += *counter;
                 if (D_86A443F0.unk_00C4[i] >= D_86A443F0.unk_00B4[i]) {
                     D_86A443F0.unk_00C4[i] = D_86A443F0.unk_00B4[i];
-                    func_800279C4(0x8F13);
+                    Audio_PlayDefaultSound(0x8F13);
                 }
             }
         }
         if (changed) {
-            func_800279C4(0x8012);
+            Audio_PlayDefaultSound(0x8012);
         }
         if (D_86A443F0.unk_00C4[0] == D_86A443F0.unk_00B4[0] &&
             D_86A443F0.unk_00C4[1] == D_86A443F0.unk_00B4[1] &&

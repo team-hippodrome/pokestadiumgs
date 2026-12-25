@@ -158,7 +158,7 @@ void BattleSnapshot_AppendSubstituteHitMessage(u8 arg0) {
     BattleSnapshot_AppendCurrentText(0x7D);
 }
 
-extern void func_84136CA8(void);
+extern void BattleSnapshot_AdvanceWriteSlot(void);
 /* Queues Substitute break text (0x7B), header 0x27, bookmark slot 3, and snapshot advance when sBattleSubstituteHitState equals 2. */
 void BattleSnapshot_QueueSubstituteBreak(u8 arg0) {
     if (sBattleSubstituteHitState == 2) {
@@ -167,7 +167,7 @@ void BattleSnapshot_QueueSubstituteBreak(u8 arg0) {
         BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
         BattleSnapshot_BuildCurrentHeader(arg0, 0x27);
         BattleSnapshot_BookmarkWriteSlot(3);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
     }
 }
 
@@ -923,13 +923,12 @@ u16 BattleMon_RestoreHp(u8 arg0, u16 arg1) {
     return arg1;
 }
 
-extern void func_84136CA8(void);
 /* Queues confusion self-hit text (0x5C) and header 1, calculates 40-power self-hit damage, deducts HP, and records the HP change snapshot. */
 void BattleTurn_ApplyConfusionSelfDamage(void) {
     BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
     BattleSnapshot_AppendCurrentText(0x5C);
     BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 1);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
     sBattleCritFlag = 0;
     BattleDamage_PrepareConfusionSelfHit();
     BattleDamage_AccumulateBaseDamage();
@@ -978,7 +977,6 @@ void BattleMon_ClearBothInfatuation(void) {
     sBattleActiveMons[1]->subStatus1 &= (0xFFFF & ~SUBSTATUS1_IN_LOVE);
 }
 
-extern void func_84136CA8(void);
 /* Queues target-protected (0xA5) or no-effect (0xA4) text with a target miss header and advances the snapshot queue. */
 void BattleSnapshot_QueueMoveNoEffect(u8 arg0, u8 arg1, u8 arg2) {
     BattleSnapshot_SetCurrentTextMeta(arg0, -1);
@@ -988,7 +986,7 @@ void BattleSnapshot_QueueMoveNoEffect(u8 arg0, u8 arg1, u8 arg2) {
         BattleSnapshot_AppendCurrentText(0xA4);
     }
     BattleSnapshot_BuildTargetMissHeader(arg1, sBattleCurrentMoveId);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
 }
 
 /* Queues target-protected (0x56) or missed (0x55) text with a target miss header and advances the snapshot queue. */
@@ -1000,7 +998,7 @@ void BattleSnapshot_QueueMoveMissed(u8 arg0, u8 arg1, u8 arg2) {
         BattleSnapshot_AppendCurrentText(0x55);
     }
     BattleSnapshot_BuildTargetMissHeader(arg1, sBattleCurrentMoveId);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
 }
 
 /* Queues generic failure text (0xB5) with a target-side miss header and advances the snapshot queue. */
@@ -1008,7 +1006,7 @@ void BattleSnapshot_QueueTargetMoveFailed(u8 arg0) {
     BattleSnapshot_SetCurrentTextMeta(arg0, -1);
     BattleSnapshot_AppendCurrentText(0xB5U);
     BattleSnapshot_BuildTargetMissHeader((1 - arg0) & 0xFF, sBattleCurrentMoveId);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
 }
 
 /* Queues generic failure text (0xB5) with a user-side fail header and advances the snapshot queue. */
@@ -1016,10 +1014,9 @@ void BattleSnapshot_QueueUserMoveFailed(u8 arg0) {
     BattleSnapshot_SetCurrentTextMeta(arg0, -1);
     BattleSnapshot_AppendCurrentText(0xB5U);
     BattleSnapshot_BuildUserActionFailHeader(arg0);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
 }
 
-extern void func_84136CA8(void);
 /* Queues target-protected (0xB6) if defender used Protect/Detect, or generic failure text (0xB5), with a target miss header and advances the snapshot queue. */
 void BattleSnapshot_QueueMoveFailedOrProtected(u8 arg0) {
     BattleSnapshot_SetCurrentTextMeta(arg0, -1);
@@ -1029,7 +1026,7 @@ void BattleSnapshot_QueueMoveFailedOrProtected(u8 arg0) {
         BattleSnapshot_AppendCurrentText(0xB5);
     }
     BattleSnapshot_BuildTargetMissHeader((1 - arg0) & 0xFF, sBattleCurrentMoveId);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
 }
 
 extern void Announcer_SetSelectedMove(s32, s32);
@@ -1377,7 +1374,7 @@ void BattleMove_DeductActiveMovePp(void) {
         BattleSnapshot_AppendCurrentText(0x92);
     }
     BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 5);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
     BattleCommand_TerminateStream();
 }
 
@@ -1634,21 +1631,21 @@ void BattleEffect_AccumulateBideDamage(void) {
     }
 }
 
-extern void func_8412D8C8(void);
+extern void BattleCommand_FalseSwipe(void);
 /* Checks Endure (subStatus1 & 0x20) and Focus Band (item effect 0x4F), accumulates Bide damage, and deducts sBattleCurrentDamage from defender Substitute or HP. */
 void BattleDamage_ApplyDamageToTarget(void) {
     u8 chance;
 
     sBattleSurvivalTrigger = 0;
     if (sBattleActiveMons[sBattleDefenderSide]->subStatus1 & SUBSTATUS1_ENDURE) {
-        func_8412D8C8();
+        BattleCommand_FalseSwipe();
         if (sBattleLethalDamageClamped == 1) {
             sBattleSurvivalTrigger = 1;
         }
     } else if (Item_GetEffect(sBattleDefenderHeldItem) == 0x4F) {
         chance = Item_GetEffectParam(sBattleDefenderHeldItem);
         if (BattleRng_NextByte() < chance) {
-            func_8412D8C8();
+            BattleCommand_FalseSwipe();
             if (sBattleLethalDamageClamped == 1) {
                 sBattleSurvivalTrigger = 2;
             }
@@ -1709,7 +1706,6 @@ void BattleDamage_CacheEffectiveness(void) {
 }
 /* mkdraft:BattleDamage_CacheEffectiveness end */
 
-extern void func_84136CA8(void);
 /* Checks whether the defender fainted (HP <= 0), triggers Destiny Bond (subStatus5 & 0x40) to KO the attacker, cleans up Beat Up (0xFB), and halts the command stream. */
 void BattleEffect_CheckTargetFaintAndDestinyBond(void) {
     s16 *status = &D_841951EC;
@@ -1723,20 +1719,19 @@ void BattleEffect_CheckTargetFaintAndDestinyBond(void) {
                 BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
                 BattleSnapshot_AppendCurrentText(0x83);
                 BattleSnapshot_BuildDestinyBondKoHeader(sBattleAttackerSide);
-                func_84136CA8();
+                BattleSnapshot_AdvanceWriteSlot();
             }
             sBattleActivePartyMons[sBattleAttackerSide]->hp = 0;
         }
         if (sBattleCurrentMoveId == 0xFB) {
             BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0x28);
             BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
-            func_84136CA8();
+            BattleSnapshot_AdvanceWriteSlot();
         }
         BattleCommand_TerminateStream();
     }
 }
 
-extern void func_84136CA8(void);
 /* Increments the defender's Rage counter (unk_1D up to 255) and queues Rage-building text (0x43) and header 0x41 when hit while Rage (subStatus4 & 0x40) is active. */
 void BattleEffect_BuildTargetRage(void) {
     if (sBattleMoveFailed == 0) {
@@ -1747,7 +1742,7 @@ void BattleEffect_BuildTargetRage(void) {
                 BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
                 BattleSnapshot_AppendCurrentText(0x43);
                 BattleSnapshot_BuildCurrentHeader(sBattleDefenderSide, 0x41);
-                func_84136CA8();
+                BattleSnapshot_AdvanceWriteSlot();
             }
         }
     }
@@ -1841,7 +1836,6 @@ void BattleEffect_ApplySleep(void) {
     BattleCom_GetMonTrackedRecord(sBattleDefenderSide, sBattleTeams[sBattleDefenderSide]->activePartyIndex)->unk_0C[1] = 0;
 }
 
-extern void func_84136CA8(void);
 /* Heals the attacker for half of sBattleCurrentDamage (minimum 1, clamped to maxHp), appends drain text (0xAF), and queues the move-specific drain header. */
 void BattleEffect_ApplyHpDrain(void) {
     u16 amount;
@@ -1874,10 +1868,9 @@ void BattleEffect_ApplyHpDrain(void) {
             BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0x4A);
             break;
     }
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
 }
 
-extern void func_84136CA8(void);
 /* Heals the attacker for half of sBattleCurrentDamage (clamped to maxHp), appends Dream Eater drain text (0xBE), and queues drain header 0x4A. */
 void BattleEffect_ApplyDreamEaterDrain(void) {
     u16 delta = (u16)(sBattleCurrentDamage >> 1);
@@ -1889,7 +1882,7 @@ void BattleEffect_ApplyDreamEaterDrain(void) {
     BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
     BattleSnapshot_AppendCurrentText(0xBE);
     BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0x4A);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
 }
 
 /* Thaws a frozen defender if hit by a burn-effect move, or inflicts secondary burn (0x10), halving defender Attack unless blocked by type, status, Substitute, item 21, or Safeguard. */
@@ -2029,7 +2022,6 @@ void BattleEffect_ApplyBoomSelfKo(void) {
     sBattleActiveMons[sBattleAttackerSide]->subStatus5 &= (0xFFFF & ~SUBSTATUS5_DESTINY_BOND);
 }
 
-extern void func_84136CA8(void);
 /* Copies the defender's last used move (unk_26[0]) if valid and not already known by the user, loads its command stream, and restarts execution; fails with text 0x8C otherwise. */
 void BattleEffect_ApplyMirrorMove(void) {
     u8 a2;
@@ -2043,7 +2035,7 @@ void BattleEffect_ApplyMirrorMove(void) {
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(0x8C);
         BattleSnapshot_BuildUserActionFailHeader(sBattleAttackerSide);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
         BattleCommand_TerminateStream();
     } else {
         sBattleTeams[sBattleAttackerSide]->selectedCommand = 0xFF;
@@ -2125,7 +2117,6 @@ void BattleEffect_ApplyHaze(void) {
     BattleSnapshot_AppendPrevText(104);
 }
 
-extern void func_84136CA8(void);
 /* Decrements the Bide turn counter (unk_12): while > 0 queues storing-energy text (0x35) and stops; at 0 unleashes 2x effectCounter damage (capped at 0xFFFF) and seeks to opcode 0x1B. */
 void BattleEffect_UpdateOrUnleashBide(void) {
     if (sBattleActiveMons[sBattleAttackerSide]->subStatus3 & SUBSTATUS3_BIDE) {
@@ -2134,7 +2125,7 @@ void BattleEffect_UpdateOrUnleashBide(void) {
             BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
             BattleSnapshot_AppendCurrentText(0x35);
             BattleSnapshot_BuildUserActionFailHeader(sBattleAttackerSide);
-            func_84136CA8();
+            BattleSnapshot_AdvanceWriteSlot();
             BattleCommand_TerminateStream();
         } else {
             sBattleActiveMons[sBattleAttackerSide]->subStatus3 &= ~SUBSTATUS3_BIDE;
@@ -2199,7 +2190,6 @@ s32 BattleEffect_IsInvalidForceSwitchSlot(u8 arg0, u8 arg1) {
     return 0;
 }
 
-extern void func_84136CA8(void);
 /* Executes Roar/Whirlwind: picks a random valid target party slot, switches it in via Battle_ApplyForcedSwitchIn, queues dragged-out text (0x45) and headers 0x2D..0x2F, and applies Spikes. */
 void BattleEffect_ForceSwitchOut(void) {
     if (BattleEffect_CanForceSwitchOut(sBattleDefenderSide) != 0) {
@@ -2211,7 +2201,7 @@ void BattleEffect_ForceSwitchOut(void) {
                 value = BattleRng_NextByte() & 7;
             } while (BattleEffect_IsInvalidForceSwitchSlot(sBattleDefenderSide, value) != 0);
             BattleSnapshot_BuildTargetHitHeader(sBattleDefenderSide, sBattleCurrentMoveId);
-            func_84136CA8();
+            BattleSnapshot_AdvanceWriteSlot();
             Battle_ApplyForcedSwitchIn(sBattleDefenderSide, value);
             BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
             func_8004C54C(0x1C, sBattleActivePartyMons[sBattleDefenderSide]->nickname);
@@ -2222,14 +2212,13 @@ void BattleEffect_ForceSwitchOut(void) {
                 BattleSnapshot_BuildCurrentHeader(sBattleDefenderSide, 0x2E);
             else
                 BattleSnapshot_BuildCurrentHeader(sBattleDefenderSide, 0x2D);
-            func_84136CA8();
+            BattleSnapshot_AdvanceWriteSlot();
             Battle_ApplySpikesDamage(sBattleDefenderSide);
         }
     } else
         BattleSnapshot_QueueTargetMoveFailed(sBattleAttackerSide);
 }
 
-extern void func_84136CA8(void);
 /* Initializes or decrements the multi-hit counter (unk_12 / effectCounter) for 2-hit (0x2C/0x4D), Triple Kick (0x68), Beat Up (0x9A), and 2..5-hit moves, rewinding to opcode 3 between hits. */
 void BattleEffect_AdvanceMultiHitLoop(void) {
     u8 choice;
@@ -2243,7 +2232,7 @@ void BattleEffect_AdvanceMultiHitLoop(void) {
             BattleSnapshot_SetPrevAnimParams(0, 0);
             BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0x28);
             BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
-            func_84136CA8();
+            BattleSnapshot_AdvanceWriteSlot();
         }
         return;
     }
@@ -2325,7 +2314,6 @@ void BattleEffect_ApplyOneHitKo(void) {
     }
 }
 
-extern void func_84136CA8(void);
 /* Deals 1/4 of sBattleCurrentDamage (minimum 1) as recoil damage to the attacker and queues recoil text (0x38) and header 0x14 if the defender's side still has alive Pokemon. */
 void BattleEffect_ApplyRecoilDamage(void) {
     s32 amount;
@@ -2340,7 +2328,7 @@ void BattleEffect_ApplyRecoilDamage(void) {
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(0x38);
         BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0x14);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
     }
 }
 
@@ -2357,7 +2345,6 @@ void BattleEffect_ApplyMist(void) {
     }
 }
 
-extern void func_84136CA8(void);
 /* Sets the attacker's Focus Energy flag (subStatus4 */
 void BattleEffect_ApplyFocusEnergy(void) {
     BattleMonRuntime *ptr = sBattleActiveMons[sBattleAttackerSide];
@@ -2369,7 +2356,7 @@ void BattleEffect_ApplyFocusEnergy(void) {
     BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
     BattleSnapshot_AppendCurrentText(0x58);
     BattleSnapshot_BuildUserActionFailHeader(sBattleAttackerSide);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
 }
 
 /* Inflicts primary confusion (2..5 turns, subStatus3 */
@@ -2462,7 +2449,7 @@ void BattleEffect_ApplyRecoveryOrRest(void) {
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(0x76);
         BattleSnapshot_BuildUserActionFailHeader(sBattleAttackerSide);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
         return;
     }
     BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
@@ -2485,7 +2472,7 @@ void BattleEffect_ApplyRecoveryOrRest(void) {
     BattleSnapshot_AppendCurrentText(0x50);
     BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0);
     BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
 }
 
 void _bcopy(void *, void *, s32);
@@ -2536,7 +2523,6 @@ void BattleEffect_ApplyTransform(void) {
     BattleSnapshot_SetPrevSideAppearance(sBattleAttackerSide);
 }
 
-extern void func_84136CA8(void);
 /* Activates Light Screen (effect 0x23, bit 8, text 0x4B) or Reflect (effect 0x41, bit 0x10, text 0x4C) for 5 turns on the attacker's team, or fails if already active. */
 void BattleEffect_ApplyScreen(void) {
     BattleTeam *ptr;
@@ -2553,7 +2539,7 @@ void BattleEffect_ApplyScreen(void) {
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(0x4B);
         BattleSnapshot_BuildUserActionFailHeader(sBattleAttackerSide);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
     } else if (sBattleCurrentMoveEffect == 0x41) {
         ptr = sBattleTeams[sBattleAttackerSide];
         flags = ptr->sideScreens;
@@ -2566,7 +2552,7 @@ void BattleEffect_ApplyScreen(void) {
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(0x4C);
         BattleSnapshot_BuildUserActionFailHeader(sBattleAttackerSide);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
     }
 }
 
@@ -2659,7 +2645,6 @@ void BattleEffect_ApplyParalyze(void) {
     }
 }
 
-extern void func_84136CA8(void);
 /* Creates a Substitute doll (subStatus4 */
 void BattleEffect_ApplySubstitute(void) {
     BattleMon *resource;
@@ -2670,7 +2655,7 @@ void BattleEffect_ApplySubstitute(void) {
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(0x7E);
         BattleSnapshot_BuildUserActionFailHeader(sBattleAttackerSide);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
         return;
     }
     resource = sBattleActivePartyMons[sBattleAttackerSide];
@@ -2678,7 +2663,7 @@ void BattleEffect_ApplySubstitute(void) {
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(0x7F);
         BattleSnapshot_BuildUserActionFailHeader(sBattleAttackerSide);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
         return;
     }
     sBattleActiveMons[sBattleAttackerSide]->subStatus4 = flags | SUBSTATUS4_SUBSTITUTE;
@@ -2691,7 +2676,7 @@ void BattleEffect_ApplySubstitute(void) {
     BattleSnapshot_AppendCurrentText(0x7C);
     BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0);
     BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
 }
 
 /* Sets the attacker's must-recharge flag (subStatus4 */
@@ -2727,7 +2712,7 @@ void BattleEffect_ApplyMimic(void) {
         }
     }
     BattleSnapshot_BuildUserActionFailHeader(sBattleAttackerSide);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
 }
 
 extern u8 sMetronomeExcludedMoves[]; extern s32 BattleUtil_IsByteInTerminatedList(u8, u8 *);
@@ -2773,14 +2758,14 @@ void BattleEffect_ApplyLeechSeed(void) {
         BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
         BattleSnapshot_AppendCurrentText(102);
         BattleSnapshot_BuildTargetMissHeader(sBattleDefenderSide, sBattleCurrentMoveId);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
     } else {
         id = sBattleDefenderSide;
         if ((sBattleActiveMons[id]->subStatus4 & SUBSTATUS4_SUBSTITUTE) || (sBattleActiveMons[id]->subStatus4 & SUBSTATUS4_LEECH_SEED)) {
             BattleSnapshot_SetCurrentTextMeta(id, -1);
             BattleSnapshot_AppendCurrentText(87);
             BattleSnapshot_BuildTargetMissHeader(sBattleDefenderSide, sBattleCurrentMoveId);
-            func_84136CA8();
+            BattleSnapshot_AdvanceWriteSlot();
         } else if (sBattleMoveFailed != 0) {
             BattleSnapshot_QueueMoveMissed(sBattleAttackerSide, id, 1);
         } else {
@@ -2793,7 +2778,7 @@ void BattleEffect_ApplyLeechSeed(void) {
                 BattleSnapshot_TryQueueCurrentDialogue(sBattleDefenderSide, -2, 60, 5, 13);
             }
             BattleSnapshot_BuildTargetHitHeader(sBattleDefenderSide, sBattleCurrentMoveId);
-            func_84136CA8();
+            BattleSnapshot_AdvanceWriteSlot();
         }
     }
 }
@@ -2805,7 +2790,7 @@ void BattleEffect_ApplySplash(void) {
     BattleSnapshot_AppendCurrentText(0x87U);
     BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0U);
     BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
 }
 
 /* Disables the defender's last used move (if nonzero, not Struggle 165, has PP > 0, and none already disabled) for 2..8 turns, packing slot and duration into unk_13[2]. */
@@ -2839,7 +2824,6 @@ void BattleEffect_ApplyDisable(void) {
     }
 }
 
-extern void func_84136CA8(void);
 /* Executes the charge turn for Razor Wind (0xD), SolarBeam (0x4C), Skull Bash (0x82), Sky Attack (0x8F), Fly (0x13), and Dig (0x5B), setting subStatus3 charge/invulnerability bits and failing if asleep. */
 void BattleEffect_ApplyTwoTurnCharge(void) {
     if (sBattleActivePartyMons[sBattleAttackerSide]->statusCondition & STATUS_SLEEP_MASK) {
@@ -2850,7 +2834,7 @@ void BattleEffect_ApplyTwoTurnCharge(void) {
     if (sBattleActiveMons[sBattleAttackerSide]->unk_26[3] == 0) {
         sBattleActiveMons[sBattleAttackerSide]->unk_26[0] = sBattleCurrentMoveId;
         sBattleActiveMons[sBattleAttackerSide]->unk_26[1] = sBattleCurrentMoveId;
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
     }
     sBattleCurrentDamage = 0;
     BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
@@ -2890,7 +2874,7 @@ void BattleEffect_ApplyTwoTurnCharge(void) {
             sBattleActiveMons[sBattleAttackerSide]->subStatus3 |= SUBSTATUS3_UNDERGROUND;
             break;
     }
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
     if (sBattleCurrentMoveEffect == 0x91)
         BattleCommand_SeekForwardToOpcode(0xFE);
     else
@@ -3118,7 +3102,6 @@ void BattleCommand_Conversion2(void) {
     }
 }
 
-extern void func_84136CA8(void);
 /* Sets the Lock-On/Mind Reader flag (bit 0x20 in subStatus5) on the defender unless blocked by Substitute or a miss. */
 void BattleCommand_LockOn(void) {
     BattleMonRuntime *ptr = sBattleActiveMons[sBattleDefenderSide];
@@ -3132,7 +3115,7 @@ void BattleCommand_LockOn(void) {
         BattleSnapshot_AppendCurrentText(0x6A);
         BattleSnapshot_BuildTargetHitHeader(sBattleDefenderSide, sBattleCurrentMoveId);
         BattleSnapshot_SetCurrentHitResult(5);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
     }
 }
 
@@ -3144,7 +3127,7 @@ void BattleCommand_Sketch(void) {
     BattleSnapshot_AppendCurrentText(0x87U);
     BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0U);
     BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
 }
 
 /* Clears the defender's frozen status condition (0x20) when present. */
@@ -3344,7 +3327,6 @@ void BattleCommand_Thief(void) {
     }
 }
 
-extern void func_84136CA8(void);
 /* Sets the escape-prevention trap flag (bit 0x80 in subStatus5) unless the target is Flying/Underground or the trap is already active. */
 void BattleCommand_ApplyMeanLook(void) {
     if ((sBattleActiveMons[sBattleDefenderSide]->subStatus3 & SUBSTATUS3_SEMI_INVULNERABLE) != 0 || (sBattleActiveMons[sBattleAttackerSide]->subStatus5 & SUBSTATUS5_CANT_ESCAPE) != 0) {
@@ -3354,7 +3336,7 @@ void BattleCommand_ApplyMeanLook(void) {
         BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
         BattleSnapshot_AppendCurrentText(0xAE);
         BattleSnapshot_BuildTargetHitHeader(sBattleDefenderSide, sBattleCurrentMoveId);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
     }
 }
 
@@ -3488,11 +3470,10 @@ void BattleCommand_Protect(void) {
         BattleSnapshot_AppendCurrentText(0x74U);
         BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0U);
         BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
     }
 }
 
-extern void func_84136CA8(void);
 /* Lays Spikes (bit 0x01 in sideScreens) on the defender's side, failing if Spikes are already set. */
 void BattleCommand_Spikes(void) {
     BattleTeam *ptr = sBattleTeams[sBattleDefenderSide];
@@ -3505,10 +3486,9 @@ void BattleCommand_Spikes(void) {
     BattleSnapshot_AppendCurrentText(0x70);
     BattleSnapshot_SetCurrentHitResult(5);
     BattleSnapshot_BuildTargetHitHeader(sBattleDefenderSide, sBattleCurrentMoveId);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
 }
 
-extern void func_84136CA8(void);
 /* Identifies the defender (bit 0x08 in subStatus1) so Ghost immunities and evasion boosts are bypassed, unless Flying/Underground or already identified. */
 void BattleCommand_Foresight(void) {
     BattleMonRuntime *ptr;
@@ -3522,12 +3502,12 @@ void BattleCommand_Foresight(void) {
         ptr->subStatus1 |= SUBSTATUS1_IDENTIFIED;
         BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0);
         BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(0x84);
         BattleSnapshot_SetCurrentHitResult(5);
         BattleSnapshot_BuildTargetHitHeader(sBattleDefenderSide, sBattleCurrentMoveId);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
     }
 }
 
@@ -3582,7 +3562,7 @@ void BattleCommand_Endure(void) {
         BattleSnapshot_AppendCurrentText(0x61U);
         BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
         BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0U);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
     }
 }
 
@@ -3763,7 +3743,6 @@ void BattleCommand_FrustrationPower(void) {
     sBattleCurrentMovePower = ((-(s32)sBattleActivePartyMons[sBattleAttackerSide]->friendship * 10) + 0x9F6) / 25;
 }
 
-extern void func_84136CA8(void);
 /* Activates Safeguard on the user's side for 5 turns (sets bit 0x04 in sideScreens, safeguardTurns = 5), failing if already active. */
 void BattleCommand_Safeguard(void) {
     if ((sBattleTeams[sBattleAttackerSide]->sideScreens & SIDE_SCREEN_SAFEGUARD) != 0) {
@@ -3776,10 +3755,9 @@ void BattleCommand_Safeguard(void) {
     BattleSnapshot_AppendCurrentText(0xA3);
     BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
     BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
 }
 
-extern void func_84136CA8(void);
 /* Blocks incoming status moves if the defender's side has Safeguard active (sideScreens & 4), queuing text 0x73 and aborting the stream. */
 void BattleCommand_CheckSafeguard(void) {
     if (sBattleTeams[sBattleDefenderSide]->sideScreens & SIDE_SCREEN_SAFEGUARD) {
@@ -3787,7 +3765,7 @@ void BattleCommand_CheckSafeguard(void) {
         BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
         BattleSnapshot_AppendCurrentText(0x73);
         BattleSnapshot_BuildTargetMissHeader(sBattleDefenderSide, sBattleCurrentMoveId);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
         BattleCommand_TerminateStream();
     }
 }
@@ -3818,14 +3796,13 @@ void BattleCommand_MagnitudePower(void) {
     BattleSnapshot_SetCurrentAnimParams(count, count);
 }
 
-extern void func_84136CA8(void);
 /* Switches out the user via Battle_ApplySwitchInState while preserving passable state, clearing Disable, Encore, Transform, Attract, trapping, and awake Nightmare. */
 void BattleCommand_BatonPass(void) {
     BattleMonRuntime *record;
     if (BattleParty_HasSwitchableMon(sBattleAttackerSide) != 0) {
         BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
         BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
         Battle_ApplySwitchInState(sBattleAttackerSide);
         if ((sBattleActivePartyMons[sBattleAttackerSide]->statusCondition & STATUS_SLEEP_MASK) == 0) {
             record = sBattleActiveMons[sBattleAttackerSide];
@@ -3920,17 +3897,17 @@ void BattleEffect_HealByWeather(void) {
 
 /* Executes Morning Sun by delegating to BattleEffect_HealByWeather. */
 void BattleCommand_MorningSun(void) {
-    func_8412F49C();
+    BattleEffect_HealByWeather();
 }
 
 /* Executes Synthesis by delegating to BattleEffect_HealByWeather. */
 void BattleCommand_Synthesis(void) {
-    func_8412F49C();
+    BattleEffect_HealByWeather();
 }
 
 /* Executes Moonlight by delegating to BattleEffect_HealByWeather. */
 void BattleCommand_Moonlight(void) {
-    func_8412F49C();
+    BattleEffect_HealByWeather();
 }
 
 extern u8 sBattleAttackerSide;  extern s8 sBattleCurrentMoveType; extern s8 sBattleCurrentMovePower; extern s32 BattleDamage_CalcHiddenPowerType(u16); extern s32 BattleDamage_CalcHiddenPowerPower(u16); extern void BattleDamage_PrepareAttackDefense(void);
@@ -4057,11 +4034,10 @@ void BattleCommand_EmitStatUpMessage(void) {
             BattleSnapshot_AppendCurrentText(0x8FU);
         }
         BattleSnapshot_BuildStatChangeHeader(sBattleAttackerSide);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
     }
 }
 
-extern void func_84136CA8(void);
 /* Queues the stat-fell or greatly-fell message (0x8D/0x8E) and move-specific stat-down animation snapshot for primary stat-lowering moves. */
 void BattleCommand_EmitStatDownMessage(void) {
     if (sBattleStatChangeResult == 0) {
@@ -4078,7 +4054,7 @@ void BattleCommand_EmitStatDownMessage(void) {
                 BattleSnapshot_SetCurrentHitResult(5);
             case 0x1C:
             case 0x94:
-                func_84136CA8();
+                BattleSnapshot_AdvanceWriteSlot();
                 BattleSnapshot_SetCurrentTextMeta(sBattleDefenderSide, -1);
                 if (sBattleStatChangeParam & 0xF0) {
                     BattleSnapshot_AppendCurrentText(0x8E);
@@ -4111,7 +4087,7 @@ void BattleCommand_EmitStatDownMessage(void) {
                 BattleSnapshot_SetCurrentHitResult(5);
                 break;
         }
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
     }
 }
 
@@ -4131,7 +4107,6 @@ void BattleCommand_ReportStatUpFailure(void) {
     }
 }
 
-extern void func_84136CA8(void);
 /* Reports failure for stat-lowering moves based on sBattleStatChangeResult: generic fail (1), min-stage text 0x64 (2), or Mist-blocked text 0x30 (3). */
 void BattleCommand_ReportStatDownFailure(void) {
     switch (sBattleStatChangeResult) {
@@ -4143,13 +4118,13 @@ void BattleCommand_ReportStatDownFailure(void) {
         BattleText_BindStatName(sBattleStatChangeParam & 0xF & 0xFF);
         BattleSnapshot_AppendCurrentText(0x64);
         BattleSnapshot_BuildTargetMissHeader(sBattleDefenderSide, sBattleCurrentMoveId);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
         return;
     case 3:
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(0x30);
         BattleSnapshot_BuildTargetMissHeader(sBattleDefenderSide, sBattleCurrentMoveId);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
         return;
     case 0:
     default:
@@ -4193,7 +4168,6 @@ void BattleCommand_ApplyGuaranteedFlinch(void) {
     }
 }
 
-extern void func_84136CA8(void);
 /* Sacrifices half max HP to maximize Attack stage to +6 (13) for Belly Drum, failing if Attack is maxed or HP <= maxHp / 2. */
 void BattleCommand_BellyDrum(void) {
     if (BattleStats_CanModifyStage(sBattleAttackerSide, 0, 0) == 0 || (sBattleActivePartyMons[sBattleAttackerSide]->maxHp >> 1) >= sBattleActivePartyMons[sBattleAttackerSide]->hp) {
@@ -4208,7 +4182,7 @@ void BattleCommand_BellyDrum(void) {
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(0x39);
         BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0x41);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
     }
 }
 
@@ -4362,7 +4336,7 @@ void BattleCommand_Teleport(void) {
     BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
     BattleSnapshot_AppendCurrentText(0xB5U);
     BattleSnapshot_BuildUserActionFailHeader(sBattleAttackerSide);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
 }
 
 /* Iterates through healthy, status-free party members for Beat Up, loading each attacker's Attack/level against unmodified Defense and queuing attack text. */
@@ -4420,7 +4394,6 @@ void BattleCommand_CheckFixedDmgImmunity(void) {
     }
 }
 
-extern void func_84136CA8(void);
 /* Attempts to raise Attack, Defense, Speed, SpAtk, and SpDef by 1 stage each for AncientPower and queues the all-stats-rose snapshot if any succeeded. */
 void BattleCommand_AllStatsUp(void) {
     s32 done = 0;
@@ -4435,7 +4408,7 @@ void BattleCommand_AllStatsUp(void) {
         BattleText_BindStatName(7);
         BattleSnapshot_AppendCurrentText(0x8F);
         BattleSnapshot_BuildCurrentHeader(sBattleAttackerSide, 0x4E);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
     }
 }
 
@@ -4449,7 +4422,7 @@ void BattleCommand_EmitBideImpact(void) {
         BattleSnapshot_SetCurrentTextMeta(sBattleAttackerSide, -1);
         BattleSnapshot_AppendCurrentText(0x66U);
         BattleSnapshot_BuildTargetMissHeader((s32) sBattleDefenderSide, sBattleCurrentMoveId);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
         return;
     }
     BattleCommand_EmitStandardImpact();
@@ -4471,7 +4444,7 @@ void BattleCommand_ZeroDamageOnMiss(void) {
 void BattleCommand_ApplyTriAttackStatus(void) {
     u8 val;
 
-    func_8413005C();
+    BattleCommand_RollEffectChance();
     do {
         val = BattleUtil_SwapByteNibbles(BattleRng_NextByte()) & 3;
     } while (val == 0);
@@ -4513,7 +4486,7 @@ void BattleCommand_EmitMoveUseAnim(void) {
     }
     BattleSnapshot_SetCurrentMoveId(sBattleCurrentMoveId);
     BattleSnapshot_BookmarkWriteSlot(0U);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
 }
 
 s32 func_800630C0(u8);                              /* extern */
@@ -4556,7 +4529,7 @@ void BattleCommand_EmitStandardImpact(void) {
     }
     BattleSnapshot_BuildTargetHitHeader(sBattleDefenderSide, sBattleCurrentMoveId);
     BattleSnapshot_BookmarkWriteSlot(2U);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
     BattleSnapshot_QueueSubstituteBreak(sBattleDefenderSide);
 }
 
@@ -4572,7 +4545,7 @@ void BattleCommand_EmitTripleKickAnim(void) {
         temp_v0 = sBattleActiveMons[sBattleAttackerSide];
         temp_v1 = (temp_v0->effectCounter);
         BattleSnapshot_SetCurrentAnimParams((temp_v1 - (temp_v0->unk_12)) & 0xFF, (temp_v1 - 1) & 0xFF);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
     }
 }
 
@@ -4608,11 +4581,10 @@ void BattleCommand_EmitMultiHitImpact(void) {
     BattleSnapshot_UpdateCurrentHitResult();
     BattleSnapshot_SetCurrentSideChange(sBattleDefenderSide, -1, (s16) ((s16) sBattleLastAppliedDamage * -1), 2U);
     BattleSnapshot_BuildTargetHitHeader(sBattleDefenderSide, sBattleCurrentMoveId);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
     BattleSnapshot_QueueSubstituteBreak(sBattleDefenderSide);
 }
 
-extern void func_84136CA8(void);
 /* Emits hit-impact snapshots for trapping moves with move-specific trap text for Bind, Wrap, Fire Spin, Clamp, and Whirlpool. */
 void BattleCommand_EmitTrappingImpact(void) {
     BattleSnapshot_AppendCritOrOhkoMessage(sBattleDefenderSide);
@@ -4643,7 +4615,7 @@ void BattleCommand_EmitTrappingImpact(void) {
     BattleSnapshot_UpdateCurrentHitResult();
     BattleSnapshot_SetCurrentSideChange(sBattleDefenderSide, -1, (s16)(-*(s16 *)&sBattleLastAppliedDamage), 2);
     BattleSnapshot_BuildTargetHitHeader(sBattleDefenderSide, sBattleCurrentMoveId);
-    func_84136CA8();
+    BattleSnapshot_AdvanceWriteSlot();
     BattleSnapshot_QueueSubstituteBreak(sBattleDefenderSide);
 }
 
@@ -4683,7 +4655,6 @@ void BattleCommand_EmitSelfStatUpAnim(void) {
     }
 }
 
-extern void func_84136CA8(void);
 /* Emits a dedicated stat-down animation snapshot (header 0x42) and text (0x8D/0x8E) on the defender when a secondary stat drop succeeds. */
 void BattleCommand_EmitSecondaryStatDown(void) {
     if (sBattleStatChangeResult == 0) {
@@ -4700,7 +4671,7 @@ void BattleCommand_EmitSecondaryStatDown(void) {
                 BattleSnapshot_AppendCurrentText(0x8D);
             }
         }
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
     }
 }
 
@@ -4735,7 +4706,6 @@ void Battle_RunSideCommandSequence(u8 arg0) {
     }
 }
 
-extern void func_84136CA8(void);
 
 /* Checks both active Pokemon at turn start for Berserk Gene (item 152), consuming it to confuse the holder and raise Attack by 2 stages. */
 void Battle_ProcessBerserkGene(void) {
@@ -4760,7 +4730,7 @@ void Battle_ProcessBerserkGene(void) {
             func_8004C54C(28, sBattleActivePartyMons[i]->nickname);
             BattleSnapshot_AppendCurrentText(94);
             BattleSnapshot_BuildCurrentHeader(t, 65);
-            func_84136CA8();
+            BattleSnapshot_AdvanceWriteSlot();
         }
     }
 }
@@ -4877,7 +4847,6 @@ s32 Battle_ApplyResidualStatusDamage(u8 side) {
     return 1;
 }
 
-extern void func_84136CA8(void);
 /* Deals 1/8 max HP Spikes damage on switch-in to a non-Flying Pokemon when Spikes (sideScreens & 1) are set on its side. */
 void Battle_ApplySpikesDamage(u8 arg0) {
     u16 v0;
@@ -4892,7 +4861,7 @@ void Battle_ApplySpikesDamage(u8 arg0) {
             v0 = BattleMon_CalcClampedHpFractionLoss(arg0, 3);
             result = -BattleMon_DeductHp(arg0, v0);
             BattleSnapshot_SetCurrentSideChange(arg0, -1, result, 1);
-            func_84136CA8();
+            BattleSnapshot_AdvanceWriteSlot();
         }
     }
 }
@@ -5032,7 +5001,6 @@ void Battle_ResolveFutureSight(void) {
     }
 }
 
-extern void func_84136CA8(void);
 /* Decrements weatherTurns, queues continuing or ending weather visuals, and deals 1/8 max HP Sandstorm damage to non-Rock/Ground/Steel/Underground Pokemon. */
 void Battle_StepWeatherEffects(void) {
     s32 i;
@@ -5054,7 +5022,7 @@ void Battle_StepWeatherEffects(void) {
                     BattleSnapshot_BuildCurrentHeader(0, 0x30);
                     break;
             }
-            func_84136CA8();
+            BattleSnapshot_AdvanceWriteSlot();
             if (sBattleContext->weather == 3) {
                 for (i = 0; i < 2; ++i) {
                     if (!(sBattleActiveMons[i]->subStatus3 & SUBSTATUS3_UNDERGROUND) && BattleMon_HasType((u8)i, 5) == 0 && BattleMon_HasType((u8)i, 4) == 0 &&
@@ -5064,7 +5032,7 @@ void Battle_StepWeatherEffects(void) {
                         func_8004C54C(0x1A, sBattleActivePartyMons[i]->nickname);
                         BattleSnapshot_AppendCurrentText(0xB3);
                         BattleSnapshot_BuildCurrentHeader((u8)i, 0x48);
-                        func_84136CA8();
+                        BattleSnapshot_AdvanceWriteSlot();
                     }
                 }
             }
@@ -5084,7 +5052,7 @@ void Battle_StepWeatherEffects(void) {
                     BattleSnapshot_BuildCurrentHeader(0, 0x33);
                     break;
             }
-            func_84136CA8();
+            BattleSnapshot_AdvanceWriteSlot();
             sBattleContext->weather = 0;
         }
     }
@@ -5122,7 +5090,6 @@ void Battle_ApplyTrappingDamage(void) {
 }
 
 extern void func_8004C594(s32, s32);
-extern void func_84136CA8(void);
 /* Decrements Perish Song counters (unk_13[4]) for affected Pokemon, queuing count messages and knocking out any Pokemon whose counter hits 0. */
 void Battle_StepPerishSongCounters(void) {
     s32 i;
@@ -5146,13 +5113,12 @@ void Battle_StepPerishSongCounters(void) {
                 BattleSnapshot_AppendCurrentText(0x28);
                 BattleSnapshot_BuildCurrentHeader(id, 0x49);
             }
-            func_84136CA8();
+            BattleSnapshot_AdvanceWriteSlot();
         }
     }
 }
 
 /* mkdraft:Battle_ProcessLeftoversHealing begin */
-extern void func_84136CA8(void);
 
 /* Heals active Pokemon holding Leftovers (HELD_LEFTOVERS = 3) by 1/16 max HP at end of turn if below max HP. */
 void Battle_ProcessLeftoversHealing(void) {
@@ -5178,7 +5144,7 @@ void Battle_ProcessLeftoversHealing(void) {
         func_8004C54C(0x2A, Item_GetName(sBattleActivePartyMons[i]->heldItem));
         BattleSnapshot_AppendCurrentText(0x40);
         BattleSnapshot_BuildCurrentHeader(player, 0x4A);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
     }
 }
 /* mkdraft:Battle_ProcessLeftoversHealing end */
@@ -5211,7 +5177,6 @@ void Battle_ProcessPpRestoringHeldItems(void) {
     }
 }
 
-extern void func_84136CA8(void);
 /* Rolls the Gen 2 end-of-turn thaw chance (25/256) for frozen Pokemon not frozen on the current turn (unk_26[2] == 0). */
 void Battle_RollFreezeThaw(void) {
     s32 count;
@@ -5225,7 +5190,7 @@ void Battle_RollFreezeThaw(void) {
                     BattleSnapshot_SetCurrentSideStatus(count, -1, 0);
                     BattleSnapshot_AppendCurrentText(0x77);
                     BattleSnapshot_BuildCurrentHeader(count, 0x2C);
-                    func_84136CA8();
+                    BattleSnapshot_AdvanceWriteSlot();
                     sBattleActivePartyMons[count]->statusCondition = 0;
                 }
             }
@@ -5234,7 +5199,6 @@ void Battle_RollFreezeThaw(void) {
     }
 }
 
-extern void func_84136CA8(void);
 /* Decrements each side's Safeguard timer (safeguardTurns) and clears Safeguard with fade message 0x59 when it expires. */
 void Battle_StepSafeguardTimers(void) {
     s32 i;
@@ -5248,7 +5212,7 @@ void Battle_StepSafeguardTimers(void) {
                 func_8004C54C(0x1A, sBattleActivePartyMons[i]->nickname);
                 BattleSnapshot_AppendCurrentText(0x59);
                 BattleSnapshot_BuildUserActionFailHeader(i);
-                func_84136CA8();
+                BattleSnapshot_AdvanceWriteSlot();
             }
         }
     }
@@ -5337,13 +5301,12 @@ void Battle_StepEncoreTimers(void) {
                 func_8004C54C(0x1C, sBattleActivePartyMons[i]->nickname);
                 BattleSnapshot_AppendCurrentText(0x31);
                 BattleSnapshot_BuildUserActionFailHeader(i);
-                func_84136CA8();
+                BattleSnapshot_AdvanceWriteSlot();
             }
         }
     }
 }
 
-extern void func_84136CA8(void);
 /* Intercepts a manual switch-out when the opponent chose Pursuit (effect 0x80), running the opponent's attack first and handling a Pursuit KO. */
 s32 Battle_TriggerPursuitOnSwitch(u8 arg0) {
     u8 other = 1 - arg0;
@@ -5362,7 +5325,7 @@ s32 Battle_TriggerPursuitOnSwitch(u8 arg0) {
             BattleSnapshot_SetCurrentTextMeta(arg0, -1);
             BattleSnapshot_AppendCurrentText(0x6F);
             BattleSnapshot_BuildCurrentHeader(arg0, 0x1C);
-            func_84136CA8();
+            BattleSnapshot_AdvanceWriteSlot();
             return 1;
         }
     }
@@ -5827,9 +5790,9 @@ void BattleThread_MainLoop(void *arg0) {
         BattleSnapshot_FlushAndWait();
         v = (u8)Battle_GetTurnChoicePromptMode((u8)0);
         BattleThread_RequestTurnChoices((u8)v, (u8)Battle_GetTurnChoicePromptMode((u8)1), (u8)0);
-        func_84126CD0();
+        BattleMove_ResolveSelectedMoves();
         BattleSnapshot_BuildCurrentHeader((u8)0, (u8)0x5A);
-        func_84136CA8();
+        BattleSnapshot_AdvanceWriteSlot();
         Battle_ExecuteTurnActions();
         Battle_ProcessEndOfTurnEffects();
         BattleSnapshot_FlushAndWait();

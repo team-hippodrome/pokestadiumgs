@@ -122,16 +122,16 @@ void func_87E00360(void) {
     }
 }
 
-extern s32 func_80040E80(void *, void *);
+extern s32 process_geo_layout(void *, void *);
 extern void func_87F0E390(u8 *, s32);
-extern void *func_80037E9C(void *, void *);
+extern void *GeoNode_CreateContainer(void *, void *);
 extern void func_87E107B4(u8 *);
 extern void func_87E13380(u8 *);
 
 void func_87E00394(void) {
     void *pool = MainPool_AllocState(main_pool_get_available(), 0);
 
-    *(s32 *)(((u8 *)D_87E1BA20) + 0x20) = func_80040E80(pool, D_87E19670);
+    *(s32 *)(((u8 *)D_87E1BA20) + 0x20) = process_geo_layout(pool, D_87E19670);
     MainPool_FinalizeAllocation(pool);
     D_87E1BA20->unk_3114 = 0;
     func_87F0E390(((u8 *)D_87E1BA20) + 0x3108, *(s32 *)D_87E1BA20);
@@ -143,10 +143,10 @@ void func_87E00394(void) {
     D_87E1BA20->unk_14 = 0;
     D_87E1BA20->unk_18 = 0;
     ModelRenderer_InitDisplayRoots();
-    func_80037E9C(NULL, &D_87E1B9C0);
-    func_80037E9C(NULL, &D_87E1B9D8);
-    func_80037E9C(NULL, &D_87E1B9F0);
-    func_80037E9C(NULL, &D_87E1BA08);
+    GeoNode_CreateContainer(NULL, &D_87E1B9C0);
+    GeoNode_CreateContainer(NULL, &D_87E1B9D8);
+    GeoNode_CreateContainer(NULL, &D_87E1B9F0);
+    GeoNode_CreateContainer(NULL, &D_87E1BA08);
     func_87E107B4(((u8 *)D_87E1BA20) + 0x24C8);
     D_87E1BA20->unk_2E04 = 1;
     func_87E13380(((u8 *)D_87E1BA20) + 0x2E08);
@@ -264,8 +264,8 @@ void func_87E0072C(void) {
     }
 }
 
-extern void func_800088DC(void);
-extern void func_8000766C(Gfx **, s32, s32, s32, s32);
+extern void BgStage_DrawFrame(void);
+extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void func_87E079FC(u8 *);
 extern void func_87E0A918(u8 *);
 extern void func_87E183A0(u8 *);
@@ -273,9 +273,9 @@ extern void func_87F0DFB4(u8 *);
 extern void StageLoader_UpdateSegments(void);
 
 void func_87E00A84(void) {
-    func_800088DC();
+    BgStage_DrawFrame();
     func_87E0072C();
-    func_8000766C(&D_800D0510, 0, 0, 320, 240);
+    GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 320, 240);
     if (D_87E1BA20->unk_2E04 == 0) {
         func_87E11AB8();
     }
@@ -640,7 +640,7 @@ s32 func_87E01424(s32 arg0, s32 arg1) {
         ptr += 40;
     } while (ptr != end);
     Gfx_InitDisplayListBuffers(0x20000, 0);
-    display = func_800082E0(0, 0, 2, 1, 2, 1);
+    display = StageContext_Allocate(0, 0, 2, 1, 2, 1);
     D_87E1BA20 = D_87E1BA28;
     *(s32 *)D_87E1BA20 = arg1;
     func_87F0DBE0(((u8 *)D_87E1BA20) + 0x30F4, display);
