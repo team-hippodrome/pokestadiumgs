@@ -14,9 +14,9 @@ extern void Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
 extern void Save_EnsureBankLoaded(s32);
 extern void Display_ClearFramebufferLine(s32);
-extern void func_8005777C(void);
-extern void func_8005ADD8(s32);
-extern void func_8005A364(s32);
+extern void GbPak_PollConnection(void);
+extern void GbTower_StartPortSession(s32);
+extern void GbTower_ValidatePortCartridge(s32);
 extern void Save_CommitTypedRecord(s32, s32);
 extern void Save_FlushBank(s32);
 
@@ -73,14 +73,14 @@ void Game_State04_GbTower(void) {
         main_pool_push_state(0x656D626B);
 
         for (s0 = 0; s0 != 16; s0++) {
-            func_8005777C();
+            GbPak_PollConnection();
         }
 
         for (s0 = 0; s0 < 4; s0++) {
             if (GbSave_GetActivePort() == s0) {
-                func_8005ADD8(GbSave_GetActivePort());
+                GbTower_StartPortSession(GbSave_GetActivePort());
             } else {
-                func_8005A364(s0);
+                GbTower_ValidatePortCartridge(s0);
             }
         }
 

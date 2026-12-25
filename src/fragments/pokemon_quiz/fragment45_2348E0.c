@@ -59,7 +59,7 @@ extern unk_D_8AB1740C *D_eu_8AB175B0;
 #endif
 extern s32 UiScript_Load(s32);
 extern void UiScript_LoadResources(s32, s32);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern void *func_8AC06D8C();
 extern void UiNode_SetCallback(void *, void *, void *);
 extern void func_8AC05E40(void *, s32, s32);
@@ -79,7 +79,7 @@ void *func_8AB0F87C(void) {
     UiScript_LoadResources(temp_v0, 0);
     temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
     D_8AB17250 = UiScript_Build(temp_v0_2, temp_v0);
-    D_8AB17438 = (u8 *)func_80040E80(temp_v0_2, &D_8AB112E0);
+    D_8AB17438 = (u8 *)process_geo_layout(temp_v0_2, &D_8AB112E0);
     MainPool_FinalizeAllocation(temp_v0_2);
     func_8AC06E98(D_8AB17250);
     D_8AB17250->unk_02 |= 1;
@@ -333,7 +333,7 @@ extern void func_87F005F0(f32, f32);
 extern void func_87F006BC(void);
 extern u32 func_87F006AC(void);
 extern void Audio_FadeOutMusic(s32);
-extern void func_8003C6B8(u8 *);
+extern void Geo_RenderRootNode(u8 *);
 s32 func_8AB10248(s32 arg0) {
     s32 result = 64;
 
@@ -363,7 +363,7 @@ s32 func_8AB10248(s32 arg0) {
         }
         break;
     case 2:
-        func_8003C6B8(D_8AB17438);
+        Geo_RenderRootNode(D_8AB17438);
         break;
     }
     return result;

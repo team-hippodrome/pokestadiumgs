@@ -224,7 +224,7 @@ void func_86100790(void) {
 /* mkdraft:func_86100790 end */
 
 extern s32 func_87F0C930(s32);
-extern s32 func_87F0A098(void *, void *, s32, u32, u32, u32, u32);
+extern s32 Fragment64_StartPlayerPanel(void *, void *, s32, u32, u32, u32, u32);
 void func_861007D8(void) {
     s32 v0 = *(s32 *)&D_8610AD20;
     if (*(u8 *)((u8 *)(u32)*(s32 *)((u8 *)(u32)v0) + US_JP(0x2180, 0x2018)) == 4) {
@@ -233,7 +233,7 @@ void func_861007D8(void) {
     }
     *(s32 *)((u8 *)(u32)v0 + 0x97DC) = 1;
     v0 = *(s32 *)&D_8610AD20;
-    func_87F0A098((void *)((u8 *)(u32)v0 + 0x9704), (void *)*(s32 *)((u8 *)(u32)v0), 0,
+    Fragment64_StartPlayerPanel((void *)((u8 *)(u32)v0 + 0x9704), (void *)*(s32 *)((u8 *)(u32)v0), 0,
                   *(u32 *)((u8 *)(u32)v0 + 0x708) & 0x100000,
                   *(u32 *)((u8 *)(u32)v0 + 0x894) & 0x100000,
                   *(u32 *)((u8 *)(u32)v0 + 0xA20) & 0x100000,
@@ -322,10 +322,10 @@ void func_861008E8(void) {
     }
 }
 
-extern void *func_87F0A3E8(void *);
+extern void *Fragment64_UpdateBounceAndConfirm(void *);
 void func_86100A58(void) {
     func_86109394();
-    if (func_87F0A3E8((void *)((u8 *)(u32)D_8610AD20 + 0x9704)) != NULL) {
+    if (Fragment64_UpdateBounceAndConfirm((void *)((u8 *)(u32)D_8610AD20 + 0x9704)) != NULL) {
         if (*(u8 *)((u8 *)(u32)*(s32 *)((u8 *)(u32)D_8610AD20) + US_JP(0x2180, 0x2018)) == 1) {
             func_861094BC(2);
         } else {
@@ -1978,7 +1978,6 @@ void func_86105C30(f32 arg0) {
 }
 
 /* mkdraft:func_86105CD8 begin */
-extern void func_800279C4(s32);
 
 void func_86105CD8(void) {
     s32 *state;
@@ -2005,12 +2004,12 @@ void func_86105CD8(void) {
                            (GOLBAT_CTX_U32->f9774 * 0.5f)) * 2;
             if (Display_GetRefreshRate() == period || period == Display_GetRefreshRate() * 2 ||
                 period == Display_GetRefreshRate() * 3) {
-                func_800279C4(0xCF00);
+                Audio_PlayDefaultSound(0xCF00);
             }
             // FAKE: the dead D_8610AD20 * 0 operand steers IDO's colouring of the
             // address web; `period == 0` scores 135 instead of 0.
             if (period == (u32)D_8610AD20 * 0) {
-                func_800279C4(0xCF06);
+                Audio_PlayDefaultSound(0xCF06);
             }
         }
     }
@@ -2650,9 +2649,9 @@ extern void func_87F0C694(void *, s32);
 extern s32 func_87F08E3C(void *, s32);
 extern Func80041FA0State func_87F0AD50(s32, s32, s32);
 extern void *ModelLibrary_BuildFirstTintedModel(s32, s32, Func80041FA0State);
-extern void func_80037E9C(s32, void *);
-extern void func_80041E2C(void);
-extern s32 func_80041C98(s32);
+extern void GeoNode_CreateContainer(s32, void *);
+extern void PokeIcon_InitResourceArchives(void);
+extern s32 PokeIcon_AllocLoadContext(s32);
 extern Func80041FA0State D_8610A1E4;
 extern void func_87F024CC(void);
 extern void func_87F0252C(void *, void *, void *, s32);
@@ -2697,13 +2696,13 @@ void func_86107A20(void) {
         MainPool_FinalizeAllocation(pool);
     }
     ModelRenderer_InitDisplayRoots();
-    func_80037E9C(0, &D_8610ACF0);
-    func_80037E9C(0, &D_8610AD08);
+    GeoNode_CreateContainer(0, &D_8610ACF0);
+    GeoNode_CreateContainer(0, &D_8610AD08);
     func_861075DC();
     func_86107360();
-    func_80041E2C();
+    PokeIcon_InitResourceArchives();
     for (i = 0; i * 4 < 4; i++) {
-        *(s32 *)((u8 *)D_8610AD20 + i * 4 + 0x6E4) = func_80041C98(1);
+        *(s32 *)((u8 *)D_8610AD20 + i * 4 + 0x6E4) = PokeIcon_AllocLoadContext(1);
     }
     func_80041FA0(GOLBAT_CTX->unk_6E4, 0x7C, D_8610A1E4);
     SceneLoader_WaitModelLoad(GOLBAT_CTX->unk_6E4);

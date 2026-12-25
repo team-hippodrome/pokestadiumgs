@@ -44,7 +44,7 @@ void func_8800528C(s32 mode) {
 }
 
 extern s32 Texture_LoadBlock(u8 *);
-extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 /* The legacy wrapper forwards an opaque fourth argument that retail ignores. */
 #ifdef CC_CHECK
 void func_88005390(s32 mode, s16 width, s16 height, void *unused) {
@@ -66,10 +66,10 @@ s16 height;
                  ((f32)textureHeight * 1024.0f / (f32)halfHeight));
     func_8800528C(mode);
     Texture_LoadBlock((u8 *)(u32)D_8800EF3C);
-    func_80044270(0, 0, halfWidth, halfHeight, -16, -16, stepX, stepY, 0);
-    func_80044270(halfWidth, 0, halfWidth, halfHeight, ((textureWidth - 1) << 5) + 16, -16, -stepX, stepY, 0);
-    func_80044270(0, halfHeight, halfWidth, halfHeight, -16, ((textureHeight - 1) << 5) + 16, stepX, -stepY, 0);
-    func_80044270(halfWidth, halfHeight, halfWidth, halfHeight, ((textureWidth - 1) << 5) + 16,
+    GfxRect_DrawTextured(0, 0, halfWidth, halfHeight, -16, -16, stepX, stepY, 0);
+    GfxRect_DrawTextured(halfWidth, 0, halfWidth, halfHeight, ((textureWidth - 1) << 5) + 16, -16, -stepX, stepY, 0);
+    GfxRect_DrawTextured(0, halfHeight, halfWidth, halfHeight, -16, ((textureHeight - 1) << 5) + 16, stepX, -stepY, 0);
+    GfxRect_DrawTextured(halfWidth, halfHeight, halfWidth, halfHeight, ((textureWidth - 1) << 5) + 16,
                   ((textureHeight - 1) << 5) + 16, -stepX, -stepY, 0);
     if ((width & 1) || (height & 1)) {
         gSPDisplayList(D_800D0510++, D_80094DE0);

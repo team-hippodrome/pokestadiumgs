@@ -29,7 +29,7 @@ extern struct Fragment53Model D_8650E120[];
 
 
 extern void *Gfx_AllocDisplayList(s32 arg0);
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 extern Ctrl5E0 D_8650C5E0;
 
 
@@ -52,11 +52,10 @@ void func_86500020(s32 arg0, void *arg1)
     }
     gSPVertex(D_800D0510++, vtx, 14, 0);
     gSPDisplayList(D_800D0510++, D_8650C348);
-    func_8003CD84();
+    GeoRender_ApplyMaterialState();
   }
 }
 
-extern void func_8003CD84(void);
 extern void *Gfx_AllocDisplayList(s32 arg0);
 
 
@@ -124,7 +123,7 @@ void func_86500354(s32 arg0, S1_GraphNode *arg1)
     }
     { Gfx *_g = D_800D0510++; _g->words.w0 = 0x0100E01C; _g->words.w1 = (u32) vtx; }
     { Gfx *_g = D_800D0510++; _g->words.w0 = 0xDE000000; _g->words.w1 = (u32) D_8650C288; }
-    func_8003CD84();
+    GeoRender_ApplyMaterialState();
   }
 }
 
@@ -171,7 +170,7 @@ void func_86500780(s32 arg0, S1_GraphNode *arg1) {
   }
   gSPVertex(D_800D0510++, vtx, 14, 0);
   gSPDisplayList(D_800D0510++, D_8650C348);
-  func_8003CD84();
+  GeoRender_ApplyMaterialState();
  }
 }
 
@@ -182,7 +181,6 @@ extern Vtx D_8650BFD0;
 extern Vtx D_8650BFE0;
 extern Vtx D_8650BFF0;
 extern void *Gfx_AllocDisplayList(s32 arg0);
-extern void func_8003CD84(void);
 
 
 
@@ -214,13 +212,12 @@ void func_86500D5C(s32 arg0, S1_GraphNode *arg1) {
             vtx[3].v.ob[zero_index] = (s16)(vtx[3].v.ob[zero_index] - ((ModelA *)D_8650DB80)[((s32)arg1->unk_14)].height);
         }
         gSPDisplayList(D_800D0510++, D_8650CEA8);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
 }
 /* mkdraft:func_86500D5C end */
 
 /* mkdraft:func_86500EF8 begin */
-extern void func_8003CD84(void);
 
 
 
@@ -271,7 +268,7 @@ void func_86500EF8(s32 arg0, S1_GraphNode *arg1)
         gDPSetTileSize(D_800D0510++, G_TX_RENDERTILE, 0, 0, 156, 64);
         gSP2Triangles(D_800D0510++, 4, 5, 6, 0, 4, 6, 7, 0);
         gSPDisplayList(D_800D0510++, D_8650CF98);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
 }
 /* mkdraft:func_86500EF8 end */
@@ -1080,17 +1077,16 @@ extern f32 D_86511690;
 extern u8 D_865105B0[];
 extern S1_unk_D_86002F58_004_000 D_86510010[];
 extern u32 Math_NextLcg(void);
-extern void func_8003F210(void *, s32);
 extern void func_8003F3BC(void *, s32);
 extern void func_86503178(s32);
-extern void func_865038A8(s32);
-extern void func_86503938(s32);
+extern void Fragment53_ApplyPendingPrimaryAnimation(s32);
+extern void Fragment53_UpdatePrimaryAnimationState(s32);
 
 
 // Per-frame animation/controller update for actor slot arg1 (index read from arg1 + 0x14),
 // run only for the kind-2 actor while D_8650C494 is not 1. Advances the animation timers,
 // re-seeds the idle event frame, follows the model entry the current controller maps to
-// (D_8650C5E4), and hands finished animations to func_86503938.
+// (D_8650C5E4), and hands finished animations to Fragment53_UpdatePrimaryAnimationState.
 void func_86503B98(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     s32 index;
     s32 offset;
@@ -1154,7 +1150,7 @@ void func_86503B98(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
             } else {
                 Model_InitDisplayObject(entry, 0, -1, D_8650DB74);
             }
-            func_8003F210(entry, 0);
+            ModelAnim_SetAnimation(entry, 0);
             ModelAnim_SetSpeed(entry, 0x10000);
         }
         if (((s32)*(s32 *)((u8 *)D_86510010 + offset + 0x48) >> 16) == 0xF) {
@@ -1166,9 +1162,9 @@ void func_86503B98(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
         if (*(s32 *)((u8 *)state + 4) > 0) {
             *(s32 *)((u8 *)state + 4) += 1;
         }
-        func_865038A8(index);
+        Fragment53_ApplyPendingPrimaryAnimation(index);
         if (ModelAnim_IsFinished(arg1) == 1) {
-            func_86503938(index);
+            Fragment53_UpdatePrimaryAnimationState(index);
         }
     }
 }

@@ -66,7 +66,7 @@ s32 Audio_IsCryPlaying(void) ;
 
 extern u32 D_800D1900;
 extern u8 D_154F190[];
-extern void func_80035068(u32 rom, u8 *destination, u32 remaining);
+extern void Audio_ReadRomBlocking(u32 rom, u8 *destination, u32 remaining);
 
 void Audio_LoadVoiceCueTable(void) ;
 
@@ -330,7 +330,7 @@ u8 Audio_LookupScaledRatio(u16 numerator, u16 denominator) ;
 
 void Audio_SwapSoundCandidates(u8 *arg0, u8 *arg1) ;
 
-extern u32 D_800D1AD8[24];
+extern u32 gAudioRecentSoundHistory[24];
 u16 Audio_FilterRecentSoundId(u16 arg0) ;
 
 void Audio_RemoveRecentSoundAt(u16 arg0) ;
@@ -372,7 +372,6 @@ typedef struct {
 extern AudioQueuedState gAudioQueuedState;
 void Audio_ClearCommandQueue(void);
 
-extern s32 D_800D1A90[10];
 extern u8 D_800D2660[32];
 extern u32 D_80091A24;
 extern u32 D_80091A28;
@@ -429,7 +428,7 @@ extern u32 D_80091A2C;
 void Announcer_QueueTurnEvent(unsigned short arg0)
 ;
 
-extern s32 D_800D1A90[];
+extern s32 gAudioCommandQueue[];
 void Audio_QueueCommand(s32 arg0) ;
 
 void Audio_QueueDelay(u16 a) ;
@@ -883,7 +882,7 @@ extern s32 D_80094868;
 void Audio_EnableModeFlag(void) ;
 
 extern void Audio_StartModeChange(s32, s32, s32);
-extern void func_800262F0(void);
+extern void Audio_ResetCategoryState(void);
 s32 Audio_SetModeBlocking(s32 mode, s32 arg1, s32 arg2) ;
 
 extern s32 D_80094864;
@@ -1151,7 +1150,6 @@ void Geo_NodeReference(S1_unk_D_86002F34_alt2 *arg0) ;
 /* mkdraft:Geo_NodeCamera begin */
 extern void Gfx_ApplyScissorRect(void **);
 extern void func_80077DC0(Mtx *, u16 *, f32, f32, f32, f32, f32);
-extern void func_8003A2C8(void *);
 
 void Geo_NodeCamera(S1_GraphNode *arg0) ;
 /* mkdraft:Geo_NodeCamera end */
@@ -1555,11 +1553,11 @@ s32 Pokemon_GetSmeargleVariant(s32 arg0, u16 arg1) ;
 
 s32 SceneObject_SetModelVariant(S1_unk_D_86002F58_004_000 *object, s32 kind, u16 value) ;
 
-extern s16 D_8012651A;
-extern s32 D_80126458[];
-extern s16 D_8012651E;
-extern s16 D_80126518;
-extern s32 D_80126520;
+extern s16 sGeoStackIndex;
+extern s32 sGeoStack[];
+extern s16 sGeoReturnIndex;
+extern s16 sGeoNodeIndex;
+extern s32 sGeoCmd;
 void geo_layout_cmd_branch_and_link(void)
 ;
 
@@ -1576,7 +1574,7 @@ void geo_layout_cmd_27(void)
 
 void geo_layout_cmd_return(void) ;
 
-extern s32 D_80126498[];
+extern s32 sGeoNodeList[];
 void geo_layout_cmd_open_node(void) ;
 
 void geo_layout_cmd_close_node(void) ;
@@ -1584,13 +1582,13 @@ void geo_layout_cmd_close_node(void) ;
 extern void *D_80126454;
 void register_graph_node(void *arg0) ;
 
-extern S1_MainPoolState *D_80126450;
+extern S1_MainPoolState *sGeoPool;
 extern void register_graph_node(void *);
 void geo_layout_cmd_attach_node(void) ;
 
 void geo_layout_cmd_set_callback(void) ;
 
-extern S1_GraphNode *func_80037E9C(S1_MainPoolState *, S1_GraphNode *);
+extern S1_GraphNode *GeoNode_CreateContainer(S1_MainPoolState *, S1_GraphNode *);
 void geo_layout_cmd_create_container(void) ;
 
 void geo_layout_cmd_create_reference(void) ;
@@ -1625,7 +1623,7 @@ s32 GeoNode_CreateUpdateLights(s32, s32);
 
 void geo_layout_cmd_29(void) ;
 
-extern s32 D_80126520; void geo_layout_cmd_skip(void) ;
+extern s32 sGeoCmd; void geo_layout_cmd_skip(void) ;
 
 typedef struct S1_unk_D_800ABE00_cmd10 S1_unk_D_800ABE00_cmd16;
 void geo_layout_cmd_create_ambient_light(void) ;

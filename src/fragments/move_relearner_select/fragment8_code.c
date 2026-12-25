@@ -688,7 +688,7 @@ s32 func_82F01A5C(void *arg0) {
     return 1;
 }
 
-extern void func_81804954(void *, s32, s32, void *, s32);
+extern void WidgetState_Initialize(void *, s32, s32, void *, s32);
 s32 func_82F01BAC(void *arg0, s32 arg1, void *arg2) {
     _bzero(arg0, US_JP(0xEF8, 0xEE0));
     *(s32 *)((u8 *)(u32)arg0 + US_JP(0xEF4, 0xEDC)) = (s32)arg2;
@@ -696,7 +696,7 @@ s32 func_82F01BAC(void *arg0, s32 arg1, void *arg2) {
     if (func_82F01A5C(arg0) == 0) {
         return 0;
     }
-    func_81804954(
+    WidgetState_Initialize(
         arg0,
         *(u8 *)((u8 *)(u32)*(s32 *)((u8 *)(u32)arg0 + US_JP(0xEF4, 0xEDC)) + US_JP(0x240, 0x228)),
         0xB,
@@ -708,7 +708,7 @@ s32 func_82F01BAC(void *arg0, s32 arg1, void *arg2) {
 
 extern void func_8180132C(s32);
 s32 func_81801388(s32, s32);
-extern void func_81804FD0(u8 *);
+extern void WidgetState_Update(u8 *);
 void func_81600AF0(s32 arg0, s32 arg1, s32 arg2);
 extern u8 D_446E30;
 extern u8 D_1000000[];
@@ -722,7 +722,7 @@ s32 func_81801388(s32, s32);
 void func_81600AF0(s32 arg0, s32 arg1, s32 arg2);
 s32 func_82F01C34(s32 arg0) {
     Game_ReadInputs();
-    func_81804FD0(&D_82F032C0);
+    WidgetState_Update(&D_82F032C0);
     if (func_82F00460(&D_82F032C0) != 0) {
         func_81600AF0((*(s32 *)((u8 *)(&D_82F032C0) + (4))), (s32) &D_82F02B28, 1);
         func_81600AF0((*(s32 *)((u8 *)(&D_82F032C0) + (4))), (s32) &D_82F02F48, 1);
@@ -747,12 +747,12 @@ s32 func_82F01C34(s32 arg0) {
 }
 
 extern void func_818017A8();
-extern void func_81805308(s32 *);
+extern void WidgetDefinitions_Draw(s32 *);
 
 void func_82F01D38(s32 arg0) {
     BgStage_DrawFrame();
     func_818017A8();
-    func_81805308(&D_82F032C0);
+    WidgetDefinitions_Draw(&D_82F032C0);
     BgStage_AdvanceFrame();
 }
 

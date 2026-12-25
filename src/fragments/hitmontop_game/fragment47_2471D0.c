@@ -382,7 +382,7 @@ void func_860021C4(u8 *arg0, s32 arg1, f32 arg2, void *arg3, void *arg4) {
 //@src/229E0.c
 struct S1_MainPoolState;
 struct S1_unk_D_86002F58_004_000;
-extern struct S1_unk_D_86002F58_004_000 *func_80038894(struct S1_MainPoolState *, void *, s16, Vec3f *, Vec3s *, Vec3f *);
+extern struct S1_unk_D_86002F58_004_000 *GeoNode_CreateModelPart(struct S1_MainPoolState *, void *, s16, Vec3f *, Vec3s *, Vec3f *);
 extern Vec3f D_8600D1E8;
 extern Vec3s D_8600D1F4;
 extern Vec3f D_8600D1FC;
@@ -394,7 +394,7 @@ void func_86002234(u8 *arg0, s32 arg1, f32 arg2, void *arg3, void *arg4) {
     position = D_8600D1E8;
     rotation = D_8600D1F4;
     scale = D_8600D1FC;
-    func_80038894(NULL, arg0 + 0x120, -1, &position, &rotation, &scale);
+    GeoNode_CreateModelPart(NULL, arg0 + 0x120, -1, &position, &rotation, &scale);
     func_86002070(arg0, arg1, arg2, arg3, arg4);
 }
 

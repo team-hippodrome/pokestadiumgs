@@ -366,7 +366,7 @@ void func_88100C80(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5) {
 
 extern s32 Texture_LoadBlock(u8 *);
 extern s32 Texture_LoadMultiBlock(u8 *, s32, s32);
-extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_8810106C(u8 *arg0, u8 *arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7,
                    u8 arg8, u8 arg9, u8 arg10) {
     Texture_LoadBlock(arg0);
@@ -374,7 +374,7 @@ void func_8810106C(u8 *arg0, u8 *arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 
     gDPPipeSync(D_800D0510++);
     gDPSetPrimColor(D_800D0510++, 0, 0, arg4, arg5, arg6, arg7);
     gDPSetEnvColor(D_800D0510++, arg8, arg9, arg10, 255);
-    func_80044270(arg2, arg3, *(s16 *)arg0, *(s16 *)(arg0 + 2), -16, -16, 1024, 1024, G_CYC_2CYCLE);
+    GfxRect_DrawTextured(arg2, arg3, *(s16 *)arg0, *(s16 *)(arg0 + 2), -16, -16, 1024, 1024, G_CYC_2CYCLE);
 }
 
 /* mkdraft:func_88101184 begin */
@@ -489,7 +489,7 @@ extern s16 D_88104DC0[], D_88104DD0[], D_88104DE0[];
 
 
 
-extern void func_800088DC(void), BgStage_AdvanceFrame(void), func_88004180(void);
+extern void BgStage_DrawFrame(void), BgStage_AdvanceFrame(void), func_88004180(void);
 
 extern void func_80006F70(Gfx **, s16,s16,s16,s32);
 
@@ -521,7 +521,7 @@ void func_8810179C(s32 arg0) {
     s32 y;
     s32 width;
     s32 height;
-    func_800088DC();
+    BgStage_DrawFrame();
     if (!D_880068B8) {
         x=120;
         y=182;
@@ -858,7 +858,7 @@ s32 func_881024F8(s32 arg0) {
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK Util_Free(u8 *);                            /* extern */
-s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+s32 StageContext_Allocate(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK StageContext_Activate(s32);                         /* extern */
 M2C_UNK StageContext_Deactivate();                            /* extern */
 s32 Font_Init(M2C_UNK, M2C_UNK);                /* extern */
@@ -875,7 +875,7 @@ s32 func_88102E78(s32 arg0, M2C_UNK arg1) {
 
     main_pool_push_state(0x4C41424F);
     Gfx_InitDisplayListBuffers(0x14000, 0);
-    sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
+    sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     ResourceManager_Init(7);
     D_8800687C = Font_Init(0xC, 0);
     func_881024F8(arg0);

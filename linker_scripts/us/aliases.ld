@@ -2763,3 +2763,17 @@ sLeafTrailPoolPhase = D_841A4DB4;
 sSixSlotTrailEndFrame = D_841A4DC0;
 sSixSlotTrailFrameCount = D_841A4DC2;
 sSixSlotTrailEndingFlag = D_841A4DC4;
+/* Geo layout command state (src/40600.c), GB Tower scheduler clients, GB save buffers and Transfer Pak error scene. */
+sGeoPool = D_80126450;
+sGeoStack = D_80126458;
+sGeoNodeList = D_80126498;
+sGeoNodeIndex = D_80126518;
+sGeoStackIndex = D_8012651A;
+sGeoReturnIndex = D_8012651E;
+sGeoCmd = D_80126520;
+gGbEmuClient = D_801281B0;
+gGbAudioClient = D_801281B4;
+gGbSaveDldBuffers = D_80128730;
+sControllerNodes = D_82A019C8;
+sEyeAnimations = D_82A01898;
+sRepeatController = D_801270AC;

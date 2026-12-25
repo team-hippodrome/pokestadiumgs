@@ -801,9 +801,9 @@ void func_8140438C(void *arg0, void *arg1) {
 
 extern void func_81400A50(s32, s32, s32, s32, f32, s32, s32, void *);
 extern void func_81400884(s32, s32, s32, s32, f32, s32, s32, void *);
-extern void func_81400C24(s32, s32, s32, s32, f32, s32);
-extern void func_81400DE8(s32, s32, s32, s32, s32, f32, s32);
-extern void func_81400FA4(s32, s32, s32, s32, s32, f32, s32);
+extern void Fragment12_DrawMessagePanel(s32, s32, s32, s32, f32, s32);
+extern void Fragment12_DrawValueMessagePanel(s32, s32, s32, s32, s32, f32, s32);
+extern void Fragment12_DrawCompactValueMessagePanel(s32, s32, s32, s32, s32, f32, s32);
 void func_81404470(void *arg0, void *arg1) {
     s16 rect[4];
 
@@ -819,13 +819,13 @@ void func_81404470(void *arg0, void *arg1) {
                           *(s8 *)((u8 *)arg0 + 0x10), (u8 *)arg0 + 8);
             break;
         case 2:
-            func_81400C24(rect[0], rect[1], rect[2], rect[3], 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0);
+            Fragment12_DrawMessagePanel(rect[0], rect[1], rect[2], rect[3], 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0);
             break;
         case 3:
-            func_81400DE8(rect[0], rect[1], rect[2], rect[3], *(s32 *)arg0, 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0);
+            Fragment12_DrawValueMessagePanel(rect[0], rect[1], rect[2], rect[3], *(s32 *)arg0, 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0);
             break;
         case 4:
-            func_81400FA4(rect[0], rect[1], rect[2], rect[3], *(s32 *)arg0, 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0);
+            Fragment12_DrawCompactValueMessagePanel(rect[0], rect[1], rect[2], rect[3], *(s32 *)arg0, 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0);
             break;
         }
     }
@@ -1404,7 +1404,7 @@ void func_814054CC(u8 *arg0, void *arg1)
 }
 
 /* mkdraft:func_81405514 begin */
-extern s32 func_81404E68(void *arg0);
+extern s32 Fragment12_HandleSelectionInput(void *arg0);
 extern void func_8140487C(void *arg0, void *arg1, s32 arg2);
 
 
@@ -1431,7 +1431,7 @@ void func_81405514(void *arg0, void *arg1) {
             result = func_81404CA4(arg0);
             break;
         case 2:
-            result = func_81404E68(arg0);
+            result = Fragment12_HandleSelectionInput(arg0);
             break;
         case 3:
             result = func_814050EC(arg0);
@@ -1670,7 +1670,7 @@ void Fragment12_DrawImageAndLabelPanels(void *state, void *manager) {
     }
 }
 
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 // Draw selection panels and their content in the current animation/layer order.
 void Fragment12_DrawSelectionPanels(u8 *state, void *manager) {
     s16 first[4];
@@ -1705,7 +1705,7 @@ void Fragment12_DrawSelectionPanels(u8 *state, void *manager) {
         }
         if (func_81600DA8(manager, state) != 0) {
             Fragment12_GetInterpolatedPanelRect(state, fourth, 0);
-            func_80006F70(&D_800D0510, 0, 0, 640, 480);
+            Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
             func_81604944((s32) fourth[0], (s32) fourth[1], (s32) fourth[2], (s32) fourth[3], (s32 *)func_81602D70((s32) (*(u8 *)(state + 7))), (s32 *)D_814078B8);
 
             if ((*(s8 *)(state + 16)) >= 0) {

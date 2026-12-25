@@ -127,7 +127,7 @@ void func_87F01F34(s32 arg0) {
 /* mkdraft:func_87F01F34 end */
 
 /* mkdraft:func_87F02104 begin */
-extern void func_800279C4(u16);
+extern void Audio_PlayDefaultSound(u16);
 
 s32 func_87F02104(void) {
     s32 result;
@@ -167,7 +167,7 @@ s32 func_87F02104(void) {
             ((ControllerState *)p)->flags = *(u16 *)(((u8 *)D_87F11980) + 0x20 + i * 2);
             p += sizeof(ControllerState);
         }
-        func_800279C4(0xCF02);
+        Audio_PlayDefaultSound(0xCF02);
     } else {
         *(s32 *)(((u8 *)D_87F11980) + 0xC) = *(s32 *)(((u8 *)D_87F11980) + 0xC)
             + ((buttons & 0x400) > 0) - ((buttons & 0x800) > 0);
@@ -178,7 +178,7 @@ s32 func_87F02104(void) {
             *(s32 *)(((u8 *)D_87F11980) + 0xC) = 1;
         }
         if (buttons & 0xC00) {
-            func_800279C4(0xCF01);
+            Audio_PlayDefaultSound(0xCF01);
         }
     }
 

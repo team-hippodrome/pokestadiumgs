@@ -378,7 +378,6 @@ void func_87F019F0(void) {
 }
 
 /* mkdraft:func_87F01A40 begin */
-extern void func_800279C4(s32);
 extern void Audio_PauseSfxAndMuteMusic(void);
 
 // FAKE: two no-op spellings that shift uopt's colour walk, both semantically
@@ -445,7 +444,7 @@ s32 func_87F01A40(void) {
         break;
     }
     if (buttons & 0xC00) {
-        func_800279C4(0xCF01);
+        Audio_PlayDefaultSound(0xCF01);
     }
     if (D_87F0F610[0x3C] < 0xA0) {
         D_87F0F610[0x3C] += 0x14;

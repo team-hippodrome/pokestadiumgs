@@ -74,7 +74,7 @@ extern u8 fragment82_ROM_START[];
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern s32 func_8006A328(u16);
 extern void BattleSetup_ResetTeamEntry(void);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern void *BattleSetup_CreateCupSelectArgs(s32);
 extern void Fragment_Load(s32, void *, void *);
 extern u32 Fragment_LoadAndCall(s32, void *, void *, u32, void *);
@@ -137,7 +137,7 @@ s32 Stadium_RunCupSelect(s32 arg0, u32 *arg1) {
             func_8006A328(4);
             BattleSetup_ResetTeamEntry();
             Audio_SetModeBlocking(7, 0, 0);
-            func_800355E4(0x33);
+            Audio_RequestIfChanged(0x33);
             temp_s3 = BattleSetup_CreateCupSelectArgs(sp50);
             Fragment_Load((((u32)D_81700000 & 0x0FF00000) >> 20) - 0x10, fragment18_ROM_START, fragment18_ROM_END);
             Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 0x10, fragment11_ROM_START, fragment11_ROM_END);
@@ -253,7 +253,7 @@ void Game_State08_Stadium(void) {
             Audio_SelectStageAudioConfig(BattleSetup_GetStage());
             state = 8;
             Audio_SetModeBlocking(8, func_8006A51C(BattleSetup_GetRules()), BattleSetup_GetBattleIndex() + 1);
-            func_800355E4(0x5A);
+            Audio_RequestIfChanged(0x5A);
             Fragment_Load((((u32)D_81100000 & 0x0FF00000) >> 20) - 0x10, fragment27_ROM_START, fragment28_ROM_START);
             Fragment_LoadAndCall((((u32)D_84100000 & 0x0FF00000) >> 20) - 0x10, fragment79_ROM_START, fragment80_ROM_START, BattleSetup_GetStage(), BattleSetup_BuildBattleArgs());
             break;

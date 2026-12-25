@@ -1108,7 +1108,7 @@ void Fragment21_UpdateContextAndRecords(void) {
     }
 }
 
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 
 
 void func_8250771C(void)
@@ -1167,7 +1167,7 @@ void func_8250771C(void)
         if (node->id == 1)
         {
           draw = 1;
-          func_80006F70(&D_800D0510, D_82509018, D_8250901A, D_8250901C, D_8250901E);
+          Gfx_SetScissorRect(&D_800D0510, D_82509018, D_8250901A, D_8250901C, D_8250901E);
         }
       }
       if (node->variant == 1)
@@ -1185,7 +1185,7 @@ void func_8250771C(void)
 
   if (draw != 0)
   {
-    func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
+    Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
   }
 }
 

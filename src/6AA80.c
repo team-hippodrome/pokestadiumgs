@@ -10,7 +10,7 @@
 
 extern void main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern void Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
 extern u8 D_88000000;
@@ -24,7 +24,7 @@ extern u8 fragment41_ROM_START;
  * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 void MysteryGift_Run(void) {
     main_pool_push_state(0x70727374);
-    func_800355E4(0x44);
+    Audio_RequestIfChanged(0x44);
     Fragment_Load(((u32) ((s32) &D_88000000 & 0x0FF00000) >> 20) - 0x10, &fragment29_ROM_START, &fragment30_ROM_START);
     Fragment_LoadAndCall(((u32) ((s32) &D_88B00000 & 0x0FF00000) >> 20) - 0x10, &fragment40_ROM_START, &fragment41_ROM_START, 0, 0);
     main_pool_pop_state(0x70727374);

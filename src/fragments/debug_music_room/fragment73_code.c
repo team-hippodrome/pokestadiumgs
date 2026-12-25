@@ -10,14 +10,14 @@
 #include "audio_cue_dispatch.h"
 
 
-extern s32 func_80041C98(s32);
-extern void func_80041E2C(void);
+extern s32 PokeIcon_AllocLoadContext(s32);
+extern void PokeIcon_InitResourceArchives(void);
 extern void _bzero(void *, s32);
 extern s16 func_8002263C(void);
 extern u8 *ModelPreview_Create(s32, s32, s32);
 extern void ModelPreview_SetClearColor(u8 *, s32);
 extern void ModelPreview_SetSpecies(u8 *, s32);
-extern void func_800371B4(u8 *, u8 *, f32, s32, s32);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s32, s32);
 extern f32 D_8F500990[];
 void func_8F500020(void) {
     // Preview state at 0x8F5009A0 (cleared from +8). IDO shares one lui across
@@ -36,9 +36,9 @@ void func_8F500020(void) {
         s32 unk_1C;
     } D_8F5009A0;
     u8 *p;
-    s32 sp20 = func_80041C98(1);
+    s32 sp20 = PokeIcon_AllocLoadContext(1);
 
-    func_80041E2C();
+    PokeIcon_InitResourceArchives();
     _bzero(&D_8F5009A0.unk_08, 0x18);
     D_8F5009A0.unk_08 = 0;
     D_8F5009A0.unk_0A = 0;
@@ -54,7 +54,7 @@ void func_8F500020(void) {
     *(f32 *)(D_8F5009A0.unk_18 + 0x10) *= D_8F500990[0];
     if (*(u8 **)(*(u8 **)(D_8F5009A0.unk_18 + 0x18) + 0xC)) {} // FAKE: moves the camera pointer from v0 to v1.
     p = *(u8 **)(*(u8 **)(D_8F5009A0.unk_18 + 0x18) + 0xC);
-    func_800371B4(p + 0xB4, p + 0xA8, 1250.0f, 0x71C, 0);
+    Camera_ComputeEyeFromAngles(p + 0xB4, p + 0xA8, 1250.0f, 0x71C, 0);
 }
 
 extern void Font_SetEnvColor(s32, s32, s32, s32);

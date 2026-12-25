@@ -69,7 +69,7 @@ void func_86408D4C(void)
 /* mkdraft:func_86408D4C end */
 
 /* mkdraft:func_86408F84 begin */
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 extern u8 D_864095D0[];
 
 
@@ -101,7 +101,7 @@ void func_86408F84(s32 arg0, s32 arg1) {
                   _SHIFTL(env[0], 24, 8))));
             gSPSegment(D_800D0510++, 15, Texture_GetData(ResourceManager_GetTexture(384, 0)));
             gSPDisplayList(D_800D0510++, *(void **)(state + 8));
-            func_8003CD84();
+            GeoRender_ApplyMaterialState();
         }
     }
 }
@@ -145,7 +145,7 @@ void func_86409260(void) {
     func_87F0277C();
 }
 
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern s32 func_87F08E3C(void *, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
 void func_86409280(unk_func_86409280 *arg0, void *arg1) {
@@ -155,7 +155,7 @@ void func_86409280(unk_func_86409280 *arg0, void *arg1) {
 
     ResourceManager_LoadTextureFile(384);
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    arg0->unk_1364 = func_80040E80(pool, D_86409840);
+    arg0->unk_1364 = process_geo_layout(pool, D_86409840);
     MainPool_FinalizeAllocation(pool);
     dl = func_87F08E3C(ResourceManager_GetTexture(384, 0), 0x0F000000);
     func_87F0252C(arg1, arg0, arg0->unk_0014, 12);

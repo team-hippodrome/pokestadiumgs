@@ -345,7 +345,7 @@ s32 AreaSelect_PlayerModeIconNodeCb(s32 arg0, void *arg1) {
 }
 /* mkdraft:AreaSelect_PlayerModeIconNodeCb end */
 
-extern s32 func_80050640(u8 *);
+extern s32 UiAnimationCursor_Step(u8 *);
 
 
 /* UI callback for 'ma_0'..'ma_2' (tiny animated Marill icons for Easy/Normal/Hard). Draws the selected icon centered and scaled by sDifficultyIconScales (0.7x, 0.8x, 1.0x). */
@@ -375,7 +375,7 @@ s32 AreaSelect_DifficultyIconNodeCb(s32 arg0, void *arg1) {
         }
         if (show != 0) {
             texture = (u16 *)ResourceManager_GetTexture(*(u16 *)((u8 *)arg1 + 0x24),
-                                           func_80050640(*(u8 **)((u8 *)arg1 + 0x34)));
+                                           UiAnimationCursor_Step(*(u8 **)((u8 *)arg1 + 0x34)));
             scale = sDifficultyIconScales[index];
             if ((texture != NULL) && (scale > 0.0f)) {
                 width = (f32)(u32)texture[0] * scale;

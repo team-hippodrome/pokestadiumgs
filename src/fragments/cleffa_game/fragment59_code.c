@@ -320,7 +320,7 @@ extern void func_87F0C650(u8 *);
 extern void func_87F0C694(u8 *, s32);
 extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern s32 UiScript_Build(s32, s32);
 extern s32 ModelLibrary_BuildFirstModel(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
@@ -328,15 +328,15 @@ extern s32 func_87F0AD98(s32, s32, s32);
 extern void ModelLibrary_Load(s32);
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 extern void *ModelLibrary_BuildFirstTintedModel(s32, s32, ColorAdjustment);
-extern s32 func_80041E2C();
-extern s32 func_80041C98(s32);
+extern s32 PokeIcon_InitResourceArchives();
+extern s32 PokeIcon_AllocLoadContext(s32);
 extern s32 PokeIcon_CreateRenderList(s32, s32, s32, s32);
 extern s32 PokeIcon_LoadPoseTable(s32);
 extern void func_87F024CC(void);
 extern void func_87F01870(s32);
 extern void func_87F01F34(s32);
 extern void func_87F00030(void);
-extern void func_80037E9C(s32, void *);
+extern void GeoNode_CreateContainer(s32, void *);
 extern void func_87F0252C(void *, void *, void *, s32);
 extern void *func_87F025B8(void *, void *);
 extern s32 ResourceManager_LoadTextureFile(s32);
@@ -421,7 +421,7 @@ void func_8690073C(void) {
         func_87F0C694(D_8691AD58 + 0x14, 0x14);
     }
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    *(s32 *)(D_8691AD58 + 8) = func_80040E80(pool, D_8690EBC0);
+    *(s32 *)(D_8691AD58 + 8) = process_geo_layout(pool, D_8690EBC0);
     for (i = 0; i < 4; i++) {
         (&D_8690FAB0)[i] = UiScript_Build(pool, D_8690FAD0[i]);
     }
@@ -435,9 +435,9 @@ void func_8690073C(void) {
     D_86919CF0[1] = ModelLibrary_BuildFirstModel(pool, 0x64);
     D_86919CF0[2] = ModelLibrary_BuildFirstModel(pool, 0x65);
     D_86919CF0[3] = ModelLibrary_BuildFirstModel(pool, 0x66);
-    D_86911290 = func_80040E80(pool, D_8690E124);
-    D_8691143C = func_80040E80(pool, D_8690E19C);
-    D_86919020 = func_80040E80(pool, D_8690E1D0);
+    D_86911290 = process_geo_layout(pool, D_8690E124);
+    D_8691143C = process_geo_layout(pool, D_8690E19C);
+    D_86919020 = process_geo_layout(pool, D_8690E1D0);
     MainPool_FinalizeAllocation(pool);
 
     for (i = 0; i < 4; i++) {
@@ -478,17 +478,17 @@ void func_8690073C(void) {
         }
     }
 
-    func_80041E2C();
-    D_8690F9E0 = PokeIcon_CreateRenderList(func_80041C98(1), 3, 0x28, 0x28);
+    PokeIcon_InitResourceArchives();
+    D_8690F9E0 = PokeIcon_CreateRenderList(PokeIcon_AllocLoadContext(1), 3, 0x28, 0x28);
     D_8690F9E4 = PokeIcon_LoadPoseTable(1);
     ModelRenderer_InitDisplayRoots();
     func_87F024CC();
     func_87F01870(*(s32 *)(D_8691AD58 + 0xC));
     func_87F01F34(*(s32 *)(D_8691AD58 + 0xC));
     func_87F00030();
-    func_80037E9C(0, D_8690F938);
-    func_80037E9C(0, D_8690F950);
-    func_80037E9C(0, D_8690F968);
+    GeoNode_CreateContainer(0, D_8690F938);
+    GeoNode_CreateContainer(0, D_8690F950);
+    GeoNode_CreateContainer(0, D_8690F968);
     func_87F0252C(D_8690F938, D_8690FAF0, D_8690FB08, 1);
     func_87F0252C(D_8690F950, D_8690FC98, D_8690FCB0, 1);
     func_87F0252C(D_8690F968, D_8690FE40, D_8690FE58, 1);
@@ -535,7 +535,7 @@ void func_8690073C(void) {
     ResourceManager_LoadTextureFile(0x19D);
     ResourceManager_LoadTextureFile(0x19F);
     ResourceManager_LoadTextureFile(0x1A0);
-    func_80037E9C(0, D_8690F980);
+    GeoNode_CreateContainer(0, D_8690F980);
     func_87F0252C(D_8690F980, D_86911448, D_86911460, 0x50);
 
     for (i = 0; i < 4; i++) {
@@ -575,7 +575,7 @@ void func_8690073C(void) {
     }
     ResourceManager_LoadTextureFile(0x1A0);
     D_86911440 = (Gfx *)func_87F08DF8(ResourceManager_GetTexture(0x1A0, 0x13), 0.0f, 0.0f, 0x0F000000);
-    func_80037E9C(0, D_8690F920);
+    GeoNode_CreateContainer(0, D_8690F920);
     func_87F0252C(D_8690F920, &D_86911298, D_869112B0, 1);
     func_8690DF18();
     func_81900154();
@@ -658,12 +658,12 @@ void func_8690073C(void) {
 }
 
 extern void PokeIcon_UpdateListLoads(s32, s32);
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(Gfx **, u16);
-extern void func_8000766C(Gfx **, s32, s32, s32, s32);
+extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern s32 func_87F00930(void);
 extern void GeoRender_AdvanceFrameCounter(void);
-extern void func_8003C6B8(u8 *);
+extern void Geo_RenderRootNode(u8 *);
 extern void func_87F07FE8(u8 *);
 extern void func_87F022F0(void);
 extern void func_87F0A5BC(u8 *);
@@ -673,15 +673,15 @@ extern void func_87F0C88C(u8 *);
 extern void BgStage_AdvanceFrame(void);
 void func_86901414(void) {
     PokeIcon_UpdateListLoads(D_8690F9E0, 1);
-    func_800088DC();
+    BgStage_DrawFrame();
     if (*(s32 *)D_8691AD58 == 8 || *(s32 *)D_8691AD58 == 9 || *(s32 *)D_8691AD58 == 10) {
         GfxImage_FillCurrent(&D_800D0510, 1);
     }
-    func_8000766C(&D_800D0510, 0, 0, 0x140, 0xF0);
+    GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 0x140, 0xF0);
     if (func_87F00930() == 0) {
         GeoRender_AdvanceFrameCounter();
     }
-    func_8003C6B8(*(u8 **)(D_8691AD58 + 8));
+    Geo_RenderRootNode(*(u8 **)(D_8691AD58 + 8));
     switch (*(u32 *)D_8691AD58) {
     case 0:
     case 1:
@@ -1075,7 +1075,7 @@ extern s32 main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
 extern void Audio_HandleEngineCommand(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void ResourceManager_Init(s32);
 extern void func_87F06EAC(s32, void *, void *);
 extern void func_87F09EBC(void *, void *);
@@ -1109,7 +1109,7 @@ s32 func_86902134(s32 arg0, s32 arg1) {
         Audio_HandleEngineCommand(0xFFF);
     }
     Gfx_InitDisplayListBuffers(0x20000, 0);
-    stage = func_800082E0(0, 0, 2, 1, 2, 1);
+    stage = StageContext_Allocate(0, 0, 2, 1, 2, 1);
     ResourceManager_Init(303);
     func_87F06EAC(103, &D_8690F9E8, *(void **)(D_8691AD58 + 0xC));
     func_87F09EBC(D_8690FA20, *(void **)(D_8691AD58 + 0xC));
@@ -4151,7 +4151,7 @@ void func_8690AD3C(s32 arg0)
 /* mkdraft:func_8690B2A8 begin */
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern s32 Texture_GetData(s32);
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 
 extern UnkE564 D_8690E564[];
 
@@ -4210,7 +4210,7 @@ void func_8690B2A8(s32 arg0, s32 arg1) {
               segment->words.w0 = 0xDB06003C;
               segment->words.w1 = (u32)Texture_GetData(handle); }
             gSPDisplayList(D_800D0510++, D_8690E438[index].dlist);
-            func_8003CD84();
+            GeoRender_ApplyMaterialState();
             return;
         }
         gDPPipeSync(D_800D0510++);
@@ -4219,7 +4219,7 @@ void func_8690B2A8(s32 arg0, s32 arg1) {
           segment->words.w0 = 0xDB06003C;
           segment->words.w1 = (u32)Texture_GetData(handle); }
         gSPDisplayList(D_800D0510++, D_8690E438[index].dlist);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
 }
 /* mkdraft:func_8690B2A8 end */
@@ -4256,7 +4256,7 @@ void func_8690B848(void) {
 }
 
 extern void func_87F0C930(void *);
-extern void func_87F0A098(void *, void *, s32, s32, s32, s32, s32);
+extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
 void func_8690B89C(void) {
     s32 *p;
     s32 max;
@@ -4276,7 +4276,7 @@ void func_8690B89C(void) {
     if (*(u8 *)(*(u8 **)(D_8691AD58 + 0xC) + US_JP(0x2180, 0x2018)) == 4) {
         func_87F0C930(D_8691AD58 + 0x14);
     } else {
-        func_87F0A098(D_8690FA20, *(void **)(D_8691AD58 + 0xC), 7, D_8691AB68[0], D_8691AB68[1], D_8691AB68[2], D_8691AB68[3]);
+        Fragment64_StartPlayerPanel(D_8690FA20, *(void **)(D_8691AD58 + 0xC), 7, D_8691AB68[0], D_8691AB68[1], D_8691AB68[2], D_8691AB68[3]);
     }
 }
 
@@ -4981,7 +4981,7 @@ void func_8690D000(s32 arg0, s32 arg1) {
     }
     gSPDisplayList(D_800D0510++, D_86911294);
 end:
-    func_8003CD84();
+    GeoRender_ApplyMaterialState();
 }
 
 /* mkdraft:func_8690DC88 begin */
@@ -5060,7 +5060,6 @@ void func_8690DF18(void) {
 /* mkdraft:func_8690DF90 begin */
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern s32 Texture_GetData(s32);
-extern void func_8003CD84(void);
 
 void func_8690DF90(s32 arg0, s32 arg1) {
     s32 texture;
@@ -5075,7 +5074,7 @@ void func_8690DF90(s32 arg0, s32 arg1) {
         segment->words.w0 = 0xDB06003C;
         segment->words.w1 = (u32)Texture_GetData(texture); }
         gSPDisplayList(D_800D0510++, D_86911440);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
 }
 /* mkdraft:func_8690DF90 end */

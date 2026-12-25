@@ -752,16 +752,16 @@ void func_83502BFC(void)
 /* mkdraft:func_83502BFC end */
 
 /* mkdraft:func_83502EF0 begin */
-extern void func_8000766C(Gfx **, s32, s32, s32, s32);
-extern void func_800088DC(void);
-extern void func_8003C6B8(u8 *);
+extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
+extern void BgStage_DrawFrame(void);
+extern void Geo_RenderRootNode(u8 *);
 
 void func_83502EF0(void) {
-    func_800088DC();
+    BgStage_DrawFrame();
     if (D_83503F50 == 0) {
         GfxImage_FillCurrent(&D_800D0510, 1);
     } else {
-        func_8000766C(&D_800D0510, 0, 0, 0x280, 0x1E0);
+        GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 0x280, 0x1E0);
         Gfx_DrawScreenBackground(D_83503F50);
     }
     /* Case labels are listed out of numeric order: ido emits the compare chain in
@@ -792,7 +792,7 @@ void func_83502EF0(void) {
             break;
     }
     GeoRender_AdvanceFrameCounter();
-    func_8003C6B8(D_83503F54);
+    Geo_RenderRootNode(D_83503F54);
     func_87F0DFB4(&D_83503F58);
     BgStage_AdvanceFrame();
 }

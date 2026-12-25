@@ -991,7 +991,7 @@ extern void func_880006BC(Color88217F70 *);
 extern void func_88005C7C(void);
 extern void func_88005F08(void);
 extern s32 func_880032C4(void);
-extern void func_80006F70(Gfx **, s32, s32, s32, s32);
+extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
 
 
 void func_882160F8(void) {
@@ -1051,11 +1051,11 @@ void func_882160F8(void) {
     Font_SetActive(4, 1);
     Font_DrawAlignedText(0xA9, 0x53, 1, Text_GetString(0x23, 8));
     Font_DrawAlignedText(0x1D5, 0x53, 1, Text_GetString(0x23, 9));
-    func_80006F70(&D_800D0510, 0x34, 0x7D, 0xDF, 0xA1);
+    Gfx_SetScissorRect(&D_800D0510, 0x34, 0x7D, 0xDF, 0xA1);
     StorageList_DrawRows(0, modes[0]);
-    func_80006F70(&D_800D0510, 0x16B, 0x7D, 0xDF, 0xA1);
+    Gfx_SetScissorRect(&D_800D0510, 0x16B, 0x7D, 0xDF, 0xA1);
     StorageList_DrawRows(1, modes[1]);
-    func_80006F70(&D_800D0510, 0x2C, 0x48, 0x229, 0x17F);
+    Gfx_SetScissorRect(&D_800D0510, 0x2C, 0x48, 0x229, 0x17F);
     func_880006E0(&D_88005FA0);
 
     if (*(s32 *)(D_88234730 + 4) != 0) {

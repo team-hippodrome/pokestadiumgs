@@ -688,13 +688,13 @@ u16 Pokemon_GetDVForStat(s32 stat, u16 dvs) {
     return result;
 }
 
-extern u8 func_80063838(u8, u8);
+extern u8 Pokemon_GetBaseStat(u8, u8);
 u32 Pokemon_CalculateStat(s32 stat, s32 species, u16 stat_exp, u16 level, u16 dvs) {
     u16 result;
     u16 base;
     u16 dv;
     s32 effort;
-    base = func_80063838((u8)species, (u8)stat);
+    base = Pokemon_GetBaseStat((u8)species, (u8)stat);
     dv = Pokemon_GetDVForStat(stat, dvs);
     effort = StatExpSqrt(stat_exp);
     if (stat == 0) {
@@ -715,7 +715,7 @@ u16 Pokemon_ClampCurrentStat(s32 stat, s32 species, u16 stat_exp, u16 level, u16
         s32 maximum;
     } limits;
 
-    func_80063838((u8)species, (u8)stat);
+    Pokemon_GetBaseStat((u8)species, (u8)stat);
     Pokemon_GetDVForStat(stat, dvs);
     limits.minimum = Pokemon_CalculateStat(stat, species, 0, level, dvs);
     limits.maximum = Pokemon_CalculateStat(stat, species, stat_exp, level, dvs);
@@ -879,8 +879,8 @@ void Deck_InitializeSaveBackend(S1_DeckHandle *arg0) {
     }
 }
 
-extern s32 func_8005CBA0(s32);
-extern s32 func_8005CAA4(s32);
+extern s32 GbSave_GetRecordSize(s32);
+extern s32 GbSave_GetRecordCapacity(s32);
 extern s32 GbSave_GetRecordCount(s32, s32, s32);
 /* Opens a Game Boy save deck (types 0x20-0x2F) on the handle's port: clears it in mode 1 and marks
  * it dirty unless read-only, then reads its counts; mode 2 appends after the existing entries. */
@@ -893,8 +893,8 @@ void Deck_InitializeBoxBackend(S1_DeckHandle *arg0) {
     if (s0->mode != 0) {
         s0->dirty = s0->dirty | 1;
     }
-    s0->count = func_8005CBA0(s0->deckType);
-    s0->capacity = func_8005CAA4(s0->deckType);
+    s0->count = GbSave_GetRecordSize(s0->deckType);
+    s0->capacity = GbSave_GetRecordCapacity(s0->deckType);
     s0->recordSize = GbSave_GetRecordCount(s0->deckType, s0->port, s0->slot);
     if (s0->mode == 2) {
         s0->cursor = s0->recordSize;

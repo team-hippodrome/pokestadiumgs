@@ -73,11 +73,11 @@ void BattleScene_RenderFrame(void) {
         GeoRender_AdvanceFrameCounter();
     }
     if (sMainBattleCameraFlags & 0x10) {
-        func_8003C6B8(sBattleMainSceneGraphRoot);
+        Geo_RenderRootNode(sBattleMainSceneGraphRoot);
     }
     BattleAnim_DispatchPresentation(5, &sMainBattleCamera, 4);
     if (sSubBattleCameraFlags & 0x10) {
-        func_8003C6B8(sBattleSplitSceneGraphRoot);
+        Geo_RenderRootNode(sBattleSplitSceneGraphRoot);
     }
     if (sSubBattleCameraFlags & 0x10) {
         if (sSubCamController->unk_9C != 0) {
@@ -115,11 +115,11 @@ void ModelRenderer_InitDisplayRoots(void);
 s32 BinArchive_GetFile(s32, s32);
 u32 GfxImage_Allocate(s32, s32, s32, s32, s32);
 s32 RomTable_GetArchiveAddress(s32);
-void func_80037F40(s32, u8 *, s32, s32, s32, s32);
-u32 func_80040E80(s32, void *);
-s32 func_80041C98(s32);
-s32 func_80041D84(s32);
-void func_80041E2C(void);
+void GeoNode_CreateCamera(s32, u8 *, s32, s32, s32, s32);
+u32 process_geo_layout(s32, void *);
+s32 PokeIcon_AllocLoadContext(s32);
+s32 PokeIcon_AllocSpecialModelContext(s32);
+void PokeIcon_InitResourceArchives(void);
 void func_80041FA0(s32, u16, Func80041FA0State);
 void SceneLoader_WaitModelLoad(s32);
 s32 main_pool_alloc(s32, s32);
@@ -143,34 +143,34 @@ void BattleScene_Init(void *arg0, s32 arg1, s32 arg2) {
     sSide1ThumbnailImage = GfxImage_Allocate(0, 2, 0x20, 0x20, 0);
     GfxImage_AttachDepthBuffer(sSide0ThumbnailImage, sp30);
     GfxImage_AttachDepthBuffer(sSide1ThumbnailImage, sp30);
-    func_80037F40(0, &sMainBattleCamera, 0, 0x14, 0x140, 0x64);
-    func_80037F40(0, &sSubBattleCamera, 0, 0x78, 0x140, 0x64);
-    func_80037F40(0, &sMainBattleCamera, 0, 0, 0x140, 0xF0);
-    func_80037F40(0, &sSide0ThumbnailCamera, 0x1E, -0x50, 0x20, 0x20);
-    func_80037F40(0, &sSide1ThumbnailCamera, 0x104, -0x50, 0x20, 0x20);
+    GeoNode_CreateCamera(0, &sMainBattleCamera, 0, 0x14, 0x140, 0x64);
+    GeoNode_CreateCamera(0, &sSubBattleCamera, 0, 0x78, 0x140, 0x64);
+    GeoNode_CreateCamera(0, &sMainBattleCamera, 0, 0, 0x140, 0xF0);
+    GeoNode_CreateCamera(0, &sSide0ThumbnailCamera, 0x1E, -0x50, 0x20, 0x20);
+    GeoNode_CreateCamera(0, &sSide1ThumbnailCamera, 0x104, -0x50, 0x20, 0x20);
     GeoCamera_SetPerspective(&sMainBattleCamera, 45.0f, 20.0f, 6400.0f);
     GeoCamera_SetPerspective(&sSubBattleCamera, 45.0f, 20.0f, 6400.0f);
     GeoCamera_SetPerspective(&sSide0ThumbnailCamera, 10.0f, 10.0f, 1280.0f);
     GeoCamera_SetPerspective(&sSide1ThumbnailCamera, 10.0f, 10.0f, 1280.0f);
     sSubBattleCamera.unk_00.unk_01 = sSubBattleCamera.unk_00.unk_01 & 0xFFEF;
     ModelRenderer_InitDisplayRoots();
-    func_80041E2C();
+    PokeIcon_InitResourceArchives();
     sp24 = BinArchive_GetFile(BinArchive_Open(RomTable_GetArchiveAddress(0x10), 0, 1, 1), arg1);
     temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
     sp2C = temp_v0_2;
     BattleStage_InitMainSceneGraph(arg1, temp_v0_2, sp24);
     BattleStage_InitSecondarySceneGraph(arg1, sp2C, sp24);
-    sSide0ThumbnailRoot = func_80040E80(sp2C, sSide0ThumbnailGeoLayout);
-    sSide1ThumbnailRoot = func_80040E80(sp2C, sSide1ThumbnailGeoLayout);
+    sSide0ThumbnailRoot = process_geo_layout(sp2C, sSide0ThumbnailGeoLayout);
+    sSide1ThumbnailRoot = process_geo_layout(sp2C, sSide1ThumbnailGeoLayout);
     MainPool_FinalizeAllocation(sp2C);
     BattleAnim_DispatchLifecycle(0);
     BattleAnim_DispatchCameraLifecycle(0, &sMainBattleCamera, &sSubBattleCamera);
     BattleThumbnail_DispatchLifecycle(0, &sSide0ThumbnailCamera, &sSide1ThumbnailCamera);
     BattleAnim_DispatchPresentation(0, &sMainBattleCamera, 0);
-    sSide0BattleActor->unk_5C0 = func_80041C98(5);
-    sSide1BattleActor->unk_5C0 = func_80041C98(5);
-    sMoveVfxLoadContext = func_80041C98(2);
-    sSubstituteModelContext = func_80041D84(0xFC);
+    sSide0BattleActor->unk_5C0 = PokeIcon_AllocLoadContext(5);
+    sSide1BattleActor->unk_5C0 = PokeIcon_AllocLoadContext(5);
+    sMoveVfxLoadContext = PokeIcon_AllocLoadContext(2);
+    sSubstituteModelContext = PokeIcon_AllocSpecialModelContext(0xFC);
     sSide0BattleActor->unk_5BC.word = 0;
     func_80041FA0(sSubstituteModelContext, 0xFC, sSide0BattleActor->unk_5BC);
     SceneLoader_WaitModelLoad(sSubstituteModelContext);

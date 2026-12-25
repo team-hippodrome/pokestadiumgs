@@ -536,12 +536,12 @@ void func_8F100DCC(void *arg0, void *arg1) {
 
 extern void GeoNode_SetCallback(void *, void *, void *);
 extern s32 SceneLoader_RequestModelLoad(s32, u16, Func80041FA0State, s32);
-extern s32 func_80040E80(void *, void *);
+extern s32 process_geo_layout(void *, void *);
 extern f32 SpeciesModel_GetScale(s32);
-extern s32 func_80041C98(s32);
-extern void func_80041E2C(void);
+extern s32 PokeIcon_AllocLoadContext(s32);
+extern void PokeIcon_InitResourceArchives(void);
 extern s32 SceneLoader_WaitModelLoad(s32);
-extern s32 func_8003F2C4(s32, u8 *, s32);
+extern s32 ModelAnim_SetResourceAnimation(s32, u8 *, s32);
 extern s32 func_8003F3BC(u8 *, s32);
 
 void func_8F100E78(void) {
@@ -550,7 +550,7 @@ void func_8F100E78(void) {
     s32 i;
 
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    D_8F1DECA4 = func_80040E80(pool, D_8F103900);
+    D_8F1DECA4 = process_geo_layout(pool, D_8F103900);
     MainPool_FinalizeAllocation(pool);
     D_8F1DEE58 = 0;
     D_8F1DEE18 = 0;
@@ -568,8 +568,8 @@ void func_8F100E78(void) {
     ModelRenderer_AttachDisplayObject(&D_8F1DECA8);
     func_8F100D58(D_8F1DEE24, &D_8F1DECCC);
     GeoNode_SetCallback(&D_8F1DECA8, func_8F100020, NULL);
-    D_8F1DECA0 = (Unk8F101318_AnimRec *)func_80041C98(5);
-    func_80041E2C();
+    D_8F1DECA0 = (Unk8F101318_AnimRec *)PokeIcon_AllocLoadContext(5);
+    PokeIcon_InitResourceArchives();
     D_8F1DEE34 = 0;
     SceneLoader_RequestModelLoad((s32)D_8F1DECA0, D_8F1DEE26, *(Func80041FA0State *)&D_8F1DEE44, 0);
     SceneLoader_WaitModelLoad((s32)D_8F1DECA0);
@@ -577,7 +577,7 @@ void func_8F100E78(void) {
     D_8F1DEE3C = D_8F1DEE38 = 0;
     ModelRenderer_ClearDisplayObject(&D_8F1DECA8);
     Model_InitDisplayObject(&D_8F1DECA8, 0, D_8F1DEE26, *(void **)(*(s32 *)(*(s32 *)((u8 *)D_8F1DECA0 + 0x38) + 8)));
-    func_8003F2C4((s32)D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
+    ModelAnim_SetResourceAnimation((s32)D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
     func_8003F3BC(&D_8F1DECA8, D_8F1DEE38);
     if (D_8F1DEE24 != 0) {
         D_8F1DEE4C = SpeciesModel_GetScale(D_8F1DEE24);
@@ -954,7 +954,6 @@ void func_8F101CDC(void) {
 }
 
 /* mkdraft:func_8F101DA0 begin */
-extern s32 func_8003F2C4(s32, u8 *, s32);
 extern s32 func_8003F3BC(u8 *, s32);
 
 
@@ -986,8 +985,8 @@ void func_8F101DA0(void) {
     func_8F100C64(D_8F1DEE4C, &D_8F1DEE50);
     if (D_80087200->buttonsPressed & 0x20) {
         D_8F1DEE28 = D_8F1DEE2C;
-        func_8003F2C4(D_8F1DECA0, &D_8F1DECA8, -1);
-        func_8003F2C4(D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
+        ModelAnim_SetResourceAnimation(D_8F1DECA0, &D_8F1DECA8, -1);
+        ModelAnim_SetResourceAnimation(D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
         D_8F1DEE38 = D_8F1DEE3C;
         func_8003F3BC(&D_8F1DECA8, -1);
         func_8003F3BC(&D_8F1DECA8, D_8F1DEE38);
@@ -1028,7 +1027,6 @@ void func_8F101FF4(void) {
     }
 }
 
-extern s32 ModelAnim_SetResourceAnimation(s32, u8 *, s32);
 extern void Audio_PlayVoiceCue();
 // Debug animation selector for D_8F1DECA8. D-pad left/right steps D_8F1DEE2C through the
 // animation count at byte 4 of the record returned by the callback at D_8F1DECB4 + 0x2C,
@@ -1494,7 +1492,7 @@ void func_8F102FB4(s32 arg0, s32 arg1) {
             // unchanged.
             z = D_8F1DEE38;
             D_8F1DEE3C = z + z;
-            func_8003F2C4(D_8F1DECA0, &D_8F1DECA8, z);
+            ModelAnim_SetResourceAnimation(D_8F1DECA0, &D_8F1DECA8, z);
             func_8003F3BC(&D_8F1DECA8, D_8F1DEE38);
             if (D_8F1DEE24 != 0) {
                 D_8F1DEE4C = SpeciesModel_GetScale(D_8F1DEE24);
@@ -1513,14 +1511,13 @@ void func_8F102FB4(s32 arg0, s32 arg1) {
             }
         } else {
             D_8F1DEE28 = -1;
-            func_8003F2C4(D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
+            ModelAnim_SetResourceAnimation(D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
             D_8F1DEE38 = -1;
             func_8003F3BC(&D_8F1DECA8, D_8F1DEE38);
         }
     }
 }
 
-extern s32 func_8003F2C4(s32, u8 *, s32);
 extern void func_8F102FB4(s32, s32);
 
 
@@ -1552,7 +1549,7 @@ s32 func_8F103194(void)
     D_8F1039C4 = 0;
     if (res->unk4 > 0)
     {
-      func_8003F2C4(anim, &D_8F1DECA8, D_8F1DEE28);
+      ModelAnim_SetResourceAnimation(anim, &D_8F1DECA8, D_8F1DEE28);
       D_8F1039AC = D_8F1DECA0->unk34;
       if (D_8F1DEE24 == 0) // FAKE
       {
@@ -1587,7 +1584,7 @@ s32 func_8F103194(void)
   {
     obj = D_8F1DECB4;
     res = obj->unk2C(0, 0);
-    func_8003F2C4(D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
+    ModelAnim_SetResourceAnimation(D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
     D_8F1039AC = D_8F1DECA0->unk34;
     if (D_8F1039C0 < D_8F1039AC)
     {
@@ -1787,7 +1784,7 @@ s32 func_8F1037C4(s32 arg0, s32 arg1) {
 
     main_pool_push_state(0x4D444C56); // 'MDLV'
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    sp34 = func_800082E0(0, 1, 3, 1, 2, 1);
+    sp34 = StageContext_Allocate(0, 1, 3, 1, 2, 1);
     ResourceManager_Init(11);
     ResourceManager_LoadTextureFile(51);
     ResourceManager_LoadTextureFile(50);

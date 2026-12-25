@@ -138,9 +138,9 @@ void Minigame_SetupTiebreakerQuizConfig(u8 *arg0, u8 *arg1, s32 arg2) {
     arg1[0x14] = *(s8 *)(arg0 + US_JP(0x2183, 0x201B));
 }
 
-extern u8 func_87F097B0;
+extern u8 Fragment64_IncrementMatchingCounters;
 void Minigame_UpdatePlayerCounters(void) {
-    ((void (*)(void *, s8))(void *)Util_ConvertAddrToVirtAddr(&func_87F097B0))(&D_801291E0, D_8012B363);
+    ((void (*)(void *, s8))(void *)Util_ConvertAddrToVirtAddr(&Fragment64_IncrementMatchingCounters))(&D_801291E0, D_8012B363);
 }
 
 struct unk_D_8012B3E8;

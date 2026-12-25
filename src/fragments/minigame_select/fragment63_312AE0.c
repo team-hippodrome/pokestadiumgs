@@ -246,7 +246,7 @@ void func_87E0F74C(s32 arg0, void *arg1)
           if ((*((u32 *) ((((u8 *) ((u32) D_87E1EBB8)) + ((*((s32 *) (((u8 *) arg1) + 0x20))) * 0x18C)) + 0x2E8))) & ((0, 0x10000000)))
         {
           *((u32 *) ((((u8 *) ((u32) D_87E1EBB8)) + ((*((s32 *) (((u8 *) arg1) + 0x20))) * 0x18C)) + 0x2E8)) &= 0xEFFFFFFF;
-          func_800279C4(0xCF01);
+          Audio_PlayDefaultSound(0xCF01);
  goto dummy_label_651682; dummy_label_651682: ; /* FAKE: empty statement keeps the two state-3 exits apart; diff score 65 without it */
         }
         if ((*((u16 *) (controller + 6))) == 0xB0)

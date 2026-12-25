@@ -19,18 +19,18 @@
 #include "controller.h"
 #include "fragment30_globals.h"
 
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 struct TextureRenderHeader;
 // Slot records indexed from 0 (index - 1 is compared with D_88523009); field offsets are
 // Stadium 1 TradeSlotInfo + 6, from the accesses in func_88505264.
 
 // Draw callback listed in the fragment34 table entry at 0x8850D24C; mode 5 appends the trade
 // slot's two texture segments and the caller's display list (arg1 + 0x14) to D_800D0510, calls
-// func_8003CD84 and returns 0. D_8009491C is the scene node being rendered (src/340C0.c); its
+// GeoRender_ApplyMaterialState and returns 0. D_8009491C is the scene node being rendered (src/340C0.c); its
 // word at 0x14 selects the D_885229B0 slot and its byte at 0x1D is the alpha of the black env
 // color. Segment 0xF loads entry slot + 0x190 from texture group 0x39 and segment 0xE loads the
 // slot's unk_004 from group 0x104, both through ResourceManager_GetTexture. A slot whose unk_004 is -1 gets
-// only the pipe sync and env color before func_8003CD84.
+// only the pipe sync and env color before GeoRender_ApplyMaterialState.
 s32 func_885045B0(s32 mode, S1_GraphNode *arg1) {
     s32 index;
 
@@ -44,7 +44,7 @@ s32 func_885045B0(s32 mode, S1_GraphNode *arg1) {
             gSPSegment(D_800D0510++, 0xE, Texture_GetData(ResourceManager_GetTexture(0x104, D_885229B0[index].unk_004)));
             gSPDisplayList(D_800D0510++, arg1->unk_14);
         }
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
     return 0;
 }

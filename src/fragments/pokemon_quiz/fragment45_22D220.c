@@ -30,7 +30,7 @@ const char D_8AB11A00[] = "\n";
 
 extern void _bzero(void *, s32);
 extern s32 UiScript_Load(s32);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern void func_8AB01378(void *, u16 *, s16);
 extern s32 func_8AB00548(void);
 extern void func_8AB01C04(void);
@@ -64,7 +64,7 @@ void *func_8AB080A0(void) {
     i = main_pool_get_available();
     pool = MainPool_AllocState(i, 0);
     D_8AB16A40 = UiScript_Build(pool, handle);
-    D_8AB16CC4 = func_80040E80(pool, D_8AB11284);
+    D_8AB16CC4 = process_geo_layout(pool, D_8AB11284);
     MainPool_FinalizeAllocation(pool);
     func_8AC06E98(D_8AB16A40);
     D_8AB16A40->unk_02 |= 1;
@@ -680,8 +680,8 @@ s32 func_8AB099BC(s32 arg0) {
 }
 
 /* mkdraft:func_8AB09A28 begin */
-extern void func_8AB02438(void);
-extern void func_8AB04BD4(void);
+extern void TextChoice_ShuffleAndRefresh(void);
+extern void TextPanels_UpdateVisibility(void);
 extern s32 func_8AB00548(void);
 extern void _bzero(void *, s32);
 extern void func_8004C594(s32, s32);
@@ -703,14 +703,14 @@ s32 func_8AB09A28(s32 arg0) {
     switch (arg0) {
         case 0:
             func_8AB03394();
-            func_8AB02438();
+            TextChoice_ShuffleAndRefresh();
             new_var = 1;
             D_8AB16CCC = new_var;
             D_8AB16CCE = 0;
             _bzero(&D_8AB16A60, 0x100);
             D_8AB16A58->unk_02 = (u16)(D_8AB16A58->unk_02 | 1);
             *(u16 *)((u8 *)D_8AB11D00 + 2) &= 0xFFFE;
-            func_8AB04BD4();
+            TextPanels_UpdateVisibility();
             // &D_8AB12668[4] is D_8AB12678 spelled through a different symbol: uopt CSE-merges
             // two D_8AB12678 address loads into one shared register here, which the retail
             // code does not do. The linked address is identical either way.
@@ -891,7 +891,7 @@ s32 func_8AB09FBC(void) {
     return 0x1C;
 }
 
-extern void func_8AB03ED4(void);
+extern void TextHighlight_AnimateScales(void);
 extern s32 func_8AB090B8(s32);
 s32 func_8AB09FC4(s32 arg0)
 {
@@ -907,7 +907,7 @@ s32 func_8AB09FC4(s32 arg0)
             break;
         case 1:
             D_8AB16CDA += new_var;
-            func_8AB03ED4();
+            TextHighlight_AnimateScales();
             if (D_8AB16CDA >= 0xB) {
                 func_8AB012A4();
                 if (D_8AB12698 > 0) {

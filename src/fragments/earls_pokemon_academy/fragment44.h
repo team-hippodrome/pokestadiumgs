@@ -622,7 +622,7 @@ s32 func_8AF25F40(s16 mode);
 
 
 extern s32 D_8AF2BF10;
-/* Row-job object passed by address to func_8AF0282C; the func_8AF02C28 callers pass its
+/* Row-job object passed by address to func_8AF0282C; the Fragment44_InitializeScrollList callers pass its
    address as the output buffer. */
 extern s32 D_8AF2BE48;
 extern u8 D_8AF2D5C8[];

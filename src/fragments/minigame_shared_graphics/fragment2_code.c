@@ -14,8 +14,8 @@ static Fragment2State D_81900820;
 static u8 sFragment2StatePad[0x1C];
 
 extern s32 D_81900DE0;
-extern s32 func_80040E80(void *, void *);
-extern void func_80037E9C(void *, void *);
+extern s32 process_geo_layout(void *, void *);
+extern void GeoNode_CreateContainer(void *, void *);
 extern s32 func_87F08E3C(s32, s32);
 void func_81900020(s32 arg0) {
     Fragment2State *st = &D_81900820;
@@ -27,16 +27,16 @@ void func_81900020(s32 arg0) {
     D_81900DF8 = 0;
     pool = MainPool_AllocState(main_pool_get_available(), 0);
     if (D_81900718 == 0) {
-        D_8190083C = func_80040E80(pool, D_8190071C);
+        D_8190083C = process_geo_layout(pool, D_8190071C);
     } else {
-        D_8190083C = func_80040E80(pool, D_81900750);
+        D_8190083C = process_geo_layout(pool, D_81900750);
     }
     MainPool_FinalizeAllocation(pool);
     st->scale = 0.0f;
     st->unk_014 = 0;
     ResourceManager_LoadTextureFile(0x1B1);
     D_81900838 = func_87F08E3C(ResourceManager_GetTexture(0x1B1, 0), 0x0F000000);
-    func_80037E9C(NULL, (void *)&D_81900DE0);
+    GeoNode_CreateContainer(NULL, (void *)&D_81900DE0);
     for (i = 0; i < 4; i++) {
         ModelRenderer_AttachDisplayObjectTo((s32)&st->models[i], &D_81900DE0);
         st->active[i] = 0;
@@ -136,7 +136,7 @@ void func_8190037C(s32 arg0) {
 // The env color reuses primAlpha because the table has no separate env alpha.
 
 extern Fragment2Color D_81900784[];
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 
 void func_81900500(s32 arg0, s32 arg1) {
     s32 pad; // FAKE: unused stack slot the retail frame reserves (score 16 without it)
@@ -160,7 +160,7 @@ void func_81900500(s32 arg0, s32 arg1) {
         gDPSetCombine(D_800D0510++, 0x30B3FF, 0x5FFEFE38);
         gSPSegment(D_800D0510++, 0xF, Texture_GetData((u8 *)asset));
         gSPDisplayList(D_800D0510++, D_81900838);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
 }
 /* mkdraft:func_81900500 end */

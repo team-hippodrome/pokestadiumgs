@@ -71,7 +71,7 @@ extern void func_8AC05E40(void *, u32, u8 *);
 extern void *func_8AC06D8C(void *, u32, ...);
 extern s32 UiScript_Load(s32);
 extern s32 UiScript_LoadResources(s32, s32);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern s32 TextLabel_DrawCallback(s32, u8 *);
 extern s32 func_8AC00270(s32, u8 *);
 extern s32 func_8AC03D24(s32, u8 *);
@@ -89,7 +89,7 @@ void *func_8AB05B88(void) {
     UiScript_LoadResources(temp_v0, 0);
     var_s0 = (void **)MainPool_AllocState(main_pool_get_available(), 0);
     D_8AB167A0 = UiScript_Build((s32)var_s0, temp_v0);
-    D_8AB16A14 = func_80040E80((s32)var_s0, &D_8AB1124C);
+    D_8AB16A14 = process_geo_layout((s32)var_s0, &D_8AB1124C);
     MainPool_FinalizeAllocation((s32)var_s0);
     func_8AC06E98(D_8AB167A0);
     D_8AB167A0->unk_02 |= 1;
@@ -680,7 +680,7 @@ s32 func_8AB072E4(void) {
     return 0xA;
 }
 
-extern void func_8AB03ED4(void);
+extern void TextHighlight_AnimateScales(void);
 s32 func_8AB072EC(s32 arg0)
 {
     s32 result;
@@ -697,7 +697,7 @@ s32 func_8AB072EC(s32 arg0)
             break;
         case 1:
             D_8AB16A2A += step;
-            func_8AB03ED4();
+            TextHighlight_AnimateScales();
             end = D_8AB12678;
             if (D_8AB16A2A >= 0xB) {
                 ptr = D_8AB12668;

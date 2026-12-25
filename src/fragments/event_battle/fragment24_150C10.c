@@ -396,7 +396,7 @@ void *func_82B018CC(void *arg0, s32 arg1) {
 /* mkdraft:func_82B018CC end */
 
 extern s32 func_82B011C0(s32, s32);
-extern s32 func_82B0128C(s16 *, s16 *, u8 *, s32, u8 *);
+extern s32 TeamRules_ValidateSelection(s16 *, s16 *, u8 *, s32, u8 *);
 void Panel_InitCupSelection(void *context) {
     CupPanelInitState *panel;
     s32 cup_index;
@@ -419,7 +419,7 @@ void Panel_InitCupSelection(void *context) {
         selection_context = D_82B12450;
         for (slot_index = 0; slot_index < 2; slot_index++) {
             if (((u16 *)(selection_context + 0xBDC))[slot_index] != 0 ||
-                func_82B0128C(NULL, NULL, rules, ((s16 *)(selection_context + 0xBC8))[slot_index], ((u8 **)(selection_context + 0xBCC))[slot_index]) != 0) {
+                TeamRules_ValidateSelection(NULL, NULL, rules, ((s16 *)(selection_context + 0xBC8))[slot_index], ((u8 **)(selection_context + 0xBCC))[slot_index]) != 0) {
                 panel->flags &= ~2;
             }
         }
@@ -2864,7 +2864,7 @@ extern void Gfx_LoadTextureBlock(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_82B07C88(void) { s32 var_s0; s32 var_s5; s32 temp_v0; s32 var_s1; s32 var_s4; temp_v0 = ResourceManager_GetTexture(0x152, 0); gSPDisplayList(D_800D0510++, D_80094E38); gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0); gDPSetEnvColor(D_800D0510++, 0xC8, 0xBE, 0xA0, 0xFF); var_s4 = 0; var_s5 = 0; do { Gfx_LoadTextureBlock(((*(u16 *)((u8 *)temp_v0 + 0)) << 5) * var_s4 + Texture_GetData((u8 *)temp_v0), *(u8 *)((u8 *)temp_v0 + 4), *(u8 *)((u8 *)temp_v0 + 5), *(u16 *)((u8 *)temp_v0 + 0), 0x20, 1, 0, 0, 2, 7, 0, 0, 0); var_s1 = 0; var_s0 = var_s5; loop_2: if (var_s0 < 0x1E0) func_80044270(0, var_s0, 0x280, 0x20, 0, 0, 0x400, 0x400, 0); var_s1 += 0x80; var_s0 += 0x80; if (var_s1 != 0x200) goto loop_2; var_s4 += 1; var_s5 += 0x20; } while (var_s4 != 4); }
 
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern s32 Texture_Draw(s32, s32, s32, s32, s32);
 // Advance archive image 333 opacity and draw it; zero also redraws the clipped background.
 void ImageFade_UpdateAndDraw(s32 skip_background) {
@@ -2889,7 +2889,7 @@ void ImageFade_UpdateAndDraw(s32 skip_background) {
     if (alpha > 0) {
         x = 328 - (s32)image[0] / 2;
         if (skip_background == 0) {
-            func_80006F70(&D_800D0510, x, 199, (s16)image[0], image[1]);
+            Gfx_SetScissorRect(&D_800D0510, x, 199, (s16)image[0], image[1]);
             func_82B07C88();
         }
         gSPDisplayList(D_800D0510++, D_80094E38);
@@ -2899,7 +2899,6 @@ void ImageFade_UpdateAndDraw(s32 skip_background) {
 }
 
 /* mkdraft:func_82B07F84 begin */
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 
 void func_82B07F84(s32 arg0) {
     s16 timer;
@@ -2932,7 +2931,7 @@ void func_82B07F84(s32 arg0) {
         width = Font_MeasureTextExtent(0x10, 0, (void *)str);
         x = 0x140 - width / 2;
         if (arg0 == 0) {
-            func_80006F70(&D_800D0510, x, 0xCA, width, 0x18);
+            Gfx_SetScissorRect(&D_800D0510, x, 0xCA, width, 0x18);
             func_82B07C88();
         }
         Font_ResetDrawState();
@@ -2946,7 +2945,6 @@ void func_82B07F84(s32 arg0) {
 /* mkdraft:func_82B07F84 end */
 
 /* mkdraft:func_82B080D0 begin */
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 extern void *func_82B00F14(s32);
 extern s32 func_82B00F68(s32);
 extern void func_82B05494(void *, s32);
@@ -2996,14 +2994,14 @@ s32 func_82B080D0(void) {
                 count = func_81700B2C(i);
                 if (count > 0) {
                     if (func_81700B58(i)) {
-                        func_80006F70(&D_800D0510, (s16)(pos[0] - count), (s16)(pos[1] - 10), (s16)count, 0x1C);
+                        Gfx_SetScissorRect(&D_800D0510, (s16)(pos[0] - count), (s16)(pos[1] - 10), (s16)count, 0x1C);
                     } else {
-                        func_80006F70(&D_800D0510, pos[0], (s16)(pos[1] - 10), (s16)count, 0x1C);
+                        Gfx_SetScissorRect(&D_800D0510, pos[0], (s16)(pos[1] - 10), (s16)count, 0x1C);
                     }
                     func_82B07C88();
                 }
             }
-            func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
+            Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
         }
         func_81700908();
         // s16 cursor: +0x38 elements per entry is the entry stride 0x70, and
@@ -3065,7 +3063,7 @@ s32 func_82B080D0(void) {
             }
             cursor += 0x38;
         } while (cursor != &D_82B12D10);
-        func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
         func_82B07BEC();
         ImageFade_UpdateAndDraw(fullscreen);
         func_82B07F84(fullscreen);

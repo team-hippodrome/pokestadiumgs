@@ -6,7 +6,7 @@
 
 
 #include "fragment64_shared.h"
-extern s32 func_8003F210(void *, s32);
+extern s32 ModelAnim_SetAnimation(void *, s32);
 void func_86304620(void) {
     if (*(s32 *)D_863075D8 == 2) {
         ModelAnim_SetSpeed(((u8 *)D_87F119DC) + 0x24, 0x20000);
@@ -16,7 +16,7 @@ void func_86304620(void) {
                 ModelRenderer_ClearDisplayObject(((u8 *)D_87F119DC) + 0x24);
                 Model_InitDisplayObject(((u8 *)D_87F119DC) + 0x24, 0, -1,
                               ((s32 (*)[2])(((u8 *)D_863075D8) + 0xE0))[((s32)D_87F119DC->unk_20)][D_8630745E]);
-                func_8003F210(((u8 *)D_87F119DC) + 0x24, D_8630745F);
+                ModelAnim_SetAnimation(((u8 *)D_87F119DC) + 0x24, D_8630745F);
             }
         }
     }
@@ -24,7 +24,6 @@ void func_86304620(void) {
 
 /* mkdraft:func_8630470C begin */
 extern void *func_87F025B8(u8 *, void (*)());
-extern s32 func_8003F210(void *, s32);
 extern s32 func_87F06430(void *, s32);
 
 
@@ -42,7 +41,7 @@ void func_8630470C(void) {
         ModelRenderer_ClearDisplayObject(node + 0x24);
         anim = node + 0x24;
         Model_InitDisplayObject(anim, 0, -1, ((s32 (*)[2])(((u8 *)D_863075D8) + 0xE0))[slot][*D_8630745C_ptr]);
-        func_8003F210(anim, *D_8630745D_ptr);
+        ModelAnim_SetAnimation(anim, *D_8630745D_ptr);
         ModelAnim_SetFrame(anim, (s16) (Math_NextLcg() % 41));
         ModelAnim_SetSpeed(anim, 0x17FFE);
         func_87F06430(node + 0x48, slot);

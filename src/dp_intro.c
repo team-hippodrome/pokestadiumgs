@@ -10,7 +10,7 @@
 #define ALIGN16(val) (((val) + 0xFu) & ~0xFu)
 UnkStruct800AA9E0 D_800AA9E0;
 extern u64 D_800AB4A0[0x100 / sizeof(u64)];
-extern u64 D_800CC5B0[];
+extern u64 gSegments[];
 void DisplayTask_Initialize(S1_UnkStruct80001380* arg0) {
     arg0->task.t.type = M_GFXTASK;
     arg0->task.t.flags = 0;
@@ -25,7 +25,7 @@ void DisplayTask_Initialize(S1_UnkStruct80001380* arg0) {
     arg0->task.t.yield_data_ptr = (void*)ALIGN16((S1_uintptr_t)D_800AB9A8);
     arg0->task.t.yield_data_size = 0xC00;
     arg0->task.t.output_buff = (D_800AC5B0);
-    arg0->task.t.output_buff_size = D_800CC5B0;
+    arg0->task.t.output_buff_size = gSegments;
     osCreateMesgQueue(&arg0->queue, &arg0->mesg, 1);
 }
 

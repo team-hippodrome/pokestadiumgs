@@ -8,7 +8,7 @@
 /* mkdraft:func_86303F50 begin */
 extern s32 ResourceManager_GetTexture(s32, s32, Gfx **, u8 *);
 extern s32 Texture_GetData(s32);
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 
 
 void func_86303F50(s32 arg0, s32 arg1) {
@@ -26,7 +26,7 @@ void func_86303F50(s32 arg0, s32 arg1) {
         gDPSetPrimColor(D_800D0510++, context->materialAlpha, context->materialAlpha, context->unk_0A0.r, context->unk_0A0.g, context->unk_0A0.b, context->unk_0A0.a);
         gDPSetEnvColor(D_800D0510++, context->unk_03C.r, context->unk_03C.g, context->unk_03C.b, context->materialAlpha);
         gSPDisplayList(D_800D0510++, D_863075D8->unk_8F20);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
 }
 /* mkdraft:func_86303F50 end */
@@ -34,7 +34,6 @@ void func_86303F50(s32 arg0, s32 arg1) {
 /* mkdraft:func_863040C4 begin */
 extern s32 ResourceManager_GetTexture(s32, s32, Gfx **, u8 *);
 extern s32 Texture_GetData(s32);
-extern void func_8003CD84(void);
 
 
 void func_863040C4(s32 arg0, s32 arg1) {
@@ -48,7 +47,7 @@ void func_863040C4(s32 arg0, s32 arg1) {
         gDPSetPrimColor(D_800D0510++, node->materialAlpha, node->materialAlpha, node->unk_0A0.r, node->unk_0A0.g, node->unk_0A0.b, node->unk_0A0.a);
         gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, node->materialAlpha);
         gSPDisplayList(D_800D0510++, D_863075D8->unk_8F20);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
 }
 /* mkdraft:func_863040C4 end */

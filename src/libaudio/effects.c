@@ -2,7 +2,7 @@
 #include "libaudio/effects.h"
 
 
-extern void func_8001CA3C(void *);
+extern void AudioScript_SequencePlayerDisable(void *);
 // Same code as Majora's Mask AudioScript_SequenceChannelProcessSound (six layers in Stadium 2).
 void AudioScript_SequenceChannelProcessSound(unk_func_8001B6D0 *chan, s32 updateVolume, s32 updateFrequency) {
     typedef struct { u8 frequency:1; u8 volume:1; u8 pan:1; u8 other:5; } ChannelUpdateFlags;
@@ -70,7 +70,7 @@ void AudioScript_SequencePlayerProcessSound(u8 *sequence) {
         seq->unk_12--;
         if (seq->unk_12 == 0) {
             if (seq->unk_01 == 2) {
-                func_8001CA3C(seq);
+                AudioScript_SequencePlayerDisable(seq);
                 return;
             }
         }

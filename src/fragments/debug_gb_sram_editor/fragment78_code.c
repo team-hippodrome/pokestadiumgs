@@ -29,12 +29,12 @@ void func_8F900020(s32 arg0, s32 arg1, s32 arg2) {
 }
 /* mkdraft:func_8F900020 end */
 
-extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
+extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 void func_8F9000D0(void) {
     s32 index;
     F78EditorState *state = &D_8F911650;
 
-    func_80007444(&D_800D0510, state->numeric.geometry[0], state->numeric.geometry[1], 0x20, 0x16, 1);
+    GfxImage_FillRectangle(&D_800D0510, state->numeric.geometry[0], state->numeric.geometry[1], 0x20, 0x16, 1);
     Font_ResetDrawState();
     Font_SetActive(4, 0);
     for (index = state->numeric.last; index >= 0; index--) {
@@ -65,7 +65,7 @@ void func_8F900200(u8 *arg0, s32 arg1) {
     }
 }
 
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 
 /* The five format strings are function-local static arrays. Block-scope statics emit
    into .rodata at this point of the translation unit, before func_8F901078's switch
@@ -89,7 +89,7 @@ void func_8F900284(void)
   u16 (*walk)[0x11];
   u8 *cell;
   s32 *fmt;
-  func_800088DC();
+  BgStage_DrawFrame();
  GfxImage_FillCurrent(&D_800D0510, 1U); Font_ResetDrawState(); Font_SetActive(0x10, 0); Font_PrintfAligned(0x140, 0x1E, 1, &D_8F9015B0); Font_SetActive(4, 0); walk = D_8F901534; var_s0 = 0; do { func_8F900200((u8 *) walk, var_s0 == D_8F911644); var_s0 += 1; walk += 1; } while (var_s0 != 3); Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF); Font_Printf(0x46, 0x4B, &D_8F9015BC, D_8F91163C); fmt = &D_8F9015C4; n = 0; col = 0; do { Font_Printf((col * 0x22) + 0xB4, 0x4B, fmt, col); n++; col = n; } while (n < 8); var_fp = 0; var_v0 = 0; do { temp_s0 = (var_v0 * 8) + D_8F911638;
     temp_s3 = (var_v0 * 0x16) + 0x69; Font_Printf(0x46, temp_s3, &D_8F9015C8, temp_s0); cell = &D_8F901630 + temp_s0; n = 0; col = 0; do { Font_Printf((col * 0x22) + 0xB4, temp_s3, &D_8F9015D0, (s32) cell[col]); if (D_8F901530 != 0) { Font_DrawChar((col * 0x10) + 0x1CC, temp_s3, GbText_DecodeChar(cell[col])); } else { Font_DrawChar((col * 0x10) + 0x1CC, temp_s3, (s32) cell[col]); } n++; col = n; } while (n < 8); if (col) { } //karodo
     var_fp++;
@@ -273,7 +273,7 @@ s32 func_8F9009E8(void) {
 u16 func_8F900A6C(s32 arg0) {
 /* Menu-input auto-repeat for the controller whose state pointer is arg0: the all-button
    counterpart of Input_GetRepeatedDPad (@src/4AAD0.c), which repeats only U/D/L/R on
-   D_801270AC. A fresh press is reported at once and reloads the countdown (D_8F90159C = 10)
+   sRepeatController. A fresh press is reported at once and reloads the countdown (D_8F90159C = 10)
    and the repeat interval (D_8F9015A0 = 3); while the countdown is non-zero nothing is
    reported. Once the countdown reaches 0 a held button is reported, its interval value is
    copied into the countdown, and the interval is decremented, so later repeats come sooner.

@@ -12,7 +12,7 @@ void fragment64_main(s32 value) {
 }
 
 extern s32 func_87F08E3C(void *, s32);
-extern void *func_80037E9C(void *, void *);
+extern void *GeoNode_CreateContainer(void *, void *);
 extern void func_87F0252C(void *, void *, u8 *, s32);
 
 void func_87F00030(void) {
@@ -29,7 +29,7 @@ void func_87F00030(void) {
     ResourceManager_LoadTextureFile(360);
     *(s32 *)((u8 *)D_87F11768 + 24) = func_87F08E3C((void *)ResourceManager_GetTexture(360, 0), 0x0F000000);
     *(s32 *)((u8 *)D_87F11768 + 28) = func_87F08E3C((void *)ResourceManager_GetTexture(360, 3), 0x0F000000);
-    func_80037E9C(NULL, D_87F11750);
+    GeoNode_CreateContainer(NULL, D_87F11750);
     func_87F0252C(D_87F11750, (u8 *)D_87F11768 + 32, (u8 *)D_87F11768 + 52, 1);
 }
 
@@ -96,7 +96,7 @@ void func_87F00138(void) {
 }
 
 /* mkdraft:func_87F003F8 begin */
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 
 void func_87F003F8(s32 arg0, s32 arg1) {
     u8 *state;
@@ -118,7 +118,7 @@ void func_87F003F8(s32 arg0, s32 arg1) {
             gDPSetCombine(D_800D0510++, 0x30FFFF, 0x5FFEF238);
             gSPSegment(D_800D0510++, 15, Texture_GetData((u8 *)handle));
             gSPDisplayList(D_800D0510++, display_list);
-            func_8003CD84();
+            GeoRender_ApplyMaterialState();
         }
     }
 }

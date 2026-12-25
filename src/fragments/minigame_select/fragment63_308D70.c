@@ -192,7 +192,7 @@ void func_87E05AB0(void) {
 /* mkdraft:func_87E05AB0 end */
 
 /* mkdraft:func_87E05BF0 begin */
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 
 void func_87E05BF0(s32 arg0, s32 arg1) {
     S1_unk_D_86002F58_004_000 *context;
@@ -209,7 +209,7 @@ void func_87E05BF0(s32 arg0, s32 arg1) {
         gSPSegment(D_800D0510++, 0xF,
                    *(void **)((u8 *)(*(void **)((u8 *)temp_a1 + 0x90)) + 8));
         gSPDisplayList(D_800D0510++, *(void **)((u8 *)temp_a1 + 0x8C));
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }}
 /* mkdraft:func_87E05BF0 end */
 
@@ -445,7 +445,7 @@ void func_87E06290(u8 *arg0) {
 }
 
 extern void func_80007328(Gfx **, void *);
-extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
+extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 extern void func_87F0BD48(u8 *);
 
 // FAKE: K&R implicit-int parameter; the natural ANSI form fails to build because the already-matched caller func_87E079FC calls it with no arguments.
@@ -457,7 +457,7 @@ void func_87E0664C(arg0) {
 
     func_80007328(&D_800D0510, *(void **)((u8 *)arg0 + 0x5C));
     state = *(u8 **)((u8 *)arg0 + 0x5C);
-    func_80007444(&D_800D0510, 0, 0, *(u16 *)(state + 4), *(u16 *)(state + 6), 0);
+    GfxImage_FillRectangle(&D_800D0510, 0, 0, *(u16 *)(state + 4), *(u16 *)(state + 6), 0);
     func_87F0BD48((u8 *)arg0 + 0x148);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, 0x00504340, 0);
@@ -800,7 +800,7 @@ void func_87E07330(void *arg0) {
 }
 
 /* mkdraft:func_87E0736C begin */
-s32 func_800279C4();
+s32 Audio_PlayDefaultSound();
 
 void func_87E0736C(void *arg0) {
     u8 buffer[4];
@@ -832,7 +832,7 @@ void func_87E0736C(void *arg0) {
     case 1:
         if (*(u32 *)((u8 *)arg0 + 0x17C) >= 31U) {
             func_87E07330(arg0);
-            func_800279C4(0xCF05);
+            Audio_PlayDefaultSound(0xCF05);
             if (1) { } // karodo: the empty block boundary keeps the tail increment's
                        // temp in v0; without it uopt colors it v1 (diff score 40).
         }
@@ -928,7 +928,7 @@ void func_87E076E0(void *arg0) {
         }
     } else {
         if (buttons & 0x8000) {
-            func_800279C4(0xCF05, buttons);
+            Audio_PlayDefaultSound(0xCF05, buttons);
             // FAKE: redundant & 0xFF on a u8 read; deleting it moves the tail's
             // t-registers one slot behind the target starting at this load.
             *(u8 *)((u8 *)arg0 + 0x18C) = (*(u8 *)((u8 *)arg0 + 0x18C) & 0xFF) | 0x80;

@@ -190,7 +190,7 @@ void func_87F0B2F4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, 
 }
 /* mkdraft:func_87F0B2F4 end */
 
-extern void func_800279C4(u16);
+extern void Audio_PlayDefaultSound(u16);
 
 u32 func_87F0B4AC(void *state, f32 *arg1, f32 *arg2, s16 *arg3) {
     struct BounceState {
@@ -332,7 +332,7 @@ u32 func_87F0B4AC(void *state, f32 *arg1, f32 *arg2, s16 *arg3) {
             frame = (s32)(value - 0.5f);
         }
         if (frame == ((struct MotionState *)state)->position_elapsed) {
-            func_800279C4(0xCF11);
+            Audio_PlayDefaultSound(0xCF11);
             ((struct MotionState *)state)->flags &= ~0x1000u;
         }
     }
@@ -344,36 +344,36 @@ u32 func_87F0B4AC(void *state, f32 *arg1, f32 *arg2, s16 *arg3) {
             rounded = (s32)(value - 0.5f);
         }
         if (rounded == ((struct MotionState *)state)->position_elapsed) {
-            func_800279C4(0xCF12);
+            Audio_PlayDefaultSound(0xCF12);
             ((struct MotionState *)state)->flags &= ~0x2000u;
         }
     }
     if (((struct MotionState *)state)->flags & 0x4000) {
         if (((struct MotionState *)state)->flags & 1) {
             if (((struct MotionState *)state)->position_elapsed + 1 == ((struct MotionState *)state)->position_duration) {
-                func_800279C4(0xCF10);
+                Audio_PlayDefaultSound(0xCF10);
                 ((struct MotionState *)state)->flags &= ~0x4000u;
             }
         } else if (((struct MotionState *)state)->flags & 0x100) {
             if (((struct MotionState *)state)->rotation_elapsed + 1 == ((struct MotionState *)state)->rotation_duration) {
-                func_800279C4(0xCF10);
+                Audio_PlayDefaultSound(0xCF10);
                 ((struct MotionState *)state)->flags &= ~0x4000u;
             }
         } else if (((struct MotionState *)state)->flags & 0x10) {
             if (((struct MotionState *)state)->scale_elapsed + 1 == ((struct MotionState *)state)->scale_duration) {
-                func_800279C4(0xCF10);
+                Audio_PlayDefaultSound(0xCF10);
                 ((struct MotionState *)state)->flags &= ~0x4000u;
             }
         }
     }
     if (((struct MotionState *)state)->flags & 0x8000) {
-        func_800279C4(0xC215);
+        Audio_PlayDefaultSound(0xC215);
         if (((struct MotionState *)state)->rotation_elapsed == ((struct MotionState *)state)->rotation_duration) {
             ((struct MotionState *)state)->flags &= ~0x8000u;
         }
     }
     if (((struct MotionState *)state)->flags & 0x10000) {
-        func_800279C4(0xCF18);
+        Audio_PlayDefaultSound(0xCF18);
         ((struct MotionState *)state)->flags &= ~0x10000u;
     }
     return ((struct MotionState *)state)->flags;

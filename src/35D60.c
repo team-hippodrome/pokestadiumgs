@@ -115,7 +115,7 @@ s32 Audio_SetModeBlocking(s32 mode, s32 arg1, s32 arg2) {
             while (readyTick == *(volatile s32 *)&D_8009486C) {
             }
         }
-        func_800262F0();
+        Audio_ResetCategoryState();
         if (D_80094860 == 11) {
             D_80094860 = 2;
         }

@@ -61,7 +61,7 @@ void func_87E07CB0(void) {
 #endif
 
 /* mkdraft:func_87E07CD0 begin */
-extern void func_800279C4(s32);
+extern void Audio_PlayDefaultSound(s32);
 
 
 
@@ -80,7 +80,7 @@ void func_87E07CD0(void) {
             if (value == D_87E1A180[*p]) {
                 ++*p;
                 if (*p == 0x1E) {
-                    func_800279C4(0xCF0C);
+                    Audio_PlayDefaultSound(0xCF0C);
                     func_87E07CB0();
                     var_v1 = *(u16 *)((u8 *)D_80087200 + 8);
                     *p = 0;
@@ -91,7 +91,7 @@ void func_87E07CD0(void) {
             if (var_v1 == D_87E1A1BC[*q]) {
                 ++*q;
                 if (*q == 0x1E) {
-                    func_800279C4(0xCF0C);
+                    Audio_PlayDefaultSound(0xCF0C);
                     func_87E07C90();
                     *q = 0;
                 }
@@ -730,7 +730,6 @@ s32 func_87E08E8C(F63_088E0_Owner *state, s32 port, u32 threshold) {
 }
 
 /* mkdraft:func_87E08EF0 begin */
-extern void func_800279C4(s32);
 extern s32 func_87F0E610(u8 *, u8 *);
 extern void func_87E17B34(u8 *);
 extern void func_87E17EB8(u8 *);
@@ -756,7 +755,7 @@ void func_87E08EF0(void *arg0) {
         case 0:
             if (*(u32 *)((u8 *)arg0 + 0x7B8) >= 31) {
                 if (pressed & 0x8000) {
-                    func_800279C4(0xCF02);
+                    Audio_PlayDefaultSound(0xCF02);
                     func_87E0D8EC((u8 *)arg0 + 0x8C);
                     *(s32 *)((u8 *)arg0 + 8) = 1;
                 }
@@ -799,7 +798,7 @@ void func_87E08EF0(void *arg0) {
                     func_87E10F50(-1);
                     func_87E10EA8(-1);
                     func_87E10F2C(-1);
-                    func_800279C4(0xCF02);
+                    Audio_PlayDefaultSound(0xCF02);
                 }
                 if (*(s32 *)((u8 *)arg0 + 8) == 3) {
                     func_87E17DAC((u8 *)arg0 + 0x7BC, *(s8 *)((u8 *)arg0 + 0x494));
@@ -878,7 +877,7 @@ void func_87E08EF0(void *arg0) {
                     func_87E10F50(-1);
                     func_87E10EA8(-1);
                     func_87E10F2C(-1);
-                    func_800279C4(0xCF02);
+                    Audio_PlayDefaultSound(0xCF02);
                     func_87E0168C(3, 0x8C, 0xA);
                 }
             }
@@ -914,7 +913,6 @@ void func_87E094C0(void *arg0) {
 }
 
 /* mkdraft:func_87E09514 begin */
-extern void func_800279C4(s32);
 extern void func_87E0C4B4(u8 *);
 extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
@@ -945,7 +943,7 @@ void func_87E09514(F63_088E0_Owner *arg0) {
         func_87E10EA8(-1);
         func_87E10F2C(-1);
         arg0->mode = 5;
-        func_800279C4(0xCF02);
+        Audio_PlayDefaultSound(0xCF02);
         return;
     }
     func_87E11B30(sp18);
@@ -954,7 +952,6 @@ void func_87E09514(F63_088E0_Owner *arg0) {
 /* mkdraft:func_87E09514 end */
 
 /* mkdraft:func_87E09654 begin */
-extern void func_800279C4(s32);
 extern void func_87E0168C(s32, s32, s32);
 extern void func_87E0C4B4(u8 *);
 extern void func_87E0D3C0(void *);
@@ -1065,7 +1062,7 @@ block_18:
                 func_87E10EA8(-1);
                 func_87E10F2C(-1);
                 arg0->mode = 5;
-                func_800279C4(0xCF02);
+                Audio_PlayDefaultSound(0xCF02);
             } else {
                 func_87E11B30(sp3C);
                 func_87E10F50(0);
@@ -1115,7 +1112,6 @@ s32 func_87E09BDC(void *arg0, s32 arg1) {
 }
 
 extern void Audio_PlaySoundWithDuration(u16, u8);
-extern void func_800279C4(s32);
 extern s32 func_87E0E88C(void *);
 extern void func_87E15478(s32);
 
@@ -1181,7 +1177,7 @@ void func_87E09C20(s32 arg0) {
                 func_87E10F2C(0);
                 break;
             }
-            func_800279C4(0xCF02);
+            Audio_PlayDefaultSound(0xCF02);
             Audio_PlayMusic(0x4F);
         }
     } else {
@@ -1242,7 +1238,7 @@ void func_87E09F20(u8 *arg0) {
                     func_87E10EA8(41);
                     func_87E10F2C(0);
                 }
-                func_800279C4(0xCF02);
+                Audio_PlayDefaultSound(0xCF02);
             }
         }
 #ifndef VERSION_JP
@@ -1330,7 +1326,7 @@ void func_87E0A2D4(void *arg0) {
         }
         if (result != 0) {
             *(s32 *)((u8 *)arg0 + 4) = 8;
-            func_800279C4(0xCF02);
+            Audio_PlayDefaultSound(0xCF02);
             Audio_PlayMusic(72);
             func_87E10F50(-1);
             func_87E10EA8(-1);

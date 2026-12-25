@@ -427,7 +427,7 @@ s32 AudioLoad_SyncInitSeqPlayerSkipTicks(s32 arg0, s32 arg1, s32 arg2) {
     return AudioLoad_SyncInitSeqPlayerInternal(arg0, arg1, 0);
 }
 
-extern void func_8001CA3C(void *);
+extern void AudioScript_SequencePlayerDisable(void *);
 extern void AudioScript_ResetSequencePlayer(void *);
 /* Bitfield view of the slot byte at offset 0: bit 7 is set and bit 6 cleared
    when the slot becomes active (the 0x80/0xBF masks in this function). */
@@ -440,7 +440,7 @@ s32 AudioLoad_SyncInitSeqPlayerInternal(s32 arg0, s32 arg1, s32 arg2) {
     s32 result;
 
     obj = gAudioContext.seqPlayers[arg0];
-    func_8001CA3C(obj);
+    AudioScript_SequencePlayerDisable(obj);
     value = 0xFF;
     index = ((u16 *)gAudioContext.sequenceFontTable)[arg1];
     count = gAudioContext.sequenceFontTable[index++];

@@ -77,7 +77,7 @@ s32 AreaSelect_StepBackdropFade(void) {
 void AreaSelect_DrawBackdropFadeOverlay(void) { s16 *count_ptr = &sBackdropFadeAlpha; if (*count_ptr > 0) { gSPDisplayList(D_800D0510++, sFadeOverlayGfx); gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, *count_ptr); Gfx_DrawTiledBackground(((s32 *)sSceneContext)[1]); } }
 
 /* mkdraft:AreaSelect_DrawBackdrop begin */
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern void func_81600F0C(void *, s32, s32, s32, s32);
 
 /* Draws the full backdrop when countdown != 0; otherwise redraws only the scissor-clipped dirty rects in sBackdropFadeState.buffers[active_buffer] ('WP00..99' or 'CH00..99'). */
@@ -99,14 +99,14 @@ void AreaSelect_DrawBackdrop(void) {
         var_s1 = var_s4 + 2;
         if (*(s16 *)var_s0 > 0) {
             do {
-                func_80006F70(&D_800D0510, *(s16 *)(var_s0 + 2), *(s16 *)(var_s0 + 4), *(s16 *)(var_s0 + 6), *(s16 *)(var_s0 + 8));
+                Gfx_SetScissorRect(&D_800D0510, *(s16 *)(var_s0 + 2), *(s16 *)(var_s0 + 4), *(s16 *)(var_s0 + 6), *(s16 *)(var_s0 + 8));
                 func_81600F0C(*(s32 *)base, *(s16 *)var_s1, *(s16 *)(var_s1 + 2), *(s16 *)(var_s1 + 4), *(s16 *)(var_s1 + 6));
                 var_s2 += 1;
                 var_s0 += 8;
                 var_s1 += 8;
             } while (var_s2 < *(s16 *)var_s4);
         }
-        func_80006F70(&D_800D0510, 0, 0, 640, 480);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
     }
     if ((*D_8220EC48_ptr) > 0) {
         (*D_8220EC48_ptr)--;
@@ -200,7 +200,7 @@ s32 AreaSelect_SlowkingPartGeoCb(s32 mode, S1_unk_D_86002F58_004_000 *node) {
     return 0;
 }
 
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 
 /* Geo draw callback for Slowking's 5 animated parts (sSlowkingPartRecords). Loads archive-1 textures and draws each part with a small vertical bob min(sin*12, 2) on parts 3-4. */
 s32 AreaSelect_SlowkingPartDrawCb(s32 mode, S1_GraphNode *node)
@@ -258,7 +258,7 @@ s32 AreaSelect_SlowkingPartDrawCb(s32 mode, S1_GraphNode *node)
     }
 
       AreaSelect_DrawStrippedTextureQuad(((s16 *) (((s32) sSlowkingPartOffsets) + offset))[0], y, texture->width, texture->height, Texture_GetData((u8 *) texture), texture->format, texture->size, record->tile_height, record->tile_count, 1);
-      func_8003CD84();
+      GeoRender_ApplyMaterialState();
       break;
 
   }
@@ -324,7 +324,7 @@ s32 AreaSelect_MarillPartDrawCb(s32 mode, S1_GraphNode *node) {
                      ((s16 *)((s32)sMarillPartOffsets + offset))[1],
                      texture->width, texture->height, pixels, texture->format,
                      texture->size, record->tile_height, record->tile_count, 1);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
         break;
     }
     return 0;
@@ -390,7 +390,7 @@ s32 AreaSelect_SentretPartDrawCb(s32 mode, S1_GraphNode *node) {
                      ((s16 *)((s32)sSentretPartOffsets + offset))[1],
                      texture->width, texture->height, pixels, texture->format,
                      texture->size, record->tile_height, record->tile_count, 1);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
         break;
     }
     return 0;

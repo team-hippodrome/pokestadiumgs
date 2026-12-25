@@ -168,7 +168,7 @@ void func_882064B4(s32 arg0, s32 *arg1, void *arg2, void *arg3) {
     func_880022B4(arg3, 0xF00, mode);
 }
 
-extern void func_88903C50(void *, s16, s16, s32, u8, u8, u8, u8, u8,
+extern void LabPC_OpenMessageDialog(void *, s16, s16, s32, u8, u8, u8, u8, u8,
                          s32 *, s32 *, void (*)(void), void (*)(void));
 extern void func_88903B00(void);
 
@@ -176,7 +176,7 @@ extern void func_88903B00(void);
 void func_88206508(void *arg0, u8 *arg1) {
     *arg1 = 2;
     Audio_PlayCue(73);
-    func_88903C50(arg0, 320, 240, 4, 255, 170, 140, 2, 0,
+    LabPC_OpenMessageDialog(arg0, 320, 240, 4, 255, 170, 140, 2, 0,
                  &D_880068B4,&D_880068B8, func_88903B00, D_88000E4C);
 }
 
@@ -228,7 +228,7 @@ void func_88206714(s32 **arg0, u8 arg1) {
     s32 offset;
     s32 **entry;
 
-    // func_80006F70 in the ROM.
+    // Gfx_SetScissorRect in the ROM.
     //@linker_scripts/us/aliases.ld
     Gfx_SetScissorRect(&D_800D0510, 0x2C, 0x48, 0x229, 0x17F);
     func_882001E8();

@@ -227,7 +227,7 @@ void func_8AE00CBC(f32 arg0) {
 }
 
 /* mkdraft:func_8AE00CC8 begin */
-extern void *func_80040E80(s32, void *);
+extern void *process_geo_layout(s32, void *);
 
 s32 func_8AE00CC8(s32 arg0) {
     func_8AE00C94(0xFF, 0xFF, 0xFF);
@@ -235,9 +235,9 @@ s32 func_8AE00CC8(s32 arg0) {
     D_8AE08490 = ((s32 (*)(s32, s32))D_8AE084B0)(0, 0);
     D_8AE08494 = ((s32 (*)(s32, s32))D_8AE084B4)(0, 0);
     D_8AE08498 = ((s32 (*)(s32, s32))D_8AE084B8)(0, 0);
-    D_8AE084A4 = func_80040E80(arg0, D_8AE07928);
-    D_8AE084A8 = func_80040E80(arg0, D_8AE079A4);
-    D_8AE084AC = func_80040E80(arg0, D_8AE07A20);
+    D_8AE084A4 = process_geo_layout(arg0, D_8AE07928);
+    D_8AE084A8 = process_geo_layout(arg0, D_8AE079A4);
+    D_8AE084AC = process_geo_layout(arg0, D_8AE07A20);
     D_8AE084C0 = *(void **)((u8 *)D_8AE084A4 + 0xC);
     D_8AE084C4 = *(void **)((u8 *)D_8AE084A8 + 0xC);
     D_8AE084C8 = *(void **)((u8 *)D_8AE084AC + 0xC);
@@ -1750,25 +1750,25 @@ void func_8AE050AC(s32 arg0, s16 arg1, s16 arg2) {
 extern s16 D_8AE076A0[], D_8AE07758[], D_8AE0781C[];
 extern s16 D_8AE084F8, D_8AE084FA;
 extern s32 D_8AE098D8, D_8AE098E0, D_8AE098E8;
-extern void func_800088DC(void);
-extern void func_8003C6B8(u8 *);
+extern void BgStage_DrawFrame(void);
+extern void Geo_RenderRootNode(u8 *);
 extern void func_8AE04618(s16, s16, s16, s16);
 extern void func_8AE04BFC(s32, s32, u16);
 void Fragment46_DrawSelectionFrame(void) {
 
-    func_800088DC();
+    BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 0x29);
     FrameCounter_Update();
     GeoRender_AdvanceFrameCounter();
     switch (D_8AE098B0) {
     case 0:
-        func_8003C6B8(D_8AE084A4);
+        Geo_RenderRootNode(D_8AE084A4);
         break;
     case 1:
-        func_8003C6B8(D_8AE084A8);
+        Geo_RenderRootNode(D_8AE084A8);
         break;
     case 2:
-        func_8003C6B8(D_8AE084AC);
+        Geo_RenderRootNode(D_8AE084AC);
         break;
     }
     Fragment46_BuildLookupMatrices();
@@ -2254,7 +2254,7 @@ s32 func_8AE0626C(s32 arg0, s32 arg1) {
     }
     main_pool_push_state(0x424D4150);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    sp24 = func_800082E0(0, 1, 2, 1, 2, 1);
+    sp24 = StageContext_Allocate(0, 1, 2, 1, 2, 1);
     ResourceManager_Init(0x10B);
     ResourceManager_LoadTextureFile(0x1B);
     ResourceManager_LoadTextureFile(0x2E);

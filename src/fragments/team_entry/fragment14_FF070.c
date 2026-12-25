@@ -641,7 +641,7 @@ void func_81308078(u8 *arg0, s16 x0, s16 y, s16 x1, s16 y1, F14Mon *arg5) {
 #undef OWNER
 
 
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern void func_816048E0(s32, s32, s32, s32, f32);
 extern f32 (*D_8160BD00)(f32);
 extern void func_81607408(void);
@@ -672,7 +672,7 @@ void func_8130881C(u8 *arg0, void *arg1) {
         return;
     }
     func_813074E4(arg0, arg1, pos[0], pos[1]);
-    func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
+    Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
     func_816048E0(pos[0], pos[1], 0x224, 0x9F, 0.0f);
     r = D_8160BD00((f32)*(s16 *)(arg0 + US_JP(0x137D4, 0x13714)) / (f32)*(s16 *)(arg0 + US_JP(0x137D6, 0x13716)));
     if (*(s16 *)(arg0 + US_JP(0x137D6, 0x13716)) < 0) {
@@ -682,7 +682,7 @@ void func_8130881C(u8 *arg0, void *arg1) {
     switch (sx) {
     case 7:
         sx = (*(s16 *)(arg0 + US_JP(0x137D6, 0x13716)) > 0) ? 0x1FB : -0x1FB;
-        func_80006F70(&D_800D0510, (s16)x, (s16)y, 0x1F5, 0x86);
+        Gfx_SetScissorRect(&D_800D0510, (s16)x, (s16)y, 0x1F5, 0x86);
         gfx = D_800D0510++;
         gfx->words.w0 = 0xDE000000; gfx->words.w1 = (u32)D_80094D90;
         Gfx_FillRectRgb((s16)((s16)(s32)((f32)x - 501.0f * r) - 6), (s16)y, 6, 0x86, 200, 200, 200);
@@ -708,7 +708,7 @@ void func_8130881C(u8 *arg0, void *arg1) {
         break;
     case 8:
 
-        func_80006F70(&D_800D0510, (s16)x, (s16)y, 0x1F5, 0x86);
+        Gfx_SetScissorRect(&D_800D0510, (s16)x, (s16)y, 0x1F5, 0x86);
         if (*(s16 *)(arg0 + US_JP(0x137D6, 0x13716)) > 0) {
             s2 = *(u8 **)(*(u8 **)(arg0 + US_JP(0x137A8, 0x136E8)) + US_JP(0x33A4, 0x3384));
             s1 = (s16)(s32)((f32)y - 47.0f * r);
@@ -724,7 +724,7 @@ void func_8130881C(u8 *arg0, void *arg1) {
                 s2 = *(u8 **)(s2 + US_JP(0x33A0, 0x3380));
             }
         }
-        func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
         func_81307128((unk_func_81307128 *)arg0, pos[0], pos[1]);
         break;
     default:

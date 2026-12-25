@@ -393,7 +393,7 @@ u8 *Texture_GetPalette(u8 *arg0) {
 }
 
 extern void Gfx_LoadTextureBlock(u8*, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // Texture data begins after this eight-byte header; CI palettes follow the pixels.
 
 /* Draws texture arg4 at (arg0, arg1) as texture rectangles of as many rows as fit in TMEM,
@@ -482,12 +482,12 @@ s32 Texture_DrawChunked(s32 arg0, s32 arg1, s32 arg2, s32 arg3, TextureRenderHea
                 draw_y = remaining_rows - chunk_height + arg1 - 1;
             }
             Gfx_LoadTextureBlock(chunk, arg4->format, arg4->size, arg4->width, chunk_height, 1, 0, 2, 2, 0, 0, 0, 0);
-            func_80044270((s16)x_origin, (s16)draw_y, (s16)remaining_width, (s16)chunk_height,
+            GfxRect_DrawTextured((s16)x_origin, (s16)draw_y, (s16)remaining_width, (s16)chunk_height,
                          (s16)s_start, (s16)t_start, (s16)dsdx, (s16)dtdy, arg7);
             if ((u16)arg6 & 0x100) {
                 //!bug Horizontal flips can make the mirrored s shift count negative.
                 s32 mirror_s = (arg4->width - 1) << (5 - s_start);
-                func_80044270((s16)(arg4->width + x_origin), (s16)draw_y, (s16)arg4->width, (s16)chunk_height,
+                GfxRect_DrawTextured((s16)(arg4->width + x_origin), (s16)draw_y, (s16)arg4->width, (s16)chunk_height,
                              mirror_s, (s16)t_start, -dsdx, (s16)dtdy, arg7);
             }
         }
@@ -610,7 +610,7 @@ void TextureFont_DrawString(s32 x, s32 y, u8* text) {
         do {
             glyph = func_8004D43C(D_80128080.index, character);
             if (glyph >= 0) {
-                func_80044270((s16)x, (s16)y, (s16)width,
+                GfxRect_DrawTextured((s16)x, (s16)y, (s16)width,
                               (s16)((TextureRenderHeader *)D_80128080.texture)->height,
                               (width * glyph) << 5, 0, 0x400, 0x400, 0);
             }

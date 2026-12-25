@@ -32,7 +32,7 @@ typedef struct MemmapRelocTable {
     /* 0x04 */ u32 relocations[1];
 } MemmapRelocTable;
 
-extern MemoryMap gSegments[16];   /* D_800CC5B0 */
+extern MemoryMap gSegments[16];   /* gSegments */
 extern MemoryMap gFragments[240]; /* D_800CC630 */
 
 /* Function prototypes */

@@ -69,11 +69,11 @@ void func_881030BC(void) {
 }
 
 /* mkdraft:func_881030F4 begin */
-extern s32 func_8005A228(s8);
+extern s32 GbTower_PollPortState(s8);
 
 
 // Per-frame update of the GB Tower port menu state at D_88104E90. The u8 at +0xD0 counts
-// 0 -> 1 -> 2 and then runs the sequence held in the s8 at +0xD1: 1 runs the func_8005A228
+// 0 -> 1 -> 2 and then runs the sequence held in the s8 at +0xD1: 1 runs the GbTower_PollPortState
 // checks on port D_88006868 and stores 1 or 3 in the result byte +0xD3, while a result of 2
 // moves +0xD1 to 2 and loads the countdown +0xD2 with 3; 2 counts +0xD2 down and plays
 // Audio_PlayCue(330) on its last frame, or clears +0xD1 and +0xD2 when it reaches 0; 0 calls
@@ -92,7 +92,7 @@ void func_881030F4(void) {
     if (D_88104E90->unk_D0 != 0) {
         if (D_88104E90->unk_D0 == 2) {
             if (D_88104E90->unk_D1 == 1) {
-                switch (func_8005A228(D_88006868)) {
+                switch (GbTower_PollPortState(D_88006868)) {
                     case 1:
                         D_88104E90->unk_D3 = 1;
                         break;
@@ -124,7 +124,7 @@ void func_881030F4(void) {
                     D_88104E90->unk_D1 = 1;
                     Audio_PlayCue(5);
                     D_88104E90->unk_D3 = 2;
-                    switch (func_8005A228(D_88006868)) {
+                    switch (GbTower_PollPortState(D_88006868)) {
                         case 1:
                             D_88104E90->unk_D3 = 1;
                             break;

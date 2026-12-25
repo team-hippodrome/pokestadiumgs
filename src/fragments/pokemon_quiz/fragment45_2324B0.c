@@ -135,7 +135,7 @@ s32 TextMode8_ChooseCpuAnswerMask(TextMode8AnswerRow *row) {
 
 extern s32 UiScript_Load(s32);
 extern void UiScript_LoadResources(s32, s32);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern void *func_8AC06D8C();
 extern void func_8AB01378(s32, void *, s16);
 extern s32 func_8AB00548(void);
@@ -187,7 +187,7 @@ void *func_8AB0D5F4(void) {
     UiScript_LoadResources(temp_v0, 0);
     temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
     D_8AB16FA0 = UiScript_Build(temp_v0_2, temp_v0);
-    D_8AB17234 = func_80040E80(temp_v0_2, &D_8AB112C8);
+    D_8AB17234 = process_geo_layout(temp_v0_2, &D_8AB112C8);
     MainPool_FinalizeAllocation(temp_v0_2);
     D_8AB16FA0->unk_02 |= 1;
     D_8AB16FA0->unk_02 |= 2;
@@ -472,7 +472,7 @@ s32 TextMode8_HandlePromptState(s32 phase) {
 }
 
 extern void Audio_PlayMusic(s32);
-extern void func_8003C6B8(s32);
+extern void Geo_RenderRootNode(s32);
 extern void Audio_FadeOutMusic(s32);
 extern void func_87F005F0(f32, f32);
 extern void func_87F006BC(void);
@@ -511,7 +511,7 @@ s32 func_8AB0E4BC(s32 arg0) {
         }
         break;
     case 2:
-        func_8003C6B8(D_8AB17234);
+        Geo_RenderRootNode(D_8AB17234);
         break;
     }
     return sp1C;
@@ -911,7 +911,7 @@ s32 TextMode8_HandleRowCleanupState(s32 phase) {
     return result;
 }
 
-extern void func_8AB03ED4(void);
+extern void TextHighlight_AnimateScales(void);
 s32 func_8AB0F484(s32 arg0) {
     s32 result = 0x2B;
     s16 *counter = &D_8AB17246;
@@ -922,7 +922,7 @@ s32 func_8AB0F484(s32 arg0) {
         break;
     case 1:
         *counter += 1;
-        func_8AB03ED4();
+        TextHighlight_AnimateScales();
         if (*counter >= 0xB) {
             func_8AB012A4();
             result = TextMode8_HandlePrePromptState(0);
@@ -984,7 +984,7 @@ s32 func_8AB0F5F8(s32 arg0) {
         break;
     case 1:
         *counter += 1;
-        func_8AB03ED4();
+        TextHighlight_AnimateScales();
         func_8AB00618();
         if (*counter >= 0x79) {
             Audio_PlayCue(3);

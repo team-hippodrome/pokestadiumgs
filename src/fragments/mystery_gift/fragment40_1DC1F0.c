@@ -248,7 +248,7 @@ void func_88B00700(s16 *arg0) {
 extern s32 D_88B05F64;
 extern s16 D_88B05F6C;
 
-extern s32 func_8005A228(s8);
+extern s32 GbTower_PollPortState(s8);
 extern s32 func_88B04420(void);
 
 extern u8 GbSave_GetMysteryGiftPartnerCount(s32);
@@ -304,7 +304,7 @@ void func_88B007A0(void) {
     if (ST(u8, 0x46C) != 0) {
         if (ST(u8, 0x46C) == 2) {
             if (ST(s8, 0x46D) == 1) {
-                r = func_8005A228(D_88006868);
+                r = GbTower_PollPortState(D_88006868);
                 switch (r) {
                 case 1:
                     ST(s8, 0x46F) = 1;
@@ -346,7 +346,7 @@ void func_88B007A0(void) {
                     ST(s8, 0x46D) = 1;
                     Audio_PlayCue(5);
                     ST(s8, 0x46F) = 2;
-                    r = func_8005A228(D_88006868);
+                    r = GbTower_PollPortState(D_88006868);
                     switch (r) {
                     case 1:
                         ST(s8, 0x46F) = 1;
@@ -705,7 +705,7 @@ void func_88B01C54(u8 *tex0, u8 *tex1, s32 left, s32 top, s32 width, s32 height)
 
 
 extern void func_88B003B0(s32);
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern void func_88B010A0(f32, s32);
 extern void func_88B01824(s32, s32, s32, s32);
 extern s32 Texture_Draw(s32, s32, s32, s32, s32);
@@ -844,7 +844,7 @@ void func_88B01FE0(s32 arg0) {
     }
 after_timers:
     func_88B003B0(arg0);
-    func_800088DC();
+    BgStage_DrawFrame();
 
     if (clock[3] == 17 && clock[4] == 59 && clock[5] == 59) {
         func_88B01C54(*(u8 **)(R2_S + 0x240), *(u8 **)(R2_S + 0x244), 0, 0, 640, 480);
@@ -1028,7 +1028,7 @@ extern void Save_EnsureBankLoaded(s32);
 extern s32 GbSave_GetTrainerId(s32);
 extern s32 func_8005D92C(s32);
 extern void GbSave_GetPlayerName(s32, u8 *);
-extern s32 func_8005F37C(u8, void *, void *, void *, void *);
+extern s32 GbSave_ReadRtcTimeWithSavedOffset(u8, void *, void *, void *, void *);
 extern void func_8004C4B0(s32);
 extern void ResourceManager_LoadTextureFile(s32);
 extern s32 ResourceManager_GetTexture(s32, s32);
@@ -1079,7 +1079,7 @@ void func_88B03B78(s32 arg0)
   D_88B05F60->unk_240 = ResourceManager_LoadImage(0x18);
   D_88B05F60->unk_244 = ResourceManager_LoadImage(0x2D);
   temp_s0 = ((u8 *) D_88B05F60) + 0x1C;
-  if (func_8005F37C(*((u8 *) (&D_88006868)), temp_s0, temp_s0 + 3, temp_s0 + 4, temp_s0 + 5) != 0)
+  if (GbSave_ReadRtcTimeWithSavedOffset(*((u8 *) (&D_88006868)), temp_s0, temp_s0 + 3, temp_s0 + 4, temp_s0 + 5) != 0)
   {
     *((s16 *) temp_s0) = 1;
     *((u8 *) (temp_s0 + 3)) = 1;

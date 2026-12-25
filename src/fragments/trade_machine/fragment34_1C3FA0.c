@@ -61,7 +61,7 @@ extern s32 GbSave_CommitBoxes(s32);
 extern s32 GbSave_CommitMailAndGiftBlock(s32);
 extern s32 GbSave_CommitMainSave(s32);
 extern void GbSave_RequirePakPresent(s32);
-extern void func_8005ADD8(s32);
+extern void GbTower_StartPortSession(s32);
 extern void GbSave_RequirePakValid(s32);
 extern void GbSave_SetSeenOwnedBits(s32, s32, u16, s32);
 
@@ -200,7 +200,7 @@ s32 func_88506B2C(void) {
             *(s16 *)((u8 *)D_88523010 + 0x26) += 1;
             GbSave_RequirePakPresent(
                 ((s8 *)&D_8850D6D8)[i * US_JP(0xA960, 0xA258)]);
-            func_8005ADD8(((s8 *)&D_8850D6D8)[i * US_JP(0xA960, 0xA258)]);
+            GbTower_StartPortSession(((s8 *)&D_8850D6D8)[i * US_JP(0xA960, 0xA258)]);
         } else {
             break;
         }
@@ -214,7 +214,7 @@ s32 func_88506B2C(void) {
 
 /* mkdraft:func_8850716C begin */
 
-s32 func_8005A228(s8);
+s32 GbTower_PollPortState(s8);
 s32 func_88506B2C();
 
 void func_8850716C(void) {
@@ -225,7 +225,7 @@ void func_8850716C(void) {
     if (*(s16 *)((u8 *)(D_88523010) + (0x1E)) <= 0) {
         *(s16 *)((u8 *)(D_88523010) + (0x1E)) = 0;
         if (*(s16 *)((u8 *)(D_88523010) + (0x28)) == 1) {
-            temp_v0 = func_8005A228(*(s8 *)((u8 *)&D_8850D6D8 + (*(s16 *)((u8 *)(D_88523010) + (0x26)) * US_JP(0xA960, 0xA258))));
+            temp_v0 = GbTower_PollPortState(*(s8 *)((u8 *)&D_8850D6D8 + (*(s16 *)((u8 *)(D_88523010) + (0x26)) * US_JP(0xA960, 0xA258))));
             if (temp_v0 == 1) {
                 *(s16 *)((u8 *)(D_88523010) + (0x2C)) = 1;
             }
@@ -263,7 +263,7 @@ void func_8850716C(void) {
             *(s16 *)((u8 *)(D_88523010) + (0x28)) = 1;
             Audio_PlayCue(5);
             *(s16 *)((u8 *)(D_88523010) + (0x2C)) = 2;
-            temp_v0 = func_8005A228(*(s8 *)((u8 *)&D_8850D6D8 + (*(s16 *)((u8 *)(D_88523010) + (0x26)) * US_JP(0xA960, 0xA258))));
+            temp_v0 = GbTower_PollPortState(*(s8 *)((u8 *)&D_8850D6D8 + (*(s16 *)((u8 *)(D_88523010) + (0x26)) * US_JP(0xA960, 0xA258))));
             if (temp_v0 == 1) {
                 *(s16 *)((u8 *)(D_88523010) + (0x2C)) = 1;
                 return;

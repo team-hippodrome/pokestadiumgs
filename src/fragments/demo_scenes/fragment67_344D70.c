@@ -164,10 +164,10 @@ void func_82908800(void) {
     BgStage_AdvanceFrame();
 }
 
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 void func_82908854(void) {
     StageLoader_RunFrames(0x14);
-    func_800355E4(0x51);
+    Audio_RequestIfChanged(0x51);
     StageFade_StartFromOpaque(0x10);
     D_8291B864 = 1;
 }
@@ -198,14 +198,14 @@ void func_829088EC(void) {
     } while (var_s0 != 0x10);
 }
 
-extern s32 func_80040E80(u8 *, void *);
+extern s32 process_geo_layout(u8 *, void *);
 // D_8291A962, D_8291AB06, D_8291ACAA and D_8291AE4E are D_8291A7C0.records[0..3].active.
 void func_8290894C(void) {
     s32 pad; // FAKE: unused slot that moves pool to sp+0x18; diff score 12 without it.
     u8 *pool;
 
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    sHofRoot = func_80040E80(pool, &D_82912E80);
+    sHofRoot = process_geo_layout(pool, &D_82912E80);
     sHofModelBlob = ModelLibrary_BuildFirstModel((s32)pool, 166);
     MainPool_FinalizeAllocation((s32)pool);
     ModelRenderer_InitDisplayRoots();
@@ -798,7 +798,7 @@ void func_8290ACA8(void) {
         ModelRenderer_ClearDisplayObject(model);
         ModelRenderer_AttachDisplayObject((s32)model);
         Model_InitDisplayObject(model, 0, -1, sHofModelBlob);
-        func_8003F210(model, 0);
+        ModelAnim_SetAnimation(model, 0);
         model[1] &= ~1;
         Vec3f_SetComponentsDuplicate((f32 *)scale, 0.5f, 0.5f, 0.5f);
         Vec3f_SetComponentsDuplicate((f32 *)position, ((f32 *)origin)[0], ((f32 *)origin)[1], ((f32 *)origin)[2]);

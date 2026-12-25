@@ -1196,11 +1196,11 @@ void func_8820B6C8(void) {
                 }
                 Font_DrawAlignedText(x,83,1,label);
             }
-            func_80006F70(&D_800D0510,71,125,197,161);
+            Gfx_SetScissorRect(&D_800D0510,71,125,197,161);
             func_8820ACD0(0,(u8)modes[0]);
-            func_80006F70(&D_800D0510,368,125,197,161);
+            Gfx_SetScissorRect(&D_800D0510,368,125,197,161);
             func_8820ACD0(1,(u8)modes[1]);
-            func_80006F70(&D_800D0510,44,72,553,383);
+            Gfx_SetScissorRect(&D_800D0510,44,72,553,383);
             func_880006E0(&D_88005FA0);
             func_88000488((s32 *)((u8 *)D_88234700+132),0);
             if(*(s32 *)((u8 *)D_88234700+4)) func_8820B020();

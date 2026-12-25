@@ -507,9 +507,9 @@ void func_8F400C58(void) {
 /* mkdraft:func_8F400C58 end */
 
 extern void _bzero(void *, s32);
-extern s32 func_80041C98(s32);
+extern s32 PokeIcon_AllocLoadContext(s32);
 extern u8 *PokeIcon_LoadPoseTable(s32);
-extern void func_80041E2C(void);
+extern void PokeIcon_InitResourceArchives(void);
 
 /* The fragment's 0x48-byte runtime block is sState, which
  * linker_scripts/us/datamig_bss.ld pins at 0x8F4020C0. */
@@ -521,7 +521,7 @@ void func_8F400DE8(void) {
     _bzero(block, 0x48);
     block->unk_02 = 0x98;
     block->unk_04 = -1;
-    block->unk_08 = func_80041C98(5);
+    block->unk_08 = PokeIcon_AllocLoadContext(5);
     block->unk_0C = 0;
     block->unk_10 = 0;
     block->unk_14 = 0;
@@ -529,7 +529,7 @@ void func_8F400DE8(void) {
     block->unk_1C = (s32)PokeIcon_LoadPoseTable(0);
     block->unk_20 = (s32)PokeIcon_LoadPoseTable(1);
     block->unk_24 = 0;
-    func_80041E2C();
+    PokeIcon_InitResourceArchives();
 }
 
 void func_8F400E74(s32 arg0, s32 arg1, s32 arg2) {
@@ -709,7 +709,7 @@ void func_8F401828(void) {
 }
 /* mkdraft:func_8F401828 end */
 
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern void PokeIcon_UpdateListLoads(s32, s32);
 extern void func_8F400EE0(s32, s32);
 
@@ -726,7 +726,7 @@ void func_8F401918(s32 arg0) {
     if (*(void **)(state + 0x10) != NULL) {
         PokeIcon_UpdateListLoads((s32)*(void **)(state + 0x10), 1);
     }
-    func_800088DC();
+    BgStage_DrawFrame();
     if (*(s16 *)(state + 4) != 0) {
         GfxImage_FillCurrent(&D_800D0510, 0x7BDF);
         if (*(s16 *)(state + 4) > 0) {

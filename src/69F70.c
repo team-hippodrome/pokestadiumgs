@@ -11,7 +11,7 @@ extern SceneConfig69900 D_8009DF40;
 extern void *func_8006C58C(void);
 extern void (*Fragment_Load(s32, u8 *, u8 *))(void);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern void *func_8006C644(void);
 extern s32 func_8006A328(u16);
 extern s32 func_8006A2F8(u16);
@@ -75,7 +75,7 @@ void Game_State14_BattleNow(void) {
             Audio_SelectStageAudioConfig((u16)BattleSetup_GetStage());
             Audio_SetModeBlocking(8, 0, 0x28);
             state = 8;
-            func_800355E4(0x5A);
+            Audio_RequestIfChanged(0x5A);
             Fragment_Load((((u32)D_81100000 & 0x0FF00000) >> 20) - 16, fragment27_ROM_START, fragment28_ROM_START);
             Fragment_LoadAndCall((((u32)D_84100000 & 0x0FF00000) >> 20) - 16,
                                  fragment79_ROM_START, fragment80_ROM_START, (u32)BattleSetup_GetStage(), (u32)BattleSetup_BuildBattleArgs());
@@ -152,7 +152,7 @@ s32 Game_RunEnding(void) {
 }
 /* mkdraft:Game_RunEnding end */
 
-extern s32 func_800354B4(s32, s32, s32);
+extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void (*Fragment_Load(s32, u8 *, u8 *))(void);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
 extern u8 D_83400000;
@@ -164,7 +164,7 @@ void Game_RunPrizeAward(void) {
     // FAKE: a one-element array preserves the retail halfword packet stack slot.
     s16 var_v0[1];
 
-    func_800354B4(12, 0, 0);
+    Audio_SetModeBlocking(12, 0, 0);
     var_v0[0] = BattleSetup_IsRound2();
     Fragment_Load((((u32)&D_87F00000 & 0x0FF00000) >> 20) - 16,
                   fragment64_ROM_START, fragment65_ROM_START);
@@ -176,7 +176,6 @@ extern SceneConfig69900 D_8009DF50;
 extern s32 func_8006A2EC(void);
 extern void *func_8006C58C(void);
 extern void *func_8006C644(void);
-extern void func_800355E4(s32);
 extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
 extern u8 fragment15_ROM_START[];
@@ -257,7 +256,7 @@ void Game_State15_Run(void) {
         case 6:
             Audio_SelectStageAudioConfig((u16)BattleSetup_GetStage());
             Audio_SetModeBlocking(8, func_8006A51C(BattleSetup_GetRules()), BattleSetup_GetBattleIndex() + 1);
-            func_800355E4(0x5A);
+            Audio_RequestIfChanged(0x5A);
             Fragment_Load((((u32)D_81100000 & 0x0FF00000) >> 20) - 16, fragment27_ROM_START, fragment28_ROM_START);
             Fragment_LoadAndCall((((u32)D_84100000 & 0x0FF00000) >> 20) - 16, fragment79_ROM_START, fragment80_ROM_START, (u32)BattleSetup_GetStage(), (u32)BattleSetup_BuildBattleArgs());
             state = Game_CheckBootCodeForState(8);

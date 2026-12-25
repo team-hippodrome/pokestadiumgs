@@ -44,7 +44,7 @@ void func_82700020(void *arg0) {
 /* mkdraft:func_827000B8 begin */
 
 s32 Vec3f_SetComponentsDuplicate(s32 *, f32, f32, s32);
-s32 func_8003F2C4(void *, u8 *, s16);
+s32 ModelAnim_SetResourceAnimation(void *, u8 *, s16);
 
 
 
@@ -135,8 +135,8 @@ void func_827000B8(void)
           // lower than retail (score 440).
           D_82703382 = guRandom() & 0xFFFF;
         }
-        func_8003F2C4(D_827031C0, sp1C, -1);
-        func_8003F2C4(D_827031C0, sp1C, *animPtr);
+        ModelAnim_SetResourceAnimation(D_827031C0, sp1C, -1);
+        ModelAnim_SetResourceAnimation(D_827031C0, sp1C, *animPtr);
       }
 
     }
@@ -277,7 +277,7 @@ void func_82700604(void) {
 }
 
 extern void Gfx_LoadTextureBlock(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_82700788(void) {
     TextureRenderHeader *texture;
     s32 slice;
@@ -295,7 +295,7 @@ void func_82700788(void) {
                       64, 1, 0, 0, 2, 7, 0, 0, 0);
         for (offset = 0, y = row; offset != 512; offset += 128, y += 128) {
             if (y < 480) {
-                func_80044270(0, (s16)y, 640, 64, 0, 0, 1024, 1024, 0);
+                GfxRect_DrawTextured(0, (s16)y, 640, 64, 0, 0, 1024, 1024, 0);
             }
         }
     }
@@ -407,7 +407,7 @@ extern s32 D_827031B0, D_827031B4, D_827031BC;
 extern u8 D_82703340[], D_82703350[];
 extern s32 Fragment_Load(s32, s32 *, s32 *);
 extern s32 Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern s32 StageContext_Activate(s32);
 extern s32 StageContext_Deactivate();
 extern s32 func_80047610();
@@ -423,7 +423,7 @@ u32 func_82700B84(s32 arg0, s32 arg1) {
     D_827031BC = 0;
     main_pool_push_state(0x4F50544E);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    temp_s0 = func_800082E0(1, 0, 2, 0, 2, 1);
+    temp_s0 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     Font_Init(0x1C, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     Save_LoadAllBanks();

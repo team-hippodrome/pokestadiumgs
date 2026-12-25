@@ -11,12 +11,12 @@
 #include "fragment30_globals.h"
 
 
-extern void func_8004300C();
+extern void ModelPreview_TryCopySelection();
 extern void func_88600020();
 extern void func_88600074();
 extern void func_88004FF0();
 extern u8 D_88308E09[];
-void func_88300020(s32 arg0, s32 arg1) { func_8004300C(arg0); func_88600020(arg1); func_88600074(arg0); }
+void func_88300020(s32 arg0, s32 arg1) { ModelPreview_TryCopySelection(arg0); func_88600020(arg1); func_88600074(arg0); }
 
 extern u16 D_88308DF8[];
 extern void func_88001D0C(void *);
@@ -671,7 +671,7 @@ extern s32 D_88308968;
 
 
 extern s32 func_8830609C(void);
-extern void func_800088DC();
+extern void BgStage_DrawFrame();
 extern s32 ModelPreview_PollModelLoad(void *);
 extern s32 ModelPreview_Render(void *);
 extern void func_886013BC(s32, s32);
@@ -681,7 +681,7 @@ extern void func_88000C2C(u16, s16, s16, s16, s16, u16, s16, s16, s16, s16);
 extern void func_88307938();
 extern void Texture_LoadBlock();
 extern s32 Texture_LoadMultiBlock(void *, s32, s32);
-extern void func_80006F70();
+extern void Gfx_SetScissorRect();
 extern void func_88002BA0(u8, u8, u8);
 extern void func_88308530(s32, s32, s32);
 extern u8 func_886000C8(u16);
@@ -724,7 +724,7 @@ void func_88301C00(s32 arg0) {
 
     if (0) { Font_SetEnvColor(&count); } // FAKE
     if (func_8830609C() == 0) {
-        func_800088DC();
+        BgStage_DrawFrame();
         GW(0xDE000000, (u32)D_80094DE0);
         GW(0xF7000000, 0x10001);
         for (p = D_88308E38, s6 = 0; s6 != 4; s6++, p += 0x18) {
@@ -769,7 +769,7 @@ void func_88301C00(s32 arg0) {
             break;
         }
     }
-    func_800088DC();
+    BgStage_DrawFrame();
     if (D_88308E0A != 0) {
         Gfx_DrawScreenBackground(D_880068AC);
     } else if (2 == D_88308930 || 3 == D_88308930 || D_88308E0F != 0 || 0 != D_88308E10) {
@@ -849,7 +849,7 @@ void func_88301C00(s32 arg0) {
     s0 = 0xF0FFDCFF;
     switch (D_88308930) {
     case 0: {
-        func_80006F70(&D_800D0510, 0x137, 0x40, 0x108, 0xD2);
+        Gfx_SetScissorRect(&D_800D0510, 0x137, 0x40, 0x108, 0xD2);
         if (*(s16 *)(D_8860189C + 0x22) == 0) {
             count = 7;
         } else {
@@ -973,7 +973,7 @@ void func_88301C00(s32 arg0) {
                 }
             }
         }
-        func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
         if (0 != D_88308E0C) {
             u8 buf1D8[0x40]; Font_SetActive(8, 1);
             if (*(s32 *)((u8 *)0 + (u32)D_88601890) >= 4) {
@@ -1584,7 +1584,7 @@ M2C_UNK Font_DisableGlyphClipping();                     /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK Util_Free(s32);                             /* extern */
-s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+s32 StageContext_Allocate(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK StageContext_Activate(s32);                         /* extern */
 M2C_UNK StageContext_Deactivate();                            /* extern */
 M2C_UNK func_8002602C();                            /* extern */
@@ -1602,7 +1602,7 @@ s32 func_883059F0(s32 arg0, s32 arg1) {
 
     main_pool_push_state(0x424F4F4B);
     Gfx_InitDisplayListBuffers(0x14000, 0);
-    sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
+    sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     ResourceManager_Init(7);
     D_8800687C = Font_Init(0x1C, 0);
     Font_DisableGlyphClipping();

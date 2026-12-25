@@ -78,7 +78,7 @@ extern EntryCache186690 *D_882347C4;
 
 
 extern u8 D_882347B8[];
-extern void func_8821B498(s32 arg0);
+extern void StorageList_BuildPointers(s32 arg0);
 void StorageList_Initialize(struct MemPool3A00 *pool) {
     u8 *handle;
 
@@ -87,7 +87,7 @@ void StorageList_Initialize(struct MemPool3A00 *pool) {
     D_882347B0 = 0;
     D_882347B4 = 0;
     D_882347C0 = 0;
-    func_8821B498(1);
+    StorageList_BuildPointers(1);
     D_882345F4 = *(u8 **)D_88234750;
     D_882347B8[0] = 1;
     D_882347B8[1] = 2;

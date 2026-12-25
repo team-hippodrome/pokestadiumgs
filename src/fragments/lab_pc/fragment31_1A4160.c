@@ -40,9 +40,9 @@ void func_88230FF4(void) {
     func_88230D80(&half, &alpha);
     Font_SetActive(4, 1);
     if (half < D_8800EF58) {
-        func_88217DA8(D_882349C0->x, D_882349C0->y, D_882349C0->unk_00[0], D_882349C0->unk_00[1], alpha);
+        StorageList_DrawCategoryLabel(D_882349C0->x, D_882349C0->y, D_882349C0->unk_00[0], D_882349C0->unk_00[1], alpha);
     } else {
-        func_88217DA8(D_882349C0->x, D_882349C0->y, (**(u8 ***)D_882345F4)[8], (*(u8 **)D_882345F4)[4], -alpha);
+        StorageList_DrawCategoryLabel(D_882349C0->x, D_882349C0->y, (**(u8 ***)D_882345F4)[8], (*(u8 **)D_882345F4)[4], -alpha);
     }
 }
 

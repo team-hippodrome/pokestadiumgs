@@ -219,7 +219,7 @@ s32 BattleAnim_SurfCompleteImmediately(void) {
 void func_84156CC4(void) {
 }
 
-extern void func_8415CC74(f32, f32, f32, f32, f32, f32, s16, u8, u8, u8, u8, u8, u8, u8, f32, f32, f32, s16);
+extern void Radial20_StartZVelocityWave(f32, f32, f32, f32, f32, f32, s16, u8, u8, u8, u8, u8, u8, u8, f32, f32, f32, s16);
 
 /* Emits one blue-cyan Z-velocity wave Radial20 ribbon for trapping moves (Bind, Wrap, Constrict). */
 void BattleAnim_StartEffect19Radial20_EmitVariantD(void) {
@@ -240,7 +240,7 @@ void BattleAnim_StartEffect19Radial20_EmitVariantD(void) {
     vy += 6.0f;
     scale = BattleAnim_EffectSecondaryOwnerModelScale();
     randomY = guRandom();
-    func_8415CC74(x, y, z, vx, (((randomY % 4) * 0.01f) + vy) - 0.02f, (vz - (((randomZ = guRandom()) % 5) * 0.3f)) + 0.6f, 2, 100, 200, 255, 200, 0, 100, 200, 0.1f, scale, 4.0f * scale, 60);
+    Radial20_StartZVelocityWave(x, y, z, vx, (((randomY % 4) * 0.01f) + vy) - 0.02f, (vz - (((randomZ = guRandom()) % 5) * 0.3f)) + 0.6f, 2, 100, 200, 255, 200, 0, 100, 200, 0.1f, scale, 4.0f * scale, 60);
 }
 
 /* Initializes the trapping lasso Radial20 pool (Bind, Wrap, Constrict use) and emits the first ribbon. */
@@ -345,7 +345,7 @@ void BattleAnim_TrapResidualStrip400_Draw(void) {
     EMIT_GFX(temp) D_800D0510 = func_8415C2E0(D_800D0510);
 }
 
-extern void func_84162798(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, f32, s16);
+extern void TexturedRibbonSheet_Start(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, f32, s16);
 /* Emits one yellow jittered Swift star projectile and ribbon sheet aimed from attacker to target. */
 void BattleAnim_StartEffect7TexturedRibbonSheet_Emit(void) {
     f32 jitterX;
@@ -373,15 +373,15 @@ void BattleAnim_StartEffect7TexturedRibbonSheet_Emit(void) {
     random = guRandom();
     jitterZ = 30.0f - (random % 60);
     z += scale * jitterZ;
-    func_84162798(x, y, z, vx, vy, vz, 255, 255, 0, 60, 0.3f, 30);
+    TexturedRibbonSheet_Start(x, y, z, vx, vy, vz, 255, 255, 0, 60, 0.3f, 30);
 }
 
-extern void func_84162660(void);
+extern void TexturedRibbonSheet_Init(void);
 /* Initializes the Swift TexturedRibbonSheet pool and emits the first star ribbon. */
 void BattleAnim_StartEffect7TexturedRibbonSheet_Init(void) {
     sSwiftEmitTimer = 0;
     BattleAnim_ResetSharedEffectMatrix();
-    func_84162660();
+    TexturedRibbonSheet_Init();
     BattleAnim_StartEffect7TexturedRibbonSheet_Emit();
 }
 
@@ -394,7 +394,7 @@ s32 BattleAnim_StartEffect7TexturedRibbonSheet_Update(void) {
     if (sSwiftEmitTimer < 0x6EA && (sSwiftEmitTimer % 3) == 0) {
         BattleAnim_StartEffect7TexturedRibbonSheet_Emit();
     }
-    return func_84162C88();
+    return TexturedRibbonSheet_IsComplete();
 }
 
 extern s32 func_84162DE8();
@@ -411,7 +411,7 @@ void BattleAnim_StartEffect7TexturedRibbonSheet_Draw(void) {
     EMIT_GFX(temp) D_800D0510 = func_84162DE8(D_800D0510);
 }
 
-extern void func_8415C884(f32, f32, f32, f32, f32, f32, s16, u8, u8, u8, u8, u8, u8, u8, f32, f32, f32, s16);
+extern void Radial20_StartYVelocityWave(f32, f32, f32, f32, f32, f32, s16, u8, u8, u8, u8, u8, u8, u8, f32, f32, f32, s16);
 /* Emits one white Y-velocity wave Radial20 strand for String Shot and Spider Web. */
 void BattleAnim_StartEffect33Radial20_Emit(void) {
     f32 x;
@@ -431,7 +431,7 @@ void BattleAnim_StartEffect33Radial20_Emit(void) {
     vy += 6.0f;
     scale = BattleAnim_EffectSecondaryOwnerModelScale();
     randomY = guRandom();
-    func_8415C884(
+    Radial20_StartYVelocityWave(
         x, y, z, vx, (((randomY % 5) * 0.1f) + vy) - 0.2f, (vz - (((randomZ = guRandom()) % 5) * 0.3f)) + 0.6f,
         2, 255, 255, 255, 100, 100,
         150, 150, 0.1f, scale, 3.0f * scale, 60);
@@ -555,7 +555,7 @@ void BattleAnim_StartEffect98Radial20_EmitVariantD(void) {
     vy += 6.0f;
     scale = BattleAnim_EffectSecondaryOwnerModelScale();
     randomY = guRandom();
-    func_8415CC74(x, y, z, vx, (((randomY % 4) * 0.01f) + vy) - 0.02f, (vz - (((randomZ = guRandom()) % 5) * 0.3f)) + 0.6f, 2, 255, 255, 100, 255, 150, 150, 0, 0.1f, scale, 4.0f * scale, 60);
+    Radial20_StartZVelocityWave(x, y, z, vx, (((randomY % 4) * 0.01f) + vy) - 0.02f, (vz - (((randomZ = guRandom()) % 5) * 0.3f)) + 0.6f, 2, 255, 255, 100, 255, 150, 150, 0, 0.1f, scale, 4.0f * scale, 60);
 }
 
 /* Initializes the Disable use-phase Radial20 pool and emits the first yellow ribbon. */
@@ -591,12 +591,12 @@ void BattleAnim_StartEffect98Radial20_Draw(void) {
     EMIT_GFX(temp) D_800D0510 = func_8415DBBC(D_800D0510);
 }
 
-extern void func_84166130(void);
+extern void TrailEffectPool_Init(void);
 /* Initializes the 26-slot TrailEffectPool for Razor Leaf. */
 void BattleAnim_StartEffect11Trail50Alt_Init(void) {
     sRazorLeafEmitTimer = 0;
     BattleAnim_ResetSharedEffectMatrix();
-    func_84166130();
+    TrailEffectPool_Init();
 }
 
 /* Spawns a jittered Razor Leaf projectile every even frame and updates the trail pool. */
@@ -647,7 +647,7 @@ void BattleAnim_StartEffect11Trail50Alt_Draw(void) {
 void BattleAnim_StartEffect57Trail50_Init(void) {
     sPetalDanceEmitTimer = 0;
     BattleAnim_ResetSharedEffectMatrix();
-    func_84166130();
+    TrailEffectPool_Init();
 }
 
 /* Spawns a jittered Petal Dance projectile every even frame and updates the trail pool. */
@@ -1033,11 +1033,11 @@ void BattleAnim_StartEffect26DoubleTextureTrail_Emit(void) {
         0);
 }
 
-extern void func_84166F60(void);
+extern void DoubleTextureTrail_InitPool(void);
 /* Initializes the DoubleTextureTrail pool and seeds Aurora Beam. */
 void BattleAnim_StartEffect26DoubleTextureTrail_Init(void) {
     BattleAnim_ResetSharedEffectMatrix();
-    func_84166F60();
+    DoubleTextureTrail_InitPool();
     BattleAnim_StartEffect26DoubleTextureTrail_Emit();
 }
 
@@ -1085,23 +1085,23 @@ void BattleAnim_StartEffect47SixSlotTrail_Emit(void) {
         &sIceBeamRibbonCombineC1, &sIceBeamRibbonCombineC2);
 }
 
-extern void func_84168540(void);
+extern void BattleAnim_SixSlotTrail_ResetPool(void);
 /* Initializes the SixSlotTrail pool and emits the first Ice Beam ribbon. */
 void BattleAnim_StartEffect47SixSlotTrail_Init(void) {
     sIceBeamEmitTimer = 0;
     BattleAnim_ResetSharedEffectMatrix();
-    func_84168540();
+    BattleAnim_SixSlotTrail_ResetPool();
     BattleAnim_StartEffect47SixSlotTrail_Emit();
 }
 
-extern s32 func_84169040(void);
+extern s32 BattleAnim_SixSlotTrail_UpdateAll(void);
 /* Emits a new Ice Beam ribbon every 10 frames and updates all active SixSlotTrail slots. */
 s32 BattleAnim_StartEffect47SixSlotTrail_Update(void) {
     sIceBeamEmitTimer++;
     if ((sIceBeamEmitTimer % 10) == 0) {
         BattleAnim_StartEffect47SixSlotTrail_Emit();
     }
-    return func_84169040();
+    return BattleAnim_SixSlotTrail_UpdateAll();
 }
 
 extern s32 BattleAnim_SixSlotTrail_DrawAll();
@@ -1151,7 +1151,7 @@ void BattleAnim_StartEffect4DoubleTextureTrail_Emit(void) {
 /* Initializes the DoubleTextureTrail pool and seeds Psybeam. */
 void BattleAnim_StartEffect4DoubleTextureTrail_Init(void) {
     BattleAnim_ResetSharedEffectMatrix();
-    func_84166F60();
+    DoubleTextureTrail_InitPool();
     BattleAnim_StartEffect4DoubleTextureTrail_Emit();
 }
 
@@ -1206,7 +1206,7 @@ void BattleAnim_StartEffect77DoubleTextureTrail_Emit(void) {
 /* Initializes the DoubleTextureTrail pool and seeds unused cyan-white beam slot 19. */
 void BattleAnim_StartEffect77DoubleTextureTrail_Init(void) {
     BattleAnim_ResetSharedEffectMatrix();
-    func_84166F60();
+    DoubleTextureTrail_InitPool();
     BattleAnim_StartEffect77DoubleTextureTrail_Emit();
 }
 
@@ -1253,7 +1253,7 @@ void BattleAnim_StartEffect70DoubleTextureTrail_Emit(void) {
 /* Initializes the DoubleTextureTrail pool and seeds SolarBeam. */
 void BattleAnim_StartEffect70DoubleTextureTrail_Init(void) {
     BattleAnim_ResetSharedEffectMatrix();
-    func_84166F60();
+    DoubleTextureTrail_InitPool();
     BattleAnim_StartEffect70DoubleTextureTrail_Emit();
 }
 
@@ -1338,9 +1338,9 @@ void BattleAnim_StartEffect39CombinedTrail_EmitSixSlot(void) {
 /* Initializes both DoubleTextureTrail and SixSlotTrail pools and seeds Hyper Beam. */
 void BattleAnim_StartEffect39CombinedTrail_Init(void) {
     BattleAnim_ResetSharedEffectMatrix();
-    func_84166F60();
+    DoubleTextureTrail_InitPool();
     BattleAnim_StartEffect39CombinedTrail_EmitDoubleTe();
-    func_84168540();
+    BattleAnim_SixSlotTrail_ResetPool();
     BattleAnim_StartEffect39CombinedTrail_EmitSixSlot();
 }
 
@@ -1350,7 +1350,7 @@ void BattleAnim_StartEffect39CombinedTrail_Update(void) {
     if ((sHyperBeamEmitTimer % 10) == 0) {
         BattleAnim_StartEffect39CombinedTrail_EmitSixSlot();
     }
-    func_84169040();
+    BattleAnim_SixSlotTrail_UpdateAll();
     func_841677C4();
 }
 

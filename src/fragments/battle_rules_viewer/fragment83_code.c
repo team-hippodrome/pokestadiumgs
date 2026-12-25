@@ -73,34 +73,32 @@ void func_82C003F8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     Texture_Draw(arg0, arg1, value, 0, 0);
 }
 
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_82C00444(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     if ((arg2 < 0x20) || (arg3 < 0x20)) return;
     func_82C003BC(0x101, 4);
-    func_80044270(arg0, arg1, arg2 - 16, 16, 0, 0, 1024, 1024, 0);
-    func_80044270(arg0, arg1 + 16, arg2 - 16, arg3 - 32, 0, 480, 1024, 0, 0);
-    func_80044270(arg0 + arg2 - 16, arg1, 16, 16, 0, 512, 1024, 1024, 0);
-    func_80044270(arg0 + arg2 - 16, arg1 + 16, 16, arg3 - 32, 0, 992, 1024, 0, 0);
-    func_80044270(arg0, arg1 + arg3 - 16, arg2 - 16, 16, 0, 1024, 1024, 1024, 0);
-    func_80044270(arg0 + arg2 - 16, arg1 + arg3 - 16, 16, 16, 0, 1536, 1024, 1024, 0);
+    GfxRect_DrawTextured(arg0, arg1, arg2 - 16, 16, 0, 0, 1024, 1024, 0);
+    GfxRect_DrawTextured(arg0, arg1 + 16, arg2 - 16, arg3 - 32, 0, 480, 1024, 0, 0);
+    GfxRect_DrawTextured(arg0 + arg2 - 16, arg1, 16, 16, 0, 512, 1024, 1024, 0);
+    GfxRect_DrawTextured(arg0 + arg2 - 16, arg1 + 16, 16, arg3 - 32, 0, 992, 1024, 0, 0);
+    GfxRect_DrawTextured(arg0, arg1 + arg3 - 16, arg2 - 16, 16, 0, 1024, 1024, 1024, 0);
+    GfxRect_DrawTextured(arg0 + arg2 - 16, arg1 + arg3 - 16, 16, 16, 0, 1536, 1024, 1024, 0);
 }
 
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_82C00624(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     if (arg2 < 6 || arg3 < 6) return;
     func_82C003BC(0x101,5);
-    func_80044270(arg0,arg1,3,arg3-3,0,0,0x400,0x400,0); func_80044270(arg0+3,arg1,arg2-6,3,0x40,0,0,0x400,0); func_80044270(arg0+arg2-3,arg1,3,arg3-3,0x60,0,0x400,0x400,0);
-    func_80044270(arg0,arg1+arg3-3,3,3,0xC0,0,0x400,0x400,0); func_80044270(arg0+3,arg1+arg3-3,arg2-6,3,0x100,0,0,0x400,0); func_80044270(arg0+arg2-3,arg1+arg3-3,3,3,0x60,0,0x400,0x400,0);
+    GfxRect_DrawTextured(arg0,arg1,3,arg3-3,0,0,0x400,0x400,0); GfxRect_DrawTextured(arg0+3,arg1,arg2-6,3,0x40,0,0,0x400,0); GfxRect_DrawTextured(arg0+arg2-3,arg1,3,arg3-3,0x60,0,0x400,0x400,0);
+    GfxRect_DrawTextured(arg0,arg1+arg3-3,3,3,0xC0,0,0x400,0x400,0); GfxRect_DrawTextured(arg0+3,arg1+arg3-3,arg2-6,3,0x100,0,0,0x400,0); GfxRect_DrawTextured(arg0+arg2-3,arg1+arg3-3,3,3,0x60,0,0x400,0x400,0);
 }
 
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_82C00804(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     u16 scale;
 
     if (arg2 > 0 && arg3 > 0) {
         func_82C003BC(0x102, 0);
         scale = 0x10000 / arg2;
-        func_80044270(arg0, arg1, arg2, arg3, 0, 0, scale, 0, 0);
+        GfxRect_DrawTextured(arg0, arg1, arg2, arg3, 0, 0, scale, 0, 0);
     }
 }
 
@@ -415,7 +413,6 @@ void func_82C01E24(void) {
     }
 }
 
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_82C01E98(void) {
     s32 i;
     s32 y;
@@ -433,7 +430,7 @@ void func_82C01E98(void) {
                 } else {
                     func_82C00078(D_82C04924, 0xFF);
                 }
-                func_80044270((s16)(px[0] + 0x36), (s16)(px[1] + y + 0x31), 0x18, 0x14, 0, 0, 0x400, 0x400, 0);
+                GfxRect_DrawTextured((s16)(px[0] + 0x36), (s16)(px[1] + y + 0x31), 0x18, 0x14, 0, 0, 0x400, 0x400, 0);
                 i++;
                 y += 0x1A;
             } while (i < *(u8 *)((u8 *)&D_82C04C38 + 3));

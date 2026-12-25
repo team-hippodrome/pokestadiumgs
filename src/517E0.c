@@ -1260,11 +1260,11 @@ void Save_IncrementRecordEntryCount(s32 arg0, s32 arg1) {
         Save_SetTypedRecordFlags(arg0, (u8 *) arg1, 2);
     }
 }
-extern void func_80062614(void);
-/* Calls func_80062614; Deck_ReadSaveEntry calls it with two arguments it ignores for mail record entries (0x16, 0x17).
+extern void GbMail_ImportRecord(void);
+/* Calls GbMail_ImportRecord; Deck_ReadSaveEntry calls it with two arguments it ignores for mail record entries (0x16, 0x17).
  * pj64 (Dec 20 hunt on a382167): hit in scene "lab pc list", called from Deck_ReadSaveEntry+0x154. */
 void func_80053A30(void) {
-    func_80062614();
+    GbMail_ImportRecord();
 }
 
 /* Unpacks a stored record 0x1B entry (arg1) into arg0: its name (GbText_DecodeString), word 0x0C and six Pokemon expanded

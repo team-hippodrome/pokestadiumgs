@@ -257,7 +257,7 @@ void AudioScript_SeqLayerFree(void *arg0, s32 arg1) {
 }
 
 void AudioScript_SeqLayerFree();
-void func_8001AAD8();
+void AudioList_ClearNotePool();
 // Same code as Majora's Mask AudioScript_SequenceChannelDisable.
 void AudioScript_SequenceChannelDisable(s32 arg0)
 {
@@ -272,7 +272,7 @@ void AudioScript_SequenceChannelDisable(s32 arg0)
     i++;
   }
   while (i != 6);
-  func_8001AAD8(&channel->notePool);
+  AudioList_ClearNotePool(&channel->notePool);
   channel->enabled = 0;
 }
 

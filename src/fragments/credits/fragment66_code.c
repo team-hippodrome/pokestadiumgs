@@ -846,7 +846,7 @@ void func_82E028D0(void) {
 /* mkdraft:func_82E0292C begin */
 extern s32 Save_EnsureBankLoaded(s32);
 extern void Save_GetRoundProgress(void *, s32);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern s32 func_8004C4B0(s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern void StageContext_Activate(s32);
@@ -867,7 +867,7 @@ s32 func_82E0292C(s32 arg0, s16 *arg1) {
     }
     main_pool_push_state(0x454E4447);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    configuration = func_800082E0(1, 1, 2, 0, 2, 1);
+    configuration = StageContext_Allocate(1, 1, 2, 0, 2, 1);
     ResourceManager_Init(0x107);
     func_8004C4B0(0x35);
     D_82E05930 = Font_Init(0x3F, 0);

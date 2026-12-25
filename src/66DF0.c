@@ -9,7 +9,7 @@ extern void _bzero(void *, s32);
 
 
 extern SceneConfig661F0 D_8009DED0;
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern void *Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
 extern void *func_8006C58C(void);
@@ -43,7 +43,7 @@ void Game_State06_Academy(void) {
             fragment_a = (((u32)D_8AC00000 & 0x0FF00000) >> 20) - 16;
             fragment_b = (((u32)D_8AF00000 & 0x0FF00000) >> 20) - 16;
             Audio_SetModeBlocking(4, 0, 0);
-            func_800355E4(7);
+            Audio_RequestIfChanged(7);
             Fragment_Load(fragment_a, fragment43_ROM_START, fragment43_ROM_END);
             value = Fragment_LoadAndCall(fragment_b, fragment44_ROM_START, fragment44_ROM_END, mode, (u32)context->unk_30);
             switch (value) {
@@ -103,7 +103,7 @@ void Game_State06_Academy(void) {
             Audio_SelectStageAudioConfig((u16)BattleSetup_GetStage());
             state = 5;
             Audio_SetModeBlocking(8, 18, 0);
-            func_800355E4(90);
+            Audio_RequestIfChanged(90);
             Fragment_Load(fragment_a, fragment27_ROM_START, fragment27_ROM_END);
             value = BattleSetup_GetStage();
             Fragment_LoadAndCall(fragment_b, fragment79_ROM_START, fragment79_ROM_END, value, (u32)BattleSetup_BuildBattleArgs());

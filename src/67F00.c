@@ -348,7 +348,7 @@ void BattleSetup_SetStage(s32);
 void *BattleSetup_BuildOrderSelectArgs(void);
 s32 BattleSetup_GetStage(void);
 void Audio_SelectStageAudioConfig(u16);
-void func_800355E4(s32);
+void Audio_RequestIfChanged(s32);
 void *BattleSetup_BuildBattleArgs(void);
 s32 func_8006C644(void);
 s32 BattleSetup_IsFinalBattle(void);
@@ -496,7 +496,7 @@ void Game_State09_GymLeaderCastle(void) {
             } else {
                 Audio_SetModeBlocking(8, sp2C4, BattleSetup_GetBattleIndex() + 1);
             }
-            func_800355E4(0x5A);
+            Audio_RequestIfChanged(0x5A);
             Fragment_Load((((u32)D_81100000 & 0x0FF00000) >> 20) - 0x10, fragment27_ROM_START, fragment28_ROM_START);
             temp_s0_3 = BattleSetup_GetStage();
             if (temp_s0_3 >= 0) {

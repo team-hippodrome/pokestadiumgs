@@ -365,7 +365,7 @@ void WidgetState_Update(Fragment4StateView *state) {
     }
 }
 
-extern void func_81800A90(void);
+extern void Gfx_SetupOrthoProjection(void);
 extern void func_81600B30(s32);
 void WidgetDefinitions_Draw(Fragment4StateView *state) {
     Fragment4DrawResourceView *resource;
@@ -380,7 +380,7 @@ void WidgetDefinitions_Draw(Fragment4StateView *state) {
         if (context != 0) {
             func_81600B30(context);
         }
-        func_81800A90();
+        Gfx_SetupOrthoProjection();
         while (*list != NULL) {
             resource = (Fragment4DrawResourceView *)func_818054D0(*list, state->unk_1F);
             if (resource->draw != NULL) {
@@ -401,8 +401,8 @@ void WidgetDefinitions_Draw(Fragment4StateView *state) {
 
 extern void func_818042E4(void *, void *, void *, f32, s32);
 extern void func_81804534(void *, void *, s32, f32, s32);
-extern s32 func_81803BE8(void *, void *);
-extern u8 *func_81803BB8(void *, void *);
+extern s32 WidgetSelection_GetMask(void *, void *);
+extern u8 *WidgetSelection_GetValuePointer(void *, void *);
 void WidgetSelection_ResetFlaggedVariant(s32 arg0, s32 arg1) {
     u8 *resource;
     void *script;
@@ -510,8 +510,8 @@ void WidgetResources_DrawSelection(s32 arg0, s32 arg1, s32 arg2) {
     if (resource->unk_20 != NULL) {
         func_818042E4(resource->unk_20, (void *)arg2, (void *)arg1, weight, resource->comparison_key != -2 && weight > 0.99f);
         if (*(s32 *)resource->unk_20 != 0 && weight > D_81805FD0) {
-            mask = func_81803BE8(resource->unk_20, (void *)arg1);
-            value = *func_81803BB8(resource->unk_20, (void *)arg1);
+            mask = WidgetSelection_GetMask(resource->unk_20, (void *)arg1);
+            value = *WidgetSelection_GetValuePointer(resource->unk_20, (void *)arg1);
             if (((Fragment4SelectionFlags *)((u8 *)resource->unk_20 + 16))->hide_masked_selection == 0 ||
                 (mask & (1U << (value - 1))) == 0) {
                 func_81804534(resource->unk_20, (void *)arg2, value, weight, resource->comparison_key != -2 && func_81804A20((u8 *)arg1) != 0);
@@ -522,7 +522,7 @@ void WidgetResources_DrawSelection(s32 arg0, s32 arg1, s32 arg2) {
 
 extern void func_81802EA0(void *, s32, s32, s32, s32);
 extern void func_81803558(u8 *, u8 *, f32, s32);
-extern void func_81803964(u8 *, u8 *, f32, s32);
+extern void WidgetTexture_DrawRecord(u8 *, u8 *, f32, s32);
 void WidgetResources_DrawRecords(s32 arg0, s32 arg1, s32 arg2) {
     Fragment4ResourceView *resource;
     u8 *first;
@@ -548,7 +548,7 @@ void WidgetResources_DrawRecords(s32 arg0, s32 arg1, s32 arg2) {
     }
     if (second != NULL) {
         while (*(s16 *)second >= 0) {
-            func_81803964(second, (u8 *)arg2, weight, 0);
+            WidgetTexture_DrawRecord(second, (u8 *)arg2, weight, 0);
             second += 32;
         }
     }

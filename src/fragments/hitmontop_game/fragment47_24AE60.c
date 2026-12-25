@@ -186,7 +186,7 @@ void func_86004F2C(void *arg0, void *arg1, Fragment47Vec3d *arg2)
     }
 }
 
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern s32 ResourceManager_LoadTextureFile(u16 arg0);
 extern s32 func_8600062C();
 extern void func_87F00030(void);
@@ -222,7 +222,7 @@ void func_86004FDC(void *state, void *resource) {
     {
         void *allocation;
         allocation = MainPool_AllocState(main_pool_get_available(), 0);
-        *(void **)((u8 *)state + 0x6660) = func_80040E80(allocation, (u32)D_8600D238);
+        *(void **)((u8 *)state + 0x6660) = process_geo_layout(allocation, (u32)D_8600D238);
         MainPool_FinalizeAllocation(allocation);
     }
     func_8600CD10((u8 *)state + 0x8128, *(void **)((u8 *)state + 0x7580));
@@ -922,7 +922,7 @@ extern void func_86005CB4(s32, f64, s32);
 extern s32 func_87F006AC(void);
 extern void func_87F006BC(void);
 extern s32 func_87F00930(void);
-extern void func_800279C4(s32);
+extern void Audio_PlayDefaultSound(s32);
 void func_8600666C(s32 state) {
     s32 count;
     s32 i;
@@ -940,10 +940,10 @@ void func_8600666C(s32 state) {
         }
         switch (func_87F006AC()) {
             case 1:
-                func_800279C4(12032);
+                Audio_PlayDefaultSound(12032);
                 break;
             case 2:
-                func_800279C4(12033);
+                Audio_PlayDefaultSound(12033);
                 break;
             case 3:
                 func_86007648(state, 3);
@@ -978,7 +978,7 @@ void func_86006774(s32 arg0) {
     }
 }
 
-extern void func_87F0A098(void *, s32, s32, s32, s32, s32, s32);
+extern void Fragment64_StartPlayerPanel(void *, s32, s32, s32, s32, s32, s32);
 void func_8600688C(u8 *arg0) {
     s32 flags[4];
     s32 all;
@@ -990,9 +990,9 @@ void func_8600688C(u8 *arg0) {
         all = all && flags[i];
     }
     if (all) {
-        func_87F0A098(arg0 + 0x751C, *(s32 *)(arg0 + 0x7580), 1, 0, 0, 0, 0);
+        Fragment64_StartPlayerPanel(arg0 + 0x751C, *(s32 *)(arg0 + 0x7580), 1, 0, 0, 0, 0);
     } else {
-        func_87F0A098(arg0 + 0x751C, *(s32 *)(arg0 + 0x7580), 1, flags[0], flags[1], flags[2], flags[3]);
+        Fragment64_StartPlayerPanel(arg0 + 0x751C, *(s32 *)(arg0 + 0x7580), 1, flags[0], flags[1], flags[2], flags[3]);
     }
 }
 
@@ -1151,7 +1151,7 @@ void func_86006D64(s32 state) {
 
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern void Texture_Draw(s32, s32, s32, s32, s32);
-extern void func_8003C6B8(s32);
+extern void Geo_RenderRootNode(s32);
 extern void func_8600AB6C(s32, s32, void *);
 extern f32 func_87C039D4(void *, void *, f32 *);
 extern void func_86000C6C(u8 *, s32, void *, f32, f32);
@@ -1189,7 +1189,7 @@ void func_86006F20(u8 *arg0) {
         if (func_87F00930() == 0) {
             GeoRender_AdvanceFrameCounter();
         }
-        func_8003C6B8(*(s32 *)(arg0 + 0x6660));
+        Geo_RenderRootNode(*(s32 *)(arg0 + 0x6660));
         i = 0;
         if ((*(u8 *)(*(u8 **)(arg0 + 0x7580) + US_JP(0x2180, 0x2018)) == 4) == 0) {
             for (i = 0; i < 4; i++) {
@@ -1218,10 +1218,10 @@ void func_86006F20(u8 *arg0) {
             if (delta != ((struct { u8 pad[0xAF5C]; s32 x; } *)arg0)->x) {
                 if (delta != 0) {
                     if (delta == 1 || delta == 2 || delta == 3) {
-                        func_800279C4(0xCF00);
+                        Audio_PlayDefaultSound(0xCF00);
                     }
                 } else {
-                    func_800279C4(0xCF06);
+                    Audio_PlayDefaultSound(0xCF06);
                 }
                 ((struct { u8 pad[0xAF5C]; s32 x; } *)arg0)->x = delta;
             }
@@ -1281,7 +1281,6 @@ void func_86007300(s32 arg0) {
 extern void func_86001BFC();
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
-extern void Audio_PlayDefaultSound(s32);
 void func_8600734C(s32 arg0) {
     s32 i;
     Func8600734CRecord *selected;

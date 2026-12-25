@@ -68,7 +68,7 @@ void func_81602240(f32 x, f32 y, f32 width, f32 height, s16 s, s16 t, f32 hscale
                             (s16)((vscale * 1024.0f) + ((vscale * 1024.0f > 0.0f) ? 0.5f : -0.5f)));
 }
 
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 
 void Fragment11_SetClippedScissor(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     if (arg3 < 0) {
@@ -77,7 +77,7 @@ void Fragment11_SetClippedScissor(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 
     if (arg4 < 0) {
         arg4 = 0;
     }
-    func_80006F70(arg0, arg1, arg2, arg3, arg4);
+    Gfx_SetScissorRect(arg0, arg1, arg2, arg3, arg4);
 }
 extern s32 ResourceManager_GetTexture(s32, s32);
 s32 func_81602940(s32 arg0) {
@@ -356,7 +356,7 @@ s32 func_81603368(s32 arg0) {
 }
 
 extern s32 func_8005D8CC(s32);
-extern s32 func_8005F37C(u8, u16 *, u8 *, u8 *, u8 *);
+extern s32 GbSave_ReadRtcTimeWithSavedOffset(u8, u16 *, u8 *, u8 *, u8 *);
 extern s32 func_8005DE68(s32);
 extern s32 func_8005DE8C(s32);
 extern s32 func_8005DDF8(s32);
@@ -389,7 +389,7 @@ s32 func_81603404(s32 arg0, s32 arg1)
     if (new_var == 2) {
         return 3;
     }
-    if ((arg1 & 0x80) && func_8005F37C((u8)arg0, &out0, &out1, &out2, &out3)) {
+    if ((arg1 & 0x80) && GbSave_ReadRtcTimeWithSavedOffset((u8)arg0, &out0, &out1, &out2, &out3)) {
         return 1;
     }
     if ((arg1 & 8) && !func_8005DE68(arg0)) {

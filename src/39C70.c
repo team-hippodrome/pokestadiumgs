@@ -364,7 +364,7 @@ void Geo_NodeCamera(S1_GraphNode *arg0) {
 
     D_80094908 = arg;
     if ((arg->unk_CC.unk_00 != 1) && (arg->unk_00.unk_0C != NULL)) {
-        func_8003A2C8(&arg->unk_00);
+        Geo_ProcessNodeChildren(&arg->unk_00);
     }
     GeoOverlay_Draw(&arg->unk_CC, temp_s2);
     Gfx_ApplyScissorRect(&D_800D0510);
@@ -542,9 +542,9 @@ void Geo_NodeUpdateLights(S1_GraphNode *root) {
 }
 
 /* mkdraft:Geo_NodeModelContext begin */
-extern void func_800390D8(Mtx *);
-extern void func_8003D888(s16, Mtx *);
-extern void func_8003A370(s32);
+extern void GeoRender_CommitMatrix(Mtx *);
+extern void GeoRender_SubmitMaterial(s16, Mtx *);
+extern void Geo_PrepareChildren(s32);
 
 
 /* Model context node (type 0xE). When the current model has flag 2 it first draws the drop shadow
@@ -564,8 +564,8 @@ void Geo_NodeModelContext(unk_func_800384C0 *arg0) {
         Vec3s_SetComponents(&rotation, 0, D_8009491C->unk_01E.y, 0);
         MtxF_SetRotationTranslationF(D_80124F68.matrices[D_80124F68.top + 1].mf, &position, &rotation);
         D_80124F68.top++;
-        func_800390D8(NULL);
-        func_8003D888(0, D_80124F68.stack[D_80124F68.top]);
+        GeoRender_CommitMatrix(NULL);
+        GeoRender_SubmitMaterial(0, D_80124F68.stack[D_80124F68.top]);
         GeoRender_SubmitDisplayList((s32)D_1000D90, 1);
         D_80124F68.top--;
     }
@@ -574,9 +574,9 @@ void Geo_NodeModelContext(unk_func_800384C0 *arg0) {
     ((unk_func_800384C0 **)&D_8009491C)[1] = arg0;
     for (index = 0; index < 128; index++) D_80124D68[index] = 0;
     if (arg0->unk_28 & 1) {
-        func_8003A370((s32)arg0);
+        Geo_PrepareChildren((s32)arg0);
     }
-    func_8003A2C8(arg0);
+    Geo_ProcessNodeChildren(arg0);
     D_80094920 = NULL;
 }
 /* mkdraft:Geo_NodeModelContext end */
