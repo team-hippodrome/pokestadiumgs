@@ -40,14 +40,14 @@ void func_87E000D4(void) {
 
 void func_87E00100(s32 arg0) {
     *(s32 *)(*(u8 **)D_87E1BA20 + US_JP(0x21F8, 0x2090)) = arg0;
-    D_87E1BA20->unk_24 = 6;
+    D_87E1BA20->phase = 6;
     func_87E17F74(((u8 *)D_87E1BA20) + 0x2260, *(void **)D_87E1BA20);
 }
 
 extern void func_87E01EB0(u8 *);
 
 void func_87E00148(void) {
-    (D_87E1BA20->unk_24) = 0;
+    (D_87E1BA20->phase) = 0;
     func_87E01EB0(((u8 *)D_87E1BA20) + 0x28);
     func_87E015C0(0);
 }
@@ -55,9 +55,9 @@ void func_87E00148(void) {
 extern void func_87E03CEC(u8 *);
 extern void func_87F0F3E4(s32);
 void func_87E00184(void) {
-    func_87F0F3E4((((s32)D_87E1BA20->unk_00)));
+    func_87F0F3E4((((s32)D_87E1BA20->session)));
     func_87E03CEC(((u8 *)D_87E1BA20) + 0x2B0);
-    (D_87E1BA20->unk_24) = 1;
+    (D_87E1BA20->phase) = 1;
 }
 
 extern void func_87F0F390(s32);
@@ -68,7 +68,7 @@ void func_87E001CC(void) {
 
 
 void func_87E00204(void) {
-    (D_87E1BA20->unk_24) = 3;
+    (D_87E1BA20->phase) = 3;
     func_87E04A14(((u8 *)D_87E1BA20) + 0x4B8);
 }
 
@@ -91,23 +91,23 @@ s32 func_87E0023C(s32 arg0) {
 s32 func_87E0023C(s32);
 void func_87E015C0(s32 arg0);
 void func_87E0027C(void) {
-    (D_87E1BA20->unk_24) = 4;
-    func_87E06D8C(((u8 *)D_87E1BA20) + 0x734, (((s32)D_87E1BA20->unk_00)));
-    func_87E07AC4(((u8 *)D_87E1BA20) + 0x734, func_87E0023C((((s32)D_87E1BA20->unk_00))));
+    (D_87E1BA20->phase) = 4;
+    func_87E06D8C(((u8 *)D_87E1BA20) + 0x734, (((s32)D_87E1BA20->session)));
+    func_87E07AC4(((u8 *)D_87E1BA20) + 0x734, func_87E0023C((((s32)D_87E1BA20->session))));
     func_87E015C0(1);
 }
 
 extern void func_87E08BEC(u8 *, s32);
 
 void func_87E002E4(void) {
-    (D_87E1BA20->unk_24) = 5;
-    func_87E08BEC(((u8 *)D_87E1BA20) + 0x8C4, (((s32)D_87E1BA20->unk_00)));
+    (D_87E1BA20->phase) = 5;
+    func_87E08BEC(((u8 *)D_87E1BA20) + 0x8C4, (((s32)D_87E1BA20->session)));
 }
 
 extern void Audio_FadeOutMusic(s32);
 
 void func_87E00320(s32 *arg0) {
-    (D_87E1BA20->unk_1C) = 0xFF;
+    (D_87E1BA20->result) = 0xFF;
     *arg0 = 2;
     StageFade_StartFromTransparent(0xF);
     Audio_FadeOutMusic(0xF);
@@ -139,9 +139,9 @@ void func_87E00394(void) {
     D_87E1BA20->unk_04 = ResourceManager_LoadImage(18);
     D_87E1BA20->unk_08 = D_87E1BA20->unk_04;
     D_87E1BA20->unk_0C = D_87E1BA20->unk_04;
-    D_87E1BA20->unk_10 = 0;
-    D_87E1BA20->unk_14 = 0;
-    D_87E1BA20->unk_18 = 0;
+    D_87E1BA20->bgMode = 0;
+    D_87E1BA20->prevBgMode = 0;
+    D_87E1BA20->bgFade = 0;
     ModelRenderer_InitDisplayRoots();
     GeoNode_CreateContainer(NULL, &D_87E1B9C0);
     GeoNode_CreateContainer(NULL, &D_87E1B9D8);
@@ -157,14 +157,14 @@ void func_87E00394(void) {
             Audio_PlayMusic(72);
             break;
         case 1:
-            D_87E1BA20->unk_10 = 1;
-            D_87E1BA20->unk_18 = 9;
+            D_87E1BA20->bgMode = 1;
+            D_87E1BA20->bgFade = 9;
             func_87E0027C();
             func_87E00360();
             break;
         case 2:
-            D_87E1BA20->unk_10 = 1;
-            D_87E1BA20->unk_18 = 9;
+            D_87E1BA20->bgMode = 1;
+            D_87E1BA20->bgFade = 9;
             func_87E002E4();
             break;
         case 3:
@@ -187,7 +187,7 @@ void func_87E00394(void) {
 
 void func_87E00590(void) {
     GeoRender_AdvanceFrameCounter();
-    Geo_RenderRootNode((((s32)D_87E1BA20->unk_20)));
+    Geo_RenderRootNode((((s32)D_87E1BA20->geoRoot)));
 }
 
 
@@ -221,11 +221,11 @@ void func_87E0072C(void) {
     s32 i;
     f32 ratio;
 
-    if (D_87E1BA20->unk_18 == 9) {
-        func_87E00648(D_87E1BA20->unk_10);
+    if (D_87E1BA20->bgFade == 9) {
+        func_87E00648(D_87E1BA20->bgMode);
     } else {
-        func_87E00648(D_87E1BA20->unk_14);
-        ratio = (f32)(((u32)D_87E1BA20->unk_18)) / 9.0f;
+        func_87E00648(D_87E1BA20->prevBgMode);
+        ratio = (f32)(((u32)D_87E1BA20->bgFade)) / 9.0f;
 
         gDPPipeSync(D_800D0510++);
         gDPSetCycleType(D_800D0510++, G_CYC_1CYCLE);
@@ -234,7 +234,7 @@ void func_87E0072C(void) {
         gDPSetCombine(D_800D0510++, 0xFFD3FF, 0xFFA4FE7F);
 
         for (i = 0; i < 3; i++) {
-            if (i == D_87E1BA20->unk_10) {
+            if (i == D_87E1BA20->bgMode) {
                 gDPPipeSync(D_800D0510++);
                 {
                     Gfx *g = D_800D0510++;
@@ -242,13 +242,13 @@ void func_87E0072C(void) {
                     g->words.w1 = (u8)(255.0f * ratio);
                 }
 
-                switch (D_87E1BA20->unk_10) {
+                switch (D_87E1BA20->bgMode) {
                     case 2:
                         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFEFB7D);
                         gSPTextureRectangle(D_800D0510++, 0, 0, 320 << 2, 240 << 2, 0, 0, 0, 1024, 1024);
                         break;
                     case 0:
-                        Gfx_DrawTiledBackground(((s32 *)D_87E1BA20)[D_87E1BA20->unk_10 + 1]);
+                        Gfx_DrawTiledBackground(((s32 *)D_87E1BA20)[D_87E1BA20->bgMode + 1]);
                         break;
                     case 1:
                         func_87E005C0();
@@ -258,9 +258,9 @@ void func_87E0072C(void) {
         }
     }
 
-    D_87E1BA20->unk_18++;
-    if ((((u32)D_87E1BA20->unk_18)) >= 10) {
-        D_87E1BA20->unk_18 = 9;
+    D_87E1BA20->bgFade++;
+    if ((((u32)D_87E1BA20->bgFade)) >= 10) {
+        D_87E1BA20->bgFade = 9;
     }
 }
 
@@ -279,7 +279,7 @@ void func_87E00A84(void) {
     if (D_87E1BA20->unk_2E04 == 0) {
         func_87E11AB8();
     }
-    switch (D_87E1BA20->unk_24) {
+    switch (D_87E1BA20->phase) {
         case 4:
             func_87E079FC(((u8 *)D_87E1BA20) + 0x734);
             func_87E00590();
@@ -328,7 +328,7 @@ void func_87E00BDC(s32 *arg0) {
             func_87E00148();
             break;
         case 2:
-            D_87E1BA20->unk_1C = 0xFE;
+            D_87E1BA20->result = 0xFE;
             *arg0 = 2;
             StageFade_StartFromTransparent(5);
             break;
@@ -383,7 +383,7 @@ void func_87E00D54(void) {
     u8 *base;
 
     buttons = GbSave_GetPresentPortMask();
-    state = ((u8 *)D_87E1BA20->unk_00);
+    state = ((u8 *)D_87E1BA20->session);
     base = state;
     result = 0;
     for (i = 0; i < 4; i++) {
@@ -398,7 +398,7 @@ void func_87E00D54(void) {
         func_87E10EA8(6);
         func_87E10F2C(0);
     }
-    D_87E1BA20->unk_24 = 2;
+    D_87E1BA20->phase = 2;
     D_87E1BA20->unk_3114 = 0;
 }
 /* mkdraft:func_87E00D54 end */
@@ -487,7 +487,7 @@ void func_87E0101C(s32 *state) {
         case 0:
             switch (*(u8 *)(*(u8 **)D_87E1BA20 + US_JP(0x2180, 0x2018))) {
             case 0:
-                D_87E1BA20->unk_1C = *(s8 *)(*(u8 **)D_87E1BA20 + US_JP(0x2183, 0x201B));
+                D_87E1BA20->result = *(s8 *)(*(u8 **)D_87E1BA20 + US_JP(0x2183, 0x201B));
                 *state = 2;
                 StageFade_StartFromTransparent(5);
                 break;
@@ -521,7 +521,7 @@ void func_87E01128(s32 arg0) {
         func_87E13654();
         return;
     case 1:
-        D_87E1BA20->unk_1C = *(s8 *)(*(u8 **)D_87E1BA20 + US_JP(0x2183, 0x201B));
+        D_87E1BA20->result = *(s8 *)(*(u8 **)D_87E1BA20 + US_JP(0x2183, 0x201B));
         *(s32 *)arg0 = 2;
         StageFade_StartFromTransparent(5);
         return;
@@ -550,8 +550,8 @@ extern void func_87C037C0(void *, void *);
 extern void func_87F0DC4C(u8 *);
 
 void func_87E0123C(s32 *arg0) {
-    func_87C037C0(((u8 *)D_87E1BA20) + 12404, *(void **)(((u8 *)D_87E1BA20->unk_20) + 12));
-    switch (D_87E1BA20->unk_24) {
+    func_87C037C0(((u8 *)D_87E1BA20) + 12404, *(void **)(((u8 *)D_87E1BA20->geoRoot) + 12));
+    switch (D_87E1BA20->phase) {
         case 0:
             func_87E00C70(arg0);
             break;
@@ -659,7 +659,7 @@ s32 func_87E01424(s32 arg0, s32 arg1) {
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4D475345); // 'MGSE'
-    return D_87E1BA20->unk_1C;
+    return D_87E1BA20->result;
 }
 
 void func_87E015C0(s32 arg0)
@@ -668,12 +668,12 @@ void func_87E015C0(s32 arg0)
   if (((!D_87E1BA20) && (!D_87E1BA20)) && (!D_87E1BA20))
   {
   }
-  temp_v1 = D_87E1BA20->unk_10;
+  temp_v1 = D_87E1BA20->bgMode;
   if (arg0 != temp_v1)
   {
-    D_87E1BA20->unk_14 = temp_v1;
-    D_87E1BA20->unk_10 = arg0;
-    D_87E1BA20->unk_18 = 0;
+    D_87E1BA20->prevBgMode = temp_v1;
+    D_87E1BA20->bgMode = arg0;
+    D_87E1BA20->bgFade = 0;
   }
 }
 

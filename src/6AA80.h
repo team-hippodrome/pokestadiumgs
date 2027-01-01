@@ -119,10 +119,10 @@ typedef struct unk_8006C714_result {
 } unk_8006C714_result; /* size = 0x218 */
 
 typedef struct unk_D_8009DF70 {
-    /* 0x00 */ u16 unk_00;
+    /* 0x00 */ u16 mode;
     /* 0x02 */ s16 unk_02;
-    /* 0x04 */ u16 unk_04;
-    /* 0x06 */ s16 unk_06;
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ s16 rulesIndex;
     /* 0x08 */ s8 unk_08[4];
     /* 0x0C */ s32 unk_0C;
     /* 0x10 */ s16 unk_10;

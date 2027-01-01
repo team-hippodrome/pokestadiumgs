@@ -18,8 +18,8 @@ typedef struct {
 typedef struct {
     /* 0x00 */ s16 numSamplesAfterDownsampling;
     /* 0x02 */ s16 numSamples;
-    /* 0x04 */ s16 *unk_04;
-    /* 0x08 */ s16 *unk_08;
+    /* 0x04 */ s16 *toDownsampleLeft;
+    /* 0x08 */ s16 *toDownsampleRight;
     /* 0x0C */ s32 startPos;
     /* 0x10 */ s16 size;
     /* 0x12 */ s16 wrappedSize;

@@ -20,11 +20,11 @@ typedef struct unk_D_8130B06C_node {
     /* 0x4D9C */ u8 unk_4D9C[4];
 } unk_D_8130B06C_node; // size = 0x4DA0
 
-typedef struct unk_func_8130B06C {
-    /* 0x0000 */ s16 unk_0000[4];
-    /* 0x0008 */ unk_D_8130B06C_node unk_0008[3];
-    /* 0xE8E8 */ unk_D_8130B06C_node *unk_E8E8;
-    /* 0xE8EC */ struct unk_D_8130AEF4 *unk_E8EC;
+typedef struct Fragment14BoxView {
+    /* 0x0000 */ s16 color[4];
+    /* 0x0008 */ unk_D_8130B06C_node panels[3];
+    /* 0xE8E8 */ unk_D_8130B06C_node *current;
+    /* 0xE8EC */ struct unk_D_8130AEF4 *owner;
     /* 0xE8F0 */ f32 unk_E8F0;
     /* 0xE8F4 */ u8 unk_E8F4[US_JP(0xE8FC, 0xE86C) - US_JP(0xE8F4, 0xE864)];
     /* 0xE8FC */ f32 unk_E8FC;
@@ -32,13 +32,13 @@ typedef struct unk_func_8130B06C {
     /* 0xE904 */ f32 unk_E904;
     /* 0xE908 */ s32 unk_E908;
     /* 0xE90C */ s32 unk_E90C;
-    /* 0xE910 */ u8 unk_E910;
-    /* 0xE911 */ u8 unk_E911;
-    /* 0xE912 */ u8 unk_E912;
+    /* 0xE910 */ u8 controller;
+    /* 0xE911 */ u8 first;
+    /* 0xE912 */ u8 state;
     /* 0xE913 */ u8 unk_E913;
     /* 0xE914 */ u8 unk_E914;
     /* 0xE915 */ u8 unk_E915;
-} unk_func_8130B06C;
+} Fragment14BoxView;
 
 typedef struct { u8 bytes[8]; } B220J4Bytes;
 
@@ -258,22 +258,22 @@ typedef struct unk_D_81303648_slot {
     /* 0x080 */ u8 unk_080[US_JP(0xCE8 - 0x80, 0xCE0 - 0x78)];
 } unk_D_81303648_slot; // size = 0xCE8
 
-typedef struct unk_func_81303648 {
+typedef struct Fragment14PartyPanel {
     /* 0x0000 */ unk_D_81303648_slot slots[6];
     /* 0x4D70 */ u8 unk_4D70[US_JP(0x4D90, 0x4D60) - US_JP(0x4D70, 0x4D40)];
     /* 0x4D90 */ s16 unk_4D90;
     /* 0x4D92 */ u8 unk_4D92[US_JP(0x4DA0, 0x4D70) - US_JP(0x4D92, 0x4D62)];
-    /* 0x4DA0 */ unk_D_81303648_owner *unk_4DA0;
+    /* 0x4DA0 */ unk_D_81303648_owner *owner;
     /* 0x4DA4 */ f32 unk_4DA4;
     /* 0x4DA8 */ u8 unk_4DA8[US_JP(0x4DAC, 0x4D7C) - US_JP(0x4DA8, 0x4D78)];
-    /* 0x4DAC */ s32 unk_4DAC;
+    /* 0x4DAC */ s32 dirty;
     /* 0x4DB0 */ s32 unk_4DB0;
     /* 0x4DB4 */ s32 unk_4DB4;
     /* 0x4DB8 */ u8 unk_4DB8[US_JP(0x4DBC, 0x4D8C) - US_JP(0x4DB8, 0x4D88)];
     /* 0x4DBC */ s8 unk_4DBC;
-    /* 0x4DBD */ u8 unk_4DBD;
-    /* 0x4DBE */ u8 unk_4DBE[6];
-} unk_func_81303648;
+    /* 0x4DBD */ u8 state;
+    /* 0x4DBE */ u8 savedOrder[6];
+} Fragment14PartyPanel;
 
 typedef struct unk_func_81304A08_20 {
     /* 0x00 */ u8 unk_00;
@@ -308,18 +308,18 @@ typedef struct unk_D_81306F74_owner {
     /* 0x15370 */ u8 unk_15370[1];
 } unk_D_81306F74_owner;
 
-typedef struct unk_func_81306F74 {
-    /* 0x00000 */ s16 unk_00000[4];
+typedef struct Fragment14RentalList {
+    /* 0x00000 */ s16 color[4];
     /* 0x00008 */ u8 unk_00008[US_JP(0x137AC, 0x136EC) - 0x8];
-    /* 0x137AC */ unk_D_81306F74_owner *unk_137AC;
+    /* 0x137AC */ unk_D_81306F74_owner *owner;
     /* 0x137B0 */ u8 unk_137B0[US_JP(0x137D0, 0x13710) - US_JP(0x137B0, 0x136F0)];
-    /* 0x137D0 */ f32 unk_137D0;
+    /* 0x137D0 */ f32 scale;
     /* 0x137D4 */ u8 unk_137D4[US_JP(0x137EC, 0x1372C) - US_JP(0x137D4, 0x13714)];
     /* 0x137EC */ s32 unk_137EC;
     /* 0x137F0 */ s32 unk_137F0;
-    /* 0x137F4 */ u8 unk_137F4;
-    /* 0x137F5 */ u8 unk_137F5;
-} unk_func_81306F74;
+    /* 0x137F4 */ u8 deck;
+    /* 0x137F5 */ u8 state;
+} Fragment14RentalList;
 
 typedef struct unk_func_81307128_entry {
     /* 0x00 */ u8 unk_00[8];
@@ -388,18 +388,18 @@ void func_8130A5D0(u8 *arg0);
 s32 func_8130A708(u8 *arg0);
 s32 func_8130A760(const u8 *arg0);
 void func_8130A88C(u8 *arg0);
-f32 func_8130A98C(unk_func_8130B06C *arg0);
+f32 func_8130A98C(Fragment14BoxView *arg0);
 s32 func_8130A9C8(u8 *arg0);
 s32 func_8130A9DC(void *arg0);
 s32 func_8130AA18(u8 *arg0);
 s32 func_8130AA54(u8 *arg0, s32 arg1);
-void func_8130AC40(unk_func_8130B06C *arg0, s32 arg1, s32 arg2, f32 arg3);
-void func_8130AF94(unk_func_8130B06C *arg0);
-void func_8130B06C(unk_func_8130B06C *arg0);
-void func_8130B0E0(unk_func_8130B06C *arg0);
+void func_8130AC40(Fragment14BoxView *arg0, s32 arg1, s32 arg2, f32 arg3);
+void func_8130AF94(Fragment14BoxView *arg0);
+void func_8130B06C(Fragment14BoxView *arg0);
+void func_8130B0E0(Fragment14BoxView *arg0);
 void func_8130B12C(void *arg0);
 s32 func_8130B1F4(u8 *arg0);
-f32 func_8130B4E8(unk_func_8130B06C *arg0, s16 *rect);
+f32 func_8130B4E8(Fragment14BoxView *arg0, s16 *rect);
 s32 func_8130B74C(void *arg0);
 s32 func_8130B770(void *arg0);
 s32 func_8130B7F8(void *arg0);
@@ -412,8 +412,8 @@ void func_8130BA48(void *arg0);
 s32 func_8130BADC(void *arg0);
 s32 func_8130BC44(void *arg0);
 s32 func_8130BD2C(void *arg0);
-s32 func_8130BDB8(unk_func_8130B06C *arg0);
-s32 func_8130BF1C(unk_func_8130B06C *arg0);
+s32 func_8130BDB8(Fragment14BoxView *arg0);
+s32 func_8130BF1C(Fragment14BoxView *arg0);
 s32 func_8130BFCC(void *arg0);
 s32 func_8130BFF0(void *arg0);
 s32 func_8130C0BC(void *arg0);
@@ -541,11 +541,11 @@ void func_813033DC(u8 *arg0);
 void func_8130345C(void *arg0);
 void func_813034E8(u8 *arg0);
 void * func_813035A0(void *arg0);
-void func_81303648(unk_func_81303648 *arg0, s32 arg1);
+void func_81303648(Fragment14PartyPanel *arg0, s32 arg1);
 void func_813037F0(u8 *arg0);
-void func_813038D0(unk_func_81303648 *arg0);
+void func_813038D0(Fragment14PartyPanel *arg0);
 s32 func_81303A38(void *arg0);
-void func_81303A88(unk_func_81303648 *arg0);
+void func_81303A88(Fragment14PartyPanel *arg0);
 void func_81303BF4(u8 *arg0);
 void func_81303CA0(void *arg0);
 void func_81303D04(void *arg0);
@@ -599,7 +599,7 @@ void func_8130707C(void *arg0, s32 arg1);
 void func_81307128(unk_func_81307128 *arg0, s32 arg1, s32 arg2);
 void func_813071FC(void);
 void * func_81307204(void *arg0, s32 arg1);
-s32 func_81307228(unk_func_81306F74 *arg0);
+s32 func_81307228(Fragment14RentalList *arg0);
 void func_81307570(void *arg0, void *arg1, s32 arg2, s32 arg3);
 void func_81307C94(void *arg0);
 void func_81307D08(void *arg0);
@@ -627,7 +627,7 @@ s32 func_8130A460(void *arg0, s32 arg1, s32 arg2, void *arg3);
 void func_8130A778(u8 *arg0, s32 arg1, u8 (*callback)(u8));
 u8 func_8130A880(u8 arg0);
 void func_8130A8E0(void *arg0, s32 arg1);
-f32 func_8130AAA8(unk_func_8130B06C *arg0, f32 arg1, f32 arg2);
+f32 func_8130AAA8(Fragment14BoxView *arg0, f32 arg1, f32 arg2);
 void func_8130AEF4(void *arg0, void *arg1, s32 arg2);
 void func_8130B220(void *arg0, void *arg1, s32 arg2, s32 arg3);
 void func_8130B320(void *arg0, void *arg1, s32 arg2, s32 arg3);

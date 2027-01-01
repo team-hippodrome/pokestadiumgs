@@ -80,19 +80,19 @@ s32 arg2;
   if (obj != NULL)
   {
     _bzero(obj, 0x80);
-    obj->unk_00 = 0xFFFF;
+    obj->mode = 0xFFFF;
     obj->unk_02 = 0;
-    obj->unk_04 = 0;
+    obj->flags = 0;
     if (flag != 0)
     {
-      obj->unk_04 |= 1;
+      obj->flags |= 1;
     }
     if (D_8009DF74 != 0)
     {
       D_8009DF74 = 0;
-      obj->unk_04 |= 4;
+      obj->flags |= 4;
     }
-    obj->unk_06 = -1;
+    obj->rulesIndex = -1;
     if (obj) {}
     obj->unk_08[0] = -2;
     obj->unk_08[1] = -2;
@@ -205,31 +205,31 @@ InitA278 *BattleSetup_CreateEventBattleBlock(void) {
 
 extern s32 D_8009DF70; void func_8006A2EC(void) { D_8009DF70 = 0; }
 
-extern s32 D_8009DF70; s32 func_8006A2F8(u16 value){s32 result=0; unk_D_8009DF70 *ptr=(unk_D_8009DF70 *)D_8009DF70; if(ptr!=NULL){ptr->unk_04|=value; result=1;} return result;}
+extern s32 D_8009DF70; s32 func_8006A2F8(u16 value){s32 result=0; unk_D_8009DF70 *ptr=(unk_D_8009DF70 *)D_8009DF70; if(ptr!=NULL){ptr->flags|=value; result=1;} return result;}
 
-extern s32 D_8009DF70; s32 func_8006A328(u16 value){s32 result=0; unk_D_8009DF70 *ptr=(unk_D_8009DF70 *)D_8009DF70; if(ptr!=NULL){ptr->unk_04&=~value; result=1;} return result;}
+extern s32 D_8009DF70; s32 func_8006A328(u16 value){s32 result=0; unk_D_8009DF70 *ptr=(unk_D_8009DF70 *)D_8009DF70; if(ptr!=NULL){ptr->flags&=~value; result=1;} return result;}
 
 /* Returns whether any of bits arg0 are set in the battle setup's flag word (D_8009DF70 offset 0x04; func_8006A2F8
  * sets bits, func_8006A328 clears them); 0 without a battle setup. pj64: BattleSetup_BuildPrepArgs tests 0x2 in
  * Battle Now and Game_State09_GymLeaderCastle tests 0x4 on Castle entry (both 0 on a new save). */
-s32 BattleSetup_TestFlags(u16 value) { s32 result = 0; if (D_8009DF70 != 0) result = ((((unk_D_8009DF70 *)D_8009DF70)->unk_04 & value) != 0); return result; }
+s32 BattleSetup_TestFlags(u16 value) { s32 result = 0; if (D_8009DF70 != 0) result = ((((unk_D_8009DF70 *)D_8009DF70)->flags & value) != 0); return result; }
 
 /* Returns flag bit 0 of the battle setup. The mode drivers pass it as the round-2 argument of
  * BattleSetup_SetTrainerSet / BattleSetup_GetTrainerSetForRoom (diaulos debug_battle.c calls that lookup with its sRound2
  * for the same argument, and BattleSetup_RestoreSuspendData sets or clears the bit from the suspend data).
  * pj64: 0 in Battle Now on a new save (called from Game_State14_BattleNow). */
-s32 BattleSetup_IsRound2(void) { s32 result = 0; if (D_8009DF70 != 0 && (((unk_D_8009DF70 *)D_8009DF70)->unk_04 & 1) != 0) result = 1; return result; }
+s32 BattleSetup_IsRound2(void) { s32 result = 0; if (D_8009DF70 != 0 && (((unk_D_8009DF70 *)D_8009DF70)->flags & 1) != 0) result = 1; return result; }
 
 /* Stores mode code arg0 in the battle setup (offset 0x00); BattleSetup_GetModeCode reads it back. Families in the high
  * byte: 0x000 Stadium cups (low byte 0 Little, 1 Poke, 2 Challenge, 3 Prime, as diaulos debug_battle.c's MODE_*),
  * 0x200 Free Battle, 0x300 Gym Leader Castle, 0x400 Academy, 0x500 Battle Now, 0x600 Rival. pj64: Battle Now
  * (Game_State14_BattleNow) stores 0x500 and Castle entry (Game_State09_GymLeaderCastle) 0x300. */
-s32 BattleSetup_SetModeCode(u16 arg0) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_8009DF70 *)D_8009DF70)->unk_00 = arg0; result = 1; } return result; }
+s32 BattleSetup_SetModeCode(u16 arg0) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_8009DF70 *)D_8009DF70)->mode = arg0; result = 1; } return result; }
 
 /* Returns the mode code stored by BattleSetup_SetModeCode (0xFFFF without a setup). pj64: returned 0x500 right after
  * Battle Now stored it. Called by the mode drivers and the battle engine
  * (//@src/fragments/battle_engine/fragment79_381170.c). */
-s32 BattleSetup_GetModeCode(void) { s32 result = 0xFFFF; if (D_8009DF70 != 0) result = ((unk_D_8009DF70 *)D_8009DF70)->unk_00; return result; }
+s32 BattleSetup_GetModeCode(void) { s32 result = 0xFFFF; if (D_8009DF70 != 0) result = ((unk_D_8009DF70 *)D_8009DF70)->mode; return result; }
 
 /* Stores room arg0 (cup division, Castle room 5-24, Academy class 25-27; diaulos debug_battle.c CASTLE_FIRST_GYM and
  * ACADEMY_FIRST_ROOM) at offset 0x02 of the battle setup. Called by the mode drivers and
@@ -242,18 +242,18 @@ s32 BattleSetup_GetRoom(void) { s32 result = 0; unk_D_8009DF70 *ptr = (unk_D_800
 
 /* Stores rule set arg0 at offset 0x06 of the battle setup and clears the 0x44-byte rule block at 0x3C. pj64: Battle Now
  * stores 0xC and Castle entry 6. Called by the mode drivers in 66DF0.c, 674D0.c, 67F00.c, 68F90.c, 69650.c and 69F70.c. */
-s32 BattleSetup_SetRules(s32 value) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_8009DF70 *)D_8009DF70)->unk_06 = value; _bzero(&((unk_D_8009DF70 *)D_8009DF70)->unk_3C, 0x44); result = 1; } return result; }
+s32 BattleSetup_SetRules(s32 value) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_8009DF70 *)D_8009DF70)->rulesIndex = value; _bzero(&((unk_D_8009DF70 *)D_8009DF70)->unk_3C, 0x44); result = 1; } return result; }
 
 /* Returns the battle session's rule set (D_8009DF70 offset 0x06; 0xE selects the custom rule block at +0x3C), or -1 if no session exists.
  * The mode drivers pass it through func_8006A51C to Audio_SetModeBlocking(8, ...), and the battle engine reads it. */
-s32 BattleSetup_GetRules(void) { s32 result = -1; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->unk_06; return result; }
+s32 BattleSetup_GetRules(void) { s32 result = -1; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->rulesIndex; return result; }
 
 /* Copies the 0x44-byte custom rule block arg0 into the battle session (+0x3C) and selects it (rule set 0xE). Free Battle (//@src/69650.c func_80068B78) passes a rule set
  * from the custom rules record (Save_GetCustomRulesRecord); Event Battle (//@src/68F90.c) passes its own. Returns 0 if no session exists or arg0 is NULL. */
 s32 BattleSetup_SetCustomRules(void *arg0) {
     s32 result = 0;
     if ((D_8009DF70 != 0) && (arg0 != NULL)) {
-        ((unk_D_8009DF70 *)D_8009DF70)->unk_06 = 0xE;
+        ((unk_D_8009DF70 *)D_8009DF70)->rulesIndex = 0xE;
         ((unk_D_8009DF70 *)D_8009DF70)->unk_3C = *(CopyA4AC *)arg0;
         result = 1;
     }
@@ -964,7 +964,7 @@ u8 * BattleSetup_BuildTeamEntryArgs(void) {
     state = (unk_D_8009DF70 *)D_8009DF70;
     if (state != NULL) {
         if (state->unk_24 != NULL) {
-            u16 mode = state->unk_00 & 0xFF00;
+            u16 mode = state->mode & 0xFF00;
             record = state->unk_24;
             func_8006AFE4(state->unk_24->unk_900, state->unk_08);
             if (mode != 0x200) {
@@ -975,15 +975,15 @@ u8 * BattleSetup_BuildTeamEntryArgs(void) {
                     }
                 }
             }
-            if (((unk_D_8009DF70 *)D_8009DF70)->unk_06 != 0xE) {
-                record->unk_940 = BattleRules_GetPreset(((unk_D_8009DF70 *)D_8009DF70)->unk_06);
+            if (((unk_D_8009DF70 *)D_8009DF70)->rulesIndex != 0xE) {
+                record->unk_940 = BattleRules_GetPreset(((unk_D_8009DF70 *)D_8009DF70)->rulesIndex);
             } else {
                 record->unk_940 = (s32)&((unk_D_8009DF70 *)D_8009DF70)->unk_3C;
             }
-            record->unk_944 = BattleSetup_GetTeamGroupForMode(((unk_D_8009DF70 *)D_8009DF70)->unk_00, ((unk_D_8009DF70 *)D_8009DF70)->unk_06);
+            record->unk_944 = BattleSetup_GetTeamGroupForMode(((unk_D_8009DF70 *)D_8009DF70)->mode, ((unk_D_8009DF70 *)D_8009DF70)->rulesIndex);
             record->unk_948 = (s32)((unk_D_8009DF70 *)D_8009DF70)->unk_20;
-            record->unk_94C = (((unk_D_8009DF70 *)D_8009DF70)->unk_04 & 1) != 0;
-            record->unk_950 = ((unk_D_8009DF70 *)D_8009DF70)->unk_00;
+            record->unk_94C = (((unk_D_8009DF70 *)D_8009DF70)->flags & 1) != 0;
+            record->unk_950 = ((unk_D_8009DF70 *)D_8009DF70)->mode;
             record->unk_952 = ((unk_D_8009DF70 *)D_8009DF70)->unk_02;
         }
     }
@@ -1027,8 +1027,8 @@ void *BattleSetup_BuildOrderSelectArgs(void) {
                 }
             }
             result->unk_840 = (s32)((unk_D_8009DF70 *)D_8009DF70)->unk_1C;
-            if (((unk_D_8009DF70 *)D_8009DF70)->unk_06 != 14) {
-                result->unk_844 = BattleRules_GetPreset(((unk_D_8009DF70 *)D_8009DF70)->unk_06);
+            if (((unk_D_8009DF70 *)D_8009DF70)->rulesIndex != 14) {
+                result->unk_844 = BattleRules_GetPreset(((unk_D_8009DF70 *)D_8009DF70)->rulesIndex);
             } else {
                 result->unk_844 = (s32)&((unk_D_8009DF70 *)D_8009DF70)->unk_3C;
             }
@@ -1054,20 +1054,20 @@ void *BattleSetup_BuildOrderSelectArgs(void) {
                     result->unk_880[i][1] = ((unk_D_8009DF70 *)D_8009DF70)->unk_2C->unk_080[i][1];
                 }
             }
-            result->unk_888 = ((((unk_D_8009DF70 *)D_8009DF70)->unk_00 & 0xFF00) == 0x400) ? 1 : 0;
+            result->unk_888 = ((((unk_D_8009DF70 *)D_8009DF70)->mode & 0xFF00) == 0x400) ? 1 : 0;
             result->unk_890 = (((unk_D_8009DF70 *)D_8009DF70)->unk_1A == 2) ? 1 : 0;
             result->unk_88C = (s32)((unk_D_8009DF70 *)D_8009DF70)->unk_20;
-            if (((((unk_D_8009DF70 *)D_8009DF70)->unk_00 & 0xFF00) == 0x700) && (((unk_D_8009DF70 *)D_8009DF70)->unk_1B == 2)) {
+            if (((((unk_D_8009DF70 *)D_8009DF70)->mode & 0xFF00) == 0x700) && (((unk_D_8009DF70 *)D_8009DF70)->unk_1B == 2)) {
                 func_80073394(((unk_D_8009DF70 *)D_8009DF70)->unk_1C, ((unk_D_8009DF70 *)D_8009DF70)->unk_20, 1, 1);
             }
             switch (((unk_D_8009DF70 *)D_8009DF70)->unk_1A) {
             case 0:
             case 1:
                 func_8006BA74(((unk_D_8009DF70 *)D_8009DF70)->unk_20);
-                mode = ((unk_D_8009DF70 *)D_8009DF70)->unk_00;
+                mode = ((unk_D_8009DF70 *)D_8009DF70)->mode;
                 break;
             default:
-                mode = ((unk_D_8009DF70 *)D_8009DF70)->unk_00;
+                mode = ((unk_D_8009DF70 *)D_8009DF70)->mode;
                 break;
             }
             result->unk_89C = mode;
@@ -1234,7 +1234,7 @@ void *BattleSetup_BuildBattleArgs(void) {
         result->unk_9C2 = state->unk_1A;
         state = (unk_D_8009DF70 *)*globalp; linked = state->unk_20;
         if (linked != NULL) { result->unk_9D8 = (s32)(linked + US_JP(0x3B8, 0x3A8)); state = (unk_D_8009DF70 *)*globalp; }
-        kind = state->unk_06;
+        kind = state->rulesIndex;
         if (kind != 0xE) result->unk_9D4 = BattleRules_GetPreset(kind);
         else result->unk_9D4 = (s32)&state->unk_3C;
         if (result->unk_9C2 == 2) { func_80073208(result, (s32)((unk_D_8009DF70 *)*globalp)->unk_20); }
@@ -1257,10 +1257,10 @@ void *BattleSetup_CreateDemoSceneArgs(void) {
         _bzero(result, US_JP(0x218, 0x200));
         if (D_8009DF70 != 0) {
             ((unk_D_8009DF70 *)D_8009DF70)->unk_38 = result;
-            result->unk_00 = ((unk_D_8009DF70 *)D_8009DF70)->unk_00;
+            result->unk_00 = ((unk_D_8009DF70 *)D_8009DF70)->mode;
             result->unk_02 = ((unk_D_8009DF70 *)D_8009DF70)->unk_02;
             result->unk_04 = ((unk_D_8009DF70 *)D_8009DF70)->unk_14;
-            if ((((unk_D_8009DF70 *)D_8009DF70)->unk_04 & 1) != 0) {
+            if ((((unk_D_8009DF70 *)D_8009DF70)->flags & 1) != 0) {
                 result->unk_06 = 1;
             } else {
                 result->unk_06 = 0;
@@ -1299,7 +1299,7 @@ SmallCA54 *BattleSetup_CreateCupSelectArgs(s32 arg0) {
     if (result != NULL) {
         _bzero(result, 4);
         if (D_8009DF70 != 0) {
-            result->flag = ((((unk_D_8009DF70 *)D_8009DF70)->unk_04 & 1) != 0);
+            result->flag = ((((unk_D_8009DF70 *)D_8009DF70)->flags & 1) != 0);
             result->value = arg0;
         }
     }
@@ -1315,7 +1315,7 @@ InitCAE0 *BattleSetup_CreateGymLeaderCastleArgs(s32 arg0, s32 arg1, s32 arg2, s3
     if (result != NULL) {
         _bzero(result, 0x10);
         if (D_8009DF70 != 0) {
-            result->flag = ((((unk_D_8009DF70 *)D_8009DF70)->unk_04 & 1) != 0);
+            result->flag = ((((unk_D_8009DF70 *)D_8009DF70)->flags & 1) != 0);
             result->value4 = (s16)arg4;
             result->value5 = (u16)arg5;
             result->value0 = (s16)arg0;
@@ -1395,9 +1395,9 @@ s32 BattleSetup_SaveSuspendData(s32 arg0, s32 arg1) {
     if (D_8009DF70 != 0) {
         buffer = Util_Malloc(US_JP(0x210, 0x1F8));
         result = 1;
-        packet.value0 = ((unk_D_8009DF70 *)D_8009DF70)->unk_00;
+        packet.value0 = ((unk_D_8009DF70 *)D_8009DF70)->mode;
         packet.value2 = ((unk_D_8009DF70 *)D_8009DF70)->unk_02;
-        packet.flag4 = ((((unk_D_8009DF70 *)D_8009DF70)->unk_04 & 1) != 0);
+        packet.flag4 = ((((unk_D_8009DF70 *)D_8009DF70)->flags & 1) != 0);
         if (arg0 != 0) packet.value5 = ((unk_D_8009DF70 *)D_8009DF70)->unk_12 + 1;
         else packet.value5 = ((unk_D_8009DF70 *)D_8009DF70)->unk_12;
         packet.value6 = arg1;

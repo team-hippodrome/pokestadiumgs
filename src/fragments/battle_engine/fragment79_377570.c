@@ -83,7 +83,7 @@ extern s16 sBattleAnimScriptMoveId;
 /* Script opcode 4 handler: creates a mode-0 particle emitter for 3D model particles from the segmented descriptor at offset 4. */
 void BattleAnimScript_CmdSpawnModel(void) {
     unk_D_84190170 *ptr;
-    unk_Particle_10 *source;
+    BattleEffectEmitter *source;
 
     ptr = (unk_D_84190170 *)sBattleAnimScriptCursor;
     source = Util_ConvertAddrToVirtAddr(ptr->unk_04);
@@ -91,12 +91,12 @@ void BattleAnimScript_CmdSpawnModel(void) {
     if (sBattleAnimScriptEmitter == NULL) {
         sBattleAnimScriptCursor = NULL;
     } else {
-        sBattleAnimScriptEmitter->unk_00 = source;
-        sBattleAnimScriptEmitter->unk_04 = source->unk_00;
-        sBattleAnimScriptEmitter->unk_05 = source->unk_01;
-        sBattleAnimScriptEmitter->unk_07 = source->unk_02;
-        sBattleAnimScriptEmitter->unk_09 = 0;
-        sBattleAnimScriptEmitter->unk_0A = sBattleAnimScriptMoveId;
+        sBattleAnimScriptEmitter->source = source;
+        sBattleAnimScriptEmitter->delay = source->delay;
+        sBattleAnimScriptEmitter->period = source->period;
+        sBattleAnimScriptEmitter->repeat = source->repeat;
+        sBattleAnimScriptEmitter->kind = 0;
+        sBattleAnimScriptEmitter->moveId = sBattleAnimScriptMoveId;
     }
     sBattleAnimScriptCursor += 8;
 }
@@ -104,7 +104,7 @@ void BattleAnimScript_CmdSpawnModel(void) {
 /* Script opcode 8 handler: creates a mode-1 particle emitter for billboard or mesh particles from the segmented descriptor at offset 4. */
 void BattleAnimScript_CmdSpawnBillboard(void) {
     unk_D_84190170 *ptr;
-    unk_Particle_10 *source;
+    BattleEffectEmitter *source;
 
     ptr = (unk_D_84190170 *)sBattleAnimScriptCursor;
     source = Util_ConvertAddrToVirtAddr(ptr->unk_04);
@@ -112,12 +112,12 @@ void BattleAnimScript_CmdSpawnBillboard(void) {
     if (sBattleAnimScriptEmitter == NULL) {
         sBattleAnimScriptCursor = NULL;
     } else {
-        sBattleAnimScriptEmitter->unk_00 = source;
-        sBattleAnimScriptEmitter->unk_04 = source->unk_00;
-        sBattleAnimScriptEmitter->unk_05 = source->unk_01;
-        sBattleAnimScriptEmitter->unk_07 = source->unk_02;
-        sBattleAnimScriptEmitter->unk_09 = 1;
-        sBattleAnimScriptEmitter->unk_0A = sBattleAnimScriptMoveId;
+        sBattleAnimScriptEmitter->source = source;
+        sBattleAnimScriptEmitter->delay = source->delay;
+        sBattleAnimScriptEmitter->period = source->period;
+        sBattleAnimScriptEmitter->repeat = source->repeat;
+        sBattleAnimScriptEmitter->kind = 1;
+        sBattleAnimScriptEmitter->moveId = sBattleAnimScriptMoveId;
     }
     sBattleAnimScriptCursor += 8;
 }
@@ -125,7 +125,7 @@ void BattleAnimScript_CmdSpawnBillboard(void) {
 /* Script opcode 14 handler: creates a mode-7 particle emitter for 2D orthographic particles from the segmented descriptor at offset 4. */
 void BattleAnimScript_CmdSpawnOrtho(void) {
     unk_D_84190170 *ptr;
-    unk_Particle_10 *source;
+    BattleEffectEmitter *source;
 
     ptr = (unk_D_84190170 *)sBattleAnimScriptCursor;
     source = Util_ConvertAddrToVirtAddr(ptr->unk_04);
@@ -133,11 +133,11 @@ void BattleAnimScript_CmdSpawnOrtho(void) {
     if (sBattleAnimScriptEmitter == NULL) {
         sBattleAnimScriptCursor = NULL;
     } else {
-        sBattleAnimScriptEmitter->unk_00 = source;
-        sBattleAnimScriptEmitter->unk_04 = source->unk_00;
-        sBattleAnimScriptEmitter->unk_05 = source->unk_01;
-        sBattleAnimScriptEmitter->unk_07 = source->unk_02;
-        sBattleAnimScriptEmitter->unk_09 = 7;
+        sBattleAnimScriptEmitter->source = source;
+        sBattleAnimScriptEmitter->delay = source->delay;
+        sBattleAnimScriptEmitter->period = source->period;
+        sBattleAnimScriptEmitter->repeat = source->repeat;
+        sBattleAnimScriptEmitter->kind = 7;
     }
     sBattleAnimScriptCursor += 8;
 }
@@ -145,7 +145,7 @@ void BattleAnimScript_CmdSpawnOrtho(void) {
 /* Script opcode 5 handler: creates a single-shot mode-2 emitter to animate the stage backdrop RGBA blend color D_80128C5C. */
 void BattleAnimScript_CmdSpawnBackdropBlend(void) {
     unk_D_84190170 *ptr;
-    unk_Particle_10 *source;
+    BattleEffectEmitter *source;
 
     ptr = (unk_D_84190170 *)sBattleAnimScriptCursor;
     source = Util_ConvertAddrToVirtAddr(ptr->unk_04);
@@ -153,11 +153,11 @@ void BattleAnimScript_CmdSpawnBackdropBlend(void) {
     if (sBattleAnimScriptEmitter == NULL) {
         sBattleAnimScriptCursor = NULL;
     } else {
-        sBattleAnimScriptEmitter->unk_00 = source;
-        sBattleAnimScriptEmitter->unk_04 = ((unk_func_84100B3C *)source)->unk_00;
-        sBattleAnimScriptEmitter->unk_05 = 0;
-        sBattleAnimScriptEmitter->unk_07 = 1;
-        sBattleAnimScriptEmitter->unk_09 = 2;
+        sBattleAnimScriptEmitter->source = source;
+        sBattleAnimScriptEmitter->delay = ((BattleEffectColorCue *)source)->delay;
+        sBattleAnimScriptEmitter->period = 0;
+        sBattleAnimScriptEmitter->repeat = 1;
+        sBattleAnimScriptEmitter->kind = 2;
     }
     sBattleAnimScriptCursor += 8;
 }
@@ -165,7 +165,7 @@ void BattleAnimScript_CmdSpawnBackdropBlend(void) {
 /* Script opcode 6 handler: creates a single-shot mode-4 emitter to spawn and tint the camera-ray 3D overlay model. */
 void BattleAnimScript_CmdSpawnCameraOverlay(void) {
     unk_D_84190170 *ptr;
-    unk_Particle_10 *source;
+    BattleEffectEmitter *source;
 
     ptr = (unk_D_84190170 *)sBattleAnimScriptCursor;
     source = Util_ConvertAddrToVirtAddr(ptr->unk_04);
@@ -173,11 +173,11 @@ void BattleAnimScript_CmdSpawnCameraOverlay(void) {
     if (sBattleAnimScriptEmitter == NULL) {
         sBattleAnimScriptCursor = NULL;
     } else {
-        sBattleAnimScriptEmitter->unk_00 = source;
-        sBattleAnimScriptEmitter->unk_04 = ((unk_func_84100B3C *)source)->unk_00;
-        sBattleAnimScriptEmitter->unk_05 = 0;
-        sBattleAnimScriptEmitter->unk_07 = 1;
-        sBattleAnimScriptEmitter->unk_09 = 4;
+        sBattleAnimScriptEmitter->source = source;
+        sBattleAnimScriptEmitter->delay = ((BattleEffectColorCue *)source)->delay;
+        sBattleAnimScriptEmitter->period = 0;
+        sBattleAnimScriptEmitter->repeat = 1;
+        sBattleAnimScriptEmitter->kind = 4;
     }
     sBattleAnimScriptCursor += 8;
 }
@@ -185,7 +185,7 @@ void BattleAnimScript_CmdSpawnCameraOverlay(void) {
 /* Script opcode 15 handler: creates a single-shot mode-8 emitter to draw and tint the 2D full-screen color quad. */
 void BattleAnimScript_CmdSpawnScreenQuad(void) {
     unk_D_84190170 *ptr;
-    unk_Particle_10 *source;
+    BattleEffectEmitter *source;
 
     ptr = (unk_D_84190170 *)sBattleAnimScriptCursor;
     source = Util_ConvertAddrToVirtAddr(ptr->unk_04);
@@ -193,11 +193,11 @@ void BattleAnimScript_CmdSpawnScreenQuad(void) {
     if (sBattleAnimScriptEmitter == NULL) {
         sBattleAnimScriptCursor = NULL;
     } else {
-        sBattleAnimScriptEmitter->unk_00 = source;
-        sBattleAnimScriptEmitter->unk_04 = ((unk_func_84100B3C *)source)->unk_00;
-        sBattleAnimScriptEmitter->unk_05 = 0;
-        sBattleAnimScriptEmitter->unk_07 = 1;
-        sBattleAnimScriptEmitter->unk_09 = 8;
+        sBattleAnimScriptEmitter->source = source;
+        sBattleAnimScriptEmitter->delay = ((BattleEffectColorCue *)source)->delay;
+        sBattleAnimScriptEmitter->period = 0;
+        sBattleAnimScriptEmitter->repeat = 1;
+        sBattleAnimScriptEmitter->kind = 8;
     }
     sBattleAnimScriptCursor += 8;
 }
@@ -205,7 +205,7 @@ void BattleAnimScript_CmdSpawnScreenQuad(void) {
 /* Script opcode 7 handler: creates a single-shot mode-5 emitter to animate the active owner Pokemon's fog blend color and material alpha. */
 void BattleAnimScript_CmdSpawnModelTint(void) {
     unk_D_84190170 *ptr;
-    unk_Particle_10 *source;
+    BattleEffectEmitter *source;
 
     ptr = (unk_D_84190170 *)sBattleAnimScriptCursor;
     source = Util_ConvertAddrToVirtAddr(ptr->unk_04);
@@ -213,11 +213,11 @@ void BattleAnimScript_CmdSpawnModelTint(void) {
     if (sBattleAnimScriptEmitter == NULL) {
         sBattleAnimScriptCursor = NULL;
     } else {
-        sBattleAnimScriptEmitter->unk_00 = source;
-        sBattleAnimScriptEmitter->unk_04 = ((unk_func_84100DE4 *)source)->unk_00;
-        sBattleAnimScriptEmitter->unk_05 = 0;
-        sBattleAnimScriptEmitter->unk_07 = 1;
-        sBattleAnimScriptEmitter->unk_09 = 5;
+        sBattleAnimScriptEmitter->source = source;
+        sBattleAnimScriptEmitter->delay = ((BattleEffectLayerCue *)source)->delay;
+        sBattleAnimScriptEmitter->period = 0;
+        sBattleAnimScriptEmitter->repeat = 1;
+        sBattleAnimScriptEmitter->kind = 5;
     }
     sBattleAnimScriptCursor += 8;
 }
@@ -225,7 +225,7 @@ void BattleAnimScript_CmdSpawnModelTint(void) {
 /* Script opcode 13 handler: creates a single-shot mode-6 emitter to animate the 3-layer stage lighting tints in sBattleStageLightTints. */
 void BattleAnimScript_CmdSpawnStageLightTint(void) {
     unk_D_84190170 *ptr;
-    unk_Particle_10 *source;
+    BattleEffectEmitter *source;
 
     ptr = (unk_D_84190170 *)sBattleAnimScriptCursor;
     source = Util_ConvertAddrToVirtAddr(ptr->unk_04);
@@ -233,11 +233,11 @@ void BattleAnimScript_CmdSpawnStageLightTint(void) {
     if (sBattleAnimScriptEmitter == NULL) {
         sBattleAnimScriptCursor = NULL;
     } else {
-        sBattleAnimScriptEmitter->unk_00 = source;
-        sBattleAnimScriptEmitter->unk_04 = ((unk_func_84100DE4 *)source)->unk_00;
-        sBattleAnimScriptEmitter->unk_05 = 0;
-        sBattleAnimScriptEmitter->unk_07 = 1;
-        sBattleAnimScriptEmitter->unk_09 = 6;
+        sBattleAnimScriptEmitter->source = source;
+        sBattleAnimScriptEmitter->delay = ((BattleEffectLayerCue *)source)->delay;
+        sBattleAnimScriptEmitter->period = 0;
+        sBattleAnimScriptEmitter->repeat = 1;
+        sBattleAnimScriptEmitter->kind = 6;
     }
     sBattleAnimScriptCursor += 8;
 }

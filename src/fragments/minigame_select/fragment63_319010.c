@@ -313,12 +313,12 @@ void func_87E16894(void *arg0) {
             p[3] *= 0.3f;
             p[5] *= 0.3f;
             if (p[4] > 5.0f) {
-                func_87C037C0((u8 *)D_87E1EC88 + 0x10D8, *(void **)(((u8 *)D_87E1EC88->unk_0C) + 0xC));
+                func_87C037C0((u8 *)D_87E1EC88 + 0x10D8, *(void **)(((u8 *)D_87E1EC88->geo) + 0xC));
                 func_87C03B60((u8 *)D_87E1EC88 + 0x10D8, p, &pos);
                 Audio_PlaySoundForPlayer(0x8F01, ((u8 *)D_87E1EC88)[2], &pos);
             }
         }
-        if (D_87E1EC88->unk_04 < 60) {
+        if (D_87E1EC88->frames < 60) {
             if (p[0] < -500.0f) {
                 p[0] = -500.0f;
                 p[3] *= -0.4f;
@@ -381,14 +381,14 @@ void func_87E16B50(void *arg0) {
     // == D_87E1B404): uopt shares a symbol address across references, and the
     // retail object has two folded lui/%lo references instead of a base register.
     *(s32 *)((u8 *)D_87E1B3F4 + 0x10) = D_87E1B404 + 1;
-    if ((1 << (D_87E1EC88->unk_02)) & (((u8 *)D_87E1EC88->unk_08))[US_JP(0x2182, 0x201A)]) {
+    if ((1 << (D_87E1EC88->port)) & (((u8 *)D_87E1EC88->session))[US_JP(0x2182, 0x201A)]) {
         // Array-pointer cast, not ((CtrlTemp *)D_800CE060)[i]: the array
         // subscript shares one base+index web with the two reads below and
         // emits lui a2 / addiu a2 / addu a0,a2,t3 / move v1,a0 as retail.
-        ctrl = &(*(CtrlTemp (*)[4])D_800CE060)[(D_87E1EC88->unk_02)];
+        ctrl = &(*(CtrlTemp (*)[4])D_800CE060)[(D_87E1EC88->port)];
         if (ctrl->stickXNorm != 0.0f || ctrl->stickYNorm != 0.0f) {
-            direction[0] = (*(CtrlTemp (*)[4])D_800CE060)[(D_87E1EC88->unk_02)].stickXNorm;
-            direction[2] = -(*(CtrlTemp (*)[4])D_800CE060)[(D_87E1EC88->unk_02)].stickYNorm;
+            direction[0] = (*(CtrlTemp (*)[4])D_800CE060)[(D_87E1EC88->port)].stickXNorm;
+            direction[2] = -(*(CtrlTemp (*)[4])D_800CE060)[(D_87E1EC88->port)].stickYNorm;
         } else {
             // (x > 0) rather than (x != 0) selects the slt-zero compare the target uses.
             direction[0] = (f32)(((ctrl->buttonsHeld & 0x100) > 0) - ((ctrl->buttonsHeld & 0x200) > 0)) * 64.0f;
@@ -592,9 +592,9 @@ extern void Audio_PlaySoundForPlayer(u16, u8, void *);
 void func_87E177E0(void) {
     s8 screen[8];
 
-    func_87C037C0((u8 *)D_87E1EC88 + 0x10D8, *(void **)(((u8 *)D_87E1EC88->unk_0C) + 0xC));
+    func_87C037C0((u8 *)D_87E1EC88 + 0x10D8, *(void **)(((u8 *)D_87E1EC88->geo) + 0xC));
     func_87C03B60((u8 *)D_87E1EC88 + 0x10D8, ((u8 *)D_87F119DC) + 0x48, screen);
-    switch (D_87E1EC88->unk_01) {
+    switch (D_87E1EC88->phase) {
     case 0:
     case 2:
     case 4:
@@ -754,17 +754,17 @@ extern void func_87F02684(u8 *);
 
 
 void func_87E17DAC(u8 *arg0, s32 arg1) {
-    unk_D_87E1EC88 *p;
+    MinigameDice *p;
 
     D_87E1EC88 = arg0;
     func_87F02684(arg0 + 0x1C);
     func_87E17928(arg0);
-    D_87E1EC88->unk_00 = -1;
-    D_87E1EC88->unk_04 = 0;
-    D_87E1EC88->unk_02 = (s8) arg1;
+    D_87E1EC88->result = -1;
+    D_87E1EC88->frames = 0;
+    D_87E1EC88->port = (s8) arg1;
     *(s8 *)((u8 *)D_87E1EC88 + 1) = 1;
     p = D_87E1EC88;
-    p = (unk_D_87E1EC88 *)((u8 *)p + 0x30);
+    p = (MinigameDice *)((u8 *)p + 0x30);
     ((u8 *)p)[0x25] |= 1;
     *(f32 *)(((u8 *)p) + 0x54) = 1.2f;
     *(f32 *)(((u8 *)p) + 0x58) = 1.2f;

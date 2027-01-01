@@ -71,11 +71,11 @@ typedef struct { u16 h[0x3B]; } Rec76;
 struct Record0 { u8 bytes[0x74]; u16 tail; };
 
 typedef struct {
-    s16 x;
-    s16 unk_02;
-    s16 y;
-    s16 unk_06;
-    s16 unk_08;
+    s16 slideX;
+    s16 slideXStep;
+    s16 slideY;
+    s16 slideYStep;
+    s16 selection;
     s16 unk_0A;
     struct {
         s32 enabled;
@@ -83,10 +83,10 @@ typedef struct {
     u8 unk_10[0xA];
     s16 width;
     u8 unk_1C[8];
-    s32 unk_24;
-    s32 unk_28;
+    s32 nextMode;
+    s32 returnState;
     s32 state;
-} F31Panel;
+} LabPcMainMenu;
 
 typedef struct { s32 a, b; } Pair8_882041F0;
 
@@ -462,7 +462,7 @@ typedef struct {
 } Cleanup_88229138;
 
 typedef struct {
-    /* 0x000 */ void *unk_00;
+    /* 0x000 */ void *window;
     /* 0x004 */ s16 unk_04;
     /* 0x006 */ s16 unk_06;
     /* 0x008 */ s32 unk_08;
@@ -471,7 +471,7 @@ typedef struct {
     /* 0x014 */ u8 unk_14[6];
     /* 0x01A */ s16 unk_1A;
     /* 0x01C */ u8 unk_1C[0x1AC - 0x1C];
-    /* 0x1AC */ u8 unk_1AC;
+    /* 0x1AC */ u8 result;
     /* 0x1AD */ u8 unk_1AD;
     /* 0x1AE */ u8 unk_1AE;
     /* 0x1AF */ s8 unk_1AF;
@@ -1189,18 +1189,18 @@ typedef struct unk_D_882346F8 {
 extern unk_D_882346F8 *D_882346F8;
 
 /* Accessed through D_88234830 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
-typedef struct unk_D_88234830 {
+typedef struct LabPcColumnMenu {
     /* 0x00 */ char unk_00[0x10];
     /* 0x10 */ u16 unk_10;
     /* 0x12 */ char unk_12[0x1A];
     /* 0x2C */ s16 unk_2C;
     /* 0x2E */ char unk_2E[0xFE];
-    /* 0x12C */ s8 unk_12C;
-    /* 0x12D */ s8 unk_12D;
+    /* 0x12C */ s8 mode;
+    /* 0x12D */ s8 sub;
     /* 0x12E */ char unk_12E[0x2];
-    /* 0x130 */ s32 unk_130;
-} unk_D_88234830;
-extern unk_D_88234830 *D_88234830;
+    /* 0x130 */ s32 reopenList;
+} LabPcColumnMenu;
+extern LabPcColumnMenu *D_88234830;
 
 /* Accessed through D_88234880 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
 typedef struct unk_D_88234880 {
@@ -1268,18 +1268,18 @@ typedef struct unk_D_88234950 {
 extern unk_D_88234950 *D_88234950;
 
 /* Accessed through D_88234930 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
-typedef struct unk_D_88234930 {
+typedef struct LabPCCountDialog {
     /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ u8 unk_06;
+    /* 0x04 */ s16 count;
+    /* 0x06 */ u8 max;
     /* 0x07 */ char unk_07[0x1];
-    /* 0x08 */ s16 unk_08;
+    /* 0x08 */ s16 labelX;
     /* 0x0A */ char unk_0A[0x4];
-    /* 0x0E */ s16 unk_0E;
-    /* 0x10 */ s16 unk_10;
+    /* 0x0E */ s16 digitSelected;
+    /* 0x10 */ s16 phase;
     /* 0x12 */ char unk_12[0x6];
-} unk_D_88234930;
-extern unk_D_88234930 *D_88234930;
+} LabPCCountDialog;
+extern LabPCCountDialog *D_88234930;
 
 /* Accessed through D_88234710 in fragment lab_pc; fields are the offsets those accesses use. */
 typedef struct unk_D_88234710 {
@@ -1316,9 +1316,9 @@ typedef struct unk_D_88234860 {
 extern unk_D_88234860 *D_88234860;
 
 /* Accessed through D_88234740 in fragment lab_pc; fields are the offsets those accesses use. */
-typedef struct unk_D_88234740 {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s8 unk_04;
+typedef struct LabPcStorageUi {
+    /* 0x00 */ s32 active;
+    /* 0x04 */ s8 row;
     /* 0x05 */ s8 unk_05;
     /* 0x06 */ s8 unk_06;
     /* 0x07 */ s8 unk_07;
@@ -1369,14 +1369,14 @@ typedef struct unk_D_88234740 {
     /* 0x97 */ char unk_97[0x1];
     /* 0x98 */ s16 unk_98;
     /* 0x9A */ char unk_9A[0x2];
-    /* 0x9C */ s32 unk_9C;
-    /* 0xA0 */ s32 unk_A0;
-    /* 0xA4 */ s32 unk_A4;
-    /* 0xA8 */ s32 unk_A8;
+    /* 0x9C */ s32 frame;
+    /* 0xA0 */ s32 imageA0;
+    /* 0xA4 */ s32 imageA4;
+    /* 0xA8 */ s32 imageA8;
     /* 0xAC */ char unk_AC[0x80];
     /* 0x12C */ u8 unk_12C;
-} unk_D_88234740;
-extern unk_D_88234740 *D_88234740;
+} LabPcStorageUi;
+extern LabPcStorageUi *D_88234740;
 
 /* Accessed through D_88234820 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
 typedef struct unk_D_88234820 {
@@ -1395,17 +1395,17 @@ typedef struct unk_D_88234820 {
 extern unk_D_88234820 *D_88234820;
 
 /* Accessed through D_882348D0 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
-typedef struct unk_D_882348D0 {
+typedef struct LabPcCupGroupMenu {
     /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ void *unk_04;
+    /* 0x04 */ void *listWindow;
     /* 0x08 */ char unk_08[0x48];
     /* 0x50 */ s16 unk_50;
     /* 0x52 */ char unk_52[0x46];
-    /* 0x98 */ s32 unk_98;
-    /* 0x9C */ s16 unk_9C;
+    /* 0x98 */ s32 inList;
+    /* 0x9C */ s16 listSelected;
     /* 0x9E */ char unk_9E[0x12];
-} unk_D_882348D0;
-extern unk_D_882348D0 *D_882348D0;
+} LabPcCupGroupMenu;
+extern LabPcCupGroupMenu *D_882348D0;
 
 /* Accessed through D_88234840 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
 typedef struct unk_D_88234840 {
@@ -1441,7 +1441,7 @@ typedef struct unk_D_88234890 {
 extern unk_D_88234890 *D_88234890;
 
 /* Accessed through D_882348C0 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
-typedef struct unk_D_882348C0 {
+typedef struct LabPcGroupKindMenu {
     /* 0x00 */ char unk_00[0x8];
     /* 0x08 */ s32 unk_08;
     /* 0x0C */ s32 unk_0C;
@@ -1453,8 +1453,8 @@ typedef struct unk_D_882348C0 {
     /* 0x65 */ u8 unk_65;
     /* 0x66 */ u8 unk_66;
     /* 0x67 */ u8 unk_67;
-} unk_D_882348C0;
-extern unk_D_882348C0 *D_882348C0;
+} LabPcGroupKindMenu;
+extern LabPcGroupKindMenu *D_882348C0;
 
 /* Accessed through D_882348A0 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
 typedef struct unk_D_882348A0 {
@@ -1529,23 +1529,23 @@ typedef struct unk_D_88234900 {
 extern unk_D_88234900 *D_88234900;
 
 /* Accessed through D_882349A0 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
-typedef struct unk_D_882349A0 {
+typedef struct LabPCItemActionDialog {
     /* 0x00 */ char unk_00[0xE4];
-    /* 0xE4 */ s32 unk_E4;
-} unk_D_882349A0;
-extern unk_D_882349A0 *D_882349A0;
+    /* 0xE4 */ s32 canceled;
+} LabPCItemActionDialog;
+extern LabPCItemActionDialog *D_882349A0;
 
 /* Accessed through D_882349B0 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
-typedef struct unk_D_882349B0 {
+typedef struct LabPCItemSwapDialog {
     /* 0x00 */ char unk_00[0x4];
     /* 0x04 */ void *unk_04;
     /* 0x08 */ char unk_08[0xE0];
-    /* 0xE8 */ s32 unk_E8;
+    /* 0xE8 */ s32 canceled;
     /* 0xEC */ char unk_EC[0x34];
     /* 0x120 */ void *unk_120;
     /* 0x124 */ char unk_124[0x100];
-} unk_D_882349B0;
-extern unk_D_882349B0 *D_882349B0;
+} LabPCItemSwapDialog;
+extern LabPCItemSwapDialog *D_882349B0;
 
 /* Accessed through D_88234810 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
 typedef struct unk_D_88234810 {

@@ -204,7 +204,7 @@ void func_86306AC0(void **arg0);
 void func_86306D3C(void);
 
 /* Accessed through D_863075D8 in fragment mrmime_game; fields are the offsets those accesses use. */
-typedef struct unk_D_863075D8 {
+typedef struct Fragment51State {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ s32 unk_04;
     /* 0x08 */ void *unk_08;
@@ -244,7 +244,7 @@ typedef struct unk_D_863075D8 {
     /* 0x8FDE */ u8 unk_8FDE;
     /* 0x8FDF */ u8 unk_8FDF;
     /* 0x8FE0 */ s8 unk_8FE0;
-} unk_D_863075D8;
-extern unk_D_863075D8 *D_863075D8;
+} Fragment51State;
+extern Fragment51State *D_863075D8;
 
 #endif // _FRAGMENT51_H_

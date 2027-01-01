@@ -40,27 +40,27 @@ extern s32 func_81302BB0(u8 *);
 extern s16 *func_81609530(s32);
 extern void func_8160945C(s16 *, s16 *, s16 *, f32);
 extern f32 (*D_8160BD08)(f32);
-f32 func_81306F74(unk_func_81306F74 *arg0, s16 *arg1) {
+f32 func_81306F74(Fragment14RentalList *arg0, s16 *arg1) {
     f32 scale;
     s16 *color;
 
-    color = arg0->unk_00000;
-    if (arg0->unk_137F5 == 6 || arg0->unk_137F5 == 1 || arg0->unk_137F5 == 2) {
+    color = arg0->color;
+    if (arg0->state == 6 || arg0->state == 1 || arg0->state == 2) {
         if (arg0->unk_137F0 != 0) {
-            color = func_81609530(func_81302BB0(arg0->unk_137AC->unk_15370) ? 2 : 4);
+            color = func_81609530(func_81302BB0(arg0->owner->unk_15370) ? 2 : 4);
         }
     }
-    if (arg0->unk_137F5 == 5 || arg0->unk_137F5 == 2) {
+    if (arg0->state == 5 || arg0->state == 2) {
         if (arg0->unk_137EC != 0) {
             color = func_81609530(8);
         }
     }
-    scale = D_8160BD08(arg0->unk_137D0 / 16);
+    scale = D_8160BD08(arg0->scale / 16);
     func_8160945C(arg1, color, func_81609530(3), scale);
     return scale;
 }
 
-extern f32 func_81306F74(unk_func_81306F74 *, s16 *);
+extern f32 func_81306F74(Fragment14RentalList *, s16 *);
 extern void func_81609A90(s16 *, s16 *);
 void func_8130707C(void *arg0, s32 arg1) {
     struct S { u8 pad[US_JP(0x137D0, 0x13710)]; f32 value; };
@@ -105,12 +105,12 @@ void *func_81307204(void *arg0, s32 arg1) {
 }
 
 // The jump table is in the fragment's shared loaded rodata.
-s32 func_81307228(unk_func_81306F74 *arg0) {
+s32 func_81307228(Fragment14RentalList *arg0) {
 
-    if (arg0->unk_137D0 < 16.0f) {
+    if (arg0->scale < 16.0f) {
         return 0;
     }
-    switch (arg0->unk_137F5) {
+    switch (arg0->state) {
     case 0:
     case 1:
     case 2:
@@ -664,7 +664,7 @@ void func_8130881C(u8 *arg0, void *arg1) {
     f32 k;
     s32 sx;
 
-    func_81306F74((unk_func_81306F74 *)arg0, pos);
+    func_81306F74((Fragment14RentalList *)arg0, pos);
     x = pos[0] + 0x1F;
     y = pos[1] + 0xB;
     func_8130728C(arg0, arg1, pos[0], pos[1]);

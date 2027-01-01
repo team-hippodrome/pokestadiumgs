@@ -323,9 +323,9 @@ void func_8822CC50(void) {
     y = *(s16 *)(*(u8 **)((u8 *)D_88234930 + 0) + 0xE);
     Font_ResetDrawState();
     Font_SetActive(8, 1);
-    Font_DrawString(D_8800687C, D_88234930->unk_08, y + 19,
+    Font_DrawString(D_8800687C, D_88234930->labelX, y + 19,
                   Text_GetString(33, 30), 1);
-    func_88000EC0(digits, D_88234930->unk_04, 1);
+    func_88000EC0(digits, D_88234930->count, 1);
     i = 2;
     digit = &digits[1];
     do {
@@ -340,7 +340,7 @@ void func_8822CC50(void) {
         func_88002BA0(0xFF, 0xFF, 0);
     default:
         Texture_LoadBlock((u8 *)D_882345D0);
-        x = ((s16 *)((u8 *)D_88234930 + 0xC))[0 - ((D_88234930->unk_0E))] + 1;
+        x = ((s16 *)((u8 *)D_88234930 + 0xC))[0 - ((D_88234930->digitSelected))] + 1;
         GfxRect_DrawTextured(x, (y + 9) + shade, D_882345D0->unk_00,
                              *(s16 *)((u8 *)D_882345D0 + 2), 0, 0, 0x400, 0x400, 0);
         height = D_882345D0->unk_02;
@@ -382,15 +382,15 @@ u8 *func_8822CED0(u8 arg0, s16 arg1, u8 arg2, void (*arg3)(void)) {
     } else {
         y = arg1 + 27;
     }
-    D_88234930->unk_08 = x + 13;
-    position = D_88234930->unk_08 + label_width + 1;
+    D_88234930->labelX = x + 13;
+    position = D_88234930->labelX + label_width + 1;
     for (i = 1; i >= 0; position += digit_width + 1, i--) {
         ((s16 *)((u8 *)D_88234930 + 10))[i] = position;
     }
-    D_88234930->unk_0E = 1;
-    D_88234930->unk_04 = arg2;
+    D_88234930->digitSelected = 1;
+    D_88234930->count = arg2;
     *((u8 *)D_88234930 + 6) = arg2;
-    D_88234930->unk_10 = 0;
+    D_88234930->phase = 0;
     *(void (**)(void))((u8 *)D_88234930 + 20) = arg3;
     slot = func_88004804(0, 3, x, y, 0, 1, 220, 220, 180,
                          (s32 *)func_8822C93C, (s32 *)func_8822CC50,

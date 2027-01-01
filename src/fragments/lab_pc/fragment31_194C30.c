@@ -19,8 +19,8 @@ extern void Util_Free(void *);
 
 void func_882219D8(void) {
     Input_SetRepeatController(D_80087200);
-    D_880068B4 = (D_88234830->unk_130);
-    if ((D_88234830->unk_12D) == 1) {
+    D_880068B4 = (D_88234830->reopenList);
+    if ((D_88234830->sub) == 1) {
         D_8823474A = (D_88234830->unk_2C);
     }
     Util_Free(D_88234830);
@@ -29,7 +29,7 @@ void func_882219D8(void) {
 void func_88221A34(s32 (*arg0)()) {
     func_88004990(*(*(u8 **)((u8 *)D_88234830 + 0)), 0);
     D_880068B8 = 1;
-    (D_88234830->unk_130) = 0;
+    (D_88234830->reopenList) = 0;
     arg0();
 }
 
@@ -49,14 +49,14 @@ extern void func_8821C0B0(void);
 
 void func_88221AF0(void) {
     func_8821C2F4();
-    if ((D_88234830->unk_12D == 1) && (D_88234830->unk_2C == 7)) {
+    if ((D_88234830->sub == 1) && (D_88234830->unk_2C == 7)) {
         func_8821B438();
-    } else if ((D_88234830->unk_12C == 0) && (D_88234830->unk_12D == 3)) {
+    } else if ((D_88234830->mode == 0) && (D_88234830->sub == 3)) {
         func_8821B758(*(u8 *)((u8 *)D_88234830 + 0x2D));
         func_8821B980(0x40, ((s32 *)((u8 *)D_88234830 + 0x120))[D_88234830->unk_2C]);
-    } else if ((D_88234830->unk_12C == 3) && (D_88234830->unk_12D == 5)) {
+    } else if ((D_88234830->mode == 3) && (D_88234830->sub == 5)) {
         func_8821B980(0x400, ((s32 *)((u8 *)D_88234830 + 0x120))[D_88234830->unk_2C]);
-    } else if ((D_88234830->unk_12C == 3) && (D_88234830->unk_12D == 6)) {
+    } else if ((D_88234830->mode == 3) && (D_88234830->sub == 6)) {
         if (D_88234830->unk_2C == 0) {
             func_8821B980(0x80, ((s32 *)((u8 *)D_88234830 + 0x120))[D_88234830->unk_2C]);
         } else {
@@ -80,7 +80,7 @@ extern void func_88221A34(s32 (*arg0)());
 void func_88221C54(void) {
     if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
         Audio_PlayCue(0x5C);
-        if (D_88234830->unk_12D == 1) {
+        if (D_88234830->sub == 1) {
             switch (*(u16 *)(((u8 *)D_88234830) + 0x2C)) {
             case 0:
                 func_88221A8C(12, 1);
@@ -100,7 +100,7 @@ void func_88221C54(void) {
             case 5:
                 func_88004990(**(u8 **)D_88234830, 0);
                 D_880068B8 = 1;
-                D_88234830->unk_130 = 0;
+                D_88234830->reopenList = 0;
                 func_882206A0(0);
                 break;
             case 6:
@@ -111,9 +111,9 @@ void func_88221C54(void) {
                 break;
             }
         } else {
-            switch (D_88234830->unk_12C) {
+            switch (D_88234830->mode) {
             case 0:
-                switch (D_88234830->unk_12D) {
+                switch (D_88234830->sub) {
                 case 2:
                     func_88221A8C(14, 1);
                     break;
@@ -126,14 +126,14 @@ void func_88221C54(void) {
                 }
                 break;
             case 1:
-                if (D_88234830->unk_12D == 2 && D_88234830->unk_2C == 2) {
+                if (D_88234830->sub == 2 && D_88234830->unk_2C == 2) {
                     func_88221A34(func_88223120);
                 } else {
-                    func_88221A8C(D_88234830->unk_12D - 1, D_88234830->unk_2C);
+                    func_88221A8C(D_88234830->sub - 1, D_88234830->unk_2C);
                 }
                 break;
             case 3:
-                switch (D_88234830->unk_12D) {
+                switch (D_88234830->sub) {
                 case 2:
                     func_88221A8C(11, 1);
                     break;

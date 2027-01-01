@@ -20,8 +20,8 @@ void BattleAnim_InitEffectDisplayPool(void) {
 
     GeoNode_CreateContainer(0, sEffectDisplayRootNode);
     for (i = 0; i < 32; i++) {
-        BattleAnim_AttachEffectDisplayObject(&sEffectDisplayPool[i].unk_000);
-        sEffectDisplayPool[i].unk_168 = 0;
+        BattleAnim_AttachEffectDisplayObject(&sEffectDisplayPool[i].shape);
+        sEffectDisplayPool[i].inUse = 0;
     }
 }
 
@@ -40,9 +40,9 @@ S1_unk_D_86002F58_004_000 *BattleAnim_AllocEffectDisplayObject(void) {
 
     entry = NULL;
     for (i = 0; i < 32; i++) {
-        if (sEffectDisplayPool[i].unk_168 == 0) {
-            sEffectDisplayPool[i].unk_168 = 1;
-            entry = &sEffectDisplayPool[i].unk_000;
+        if (sEffectDisplayPool[i].inUse == 0) {
+            sEffectDisplayPool[i].inUse = 1;
+            entry = &sEffectDisplayPool[i].shape;
             break;
         }
     }
@@ -57,20 +57,20 @@ void BattleAnim_FreeEffectDisplayObject(S1_unk_D_86002F58_004_000 *arg0) {
     s32 i;
 
     for (i = 0; i < 32; i++) {
-        if (arg0 == &sEffectDisplayPool[i].unk_000) {
+        if (arg0 == &sEffectDisplayPool[i].shape) {
             break;
         }
     }
     if (i == 32) {
         func_84105CA0("Can't Remove Hms Shape");
     }
-    sEffectDisplayPool[i].unk_168 = 0;
-    sEffectDisplayPool[i].unk_000.unk_000.unk_02 &= ~2;
-    ModelRenderer_ClearDisplayObject(&sEffectDisplayPool[i].unk_000);
+    sEffectDisplayPool[i].inUse = 0;
+    sEffectDisplayPool[i].shape.unk_000.unk_02 &= ~2;
+    ModelRenderer_ClearDisplayObject(&sEffectDisplayPool[i].shape);
 }
 /* Frees the effect display object attached to a particle record if one is bound. */
 void BattleAnim_ReleaseParticleDisplayObject(Particle *arg0) {
-    S1_unk_D_86002F58_004_000 *ptr = arg0->unk_0C;
+    S1_unk_D_86002F58_004_000 *ptr = arg0->model;
     if (ptr != NULL) BattleAnim_FreeEffectDisplayObject(ptr);
 }
 
@@ -112,77 +112,77 @@ s32 BattleAnim_IsModelAnimComplete(S1_unk_D_86002F58_004_000 *arg0) {
 
 /* Computes a particle's world anchor position unk_38 from a shared anchor slot, arena origin, side offset, owner bone/center, underground clamp, or cached anchor sParticleCachedAnchorPos. */
 void BattleAnim_UpdateParticleAnchor(Particle *arg0) {
-    unk_Particle_10 *obj;
+    BattleEffectEmitter *obj;
     s32 var;
     s32 index;
 
     // The vector at unk_38 is written and also passed by address; giving it a
     // named f32* local costs one more stack slot and grows the frame.
-    obj = arg0->unk_10;
-    if (obj->unk_10 != NULL && obj->unk_10->unk_10 != NULL && obj->unk_10->unk_10->unk_00 == 1) {
-        arg0->unk_38.x = sParticleSharedAnchors[obj->unk_10->unk_10->unk_02].x;
-        arg0->unk_38.y = sParticleSharedAnchors[obj->unk_10->unk_10->unk_02].y;
-        arg0->unk_38.z = sParticleSharedAnchors[obj->unk_10->unk_10->unk_02].z;
+    obj = arg0->descriptor;
+    if (obj->spawn != NULL && obj->spawn->anchor != NULL && obj->spawn->anchor->kind == 1) {
+        arg0->anchor.x = sParticleSharedAnchors[obj->spawn->anchor->index].x;
+        arg0->anchor.y = sParticleSharedAnchors[obj->spawn->anchor->index].y;
+        arg0->anchor.z = sParticleSharedAnchors[obj->spawn->anchor->index].z;
     } else {
-        if (ParticleMath_HasBits(&obj->unk_04, 0x1000000)) {
-            arg0->unk_38.x = 0.0f;
-            arg0->unk_38.y = 0.0f;
-            arg0->unk_38.z = 0.0f;
-        } else if (ParticleMath_HasBits(&obj->unk_04, 0x4000000)) {
-            arg0->unk_38.x = BattleActor_GetSideSign(arg0->unk_08) * -150.0f;
-            arg0->unk_38.y = 0.0f;
-            arg0->unk_38.z = 0.0f;
-        } else if (ParticleMath_HasBits(&obj->unk_04, 0x100000)) {
-            BattleActor_GetDefaultAnchorPosition(arg0->unk_08, &arg0->unk_38);
+        if (ParticleMath_HasBits(&obj->flags, 0x1000000)) {
+            arg0->anchor.x = 0.0f;
+            arg0->anchor.y = 0.0f;
+            arg0->anchor.z = 0.0f;
+        } else if (ParticleMath_HasBits(&obj->flags, 0x4000000)) {
+            arg0->anchor.x = BattleActor_GetSideSign(arg0->owner) * -150.0f;
+            arg0->anchor.y = 0.0f;
+            arg0->anchor.z = 0.0f;
+        } else if (ParticleMath_HasBits(&obj->flags, 0x100000)) {
+            BattleActor_GetDefaultAnchorPosition(arg0->owner, &arg0->anchor);
             if (obj != NULL) {
-                if (ParticleMath_HasBits(&obj->unk_04, 0x40000)) {
-                    arg0->unk_38.y = 0.0f;
-                } else if (ParticleMath_HasBits(&obj->unk_04, 0x80000)) {
-                    arg0->unk_38.y = BattleActor_GetGroundClearanceY(arg0->unk_08);
+                if (ParticleMath_HasBits(&obj->flags, 0x40000)) {
+                    arg0->anchor.y = 0.0f;
+                } else if (ParticleMath_HasBits(&obj->flags, 0x80000)) {
+                    arg0->anchor.y = BattleActor_GetGroundClearanceY(arg0->owner);
                 }
             }
         } else {
-            if (ParticleMath_HasBits(&obj->unk_04, 0x200000)) {
+            if (ParticleMath_HasBits(&obj->flags, 0x200000)) {
                 var = 100;
             } else {
-                var = arg0->unk_7E;
+                var = arg0->side;
             }
             // The vector at unk_38 is the third argument (a2) of
             // GeoRender_FindAnchorPosition; BattleActor_GetDefaultAnchorPosition rewrites it when the call returns 0.
-            if (!GeoRender_FindAnchorPosition(&arg0->unk_08->displayObject, var, &arg0->unk_38)) {
-                BattleActor_GetDefaultAnchorPosition(arg0->unk_08, &arg0->unk_38);
+            if (!GeoRender_FindAnchorPosition(&arg0->owner->displayObject, var, &arg0->anchor)) {
+                BattleActor_GetDefaultAnchorPosition(arg0->owner, &arg0->anchor);
             }
             if (obj != NULL) {
-                if (ParticleMath_HasBits(&obj->unk_04, 0x40000)) {
-                    arg0->unk_38.y = 0.0f;
-                } else if (ParticleMath_HasBits(&obj->unk_04, 0x80000)) {
-                    arg0->unk_38.y = BattleActor_GetGroundClearanceY(arg0->unk_08);
+                if (ParticleMath_HasBits(&obj->flags, 0x40000)) {
+                    arg0->anchor.y = 0.0f;
+                } else if (ParticleMath_HasBits(&obj->flags, 0x80000)) {
+                    arg0->anchor.y = BattleActor_GetGroundClearanceY(arg0->owner);
                 }
             }
         }
-        index = BattleActor_GetSideIndex(arg0->unk_08);
+        index = BattleActor_GetSideIndex(arg0->owner);
         if ((sActiveSnapshotPtr->sides[index].flags & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) {
-            if (!ParticleMath_HasBits(&obj->unk_08, 8)) {
-                if (!ParticleMath_HasBits(&obj->unk_04, 0x40000)) {
-                    arg0->unk_38.x = arg0->unk_08->displayObject.unk_024.x;
-                    arg0->unk_38.z = arg0->unk_08->displayObject.unk_024.z;
-                    arg0->unk_38.y = arg0->unk_08->displayObject.unk_024.y + BattleActor_GetHeightAboveBase(arg0->unk_08);
-                    if (arg0->unk_38.y >= 30.0f) {
-                        arg0->unk_38.y = 30.0f;
+            if (!ParticleMath_HasBits(&obj->flags2, 8)) {
+                if (!ParticleMath_HasBits(&obj->flags, 0x40000)) {
+                    arg0->anchor.x = arg0->owner->displayObject.unk_024.x;
+                    arg0->anchor.z = arg0->owner->displayObject.unk_024.z;
+                    arg0->anchor.y = arg0->owner->displayObject.unk_024.y + BattleActor_GetHeightAboveBase(arg0->owner);
+                    if (arg0->anchor.y >= 30.0f) {
+                        arg0->anchor.y = 30.0f;
                     }
-                    if (ParticleMath_HasBits(&obj->unk_04, 0x80000)) {
-                        arg0->unk_38.y = 0.0f;
+                    if (ParticleMath_HasBits(&obj->flags, 0x80000)) {
+                        arg0->anchor.y = 0.0f;
                     }
                 }
             }
         }
-        if (ParticleMath_HasBits(&obj->unk_08, 0x20)) {
-            arg0->unk_2C.x = 0.0f;
-            arg0->unk_2C.y = 0.0f;
-            arg0->unk_2C.z = 0.0f;
-            arg0->unk_38.x = sParticleCachedAnchorPos.x;
-            arg0->unk_38.y = sParticleCachedAnchorPos.y;
-            arg0->unk_38.z = sParticleCachedAnchorPos.z;
+        if (ParticleMath_HasBits(&obj->flags2, 0x20)) {
+            arg0->origin.x = 0.0f;
+            arg0->origin.y = 0.0f;
+            arg0->origin.z = 0.0f;
+            arg0->anchor.x = sParticleCachedAnchorPos.x;
+            arg0->anchor.y = sParticleCachedAnchorPos.y;
+            arg0->anchor.z = sParticleCachedAnchorPos.z;
         }
     }
 }
@@ -196,52 +196,52 @@ void BattleAnim_UpdateParticleAnchor(Particle *arg0) {
 // of the first two.
 
 /* Allocates and links an effect display object for a particle, resolves its initial anchor position, and binds its model geometry and animation. */
-S1_unk_D_86002F58_004_000 *BattleAnim_CreateParticleModel(unk_D_84190150 *arg0, Particle *arg1, s32 arg2) {
+S1_unk_D_86002F58_004_000 *BattleAnim_CreateParticleModel(BattleEffectSpawn *arg0, Particle *arg1, s32 arg2) {
     S1_unk_D_86002F58_004_000 *obj;
     ActivePokemon *state;
-    unk_Particle_10 *model;
+    BattleEffectEmitter *model;
 
     obj = BattleAnim_AllocEffectDisplayObject();
-    state = arg1->unk_08;
-    model = arg0->unk_00;
+    state = arg1->owner;
+    model = arg0->source;
     if (obj != NULL) {
         obj->unk_000.unk_14 = arg1;
-        arg1->unk_0C = obj;
-        arg1->unk_7E = arg2;
-        if (ParticleMath_HasBits(&model->unk_04, 1)) {
-            BattleAnim_GetPointAlongCameraRay(&arg1->unk_38, model->unk_14->unk_06);
+        arg1->model = obj;
+        arg1->side = arg2;
+        if (ParticleMath_HasBits(&model->flags, 1)) {
+            BattleAnim_GetPointAlongCameraRay(&arg1->anchor, model->look->rayDistance);
         } else {
             BattleAnim_UpdateParticleAnchor(arg1);
         }
-        obj->unk_024.x = arg1->unk_38.x + arg1->unk_2C.x + arg1->unk_44.x + arg1->unk_50.x;
-        obj->unk_024.y = arg1->unk_38.y + arg1->unk_2C.y + arg1->unk_44.y + arg1->unk_50.y;
-        obj->unk_024.z = arg1->unk_38.z + arg1->unk_2C.z + arg1->unk_44.z + arg1->unk_50.z;
-        if (ParticleMath_HasBits(&model->unk_08, 0x10)) {
-            sParticleCachedAnchorPos.x = arg1->unk_38.x + arg1->unk_2C.x;
-            sParticleCachedAnchorPos.y = arg1->unk_38.y + arg1->unk_2C.y;
-            sParticleCachedAnchorPos.z = arg1->unk_38.z + arg1->unk_2C.z;
+        obj->unk_024.x = arg1->anchor.x + arg1->origin.x + arg1->offset.x + arg1->travel.x;
+        obj->unk_024.y = arg1->anchor.y + arg1->origin.y + arg1->offset.y + arg1->travel.y;
+        obj->unk_024.z = arg1->anchor.z + arg1->origin.z + arg1->offset.z + arg1->travel.z;
+        if (ParticleMath_HasBits(&model->flags2, 0x10)) {
+            sParticleCachedAnchorPos.x = arg1->anchor.x + arg1->origin.x;
+            sParticleCachedAnchorPos.y = arg1->anchor.y + arg1->origin.y;
+            sParticleCachedAnchorPos.z = arg1->anchor.z + arg1->origin.z;
         }
-        Particle_RecordAnchorPosition(arg1->unk_0C, model);
-        if (model->unk_14->unk_00) {
-            BattleAnim_InitModel(obj, model->unk_14->unk_00);
+        Particle_RecordAnchorPosition(arg1->model, model);
+        if (model->look->modelId) {
+            BattleAnim_InitModel(obj, model->look->modelId);
             if (state->displayObject.unk_000.unk_02 & 2) {
                 obj->unk_000.unk_02 |= 2;
             }
-            if (ParticleMath_HasBits(&model->unk_08, 2)) {
+            if (ParticleMath_HasBits(&model->flags2, 2)) {
                 obj->animType = 3;
             }
         }
-        if (model->unk_14->unk_02) {
-            if (ParticleMath_HasBits(&model->unk_04, 0x4000)) {
-                BattleAnim_BindModelAnimReversed(obj, model->unk_14->unk_02);
+        if (model->look->animId) {
+            if (ParticleMath_HasBits(&model->flags, 0x4000)) {
+                BattleAnim_BindModelAnimReversed(obj, model->look->animId);
             } else {
-                BattleAnim_BindModelAnim(obj, model->unk_14->unk_02);
+                BattleAnim_BindModelAnim(obj, model->look->animId);
             }
-            if (ParticleMath_HasBits(&model->unk_04, 0x8000)) {
+            if (ParticleMath_HasBits(&model->flags, 0x8000)) {
                 BattleAnim_SetModelAnimEndFrame(obj);
             }
         }
-        obj->materialAlpha = arg1->unk_87;
+        obj->materialAlpha = arg1->primA;
     }
     return obj;
 }
@@ -253,7 +253,7 @@ S1_unk_D_86002F58_004_000 *BattleAnim_CreateCameraOverlayModel(Particle *arg0) {
     value = BattleAnim_AllocEffectDisplayObject();
     if (value != NULL) {
         value->unk_000.unk_14 = arg0;
-        arg0->unk_0C = value;
+        arg0->model = value;
         BattleAnim_GetPointAlongCameraRay(&value->unk_024, 50.0f);
         BattleAnim_InitModel(value, 0x130);
     }

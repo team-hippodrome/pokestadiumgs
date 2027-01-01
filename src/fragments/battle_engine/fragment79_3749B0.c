@@ -153,13 +153,13 @@ void BattleAnim_ProcessSecondaryQueue(void) {
 }
 /* mkdraft:BattleAnim_ProcessSecondaryQueue end */
 
-/* Advances per-frame delay timers for waiting particles (unhiding models when ready) and increments frame age unk_7F for active unpaused particles. */
+/* Advances per-frame delay timers for waiting particles (unhiding models when ready) and increments the frame age of active unpaused particles. */
 void Particle_TickFrameCounters(void) {
     Particle *actor = sParticlePool;
     s32 i;
     S1_unk_D_86002F58_004_000 *model;
-    unk_Particle_10 *anim;
-    unk_Particle_10_014 *track;
+    BattleEffectEmitter *anim;
+    BattleEffectLook *track;
     u32 flags;
     s32 timer;
 
@@ -167,7 +167,7 @@ void Particle_TickFrameCounters(void) {
         if (actor->inUse == 0) {
             continue;
         }
-        flags = actor->unk_14;
+        flags = actor->flags;
         if (flags & 0x800) {
             timer = actor->unk_81;
             if (timer != 0) {
@@ -175,25 +175,25 @@ void Particle_TickFrameCounters(void) {
             }
             if (timer == 0) {
                 Particle_ClearFlags(actor, 0x800);
-                model = actor->unk_0C;
+                model = actor->model;
                 if (model == NULL) {
                     continue;
                 }
-                anim = actor->unk_10;
+                anim = actor->descriptor;
                 if (anim == NULL) {
                     continue;
                 }
-                track = anim->unk_14;
-                if (track == NULL || track->unk_00 == 0) {
+                track = anim->look;
+                if (track == NULL || track->modelId == 0) {
                     continue;
                 }
                 model->unk_000.unk_01 |= 1;
-                if (anim->unk_14->unk_02 != 0) {
-                    actor->unk_0C->unk_000.unk_02 |= 0x20;
+                if (anim->look->animId != 0) {
+                    actor->model->unk_000.unk_02 |= 0x20;
                 }
             }
         } else if (!(flags & 0x80)) {
-            actor->unk_7F++;
+            actor->frame++;
         }
     }
 }

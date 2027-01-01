@@ -48,8 +48,8 @@ extern u8 D_88006020[];
 /* 0x4C-byte node entries allocated by fragment 30; fragments 29-38 reach them by byte offset. */
 typedef struct {
     u8 unk_00[0x4C];
-} unk_D_8800ED50;
-extern unk_D_8800ED50 D_8800ED50[];
+} LabWindowNode;
+extern LabWindowNode D_8800ED50[];
 
 /* Bytes fragment 30 copies the GB Tower port D_88006868 into (D_8800EF41) and its neighbor. */
 extern s8 D_8800EF41;

@@ -582,19 +582,19 @@ void func_82501D18(Fragment21Fade *fade) {
             if (fade->timer == 1) {
                 Audio_PlayCue(0x11C);
             }
-            x = (f32)(0x30 - fade->unk_38[idx]) * t;
-            fade->unk_10 = (s32)(x + ((x > 0.0f) ? 0.5f : -0.5f)) + fade->unk_38[idx];
+            x = (f32)(0x30 - fade->windHeight[idx]) * t;
+            fade->height = (s32)(x + ((x > 0.0f) ? 0.5f : -0.5f)) + fade->windHeight[idx];
         } else if (fade->timer < D_825087D8 + D_825087DC) {
             d = fade->timer - D_825087DC;
             t2 = (f32)d / (f32)D_825087D8;
-            fade->unk_10 = 0x30;
-            fade->unk_0E = (s32)((f32)(0x30 - fade->unk_34[idx]) * t2 + (((f32)(0x30 - fade->unk_34[idx]) * t2 > 0.0f) ? 0.5f : -0.5f)) + fade->unk_34[idx];
+            fade->height = 0x30;
+            fade->width = (s32)((f32)(0x30 - fade->windWidth[idx]) * t2 + (((f32)(0x30 - fade->windWidth[idx]) * t2 > 0.0f) ? 0.5f : -0.5f)) + fade->windWidth[idx];
         } else {
             fade->timer = 0;
             fade->state = 1;
             fade->flags &= ~1;
-            fade->unk_0E = 0x30;
-            fade->unk_10 = 0x30;
+            fade->width = 0x30;
+            fade->height = 0x30;
             Audio_PlayCue(*(s32 *)(D_82508F84 + 4));
         }
         break;
@@ -620,7 +620,7 @@ void func_82501D18(Fragment21Fade *fade) {
         }
         break;
     case 100:
-        fade->unk_04 = 0;
+        fade->mode = 0;
         fade->timer = 0;
         fade->state = 0;
         if (fade->flags & 0x10) {

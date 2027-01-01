@@ -170,12 +170,12 @@ extern void func_8160B8A8(u8 *arg0, s32 arg1, s32 arg2);
 extern u8 *Icon_LoadForPokemon(u8 *arg0, s32 arg1, u8 *arg2);
 
 
-void func_81302EE4(unk_func_81303648 *arg0, u8 *arg1, const u8 *arg2, s32 arg3, unk_D_81302EE4_party *arg4, s32 arg5) {
+void func_81302EE4(Fragment14PartyPanel *arg0, u8 *arg1, const u8 *arg2, s32 arg3, unk_D_81302EE4_party *arg4, s32 arg5) {
     unk_D_81303648_slot *slot;
     unk_D_81302EE4_party *party;
     typedef struct { s32 word; } MonWord;
 
-    arg0->unk_4DA0 = (unk_D_81303648_owner *)arg1;
+    arg0->owner = (unk_D_81303648_owner *)arg1;
     func_8160A994((u8 *)arg0);
     func_8160B8A8((u8 *)arg0, func_813002D0(arg1), arg5);
     HAL_Strcpy(arg0->slots[0].unk_011, (s8 *)arg2);
@@ -205,10 +205,10 @@ void func_81302EE4(unk_func_81303648 *arg0, u8 *arg1, const u8 *arg2, s32 arg3, 
     arg0->unk_4DB0 = 0;
     arg0->unk_4DBC = -1;
     if (func_81302C40((const u8 *)arg0) != 0) {
-        arg0->unk_4DBD = 1;
+        arg0->state = 1;
         arg0->unk_4DA4 = 0.0f;
     } else {
-        arg0->unk_4DBD = 4;
+        arg0->state = 4;
         arg0->unk_4DA4 = 16.0f;
     }
 }
@@ -222,25 +222,25 @@ extern void func_8160B5BC(void *, s16 *);
 extern void func_8160B3E0(u8 *, s32, s32, s32, s32, s32, f32, s32, s32, s32, s32, s32, s32, u8 *);
 
 
-void func_8130302C(unk_func_81303648 *arg0, s32 arg1) {
+void func_8130302C(Fragment14PartyPanel *arg0, s32 arg1) {
     s16 rect[4];
     s32 x;
     f32 scale;
     s32 y;
     s16 inner[4];
 
-    if (arg0->unk_4DA0->unk_1A148->unk_940->unk_40_31 != 0) {
+    if (arg0->owner->unk_1A148->unk_940->unk_40_31 != 0) {
         func_8160A8DC((u8 *)arg0);
     }
     func_81302CB4((u8 *)arg0, rect);
     scale = arg0->unk_4DA4 / 16;
     if (func_81600DA8((void *)arg1, arg0) != 0) {
         func_8160B3E0((u8 *)arg0, rect[0], rect[1], arg0->unk_4DBC,
-            arg0->unk_4DA0->unk_1A148->unk_900[arg0->unk_4DA0->unk_1A142],
-            arg0->unk_4DA0->unk_1A142, scale, arg0->unk_4DA0->unk_1A150, 0,
-            arg0->unk_4DA0->unk_1A148->unk_940->unk_40_31,
+            arg0->owner->unk_1A148->unk_900[arg0->owner->unk_1A142],
+            arg0->owner->unk_1A142, scale, arg0->owner->unk_1A150, 0,
+            arg0->owner->unk_1A148->unk_940->unk_40_31,
             func_81302C64((u8 *)arg0), func_81302CA4((u8 *)arg0), 0,
-            func_81302BB0((u8 *)arg0) ? arg0->unk_4DA0->unk_00098 : 0);
+            func_81302BB0((u8 *)arg0) ? arg0->owner->unk_00098 : 0);
     }
     if (func_81302BC0((u8 *)arg0) && func_81600DA8((void *)arg1, (u8 *)arg0 + 1)) {
         func_8160B5BC(arg0, inner);
@@ -403,46 +403,46 @@ extern s32 func_8160A8DC(u8 *);
 extern void func_8160A928(u8 *, s32);
 extern void func_8160A94C(u8 *);
 // arg1 is unused, but retail homes it, so the function takes it.
-void func_81303648(unk_func_81303648 *arg0, s32 arg1) {
+void func_81303648(Fragment14PartyPanel *arg0, s32 arg1) {
     s32 count;
 
-    switch (func_81311C70((s32)arg0->unk_4DA0->unk_00074, (s32 *)func_813035A0(arg0), arg0->slots[0].unk_00A, -1)) {
+    switch (func_81311C70((s32)arg0->owner->unk_00074, (s32 *)func_813035A0(arg0), arg0->slots[0].unk_00A, -1)) {
         case -1:
             count = func_8160A8DC((u8 *)arg0);
             if (count >= 6) {
                 count -= 1;
             }
             func_8160A928((u8 *)arg0, count);
-            arg0->unk_4DBD = 12;
-            arg0->unk_4DAC = 1;
+            arg0->state = 12;
+            arg0->dirty = 1;
             break;
         case 1:
-            func_8130A570((s32)arg0->unk_4DA0->unk_00DA8, arg0->unk_4DB4);
-            arg0->unk_4DBD = 3;
+            func_8130A570((s32)arg0->owner->unk_00DA8, arg0->unk_4DB4);
+            arg0->state = 3;
             func_81302E58(arg0, 0);
             return;
         case 2:
         case 3:
-            arg0->unk_4DBD = 16;
+            arg0->state = 16;
             break;
         case 4:
             func_8160A928((u8 *)arg0, 0);
-            arg0->unk_4DBD = 17;
+            arg0->state = 17;
             break;
         case 6:
             for (count = 0; count < 6; count++) {
-                arg0->unk_4DBE[count] = arg0->slots[count].mon.unk_01;
+                arg0->savedOrder[count] = arg0->slots[count].mon.unk_01;
                 arg0->slots[count].mon.unk_01 = 0;
             }
             func_8160A928((u8 *)arg0, 0);
-            arg0->unk_4DBD = 18;
-            arg0->unk_4DAC = 1;
+            arg0->state = 18;
+            arg0->dirty = 1;
             break;
         case 5:
             func_8160A94C((u8 *)arg0);
             func_8160A928((u8 *)arg0, 0);
-            arg0->unk_4DBD = 12;
-            arg0->unk_4DAC = 1;
+            arg0->state = 12;
+            arg0->dirty = 1;
             break;
     }
 }
@@ -476,11 +476,11 @@ void func_813037F0(u8 *arg0) {
 extern s32 func_81306B0C(void *);
 extern void func_8130F5AC(void *);
 extern void func_81306E90(void *);
-void func_813038D0(unk_func_81303648 *arg0) {
+void func_813038D0(Fragment14PartyPanel *arg0) {
     s32 order;
     s32 index;
 
-    order = func_81306B0C(arg0->unk_4DA0->unk_00D18);
+    order = func_81306B0C(arg0->owner->unk_00D18);
     index = func_8160A920((u8 *)arg0);
     if (order == -1) {
         return;
@@ -490,9 +490,9 @@ void func_813038D0(unk_func_81303648 *arg0) {
         Audio_PlayCue(2);
         index++;
         if (index >= 6 || arg0->slots[index].mon.species == 0) {
-            arg0->unk_4DBD = 4;
-            func_8130F5AC(arg0->unk_4DA0);
-            func_81306E90(arg0->unk_4DA0->unk_00D18);
+            arg0->state = 4;
+            func_8130F5AC(arg0->owner);
+            func_81306E90(arg0->owner->unk_00D18);
             return;
         }
     } else {
@@ -500,17 +500,17 @@ void func_813038D0(unk_func_81303648 *arg0) {
         Audio_PlayCue(3);
         index--;
         if (index < 0) {
-            arg0->unk_4DBD = 4;
-            func_8130F5AC(arg0->unk_4DA0);
-            func_81306E90(arg0->unk_4DA0->unk_00D18);
+            arg0->state = 4;
+            func_8130F5AC(arg0->owner);
+            func_81306E90(arg0->owner->unk_00D18);
             for (index = 0; index < 6; index++) {
-                arg0->slots[index].mon.unk_01 = arg0->unk_4DBE[index];
+                arg0->slots[index].mon.unk_01 = arg0->savedOrder[index];
             }
             return;
         }
     }
     func_8160A928((u8 *)arg0, index);
-    arg0->unk_4DBD = 18;
+    arg0->state = 18;
 }
 extern s32 func_8160A9F0(void);
 s32 func_81303A38(void *arg0) {
@@ -529,12 +529,12 @@ extern void func_81311C18(s32);
 extern void func_8160B6E4(void *);
 extern s32 func_8160A8DC(u8 *);
 extern s32 func_8160A920(u8 *);
-void func_81303A88(unk_func_81303648 *arg0) {
+void func_81303A88(Fragment14PartyPanel *arg0) {
     s32 last;
     u8 *input = (u8 *)D_800CE060 + arg0->slots[0].unk_00A * 40;
     u16 held = *(u16 *)(input + 0xC);
 
-    func_81311B98((s32)arg0->unk_4DA0->unk_00074, D_81311D84, -1, -1);
+    func_81311B98((s32)arg0->owner->unk_00074, D_81311D84, -1, -1);
     if (arg0->slots[0].unk_009 != arg0->slots[0].unk_008) {
         return;
     }
@@ -543,8 +543,8 @@ void func_81303A88(unk_func_81303648 *arg0) {
             return;
         }
         Audio_PlayCue(2);
-        func_81311C18((s32)arg0->unk_4DA0->unk_00074);
-        arg0->unk_4DBD = 9;
+        func_81311C18((s32)arg0->owner->unk_00074);
+        arg0->state = 9;
     } else if (held & 0x4000) {
         if (func_81303A38(arg0)) {
             last = func_8160A8DC((u8 *)arg0) - 1;
@@ -553,12 +553,12 @@ void func_81303A88(unk_func_81303648 *arg0) {
             }
             arg0->slots[0].unk_008 = last;
             Audio_PlayCue(3);
-            arg0->unk_4DBD = 12;
-            func_81311C18((s32)arg0->unk_4DA0->unk_00074);
+            arg0->state = 12;
+            func_81311C18((s32)arg0->owner->unk_00074);
         } else {
             Audio_PlayCue(3);
-            arg0->unk_4DBD = 4;
-            func_81311C18((s32)arg0->unk_4DA0->unk_00074);
+            arg0->state = 4;
+            func_81311C18((s32)arg0->owner->unk_00074);
         }
     } else {
         func_8160B6E4(arg0);
@@ -659,12 +659,12 @@ extern s32 *func_81602D70(s32);
 extern s32 func_81602AEC(void *, s32 *);
 extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
 extern void func_8160B5BC(void *arg0, s16 *arg1);
-void func_81303EF4(unk_func_81303648 *arg0, void *arg1) {
+void func_81303EF4(Fragment14PartyPanel *arg0, void *arg1) {
     s32 result = 0;
     s16 rect[4];
     s16 inner[4];
 
-    switch (arg0->unk_4DBD) {
+    switch (arg0->state) {
         case 11:
             func_8130345C(arg0);
             break;
@@ -734,11 +734,11 @@ void func_81303EF4(unk_func_81303648 *arg0, void *arg1) {
     }
     result |= func_8160B828(arg0);
     result |= func_8160A50C(arg0);
-    if (func_81602AEC(arg0->slots[0].unk_000, func_81602D70(arg0->unk_4DA0->unk_1A142))) {
+    if (func_81602AEC(arg0->slots[0].unk_000, func_81602D70(arg0->owner->unk_1A142))) {
         result = 1;
     }
-    if (!result && arg0->unk_4DAC != 0) {
-        arg0->unk_4DAC = 0;
+    if (!result && arg0->dirty != 0) {
+        arg0->dirty = 0;
         result = 1;
     }
     func_81302CB4((u8 *)arg0, rect);

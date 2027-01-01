@@ -41,24 +41,24 @@ typedef union UiPanelTint {
     struct { u8 r, g, b, a; } channels;
 } UiPanelTint;
 
-typedef struct unk_func_800505AC_entry {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-} unk_func_800505AC_entry;
+typedef struct UiAnimationEntry {
+    /* 0x00 */ s16 frames;
+    /* 0x02 */ s16 value;
+} UiAnimationEntry;
 
-typedef struct unk_func_800505AC {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ unk_func_800505AC_entry *unk_04;
-} unk_func_800505AC;
+typedef struct UiAnimationTrack {
+    /* 0x00 */ u16 flags;
+    /* 0x02 */ u16 entryCount;
+    /* 0x04 */ UiAnimationEntry *entries;
+} UiAnimationTrack;
 
-typedef struct unk_func_80050528 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ u16 unk_04;
+typedef struct UiAnimationCursor {
+    /* 0x00 */ s16 frame;
+    /* 0x02 */ s16 entryIndex;
+    /* 0x04 */ u16 flags;
     /* 0x06 */ u8 pad_06[2];
-    /* 0x08 */ unk_func_800505AC *unk_08;
-} unk_func_80050528;
+    /* 0x08 */ UiAnimationTrack *track;
+} UiAnimationCursor;
 
 typedef struct unk_func_8004F350 {
     /* 0x00 */ Node_8004ECD4 unk_00;
@@ -89,7 +89,7 @@ typedef struct unk_func_8004FC50 {
     /* 0x2B */ u8 unk_2B;
     /* 0x2C */ Color_RGBA8 unk_2C;
     /* 0x30 */ Color_RGBA8 unk_30;
-    /* 0x34 */ unk_func_80050528 *unk_34;
+    /* 0x34 */ UiAnimationCursor *unk_34;
 } unk_func_8004FC50;
 
 typedef struct unk_func_800501F0 {

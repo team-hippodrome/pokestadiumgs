@@ -179,7 +179,7 @@ void func_862070B0(void);
 s32 Geometry_IsPointInTriangleXZ(f32 point_x, f32 point_z, f32 first_x, f32 first_z, f32 second_x, f32 second_z, f32 third_x, f32 third_z);
 
 /* Accessed through D_8620E198 in fragment furret_game; fields are the offsets those accesses use. */
-typedef struct unk_D_8620E198 {
+typedef struct FurretState {
     /* 0x00 */ f32 unk_00;
     /* 0x04 */ f32 unk_04;
     /* 0x08 */ f32 unk_08;
@@ -275,8 +275,8 @@ typedef struct unk_D_8620E198 {
     /* 0x73C28 */ char unk_73C28[0x94];
     /* 0x73CBC */ s32 unk_73CBC;
     /* 0x73CC0 */ s32 unk_73CC0;
-} unk_D_8620E198;
-extern unk_D_8620E198 *D_8620E198;
+} FurretState;
+extern FurretState *D_8620E198;
 /* Five 0x40-byte direction choices; the byte at +0x3C of the base is read in
    fragment50_266A60.c. */
 extern SceneDirectionChoice D_86208F28[5];

@@ -76,26 +76,26 @@ typedef struct {
 } F63_Record;
 
 typedef struct {
-    /* 0x00 */ s32 unk_00;
+    /* 0x00 */ s32 result;
     /* 0x04 */ s32 state;
-    /* 0x08 */ s32 pad8;
+    /* 0x08 */ s32 substate;
     /* 0x0C */ s32 mode;
-    /* 0x10 */ s32 submode;
-    /* 0x14 */ s32 unk_14;
+    /* 0x10 */ s32 nextMode;
+    /* 0x14 */ s32 outcome;
     /* 0x18 */ u8 pad_18[4];
-    /* 0x1C */ s32 unk_1C;
-    /* 0x20 */ unk_D_801291E0 *data;
-    /* 0x24 */ u8 widget24[0x60 - 0x24];
-    /* 0x60 */ u8 widget60[0x84 - 0x60];
+    /* 0x1C */ s32 game;
+    /* 0x20 */ unk_D_801291E0 *session;
+    /* 0x24 */ u8 picker[0x60 - 0x24];
+    /* 0x60 */ u8 cards[0x84 - 0x60];
     /* 0x84 */ s8 *unk_84;
     /* 0x88 */ u8 pad_88[4];
-    /* 0x8C */ u8 widget8C[0x628 - 0x8C];
-    /* 0x628 */ u8 widget628[0x644 - 0x628];
-    /* 0x644 */ u8 widget644[0x7B8 - 0x644];
-    /* 0x7B8 */ u32 unk_7B8;
-    /* 0x7BC */ u8 widget7BC[0x1998 - 0x7BC];
-    /* 0x1998 */ s32 selection;
-} F63_088E0_Owner;
+    /* 0x8C */ u8 panels[0x628 - 0x8C];
+    /* 0x628 */ u8 icons[0x644 - 0x628];
+    /* 0x644 */ u8 podium[0x7B8 - 0x644];
+    /* 0x7B8 */ u32 frames;
+    /* 0x7BC */ u8 dice[0x1998 - 0x7BC];
+    /* 0x1998 */ s32 player;
+} MinigameSelectMain;
 
 typedef struct D6BCNode {
     u8 pad0[4];
@@ -357,17 +357,17 @@ void func_87E07F98(void *arg0);
 s32 func_87E0808C(void *arg0);
 void func_87E08168(void *arg0);
 void func_87E081A0(void *arg0);
-s32 func_87E0835C(F63_088E0_Owner *arg0, s32 arg1);
+s32 func_87E0835C(MinigameSelectMain *arg0, s32 arg1);
 s32 func_87E08564(s32 arg0);
 void func_87E087B0(void *arg0);
-void func_87E088E0(F63_088E0_Owner *p);
+void func_87E088E0(MinigameSelectMain *p);
 void func_87E08B90(s32 arg0);
 void func_87E08CD8(s32 arg0);
-void func_87E08D70(F63_088E0_Owner *arg0);
+void func_87E08D70(MinigameSelectMain *arg0);
 void func_87E08EF0(void *arg0);
 void func_87E094C0(void *arg0);
-void func_87E09514(F63_088E0_Owner *arg0);
-void func_87E09654(F63_088E0_Owner *arg0);
+void func_87E09514(MinigameSelectMain *arg0);
+void func_87E09654(MinigameSelectMain *arg0);
 s32 func_87E09BDC(void *arg0, s32 arg1);
 void func_87E09C20(s32 arg0);
 void func_87E09F20(u8 *arg0);
@@ -573,12 +573,12 @@ void func_87E07CB0(void);
 s32 func_87E07DD0(s32 arg0);
 s32 func_87E07ED8(s32 arg0);
 void func_87E080F8(s32 arg0);
-void func_87E082E4(F63_088E0_Owner *arg0, s32 arg1);
-void func_87E085CC(F63_088E0_Owner *arg0, s32 arg1);
+void func_87E082E4(MinigameSelectMain *arg0, s32 arg1);
+void func_87E085CC(MinigameSelectMain *arg0, s32 arg1);
 void func_87E08810(s32 arg0);
 void func_87E08844(s32 arg0, s32 arg1);
 void func_87E08B14(s32 arg0);
-s32 func_87E08E8C(F63_088E0_Owner *state, s32 port, u32 threshold);
+s32 func_87E08E8C(MinigameSelectMain *state, s32 port, u32 threshold);
 void func_87E0A7A0(s32 arg0);
 void func_87E0A7C8(s32 arg0);
 void func_87E0A800(s32 arg0);
@@ -651,31 +651,31 @@ extern u8 D_87E1EBC0;
 extern u8 *D_87E1EBD8;
 
 /* Accessed through D_87E1EC88 in fragment minigame_select; fields are the offsets those accesses use. */
-typedef struct unk_D_87E1EC88 {
-    /* 0x00 */ s8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ s8 unk_02;
-    /* 0x03 */ u8 unk_03;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ void *unk_08;
-    /* 0x0C */ void *unk_0C;
+typedef struct MinigameDice {
+    /* 0x00 */ s8 result;
+    /* 0x01 */ u8 phase;
+    /* 0x02 */ s8 port;
+    /* 0x03 */ u8 thrown;
+    /* 0x04 */ s32 frames;
+    /* 0x08 */ void *session;
+    /* 0x0C */ void *geo;
     /* 0x10 */ char unk_10[0x1AD];
     /* 0x1BD */ u8 unk_1BD;
-} unk_D_87E1EC88;
-extern unk_D_87E1EC88 *D_87E1EC88;
+} MinigameDice;
+extern MinigameDice *D_87E1EC88;
 
 /* Accessed through D_87E1BA20 in fragment minigame_select; fields are the offsets those accesses use. */
 typedef struct unk_D_87E1BA20 {
-    /* 0x00 */ void *unk_00;
+    /* 0x00 */ void *session;
     /* 0x04 */ s32 unk_04;
     /* 0x08 */ s32 unk_08;
     /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ s32 unk_18;
-    /* 0x1C */ s32 unk_1C;
-    /* 0x20 */ void *unk_20;
-    /* 0x24 */ s32 unk_24;
+    /* 0x10 */ s32 bgMode;
+    /* 0x14 */ s32 prevBgMode;
+    /* 0x18 */ s32 bgFade;
+    /* 0x1C */ s32 result;
+    /* 0x20 */ void *geoRoot;
+    /* 0x24 */ s32 phase;
     /* 0x28 */ char unk_28[0x275C];
     /* 0x2784 */ s32 unk_2784;
     /* 0x2788 */ char unk_2788[0x67C];
@@ -686,49 +686,49 @@ typedef struct unk_D_87E1BA20 {
 extern unk_D_87E1BA20 *D_87E1BA20;
 
 /* Accessed through D_87E1EB78 in fragment minigame_select; fields are the offsets those accesses use. */
-typedef struct unk_D_87E1EB78 {
+typedef struct MinigameSelectPlayerMenu {
     /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ s32 unk_04;
+    /* 0x04 */ s32 selected;
     /* 0x08 */ char unk_08[0x1FC];
-    /* 0x204 */ void *unk_204;
-} unk_D_87E1EB78;
-extern unk_D_87E1EB78 *D_87E1EB78;
+    /* 0x204 */ void *session;
+} MinigameSelectPlayerMenu;
+extern MinigameSelectPlayerMenu *D_87E1EB78;
 
 /* Accessed through D_87E1EB80 in fragment minigame_select; fields are the offsets those accesses use. */
-typedef struct unk_D_87E1EB80 {
+typedef struct MinigameSelectLevelMenu {
     /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ s32 unk_04;
-} unk_D_87E1EB80;
-extern unk_D_87E1EB80 *D_87E1EB80;
+    /* 0x04 */ s32 selected;
+} MinigameSelectLevelMenu;
+extern MinigameSelectLevelMenu *D_87E1EB80;
 
 /* Accessed through D_87E1EB50 in fragment minigame_select; fields are the offsets those accesses use. */
-typedef struct unk_D_87E1EB50 {
+typedef struct MinigameSelectCardMenu {
     /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ s32 unk_04;
-} unk_D_87E1EB50;
-extern unk_D_87E1EB50 *D_87E1EB50;
+    /* 0x04 */ s32 selected;
+} MinigameSelectCardMenu;
+extern MinigameSelectCardMenu *D_87E1EB50;
 
 /* Accessed through D_87E1EBB8 in fragment minigame_select; fields are the offsets those accesses use. */
-typedef struct unk_D_87E1EBB8 {
+typedef struct MinigameSelectView {
     /* 0x00 */ char unk_00[0x2C4];
-    /* 0x2C4 */ void *unk_2C4;
+    /* 0x2C4 */ void *session;
     /* 0x2C8 */ char unk_2C8[0x644];
-    /* 0x90C */ s32 unk_90C;
+    /* 0x90C */ s32 modelData;
     /* 0x910 */ char unk_910[0x28];
-    /* 0x938 */ s8 unk_938;
-} unk_D_87E1EBB8;
-extern unk_D_87E1EBB8 *D_87E1EBB8;
+    /* 0x938 */ s8 cursor;
+} MinigameSelectView;
+extern MinigameSelectView *D_87E1EBB8;
 
 /* Accessed through D_87E1EB90 in fragment minigame_select; fields are the offsets those accesses use. */
-typedef struct unk_D_87E1EB90 {
+typedef struct MinigameSelectGameMenu {
     /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
+    /* 0x04 */ s32 phase;
+    /* 0x08 */ s32 selected;
     /* 0x0C */ char unk_0C[0x14C];
-    /* 0x158 */ void *unk_158;
+    /* 0x158 */ void *cursors;
     /* 0x15C */ char unk_15C[0x18];
-    /* 0x174 */ s32 unk_174;
-} unk_D_87E1EB90;
-extern unk_D_87E1EB90 *D_87E1EB90;
+    /* 0x174 */ s32 mode;
+} MinigameSelectGameMenu;
+extern MinigameSelectGameMenu *D_87E1EB90;
 
 #endif // _FRAGMENT63_H_

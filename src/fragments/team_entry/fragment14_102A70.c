@@ -11,7 +11,7 @@
 // 0x4D98), and the state holding them, the current node and its index; func_8130B06C and
 // func_8130B0E0 step the current node forward and back.
 
-extern f32 func_8130B3B8(unk_func_8130B06C *, s16 *);
+extern f32 func_8130B3B8(Fragment14BoxView *, s16 *);
 extern void func_81609A90(s16 *, s16 *);
 void func_8130A8E0(void *arg0, s32 arg1) {
     struct S { u8 pad[US_JP(0xE8F0, 0xE860)]; f32 value; };
@@ -34,7 +34,7 @@ void func_8130A8E0(void *arg0, s32 arg1) {
 
 
 extern f32 (*D_8160BD1C)(f32);
-f32 func_8130A98C(unk_func_8130B06C *arg0) {
+f32 func_8130A98C(Fragment14BoxView *arg0) {
     return D_8160BD1C(arg0->unk_E8FC / 16);
 }
 
@@ -133,12 +133,12 @@ s32 func_8130AA54(u8 *arg0, s32 arg1) {
 }
 
 extern f32 (*D_8160BD04)(f32);
-f32 func_8130AAA8(unk_func_8130B06C *arg0, f32 arg1, f32 arg2) {
+f32 func_8130AAA8(Fragment14BoxView *arg0, f32 arg1, f32 arg2) {
     f32 t;
     f32 target;
     f32 base;
 
-    if (arg0->unk_E912 == 9 && (f32)(arg0->unk_E915 + arg0->unk_E914) < arg1) {
+    if (arg0->state == 9 && (f32)(arg0->unk_E915 + arg0->unk_E914) < arg1) {
         arg2 -= D_8160BD04(arg0->unk_E904 / 16);
     }
     if (func_8130AA54((u8 *)arg0, (s32)arg1)) {
@@ -168,7 +168,7 @@ extern void func_8160B3E0(s32, s32, s32, s32, s32, s32, f32, s32, s16 *, s32, s3
 extern f32 (*D_8160BD08)(f32);
 
 // Draws one box's panel at row arg2.
-void func_8130AC40(unk_func_8130B06C *arg0, s32 arg1, s32 arg2, f32 arg3) {
+void func_8130AC40(Fragment14BoxView *arg0, s32 arg1, s32 arg2, f32 arg3) {
     unk_D_8131209C color = D_8131209C;
     s16 rect[4];
     f32 scale;
@@ -188,18 +188,18 @@ void func_8130AC40(unk_func_8130B06C *arg0, s32 arg1, s32 arg2, f32 arg3) {
     flag2 = flag1 && func_8130AA18((u8 *)arg0);
     clip = func_8130AA54((u8 *)arg0, arg2) ? rect : NULL;
     if (rect[3] + rect[1] >= y - 20 && rect[1] <= y + 166) {
-        if (arg0->unk_E912 == 9 && selected) {
+        if (arg0->state == 9 && selected) {
             t = 1.0f - D_8160BD08(arg0->unk_E904 / 16);
         }
         if (clip) {
             x = (rect[2] + rect[0] - x) * (1.0f - t) + x;
         }
-        if ((!selected || (arg0->unk_E912 != 10 && arg0->unk_E912 != 9)) &&
+        if ((!selected || (arg0->state != 10 && arg0->state != 9)) &&
             ((u8 *)(u32)arg1)[32] == 0) {
             func_8160B54C(x, y, clip);
         } else {
             func_8160B3E0(arg1, x, y, arg2, -1, 0, scale, 0, clip, 0,
-                flag1, flag2, !func_8130AA54((u8 *)arg0, arg2), (u8 *)arg0->unk_E8EC + 152);
+                flag1, flag2, !func_8130AA54((u8 *)arg0, arg2), (u8 *)arg0->owner + 152);
         }
     }
 }
@@ -232,39 +232,39 @@ void func_8130AEF4(void *arg0, void *arg1, s32 arg2) {
 }
 /* mkdraft:func_8130AEF4 end */
 
-void func_8130AF94(unk_func_8130B06C *arg0) {
+void func_8130AF94(Fragment14BoxView *arg0) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        func_8130AEF4(arg0, &arg0->unk_0008[i], arg0->unk_E911 + i);
+        func_8130AEF4(arg0, &arg0->panels[i], arg0->first + i);
         if (i <= 0) {
-            arg0->unk_0008[i].unk_4D94 = &arg0->unk_0008[2];
+            arg0->panels[i].unk_4D94 = &arg0->panels[2];
         } else {
-            arg0->unk_0008[i].unk_4D94 = &arg0->unk_0008[i - 1];
+            arg0->panels[i].unk_4D94 = &arg0->panels[i - 1];
         }
         if (i + 1 >= 3) {
-            arg0->unk_0008[i].unk_4D98 = &arg0->unk_0008[0];
+            arg0->panels[i].unk_4D98 = &arg0->panels[0];
         } else {
-            arg0->unk_0008[i].unk_4D98 = &arg0->unk_0008[i + 1];
+            arg0->panels[i].unk_4D98 = &arg0->panels[i + 1];
         }
     }
-    arg0->unk_E8E8 = &arg0->unk_0008[0];
+    arg0->current = &arg0->panels[0];
 }
 
 extern s32 func_8160A33C(s32 arg0, s32 arg1);
-void func_8130B06C(unk_func_8130B06C *arg0) {
-    if (arg0->unk_E911 < 8) {
-        arg0->unk_E911++;
-        arg0->unk_E8E8 = arg0->unk_E8E8->unk_4D98;
-        func_8130AEF4(arg0, (void *)func_8160A33C((s32)arg0->unk_E8E8, 2), arg0->unk_E911 + 2);
+void func_8130B06C(Fragment14BoxView *arg0) {
+    if (arg0->first < 8) {
+        arg0->first++;
+        arg0->current = arg0->current->unk_4D98;
+        func_8130AEF4(arg0, (void *)func_8160A33C((s32)arg0->current, 2), arg0->first + 2);
     }
 }
 
-void func_8130B0E0(unk_func_8130B06C *arg0) {
-    if (arg0->unk_E911 > 0) {
-        arg0->unk_E911--;
-        arg0->unk_E8E8 = arg0->unk_E8E8->unk_4D94;
-        func_8130AEF4(arg0, arg0->unk_E8E8, arg0->unk_E911);
+void func_8130B0E0(Fragment14BoxView *arg0) {
+    if (arg0->first > 0) {
+        arg0->first--;
+        arg0->current = arg0->current->unk_4D94;
+        func_8130AEF4(arg0, arg0->current, arg0->first);
     }
 }
 
@@ -360,13 +360,13 @@ void func_8130B320(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 
 extern s16 *func_81609530(s32);
 extern void func_8160945C(s16 *, s16 *, s16 *, f32);
-f32 func_8130B3B8(unk_func_8130B06C *arg0, s16 *arg1) {
+f32 func_8130B3B8(Fragment14BoxView *arg0, s16 *arg1) {
     f32 scale;
     s16 *colorA;
     s16 *colorB;
 
     scale = D_8160BD08(arg0->unk_E8F0 / 16);
-    colorA = arg0->unk_0000;
+    colorA = arg0->color;
     colorB = func_81609530(1);
     if (arg0->unk_E8FC > 0.0f) {
         scale = func_8130A98C(arg0);
@@ -375,14 +375,14 @@ f32 func_8130B3B8(unk_func_8130B06C *arg0, s16 *arg1) {
         func_8160945C(arg1, colorA, colorB, scale);
         return 1.0f;
     }
-    if ((arg0->unk_E912 == 12 || arg0->unk_E912 == 13) && arg0->unk_E913 == 0 && arg0->unk_E90C != 1) {
+    if ((arg0->state == 12 || arg0->state == 13) && arg0->unk_E913 == 0 && arg0->unk_E90C != 1) {
         colorA = func_81609530(arg0->unk_E908 ? 10 : 3);
     }
     func_8160945C(arg1, colorA, colorB, scale);
     return scale;
 }
 
-f32 func_8130B4E8(unk_func_8130B06C *arg0, s16 *rect) {
+f32 func_8130B4E8(Fragment14BoxView *arg0, s16 *rect) {
     f32 scale = func_8130B3B8(arg0, rect);
     f32 dx = 19.0f * scale;
     f32 t;
@@ -634,7 +634,7 @@ extern f32 func_816092FC(void);
 extern void func_8160A780(s32, s32);
 extern void func_8160B9A0(u8 *, s32, s32);
 // State 10: release the box's Pokemon one by one, then delete the box.
-s32 func_8130BDB8(unk_func_8130B06C *arg0) {
+s32 func_8130BDB8(Fragment14BoxView *arg0) {
     u8 *record = (u8 *)func_8130B1F4((u8 *)arg0);
     s32 done;
     s32 i;
@@ -653,9 +653,9 @@ s32 func_8130BDB8(unk_func_8130B06C *arg0) {
         }
         if (done) {
             arg0->unk_E904 = 0.0f;
-            arg0->unk_E912 = 9;
+            arg0->state = 9;
             Audio_PlayCue(0xA8);
-            func_8160A780(arg0->unk_E8EC->unk_1A148->unk_944, arg0->unk_E911 + arg0->unk_E914);
+            func_8160A780(arg0->owner->unk_1A148->unk_944, arg0->first + arg0->unk_E914);
         }
     } else {
         count = arg0->unk_E900 * 9.0f / 120.0f;
@@ -670,16 +670,16 @@ s32 func_8130BDB8(unk_func_8130B06C *arg0) {
 }
 
 extern f32 func_816092FC(void);
-s32 func_8130BF1C(unk_func_8130B06C *arg0) {
+s32 func_8130BF1C(Fragment14BoxView *arg0) {
     arg0->unk_E904 += func_816092FC();
     if (arg0->unk_E904 >= 16.0f) {
         arg0->unk_E904 = 16.0f;
         func_8130AF94(arg0);
-        if (func_81302290(arg0->unk_E8EC) > 0) {
-            arg0->unk_E912 = 11;
+        if (func_81302290(arg0->owner) > 0) {
+            arg0->state = 11;
             Audio_PlayCue(0x11);
         } else {
-            arg0->unk_E912 = 2;
+            arg0->state = 2;
         }
     }
     return 1;
@@ -854,7 +854,7 @@ void func_8130C334(u8 *arg0, void *arg1) {
     // The three unk_0008 nodes; IDO strength-reduces this to a pointer walked
     // by 0x4DA0 and a byte counter compared against 0xE8E0 (3 * 0x4DA0).
     for (i = 0; i < 3; i++) {
-        func_8160A50C(&((unk_func_8130B06C *)arg0)->unk_0008[i]);
+        func_8160A50C(&((Fragment14BoxView *)arg0)->panels[i]);
     }
     func_8130B3B8(arg0, rect1);
     func_81600A34(arg1, arg0,

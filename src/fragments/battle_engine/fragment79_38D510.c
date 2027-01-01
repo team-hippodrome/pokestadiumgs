@@ -197,12 +197,12 @@ s32 BattleActor_GetAltMoveAnchorBoneId(ActivePokemon *arg0) {
 
 /* Returns the actor's default hit-reaction anchor bone ID from cue entry unk_2D4[254].unk_02. */
 s32 BattleActor_GetHitAnchorBoneId(ActivePokemon *arg0) {
-    return (arg0->unk_2D4)[254].unk_02;
+    return (arg0->animationRecords)[254].unk_02;
 }
 
 /* Returns the actor's alternate hit-reaction anchor bone ID from cue entry unk_2D4[254].unk_03. */
 s32 BattleActor_GetAltHitAnchorBoneId(ActivePokemon *arg0) {
-    return arg0->unk_2D4[254].unk_03;
+    return arg0->animationRecords[254].unk_03;
 }
 
 /* Maps a battle effect/status cue ID (252..299) to the actor's anchor bone ID from unk_67C[0..15].unk_04 or unk_2D4[253..254]. */
@@ -232,13 +232,13 @@ u8 BattleActor_GetSpecialCueBoneId(ActivePokemon *arg0, s32 arg1) {
     case 296:
         return arg0->unk_67C[2].unk_04;
     case 255:
-        return arg0->unk_2D4[254].unk_02;
+        return arg0->animationRecords[254].unk_02;
     case 281:
-        return arg0->unk_2D4[253].unk_03;
+        return arg0->animationRecords[253].unk_03;
     case 282:
     case 283:
     case 294:
-        return arg0->unk_2D4[253].unk_02;
+        return arg0->animationRecords[253].unk_02;
     case 256:
         return arg0->unk_67C[3].unk_04;
     case 257:
@@ -296,13 +296,13 @@ u8 BattleActor_GetSpecialCueScale(ActivePokemon *arg0, s32 arg1) {
     case 296:
         return arg0->unk_67C[2].unk_03;
     case 255:
-        return arg0->unk_2D4[82].unk_13;
+        return arg0->animationRecords[82].unk_13;
     case 281:
-        return arg0->unk_2D4[253].unk_13;
+        return arg0->animationRecords[253].unk_13;
     case 282:
     case 283:
     case 294:
-        return arg0->unk_2D4[253].unk_0F;
+        return arg0->animationRecords[253].unk_0F;
     case 256:
         return arg0->unk_67C[3].unk_03;
     case 257:
@@ -360,13 +360,13 @@ u8 BattleActor_GetSpecialCueOffsetX(ActivePokemon *arg0, s32 arg1) {
     case 296:
         return arg0->unk_67C[2].unk_00;
     case 255:
-        return arg0->unk_2D4[82].unk_10;
+        return arg0->animationRecords[82].unk_10;
     case 281:
-        return arg0->unk_2D4[253].unk_10;
+        return arg0->animationRecords[253].unk_10;
     case 282:
     case 283:
     case 294:
-        return arg0->unk_2D4[253].unk_0B[1];
+        return arg0->animationRecords[253].unk_0B[1];
     case 256:
         return arg0->unk_67C[3].unk_00;
     case 257:
@@ -437,13 +437,13 @@ u8 BattleActor_GetSpecialCueOffsetY(ActivePokemon *arg0, s32 arg1) {
         }
         return arg0->unk_67C[2].unk_01;
     case 255:
-        return arg0->unk_2D4[82].unk_11;
+        return arg0->animationRecords[82].unk_11;
     case 281:
-        return arg0->unk_2D4[253].unk_11;
+        return arg0->animationRecords[253].unk_11;
     case 282:
     case 283:
     case 294:
-        return arg0->unk_2D4[253].unk_0B[2];
+        return arg0->animationRecords[253].unk_0B[2];
     case 256:
         return arg0->unk_67C[3].unk_01;
     case 257:
@@ -519,13 +519,13 @@ u8 BattleActor_GetSpecialCueOffsetZ(ActivePokemon *arg0, s32 arg1) {
     case 254:
         return arg0->unk_67C[1].unk_02;
     case 255:
-        return arg0->unk_2D4[82].unk_12;
+        return arg0->animationRecords[82].unk_12;
     case 281:
-        return arg0->unk_2D4[253].unk_12;
+        return arg0->animationRecords[253].unk_12;
     case 282:
     case 283:
     case 294:
-        return arg0->unk_2D4[253].unk_0B[3];
+        return arg0->animationRecords[253].unk_0B[3];
     case 256:
         return arg0->unk_67C[3].unk_02;
     case 257:

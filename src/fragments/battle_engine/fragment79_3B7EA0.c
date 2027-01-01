@@ -62,7 +62,7 @@ s32 BattleCom_ShouldAvoidCounterMove(u8 arg0, u8 arg1) {
     }
     return v1;
 }
-extern void BattleCom_InitAccuracyContext(unk_func_8414A180 *, u8, u8);
+extern void BattleCom_InitAccuracyContext(Fragment79AccuracyContext *, u8, u8);
 /* Evaluates a single candidate attack move and updates best raw and accuracy-weighted expected damage. */
 void BattleCom_EvalThreatMoveCandidate(u8 *arg0) {
     u8 side;
@@ -729,7 +729,7 @@ void BattleCom_InitDamageContext(Fragment79DamageContext *arg0, u8 arg1, u8 arg2
 /* mkdraft:BattleCom_InitDamageContext end */
 
 /* Checks if a move automatically fails against the defender (Dream Eater on awake target or drain vs Substitute). */
-u8 BattleCom_CheckAutoMissCondition(unk_func_8414A180 *arg0) {
+u8 BattleCom_CheckAutoMissCondition(Fragment79AccuracyContext *arg0) {
     if (arg0->effect == 8) {
         if ((arg0->defender->statusCondition & STATUS_SLEEP_MASK) == 0) {
             return 1;
@@ -747,12 +747,12 @@ u8 BattleCom_CheckAutoMissCondition(unk_func_8414A180 *arg0) {
 }
 
 /* Checks whether Lock-On/Mind Reader grants guaranteed hit on the defender, excluding ground moves vs Fly. */
-s32 BattleCom_CheckLockOnAutoHit(unk_func_8414A180 *arg0) {
+s32 BattleCom_CheckLockOnAutoHit(Fragment79AccuracyContext *arg0) {
     unk_func_84154C10 *value;
     value = arg0->defender;
     if (value->subStatus5 & SUBSTATUS5_LOCK_ON) {
         if (value->subStatus3 & SUBSTATUS3_FLYING) {
-            if (arg0->unk_00 == 0x59 || arg0->unk_00 == 0x5A || arg0->unk_00 == 0xDE) {
+            if (arg0->move == 0x59 || arg0->move == 0x5A || arg0->move == 0xDE) {
                 return 0;
             }
         }
@@ -764,12 +764,12 @@ s32 BattleCom_CheckLockOnAutoHit(unk_func_8414A180 *arg0) {
 void func_84149EC8_padding(void) {}
 
 /* Applies Rain (auto-hit) and Sun (50% accuracy) overrides for Thunder (0x57). */
-u8 BattleCom_ApplyThunderWeatherAcc(unk_func_8414A180 *arg0) {
-    if (arg0->unk_00 == 0x57) {
-        if (arg0->unk_03 == 1) {
+u8 BattleCom_ApplyThunderWeatherAcc(Fragment79AccuracyContext *arg0) {
+    if (arg0->move == 0x57) {
+        if (arg0->weather == 1) {
             return 1;
         }
-        if (arg0->unk_03 == 2) {
+        if (arg0->weather == 2) {
             arg0->accuracy = 0x80;
         }
     }
@@ -778,7 +778,7 @@ u8 BattleCom_ApplyThunderWeatherAcc(unk_func_8414A180 *arg0) {
 
 extern void func_84124410(u8 *, u8, u8, u8 *);
 /* Applies attacker accuracy stage and defender evasion stage multipliers unless defender is Foresighted. */
-void BattleCom_ApplyAccuracyStages(unk_func_8414A180 *arg0) {
+void BattleCom_ApplyAccuracyStages(Fragment79AccuracyContext *arg0) {
     unk_func_84154C10 *value = arg0->defender;
     if (!(value->subStatus1 & SUBSTATUS1_IDENTIFIED)) {
         func_84124410(&arg0->accuracy, arg0->attacker->statStages[5], value->statStages[6], arg0);
@@ -788,7 +788,7 @@ void BattleCom_ApplyAccuracyStages(unk_func_8414A180 *arg0) {
 /* mkdraft:BattleCom_ComputeEffectiveAccuracy begin */
 
 /* Computes final effective move accuracy including auto-miss, Lock-On, Thunder weather, Swift, Snore, stages, and BrightPowder. */
-void BattleCom_ComputeEffectiveAccuracy(unk_func_8414A180 *arg0) {
+void BattleCom_ComputeEffectiveAccuracy(Fragment79AccuracyContext *arg0) {
     s32 temp_v0_2;
     s32 temp_v1;
     u8 temp_v1_2;
@@ -863,18 +863,18 @@ extern s8 Move_GetEffect(u8);
 extern s8 Move_GetAccuracy(u8);
 
 /* Initializes a COM accuracy-calculation context for an attacking side and move ID. */
-void BattleCom_InitAccuracyContext(unk_func_8414A180 *arg0, unsigned char arg1, u8 arg2)
+void BattleCom_InitAccuracyContext(Fragment79AccuracyContext *arg0, unsigned char arg1, u8 arg2)
 {
   unk_func_84154B0C *sp24;
   int new_var2;
   unsigned char new_var;
   sp24 = BattleCom_GetSimBattleState();
   _bzero(arg0, 0xC);
-  arg0->unk_00 = arg2;
+  arg0->move = arg2;
   new_var = arg1;
   arg0->effect = Move_GetEffect(arg2);
   arg0->accuracy = Move_GetAccuracy(arg2);
-  arg0->unk_03 = sp24->unk_198;
+  arg0->weather = sp24->unk_198;
   new_var2 = new_var * 0xCC;
   arg0->attacker = (unk_func_84154C10 *)(((u8 *)sp24 + new_var2) + 8);
   arg0->defender = (unk_func_84154C10 *)(((u8 *)sp24 + ((s32) arg1) * (-((0, 0xCC)))) + ((0, 0xD4)));

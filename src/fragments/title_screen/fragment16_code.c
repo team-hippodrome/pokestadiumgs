@@ -204,9 +204,9 @@ s32 func_8200070C(void) {
     fade->mode = 0;
     fade->counter = 0;
     fade->alpha = 0;
-    fade->unk_08 = 0x140;
+    fade->x = 0x140;
 #ifdef VERSION_JP
-    fade->unk_0A = 0x178;
+    fade->y = 0x178;
     if (func_800060E8() & 1) {
 #else
     if (Game_GetLanguageMode() == 0) {

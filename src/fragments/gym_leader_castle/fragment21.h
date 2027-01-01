@@ -14,16 +14,16 @@ typedef struct unk_func_82501034 {
 typedef struct Fragment21Fade {
     /* 0x00 */ u16 id;
     /* 0x02 */ u16 flags;
-    /* 0x04 */ s16 unk_04;
+    /* 0x04 */ s16 mode;
     /* 0x06 */ s16 timer;
     /* 0x08 */ s16 state;
     /* 0x0A */ s16 unk_0A;
     /* 0x0C */ s16 alpha;
-    /* 0x0E */ s16 unk_0E;
-    /* 0x10 */ s16 unk_10;
+    /* 0x0E */ s16 width;
+    /* 0x10 */ s16 height;
     /* 0x12 */ u8 unk_12[0x34 - 0x12];
-    /* 0x34 */ s16 unk_34[2];
-    /* 0x38 */ s16 unk_38[2];
+    /* 0x34 */ s16 windWidth[2];
+    /* 0x38 */ s16 windHeight[2];
 } Fragment21Fade;
 
 typedef struct { u8 pad[3]; u8 id; u8 rest[0x94]; } MsgEntry;

@@ -28,9 +28,9 @@ void BattleAnim_AllocateSideObjects(void) {
     sSide1BattleActor = sBattleActors[1];
     sSide0BattleActor->unk_66C = sBattleActiveMons[0];
     sSide1BattleActor->unk_66C = sBattleActiveMons[1];
-    sSide0BattleActor->unk_670 = sBattleTeams[0];
+    sSide0BattleActor->teamRoster = sBattleTeams[0];
     sSide0BattleActor->unk_674 = sBattleActivePartyMons[0];
-    sSide1BattleActor->unk_670 = sBattleTeams[1];
+    sSide1BattleActor->teamRoster = sBattleTeams[1];
     sSide1BattleActor->unk_674 = sBattleActivePartyMons[1];
     sBattleSceneDebugState = main_pool_alloc(148, 0);
 }
@@ -180,7 +180,7 @@ void BattleAnim_PlaySleepingHitAnim(ActivePokemon *arg0) {
     } else if (temp == 0xA9) {
         BattleAnim_SetActorAnimation(arg0, 7);
     } else {
-        BattleAnim_SetActorAnimation(arg0, arg0->unk_2D4[254].unk_00);
+        BattleAnim_SetActorAnimation(arg0, arg0->animationRecords[254].unk_00);
     }
     BattleAnim_SetActorFrameWithVoice(arg0, 0);
 }
@@ -192,16 +192,16 @@ void func_841120A4(ActivePokemon *arg0) {}
 void BattleAnim_PlayRecordAlignedFrame(ActivePokemon *arg0, s32 arg1, s32 arg2) {
     s32 pad;
 
-    BattleAnim_SetActorAnimation(arg0, arg0->unk_2D4[arg1].unk_00);
-    BattleAnim_SetActorEventTrack(arg0, arg0->unk_2D4[arg1].unk_01);
+    BattleAnim_SetActorAnimation(arg0, arg0->animationRecords[arg1].unk_00);
+    BattleAnim_SetActorEventTrack(arg0, arg0->animationRecords[arg1].unk_01);
     BattleAnim_SetActorFrameWithVoice(arg0, (((arg2 / arg0->displayObject.unk_040.unk_04->unk_0A) + 1) *
         arg0->displayObject.unk_040.unk_04->unk_0A) - arg2);
 }
 
 /* Plays cue record arg1 (animation and event track from unk_2D4) on the actor starting from frame 0. */
 void BattleAnim_PlayActorCueRecord(ActivePokemon *arg0, s32 arg1) {
-    BattleAnim_SetActorAnimation(arg0, arg0->unk_2D4[arg1].unk_00);
-    BattleAnim_SetActorEventTrack(arg0, arg0->unk_2D4[arg1].unk_01);
+    BattleAnim_SetActorAnimation(arg0, arg0->animationRecords[arg1].unk_00);
+    BattleAnim_SetActorEventTrack(arg0, arg0->animationRecords[arg1].unk_01);
     BattleAnim_SetActorFrameWithVoice(arg0, 0);
     BattleAnim_SetActorEventFrame(arg0, 0);
 }
@@ -216,8 +216,8 @@ void BattleAnim_SetAnimationAndFrame(ActivePokemon *arg0, s32 animation, s32 eve
 
 /* mkdraft:BattleAnim_PlayActorCueAtFrame begin */
 void BattleAnim_PlayActorCueAtFrame(ActivePokemon *arg0, s32 arg1, s32 arg2) {
-    BattleAnim_SetActorAnimation(arg0, arg0->unk_2D4[arg1].unk_00);
-    BattleAnim_SetActorEventTrack(arg0, (u8)arg0->unk_2D4[arg1].unk_01);
+    BattleAnim_SetActorAnimation(arg0, arg0->animationRecords[arg1].unk_00);
+    BattleAnim_SetActorEventTrack(arg0, (u8)arg0->animationRecords[arg1].unk_01);
     BattleAnim_SetActorFrameWithVoice(arg0, arg2);
     BattleAnim_SetActorEventFrame(arg0, arg2);
 }
@@ -237,17 +237,17 @@ void BattleAnim_StartSleepAnimation(ActivePokemon *arg0) {
         BattleAnim_PlayActorCueRecord(arg0, 0x105);
     } else {
         arg0->unk_7F4 |= 1;
-        BattleAnim_SetActorEventTrack(arg0, (u8)arg0->unk_2D4[261].unk_01);
+        BattleAnim_SetActorEventTrack(arg0, (u8)arg0->animationRecords[261].unk_01);
     }
 }
 
 /* mkdraft:BattleAnim_ApplySleepPose begin */
 void BattleAnim_ApplySleepPose(ActivePokemon *arg0) {
     if (BattleAnim_UsesFullSleepAnim(arg0) != 0) {
-        BattleAnim_SetActorAnimation(arg0, arg0->unk_2D4[261].unk_00);
+        BattleAnim_SetActorAnimation(arg0, arg0->animationRecords[261].unk_00);
         if (arg0->displayObject.modelId == 0x6E) {
-            BattleAnim_SetActorEventTrack(arg0, arg0->unk_2D4[261].unk_01);
-            if (arg0->unk_2D4[261].unk_01 >= 0) {
+            BattleAnim_SetActorEventTrack(arg0, arg0->animationRecords[261].unk_01);
+            if (arg0->animationRecords[261].unk_01 >= 0) {
                 BattleAnim_SetActorEventFrame(arg0, (arg0->displayObject.unk_054.unk_04)->unk_0A - 1);
             }
         }
@@ -256,9 +256,9 @@ void BattleAnim_ApplySleepPose(ActivePokemon *arg0) {
         }
     } else {
         arg0->unk_7F4 |= 1;
-        BattleAnim_SetActorAnimation(arg0, arg0->unk_2D4[261].unk_00);
-        BattleAnim_SetActorEventTrack(arg0, arg0->unk_2D4[261].unk_01);
-        if (arg0->unk_2D4[261].unk_01 >= 0) {
+        BattleAnim_SetActorAnimation(arg0, arg0->animationRecords[261].unk_00);
+        BattleAnim_SetActorEventTrack(arg0, arg0->animationRecords[261].unk_01);
+        if (arg0->animationRecords[261].unk_01 >= 0) {
             BattleAnim_SetActorEventFrame(arg0, (arg0->displayObject.unk_054.unk_04)->unk_0A - 1);
         }
     }
@@ -280,15 +280,15 @@ s32 BattleAnim_LoopFullSleepAnim(ActivePokemon *arg0) {
 void BattleAnim_ApplyFreezePose(ActivePokemon *arg0) {
     ActivePokemon *self = arg0;
     if (self->displayObject.modelId == 0xFC) {
-        BattleAnim_SetActorAnimation(self, (self->unk_2D4)[251].unk_00);
+        BattleAnim_SetActorAnimation(self, (self->animationRecords)[251].unk_00);
         BattleAnim_SetActorFrameWithVoice(self, 0);
         self->displayObject.unk_000.unk_02 &= 0xFFDF;
         BattleAnim_PauseActorEventTrack(arg0);
         self->unk_7F4 |= 2;
         return;
     }
-    BattleAnim_SetActorAnimation(self, (self->unk_2D4)[254].unk_00);
-    BattleAnim_SetActorEventTrack(self, (u8)self->unk_2D4[254].unk_01);
+    BattleAnim_SetActorAnimation(self, (self->animationRecords)[254].unk_00);
+    BattleAnim_SetActorEventTrack(self, (u8)self->animationRecords[254].unk_01);
     if (BattleScene_U16ArrayContains((u16) self->displayObject.modelId, sFreezeFrameZeroSpecies, 10) != 0) {
         BattleAnim_SetActorFrameWithVoice(self, 0);
         BattleAnim_SetActorEventFrame(self, 0);
@@ -353,11 +353,11 @@ void BattleAnim_ResetOpponentToIdle(ActivePokemon *arg0) {
     BattleAnim_PlayActorCueRecord(BattleActor_GetOpponent(arg0), 0xFB);
 }
 
-/* Copies species camera/bounding dimensions and resting height from the loaded species metrics record arg0->unk_664 onto actor fields. */
+/* Copies species camera/bounding dimensions and resting height from the loaded species metrics record arg0->metricsData onto actor fields. */
 void BattleAnim_CopySpeciesMetrics(ActivePokemon *arg0) {
     unk_D_84193E38 *temp_v0;
 
-    temp_v0 = arg0->unk_664;
+    temp_v0 = arg0->metricsData;
     arg0->unk_644 = temp_v0->unk_20;
     arg0->unk_640 = temp_v0->unk_1C;
     arg0->unk_654 = temp_v0->unk_0C;
@@ -380,7 +380,7 @@ void BattleAnim_LoadModelResource(ActivePokemon *arg0) {
     start = (u8 *)(entry[0] + *(s32 *)(sSpeciesCueArchive + 4));
     end = start + entry[1];
     Dma_ReadRomChunks(sSpeciesCueTableBuffer + BattleActor_GetSideIndex(arg0) * 5600, start, end, 0);
-    arg0->unk_2D4 = (unk_D_84191210 *)(sSpeciesCueTableBuffer + BattleActor_GetSideIndex(arg0) * 5600);
+    arg0->animationRecords = (unk_D_84191210 *)(sSpeciesCueTableBuffer + BattleActor_GetSideIndex(arg0) * 5600);
 }
 
 /* Wrapper that loads the species animation cue table during initial actor setup. */
@@ -418,8 +418,8 @@ void BattleAnim_AttachActorModel(ActivePokemon *arg0, ActivePokemon *arg1, s16 a
     Model_InitDisplayObject(&arg1->displayObject, arg2, arg0->unk_658, *arg0->unk_5C0->loadedModel->unknown08);
     index = BattleActor_GetSideIndex(arg0);
     SceneObject_SetModelVariant(&arg1->displayObject, arg1->displayObject.modelId, sActiveSnapshotPtr->sides[index].dvs);
-    ModelAnim_SetResourceAnimation(arg0->unk_5C0, &arg1->displayObject, arg0->unk_2D4[251].unk_00);
-    ModelAnim_SetEventTrack(&arg1->displayObject, (u8)arg0->unk_2D4[251].unk_01);
+    ModelAnim_SetResourceAnimation(arg0->unk_5C0, &arg1->displayObject, arg0->animationRecords[251].unk_00);
+    ModelAnim_SetEventTrack(&arg1->displayObject, (u8)arg0->animationRecords[251].unk_01);
 }
 
 /* Initializes an actor's already-attached display object with model ID arg1, geometry arg2, and its side's DV color variant. */
@@ -566,19 +566,19 @@ void BattleAnim_RequestSpeciesModelLoad(SceneLoadContext *arg0, u16 arg1, Func80
     SceneLoader_RequestModelLoad(arg0, arg1, arg2, arg3);
 }
 
-/* Assigns the loaded 0x20-byte species camera-offset table pointer to arg0->unk_678. */
+/* Assigns the loaded 0x20-byte species camera-offset table pointer to arg0->cameraData. */
 void BattleAnim_SetActorCameraDataPtr(ActivePokemon *arg0, unk_D_84193DF8 *arg1) {
-    arg0->unk_678 = arg1;
+    arg0->cameraData = arg1;
 }
 
-/* Assigns the loaded 0x30-byte species model metrics table pointer to arg0->unk_664. */
+/* Assigns the loaded 0x30-byte species model metrics table pointer to arg0->metricsData. */
 void BattleAnim_SetActorMetricsDataPtr(ActivePokemon *arg0, unk_D_84193E38 *arg1) {
-    arg0->unk_664 = arg1;
+    arg0->metricsData = arg1;
 }
 
-/* Assigns the loaded 0x20-byte species auxiliary camera/entry table pointer to arg0->unk_668. */
+/* Assigns the loaded 0x20-byte species auxiliary camera/entry table pointer to arg0->auxData. */
 void BattleAnim_SetActorAuxDataPtr(ActivePokemon *arg0, unk_D_84193E98 *arg1) {
-    arg0->unk_668 = arg1;
+    arg0->auxData = arg1;
 }
 
 // Zero-valued absolute symbol in linker_scripts/us/pokegs.ld; the base built from
@@ -738,12 +738,12 @@ void func_841137F0(u8 *arg0) {}
 /* Loops the actor's standard idle cue (record 251) and retriggers its idle event track every 200 frames. */
 void BattleAnim_LoopIdleAnimation(ActivePokemon *arg0) {
     if ((arg0->unk_7E8 % 0xC8) == 0) {
-        BattleAnim_SetActorEventTrack(arg0, (u8)arg0->unk_2D4[251].unk_01);
+        BattleAnim_SetActorEventTrack(arg0, (u8)arg0->animationRecords[251].unk_01);
         BattleAnim_SetActorEventFrame(arg0, 0);
     }
     if (ModelAnim_IsFinished(&arg0->displayObject) != 0) {
-        if (arg0->displayObject.unk_040.unk_00 != arg0->unk_2D4[251].unk_00) {
-            BattleAnim_SetActorAnimation(arg0, arg0->unk_2D4[251].unk_00);
+        if (arg0->displayObject.unk_040.unk_00 != arg0->animationRecords[251].unk_00) {
+            BattleAnim_SetActorAnimation(arg0, arg0->animationRecords[251].unk_00);
         } else {
             BattleAnim_SetActorFrameWithVoice(arg0, 0);
         }
@@ -753,11 +753,11 @@ void BattleAnim_LoopIdleAnimation(ActivePokemon *arg0) {
 /* Loops the actor's airborne Fly idle cue (record 262) and retriggers its event track every 200 frames. */
 void BattleAnim_LoopFlyingIdleAnimation(ActivePokemon *arg0) {
     if ((arg0->unk_7E8 % 0xC8) == 0) {
-        BattleAnim_SetActorEventTrack(arg0, (u8)arg0->unk_2D4[262].unk_01);
+        BattleAnim_SetActorEventTrack(arg0, (u8)arg0->animationRecords[262].unk_01);
         BattleAnim_SetActorEventFrame(arg0, 0);
     }
-    if (ModelAnim_IsFinished(&arg0->displayObject) != 0 || arg0->displayObject.unk_040.unk_00 != arg0->unk_2D4[262].unk_00) {
-        BattleAnim_SetActorAnimation(arg0, arg0->unk_2D4[262].unk_00);
+    if (ModelAnim_IsFinished(&arg0->displayObject) != 0 || arg0->displayObject.unk_040.unk_00 != arg0->animationRecords[262].unk_00) {
+        BattleAnim_SetActorAnimation(arg0, arg0->animationRecords[262].unk_00);
         BattleAnim_SetActorFrameWithVoice(arg0, 0);
     }
 }
@@ -1046,7 +1046,7 @@ void BattleAnim_PlayMoveSfxOnly(ActivePokemon *arg0) {
 void BattleAnim_ApplyAnimationRecord(ActivePokemon *arg0, s32 index) {
     unk_D_84191210 *entry;
 
-    entry = &arg0->unk_2D4[index];
+    entry = &arg0->animationRecords[index];
     arg0->unk_616 = entry->unk_00;
     arg0->unk_617 = *(u8 *)&entry->unk_01;
     arg0->unk_619 = entry->unk_0B[0];
@@ -1059,10 +1059,10 @@ void BattleAnim_ApplyAnimationRecord(ActivePokemon *arg0, s32 index) {
     arg0->unk_62A = entry->unk_0B[2];
     arg0->unk_62C = entry->unk_0B[3];
     arg0->unk_661 = entry->unk_0F;
-    BattleActor_GetOpponent(arg0)->unk_628 = BattleActor_GetOpponent(arg0)->unk_2D4[index].unk_10;
-    BattleActor_GetOpponent(arg0)->unk_62A = BattleActor_GetOpponent(arg0)->unk_2D4[index].unk_11;
-    BattleActor_GetOpponent(arg0)->unk_62C = BattleActor_GetOpponent(arg0)->unk_2D4[index].unk_12;
-    BattleActor_GetOpponent(arg0)->unk_661 = BattleActor_GetOpponent(arg0)->unk_2D4[index].unk_13;
+    BattleActor_GetOpponent(arg0)->unk_628 = BattleActor_GetOpponent(arg0)->animationRecords[index].unk_10;
+    BattleActor_GetOpponent(arg0)->unk_62A = BattleActor_GetOpponent(arg0)->animationRecords[index].unk_11;
+    BattleActor_GetOpponent(arg0)->unk_62C = BattleActor_GetOpponent(arg0)->animationRecords[index].unk_12;
+    BattleActor_GetOpponent(arg0)->unk_661 = BattleActor_GetOpponent(arg0)->animationRecords[index].unk_13;
 }
 
 /* Selects the move's camera preset, assigns its model movement transform type unk_61F, and loads its cue record. */
@@ -1424,8 +1424,8 @@ void BattleAnim_ConfigureDigBurrowRecord(ActivePokemon *arg0) {
 /* Monitors standard species sinking underground during Dig until reaching -3.0x model height, then hides the actor and enters finish state 3. */
 void BattleAnim_UpdateDigSinkDepth(ActivePokemon *arg0) {
     if (ModelAnim_IsFinished(&arg0->displayObject)) {
-        BattleAnim_SetActorEventTrack(arg0, arg0->unk_2D4[251].unk_01);
-        BattleAnim_SetActorAnimation(arg0, arg0->unk_2D4[251].unk_00);
+        BattleAnim_SetActorEventTrack(arg0, arg0->animationRecords[251].unk_01);
+        BattleAnim_SetActorAnimation(arg0, arg0->animationRecords[251].unk_00);
     }
     if (arg0->displayObject.unk_024.y <= -BattleActor_GetModelHeight(arg0) * 3.0f) {
         arg0->displayObject.unk_000.unk_02 &= ~2;
@@ -1712,7 +1712,7 @@ void BattleAnim_UpdateChargeMove(ActivePokemon *arg0) {
 void BattleAnim_ConfigureBeatUpRecord(ActivePokemon *arg0) {
     if ((arg0->unk_7EC & 1) == 0) {
         s32 index = arg0->unk_618 - 1;
-        arg0->unk_616 = arg0->unk_2D4[index].unk_00;
+        arg0->unk_616 = arg0->animationRecords[index].unk_00;
         BattleAnim_ApplyAnimationRecord(arg0, index);
     }
 }
@@ -1915,15 +1915,15 @@ void BattleAnim_SetHitReactionDuration(ActivePokemon *arg0, s16 arg1) {
 /* Loads target hit-reaction timing/anchor fields, assigns target movement transform unk_61F, and selects the hit camera preset by command. */
 void BattleAnim_ConfigureAnimationCamera(ActivePokemon *arg0) {
     if (arg0->unk_7EC & 1) return;
-    arg0->unk_619 = arg0->unk_2D4[arg0->unk_618 - 1].unk_07;
-    arg0->unk_61A = arg0->unk_2D4[arg0->unk_618 - 1].unk_0A;
-    arg0->unk_620 = arg0->unk_2D4[arg0->unk_618 - 1].unk_08;
-    arg0->unk_61C = arg0->unk_2D4[254].unk_02;
-    arg0->unk_61D = arg0->unk_2D4[254].unk_03;
-    arg0->unk_628 = arg0->unk_2D4[arg0->unk_618 - 1].unk_10;
-    arg0->unk_62A = arg0->unk_2D4[arg0->unk_618 - 1].unk_11;
-    arg0->unk_62C = arg0->unk_2D4[arg0->unk_618 - 1].unk_12;
-    arg0->unk_661 = arg0->unk_2D4[arg0->unk_618 - 1].unk_13;
+    arg0->unk_619 = arg0->animationRecords[arg0->unk_618 - 1].unk_07;
+    arg0->unk_61A = arg0->animationRecords[arg0->unk_618 - 1].unk_0A;
+    arg0->unk_620 = arg0->animationRecords[arg0->unk_618 - 1].unk_08;
+    arg0->unk_61C = arg0->animationRecords[254].unk_02;
+    arg0->unk_61D = arg0->animationRecords[254].unk_03;
+    arg0->unk_628 = arg0->animationRecords[arg0->unk_618 - 1].unk_10;
+    arg0->unk_62A = arg0->animationRecords[arg0->unk_618 - 1].unk_11;
+    arg0->unk_62C = arg0->animationRecords[arg0->unk_618 - 1].unk_12;
+    arg0->unk_661 = arg0->animationRecords[arg0->unk_618 - 1].unk_13;
     if (arg0->unk_618 == 23 || arg0->unk_618 == 34) arg0->unk_61F = 15;
     else if (arg0->unk_618 == 205) arg0->unk_61F = 18;
     else if (BattleScene_U16ArrayContains(arg0->unk_618, sLassoSqueezeHitMoves, 10) != 0) arg0->unk_61F = 16;
@@ -2166,7 +2166,7 @@ void BattleAnim_PlayTargetHitAnimOnly(ActivePokemon *arg0) {
     temp_v0 = sActiveSnapshotPtr->animFlags & 7;
     if ((temp_v0 != 6) && (temp_v0 != 2) && (temp_v0 != 5)) {
         BattleAnim_SetActorAnimation(arg0,
-            arg0->unk_2D4[254].unk_00);
+            arg0->animationRecords[254].unk_00);
         BattleAnim_SetActorFrameWithVoice(arg0, 0);
     }
 }
@@ -2334,7 +2334,7 @@ void BattleAnim_UpdateTimedMoveEvents(ActivePokemon *arg0) {
     }
     if (arg0->unk_7E8 == arg0->unk_619 + 10) BattleAnim_SignalSecondaryEventFlag(arg0);
     if (ModelAnim_IsFinished(&arg0->displayObject) != 0) {
-        BattleAnim_SetActorAnimation(arg0, (arg0->unk_2D4)[251].unk_00);
+        BattleAnim_SetActorAnimation(arg0, (arg0->animationRecords)[251].unk_00);
         if (sActiveSnapshotPtr->command == 11) BattleAnim_ApplySleepPose(arg0);
     }
     BattleAnim_CheckHitReactionEnd(arg0);
@@ -2440,7 +2440,7 @@ void BattleAnim_UpdateThawOnHit(ActivePokemon *arg0) {
     BattleAnim_SignalHitCompletionTiming(arg0);
     BattleAnim_TriggerCriticalHitVfx(arg0);
     if (ModelAnim_IsFinished(&arg0->displayObject) != 0) {
-        BattleAnim_SetActorAnimation(arg0, (arg0->unk_2D4)[251].unk_00);
+        BattleAnim_SetActorAnimation(arg0, (arg0->animationRecords)[251].unk_00);
     }
     if (arg0->unk_7E8 == arg0->unk_619 + 10) {
         BattleAnim_SignalSecondaryEventFlag(arg0);
@@ -2975,8 +2975,8 @@ void BattleAnim_InitWakeUpSequence(ActivePokemon *arg0) {
         if (BattleAnim_UsesFullSleepAnim(arg0)) {
             BattleAnim_PlayRecordAlignedFrame(arg0, 0x105, 0x14);
         } else {
-            BattleAnim_SetActorEventTrack(arg0, (u8)arg0->unk_2D4[271].unk_01);
-            if (arg0->unk_2D4[271].unk_01 < 0 || local.saved[5] <= 0) {
+            BattleAnim_SetActorEventTrack(arg0, (u8)arg0->animationRecords[271].unk_01);
+            if (arg0->animationRecords[271].unk_01 < 0 || local.saved[5] <= 0) {
                 BattleAnim_PlayRecordAlignedFrame(arg0, 0x105, 0x14);
             } else {
                 BattleAnim_PlayRecordAlignedFrame(arg0, 0xFB, (arg0->displayObject.unk_054.unk_04)->unk_0A + 0x36);
@@ -2997,11 +2997,11 @@ void BattleAnim_UpdateModelEventSequence(ActivePokemon *arg0) {
             arg0->unk_7F4 &= ~0x40;
             BattleAnim_ReleaseOwnerEffectsExceptDig(arg0);
             if (BattleAnim_UsesFullSleepAnim(arg0)) {
-                BattleAnim_SetActorAnimation(arg0, arg0->unk_2D4[271].unk_00);
+                BattleAnim_SetActorAnimation(arg0, arg0->animationRecords[271].unk_00);
                 BattleAnim_SetActorFrameWithVoice(arg0, 0);
                 arg0->unk_7F6 = 1;
             } else {
-                BattleAnim_SetActorEventTrack(arg0, (u8)arg0->unk_2D4[271].unk_01);
+                BattleAnim_SetActorEventTrack(arg0, (u8)arg0->animationRecords[271].unk_01);
                 BattleAnim_SetActorEventFrame(arg0, 0);
                 arg0->unk_7F6 = 1;
             }
@@ -3010,7 +3010,7 @@ void BattleAnim_UpdateModelEventSequence(ActivePokemon *arg0) {
     case 1:
         if (BattleAnim_UsesFullSleepAnim(arg0)) {
             if (ModelAnim_IsFinished(&arg0->displayObject)) {
-                BattleAnim_SetActorAnimation(arg0, arg0->unk_2D4[251].unk_00);
+                BattleAnim_SetActorAnimation(arg0, arg0->animationRecords[251].unk_00);
                 BattleAnim_SetActorFrameWithVoice(arg0, 0);
                 arg0->unk_7E8 = 0;
                 arg0->unk_7F6 = 2;
@@ -3019,7 +3019,7 @@ void BattleAnim_UpdateModelEventSequence(ActivePokemon *arg0) {
             }
         } else {
             if (BattleAnim_IsEventTrackComplete(arg0)) {
-                BattleAnim_SetActorEventTrack(arg0, (u8)arg0->unk_2D4[251].unk_01);
+                BattleAnim_SetActorEventTrack(arg0, (u8)arg0->animationRecords[251].unk_01);
                 BattleAnim_SetActorEventFrame(arg0, 0);
                 arg0->unk_7E8 = 0;
                 arg0->unk_7F6 = 2;
@@ -3231,8 +3231,8 @@ void BattleAnim_ClampFaintFinalFrame(ActivePokemon *arg0) {
     temp_v0 = arg0->displayObject.unk_000.unk_0C;
     temp_v1 = temp_v0->unk_2C(0, 0);
     if (arg0->unk_7E8 >= arg0->unk_61A) {
-        BattleAnim_SetActorEventTrack(arg0, arg0->unk_2D4[253].unk_01);
-        if (arg0->unk_2D4[253].unk_01 >= 0) {
+        BattleAnim_SetActorEventTrack(arg0, arg0->animationRecords[253].unk_01);
+        if (arg0->animationRecords[253].unk_01 >= 0) {
             if (temp_v1[5] > 0) {
                 temp_a3 = (arg0->displayObject.unk_054.unk_04)->unk_0A - 1;
                 if (temp_a3 < arg0->unk_61A) {
@@ -3253,7 +3253,7 @@ void BattleAnim_InitFaintTimingAndCamera(ActivePokemon *arg0) {
     if ((arg0->unk_7EC & 1) == 0) {
         sMainCamController->unk_98 =
             ((u16 *) &sFaintCamPresetPool)[Math_NextLcg() % 3];
-        temp_v1 = arg0->unk_2D4;
+        temp_v1 = arg0->animationRecords;
         arg0->unk_619 = temp_v1[253].unk_0B[0];
         arg0->unk_61A = temp_v1[253].unk_0A;
         arg0->unk_620 = temp_v1[253].unk_09;
@@ -3492,11 +3492,11 @@ void BattleAnim_StartSwitchOutRecall(ActivePokemon *arg0) {
             BattleAnim_ApplyFreezePose(arg0);
             break;
         case 0x1E:
-            BattleAnim_SetActorAnimation(arg0, arg0->unk_2D4[251].unk_00);
+            BattleAnim_SetActorAnimation(arg0, arg0->animationRecords[251].unk_00);
             break;
         case 0x1F:
             BattleAnim_ReleaseOwnerPersistentEffects(arg0);
-            BattleAnim_SetActorAnimation(arg0, arg0->unk_2D4[251].unk_00);
+            BattleAnim_SetActorAnimation(arg0, arg0->animationRecords[251].unk_00);
             BattleAnim_ApplySleepPose(arg0);
             break;
         default:
@@ -3568,7 +3568,7 @@ void BattleAnim_PollTransformModelLoad(ActivePokemon *arg0) {
         BattleAnim_QueueMoveAttack(arg0->unk_618, arg0, BattleActor_GetOpponent(arg0));
         BattleAnim_ResetOpponentToIdle(arg0);
         BattleAnim_RebuildSpeciesModel(arg0);
-        entry = &(arg0->unk_2D4)[arg0->unk_618];
+        entry = &(arg0->animationRecords)[arg0->unk_618];
         arg0->unk_628 = entry[-1].unk_0B[1];
         arg0->unk_62A = entry[-1].unk_0B[2];
         arg0->unk_62C = entry[-1].unk_0B[3];
@@ -3587,7 +3587,7 @@ void BattleAnim_LoadTransformMoveParams(ActivePokemon *arg0) {
     if ((arg0->unk_7EC & 1) == 0) {
         sMainCamController->unk_98 = 0;
         index = arg0->unk_618 - 1;
-        entry = &arg0->unk_2D4[index];
+        entry = &arg0->animationRecords[index];
         arg0->unk_616 = entry->unk_00;
         arg0->unk_61F = 0xFF;
         arg0->unk_617 = *(u8 *)&entry->unk_01;
@@ -3645,8 +3645,8 @@ void BattleAnim_UpdateTransformCast(ActivePokemon *arg0) {
         BattleAnim_SignalPrimaryEventFlag(arg0);
     }
     if (ModelAnim_IsFinished(&arg0->displayObject) != 0) {
-        BattleAnim_SetActorEventTrack(arg0, (u8)arg0->unk_2D4[251].unk_01);
-        BattleAnim_SetActorAnimation(arg0, (arg0->unk_2D4)[251].unk_00);
+        BattleAnim_SetActorEventTrack(arg0, (u8)arg0->animationRecords[251].unk_01);
+        BattleAnim_SetActorAnimation(arg0, (arg0->animationRecords)[251].unk_00);
     }
 }
 

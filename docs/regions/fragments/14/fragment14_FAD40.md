@@ -223,7 +223,7 @@ Splat migrates the late rodata into the owners' `.s` files; the lists and `D_813
   - 4: state 17;
   - 6: save and clear each slot's +0x21 byte into +0x4DBE, state 18;
   - 5: `func_8160A94C`, state 12.
-  The object is typed (`unk_func_81303648`: six 0xCE8-byte `unk_D_81303648_slot`s, then the state fields). Retail's base-first `addu` in the copt-unrolled save loop only comes from indexing the slot array. The loop reuses `count`. The unused second parameter is kept because retail homes `a1`.
+  The object is typed (`Fragment14PartyPanel`: six 0xCE8-byte `unk_D_81303648_slot`s, then the state fields). Retail's base-first `addu` in the copt-unrolled save loop only comes from indexing the slot array. The loop reuses `count`. The unused second parameter is kept because retail homes `a1`.
 - `func_81302CB4` (requeue) slides the panel rect (w 473, h 143):
   - state 15: x eases from -473 or 640 (by `+0x4DA8 > 0.5`) toward 85 with `D_8160BD08((p - 0.5) * ±2)`, y 91, returns 1;
   - otherwise `t = D_8160BD08(+0x4DA4 / 16)` when +0x4DB0, slot0.+0x20 and state 0/3, and x/y lerp from (85, -143) to (85, 91) by `t`.
@@ -237,7 +237,7 @@ The per-frame update. It switches on the state (+0x4DBD) to its 19 handlers, in 
 - it draws the `func_81302CB4` rect with `func_81600A34(gfx, obj, redraw, rect)`;
 - when `func_81302BC0` holds, it draws the `func_8160B5BC` rect offset by it with `func_81600A34(gfx, obj + 1, 1, …)`.
 
-It reuses `unk_func_81303648` (slot 0's first word is now `void *unk_000`). `result` is declared before the two rects, which gives retail's slots.
+It reuses `Fragment14PartyPanel` (slot 0's first word is now `void *unk_000`). `result` is declared before the two rects, which gives retail's slots.
 
 ## 2026-10-28 — screen types extended; `func_81302EE4`, `func_813038D0`, `func_8130456C` requeues
 

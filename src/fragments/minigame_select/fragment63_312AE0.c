@@ -26,7 +26,7 @@ void func_87E0F188(s32 arg0) { u8 *base = (u8 *)D_87E1EBB8; if ((*(s32 *)base !=
 
 s32 func_87E0F1C4(void)
 {
-    unk_D_87E1EBB8 *base = D_87E1EBB8;
+    MinigameSelectView *base = D_87E1EBB8;
     s32 r = 0;
     u32 p;
     u8 *data;
@@ -520,8 +520,8 @@ s32 func_87E102D4(s32 arg0, u8 *arg1) {
         *(u16 *)(arg1 + 2) &= 0xFFFD;
         break;
     case 1:
-        if (((1 << *(s32 *)(arg1 + 0x20)) & *(u8 *)((u8 *)D_87E1EBB8->unk_2C4 + US_JP(0x2182, 0x201A))) != 0) {
-            sp50 = *(s32 *)(arg1 + 0x20) + ((((1 << *(s32 *)(arg1 + 0x20)) & *(u8 *)((u8 *)D_87E1EBB8->unk_2C4 + US_JP(0x2182, 0x201A))) != 0) ? 6 : 2);
+        if (((1 << *(s32 *)(arg1 + 0x20)) & *(u8 *)((u8 *)D_87E1EBB8->session + US_JP(0x2182, 0x201A))) != 0) {
+            sp50 = *(s32 *)(arg1 + 0x20) + ((((1 << *(s32 *)(arg1 + 0x20)) & *(u8 *)((u8 *)D_87E1EBB8->session + US_JP(0x2182, 0x201A))) != 0) ? 6 : 2);
             UiTree_GetDrawOrigin(sp58);
             gSPDisplayList(D_800D0510++, D_80094E38);
             obj = (u16 *)ResourceManager_GetTexture(*(u16 *)(arg1 + 0x24), sp50);
@@ -538,7 +538,7 @@ s32 func_87E102D4(s32 arg0, u8 *arg1) {
 }
 /* mkdraft:func_87E102D4 end */
 
-void func_87E10500(s32 arg0, u8 *arg1) { if ((arg0 != 0) && (arg0 == 1)) { *(s16 *)(arg1 + 0x26) = D_87E1EBB8->unk_938; } }
+void func_87E10500(s32 arg0, u8 *arg1) { if ((arg0 != 0) && (arg0 == 1)) { *(s16 *)(arg1 + 0x26) = D_87E1EBB8->cursor; } }
 
 void func_87E10524(void *arg0, s32 (*arg1)(s32, void *), s32 arg2) {
     void *temp_s3;
@@ -598,7 +598,7 @@ void func_87E10670(void) {
         if (entry != NULL) {
             node = entry + 0x24;
             ModelRenderer_ClearDisplayObject(node);
-            Model_InitDisplayObject(node, 0, -1, D_87E1EBB8->unk_90C);
+            Model_InitDisplayObject(node, 0, -1, D_87E1EBB8->modelData);
             *(f32 *)(entry + 0x48) = i * 44.0f + 96.0f + -160.0f;
             *(f32 *)(entry + 0x4C) = -38.0f;
             *(f32 *)(entry + 0x50) = 0.0f;
@@ -1045,7 +1045,7 @@ void func_87E11924(s32 arg0) {
     entry = ((u8 *)D_87E1EBB8) + 0x1DC;
     for (i = 0; i != 1; i += 1, entry += 8) {
         if (i == 0) {
-            if (((1 << D_87E1EBB8->unk_938) & *(((u8 *)D_87E1EBB8->unk_2C4) + US_JP(0x2182, 0x201A))) != 0) {
+            if (((1 << D_87E1EBB8->cursor) & *(((u8 *)D_87E1EBB8->session) + US_JP(0x2182, 0x201A))) != 0) {
                 *(u16 *)(*(u8 **)entry + 2) |= 1;
             } else {
                 *(u16 *)(*(u8 **)entry + 2) &= ~1;
@@ -1093,7 +1093,7 @@ void func_87E11B30(s32 arg0) {
     u8 *var_a1;
     u8 *temp_v0;
     *(u8 *)((u8 *)D_87E1EBB8 + 0x938) = arg0;
-    temp_v0 = ((u8 *)D_87E1EBB8->unk_2C4);
+    temp_v0 = ((u8 *)D_87E1EBB8->session);
     if (*(u8 *)(temp_v0 + US_JP(0x2182, 0x201A)) & (1 << arg0)) {
         var_a1 = ((u8 *)(u32)temp_v0) + (arg0 * US_JP(0x6C0, 0x678)) + US_JP(0x6AA, 0x662);
     } else {
