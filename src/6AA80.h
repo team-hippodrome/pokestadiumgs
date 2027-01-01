@@ -37,15 +37,15 @@ typedef struct unk_D_8009DF70_1C_entry {
 } unk_D_8009DF70_1C_entry; /* size = 0x4E0 */
 
 typedef struct unk_D_8009DF70_1C {
-    /* 0x000 */ unk_D_8009DF70_1C_entry unk_000[2];
+    /* 0x000 */ unk_D_8009DF70_1C_entry unk_000[2]; // per side: +0x08 count, +0x11, +0x18 0x58-byte Pokemon, +0x498 U4A
     /* 0x9C0 */ u8 pad_9C0[0x02];
-    /* 0x9C2 */ u8 unk_9C2;
+    /* 0x9C2 */ u8 unk_9C2; // 2: the rentals come from unk_9D8's 0x490 block (func_80073208)
     /* 0x9C3 */ u8 pad_9C3[0x03];
     /* 0x9C6 */ u8 unk_9C6;
     /* 0x9C7 */ u8 pad_9C7;
     /* 0x9C8 */ u8 unk_9C8[12];
     /* 0x9D4 */ s32 unk_9D4;
-    /* 0x9D8 */ s32 unk_9D8;
+    /* 0x9D8 */ s32 unk_9D8; // the 0xD8-byte tail of the context's unk_20 block (+0x3B8)
 } unk_D_8009DF70_1C; /* size = 0x9DC */
 
 typedef struct unk_D_8009DF70_24 {
@@ -55,14 +55,14 @@ typedef struct unk_D_8009DF70_24 {
     /* 0x934 */ u16 unk_934[4];
     /* 0x93C */ s8 unk_93C[4];
     /* 0x940 */ s32 unk_940;
-    /* 0x944 */ u8 unk_944;
+    /* 0x944 */ u8 unk_944; // BattleSetup_GetTeamGroupForMode
     /* 0x945 */ u8 pad_945[3];
-    /* 0x948 */ s32 unk_948;
+    /* 0x948 */ s32 unk_948; // the context's unk_20
     /* 0x94C */ s32 unk_94C;
-    /* 0x950 */ u16 unk_950;
+    /* 0x950 */ u16 unk_950; // the context's mode
     /* 0x952 */ u16 unk_952;
     /* 0x954 */ u8 pad_954;
-    /* 0x955 */ u8 unk_955;
+    /* 0x955 */ u8 unk_955; // bit per slot
     /* 0x956 */ u8 pad_956[2];
 } unk_D_8009DF70_24; /* size = 0x958 */
 
@@ -75,7 +75,7 @@ typedef struct unk_D_8009DF70_28 {
     /* 0x850 */ unk_D_8009DF70_0C unk_850[4];
     /* 0x880 */ s16 unk_880[2][2];
     /* 0x888 */ s32 unk_888;
-    /* 0x88C */ s32 unk_88C;
+    /* 0x88C */ s32 unk_88C; // the context's unk_20
     /* 0x890 */ s32 unk_890;
     /* 0x894 */ u16 unk_894[4];
     /* 0x89C */ u16 unk_89C;
@@ -119,10 +119,10 @@ typedef struct unk_8006C714_result {
 } unk_8006C714_result; /* size = 0x218 */
 
 typedef struct unk_D_8009DF70 {
-    /* 0x00 */ u16 unk_00;
+    /* 0x00 */ u16 mode; // the high byte is the battle family (0x200 Free Battle), the low byte the variant
     /* 0x02 */ s16 unk_02;
-    /* 0x04 */ u16 unk_04;
-    /* 0x06 */ s16 unk_06;
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ s16 rulesIndex; // BattleRules_GetPreset; 0xE: the custom rules in unk_3C
     /* 0x08 */ s8 unk_08[4];
     /* 0x0C */ s32 unk_0C;
     /* 0x10 */ s16 unk_10;
@@ -133,7 +133,7 @@ typedef struct unk_D_8009DF70 {
     /* 0x1A */ u8 unk_1A;
     /* 0x1B */ u8 unk_1B;
     /* 0x1C */ unk_D_8009DF70_1C *unk_1C;
-    /* 0x20 */ u8 *unk_20;
+    /* 0x20 */ u8 *unk_20; // 0x490: two 0x1DC records and a 0xD8-byte tail
     /* 0x24 */ unk_D_8009DF70_24 *unk_24;
     /* 0x28 */ unk_D_8009DF70_28 *unk_28;
     /* 0x2C */ unk_D_8009DF70_2C *unk_2C;

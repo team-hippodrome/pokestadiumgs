@@ -267,8 +267,8 @@ void func_82F00818(s32 arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_82F00860 begin */
 extern f32 func_818055E0(void *, u8 *);
 extern u8 *func_818054D0(void *, u8);
-extern void func_818057D0(s32, void *, void *);
-extern void func_8180567C(s32, void *, void *);
+extern void WidgetResources_DrawRecords(s32, s32, s32);
+extern void WidgetResources_DrawSelection(s32, s32, s32);
 
 void func_82F00860(s32 arg0, void *arg1, void *arg2) {
     u8 *entry;
@@ -281,7 +281,7 @@ void func_82F00860(s32 arg0, void *arg1, void *arg2) {
     base = arg1;
     fade = func_818055E0(arg0, base);
     entry = func_818054D0(arg0, *(u8 *)(base + 0x1F));
-    func_818057D0(arg0, base, arg2);
+    WidgetResources_DrawRecords(arg0, (s32)base, (s32)arg2);
     Font_ResetDrawState();
     Font_SetActive(8, 1);
     alpha = (s32)(255.0f * fade);
@@ -302,7 +302,7 @@ void func_82F00860(s32 arg0, void *arg1, void *arg2) {
         }
     }
     Font_EndDraw();
-    func_8180567C(arg0, base, arg2);
+    WidgetResources_DrawSelection(arg0, (s32)base, (s32)arg2);
 }
 /* mkdraft:func_82F00860 end */
 

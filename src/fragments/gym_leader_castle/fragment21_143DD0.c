@@ -309,7 +309,6 @@ s32 func_825045EC(void) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern void Save_EnsureBankLoaded(s32);
 extern void func_80047610(void);
 
@@ -325,7 +324,7 @@ void func_82504628(s32 arg0, u8 *arg1) {
     prev = state;
     main_pool_push_state(0x47594D4C); // 'GYML'
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    config = func_800082E0(1, 0, 2, 0, 2, 1);
+    config = (s32)StageContext_Allocate(1, 0, 2, 0, 2, 1);
     Font_Init(28, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     Save_EnsureBankLoaded(3);

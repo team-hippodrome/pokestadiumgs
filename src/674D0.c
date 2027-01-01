@@ -71,7 +71,6 @@ extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
 extern u8 fragment82_ROM_START[];
 
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern s32 func_8006A328(u16);
 extern void BattleSetup_ResetTeamEntry(void);
 extern void Audio_RequestIfChanged(s32);
@@ -129,7 +128,7 @@ s32 Stadium_RunCupSelect(s32 arg0, u32 *arg1) {
     sp50 = 0;
     sp4C = 1;
     Gfx_InitDisplayListBuffers(0x18800, 0);
-    StageContext_Activate(func_800082E0(1, 0, 2, 0, 2, 1));
+    StageContext_Activate((s32)StageContext_Allocate(1, 0, 2, 0, 2, 1));
     do {
         main_pool_push_state(0x63736C70);
         switch (arg0) {

@@ -6,7 +6,7 @@
 typedef struct unk_func_80071984_entry {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
+    /* 0x08 */ s32 unk_08; // main-pool bytes it took
 } unk_func_80071984_entry;
 
 typedef struct unk_func_80071984 {

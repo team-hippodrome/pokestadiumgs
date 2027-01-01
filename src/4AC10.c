@@ -5,7 +5,6 @@
 #include "8470.h"
 #include "4CC20.h"
 
-extern void func_80044270(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
 void Ui_DrawTexturedRect8x8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     s32 local0;
     s32 local1;
@@ -18,7 +17,7 @@ void Ui_DrawTexturedRect8x8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) 
     gDPPipeSync(D_800D0510++);
     gDPSetTile(D_800D0510++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 2, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
     gDPSetTileSize(D_800D0510++, G_TX_RENDERTILE, 0, 0, 0x1C, 0x1C);
-    func_80044270((s16)arg0, (s16)arg1, (s16)arg2, (s16)arg3, 0, 0, local0, local1, 0);
+    GfxRect_DrawTextured((s16)arg0, (s16)arg1, (s16)arg2, (s16)arg3, 0, 0, local0, local1, 0);
 }
 
 void Ui_DrawBorderStyleA(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {

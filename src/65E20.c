@@ -158,14 +158,13 @@ void Title_RunSceneCommand(u32 arg0, s32 arg1) {
 }
 /* mkdraft:Title_RunSceneCommand end */
 
-extern void func_800354B4(s32, s32, s32);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
 extern u8 fragment17_ROM_START;
 /* Sets audio mode 1, then loads and runs the title screen (fragment 16, src/fragments/title_screen) and returns its
  * command word: low byte 1 runs the attract demos, 2 runs scene (byte 1, byte 2), anything else starts the main menu
  * (Game_State01_TitleLoop). */
 s32 Game_RunTitleScreen(void) {
-    func_800354B4(1, 0, 0);
+    Audio_SetModeBlocking(1, 0, 0);
     Audio_RequestIfChanged(0x24);
     return Fragment_LoadAndCall(((u32)((s32)&D_82000000 & 0x0FF00000) >> 20) - 0x10,
         &fragment16_ROM_START, &fragment17_ROM_START, 0, 0);
@@ -213,11 +212,11 @@ void Title_RunAttractDemo(u32 arg0) {
         Audio_ResetRequestId();
         return;
     case 1:
-        func_800354B4(6, 0, 0);
+        Audio_SetModeBlocking(6, 0, 0);
         Game_State10_MiniGames(1);
         Audio_ResetRequestId();
         if (((arg0 >> 1) % 3U) == 2) {
-            func_800354B4(0, 0, 0);
+            Audio_SetModeBlocking(0, 0, 0);
             Game_State17_Boot();
         }
         return;

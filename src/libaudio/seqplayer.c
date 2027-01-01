@@ -2094,7 +2094,6 @@ void AudioScript_ProcessSequences(s32 update_index) {
     AudioPlayback_ProcessNotes();
 }
 
-extern void func_8001B8D0(void *);
 // Same code as Majora's Mask AudioScript_SkipForwardSequence.
 void AudioScript_SkipForwardSequence(void *arg0) {
     s32 temp_t8;
@@ -2102,7 +2101,7 @@ void AudioScript_SkipForwardSequence(void *arg0) {
     if (((SequencePlayer *)arg0)->skipTicks > 0) {
         do {
             AudioScript_SequencePlayerProcessSequence(arg0);
-            func_8001B8D0(arg0);
+            AudioScript_SequencePlayerProcessSound(arg0);
             temp_t8 = --(((SequencePlayer *)arg0)->skipTicks);
         } while (temp_t8 > 0);
     }

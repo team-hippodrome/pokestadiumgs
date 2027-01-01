@@ -463,7 +463,7 @@ loop_3:
 }
 
 /* Returns func_80064248(`arg0`, `arg1`, `arg2`, 0xFF): whether species `arg0` at level `arg2` can know move `arg1` from any version's learnset, a Gen 2 or Gen 1 TM/HM, Sketch, or a pre-evolution.
- * The battle engine (func_84138658) flags each brought Pokemon move that fails it (the illegal moveset check); also used by battle order selection, the Academy and the debug Pokemon editors. */
+ * The battle engine (Battle_ScanIllegalPartyMoves) flags each brought Pokemon move that fails it (the illegal moveset check); also used by battle order selection, the Academy and the debug Pokemon editors. */
 s32 Pokemon_IsMoveLegal(s32 arg0, s32 arg1, s32 arg2) {
     return func_80064248(arg0 & 0xFF, arg1 & 0xFF, arg2 & 0xFF, 0xFF);
 }

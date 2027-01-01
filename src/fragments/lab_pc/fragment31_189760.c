@@ -64,10 +64,10 @@ void func_88216544(void) {
     D_88234740 = mem_pool_alloc(pool, 0x130);
     ResourceManager_LoadTextureFile(0xC0);
     ResourceManager_LoadTextureFile(0xF3);
-    D_88234740->unk_9C = ResourceManager_GetTexture(0xBF, 1);
-    D_88234740->unk_A0 = ResourceManager_GetTexture(0xC0, 0);
-    D_88234740->unk_A4 = ResourceManager_GetTexture(0xBF, 0);
-    D_88234740->unk_A8 = ResourceManager_GetTexture(0xF3, 0);
+    D_88234740->frame = ResourceManager_GetTexture(0xBF, 1);
+    D_88234740->imageA0 = ResourceManager_GetTexture(0xC0, 0);
+    D_88234740->imageA4 = ResourceManager_GetTexture(0xBF, 0);
+    D_88234740->imageA8 = ResourceManager_GetTexture(0xF3, 0);
     ResourceManager_LoadTextureFile(0x1C);
     D_882345CC = ResourceManager_GetTexture(0x1C, 1);
     D_882345D0 = ResourceManager_GetTexture(0x1C, 0);
@@ -105,8 +105,8 @@ void func_88216544(void) {
     func_882000AC(0, 0x28, 0x48, 0x233, 0x17F, (s32)func_88227224, (s32)func_882164E0, 0);
     D_889041B4 = 0;
     D_88234746 = 0;
-    D_88234740->unk_00 = 1;
-    D_88234740->unk_04 = 1;
+    D_88234740->active = 1;
+    D_88234740->row = 1;
     D_88234740->unk_05 = US_JP(0x68, 0x70);
     D_88234740->unk_06 = 0x40;
     D_88234740->unk_07 = 0x40;
@@ -336,25 +336,25 @@ void func_88217040(void) {
                 func_880020CC(D_88006880);
             } else {
                 idle=(*(s16 *)D_88006880==0 && *(s32 *)(D_88006880+4)==0 && *(s16 *)(D_88006880+34)==0)?one:0; if(idle && (*(u16 *)((u8 *)D_80087200+8)&32)) {Audio_PlayCue(309);func_88216EFC((void *)1);goto mode0_done;}
-                idle=(*(s16 *)D_88006880==0 && *(s32 *)(D_88006880+4)==0 && *(s16 *)(D_88006880+34)==0)?one:0; if(idle && D_88234740->unk_04==1 && (*(u16 *)((u8 *)D_80087200+8)&0x400)) {
+                idle=(*(s16 *)D_88006880==0 && *(s32 *)(D_88006880+4)==0 && *(s16 *)(D_88006880+34)==0)?one:0; if(idle && D_88234740->row==1 && (*(u16 *)((u8 *)D_80087200+8)&0x400)) {
                     Audio_PlayCue(309);func_88216EFC((void *)1);
                     *(s16 *)(D_88006880+16)=*(s16 *)(D_88006880+18);goto mode0_done;
                 }
                 idle=(*(s16 *)D_88006880==0 && *(s32 *)(D_88006880+4)==0 && *(s16 *)(D_88006880+34)==0)?one:0; if(idle && (*(u16 *)((u8 *)D_80087200+8)&0x8000)) {
-                    if(D_88234740->unk_04==0) {Audio_PlayCue(72);func_88216E80();}
-                    else {Audio_PlayCue(71);func_88221F54(D_88234746,D_88234740->unk_04);}
+                    if(D_88234740->row==0) {Audio_PlayCue(72);func_88216E80();}
+                    else {Audio_PlayCue(71);func_88221F54(D_88234746,D_88234740->row);}
                     goto mode0_done;
                 }
                 func_880020CC(D_88006880);
                 key=Input_GetRepeatedDPad();
                 switch(key) {
                 case 512:
-                    Audio_PlayCue(70);(D_88234740->unk_04)--;
-                    if(D_88234740->unk_04<0)((u8 *)D_88234740)[4]=D_882338A4[D_88234746]+1;
+                    Audio_PlayCue(70);(D_88234740->row)--;
+                    if(D_88234740->row<0)((u8 *)D_88234740)[4]=D_882338A4[D_88234746]+1;
                     goto mode0_done;
                 case 256:
-                    Audio_PlayCue(70);(D_88234740->unk_04)++;
-                    if(D_882338A4[D_88234746]+1<D_88234740->unk_04)((u8 *)D_88234740)[4]=0;
+                    Audio_PlayCue(70);(D_88234740->row)++;
+                    if(D_882338A4[D_88234746]+1<D_88234740->row)((u8 *)D_88234740)[4]=0;
                     goto mode0_done;
                 }
             }

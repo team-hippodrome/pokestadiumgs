@@ -205,7 +205,6 @@ s32 func_8170031C(u8 *arg0) {
 }
 
 extern void _bzero(void *, s32);
-extern void func_81700020(u8 *);
 s32 func_81700908(void)
 {
   s32 temp_v1;

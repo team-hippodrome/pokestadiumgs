@@ -574,8 +574,7 @@ void RecordText_SelectAndMeasure(void *context, u8 records[][152]) {
     }
 }
 
-extern void *func_80041C98(u32);
-extern void func_80041E2C(void);
+#include "229E0.h"
 
 extern PokeIconList44300Extern *PokeIcon_CreateRenderList(void *, s32, s32, s32);
 extern u8 *PokeIcon_LoadPoseTable(s32);
@@ -609,7 +608,7 @@ void func_826020C0(u8 *context)
   RecordSelectionPartyDescriptor *descriptor;
   s8 *member_cursor;
   u8 *row;
-  load_context = func_80041C98(1);
+  load_context = PokeIcon_AllocLoadContext(1);
   grid = (RecordSelectionWorkingGrid *) (*((u8 **) context));
   state = *((u8 **) context);
   table = *((u8 **) (context + 12));
@@ -746,7 +745,7 @@ void func_826020C0(u8 *context)
     RecordText_CopyUnassignedEntries(context);
     RecordText_SelectAndMeasure(context, *((u8 **) (context + 12)));
   }
-  func_80041E2C();
+  PokeIcon_InitResourceArchives();
   side = 0;
   do
   {
@@ -825,7 +824,6 @@ void func_82602708(u8 *arg0) {
 }
 
 extern void GfxImage_FillCurrent(Gfx **, u16);
-extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
 void func_82602710(u8 *arg0) {
     struct CutoutRect {
         s16 enabled;
@@ -859,21 +857,20 @@ void func_82602710(u8 *arg0) {
     w4 = 640;
     h4 = 480 - rect->y - rect->h;
     if (w1 >= 0 && h1 >= 0) {
-        func_80007444(&D_800D0510, 0, 0, w1, h1, 1);
+        GfxImage_FillRectangle(&D_800D0510, 0, 0, w1, h1, 1);
     }
     if (w2 >= 0 && h2 >= 0) {
-        func_80007444(&D_800D0510, 0, rect->y, w2, h2, 1);
+        GfxImage_FillRectangle(&D_800D0510, 0, rect->y, w2, h2, 1);
     }
     if (w3 >= 0 && h3 >= 0) {
-        func_80007444(&D_800D0510, rect->x + rect->w, rect->y, w3, h3, 1);
+        GfxImage_FillRectangle(&D_800D0510, rect->x + rect->w, rect->y, w3, h3, 1);
     }
     if (w4 >= 0 && h4 >= 0) {
-        func_80007444(&D_800D0510, 0, rect->y + rect->h, w4, h4, 1);
+        GfxImage_FillRectangle(&D_800D0510, 0, rect->y + rect->h, w4, h4, 1);
     }
 }
 extern void func_82602710(u8 *);
 extern void BgStage_DrawFrame(void);
-extern void func_826042A0(void);
 extern void func_82614BD0(void);
 extern void BgStage_AdvanceFrame(void);
 
@@ -881,7 +878,7 @@ void func_82602888(void) {
     PokeIcon_UpdateListLoads(D_82615340->unk_04, 0);
     BgStage_DrawFrame();
     func_82602710(D_82615340);
-    func_826042A0();
+    TrailEffect_DrawAll();
     func_82614BD0();
     BgStage_AdvanceFrame();
 }
@@ -903,7 +900,7 @@ void func_826028E0(Func826028E0StateX *arg0) {
 
 
 extern u8 StageContext_GetFadeMode(void);
-extern s32 func_800355E4(s32);
+extern s32 Audio_RequestIfChanged(s32);
 extern s32 PokeIcon_IsListIdle(void *);
 extern s32 func_82614F0C(void);
 
@@ -917,7 +914,7 @@ s32 func_82602930(s32 arg0) {
         if (PokeIcon_IsListIdle(D_82615340->unk_04) != 0) {
             result = 2;
             func_82614CE0();
-            func_800355E4(0x28);
+            Audio_RequestIfChanged(0x28);
         }
         break;
     case 2:
@@ -1148,7 +1145,6 @@ s32 func_82602FE8(void *arg0) {
     return ok;
 }
 
-#include "229E0.h"
 extern PokeIconList44300 *PokeIcon_CreateRenderList(void *, s32, s32, s32);
 extern u8 *PokeIcon_LoadPoseTable(s32);
 extern s32 func_8004C4B0(s32);
@@ -1301,7 +1297,7 @@ void func_82603684(void) {
     PokeIcon_UpdateListLoads(D_82615370->unk_04, 0);
     BgStage_DrawFrame();
     func_82602710(D_82615370);
-    func_826042A0();
+    TrailEffect_DrawAll();
     func_82614BD0();
     BgStage_AdvanceFrame();
 }
@@ -1383,9 +1379,9 @@ s32 func_82603870(s32 arg0) {
             result = 2;
             func_82614CE0();
             if (RecordOwners_AnyUnassigned() != 0 && func_826058CC(state[7]) != 0) {
-                func_800355E4(78);
+                Audio_RequestIfChanged(78);
             } else {
-                func_800355E4(39);
+                Audio_RequestIfChanged(39);
             }
         }
         break;

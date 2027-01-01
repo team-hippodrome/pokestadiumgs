@@ -224,7 +224,7 @@ extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 // at arg0 + 0xC with func_87F025B8, initializes the object's model node at +0x24 with
 // that data and installs func_87F0D96C as the node callback. The callback data
 // (object + 0x38, the node's unk_14) receives arg1 and `source`, the node whose
-// unk_1E/unk_24/unk_30 fields func_87F0D96C copies into this node. func_867068EC
+// unk_1E/unk_24/unk_30 fields func_87F0D96C copies into this node. Stage55_SpawnVariantEffect
 // passes another pool object's model node as `source`. Pool functions:
 //@src/fragments/64/fragment64_324FB0.c
 void func_87F0DB3C(u8 *arg0, s32 arg1, S1_unk_D_86002F58_004_000 *source) {

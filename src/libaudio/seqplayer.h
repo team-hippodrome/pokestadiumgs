@@ -42,7 +42,7 @@ typedef struct {
 } AdsrSettings; // size = 0x8
 
 typedef struct {
-    /* 0x0 */ u8 mode;
+    /* 0x0 */ u8 mode; // bit 0x80: special; the rest an index 0-5
     /* 0x2 */ u16 cur;
     /* 0x4 */ u16 speed;
     /* 0x8 */ f32 extent;
@@ -51,7 +51,7 @@ typedef struct {
 typedef struct AudioListItem {
     /* 0x0 */ struct AudioListItem *prev;
     /* 0x4 */ struct AudioListItem *next;
-    /* 0x8 */ void *value;
+    /* 0x8 */ void *value; // Note * or SequenceLayer *
     /* 0xC */ void *pool;
 } AudioListItem; // size = 0x10
 

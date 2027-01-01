@@ -186,7 +186,7 @@ s32 func_8AB0896C(s32 arg0) {
     extern s32 func_8AB0A8D4(s32);
     extern s32 func_8AB0148C(s16);
     
-    extern s32 func_800279C4(s32);
+    extern s32 Audio_PlayDefaultSound(u16);
 
     s32 i;
 
@@ -214,7 +214,7 @@ s32 func_8AB0896C(s32 arg0) {
     case 25:
     case 26:
         if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x1000) != 0) {
-            func_800279C4(0xCF07);
+            Audio_PlayDefaultSound(0xCF07);
             arg0 = func_8AB0A2D8(0);
         }
         break;
@@ -352,7 +352,7 @@ s32 func_8AB08D3C(s32 arg0) {
 }
 
 
-extern s32 func_800279C4(s32);
+extern s32 Audio_PlayDefaultSound(u16);
 extern s32 func_8AB00548(void);
 extern void func_8AB00B78(s32);
 extern s32 func_8AB08F58(s32);
@@ -385,7 +385,7 @@ s32 func_8AB08DBC(s32 arg0) {
         if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
             D_8AB16B9C->unk_02 = (u16)(D_8AB16B9C->unk_02 & 0xFFFE);
             D_8AB12688->unk_02 = (u16)(D_8AB12688->unk_02 & 0xFFFE);
-            func_800279C4(0xCF0B);
+            Audio_PlayDefaultSound(0xCF0B);
             result = func_8AB08F58(0);
         } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
             result = func_8AB08D3C(0);
@@ -920,7 +920,7 @@ s32 func_8AB09FC4(s32 arg0)
     return result;
 }
 
-extern void Audio_PlayDefaultSound(u16);
+extern s32 Audio_PlayDefaultSound(u16);
 extern s32 func_8AB0A720(s32);
 s32 func_8AB0A074(s32 arg0) {
     s16 *counter = &D_8AB16CDC;
@@ -1042,17 +1042,17 @@ s32 func_8AB0A2D8(s32 arg0) {
             if (D_8AB16CDE < 0) {
                 D_8AB16CDE = 2;
             }
-            func_800279C4(0xCF01);
+            Audio_PlayDefaultSound(0xCF01);
         } else if (temp_v0 & 0x400) {
             D_8AB16CDE += 1;
             if (D_8AB16CDE >= 3) {
                 D_8AB16CDE = 0;
             }
-            func_800279C4(0xCF01);
+            Audio_PlayDefaultSound(0xCF01);
         } else if (M2C_FIELD(D_80087200, u16 *, 8) & 0x8000) {
             switch (D_8AB16CDE) {                   /* switch 2; irregular */
             case 0:                                 /* switch 2 */
-                func_800279C4(0xCF02);
+                Audio_PlayDefaultSound(0xCF02);
                 M2C_FIELD(D_8AB16B8C, u16 *, 2) = (u16) (M2C_FIELD(D_8AB16B8C, u16 *, 2) & 0xFFFD);
                 M2C_FIELD(D_8AB16B90, u16 *, 2) = (u16) (M2C_FIELD(D_8AB16B90, u16 *, 2) & 0xFFFD);
                 M2C_FIELD(D_8AB16B94, u16 *, 2) = (u16) (M2C_FIELD(D_8AB16B94, u16 *, 2) & 0xFFFD);
@@ -1088,7 +1088,7 @@ s32 func_8AB0A2D8(s32 arg0) {
                 var_sp18 = func_8AB08DBC(0);
                 break;
             case 1:                                 /* switch 2 */
-                func_800279C4(0xCF02);
+                Audio_PlayDefaultSound(0xCF02);
                 M2C_FIELD(D_8AB11D0C, s32 *, 0x10) = 1;
                 var_sp18 = func_8AB08D3C(0);
                 break;

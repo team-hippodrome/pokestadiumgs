@@ -103,7 +103,6 @@ void RoomDecor_SetPoster_fragment87(u8 slot, u8 decoration, s32 update_map) {
 
 extern u8 *GbSave_GetRoomSpriteIds(s32);
 extern u8 func_8005D92C(s32);
-extern void func_8005FDB0(s32, s32, s32);
 void func_81B002EC(u8 arg0, u8 arg1, s32 arg2) {
     u8 *sp2C;
     u8 *sp28;
@@ -123,14 +122,14 @@ void func_81B002EC(u8 arg0, u8 arg1, s32 arg2) {
         GbSave_ClearEventFlag(temp_s0, 1857);
         if (arg2 != 0) {
             sp28[0] = func_800648A0(arg1);
-            func_8005FDB0(temp_s0, sp27, 0);
+            GbSave_SetMapObjectState(temp_s0, sp27, 0);
         }
     } else {
         sp2C[4] = 0;
         if ((!arg1) && (!arg1)) { } // FAKE: redundant empty condition.
         GbSave_SetEventFlag(temp_s0, 1857);
         if (arg2 != 0) {
-            func_8005FDB0(temp_s0, sp27 & 0xFF, 0xFF);
+            GbSave_SetMapObjectState(temp_s0, sp27, 0xFF);
         }
     }
 }
@@ -154,14 +153,14 @@ void func_81B003EC(u8 arg0, u8 arg1, s32 arg2) {
         GbSave_ClearEventFlag(temp_s0, 1858);
         if (arg2 != 0) {
             sp28[1] = func_800648A0(arg1);
-            func_8005FDB0(temp_s0, sp27, 0);
+            GbSave_SetMapObjectState(temp_s0, sp27, 0);
         }
     } else {
         sp2C[5] = 0;
         if ((!arg1) && (!arg1)) { } // FAKE: redundant empty condition.
         GbSave_SetEventFlag(temp_s0, 1858);
         if (arg2 != 0) {
-            func_8005FDB0(temp_s0, sp27 & 0xFF, 0xFF);
+            GbSave_SetMapObjectState(temp_s0, sp27, 0xFF);
         }
     }
 }
@@ -185,14 +184,14 @@ void func_81B004EC(u8 arg0, u8 arg1, s32 arg2) {
         GbSave_ClearEventFlag(temp_s0, 1859);
         if (arg2 != 0) {
             sp28[2] = func_800648A0(arg1);
-            func_8005FDB0(temp_s0, sp27, 0);
+            GbSave_SetMapObjectState(temp_s0, sp27, 0);
         }
     } else {
         sp2C[6] = 0;
         if ((!arg1) && (!arg1)) { } // FAKE: redundant empty condition.
         GbSave_SetEventFlag(temp_s0, 1859);
         if (arg2 != 0) {
-            func_8005FDB0(temp_s0, sp27 & 0xFF, 0xFF);
+            GbSave_SetMapObjectState(temp_s0, sp27, 0xFF);
         }
     }
 }
@@ -216,14 +215,14 @@ void func_81B005EC(u8 arg0, u8 arg1, s32 arg2) {
         GbSave_ClearEventFlag(temp_s0, 1860);
         if (arg2 != 0) {
             sp28[3] = func_800648A0(arg1);
-            func_8005FDB0(temp_s0, sp27, 0);
+            GbSave_SetMapObjectState(temp_s0, sp27, 0);
         }
     } else {
         sp2C[7] = 0;
         if ((!arg1) && (!arg1)) { } // FAKE: redundant empty condition.
         GbSave_SetEventFlag(temp_s0, 1860);
         if (arg2 != 0) {
-            func_8005FDB0(temp_s0, sp27 & 0xFF, 0xFF);
+            GbSave_SetMapObjectState(temp_s0, sp27, 0xFF);
         }
     }
 }

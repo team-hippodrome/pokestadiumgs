@@ -107,11 +107,11 @@ s32 func_815090B8(u16* fb, s32 index);
 s32 func_815091B0(s32 index);
 typedef struct {
     /* 0x0000 */ u8 unk_0000[0x21E4];
-    /* 0x21E4 */ OSMesgQueue queue;
+    /* 0x21E4 */ OSMesgQueue queue; // carries the fragment id to load on exit (0 = back to the menu)
     /* 0x21FC */ u8* font1;
     /* 0x2200 */ u8* font2;
     /* 0x2204 */ u16 (*partyIcons)[6][0x640];
-    /* 0x2208 */ s16 buttonBindings;
+    /* 0x2208 */ s16 buttonBindings; // launch parameters: 8 bytes copied in by GbTower_Start, out by GbTower_Stop
     /* 0x220A */ u8 unk_220A;
     /* 0x220B */ u8 unk_220B;
     /* 0x220C */ u8 unk_220C;

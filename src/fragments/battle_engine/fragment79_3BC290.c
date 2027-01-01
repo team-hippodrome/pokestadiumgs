@@ -510,7 +510,6 @@ void BattleCom_ApplyTurnOrderKoEffects(Frag79Entry *arg0, u8 arg1) {
     }
 }
 extern void BattleCom_CalcMoveExecutionChance(void *, u8);
-extern void func_84150268(void *, u8);
 extern void BattleCom_PlanMoveDamageAndHeal(void *, u8);
 extern void BattleCom_ScoreMoveSecondaryEffect(void *, u8);
 /* Simulates Mirror Move (effect 9) by copying the opponent's last or planned move and re-evaluating COM turn steps. */
@@ -531,7 +530,7 @@ void BattleEffects_CopyOpposingMove(void *state) {
         view->moves[side] = view->moves[other];
     }
     BattleCom_CalcMoveExecutionChance(state, side);
-    func_84150268(state, side);
+    BattlePlan_UpdateMoveAccuracy(state, side);
     BattleCom_PlanMoveDamageAndHeal(state, side);
     BattleCom_ScoreMoveSecondaryEffect(state, side);
 }

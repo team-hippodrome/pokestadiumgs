@@ -72,14 +72,14 @@ void func_82900C40(s32 arg0) {
 
 extern Fragment67CameraPreset D_82911B80[];
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_800371B4(void *, void *, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s16);
 void func_82900D78(void) {
     Vec3f_SetComponentsDuplicate((f32 *)((u8 *)D_829188A0 + 0xB4), D_82911B80[D_82918858].x, D_82911B80[D_82918858].y,
                                  D_82911B80[D_82918858].z);
     D_829188A8 = D_82911B80[D_82918858].pitch;
     D_829188AA = D_82911B80[D_82918858].yaw;
     D_829188AC = D_82911B80[D_82918858].dist;
-    func_800371B4((u8 *)D_829188A0 + 0xB4, (u8 *)D_829188A0 + 0xA8, D_829188AC, D_829188A8, D_829188AA);
+    Camera_ComputeEyeFromAngles((u8 *)D_829188A0 + 0xB4, (u8 *)D_829188A0 + 0xA8, D_829188AC, D_829188A8, D_829188AA);
 }
 
 void func_82900E54(void) {
@@ -147,7 +147,6 @@ void func_82900FDC(void) {
     func_8290299C(D_82918859);
 }
 
-extern void func_8003F3BC(s32, s32);
 
 
 void func_8290102C(void) {
@@ -164,7 +163,7 @@ void func_8290102C(void) {
     if (D_829188C8 == D_82911C60[D_82918858 * 0x14 + 0xA]) {
         ModelAnim_SetResourceAnimation(*(s32 *)D_8291889C, (s32)(D_8291889C + 4), D_82911C60[D_82918858 * 0x14 + 9]);
         ModelAnim_SetFrame((s32)(D_8291889C + 4), D_82911C6B[D_82918858 * 0x14]);
-        func_8003F3BC((s32)(D_8291889C + 4), D_82911C68[D_82918858 * 0x14]);
+        ModelAnim_SetEventTrack((S1_unk_D_86002F58_004_000 *)(D_8291889C + 4), D_82911C68[D_82918858 * 0x14]);
         D_829188C8 = D_82911C6B[D_82918858 * 0x14];
         D_8291889C[0x1A2] = 1;
     } else {
@@ -173,7 +172,6 @@ void func_8290102C(void) {
 }
 
 extern s32 ModelAnim_IsAnimationDone(s32);
-extern void func_8003F3BC(s32, s32);
 
 // D_8291889C points at a model record: word 0 is passed with the record's
 // +4 animation state to ModelAnim_SetResourceAnimation, and byte 0x1A2 gates the update.
@@ -187,7 +185,7 @@ void func_829011D0(void) {
         switch (D_82918858) {
             case 1:
                 if (ModelAnim_IsEventTrackDone(D_8291889C + 4) != 0) {
-                    func_8003F3BC(D_8291889C + 4, 0xFF);
+                    ModelAnim_SetEventTrack(D_8291889C + 4, 0xFF);
                 }
                 break;
             case 2:
@@ -195,7 +193,7 @@ void func_829011D0(void) {
             case 5:
             case 7:
                 if ((D_829188C8 % 50) == 0) {
-                    func_8003F3BC(D_8291889C + 4, 0);
+                    ModelAnim_SetEventTrack(D_8291889C + 4, 0);
                     ModelAnim_SetEventFrame(D_8291889C + 4, 0);
                 }
                 break;
@@ -223,7 +221,7 @@ s32 func_829012E4(void) {
     x = (s16) (D_829188B0[3] + D_829188B0[1] / 2);
     z = (s16) (D_829188B0[4] + D_829188B0[2] / 2);
     Vec3f_SetComponentsDuplicate(&D_829188D0, (f32) x, 0.0f, (f32) z);
-    func_800371B4(&D_829188D0, D_829188E0, *(f32 *) (D_82918868 + 0x2C), *(s16 *) (D_82918868 + 0x24), *(s16 *) (D_82918868 + 0x26));
+    Camera_ComputeEyeFromAngles(&D_829188D0, D_829188E0, *(f32 *) (D_82918868 + 0x2C), *(s16 *) (D_82918868 + 0x24), *(s16 *) (D_82918868 + 0x26));
     *(f32 *) (D_82918868 + 0) = *(f32 *) (D_829188E0 + 0);
     *(f32 *) (D_82918868 + 0x18) = ((f32) x - *(f32 *) (D_829188E0 + 0)) * 2;
     *(f32 *) (D_82918868 + 8) = *(f32 *) (D_829188E0 + 8);
@@ -234,7 +232,6 @@ s32 func_829012E4(void) {
 /* mkdraft:func_829012E4 end */
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
 extern void func_82900E98(void);
 void func_829013F8(void) {
     D_829188A0 = *(void **)((u8 *)(u32)D_829188A4 + 0xC);

@@ -441,14 +441,14 @@ void func_86300FB4(void) {
 extern void *func_87F025B8(void *, void (*)(void));
 extern void ModelRenderer_ClearDisplayObject(void *);
 extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
-extern s32 func_8003F210(void *, s32);
+extern s32 ModelAnim_SetAnimation(void *, s32);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 void *Fragment51_CloneScaledActor(void *arg0) {
     u8 *node;
     node = func_87F025B8((u8 *)D_863075D8 + 0x770, func_86300FB4);
     if (node != NULL) {
         ModelRenderer_ClearDisplayObject(node + 0x24);
-        func_8003F210(node + 0x24, 2);
+        ModelAnim_SetAnimation(node + 0x24, 2);
         ModelAnim_SetSpeed(node + 0x24, 0x20000);
         node[0x26] |= 0x10;
         *(void **)(node + 0x20) = arg0;
@@ -464,25 +464,24 @@ extern s32 ModelAnim_IsFinished(void *);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 extern void ModelRenderer_ClearDisplayObject(void *);
-extern s32 func_8003F210(void *, s32);
 void Fragment51_UpdatePlayerAnimations(void *arg0) {
     switch (D_87F119DC->unk_64) {
     case 0:
         if (ModelAnim_IsFinished((u8 *)D_87F119DC + 0x24)) {
             ModelRenderer_ClearDisplayObject((u8 *)D_87F119DC + 0x24);
             Model_InitDisplayObject((u8 *)D_87F119DC + 0x24, 0, -1, ((Fragment51TransitionResources *)D_863075D8)->resources[*(s32 *)arg0][D_8630745E]);
-            func_8003F210((u8 *)D_87F119DC + 0x24, D_8630745F);
+            ModelAnim_SetAnimation((u8 *)D_87F119DC + 0x24, D_8630745F);
             Model_InitDisplayObject((u8 *)*(void **)((u8 *)arg0 + 0x40) + 0x24, 0, -1, D_863075D8->unk_120);
-            func_8003F210((u8 *)*(void **)((u8 *)arg0 + 0x40) + 0x24, 1);
+            ModelAnim_SetAnimation((u8 *)*(void **)((u8 *)arg0 + 0x40) + 0x24, 1);
         }
         break;
     case 1:
         if (ModelAnim_IsFinished((u8 *)D_87F119DC + 0x24)) {
             ModelRenderer_ClearDisplayObject((u8 *)D_87F119DC + 0x24);
             Model_InitDisplayObject((u8 *)D_87F119DC + 0x24, 0, -1, ((Fragment51TransitionResources *)D_863075D8)->resources[*(s32 *)arg0][D_86307458]);
-            func_8003F210((u8 *)D_87F119DC + 0x24, D_86307459);
+            ModelAnim_SetAnimation((u8 *)D_87F119DC + 0x24, D_86307459);
             ModelAnim_SetSpeed((u8 *)D_87F119DC + 0x24, 0x10000);
-            func_8003F210((u8 *)*(void **)((u8 *)arg0 + 0x40) + 0x24, 2);
+            ModelAnim_SetAnimation((u8 *)*(void **)((u8 *)arg0 + 0x40) + 0x24, 2);
             ModelAnim_SetSpeed((u8 *)*(void **)((u8 *)arg0 + 0x40) + 0x24, 0x10000);
         }
         break;
@@ -492,7 +491,6 @@ void Fragment51_UpdatePlayerAnimations(void *arg0) {
 }
 
 extern s32 ModelAnim_IsFinished();
-extern void ModelAnim_SetAnimation();
 extern void ModelAnim_SetEventTrack();
 void Fragment51_UpdateResultAnimations(void *arg0) {
     u8 *selection;
@@ -525,7 +523,6 @@ void Fragment51_UpdateResultAnimations(void *arg0) {
 }
 
 
-extern s32 func_8003F210(void *, s32);
 
 
 void func_863013C8(void)
@@ -680,8 +677,8 @@ void func_863013C8(void)
       }
       if (rounded >= 0x19)
       {
-        func_8003F210(&D_87F119DC->unk_24, 0);
-        func_8003F210((*((s32 *) (((u8 *) actor) + 0x40))) + 0x24, 2);
+        ModelAnim_SetAnimation(&D_87F119DC->unk_24, 0);
+        ModelAnim_SetAnimation((void *)((*((s32 *) (((u8 *) actor) + 0x40))) + 0x24), 2);
       }
     }
     else
@@ -689,8 +686,8 @@ void func_863013C8(void)
     {
       D_87F119DC->unk_1C = 0;
       D_87F119DC->unk_0C |= 0x40000000;
-      func_8003F210(&D_87F119DC->unk_24, 1);
-      func_8003F210((*((s32 *) (((u8 *) actor) + 0x40))) + 0x24, 0);
+      ModelAnim_SetAnimation(&D_87F119DC->unk_24, 1);
+      ModelAnim_SetAnimation((void *)((*((s32 *) (((u8 *) actor) + 0x40))) + 0x24), 0);
       Audio_PlayObjectSound(0x6F00, actor[3]);
     }
       break;
@@ -737,7 +734,6 @@ extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern u32 Math_NextLcg();
 extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 extern void ModelRenderer_ClearDisplayObject(void *);
-extern s32 func_8003F210(void *, s32);
 extern void * func_87F025B8(void *, void (*)(void));
 void Fragment51_InitPlayerActor(s32 player_index) {
     Fragment51PlayerActor *actor;
@@ -749,7 +745,7 @@ void Fragment51_InitPlayerActor(s32 player_index) {
         player = actor->player;
         ModelRenderer_ClearDisplayObject(&actor->model);
         Model_InitDisplayObject((u8 *)&actor->model, 0, -1, ((Fragment51PlayerSetupContext *)D_863075D8)->resources[player_index][D_8630745C]);
-        func_8003F210(&actor->model, D_8630745D);
+        ModelAnim_SetAnimation(&actor->model, D_8630745D);
         ModelAnim_SetSpeed((u8 *)&actor->model, 0x20000);
         GeoNode_SetCallback(&actor->model, NULL, actor);
         actor->model.position.x = -player->spawn_x * 220.0f;
@@ -1125,7 +1121,6 @@ void func_8630271C(void) {
 
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
-extern void func_8003C6B8(void *);
 extern void func_87F0A5BC(void *);
 extern void func_87F07FE8(void *);
 extern void func_87F022F0(void);
@@ -1140,7 +1135,7 @@ void Fragment51_DrawSceneFrame(void) {
     if (func_87F00930() == 0) {
         GeoRender_AdvanceFrameCounter();
     }
-    func_8003C6B8(D_863075D8->unk_08);
+    Geo_RenderRootNode(D_863075D8->unk_08);
     if (*(s32 *)D_863075D8 == 5) {
         func_8630271C();
         if ((D_863075D8->unk_8F2C) >= 8) {
@@ -1207,7 +1202,6 @@ void Fragment51_UpdateSpawnCount(void) {
     }
 }
 
-extern void func_800279C4(u16);
 extern Fragment51PlayerRecord D_863072F8[4];
 void Fragment51_UpdateRoundProgress(void) {
     Fragment51PlayerRecord *score_record;
@@ -1240,8 +1234,8 @@ void Fragment51_UpdateRoundProgress(void) {
         }
         if (((Fragment51ProgressContext *)D_863075D8)->remaining_frames % (Display_GetRefreshRate() >> 1) + 1 == (Display_GetRefreshRate() >> 1)) {
             count = (((Fragment51ProgressContext *)D_863075D8)->remaining_frames + (Display_GetRefreshRate() >> 1) - 1) / (Display_GetRefreshRate() >> 1);
-            if (count == 0) func_800279C4(0xCF06);
-            else if (count < 4) func_800279C4(0xCF00);
+            if (count == 0) Audio_PlayDefaultSound(0xCF06);
+            else if (count < 4) Audio_PlayDefaultSound(0xCF00);
         }
         break;
     }

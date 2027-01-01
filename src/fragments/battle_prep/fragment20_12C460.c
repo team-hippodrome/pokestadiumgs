@@ -2108,7 +2108,6 @@ void func_8260850C(u8 *arg0, s32 arg1) {
 
 extern s32 Texture_LoadBlock(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 extern s32 ResourceManager_GetTexture(s32, s32);
 void func_8260899C(u8 *arg0, s32 arg1) {
     u8 *tex;
@@ -2149,7 +2148,7 @@ void func_8260899C(u8 *arg0, s32 arg1) {
 
         bias = (step > 0.0f) ? 0.5f : -0.5f;
 
-        func_80044270((s16)(x + 5), (s16)(y + 5), *(s16 *)(arg0 + 0x24) - 10, *(s16 *)(arg0 + 0x26) - 10, 0, 0, (s32)(bias + step), 0x400, 0);
+        GfxRect_DrawTextured((s16)(x + 5), (s16)(y + 5), *(s16 *)(arg0 + 0x24) - 10, *(s16 *)(arg0 + 0x26) - 10, 0, 0, (s32)(bias + step), 0x400, 0);
     }
 }
 
@@ -2410,7 +2409,6 @@ void func_82609868(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 extern void Gfx_LoadTextureTile(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_82609938(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 temp_v0;
@@ -2424,7 +2422,7 @@ void func_82609938(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
             if (temp_v0 < arg5) var_s0 = temp_v0;
             else var_s0 = arg5;
             Gfx_LoadTextureTile((arg3 * var_s1 * 2) + arg2, 0, 2, arg3, var_s0, 0, 0, arg3, var_s0 - 1, 0, 2, 2, 0, 0, 0, 0);
-            func_80044270((s16)arg0, (s16)(arg1 + var_s1), (s16)arg3, (s16)var_s0, 0, 0, 0x400, 0x400, 0);
+            GfxRect_DrawTextured((s16)arg0, (s16)(arg1 + var_s1), (s16)arg3, (s16)var_s0, 0, 0, 0x400, 0x400, 0);
             var_s1 += arg5;
         } while (var_s1 < arg4);
     }
@@ -3156,7 +3154,6 @@ void func_8260C988(void *arg0, s32 arg1) {
 
 extern u8 *Texture_GetData(u8 *);
 extern void Gfx_LoadTextureBlock();
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 void func_8260CC24(u8 *arg0, s32 arg1, s32 arg2) {
@@ -3195,7 +3192,7 @@ void func_8260CC24(u8 *arg0, s32 arg1, s32 arg2) {
         clipped = value >= 0x3E ? 0x3E : value;
         amount = arg1 == 0 ? value - clipped : clipped;
         if (amount > 0) {
-            func_80044270((s16)(x + i * 0x86 + 0xB), (s16)(y + (value - clipped) * arg1 + 9), *(s16 *)tex, (s16)amount, 0, (0x3E - amount) << 5, 0x400, 0x400, 0);
+            GfxRect_DrawTextured((s16)(x + i * 0x86 + 0xB), (s16)(y + (value - clipped) * arg1 + 9), *(s16 *)tex, (s16)amount, 0, (0x3E - amount) << 5, 0x400, 0x400, 0);
         }
     }
 }

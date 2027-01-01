@@ -293,7 +293,6 @@ void func_8AB007E0(void) {
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern u8 *Texture_GetData(u8 *);
 extern void Gfx_LoadTextureBlock(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_8AB00858(s32 arg0, s32 arg1) {
     s32 var_s0;
     s32 var_s5;
@@ -316,7 +315,7 @@ void func_8AB00858(s32 arg0, s32 arg1) {
         var_s0 = var_s5;
 loop_2:
         if (var_s0 < 0x1E0) {
-            func_80044270(0, var_s0, 0x280, 0x20, 0, 0, 0x400, 0x400, 0);
+            GfxRect_DrawTextured(0, var_s0, 0x280, 0x20, 0, 0, 0x400, 0x400, 0);
         }
         var_s1 += 0x80;
         var_s0 += 0x80;
@@ -352,7 +351,7 @@ void func_8AB009E0(s32 arg0, s32 arg1) {
         var_s0 = var_s5;
 loop_2:
         if ((var_s0 >= 0x137) && (var_s0 < 0x1AE)) {
-            func_80044270(0x40, var_s0, var_s2, 0x20, 0x800, 0, 0x400, 0x400, 0);
+            GfxRect_DrawTextured(0x40, var_s0, var_s2, 0x20, 0x800, 0, 0x400, 0x400, 0);
         }
         var_s1 += 0x80;
         var_s0 += 0x80;

@@ -76,9 +76,9 @@ void func_882291A4(void) {
             if (((unk_D_882348B0 *)D_882348B0)->unk_1AF == 0) {
                 if (func_88201048() != 0) {
                     Audio_PlayCue(0x12D);
-                    func_88004990(*(u8 *)((unk_D_882348B0 *)D_882348B0)->unk_00, 0);
+                    func_88004990(*(u8 *)((unk_D_882348B0 *)D_882348B0)->window, 0);
                     D_880068B8 = 1;
-                    ((unk_D_882348B0 *)D_882348B0)->unk_1AC = 1;
+                    ((unk_D_882348B0 *)D_882348B0)->result = 1;
                     ((unk_D_882348B0 *)D_882348B0)->unk_1B1 = -1;
                 } else {
                     ((unk_D_882348B0 *)D_882348B0)->unk_1AF = 1;
@@ -104,16 +104,16 @@ void func_882291A4(void) {
         pressed = D_80087200->buttonsPressed;
         if (pressed & 0x4000) {
             Audio_PlayCue(0x48);
-            func_88004990(*(u8 *)((unk_D_882348B0 *)D_882348B0)->unk_00, 0);
+            func_88004990(*(u8 *)((unk_D_882348B0 *)D_882348B0)->window, 0);
             D_880068B8 = 1;
-            ((unk_D_882348B0 *)D_882348B0)->unk_1AC = 0;
+            ((unk_D_882348B0 *)D_882348B0)->result = 0;
         } else if (pressed & 0x8000) {
             if (*(s16 *)(p + 0x28) == 0) {
                 Audio_PlayCue(0x12C);
                 ((unk_D_882348B0 *)D_882348B0)->unk_10 = 0x10;
                 ((unk_D_882348B0 *)D_882348B0)->unk_04 =
-                    (*(u16 *)((u8 *)((unk_D_882348B0 *)D_882348B0)->unk_00 + 0x10) >> 1) +
-                    *(s16 *)((u8 *)((unk_D_882348B0 *)D_882348B0)->unk_00 + 0xC);
+                    (*(u16 *)((u8 *)((unk_D_882348B0 *)D_882348B0)->window + 0x10) >> 1) +
+                    *(s16 *)((u8 *)((unk_D_882348B0 *)D_882348B0)->window + 0xC);
                 ((unk_D_882348B0 *)D_882348B0)->unk_06 =
                     ((unk_D_882348B0 *)D_882348B0)->unk_06 +
                     ((((unk_D_882348B0 *)D_882348B0)->unk_1A - ((unk_D_882348B0 *)D_882348B0)->unk_06 - 6) >> 1) -
@@ -123,9 +123,9 @@ void func_882291A4(void) {
                 *(s32 *)(p + 0x24) = 2;
                 ((unk_D_882348B0 *)D_882348B0)->unk_1AE = 1;
             } else {
-                func_88004990(*(u8 *)((unk_D_882348B0 *)D_882348B0)->unk_00, 0);
+                func_88004990(*(u8 *)((unk_D_882348B0 *)D_882348B0)->window, 0);
                 D_880068B8 = 1;
-                ((unk_D_882348B0 *)D_882348B0)->unk_1AC = 2 - *(s16 *)(p + 0x28);
+                ((unk_D_882348B0 *)D_882348B0)->result = 2 - *(s16 *)(p + 0x28);
                 if (*(s16 *)(p + 0x28) == 1) {
                     Audio_PlayCue(0x12E);
                 } else {

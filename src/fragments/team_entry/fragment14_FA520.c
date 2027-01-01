@@ -181,7 +181,7 @@ void func_81302854(void) {
     } while (state != 4);
 }
 
-void Fragment14_PreloadSelectionResource(u8 *arg0) {
+void *Fragment14_PreloadSelectionResource(u8 *arg0) {
     u16 message;
     u8 *metadata = *(u8 **)(arg0 + US_JP(0x940, 0x8E0));
     message = *(u16 *)(metadata + 0x3A);
@@ -211,15 +211,13 @@ void Fragment14_PreloadSelectionResource(u8 *arg0) {
         message = 0x2E;
         break;
     }
-    ResourceManager_LoadImage(message);
+    return (void *)ResourceManager_LoadImage(message);
 }
 
 /* mkdraft:func_813029F0 begin */
 s32 _bzero(s32 *, s32);
-s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 s32 StageLoader_EmitSegments();
 s32 func_8004C398();
-s32 func_81302920(s32);
 extern s32 D_1000000;
 extern s32 D_446E30;
 extern s32 D_447D00;
@@ -236,10 +234,10 @@ s32 func_813029F0(s32 arg0, s32 arg1) {
     sp24 = temp_v0;
     if (D_81311D50 != 0) {
         Gfx_InitDisplayListBuffers(0x1D800, 0);
-        sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
+        sp24 = (s32)StageContext_Allocate(1, 0, 2, 0, 2, 1);
     }
     ResourceManager_Init(0xF);
-    D_81331970 = func_81302920(D_8133197C);
+    D_81331970 = Fragment14_PreloadSelectionResource((u8 *)D_8133197C);
     Font_Init(0x1C, 0);
     func_816031F4();
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);

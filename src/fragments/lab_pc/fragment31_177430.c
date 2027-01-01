@@ -12,7 +12,7 @@
 #include "fragment30_globals.h"
 
 
-extern F31Panel D_88234680[];
+extern LabPcMainMenu D_88234680[];
 
 void func_882041B0(void) {
     (*(s32 *)((u8 *)(&D_88234680) + (0x2C))) = (s32) (*(s32 *)((u8 *)(&D_88234680) + (0x28)));
@@ -256,12 +256,12 @@ void func_882052F8(void) {
     func_88000578(&color,D_8800686C);
     func_88002C2C(color.r,color.g,color.b);
     if(D_88234680[0].state!=3) {
-        GfxRect_DrawTextured(0,0,385,60-D_88234680[0].x,0,0,
+        GfxRect_DrawTextured(0,0,385,60-D_88234680[0].slideX,0,0,
             (s32)((1024.0f*Texture_GetWidth(D_8800ECC4)/385.0f)+(1024.0f*Texture_GetWidth(D_8800ECC4)/385.0f>0.0f?0.5f:-0.5f)),0,0);
     }
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++,220,150,255,255);
-    GfxRect_DrawTextured(393,0,247,304-D_88234680[0].y,0,0,
+    GfxRect_DrawTextured(393,0,247,304-D_88234680[0].slideY,0,0,
         (s32)((1024.0f*Texture_GetWidth(D_8800ECC4)/247.0f)+(1024.0f*Texture_GetWidth(D_8800ECC4)/247.0f>0.0f?0.5f:-0.5f)),0,0);
     if(D_88234680[0].state==3 && *(s32 *)((s32)D_88234564+28)==2) {
         gDPPipeSync(D_800D0510++);
@@ -274,30 +274,30 @@ void func_882052F8(void) {
     if(D_88234680[0].state!=3) {
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++,color.r,color.g,color.b,255);
-        func_88205114(392,67-D_88234680[0].x);
+        func_88205114(392,67-D_88234680[0].slideX);
     }
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++,220,150,255,255);
-    func_88205200(388,311-D_88234680[0].y);
+    func_88205200(388,311-D_88234680[0].slideY);
     if(D_88234680[0].state!=3) {
         gSPDisplayList(D_800D0510++,D_80094E00);
-        func_88000808(*(u8 *)&D_8800686D[-1],54,34-D_88234680[0].x,0,0x200000);
+        func_88000808(*(u8 *)&D_8800686D[-1],54,34-D_88234680[0].slideX,0,0x200000);
     }
     gSPDisplayList(D_800D0510++,D_80094F50);
     Font_ResetDrawState();
     Font_SetActive(8,2);
-    if(D_88234680[0].state!=3) Font_DrawString(D_8800687C,82,35-D_88234680[0].x,D_8800686D,1);
+    if(D_88234680[0].state!=3) Font_DrawString(D_8800687C,82,35-D_88234680[0].slideX,D_8800686D,1);
     if(D_88234680[0].state==3 && *(s32 *)((s32)D_88234564+28)==2) {
         Font_SetLetterSpacing(1);
         Font_SetLineHeight(26);
-        Font_DrawString(D_8800687C,D_882346C8+15,332,D_882346D0[D_88234680[0].unk_08],1);
+        Font_DrawString(D_8800687C,D_882346C8+15,332,D_882346D0[D_88234680[0].selection],1);
     }
     switch(D_88234680[0].state) {
     case 4:
-        switch(D_88234680[0].unk_24) {
+        switch(D_88234680[0].nextMode) {
         case 0:case 1:case 2:case 3:case 4:
             Font_SetLetterSpacing(1);
-            Font_DrawString(D_8800687C,403,35,D_88234568[D_88234680[0].unk_24],1);break;
+            Font_DrawString(D_8800687C,403,35,D_88234568[D_88234680[0].nextMode],1);break;
         }
         break;
     case 5:
@@ -309,10 +309,10 @@ void func_882052F8(void) {
         break;
     case 2:case 3:case 6:case 7:
         Font_SetActive(16,1);
-        for(i=0,y=141-D_88234680[0].y;i!=5;i++,y+=32) {
+        for(i=0,y=141-D_88234680[0].slideY;i!=5;i++,y+=32) {
             if(i==4 && D_88234680[0].mask.enabled==1) Font_SetEnvColor(255,255,255,100);
-            if(D_88234680[0].y<245 && (i==D_88234680[0].unk_08 || (D_88234680[0].state!=6 &&
-                !(D_88234680[0].state==3 && D_88234680[0].unk_28==6 && *(s32 *)((s32)D_88234564+28)==3)))) {
+            if(D_88234680[0].slideY<245 && (i==D_88234680[0].selection || (D_88234680[0].state!=6 &&
+                !(D_88234680[0].state==3 && D_88234680[0].returnState==6 && *(s32 *)((s32)D_88234564+28)==3)))) {
                 if(y<35) Font_DrawString(D_8800687C,403,35,D_88234568[i],1);
                 else Font_DrawString(D_8800687C,403,y,D_88234568[i],1);
             }
@@ -322,7 +322,7 @@ void func_882052F8(void) {
     }
     if(D_88234680[0].state!=3) {
         Font_SetActive(4,2);
-        Font_PrintfAligned(374,39-D_88234680[0].x,2,"%s %05d",Text_GetString(13,9),D_8800686A);
+        Font_PrintfAligned(374,39-D_88234680[0].slideX,2,"%s %05d",Text_GetString(13,9),D_8800686A);
     }
     if(D_88234680[0].state==3 && *(s32 *)((s32)D_88234564+28)==2) {
         Font_SetActive(8,2);
@@ -342,7 +342,7 @@ void func_882052F8(void) {
             gDPSetEnvColor(D_800D0510++,D_88233780[i*3],D_88233780[i*3+1],D_88233780[i*3+2],alpha);
             GfxRect_DrawTextured(((s16 *)D_88233770)[i*2],((s16 *)D_88233770)[i*2+1],((s16 *)D_88234588[i])[0],((s16 *)D_88234588[i])[1],-16,-16,1024,1024,0);
         }
-        Ui_DrawGoldCorners(395,D_88234680[0].unk_08*32-D_88234680[0].y+135,(u16)D_88234680[0].width+16,36);
+        Ui_DrawGoldCorners(395,D_88234680[0].selection*32-D_88234680[0].slideY+135,(u16)D_88234680[0].width+16,36);
     }
 }
 s32 func_88205D7C(void) {

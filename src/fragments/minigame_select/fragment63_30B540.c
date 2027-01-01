@@ -7,7 +7,6 @@
 #include "8470.h"
 #include "controller.h"
 
-extern void func_87E0D520(void *);
 extern void func_87E0C5E4(void *);
 extern void func_87E12BE8(void *);
 extern void func_87E15324(void *);
@@ -332,30 +331,30 @@ void func_87E081A0(void *arg0) {
 }
 /* mkdraft:func_87E081A0 end */
 
-void func_87E082E4(F63_088E0_Owner *arg0, s32 arg1) {
-    arg0->unk_00 = arg1;
+void func_87E082E4(MinigameSelectMain *arg0, s32 arg1) {
+    arg0->result = arg1;
     if (arg1 != 1) {
         if ((arg1 == 2) || (arg1 == 3)) {
-            func_87E080F8((s32)arg0->data + US_JP(0x2188, 0x2020));
-            arg0->data->unk_2188.unk_68 = 0;
+            func_87E080F8((s32)arg0->session + US_JP(0x2188, 0x2020));
+            arg0->session->unk_2188.unk_68 = 0;
             func_87E01628();
             main_pool_pop_state(0x4D47434D);
         }
     } else {
-        arg0->data->unk_2188.unk_68 = 1;
+        arg0->session->unk_2188.unk_68 = 1;
     }
 }
 
 extern s32 func_8005DED8(s32);
 extern s32 GbSave_GetCoins(s32);
 extern void GbSave_SetCoins(s32, s32);
-s32 func_87E0835C(F63_088E0_Owner *arg0, s32 arg1) {
+s32 func_87E0835C(MinigameSelectMain *arg0, s32 arg1) {
     s32 sp1C = 0;
     s32 var_a1;
     if (func_8005DED8(arg1) != 0) {
         sp1C = 1;
         var_a1 = GbSave_GetCoins(arg1);
-        var_a1 += arg0->data->unk_2188.unk_00;
+        var_a1 += arg0->session->unk_2188.unk_00;
         var_a1 &= 0xFFFF;
         if (var_a1 >= 0x2710) {
             var_a1 = 0x270F;
@@ -440,45 +439,45 @@ s32 func_87E08564(s32 arg0) {
 }
 
 // Player arg1 won: picks the prize outcome and starts the podium.
-void func_87E085CC(F63_088E0_Owner *arg0, s32 arg1) {
+void func_87E085CC(MinigameSelectMain *arg0, s32 arg1) {
     s32 var_v1;
     arg0->state = 4;
     func_87E00030();
     var_v1 = 1 << arg1;
-    if ((arg0->data->unk_2182 & var_v1) &&
-        func_87E016D8(arg0->data) == 1 &&
-        arg0->data->unk_2188.unk_00 >= 7 &&
-        (s8)arg0->data->unk_2181 == 2) {
+    if ((arg0->session->unk_2182 & var_v1) &&
+        func_87E016D8(arg0->session) == 1 &&
+        arg0->session->unk_2188.unk_00 >= 7 &&
+        (s8)arg0->session->unk_2181 == 2) {
         func_87E07BD0();
     }
-    if (!(arg0->data->unk_2182 & var_v1) ||
-        !((u32)arg0->data->unk_06B8[arg1].unk_00 >> 31)) {
-        if (!(arg0->data->unk_2182 & var_v1)) {
-            arg0->unk_14 = 5;
+    if (!(arg0->session->unk_2182 & var_v1) ||
+        !((u32)arg0->session->unk_06B8[arg1].unk_00 >> 31)) {
+        if (!(arg0->session->unk_2182 & var_v1)) {
+            arg0->outcome = 5;
         } else {
-            arg0->unk_14 = 4;
+            arg0->outcome = 4;
             func_87E083CC(arg0, arg1);
         }
     } else if (func_87E08564(arg1)) {
         if (func_87E083CC(arg0, arg1)) {
-            if (func_87E0835C(arg0, arg1)) arg0->unk_14 = 0;
-            else arg0->unk_14 = 1;
+            if (func_87E0835C(arg0, arg1)) arg0->outcome = 0;
+            else arg0->outcome = 1;
         } else {
-            if (func_87E0835C(arg0, arg1)) arg0->unk_14 = 2;
-            else arg0->unk_14 = 3;
+            if (func_87E0835C(arg0, arg1)) arg0->outcome = 2;
+            else arg0->outcome = 3;
         }
     } else {
         func_87E083CC(arg0, arg1);
-        if (func_87E0835C(arg0, arg1)) arg0->unk_14 = 2;
-        else arg0->unk_14 = 3;
+        if (func_87E0835C(arg0, arg1)) arg0->outcome = 2;
+        else arg0->outcome = 3;
     }
-    func_87E0D520(arg0->widget8C);
-    func_87E0C5E4(arg0->widget60);
+    ListSlots_UpdateAlternatingAnimations(arg0->panels);
+    func_87E0C5E4(arg0->cards);
     func_87E10EA8(36);
     func_87E10F2C(0);
     func_87E11B30(arg1);
-    func_87E12BE8(arg0->widget628);
-    func_87E15324(arg0->widget644);
+    func_87E12BE8(arg0->icons);
+    func_87E15324(arg0->podium);
     *(s32 *)((u8 *)arg0 + 0x7B8) = 0;
     func_87E0168C(3, 140, 20);
 }
@@ -531,69 +530,69 @@ extern void func_87E12900(void *);
 extern void func_87E129D0(void *);
 extern void func_87E0168C(s32, s32, s32);
 // Back from a game: shows the round's results.
-void func_87E088E0(F63_088E0_Owner *p) {
+void func_87E088E0(MinigameSelectMain *p) {
     s32 i;
 
-    p->selection = func_87E07DD0(p->data);
-    if (p->selection == -1) {
-        p->selection = 0;
+    p->player = func_87E07DD0(p->session);
+    if (p->player == -1) {
+        p->player = 0;
     }
-    func_87E11B30(p->selection);
-    func_87E07F18((s32)p->data);
+    func_87E11B30(p->player);
+    func_87E07F18((s32)p->session);
     func_87E10E64(0);
     func_87E10EA8(-1);
     func_87E10F2C(-1);
     func_87E00020();
 
-    func_87E0C390(p->widget60);
-    func_87E0C454(p->widget60, p->data->unk_2188.unk_04);
+    func_87E0C390(p->cards);
+    func_87E0C454(p->cards, p->session->unk_2188.unk_04);
 
-    func_87E0DA4C(p->widget8C);
-    func_87E0D3A0(p->widget8C);
+    func_87E0DA4C(p->panels);
+    func_87E0D3A0(p->panels);
 
-    func_87E127FC(p->widget628);
+    func_87E127FC(p->icons);
 
     p->state = 3;
 
-    switch (p->data->unk_2188.unk_06) {
+    switch (p->session->unk_2188.unk_06) {
         case 0:
             p->mode = 4;
-            p->submode = 3;
-            func_87E12830(p->widget628);
-            func_87E10EA8(p->data->unk_2188.unk_05 + 0x18);
+            p->nextMode = 3;
+            func_87E12830(p->icons);
+            func_87E10EA8(p->session->unk_2188.unk_05 + 0x18);
             func_87E10F2C(2);
             break;
         case 1:
-            if (func_87E0808C(p->data)) {
+            if (func_87E0808C(p->session)) {
                 p->mode = 4;
-                p->submode = 2;
-                func_87E12900(p->widget628);
+                p->nextMode = 2;
+                func_87E12900(p->icons);
                 func_87E10EA8(0x1F);
                 func_87E10F2C(2);
             } else {
                 p->mode = 4;
-                p->submode = 0;
-                func_87E129D0(p->widget628);
-                func_87E10EA8(p->data->unk_2188.unk_05 + 0x1B);
+                p->nextMode = 0;
+                func_87E129D0(p->icons);
+                func_87E10EA8(p->session->unk_2188.unk_05 + 0x1B);
                 func_87E10F2C(2);
             }
             break;
         case 2:
             p->mode = 4;
-            p->submode = 3;
-            if (func_87E0808C(p->data)) {
-                p->submode = 2;
-                func_87E12900(p->widget628);
+            p->nextMode = 3;
+            if (func_87E0808C(p->session)) {
+                p->nextMode = 2;
+                func_87E12900(p->icons);
                 func_87E10EA8(0x22);
                 func_87E10F2C(2);
             } else {
                 for (i = 0; i < 4; i++) {
-                    if (!p->data->unk_2188.unk_08[i].unk_16.unk_01.unk_01) {
-                        p->data->unk_2188.unk_08[i].unk_16.unk_01.unk_00 = 1;
+                    if (!p->session->unk_2188.unk_08[i].unk_16.unk_01.unk_01) {
+                        p->session->unk_2188.unk_08[i].unk_16.unk_01.unk_00 = 1;
                     }
                 }
-                func_87E12830(p->widget628);
-                func_87E10EA8(p->data->unk_2188.unk_05 + 0x1F);
+                func_87E12830(p->icons);
+                func_87E10EA8(p->session->unk_2188.unk_05 + 0x1F);
                 func_87E10F2C(2);
             }
             break;
@@ -627,24 +626,24 @@ void func_87E08B90(s32 arg0) {
 }
 
 extern void Audio_PlayMusic(s32);
-void func_87E08BEC(F63_088E0_Owner *arg0, void *arg1) {
+void func_87E08BEC(MinigameSelectMain *arg0, void *arg1) {
     main_pool_push_state(0x4D47434D);
-    arg0->unk_1C = 0;
-    arg0->data = arg1;
+    arg0->game = 0;
+    arg0->session = arg1;
     func_87E07F98(arg1);
-    func_87E08168(arg0->data);
-    switch (arg0->data->unk_2188.unk_68) {
+    func_87E08168(arg0->session);
+    switch (arg0->session->unk_2188.unk_68) {
     case 0:
-        func_87E080F8((s32)&arg0->data->unk_2188);
-        arg0->data->unk_2188.unk_6C = 0;
+        func_87E080F8((s32)&arg0->session->unk_2188);
+        arg0->session->unk_2188.unk_6C = 0;
         func_87E087B0((void *)arg0);
-        func_87E07F98(arg0->data);
+        func_87E07F98(arg0->session);
         break;
     case 1:
         func_87E08B14(arg0);
         func_87E015C0(1);
-        if (func_87E07E08(arg0->data) != 0) {
-            func_87E088E0((F63_088E0_Owner *)arg0);
+        if (func_87E07E08(arg0->session) != 0) {
+            func_87E088E0((MinigameSelectMain *)arg0);
             Audio_PlayMusic(77);
             break;
         }
@@ -652,7 +651,7 @@ void func_87E08BEC(F63_088E0_Owner *arg0, void *arg1) {
         func_87E08844(arg0, 0);
         // func_87E0D41C forwards this pointer to func_87E0D18C, which reads its 0x1C node list.
         //@src/fragments/63/fragment63_310270.c
-        func_87E0D41C(arg0->widget8C);
+        func_87E0D41C(arg0->panels);
         break;
     }
 }
@@ -684,26 +683,26 @@ void func_87E08CD8(s32 arg0) {
 
 extern void func_87E0CDDC(void *, s32, s32);
 extern void func_87E0CE60(void *, s32, s32);
-void func_87E08D70(F63_088E0_Owner *arg0) {
+void func_87E08D70(MinigameSelectMain *arg0) {
     s32 i;
     s8 *state;
     s32 selected;
     s8 *entry;
 
-    state = (s8 *)&arg0->data->unk_2188;
-    selected = func_87E07F4C(arg0->data);
-    entry = arg0->unk_84 + arg0->unk_1C * 3;
-    state[4] = arg0->unk_1C;
+    state = (s8 *)&arg0->session->unk_2188;
+    selected = func_87E07F4C(arg0->session);
+    entry = arg0->unk_84 + arg0->game * 3;
+    state[4] = arg0->game;
     state[5] = entry[0];
     state[6] = entry[1];
     state[7] = entry[2];
     for (i = 0; i < 4; i++) {
-        if (selected != arg0->data->unk_2188.unk_08[i].unk_00) {
-            func_87E0CDDC(arg0->widget8C, i, state[5]);
+        if (selected != arg0->session->unk_2188.unk_08[i].unk_00) {
+            func_87E0CDDC(arg0->panels, i, state[5]);
         } else if (state[6] == 1) {
-            func_87E0CE60(arg0->widget8C, i, state[5]);
+            func_87E0CE60(arg0->panels, i, state[5]);
         } else if (state[6] != 2) {
-            func_87E0CDDC(arg0->widget8C, i, state[5]);
+            func_87E0CDDC(arg0->panels, i, state[5]);
         }
     }
 }
@@ -716,14 +715,14 @@ void func_87E08D70(F63_088E0_Owner *arg0) {
 // state + 0x7B8 exceeds threshold. Returns 0 otherwise. func_87E0023C scans the same
 // +0x2182 port mask:
 //@src/fragments/63/fragment63_303990.c
-s32 func_87E08E8C(F63_088E0_Owner *state, s32 port, u32 threshold) {
+s32 func_87E08E8C(MinigameSelectMain *state, s32 port, u32 threshold) {
     s32 result = 0;
 
-    if (state->data->unk_2182 & (1 << port)) {
+    if (state->session->unk_2182 & (1 << port)) {
         if ((*(u16 *)(((u8 *)D_800CE060) + port * 40 + 8) & A_BUTTON) != 0) {
             result = 1;
         }
-    } else if (threshold < state->unk_7B8) {
+    } else if (threshold < state->frames) {
         result = 1;
     }
     return result;
@@ -919,15 +918,15 @@ extern void func_87E10F2C(s32);
 
 
 // After the results: a winner goes to the podium, otherwise wait for A and play on.
-void func_87E09514(F63_088E0_Owner *arg0) {
+void func_87E09514(MinigameSelectMain *arg0) {
     s32 temp_v0;
     s32 sp18;
     s32 var_a2;
-    F63_088E0_Owner *p;
+    MinigameSelectMain *p;
 
-    temp_v0 = func_87E07ED8((s32) arg0->data);
-    p = *(F63_088E0_Owner **) &arg0;
-    sp18 = p->selection;
+    temp_v0 = func_87E07ED8((s32) arg0->session);
+    p = *(MinigameSelectMain **) &arg0;
+    sp18 = p->player;
     if (temp_v0 != -1) {
         func_87E085CC((u8 *) p, temp_v0);
         return;
@@ -938,7 +937,7 @@ void func_87E09514(F63_088E0_Owner *arg0) {
         var_a2 = (s32) (((f32) Display_GetRefreshRate() / 2.0f) - 0.5f);
     }
     if (func_87E08E8C((u8 *) arg0, sp18, var_a2) != 0) {
-        func_87E0C4B4(arg0->widget60);
+        func_87E0C4B4(arg0->cards);
         func_87E10F50(-1);
         func_87E10EA8(-1);
         func_87E10F2C(-1);
@@ -963,7 +962,7 @@ extern void func_87E10F2C(s32);
 
 
 // State 3: the results of a round.
-void func_87E09654(F63_088E0_Owner *arg0) {
+void func_87E09654(MinigameSelectMain *arg0) {
     s32 sp44;
     s32 var_a2;
     s32 sp3C;
@@ -974,9 +973,9 @@ void func_87E09654(F63_088E0_Owner *arg0) {
                  //       compares only when the 2 sits in an initializer-declared variable; comparing
                  //       against the literal 2 emits `bne v0,a1`; diff score 10.
 
-    sp3C = arg0->selection;
-    sp44 = func_87E0C664((s32 *)arg0->widget60);
-    temp_v0 = ListSlots_UpdateState(arg0->widget8C);
+    sp3C = arg0->player;
+    sp44 = func_87E0C664((s32 *)arg0->cards);
+    temp_v0 = ListSlots_UpdateState(arg0->panels);
     if (sp44 == 0) {
         switch (arg0->mode) {
         case 4:
@@ -990,7 +989,7 @@ void func_87E09654(F63_088E0_Owner *arg0) {
             } else {
                 var_a2 = (s32) (((f32) Display_GetRefreshRate() * 0.16666667f) - 0.5f);
             }
-            if ((u32) (var_a2 + sp34) < arg0->unk_7B8) {
+            if ((u32) (var_a2 + sp34) < arg0->frames) {
                 if (((f32) Display_GetRefreshRate() * 1.65f) >= 0.0f) {
                     var_a2 = (s32) (((f32) Display_GetRefreshRate() * 1.65f) + 0.5f);
                 } else {
@@ -1007,39 +1006,39 @@ void func_87E09654(F63_088E0_Owner *arg0) {
             } else {
                 var_v1 = (s32) (((f32) Display_GetRefreshRate() * 1) - 0.5f);
             }
-            if ((u32) var_v1 < arg0->unk_7B8) {
+            if ((u32) var_v1 < arg0->frames) {
 block_18:
-                arg0->unk_7B8 = 0;
-                func_87E12C1C((s32)arg0->widget628);
-                func_87E12C84((s32)arg0->widget628);
-                func_87E12C50((s32)arg0->widget628);
-                temp_v0 = arg0->submode;
+                arg0->frames = 0;
+                func_87E12C1C((s32)arg0->icons);
+                func_87E12C84((s32)arg0->icons);
+                func_87E12C50((s32)arg0->icons);
+                temp_v0 = arg0->nextMode;
                 arg0->mode = temp_v0;
                 var_a2 = temp_v0;
                 if (two == temp_v0) {
-                    if (arg0->data->unk_2188.unk_6E < 0xFF) {
-                        arg0->data->unk_2188.unk_6E += 1;
+                    if (arg0->session->unk_2188.unk_6E < 0xFF) {
+                        arg0->session->unk_2188.unk_6E += 1;
                     }
                 } else {
-                    arg0->data->unk_2188.unk_6E = 0;
+                    arg0->session->unk_2188.unk_6E = 0;
                 }
-                temp_v0 = arg0->submode;
+                temp_v0 = arg0->nextMode;
                 var_a2 = temp_v0;
                 if (temp_v0 != 0) {
                     if (temp_v0 != two) {
                         temp_v0 = 3;
                         if (var_a2 == temp_v0) {
                             arg0->mode = temp_v0;
-                            func_87E0D3C0(arg0->widget8C);
+                            func_87E0D3C0(arg0->panels);
                         }
                     } else {
-                        func_87E0D3F4(arg0->widget8C);
+                        func_87E0D3F4(arg0->panels);
                     }
-                } else if (func_87E0D7D8(arg0->widget8C) != 0) {
+                } else if (func_87E0D7D8(arg0->panels) != 0) {
                     func_87E10EA8(0x23);
                     func_87E10F2C(2);
                 } else {
-                    func_87E0D75C(arg0->widget8C);
+                    func_87E0D75C(arg0->panels);
                     arg0->mode = 1;
                 }
                 func_87E0168C(3, 0xC8, 0x14);
@@ -1047,7 +1046,7 @@ block_18:
             break;
         case 0:
             if (temp_v0 == 0) {
-                func_87E0D75C(arg0->widget8C);
+                func_87E0D75C(arg0->panels);
                 arg0->mode = 1;
             }
             break;
@@ -1058,7 +1057,7 @@ block_18:
                 var_a2 = (s32) (((f32) Display_GetRefreshRate() * 0.5f) - 0.5f);
             }
             if (func_87E08E8C(arg0, sp3C, (u32) var_a2) != 0) {
-                func_87E0C4B4(arg0->widget60);
+                func_87E0C4B4(arg0->cards);
                 func_87E10EA8(-1);
                 func_87E10F2C(-1);
                 arg0->mode = 5;
@@ -1072,27 +1071,27 @@ block_18:
             if (temp_v0 == 0) {
                 func_87E09514(arg0);
             } else {
-                arg0->unk_7B8 = 0;
+                arg0->frames = 0;
             }
             break;
         case 3:
             if (temp_v0 == 0) {
                 func_87E09514(arg0);
             } else {
-                arg0->unk_7B8 = 0;
+                arg0->frames = 0;
             }
             break;
         case 5:
             if (temp_v0 == 0) {
                 func_87E08844((s32) arg0, 1);
-                func_87E07F98(arg0->data);
+                func_87E07F98(arg0->session);
             }
             break;
         }
     } else {
-        arg0->unk_7B8 = 0;
+        arg0->frames = 0;
     }
-    func_87E07F98(arg0->data);
+    func_87E07F98(arg0->session);
 }
 /* mkdraft:func_87E09654 end */
 
@@ -1112,7 +1111,6 @@ s32 func_87E09BDC(void *arg0, s32 arg1) {
 }
 
 extern void Audio_PlaySoundWithDuration(u16, u8);
-extern s32 func_87E0E88C(void *);
 extern void func_87E15478(s32);
 
 // State 4: the podium comes in.
@@ -1123,7 +1121,7 @@ void func_87E09C20(s32 arg0) {
 
     func_87E14F98(arg0 + 0x644);
     sp2C = func_87E0C664((s32 *)((u8 *)arg0 + 0x60));
-    var_v1 = func_87E0E88C((u8 *)arg0 + 0x8C);
+    var_v1 = ListSlots_UpdateState((u8 *)arg0 + 0x8C);
     if ((sp2C == 0) && (var_v1 == 0)) {
         if (*(u32 *)((u8 *)arg0 + 0x7B8) == 1) {
             Audio_PlayMusic(0x39);

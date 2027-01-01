@@ -1046,7 +1046,7 @@ void BattleCam_UpdateOrbitFromSideFacing(S1_unk_D_86002F34_00C *arg0, ActivePoke
 }
 /* mkdraft:BattleCam_SetSpeciesCloseUpShot begin */
 
-/* Sets an 80-degree FOV close-up camera using the actor's species-specific framing record (arg1->unk_678) rotated into world space. */
+/* Sets an 80-degree FOV close-up camera using the actor's species-specific framing record (arg1->cameraData) rotated into world space. */
 void BattleCam_SetSpeciesCloseUpShot(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     f32 sp44;
     f32 sp40;
@@ -1057,17 +1057,17 @@ void BattleCam_SetSpeciesCloseUpShot(S1_unk_D_86002F34_00C *arg0, ActivePokemon 
 
     BattleAnim_PrepareSoloActorForCamera(arg0, arg1);
     arg0->unk_24.fovy = 80.0f;
-    sp44 = arg1->displayObject.unk_024.y + arg1->unk_678->unk_04;
-    sp40 = (arg1->displayObject.unk_024.x + (arg1->unk_678->unk_00 * (f32)BattleActor_GetSideSign(arg1) *
+    sp44 = arg1->displayObject.unk_024.y + arg1->cameraData->unk_04;
+    sp40 = (arg1->displayObject.unk_024.x + (arg1->cameraData->unk_00 * (f32)BattleActor_GetSideSign(arg1) *
                                            D_80088E50[(u16) arg1->displayObject.unk_01E.y >> 4])) -
-           (arg1->unk_678->unk_08 * D_80087E50[(u16) arg1->displayObject.unk_01E.y >> 4]);
-    zf = (arg1->displayObject.unk_024.z + (arg1->unk_678->unk_00 * (f32)BattleActor_GetSideSign(arg1) *
+           (arg1->cameraData->unk_08 * D_80087E50[(u16) arg1->displayObject.unk_01E.y >> 4]);
+    zf = (arg1->displayObject.unk_024.z + (arg1->cameraData->unk_00 * (f32)BattleActor_GetSideSign(arg1) *
                                          D_80087E50[(u16) arg1->displayObject.unk_01E.y >> 4])) +
-         (arg1->unk_678->unk_08 * D_80088E50[(u16) arg1->displayObject.unk_01E.y >> 4]);
+         (arg1->cameraData->unk_08 * D_80088E50[(u16) arg1->displayObject.unk_01E.y >> 4]);
     Vec3f_SetComponentsDuplicate(&arg0->unk_60.at.x, sp40, sp44, zf);
-    sp38 = arg1->unk_678->unk_0C;
-    sp36 = arg1->unk_678->unk_10;
-    sp34 = arg1->unk_678->unk_12 * BattleActor_GetSideSign(arg1);
+    sp38 = arg1->cameraData->unk_0C;
+    sp36 = arg1->cameraData->unk_10;
+    sp34 = arg1->cameraData->unk_12 * BattleActor_GetSideSign(arg1);
     Camera_ComputeEyeFromAngles(&arg0->unk_60.at, &arg0->unk_60.eye, sp38, sp36, sp34);
 }
 /* mkdraft:BattleCam_SetSpeciesCloseUpShot end */

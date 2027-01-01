@@ -134,11 +134,11 @@ void BattleAnim_ReleaseOwnerPersistentEffects(ActivePokemon *arg0) {
 
     record = sParticlePool;
     for (i = 0; i < PARTICLE_COUNT; i++) {
-        if ((record->inUse != 0) && (Particle_HasFlags(record, 0x10000) != 0) && (arg0 == record->unk_08)) {
+        if ((record->inUse != 0) && (Particle_HasFlags(record, 0x10000) != 0) && (arg0 == record->owner)) {
             Particle_ClearFlags(record, 0x10080U);
             if (Particle_HasFlags(record, 0x8000) != 0) {
                 Particle_Deactivate(record);
-                obj = record->unk_0C;
+                obj = record->model;
                 if (obj != NULL) {
                     obj->unk_000.unk_01 &= ~1;
                 }
@@ -155,33 +155,33 @@ void BattleAnim_ReleaseOwnerPersistentEffects(ActivePokemon *arg0) {
 void BattleAnim_PruneOwnerPersistentEffects(ActivePokemon *arg0) {
     s32 index;
     Particle *entry;
-    unk_Particle_10 *child;
-    unk_Particle_10 *object;
+    BattleEffectEmitter *child;
+    BattleEffectEmitter *object;
     u8 result;
 
     entry = sParticlePool;
     for (index = 0; index < PARTICLE_COUNT; index++, entry++) {
-        if ((entry->inUse != 0) && (Particle_HasFlags(entry, 0x10000) != 0) && (entry->unk_08 == arg0)) {
+        if ((entry->inUse != 0) && (Particle_HasFlags(entry, 0x10000) != 0) && (entry->owner == arg0)) {
             result = 0;
             // IDO folds the second read of unk_10 into a copy of the first, which keeps
             // the pointer live in a second callee-saved register across the
             // BattleActor_GetSideIndex calls.
-            object = entry->unk_10;
-            child = entry->unk_10;
+            object = entry->descriptor;
+            child = entry->descriptor;
             if (((sActiveSnapshotPtr->sides[BattleActor_GetSideIndex(arg0)].status & 7) != 0) &&
-                (child != NULL) && (child->unk_14 != NULL)) {
-                if (child->unk_14->unk_00 == 18) {
+                (child != NULL) && (child->look != NULL)) {
+                if (child->look->modelId == 18) {
                     result = 1;
                 }
             }
             if (((sActiveSnapshotPtr->sides[BattleActor_GetSideIndex(arg0)].status == 0x20) &&
-                 (object != NULL) && (object->unk_14 != NULL)) &&
-                (object->unk_14->unk_00 == 317)) {
+                 (object != NULL) && (object->look != NULL)) &&
+                (object->look->modelId == 317)) {
                 result = 1;
             }
             if (((sActiveSnapshotPtr->sides[BattleActor_GetSideIndex(arg0)].flags & BATTLE_SNAPSHOT_SIDE_FLAG_UNDERGROUND) != 0) &&
-                (object != NULL) && (object->unk_14 != NULL)) {
-                if (object->unk_14->unk_00 == 211) {
+                (object != NULL) && (object->look != NULL)) {
+                if (object->look->modelId == 211) {
                     result = 1;
                 }
             }
@@ -189,8 +189,8 @@ void BattleAnim_PruneOwnerPersistentEffects(ActivePokemon *arg0) {
                 Particle_ClearFlags(entry, 0x10080);
                 if (Particle_HasFlags(entry, 0x8000) != 0) {
                     Particle_Deactivate(entry);
-                    if (entry->unk_0C != NULL) {
-                        entry->unk_0C->unk_000.unk_01 &= ~1;
+                    if (entry->model != NULL) {
+                        entry->model->unk_000.unk_01 &= ~1;
                     }
                 }
             }
@@ -203,23 +203,23 @@ void BattleAnim_PruneOwnerPersistentEffects(ActivePokemon *arg0) {
 
 /* Releases all persistent particles owned by arg0 except the Dig underground dirt-mound model (asset 0xD3). */
 void BattleAnim_ReleaseOwnerEffectsExceptDig(ActivePokemon *arg0) {
-    unk_Particle_10_014 *temp_v1;
+    BattleEffectLook *temp_v1;
     s32 var_s1;
     Particle *var_s0;
-    unk_Particle_10 *temp_v0;
+    BattleEffectEmitter *temp_v0;
     S1_unk_D_86002F58_004_000 *temp_v0_2;
 
     var_s0 = sParticlePool;
     for (var_s1 = 0; var_s1 != PARTICLE_COUNT; var_s0++) {
-        if ((var_s0->inUse != 0) && (Particle_HasFlags(var_s0, 0x10000) != 0) && (arg0 == var_s0->unk_08) &&
-            ((temp_v0 = var_s0->unk_10, (temp_v0 == NULL)) || (temp_v1 = temp_v0->unk_14, (temp_v1 == NULL)) ||
-             (temp_v1->unk_00 != 0xD3))) {
+        if ((var_s0->inUse != 0) && (Particle_HasFlags(var_s0, 0x10000) != 0) && (arg0 == var_s0->owner) &&
+            ((temp_v0 = var_s0->descriptor, (temp_v0 == NULL)) || (temp_v1 = temp_v0->look, (temp_v1 == NULL)) ||
+             (temp_v1->modelId != 0xD3))) {
             Particle_ClearFlags(var_s0, 0x10080);
             if (Particle_HasFlags(var_s0, 0x8000) != 0) {
                 Particle_Deactivate(var_s0);
                 if (0) {
                 } // karodo: empty block after the call; without it IDO colors the 0xC pointer v1 instead of v0
-                temp_v0_2 = var_s0->unk_0C;
+                temp_v0_2 = var_s0->model;
                 if (temp_v0_2 != NULL) {
                     temp_v0_2->unk_000.unk_01 &= ~1;
                 }
@@ -232,23 +232,23 @@ void BattleAnim_ReleaseOwnerEffectsExceptDig(ActivePokemon *arg0) {
 
 /* Hides a specific persistent status or underground visual owned by arg0: kind 0 = Dig mound (0xD3), 1 = Freeze ice block (0x13D), 2 = Sleep Zzz (0x12). */
 void BattleAnim_HideOwnerStatusEffect(ActivePokemon *arg0, s32 arg1) {
-    unk_Particle_10_014 *temp_v1;
+    BattleEffectLook *temp_v1;
     s32 var_s1;
-    unk_Particle_10 *temp_v0;
+    BattleEffectEmitter *temp_v0;
     S1_unk_D_86002F58_004_000 *temp_v0_2;
     Particle *var_s0;
 
     var_s0 = sParticlePool;
     var_s1 = 0;
     do {
-        if ((var_s0->inUse != 0) && (arg0 == var_s0->unk_08)) {
+        if ((var_s0->inUse != 0) && (arg0 == var_s0->owner)) {
             switch (arg1) {
             case 0:
-                temp_v0 = var_s0->unk_10;
+                temp_v0 = var_s0->descriptor;
                 if (temp_v0 != NULL) {
-                    temp_v1 = temp_v0->unk_14;
-                    if ((temp_v1 != NULL) && (temp_v1->unk_00 == 0xD3)) {
-                        temp_v0_2 = var_s0->unk_0C;
+                    temp_v1 = temp_v0->look;
+                    if ((temp_v1 != NULL) && (temp_v1->modelId == 0xD3)) {
+                        temp_v0_2 = var_s0->model;
                         if (temp_v0_2 != NULL) {
                             temp_v0_2->unk_000.unk_01 &= ~1;
                         }
@@ -256,11 +256,11 @@ void BattleAnim_HideOwnerStatusEffect(ActivePokemon *arg0, s32 arg1) {
                 }
                 break;
             case 1:
-                temp_v0 = var_s0->unk_10;
+                temp_v0 = var_s0->descriptor;
                 if (temp_v0 != NULL) {
-                    temp_v1 = temp_v0->unk_14;
-                    if ((temp_v1 != NULL) && (temp_v1->unk_00 == 0x13D)) {
-                        temp_v0_2 = var_s0->unk_0C;
+                    temp_v1 = temp_v0->look;
+                    if ((temp_v1 != NULL) && (temp_v1->modelId == 0x13D)) {
+                        temp_v0_2 = var_s0->model;
                         if (temp_v0_2 != NULL) {
                             temp_v0_2->unk_000.unk_01 &= ~1;
                         }
@@ -268,10 +268,10 @@ void BattleAnim_HideOwnerStatusEffect(ActivePokemon *arg0, s32 arg1) {
                 }
                 break;
             case 2:
-                temp_v0 = var_s0->unk_10;
+                temp_v0 = var_s0->descriptor;
                 if (temp_v0 != NULL) {
-                    temp_v1 = temp_v0->unk_14;
-                    if ((temp_v1 != NULL) && (temp_v1->unk_00 == 0x12)) {
+                    temp_v1 = temp_v0->look;
+                    if ((temp_v1 != NULL) && (temp_v1->modelId == 0x12)) {
                         Particle_SetFlags(var_s0, 0x100000);
                     }
                 }
@@ -285,9 +285,9 @@ void BattleAnim_HideOwnerStatusEffect(ActivePokemon *arg0, s32 arg1) {
 /* Shows a specific persistent status or underground visual owned by arg0: kind 0 = Dig mound (211), 1 = Freeze ice block (317), 2 = Sleep Zzz (18). */
 void BattleAnim_ShowOwnerStatusEffect(ActivePokemon *arg0, s32 arg1) {
     Particle *record;
-    unk_Particle_10 *temp;
+    BattleEffectEmitter *temp;
     S1_unk_D_86002F58_004_000 *obj;
-    unk_Particle_10_014 *id;
+    BattleEffectLook *id;
     s32 found;
     s32 i;
 
@@ -295,14 +295,14 @@ void BattleAnim_ShowOwnerStatusEffect(ActivePokemon *arg0, s32 arg1) {
     found = 0;
     i = 0;
     do {
-        if ((record->inUse != 0) && (record->unk_08 == arg0)) {
+        if ((record->inUse != 0) && (record->owner == arg0)) {
             switch (arg1) {
             case 0:
-                temp = record->unk_10;
+                temp = record->descriptor;
                 if (temp != NULL) {
-                    id = temp->unk_14;
-                    if ((id != NULL) && (id->unk_00 == 211)) {
-                        obj = record->unk_0C;
+                    id = temp->look;
+                    if ((id != NULL) && (id->modelId == 211)) {
+                        obj = record->model;
                         if (obj != NULL) {
                             obj->unk_000.unk_01 |= 1;
                             found = 1;
@@ -311,11 +311,11 @@ void BattleAnim_ShowOwnerStatusEffect(ActivePokemon *arg0, s32 arg1) {
                 }
                 break;
             case 1:
-                temp = record->unk_10;
+                temp = record->descriptor;
                 if (temp != NULL) {
-                    id = temp->unk_14;
-                    if ((id != NULL) && (id->unk_00 == 317)) {
-                        obj = record->unk_0C;
+                    id = temp->look;
+                    if ((id != NULL) && (id->modelId == 317)) {
+                        obj = record->model;
                         if (obj != NULL) {
                             obj->unk_000.unk_01 |= 1;
                             found = 1;
@@ -324,10 +324,10 @@ void BattleAnim_ShowOwnerStatusEffect(ActivePokemon *arg0, s32 arg1) {
                 }
                 break;
             case 2:
-                temp = record->unk_10;
+                temp = record->descriptor;
                 if (temp != NULL) {
-                    id = temp->unk_14;
-                    if ((id != NULL) && (id->unk_00 == 18)) {
+                    id = temp->look;
+                    if ((id != NULL) && (id->modelId == 18)) {
                         Particle_ClearFlags(record, 0x100000);
                         found = 1;
                     }

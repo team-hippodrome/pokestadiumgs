@@ -455,7 +455,7 @@ void func_864013A8(u8 *arg0, unk_func_864013A8 *arg1, u8 *arg2) {
     if ((((f32)Display_GetRefreshRate() / 60.0f) * rate) >= 0.0f) {
         value = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * rate) + 0.5f);
     } else {
-        value = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * rate) - 0.5f); } *(s32 *)(arg0 + 0x1C) = (s32)((f32)value * (1.0f - arg1->unk_18 / ((unk_D_86416C00 *)D_86416C00)->unk_00)); // FAKE: this store shares a line with the else assignment and its closing brace; IDO's local scheduler breaks the load-order tie by source line, and splitting them schedules the arg1 spill reload ahead of the D_86416C00 pointer load. diff score 60 without it.
+        value = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * rate) - 0.5f); } *(s32 *)(arg0 + 0x1C) = (s32)((f32)value * (1.0f - arg1->unk_18 / ((DonphanGame *)D_86416C00)->unk_00)); // FAKE: this store shares a line with the else assignment and its closing brace; IDO's local scheduler breaks the load-order tie by source line, and splitting them schedules the arg1 spill reload ahead of the D_86416C00 pointer load. diff score 60 without it.
     *(s32 *)(arg0 + 0xC) |= 0x10000000;
     if (arg2 != NULL) {
         if ((*(s32 *)(arg0 + 0xC) << 13) < 0) {

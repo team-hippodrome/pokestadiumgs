@@ -33,9 +33,9 @@ typedef struct CupSelectCupLabelSlideHeader {
 /* Per-label animation tracks at 0x82305EB8 for the four cup ribbons. */
 typedef struct CupSelectCupLabelSlideTracks {
     /* 0x00 */ s16 frameCounter;
-    /* 0x02 */ s16 xOffsets[4];
-    /* 0x0A */ s16 slideTimers[4];
-    /* 0x12 */ s16 alphas[4];
+    /* 0x02 */ s16 xOffsets[4]; // horizontal offset added to each row's nodes
+    /* 0x0A */ s16 slideTimers[4]; // -1 until the row starts
+    /* 0x12 */ s16 alphas[4]; // 0..255, the row text's alpha
     /* 0x1A */ s16 fadeTimers[4];
 } CupSelectCupLabelSlideTracks; // size = 0x22
 
@@ -90,12 +90,12 @@ typedef struct CupSelectTrophyGlint {
 
 /* Per-trophy UI callback context for cleared cups ('b_cp', 'ni_0'..'ch_3'). */
 typedef struct CupSelectTrophyContext {
-    /* 0x00 */ s16 cupSlot;
-    /* 0x02 */ s16 trophyBit;
-    /* 0x04 */ u16 *clearMask;
-    /* 0x08 */ s16 baseX;
+    /* 0x00 */ s16 cupSlot; // row of sCupEntries
+    /* 0x02 */ s16 trophyBit; // level bit tested in *clearMask
+    /* 0x04 */ u16 *clearMask; // gCupSelect.clearedCupMasks[cupSlot]
+    /* 0x08 */ s16 baseX; // the node's position when attached
     /* 0x0A */ s16 baseY;
-    /* 0x0C */ s16 *glintVisible;
+    /* 0x0C */ s16 *glintVisible; // CupSelect_SpawnTrophyGlint's sTrophyGlints entry, or NULL
 } CupSelectTrophyContext; // size = 0x10
 
 /* Color-channel slice of the UI node 'wi_c' read by CupSelect_DescWindowFrameNodeCallback. */
@@ -115,16 +115,16 @@ typedef struct CupSelectBannerHeader {
 
 /* One 3D ball-class medallion banner (Poke/Great/Ultra/Master Ball) in sDivisionBanners[4]. */
 typedef struct CupSelectBanner {
-    /* 0x000 */ u8 plateObj[0x168];
-    /* 0x168 */ u8 labelObj[0x168];
-    /* 0x2D0 */ void *labelTexture;
+    /* 0x000 */ u8 plateObj[0x168]; // geo layout sBannerPlateGeoLayout, callback CupSelect_BannerPlateNodeCallback
+    /* 0x168 */ u8 labelObj[0x168]; // geo layout sBannerLabelGeoLayout, callback CupSelect_BannerLabelNodeCallback
+    /* 0x2D0 */ void *labelTexture; // ResourceManager_GetTexture(sBannerLabelTextureIds[i]): the level number drawn by CupSelect_DrawBannerLabelCallback
     /* 0x2D4 */ s16 state;   // 0 = hidden, 1 = slide-in, 2 = idle, 3 = cancel out, 4 = confirm split
     /* 0x2D6 */ s16 timer;
     /* 0x2D8 */ s16 unk_2D8; // Cleared in CupSelect_InitBanners; never read
-    /* 0x2DA */ s16 rotZ;
+    /* 0x2DA */ s16 rotZ; // copied to the models' z rotation
     /* 0x2DC */ s16 index;   // 0..3 (banner 0 skips landing SFX 0xB0, triggers split-exit SFX 0xB2)
-    /* 0x2DE */ Vec2s offset;
-    /* 0x2E2 */ Vec2s basePos;
+    /* 0x2DE */ Vec2s offset; // current slide offset
+    /* 0x2E2 */ Vec2s basePos; // sBannerBasePositions[i]
     /* 0x2E6 */ Vec2s slideFrom;
     /* 0x2EA */ Vec2s slideTo;
     /* 0x2EE */ s16 pad_2EE;

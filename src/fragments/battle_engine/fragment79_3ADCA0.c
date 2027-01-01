@@ -306,7 +306,6 @@ void BattleUi_LoadPanelBgTexture(void) {
     Texture_LoadBlock(value);
 }
 
-extern void func_80044270(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 /* Draws a horizontally stretched interior background fill for a HUD panel when width and height are at least 7. */
 void BattleUi_DrawPanelBackground(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 temp_v0;
@@ -316,11 +315,10 @@ void BattleUi_DrawPanelBackground(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     temp_a3 = arg3;
     if ((temp_a2 >= 7) && (temp_a3 >= 7)) {
         temp_v0 = temp_a2 - 6;
-        func_80044270((s16)(arg0 + 2), (s16)(arg1 + 2), (s16)temp_v0, (s16)(temp_a3 - 6), 0, 0, (0x10000 / temp_v0) & 0xFFFF, 0, 0);
+        GfxRect_DrawTextured((s16)(arg0 + 2), (s16)(arg1 + 2), (s16)temp_v0, (s16)(temp_a3 - 6), 0, 0, (0x10000 / temp_v0) & 0xFFFF, 0, 0);
     }
 }
 
-extern void func_80044270(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 /* Draws an interior rectangle fill used under the RDP noise combiner sBattleHudFaintedNoiseDL for fainted HP/portrait static overlays. */
 void BattleUi_DrawStaticNoiseFill(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 temp_v0;
@@ -330,7 +328,7 @@ void BattleUi_DrawStaticNoiseFill(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     temp_a3 = arg3;
     if ((temp_a2 >= 7) && (temp_a3 >= 7)) {
         temp_v0 = temp_a2 - 6;
-        func_80044270((s16)(arg0 + 2), (s16)(arg1 + 2), (s16)temp_v0, (s16)(temp_a3 - 6), 0, 0, (0x10000 / temp_v0) & 0xFFFF, 0, 0);
+        GfxRect_DrawTextured((s16)(arg0 + 2), (s16)(arg1 + 2), (s16)temp_v0, (s16)(temp_a3 - 6), 0, 0, (0x10000 / temp_v0) & 0xFFFF, 0, 0);
     }
 }
 
@@ -340,10 +338,9 @@ void BattleUi_LoadCommandButtonTexture(void) {
     Texture_LoadBlock(value);
 }
 
-extern void func_80044270(s32,s32,s32,s32,s32,s32,s32,s32,s32);
 /* Draws a 64x14 command pill button backdrop at (x, y) using the loaded texture. */
 void BattleUi_DrawCommandButton(s16 arg0, s16 arg1) {
-    func_80044270(arg0, arg1, 0x40, 0xE, 0, 0, 0x400, 0x400, 0);
+    GfxRect_DrawTextured(arg0, arg1, 0x40, 0xE, 0, 0, 0x400, 0x400, 0);
 }
 
 /* Loads the 94x17 move pill button texture (archive 0x21, entry 1) into TMEM. */
@@ -354,7 +351,7 @@ void BattleUi_LoadMoveButtonTexture(void) {
 
 /* Draws a 94x17 move pill button backdrop at (x, y) using the loaded texture. */
 void BattleUi_DrawMoveButton(s16 arg0, s16 arg1) {
-    func_80044270(arg0, arg1, 0x5E, 0x11, 0, 0, 0x400, 0x400, 0);
+    GfxRect_DrawTextured(arg0, arg1, 0x5E, 0x11, 0, 0, 0x400, 0x400, 0);
 }
 
 /* Loads the 8x9 HUD numeric glyph sprite sheet (archive 0x20, entry 7) into TMEM. */
@@ -367,7 +364,7 @@ void BattleUi_LoadDigitSheetTexture(void) {
 void BattleUi_DrawDigitGlyph(s16 arg0, s16 arg1, u8 arg2) {
     s32 temp_t7;
     temp_t7 = (arg2 & 0xFF) << 8;
-    func_80044270((s32)arg0, (s32)arg1, 8, 9, temp_t7, 0, 0x400, 0x400, 0);
+    GfxRect_DrawTextured(arg0, arg1, 8, 9, temp_t7, 0, 0x400, 0x400, 0);
 }
 
 /* Draws a left-aligned unsigned decimal integer with optional minimum digit zero-padding at 6px stride. */
@@ -463,12 +460,12 @@ void BattleUi_LoadHpBarTexture(void) {
 
 /* Draws the colored fill, gray unfilled track (#646464), and 1px right end cap of a 6px-tall HP bar. */
 void BattleUi_DrawHpBarMeter(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
-    func_80044270((s32)arg0, (s32)arg1, (s32)(s16)(arg3 + 1), 6, 0, 0, 0x400, 0x400, 0);
+    GfxRect_DrawTextured(arg0, arg1, (s16)(arg3 + 1), 6, 0, 0, 0x400, 0x400, 0);
     BattleUi_SetPrimColor(sHpBarEmptyTrackRgb[0], sHpBarEmptyTrackRgb[1], sHpBarEmptyTrackRgb[2], 0xFF);
     if (arg2 != arg3) {
-        func_80044270((s32)(s16)(arg0 + arg3 + 1), (s32)arg1, (s32)(s16)(arg2 - arg3), 6, 0x20, 0, 0, 0x400, 0);
+        GfxRect_DrawTextured((s16)(arg0 + arg3 + 1), arg1, (s16)(arg2 - arg3), 6, 0x20, 0, 0, 0x400, 0);
     }
-    func_80044270((s32)(s16)(arg0 + arg2 + 1), (s32)arg1, 1, 6, 0, 0, 0, 0x400, 0);
+    GfxRect_DrawTextured((s16)(arg0 + arg2 + 1), arg1, 1, 6, 0, 0, 0, 0x400, 0);
     BattleUi_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
 }
 
@@ -498,7 +495,7 @@ void BattleUi_LoadHpLabelTexture(void) {
 
 /* Draws the 16x7 HP label sprite at (x, y). */
 void BattleUi_DrawHpLabel(s16 arg0, s16 arg1) {
-    func_80044270(arg0, arg1, 0x10, 7, 0, 0, 0x400, 0x400, 0);
+    GfxRect_DrawTextured(arg0, arg1, 0x10, 7, 0, 0, 0x400, 0x400, 0);
 }
 
 /* Loads the 24x14 hand cursor texture (archive 0x7A, entry 0) into TMEM. */
@@ -509,7 +506,7 @@ void BattleUi_LoadHandCursorTexture(void) {
 
 /* Draws the 24x14 hand cursor sprite at (x, y) for the QUIT? confirmation dialog. */
 void BattleUi_DrawHandCursor(s16 arg0, s16 arg1) {
-    func_80044270(arg0, arg1, 0x18, 0xE, 0, 0, 0x400, 0x400, 0);
+    GfxRect_DrawTextured(arg0, arg1, 0x18, 0xE, 0, 0, 0x400, 0x400, 0);
 }
 
 /* Draws the healthy/active Poke Ball status icon (archive 0x22, entry 0) at (x, y). */
@@ -615,18 +612,18 @@ void BattleUi_DrawWipeMaskBorder(void *arg0) {
 }
 
 /* Draws the mode-0 iris/aperture wipe texture (archive 0x157, entry 0) and surrounding black mask border. */
-void BattleUi_DrawIrisWipe(unk_3ADCA0 *arg0) {
+void BattleUi_DrawIrisWipe(BattlePanel *arg0) {
     gSPDisplayList(D_800D0510++, sBattleHudXluModulateDL);
     BattleUi_SetPrimColor(
-        arg0->unk_22,
-        arg0->unk_23,
-        arg0->unk_24,
-        arg0->unk_25);
+        arg0->r,
+        arg0->g,
+        arg0->b,
+        arg0->a);
     BattleUi_DrawScaledTexture(
-        arg0->unk_0A,
-        arg0->unk_0C,
-        arg0->unk_0E,
-        arg0->unk_10,
+        arg0->x,
+        arg0->y,
+        arg0->width,
+        arg0->height,
         ResourceManager_GetTexture(0x157, 0));
     BattleUi_DrawWipeMaskBorder(arg0);
 }
@@ -634,7 +631,7 @@ void BattleUi_DrawIrisWipe(unk_3ADCA0 *arg0) {
 // Draws texture (0x157, 1) as two 64-pixel-wide rectangles at the left and right
 // edges of the box at arg0 + 0xA (x, y, width, height); the right one starts at
 // s = 0x800.
-void BattleUi_DrawHorizontalCurtainWipe(unk_3ADCA0 *arg0) {
+void BattleUi_DrawHorizontalCurtainWipe(BattlePanel *arg0) {
     u8 *asset;
     s32 width;
     s32 height;
@@ -649,13 +646,13 @@ void BattleUi_DrawHorizontalCurtainWipe(unk_3ADCA0 *arg0) {
     format = Texture_GetFormat(asset);
     size = Texture_GetSize(asset);
     gSPDisplayList(D_800D0510++, sBattleHudXluModulateDL);
-    BattleUi_SetPrimColor(arg0->unk_22, arg0->unk_23,
-                                        arg0->unk_24, arg0->unk_25);
+    BattleUi_SetPrimColor(arg0->r, arg0->g,
+                                        arg0->b, arg0->a);
     Gfx_LoadTextureBlock(texture, format, size, width, height, 1, 0, 1, 1, 6, 6, 0, 0);
-    GfxRect_DrawTextured(arg0->unk_0A, arg0->unk_0C, 64,
-                         (s16)arg0->unk_10, 0, 0, 0x400, 0, 0);
-    GfxRect_DrawTextured((s16)(arg0->unk_0A + (s16)arg0->unk_0E - 64),
-                         arg0->unk_0C, 64, (s16)arg0->unk_10, 0x800, 0, 0x400, 0, 0);
+    GfxRect_DrawTextured(arg0->x, arg0->y, 64,
+                         (s16)arg0->height, 0, 0, 0x400, 0, 0);
+    GfxRect_DrawTextured((s16)(arg0->x + (s16)arg0->width - 64),
+                         arg0->y, 64, (s16)arg0->height, 0x800, 0, 0x400, 0, 0);
     BattleUi_DrawWipeMaskBorder(arg0);
 }
 
@@ -669,7 +666,7 @@ void BattleUi_DrawHorizontalCurtainWipe(unk_3ADCA0 *arg0) {
 // coordinates are 10.2 fixed point, hence the << 2 on each one.
 
 /* Draws the mode-2 vertical curtain wipe using flipped 64px-tall strips of texture (0x157, 1) plus outer black fill. */
-void BattleUi_DrawVerticalCurtainWipe(unk_3ADCA0 *arg0) {
+void BattleUi_DrawVerticalCurtainWipe(BattlePanel *arg0) {
     u8 *asset;
     s32 width;
     s32 height;
@@ -684,8 +681,8 @@ void BattleUi_DrawVerticalCurtainWipe(unk_3ADCA0 *arg0) {
     format = Texture_GetFormat(asset);
     size = Texture_GetSize(asset);
     gSPDisplayList(D_800D0510++, sBattleHudXluModulateDL);
-    BattleUi_SetPrimColor(arg0->unk_22, arg0->unk_23,
-                                        arg0->unk_24, arg0->unk_25);
+    BattleUi_SetPrimColor(arg0->r, arg0->g,
+                                        arg0->b, arg0->a);
     Gfx_LoadTextureBlock(texture, format, size, width, height, 1, 0, 1, 1, 6, 6, 0, 0);
     gSPTextureRectangleFlip(D_800D0510++, 0, ((unk_func_84140474 *)arg0)->y << 2,
                             (((unk_func_84140474 *)arg0)->width - 1) << 2,
@@ -700,11 +697,11 @@ void BattleUi_DrawVerticalCurtainWipe(unk_3ADCA0 *arg0) {
 /* mkdraft:BattleUi_DrawVerticalCurtainWipe end */
 
 /* Dispatches widget 23 screen transition wipe rendering to iris (0), horizontal curtain (1), or vertical curtain (2). */
-void BattleUi_DrawScreenWipeWidget(unk_3ADCA0 *arg0) {
+void BattleUi_DrawScreenWipeWidget(BattlePanel *arg0) {
     s32 temp_v0;
 
-    if (!(arg0->unk_08 & 1) && (arg0->unk_00 == 0x17)) {
-        temp_v0 = arg0->unk_04;
+    if (!(arg0->flags & 1) && (arg0->kind == 0x17)) {
+        temp_v0 = arg0->value;
         switch (temp_v0) {                          /* irregular */
         case 0:
             BattleUi_DrawIrisWipe(arg0);
@@ -720,7 +717,7 @@ void BattleUi_DrawScreenWipeWidget(unk_3ADCA0 *arg0) {
 }
 
 /* Draws the END BATTLE banner (0x131, 0) scanline wipe-in and expanding white/cream shockwave pulses, then transitions to mode 2. */
-void BattleUi_DrawEndBannerReveal(unk_3ADCA0 *arg0) {
+void BattleUi_DrawEndBannerReveal(BattlePanel *arg0) {
     extern Gfx sEndBannerSilhouetteDL[];
     s32 stage;
     u8 *asset;
@@ -744,17 +741,17 @@ void BattleUi_DrawEndBannerReveal(unk_3ADCA0 *arg0) {
         if (arg0->unk_09 < 21) {
             BattleUi_SetPrimColor(255,245,195,255);
             rows = step * 2;
-            BattleUi_DrawScaledTextureStrips(arg0->unk_0A,arg0->unk_0C,width,rows,width,rows,texture,format,size,1);
+            BattleUi_DrawScaledTextureStrips(arg0->x,arg0->y,width,rows,width,rows,texture,format,size,1);
             texture += width * rows;
             gSPDisplayList(D_800D0510++,sEndBannerSilhouetteDL);
             BattleUi_SetPrimColor(255,0,0,200);
-            BattleUi_DrawScaledTextureStrips(arg0->unk_0A,(s16)(arg0->unk_0C+rows-1),width,1,width,3,texture,format,size,1);
+            BattleUi_DrawScaledTextureStrips(arg0->x,(s16)(arg0->y+rows-1),width,1,width,3,texture,format,size,1);
             BattleUi_SetPrimColor(255,128,128,255);
-            BattleUi_DrawScaledTextureStrips(arg0->unk_0A,(s16)(arg0->unk_0C+rows),width,1,width,1,texture,format,size,1);
+            BattleUi_DrawScaledTextureStrips(arg0->x,(s16)(arg0->y+rows),width,1,width,1,texture,format,size,1);
         }
     } else {
         BattleUi_SetPrimColor(255,235,195,255);
-        BattleUi_DrawScaledTexture(arg0->unk_0A,arg0->unk_0C,width,height,asset);
+        BattleUi_DrawScaledTexture(arg0->x,arg0->y,width,height,asset);
         if (arg0->unk_09 < 8 && arg0->unk_09 >= 3) {
             u8 pulse;
             u8 spread;
@@ -764,7 +761,7 @@ void BattleUi_DrawEndBannerReveal(unk_3ADCA0 *arg0) {
             BattleUi_SetPrimColor(255,255,255,(u8)(arg0->unk_09 * 51 - 102));
             spread = (pulse * 2) * pulse;
             dy = pulse * 2;
-            BattleUi_DrawScaledTexture((s16)(arg0->unk_0A-spread),(s16)(arg0->unk_0C+dy),(u16)(width+spread*2),(u16)(height-dy*2),asset);
+            BattleUi_DrawScaledTexture((s16)(arg0->x-spread),(s16)(arg0->y+dy),(u16)(width+spread*2),(u16)(height-dy*2),asset);
             gSPDisplayList(D_800D0510++,sBattleHudXluModulateDL);
         }
         if (arg0->unk_09 < 6 && arg0->unk_09 > 0) {
@@ -777,17 +774,17 @@ void BattleUi_DrawEndBannerReveal(unk_3ADCA0 *arg0) {
             format = spread;
             size = format;
             half = spread / 2;
-            BattleUi_DrawScaledTexture((s16)(arg0->unk_0A-format),(s16)(arg0->unk_0C-half),(u16)(width+size*2),(u16)(height+half*2),asset);
+            BattleUi_DrawScaledTexture((s16)(arg0->x-format),(s16)(arg0->y-half),(u16)(width+size*2),(u16)(height+half*2),asset);
         }
         if (arg0->unk_09 == 1) {
             arg0->unk_09 = 61;
-            arg0->unk_04 = 2;
+            arg0->value = 2;
         }
     }
 }
 
 /* Draws the steady END BATTLE banner (0x131, 0) with a pulsing golden highlight overlay (0x131, 1). */
-void BattleUi_DrawEndBannerLoop(unk_3ADCA0 *arg0) {
+void BattleUi_DrawEndBannerLoop(BattlePanel *arg0) {
     u8 sp27;
     s32 temp_v0;
 
@@ -804,19 +801,19 @@ void BattleUi_DrawEndBannerLoop(unk_3ADCA0 *arg0) {
     }
     gSPDisplayList(D_800D0510++, sBattleHudXluModulateDL);
     BattleUi_SetPrimColor(0xFF, 0xEB, 0xC3, 0xFF);
-    BattleUi_DrawArchiveTexture(arg0->unk_0A, arg0->unk_0C, 0x131, 0);
+    BattleUi_DrawArchiveTexture(arg0->x, arg0->y, 0x131, 0);
     gSPDisplayList(D_800D0510++, sEndBannerGlowLerpDL);
     BattleUi_SetPrimColor(0xFF, 0xFF, 0xFF, sp27);
     BattleUi_SetEnvColor(0xFF, 0xC8, 0, 0xFF);
-    BattleUi_DrawArchiveTexture(arg0->unk_0A, arg0->unk_0C, 0x131, 1);
+    BattleUi_DrawArchiveTexture(arg0->x, arg0->y, 0x131, 1);
 }
 
 /* Dispatches widget 24 END BATTLE banner rendering between reveal animation (mode 1) and steady pulse (mode 2). */
-void BattleUi_DrawEndBannerWidget(unk_3ADCA0 *arg0) {
+void BattleUi_DrawEndBannerWidget(BattlePanel *arg0) {
     s32 temp_v0;
 
-    if (!(arg0->unk_08 & 1) && (arg0->unk_00 == 0x18)) {
-        temp_v0 = arg0->unk_04;
+    if (!(arg0->flags & 1) && (arg0->kind == 0x18)) {
+        temp_v0 = arg0->value;
         switch (temp_v0) {                          /* irregular */
         case 1:
             BattleUi_DrawEndBannerReveal(arg0);
@@ -829,16 +826,16 @@ void BattleUi_DrawEndBannerWidget(unk_3ADCA0 *arg0) {
 }
 
 /* Draws the 32x32 3D Pokemon portrait thumbnail inside widget 2 when visible and not static-masked (flag 0x10). */
-void BattleUi_DrawPortraitWidget(unk_3ADCA0 *arg0) {
+void BattleUi_DrawPortraitWidget(BattlePanel *arg0) {
     u8 temp_v0;
     u8 temp_a2;
 
-    temp_v0 = arg0->unk_08;
+    temp_v0 = arg0->flags;
     temp_a2 = arg0->unk_01;
-    if (!(temp_v0 & 1) && !(temp_v0 & 0x10) && (arg0->unk_00 == 2)) {
+    if (!(temp_v0 & 1) && !(temp_v0 & 0x10) && (arg0->kind == 2)) {
         BattleUi_DrawMonPortraitThumb(
-            (s16)(arg0->unk_0A + 2),
-            (s16)(arg0->unk_0C + 2),
+            (s16)(arg0->x + 2),
+            (s16)(arg0->y + 2),
             temp_a2);
     }
 }
@@ -846,7 +843,7 @@ void BattleUi_DrawPortraitWidget(unk_3ADCA0 *arg0) {
 /* mkdraft:BattleUi_DrawPokeBallRowWidget begin */
 
 /* Draws widget 3's party Poke Ball indicator row (right-aligned for side 1), tinting statused Pokemon gray (#8C8C8C) and fainted ones with the fainted icon. */
-void BattleUi_DrawPokeBallRowWidget(unk_3ADCA0 *arg0) {
+void BattleUi_DrawPokeBallRowWidget(BattlePanel *arg0) {
     u8 idx;
     u8 count;
     s32 i;
@@ -857,7 +854,7 @@ void BattleUi_DrawPokeBallRowWidget(unk_3ADCA0 *arg0) {
     u16 x;
 
     idx = arg0->unk_01;
-    if (((arg0->unk_08 & 1) == 0) && (arg0->unk_00 == 3)) {
+    if (((arg0->flags & 1) == 0) && (arg0->kind == 3)) {
         if (idx != 0) {
             slot = &sBattleTeams[idx];
             party = *slot;
@@ -869,7 +866,7 @@ void BattleUi_DrawPokeBallRowWidget(unk_3ADCA0 *arg0) {
             count = party[8];
             dx = 0;
         }
-        x = (u16)(arg0->unk_0A + dx);
+        x = (u16)(arg0->x + dx);
         i = 0;
         offset = 0;
         if ((count = party[8]) > 0) {
@@ -877,12 +874,12 @@ void BattleUi_DrawPokeBallRowWidget(unk_3ADCA0 *arg0) {
                 u8 *record = party + offset;
                 record += 0x18;
                 if (((BattleMon *)record)->hp == 0) {
-                    BattleUi_DrawFaintedPokeBallIcon((s16)x, arg0->unk_0C);
+                    BattleUi_DrawFaintedPokeBallIcon((s16)x, arg0->y);
                 } else if (((BattleMon *)record)->statusCondition == 0) {
-                    BattleUi_DrawHealthyPokeBallIcon((s16)x, arg0->unk_0C);
+                    BattleUi_DrawHealthyPokeBallIcon((s16)x, arg0->y);
                 } else {
                     BattleUi_SetPrimColor(D_84186F8C[0], D_84186F8C[1], D_84186F8C[2], 0xFF);
-                    BattleUi_DrawHealthyPokeBallIcon((s16)x, arg0->unk_0C);
+                    BattleUi_DrawHealthyPokeBallIcon((s16)x, arg0->y);
                     BattleUi_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
                 }
                 party = *slot;
@@ -901,22 +898,22 @@ void BattleUi_DrawPokeBallRowWidget(unk_3ADCA0 *arg0) {
 /* mkdraft:BattleUi_DrawPokeBallRowWidget end */
 
 /* Draws the translucent RDP noise static overlay (alpha 0xA8) over fainted HP box (widget 1) and portrait frame (widget 2). */
-void BattleUi_DrawFaintedStaticWidget(unk_3ADCA0 *arg0) {
+void BattleUi_DrawFaintedStaticWidget(BattlePanel *arg0) {
     u8 temp_v0;
     u8 temp_v0_2;
 
-    temp_v0 = arg0->unk_08;
-    if (!(temp_v0 & 1) && (temp_v0 & 0x10) && ((temp_v0_2 = arg0->unk_00, (temp_v0_2 == 1)) || (temp_v0_2 == 2))) {
-        BattleUi_SetPrimColor(arg0->unk_22, arg0->unk_23, arg0->unk_24, 0xA8U);
-        BattleUi_DrawStaticNoiseFill(arg0->unk_0A, arg0->unk_0C, arg0->unk_0E, arg0->unk_10);
+    temp_v0 = arg0->flags;
+    if (!(temp_v0 & 1) && (temp_v0 & 0x10) && ((temp_v0_2 = arg0->kind, (temp_v0_2 == 1)) || (temp_v0_2 == 2))) {
+        BattleUi_SetPrimColor(arg0->r, arg0->g, arg0->b, 0xA8U);
+        BattleUi_DrawStaticNoiseFill(arg0->x, arg0->y, arg0->width, arg0->height);
     }
 }
 
 /* Draws the tinted background fill for all windowed HUD panel widgets (0, 1, 10-17, 19-22, 28) when visible and not static-masked. */
-void BattleUi_DrawPanelBgWidget(unk_3ADCA0 *arg0) {
-    u8 flags = arg0->unk_08;
+void BattleUi_DrawPanelBgWidget(BattlePanel *arg0) {
+    u8 flags = arg0->flags;
     if (!(flags & 1) && !(flags & 0x10)) {
-        switch (arg0->unk_00) {
+        switch (arg0->kind) {
         case 0:
         case 1:
         case 10:
@@ -932,8 +929,8 @@ void BattleUi_DrawPanelBgWidget(unk_3ADCA0 *arg0) {
         case 21:
         case 22:
         case US_JP(28, 27):
-            BattleUi_SetPrimColor(arg0->unk_22, arg0->unk_23, arg0->unk_24, arg0->unk_25);
-            BattleUi_DrawPanelBackground(arg0->unk_0A, arg0->unk_0C, arg0->unk_0E, arg0->unk_10);
+            BattleUi_SetPrimColor(arg0->r, arg0->g, arg0->b, arg0->a);
+            BattleUi_DrawPanelBackground(arg0->x, arg0->y, arg0->width, arg0->height);
             break;
         case 2:
         case 3:
@@ -957,10 +954,10 @@ void BattleUi_DrawPanelBgWidget(unk_3ADCA0 *arg0) {
 }
 
 /* Draws the textured frame border for all bordered HUD widgets (0-2, 10-17, 19-22, 28) when visible. */
-void BattleUi_DrawBorderWidget(unk_3ADCA0 *arg0) {
-    unk_3ADCA0 *p = arg0;
-    if (!(p->unk_08 & 1)) {
-        switch (p->unk_00) {
+void BattleUi_DrawBorderWidget(BattlePanel *arg0) {
+    BattlePanel *p = arg0;
+    if (!(p->flags & 1)) {
+        switch (p->kind) {
         case 0:
         case 1:
         case 2:
@@ -977,8 +974,8 @@ void BattleUi_DrawBorderWidget(unk_3ADCA0 *arg0) {
         case 21:
         case 22:
         case US_JP(28, 27):
-            BattleUi_SetPrimColor(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
-            BattleUi_DrawTexturedBorder(p->unk_0A, p->unk_0C, p->unk_0E, p->unk_10);
+            BattleUi_SetPrimColor(p->r, p->g, p->b, p->a);
+            BattleUi_DrawTexturedBorder(p->x, p->y, p->width, p->height);
             break;
         case 3:
         case 4:
@@ -1003,16 +1000,16 @@ void BattleUi_DrawBorderWidget(unk_3ADCA0 *arg0) {
 
 /* Draws the 64x14 command pill backdrop for widgets 4-8 (FIGHT, POKEMON, RUN, CANCEL, CHECK) when visible. */
 void BattleUi_DrawCommandButtonWidget(void *arg0) {
-    unk_3ADCA0 *p = arg0;
-    if ((p->unk_08 & 1) == 0) {
-        switch (p->unk_00) {
+    BattlePanel *p = arg0;
+    if ((p->flags & 1) == 0) {
+        switch (p->kind) {
         case 4:
         case 5:
         case 6:
         case 7:
         case 8:
-            BattleUi_SetPrimColor(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
-            BattleUi_DrawCommandButton(p->unk_0A, p->unk_0C);
+            BattleUi_SetPrimColor(p->r, p->g, p->b, p->a);
+            BattleUi_DrawCommandButton(p->x, p->y);
             break;
         }
     }
@@ -1025,12 +1022,12 @@ void BattleUi_DrawCommandButtonWidget(void *arg0) {
 // stepped by 0x43 for each further layer that BattleUi_ResolvePartySlotIndex reports present.
 
 /* Draws up to 3 yellow C-button icons (C-Left, C-Up, C-Right) across the columns of widget 11 (<=3 or co-op roster). */
-void BattleUi_DrawSmallRosterButtons(unk_3ADCA0 *arg0) {
+void BattleUi_DrawSmallRosterButtons(BattlePanel *arg0) {
     u8 index;
     u16 offset = 0;
 
     index = arg0->unk_01;
-    if (!(arg0->unk_08 & 2)) {
+    if (!(arg0->flags & 2)) {
         if (BattleUi_ResolvePartySlotIndex(index, arg0->unk_02[0], 0) != 0xFF) {
             BattleUi_SetPrimColor(sCButtonIconRgb[0], sCButtonIconRgb[1], sCButtonIconRgb[2], 0xFF);
             BattleUi_DrawControllerButtonIcon((s16)(arg0->unk_12 + D_84186D00), (s16)(arg0->unk_14 + D_84186CF4), 3);
@@ -1048,12 +1045,12 @@ void BattleUi_DrawSmallRosterButtons(unk_3ADCA0 *arg0) {
 /* mkdraft:BattleUi_DrawSmallRosterButtons end */
 
 /* Draws up to 6 controller button icons (B, C-Left, C-Up, A, C-Down, C-Right) in the 2x3 grid of widget 12 (4-6 mon roster). */
-void BattleUi_DrawFullRosterButtons(unk_3ADCA0 *arg0) {
+void BattleUi_DrawFullRosterButtons(BattlePanel *arg0) {
     u8 index;
     u16 offset = 0;
 
     index = arg0->unk_01;
-    if (arg0->unk_08 & 2) {
+    if (arg0->flags & 2) {
         return;
     }
     if (sBattleTeams[index]->pickedCount < 1) {
@@ -1094,7 +1091,7 @@ void BattleUi_DrawFullRosterButtons(unk_3ADCA0 *arg0) {
 /* mkdraft:BattleUi_DrawMonDetailButtonIcon begin */
 
 /* Draws the matching controller button icon in the corner of widget 13 (party Pokemon detail card). */
-void BattleUi_DrawMonDetailButtonIcon(unk_3ADCA0 *arg0) {
+void BattleUi_DrawMonDetailButtonIcon(BattlePanel *arg0) {
     u32 sprite;
     u8 alpha;
     u8 min_count;
@@ -1105,10 +1102,10 @@ void BattleUi_DrawMonDetailButtonIcon(unk_3ADCA0 *arg0) {
     alpha = 0xFF;
     min_count = 4;
     slot = arg0->unk_01;
-    if (!(arg0->unk_08 & 2)) {
+    if (!(arg0->flags & 2)) {
         state = sBattleTeams[slot];
         if ((state->trainerType == 1) && (state->pickedCount >= min_count)) {
-            switch (arg0->unk_04) {
+            switch (arg0->value) {
             case 0:
                 BattleUi_SetPrimColor(D_84186F6C[0], D_84186F6C[1], D_84186F6C[2], alpha);
                 color = 1;
@@ -1136,9 +1133,9 @@ void BattleUi_DrawMonDetailButtonIcon(unk_3ADCA0 *arg0) {
             }
         } else {
             if (arg0->unk_02[0] == 0) {
-                sprite = arg0->unk_04;
+                sprite = arg0->value;
             } else {
-                sprite = arg0->unk_04 - state->partnerSplitIndex;
+                sprite = arg0->value - state->partnerSplitIndex;
             }
             BattleUi_SetPrimColor(sCButtonIconRgb[0], sCButtonIconRgb[1], sCButtonIconRgb[2], alpha);
             switch (sprite) {
@@ -1153,7 +1150,7 @@ void BattleUi_DrawMonDetailButtonIcon(unk_3ADCA0 *arg0) {
                 break;
             }
         }
-        BattleUi_DrawControllerButtonIcon((s16) (arg0->unk_0A + D_84186D4C), (s16) (arg0->unk_0C + D_84186D50), color);
+        BattleUi_DrawControllerButtonIcon((s16) (arg0->x + D_84186D4C), (s16) (arg0->y + D_84186D50), color);
     }
 }
 /* mkdraft:BattleUi_DrawMonDetailButtonIcon end */
@@ -1162,54 +1159,54 @@ extern s16 D_84186CC4;
 
 /* Dispatches controller button icon drawing for widgets 4-13 (command pills, 4-move C-pad, move detail, rosters, and mon detail card). */
 void BattleUi_DrawButtonIconsWidget(void *arg0) {
-    unk_3ADCA0 *p = arg0;
-    u32 flags = p->unk_08;
+    BattlePanel *p = arg0;
+    u32 flags = p->flags;
     if (flags & 1) {
         return;
     }
-    switch (p->unk_00) {
+    switch (p->kind) {
     case 4:
-        BattleUi_SetPrimColor(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
-        BattleUi_DrawControllerButtonIcon((s16)(p->unk_0A + D_84186C10), (s16)(p->unk_0C + D_84186C14), 0);
+        BattleUi_SetPrimColor(p->r, p->g, p->b, p->a);
+        BattleUi_DrawControllerButtonIcon((s16)(p->x + D_84186C10), (s16)(p->y + D_84186C14), 0);
         return;
     case 5:
-        BattleUi_SetPrimColor(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
-        BattleUi_DrawControllerButtonIcon((s16)(p->unk_0A + D_84186C10), (s16)(p->unk_0C + D_84186C14), 1);
+        BattleUi_SetPrimColor(p->r, p->g, p->b, p->a);
+        BattleUi_DrawControllerButtonIcon((s16)(p->x + D_84186C10), (s16)(p->y + D_84186C14), 1);
         return;
     case 6:
-        BattleUi_SetPrimColor(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
-        BattleUi_DrawControllerButtonIcon((s16)(p->unk_0A + D_84186C10), (s16)(p->unk_0C + D_84186C14), 8);
+        BattleUi_SetPrimColor(p->r, p->g, p->b, p->a);
+        BattleUi_DrawControllerButtonIcon((s16)(p->x + D_84186C10), (s16)(p->y + D_84186C14), 8);
         return;
     case 7:
-        BattleUi_SetPrimColor(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
-        BattleUi_DrawControllerButtonIcon((s16)(p->unk_0A + D_84186C18), (s16)(p->unk_0C + D_84186C1C), 6);
+        BattleUi_SetPrimColor(p->r, p->g, p->b, p->a);
+        BattleUi_DrawControllerButtonIcon((s16)(p->x + D_84186C18), (s16)(p->y + D_84186C1C), 6);
         return;
     case 8:
-        BattleUi_SetPrimColor(p->unk_22, p->unk_23, p->unk_24, p->unk_25);
-        BattleUi_DrawControllerButtonIcon((s16)(p->unk_0A + D_84186C18), (s16)(p->unk_0C + D_84186C1C), 7);
+        BattleUi_SetPrimColor(p->r, p->g, p->b, p->a);
+        BattleUi_DrawControllerButtonIcon((s16)(p->x + D_84186C18), (s16)(p->y + D_84186C1C), 7);
         return;
     case 9:
         BattleUi_SetPrimColor(sCButtonIconRgb[0], sCButtonIconRgb[1], sCButtonIconRgb[2], 0xFF);
-        BattleUi_DrawControllerButtonIcon((s16)(p->unk_0A + *(s16 *)&D_84186C54), (s16)(p->unk_0C + *(s16 *)&D_84186C5C), 5);
-        BattleUi_DrawControllerButtonIcon((s16)(p->unk_0A + *(s16 *)&D_84186C56), (s16)(p->unk_0C + *(s16 *)&D_84186C5E), 4);
-        BattleUi_DrawControllerButtonIcon((s16)(p->unk_0A + *(s16 *)&D_84186C58), (s16)(p->unk_0C + *(s16 *)&D_84186C60), 2);
-        BattleUi_DrawControllerButtonIcon((s16)(p->unk_0A + *(s16 *)&D_84186C5A), (s16)(p->unk_0C + *(s16 *)&D_84186C62), 3);
+        BattleUi_DrawControllerButtonIcon((s16)(p->x + *(s16 *)&D_84186C54), (s16)(p->y + *(s16 *)&D_84186C5C), 5);
+        BattleUi_DrawControllerButtonIcon((s16)(p->x + *(s16 *)&D_84186C56), (s16)(p->y + *(s16 *)&D_84186C5E), 4);
+        BattleUi_DrawControllerButtonIcon((s16)(p->x + *(s16 *)&D_84186C58), (s16)(p->y + *(s16 *)&D_84186C60), 2);
+        BattleUi_DrawControllerButtonIcon((s16)(p->x + *(s16 *)&D_84186C5A), (s16)(p->y + *(s16 *)&D_84186C62), 3);
         return;
     case 10:
         if (!(flags & 2)) {
             BattleUi_SetPrimColor(sCButtonIconRgb[0], sCButtonIconRgb[1], sCButtonIconRgb[2], 0xFF);
-            switch (p->unk_04) {
+            switch (p->value) {
             case 0:
-                BattleUi_DrawControllerButtonIcon((s16)(p->unk_0A + D_84186CC8), (s16)(p->unk_0C + D_84186CC4), 5);
+                BattleUi_DrawControllerButtonIcon((s16)(p->x + D_84186CC8), (s16)(p->y + D_84186CC4), 5);
                 return;
             case 1:
-                BattleUi_DrawControllerButtonIcon((s16)(p->unk_0A + D_84186CC8), (s16)(p->unk_0C + D_84186CC4), 4);
+                BattleUi_DrawControllerButtonIcon((s16)(p->x + D_84186CC8), (s16)(p->y + D_84186CC4), 4);
                 return;
             case 2:
-                BattleUi_DrawControllerButtonIcon((s16)(p->unk_0A + D_84186CC8), (s16)(p->unk_0C + D_84186CC4), 2);
+                BattleUi_DrawControllerButtonIcon((s16)(p->x + D_84186CC8), (s16)(p->y + D_84186CC4), 2);
                 return;
             case 3:
-                BattleUi_DrawControllerButtonIcon((s16)(p->unk_0A + D_84186CC8), (s16)(p->unk_0C + D_84186CC4), 3);
+                BattleUi_DrawControllerButtonIcon((s16)(p->x + D_84186CC8), (s16)(p->y + D_84186CC4), 3);
                 return;
             }
         }
@@ -1229,7 +1226,7 @@ void BattleUi_DrawButtonIconsWidget(void *arg0) {
 extern s32 Move_GetType(u8);
 extern s32 Type_IdToChartIndex(s32);
 /* Draws widget 9's four 94x17 move pill backdrops tinted by each move's elemental type color from sBattleUiTypeRgbTable. */
-void BattleUi_DrawMoveButtonsWidget(unk_3ADCA0 *arg0)
+void BattleUi_DrawMoveButtonsWidget(BattlePanel *arg0)
 {
   s32 color;
   s32 i;
@@ -1238,9 +1235,9 @@ void BattleUi_DrawMoveButtonsWidget(unk_3ADCA0 *arg0)
   u8 *rgb;
   color = 0;
   index = arg0->unk_01;
-  if (!(arg0->unk_08 & 1))
+  if (!(arg0->flags & 1))
   {
-    if (arg0->unk_00 == 9)
+    if (arg0->kind == 9)
     {
       for (i = 0; i < 4; i++)
       {
@@ -1254,8 +1251,8 @@ void BattleUi_DrawMoveButtonsWidget(unk_3ADCA0 *arg0)
           color = 0x12;
         }
         rgb = &sBattleUiTypeRgbTable[color * 3];
-        BattleUi_SetPrimColor(rgb[0], rgb[1], rgb[2], arg0->unk_25);
-        BattleUi_DrawMoveButton((arg0->unk_0A) + (&arg0->unk_12)[i * 2], (arg0->unk_0C) + (&arg0->unk_14)[i * 2]);
+        BattleUi_SetPrimColor(rgb[0], rgb[1], rgb[2], arg0->a);
+        BattleUi_DrawMoveButton((arg0->x) + (&arg0->unk_12)[i * 2], (arg0->y) + (&arg0->unk_14)[i * 2]);
       }
     }
   }
@@ -1270,7 +1267,7 @@ extern s32 Move_GetType(u8);
 // here.
 
 /* Draws the inspected party Pokemon's 1 or 2 species type badges and up to 4 move type badges in widget 13. */
-void BattleUi_DrawMonDetailTypeBadges(unk_3ADCA0 *state)
+void BattleUi_DrawMonDetailTypeBadges(BattlePanel *state)
 {
     BattleMon *pokemon;
     u8 move;
@@ -1281,8 +1278,8 @@ void BattleUi_DrawMonDetailTypeBadges(unk_3ADCA0 *state)
 
     row_offset = 0;
     side = state->unk_01;
-    pokemon = &((BattleTeam *)sBattleTeams[side])->party[state->unk_04];
-    if (state->unk_04 == sBattleTeams[side]->activePartyIndex)
+    pokemon = &((BattleTeam *)sBattleTeams[side])->party[state->value];
+    if (state->value == sBattleTeams[side]->activePartyIndex)
     {
         type[0] = sBattleActiveMons[side]->type1;
         type[1] = sBattleActiveMons[side]->type2;
@@ -1292,14 +1289,14 @@ void BattleUi_DrawMonDetailTypeBadges(unk_3ADCA0 *state)
         type[0] = Pokemon_GetType1(pokemon->species);
         type[1] = Pokemon_GetType2(pokemon->species);
     }
-    BattleUi_DrawTypeBadge(state->unk_0A + sMonDetailTypeBadgeOffsetX[0], state->unk_0C + D_84186D7C, type[0]);
+    BattleUi_DrawTypeBadge(state->x + sMonDetailTypeBadgeOffsetX[0], state->y + D_84186D7C, type[0]);
     if (type[0] != type[1])
     {
-        BattleUi_DrawTypeBadge(state->unk_0A + sMonDetailTypeBadgeOffsetX[1], state->unk_0C + D_84186D7C, type[1]);
+        BattleUi_DrawTypeBadge(state->x + sMonDetailTypeBadgeOffsetX[1], state->y + D_84186D7C, type[1]);
     }
     for (i = 0; i != 4; i++)
     {
-        if (state->unk_04 == sBattleTeams[side]->activePartyIndex)
+        if (state->value == sBattleTeams[side]->activePartyIndex)
         {
             move = sBattleActiveMons[side]->moves[i];
         }
@@ -1308,7 +1305,7 @@ void BattleUi_DrawMonDetailTypeBadges(unk_3ADCA0 *state)
             move = pokemon->moves[i];
         }
         if (move == 0) break;
-        BattleUi_DrawTypeBadge(state->unk_0A + D_84186D80, state->unk_0C + D_84186D84 + row_offset, Move_GetType(move));
+        BattleUi_DrawTypeBadge(state->x + D_84186D80, state->y + D_84186D84 + row_offset, Move_GetType(move));
         row_offset = row_offset + 23;
     }
 }
@@ -1318,16 +1315,16 @@ void BattleUi_DrawMonDetailTypeBadges(unk_3ADCA0 *state)
 extern s32 Move_GetType(u8);
 
 /* Dispatches elemental type badge drawing for widget 9 (4-move overlay), widget 10 (move detail), and widget 13 (party mon detail). */
-void BattleUi_DrawTypeBadgesWidget(unk_3ADCA0 *arg0)
+void BattleUi_DrawTypeBadgesWidget(BattlePanel *arg0)
 {
     u8 index;
     s32 i;
     s32 move;
 
     index = arg0->unk_01;
-    if ((arg0->unk_08 & 1) == 0 && (arg0->unk_08 & 2) == 0)
+    if ((arg0->flags & 1) == 0 && (arg0->flags & 2) == 0)
     {
-        switch (arg0->unk_00)
+        switch (arg0->kind)
         {
             case 9:
                 for (i = 0; i < 4; i++)
@@ -1337,16 +1334,16 @@ void BattleUi_DrawTypeBadgesWidget(unk_3ADCA0 *arg0)
                         break;
                     }
                     move = sBattleActiveMons[index]->moves[i];
-                    BattleUi_DrawTypeBadge(arg0->unk_0A + D_84186C44[i],
-                                  arg0->unk_0C + D_84186C4C[i],
+                    BattleUi_DrawTypeBadge(arg0->x + D_84186C44[i],
+                                  arg0->y + D_84186C4C[i],
                                   Move_GetType(move));
                 }
                 break;
 
             case 10:
-                move = sBattleActiveMons[index]->moves[arg0->unk_04];
-                BattleUi_DrawTypeBadge(arg0->unk_0A + D_84186C9C,
-                              arg0->unk_0C + D_84186CA0,
+                move = sBattleActiveMons[index]->moves[arg0->value];
+                BattleUi_DrawTypeBadge(arg0->x + D_84186C9C,
+                              arg0->y + D_84186CA0,
                               Move_GetType(move));
                 break;
 
@@ -1360,26 +1357,26 @@ void BattleUi_DrawTypeBadgesWidget(unk_3ADCA0 *arg0)
 
 extern s16 D_84186D54;
 /* Draws the HP label sprite inside widget 1 (active HP box) and widget 13 (party Pokemon detail card). */
-void BattleUi_DrawHpLabelWidget(unk_3ADCA0 *arg0) {
+void BattleUi_DrawHpLabelWidget(BattlePanel *arg0) {
     u8 temp_v0;
     u8 temp_v0_2;
 
-    temp_v0 = arg0->unk_08;
+    temp_v0 = arg0->flags;
     if (!(temp_v0 & 1) && !(temp_v0 & 2) && !(temp_v0 & 0x10)) {
-        temp_v0_2 = arg0->unk_00;
+        temp_v0_2 = arg0->kind;
         switch (temp_v0_2) {                        /* irregular */
         case 1:
-            BattleUi_DrawHpLabel((s16) (arg0->unk_0A + D_84186BCC), (s16) (arg0->unk_0C + D_84186BD0));
+            BattleUi_DrawHpLabel((s16) (arg0->x + D_84186BCC), (s16) (arg0->y + D_84186BD0));
             return;
         case 13:
-            BattleUi_DrawHpLabel((s16) (arg0->unk_0A + D_84186D54), (s16) (arg0->unk_0C + D_84186D58));
+            BattleUi_DrawHpLabel((s16) (arg0->x + D_84186D54), (s16) (arg0->y + D_84186D58));
             break;
         }
     }
 }
 
 /* Draws color-coded HP meter bars for widgets 1 (animated displayedHp), 11 (<=3/co-op roster), 12 (6-mon grid), and 13 (mon detail). */
-void BattleUi_DrawHpBarWidget(unk_3ADCA0 *arg0) {
+void BattleUi_DrawHpBarWidget(BattlePanel *arg0) {
     u8 side;
     u16 xoff = 0;
     u16 s0;
@@ -1388,11 +1385,11 @@ void BattleUi_DrawHpBarWidget(unk_3ADCA0 *arg0) {
     s32 i;
     BattleMon *m;
 
-    if ((arg0->unk_08 & 1) || (arg0->unk_08 & 2) || (arg0->unk_08 & 0x10)) {
+    if ((arg0->flags & 1) || (arg0->flags & 2) || (arg0->flags & 0x10)) {
         return;
     }
     side = arg0->unk_01;
-    switch (arg0->unk_00) {
+    switch (arg0->kind) {
     case 1:
         if (sSideDisplayStates[side].maxHp > 0) {
             a0 = (sSideDisplayStates[side].displayedHp > 1.0) ? (s32)(u16)sSideDisplayStates[side].displayedHp : (sSideDisplayStates[side].displayedHp > 0.0) ? 1 : 0;
@@ -1401,7 +1398,7 @@ void BattleUi_DrawHpBarWidget(unk_3ADCA0 *arg0) {
                 s0++;
             }
             BattleUi_SetHpBarPrimColor(a0, sSideDisplayStates[side].maxHp);
-            BattleUi_DrawHpBarMeter(arg0->unk_0A + D_84186BD4, arg0->unk_0C + D_84186BD0, sHpBarMaxWidth, s0);
+            BattleUi_DrawHpBarMeter(arg0->x + D_84186BD4, arg0->y + D_84186BD0, sHpBarMaxWidth, s0);
         }
         break;
     case 0xB:
@@ -1445,14 +1442,14 @@ void BattleUi_DrawHpBarWidget(unk_3ADCA0 *arg0) {
     case 0xD:
         yoff = sizeof(BattleMon);
 
-        m = &sBattleTeams[side]->party[arg0->unk_04];
+        m = &sBattleTeams[side]->party[arg0->value];
         if (m->maxHp > 0) {
             s0 = (m->hp * sHpBarMaxWidth) / m->maxHp;
             if (s0 == 0 && m->hp != 0) {
                 s0++;
             }
             BattleUi_SetHpBarPrimColor(m->hp, m->maxHp);
-            BattleUi_DrawHpBarMeter(arg0->unk_0A + D_84186D5C, arg0->unk_0C + D_84186D58, sHpBarMaxWidth, s0);
+            BattleUi_DrawHpBarMeter(arg0->x + D_84186D5C, arg0->y + D_84186D58, sHpBarMaxWidth, s0);
         }
         break;
     }
@@ -1484,7 +1481,7 @@ extern s32 func_80064650(u16, u8);
 // selects the case and state[1] the side.
 
 /* Draws status condition badges (OK/FNT/SLP/PSN/BRN/FRZ/PAR) for widgets 1, 11, 12, and 13. */
-void BattleUi_DrawStatusBadgeWidget(unk_3ADCA0 *state) {
+void BattleUi_DrawStatusBadgeWidget(BattlePanel *state) {
     // Declaration order matters for the match: IDO assigns stack slots by live
     // range, so reordering these declarations changes where the case-12 index
     // spills (0x44 in the retail frame, 0x40 for most other orders).
@@ -1497,12 +1494,12 @@ void BattleUi_DrawStatusBadgeWidget(unk_3ADCA0 *state) {
 
     column_offset = 0;
     row_offset = 0;
-    if (!(state->unk_08 & 1) && !(state->unk_08 & 2) && !(state->unk_08 & 0x10)) {
+    if (!(state->flags & 1) && !(state->flags & 2) && !(state->flags & 0x10)) {
         side = state->unk_01;
-        switch (state->unk_00) {
+        switch (state->kind) {
         case 1:
-            BattleUi_DrawStatusBadge(state->unk_0A + D_84186BD8,
-                          state->unk_0C + D_84186BDC,
+            BattleUi_DrawStatusBadge(state->x + D_84186BD8,
+                          state->y + D_84186BDC,
                           func_80064650((u16)sSideDisplayStates[side].displayedHp,
                                         sSideDisplayStates[side].status));
             break;
@@ -1533,9 +1530,9 @@ void BattleUi_DrawStatusBadgeWidget(unk_3ADCA0 *state) {
             }
             break;
         case 13:
-            pokemon = &((BattleTeam *)sBattleTeams[side])->party[state->unk_04];
-            BattleUi_DrawStatusBadge(state->unk_0A + D_84186D60,
-                          state->unk_0C + D_84186D64,
+            pokemon = &((BattleTeam *)sBattleTeams[side])->party[state->value];
+            BattleUi_DrawStatusBadge(state->x + D_84186D60,
+                          state->y + D_84186D64,
                           func_80064650(pokemon->hp, pokemon->statusCondition));
             break;
         default:
@@ -1579,49 +1576,49 @@ void BattleUi_DrawAuxIconsWidget(void *arg0)
 }
 
 /* Draws the hand cursor at the selected NO or YES option inside widget 14 (QUIT? confirmation dialog). */
-void BattleUi_DrawQuitCursorWidget(unk_3ADCA0 *arg0) {
-    u8 index = (u8)arg0->unk_04;
+void BattleUi_DrawQuitCursorWidget(BattlePanel *arg0) {
+    u8 index = (u8)arg0->value;
     u8 *entry = (u8 *)arg0;
     entry += index << 2;
-    if ((arg0->unk_08 & 1) == 0 && (arg0->unk_08 & 2) == 0 && arg0->unk_00 == 14) {
-        BattleUi_DrawHandCursor(arg0->unk_0A + *(s16 *)(entry + 18), arg0->unk_0C + *(s16 *)(entry + 20));
+    if ((arg0->flags & 1) == 0 && (arg0->flags & 2) == 0 && arg0->kind == 14) {
+        BattleUi_DrawHandCursor(arg0->x + *(s16 *)(entry + 18), arg0->y + *(s16 *)(entry + 20));
     }
 }
 
 /* Draws the REPLAY indicator badge (archive 0x21, entry 2) for widget 25 when visible. */
-void BattleUi_DrawReplayBadgeWidget(unk_3ADCA0 *arg0) {
-    if (!(arg0->unk_08 & 1) && (arg0->unk_00 == 0x19)) {
-        BattleUi_SetPrimColor(arg0->unk_22, arg0->unk_23, arg0->unk_24, arg0->unk_25);
-        BattleUi_DrawArchiveTexture((s32) arg0->unk_0A, (s32) arg0->unk_0C, 0x21, 2);
+void BattleUi_DrawReplayBadgeWidget(BattlePanel *arg0) {
+    if (!(arg0->flags & 1) && (arg0->kind == 0x19)) {
+        BattleUi_SetPrimColor(arg0->r, arg0->g, arg0->b, arg0->a);
+        BattleUi_DrawArchiveTexture((s32) arg0->x, (s32) arg0->y, 0x21, 2);
     }
 }
 
 /* Draws the demo-mode Pokemon Stadium 2 logo (archive 0x139, entry 0) for widget 26. */
-void BattleUi_DrawDemoLogoWidget(unk_3ADCA0 *arg0) {
-    if (arg0->unk_00 == 0x1A) {
-        BattleUi_SetPrimColor(arg0->unk_22, arg0->unk_23, arg0->unk_24, arg0->unk_25);
-        BattleUi_DrawArchiveTexture((s32) arg0->unk_0A, (s32) arg0->unk_0C, 0x139, 0);
+void BattleUi_DrawDemoLogoWidget(BattlePanel *arg0) {
+    if (arg0->kind == 0x1A) {
+        BattleUi_SetPrimColor(arg0->r, arg0->g, arg0->b, arg0->a);
+        BattleUi_DrawArchiveTexture((s32) arg0->x, (s32) arg0->y, 0x139, 0);
     }
 }
 
 /* Draws level (L + digits) and displayed HP / max HP numbers for widget 1 from BattleHud_GetSideDisplayState. */
-void BattleUi_DrawActiveHpBoxNumbers(unk_3ADCA0 *arg0) {
+void BattleUi_DrawActiveHpBoxNumbers(BattlePanel *arg0) {
     s32 var_s0;
     BattleSnapshotDisplayState *sp20;
 
     sp20 = BattleHud_GetSideDisplayState(arg0->unk_01);
-    var_s0 = arg0->unk_0C + D_84186BDC;
-    BattleUi_DrawDigitGlyph(arg0->unk_0A + D_84186BCC, var_s0, 11);
-    BattleUi_DrawNumberLeftAligned(arg0->unk_0A + D_84186BCC + 6, var_s0, 0, sp20->level);
-    var_s0 = arg0->unk_0C + D_84186BEC;
-    BattleUi_DrawNumberRightAligned(arg0->unk_0A + D_84186BE0, var_s0, 0, sp20->displayedHp);
-    BattleUi_DrawDigitGlyph(arg0->unk_0A + D_84186BE4, var_s0, 10);
-    BattleUi_DrawNumberLeftAligned(arg0->unk_0A + D_84186BE8, var_s0, 0, sp20->maxHp);
+    var_s0 = arg0->y + D_84186BDC;
+    BattleUi_DrawDigitGlyph(arg0->x + D_84186BCC, var_s0, 11);
+    BattleUi_DrawNumberLeftAligned(arg0->x + D_84186BCC + 6, var_s0, 0, sp20->level);
+    var_s0 = arg0->y + D_84186BEC;
+    BattleUi_DrawNumberRightAligned(arg0->x + D_84186BE0, var_s0, 0, sp20->displayedHp);
+    BattleUi_DrawDigitGlyph(arg0->x + D_84186BE4, var_s0, 10);
+    BattleUi_DrawNumberLeftAligned(arg0->x + D_84186BE8, var_s0, 0, sp20->maxHp);
 }
 
 extern u8 Move_GetMaxPp(u8, u8);
 /* Draws current PP / max PP numbers in lime green (#96FF00) for all active moves in widget 9 (4-move overlay). */
-void BattleUi_DrawMoveMenuPpNumbers(unk_3ADCA0 *arg0) {
+void BattleUi_DrawMoveMenuPpNumbers(BattlePanel *arg0) {
     u8 **table;
     u8 index;
     s32 i;
@@ -1636,15 +1633,15 @@ void BattleUi_DrawMoveMenuPpNumbers(unk_3ADCA0 *arg0) {
     i = 0; do {
         color = (*table)[i + 5];
         if (color == 0) break;
-        y = arg0->unk_0C + D_84186C4C[i];
+        y = arg0->y + D_84186C4C[i];
         x1 = &D_84186C64[i];
         x2 = &D_84186C6C[i];
         x3 = &D_84186C74[i];
         BattleUi_SetPrimColor(sMovePpNumberRgb[0], sMovePpNumberRgb[1], sMovePpNumberRgb[2], 0xFF);
         sy = y;
-        BattleUi_DrawNumberRightAligned((s16)(arg0->unk_0A + *x1), sy, 0, (*table)[i + 9] & 0x3F);
-        BattleUi_DrawDigitGlyph((s16)(arg0->unk_0A + *x2), sy, 0xA);
-        BattleUi_DrawNumberLeftAligned((s16)(arg0->unk_0A + *x3), sy, 0, Move_GetMaxPp(color, (*table)[i + 9]) & 0x3F);
+        BattleUi_DrawNumberRightAligned((s16)(arg0->x + *x1), sy, 0, (*table)[i + 9] & 0x3F);
+        BattleUi_DrawDigitGlyph((s16)(arg0->x + *x2), sy, 0xA);
+        BattleUi_DrawNumberLeftAligned((s16)(arg0->x + *x3), sy, 0, Move_GetMaxPp(color, (*table)[i + 9]) & 0x3F);
         BattleUi_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
         i++;
     } while (i != 4);
@@ -1688,7 +1685,7 @@ void BattleUi_DrawMoveDetailNumbers(Unk8414327C *arg0) {
 
 extern s16 D_84186CFC,D_84186D04,D_84186D08,D_84186D0C,D_84186D10,D_84186D14;
 /* Draws level and HP / max HP numbers across up to 3 columns of widget 11 (<=3 or co-op roster). */
-void BattlePanel_DrawPartyLevelHpColumns(unk_3ADCA0 *state) {
+void BattlePanel_DrawPartyLevelHpColumns(BattlePanel *state) {
     s32 column;
     u16 column_offset;
     u8 side;
@@ -1714,7 +1711,7 @@ void BattlePanel_DrawPartyLevelHpColumns(unk_3ADCA0 *state) {
 
 extern s16 D_84186CFC,D_84186D04,D_84186D08,D_84186D0C,D_84186D10,D_84186D14;
 /* Draws level and HP / max HP numbers across the 2x3 grid of widget 12 (4-6 mon roster). */
-void BattlePanel_DrawPartyLevelHpGrid(unk_3ADCA0 *state)
+void BattlePanel_DrawPartyLevelHpGrid(BattlePanel *state)
 {
   u8 side;
   u16 x;
@@ -1748,7 +1745,7 @@ void BattlePanel_DrawPartyLevelHpGrid(unk_3ADCA0 *state)
 extern s16 D_84186D54,D_84186D64,D_84186D68,D_84186D6C,D_84186D70,D_84186D74,D_84186D84,D_84186D88,D_84186D8C,D_84186D90;
 extern u8 Move_GetMaxPp(u8,u8);
 /* Draws level, HP / max HP, and 4 moves' PP / max PP for the inspected party Pokemon in widget 13. */
-void BattlePanel_DrawSelectedLevelHpAndPp(unk_3ADCA0 *state) {
+void BattlePanel_DrawSelectedLevelHpAndPp(BattlePanel *state) {
     u8 side;
     u16 y;
     s32 move_slot;
@@ -1757,18 +1754,18 @@ void BattlePanel_DrawSelectedLevelHpAndPp(unk_3ADCA0 *state) {
     u8 move_pp;
     BattleMon *pokemon;
     side = state->unk_01;
-    pokemon = &((BattleTeam *)sBattleTeams[side])->party[state->unk_04];
-    y = state->unk_0C + D_84186D64;
+    pokemon = &((BattleTeam *)sBattleTeams[side])->party[state->value];
+    y = state->y + D_84186D64;
     row_offset = 0;
-    BattleUi_DrawDigitGlyph(state->unk_0A + D_84186D54, y, 11);
-    BattleUi_DrawNumberLeftAligned(state->unk_0A + D_84186D54 + 6, y, 0, pokemon->level);
-    y = state->unk_0C + D_84186D74;
-    BattleUi_DrawNumberRightAligned(state->unk_0A + D_84186D68, y, 0, pokemon->hp);
-    BattleUi_DrawDigitGlyph(state->unk_0A + D_84186D6C, y, 10);
-    BattleUi_DrawNumberLeftAligned(state->unk_0A + D_84186D70, y, 0, pokemon->maxHp);
+    BattleUi_DrawDigitGlyph(state->x + D_84186D54, y, 11);
+    BattleUi_DrawNumberLeftAligned(state->x + D_84186D54 + 6, y, 0, pokemon->level);
+    y = state->y + D_84186D74;
+    BattleUi_DrawNumberRightAligned(state->x + D_84186D68, y, 0, pokemon->hp);
+    BattleUi_DrawDigitGlyph(state->x + D_84186D6C, y, 10);
+    BattleUi_DrawNumberLeftAligned(state->x + D_84186D70, y, 0, pokemon->maxHp);
     BattleUi_SetPrimColor(sMovePpNumberRgb[0],sMovePpNumberRgb[1],sMovePpNumberRgb[2],255);
     for (move_slot = 0; move_slot != 4; move_slot++) {
-        if (state->unk_04 == sBattleTeams[side]->activePartyIndex) {
+        if (state->value == sBattleTeams[side]->activePartyIndex) {
             move_id = sBattleActiveMons[side]->moves[move_slot];
             move_pp = sBattleActiveMons[side]->pp[move_slot];
         } else {
@@ -1776,56 +1773,56 @@ void BattlePanel_DrawSelectedLevelHpAndPp(unk_3ADCA0 *state) {
             move_pp = pokemon->pp[move_slot];
         }
         if (move_id == 0) break;
-        y = state->unk_0C + D_84186D84 + row_offset;
-        BattleUi_DrawNumberRightAligned(state->unk_0A + D_84186D88, y, 0, move_pp & 63);
-        BattleUi_DrawDigitGlyph(state->unk_0A + D_84186D8C, y, 10);
-        BattleUi_DrawNumberLeftAligned(state->unk_0A + D_84186D90, y, 0, Move_GetMaxPp(move_id,move_pp) & 63);
+        y = state->y + D_84186D84 + row_offset;
+        BattleUi_DrawNumberRightAligned(state->x + D_84186D88, y, 0, move_pp & 63);
+        BattleUi_DrawDigitGlyph(state->x + D_84186D8C, y, 10);
+        BattleUi_DrawNumberLeftAligned(state->x + D_84186D90, y, 0, Move_GetMaxPp(move_id,move_pp) & 63);
         row_offset = row_offset + 23;
     }
     BattleUi_SetPrimColor(255,255,255,255);
 }
 
 /* Draws 2-digit MM and SS match timer numbers (unk_04 / 100 seconds) inside widget 21. */
-void BattleUi_DrawMatchTimerNumbers(unk_3ADCA0 *arg0) {
+void BattleUi_DrawMatchTimerNumbers(BattlePanel *arg0) {
     u16 sp26;
 
-    sp26 = (u16)((u32)arg0->unk_04 / 100U);
-    BattleUi_SetPrimColor(0xFFU, 0xFFU, 0xFFU, arg0->unk_25);
+    sp26 = (u16)((u32)arg0->value / 100U);
+    BattleUi_SetPrimColor(0xFFU, 0xFFU, 0xFFU, arg0->a);
     BattleUi_DrawNumberLeftAligned(
-        (s16)(arg0->unk_0A + D_84186EC4),
-        (s16)(arg0->unk_0C + D_84186ECC),
+        (s16)(arg0->x + D_84186EC4),
+        (s16)(arg0->y + D_84186ECC),
         2,
         (u16)((s32)sp26 / 60) & 0xFFFF);
     BattleUi_DrawNumberLeftAligned(
-        (s16)(arg0->unk_0A + D_84186EC8),
-        (s16)(arg0->unk_0C + D_84186ECC),
+        (s16)(arg0->x + D_84186EC8),
+        (s16)(arg0->y + D_84186ECC),
         2,
         (u16)((s32)sp26 % 60) & 0xFFFF);
     BattleUi_SetPrimColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
 }
 
 /* Draws 2-digit per-turn countdown seconds (unk_04 / 100) inside widget 22. */
-void BattleUi_DrawTurnTimerNumbers(unk_3ADCA0 *arg0) {
+void BattleUi_DrawTurnTimerNumbers(BattlePanel *arg0) {
     u16 sp1E;
 
-    sp1E = (u16) ((u32) arg0->unk_04 / 100U);
-    BattleUi_SetPrimColor(0xFFU, 0xFFU, 0xFFU, arg0->unk_25);
-    BattleUi_DrawNumberLeftAligned((s16) (arg0->unk_0A + sTurnTimerDigitsOffsetX), (s16) (arg0->unk_0C + D_84186EA0), 2, sp1E);
+    sp1E = (u16) ((u32) arg0->value / 100U);
+    BattleUi_SetPrimColor(0xFFU, 0xFFU, 0xFFU, arg0->a);
+    BattleUi_DrawNumberLeftAligned((s16) (arg0->x + sTurnTimerDigitsOffsetX), (s16) (arg0->y + D_84186EA0), 2, sp1E);
     BattleUi_SetPrimColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
 }
 
 /* Dispatches HUD digit-sheet numeric rendering for widgets 1, 9, 10, 11, 12, 13, 21, and 22. */
-void BattleUi_DrawNumbersWidget(unk_3ADCA0 *arg0) {
-    if (arg0->unk_08 & 1) {
+void BattleUi_DrawNumbersWidget(BattlePanel *arg0) {
+    if (arg0->flags & 1) {
         return;
     }
-    if (arg0->unk_08 & 2) {
+    if (arg0->flags & 2) {
         return;
     }
-    if (arg0->unk_08 & 0x10) {
+    if (arg0->flags & 0x10) {
         return;
     }
-    switch (arg0->unk_00) {
+    switch (arg0->kind) {
         case 1:
             BattleUi_DrawActiveHpBoxNumbers(arg0);
             break;
@@ -1894,7 +1891,7 @@ void BattleUi_DrawNameLabel(u16 x, u16 y, u8 kind, u16 id, char *name) {
 }
 
 /* Draws the trainer's name in widget 0, tinting it magenta (#FF64FF) when the active Pokemon has an illegal move. */
-void BattleUi_DrawTrainerNameText(unk_3ADCA0 *arg0) {
+void BattleUi_DrawTrainerNameText(BattlePanel *arg0) {
     u8 sp1F[4];
     u8 temp_a0;
     BattleSnapshotDisplayState *temp_v0;
@@ -1908,25 +1905,25 @@ void BattleUi_DrawTrainerNameText(unk_3ADCA0 *arg0) {
         Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     }
     Font_PrintfAligned(
-        arg0->unk_0A + D_84186BBC,
-        arg0->unk_0C + D_84186BC0,
+        arg0->x + D_84186BBC,
+        arg0->y + D_84186BC0,
         1,
         sBattleTeams[sp1F[3]]->trainerName);
     Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
 }
 
 /* Draws the active Pokemon's nickname and gender glyph in widget 1 from sSideDisplayStates. */
-void BattleUi_DrawActiveMonNameText(unk_3ADCA0 *arg0) {
+void BattleUi_DrawActiveMonNameText(BattlePanel *arg0) {
     BattleSnapshotDisplayState *temp_v0;
 
     temp_v0 = BattleHud_GetSideDisplayState(arg0->unk_01);
-    BattleUi_DrawNicknameWithGender((arg0->unk_0A + D_84186BBC) & 0xFFFF, (arg0->unk_0C + D_84186BC0) & 0xFFFF, temp_v0->species, temp_v0->dvs, temp_v0->name);
+    BattleUi_DrawNicknameWithGender((arg0->x + D_84186BBC) & 0xFFFF, (arg0->y + D_84186BC0) & 0xFFFF, temp_v0->species, temp_v0->dvs, temp_v0->name);
 }
 
 extern s32 Move_GetName(u8);
 
 /* Draws up to 4 move names in widget 9, tinting illegal move slots magenta (#FF64FF) per illegalMoveMasks. */
-void BattleUi_DrawMoveMenuNamesText(unk_3ADCA0 *arg0) {
+void BattleUi_DrawMoveMenuNamesText(BattlePanel *arg0) {
     s32 i;
     u8 index;
     u8 move_id;
@@ -1948,7 +1945,7 @@ void BattleUi_DrawMoveMenuNamesText(unk_3ADCA0 *arg0) {
         } else {
             Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         }
-        Font_PrintfAligned(arg0->unk_0A + D_84186C7C[i], arg0->unk_0C + D_84186C84[i], 1, Move_GetName(move_id));
+        Font_PrintfAligned(arg0->x + D_84186C7C[i], arg0->y + D_84186C84[i], 1, Move_GetName(move_id));
     }
     Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
 }
@@ -1956,27 +1953,27 @@ void BattleUi_DrawMoveMenuNamesText(unk_3ADCA0 *arg0) {
 extern s32 Move_GetName(u8);
 extern void Font_DrawString(void *, s32, s32, s32, s32);
 /* Draws the selected move's name and drop-shadowed cached description string inside widget 10. */
-void BattleUi_DrawMoveDetailText(unk_3ADCA0 *arg0)
+void BattleUi_DrawMoveDetailText(BattlePanel *arg0)
 {
     u8 id;
     s32 text;
     u8 index;
 
     index = arg0->unk_01;
-    id = sBattleActiveMons[index]->moves[arg0->unk_04];
-    Font_DrawString(sBattleHudFontHandle, arg0->unk_0A + D_84186CB8, arg0->unk_0C + D_84186CBC, Move_GetName(id), 1);
+    id = sBattleActiveMons[index]->moves[arg0->value];
+    Font_DrawString(sBattleHudFontHandle, arg0->x + D_84186CB8, arg0->y + D_84186CBC, Move_GetName(id), 1);
     Font_SetActive(1, 0);
     text = BattleUi_GetCachedMoveDescription(id);
     Font_SetLineHeight(D_84186CD0);
     Font_SetEnvColor(20, 20, 20, 255);
-    Font_DrawString(sBattleHudFontHandle, arg0->unk_0A + D_84186CC8 + 1, arg0->unk_0C + D_84186CCC + 1, text, 1);
+    Font_DrawString(sBattleHudFontHandle, arg0->x + D_84186CC8 + 1, arg0->y + D_84186CCC + 1, text, 1);
     Font_SetEnvColor(255, 255, 255, 255);
-    Font_DrawString(sBattleHudFontHandle, arg0->unk_0A + D_84186CC8, arg0->unk_0C + D_84186CCC, text, 1);
+    Font_DrawString(sBattleHudFontHandle, arg0->x + D_84186CC8, arg0->y + D_84186CCC, text, 1);
     Font_SetActive(2, -1);
 }
 
 /* Draws up to 3 party Pokemon nicknames with gender glyphs across widget 11's columns. */
-void BattleUi_DrawNameRow(unk_3ADCA0 *row) {
+void BattleUi_DrawNameRow(BattlePanel *row) {
     s32 i;
     u16 x;
     u8 kind;
@@ -1996,7 +1993,7 @@ void BattleUi_DrawNameRow(unk_3ADCA0 *row) {
 /* mkdraft:BattleUi_DrawFullRosterNamesText begin */
 
 /* Draws up to 6 party Pokemon nicknames with gender glyphs in widget 12's 2x3 grid. */
-void BattleUi_DrawFullRosterNamesText(unk_3ADCA0 *arg0) {
+void BattleUi_DrawFullRosterNamesText(BattlePanel *arg0) {
     s32 var_s2;
     u16 var_s3;
     s32 var_s4;
@@ -2035,7 +2032,7 @@ extern s32 Move_GetName(u8);
 // slot is the active battler, and from the party record otherwise.
 
 /* Draws nickname, 4 move names, drop-shadowed species name with gender, and held item name inside widget 13. */
-void BattleUi_DrawMonDetailText(unk_3ADCA0 *state) {
+void BattleUi_DrawMonDetailText(BattlePanel *state) {
     u8 side;
     u16 row;
     s32 i;
@@ -2045,35 +2042,35 @@ void BattleUi_DrawMonDetailText(unk_3ADCA0 *state) {
     BattleMon *pokemon;
 
     side = state->unk_01;
-    pokemon = &((BattleTeam *)sBattleTeams[side])->party[state->unk_04];
+    pokemon = &((BattleTeam *)sBattleTeams[side])->party[state->value];
     row = 0;
-    Font_PrintfAligned(state->unk_0A + D_84186D98, state->unk_0C + D_84186D9C, 1, pokemon->nickname);
+    Font_PrintfAligned(state->x + D_84186D98, state->y + D_84186D9C, 1, pokemon->nickname);
     for (i = 0; i != 4; i++) {
-        if (state->unk_04 == sBattleTeams[side]->activePartyIndex) {
+        if (state->value == sBattleTeams[side]->activePartyIndex) {
             move = sBattleActiveMons[side]->moves[i];
         } else {
             move = pokemon->moves[i];
         }
-        Font_DrawString(sBattleHudFontHandle, state->unk_0A + D_84186DA8, state->unk_0C + D_84186DAC + row, Move_GetName(move), 1);
+        Font_DrawString(sBattleHudFontHandle, state->x + D_84186DA8, state->y + D_84186DAC + row, Move_GetName(move), 1);
         row = row + 23;
     }
     Font_SetActive(1, 0);
-    if (state->unk_04 == sBattleTeams[side]->activePartyIndex) {
+    if (state->value == sBattleTeams[side]->activePartyIndex) {
         name = sBattleActiveMons[side]->species;
     } else {
         name = pokemon->species;
     }
     image = Item_GetName(pokemon->heldItem);
     Font_SetEnvColor(20, 20, 20, 255);
-    BattleUi_DrawNameLabel((state->unk_0A + D_84186DA0 + 1) & 0xFFFF,
-                           (state->unk_0C + D_84186DA4 + 1) & 0xFFFF,
+    BattleUi_DrawNameLabel((state->x + D_84186DA0 + 1) & 0xFFFF,
+                           (state->y + D_84186DA4 + 1) & 0xFFFF,
                            pokemon->species, pokemon->dvs, (char *)Pokemon_GetSpeciesName(name));
-    Font_PrintfAligned(state->unk_0A + D_84186DB0 + 1, state->unk_0C + D_84186DB4 + 1, 1, (void *)image);
+    Font_PrintfAligned(state->x + D_84186DB0 + 1, state->y + D_84186DB4 + 1, 1, (void *)image);
     Font_SetEnvColor(255, 255, 255, 255);
-    BattleUi_DrawNameLabel((state->unk_0A + D_84186DA0) & 0xFFFF,
-                           (state->unk_0C + D_84186DA4) & 0xFFFF,
+    BattleUi_DrawNameLabel((state->x + D_84186DA0) & 0xFFFF,
+                           (state->y + D_84186DA4) & 0xFFFF,
                            pokemon->species, pokemon->dvs, (char *)Pokemon_GetSpeciesName(name));
-    Font_PrintfAligned(state->unk_0A + D_84186DB0, state->unk_0C + D_84186DB4, 1, (void *)image);
+    Font_PrintfAligned(state->x + D_84186DB0, state->y + D_84186DB4, 1, (void *)image);
     Font_SetActive(2, -1);
 }
 /* mkdraft:BattleUi_DrawMonDetailText end */
@@ -2091,7 +2088,7 @@ void BattleUi_DrawQuitDialogText(struct R { u8 pad[10]; s16 x; s16 y; } *arg0) {
 }
 
 /* Formats and draws the active choice error string (bank 0x10 via sChoiceErrorTextIds) with the active Pokemon's nickname inside widget 15. */
-void BattleUi_DrawChoiceErrorText(unk_3ADCA0 *arg0) {
+void BattleUi_DrawChoiceErrorText(BattlePanel *arg0) {
     u8 index;
     u8 sp20[0x28];
 
@@ -2101,10 +2098,10 @@ void BattleUi_DrawChoiceErrorText(unk_3ADCA0 *arg0) {
         sp20 + 4,
         0x28,
         0x10,
-        sChoiceErrorTextIds[arg0->unk_04]);
+        sChoiceErrorTextIds[arg0->value]);
     Font_PrintfAligned(
-        arg0->unk_0A + D_84186DF0,
-        arg0->unk_0C + D_84186DFC,
+        arg0->x + D_84186DF0,
+        arg0->y + D_84186DFC,
         1,
         sp20 + 4);
 }
@@ -2113,7 +2110,7 @@ void BattleUi_DrawChoiceErrorText(unk_3ADCA0 *arg0) {
 extern s16 D_84186E10, D_84186E14;
 
 /* Draws up to 3 lines of the active BattleSnapshotText narration block inside widget 16. */
-void BattleUi_DrawBattleText(unk_3ADCA0 *arg0) {
+void BattleUi_DrawBattleText(BattlePanel *arg0) {
     BattleSnapshotText *pool;
     u32 acc;
     s32 cnt;
@@ -2129,8 +2126,8 @@ void BattleUi_DrawBattleText(unk_3ADCA0 *arg0) {
         ret = Text_CountLines(pool->lines[i]);
         cnt += ret;
         if (cnt < 4) {
-            Font_Printf(arg0->unk_0A + D_84186E10,
-                          arg0->unk_0C + D_84186E14 + acc * sMessageBoxLineHeight,
+            Font_Printf(arg0->x + D_84186E10,
+                          arg0->y + D_84186E14 + acc * sMessageBoxLineHeight,
                           (s32 *)pool->lines[i]);
         }
     }
@@ -2139,7 +2136,7 @@ void BattleUi_DrawBattleText(unk_3ADCA0 *arg0) {
 
 extern s16 D_84186E10, D_84186E14;
 /* Draws the active BattleSnapshotDialogue text string inside widget 17. */
-void BattleUi_DrawTrainerDialogueText(unk_3ADCA0 *arg0) {
+void BattleUi_DrawTrainerDialogueText(BattlePanel *arg0) {
     struct S {
         BattleSnapshotDialogue *resource;
         s32 pad;
@@ -2147,31 +2144,31 @@ void BattleUi_DrawTrainerDialogueText(unk_3ADCA0 *arg0) {
 
     local.resource = BattleSnapshot_GetActiveDialogue();
     Font_SetLineHeight(sMessageBoxLineHeight);
-    Font_Printf(arg0->unk_0A + D_84186E10, arg0->unk_0C + D_84186E14, local.resource->text);
+    Font_Printf(arg0->x + D_84186E10, arg0->y + D_84186E14, local.resource->text);
 }
 
 #ifndef VERSION_JP
 /* Scrolls and wraps the demo-mode no-controller notice (bank 0x16, entry 0) horizontally across widget 27. */
-void BattleUi_DrawDemoNoControllerMarquee(unk_3ADCA0 *arg0) {
+void BattleUi_DrawDemoNoControllerMarquee(BattlePanel *arg0) {
     s32 resource = Text_GetString(0x16, 0);
-    arg0->unk_0A = arg0->unk_0A - 1;
-    if (arg0->unk_0A < -(s32)sDemoMarqueeWrapWidth) {
-        arg0->unk_0A = 0;
+    arg0->x = arg0->x - 1;
+    if (arg0->x < -(s32)sDemoMarqueeWrapWidth) {
+        arg0->x = 0;
     }
-    Font_Printf(arg0->unk_0A, arg0->unk_0C, (s32 *)resource);
-    Font_Printf(arg0->unk_0A + sDemoMarqueeWrapWidth, arg0->unk_0C, (s32 *)resource);
+    Font_Printf(arg0->x, arg0->y, (s32 *)resource);
+    Font_Printf(arg0->x + sDemoMarqueeWrapWidth, arg0->y, (s32 *)resource);
 }
 #endif
 
 /* mkdraft:BattleUi_DrawTextWidget begin */
 
 /* Dispatches text rendering for HUD widgets 0, 1, 4-17, and 27 when visible and not faded or static-masked. */
-void BattleUi_DrawTextWidget(unk_3ADCA0 *arg0) {
+void BattleUi_DrawTextWidget(BattlePanel *arg0) {
     u8 flags;
 
-    flags = arg0->unk_08;
+    flags = arg0->flags;
     if ((flags & 1) == 0 && (flags & 2) == 0 && (flags & 0x10) == 0) {
-        switch (arg0->unk_00) {
+        switch (arg0->kind) {
         case 0:
             BattleUi_DrawTrainerNameText(arg0);
             break;
@@ -2179,28 +2176,28 @@ void BattleUi_DrawTextWidget(unk_3ADCA0 *arg0) {
             BattleUi_DrawActiveMonNameText(arg0);
             break;
         case 4:
-            Font_Printf(arg0->unk_0A + D_84186C20,
-                          arg0->unk_0C + D_84186C28,
+            Font_Printf(arg0->x + D_84186C20,
+                          arg0->y + D_84186C28,
                           Text_GetString(0x10, 0));
             break;
         case 5:
-            Font_Printf(arg0->unk_0A + D_84186C20,
-                          arg0->unk_0C + D_84186C28,
+            Font_Printf(arg0->x + D_84186C20,
+                          arg0->y + D_84186C28,
                           Text_GetString(0x10, 4));
             break;
         case 6:
-            Font_Printf(arg0->unk_0A + D_84186C20,
-                          arg0->unk_0C + D_84186C28,
+            Font_Printf(arg0->x + D_84186C20,
+                          arg0->y + D_84186C28,
                           Text_GetString(0x10, 3));
             break;
         case 7:
-            Font_Printf(arg0->unk_0A + D_84186C24,
-                          arg0->unk_0C + D_84186C28,
+            Font_Printf(arg0->x + D_84186C24,
+                          arg0->y + D_84186C28,
                           Text_GetString(0x10, 1));
             break;
         case 8:
-            Font_Printf(arg0->unk_0A + D_84186C24,
-                          arg0->unk_0C + D_84186C28,
+            Font_Printf(arg0->x + D_84186C24,
+                          arg0->y + D_84186C28,
                           Text_GetString(0x10, 2));
             break;
         case 9:
@@ -2242,7 +2239,7 @@ void BattleUi_DrawTextWidget(unk_3ADCA0 *arg0) {
 
 extern s16 D_84186D20, D_84186D24, D_84186D28;
 /* Draws the two shadowed 1px vertical column dividers inside widget 11 (<=3 or co-op roster). */
-void BattlePanel_DrawVerticalBorders(unk_3ADCA0 *state) {
+void BattlePanel_DrawVerticalBorders(BattlePanel *state) {
     u16 x;
     u16 y;
     x = state->unk_12 + D_84186D20;
@@ -2250,7 +2247,7 @@ void BattlePanel_DrawVerticalBorders(unk_3ADCA0 *state) {
     BattleUi_SetFillColor(0, 0, 0, 1);
     gDPFillRectangle(D_800D0510++, x, y, x, y + D_84186D28 - 1);
     gDPFillRectangle(D_800D0510++, x + 67, y, x + 67, y + D_84186D28 - 1);
-    BattleUi_SetFillColor(state->unk_22, state->unk_23, state->unk_24, 1);
+    BattleUi_SetFillColor(state->r, state->g, state->b, 1);
     x++;
     gDPFillRectangle(D_800D0510++, x, y, x, y + D_84186D28 - 1);
     gDPFillRectangle(D_800D0510++, x + 67, y, x + 67, y + D_84186D28 - 1);
@@ -2258,7 +2255,7 @@ void BattlePanel_DrawVerticalBorders(unk_3ADCA0 *state) {
 
 extern s16 D_84186D20, D_84186D24, D_84186D2C, D_84186D30, D_84186D34, D_84186D38;
 /* Draws the shadowed 1px vertical column and horizontal row dividers inside widget 12 (4-6 mon roster). */
-void BattlePanel_DrawColumnAndRowBorders(unk_3ADCA0 *state) {
+void BattlePanel_DrawColumnAndRowBorders(BattlePanel *state) {
     u16 x;
     u16 horizontal_x;
     u16 y;
@@ -2272,7 +2269,7 @@ void BattlePanel_DrawColumnAndRowBorders(unk_3ADCA0 *state) {
     gDPFillRectangle(D_800D0510++, x, y, x, y + D_84186D2C - 1);
     gDPFillRectangle(D_800D0510++, x + 67, y, x + 67, y + D_84186D2C - 1);
     gDPFillRectangle(D_800D0510++, horizontal_x, horizontal_y, horizontal_x + D_84186D38 - 1, horizontal_y);
-    BattleUi_SetFillColor(state->unk_22, state->unk_23, state->unk_24, 1);
+    BattleUi_SetFillColor(state->r, state->g, state->b, 1);
     x++;
     horizontal_y++;
     gDPFillRectangle(D_800D0510++, x, y, x, y + D_84186D2C - 1);
@@ -2282,15 +2279,15 @@ void BattlePanel_DrawColumnAndRowBorders(unk_3ADCA0 *state) {
 
 extern s16 D_84186DB8, D_84186DBC, D_84186DC0, D_84186DC4, D_84186DC8, D_84186DCC, D_84186DD0, D_84186DD4;
 /* Draws the shadowed vertical and 3 horizontal divider lines inside widget 13 (party Pokemon detail card). */
-void BattlePanel_DrawGridBorders(unk_3ADCA0 *state) {
+void BattlePanel_DrawGridBorders(BattlePanel *state) {
     enum { VERTICAL_Y, FIRST_ROW_Y, SECOND_ROW_Y, THIRD_ROW_Y, VERTICAL_X, HORIZONTAL_X };
     u16 coordinates[6];
-    coordinates[VERTICAL_X] = state->unk_0A + D_84186DB8;
-    coordinates[VERTICAL_Y] = state->unk_0C + D_84186DBC;
-    coordinates[HORIZONTAL_X] = state->unk_0A + D_84186DC4;
-    coordinates[FIRST_ROW_Y] = state->unk_0C + D_84186DC8;
-    coordinates[SECOND_ROW_Y] = state->unk_0C + D_84186DCC;
-    coordinates[THIRD_ROW_Y] = state->unk_0C + D_84186DD0;
+    coordinates[VERTICAL_X] = state->x + D_84186DB8;
+    coordinates[VERTICAL_Y] = state->y + D_84186DBC;
+    coordinates[HORIZONTAL_X] = state->x + D_84186DC4;
+    coordinates[FIRST_ROW_Y] = state->y + D_84186DC8;
+    coordinates[SECOND_ROW_Y] = state->y + D_84186DCC;
+    coordinates[THIRD_ROW_Y] = state->y + D_84186DD0;
     BattleUi_SetFillColor(0, 0, 0, 1);
     gDPFillRectangle(D_800D0510++, coordinates[VERTICAL_X], coordinates[VERTICAL_Y],
                      coordinates[VERTICAL_X], coordinates[VERTICAL_Y] + D_84186DC0 - 1);
@@ -2300,7 +2297,7 @@ void BattlePanel_DrawGridBorders(unk_3ADCA0 *state) {
                      coordinates[HORIZONTAL_X] + D_84186DD4 - 1, coordinates[SECOND_ROW_Y]);
     gDPFillRectangle(D_800D0510++, coordinates[HORIZONTAL_X], coordinates[THIRD_ROW_Y],
                      coordinates[HORIZONTAL_X] + D_84186DD4 - 1, coordinates[THIRD_ROW_Y]);
-    BattleUi_SetFillColor(state->unk_22, state->unk_23, state->unk_24, 1);
+    BattleUi_SetFillColor(state->r, state->g, state->b, 1);
     coordinates[VERTICAL_X]++;
     coordinates[FIRST_ROW_Y]++;
     coordinates[SECOND_ROW_Y]++;
@@ -2316,13 +2313,13 @@ void BattlePanel_DrawGridBorders(unk_3ADCA0 *state) {
 }
 
 /* Dispatches 1px interior divider line drawing for widgets 11, 12, and 13 under fill mode D_80094DE0. */
-void BattleUi_DrawPanelDividersWidget(unk_3ADCA0 *arg0) {
+void BattleUi_DrawPanelDividersWidget(BattlePanel *arg0) {
     u8 temp_v0;
     u8 temp_v0_2;
 
-    temp_v0 = arg0->unk_08;
+    temp_v0 = arg0->flags;
     if (!(temp_v0 & 1) && !(temp_v0 & 2)) {
-        temp_v0_2 = arg0->unk_00;
+        temp_v0_2 = arg0->kind;
         switch (temp_v0_2) {                        /* irregular */
         case 11:
             BattlePanel_DrawVerticalBorders(arg0);
@@ -2338,10 +2335,10 @@ void BattleUi_DrawPanelDividersWidget(unk_3ADCA0 *arg0) {
 }
 
 /* Sets prim color and draws widget 18's trainer dialogue portrait when visible. */
-void BattleUi_DrawTrainerPortraitWidget(unk_3ADCA0 *arg0) {
-    if (!(arg0->unk_08 & 1) && (arg0->unk_00 == 0x12)) {
-        BattleUi_SetPrimColor(arg0->unk_22, arg0->unk_23, arg0->unk_24, arg0->unk_25);
-        BattleUi_DrawTrainerPortrait(arg0->unk_0A, arg0->unk_0C, arg0->unk_0E, arg0->unk_10);
+void BattleUi_DrawTrainerPortraitWidget(BattlePanel *arg0) {
+    if (!(arg0->flags & 1) && (arg0->kind == 0x12)) {
+        BattleUi_SetPrimColor(arg0->r, arg0->g, arg0->b, arg0->a);
+        BattleUi_DrawTrainerPortrait(arg0->x, arg0->y, arg0->width, arg0->height);
     }
 }
 
@@ -2404,9 +2401,9 @@ void func_84145B24(void) {
 }
 
 /* Dispatches edge/coverage fill rectangles for visible widgets (0-2, 4-18) before panel dividers. */
-void BattleUi_DrawWidgetClearRects(unk_3ADCA0 *arg0) {
-    if (arg0->unk_08 & 1) return;
-    switch (arg0->unk_00) {
+void BattleUi_DrawWidgetClearRects(BattlePanel *arg0) {
+    if (arg0->flags & 1) return;
+    switch (arg0->kind) {
     case 0:
     case 1:
     case 2:
@@ -2590,51 +2587,51 @@ u8 *BattleUi_GetWidget(u8 arg0, u8 arg1, u8 arg2) {
 /* mkdraft:BattleUi_GetWidget end */
 
 /* Sets default screen rect (23/230, 17/207, 69x18) for widget 0 (trainer nameplate). */
-void BattleUi_InitNameplateLayout(unk_3ADCA0 *arg0) {
+void BattleUi_InitNameplateLayout(BattlePanel *arg0) {
     u8 index = arg0->unk_01;
-    arg0->unk_0A = sSideBoxBaseX[index];
-    arg0->unk_0C = sNameplateBaseY[index];
-    arg0->unk_0E = D_84186BB4;
-    arg0->unk_10 = D_84186BB8;
+    arg0->x = sSideBoxBaseX[index];
+    arg0->y = sNameplateBaseY[index];
+    arg0->width = D_84186BB4;
+    arg0->height = D_84186BB8;
 }
 
 /* Sets selection-mode screen rect (23/230, 32/162, 69x48) for widget 1 (active Pokemon HP box). */
-void BattleUi_InitHpBoxLayout(unk_3ADCA0 *arg0) {
+void BattleUi_InitHpBoxLayout(BattlePanel *arg0) {
     u8 index = arg0->unk_01;
-    arg0->unk_0A = sSideBoxBaseX[index];
-    arg0->unk_0C = D_84186BC4[index];
-    arg0->unk_0E = D_84186BB4;
-    arg0->unk_10 = D_84186BC8;
+    arg0->x = sSideBoxBaseX[index];
+    arg0->y = D_84186BC4[index];
+    arg0->width = D_84186BB4;
+    arg0->height = D_84186BC8;
 }
 
 /* Sets default screen rect (23/261, 77/127, 38x38) for widget 2 (3D Pokemon portrait frame). */
-void BattleUi_InitPortraitLayout(unk_3ADCA0 *arg0) {
+void BattleUi_InitPortraitLayout(BattlePanel *arg0) {
     u8 index = arg0->unk_01;
-    arg0->unk_0A = sPortraitBaseX[index];
-    arg0->unk_0C = D_84186BA4[index];
-    arg0->unk_0E = D_84186BA8;
-    arg0->unk_10 = D_84186BA8;
+    arg0->x = sPortraitBaseX[index];
+    arg0->y = D_84186BA4[index];
+    arg0->width = D_84186BA8;
+    arg0->height = D_84186BA8;
 }
 
 /* Sets default screen origin (23/256, 115/119) for widget 3 (party Poke Ball indicator row). */
-void BattleUi_InitPokeBallRowLayout(unk_3ADCA0 *arg0) {
+void BattleUi_InitPokeBallRowLayout(BattlePanel *arg0) {
     u8 index = arg0->unk_01;
-    arg0->unk_0A = sPokeBallRowBaseX[index];
-    arg0->unk_0C = D_84186BF8[index];
+    arg0->x = sPokeBallRowBaseX[index];
+    arg0->y = D_84186BF8[index];
 }
 
 /* Sets default screen origin (x, y) for command pill widgets 4-8 by column slot (0-2) and side. */
-void BattleUi_InitCommandButtonLayout(unk_3ADCA0 *arg0, u8 arg1) {
+void BattleUi_InitCommandButtonLayout(BattlePanel *arg0, u8 arg1) {
     u8 index = arg0->unk_01;
-    arg0->unk_0A = sCommandButtonBaseX[arg1][index];
-    arg0->unk_0C = sCommandButtonBaseY[index];
+    arg0->x = sCommandButtonBaseX[arg1][index];
+    arg0->y = sCommandButtonBaseY[index];
 }
 
 /* Sets default screen origin (106/36, 17/167) and 4 move-pill relative offsets for widget 9 (4-move overlay). */
-void BattleUi_InitMoveMenuLayout(unk_3ADCA0 *arg0) {
+void BattleUi_InitMoveMenuLayout(BattlePanel *arg0) {
     u8 index = arg0->unk_01;
-    arg0->unk_0A = sMoveMenuBaseX[index];
-    arg0->unk_0C = D_84186C30[index];
+    arg0->x = sMoveMenuBaseX[index];
+    arg0->y = D_84186C30[index];
     arg0->unk_12 = sMoveMenuPillOffsetX;
     arg0->unk_14 = D_84186C3C;
     arg0->unk_16 = D_84186C36;
@@ -2646,59 +2643,59 @@ void BattleUi_InitMoveMenuLayout(unk_3ADCA0 *arg0) {
 }
 
 /* Sets default screen rect (94/53, 17/159, 175x66) for widget 10 (move detail popup). */
-void BattleUi_InitMoveDetailLayout(unk_3ADCA0 *arg0) {
+void BattleUi_InitMoveDetailLayout(BattlePanel *arg0) {
     u8 index = arg0->unk_01;
-    arg0->unk_0A = sMoveDetailBaseX[index];
-    arg0->unk_0C = D_84186C90[index];
-    arg0->unk_0E = D_84186C94;
-    arg0->unk_10 = D_84186C98;
+    arg0->x = sMoveDetailBaseX[index];
+    arg0->y = D_84186C90[index];
+    arg0->width = D_84186C94;
+    arg0->height = D_84186C98;
 }
 
 /* Sets default screen rect (207x52) and anchor coordinates for widget 11 (<=3 or co-op roster), adjusting Y for 1v1 side 1 vs 2v2 co-op. */
-void BattleUi_InitSmallRosterLayout(unk_3ADCA0 *arg0) {
+void BattleUi_InitSmallRosterLayout(BattlePanel *arg0) {
     u8 index = arg0->unk_01;
     u8 subindex = arg0->unk_02[0];
-    arg0->unk_0A = sRosterPanelBaseX[index];
+    arg0->x = sRosterPanelBaseX[index];
     if (index == 1 && subindex == 0 && sBattleTeams[index]->trainerType == 1) {
-        arg0->unk_0C = D_84186CDE;
+        arg0->y = D_84186CDE;
     } else {
-        arg0->unk_0C = D_84186CD8[index * 2 + subindex];
+        arg0->y = D_84186CD8[index * 2 + subindex];
     }
-    arg0->unk_12 = arg0->unk_0A;
-    arg0->unk_14 = arg0->unk_0C;
-    arg0->unk_0E = D_84186CE4;
-    arg0->unk_10 = D_84186CE8;
+    arg0->unk_12 = arg0->x;
+    arg0->unk_14 = arg0->y;
+    arg0->width = D_84186CE4;
+    arg0->height = D_84186CE8;
 }
 
 /* Sets default screen rect (92/23, 17/127, 207x98) and anchor coordinates for widget 12 (4-6 mon roster grid). */
-void BattleUi_InitFullRosterLayout(unk_3ADCA0 *arg0) {
+void BattleUi_InitFullRosterLayout(BattlePanel *arg0) {
     s32 index;
 
     index = arg0->unk_01;
-    arg0->unk_0A = sRosterPanelBaseX[index];
-    arg0->unk_0C = D_84186CE0[index];
-    arg0->unk_0E = D_84186CE4;
-    arg0->unk_10 = D_84186CEC;
-    arg0->unk_12 = arg0->unk_0A;
-    arg0->unk_14 = arg0->unk_0C;
+    arg0->x = sRosterPanelBaseX[index];
+    arg0->y = D_84186CE0[index];
+    arg0->width = D_84186CE4;
+    arg0->height = D_84186CEC;
+    arg0->unk_12 = arg0->x;
+    arg0->unk_14 = arg0->y;
 }
 
 /* Sets default screen rect (94/67, 17/125, 161x100) for widget 13 (party Pokemon detail card). */
-void BattleUi_InitMonDetailLayout(unk_3ADCA0 *arg0) {
+void BattleUi_InitMonDetailLayout(BattlePanel *arg0) {
     u8 index = arg0->unk_01;
-    arg0->unk_0A = sMonDetailBaseX[index];
-    arg0->unk_0C = D_84186D40[index];
-    arg0->unk_0E = D_84186D44;
-    arg0->unk_10 = D_84186D48;
+    arg0->x = sMonDetailBaseX[index];
+    arg0->y = D_84186D40[index];
+    arg0->width = D_84186D44;
+    arg0->height = D_84186D48;
 }
 
 /* Sets default screen rect (92/26, 17/175, 204x50) and NO/YES cursor positions for widgets 14 (QUIT?) and 15 (choice error). */
-void BattleUi_InitDialogLayout(unk_3ADCA0 *arg0) {
+void BattleUi_InitDialogLayout(BattlePanel *arg0) {
     u8 index = arg0->unk_01;
-    arg0->unk_0A = sDialogPanelBaseX[index];
-    arg0->unk_0C = D_84186DDC[index];
-    arg0->unk_0E = sDialogPanelWidth;
-    arg0->unk_10 = D_84186DE4;
+    arg0->x = sDialogPanelBaseX[index];
+    arg0->y = D_84186DDC[index];
+    arg0->width = sDialogPanelWidth;
+    arg0->height = D_84186DE4;
     arg0->unk_12 = sQuitOptionOffsetsX[0] - sQuitCursorWidth;
     arg0->unk_14 = D_84186DF8;
     arg0->unk_16 = sQuitOptionOffsetsX[1] - sQuitCursorWidth;
@@ -2706,20 +2703,20 @@ void BattleUi_InitDialogLayout(unk_3ADCA0 *arg0) {
 }
 
 /* Sets default screen rect (32, 172, 258x50) for widgets 16 (battle text box) and 17 (trainer dialogue box). */
-void BattleUi_InitMessageBoxLayout(unk_3ADCA0 *arg0) {
-    arg0->unk_0A = sMessageBoxBaseX;
-    arg0->unk_0C = D_84186E04;
-    arg0->unk_0E = D_84186E08;
-    arg0->unk_10 = D_84186E0C;
+void BattleUi_InitMessageBoxLayout(BattlePanel *arg0) {
+    arg0->x = sMessageBoxBaseX;
+    arg0->y = D_84186E04;
+    arg0->width = D_84186E08;
+    arg0->height = D_84186E0C;
 }
 
 /* Sets default screen rect (94/180, 69/162, 48x11) and icon offsets for widget 19 (move menu R-button hint box). */
-void BattleUi_InitMoveHintLayout(unk_3ADCA0 *arg0) {
+void BattleUi_InitMoveHintLayout(BattlePanel *arg0) {
     u8 index = arg0->unk_01;
-    arg0->unk_0A = sMoveHintBaseX[index];
-    arg0->unk_0C = D_84186E30[index];
-    arg0->unk_0E = D_84186E34;
-    arg0->unk_10 = D_84186E38;
+    arg0->x = sMoveHintBaseX[index];
+    arg0->y = D_84186E30[index];
+    arg0->width = D_84186E34;
+    arg0->height = D_84186E38;
     arg0->unk_12 = D_84186E3C;
     arg0->unk_14 = D_84186E40[index];
     arg0->unk_16 = D_84186E44;
@@ -2727,7 +2724,7 @@ void BattleUi_InitMoveHintLayout(unk_3ADCA0 *arg0) {
 }
 
 /* Sets default screen rect and icon offsets for widget 20 (roster R-button hint box), adapting to 1v1 (<=3 vs 4-6) or 2v2 co-op. */
-void BattleUi_InitRosterHintLayout(unk_3ADCA0 *arg0) {
+void BattleUi_InitRosterHintLayout(BattlePanel *arg0) {
     u8 temp_v0;
     BattleTeam **temp_v1;
     s32 temp_a1;
@@ -2738,24 +2735,24 @@ void BattleUi_InitRosterHintLayout(unk_3ADCA0 *arg0) {
     temp_a1 = temp_v0 * 2;
     if ((*temp_v1)->trainerType == 1) {
         temp_a1_2 = temp_v0 * 2;
-        arg0->unk_0A = sRosterHint1v1BaseX[temp_v0];
+        arg0->x = sRosterHint1v1BaseX[temp_v0];
         if ((*temp_v1)->pickedCount < 4) {
-            arg0->unk_0C = D_84186E50[temp_v0];
+            arg0->y = D_84186E50[temp_v0];
         } else {
-            arg0->unk_0C = D_84186E54[temp_v0];
+            arg0->y = D_84186E54[temp_v0];
         }
-        arg0->unk_0E = D_84186E60;
-        arg0->unk_10 = D_84186E38;
+        arg0->width = D_84186E60;
+        arg0->height = D_84186E38;
         arg0->unk_12 = D_84186E6C;
         arg0->unk_14 = D_84186E70[temp_v0];
         arg0->unk_16 = D_84186E74;
         arg0->unk_18 = D_84186E78[temp_v0];
         return;
     }
-    arg0->unk_0A = sRosterHintCoopBaseX[temp_v0];
-    arg0->unk_0C = D_84186E5C[temp_v0];
-    arg0->unk_0E = D_84186E64;
-    arg0->unk_10 = D_84186E68;
+    arg0->x = sRosterHintCoopBaseX[temp_v0];
+    arg0->y = D_84186E5C[temp_v0];
+    arg0->width = D_84186E64;
+    arg0->height = D_84186E68;
     arg0->unk_12 = D_84186E7C;
     arg0->unk_14 = D_84186E80;
     arg0->unk_16 = D_84186E84;
@@ -2763,69 +2760,69 @@ void BattleUi_InitRosterHintLayout(unk_3ADCA0 *arg0) {
 }
 
 /* Sets default screen rect (61/230, 81/152, 31x9) for widget 22 (per-turn countdown timer). */
-void BattleUi_InitTurnTimerLayout(unk_3ADCA0 *arg0) {
+void BattleUi_InitTurnTimerLayout(BattlePanel *arg0) {
     u8 index = arg0->unk_01;
-    arg0->unk_0A = sTurnTimerBaseX[index];
-    arg0->unk_0C = D_84186E90[index];
-    arg0->unk_0E = D_84186E94;
-    arg0->unk_10 = D_84186E98;
+    arg0->x = sTurnTimerBaseX[index];
+    arg0->y = D_84186E90[index];
+    arg0->width = D_84186E94;
+    arg0->height = D_84186E98;
 }
 
 /* Sets default screen rect (264, 96, 35x17) for widget 21 (total match timer). */
-void BattleUi_InitMatchTimerLayout(unk_3ADCA0 *arg0) {
-    arg0->unk_0A = sMatchTimerBaseX;
-    arg0->unk_0C = D_84186EA8;
-    arg0->unk_0E = D_84186EAC;
-    arg0->unk_10 = D_84186EB0;
+void BattleUi_InitMatchTimerLayout(BattlePanel *arg0) {
+    arg0->x = sMatchTimerBaseX;
+    arg0->y = D_84186EA8;
+    arg0->width = D_84186EAC;
+    arg0->height = D_84186EB0;
 }
 
 /* Sets default screen rect (42/230, 124, 48x48) for widget 18 (trainer dialogue portrait). */
-void BattleUi_InitTrainerPortraitLayout(unk_3ADCA0 *arg0) {
+void BattleUi_InitTrainerPortraitLayout(BattlePanel *arg0) {
     u8 index = arg0->unk_01;
-    arg0->unk_0A = sTrainerPortraitBaseX[index];
-    arg0->unk_0C = D_84186E20;
-    arg0->unk_0E = D_84186E24;
-    arg0->unk_10 = D_84186E28;
+    arg0->x = sTrainerPortraitBaseX[index];
+    arg0->y = D_84186E20;
+    arg0->width = D_84186E24;
+    arg0->height = D_84186E28;
 }
 
 /* Sets default screen rect (91/21, 17/125, 210x100) for unused side-colored backdrop widget 28. */
-void BattleUi_InitAuxBackdropLayout(unk_3ADCA0 *arg0) {
+void BattleUi_InitAuxBackdropLayout(BattlePanel *arg0) {
     u8 index = arg0->unk_01;
-    arg0->unk_0A = sAuxBackdropBaseX[index];
-    arg0->unk_0C = D_84186EF4[index];
-    arg0->unk_0E = D_84186EF8;
-    arg0->unk_10 = D_84186EFC;
+    arg0->x = sAuxBackdropBaseX[index];
+    arg0->y = D_84186EF4[index];
+    arg0->width = D_84186EF8;
+    arg0->height = D_84186EFC;
 }
 
 extern u16 sReplayBadgeBaseX, D_84186EDC;
 
 /* Sets default screen origin (24, 196) for widget 25 (REPLAY indicator badge). */
-void BattleUi_InitReplayBadgeLayout(unk_3ADCA0 *arg0) {
-    arg0->unk_0A = sReplayBadgeBaseX;
-    arg0->unk_0C = D_84186EDC;
+void BattleUi_InitReplayBadgeLayout(BattlePanel *arg0) {
+    arg0->x = sReplayBadgeBaseX;
+    arg0->y = D_84186EDC;
 }
 
 extern u16 sDemoLogoBaseX, D_84186EE4;
 
 /* Sets default screen origin (30, 23) for widget 26 (demo-mode Pokemon Stadium 2 logo). */
-void BattleUi_InitDemoLogoLayout(unk_3ADCA0 *arg0) {
-    arg0->unk_0A = sDemoLogoBaseX;
-    arg0->unk_0C = D_84186EE4;
+void BattleUi_InitDemoLogoLayout(BattlePanel *arg0) {
+    arg0->x = sDemoLogoBaseX;
+    arg0->y = D_84186EE4;
 }
 
 extern u16 sDemoMarqueeBaseX, D_84186EEC;
 
 #ifndef VERSION_JP
 /* Sets default screen origin (160, 200) for widget 27 (demo-mode no-controller scrolling marquee). */
-void BattleUi_InitDemoMarqueeLayout(unk_3ADCA0 *arg0) {
-    arg0->unk_0A = sDemoMarqueeBaseX;
-    arg0->unk_0C = D_84186EEC;
+void BattleUi_InitDemoMarqueeLayout(BattlePanel *arg0) {
+    arg0->x = sDemoMarqueeBaseX;
+    arg0->y = D_84186EEC;
 }
 #endif
 
 /* Dispatches default selection-mode layout initialization for widget kinds 0-22 and 25-28; arg1 shifts CHECK button slot when CANCEL is hidden. */
-void BattleUi_InitWidgetLayout(unk_3ADCA0 *arg0, s32 arg1) {
-    switch (arg0->unk_00) {
+void BattleUi_InitWidgetLayout(BattlePanel *arg0, s32 arg1) {
+    switch (arg0->kind) {
     case 0: BattleUi_InitNameplateLayout(arg0); break;
     case 1: BattleUi_InitHpBoxLayout(arg0); break;
     case 2: BattleUi_InitPortraitLayout(arg0); break;
@@ -2863,17 +2860,17 @@ void BattleUi_InitWidgetLayout(unk_3ADCA0 *arg0, s32 arg1) {
 }
 
 /* Sets battle-phase top-edge screen rect (23/230, 17, 69x48) for widget 1 (active Pokemon HP box during combat). */
-void BattleUi_InitBattleHpBoxLayout(unk_3ADCA0 *arg0) {
+void BattleUi_InitBattleHpBoxLayout(BattlePanel *arg0) {
     u8 index = arg0->unk_01;
-    arg0->unk_0A = sSideBoxBaseX[index];
-    arg0->unk_0C = sNameplateBaseY[0];
-    arg0->unk_0E = D_84186BB4;
-    arg0->unk_10 = D_84186BC8;
+    arg0->x = sSideBoxBaseX[index];
+    arg0->y = sNameplateBaseY[0];
+    arg0->width = D_84186BB4;
+    arg0->height = D_84186BC8;
 }
 
 /* Resets widget geometry to battle-phase layout (cmd 2): top-edge HP box for widget 1 and bottom box for widgets 16/17. */
-void BattleUi_InitBattlePhaseLayout(unk_3ADCA0 *arg0) {
-    switch (arg0->unk_00) {
+void BattleUi_InitBattlePhaseLayout(BattlePanel *arg0) {
+    switch (arg0->kind) {
         case 1:
             BattleUi_InitBattleHpBoxLayout(arg0);
             break;
@@ -2889,16 +2886,16 @@ void BattleUi_InitBattlePhaseLayout(unk_3ADCA0 *arg0) {
 }
 
 /* Copies an RGB triple into widget fields unk_22..unk_24 and sets alpha (unk_25) to 0xFF. */
-void BattleUi_SetWidgetColor(unk_3ADCA0 *arg0, u8 *arg1) {
-    arg0->unk_22 = arg1[0];
-    arg0->unk_23 = arg1[1];
-    arg0->unk_24 = arg1[2];
-    arg0->unk_25 = 0xFF;
+void BattleUi_SetWidgetColor(BattlePanel *arg0, u8 *arg1) {
+    arg0->r = arg1[0];
+    arg0->g = arg1[1];
+    arg0->b = arg1[2];
+    arg0->a = 0xFF;
 }
 
 /* Applies the player port, command button, neutral white, or turn-timer threshold RGB palette to a HUD widget. */
-void BattleUi_UpdateElementColor(unk_3ADCA0 *element, s32 palette_index) {
-    switch (element->unk_00) {
+void BattleUi_UpdateElementColor(BattlePanel *element, s32 palette_index) {
+    switch (element->kind) {
     case 0:
         BattleUi_SetWidgetColor(element, sNameplatePortRgbTable + BattleHud_GetSideControllerPort(element->unk_01, element->unk_02[0]) * 3);
         break;
@@ -2946,8 +2943,8 @@ void BattleUi_UpdateElementColor(unk_3ADCA0 *element, s32 palette_index) {
 }
 
 /* Configures widget animation countdown unk_09 and animation command unk_02[1] (10-13) with optional start delay arg1. */
-void BattleUi_StartWidgetAnim(unk_3ADCA0 *arg0, s32 arg1, u8 arg2) {
-    switch (arg0->unk_00) {
+void BattleUi_StartWidgetAnim(BattlePanel *arg0, s32 arg1, u8 arg2) {
+    switch (arg0->kind) {
         case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 18: case 19:
             arg0->unk_09 = sHudSlideFadeAnimFrames + arg1 - arg0->unk_09;
             break;
@@ -2975,13 +2972,13 @@ void BattleUi_StartWidgetAnim(unk_3ADCA0 *arg0, s32 arg1, u8 arg2) {
 }
 
 /* Shifts slideable widgets (0-8, 16-18) by +-100px horizontally or +-30px vertically for offscreen staging (cmd 15) or return (cmd 14). */
-void BattleUi_OffsetWidgetOffscreen(unk_3ADCA0 *arg0, u8 arg1) {
+void BattleUi_OffsetWidgetOffscreen(BattlePanel *arg0, u8 arg1) {
     s32 var0;
     s32 var1;
 
     var0 = (arg1 == 0xF) ? 1 : -1;
     var1 = (arg0->unk_01 != 0) ? 1 : -1;
-    switch (arg0->unk_00) {
+    switch (arg0->kind) {
     case 0:
     case 1:
     case 2:
@@ -2989,20 +2986,20 @@ void BattleUi_OffsetWidgetOffscreen(unk_3ADCA0 *arg0, u8 arg1) {
     case 16:
     case 17:
     case 18:
-        arg0->unk_0A += sHudHorizontalSlideDist * var0 * var1;
+        arg0->x += sHudHorizontalSlideDist * var0 * var1;
         break;
     case 4:
     case 5:
     case 6:
     case 7:
     case 8:
-        arg0->unk_0C += sHudVerticalSlideDist * var0 * var1;
+        arg0->y += sHudVerticalSlideDist * var0 * var1;
         break;
     }
 }
 
 /* Executes widget control command 1-17 (init layout, battle layout, recolor, set/clear flags, set side/value/subIndex, stop/start anim, offset, shake, flash). */
-void BattleUi_ApplyWidgetCommand(unk_3ADCA0 *arg0, u8 arg1, u32 arg2) {
+void BattleUi_ApplyWidgetCommand(BattlePanel *arg0, u8 arg1, u32 arg2) {
   if (arg0 == NULL) return;
   switch (arg1) {
   case 1:
@@ -3015,16 +3012,16 @@ void BattleUi_ApplyWidgetCommand(unk_3ADCA0 *arg0, u8 arg1, u32 arg2) {
     BattleUi_UpdateElementColor(arg0, arg2);
     break;
   case 4:
-    arg0->unk_08 |= arg2;
+    arg0->flags |= arg2;
     break;
   case 5:
-    arg0->unk_08 &= ~arg2;
+    arg0->flags &= ~arg2;
     break;
   case 6:
     arg0->unk_01 = arg2;
     break;
   case 7:
-    arg0->unk_04 = arg2;
+    arg0->value = arg2;
     break;
   case 8:
     arg0->unk_02[0] = arg2;
@@ -3036,12 +3033,12 @@ void BattleUi_ApplyWidgetCommand(unk_3ADCA0 *arg0, u8 arg1, u32 arg2) {
   case 10:
   case 13:
     BattleUi_StartWidgetAnim(arg0, arg2, arg1);
-    arg0->unk_08 &= 0xFFF7;
+    arg0->flags &= 0xFFF7;
     break;
   case 11:
   case 12:
     BattleUi_StartWidgetAnim(arg0, arg2, arg1);
-    arg0->unk_08 |= 8;
+    arg0->flags |= 8;
     break;
   case 14:
     BattleUi_OffsetWidgetOffscreen(arg0, arg1);
@@ -3069,18 +3066,18 @@ void BattleHud_SendWidgetCommand(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
 }
 
 /* Interpolates widget alpha (unk_25) across an animation duration and toggles content-hidden flag bit 1 at threshold arg2. */
-void BattleUi_StepWidgetAlpha(unk_3ADCA0 *arg0, u8 arg1, s16 arg2) {
+void BattleUi_StepWidgetAlpha(BattlePanel *arg0, u8 arg1, s16 arg2) {
     if (arg2 > 0) {
-        arg0->unk_25 = ((arg1 - arg0->unk_09) * 0xFF + 0xFF) / arg1;
-        if (arg2 == arg0->unk_09) arg0->unk_08 &= ~2;
+        arg0->a = ((arg1 - arg0->unk_09) * 0xFF + 0xFF) / arg1;
+        if (arg2 == arg0->unk_09) arg0->flags &= ~2;
     } else if (arg2 < 0) {
-        arg0->unk_25 = (arg0->unk_09 * 0xFF) / arg1;
-        if (arg0->unk_09 == -arg2) arg0->unk_08 |= 2;
-    } else arg0->unk_08 &= ~2;
+        arg0->a = (arg0->unk_09 * 0xFF) / arg1;
+        if (arg0->unk_09 == -arg2) arg0->flags |= 2;
+    } else arg0->flags &= ~2;
 }
 
 /* Advances horizontal slide animation (eased via sHorizSlideEaseSteps or linear) and alpha fade for side-sliding widgets (0-3, 18). */
-void BattleUi_StepHorizontalSlide(unk_3ADCA0 *arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4)
+void BattleUi_StepHorizontalSlide(BattlePanel *arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4)
 {
     s32 direction;
     s32 sign;
@@ -3095,13 +3092,13 @@ void BattleUi_StepHorizontalSlide(unk_3ADCA0 *arg0, s16 arg1, s16 arg2, u8 arg3,
     }
     value = arg3;
     if (value >= arg0->unk_09) {
-        arg0->unk_08 &= ~1;
+        arg0->flags &= ~1;
         if (arg2 < 0) {
-            arg0->unk_0A += sign * direction * sHorizSlideEaseStepsBase1[arg0->unk_09];
+            arg0->x += sign * direction * sHorizSlideEaseStepsBase1[arg0->unk_09];
         } else if (arg2 > 0) {
-            arg0->unk_0A += sign * direction * sHorizSlideEaseSteps[value + arg0->unk_09 * -1];
+            arg0->x += sign * direction * sHorizSlideEaseSteps[value + arg0->unk_09 * -1];
         } else {
-            arg0->unk_0A += arg1 * direction / value;
+            arg0->x += arg1 * direction / value;
         }
         BattleUi_StepWidgetAlpha(arg0, arg3, arg4);
     }
@@ -3110,7 +3107,7 @@ void BattleUi_StepHorizontalSlide(unk_3ADCA0 *arg0, s16 arg1, s16 arg2, u8 arg3,
 /* mkdraft:BattleUi_StepVerticalSlide begin */
 
 /* Advances vertical slide animation (eased via sVertSlideEaseSteps or linear) and alpha fade for command pill widgets (4-8). */
-void BattleUi_StepVerticalSlide(unk_3ADCA0 *arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4)
+void BattleUi_StepVerticalSlide(BattlePanel *arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4)
 {
     s32 direction;
     s32 sign;
@@ -3125,13 +3122,13 @@ void BattleUi_StepVerticalSlide(unk_3ADCA0 *arg0, s16 arg1, s16 arg2, u8 arg3, s
     }
     value = arg3;
     if (value >= arg0->unk_09) {
-        arg0->unk_08 &= ~1;
+        arg0->flags &= ~1;
         if (arg2 < 0) {
-            arg0->unk_0C += sign * direction * sVertSlideEaseStepsBase1[arg0->unk_09];
+            arg0->y += sign * direction * sVertSlideEaseStepsBase1[arg0->unk_09];
         } else if (arg2 > 0) {
-            arg0->unk_0C += sign * direction * sVertSlideEaseSteps[value + arg0->unk_09 * -1];
+            arg0->y += sign * direction * sVertSlideEaseSteps[value + arg0->unk_09 * -1];
         } else {
-            arg0->unk_0C += arg1 * direction / value;
+            arg0->y += arg1 * direction / value;
         }
         BattleUi_StepWidgetAlpha(arg0, arg3, arg4);
     }
@@ -3139,7 +3136,7 @@ void BattleUi_StepVerticalSlide(unk_3ADCA0 *arg0, s16 arg1, s16 arg2, u8 arg3, s
 /* mkdraft:BattleUi_StepVerticalSlide end */
 
 /* Animates widget 9's four move pill offsets spreading open or collapsing via ease tables sMoveMenuSpreadEaseY and sMoveMenuSpreadEaseX. */
-void BattleUi_StepMoveMenuSpread(unk_3ADCA0 *arg0, s16 arg1, u8 arg2, s16 arg3) {
+void BattleUi_StepMoveMenuSpread(BattlePanel *arg0, s16 arg1, u8 arg2, s16 arg3) {
     u8 index;
     if (arg2 < arg0->unk_09) return;
     index = (arg1 > 0) ? (arg2 - arg0->unk_09) : (arg0->unk_09 - 1);
@@ -3147,14 +3144,14 @@ void BattleUi_StepMoveMenuSpread(unk_3ADCA0 *arg0, s16 arg1, u8 arg2, s16 arg3) 
     arg0->unk_18 = ((s16 *)&D_84186C3C)[1] + sMoveMenuSpreadEaseY[index];
     arg0->unk_1A = ((s16 *)&sMoveMenuPillOffsetX)[2] - sMoveMenuSpreadEaseX[index];
     arg0->unk_20 = ((s16 *)&D_84186C3C)[3] - sMoveMenuSpreadEaseY[index];
-    arg0->unk_08 &= 0xFFFE;
+    arg0->flags &= 0xFFFE;
     BattleUi_StepWidgetAlpha(arg0, arg2, arg3);
 }
 
 /* mkdraft:BattleUi_StepPanelZoom begin */
 
 /* Animates windowed panels (widgets 10-17) zooming open or closed by scaling width and height about their center. */
-void BattleUi_StepPanelZoom(unk_3ADCA0 *arg0, s16 arg1, u8 arg2, u8 arg3, s32 arg4) {
+void BattleUi_StepPanelZoom(BattlePanel *arg0, s16 arg1, u8 arg2, u8 arg3, s32 arg4) {
     if (arg3 >= arg0->unk_09) {
         s16 divisor = 30;
         s16 x_step;
@@ -3162,20 +3159,20 @@ void BattleUi_StepPanelZoom(unk_3ADCA0 *arg0, s16 arg1, u8 arg2, u8 arg3, s32 ar
         u8 step_count;
 
         BattleUi_InitWidgetLayout(arg0, 0);
-        x_step = *(s16 *)&arg0->unk_0E / divisor;
-        y_step = *(s16 *)&arg0->unk_10 / divisor;
+        x_step = *(s16 *)&arg0->width / divisor;
+        y_step = *(s16 *)&arg0->height / divisor;
         if (arg2 < arg0->unk_09) {
             if (arg1 > 0) {
                 step_count = arg0->unk_09 - arg2;
             } else {
                 step_count = arg3 - arg0->unk_09 + 1;
             }
-            arg0->unk_0A += x_step * step_count;
-            arg0->unk_0C += y_step * step_count;
-            *(s16 *)&arg0->unk_0E -= x_step * step_count * 2;
-            *(s16 *)&arg0->unk_10 -= y_step * step_count * 2;
+            arg0->x += x_step * step_count;
+            arg0->y += y_step * step_count;
+            *(s16 *)&arg0->width -= x_step * step_count * 2;
+            *(s16 *)&arg0->height -= y_step * step_count * 2;
         }
-        arg0->unk_08 &= ~1;
+        arg0->flags &= ~1;
         BattleUi_StepWidgetAlpha(arg0, arg3, arg4);
     }
 }
@@ -3188,7 +3185,7 @@ void BattleUi_StepPanelZoom(unk_3ADCA0 *arg0, s16 arg1, u8 arg2, u8 arg3, s32 ar
 // modulo 32, so a step of 2 or more scales by 2^(step - 2). The width is multiplied by arg2
 // (BattleUi_StepWipeClose and BattleUi_StepWipeOpen pass 1.33f) and the rectangle is centered on the 320x240
 // screen.
-void BattleUi_StepIrisWipe(unk_3ADCA0 *arg0, s16 arg1, f32 arg2) {
+void BattleUi_StepIrisWipe(BattlePanel *arg0, s16 arg1, f32 arg2) {
     u8 step;
     u16 *image;
     u16 width;
@@ -3208,23 +3205,23 @@ void BattleUi_StepIrisWipe(unk_3ADCA0 *arg0, s16 arg1, f32 arg2) {
     } else {
         scaledWidth = 0;
     }
-    *(s16 *)&arg0->unk_0E = (f32)scaledWidth * arg2;
+    *(s16 *)&arg0->width = (f32)scaledWidth * arg2;
     if (step > 0) {
-        *(s16 *)&arg0->unk_10 = (u16)height << (step + 30);
+        *(s16 *)&arg0->height = (u16)height << (step + 30);
     } else {
-        *(s16 *)&arg0->unk_10 = 0;
+        *(s16 *)&arg0->height = 0;
     }
-    arg0->unk_25 = 0xFF;
-    arg0->unk_22 = 0;
-    arg0->unk_23 = 0;
-    arg0->unk_24 = 0;
-    arg0->unk_08 &= ~3;
-    arg0->unk_0A = (320 - *(s16 *)&arg0->unk_0E) / 2;
-    arg0->unk_0C = (240 - *(s16 *)&arg0->unk_10) / 2;
+    arg0->a = 0xFF;
+    arg0->r = 0;
+    arg0->g = 0;
+    arg0->b = 0;
+    arg0->flags &= ~3;
+    arg0->x = (320 - *(s16 *)&arg0->width) / 2;
+    arg0->y = (240 - *(s16 *)&arg0->height) / 2;
 }
 
 /* Advances mode-1 horizontal curtain wipe aperture X and width across 7 frames. */
-void BattleUi_StepHorizontalWipe(unk_3ADCA0 *arg0, s16 arg1) {
+void BattleUi_StepHorizontalWipe(BattlePanel *arg0, s16 arg1) {
     s32 var_v0;
 
     if (arg1 > 0) {
@@ -3232,19 +3229,19 @@ void BattleUi_StepHorizontalWipe(unk_3ADCA0 *arg0, s16 arg1) {
     } else {
         var_v0 = arg0->unk_09 - 1;
     }
-    arg0->unk_0A = (s16) ((var_v0 * 0xC5) / 6 - 0x25);
-    arg0->unk_0C = 0;
-    *(s16 *)&arg0->unk_0E = (s16) (0x140 - (arg0->unk_0A << 1));
-    *(s16 *)&arg0->unk_10 = 0xF0;
-    arg0->unk_22 = 0;
-    arg0->unk_23 = 0;
-    arg0->unk_24 = 0;
-    arg0->unk_25 = 0xFF;
-    arg0->unk_08 = arg0->unk_08 & 0xFFFC;
+    arg0->x = (s16) ((var_v0 * 0xC5) / 6 - 0x25);
+    arg0->y = 0;
+    *(s16 *)&arg0->width = (s16) (0x140 - (arg0->x << 1));
+    *(s16 *)&arg0->height = 0xF0;
+    arg0->r = 0;
+    arg0->g = 0;
+    arg0->b = 0;
+    arg0->a = 0xFF;
+    arg0->flags = arg0->flags & 0xFFFC;
 }
 
 /* Advances mode-2 vertical curtain wipe aperture Y and height across 7 frames. */
-void BattleUi_StepVerticalWipe(unk_3ADCA0 *arg0, s16 arg1) {
+void BattleUi_StepVerticalWipe(BattlePanel *arg0, s16 arg1) {
     s32 var_v0;
 
     if (arg1 > 0) {
@@ -3252,23 +3249,23 @@ void BattleUi_StepVerticalWipe(unk_3ADCA0 *arg0, s16 arg1) {
     } else {
         var_v0 = arg0->unk_09 - 1;
     }
-    arg0->unk_0C = (s16) ((var_v0 * 0xB8) / 6 - 0x1E);
-    arg0->unk_0A = 0;
-    *(s16 *)&arg0->unk_0E = 0x140;
-    *(s16 *)&arg0->unk_10 = (s16) (0xF0 - (arg0->unk_0C << 1));
-    arg0->unk_22 = 0;
-    arg0->unk_23 = 0;
-    arg0->unk_24 = 0;
-    arg0->unk_25 = 0xFF;
-    arg0->unk_08 = arg0->unk_08 & 0xFFFC;
+    arg0->y = (s16) ((var_v0 * 0xB8) / 6 - 0x1E);
+    arg0->x = 0;
+    *(s16 *)&arg0->width = 0x140;
+    *(s16 *)&arg0->height = (s16) (0xF0 - (arg0->y << 1));
+    arg0->r = 0;
+    arg0->g = 0;
+    arg0->b = 0;
+    arg0->a = 0xFF;
+    arg0->flags = arg0->flags & 0xFFFC;
 }
 
 /* Advances widget 23 screen wipe closing animation (cmd 10) for iris (0), horizontal (1), or vertical (2) mode. */
-void BattleUi_StepWipeClose(unk_3ADCA0 *arg0) {
+void BattleUi_StepWipeClose(BattlePanel *arg0) {
     s32 temp_v0;
 
     if (sScreenWipeAnimFrames >= arg0->unk_09) {
-        temp_v0 = arg0->unk_04;
+        temp_v0 = arg0->value;
         switch (temp_v0) {
         case 0:
             BattleUi_StepIrisWipe(arg0, 1, 1.33f);
@@ -3284,11 +3281,11 @@ void BattleUi_StepWipeClose(unk_3ADCA0 *arg0) {
 }
 
 /* Advances widget 23 screen wipe opening animation (cmd 11) for iris (0), horizontal (1), or vertical (2) mode. */
-void BattleUi_StepWipeOpen(unk_3ADCA0 *arg0) {
+void BattleUi_StepWipeOpen(BattlePanel *arg0) {
     s32 temp_v0;
 
     if (sScreenWipeAnimFrames >= arg0->unk_09) {
-        temp_v0 = arg0->unk_04;
+        temp_v0 = arg0->value;
         switch (temp_v0) {
         case 0:
             BattleUi_StepIrisWipe(arg0, -1, 1.33f);
@@ -3320,7 +3317,7 @@ void BattleUi_StepWipeOpen(unk_3ADCA0 *arg0) {
 // stack word above the copy instead of entry 10 of sEndBannerRevealRamp (which is 0 in the retail data).
 
 /* Positions widget 24 at (52, 140), populates 4 ramp offsets from sEndBannerRevealRamp, and unhides the END BATTLE banner. */
-void BattleUi_StepEndBannerReveal(unk_3ADCA0 *arg0) {
+void BattleUi_StepEndBannerReveal(BattlePanel *arg0) {
     union SavedTable {
         s32 words[5];
         s16 entries[10];
@@ -3331,8 +3328,8 @@ void BattleUi_StepEndBannerReveal(unk_3ADCA0 *arg0) {
     s32 value;
     s32 entry;
 
-    arg0->unk_0A = sEndBannerBaseX;
-    arg0->unk_0C = D_84186ED4;
+    arg0->x = sEndBannerBaseX;
+    arg0->y = D_84186ED4;
     for (offset = 12, index = 0; index != 12; index += 6, offset -= 8) {
         value = arg0->unk_09 + index;
         if (value >= 32) {
@@ -3354,15 +3351,15 @@ void BattleUi_StepEndBannerReveal(unk_3ADCA0 *arg0) {
         *(s16 *)((u8 *)arg0 + offset + 0xE) = saved_table.entries[entry];
     }
 
-    arg0->unk_08 &= ~1;
+    arg0->flags &= ~1;
 }
 /* mkdraft:BattleUi_StepEndBannerReveal end */
 
 /* mkdraft:BattleUi_StepShowAnimation begin */
 
 /* Dispatches one frame of the show/open animation (cmd 10) across widgets 0-24. */
-void BattleUi_StepShowAnimation(unk_3ADCA0 *arg0) {
-    switch (arg0->unk_00) {
+void BattleUi_StepShowAnimation(BattlePanel *arg0) {
+    switch (arg0->kind) {
     case 0:
     case 1:
     case 2:
@@ -3395,16 +3392,16 @@ void BattleUi_StepShowAnimation(unk_3ADCA0 *arg0) {
         BattleUi_StepPanelZoom(arg0, 1, sHudPanelOpenAnimFrames - sHudPanelCloseAnimFrames, sHudPanelOpenAnimFrames, sHudPanelOpenAnimFrames);
         break;
     case 19:
-        arg0->unk_08 &= ~1;
+        arg0->flags &= ~1;
         BattleUi_StepWidgetAlpha(arg0, sHudSlideFadeAnimFrames, 1);
         break;
     case 21:
     case 22:
-        arg0->unk_08 &= ~1;
+        arg0->flags &= ~1;
         BattleUi_StepWidgetAlpha(arg0, sHudSlideFadeAnimFrames, (s16)sHudSlideFadeAnimFrames);
         break;
     case 20:
-        arg0->unk_08 &= ~1;
+        arg0->flags &= ~1;
         BattleUi_StepWidgetAlpha(arg0, sHudPanelOpenAnimFrames, 1);
         break;
     case 23:
@@ -3418,8 +3415,8 @@ void BattleUi_StepShowAnimation(unk_3ADCA0 *arg0) {
 /* mkdraft:BattleUi_StepShowAnimation end */
 
 /* Dispatches one frame of the hide/close animation (cmd 11) across widgets 0-23. */
-void BattleUi_StepHideAnimation(unk_3ADCA0 *arg0) {
-    switch (arg0->unk_00) {
+void BattleUi_StepHideAnimation(BattlePanel *arg0) {
+    switch (arg0->kind) {
     case 0:
     case 1:
     case 2:
@@ -3450,16 +3447,16 @@ void BattleUi_StepHideAnimation(unk_3ADCA0 *arg0) {
         BattleUi_StepPanelZoom(arg0, -1, 0, sHudPanelCloseAnimFrames, -sHudPanelCloseAnimFrames);
         break;
     case 19:
-        arg0->unk_08 &= ~1;
+        arg0->flags &= ~1;
         BattleUi_StepWidgetAlpha(arg0, sHudSlideFadeAnimFrames, -sHudSlideFadeAnimFrames);
         break;
     case 21:
     case 22:
-        arg0->unk_08 &= ~1;
+        arg0->flags &= ~1;
         BattleUi_StepWidgetAlpha(arg0, sHudSlideFadeAnimFrames, -1);
         break;
     case 20:
-        arg0->unk_08 &= ~1;
+        arg0->flags &= ~1;
         BattleUi_StepWidgetAlpha(arg0, sHudPanelCloseAnimFrames, -sHudPanelCloseAnimFrames);
         break;
     case 23:
@@ -3469,8 +3466,8 @@ void BattleUi_StepHideAnimation(unk_3ADCA0 *arg0) {
 }
 
 /* Advances command buttons 4-8 sliding inward while fading out when entering a submenu (cmd 12). */
-void BattleUi_StepSubMenuOutAnimation(unk_3ADCA0 *arg0) {
-    switch (arg0->unk_00) {
+void BattleUi_StepSubMenuOutAnimation(BattlePanel *arg0) {
+    switch (arg0->kind) {
     case 4:
     case 5:
     case 6:
@@ -3482,8 +3479,8 @@ void BattleUi_StepSubMenuOutAnimation(unk_3ADCA0 *arg0) {
 }
 
 /* Advances command buttons 4-8 sliding back into place while fading in when returning to the root menu (cmd 13). */
-void BattleUi_StepSubMenuInAnimation(unk_3ADCA0 *arg0) {
-    switch (arg0->unk_00) {
+void BattleUi_StepSubMenuInAnimation(BattlePanel *arg0) {
+    switch (arg0->kind) {
     case 4:
     case 5:
     case 6:
@@ -3494,22 +3491,22 @@ void BattleUi_StepSubMenuInAnimation(unk_3ADCA0 *arg0) {
 }
 
 /* Applies a decaying alternating horizontal shake offset to widget 1 (active HP box) on taking damage (cmd 16). */
-void BattleUi_StepHpBoxShake(unk_3ADCA0 *arg0) {
+void BattleUi_StepHpBoxShake(BattlePanel *arg0) {
     u8 value = arg0->unk_09;
-    if (arg0->unk_00 == 1) {
+    if (arg0->kind == 1) {
         BattleUi_InitBattlePhaseLayout(arg0);
         if (value >= 2) {
-            arg0->unk_0A += value * (((value & 1) << 1) - 1);
+            arg0->x += value * (((value & 1) << 1) - 1);
         }
     }
 }
 
 /* Alternates widget 1 (active HP box) color between white (sBattleUiWhiteRgb) and the side's port color every 4 frames (cmd 17). */
-void BattleUi_StepHpBoxFlash(unk_3ADCA0 *arg0) {
+void BattleUi_StepHpBoxFlash(BattlePanel *arg0) {
     s32 temp_v1;
 
     temp_v1 = BattleHud_GetSideControllerPort(arg0->unk_01, arg0->unk_02[0]) & 0xFF;
-    if (arg0->unk_00 == 1) {
+    if (arg0->kind == 1) {
         if (((s32) arg0->unk_09 / 4) & 1) {
             BattleUi_SetWidgetColor(arg0, sBattleUiWhiteRgb);
             return;
@@ -3583,14 +3580,14 @@ void BattleHud_Init(u8 arg0) {
         BattleUi_InitWidgetLayout(&sBattleHudWidgets[offset], 0);
         BattleUi_UpdateElementColor(&sBattleHudWidgets[offset], 0);
         offset++;
-        sBattleHudWidgets[offset - 1].unk_08 |= 1;
-        sBattleHudWidgets[offset - 1].unk_08 |= 2;
+        sBattleHudWidgets[offset - 1].flags |= 1;
+        sBattleHudWidgets[offset - 1].flags |= 2;
     } while (offset != US_JP(52, 51)); // sBattleHudOpaDecalDL ends the array
 #ifndef VERSION_JP
     if (arg0 != 0 && func_800061EC() == 0) {
         sDemoMarqueeWrapWidth = Font_MeasureTextExtent(2, -1, Text_GetString(22, 0)) + 80;
-        sBattleHudWidgets[48].unk_08 &= ~1;
-        sBattleHudWidgets[48].unk_08 &= ~2;
+        sBattleHudWidgets[48].flags &= ~1;
+        sBattleHudWidgets[48].flags &= ~2;
     }
 #endif
 }

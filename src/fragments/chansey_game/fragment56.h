@@ -111,7 +111,7 @@ void func_868063CC(void);
 void func_8680649C(void);
 void func_8680660C(void);
 void func_868066B8(void);
-void Fragment56_UpdateModelGridTransforms(void);
+void Fragment56_UpdateModelGridTransforms(); // func_8680686C passes two arguments that the body does not read
 void Fragment56_UpdateModelAnimations(void);
 void Fragment56_RunSceneLoop(void);
 s32 func_8680729C(s32 arg0, void *arg1);

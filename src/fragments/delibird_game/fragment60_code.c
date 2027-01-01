@@ -1207,7 +1207,6 @@ void func_86A02A9C(void) {
 }
 
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F3BC(void *, s32);
 extern s32 D_86A0FD10;
 extern s32 D_86A0FD14;
 extern s32 D_86A0FD18;
@@ -1311,7 +1310,7 @@ void func_86A03234(void) {
         switch (kind) {
         case 0:
             Model_InitDisplayObject(anim, 0, -1, D_86A0FD10);
-            func_8003F3BC(anim, 0);
+            ModelAnim_SetEventTrack(anim, 0);
             Audio_PlayDefaultSound(0x8F14);
             break;
         case 1:

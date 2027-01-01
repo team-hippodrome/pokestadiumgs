@@ -13,7 +13,7 @@ typedef struct {
 
 typedef struct {
     f32 unk_00;
-} unk_D_86416C00;
+} DonphanGame;
 
 struct Func86405CB4State {
     u8 pad0[0xCDFC];
@@ -211,5 +211,5 @@ void func_86408D4C(void);
 
 extern u8 D_86409C70[];
 
-extern unk_D_86416C00 *D_86416C00;
+extern DonphanGame *D_86416C00;
 #endif // _FRAGMENT52_H_

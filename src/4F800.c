@@ -383,7 +383,7 @@ void UiImageNode_DrawUnscaled(u8 *node, s32 x, s32 y) {
     Gfx *restore_packet;
     Gfx *footer_packet;
     s32 animated_entry;
-    unk_func_80050528 *animation;
+    UiAnimationCursor *animation;
 
     image_address = 0;
     entry = ((unk_func_8004FC50 *)node)->unk_26;
@@ -619,27 +619,27 @@ u8 UiText_GetAlignment(u8 arg0) {
  * Called by UiImageNode_SetAnimationCursor (same file).
  */
 void func_80050528(u8 *arg0) {
-    ((unk_func_80050528 *)arg0)->unk_00 = 0;
-    ((unk_func_80050528 *)arg0)->unk_04 = 1;
-    ((unk_func_80050528 *)arg0)->unk_08 = NULL;
+    ((UiAnimationCursor *)arg0)->frame = 0;
+    ((UiAnimationCursor *)arg0)->flags = 1;
+    ((UiAnimationCursor *)arg0)->track = NULL;
 }
 
 /* Resets an animation cursor and attaches it to an image node. */
 void UiImageNode_SetAnimationCursor(void *arg0, u8 *arg1) {
     if (arg0 != NULL) {
         func_80050528(arg1);
-        ((unk_func_8004FC50 *)arg0)->unk_34 = (unk_func_80050528 *)arg1;
+        ((unk_func_8004FC50 *)arg0)->unk_34 = (UiAnimationCursor *)arg1;
     }
 }
 
 /* Starts the image node's animation cursor on `animation` from its first entry. */
 void UiImageNode_PlayAnimation(u8 *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        unk_func_80050528 *value = ((unk_func_8004FC50 *)arg0)->unk_34;
+        UiAnimationCursor *value = ((unk_func_8004FC50 *)arg0)->unk_34;
         if (value != NULL) {
-            value->unk_00 = -1;
-            value->unk_02 = 0;
-            value->unk_08 = (unk_func_800505AC *)arg1;
+            value->frame = -1;
+            value->entryIndex = 0;
+            value->track = (UiAnimationTrack *)arg1;
         }
     }
 }
@@ -648,26 +648,26 @@ void UiImageNode_PlayAnimation(u8 *arg0, s32 arg1) {
 // The header stores flags, an entry count, and a 32-bit address of four-byte entries.
 // UiAnimationCursor_Step stores the returned counter and reads the selected entry value.
 s32 UiAnimationCursor_NextFrame(u8 *cursor) {
-    unk_func_800505AC *animation_data;
-    unk_func_800505AC_entry *entry;
+    UiAnimationTrack *animation_data;
+    UiAnimationEntry *entry;
     s16 next_frame;
 
-    next_frame = ((unk_func_80050528 *)cursor)->unk_00 + 1;
-    animation_data = ((unk_func_80050528 *)cursor)->unk_08;
-    entry = &animation_data->unk_04[((unk_func_80050528 *)cursor)->unk_02];
-    if (next_frame >= entry->unk_00) {
-        if (animation_data->unk_00 & 1) {
-            ((unk_func_80050528 *)cursor)->unk_02 = ((unk_func_80050528 *)cursor)->unk_02 + 1;
+    next_frame = ((UiAnimationCursor *)cursor)->frame + 1;
+    animation_data = ((UiAnimationCursor *)cursor)->track;
+    entry = &animation_data->entries[((UiAnimationCursor *)cursor)->entryIndex];
+    if (next_frame >= entry->frames) {
+        if (animation_data->flags & 1) {
+            ((UiAnimationCursor *)cursor)->entryIndex = ((UiAnimationCursor *)cursor)->entryIndex + 1;
             next_frame = 0;
-            if (((unk_func_80050528 *)cursor)->unk_02 >= ((unk_func_80050528 *)cursor)->unk_08->unk_02) {
-                ((unk_func_80050528 *)cursor)->unk_02--;
-                next_frame = ((unk_func_80050528 *)cursor)->unk_00;
+            if (((UiAnimationCursor *)cursor)->entryIndex >= ((UiAnimationCursor *)cursor)->track->entryCount) {
+                ((UiAnimationCursor *)cursor)->entryIndex--;
+                next_frame = ((UiAnimationCursor *)cursor)->frame;
             }
         } else {
-            ((unk_func_80050528 *)cursor)->unk_02 = ((unk_func_80050528 *)cursor)->unk_02 + 1;
+            ((UiAnimationCursor *)cursor)->entryIndex = ((UiAnimationCursor *)cursor)->entryIndex + 1;
             next_frame = 0;
-            if (((unk_func_80050528 *)cursor)->unk_02 >= animation_data->unk_02) {
-                ((unk_func_80050528 *)cursor)->unk_02 = 0;
+            if (((UiAnimationCursor *)cursor)->entryIndex >= animation_data->entryCount) {
+                ((UiAnimationCursor *)cursor)->entryIndex = 0;
             }
         }
     }
@@ -678,10 +678,10 @@ s32 UiAnimationCursor_NextFrame(u8 *cursor) {
 s32 UiAnimationCursor_Step(u8 *cursor) {
     s32 result = -2;
 
-    if (((unk_func_80050528 *)cursor)->unk_04 & 1) {
-        if (((unk_func_80050528 *)cursor)->unk_08 != NULL) {
-            ((unk_func_80050528 *)cursor)->unk_00 = UiAnimationCursor_NextFrame(cursor);
-            result = ((unk_func_80050528 *)cursor)->unk_08->unk_04[((unk_func_80050528 *)cursor)->unk_02].unk_02;
+    if (((UiAnimationCursor *)cursor)->flags & 1) {
+        if (((UiAnimationCursor *)cursor)->track != NULL) {
+            ((UiAnimationCursor *)cursor)->frame = UiAnimationCursor_NextFrame(cursor);
+            result = ((UiAnimationCursor *)cursor)->track->entries[((UiAnimationCursor *)cursor)->entryIndex].value;
         }
     }
     return result;
@@ -691,14 +691,14 @@ s32 UiAnimationCursor_Step(u8 *cursor) {
  * Area select (Maiko's face, AreaSelect_MaikoFaceAnimNodeCb) and the Transfer Pak error screen check it. */
 s32 UiImageNode_IsAnimationOnLastFrame(u8 *arg0) {
     s32 result = 0;
-    unk_func_80050528 *value;
-    unk_func_800505AC *sub;
+    UiAnimationCursor *value;
+    UiAnimationTrack *sub;
     value = ((unk_func_8004FC50 *)arg0)->unk_34;
     if (value != NULL) {
-        sub = value->unk_08;
+        sub = value->track;
         if (sub != NULL) {
-            if (value->unk_02 + 1 == sub->unk_02) {
-                if (sub->unk_04[value->unk_02].unk_00 == *(s16 *)value + 1) result = 1;
+            if (value->entryIndex + 1 == sub->entryCount) {
+                if (sub->entries[value->entryIndex].frames == *(s16 *)value + 1) result = 1;
             }
         }
     }

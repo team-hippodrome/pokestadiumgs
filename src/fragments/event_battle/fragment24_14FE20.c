@@ -490,7 +490,6 @@ u32 func_82B00B78(void) {
 }
 
 /* mkdraft:func_82B00BE0 begin */
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern void StageLoader_EmitSegments(void);
 extern void func_8004C398(void);
 extern void func_80047610(void);
@@ -511,7 +510,7 @@ u32 func_82B00BE0(u32 arg0, s32 arg1) {
     s32 *request = &D_82B12448;
     // 1 on the first pass only; func_82B002B8 skips its setup while this is nonzero.
     s32 first_frame;
-    // func_800082E0 result, handed to StageContext_Activate.
+    // StageContext_Allocate result, handed to StageContext_Activate.
     s32 configuration;
     // Loop state: 0 draws a stage frame, 1 loads and runs the requested fragment, 2 exits.
     s32 state;
@@ -526,7 +525,7 @@ u32 func_82B00BE0(u32 arg0, s32 arg1) {
     main_pool_push_state(0x4556534C);
     D_82B08520 = arg1;
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    configuration = func_800082E0(1, 0, 2, 0, 2, 1);
+    configuration = (s32)StageContext_Allocate(1, 0, 2, 0, 2, 1);
     Font_Init(0x1C, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     Save_EnsureBankLoaded(3);

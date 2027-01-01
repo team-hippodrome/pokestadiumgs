@@ -73,7 +73,7 @@ layout-prerequisite. A 12-case switch on `*(u8 *)(arg0 + 0x137F5)`, after a `+0x
 
 ## 2026-10-28 — `func_8130B06C` matched; `func_8130B0E0` cleaned
 
-Both read a real state struct (`unk_func_8130B06C`: current node at 0xE8E8, index byte at 0xE911) and node struct (`unk_D_8130B06C_node`: predecessor 0x4D94, successor 0x4D98). With typed fields IDO forms the two large-offset bases itself (`a0 + 0x8000` for loads, `a0 + 0x7FFF` for stores) and keeps the 0x20 frame. The named `base`/`store_base` locals were what cost the extra 0x10. `func_8130B0E0`'s permuter body (`new_var`, `((0, 0x7FFF))`) is replaced by the plain decrement twin, byte-identical.
+Both read a real state struct (`Fragment14BoxView`: current node at 0xE8E8, index byte at 0xE911) and node struct (`unk_D_8130B06C_node`: predecessor 0x4D94, successor 0x4D98). With typed fields IDO forms the two large-offset bases itself (`a0 + 0x8000` for loads, `a0 + 0x7FFF` for stores) and keeps the 0x20 frame. The named `base`/`store_base` locals were what cost the extra 0x10. `func_8130B0E0`'s permuter body (`new_var`, `((0, 0x7FFF))`) is replaced by the plain decrement twin, byte-identical.
 
 ## 2026-10-28 — `func_8130AF94` matched
 
@@ -106,7 +106,7 @@ Both use the typed state (now through 0xE915, with `unk_E8EC` typed as the point
 ## 2026-10-28 — `func_8130B4E8` and `func_81306F74` matched
 
 - `func_8130B4E8(state, rect)`: `scale = func_8130B3B8(state, rect)`, `dx = 19.0f * scale`, `t` = `1 - func_8130A98C(state)` when `unk_E8FC > 0`, else `scale`, and `dy = t * 30`. It insets `rect` by `8 + dx`/`8 + dy` and `19 + dx`/`19 + dy`, then returns `scale`. The insets use the integer `19`: with `19.0f` IDO keeps the first constant in a register across the branch, while retail rematerializes it.
-- `func_81306F74(state, out)` is `func_8130B3B8`'s twin for the 0x137xx state (`unk_func_81306F74`): default color is the state's first 8 bytes; color 2/4 (by `func_81302BB0(&owner->unk_15370)`) in modes 6/1/2 with `unk_137F0` set; color 8 in modes 5/2 with `unk_137EC` set. Then `func_8160945C(out, color, func_81609530(3), D_8160BD08(unk_137D0 / 16))`, returning the scale. `scale` must be declared before `color`. Its extern now takes the typed state.
+- `func_81306F74(state, out)` is `func_8130B3B8`'s twin for the 0x137xx state (`Fragment14RentalList`): default color is the state's first 8 bytes; color 2/4 (by `func_81302BB0(&owner->unk_15370)`) in modes 6/1/2 with `unk_137F0` set; color 8 in modes 5/2 with `unk_137EC` set. Then `func_8160945C(out, color, func_81609530(3), D_8160BD08(unk_137D0 / 16))`, returning the scale. `scale` must be declared before `color`. Its extern now takes the typed state.
 
 Remaining owners that need layout work first:
 - `func_81307128` reads a float constant from the shared rodata blob (`D_81312560`, at 0x10A6D0).

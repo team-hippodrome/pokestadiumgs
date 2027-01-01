@@ -17,7 +17,7 @@ s32 func_87E05400(u32 arg0) {
     s32 var_v1;
     void *temp_v0;
 
-    temp_v0 = (D_87E1EB90->unk_158);
+    temp_v0 = (D_87E1EB90->cursors);
     var_v1 = (*(s32 *)((u8 *)(temp_v0) + (0x98))) == 0;
     if ((arg0 >= 2U) && (var_v1 == 0) && ((u32) (*(u32 *)((u8 *)(temp_v0) + (0x80))) >= (u32) ((u32) (*(u32 *)((u8 *)(temp_v0) + (0x84))) / arg0))) {
         var_v1 = 1;
@@ -40,7 +40,7 @@ extern void func_87F0B1A4(s32, void *, f32, f32, f32, s32, s32);
 void func_87E05458(void *arg0) {
     u8 *root;
 
-    root = ((u8 *)D_87E1EB90->unk_158);
+    root = ((u8 *)D_87E1EB90->cursors);
     if (*(u8 **)(root + 8) == NULL) {
         *(Vec3f *)(*(u8 **)(root + 4) + 0x48) = *(Vec3f *)((u8 *)arg0 + 0x48);
         *(f32 *)(*(u8 **)(root + 4) + 0x48) += -10.0f;
@@ -55,12 +55,12 @@ void func_87E05458(void *arg0) {
                       *(f32 *)((u8 *)arg0 + 0x50),
                       7, 0);
     }
-    if (D_87E1EB90->unk_174 == 1) {
-        *(u8 *)(*(u8 **)(((u8 *)D_87E1EB90->unk_158) + 4) + 0x25) |= 1;
-        *(u8 *)(*(u8 **)(((u8 *)D_87E1EB90->unk_158) + 0xA0) + 0x25) |= 1;
+    if (D_87E1EB90->mode == 1) {
+        *(u8 *)(*(u8 **)(((u8 *)D_87E1EB90->cursors) + 4) + 0x25) |= 1;
+        *(u8 *)(*(u8 **)(((u8 *)D_87E1EB90->cursors) + 0xA0) + 0x25) |= 1;
     } else {
-        *(u8 *)(*(u8 **)(((u8 *)D_87E1EB90->unk_158) + 4) + 0x25) &= ~1;
-        *(u8 *)(*(u8 **)(((u8 *)D_87E1EB90->unk_158) + 0xA0) + 0x25) &= ~1;
+        *(u8 *)(*(u8 **)(((u8 *)D_87E1EB90->cursors) + 4) + 0x25) &= ~1;
+        *(u8 *)(*(u8 **)(((u8 *)D_87E1EB90->cursors) + 0xA0) + 0x25) &= ~1;
     }
 }
 /* mkdraft:func_87E05458 end */
@@ -121,7 +121,7 @@ void func_87E05944(void) {
     temp_t0 = ((s32)D_87F119DC->unk_20);
     var_v1 = (u8 *)temp_t0 + 0x90;
     for (var_a0 = 0; var_a0 != 0xC; var_a0 += 1, var_v1 += 8) {
-        if (var_a0 == D_87E1EB90->unk_08) {
+        if (var_a0 == D_87E1EB90->selected) {
             if (*(u8 *)(var_v1 + 4) >= 0xE7) {
                 *(u8 *)(var_v1 + 4) = 0xFF;
             } else {
@@ -167,7 +167,7 @@ void func_87E05AB0(void) {
 
     object = *(u8 **)((u8 *)D_87F119DC + 0x20);
     func_87F0B4AC(object, (f32 *)((u8 *)D_87F119DC + 0x48), (f32 *)((u8 *)D_87F119DC + 0x54), (s16 *)((u8 *)D_87F119DC + 0x42));
-    if (D_87E1EB90->unk_08 == *(s8 *)(object + 0x98)) {
+    if (D_87E1EB90->selected == *(s8 *)(object + 0x98)) {
         if (*(u8 *)((u8 *)D_87F119DC + 0x60) < 230) {
             *(u8 *)((u8 *)D_87F119DC + 0x60) += 25;
         } else {
@@ -216,18 +216,16 @@ void func_87E05BF0(s32 arg0, s32 arg1) {
 extern Func80041FA0State D_87E1A174;
 extern void func_80041FA0(s32, u16, Func80041FA0State);
 extern void SceneLoader_WaitModelLoad(s32);
-extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
-extern void func_8003F3BC(s32, s32);
+extern s32 ModelAnim_SetResourceAnimation(void *, void *, s32);
 void func_87E05CE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Func80041FA0State temp_a2 = D_87E1A174;
     func_80041FA0(arg0, (u16)arg1, temp_a2);
     SceneLoader_WaitModelLoad(arg0);
     Model_InitDisplayObject((void *)arg2, 0, 0, *(s32 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)arg0 + 0x38) + 8)));
-    ModelAnim_SetResourceAnimation(arg0, arg2, arg3);
-    func_8003F3BC(arg2, arg4);
+    ModelAnim_SetResourceAnimation((void *)arg0, (void *)arg2, arg3);
+    ModelAnim_SetEventTrack((S1_unk_D_86002F58_004_000 *)arg2, arg4);
 }
 
-extern s32 func_8003F2C4(s32, void *, s32);
 void func_87E05D74(void) {
     u8 *obj;
     u8 *entry;
@@ -243,20 +241,20 @@ void func_87E05D74(void) {
             }
             if (ModelAnim_IsFinished((void *)((u8 *)D_87F119DC + 0x24))) {
                 if (*(s32 *)((u8 *)D_87E1EB90 + 4) == 2) {
-                    func_8003F2C4(*(s32 *)(obj + 0x90), (u8 *)D_87F119DC + 0x24, *(s32 *)(entry + 0x14));
+                    ModelAnim_SetResourceAnimation(*(void **)(obj + 0x90), (u8 *)D_87F119DC + 0x24, *(s32 *)(entry + 0x14));
                 } else {
                     r = Math_NextLcg() & 3;
-                    func_8003F2C4(*(s32 *)(obj + 0x90), (u8 *)D_87F119DC + 0x24, -1);
-                    func_8003F2C4(*(s32 *)(obj + 0x90), (u8 *)D_87F119DC + 0x24, *(s32 *)((u8 *)((s32 *)entry + r) + 4));
-                    func_8003F3BC((s32)((u8 *)D_87F119DC + 0x24), -1);
-                    func_8003F3BC((s32)((u8 *)D_87F119DC + 0x24), *(s32 *)((u8 *)((s32 *)entry + r) + 0x18));
+                    ModelAnim_SetResourceAnimation(*(void **)(obj + 0x90), (u8 *)D_87F119DC + 0x24, -1);
+                    ModelAnim_SetResourceAnimation(*(void **)(obj + 0x90), (u8 *)D_87F119DC + 0x24, *(s32 *)((u8 *)((s32 *)entry + r) + 4));
+                    ModelAnim_SetEventTrack((S1_unk_D_86002F58_004_000 *)((u8 *)D_87F119DC + 0x24), -1);
+                    ModelAnim_SetEventTrack((S1_unk_D_86002F58_004_000 *)((u8 *)D_87F119DC + 0x24), *(s32 *)((u8 *)((s32 *)entry + r) + 0x18));
                 }
             }
             // The redundant second 0x7C test is in the retail branch sequence.
             if ((D_87F119DC->unk_7C == 0) || ((D_87F119DC->unk_7C != 0) && ModelAnim_IsEventTrackDone((u8 *)D_87F119DC + 0x24))) {
                 if ((f32)Math_NextLcg() / 4294967296.0f < (f64)0.05f) {
-                    func_8003F3BC((s32)((u8 *)D_87F119DC + 0x24), -1);
-                    func_8003F3BC((s32)((u8 *)D_87F119DC + 0x24), *(s32 *)(entry + 0x28));
+                    ModelAnim_SetEventTrack((S1_unk_D_86002F58_004_000 *)((u8 *)D_87F119DC + 0x24), -1);
+                    ModelAnim_SetEventTrack((S1_unk_D_86002F58_004_000 *)((u8 *)D_87F119DC + 0x24), *(s32 *)(entry + 0x28));
                 }
             }
         }
@@ -444,7 +442,6 @@ void func_87E06290(u8 *arg0) {
     func_87E06100(arg0);
 }
 
-extern void func_80007328(Gfx **, void *);
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 extern void func_87F0BD48(u8 *);
 
@@ -455,7 +452,7 @@ void func_87E0664C(arg0) {
     u8 *var_s0;
     u8 *state;
 
-    func_80007328(&D_800D0510, *(void **)((u8 *)arg0 + 0x5C));
+    GfxImage_SetRenderTarget(&D_800D0510, *(void **)((u8 *)arg0 + 0x5C));
     state = *(u8 **)((u8 *)arg0 + 0x5C);
     GfxImage_FillRectangle(&D_800D0510, 0, 0, *(u16 *)(state + 4), *(u16 *)(state + 6), 0);
     func_87F0BD48((u8 *)arg0 + 0x148);
@@ -511,7 +508,6 @@ void func_87E06908(s32 arg0) {
 }
 
 /* mkdraft:func_87E069A4 begin */
-extern s32 func_80040E80(s32, void *);
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
 extern void func_87F0BD30(u8 *, u16, u16, s32);
 
@@ -524,7 +520,7 @@ void func_87E069A4(u8 *arg0) {
 
     state = MainPool_AllocState(main_pool_get_available(), 0);
     sp28 = state;
-    *(s32 *)((u8 *)arg0 + 0x160) = func_80040E80(state, &D_87E19AB0);
+    *(s32 *)((u8 *)arg0 + 0x160) = (s32)process_geo_layout((S1_MemoryBlock *)state, &D_87E19AB0);
     MainPool_FinalizeAllocation(sp28);
     *(s32 *)((u8 *)arg0 + 0x58) = func_87F08E7C(0x102, 0x17, 0, 2, 0xF000000);
     func_87F0BD30(arg0 + 0x148, 0x102, 0x17, 0xFFC85AFF);
@@ -572,7 +568,6 @@ void func_87E06B54(s32 arg0) {
 }
 
 /* mkdraft:func_87E06BCC begin */
-extern s32 func_80040E80(s32, void *);
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
 
 void func_87E06BCC(u8 *arg0) {
@@ -583,7 +578,7 @@ void func_87E06BCC(u8 *arg0) {
     u8 *record;
 
     state = MainPool_AllocState(main_pool_get_available(), 0);
-    *(s32 *)((u8 *)arg0 + 0x164) = func_80040E80(state, &D_87E19AE4);
+    *(s32 *)((u8 *)arg0 + 0x164) = (s32)process_geo_layout((S1_MemoryBlock *)state, &D_87E19AE4);
     MainPool_FinalizeAllocation(state);
     *(s32 *)((u8 *)arg0 + 0x150) = main_pool_alloc(0x750, 0);
     unk = func_87F08E7C(0x40, 0x40, 0, 2, 0xF000000);

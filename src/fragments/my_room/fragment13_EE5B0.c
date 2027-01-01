@@ -196,7 +196,6 @@ void func_824009AC(void) {
 }
 
 /* mkdraft:func_82400A9C begin */
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern void func_8004C398(void);
 extern void func_80047610(void);
 extern u8 D_1000000[];
@@ -208,7 +207,7 @@ s32 func_82400A9C(s32 arg0, s32 arg1) {
 
     main_pool_push_state(0x6D524F4D);
     Gfx_InitDisplayListBuffers(0x31000, 0);
-    sp24 = func_800082E0(0, 0, 3, 1, 2, 1);
+    sp24 = (s32)StageContext_Allocate(0, 0, 3, 1, 2, 1);
     ResourceManager_Init(0x23);
     _bzero(D_824090A0, 0x268);
     fragment3_main(D_824092EC);

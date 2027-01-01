@@ -456,11 +456,11 @@ void func_829042A4(f32 *arg0, f32 arg1, f32 arg2) {
 
 /* mkdraft:func_8290430C begin */
 void func_8290430C(u8 *arg0) {
-    (*(s16 *)((u8 *)&D_82919C38 + 0x3C)) = D_82912DB8[arg0[0x1070]].unk_08;
-    (*(s16 *)((u8 *)&D_82919C38 + 0x3E)) = (*(s16 *)((u8 *)arg0 + 0x24)) + D_82912DB8[arg0[0x1070]].unk_0A * -1;
-    (*(f32 *)((u8 *)&D_82919C38 + 0x40)) = D_82912DB8[arg0[0x1070]].unk_0C * D_82919CE4;
-    (*(f32 *)((u8 *)&D_82919C38 + 0x4C)) = D_82912DB8[arg0[0x1070]].unk_14;
-    (*(f32 *)((u8 *)&D_82919C38 + 0x48)) = D_82912DB8[arg0[0x1070]].unk_18;
+    (*(s16 *)((u8 *)&D_82919C38 + 0x3C)) = D_82912DB8[arg0[0x1070]].rotationX;
+    (*(s16 *)((u8 *)&D_82919C38 + 0x3E)) = (*(s16 *)((u8 *)arg0 + 0x24)) + D_82912DB8[arg0[0x1070]].rotationYOffset * -1;
+    (*(f32 *)((u8 *)&D_82919C38 + 0x40)) = D_82912DB8[arg0[0x1070]].distanceScale * D_82919CE4;
+    (*(f32 *)((u8 *)&D_82919C38 + 0x4C)) = D_82912DB8[arg0[0x1070]].zoomTarget;
+    (*(f32 *)((u8 *)&D_82919C38 + 0x48)) = D_82912DB8[arg0[0x1070]].zoomStep;
 }
 /* mkdraft:func_8290430C end */
 

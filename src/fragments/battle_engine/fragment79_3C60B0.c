@@ -263,7 +263,6 @@ s32 BattleAnim_StartEffect19Radial20_Update(void) {
     return Radial20_IsComplete();
 }
 
-extern s32 func_8415DBBC();
 /* Loads the shared effect matrix and renders the trapping lasso Radial20 ribbons. */
 void BattleAnim_StartEffect19Radial20_Draw(void) {
 #define EMIT_GFX(pkt)                                                                                                  \
@@ -274,13 +273,12 @@ void BattleAnim_StartEffect19Radial20_Draw(void) {
     }
     s32 temp = (s32)D_800D0510;
     D_800D0510++;
-    EMIT_GFX(temp) D_800D0510 = func_8415DBBC(D_800D0510);
+    EMIT_GFX(temp) D_800D0510 = Radial20_Draw(D_800D0510);
 }
 
-extern void func_8415BBA0(f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
 /* Initializes the blue-cyan Strip400 coiling wrap around the target bone on Bind, Wrap, and Constrict hit. */
 void BattleAnim_EndEffectLassoStrip400_Init(void) {
-    s32 sp3C;
+    f32 sp3C;
     f32 sp38;
     f32 sp34;
     f32 sp30;
@@ -289,16 +287,14 @@ void BattleAnim_EndEffectLassoStrip400_Init(void) {
     BattleAnim_EffectPrimaryOwnerBonePosition((s32)(u32)&sp34);
     sp30 = BattleAnim_EffectPrimaryOwnerModelScale();
     BattleAnim_ResetSharedEffectMatrix();
-    func_8415BBA0(sp34, sp38, sp3C, *(s32 *)&sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
+    Strip400_Initialize(sp34, sp38, sp3C, sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
 }
 
-extern void func_8415BD48(s32);
 /* Updates the Bind, Wrap, and Constrict hit-phase Strip400 coil using the standard anchor mode. */
 void BattleAnim_EndEffectLassoStrip400_Update(void) {
-    func_8415BD48(0);
+    Strip400_Update(0);
 }
 
-extern s32 func_8415C2E0();
 /* Loads the shared effect matrix and draws the Bind, Wrap, and Constrict hit-phase Strip400 coil. */
 void BattleAnim_EndEffectLassoStrip400_Draw(void) {
 #define EMIT_GFX(pkt)                                                                                                  \
@@ -309,13 +305,12 @@ void BattleAnim_EndEffectLassoStrip400_Draw(void) {
     }
     s32 temp = (s32)D_800D0510;
     D_800D0510++;
-    EMIT_GFX(temp) D_800D0510 = func_8415C2E0(D_800D0510);
+    EMIT_GFX(temp) D_800D0510 = Strip400_Draw(D_800D0510);
 }
 
-extern void func_8415BBA0(f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
 /* Initializes the blue-cyan Strip400 coil using per-animation anchor and scale for end-of-turn trap squeeze. */
 void BattleAnim_TrapResidualStrip400_Init(void) {
-    s32 sp3C;
+    f32 sp3C;
     f32 sp38;
     f32 sp34;
     f32 sp30;
@@ -324,12 +319,12 @@ void BattleAnim_TrapResidualStrip400_Init(void) {
     BattleAnim_EffectPrimaryOwnerAnimAnchorPos((s32)(u32)&sp34);
     sp30 = BattleAnim_EffectPrimaryOwnerAnimScale();
     BattleAnim_ResetSharedEffectMatrix();
-    func_8415BBA0(sp34, sp38, sp3C, *(s32 *)&sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
+    Strip400_Initialize(sp34, sp38, sp3C, sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
 }
 
 /* Updates the end-of-turn trapping Strip400 coil using alternate per-animation anchor mode. */
 void BattleAnim_TrapResidualStrip400_Update(void) {
-    func_8415BD48(1);
+    Strip400_Update(1);
 }
 
 /* Loads the shared effect matrix and draws the end-of-turn trapping Strip400 coil. */
@@ -342,7 +337,7 @@ void BattleAnim_TrapResidualStrip400_Draw(void) {
     }
     s32 temp = (s32)D_800D0510;
     D_800D0510++;
-    EMIT_GFX(temp) D_800D0510 = func_8415C2E0(D_800D0510);
+    EMIT_GFX(temp) D_800D0510 = Strip400_Draw(D_800D0510);
 }
 
 extern void TexturedRibbonSheet_Start(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, f32, s16);
@@ -397,7 +392,6 @@ s32 BattleAnim_StartEffect7TexturedRibbonSheet_Update(void) {
     return TexturedRibbonSheet_IsComplete();
 }
 
-extern s32 func_84162DE8();
 /* Loads the shared effect matrix and draws all active Swift star models and ribbons. */
 void BattleAnim_StartEffect7TexturedRibbonSheet_Draw(void) {
 #define EMIT_GFX(pkt)                                                                                                  \
@@ -408,7 +402,7 @@ void BattleAnim_StartEffect7TexturedRibbonSheet_Draw(void) {
     }
     s32 temp = (s32)D_800D0510;
     D_800D0510++;
-    EMIT_GFX(temp) D_800D0510 = func_84162DE8(D_800D0510);
+    EMIT_GFX(temp) D_800D0510 = TexturedRibbonSheet_Draw(D_800D0510);
 }
 
 extern void Radial20_StartYVelocityWave(f32, f32, f32, f32, f32, f32, s16, u8, u8, u8, u8, u8, u8, u8, f32, f32, f32, s16);
@@ -467,13 +461,12 @@ void BattleAnim_StartEffect33Radial20_Draw(void) {
     }
     s32 temp = (s32)D_800D0510;
     D_800D0510++;
-    EMIT_GFX(temp) D_800D0510 = func_8415DBBC(D_800D0510);
+    EMIT_GFX(temp) D_800D0510 = Radial20_Draw(D_800D0510);
 }
 
-extern void func_8415BBA0(f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
 /* Initializes the white Strip400 wrapping coil around the target on String Shot hit. */
 void BattleAnim_EndEffect32Radial20_Init(void) {
-    s32 sp3C;
+    f32 sp3C;
     f32 sp38;
     f32 sp34;
     f32 sp30;
@@ -482,12 +475,12 @@ void BattleAnim_EndEffect32Radial20_Init(void) {
     BattleAnim_EffectSecondaryOwnerBonePosition((s32)(u32)&sp34);
     sp30 = BattleAnim_EffectTertiaryOwnerModelScale();
     BattleAnim_ResetSharedEffectMatrix();
-    func_8415BBA0(sp34, sp38, sp3C, *(s32 *)&sp30, 0xFF, 0xFF, 0xFF, 0x64, 0x96, 0x96);
+    Strip400_Initialize(sp34, sp38, sp3C, sp30, 0xFF, 0xFF, 0xFF, 0x64, 0x96, 0x96);
 }
 
 /* Updates the String Shot hit-phase Strip400 wrapping coil. */
 void BattleAnim_EndEffect32Radial20_Update(void) {
-    func_8415BD48(0);
+    Strip400_Update(0);
 }
 
 /* Loads the shared effect matrix and draws the String Shot hit-phase Strip400 coil. */
@@ -500,13 +493,12 @@ void BattleAnim_EndEffect32Radial20_Draw(void) {
     }
     s32 temp = (s32)D_800D0510;
     D_800D0510++;
-    EMIT_GFX(temp) D_800D0510 = func_8415C2E0(D_800D0510);
+    EMIT_GFX(temp) D_800D0510 = Strip400_Draw(D_800D0510);
 }
 
-extern void func_8415BBA0(f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
 /* Initializes the yellow Strip400 wrapping coil around the target on Disable hit. */
 void BattleAnim_EndEffect33Radial20_Init(void) {
-    s32 sp3C;
+    f32 sp3C;
     f32 sp38;
     f32 sp34;
     f32 sp30;
@@ -515,12 +507,12 @@ void BattleAnim_EndEffect33Radial20_Init(void) {
     BattleAnim_EffectSecondaryOwnerBonePosition((s32)(u32)&sp34);
     sp30 = BattleAnim_EffectTertiaryOwnerModelScale();
     BattleAnim_ResetSharedEffectMatrix();
-    func_8415BBA0(sp34, sp38, sp3C, *(s32 *)&sp30, 0xFF, 0xFF, 0x64, 0x96, 0x96, 0);
+    Strip400_Initialize(sp34, sp38, sp3C, sp30, 0xFF, 0xFF, 0x64, 0x96, 0x96, 0);
 }
 
 /* Updates the Disable hit-phase Strip400 wrapping coil. */
 void BattleAnim_EndEffect33Radial20_Update(void) {
-    func_8415BD48(0);
+    Strip400_Update(0);
 }
 
 /* Loads the shared effect matrix and draws the Disable hit-phase Strip400 coil. */
@@ -533,7 +525,7 @@ void BattleAnim_EndEffect33Radial20_Draw(void) {
     }
     s32 temp = (s32)D_800D0510;
     D_800D0510++;
-    EMIT_GFX(temp) D_800D0510 = func_8415C2E0(D_800D0510);
+    EMIT_GFX(temp) D_800D0510 = Strip400_Draw(D_800D0510);
 }
 
 /* Emits one yellow Z-velocity wave Radial20 ribbon for Disable use. */
@@ -588,7 +580,7 @@ void BattleAnim_StartEffect98Radial20_Draw(void) {
     }
     s32 temp = (s32)D_800D0510;
     D_800D0510++;
-    EMIT_GFX(temp) D_800D0510 = func_8415DBBC(D_800D0510);
+    EMIT_GFX(temp) D_800D0510 = Radial20_Draw(D_800D0510);
 }
 
 extern void TrailEffectPool_Init(void);
@@ -693,23 +685,19 @@ void BattleAnim_StartEffect57Trail50_Draw(void) {
     D_800D0510 = TrailEffectPool_Draw(D_800D0510, 0x23);
 }
 
-extern void func_8415F0D0(s32);
-extern void func_841603A0(s32);
 /* Initializes the 16x16 concentric ripple screen overlay grid for Hypnosis, Screech, and Snore. */
 void BattleAnim_StartEffect42Trail40_Init(void) {
     s32 temp[3];
     BattleAnim_ResetSharedEffectMatrix();
     BattleAnim_EffectSecondaryOwnerAnchorPosition(temp);
-    func_8415F0D0(0x708);
+    RippleGrid16_Initialize(0x708);
 }
 
-extern void func_8415F9A0(void);
 /* Updates the concentric ripple overlay grid for Hypnosis, Screech, and Snore. */
 void BattleAnim_StartEffect42Trail40_Update(void) {
-    func_8415F9A0();
+    RippleGrid16_Update();
 }
 
-extern s32 func_8415FD8C();
 /* Loads the shared effect matrix and draws the concentric ripple overlay grid for Hypnosis, Screech, and Snore. */
 void BattleAnim_StartEffect42Trail40_Draw(void) {
 #define EMIT_GFX(pkt)                                                                                                  \
@@ -720,7 +708,7 @@ void BattleAnim_StartEffect42Trail40_Draw(void) {
     }
     s32 temp = (s32)D_800D0510;
     D_800D0510++;
-    EMIT_GFX(temp) D_800D0510 = func_8415FD8C(D_800D0510);
+    EMIT_GFX(temp) D_800D0510 = RippleGrid16_Draw(D_800D0510);
 }
 
 /* Initializes the 16x16 multi-ripple phase overlay grid for Sing and Perish Song. */
@@ -728,16 +716,14 @@ void BattleAnim_StartEffect43Trail40Variant_Init(void) {
     s32 temp[3];
     BattleAnim_ResetSharedEffectMatrix();
     BattleAnim_EffectSecondaryOwnerAnchorPosition(temp);
-    func_841603A0(0x708);
+    PhaseGrid16_Initialize(0x708);
 }
 
-extern void func_84160CD8(void);
 /* Updates the multi-ripple phase overlay grid for Sing and Perish Song. */
 void BattleAnim_StartEffect43Trail40Variant_Update(void) {
-    func_84160CD8();
+    PhaseGrid16_Update();
 }
 
-extern s32 func_84161018();
 /* Loads the shared effect matrix and draws the multi-ripple phase overlay grid for Sing and Perish Song. */
 void BattleAnim_StartEffect43Trail40Variant_Draw(void) {
 #define EMIT_GFX(pkt)                                                                                                  \
@@ -748,25 +734,22 @@ void BattleAnim_StartEffect43Trail40Variant_Draw(void) {
     }
     s32 temp = (s32)D_800D0510;
     D_800D0510++;
-    EMIT_GFX(temp) D_800D0510 = func_84161018(D_800D0510);
+    EMIT_GFX(temp) D_800D0510 = PhaseGrid16_Draw(D_800D0510);
 }
 
 /* Initializes the low-amplitude 16x16 ripple overlay grid for Growl, Supersonic, and Kinesis. */
 void BattleAnim_StartEffect44Trail40GridAlt_Init(void) {
     s32 temp[3];
-    extern void func_841614E0(s32);
     BattleAnim_ResetSharedEffectMatrix();
     BattleAnim_EffectSecondaryOwnerAnchorPosition(temp);
-    func_841614E0(0x708);
+    FlatGrid16_Initialize(0x708);
 }
 
-extern void func_84161DAC(void);
 /* Updates the low-amplitude 16x16 ripple overlay grid for Growl, Supersonic, and Kinesis. */
 void BattleAnim_StartEffect44Trail40GridAlt_Update(void) {
-    func_84161DAC();
+    FlatGrid16_Update();
 }
 
-extern s32 func_841621A4();
 /* Loads the shared effect matrix and draws the low-amplitude 16x16 ripple overlay grid for Growl, Supersonic, and Kinesis. */
 void BattleAnim_StartEffect44Trail40GridAlt_Draw(void) {
 #define EMIT_GFX(pkt)                                                                                                  \
@@ -777,7 +760,7 @@ void BattleAnim_StartEffect44Trail40GridAlt_Draw(void) {
     }
     s32 temp = (s32)D_800D0510;
     D_800D0510++;
-    EMIT_GFX(temp) D_800D0510 = func_841621A4(D_800D0510);
+    EMIT_GFX(temp) D_800D0510 = FlatGrid16_Draw(D_800D0510);
 }
 
 /* Initializes the FourStreamTrail pool for Sonic Boom. */
@@ -838,7 +821,6 @@ s32 BattleAnim_StartEffect45FourStreamTrail_Update(void) {
     return var_v1;
 }
 
-extern s32 func_84164280(s32);
 extern s32 OwnerLinkedFourStream_Draw(s32);
 /* Loads the shared effect matrix and draws active Sonic Boom four-stream trails starting at frame 2. */
 void BattleAnim_StartEffect45FourStreamTrail_Draw(void) {
@@ -846,7 +828,7 @@ void BattleAnim_StartEffect45FourStreamTrail_Draw(void) {
         s32 temp = (s32)D_800D0510;
         D_800D0510++;
         gSPMatrix((Gfx *)(u32)temp, &sSharedEffectModelMtx, G_MTX_MODELVIEW | G_MTX_LOAD);
-        D_800D0510 = func_84164280(D_800D0510);
+        D_800D0510 = FourStreamTrail_Draw(D_800D0510);
     }
 }
 
@@ -942,7 +924,6 @@ void BattleAnim_StartEffect67OwnerAnchoredFourStream_Dr(void) {
     EMIT_GFX(temp) D_800D0510 = OwnerAnchoredFourStream_Draw(D_800D0510);
 }
 
-extern void func_8415C644(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, f32, f32, f32, s32);
 /* Emits the Tri Attack triple-ribbon Radial20 beam (type 5) from attacker to target. */
 void BattleAnim_StartEffect78Radial20_EmitVariantA(void) {
     f32 out[6];
@@ -950,7 +931,7 @@ void BattleAnim_StartEffect78Radial20_EmitVariantA(void) {
     out[2] *= 6.0f;
     out[1] *= 6.0f;
     out[0] *= 6.0f;
-    func_8415C644(out[5], out[4], out[3], out[2], out[1], out[0], 5, 0xFF, 0xFF, 0xFF, 0xB4, 0.3f, 2.0f, 20.0f, 0x3C);
+    Radial20_StartStraight(out[5], out[4], out[3], out[2], out[1], out[0], 5, 0xFF, 0xFF, 0xFF, 0xB4, 0.3f, 2.0f, 20.0f, 0x3C);
 }
 
 /* Initializes the Tri Attack Radial20 pool and emits the triple-ribbon beam. */
@@ -980,7 +961,7 @@ void BattleAnim_StartEffect78Radial20_Draw(void) {
     }
     s32 temp = (s32)D_800D0510;
     D_800D0510++;
-    EMIT_GFX(temp) D_800D0510 = func_8415DBBC(D_800D0510);
+    EMIT_GFX(temp) D_800D0510 = Radial20_Draw(D_800D0510);
 }
 
 extern f32 __cosf(f32);
@@ -1041,13 +1022,11 @@ void BattleAnim_StartEffect26DoubleTextureTrail_Init(void) {
     BattleAnim_StartEffect26DoubleTextureTrail_Emit();
 }
 
-extern void func_841677C4(void);
 /* Advances the Aurora Beam DoubleTextureTrail pool. */
 void BattleAnim_StartEffect26DoubleTextureTrail_Update(void) {
-    func_841677C4();
+    DoubleTextureTrail_UpdateAll();
 }
 
-extern s32 func_84168000();
 /* Loads the shared effect matrix and draws Aurora Beam. */
 void BattleAnim_StartEffect26DoubleTextureTrail_Draw(void) {
 #define EMIT_GFX(pkt)                                                                                                  \
@@ -1058,7 +1037,7 @@ void BattleAnim_StartEffect26DoubleTextureTrail_Draw(void) {
     }
     s32 temp = (s32)D_800D0510;
     D_800D0510++;
-    EMIT_GFX(temp) D_800D0510 = func_84168000(D_800D0510);
+    EMIT_GFX(temp) D_800D0510 = DoubleTextureTrail_DrawAll(D_800D0510);
 }
 
 extern f32 __cosf(f32);
@@ -1157,7 +1136,7 @@ void BattleAnim_StartEffect4DoubleTextureTrail_Init(void) {
 
 /* Advances the Psybeam DoubleTextureTrail pool. */
 void BattleAnim_StartEffect4DoubleTextureTrail_Update(void) {
-    func_841677C4();
+    DoubleTextureTrail_UpdateAll();
 }
 
 /* Loads the shared effect matrix and draws Psybeam. */
@@ -1170,7 +1149,7 @@ void BattleAnim_StartEffect4DoubleTextureTrail_Draw(void) {
     }
     s32 temp = (s32)D_800D0510;
     D_800D0510++;
-    EMIT_GFX(temp) D_800D0510 = func_84168000(D_800D0510);
+    EMIT_GFX(temp) D_800D0510 = DoubleTextureTrail_DrawAll(D_800D0510);
 }
 
 /* Spawns two concentric cyan-white DoubleTextureTrail tubes for unused beam effect slot 19. */
@@ -1212,7 +1191,7 @@ void BattleAnim_StartEffect77DoubleTextureTrail_Init(void) {
 
 /* Advances the DoubleTextureTrail pool for unused beam slot 19. */
 void BattleAnim_StartEffect77DoubleTextureTrail_Update(void) {
-    func_841677C4();
+    DoubleTextureTrail_UpdateAll();
 }
 
 /* Loads the shared effect matrix and draws unused beam slot 19. */
@@ -1225,7 +1204,7 @@ void BattleAnim_StartEffect77DoubleTextureTrail_Draw(void) {
     }
     s32 temp = (s32)D_800D0510;
     D_800D0510++;
-    EMIT_GFX(temp) D_800D0510 = func_84168000(D_800D0510);
+    EMIT_GFX(temp) D_800D0510 = DoubleTextureTrail_DrawAll(D_800D0510);
 }
 
 /* Spawns a single white-yellow DoubleTextureTrail tube for SolarBeam. */
@@ -1259,7 +1238,7 @@ void BattleAnim_StartEffect70DoubleTextureTrail_Init(void) {
 
 /* Advances the SolarBeam DoubleTextureTrail pool. */
 void BattleAnim_StartEffect70DoubleTextureTrail_Update(void) {
-    func_841677C4();
+    DoubleTextureTrail_UpdateAll();
 }
 
 /* Loads the shared effect matrix and draws SolarBeam. */
@@ -1272,7 +1251,7 @@ void BattleAnim_StartEffect70DoubleTextureTrail_Draw(void) {
     }
     s32 temp = (s32)D_800D0510;
     D_800D0510++;
-    EMIT_GFX(temp) D_800D0510 = func_84168000(D_800D0510);
+    EMIT_GFX(temp) D_800D0510 = DoubleTextureTrail_DrawAll(D_800D0510);
 }
 
 extern S1_unk_D_843C2C00_024 sHyperBeamInnerCombineC1;
@@ -1351,7 +1330,7 @@ void BattleAnim_StartEffect39CombinedTrail_Update(void) {
         BattleAnim_StartEffect39CombinedTrail_EmitSixSlot();
     }
     BattleAnim_SixSlotTrail_UpdateAll();
-    func_841677C4();
+    DoubleTextureTrail_UpdateAll();
 }
 
 /* Loads the shared effect matrix and draws both Hyper Beam core tubes and outer ribbons. */
@@ -1365,7 +1344,7 @@ void BattleAnim_StartEffect39CombinedTrail_Draw(void) {
     s32 temp = (s32)D_800D0510;
     D_800D0510++;
     EMIT_GFX(temp)
-    D_800D0510 = func_84168000(D_800D0510);
+    D_800D0510 = DoubleTextureTrail_DrawAll(D_800D0510);
     D_800D0510 = BattleAnim_SixSlotTrail_DrawAll(D_800D0510);
 }
 

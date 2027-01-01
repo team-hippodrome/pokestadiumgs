@@ -840,7 +840,6 @@ void func_88505EDC(void)
 /* mkdraft:func_88505EDC end */
 
 extern s32 Envelope_Advance(void *);
-extern void func_8003C6B8(s32);
 // Draws the three-slot menu panel: the prompt strings, each slot's name and "%s %05d" score
 // line from D_8850D678, and the two player-name rows selected by D_8852300C.
 #define MENU_STATE (*(s32 *)&D_885229A8)
@@ -948,7 +947,7 @@ void func_88506018(void) {
     }
     Font_EndDraw();
     GeoRender_AdvanceFrameCounter();
-    func_8003C6B8(D_88523000);
+    Geo_RenderRootNode((u8 *)D_88523000);
     if (MENU_STATE == 1 && MENU_NODE(4) == 2) {
         func_88504D9C();
     }

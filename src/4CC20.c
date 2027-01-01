@@ -360,7 +360,7 @@ u8 *Texture_GetData(u8 *arg0) { u8 *value = NULL; if (arg0 != NULL) { value = ar
 
 /* Returns the byte size of the pixel data of texture arg0: width * height at 4, 8, 16 or 32 bits per texel for size
  * field 0-3 (G_IM_SIZ_4b..G_IM_SIZ_32b); 0 for NULL or another size. Only caller: Texture_GetPalette.
- * pj64 (Dec 20 hunt on a382167): hit rendering the Eager Eevee pause overlay, called from func_8004CB28+0x2C. */
+ * pj64 (Dec 20 hunt on a382167): hit rendering the Eager Eevee pause overlay, called from Texture_GetPalette+0x2C. */
 s32 Texture_GetPixelDataSize(u8 *arg0) {
     s32 result = 0;
     if (arg0 != NULL) {
@@ -736,7 +736,6 @@ typedef union ResourceIconTint {
     Result_8004B9E0 result;
 } ResourceIconTint;
 extern S1_arg1_func_80010CA8 Model_ComputeNicknameColorVariant(u8*);
-extern s32 func_80064728(u8*);
 extern s32 func_8003F954(u16);
 typedef struct ResourceIconWork {
     s32 mode;
@@ -749,7 +748,6 @@ u8* Icon_LoadForPokemon(u8* destination, s32 id, u8* mon) {
     u8* result = NULL;
     ResourceIconWork* selected;
     ResourceIconWork work;
-    u8* record;
     work.variant = 0;
     if (D_80097120 != 0) {
         if (mon == NULL) {
@@ -757,7 +755,7 @@ u8* Icon_LoadForPokemon(u8* destination, s32 id, u8* mon) {
         } else {
             work.color.tint = Model_ComputeNicknameColorVariant(mon);
             work.mode = 0;
-            id = func_80064728(mon);
+            id = Pokemon_GetDisplaySpecies(mon);
             if (id == 0xEB) {
                 work.variant = func_8003F954(((unk_func_8004D878 *)mon)->unk_16);
             }
@@ -773,8 +771,7 @@ u8* Icon_LoadForPokemon(u8* destination, s32 id, u8* mon) {
                 }
             }
             selected = &work;
-            record = mon;
-            result = Icon_LoadImage(destination, func_80064728(record), selected->mode == 1, selected->variant);
+            result = Icon_LoadImage(destination, Pokemon_GetDisplaySpecies(mon), selected->mode == 1, selected->variant);
             if (result != NULL && selected->color.tint.raw != 0) {
                 PokeIcon_AdjustImageColors((u16*)destination, 0x640, selected->color.tint);
             }

@@ -21,7 +21,7 @@ void func_88001900(void);
 
 void Util_Free(s32 arg0);
 void func_88230708(void) {
-    if ((D_882349A0->unk_E4) != 0) {
+    if ((D_882349A0->canceled) != 0) {
         func_88001900();
     } else {
         func_88213BE4(0x12, 0);
@@ -40,7 +40,7 @@ void func_88230770(void) {
     list = (u8 *)D_882349A0 + 0x20;
     if (pressed & B_BUTTON) {
         Audio_PlayCue(72);
-        D_882349A0->unk_E4 = 1;
+        D_882349A0->canceled = 1;
         func_88004990(**(u8 **)D_882349A0, 0);
         D_880068B8 = 1;
         return;
@@ -105,7 +105,7 @@ void func_882309B0(void) {
 void func_88001900(void);
 void Util_Free(s32 arg0);
 void func_882309D8(void) {
-    if ((D_882349B0->unk_E8) != 0) {
+    if ((D_882349B0->canceled) != 0) {
         func_88001900();
         D_880068B4 = 1;
     } else {
@@ -129,7 +129,7 @@ void func_88230A88(void) {
 
     if (buttons & 0x4000) {
         Audio_PlayCue(0x48);
-        D_882349B0->unk_E8 = 1;
+        D_882349B0->canceled = 1;
         func_88230A38();
     } else if (buttons & 0x8000) {
         func_88214394();

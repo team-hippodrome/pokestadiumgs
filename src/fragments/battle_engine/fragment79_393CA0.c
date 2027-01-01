@@ -4490,7 +4490,6 @@ void BattleCommand_EmitMoveUseAnim(void) {
 }
 
 s32 func_800630C0(u8);                              /* extern */
-s32 func_841562BC(u8, u8, s32);             /* extern */
 
 /* Emits the standard hit-impact snapshot with crit/effectiveness/Endure/Substitute/Pay Day text, HP loss, OHKO dialogue, COM damage tracking, and Substitute break. */
 void BattleCommand_EmitStandardImpact(void) {
@@ -4514,16 +4513,16 @@ void BattleCommand_EmitStandardImpact(void) {
     if ((s16) sBattleLastAppliedDamage > 0) {
         if (sBattleTeams[sBattleAttackerSide]->comProfileId != 0) {
             if (func_800630C0(sBattleCurrentMoveId) != 0) {
-                func_841562BC(sBattleDefenderSide, sBattleTeams[sBattleDefenderSide]->activePartyIndex, 1);
+                BattleMoveState_CopyPartyStatToRecord(sBattleDefenderSide, sBattleTeams[sBattleDefenderSide]->activePartyIndex, 1);
             } else {
-                func_841562BC(sBattleDefenderSide, sBattleTeams[sBattleDefenderSide]->activePartyIndex, 4);
+                BattleMoveState_CopyPartyStatToRecord(sBattleDefenderSide, sBattleTeams[sBattleDefenderSide]->activePartyIndex, 4);
             }
         }
         if (sBattleTeams[sBattleDefenderSide]->comProfileId != 0) {
             if (func_800630C0(sBattleCurrentMoveId) != 0) {
-                func_841562BC(sBattleAttackerSide, sBattleTeams[sBattleAttackerSide]->activePartyIndex, 0);
+                BattleMoveState_CopyPartyStatToRecord(sBattleAttackerSide, sBattleTeams[sBattleAttackerSide]->activePartyIndex, 0);
             } else {
-                func_841562BC(sBattleAttackerSide, sBattleTeams[sBattleAttackerSide]->activePartyIndex, 3);
+                BattleMoveState_CopyPartyStatToRecord(sBattleAttackerSide, sBattleTeams[sBattleAttackerSide]->activePartyIndex, 3);
             }
         }
     }

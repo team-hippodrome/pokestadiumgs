@@ -518,7 +518,6 @@ void func_8F100D58(s32 arg0, void *arg1) {
     *(f32 *)((u8 *)arg1 + 4) = 0.0f;
 }
 
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_8F100DCC(void *arg0, void *arg1) {
     u8 *sp3C;
     void *temp_s0;
@@ -527,7 +526,7 @@ void func_8F100DCC(void *arg0, void *arg1) {
     *(u16 *)((u8 *)arg1 + 4) = (u16)(*(u16 *)((u8 *)arg1 + 4) & 0xFFFD);
     temp_s0 = arg1;
     Texture_LoadBlock(sp3C);
-    func_80044270(*(s16 *)((u8 *)temp_s0 + 0), *(s16 *)((u8 *)temp_s0 + 2),
+    GfxRect_DrawTextured(*(s16 *)((u8 *)temp_s0 + 0), *(s16 *)((u8 *)temp_s0 + 2),
         (s16)(*(u16 *)(u32)sp3C / 2), (s16)(*(u16 *)((u8 *)sp3C + 2) / 2), 0, 0, 0x800, 0x800, 0);
 }
 
@@ -542,7 +541,6 @@ extern s32 PokeIcon_AllocLoadContext(s32);
 extern void PokeIcon_InitResourceArchives(void);
 extern s32 SceneLoader_WaitModelLoad(s32);
 extern s32 ModelAnim_SetResourceAnimation(s32, u8 *, s32);
-extern s32 func_8003F3BC(u8 *, s32);
 
 void func_8F100E78(void) {
     void *cb;
@@ -578,7 +576,7 @@ void func_8F100E78(void) {
     ModelRenderer_ClearDisplayObject(&D_8F1DECA8);
     Model_InitDisplayObject(&D_8F1DECA8, 0, D_8F1DEE26, *(void **)(*(s32 *)(*(s32 *)((u8 *)D_8F1DECA0 + 0x38) + 8)));
     ModelAnim_SetResourceAnimation((s32)D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
-    func_8003F3BC(&D_8F1DECA8, D_8F1DEE38);
+    ModelAnim_SetEventTrack(&D_8F1DECA8, D_8F1DEE38);
     if (D_8F1DEE24 != 0) {
         D_8F1DEE4C = SpeciesModel_GetScale(D_8F1DEE24);
     } else {
@@ -954,7 +952,6 @@ void func_8F101CDC(void) {
 }
 
 /* mkdraft:func_8F101DA0 begin */
-extern s32 func_8003F3BC(u8 *, s32);
 
 
 void func_8F101DA0(void) {
@@ -988,8 +985,8 @@ void func_8F101DA0(void) {
         ModelAnim_SetResourceAnimation(D_8F1DECA0, &D_8F1DECA8, -1);
         ModelAnim_SetResourceAnimation(D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
         D_8F1DEE38 = D_8F1DEE3C;
-        func_8003F3BC(&D_8F1DECA8, -1);
-        func_8003F3BC(&D_8F1DECA8, D_8F1DEE38);
+        ModelAnim_SetEventTrack(&D_8F1DECA8, -1);
+        ModelAnim_SetEventTrack(&D_8F1DECA8, D_8F1DEE38);
     }
     if (D_80087200->buttonsPressed & 0x1000) {
         if (D_8F103988 == -1) {
@@ -1493,7 +1490,7 @@ void func_8F102FB4(s32 arg0, s32 arg1) {
             z = D_8F1DEE38;
             D_8F1DEE3C = z + z;
             ModelAnim_SetResourceAnimation(D_8F1DECA0, &D_8F1DECA8, z);
-            func_8003F3BC(&D_8F1DECA8, D_8F1DEE38);
+            ModelAnim_SetEventTrack(&D_8F1DECA8, D_8F1DEE38);
             if (D_8F1DEE24 != 0) {
                 D_8F1DEE4C = SpeciesModel_GetScale(D_8F1DEE24);
             } else {
@@ -1513,7 +1510,7 @@ void func_8F102FB4(s32 arg0, s32 arg1) {
             D_8F1DEE28 = -1;
             ModelAnim_SetResourceAnimation(D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
             D_8F1DEE38 = -1;
-            func_8003F3BC(&D_8F1DECA8, D_8F1DEE38);
+            ModelAnim_SetEventTrack(&D_8F1DECA8, D_8F1DEE38);
         }
     }
 }

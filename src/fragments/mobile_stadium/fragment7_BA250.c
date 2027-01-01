@@ -556,8 +556,6 @@ void Fragment7_DrawModeHeader(s32 definition, u8 *state, Vec2s *origin) {
 
 void func_830016BC(void *arg0, s32 arg1) { u8 *p = (u8 *)arg0; s32 *status; if (arg1 == -1) { p[0x1E] = 0x23; Audio_PlayCue(3); } else if (arg1 > 0) { if (arg1 < (s32)p[US_JP(0x39E49, 0x39C09)] + 1) { if (p[0x46] == 1) { status = (s32 *)(p + US_JP(0x4E040, 0x4DBA8)); *status = func_8300AED8(p + US_JP(0x3A06C, 0x39E2C)); status = (s32 *)(p + US_JP(0x4E040, 0x4DBA8)); if (*status != 0) p[0x1E] = 0x28; else p[0x1E] = 0x29; Audio_PlayCue(0x90); } } else { Audio_PlayCue(5); } } }
 
-extern void func_8300AC8C(void *, s32, s32, void *);
-extern void func_8300B728(void *, s32, s32, void *);
 void func_83001788(void *arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -582,7 +580,7 @@ void func_83001788(void *arg0, s32 arg1) {
                     Audio_PlayCue(0x90);
                     return;
                 }
-                func_8300AC8C((u8 *)(u32)arg0 + US_JP(0x3A06C, 0x39E2C), temp_v0_2 - 1, arg1 - 1, arg0);
+                Fragment7_SwapRuleRecords((u8 *)(u32)arg0 + US_JP(0x3A06C, 0x39E2C), temp_v0_2 - 1, arg1 - 1);
                 *(u8 *)((u8 *)arg0 + 0x52) = 0;
                 *(u8 *)((u8 *)arg0 + 0x1E) = 0x23;
                 Audio_PlayCue(0x44);
@@ -622,7 +620,7 @@ void Fragment7_DrawSavedRecordList(u8 *records, s32 x, s32 y, f32 weight) {
 extern Fragment7ListRect D_8300C0F4;
 extern Fragment7ListRect D_8300C0FC;
 extern void func_81801854(void *, void *, void *);
-extern void func_8180567C(s32, void *, void *);
+extern void WidgetResources_DrawSelection(s32, s32, s32);
 void Fragment7_DrawFirstRecordListPanel(s32 definition, void *memory, Vec2s *origin) {
     u8 *state = memory;
     f32 weight;
@@ -641,7 +639,7 @@ void Fragment7_DrawFirstRecordListPanel(s32 definition, void *memory, Vec2s *ori
         func_81801854(&rect, &rect, origin);
         Ui_DrawSelectionCorners(rect.x, rect.y, rect.width, rect.height, 150, 150, 90, 0);
     }
-    func_8180567C(definition, state, origin);
+    WidgetResources_DrawSelection(definition, (s32)state, (s32)origin);
 }
 
 void Fragment7_DrawSecondRecordListPanel(s32 definition, void *memory, Vec2s *origin) {
@@ -666,12 +664,11 @@ void Fragment7_DrawSecondRecordListPanel(s32 definition, void *memory, Vec2s *or
         func_81801854(&rect, &rect, origin);
         Ui_DrawSelectionCorners(rect.x, rect.y, rect.width, rect.height, 150, 150, 90, 0);
     }
-    func_8180567C(definition, state, origin);
+    WidgetResources_DrawSelection(definition, (s32)state, (s32)origin);
 }
 
 void func_83001DAC(void *arg0, s32 arg1) { u8 *p = (u8 *)arg0; s32 *status; if (arg1 == -1) { p[0x1E] = 0x14; Audio_PlayCue(3); } else if (arg1 > 0) { if (arg1 < (s32)((u8 *)(u32)arg0)[US_JP(0x3A291, 0x3A051)] + 1) { if (p[0x46] == 1) { status = (s32 *)(p + US_JP(0x4E040, 0x4DBA8)); *status = func_8300B31C((u8 *)(u32)arg0 + US_JP(0x3BDF4, 0x3BB54)); status = (s32 *)((u8 *)(u32)arg0 + US_JP(0x4E040, 0x4DBA8)); if (*status != 0) p[0x1E] = 0x19; else p[0x1E] = 0x1A; Audio_PlayCue(0x90); } } else { Audio_PlayCue(5); } } }
 
-extern void func_8300B0DC(void *, s32, s32, void *);
 void func_83001E78(void *arg0, s32 arg1) {
     u8 temp_v0;
     s32 temp_v0_2;
@@ -697,7 +694,7 @@ void func_83001E78(void *arg0, s32 arg1) {
                     Audio_PlayCue(0x90);
                     return;
                 }
-                func_8300B0DC((u8 *)(u32)arg0 + US_JP(0x3BDF4, 0x3BB54), arg1 - 1, temp_v0_2 - 1, arg0);
+                Fragment7_SwapTeamRecords((u8 *)(u32)arg0 + US_JP(0x3BDF4, 0x3BB54), arg1 - 1, temp_v0_2 - 1);
                 *(u8 *)((u8 *)arg0 + 0x52) = 0;
                 *(u8 *)((u8 *)arg0 + 0x1E) = 0x14;
                 Audio_PlayCue(0x44);
@@ -736,7 +733,7 @@ void func_83001FA4(void *arg0, s32 arg1) {
                     return;
                 }
                 Audio_PlayCue(0x44);
-                func_8300B728((u8 *)(u32)arg0 + US_JP(0x3EA5C, 0x3E69C), arg1 - 1, (s32)*(u8 *)((u8 *)arg0 + 0x52) - 1, arg0);
+                Fragment7_SwapProfileRecords((u8 *)(u32)arg0 + US_JP(0x3EA5C, 0x3E69C), arg1 - 1, (s32)*(u8 *)((u8 *)arg0 + 0x52) - 1);
                 *(u8 *)((u8 *)arg0 + 0x52) = 0;
                 *(u8 *)((u8 *)arg0 + 0x1E) = 0x1C;
                 return;
@@ -801,14 +798,13 @@ s32 Fragment7_HandleTeamGridScroll(void *definition, Fragment7GridScrollState *s
 
 extern Rect02424 D_8300C3EC;
 extern void func_830020CC(void *, f32, s32, s32, f32);
-extern void func_818057D0(s32, void *, void *);
 void func_83002424(s32 arg0, void *arg1, void *arg2) {
     void *state = arg1;
     s32 pad;
     Rect02424 rect;
     f32 alpha;
     alpha = func_818055E0((void *)arg0, (u8 *)arg1);
-    func_818057D0(arg0, state, arg2);
+    WidgetResources_DrawRecords(arg0, (s32)state, (s32)arg2);
     func_818006FC(((s16 *)arg2)[0] + 0xD, ((s16 *)arg2)[1] + 0x25, 0xE2, alpha);
     if (alpha > 0.01f) {
         func_830020CC((u8 *)state + US_JP(0x3A290, 0x3A050), 0.0f, ((s16 *)arg2)[0], ((s16 *)arg2)[1], alpha);
@@ -821,7 +817,7 @@ void func_83002424(s32 arg0, void *arg1, void *arg2) {
         func_81801854(&rect, &rect, arg2);
         Ui_DrawSelectionCorners(rect.x, rect.y, rect.w, rect.h, 0x96, 0x96, 0x5A, 0);
     }
-    func_8180567C(arg0, state, arg2);
+    WidgetResources_DrawSelection(arg0, (s32)state, (s32)arg2);
 }
 
 extern Fragment7ListRect D_8300C3F4;
@@ -881,7 +877,6 @@ void Fragment7_DrawSecondTeamListPanel(s32 definition, void *memory, Vec2s *orig
     }
 }
 
-extern void func_81803964(void *, void *, f32, s32);
 extern void func_81805644(s32, s32, s32);
 void Fragment7_DrawRecordSummary(void *definition, u8 *state, Vec2s *origin) {
     void *entry;
@@ -906,7 +901,7 @@ void Fragment7_DrawRecordSummary(void *definition, u8 *state, Vec2s *origin) {
         position = *origin;
         position.x += 95;
         position.y += 76;
-        func_81803964(D_8300C43C, &position, weight, 0);
+        WidgetTexture_DrawRecord(D_8300C43C, &position, weight, 0);
         func_81800C18(origin->x + 114, origin->y + 76, 5, *(u16 *)((u8 *)entry + 12));
     }
 }
@@ -2313,7 +2308,7 @@ void func_83007C5C(s32 arg0, void *arg1, void *arg2) {
     f32 sp1C;
 
     sp1C = func_818055E0((void *)arg0, (u8 *)arg1);
-    func_818057D0(arg0, arg1, arg2);
+    WidgetResources_DrawRecords(arg0, (s32)arg1, (s32)arg2);
     Font_ResetDrawState();
     Font_SetActive(8, 1);
     Font_SetEnvColor(0xFF, 0xFF, 0xFF, (s32) (255.0f * sp1C));
@@ -2397,7 +2392,7 @@ void func_83008070(void *arg0, s32 arg1) {
     }
 }
 
-void func_830080AC(s32 arg0, void *arg1, void *arg2) { struct Locals { void *ptr; u32 pad; f32 value; }; struct Locals local; void *base = arg1; u8 index; local.value = func_818055E0((void *)arg0, (u8 *)arg1); index = *((u8 *)base + 0x48); if (index >= 2) local.ptr = (u8 *)base + index * US_JP(0x220, 0x208) + US_JP(0x3E620, 0x3E290); else local.ptr = (u8 *)base + US_JP(0x3D95C, 0x3D65C); func_818057D0(arg0, base, arg2); func_830034C8(base, local.ptr, arg2, local.value); }
+void func_830080AC(s32 arg0, void *arg1, void *arg2) { struct Locals { void *ptr; u32 pad; f32 value; }; struct Locals local; void *base = arg1; u8 index; local.value = func_818055E0((void *)arg0, (u8 *)arg1); index = *((u8 *)base + 0x48); if (index >= 2) local.ptr = (u8 *)base + index * US_JP(0x220, 0x208) + US_JP(0x3E620, 0x3E290); else local.ptr = (u8 *)base + US_JP(0x3D95C, 0x3D65C); WidgetResources_DrawRecords(arg0, (s32)base, (s32)arg2); func_830034C8(base, local.ptr, arg2, local.value); }
 
 void func_8300814C(void *arg0, s32 arg1) {
     if ((arg1 == -1) || (arg1 == 1)) {
@@ -2626,14 +2621,14 @@ void func_83008D18(s32 arg0, void *arg1, void *arg2) {
     f32 temp_fv0;
 
     temp_fv0 = func_818055E0((void *)arg0, (u8 *)arg1);
-    func_818057D0(arg0, arg1, arg2);
-    func_8180567C(arg0, arg1, arg2);
+    WidgetResources_DrawRecords(arg0, (s32)arg1, (s32)arg2);
+    WidgetResources_DrawSelection(arg0, (s32)arg1, (s32)arg2);
     if (*(u8 *)((u8 *)arg1 + 0x3E) == 2) {
         if ((s32)(*(u8 *)((u8 *)arg1 + 0x57)) > 0) {
-            func_81803964(D_8300F118, arg2, temp_fv0, 0);
+            WidgetTexture_DrawRecord(D_8300F118, arg2, temp_fv0, 0);
         }
         if ((s32)(*(u8 *)((u8 *)arg1 + 0x57)) < 2) {
-            func_81803964(D_8300F138, arg2, temp_fv0, 0);
+            WidgetTexture_DrawRecord(D_8300F138, arg2, temp_fv0, 0);
         }
     }
 }

@@ -60,21 +60,21 @@ s32 func_88229FB0(void) {
     state = (u8 *)D_882348D0 + 0x28;
     if (D_80087200->buttonsPressed & 0x4000) {
         Audio_PlayCue(0x48);
-        if (D_882348D0->unk_98 != 0) {
-            D_882348D0->unk_98 = 0;
+        if (D_882348D0->inList != 0) {
+            D_882348D0->inList = 0;
             *(s32 *)(state + 0x24) = 1;
         } else {
             func_88229F44();
         }
     } else if (D_80087200->buttonsPressed & 0x8000) {
-        if (D_882348D0->unk_98 == 0 && *(s16 *)(state + 0x28) == 3) {
+        if (D_882348D0->inList == 0 && *(s16 *)(state + 0x28) == 3) {
             if (CACHE->count == 0 ||
                 (CACHE->count == 1 && (*(u16 *)D_88234758 & 0x20) &&
                  *(s32 *)(FLAGS + 0x18) == 3)) {
                 Audio_PlayCue(0x49);
             } else {
                 Audio_PlayCue(0x47);
-                D_882348D0->unk_98 = 1;
+                D_882348D0->inList = 1;
                 *(s32 *)(state + 0x24) = 2;
             }
         } else {
@@ -85,11 +85,11 @@ s32 func_88229FB0(void) {
             } else {
                 Audio_PlayCue(0x5C);
                 if (*(s16 *)(state + 0x28) == 3) {
-                    *(s32 *)(FLAGS + 0x18) = D_882348D0->unk_9C + 3;
+                    *(s32 *)(FLAGS + 0x18) = D_882348D0->listSelected + 3;
                     *(u8 *)(FLAGS + 0x1C) =
-                        CACHE->entries[D_882348D0->unk_9C][0x36];
+                        CACHE->entries[D_882348D0->listSelected][0x36];
                     *(u8 *)(FLAGS + 0x1D) =
-                        CACHE->entries[D_882348D0->unk_9C][0x37];
+                        CACHE->entries[D_882348D0->listSelected][0x37];
                 } else {
                     *(s32 *)(FLAGS + 0x18) = *(s16 *)(state + 0x28);
                     *(u8 *)(FLAGS + 0x1C) =
@@ -104,7 +104,7 @@ s32 func_88229FB0(void) {
             func_88229F44();
         }
     } else {
-        if (D_882348D0->unk_98 != 0) {
+        if (D_882348D0->inList != 0) {
             func_88002720((s16 *)((u8 *)D_882348D0 + 0x9C), CACHE->count,
                           (u8 *)D_882348D0 + 0xA0);
         } else {
@@ -112,13 +112,13 @@ s32 func_88229FB0(void) {
         }
     }
     if (*(s16 *)(state + 0x28) == 3) {
-        *(u8 *)(((s32)D_882348D0->unk_04) + 0x1C) = 0xDC;
-        *(u8 *)(((s32)D_882348D0->unk_04) + 0x1D) = 0xDC;
-        *(u8 *)(((s32)D_882348D0->unk_04) + 0x1E) = 0xB4;
+        *(u8 *)(((s32)D_882348D0->listWindow) + 0x1C) = 0xDC;
+        *(u8 *)(((s32)D_882348D0->listWindow) + 0x1D) = 0xDC;
+        *(u8 *)(((s32)D_882348D0->listWindow) + 0x1E) = 0xB4;
     } else {
-        *(u8 *)(((s32)D_882348D0->unk_04) + 0x1C) = 0x96;
-        *(u8 *)(((s32)D_882348D0->unk_04) + 0x1D) = 0x96;
-        *(u8 *)(((s32)D_882348D0->unk_04) + 0x1E) = 0x82;
+        *(u8 *)(((s32)D_882348D0->listWindow) + 0x1C) = 0x96;
+        *(u8 *)(((s32)D_882348D0->listWindow) + 0x1D) = 0x96;
+        *(u8 *)(((s32)D_882348D0->listWindow) + 0x1E) = 0x82;
     }
 }
 
@@ -144,7 +144,7 @@ void func_8822A2B4(void) {
     Font_SetActive(4, 1);
     // unk_50: 3 selects the screen whose title bar and deck-name caption are drawn.
     if (D_882348D0->unk_50 == 3) {
-        x = *(s16 *)(((u8 *)D_882348D0->unk_04) + 0xC) + 0x13;
+        x = *(s16 *)(((u8 *)D_882348D0->listWindow) + 0xC) + 0x13;
         if (D_882347C4[0xC] == 0) {
             Font_SetLineHeight(0x14);
             Font_DrawString(D_8800687C, x, US_JP(0x90, 0x88), Text_GetString(0x25, 0x57), 1);
@@ -171,8 +171,8 @@ void func_8822A2B4(void) {
         Font_DrawString(D_8800687C, US_JP(0x100, 0xF8), y, Text_GetString(0x25, row + 0x53), 1);
     }
     func_8821D930(((u8 *)D_882348D0) + 0xC);
-    if (D_882348D0->unk_98 != 0) {
-        Ui_DrawGoldCorners(x - 6, D_882348D0->unk_9C * 0x14 + US_JP(0x8A, 0x82), *(u16 *)(((u8 *)D_882348D0->unk_04) + 0x10) - 0x1D, 0x1C);
+    if (D_882348D0->inList != 0) {
+        Ui_DrawGoldCorners(x - 6, D_882348D0->listSelected * 0x14 + US_JP(0x8A, 0x82), *(u16 *)(((u8 *)D_882348D0->listWindow) + 0x10) - 0x1D, 0x1C);
     }
 }
 /* mkdraft:func_8822A2B4 end */
@@ -207,7 +207,7 @@ void func_8822A534(void) {
     *(s32 *)((u8 *)D_882348D0 + 0xA0) = 0;
     *(s32 *)((u8 *)D_882348D0 + 0xA4) = (s32)((u8 *)D_882348D0 + 0xA8);
     _bzero((u8 *)D_882348D0 + 0xA8, 8);
-    D_882348D0->unk_9C = 0;
+    D_882348D0->listSelected = 0;
 
     if ((*(u16 *)D_88234758 & 0x20) == 0) {
         state.enabled = 1;
@@ -223,8 +223,8 @@ void func_8822A534(void) {
             if (i + 3 == *(s32 *)((u8 *)D_88234758 + 0x18)) {
                 *(s32 *)((u8 *)D_882348D0 + 0xA0) = 1;
                 *(u8 *)((u8 *)D_882348D0 + i + 0xA8) = 1;
-                if (i == D_882348D0->unk_9C) {
-                    D_882348D0->unk_9C += 1;
+                if (i == D_882348D0->listSelected) {
+                    D_882348D0->listSelected += 1;
                 }
             }
         }
@@ -242,19 +242,19 @@ void func_8822A534(void) {
 
     *(s32 *)((u8 *)D_882348D0 + 4) = func_88004804(0, 3, (s16)(*(u16 *)((u8 *)*(s32 *)(u32)((u8 *)D_882348D0) + 0x10) + US_JP(0xAB, 0xA3)), 0x7C, 0, 1, 0x96, 0x96, 0x82,
                            D_88000E4C, D_88000E4C, D_88000E4C, D_88000E4C, 2, 0) * 76 + (u8 *)D_8800ED50;
-    *(u16 *)((u8 *)((s32)D_882348D0->unk_04) + 0x12) = *(u16 *)((u8 *)*(s32 *)(u32)((u8 *)D_882348D0) + 0x12);
+    *(u16 *)((u8 *)((s32)D_882348D0->listWindow) + 0x12) = *(u16 *)((u8 *)*(s32 *)(u32)((u8 *)D_882348D0) + 0x12);
 
     if (D_882347C4[0xC] == 0) {
-        *(s16 *)((u8 *)((s32)D_882348D0->unk_04) + 0x10) =
+        *(s16 *)((u8 *)((s32)D_882348D0->listWindow) + 0x10) =
             Font_MeasureString(4, 1, Text_GetString(0x25, 0x57));
     } else {
-        *(s16 *)((u8 *)((s32)D_882348D0->unk_04) + 0x10) =
+        *(s16 *)((u8 *)((s32)D_882348D0->listWindow) + 0x10) =
             func_88002958((u8 *)D_882348D0 + 0x78, D_882347C4[0xC], 4, 1);
     }
 
-    *(s16 *)((u8 *)((s32)D_882348D0->unk_04) + 0x10) =
-        (*(u16 *)((u8 *)((s32)D_882348D0->unk_04) + 0x10) >= 62
-             ? *(u16 *)((u8 *)((s32)D_882348D0->unk_04) + 0x10)
+    *(s16 *)((u8 *)((s32)D_882348D0->listWindow) + 0x10) =
+        (*(u16 *)((u8 *)((s32)D_882348D0->listWindow) + 0x10) >= 62
+             ? *(u16 *)((u8 *)((s32)D_882348D0->listWindow) + 0x10)
              : 61) + 41;
 
     *(s32 *)((u8 *)D_882348D0 + 8) = func_88004804(0, 3, US_JP(0xA7, 0x9F), 311, 0, 1, 0xDC, 0xDC, 0xB4,
@@ -262,5 +262,5 @@ void func_8822A534(void) {
     *(s16 *)((u8 *)*(s32 *)((u8 *)D_882348D0 + 8) + 0x10) = 311;
     *(s16 *)((u8 *)*(s32 *)((u8 *)D_882348D0 + 8) + 0x12) = 123;
     D_880068B4 = 0;
-    D_882348D0->unk_98 = 0;
+    D_882348D0->inList = 0;
 }

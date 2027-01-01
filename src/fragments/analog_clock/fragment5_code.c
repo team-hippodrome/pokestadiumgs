@@ -16,10 +16,10 @@ void func_83200020(void) {
 }
 
 extern void func_81600F0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void func_818057D0(void *arg0, void *arg1, void *arg2);
+extern void WidgetResources_DrawRecords(s32, s32, s32);
 void func_83200028(void *arg0, void *arg1, void *arg2) {
     func_81600F0C(*(void **)((u8 *)arg1 + 0x38), 0, 0, 0x280, 0x1E0);
-    func_818057D0(arg0, arg1, arg2);
+    WidgetResources_DrawRecords((s32)arg0, (s32)arg1, (s32)arg2);
 }
 
 

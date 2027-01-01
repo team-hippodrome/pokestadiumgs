@@ -28,7 +28,7 @@ extern AudioBattleState *D_800D1B70;
 extern AudioBattleState D_800D1C48[], D_800D2128[];
 extern u8 D_80091A48, D_80091A4C;
 extern u8 D_80091A38, D_80091AEC, D_80091AD0, D_80091A44, D_80091A84, D_80091A88, D_80091AF4;
-extern u8 D_800D2680[2][12], D_800D1B38[], D_800D2648[], D_800D1B3A;
+extern u8 D_800D2680[2][12], D_800D2648[], D_800D1B3A;
 extern u8 D_800D2698[], D_800D269A[], D_800D269C[];
 extern u8 D_800D1B5E[], D_800D1B60[], D_800D1B62[], D_800D1B66[], D_800D1B68[], D_800D1B6A[];
 extern u8 D_800D1B6C[], D_800D1B6E[], D_800D1ACC[], D_800D1ACE[], D_800D1AD0[];
@@ -946,7 +946,7 @@ void Audio_ResetQueueAndBitmap(void) {
 
 extern void Audio_ResetQueueAndBitmap(void);
 extern u8 D_80091AF4, D_800D1B68[], D_800D26AA[], D_800D262E[], D_800D1B66[], D_800D1ACC[], D_800D1B6A[], D_800D1B6C[], D_800D1B6E[];
-extern u8 D_800D2680[2][12], D_800D26AC[], D_800D26AE[], D_800D1B38[], D_800D2698[], D_800D269A[], D_800D269C[], D_800D2648[], D_800D269E[];
+extern u8 D_800D2680[2][12], D_800D26AC[], D_800D26AE[], D_800D2698[], D_800D269A[], D_800D269C[], D_800D2648[], D_800D269E[];
 extern u8 D_800D1B5E[], D_800D1B60[], D_800D1B62[], D_800D1B64[], D_800D1ACE[], D_800D1AD0[], D_800D26A0[], D_800D26A2[], D_800D26A4[], D_800D26A6[], D_800D26A8[];
 extern u8 D_800D2620[2][7];
 extern u32 D_80091A2C;
@@ -1084,7 +1084,7 @@ void Announcer_Reset(void) {
         D_800D1B6E[i] = 0;
         D_800D26AC[i] = 0;
         D_800D26AE[i] = 0;
-        D_800D1B38[i] = 0;
+        gAudioHistorySelection.active_slot[i] = 0;
         for (j = 0; j < 12U; j++) {
             D_800D2680[i][j] = 0;
         }
@@ -1198,8 +1198,8 @@ void Announcer_UpdateBattleState(s32 arg0) {
   D_80091A1C = 1;
   D_80091A20 = 0;
   D_80091A34 = 0;
-  D_800D1B38[0] = D_800D1B78[0][10];
-  D_800D1B38[1] = D_800D1B7C[10];
+  gAudioHistorySelection.active_slot[0] = D_800D1B78[0][10];
+  gAudioHistorySelection.active_slot[1] = D_800D1B7C[10];
   D_800D1B88[0] = &((AudioRoster *)D_800D1B78[0])->members[D_800D1B78[0][10]].member;
   D_800D1B88[1] = &((AudioRoster *)D_800D1B7C)->members[D_800D1B7C[10]].member;
   D_800D1B98[0] = ((AudioRoster *)D_800D1B78[0])->metadata;
@@ -1395,7 +1395,7 @@ void Announcer_CommentOnTimeUp(void) {
     Audio_QueueCommand(0x2226);
 }
 
-/* Stores the battle timer's elapsed value `arg0` and limit `arg1` (words +0xE and +0x10 of D_8419A008, passed by func_841383B4 in //@src/fragments/battle_engine/fragment79_3A4250.c) in D_80091B08/D_80091B0C.
+/* Stores the battle timer's elapsed value `arg0` and limit `arg1` (words +0xE and +0x10 of D_8419A008, passed by BattleThread_RequestTurnChoices in //@src/fragments/battle_engine/fragment79_3A4250.c) in D_80091B08/D_80091B0C.
  * Announcer_CommentOnSituation queues 0x2223 ("There's still plenty of time."), 0x2224 ("We've still got half the time left.") and 0x2225 ("We're almost out of time!") once each when elapsed / limit is in 0.1-0.3, 0.5-0.55 and 0.85-0.98. */
 void Announcer_SetBattleTimerProgress(s32 arg0, s32 arg1) {
     D_80091B08 = arg0;
@@ -1455,7 +1455,7 @@ void Announcer_CommentOnSendOut(u8 arg0, u32 arg1) {
             D_800D2680[arg0][D_800D1B78[arg0][10]] = 1;
         }
         active_index = D_800D1B78[arg0][10];
-        D_800D1B38[arg0] = active_index;
+        gAudioHistorySelection.active_slot[arg0] = active_index;
         D_800D1B88[arg0] = (unk_D_800D1B88 *)&((AudioRoster *)D_800D1B78[arg0])->members[active_index];
         D_800D1B98[arg0] = ((AudioRoster *)D_800D1B78[arg0])->metadata;
         if (D_800D1B78[arg0][10] < D_800D1B78[arg0][3]) {
@@ -1669,7 +1669,7 @@ void Announcer_CommentOnFaint(u8 arg0) {
 }
 
 /* Appends battle event id `arg0` to gAudioQueuedState.event_queue (10 slots; when full the last slot is overwritten).
- * Announcer_CommentOnTurnResult switches on the queued ids to pick commentary. func_84137404 (//@src/fragments/battle_engine/fragment79_3A4250.c) sends the events that have no dedicated announcer call (send-out, removal). */
+ * Announcer_CommentOnTurnResult switches on the queued ids to pick commentary. BattleAnnouncer_DispatchTextId (//@src/fragments/battle_engine/fragment79_3A4250.c) sends the events that have no dedicated announcer call (send-out, removal). */
 void Announcer_QueueTurnEvent(unsigned short arg0)
 {
   gAudioQueuedState.event_queue[D_80091A2C] = arg0;
@@ -3126,11 +3126,11 @@ void Announcer_ClassifyMove(u8 arg0, u32 arg1, u32 arg2) {
     D_80091AE0 = 0;
     D_80091AF0 = 0;
     D_80091A80 = 0;
-    if (D_800D1B38[arg0] == D_800D1B78[arg0][10]) {
+    if (gAudioHistorySelection.active_slot[arg0] == D_800D1B78[arg0][10]) {
         D_800D1B88[arg0] = (unk_D_800D1B88 *)&((AudioRoster *)D_800D1B78[arg0])->members[D_800D1B78[arg0][10]];
         D_800D1B98[arg0] = ((AudioRoster *)D_800D1B78[arg0])->metadata;
     }
-    if (D_800D1B38[arg0 ^ 1] == D_800D1B78[arg0 ^ 1][10]) {
+    if (gAudioHistorySelection.active_slot[arg0 ^ 1] == D_800D1B78[arg0 ^ 1][10]) {
         D_800D1B88[arg0 ^ 1] = (unk_D_800D1B88 *)&((AudioRoster *)D_800D1B78[arg0 ^ 1])->members[D_800D1B78[arg0 ^ 1][10]];
         D_800D1B98[arg0 ^ 1] = ((AudioRoster *)D_800D1B78[arg0 ^ 1])->metadata;
     }

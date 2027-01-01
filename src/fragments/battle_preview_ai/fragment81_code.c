@@ -281,7 +281,7 @@ u8 HeldItem_IsRedundantForType_fragment81(u8 species, u8 held_item) {
 
 extern u8 HeldItem_IsRedundantForType_fragment81(u8, u8);
 // The initializer clears this 24-byte N64 state. Its caller passes the
-// rule-table flag as 0/1; see func_82601298.
+// rule-table flag as 0/1; see RecordSelection_InitializePartyRecords.
 //@src/fragments/20/fragment20_128B10.c
 
 u8 func_843007BC(u8 arg0, u8 arg1) {

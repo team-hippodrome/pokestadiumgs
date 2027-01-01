@@ -55,7 +55,7 @@ void func_862055E8(void) {
 
 void func_862055F0(u8 *arg0, s32 arg1, s32 arg2) {
     f32 temp_fv0;
-    unk_D_8620E198 *global;
+    FurretState *global;
     u8 *choice;
     f32 *direction;
 

@@ -130,7 +130,6 @@ extern u8 D_447D00[];
 
 
 
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern void func_8004C4B0(s32);
 extern s32 func_87F08E3C(s32, s32);
 extern void func_80047610(void);
@@ -143,7 +142,7 @@ s32 func_83503918(s32 arg0, void *arg1) {
     D_83503E80 = *(unk_D_83503E80 *)arg1;
     main_pool_push_state(0x474C4344);
     Gfx_InitDisplayListBuffers(0x20000, 0);
-    sp24 = func_800082E0(1, 1, 2, 0, 2, 1);
+    sp24 = (s32)StageContext_Allocate(1, 1, 2, 0, 2, 1);
     ResourceManager_Init(7);
     if (D_83503E84 == 0) {
         D_83503F50 = ResourceManager_LoadImage(0x1A);

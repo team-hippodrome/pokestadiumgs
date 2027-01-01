@@ -16,7 +16,7 @@ typedef struct Particle Particle;
 typedef struct BattleTeam BattleTeam;
 typedef struct BattleMon BattleMon;
 typedef struct BattleMonRuntime BattleMonRuntime;
-typedef struct unk_3ADCA0 unk_3ADCA0;
+typedef struct BattlePanel BattlePanel;
 typedef struct BattleSetupContext BattleSetupContext;
 typedef struct unk_D_84193FA0 unk_D_84193FA0;
 typedef struct unk_D_84191210 unk_D_84191210;
@@ -28,33 +28,33 @@ typedef struct unk_func_8415541C unk_func_8415541C;
 typedef struct unk_func_84154C10 unk_func_84154C10;
 typedef struct unk_D_8419E780 unk_D_8419E780;
 typedef struct unk_func_84154B0C unk_func_84154B0C;
-typedef struct unk_Particle_10_00C unk_Particle_10_00C;
-typedef struct unk_Particle_10_010_000 unk_Particle_10_010_000;
-typedef struct unk_Particle_10_010_004 unk_Particle_10_010_004;
-typedef struct unk_Particle_10_010_004_004 unk_Particle_10_010_004_004;
-typedef struct unk_Particle_10_010_004_008 unk_Particle_10_010_004_008;
-typedef struct unk_Particle_10_010_00C unk_Particle_10_010_00C;
-typedef struct unk_Particle_10_010_00C_000 unk_Particle_10_010_00C_000;
-typedef struct unk_Particle_10_010_00C_000_000_004 unk_Particle_10_010_00C_000_000_004;
-typedef struct unk_Particle_10_010_00C_000_000 unk_Particle_10_010_00C_000_000;
-typedef struct unk_Particle_10_010_00C_000_004 unk_Particle_10_010_00C_000_004;
-typedef struct unk_Particle_10_010_00C_000_008 unk_Particle_10_010_00C_000_008;
-typedef struct unk_Particle_10_010_00C_008 unk_Particle_10_010_00C_008;
-typedef struct unk_Particle_10_010_010 unk_Particle_10_010_010;
-typedef struct unk_Particle_10_010 unk_Particle_10_010;
-typedef struct unk_Particle_10_014 unk_Particle_10_014;
-typedef struct unk_Particle_10_014_00C unk_Particle_10_014_00C;
-typedef struct unk_Particle_10_014_00C_004 unk_Particle_10_014_00C_004;
-typedef struct unk_Particle_10 unk_Particle_10;
+typedef struct BattleEffectShapeSet BattleEffectShapeSet;
+typedef struct BattleEffectCount BattleEffectCount;
+typedef struct BattleEffectPlacement BattleEffectPlacement;
+typedef struct BattleEffectJitter BattleEffectJitter;
+typedef struct BattleEffectEuler BattleEffectEuler;
+typedef struct BattleEffectMotion BattleEffectMotion;
+typedef struct BattleEffectDynamics BattleEffectDynamics;
+typedef struct BattleEffectRamp BattleEffectRamp;
+typedef struct BattleEffectSpeed BattleEffectSpeed;
+typedef struct BattleEffectRise BattleEffectRise;
+typedef struct BattleEffectFall BattleEffectFall;
+typedef struct BattleEffectDrift BattleEffectDrift;
+typedef struct BattleEffectAnchor BattleEffectAnchor;
+typedef struct BattleEffectSpawnSet BattleEffectSpawnSet;
+typedef struct BattleEffectLook BattleEffectLook;
+typedef struct BattleEffectFade BattleEffectFade;
+typedef struct BattleEffectFadeIn BattleEffectFadeIn;
+typedef struct BattleEffectEmitter BattleEffectEmitter;
 typedef struct unk_D_8418CA20_004 unk_D_8418CA20_004;
 typedef struct unk_D_8418CA20 unk_D_8418CA20;
-typedef struct unk_D_8418D2A0 unk_D_8418D2A0;
-typedef struct unk_D_84190150 unk_D_84190150;
-typedef struct unk_func_84101888 unk_func_84101888;
-typedef struct unk_func_84100688 unk_func_84100688;
-typedef struct unk_func_84100710 unk_func_84100710;
-typedef struct unk_func_84100B3C unk_func_84100B3C;
-typedef struct unk_func_84100DE4 unk_func_84100DE4;
+typedef struct BattleEffectShape BattleEffectShape;
+typedef struct BattleEffectSpawn BattleEffectSpawn;
+typedef struct BattleEffectSpin BattleEffectSpin;
+typedef struct BattleEffectTrack BattleEffectTrack;
+typedef struct BattleEffectColorTrack BattleEffectColorTrack;
+typedef struct BattleEffectColorCue BattleEffectColorCue;
+typedef struct BattleEffectLayerCue BattleEffectLayerCue;
 
 /* Keyframe times read by Particle_FindKeyframeIndex. */
 typedef struct {
@@ -115,13 +115,13 @@ typedef struct unk_D_84190218 {
 typedef struct BattleCameraPreset {
     /* 0x00 */ s16 rotationX;
     /* 0x02 */ s16 rotationY;
-    /* 0x04 */ f32 distance;
-    /* 0x08 */ s16 orbitRotationX;
-    /* 0x0A */ s16 orbitRotationY;
-    /* 0x0C */ f32 orbitDistance;
+    /* 0x04 */ f32 distance; // scales the species' camera distance
+    /* 0x08 */ s16 orbitRotationX; // controller unk_3C (BattleCam_LoadOrbitPreset)
+    /* 0x0A */ s16 orbitRotationY; // controller unk_3E
+    /* 0x0C */ f32 orbitDistance; // controller unk_40
     /* 0x10 */ f32 verticalFieldOfView;
-    /* 0x14 */ f32 unk_14;
-    /* 0x18 */ f32 unk_18;
+    /* 0x14 */ f32 unk_14; // controller unk_4C
+    /* 0x18 */ f32 unk_18; // controller unk_48
 } BattleCameraPreset; // size = 0x1C
 
 /* Fixed camera for each arena number sBattleArenaId, read by BattleCam_SetArenaFixedCamera. */
@@ -398,14 +398,14 @@ typedef struct Fragment79DamageContext { u8 unk_00, unk_01; u8 effect, power, ty
 typedef struct { s64 unk_00; u8 unk_08[4]; s32 damage; u8 unk_10[4]; unk_func_84154C10 *defender; } F84148D54_Ctx;
 
 /* Context of one accuracy roll, filled by BattleCom_InitAccuracyContext. */
-typedef struct unk_func_8414A180 {
-    /* 0x00 */ u8 unk_00;
+typedef struct Fragment79AccuracyContext {
+    /* 0x00 */ u8 move;
     /* 0x01 */ u8 effect;
     /* 0x02 */ u8 accuracy;
-    /* 0x03 */ u8 unk_03;
-    /* 0x04 */ unk_func_84154C10 *attacker;
-    /* 0x08 */ unk_func_84154C10 *defender;
-} unk_func_8414A180; // size = 0x0C
+    /* 0x03 */ u8 weather;
+    /* 0x04 */ unk_func_84154C10 *attacker; // attacker side record + 8
+    /* 0x08 */ unk_func_84154C10 *defender; // defender side record + 8
+} Fragment79AccuracyContext; // size = 0x0C
 
 typedef struct unk_D_841951F0_9D4 {
     u8 unk_00[0x40];
@@ -843,21 +843,21 @@ void Camera_ComputeEyeFromAngles(Vec3f *from, Vec3f *to, f32 dist, s16 pitch, s1
 void Particle_ClearActiveForMoveEnd(s32 arg0);
 s32 Particle_CountActive(void);
 s16 Particle_FindKeyframeIndex(Func84100688Table *arg0, u32 arg1);
-u8 * Particle_SampleColorTrack(u8 *out, unk_func_84100710 *anim, s32 time);
-u8 * Particle_SamplePrimColorTrack(u8 *out, unk_func_84100710 *anim, s32 time);
-u8 * Particle_SampleEnvColorTrack(u8 *out, unk_func_84100710 *anim, s32 time);
+u8 * Particle_SampleColorTrack(u8 *out, BattleEffectColorTrack *anim, s32 time);
+u8 * Particle_SamplePrimColorTrack(u8 *out, BattleEffectColorTrack *anim, s32 time);
+u8 * Particle_SampleEnvColorTrack(u8 *out, BattleEffectColorTrack *anim, s32 time);
 void Particle_UpdateColorOverlay(Particle *arg0);
 void Particle_UpdateOwnerModelTint(Particle *arg0);
 void Particle_UpdateStageLightTints(Particle *arg0);
-void Particle_UpdateRadialOffset(unk_func_84100688 *arg0, Particle *arg1);
-void Particle_UpdateSpeed(Particle *arg0, unk_Particle_10_010_00C_000_000 *arg1);
+void Particle_UpdateRadialOffset(BattleEffectTrack *arg0, Particle *arg1);
+void Particle_UpdateSpeed(Particle *arg0, BattleEffectSpeed *arg1);
 void Particle_ApplyDirectionalVelocity(Particle *arg0, s16 arg1);
-void Particle_StepRotationAxis(s16 *arg0, unk_func_84101888 *arg1, u8 arg2, s16 *arg3);
-void Particle_StepTranslationAxis(f32 *arg0, unk_Particle_10_010_00C_008 *arg1, u8 arg2);
-void Particle_UpdateWorldScale(Particle *arg0, unk_Particle_10 *arg1);
-void Particle_SampleScaleTrack(Particle *arg0, unk_func_84100688 *arg1, unk_Particle_10 *arg2);
+void Particle_StepRotationAxis(s16 *arg0, BattleEffectSpin *arg1, u8 arg2, s16 *arg3);
+void Particle_StepTranslationAxis(f32 *arg0, BattleEffectDrift *arg1, u8 arg2);
+void Particle_UpdateWorldScale(Particle *arg0, BattleEffectEmitter *arg1);
+void Particle_SampleScaleTrack(Particle *arg0, BattleEffectTrack *arg1, BattleEffectEmitter *arg2);
 void Particle_UpdateStandard(Particle *arg0);
-void Particle_RecordAnchorPosition(S1_unk_D_86002F58_004_000 *arg0, unk_Particle_10 *arg1);
+void Particle_RecordAnchorPosition(S1_unk_D_86002F58_004_000 *arg0, BattleEffectEmitter *arg1);
 void Particle_UpdateTransformAndModel(Particle *arg0);
 void Particle_CheckModelAnimEnd(Particle *arg0);
 void Particle_UpdatePool(void);
@@ -879,7 +879,7 @@ void BattleAnim_BindModelAnimReversed(S1_unk_D_86002F58_004_000 *arg0, s16 arg1)
 void BattleAnim_SetModelAnimEndFrame(S1_unk_D_86002F58_004_000 *arg0);
 s32 BattleAnim_IsModelAnimComplete(S1_unk_D_86002F58_004_000 *arg0);
 void BattleAnim_UpdateParticleAnchor(Particle *arg0);
-S1_unk_D_86002F58_004_000 *BattleAnim_CreateParticleModel(unk_D_84190150 *arg0, Particle *arg1, s32 arg2);
+S1_unk_D_86002F58_004_000 *BattleAnim_CreateParticleModel(BattleEffectSpawn *arg0, Particle *arg1, s32 arg2);
 S1_unk_D_86002F58_004_000 *BattleAnim_CreateCameraOverlayModel(Particle *arg0);
 Particle *BattleAnim_GetDisplayObjectParticle(S1_unk_D_86002F58_004_000 *arg0);
 void BattleAnim_OwnerPortraitGeoCallback(s32 arg0, S1_GraphNode *arg1);
@@ -911,25 +911,25 @@ void func_84105CE8(void);
 void func_84105CF0(void);
 void func_84105CF8(u8 *arg0);
 void ParticleEmitter_InitPool(void);
-unk_D_84190150 *ParticleEmitter_AllocSlot(void);
-unk_D_84190150 *ParticleEmitter_Create(void);
+BattleEffectSpawn *ParticleEmitter_AllocSlot(void);
+BattleEffectSpawn *ParticleEmitter_Create(void);
 s16 ParticleEmitter_RandomOffsetS16(s16 sign, u16 range);
 void ParticleEmitter_AddOwnerRotatedOffset(Vec3f *pos, Vec3f velocity, f32 scale);
 void ParticleEmitter_CalcRandomOffsetVec(f32 *arg0, s16 arg1, ParticleEulerRange range, Particle *arg4);
 void ParticleEmitter_ApplyRotationJitter(s16 *rect, s16 mode, RectJitterRange range, s16 keep);
-s16 ParticleEmitter_ResolveTableIndex(unk_D_84190150 *arg0, unk_Particle_10 *arg1, u16 arg2, unsigned long arg3);
-void ParticleEmitter_ApplyAxisSpawnOffset(f32 *arg0, unk_Particle_10_010_00C_008 *arg1, s16 *arg2, s16 arg3, f32 arg4);
+s16 ParticleEmitter_ResolveTableIndex(BattleEffectSpawn *arg0, BattleEffectEmitter *arg1, u16 arg2, unsigned long arg3);
+void ParticleEmitter_ApplyAxisSpawnOffset(f32 *arg0, BattleEffectDrift *arg1, s16 *arg2, s16 arg3, f32 arg4);
 void ParticleEmitter_InheritTaggedPosition(Particle *arg0);
-void ParticleEmitter_ApplyIndexedParams(Particle *arg0, unk_D_84190150 *arg1, u32 arg2, f32 arg3);
-void ParticleEmitter_ApplyMotionConfig(Particle *arg0, unk_Particle_10 *arg1, s32 arg2, f32 arg3);
-void ParticleEmitter_ApplyColorConfig(Particle *arg0, unk_Particle_10 *arg1);
-void ParticleEmitter_CopyDescriptorFlags(unk_D_84190150 *arg0, Particle *arg1);
-void ParticleEmitter_SpawnOrthoBurst(unk_D_84190150 *arg0);
-s32 ParticleEmitter_SpawnBackdropBlend(unk_D_84190150 *arg0);
-s32 ParticleEmitter_SpawnCameraOverlay(unk_D_84190150 *arg0);
-s32 ParticleEmitter_SpawnScreenColorQuad(unk_D_84190150 *arg0);
-s32 ParticleEmitter_SpawnTintEffect(unk_D_84190150 *arg0);
-s32 ParticleEmitter_EmitAtOwnerAnchors(unk_D_84190150 *arg0);
+void ParticleEmitter_ApplyIndexedParams(Particle *arg0, BattleEffectSpawn *arg1, u32 arg2, f32 arg3);
+void ParticleEmitter_ApplyMotionConfig(Particle *arg0, BattleEffectEmitter *arg1, s32 arg2, f32 arg3);
+void ParticleEmitter_ApplyColorConfig(Particle *arg0, BattleEffectEmitter *arg1);
+void ParticleEmitter_CopyDescriptorFlags(BattleEffectSpawn *arg0, Particle *arg1);
+void ParticleEmitter_SpawnOrthoBurst(BattleEffectSpawn *arg0);
+s32 ParticleEmitter_SpawnBackdropBlend(BattleEffectSpawn *arg0);
+s32 ParticleEmitter_SpawnCameraOverlay(BattleEffectSpawn *arg0);
+s32 ParticleEmitter_SpawnScreenColorQuad(BattleEffectSpawn *arg0);
+s32 ParticleEmitter_SpawnTintEffect(BattleEffectSpawn *arg0);
+s32 ParticleEmitter_EmitAtOwnerAnchors(BattleEffectSpawn *arg0);
 void ParticleEmitter_TickAll(void);
 void BattleAnimScript_CmdEnd(void);
 void BattleAnimScript_CmdClearAnchorMode(void);
@@ -1710,86 +1710,86 @@ void BattleUi_DrawHandCursor(s16 arg0, s16 arg1);
 void BattleUi_DrawHealthyPokeBallIcon(s16 arg0, s16 arg1);
 void BattleUi_DrawFaintedPokeBallIcon(s16 arg0, s16 arg1);
 void BattleUi_DrawWipeMaskBorder(void *arg0);
-void BattleUi_DrawIrisWipe(unk_3ADCA0 *arg0);
-void BattleUi_DrawHorizontalCurtainWipe(unk_3ADCA0 *arg0);
-void BattleUi_DrawVerticalCurtainWipe(unk_3ADCA0 *arg0);
-void BattleUi_DrawScreenWipeWidget(unk_3ADCA0 *arg0);
-void BattleUi_DrawEndBannerLoop(unk_3ADCA0 *arg0);
-void BattleUi_DrawEndBannerWidget(unk_3ADCA0 *arg0);
-void BattleUi_DrawPortraitWidget(unk_3ADCA0 *arg0);
-void BattleUi_DrawPokeBallRowWidget(unk_3ADCA0 *arg0);
-void BattleUi_DrawFaintedStaticWidget(unk_3ADCA0 *arg0);
-void BattleUi_DrawPanelBgWidget(unk_3ADCA0 *arg0);
-void BattleUi_DrawBorderWidget(unk_3ADCA0 *arg0);
+void BattleUi_DrawIrisWipe(BattlePanel *arg0);
+void BattleUi_DrawHorizontalCurtainWipe(BattlePanel *arg0);
+void BattleUi_DrawVerticalCurtainWipe(BattlePanel *arg0);
+void BattleUi_DrawScreenWipeWidget(BattlePanel *arg0);
+void BattleUi_DrawEndBannerLoop(BattlePanel *arg0);
+void BattleUi_DrawEndBannerWidget(BattlePanel *arg0);
+void BattleUi_DrawPortraitWidget(BattlePanel *arg0);
+void BattleUi_DrawPokeBallRowWidget(BattlePanel *arg0);
+void BattleUi_DrawFaintedStaticWidget(BattlePanel *arg0);
+void BattleUi_DrawPanelBgWidget(BattlePanel *arg0);
+void BattleUi_DrawBorderWidget(BattlePanel *arg0);
 void BattleUi_DrawCommandButtonWidget(void *arg0);
-void BattleUi_DrawSmallRosterButtons(unk_3ADCA0 *arg0);
-void BattleUi_DrawFullRosterButtons(unk_3ADCA0 *arg0);
-void BattleUi_DrawMonDetailButtonIcon(unk_3ADCA0 *arg0);
+void BattleUi_DrawSmallRosterButtons(BattlePanel *arg0);
+void BattleUi_DrawFullRosterButtons(BattlePanel *arg0);
+void BattleUi_DrawMonDetailButtonIcon(BattlePanel *arg0);
 void BattleUi_DrawButtonIconsWidget(void *arg0);
-void BattleUi_DrawHpLabelWidget(unk_3ADCA0 *arg0);
-void BattleUi_DrawHpBarWidget(unk_3ADCA0 *arg0);
-void BattleUi_DrawStatusBadgeWidget(unk_3ADCA0 *state);
-void BattleUi_DrawQuitCursorWidget(unk_3ADCA0 *arg0);
-void BattleUi_DrawReplayBadgeWidget(unk_3ADCA0 *arg0);
-void BattleUi_DrawDemoLogoWidget(unk_3ADCA0 *arg0);
-void BattleUi_DrawActiveHpBoxNumbers(unk_3ADCA0 *arg0);
-void BattleUi_DrawMoveMenuPpNumbers(unk_3ADCA0 *arg0);
+void BattleUi_DrawHpLabelWidget(BattlePanel *arg0);
+void BattleUi_DrawHpBarWidget(BattlePanel *arg0);
+void BattleUi_DrawStatusBadgeWidget(BattlePanel *state);
+void BattleUi_DrawQuitCursorWidget(BattlePanel *arg0);
+void BattleUi_DrawReplayBadgeWidget(BattlePanel *arg0);
+void BattleUi_DrawDemoLogoWidget(BattlePanel *arg0);
+void BattleUi_DrawActiveHpBoxNumbers(BattlePanel *arg0);
+void BattleUi_DrawMoveMenuPpNumbers(BattlePanel *arg0);
 void BattleUi_DrawMoveDetailNumbers(Unk8414327C *arg0);
-void BattlePanel_DrawPartyLevelHpColumns(unk_3ADCA0 *state);
-void BattlePanel_DrawSelectedLevelHpAndPp(unk_3ADCA0 *state);
-void BattleUi_DrawMatchTimerNumbers(unk_3ADCA0 *arg0);
-void BattleUi_DrawTurnTimerNumbers(unk_3ADCA0 *arg0);
-void BattleUi_DrawNumbersWidget(unk_3ADCA0 *arg0);
+void BattlePanel_DrawPartyLevelHpColumns(BattlePanel *state);
+void BattlePanel_DrawSelectedLevelHpAndPp(BattlePanel *state);
+void BattleUi_DrawMatchTimerNumbers(BattlePanel *arg0);
+void BattleUi_DrawTurnTimerNumbers(BattlePanel *arg0);
+void BattleUi_DrawNumbersWidget(BattlePanel *arg0);
 void BattleUi_DrawNameLabel(u16 x, u16 y, u8 kind, u16 id, char *name);
-void BattleUi_DrawTrainerNameText(unk_3ADCA0 *arg0);
-void BattleUi_DrawActiveMonNameText(unk_3ADCA0 *arg0);
-void BattleUi_DrawNameRow(unk_3ADCA0 *row);
-void BattleUi_DrawChoiceErrorText(unk_3ADCA0 *arg0);
-void BattleUi_DrawBattleText(unk_3ADCA0 *arg0);
-void BattleUi_DrawTrainerDialogueText(unk_3ADCA0 *arg0);
-void BattleUi_DrawDemoNoControllerMarquee(unk_3ADCA0 *arg0);
-void BattleUi_DrawTextWidget(unk_3ADCA0 *arg0);
-void BattlePanel_DrawVerticalBorders(unk_3ADCA0 *state);
-void BattlePanel_DrawColumnAndRowBorders(unk_3ADCA0 *state);
-void BattlePanel_DrawGridBorders(unk_3ADCA0 *state);
-void BattleUi_DrawPanelDividersWidget(unk_3ADCA0 *arg0);
-void BattleUi_DrawTrainerPortraitWidget(unk_3ADCA0 *arg0);
+void BattleUi_DrawTrainerNameText(BattlePanel *arg0);
+void BattleUi_DrawActiveMonNameText(BattlePanel *arg0);
+void BattleUi_DrawNameRow(BattlePanel *row);
+void BattleUi_DrawChoiceErrorText(BattlePanel *arg0);
+void BattleUi_DrawBattleText(BattlePanel *arg0);
+void BattleUi_DrawTrainerDialogueText(BattlePanel *arg0);
+void BattleUi_DrawDemoNoControllerMarquee(BattlePanel *arg0);
+void BattleUi_DrawTextWidget(BattlePanel *arg0);
+void BattlePanel_DrawVerticalBorders(BattlePanel *state);
+void BattlePanel_DrawColumnAndRowBorders(BattlePanel *state);
+void BattlePanel_DrawGridBorders(BattlePanel *state);
+void BattleUi_DrawPanelDividersWidget(BattlePanel *arg0);
+void BattleUi_DrawTrainerPortraitWidget(BattlePanel *arg0);
 void func_84145B24(void);
-void BattleUi_DrawWidgetClearRects(unk_3ADCA0 *arg0);
-void BattleUi_InitNameplateLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitHpBoxLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitPortraitLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitPokeBallRowLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitCommandButtonLayout(unk_3ADCA0 *arg0, u8 arg1);
-void BattleUi_InitMoveMenuLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitMoveDetailLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitSmallRosterLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitFullRosterLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitMonDetailLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitDialogLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitMessageBoxLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitMoveHintLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitRosterHintLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitTurnTimerLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitMatchTimerLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitTrainerPortraitLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitAuxBackdropLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitReplayBadgeLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitDemoLogoLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitDemoMarqueeLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitBattleHpBoxLayout(unk_3ADCA0 *arg0);
-void BattleUi_InitBattlePhaseLayout(unk_3ADCA0 *arg0);
-void BattleUi_SetWidgetColor(unk_3ADCA0 *arg0, u8 *arg1);
-void BattleUi_StepMoveMenuSpread(unk_3ADCA0 *arg0, s16 arg1, u8 arg2, s16 arg3);
-void BattleUi_StepWipeClose(unk_3ADCA0 *arg0);
-void BattleUi_StepWipeOpen(unk_3ADCA0 *arg0);
-void BattleUi_StepEndBannerReveal(unk_3ADCA0 *arg0);
-void BattleUi_StepShowAnimation(unk_3ADCA0 *arg0);
-void BattleUi_StepHideAnimation(unk_3ADCA0 *arg0);
-void BattleUi_StepSubMenuOutAnimation(unk_3ADCA0 *arg0);
-void BattleUi_StepSubMenuInAnimation(unk_3ADCA0 *arg0);
-void BattleUi_StepHpBoxShake(unk_3ADCA0 *arg0);
-void BattleUi_StepHpBoxFlash(unk_3ADCA0 *arg0);
+void BattleUi_DrawWidgetClearRects(BattlePanel *arg0);
+void BattleUi_InitNameplateLayout(BattlePanel *arg0);
+void BattleUi_InitHpBoxLayout(BattlePanel *arg0);
+void BattleUi_InitPortraitLayout(BattlePanel *arg0);
+void BattleUi_InitPokeBallRowLayout(BattlePanel *arg0);
+void BattleUi_InitCommandButtonLayout(BattlePanel *arg0, u8 arg1);
+void BattleUi_InitMoveMenuLayout(BattlePanel *arg0);
+void BattleUi_InitMoveDetailLayout(BattlePanel *arg0);
+void BattleUi_InitSmallRosterLayout(BattlePanel *arg0);
+void BattleUi_InitFullRosterLayout(BattlePanel *arg0);
+void BattleUi_InitMonDetailLayout(BattlePanel *arg0);
+void BattleUi_InitDialogLayout(BattlePanel *arg0);
+void BattleUi_InitMessageBoxLayout(BattlePanel *arg0);
+void BattleUi_InitMoveHintLayout(BattlePanel *arg0);
+void BattleUi_InitRosterHintLayout(BattlePanel *arg0);
+void BattleUi_InitTurnTimerLayout(BattlePanel *arg0);
+void BattleUi_InitMatchTimerLayout(BattlePanel *arg0);
+void BattleUi_InitTrainerPortraitLayout(BattlePanel *arg0);
+void BattleUi_InitAuxBackdropLayout(BattlePanel *arg0);
+void BattleUi_InitReplayBadgeLayout(BattlePanel *arg0);
+void BattleUi_InitDemoLogoLayout(BattlePanel *arg0);
+void BattleUi_InitDemoMarqueeLayout(BattlePanel *arg0);
+void BattleUi_InitBattleHpBoxLayout(BattlePanel *arg0);
+void BattleUi_InitBattlePhaseLayout(BattlePanel *arg0);
+void BattleUi_SetWidgetColor(BattlePanel *arg0, u8 *arg1);
+void BattleUi_StepMoveMenuSpread(BattlePanel *arg0, s16 arg1, u8 arg2, s16 arg3);
+void BattleUi_StepWipeClose(BattlePanel *arg0);
+void BattleUi_StepWipeOpen(BattlePanel *arg0);
+void BattleUi_StepEndBannerReveal(BattlePanel *arg0);
+void BattleUi_StepShowAnimation(BattlePanel *arg0);
+void BattleUi_StepHideAnimation(BattlePanel *arg0);
+void BattleUi_StepSubMenuOutAnimation(BattlePanel *arg0);
+void BattleUi_StepSubMenuInAnimation(BattlePanel *arg0);
+void BattleUi_StepHpBoxShake(BattlePanel *arg0);
+void BattleUi_StepHpBoxFlash(BattlePanel *arg0);
 void BattleUi_UpdateWidget(void *arg0);
 void BattleHud_SwapToEndBannerTextures(void);
 void BattleCom_ExecuteTurnPipeline(void);
@@ -1814,12 +1814,12 @@ void BattleCom_ApplyDamageTypeModifiers(Fragment79DamageContext *arg0);
 void BattleCom_ApplyPostDamageEffects(Fragment79DamageContext *arg0);
 void BattleCom_ApplyAverageDamageRoll(void *arg0);
 void BattleCom_EstimateMoveDamage(void *arg0);
-u8 BattleCom_CheckAutoMissCondition(unk_func_8414A180 *arg0);
-s32 BattleCom_CheckLockOnAutoHit(unk_func_8414A180 *arg0);
+u8 BattleCom_CheckAutoMissCondition(Fragment79AccuracyContext *arg0);
+s32 BattleCom_CheckLockOnAutoHit(Fragment79AccuracyContext *arg0);
 void func_84149EC8_padding(void);
-u8 BattleCom_ApplyThunderWeatherAcc(unk_func_8414A180 *arg0);
-void BattleCom_ApplyAccuracyStages(unk_func_8414A180 *arg0);
-void BattleCom_ComputeEffectiveAccuracy(unk_func_8414A180 *arg0);
+u8 BattleCom_ApplyThunderWeatherAcc(Fragment79AccuracyContext *arg0);
+void BattleCom_ApplyAccuracyStages(Fragment79AccuracyContext *arg0);
+void BattleCom_ComputeEffectiveAccuracy(Fragment79AccuracyContext *arg0);
 void BattleCom_CalcOhkoMoveAccuracy(u8 *arg0);
 void BattleCom_EvaluateMoveAccuracy(u8 *arg0);
 u8 BattleCom_GetOffenseScoreWeight(void);
@@ -2135,7 +2135,7 @@ void func_8416A160(void);
 
 s16 Particle_LerpKeyframeS16(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 void Particle_SetRenderMode(u16 arg0, Particle *arg1);
-void Particle_DrawModel(Particle *record, unk_Particle_10 *arg1, S1_unk_D_86002F34_00C *matrix);
+void Particle_DrawModel(Particle *record, BattleEffectEmitter *arg1, S1_unk_D_86002F34_00C *matrix);
 void Particle_DrawScreenOverlayQuad(Particle *record, S1_unk_D_86002F34_00C *matrix);
 void Particle_RenderWorld(S1_unk_D_86002F34_00C *arg0);
 void Particle_RenderOrtho(S1_unk_D_86002F34_00C *arg0);
@@ -2168,8 +2168,8 @@ void BattleAnim_DispatchAnimWordList(u16 *arg0, u16 arg1);
 void BattleAnim_RenderPass(S1_unk_D_86002F34_00C *arg0, s32 arg1);
 s32 BattleAnim_DispatchPresentation(s32 arg0, S1_unk_D_86002F34_00C *arg1, s32 arg2);
 void BattleAnim_GetPointAlongCameraRay(Vec3f *arg0, f32 arg1);
-void ParticleEmitter_Free(unk_D_84190150 *arg0);
-void ParticleEmitter_SpawnWorldBurst(unk_D_84190150 *arg0, s32 mode, s32 updateFlag);
+void ParticleEmitter_Free(BattleEffectSpawn *arg0);
+void ParticleEmitter_SpawnWorldBurst(BattleEffectSpawn *arg0, s32 mode, s32 updateFlag);
 void BattleAnim_QueueEventAnim(s32 arg0, ActivePokemon *arg1);
 void BattleAnim_GetSharedAnchorPosition(Vec3f *arg0, s32 arg1);
 void BattleAnim_StopWeatherEffect(s32 arg0);
@@ -2428,28 +2428,28 @@ void BattleUi_DrawTypeBadge(s16 arg0, s16 arg1, s32 arg2);
 void BattleUi_DrawHpBarMeter(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
 void BattleUi_DrawMonPortraitThumb(s16 arg0, s16 arg1, u8 arg2);
 u8 BattleUi_ResolvePartySlotIndex(u8 arg0, u8 arg1, u8 arg2);
-void BattleUi_DrawEndBannerReveal(unk_3ADCA0 *arg0);
-void BattleUi_DrawMonDetailTypeBadges(unk_3ADCA0 *state);
-void BattleUi_DrawTypeBadgesWidget(unk_3ADCA0 *arg0);
+void BattleUi_DrawEndBannerReveal(BattlePanel *arg0);
+void BattleUi_DrawMonDetailTypeBadges(BattlePanel *state);
+void BattleUi_DrawTypeBadgesWidget(BattlePanel *arg0);
 void BattleUi_DrawAuxIconsWidget(void *arg0);
-void BattlePanel_DrawPartyLevelHpGrid(unk_3ADCA0 *state);
+void BattlePanel_DrawPartyLevelHpGrid(BattlePanel *state);
 void BattleUi_DrawNicknameWithGender(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4);
-void BattleUi_DrawMoveMenuNamesText(unk_3ADCA0 *arg0);
-void BattleUi_DrawFullRosterNamesText(unk_3ADCA0 *arg0);
-void BattleUi_DrawMonDetailText(unk_3ADCA0 *state);
+void BattleUi_DrawMoveMenuNamesText(BattlePanel *arg0);
+void BattleUi_DrawFullRosterNamesText(BattlePanel *arg0);
+void BattleUi_DrawMonDetailText(BattlePanel *state);
 u8 * BattleUi_GetWidget(u8 arg0, u8 arg1, u8 arg2);
-void BattleUi_InitWidgetLayout(unk_3ADCA0 *arg0, s32 arg1);
-void BattleUi_UpdateElementColor(unk_3ADCA0 *element, s32 palette_index);
-void BattleUi_StartWidgetAnim(unk_3ADCA0 *arg0, s32 arg1, u8 arg2);
-void BattleUi_OffsetWidgetOffscreen(unk_3ADCA0 *arg0, u8 arg1);
-void BattleUi_ApplyWidgetCommand(unk_3ADCA0 *arg0, u8 arg1, u32 arg2);
+void BattleUi_InitWidgetLayout(BattlePanel *arg0, s32 arg1);
+void BattleUi_UpdateElementColor(BattlePanel *element, s32 palette_index);
+void BattleUi_StartWidgetAnim(BattlePanel *arg0, s32 arg1, u8 arg2);
+void BattleUi_OffsetWidgetOffscreen(BattlePanel *arg0, u8 arg1);
+void BattleUi_ApplyWidgetCommand(BattlePanel *arg0, u8 arg1, u32 arg2);
 void BattleHud_SendWidgetCommand(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4);
-void BattleUi_StepWidgetAlpha(unk_3ADCA0 *arg0, u8 arg1, s16 arg2);
-void BattleUi_StepVerticalSlide(unk_3ADCA0 *arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4);
-void BattleUi_StepPanelZoom(unk_3ADCA0 *arg0, s16 arg1, u8 arg2, u8 arg3, s32 arg4);
-void BattleUi_StepIrisWipe(unk_3ADCA0 *arg0, s16 arg1, f32 arg2);
-void BattleUi_StepHorizontalWipe(unk_3ADCA0 *arg0, s16 arg1);
-void BattleUi_StepVerticalWipe(unk_3ADCA0 *arg0, s16 arg1);
+void BattleUi_StepWidgetAlpha(BattlePanel *arg0, u8 arg1, s16 arg2);
+void BattleUi_StepVerticalSlide(BattlePanel *arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4);
+void BattleUi_StepPanelZoom(BattlePanel *arg0, s16 arg1, u8 arg2, u8 arg3, s32 arg4);
+void BattleUi_StepIrisWipe(BattlePanel *arg0, s16 arg1, f32 arg2);
+void BattleUi_StepHorizontalWipe(BattlePanel *arg0, s16 arg1);
+void BattleUi_StepVerticalWipe(BattlePanel *arg0, s16 arg1);
 u8 BattleHud_GetDetailPartnerSlot(u8 arg0);
 s32 BattleHud_GetWidgetValue(u8 arg0, u8 arg1, u8 arg2);
 s32 BattleHud_TestWidgetFlags(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
@@ -2654,7 +2654,7 @@ struct ActivePokemon {
     /* 0x000 */ S1_unk_D_86002F58_004_000 displayObject;
     /* 0x168 */ S1_unk_D_86002F58_004_000 unk_168;
     /* 0x2D0 */ u8 unk_2D0[0x4];
-    /* 0x2D4 */ unk_D_84191210 *unk_2D4;
+    /* 0x2D4 */ unk_D_84191210 *animationRecords;
     /* 0x2D8 */ PokemonAfterimage afterimages[2];
     /* 0x5B8 */ u8 unk_5B8[0x4];
     /* 0x5BC */ Func80041FA0State unk_5BC;
@@ -2675,7 +2675,7 @@ struct ActivePokemon {
     /* 0x614 */ u8 unk_614[0x2];
     /* 0x616 */ s8 unk_616;
     /* 0x617 */ s8 unk_617;
-    /* 0x618 */ u8 unk_618;
+    /* 0x618 */ u8 unk_618; // the move being shown
     /* 0x619 */ s8 unk_619;
     /* 0x61A */ u8 unk_61A;
     /* 0x61B */ u8 unk_61B;
@@ -2708,12 +2708,12 @@ struct ActivePokemon {
     /* 0x65E */ u8 unk_65E[0x3];
     /* 0x661 */ u8 unk_661;
     /* 0x662 */ u8 unk_662[0x2];
-    /* 0x664 */ unk_D_84193E38 *unk_664;
-    /* 0x668 */ unk_D_84193E98 *unk_668;
+    /* 0x664 */ unk_D_84193E38 *metricsData; // BattleAnim_SetActorMetricsDataPtr
+    /* 0x668 */ unk_D_84193E98 *auxData; // BattleAnim_SetActorAuxDataPtr
     /* 0x66C */ BattleMonRuntime *unk_66C;
-    /* 0x670 */ BattleTeam *unk_670;
+    /* 0x670 */ BattleTeam *teamRoster;
     /* 0x674 */ BattleMon *unk_674;
-    /* 0x678 */ unk_D_84193DF8 *unk_678;
+    /* 0x678 */ unk_D_84193DF8 *cameraData; // BattleAnim_SetActorCameraDataPtr
     /* 0x67C */ unk_D_84193ED8 *unk_67C;
     /* 0x680 */ S1_unk_D_86002F58_004_000 pokeBall;
     /* 0x7E8 */ s16 unk_7E8;
@@ -3018,7 +3018,7 @@ extern BattleSetupContext *sBattleContext;
    (active pointer in sActiveCamController; //@src/fragments/battle_engine/fragment79_37A6E0.c). */
 struct BattleCameraController {
     /* 0x00 */ S1_unk_D_86002F34_00C *camera;
-    /* 0x04 */ BattleCameraStage stages[7];
+    /* 0x04 */ BattleCameraStage stages[7]; // run by BattleAnim_RunCameraStageCallbacks
     /* 0x3C */ s16 unk_3C;
     /* 0x3E */ s16 unk_3E;
     /* 0x40 */ f32 unk_40;
@@ -3148,17 +3148,17 @@ struct unk_func_84154B0C {
 }; // size = 0x19C
 
 /* Widget/state struct used across fragment79_3ADCA0.c (size = 0x30). */
-struct unk_3ADCA0 {
-    /* 0x00 */ u8 unk_00;
+struct BattlePanel {
+    /* 0x00 */ u8 kind;
     /* 0x01 */ u8 unk_01;
     /* 0x02 */ u8 unk_02[2];
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ u8 unk_08;
+    /* 0x04 */ s32 value;
+    /* 0x08 */ u8 flags; // bit 0: hidden
     /* 0x09 */ u8 unk_09;
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ s16 unk_0C;
-    /* 0x0E */ u16 unk_0E;
-    /* 0x10 */ u16 unk_10;
+    /* 0x0A */ s16 x;
+    /* 0x0C */ s16 y;
+    /* 0x0E */ u16 width;
+    /* 0x10 */ u16 height;
     /* 0x12 */ s16 unk_12;
     /* 0x14 */ s16 unk_14;
     /* 0x16 */ u16 unk_16;
@@ -3167,209 +3167,209 @@ struct unk_3ADCA0 {
     /* 0x1C */ u16 unk_1C;
     /* 0x1E */ u16 unk_1E;
     /* 0x20 */ u16 unk_20;
-    /* 0x22 */ u8 unk_22;
-    /* 0x23 */ u8 unk_23;
-    /* 0x24 */ u8 unk_24;
-    /* 0x25 */ u8 unk_25;
+    /* 0x22 */ u8 r;
+    /* 0x23 */ u8 g;
+    /* 0x24 */ u8 b;
+    /* 0x25 */ u8 a;
     /* 0x26 */ u8 unk_26[0x2];
 }; // size = 0x28
 
-extern unk_3ADCA0 sBattleHudWidgets[];
-extern unk_3ADCA0 sSide0PortraitWidget[];
-extern unk_3ADCA0 sSide1PortraitWidget[];
-extern unk_3ADCA0 sSide0PokeBallRowWidget[];
-extern unk_3ADCA0 sSide1PokeBallRowWidget[];
-extern unk_3ADCA0 sTrainerPortraitWidget[];
-extern unk_3ADCA0 sScreenWipeWidget[];
-extern unk_3ADCA0 sEndBannerWidget[];
-extern unk_3ADCA0 sReplayBadgeWidget[];
-extern unk_3ADCA0 sDemoLogoWidget[];
-extern unk_3ADCA0 sDemoMarqueeWidget[];
+extern BattlePanel sBattleHudWidgets[];
+extern BattlePanel sSide0PortraitWidget[];
+extern BattlePanel sSide1PortraitWidget[];
+extern BattlePanel sSide0PokeBallRowWidget[];
+extern BattlePanel sSide1PokeBallRowWidget[];
+extern BattlePanel sTrainerPortraitWidget[];
+extern BattlePanel sScreenWipeWidget[];
+extern BattlePanel sEndBannerWidget[];
+extern BattlePanel sReplayBadgeWidget[];
+extern BattlePanel sDemoLogoWidget[];
+extern BattlePanel sDemoMarqueeWidget[];
 
 /* Keyframed s16 samples, read by Particle_UpdateRadialOffset, Particle_SampleScaleTrack and Particle_UpdateSpeed. */
-struct unk_func_84100688 {
-    /* 0x00 */ Func84100688Table *unk_00;
-    /* 0x04 */ s16 *unk_04;
-    /* 0x08 */ s16 unk_08; // random range added to unk_0A
-    /* 0x0A */ s16 unk_0A;
+struct BattleEffectTrack {
+    /* 0x00 */ Func84100688Table *table;
+    /* 0x04 */ s16 *values;
+    /* 0x08 */ s16 range; // random range added to base
+    /* 0x0A */ s16 base;
 }; // size = 0xC
 
 /* Keyframed RGBA samples, read by Particle_SampleColorTrack, Particle_SamplePrimColorTrack and Particle_SampleEnvColorTrack. */
-struct unk_func_84100710 {
-    /* 0x00 */ Func84100688Table *unk_00;
-    /* 0x04 */ Color_RGBA8 *unk_04;
-    /* 0x08 */ Color_RGBA8 *unk_08;
+struct BattleEffectColorTrack {
+    /* 0x00 */ Func84100688Table *table;
+    /* 0x04 */ Color_RGBA8 *prim; // RGBA per keyframe
+    /* 0x08 */ Color_RGBA8 *env; // RGBA per keyframe
 }; // size = 0xC
 
 /* Change of one s16 angle over time, run by Particle_StepRotationAxis. */
-struct unk_func_84101888 {
-    /* 0x00 */ u16 unk_00; // 0: stop at unk_06; the high byte selects how the step is drawn
-    /* 0x02 */ s16 unk_02; // first frame
-    /* 0x04 */ s16 unk_04; // end frame, 0 for none
-    /* 0x06 */ s16 unk_06; // target
-    /* 0x08 */ s16 unk_08; // random range of the step, 0 for none
-    /* 0x0A */ s16 unk_0A; // step
+struct BattleEffectSpin {
+    /* 0x00 */ u16 flags; // 0: stop at target; the high byte selects how the step is drawn
+    /* 0x02 */ s16 startFrame;
+    /* 0x04 */ s16 endFrame; // end frame, 0 for none
+    /* 0x06 */ s16 target;
+    /* 0x08 */ s16 range; // random range of the step, 0 for none
+    /* 0x0A */ s16 step;
 }; // size = 0xC
 
-/* Change of Particle.unk_5C over time in hundredths, run by Particle_UpdateSpeed. */
-struct unk_Particle_10_010_00C_000_000_004 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02; // first frame
-    /* 0x04 */ s16 unk_04; // start value
-    /* 0x06 */ s16 unk_06; // target
-    /* 0x08 */ s16 unk_08; // step
-    /* 0x0A */ s16 unk_0A; // random range added to unk_04
+/* Change of Particle.speed over time in hundredths, run by Particle_UpdateSpeed. */
+struct BattleEffectRamp {
+    /* 0x00 */ s16 mode; // 0: set at startFrame
+    /* 0x02 */ s16 startFrame;
+    /* 0x04 */ s16 base; // start value
+    /* 0x06 */ s16 target;
+    /* 0x08 */ s16 step; // step toward the target
+    /* 0x0A */ s16 range; // random range added to base
 }; // size = 0xC
 
 /* Initial size, rotation, position and alpha of a new particle, read by ParticleEmitter_ApplyIndexedParams. */
-struct unk_Particle_10_00C {
-    /* 0x00 */ u16 unk_00; // four 4-bit index modes for ParticleEmitter_ResolveTableIndex, one per table below
-    /* 0x04 */ s16 (*unk_04)[4];
-    /* 0x08 */ Vec3s *unk_08;
-    /* 0x0C */ Vec3s *unk_0C;
-    /* 0x10 */ s16 *unk_10;
+struct BattleEffectShapeSet {
+    /* 0x00 */ u16 selectors; // four 4-bit index modes for ParticleEmitter_ResolveTableIndex, one per table below
+    /* 0x04 */ s16 (*scales)[4];
+    /* 0x08 */ Vec3s *rotations;
+    /* 0x0C */ Vec3s *offsets;
+    /* 0x10 */ s16 *alphas;
 }; // size = 0x14
 
-struct unk_Particle_10_010_000 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
+struct BattleEffectCount {
+    /* 0x00 */ s16 mode; // 1: value * index + 1, 2: index % value + 1, 3: random, else value (ParticleEmitter_ApplyMotionConfig)
+    /* 0x02 */ s16 value;
 }; // size = 0x4
 
-struct unk_Particle_10_010_004_004 {
-    /* 0x00 */ s16 unk_00; // mode passed to ParticleEmitter_ApplyRotationJitter
-    /* 0x02 */ RectJitterRange unk_02;
+struct BattleEffectJitter {
+    /* 0x00 */ s16 mode; // mode passed to ParticleEmitter_ApplyRotationJitter
+    /* 0x02 */ RectJitterRange range;
 }; // size = 0x8
 
-struct unk_Particle_10_010_004_008 {
-    /* 0x00 */ s16 unk_00; // mode passed to ParticleEmitter_CalcRandomOffsetVec
-    /* 0x02 */ ParticleEulerRange unk_02;
+struct BattleEffectEuler {
+    /* 0x00 */ s16 mode; // mode passed to ParticleEmitter_CalcRandomOffsetVec
+    /* 0x02 */ ParticleEulerRange range;
 }; // size = 0x8
 
-struct unk_Particle_10_010_004 {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ unk_Particle_10_010_004_004 *unk_04;
-    /* 0x08 */ unk_Particle_10_010_004_008 *unk_08;
+struct BattleEffectPlacement {
+    /* 0x00 */ s32 unk_00; // not read
+    /* 0x04 */ BattleEffectJitter *jitter; // added to the rotation (ParticleEmitter_ApplyRotationJitter)
+    /* 0x08 */ BattleEffectEuler *euler; // a start offset along random angles (ParticleEmitter_CalcRandomOffsetVec)
 }; // size = 0xC
 
-struct unk_Particle_10_010_00C_000_000 {
-    /* 0x00 */ s16 unk_00; // direction mode passed to Particle_ApplyDirectionalVelocity
-    /* 0x04 */ unk_Particle_10_010_00C_000_000_004 *unk_04;
-    /* 0x08 */ unk_func_84100688 *unk_08;
+struct BattleEffectSpeed {
+    /* 0x00 */ s16 direction; // direction mode passed to Particle_ApplyDirectionalVelocity
+    /* 0x04 */ BattleEffectRamp *ramp;
+    /* 0x08 */ BattleEffectTrack *track;
 }; // size = 0xC
 
-struct unk_Particle_10_010_00C_000_004 {
-    /* 0x00 */ u8 unk_00; // first frame
-    /* 0x01 */ s8 unk_01; // step of Particle.unk_60
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ u8 unk_03;
-    /* 0x04 */ s16 unk_04; // target of Particle.unk_60
+struct BattleEffectRise {
+    /* 0x00 */ u8 startFrame;
+    /* 0x01 */ s8 step; // step of Particle.rise
+    /* 0x02 */ u8 heightRange;
+    /* 0x03 */ u8 heightBase; // base of the height percentage
+    /* 0x04 */ s16 target; // target of Particle.rise
 }; // size = 0x6
 
-struct unk_Particle_10_010_00C_000_008 {
-    /* 0x00 */ s16 unk_00; // first frame
-    /* 0x02 */ s16 unk_02;
+struct BattleEffectFall {
+    /* 0x00 */ s16 startFrame;
+    /* 0x02 */ s16 step; // fall per frame, hundredths
 }; // size = 0x4
 
-struct unk_Particle_10_010_00C_000 {
-    /* 0x00 */ unk_Particle_10_010_00C_000_000 *unk_00;
-    /* 0x04 */ unk_Particle_10_010_00C_000_004 *unk_04;
-    /* 0x08 */ unk_Particle_10_010_00C_000_008 *unk_08;
+struct BattleEffectDynamics {
+    /* 0x00 */ BattleEffectSpeed *speed;
+    /* 0x04 */ BattleEffectRise *rise;
+    /* 0x08 */ BattleEffectFall *fall;
 }; // size = 0xC
 
-/* Start offset and later movement of one axis of Particle.unk_44, read by ParticleEmitter_ApplyAxisSpawnOffset and Particle_StepTranslationAxis. */
-struct unk_Particle_10_010_00C_008 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02; // first frame
-    /* 0x04 */ s16 unk_04; // end frame, 0 for none
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s16 unk_08; // target
-    /* 0x0A */ s16 unk_0A; // step
-    /* 0x0C */ u16 unk_0C; // random range
+/* Start offset and later movement of one axis of Particle.offset, read by ParticleEmitter_ApplyAxisSpawnOffset and Particle_StepTranslationAxis. */
+struct BattleEffectDrift {
+    /* 0x00 */ s16 mode; // 1: the random part is drawn for the first particle only
+    /* 0x02 */ s16 startFrame;
+    /* 0x04 */ s16 endFrame; // end frame, 0 for none
+    /* 0x06 */ s16 start;
+    /* 0x08 */ s16 target;
+    /* 0x0A */ s16 step;
+    /* 0x0C */ u16 range; // random range
 }; // size = 0xE
 
-struct unk_Particle_10_010_00C {
-    /* 0x00 */ unk_Particle_10_010_00C_000 *unk_00;
-    /* 0x04 */ unk_func_84101888 **unk_04; // x, y and z of Particle.unk_6A
-    /* 0x08 */ unk_Particle_10_010_00C_008 **unk_08; // x, y and z of Particle.unk_44
-    /* 0x0C */ unk_func_84100688 *unk_0C;
+struct BattleEffectMotion {
+    /* 0x00 */ BattleEffectDynamics *dynamics;
+    /* 0x04 */ BattleEffectSpin **spin; // x, y and z of Particle.rotation
+    /* 0x08 */ BattleEffectDrift **drift; // x, y and z of Particle.offset
+    /* 0x0C */ BattleEffectTrack *velocity;
 }; // size = 0x10
 
 /* Which entry of sParticleSharedAnchors a particle writes (Particle_RecordAnchorPosition) or starts from (BattleAnim_UpdateParticleAnchor). */
-struct unk_Particle_10_010_010 {
-    /* 0x00 */ s16 unk_00; // 0: write, 1: start from
-    /* 0x02 */ s16 unk_02;
+struct BattleEffectAnchor {
+    /* 0x00 */ s16 kind; // 0: write, 1: start from
+    /* 0x02 */ s16 index;
 }; // size = 0x4
 
 /* Movement of a particle, read by ParticleEmitter_ApplyMotionConfig when it starts and by Particle_UpdateStandard every frame. */
-struct unk_Particle_10_010 {
-    /* 0x00 */ unk_Particle_10_010_000 *unk_00;
-    /* 0x04 */ unk_Particle_10_010_004 *unk_04;
-    /* 0x08 */ unk_func_84100688 **unk_08;
-    /* 0x0C */ unk_Particle_10_010_00C *unk_0C;
-    /* 0x10 */ unk_Particle_10_010_010 *unk_10;
+struct BattleEffectSpawnSet {
+    /* 0x00 */ BattleEffectCount *count;
+    /* 0x04 */ BattleEffectPlacement *placement;
+    /* 0x08 */ BattleEffectTrack **size; // points at the size track's pointer (Particle_SampleScaleTrack, ParticleEmitter_ApplyMotionConfig)
+    /* 0x0C */ BattleEffectMotion *motion;
+    /* 0x10 */ BattleEffectAnchor *anchor;
 }; // size = 0x14
 
-struct unk_Particle_10_014_00C_004 {
-    /* 0x00 */ u8 unk_00; // target alpha
-    /* 0x01 */ u8 unk_01; // step
-    /* 0x02 */ s16 unk_02; // first frame
+struct BattleEffectFadeIn {
+    /* 0x00 */ u8 target; // target alpha
+    /* 0x01 */ u8 step;
+    /* 0x02 */ s16 frame; // first frame
 }; // size = 0x4
 
-struct unk_Particle_10_014_00C {
-    /* 0x00 */ u8 *unk_00; // start alpha, target alpha, step, first frame
-    /* 0x04 */ unk_Particle_10_014_00C_004 *unk_04;
+struct BattleEffectFade {
+    /* 0x00 */ u8 *fadeOut; // start alpha, target alpha, step, first frame
+    /* 0x04 */ BattleEffectFadeIn *fadeIn;
 }; // size = 0x8
 
 /* Model, duration and color of a particle. */
-struct unk_Particle_10_014 {
-    /* 0x00 */ s16 unk_00; // index into sBattleAnimAssetPointers, 0 for none
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 unk_04; // last frame
-    /* 0x06 */ s16 unk_06; // distance passed to BattleAnim_GetPointAlongCameraRay
-    /* 0x08 */ unk_func_84100710 *unk_08;
-    /* 0x0C */ unk_Particle_10_014_00C *unk_0C;
+struct BattleEffectLook {
+    /* 0x00 */ s16 modelId; // index into sBattleAnimAssetPointers, 0 for none
+    /* 0x02 */ s16 animId; // sBattleAnimAssetPointers index of a transform animation
+    /* 0x04 */ s16 endFrame; // last frame
+    /* 0x06 */ s16 rayDistance; // distance passed to BattleAnim_GetPointAlongCameraRay
+    /* 0x08 */ BattleEffectColorTrack *colors;
+    /* 0x0C */ BattleEffectFade *fade;
 }; // size = 0x10
 
-/* Particle description that Particle.unk_10 points to. */
-struct unk_Particle_10 {
-    /* 0x00 */ u8 unk_00; // copied to unk_D_84190150.unk_04
-    /* 0x01 */ u8 unk_01; // copied to unk_D_84190150.unk_05
-    /* 0x02 */ u8 unk_02; // copied to unk_D_84190150.unk_07
-    /* 0x03 */ u8 unk_03; // number of particles started by ParticleEmitter_SpawnWorldBurst and ParticleEmitter_SpawnOrthoBurst
-    /* 0x04 */ u32 unk_04; // flags
-    /* 0x08 */ u32 unk_08; // flags
-    /* 0x0C */ unk_Particle_10_00C *unk_0C;
-    /* 0x10 */ unk_Particle_10_010 *unk_10;
-    /* 0x14 */ unk_Particle_10_014 *unk_14;
+/* Particle description that Particle.descriptor points to. */
+struct BattleEffectEmitter {
+    /* 0x00 */ u8 delay; // copied to BattleEffectSpawn.delay
+    /* 0x01 */ u8 period; // copied to BattleEffectSpawn.period
+    /* 0x02 */ u8 repeat; // copied to BattleEffectSpawn.repeat
+    /* 0x03 */ u8 count; // number of particles started by ParticleEmitter_SpawnWorldBurst and ParticleEmitter_SpawnOrthoBurst
+    /* 0x04 */ u32 flags; // flags
+    /* 0x08 */ u32 flags2; // flags
+    /* 0x0C */ BattleEffectShapeSet *shape;
+    /* 0x10 */ BattleEffectSpawnSet *spawn;
+    /* 0x14 */ BattleEffectLook *look;
 }; // size = 0x18
 
-/* What Particle.unk_10 points to in update modes 2, 4 and 8 (Particle_UpdateColorOverlay). */
-struct unk_func_84100B3C {
-    /* 0x00 */ u32 unk_00; // copied to unk_D_84190150.unk_04
-    /* 0x04 */ unk_func_84100710 *unk_04;
+/* What Particle.descriptor points to in update modes 2, 4 and 8 (Particle_UpdateColorOverlay). */
+struct BattleEffectColorCue {
+    /* 0x00 */ u32 delay; // copied to BattleEffectSpawn.delay
+    /* 0x04 */ BattleEffectColorTrack *colors;
 }; // size = 0x8
 
-/* What Particle.unk_10 points to in update modes 5 and 6 (Particle_UpdateOwnerModelTint, Particle_UpdateStageLightTints). */
-struct unk_func_84100DE4 {
-    /* 0x00 */ u16 unk_00; // copied to unk_D_84190150.unk_04
-    /* 0x02 */ u16 unk_02; // frame that sets flags 0x280, 0 for none
-    /* 0x04 */ unk_func_84100710 *unk_04[3]; // only the first is used in mode 5
+/* What Particle.descriptor points to in update modes 5 and 6 (Particle_UpdateOwnerModelTint, Particle_UpdateStageLightTints). */
+struct BattleEffectLayerCue {
+    /* 0x00 */ u16 delay; // copied to BattleEffectSpawn.delay
+    /* 0x02 */ u16 endFrame; // frame that sets flags 0x280, 0 for none
+    /* 0x04 */ BattleEffectColorTrack *layers[3]; // only the first is used in mode 5
 }; // size = 0x10
 
 /* One of the 64 particle sources in sParticleEmitterPool, run by ParticleEmitter_TickAll. */
-struct unk_D_84190150 {
-    /* 0x00 */ unk_Particle_10 *unk_00;
-    /* 0x04 */ u8 unk_04; // frames until the next start
-    /* 0x05 */ u8 unk_05; // value unk_04 restarts from
-    /* 0x06 */ s8 unk_06; // starts so far
-    /* 0x07 */ s8 unk_07; // number of starts
-    /* 0x08 */ u8 unk_08; // bit 0: in use
-    /* 0x09 */ u8 unk_09; // copied to Particle.unk_7C
-    /* 0x0A */ u16 unk_0A; // copied to Particle.unk_68
+struct BattleEffectSpawn {
+    /* 0x00 */ BattleEffectEmitter *source;
+    /* 0x04 */ u8 delay; // frames until the next start
+    /* 0x05 */ u8 period; // value delay restarts from
+    /* 0x06 */ s8 done; // starts so far
+    /* 0x07 */ s8 repeat; // number of starts
+    /* 0x08 */ u8 flags; // bit 0: in use
+    /* 0x09 */ u8 kind; // copied to Particle.mode
+    /* 0x0A */ u16 moveId; // copied to Particle.moveId
 }; // size = 0xC
 
-extern unk_D_84190150 *sParticleEmitterPool;
-extern unk_D_84190150 *sBattleAnimScriptEmitter; // last source started by func_84107E64 and the functions after it
+extern BattleEffectSpawn *sParticleEmitterPool;
+extern BattleEffectSpawn *sBattleAnimScriptEmitter; // last source started by func_84107E64 and the functions after it
 
 /* Camera copy that BattleAnim_UpdateCamera makes each frame. */
 typedef struct unk_D_84190098 {
@@ -3403,52 +3403,53 @@ extern unk_D_84190098 *sBattleAnimCameraSnapshotPtr;
 struct Particle {
     /* 0x00 */ Particle *prev; // Particle_Free links prev->next = next and next->prev = prev
     /* 0x04 */ Particle *next;
-    /* 0x08 */ ActivePokemon *unk_08;
-    /* 0x0C */ S1_unk_D_86002F58_004_000 *unk_0C; // freed with BattleAnim_FreeEffectDisplayObject by Particle_ClearActiveForMoveEnd
-    /* 0x10 */ unk_Particle_10 *unk_10;
-    /* 0x14 */ u32 unk_14; // flags; Particle_HasFlags/Particle_ClearFlags/Particle_LacksFlags test and set bits
-    /* 0x18 */ f32 unk_18; // Particle_Reset sets 1.0f
-    /* 0x1C */ f32 unk_1C; // Particle_Reset sets 1.0f
-    /* 0x20 */ Vec3f unk_20;
-    /* 0x2C */ Vec3f unk_2C;
-    /* 0x38 */ Vec3f unk_38;
-    /* 0x44 */ Vec3f unk_44;
-    /* 0x50 */ Vec3f unk_50;
-    /* 0x5C */ f32 unk_5C;
-    /* 0x60 */ s16 unk_60;
-    /* 0x62 */ s16 unk_62;
-    /* 0x64 */ s16 unk_64;
-    /* 0x66 */ s16 unk_66;
-    /* 0x68 */ u16 unk_68;
-    /* 0x6A */ Vec3s unk_6A;
-    /* 0x70 */ Vec3s unk_70;
+    /* 0x08 */ ActivePokemon *owner;
+    /* 0x0C */ S1_unk_D_86002F58_004_000 *model; // freed with BattleAnim_FreeEffectDisplayObject by Particle_ClearActiveForMoveEnd
+    /* 0x10 */ BattleEffectEmitter *descriptor; // the spawn entry's source
+    /* 0x14 */ u32 flags; // flags; Particle_HasFlags/Particle_ClearFlags/Particle_LacksFlags test and set bits
+    /* 0x18 */ f32 scale; // Particle_Reset sets 1.0f
+    /* 0x1C */ f32 size; // Particle_Reset sets 1.0f
+    /* 0x20 */ Vec3f position; // the sum of the four vectors below
+    /* 0x2C */ Vec3f origin;
+    /* 0x38 */ Vec3f anchor;
+    /* 0x44 */ Vec3f offset;
+    /* 0x50 */ Vec3f travel;
+    /* 0x5C */ f32 speed;
+    /* 0x60 */ s16 rise;
+    /* 0x62 */ s16 sizeScale; // percent
+    /* 0x64 */ s16 speedScale; // percent
+    /* 0x66 */ s16 velocity;
+    /* 0x68 */ u16 moveId;
+    /* 0x6A */ Vec3s rotation;
+    /* 0x70 */ Vec3s rotationStep;
     /* 0x76 */ u8 unk_76[6];
-    /* 0x7C */ u8 unk_7C; // update mode switched on by Particle_UpdatePool; 2 routes frames to BattleStage_SetBackdropBlendColor
-    /* 0x7D */ u8 unk_7D;
-    /* 0x7E */ u8 unk_7E;
-    /* 0x7F */ u8 unk_7F; // animation frame index used by Particle_FindKeyframeIndex; 0xFF tested by Particle_ShouldDestroy
+    /* 0x7C */ u8 mode; // update mode switched on by Particle_UpdatePool; 2 routes frames to BattleStage_SetBackdropBlendColor
+    /* 0x7D */ u8 shapeIndex;
+    /* 0x7E */ u8 side;
+    /* 0x7F */ u8 frame; // animation frame index used by Particle_FindKeyframeIndex; 0xFF tested by Particle_ShouldDestroy
     /* 0x80 */ u8 unk_80;
     /* 0x81 */ u8 unk_81;
     /* 0x82 */ u8 unk_82;
     /* 0x83 */ u8 unk_83; // Particle_Reset sets 0x83-0x88 to 0xFF
-    /* 0x84 */ u8 unk_84;
-    /* 0x85 */ u8 unk_85;
-    /* 0x86 */ u8 unk_86;
-    /* 0x87 */ u8 unk_87;
+    /* 0x84 */ u8 primR;
+    /* 0x85 */ u8 primG;
+    /* 0x86 */ u8 primB;
+    /* 0x87 */ u8 primA;
     /* 0x88 */ u8 unk_88;
     /* 0x89 */ u8 unk_89;
     /* 0x8A */ u8 unk_8A;
-    /* 0x8B */ u8 unk_8B; // Particle_Reset sets 0x8B-0x8F to 0xFF; animation frames write 0x8B-0x8E
-    /* 0x8C */ u8 unk_8C;
-    /* 0x8D */ u8 unk_8D;
-    /* 0x8E */ u8 unk_8E;
+    /* 0x8B */ u8 envR; // Particle_Reset sets 0x8B-0x8F to 0xFF; animation frames write 0x8B-0x8E
+    /* 0x8C */ u8 envG;
+    /* 0x8D */ u8 envB;
+    /* 0x8E */ u8 envA;
     /* 0x8F */ u8 unk_8F;
     /* 0x90 */ u8 unk_90;
     /* 0x91 */ u8 unk_91;
-    /* 0x92 */ u8 unk_92; // Particle_Reset sets, Particle_MarkInactive clears, Particle_ShouldDestroy tests
+    /* 0x92 */ u8 alive; // Particle_Reset sets, Particle_MarkInactive clears, Particle_ShouldDestroy tests
     /* 0x93 */ u8 unk_93[2];
     /* 0x95 */ u8 unk_95;
-    /* 0x96 */ u8 unk_96[2];
+    /* 0x96 */ u8 unk_96;
+    /* 0x97 */ u8 heightPercent; // scales the rise step; set from BattleEffectRise.heightBase and heightRange
     /* 0x98 */ s8 inUse; // set by Particle_Alloc when claimed, cleared by Particle_Free
     /* 0x99 */ u8 unk_99[3];
 }; // size = 0x9C
@@ -3473,12 +3474,12 @@ struct unk_D_8418CA20 {
 extern unk_D_8418CA20 *sBattleAnimScreenQuadAsset;
 
 /* Pooled display object for particles, claimed by BattleAnim_AllocEffectDisplayObject. */
-struct unk_D_8418D2A0 {
-    /* 0x000 */ S1_unk_D_86002F58_004_000 unk_000;
-    /* 0x168 */ s32 unk_168; // in use
+struct BattleEffectShape {
+    /* 0x000 */ S1_unk_D_86002F58_004_000 shape;
+    /* 0x168 */ s32 inUse; // in use
 }; // size = 0x16C
 
-extern unk_D_8418D2A0 sEffectDisplayPool[32];
+extern BattleEffectShape sEffectDisplayPool[32];
 extern Vec3f sParticleCachedAnchorPos;
 
 #define PARTICLE_COUNT 300

@@ -9,7 +9,7 @@ Particle *BattleAnim_GetDisplayObjectParticle(S1_unk_D_86002F58_004_000 *arg0) {
 
 /* Emits a gDPLoadTextureTile command loading frame index frame of the active particle owner's RGBA16 offscreen portrait GfxImage. */
 Gfx *BattleAnim_LoadOwnerPortraitTexture(Gfx *gfx, s32 frame) {
-    GfxImage *tex = BattleActor_GetThumbnailImage(BattleAnim_GetDisplayObjectParticle(D_8009491C)->unk_08);
+    GfxImage *tex = BattleActor_GetThumbnailImage(BattleAnim_GetDisplayObjectParticle(D_8009491C)->owner);
     u32 width = tex->width;
     u32 height = tex->height;
 
