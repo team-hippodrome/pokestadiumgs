@@ -76,14 +76,14 @@ typedef struct {
 } F63_Record;
 
 typedef struct {
-    /* 0x00 */ s32 result;
+    /* 0x00 */ s32 result; // func_87E0A620's return value
     /* 0x04 */ s32 state;
     /* 0x08 */ s32 substate;
     /* 0x0C */ s32 mode;
     /* 0x10 */ s32 nextMode;
-    /* 0x14 */ s32 outcome;
+    /* 0x14 */ s32 outcome; // 0..3 prize kinds, 4 no prize, 5 no pak player
     /* 0x18 */ u8 pad_18[4];
-    /* 0x1C */ s32 game;
+    /* 0x1C */ s32 game; // the face the die rolled, then the game played
     /* 0x20 */ unk_D_801291E0 *session;
     /* 0x24 */ u8 picker[0x60 - 0x24];
     /* 0x60 */ u8 cards[0x84 - 0x60];
@@ -652,13 +652,13 @@ extern u8 *D_87E1EBD8;
 
 /* Accessed through D_87E1EC88 in fragment minigame_select; fields are the offsets those accesses use. */
 typedef struct MinigameDice {
-    /* 0x00 */ s8 result;
-    /* 0x01 */ u8 phase;
+    /* 0x00 */ s8 result; // the face rolled, -1 none
+    /* 0x01 */ u8 phase; // 1 spin, 2 thrown, 3 rolling, 4 landed, 5 done
     /* 0x02 */ s8 port;
-    /* 0x03 */ u8 thrown;
+    /* 0x03 */ u8 thrown; // set for the frame the die is thrown
     /* 0x04 */ s32 frames;
     /* 0x08 */ void *session;
-    /* 0x0C */ void *geo;
+    /* 0x0C */ void *geo; // its root's +0xC field is the camera (func_87C037C0)
     /* 0x10 */ char unk_10[0x1AD];
     /* 0x1BD */ u8 unk_1BD;
 } MinigameDice;
@@ -672,10 +672,10 @@ typedef struct unk_D_87E1BA20 {
     /* 0x0C */ s32 unk_0C;
     /* 0x10 */ s32 bgMode;
     /* 0x14 */ s32 prevBgMode;
-    /* 0x18 */ s32 bgFade;
-    /* 0x1C */ s32 result;
-    /* 0x20 */ void *geoRoot;
-    /* 0x24 */ s32 phase;
+    /* 0x18 */ s32 bgFade; // 0..9
+    /* 0x1C */ s32 result; // fragment63_main's return value
+    /* 0x20 */ void *geoRoot; // process_geo_layout(D_87E19670)
+    /* 0x24 */ s32 phase; // which sub-screen runs (func_87E00A84)
     /* 0x28 */ char unk_28[0x275C];
     /* 0x2784 */ s32 unk_2784;
     /* 0x2788 */ char unk_2788[0x67C];
@@ -713,7 +713,7 @@ typedef struct MinigameSelectView {
     /* 0x00 */ char unk_00[0x2C4];
     /* 0x2C4 */ void *session;
     /* 0x2C8 */ char unk_2C8[0x644];
-    /* 0x90C */ s32 modelData;
+    /* 0x90C */ s32 modelData; // process_geo_layout, passed to Model_InitDisplayObject
     /* 0x910 */ char unk_910[0x28];
     /* 0x938 */ s8 cursor;
 } MinigameSelectView;
@@ -727,7 +727,7 @@ typedef struct MinigameSelectGameMenu {
     /* 0x0C */ char unk_0C[0x14C];
     /* 0x158 */ void *cursors;
     /* 0x15C */ char unk_15C[0x18];
-    /* 0x174 */ s32 mode;
+    /* 0x174 */ s32 mode; // 0 a roulette picks the game, 1 a player (or the computer) chooses
 } MinigameSelectGameMenu;
 extern MinigameSelectGameMenu *D_87E1EB90;
 

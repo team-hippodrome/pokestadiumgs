@@ -44,8 +44,8 @@ typedef struct GbEmuContext {
     /* 0x5409 */ s8 unk_5409; // game screen fade level
     /* 0x540A */ u8 unk_540A;
     /* 0x540B */ u8 unk_540B[0x4];
-    /* 0x540F */ u8 unk_540F;
-    /* 0x5410 */ u8 unk_5410;
+    /* 0x540F */ u8 unk_540F; // 0x80: a border transfer (CHR_TRN / PCT_TRN) came; unk_5410 once the mask is off
+    /* 0x5410 */ u8 unk_5410; // a Super Game Boy border is ready: the tower slides to it (func_81509810)
     /* 0x5411 */ u8 unk_5411[0x80];
     /* 0x5491 */ u8 unk_5491;
     /* 0x5492 */ u8 unk_5492[0x7];
@@ -99,8 +99,8 @@ typedef struct GbEmuContext {
     /* 0x5D6D */ u8 unk_5D6D[5]; // clock register values func_81500B4C writes to the cartridge
     /* 0x5D72 */ u8 unk_5D72;
     /* 0x5D73 */ u8 unk_5D73[0x7];
-    /* 0x5D7A */ u16 unk_5D7A;
-    /* 0x5D7C */ u16 unk_5D7C;
+    /* 0x5D7A */ u16 unk_5D7A; // ROM bank slots in unk_53C8 (func_81503C28: (D_8152EA60 + 0x80000) / 0x4000)
+    /* 0x5D7C */ u16 unk_5D7C; // slots in use, 2 (banks 0 and 1) and up (func_8150D444)
 } GbEmuContext;
 
 // Bump allocator for the audio output buffers. Same shape and semantics as libultra's

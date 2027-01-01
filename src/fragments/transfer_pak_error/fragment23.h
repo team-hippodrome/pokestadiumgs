@@ -15,14 +15,14 @@ typedef struct {
 
 typedef struct Unk82A01990 {
     /* 0x00 */ s32 sel;
-    /* 0x04 */ s32 count;
+    /* 0x04 */ s32 count; // MSG0 shows text entry count - 1; hidden when count <= 0 (arg1)
     /* 0x08 */ s16 cursorX;
     /* 0x0A */ s16 cursorY;
     /* 0x0C */ s16 points[4][2];
-    /* 0x1C */ s32 modelA;
+    /* 0x1C */ s32 modelA; // layout scripts 0x24, 0xD and 0x14 of archive 6
     /* 0x20 */ s32 modelB;
     /* 0x24 */ s32 modelC;
-    /* 0x28 */ u8 *sceneA;
+    /* 0x28 */ u8 *sceneA; // their node trees
     /* 0x2C */ u8 *sceneB;
     /* 0x30 */ u8 *sceneC;
 } Unk82A01990; // size = 0x34

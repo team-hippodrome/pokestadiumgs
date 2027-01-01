@@ -47,7 +47,7 @@ typedef struct UiAnimationEntry {
 } UiAnimationEntry;
 
 typedef struct UiAnimationTrack {
-    /* 0x00 */ u16 flags;
+    /* 0x00 */ u16 flags; // bit 0: hold the last entry
     /* 0x02 */ u16 entryCount;
     /* 0x04 */ UiAnimationEntry *entries;
 } UiAnimationTrack;
@@ -55,7 +55,7 @@ typedef struct UiAnimationTrack {
 typedef struct UiAnimationCursor {
     /* 0x00 */ s16 frame;
     /* 0x02 */ s16 entryIndex;
-    /* 0x04 */ u16 flags;
+    /* 0x04 */ u16 flags; // bit 0: running
     /* 0x06 */ u8 pad_06[2];
     /* 0x08 */ UiAnimationTrack *track;
 } UiAnimationCursor;

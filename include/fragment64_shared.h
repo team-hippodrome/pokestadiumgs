@@ -61,14 +61,14 @@ extern u8 D_87F119C0[];
 /* Accessed through D_87F11980 in fragment 64; fields are the offsets those accesses use. */
 typedef struct unk_D_87F11980 {
     /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ void *tree;
+    /* 0x04 */ void *tree; // UiScript_Build
     /* 0x08 */ char unk_08[0x4];
-    /* 0x0C */ s32 selected;
-    /* 0x10 */ u32 flags;
+    /* 0x0C */ s32 selected; // 1..3
+    /* 0x10 */ u32 flags; // 0x10000000: reset on the next update (save the controllers' flags)
     /* 0x14 */ char unk_14[0x4];
     /* 0x18 */ void *unk_18;
     /* 0x1C */ char unk_1C[0xC];
-    /* 0x28 */ u8 alpha;
+    /* 0x28 */ u8 alpha; // fades in by 0x14 a frame up to 0xB4
 } unk_D_87F11980;
 extern unk_D_87F11980 *D_87F11980;
 #endif // FRAGMENT64_SHARED_H

@@ -115,13 +115,13 @@ typedef struct unk_D_84190218 {
 typedef struct BattleCameraPreset {
     /* 0x00 */ s16 rotationX;
     /* 0x02 */ s16 rotationY;
-    /* 0x04 */ f32 distance;
-    /* 0x08 */ s16 orbitRotationX;
-    /* 0x0A */ s16 orbitRotationY;
-    /* 0x0C */ f32 orbitDistance;
+    /* 0x04 */ f32 distance; // scales the species' camera distance
+    /* 0x08 */ s16 orbitRotationX; // controller unk_3C (BattleCam_LoadOrbitPreset)
+    /* 0x0A */ s16 orbitRotationY; // controller unk_3E
+    /* 0x0C */ f32 orbitDistance; // controller unk_40
     /* 0x10 */ f32 verticalFieldOfView;
-    /* 0x14 */ f32 unk_14;
-    /* 0x18 */ f32 unk_18;
+    /* 0x14 */ f32 unk_14; // controller unk_4C
+    /* 0x18 */ f32 unk_18; // controller unk_48
 } BattleCameraPreset; // size = 0x1C
 
 /* Fixed camera for each arena number sBattleArenaId, read by BattleCam_SetArenaFixedCamera. */
@@ -403,8 +403,8 @@ typedef struct Fragment79AccuracyContext {
     /* 0x01 */ u8 effect;
     /* 0x02 */ u8 accuracy;
     /* 0x03 */ u8 weather;
-    /* 0x04 */ unk_func_84154C10 *attacker;
-    /* 0x08 */ unk_func_84154C10 *defender;
+    /* 0x04 */ unk_func_84154C10 *attacker; // attacker side record + 8
+    /* 0x08 */ unk_func_84154C10 *defender; // defender side record + 8
 } Fragment79AccuracyContext; // size = 0x0C
 
 typedef struct unk_D_841951F0_9D4 {
@@ -2675,7 +2675,7 @@ struct ActivePokemon {
     /* 0x614 */ u8 unk_614[0x2];
     /* 0x616 */ s8 unk_616;
     /* 0x617 */ s8 unk_617;
-    /* 0x618 */ u8 unk_618;
+    /* 0x618 */ u8 unk_618; // the move being shown
     /* 0x619 */ s8 unk_619;
     /* 0x61A */ u8 unk_61A;
     /* 0x61B */ u8 unk_61B;
@@ -2708,12 +2708,12 @@ struct ActivePokemon {
     /* 0x65E */ u8 unk_65E[0x3];
     /* 0x661 */ u8 unk_661;
     /* 0x662 */ u8 unk_662[0x2];
-    /* 0x664 */ unk_D_84193E38 *metricsData;
-    /* 0x668 */ unk_D_84193E98 *auxData;
+    /* 0x664 */ unk_D_84193E38 *metricsData; // BattleAnim_SetActorMetricsDataPtr
+    /* 0x668 */ unk_D_84193E98 *auxData; // BattleAnim_SetActorAuxDataPtr
     /* 0x66C */ BattleMonRuntime *unk_66C;
     /* 0x670 */ BattleTeam *teamRoster;
     /* 0x674 */ BattleMon *unk_674;
-    /* 0x678 */ unk_D_84193DF8 *cameraData;
+    /* 0x678 */ unk_D_84193DF8 *cameraData; // BattleAnim_SetActorCameraDataPtr
     /* 0x67C */ unk_D_84193ED8 *unk_67C;
     /* 0x680 */ S1_unk_D_86002F58_004_000 pokeBall;
     /* 0x7E8 */ s16 unk_7E8;
@@ -3018,7 +3018,7 @@ extern BattleSetupContext *sBattleContext;
    (active pointer in sActiveCamController; //@src/fragments/battle_engine/fragment79_37A6E0.c). */
 struct BattleCameraController {
     /* 0x00 */ S1_unk_D_86002F34_00C *camera;
-    /* 0x04 */ BattleCameraStage stages[7];
+    /* 0x04 */ BattleCameraStage stages[7]; // run by BattleAnim_RunCameraStageCallbacks
     /* 0x3C */ s16 unk_3C;
     /* 0x3E */ s16 unk_3E;
     /* 0x40 */ f32 unk_40;
@@ -3153,7 +3153,7 @@ struct BattlePanel {
     /* 0x01 */ u8 unk_01;
     /* 0x02 */ u8 unk_02[2];
     /* 0x04 */ s32 value;
-    /* 0x08 */ u8 flags;
+    /* 0x08 */ u8 flags; // bit 0: hidden
     /* 0x09 */ u8 unk_09;
     /* 0x0A */ s16 x;
     /* 0x0C */ s16 y;
@@ -3197,8 +3197,8 @@ struct BattleEffectTrack {
 /* Keyframed RGBA samples, read by Particle_SampleColorTrack, Particle_SamplePrimColorTrack and Particle_SampleEnvColorTrack. */
 struct BattleEffectColorTrack {
     /* 0x00 */ Func84100688Table *table;
-    /* 0x04 */ Color_RGBA8 *prim;
-    /* 0x08 */ Color_RGBA8 *env;
+    /* 0x04 */ Color_RGBA8 *prim; // RGBA per keyframe
+    /* 0x08 */ Color_RGBA8 *env; // RGBA per keyframe
 }; // size = 0xC
 
 /* Change of one s16 angle over time, run by Particle_StepRotationAxis. */
@@ -3213,11 +3213,11 @@ struct BattleEffectSpin {
 
 /* Change of Particle.speed over time in hundredths, run by Particle_UpdateSpeed. */
 struct BattleEffectRamp {
-    /* 0x00 */ s16 mode;
+    /* 0x00 */ s16 mode; // 0: set at startFrame
     /* 0x02 */ s16 startFrame;
     /* 0x04 */ s16 base; // start value
     /* 0x06 */ s16 target;
-    /* 0x08 */ s16 step;
+    /* 0x08 */ s16 step; // step toward the target
     /* 0x0A */ s16 range; // random range added to base
 }; // size = 0xC
 
@@ -3231,7 +3231,7 @@ struct BattleEffectShapeSet {
 }; // size = 0x14
 
 struct BattleEffectCount {
-    /* 0x00 */ s16 mode;
+    /* 0x00 */ s16 mode; // 1: value * index + 1, 2: index % value + 1, 3: random, else value (ParticleEmitter_ApplyMotionConfig)
     /* 0x02 */ s16 value;
 }; // size = 0x4
 
@@ -3246,9 +3246,9 @@ struct BattleEffectEuler {
 }; // size = 0x8
 
 struct BattleEffectPlacement {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ BattleEffectJitter *jitter;
-    /* 0x08 */ BattleEffectEuler *euler;
+    /* 0x00 */ s32 unk_00; // not read
+    /* 0x04 */ BattleEffectJitter *jitter; // added to the rotation (ParticleEmitter_ApplyRotationJitter)
+    /* 0x08 */ BattleEffectEuler *euler; // a start offset along random angles (ParticleEmitter_CalcRandomOffsetVec)
 }; // size = 0xC
 
 struct BattleEffectSpeed {
@@ -3261,13 +3261,13 @@ struct BattleEffectRise {
     /* 0x00 */ u8 startFrame;
     /* 0x01 */ s8 step; // step of Particle.rise
     /* 0x02 */ u8 heightRange;
-    /* 0x03 */ u8 heightBase;
+    /* 0x03 */ u8 heightBase; // base of the height percentage
     /* 0x04 */ s16 target; // target of Particle.rise
 }; // size = 0x6
 
 struct BattleEffectFall {
     /* 0x00 */ s16 startFrame;
-    /* 0x02 */ s16 step;
+    /* 0x02 */ s16 step; // fall per frame, hundredths
 }; // size = 0x4
 
 struct BattleEffectDynamics {
@@ -3278,7 +3278,7 @@ struct BattleEffectDynamics {
 
 /* Start offset and later movement of one axis of Particle.offset, read by ParticleEmitter_ApplyAxisSpawnOffset and Particle_StepTranslationAxis. */
 struct BattleEffectDrift {
-    /* 0x00 */ s16 mode;
+    /* 0x00 */ s16 mode; // 1: the random part is drawn for the first particle only
     /* 0x02 */ s16 startFrame;
     /* 0x04 */ s16 endFrame; // end frame, 0 for none
     /* 0x06 */ s16 start;
@@ -3304,7 +3304,7 @@ struct BattleEffectAnchor {
 struct BattleEffectSpawnSet {
     /* 0x00 */ BattleEffectCount *count;
     /* 0x04 */ BattleEffectPlacement *placement;
-    /* 0x08 */ BattleEffectTrack **size;
+    /* 0x08 */ BattleEffectTrack **size; // points at the size track's pointer (Particle_SampleScaleTrack, ParticleEmitter_ApplyMotionConfig)
     /* 0x0C */ BattleEffectMotion *motion;
     /* 0x10 */ BattleEffectAnchor *anchor;
 }; // size = 0x14
@@ -3323,7 +3323,7 @@ struct BattleEffectFade {
 /* Model, duration and color of a particle. */
 struct BattleEffectLook {
     /* 0x00 */ s16 modelId; // index into sBattleAnimAssetPointers, 0 for none
-    /* 0x02 */ s16 animId;
+    /* 0x02 */ s16 animId; // sBattleAnimAssetPointers index of a transform animation
     /* 0x04 */ s16 endFrame; // last frame
     /* 0x06 */ s16 rayDistance; // distance passed to BattleAnim_GetPointAlongCameraRay
     /* 0x08 */ BattleEffectColorTrack *colors;
@@ -3405,19 +3405,19 @@ struct Particle {
     /* 0x04 */ Particle *next;
     /* 0x08 */ ActivePokemon *owner;
     /* 0x0C */ S1_unk_D_86002F58_004_000 *model; // freed with BattleAnim_FreeEffectDisplayObject by Particle_ClearActiveForMoveEnd
-    /* 0x10 */ BattleEffectEmitter *descriptor;
+    /* 0x10 */ BattleEffectEmitter *descriptor; // the spawn entry's source
     /* 0x14 */ u32 flags; // flags; Particle_HasFlags/Particle_ClearFlags/Particle_LacksFlags test and set bits
     /* 0x18 */ f32 scale; // Particle_Reset sets 1.0f
     /* 0x1C */ f32 size; // Particle_Reset sets 1.0f
-    /* 0x20 */ Vec3f position;
+    /* 0x20 */ Vec3f position; // the sum of the four vectors below
     /* 0x2C */ Vec3f origin;
     /* 0x38 */ Vec3f anchor;
     /* 0x44 */ Vec3f offset;
     /* 0x50 */ Vec3f travel;
     /* 0x5C */ f32 speed;
     /* 0x60 */ s16 rise;
-    /* 0x62 */ s16 sizeScale;
-    /* 0x64 */ s16 speedScale;
+    /* 0x62 */ s16 sizeScale; // percent
+    /* 0x64 */ s16 speedScale; // percent
     /* 0x66 */ s16 velocity;
     /* 0x68 */ u16 moveId;
     /* 0x6A */ Vec3s rotation;
@@ -3448,7 +3448,8 @@ struct Particle {
     /* 0x92 */ u8 alive; // Particle_Reset sets, Particle_MarkInactive clears, Particle_ShouldDestroy tests
     /* 0x93 */ u8 unk_93[2];
     /* 0x95 */ u8 unk_95;
-    /* 0x96 */ u8 unk_96[2];
+    /* 0x96 */ u8 unk_96;
+    /* 0x97 */ u8 heightPercent; // scales the rise step; set from BattleEffectRise.heightBase and heightRange
     /* 0x98 */ s8 inUse; // set by Particle_Alloc when claimed, cleared by Particle_Free
     /* 0x99 */ u8 unk_99[3];
 }; // size = 0x9C

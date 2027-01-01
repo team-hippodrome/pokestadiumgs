@@ -11,7 +11,7 @@ struct S1_unk_D_800FCED8_0000 {
     /* 0x000 */ char unk000[0x166];
     /* 0x166 */ s16 unk_166;
     /* 0x168 */ char unk168[0x22];
-    /* 0x18A */ s16 speech_frames_remaining;
+    /* 0x18A */ s16 speech_frames_remaining; // GsmStreamInner (libgsm/decode.h)
     /* 0x18C */ s16 silence_frames_remaining;
     /* 0x18E */ s16 unk18E;
 };

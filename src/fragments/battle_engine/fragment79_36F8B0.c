@@ -39,12 +39,12 @@ s32 Particle_LacksFlags(Particle *arg0, s32 arg1) {
     return result;
 }
 
-/* Marks a particle record inactive by clearing its unk_92 active byte so the update loop destroys it. */
+/* Marks a particle record inactive by clearing its alive byte so the update loop destroys it. */
 void Particle_MarkInactive(Particle *arg0) {
     arg0->alive = 0;
 }
 
-/* Returns 1 if a particle should be freed: inactive (unk_92 == 0), expired at frame 255 without persist bit 1, or below y == 0 with ground-kill bit 0x20000. */
+/* Returns 1 if a particle should be freed: inactive (alive == 0), expired at frame 255 without persist bit 1, or below y == 0 with ground-kill bit 0x20000. */
 s32 Particle_ShouldDestroy(Particle *arg0) {
     s32 result;
 
@@ -165,7 +165,7 @@ Particle *Particle_New(void) {
     return Particle_Alloc();
 }
 
-/* Clears a particle record's unk_92 active flag so it stops ticking and is reclaimed on the next pool pass. */
+/* Clears a particle record's alive flag so it stops ticking and is reclaimed on the next pool pass. */
 void Particle_Deactivate(Particle *arg0) {
     arg0->alive = 0;
 }
@@ -327,7 +327,7 @@ u8 *Particle_SampleColorTrack(u8 *out, BattleEffectColorTrack *anim, s32 time) {
     return out;
 }
 
-/* Samples an RGBA8 primary/fog color keyframe track from anim->unk_04 at frame time using linear interpolation. */
+/* Samples an RGBA8 primary/fog color keyframe track from anim->prim at frame time using linear interpolation. */
 u8 *Particle_SamplePrimColorTrack(u8 *out, BattleEffectColorTrack *anim, s32 time) {
     s16 index;
     Func84100688Table *table;
@@ -816,7 +816,7 @@ void Particle_StepTranslationAxis(f32 *arg0, BattleEffectDrift *arg1, u8 arg2) {
     }
 }
 
-/* Computes a particle's world scale unk_18 by multiplying its base size unk_1C by its owning Pokemon's move or species scale factor. */
+/* Computes a particle's world scale by multiplying its base size by its owning Pokemon's move or species scale factor. */
 void Particle_UpdateWorldScale(Particle *arg0, BattleEffectEmitter *arg1) {
     f32 scale;
 
@@ -846,7 +846,7 @@ void Particle_UpdateWorldScale(Particle *arg0, BattleEffectEmitter *arg1) {
 // 0.001f factor twice (retail folds both uses into one load of .late_rodata float
 // D_84188B94). Particle_UpdateRadialOffset performs the same sampling into s16 0x66 with no scaling.
 
-/* Samples a particle's scale keyframe curve into unk_1C, multiplies by random scale factor unk_62, and updates world scale unk_18. */
+/* Samples a particle's scale keyframe curve into size, multiplies by the random factor sizeScale, and updates the world scale. */
 void Particle_SampleScaleTrack(Particle *arg0, BattleEffectTrack *arg1, BattleEffectEmitter *arg2) {
     Func84100688Table *table;
     s16 index;
@@ -978,11 +978,11 @@ void Particle_UpdateStandard(Particle *arg0) {
                                 if (arg0->rise < dynamics->rise->target)
                                     arg0->rise = dynamics->rise->target;
                             }
-                            if (arg0->unk_96[1] == 100)
+                            if (arg0->heightPercent == 100)
                                 arg0->offset.y += 0.01f * (arg0->rise) * scale;
                             else
                                 arg0->offset.y +=
-                                    ((u32)arg0->unk_96[1] / 100.0f) * 0.01f * (arg0->rise) * scale;
+                                    ((u32)arg0->heightPercent / 100.0f) * 0.01f * (arg0->rise) * scale;
                         }
                     }
                     if (dynamics->fall && arg0->frame >= dynamics->fall->startFrame)

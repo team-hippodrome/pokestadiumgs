@@ -1198,7 +1198,7 @@ typedef struct LabPcColumnMenu {
     /* 0x12C */ s8 mode;
     /* 0x12D */ s8 sub;
     /* 0x12E */ char unk_12E[0x2];
-    /* 0x130 */ s32 reopenList;
+    /* 0x130 */ s32 reopenList; // handed to D_880068B4 when the menu closes
 } LabPcColumnMenu;
 extern LabPcColumnMenu *D_88234830;
 
@@ -1275,8 +1275,8 @@ typedef struct LabPCCountDialog {
     /* 0x07 */ char unk_07[0x1];
     /* 0x08 */ s16 labelX;
     /* 0x0A */ char unk_0A[0x4];
-    /* 0x0E */ s16 digitSelected;
-    /* 0x10 */ s16 phase;
+    /* 0x0E */ s16 digitSelected; // 1: the ones digit steps by 1, 0: the tens digit steps by 10
+    /* 0x10 */ s16 phase; // the pulse of the cursor under the digit (u16 counter)
     /* 0x12 */ char unk_12[0x6];
 } LabPCCountDialog;
 extern LabPCCountDialog *D_88234930;
@@ -1317,7 +1317,7 @@ extern unk_D_88234860 *D_88234860;
 
 /* Accessed through D_88234740 in fragment lab_pc; fields are the offsets those accesses use. */
 typedef struct LabPcStorageUi {
-    /* 0x00 */ s32 active;
+    /* 0x00 */ s32 active; // nonzero while the screen takes input (func_88216EFC)
     /* 0x04 */ s8 row;
     /* 0x05 */ s8 unk_05;
     /* 0x06 */ s8 unk_06;
@@ -1369,8 +1369,8 @@ typedef struct LabPcStorageUi {
     /* 0x97 */ char unk_97[0x1];
     /* 0x98 */ s16 unk_98;
     /* 0x9A */ char unk_9A[0x2];
-    /* 0x9C */ s32 frame;
-    /* 0xA0 */ s32 imageA0;
+    /* 0x9C */ s32 frame; // image 0xBF/1
+    /* 0xA0 */ s32 imageA0; // images (0xC0/0, 0xBF/0, 0xF3/0): [0] width, [1] height
     /* 0xA4 */ s32 imageA4;
     /* 0xA8 */ s32 imageA8;
     /* 0xAC */ char unk_AC[0x80];
@@ -1397,11 +1397,11 @@ extern unk_D_88234820 *D_88234820;
 /* Accessed through D_882348D0 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
 typedef struct LabPcCupGroupMenu {
     /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ void *listWindow;
+    /* 0x04 */ void *listWindow; // frame of the custom-set list drawn by func_8822A2B4
     /* 0x08 */ char unk_08[0x48];
     /* 0x50 */ s16 unk_50;
     /* 0x52 */ char unk_52[0x46];
-    /* 0x98 */ s32 inList;
+    /* 0x98 */ s32 inList; // the cursor is in the deck list
     /* 0x9C */ s16 listSelected;
     /* 0x9E */ char unk_9E[0x12];
 } LabPcCupGroupMenu;

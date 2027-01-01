@@ -134,10 +134,10 @@ extern u8 D_86B17F30;
 typedef struct EeveeMainState {
     /* 0x00 */ char unk_00[0x4];
     /* 0x04 */ s32 nextState;
-    /* 0x08 */ void *scene;
-    /* 0x0C */ void *session;
+    /* 0x08 */ void *scene; // process_geo_layout(D_86B0D9A8)
+    /* 0x0C */ void *session; // the Mini-Game Park session (players at 0x2180..)
     /* 0x10 */ char unk_10[0x8];
-    /* 0x18 */ s32 result;
+    /* 0x18 */ s32 result; // func_86B021E8's return value
 } EeveeMainState;
 extern EeveeMainState *D_86B181C0;
 

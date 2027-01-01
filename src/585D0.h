@@ -9,10 +9,10 @@ typedef struct { u8 *p; } Arg1_80057F58;
 
 typedef struct {
     /* 0x00 */ u32 flags;
-    /* 0x04 */ u8 version;
+    /* 0x04 */ u8 version; // GbSave_IdentifyFormat: 1-4 Red/Green/Blue/Yellow, 5/6 Gold/Silver, 7 Crystal
     /* 0x05 */ u8 state;
-    /* 0x06 */ u16 unk_06;
-    /* 0x08 */ u8 unk_08[0x40];
+    /* 0x06 */ u16 unk_06; // the save's checksum when it was loaded
+    /* 0x08 */ u8 unk_08[0x40]; // a Pokédex bitmap (GbSave_CountBitmapBits)
     /* 0x48 */ u8 unk_48;
     /* 0x49 */ u8 unk_49;
     /* 0x4A */ u8 pad_4A[6];
@@ -20,8 +20,8 @@ typedef struct {
     /* 0x52 */ u8 trainer_name[12];
     /* 0x5E */ u8 reserved_5E[2];
     /* 0x60 */ Arg1_80057F58 save_data;
-    /* 0x64 */ u8 *unk_64;
-    /* 0x68 */ u8 *unk_68;
+    /* 0x64 */ u8 *unk_64; // the boxes
+    /* 0x68 */ u8 *unk_68; // the mail / Mystery Gift buffer
     /* 0x6C */ u8 *unk_6C;
 } GbSavePortView;
 

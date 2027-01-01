@@ -38,15 +38,15 @@ typedef struct unk_func_80043E70 {
 } unk_func_80043E70;
 
 typedef struct PokeIconSlot44300 {
-    /* 0x00 */ u16 flags;
-    /* 0x02 */ s16 rotationY;
-    /* 0x04 */ u16 fillColor;
-    /* 0x06 */ u8 frame;
+    /* 0x00 */ u16 flags; // 1: render pending, 2: subject is a party record
+    /* 0x02 */ s16 rotationY; // copied to the model (PokeIcon_SetSlotRotationY)
+    /* 0x04 */ u16 fillColor; // clear color when there is no callback (PokeIcon_SetSlotFillColor)
+    /* 0x06 */ u8 frame; // animation frame (PokeIcon_SetSlotAnimFrame)
     /* 0x07 */ u8 pad_07;
-    /* 0x08 */ IconVector44300 position;
+    /* 0x08 */ IconVector44300 position; // SpeciesModel_GetPosition / PokeIcon_SetSlotPosition
     /* 0x14 */ f32 scale;
     /* 0x18 */ GfxImage *image; // color image from GfxImage_Allocate
-    /* 0x1C */ s32 subject;
+    /* 0x1C */ s32 subject; // species, or the party record when flags & 2
     /* 0x20 */ s32 callback;
 } PokeIconSlot44300; // size = 0x24
 
@@ -58,8 +58,8 @@ typedef struct PokeIconList44300 {
     /* 0x08 */ void *loadContext;
     /* 0x0C */ PokeIconSlot44300 *slots;
     /* 0x10 */ u8 *depth; // shared depth image, made when arg0 is not NULL
-    /* 0x14 */ unk_func_80043714 *geoRoot;
-    /* 0x18 */ unk_func_80043C14 *model;
+    /* 0x14 */ unk_func_80043714 *geoRoot; // PokeIcon_InitRenderScene
+    /* 0x18 */ unk_func_80043C14 *model; // D_80094CF0
 } PokeIconList44300; // size = 0x1C
 
 typedef struct { u32 words[3]; } CopyValue_80043AEC;

@@ -40,11 +40,13 @@ typedef struct unk_D_82911E50 {
 } unk_D_82911E50; // size = 0x24
 
 typedef struct Rec28_82912DB8 {
-    /* 0x00 */ char pad0[8];
+    /* 0x00 */ s16 startRotationX;
+    /* 0x02 */ s16 startRotationYOffset; // subtracted from the Pokemon's yaw
+    /* 0x04 */ f32 startDistanceScale; // times the species row's distance (D_82919CE0 + 4)
     /* 0x08 */ s16 rotationX;
     /* 0x0A */ s16 rotationYOffset;
     /* 0x0C */ f32 distanceScale;
-    /* 0x10 */ char pad10[4];
+    /* 0x10 */ f32 fovy;
     /* 0x14 */ f32 zoomTarget;
     /* 0x18 */ f32 zoomStep;
 } Rec28_82912DB8;

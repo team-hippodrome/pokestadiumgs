@@ -456,9 +456,9 @@ void ParticleEmitter_ApplyMotionConfig(Particle *arg0, BattleEffectEmitter *arg1
         if (arg1->spawn->motion->dynamics->rise != NULL) {
             tmp = arg1->spawn->motion->dynamics->rise->heightRange;
             if (tmp != 0) {
-                arg0->unk_96[1] = arg1->spawn->motion->dynamics->rise->heightBase + ParticleMath_RandomSigned(tmp);
+                arg0->heightPercent = arg1->spawn->motion->dynamics->rise->heightBase + ParticleMath_RandomSigned(tmp);
             } else {
-                arg0->unk_96[1] = 100;
+                arg0->heightPercent = 100;
             }
         }
     }

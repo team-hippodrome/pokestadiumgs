@@ -26,7 +26,7 @@ void BattleThumbnail_RenderToBuffer(S1_unk_D_86002F34_00C *arg0, GfxImage *arg1)
 }
 /* mkdraft:BattleThumbnail_RenderToBuffer end */
 
-/* Initializes a side's off-screen thumbnail display object from the active Pokémon's loaded model, shiny/color DVs, animation 0, and frozen portrait frame (unk_668->unk_10). */
+/* Initializes a side's off-screen thumbnail display object from the active Pokémon's loaded model, shiny/color DVs, animation 0, and frozen portrait frame (auxData->unk_10). */
 void BattleThumbnail_InitActorModel(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     S1_unk_D_86002F58_004_000 *node;
     s32 animation;

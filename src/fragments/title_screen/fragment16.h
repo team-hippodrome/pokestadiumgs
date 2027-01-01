@@ -16,7 +16,7 @@ typedef struct {
     /* 0x02 */ u16 flags;
     /* 0x04 */ s16 counter;
     /* 0x06 */ s16 alpha;
-    /* 0x08 */ s16 x;
+    /* 0x08 */ s16 x; // where PRESS START (texture file 0x13D) is drawn
     /* 0x0A */ s16 y;
 } Fragment16FadeState;
 
