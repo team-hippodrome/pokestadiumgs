@@ -207,7 +207,7 @@ extern void func_8AB0148C(s16);
 // conflicts; retail still passes 1 in a0, which a `(void)` prototype cannot express
 // (relocation score 1790 without this line's empty parameter list, 1590 with it).
 extern s32 func_8AB0C9B0();
-extern s32 func_800279C4(s32);
+extern void Audio_PlayDefaultSound(u16);
 
 
 s32 func_8AB0B24C(s32 arg0) {
@@ -233,7 +233,7 @@ s32 func_8AB0B24C(s32 arg0) {
     if (arg0 != 46) {
         if ((arg0 == 51) || (arg0 == 52) || (arg0 == 53)) {
             if (((D_8AB13F28->unk_08) & 0x1000) != 0) {
-                func_800279C4(0xCF07);
+                Audio_PlayDefaultSound(0xCF07);
                 arg0 = func_8AB0CD00(0);
             }
         }
@@ -397,7 +397,6 @@ s32 func_8AB0B74C(s32 arg0) {
     return sp1C;
 }
 
-extern s32 func_800279C4(s32);
 extern s32 func_8AB00548(void);
 extern s32 func_8AB00B78(s32);
 
@@ -429,7 +428,7 @@ s32 func_8AB0B7CC(s32 arg0) {
         if (D_8AB13F28->unk_08 & 0x8000) {
             D_8AB16E4C->unk_02 = (u16)(D_8AB16E4C->unk_02 & 0xFFFE);
             D_8AB12688->unk_02 = (u16)(D_8AB12688->unk_02 & 0xFFFE);
-            func_800279C4(0xCF0B);
+            Audio_PlayDefaultSound(0xCF0B);
             result = func_8AB0B96C(0);
         } else if (D_8AB13F28->unk_08 & 0x4000) {
             result = func_8AB0B74C(0);
@@ -1015,7 +1014,7 @@ s32 func_8AB0CA58(s32 arg0) {
         *(u16 *)((u8 *)(*D_8AB12680_ptr) + 2) = (u16)(*(u16 *)((u8 *)(*D_8AB12680_ptr) + 2) & ~1);
         *(u16 *)((u8 *)(*D_8AB12684_ptr) + 2) = (u16)(*(u16 *)((u8 *)(*D_8AB12684_ptr) + 2) & ~1);
         func_8AB00BA4(0x66, 0, 0);
-        func_800279C4(0xCF06);
+        Audio_PlayDefaultSound(0xCF06);
         Audio_FadeOutMusic(0x28);
         D_8AB16F70 = 0;
         D_8AB16F74 = 0;
@@ -1105,7 +1104,7 @@ s32 func_8AB0CD00(s32 arg0)
             {
                 D_8AB16F96 = 2;
             }
-            func_800279C4(0xCF01);
+            Audio_PlayDefaultSound(0xCF01);
         }
         else
             if (temp_v0 & 0x400)
@@ -1115,7 +1114,7 @@ s32 func_8AB0CD00(s32 arg0)
             {
                 D_8AB16F96 = 0;
             }
-            func_800279C4(0xCF01);
+            Audio_PlayDefaultSound(0xCF01);
         }
         else
             if (temp_v0 & 0x8000)
@@ -1123,7 +1122,7 @@ s32 func_8AB0CD00(s32 arg0)
             switch (D_8AB16F96)
             {
                 case 0:
-                    func_800279C4(0xCF02);
+                    Audio_PlayDefaultSound(0xCF02);
                     D_8AB16E3C->unk_02 = (u16) ((D_8AB16E3C->unk_02) & 0xFFFD);
                     D_8AB16E40->unk_02 = (u16) ((D_8AB16E40->unk_02) & 0xFFFD);
                     D_8AB16E44->unk_02 = (u16) ((D_8AB16E44->unk_02) & 0xFFFD);
@@ -1155,7 +1154,7 @@ s32 func_8AB0CD00(s32 arg0)
                     break;
 
                 case 1:
-                    func_800279C4(0xCF02);
+                    Audio_PlayDefaultSound(0xCF02);
                     *((s32 *) (((u8 *) D_8AB11D0C) + 0x10)) = 1;
                     result = func_8AB0B74C(0);
                     break;

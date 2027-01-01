@@ -476,7 +476,6 @@ void func_82A00C84(s32 arg0, s32 arg1) {
 }
 
 extern void Gfx_LoadTextureBlock(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 
 // Same code as fragment24's func_82B07C88 with resource 115 and display list
 // D_82A018B8; GS sets no render mode or environment color.
@@ -499,7 +498,7 @@ void func_82A01098(void) {
         y = row_y;
         do {
             if (y < 480) {
-                func_80044270(0, y, 640, 32, 0, 0, 1024, 1024, 0);
+                GfxRect_DrawTextured(0, y, 640, 32, 0, 0, 1024, 1024, 0);
             }
             offset += 128;
             y += 128;

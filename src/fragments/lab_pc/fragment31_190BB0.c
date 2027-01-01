@@ -310,9 +310,8 @@ void func_8821E5F8(void) {
     }
 }
 
-extern void func_889033FC(void *arg0, void *arg1);
 void func_8821E710(void) {
-    func_889033FC(D_882347F0->unk_14, D_882347F0->unk_18);
+    LabPC_DrawSelectableTextList(D_882347F0->unk_14, D_882347F0->unk_18);
 }
 
 /* mkdraft:func_8821E73C begin */
@@ -422,9 +421,8 @@ void func_8821E964(void) {
 }
 
 
-extern void func_889035FC(s32);
 void func_8821EAD8(void) {
-    func_889035FC(&D_882347F0->unk_58);
+    LabPC_DrawMoveDetails(&D_882347F0->unk_58);
 }
 
 

@@ -413,7 +413,6 @@ void func_87E0FDB4(s32 arg0, u32 *arg1, u8 *arg2, s32 arg3, u32 arg4) {
 }
 
 extern void UiTree_GetDrawOrigin(s16 *);
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_87E0FFA0(void *arg0, s32 arg1) {
     s32 temp_v0;
     s32 sp40;
@@ -425,7 +424,7 @@ void func_87E0FFA0(void *arg0, s32 arg1) {
         temp_v0 = ResourceManager_GetTexture(*(u16 *)((u8 *)arg0 + 0x24), arg1);
         sp40 = temp_v0;
         Texture_LoadBlock((u8 *)(u32)temp_v0);
-        func_80044270((s16)(*(s16 *)((u8 *)arg0 + 8) + coords[0]),
+        GfxRect_DrawTextured((s16)(*(s16 *)((u8 *)arg0 + 8) + coords[0]),
                       (s16)(*(s16 *)((u8 *)arg0 + 0xA) + coords[1]),
                       *(s16 *)((u8 *)(u32)sp40),
                       *(s16 *)((u8 *)(u32)sp40 + 2),

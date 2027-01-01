@@ -799,8 +799,6 @@ void func_8140438C(void *arg0, void *arg1) {
     }
 }
 
-extern void func_81400A50(s32, s32, s32, s32, f32, s32, s32, void *);
-extern void func_81400884(s32, s32, s32, s32, f32, s32, s32, void *);
 extern void Fragment12_DrawMessagePanel(s32, s32, s32, s32, f32, s32);
 extern void Fragment12_DrawValueMessagePanel(s32, s32, s32, s32, s32, f32, s32);
 extern void Fragment12_DrawCompactValueMessagePanel(s32, s32, s32, s32, s32, f32, s32);
@@ -811,11 +809,11 @@ void func_81404470(void *arg0, void *arg1) {
         func_81403E7C(arg0, rect);
         switch (*(u8 *)((u8 *)arg0 + 0xE)) {
         case 1:
-            func_81400A50(rect[0], rect[1], rect[2], rect[3], 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0,
+            Fragment12_DrawCompactChoicePanel(rect[0], rect[1], rect[2], rect[3], 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0,
                           *(s8 *)((u8 *)arg0 + 0x10), (u8 *)arg0 + 8);
             break;
         case 0:
-            func_81400884(rect[0], rect[1], rect[2], rect[3], 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0,
+            Fragment12_DrawChoicePanel(rect[0], rect[1], rect[2], rect[3], 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0,
                           *(s8 *)((u8 *)arg0 + 0x10), (u8 *)arg0 + 8);
             break;
         case 2:
@@ -1405,7 +1403,6 @@ void func_814054CC(u8 *arg0, void *arg1)
 
 /* mkdraft:func_81405514 begin */
 extern s32 Fragment12_HandleSelectionInput(void *arg0);
-extern void func_8140487C(void *arg0, void *arg1, s32 arg2);
 
 
 void func_81405514(void *arg0, void *arg1) {
@@ -1447,8 +1444,8 @@ void func_81405514(void *arg0, void *arg1) {
             break;
     }
     if (func_81404700(arg0) != 0) {
-        func_8140487C(arg0, first, 0);
-        func_8140487C(arg0, second, 1);
+        Fragment12_GetInterpolatedPanelRect(arg0, first, 0);
+        Fragment12_GetInterpolatedPanelRect(arg0, second, 1);
         if (*(s8 *)((u8 *)arg0 + 9) >= 2)
             func_81600A34(arg1, (u8 *)arg0 + 1, 0, second[0], second[1], second[2], second[3]);
         func_81600A34(arg1, arg0, (void *)result, first[0], first[1], first[2], first[3]);
@@ -1460,7 +1457,7 @@ void func_81405514(void *arg0, void *arg1) {
         if (*(u8 *)((u8 *)arg0 + 6) != 0) {
             if (*(s8 *)((u8 *)arg0 + 9) >= 2)
                 func_814053E4(arg0, arg1, (void *)result);
-            func_8140487C(arg0, third, 0);
+            Fragment12_GetInterpolatedPanelRect(arg0, third, 0);
             func_81600A34(arg1, arg0, (void *)result, third[0], third[1], third[2], third[3]);
             if (*(s8 *)((u8 *)arg0 + 9) < 2)
                 func_814053E4(arg0, arg1, (void *)result);

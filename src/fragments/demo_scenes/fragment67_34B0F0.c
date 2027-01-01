@@ -465,7 +465,6 @@ void func_8290FB1C(void) {
 
 /* mkdraft:func_8290FB3C begin */
 extern s32 Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern s32 func_80047610(void);
 extern s32 ResourceManager_Init(s32);
 extern s32 func_8004C398(void);
@@ -491,7 +490,7 @@ s32 func_8290FB3C(s32 arg0, s32 arg1) {
     temp_s6 = BattleRules_GetPreset(0xB);
     main_pool_push_state(0x524149);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    temp_s2 = func_800082E0(1, 0, 2, 0, 2, 1);
+    temp_s2 = (s32)StageContext_Allocate(1, 0, 2, 0, 2, 1);
     Font_Init(0x1C, 0);
     ResourceManager_Init(7);
     D_8291BC48 = ResourceManager_LoadImage(0x19);

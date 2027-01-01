@@ -475,7 +475,6 @@ void func_813037F0(u8 *arg0) {
 
 extern s32 func_81306B0C(void *);
 extern void func_8130F5AC(void *);
-extern void func_81306E90(void *);
 void func_813038D0(Fragment14PartyPanel *arg0) {
     s32 order;
     s32 index;
@@ -492,7 +491,7 @@ void func_813038D0(Fragment14PartyPanel *arg0) {
         if (index >= 6 || arg0->slots[index].mon.species == 0) {
             arg0->state = 4;
             func_8130F5AC(arg0->owner);
-            func_81306E90(arg0->owner->unk_00D18);
+            Fragment14_BeginGridClose(arg0->owner->unk_00D18);
             return;
         }
     } else {
@@ -502,7 +501,7 @@ void func_813038D0(Fragment14PartyPanel *arg0) {
         if (index < 0) {
             arg0->state = 4;
             func_8130F5AC(arg0->owner);
-            func_81306E90(arg0->owner->unk_00D18);
+            Fragment14_BeginGridClose(arg0->owner->unk_00D18);
             for (index = 0; index < 6; index++) {
                 arg0->slots[index].mon.unk_01 = arg0->savedOrder[index];
             }

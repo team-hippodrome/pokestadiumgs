@@ -258,8 +258,8 @@ extern ColorAdjustment Model_ComputeNicknameColorVariant(u8 *);
 extern void func_80041FA0(u8 *, u16, ColorAdjustment);
 extern s32 SceneLoader_RequestModelLoad(u8 *, u16, ColorAdjustment, s32);
 extern void SceneLoader_WaitModelLoad(u8 *);
-extern void func_8003F2C4(u8 *, u8 *, s32);
-extern void func_8003F3BC(void *, s32);
+extern s32 ModelAnim_SetResourceAnimation(void *, void *, s32);
+extern s32 ModelAnim_SetEventTrack(void *, s32);
 extern void Model_InitDisplayObject(void *, s32, s32, s32);
 void func_87E14480(u8 *resource, Fragment63MonSlot *slot, u8 *model, s32 arg3, s32 arg4) {
     u8 *mon = slot->mon + 4;
@@ -276,8 +276,8 @@ void func_87E14480(u8 *resource, Fragment63MonSlot *slot, u8 *model, s32 arg3, s
     }
     SceneLoader_WaitModelLoad(resource);
     Model_InitDisplayObject(model, 0, 0, **(s32 **)(*(u8 **)(resource + 0x38) + 8));
-    func_8003F2C4(resource, model, arg3);
-    func_8003F3BC(model, arg4);
+    ModelAnim_SetResourceAnimation(resource, model, arg3);
+    ModelAnim_SetEventTrack(model, arg4);
     model[0x1D] = 0;
 }
 
@@ -367,8 +367,6 @@ s32 func_87E146DC(void *arg0, s32 arg1, s32 arg2) {
 }
 /* mkdraft:func_87E146DC end */
 
-extern void ModelAnim_SetResourceAnimation(s32, void *, s32);
-extern void func_8003F3BC(void *, s32);
 void func_87E14898(void *arg0) {
     s32 anim;
     u8 *entry;
@@ -378,19 +376,18 @@ void func_87E14898(void *arg0) {
             entry = *(u8 **)((u8 *)arg0 + 0xC);
             anim = *(s32 *)(entry + 4);
             if (anim == D_87F119DC->unk_64) {
-                ModelAnim_SetResourceAnimation(*(s32 *)arg0, (u8 *)D_87F119DC + 0x24, *(s32 *)(entry + 0x10));
-                func_8003F3BC((u8 *)D_87F119DC + 0x24, -1);
-                func_8003F3BC((u8 *)D_87F119DC + 0x24, *(s32 *)(*(u8 **)((u8 *)arg0 + 0xC) + 0x14));
+                ModelAnim_SetResourceAnimation(*(void **)arg0, (u8 *)D_87F119DC + 0x24, *(s32 *)(entry + 0x10));
+                ModelAnim_SetEventTrack((u8 *)D_87F119DC + 0x24, -1);
+                ModelAnim_SetEventTrack((u8 *)D_87F119DC + 0x24, *(s32 *)(*(u8 **)((u8 *)arg0 + 0xC) + 0x14));
                 return;
             }
-            ModelAnim_SetResourceAnimation(*(s32 *)arg0, (u8 *)D_87F119DC + 0x24, anim);
+            ModelAnim_SetResourceAnimation(*(void **)arg0, (u8 *)D_87F119DC + 0x24, anim);
             return;
         }
         ModelAnim_SetFrame((u8 *)D_87F119DC + 0x24, 0);
     }
 }
 
-extern void ModelAnim_SetEventTrack(u8 *, s32);
 void func_87E14984(void *arg0) {
     s32 sp1C;
     s32 sp18;

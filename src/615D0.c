@@ -969,7 +969,6 @@ s32 Deck_Close(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)
 s32 Deck_SetCursor(S1_DeckHandle *arg0, s32 arg1) { s32 result = 0; if (arg0->recordSize >= arg1) { arg0->cursor = arg1; result = 1; } return result; }
 
 extern s32 Deck_ReadSaveEntry(s32, s32, s32, u8 *);
-extern s32 func_8005D698(s32, s32, s32, s32, u8 *);
 s32 Deck_ReadEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
     s32 cursor;
     s32 success;
@@ -981,7 +980,7 @@ s32 Deck_ReadEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
             success = Deck_ReadSaveEntry(handle->deckType, handle->slot, cursor, buffer);
             break;
         case 0x20:
-            success = func_8005D698(handle->deckType, handle->port, handle->slot, cursor, buffer);
+            success = GbSave_ReadRecord(handle->deckType, handle->port, handle->slot, cursor, (s32)buffer);
             break;
         }
         if (success == 0) {
@@ -995,7 +994,6 @@ s32 Deck_ReadEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
 }
 
 extern s32 Save_WriteRecordEntry(s32, s32, s32, u8 *);
-extern s32 func_8005D778(s32, s32, s32, s32, u8 *);
 extern s32 GbSave_GetRecordCount(s32, s32, s32);
 s32 Deck_WriteEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
     s32 cursor;
@@ -1009,7 +1007,7 @@ s32 Deck_WriteEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
             handle->recordSize = Save_GetRecordEntryCount(handle->deckType, handle->slot);
             break;
         case 0x20:
-            success = func_8005D778(handle->deckType, handle->port, handle->slot, cursor, buffer);
+            success = GbSave_WriteRecord(handle->deckType, handle->port, handle->slot, cursor, (s32)buffer);
             handle->recordSize = GbSave_GetRecordCount(handle->deckType, handle->port, handle->slot);
             break;
         }

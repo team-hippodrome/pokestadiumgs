@@ -522,7 +522,7 @@ s32 func_8130251C();
 void func_81302634(void);
 void func_8130267C(u8 *arg0);
 void func_81302854(void);
-void Fragment14_PreloadSelectionResource(u8 *arg0);
+void *Fragment14_PreloadSelectionResource(u8 *arg0);
 s32 func_813029F0(s32 arg0, s32 arg1);
 s32 func_81302BC0(u8 *arg0);
 s32 func_81302C40(const u8 *arg0);

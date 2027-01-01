@@ -111,7 +111,6 @@ void func_8AF20FF8(s32 arg0, u8 *destination) {
 
 /* mkdraft:func_8AF210FC begin */
 extern void func_8AC06570(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5);
-extern s32 func_8AF02C28();
 
 void func_8AF210FC(s16 arg0) {
     u8 *ptr;
@@ -120,14 +119,14 @@ void func_8AF210FC(s16 arg0) {
     switch (D_8AF3A008) {
     case 0:
         func_8AF20FF8((s32)D_8AF3A000, D_8AF279B0);
-        func_8AF02C28(D_8AF279B0, D_8AF39A00, &D_8AF2BE28, 0x494C5331);
+        Fragment44_InitializeScrollList((s32)D_8AF279B0, (s32)D_8AF39A00, &D_8AF2BE28, 0x494C5331);
         ptr = D_8AF279B0 + 0x28;
         *(s16 *)(ptr + 0x18) = 1;
         func_8AC06570(&D_8AF39FE0, *(s16 *)(ptr + 0x22), 0x41, 3, 2, 0xA);
         break;
     case 1:
         func_8AF20FF8((s32)D_8AF3A004, D_8AF279B0 + 0x52C);
-        func_8AF02C28(D_8AF279B0 + 0x52C, D_8AF39C00, &D_8AF2BE48, 0x494C5332);
+        Fragment44_InitializeScrollList((s32)(D_8AF279B0 + 0x52C), (s32)D_8AF39C00, &D_8AF2BE48, 0x494C5332);
         ptr = D_8AF279B0 + 0x554;
         *(s16 *)(ptr + 0x18) = 1;
         func_8AC06570(&D_8AF39FF0, *(s16 *)(ptr + 0x22), 0x41, 3, 2, 0xA);

@@ -7,7 +7,6 @@
 #include "8470.h"
 #include "controller.h"
 
-extern void func_87E0D520(void *);
 extern void func_87E0C5E4(void *);
 extern void func_87E12BE8(void *);
 extern void func_87E15324(void *);
@@ -472,7 +471,7 @@ void func_87E085CC(MinigameSelectMain *arg0, s32 arg1) {
         if (func_87E0835C(arg0, arg1)) arg0->outcome = 2;
         else arg0->outcome = 3;
     }
-    func_87E0D520(arg0->panels);
+    ListSlots_UpdateAlternatingAnimations(arg0->panels);
     func_87E0C5E4(arg0->cards);
     func_87E10EA8(36);
     func_87E10F2C(0);
@@ -1112,7 +1111,6 @@ s32 func_87E09BDC(void *arg0, s32 arg1) {
 }
 
 extern void Audio_PlaySoundWithDuration(u16, u8);
-extern s32 func_87E0E88C(void *);
 extern void func_87E15478(s32);
 
 // State 4: the podium comes in.
@@ -1123,7 +1121,7 @@ void func_87E09C20(s32 arg0) {
 
     func_87E14F98(arg0 + 0x644);
     sp2C = func_87E0C664((s32 *)((u8 *)arg0 + 0x60));
-    var_v1 = func_87E0E88C((u8 *)arg0 + 0x8C);
+    var_v1 = ListSlots_UpdateState((u8 *)arg0 + 0x8C);
     if ((sp2C == 0) && (var_v1 == 0)) {
         if (*(u32 *)((u8 *)arg0 + 0x7B8) == 1) {
             Audio_PlayMusic(0x39);

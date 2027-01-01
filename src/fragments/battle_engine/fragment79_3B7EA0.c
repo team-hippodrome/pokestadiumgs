@@ -776,12 +776,11 @@ u8 BattleCom_ApplyThunderWeatherAcc(Fragment79AccuracyContext *arg0) {
     return 0;
 }
 
-extern void func_84124410(u8 *, u8, u8, u8 *);
 /* Applies attacker accuracy stage and defender evasion stage multipliers unless defender is Foresighted. */
 void BattleCom_ApplyAccuracyStages(Fragment79AccuracyContext *arg0) {
     unk_func_84154C10 *value = arg0->defender;
     if (!(value->subStatus1 & SUBSTATUS1_IDENTIFIED)) {
-        func_84124410(&arg0->accuracy, arg0->attacker->statStages[5], value->statStages[6], arg0);
+        Battle_ApplyAccuracyEvasionStages(&arg0->accuracy, arg0->attacker->statStages[5], value->statStages[6]);
     }
 }
 

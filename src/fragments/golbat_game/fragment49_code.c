@@ -1406,7 +1406,6 @@ void func_86103B74(void) {
 }
 
 void func_86103C48(void) {
-    extern s32 func_8003F210(void *model, s32 anim);
     f32 random;
     u8 *model;
     u8 *node;
@@ -1453,7 +1452,7 @@ void func_86103C48(void) {
         if (duration < D_87F119DC->unk_1C) {
             D_87F119DC->unk_0C &= ~0x400000;
             if (D_87F119DC->unk_0C & 0x100000) {
-                func_8003F210(model, 6);
+                ModelAnim_SetAnimation(model, 6);
                 ModelAnim_SetFrame(model, Math_NextLcg() % 26);
             }
         }
@@ -1486,10 +1485,10 @@ void func_86103C48(void) {
                 D_87F119DC->unk_0C |= 0x200000;
                 *(s16 *)(model + 32) = (s16)(Math_NextLcg() & 0xFFFF);
             }
-            func_8003F210(model, 9);
+            ModelAnim_SetAnimation(model, 9);
             (*(s16 **)(model + 68))[3] = 49;
         } else {
-            func_8003F210(model, 8);
+            ModelAnim_SetAnimation(model, 8);
             if (ModelAnim_IsFinished(model)) ModelAnim_SetFrame(model, 14);
         }
         func_86100874();
@@ -1653,7 +1652,6 @@ void func_86104BEC(void *arg0) {
 }
 
 extern void *func_87F025B8(void *, void *);
-extern s32 func_8003F210(void *, s32);
 extern void Vec3f_Normalize(f32 *);
 void func_86104CAC(void) {
     u8 *pool;
@@ -1669,7 +1667,7 @@ void func_86104CAC(void) {
             model = record + 36;
             ModelRenderer_ClearDisplayObject(model);
             Model_InitDisplayObject(model, 0, -1, *(s32 *)((u8 *)D_8610AD20 + i * 4 + 1740));
-            func_8003F210(model, 2);
+            ModelAnim_SetAnimation(model, 2);
             ModelAnim_SetFrame(model, (s16)(Math_NextLcg() % 10));
             *(u8 **)pool = record;
             if ((*(u8 *)(*(u8 **)D_8610AD20 + US_JP(8578, 8218)) & (1 << i)) != 0) {
@@ -1802,7 +1800,6 @@ void func_861054B0(void) {
 }
 
 extern void *func_87F025B8(void *, void *);
-extern s32 func_8003F210(void *, s32);
 extern void func_87F06430(void *, s32);
 
 void func_86105508(void) {
@@ -1819,7 +1816,7 @@ void func_86105508(void) {
             // Model at +0x24; the +0x6CC table holds this record's model id.
             ModelRenderer_ClearDisplayObject(record + 0x24);
             Model_InitDisplayObject(record + 0x24, 0, -1, *(s32 *)(*(s32 *)&D_8610AD20 + var_s2 * 4 + 0x6CC));
-            func_8003F210(record + 0x24, 2);
+            ModelAnim_SetAnimation(record + 0x24, 2);
             ModelAnim_SetFrame(record + 0x24, (s16)(Math_NextLcg() % 10));
             func_87F06430(record + 0x48, var_s2);
             *(f32 *)(record + 0x5C) = 0.025f;
@@ -2643,7 +2640,6 @@ void func_861075DC(void) {
 void func_86107A10(void) {}
 void func_86107A10_padding(void) {}
 
-extern s32 func_80040E80(s32, void *);
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 extern s32 func_87F08E3C(void *, s32);
@@ -2682,10 +2678,10 @@ void func_86107A20(void) {
         func_87F08E3C((void *)ResourceManager_GetTexture(0xDD, D_8610A10C), 0x0F000000);
     ModelLibrary_Load(0x6E);
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    GOLBAT_CTX->unk_38 = func_80040E80((s32)pool, D_8610A114);
-    GOLBAT_CTX->unk_6C0 = func_80040E80((s32)pool, D_8610A8F8);
-    GOLBAT_CTX->unk_6C4 = func_80040E80((s32)pool, D_8610A9D8);
-    GOLBAT_CTX->unk_6C8 = func_80040E80((s32)pool, D_8610A0D8);
+    GOLBAT_CTX->unk_38 = (s32)process_geo_layout((S1_MemoryBlock *)pool, D_8610A114);
+    GOLBAT_CTX->unk_6C0 = (s32)process_geo_layout((S1_MemoryBlock *)pool, D_8610A8F8);
+    GOLBAT_CTX->unk_6C4 = (s32)process_geo_layout((S1_MemoryBlock *)pool, D_8610A9D8);
+    GOLBAT_CTX->unk_6C8 = (s32)process_geo_layout((S1_MemoryBlock *)pool, D_8610A0D8);
     GOLBAT_CTX->unk_6DC = ModelLibrary_BuildFirstModel((s32)pool, 0x6E);
     MainPool_FinalizeAllocation(pool);
     for (i = 0; i < 4; i++) {

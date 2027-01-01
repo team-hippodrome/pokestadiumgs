@@ -5,7 +5,6 @@
 #include "3280.h"
 
 /* mkdraft:BattleThumbnail_RenderToBuffer begin */
-extern void func_80007328(Gfx **, void *);
 extern void Geo_RenderRootNode(u8 *);
 /* Renders a side's frozen Pokémon portrait into its 32x32 off-screen GfxImage when camera refresh flag 0x10 is set, then clears flag 0x10 and restores the viewport. */
 void BattleThumbnail_RenderToBuffer(S1_unk_D_86002F34_00C *arg0, GfxImage *arg1) {

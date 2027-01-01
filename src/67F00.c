@@ -88,7 +88,6 @@ void MoveRelearner_BuildSceneArgs(Func800675A0Dest *arg0, Func800675A0Source *ar
 
 void main_pool_push_state(s32);
 void main_pool_pop_state(s32);
-void func_800354B4(s32, s32, s32);
 void MoveRelearner_InitPartySelection(Func800675A0Source *, void *);
 /* Runs the move relearner select screen (fragment 8) on a copy of the castle's
  * party, then stores the selected Pokemon's record. */
@@ -102,7 +101,7 @@ void GymLeaderCastle_RunMoveRelearner(void *arg0) {
     main_pool_push_state(0x777A7063);
     sp2C = main_pool_alloc(US_JP(0x248, 0x230), 0);
     sp28 = main_pool_alloc(US_JP(0x64, 0x60), 0);
-    func_800354B4(0xA, 0, 0);
+    Audio_SetModeBlocking(0xA, 0, 0);
     main_pool_push_state(0x77617A61);
     MoveRelearner_InitPartySelection(sp2C, arg0);
     Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 0x10,
@@ -118,7 +117,7 @@ void GymLeaderCastle_RunMoveRelearner(void *arg0) {
     }
     main_pool_pop_state(0x77617A61);
     if (sp24 != 0) {
-        func_800354B4(0xC, 0, 0);
+        Audio_SetModeBlocking(0xC, 0, 0);
         main_pool_push_state(0x77617A61);
         Fragment_Load((((u32)D_81A00000 & 0x0FF00000) >> 20) - 0x10,
             fragment3_ROM_START, fragment4_ROM_START);

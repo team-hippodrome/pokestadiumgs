@@ -67,7 +67,6 @@ s32 func_88D00020(void) {
 M2C_UNK GfxImage_FillCurrent(M2C_UNK *, M2C_UNK);   /* extern */
 M2C_UNK GfxImage_FillRectangle(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK BgStage_AdvanceFrame();                            /* extern */
-M2C_UNK func_800088DC();                            /* extern */
 M2C_UNK Font_PrintfAligned(); /* extern */
 M2C_UNK Font_SetActive(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK Font_SetEnvColor(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
@@ -86,7 +85,7 @@ extern M2C_UNK D_88D00A5C;
 extern M2C_UNK D_88D00A68;
 
 void func_88D00178(void) {
-    func_800088DC();
+    BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 1);
     GfxImage_FillRectangle(&D_800D0510, 0x32, 0x5A, 0x136, 0x67, 0x7C67);
     Font_ResetDrawState();

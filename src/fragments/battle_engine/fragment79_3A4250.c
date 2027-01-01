@@ -204,6 +204,7 @@ void BattleSnapshot_SetBookmarkedAnimParams(u8 arg0, u8 arg1, u8 arg2) {
     }
 }
 extern ColorAdjustment Model_ComputeNicknameColorVariant(BattleMon *);
+extern u16 Pokemon_GetDisplaySpecies(void *);
 /* Copies a specific party member's appearance, HP, and status into snapshot->sides[side] (used for Beat Up). */
 void BattleSnapshot_SetPartyMember(BattleSnapshot *snapshot, u8 side, u8 index) {
     BattleMon *party;
@@ -2809,7 +2810,6 @@ void Battle_MainLoop(void) {
     BattleThread_Destroy();
 }
 extern void _bcopy(void *, void *, s32);
-extern s32 func_80064728(BattleMon *);
 extern u8 Pokemon_GetType1(u8);
 extern u8 Pokemon_GetType2(u8);
 extern ColorAdjustment Model_ComputeNicknameColorVariant(BattleMon *);
@@ -2819,7 +2819,7 @@ void Battle_InitActiveMonFromParty(BattleMonRuntime *arg0, BattleMon *arg1) {
     u8 i;
     _bzero(arg0, 0x54);
     arg0->species = arg1->species;
-    arg0->displaySpecies = func_80064728(arg1);
+    arg0->displaySpecies = Pokemon_GetDisplaySpecies(arg1);
     arg0->type1 = Pokemon_GetType1(arg0->species);
     arg0->type2 = Pokemon_GetType2(arg0->species);
     _bcopy(arg1->moves, arg0->moves, 4);

@@ -59,10 +59,9 @@ void func_80068390(s32 arg0) {
 extern s32 BattleSetup_GetModeCode(void);
 extern s32 BattleSetup_GetRoom(void);
 extern void Save_EnsureBankLoaded(s32);
-extern void func_8006249C(void *, s32, u8 *);
 /*
  * If the flag byte at unk_423 of the scene sub-context (SceneContext68F90 unk_20) is nonzero, stores BattleSetup_GetModeCode and
- * BattleSetup_GetRoom in unk_488 and unk_48A, loads asset 0x1A through Deck_Open, runs func_8006249C and Deck_Close, and
+ * BattleSetup_GetRoom in unk_488 and unk_48A, loads asset 0x1A through Deck_Open, runs Deck_WriteEntries and Deck_Close, and
  * returns 1. Otherwise returns 0.
  * Called by Game_State13_EventBattle (same file).
  * pj64 (Dec 20 hunt on a382167): hit after finishing a 2P Event Battle, called from Game_State13_EventBattle+0x49C.
@@ -81,7 +80,7 @@ s32 func_80068464(u8 *arg0) {
         Save_EnsureBankLoaded(3);
         temp_v0 = Deck_Open(0x1A, 0, 0, 1);
         sp24 = temp_v0;
-        func_8006249C(temp_s0, 1, temp_v0);
+        Deck_WriteEntries(temp_s0, 1, temp_v0);
         Deck_Close(sp24);
         Save_FlushDirtyBanks();
         result = 1;

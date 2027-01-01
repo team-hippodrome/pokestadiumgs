@@ -306,7 +306,6 @@ void BattleUi_LoadPanelBgTexture(void) {
     Texture_LoadBlock(value);
 }
 
-extern void func_80044270(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 /* Draws a horizontally stretched interior background fill for a HUD panel when width and height are at least 7. */
 void BattleUi_DrawPanelBackground(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 temp_v0;
@@ -316,11 +315,10 @@ void BattleUi_DrawPanelBackground(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     temp_a3 = arg3;
     if ((temp_a2 >= 7) && (temp_a3 >= 7)) {
         temp_v0 = temp_a2 - 6;
-        func_80044270((s16)(arg0 + 2), (s16)(arg1 + 2), (s16)temp_v0, (s16)(temp_a3 - 6), 0, 0, (0x10000 / temp_v0) & 0xFFFF, 0, 0);
+        GfxRect_DrawTextured((s16)(arg0 + 2), (s16)(arg1 + 2), (s16)temp_v0, (s16)(temp_a3 - 6), 0, 0, (0x10000 / temp_v0) & 0xFFFF, 0, 0);
     }
 }
 
-extern void func_80044270(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 /* Draws an interior rectangle fill used under the RDP noise combiner sBattleHudFaintedNoiseDL for fainted HP/portrait static overlays. */
 void BattleUi_DrawStaticNoiseFill(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 temp_v0;
@@ -330,7 +328,7 @@ void BattleUi_DrawStaticNoiseFill(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     temp_a3 = arg3;
     if ((temp_a2 >= 7) && (temp_a3 >= 7)) {
         temp_v0 = temp_a2 - 6;
-        func_80044270((s16)(arg0 + 2), (s16)(arg1 + 2), (s16)temp_v0, (s16)(temp_a3 - 6), 0, 0, (0x10000 / temp_v0) & 0xFFFF, 0, 0);
+        GfxRect_DrawTextured((s16)(arg0 + 2), (s16)(arg1 + 2), (s16)temp_v0, (s16)(temp_a3 - 6), 0, 0, (0x10000 / temp_v0) & 0xFFFF, 0, 0);
     }
 }
 
@@ -340,10 +338,9 @@ void BattleUi_LoadCommandButtonTexture(void) {
     Texture_LoadBlock(value);
 }
 
-extern void func_80044270(s32,s32,s32,s32,s32,s32,s32,s32,s32);
 /* Draws a 64x14 command pill button backdrop at (x, y) using the loaded texture. */
 void BattleUi_DrawCommandButton(s16 arg0, s16 arg1) {
-    func_80044270(arg0, arg1, 0x40, 0xE, 0, 0, 0x400, 0x400, 0);
+    GfxRect_DrawTextured(arg0, arg1, 0x40, 0xE, 0, 0, 0x400, 0x400, 0);
 }
 
 /* Loads the 94x17 move pill button texture (archive 0x21, entry 1) into TMEM. */
@@ -354,7 +351,7 @@ void BattleUi_LoadMoveButtonTexture(void) {
 
 /* Draws a 94x17 move pill button backdrop at (x, y) using the loaded texture. */
 void BattleUi_DrawMoveButton(s16 arg0, s16 arg1) {
-    func_80044270(arg0, arg1, 0x5E, 0x11, 0, 0, 0x400, 0x400, 0);
+    GfxRect_DrawTextured(arg0, arg1, 0x5E, 0x11, 0, 0, 0x400, 0x400, 0);
 }
 
 /* Loads the 8x9 HUD numeric glyph sprite sheet (archive 0x20, entry 7) into TMEM. */
@@ -367,7 +364,7 @@ void BattleUi_LoadDigitSheetTexture(void) {
 void BattleUi_DrawDigitGlyph(s16 arg0, s16 arg1, u8 arg2) {
     s32 temp_t7;
     temp_t7 = (arg2 & 0xFF) << 8;
-    func_80044270((s32)arg0, (s32)arg1, 8, 9, temp_t7, 0, 0x400, 0x400, 0);
+    GfxRect_DrawTextured(arg0, arg1, 8, 9, temp_t7, 0, 0x400, 0x400, 0);
 }
 
 /* Draws a left-aligned unsigned decimal integer with optional minimum digit zero-padding at 6px stride. */
@@ -463,12 +460,12 @@ void BattleUi_LoadHpBarTexture(void) {
 
 /* Draws the colored fill, gray unfilled track (#646464), and 1px right end cap of a 6px-tall HP bar. */
 void BattleUi_DrawHpBarMeter(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
-    func_80044270((s32)arg0, (s32)arg1, (s32)(s16)(arg3 + 1), 6, 0, 0, 0x400, 0x400, 0);
+    GfxRect_DrawTextured(arg0, arg1, (s16)(arg3 + 1), 6, 0, 0, 0x400, 0x400, 0);
     BattleUi_SetPrimColor(sHpBarEmptyTrackRgb[0], sHpBarEmptyTrackRgb[1], sHpBarEmptyTrackRgb[2], 0xFF);
     if (arg2 != arg3) {
-        func_80044270((s32)(s16)(arg0 + arg3 + 1), (s32)arg1, (s32)(s16)(arg2 - arg3), 6, 0x20, 0, 0, 0x400, 0);
+        GfxRect_DrawTextured((s16)(arg0 + arg3 + 1), arg1, (s16)(arg2 - arg3), 6, 0x20, 0, 0, 0x400, 0);
     }
-    func_80044270((s32)(s16)(arg0 + arg2 + 1), (s32)arg1, 1, 6, 0, 0, 0, 0x400, 0);
+    GfxRect_DrawTextured((s16)(arg0 + arg2 + 1), arg1, 1, 6, 0, 0, 0, 0x400, 0);
     BattleUi_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
 }
 
@@ -498,7 +495,7 @@ void BattleUi_LoadHpLabelTexture(void) {
 
 /* Draws the 16x7 HP label sprite at (x, y). */
 void BattleUi_DrawHpLabel(s16 arg0, s16 arg1) {
-    func_80044270(arg0, arg1, 0x10, 7, 0, 0, 0x400, 0x400, 0);
+    GfxRect_DrawTextured(arg0, arg1, 0x10, 7, 0, 0, 0x400, 0x400, 0);
 }
 
 /* Loads the 24x14 hand cursor texture (archive 0x7A, entry 0) into TMEM. */
@@ -509,7 +506,7 @@ void BattleUi_LoadHandCursorTexture(void) {
 
 /* Draws the 24x14 hand cursor sprite at (x, y) for the QUIT? confirmation dialog. */
 void BattleUi_DrawHandCursor(s16 arg0, s16 arg1) {
-    func_80044270(arg0, arg1, 0x18, 0xE, 0, 0, 0x400, 0x400, 0);
+    GfxRect_DrawTextured(arg0, arg1, 0x18, 0xE, 0, 0, 0x400, 0x400, 0);
 }
 
 /* Draws the healthy/active Poke Ball status icon (archive 0x22, entry 0) at (x, y). */

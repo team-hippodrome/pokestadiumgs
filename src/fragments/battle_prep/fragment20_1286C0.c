@@ -45,12 +45,11 @@ void func_826005FC(void) {
 }
 
 extern void func_82602710(s32);
-extern void func_826042A0();
 s32 D_8261533C = 1;
 void func_826007E4(void) {
     BgStage_DrawFrame();
     func_82602710(D_82615330);
-    func_826042A0();
+    TrailEffect_DrawAll();
     if (D_8261533C != 0) {
         func_826005FC();
     }

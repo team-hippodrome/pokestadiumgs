@@ -30,15 +30,14 @@ void ModelPreview_ClearSelection(u8 *arg0) {
     rec->value = 0;
 }
 
-extern s32 func_80064728();
 /* Stores selection `arg2` in record `arg0` and marks it pending (flag 2). With `arg1` set, `arg2` is a Pokemon record: the species comes from
- * func_80064728, flag 1 is set and Model_ComputeNicknameColorVariant writes its nickname hue to `arg4`. Otherwise `arg2` is a species id and `arg4` is 0.
+ * Pokemon_GetDisplaySpecies, flag 1 is set and Model_ComputeNicknameColorVariant writes its nickname hue to `arg4`. Otherwise `arg2` is a species id and `arg4` is 0.
  * The species is written to `arg3`. Called by ModelPreview_SetSelection. */
 void ModelPreview_StoreSelection(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     PreviewSelectionRecord *rec = (PreviewSelectionRecord *)arg0;
 
     if (arg1 != 0) {
-        *arg3 = func_80064728(arg2);
+        *arg3 = Pokemon_GetDisplaySpecies((u8 *)arg2);
         rec->flags |= 1;
         Model_ComputeNicknameColorVariant(arg4, arg2);
     } else {
@@ -103,7 +102,6 @@ s32 ModelPreview_SetClearColor(u8 *arg0, u16 arg1) { s32 result = 0; if (arg0 !=
  * with clearColor. Returns 0 if `arg0` is NULL, otherwise 1. */
 s32 ModelPreview_SetBackgroundCallback(u8 *arg0, s32 arg1) { s32 result = 0; if (arg0 != NULL) { ((ModelPreviewState *)arg0)->callback = (void *)arg1; result = 1; } return result; }
 
-extern s32 func_80064728(u8 *);
 extern f32 SpeciesModel_GetScale(s32);
 extern s32 SpeciesModel_GetPosition(s32, Vec3f *);
 extern void ModelRenderer_ClearDisplayObject(S1_unk_D_86002F58_004_000 *);
@@ -118,7 +116,7 @@ void ModelPreview_RefreshSelection(void *state) {
     u16 variant;
     if (selection->flags & 1) {
         record = (unk_func_80042D94 *)selection->value;
-        species = func_80064728((u8 *)record);
+        species = Pokemon_GetDisplaySpecies((u8 *)record);
         variant = record->unk_16;
     } else {
         species = selection->value;

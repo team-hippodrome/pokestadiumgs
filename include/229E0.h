@@ -1170,7 +1170,7 @@ void Geo_NodeOrtho(void *root) ;
 
 void Geo_NodePerspective(void *root) ;
 
-extern void GfxImage_FillRectangle(Gfx **, s16, s16, s16, s16, s32);
+extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
 void Geo_NodeBackground(S1_unk_D_86002F34_alt16 *arg0) ;
 
 extern void GfxImage_ClearDepthRectangle(void *, s32, s32, s32, s32);

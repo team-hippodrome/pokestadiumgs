@@ -127,9 +127,8 @@ void AudioHeap_ReleaseNotesForFont(s32 font_id) {
     }
 }
 
-extern void func_8001CA3C(s32);
 // Same code as Majora's Mask AudioHeap_DiscardSequence.
-/* Disables every active sequence player currently playing seq_id via func_8001CA3C.
+/* Disables every active sequence player currently playing seq_id via AudioScript_SequencePlayerDisable.
  * Matches Majora's Mask AudioHeap_DiscardSequence. */
 void AudioHeap_DiscardSequence(s32 seq_id) {
     s32 index;
@@ -138,7 +137,7 @@ void AudioHeap_DiscardSequence(s32 seq_id) {
         do {
             if ((((AudioEnabledBit*)&gAudioContext.seqPlayerRecords[index])->enabled) &&
                 (seq_id == gAudioContext.seqPlayerRecords[index].unk_04)) {
-                func_8001CA3C((s32)gAudioContext.seqPlayers[index]);
+                AudioScript_SequencePlayerDisable((u8 *)gAudioContext.seqPlayers[index]);
             }
             index++;
         } while (index < gAudioContext.numSequencePlayers);

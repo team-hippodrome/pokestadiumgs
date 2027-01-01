@@ -100,7 +100,6 @@ extern void *func_8AC06D8C(s32, s32);
 extern void func_8AC06E98(s32);
 extern s32 func_8AF003A8(s32);
 extern void func_8AF00504(s32);
-extern void func_8AF02C28(u8 *, s32 *, s32 *, s32);
 extern void func_8AF1E32C(s16 *, u8);
 
 
@@ -146,7 +145,7 @@ void func_8AF20B7C(void) {
         break;
     }
     func_8004C54C(25, Species_GetName(D_8AF37798));
-    func_8AF02C28(D_8AF279A0, &D_8AF39640, &D_8AF2BE28, 0x494C5331);
+    Fragment44_InitializeScrollList((s32)D_8AF279A0, (s32)&D_8AF39640, &D_8AF2BE28, 0x494C5331);
     state = (u8 *)D_8AF279A0 + 40;
     *(s16 *)(state + 24) = 1;
     func_8AC0651C(&D_8AF39930, (*(s32 *)(state + 32) - 1) / 6, 60, 3, 10);

@@ -1692,7 +1692,6 @@ void func_8AF06EA4(void *volatile arg0) {
     D_8AF2C2F0 = 1;
 }
 
-extern void func_80025F84(s32);
 extern void func_8AC00FFC(s32);
 
 void func_8AF070B4(void) {
@@ -1701,7 +1700,7 @@ void func_8AF070B4(void) {
         D_8AF2646C = 1;
         D_8AF2C020 = main_pool_alloc(0x8400, 0);
     }
-    func_80025F84(D_8AF2C020);
+    Audio_InitializeBufferMemory((void *)D_8AF2C020);
 }
 
 extern void func_8002602C();

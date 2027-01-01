@@ -461,7 +461,7 @@ void func_81306780(u8 *arg0) {
     u16 flags = ctl->buttonsRepeat;
 
     if (ctl->buttonsRepeat & 0x8000) {
-        func_81306178();
+        Fragment14_ConfirmGridSelection(arg0);
     } else if (ctl->buttonsRepeat & 0x4000) {
         func_813061E8(arg0);
     } else if (flags & 0x200) {
@@ -475,7 +475,7 @@ void func_81306780(u8 *arg0) {
     } else if (flags & 8) {
         func_813062C0(arg0);
     } else if (flags & 4) {
-        func_813063CC(arg0);
+        Fragment14_ScrollGridForward(arg0);
     }
 }
 

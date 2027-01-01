@@ -680,7 +680,6 @@ extern void func_81300BE8(void *, void *, s32);
 extern void func_8130F2C4(void *, s32);
 extern s32 func_81304AD0(void *);
 extern void func_81306F74(void *, void *);
-extern void func_813069BC(void *, s32);
 extern void func_81303EF4(void *, s32);
 extern void func_8130A044(void *, s32);
 extern void func_81311AAC(void *, s32);
@@ -691,7 +690,7 @@ void func_81301648(Fragment14SetupState *arg0, s32 arg1) {
     func_81303EF4((u8 *)arg0 + US_JP(0x15370, 0x152B0), arg1);
     func_813000DC((u8 *)arg0 + US_JP(0x15370, 0x152B0));
     func_8130F2C4(arg0, arg1);
-    func_813069BC((u8 *)arg0 + 0xD18, arg1);
+    Fragment14_UpdateGridState((u8 *)arg0 + 0xD18, (void *)arg1);
     func_81311AAC((u8 *)arg0 + 0x74, arg1);
     func_81306F74((u8 *)arg0 + 0xDA8, (u8 *)arg0 + US_JP(0x1A154, 0x1A064));
     result = func_81304AD0((u8 *)arg0 + US_JP(0x15370, 0x152B0));

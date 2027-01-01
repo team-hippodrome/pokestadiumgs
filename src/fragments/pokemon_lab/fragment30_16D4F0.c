@@ -491,7 +491,6 @@ extern s16 D_88104DC0[], D_88104DD0[], D_88104DE0[];
 
 extern void BgStage_DrawFrame(void), BgStage_AdvanceFrame(void), func_88004180(void);
 
-extern void func_80006F70(Gfx **, s16,s16,s16,s32);
 
 
 extern s16 Envelope_Advance(void *);
@@ -530,7 +529,7 @@ void func_8810179C(s32 arg0) {
     }
     else if (*(s32 *)(D_88104E80+24)==0) { x=43; y=25; width=553; height=422; }
     else { x=0; y=0; width=640; height=480; }
-    func_80006F70(&D_800D0510,(s16)x,(s16)y,(s16)width,height);
+    Gfx_SetScissorRect(&D_800D0510,(s16)x,(s16)y,(s16)width,height);
     func_881015A8(D_880068AC,x,y,width,height);
     if (arg0 && D_880068B8) {
         func_88100C80(*(s16 *)(D_88104E80+40)+9,*(s16 *)(D_88104E80+42)+9,*(u16 *)(D_88104E80+44)-18,*(u16 *)(D_88104E80+46)-18,D_88104DB8,D_88104DBC);
@@ -612,7 +611,7 @@ void func_8810179C(s32 arg0) {
             func_880009A8(active,D_88104DC0[selection],D_88104DD0[selection],D_88104DE0[selection],D_88104DF0[selection],0,0);
         }
     }
-    func_80006F70(&D_800D0510,0,0,640,480);
+    Gfx_SetScissorRect(&D_800D0510,0,0,640,480);
     if (D_88104E80[7]==0) {
         gSPDisplayList(D_800D0510++,D_80094E00);
         Texture_Draw(483,350,ResourceManager_GetTexture(245,D_88104E80[20]+1),0,0x200000);

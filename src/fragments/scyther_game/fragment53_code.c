@@ -1077,10 +1077,10 @@ extern f32 D_86511690;
 extern u8 D_865105B0[];
 extern S1_unk_D_86002F58_004_000 D_86510010[];
 extern u32 Math_NextLcg(void);
-extern void func_8003F3BC(void *, s32);
 extern void func_86503178(s32);
 extern void Fragment53_ApplyPendingPrimaryAnimation(s32);
 extern void Fragment53_UpdatePrimaryAnimationState(s32);
+extern s32 ModelAnim_SetEventTrack(S1_unk_D_86002F58_004_000 *, s32);
 
 
 // Per-frame animation/controller update for actor slot arg1 (index read from arg1 + 0x14),
@@ -1104,7 +1104,7 @@ void func_86503B98(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
         *(s32 *)((u8 *)state + 0x28) += 1;
         if ((*(s32 *)((u8 *)state + 0x24) < *(s32 *)((u8 *)state + 0x28)) && (*(s32 *)((u8 *)state + 0x28) >= 0x15)) {
             ModelAnim_SetEventFrame(arg1, 0);
-            func_8003F3BC(&D_8650E120[index], 0);
+            ModelAnim_SetEventTrack(&D_8650E120[index], 0);
             *(s32 *)((u8 *)state + 0x28) = 0;
             *(s32 *)((u8 *)state + 0x24) = Math_NextLcg() % 301;
         }

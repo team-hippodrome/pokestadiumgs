@@ -379,11 +379,10 @@ extern void ModelRenderer_AttachDisplayObjectTo(void *, void *);
 extern void func_87F06430(void *, s32);
 extern void Model_InitDisplayObject(void *, s32, s32, s32);
 extern void ModelAnim_SetAnimation(void *, s32);
-extern void ModelAnim_SetEventTrack(void *, s32);
+extern s32 ModelAnim_SetEventTrack(S1_unk_D_86002F58_004_000 *, s32);
 extern void GeoNode_SetCallback(void *, void *, s32);
 extern void Fragment53_InitActorStateAndOrder(void);
 extern void func_86503B98(s32, S1_unk_D_86002F58_004_000 *);
-extern void func_8650455C(s32, void *);
 #ifndef VERSION_JP
 extern void func_86504740(s32, void *);
 #endif
@@ -476,7 +475,7 @@ void func_86505EA8(void) {
         OBJ(D_865110F0)[i].y = 0.0f;
         OBJ(D_865110F0)[i].z = 100.0f;
         GeoNode_SetCallback(&OBJ(D_8650E120)[i], func_86503B98, i);
-        GeoNode_SetCallback(&OBJ(D_8650DB80)[i], func_8650455C, i);
+        GeoNode_SetCallback(&OBJ(D_8650DB80)[i], Fragment53_UpdateActorModelHeights, i);
         GeoNode_SetCallback(&OBJ(D_8650F200)[i], func_86504740, i);
         GeoNode_SetCallback(OBJ2(D_865105B0)[i], func_86504EB0, i);
         Model_InitDisplayObject(&OBJ(D_8650DB80)[i], 0, -1, D_8650DB40[i]);
@@ -1920,7 +1919,6 @@ extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
 extern void Audio_HandleEngineCommand(s32);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 #ifndef VERSION_JP
 extern void ResourceManager_Init(s32);
 #endif
@@ -1950,7 +1948,7 @@ s32 Fragment53_RunScene(s32 arg0, void *context) {
     }
     main_pool_push_state(0x4D523031);
     Gfx_InitDisplayListBuffers(0x20000, 0);
-    handle = func_800082E0(0, 1, 3, 1, 2, 1);
+    handle = (s32)StageContext_Allocate(0, 1, 3, 1, 2, 1);
     ResourceManager_Init(0x127);
     func_87F06EAC(0x6B, &D_8650DAD8, D_8650DB10);
     ModelLibrary_Load(0x51);

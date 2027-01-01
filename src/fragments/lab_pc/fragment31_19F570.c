@@ -122,9 +122,8 @@ void func_8822C5EC(void) {
     }
 }
 
-extern void func_889033FC(void *, void *);
 void func_8822C6AC(void) {
-    func_889033FC(*D_88234920, (u8 *)D_88234920 + 0x18);
+    LabPC_DrawSelectableTextList(*D_88234920, (u8 *)D_88234920 + 0x18);
 }
 
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);

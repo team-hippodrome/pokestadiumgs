@@ -132,7 +132,7 @@ void func_829086F0(void) {
 }
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s16);
 void func_829086F8(void) {
     s32 *slot;
 
@@ -142,7 +142,7 @@ void func_829086F8(void) {
     D_8291B85C = 0;
     D_8291B85E = 0;
     D_8291B860 = 0x96;
-    Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
+    Camera_ComputeEyeFromAngles((void *)(D_8291A380 + 0xB4), (void *)(D_8291A380 + 0xA8), (f32)D_8291B860, D_8291B85C, D_8291B85E);
     *(f32 *)(D_8291A380 + 0x34) = 10.0f;
     *(f32 *)(D_8291A380 + 0x38) = 6400.0f;
 }
@@ -653,11 +653,12 @@ void func_8290A358(s32 arg0, u16 arg1) {
 }
 
 extern unk_D_829139C0 D_829139C0[];
+extern s32 ModelAnim_SetResourceAnimation(void *, void *, s32);
 void func_8290A3C4(s32 arg0, s32 arg1) {
     f32 scale;
 
     Model_InitDisplayObject(&D_8291A7C0.records[arg0].model, 0, ((u16 (*)[17])D_82913210)[D_8291A7C0.unk_1068][arg1], **(s32 **)(*(u8 **)(D_8291A7C0.records[arg0].loadContext + 0x38) + 8));
-    ModelAnim_SetResourceAnimation(D_8291A7C0.records[arg0].loadContext, &D_8291A7C0.records[arg0].model, 0);
+    ModelAnim_SetResourceAnimation((void *)D_8291A7C0.records[arg0].loadContext, &D_8291A7C0.records[arg0].model, 0);
     D_8291A7C0.records[arg0].model.unk_002 &= ~0x40;
     Vec3f_SetComponentsDuplicate(D_8291A7C0.records[arg0].position, D_829139C0[D_8291A7C0.unk_1068].position[arg1][0], D_829139C0[D_8291A7C0.unk_1068].position[arg1][1], D_829139C0[D_8291A7C0.unk_1068].position[arg1][2]);
     Vec3s_SetComponents(D_8291A7C0.records[arg0].rotation, D_829139C0[D_8291A7C0.unk_1068].rotation[arg1][0], D_829139C0[D_8291A7C0.unk_1068].rotation[arg1][1], D_829139C0[D_8291A7C0.unk_1068].rotation[arg1][2]);
@@ -700,7 +701,7 @@ void func_8290A6F4(s32 arg0, s32 arg1) {
     f32 scale;
 
     Model_InitDisplayObject(&D_8291A7C0.records[arg0].model, 0, D_829137A8[arg1], **(s32 **)(*(u8 **)(D_8291A7C0.records[arg0].loadContext + 0x38) + 8));
-    ModelAnim_SetResourceAnimation(D_8291A7C0.records[arg0].loadContext, &D_8291A7C0.records[arg0].model, 0);
+    ModelAnim_SetResourceAnimation((void *)D_8291A7C0.records[arg0].loadContext, &D_8291A7C0.records[arg0].model, 0);
     D_8291A7C0.records[arg0].model.unk_002 &= ~0x40;
     Vec3s_SetComponents(D_8291A7C0.records[arg0].rotation, 0, 0, 0);
     Vec3f_SetComponentsDuplicate(D_8291A7C0.records[arg0].position, D_82913820[arg1].position[0], D_82913820[arg1].position[1], D_82913820[arg1].position[2]);
@@ -741,7 +742,7 @@ void func_8290A920(s32 arg0, s32 arg1) {
 
     ModelRenderer_ClearDisplayObject(&D_8291A7C0.records[arg0].model);
     Model_InitDisplayObject(&D_8291A7C0.records[arg0].model, 0, ((u16 (*)[17])D_82913210)[D_8291A7C0.unk_1068][arg1], **(s32 **)(*(u8 **)(D_8291A7C0.records[0].loadContext + 0x38) + 8));
-    ModelAnim_SetResourceAnimation(D_8291A7C0.records[0].loadContext, &D_8291A7C0.records[arg0].model, D_8291A7C0.records[0].model.animation);
+    ModelAnim_SetResourceAnimation((void *)D_8291A7C0.records[0].loadContext, &D_8291A7C0.records[arg0].model, D_8291A7C0.records[0].model.animation);
     D_8291A7C0.records[arg0].model.unk_002 &= ~0x40;
     Vec3f_SetComponentsDuplicate(D_8291A7C0.records[arg0].position, D_829139C0[D_8291A7C0.unk_1068].position[arg1][0], D_829139C0[D_8291A7C0.unk_1068].position[arg1][1], D_829139C0[D_8291A7C0.unk_1068].position[arg1][2]);
     Vec3s_SetComponents(D_8291A7C0.records[arg0].rotation, D_829139C0[D_8291A7C0.unk_1068].rotation[arg1][0], D_829139C0[D_8291A7C0.unk_1068].rotation[arg1][1], D_829139C0[D_8291A7C0.unk_1068].rotation[arg1][2]);
@@ -918,7 +919,7 @@ void func_8290B098(void) {
     }
     StageFade_StartFromOpaque(8);
     func_8290A5B0(1);
-    ModelAnim_SetResourceAnimation(D_8291A7C0.records[0].loadContext, &D_8291A7C0.records[0].model, config[0]);
+    ModelAnim_SetResourceAnimation((void *)D_8291A7C0.records[0].loadContext, &D_8291A7C0.records[0].model, config[0]);
     ModelAnim_SetFrame((u8 *)&D_8291A7C0.records[0].model, config[1]);
     D_8291A7C0.records[0].unk_1A0 = 0;
     func_8290AB10(6);
@@ -1169,8 +1170,6 @@ void func_8290BC84(u8 *arg0, s32 arg1) {
     ModelAnim_SetFrame(arg0, (s16)((((arg1 / temp_v0) + 1) * temp_v0) - arg1));
 }
 
-extern s32 func_8003F2C4(s32, u8 *, s32);
-extern void func_800371B4(f32 *, f32 *, f32, s16, s16);
 void func_8290BCF0(void) {
     f32 step;
     s32 i;
@@ -1204,13 +1203,13 @@ void func_8290BCF0(void) {
             }
             if (D_8291B862 == 0x29) {
                 if (*(s16 *)((u8 *)&D_8291A7C0 + i * 0x1A4 + 0x1E) == 3) {
-                    func_8003F2C4(*(s32 *)((u8 *)&D_8291A7C0 + i * 0x1A4), p + i * 0x1A4 + 4, 5);
+                    ModelAnim_SetResourceAnimation(*(void **)((u8 *)&D_8291A7C0 + i * 0x1A4), p + i * 0x1A4 + 4, 5);
                 } else if (*(s16 *)((u8 *)&D_8291A7C0 + i * 0x1A4 + 0x1E) == 6) {
-                    func_8003F2C4(*(s32 *)((u8 *)&D_8291A7C0 + i * 0x1A4), p + i * 0x1A4 + 4, 4);
+                    ModelAnim_SetResourceAnimation(*(void **)((u8 *)&D_8291A7C0 + i * 0x1A4), p + i * 0x1A4 + 4, 4);
                 } else if (*(s16 *)((u8 *)&D_8291A7C0 + i * 0x1A4 + 0x1E) == 9) {
-                    func_8003F2C4(*(s32 *)((u8 *)&D_8291A7C0 + i * 0x1A4), p + i * 0x1A4 + 4, 6);
+                    ModelAnim_SetResourceAnimation(*(void **)((u8 *)&D_8291A7C0 + i * 0x1A4), p + i * 0x1A4 + 4, 6);
                 } else {
-                    func_8003F2C4(*(s32 *)((u8 *)&D_8291A7C0 + i * 0x1A4), p + i * 0x1A4 + 4, 2);
+                    ModelAnim_SetResourceAnimation(*(void **)((u8 *)&D_8291A7C0 + i * 0x1A4), p + i * 0x1A4 + 4, 2);
                 }
             }
             if (ModelAnim_IsFinished(p + i * 0x1A4 + 4) != 0) {
@@ -1243,12 +1242,12 @@ void Scene67_UpdateAlternatingAnimationMotion(void) {
                 else D_8291A7C0.records[i].position[0] -= 3.0f;
             }
             if (D_8291B862 == 41) {
-                if (D_8291A7C0.records[i].model.modelId == 154) func_8003F2C4(D_8291A7C0.records[i].loadContext, model, 2);
-                if (D_8291A7C0.records[i].model.modelId == 157) func_8003F2C4(D_8291A7C0.records[i].loadContext, model, 2);
-                if (D_8291A7C0.records[i].model.modelId == 160) func_8003F2C4(D_8291A7C0.records[i].loadContext, model, 2);
-                if (D_8291A7C0.records[i].model.modelId == 243) func_8003F2C4(D_8291A7C0.records[i].loadContext, model, 2);
-                if (D_8291A7C0.records[i].model.modelId == 244) func_8003F2C4(D_8291A7C0.records[i].loadContext, model, 2);
-                if (D_8291A7C0.records[i].model.modelId == 245) func_8003F2C4(D_8291A7C0.records[i].loadContext, model, 2);
+                if (D_8291A7C0.records[i].model.modelId == 154) ModelAnim_SetResourceAnimation((void *)D_8291A7C0.records[i].loadContext, model, 2);
+                if (D_8291A7C0.records[i].model.modelId == 157) ModelAnim_SetResourceAnimation((void *)D_8291A7C0.records[i].loadContext, model, 2);
+                if (D_8291A7C0.records[i].model.modelId == 160) ModelAnim_SetResourceAnimation((void *)D_8291A7C0.records[i].loadContext, model, 2);
+                if (D_8291A7C0.records[i].model.modelId == 243) ModelAnim_SetResourceAnimation((void *)D_8291A7C0.records[i].loadContext, model, 2);
+                if (D_8291A7C0.records[i].model.modelId == 244) ModelAnim_SetResourceAnimation((void *)D_8291A7C0.records[i].loadContext, model, 2);
+                if (D_8291A7C0.records[i].model.modelId == 245) ModelAnim_SetResourceAnimation((void *)D_8291A7C0.records[i].loadContext, model, 2);
             }
             if (ModelAnim_IsFinished(model)) ModelAnim_SetFrame(model, 0);
             Scene67_UpdateRecordTransform(i);
@@ -1334,7 +1333,7 @@ void Scene67_UpdateDepthMotion(void) {
                 record->model.unk_002 &= 0xFFDF;
             }
             Scene67_UpdateRecordTransform(i);
-            if (record->model.modelId == 0xE3) func_8003F2C4(record->loadContext, (u8 *)&record->model, 8);
+            if (record->model.modelId == 0xE3) ModelAnim_SetResourceAnimation((void *)record->loadContext, (u8 *)&record->model, 8);
             if (record->model.modelId == 0xE3 && ModelAnim_IsFinished((u8 *)&record->model)) ModelAnim_SetFrame((u8 *)&record->model, 0);
             if (record->position[2] <= -210.0f) record->model.unk_001 &= ~1;
             else record->model.unk_001 |= 1;
@@ -1358,14 +1357,14 @@ void Scene67_UpdateHeadingMotion(void) {
     for (i = 0; i < 2; i++) {
         if (D_8291A7C0.records[i].active == 1) {
 #ifdef VERSION_JP
-            func_800371B4(D_8291A7C0.records[i].position, position, 3.0f, 0, D_8291A7C0.records[i].rotation[1]);
+            Camera_ComputeEyeFromAngles(D_8291A7C0.records[i].position, position, 3.0f, 0, D_8291A7C0.records[i].rotation[1]);
 #else
-            if (Display_GetRefreshRate() == 50) func_800371B4(D_8291A7C0.records[i].position, position, 3.6000001f, 0, D_8291A7C0.records[i].rotation[1]);
-            else func_800371B4(D_8291A7C0.records[i].position, position, 3.0f, 0, D_8291A7C0.records[i].rotation[1]);
+            if (Display_GetRefreshRate() == 50) Camera_ComputeEyeFromAngles(D_8291A7C0.records[i].position, position, 3.6000001f, 0, D_8291A7C0.records[i].rotation[1]);
+            else Camera_ComputeEyeFromAngles(D_8291A7C0.records[i].position, position, 3.0f, 0, D_8291A7C0.records[i].rotation[1]);
 #endif
             Vec3f_SetComponentsDuplicate(D_8291A7C0.records[i].position, position[0], position[1], position[2]);
             Scene67_UpdateRecordTransform(i);
-            if (D_8291A7C0.records[i].model.modelId == 0x92 || D_8291A7C0.records[i].model.modelId == 0x90 || D_8291A7C0.records[i].model.modelId == 0xA4) func_8003F2C4(D_8291A7C0.records[i].loadContext, (u8 *)&D_8291A7C0.records[i].model, 9);
+            if (D_8291A7C0.records[i].model.modelId == 0x92 || D_8291A7C0.records[i].model.modelId == 0x90 || D_8291A7C0.records[i].model.modelId == 0xA4) ModelAnim_SetResourceAnimation((void *)D_8291A7C0.records[i].loadContext, (u8 *)&D_8291A7C0.records[i].model, 9);
             if ((D_8291A7C0.records[i].model.modelId == 0x92 || D_8291A7C0.records[i].model.modelId == 0x90 || D_8291A7C0.records[i].model.modelId == 0xA4) && ModelAnim_IsFinished((u8 *)&D_8291A7C0.records[i].model)) ModelAnim_SetFrame((u8 *)&D_8291A7C0.records[i].model, 0);
             if (D_8291A7C0.records[i].position[2] >= 100.0f) {
                 D_8291A7C0.records[i].active = 0;
@@ -1388,10 +1387,10 @@ void Scene67_UpdateSpinningHeadingMotion(void) {
             D_8291A7C0.records[i].model.unk_002 &= ~0x20;
             D_8291A7C0.records[i].model.alpha = Math_StepToS32(D_8291A7C0.records[i].model.alpha, 255, 40, 40);
 #ifdef VERSION_JP
-            func_800371B4(D_8291A7C0.records[i].position, position, 9.0f, D_8291A7C0.records[i].rotation[0], D_8291A7C0.records[i].rotation[1]);
+            Camera_ComputeEyeFromAngles(D_8291A7C0.records[i].position, position, 9.0f, D_8291A7C0.records[i].rotation[0], D_8291A7C0.records[i].rotation[1]);
 #else
-            if (Display_GetRefreshRate() == 50) func_800371B4(D_8291A7C0.records[i].position, position, 10.8f, D_8291A7C0.records[i].rotation[0], D_8291A7C0.records[i].rotation[1]);
-            else func_800371B4(D_8291A7C0.records[i].position, position, 9.0f, D_8291A7C0.records[i].rotation[0], D_8291A7C0.records[i].rotation[1]);
+            if (Display_GetRefreshRate() == 50) Camera_ComputeEyeFromAngles(D_8291A7C0.records[i].position, position, 10.8f, D_8291A7C0.records[i].rotation[0], D_8291A7C0.records[i].rotation[1]);
+            else Camera_ComputeEyeFromAngles(D_8291A7C0.records[i].position, position, 9.0f, D_8291A7C0.records[i].rotation[0], D_8291A7C0.records[i].rotation[1]);
 #endif
             Vec3f_SetComponentsDuplicate(D_8291A7C0.records[i].position, position[0], position[1], position[2]);
             D_8291A7C0.records[i].rotation[2] -= DEG_TO_BINANG(10);
@@ -1468,10 +1467,10 @@ void Scene67_UpdateStaggeredAnimations(void) {
         record = &D_8291A7C0.records[i];
         if (record->active == 1) {
             model = (u8 *)&record->model;
-            if (record->unk_1A0 == 0) func_8003F2C4(record->loadContext, model, config[i]);
+            if (record->unk_1A0 == 0) ModelAnim_SetResourceAnimation((void *)record->loadContext, model, config[i]);
             record->unk_1A0++;
             record->model.alpha = Math_StepToS32(record->model.alpha, 255, 40, 40);
-            if (ModelAnim_IsFinished(model)) func_8003F2C4(record->loadContext, model, 0);
+            if (ModelAnim_IsFinished(model)) ModelAnim_SetResourceAnimation((void *)record->loadContext, model, 0);
             Scene67_UpdateRecordTransform(i);
         }
     }
@@ -1536,11 +1535,11 @@ void func_8290CFD8(void) {
                 Scene67_UpdateRecordTransform(i);
             }
             if (D_8291A7C0.records[i].unk_1A0 == 0) {
-                ModelAnim_SetResourceAnimation(D_8291A7C0.records[i].loadContext, &D_8291A7C0.records[i].model, 2);
+                ModelAnim_SetResourceAnimation((void *)D_8291A7C0.records[i].loadContext, &D_8291A7C0.records[i].model, 2);
             }
             D_8291A7C0.records[i].unk_1A0++;
             if (ModelAnim_IsFinished(&D_8291A7C0.records[i].model)) {
-                ModelAnim_SetResourceAnimation(D_8291A7C0.records[i].loadContext, &D_8291A7C0.records[i].model, 0);
+                ModelAnim_SetResourceAnimation((void *)D_8291A7C0.records[i].loadContext, &D_8291A7C0.records[i].model, 0);
             }
         }
     }
@@ -1654,116 +1653,116 @@ void func_8290D72C(void) {
 }
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s16);
 void BattleAnim_Fragment67Dispatch_045(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 30.0f, 0.0f);
     D_8291B85C = 0;
     D_8291B85E = 0;
     D_8291B860 = 0xBE;
-    Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
+    Camera_ComputeEyeFromAngles((void *)(D_8291A380 + 0xB4), (void *)(D_8291A380 + 0xA8), (f32)D_8291B860, D_8291B85C, D_8291B85E);
 }
 
-extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s16);
 void BattleAnim_Fragment67Dispatch_001(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
     D_8291B85C = 0;
     D_8291B85E = 0;
     D_8291B860 = 0x96;
-    Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
+    Camera_ComputeEyeFromAngles((void *)(D_8291A380 + 0xB4), (void *)(D_8291A380 + 0xA8), (f32)D_8291B860, D_8291B85C, D_8291B85E);
 }
 
-extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s16);
 void BattleAnim_Fragment67Dispatch_005(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
     D_8291B85C = 0;
     D_8291B85E = 0x1A00;
     D_8291B860 = 0x5A;
-    Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
+    Camera_ComputeEyeFromAngles((void *)(D_8291A380 + 0xB4), (void *)(D_8291A380 + 0xA8), (f32)D_8291B860, D_8291B85C, D_8291B85E);
 }
 
-extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s16);
 void BattleAnim_Fragment67Dispatch_009(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
     D_8291B85C = 0;
     D_8291B85E = -0x1A00;
     D_8291B860 = 0x5A;
-    Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
+    Camera_ComputeEyeFromAngles((void *)(D_8291A380 + 0xB4), (void *)(D_8291A380 + 0xA8), (f32)D_8291B860, D_8291B85C, D_8291B85E);
 }
 
-extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s16);
 void BattleAnim_Fragment67Dispatch_013(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
     D_8291B85C = 0;
     D_8291B85E = 0;
     D_8291B860 = 0x8C;
-    Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
+    Camera_ComputeEyeFromAngles((void *)(D_8291A380 + 0xB4), (void *)(D_8291A380 + 0xA8), (f32)D_8291B860, D_8291B85C, D_8291B85E);
 }
 
-extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s16);
 void BattleAnim_Fragment67Dispatch_017(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
     D_8291B85C = 0x1900;
     D_8291B85E = 0x1900;
     D_8291B860 = 0x82;
-    Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
+    Camera_ComputeEyeFromAngles((void *)(D_8291A380 + 0xB4), (void *)(D_8291A380 + 0xA8), (f32)D_8291B860, D_8291B85C, D_8291B85E);
 }
 
-extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s16);
 void BattleAnim_Fragment67Dispatch_021(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
     D_8291B85C = -0x1700;
     D_8291B85E = -0x1400;
     D_8291B860 = 0x96;
-    Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
+    Camera_ComputeEyeFromAngles((void *)(D_8291A380 + 0xB4), (void *)(D_8291A380 + 0xA8), (f32)D_8291B860, D_8291B85C, D_8291B85E);
 }
 
-extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s16);
 void BattleAnim_Fragment67Dispatch_025(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
     D_8291B85C = 0x1900;
     D_8291B85E = 0;
     D_8291B860 = 0x8C;
-    Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
+    Camera_ComputeEyeFromAngles((void *)(D_8291A380 + 0xB4), (void *)(D_8291A380 + 0xA8), (f32)D_8291B860, D_8291B85C, D_8291B85E);
 }
 
-extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s16);
 void BattleAnim_Fragment67Dispatch_029(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
     D_8291B85C = 0;
     D_8291B85E = 0;
     D_8291B860 = 0x96;
-    Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
+    Camera_ComputeEyeFromAngles((void *)(D_8291A380 + 0xB4), (void *)(D_8291A380 + 0xA8), (f32)D_8291B860, D_8291B85C, D_8291B85E);
 }
 
-extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s16);
 void BattleAnim_Fragment67Dispatch_033(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
     D_8291B85C = 0;
     D_8291B85E = 0;
     D_8291B860 = 0xB4;
-    Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
+    Camera_ComputeEyeFromAngles((void *)(D_8291A380 + 0xB4), (void *)(D_8291A380 + 0xA8), (f32)D_8291B860, D_8291B85C, D_8291B85E);
 }
 
-extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s16);
 void BattleAnim_Fragment67Dispatch_037(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
     D_8291B85C = 0;
     D_8291B85E = 0;
     D_8291B860 = 0x78;
-    Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
+    Camera_ComputeEyeFromAngles((void *)(D_8291A380 + 0xB4), (void *)(D_8291A380 + 0xA8), (f32)D_8291B860, D_8291B85C, D_8291B85E);
 }
 
-extern s32 D_8291A380; extern s16 D_8291B85C; extern s16 D_8291B85E; extern s16 D_8291B860; extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32); extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
-void BattleAnim_Fragment67Dispatch_041(void) { s16 mode; mode = D_8291A7C0.unk_1068; switch (mode) { case 0x24: Vec3f_SetComponentsDuplicate(D_8291A380 + 0xB4, 0.0f, 30.0f, 0.0f); D_8291B85C = -0x400; D_8291B85E = 0x3A00; D_8291B860 = 0x78; break; case 0x25: Vec3f_SetComponentsDuplicate(D_8291A380 + 0xB4, 0.0f, 30.0f, 0.0f); D_8291B85C = -0x800; D_8291B85E = 0x4500; D_8291B860 = 0x96; break; case 0x26: Vec3f_SetComponentsDuplicate(D_8291A380 + 0xB4, 0.0f, 30.0f, 0.0f); D_8291B85C = -0x400; D_8291B85E = 0x3700; D_8291B860 = 0x96; break; } Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E); }
+extern s32 D_8291A380; extern s16 D_8291B85C; extern s16 D_8291B85E; extern s16 D_8291B860; extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32); extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s16);
+void BattleAnim_Fragment67Dispatch_041(void) { s16 mode; mode = D_8291A7C0.unk_1068; switch (mode) { case 0x24: Vec3f_SetComponentsDuplicate(D_8291A380 + 0xB4, 0.0f, 30.0f, 0.0f); D_8291B85C = -0x400; D_8291B85E = 0x3A00; D_8291B860 = 0x78; break; case 0x25: Vec3f_SetComponentsDuplicate(D_8291A380 + 0xB4, 0.0f, 30.0f, 0.0f); D_8291B85C = -0x800; D_8291B85E = 0x4500; D_8291B860 = 0x96; break; case 0x26: Vec3f_SetComponentsDuplicate(D_8291A380 + 0xB4, 0.0f, 30.0f, 0.0f); D_8291B85C = -0x400; D_8291B85E = 0x3700; D_8291B860 = 0x96; break; } Camera_ComputeEyeFromAngles((void *)(D_8291A380 + 0xB4), (void *)(D_8291A380 + 0xA8), (f32)D_8291B860, D_8291B85C, D_8291B85E); }
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s16);
 void func_8290DED4(void) {
     Vec3f_SetComponentsDuplicate(D_8291A380 + 0xB4, 0.0f, 0.0f, 0.0f);
     D_8291B85C = 0;
     D_8291B85E = 0;
     D_8291B860 = 0x10E;
-    Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
+    Camera_ComputeEyeFromAngles((void *)(D_8291A380 + 0xB4), (void *)(D_8291A380 + 0xA8), (f32)D_8291B860, D_8291B85C, D_8291B85E);
 }
 void func_8290DED4_padding(void) {}
 

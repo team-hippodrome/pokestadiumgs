@@ -217,7 +217,6 @@ s32 AreaSelect_GetExitCode(void) {
 }
 /* mkdraft:AreaSelect_GetExitCode end */
 
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern void Save_EnsureBankLoaded(s32);
 extern void Save_FlushBank(s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
@@ -272,7 +271,7 @@ void AreaSelect_Main(u32 arg0, s32 arg1) {
     }
     main_pool_push_state(0x47424348); // "GBCH"
     Gfx_InitDisplayListBuffers(0x20000, 0);
-    configuration = func_800082E0(1, 0, 2, 0, 2, 1);
+    configuration = (s32)StageContext_Allocate(1, 0, 2, 0, 2, 1);
     ResourceManager_Init(263);
     Save_EnsureBankLoaded(3);
     AreaSelect_InitContext(&sAreaSelectContext, arg1);

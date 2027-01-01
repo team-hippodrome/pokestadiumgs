@@ -58,7 +58,7 @@ s32 func_87F0E6B8(u8 *arg0, s8 arg1, u8 *arg2, s32 arg3, u8 arg4) {
 
 extern s32 GbSave_GetRecordCapacity(s32);
 extern u8 *Deck_Open(s32, s32, s32, s32);
-extern s8 func_80062390(void *, s32, u8 *);
+extern s32 Deck_ReadEntries(u8 *, s32, void *);
 extern s32 Deck_Close(u8 *);
 extern s32 func_87F0E6B8(u8 *, s8, u8 *, s32, u8);
 s32 func_87F0E790(void *arg0, void *arg1, u8 arg2) {
@@ -73,7 +73,7 @@ s32 func_87F0E790(void *arg0, void *arg1, u8 arg2) {
     handle = Deck_Open(0x20, (s32)arg0, 0, 0);
     if (handle != NULL) {
         if (func_87F0E6B8(arg1, -1, block,
-                          func_80062390(block, count, handle), arg2) != 0) {
+                          Deck_ReadEntries(block, count, handle), arg2) != 0) {
             result = 1;
         }
         Deck_Close(handle);
@@ -83,7 +83,6 @@ s32 func_87F0E790(void *arg0, void *arg1, u8 arg2) {
 }
 
 /* mkdraft:func_87F0E84C begin */
-extern s32 Deck_ReadEntries(u8 *buffer, s32 remaining, u8 *handle);
 extern s32 GbSave_GetRecordCapacity(s32 selector);
 extern s32 GbSave_GetRecordListCount(s32 arg0, s32 arg1);
 

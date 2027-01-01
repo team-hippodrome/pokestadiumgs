@@ -1508,7 +1508,7 @@ void Stage55_UpdateModelFade(s32 arg0) {
 extern State86703DF4 D_86728408x[];
 
 extern s32 ModelAnim_SetAnimation(void *, s32);
-extern void func_800279C4(u16);
+extern void Audio_PlayDefaultSound(u16);
 extern f32 D_8670BE70;
 extern s32 D_8670BE78;
 extern f32 D_8670B350;
@@ -1603,7 +1603,7 @@ void func_867043AC(s32 arg0, u8 *arg1) {
     if (PI(st, 0x2C) == 9) {
     if (i == 360) { } // FAKE
         if (D_8670BE78 == FRAME(row) && PI(st, 0x90) == 0) {
-            func_800279C4(0x9F02);
+            Audio_PlayDefaultSound(0x9F02);
             PI(st, 0x90) = 1;
         }
         ft5 = D_80088E50[(u16)(FRAME(row) * 1310 + 1310) >> 4] * 1.5;
@@ -1954,11 +1954,11 @@ void func_867043AC(s32 arg0, u8 *arg1) {
                             PI(st, 0xA8) = D_8670C88C;
                             D_8670C874 = D_8670BB58;
                             PI(st, 0x44) = 1;
-                            func_800279C4(0x5F08);
+                            Audio_PlayDefaultSound(0x5F08);
                             Audio_PlaySoundWithDuration(0x1C07, 0x44);
                             arg0 = D_8670BB8C + 1;
                         } else {
-                            func_800279C4(0x5F08);
+                            Audio_PlayDefaultSound(0x5F08);
                             if (D_8670BB58 == D_8670C874) {
                                 PI(st, 0x44) = 1;
                                 PI(st, 0xA8) = D_8670C88C;
@@ -2885,7 +2885,6 @@ extern void BgStage_DrawFrame(void);
 extern s32 D_8670C0C8;
 extern s32 D_8670C0CC;
 extern s32 D_8670C0D0;
-extern void func_8003C6B8(void *);
 extern void func_87F0CB68(void);
 extern void func_87F07FE8(void *);
 extern s32 D_8670D880;
@@ -2899,7 +2898,7 @@ void func_86708720(void) {
     if (D_8670B394 == 0) {
         GeoRender_AdvanceFrameCounter();
     }
-    func_8003C6B8(D_8670FEC4);
+    Geo_RenderRootNode(D_8670FEC4);
     if (D_8670FEB0->unk_2180 != 4) {
         func_87F0CB68();
     }
@@ -3076,7 +3075,6 @@ extern s32 D_8670D880;
 extern s32 func_87F08208(void *);
 extern void StageContext_SetClearColor(u16);
 extern void Audio_FadeOutMusic(s32);
-extern void func_800279C4(u16);
 extern s32 StageFade_StartFromTransparent(s32);
 void Stage55_UpdateTransition(void) {
     s32 result;
@@ -3101,7 +3099,7 @@ void Stage55_UpdateTransition(void) {
         StageFade_StartFromTransparent(20);
         gStage55MainState.mode = 10;
         Audio_FadeOutMusic(40);
-        func_800279C4(0xCF0B);
+        Audio_PlayDefaultSound(0xCF0B);
         break;
     case 2:
         gStage55MainState.mode = 2;
@@ -3127,7 +3125,6 @@ void func_86709040(void) {
 }
 
 extern s32 func_87F006AC(void);
-extern void Audio_PlayDefaultSound(s32);
 extern void Audio_PlayMusic(s32);
 extern void func_87F0CA30(void);
 s32 func_867090A8(void) {

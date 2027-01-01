@@ -172,7 +172,6 @@ extern s32 PokeIcon_AllocLoadContext(s32);
 extern void func_80041FA0(s32, u16, F75Arg4);
 extern void SceneLoader_WaitModelLoad(s32);
 extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
-extern void func_8003F3BC(s32, s32);
 extern F75Arg4 D_8FA02040;
 extern f32 D_8FA02044[1];
 extern Vec3s D_8FA02048;
@@ -236,7 +235,7 @@ void func_8FA00724(void) {
         ModelRenderer_ClearDisplayObject(D_8FA02010);
         Model_InitDisplayObject(D_8FA02010, 0, D_8FA02034, **(s32 **)(*(s32 *)(D_8FA02014 + 0x38) + 8));
         ModelAnim_SetResourceAnimation(D_8FA02014, D_8FA02010, D_8FA02038);
-        func_8003F3BC(D_8FA02010, 0);
+        ModelAnim_SetEventTrack((S1_unk_D_86002F58_004_000 *)D_8FA02010, 0);
     }
     func_8FA0069C();
     func_8FA00380();
@@ -301,7 +300,6 @@ const char D_8FA01CDC[] = "--- Ogawa No Yu   GameProc() start ---\n";
 
 
 extern void BgStage_DrawFrame(void);
-extern void func_8003C6B8(s32);
 extern void func_8FA00020(s16, s16, s16, s16);
 extern void func_8FA00AC8(void);
 
@@ -338,7 +336,7 @@ void func_8FA00E2C(void) {
         anim += 0x168;
     } while (entry != end);
     GeoRender_AdvanceFrameCounter();
-    func_8003C6B8(D_8FA01D38);
+    Geo_RenderRootNode((u8 *)D_8FA01D38);
     func_8FA00020(0xC8, 0x8C, 0x40, 0x40);
     func_8FA00AC8();
     BgStage_AdvanceFrame();

@@ -70,7 +70,6 @@ u8 *func_87F0AEC0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK func_80007328(M2C_UNK *, s32);              /* extern */
 M2C_UNK BgStage_DrawFrame();                            /* extern */
 // Draws every in-use slot's picture: the colour image becomes the picture, then the slot's draw callback runs.
 void func_87F0AF4C(u8 *arg0) {
@@ -82,7 +81,7 @@ void func_87F0AF4C(u8 *arg0) {
     if (var_s1 != NULL) {
         do {
             temp_s0 = M2C_FIELD(var_s1, u8 **, 0x38);
-            func_80007328(&D_800D0510, M2C_FIELD(temp_s0, s32 *, 4));
+            GfxImage_SetRenderTarget(&D_800D0510, (GfxImage *)(M2C_FIELD(temp_s0, s32 *, 4)));
             temp_v0 = M2C_FIELD(temp_s0, M2C_UNK (**)(u8 *), 8);
             if (temp_v0 != NULL) {
                 temp_v0(temp_s0);

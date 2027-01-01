@@ -128,7 +128,6 @@ void func_826002BC(Func826002BCContext *arg0) {
 }
 
 /* mkdraft:func_826003BC begin */
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern s32 func_8004C4B0(s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern void func_80047610(void);
@@ -156,7 +155,7 @@ s32 func_826003BC(s32 arg0, void *arg1) {
         state = 0;
     }
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    configuration = func_800082E0(1, 0, 2, 0, 2, 1);
+    configuration = (s32)StageContext_Allocate(1, 0, 2, 0, 2, 1);
     ResourceManager_Init(0x43);
     func_8004C4B0(0x29);
     func_8004C4B0(0x48);

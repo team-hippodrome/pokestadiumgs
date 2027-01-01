@@ -703,7 +703,6 @@ void func_87E0E2C8(void *arg0) {
 
 /* mkdraft:func_87E0E32C begin */
 extern void Audio_PlaySoundForPlayer(s32, u8, void *);
-extern s32 func_800279C4(s32);
 
 void func_87E0E32C(void) {
     u8 *node;
@@ -724,7 +723,7 @@ void func_87E0E32C(void) {
     if (*(s32 *)(((u8 *)D_87F119DC->unk_38) + 0x88) == 0) {
         func_87E0E2C8(D_87F119DC);
         func_87F026E8(D_87F119D8, D_87F119DC);
-        func_800279C4(0xCF0C);
+        Audio_PlayDefaultSound(0xCF0C);
     }
 }
 /* mkdraft:func_87E0E32C end */

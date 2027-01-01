@@ -400,7 +400,6 @@ void WidgetDefinitions_Draw(Fragment4StateView *state) {
 }
 
 extern void func_818042E4(void *, void *, void *, f32, s32);
-extern void func_81804534(void *, void *, s32, f32, s32);
 extern s32 WidgetSelection_GetMask(void *, void *);
 extern u8 *WidgetSelection_GetValuePointer(void *, void *);
 void WidgetSelection_ResetFlaggedVariant(s32 arg0, s32 arg1) {
@@ -514,14 +513,12 @@ void WidgetResources_DrawSelection(s32 arg0, s32 arg1, s32 arg2) {
             value = *WidgetSelection_GetValuePointer(resource->unk_20, (void *)arg1);
             if (((Fragment4SelectionFlags *)((u8 *)resource->unk_20 + 16))->hide_masked_selection == 0 ||
                 (mask & (1U << (value - 1))) == 0) {
-                func_81804534(resource->unk_20, (void *)arg2, value, weight, resource->comparison_key != -2 && func_81804A20((u8 *)arg1) != 0);
+                WidgetSelection_DrawMarker(resource->unk_20, (void *)arg2, value, weight, resource->comparison_key != -2 && func_81804A20((u8 *)arg1) != 0);
             }
         }
     }
 }
 
-extern void func_81802EA0(void *, s32, s32, s32, s32);
-extern void func_81803558(u8 *, u8 *, f32, s32);
 extern void WidgetTexture_DrawRecord(u8 *, u8 *, f32, s32);
 void WidgetResources_DrawRecords(s32 arg0, s32 arg1, s32 arg2) {
     Fragment4ResourceView *resource;
@@ -534,14 +531,14 @@ void WidgetResources_DrawRecords(s32 arg0, s32 arg1, s32 arg2) {
     second = resource->unk_28;
     weight = func_818055E0((void *)arg0, (u8 *)arg1);
     if (resource->unk_1C != NULL) {
-        func_81802EA0(resource->unk_1C, ((s16 *)arg2)[0], ((s16 *)arg2)[1], ((s16 *)arg2)[2], ((s16 *)arg2)[3]);
+        WidgetFrame_DrawNineSlice(resource->unk_1C, ((s16 *)arg2)[0], ((s16 *)arg2)[1], ((s16 *)arg2)[2], ((s16 *)arg2)[3]);
         func_81801E3C((u8 *)arg2, (u8 *)resource->unk_1C + 72);
     }
     if (first != NULL) {
         Font_ResetDrawState();
         Font_SetEnvColor(255, 255, 255, (s32)(255.0f * weight));
         while (*(s16 *)first >= 0) {
-            func_81803558(first, (u8 *)arg2, weight, 0);
+            WidgetText_DrawRecord(first, (u8 *)arg2, weight, 0);
             first += 32;
         }
         Font_EndDraw();

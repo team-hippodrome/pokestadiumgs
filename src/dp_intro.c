@@ -384,7 +384,7 @@ s32 Display_GetRefreshRate(void) { extern s32 osTvType; return osTvType == 0 ? 0
 
 /*
  * Returns the u8 field D_800AA9E0.unk_A8B.
- * Called by StageContext_Activate, StageContext_Deactivate, BgStage_AdvanceFrame and StageLoader_RunFrames (//@src/8470.c) and func_8413CE84
+ * Called by StageContext_Activate, StageContext_Deactivate, BgStage_AdvanceFrame and StageLoader_RunFrames (//@src/8470.c) and Battle_UpdateTimers
  * (//@src/fragments/battle_engine/fragment79_3A4250.c).
  * PC port note (xcheck.c): this value is the retrace count of the last game frame, 2 on the port.
  */

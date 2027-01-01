@@ -1054,8 +1054,7 @@ void func_83402A24(void) {
 void func_83402B08(void) {
 }
 
-extern void func_8003F2C4(s32, s32, s32);
-extern void func_8003F3BC(void *, s32);
+extern s32 ModelAnim_SetResourceAnimation(void *, void *, s32);
 
 void func_83402B10(void) {
     f32 model_scale;
@@ -1089,8 +1088,8 @@ void func_83402B10(void) {
     *(f32 *)(&D_83404688 + 0x38) = 0.0f;
     *(f32 *)(&D_83404688 + 0x34) = *(f32 *)(&D_83404688 + 0x38);
     *(f32 *)(&D_83404688 + 0x30) = *(f32 *)(&D_83404688 + 0x34);
-    func_8003F2C4(D_8340424C, (s32)&D_83404250, 0);
-    func_8003F3BC(&D_83404250, 0);
+    ModelAnim_SetResourceAnimation((void *)D_8340424C, &D_83404250, 0);
+    ModelAnim_SetEventTrack(&D_83404250, 0);
     *(u8 *)(&D_83404250 + 2) = *(u8 *)(&D_83404250 + 2) & 0xFFBF;
     D_83404188.unk_14 = *(u8 *)((u8 *)D_83404164->unk_2D4 + 0x13B0);
     D_83404188.unk_18 = *(s8 *)((u8 *)D_83404164->unk_2D4 + 0x13B1);
@@ -1186,14 +1185,13 @@ void func_83402DA8(void) {
 }
 /* mkdraft:func_83402DA8 end */
 
-extern void ModelAnim_SetResourceAnimation(s32, u8 *, s32);
 extern void func_83400038(s32);
 void func_83402F08(void) {
     if (ModelAnim_IsFinished(&D_83404250) == 1) {
         switch (D_834041B0) {
         case 0:
             Audio_PlayCry(D_834047F0, 4);
-            ModelAnim_SetResourceAnimation(D_8340424C, &D_83404250, D_8340419C);
+            ModelAnim_SetResourceAnimation((void *)D_8340424C, &D_83404250, D_8340419C);
             ModelAnim_SetEventTrack(&D_83404250, D_834041A0);
             D_834041B0 = 1;
             return;

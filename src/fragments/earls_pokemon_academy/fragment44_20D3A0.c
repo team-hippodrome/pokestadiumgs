@@ -351,7 +351,6 @@ void func_8AF1F898(void) {
 /* mkdraft:func_8AF1F978 begin */
 extern void func_8AC00FFC(s32);
 void func_8AF1F378(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, s32 arg11, s32 arg12, const unk_func_8AF145B4 *arg13);
-extern void func_8AF02C28(u8 *, s16 *, s32 *, s32);
 extern void func_8AC0651C(void *, s16, s16, s16, s16);
 extern s32 func_8004C594(s32, s32);
 extern s32 D_8AF39588;
@@ -363,7 +362,7 @@ s32 func_8AF1F978(void) {
     // Filled below, then copied whole into D_8AF27970 + 0x28 by func_8AF1F378, whose
     // last statement is *(unk_func_8AF145B4 *)(arg0 + 0x28) = *arg13 (0x504 bytes).
     u8 area[0x504];
-    // Set to D_8AF27970 + 0x28 after the func_8AF02C28 call; its +0x18 and +0x20
+    // Set to D_8AF27970 + 0x28 after the Fragment44_InitializeScrollList call; its +0x18 and +0x20
     // fields are read below.
     u8 *node;
     // FAKE: buf is the address of area for the whole body. The extra stack slot sets the
@@ -426,7 +425,7 @@ s32 func_8AF1F978(void) {
     } else {
         func_8AF1F5F0();
     }
-    func_8AF02C28(D_8AF27970, D_8AF39230, &D_8AF2BE28, 0x45474931);
+    Fragment44_InitializeScrollList((s32)D_8AF27970, (s32)D_8AF39230, &D_8AF2BE28, 0x45474931);
     node = D_8AF27970 + 0x28;
     *(s16 *)(node + 0x18) = 2;
     func_8AC0651C(&D_8AF39588, (*(s32 *)(node + 0x20) - 1) / 3, 0x3C, 3, 0xA);
@@ -630,7 +629,7 @@ void func_8AF1FCA4(void) {
         *(s16 *)(buf + 0x12) = 0;
         *(s32 *)(buf + 0x38) = 0;
         func_8AF1F378(D_8AF27970 + 0x52C, 0xA, x, y, 8, 0, 0, 0, 0x64, 0x64, 0x64, 4, 0xB, (const unk_func_8AF145B4 *)buf);
-        func_8AF02C28(D_8AF27970 + 0x52C, D_8AF27984, &D_8AF2BE48, 0x45474932);
+        Fragment44_InitializeScrollList((s32)(D_8AF27970 + 0x52C), (s32)D_8AF27984, &D_8AF2BE48, 0x45474932);
         *(s16 *)(D_8AF27970 + 0x56C) = 2;
     }
     {
@@ -670,7 +669,7 @@ void func_8AF1FCA4(void) {
         *(s32 *)(pb + 0x38) = 0;
         func_8AF1F378(p, 0xA, x, y, 8, 0, 0, 0, 0x64, 0x64, 0x64, 4, 0xB, (const unk_func_8AF145B4 *)buf);
         func_8AF1F898();
-        func_8AF02C28(p, D_8AF27974, &D_8AF2BE60, 0x45474933);
+        Fragment44_InitializeScrollList((s32)p, (s32)D_8AF27974, &D_8AF2BE60, 0x45474933);
         *(s16 *)(p + 0x40) = 2;
         func_8AF1F978();
     }

@@ -574,7 +574,6 @@ void func_82403624(s32 arg0, void *arg1, s32 group, f32 amount, s32 end, s32 sta
 /* mkdraft:func_82403C84 begin */
 extern s32 Texture_GetWidth(u16 *);
 extern s32 Texture_GetHeight(u16 *);
-extern void func_82400BD0(f32, f32, f32, f32, s32, s32, f32, f32);
 
 
 void func_82403C84(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -617,7 +616,7 @@ void func_82403C84(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg4 != 0) {
         gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, 0x64);
     }
-    func_82400BD0((f32)arg0, (f32)arg1, (f32)Texture_GetWidth((u16 *)assets[0]), (f32)Texture_GetHeight((u16 *)assets[0]), 0, 0, 1.0f, 1.0f);
+    Fragment13_DrawClippedTextureRect((f32)arg0, (f32)arg1, (f32)Texture_GetWidth((u16 *)assets[0]), (f32)Texture_GetHeight((u16 *)assets[0]), 0, 0, 1.0f, 1.0f);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 /* mkdraft:func_82403C84 end */
@@ -1016,11 +1015,10 @@ void func_82404FE8(s16 *arg0, s16 *arg1, void *arg2) {
     *arg1 = MathUtil_Atan2s((*(f32 *)((u8 *)(arg2) + (8))), (*(f32 *)((u8 *)(arg2) + (0))));
 }
 
-extern void func_8005F37C(u8, void *, void *, void *, void *);
 void func_8240504C(void *arg0, s32 arg1) {
     *(f32 *)((u8 *)arg0 + 0) = 0.0f;
     if ((arg1 >= 0) && (arg1 < 4)) {
-        func_8005F37C((u8)arg1, (u8 *)arg0 + 4, (u8 *)arg0 + 6, (u8 *)arg0 + 7, (u8 *)arg0 + 8);
+        GbSave_ReadRtcTimeWithSavedOffset((u8)arg1, (u8 *)arg0 + 4, (u8 *)arg0 + 6, (u8 *)arg0 + 7, (u8 *)arg0 + 8);
     }
 }
 
@@ -1328,9 +1326,6 @@ s32 Fragment13_StepVectorToward(Vec3f *arg0, Vec3f *arg1, f32 step) {
 }
 
 /* mkdraft:func_82406060 begin */
-extern s32 func_82404AE8(void *);
-extern s32 func_82407170(void *);
-extern void func_82405F8C(void *, void *, f32);
 
 // Per-frame mover for one fragment-13 record. The mode buttons at
 // D_800CE060+0xC re-target it (0x82404AE8 lookup, or a group selection through
@@ -1379,9 +1374,9 @@ void func_82406060(void *arg0) {
         // 0x82404AE8 loads the record through its argument (`move $a1,$a0;
         // lw $t6,0x194($a1)`), so the pointer has to be passed.
 #ifdef VERSION_JP
-        if (func_82404AE8(arg0) != 0) {
+        if (Fragment13_HasSelectionChanges(arg0) != 0) {
 #else
-        result = func_82404AE8(arg0);
+        result = Fragment13_HasSelectionChanges(arg0);
         if (result != 0) {
 #endif
             *((s32 *)((u8 *)arg0 + 0x1E4)) = 3;
@@ -1395,9 +1390,9 @@ void func_82406060(void *arg0) {
     } else if ((*(u16 *)((u8 *)&D_800CE050 + 0x1C)) & 0x8000) {
         position = *((Vec3f *)((u8 *)arg0 + 0x180));
 #ifdef VERSION_JP
-        *((s32 *)((u8 *)arg0 + 0x1DC)) = *((s32 *)((u8 *)arg0 + 0x1E0)) = func_82407170(&position);
+        *((s32 *)((u8 *)arg0 + 0x1DC)) = *((s32 *)((u8 *)arg0 + 0x1E0)) = Fragment13_FindNearestGroup(&position);
 #else
-        result = func_82407170(&position);
+        result = Fragment13_FindNearestGroup(&position);
         *((s32 *)((u8 *)arg0 + 0x1E0)) = result;
         *((s32 *)((u8 *)arg0 + 0x1DC)) = result;
 #endif
@@ -1478,8 +1473,8 @@ void func_82406060(void *arg0) {
     target_velocity.x += *((f32 *)((u8 *)arg0 + 0x1F8));
     target_velocity.z += *((f32 *)((u8 *)arg0 + 0x1FC));
 
-    func_82405F8C((u8 *)arg0 + 0x174, &target_position, -1.0f);
-    func_82405F8C((u8 *)arg0 + 0x180, &target_velocity, -1.0f);
+    Fragment13_StepVectorToward((u8 *)arg0 + 0x174, &target_position, -1.0f);
+    Fragment13_StepVectorToward((u8 *)arg0 + 0x180, &target_velocity, -1.0f);
 }
 /* mkdraft:func_82406060 end */
 

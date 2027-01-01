@@ -28,7 +28,6 @@ func_8414E7D8 = BattleEffects_DoubleScaleForIncomingAmount;
 /* Fragment 7 profile-entry validation and compaction. */
 func_8300B54C = Fragment7_ValidateProfileEntries;
 /* Fragment 7 rule swapping, retained no-op, and profile loading. */
-func_8300AC8C = Fragment7_SwapRuleRecords;
 func_8300B260 = Fragment7_TeamBankNoOp;
 func_8300B8AC = Fragment7_LoadProfileBank;
 /* Fragment 4 resource lifecycle and transition owners retain their ABI labels. */
@@ -41,11 +40,9 @@ GbSave_GetMapObjectPtr = GbSave_GetMapObject;
 /* Fragment 4 state construction and rectangle/resource drawing. */
 func_81804954 = WidgetState_Initialize;
 func_81805308 = WidgetDefinitions_Draw;
-func_818057D0 = WidgetResources_DrawRecords;
 /* Selection flags, rendering and the explicit state-aware reset interface. */
 func_81803C9C = WidgetSelection_ResetToDefault;
 func_81805428 = WidgetSelection_ResetFlaggedVariant;
-func_8180567C = WidgetResources_DrawSelection;
 /* Audio_AiSetNextBuffer reads and writes this byte (src/libaudio/os.c). */
 Audio_AiHdwrBugFlag = D_8008FAA0;
 /* Unused 64DD disk zone tables in src/libaudio/os.c (matches libleo leo_tbl.c and MM aisetnextbuf.c). */
@@ -54,8 +51,6 @@ sAudioDiskZoneSizeIndexTable = D_8008FAB8;
 sAudioDiskZoneLbaTable = D_8008FB28;
 sAudioDiskZoneLbaStarts = D_8008FC18;
 sAudioDiskZoneSizeIndices = D_8008FC1C;
-/* Preserve address-keyed rectangle calls alongside the verified narrow API. */
-func_80044270 = GfxRect_DrawTextured;
 /* JPEG byte-stuffing state occupies the second byte of the existing flag slot. */
 Jpeg_LastByteWasFF = D_800D1218 + 1;
 /* Coordinate callback: structured access view of the existing scalar/data label.
@@ -126,7 +121,6 @@ func_80032600 = GbAudio_RenderPulse2;
 func_841639D0 = FourStreamTrail_Init;
 func_84163B4C = FourStreamTrail_Start;
 func_84163E60 = FourStreamTrail_UpdateNodeChain;
-func_84164280 = FourStreamTrail_Draw;
 func_841647D0 = OwnerLinkedFourStream_Init;
 func_84164924 = OwnerLinkedFourStream_Start;
 func_84164C28 = OwnerLinkedFourStream_UpdateNodeChain;
@@ -346,13 +340,11 @@ func_800334C0 = GbAudio_UpdateSquare1Registers;
 func_80033670 = GbAudio_UpdateSquare2Registers;
 func_80026BB4 = Audio_DebugSampleHistogram;
 func_80034118 = GbAudio_ReadPackedChannelParameters;
-func_80025F84 = Audio_InitializeBufferMemory;
 func_80026E08 = Audio_ConfigureEventChannel;
 func_80026F44 = Audio_SetupEventVoice;
 func_800271DC = Audio_SelectEventChannel;
 func_8002702C = Audio_UpdateEventVoiceParameters;
 func_8002397C = Audio_GetSpeciesMaskBit;
-func_800354B4 = Audio_SetModeBlocking;
 func_800266F8 = Audio_GetEventConfigIndex;
 func_800262F0 = Audio_ResetCategoryState;
 func_80026C80 = Audio_ProcessChannelEvent;
@@ -377,24 +369,19 @@ func_8003946C = GeoOverlay_BuildFadeQuad;
 func_8003C390 = Geo_NodeShadow;
 func_8004300C = ModelPreview_TryCopySelection;
 func_80043450 = ModelPreview_UpdateAutoRotation;
-func_80042C68 = ModelPreview_Create;
 func_80042D8C = ModelPreview_RefreshSelection;
 func_80042EB8 = ModelPreview_SetSelection;
 func_800430B4 = ModelPreview_ApplyEditControls;
 func_8006179C = Pokemon_GetDVForStat;
-func_8006183C = Pokemon_CalculateStat;
 func_80061ADC = Pokemon_StatExpForTarget;
 func_80061ED0 = Pokemon_LevelFromExp;
 func_80060AC8 = GbText_DecodeCharForMode;
 func_80060B74 = GbText_EncodeCharForMode;
 func_80061D8C = Pokemon_LevelFromExpWithHint;
-func_80062390 = Deck_ReadEntries;
-func_8006249C = Deck_WriteEntries;
 func_80062808 = Pokemon_ValidateSpeciesForGbPort;
 func_80062884 = Pokemon_ValidateMovesForGbPort;
 func_80062614 = GbMail_ImportRecord;
 func_80061940 = Pokemon_ClampCurrentStat;
-func_80064728 = Pokemon_GetDisplaySpecies;
 func_80063A8C = Pokemon_FindEvolutionMethod;
 func_80063D54 = Pokemon_CanLearnGen1Machine;
 func_80063838 = Pokemon_GetBaseStat;
@@ -515,11 +502,8 @@ func_88902C3C = LabPC_FormatColoredMoveName;
 func_889030D8 = LabPC_FindFireStoneEvolution;
 func_88903150 = LabPC_FindWaterStoneEvolution;
 func_889031A4 = LabPC_FindLeafStoneEvolution;
-func_889033FC = LabPC_DrawSelectableTextList;
 func_889034DC = LabPC_InitTwoChoiceDialog;
 func_88903B2C = LabPC_CloseMessageDialog;
-func_88903C50 = LabPC_OpenMessageDialog;
-func_889035FC = LabPC_DrawMoveDetails;
 func_88900030 = LabPC_InitEvolutionView;
 func_889027A4 = LabPC_OpenEvolutionView;
 func_8005F808 = GbSave_AccessEventFlag;
@@ -528,14 +512,12 @@ func_8005FAB4 = GbSave_GetSavedMapX;
 func_8005FB40 = GbSave_GetSavedMapY;
 func_8005FD24 = GbSave_GetRoomSpriteIds;
 func_8005FC7C = GbSave_SetRoomMapBlock;
-func_8005FDB0 = GbSave_SetMapObjectState;
 func_8005FE58 = GbSave_GetMapActor;
 func_8005FF0C = GbSave_GetMapObject;
 func_8005FFB4 = GbSave_GetRoomDecoration;
 func_8005892C = GbSave_WriteGen1SaveBlock;
 func_8005BF28 = GbSave_GetGen1BoxCount;
 func_8005E12C = GbSave_IsGiftTrainerUnrecorded;
-func_800601A4 = GbSave_GetUnownDexEntry;
 func_8005A92C = GbSave_ReadAuxiliaryStatus;
 func_8005BFA8 = GbSave_GetBoxCount;
 func_8005C2B4 = GbSave_SetGen1ItemPair;
@@ -555,8 +537,6 @@ func_8005BE08 = GbSave_WriteGen2BoxPokemon;
 func_8005BA88 = GbSave_ReadGen1BoxPokemon;
 func_8005CCD8 = GbSave_GetGsRecordCount;
 func_8005CDDC = GbSave_GetCrystalRecordCount;
-func_8005D698 = GbSave_ReadRecord;
-func_8005D778 = GbSave_WriteRecord;
 func_8005C41C = GbSave_ClampInventoryPacket;
 func_8005D194 = GbSave_TruncateCrystalRecordCount;
 func_8005D4FC = GbSave_IncrementCrystalRecordCount;
@@ -586,9 +566,7 @@ func_8416691C = TrailEffectPool_IsComplete;
 func_84166F60 = DoubleTextureTrail_InitPool;
 func_841670A8 = DoubleTextureTrail_Spawn;
 func_841674C0 = DoubleTextureTrail_Update;
-func_841677C4 = DoubleTextureTrail_UpdateAll;
 func_84167864 = DoubleTextureTrail_DrawStrips;
-func_84168000 = DoubleTextureTrail_DrawAll;
 func_84168540 = BattleAnim_SixSlotTrail_ResetPool;
 func_84168680 = BattleAnim_SixSlotTrail_Spawn;
 func_84169BA8 = AuxiliaryEffect_Alloc;
@@ -605,18 +583,14 @@ func_81802168 = WidgetText_GetString;
 func_818021B4 = WidgetText_GetBufferedString;
 func_81803BB8 = WidgetSelection_GetValuePointer;
 func_81803BE8 = WidgetSelection_GetMask;
-func_81803558 = WidgetText_DrawRecord;
 func_81803668 = WidgetText_DrawRecordList;
 func_818036D8 = WidgetText_DrawRecordWithSetup;
 func_81803720 = WidgetText_DrawRecordListWithSetup;
 func_81801FE8 = WidgetTexture_TileViewport;
 func_818024B0 = WidgetTexture_SetWeightedColors;
 func_81802BAC = WidgetTexture_ApplyStyle;
-func_81803964 = WidgetTexture_DrawRecord;
 func_81803CD4 = WidgetSelection_WrapAngle;
 func_81803D44 = WidgetSelection_AngleDifference;
-func_81804534 = WidgetSelection_DrawMarker;
-func_81802EA0 = WidgetFrame_DrawNineSlice;
 func_83101244 = Fragment6_DrawSelectionControls;
 func_83101C80 = Fragment6_InitializeSelectionState;
 func_83101400 = Fragment6_DrawAvailableEntryList;
@@ -666,9 +640,7 @@ func_8300B504 = Fragment7_IsValidProfilePokemon;
 func_8300B818 = Fragment7_SaveProfileBank;
 func_8300ABCC = Fragment7_RemoveRuleRecord;
 func_8300B038 = Fragment7_RemoveTeamRecord;
-func_8300B0DC = Fragment7_SwapTeamRecords;
 func_8300B468 = Fragment7_RemoveProfileRecord;
-func_8300B728 = Fragment7_SwapProfileRecords;
 
 func_84155A44 = BattleMoveState_CopySelectedMoves;
 func_8415623C = BattleMoveState_RefreshSelectedMoves;
@@ -694,47 +666,30 @@ func_84159584 = BattleAnim_StartEffect70DoubleTextureTrail_Emit;
 func_841597AC = BattleAnim_StartEffect39CombinedTrail_EmitDoubleTe;
 func_84159A50 = BattleAnim_StartEffect39CombinedTrail_EmitSixSlot;
 func_84157398 = BattleAnim_StartEffect33Radial20_Emit;
-func_8415BBA0 = Strip400_Initialize;
-func_8415C644 = Radial20_StartStraight;
 func_8415C884 = Radial20_StartYVelocityWave;
 func_8415CC74 = Radial20_StartZVelocityWave;
-func_8415BD48 = Strip400_Update;
 func_8415D074 = Radial20_StartPositionWaves;
 func_8415D4C4 = Radial20_UpdateNodes;
-func_8415C2E0 = Strip400_Draw;
-func_8415DBBC = Radial20_Draw;
 func_8415F264 = RippleGrid16_RecomputeNormal;
 func_8415F8E8 = RippleGrid16_FillVertex;
-func_8415F9A0 = RippleGrid16_Update;
 func_8415FC60 = RippleGrid16_BuildViewMatrix;
-func_8415FD8C = RippleGrid16_Draw;
-func_8415F0D0 = RippleGrid16_Initialize;
 func_841605F4 = PhaseGrid16_RecomputeNormal;
 func_84160C20 = PhaseGrid16_FillVertex;
-func_84160CD8 = PhaseGrid16_Update;
 func_84160EEC = PhaseGrid16_BuildViewMatrix;
 func_84160250 = PhaseGrid16_AddRipple;
-func_841603A0 = PhaseGrid16_Initialize;
-func_84161018 = PhaseGrid16_Draw;
-func_841614E0 = FlatGrid16_Initialize;
 func_84161CF4 = FlatGrid16_FillVertex;
 func_84162078 = FlatGrid16_BuildViewMatrix;
 func_84162C88 = TexturedRibbonSheet_IsComplete;
 func_84161670 = FlatGrid16_RecomputeNormal;
-func_84161DAC = FlatGrid16_Update;
-func_841621A4 = FlatGrid16_Draw;
 func_84162660 = TexturedRibbonSheet_Init;
 func_84162798 = TexturedRibbonSheet_Start;
-func_84162DE8 = TexturedRibbonSheet_Draw;
 func_84155820 = BattleMoveState_RefreshSelectedStats;
 func_84155DB4 = BattleMoveState_FindStrongestMove;
 func_84155CB8 = BattleMoveState_UpdateMoveSlot;
 func_84155AC4 = BattleMoveState_RecordMoveAgainstSlot;
-func_841562BC = BattleMoveState_CopyPartyStatToRecord;
 func_841502D0 = BattlePlan_ApplyPursuitMultiplier;
 func_84152CD8 = BattlePlan_HasOnlyNormalOrFightingMoves;
 func_84153780 = BattlePlan_AddConditionCountBonus;
-func_84150268 = BattlePlan_UpdateMoveAccuracy;
 func_84152600 = BattlePlan_AddStealableItemBonus;
 func_84152D6C = BattlePlan_CountHitObstacles;
 func_84152E10 = BattlePlan_AddHitObstacleBonus;
@@ -857,7 +812,6 @@ func_8411DAE0 = BattleAnim_UpdateBothSideCallbacks;
 func_84112C98 = BattleAnim_RefreshSpeciesModel;
 func_82603B20 = TrailEffect_Advance;
 func_826040D8 = TrailEffect_Initialize;
-func_826042A0 = TrailEffect_DrawAll;
 func_82507DC0 = CellularTransition_SeedCells;
 func_82507EE8 = CellularTransition_FindEmptyNeighbors;
 func_8250850C = CellularTransition_Draw;
@@ -974,7 +928,6 @@ func_8001AAD8 = AudioList_ClearNotePool;
 
 func_80019C08 = AudioPlayback_NoteSetResamplingRate;
 
-func_8001B8D0 = AudioScript_SequencePlayerProcessSound;
 
 func_8001BD00 = AudioEffects_InitVibrato;
 
@@ -1003,7 +956,6 @@ func_8001C6C8 = AudioScript_SeqLayerDisable;
 
 func_8001CB9C = AudioScript_InitLayerFreelist;
 
-func_8001CA3C = AudioScript_SequencePlayerDisable;
 
 func_8001CCC8 = AudioScript_SeqLayerProcessScript;
 
@@ -1090,7 +1042,6 @@ D_800D1ADC = gAudioRecentSoundHistory + 4;
 D_800D1AE0 = gAudioRecentSoundHistory + 8;
 D_800D1AE4 = gAudioRecentSoundHistory + 12;
 D_800D1B34 = gAudioRecentSoundHistory + 92;
-D_800D1B38 = gAudioHistorySelection;
 D_800D1B3A = gAudioHistorySelection + 2;
 D_800D1B3B = gAudioHistorySelection + 3;
 
@@ -1179,7 +1130,6 @@ func_8AC0479C = Fragment43_GrowthRectCallback;
 
 func_8670408C = Stage55_UpdateModelSounds;
 func_8670427C = Stage55_UpdateModelFade;
-func_867068EC = Stage55_SpawnVariantEffect;
 func_8AE05118 = Fragment46_DrawSelectionFrame;
 func_8240239C = Fragment13_DrawTintedPanel;
 
@@ -1209,7 +1159,6 @@ func_8260166C = RecordSelection_LoadSelectedParties;
 
 func_82601070 = RecordSelection_LoadLevelMatchedParties;
 
-func_82601298 = RecordSelection_InitializePartyRecords;
 
 func_826030E4 = RecordSelection_InitializeDisplayContext;
 
@@ -1245,7 +1194,6 @@ func_80059B08 = GbSave_LoadMainSave;
 
 func_8005F190 = GbSave_ReadRtcTime;
 
-func_8005F37C = GbSave_ReadRtcTimeWithSavedOffset;
 
 func_8005F3E0 = GbSave_WriteRtcTime;
 
@@ -1261,7 +1209,6 @@ func_84144410 = BattleUi_DrawNameRow;
 
 func_84146DBC = BattleUi_UpdateElementColor;
 
-func_87E0E88C = ListSlots_UpdateState;
 
 func_80059EF8 = GbSave_LoadRequestedBuffers;
 
@@ -1269,7 +1216,6 @@ func_82B0128C = TeamRules_ValidateSelection;
 
 func_87E0D278 = ListSlots_StartAlternatingAnimations;
 
-func_87E0D520 = ListSlots_UpdateAlternatingAnimations;
 
 func_822016C8 = AreaSelect_ResetPortAnims;
 
@@ -1511,7 +1457,6 @@ func_86800298 = Fragment56_AnimatedTextureCallback;
 
 func_86807120 = Fragment56_RunSceneLoop;
 
-func_8680671C = Fragment56_UpdateModelGridTransforms;
 
 func_868000AC = Fragment56_TextureFadeCallback;
 
@@ -1553,11 +1498,8 @@ func_841252D0 = Battle_LoadMoveCommandStream;
 
 func_8004F2D0 = Ui_DrawMirroredTextureBorder;
 
-func_84124410 = Battle_ApplyAccuracyEvasionStages;
 
-func_81400884 = Fragment12_DrawChoicePanel;
 
-func_81400A50 = Fragment12_DrawCompactChoicePanel;
 
 func_81400C24 = Fragment12_DrawMessagePanel;
 
@@ -1577,7 +1519,6 @@ func_81402A64 = Fragment12_RankActiveRows;
 
 func_81403758 = Fragment12_GetInterpolatedPanelY;
 
-func_8140487C = Fragment12_GetInterpolatedPanelRect;
 
 func_81404E68 = Fragment12_HandleSelectionInput;
 
@@ -1928,7 +1869,6 @@ func_8004BDB0 = SpeciesTable_SetNicknameHueLimit;
 func_8004BE18 = SpeciesTable_SetShinyColorAdjustment;
 func_8004C3B0 = BinArchive_GetLoadedFile;
 func_8004CA74 = Texture_GetPixelDataSize;
-func_8004CB28 = Texture_GetPalette;
 func_800339EC = GbAudio_UpdateChannelEffects;
 func_80033F20 = GbAudio_CmdReturn;
 func_80033F74 = GbAudio_CmdLoop;

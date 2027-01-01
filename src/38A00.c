@@ -187,7 +187,7 @@ void *GeoNode_CreateLight(S1_MainPoolState *pool, void *storage, s16 pitch, s16 
  * attenuation bytes that Geo_NodeLight writes into the point light (Light_t kc, kl, kq) to arg2, arg3 and arg4, and sets
  * overrideDirection, which makes Geo_NodeLight emit a point light. GeoLight_SetDirection switches it back. My Room sets
  * its lights of kinds 19-21 with it.
- * pj64 (Dec 20 hunt on a382167): hit entering My Room at 20:15 (evening lamp hours 19:00-21:59), called from func_82405934+0x74. */
+ * pj64 (Dec 20 hunt on a382167): hit entering My Room at 20:15 (evening lamp hours 19:00-21:59), called from Fragment13_UpdateSceneLightNode+0x74. */
 void GeoLight_SetPointLight(SceneDirectionalLight *arg0, S1_Vec3s *arg1, u8 arg2, u8 arg3, u8 arg4) {
     if (arg0 != NULL) {
         arg0->direction = *arg1;

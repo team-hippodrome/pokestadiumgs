@@ -202,9 +202,8 @@ void LabPC_HandleChoiceInput(void) {
     }
 }
 
-extern void func_889033FC(void *arg0, void *arg1);
 void func_88900ADC(void) {
-    func_889033FC(D_88904190->unk_04, ((u8 *)D_88904190) + 8);
+    LabPC_DrawSelectableTextList(D_88904190->unk_04, ((u8 *)D_88904190) + 8);
 }
 
 typedef struct LabPCChoiceDialog LabPCChoiceDialog;
@@ -271,9 +270,8 @@ void LabPC_HandleMovePaneInput(void) {
     }
 }
 
-extern void func_889035FC(void *arg0);
 void func_88900D8C(void) {
-    func_889035FC(((u8 *)D_88904190) + 0x48);
+    LabPC_DrawMoveDetails(((u8 *)D_88904190) + 0x48);
 }
 
 extern void func_889035A0(void *, u8 *, s16, s16);

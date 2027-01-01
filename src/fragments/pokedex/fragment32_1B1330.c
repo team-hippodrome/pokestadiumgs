@@ -196,10 +196,9 @@ void func_8830058C(u8 value) {
 
 s32 ResourceManager_GetTexture(s32, s32);
 extern void Texture_LoadBlock(s32);
-extern void func_80044270(s32,s32,s32,s32,s32,s32,s32,s32,s32);
 void func_883005B8(s32 arg0) {
     Texture_LoadBlock(ResourceManager_GetTexture(0x108, arg0 + 1));
-    func_80044270((s32) (s16) ((arg0 * 0x3C) + 0x43), 0xD5, 0x3C, 0x3E, -0x10, -0x10, 0x400, 0x400, 0);
+    GfxRect_DrawTextured((s16) ((arg0 * 0x3C) + 0x43), 0xD5, 0x3C, 0x3E, -0x10, -0x10, 0x400, 0x400, 0);
 }
 
 
